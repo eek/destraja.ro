@@ -1,76 +1,87 @@
 {
   "slug": "plx-731-2026",
   "billId": "Pl-x 731/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:32:00.222Z",
-  "inputHash": "8083e308c078",
-  "riskScore": 3,
-  "summary": "O lege benefică pentru pacienții cu boli grave, cu mici lipsuri de claritate la boli asociate, tranziție și impact bugetar.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:24:26.899Z",
+  "inputHash": "fc116ac0d276",
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 2797,
+    "memoChars": 12252,
+    "baseline": {
+      "file": "data/baseline/plx-731-2026.json",
+      "key": "3b2685eb8b3c857e",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură utilă pentru pacienții cu boli grave, dar cu impact bugetar necalculat și câteva lacune de aplicare ușor de corectat.",
   "good": [
     {
-      "text": "Elimină plafonul de o investigație pe an în regimul Monitor pentru boli cardiovasculare, cerebrovasculare, neurologice și rare, decontând tot ce recomandă medicul specialist.",
-      "article": "Art. I",
-      "quote": "se decontează toate investigațiile de înaltă performanță sau de medicină nucleară necesare monitorizării, dintre cele prevăzute în pachetul de servicii medicale de bază, conform indicației medicului specialist.",
+      "text": "Elimină plafonul actual de o investigație pe an pentru bolile cardiovasculare, cerebrovasculare, neurologice și rare, decontând toate investigațiile de înaltă performanță și medicină nucleară necesare monitorizării.",
+      "article": "art. I",
+      "quote": "pentru persoanele asigurate diagnosticate cu boli cardiovasculare, boli cerebrovasculare, boli neurologice sau afecțiuni rare, se decontează toate investigațiile de înaltă performanță sau de medicină nucleară necesare monitorizării",
+      "lawQuote": "se decontează, în cadrul monitorizării conform dispozițiilor alin. (4), o singură investigație de înaltă performanță sau de medicină nucleară, într-un an calendaristic, dintre cele prevăzute în pachetul de servicii medicale de bază",
       "weight": 3
     },
     {
-      "text": "Păstrează controale contra abuzului: se decontează doar investigații din pachetul de bază, necesare monitorizării și indicate de medicul specialist.",
-      "article": "Art. I",
-      "quote": "necesare monitorizării, dintre cele prevăzute în pachetul de servicii medicale de bază, conform indicației medicului specialist.",
+      "text": "Condiționează noile investigații decontate de indicația medicului specialist și le menține în limitele pachetului de servicii de bază și ale ghidurilor medicale din alin. (4), prevenind decontările arbitrare.",
+      "article": "art. I",
+      "quote": "se decontează toate investigațiile de înaltă performanță sau de medicină nucleară necesare monitorizării, dintre cele prevăzute în pachetul de servicii medicale de bază, conform indicației medicului specialist",
+      "lawQuote": "Pentru investigațiile paraclinice de înaltă performanță și de medicină nucleară efectuate în regim ambulatoriu, potrivit ghidurilor de practică medicală, necesare monitorizării pacienților",
       "weight": 2
     },
     {
-      "text": "Garantează pacienților cu diabet sau boală cronică renală acces la investigații suplimentare, atât pentru boala de bază, cât și pentru alte afecțiuni, în pachetul de bază.",
-      "article": "Art. I",
-      "quote": "Aceste persoane pot beneficia, pentru afecțiunea de bază sau pentru alte afecțiuni intercurente, de investigații de înaltă performanță sau de medicină nucleară, în condițiile prevăzute în același pachet de servicii.",
-      "weight": 2
-    },
-    {
-      "text": "Obligă Guvernul, Ministerul Sănătății și CNAS să actualizeze Contractul-cadru și normele în 30 de zile, pentru aplicarea unitară a noilor reguli.",
-      "article": "Art. II alin. (1) și (2)",
+      "text": "Stabilește un termen scurt, de 30 de zile, pentru actualizarea Contractului-cadru și a normelor CNAS și ale Ministerului Sănătății, obligând autoritățile să pună rapid legea în aplicare.",
+      "article": "art. II",
       "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Guvernul va pune în concordanță cu dispozițiile art. I Hotărârea Guvernului nr. 521/2023",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Nu clarifică ce regulă se aplică dacă un pacient are și diabet/boală renală, și o boală cardiovasculară sau neurologică, riscând limitarea nejustificată la o investigație/an.",
-      "article": "Art. I",
+      "text": "Ridică plafonul anual într-un mecanism cu suplimentare lunară obligatorie, fără calculul impactului financiar pe 5 ani și fără sursă concretă de finanțare, ceea ce creează presiune pe FNUASS și risc constituțional.",
+      "article": "art. I",
+      "quote": "se decontează toate investigațiile de înaltă performanță sau de medicină nucleară necesare monitorizării, dintre cele prevăzute în pachetul de servicii medicale de bază",
+      "lawQuote": "sumele contractate cu casele de asigurări de sănătate se suplimentează după încheierea lunii în care au fost acordate investigațiile paraclinice, prin acte adiționale",
+      "weight": 2
+    },
+    {
+      "text": "Menține plafonul de o investigație pe an pentru diabet și boală cronică renală, fără o regulă pentru pacienții care au și boli cardiovasculare sau neurologice, ceea ce poate duce la refuzuri neunitare la decontare.",
+      "article": "art. I",
       "quote": "Pentru persoanele asigurate diagnosticate cu diabet zaharat sau boală cronică renală, se decontează, în cadrul monitorizării prevăzute la alin. (4), o singură investigație de înaltă performanță sau de medicină nucleară într-un an calendaristic",
+      "lawQuote": "Pentru fiecare persoană asigurată diagnosticată cu diabet zaharat, afecțiuni rare, boli cardiovasculare, boli cerebrovasculare, boli neurologice sau boală cronică renală se decontează, în cadrul monitorizării conform dispozițiilor alin. (4), o singură investigație",
       "weight": 2
     },
     {
-      "text": "Nu prevede norme tranzitorii pentru perioada de 30 de zile până la modificarea normelor CNAS, ceea ce poate bloca sau întârzia decontarea trimiterilor aflate în curs.",
-      "article": "Art. II",
-      "quote": null,
+      "text": "Legea intră în vigoare imediat, dar Guvernul și CNAS au 30 de zile să actualizeze Contractul-cadru și normele, fără regulă tranzitorie, ceea ce poate bloca validarea și decontarea investigațiilor în prima lună.",
+      "article": "art. II alin. (1)–(2)",
+      "quote": "În același termen, ministrul sănătății și președintele Casei Naționale de Asigurări de Sănătate vor pune în concordanță cu dispozițiile art. I Normele metodologică aprobate prin Ordinul",
       "weight": 2
     },
     {
-      "text": "Lipsește evaluarea impactului financiar pe 5 ani asupra bugetului de sănătate, fișa financiară fiind doar cerută Guvernului, nu atașată proiectului.",
-      "article": "Expunerea de motive, pct. VIII",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Conține greșeli de redactare («acțe normative», «Normele metodologică»), semn că textul necesită revizie tehnică înainte de adoptarea finală.",
-      "article": "Art. I și Art. II alin. (2)",
-      "quote": "Normele metodologică aprobate prin Ordinul ministrului sănătății și al președintelui Casei Naționale de Asigurări de Sănătate nr. 1.857/441/2023",
+      "text": "Conține erori de redactare și acord gramatical («acțe normative», «Normele metodologică») care trebuie corectate înainte de adoptare.",
+      "article": "art. I, art. II alin. (2)",
+      "quote": "precum și pentru interpretarea, modificarea și completarea unor acțe normative, publicată în Monitorul Oficial al României",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Să se precizeze expres în Art. I că în caz de boli asociate se aplică regimul fără plafon și să se introducă în Art. II o regulă tranzitorie pentru trimiterile în curs.",
+    "text": "Ar trebui anexată fișa financiară cu sursa de acoperire din FNUASS, adăugată o regulă clară pentru pacienții cu boli asociate și prevăzută o dispoziție tranzitorie până la actualizarea normelor.",
     "removes": [
       0,
-      1
+      1,
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
     "checked": 7,
-    "verified": 6
+    "verified": 7,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

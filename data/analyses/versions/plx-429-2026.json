@@ -1,37 +1,45 @@
 {
   "slug": "plx-429-2026",
   "billId": "PL-x 429/2026",
-  "updatedAt": "2026-10-29T13:09:43.887Z",
+  "updatedAt": "2026-12-02T12:17:54.908Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L321FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6.3,
+      "riskScore": 6.7,
       "riskLevel": "yellow",
-      "plainTitle": "Exproprieri rapide pentru industria de apărare, la pachet cu alte cinci teme fără legătură",
-      "summaryTlDr": "Nevoia de capacități de apărare e reală, dar OUG-ul extinde exproprierea la ansamblul de bunuri al unei firme, inclusiv utilaje, pe baza unor HG, memorandumuri și „acorduri de cooperare” greu de verificat public. Restul pachetului (pirotehnie, plăți la energie, PNRR) intră pe aceeași ușă a urgenței, deși nu are legătură cu apărarea.",
+      "plainTitle": "Statul poate prelua fabrici de armament întregi; plus energie, TVA, pirotehnie și PNRR la pachet",
+      "summaryTlDr": "Ordonanța e un pachet de măsuri fără legătură între ele, în vigoare din 8 mai 2026. Are reparații utile (vinuri, flacăra la restaurante, arhivele militare), dar și două prevederi grele. Prima permite exproprierea unei fabrici întregi, cu tot cu utilaje, fără studiu de fezabilitate. A doua lasă statul să preia activele firmelor de apărare aflate în faliment, iar creditorii aproape că nu pot refuza. Merită aprobată doar cu amendamente.",
       "scores": {
         "agy": 7,
         "claude": 6,
-        "codex": 6
-      }
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/20/9/se468.pdf",
       "source": "cdep.ro",
-      "riskScore": 6.3,
-      "riskLevel": "yellow",
-      "plainTitle": "Statul poate expropria fabrici întregi, cu tot cu utilaje, pentru industria de apărare",
-      "summaryTlDr": "Scopul, adică investițiile SAFE și capacitățile de apărare, e legitim. Senatul a păstrat însă exact partea cea mai dură: exproprierea unor ansambluri întregi de bunuri mobile și imobile ale operatorilor «strategici», pe care îi desemnează tot Guvernul, fără criterii clare în lege. Tăierea în bloc a art. III–XIV lasă apoi în aer efectele produse din mai 2026.",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Statul poate expropria sau prelua cu prioritate fabrici întregi de armament ale firmelor declarate strategice, inclusiv din faliment",
+      "summaryTlDr": "Scopul de securitate este legitim, dar textul rămas după Senat folosește o ordonanță de urgență ca să slăbească garanțiile exproprierii și regulile falimentului: perimetrul exproprierii e fixat printr-un acord de cooperare, nu printr-un studiu tehnic, iar statul primește o prioritate de cumpărare care poate scădea banii creditorilor. În plus, tehnica prin care Senatul elimină art. III–XIV riscă să nu producă niciun efect.",
       "scores": {
-        "agy": 7,
+        "agy": 8,
         "claude": 6,
-        "codex": 6
-      }
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,59 +47,26 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Cade suspendarea compensațiilor la energie, dar exproprierea pentru apărare rămâne neschimbată",
-      "summary": "Acum legea abrogă art. III–XIV din ordonanță: potrivit expunerii, cade suspendarea compensațiilor la energie și probabil termenul de 5 ani pentru avansuri. Exproprierea pentru apărare și preluarea activelor în faliment rămân, iar efectele produse din 8 mai 2026 nu sunt reglementate.",
+      "headline": "Senatul abrogă art. III–XIV din OUG 38/2026, inclusiv suspendarea compensărilor la energie",
+      "summary": "Acum legea aprobă ordonanța, dar elimină articolele III–XIV. Dispar astfel suspendarea compensărilor la energie și oprirea fără termen a verificării ANRE. Rămân exproprierea extinsă la utilaje și dreptul statului de a prelua activele firmelor strategice în faliment.",
       "changes": [
         {
-          "title": "Plățile compensațiilor la energie nu mai sunt suspendate",
-          "text": "Legea de aprobare abrogă art. III–XIV din OUG 38/2026. Potrivit preambulului și expunerii, printre ele e suspendarea plăților compensațiilor la energie, care astfel nu se mai aplică.",
+          "title": "Verificarea ANRE nu mai e oprită fără termen",
+          "text": "Prin abrogarea art. III–XIV dispare art. 10¹ nou din OUG 27/2022 și OUG 6/2025. Verificarea ANRE nu mai e suspendată de drept pe toată durata unei urmăriri penale, nici când aceasta privește doar faptele.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. unic",
+          "article": "art. VI și VII din OUG 38/2026",
           "before": "Articol unic. -- Se aprobă Ordonanța de urgență a Guvernului nr.38/2026 pentru modificarea și completarea unor acte normative.",
           "after": "Articolele III - XIV se abrogă.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Nimic despre efectele produse din 8 mai 2026",
-          "text": "Art. III–XIV s-au aplicat din 8 mai 2026, dar legea nu spune ce se întâmplă cu efectele produse până la abrogare, de pildă cu plățile suspendate sau cu contractele prelungite.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. unic",
-          "before": "Articol unic. -- Se aprobă Ordonanța de urgență a Guvernului nr.38/2026 pentru modificarea și completarea unor acte normative.",
-          "after": "publicată în Monitorul Oficial al României, Partea I, nr. 393 din 8 mai 2026, cu următoarea modificare:",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Termenul de 5 ani pentru avansuri, probabil eliminat",
-          "text": "Inițial, OUG 57/2015 dădea până la 5 ani, în loc de 3, pentru justificarea avansurilor din contractele lungi. Acum modificarea pare să cadă odată cu art. III–XIV, dar textul nu o confirmă direct.",
+          "title": "Compensările la energie nu mai pot fi suspendate",
+          "text": "Ministerul Energiei și ANPIS pierd dreptul, introdus inițial, de a suspenda plata compensărilor până la un an. Prevederea cade odată cu art. III–XIV.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. unic",
-          "before": "Articol unic. -- Se aprobă Ordonanța de urgență a Guvernului nr.38/2026 pentru modificarea și completarea unor acte normative.",
-          "after": "Articolele III - XIV se abrogă.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Contractele de la Arhivele Militare nu mai sunt prelungite",
-          "text": "Potrivit expunerii, art. III–XIV prelungeau contractele personalului Arhivelor Militare până la 30.06.2027. Odată cu abrogarea, prelungirea nu mai are temei.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. unic",
-          "before": "Articol unic. -- Se aprobă Ordonanța de urgență a Guvernului nr.38/2026 pentru modificarea și completarea unor acte normative.",
-          "after": "Articolele III - XIV se abrogă.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Cad și regulile pentru pirotehnie și închiderea PNRR",
-          "text": "Tot prin abrogarea art. III–XIV cad, potrivit expunerii, regulile despre pirotehnie și flacăra deschisă și cele pentru închiderea PNRR. Textul nu arată ce prevedeau exact.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. unic",
+          "article": "art. VI și VII din OUG 38/2026",
           "before": "Articol unic. -- Se aprobă Ordonanța de urgență a Guvernului nr.38/2026 pentru modificarea și completarea unor acte normative.",
           "after": "Articolele III - XIV se abrogă.",
           "beforeAbsent": false,
@@ -101,78 +76,114 @@
       "remaining": {
         "problems": [
           {
-            "text": "Guvernul decide prin HG cine e operator strategic și când se expropriază",
+            "text": "Exproprierea pentru securitate națională cuprinde toate bunurile mobile și imobile ale activului funcțional",
             "major": true,
-            "article": "art. I pct. 1"
+            "article": "art. I pct. 7 (art. 5 alin. (12) din Legea 255/2010)"
           },
           {
-            "text": "Exproprierea poate cuprinde și bunuri mobile: utilaje, linii de producție",
+            "text": "Perimetrul exproprierii rezultă dintr-un acord la care proprietarul nu e parte",
             "major": true,
-            "article": "art. I pct. 1"
+            "article": "art. I pct. 7 (art. 5 alin. (12) din Legea 255/2010)"
           },
           {
-            "text": "Definiția activului funcțional e foarte largă și lasă mult la discreția Guvernului",
+            "text": "Regimul juridic al bunurilor mobile expropriate, public sau privat, rămâne neclar",
             "major": true,
-            "article": "art. I"
+            "article": "art. I pct. 5 (art. 5 alin. (1⁴) din Legea 255/2010)"
           },
           {
-            "text": "Despăgubirile pentru bunurile expropriate le estimează chiar expropriatorul",
+            "text": "Despăgubirea se bazează pe evaluatorul ales de expropriator",
             "major": true,
-            "article": "art. I"
+            "article": "art. I pct. 6 (art. 5 alin. (2¹) din Legea 255/2010)"
           },
           {
-            "text": "Statul preia prin HG active din faliment, la limite fixate prin memorandum",
+            "text": "Nu se precizează dacă se despăgubește și valoarea afacerii funcționale",
             "major": true,
-            "article": "art. II"
+            "article": "art. I pct. 6 (art. 5 alin. (2¹) din Legea 255/2010)"
           },
           {
-            "text": "Efectele produse de art. III–XIV din 8 mai 2026 rămân nereglementate",
+            "text": "Oferta statului în faliment se respinge doar la ofertă egală cu aceeași destinație",
             "major": true,
-            "article": "art. unic"
+            "article": "art. II pct. 2 (art. 7¹ alin. (2)-(3) din OUG 73/2025)"
           },
           {
-            "text": "Personalul Arhivelor Militare pierde prelungirea contractelor până la 30.06.2027",
+            "text": "O vânzare pe bucăți la preț mai mare nu justifică respingerea",
             "major": true,
-            "article": "art. unic"
+            "article": "art. II pct. 2 (art. 7¹ din OUG 73/2025)"
           },
           {
-            "text": "Nu e clar cine semnează acordul de cooperare și ce conține",
+            "text": "Obligația terțului de a păstra destinația nu are durată, conținut sau sancțiune",
+            "major": true,
+            "article": "art. 7¹–7³ din OUG 73/2025"
+          },
+          {
+            "text": "Creditorii pot primi mai puțini bani din cauza cercului restrâns de cumpărători",
+            "major": true,
+            "article": "art. II pct. 2"
+          },
+          {
+            "text": "Se derogă de la studiul de fezabilitate și de la art. 42 din Legea 500/2002",
             "major": false,
-            "article": "art. I"
+            "article": "art. I pct. 7"
+          },
+          {
+            "text": "Nu se spune cine decide respingerea propunerii statului",
+            "major": false,
+            "article": "art. 7¹ din OUG 73/2025"
+          },
+          {
+            "text": "Plafonul de preț și analizele sale nu se comunică creditorilor",
+            "major": false,
+            "article": "art. 7² și 7³ din OUG 73/2025"
+          },
+          {
+            "text": "Nu se precizează în capitalul cărei societăți intră activele aduse ca aport",
+            "major": false,
+            "article": "art. 7² și 7³ din OUG 73/2025"
           }
         ],
         "good": [
           {
-            "text": "Plățile compensațiilor la energie nu mai sunt suspendate",
+            "text": "Dispare suspendarea fără termen a verificării ANRE pe durata urmăririi penale",
             "major": true,
-            "article": "art. unic"
+            "article": "Articol unic (abrogă art. III–XIV)"
           },
           {
-            "text": "Probabil dispare termenul de 5 ani pentru justificarea avansurilor",
+            "text": "Dispare posibilitatea suspendării compensărilor la energie timp de un an",
             "major": true,
-            "article": "art. unic"
+            "article": "Articol unic (abrogă art. III–XIV)"
           },
           {
-            "text": "Preluarea activelor în faliment cere analiză prealabilă și aviz CSAT",
-            "major": false,
-            "article": "art. II"
+            "text": "Despăgubirea pentru expropriere poate fi contestată în instanță",
+            "major": true,
+            "article": "art. I pct. 6 (Legea 255/2010)"
           },
           {
-            "text": "Bunurile expropriate se evaluează pe baza raportului unui evaluator autorizat",
+            "text": "Lista bunurilor mobile expropriate se aprobă prin HG, cu aviz CSAT",
             "major": false,
-            "article": "art. I"
+            "article": "art. I pct. 5 (art. 5 alin. (1⁴) din Legea 255/2010)"
+          },
+          {
+            "text": "Plafonul de preț al statului cere testul operatorului privat prudent și analiză de concurență",
+            "major": false,
+            "article": "art. 7² și 7³ din OUG 73/2025"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:09:28.704Z"
+      "schema": 4,
+      "basis": {
+        "a": "3db078aeda563eeb",
+        "b": "df2704d25abada31",
+        "findings": "314dcacff2b86836",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:17:54.908Z"
     }
   ]
 }

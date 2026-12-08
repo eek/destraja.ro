@@ -1,37 +1,45 @@
 {
   "slug": "plx-8-2026",
   "billId": "PL-x 8/2026",
-  "updatedAt": "2026-10-29T12:25:44.355Z",
+  "updatedAt": "2026-11-30T16:19:24.079Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L581FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.3,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Statul poate scoate un partener (ex. Lukoil) dintr-un contract petrolier, iar ceilalți continuă fără licitație",
-      "summaryTlDr": "Scopul e legitim și urgent: ieșirea Lukoil, sancționat de SUA, din perimetrul Trident fără ca proiectul să se oprească. Textul este însă scris mult mai larg decât problema: Guvernul poate exclude un titular pe criteriul vag al „securității naționale”, fără reguli de despăgubire, iar art. 30 alin. (2¹) permite atribuirea directă, fără licitație, și în afara oricărui context de sancțiuni.",
+      "plainTitle": "Guvernul poate scoate un partener dintr-un contract petrolier, iar ceilalți pot continua fără licitație",
+      "summaryTlDr": "Scopul e legitim și a fost cu adevărat urgent: un titular sancționat iese din acord fără ca proiectul să se oprească. Dar OUG, aprobată ca atare, lasă o ușă permanentă: atribuire directă, fără licitație, pe cel mult durata întregului acord inițial, ori de câte ori un co-titular refuză condițiile propuse de ANRMPSG, chiar fără nicio legătură cu sancțiunile.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/00/8/se775.pdf",
       "source": "cdep.ro",
-      "riskScore": 5,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Statul poate scoate un partener sancționat (cazul Lukoil) dintr-un acord petrolier fără să oprească tot proiectul",
-      "summaryTlDr": "Este un răspuns legitim și urgent la sancțiunile americane împotriva Lukoil: proiectele petroliere cu mai mulți parteneri pot continua, în loc să fie reziliate. OUG lasă însă și o portiță permanentă: concesiuni pe resurse ale statului atribuite direct, fără concurs, ori de câte ori un partener refuză condițiile propuse de ANRMPSG.",
+      "plainTitle": "Statul poate scoate un partener sancționat dintr-un contract petrolier și poate da perimetrul celorlalți fără licitație",
+      "summaryTlDr": "Mecanismul de excludere a unui titular sancționat, prin hotărâre de Guvern cu aviz CSAT, este justificat de criza Lukoil–Trident. Totuși, noul art. 30 alin. (2^1) depășește acest pretext: permite atribuirea directă, fără licitație, ori de câte ori un titular refuză termenii propuși unilateral de ANRMPSG, inclusiv în situații fără legătură cu securitatea națională.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
+        "agy": 6,
+        "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,83 +47,95 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; riscurile din Legea petrolului rămân",
-      "summary": "Senatul a aprobat ordonanța neschimbată; s-au adăugat doar data și numărul Monitorului Oficial. Rămân aceleași riscuri: Guvernul poate scoate un titular din acord pe motive de securitate, fără despăgubire clară, și poate da perimetrul direct, fără licitație.",
+      "headline": "Senatul a aprobat ordonanța fără modificări: riscurile din Legea petrolului rămân",
+      "summary": "Senatul a aprobat ordonanța exact cum a dat-o Guvernul. S-au schimbat doar formula de adoptare și trimiterea la Monitorul Oficial. Rămân denunțarea acordurilor pe motive vagi de securitate națională și atribuirea directă a perimetrelor, fără licitație.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Guvernul poate exclude un titular prin HG, pe motive de securitate nedetaliate",
+            "text": "Perimetrul poate fi atribuit direct, fără licitație, dacă un titular refuză actul adițional",
             "major": true,
-            "article": "art. 3¹ alin. (2)-(3)"
+            "article": "art. 30 alin. (2^1)"
           },
           {
-            "text": "Titularul exclus nu e audiat și nu are regim de despăgubire",
+            "text": "Acordul atribuit direct poate dura cât acordul inițial întreg: prelungire ascunsă",
             "major": true,
-            "article": "art. 3¹ alin. (2)-(3)"
+            "article": "art. 30 alin. (2^1)"
           },
           {
-            "text": "Control judiciar restrâns: actele de securitate națională se atacă doar pentru exces de putere",
+            "text": "Termenii propuși de ANRMPSG nu au criterii, termen de răspuns sau cale de contestare",
             "major": true,
-            "article": "art. 3¹ alin. (2)-(3)"
+            "article": "art. 30 alin. (2^1)"
           },
           {
-            "text": "Tăcerea sau refuzul în 30 de zile duce la încetarea concesiunii",
+            "text": "Acordul poate fi denunțat unilateral pe criteriul vag al securității naționale",
             "major": true,
-            "article": "art. 3¹ alin. (4)"
+            "article": "art. 3^1 alin. (2)-(3)"
           },
           {
-            "text": "Neclar dacă refuzul unui titular stinge toată concesiunea sau doar participarea lui",
+            "text": "Tăcerea sau refuzul în 30 de zile duc automat la încetarea concesiunii",
             "major": true,
-            "article": "art. 3¹ alin. (4)"
+            "article": "art. 3^1 alin. (4)"
           },
           {
-            "text": "Nu se spune cum se redistribuie cota exclusului și dacă se plătește",
+            "text": "Neclar dacă încetează toată concesiunea când doar un co-titular refuză continuarea",
             "major": true,
-            "article": "art. 3¹ alin. (5)"
+            "article": "art. 3^1 alin. (4)"
           },
           {
-            "text": "Preluarea gratuită de un titular de stat riscă ajutor de stat și expropriere indirectă",
+            "text": "Data ieșirii titularului exclus se fixează prin HG fără limită, posibil retroactiv",
             "major": true,
-            "article": "art. 3¹ alin. (5)"
+            "article": "art. 3^1 alin. (3)"
           },
           {
-            "text": "Neclar cine preia obligațiile de mediu și de abandonare ale exclusului",
+            "text": "Nu spune ce devin cota, garanțiile, refacerea mediului și datele geologice",
             "major": true,
-            "article": "art. 3¹ alin. (5)"
+            "article": "art. 3^1"
           },
           {
-            "text": "Atribuire directă a unui nou acord, fără concurs public de ofertă",
+            "text": "Nicio despăgubire prevăzută pentru titularul exclus din acord",
             "major": true,
-            "article": "art. 30 alin. (2¹)"
+            "article": "art. 3^1"
           },
           {
-            "text": "Declanșator: simplul refuz al termenilor fixați unilateral de ANRMPSG, fără criterii în lege",
-            "major": true,
-            "article": "art. 30 alin. (2¹)"
-          },
-          {
-            "text": "Regula e permanentă și se aplică oricărui acord în explorare, nu doar sancțiunilor",
-            "major": true,
-            "article": "art. 30 alin. (2¹)"
-          },
-          {
-            "text": "Notificarea nu trebuie să conțină condițiile actului adițional propus",
+            "text": "„Denunțarea parțială” nu e definită; poate viza și o parte din perimetru",
             "major": false,
-            "article": "art. 3¹ alin. (4)"
+            "article": "art. 3^1 alin. (2)"
+          },
+          {
+            "text": "Actul adițional de continuare nu are criterii pentru lucrări sau garanții",
+            "major": false,
+            "article": "art. 3^1 alin. (5)"
           }
         ],
-        "good": [],
+        "good": [
+          {
+            "text": "Denunțarea cere propunerea ANRMPSG, avizul CSAT și hotărâre de Guvern",
+            "major": false,
+            "article": "art. 3^1 alin. (2)-(3)"
+          },
+          {
+            "text": "Titularii rămași pot continua acordul prin act adițional aprobat prin HG",
+            "major": false,
+            "article": "art. 3^1 alin. (4)-(5)"
+          }
+        ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:21:28.910Z"
+      "schema": 4,
+      "basis": {
+        "a": "a9dc700d49e8b041",
+        "b": "77f66ac150b5b9af",
+        "findings": "8ac16a2faa5b83fd",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:04:42.274Z"
     }
   ]
 }

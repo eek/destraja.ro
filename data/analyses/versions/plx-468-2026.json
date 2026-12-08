@@ -1,37 +1,45 @@
 {
   "slug": "plx-468-2026",
   "billId": "PL-x 468/2026",
-  "updatedAt": "2026-10-29T12:46:53.889Z",
+  "updatedAt": "2026-12-02T12:27:39.216Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L268FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.3,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Impozit local redus sau zero pentru vehiculele care mută stupii în pastoral",
-      "summaryTlDr": "Măsură mică și rezonabilă pentru un sector lovit de mortalități și de importuri ieftine: vehiculele folosite doar la mutatul stupilor pot fi scutite de impozitul local, ca utilajele agricole. Riscul e tehnic, nu politic: dacă definiția rămâne vagă, scutirea e fie greu de obținut, fie ușor de folosit și pentru camioane obișnuite.",
+      "plainTitle": "Primăriile ar putea scuti de impozit camioanele cu care apicultorii mută stupii",
+      "summaryTlDr": "Lege mică, de sprijin pentru stupăritul pastoral, fără capcane. Nu dă o scutire automată, ci le permite consiliilor locale să scutească sau să reducă impozitul pentru vehiculele folosite doar la transportul stupilor. Riscul real e o definiție greu de verificat, nu un efect dăunător.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/60/8/se517.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Primăriile vor putea scuti de impozit vehiculele care mută stupii în pastoral",
-      "summaryTlDr": "Lege benignă și utilă pentru apicultori, dar timidă: nu scutește automat pe nimeni, ci doar le permite consiliilor locale să acorde scutirea sau reducerea. Punctele slabe sunt condiția «omologate în acest sens de RAR» și faptul că textul nu cere ca proprietarul să fie apicultor.",
+      "plainTitle": "Primăriile vor putea scuti de impozit camioanele care mută stupii între zonele de cules",
+      "summaryTlDr": "Este o lege mică, benignă și utilă: nu obligă pe nimeni și nu introduce taxe sau sancțiuni, ci le dă consiliilor locale voie să scutească sau să reducă impozitul pentru vehiculele folosite exclusiv la transportul stupilor. Riscurile reale sunt de redactare și de aplicare (omologarea RAR, dovada utilizării «exclusive», ajutorul de stat pentru firme), nu de fond.",
       "scores": {
         "agy": 2,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,130 +47,104 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Scutirea pentru vehiculele cu stupi trece în Codul fiscal, dar o decide fiecare consiliu local",
-      "summary": "Inițial, scutirea stătea în Legea apiculturii și trimitea la condiții care nu existau. Acum e în Codul fiscal și poate fi aplicată, posibil și altor vehicule decât autovehiculele, dar doar dacă primăria o aprobă prin hotărâre de consiliu local.",
+      "headline": "Scutirea pentru vehiculele care transportă stupi trece în Codul fiscal, dar o acordă doar consiliul local",
+      "summary": "Inițial, scutirea era promisă în Legea apiculturii fără un mecanism real de aplicare. Acum e în Codul fiscal, ca facilitate pe care consiliul local o poate acorda vehiculelor omologate de RAR pentru transportul stupilor. Textul e aplicabil, dar facilitatea nu mai e garantată.",
       "changes": [
         {
-          "title": "Scutirea trece din Legea apiculturii în Codul fiscal",
-          "text": "Inițial, art. 17³ nou din Legea apiculturii acorda scutirea «în condițiile legii», condiții stabilite nicăieri. Acum devine lit. f) la art. 469 alin. (2) din Codul fiscal și poate fi aplicată.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 469 alin. (2) lit. f) din Codul fiscal",
-          "before": "LEGE pentru completarea Legea apiculturii nr. 383/2013",
-          "after": "pentru completarea art.469 alin.(2) din Legea nr. 227/2015 privind Codul fiscal",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Scutirea nu mai e automată, decide consiliul local",
-          "text": "Inițial, vehiculele «beneficiază de scutire». Acum art. 469 alin. (2) doar permite consiliului local să scutească sau să reducă impozitul, deci suma diferă de la o localitate la alta.",
+          "title": "Scutirea devine facultativă, la decizia consiliului local",
+          "text": "Inițial, autovehiculele „beneficiază de scutire”. Acum, prin includerea în art. 469 alin. (2) din Codul fiscal, scutirea sau reducerea se acordă doar dacă primăria adoptă o hotărâre.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 469 alin. (2) din Codul fiscal",
+          "article": "art. unic",
           "before": "(2) Autovehiculele prevăzute la alin.(1) beneficiază de scutire de la plata impozitului pe mijloacele de transport, în condițiile legii.",
           "after": "La articolul 469 alineatul (2) din Legea nr. 227/2015 privind Codul fiscal",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Pot intra și alte vehicule, nu doar autovehiculele",
-          "text": "Inițial erau vizate doar «autovehiculele». Acum lit. f) vorbește de «mijloacele de transport specializate», formulare care poate cuprinde și remorcile sau pavilioanele apicole pe remorcă.",
-          "effect": "mai_bine",
+          "title": "Condiție nouă: omologare de către RAR pentru transportul stupilor",
+          "text": "Inițial era cerută omologarea și înregistrarea „ca atare”. Acum sunt vizate mijloacele de transport „specializate”, omologate în acest sens de Registrul Auto Român și folosite exclusiv pentru stupi.",
+          "effect": "neutru",
           "major": true,
-          "article": "art. 469 alin. (2) lit. f) din Codul fiscal",
-          "before": "(1) Autovehiculele utilizate exclusiv pentru transportul stupilor în pastoral",
-          "after": "mijloacele de transport specializate pentru transportul stupilor în pastoral",
+          "article": "art. unic",
+          "before": "(1) Autovehiculele utilizate exclusiv pentru transportul stupilor în pastoral, omologate și înregistrate ca atare, apicole, constituie mijloace de transport utilizate în activitatea agricolă-apicolă.",
+          "after": "„f) mijloacele de transport specializate pentru transportul stupilor în pastoral, astfel cum sunt omologate în acest sens de Registrul Auto Român, folosite exclusiv pentru transportul stupilor în pastoral.”",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Omologarea pentru stupi o face Registrul Auto Român",
-          "text": "Inițial se cerea doar ca vehiculele să fie «omologate și înregistrate ca atare». Acum lit. f) precizează că omologarea în acest scop e cea făcută de Registrul Auto Român.",
-          "effect": "neutru",
+          "title": "Prevederea trece din Legea apiculturii în Codul fiscal",
+          "text": "Noul art. 17³ din Legea nr. 383/2013, cu o scutire „în condițiile legii” fără trimitere concretă, e înlocuit de lit. f) la art. 469 alin. (2) din Codul fiscal, cu bază legală clară.",
+          "effect": "mai_bine",
           "major": false,
-          "article": "art. 469 alin. (2) lit. f) din Codul fiscal",
-          "before": "omologate și înregistrate ca atare",
-          "after": "astfel cum sunt omologate în acest sens de Registrul Auto Român",
+          "article": "art. unic",
+          "before": "După articolul 17² din Legea apiculturii nr. 383/2013 publicată în Monitorul Oficial al României, Partea I, nr. 14 din 9 ianuarie 2014, cu modificările și completările ulterioare, se introduce un nou articol, art.17³, cu următorul cuprins:",
+          "after": "după litera e) se introduce o nouă literă, lit.f), cu următorul cuprins:",
           "beforeAbsent": false,
           "afterAbsent": false
-        },
-        {
-          "title": "Dispare declararea vehiculelor ca mijloace agricol-apicole",
-          "text": "Art. 17³ alin. (1) le declara «mijloace de transport utilizate în activitatea agricolă-apicolă». Acum lit. f) doar le enumeră printre vehiculele pentru care se poate acorda facilitatea.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 17³ alin. (1) din Legea nr. 383/2013",
-          "before": "constituie mijloace de transport utilizate în activitatea agricolă-apicolă",
-          "after": null,
-          "beforeAbsent": false,
-          "afterAbsent": true
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Scutirea e opțională; apicultori din localități diferite pot plăti impozite diferite",
+            "text": "RAR poate să nu aibă o categorie distinctă de omologare pentru transportul stupilor",
             "major": true,
-            "article": "art. 469 alin. (2) lit. f) din Codul fiscal"
+            "article": "art. unic"
           },
           {
-            "text": "Categoria de omologare RAR cerută poate lipsi din cartea de identitate a vehiculului",
+            "text": "Facilitatea e facultativă, deci apicultorii vor fi tratați diferit de la o primărie la alta",
             "major": true,
-            "article": "art. 469 alin. (2) lit. f) din Codul fiscal"
+            "article": "art. unic"
           },
           {
-            "text": "La vehiculele mici, omologarea poate costa mai mult decât impozitul economisit",
-            "major": true,
-            "article": "art. 469 alin. (2) lit. f) din Codul fiscal"
-          },
-          {
-            "text": "Nu se spune cum se dovedește folosirea exclusivă pentru transportul stupilor",
+            "text": "Folosirea „exclusiv” pentru stupi e greu de dovedit; nu există o listă de documente",
             "major": false,
-            "article": "art. 469 alin. (2) lit. f) din Codul fiscal"
+            "article": "art. unic"
           },
           {
-            "text": "Numerotare neconcordantă: Camera vorbește de lit. e), Senatul introduce lit. f)",
+            "text": "Lipsesc estimarea numărului de vehicule și fișa financiară",
             "major": false,
-            "article": "art. 469 alin. (2) din Codul fiscal"
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Facilitatea stă acum în Codul fiscal, locul potrivit pentru scutiri de impozit",
+            "text": "Clarifică dreptul vehiculelor apicole la facilitate, chiar dacă nu sunt tractoare",
             "major": true,
-            "article": "art. 469 alin. (2) lit. f) din Codul fiscal"
+            "article": "art. unic"
           },
           {
-            "text": "Sunt vizate mijloacele de transport specializate, nu doar autovehiculele",
-            "major": true,
-            "article": "art. 469 alin. (2) lit. f) din Codul fiscal"
-          },
-          {
-            "text": "Registrul Auto Român e numit clar ca autoritate care omologhează vehiculele",
+            "text": "Bază legală clară în Codul fiscal, în lista facilităților locale existente",
             "major": false,
-            "article": "art. 469 alin. (2) lit. f) din Codul fiscal"
+            "article": "art. unic"
           },
           {
-            "text": "Nu creează obligații, taxe sau sancțiuni noi pentru cetățeni ori firme",
+            "text": "Impact bugetar limitat, decis de fiecare consiliu local după propriile resurse",
             "major": false,
-            "article": "articol unic"
+            "article": "art. unic"
           },
           {
-            "text": "Impact bugetar mic, doar pe bugetele locale care aleg să acorde facilitatea",
+            "text": "Numerotare corectă: lit. f), fără a refolosi lit. e) abrogată",
             "major": false,
-            "article": "articol unic"
+            "article": "art. unic"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 6,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:43:50.745Z"
+      "schema": 4,
+      "basis": {
+        "a": "c3029ecb5e7c232f",
+        "b": "6f07e717516a9f85",
+        "findings": "45d22e2ca8b13d4b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:27:39.216Z"
     }
   ]
 }

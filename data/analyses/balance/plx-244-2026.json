@@ -1,206 +1,237 @@
 {
   "slug": "plx-244-2026",
   "billId": "PL-x 244/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-23T09:56:28.630Z",
-  "inputHash": "8a1e4c7c4b74",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:50:35.638Z",
+  "inputHash": "fbb19b61db95",
   "riskScore": 8,
-  "summary": "Un scop util în teorie, dar stricat în ansamblu de mecanisme abuzive care permit primarilor să impună tăieri și amânări de datorii fără acordul consiliilor locale și al creditorilor.",
+  "input": {
+    "textChars": 63519,
+    "memoChars": 4024,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege cu mecanisme utile pentru continuitatea serviciilor locale, dar cu mai multe dezechilibre grave privind drepturile creditorilor și controlul deciziilor bugetare, care necesită o revizuire substanțială.",
   "good": [
     {
-      "text": "Salariile angajaților primăriei nu sunt blocate automat la executare și trebuie plătite prin plan cel puțin cât s-ar recupera prin executare silită.",
-      "article": "art. 25 alin. (3), art. 23 alin. (2)",
+      "text": "Planul trebuie să cuprindă măsuri concrete pentru menținerea serviciilor publice locale, astfel încât redresarea financiară să țină cont de nevoile comunității.",
+      "article": "art. 23 alin. (1) lit. l)",
+      "quote": "măsurile de asigurarea a serviciilor publice de interes local.",
+      "weight": 3
+    },
+    {
+      "text": "Salariile au un minim de recuperare raportat la alternativele legale, iar executarea lor nu se suspendă automat; planul trebuie să prevadă informarea și consultarea reprezentanților salariaților.",
+      "article": "art. 5 alin. (2); art. 23 alin. (1) lit. h) și alin. (2); art. 25 alin. (3)",
       "quote": "Prin excepție de la prevederile alin.(1), executarea silită a creanțelor salariale nu este suspendată de drept.",
       "weight": 3
     },
     {
-      "text": "Toate primăriile aflate în concordat sau criză financiară apar într-un registru public, actualizat permanent pe site-ul Ministerului Finanțelor.",
-      "article": "art. 11 alin. (1)",
+      "text": "Accesul la procedură și planul cer analize despre cauzele dificultății, patrimoniu, venituri, cheltuieli și perspectivele redresării, oferind o bază verificabilă pentru decizie.",
+      "article": "art. 8 alin. (2)-(3); art. 23 alin. (1); art. 29 alin. (2) pct. A lit. e)-f)",
+      "quote": "bugetul de venituri și cheltuieli și fluxurile financiare estimate ale debitorului pe durata planului de restructurare",
+      "weight": 3
+    },
+    {
+      "text": "Judecătorul verifică trimestrial procedura, creditorii primesc rapoarte, iar consiliul poate cere informații. Netransmiterea informațiilor necesare raportării prezumă eșecul planului.",
+      "article": "art. 12; art. 13 lit. f)-i); art. 33 alin. (3)-(5)",
+      "quote": "Judecătorul-sindic, trimestrial, analizează și ia act de stadiul procedurii, în baza rapoartelor întocmite de administratorul concordatar",
+      "weight": 3
+    },
+    {
+      "text": "Creditorii pot cere închiderea pentru neplată sau pierderi fără perspective de redresare. La eșec, reducerile dispar, iar creditorii pot recupera și accesoriile suspendate prin plan.",
+      "article": "art. 44 alin. (1) lit. b)-e) și alin. (2)",
+      "quote": "eventualele creanțe reduse renasc la data pronunțării hotărârii de închidere a procedurii, diminuate ca urmare a plăților efectuate",
+      "weight": 3
+    },
+    {
+      "text": "Creanțele fictive sau greșit înscrise pot fi corectate în apel ori prin contestație specială; instanța poate cere restituirea plăților necuvenite și, în anumite cazuri, revoca omologarea.",
+      "article": "art. 7 alin. (2); art. 31",
+      "quote": "restituirea plăților deja efectuate pentru achitarea unei creanțe inexistente sau fictive sau peste cuantumul datorat.",
+      "weight": 3
+    },
+    {
+      "text": "Suspendarea executărilor permite organizarea colectivă a plăților și protejează temporar funcționarea administrației; suspendarea prescripției păstrează dreptul creditorilor de a cere ulterior executarea.",
+      "article": "art. 25 alin. (1); art. 30 alin. (1)",
+      "quote": "Pe parcursul duratei suspendării se va suspenda și cursul prescripției dreptului de a cere executarea silită.",
+      "weight": 2
+    },
+    {
+      "text": "Creanțele sunt verificate și comunicate creditorilor, care pot cere corectarea lor; orice persoană interesată poate contesta tabelul preliminar în fața judecătorului.",
+      "article": "art. 19-22",
+      "quote": "Împotriva tabelului preliminar al creanțelor orice persoană interesată poate formula contestație în termen de 7 zile",
+      "weight": 2
+    },
+    {
+      "text": "Registrul public și publicarea hotărârilor de deschidere și omologare permit locuitorilor și furnizorilor să afle că administrația este în procedură.",
+      "article": "art. 10 alin. (3); art. 11 alin. (1); art. 18 alin. (4); art. 24; art. 29 alin. ",
       "quote": "Acest registru are caracter de document public, se publică și se actualizează permanent pe pagina de internet a Ministerului Finanțelor.",
       "weight": 2
     },
     {
-      "text": "Judecătorul verifică trimestrial respectarea planului, iar dacă primarul nu trimite datele financiare în 15 zile, planul se consideră automat eșuat.",
-      "article": "art. 33 alin. (5), art. 12 alin. (2)",
-      "quote": "Necomunicarea informațiilor se prezumă că reprezintă eșuarea planului de restructurare.",
+      "text": "În interiorul fiecărei categorii sau subcategorii, creditorii trebuie tratați egal și proporțional; un tratament mai slab față de ceilalți cere acordul expres al creditorului.",
+      "article": "art. 29 alin. (2) pct. A lit. b), alin. (3) și alin. (4) lit. c)",
+      "quote": "creditorii din aceeași categorie de creanțe sunt tratați în mod egal și proporțional cu creanța lor",
       "weight": 2
     },
     {
-      "text": "Entitățile controlate de primărie nu pot vota planul decât dacă acesta le reduce datoria, limitând voturile favorabile fabricate de debitor.",
-      "article": "art. 28 alin. (7)",
-      "quote": "sunt controlați ori se află sub control comun cu debitorul unitatea administrativ-teritorială pot participa la ședință, dar pot vota cu privire la planul de restructurare doar în cazul în care acesta le acordă mai puțin decât creanța solicitată.",
+      "text": "Planul poate fi adaptat la venituri și datorii noi, cu reluarea votului și aprobarea instanței; creditorii pot cere modificări sau aderarea și pot contesta refuzul ori lipsa răspunsului.",
+      "article": "art. 27 alin. (3); art. 34-35; art. 37-42",
+      "quote": "Modificarea planului va trebui să fie omologată de judecătorul-sindic, dispozițiile art.29 fiind aplicabile corespunzător.",
       "weight": 2
     },
     {
-      "text": "O primărie care a eșuat într-un concordat nu mai poate folosi procedura timp de 3 ani, împiedicând amânarea la nesfârșit a datoriilor.",
-      "article": "art. 8 alin. (1)",
-      "quote": "cu excepția debitorului care în cei 3 ani anteriori depunerii cererii de deschidere a procedurii colective a concordatului a mai beneficiat de procedura concordatului preventiv a cărei îndeplinire a eșuat.",
+      "text": "Planul are o durată de 36 de luni, prelungibilă cu 12 luni, și impune plata a minimum 10% din creanțele afectate în primul an; modificările nu pot reporni durata maximă.",
+      "article": "art. 23 alin. (5); art. 34 alin. (1)",
+      "quote": "În primul an este obligatorie plata a minimum 10% din valoarea creanțelor afectate prin concordat.",
       "weight": 2
     },
     {
-      "text": "Oricare creditor poate contesta creanțele fictive sau înscrise prin fals, iar instanța poate anula planul și obliga la restituirea plăților necuvenite.",
-      "article": "art. 31 alin. (1)-(2), art. 7 alin. (2)",
-      "quote": "admiterea apelului și infirmarea în parte a planului de restructurare și, dacă este cazul, restituirea plăților deja efectuate pentru achitarea unor creanțe inexistente sau fictive sau peste cuantumul datorat;",
+      "text": "Planul omologat nu poate modifica drepturile creditorilor declarați neafectați; motivele excluderii lor trebuie prezentate în plan și verificate de judecător.",
+      "article": "art. 23 alin. (1) lit. d); art. 29 alin. (2) pct. A lit. h); art. 33 alin. (2)",
+      "quote": "Planul de restructurare omologat nu va produce niciun efect cu privire la creditorii neafectați de prevederile acestuia.",
       "weight": 2
     },
     {
-      "text": "Dacă primăria nu depune planul în 90 de zile (plus o singură prelungire de 45 de zile), creditorii își recapătă dreptul de a o executa silit.",
-      "article": "art. 25 alin. (4)-(5)",
-      "quote": "creditorii ale căror executări silite au fost suspendate pot trece la executarea silită a debitorului.",
+      "text": "Administratorul trebuie să fie practician activ, cu asigurare profesională valabilă; onorariul trebuie motivat și este stabilit de judecător potrivit criteriilor legale indicate.",
+      "article": "art. 14; art. 17 alin. (2) lit. b)",
+      "quote": "Onorariul administratorului concordatar desemnat se solicită motivat de către practicianul în insolvență, se stabilește de judecătorul-sindic",
       "weight": 2
     },
     {
-      "text": "Deși primarul propune practicianul în insolvență, onorariul plătit din bani publici este stabilit de judecător după criterii legale, limitând abuzurile.",
-      "article": "art. 14",
-      "quote": "Onorariul administratorului concordatar desemnat se solicită motivat de către practicianul în insolvență, se stabilește de judecătorul-sindic, cu respectarea criteriilor prevăzute la art.35 din Ordonanța de urgență a Guvernului nr.46/2013",
-      "weight": 1
+      "text": "Un concordat eșuat împiedică accesul la o nouă procedură timp de trei ani, limitând repetarea suspendărilor după planuri nereușite.",
+      "article": "art. 8 alin. (1); art. 17 alin. (2) lit. c)",
+      "quote": "în cei 3 ani anteriori depunerii cererii de deschidere a procedurii colective a concordatului a mai beneficiat de procedura concordatului preventiv a cărei îndeplinire a eșuat.",
+      "weight": 2
     },
     {
-      "text": "Cât timp executările silite sunt suspendate, nu curge prescripția, deci creditorii nu își pierd dreptul de a-și recupera banii din cauza trecerii timpului.",
-      "article": "art. 25 alin. (1), art. 30 alin. (1)",
-      "quote": "Pe parcursul duratei suspendării se va suspenda și cursul prescripției dreptului de a cere executarea silită.",
-      "weight": 1
-    },
-    {
-      "text": "Creditorii cu cel puțin 30% din creanțele afectate pot convoca adunări, pot propune teme pe ordinea de zi și pot vota rapid prin corespondență electronică.",
-      "article": "art. 15 alin. (1), art. 16 alin. (1)",
-      "quote": "Convocarea creditorilor se realizează de către administratorul concordatar sau la solicitarea unuia sau creditorilor care dețin cel puțin 30% din valoarea totală a creanțelor afectate de planul de restructurare.",
-      "weight": 1
-    },
-    {
-      "text": "Furnizorii cu facturi neplătite născute după aprobarea planului pot cere includerea în acesta și pot contesta în instanță un eventual refuz.",
-      "article": "art. 39 alin. (1), art. 42 alin. (1)",
-      "quote": "Creditorii care dețin creanțe născute după data omologării planului de restructurare și neachitate la scadență pot solicita aderarea la planul de restructurare",
+      "text": "Intrarea în procedură nu schimbă automat clasificarea riscului de credit și calculul provizioanelor; regulile prudențiale continuă să se aplice.",
+      "article": "art. 9 alin. (2)",
+      "quote": "nu determină de drept modificarea clasificării expunerilor debitorului și a calculului de provizion, cadrele de reglementare prudențială rămânând aplicabile.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Judecătorul este obligat să aprobe planul chiar dacă nicio categorie de creditori nu l-a votat, impunând unilateral tăieri și amânări de datorii tuturor.",
-      "article": "art. 29 alin. (2) pct. B, art. 27 alin. (6), art. 33 alin. (2)",
+      "text": "Planul poate impune reduceri definitive și amânări de plată chiar dacă toți creditorii votează împotrivă: omologarea nu cere niciun prag alternativ de susținere.",
+      "article": "art. 27 alin. (6); art. 29 alin. (2) pct. B; art. 33 alin. (1)-(2); art. 44 alin",
       "quote": "dacă nu este îndeplinită condiția de la pct.A lit.a), judecătorul-sindic va admite cererea de omologare dacă sunt îndeplinite condițiile prevăzute la pct.A lit.b)-h).",
       "weight": 3
     },
     {
-      "text": "Definiția tratamentului echitabil omite garanția că creditorii disidenți primesc măcar cât la executare silită; o categorie întreagă poate fi tăiată sever.",
-      "article": "art. 29 alin. (4)",
-      "quote": "Tratamentul corect și echitabil se verifică raportat la valoarea tuturor creanțelor de la aceeași dată, atât afectate, cât si neafectate astfel încât:",
+      "text": "Creditorii nesalariali nu au garantată recuperarea minimului accesibil într-o alternativă legală realistă; lipsesc și reguli concrete care să protejeze prioritatea între categorii.",
+      "article": "art. 3 pct. 4; art. 23 alin. (2); art. 29 alin. (2)-(4)",
+      "quote": "niciun creditor nu primește mai mult decât cuantumul creanțelor sale;",
       "weight": 3
     },
     {
-      "text": "Cine nu votează în termen este considerat de acord cu planul, iar la dosar ajunge dovada trimiterii, nu a primirii; firmele pot pierde bani fără să știe.",
-      "article": "art. 27 alin. (4), art. 29 alin. (1) lit. b)",
-      "quote": "Abținerea și orice condiționare a votului se consideră vot împotriva planului. Creditorul care nu își exercită dreptul de vot asupra planului de restructurare în termenul stabilit se consideră că a aprobat tacit planul de restructurare.",
+      "text": "Lipsa votului înseamnă aprobare, deși abținerea expresă înseamnă respingere. Cum poate fi suficientă dovada trimiterii planului, acordul poate fi prezumat fără dovada primirii.",
+      "article": "art. 23 alin. (6); art. 27 alin. (4); art. 29 alin. (1) lit. b)",
+      "quote": "Creditorul care nu își exercită dreptul de vot asupra planului de restructurare în termenul stabilit se consideră că a aprobat tacit planul de restructurare.",
       "weight": 3
     },
     {
-      "text": "Chiar dacă consiliul local sau județean respinge procedura, primarul o poate declanșa singur prin dispoziție, ocolind controlul democratic asupra bugetului.",
-      "article": "art. 10 alin. (2), art. 17 alin. (2) lit. d)",
-      "quote": "Refuzul autorității deliberative de a adopta hotărârea potrivit alin.(1) nu împiedică ordonatorul principal de credite să introducă cererea pentru deschiderea procedurii concordatului preventiv. În acest caz, ordonatorul principal de credite va emite dispoziția privind declanșarea procedurii concordatului preventiv.",
-      "weight": 3
-    },
-    {
-      "text": "Toate executările silite și dobânzile se suspendă automat, iar legea interzice ridicarea suspendării, contrazicând chiar atribuția judecătorului de la art. 12.",
-      "article": "art. 25 alin. (1)-(2) și (7), art. 12 alin. (1) lit. f)",
+      "text": "Executările sunt suspendate inițial inclusiv pentru creanțe neafectate, cu excepția salariilor. Interdicția ridicării suspendării contrazice atribuția judecătorului și împiedică protecția adaptată prejudiciului.",
+      "article": "art. 12 alin. (1) lit. f); art. 25 alin. (1)-(3); art. 30 alin. (1)",
       "quote": "Pe parcursul perioadei prevăzute la alin.(1) nu se va putea dispune ridicarea măsurii suspendării.",
       "weight": 3
     },
     {
-      "text": "Până la aprobarea planului, furnizorii nu pot suspenda sau rezilia contractele pentru facturi neplătite, riscând să intre ei înșiși în faliment.",
+      "text": "Se suspendă și procesele pentru salarii sau creanțe neafectate de plan; reluarea lor este prevăzută doar la eșec. Creditorii cu datorii contestate pot rămâne fără judecarea pretențiilor.",
+      "article": "art. 22 alin. (2); art. 23 alin. (3); art. 44 alin. (2); art. 46 alin. (2)",
+      "quote": "De la data deschiderii prezentei proceduri toate acțiunile judiciare pentru realizarea creanțelor asupra averii debitorului se suspendă de drept",
+      "weight": 3
+    },
+    {
+      "text": "Omologarea se judecă fără dezbatere contradictorie cu creditorii, în maximum zece zile; respingerea este restrânsă la nelegalități neremediate, slăbind verificarea efectivă a unui plan impus.",
+      "article": "art. 6 alin. (4); art. 29 alin. (2) pct. A lit. f) și alin. (5)",
+      "quote": "Judecătorul-sindic, dacă consideră că sunt necesare explicații suplimentare sau măsuri de remediere a planului de restructurare, poate să citeze debitorul și/sau administratorul concordatar.",
+      "weight": 3
+    },
+    {
+      "text": "Deschiderea, omologarea și prelungirile nu pot fi suspendate în apel, iar contestația specială nu oprește planul; acesta poate produce efecte greu de reparat înaintea controlului definitiv.",
+      "article": "art. 6 alin. (7); art. 18 alin. (5); art. 25 alin. (6); art. 29 alin. (7); art. ",
+      "quote": "hotărârea de admitere a cererii de omologare a planului de restructurare nu va putea fi suspendată.",
+      "weight": 3
+    },
+    {
+      "text": "Executivul local poate cere procedura împotriva refuzului consiliului și alege practicianul plătit de UAT. Lipsesc o selecție comparativă expresă și garanții specifice împotriva favoritismului.",
+      "article": "art. 10 alin. (2); art. 12 alin. (1) lit. b); art. 14; art. 17 alin. (2) lit. b)",
+      "quote": "Refuzul autorității deliberative de a adopta hotărârea potrivit alin.(1) nu împiedică ordonatorul principal de credite să introducă cererea pentru deschiderea procedurii concordatului preventiv.",
+      "weight": 3
+    },
+    {
+      "text": "Valoarea voturilor poate fi influențată prin includerea creanțelor litigioase, împărțiri flexibile în subcategorii și voturile creditorilor controlați de UAT; „creditorii indispensabili” nu sunt definiți.",
+      "article": "art. 23 alin. (3); art. 28 alin. (2)-(7); art. 29 alin. (3)",
+      "quote": "Creanțele în litigiu vor avea drept de vot cu valoarea inclusă în planul de restructurare.",
+      "weight": 3
+    },
+    {
+      "text": "Până la omologare, furnizorii trebuie să continue contractele în pofida facturilor vechi neachitate. Lipsesc o excepție pentru propria dificultate gravă și o garanție specifică pentru prestațiile noi.",
       "article": "art. 26 alin. (1)",
-      "quote": "Până la omologarea planului de restructurare, creditorii nu pot refuza executarea contractelor în derulare, nu pot rezilia, executa în mod anticipat sau modifica aceste contracte în detrimentul debitorului, pentru creanțe născute anterior intervenirii suspendării executării, exclusiv pentru neplata creanțelor.",
+      "quote": "creditorii nu pot refuza executarea contractelor în derulare, nu pot rezilia, executa în mod anticipat sau modifica aceste contracte în detrimentul debitorului",
       "weight": 3
     },
     {
-      "text": "Instanța aprobă planul în 10 zile fără să citeze creditorii și îl poate respinge doar pentru nelegalitate, fără a putea cenzura condițiile abuzive.",
-      "article": "art. 29 alin. (5)",
-      "quote": "Cererea de omologare a planului de restructurare poate fi respinsă exclusiv pentru motive de legalitate și doar în situația în care măsurile de remediere a planului de restructurare dispuse din oficiu de către judecătorul-sindic nu sunt duse la îndeplinire",
-      "weight": 3
-    },
-    {
-      "text": "Hotărârile de deschidere, prelungire și aprobare a planului nu pot fi suspendate în apel, deci produc efecte imediate asupra creditorilor chiar dacă sunt greșite.",
-      "article": "art. 18 alin. (5), art. 25 alin. (6), art. 29 alin. (7), art. 43 alin. (4)",
-      "quote": "Prin derogare de la prevederile art.450 din Legea nr.134/2010 privind Codul de procedură civilă, cu modificările și completările ulterioare, hotărârea de admitere a cererii de omologare a planului de restructurare nu va putea fi suspendată.",
-      "weight": 3
-    },
-    {
-      "text": "Primarul își alege singur practicianul în insolvență plătit din bani publici, iar acesta scrie raportul de dificultate și verifică datoriile, creând conflict de interese.",
-      "article": "art. 17 alin. (2) lit. b), art. 18 alin. (3), art. 13",
-      "quote": "Judecătorul-sindic, prin încheiere executorie, constatând îndeplinite condițiile prevăzute de art.17 deschide procedura de concordat preventiv și numește administratorul concordatar desemnat de către debitor.",
+      "text": "Verificarea și notificarea pornesc numai de la evidențele UAT, fără o procedură generală de declarare a creanțelor; creditorii omiși au un remediu expres abia după omologare.",
+      "article": "art. 19-22; art. 31 alin. (8)",
+      "quote": "Toate creanțele din evidențele debitorului unitate administrativ-teritorială sunt supuse verificării administratorului concordatar",
       "weight": 2
     },
     {
-      "text": "Primăria poate amâna plata datoriilor până la 4 ani, plătind doar 10% în primul an, ceea ce blochează lichiditățile firmelor mici care au lucrat pentru ea.",
-      "article": "art. 23 alin. (5)",
-      "quote": "Termenul maxim pentru implementarea măsurilor stabilite prin planul de restructurare este 36 de luni de la data omologării acestuia prin hotărâre executorie, cu posibilitatea prelungirii acestuia cu 12 luni.",
+      "text": "Termenele scurte, citarea subsidiară la ușa instanței, semnătura electronică și comunicările puse în sarcina creditorului îngreunează apărarea; amenzile dublate pot descuraja contestațiile.",
+      "article": "art. 6 alin. (7)-(8); art. 16 alin. (1); art. 18 alin. (1)-(2); art. 21 alin. (4",
+      "quote": "Limitele amenzilor judiciare prevăzute la art.187 din Legea nr.134/2010, cu modificările și completările ulterioare, se dublează.",
       "weight": 2
     },
     {
-      "text": "Interdicțiile din alte legi pentru dificultate financiară devin inaplicabile, iar clauzele contractuale de protecție ale creditorilor sunt considerate nescrise.",
+      "text": "Dificultatea este definită larg, fără praguri financiare minime, iar raportul vine de la practicianul ales de debitor. După un concordat reușit, inclusiv cu reduceri, nu există o pauză obligatorie.",
+      "article": "art. 4 alin. (1) lit. n); art. 8; art. 17 alin. (2) lit. a)-b)",
+      "quote": "orice împrejurare care determină o afectare temporară a activității debitorului unitate administrativ-teritorială",
+      "weight": 2
+    },
+    {
+      "text": "Sunt înlăturate în bloc limitările și interdicțiile legale legate de dificultate, fără identificarea lor; întinderea acestei scutiri și efectele asupra altor garanții legale rămân neclare.",
       "article": "art. 9 alin. (1)",
-      "quote": "Orice decăderi, limitări sau interdicții instituite prin norme legale pentru ajungerea debitorului în stare de dificultate în sensul prezentei legi nu sunt aplicabile, iar prevederile contractuale în acest sens sunt considerate nescrise.",
+      "quote": "Orice decăderi, limitări sau interdicții instituite prin norme legale pentru ajungerea debitorului în stare de dificultate în sensul prezentei legi nu sunt aplicabile",
       "weight": 2
     },
     {
-      "text": "Primăria poate crea subcategorii de creditori după criterii deschise sau poate renunța la categorii, permițând favorizarea firmelor apropiate și manipularea votului.",
-      "article": "art. 28 alin. (3) și (6)",
-      "quote": "se pot constitui, în cadrul aceleiași categorii de creanțe, una sau mai multe subcategorii aparținând unor creditori cu interese specifice comune, al căror tratament poate fi diferit de la o subcategorie de creanțe la alta.",
+      "text": "Articolul 36 permite modificarea pentru investiții noi „numai dacă” afectează programul de plăți; astfel, textul condiționează dezvoltarea de atingerea adusă plăților, în loc să le protejeze.",
+      "article": "art. 36; art. 38",
+      "quote": "pentru realizarea unor noi obiective de interes public local sau pentru dezvoltarea serviciilor publice și numai dacă se aduce atingere programului de plăți.",
       "weight": 2
     },
     {
-      "text": "Nu există un prag minim de datorii restante; dificultatea se poate invoca pentru orice amenințare în următoarele 6 luni, inclusiv amânări de finanțări centrale.",
-      "article": "art. 4 alin. (1) lit. n), art. 4 alin. (2), art. 8 alin. (2) lit. c)",
-      "quote": "dificultatea financiară reprezintă starea generată de orice împrejurare care determină o afectare temporară a activității debitorului unitate administrativ-teritorială ce dă naștere unei amenințări reale și grave la adresa capacității viitoare a debitorului de a-și plăti datoriile la scadență",
+      "text": "Elaborarea și depunerea spre omologare au același reper de 90 de zile, deși negocierea poate adăuga încă 90. Corelarea termenelor și durata suspendării înainte de omologare sunt neclare.",
+      "article": "art. 23 alin. (1); art. 25 alin. (4)-(5); art. 27 alin. (2) și (5); art. 44 alin",
+      "quote": "Perioada în care se desfășoară negocierile și se exprimă votul asupra planului de restructurare nu poate depăși un termen de 60 de zile calendaristice",
       "weight": 2
     },
     {
-      "text": "Cererea de prelungire a plăților se depune cu votul de „aprobare sau respingere” al creditorilor, permițând instanței să prelungească și contra voinței acestora.",
-      "article": "art. 43 alin. (2)-(3)",
-      "quote": "Cererea prevăzută la alin.(3) va fi însoțită de hotărârea adunării creditorilor concordatari de aprobare sau respingere a prelungirii.",
-      "weight": 2
-    },
-    {
-      "text": "Creditorii care contestă creanțe fictive trebuie să comunice singuri actele tuturor părților contrare și riscă amenzi judiciare dublate, descurajând contestațiile.",
-      "article": "art. 31 alin. (5)-(6), art. 6 alin. (7)-(8)",
-      "quote": "Neîndeplinirea obligațiilor prevăzute de prezentul articol atrage aplicarea unei amenzi judiciare potrivit prevederilor Legii nr.134/2010, cu modificările și completările ulterioare. Limitele amenzilor judiciare prevăzute la art.187 din Legea nr.134/2010, cu modificările și completările ulterioare, se dublează.",
-      "weight": 2
-    },
-    {
-      "text": "Datoriile contestate în instanță urmează regimul propus unilateral de primărie în plan și votează doar cu suma acceptată de aceasta, reducând drepturile creditorilor.",
-      "article": "art. 22 alin. (2), art. 23 alin. (3)",
-      "quote": "Creanțele contestate și nesoluționate până la elaborarea planului de restructurare se consideră creanțe în litigiu și vor urma tratamentul propus în planul de restructurare.",
-      "weight": 2
-    },
-    {
-      "text": "Primarul poate cere modificarea planului când accesează finanțări pentru proiecte noi chiar dacă afectează plățile către creditori, amânându-le iar recuperarea banilor.",
-      "article": "art. 36, art. 38 alin. (2)",
-      "quote": "poate solicita modificarea planului de restructurare atunci când pot fi accesate noi surse de finanțare pentru realizarea unor noi obiective de interes public local sau pentru dezvoltarea serviciilor publice și numai dacă se aduce atingere programului de plăți.",
-      "weight": 2
-    },
-    {
-      "text": "Înainte de aprobarea planului, primarul poate lua finanțări intermediare doar cu acordul practicianului ales de el, fără aprobarea consiliului local sau a creditorilor.",
-      "article": "art. 26 alin. (2)",
+      "text": "Onorariile și notificările consumă bugetul local, iar finanțările intermediare pot adăuga datorii. Lipsesc reguli specifice despre costul și prioritatea acestora și o estimare a poverii bugetare.",
+      "article": "art. 14; art. 23 alin. (1) lit. j); art. 26 alin. (2); art. 46 alin. (1)",
       "quote": "Anterior omologării planului de restructurare, debitorul poate accesă finanțări intermediare, cu aprobarea prealabilă a administratorului concordatar.",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Creditorii au doar 7 zile să conteste tabelul de creanțe (comunicat inclusiv prin afișare la instanță) sau să facă apel, iar contestațiile ulterioare nu suspendă planul.",
-      "article": "art. 21 alin. (3)-(4), art. 6 alin. (7), art. 18 alin. (2)",
-      "quote": "Împotriva tabelului preliminar al creanțelor orice persoană interesată poate formula contestație în termen de 7 zile de la comunicarea tabelului preliminar al creanțelor potrivit alin.(2) și (3).",
-      "weight": 1
+      "text": "Întârzierile finanțărilor centrale pot justifica procedura și reduceri suportate de furnizori, fără un mecanism care să oblige autoritatea centrală să achite decontările restante.",
+      "article": "art. 4 alin. (2); art. 23 alin. (1) lit. g); art. 29 alin. (2) pct. B; art. 44 a",
+      "quote": "și obligațiile de plată ale unității administrativ-teritoriale provenite din obligațiile altor autorități ale administrației publice centrale față de respectiva unitate administrativ-teritorială",
+      "weight": 2
     },
     {
-      "text": "Textul se numește „ordonanță de urgență”, citează Legea 304/2004 (abrogată), vorbește de „afaceri” la primării și are trimiteri greșite între articole, creând haos juridic.",
-      "article": "art. 4 alin. (1) lit. k), art. 6 alin. (2), art. 11 alin. (2), art. 20 alin. (1)",
-      "quote": "în termen de 30 de zile de la data intrării în vigoare a prezentei ordonanțe de urgență.",
+      "text": "Trimiterile greșite, confuzia dintre lege și ordonanță și regulile contradictorii despre constituirea categoriilor îngreunează aplicarea; normele de raportare pot apărea după intrarea în vigoare.",
+      "article": "art. 4 alin. (2); art. 11 alin. (2); art. 20 alin. (1); art. 28 alin. (2) și (6)",
+      "quote": "se consideră datorie, potrivit semnificației prevăzute la alin.(1) lit.n)",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 31,
-    "verified": 31
+    "checked": 35,
+    "verified": 35,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

@@ -147,48 +147,58 @@ Deputat AUR Tiberiu-Claudiu Bârstan
 | 38. | COSNIUCORNUDEA | AUR |  |
 | 39. | LOVIN RAMONA | AUR |  |
 
-LISTA Susținătorilor propunerii legislative — Lege pentru completarea Legii 18/1991
+## LISTA
 
-privind fondul funciar
+Susținătorilor propunerii legislative — Lege pentru completarea Legii 18/1991 privind fondul funciar
 
-Nr. Numele și prenumele Grupul Semnătura parlamentar
+<table>
+<tbody>
+<tr><td>Nr.</td><td>Numele și prenumele</td><td>Grupul parlamentar</td><td>Semnătura</td></tr>
+<tr><td>h0.</td><td>Aristu cosmin</td><td>AUR</td><td rowspan="8"></td></tr>
+<tr><td>h1.</td><td>GHEORGHE IONEL</td><td>AUR</td></tr>
+<tr><td>h2.</td><td>ARIADNA-ELENA.CIRLIGEANU</td><td>A.U.R.</td></tr>
+<tr><td>h3.</td><td>SERBANGIANIKA</td><td>AUR</td></tr>
+<tr><td>h4.</td><td>RAMONA IOANA.BROYN SEES</td><td>AUR</td></tr>
+<tr><td>h5.</td><td>Douitina Mitrea</td><td>AUR</td></tr>
+<tr><td>46.</td><td>NEGOESCO MIHAT-BOGAN</td><td>AUR</td></tr>
+<tr><td>42</td><td>IOSAB COSMIN TEODOL</td><td>AER</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td>1.</td><td>PLOPEAUU ROBICA</td><td>NEAF</td><td></td></tr>
+<tr><td>2.</td><td>Tiu MIHAI-AORIAY SOSR</td><td>SOSR</td><td></td></tr>
+<tr><td>3.</td><td>TOMA IJIIE</td><td>PSD</td><td></td></tr>
+<tr><td>4.</td><td>TAGEI MACHIN LAVREJITIU</td><td>Negfia</td><td></td></tr>
+<tr><td>5.</td><td>-IR LIGEA FIGNIN</td><td>AUR</td><td></td></tr>
+<tr><td>6.</td><td>CALINGHE MATIBS</td><td>AUR</td><td></td></tr>
+<tr><td>7.</td><td>Velousu Florin Bogdon</td><td>AUR</td><td></td></tr>
+<tr><td>8.</td><td>FLOREA GABRIQL</td><td>AUR</td><td></td></tr>
+<tr><td>9.</td><td>Negrea Petru-Gabriel</td><td>AUR</td><td></td></tr>
+<tr><td>10.</td><td>ARONIOI DAXI</td><td>AUN</td><td></td></tr>
+</tbody>
+</table>
 
-0 m R(STU CO37 y fu
+## LISTA
 
-| bl CHEORGHE ToneL AUR ARIANNA- ELENA. h. cTRu ea ANU ALR. | SERRN » | 5 CĂMRNA- AUR
-
-INRUUA SEES. Mut
-
-45, Dunitna Mitrea Juke
-
-VR
-
-, h h Ca MOUA IOANA
-
-q) | LO3BB COSuir TEVDA | dop
+Susținătorilor propunerii legislative — Lege pentru completarea Legii 18/1991 privind fondul funciar
 
 | Nr. | Numele și prenumele | Grupul parlamentar | Semnătura |
 | --- | --- | --- | --- |
-| 1. | PLOPEAUU ROBICA | NEAF |  |
-| 2. | Tiu MIHAI-AORIAY SOSR | SOSR |  |
-| 3. | TOMA IJIIE | PSD |  |
-| 4. | TAGEI MACHIN LAVREJITIU | Negfia |  |
-| 5. | -IR LIGEA FIGNIN | AUR |  |
-| 6. | CALINGHE MATIBS | AUR |  |
-| 7. | Velousu Florin Bogdon | AUR |  |
-| 8. | FLOREA GABRIQL | AUR |  |
-| 9. | Negrea Petru-Gabriel | AUR |  |
-| 10. | ARONIOI DAXI | AUN |  |
-
-Susținătorilor propunerii legislative — Lege pentru completarea Legii 18/1991
-
-LISTA
-
-privind fondul funciar
-
-E Rumale și pronumele ar || Vânpr aur | (cti, ZI OsiR hui Ipațtel 3) Nocase b-ruumi| POT | RabucE4 van | PO 5 | Geo bani | POT 6.| Culet Rov-riitem | POT 1 TD Iu | PSĂ 3 | Ciatri lona | PS> 3 Ilea, fete poat | PdD, 0 Di HAR) po 1 In NSE at Rico | RSR [2 |Bevysseers Rdrtațig AVE 12 | feo 57 re Simtg-oa| 3-05 BI
-
-Semnătura
+| 1. | Vâng - louaua | hulep. |  |
+| 2 | COALNA DU ANA | WAMof |  |
+| 3 | NICOLAE DAN-MIHAI | POT |  |
+| 4 | RAAUCEA VALENIH | POT |  |
+| 5 | GROFO Dauier | POT |  |
+| 6. | CHIRITĂ RAZVAN-MIREL | POT |  |
+| 7 | TODA IUE | PSD |  |
+| 8 | CINHT LOHEL | PSD |  |
+| 9 | Neagu Petre-Emoult | PSD. |  |
+| 10 | ISAC MARIUS | PSD |  |
+| 11 | VUȘCAN VOICE | PSD |  |
+| 12 | BEUVNSEELS RAIHONA AOR | AOR |  |
+| 13. | MACOVOI IJIE SIMONA-EKEXIA | S.O.S. 80 |  |
 
 ## LISTA
 
@@ -218,41 +228,25 @@ Semnătura
 | 15. | Baisene stefa Alex | Pisul |  |
 | 16. | Priesu lonelio | Aur |  |
 
-Susținătorilor propunerii legislative — Lege pentru completarea Legii 18/1991
+## LISTA
 
-LISTA
+Susținătorilor propunerii legislative — Lege pentru completarea Legii 18/1991 privind fondul funciar
 
-privind fondul
-
-funciar
-
-Nr. Numele și prenumele parianeatar L PU TEDș- capia | SUN EEE uviaudiu MD VASE MARII | pull | kf- Bazna | AUR if fu
-
-OIISCRIIAN
-
-I AUR
-
-poza LyEenandas Ze WVTA
-
-tue
-
-«
-
-tobe Goxto (Gri
-
-AIP
-
-a) n au a
-
-Andrei O ol cca tee ST R lo IDoNsmriNESu post | fue. IL [STOCA opusa |4UL.
-
-A | CH VARA Vel
-
-VZAu ui WOULET
-
-FU
-
-Semnătura
+| Nr. | Numele și prenumele | Grupul parlamentar | Semnătura |
+| --- | --- | --- | --- |
+| 1. | PEIU PETRISOR-GABRIEL | AVR |  |
+| 2. | PLOSU LAVERATIU | AVR |  |
+| 3 | VASILE MARIAN | AVR |  |
+| 4 | JEFAN GEANAM | AVR |  |
+| 5 | AITENIF C. | AVR |  |
+| 6. | SIPOS CRISTIAN | AVIR |  |
+| 7 | FAUCEAN -FERNANDES LUMINIITA | AUE |  |
+| 8 | Pete George Coyd | AVR |  |
+| 9 | Andrei Z'ALAU | AVR |  |
+| 10 | CONSTANTINESCU ROSICA | AUE |  |
+| 11 | STOICA CIPRIAN-7IN | A.V.R. |  |
+| 12 | Orijha VĂRTP | AVR |  |
+| 13 | VLAHU NICOLAE | AVR |  |
 
 ## LISTA
 

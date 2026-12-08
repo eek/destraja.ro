@@ -2,125 +2,188 @@
   "billId": "PL-x 128/2026",
   "slug": "plx-128-2026",
   "version": "initiator",
-  "updatedAt": "2026-10-29T14:10:22.472Z",
+  "updatedAt": "2026-11-30T18:48:42.046Z",
+  "coverage": {
+    "method": "whole-text-v1",
+    "form": "initiator",
+    "billChars": 30255,
+    "ordinanceChars": 0,
+    "memoChars": 8895,
+    "memoSupplied": 8895,
+    "marker": "SF-F26E2CBC"
+  },
+  "baseline": {
+    "method": "baseline-v2",
+    "file": "data/baseline/versions/plx-128-2026/initiator.json",
+    "form": "initiator",
+    "textHash": "f26e2cbc7bb3814d",
+    "fetchedAt": "2026-11-26T16:09:12.307Z",
+    "acts": 0,
+    "actsFound": 0,
+    "actsRepealed": 0,
+    "articlesFound": 0,
+    "articlesShown": 0,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 0,
+    "truncated": false,
+    "included": false,
+    "reason": "proiectul nu modifică un act numit în text"
+  },
   "consensus": {
-    "riskScore": 3.3,
-    "riskLevel": "green",
-    "plainTitle": "Statul își face inventarul: toate site-urile, aplicațiile, licențele și calculatoarele instituțiilor într-un singur registru",
-    "summaryTlDr": "Este o lege utilă de igienă digitală. Statul află, în sfârșit, ce site-uri, aplicații și licențe deține, iar cetățenii pot verifica dacă un site este oficial. Problema principală este art. 7 alin. (3): orice resursă neînregistrată în 6 luni nu mai poate fi folosită, deși platforma se construiește treptat.",
-    "initiatorClaim": "Inițiatorii USR spun că resursele IT ale statului sunt fragmentate, fără evidență și fără proprietar clar. Asta ar produce riscuri cibernetice și investiții dublate. Ei propun un registru național unic, aliniat la NIS2, cu un responsabil desemnat în fiecare instituție și cu transparență față de cetățeni.",
-    "realityCheck": "Legea creează PNIDP, administrată de ADR pe infrastructura STS, cu 7 registre: domenii, e-mailuri, site-uri, aplicații, licențe, hardware și proiecte. Toate instituțiile civile, centrale și locale, trebuie să își înscrie resursele în 6 luni. Efectele concrete sunt dure: resursele neînscrise nu mai pot fi folosite (art. 7 alin. 3), iar proiectele neînscrise nu pot fi finanțate (art. 7 alin. 4). Multe detalii esențiale sunt lăsate normelor metodologice: accesul la datele sensibile, calendarul registrelor, modelul codului unic. Afirmația „fără impact bugetar” se sprijină pe PNRR și pe alte fonduri europene nespecificate.",
+    "riskScore": 5,
+    "riskLevel": "yellow",
+    "plainTitle": "Registru național pentru toate site-urile, aplicațiile, licențele și calculatoarele statului",
+    "summaryTlDr": "Ideea e bună și necesară: statul ar ști ce domenii, aplicații și licențe are, iar oamenii ar putea verifica dacă un site e oficial. Mecanica e însă rigidă: un termen fix după care resursele nedeclarate nu mai pot fi folosite, amenzi personale pentru funcționari și standarde tehnice bătute în cuie în lege, fără bani prevăzuți.",
+    "initiatorClaim": "Inițiatorii USR spun că infrastructura digitală a statului e fragmentată și fără evidență, ceea ce aduce riscuri cibernetice și investiții dublate. Ei propun o platformă unică la ADR, cu registre specializate, un responsabil digital în fiecare instituție și alinierea la NIS2.",
+    "realityCheck": "Legea obligă toate instituțiile civile, centrale și locale, inclusiv școlile și spitalele, să declare în PNIDP orice domeniu, adresă de e-mail, site, aplicație, licență, echipament și proiect IT, cu configurații și dovezi juridice, în 6 luni de la intrarea în vigoare. După termen, resursele nedeclarate nu mai pot fi folosite (art. 7 alin. 3), deși registrele apar treptat, după un calendar stabilit prin norme (art. 6). Munca revine unui angajat existent, fără post nou, care răspunde personal cu amendă de 5.000–10.000 lei. Anexa 1 impune tuturor resurselor publice DNSSEC, MFA, containerizare și interfețe în engleză, fără o sursă de finanțare.",
     "affectedGroups": [
       "IT & AI",
-      "Toți cetățenii",
-      "IMM & Antreprenori",
-      "Sănătate & Educație"
+      "Sănătate & Educație",
+      "Angajați & HR",
+      "Toți cetățenii"
     ],
     "senatForm": {
-      "articleRef": "Art. 7 alin. (3)",
-      "proposalContent": "(3) La expirarea termenului de la alin. (1), ADR somează entitățile publice care nu au înregistrat resursele să le înregistreze în 30 de zile. Termenul de la alin. (1) curge numai de la data la care registrul specializat corespunzător este operațional. Neînregistrarea nu poate conduce la întreruperea serviciilor publice furnizate cetățenilor.",
-      "argumentation": "Art. 7 alin. (3) interzice automat folosirea oricărei resurse neînregistrate, inclusiv site-ul primăriei sau sistemul unui spital, deși art. 6 alin. (1) spune că registrele se construiesc treptat. Cetățenii ar plăti pentru întârzierea instituției. Somația și termenul legat de registrul operațional păstrează presiunea fără a bloca servicii.",
-      "otherComments": "Legea e deja promulgată (Lege 119/2026), deci propunerea cere o lege de modificare. Tot atunci: art. 10 alin. (1) lit. c) cere contactul responsabilului, dar alin. (3) interzice date personale; art. 3 lit. e) lasă în afara obligației proiectele plătite din bugete locale sau venituri proprii. Analiza se bazează pe forma inițiatorului."
+      "articleRef": "Art. 7 alin. (1) și (3)",
+      "proposalContent": "(1) Entitățile publice înregistrează în PNIDP resursele digitale publice în 6 luni de la data la care registrul specializat corespunzător devine operațional, anunțată de ADR în Monitorul Oficial. (3) Resursele neînregistrate la termen rămân în funcțiune; ADR somează entitatea să le înregistreze în 30 de zile. Se interzice doar achiziția de resurse noi neînregistrate.",
+      "argumentation": "Art. 6 lasă registrele să apară treptat, după un calendar din norme, dar art. 7 alin. (3) interzice de la o dată fixă folosirea oricărei resurse neînregistrate, inclusiv site-uri, aplicații și calculatoare din școli și spitale. Dacă registrul nu e gata, entitatea încalcă legea fără vină, iar serviciile pentru cetățeni riscă să se oprească sau să funcționeze ilegal.",
+      "otherComments": "Analiza pornește de la forma inițiatorului; dacă forma promulgată a corectat deja articolul, propunerea poate fi preluată într-o lege de modificare. Tot de corectat: art. 25 alin. (6) suspendă accesul la PNIDP până la conformare, adică blochează chiar mijlocul de conformare; art. 10 alin. (1) lit. c) cere date de contact, deși alin. (3) interzice date personale."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
-      "status": "ok",
-      "durationMs": 54153,
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Inventarul național al site-urilor, licențelor și echipamentelor IT ale statului (Platforma PNIDP)",
-      "verdictShort": "O lege utilă și necesară care obligă instituțiile publice să își declare toate site-urile, domeniile, licențele și proiectele IT într-un registru național unic, reducând risipa de bani publici și haosul digital. Singurul risc este de ordin tehnic: termenele foarte scurte pot bloca temporar achizițiile sau sistemele IT ale instituțiilor dacă platforma ADR nu este gata la timp.",
-      "initiatorClaim": "Inițiatorii vor să elimine haosul din infrastructura IT a statului, dublarea achizițiilor de software și riscurile cibernetice prin crearea Platformei Naționale a Infrastructurii Digitale Publice (PNIDP), un inventar unic administrat de ADR cu sprijinul STS și DNSC.",
-      "realityCheck": "Legea instituie șapte registre specializate (domenii web, adrese de e-mail oficiale, site-uri, aplicații, licențe, hardware și proiecte IT) și interzice finanțarea proiectelor digitale neînregistrate, precum și plata unor licențe noi atunci când există licențe neutilizate în alte instituții. Totuși, textul conține o necorelare între implementarea treptată a platformei (Art. 6) și interdicția automată de a mai folosi resursele IT neînregistrate după 6 luni de la intrarea în vigoare a legii (Art. 7).",
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 79051,
+      "sourceEndMarker": "SF-F26E2CBC",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Registrul unic al IT-ului de stat: idee necesară, dar cu capcane ce pot bloca instituțiile",
+      "verdictShort": "Legea urmărește un scop legitim și util — inventarierea IT-ului public, reutilizarea software-ului și verificarea site-urilor oficiale pe data.gov.ro —, însă conține termene contradictorii, o interdicție brutală de utilizare a sistemelor neînregistrate și amenzi personale pe definiții vagi care pot paraliza administrația locală.",
+      "initiatorClaim": "Inițiatorii susțin că proiectul aduce ordine, securitate cibernetică (aliniată la NIS2) și transparență în infrastructura digitală fragmentată a statului, fără impact bugetar, reducând risipa prin reutilizarea licențelor și a aplicațiilor finanțate din fonduri publice.",
+      "realityCheck": "Dincolo de inventarierea utilă prin Platforma Națională a Infrastructurii Digitale Publice (PNIDP), legea interzice folosirea oricărei resurse digitale neînregistrate după 6 luni de la intrarea în vigoare (Art. 7 alin. 3), deși platforma se construiește gradual, iar normele apar abia după 60 de zile. Totodată, extinde automat obligațiile NIS2 (OUG 155/2024) asupra tuturor resurselor publice, impune standarde rigide și costisitoare (containerizare, interfețe bilingve, MFA universal) tuturor școlilor, spitalelor și primăriilor, sub sancțiunea amenzilor personale de 5.000–10.000 lei aplicate responsabilului digital sau conducătorului instituției.",
       "affectedGroups": [
         "IT & AI",
+        "Sănătate & Educație",
+        "Angajați & HR",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Toate entitățile publice centrale și locale sunt obligate să își desemneze un responsabil digital și să își înregistreze site-urile, aplicațiile, licențele și echipamentele hardware în PNIDP în termen de 6 luni (Art. 7 alin. 1 și Art. 9 alin. 2).",
-        "Se interzice finanțarea, achiziționarea sau modernizarea oricărui proiect digital public dacă nu este înregistrat în prealabil în PNIDP (Art. 7 alin. 4), iar licențele software neutilizate vor fi redistribuite cu avizul conform al ADR (Art. 12 alin. 3).",
-        "Fiecare site și document electronic oficial va primi un „cod unic persistent” de certificare a provenienței (Art. 7 alin. 5-6), ajutând cetățenii să deosebească portalurile oficiale ale statului de site-uri clonă sau de phishing.",
-        "Necorelare tehnică la Art. 7 alin. (3): după 6 luni de la intrarea în vigoare a legii, resursele neînregistrate „nu mai pot fi utilizate”, deși Art. 4 alin. (4) acordă 90 de zile doar pentru ordinul comun ADR-STS-DNSC, iar Art. 6 alin. (1) prevede că registrele se dezvoltă treptat."
+        "Coliziune de termene cu risc de paralizie administrativă (Art. 6 alin. 1, Art. 7 alin. 1 și 3, Art. 26 alin. 2): normele metodologice apar la 60 de zile după intrarea în vigoare, ordinul comun ADR-STS-DNSC la 90 de zile, iar PNIDP se implementează gradual; totuși, la 6 luni de la intrarea în vigoare, orice resursă digitală neînregistrată nu mai poate fi utilizată legal.",
+        "Sancțiuni personale pe noțiuni nedefinite și capcană procedurală (Art. 13 alin. 2 și Art. 25 alin. 1, 6): responsabilul digital sau conducătorul riscă amenzi de 5.000–10.000 lei pentru «duplicarea funcțională a datelor informatice» (termen nedefinit în lege), iar la recidivă în 6 luni se suspendă chiar accesul la PNIDP până la conformare — ceea ce blochează remedierea.",
+        "Extindere tacită a regimului NIS2 (Art. 17 alin. 1): toate resursele digitale publice înregistrate în PNIDP sunt supuse automat OUG nr. 155/2024 (Legea 124/2025), aducând sub obligații grele de securitate cibernetică inclusiv entități locale mici (școli, cămine, primării rurale) aflate în afara pragurilor NIS2.",
+        "Standarde tehnice rigide și impact bugetar nedeclarat (Art. 21 și Anexa nr. 1): deși Expunerea de motive susține «impact bugetar zero», legea obligă toate entitățile publice la virtualizare/containerizare, interfețe în română și engleză, WCAG 2.1 AA, MFA pentru «toți utilizatorii» și backup-uri zilnice/săptămânale în locații separate.",
+        "Elemente pozitive reale (Art. 12 alin. 3, Art. 20, Art. 22): redistribuirea licențelor software neutilizate, partajarea codului sursă finanțat public cu aviz ADR și publicarea datelor pe data.gov.ro cu cod unic persistent ajută concret împotriva risipei și a site-urilor clonă (phishing)."
       ],
-      "blindSpotsCaught": "Art. 3 lit. e) definește „proiectul digital public” doar ca inițiativă finanțată din „fonduri ale bugetului de stat, sau fonduri europene”, omițând complet bugetele locale și bugetele proprii ale instituțiilor, deși legea se aplică expres și autorităților publice locale (Art. 1 alin. 5). De asemenea, redistribuirea licențelor software între entități publice cu personalitate juridică distinctă (ex. între o primărie și un minister) la Art. 12 alin. (3) nu reglementează regimul juridic și contabil al transferului patrimonial.",
-      "constitutionalityNote": "Sub aspectul calității legii (Art. 1 alin. 5 din Constituție), există o contradicție internă între Art. 6 alin. (1) – care prevede dezvoltarea treptată a registrelor PNIDP potrivit unui calendar din normele metodologice – și Art. 7 alin. (1) și (3), care instituie o decădere din dreptul de utilizare a resurselor IT la 6 luni de la intrarea în vigoare a legii, indiferent dacă ADR și STS au operaționalizat sau nu registrele. De asemenea, redistribuirea bunurilor (licențelor) achiziționate din bugetele locale ale UAT-urilor fără acordul autorităților deliberative locale poate atinge principiul autonomiei locale (Art. 120-121 din Constituție).",
-      "euLawNote": "Măsura este convergentă cu obiectivele Directivei (UE) 2022/2555 (NIS2) privind gestiunea activelor informatice și securitatea cibernetică în sectorul public, precum și cu Regulamentul (UE) 2024/903 (Interoperable Europe Act). Nu instituie bariere pe piața unică și nu necesită notificare TRIS conform Directivei (UE) 2015/1535, întrucât vizează exclusiv guvernanța internă a infrastructurii digitale a sectorului public.",
+      "blindSpotsCaught": "Trei chichițe ascunse ies în evidență: (1) Art. 10 alin. (3) interzice înscrierea datelor cu caracter personal în registre, însă Anexa nr. 2 pct. 2 obligă la înregistrarea tuturor «adreselor active» din registrul de email oficiale (care conțin uzual numele funcționarilor — date personale GDPR); (2) Art. 25 alin. (6) creează un blocaj logic (Catch-22) suspendând accesul la PNIDP «până la conformare»; (3) Art. 21 alin. (2) permite ADR să actualizeze anual o «listă» de standarde tehnice obligatorii fără a indica actul normativ sau publicarea în Monitorul Oficial.",
+      "constitutionalityNote": "Există vulnerabilități serioase față de Art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii), coroborat cu exigențele de legalitate a sancțiunilor (Art. 23 alin. 12 aplicat prin analogie contravențiilor): sancționarea «duplicării funcționale» fără definiție legală, contradicția dintre dezvoltarea graduală a PNIDP (Art. 6) și interdicția fixă de la 6 luni (Art. 7 alin. 3), precum și delegarea către ADR a unei «liste» obligatorii fără regim normativ clar (Art. 21 alin. 2). De asemenea, afirmarea «impactului bugetar zero» în pofida costurilor masive impuse autorităților locale, școlilor și spitalelor ridică probleme față de Art. 138 alin. (5) și autonomia financiară locală (Art. 120).",
+      "euLawNote": "Proiectul se aliniază ca intenție la Directiva (UE) 2022/2555 (NIS2), Regulamentul eIDAS, Single Digital Gateway și Actul privind Europa interoperabilă, dar face «gold-plating» prin Art. 17 alin. (1), extinzând OUG 155/2024 la toate entitățile publice fără evaluare de proporționalitate. Există o fricțiune directă cu GDPR (Reg. 2016/679) între Art. 10 alin. (3) și Anexa nr. 2 pct. 2 (adrese email active). Directiva (UE) 2018/958 nu este incidentă (responsabilul digital e o funcție internă, nu profesie reglementată), iar notificarea TRIS (Directiva 2015/1535) nu vizează organizarea internă a administrației, însă impunerea prin lege a unor cerințe tehnologice rigide (containerizare obligatorie) afectează neutralitatea tehnologică în achizițiile publice (Directiva 2014/24/UE).",
       "senatForm": {
-        "articleRef": "Art. 7 alin. (1) și alin. (3)",
-        "proposalContent": "La art. 7, alin. (1) și (3) se modifică și vor avea următorul cuprins: „(1) Entitățile publice înregistrează în PNIDP resursele digitale publice în termen de 6 luni de la data operaționalizării fiecărui registru specializat prin ordin ADR. (3) La expirarea termenului de la alin. (1), resursele neînregistrate din culpa entității nu mai pot fi utilizate.”",
-        "argumentation": "Art. 6 alin. (1) prevede că registrele PNIDP se dezvoltă treptat, însă art. 7 alin. (1) și (3) interzic utilizarea resurselor digitale neînregistrate după 6 luni de la intrarea în vigoare a legii. Dacă platforma nu este complet funcțională în 6 luni, instituțiile ar fi obligate legal să își oprească sistemele IT și site-urile proprii.",
-        "otherComments": "La art. 3 lit. e), definiția „proiectului digital public” menționează doar finanțarea din bugetul de stat sau fonduri europene, omițând bugetele locale, deși legea se aplică și autorităților publice locale conform art. 1 alin. (5). Se recomandă completarea definiției cu sintagma „bugetele locale sau alte fonduri publice”."
-      }
+        "articleRef": "Art. 7 alin. (1), (3) și Art. 25 alin. (1), (6)",
+        "proposalContent": "La art. 7 alin. (1), termenul de 6 luni curge de la operaționalizarea fiecărui registru PNIDP. Art. 7 alin. (3) se abrogă (neînregistrarea nu blochează serviciile publice, ci atrage măsuri de remediere). La art. 25 alin. (1) se elimină trimiterea la art. 13 alin. (2), iar art. 25 alin. (6) se abrogă.",
+        "argumentation": "Art. 6(1) prevede dezvoltarea graduală a PNIDP, iar normele apar la 60 zile de la intrarea în vigoare; interdicția din art. 7(3) riscă blocarea școlilor, spitalelor și primăriilor. «Duplicarea funcțională» e nedefinită (art. 1(5) Constituție), iar suspendarea accesului PNIDP din art. 25(6) blochează tocmai conformarea.",
+        "otherComments": "Clarificați art. 17(1) pentru a nu extinde automat obligațiile NIS2 (OUG 155/2024) la entități locale mici. Eliminați din Anexa 1 cerințe rigide în lege (containerizare obligatorie, engleză pe orice portal local) și armonizați Anexa 2 (adrese email active) cu interdicția datelor personale din art. 10(3)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "status": "ok",
-      "durationMs": 135756,
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Statul își face inventarul: toate site-urile, aplicațiile, licențele și calculatoarele instituțiilor într-un singur registru",
-      "verdictShort": "Este o lege utilă de igienă digitală. Statul află, în sfârșit, ce site-uri, aplicații și licențe deține, iar cetățenii pot verifica dacă un site este oficial. Problema principală este art. 7 alin. (3): orice resursă neînregistrată în 6 luni nu mai poate fi folosită, deși platforma se construiește treptat.",
-      "initiatorClaim": "Inițiatorii USR spun că resursele IT ale statului sunt fragmentate, fără evidență și fără proprietar clar. Asta ar produce riscuri cibernetice și investiții dublate. Ei propun un registru național unic, aliniat la NIS2, cu un responsabil desemnat în fiecare instituție și cu transparență față de cetățeni.",
-      "realityCheck": "Legea creează PNIDP, administrată de ADR pe infrastructura STS, cu 7 registre: domenii, e-mailuri, site-uri, aplicații, licențe, hardware și proiecte. Toate instituțiile civile, centrale și locale, trebuie să își înscrie resursele în 6 luni. Efectele concrete sunt dure: resursele neînscrise nu mai pot fi folosite (art. 7 alin. 3), iar proiectele neînscrise nu pot fi finanțate (art. 7 alin. 4). Multe detalii esențiale sunt lăsate normelor metodologice: accesul la datele sensibile, calendarul registrelor, modelul codului unic. Afirmația „fără impact bugetar” se sprijină pe PNRR și pe alte fonduri europene nespecificate.",
-      "affectedGroups": [
-        "IT & AI",
-        "Toți cetățenii",
-        "IMM & Antreprenori",
-        "Sănătate & Educație"
-      ],
-      "keyFindings": [
-        "Art. 7 alin. (3): după 6 luni, resursele neînregistrate „nu mai pot fi utilizate”. Nu există excepție pentru servicii esențiale. Spitalele, școlile și primăriile nu sunt excluse prin art. 1 alin. (6), așa că o întârziere birocratică a instituției poate deveni o întrerupere de serviciu pentru cetățean.",
-        "Art. 6 alin. (1) și art. 7 alin. (1) se contrazic. Registrele se dezvoltă gradual, după un calendar stabilit prin norme. Totuși, termenul de 6 luni curge de la intrarea în vigoare a legii, indiferent dacă registrul respectiv funcționează.",
-        "Art. 10 alin. (1) lit. c) cere datele de contact ale responsabilului digital, iar art. 9 alin. (2) lit. b) creează un registru al e-mailurilor oficiale. Adresele de tip nume.prenume@instituție.ro sunt însă date personale conform GDPR, pe care art. 10 alin. (3) le interzice în registre. Textul cere și interzice același lucru.",
-        "Art. 10 alin. (1) lit. d) adună în același loc configurații, versiuni și certificări de securitate, adică o hartă a punctelor slabe ale statului. Regimul de acces la datele interne și sensibile este lăsat în întregime normelor metodologice (art. 8 alin. 3), nu legii.",
-        "Art. 7 alin. (5)-(6): codul unic persistent afișat pe interfețe și în înscrisurile electronice ajută împotriva phishingului doar dacă cetățeanul îl verifică în PNIDP. Fiind un simplu cod vizibil, poate fi copiat pe un site fals. Nu este o semnătură sau un sigiliu electronic.",
-        "Art. 12 alin. (3): redistribuirea licențelor neutilizate între instituții aduce o economie reală. Este însă condiționată de contract, iar multe licențe comerciale sunt netransferabile, deci efectul practic poate fi limitat."
-      ],
-      "blindSpotsCaught": "Art. 3 lit. e) definește proiectul digital public doar ca proiect finanțat de la bugetul de stat sau din fonduri europene. Proiectele plătite din bugete locale, din FNUASS sau din venituri proprii nu intră în definiție, deci scapă de interdicția de finanțare din art. 7 alin. (4). Tocmai la nivel local fragmentarea este cea mai mare. Art. 3 lit. a) include echipamentele hardware, dar art. 3 lit. h) definește resursele digitale publice ca „date informatice”, așa că registrul de hardware are o bază de definiție șubredă. STS operează infrastructura PNIDP, dar ca parte a sistemului de apărare și securitate națională este exclus din aplicarea legii (art. 1 alin. 6). Expunerea de motive anunță „sancțiuni pecuniare”, dar extrasul se oprește la art. 12, deci proporționalitatea lor nu a putut fi verificată. PNRR, invocat ca sursă de finanțare, avea termenul pentru jaloane la 31 august 2026.",
-      "constitutionalityNote": "Riscul este scăzut spre moderat și poate fi corectat. Contradicțiile interne (art. 6 cu art. 7, art. 10 alin. 1 lit. c cu alin. 3, art. 3 lit. a cu lit. h) slăbesc claritatea și previzibilitatea cerute de art. 1 alin. (5). Obligațiile uniforme impuse autorităților locale sunt compatibile în principiu cu autonomia locală (art. 120-121). Totuși, legea le impune costuri de conformare, iar expunerea afirmă că nu există impact bugetar, fără o sursă de finanțare identificată, ceea ce ridică o problemă pe art. 138 alin. (5). Legea fiind deja adoptată, aceste aspecte mai pot fi ridicate doar pe calea excepției de neconstituționalitate sau rezolvate printr-o lege de modificare. Publicarea datelor despre resursele publice susține dreptul la informație (art. 31).",
-      "euLawNote": "Directiva 2018/958 nu se aplică, fiindcă legea nu reglementează o profesie. Nici TRIS (2015/1535) nu pare să ceară notificare: legea guvernează resursele interne ale administrației, nu reguli pentru servicii ale societății informaționale oferite de privați. Anexa 1 („standard tehnic minim”) trebuie însă verificată, dacă impune specificații furnizorilor; în achiziții, Directiva 2014/24 (art. 42) interzice trimiterea la mărci, iar preferința pentru standarde deschise este compatibilă. Reutilizarea software-ului plătit din bani publici este aliniată cu Regulamentul (UE) 2024/903 (Interoperable Europe Act). Accesibilitatea trebuie corelată cu Directiva 2016/2102 (OUG 112/2018). Registrul e-mailurilor și contactele responsabililor intră sub GDPR. NIS2 nu cere un astfel de registru, deci expunerea exagerează legătura. Codul de proveniență nu înlocuiește sigiliul electronic calificat din eIDAS.",
-      "senatForm": {
-        "articleRef": "Art. 7 alin. (3)",
-        "proposalContent": "(3) La expirarea termenului de la alin. (1), ADR somează entitățile publice care nu au înregistrat resursele să le înregistreze în 30 de zile. Termenul de la alin. (1) curge numai de la data la care registrul specializat corespunzător este operațional. Neînregistrarea nu poate conduce la întreruperea serviciilor publice furnizate cetățenilor.",
-        "argumentation": "Art. 7 alin. (3) interzice automat folosirea oricărei resurse neînregistrate, inclusiv site-ul primăriei sau sistemul unui spital, deși art. 6 alin. (1) spune că registrele se construiesc treptat. Cetățenii ar plăti pentru întârzierea instituției. Somația și termenul legat de registrul operațional păstrează presiunea fără a bloca servicii.",
-        "otherComments": "Legea e deja promulgată (Lege 119/2026), deci propunerea cere o lege de modificare. Tot atunci: art. 10 alin. (1) lit. c) cere contactul responsabilului, dar alin. (3) interzice date personale; art. 3 lit. e) lasă în afara obligației proiectele plătite din bugete locale sau venituri proprii. Analiza se bazează pe forma inițiatorului."
-      }
-    },
-    "codex": {
-      "model": "codex",
-      "status": "ok",
-      "durationMs": 92010,
+      "durationMs": 177838,
+      "sourceEndMarker": "SF-F26E2CBC",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Inventarul digital al statului, cu risc de blocare a serviciilor",
-      "verdictShort": "Extrasul descrie o reformă utilă pentru inventarierea și reutilizarea resurselor IT publice, dar interdicția automată de folosire a resurselor neînregistrate poate perturba serviciile publice. Evaluarea privește forma inițiatorului furnizată, nu forma promulgată, care nu a putut fi verificată.",
-      "initiatorClaim": "Inițiatorii urmăresc reducerea risipei, clarificarea drepturilor asupra resurselor IT și creșterea securității și transparenței administrației. Ei susțin că platforma poate fi realizată cu infrastructura și finanțările existente, fără costuri suplimentare de personal.",
-      "realityCheck": "Textul instituie o evidență centralizată administrată de ADR, cu obligații de inventariere, actualizare și identificare a resurselor digitale publice. Art. 7 interzice utilizarea resurselor neînregistrate după șase luni și finanțarea, achiziționarea sau modernizarea proiectelor neînregistrate, deși dezvoltarea registrelor este graduală. Extrasul nu instituie taxe pentru cetățeni sau IMM-uri; sancțiunile pecuniare invocate în motivare nu pot fi evaluate deoarece dispozițiile respective nu sunt furnizate.",
+      "plainTitle": "Registru național pentru toate site-urile, aplicațiile, licențele și calculatoarele statului",
+      "verdictShort": "Ideea e bună și necesară: statul ar ști ce domenii, aplicații și licențe are, iar oamenii ar putea verifica dacă un site e oficial. Mecanica e însă rigidă: un termen fix după care resursele nedeclarate nu mai pot fi folosite, amenzi personale pentru funcționari și standarde tehnice bătute în cuie în lege, fără bani prevăzuți.",
+      "initiatorClaim": "Inițiatorii USR spun că infrastructura digitală a statului e fragmentată și fără evidență, ceea ce aduce riscuri cibernetice și investiții dublate. Ei propun o platformă unică la ADR, cu registre specializate, un responsabil digital în fiecare instituție și alinierea la NIS2.",
+      "realityCheck": "Legea obligă toate instituțiile civile, centrale și locale, inclusiv școlile și spitalele, să declare în PNIDP orice domeniu, adresă de e-mail, site, aplicație, licență, echipament și proiect IT, cu configurații și dovezi juridice, în 6 luni de la intrarea în vigoare. După termen, resursele nedeclarate nu mai pot fi folosite (art. 7 alin. 3), deși registrele apar treptat, după un calendar stabilit prin norme (art. 6). Munca revine unui angajat existent, fără post nou, care răspunde personal cu amendă de 5.000–10.000 lei. Anexa 1 impune tuturor resurselor publice DNSSEC, MFA, containerizare și interfețe în engleză, fără o sursă de finanțare.",
       "affectedGroups": [
         "IT & AI",
         "IMM & Antreprenori",
-        "Justiție & Drepturi Civile",
+        "Angajați & HR",
+        "Sănătate & Educație",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. 6 prevede implementarea graduală a registrelor, însă art. 7 alin. (1) și (3) fixează înregistrarea și interdicția utilizării prin raportare la intrarea în vigoare a legii. Extrasul nu condiționează termenul de funcționarea efectivă a platformei și nu oferă o procedură de remediere înaintea interdicției.",
-        "Art. 7 alin. (4) poate preveni investițiile IT duplicate, dar trebuie corelat cu etapele proiectelor și achizițiilor. Definiția proiectului digital public din art. 3 lit. e) menționează bugetul de stat și fondurile europene, fără să includă expres finanțarea exclusiv din bugete locale.",
-        "Art. 8 separă informațiile publice de cele interne și sensibile, ceea ce este util pentru securitate. Totuși, art. 10 alin. (1) lit. d) impune inventarierea configurațiilor și versiunilor; protejarea acestui inventar centralizat necesită reguli clare de acces și trasabilitate.",
-        "Art. 10 alin. (3) interzice înscrierea datelor personale, în timp ce alin. (1) lit. c) cere datele de contact ale responsabilului digital. Cerințele pot fi conciliate prin contacte funcționale, dar textul trebuie să precizeze soluția; o adresă profesională nominală poate constitui dată personală.",
-        "Afirmația din expunerea de motive privind lipsa impactului bugetar nu rezultă din absența posturilor noi. Dezvoltarea platformei, integrarea, inventarierea, securizarea și mentenanța consumă bani și timp administrativ; extrasul nu permite cuantificarea lor.",
-        "Codul persistent prevăzut la art. 7 alin. (5) și (6) poate facilita verificarea provenienței, însă simpla afișare a unui identificator nu garantează autenticitatea înscrisului electronic și nu echivalează cu o semnătură sau un sigiliu electronic."
+        "Art. 7 alin. (3): la 6 luni de la intrarea în vigoare, adică la circa 12 luni de la publicare (art. 26 alin. 1), nicio resursă digitală nedeclarată în PNIDP nu mai poate fi folosită. Art. 6 spune însă că registrele apar treptat, după un calendar din norme. Dacă registrul nu e gata, instituția fie oprește site-ul sau aplicația, fie o folosește ilegal.",
+        "Art. 3 lit. a), art. 9 alin. (2) lit. f) și anexa 2: inventarul cuprinde fiecare echipament hardware și fiecare licență, cu configurații, versiuni, certificări și dovada juridică a deținerii. Pentru mii de școli, spitale și primării mici e o muncă uriașă, pusă pe un angajat existent, fără post nou, după cum spune chiar expunerea de motive.",
+        "Art. 25 alin. (1)-(2): responsabilul digital sau șeful instituției plătește personal 5.000–10.000 lei pentru întârzieri sau pentru încălcarea interdicției vagi de «duplicare funcțională» a datelor (art. 13 alin. 2). Amenzile din alin. (3), date chiar instituției (5.000–15.000 lei), doar mută bani dintr-un buget public în altul.",
+        "Art. 25 alin. (6): dacă fapta se repetă în 6 luni, accesul la funcțiile PNIDP se suspendă «până la conformare». Conformarea se face însă tocmai în PNIDP, iar art. 7 alin. (4) interzice finanțarea proiectelor neînregistrate. Sancțiunea blochează astfel chiar ieșirea din sancțiune.",
+        "Anexa 1 și art. 21 alin. (1): toate resursele publice trebuie să aibă MFA pentru «toți utilizatorii», DNSSEC, DMARC «reject», virtualizare și containerizare obligatorii și interfețe în română și engleză. Direcția e bună, dar cerințele sunt fixate în lege, așa că ADR nu le poate actualiza, deși art. 21 alin. (2) îi cere o listă anuală a standardelor.",
+        "Art. 10 alin. (1) lit. c) și anexa 2 cer datele de contact ale responsabilului digital și lista «adreselor active» de e-mail. În același timp, art. 10 alin. (3) interzice orice date cu caracter personal în registre, iar adresele nominale (de tipul ion.popescu@primarie.ro) sunt date personale după GDPR.",
+        "Partea bună: art. 7 alin. (6) și art. 22 dau fiecărei instituții un cod verificabil pe data.gov.ro, util împotriva site-urilor false. Art. 12 alin. (3) și art. 20 permit reutilizarea licențelor și a software-ului plătit din bani publici, iar art. 23 obligă ADR la un raport anual de conformare trimis Parlamentului.",
+        "Expunerea de motive spune că legea nu are impact bugetar și se bazează pe PNRR, care se încheie în 2026. Platforma, serviciile STS și conformarea a mii de instituții la anexa 1 costă bani, iar legea nu indică nicio sursă de finanțare."
       ],
-      "blindSpotsCaught": "Stadiul comunicat este deja Lege 119/2026, iar termenul indicat pentru amendamente a expirat. Dacă aceste informații sunt corecte, propunerea cetățeanului poate fundamenta o inițiativă de modificare a legii, dar nu mai poate fi preluată ca amendament în procedura parlamentară încheiată. Extrasul se întrerupe la art. 12 alin. (3), fără anexele și dispozițiile ulterioare, astfel încât nu poate susține concluzii despre întregul regim sancționator sau despre forma finală.",
-      "constitutionalityNote": "Problema principală privește art. 1 alin. (5) din Constituție: termenul independent de operaționalizare, noțiunea nedefinită de caz urgent și efectele automate ale neînregistrării ridică probleme de claritate și previzibilitate. Art. 23 alin. (12) privește legalitatea pedepselor și nu transformă orice obligație administrativă într-o problemă penală; extrasul nu conține incriminări. Pentru cheltuielile efectiv generate sunt relevante art. 111 alin. (1) și art. 138 alin. (5), însă o neconstituționalitate bugetară nu poate fi stabilită fără documentele financiare și istoricul procedurii. Delegarea normelor de acces trebuie să păstreze în lege garanțiile esențiale pentru protecția datelor.",
-      "euLawNote": "Directiva (UE) 2018/958 privește proporționalitatea restricțiilor privind accesul la profesii reglementate și exercitarea lor; desemnarea unui responsabil digital dintre angajații existenți nu atrage, prin ea însăși, aplicarea directivei. Notificarea TRIS potrivit Directivei (UE) 2015/1535 nu este obligatorie pentru orice lege despre digitalizare: trebuie verificat dacă dispozițiile și anexele integrale introduc reglementări tehnice notificabile, inclusiv reguli specifice serviciilor societății informaționale. Extrasul nu reglementează distinct AI și nu demonstrează o obligație de notificare încălcată. RGPD rămâne aplicabil eventualelor date personale, indiferent de denumirea lor ca metadate. Administrarea registrului de către ADR nu instituie, în sine, un monopol asupra furnizării soluțiilor IT; impactul concurențial depinde de standardele complete și de condițiile achizițiilor.",
+      "blindSpotsCaught": "Calendarul nu se leagă: legea intră în vigoare la 6 luni de la publicare (art. 26 alin. 1), ordinul comun ADR–STS–DNSC vine în 90 de zile, normele în 60 de zile, iar termenul de înregistrare e fix, de 6 luni, deși registrele se construiesc treptat (art. 6). Anexa 1 fixează în lege WCAG 2.1 și TLS 1.2, deși WCAG 2.2 există deja, iar ADR nu poate modifica o anexă a legii prin lista anuală din art. 21 alin. (2). Codul de proveniență din subsolul site-urilor (art. 7 alin. 5-6) poate fi copiat de un site fals. Nefiind un sigiliu electronic eIDAS, protejează doar dacă oamenii îl verifică pe data.gov.ro. Incidentele se raportează de două ori, la ADR (art. 15 lit. c) și la DNSC (art. 16 alin. 3). Art. 17 alin. (1) aplică OUG 155/2024 tuturor resurselor înregistrate, fără să precizeze dacă și entitățile mici devin subiecți NIS2.",
+      "constitutionalityNote": "Art. 1 alin. (5), claritate și previzibilitate: mai multe norme se contrazic. Art. 6 (registre introduse treptat) se bate cu art. 7 alin. (3) (interdicție la dată fixă), art. 10 alin. (1) lit. c) cu alin. (3), iar art. 21 alin. (2) cu anexa 1. Art. 13 alin. (2) («duplicare funcțională») și art. 17 alin. (4) («instituția publică» care face controlul) sunt prea vagi pentru a sta la baza unei amenzi. În plus, art. 25 alin. (1) sancționează o persoană pentru interdicția din art. 7 alin. (3), care se adresează entității. Art. 138 alin. (5) și art. 111 alin. (1): legea creează cheltuieli noi (platformă, servicii STS, conformarea a mii de instituții) fără o sursă reală de finanțare. Trimiterea la PNRR e insuficientă, iar CCR a sancționat în mod repetat legi de inițiativă parlamentară fără sursă de finanțare. Art. 120 (autonomia locală) și art. 9 din Carta europeană a autonomiei locale: UAT-urile primesc obligații noi fără resurse, iar art. 12 alin. (3) redistribuie obligatoriu licențe plătite din bugete locale. Transparența servește dreptul la informație (art. 31). Fiind deja lege, aceste vicii pot fi ridicate pe calea excepției de neconstituționalitate, de exemplu la contestarea unei amenzi.",
+      "euLawNote": "Directiva 2018/958 nu se aplică, pentru că legea nu reglementează accesul la o profesie. TRIS 2015/1535: obligațiile privesc sistemele proprii ale instituțiilor, nu produse sau servicii oferite pe piață, deci notificarea pare neobligatorie. Dacă normele vor defini «centrele de date certificate» din anexa 1 sau cerințe pentru furnizori, acestea pot deveni reguli tehnice de facto și merită notificate. NIS2 (2022/2555): legea e compatibilă, art. 2 alin. (5) permite extinderea la administrația locală, dar dubla raportare (ADR și DNSC) trebuie să respecte termenele de 24 și 72 de ore din art. 23. Accesibilitatea (Directiva 2016/2102, OUG 112/2018) e respectată prin WCAG 2.1 AA, deși o trimitere la standardul armonizat EN 301 549 ar ține pasul cu actualizările. GDPR: datele de contact și adresele nominale sunt date personale, așa că interdicția absolută din art. 10 alin. (3) ar trebui înlocuită cu minimizarea datelor, pe temeiul art. 6 alin. (1) lit. e). Achiziții publice (Directiva 2014/24, art. 42): containerizarea și certificările din anexă trebuie să accepte soluții echivalente, ca să nu fie excluse firmele mici de IT care întrețin azi site-urile primăriilor. Legea nu menționează Regulamentul (UE) 2024/903 privind Europa interoperabilă, cu care PNIDP ar trebui corelată.",
       "senatForm": {
         "articleRef": "Art. 7 alin. (1) și (3)",
-        "proposalContent": "(1) Entitățile publice înregistrează resursele digitale în 6 luni de la operaționalizarea registrelor aplicabile, anunțată public de ADR. (3) Neînregistrarea nu interzice automat utilizarea resurselor. ADR notifică entitatea și acordă cel puțin 60 de zile pentru remediere, cu asigurarea continuității serviciilor publice.",
-        "argumentation": "Art. 6 permite dezvoltarea graduală a registrelor, dar termenul actual curge de la intrarea în vigoare a legii. Instituțiile pot ajunge în imposibilitatea de a se conforma. Corelarea termenului cu operaționalizarea și notificarea prealabilă sporesc previzibilitatea și reduc riscul întreruperii serviciilor publice.",
-        "otherComments": "Potrivit stadiului comunicat, proiectul a devenit Legea nr. 119/2026, iar termenul de amendamente a expirat. Propunerea poate susține o inițiativă de modificare a legii. Sursele oficiale nu au putut fi consultate; formularea trebuie confruntată cu textul promulgat, deoarece analiza privește extrasul incomplet al inițiatorului."
-      }
+        "proposalContent": "(1) Entitățile publice înregistrează în PNIDP resursele digitale publice în 6 luni de la data la care registrul specializat corespunzător devine operațional, anunțată de ADR în Monitorul Oficial. (3) Resursele neînregistrate la termen rămân în funcțiune; ADR somează entitatea să le înregistreze în 30 de zile. Se interzice doar achiziția de resurse noi neînregistrate.",
+        "argumentation": "Art. 6 lasă registrele să apară treptat, după un calendar din norme, dar art. 7 alin. (3) interzice de la o dată fixă folosirea oricărei resurse neînregistrate, inclusiv site-uri, aplicații și calculatoare din școli și spitale. Dacă registrul nu e gata, entitatea încalcă legea fără vină, iar serviciile pentru cetățeni riscă să se oprească sau să funcționeze ilegal.",
+        "otherComments": "Analiza pornește de la forma inițiatorului; dacă forma promulgată a corectat deja articolul, propunerea poate fi preluată într-o lege de modificare. Tot de corectat: art. 25 alin. (6) suspendă accesul la PNIDP până la conformare, adică blochează chiar mijlocul de conformare; art. 10 alin. (1) lit. c) cere date de contact, deși alin. (3) interzice date personale."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    },
+    "codex": {
+      "model": "codex",
+      "durationMs": 85249,
+      "sourceEndMarker": "SF-F26E2CBC",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Registrul sistemelor IT ale statului: ordine utilă, dar sancțiuni care pot bloca serviciile",
+      "verdictShort": "Inventarierea infrastructurii digitale publice și reutilizarea software-ului sunt măsuri utile. Riscul principal este combinarea interdicției de utilizare a resurselor neînregistrate cu suspendarea accesului la platforma necesară conformării, fără garanții explicite pentru continuitatea serviciilor publice.",
+      "initiatorClaim": "Inițiatorii urmăresc reducerea risipei, securizarea sistemelor informatice și verificarea autenticității site-urilor instituțiilor. Expunerea de motive afirmă că implementarea nu presupune impact bugetar, folosind infrastructura și finanțările existente.",
+      "realityCheck": "Textul instituie inventarierea obligatorie a infrastructurii digitale publice civile, standarde tehnice, controale și amenzi, fără taxe sau obligații directe de înscriere pentru cetățeni și IMM-uri. Costurile pentru dezvoltare, integrare, securizare și instruire există însă chiar dacă nu cresc organigramele, iar blocarea resurselor neînregistrate poate afecta indirect serviciile oferite populației. Analiza privește forma inițiatorului furnizată: verificarea online nu a fost disponibilă, astfel că nu confirm identitatea acesteia cu forma promulgată a Legii nr. 119/2026 sau stadiul indicat.",
+      "affectedGroups": [
+        "IT & AI",
+        "IMM & Antreprenori",
+        "Angajați & HR",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 7 alin. (1) și (3), coroborat cu art. 26: declararea trebuie făcută în șase luni de la intrarea în vigoare, adică aproximativ un an de la publicare. După termen, resursele neînregistrate nu mai pot fi utilizate. Totuși, art. 6 lasă calendarul dezvoltării registrelor normelor metodologice, fără să garanteze disponibilitatea lor înaintea expirării obligației și fără excepție expresă pentru indisponibilitatea PNIDP.",
+        "Art. 25 alin. (6): repetarea contravențiilor în șase luni atrage suspendarea accesului la funcționalitățile PNIDP până la conformare. Nu sunt delimitate funcționalitățile suspendate și nu este protejat expres accesul necesar înregistrării sau remedierii; astfel, sancțiunea poate împiedica tocmai conformarea. Amenzile sunt de 5.000–10.000 lei pentru faptele de la alin. (1), respectiv 5.000–15.000 lei pentru utilizarea domeniilor neînregistrate.",
+        "Art. 13 alin. (2), sancționat prin art. 25 alin. (1), interzice «duplicarea funcțională» fără să definească suficient această noțiune. Există excepții pentru backup și replici necesare funcționării ori integrității, dar delimitarea față de prelucrări și evidențe legitime rămâne incertă pentru destinatarii unei amenzi.",
+        "Art. 18 alin. (3): datele PNIDP prevalează, până la proba contrară, asupra altor evidențe publice. Este o prezumție răsturnabilă, nu un transfer de proprietate, dar textul nu delimitează suficient conflictele dintre metadatele tehnice și evidențele juridice ori patrimoniale și nu instituie o procedură proprie de rectificare rapidă.",
+        "Art. 8 și art. 10, împreună cu anexa nr. 2: inventarul include configurații, versiuni și locații hardware, iar protecția efectivă depinde de clasificarea corectă a câmpurilor și de normele privind accesul. Textul nu dispune publicarea integrală a acestor informații și exclude conținutul operațional al resurselor; totuși, interdicția datelor personale trebuie corelată cu adresele nominale de e-mail și identificarea responsabililor.",
+        "Art. 21 alin. (2) permite ADR să actualizeze anual lista standardelor obligatorii, în timp ce standardele minime sunt stabilite prin anexă la lege. Raportul dintre aceste instrumente trebuie precizat: o listă administrativă nu poate modifica sau înlătura cerințele legii. Anexa impune și adaptări potențial costisitoare, inclusiv interfețe în română și engleză, virtualizare și containerizare.",
+        "Art. 3 lit. e) definește proiectele digitale prin finanțarea de la bugetul de stat sau din fonduri europene, omițând proiectele finanțate exclusiv din bugete locale ori alte surse. Aceasta creează o posibilă lacună pentru interdicția finanțării proiectelor neînregistrate de la art. 7 alin. (4), deși resursele rezultate rămân supuse inventarierii dacă intră în sfera legii.",
+        "Art. 12 alin. (3) și art. 20 favorizează reutilizarea resurselor, păstrând limitările legale și contractuale: nu obligă automat furnizorii să cedeze drepturile asupra codului sursă și nu instituie un monopol privat. Art. 1 alin. (6) exclude însă integral instituțiile din apărare, ordine publică și securitate națională, separat de excluderea sistemelor clasificate de la alin. (7), ceea ce limitează amploarea inventarului."
+      ],
+      "blindSpotsCaught": "Capcana principală este în capitolul sancțiunilor: accesul la instrumentul obligatoriu de conformare poate fi suspendat chiar până la conformare. Dispozițiile finale nu condiționează interdicția utilizării resurselor de operaționalizarea efectivă a registrelor și nu prevăd o tranziție pentru continuitatea serviciilor. Art. 26 nu conține abrogări sau modificări exprese ale altor legi. În plus, stadiul declarat «Lege 119/2026» înseamnă că un amendament la proiectul deja adoptat nu mai este calea procedurală obișnuită; trebuie verificată forma promulgată și, dacă problema persistă, inițiată modificarea legii.",
+      "constitutionalityNote": "Există vulnerabilități raportate la art. 1 alin. (5) din Constituție: noțiunea sancționată de «duplicare funcțională», întinderea suspendării și dependența termenelor de o platformă fără dată fermă de operaționalizare afectează previzibilitatea. Art. 23 alin. (12) privește legalitatea pedepsei; pentru contravenții, analiza trebuie fundamentată în primul rând pe art. 1 alin. (5) și pe garanțiile aplicabile sancțiunilor de natură punitivă, fără a transforma automat orice amendă în pedeapsă penală internă. Suspendarea necesită o justificare proporțională și garanții pentru conformare și continuitatea serviciilor; nu rezultă însă automat neconstituționalitatea întregii legi. Afirmația «fără impact bugetar» nu înlocuiește fundamentarea cheltuielilor și verificarea sursei de finanțare potrivit art. 138 alin. (5), iar respectarea cerințelor procedurale ale art. 111 alin. (1) trebuie verificată în dosarul parlamentar.",
+      "euLawNote": "Directiva (UE) 2018/958 privește proporționalitatea reglementărilor care restrâng accesul la profesii reglementate sau exercitarea lor; desemnarea unui responsabil digital dintre angajații existenți nu declanșează, prin ea însăși, acest regim (https://eur-lex.europa.eu/eli/dir/2018/958/oj). Nici notificarea TRIS nu devine obligatorie pentru simplul fapt că legea privește digitalizarea: trebuie verificat dacă anumite cerințe constituie reglementări tehnice pentru produse sau reguli privind servicii ale societății informaționale în sensul Directivei (UE) 2015/1535; textul nu reglementează distinct AI și nu dovedește existența sau lipsa notificării (https://eur-lex.europa.eu/eli/dir/2015/1535/oj). Standardele deschise și reutilizarea pot favoriza concurența, dar implementarea și achizițiile trebuie să păstreze neutralitatea tehnologică și cerințe proporționale. GDPR rămâne aplicabil oricăror date personale prelucrate efectiv, inclusiv adreselor profesionale identificabile, indiferent de interdicția formală din art. 10 alin. (3). Invocarea NIS2 în expunerea de motive nu justifică automat fiecare sancțiune sau standard ales.",
+      "senatForm": {
+        "articleRef": "Art. 25 alin. (6)",
+        "proposalContent": "Alineatul (6) se elimină.",
+        "argumentation": "Suspendarea accesului la PNIDP poate împiedica înregistrarea și actualizarea necesare chiar pentru conformare. Textul nu delimitează funcționalitățile suspendate și nu garantează continuitatea serviciilor publice. Amenzile și măsurile corective existente permit sancționarea fără acest blocaj.",
+        "otherComments": "Dacă stadiul de Lege nr. 119/2026 se confirmă, verificați mai întâi forma promulgată. Propunerea poate fundamenta o inițiativă de modificare a legii, nu un amendament la proiectul încheiat. Corelați separat termenele art. 7 cu operaționalizarea efectivă a registrelor."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "analyzedAt": "2026-10-29T14:10:22.472Z",
+      "method": "first-14k",
+      "textChars": null,
+      "form": "initiator",
+      "agyModel": "gemini-4-argon-high",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": 4
+      },
+      "corrections": 0,
+      "replacedAt": "2026-11-30T18:48:42.046Z",
+      "reasons": [
+        "metoda"
+      ]
+    }
+  ]
 }

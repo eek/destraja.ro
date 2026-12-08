@@ -1,79 +1,66 @@
 {
   "slug": "plx-520-2026",
   "billId": "Pl-x 520/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:29:24.068Z",
-  "inputHash": "ad297ca278e5",
-  "riskScore": 3,
-  "summary": "O lege utilă de ratificare a unui împrumut european major, dar cu lipsă de transparență și control parlamentar slab asupra modificărilor ulterioare.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:32:34.107Z",
+  "inputHash": "54eb617c13ee",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 2705,
+    "memoChars": 18675,
+    "baseline": "missing"
+  },
+  "summary": "Un împrumut european avantajos pentru buget, dar aprobat fără textul acordului și cu o delegare prea largă către Guvern.",
   "good": [
     {
-      "text": "Aprobă acordul de împrumut SAFE cu UE de 16,68 miliarde euro, oferind României acces la finanțare europeană de amploare pentru securitate și investiții strategice.",
-      "article": "art. 1",
+      "text": "Aprobă prin lege împrumutul SAFE de 16,68 miliarde de euro de la UE, permițând finanțare la costul redus al Uniunii Europene și trecând angajamentul prin votul Parlamentului.",
+      "article": "art. 1, art. 2 alin. (2)",
       "quote": "Se aprobă Acordul de împrumut (SAFE) dintre Uniunea Europeană și România, semnat la București, la 12 mai 2026 și la Bruxelles, la 20 mai 2026 și la 21 mai 2026, în valoare de 16.680.055.394 euro",
       "weight": 3
     },
     {
-      "text": "Indică precis capitolul și titlurile din bugetul de stat pentru plata dobânzilor și a taxelor, respectând cerința constituțională de a arăta sursa banilor.",
-      "article": "art. 2 alin. (2) și (3)",
+      "text": "Stabilește clar că Ministerul Finanțelor plătește ratele și toate costurile din linii bugetare precise, după metodologia transparentă a UE, reducând riscul de întârzieri sau cheltuieli neîncadrate.",
+      "article": "art. 2 alin. (1)-(3)",
       "quote": "se va asigura de la bugetul de stat prin bugetul Ministerului Finanțelor - Acțiuni generale, din capitolul 55.01 „Tranzacții privind datoria publică și împrumuturi” titlul 30 „Dobânzi”.",
       "weight": 2
     },
     {
-      "text": "Încadrează rambursarea împrumutului în regulile legale ale datoriei publice prin Ministerul Finanțelor, evitând gestionarea paralelă a acestor bani.",
-      "article": "art. 2 alin. (1)",
-      "quote": "se asigură de Ministerul Finanțelor conform legislației în vigoare privind datoria publică, prin mecanismul aferent finanțărilor rambursabile contractate de Guvernul României",
-      "weight": 2
-    },
-    {
-      "text": "Leagă costurile împrumutului de cadrul transparent al Deciziei UE 2024/1974, limitând riscul unor comisioane arbitrare.",
-      "article": "art. 2 alin. (2) și (3)",
-      "quote": "cuprinzând dobândă și alte taxe conform Deciziei de punere în aplicare (EU, EURATOM) 2024/1974 a Comisiei din 12 iulie 2024",
-      "weight": 2
-    },
-    {
-      "text": "Interzice Guvernului să modifice acordul astfel încât să crească obligațiile financiare ale României față de UE fără o nouă lege în Parlament.",
+      "text": "Pune o limită financiară clară pentru modificările negociate de Guvern fără Parlament: acestea nu au voie să crească suma sau obligațiile de plată asumate de România față de UE.",
       "article": "art. 3 alin. (1)",
-      "quote": "să convină cu Comisia Europeană amendamente la Acordul de împrumut care nu sunt de natură să majoreze obligațiile financiare asumate de România față de Uniunea Europeană.",
+      "quote": "Se autorizează Guvernul României ca, prin Ministerul Finanțelor, să convină cu Comisia Europeană amendamente la Acordul de împrumut care nu sunt de natură să majoreze obligațiile financiare asumate de România față de Uniunea Europeană.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Legea aprobă un împrumut de 16,68 miliarde euro fără a include sau anexa textul Acordului, așa că dobânda, scadența, jaloanele și penalitățile nu pot fi verificate.",
+      "text": "Aprobă un împrumut de 16,68 miliarde de euro fără să anexeze textul acordului și fără să prevadă în lege durata, grația, dobânda, jaloanele sau sancțiunile, deci angajamentul real nu reiese din lege.",
       "article": "art. 1",
-      "quote": null,
+      "quote": "Se aprobă Acordul de împrumut (SAFE) dintre Uniunea Europeană și România, semnat la București, la 12 mai 2026 și la Bruxelles, la 20 mai 2026 și la 21 mai 2026, în valoare de 16.680.055.394 euro",
       "weight": 3
     },
     {
-      "text": "Permite Guvernului să schimbe acordul prin hotărâre de Guvern, ocolind Parlamentul, criteriul fiind vag și putând afecta jaloane, termene sau destinația banilor.",
-      "article": "art. 3 alin. (1) și (2)",
-      "quote": "Se autorizează Guvernul României ca, prin Ministerul Finanțelor, să convină cu Comisia Europeană amendamente la Acordul de împrumut care nu sunt de natură să majoreze obligațiile financiare asumate de România față de Uniunea Europeană.",
+      "text": "Permite Guvernului să modifice acordul prin simplă hotărâre, fără vot sau informare în Parlament; nu interzice condiții sau obligații nefinanciare noi și nu spune cine verifică dacă nu cresc costurile.",
+      "article": "art. 3 alin. (1)-(2)",
+      "quote": "Amendamentele convenite potrivit alin. (1) se aprobă prin hotărâre a Guvernului.",
+      "weight": 3
+    },
+    {
+      "text": "Nu fixează în lege destinația banilor pentru apărare și infrastructură, ci îi încadrează ca finanțare a deficitului și refinanțare a datoriei, lăsând împărțirea pe instituții în seama Guvernului.",
+      "article": "art. 2 alin. (1)",
+      "quote": "prin mecanismul aferent finanțărilor rambursabile contractate de Guvernul României, în vederea finanțării deficitului bugetului de stat, refinanțării și rambursării anticipate a datoriei publice guvernamentale.",
       "weight": 2
     },
     {
-      "text": "Nu obligă Guvernul să raporteze periodic Parlamentului sumele trase, stadiul jaloanelor, cheltuirea banilor sau modificările aprobate prin hotărâre de Guvern.",
-      "article": "art. 1 - art. 3 (omisiune)",
-      "quote": null,
+      "text": "Angajează bugetul de stat pe termen foarte lung pentru dobânzi variabile, lichiditate, regie și formula vagă «alte costuri», fără plafon ori estimare a poverii totale.",
+      "article": "art. 2 alin. (1)-(3)",
+      "quote": "achitarea costurilor de finanțare, a costurilor de administrare a lichidității, a costurilor serviciilor pentru cheltuielile de regie și a altor costuri aferente împrumutului se asigură de Ministerul Finanțelor",
       "weight": 2
-    },
-    {
-      "text": "Nu estimează costul total al împrumutului și impactul anual asupra bugetului, dobânda și taxele variind în funcție de costurile de finanțare ale UE.",
-      "article": "art. 2 alin. (2) și (3)",
-      "quote": "Costul de finanțare, cuprinzând dobândă și alte taxe conform Deciziei de punere în aplicare (EU, EURATOM) 2024/1974 a Comisiei din 12 iulie 2024",
-      "weight": 2
-    },
-    {
-      "text": "Include sintagma vagă „alte costuri aferente împrumutului” la cheltuieli cu bunuri și servicii, fără a defini ce tipuri de plăți pot intra aici.",
-      "article": "art. 2 alin. (3)",
-      "quote": "Costul de administrare a lichidității, costul serviciilor pentru cheltuielile de regie și alte costuri aferente împrumutului conform Deciziei de punere în aplicare (EU, EURATOM) 2024/1974 a Comisiei din 12 iulie 2024",
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Anexarea textului Acordului de împrumut la lege și obligarea supunerii spre aprobare parlamentară a modificărilor importante de jaloane sau termene ar elimina riscurile majore.",
+    "text": "Anexarea textului acordului de împrumut cu parametrii esențiali la art. 1 și limitarea art. 3 la ajustări strict tehnice, fără obligații nefinanciare noi și cu raportare către Parlament.",
     "removes": [
       0,
       1
@@ -82,7 +69,9 @@
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

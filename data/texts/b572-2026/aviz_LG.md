@@ -1,6 +1,6 @@
 ## AVIZ
 
-# referitor la propunerea legislativă pentru modificarea și completarea art. 48 din Legea locuinței nr. 114/1996
+referitor la propunerea legislativă pentru modificarea și completarea art. 48 din Legea locuinței nr. 114/1996
 
 Analizând propunerea legislativă pentru modificarea și completarea art. 48 din Legea locuinței nr. 114/1996 (b572/19.10.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5175/26.10.2026 și înregistrată la Consiliul Legislativ cu nr. D889/27.10.2026,
 
@@ -36,12 +36,10 @@ Pe de altă parte, la textul propus pentru alin. (2¹), pentru rigoare normativ�
 
 În context, precizăm că, potrivit prevederilor art. 24 alin. (2) din Normele metodologice aprobate prin Hotărârea Guvernului nr. 1.275/2000 pentru punerea în aplicare a prevederilor Legii locuinței nr. 114/1996, „(2) În situația prevăzută la art. 22 alin. (2) lit. a), durata contractului de închiriere pentru locuințele sociale nu poate depăși data finalizării partajului prin una dintre modalitățile prevăzute de lege”.
 
-6\. La art. III, precizăm că, Normele metodologice pentru punerea în aplicare a prevederilor Legii locuinței nr. 114/1996 au fost aprobate prin Hotărârea Guvernului nr. 1275/2000, cu modificările și completările ulterioare, act normativ ce trebuie indicat în cadrul acestui articol.
+6\. La art. III, precizăm că, Normele metodologice pentru punerea în aplicare a prevederilor Legii locuinței nr. 114/1996 au fost aprobate prin Hotărârea , Guvernului nr. 1275/2000, cu modificările și completările ulterioare, act normativ ce trebuie indicat în cadrul acestui articol.
 
 Ca urmare, pentru precizia normei, recomandăm reformularea enunțului, astfel:
 
 „Art. III. - În termen de ... de zile de la data intrării în vigoare a prezentei legi, Guvernul va modifica în mod corespunzător Normele metodologice pentru punerea în aplicare a prevederilor Legii locuinței nr. 114/1996, aprobate prin Hotărârea Guvernului nr. 1275/2000, publicată în Monitorul Oficial al României, Partea I, nr. 690 din 22 decembrie 2000, cu modificările și completările ulterioare”.
 
 Totodată, recomandăm ca termenul de 30 de zile prevăzut la art. III să se coreleze cu etapele obligatorii ale procedurii de elaborare, avizare și adoptare a hotărârilor Guvernului, respectiv termenul de cel puțin 30 de zile lucrătoare impus pentru consultarea publică de art. 7 alin. (2) și (4) din Legea nr. 52/2003 privind transparența decizională în administrația publică, republicată, cu modificările și completările ulterioare, precum și termenele necesare parcurgerii procedurii de avizare interministerială și obținerii avizelor obligatorii potrivit art. 20 - 24 din Regulamentul privind procedurile, la nivelul Guvernului, pentru elaborarea, avizarea și prezentarea proiectelor de documente de politici publice, a proiectelor de acte normative, precum și a altor documente, în vederea adoptării/aprobării, aprobat prin Hotărârea Guvernului nr. 561/2009, cu modificările și completările ulterioare.
-
-Florin IORPA

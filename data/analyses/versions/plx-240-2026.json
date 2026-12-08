@@ -1,7 +1,7 @@
 {
   "slug": "plx-240-2026",
   "billId": "PL-x 240/2026",
-  "updatedAt": "2026-11-10T09:36:53.903Z",
+  "updatedAt": "2026-11-30T23:44:09.050Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,15 +13,17 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/200/40/0/pl259.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "România și Egiptul semnează un acord-cadru de cooperare militară",
-      "summaryTlDr": "Este o lege tehnică de ratificare, cu un singur articol, fără costuri, taxe sau obligații pentru cetățeni ori firme. Riscul real nu ține de textul legii, ci de felul în care va fi aplicată cooperarea în industria de apărare cu un stat din afara UE și NATO.",
+      "plainTitle": "România ratifică un acord de cooperare militară cu Egiptul",
+      "summaryTlDr": "Este o lege tehnică de ratificare, cu un singur articol, fără costuri sau obligații pentru cetățeni ori firme. Miza reală stă în textul Memorandumului (jurisdicție, cooperare în industria de apărare), iar acesta nu apare în materialele analizate.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -30,28 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Cooperare militară România–Egipt: ratificarea memorandumului semnat la Cairo în 2025",
-      "summaryTlDr": "Este o lege tehnică de ratificare, cu un singur articol, fără taxe, sancțiuni sau obligații pentru cetățeni și firme. Riscurile reale nu sunt în lege, ci în ce nu se vede: textul Memorandumului, cooperarea în industria de apărare cu un stat terț și protecția informațiilor clasificate, amânată pentru un acord separat.",
+      "plainTitle": "România și Egiptul semnează un acord-cadru de cooperare militară",
+      "summaryTlDr": "Este o lege tehnică de ratificare, cu un singur articol, care dă forță juridică internă unui memorandum-cadru de cooperare militară. Nu creează obligații pentru cetățeni sau firme. Singurele semne de întrebare țin de transparență, de controlul parlamentar și de cooperarea pe industria de apărare cu un stat din afara UE/NATO.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.senat.ro/legis/PDF/2026/26L338FS.PDF",
       "source": "senat.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "România ratifică un acord de cooperare militară cu Egiptul",
-      "summaryTlDr": "Este o lege tehnică de ratificare, cu un singur articol, fără taxe, sancțiuni sau obligații pentru cetățeni ori firme. Riscul este scăzut. Singurele rezerve țin de transparența costurilor și de controlul cooperării în industria de apărare.",
+      "plainTitle": "România ratifică acordul de cooperare militară cu Egiptul",
+      "summaryTlDr": "Lege tehnică de ratificare, cu un singur articol: nu creează taxe, obligații sau sancțiuni pentru cetățeni ori firme. Singurul punct sensibil e politic, nu juridic: cooperarea în industriile de apărare cu un stat pentru care UE a cerut prudență la exporturi. Această cooperare rămâne oricum supusă controlului exporturilor.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,85 +65,47 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Ratificarea acordului militar cu Egiptul a trecut tacit de Cameră, fără nicio modificare de fond",
-      "summary": "Textul ratificării a rămas identic. Acum se menționează doar că, Camera Deputaților nu a votat în termen, iar proiectul se consideră adoptat în forma inițială. Pentru cetățeni și firme nu se schimbă nimic.",
-      "changes": [
-        {
-          "title": "Adoptat tacit de Cameră, fără vot",
-          "text": "S-a adăugat mențiunea că proiectul se consideră adoptat de Camera Deputaților în forma inițială, fiindcă termenul de vot a expirat. Este o schimbare de procedură, nu de conținut.",
-          "effect": "neutru",
-          "major": false,
-          "article": null,
-          "before": null,
-          "after": "Acest proiect de lege se consideră adoptat de Camera Deputaților în forma inițială, în condițiile art. 75 alin. (2) teza a III-a din Constituția României, republicată.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Formula de adoptare adaptată etapei parlamentare",
-          "text": "Formula finală a legii a fost înlocuită cu formula pentru un proiect adoptat de o singură Cameră. Este o modificare de tehnică legislativă.",
-          "effect": "neutru",
-          "major": false,
-          "article": null,
-          "before": "Parlamentul României adoptă prezenta lege.",
-          "after": "Camera Deputaților adoptă prezentul proiect de lege.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        }
-      ],
+      "headline": "Camera l-a adoptat tacit, în forma inițială: textul legii nu s-a schimbat",
+      "summary": "Camera Deputaților nu a schimbat nimic: proiectul se consideră adoptat în forma inițială, conform art. 75 alin. (2) din Constituție. Legea doar ratifică memorandumul militar cu Egiptul și nu aduce taxe, sancțiuni sau obligații noi pentru cetățeni ori firme.",
+      "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Clauza de jurisdicție pentru militarii în vizită nu este explicată public",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Impact bugetar declarat zero, deși vizitele și comitetul mixt generează cheltuieli MApN",
+            "text": "Textul Memorandumului lipsește; regulile de jurisdicție asupra personalului în vizită nu pot fi verificate",
             "major": false,
             "article": null
           },
           {
-            "text": "Informațiile clasificate sunt protejate doar de principiu, acordul separat încă lipsește",
+            "text": "Schimbul de informații clasificate nu are cadru complet până la un acord separat",
             "major": false,
             "article": null
           },
           {
-            "text": "Denunțarea acordului din 1976 este implicită, fără dispoziție expresă în lege",
-            "major": false,
-            "article": "art. unic"
-          },
-          {
-            "text": "Cooperarea în industria de apărare nu are mecanisme proprii de control descrise",
+            "text": "Denunțarea acordului din 1976 nu explică ce se întâmplă cu acțiunile în derulare",
             "major": false,
             "article": null
           },
           {
-            "text": "Nicio dezbatere de fond la Camera Deputaților, adoptare tacită",
+            "text": "Cooperare în industriile de apărare cu un partener din afara UE și NATO",
             "major": false,
-            "article": "art. unic"
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Nu creează taxe, sancțiuni, licențe sau obligații pentru cetățeni sau IMM-uri",
+            "text": "Legea doar ratifică: fără taxe, sancțiuni sau obligații noi pentru cetățeni ori firme",
             "major": true,
             "article": "art. unic"
           },
           {
-            "text": "Înlocuiește acordul învechit din 1976 cu un cadru de cooperare actualizat",
-            "major": false,
-            "article": "art. unic"
-          },
-          {
-            "text": "Exporturile de armament rămân supuse Legii 232/2016 și Poziției comune PESC",
+            "text": "Acordul tehnico-militar din 1976 va fi denunțat, o curățare legislativă utilă",
             "major": false,
             "article": null
           },
           {
-            "text": "Ratificarea are temei legal clar în Legea 590/2003 privind tratatele",
+            "text": "Transferurile de tehnică militară rămân supuse controlului exporturilor și normelor UE",
             "major": false,
-            "article": "art. unic"
+            "article": null
           }
         ],
         "partial": false
@@ -148,62 +116,58 @@
         "same": 0.25
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-11-10T09:36:42.481Z"
+      "schema": 4,
+      "basis": {
+        "a": "0ab4d522227f26d8",
+        "b": "ee678b4a3b40588d",
+        "findings": "177d4391dc83d847",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:28:06.828Z"
     },
     {
       "from": "camera",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: legea doar ratifică memorandumul militar cu Egiptul",
-      "summary": "Textul votat de Senat este identic ca fond cu cel adoptat tacit de Cameră. Diferențele sunt doar de redactare („între” a devenit „dintre”) și formula de adoptare, deci nu apar riscuri noi pentru cetățeni sau firme.",
+      "headline": "Senatul a votat același text; s-a schimbat doar „între” în „dintre” în titlu",
+      "summary": "Textul votat de Senat e același cu cel adoptat tacit de Cameră: legea doar ratifică memorandumul militar cu Egiptul. S-au schimbat doar camera care adoptă, formula de adoptare și „între” devenit „dintre”, fără efect pentru cetățeni sau firme.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Protecția informațiilor clasificate e doar de principiu, acordul separat lipsește încă",
+            "text": "Clauza de jurisdicție asupra militarilor aflați în vizită nu poate fi verificată fără memorandum",
             "major": false,
             "article": null
           },
           {
-            "text": "Impactul financiar e trecut „Nu este cazul”, deși vizitele și reuniunile costă",
+            "text": "Denunțarea acordului din 1976 nu apare în lege; acțiunile în derulare rămân neclarificate",
             "major": false,
             "article": null
           },
           {
-            "text": "Textul integral al Memorandumului lipsește, clauzele de jurisdicție nu pot fi verificate",
+            "text": "Protecția informațiilor clasificate depinde de un acord separat, încă neîncheiat",
             "major": false,
             "article": null
           },
           {
-            "text": "Denunțarea Acordului din 1976 e implicită, nu prevăzută expres în lege",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "La Cameră adoptare tacită, fără dezbatere de fond",
+            "text": "Cooperarea în industrii de apărare se deschide cu un partener din afara UE/NATO",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Legea doar ratifică, fără taxe, sancțiuni sau obligații pentru cetățeni ori firme",
+            "text": "Legea doar ratifică memorandumul: fără taxe, obligații sau sancțiuni pentru cetățeni ori firme",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Înlocuiește Acordul din 1976, asanare legislativă utilă",
+            "text": "Exporturile militare către Egipt rămân supuse licențierii naționale și Poziției Comune 2008/944/PESC",
             "major": false,
             "article": null
           },
           {
-            "text": "Costurile sunt acoperite din bugetul existent al MApN",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Senatul, Camera decizională, a dezbătut proiectul pe fond",
+            "text": "Denunțarea acordului tehnico-militar din 1976 curăță legislația de un tratat depășit",
             "major": false,
             "article": null
           }
@@ -211,13 +175,19 @@
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 4,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-11-10T09:36:53.903Z"
+      "schema": 4,
+      "basis": {
+        "a": "ee678b4a3b40588d",
+        "b": "c341603040bb878a",
+        "findings": "44c7a1321a846b8d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:28:27.796Z"
     }
   ]
 }

@@ -1,144 +1,119 @@
 {
   "slug": "plx-8-2026",
   "billId": "PL-x 8/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:39:12.841Z",
-  "inputHash": "33255f180e40",
-  "riskScore": 5,
-  "summary": "O lege utilă pentru o criză concretă (sancțiunile asupra Lukoil), cu goluri de redactare, stricată mai ales de o excepție permanentă care permite atribuirea perimetrelor fără licitație.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:35:35.499Z",
+  "inputHash": "b4ddb5a477e8",
+  "riskScore": 5.7,
+  "input": {
+    "textChars": 6858,
+    "memoChars": 20220,
+    "baseline": {
+      "file": "data/baseline/plx-8-2026.json",
+      "key": "f602c8a38949d06a",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O aprobare fără amendamente a unor reguli deja în vigoare: permite continuarea activității petroliere, dar păstrează riscuri serioase la atribuirea fără concurs și excluderea titularilor.",
   "good": [
     {
-      "text": "Statul poate scoate dintr-un acord petrolier doar firma sancționată sau periculoasă, fără să oprească tot proiectul și fără să-i pedepsească pe ceilalți parteneri.",
-      "article": "art. unic pct. 1 (art. 3¹ alin. (2) din Legea 238/2004)",
-      "quote": "se poate aproba denunțarea unilaterală totală sau parțială a acordului petrolier",
+      "text": "Menține posibilitatea excluderii unui titular fără desființarea întregului acord, iar ceilalți pot continua concesiunea; astfel pot fi protejate investițiile și veniturile viitoare ale statului.",
+      "article": "Art. unic pct. 1–2 din OUG: art. 3¹ alin. (2)–(5)",
+      "quote": "În situația în care titularii față de care nu operează denunțarea acordului petrolier optează pentru continuarea concesiunii potrivit alin. (4), aceasta se realizează prin încheierea unui act adițional",
+      "lawQuote": "se poate aproba denunțarea unilaterală totală sau parțială a acordului petrolier.",
       "weight": 3
     },
     {
-      "text": "Un partener minoritar nu mai poate bloca singur explorarea. Ceilalți pot continua lucrările, dar numai dacă își asumă obligațiile din program.",
-      "article": "art. unic pct. 3 (art. 30 alin. (2¹) din Legea 238/2004)",
-      "quote": "se poate încheia un nou acord petrolier cu ceilalți titulari care își asumă obligațiile în acest sens.",
-      "weight": 2
-    },
-    {
-      "text": "Excluderea unei firme nu poate fi decisă de o singură instituție. E nevoie de propunerea autorității, de hotărâre de Guvern și de avizul CSAT.",
-      "article": "art. unic pct. 1 (art. 3¹ alin. (2))",
-      "quote": "prin hotărâre a Guvernului, cu avizul Consiliului Suprem de Apărare a Țării",
-      "weight": 2
-    },
-    {
-      "text": "Hotărârea trebuie să spună clar care firmă iese din acord și de la ce dată, ceea ce reduce disputele despre momentul și persoana vizată.",
-      "article": "art. unic pct. 2 (art. 3¹ alin. (3))",
-      "quote": "prin hotărâre a Guvernului se stabilește titularul căruia îi încetează calitatea de parte a acordului petrolier și data ieșirii acestuia din acord.",
-      "weight": 2
-    },
-    {
-      "text": "Partenerii rămași sunt notificați oficial și au un termen fix, de 30 de zile, ca să decidă dacă rămân, așa că știu exact ce au de făcut.",
-      "article": "art. unic pct. 2 (art. 3¹ alin. (4))",
-      "quote": "autoritatea competentă și de reglementare notifică titularii care nu fac obiectul denunțării, în vederea exprimării opțiunii pentru continuarea concesiunii într-un termen de 30 zile",
-      "weight": 2
-    },
-    {
-      "text": "Noul act adițional intră în vigoare abia după publicarea hotărârii în Monitorul Oficial, deci schimbarea devine publică.",
-      "article": "art. unic pct. 2 (art. 3¹ alin. (5))",
+      "text": "Excluderea cere propunerea autorității, hotărâre de Guvern și aviz CSAT. Identificarea titularului și a datei ieșirii, plus publicarea aprobării actului adițional, oferă repere verificabile.",
+      "article": "Art. unic pct. 1–2 din OUG: art. 3¹ alin. (2), (3) și (5)",
       "quote": "Acest act adițional va intra în vigoare la data publicării în Monitorul Oficial al României, Partea I, a hotărârii Guvernului de aprobare.",
-      "weight": 1
+      "lawQuote": "prin hotărâre a Guvernului, cu avizul Consiliului Suprem de Apărare a Țării, se poate aproba denunțarea unilaterală totală sau parțială a acordului petrolier.",
+      "weight": 2
     },
     {
-      "text": "Acordul dat direct nu poate dura mai mult decât acordul inițial și trebuie aprobat prin hotărâre de Guvern.",
-      "article": "art. unic pct. 3 (art. 30 alin. (2¹))",
-      "quote": "se poate face pentru o durată de cel mult durata acordului petrolier inițial și se aprobă prin hotărâre a Guvemului",
-      "weight": 1
+      "text": "Acordul direct privește perimetrul liber redelimitat și ceilalți titulari care își asumă obligațiile pentru finalizarea explorării; aceste condiții pot ajuta la continuarea lucrărilor deja începute.",
+      "article": "Art. unic pct. 3 din OUG: art. 30 alin. (2¹)",
+      "quote": "se poate încheia un nou acord petrolier cu ceilalți titulari care își asumă obligațiile în acest sens.",
+      "lawQuote": "în vederea finalizării lucrărilor din programul de explorare asumat, pentru continuarea operațiunilor petroliere în perimetrul liber rezultat în urma redelimitării acestuia în condițiile legii",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Perimetrul eliberat poate fi dat direct partenerilor rămași, fără licitație. Concurența dispare, iar statul riskă un conflict cu regula UE a procedurilor deschise (Directiva 94/22/CE).",
-      "article": "art. unic pct. 3 (art. 30 alin. (2¹))",
-      "quote": "Atribuirea directă a acordului de concesiune petrolieră pentru explorare-dezvoltare-exploatare se poate face",
+      "text": "Păstrează o excepție permanentă de la concurs după refuzul unui act adițional pentru explorare, fără a cere un refuz nejustificat ori motive de securitate; titularii existenți sunt favorizați față de concurenți.",
+      "article": "Art. unic pct. 3 din OUG: art. 30 alin. (2¹)",
+      "quote": "iar unul sau mai mulți titulari nu acceptă încheierea unui act adițional la acordul petrolier în termenii și condițiile propuse de autoritatea competentă și de reglementare",
+      "lawQuote": "Acordul petrolier se încheie cu câștigătorul unui apel public de ofertă, organizat de autoritatea competentă și de reglementare în condițiile prezentei legi.",
       "weight": 3
     },
     {
-      "text": "Autoritatea fixează singură condițiile actului adițional, fără criterii în lege. Cine le refuză poate pierde perimetrul, ceea ce deschide calea presiunilor și a favoritismului.",
-      "article": "art. unic pct. 3 (art. 30 alin. (2¹))",
-      "quote": "nu acceptă încheierea unui act adițional la acordul petrolier în termenii și condițiile propuse de autoritatea competentă și de reglementare",
+      "text": "Menține excluderea pentru motive de securitate națională fără criterii speciale de necesitate și proporționalitate; avizul CSAT nu înlătură singur riscul interpretărilor largi și al intervențiilor arbitrare.",
+      "article": "Art. unic pct. 1–2 din OUG: art. 3¹ alin. (2)–(3)",
+      "quote": "din motive de securitate națională, prin hotărâre a Guvernului, cu avizul Consiliului Suprem de Apărare a Țării",
+      "lawQuote": "În cazul acordurilor petroliere în vigoare, la propunerea autorității competente și de reglementare, din motive de securitate națională",
       "weight": 3
     },
     {
-      "text": "Nu e clar ce se întâmplă dacă un partener rămas acceptă și altul refuză. Textul pare să ducă la încetarea întregii concesiuni, adică exact blocajul pe care legea voia să-l evite.",
-      "article": "art. unic pct. 2 (art. 3¹ alin. (4))",
-      "quote": "acest fapt este considerat drept renunțare a titularului la acord și conduce la încetarea concesiunii conform art. 38 lit. b).",
+      "text": "Nu clarifică repartizarea investițiilor, lucrărilor, datoriilor, garanțiilor și obligațiilor de abandonare ori mediu după excludere, nici tratamentul despăgubirilor; pot apărea litigii și costuri neacoperite.",
+      "article": "Art. unic pct. 2 din OUG: art. 3¹ alin. (3)–(5)",
+      "quote": "prin hotărâre a Guvernului se stabilește titularul căruia îi încetează calitatea de parte a acordului petrolier și data ieșirii acestuia din acord.",
+      "lawQuote": "aceasta se realizează prin încheierea unui act adițional la acordul petrolier existent.",
       "weight": 3
     },
     {
-      "text": "Legea nu spune cine preia cota firmei excluse și nici datoriile, garanțiile, obligațiile de mediu sau de închidere a sondelor. Riscul ca acestea să ajungă la stat crește.",
-      "article": "art. unic pct. 2 (art. 3¹ alin. (5))",
-      "quote": "aceasta se realizează prin încheierea unui act adițional la acordul petrolier existent.",
+      "text": "Tăcerea timp de 30 de zile valorează renunțare și conduce la încetarea concesiunii, inclusiv pentru titulari fără culpă. Nu este clar dacă refuzul unuia singur împiedică și continuarea cu ceilalți.",
+      "article": "Art. unic pct. 2 din OUG: art. 3¹ alin. (4)",
+      "quote": "Dacă în acest termen, aceștia nu comunică opțiunea de continuare a concesiunii, sau refuză continuarea acordului, acest fapt este considerat drept renunțare a titularului la acord",
+      "lawQuote": "acest fapt este considerat drept renunțare a titularului la acord și conduce la încetarea concesiunii conform art. 38 lit. b).",
       "weight": 3
     },
     {
-      "text": "Excepția de la licitație este permanentă și se aplică oricărui acord aflat în explorare, nu doar cazurilor de sancțiuni sau de securitate națională.",
-      "article": "art. unic pct. 3 (art. 30 alin. (2¹))",
-      "quote": "Prin excepție de la alin. (2), în situația în care un acord petrolier are mai mulți titulari",
+      "text": "Noul acord atribuit direct poate dura cât întregul acord inițial, nu doar cât perioada rămasă. Astfel, accesul concurenților la perimetru poate fi amânat mult peste termenul acordului inițial.",
+      "article": "Art. unic pct. 3 din OUG: art. 30 alin. (2¹)",
+      "quote": "Atribuirea directă a acordului de concesiune petrolieră pentru explorare-dezvoltare-exploatare se poate face pentru o durată de cel mult durata acordului petrolier inițial",
+      "lawQuote": "Atribuirea directă a acordului de concesiune petrolieră pentru explorare-dezvoltare-exploatare se poate face pentru o durată de cel mult durata acordului petrolier inițial",
       "weight": 2
     },
     {
-      "text": "Regulile se aplică și contractelor deja semnate, fără nicio prevedere despre despăgubiri sau investițiile făcute de firma exclusă. Statul se expune la arbitraje internaționale costisitoare.",
-      "article": "art. unic pct. 1-3 (art. 3¹ alin. (2)-(5), art. 30 alin. (2¹))",
-      "quote": "În cazul acordurilor petroliere în vigoare, la propunerea autorității competente și de reglementare",
+      "text": "Nu corelează data ieșirii titularului cu aprobarea actului adițional și nu fixează un termen pentru aceasta; responsabilitățile și condițiile continuării operațiunilor pot rămâne incerte în interval.",
+      "article": "Art. unic pct. 2 din OUG: art. 3¹ alin. (3) și (5)",
+      "quote": "Acest act adițional va intra în vigoare la data publicării în Monitorul Oficial al României, Partea I, a hotărârii Guvernului de aprobare.",
+      "lawQuote": "prin hotărâre a Guvernului se stabilesc titularul căruia îi încetează calitatea de parte a acordului petrolier și data ieșirii acestuia din acord.",
       "weight": 2
     },
     {
-      "text": "„Motivele de securitate națională” nu sunt definite și nu există cerințe de motivare sau de contestare. Avizul CSAT este, de regulă, secret, așa că controlul public este slab.",
-      "article": "art. unic pct. 1 (art. 3¹ alin. (2))",
-      "quote": "din motive de securitate națională, prin hotărâre a Guvernului",
+      "text": "Urgența este justificată prin sancțiuni și termene punctuale, dar excepția comercială de la concurs este permanentă și mai largă; justificarea insuficientă a acestei diferențe creează un risc de contestare constituțională.",
+      "article": "Preambulul OUG și art. unic pct. 3: art. 30 alin. (2¹)",
+      "quote": "în considerarea faptului că aceste elemente vizează interesul public și constituie situații de urgență și extraordinare, a căror reglementare nu poate fi amânată,",
       "weight": 2
     },
     {
-      "text": "Dacă un partener nu răspunde în 30 de zile, tăcerea lui contează automat ca renunțare. Sancțiunea e dură, iar termenul e scurt pentru decizii de investiții atât de mari.",
-      "article": "art. unic pct. 2 (art. 3¹ alin. (4))",
-      "quote": "Dacă în acest termen, aceștia nu comunică opțiunea de continuare a concesiunii, sau refuză continuarea acordului",
+      "text": "Fundamentarea se contrazice privind dreptul UE, invocă reguli absente despre zone petroliere și folosește rubrici de redevențe miniere, fără estimări financiare; beneficiile și compatibilitatea UE nu sunt demonstrate.",
+      "article": "Preambulul OUG; expunerea de motive, secțiunile 2.3, 3, 4 și 5.3",
+      "quote": "necesitatea urgentă de transpunere integrală a prevederilor art. 2 alin. (2) si a art. 3 din Directiva 94/22/CE",
       "weight": 2
-    },
-    {
-      "text": "Urgența invocată (termenul sancțiunilor contra Lukoil) justifică art. 3¹, dar nu și regula permanentă din art. 30, adoptată tot prin ordonanță de urgență. Există risc de neconstituționalitate (art. 115 alin. (4)).",
-      "article": "preambulul OUG nr. 67/2025; art. unic pct. 3",
-      "quote": "în considerarea faptului că aceste elemente vizează interesul public și constituie situații de urgență și extraordinare, a căror reglementare nu poate fi amânată",
-      "weight": 2
-    },
-    {
-      "text": "Nu e clar ce se întâmplă cu partenerul care refuză: ce păstrează din perimetru și cum se recuperează investițiile lui. Redelimitarea e lăsată pe seama normelor, nu a legii.",
-      "article": "art. unic pct. 3 (art. 30 alin. (2¹))",
-      "quote": "în perimetrul liber rezultat în urma redelimitării acestuia în condițiile legii",
-      "weight": 2
-    },
-    {
-      "text": "Renunțarea presupusă din art. 3¹ nu este corelată cu condițiile obișnuite ale renunțării din art. 40 al Legii petrolului (obligații de închidere, refacerea mediului).",
-      "article": "art. unic pct. 2 (art. 3¹ alin. (4))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Nu există un termen în care Guvernul trebuie să aprobe actul adițional. Acordul poate rămâne în suspensie după ce partenerii au ales să continue.",
-      "article": "art. unic pct. 2 (art. 3¹ alin. (5))",
-      "quote": null,
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Scoateți art. 30 alin. (2¹) sau limitați-l la cazurile de sancțiuni internaționale și securitate națională, cu criterii legale pentru condițiile impuse și cu licitația ca regulă.",
+    "text": "Eliminați atribuirea directă din art. 30 alin. (2¹) și rescrieți art. 3¹ alin. (2)–(5) cu motive verificabile, termene rezonabile și reguli pentru tranziție, obligații și despăgubiri; rămân problemele de fundamentare.",
     "removes": [
       0,
       1,
+      2,
+      3,
       4,
-      8,
-      9
+      5
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 3.5
+    "scoreAfter": 3
   },
   "quotes": {
-    "checked": 17,
-    "verified": 17
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 9,
+    "lawVerified": 9
   }
 }

@@ -84,7 +84,7 @@ async function waitTurn() {
   }
 }
 
-async function politeFetch(url, init = {}) {
+export async function politeFetch(url, init = {}) {
   await waitTurn();
   requestStats.count++;
   try {

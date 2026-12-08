@@ -1,7 +1,11 @@
 {
   "slug": "plx-367-2026",
   "billId": "PL-x 367/2026",
-  "updatedAt": "2026-10-29T13:07:46.615Z",
+  "updatedAt": "2026-12-02T12:22:34.071Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Zone noi pentru protejarea naturii, cerute de PNRR, și geoparcurile scoase din lista ariilor protejate",
-      "summaryTlDr": "Lege utilă și în mare parte tehnică: dă României cadrul legal pentru zonele de natură cerute de UE și de PNRR. Problema este că restricțiile pe terenurile private vor fi stabilite prin ordin de ministru, iar compensațiile sunt doar promise, fără termen și fără bani garantați.",
+      "plainTitle": "Zone noi de protecție a naturii cerute de PNRR; geoparcurile ies din ariile protejate",
+      "summaryTlDr": "Un cadru util, cerut de PNRR, care cere acordul proprietarilor pentru zonele noi. Lasă însă găuri: compensații fără bani garantați, o interdicție totală fără excepție pentru urgențe și geoparcuri scoase din protecție fără regim de tranziție, pe care Parlamentul le poate repara la aprobare.",
       "scores": {
         "agy": 5,
         "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/60/7/se401.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Zone noi de protecție a naturii cerute de PNRR și scoaterea geoparcurilor dintre ariile protejate",
-      "summaryTlDr": "Lege în mare tehnică și utilă: preia conceptul UE de „protecție strictă” sub alt nume, ca să nu fie confundat cu zonele intangibile din parcuri. Problema e la proprietari: restricțiile vin prin ordin de ministru, iar compensațiile depind de o HG fără termen și de cât se alocă în buget.",
+      "plainTitle": "Noile „zone prioritare pentru biodiversitate”, cerute prin PNRR, și scoaterea geoparcurilor din categoria ariilor protejate",
+      "summaryTlDr": "Ordonanța e în mare utilă, pentru că îndeplinește jalonul PNRR 34 și se bazează pe zone deja protejate sau pe acordul proprietarului. Lasă însă găuri reale: compensații fără buget și fără garanții, o interdicție totală care nu exceptează nici intervențiile de urgență și dispariția regimului de arie protejată pentru geoparcuri, fără nicio normă tranzitorie.",
       "scores": {
         "agy": 5,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,84 +47,100 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; compensațiile depind tot de o HG fără termen",
-      "summary": "Senatul a aprobat ordonanța așa cum a trimis-o Guvernul. Legea de aprobare precizează acum doar data ordonanței și Monitorul Oficial în care a apărut. Riscurile rămân: restricții pe terenuri, cu compensații care depind de o HG fără termen și de bugetul disponibil.",
+      "headline": "Senatul a aprobat OUG 25/2026 fără modificări; problemele din ordonanță rămân",
+      "summary": "Senatul a aprobat ordonanța exact cum a venit de la Guvern. S-au schimbat doar formula de adoptare și trimiterea la Monitorul Oficial, așa că regulile pentru proprietari și firme rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Compensațiile depind de o HG fără termen și de bani la buget",
+            "text": "În zonele de non-intervenție lipsesc excepțiile pentru urgențe, dezastre și specii invazive",
             "major": true,
-            "article": "art. I pct. 8 (art. 26 alin. (1¹))"
+            "article": "art. 40⁵"
           },
           {
-            "text": "UAT-urile proprietare și arendașii sau chiriașii de pajiști nu primesc compensații",
+            "text": "Întreținerea drumurilor și rețelelor existente în zonele de non-intervenție nu e reglementată",
             "major": true,
-            "article": "art. I pct. 8 (art. 26 alin. (1¹))"
+            "article": "art. 40⁵"
           },
           {
-            "text": "La suprapuneri nu e clar ce sumă se plătește",
+            "text": "Compensațiile vin doar după HG și în limita bugetului, restricțiile pot începe înainte",
             "major": true,
-            "article": "art. I pct. 8 (art. 26 alin. (1²))"
+            "article": "art. 26 alin. (1¹)"
           },
           {
-            "text": "Legea nu spune ce activități pot fi limitate în zonele prioritare",
+            "text": "Fișa financiară dă impact zero, deși bugetul compensațiilor nu poate fi estimat",
             "major": true,
-            "article": "art. I pct. 1 (art. 4 pct. 41)"
+            "article": "art. 26 alin. (1¹)"
           },
           {
-            "text": "Protecția față de presiuni „din afară” poate restrânge și terenurile învecinate",
+            "text": "Rezervațiile, monumentele naturii și pădurile virgine devin zone prioritare fără acordul proprietarului",
             "major": true,
-            "article": "art. I pct. 1 (art. 4 pct. 41)"
+            "article": "art. 40³, art. 40⁸"
           },
           {
-            "text": "Zonele pot fi desemnate și în afara ariilor protejate existente",
+            "text": "Neclar dacă la suprapunerea ariilor se plătește suma cea mai mare sau se exclude cumulul",
             "major": true,
-            "article": "art. I pct. 9 (art. 40¹–40²)"
+            "article": "art. 26 alin. (1²)"
           },
           {
-            "text": "Nu se spune dacă ghidul pentru păduri e obligatoriu pentru proprietari",
+            "text": "Activitățile permise în management activ sunt formulate vag, fără lemn, vânătoare, pescuit",
             "major": true,
-            "article": "art. I pct. 7 (art. 24 alin. (1¹))"
+            "article": "art. 40⁶ lit. g), h)"
           },
           {
-            "text": "Desemnare prin ordin de ministru; Agricultura avizează doar pajiștile permanente",
+            "text": "Încadrarea zonelor se decide prin metodologie și formular aprobate prin ordin",
             "major": false,
-            "article": "art. I pct. 9 (art. 40¹–40²)"
+            "article": "art. 40³"
+          },
+          {
+            "text": "Expunerea de motive dă HG-ului 2 luni, ordonanța prevede 6 luni",
+            "major": false,
+            "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Proprietarii privați și concesionarii au dreptul la compensații pentru restricții",
+            "text": "Proprietarii afectați de restricții primesc un drept legal la compensații",
             "major": true,
-            "article": "art. I pct. 8 (art. 26 alin. (1¹))"
+            "article": "art. 26 alin. (1¹)"
           },
           {
-            "text": "Zonele prioritare sunt distincte de zonele de protecție strictă din parcuri",
-            "major": false,
-            "article": "art. I pct. 1 (art. 4 pct. 41)"
+            "text": "Pentru suprafețele noi e necesar acordul proprietarului, consiliului local sau administratorului",
+            "major": true,
+            "article": "art. 40⁸"
           },
           {
-            "text": "Metodologia de desemnare cere avizul Academiei Române",
-            "major": false,
-            "article": "art. I pct. 9 (art. 40¹–40²)"
+            "text": "În management activ sunt permise expres intervenții de urgență, dezastre și specii invazive",
+            "major": true,
+            "article": "art. 40⁶ lit. i)–k)"
           },
           {
-            "text": "Introduce zonele strict protejate cerute de Strategia UE 2030 și PNRR",
+            "text": "În non-intervenție rămân permise cercetarea, educația ecologică și ecoturismul fără construcții",
             "major": false,
-            "article": "art. I pct. 1 (art. 4 pct. 41)"
+            "article": "art. 40⁵"
+          },
+          {
+            "text": "HG-ul privind compensațiile are un termen de adoptare de 6 luni",
+            "major": false,
+            "article": "art. II"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:07:46.614Z"
+      "schema": 4,
+      "basis": {
+        "a": "fe133b1b08910a96",
+        "b": "97add9f1ff535f45",
+        "findings": "192c197829c66e65",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:22:34.071Z"
     }
   ]
 }

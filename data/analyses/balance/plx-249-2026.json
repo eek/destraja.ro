@@ -1,93 +1,78 @@
 {
   "slug": "plx-249-2026",
   "billId": "PL-x 249/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:54:18.918Z",
-  "inputHash": "e0636939362f",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:13:14.497Z",
+  "inputHash": "8209d95d98ef",
   "riskScore": 2.7,
-  "summary": "O lege mai mult declarativă: confirmă în lege ce există deja, dar nu dă medicilor zilele de vechime în plus promise și are o prevedere neclară care poate restrânge drepturi.",
+  "input": {
+    "textChars": 2083,
+    "memoChars": 7324,
+    "baseline": {
+      "file": "data/baseline/plx-249-2026.json",
+      "key": "9bc13953734b816f",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege golită de conținut față de ce promite expunerea de motive, care adaugă o confuzie juridică la gărzile pe contract distinct.",
   "good": [
     {
-      "text": "Scrie direct în lege că garda medicală este timp de muncă. Asta respectă dreptul UE și împiedică tratarea gărzii ca simplă disponibilitate neplătită.",
-      "article": "art. I, art. 386¹ alin. (1)",
-      "quote": "organizată potrivit reglementărilor legale speciale privind timpul de muncă și efectuare gărzilor, constituie timp de muncă",
+      "text": "Consacră expres în lege că gărzile personalului medical din spitalele publice sunt timp de muncă, iar cele din durata normală sau în completarea ei contează la vechimea în muncă și în specialitate.",
+      "article": "art. I – art. 386¹ alin. (1) și (2)",
+      "quote": "Activitatea de gardă desfășurată de personalul medical în unitățile sanitare publice, organizată potrivit reglementărilor legale speciale privind timpul de muncă și efectuare gărzilor, constituie timp de muncă.",
       "weight": 2
     },
     {
-      "text": "Ridică la nivel de lege regula, existentă până acum doar într-un ordin de ministru, că orele de gardă contează la vechimea în muncă și în specialitate.",
-      "article": "art. I, art. 386¹ alin. (2) și (3)",
-      "quote": "se valorifică la stabilirea vechimii în muncă și, după caz, în specialitate, potrivit regulilor generale aplicabile raporturilor de muncă",
-      "weight": 2
-    },
-    {
-      "text": "Precizează că nu se umblă la regulile despre odihnă și ore suplimentare. Medicii nu pot fi obligați la gărzi mai lungi, iar pacienții nu sunt puși în pericol.",
-      "article": "art. I, art. 386¹ alin. (5)",
-      "quote": "nu aduc atingere drepturilor și obligațiilor stabilite de legislația muncii",
-      "weight": 1
-    },
-    {
-      "text": "Nu costă bugetul, nu creează taxe sau formulare noi și dă 30 de zile de pregătire înainte de aplicare.",
-      "article": "art. II",
-      "quote": "Prezenta lege intră în vigoare la 30 de zile de la data publicării în Monitorul Oficial al României, Partea I",
+      "text": "Păstrează intacte drepturile din legislația muncii privind timpul de muncă, munca suplimentară și odihna și nu afectează recunoașterea experienței medicilor din sistemul public și privat prevăzută deja la art. 386.",
+      "article": "art. I – art. 386¹ alin. (5)",
+      "quote": "Prevederile prezentului articol nu instituie derogări de la regimul juridic general al timpului de muncă, al muncii suplimentare și al timpului de odihnă și nu aduc atingere drepturilor și obligațiilor stabilite de legislația muncii.",
+      "lawQuote": "constituie experiență profesională de medic, indiferent dacă aceștia desfășoară activitățile profesionale în sistemul public și/sau privat, în calitate de angajați",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Motivarea promite că fiecare zi acoperită de o gardă de 24 de ore va conta ca zi separată de vechime. Textul votat nu spune asta, ba chiar exclude orice excepție de la regulile generale.",
-      "article": "art. I, art. 386¹ alin. (5)",
-      "quote": "Prevederile prezentului articol nu instituie derogări de la regimul juridic general al timpului de muncă, al muncii suplimentare și al timpului de odihnă",
+      "text": "Trimite gărzile făcute pe contract de muncă distinct la regulile muncii suplimentare, deși cumulul de contracte e o relație separată, iar munca suplimentară nu aduce vechime în plus; confuzia riscă aplicări neunitare.",
+      "article": "art. I – art. 386¹ alin. (3)",
+      "quote": "efectuate în baza unui contact individual de muncă distinct sau a unui act adițional, se valorifică la stabilirea vechimii în muncă și în specialitate în măsura și în condițiile prevăzute de legislația muncii aplicabile muncii suplimentare.",
       "weight": 3
     },
     {
-      "text": "Gărzile făcute pe un contract separat ar urma regulile orelor suplimentare. Pe contractele cu timp parțial, folosite de obicei pentru gărzi, orele suplimentare sunt în principiu interzise, deci textul poate fi citit ca o restrângere a vechimii.",
-      "article": "art. I, art. 386¹ alin. (3)",
-      "quote": "se valorifică la stabilirea vechimii în muncă și în specialitate în măsura și în condițiile prevăzute de legislația muncii aplicabile muncii suplimentare",
-      "weight": 3
-    },
-    {
-      "text": "Alin. (2)-(4) spun doar că se aplică regulile deja existente, deci nu schimbă nimic față de azi. Este o dublare de norme pe care legea tehnicii legislative cere să fie evitată.",
-      "article": "art. I, art. 386¹ alin. (2)-(4)",
-      "quote": "regulile de valorificare a acesteia din perspectiva vechimii în muncă și în specialitate se stabilesc potrivit reglementărilor legale speciale în vigoare",
+      "text": "Golește legea de efect practic și contrazice motivarea: au dispărut regula vechimii pe două zile pentru garda de 24 de ore și raportarea distinctă în REVISAL, rămânând doar trimiteri circulare la legile deja în vigoare.",
+      "article": "art. I – art. 386¹ alin. (2), (4) și (5)",
+      "quote": "Modalitatea de evidență, organizare și efectuare a activității de gardă, precum și regulile de valorificare a acesteia din perspectiva vechimii în muncă și în specialitate se stabilesc potrivit reglementărilor legale speciale în vigoare.",
       "weight": 2
     },
     {
-      "text": "Vechimea pentru gărzi depinde de faptul că acestea au fost compensate. Un angajator care nu plătește ar putea pretinde că munca făcută nu contează la vechime.",
-      "article": "art. I, art. 386¹ alin. (2)",
-      "quote": "fac parte din durata normală a timpului de muncă sau sunt efectuate în completarea acesteia și sunt compensate conform legii",
+      "text": "Este plasat după art. 386 (dedicat medicilor din public și privat), dar se referă la „personalul medical” doar din „unitățile sanitare publice”, lăsând neclar pe cine acoperă exact și excluzând sectorul privat.",
+      "article": "art. I – art. 386¹ alin. (1)",
+      "quote": "Activitatea de gardă desfășurată de personalul medical în unitățile sanitare publice, organizată potrivit reglementărilor legale speciale",
+      "lawQuote": "Medicii care au obținut certificatul de membru al CMR pot desfășura activități medicale potrivit pregătirii profesionale în sistemul public de sănătate sau/și în sistemul privat",
       "weight": 2
     },
     {
-      "text": "Recunoașterea se referă doar la spitalele publice. Personalul din unitățile private rămâne fără această mențiune expresă, iar „personal medical” nu e definit (de exemplu, dacă include asistenții).",
-      "article": "art. I, art. 386¹ alin. (1)",
-      "quote": "Activitatea de gardă desfășurată de personalul medical în unitățile sanitare publice, organizată potrivit reglementărilor legale speciale privind timpul de muncă",
-      "weight": 2
-    },
-    {
-      "text": "Motivarea anunță obligația angajatorilor de a nota separat zilele de gardă în registrul salariaților, dar textul nu o mai prevede. Nu există un mecanism nou de evidență.",
-      "article": "art. I, art. 386¹ alin. (4)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare: „contact” în loc de „contract” și „efectuare gărzilor” în loc de „efectuarea gărzilor”.",
-      "article": "art. I, art. 386¹ alin. (1) și (3)",
+      "text": "Conține erori evidente de redactare în textul adoptat de Senat: „efectuare gărzilor” în loc de „efectuarea gărzilor” și „contact individual de muncă” în loc de „contract individual de muncă”.",
+      "article": "art. I – art. 386¹ alin. (1) și (3)",
       "quote": "Orele de gardă suplimentare, efectuate în baza unui contact individual de muncă distinct sau a unui act adițional",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Alin. (3) ar trebui rescris astfel încât gărzile făcute pe contract distinct sau act adițional să conteze integral la vechime, fără trimitere la regulile orelor suplimentare. Din alin. (2) ar trebui scoasă condiția „și sunt compensate conform legii”.",
+    "text": "Rescrierea art. 386¹ alin. (3) pentru a delimita clar contractul de muncă distinct de munca suplimentară și corectarea greșelilor de redactare din alin. (1) și (3) ar elimina riscul interpretărilor divergente, lăsând un text declarativ.",
     "removes": [
-      1,
+      0,
       3
     ],
     "levelAfter": "green",
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

@@ -1,82 +1,85 @@
 {
   "slug": "plx-363-2026",
   "billId": "Pl-x 363/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:29:27.578Z",
-  "inputHash": "27fe4c840b9f",
-  "riskScore": 4,
-  "summary": "O completare utilă în principiu, cu o singură prevedere formulată prea vag și fără protecție împotriva folosirii ei abuzive în divorțurile conflictuale.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:25:35.438Z",
+  "inputHash": "772856c32491",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1525,
+    "memoChars": 1458,
+    "baseline": "no-acts"
+  },
+  "summary": "Un scop util pentru protecția copilului, dar redactat neclar și cu greșeli grave de tehnică legislativă.",
   "good": [
     {
-      "text": "Legea spune explicit că un părinte care nu se interesează de copil și își încalcă repetat obligațiile poate pierde dreptul de a decide împreună cu celălalt. Practica nu mai depinde de interpretarea judecătorului.",
-      "article": "art. unic (art. 36 alin. (7) din Legea 272/2004)",
+      "text": "Oferă instanțelor un temei explicit pentru a acorda autoritate părintească exclusivă când un părinte manifestă dezinteres și își încalcă repetat obligațiile cu rea-credință, ajutând la deblocarea deciziilor pentru copil.",
+      "article": "art. unic",
       "quote": "dezinteresul și incălcarea în mod repetat și cu rea credință a obligațiilor ce-i revin",
       "weight": 3
     },
     {
-      "text": "Încălcările trebuie să fie repetate și făcute cu rea-credință. O greșeală izolată sau o neputință reală nu ajung, deci pragul de probă e ridicat.",
-      "article": "art. unic (art. 36 alin. (7) din Legea 272/2004)",
-      "quote": "dezinteresul și incălcarea în mod repetat și cu rea credință a obligațiilor ce-i revin",
+      "text": "Păstrează controlul exclusiv al judecătorului și cere condiții cumulative (dezinteres, repetare și rea-credință), astfel încât autoritatea părintească nu se pierde automat și riscul de abuz rămâne limitat.",
+      "article": "art. unic",
+      "quote": "Se consideră motive întemeiate pentru ca instanța să decidă ca autoritatea părintească să se exercite de către un singur părinte",
       "weight": 2
     },
     {
-      "text": "Decizia rămâne la instanță, de la caz la caz. Părintele pierde doar dreptul de a decide împreună cu celălalt, nu drepturile părintești și nici legătura cu copilul.",
-      "article": "art. unic (art. 36 alin. (7) din Legea 272/2004)",
-      "quote": "Se consideră motive întemeiate pentru ca instanța să decidă ca autoritatea părintească să se exercite de către un singur părinte",
+      "text": "Nu introduce taxe, sancțiuni administrative, instituții sau formalități birocratice noi pentru părinți, cetățeni ori firme și nu generează cheltuieli suplimentare de la bugetul de stat.",
+      "article": "art. unic",
+      "quote": null,
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu există nicio excepție pentru cazul în care obligațiile nu sunt respectate din vina celuilalt părinte, de exemplu când acesta împiedică întâlnirile. Motivul poate deveni o armă în divorțuri.",
-      "article": "art. unic (art. 36 alin. (7) din Legea 272/2004)",
+      "text": "Formularea „obligațiilor ce-i revin” este prea vagă: față de expunerea de motive, textul nu le limitează la obligații părintești stabilite de instanță și nu le leagă de interesul copilului, lăsând loc disputelor în procese.",
+      "article": "art. unic",
       "quote": "dezinteresul și incălcarea în mod repetat și cu rea credință a obligațiilor ce-i revin",
-      "weight": 3
-    },
-    {
-      "text": "Nu se spune care obligații contează: pensia, programul de vizită sau acordul pentru școală și tratament. Expunerea de motive vorbește de obligații stabilite de instanță, dar textul legii nu spune asta.",
-      "article": "art. unic (art. 36 alin. (7) din Legea 272/2004)",
-      "quote": "dezinteresul și incălcarea în mod repetat și cu rea credință a obligațiilor ce-i revin, oricare altă imposibilitate obiectivă",
-      "weight": 3
-    },
-    {
-      "text": "„Dezinteresul” nu e definit: nu se spune față de cine sau prin ce se vede. Nu e clar dacă e nevoie de toate cele trei condiții sau de una singură, deci judecătorii pot decide diferit.",
-      "article": "art. unic (art. 36 alin. (7) din Legea 272/2004)",
-      "quote": "infracțiuni de violență, dezinteresul și incălcarea în mod repetat și cu rea credință a obligațiilor ce-i revin",
       "weight": 2
     },
     {
-      "text": "Legea are deja soluții pentru aceste situații: deciziile luate de un singur părinte când celălalt nu răspunde și motivul general al riscurilor. Promisiunea că vor scădea procesele nu e susținută de date.",
-      "article": "art. unic (art. 36 alin. (7) din Legea 272/2004)",
-      "quote": "precum și orice",
+      "text": "Textul include și „imposibilitatea obiectivă a părinților de a colabora”, neexplicată în motivare; formulată fără culpă, poate fi folosită de un părinte care blochează dialogul ca să ceară autoritate exclusivă.",
+      "article": "art. unic",
+      "quote": "oricare altă imposibilitate obiectivă a părinților de a colabora pentru luarea în comun a deciziilor privitoare la copil",
+      "weight": 2
+    },
+    {
+      "text": "Ghilimelele se închid în mijlocul frazei, lăsând în afara legii finalul despre riscurile pentru copil; în plus, rescrierea întregului alineat fără a arăta forma actuală riscă să șteargă involuntar modificări în vigoare.",
+      "article": "art. unic",
+      "quote": "pentru luarea în comun a deciziilor privitoare la copil, precum și orice\"",
+      "weight": 2
+    },
+    {
+      "text": "Efect practic limitat și lipsă de date: lista de motive este deja deschisă, iar legea nu aduce o procedură mai rapidă; estimarea că vor scădea procesele nu e susținută de cifre, iar dovada relei-credințe poate complica litigiile.",
+      "article": "art. unic",
+      "quote": "alt motiv legat de riscurile pentru copil, care ar deriva din exercitarea de către acel părinte a autorității părintești.",
       "weight": 1
     },
     {
-      "text": "Proiectul se numește „completare”, dar de fapt rescrie tot alineatul. În plus, scrie „completează” în loc de „se completează”, încălcând regulile de redactare a legilor.",
-      "article": "art. unic, partea introductivă",
+      "text": "Vicii mărunte de redactare și tehnică legislativă: intervenția este numită „completare” în loc de „modificare”, lipsește pronumele „se” înainte de „completează” și apar greșeli de ortografie („incălcarea”, „rea credință”).",
+      "article": "art. unic",
       "quote": "La articolul 36 alin. (7) completează și va avea următorul cuprins:",
-      "weight": 1
-    },
-    {
-      "text": "Ghilimelele se închid în mijlocul frazei, după „precum și orice”. Restul frazei rămâne în afara textului nou, așa că legea ar putea fi publicată trunchiată.",
-      "article": "art. unic (art. 36 alin. (7) din Legea 272/2004)",
-      "quote": "oricare altă imposibilitate obiectivă a părinților de a colabora pentru luarea în comun a deciziilor privitoare la copil, precum și orice",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Să se precizeze că e vorba de obligațiile față de copil stabilite de lege sau de instanță, să se definească dezinteresul și să se excludă cazurile în care neîndeplinirea vine din vina celuilalt părinte, din boală sau din sărăcie.",
+    "text": "Ar trebui precizat clar că sunt vizate obligațiile părintești stabilite legal sau de instanță în legătură cu interesul copilului, clarificată clauza privind imposibilitatea de colaborare și corectate ghilimelele și redactarea alineatului după forma în vigoare.",
     "removes": [
       0,
       1,
-      2
+      2,
+      4
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

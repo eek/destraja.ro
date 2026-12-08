@@ -1,99 +1,79 @@
 {
   "slug": "plx-693-2026",
   "billId": "Pl-x 693/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:36:46.595Z",
-  "inputHash": "42e7122c57ff",
-  "riskScore": 3.3,
-  "summary": "O reducere de impozit clară și anunțată din timp, dar făcută fără niciun calcul al costului pentru buget și cu omisiuni care creează tratament inegal și incertitudine.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:09:17.427Z",
+  "inputHash": "1c4d4081e955",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 2194,
+    "memoChars": 5301,
+    "baseline": {
+      "file": "data/baseline/plx-693-2026.json",
+      "key": "31cd39cae4d19e51",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O reducere clară de taxe pe dividende, dar scrisă incomplet: fără calcul bugetar, fără nerezidenți și fără regulă de tranziție.",
   "good": [
     {
-      "text": "Persoanele fizice (asociați de firme, investitori) vor plăti 8% în loc de 16% pe dividende, ca impozit final. Rămân mai mulți bani pentru reinvestire sau economisire.",
-      "article": "art. 1 pct. 2",
-      "quote": "se impozitează cu o cotă de 8% din suma acestora, impozitul fiind final",
+      "text": "Înjumătățește impozitul pe dividende, de la 16% la 8%, pentru firme românești, persoane fizice, câștiguri din fonduri de investiții și, indirect, fonduri de pensii private, păstrând scutirile și termenele actuale.",
+      "article": "art. 1 pct. 1 și 2",
+      "quote": "Veniturile sub formă de dividende, inclusiv câștigul obținut ca urmare a deținerii de titluri de participare definite de legislația în materie la organisme de plasament colectiv se impozitează cu o cotă de 8% din suma acestora, impozitul fiind final.",
+      "lawQuote": "Impozitul pe dividende se stabilește prin aplicarea unei cote de impozit de 16% asupra dividendului brut plătit unei persoane juridice române.",
       "weight": 3
     },
     {
-      "text": "Legea intră în vigoare abia de la 1 ianuarie a anului următor. Firmele și oamenii au timp să se pregătească, iar regula de previzibilitate fiscală e respectată.",
+      "text": "Aplică noul impozit de la 1 ianuarie a anului următor publicării, ceea ce evită schimbarea regulilor fiscale în mijlocul anului.",
       "article": "art. 2",
-      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului următor publicării în Monitorul Oficial, Partea I.",
+      "quote": "Art. 2 - Prezenta lege intră în vigoare la data de 1 ianuarie a anului următor publicării în Monitorul Oficial, Partea I.",
       "weight": 2
-    },
-    {
-      "text": "Aceeași cotă redusă se aplică și câștigurilor din fondurile de investiții. Economisirea prin fonduri e pusă pe picior de egalitate cu dividendele.",
-      "article": "art. 1 pct. 2",
-      "quote": "inclusiv câștigul obținut ca urmare a deținerii de titluri de participare definite de legislația în materie la organisme de plasament colectiv",
-      "weight": 1
-    },
-    {
-      "text": "Modul de reținere și termenele de plată rămân cele de acum. Firmele nu au proceduri noi de învățat, iar banii ajung integral la bugetul de stat.",
-      "article": "art. 1 pct. 2",
-      "quote": "Obligația calculării și reținerii impozitului pe veniturile sub formă de dividende revine persoanelor juridice, odată cu plata dividendelor",
-      "weight": 1
-    },
-    {
-      "text": "Dividendele primite de o firmă de la altă firmă românească, fără scutire, sunt impozitate cu 8%. Se reduce dubla impozitare, deși mai ales pentru participațiile mici.",
-      "article": "art. 1 pct. 1",
-      "quote": "Impozitul pe dividende se stabilește prin aplicarea unei cote de impozit de 8% asupra dividendului brut plătit unei persoane juridice române.",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Proiectul înjumătățește un impozit fără să estimeze cât pierde bugetul și fără să spună de unde se acoperă golul, deși România are deficit excesiv.",
-      "article": "art. 1",
+      "text": "Nu estimează cât pierde bugetul de stat prin înjumătățirea impozitului de la 16% la 8% și nu indică nicio sursă de compensare a veniturilor, riscând adâncirea deficitului și probleme de constituționalitate.",
+      "article": "art. 1; Expunerea de motive",
       "quote": null,
       "weight": 3
     },
     {
-      "text": "Impozitul pe dividendele plătite străinilor nu e modificat și rămâne 16%, dublu față de rezidenți. Există risc de conflict cu libera circulație a capitalului din dreptul UE.",
-      "article": "art. 1 (lipsa modificării art. 224 C. fiscal)",
-      "quote": null,
+      "text": "Omite dividendele plătite investitorilor nerezidenți, care rămân la 16% în Codul fiscal; rezultă o discriminare fiscală posibil contrară dreptului UE și opusă scopului declarat de atragere a investitorilor străini.",
+      "article": "art. 1 pct. 1 și 2",
+      "quote": "Impozitul pe dividende se stabilește prin aplicarea unei cote de impozit de 8% asupra dividendului brut plătit unei persoane juridice române.",
       "weight": 3
     },
     {
-      "text": "Nu se spune ce cotă se aplică dividendelor aprobate înainte de lege și plătite după, sau dividendelor interimare regularizate ulterior. Pot apărea interpretări și litigii.",
-      "article": "art. 2 și art. 1 pct. 2",
-      "quote": "distribuite, dar care nu au fost plătite acționarilor/asociaților/investitorilor până la sfârșitul anului în care s-a aprobat distribuirea acestora",
+      "text": "Nu are o regulă tranzitorie pentru dividendele distribuite înainte de 1 ianuarie și plătite după, lăsând neclară cota aplicabilă (16% sau 8%), spre deosebire de modificarea din 2025 care a legat cota de data distribuirii.",
+      "article": "art. 2",
+      "quote": "Art. 2 - Prezenta lege intră în vigoare la data de 1 ianuarie a anului următor publicării în Monitorul Oficial, Partea I.",
+      "lawQuote": "c) prevederile art. II pct. 5 referitor la modificarea dispozițiilor art. 97 alin. (7) din Legea nr. 227/2015, cu modificările și completările ulterioare, se aplică veniturilor din dividende distribuite începând cu data de 1 ianuarie 2026;",
       "weight": 2
     },
     {
-      "text": "Reducerea nu e limitată la firmele mici. Câștigul crește odată cu suma dividendelor, deci cei mai mulți bani merg la acționarii cu dividende mari.",
-      "article": "art. 1 pct. 2",
-      "quote": "Veniturile sub formă de dividende, inclusiv câștigul obținut ca urmare a deținerii de titluri de participare",
-      "weight": 2
-    },
-    {
-      "text": "Diferența mai mare dintre impozitarea salariilor și a dividendelor poate încuraja plata prin dividende în loc de salariu. Asta scade contribuțiile la pensii.",
-      "article": "art. 1 pct. 2",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Cota a fost majorată la 16% recent și acum se propune revenirea la 8%. Schimbările dese contrazic chiar argumentul de previzibilitate invocat de inițiatori.",
-      "article": "art. 1",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Titlul are o greșeală de scriere („modifcarea”). E o problemă minoră, dar arată o redactare grăbită.",
-      "article": "titlul legii",
-      "quote": "privind modifcarea Legii nr. 227/2015 privind Codul fiscal",
+      "text": "Încadrează greșit proiectul ca lege organică (art. 76 alin. 1 din Constituție) în loc de lege ordinară și conține greșeli mărunte de redactare, precum „modifcarea” în titlu și o virgulă lipsă la art. 97.",
+      "article": "titlu; art. 1; formula finală",
+      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) din Constituția României, republicată.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Modificarea în paralel a art. 224 alin. (4) lit. b), cu cota de 8% și pentru nerezidenți, plus o normă tranzitorie pentru dividendele aprobate înainte și plătite după intrarea în vigoare.",
+    "text": "Completarea proiectului cu cota de 8% și pentru nerezidenți, o regulă tranzitorie la art. 2 pentru dividendele deja distribuite și o estimare bugetară cu surse de compensare.",
     "removes": [
+      0,
       1,
       2
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 4
+    "levelAfter": "green",
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

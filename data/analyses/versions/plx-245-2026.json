@@ -1,7 +1,11 @@
 {
   "slug": "plx-245-2026",
   "billId": "PL-x 245/2026",
-  "updatedAt": "2026-10-29T12:54:52.993Z",
+  "updatedAt": "2026-11-30T23:05:32.624Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,13 +14,15 @@
       "source": "senat.ro",
       "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Neplata pensiei de întreținere va fi urmărită penal și fără plângerea victimei",
-      "summaryTlDr": "Modificarea e scurtă și în mare parte utilă. Statul poate porni dosarul de abandon de familie fără plângerea victimei, iar debitorul scapă tot numai dacă plătește. Problemele sunt de tehnică legislativă: renumerotarea alineatelor și lipsa unei norme tranzitorii.",
+      "plainTitle": "Neplata pensiei de întreținere, urmărită de parchet fără plângerea victimei",
+      "summaryTlDr": "Este o schimbare scurtă și utilă: cine nu plătește pensia copilului nu mai scapă doar pentru că mama a depus plângerea prea târziu. Textul merge însă mai larg decât problema descrisă și nu are nici normă tranzitorie, nici o estimare a dosarelor noi.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Abandonul de familie și neplata pensiei de întreținere se vor ancheta din oficiu, fără plângerea victimei",
-      "summaryTlDr": "Modificarea este scurtă, țintită și în mare parte benefică. Dispare termenul de 3 luni pentru plângere, care îi lăsa nepedepsiți pe cei care nu plătesc pensia de întreținere. Rămân de reparat trei detalii: victimele adulte pierd orice control asupra procesului, lipsește o regulă de tranziție, iar alineatele sunt renumerotate greșit.",
+      "plainTitle": "Neplata pensiei alimentare se va ancheta din oficiu, fără plângerea victimei",
+      "summaryTlDr": "Este o modificare scurtă și benefică. Abandonul de familie devine infracțiune urmărită din oficiu, așa că debitorii rău-platnici nu mai scapă doar pentru că plângerea victimei a fost depusă prea târziu. Singura problemă reală este renumerotarea inutilă a alineatelor și lipsa unei norme tranzitorii.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,69 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițială; abandonul de familie devine urmărit din oficiu",
-      "summary": "Pe fond nu s-a schimbat nimic. Senatul a adoptat tacit forma inițiatorului și a corectat doar «din din» din titlu. Abandonul de familie ar fi urmărit din oficiu, fără plângere prealabilă, chiar și când victima e adultă.",
+      "headline": "Text identic: Senatul a adoptat tacit forma inițiatorului, urmărirea din oficiu rămâne",
+      "summary": "Conținutul nu s-a schimbat: Senatul nu a votat, iar proiectul s-a considerat adoptat tacit în forma inițială. Abandonul de familie, inclusiv între adulți, rămâne urmărit din oficiu. Diferențele sunt doar de redactare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Obligațiile între adulți (foști soți, părinți vârstnici) devin urmăribile din oficiu, fără voia victimei",
+            "text": "Toate formele abandonului de familie se urmăresc din oficiu, inclusiv între soți și părinți",
             "major": true,
-            "article": "art. 378 alin. (3) CP"
+            "article": "art. unic pct. 1"
           },
           {
-            "text": "Victima nu mai poate retrage plângerea; medierea penală nu mai stinge cauza",
+            "text": "Victima adultă nu mai poate retrage plângerea; procesul continuă împotriva voinței ei",
             "major": true,
-            "article": "art. 378 alin. (3) CP"
+            "article": "art. unic pct. 1"
           },
           {
-            "text": "Expunerea nu arată de ce art. 157 alin. (4) CP nu ajungea pentru minori",
+            "text": "Fără termenul de 3 luni, urmărirea e posibilă până la prescripție, 5 ani",
             "major": false,
             "article": "art. unic pct. 1"
           },
           {
-            "text": "Renumerotarea alin. (4) și (5) rupe trimiterile din jurisprudență și doctrină",
+            "text": "Renumerotarea alin. (4)-(5) încalcă tehnica legislativă și poate decala trimiterile",
             "major": false,
             "article": "art. unic pct. 2"
-          },
-          {
-            "text": "Greșeală de redactare: «Monitorul Oficial ai României» în articolul unic",
-            "major": false,
-            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Fără plângere prealabilă: oricine poate sesiza neplata întreținerii, fără termen de 3 luni",
+            "text": "Neplata pensiei pentru copii se urmărește din oficiu, fără plângerea părintelui",
             "major": true,
-            "article": "art. 378 alin. (3) CP"
+            "article": "art. unic pct. 1"
           },
           {
-            "text": "Plata datoriei înainte de finalul urmăririi penale înlătură în continuare pedeapsa",
+            "text": "Debitorul nu mai poate presa victima să-și retragă plângerea",
+            "major": true,
+            "article": "art. unic pct. 1"
+          },
+          {
+            "text": "Cine plătește înainte de terminarea urmăririi penale nu este pedepsit",
             "major": true,
             "article": "art. 378 alin. (4) CP"
           },
           {
-            "text": "Plata până la hotărârea definitivă aduce amânarea sau suspendarea pedepsei",
+            "text": "Plata până la condamnarea definitivă aduce amânarea pedepsei sau suspendarea executării",
             "major": true,
             "article": "art. 378 alin. (5) CP"
           },
           {
-            "text": "Titlul legii nu mai conține repetiția «din din»",
+            "text": "Pedeapsa și elementele infracțiunii rămân neschimbate",
             "major": false,
-            "article": null
+            "article": "art. 378 CP"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 4,
-        "same": 0.57
+        "same": 0.5
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:53:29.680Z"
+      "schema": 4,
+      "basis": {
+        "a": "0dcf70cb0f1163d5",
+        "b": "58a7fd7772440fbb",
+        "findings": "93f3b9a95435aeeb",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:53:18.238Z"
     }
   ]
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-156-2026",
   "billId": "PL-x 156/2026",
-  "updatedAt": "2026-10-29T12:42:13.781Z",
+  "updatedAt": "2026-11-30T19:16:28.513Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L557FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Penalități zilnice obligatorii pentru cine refuză să execute o hotărâre judecătorească",
-      "summaryTlDr": "Lege utilă pentru o problemă reală: debitori care ignoră ani la rând obligații stabilite de instanță. Este însă redactată neglijent: are greșeli de text, apel doar pentru creditor și o dublare a penalităților pe care motivarea nu o menționează. Trebuie corectată în comisie înainte de vot.",
+      "plainTitle": "Penalități zilnice obligatorii și duble pentru cine nu execută o hotărâre",
+      "summaryTlDr": "Scopul e legitim: hotărârile care obligă pe cineva să facă ceva trebuie executate, iar CEDO cere asta. Textul e însă scris în grabă. Dă apel doar creditorului, transformă penalitatea în automatism fără ieșire pentru debitorul aflat în imposibilitate și nu spune dacă se aplică dosarelor vechi pentru care a fost gândit.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/50/6/se165.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Penalități zilnice aproape automate pentru cei care refuză să execute o hotărâre judecătorească",
-      "summaryTlDr": "Lege utilă, care întărește executarea hotărârilor pe care doar debitorul le poate îndeplini, de exemplu reintegrarea unui angajat sau eliberarea unui act. Forma Senatului are însă o greșeală de redactare chiar în textul-cheie și un apel acordat numai creditorului, ceea ce poate duce la practică neunitară și la obiecții de neconstituționalitate.",
+      "plainTitle": "Debitorii care nu execută hotărârile judecătorești vor fi obligați mai sigur la penalități zilnice, iar creditorul primește drept de apel",
+      "summaryTlDr": "Este o lege procedurală în mare parte utilă, care întărește executarea hotărârilor rămase neexecutate ani de zile. Are însă două probleme: dă cale de atac doar creditorului, iar textul Senatului conține o greșeală de redactare la alin. (2) („este obliga”).",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 5
-      }
+        "agy": 6,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat textul inițiatorului fără modificări de fond, inclusiv greșeala „este obliga”",
-      "summary": "Senatul a adoptat textul inițiatorului și a schimbat doar formulări de tehnică legislativă. Rămân penalitățile obligatorii de 200–2.000 lei/zi, apelul doar pentru creditor și greșeala „este obliga”, care trebuie corectată la Cameră.",
+      "headline": "Senatul a păstrat textul inițiatorului; s-au schimbat doar formulări tehnice",
+      "summary": "Senatul a păstrat neschimbat textul inițiatorului: penalitate obligatorie, plafoane dublate la 200–2.000 lei pe zi, apel doar pentru creditor și cerere nouă după 3 luni. S-au schimbat doar formulări tehnice și formula de adoptare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Judecătorul nu mai poate refuza penalitățile dacă sunt îndeplinite condițiile legale",
+            "text": "Penalitatea devine obligatorie, fără ieșire pentru debitorul aflat în imposibilitate obiectivă de executare",
             "major": true,
-            "article": "art. 906 alin. (1) și (2)"
+            "article": "art. 906 alin. (1)"
           },
           {
-            "text": "Penalitățile se dublează la 200–2.000 lei pe zi, fără justificare în expunerea de motive",
-            "major": true,
-            "article": "art. 906 alin. (2)"
-          },
-          {
-            "text": "Doar creditorul poate face apel; debitorul nu poate ataca admiterea penalităților",
+            "text": "Debitorul obligat la penalități nu are o cale de atac expresă",
             "major": true,
             "article": "art. 906 alin. (2)"
           },
           {
-            "text": "Greșeala „este obliga” apare chiar în propoziția care face penalitatea obligatorie",
-            "major": false,
-            "article": "art. 906 alin. (2)"
-          },
-          {
-            "text": "Apelul nu are termen special, deci 30 de zile, deși se judecă de urgență",
-            "major": false,
-            "article": "art. 906 alin. (2)"
-          },
-          {
-            "text": "Așteptarea de 3 luni se aplică și respingerilor pentru vicii procedurale reparabile",
+            "text": "Cerere nouă permisă indiferent de motivul respingerii, deci posibile cereri repetate fără șanse",
             "major": false,
             "article": "art. 906 alin. (1¹)"
+          },
+          {
+            "text": "Greșeală de redactare: „este obliga” în loc de „obligă”",
+            "major": false,
+            "article": "art. 906 alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Creditorul respins poate depune o cerere nouă după 3 luni, dacă obligația rămâne neîndeplinită",
-            "major": false,
-            "article": "art. 906 alin. (1¹)"
+            "text": "Penalitatea se aplică obligatoriu dacă debitorul nu execută o obligație personală în 10 zile",
+            "major": true,
+            "article": "art. 906 alin. (1)"
           },
           {
-            "text": "Cererea de penalități se judecă de urgență, în camera de consiliu, cu citarea părților",
+            "text": "Penalități actualizate: 200–2.000 lei pe zi, mai greu de ignorat pentru debitori",
+            "major": true,
+            "article": "art. 906 alin. (2)"
+          },
+          {
+            "text": "Creditorul respins poate face apel, judecat de urgență",
+            "major": true,
+            "article": "art. 906 alin. (2)"
+          },
+          {
+            "text": "Cererea se judecă de urgență, în camera de consiliu, cu citarea părților",
             "major": false,
             "article": "art. 906 alin. (1)"
+          },
+          {
+            "text": "Creditorul poate reveni cu o cerere nouă după 3 luni, dacă executarea continuă",
+            "major": false,
+            "article": "art. 906 alin. (1¹)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 9,
-        "removed": 12,
-        "same": 0.18
+        "added": 8,
+        "removed": 8,
+        "same": 0.43
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:41:40.721Z"
+      "schema": 4,
+      "basis": {
+        "a": "be98e4343d2b9a7a",
+        "b": "ad185b8331248cd5",
+        "findings": "02ad14d0b0304ca9",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:44:49.338Z"
     }
   ]
 }

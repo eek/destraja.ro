@@ -1,7 +1,7 @@
 {
   "slug": "plx-489-2026",
   "billId": "PL-x 489/2026",
-  "updatedAt": "2026-11-11T14:03:47.097Z",
+  "updatedAt": "2026-11-30T20:09:55.585Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L294FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
-      "riskLevel": "yellow",
-      "plainTitle": "„Pornografia infantilă” devine „materiale cu abuzuri sexuale asupra minorilor”: AI inclus, pedepse reașezate",
-      "summaryTlDr": "Scopul e legitim și aliniat cu standardele europene: o denumire mai corectă, incriminarea imaginilor generate cu AI și a „manualelor” pentru abuzatori, plus excepții pentru adolescenți. Dar textul scade, fără să o spună, pedeapsa pentru deținere și distribuire, are erori de redactare care contrazic chiar excepțiile pentru adolescenți și obligă pe oricine să denunțe „de îndată” orice astfel de faptă, inclusiv una declarată nepedepsită.",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Abuzul sexual asupra copiilor în Codul penal: pedepse pe trepte, alt nume și obligația de a denunța",
+      "summaryTlDr": "Reformă utilă, intrată deja în vigoare ca Legea 201/2026, dar forma inițiatorului avea scăpări serioase: excepta trimiterea unei poze proprii între adolescenți, dar pedepsea cu 5–12 ani fotografierea ei, iar art. 266 era numerotat greșit. Legea adoptată a reparat o parte, însă cererea urmată de un schimb consimțit și apelurile video între minori rămân fapte penale fără nicio excepție.",
       "scores": {
-        "agy": 2,
-        "claude": 5,
-        "codex": 5
-      }
+        "agy": 3,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/80/9/se552.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Pornografia infantilă devine „materiale cu abuzuri sexuale asupra minorilor”: pedepse reordonate, imagini AI incluse, iar nedenunțarea devine infracțiune",
-      "summaryTlDr": "Lege utilă și aliniată la standardele europene, care repară o inechitate reală de pedepse și scoate de sub incidența penală sexting-ul consensual între adolescenți. Are însă câteva scăpări de redactare: obligația de denunț îi poate prinde pe părinți și profesori, iar agravantele sunt formulate ambiguu.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Abuzul sexual asupra copiilor în imagini: nume nou, pedepse reașezate, AI inclus și denunț obligatoriu",
+      "summaryTlDr": "Lege bună, deja în vigoare (Legea 201/2026), aliniată la normele UE și la Convenția de la Lanzarote. Problemele sunt la margini, dar reale: o excepție pentru adolescenți formulată greșit și o obligație de denunț care îi poate prinde pe profesori, colegi sau terapeuți.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
-        "codex": 6
-      }
+        "agy": 4,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl489_489-26_cam_stema.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Pornografia infantilă devine «abuz sexual asupra minorilor»: producerea pedepsită mai aspru, deținerea și distribuirea mai blând",
-      "summaryTlDr": "Lege necesară și în mare parte bună: terminologie corectă, conținut generat cu AI, «manuale» de abuz și excepții pentru adolescenți. Deși e prezentată ca o înăsprire, scade pedepsele pentru deținere și distribuire (la 2-7 ani) și pentru solicitare (la 3-10 ani), iar scăderea se aplică retroactiv, în favoarea inculpaților. Excepțiile pentru adolescenți au găuri care pot criminaliza tocmai victimele.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Pornografia infantilă devine „materiale cu abuzuri sexuale asupra minorilor”, cu pedepse mai mari și excepții pentru adolescenți",
+      "summaryTlDr": "Este o lege de protecție a copiilor, bine ancorată în dreptul UE și în Convenția de la Lanzarote. Corectează o inversiune absurdă de pedepse și protejează adolescenții care fac sexting între ei. Rămân însă trei goluri de redactare care pot pedepsi oameni nevinovați: cuplurile 17/18 ani, obligația de denunț pentru fapte nepedepsibile și agravanta „a mai comis anterior”.",
       "scores": {
-        "agy": 2,
-        "claude": 4,
-        "codex": 4
-      }
+        "agy": 4,
+        "claude": 3,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,12 +65,34 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Scutiri mai largi pentru adolescenți: imaginile cu sine, nedistribuite, nu mai sunt infracțiune",
-      "summary": "Senatul a lărgit protecția adolescenților: imaginile cu propria persoană, nedifuzate, nu mai sunt infracțiune, iar schimbul consensual acoperă și imaginile cu destinatarul. Cererea de imagini de la un minor: 3–10 ani, nu 2–7.",
+      "headline": "Adolescenții care își fac poze intime ca să le trimită partenerului minor nu mai riscă 5–12 ani",
+      "summary": "Acum, adolescenții apropiați ca vârstă care își fac și își trimit consimțit poze intime nu mai sunt pedepsiți, iar pozele proprii nu sunt infracțiune. În schimb, cererea de imagini de la un minor se pedepsește mai aspru: 3–10 ani în loc de 2–7.",
       "changes": [
         {
-          "title": "Imaginile cu sine, nedifuzate, nu mai sunt infracțiune",
-          "text": "Art. 374 alin. (10): producerea, deținerea și acum și stocarea de imagini care îl arată doar pe autor, nedifuzate, nu mai sunt infracțiune; inițial doar nu se pedepseau, deci rămâneau faptă penală.",
+          "title": "Producerea pozelor schimbate între adolescenți nu mai e pedepsită",
+          "text": "Inițial era scutită doar trimiterea; cine își făcea poza risca 5–12 ani. Acum sunt scutite și producerea și stocarea, inclusiv pozele cu amândoi, la cel mult 3 ani diferență (art. 374 alin. 11 lit. b).",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 374 alin. (11) lit. b)",
+          "before": "c) transmiterea de către un minor către un alt minor, cu acordul acestuia, a unor materiale ce conțin abuzuri sexuale asupra minorilor, care îl înfățișează exclusiv pe cel care le transmite",
+          "after": "b) producerea, deținerea, stocarea, precum și transmiterea de către un minor către un alt minor, cu acordul acestuia, a unor materiale ce conțin abuzuri sexuale asupra minorilor, care îl înfățișează exclusiv pe acesta, pe minorul destinatar sau pe aceștia împreună",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Solicitarea de imagini de la minori: 3–10 ani",
+          "text": "Pedeapsa pentru cine cere unui minor imagini sexuale crește de la 2–7 la 3–10 ani, iar lista include acum promovarea. Se aplică și minorilor care nu intră în excepție (art. 374 alin. 7).",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 374 alin. (7)",
+          "before": "precum și orice reprezentare a organelor genitale ale unui minor cu scop sexual se pedepsește cu închisoare de la 2 la 7 ani și interzicerea exercitării unor drepturi.",
+          "after": "precum și orice reprezentare a organelor genitale ale unui minor cu scop sexual se pedepsește cu închisoare de la 3 la 10 ani și interzicerea exercitării unor drepturi.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Pozele cu sine însuși nu mai sunt infracțiune",
+          "text": "Inițial pozele proprii, nedestinate altora, erau doar nepedepsite. Acum producerea, deținerea sau stocarea lor nu constituie deloc infracțiune (art. 374 alin. 10).",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 374 alin. (10)",
@@ -74,42 +102,9 @@
           "afterAbsent": false
         },
         {
-          "title": "Schimbul consensual între adolescenți, scutit mai larg",
-          "text": "Art. 374 alin. (11) lit. b)–c): scutirea acoperă acum și producerea și stocarea, plus imaginile cu destinatarul sau cu amândoi; inițial, doar trimiterea imaginilor cu expeditorul.",
+          "title": "Excepția pentru minorul care cere poza, puțin lărgită",
+          "text": "Excepția nu mai cade doar pentru că poza a fost transmisă celui care a cerut-o. Cade însă tot dacă poza a fost produsă, deci golul rămâne (art. 374 alin. 11 lit. a).",
           "effect": "mai_bine",
-          "major": true,
-          "article": "art. 374 alin. (11) lit. b)–c)",
-          "before": "c) transmiterea de către un minor către un alt minor, cu acordul acestuia, a unor materiale ce conțin abuzuri sexuale asupra minorilor, care îl înfățișează exclusiv pe cel care le transmite",
-          "after": "b) producerea, deținerea, stocarea, precum și transmiterea de către un minor către un alt minor, cu acordul acestuia, a unor materiale ce conțin abuzuri sexuale asupra minorilor, care îl înfățișează exclusiv pe acesta, pe minorul destinatar sau pe aceștia împreună",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Cererea de imagini de la un minor: 3–10 ani",
-          "text": "Art. 374 alin. (7): pedeapsa urcă de la 2–7 ani propuși inițial la 3–10 ani (azi 5–12), iar cererea de a promova materialele intră explicit. Scăderea față de legea în vigoare e mai mică.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 374 alin. (7)",
-          "before": "precum și orice reprezentare a organelor genitale ale unui minor cu scop sexual se pedepsește cu închisoare de la 2 la 7 ani și interzicerea exercitării unor drepturi.",
-          "after": "precum și orice reprezentare a organelor genitale ale unui minor cu scop sexual se pedepsește cu închisoare de la 3 la 10 ani și interzicerea exercitării unor drepturi.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Agravantă nouă: autorul a comis anterior trafic de persoane",
-          "text": "Art. 374 alin. (8) lit. e): limitele pedepsei cresc cu o treime și pentru cine a mai comis trafic de persoane, nu doar trafic de minori, proxenetism sau fapte sexuale asupra minorilor.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. 374 alin. (8) lit. e)",
-          "before": "o infracțiune de operațiuni cu materiale ce conțin abuzuri sexuale asupra minorilor, trafic de minori sau proxenetism, limitele speciale ale pedepselor se majorează cu o treime.",
-          "after": "o infracțiune de operațiuni cu materiale ce conțin abuzuri sexuale asupra minorilor, trafic de minori, trafic de persoane sau proxenetism, limitele speciale ale pedepselor se majorează cu o treime.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Alte condiții pentru minorul care cere imagini",
-          "text": "Art. 374 alin. (11) lit. a): scutirea minorului care cere imagini altui minor nu mai cade la înregistrare sau transmitere, ci la promovare sau punere la dispoziția altora; producerea o anulează în continuare.",
-          "effect": "neutru",
           "major": true,
           "article": "art. 374 alin. (11) lit. a)",
           "before": "iar aceasta nu a fost urmată de producerea, înregistrarea, distribuirea, expunerea ori transmiterea materialelor;",
@@ -118,13 +113,13 @@
           "afterAbsent": false
         },
         {
-          "title": "Art. 266: doar obligația de denunț e rescrisă",
-          "text": "Art. 266: acum e rescris doar alin. (1¹), cu aceeași obligație de denunț și pedeapsă de 6 luni–2 ani; inițial erau rescrise și alin. (2)–(3), cu numerotare care nu se potrivea.",
+          "title": "Agravantă nouă: fapte anterioare de trafic de persoane",
+          "text": "Pedepsele cresc cu o treime și pentru cine a mai comis anterior trafic de persoane, nu doar trafic de minori. Vătămarea corporală care agravează trebuie să fie a minorului (art. 374 alin. 8).",
           "effect": "neutru",
-          "major": false,
-          "article": "art. 266",
-          "before": "2. Articolul 266 alin. (1¹), (2) și (3) se modifică și va avea cu următorul cuprins:",
-          "after": "La articolul 266, alineatul (1¹) va avea următorul cuprins:",
+          "major": true,
+          "article": "art. 374 alin. (8) lit. d), e)",
+          "before": "trafic de minori sau proxenetism, limitele speciale ale pedepselor se majorează cu o treime.",
+          "after": "trafic de minori, trafic de persoane sau proxenetism, limitele speciale ale pedepselor se majorează cu o treime.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -132,51 +127,36 @@
       "remaining": {
         "problems": [
           {
-            "text": "Cine află de schimbul consensual între adolescenți trebuie să-i denunțe, sub pedeapsa închisorii",
+            "text": "Minorul care cere o poză intimă și o primește comite infracțiunea (3–10 ani)",
             "major": true,
-            "article": "art. 266 alin. (1¹)"
+            "article": "art. 374 alin. (7), (11) lit. a)"
           },
           {
-            "text": "Pedepsele pentru deținere și solicitare scad față de azi, inclusiv în dosarele în curs",
+            "text": "Nicio excepție pentru cupluri minor–major apropiate ca vârstă: pozele trimise rămân infracțiune",
             "major": true,
-            "article": "art. 374 alin. (1), (7)"
+            "article": "art. 374 alin. (1), (7), (11)"
           },
           {
-            "text": "Adulții prezentați drept minori intră în definiție, fără condiția ca impresia să fie credibilă",
+            "text": "Apelul video intim între adolescenți intră la «spectacol» cu abuzuri, fără nicio excepție",
             "major": true,
-            "article": "art. 374 alin. (13)"
-          },
-          {
-            "text": "Minorul care cere imaginea pierde scutirea dacă celălalt o realizează, deși schimbul e scutit",
-            "major": true,
-            "article": "art. 374 alin. (11) lit. a)"
-          },
-          {
-            "text": "Majorarea cu o treime, lipită de lit. e), poate fi citită doar pentru ea",
-            "major": true,
-            "article": "art. 374 alin. (8)"
-          },
-          {
-            "text": "Lit. d) despre vătămarea corporală rupe structura „de către...” a enumerării",
-            "major": false,
-            "article": "art. 374 alin. (8) lit. d)"
+            "article": "art. 374 alin. (4), (5), (14)"
           }
         ],
         "good": [
           {
-            "text": "Pedepse ierarhizate coerent: producerea 5–12 ani, promovarea și solicitarea 3–10, deținerea 2–7",
+            "text": "Pozele intime schimbate consimțit între minori apropiați ca vârstă nu se pedepsesc",
             "major": true,
-            "article": "art. 374 alin. (1)–(3), (7)"
+            "article": "art. 374 alin. (11) lit. b), c)"
           },
           {
-            "text": "Imaginile care îl arată doar pe autor, nedifuzate, nu sunt infracțiune",
+            "text": "Pozele cu sine însuși, nedestinate altora, nu constituie infracțiune",
             "major": true,
             "article": "art. 374 alin. (10)"
           },
           {
-            "text": "Schimbul consensual între minori cu diferență de cel mult 3 ani nu se pedepsește",
+            "text": "Pedepse pe trepte: deținere 2–7 ani, expunere 3–10, producere 5–12",
             "major": true,
-            "article": "art. 374 alin. (11)"
+            "article": "art. 374 alin. (1)–(3)"
           },
           {
             "text": "Materialele generate cu inteligență artificială intră explicit în definiție",
@@ -184,14 +164,9 @@
             "article": "art. 374 alin. (13)"
           },
           {
-            "text": "Sunt pedepsite programele concepute pentru aceste fapte, nu AI-ul de uz general",
+            "text": "Nedenunțarea include și operațiunile cu materiale ce conțin abuzuri asupra minorilor",
             "major": true,
-            "article": "art. 374 alin. (9)"
-          },
-          {
-            "text": "Pedeapsă cu o treime mai mare pentru funcționari, rude, îngrijitori sau autori cu antecedente",
-            "major": true,
-            "article": "art. 374 alin. (8)"
+            "article": "art. 266 alin. (1¹)"
           },
           {
             "text": "Echipamentele și câștigurile se confiscă, inclusiv prin echivalent",
@@ -199,12 +174,12 @@
             "article": "art. 374 alin. (12)"
           },
           {
-            "text": "Recrutarea pentru spectacole se pedepsește separat doar dacă nu e infracțiune mai gravă",
-            "major": false,
-            "article": "art. 374 alin. (4)"
+            "text": "Agravantă pentru cei care au comis anterior și trafic de persoane",
+            "major": true,
+            "article": "art. 374 alin. (8) lit. e)"
           },
           {
-            "text": "Trimiterile la „pornografie infantilă” din alte legi sunt actualizate",
+            "text": "Trimiterile din alte legi trec automat la noua denumire, fără goluri de incriminare",
             "major": false,
             "article": "art. II–III"
           }
@@ -218,93 +193,64 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:02:52.993Z"
+      "basis": {
+        "a": "804e33e1d8e42208",
+        "b": "104a70a705203d67",
+        "findings": "0c313190992c0f75",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:39:09.620Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a păstrat textul Senatului; s-au corectat doar greșeli de scriere și trimiteri",
-      "summary": "Camera a adoptat același text ca Senatul: s-au corectat doar diacritice, o greșeală de scriere și formularea unor trimiteri. Rămân pedepsele mai mici pentru deținere și solicitare și obligația de a denunța schimburile de imagini între adolescenți.",
+      "headline": "Camera a păstrat textul Senatului; s-au corectat doar greșeli de scriere și de acord",
+      "summary": "Camera nu a schimbat nimic de fond: au fost corectate diacritice, o greșeală de tipar („infrațiune”), notarea alineatului (1¹) și acordul „nu se pedepsesc”. Pedepsele, excepțiile pentru adolescenți și obligația de denunț sunt aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Deținerea și distribuirea scad la 2–7 ani față de 3–10 ani în vigoare",
+            "text": "Excepțiile acoperă doar minorii; cuplul legal de 17 și 18-19 ani riscă închisoare",
             "major": true,
-            "article": "art. 374 alin. (1)"
+            "article": "art. 374 alin. (1), (10), (11)"
           },
           {
-            "text": "Solicitarea adresată unui minor scade de la 5–12 la 3–10 ani",
+            "text": "Minorul care cere imaginea răspunde doar dacă o primește, deși deținerea e scutită",
             "major": true,
-            "article": "art. 374 alin. (7)"
+            "article": "art. 374 alin. (7), (11)"
           },
           {
-            "text": "Limitele mai mici se aplică dosarelor în curs și reduc pedepse definitive",
-            "major": true,
-            "article": "art. 374 alin. (1) și (7)"
-          },
-          {
-            "text": "La 18 ani, imaginea primită legal de la partener devine deținere pedepsită",
-            "major": true,
-            "article": "art. 374 alin. (11)"
-          },
-          {
-            "text": "Un tânăr de 18 ani cu partener de 17 ani nu are nicio excepție",
-            "major": true,
-            "article": "art. 374 alin. (7) și (11)"
-          },
-          {
-            "text": "Copilul care trimite propria imagine adultului care i-a cerut-o nu e scutit",
-            "major": true,
-            "article": "art. 374 alin. (1), (10) și (11)"
-          },
-          {
-            "text": "Cine află de schimburi între adolescenți și nu denunță riscă până la 2 ani",
+            "text": "Profesorii și psihologii riscă închisoare dacă nu denunță sextingul consensual nepedepsit dintre elevi",
             "major": true,
             "article": "art. 266 alin. (1¹)"
           },
           {
-            "text": "Majorarea cu o treime, lipită de lit. e), poate părea doar pentru ea",
+            "text": "Agravanta „a mai comis anterior” nu cere condamnare definitivă; previzibilitate slabă",
             "major": true,
-            "article": "art. 374 alin. (8)"
-          },
-          {
-            "text": "Neclar dacă moderatorii care raportează prin platformă își îndeplinesc obligația",
-            "major": false,
-            "article": "art. 266 alin. (1¹)"
-          },
-          {
-            "text": "Lit. d) rupe structura „de către...” a enumerării împrejurărilor agravante",
-            "major": false,
-            "article": "art. 374 alin. (8) lit. d)"
+            "article": "art. 374 alin. (8) lit. e)"
           }
         ],
         "good": [
           {
-            "text": "Producerea, pedepsită cu 5–12 ani, nu mai e sub solicitare",
+            "text": "Producerea materialelor se pedepsește mai grav (5-12 ani) decât solicitarea (3-10 ani)",
             "major": true,
-            "article": "art. 374 alin. (1)–(3) și (7)"
+            "article": "art. 374 alin. (3), (7)"
           },
           {
-            "text": "Producerea și recrutarea minorilor pentru spectacole urcă la 5–12 ani",
-            "major": true,
-            "article": "art. 374 alin. (3) și (4)"
-          },
-          {
-            "text": "Imaginile cu sine, nedistribuite, nu sunt infracțiune",
-            "major": true,
-            "article": "art. 374 alin. (10)"
-          },
-          {
-            "text": "Schimburile consensuale între minori cu diferență de cel mult 3 ani nu se pedepsesc",
-            "major": true,
-            "article": "art. 374 alin. (11)"
-          },
-          {
-            "text": "Definiția acoperă explicit și materialele generate cu inteligență artificială",
+            "text": "Sunt incriminate și materialele cu minori generate cu inteligență artificială",
             "major": true,
             "article": "art. 374 alin. (13)"
+          },
+          {
+            "text": "Nu se pedepsesc imaginile proprii și schimburile consensuale între minori cu diferență de maximum 3 ani",
+            "major": true,
+            "article": "art. 374 alin. (10), (11)"
+          },
+          {
+            "text": "„Pornografie infantilă” devine „abuzuri sexuale asupra minorilor”; trimiterile din alte legi se mută automat",
+            "major": false,
+            "article": "art. II, art. III"
           }
         ],
         "partial": false
@@ -316,7 +262,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:03:47.097Z"
+      "basis": {
+        "a": "104a70a705203d67",
+        "b": "9534c4eb663da53e",
+        "findings": "e84a3999a9c205a0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:39:51.797Z"
     }
   ]
 }

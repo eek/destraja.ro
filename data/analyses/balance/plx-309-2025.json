@@ -1,0 +1,81 @@
+{
+  "slug": "plx-309-2025",
+  "billId": "Pl-x 309/2025",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:41:28.337Z",
+  "inputHash": "550e148321a0",
+  "riskScore": 4,
+  "input": {
+    "textChars": 1164,
+    "memoChars": 6474,
+    "baseline": {
+      "file": "data/baseline/plx-309-2025.json",
+      "key": "f83e2851937a0b5c",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Intenție bună de a sprijini părinții cu copii la școală, dar slab fundamentată, neacoperită bugetar și avantajoasă mai ales pentru salariile mari.",
+  "good": [
+    {
+      "text": "Crește deducerea personală suplimentară de la 100 la 1.000 lei pe lună pentru fiecare copil școlarizat până la 18 ani, aducând părinților salariați un plus net real de până la 90 lei lunar per copil.",
+      "article": "art. unic (art. 77 alin. (10) lit. b))",
+      "quote": "1000 de lei lunar pentru fiecare copil cu vârsta de până la 18 ani, dacă acesta este înscris într-o unitate de învățământ, părintelui care realizează venituri din salarii, indiferent de nivelul acestora.",
+      "lawQuote": "100 de lei lunar pentru fiecare copil cu vârsta de până la 18 ani, dacă acesta este înscris într-o unitate de învățământ, părintelui care realizează venituri din salarii, indiferent de nivelul acestora.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Mărirea de zece ori a deducerii taie substanțial încasările din impozitul pe venit, dar proiectul neagă orice impact bugetar și nu indică sursa de finanțare, încălcând regulile constituționale privind banii publici.",
+      "article": "art. unic; Expunerea de motive, secț. IV–V",
+      "quote": null,
+      "weight": 3
+    },
+    {
+      "text": "Avantajează salariile mari: se acordă indiferent de venit, dar în limita bazei impozabile; familiile fără salarii primesc zero, iar părinții cu salariu minim și mai mulți copii pot pierde parte din deducere.",
+      "article": "art. unic (art. 77 alin. (10) lit. b) raportat la alin. (2))",
+      "quote": "b) 1000 de lei lunar pentru fiecare copil cu vârsta de până la 18 ani, dacă acesta este înscris într-o unitate de învățământ, părintelui care realizează venituri din salarii, indiferent de nivelul acestora.",
+      "lawQuote": "Deducerea personală cuprinde deducerea personală de bază și deducerea personală suplimentară și se acordă în limita venitului impozabil lunar realizat.",
+      "weight": 3
+    },
+    {
+      "text": "Lipsește o dată de intrare în vigoare, precum 1 ianuarie al anului următor, deci legea s-ar aplica la 3 zile de la publicare, chiar în mijlocul lunii, complicând calculul salariilor și încălcând predictibilitatea fiscală.",
+      "article": "art. unic",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Motivarea proiectului confundă deducerea fiscală cu bani primiți în mână: în realitate, suma de 1.000 lei scade doar baza impozabilă de 10%, aducând un câștig net de cel mult 90 lei în plus pe copil, mult sub efectul promis.",
+      "article": "art. unic; Expunerea de motive, secț. III–IV",
+      "quote": null,
+      "lawQuote": "au dreptul la deducerea din venitul net lunar din salarii a unei sume sub formă de deducere personală, acordată pentru fiecare lună a perioadei impozabile",
+      "weight": 2
+    },
+    {
+      "text": "Textul are greșeli de redactare: ghilimelele sunt închise greșit după „astfel:”, rupând forma noului alineat, iar legea rescrie inutil lit. a), deși aceasta nu se modifică.",
+      "article": "art. unic",
+      "quote": "\"Art. 77 alin (10) Deducerea personală suplimentară se acordă astfel:\"",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Ar trebui introdus un plafon salarial (sau o calibrare a sumei), realizat un calcul real al impactului bugetar cu sursă de finanțare, stabilită intrarea în vigoare la 1 ianuarie și corectată redactarea articolului unic.",
+    "removes": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 3,
+    "verified": 3,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

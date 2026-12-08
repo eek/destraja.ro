@@ -1,7 +1,7 @@
 {
   "slug": "plx-523-2026",
   "billId": "PL-x 523/2026",
-  "updatedAt": "2026-11-18T09:22:37.465Z",
+  "updatedAt": "2026-11-30T16:13:36.371Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,15 +13,17 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L448FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.7,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Bonusuri anuale pentru angajații ANAF și ai Vămii, plus un procent de până la 3% din sumele mari recuperate",
-      "summaryTlDr": "Scopul este legitim: e un jalon PNRR, iar fluctuația de personal din ANAF și AVR este reală. Totuși, art. 6 leagă direct câștigul controlorilor de cuantumul sumelor impuse și încasate, iar textul este redactat neclar și delegă aproape tot mecanismul unor ordine și hotărâri de guvern.",
+      "plainTitle": "Bonusuri pentru angajații ANAF și ai Vămii, plus prime din banii recuperați",
+      "summaryTlDr": "Este sistemul bonus/malus cerut de PNRR și are câteva protecții bune: primele se plătesc doar din sume definitive și încasate, iar abaterile disciplinare exclud de la bonus. În schimb, legea scoate plafonul pe persoană, coboară pragul de 10 ori și lasă aproape toate regulile pe seama Guvernului. Inspectorii, juriștii și șefii lor capătă astfel un interes personal direct în mărimea sumelor impuse.",
       "scores": {
-        "agy": 6,
+        "agy": 7,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -30,28 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Bonusuri pentru angajații ANAF și ai Vămii, inclusiv 3% din amenzile și impozitele mari recuperate",
-      "summaryTlDr": "Scopul este legitim: un sistem bonus/malus cerut de PNRR, care ajută la păstrarea personalului competent. Totuși, art. 6 dă inspectorilor un interes financiar direct în mărimea sumelor impuse, iar art. 3 taie salariul pentru un calificativ de trecere. Ambele sunt formulate vag și fără garanții suficiente.",
+      "plainTitle": "Bonusuri anuale și prime din sumele recuperate pentru angajații ANAF și ai Vămii",
+      "summaryTlDr": "Bonus-malusul anual cerut de PNRR e legitim în principiu. Problema e că legea transformă primele pentru dosarele mari într-o cotă de până la 3% din sumele încasate, fără plafon individual, de care beneficiază inclusiv juriști, executori și șefi. Promisiunea că măsura nu costă bugetul nu se regăsește în text.",
       "scores": {
-        "agy": 6,
-        "claude": 6,
+        "agy": 7,
+        "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl523_cd523_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.7,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Bonusuri pentru angajații ANAF și ai Vămii, legate de performanță și de sumele mari recuperate",
-      "summaryTlDr": "Un sistem bonus/malus cerut de PNRR, util pentru a păstra oameni buni în ANAF și Vamă, dar cu o parte riscantă: prime de până la 3% din sumele mari recuperate, care dau inspectorilor, șefilor și juriștilor un interes bănesc direct în rezultatul controalelor. Există o plasă de siguranță, pentru că se premiază doar sumele definitive și încasate, însă textul e confuz și lasă indicatorii complet în seama Guvernului și a ministrului.",
+      "plainTitle": "Bonusuri anuale pentru ANAF și Vamă și 3% din sumele mari încasate pentru inspectori",
+      "summaryTlDr": "Ideea de a plăti funcționarii fiscali după performanță are o bază reală (jalonul PNRR 197), iar bonusul anual este plafonat la 12%. Problema este art. 6: pragul scade de 10 ori, la 1 milion de euro, iar plafonul individual dispare. Inspectorii, juriștii și șefii lor primesc astfel un interes bănesc direct în mărimea sumelor impuse contribuabililor.",
       "scores": {
         "agy": 6,
-        "claude": 5,
+        "claude": 6,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,23 +65,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Stimulentele de 3% pentru inspectori se plătesc acum de la bugetul de stat, fără plafon clar",
-      "summary": "Acum bonusurile de până la 3% din sumele mari încasate vin de la bugetul de stat, iar regulile lor le stabilește șeful ANAF sau al Vămii, nu ministrul finanțelor. Scade controlul asupra banilor publici și crește tentația unor impuneri agresive.",
+      "headline": "Regulile primelor le aprobă acum șeful ANAF/AVR, care le și acordă, nu ministrul finanțelor",
+      "summary": "Acum procedura de acordare a primelor o aprobă președintele ANAF, respectiv al AVR, nu ministrul finanțelor, iar banii vin de la bugetul de stat. Miezul rămâne neschimbat: prime de până la 3% din sumele încasate peste un milion de euro, fără plafon individual.",
       "changes": [
         {
-          "title": "Bonusurile pentru sume mari, plătite de la bugetul de stat",
-          "text": "Art. 6 alin. (4): stimulentele de până la 3% nu mai vin din bugetele ANAF și Vămii, ci de la bugetul de stat. Nu e clar dacă intră în plafonul de 12% din art. 2.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 6 alin. (4)",
-          "before": "(4) Acordarea stimulentelor financiare potrivit dispozițiilor alin. (1) se realizează din bugetele Agenției Naționale de Administrare Fiscală, respectiv al Autorității Vamale Române, în limita de 3% din cuantumul creanțelor",
-          "after": "(4) Acordarea stimulentelor financiare potrivit dispozițiilor alin. (1) se realizează de la bugetul de stat, prin bugetul Agenției Naționale de Administrare Fiscală, respectiv al Autorității Vamale Române, în limita a 3% din cuantumul creanțelor",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Șefii ANAF și Vămii fac singuri regulile bonusurilor",
-          "text": "Art. 6 alin. (5): procedura nu mai e aprobată de ministrul finanțelor după regulile fondurilor speciale din Legea 500/2002, ci de președintele Agenției sau al Autorității.",
+          "title": "Șeful ANAF/AVR stabilește regulile primelor, nu ministrul",
+          "text": "Art. 6 alin. (5): inițial ministrul finanțelor aproba metodologia fondului, cu regulile fondurilor speciale din Legea 500/2002. Acum președintele agenției aprobă procedura și tot el semnează ordinele de acordare.",
           "effect": "mai_rau",
           "major": false,
           "article": "art. 6 alin. (5)",
@@ -85,8 +80,19 @@
           "afterAbsent": false
         },
         {
-          "title": "Se precizează sursa de plată a recompenselor anuale",
-          "text": "Art. 2: se adaugă că recompensele anuale, plafonate la 12% din salariile de bază, se plătesc din bugetul Agenției, respectiv al Autorității.",
+          "title": "Primele pentru dosare vin de la bugetul de stat",
+          "text": "Art. 6 alin. (4): inițial primele se plăteau din bugetele ANAF și AVR; acum vin de la bugetul de stat, prin bugetul agențiilor. Limita de 3% din sumele încasate rămâne.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 6 alin. (4)",
+          "before": "Acordarea stimulentelor financiare potrivit dispozițiilor alin. (1) se realizează din bugetele Agenției Naționale de Administrare Fiscală, respectiv al Autorității Vamale Române, în limita de 3% din cuantumul creanțelor",
+          "after": "Acordarea stimulentelor financiare potrivit dispozițiilor alin. (1) se realizează de la bugetul de stat, prin bugetul Agenției Naționale de Administrare Fiscală, respectiv al Autorității Vamale Române, în limita a 3% din cuantumul creanțelor",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Recompensa anuală se plătește din bugetul agenției",
+          "text": "Art. 2 precizează acum că recompensele anuale, plafonate la 12% din salariile de bază din bugetul aprobat, se plătesc din bugetul ANAF, respectiv al AVR. Plafonul nu se schimbă.",
           "effect": "neutru",
           "major": false,
           "article": "art. 2",
@@ -99,91 +105,91 @@
       "remaining": {
         "problems": [
           {
-            "text": "Pragul de un milion de euro: neclar dacă e per titlu, contribuabil sau dosar",
-            "major": true,
-            "article": "art. 6"
-          },
-          {
-            "text": "Neclar dacă dobânzile și penalitățile intră în baza de calcul a bonusului",
-            "major": true,
-            "article": "art. 6"
-          },
-          {
-            "text": "Nicio restituire a bonusului dacă titlul e desființat sau suma restituită",
-            "major": true,
-            "article": "art. 6"
-          },
-          {
-            "text": "Titlurile necontestate de firme fără resurse pot aduce bonusuri pentru impuneri discutabile",
-            "major": true,
-            "article": "art. 6 alin. (1)"
-          },
-          {
-            "text": "Neclar dacă stimulentele de la bugetul de stat intră în plafonul de 12%",
-            "major": true,
-            "article": "art. 2, art. 6"
-          },
-          {
-            "text": "Stimulentele nu au plafon absolut sau individual; impact bugetar imprevizibil",
+            "text": "Prime de până la 3% din sume încasate, fără plafon individual de persoană",
             "major": true,
             "article": "art. 6 alin. (4)"
           },
           {
-            "text": "Diminuare salarială automată pentru „satisfăcător”, fără procedură disciplinară și apărare",
+            "text": "Pragul coboară de la 10 la un milion de euro față de regimul actual",
             "major": true,
-            "article": "art. 3 alin. (2)"
+            "article": "art. 6 alin. (1)"
           },
           {
-            "text": "Excludere pentru „nu a contribuit” sau abateri etice, fără criterii și constatare definitivă",
+            "text": "Prime și pentru analiști de risc, juriști, executori și șefi: risc pentru obiectivitate",
             "major": true,
-            "article": "art. 4 lit. a), d)"
+            "article": "art. 6 alin. (2)"
           },
           {
-            "text": "Trimitere circulară: alin. (1) nu stabilește indicatorii invocați",
-            "major": false,
-            "article": "art. 3 alin. (2)"
+            "text": "„Definitiv prin necontestare” răsplătește și dosarele necontestate din lipsă de bani",
+            "major": true,
+            "article": "art. 6 alin. (1)"
           },
           {
-            "text": "Trimiterea la art. 485 alin. (7) lit. c) din Codul administrativ trebuie verificată",
-            "major": false,
-            "article": "art. 3 alin. (2)"
+            "text": "Nicio restituire a primei dacă titlul e desființat sau suma restituită",
+            "major": true,
+            "article": "art. 6"
           },
           {
-            "text": "Procedura bonusurilor, stabilită de șeful instituției, fără control ministerial",
-            "major": false,
-            "article": "art. 6 alin. (5)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Recompensele anuale au plafon total de 12% din cheltuielile cu salariile de bază",
+            "text": "Recompensa anuală nu e legată de depășirea încasărilor, contrar expunerii de motive",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "Recompensele sunt condiționate de absența abuzurilor și viciilor de procedură",
+            "text": "Președintele agenției aprobă singur procedura și ordinele de acordare a primelor",
+            "major": false,
+            "article": "art. 6 alin. (2) și (5)"
+          },
+          {
+            "text": "Primele se plătesc de la bugetul de stat, fără regulile fondurilor speciale",
+            "major": false,
+            "article": "art. 6 alin. (4)"
+          },
+          {
+            "text": "Neclar dacă pragul de un milion se calculează pe titlu, cauză sau an",
+            "major": false,
+            "article": "art. 6 alin. (1)"
+          },
+          {
+            "text": "Neclar dacă 3% se aplică pe toată suma sau doar peste prag",
+            "major": false,
+            "article": "art. 6 alin. (4)"
+          },
+          {
+            "text": "Neclar dacă primele pentru dosare intră în plafonul anual de 12%",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Impactul financiar nu e evaluat; tabelul din expunerea de motive e gol",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Prima se dă doar pe titluri definitive și sume efectiv încasate",
             "major": true,
+            "article": "art. 6 alin. (1)"
+          },
+          {
+            "text": "Plafon anual global: cel mult 12% din cheltuielile cu salariile de bază",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Recompensa e condiționată de lipsa abuzurilor și viciilor de procedură în control",
+            "major": false,
             "article": "art. 1 alin. (2) lit. f)"
           },
           {
-            "text": "Stimulentele se acordă doar pentru sume definitive și efectiv încasate",
-            "major": true,
-            "article": "art. 6 alin. (1), (4)"
+            "text": "Fără recompensă pentru sancționați disciplinar sau cu abateri de etică",
+            "major": false,
+            "article": "art. 4"
           },
           {
-            "text": "Personalul sancționat disciplinar în anul respectiv nu primește recompense",
-            "major": true,
-            "article": "art. 4 lit. b)"
-          },
-          {
-            "text": "Stimulentul pentru un caz de performanță excepțională se acordă o singură dată",
+            "text": "Prima pentru un caz de performanță excepțională se acordă o singură dată",
             "major": false,
             "article": "art. 6 alin. (3)"
-          },
-          {
-            "text": "Indicatorii și criteriile se aprobă prin hotărâre de Guvern în 90 de zile",
-            "major": false,
-            "article": "art. 5"
           }
         ],
         "partial": false
@@ -195,23 +201,40 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-18T09:22:08.217Z"
+      "basis": {
+        "a": "329badc825acdce6",
+        "b": "8ad9ccca83768a07",
+        "findings": "641fdc52c753d234",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:59:58.179Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "S-a corectat doar trimiterea la indicatorii care duc la tăierea salariului; fondul legii rămâne același",
-      "summary": "Forma adoptată de Cameră corectează o trimitere greșită de la art. 3: indicatorii care pot duce la diminuarea salariului sunt acum cei aprobați prin ordin al ministrului. Celelalte diferențe sunt de formă. Riscurile din forma adoptată de Senat rămân.",
+      "headline": "Fără schimbări de fond la Cameră: primele de până la 3% din încasări, fără plafon, rămân",
+      "summary": "Camera a adoptat textul Senatului aproape cuvânt cu cuvânt: a corectat doar trimiterea la indicatorii de performanță (art. 3) și a completat citarea OUG abrogate. Riscurile rămân: prime de până la 3% din încasări, fără plafon individual, și pentru cei care decid sau apără impunerea.",
       "changes": [
         {
-          "title": "Clar ce indicatori duc la tăierea salariului",
-          "text": "La art. 3 alin. (2), trimiterea circulară la „alin.(1)” devine trimitere la art. 1 alin. (1), adică la indicatorii aprobați prin ordin al ministrului finanțelor. Sancțiunea automată rămâne.",
-          "effect": "mai_bine",
+          "title": "Trimitere corectată la indicatorii de performanță",
+          "text": "Art. 3 alin. (2) trimitea la alin. (1), care nu stabilește indicatori; acum trimite la art. 1 alin. (1). Se clarifică după ce indicatori se poate tăia din salariu.",
+          "effect": "neutru",
           "major": false,
           "article": "art. 3 alin. (2)",
-          "before": "nu realizează indicatorii de performanță stabiliți potrivit alin.(1) și obține calificativul „satisfăcător”",
-          "after": "nu realizează indicatorii de performanță stabiliți potrivit art. 1 alin. (1) și obține calificativul „satisfăcător”",
+          "before": "nu realizează indicatorii de performanță stabiliți potrivit alin.(1) și obține calificativul „satisfăcător” la evaluarea anuală a performanțelor profesionale individuale i se aplică sancțiunea diminuării drepturilor salariale",
+          "after": "nu realizează indicatorii de performanță stabiliți potrivit art. 1 alin. (1) și obține calificativul „satisfăcător” la evaluarea anuală a performanțelor profesionale individuale i se aplică sancțiunea diminuării drepturilor salariale",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Citarea completă a OUG 132/2024 abrogate",
+          "text": "Art. 7 adaugă datele de publicare în Monitorul Oficial ale OUG 132/2024. Art. VIII, cu plafonul actual al primelor, se abrogă la fel ca în forma Senatului.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 7",
+          "before": "precum și pentru modificarea și completarea unor acte normative, cu completările ulterioare, se abrogă.",
+          "after": "precum și pentru modificarea și completarea unor acte normative, publicată în Monitorul Oficial al României, Partea I, nr. 1169 din 22 noiembrie 2024, cu completările ulterioare, se abrogă.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -219,91 +242,76 @@
       "remaining": {
         "problems": [
           {
-            "text": "Nu e clar dacă 3% se aplică la toată suma sau doar peste prag",
-            "major": true,
-            "article": "art. 6 alin. (4)"
-          },
-          {
-            "text": "Primele pe dosare mari nu au plafon individual și nu e clar dacă intră în 12%",
-            "major": true,
-            "article": "art. 6 alin. (4)"
-          },
-          {
-            "text": "Șefii și juriștii care pledează în instanță primesc bani din dosarele câștigate",
-            "major": true,
-            "article": "art. 6 alin. (2)"
-          },
-          {
-            "text": "Pragul de un milion nu e definit pe titlu, contribuabil sau dosar; accesorii neclare",
+            "text": "Prag pentru prime coborât de la 10 milioane la 1 milion de euro",
             "major": true,
             "article": "art. 6 alin. (1)"
           },
           {
-            "text": "Nu există restituirea primelor dacă titlul e desființat ulterior",
+            "text": "Prime de până la 3% din încasări; dispare plafonul de trei salarii de bază",
+            "major": true,
+            "article": "art. 6 alin. (4), art. 7"
+          },
+          {
+            "text": "Analiștii de risc, juriștii, executorii și șefii câștigă din cuantumul impunerii",
+            "major": true,
+            "article": "art. 6 alin. (2)"
+          },
+          {
+            "text": "Titluri definitive prin necontestare includ contribuabili care n-au putut contesta",
+            "major": true,
+            "article": "art. 6 alin. (1)"
+          },
+          {
+            "text": "Prima nu se recuperează dacă titlul e desființat sau suma restituită",
             "major": true,
             "article": "art. 6"
           },
           {
-            "text": "Pragul coboară de la 10 la 1 milion euro, extins și la Vamă",
-            "major": true,
-            "article": "art. 7"
-          },
-          {
-            "text": "Indicatorii sunt lăsați pe seama ordinului ministrului; amenzile pot deveni criteriu",
-            "major": true,
-            "article": "art. 1 alin. (1), art. 5"
-          },
-          {
-            "text": "Calificativul „satisfăcător” aduce tăierea salariului fără procedură disciplinară sau apărare",
-            "major": true,
-            "article": "art. 3 alin. (2)"
-          },
-          {
-            "text": "Excluderea din bonus pentru „necontribuție” sau abateri de etică nu are criterii",
-            "major": true,
-            "article": "art. 4 lit. a) și d)"
-          },
-          {
-            "text": "Trimiterea la art. 485 alin. (7) lit. c) din Codul administrativ trebuie verificată",
-            "major": false,
-            "article": "art. 3 alin. (2)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Recompensele sunt condiționate de lipsa abuzurilor și a viciilor de procedură în control",
-            "major": true,
-            "article": "art. 1 alin. (2) lit. f)"
-          },
-          {
-            "text": "Stimulentele se dau doar pe sume definitive și efectiv încasate",
-            "major": true,
-            "article": "art. 6 alin. (1) și (4)"
-          },
-          {
-            "text": "Recompensele anuale au un plafon total de 12% din salariile de bază",
+            "text": "Bonusul anual de 12% nu e legat de depășirea programului de încasări",
             "major": true,
             "article": "art. 2"
           },
           {
-            "text": "Legea proclamă principiile imparțialității și prevenirii conflictelor de interese",
-            "major": false,
-            "article": "art. 1 alin. (2) lit. e)"
+            "text": "Primele vin din bugetul de stat, nu dintr-un fond din încasări",
+            "major": true,
+            "article": "art. 6 alin. (4)"
           },
           {
-            "text": "Cei sancționați disciplinar în anul respectiv nu primesc recompense",
+            "text": "Fișa financiară a expunerii de motive e goală: costul nu e estimat",
             "major": false,
-            "article": "art. 4 lit. b)"
+            "article": null
           },
           {
-            "text": "Stimulentele se acordă o singură dată, doar personalului activ în anul anterior",
+            "text": "Procedura primelor e stabilită prin ordinul președintelui instituției, nu prin lege",
+            "major": false,
+            "article": "art. 6 alin. (5)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Primele se dau doar din sume efectiv încasate, pe titluri definitive",
+            "major": true,
+            "article": "art. 6 alin. (1), (4)"
+          },
+          {
+            "text": "Plafon total anual: 12% din cheltuielile cu salariile de bază",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Recompensele sunt condiționate de lipsa abuzurilor și a viciilor de procedură",
+            "major": true,
+            "article": "art. 1 alin. (2) lit. f)"
+          },
+          {
+            "text": "Fără recompense pentru sancționați disciplinar, calificative slabe sau abateri de etică",
+            "major": true,
+            "article": "art. 4"
+          },
+          {
+            "text": "Stimulentul se dă o singură dată pe caz, doar personalului activ",
             "major": false,
             "article": "art. 6 alin. (3)"
-          },
-          {
-            "text": "Indicatorii care atrag sancțiunea sunt acum identificați corect",
-            "major": false,
-            "article": "art. 3 alin. (2)"
           }
         ],
         "partial": false
@@ -315,7 +323,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-18T09:22:37.465Z"
+      "basis": {
+        "a": "8ad9ccca83768a07",
+        "b": "6de10df077c61482",
+        "findings": "a527a4ff352dc96b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:01:01.391Z"
     }
   ]
 }

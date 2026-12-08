@@ -1,134 +1,283 @@
 {
   "slug": "plx-521-2026",
   "billId": "Pl-x 521/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:26:35.489Z",
-  "inputHash": "d56ce4f144ac",
-  "riskScore": 5.7,
-  "summary": "Proiect cu măsuri utile de integritate și digitalizare, dar slăbit serios în partea analizabilă de secretizarea declarațiilor, excluderea soților și reducerea neclară a interdicțiilor.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:29:16.736Z",
+  "inputHash": "32e08f45e34f",
+  "riskScore": 6,
+  "input": {
+    "textChars": 90877,
+    "memoChars": 60000,
+    "baseline": {
+      "file": "data/baseline/plx-521-2026.json",
+      "key": "05badbbf8b12f5a7",
+      "articlesShown": 32,
+      "truncated": true
+    }
+  },
+  "summary": "Un proiect cu instrumente utile de integritate, dar cu o scutire locală periculoasă și mai multe probleme independente de transparență, sancționare și aplicare.",
   "good": [
     {
-      "text": "Consilierii locali și județeni nu mai pot fi consilieri personali ai primarului sau șefului CJ, administratori publici ori angajați ADI/ADR, iar administratorii publici primesc regimul primarilor.",
-      "article": "Art. III pct. 12 și 18",
-      "quote": "calitatea de consilier personal al primarului, în cazul consilierului local, respectiv calitatea de consilier personal al președintelui sau vicepreședintelui consiliului județean, în cazul consilierului județean;",
-      "weight": 3
-    },
-    {
-      "text": "Chiar dacă formularul de integritate lipsește sau este completat greșit, ANI folosește Sistemul prevenție pentru a depista conflictele de interese înainte de atribuirea contractelor publice.",
-      "article": "Art. IV pct. 2",
+      "text": "ANI poate verifica achizițiile chiar dacă formularul lipsește sau este greșit; actualizarea datelor, amenzile și cooperarea între instituții ajută la prevenirea favorizării unor ofertanți.",
+      "article": "art. IV pct. 1–7 și 9",
       "quote": "În lipsa formularului de integritate sau în cazul completării neconforme a acestuia, A.N.I. utilizează Sistemul prevenție în vederea identificării posibilelor situații de conflicte de interese.",
       "weight": 3
     },
     {
-      "text": "Funcționarii publici rămân incompatibili cu funcții în companii de stat, regii ori alte instituții publice chiar și pe durata suspendării raportului de serviciu, blocând o portiță de eludare.",
-      "article": "Art. III pct. 20",
-      "quote": "Prevederile alin. (2) lit. a), c), d) și e) se aplică și în situația în care raportul de serviciu al funcționarului public este suspendat conform legii.",
+      "text": "Consilierii nu pot fi simultan consilieri personali, administratori publici ori angajați ai ADI/ADR relevante; administratorii publici și funcționarii locali primesc reguli împotriva favorizării propriilor interese.",
+      "article": "art. III pct. 11–12 și 17–18",
+      "quote": "Administratorului public i se aplică dispozițiile art. 76 și regimul incompatibilităților prevăzut în prezentul titlu pentru primari și viceprimari.",
       "weight": 3
     },
     {
-      "text": "Lista celor obligați să declare averea și interesele se extinde la 46 de categorii, incluzând clar administratorii publici, evaluatorii ADR, experții pe fonduri externe și șefii băncilor de stat.",
-      "article": "Art. II pct. 1",
-      "quote": "persoanele care derulează activități de evaluare, selecție, contractare, verificare, monitorizare sau control al proiectelor cu finanțare nerambursabilă din cadrul Agențiilor de Dezvoltare Regională;",
-      "weight": 2
+      "text": "Declararea completă la ANI acoperă magistrații, conducerea băncilor de stat și personalul care gestionează fonduri publice sau europene; lipsa publicării nu îi scoate automat de sub control.",
+      "article": "art. II pct. 1, art. 1 alin. (1) pct. 5, 8, 10–12 și 38",
+      "quote": "personalul instituțiilor și autorităților publice, inclusiv personalul angajat cu contract individual de muncă, care administrează sau implementează programe ori proiecte finanțate din fonduri externe sau din fonduri bugetare;",
+      "lawQuote": "judecătorii, procurorii, magistrații-asistenți, asimilații acestora, precum și asistenții judiciari;",
+      "weight": 3
     },
     {
-      "text": "Membrii Curții de Conturi primesc incompatibilitățile stricte ale judecătorilor, iar conducerea AGERPRES primește regimul miniștrilor și secretarilor de stat.",
-      "article": "Art. III pct. 26 și 30",
-      "quote": "Membrii Curții de Conturi sunt supuși incompatibilităților prevăzute de lege pentru judecători.",
-      "weight": 2
-    },
-    {
-      "text": "Dacă președintele și vicepreședintele ANI lipsesc simultan, secretarul general asigură cel mult 60 de zile doar administrarea curentă, fără a putea schimba inspectori ori dosare.",
-      "article": "Art. I pct. 1",
-      "quote": "În această perioadă, secretarul general îndeplinește exclusiv acte de administrare curentă și nu poate:",
-      "weight": 2
-    },
-    {
-      "text": "Cresc amenzile pentru refuzul de a răspunde la ANI și pentru încălcarea interdicției de funcții publice, iar șefii instituțiilor trebuie să raporteze în 30 de zile aplicarea sancțiunilor.",
-      "article": "Art. II pct. 20-22",
+      "text": "Păstrează pierderea funcției după constatarea definitivă, interdicția pentru alte funcții, amenzile pentru date nedeclarate și obligația șefilor de a raporta aplicarea sancțiunilor; schimbarea postului nu înlătură interdicția.",
+      "article": "art. II pct. 18–22, art. 25–27 și 29",
       "quote": "Conducătorii instituțiilor prevăzute la alin. (1) au obligația să comunice Agenției în termen de 30 de zile de la comunicarea raportului de evaluare rămas definitiv, măsurile dispuse",
-      "weight": 2
+      "lawQuote": "Conducătorii instituțiilor prevăzute la alin. (1) au obligația să comunice Agenției, în termen de 30 de zile de la comunicarea raportului de evaluare rămas definitiv, măsurile dispuse",
+      "weight": 3
     },
     {
-      "text": "Declarațiile se depun digital prin platforma e-DAI, iar raportul ANI este lovit de nulitate absolută dacă persoana evaluată nu a fost informată și invitată să își prezinte apărarea.",
-      "article": "Art. II pct. 2 și 15",
+      "text": "Păstrează repartizarea aleatorie, informarea persoanei și posibilitatea de a răspunde pe parcursul verificării; raportul întocmit fără informare și invitare este nul, ceea ce protejează dreptul la apărare.",
+      "article": "art. II pct. 15–16, art. 13–14",
       "quote": "Raportul de evaluare întocmit de inspectorul de integritate, fără ca persoana să fie informată și invitată potrivit dispozițiilor art. 14, este lovit de nulitate absolută.",
+      "lawQuote": "Raportul de evaluare întocmit de inspectorul de integritate, fără ca persoana să fie informată și invitată potrivit dispozițiilor art. 14, este lovit de nulitate absolută.",
+      "weight": 3
+    },
+    {
+      "text": "Interimatul ANI permite administrarea curentă, dar interzice schimbarea inspectorilor, dirijarea dosarelor și renunțarea la procese; informarea CNI și Senatului în 24 de ore permite supravegherea conducerii temporare.",
+      "article": "art. I pct. 1, art. 13 alin. (5) lit. b)",
+      "quote": "repartiza ori redistribui lucrări de evaluare în afara sistemului aleatoriu;",
+      "weight": 3
+    },
+    {
+      "text": "Pentru parlamentari, incompatibilitatea cu conducerea firmelor nu mai depinde de activitatea comercială efectivă; o societate inactivă nu mai oferă această excepție.",
+      "article": "art. III pct. 4, art. 82 alin. (1) lit. a)",
+      "quote": "membru al consiliului de administrație, membru al consiliului de supraveghere, membru al directoratului sau cenzor la societățile reglementate de Legea societăților nr. 31/1990",
+      "lawQuote": "care desfășoară sistematic și efectiv activități comerciale, inclusiv băncile sau alte instituții de credit,",
       "weight": 2
     },
     {
-      "text": "Consilierii locali care lucrează ca asistenți personali ai persoanelor cu handicap grav sunt scoși din starea de incompatibilitate, corectând o interdicție socială nedreaptă.",
-      "article": "Art. III pct. 13",
-      "quote": "Nu se află în situație de incompatibilitate, în sensul prevederilor alin. (1) lit. c), consilierul local care are încheiat un contract",
-      "weight": 1
+      "text": "Excepțiile limitate permit consilierilor să îngrijească persoane cu handicap grav și aleșilor să emită acte nedelegabile cu beneficii familiale fixate legal; evită blocaje pentru situații precis delimitate.",
+      "article": "art. III pct. 13, art. 88 alin. (1²); art. V, art. 228 alin. (1¹)",
+      "quote": "a cărui întindere nu poate fi influențată prin manifestarea sa de voință.",
+      "weight": 2
     },
     {
-      "text": "Membrii Consiliului Național de Integritate pot fi revocați de Senat pentru absențe repetate, iar refuzul șefilor de inspectori de a începe o evaluare din oficiu ajunge la președintele ANI.",
-      "article": "Art. I pct. 4 și Art. II pct. 12",
+      "text": "Păstrează declarațiile complete confidențiale la ANI și protejează CNP-ul, adresele și datele terților; verificarea instituțională continuă fără expunerea integrală a vieții private pe internet.",
+      "article": "art. II pct. 2, art. 2 alin. (4)–(5) și (8)",
+      "quote": "codul numeric personal, adresa de domiciliu sau reședință, precum și inițiala prenumelui tatălui;",
+      "lawQuote": "se păstrează în evidența Agenției, cu asigurarea confidențialității acestora, fără a fi făcute publice,",
+      "weight": 2
+    },
+    {
+      "text": "Menține o fișă publică pentru demnitari, aleși și alte categorii, cu funcții, venituri și contracte din bani publici; cetățenii pot verifica unele legături economice fără acces la declarațiile complete.",
+      "article": "art. II pct. 2 și 25; anexa nr. 3, cap. IV–V",
+      "quote": "Contracte semnate sau aflate în derulare în anul anterior depunerii declarației, inclusiv cele ale copiilor minori aflați în întreținere",
+      "lawQuote": "fișa publică privind interesele financiare, potrivit modelului prevăzut în anexa nr. 5 care face parte integrantă din prezenta lege.",
+      "weight": 2
+    },
+    {
+      "text": "O declarație poate acoperi funcțiile deținute în același an, evitând depuneri identice; obligația distinctă de actualizare a funcțiilor și datelor lor permite urmărirea traseului profesional.",
+      "article": "art. II pct. 6–7 și 9, art. 4, 4¹ și 6",
+      "quote": "Declarațiile de avere și interese sunt valabile pentru toate funcțiile, demnitățile sau calitățile publice deținute de persoana respectivă în cursul anului calendaristic aferent completării acestora,",
+      "lawQuote": "numai în cazul în care au intervenit modificări în situația lor patrimonială sau ale intereselor acestora,",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează revocarea membrilor CNI pentru incompatibilitate, conflicte de interese, diferențe patrimoniale peste 10.000 € ori absențe repetate; supraveghetorii ANI sunt și ei supuși regulilor de integritate.",
+      "article": "art. I pct. 4, art. 37 alin. (3)",
       "quote": "Reprezintă neîndeplinirea atribuțiilor legale și cazul în care un membru al Consiliului absentează nemotivat la 3 ședințe consecutive sau la oricare 6 ședințe ale Consiliului în cursul unui an.",
+      "lawQuote": "Reprezintă neîndeplinirea atribuțiilor legale și cazul în care un membru al Consiliului absentează nemotivat la 3 ședințe consecutive sau la oricare 6 ședințe ale Consiliului în cursul unui an.",
+      "weight": 2
+    },
+    {
+      "text": "Menține semnarea cu cartea electronică de identitate, transmiterea electronică și opțiunea comunicării prin poștă; depunerea și contactul cu ANI pot costa mai puțin și pot fi mai rapide.",
+      "article": "art. II pct. 2–3, art. 2 alin. (1) și art. 2¹ alin. (5)–(6)",
+      "quote": "se semnează cu semnătură electronică calificată sau semnătură avansată încorporată în cartea electronică de identitate,",
+      "lawQuote": "se semnează cu semnătură electronică calificată sau semnătură avansată încorporată în cartea electronică de identitate,",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează 40 de zile pentru corectarea declarațiilor și permite completarea sesizărilor lipsite de fapte concrete în 15 zile; erorile și omisiunile pot fi remediate înaintea unor consecințe definitive.",
+      "article": "art. II pct. 10 și 13, art. 7 alin. (1)–(3) și art. 12 alin. (3²)",
+      "quote": "Sesizarea care nu conține fapte concrete privind situația sesizată se claseză dacă inspectorul de integritate a solicitat completarea acesteia iar în termen de 15 zile de la comunicarea solicitării nu a fost îndeplinită obligația de completare.",
+      "lawQuote": "au posibilitatea de a iniția rectificarea declarației de avere și, după caz, a declarației de interese, în termen de 40 de zile de la depunerea inițială.",
+      "weight": 2
+    },
+    {
+      "text": "Funcționarii nu pot conduce, administra sau controla partide politice, dar pot participa în birouri electorale; separarea carierei administrative de conducerea politică protejează imparțialitatea.",
+      "article": "art. III pct. 23–24, art. 98 alin. (2) și (4)",
+      "quote": "Funcționarilor publici le este interzis să fie membri ai organelor de conducere, administrare și control ale unui partid politic, atât la nivel național, cât și la nivel local.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează recunoașterea vechimii juridice a inspectorilor și permite recrutarea prin transfer timp de 36 de luni, în condițiile prevăzute; aceste instrumente pot ajuta ANI să își păstreze personalul.",
+      "article": "art. I pct. 2, art. 18 alin. (3¹); art. X",
+      "quote": "numirea inspectorilor de integritate se face prin transfer, conform prevederilor art. 506 din Ordonanța de urgență a Guvernului nr. 57/2019",
+      "lawQuote": "Activitatea inspectorilor de integritate cu studii juridice constituie vechime în specialitate juridică și este asimilată vechimii în muncă juridică desfășurată de consilierul juridic,",
+      "weight": 2
+    },
+    {
+      "text": "Verificările achizițiilor deja începute se finalizează după regulile aplicabile la lansare; autoritățile și ofertanții pot evita schimbarea regulilor în timpul procedurii.",
+      "article": "art. VIII",
+      "quote": "aflate în derulare se vor finaliza având în vedere prevederile aplicabile la data demarării procedurii de achiziție publică.",
+      "weight": 2
+    },
+    {
+      "text": "Permite activități didactice, de cercetare și creație pentru demnitari și prefecți, cu trimitere la limitele Codului administrativ; experiența lor poate fi folosită și în educație ori cercetare.",
+      "article": "art. III pct. 6, 8 și 27, art. 84 alin. (4), art. 85 alin. (2) și art. 99 alin. ",
+      "quote": "Prefecții și subprefecții pot exercita funcții sau activități în domeniul didactic, al cercetării științifice și al creației literar-artistice.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Declarațiile de avere și interese devin confidențiale la ANI, iar publicul nu mai vede nicio declarație pentru judecători, procurori, funcționari publici ori conducerea băncilor de stat.",
-      "article": "Art. II pct. 2",
-      "quote": "Declarațiile de avere și de interese ale persoanelor prevăzute la art. 1 alin. (1) se păstrează în evidența Agenției, cu asigurarea confidențialității acestora, fără a fi făcute publice, pe o perioadă de 7 ani",
+      "text": "Exceptarea tuturor actelor normative locale de la regimul administrativ al conflictului de interese slăbește protecția contra deciziilor croite pentru familie, inclusiv în urbanism, taxe sau subvenții.",
+      "article": "art. V, art. 228 alin. (1²)",
+      "quote": "Nu se află în situație de conflict de interese alesul local care emite sau participă la emiterea sau adoptarea unui act administrativ cu caracter normativ.",
       "weight": 3
     },
     {
-      "text": "Declarația de avere include doar declarantul și copiii minori aflați în întreținere, excluzând complet soțul sau soția și facilitând ascunderea bunurilor ilicite pe numele partenerului.",
-      "article": "Art. II pct. 4",
+      "text": "Fișa publică omite județul imobilelor și firma la participații; judecătorii, procurorii, auditorii și gestionarii de fonduri nu au categorie proprie de publicare, ceea ce limitează controlul public.",
+      "article": "art. II pct. 2, art. 2 alin. (7)–(8); anexa nr. 3, cap. II",
+      "quote": "Tip | Țară înregistrare | Cotă (%) | Mod dobândire | Valoare (în EURO) | Observații",
+      "weight": 3
+    },
+    {
+      "text": "Înlocuiește trimiterea corectă la încălcarea interdicției cu una la nesancționarea de către șef; nulitatea actelor persoanei care încalcă interdicția devine contestabilă, fără a fi eliminată expres.",
+      "article": "art. II pct. 22, art. 29 alin. (6)",
+      "quote": "În situația prevăzută la alin. (4) toate actele juridice sau administrative încheiate direct de către persoana căreia i se aplică interdicția sau prin persoane interpuse,",
+      "lawQuote": "În situația prevăzută la alin. (5), toate actele juridice sau administrative încheiate direct de către persoana căreia i se aplică interdicția sau prin persoane interpuse,",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează reducerile interdicției cu 10%, 20% și 20%, fără criterii privind gravitatea ori prejudiciul și fără regulă de cumul sau bază de calcul; durata sancțiunii rămâne insuficient de previzibilă.",
+      "article": "art. II pct. 18–19, art. 25 alin. (2)–(2³)",
+      "quote": "diminuarea cu 10% dacă nu există o sancțiune rămasă definitivă pentru nedepunerea declarațiilor de avere și a declarațiilor de interese în termenele prevăzute de prezenta lege în ultimii 3 ani;",
+      "lawQuote": "diminuarea cu 10% dacă nu există o sancțiune rămasă definitivă pentru nedepunerea declarațiilor de avere și a declarațiilor de interese în termenele prevăzute de prezenta lege în ultimii 3 ani;",
+      "weight": 3
+    },
+    {
+      "text": "Art. VI se raportează la data constatării definitive, iar art. XI la data faptei; regimul faptelor vechi este neclar, inclusiv pentru aplicarea sancțiunilor contravenționale mai favorabile.",
+      "article": "art. VI; art. XI alin. (1)–(2)",
+      "quote": "Dispozițiile prezentei legi se aplică exclusiv incidentelor de integritate săvârșite ulterior intrării în vigoare prezentei legi.",
+      "weight": 3
+    },
+    {
+      "text": "Elimină momentul obligatoriu al generării fișei la depunere, dar termenul publicării curge tot de la generare; informarea publicului poate fi amânată fără încălcarea termenului de publicare.",
+      "article": "art. II pct. 2, art. 2 alin. (6)–(7) și (10)",
+      "quote": "Agenția, prin platforma e-DAI, generează automat declarația de interese financiare care va fi publicată sub forma prevăzută la anexa nr. 5,",
+      "lawQuote": "Agenția, prin platforma e-DAI, generează, la data depunerii declarațiilor prevăzute la alin. (1) și (2), fișa publică privind interesele financiare,",
+      "weight": 3
+    },
+    {
+      "text": "Candidații trec la depunerea exclusivă prin e-DAI, iar procedura specială de candidatură este abrogată fără un termen echivalent înaintea votului; declararea poate ajunge prea târziu pentru alegători.",
+      "article": "art. II pct. 2, 5 și 6, art. 2 alin. (2)–(3), art. 3 alin. (4)–(7) și art. 4",
+      "quote": "Persoanele prevăzute la art. 1 alin. (1) pct. 39 sunt obligate să se înroleze și să depună declarațiile de avere și declarațiile de interese într-o secțiune distinctă a platformei e-DAI.",
+      "lawQuote": "ori cu semnătură olografă și se transmit în condițiile art. 3 alin. (4)-(7).",
+      "weight": 3
+    },
+    {
+      "text": "Europarlamentarii și comisarul român au reguli de depunere și publicare, dar nu sunt numiți în lista celor obligați să declare; obligația personală poate fi contestată.",
+      "article": "art. II pct. 1, 2 și 8, art. 1 alin. (1), art. 2 alin. (7) pct. 41 și art. 5 ali",
+      "quote": "membrii din România în Parlamentul european și membrii în Comisia europeană din partea României depun declarațiile de avere și de interese la Autoritatea Electorală Permanentă.",
+      "lawQuote": "membrii din România în Parlamentul European și membrii în Comisia Europeană din partea României depun declarațiile de avere și de interese la Autoritatea Electorală Permanentă.",
+      "weight": 2
+    },
+    {
+      "text": "Menține bunurile proprii ale soțului în afara declarației și scutiri de depunere la plecare ori suspendare, inclusiv sub pragul de 10.000 €; ANI poate verifica averea soțului, iar orice modificare de interese contează.",
+      "article": "art. II pct. 4, 6 și 17, art. 3 alin. (2), art. 4 alin. (4)–(7) și art. 18",
       "quote": "Declarațiile de avere se întocmesc pe propria răspundere și cuprind drepturile și obligațiile declarantului și ale copiilor minori aflați în întreținere, potrivit anexei nr. 1.",
-      "weight": 3
-    },
-    {
-      "text": "Declarația de interese financiare publicată ascunde numele oricăror alte persoane și localizarea exactă a imobilelor, iar după 5 ani (1 an la candidați) dispare de pe site.",
-      "article": "Art. II pct. 2",
-      "quote": "numele și prenumele, precum și orice alte date cu caracter personal referitoare la orice alte persoane care, potrivit legii, trebuie menționate în declarațiile prevăzute în anexele nr. 1 și 2.",
-      "weight": 3
-    },
-    {
-      "text": "Interdicția de 3 ani devine „până la 3 ani” și poate fi tăiată cu până la 50% fără criterii de gravitate sau folos obținut și fără reguli clare pentru baza de calcul și rotunjire.",
-      "article": "Art. II pct. 18-19",
-      "quote": "Inspectorul de integritate dispune prin raport individualizarea interdicției de până la 3 ani și aplicarea acesteia în mod proporțional, după cum urmează:",
-      "weight": 3
-    },
-    {
-      "text": "Alineatul privind nulitatea absolută a actelor încheiate cu încălcarea interdicției trimite greșit la alin. (4) în loc de alin. (5), riscând să blocheze anularea actelor ilegale.",
-      "article": "Art. II pct. 22",
-      "quote": "În situația prevăzută la alin. (4) toate actele juridice sau administrative încheiate direct de către persoana căreia i se aplică interdicția",
+      "lawQuote": "Declarațiile de avere se întocmesc pe propria răspundere și cuprind drepturile și obligațiile declarantului și ale copiilor minori aflați în întreținere, potrivit anexei nr. 1.",
       "weight": 2
     },
     {
-      "text": "Guvernul poate aproba participarea miniștrilor și secretarilor de stat în conducerea companiilor ori băncilor pentru un vag „interes public”, creând o portiță pentru numiri politice.",
-      "article": "Art. III pct. 6",
-      "quote": "În mod excepțional, Guvernul poate aproba participarea persoanelor prevăzute la alin. (1) și (2) ca reprezentanți ai statului în adunarea generală a acționarilor",
+      "text": "Excepțiile pentru Guvern și primari permit cumuluri invocând interesul public sau reprezentarea entităților locale, fără criterii clare; decidentul poate ocupa și o funcție în entitatea pe care o controlează.",
+      "article": "art. III pct. 6 și 10, art. 84 alin. (3) și art. 87 alin. (1) lit. d)",
+      "quote": "de interes strategic sau în cazul în care un interes public impune aceasta.",
       "weight": 2
     },
     {
-      "text": "Orice altă funcție publică sau eligibilă ocupată la definitivarea constatării încetează de drept automat, indiferent de gravitatea faptei sau de regimul constituțional al noii funcții.",
-      "article": "Art. II pct. 19",
-      "quote": "interdicția se aplică și în situația în care persoana ocupă, la momentul rămânerii definitive a raportului, o altă funcție sau demnitate ce face obiectul prevederilor prezentei legi.",
+      "text": "Actul poate fi considerat comunicat în 15 zile de la încărcare, fără dovada citirii; pot curge termene de contestare fără cunoaștere efectivă, deși persoana poate alege poșta.",
+      "article": "art. II pct. 3, 15 și 16, art. 2¹ alin. (5)–(9), art. 13 alin. (3) și art. 14 al",
+      "quote": "Procedura de comunicare se consideră îndeplinită în termen de 15 zile de la data încărcării documentului în platforma e-DAI.",
+      "lawQuote": "Comunicarea tuturor înscrisurilor între inspectorii de integritate și persoanele obligate la depunerea declarațiilor prevăzute de prezenta lege se realizează, în principal, prin intermediul platformei electronice e-DAI",
       "weight": 2
     },
     {
-      "text": "Sesizările fără datele autorului se clasează automat, iar ANI nu poate începe nicio evaluare timp de 40 de zile de la depunerea declarației, amânând verificările urgente.",
-      "article": "Art. II pct. 10 și 13",
+      "text": "Elimină obligația expresă de motivare și comunicare a clasării sesizărilor cu lipsuri formale; autorul poate afla mai greu de ce sesizarea a fost închisă și cum poate reacționa.",
+      "article": "art. II pct. 13, art. 12 alin. (3¹)",
+      "quote": "Sesizarea care nu este semnată olograf sau electronic, nu are atașată dovada calității de reprezentant ori nu conține datele de identificare ale autorului se clasează.",
+      "lawQuote": "se clasează prin rezoluție motivată, comunicată autorului sesizării și persoanei vizate, după caz.",
+      "weight": 2
+    },
+    {
+      "text": "Sancționează neactualizarea averii ori intereselor în cursul anului fără să fixeze termenul acestei actualizări; nu este clar de când întârzierea poate fi amendată.",
+      "article": "art. II pct. 7 și 22, art. 4¹ alin. (3) și art. 29 alin. (1)",
+      "quote": "În cazul în care intervin modificări privind situația lor patrimonială sau ale intereselor acestora, conform art. 18 alin. (2) și (3), neactualizarea atrage sancțiunea prevăzută la art. 29 alin. (1).",
+      "lawQuote": "în termenele prevăzute de prezenta lege, constituie contravenție și se sancționează cu amendă de la 2.000 lei la 10.000 lei.",
+      "weight": 2
+    },
+    {
+      "text": "Aplică interdicții de cumul și funcționarilor suspendați, inclusiv pentru activități în organizații internaționale; fără o legătură cerută cu atribuțiile postului, restrângerea posibilității de a munci poate fi excesivă.",
+      "article": "art. III pct. 19–20, art. 94 alin. (2) și (2⁴)",
+      "quote": "Prevederile alin. (2) lit. a), c), d) și e) se aplică și în situația în care raportul de serviciu al funcționarului public este suspendat conform legii.",
+      "weight": 2
+    },
+    {
+      "text": "Menține blocarea începerii evaluărilor în cele 40 de zile pentru rectificare, chiar dacă există indicii serioase; nu prevede excepții pentru verificări urgente.",
+      "article": "art. II pct. 10, art. 7 alin. (4)",
       "quote": "Până la expirarea termenelor prevăzute la alin. (1) și (2), Agenția nu poate declanșa procedurile de evaluare prevăzute de prezenta lege.",
+      "lawQuote": "Până la expirarea termenelor prevăzute la alin. (1) și (2), Agenția nu poate declanșa procedurile de evaluare prevăzute de prezenta lege.",
       "weight": 2
     },
     {
-      "text": "Publicarea declarațiilor de interese financiare poate dura până la 60 de zile, iar persoanele suspendate din funcție nu mai depun declarații de avere și interese pe durata suspendării.",
-      "article": "Art. II pct. 2 și 6",
-      "quote": "Persoanele care ocupă sau dețin funcțiile și calitățile prevăzute la art. 1 alin. (1) nu au obligația de a depune declarația de avere și declarația de interese pe durata suspendării din aceste funcții sau calități.",
-      "weight": 1
+      "text": "Permite recrutarea prin transfer, dar cere respectarea art. 18 alin. (2), care impune concurs; fără clarificare, ocuparea posturilor poate fi blocată sau aplicată neuniform.",
+      "article": "art. X",
+      "quote": "cu respectarea prevederilor art. 18 alin. (2) din Legea nr. 144/2007",
+      "lawQuote": "Numirea inspectorilor de integritate se face pe baza unui concurs sau examen,",
+      "weight": 2
+    },
+    {
+      "text": "Interimatul secretarului general se oprește după 60 de zile, fără o soluție expresă pentru vacanțe mai lungi ale ambelor funcții de conducere; continuitatea plăților și reprezentării ANI devine incertă.",
+      "article": "art. I pct. 1, art. 13 alin. (5) lit. b)",
+      "quote": "exercită, pentru o perioadă de cel mult 60 de zile, calitatea de ordonator principal de credite și de reprezentant legal",
+      "weight": 2
+    },
+    {
+      "text": "Actualizarea datelor până la atribuire este obligatorie, dar termenul special se oprește la deschiderea ofertelor; schimbările ulterioare au un regim neclar, deși încălcarea obligației se amendează.",
+      "article": "art. IV pct. 3–4 și 7, art. 5 alin. (2), art. 6 alin. (1) și art. 9¹",
+      "quote": "dar nu mai târziu de momentul deschiderii ofertelor.",
+      "weight": 2
+    },
+    {
+      "text": "Evaluarea automată pentru ignorarea avertismentului ori lipsa formularului pornește după finalizarea atribuirii; reacția obligatorie poate veni după angajarea banilor publici.",
+      "article": "art. IV pct. 6, art. 9",
+      "quote": "declanșează din oficiu procedura de evaluare a conflictului de interese, după finalizarea procedurii de atribuire, exclusiv cu privire la persoanele față de care sunt incidente prevederile Legii nr. 176/2010,",
+      "weight": 2
+    },
+    {
+      "text": "Reintroduce alineate și anexa nr. 5 deja existente; termenul de 31 august 2026 este expirat, iar fișa publică amestecă euro cu salarii și nu are prag pentru participații sub 5.000 €, permițând aplicări diferite.",
+      "article": "art. I pct. 2 și 5; art. II pct. 3, 13, 19 și 25; art. IX; anexa nr. 3, cap. II",
+      "quote": "După anexa nr. 4 se introduce o nouă anexă, anexa nr. 5, având cuprinsul prevăzut în anexa nr. 3 la prezenta lege.",
+      "lawQuote": "fișa publică privind interesele financiare, potrivit modelului prevăzut în anexa nr. 5 care face parte integrantă din prezenta lege.",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 19,
-    "verified": 19
+    "checked": 38,
+    "verified": 38,
+    "lawChecked": 23,
+    "lawVerified": 23
   }
 }

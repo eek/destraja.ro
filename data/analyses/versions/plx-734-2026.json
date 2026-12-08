@@ -1,0 +1,121 @@
+{
+  "slug": "plx-734-2026",
+  "billId": "PL-x 734/2026",
+  "updatedAt": "2026-12-01T08:25:32.941Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L494FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Consilierii juridici care își îngrijesc copilul cu handicap ca asistenți personali își pot păstra profesia",
+      "summaryTlDr": "Este o lege scurtă, benignă și cu efect social pozitiv: ridică o incompatibilitate care îi obligă pe părinții juriști să aleagă între cariera lor și îngrijirea copilului cu handicap. Problema principală e de redactare: textul nu conține garanțiile pe care le promite expunerea de motive.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/30/4/se830.pdf",
+      "source": "cdep.ro",
+      "riskScore": 1.7,
+      "riskLevel": "green",
+      "plainTitle": "Consilierii juridici își pot păstra profesia când devin asistenți personali ai unei persoane cu handicap",
+      "summaryTlDr": "Lege scurtă, benignă și utilă social: adaugă o singură situație de compatibilitate și nu impune taxe, sancțiuni sau obligații noi. Singura scăpare este că nu preia condițiile de conflict de interese promise chiar de inițiatori.",
+      "scores": {
+        "agy": 2,
+        "claude": 1,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Fond neschimbat: proiectul a trecut tacit de Senat, iar consilierii juridici pot fi asistenți personali",
+      "summary": "Textul legii a rămas identic. S-au schimbat doar antetul, formula de adoptare și semnăturile, pentru că Senatul nu a votat în termen și proiectul s-a considerat adoptat tacit. Pentru cetățeni și firme, efectele sunt aceleași ca inițial.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Lit. d) nu cere absența conflictului de interese, deși expunerea de motive o promite",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Extinderea la asistentul personal profesionist nu este justificată în expunerea de motive",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Lipsesc condițiile promise privind atribuțiile de serviciu și îndeplinirea efectivă a obligațiilor",
+            "major": false,
+            "article": "art. I"
+          },
+          {
+            "text": "Amânare de 90 de zile, deși nu sunt necesare norme metodologice",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Senatul l-a adoptat tacit, fără vot efectiv asupra textului",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Consilierii juridici pot lucra legal ca asistenți personali ai persoanelor cu handicap",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Completare pură: nu modifică și nu abrogă alte prevederi",
+            "major": false,
+            "article": "art. I"
+          },
+          {
+            "text": "Formularea grav/grav sau accentuat este corelată corect cu Legea nr. 448/2006",
+            "major": false,
+            "article": "art. I"
+          },
+          {
+            "text": "Nu creează taxe, sancțiuni, sarcini birocratice sau cheltuieli bugetare noi",
+            "major": false,
+            "article": null
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 3,
+        "same": 0.5
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "bf68eae4560089e5",
+        "b": "ba93d6409bcd562e",
+        "findings": "f71c576903ca91d8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-01T08:25:32.940Z"
+    }
+  ]
+}

@@ -1,147 +1,98 @@
 {
   "slug": "b525-2026",
   "billId": "B525/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:39:13.780Z",
-  "inputHash": "0c06f451d1ae",
-  "riskScore": 2,
-  "summary": "O lege bună și necesară, cu goluri de detaliu (termene, bani, aer), dar fără vreo prevedere care să strice tot.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-03T14:28:49.686Z",
+  "inputHash": "fe308cb493c5",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 3621,
+    "memoChars": 12530,
+    "baseline": {
+      "file": "data/baseline/b525-2026.json",
+      "key": "3dfd8e2ac9d85cc3",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu intenție bună care obligă autoritățile de sănătate să investigheze mirosurile poluante, dar lăsată incompletă la finanțare, termene și reguli practice.",
   "good": [
     {
-      "text": "Direcția de sănătate publică e obligată să investigheze efectiv sursele de miros și efectele asupra sănătății, nu doar să răspundă la plângeri.",
-      "article": "art. I pct. 1 (art. 64⁶ alin. (1))",
+      "text": "Obligă direcțiile de sănătate să investigheze plângerile privind mirosurile și sesizările gărzii de mediu, nu doar să trimită răspunsuri formale ca în legea actuală, și să comunice rezultatele petenților.",
+      "article": "art. I pct. 1 (art. 64⁶ alin. 1)",
       "quote": "are obligația de a efectua investigații în vederea identificării unor factori de poluare sau surse generatoare de disconfort olfactiv și a evaluării impactului asupra sănătății",
+      "lawQuote": "autoritatea publică centrală pentru sănătate, prin structurile subordonate, formulează răspunsurile la respectivele plângeri.",
       "weight": 3
     },
     {
-      "text": "Răspunsul la petiție poate fi dat doar pe baza rezultatelor investigației, iar acestea se comunică celui care a reclamat. Se opresc răspunsurile formale.",
-      "article": "art. I pct. 1 (art. 64⁶ alin. (1))",
-      "quote": "urmând a formula răspunsurile la petiții doar în baza rezultatelor acestor investigații, pe care le comunică petenților",
+      "text": "Introduce evaluări independente și studii de impact asupra sănătății, coroborate cu datele operatorilor și controalele de mediu, astfel încât verificările să nu se bazeze doar pe raportările poluatorilor.",
+      "article": "art. I pct. 2 (art. 64⁶ alin. 1¹)",
+      "quote": "coroborează rezultatele acestora cu datele din automonitorizare, studiile anterioare, sesizările publicului și constatările autorităților cu atribuții de control în domeniul protecției mediului.",
       "weight": 3
     },
     {
-      "text": "Dacă se dovedește că mirosul afectează sănătatea, autoritatea de mediu poate reexamina și chiar suspenda autorizația poluatorului.",
-      "article": "art. I pct. 3 (art. 64⁶ alin. (2))",
-      "quote": "a dispunerii, în condițiile legii, a măsurilor care se impun, inclusiv, după caz, a suspendării actelor de reglementare",
-      "weight": 3
-    },
-    {
-      "text": "Investigația pornește și la sesizarea Gărzii de Mediu, nu doar la plângerea cetățenilor. Asta închide circuitul dintre controlul de mediu și sănătate publică.",
-      "article": "art. I pct. 1 (art. 64⁶ alin. (1))",
-      "quote": "precum și în cazul sesizărilor formulate de autoritățile cu atribuții de control în domeniul protecției mediului",
+      "text": "Când se dovedește impactul mirosului asupra sănătății, autoritatea de mediu este notificată de îndată și poate dispune chiar suspendarea autorizației, față de simpla actualizare prevăzută acum.",
+      "article": "art. I pct. 3 (art. 64⁶ alin. 2)",
+      "quote": "notifică de îndată autoritatea competentă pentru protecția mediului responsabilă cu emiterea actelor de reglementare, în vederea reexaminării acestora și a dispunerii, în condițiile legii, a măsurilor care se impun, inclusiv, după caz, a suspendării actelor de reglementare.",
+      "lawQuote": "notifică autoritatea competentă pentru protecția mediului responsabilă cu emiterea actelor de reglementare în domeniul protecției mediului pentru reexaminarea și actualizarea respectivelor acte.",
       "weight": 2
     },
     {
-      "text": "Sunt cerute măsurători independente ale fântânilor, forajelor și solului din jurul sursei reclamate, plus studii de impact asupra sănătății.",
-      "article": "art. I pct. 2 (art. 64⁶ alin. (1¹))",
-      "quote": "realizează sau dispune, după caz, evaluări și monitorizări independente ale forajelor și ale puțurilor de apă din jurul amplasamentelor reclamate și ale solului",
-      "weight": 2
-    },
-    {
-      "text": "Datele raportate chiar de poluator sunt verificate prin comparare cu studii, plângeri și constatări ale Gărzii de Mediu, nu luate de bune.",
-      "article": "art. I pct. 2 (art. 64⁶ alin. (1¹))",
-      "quote": "coroborează rezultatele acestora cu datele din automonitorizare, studiile anterioare, sesizările publicului și constatările autorităților cu atribuții de control în domeniul protecției mediului",
-      "weight": 2
-    },
-    {
-      "text": "Autoritatea de mediu trebuie anunțată imediat („de îndată”), nu oricând, după ce se constată legătura cu sănătatea.",
-      "article": "art. I pct. 3 (art. 64⁶ alin. (2))",
-      "quote": "notifică de îndată autoritatea competentă pentru protecția mediului responsabilă cu emiterea actelor de reglementare, în vederea reexaminării acestora",
-      "weight": 2
-    },
-    {
-      "text": "Guvernul trebuie să adopte o metodologie unitară de investigare în cel mult 180 de zile, ca toate DSP-urile să lucreze după aceleași reguli.",
+      "text": "Prevede aprobarea în cel mult 180 de zile a unei metodologii naționale elaborate împreună de Sănătate și Mediu, pentru ca toate județele să investigheze mirosurile după aceleași reguli.",
       "article": "art. II",
-      "quote": "se aprobă prin hotărâre a Guvernului, la propunerea autorității publice centrale cu responsabilități în domeniul sănătății",
-      "weight": 2
-    },
-    {
-      "text": "Investigarea impactului poluării asupra sănătății devine atribuție legală explicită a Ministerului Sănătății, deci nu mai poate fi evitată.",
-      "article": "art. I pct. 4 (art. 82 lit. i))",
-      "quote": "investighează, prin structurile subordonate, impactul asupra sănătății și calității vieții populației al factorilor de poluare",
+      "quote": "Metodologia de investigare a impactului disconfortului olfactiv asupra sănătății și calității vieții populației se aprobă prin hotărâre a Guvernului, la propunerea autorității publice centrale cu responsabilități în domeniul sănătății",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu există niciun termen pentru investigație. Cum răspunsul se dă doar după rezultate, petiția poate aștepta luni întregi, peste termenul legal de 30 de zile.",
-      "article": "art. I pct. 1 (art. 64⁶ alin. (1))",
-      "quote": "urmând a formula răspunsurile la petiții doar în baza rezultatelor acestor investigații",
+      "text": "Nu precizează cine plătește monitorizările independente și studiile de sănătate și nu definește ce înseamnă „independente” sau când se „dispun”, creând riscul blocării din lipsă de bani ori al costurilor arbitrare.",
+      "article": "art. I pct. 2 (art. 64⁶ alin. 1¹)",
+      "quote": "realizează sau dispune, după caz, evaluări și monitorizări independente ale forajelor și ale puțurilor de apă din jurul amplasamentelor reclamate și ale solului",
       "weight": 3
     },
     {
-      "text": "Deși plângerile sunt despre miros, deci despre aer, textul cere expres doar măsurători la apă și sol. Aerul nu e menționat.",
-      "article": "art. I pct. 2 (art. 64⁶ alin. (1¹))",
-      "quote": "evaluări și monitorizări independente ale forajelor și ale puțurilor de apă din jurul amplasamentelor reclamate și ale solului",
+      "text": "Interzice răspunsul la petiții înainte de finalizarea investigațiilor, fără a stabili un termen sau răspunsuri intermediare, ceea ce intră în conflict cu termenul legal de 30 de zile pentru petiții.",
+      "article": "art. I pct. 1 (art. 64⁶ alin. 1)",
+      "quote": "urmând a formula răspunsurile la petiții doar în baza rezultatelor acestor investigații, pe care le comunică petenților.",
       "weight": 2
     },
     {
-      "text": "Nu se spune de unde vin banii și oamenii pentru măsurători și studii. DSP-urile au resurse puține, iar obligația riscă să rămână pe hârtie.",
-      "article": "art. I pct. 2 (art. 64⁶ alin. (1¹))",
-      "quote": null,
+      "text": "Lasă toate criteriile esențiale, inclusiv noțiunea nedefinită de „calitate a vieții” și regulile ce pot duce la suspendarea autorizațiilor, pe seama unei hotărâri de Guvern viitoare, fără norme tranzitorii.",
+      "article": "art. II, art. I pct. 3 și pct. 4",
+      "quote": "în colaborare cu autoritatea publică centrală cu responsabilități în domeniul protecției mediului, în termen de maximum 180 de zile de la data intrării în vigoare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Suspendarea autorizației depinde de o legătură dovedită între miros și boală, ceea ce e greu de demonstrat. Mirosul persistent singur nu declanșează măsuri.",
-      "article": "art. I pct. 3 (art. 64⁶ alin. (2))",
-      "quote": "constată existența unei legături de cauzalitate între disconfortul olfactiv reclamat și starea de sănătate a populației",
+      "text": "Cere verificarea puțurilor, forajelor și solului din jurul amplasamentelor fără a reglementa accesul pe proprietăți private și fără a menționa expres măsurarea aerului, principalul factor al mirosurilor.",
+      "article": "art. I pct. 2 (art. 64⁶ alin. 1¹)",
+      "quote": "evaluări și monitorizări independente ale forajelor și ale puțurilor de apă din jurul amplasamentelor reclamate și ale solului, în colaborare cu autoritățile competente pentru protecția mediului",
       "weight": 2
     },
     {
-      "text": "„După caz” lasă autorității decizia dacă face măsurători. Nu se definește ce înseamnă „independent” și nu se spune cine plătește când doar „dispune”.",
-      "article": "art. I pct. 2 (art. 64⁶ alin. (1¹))",
-      "quote": "realizează sau dispune, după caz, evaluări și monitorizări independente",
-      "weight": 2
-    },
-    {
-      "text": "Nu există nicio sancțiune pentru DSP-ul care nu investighează sau nu răspunde. GNM spune că 2.556 de adrese au rămas deja fără răspuns.",
-      "article": "art. I pct. 1 (art. 64⁶ alin. (1))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Orice plângere, chiar una singură, cere în teorie o investigație completă. Fără prag sau prioritizare, instituțiile pot fi copleșite la episoade mari.",
-      "article": "art. I pct. 1 (art. 64⁶ alin. (1))",
-      "quote": "În cazul existenței unor plângeri din partea publicului care reclamă existența unui disconfort olfactiv",
-      "weight": 1
-    },
-    {
-      "text": "Până la adoptarea metodologiei (până la 180 de zile) nu e clar cum se fac investigațiile, iar termenul de 180 de zile e adesea depășit de Guvern.",
-      "article": "art. II",
-      "quote": "în termen de maximum 180 de zile de la data intrării în vigoare a prezentei legi",
-      "weight": 1
-    },
-    {
-      "text": "Nu se precizează pe ce rază se fac măsurătorile „din jurul” sursei, deci zona verificată poate fi aleasă prea mic.",
-      "article": "art. I pct. 2 (art. 64⁶ alin. (1¹))",
-      "quote": "puțurilor de apă din jurul amplasamentelor reclamate și ale solului, în colaborare cu autoritățile competente pentru protecția mediului",
-      "weight": 1
-    },
-    {
-      "text": "Rezultatele se comunică doar petenților, nu se publică pentru toată comunitatea afectată.",
-      "article": "art. I pct. 1 (art. 64⁶ alin. (1))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Greșeli de redactare: „în condițiile” repetat și „discomfort” în loc de „disconfort”. Nu schimbă sensul, dar textul arată neglijent.",
-      "article": "art. I pct. 4 (art. 82 lit. i))",
-      "quote": "al surselor generatoare de discomfort olfactiv identificate în condițiile, în condițiile art. 64⁶",
+      "text": "Conține greșeli de redactare („discomfort”, dublarea „în condițiile, în condițiile”) și se suprapune parțial cu atribuția deja existentă la art. 82 lit. a) privind monitorizarea sănătății în raport cu mirosurile.",
+      "article": "art. I pct. 4 (art. 82 lit. i)",
+      "quote": "impactul asupra sănătății și calității vieții populației al factorilor de poluare sau al surselor generatoare de discomfort olfactiv identificate în condițiile, în condițiile art. 64⁶.",
+      "lawQuote": "organizează și coordonează activitatea de monitorizare a stării de sănătate a populației în relație cu factorii de risc din mediu, inclusiv disconfortul olfactiv;",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Să se adauge un termen clar pentru investigație și răspuns (de ex. 30–60 de zile) și să se includă expres măsurarea calității aerului alături de apă și sol.",
+    "text": "Completarea art. 64⁶ alin. (1) și (1¹) cu sursa de finanțare, criteriile și accesul pentru evaluările independente (inclusiv ale aerului) și un mecanism de răspuns intermediar în termenul legal al petițiilor.",
     "removes": [
       0,
-      1
+      1,
+      3
     ],
     "levelAfter": "green",
-    "scoreAfter": 1
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 17,
-    "verified": 17
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

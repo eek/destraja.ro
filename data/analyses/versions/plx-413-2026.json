@@ -1,7 +1,11 @@
 {
   "slug": "plx-413-2026",
   "billId": "PL-x 413/2026",
-  "updatedAt": "2026-10-29T12:35:40.292Z",
+  "updatedAt": "2026-12-02T12:22:54.611Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Pensie privată de până la 500 lei/lună pentru angajați, plătită din impozitul pe profit al firmei",
-      "summaryTlDr": "Scopul e bun: mai mulți bani în pensiile private ale angajaților. Textul e însă scris neglijent: rescrie integral regula sponsorizărilor, poate șterge reguli de care depind ONG-urile și afirmă, greșit, că nu costă nimic bugetul. Pentru majoritatea angajaților, beneficiul real ar fi mic.",
+      "plainTitle": "Firmele ar putea plăti pensia ocupațională a angajaților din impozitul pe profit, în plafonul sponsorizărilor",
+      "summaryTlDr": "Ideea e utilă: angajatorul plătește pentru pensia ocupațională a angajaților. Problema e că facilitatea e lipită de plafonul sponsorizărilor, așa că suma reală va fi mult sub 500 lei/lună, ce nu încape în plafon devine cheltuială nedeductibilă, iar ONG-urile pot pierde sponsorizări. Expunerea neagă costul bugetar, iar textul are erori de numerotare care trebuie corectate.",
       "scores": {
         "agy": 5,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/10/3/se444.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Pensie ocupațională de până la 500 lei/lună plătită de firmă din impozitul pe profit",
-      "summaryTlDr": "Scopul e util: pensii suplimentare pentru salariați. Textul e însă scris neglijent: rescrie integral regula sponsorizărilor și riscă să șteargă bursele private și reportarea pe 7 ani, are erori de numerotare și pretinde fals că nu costă bugetul. Riscul e moderat și se poate repara prin amendamente în comisie.",
+      "plainTitle": "Firmele pot plăti până la 500 lei/lună la pensia ocupațională a angajaților din banii care ar merge la impozit sau sponsorizări",
+      "summaryTlDr": "Ideea e bună și voluntară: un stimulent pentru pensiile private, fără taxe sau sancțiuni noi. Execuția e însă șubredă: numerotare greșită, scutiri formulate neclar, beneficiu doar pentru angajații firmelor plătitoare de impozit pe profit și o afirmație falsă că nu costă bugetul.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,99 +47,115 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit forma inițiatorului; doar corecturi de redactare, riscurile rămân",
-      "summary": "Proiectul se consideră adoptat de Senat în forma inițială, fără vot pe text. Diferențele sunt doar de redactare (spații, punctuație, ghilimele, o greșeală corectată), deci creditul fiscal pentru pensii ocupaționale și problemele lui rămân aceleași.",
+      "headline": "Senatul a adoptat tacit forma inițiatorului; s-au schimbat doar antetul și câteva greșeli de scriere",
+      "summary": "Acum textul este identic ca fond cu cel inițial. S-au schimbat doar antetul, formula de adoptare (adoptare tacită de Senat) și două greșeli de scriere. Pensiile ocupaționale rămân în plafonul comun cu sponsorizările.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Beneficiul de 500 lei/angajat e realist doar la firme foarte profitabile",
+            "text": "Pensiile ocupaționale pot lua cel mult 50% din plafonul comun cu sponsorizările",
             "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (4) lit. i))"
+            "article": "art. 25 alin. (4) lit. i)"
           },
           {
-            "text": "Pensiile concurează cu sponsorizările pe același plafon; ONG-urile și cultele pot pierde bani",
+            "text": "Pentru majoritatea firmelor, plafonul real e mult sub 500 lei/angajat/lună",
             "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (4) lit. i))"
+            "article": "art. 25 alin. (4) lit. i)"
           },
           {
-            "text": "Rescrierea literei i) elimină tacit bursele private și reportarea pe 7 ani",
+            "text": "Contribuțiile peste plafon nu se scad din impozit și nu sunt nici cheltuieli deductibile",
             "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (4) lit. i))"
+            "article": "art. 25 alin. (4) lit. i)"
           },
           {
-            "text": "Partea peste plafon riscă să rămână cheltuială nedeductibilă, mai dezavantajoasă decât un salariu",
+            "text": "Firmele pot muta bani de la ONG-uri, culte și biblioteci către pensii",
             "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (4) lit. i))"
+            "article": "art. 25 alin. (4) lit. i)"
           },
           {
-            "text": "Statul pierde circa 207 lei/lună pe angajat, inclusiv din bugetul de pensii publice",
+            "text": "Scutirile depind de regimul angajatorului; angajații micro, bugetari sau ONG pot fi excluși",
             "major": true,
-            "article": "art. I pct. 2 și 3 (art. 76 alin. (4), art. 142 lit. s))"
+            "article": "art. 76 alin. (4) lit. x), art. 142 lit. s)"
           },
           {
-            "text": "Expunerea de motive afirmă lipsă de impact bugetar, contrazisă de pierderile probabile",
+            "text": "Neclar dacă partea peste 500 lei sau peste plafon devine impozabilă",
             "major": true,
+            "article": "art. 76 alin. (4) lit. x)"
+          },
+          {
+            "text": "Scutirea de CASS promisă în expunere nu e prevăzută expres",
+            "major": true,
+            "article": "art. 142 lit. s)"
+          },
+          {
+            "text": "Scad veniturile bugetelor locale și ale bugetului de pensii, contrar expunerii de motive",
+            "major": true,
+            "article": "art. 76 alin. (4) lit. x), art. 142 lit. s)"
+          },
+          {
+            "text": "Litera x) introdusă după litera y), cu risc de suprapunere",
+            "major": false,
+            "article": "art. 76 alin. (4)"
+          },
+          {
+            "text": "Se refolosește pct. 6, deja abrogat, contrar Legii nr. 24/2000",
+            "major": false,
+            "article": "art. 142 lit. s)"
+          },
+          {
+            "text": "Adoptat tacit de Senat, fără dezbatere în forma inițială",
+            "major": false,
             "article": null
-          },
-          {
-            "text": "Avantaj mult mai mare decât Pilonul III, necorelat cu plafonul de 400 euro/an",
-            "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (4) lit. i))"
-          },
-          {
-            "text": "Plafoanele de 0,75% și 20% trebuie verificate față de Codul fiscal în vigoare",
-            "major": false,
-            "article": "art. I pct. 1 (art. 25 alin. (4) lit. i))"
-          },
-          {
-            "text": "Numerotare greșită: litera x) introdusă după litera y) la art. 76",
-            "major": false,
-            "article": "art. I pct. 2 (art. 76 alin. (4))"
           }
         ],
         "good": [
           {
-            "text": "Contribuția angajatorului nu e venit impozabil pentru angajat și nici bază de CAS/CASS",
+            "text": "Contribuțiile angajatorului la pensia ocupațională devin venit neimpozabil pentru angajat",
             "major": true,
-            "article": "art. I pct. 2 și 3 (art. 76 alin. (4) lit. x), art. 142 lit. s) pct. 6)"
+            "article": "art. 76 alin. (4) lit. x)"
           },
           {
-            "text": "Firmele scad contribuția direct din impozitul pe profit, în limita plafonului comun",
+            "text": "Contribuțiile la pensia ocupațională ies din baza de calcul a CAS",
             "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (4) lit. i))"
+            "article": "art. 142 lit. s) pct. 6"
           },
           {
-            "text": "Pensiile pot ocupa cel mult jumătate din plafon, lăsând loc sponsorizărilor",
+            "text": "Contribuțiile de până la 500 lei/angajat/lună se scad din impozitul pe profit",
             "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (4) lit. i) pct. 3)"
+            "article": "art. 25 alin. (4) lit. i)"
           },
           {
-            "text": "Sponsorizările către ONG-uri și culte cer în continuare înscrierea în Registru",
-            "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (4) lit. i))"
+            "text": "Poate ajuta firmele la fidelizarea angajaților prin pensii suplimentare",
+            "major": false,
+            "article": "art. 25 alin. (4) lit. i)"
           },
           {
-            "text": "Intră în vigoare la 1 ianuarie a anului următor publicării, predictibil pentru firme",
+            "text": "Intră în vigoare la 1 ianuarie a anului următor, lăsând timp de pregătire",
             "major": false,
             "article": "art. II alin. (1)"
           },
           {
-            "text": "Ministerul Finanțelor și ASF au termen de 90 de zile pentru normele de aplicare",
+            "text": "Ministerul Finanțelor și ASF trebuie să emită procedurile în 90 de zile",
             "major": false,
-            "article": "art. II alin. (2) și (3)"
+            "article": "art. II alin. (2)-(3)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 11,
-        "removed": 10,
-        "same": 0.35
+        "added": 5,
+        "removed": 4,
+        "same": 0.74
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:34:12.329Z"
+      "schema": 4,
+      "basis": {
+        "a": "926bf63b7215fa58",
+        "b": "3a803306de01ec10",
+        "findings": "ff39e6c7b256bf98",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:22:54.611Z"
     }
   ]
 }

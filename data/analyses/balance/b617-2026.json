@@ -1,142 +1,121 @@
 {
   "slug": "b617-2026",
   "billId": "B617/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:33:18.153Z",
-  "inputHash": "3f1dcffc6ad6",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:28:44.026Z",
+  "inputHash": "96b3d2edf43a",
   "riskScore": 2.7,
-  "summary": "O lege utilă și bine calibrată medical, dar vulnerabilă din cauza finanțării necalculate și a unui conflict de termene la intrarea în vigoare.",
+  "input": {
+    "textChars": 8574,
+    "memoChars": 11859,
+    "baseline": {
+      "file": "data/baseline/b617-2026.json",
+      "key": "3a955a22861212e9",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O extindere utilă a prevenției, cu garanții pentru paciente, dar cu finanțare insuficient fundamentată și termene de aplicare necorelate.",
   "good": [
     {
-      "text": "Elimină obligația biletului de trimitere de la medicul de familie pentru consultația preventivă anuală la ginecolog, reducând birocrația și timpul pierdut de paciente.",
-      "article": "art. 1 (art. 229¹ alin. (3))",
-      "quote": "asigurata beneficiază de acces direct la medicul de specialitate obstetrică-ginecologie, fără obligația prezentării unui bilet de trimitere de la medicul de familie sau de la un alt medic de specialitate.",
+      "text": "Legea actuală garantează generic pachetul de bază; proiectul consacră consultația preventivă la 12 luni, direct la ginecolog, cu evaluarea riscurilor, consiliere și orientare către investigații.",
+      "article": "art. 229¹ alin. (1)-(4)",
+      "quote": "asigurata beneficiază de acces direct la medicul de specialitate obstetrică-ginecologie, fără obligația prezentării unui bilet de trimitere",
+      "lawQuote": "Asigurații au dreptul la un pachet de servicii de bază în condițiile prezentei legi.",
       "weight": 3
     },
     {
-      "text": "Interzice expres coplata și contribuția personală pentru serviciile incluse în pachet, protejând pacientele de taxe ascunse la furnizorii publici sau privați.",
-      "article": "art. 1 (art. 229¹ alin. (9))",
+      "text": "Interzice coplata și contribuția personală pentru serviciile incluse, inclusiv la furnizorii privați contractați. Furnizorii trebuie să explice anticipat serviciile gratuite și condițiile de acces.",
+      "article": "art. 229¹ alin. (2), (9)-(10)",
       "quote": "fără perceperea unei coplăți sau contribuții personale pentru serviciile incluse în Pachetul anual pentru sănătatea femeii.",
       "weight": 3
     },
     {
-      "text": "Consacră în lege dreptul femeilor asigurate la o consultație preventivă ginecologică și mamară o dată la 12 luni, pentru depistarea timpurie a bolilor grave.",
-      "article": "art. 1 (art. 229¹ alin. (1))",
-      "quote": "beneficiază, o dată la 12 luni, de un pachet de servicii medicale preventive, denumit în continuare «Pachetul anual pentru sănătatea femeii», în scopul prevenirii, identificării existenței factorilor de risc și depistării precoce",
-      "weight": 3
-    },
-    {
-      "text": "Condiționează ecografiile, testele HPV, citologia și mamografia de indicația medicală și ghidurile clinice, evitând analizele anuale inutile și risipa banilor publici.",
-      "article": "art. 1 (art. 229¹ alin. (5)-(7))",
-      "quote": "fără instituirea obligativității efectuării anuale a unor investigații care nu sunt justificate medical.",
-      "weight": 3
-    },
-    {
-      "text": "Stabilește expres că ecografia mamară nu poate înlocui mamografia atunci când aceasta este indicată de ghiduri, protejând acuratețea diagnosticului oncologic.",
-      "article": "art. 1 (art. 229¹ alin. (8))",
+      "text": "Investigațiile se aleg după indicația medicală, vârstă și risc, fără analize anuale automate. Ecografia mamară nu înlocuiește mamografia indicată, reducând examinările inutile și diagnosticarea inadecvată.",
+      "article": "art. 229¹ alin. (4) lit. d)-e) și alin. (5)-(8)",
       "quote": "Ecografia mamară nu substituie mamografia atunci când aceasta reprezintă investigația indicată potrivit protocoalelor și ghidurilor de practică medicală aplicabile.",
+      "weight": 3
+    },
+    {
+      "text": "Pachetul anual nu înlocuiește și nu limitează celelalte servicii preventive, diagnosticul, monitorizarea sau tratamentul; pacientele își păstrează drepturile existente.",
+      "article": "art. 229¹ alin. (11)",
+      "quote": "nu limitează și nu înlocuiește dreptul asiguratei de a beneficia de alte servicii medicale preventive, de diagnostic, monitorizare sau tratament",
       "weight": 2
     },
     {
-      "text": "Include atât spitalele de stat, cât și clinicile private aflate în contract cu CAS, crescând capacitatea de programare și posibilitatea de alegere pentru paciente.",
-      "article": "art. 1 (art. 229¹ alin. (2))",
-      "quote": "se acordă prin furnizorii de servicii medicale publici sau privați aflați în relație contractuală cu casele de asigurări de sănătate",
-      "weight": 2
-    },
-    {
-      "text": "Obligă furnizorii să informeze pacientele înainte de consultație despre serviciile incluse și gratuitatea lor, reducând riscul ca femeile să plătească servicii decontate.",
-      "article": "art. 1 (art. 229¹ alin. (10))",
-      "quote": "au obligația de a informa asiguratele, anterior acordării serviciilor, cu privire la serviciile incluse în pachetul prevăzut la alin. (1), condițiile de acordare și gratuitatea acestora, în condițiile legii.",
-      "weight": 2
-    },
-    {
-      "text": "Definește concret etapele consultației preventive și cere ca examenul ginecologic să se facă doar la indicație medicală și cu consimțământul pacientei.",
-      "article": "art. 1 (art. 229¹ alin. (4))",
+      "text": "Examenul ginecologic respectă consimțământul pacientei. Pentru minore, serviciile trebuie adaptate vârstei și dezvoltării, cu respectarea regulilor existente privind consimțământul informat.",
+      "article": "art. 229¹ alin. (4) lit. d) și alin. (13)",
       "quote": "examenul clinic ginecologic, atunci când este indicat medical, cu respectarea vârstei, a particularităților clinice și a consimțământului pacientei;",
       "weight": 2
     },
     {
-      "text": "Garantează că pachetul anual nu limitează și nu înlocuiește dreptul pacientelor la alte consultații, analize sau tratamente necesare pe parcursul anului.",
-      "article": "art. 1 (art. 229¹ alin. (11))",
-      "quote": "Acordarea Pachetului anual pentru sănătatea femeii nu limitează și nu înlocuiește dreptul asiguratei de a beneficia de alte servicii medicale preventive, de diagnostic, monitorizare sau tratament",
+      "text": "Cere coordonarea cu prevenția și screeningul existente, pentru a evita repetarea nejustificată a investigațiilor și plata multiplă a aceluiași serviciu din bani publici.",
+      "article": "art. 229¹ alin. (12)",
+      "quote": "pentru evitarea efectuării nejustificate a unor investigații identice și a decontării multiple a aceluiași serviciu medical.",
       "weight": 2
     },
     {
-      "text": "Corelează pachetul cu programele naționale de screening existente, protejând bugetul public împotriva analizelor făcute inutil de două ori și a dublei decontări.",
-      "article": "art. 1 (art. 229¹ alin. (12))",
-      "quote": "se corelează cu serviciile medicale preventive și cu programele naționale de screening existente, pentru evitarea efectuării nejustificate a unor investigații identice și a decontării multiple a aceluiași serviciu medical.",
-      "weight": 2
-    },
-    {
-      "text": "Adaptează serviciile preventive pentru minore în funcție de vârstă și dezvoltare, impunând respectarea regulilor legale privind consimțământul informat.",
-      "article": "art. 1 (art. 229¹ alin. (13))",
-      "quote": "Pentru persoanele asigurate minore, serviciile medicale preventive se acordă în funcție de vârstă, de indicația medicală și de particularitățile dezvoltării, cu respectarea dispozițiilor legale privind consimțământul informat al pacientului.",
-      "weight": 2
-    },
-    {
-      "text": "Obligă CNAS să strângă anual date despre numărul beneficiarelor, distribuția teritorială și cheltuieli, ajutând la depistarea zonelor fără acces și la planificarea bugetului.",
-      "article": "art. 1 (art. 229¹ alin. (15))",
+      "text": "CNAS trebuie să urmărească anual beneficiarele, serviciile, distribuția teritorială și cheltuielile; necesarul de finanțare trebuie calculat după beneficiare, servicii și tarife.",
+      "article": "art. 229¹ alin. (15); art. III alin. (2)-(3)",
       "quote": "Casa Națională de Asigurări de Sănătate centralizează anual date statistice privind numărul beneficiarelor, serviciile medicale acordate, distribuția teritorială a acestora și cheltuielile aferente",
       "weight": 2
     },
     {
-      "text": "Folosește sistemele informatice existente ale sistemului de sănătate pentru evidență, cerând expres protejarea datelor personale și a confidențialității medicale.",
-      "article": "art. 1 (art. 229¹ alin. (14))",
+      "text": "Evidența informatică a serviciilor este supusă expres regulilor existente privind protecția datelor, confidențialitatea medicală și drepturile pacientului.",
+      "article": "art. 229¹ alin. (14)",
       "quote": "cu respectarea legislației privind protecția datelor cu caracter personal, a confidențialității informațiilor medicale și a drepturilor pacientului.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu indică surse clare de bani și nici costul estimat, ci trimite generic la bugetul FNUASS; riscă blocarea serviciilor și respingerea la CCR (art. 138 alin. 5).",
-      "article": "art. III alin. (1)-(3)",
+      "text": "Finanțarea este indicată din FNUASS, fără estimarea costului suplimentar sau demonstrarea acoperirii lui. Există riscul ca accesul promis să rămână limitat ori să preseze fondurile pentru alte servicii.",
+      "article": "art. 229¹ alin. (9); art. III",
       "quote": "Finanțarea serviciilor medicale prevăzute de prezenta lege se asigură din bugetul Fondului național unic de asigurări sociale de sănătate, prin creditele bugetare aprobate potrivit legii",
       "weight": 3
     },
     {
-      "text": "Cere Guvernului să schimbe contractul-cadru în 90 de zile de la publicare, deși legea intră în vigoare abia la 120 de zile, iar normele pot amâna și mai mult aplicarea.",
-      "article": "art. II alin. (1)-(2) și art. IV",
-      "quote": null,
+      "text": "Termenul de 90 de zile expiră înainte ca legea să intre în vigoare la 120 de zile. Normele pot urma hotărârii, deși regula actuală cere aplicare simultană; calendarul nu asigură un început coerent al serviciilor.",
+      "article": "art. II alin. (1)-(2); art. IV",
+      "quote": "În termen de 90 de zile de la data publicării prezentei legi în Monitorul Oficial al României, Partea I",
+      "lawQuote": "Normele metodologice intră în vigoare odată cu hotărârea Guvernului prevăzută la alin. (2) și sunt valabile pe toată perioada de aplicabilitate a acesteia.",
       "weight": 2
     },
     {
-      "text": "Acordă pachetul anual doar femeilor asigurate, lăsând pe dinafară femeile neasigurate, adesea cele mai vulnerabile, care rămân doar la pachetul minimal și screening.",
-      "article": "art. 1 (art. 229¹ alin. (1))",
-      "quote": "Femeile care au calitatea de asigurat în sistemul de asigurări sociale de sănătate beneficiază, o dată la 12 luni, de un pachet de servicii medicale preventive",
+      "text": "Femeile neasigurate nu primesc noul pachet, inclusiv accesul direct anual prevăzut aici. Drepturile lor existente rămân, dar extinderea prevenției nu le acoperă.",
+      "article": "art. 229¹ alin. (1)-(3)",
+      "quote": "Femeile care au calitatea de asigurat în sistemul de asigurări sociale de sănătate beneficiază, o dată la 12 luni",
       "weight": 2
     },
     {
-      "text": "Lasă eligibilitatea, periodicitatea analizelor, circuitul de acces și decontarea în seama normelor secundare, permițând restrângerea practică a pachetului fără votul Parlamentului.",
-      "article": "art. 1 (art. 229¹ alin. (16))",
-      "quote": "Conținutul detaliat al Pachetului anual pentru sănătatea femeii, condițiile de eligibilitate, periodicitatea investigațiilor, circuitul de acces, condițiile de raportare și modalitățile de decontare se stabilesc prin contractul-cadru și normele metodologice de aplicare a acestuia",
+      "text": "Accesul depinde de furnizorii contractați disponibili. Proiectul nu stabilește termene de programare sau măsuri concrete pentru zonele fără specialiști, astfel că gratuitatea poate rămâne greu de folosit.",
+      "article": "art. 229¹ alin. (2), (15)-(16)",
+      "quote": "se acordă prin furnizorii de servicii medicale publici sau privați aflați în relație contractuală cu casele de asigurări de sănătate",
       "weight": 2
     },
     {
-      "text": "Interzice coplata și obligă clinicile să informeze pacientele despre gratuitate, dar nu stabilește sancțiuni clare în lege pentru furnizorii care încalcă aceste reguli.",
-      "article": "art. 1 (art. 229¹ alin. (9)-(10))",
-      "quote": "Furnizorii de servicii medicale aflați în relație contractuală cu casele de asigurări de sănătate au obligația de a informa asiguratele, anterior acordării serviciilor, cu privire la serviciile incluse",
-      "weight": 1
-    },
-    {
-      "text": "Condiționează pachetul de existența unor cabinete aflate în contract cu CAS, fără mecanisme de acoperire în zonele rurale sau slab deservite, unde accesul poate rămâne doar pe hârtie.",
-      "article": "art. 1 (art. 229¹ alin. (2))",
-      "quote": "se acordă prin furnizorii de servicii medicale publici sau privați aflați în relație contractuală cu casele de asigurări de sănătate, în condițiile contractului-cadru",
-      "weight": 1
+      "text": "Delegarea, deja folosită de legea actuală, include eligibilitatea noului pachet. Condițiile suplimentare nu sunt delimitate clar și pot genera refuzuri contestabile, deși normele trebuie să respecte legea.",
+      "article": "art. 229¹ alin. (16)",
+      "quote": "Conținutul detaliat al Pachetului anual pentru sănătatea femeii, condițiile de eligibilitate, periodicitatea investigațiilor, circuitul de acces, condițiile de raportare și modalitățile de decontare se stabilesc prin contractul-cadru",
+      "lawQuote": "Drepturile prevăzute la alin. (1) se stabilesc pe baza contractului-cadru multianual, care se elaborează de CNAS",
+      "weight": 2
     }
   ],
   "fix": {
-    "text": "Trebuie adăugată o evaluare clară a impactului bugetar cu surse concrete de finanțare în art. III și corelat termenul de intrare în vigoare din art. IV cu adoptarea normelor din art. II.",
+    "text": "Completați art. III cu estimarea costului suplimentar și acoperirea bugetară demonstrată și corelați art. II-IV astfel încât obligațiile pregătitoare să intre în vigoare la trei zile de la publicare, iar serviciile și toate regulile de aplicare la 120 de zile; rămân limitele privind neasiguratele, accesul teritorial și claritatea eligibilității.",
     "removes": [
       0,
       1
     ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
+    "levelAfter": "yellow",
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 18,
-    "verified": 18
+    "checked": 13,
+    "verified": 13,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

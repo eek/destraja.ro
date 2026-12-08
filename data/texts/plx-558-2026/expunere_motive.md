@@ -30,40 +30,25 @@ Deputat AUR Mihai-Adrian Enache
 | 12. | BIZO DANIEL - RĂZVAN | AUR |  |
 | 13. | CIOLNISIΔANIR - OMTAZIN | AUR |  |
 
-Susținătorilor propunerii legislative - Lege privind completarea Legii nr. 227/2015
+## LISTA
 
-LISTA
-
-privind Codul fiscal
-
-Nr. Numele și prenumele Grupul parlamentar 4 BORDiAW AEAANDRU. | Ave
-
-15 ED aie vote | A ODhNC£Z 3
-
-fe 3 7 L 4 CR
-
-| MPR sora | trup.
-
-PPESCA ATITOAIO ot
-
-UL
-
-et VEI
-
-sue
-
-Târin th DAT
-
-ASUL
-
-OALA GE
-
-\_\_MBTIPS\_\_\_| MU COPA XI Pre rHl e 23. AGan HM ortita | Ava MN ME Lane put o[. | lol ueane MD ZX. SUPERE. tors LR.
-
-Semnătura
+Susținătorilor propunerii legislative - Lege privind completarea Legii nr. 227/2015 privind Codul fiscal
 
 | Nr. | Numele și prenumele | Grupul parlamentar | Semnătura |
 | --- | --- | --- | --- |
+| 14. | BORDIAN ALEXANDRU | AUR |  |
+| 15. | 105 CB COSMIN 7EODOR | AUR |  |
+| 16. | OANCEIA SICVIL | AUR |  |
+| 19. | SADIU GEORGEZ | AUR |  |
+| 18. | POPESCU ANTONIO OABSI | AUR |  |
+| 19. | TILEA JIRU | AUR |  |
+| 20. | TAHASA DAN | AUR |  |
+| 21. | CACIN GHR MATIBO | AUR |  |
+| 22. | CIDEIA PARASCHIV | AVE |  |
+| 23. | iAGAR MONICA | AUR |  |
+| 26. | MUSA LION | MA |  |
+| 25. | Naleriu Munteganu | AUR |  |
+| 26. | GHEBORCHE 10HEL | AUR |  |
 | 24. | ARSIJN TIDENV CUNOU | AUR |  |
 | 28. | NEAMN MML | AUR |  |
 | 29. | GHEGRASIN LAURA | AUR |  |

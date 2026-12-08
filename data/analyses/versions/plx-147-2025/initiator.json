@@ -1,0 +1,168 @@
+{
+  "billId": "PL-x 147/2025",
+  "slug": "plx-147-2025",
+  "version": "initiator",
+  "updatedAt": "2026-12-08T10:05:19.857Z",
+  "coverage": {
+    "method": "whole-text-v1",
+    "form": "initiator",
+    "billChars": 368,
+    "ordinanceChars": 28867,
+    "memoChars": 32340,
+    "memoSupplied": 32340,
+    "marker": "SF-AD54112F"
+  },
+  "baseline": {
+    "method": "baseline-v2",
+    "file": "data/baseline/versions/plx-147-2025/initiator.json",
+    "form": "initiator",
+    "textHash": "ad54112fc6c723eb",
+    "fetchedAt": "2026-12-08T10:03:49.347Z",
+    "acts": 0,
+    "actsFound": 0,
+    "actsRepealed": 0,
+    "articlesFound": 0,
+    "articlesShown": 0,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 0,
+    "truncated": false,
+    "included": false,
+    "reason": "proiectul nu modifică un act numit în text"
+  },
+  "consensus": {
+    "riskScore": 3.7,
+    "riskLevel": "green",
+    "plainTitle": "Standardul național de competențe digitale și un registru cu datele celor care fac cursuri",
+    "summaryTlDr": "Cadrul DigCompRo este util și inofensiv: un set de repere care nu obligă cetățenii sau firmele și nu prevede sancțiuni. Problema reală e registrul de date personale de la ADR. Legea nu spune ce date se strâng, cât timp se păstrează și cine are acces, ci lasă totul pe seama unui ordin de ministru.",
+    "initiatorClaim": "Guvernul spune că România are nevoie urgent de un standard unitar de competențe digitale, adaptat după DigComp 2.2. Fără el nu poate defini conținutul cursurilor și nu poate raporta Comisiei Europene ținta PNRR nr. 187 (100.000 de cetățeni formați) și jalonul 189 (personal din IMM-uri).",
+    "realityCheck": "Ordonanța aprobă o anexă în mare parte declarativă (definiții, 6 domenii, 4 niveluri, indicatori orientativi). Singura obligație fermă e la art. 9 din anexă: autoritățile publice din educație și ocupare trebuie să folosească DigCompRo ca referință pentru standardele ocupaționale. Efectul juridic concret vine din art. 1 alin. (2)-(3) și art. 2 OUG, care creează un registru cu date personale ale cursanților. Categoriile de date, durata stocării, ștergerea și procedurile de acces sunt delegate unui ordin MEDAT, iar accesul este deschis și «altor autorități, în condițiile legii». Celelalte trimiteri la ordine (ECDL/ICDL, metodologii comune) mută decizii practice în acte infralegale.",
+    "affectedGroups": [
+      "Sănătate & Educație",
+      "Angajați & HR",
+      "IMM & Antreprenori",
+      "IT & AI"
+    ],
+    "senatForm": {
+      "articleRef": "Art. 1 alin. (3) și art. 2 din OUG nr. 27/2025",
+      "proposalContent": "La art. 1 alin. (3) se adaugă: „Registrul cuprinde exclusiv: nume, prenume, anul nașterii, localitatea, programul urmat, nivelul DigCompRo atins și nr. certificatului. Datele se șterg la 5 ani de la finalizarea programului. Acces au doar ADR, Comisia Europeană, Curtea de Conturi, OLAF, DLAF și EPPO, în limita atribuțiilor.”",
+      "argumentation": "Art. 26 și 53 din Constituție și art. 6 alin. (3) GDPR cer ca datele, durata și destinatarii să fie fixate prin lege clară, nu prin ordin de ministru. CCR (Dec. 1258/2009, 17/2015) a sancționat delegări similare. Formula «alte autorități, în condițiile legii» e imprevizibilă. Expunerea de motive enumeră deja destinatarii, deci pot fi scriși în lege.",
+      "otherComments": "Propun înlocuirea mențiunii «ECDL/ICDL» din art. 17 alin. (7) al anexei cu «certificări de competențe digitale recunoscute», pentru neutralitate concurențială. Trebuie corectate și trimiterile la «anexele nr. 1-4», deși OUG are o singură anexă, precum și neconcordanța 50%/80% din Expunerea de motive."
+    }
+  },
+  "council": {
+    "agy": {
+      "model": "agy",
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 48679,
+      "sourceEndMarker": "SF-AD54112F",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Standardul național de competențe digitale (DigCompRo) și registrul cursanților",
+      "verdictShort": "Standardul DigCompRo este un instrument util, tehnic și aliniat la UE pentru educație și fondurile PNRR, fără taxe sau restricții noi pentru cetățeni. Riscul real ține însă de modul în care este reglementat noul Registru național al cursanților, lăsând stabilirea datelor personale colectate și a regulilor de stocare la nivelul unui simplu ordin de ministru.",
+      "initiatorClaim": "Guvernul susține că adoptarea de urgență a cadrului DigCompRo și a Registrului beneficiarilor este indispensabilă pentru a atinge țintele PNRR privind formarea a 100.000 de cetățeni și a angajaților din 2.000 de IMM-uri și pentru a evita pierderea fondurilor europene.",
+      "realityCheck": "Legea aprobă fără modificări OUG nr. 27/2025, care instituie un cadru de referință orientativ (adaptat după DigComp 2.2) utilizabil în curriculum, standarde ocupaționale și programe de formare, plus un Registru centralizat la ADR pentru monitorizarea cursanților. Deși standardul în sine este benign, Art. 1 alin. (3) și Art. 2 din OUG deleagă unui ordin de ministru stabilirea categoriilor de date personale prelucrate, durata stocării și procedurile de acces, creând o vulnerabilitate constituțională și de protecție a datelor.",
+      "affectedGroups": [
+        "Sănătate & Educație",
+        "Angajați & HR",
+        "IMM & Antreprenori",
+        "IT & AI",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 1 alin. (2)-(3) și Art. 2 din OUG nr. 27/2025 creează Registrul beneficiarilor programelor de formare la ADR, dar lasă stabilirea categoriilor de date personale, a duratei de stocare, a procedurilor de ștergere și a accesului «altor autorități, în condițiile legii» la un ordin al ministrului MEDAT, contrar exigențelor legii privind ingerințele în viața privată.",
+        "Standardul DigCompRo (Anexa, Art. 1–18) nu impune taxe, sancțiuni sau monopoluri directe cetățenilor ori IMM-urilor; are rol de referință pentru curriculum, standarde ocupaționale (metodologie în 6 luni prin ordin comun MEC–MMFTSS, Art. 10) și monitorizarea programelor de formare.",
+        "Art. 17 alin. (7) din Anexă împuternicește MEDAT să reglementeze prin ordin corelarea DigCompRo cu alte certificări, menționând nominal o marcă privată («cum ar fi ECDL/ICDL»), formulare nenecesară într-un act normativ de rang de lege care trebuie să rămână neutru concurențial.",
+        "Notă de acoperire a textului: din cele 30 de pagini ale OUG, textul disponibil acoperă primele 12 pagini (până la Art. 18 alin. 1 din Anexă), restul conținând finalul Secțiunii a 5-a și Anexele tehnice nr. 1–4 (descriptori, niveluri de performanță și cartografieri cu DigComp 2.2 și IA)."
+      ],
+      "blindSpotsCaught": "Expunerea de motive conține vicii serioase de fundamentare: la Secțiunea 3.3 afirmă că proiectul «nu se referă» la drepturile fundamentale deși instituie o bază de date națională cu date personale, la Secțiunea 4 lasă tabelul gol și scrie bizar că există «cheltuieli bugetare negative», iar la Secțiunea 2.2 include un paragraf rezidual despre personalul ADR din proiectele Centrului Național de Coordonare care nu apare în textul OUG. În plus, instituțiile cu acces la Registru (OLAF, DNA, EPPO etc.) sunt numite doar în Expunerea de motive, nu în lege.",
+      "constitutionalityNote": "Vulnerabilitate pe Art. 26 (viața privată), Art. 53 și Art. 1 alin. (5) (calitatea și previzibilitatea legii): conform jurisprudenței constante a CCR (ex. Decizia nr. 498/2018), elementele esențiale ale prelucrării datelor personale într-un registru național (categorii de date, durată de stocare, destinatari) trebuie stabilite prin lege, nu prin ordin de ministru (Art. 2 OUG). De asemenea, urgența invocată pe Art. 115 alin. (4) este discutabilă, proiectul fiind pus în dezbatere publică ca HG încă din 4 iulie 2024 și adoptat ca OUG abia în aprilie 2025.",
+      "euLawNote": "Proiectul este aliniat la cadrul european DigComp 2.2 și la Decizia (UE) 2022/2481 (Deceniul Digital). Nu impune restricții de acces la profesii reglementate (Directiva (UE) 2018/958 nu este încălcată) și nu instituie reguli tehnice pentru servicii digitale supuse notificării TRIS (Directiva (UE) 2015/1535). Există însă o fricțiune cu Art. 6 alin. (3) din Regulamentul (UE) 2016/679 (GDPR), întrucât temeiul legal național al Registrului (OUG) nu precizează scopurile detaliate, tipurile de date, destinatarii și durata stocării, trimițând la un ordin ministerial ulterior.",
+      "senatForm": {
+        "articleRef": "Art. unic (Art. 1 alin. 3 și Art. 2 OUG)",
+        "proposalContent": "Se completează art. 1 alin. (3) și art. 2 din OUG nr. 27/2025 astfel încât categoriile de date personale prelucrate, durata maximă de stocare și autoritățile cu drept de acces la Registru să fie stabilite expres în lege, ordinul de ministru reglementând doar formatul tehnic și procedurile operaționale.",
+        "argumentation": "Potrivit jurisprudenței CCR (art. 26 și art. 1 alin. 5 din Constituție) și art. 6 alin. (3) din GDPR, elementele esențiale ale prelucrării datelor personale într-un registru național (ce date se colectează, cât se păstrează și cine are acces) trebuie prevăzute prin lege, nu delegate unui ordin de ministru.",
+        "otherComments": "Recomandăm și reformularea art. 17 alin. (7) din Anexă pentru a elimina menționarea nominală a unei certificări comerciale (ECDL/ICDL), asigurând neutralitatea concurențială față de toți furnizorii de certificare digitală, precum și corelarea rolurilor instituționale din expunerea de motive cu textul OUG."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    },
+    "claude": {
+      "model": "claude",
+      "durationMs": 65821,
+      "sourceEndMarker": "SF-AD54112F",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Standardul național de competențe digitale și un registru cu datele celor care fac cursuri",
+      "verdictShort": "Cadrul DigCompRo este util și inofensiv: un set de repere care nu obligă cetățenii sau firmele și nu prevede sancțiuni. Problema reală e registrul de date personale de la ADR. Legea nu spune ce date se strâng, cât timp se păstrează și cine are acces, ci lasă totul pe seama unui ordin de ministru.",
+      "initiatorClaim": "Guvernul spune că România are nevoie urgent de un standard unitar de competențe digitale, adaptat după DigComp 2.2. Fără el nu poate defini conținutul cursurilor și nu poate raporta Comisiei Europene ținta PNRR nr. 187 (100.000 de cetățeni formați) și jalonul 189 (personal din IMM-uri).",
+      "realityCheck": "Ordonanța aprobă o anexă în mare parte declarativă (definiții, 6 domenii, 4 niveluri, indicatori orientativi). Singura obligație fermă e la art. 9 din anexă: autoritățile publice din educație și ocupare trebuie să folosească DigCompRo ca referință pentru standardele ocupaționale. Efectul juridic concret vine din art. 1 alin. (2)-(3) și art. 2 OUG, care creează un registru cu date personale ale cursanților. Categoriile de date, durata stocării, ștergerea și procedurile de acces sunt delegate unui ordin MEDAT, iar accesul este deschis și «altor autorități, în condițiile legii». Celelalte trimiteri la ordine (ECDL/ICDL, metodologii comune) mută decizii practice în acte infralegale.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "Sănătate & Educație",
+        "Angajați & HR",
+        "IMM & Antreprenori",
+        "Justiție & Drepturi Civile",
+        "IT & AI"
+      ],
+      "keyFindings": [
+        "Art. 1 alin. (2)-(3) OUG creează la ADR Registrul beneficiarilor programelor de formare, cu date personale. Accesul e permis personalului desemnat prin decizia președintelui ADR și «altor autorități, în condițiile legii», formulare care nu spune care autorități și în ce scop.",
+        "Art. 2 OUG lasă unui ordin al ministrului MEDAT, cu avizul ANSPDCP, stabilirea categoriilor de date, a procedurilor de acces, stocare și ștergere și a măsurilor de protecție. Elementele esențiale ale ingerinței în viața privată sunt astfel delegate unui act infralegal, iar legea nu fixează nicio durată de păstrare.",
+        "Expunerea de motive enumeră destinatarii concreți ai datelor (Comisia Europeană, ECA, AA, OLAF, DLAF, DNA, EPPO), dar textul normativ nu îi preia. Lista ar putea fi scrisă direct în lege.",
+        "Art. 9 din anexă impune autorităților din ocupare și educație să folosească DigCompRo ca referință la standardele ocupaționale. Pentru firme și cetățeni nu există obligații, taxe sau sancțiuni, deci impactul birocratic direct asupra IMM-urilor este practic zero.",
+        "Art. 17 alin. (7) din anexă numește explicit certificarea ECDL/ICDL, o marcă privată, ca exemplu de corelare prin ordin MEDAT. Este un risc minor de favorizare a unui furnizor față de alte certificări echivalente.",
+        "Secțiunea 3.3 din Expunere afirmă că actul «nu se referă» la drepturile fundamentale, deși instituie o bază de date personale. Fișa financiară este goală și conține formularea confuză «cheltuieli bugetare negative».",
+        "Există neconcordanțe între documente. Expunerea dă ținta Deceniului Digital ca 50% într-un loc și 80% în altul. Pct. 5.1 din Expunere include ANC printre emitenții ordinului comun, iar art. 10 din anexă nu. Expunerea pomenește și modificări privind personalul ADR din echipele de proiect ale Centrului Național de Coordonare, care nu apar în textul citit."
+      ],
+      "blindSpotsCaught": "Art. 1 OUG vorbește de o singură anexă, dar anexa trimite la «anexa nr. 1-4» (descriptori, niveluri, cartografieri), deci numerotarea e ambiguă. Art. 17 alin. (1) din anexă e redactat confuz («beneficiarilor programelor de formare, respectiv, angajatori…») și poate fi citit greșit ca extindere a cadrului asupra angajatorilor privați. Am primit doar primele 12 din cele 30 de pagini ale OUG, așa că nu am putut verifica art. 18 și următoarele, anexele 1-4 și eventualele dispoziții finale. Mențiunea din Expunere despre personalul ADR sugerează că ar putea exista prevederi suplimentare. Termenele invocate pentru urgență (decembrie 2025 pentru jalonul 189, T2 2026 pentru ținta 187) au trecut, la fel și termenele de 60 de zile pentru ordinele MEDAT. Rămâne de verificat dacă ordinele au fost emise.",
+      "constitutionalityNote": "Cadrul de competențe este neutru constituțional. Problema este registrul. Art. 26 și art. 53 din Constituție, coroborate cu art. 1 alin. (5), cer ca ingerințele în viața privată să fie prevăzute de o lege clară și previzibilă. CCR a constatat neconstituționalitatea unor delegări similare: Decizia nr. 1258/2009 privind reținerea datelor și Decizia nr. 17/2015 privind legea securității cibernetice, unde accesul la date era lăsat pe seama unor norme ulterioare. Formula «alte autorități, în condițiile legii» și delegarea integrală a categoriilor de date și a duratei către un ordin de ministru sunt vulnerabile. Se poate discuta și art. 115 alin. (6): OUG nu poate afecta drepturi fundamentale, iar crearea unei baze de date personale fără garanții în textul legii poate fi considerată o asemenea afectare. Urgența (riscul de pierdere a fondurilor PNRR) era motivată la data adoptării. Legea de aprobare poate corecta deficiențele prin amendamente.",
+      "euLawNote": "Directiva (UE) 2018/958 nu se aplică: actul nu restricționează accesul la o profesie reglementată și nu face certificarea obligatorie. Directiva (UE) 2015/1535 (TRIS) nu impune notificare, pentru că actul nu conține reguli tehnice privind serviciile societății informaționale; mențiunile despre IA (art. 16 din anexă) sunt descriptive. Din perspectiva GDPR, art. 6 alin. (1) lit. e) și art. 6 alin. (3) cer ca temeiul legal național să stabilească scopul și, de regulă, categoriile de date, destinatarii și durata stocării; textul actual trimite aceste elemente unui ordin. Ar fi recomandabilă și o evaluare de impact potrivit art. 35 GDPR. Pentru piața internă, menționarea ECDL/ICDL ar trebui înlocuită cu o formulă neutră, care să admită orice certificare echivalentă din UE. Actul este aliniat cu Decizia (UE) 2022/2481 (Deceniul Digital) și cu DigComp 2.2.",
+      "senatForm": {
+        "articleRef": "Art. 1 alin. (3) și art. 2 din OUG nr. 27/2025",
+        "proposalContent": "La art. 1 alin. (3) se adaugă: „Registrul cuprinde exclusiv: nume, prenume, anul nașterii, localitatea, programul urmat, nivelul DigCompRo atins și nr. certificatului. Datele se șterg la 5 ani de la finalizarea programului. Acces au doar ADR, Comisia Europeană, Curtea de Conturi, OLAF, DLAF și EPPO, în limita atribuțiilor.”",
+        "argumentation": "Art. 26 și 53 din Constituție și art. 6 alin. (3) GDPR cer ca datele, durata și destinatarii să fie fixate prin lege clară, nu prin ordin de ministru. CCR (Dec. 1258/2009, 17/2015) a sancționat delegări similare. Formula «alte autorități, în condițiile legii» e imprevizibilă. Expunerea de motive enumeră deja destinatarii, deci pot fi scriși în lege.",
+        "otherComments": "Propun înlocuirea mențiunii «ECDL/ICDL» din art. 17 alin. (7) al anexei cu «certificări de competențe digitale recunoscute», pentru neutralitate concurențială. Trebuie corectate și trimiterile la «anexele nr. 1-4», deși OUG are o singură anexă, precum și neconcordanța 50%/80% din Expunerea de motive."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    },
+    "codex": {
+      "model": "codex",
+      "durationMs": 90503,
+      "sourceEndMarker": "SF-AD54112F",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Un standard comun pentru competențe digitale și un registru al cursanților",
+      "verdictShort": "Reglementarea vizibilă este predominant utilă și tehnică: stabilește repere comune pentru formarea digitală, fără taxe, sancțiuni sau monopoluri identificate în extras. Evaluarea este provizorie: textul furnizat se întrerupe la art. 18 alin. (1), iar restul documentului nu a putut fi verificat online.",
+      "initiatorClaim": "Inițiatorii urmăresc standardizarea competențelor digitale și facilitarea formării și certificării cetățenilor. Invocă termenele PNRR și necesitatea unui registru pentru demonstrarea rezultatelor investițiilor.",
+      "realityCheck": "Articolul unic aprobă ordonanța, care instituie DigCompRo și un registru cu date personale gestionat de ADR; anexa impune folosirea cadrului ca referință de către autoritățile competente în elaborarea standardelor ocupaționale și de pregătire profesională. Principala vulnerabilitate vizibilă este lăsarea categoriilor de date și a regulilor de păstrare în sarcina unui ordin ministerial. Modificările privind personalul ADR sunt menționate în expunerea de motive, dar nu apar în dispozitivul furnizat și nu pot fi considerate efecte normative demonstrate.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "IT & AI",
+        "Angajați & HR",
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 1 alin. (2)-(3) din OUG instituie Registrul beneficiarilor programelor de formare, nu un registru obligatoriu al tuturor cetățenilor. Textul vizibil nu condiționează exercitarea drepturilor sau accesul la servicii publice de un anumit nivel digital.",
+        "Art. 2 din OUG deleagă unui ordin ministerial stabilirea categoriilor de date, accesului, stocării și ștergerii, cu avizul ANSPDCP. Garanțiile generale GDPR există, dar limitele esențiale ale registrului merită precizate în legislația primară.",
+        "Art. 8-10 din anexă prevăd utilizarea DigCompRo în administrarea și elaborarea standardelor și o metodologie aprobată în șase luni. Aceste dispoziții nu instituie, prin ele însele, o nouă profesie reglementată sau o certificare obligatorie pentru orice angajat.",
+        "Art. 17 alin. (7) din anexă prevede corelarea cu alte certificări, precum ECDL/ICDL. Enumerarea este exemplificativă și nu acordă exclusivitate unui furnizor; metodologia trebuie să permită recunoașterea echivalentă pe criterii obiective.",
+        "Administrarea registrului, securitatea informatică și adaptarea standardelor presupun resurse, însă expunerea de motive nu oferă estimări financiare utilizabile. Textul vizibil nu stabilește taxe pentru cetățeni sau IMM-uri și nici o obligație generală de raportare pentru toate firmele.",
+        "Termenele de 60 de zile și șase luni curg de la intrarea în vigoare a OUG, nu de la viitoarea lege de aprobare. Articolul unic furnizat nu le repornește."
+      ],
+      "blindSpotsCaught": "Extrasul declară explicit că include numai primele 12 din 30 de pagini și se oprește în interiorul art. 18 din anexă. Nu pot confirma conținutul dispozițiilor rămase sau absența unor derogări ori modificări suplimentare. Mențiunea despre personalul ADR din expunerea de motive este un punct de verificat în documentele integrale, nu dovada unei măsuri salariale. De asemenea, avizul ANSPDCP cerut pentru viitorul ordin nu dovedește consultarea autorității asupra OUG.",
+      "constitutionalityNote": "Art. 1 alin. (5) și art. 26 din Constituție cer reguli previzibile și garanții suficiente pentru prelucrarea datelor personale; trimiterea generală la GDPR ajută, dar nu înlocuiește delimitarea legală a prelucrării. Art. 23 alin. (12) nu ridică o problemă identificabilă în extras, care nu instituie pedepse. Pentru art. 115 alin. (4), preambulul invocă termene PNRR concrete, însă trebuie demonstrată situația extraordinară care împiedica amânarea, nu numai utilitatea cadrului; pregătirea proiectului încă din 2024 justifică examinarea cronologiei, fără să dovedească singură neconstituționalitatea. Aprobarea parlamentară nu înlătură eventualele vicii originare ale OUG.",
+      "euLawNote": "GDPR impune un temei adecvat, necesitatea datelor și limitarea păstrării; sunt relevante art. 5 și art. 6 alin. (1) lit. e) și alin. (3). Directiva (UE) 2018/958 privește restricțiile asupra accesului la profesii reglementate sau exercitării lor: extrasul nu introduce asemenea restricții, deci nu rezultă obligația unui test în temeiul acesteia. Referirile educaționale la servicii digitale și IA nu constituie, singure, reguli tehnice notificabile potrivit Directivei (UE) 2015/1535; nu am identificat în extras o cerință TRIS. Corelarea certificărilor trebuie să respecte egalitatea de tratament și să evite avantaje exclusive nejustificate.",
+      "senatForm": {
+        "articleRef": "OUG nr. 27/2025, art. 1, nou alin. (4)",
+        "proposalContent": "(4) Registrul cuprinde exclusiv numele, prenumele, programul urmat, nivelul competențelor și datele certificatului. Accesul altor autorități este permis numai pentru atribuții prevăzute expres de lege, în limita datelor necesare. Orice acces se jurnalizează. Datele statistice se publică exclusiv în formă anonimă.",
+        "argumentation": "Categoriile de date și limitele accesului trebuie delimitate prin legislația primară, pentru previzibilitate și protejarea vieții private. Amendamentul limitează delegarea de la art. 2 și concretizează minimizarea datelor, fără a împiedica monitorizarea programelor sau controalele legale.",
+        "otherComments": "Propunere pentru comisia Camerei Deputaților, preluabilă de un deputat. Înaintea definitivării trebuie consultate paginile lipsă și stabilite termene justificate de păstrare, corelate cu obligațiile de audit. Textul integral și stadiul actual nu au putut fi verificate online."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    }
+  }
+}

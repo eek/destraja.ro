@@ -1,0 +1,76 @@
+{
+  "slug": "plx-619-2024",
+  "billId": "Pl-x 619/2024",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:29:00.506Z",
+  "inputHash": "9e787f0bae7d",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1300,
+    "memoChars": 2525,
+    "baseline": {
+      "file": "data/baseline/plx-619-2024.json",
+      "key": "d1ed404a2f9d1356",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O extindere utilă a informațiilor despre calificări, dar insuficient delimitată și fără reguli clare de trecere la noua obligație.",
+  "good": [
+    {
+      "text": "Face explicită înregistrarea mai multor forme de studiu, oferind autorităților o imagine mai completă a calificărilor salariaților; nivelul și specialitatea studiilor sunt deja cerute de lege.",
+      "article": "art. unic — art. 34 alin. (3)",
+      "quote": "nivelul și specialitatea formelor de studiu absolvite începând cu ultima formă de învățământ obligatoriu",
+      "lawQuote": "nivelul și specialitatea studiilor absolvite, tipul contractului individual de muncă",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Nu precizează dacă reperul este învățământul obligatoriu de la data școlarizării sau cel actual, cum se tratează studiile din străinătate și persoanele care nu au absolvit acel nivel; permite interpretări diferite.",
+      "article": "art. unic — art. 34 alin. (3)",
+      "quote": "formelor de studiu absolvite începând cu ultima formă de învățământ obligatoriu",
+      "weight": 2
+    },
+    {
+      "text": "Extinde istoricul educațional colectat inclusiv la calificări fără legătură cu postul, fără criterii care să limiteze datele suplimentare la cele necesare; apare un risc de colectare excesivă a datelor personale.",
+      "article": "art. unic — art. 34 alin. (3)",
+      "quote": "nivelul și specialitatea formelor de studiu absolvite începând cu ultima formă de învățământ obligatoriu",
+      "lawQuote": "nivelul și specialitatea studiilor absolvite, tipul contractului individual de muncă",
+      "weight": 2
+    },
+    {
+      "text": "Față de obligația existentă privind studiile absolvite, enumerarea întregului parcurs vizat poate crește timpul și costurile angajatorilor pentru obținerea, verificarea și actualizarea informațiilor.",
+      "article": "art. unic — art. 34 alin. (3)",
+      "quote": "nivelul și specialitatea formelor de studiu absolvite începând cu ultima formă de învățământ obligatoriu",
+      "lawQuote": "nivelul și specialitatea studiilor absolvite, tipul contractului individual de muncă",
+      "weight": 2
+    },
+    {
+      "text": "Nu stabilește cum și până când se completează istoricul pentru contractele active și nu fixează un termen pentru adaptarea registrului și a metodologiei; aplicarea noii obligații poate fi neuniformă.",
+      "article": "art. unic — lipsa dispozițiilor tranzitorii",
+      "quote": null,
+      "lawQuote": "Metodologia de întocmire a registrului general de evidență a salariaților, înregistrările care se efectuează",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Limitați raportarea suplimentară la calificările necesare unui scop precis, definiți explicit studiile incluse și situațiile speciale și introduceți reguli și termene pentru contractele active și adaptarea metodologiei.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

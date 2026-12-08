@@ -1,86 +1,76 @@
 {
   "slug": "plx-124-2026",
   "billId": "PL-x 124/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:45:32.706Z",
-  "inputHash": "8ce071bf7b4e",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-04T20:08:36.883Z",
+  "inputHash": "df022cfa5dda",
   "riskScore": 2,
-  "summary": "O lege bună care simplifică divorțul și dă fiecăruia controlul asupra propriului nume, cu riscuri mici: fostul soț nu se mai poate opune și lipsesc reguli de tranziție.",
+  "input": {
+    "textChars": 2435,
+    "memoChars": 18336,
+    "baseline": {
+      "file": "data/baseline/plx-124-2026.json",
+      "key": "9cfceaf7b25e4a80",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util, care elimină veto-ul fostului soț asupra numelui și simplifică divorțul, dar are nevoie de o excepție pentru cazuri de abuz și de clarificarea regulii în caz de tăcere.",
   "good": [
     {
-      "text": "Fiecare fost soț decide singur dacă păstrează numele din căsătorie sau revine la cel vechi. Nu mai are nevoie de acordul celuilalt și nu mai trebuie să dovedească motive în instanță.",
-      "article": "art. unic pct. 3 (art. 383 alin. (1) C.civ.)",
-      "quote": "fiecare dintre soți poate alege să păstreze numele purtat în timpul căsătoriei sau să revină la numele purtat anterior",
+      "text": "Fiecare soț decide singur dacă păstrează numele din căsătorie sau revine la cel anterior, fără acordul celuilalt și fără a dovedi motive temeinice, protejând identitatea personală și eliminând șantajul la divorț.",
+      "article": "art. unic pct. 3 (art. 383 alin. (1))",
+      "quote": "La desfacerea căsătoriei prin divorț, fiecare dintre soți poate alege să păstreze numele purtat în timpul căsătoriei sau să revină la numele purtat anterior.",
       "weight": 3
     },
     {
-      "text": "Dezacordul asupra numelui nu mai blochează divorțul la notar sau la primărie. Cererea se respinge doar dacă soții nu se înțeleg asupra copiilor, deci se evită procese inutile.",
-      "article": "art. unic pct. 2 (art. 376 alin. (5) C.civ.)",
-      "quote": "Dacă soții nu se înțeleg, în cazul prevăzut la art. 375 alin. (2), asupra exercitării în comun a drepturilor părintești",
-      "weight": 3
-    },
-    {
-      "text": "Numele nu mai este o condiție pentru divorțul la notar când există copii minori. Condițiile care privesc copiii rămân aceleași.",
-      "article": "art. unic pct. 1 (art. 375 alin. (2) C.civ.)",
-      "quote": "dacă soții convin asupra tuturor aspectelor referitoare la exercitarea autorității părintești de către ambii părinți, stabilirea locuinței copiilor după divorț",
+      "text": "Neînțelegerea asupra numelui nu mai blochează divorțul la notar sau la starea civilă și nu mai trimite soții în instanță, reducând costurile și durata procedurii, fără a afecta condițiile privind copiii.",
+      "article": "art. unic pct. 1 și 2 (art. 375 alin. (2), art. 376 alin. (5))",
+      "quote": "Dacă soții nu se înțeleg, în cazul prevăzut la art. 375 alin. (2), asupra exercitării în comun a drepturilor părintești, ofițerul de stare civilă sau, după caz, notarul public emite o dispoziție de respingere a cererii de divorț",
       "weight": 2
     },
     {
-      "text": "Dacă nimeni nu alege, fiecare își păstrează numele din căsătorie. Se evită schimbarea forțată a actelor și confuzia la locul de muncă și în relația cu copiii.",
-      "article": "art. unic pct. 3 (art. 383 alin. (2) C.civ.)",
+      "text": "Păstrarea numelui din căsătorie scutește foștii soți de preschimbarea forțată a actelor de identitate, bancare, de proprietate și profesionale și evită dificultățile părinților care au alt nume decât copiii.",
+      "article": "art. unic pct. 3 (art. 383 alin. (1) și (2))",
       "quote": "Dacă soții nu aleg numele pe care îl vor purta după divorț, fiecare dintre foștii soți va păstra numele purtat în timpul căsătoriei.",
       "weight": 2
-    },
-    {
-      "text": "Se păstrează verificarea prin ancheta socială: dacă acordul părinților nu e în interesul copilului, divorțul nu se mai face la notar și cazul ajunge în instanță.",
-      "article": "art. unic pct. 1 (art. 375 alin. (2) C.civ.)",
-      "quote": "Dacă din raportul de anchetă socială rezultă că acordul soților privind exercitarea în comun a autorității părintești sau cel privind stabilirea locuinței copiilor nu este în interesul copilului",
-      "weight": 2
-    },
-    {
-      "text": "Mai puține cereri respinse și procese doar pentru nume înseamnă costuri mai mici pentru oameni și mai puțină încărcare a instanțelor.",
-      "article": "art. unic pct. 1-3",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Fostul soț de la care provine numele nu se mai poate opune, nici în cazuri grave, de exemplu dacă numele e folosit abuziv. Îi rămân doar căile generale din Codul civil.",
-      "article": "art. unic pct. 3 (art. 383 alin. (1) C.civ.)",
-      "quote": "fiecare dintre soți poate alege să păstreze numele purtat în timpul căsătoriei sau să revină la numele purtat anterior",
+      "text": "Nu există nicio excepție pentru cazuri grave, precum violența domestică, folosirea abuzivă a numelui sau căsătorii foarte scurte fără copii: instanța doar ia act și nu poate interzice purtarea numelui fostului soț.",
+      "article": "art. unic pct. 3 (art. 383 alin. (1))",
+      "quote": "Instanța ia act de această manifestare de voință prin hotărârea de divorț.",
       "weight": 2
     },
     {
-      "text": "Regula implicită se inversează: cine nu se exprimă păstrează automat numele din căsătorie. Cei neinformați pot rămâne cu un nume pe care nu l-ar fi vrut.",
-      "article": "art. unic pct. 3 (art. 383 alin. (2) C.civ.)",
+      "text": "Inversarea regulii implicite face ca lipsa unei alegeri să păstreze automat numele din căsătorie; un soț absent din proces sau neinformat poate rămâne fără voie cu numele fostului partener, inclusiv al unui agresor.",
+      "article": "art. unic pct. 3 (art. 383 alin. (2))",
       "quote": "Dacă soții nu aleg numele pe care îl vor purta după divorț, fiecare dintre foștii soți va păstra numele purtat în timpul căsătoriei.",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Textul spune doar că instanța ia act de alegere. Pentru notar și primărie se aplică doar o trimitere generală, deci nu e clar cum se consemnează opțiunea.",
-      "article": "art. unic pct. 3 (art. 383 alin. (1) teza a II-a C.civ.)",
-      "quote": "Instanța ia act de această manifestare de voință prin hotărârea de divorț.",
-      "weight": 1
-    },
-    {
-      "text": "Lipsesc regulile de tranziție. Nu e clar ce se întâmplă cu divorțurile aflate în curs sau cu cei care au fost obligați anterior să revină la numele vechi.",
-      "article": "art. unic",
-      "quote": null,
+      "text": "Formularea la plural «Dacă soții nu aleg» nu clarifică situația în care doar unul dintre soți tace, iar lipsa unei reguli tranzitorii lasă incertitudine pentru divorțurile deja aflate pe rolul instanțelor.",
+      "article": "art. unic pct. 3 (art. 383 alin. (2))",
+      "quote": "Dacă soții nu aleg numele pe care îl vor purta după divorț",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Adăugarea unei căi prin care fostul soț de la care provine numele să poată cere instanței, pentru motive temeinice, interzicerea folosirii lui abuzive.",
+    "text": "Introducerea în art. 383 a unei excepții prin care instanța să poată interzice păstrarea numelui pentru motive grave de abuz și menținerea revenirii la numele anterior ca regulă implicită pentru soțul care nu își exprimă opțiunea.",
     "removes": [
-      0
+      0,
+      1
     ],
     "levelAfter": "green",
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

@@ -1,148 +1,107 @@
 {
   "slug": "plx-398-2026",
   "billId": "Pl-x 398/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:01:36.265Z",
-  "inputHash": "d382f6540b83",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:00:30.291Z",
+  "inputHash": "821eb615ef24",
   "riskScore": 2,
-  "summary": "O lege bună și ieftină pentru victime, cu lacune de redactare reparabile, nu o lege rea în ansamblu.",
+  "input": {
+    "textChars": 1608,
+    "memoChars": 16625,
+    "baseline": {
+      "file": "data/baseline/plx-398-2026.json",
+      "key": "80f971207992399f",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă pentru informarea victimelor despre drepturi deja existente, cu lacune de aplicare și redactare care pot fi corectate fără schimbarea scopului.",
   "good": [
     {
-      "text": "Victima trebuie informată explicit și pe înțeles despre protecție, consiliere, asistență medicală și juridică gratuită, ca să își poată folosi drepturile.",
-      "article": "art. I (art. 6 alin. (2) nou)",
+      "text": "Informarea devine obligatorie la primul contact și înaintea primei audieri ori declarații, inclusiv pentru ordinul de protecție, despre drepturi deja existente la protecție și sprijin; condițiile legale de acces rămân aplicabile.",
+      "article": "art. I, alin. (2) propus",
+      "quote": "La primul contact al victimei cu o autoritate competentă în prevenirea și combaterea violenței domestice ori cu un organ judiciar, precum și anterior primei audieri sau declarații",
+      "lawQuote": "c) la protecție specială, adecvată situației și nevoilor sale;\nd) la servicii de consiliere, reabilitare, reintegrare socială, precum și la asistență medicală gratuită, în condițiile prezentei legi;\ne) la consiliere și asistență juridică gratuită, în condițiile legii.",
+      "weight": 3
+    },
+    {
+      "text": "Autoritățile trebuie să explice drepturile expres, într-un limbaj clar și accesibil, ceea ce ajută victimele să înțeleagă sprijinul disponibil.",
+      "article": "art. I, alin. (2) propus",
       "quote": "victima este informată în mod expres, într-un limbaj clar și accesibil, cu privire la drepturile sale",
-      "weight": 3
-    },
-    {
-      "text": "Informarea se cere nu doar la poliție sau în procesul penal, ci la orice autoritate competentă în violența domestică, deci și în afara proceselor penale.",
-      "article": "art. I (art. 6 alin. (2) nou)",
-      "quote": "La primul contact al victimei cu o autoritate competentă în prevenirea și combaterea violenței domestice ori cu un organ judiciar",
-      "weight": 3
-    },
-    {
-      "text": "Informarea scrisă și semnată face verificabil dacă autoritatea și-a făcut datoria și creează răspundere instituțională.",
-      "article": "art. I (art. 6 alin. (3) nou)",
-      "quote": "Informarea prevăzută la alin. (2) se consemnează într-un înscris distinct, denumit Fișă de informare, care se semnează de victimă.",
-      "weight": 3
-    },
-    {
-      "text": "Informarea se repetă înainte de prima audiere sau declarație, inclusiv la cererea de ordin de protecție, când victima are nevoie concretă de ea.",
-      "article": "art. I (art. 6 alin. (2) nou)",
-      "quote": "anterior primei audieri sau declarații în legătură cu faptele de violență domestică sau cu cererea de ordin de protecție",
       "weight": 2
     },
     {
-      "text": "Victima nu e obligată să semneze; refuzul sau imposibilitatea se notează motivat, deci procedura nu blochează și nu presează victima.",
-      "article": "art. I (art. 6 alin. (3) nou)",
-      "quote": "Refuzul de semnare ori imposibilitatea obiectivă de semnare se consemnează motivat în același înscris.",
+      "text": "Fișa distinctă permite verificarea informării. Consemnarea motivată a refuzului ori imposibilității semnării permite documentarea acesteia și când victima nu semnează.",
+      "article": "art. I, alin. (3) propus",
+      "quote": "se consemnează într-un înscris distinct, denumit Fișă de informare, care se semnează de victimă. Refuzul de semnare ori imposibilitatea obiectivă de semnare se consemnează motivat în același înscris.",
       "weight": 2
     },
     {
-      "text": "Un model unic de fișă, aprobat la nivel național, asigură aplicarea la fel în toată țara.",
+      "text": "Un model comun al fișei și o procedură de utilizare pot reduce diferențele dintre instituții și omisiunile din informarea victimelor.",
       "article": "art. III",
       "quote": "Modelul Fișei de informare și procedura de utilizare se aprobă prin ordin comun al ministrului afacerilor interne și ministrului justiției",
-      "weight": 1
-    },
-    {
-      "text": "Termenul de 30 de zile până la intrarea în vigoare lasă instituțiilor un minim timp de pregătire.",
-      "article": "art. II",
-      "quote": "Prezenta lege intră în vigoare în termen de 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Informarea obligatorie nu include dreptul de a cere ordin de protecție, ordinul provizoriu al poliției sau numere de urgență, adică exact ce îi trebuie imediat victimei.",
-      "article": "art. I (art. 6 alin. (2) nou)",
-      "quote": "cu privire la drepturile sale prevăzute de la alin. (1) lit. c)-e)",
-      "weight": 3
-    },
-    {
-      "text": "Nu e clar dacă „primul contact” e cu fiecare instituție sau doar primul cu statul; victima poate fi pusă să semneze mai multe fișe identice.",
-      "article": "art. I (art. 6 alin. (2) nou)",
-      "quote": "La primul contact al victimei cu o autoritate competentă în prevenirea și combaterea violenței domestice",
-      "weight": 2
-    },
-    {
-      "text": "Victima semnează fișa, dar legea nu cere să primească un exemplar sau datele de contact ale serviciilor, deci poate pleca fără nimic în mână.",
-      "article": "art. I (art. 6 alin. (3) nou)",
-      "quote": "se consemnează într-un înscris distinct, denumit Fișă de informare, care se semnează de victimă",
-      "weight": 2
-    },
-    {
-      "text": "Legea se aplică după 30 de zile, dar modelul fișei poate apărea abia după încă 60; obligația există o vreme fără formularul necesar.",
+      "text": "Obligația se aplică înaintea expirării termenului pentru model și procedură: până la 60 de zile poate lipsi formularul unitar. Este un decalaj de implementare, fără suspendarea obligației legale.",
       "article": "art. II și art. III",
-      "quote": "în termen de 60 de zile de la intrarea în vigoare a prezentei legi",
+      "quote": "în termen de 60 de zile de la intrarea în vigoare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Ordinul e dat doar de MAI și MJ, fără ministerul asistenței sociale, deși serviciile sociale (DGASPC, SPAS) sunt des primul contact al victimei.",
-      "article": "art. III",
-      "quote": "prin ordin comun al ministrului afacerilor interne și ministrului justiției",
+      "text": "Procedura pentru toate autoritățile și organele judiciare este încredințată numai MAI și MJ, fără coordonare prevăzută cu instituțiile sociale și judiciare vizate; aplicarea în afara celor două ministere poate fi neunitară.",
+      "article": "art. III, raportat la art. I, alin. (2) propus",
+      "quote": "Modelul Fișei de informare și procedura de utilizare se aprobă prin ordin comun al ministrului afacerilor interne și ministrului justiției",
       "weight": 2
     },
     {
-      "text": "Poliția, procurorii și instanțele au deja obligații de informare a victimelor prin alte legi; proiectul nu spune cum se leagă fișa de acestea, riscând dubluri.",
-      "article": "art. I (art. 6 alin. (2)-(3) noi)",
-      "quote": null,
+      "text": "Informarea vizează doar lit. c)-e), fără cerințe explicite despre demnitate și viață privată, obținerea ordinelor de protecție sau accesarea concretă a serviciilor; dreptul general la informare rămâne în vigoare.",
+      "article": "art. I, alin. (2) propus",
+      "quote": "cu privire la drepturile sale prevăzute de la alin. (1) lit. c)-e).",
+      "lawQuote": "a) la respectarea personalității, demnității și a vieții sale private;\nb) la informarea cu privire la exercitarea drepturilor sale;",
       "weight": 2
     },
     {
-      "text": "Nu sunt prevăzute adaptări pentru copii, persoane cu dizabilități sau care nu vorbesc română (interpret, format accesibil).",
-      "article": "art. I (art. 6 alin. (2) nou)",
-      "quote": null,
+      "text": "Cerința unui limbaj accesibil nu precizează folosirea unei limbi înțelese, interpretarea sau adaptările la dizabilități; noua procedură poate fi aplicată neuniform, fără ca garanțiile din alte legi să dispară.",
+      "article": "art. I, alin. (2) propus",
+      "quote": "victima este informată în mod expres, într-un limbaj clar și accesibil, cu privire la drepturile sale",
       "weight": 2
     },
     {
-      "text": "Textul nu spune că informarea și semnarea fișei nu trebuie să întârzie intervenția de urgență pentru protejarea victimei.",
-      "article": "art. I (art. 6 alin. (2) nou)",
-      "quote": null,
-      "weight": 1
+      "text": "Proiectul cere semnătura victimei, dar nu impune înmânarea unei copii sau verificarea înțelegerii; fișa riscă să devină o formalitate, fără informații pe care victima să le poată consulta ulterior.",
+      "article": "art. I, alin. (3) propus",
+      "quote": "Informarea prevăzută la alin. (2) se consemnează într-un înscris distinct, denumit Fișă de informare, care se semnează de victimă.",
+      "weight": 2
     },
     {
-      "text": "Nu se spune cine păstrează fișa și cum e protejată confidențialitatea ei, inclusiv față de agresor.",
-      "article": "art. I (art. 6 alin. (3) nou)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Nu există nicio consecință dacă autoritatea nu informează victima, așa că obligația poate rămâne pe hârtie.",
-      "article": "art. I (art. 6 alin. (2) nou)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Un ordin al miniștrilor nu poate impune proceduri instanțelor, deși informarea e cerută și organelor judiciare.",
-      "article": "art. III",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Dreptul la informare există deja în art. 6 lit. b); proiectul se suprapune parțial cu el în loc să-l completeze explicit.",
-      "article": "art. I (art. 6 alin. (2) nou)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Formularea „prevăzute de la alin. (1) lit. c)-e)” e greșit redactată și trebuie corectată.",
-      "article": "art. I (art. 6 alin. (2) nou)",
-      "quote": "drepturile sale prevăzute de la alin. (1) lit. c)-e)",
+      "text": "Textul actual nu este declarat alin. (1), deși proiectul trimite la acesta; formularea „în termen de 30 de zile” lasă și data intrării în vigoare imprecisă. Ambele necesită corectare.",
+      "article": "art. I, formula introductivă, și art. II",
+      "quote": "se introduc două noi alineate, alin. (2) și (3), cu următorul cuprins:",
+      "lawQuote": "Victima violenței domestice are dreptul:\na) la respectarea personalității, demnității și a vieții sale private;",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Extinderea informării la ordinul de protecție și datele de contact ale serviciilor, includerea ministerului asistenței sociale în ordin și aprobarea modelului înainte de intrarea în vigoare.",
+    "text": "Corectați informarea, accesibilitatea, verificarea înțelegerii, copia și numerotarea din art. I și sincronizați art. II–III cu o procedură coordonată între instituții; rămâne un risc redus de aplicare formală.",
     "removes": [
       0,
+      1,
+      2,
       3,
-      4
+      4,
+      5
     ],
     "levelAfter": "green",
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 13,
-    "verified": 13
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

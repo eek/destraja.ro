@@ -1,73 +1,85 @@
 {
   "slug": "plx-748-2026",
   "billId": "Pl-x 748/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-18T11:04:10.893Z",
-  "inputHash": "201f22de6964",
-  "riskScore": 2.7,
-  "summary": "Un proiect util împotriva hărțuirii în universități, dar slăbit de excluderea faptelor penale din definiție și de lipsa unor garanții procedurale minime.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:05:37.161Z",
+  "inputHash": "7374bf5e8d37",
+  "riskScore": 3,
+  "input": {
+    "textChars": 2422,
+    "memoChars": 8257,
+    "baseline": {
+      "file": "data/baseline/plx-748-2026.json",
+      "key": "daa9293cdcfdaac4",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un pas real împotriva hărțuirii în universități, dar slăbit de o clauză care poate bloca sancționarea etică a faptelor grave și de lipsa unor reguli minime de procedură.",
   "good": [
     {
-      "text": "Lărgește definiția hărțuirii sexuale la orice comportament nedorit care lezează demnitatea, fără a mai cere dovedirea repetitivității sau a stării de temere din legea penală.",
-      "article": "Art. I pct. 4 (Anexa pct. 34)",
-      "quote": "Hărțuire sexuală reprezintă orice formă de comportament nedorit, cu conotație sexuală, exprimat verbal, nonverbal sau fizic de un membru al comunității academice, având ca scop sau efect lezarea demnității unui student sau oricărui membru al comunității academice",
-      "weight": 3
-    },
-    {
-      "text": "Obligă universitățile să creeze proceduri accesibile de raportare și soluționare a hărțuirii, să protejeze victimele de represalii și să le asigure sprijin și consiliere.",
-      "article": "Art. I pct. 3 (art. 168¹)",
+      "text": "Obligă universitățile să creeze proceduri clare de prevenire, sesizare și soluționare a hărțuirii, să protejeze victimele de represalii și să le ofere consiliere, cu termen de 6 luni pentru actualizarea regulamentelor.",
+      "article": "Art. I pct. 3 (art. 168¹) și Art. II",
       "quote": "Instituțiile de învățământ superior au obligația de a institui proceduri clare și accesibile pentru prevenirea, sesizarea, analizarea și soluționarea cazurilor de hărțuire, inclusiv hărțuire sexuală, cu asigurarea protecției persoanei vătămate împotriva represaliilor",
       "weight": 3
     },
     {
-      "text": "Include expres orice fapte de hărțuire, inclusiv hărțuirea sexuală, în categoria abaterilor prevăzute de lege, facilitând tragerea la răspundere în mediul universitar.",
-      "article": "Art. I pct. 2 (art. 168 alin. (4) lit. d))",
-      "quote": "abaterile care se referă la orice fapte de hărțuire, inclusiv hărțuire sexuală.",
+      "text": "Lărgește definiția hărțuirii sexuale la orice comportament nedorit (verbal, nonverbal sau fizic), după scop sau efect, fără a cere repetarea faptei ori dovada unei stări de temere.",
+      "article": "Art. I pct. 4 (Anexa, pct. 34)",
+      "quote": "Hărțuire sexuală reprezintă orice formă de comportament nedorit, cu conotație sexuală, exprimat verbal, nonverbal sau fizic de un membru al comunității academice, având ca scop sau efect lezarea demnității unui student sau oricărui membru al comunității academice",
+      "weight": 3
+    },
+    {
+      "text": "Interzice expres orice formă de hărțuire în activitatea studenților și o include direct între abaterile de etică universitară; legea actuală menționa doar nediscriminarea și formule generale despre demnitate.",
+      "article": "Art. I pct. 1 (art. 126 alin. (1) lit. a¹)) și pct. 2 (art. 168 alin. (4) lit. d",
+      "quote": "d) abaterile care se referă la orice fapte de hărțuire, inclusiv hărțuire sexuală.",
+      "lawQuote": "Abaterile de la normele de etică și deontologie privind respectarea ființei și demnității umane sunt următoarele și se pot completa prin codurile de etică și deontologie universitară",
       "weight": 2
-    },
-    {
-      "text": "Introduce principiul interzicerii oricărei forme de hărțuire, inclusiv hărțuirea sexuală, ca regulă de bază în funcționarea instituțiilor de învățământ superior.",
-      "article": "Art. I pct. 1 (art. 126 alin. (1) lit. a¹))",
-      "quote": "principiul interzicerii oricărei forme de hărțuire, inclusiv hărțuire sexuală",
-      "weight": 1
-    },
-    {
-      "text": "Impune un termen clar de 6 luni pentru ca universitățile să își actualizeze carta, regulamentele interne și codurile de etică conform noilor reguli.",
-      "article": "Art. II",
-      "quote": "În termen de 6 luni de la intrarea în vigoare a prezentei legi, Senatele universitare actualizează carta universitară, regulamentele și metodologiile de organizare și funcționare a instituțiilor de învățământ superior",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Definiția exclude faptele care constituie infracțiune, ceea ce poate bloca sau amâna sancționarea disciplinară în universitate până la o decizie penală, contrar scopului legii.",
-      "article": "Art. I pct. 4 (Anexa pct. 34)",
-      "quote": "crearea unui mediu de intimidare, ostil, degradant, umilitor sau jignitor, dacă nu este săvârșită în astfel de condiții încât, potrivit legii penale, să constituie infracțiune.",
+      "text": "Exclude din definiția etică a hărțuirii sexuale faptele care pot fi infracțiuni; cei cercetați pot cere astfel suspendarea sau respingerea sesizării la comisia de etică până decid organele penale.",
+      "article": "Art. I pct. 4 (Anexa, pct. 34)",
+      "quote": "dacă nu este săvârșită în astfel de condiții încât, potrivit legii penale, să constituie infracțiune.",
       "weight": 3
     },
     {
-      "text": "Textul nu interzice medierea între profesor și student și nu impune termene, confidențialitate sau măsuri provizorii, lăsând nivelul de protecție la latitudinea fiecărei universități.",
+      "text": "Nu fixează reguli minime pentru proceduri (confidențialitate, termene, separare la examene) și nu interzice medierea în cazurile de hărțuire, deși legea în vigoare permite universităților medierea conflictelor cu studenți.",
       "article": "Art. I pct. 3 (art. 168¹)",
       "quote": "Instituțiile de învățământ superior au obligația de a institui proceduri clare și accesibile pentru prevenirea, sesizarea, analizarea și soluționarea cazurilor de hărțuire, inclusiv hărțuire sexuală",
+      "lawQuote": "Instituțiile de învățământ superior pot constitui structuri cu capacitate și competențe necesare medierii conflictelor, în care una din părți este student sau student-doctorand.",
       "weight": 2
     },
     {
-      "text": "Legea sancționează orice hărțuire, dar definește doar hărțuirea sexuală; hărțuirea morală sau discriminatorie rămâne nedefinită și fără trimitere la legile speciale, creând neclaritate.",
-      "article": "Art. I pct. 2 (art. 168 alin. (4) lit. d))",
-      "quote": "abaterile care se referă la orice fapte de hărțuire, inclusiv hărțuire sexuală.",
+      "text": "Sancționează «orice fapte de hărțuire», dar nu definește hărțuirea non-sexuală și nici nu trimite la legile anti-discriminare în vigoare, ceea ce lasă loc la interpretări diferite între universități.",
+      "article": "Art. I pct. 1 (art. 126 alin. (1) lit. a¹)) și pct. 2 (art. 168 alin. (4) lit. d",
+      "quote": "d) abaterile care se referă la orice fapte de hărțuire, inclusiv hărțuire sexuală.",
       "weight": 2
     },
     {
-      "text": "Acordă 6 luni senatelor pentru actualizarea regulamentelor fără a stabili reguli tranzitorii de protecție și fără nicio sancțiune dacă universitățile nu respectă termenul.",
+      "text": "Limitează autorul hărțuirii sexuale la «un membru al comunității academice», lăsând în afara definiției persoanele externe cu care studenții lucrează la practică, cum ar fi tutorii din spitale sau companii.",
+      "article": "Art. I pct. 4 (Anexa, pct. 34)",
+      "quote": "exprimat verbal, nonverbal sau fizic de un membru al comunității academice, având ca scop sau efect lezarea demnității unui student",
+      "weight": 2
+    },
+    {
+      "text": "Nu prevede cine verifică și ce sancțiuni se aplică dacă senatele universitare nu își actualizează carta, regulamentele și codurile de etică în termenul de 6 luni.",
       "article": "Art. II",
       "quote": "În termen de 6 luni de la intrarea în vigoare a prezentei legi, Senatele universitare actualizează carta universitară, regulamentele și metodologiile de organizare și funcționare a instituțiilor de învățământ superior",
+      "weight": 2
+    },
+    {
+      "text": "Conține greșeli mărunte de redactare: întregul Art. II este pus nejustificat între ghilimele, iar la Art. I pct. 3 lipsește punctul din abrevierea «Art 168¹».",
+      "article": "Art. I pct. 3 și Art. II",
+      "quote": "Art. II. - „În termen de 6 luni de la intrarea în vigoare a prezentei legi, Senatele universitare actualizează carta universitară",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea tezei care exclude infracțiunile din definiția hărțuirii sexuale și completarea art. 168¹ cu interdicția medierii, confidențialitate și termene maxime de soluționare.",
+    "text": "Eliminarea clauzei care exclude faptele penale din definiția etică a hărțuirii sexuale și completarea art. 168¹ cu standarde minime procedurale și interzicerea medierii în cazuri de hărțuire.",
     "removes": [
       0,
       1
@@ -77,6 +89,8 @@
   },
   "quotes": {
     "checked": 9,
-    "verified": 9
+    "verified": 9,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

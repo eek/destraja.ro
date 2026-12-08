@@ -1,106 +1,100 @@
 {
   "slug": "plx-461-2026",
   "billId": "Pl-x 461/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:53:59.354Z",
-  "inputHash": "5f331f5bf73c",
-  "riskScore": 3,
-  "summary": "O desființare cu efect bugetar modest și scop rezonabil, dar scrisă superficial: nu spune cine face lichidarea, cine plătește oamenii și cine răspunde de datorii.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:02:46.636Z",
+  "inputHash": "603f58fe7d71",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 1753,
+    "memoChars": 9168,
+    "baseline": {
+      "file": "data/baseline/plx-461-2026.json",
+      "key": "23519bf1e4b9764f",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect cu scop clar de reducere a cheltuielilor, dar redactat grăbit, cu lacune serioase privind lichidarea instituției.",
   "good": [
     {
-      "text": "Desființează o instituție plătită din bugetul Parlamentului. Economia anuală e de circa 1,5 milioane lei la nivelul bugetului pe 2025.",
-      "article": "art. 1, art. 7",
+      "text": "Desființează institutul și abrogă finanțarea permanentă din bugetul Parlamentului prevăzută de art. 9 din Legea nr. 9/1991, reducând cheltuielile publice pentru o structură fără mandate limitate.",
+      "article": "art. 1, art. 2 și art. 7",
       "quote": "Institutul Român pentru Drepturile Omului, înființat prin Legea nr. 9/1991 privind înființarea Institutului Român pentru Drepturile Omului, cu modificările și completările ulterioare, se desființează.",
+      "lawQuote": "Cheltuielile institutului vor fi acoperite din bugetul Parlamentului.",
       "weight": 2
     },
     {
-      "text": "Bunurile institutului trec la Camera Deputaților și rămân în proprietatea statului, nu se pierd și nu se împrăștie.",
-      "article": "art. 4",
+      "text": "Stabilește un destinatar unic, Camera Deputaților, și un termen clar de 30 de zile pentru preluarea bunurilor, arhivei și raportărilor financiare, evitând pierderea activelor publice.",
+      "article": "art. 4, art. 5 și art. 6",
       "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, patrimoniul Institutului Român pentru Drepturile Omului se transferă în patrimoniul Camerei Deputaților.",
       "weight": 2
     },
     {
-      "text": "Arhiva institutului este preluată de Camera Deputaților, așa că documentele nu se pierd la desființare.",
-      "article": "art. 6",
-      "quote": "Arhiva Institutului Român pentru Drepturile Omuluise preia de către Camera Deputaților în termen de 30 de zile de la data intrării în vigoare a prezentei legi.",
-      "weight": 1
-    },
-    {
-      "text": "Se știe cine întocmește ultimele raportări financiare ale institutului, deci contabilitatea poate fi închisă corect.",
-      "article": "art. 5",
-      "quote": "Obligațiile privind raportările financiare pentru Institutul Român pentru Drepturile Omului se preiau de către Camera Deputaților.",
-      "weight": 1
-    },
-    {
-      "text": "Legea veche este abrogată expres, cu datele de publicare, așa că nu rămân dubii despre ce normă se mai aplică.",
-      "article": "art. 7",
-      "quote": "Legea nr. 9/1991 privind înființarea Institutului Român pentru Drepturile Omului, publicată în Monitorul Oficial al României, Partea I, nr. 24 din 30 ianuarie 1991",
+      "text": "Trimite expres la încetarea contractelor de muncă «în condițiile legii», fără să înlăture regulile generale de protecție a angajaților din Codul muncii.",
+      "article": "art. 3",
+      "quote": "În termen de 45 de zile de la data intrării în vigoare a prezentei legi, în condițiile legii, încetează toate contractele de muncă ale angajaților Institutului Român pentru Drepturile Omului.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Activitatea încetează din prima zi, dar predarea bunurilor durează 30 de zile și concedierile 45. Nimeni nu e desemnat să semneze acte, să plătească salarii sau să predea bunurile.",
-      "article": "art. 2–4",
+      "text": "Desființează institutul și abrogă legea din prima zi, eliminând conducerea prevăzută de art. 5 din Legea nr. 9/1991, fără a numi un lichidator care să semneze predarea bunurilor și concedierile în cele 30–45 de zile.",
+      "article": "art. 1–4, art. 6 și art. 7",
       "quote": "Începând cu data intrării în vigoare a prezentei legi, activitatea Institutului Român pentru Drepturile Omului încetează.",
+      "lawQuote": "Directorul executiv va reprezenta institutul ca persoana juridică, conform reglementărilor în vigoare.",
       "weight": 3
     },
     {
-      "text": "Formula „în condițiile legii” nu spune dacă e concediere sau încetare de drept. Preavizul, procedura de concediere colectivă și compensațiile celor circa 22 de angajați rămân neclare.",
+      "text": "Transferă Camerei Deputaților doar patrimoniul și raportările financiare, fără a preciza cine preia datoriile, contractele în curs, procesele sau donațiile primite în regim de fundație conform art. 9 din Legea nr. 9/1991.",
+      "article": "art. 4 și art. 5",
+      "quote": "Obligațiile privind raportările financiare pentru Institutul Român pentru Drepturile Omului se preiau de către Camera Deputaților.",
+      "lawQuote": "Institutul va putea accepta contribuţii voluntare, donaţii, alte liberalităţi în regim de fundaţie.",
+      "weight": 3
+    },
+    {
+      "text": "Lasă contractele de muncă să înceteze în până la 45 de zile deși instituția e deja desființată, fără să spună cine plătește salariile în acest timp sau cum sunt tratați angajații în concedii protejate, creând risc de procese.",
       "article": "art. 3",
       "quote": "În termen de 45 de zile de la data intrării în vigoare a prezentei legi, în condițiile legii, încetează toate contractele de muncă ale angajaților Institutului Român pentru Drepturile Omului.",
       "weight": 2
     },
     {
-      "text": "Camera preia doar raportările financiare. Nu scrie clar cine plătește datoriile, cine continuă contractele cu terții și cine răspunde în procese, deci creditorii și angajații pot rămâne fără cine să-i plătească.",
-      "article": "art. 5",
-      "quote": "Obligațiile privind raportările financiare pentru Institutul Român pentru Drepturile Omului se preiau de către Camera Deputaților.",
+      "text": "Elimină accesul gratuit la centrul de documentare și rolul de cercetare din art. 3–4 ale Legii nr. 9/1991, mutând arhiva la Camera Deputaților fără garanții de acces public și fără un succesor în drepturile omului.",
+      "article": "art. 6 și art. 7",
+      "quote": "Arhiva Institutului Român pentru Drepturile Omuluise preia de către Camera Deputaților în termen de 30 de zile de la data intrării în vigoare a prezentei legi.",
+      "lawQuote": "Serviciile institutului sînt deschise tuturor utilizatorilor. Textele documentelor de baza şi referinţele bibliografice sînt difuzate gratuit sau cu plata numai a costului reproducerii.",
       "weight": 2
     },
     {
-      "text": "Atribuțiile de documentare, educație și informare despre drepturile omului nu trec la nicio altă instituție. Rolul dispare fără înlocuitor, în loc să fie reformat.",
-      "article": "art. 2, art. 7",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Transferul bunurilor nu are o procedură: nu se cere inventar, comisie sau proces-verbal de predare, deci e greu de verificat ce s-a predat efectiv.",
-      "article": "art. 4",
-      "quote": null,
+      "text": "Atribuie patrimoniul, arhiva și raportările exclusiv Camerei Deputaților fără nicio explicație, deși art. 5 și art. 9 din Legea nr. 9/1991 plasează institutul în responsabilitatea și bugetul ambelor camere ale Parlamentului.",
+      "article": "art. 4, art. 5 și art. 6",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, patrimoniul Institutului Român pentru Drepturile Omului se transferă în patrimoniul Camerei Deputaților.",
+      "lawQuote": "desemnaţi de birourile permanente ale celor două camere ale Parlamentului şi validati de acestea.",
       "weight": 1
     },
     {
-      "text": "Consiliul director de 7 membri, directorul și adjunctul nu sunt menționați, deci nu e clar când și cum le încetează mandatele.",
-      "article": "art. 1–3",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Arhiva trece la Cameră, dar legea nu garantează că documentația rămâne accesibilă publicului și cercetătorilor.",
-      "article": "art. 6",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Costurile desființării (salarii pe preaviz, eventuale compensații, arhivare) nu sunt estimate, deci economia din primul an e mai mică decât cea anunțată.",
-      "article": "art. 3–6",
-      "quote": null,
+      "text": "Conține greșeli de redactare și tehnică legislativă: cuvinte lipite în art. 6 («Omuluise») și mențiunea falsă «cu modificările și completările ulterioare» pentru o lege nemodificată vreodată.",
+      "article": "art. 1, art. 6 și art. 7",
+      "quote": "Arhiva Institutului Român pentru Drepturile Omuluise preia de către Camera Deputaților în termen de 30 de zile de la data intrării în vigoare a prezentei legi.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Institutul să-și păstreze personalitatea juridică până la finalizarea lichidării, cu un lichidator numit de Camera Deputaților, iar Camera să preia expres toate drepturile și obligațiile, inclusiv contractele și procesele, cu procedura de concediere precizată.",
+    "text": "Corectarea normelor de tranziție din art. 1–5: desființarea și abrogarea să producă efecte după finalizarea lichidării în 45 de zile, cu o comisie de lichidare, sursă clară pentru salarii și preluarea expresă de către Camera Deputaților a datoriilor, contractelor și litigiilor.",
     "removes": [
       0,
       1,
       2
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

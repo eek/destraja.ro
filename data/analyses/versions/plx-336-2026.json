@@ -1,7 +1,11 @@
 {
   "slug": "plx-336-2026",
   "billId": "Pl-x 336/2026",
-  "updatedAt": "2026-10-30T09:21:00.853Z",
+  "updatedAt": "2026-11-30T21:30:47.907Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "cdep.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Viitorii judecători și procurori vor face 2 ani de școală la INM, nu 3",
-      "summaryTlDr": "Este o lege tehnică, benignă în esență. Transformă în regulă permanentă formarea de 2 ani, aplicată deja de facto din 2022 prin excepții și ordonanțe de urgență. Riscurile reale țin de redactarea neglijentă a dispozițiilor tranzitorii și de lipsa unei analize de impact asupra calității formării.",
+      "plainTitle": "Pregătirea viitorilor judecători și procurori la INM rămâne de 2 ani, nu 3",
+      "summaryTlDr": "Proiect tehnic și util: face regulă permanentă formarea de 2 ani la INM. Toate promoțiile admise din 2022 încoace primesc deja acești 2 ani, prin excepții și ordonanțe. Riscurile țin de redactare: o frază ștearsă din art. 25, o tranziție cu goluri și o abrogare legată de o dată care poate fi deja trecută la intrarea în vigoare.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl336_cd336_26_(1).pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Școala de judecători și procurori rămâne de 2 ani, nu de 3",
-      "summaryTlDr": "Lege tehnică și utilă. Face regulă permanentă formarea de 2 ani la INM, care se aplică deja tuturor promoțiilor admise din 2022 încoace prin excepții și ordonanțe de urgență. Problemele țin de redactare: dispozițiile tranzitorii pot lăsa o promoție fără regulă clară, iar abrogarea art. 283 are o dată fixă care poate trece înainte ca legea să intre în vigoare.",
+      "plainTitle": "Viitorii judecători și procurori vor face 2 ani de școală la INM, nu 3",
+      "summaryTlDr": "Este o lege tehnică, de bun-simț. Transformă în regulă permanentă durata de 2 ani a formării la INM, care se aplică deja de fapt, prin excepții succesive, tuturor promoțiilor din 2022–2026. Riscurile reale sunt mici și țin de redactare: o frază din art. 25 alin. (3) dispare probabil din greșeală, iar tranziția are o mică zonă neacoperită.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
+        "agy": 3,
+        "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,74 +47,80 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adoptat tacit forma inițiatorului: formarea la INM scade la 2 ani, cu aceleași lacune",
-      "summary": "Proiectul a fost adoptat tacit de Cameră, fără modificări de fond. Formarea la INM devine de 2 ani prin lege, nu prin ordonanțe anuale. Rămân problemele inițiale: o promoție poate rămâne fără regim clar, data de abrogare poate fi depășită, iar calculul mediei e neclar.",
+      "headline": "Fără schimbări de fond: Camera a adoptat tacit proiectul în forma inițiatorului",
+      "summary": "Textul adoptat de Cameră are același conținut ca forma inițiatorului: formarea la INM scade de la 3 la 2 ani, cu stagii de minimum 9 luni. Diferă doar formula finală, care consemnează adoptarea tacită, și câteva greșeli de scriere.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Admișii după intrarea în vigoare, la concurs anunțat înainte, nu au regim clar",
+            "text": "Neclar ce reguli au cei admiși după lege, cu concurs anunțat înainte",
             "major": true,
             "article": "art. II alin. (1)-(2)"
           },
           {
-            "text": "Art. 283 „continuă să se aplice”, dar e abrogat la 1.01.2027, poate retroactiv",
+            "text": "Art. 283 se abrogă în 2027, deși ar continua pentru promoțiile 2022–2024",
             "major": true,
             "article": "art. II alin. (3) și (7)"
           },
           {
-            "text": "Media generală, care decide alegerea posturilor, nu are formulă de calcul clară",
-            "major": true,
-            "article": "art. I pct. 4 (art. 41 alin. 1)"
+            "text": "Dispare teza despre opțiunea pentru judecător sau procuror la finalul cursurilor",
+            "major": false,
+            "article": "art. I pct. 1 (art. 25 alin. (3))"
           },
           {
-            "text": "Nota examenului de absolvire e tratată greșit drept „medie anuală”",
+            "text": "Greșeli de redactare: „stagiarii”, „stagiiile”, „mediilor anuale” include și examenul",
             "major": false,
-            "article": "art. I pct. 4 (art. 41 alin. 1)"
-          },
-          {
-            "text": "Greșeli de redactare: „stagiiile”, „procurori stagiarii”, „institutul” cu minusculă",
-            "major": false,
-            "article": "art. II alin. (2); art. I pct. 4"
+            "article": "art. I pct. 4; art. II alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Durata de 2 ani intră în lege, fără ordonanță de urgență anuală",
+            "text": "Formarea la INM de 2 ani confirmă regimul aplicat efectiv promoțiilor din 2022",
             "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. 3)"
+            "article": "art. I pct. 1 (art. 25 alin. (3))"
           },
           {
-            "text": "Promoțiile 2025 și 2026 își păstrează regulile din ordonanțele aplicabile",
-            "major": true,
+            "text": "Stagiile, examenul și media copiază soluțiile deja testate din art. 283",
+            "major": false,
+            "article": "art. I pct. 2-4"
+          },
+          {
+            "text": "Cei deja admiși la INM își păstrează regulile de la data admiterii",
+            "major": false,
+            "article": "art. II alin. (2)"
+          },
+          {
+            "text": "Promoțiile 2025 și 2026 rămân expres sub regimul ordonanțelor de urgență",
+            "major": false,
             "article": "art. II alin. (4)-(5)"
-          },
-          {
-            "text": "Stagii practice minime de 9 luni din 24, pondere practică rezonabilă",
-            "major": false,
-            "article": "art. I pct. 2 (art. 26 alin. 3)"
-          },
-          {
-            "text": "Examenul și departajarea sunt corelate corect cu formarea de 2 ani",
-            "major": false,
-            "article": "art. I pct. 3-4 (art. 33 alin. 1, art. 41 alin. 1)"
           },
           {
             "text": "CSM are 60 de zile să adapteze programul și regulamentele",
             "major": false,
             "article": "art. II alin. (6)"
+          },
+          {
+            "text": "Nu impune obligații sau sarcini noi pentru cetățeni ori firme",
+            "major": false,
+            "article": null
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 8,
-        "removed": 7,
-        "same": 0.6
+        "added": 5,
+        "removed": 5,
+        "same": 0.77
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:22:49.621Z"
+      "schema": 4,
+      "basis": {
+        "a": "f88e5ac17e079805",
+        "b": "b12fdc9ae54b459b",
+        "findings": "de41b23cbf1bbbd4",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:44:39.138Z"
     }
   ]
 }

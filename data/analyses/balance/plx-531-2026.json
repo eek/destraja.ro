@@ -1,86 +1,83 @@
 {
   "slug": "plx-531-2026",
   "billId": "Pl-x 531/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-11T11:10:48.968Z",
-  "inputHash": "c060e0025795",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:19:15.667Z",
+  "inputHash": "e1abbbd27582",
   "riskScore": 2.7,
-  "summary": "O lege standard de ratificare a unui împrumut de la Banca Mondială pentru finanțarea deficitului bugetar, dar care permite modificarea acordului prin simplă hotărâre de Guvern și lasă toată rambursarea pe anul 2044.",
+  "input": {
+    "textChars": 2311,
+    "memoChars": 7034,
+    "baseline": "missing"
+  },
+  "summary": "O lege uzuală de ratificare a unui împrumut avantajos de la Banca Mondială, cu riscuri mici legate de delegarea modificărilor către Guvern și lipsa detaliilor de reformă din text.",
   "good": [
     {
-      "text": "Asigură o finanțare de 544 milioane euro pe termen lung (18 ani) de la Banca Mondială, la costuri mai reduse și scadențe mai lungi decât pe piața comercială.",
+      "text": "Ratifică un împrumut de 544 mil. euro de la Banca Mondială pe 18 ani, extinzând maturitatea datoriei publice în condiții mai avantajoase decât împrumuturile comerciale de pe piață.",
       "article": "art. 1",
-      "quote": "dintre România și Banca Internațională pentru Reconstrucție și Dezvoltare, semnat la Washington, la 16 aprilie 2026, în valoare de 544 milioane de euro, denumit în continuare Acord de împrumut.",
+      "quote": "semnat la Washington, la 16 aprilie 2026, în valoare de 544 milioane de euro, denumit în continuare Acord de împrumut.",
+      "weight": 3
+    },
+    {
+      "text": "Banii și rambursările sunt gestionate prin contul Ministerului Finanțelor la BNR și regulile standard ale OUG 64/2007 privind datoria publică, fără taxe noi sau sarcini pentru cetățeni și firme.",
+      "article": "art. 2 și art. 3",
+      "quote": "Sumele trase din împrumutul prevăzut la art.1 și virate în contul de valută deschis pe numele Ministerului Finanțelor la Banca Națională a României se utilizează pe măsura necesităților de finanțare a deficitului bugetului de stat",
       "weight": 2
     },
     {
-      "text": "Interzice Guvernului să modifice acordul de împrumut dacă schimbările ar crește obligațiile financiare ale României față de bancă.",
+      "text": "Guvernul nu poate mări prin hotărâre obligațiile financiare ale României față de BIRD; orice creștere a datoriei rămâne sub controlul Parlamentului.",
       "article": "art. 4 alin. (1)",
-      "quote": "să convină cu Banca Internațională pentru Reconstrucție și Dezvoltare, amendamente la conținutul Acordului de împrumut care nu sunt de natură să majoreze obligațiile financiare asumate de România",
+      "quote": "amendamente la conținutul Acordului de împrumut care nu sunt de natură să majoreze obligațiile financiare asumate de România față de Banca Internațională pentru Reconstrucție și Dezvoltare.",
       "weight": 2
-    },
-    {
-      "text": "Banii împrumutați sunt virați în contul Ministerului Finanțelor de la BNR și gestionați strict prin mecanismele legii datoriei publice.",
-      "article": "art. 2",
-      "quote": "Sumele trase din împrumutul prevăzut la art. 1 și virate în contul de valută deschis pe numele Ministerului Finanțelor la Banca Națională a României se utilizează pe măsura necesităților de finanțare",
-      "weight": 1
-    },
-    {
-      "text": "Acordul păstrează opțiunea conversiei valutei sau a dobânzii pe parcursul împrumutului, oferind un instrument de protecție împotriva creșterii ratelor.",
-      "article": "Expunerea de motive",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Împrumutul de 544 milioane euro nu finanțează investiții directe, ci merge exclusiv în acoperirea deficitului bugetar curent și refinanțarea datoriei vechi.",
-      "article": "art. 2",
-      "quote": "se utilizează pe măsura necesităților de finanțare a deficitului bugetului de stat și de refinanțare a datoriei publice guvernamentale, în conformitate cu prevederile Ordonanței de urgență a Guvernului nr. 64/2007",
+      "text": "Guvernul poate modifica prin simplă hotărâre acordul de împrumut, fără revenire în Parlament, atâta timp cât nu crește suma datorată; așa pot fi schimbate necontrolat condițiile de politici publice.",
+      "article": "art. 4 alin. (1)–(2)",
+      "quote": "Se autorizează Guvernul României ca, prin Ministerul Finanțelor, să convină cu Banca Internațională pentru Reconstrucție și Dezvoltare, amendamente la conținutul Acordului de împrumut care nu sunt de natură să majoreze obligațiile financiare",
       "weight": 2
     },
     {
-      "text": "Guvernul poate modifica prin simplă hotărâre acordul ratificat prin lege, ocolind Parlamentul și fără obligația de a-l informa, dacă nu crește datoria.",
-      "article": "art. 4 alin. (2)",
-      "quote": "Amendamentele la Acordul de împrumut convenite potrivit alin. (1) se aprobă prin hotărâre a Guvernului.",
+      "text": "Banii acoperă generic deficitul, nu proiecte de creștere economică, iar dobânda variabilă (EURIBOR plus marjă) și plata integrală într-o singură tranșă în 2044 expun bugetul la riscuri de cost și refinanțare.",
+      "article": "art. 2 și art. 3",
+      "quote": "se utilizează pe măsura necesităților de finanțare a deficitului bugetului de stat și de refinanțare a datoriei publice governamentale, în conformitate cu prevederile Ordonanței de urgență a Guvernului nr.64/2007",
       "weight": 2
     },
     {
-      "text": "Toată suma de 544 milioane euro se rambursează într-o singură tranșă în februarie 2044, concentrând tot riscul de refinanțare la o singură scadență.",
-      "article": "Expunerea de motive",
+      "text": "Deși acordul a fost semnat în numele României prin memorandum al Guvernului și Președintelui, ratificarea a fost depusă ca inițiativă a unor deputați, scurtcircuitând procedura obișnuită pentru tratate.",
+      "article": "ansamblul proiectului",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Dobânda variabilă legată de EURIBOR la 6 luni și comisioanele aferente expun bugetul la creșterea costurilor de finanțare pe parcursul celor 18 ani.",
-      "article": "art. 3",
-      "quote": "Plata serviciului datoriei publice aferent împrumutului prevăzut la art. 1, respectiv rambursarea capitalului, achitarea dobânzilor, comisioanelor și a altor costuri aferente împrumutului se asigură conform legislației în vigoare",
-      "weight": 2
-    },
-    {
-      "text": "Deși acordul a fost negociat de Guvern și aprobat de Președinte, legea de ratificare a fost depusă de 4 deputați, ocolind procedura proiectelor guvernamentale.",
-      "article": "Expunerea de motive",
-      "quote": null,
+      "text": "Textul legii nu include condițiile concrete de reformă fiscală și energetică asumate față de BIRD și nici termenii financiari esențiali (dobândă, comisioane, scadență), lăsând legea fără detalii esențiale.",
+      "article": "art. 1",
+      "quote": "Se ratifică Acordul de împrumut (Primul împrumut pentru politici de dezvoltare în domeniul fiscal și creștere economică) dintre România și Banca Internațională pentru Reconstrucție și Dezvoltare",
       "weight": 1
     },
     {
-      "text": "Fișa financiară prezintă doar plățile pe 2026-2030, fără a arăta costul total al dobânzilor pe 18 ani și rambursarea finală de 544 milioane euro din 2044.",
-      "article": "Expunerea de motive",
-      "quote": null,
+      "text": "Greșeli mărunte de redactare în textul adoptat de Senat: termenul „guvernamentale” apare scris „governamentale”, iar formula de adoptare începe cu un punct rătăcit.",
+      "article": "art. 2 și formula de adoptare",
+      "quote": "de finanțare a deficitului bugetului de stat și de refinanțare a datoriei publice governamentale",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Modificarea art. 4 alin. (2) astfel încât orice amendament la acordul de împrumut și eventualele conversii de dobândă sau valută să fie comunicate obligatoriu Parlamentului.",
+    "text": "Limitarea art. 4 doar la modificări tehnice, fără schimbarea condițiilor de reformă fără acordul Parlamentului, și anexarea la lege a textului integral al acordului cu matricea de reforme.",
     "removes": [
-      1
+      0,
+      3
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.8
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 10,
-    "verified": 6
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

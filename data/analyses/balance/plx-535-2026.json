@@ -1,102 +1,101 @@
 {
   "slug": "plx-535-2026",
   "billId": "PL-x 535/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-11T11:11:04.724Z",
-  "inputHash": "d69573b3bded",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:34:40.919Z",
+  "inputHash": "0e9360089860",
   "riskScore": 3.3,
-  "summary": "O lege tehnică de accelerare a decontărilor către furnizorii de energie, care introduce penalități utile pentru protejarea bugetului, dar crește sumele plătite în avans fără verificare completă și lasă mai multe termene și proceduri neclare",
+  "input": {
+    "textChars": 13525,
+    "memoChars": 4477,
+    "baseline": {
+      "file": "data/baseline/plx-535-2026.json",
+      "key": "5b55051737fb6467",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu scop practic și sancțiuni fiscale utile, dar afectată de o regulă inversată la regularizare și de câteva scăpări procedurale.",
   "good": [
     {
-      "text": "Introduce dobânzi și penalități de întârziere pentru furnizorii care nu restituie în 10 zile lucrătoare sumele încasate în plus, protejând bugetul de stat.",
-      "article": "art. I pct. 2 și art. II pct. 2",
-      "quote": "pentru sumele nerecuperate se calculează și se percep dobânzi și penalități de întârziere aferente sumelor de restituit către bugetul de stat, calculate în conformitate cu dispozițiile art. 174 și art. 176",
+      "text": "Introduce dobânzi și penalități fiscale pentru furnizorii care nu returnează în 10 zile lucrătoare sumele încasate necuvenit, protejând bugetul de stat.",
+      "article": "art. I pct. 2, art. II pct. 2",
+      "quote": "pentru sumele nerecuperate se calculează și se percep dobânzi și penalități de întârziere aferente sumelor de restituit către bugetul de stat",
       "weight": 3
     },
     {
-      "text": "Obligă furnizorii să returneze în 10 zile lucrătoare diferențele constatate de ANRE la regularizarea pe OUG 6/2025, asigurând recuperarea banilor publici plătiți în plus.",
-      "article": "art. I pct. 3",
-      "quote": "Dacă valoarea determinată de ANRE ca urmare a procesului de regularizare este mai mică decât valoarea decontată, furnizorii au obligația returnării diferenței dintre cele două valori în termen de 10 zile lucrătoare",
-      "weight": 2
+      "text": "Crește avansul plătit furnizorilor de la 40% la 60%, deblocând lichidități în piața energiei; verificările finale, regularizarea și răspunderea furnizorilor rămân în vigoare.",
+      "article": "art. I pct. 1, art. II pct. 1, art. IV alin. (2)",
+      "quote": "60% din valoarea solicitată prin cererea de decontare, depusă conform prevederilor alin. (5), prin derogare de la prevederile art. 52 alin. (8) din Legea nr. 500/2002 privind finanțele publice",
+      "lawQuote": "Răspunderea privind corectitudinea și modul de calcul al sumelor solicitate prin cererea de decontare revine exclusiv furnizorilor.",
+      "weight": 3
     },
     {
-      "text": "Impune data de 31 decembrie 2026 ca termen final pentru introducerea datelor de decontare și regularizare pe OUG 6/2025, ajutând la închiderea schemei de sprijin.",
+      "text": "Stabilește 31 decembrie 2026 ca termen final pentru introducerea datelor de decontare și regularizare în OUG 6/2025 și obligă furnizorii să returneze diferențele în 10 zile lucrătoare.",
       "article": "art. I pct. 3",
       "quote": "termenul final de introducere a datelor necesare decontării sumelor de la bugetul de stat sau, după caz, regularizării sumelor decontate de la bugetul de stat este 31 decembrie 2026.",
       "weight": 2
     },
     {
-      "text": "Clarifică obligația furnizorilor de a restitui la buget sumele negative rezultate când cantitatea de energie distribuită depășește cantitatea facturată pe OUG 27/2022.",
-      "article": "art. II pct. 3",
-      "quote": "În cazul în care cantitatea distribuită este mai mare decât cantitatea facturată, sumele rezultate în vederea regularizării volumelor facturate de energie electrică și gaze naturale sunt negative și furnizorii beneficiari ai schemei de sprijin au obligația restituirii sumelor",
-      "weight": 2
-    },
-    {
-      "text": "Aplică direct noul plafon cererilor depuse pentru care nu s-a plătit încă avansul de 40%, evitând birocrația unor cereri adiționale inutile.",
-      "article": "art. IV alin. (2) lit. B",
-      "quote": "pentru cererile de decontare pentru care Ministerul Energiei sau Agenția Națională pentru Plăți și Inspecție Socială nu au efectuat deja plata sumei reprezentând 40% din valoarea solicitată",
+      "text": "Cere un ordin comun al ministerelor, cu consultarea ANRE, pentru procedura de verificare și plată și aplică automat pragul de 60% cererilor neplătite, fără cereri suplimentare.",
+      "article": "art. III, art. IV alin. (2) lit. B",
+      "quote": "emit un ordin comun, având ca obiect analiza, verificarea, validarea, plata cererilor de decontare și alimentarea conturilor Ministerului Energiei",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Crește de la 40% la 60% plata din buget făcută doar pe declarația furnizorului, înainte de verificarea ANRE, mărind riscul de plăți necuvenite greu de recuperat.",
-      "article": "art. I pct. 1 și art. II pct. 1",
-      "quote": "60% din valoarea solicitată prin cererea de decontare, depusă conform prevederilor alin. (5), prin derogare de la prevederile art. 52 alin. (8) din Legea nr. 500/2002 privind finanțele publice",
+      "text": "Regula de regularizare din OUG 27/2022 pare inversată: permite furnizorilor să ceară bani în plus când cantitatea distribuită e mai mică decât cea facturată, fără formulă de calcul și fără termen de restituire.",
+      "article": "art. II pct. 3",
+      "quote": "iar în cazul în care cantitatea distribuită este mai mică decât cantitatea facturată, sumele rezultate sunt pozitive și furnizorii au dreptul să solicite aceste sume de la bugetul de stat",
+      "weight": 3
+    },
+    {
+      "text": "Mărește de la 40% la 60% banii publici plătiți înainte de verificarea ANRE, doar pe declarație pe propria răspundere, crescând riscul de recuperare și presiunea imediată pe buget cu până la ~1,2 miliarde lei.",
+      "article": "art. I pct. 1, art. II pct. 1, art. IV alin. (2)",
+      "quote": "plata sumelor se realizează în baza declarației pe propria răspundere a furnizorului prevăzută la alin. (7), emisă conform modelului din anexa nr. 3",
       "weight": 2
     },
     {
-      "text": "Plata diferenței de 20% depinde de momentul în care Ministerul Finanțelor virează banii, dar legea nu îi impune niciun termen pentru acest transfer, permițând amânarea plăților.",
-      "article": "art. IV alin. (2) lit. A lit. c)",
-      "quote": "plata sumelor aferente cererii adiționale se realizează în termen de 10 zile lucrătoare de la transferul fondurilor cu această destinație de către Ministerul Finanțelor în contul Ministerului Energiei",
-      "weight": 2
-    },
-    {
-      "text": "Noul text pentru plata avansului de 60% nu prevede niciun termen în care ministerul sau ANPIS trebuie să facă efectiv plata, reducând previzibilitatea decontării.",
-      "article": "art. I pct. 1 și art. II pct. 1",
-      "quote": "plata sumelor se realizează în baza declarației pe propria răspundere a furnizorului prevăzută la alin. (7), emisă conform modelului din anexa nr. 3 și comunicată Ministerului Energiei și Agenției Naționale pentru Plăți și Inspecție Socială",
-      "weight": 2
-    },
-    {
-      "text": "Penalitățile de întârziere trimit doar la restituirile de la art. 9, lăsând neclar dacă se aplică și sumelor nereturnate la timp după regularizarea finală.",
-      "article": "art. I pct. 2 și art. II pct. 2",
+      "text": "Dobânzile și penalitățile fiscale se aplică doar sumelor recuperate potrivit art. 9, fără să fie extinse clar și la diferențele de restituit după regularizarea finală din OUG 6/2025 și OUG 27/2022.",
+      "article": "art. I pct. 2–3, art. II pct. 2–3",
       "quote": "în situațiile în care este necesară recuperarea unor sume plătite în conformitate cu prevederile prezentului articol, iar recuperarea nu se realizează în termenul de 10 zile lucrătoare prevăzut la lit. c)",
       "weight": 2
     },
     {
-      "text": "Obligă furnizorii să restituie sumele negative din regularizarea pe OUG 27/2022, dar omite să fixeze un termen-limită de plată, spre deosebire de termenul de 10 zile din OUG 6/2025.",
-      "article": "art. II pct. 3",
-      "quote": "sumele rezultate în vederea regularizării volumelor facturate de energie electrică și gaze naturale sunt negative și furnizorii beneficiari ai schemei de sprijin au obligația restituirii sumelor rezultate către bugetul de stat",
-      "weight": 1
+      "text": "Cererile adiționale pentru diferența de 20% nu exclud expres cererile achitate deja integral și nu plafonează plata la soldul rămas neachitat, riscând solicitări duble și recuperări ulterioare.",
+      "article": "art. IV alin. (2) lit. A",
+      "quote": "pentru cererile de decontare pentru care Ministerul Energiei sau Agenția Națională pentru Plăți și Inspecție Socială au efectuat deja plata sumei reprezentând 40% din valoarea solicitată prin cererea de decontare",
+      "weight": 2
     },
     {
-      "text": "Stabilește termenul de 31 decembrie 2026 pentru introducerea datelor pe OUG 6/2025 fără a preciza sancțiunea depășirii lui și fără un termen similar pentru OUG 27/2022.",
-      "article": "art. I pct. 3",
-      "quote": "Pentru procedura de regularizare prevăzută la alin. (1), precum și pentru datele necesare decontării lunare, termenul final de introducere a datelor necesare decontării sumelor de la bugetul de stat",
-      "weight": 1
+      "text": "Nu există termen pentru transferul banilor de la Ministerul Finanțelor, iar termenul de 30 de zile pentru depunerea cererilor adiționale se suprapune cu termenul de emitere a ordinului procedural.",
+      "article": "art. III, art. IV alin. (2) lit. A lit. b)–c)",
+      "quote": "plata sumelor aferente cererii adiționale se realizează în termen de 10 zile lucrătoare de la transferul fondurilor cu această destinație de către Ministerul Finanțelor",
+      "weight": 2
     },
     {
-      "text": "Formularul din anexă este adresat exclusiv Ministerului Energiei, deși legea prevede și plăți prin ANPIS, necorelare care poate bloca depunerea cererilor către ANPIS.",
-      "article": "art. IV alin. (2) lit. A și Anexa",
-      "quote": "pusă la dispoziție de către Autoritatea Națională de Reglementare în Domeniul Energiei, în vederea determinării valorii compensației ce urmează a fi suportată din bugetul Ministerului Energiei.",
+      "text": "Scăpări de redactare: modelul cererii adiționale din anexă e adresat doar Ministerului Energiei (omițând ANPIS pentru clienții casnici) și lipsește un model separat pentru declarația la care trimite legea.",
+      "article": "art. IV alin. (2) lit. A lit. b), Anexă",
+      "quote": "în vederea determinării valorii compensației ce urmează a fi suportată din bugetul Ministerului Energiei.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Stabilirea unor termene clare de virare și plată a sumelor, extinderea expresă a penalităților de întârziere la toate restituirile din regularizări și adaptarea anexei și pentru ANPIS.",
+    "text": "Corectarea regulii de regularizare din art. 23² alin. (2) cu o formulă clară și un termen de restituire, plus extinderea penalităților fiscale la diferențele rezultate din regularizarea finală.",
     "removes": [
-      1,
-      2,
-      3,
-      4,
-      6
+      0,
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

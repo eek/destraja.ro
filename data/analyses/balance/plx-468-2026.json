@@ -1,105 +1,88 @@
 {
   "slug": "plx-468-2026",
   "billId": "PL-x 468/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:03:28.188Z",
-  "inputHash": "7f2941bd2e2d",
-  "riskScore": 2.3,
-  "summary": "O lege mică și utilă pentru apicultori, care nu impune nimic nimănui, dar ale cărei condiții (omologare RAR și folosire exclusivă) pot face facilitatea greu de obținut.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:02:06.352Z",
+  "inputHash": "16fa72304f70",
+  "riskScore": 2,
+  "input": {
+    "textChars": 873,
+    "memoChars": 5686,
+    "baseline": {
+      "file": "data/baseline/plx-468-2026.json",
+      "key": "122ff53316c4c405",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O facilitate fiscală utilă, cu risc redus, dar cu acces neuniform și condiții de aplicare care merită clarificate.",
   "good": [
     {
-      "text": "Primăriile pot scuti sau reduce impozitul pe vehiculele care transportă stupii în pastoral. Este un sprijin direct pentru apicultori, un sector aflat în dificultate.",
-      "article": "art. unic (art. 469 alin. (2) lit. f) Cod fiscal)",
+      "text": "Introduce expres vehiculele apicole printre cele eligibile pentru scutire sau reducerea impozitului. Legea actuală menționează generic vehiculele agricole; noul temei poate reduce costurile apicultorilor.",
+      "article": "art. unic — art. 469 alin. (2) lit. f)",
+      "quote": "mijloacele de transport specializate pentru transportul stupilor în pastoral, astfel cum sunt omologate în acest sens de Registrul Auto Român, folosite exclusiv pentru transportul stupilor în pastoral.",
+      "lawQuote": "mijloacele de transport agricole utilizate efectiv în domeniul agricol.",
+      "weight": 2
+    },
+    {
+      "text": "Cere cumulativ specializarea vehiculului, omologarea RAR pentru această destinație și folosirea exclusivă pentru transportul stupilor în pastoral, limitând acordarea facilității pentru vehicule cu alte utilizări.",
+      "article": "art. unic — art. 469 alin. (2) lit. f)",
+      "quote": "mijloacele de transport specializate pentru transportul stupilor în pastoral, astfel cum sunt omologate în acest sens de Registrul Auto Român, folosite exclusiv pentru transportul stupilor în pastoral.",
+      "weight": 2
+    },
+    {
+      "text": "Încadrează noua facilitate în mecanismul local existent: fiecare consiliu decide dacă acordă scutirea sau reducerea, putând adapta sprijinul la resursele bugetului local.",
+      "article": "art. unic — art. 469 alin. (2) lit. f), coroborat cu partea introductivă a alin.",
       "quote": "mijloacele de transport specializate pentru transportul stupilor în pastoral, astfel cum sunt omologate în acest sens de Registrul Auto Român",
-      "weight": 3
-    },
-    {
-      "text": "Facilitatea este pusă direct în Codul fiscal, locul potrivit pentru o scutire de impozit, alături de cea existentă pentru vehiculele agricole.",
-      "article": "art. unic",
-      "quote": "La articolul 469 alineatul (2) din Legea nr. 227/2015 privind Codul fiscal",
+      "lawQuote": "Consiliile locale/Consiliul General al Municipiului București pot/poate hotărî să acorde scutirea sau reducerea impozitului pe mijloacele de transport pentru:",
       "weight": 2
-    },
-    {
-      "text": "Fiecare consiliu local decide dacă acordă facilitatea, după bugetul propriu. Astfel bugetele locale nu pierd venituri fără acordul lor.",
-      "article": "art. unic (art. 469 alin. (2) Cod fiscal)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Condiția omologării RAR este un criteriu obiectiv. Ea împiedică scutirea mașinilor obișnuite sub pretextul apiculturii și reduce riscul de abuz.",
-      "article": "art. unic (lit. f))",
-      "quote": "astfel cum sunt omologate în acest sens de Registrul Auto Român, folosite exclusiv pentru transportul stupilor în pastoral",
-      "weight": 2
-    },
-    {
-      "text": "Proiectul nu introduce taxe, amenzi, autorizații sau obligații noi pentru apicultori sau pentru alte persoane.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Scutirea se dă doar vehiculelor omologate de RAR special pentru stupi. Micii apicultori cu dube obișnuite rămân pe dinafară, iar omologarea poate costa mai mult decât impozitul economisit.",
-      "article": "art. unic (lit. f))",
+      "text": "Nu precizează ce mențiune RAR dovedește destinația și cum se verifică folosirea exclusivă. Fără repere comune, primăriile pot interpreta diferit eligibilitatea și pot cere dovezi diferite.",
+      "article": "art. unic — art. 469 alin. (2) lit. f), coroborat cu alin. (3)",
+      "quote": "astfel cum sunt omologate în acest sens de Registrul Auto Român, folosite exclusiv pentru transportul stupilor în pastoral.",
+      "lawQuote": "Prin hotărârea prin care s-a stabilit să se acorde scutirea sau reducerea impozitului pe mijloacele de transport, potrivit alin. (2), se dispune și cu privire la documentele justificative pentru fiecare situație în parte, după caz.",
+      "weight": 2
+    },
+    {
+      "text": "Nu explică raportul cu facilitatea agricolă existentă: aceleași vehicule ar putea fi analizate după condiții diferite. Omiterea trimiterii la ajutorul de stat nu înlătură obligația respectării regulilor generale.",
+      "article": "art. unic — art. 469 alin. (2) lit. f), în raport cu lit. a)",
+      "quote": "mijloacele de transport specializate pentru transportul stupilor în pastoral, astfel cum sunt omologate în acest sens de Registrul Auto Român, folosite exclusiv pentru transportul stupilor în pastoral.",
+      "lawQuote": "mijloacele de transport agricole utilizate efectiv în domeniul agricol. În cazul scutirii sau reducerii impozitului pe mijloacele de transport acordate persoanelor juridice se vor avea în vedere prevederile legale în vigoare privind acordarea ajutorului de stat;",
+      "weight": 2
+    },
+    {
+      "text": "Sprijinul preia limitele existente: depinde de votul local, de actele depuse la termen și de plata la timp a impozitului anterior. Începe în anul următor hotărârii, astfel că ajutorul poate fi întârziat și diferit între localități.",
+      "article": "art. unic — art. 469 alin. (2) lit. f), coroborat cu partea introductivă a alin.",
       "quote": "mijloacele de transport specializate pentru transportul stupilor în pastoral, astfel cum sunt omologate în acest sens de Registrul Auto Român",
-      "weight": 3
-    },
-    {
-      "text": "Legea cere ca vehiculul să fie folosit «exclusiv» pentru stupi, dar nu spune cum se dovedește asta. Fiecare primărie poate cere alte acte, iar drumurile la service pot da naștere la dispute.",
-      "article": "art. unic (lit. f))",
-      "quote": "astfel cum sunt omologate în acest sens de Registrul Auto Român, folosite exclusiv pentru transportul stupilor în pastoral",
+      "lawQuote": "și care și-au îndeplinit obligația de plată a impozitului/taxei pentru anul fiscal anterior în termenele prevăzute de lege, începând cu data de 1 ianuarie a anului fiscal următor celui în care a fost emisă hotărârea",
       "weight": 2
     },
     {
-      "text": "Facilitatea depinde de fiecare consiliu local. Apicultori din localități vecine pot plăti impozite diferite pentru același tip de vehicul.",
-      "article": "art. unic (art. 469 alin. (2) Cod fiscal)",
+      "text": "Motivarea păstrează titlul unei completări a Legii apiculturii și nu estimează veniturile locale pierdute. Decizia locală permite controlul costului, dar nu dovedește că impactul bugetar va fi mic.",
+      "article": "art. unic — fundamentarea măsurii în expunerea de motive",
       "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Lit. a) permite deja scutiri pentru vehiculele agricole folosite efectiv în agricultură. Noua literă nu este corelată cu ea, deci nu e clar dacă unele vehicule apicole intră sub una sau sub alta.",
-      "article": "art. unic (lit. f) raportat la lit. a))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Expunerea de motive promite «măsuri fiscale de sprijin» și o modificare a Legii apiculturii. Legea adoptată oferă doar o permisiune pentru primării, fără niciun sprijin garantat.",
-      "article": "expunerea de motive / titlu",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Termenul «în pastoral» nu este definit și nu trimite la Legea apiculturii. Rămâne neclar dacă se aplică și deplasărilor ocazionale ale stupinelor staționare.",
-      "article": "art. unic (lit. f))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Nu există nicio estimare a pierderilor de venit pentru bugetele locale. Impactul financiar nu poate fi evaluat din documentele proiectului.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Litera nouă se introduce «după litera e)». Forma în vigoare a alin. (2) trebuie verificată, ca să nu se suprapună cu alte modificări ale aceluiași alineat.",
-      "article": "art. unic (partea introductivă)",
-      "quote": "după litera e) se introduce o nouă literă, lit.f), cu următorul cuprins",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Înlocuirea omologării RAR speciale cu un criteriu ușor de îndeplinit (apicultor înregistrat, vehicul declarat pentru stupi) și stabilirea în lege a actelor care dovedesc folosirea pentru stupi.",
+    "text": "Precizați în lit. f) dovada omologării și a folosirii exclusive, raportul cu lit. a), inclusiv aplicarea regulilor ajutorului de stat, și actualizați motivarea cu o estimare bugetară; vor rămâne diferențele locale și condițiile de acces deja existente.",
     "removes": [
       0,
-      1
+      1,
+      3
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 7,
-    "verified": 6
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

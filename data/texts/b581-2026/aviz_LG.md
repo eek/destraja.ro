@@ -1,4 +1,4 @@
-## AVIZ
+# AVIZ
 
 # referitor la propunerea legislativă pentru modificarea și completarea art. 181 din Legea învățământului preuniversitar nr. 198/2023
 
@@ -50,8 +50,10 @@ De asemenea, potrivit uzanțelor de redactare, recomandăm ca textul alin. (2) s
 
 „(2) Prevederile art. 181 alin. (10) - (10²) din Legea nr. 198/2023, cu modificările și completările ulterioare, se aplică tuturor etapelor de mobilitate a personalului didactic de predare și concursului național pentru ocuparea posturilor didactice/catedrelor, pentru primul an școlar pentru care metodologia-cadru privind mobilitatea personalului didactic de predare din învățământul preuniversitar se aprobă după intrarea în vigoare a prezentei legi, precum și pentru anii școlari următori”.
 
-PRESEDINTE \*
+PRESEDENTE \*
 
-Florin I O D A C H E
+București
 
-București Nr. 952/19.11.2026
+Florin IORDACHEF⁷
+
+Nr. 952/19.11.2026

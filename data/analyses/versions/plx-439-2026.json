@@ -1,37 +1,45 @@
 {
   "slug": "plx-439-2026",
   "billId": "PL-x 439/2026",
-  "updatedAt": "2026-10-29T12:41:56.087Z",
+  "updatedAt": "2026-12-02T12:21:44.644Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L204FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Firmele mici care depășesc plafonul de TVA primesc 3 zile lucrătoare ca să se înregistreze și plătesc TVA abia după ce primesc codul",
-      "summaryTlDr": "Problema e reală: casa de marcat nu se reprogramează la miezul nopții sau în weekend, iar 3 zile lucrătoare pentru cerere e un termen rezonabil. Dar proiectul amână și momentul de la care se datorează TVA până după comunicarea codului de către ANAF, ceea ce contrazice Directiva TVA, și aplică aceeași regulă celor care întârzie sau sunt înregistrați din oficiu. Astfel, neconformarea poate ajunge să fie răsplătită.",
+      "plainTitle": "Trei zile lucrătoare pentru trecerea la TVA după depășirea plafonului",
+      "summaryTlDr": "Ideea e bună: firmele mici primesc 3 zile lucrătoare ca să ceară codul de TVA și să-și reprogrameze casa de marcat. Redactarea însă lasă fără TVA chiar tranzacția care depășește plafonul și tot ce se vinde până la comunicarea codului. În plus, textul se contrazice în privința celor care nu cer deloc înregistrarea.",
       "scores": {
-        "agy": 3,
-        "claude": 5,
+        "agy": 5,
+        "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/30/9/se474.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Firmele mici care trec plafonul de TVA primesc 3 zile lucrătoare ca să ceară codul de TVA",
-      "summaryTlDr": "Este o corecție utilă pentru micii comercianți. În loc să devină plătitori de TVA chiar în clipa în care trec plafonul, ar avea 3 zile lucrătoare să ceară codul și să-și actualizeze casa de marcat. Problema ține de redactare: momentul de la care se datorează TVA depinde de cât de repede comunică ANAF codul, iar câteva trimiteri din Codul fiscal nu mai sunt corelate.",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Micile firme primesc 3 zile lucrătoare ca să se înregistreze în scopuri de TVA după ce depășesc plafonul de 395.000 lei",
+      "summaryTlDr": "Scopul e corect și util pentru IMM-uri: regula actuală, „înregistrare cel târziu în ziua depășirii”, e greu de respectat în practică. Redactarea Senatului are însă o gaură serioasă: la înregistrarea din oficiu, TVA începe abia după comunicarea codului, deci cine nu se înregistrează deloc poate fi avantajat față de cel care se conformează. În plus, amânarea taxării riscă să intre în conflict cu Directiva TVA.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
+        "agy": 5,
+        "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,49 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat proiectul fără modificări de fond față de forma inițiatorului",
-      "summary": "Senatul a păstrat același conținut. Cererea de înregistrare în scopuri de TVA se face în cel mult 3 zile lucrătoare, dar TVA se aplică abia după ce ANAF comunică codul, fără un termen pentru asta. Diferențele sunt doar de redactare.",
+      "headline": "Senatul a adoptat textul inițiatorului fără schimbări de fond; TVA se datorează abia de la primirea codului",
+      "summary": "Acum textul are aceleași reguli ca inițial: doar antetul, formula de adoptare și numărul Monitorului Oficial diferă. Rămân problemele de fond: TVA se aplică abia după primirea codului de la ANAF, iar datele de înregistrare se contrazic.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "TVA se aplică abia după comunicarea codului, iar ANAF nu are termen",
+            "text": "Regimul normal de TVA începe după comunicarea codului, nu la depășirea plafonului",
             "major": true,
-            "article": "art. 310 alin. (6), art. 316 alin. (1¹) lit. b)"
+            "article": "art. 310 alin. (6), art. 316 alin. (1^1) lit. b)"
           },
           {
-            "text": "Cine nu cere înregistrarea la timp poate ajunge să datoreze mai puțin TVA",
+            "text": "Termenul ANAF de comunicare a codului nu e limitat; vânzările rămân netaxate",
             "major": true,
-            "article": "art. 310 alin. (6¹) lit. a), art. 316 alin. (1¹) lit. f)"
+            "article": "art. 316 alin. (1^1) lit. b)"
           },
           {
-            "text": "Taxarea opțională din ziua depășirii nu mai are sens în noul sistem",
-            "major": false,
-            "article": "art. 310 alin. (6)"
+            "text": "Firma neconformă înregistrată din oficiu datorează TVA doar de la comunicarea codului",
+            "major": true,
+            "article": "art. 316 alin. (1^1) lit. f)"
           },
           {
-            "text": "Facturile de corecție trimit la o perioadă aproape golită de conținut",
+            "text": "Data înregistrării se contrazice: expirarea termenului versus ziua după comunicarea codului",
+            "major": true,
+            "article": "art. 310 alin. (6^1) și (6^2) lit. a), art. 316 alin. (1^1) lit. b) și f)"
+          },
+          {
+            "text": "Taxa pentru perioada cu obligația regimului normal devine practic fără obiect",
+            "major": true,
+            "article": "art. 310 alin. (6^1) lit. b)-c)"
+          },
+          {
+            "text": "Corecția facturilor din ziua depășirii plafonului e formulată greu de aplicat",
             "major": false,
-            "article": "art. 330 alin. (3¹)"
+            "article": "art. 330 alin. (3^1)"
           }
         ],
         "good": [
           {
-            "text": "Termen realist de 3 zile lucrătoare pentru cererea de înregistrare în scopuri de TVA",
+            "text": "Cererea de înregistrare în scopuri de TVA se poate depune în 3 zile lucrătoare",
             "major": false,
             "article": "art. 310 alin. (6), art. 316 alin. (1) lit. b)"
+          },
+          {
+            "text": "Firma poate taxa și operațiunile din ziua depășirii plafonului",
+            "major": false,
+            "article": "art. 310 alin. (6)"
+          },
+          {
+            "text": "Facturile de corecție dau beneficiarilor drept de deducere a TVA",
+            "major": false,
+            "article": "art. 330 alin. (3^1)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 16,
-        "removed": 22,
-        "same": 0.16
+        "added": 7,
+        "removed": 7,
+        "same": 0.72
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:39:09.254Z"
+      "schema": 4,
+      "basis": {
+        "a": "db60afd144866192",
+        "b": "617bba04d26d0a51",
+        "findings": "df3f303a4c9ee436",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:21:44.644Z"
     }
   ]
 }

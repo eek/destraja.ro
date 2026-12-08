@@ -1,0 +1,125 @@
+{
+  "slug": "plx-39-2025",
+  "billId": "PL-x 39/2025",
+  "updatedAt": "2026-12-04T09:04:19.912Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L618FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Stocarea energiei scapă de taxa dublă, dar Guvernul primește undă verde să defrișeze și să ocolească ariile protejate pentru proiecte energetice alese prin HG",
+      "summaryTlDr": "Partea despre stocare este utilă și cerută de dreptul UE, deoarece elimină taxarea dublă a energiei stocate. În aceeași ordonanță, însă, au fost adăugate o categorie vagă de «proiecte de importanță națională», declarate prin HG fără criterii și etichetate prin lege drept «de securitate națională», și scoaterea pădurilor din fondul forestier fără compensare în teren pentru hidrocentralele cu pompaj.",
+      "scores": {
+        "agy": 7,
+        "claude": 6,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/30/9/se15.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Stocarea energiei scutită de taxe duble, dar și puteri largi pentru proiecte «de importanță națională» și hidrocentrale cu pompaj",
+      "summaryTlDr": "Miezul tehnic, adică eliminarea dublei taxări a energiei stocate, e util și conform logicii UE. Totuși, ordonanța a atașat aceluiași text o declarare discreționară de «securitate națională», scoaterea pădurilor fără teren compensatoriu și o contribuție la apă stabilită prin HG, prevederi care merită corectate în Cameră.",
+      "scores": {
+        "agy": 7,
+        "claude": 6,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit ordonanța, fără nicio modificare de fond",
+      "summary": "Textul de fond nu s-a schimbat. Senatul a adoptat tacit legea de aprobare, iar diferențele sunt doar de formă: antetul și datele de publicare ale ordonanței. Riscurile semnalate inițial rămân toate în vigoare.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Energia stocată e scutită de tarife de transport, distribuție, sistem, certificate verzi și cogenerare",
+            "major": true,
+            "article": "art. 66^3 (Art. I pct. 9)"
+          },
+          {
+            "text": "Costul scutirilor trece la ceilalți consumatori, fără nicio estimare de impact",
+            "major": true,
+            "article": "art. 66^3 (Art. I pct. 9)"
+          },
+          {
+            "text": "Scutirea include și pierderile din stocare și energia livrată prin linii directe",
+            "major": true,
+            "article": "art. 66^3 (Art. I pct. 9)"
+          },
+          {
+            "text": "Guvernul declară prin HG proiecte de importanță națională, fără praguri, criterii sau consultare",
+            "major": true,
+            "article": "art. 3 pct. 94^1 (Art. I pct. 4)"
+          },
+          {
+            "text": "Aceste proiecte devin automat de securitate națională, cu efecte asupra ariilor naturale protejate",
+            "major": true,
+            "article": "art. 3 pct. 94^1 (Art. I pct. 4)"
+          },
+          {
+            "text": "Scutirile de taxe locale reduc veniturile primăriilor, deși expunerea neagă impactul bugetar",
+            "major": true,
+            "article": "art. 3 pct. 94^1 (Art. I pct. 4)"
+          },
+          {
+            "text": "Pădure scoasă definitiv pentru orice CHEAP, fără teren dat în compensare",
+            "major": true,
+            "article": "art. 66^4 alin. (4) (Art. I pct. 9)"
+          },
+          {
+            "text": "Contribuția pentru apă la CHEAP e fixată de Guvern prin HG, ocolind legea",
+            "major": true,
+            "article": "art. 66^4 alin. (3) (Art. I pct. 9)"
+          },
+          {
+            "text": "Definiție confuză: nu reiese clar dacă vizează doar CHEAP sau toate centralele",
+            "major": true,
+            "article": "art. 3 pct. 62^1"
+          },
+          {
+            "text": "Senatul a adoptat proiectul tacit, fără dezbatere și vot pe fond",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "409fc3715704bf0e",
+        "b": "4bc7f5e1caaf3479",
+        "findings": "3ade51113291a06c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-04T09:04:19.912Z"
+    }
+  ]
+}

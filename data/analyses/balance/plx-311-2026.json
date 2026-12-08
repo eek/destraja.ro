@@ -1,129 +1,111 @@
 {
   "slug": "plx-311-2026",
   "billId": "PL-x 311/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:22:32.076Z",
-  "inputHash": "2860535448c2",
-  "riskScore": 4.3,
-  "summary": "Un scop administrativ rezonabil, închiderea unei situații blocate din 2009, slăbit de transferul a 53 ha fără nicio condiție de folosire și de lipsa regulilor pentru personal și datorii.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:16:57.397Z",
+  "inputHash": "0bdb46359223",
+  "riskScore": 6,
+  "input": {
+    "textChars": 8433,
+    "memoChars": 4850,
+    "baseline": {
+      "file": "data/baseline/plx-311-2026.json",
+      "key": "1232acdd3ffa5e4b",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O reorganizare cu măsuri utile de păstrare a resurselor științifice, dar cu probleme majore privind transferul terenului, finanțarea și continuitatea cercetării.",
   "good": [
     {
-      "text": "Patrimoniul științific al stațiunii (documentații, material biologic, brevete) nu se pierde: trece gratuit la stațiunea de cercetare de la Lovrin, care îl poate folosi mai departe.",
+      "text": "Transferă gratuit la Lovrin documentația, materialul biologic vegetal și brevetele, păstrând aceste resurse într-o instituție de cercetare și stabilind un termen pentru preluare.",
       "article": "art. II alin. (2)",
-      "quote": "Documentațiile și informațiile științifice, materialul biologic de cercetare vegetală și brevetele Stațiunii de Cercetare-Dezvoltare Agricolă Oradea se preiau fără plată de Stațiunea de Cercetare-Dezvoltare Agricolă Lovrin, județul Timiș",
+      "quote": "Documentațiile și informațiile științifice, materialul biologic de cercetare vegetală și brevetele Stațiunii de Cercetare-Dezvoltare Agricolă Oradea se preiau fără plată de Stațiunea de Cercetare-Dezvoltare Agricolă Lovrin",
       "weight": 3
     },
     {
-      "text": "Terenul rămâne proprietate publică și trece de la stat la municipiu. Nu este vândut și nu ajunge la persoane private prin această lege.",
-      "article": "art. I pct. 2 (art. 54 alin. (7))",
+      "text": "Menține expres obligațiile și litigiile stațiunii după schimbarea subordonării, protejând creditorii și celelalte persoane care au drepturi împotriva instituției.",
+      "article": "art. I pct. 1 — art. 54 alin. (1¹²)",
+      "quote": "cu tot patrimoniul activ și pasiv, toate drepturile și obligațiile, inclusiv litigiile aflate în curs pe rolul instanțelor judecătorești sau arbitrale ale acesteia",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează terenul în proprietate publică după transferul către municipiu, menținând interdicția vânzării cât timp bunul rămâne în domeniul public.",
+      "article": "art. I pct. 2 — art. 54 alin. (7)",
       "quote": "trece în proprietatea publică a municipiului Oradea, județul Bihor",
       "weight": 2
     },
     {
-      "text": "Încheie o situație blocată din 2009: stațiunea are de la o dată fixă un nou titular, nu mai rămâne fără reorganizare și cu datorii în creștere.",
-      "article": "art. I pct. 1 (art. 54 alin. (1¹²))",
-      "quote": "trece în subordinea municipiului Oradea, județul Bihor, la data intrării în vigoare a prezentei legi",
+      "text": "Obligă autoritățile să actualizeze evidențele patrimoniale și inventarul public, iar termenul pentru organizarea locală limitează amânarea măsurilor de aplicare.",
+      "article": "art. II alin. (1) și (3)",
+      "quote": "își va actualiza în mod corespunzător datele din evidența cantitativ valorică și, împreună cu Ministerul Finanțelor, va opera modificarea corespunzătoare a anexei nr. 3",
       "weight": 2
     },
     {
-      "text": "Obligațiile și procesele stațiunii continuă la noul titular, așa că creditorii, salariații și celelalte părți din procese nu rămân fără un răspunzător.",
-      "article": "art. I pct. 1 (art. 54 alin. (1¹²))",
-      "quote": "toate drepturile și obligațiile, inclusiv litigiile aflate în curs pe rolul instanțelor judecătorești sau arbitrale ale acesteia",
-      "weight": 2
-    },
-    {
-      "text": "Terenul transferat este identificat precis, cu număr de inventar și parcele, ceea ce reduce riscul de dispute asupra a ce anume se transferă.",
-      "article": "art. I pct. 2 (art. 54 alin. (7)) și anexa nr. 2",
-      "quote": "înregistrată în anexa nr. 3 la Hotărârea Guvernului nr. 1705/2006 pentru aprobarea inventarului centralizat al bunurilor din domeniul public al statului",
-      "weight": 2
-    },
-    {
-      "text": "Guvernul și ministerele sunt obligate să actualizeze în 60 de zile evidențele bunurilor statului, pentru a pune capăt neconcordanțelor din acte.",
-      "article": "art. II alin. (3)",
-      "quote": "Ministerul Agriculturii și Dezvoltării Rurale își va actualiza în mod corespunzător datele din evidența cantitativ valorică",
-      "weight": 2
+      "text": "Delimitează terenul prin suprafață totală, număr de inventar și parcele cu categorii de folosință, oferind repere pentru verificarea bunurilor transferate.",
+      "article": "art. I pct. 2 și 7; anexa nr. 2",
+      "quote": "suprafața de teren de 53,2382 ha, înregistrată în anexa nr. 3 la Hotărârea Guvernului nr. 1705/2006",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "53 ha, dintre care 50 ha teren arabil, trec gratuit la municipiu fără scop obligatoriu, fără termen și fără revenire la stat. Parcul industrial apare doar în expunerea de motive.",
-      "article": "art. I pct. 2 (art. 54 alin. (7))",
+      "text": "Transferă prin lege un imobil individualizat, fără condiția unei cereri locale, în locul procedurii generale prin hotărâre de Guvern, cu risc major pentru separația puterilor și autonomia locală.",
+      "article": "art. I pct. 1 și 2; art. II alin. (1)",
+      "quote": "aflată în domeniul public al statului și administrarea Stațiunii de Cercetare-Dezvoltare Agricolă Oradea, nepreluată în administrare de Universitatea din Oradea, trece în proprietatea publică a municipiului Oradea",
+      "weight": 3
+    },
+    {
+      "text": "Derogă de la protecția terenurilor de cercetare fără să impună parcul industrial, un termen sau revenirea la stat, permițând alte utilizări în limitele regulilor generale ale proprietății publice.",
+      "article": "art. I pct. 2 — art. 54 alin. (7)",
       "quote": "Prin derogare de la dispozițiile art.31 alin. (2) și (3) suprafața de teren de 53,2382 ha",
       "weight": 3
     },
     {
-      "text": "Soarta stațiunii și a angajaților ei este lăsată în întregime Consiliului Local. Legea nu are nicio regulă pentru personal, finanțare sau perioada de tranziție.",
-      "article": "art. II alin. (1)",
-      "quote": "Organizarea și funcționarea Stațiunii de Cercetare-Dezvoltare Agricolă Oradea, precum și reglementarea aspectelor determinate de aplicarea măsurilor de reorganizare prevăzute de prezenta lege se adoptă prin hotărâre a Consiliului Local al Municipiului Oradea",
-      "weight": 3
+      "text": "Stațiunea rămâne instituție publică, cu datorii și litigii, dar finanțarea după schimbarea subordonării nu este precizată, astfel că economiile nu sunt garantate și pot apărea presiuni asupra bugetului local.",
+      "article": "art. I pct. 1; art. II alin. (1)",
+      "quote": "Stațiunea de Cercetare-Dezvoltare Agricolă Oradea organizată ca instituție publică cu personalitate juridică, aflată în subordinea Academiei de Științe Agricole și Silvice „Gheorghe Ionescu-Șișești” trece în subordinea municipiului Oradea",
+      "weight": 2
     },
     {
-      "text": "Stațiunea trece la municipiu cu toate datoriile, circa 2,1 mil. lei după expunere, nesusținute de un bilanț. Nu e clar cine plătește, iar economiile pentru buget nu sunt demonstrate.",
-      "article": "art. I pct. 1 (art. 54 alin. (1¹²))",
+      "text": "Nu stabilește cum continuă proiectele, experimentele și activitatea echipei după mutarea resurselor la Lovrin, cu risc de întrerupere a cercetării, fără ca drepturile generale ale salariaților să dispară.",
+      "article": "art. I pct. 1; art. II alin. (1) și (2)",
+      "quote": "se preiau fără plată de Stațiunea de Cercetare-Dezvoltare Agricolă Lovrin, județul Timiș, în termen de 60 de zile",
+      "weight": 2
+    },
+    {
+      "text": "Anexa păstrează cele 53,2382 ha ca teren indispensabil cercetării și proprietate a statului, deși articolul de transfer le face proprietate municipală, creând reguli incompatibile despre proprietar.",
+      "article": "art. I pct. 2 și 5; anexa nr. 1, coloana 5 și poziția 3",
+      "quote": "Suprafața minimă de teren, indispensabilă activității de cercetare-dezvoltare-inovare și multiplicării materialului biologic, aparținând domeniului public al statului",
+      "weight": 2
+    },
+    {
+      "text": "Transferă expres terenul fără să identifice individual clădirile și regimul lor juridic, iar schimbarea subordonării stațiunii nu transferă automat municipiului proprietatea tuturor bunurilor administrate.",
+      "article": "art. I pct. 1 și 2; anexa nr. 2",
       "quote": "cu tot patrimoniul activ și pasiv, toate drepturile și obligațiile",
       "weight": 2
     },
     {
-      "text": "În anexa 1, cele 53 ha apar tot ca teren al statului, indispensabil cercetării, deși legea le trece la municipiu. Cele două texte se contrazic.",
-      "article": "anexa nr. 1, poz. 3 (înlocuiește anexa nr. 4)",
-      "quote": "Suprafața minimă de teren, indispensabilă activității de cercetare-dezvoltare-inovare și multiplicării materialului biologic, aparținând domeniului public al statului, aflată în administrarea unității",
+      "text": "Nu corelează preluarea întregului patrimoniu la Oradea cu transferul resurselor științifice la Lovrin, lăsând neclară repartizarea contractelor, veniturilor și obligațiilor aferente cercetării.",
+      "article": "art. I pct. 1; art. II alin. (2)",
+      "quote": "Documentațiile și informațiile științifice, materialul biologic de cercetare vegetală și brevetele Stațiunii de Cercetare-Dezvoltare Agricolă Oradea se preiau fără plată",
       "weight": 2
     },
     {
-      "text": "Expunerea anunță transferul a trei clădiri, dar anexa 2 cuprinde doar teren. Rămâne neclar cui aparțin clădirile statului de pe teren.",
-      "article": "art. I pct. 2 (art. 54 alin. (7)) și anexa nr. 2",
-      "quote": "Suprafața de teren, din domeniul public al statului, aflată în administrarea Stațiunii de Cercetare-Dezvoltare Agricolă - Oradea, județul Bihor, care trece în proprietatea publică a Municipiului Oradea",
+      "text": "Art. 57 adaugă anexa 10.3, dar păstrează în listă anexa 4.3 abrogată, art. 54 trimite la anexa 2 în loc de 10.3, iar art. III repetă art. I, făcând aplicarea mai nesigură.",
+      "article": "art. I pct. 2, 3, 6 și 7; art. III",
+      "quote": "cu datele de identificare prevăzute în anexa nr. 2 la prezenta lege",
+      "lawQuote": "4, 4.1-4.8, 5, 5.1-5.3, 6, 7, 7.1-7.19, 8, 8.1-8.17, 9, 9.1-9.7, 10, 10.1 și 10.2 fac parte integrantă din prezenta lege.",
       "weight": 2
-    },
-    {
-      "text": "Bihorul pierde practic cercetarea agricolă de la Oradea și terenul ei experimental, fără o evaluare a impactului. Colecțiile pleacă la Lovrin, dar cercetătorii nu sunt menționați.",
-      "article": "art. I pct. 1 și 2, art. II alin. (2)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Preluarea colecțiilor la Lovrin nu are inventar, procedură de predare sau buget. Materialul biologic viu se poate pierde în doar 60 de zile.",
-      "article": "art. II alin. (2)",
-      "quote": "se preiau fără plată de Stațiunea de Cercetare-Dezvoltare Agricolă Lovrin, județul Timiș, în termen de 60 de zile de la data intrării în vigoare a prezentei legi",
-      "weight": 2
-    },
-    {
-      "text": "Formula „nepreluată de Universitatea din Oradea” sugerează că o parte din teren ar fi fost deja preluată, deși se transferă toată suprafața. Textul e neclar.",
-      "article": "art. I pct. 2 (art. 54 alin. (7))",
-      "quote": "aflată în domeniul public al statului și administrarea Stațiunii de Cercetare-Dezvoltare Agricolă Oradea, nepreluată în administrare de Universitatea din Oradea",
-      "weight": 1
-    },
-    {
-      "text": "Noul text al art. 57 enumeră anexele 4.1–4.8 ca parte din lege, deși același proiect abrogă anexa 4.3. Este o inconsecvență de redactare.",
-      "article": "art. I pct. 3 și pct. 6",
-      "quote": "Anexele nr. 1, 1.1 - 1.4, 2, 2.1 - 2.12, 3, 3.1 - 3.49, 4, 4.1 - 4.8",
-      "weight": 1
-    },
-    {
-      "text": "Art. III repetă inutil că Legea 45/2009 se modifică prin art. I. Este o greșeală de redactare fără efect juridic propriu.",
-      "article": "art. III",
-      "quote": "cu modificările și completările ulterioare, se modifică potrivit art. I",
-      "weight": 1
-    },
-    {
-      "text": "Noul titlu al anexei 4 permite, în general, preluarea stațiunilor de cercetare de către primării. Se creează astfel un precedent pentru alte terenuri de cercetare.",
-      "article": "art. I pct. 4",
-      "quote": "Unitățile de cercetare-dezvoltare care se preiau în cadrul instituțiilor de învățământ superior de stat, Academiei Române, Academiei Oamenilor de Știință din România sau unităților administrativ-teritoriale, după caz",
-      "weight": 1
     }
   ],
-  "fix": {
-    "text": "În art. 54 alin. (7) trebuie introduse destinația obligatorie de parc industrial, un termen de realizare și revenirea terenului la stat în caz de abandon. Art. II alin. (1) trebuie completat cu reguli pentru personal, datorii și tranziție.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.8
-  },
+  "fix": null,
   "quotes": {
-    "checked": 16,
-    "verified": 16
+    "checked": 13,
+    "verified": 13,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

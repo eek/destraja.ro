@@ -1,94 +1,86 @@
 {
   "slug": "plx-547-2026",
   "billId": "Pl-x 547/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:07:44.378Z",
-  "inputHash": "a4400519ef10",
-  "riskScore": 2.7,
-  "summary": "O lege bună și necesară, care închide portița pentru țigările electronice, cu câteva formulări vagi și fără termen de adaptare.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:38:21.964Z",
+  "inputHash": "8341d82768b7",
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 1122,
+    "memoChars": 20388,
+    "baseline": {
+      "file": "data/baseline/plx-547-2026.json",
+      "key": "1e7f4cf2fea2304e",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O lege bună și coerentă pentru protejarea nefumătorilor, care are nevoie doar de clarificarea noii definiții și de un scurt termen de adaptare.",
   "good": [
     {
-      "text": "Interdicția de fumat din spațiile publice închise, de la locul de muncă, din transportul public și de pe locurile de joacă se aplică și țigărilor electronice și tutunului încălzit. Nefumătorii și copiii sunt mai bine protejați.",
-      "article": "art. I pct. 1 (art. 2 lit. e))",
-      "quote": "precum și a aerosolilor rezultați din încălzirea sau vaporizarea de produse care conțin tutun, nicotină",
+      "text": "Acum legea interzice doar arderea tutunului; proiectul include și aerosolii din țigări electronice, tutun încălzit și vaporizatoare, protejând nefumătorii și copiii în spațiile publice închise, școli, spitale și locuri de joacă.",
+      "article": "art. I pct. 1 (art. 2 lit. e) din Legea nr. 349/2002)",
+      "quote": "aerosolilor rezultați din încălzirea sau vaporizarea de produse care conțin tutun, nicotină sau alte substanțe destinate inhalării, cu excepția produselor de uz medical",
+      "lawQuote": "fumat se înțelege inhalarea voluntară a fumului rezultat în urma arderii tutunului conținut în țigarete, țigări de foi, cigarillos și pipe;",
       "weight": 3
     },
     {
-      "text": "Interdicția acoperă și produsele fără nicotină. Nimeni nu o mai poate ocoli spunând că lichidul lui nu conține nicotină.",
-      "article": "art. I pct. 1 (art. 2 lit. e))",
-      "quote": "produse care conțin tutun, nicotină sau alte substanțe destinate inhalării",
-      "weight": 2
-    },
-    {
-      "text": "Dispare regula separată pentru țigara electronică doar în transportul public. Până acum, ea lăsa impresia că vapatul ar fi permis în restaurante, birouri sau școli.",
-      "article": "art. I pct. 2",
+      "text": "Abrogă regula separată care interzicea țigara electronică doar în transportul public, eliminând riscul de a interpreta că ar fi permisă în alte spații închise; interdicția în transport rămâne asigurată de regula generală.",
+      "article": "art. I pct. 2 (art. 3 alin. (1²) din Legea nr. 349/2002)",
       "quote": null,
+      "lawQuote": "În spațiile prevăzute la art. 2 lit. n^1) este interzisă inclusiv utilizarea țigaretei electronice.",
       "weight": 2
     },
     {
-      "text": "Proiectul nu creează taxe, autorizații, raportări sau instituții noi. Folosește interdicțiile și amenzile care există deja, deci costurile pentru stat și firme sunt mici.",
-      "article": "art. I",
-      "quote": null,
+      "text": "Exclude din definiția fumatului produsele de uz medical, astfel încât persoanele care folosesc inhalatoare sau nebulizatoare terapeutice să le poată utiliza legal în spațiile publice.",
+      "article": "art. I pct. 1 (art. 2 lit. e) din Legea nr. 349/2002)",
+      "quote": "încălzirea sau vaporizarea de produse care conțin tutun, nicotină sau alte substanțe destinate inhalării, cu excepția produselor de uz medical",
       "weight": 2
-    },
-    {
-      "text": "Produsele de uz medical, de exemplu inhalatoarele, nu intră în interdicție. Pacienții nu sunt afectați.",
-      "article": "art. I pct. 1 (art. 2 lit. e))",
-      "quote": "nicotină sau alte substanțe destinate inhalării, cu excepția produselor de uz medical",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Formula „alte substanțe destinate inhalării” nu se limitează la dispozitivele personale. Ar putea fi aplicată la difuzoare de arome, saune cu uleiuri esențiale sau saline artificiale.",
-      "article": "art. I pct. 1 (art. 2 lit. e))",
+      "text": "Excepția „produselor de uz medical” nu este definită și nu trimite la medicamente ori dispozitive medicale autorizate, permițând invocarea abuzivă a scopului medical pentru vaporizatoare cu CBD sau uleiuri esențiale.",
+      "article": "art. I pct. 1 (art. 2 lit. e) din Legea nr. 349/2002)",
+      "quote": "produse care conțin tutun, nicotină sau alte substanțe destinate inhalării, cu excepția produselor de uz medical",
+      "weight": 2
+    },
+    {
+      "text": "Formula „alte substanțe destinate inhalării” este prea vagă pentru o lege cu amenzi, putând acoperi și produse fără legătură cu fumatul, precum inhalatoare nemedicale de aromaterapie, lăsând loc interpretărilor arbitrare.",
+      "article": "art. I pct. 1 (art. 2 lit. e) din Legea nr. 349/2002)",
       "quote": "aerosolilor rezultați din încălzirea sau vaporizarea de produse care conțin tutun, nicotină sau alte substanțe destinate inhalării",
       "weight": 2
     },
     {
-      "text": "Lipsește un termen de adaptare. Legea intră în vigoare la 3 zile de la publicare, iar localurile și angajatorii riscă amenzi înainte să-și schimbe regulamentele și afișele.",
-      "article": "art. I (lipsă dispoziție tranzitorie)",
+      "text": "Lipsa unei perioade de tranziție face ca legea să intre în vigoare la 3 zile de la publicare, lăsând firmelor, localurilor, școlilor și spitalelor prea puțin timp să schimbe afișajele și regulamentele înainte de amenzi.",
+      "article": "întregul proiect (lipsa dispoziției de intrare în vigoare)",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Proiectul nu definește „produsele de uz medical”. Nu spune dacă e nevoie de autorizare ca medicament sau dispozitiv medical, așa că fiecare inspector o poate interpreta diferit.",
-      "article": "art. I pct. 1 (art. 2 lit. e))",
-      "quote": "sau alte substanțe destinate inhalării, cu excepția produselor de uz medical",
-      "weight": 2
-    },
-    {
-      "text": "Arderea este definită doar pentru tutun. Țigările din plante fără tutun, care ard și nu se încălzesc, pot rămâne într-o zonă neclară.",
-      "article": "art. I pct. 1 (art. 2 lit. e))",
-      "quote": "inhalarea voluntară a fumului rezultat în urma arderii tutunului conținut în țigarete, țigări de foi, cigarillos și pipe",
-      "weight": 1
-    },
-    {
-      "text": "Abrogarea regulii pentru transportul public e sigură doar dacă interdicția generală acoperă toate mijloacele de transport din definiția legii. Comisia trebuie să verifice acest lucru.",
-      "article": "art. I pct. 2",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Expunerea de motive nu estimează costurile de aplicare și control și nici economiile pentru sănătate. Lipsa unor cheltuieli noi nu înseamnă că impactul e zero.",
-      "article": "expunerea de motive",
-      "quote": null,
+      "text": "Scăpări minore de corelare: ventilația camerelor de fumat din aeroporturi rămâne legată doar de „fumul din tutun”, fără aerosoli, iar titlul proiectului scrie greșit „privind” în loc de „pentru” la numele Legii nr. 349/2002.",
+      "article": "titlul proiectului și art. 3 alin. (2) lit. c) din Legea nr. 349/2002",
+      "quote": "pentru modificarea Legii nr. 349/2002 privind prevenirea și combaterea efectelor consumului produselor din tutun",
+      "lawQuote": "să fie dotate cu sisteme de ventilație funcționale care să asigure eliminarea fumului din tutun, cu presiune negativă;",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Trei lucruri ar trebui schimbate: „alte substanțe” să se refere doar la dispozitivele de inhalare personală, „uz medical” să trimită la medicamente și dispozitive medicale autorizate, iar legea să aibă un termen de adaptare de 30–60 de zile.",
+    "text": "Ar trebui definită excepția medicală prin trimitere la medicamente și dispozitive medicale autorizate, restrânsă formularea despre alte substanțe inhalabile la art. 2 lit. e) și adăugat un termen de 30 de zile pentru intrarea în vigoare.",
     "removes": [
       0,
       1,
       2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 0.8
   },
   "quotes": {
-    "checked": 6,
-    "verified": 6
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

@@ -1,129 +1,98 @@
 {
   "slug": "plx-112-2026",
   "billId": "Pl-x 112/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:53:59.442Z",
-  "inputHash": "d4faf7302c10",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:03:54.183Z",
+  "inputHash": "e08630fc9d11",
   "riskScore": 4,
-  "summary": "Un scop bun și concret, cu două prevederi scrise neglijent care pot ajunge să-l blocheze sau să-l denatureze la aplicare.",
+  "input": {
+    "textChars": 1391,
+    "memoChars": 7673,
+    "baseline": {
+      "file": "data/baseline/plx-112-2026.json",
+      "key": "692e1283379d688e",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu beneficii concrete pentru părinți, dar cu reguli de calcul insuficient de clare și cu finanțarea și aplicarea insuficient fundamentate.",
   "good": [
     {
-      "text": "Concediul de creștere a copilului din 2001–2005 și cel de după 2006 devin stagiu contributiv. Pot aduce puncte de stabilitate și o pensie mai mare, mai ales pentru mame.",
-      "article": "art. unic pct. 1 (art. 47 alin. (4))",
+      "text": "Concediul eligibil din 2001–2006 va conta la stagiul minim și complet necesar pensionării; acum, art. 47 alin. (4) recunoaște astfel numai perioada de la lit. e), de după 1 ianuarie 2006.",
+      "article": "pct. 1, art. 47 alin. (4)",
       "quote": "perioadele de concediu pentru creșterea copilului prevăzute la art. 14 alin. (1) lit. c) și art. 14 alin. (1) lit. e) sunt considerate perioade de stagiu contributiv",
+      "lawQuote": "La calculul stagiului minim de cotizare contributiv și al stagiului complet de cotizare contributiv se ia în considerare și perioada prevăzută la art. 14 alin. (1) lit. e).",
       "weight": 3
     },
     {
-      "text": "Pensiile se recalculează automat, fără ca oamenii să depună cereri sau să umble după acte la casa de pensii.",
-      "article": "art. unic pct. 2 (art. 139¹ alin. (2))",
-      "quote": "Recalcularea se face fără cerere din partea persoanelor îndreptățite",
+      "text": "Pentru ambele perioade, recunoașterea se extinde la toate efectele stagiului contributiv, putând aduce puncte de stabilitate și pensii mai mari; acestea depind în continuare de îndeplinirea pragurilor legale.",
+      "article": "pct. 1, art. 47 alin. (4)",
+      "quote": "sunt considerate perioade de stagiu contributiv, având toate efectele juridice ale acestui tip de stagiu.",
+      "lawQuote": "La calculul stagiului minim de cotizare contributiv și al stagiului complet de cotizare contributiv se ia în considerare și perioada prevăzută la art. 14 alin. (1) lit. e).",
+      "weight": 3
+    },
+    {
+      "text": "Pensionarii primesc recalcularea fără cerere și fără contribuții suplimentare, inclusiv dacă nu cunosc noul drept sau nu își permit plăți suplimentare.",
+      "article": "pct. 2, art. 139¹ alin. (1)–(2)",
+      "quote": "Recalcularea se face fără cerere din partea persoanelor îndreptățite și fără a fi condiționată de vreo contribuție suplimentară.",
       "weight": 2
     },
     {
-      "text": "Beneficiul nu depinde de plata unor contribuții suplimentare, deci nu cere bani de la oameni pentru o perioadă în care nu li s-a permis să contribuie.",
-      "article": "art. unic pct. 2 (art. 139¹ alin. (2))",
-      "quote": "și fără a fi condiționată de vreo contribuție suplimentară",
+      "text": "Diferențele de pensie se cuvin de la o dată comună, chiar dacă recalcularea dosarelor se termină ulterior; pensionarii nu pierd aceste sume din cauza duratei procesării.",
+      "article": "pct. 2, art. 139¹ alin. (4)",
+      "quote": "Drepturile de pensie recalculate se acordă retroactiv, începând cu luna următoare publicării legii în Monitorul Oficial.",
       "weight": 2
     },
     {
-      "text": "Casa de pensii primește un termen clar, de cel mult 12 luni, pentru recalculare, deci nu poate amâna la nesfârșit.",
-      "article": "art. unic pct. 2 (art. 139¹ alin. (3))",
-      "quote": "Termenul de realizare a recalculării este de maximum 12 luni de la data intrării în vigoare a prezentei legi",
+      "text": "CNPP trebuie să finalizeze recalcularea în maximum 12 luni, ceea ce stabilește o obligație cu termen și permite verificarea întârzierilor.",
+      "article": "pct. 2, art. 139¹ alin. (3)",
+      "quote": "Termenul de realizare a recalculării este de maximum 12 luni de la data intrării în vigoare a prezentei legi.",
       "weight": 2
-    },
-    {
-      "text": "Regula este permanentă, așa că se aplică și părinților care vor intra de acum înainte în concediu pentru creșterea copilului, nu doar celor din trecut.",
-      "article": "art. unic pct. 1 (art. 47 alin. (4))",
-      "quote": "sunt considerate perioade de stagiu contributiv, având toate efectele juridice ale acestui tip de stagiu",
-      "weight": 1
-    },
-    {
-      "text": "Data de la care se plătește pensia mărită este fixă și nu depinde de momentul în care casa de pensii termină recalcularea.",
-      "article": "art. unic pct. 2 (art. 139¹ alin. (4))",
-      "quote": "Drepturile de pensie recalculate se acordă retroactiv, începând cu luna următoare publicării legii în Monitorul Oficial",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu spune câte puncte primește o lună de concediu fără venit asigurat. Casa de pensii poate da doar stagiu, fără bani în plus, și promisiunea rămâne goală.",
-      "article": "art. unic pct. 1 (art. 47 alin. (4))",
-      "quote": "având toate efectele juridice ale acestui tip de stagiu",
+      "text": "Excepția generală și formula «toate efectele juridice» nu precizează corelarea cu regulile pentru perioade asimilate, punctaj lunar și stabilitate; casele de pensii pot calcula diferit aceleași drepturi.",
+      "article": "pct. 1, art. 47 alin. (4)",
+      "quote": "sunt considerate perioade de stagiu contributiv, având toate efectele juridice ale acestui tip de stagiu.",
       "weight": 3
     },
     {
-      "text": "Alineatul (4) este înlocuit complet, așa că orice regulă pe care o conține azi dispare. Poate fi pierdută fără intenție și o perioadă protejată acum, de exemplu concediul paternal.",
-      "article": "art. unic pct. 1",
-      "quote": "Articolul 47, alineatul (4) se modifică și va avea următorul cuprins",
-      "weight": 3
-    },
-    {
-      "text": "Proiectul nu are o estimare a costului și nici sursa de finanțare. Constituția (art. 138 alin. (5)) cere asta pentru cheltuieli noi, iar lipsa ei pune legea în pericol la CCR.",
-      "article": "întregul proiect",
+      "text": "Extinderea drepturilor poate crește permanent cheltuielile cu pensiile, dar nu sunt estimate costurile și nu este indicată sursa de finanțare; afirmația unui impact limitat nu este susținută prin cifre.",
+      "article": "pct. 1–2, art. 47 alin. (4) și art. 139¹",
       "quote": null,
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Obligă la recalcularea pensiilor tuturor celor cu concedii de creștere a copilului, inclusiv a celor dinainte de 2001, deja recunoscute. Asta aduce muncă inutilă și confuzie.",
-      "article": "art. unic pct. 2 (art. 139¹ alin. (1))",
+      "text": "Recalcularea tuturor pensiilor vizate în 12 luni presupune identificarea concediilor eligibile; fără resurse dimensionate și soluții pentru evidențe incomplete, există risc de întârzieri și beneficiari omiși.",
+      "article": "pct. 2, art. 139¹ alin. (1)–(3)",
       "quote": "Casa Națională de Pensii Publice are obligația de a recalcula din oficiu pensiile tuturor beneficiarilor care au avut concedii pentru creșterea copilului",
       "weight": 2
     },
     {
-      "text": "Trimiterea la art. 14 lit. c) privește toate indemnizațiile de asigurări sociale din 2001–2005, nu doar concediul de creștere. Se pot naște dispute despre cine are dreptul.",
-      "article": "art. unic pct. 1 (art. 47 alin. (4))",
-      "quote": "perioadele de concediu pentru creșterea copilului prevăzute la art. 14 alin. (1) lit. c)",
+      "text": "Dacă legea se publică în ultimele două zile ale lunii, drepturile pot începe cu 1–2 zile înaintea intrării în vigoare; raportarea la publicare creează un risc punctual de retroactivitate.",
+      "article": "pct. 2, art. 139¹ alin. (4)",
+      "quote": "Drepturile de pensie recalculate se acordă retroactiv, începând cu luna următoare publicării legii în Monitorul Oficial.",
       "weight": 2
-    },
-    {
-      "text": "„Prin excepție de la lege” nu arată de la ce regulă anume se face excepția, deci se poate interpreta în mai multe feluri.",
-      "article": "art. unic pct. 1 (art. 47 alin. (4))",
-      "quote": "Prin excepție de la lege, perioadele de concediu pentru creșterea copilului",
-      "weight": 2
-    },
-    {
-      "text": "Textul spune „retroactiv”, dar banii se dau doar de la publicarea legii. Pensia mai mică primită în anii trecuți nu se compensează.",
-      "article": "art. unic pct. 2 (art. 139¹ alin. (4))",
-      "quote": "Drepturile de pensie recalculate se acordă retroactiv, începând cu luna următoare publicării legii în Monitorul Oficial",
-      "weight": 2
-    },
-    {
-      "text": "Nu stabilește ce se întâmplă când dosarul de pensie nu dovedește concediul. „Din oficiu” poate ajunge tot la cereri și adeverințe, fără reguli de comunicare a deciziilor.",
-      "article": "art. unic pct. 2 (art. 139¹)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Regula de recalculare, care se aplică o singură dată, este pusă în legea pensiilor, nu într-un articol separat. Nici structura de „Articol unic” cerută de Legea 24/2000 nu este respectată.",
-      "article": "art. unic pct. 2",
-      "quote": "După articolul 139 se introduce un nou articol, articolul 139¹, cu următorul cuprins",
-      "weight": 1
-    },
-    {
-      "text": "Motivarea exagerează: perioada 2001–2005 este deja recunoscută ca stagiu asimilat. Unele citate din jurisprudență sunt inexacte, ceea ce slăbește argumentația.",
-      "article": "expunerea de motive",
-      "quote": null,
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Pct. 1 să completeze alin. (4) în loc să-l înlocuiască, să numească exact perioadele și să stabilească punctajul lunar. Art. 139¹ să fie limitat la aceste perioade și să aibă o procedură clară.",
+    "text": "Precizați efectele și calculul în art. 47, iar în art. 139¹ finanțarea, identificarea beneficiarilor și acordarea din luna următoare intrării în vigoare; rămân costul bugetar și efortul administrativ.",
     "removes": [
       0,
       1,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
+      2,
+      3
     ],
     "levelAfter": "yellow",
     "scoreAfter": 3
   },
   "quotes": {
-    "checked": 14,
-    "verified": 13
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

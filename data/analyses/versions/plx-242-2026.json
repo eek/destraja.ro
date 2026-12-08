@@ -1,7 +1,7 @@
 {
   "slug": "plx-242-2026",
   "billId": "PL-x 242/2026",
-  "updatedAt": "2026-11-11T13:22:05.334Z",
+  "updatedAt": "2026-12-02T12:22:04.015Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L121FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
-      "riskLevel": "green",
-      "plainTitle": "Cine răspunde în România de stațiile de încărcare electrică, hidrogen și GNL cerute de UE",
-      "summaryTlDr": "Lege tehnică care aplică un regulament UE deja obligatoriu: numește Ministerul Energiei coordonator și ANRE pentru partea de reglementare. Problema reală este întârzierea de aproape doi ani, nu conținutul.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Cine răspunde de stațiile de încărcare electrică și de hidrogen, plus amenzi pentru operatori",
+      "summaryTlDr": "Lege tehnică și necesară: aplică, cu aproape doi ani întârziere, regulamentul UE despre stațiile de încărcare și hidrogen și împarte sarcinile între instituții. Partea de amenzi e scrisă neglijent: aceeași faptă are două plaje de amendă, controlul e împărțit între ANPC și ANAF, iar amenzile sunt amânate pe termen nedefinit.",
       "scores": {
-        "agy": 3,
-        "claude": 2,
-        "codex": 3
-      }
+        "agy": 4,
+        "claude": 3,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/40/2/se261.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
-      "riskLevel": "green",
-      "plainTitle": "Cine răspunde în România de stațiile de încărcare electrică, hidrogen și GNL cerute de UE",
-      "summaryTlDr": "Lege tehnică și necesară: aprobă o ordonanță care numește autoritățile care aplică un regulament UE deja obligatoriu din aprilie 2024. Nu vedem în textul disponibil taxe noi sau monopoluri. Problemele reale sunt întârzierea statului și formulările vagi despre cine răspunde de fiecare obiectiv.",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Stațiile de încărcare pentru mașini electrice: cine răspunde și ce amenzi riscă operatorii",
+      "summaryTlDr": "Lege tehnică și întârziată, care stabilește în sfârșit cine răspunde în România de stațiile de încărcare și de hidrogen cerute de UE. E utilă pentru șoferi, dar capitolul de amenzi e scris neglijent și amânat fără termen.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
-        "codex": 3
-      }
+        "agy": 4,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl242_cd242_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
-      "riskLevel": "green",
-      "plainTitle": "Ministerul Energiei răspunde de stațiile de încărcare și realimentare cerute de UE",
-      "summaryTlDr": "Lege tehnică și utilă: aprobă fără modificări OUG nr. 4/2026, care stabilește cine aplică în România regulamentul UE despre stațiile de încărcare electrică, hidrogen și GNL. În partea vizibilă nu apar taxe, monopoluri sau obligații noi pentru cetățeni. Slăbiciunea este că sarcinile instituțiilor sunt împărțite vag, fără termene.",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Cine răspunde de stațiile de încărcare electrică, hidrogen și GNL și ce amenzi primesc operatorii",
+      "summaryTlDr": "Este o lege tehnică și necesară: împarte sarcinile între instituții pentru aplicarea regulamentului UE privind infrastructura pentru combustibili alternativi (AFIR). Redactarea este însă neglijentă, iar amenzile intră în vigoare la o dată nedeterminată, așa că obligațiile față de șoferi pot rămâne mult timp fără sancțiune efectivă.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
-        "codex": 4
-      }
+        "agy": 5,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,47 +65,87 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul, fără nicio schimbare de fond",
-      "summary": "Senatul nu a dezbătut proiectul și l-a adoptat tacit, în forma inițială. Diferențele sunt doar în redactarea legii de aprobare (data și Monitorul Oficial ale ordonanței); conținutul ordonanței nu s-a schimbat.",
+      "headline": "Adoptat tacit de Senat, fără modificări: amenzile pentru stații rămân amânate fără termen",
+      "summary": "Senatul nu a schimbat nimic de fond. Proiectul a fost adoptat tacit, iar ordonanța rămâne cum a dat-o Guvernul. Problemele rămân: amenzi amânate până la o HG fără termen, două plaje pentru aceeași faptă și control neclar.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nicio consecință dacă ministerele nu furnizează date sau ținta nu e atinsă",
+            "text": "Amenzile se aplică abia după o HG legată de evaluarea de mediu, fără termen",
             "major": true,
-            "article": "art. 3 alin. (1)"
+            "article": "art. 12 alin. (2) și (4)"
           },
           {
-            "text": "Obiectivele doar parafrazează regulamentul: fără termene, buget sau indicatori naționali",
+            "text": "Aceeași faptă, încălcarea art. 7 din regulament, are două plaje de amendă",
+            "major": true,
+            "article": "art. 10"
+          },
+          {
+            "text": "Textul nu spune cine este contravenientul",
+            "major": true,
+            "article": "art. 10"
+          },
+          {
+            "text": "Cea mai mare amendă e pentru informare, nu pentru refuzul plății ad-hoc",
+            "major": true,
+            "article": "art. 10"
+          },
+          {
+            "text": "ANAF controlează firmele, deși nu are competență tehnică pe stații de încărcare",
             "major": false,
-            "article": "art. 3 alin. (2)"
+            "article": "art. 10 alin. (2)–(3)"
           },
           {
-            "text": "Formulare circulară: ministerul se asigură de obiectivele aflate în sarcina sa",
+            "text": "Neclar cine constată faptele care nu privesc un client anume",
             "major": false,
-            "article": "art. 3 alin. (1)"
+            "article": "art. 10 alin. (2)–(3)"
           },
           {
-            "text": "Ministerul Transporturilor doar colaborează, deși porturile, aeroporturile și TEN-T țin de transporturi",
+            "text": "Sarcinile sunt împărțite între circa 20 de instituții, cu puține termene concrete",
             "major": false,
-            "article": "art. 2 alin. (1)"
+            "article": "art. 2–7"
           },
           {
-            "text": "Senatul nu a dezbătut proiectul; adoptat tacit, decizia revine Camerei Deputaților",
+            "text": "Nu stabilește ținte naționale proprii",
+            "major": false,
+            "article": "art. 2–7"
+          },
+          {
+            "text": "Nu prevede o sursă de finanțare pentru sarcinile instituțiilor",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Ministerul Energiei, punct unic de responsabilitate pentru aplicare și raportări către Comisie",
-            "major": false,
-            "article": "art. 2 alin. (1), (2) și (4)"
+            "text": "Introduce amenzi pentru operatorii care încalcă plata ad-hoc și transparența prețurilor",
+            "major": true,
+            "article": "art. 10"
           },
           {
-            "text": "ANRE primește atribuțiile din art. 15 alin. (3)-(4) AFIR, potrivit rolului său",
+            "text": "Ministerul Energiei rămâne autoritate competentă, ca în Legea 34/2017",
             "major": false,
-            "article": "art. 2 alin. (3)"
+            "article": "art. 2–7"
+          },
+          {
+            "text": "CNAIR administrează Punctul Național de Acces cu datele despre stații",
+            "major": false,
+            "article": "art. 2–7"
+          },
+          {
+            "text": "ICI București emite codurile de identificare ale operatorilor",
+            "major": false,
+            "article": "art. 2–7"
+          },
+          {
+            "text": "ANRE face evaluările privind rețeaua electrică cerute de regulament",
+            "major": false,
+            "article": "art. 2–7"
+          },
+          {
+            "text": "ANPC constată faptele când utilizatorul este persoană fizică",
+            "major": false,
+            "article": "art. 10 alin. (2)–(3)"
           }
         ],
         "partial": false
@@ -111,53 +157,89 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:21:40.025Z"
+      "basis": {
+        "a": "154362bc7503ab61",
+        "b": "84e33c01fa271a70",
+        "findings": "0fd50774be851006",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:21:12.392Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Nicio schimbare de fond: Camera a aprobat OUG 4/2026 fără amendamente, în forma de la Senat",
-      "summary": "Camera Deputaților a votat aceeași lege pe care Senatul o adoptase tacit: OUG 4/2026 este aprobată fără modificări. S-au schimbat doar camera care adoptă legea și formula de adoptare, deci riscurile pentru cetățeni și firme rămân aceleași.",
+      "headline": "Fără schimbări de fond: Camera a aprobat aceeași ordonanță, s-au schimbat doar camera și formula de adoptare",
+      "summary": "Inițial, Senatul a adoptat proiectul tacit. Acum Camera Deputaților l-a votat la 13 mai 2026. Ordonanța aprobată e aceeași, fără modificări, deci riscurile pentru cetățeni și firme rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nu se spune ce se întâmplă dacă ministerele nu colaborează sau nu dau date",
+            "text": "Amenzile se aplică abia după o HG fără termen, deci la dată imprevizibilă",
             "major": true,
-            "article": "art. 3 alin. (1)-(2)"
+            "article": "art. 12 alin. (4)"
           },
           {
-            "text": "Obligațiile sunt doar trimiteri la regulament, fără termene sau indicatori proprii",
-            "major": false,
-            "article": "art. 3 alin. (1)-(2)"
+            "text": "Aceeași faptă, încălcarea art. 7 din Regulament, are două plaje de amendă",
+            "major": true,
+            "article": "art. 10 alin. (1)"
           },
           {
-            "text": "Obiectivele pe moduri de transport sunt parafrazate și pot devia de la textul european",
+            "text": "Textul nu precizează cine este contravenientul sancționat",
+            "major": true,
+            "article": "art. 10"
+          },
+          {
+            "text": "Operatorilor de hidrogen li se cer obligații pentru reîncărcare electrică, inaplicabile",
+            "major": true,
+            "article": "art. 9 alin. (2)"
+          },
+          {
+            "text": "Unele obligații din art. 9 nu au sancțiune, iar unele sancțiuni nu au obligație",
+            "major": true,
+            "article": "art. 9, art. 10"
+          },
+          {
+            "text": "Cea mai mare amendă e pentru informare, nu pentru refuzul plății ad-hoc",
+            "major": true,
+            "article": "art. 10"
+          },
+          {
+            "text": "Controlul pentru clienți persoane juridice revine ANAF, fără competențe tehnice în domeniu",
             "major": false,
-            "article": "art. 3 alin. (2)"
+            "article": "art. 10"
+          },
+          {
+            "text": "Sarcinile sunt împărțite între circa 20 de instituții, cu puține termene concrete",
+            "major": false,
+            "article": "art. 2–4, art. 7"
+          },
+          {
+            "text": "Nu există ținte naționale proprii și nici sursă de finanțare",
+            "major": false,
+            "article": "art. 2–4, art. 7"
           }
         ],
         "good": [
           {
-            "text": "Ministerul Energiei este autoritatea unică pentru monitorizarea pieței și raportări",
-            "major": false,
-            "article": "art. 2 alin. (1), (2) și (4)"
+            "text": "Amenzi de 5.000–40.000 lei pentru plata ad-hoc, prețuri transparente și informare",
+            "major": true,
+            "article": "art. 9, art. 10"
           },
           {
-            "text": "ANRE primește atribuțiile de reglementare, coerent cu rolul său în rețelele electrice",
+            "text": "Ministerul Energiei este desemnat autoritate competentă pentru aplicarea Regulamentului",
             "major": false,
-            "article": "art. 2 alin. (3)"
+            "article": "art. 2"
           },
           {
-            "text": "Definițiile sunt preluate din regulament, fără să fie rescrise",
+            "text": "ANPC controlează respectarea drepturilor clienților persoane fizice",
             "major": false,
-            "article": "art. 1 alin. (2)"
+            "article": "art. 10"
           },
           {
-            "text": "Camera a votat legea ca for decizional, după adoptarea tacită de Senat",
+            "text": "ICI București este desemnat emitent al codurilor de identificare",
             "major": false,
-            "article": "articol unic"
+            "article": "art. 7"
           }
         ],
         "partial": false
@@ -169,7 +251,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:22:05.334Z"
+      "basis": {
+        "a": "84e33c01fa271a70",
+        "b": "9b33c89a797dae33",
+        "findings": "4210bf4a37415e6e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:22:04.015Z"
     }
   ]
 }

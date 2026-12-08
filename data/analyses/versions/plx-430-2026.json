@@ -1,37 +1,45 @@
 {
   "slug": "plx-430-2026",
   "billId": "PL-x 430/2026",
-  "updatedAt": "2026-10-29T13:09:43.889Z",
+  "updatedAt": "2026-11-30T19:29:31.928Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L304FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Statul împrumută primăriile ca să termine proiectele europene blocate",
-      "summaryTlDr": "Măsura e o plasă de siguranță utilă pentru primăriile mici care riscă să returneze bani europeni, iar dobânda e apropiată de cea de piață, deci nu e un cadou. Problemele țin de guvernanță: comunele și orașele nu au nicio limită, criteriile de împărțire a celor 2 mld. lei sunt lăsate unui ordin de ministru, iar textul se contrazice în privința municipiilor reședință de județ.",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Împrumuturi de la stat pentru primăriile care nu-și pot termina proiectele europene",
+      "summaryTlDr": "Măsura e utilă: deblochează proiecte europene din 2014-2020 rămase neterminate și reduce riscul ca primăriile să returneze banii UE. Are însă găuri de guvernanță: comunele și orașele pot lua sume nelimitate, împrumuturile sunt scoase de sub plafonul de îndatorare, iar textul nu spune după ce criterii se împart cele 2 miliarde și nu calculează impactul bugetar.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
+        "agy": 5,
+        "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/30/0/se483.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Împrumuturi de până la 2 miliarde lei de la Trezorerie pentru primăriile cu proiecte europene blocate",
-      "summaryTlDr": "Scopul e util: salvează proiecte europene rămase neterminate și reduce riscul ca primăriile să returneze bani UE. Textul e însă scris în grabă. Contrazice fișa și expunerea de motive, nu pune plafon pentru comune și orașe și lasă împărțirea celor 2 miliarde pe seama unui ordin al ministrului.",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Primăriile pot lua împrumuturi ieftine de la stat, până la 2 miliarde de lei, ca să termine proiectele europene blocate",
+      "summaryTlDr": "Scopul e util și urgent: salvează proiecte 2014-2020 care altfel ar obliga primăriile să returneze banii UE. Problema e că legea scoate comunele și orașele de sub orice plafon de îndatorare, fără limită pe UAT și fără criteriu de alocare, ceea ce slăbește disciplina fiscală într-un an de deficit excesiv.",
       "scores": {
-        "agy": 3,
+        "agy": 5,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,84 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat OUG 35/2026 fără modificări; problemele inițiale rămân aceleași",
-      "summary": "Senatul a aprobat ordonanța exact cum a dat-o Guvernul; s-au schimbat doar formulări tehnice ale legii de aprobare. Rămân comunele fără plafon, îndatorarea peste limita legală și oprirea banilor locali la neplată.",
+      "headline": "Senatul a aprobat ordonanța fără modificări de fond; comunele rămân fără plafon de împrumut",
+      "summary": "Senatul a aprobat ordonanța nr. 35/2026 fără nicio schimbare de fond. S-au adăugat doar data ordonanței și numărul Monitorului Oficial. Riscurile rămân: comune fără plafon de împrumut, derogări de la limita de îndatorare și sistarea fondurilor locale la neplată.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Comunele și orașele nu au plafon maxim de împrumut, spre deosebire de municipii",
+            "text": "Comunele și orașele nu au plafon maxim; câteva UAT pot epuiza 2 miliarde lei",
             "major": true,
-            "article": "art. 1 alin. (2) lit. e)"
+            "article": "art. 1 alin. (2) lit. e) pct. i)–ii) din OUG"
           },
           {
-            "text": "Textul include municipiile reședință de județ, deși fișa și expunerea spun că sunt excluse",
+            "text": "La neplată se sistează cote și echilibrare; iluminat, transport, școli pot rămâne nefinanțate",
             "major": true,
-            "article": "art. 1 alin. (2) lit. e)"
+            "article": "art. 1 alin. (10) din OUG"
           },
           {
-            "text": "UAT-urile se pot îndatora peste limita legală și peste plafoanele din Legea 42/2026",
+            "text": "Derogă de la limita de îndatorare și plafoanele Legii 42/2026, fără impact estimat",
             "major": true,
-            "article": "art. 1 alin. (1) și alin. (2) lit. c)-d)"
+            "article": "art. 1 alin. (1) și alin. (2) lit. c)–d) din OUG"
           },
           {
-            "text": "Neplata ratelor oprește cote din impozitul pe venit; alte servicii locale pot rămâne nefinanțate",
+            "text": "Niciun criteriu de alocare între solicitanți; totul e lăsat ordinului ministrului finanțelor",
             "major": true,
-            "article": "art. 1 alin. (10)"
+            "article": "art. 1 alin. (16) din OUG"
           },
           {
-            "text": "Nu se știe cum se împart cele 2 miliarde lei dacă cererile depășesc suma",
-            "major": true,
-            "article": "art. 1 alin. (16)"
-          },
-          {
-            "text": "Rate trimestriale egale din trimestrul următor, fără perioadă de grație",
+            "text": "Derogare nedeterminată de la „alte prevederi” privind plafoanele de finanțare",
             "major": false,
-            "article": "art. 1 alin. (6)"
+            "article": "art. 1 alin. (1) din OUG"
           },
           {
-            "text": "Mecanismul de acordare și documentele cerute sunt stabilite prin ordin al ministrului finanțelor",
+            "text": "Motivarea exclude reședințele de județ, dar textul le dă plafon de 30 mil. lei",
             "major": false,
-            "article": "art. 1 alin. (16)"
-          },
-          {
-            "text": "Nu există obligația de a publica lista împrumuturilor aprobate",
-            "major": false,
-            "article": "art. 1 alin. (16)"
+            "article": "art. 1 alin. (2) lit. e) pct. iv) din OUG"
           }
         ],
         "good": [
           {
-            "text": "Salariile, drepturile persoanelor cu handicap și protecția copilului rămân finanțate la neplată",
+            "text": "Împrumuturi din Trezorerie pentru accelerarea absorbției fondurilor europene de către UAT",
             "major": true,
-            "article": "art. 1 alin. (10)"
+            "article": "art. 1 din OUG"
           },
           {
-            "text": "Municipiile, reședințele de județ, sectoarele și județele au plafoane maxime de 20-35 mil. lei",
+            "text": "Salariile, drepturile persoanelor cu handicap și protecția copilului nu pot fi sistate",
             "major": true,
-            "article": "art. 1 alin. (2) lit. e)"
+            "article": "art. 1 alin. (10) din OUG"
           },
           {
-            "text": "Suma totală a împrumuturilor din Trezorerie este limitată la 2 miliarde lei",
+            "text": "Plafoane maxime pentru municipii, reședințe de județ, sectoare și județe, total 2 miliarde lei",
             "major": true,
-            "article": null
-          },
-          {
-            "text": "Împrumuturile ajută UAT-urile să folosească mai repede fondurile europene nerambursabile",
-            "major": true,
-            "article": null
+            "article": "art. 1 alin. (2) lit. e) din OUG"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 4,
+        "added": 5,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:08:23.760Z"
+      "schema": 4,
+      "basis": {
+        "a": "a32f0e26a27719c6",
+        "b": "5b9cfe32f465cc2a",
+        "findings": "cc24ca6a2682dce4",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:54:00.302Z"
     }
   ]
 }

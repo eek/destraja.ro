@@ -1,104 +1,111 @@
 {
   "slug": "plx-215-2026",
   "billId": "PL-x 215/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-23T09:49:49.963Z",
-  "inputHash": "6b26ae04179f",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:36:25.576Z",
+  "inputHash": "c39f56c3a4c1",
   "riskScore": 5.3,
-  "summary": "O transpunere europeană necesară pentru transparența financiară, stricată de amendamente nefundamentate privind firmele listate și campanii media forțate.",
+  "input": {
+    "textChars": 36336,
+    "memoChars": 60000,
+    "baseline": {
+      "file": "data/baseline/plx-215-2026.json",
+      "key": "02bab598733415cd",
+      "articlesShown": 8,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă pentru transparența financiară și protejarea acționarilor, cu probleme concentrate în campaniile obligatorii și în restrângerea ambiguă a garanțiilor pentru dobândirea acțiunilor proprii.",
   "good": [
     {
-      "text": "Desemnează BNR, ASF și CNSM să centralizeze din 2030 rapoartele financiare publice în portalul european ESAP, crescând transparența și evitând sancțiuni UE.",
-      "article": "art. I–VI și art. VIII",
+      "text": "Din 2030, informațiile financiare deja publice devin accesibile prin ESAP, în formate prelucrabile și cu identificatori comuni, ajutând investitorii să găsească și să compare datele.",
+      "article": "art. I–VI și VIII",
       "quote": "entitățile reglementate transmit în același timp informațiile respective organismului de colectare menționat la alin.(4) pentru a fi puse la dispoziție în punctul unic de acces european ESAP",
       "weight": 3
     },
     {
-      "text": "Extinde sancțiunile existente asupra firmelor financiare și emitenților care nu transmit la timp sau transmit greșit datele destinate portalului european ESAP.",
-      "article": "art. I pct. 2 și art. V pct. 2",
+      "text": "Înlocuiește prescripția de trei ani cu imprescriptibilitatea sumelor pentru fracțiuni de acțiuni, protejând acționarii care află târziu că au bani de primit.",
+      "article": "art. VII pct. 2 – art. 91 alin. (5)",
+      "quote": "sumele datorate acționarilor ca urmare a compensării fracțiunilor de acțiuni nu sunt prescriptibile",
+      "lawQuote": "sumele datorate acționarilor ca urmare a compensării fracțiunilor de acțiuni se prescriu în termenul general de prescripție de 3 ani.",
+      "weight": 3
+    },
+    {
+      "text": "Depozitarul Central și emitenții trebuie să coopereze pentru actualizarea datelor deținătorilor din privatizarea în masă, facilitând contactarea titularilor și plata sumelor cuvenite.",
+      "article": "art. VII pct. 5 – art. 91¹; art. IX",
+      "quote": "Depozitarul Central cooperează cu emitenții în scopul actualizării periodice a datelor de identificare ale deținătorilor de instrumente financiare",
+      "weight": 2
+    },
+    {
+      "text": "Impune campanii prin care acționarii din privatizarea în masă pot afla despre operațiuni care le afectează acțiunile, inclusiv prin radio și televiziune, accesibile persoanelor fără internet.",
+      "article": "art. VII pct. 3 – art. 91 alin. (5¹) și (5²)",
+      "quote": "derulează campanii naționale de informare a acționarilor privind respectivul eveniment corporativ.",
+      "weight": 2
+    },
+    {
+      "text": "Extinde sancțiunile sectoriale existente la încălcarea raportării ESAP, făcând obligația efectivă; la obligațiunile garantate rămân aplicabile proporționalitatea, audierea și contestarea.",
+      "article": "art. I pct. 2 – art. 46; art. V pct. 2 – art. 48 alin. (2) lit. l)",
       "quote": "Pentru scopurile supravegherii suplimentare și pentru nerespectarea obligațiilor prevăzute la art.24², autoritățile competente pot aplica entităților reglementate aflate sub supravegherea lor oricare dintre măsurile sau sancțiunile prevăzute de regulile sectoriale",
+      "lawQuote": "Pentru scopurile supravegherii suplimentare, autoritățile competente pot aplica entităților reglementate aflate sub supravegherea lor oricare dintre măsurile sau sancțiunile prevăzute de regulile sectoriale, care se aplică în mod corespunzător.",
       "weight": 2
-    },
-    {
-      "text": "Elimină termenul de prescripție pentru banii datorați acționarilor din compensarea fracțiunilor de acțiuni, protejând economiile micilor investitori.",
-      "article": "art. VII pct. 2",
-      "quote": "rezultă fracțiuni de acțiuni, sumele datorate acționarilor ca urmare a compensării fracțiunilor de acțiuni nu sunt prescriptibile",
-      "weight": 2
-    },
-    {
-      "text": "Obligă Depozitarul Central să coopereze cu firmele listate pentru actualizarea datelor acționarilor din privatizarea în masă, ajutându-i să își primească drepturile.",
-      "article": "art. VII pct. 5",
-      "quote": "Depozitarul Central cooperează cu emitenții în scopul actualizării periodice a datelor de identificare ale deținătorilor de instrumente financiare înregistrate în Secțiunea 1 - dețineri provenite din Programul de Privatizare în Masă",
-      "weight": 2
-    },
-    {
-      "text": "Stabilește că firmele listate pot trece la informarea electronică a acționarilor doar prin votul adunării generale și conform regulilor ASF.",
-      "article": "art. VII pct. 1",
-      "quote": "Emitenții pot utiliza calea electronică pentru transmiterea de informații acționarilor, numai în măsura în care această decizie este luată în cadrul adunării generale și sunt îndeplinite condițiile prevăzute în reglementările A.S.F.",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Obligă orice firmă listată cu acționari din privatizarea în masă să cumpere campanii naționale exclusiv la TVR și radioul public, fără prag de cost sau dimensiune.",
-      "article": "art. VII pct. 3 (art. 91 alin. (5¹))",
-      "quote": "de comunicate audio, video și materiale grafice prin intermediul serviciilor publice de televiziune și radiodifuziune, cu acoperire națională.",
+      "text": "Restrânge trimiterea pentru acțiunile proprii la plafon și sursa plății, riscând ocolirea autorizării specifice și a condiției acțiunilor integral plătite; adunarea extraordinară aprobă în continuare consolidarea.",
+      "article": "art. VII pct. 4 – art. 91 alin. (8)",
+      "quote": "consolidarea valorii nominale a acțiunilor este permisă numai sub condiția îndeplinirii cerințelor prevăzute la art.103¹ alin.(1) lit.b) și d) din Legea nr.31/1990",
+      "lawQuote": "consolidarea valorii nominale a acțiunilor este permisă numai sub condiția îndeplinirii cerințelor prevăzute de Legea nr. 31/1990, republicată, cu modificările și completările ulterioare.",
       "weight": 3
     },
     {
-      "text": "Impune un termen imposibil: campania zilnică la ore de vârf pe TVR și radio trebuie să înceapă chiar a doua zi după aprobarea operațiunii, fără a clarifica sancțiunile.",
-      "article": "art. VII pct. 3 (art. 91 alin. (5¹))",
+      "text": "Pentru fracțiuni de acțiuni, emitentul cu acționari PPM trebuie să înceapă a doua zi campanii zilnice la TV și radioul public, la ore de vârf, minimum două săptămâni: obligație rigidă, fără praguri sau costuri clarificate.",
+      "article": "art. VII pct. 3 – art. 91 alin. (5¹)",
       "quote": "Campania națională va fi realizată prin difuzarea zilnică, la ore de maximă audiență, pe o perioadă de minimum 2 săptămâni începând cu ziua ulterioară datei aprobării evenimentului corporativ de către organul statutar al emitentului",
       "weight": 3
     },
     {
-      "text": "Obligă CNA, instituție fără atribuții pe piața de capital, și ASF să facă campanii naționale de informare, fără sursă de finanțare, buget sau reguli clare.",
-      "article": "art. VII pct. 3 (art. 91 alin. (5²))",
-      "quote": "Autoritatea de Supraveghere Financiară și Consiliul Național al Audiovizualului desfășoară campanii de informare publică a acționarilor care au beneficiat de programul de privatizare în masă derulat în anii 1990, precum și campanii naționale de informare privind evenimente corporative.",
+      "text": "ASF și CNA trebuie să organizeze campanii fără frecvență, conținut, responsabilități sau finanțare precizate; sarcina dată regulatorului audiovizual poate genera cheltuieli publice nefundamentate și suprapuneri.",
+      "article": "art. VII pct. 3 – art. 91 alin. (5²)",
+      "quote": "Autoritatea de Supraveghere Financiară și Consiliul Național al Audiovizualului desfășoară campanii de informare publică a acționarilor",
       "weight": 2
     },
     {
-      "text": "La consolidarea acțiunilor, restrânge condițiile din Legea societăților la doar două litere, riscând să elimine autorizarea specifică și cerința acțiunilor achitate integral.",
-      "article": "art. VII pct. 4 (art. 91 alin. (8))",
-      "quote": "consolidarea valorii nominale a acțiunilor este permisă numai sub condiția îndeplinirii cerințelor prevăzute la art.103¹ alin.(1) lit.b) și d) din Legea nr.31/1990, republicată, cu modificările și completările ulterioare.",
-      "weight": 2
-    },
-    {
-      "text": "Trimite greșit la art. VII pct. 4 (consolidarea acțiunilor) în loc de pct. 5 (acționarii din privatizarea în masă), făcând neclară obligația ASF și a Depozitarului Central.",
-      "article": "art. IX",
-      "quote": "Autoritatea de Supraveghere Financiară împreună cu Depozitarul Central elaborază un plan cuprinzând mecanismele pentru actualizarea datelor de identificare a deținătorilor de instrumente financiare prevăzuți la art.VII, pct.4.",
-      "weight": 2
-    },
-    {
-      "text": "Formulează absurd că «acțiunile» au drept de proprietate, confundă proprietatea cu o datorie în bani și nu clarifică dacă regula se aplică sumelor deja aflate în prescripție.",
-      "article": "art. VII pct. 2 (art. 91 alin. (5))",
+      "text": "Imprescriptibilitatea nu are reguli tranzitorii, iar justificarea confundă creanța bănească cu proprietatea asupra acțiunilor; aplicarea la termenele începute poate genera litigii, fără reactivarea automată a creanțelor prescrise.",
+      "article": "art. VII pct. 2 – art. 91 alin. (5)",
       "quote": "sumele datorate acționarilor ca urmare a compensării fracțiunilor de acțiuni nu sunt prescriptibile, acțiunile având asupra lor drept de proprietate.",
+      "lawQuote": "sumele datorate acționarilor ca urmare a compensării fracțiunilor de acțiuni se prescriu în termenul general de prescripție de 3 ani.",
       "weight": 2
     },
     {
-      "text": "Adaugă obligații costisitoare pentru firme și instituții publice fără nicio justificare sau analiză de impact în expunerea de motive, care tratează doar directiva ESAP.",
-      "article": "art. VII și art. IX",
-      "quote": null,
-      "weight": 2
+      "text": "Actualizarea datelor este doar periodică, iar cele 90 de zile privesc elaborarea planului; lipsesc termenele pentru efectuarea actualizărilor, ceea ce poate întârzia identificarea și informarea titularilor.",
+      "article": "art. VII pct. 5 – art. 91¹; art. IX",
+      "quote": "În termen de 90 de zile de la intrarea în vigoare a prezentei legi, Autoritatea de Supraveghere Financiară împreună cu Depozitarul Central elaborază un plan",
+      "weight": 1
+    },
+    {
+      "text": "Art. IX trimite la pct. 4, despre consolidare, deși planul privește deținătorii din pct. 5; eroarea face neclară identificarea persoanelor ale căror date trebuie actualizate.",
+      "article": "art. IX – trimiterea la art. VII pct. 4",
+      "quote": "un plan cuprinzând mecanismele pentru actualizarea datelor de identificare a deținătorilor de instrumente financiare prevăzuți la art.VII, pct.4.",
+      "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea art. VII pct. 3 și 4 (campaniile obligatorii la TVR/radio/CNA și limitarea garanțiilor la consolidare), alături de corectarea erorilor de redactare și trimitere din art. VII pct. 2 și art. IX.",
+    "text": "Rescrieți art. VII pct. 3 cu informări proporționale, termene realizabile, canale flexibile și finanțare clară și păstrați la pct. 4 toate garanțiile dobândirii acțiunilor proprii; rămân de clarificat prescripția și aplicarea actualizării datelor.",
     "removes": [
       0,
       1,
-      2,
-      3,
-      4,
-      5
+      2
     ],
-    "levelAfter": "green",
+    "levelAfter": "yellow",
     "scoreAfter": 2
   },
   "quotes": {
     "checked": 11,
-    "verified": 11
+    "verified": 11,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

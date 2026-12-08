@@ -1,97 +1,94 @@
 {
   "slug": "plx-684-2026",
   "billId": "Pl-x 684/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:35:27.686Z",
-  "inputHash": "b51eb806faa4",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:07:16.316Z",
+  "inputHash": "64807f24156c",
   "riskScore": 2,
-  "summary": "O lege utilă și cu risc mic, a cărei singură prevedere e scrisă neglijent și lasă girofarul pe prea multe mașini, prea mult timp.",
+  "input": {
+    "textChars": 1725,
+    "memoChars": 6826,
+    "baseline": {
+      "file": "data/baseline/plx-684-2026.json",
+      "key": "b22268c3a679da6a",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O extindere utilă a avertizării rutiere pentru asistența socială, cu neclarități reparabile privind vehiculele eligibile și condițiile de folosire.",
   "good": [
     {
-      "text": "Mașinile echipelor sociale de stradă pot folosi girofar galben, ca să fie văzute când opresc noaptea pe marginea drumului; asta îi protejează pe angajați și pe oamenii ajutați.",
+      "text": "Adaugă vehiculele furnizorilor sociali eligibili la cele autorizate pentru lumină galbenă și, prin regula existentă, panouri cu mesaje, sporind posibilitățile de avertizare și protejare a echipelor și beneficiarilor.",
       "article": "art. unic pct. 1",
-      "quote": "autovehiculele aparținând furnizorilor de servicii sociale acreditați, potrivit legii, care desfășoară activități de asistență socială stradală sau servicii mobile de intervenție în regim de urgență",
+      "quote": "precum și autovehiculele aparținând furnizorilor de servicii sociale acreditați, potrivit legii, care desfășoară activități de asistență socială stradală sau servicii mobile de intervenție în regim de urgență",
+      "lawQuote": "Pe autovehiculele aparținând poliției și pe cele prevăzute la alin. (2) lit. c) pot fi instalate și dispozitive luminoase cu mesaje variabile, destinate participanților la trafic.",
       "weight": 3
     },
     {
-      "text": "Dreptul e dat doar furnizorilor acreditați potrivit legii, nu oricărei asociații care se declară socială, ceea ce limitează abuzurile.",
+      "text": "Extinde numai avertizarea galbenă, fără să acorde prioritate, sirene, trecere pe roșu sau oprire oriunde. Rămân aplicabile certificarea ori omologarea dispozitivelor și regulile existente de utilizare.",
       "article": "art. unic pct. 1",
       "quote": "precum și autovehiculele aparținând furnizorilor de servicii sociale acreditați, potrivit legii",
+      "lawQuote": "Mijloacele speciale de avertizare, luminoase sau sonore, se certifică sau se omologhează de autoritatea competentă, potrivit legii. Condițiile de utilizare a acestora se stabilesc prin regulament.",
       "weight": 2
     },
     {
-      "text": "Mașinile intră la lumina galbenă, nu la albastră sau roșie: nu primesc prioritate în trafic, doar îi avertizează pe ceilalți șoferi să fie atenți.",
+      "text": "Cere acreditarea furnizorului și desfășurarea activităților indicate, introducând un filtru de eligibilitate care împiedică accesul oricărui operator la avertizarea galbenă.",
       "article": "art. unic pct. 1",
-      "quote": "c) pentru lumina galbenă - autovehiculele cu mase și/sau dimensiuni de gabarit depășite ori care însoțesc asemenea vehicule",
+      "quote": "furnizorilor de servicii sociale acreditați, potrivit legii, care desfășoară activități de asistență socială stradală sau servicii mobile de intervenție în regim de urgență",
       "weight": 2
     },
     {
-      "text": "Nu apar obligații, taxe sau amenzi noi pentru cetățeni ori firme; montarea girofarului rămâne o alegere a furnizorului.",
+      "text": "Permite dotarea fără să o impună: furnizorii pot decide dacă suportă costurile. Proiectul nu introduce taxe, sancțiuni sau cheltuieli obligatorii pentru bugetele publice.",
       "article": "art. unic pct. 1",
-      "quote": null,
+      "quote": "precum și autovehiculele aparținând furnizorilor de servicii sociale acreditați, potrivit legii",
+      "lawQuote": "Sunt autorizate să utilizeze semnale speciale de avertizare luminoase:",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "„Care desfășoară” se poate lega de furnizor, nu de mașină: un DGASPC sau un ONG mare cu o singură echipă de stradă ar putea pune girofar pe toate mașinile sale.",
+      "text": "Lista actuală nu are aici limită de program. Poziția noii condiții poate supune acestei limite toate categoriile, inclusiv transporturile agabaritice sau periculoase, făcând incert dreptul lor de avertizare.",
       "article": "art. unic pct. 1",
-      "quote": "furnizorilor de servicii sociale acreditați, potrivit legii, care desfășoară activități de asistență socială stradală",
+      "quote": "activități de asistență socială stradală sau servicii mobile de intervenție în regim de urgență, în timpul programului de lucru.",
+      "lawQuote": "precum și tractoarele care tractează utilajele agricole și tehnologice cu dimensiuni de gabarit depășite.",
       "weight": 2
     },
     {
-      "text": "„În timpul programului de lucru” e vag și îl stabilește chiar furnizorul: girofarul poate merge la orice drum de rutină, nu doar când echipa intervine sau stă pe carosabil.",
+      "text": "Programul de lucru nu dovedește o intervenție: formularea poate acoperi deplasări obișnuite și vehicule folosite pentru alte sarcini, iar intervențiile în afara programului declarat rămân neclar acoperite.",
       "article": "art. unic pct. 1",
-      "quote": "servicii mobile de intervenție în regim de urgență, în timpul programului de lucru",
+      "quote": "servicii mobile de intervenție în regim de urgență, în timpul programului de lucru.",
       "weight": 2
     },
     {
-      "text": "„Servicii mobile de intervenție în regim de urgență” nu e definit, iar prin „sau” nu cere muncă în stradă, așa că poate cuprinde multe alte servicii sociale.",
+      "text": "Dreptul nu este legat expres de licența serviciului social concret, iar „servicii mobile de intervenție” poate fi interpretat prea larg. Acreditarea furnizorului nu identifică singură serviciul eligibil.",
       "article": "art. unic pct. 1",
-      "quote": "care desfășoară activități de asistență socială stradală sau servicii mobile de intervenție în regim de urgență",
+      "quote": "furnizorilor de servicii sociale acreditați, potrivit legii, care desfășoară activități de asistență socială stradală sau servicii mobile de intervenție în regim de urgență",
       "weight": 2
     },
     {
-      "text": "„Aparținând” înseamnă proprietate: mașinile în leasing, închiriate sau în comodat, des folosite de ONG-uri, rămân pe dinafară la control. „Utilizate de” ar fi mai corect.",
-      "article": "art. unic pct. 1",
-      "quote": "precum și autovehiculele aparținând furnizorilor de servicii sociale acreditați",
-      "weight": 2
-    },
-    {
-      "text": "Limita de timp stă la finalul întregii liste și poate fi citită ca valabilă și pentru deszăpezire, tractări sau transporturi agabaritice, restrângându-le fără motiv.",
-      "article": "art. unic pct. 1",
-      "quote": "curățeniei străzilor, deszăpezirii sau tractării, transportului și depanării autovehiculelor rămase în pană sau avariate",
-      "weight": 1
-    },
-    {
-      "text": "Se cere doar acreditarea furnizorului, nu și licența serviciului de stradă, deși Legea 197/2012 le tratează separat.",
+      "text": "Termenul „aparținând” poate genera interpretări diferite pentru vehiculele folosite în leasing, închiriere sau comodat, deși acestea pot servi aceleași intervenții sociale.",
       "article": "art. unic pct. 1",
       "quote": "autovehiculele aparținând furnizorilor de servicii sociale acreditați, potrivit legii",
-      "weight": 1
-    },
-    {
-      "text": "Expunerea spune că nu costă bugetul, dar furnizorii publici, ca DGASPC-urile, ar plăti girofarele tot din bani publici; costul e mic și opțional.",
-      "article": "expunerea de motive, pct. 6",
-      "quote": null,
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Folosiți „utilizate legal de” în loc de „aparținând”, limitați dreptul la mașinile alocate serviciilor licențiate de stradă sau urgență, definite clar, și înlocuiți „în timpul programului de lucru” cu „numai pe durata intervenției”, valabil doar pentru această categorie.",
+    "text": "Formulați separat noua categorie, vizând vehiculele deținute legal de furnizori acreditați și folosite pentru servicii sociale stradale sau mobile licențiate potrivit legii, numai pe durata intervenției și a deplasărilor necesare acesteia, indiferent de oră.",
     "removes": [
       0,
       1,
       2,
-      3,
-      4,
-      5
+      3
     ],
     "levelAfter": "green",
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

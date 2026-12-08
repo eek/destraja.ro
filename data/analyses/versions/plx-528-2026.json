@@ -1,7 +1,7 @@
 {
   "slug": "plx-528-2026",
   "billId": "PL-x 528/2026",
-  "updatedAt": "2026-11-19T09:28:44.149Z",
+  "updatedAt": "2026-11-30T19:38:21.655Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L457FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Statul cumpără gaz din Marea Neagră pe 7 ani (cca. 12,8 mld. lei) și amână plata capitalului pentru Banca de Dezvoltare",
-      "summaryTlDr": "Legea pare tehnică, dar lasă Guvernul să angajeze aproape 13 miliarde de lei pe 7 ani printr-un simplu memorandum, fără plafon în lege și fără control parlamentar efectiv. Prorogarea pentru BID e benignă, însă redactarea e neglijentă.",
+      "plainTitle": "Bani pe 7 ani pentru gazul cumpărat de stat din Neptun Deep și amânarea capitalului BID",
+      "summaryTlDr": "Legea pare tehnică, dar una dintre cele două măsuri deschide un angajament de circa 12,8 miliarde lei pe 7 ani. Textul legii nu are plafon și nu arată sursa banilor, iar suma e lăsată unui memorandum nepublicat. Amânarea plății către BID e utilă, însă noua dată riscă să depășească termenul-limită al PNRR.",
       "scores": {
-        "agy": 6,
-        "claude": 4,
+        "agy": 7,
+        "claude": 5,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/20/8/se528.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
+      "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Statul cumpără gaz Neptun Deep pe 7 ani (~12,8 mld. lei), iar plata capitalului BID se amână până la 30 septembrie",
-      "summaryTlDr": "Este o lege bugetar-tehnică, fără taxe sau sancțiuni pentru cetățeni. Totuși, autorizează un angajament multianual de circa 12,8 miliarde lei fără niciun plafon înscris în lege și lasă cuantumul în întregime la decizia Guvernului.",
+      "plainTitle": "Statul primește undă verde pentru un contract de gaze de circa 12,8 miliarde lei și amână plata către BID",
+      "summaryTlDr": "Legea e scurtă și tehnică, dar permite un angajament de circa 12,8 miliarde lei pe 7 ani fără niciun plafon scris în ea, iar suma o fixează Guvernul. Amânarea plății către BID e benignă, însă vine după ce vechiul termen expirase.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?cd528_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
+      "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Statul își face loc în buget să cumpere gaz offshore pentru rezerve, iar plata PNRR către BID se amână cu 3 luni",
-      "summaryTlDr": "Lege tehnică, fără taxe, sancțiuni sau birocrație pentru cetățeni și firme. Problema este că permite Guvernului să angajeze statul pe 7 ani pentru gaze în valoare de circa 12,8 mld. lei fără ca legea să fixeze vreun plafon. Scopurile sunt legitime: rezerve strategice din gazul offshore și bani PNRR pentru BID. Slab este controlul parlamentar asupra unei sume foarte mari.",
+      "plainTitle": "Statul își dă voie să cumpere gaz din Marea Neagră pe 7 ani și amână plata capitalului pentru BID",
+      "summaryTlDr": "Lege scurtă și în mare parte tehnică, dar dă Guvernului mână liberă, fără plafon scris în lege, pentru angajamente multianuale de circa 12,8 miliarde lei. A doua măsură prelungește un termen care expirase deja când legea a fost adoptată.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,12 +65,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Plafonul pentru achizițiile ANRSPS se aprobă prin hotărâre publicată, nu prin memorandum",
-      "summary": "Inițial, Guvernul aproba nivelul creditelor de angajament ale ANRSPS printr-un memorandum. Acum îl aprobă prin hotărâre, care se publică și poate fi atacată în instanță. Modificările bugetului trebuie să rămână în limita acestei hotărâri. Suma tot nu e fixată prin lege.",
+      "headline": "Suma pentru gazele cumpărate de stat se aprobă prin hotărâre de Guvern, nu prin memorandum",
+      "summary": "Inițial, Guvernul aproba suma pentru contractele de gaze printr-un memorandum nepublicat. Acum o aprobă prin hotărâre, care se publică și poate fi atacată în instanță. Legea tot nu fixează un plafon pentru cele circa 12,79 mld. lei.",
       "changes": [
         {
-          "title": "Hotărâre de Guvern în loc de memorandum",
-          "text": "La art. I alin. (1), nivelul creditelor de angajament se aprobă acum prin hotărâre de Guvern inițiată de SGG. Hotărârea se publică în Monitorul Oficial și poate fi controlată în contencios.",
+          "title": "Suma pentru gaze, aprobată prin hotărâre, nu memorandum",
+          "text": "Art. I alin. (1): suma pentru gazele cumpărate se aprobă prin hotărâre de Guvern inițiată de SGG, nu prin memorandum al ANRSPS. Hotărârea se publică și poate fi atacată în instanță; plafonul tot lipsește.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. I alin. (1)",
@@ -74,22 +80,22 @@
           "afterAbsent": false
         },
         {
-          "title": "Modificările bugetului ANRSPS, limitate de hotărâre",
-          "text": "La art. I alin. (2), ordonatorul principal își poate modifica anexele bugetului doar în limita stabilită prin hotărârea de Guvern. Inițial, textul nu prevedea nicio limită.",
+          "title": "Modificările din buget, limitate la suma din hotărâre",
+          "text": "Art. I alin. (2): modificările pe care ANRSPS le face în celelalte anexe ale bugetului propriu trebuie să rămână în limita stabilită prin hotărârea de Guvern.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. I alin. (2)",
-          "before": "să le comunice Ministerului Finanțelor în termen de 10 zile de la efectuarea acestora.",
-          "after": "să le comunice Ministerului Finanțelor în termen de 10 zile de la efectuarea acestora, în limita stabilită potrivit hotărârii prevăzute la alin. (1).",
+          "before": "(2) Se autorizează ordonatorul principal de credite să introducă modificările corespunzătoare în celelalte anexe la bugetul propriu și să le comunice Ministerului Finanțelor în termen de 10 zile de la efectuarea acestora.",
+          "after": "(2) Se autorizează ordonatorul principal de credite să introducă modificările corespunzătoare în celelalte anexe la bugetul propriu și să le comunice Ministerului Finanțelor în termen de 10 zile de la efectuarea acestora, în limita stabilită potrivit hotărârii prevăzute la alin. (1).",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "A dispărut articolul general despre scopul legii",
-          "text": "Articolul introductiv despre scopul măsurilor fiscal-bugetare a fost scos, odată cu împărțirea pe capitole. Nu are efect de fond.",
+          "title": "Scos articolul general despre scopul legii",
+          "text": "A dispărut articolul introductiv care descria scopul legii (măsuri fiscal-bugetare, sustenabilitatea finanțelor). Nu avea efect concret, deci nu schimbă nimic pentru cetățeni.",
           "effect": "neutru",
           "major": false,
-          "article": null,
+          "article": "art. I din Cap. I",
           "before": "Art. I. – Prezenta lege instituie unele măsuri fiscal-bugetare, precum și măsuri pentru modificarea și completarea unor propuneri legislative, în scopul consolidării sustenabilității finanțelor publice",
           "after": null,
           "beforeAbsent": false,
@@ -99,46 +105,56 @@
       "remaining": {
         "problems": [
           {
-            "text": "Legea nu fixează plafonul creditelor de angajament (cca 12,79 mld. lei); îl stabilește Guvernul",
+            "text": "Legea nu fixează un plafon; expunerea estimează circa 12,79 mld. lei pentru gaze",
             "major": true,
             "article": "art. I alin. (1)"
           },
           {
-            "text": "Contractele multianuale angajează bugetele pe 7 ani, inclusiv ale viitoarelor legislaturi",
+            "text": "Contractele multianuale leagă bugetele 2027–2033, fără ca Parlamentul să voteze suma",
             "major": true,
             "article": "art. I alin. (3)"
           },
           {
-            "text": "Lipsesc reguli privind valorificarea gazului, pierderile și raportarea către Parlament",
+            "text": "Nu se arată sursa de finanțare cerută de art. 138 alin. (5) din Constituție",
             "major": true,
             "article": "art. I alin. (3)"
           },
           {
-            "text": "Ordonatorul își modifică singur anexele; Ministerul Finanțelor e informat abia ulterior",
-            "major": false,
-            "article": "art. I alin. (2)"
+            "text": "Nu se spune dacă gazele se stochează sau se revând, și la ce preț",
+            "major": true,
+            "article": "art. I"
           },
           {
-            "text": "Termenul pentru BID, normă autonomă fără modificarea art. 67 din Legea 43/2026",
+            "text": "Prețul fix în euro nu e comparat cu piața; riscul valutar nediscutat",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Durata de 7 ani a contractelor nu este justificată",
             "major": false,
-            "article": "art. II"
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Plafonul se aprobă prin hotărâre publicată, care poate fi atacată în contencios",
+            "text": "Suma se aprobă prin hotărâre de Guvern, publicată și atacabilă în instanță",
             "major": false,
             "article": "art. I alin. (1)"
           },
           {
-            "text": "Modificările anexelor bugetare trebuie să rămână în limita stabilită prin hotărâre",
+            "text": "Modificările din anexele bugetului rămân în limita stabilită prin hotărâre",
             "major": false,
             "article": "art. I alin. (2)"
           },
           {
-            "text": "Prelungirea termenului pentru vărsămintele la BID nu are efect bugetar",
+            "text": "Autorizarea de a introduce creditele în buget e dată doar pentru 2026",
             "major": false,
-            "article": "art. II"
+            "article": "art. I alin. (1)"
+          },
+          {
+            "text": "Ministerul Finanțelor e anunțat în 10 zile de modificările bugetare",
+            "major": false,
+            "article": "art. I alin. (2)"
           }
         ],
         "partial": false
@@ -150,63 +166,64 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-19T09:28:27.162Z"
+      "basis": {
+        "a": "514388fc539ab79a",
+        "b": "585a22c612eb3552",
+        "findings": "7d741a3e965729a4",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:02:21.521Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adoptat textul Senatului fără modificări de fond; s-au schimbat doar antetul, data și semnătura",
-      "summary": "Acum textul este identic ca fond cu cel adoptat de Senat. Diferă doar camera care adoptă, data ședinței (31 iulie în loc de 30 iulie 2026) și semnătura președintelui. Riscurile și garanțiile proiectului rămân aceleași.",
+      "headline": "Camera a votat textul Senatului fără nicio schimbare de fond",
+      "summary": "Camera Deputaților a adoptat același text ca Senatul. Diferă doar antetul, data ședinței și semnătura. Riscurile rămân: Guvernul fixează singur suma pentru achiziția de gaz, iar contractele pe 7 ani leagă bugetele viitoare fără vot în Parlament.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Legea nu fixează un plafon pentru creditele de angajament; Guvernul îl stabilește prin hotărâre",
+            "text": "Suma creditelor de angajament nu are plafon în lege, o fixează Guvernul",
             "major": true,
             "article": "art. I alin. (1)"
           },
           {
-            "text": "Contractele multianuale angajează bugetele pe circa 7 ani, inclusiv ale viitoarelor legislaturi",
+            "text": "Contracte multianuale pe 7 ani leagă bugetele viitoare fără vot în Parlament",
             "major": true,
             "article": "art. I alin. (3)"
           },
           {
-            "text": "Plățile anuale și sursa lor de finanțare nu sunt prevăzute în lege",
+            "text": "Costul real e mai mare: estimarea de 12,79 miliarde lei exclude TVA și accize",
+            "major": true,
+            "article": "art. I alin. (1)"
+          },
+          {
+            "text": "Prețul gazului și cursul valutar apar doar în expunere; riscul rămâne la stat",
             "major": true,
             "article": "art. I alin. (3)"
           },
           {
-            "text": "Lipsesc reguli privind valorificarea gazului, pierderile și raportările periodice către Parlament",
-            "major": false,
-            "article": "art. I alin. (3)"
+            "text": "Lipsesc destinația celor 49,9 TWh, comparația cu piața și justificarea celor 7 ani",
+            "major": true,
+            "article": null
           },
           {
-            "text": "Noul termen nu modifică expres art. 67 alin. (3) din Legea 43/2026",
+            "text": "Ordonatorul principal de credite nu e numit explicit în text",
             "major": false,
-            "article": "art. II"
-          },
-          {
-            "text": "Termenul inițial expirase la adoptare, deci e repunere în termen, nu prorogare",
-            "major": false,
-            "article": "art. II"
+            "article": "art. I alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Nivelul creditelor se aprobă prin hotărâre de Guvern publicată, atacabilă în contencios",
+            "text": "Suma se aprobă prin hotărâre de Guvern publicată, care poate fi atacată în instanță",
             "major": false,
             "article": "art. I alin. (1)"
           },
           {
-            "text": "Modificările bugetare trebuie comunicate Ministerului Finanțelor în termen de 10 zile",
+            "text": "Modificările bugetului se comunică Ministerului Finanțelor în termen de 10 zile",
             "major": false,
             "article": "art. I alin. (2)"
-          },
-          {
-            "text": "Suma și destinația vărsămintelor la capitalul BID rămân neschimbate",
-            "major": false,
-            "article": "art. II"
           }
         ],
         "partial": false
@@ -218,7 +235,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-19T09:28:44.149Z"
+      "basis": {
+        "a": "585a22c612eb3552",
+        "b": "505bc1038983ab4d",
+        "findings": "4bb7bdc33abc94d0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:02:45.677Z"
     }
   ]
 }

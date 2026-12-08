@@ -1,112 +1,88 @@
 {
   "slug": "plx-498-2026",
   "billId": "PL-x 498/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:04:59.746Z",
-  "inputHash": "6b1c7b43af07",
-  "riskScore": 2.7,
-  "summary": "O lege utilă pentru consumatori și apicultori, dar scrisă neglijent: alineatele despre cine aprobă regulile de etichetare se contrazic, iar regulile concrete lipsesc.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:30:43.101Z",
+  "inputHash": "30893641c9be",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1605,
+    "memoChars": 4348,
+    "baseline": {
+      "file": "data/baseline/plx-498-2026.json",
+      "key": "1c48a706fbb8a500",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop bun pentru informarea consumatorilor de miere, dar scris neglijent, cu o contradicție directă și o protecție eliminată din greșeală.",
   "good": [
     {
-      "text": "Orice miere vândută trebuie să arate clar, pe fața etichetei, țara sau țările unde a fost recoltată. Cumpărătorul vede ușor originea și nu mai e păcălit cu miere de import ieftină.",
+      "text": "Țara sau țările unde a fost recoltată mierea trebuie scrise în câmpul vizual principal al etichetei, nu doar „vizibil” ca acum, ajutând cumpărătorii să vadă imediat originea produsului.",
       "article": "art. unic pct. 2 (art. 17¹ alin. (1))",
-      "quote": "eticheta trebuie să conțină în câmpul vizual principal, indicarea țării sau a țărilor de origine în care mierea a fost recoltată",
-      "weight": 3
-    },
-    {
-      "text": "Legea numește explicit amestecurile de miere din mai multe țări și cere reguli speciale pentru ele. Acolo apar cel mai des înșelăciunile.",
-      "article": "art. unic pct. 2 (art. 17¹ alin. (2))",
-      "quote": "inclusiv în cazul amestecurilor de miere provenite din mai multe țări, se stabilește prin normele",
+      "quote": "eticheta trebuie să conțină în câmpul vizual principal, indicarea țării sau a țărilor de origine în care mierea a fost recoltată.",
+      "lawQuote": "Producătorii, procesatorii și comercianții sunt obligați să afișeze vizibil pe etichetă țara de origine pentru mierea de albine.",
       "weight": 2
-    },
-    {
-      "text": "Și apicultorii care lucrează singuri, nu doar cei din asociații, sunt numiți explicit ca beneficiari ai sprijinului pentru stupine. Asta clarifică cine poate cere bani.",
-      "article": "art. unic pct. 1 (art. 3 alin. (1))",
-      "quote": "Apicultorii, individual sau organizați în forme associative, vor beneficia de sprijin financiar pentru înființarea, dezvoltarea și modernizarea stupinelor",
-      "weight": 2
-    },
-    {
-      "text": "Regulile de etichetare se fac împreună cu Ministerul Sănătății și Protecția Consumatorilor, nu doar de Agricultură. Interesul cumpărătorilor e mai bine reprezentat.",
-      "article": "art. unic pct. 2 (art. 17¹ alin. (3))",
-      "quote": "al ministrului sănătății și al președintelui Autorității Naționale pentru Protecția Consumatorilor",
-      "weight": 1
-    },
-    {
-      "text": "Sprijinul pentru stupine vine din programele naționale și europene existente, deci legea nu adaugă cheltuieli noi la buget.",
-      "article": "art. unic pct. 1 (art. 3 alin. (1))",
-      "quote": "prin accesarea măsurilor prevăzute în programele naționale sau europene destinate acestui sector",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Două alineate se contrazic: unul spune că regulile le aprobă doar ministrul agriculturii, celălalt că le aprobă trei autorități împreună. Nu e clar cine semnează, iar ordinul poate fi contestat.",
+      "text": "Alin. (2) spune că normele de etichetare le emite doar ministrul agriculturii, dar alin. (3) cere imediat ordin comun cu Sănătatea și ANPC; contradicția încalcă cerința constituțională de claritate a legii.",
       "article": "art. unic pct. 2 (art. 17¹ alin. (2) și (3))",
-      "quote": "Normele prevăzute la alin.(2) se aprobă prin ordin al ministrului agriculturii și dezvoltării rurale, al ministrului sănătății și al președintelui Autorității Naționale pentru Protecția Consumatorilor",
+      "quote": "Normele prevăzute la alin.(2) se aprobă prin ordin al ministrului agriculturii și dezvoltării rurale, al ministrului sănătății și al președintelui Autorității Naționale pentru Protecția Consumatorilor.",
       "weight": 3
     },
     {
-      "text": "Legea nu scrie regulile cerute de directiva UE pentru amestecuri: țările în ordine descrescătoare și procentul fiecăreia. Totul e lăsat pe seama unui ordin care încă nu există.",
-      "article": "art. unic pct. 2 (art. 17¹ alin. (2))",
-      "quote": "Modalitatea de indicare a țărilor de origine, inclusiv în cazul amestecurilor de miere provenite din mai multe țări, se stabilește prin normele aprobate prin ordin al ministrului agriculturii și dezvoltării rurale",
-      "weight": 2
-    },
-    {
-      "text": "Nu există niciun termen până la care trebuie emis ordinul cu regulile. Regulile pentru amestecuri pot rămâne neaplicate, iar transpunerea directivei UE se poate întârzia.",
+      "text": "Prin rescrierea integrală a art. 17¹ dispare interdicția actuală de a pune pe etichetă «Produs Românesc» fără respectarea Legii nr. 168/2017, slăbind protecția specifică a mierii românești (rămân doar regulile generale).",
       "article": "art. unic pct. 2 (art. 17¹)",
       "quote": null,
+      "lawQuote": "Este interzisă inscripționarea pe etichetă a sintagmei «Produs Românesc» dacă nu sunt respectate prevederile art. 2 din Legea nr. 168/2017 privind instituirea zilei de 10 octombrie - Ziua națională a produselor agroalimentare românești.",
       "weight": 2
     },
     {
-      "text": "Nu există o perioadă de trecere. Mierea deja etichetată după regulile vechi poate deveni dintr-odată nevandabilă, iar producătorii și comercianții pierd bani.",
-      "article": "art. unic pct. 2 (art. 17¹)",
-      "quote": null,
+      "text": "Deși invocă transpunerea Directivei (UE) 2024/1438, legea nu trece regulile pentru amestecuri (ordine descrescătoare, procente), nu dă termen pentru norme, omite mențiunea de transpunere și nu clarifică regimul stocurilor vechi.",
+      "article": "art. unic pct. 2 (art. 17¹ alin. (2) și (3))",
+      "quote": "Modalitatea de indicare a țărilor de origine, inclusiv în cazul amestecurilor de miere provenite din mai multe țări, se stabilește prin normele aprobate prin ordin al ministrului agriculturii și dezvoltării rurale.",
       "weight": 2
     },
     {
-      "text": "Formularea „vor beneficia” sună ca o garanție a banilor. În realitate, sprijinul depinde de programele existente și nu se creează fonduri noi, deci promisiunea poate crea așteptări false.",
-      "article": "art. unic pct. 1 (art. 3 alin. (1))",
-      "quote": "vor beneficia de sprijin financiar pentru înființarea, dezvoltarea și modernizarea stupinelor prin accesarea măsurilor prevăzute",
-      "weight": 1
-    },
-    {
-      "text": "Legea spune ce trebuie să conțină eticheta, dar nu spune cine răspunde: producătorul, ambalatorul sau vânzătorul. Asta contează la amendă, mai ales cât timp regulile nu sunt emise.",
+      "text": "Față de legea actuală, care obligă clar producătorii, procesatorii și comercianții să afișeze originea mierii, textul nou spune impersonal că „eticheta trebuie să conțină”, lăsând neclar cine răspunde la control.",
       "article": "art. unic pct. 2 (art. 17¹ alin. (1))",
-      "quote": "În vederea informării corecte a consumatorilor și a prevenirii inducerii în eroare cu privire la calitatea mierii, eticheta trebuie să conțină",
-      "weight": 1
+      "quote": "eticheta trebuie să conțină în câmpul vizual principal, indicarea țării sau a țărilor de origine în care mierea a fost recoltată.",
+      "lawQuote": "Producătorii, procesatorii și comercianții sunt obligați să afișeze vizibil pe etichetă țara de origine pentru mierea de albine.",
+      "weight": 2
     },
     {
-      "text": "Art. 17¹ este rescris în întregime, deci orice prevedere actuală din el dispare. Proiectul nu spune dacă vreo protecție existentă trebuie păstrată sau mutată în altă parte.",
-      "article": "art. unic pct. 2",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Modificarea despre sprijinul financiar (art. 3) nu e explicată nicăieri în expunerea de motive, care vorbește doar despre etichetare.",
-      "article": "art. unic pct. 1",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Greșeală de scriere în textul legii: „associative” în loc de „asociative”. Trebuie corectată înainte de publicare.",
+      "text": "Schimbarea «pot beneficia» în «vor beneficia» la sprijinul financiar a fost introdusă fără nicio motivare și sugerează un drept garantat, deși fondurile rămân limitate și condiționate de eligibilitatea din programe.",
       "article": "art. unic pct. 1 (art. 3 alin. (1))",
+      "quote": "Apicultorii, individual sau organizați în forme associative, vor beneficia de sprijin financiar pentru înființarea, dezvoltarea și modernizarea stupinelor prin accesarea măsurilor prevăzute în programele naționale sau europene destinate acestui sector.",
+      "lawQuote": "Apicultorii, individual sau organizați în forme asociative, pot beneficia de sprijin financiar pentru înființarea, dezvoltarea și modernizarea stupinelor prin accesarea măsurilor prevăzute în programele naționale sau europene destinate acestui sector.",
+      "weight": 1
+    },
+    {
+      "text": "Textul are greșeli de redactare introduse la Senat: cuvântul „associative” scris cu doi „s” în loc de „asociative” și o virgulă pusă greșit între verb și complement la art. 17¹ alin. (1).",
+      "article": "art. unic pct. 1 și pct. 2",
       "quote": "Apicultorii, individual sau organizați în forme associative, vor beneficia de sprijin financiar",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Alin. (2) și (3) ale art. 17¹ trebuie înlocuite cu o singură prevedere: ordin comun MADR–MS–ANPC, emis într-un termen fix (de exemplu 60 de zile), plus o perioadă de vânzare a stocurilor deja etichetate.",
+    "text": "Corectarea art. 17¹ prin stabilirea unui singur emitent cu termen pentru norme, păstrarea interdicției pentru «Produs Românesc» și a persoanelor obligate, plus introducerea regulilor UE pentru amestecuri și stocuri.",
     "removes": [
       0,
+      1,
       2,
       3
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

@@ -1,158 +1,123 @@
 {
   "slug": "b639-2026",
   "billId": "B639/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:37:32.175Z",
-  "inputHash": "8c3b8bfca408",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:07:57.015Z",
+  "inputHash": "bbcad6151235",
   "riskScore": 4.7,
-  "summary": "Un scop bun pentru protecția cetățenilor fără acces digital, dar redactat slab, cu amenzi neconstituționale, costuri neacoperite și conflicte directe cu legile fiscale.",
+  "input": {
+    "textChars": 10959,
+    "memoChars": 6836,
+    "baseline": "no-acts"
+  },
+  "summary": "Un proiect cu beneficii concrete pentru accesul la servicii publice, dar cu mai multe probleme de sancționare, finanțare și aplicare care necesită corectare.",
   "good": [
     {
-      "text": "Oferă asistență directă la ghișeu persoanelor vârstnice, cu dizabilități sau fără abilități digitale, fără a le obliga să-și facă conturi online.",
-      "article": "art. 6 alin. (1) și (2)",
-      "quote": "Funcționarul competent acordă sprijin solicitanților în completarea formularelor și preia cererile fizice ale acestora, utilizând sistemele informatice interne, fără a impune solicitanților crearea de conturi digitale (de tip ROeID sau portofel digital).",
+      "text": "Ghișeul, poșta, informațiile telefonice, plata în numerar, formularele gratuite și asistența pentru persoanele vulnerabile fac serviciile accesibile și fără competențe digitale sau dispozitive personale.",
+      "article": "art. 5 și art. 6",
+      "quote": "Persoanele vârstnice, persoanele cu dizabilități, cele cu bariere lingvistice sau cu competențe digitale reduse beneficiază, la cerere, de asistență directă",
       "weight": 3
     },
     {
-      "text": "Obligă instituțiile să își ia singure datele deja deținute de stat și le interzice să ceară copii pe hârtie în plus de la cetățenii care nu folosesc online.",
+      "text": "Autoritățile trebuie să obțină singure documentele deja deținute de stat. Cetățeanul care depune cererea pe hârtie scapă de copii și drumuri între instituții.",
       "article": "art. 7 alin. (1)",
-      "quote": "autoritățile publice au obligația de a obține documentele și datele necesare din oficiu, prin intermediul Platformei Naționale de Interoperabilitate, fiind interzisă solicitarea de la cetățean a unor copii suplimentare pentru înscrisuri pe care instituțiile statului le dețin deja.",
+      "quote": "fiind interzisă solicitarea de la cetățean a unor copii suplimentare pentru înscrisuri pe care instituțiile statului le dețin deja",
       "weight": 3
     },
     {
-      "text": "Garantează depunerea cererilor pe hârtie la ghișeu, cu buletinul obișnuit, asistență din partea funcționarilor și formulare tipizate gratuite.",
-      "article": "art. 5 alin. (1) lit. b) și c)",
-      "quote": "asistarea solicitantului de către personalul instituției la depunerea de cereri, sesizări și alte documente similare, pe suport de hârtie, instituția având obligația de a pune la dispoziție formulare tipizate gratuite.",
-      "weight": 2
-    },
-    {
-      "text": "Asigură continuitatea serviciilor publice pe hârtie atunci când sistemele informatice pică din cauza unor avarii, pene de curent sau atacuri cibernetice.",
-      "article": "art. 7 alin. (2)",
-      "quote": "activează automat fluxul alternativ de soluționare a cererilor, în regim analogic, acesta fiind recunoscut ca valabil pentru continuitatea activității administrative.",
-      "weight": 2
-    },
-    {
-      "text": "Confirmă că folosirea identității electronice ROeID și a portofelului digital european rămâne voluntară, în acord cu regulamentul UE în domeniu.",
-      "article": "art. 4 lit. c) și art. 1 alin. (3)",
-      "quote": "utilizarea mecanismului național de identificare electronică ROeID este voluntară pentru persoanele care accesează servicii publice;",
-      "weight": 2
-    },
-    {
-      "text": "Permite cetățenilor să afle informații și să își facă programări prin apel telefonic simplu, fără aplicații mobile, fără a folosi telefonul pentru autentificare.",
-      "article": "art. 5 alin. (3)",
-      "quote": "Interacțiunea se realizează prin apel telefonic la informații privind procedurile, documentele necesare, programările' prealabile și consilierea administrativă de bază prin apel telefonic clasic, eliminând obligativitatea utilizării unor aplicații mobile sau formulare online.",
-      "weight": 2
-    },
-    {
-      "text": "Exclude din lege procesele din instanță, anchetele penale, apărarea și securitatea națională, evitând blocarea unor domenii cu reguli stricte.",
-      "article": "art. 2 alin. (2)",
-      "quote": "Nu fac obiectul prezentei legi procedurile judiciare, activitățile de urmărire penală și activitățile din domeniul apărării și securității naționale.",
-      "weight": 1
-    },
-    {
-      "text": "Clarifică faptul că orice persoană căreia i se refuză accesul non-digital poate da instituția în judecată pentru a obține serviciul și despăgubiri.",
+      "text": "Persoana căreia i se refuză accesul non-digital poate cere instanței oprirea încălcării, accesul efectiv la serviciu și despăgubiri.",
       "article": "art. 8",
-      "quote": "poate adresa instanței competente potrivit Legii contenciosului administrativ nr. 554/2004 sau pe calea dreptului comun, putând solicita încetarea încălcării; asigurarea accesului și repararea prejudiciului.",
-      "weight": 1
+      "quote": "putând solicita încetarea încălcării; asigurarea accesului și repararea prejudiciului",
+      "weight": 3
     },
     {
-      "text": "Interzice Guvernului să introducă prin norme obligații, excepții sau amenzi noi ori reguli de identificare contrare dreptului european.",
+      "text": "Identificarea trebuie să respecte securitatea, riscul serviciului și protecția datelor. Aceste reguli limitează cerințele excesive și colectarea inutilă de informații personale.",
+      "article": "art. 4 lit. b), d) și h)",
+      "quote": "protecția datelor cu caracter personal, limitarea scopului prelucrării și minimizarea datelor",
+      "weight": 2
+    },
+    {
+      "text": "Fluxul pe hârtie devine valabil automat când sistemele informatice sunt indisponibile. Administrația are astfel o bază legală pentru continuarea activității în timpul avariilor sau atacurilor.",
+      "article": "art. 7 alin. (2)",
+      "quote": "activează automat fluxul alternativ de soluționare a cererilor, în regim analogic, acesta fiind recunoscut ca valabil pentru continuitatea activității administrative",
+      "weight": 2
+    },
+    {
+      "text": "Înaintea amenzii trebuie acordată posibilitatea remedierii, iar sancțiunile sunt supuse regulilor generale ale contravențiilor. Există astfel garanții procedurale pentru persoanele sancționate.",
+      "article": "art. 9, partea introductivă și lit. d)",
+      "quote": "dar numai după acordarea unui termen de remediere prealabilă (15-90 de zile)",
+      "weight": 2
+    },
+    {
+      "text": "Guvernul nu poate introduce prin norme obligații, excepții sau sancțiuni suplimentare. Detaliile de aplicare nu pot fi folosite legal pentru rescrierea drepturilor stabilite de Parlament.",
       "article": "art. 11 alin. (2)",
-      "quote": "Normele metodologice nu pot institui obligații, excepții, contravenții sau sancțiuni care nu sunt prevăzute de lege și nici cerințe de identificare și autentificare contrare dreptului Uniunii Europene.",
-      "weight": 1
+      "quote": "Normele metodologice nu pot institui obligații, excepții, contravenții sau sancțiuni care nu sunt prevăzute de lege",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Amenzile de 5.000–25.000 lei nu au o autoritate clară care să le dea, mai ales la primării, iar termenul de remediere de 15–90 de zile nu are criterii, fiind neconstituțional.",
-      "article": "art. 9",
-      "quote": "se 'sancționează de 'către autoritățile cù 'atribuții de supraveghere și control al acestora, dar numai după acordarea unui termen de remediere prealabilă (15-90 de zile):",
+      "text": "Amenzile de 5.000–25.000 lei pot viza executanții fără responsabilități delimitate. Organele de control și criteriile remedierii sunt neclare, iar faptele se pot suprapune: risc de sancționare arbitrară sau disproporționată.",
+      "article": "art. 9, partea introductivă și lit. a)–c)",
+      "quote": "fapte săvârșite de conducătorii autorităților sau instituțiilor publice sau personalul acestora, după caz",
       "weight": 3
     },
     {
-      "text": "Permite amendarea personală cu 5.000–25.000 lei a funcționarilor de execuție chiar și pentru lipsuri ale instituției, fără a separa vina lor de cea a conducerii.",
-      "article": "art. 9",
-      "quote": "Constituie 'contravenții următoarele fapte săvârșite de conducătorii autorităților sau instituțiilor publice sau personalul acestora, după caz,",
+      "text": "Instituțiile primesc obligații cu costuri recurente, fără estimări sau finanțare suplimentară garantată. Bugetele proprii și fondurile nerambursabile enumerate nu asigură efectiv personalul, poșta și infrastructura necesare.",
+      "article": "art. 5, art. 6 și art. 10; expunerea de motive, secțiunea 3",
+      "quote": "Cheltuielile necesare organizării canalelor alternative și instruirii personalului se asigură din bugetele proprii",
       "weight": 3
     },
     {
-      "text": "Include firmele și interzice impunerea unui mijloc electronic de identificare, fără excepții, intrând în conflict direct cu obligațiile SPV și e-Factura.",
-      "article": "art. 1 alin. (1) și art. 9 lit. c)",
-      "quote": "Prezenta lege reglementează accesul alternativ (non-digital) și prin canal asistat al persoanelor fizice și juridice la serviciile publice digitale de pe territoriul României,",
+      "text": "Interdicția de a impune un mijloc electronic nu este corelată cu cerințele legale de securitate și cu obligațiile digitale ale firmelor. Raportul cu regimuri speciale precum SPV și e-Factura rămâne neclar.",
+      "article": "art. 1 alin. (1), art. 4 lit. b)–d) și art. 9 lit. c)",
+      "quote": "Impunerea 'unui anumit mijloc de identificare electronică se sancționează cu amendă",
       "weight": 3
     },
     {
-      "text": "Garantează plata în numerar a oricăror taxe și creanțe, fără limite sau excepții, intrând în coliziune cu plafoanele de numerar stabilite prin Legea 70/2015.",
-      "article": "art. 5 alin. (4) lit. a)",
-      "quote": "garantarea și exercitarea dreptului solicitanților de a achita taxe, impozite, costuri, tarife, sau oricare alte creanțe în modalitate fizică, prin utilizarea numerarului.",
-      "weight": 3
-    },
-    {
-      "text": "Impune cheltuieli permanente (ghișee, casierii, poștă cu confirmare, telefon) fără evaluare bugetară, bazându-se iluzoriu pe fonduri UE de digitalizare care nu le pot plăti.",
-      "article": "art. 5 și art. 10",
-      "quote": "Cheltuielile necesare organizării canalelor alternative și instruirii personalului se asigură din bugetele proprii, din fonduri externe nerambursabile atrase pentru digitalizare și incluziune socială, precum și prin programe guvernamentale de sprijin financiar destinate autorităților locale.",
-      "weight": 3
-    },
-    {
-      "text": "Legea și amenzile intră în vigoare la 60 de zile de la publicare, dar normele de aplicare vin abia 60 de zile mai târziu, lăsând instituțiile fără reguli clare.",
-      "article": "art. 11 alin. (1) și art. 12",
+      "text": "Obligațiile și sancțiunile pot opera înaintea normelor, care pot apărea cu încă 60 de zile mai târziu. Calendarul și competențele concrete sunt lăsate Guvernului, fără etape de implementare stabilite prin lege.",
+      "article": "art. 9, art. 11 alin. (1) și alin. (3) lit. a)–c), art. 12",
       "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, Guvernul aprobă, prin hotărâre, normele metodologice de aplicare a acesteia.",
+      "weight": 3
+    },
+    {
+      "text": "Dreptul de a achita în numerar inclusiv «oricare alte creanțe» nu este corelat cu plafoanele și excepțiile legale. Pentru plățile supuse unor limite, întinderea acestui drept poate primi interpretări contradictorii.",
+      "article": "art. 1 alin. (1) și art. 5 alin. (4)",
+      "quote": "garantarea și exercitarea dreptului solicitanților de a achita taxe, impozite, costuri, tarife, sau oricare alte creanțe în modalitate fizică, prin utilizarea numerarului.",
       "weight": 2
     },
     {
-      "text": "Include firmele private care oferă servicii de interes public fără să le definească, apoi le uită complet în articolele cu obligații și amenzi, creând incertitudine.",
-      "article": "art. 2 alin. (1) și art. 5–9",
-      "quote": "Prezenta lege se aplică autorităților și instituțiilor administrației publice centrale și locale, precum și operatorilor economici cu caracter privat care prestează servicii de interes public.",
+      "text": "Prestatorii privați de servicii de interes public sunt incluși fără delimitarea categoriei, dar obligațiile concrete și amenzile vizează instituțiile publice și personalul lor. Protecția clienților acestor prestatori rămâne incertă.",
+      "article": "art. 2 alin. (1), art. 3 și art. 5–9",
+      "quote": "precum și operatorilor economici cu caracter privat care prestează servicii de interes public",
       "weight": 2
     },
     {
-      "text": "Obligă toate instituțiile publice, indiferent de mărime sau profil, să întrețină simultan toate cele patru canale (ghișeu, poștă, telefon, numerar), fără excepții rezonabile.",
-      "article": "art. 5",
-      "quote": "autoritățile și instituțiile publice sunt obligate să înființeze, să mențină și să pună la dispoziție canale alternative de interacțiune:",
+      "text": "Soluționarea pe hârtie pornește automat la avarii, fără delimitarea operațiunilor posibile în lipsa bazelor de date sau reguli de reconciliere ulterioară. Pot apărea verificări insuficiente, erori și înregistrări duble.",
+      "article": "art. 7 alin. (1)–(2) și art. 11 alin. (3) lit. d)",
+      "quote": "activează automat fluxul alternativ de soluționare a cererilor, în regim analogic",
       "weight": 2
     },
     {
-      "text": "Lasă în seama Guvernului atribuțiile concrete ale autorităților, verificările și calendarul de aplicare, deși acestea ar trebui stabilite clar prin lege.",
-      "article": "art. 11 alin. (3)",
-      "quote": "Atribuțiile și competențele concrete ale autorităților din administrația publică centrală și locală privind asigurarea accesului solicitanților la servicii publice prin identificare non-digitală;",
-      "weight": 2
-    },
-    {
-      "text": "Include poșta și telefonul ca metode de verificare a identității fără nicio regulă de securitate, deschizând riscul de erori sau fraude de identitate.",
-      "article": "art. 3 lit. d)",
-      "quote": "ansamblul mijloacelor și procedurilor ne-electronice (fizice, poștale, telefonice) prin care se verifică și se confirmă identitatea sau se asigură accesul la serviciul solicitat,",
-      "weight": 2
-    },
-    {
-      "text": "Faptele de refuz al serviciului fără identitate digitală și impunerea unui mijloc electronic se suprapun, dar au amenzi diferite, permițând sancționare arbitrară.",
-      "article": "art. 9 lit. a) și lit. c)",
-      "quote": "Impunerea 'unui anumit mijloc de identificare electronică se sancționează cu amendă de la 15000 lei la 25000 lei;",
-      "weight": 1
-    },
-    {
-      "text": "Impune trimiterea tuturor actelor și adeverințelor prin poștă cu confirmare de primire, fără a lămuri cine suportă taxele poștale sau ce excepții există.",
+      "text": "Actele solicitate trebuie trimise prin poștă și persoanelor fără spațiu virtual privat, chiar dacă folosesc alte canale digitale. Absența acelui spațiu poate declanșa costuri și întârzieri fără o alegere expresă.",
       "article": "art. 5 alin. (2)",
-      "quote": "comunicarea și transmiterea tuturor actelor administrative, a deciziilor, a adeverințelor și a notificărilor solicitate se efectuează în format fizic, prin poștă cu confirmare de primire,",
-      "weight": 1
+      "quote": "către cetățenii care optează pentru acest canal alternativ sau nu dețin spații virtuale private",
+      "weight": 2
     },
     {
-      "text": "Definește identificarea pe hârtie doar pentru persoane fizice, fără a arăta cum se identifică firmele, și folosește o formulare neclară despre buletinul fără cip.",
-      "article": "art. 3 lit. c) și art. 5 alin. (1) lit. b)",
-      "quote": "procesul de verificare și confirmare a identității unei persoane fizice prin prezentarea directă a unui act de identitate valabil pe suport fizic și confruntarea datelor,",
-      "weight": 1
-    },
-    {
-      "text": "Conține erori evidente de redactare legislativă, incluzând trimiterea la legea contravențiilor ca literă separată chiar în lista faptelor sancționate.",
-      "article": "art. 9 lit. d)",
-      "quote": "Contravențiile prevăzute de prezenta lege le sunt aplicabile dispozițiile Ordonanței Guvernului nr. 2/2001 privind regimul juridic al contravențiilor,",
-      "weight": 1
+      "text": "Formularea despre actul «clasic, fără cip» poate duce la refuzul unui act cu cip prezentat pentru verificare vizuală. Referirile la «cetățeni» nu sunt nici ele armonizate cu accesul promis tuturor persoanelor și firmelor.",
+      "article": "art. 1 alin. (1), art. 3 lit. a) și c), art. 5 alin. (1) lit. b), art. 5 alin. (",
+      "quote": "identificarea solicitantului pe baza actului de identitate pe suport fizic (clasic, fără cip sau autentificare electronică obligatorie)",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 23,
-    "verified": 23
+    "checked": 16,
+    "verified": 16,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

@@ -1,37 +1,45 @@
 {
   "slug": "plx-309-2026",
   "billId": "PL-x 309/2026",
-  "updatedAt": "2026-10-29T13:04:05.005Z",
+  "updatedAt": "2026-12-02T12:17:25.274Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L064FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
+      "riskScore": 6.7,
       "riskLevel": "yellow",
-      "plainTitle": "Cadastrul gratuit, grăbit: mai mult timp de verificare, dar măsurătoarea bate titlul",
-      "summaryTlDr": "Lege tehnică utilă pentru deblocarea cadastrului gratuit, cu câștiguri reale pentru cetățeni: afișare de 4 luni, publicare online și ordin normativ publicat în Monitorul Oficial. Are însă două capcane. Prestatorul care a făcut măsurătorile votează asupra propriilor erori, iar la discrepanțe măsurătoarea prevalează asupra tarlalei/parcelei din titlu, fără acordul proprietarului.",
+      "plainTitle": "Cadastrul gratuit, pe repede-înainte, cu reguli mai stricte la intabulare și o dată imposibilă pentru sarcinile vechi",
+      "summaryTlDr": "Proiectul e în mare parte tehnic și poate grăbi cadastrul gratuit, iar oamenii primesc mai mult timp să verifice planurile. Are însă trei probleme serioase: o dată care nu există și stinge retroactiv sarcini vechi, o comisie de rectificare în care firma de cadastru își poate judeca propriile erori și reguli mai scumpe la intabulare când suprafața măsurată iese mai mare.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 5
-      }
+        "agy": 7,
+        "claude": 5,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/00/9/se339.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
-      "riskLevel": "yellow",
-      "plainTitle": "Cadastrul gratuit, pe repede-înainte: reguli noi pentru măsurători, afișare și reclamații",
-      "summaryTlDr": "Lege în mare parte tehnică și utilă pentru a debloca cadastrul gratuit, dar pune apărarea proprietarilor într-o fereastră scurtă de afișare și contestare. Punctul slab: firma care a făcut măsurătorile face parte din comisia care judecă reclamațiile despre propriile ei erori.",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Cadastrul gratuit, accelerat: reguli noi pentru intabulare, posesie, construcții vechi și sarcini istorice",
+      "summaryTlDr": "Proiectul este în mare parte tehnic și are un scop legitim: deblocarea cadastrului sistematic. Totuși, ascunde câteva capcane reale: stinge sarcinile istorice la o dată care nu există („31 septembrie 2026”), dă prestatorului vot decisiv în comisia care judecă propriile erori și slăbește dovada posesiei care poate duce la proprietate în 3 ani.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 5
-      }
+        "agy": 7,
+        "claude": 6,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,139 +47,130 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului; s-au corectat doar greșeli de redactare",
-      "summary": "Senatul a păstrat textul inițiatorului: diferențele sunt doar corecturi de redactare (ghilimele, spații, numerotări). Riscurile rămân: comisia de rectificare include firma contestată, iar cartea funciară se modifică fără acordul proprietarilor.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără nicio schimbare de fond",
+      "summary": "Proiectul s-a considerat adoptat de Senat în forma inițială, prin depășirea termenului. Diferențele sunt doar de redactare. Riscurile au rămas aceleași: sarcinile vechi se sting după o dată inexistentă, iar prestatorul decide asupra propriilor erori.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Comisia de rectificare include firma contestată; votul președintelui decide la egalitate",
+            "text": "După „31 septembrie 2026”, dată inexistentă, ipotecile și sechestrele vechi nu mai sunt opozabile",
             "major": true,
-            "article": "art. 11 alin. (2) lit. l), art. 14 alin. (2¹)"
+            "article": "art. 52 alin. (2)"
           },
           {
-            "text": "Cartea funciară se modifică după măsurători, fără acordul proprietarilor",
+            "text": "Comisia de rectificare nu include OCPI; prestatorul poate judeca propriile greșeli",
             "major": true,
-            "article": "art. 11 alin. (19), art. 40 alin. (5)"
+            "article": "art. 14 alin. (2¹)-(2²)"
           },
           {
-            "text": "Tarlaua sau parcela greșită din titlu nu se mai rectifică",
+            "text": "Votul președintelui, posibil omul prestatorului, decide la egalitate",
             "major": true,
-            "article": "art. 11 alin. (19), art. 40 alin. (5)"
+            "article": "art. 14 alin. (2¹)"
           },
           {
-            "text": "Reambularea planului cadastral se face tot fără acordul proprietarilor",
+            "text": "Pentru notarea posesiei e suficientă înregistrarea în registrul agricol",
             "major": true,
-            "article": "art. 14 alin. (7⁴)"
+            "article": "art. 13 alin. (1) lit. b)"
           },
           {
-            "text": "Posesorul notat devine proprietar după 3 ani, prin derogare de la uzucapiune",
+            "text": "Posesia notată devine proprietate după 3 ani, prin derogare de la uzucapiune",
             "major": true,
-            "article": "art. 13 alin. (6), (7)"
+            "article": "art. 13 alin. (7) lit. a)"
           },
           {
-            "text": "Imobilele cu proprietari neidentificați și surplusul de suprafață trec provizoriu la UAT",
+            "text": "Notarea posesiei se extinde și la imobile cu titluri de proprietate",
             "major": true,
-            "article": "art. 13 alin. (14), (15)"
+            "article": "art. 13 alin. (2)"
           },
           {
-            "text": "Fără contrasemnarea primarului, documentele tehnice se prezumă corecte până la proba contrară",
+            "text": "Pragul pentru construcțiile vechi devine 31 august 2001, fără justificare",
             "major": true,
-            "article": "art. 12 alin. (16)"
+            "article": "art. 12 alin. (16¹)-(16²), art. 37 alin. (2)"
           },
           {
-            "text": "Proprietari cu acte diferite rămân neintabulați până la o hotărâre definitivă",
+            "text": "Reambularea și modificarea planului cadastral se fac fără acordul proprietarilor",
             "major": true,
-            "article": "art. 14 alin. (6¹)"
+            "article": "art. 11 alin. (19), art. 14 alin. (7⁴)"
           },
           {
-            "text": "Proiectele europene 2021-2027 se plătesc integral din veniturile ANCPI, presiune pe tarife",
+            "text": "Diferențele de suprafață de peste 2% cer act notarial și semnătura vecinilor",
             "major": true,
-            "article": "art. 9 alin. (2)"
+            "article": "art. 41 alin. (3) și (3²)"
           },
           {
-            "text": "Doar 60 de zile de afișare pe sectoare, fără notificare individuală",
+            "text": "Cererile de rectificare se soluționează în 30 de zile după afișare, nu în 90",
             "major": false,
-            "article": "art. 11 alin. (2) lit. j)"
+            "article": "art. 11 alin. (2) lit. l)"
           },
           {
-            "text": "Contestația la OCPI doar în 15 zile de la comunicarea hotărârii",
+            "text": "Termene de contestare scurte: 15 zile la OCPI, apoi 15 zile la instanță",
             "major": false,
-            "article": "art. 11 alin. (2) lit. m)"
+            "article": "art. 11 alin. (2) lit. m), art. 14 alin. (4)"
           },
           {
-            "text": "Trimitere greșită la art. 2 alin. (9) și formulare neclară la rezerva funciară",
+            "text": "Trimitere greșită la „art.2 alin.(9)” în loc de art. 12",
             "major": false,
-            "article": "art. 12 alin. (16²), art. 13 alin. (14)"
+            "article": "art. 12 alin. (16²)"
           }
         ],
         "good": [
           {
-            "text": "Procesul-verbal OCPI poate fi atacat la judecătorie în 15 zile",
+            "text": "Înscrierea construcțiilor nu înseamnă intrarea lor în legalitate și nu înlătură sancțiunile",
             "major": true,
-            "article": "art. 14 alin. (4)"
+            "article": "art. 12 alin. (17)"
           },
           {
-            "text": "Corecturile în cartea funciară sunt gratuite până la prima înscriere ulterioară",
-            "major": true,
-            "article": "art. 14 alin. (7)"
-          },
-          {
-            "text": "Firma care a greșit planul cadastral e obligată să îl corecteze",
-            "major": true,
-            "article": "art. 14 alin. (7⁵), art. 13 alin. (14²)"
-          },
-          {
-            "text": "ANCPI plătește lucrările UAT: până la 130 lei + TVA/carte funciară, cu coeficienți",
-            "major": true,
-            "article": "art. 9 alin. (34⁵)"
-          },
-          {
-            "text": "Construcțiile dinainte de 2001 se înscriu și pe baza documentelor tehnice sau certificatului fiscal",
-            "major": true,
-            "article": "art. 12 alin. (16¹), (16²), art. 37 alin. (2)"
-          },
-          {
-            "text": "Posesia nu se notează pe imobile cu titlu și înscrieri ulterioare",
+            "text": "Notarea posesiei este exclusă la imobilele cu titlu și înscrieri ulterioare",
             "major": true,
             "article": "art. 13 alin. (2¹)"
           },
           {
-            "text": "Afișare 4 luni pentru lucrările pe UAT, cu anunț prealabil în presă și online",
+            "text": "Prestatorul este obligat să corecteze planul cadastral întocmit greșit",
+            "major": true,
+            "article": "art. 14 alin. (7⁵)"
+          },
+          {
+            "text": "Finanțarea pe carte funciară crește prin coeficienți pentru intravilan",
+            "major": true,
+            "article": "art. 9 alin. (34⁵)"
+          },
+          {
+            "text": "Distrugerea bornelor geodezice se pedepsește ca infracțiune de distrugere",
+            "major": true,
+            "article": "art. 46 alin. (2) lit. o)"
+          },
+          {
+            "text": "Afișarea documentelor cadastrale crește la 4 luni pentru lucrările pe UAT",
             "major": false,
             "article": "art. 11 alin. (2) lit. j)"
           },
           {
-            "text": "Primăria și OCPI eliberează gratuit actele necesare, în cel mult 30 de zile",
+            "text": "Corecțiile după înregistrarea sistematică se fac gratuit până la prima înscriere ulterioară",
             "major": false,
-            "article": "art. 12 alin. (11)"
+            "article": "art. 14 alin. (7)"
           },
           {
-            "text": "Contrasemnarea primarului elimină certificatele fiscale și adeverințele cerute separat",
-            "major": false,
-            "article": "art. 12 alin. (14)"
-          },
-          {
-            "text": "Extrasele de carte funciară tipărite sunt valabile, verificabile cu cod online",
+            "text": "Extrasele de carte funciară sunt valabile tipărite, fără semnătură olografă",
             "major": false,
             "article": "art. 28¹ alin. (9)"
-          },
-          {
-            "text": "Actele originale depuse la OCPI se scanează și se restituie deponentului",
-            "major": false,
-            "article": "art. 28 alin. (1¹)"
           }
         ],
         "partial": true
       },
       "diff": {
-        "added": 136,
-        "removed": 102,
-        "same": 0.35
+        "added": 52,
+        "removed": 36,
+        "same": 0.76
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:04:05.005Z"
+      "schema": 4,
+      "basis": {
+        "a": "be1358f24f712e89",
+        "b": "7dc2406389746abc",
+        "findings": "5a260456194f2752",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:17:25.274Z"
     }
   ]
 }

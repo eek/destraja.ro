@@ -1,7 +1,7 @@
 {
   "slug": "plx-296-2026",
   "billId": "PL-x 296/2026",
-  "updatedAt": "2026-11-11T13:30:44.431Z",
+  "updatedAt": "2026-11-30T20:41:40.939Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,225 +13,281 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L070FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Program de stat pentru lifturi în blocurile vechi fără lift",
-      "summaryTlDr": "Este o lege utilă și voluntară. Asociațiile de proprietari pot cere un lift plătit din bani publici, iar nimeni nu primește obligații sau sancțiuni. Problemele țin de redactare și de bani: extinderea depinde de fonduri UE care încă nu există, întreținerea rămâne pe proprietari, iar blocurile P+3 invocate în expunerea de motive nu intră în lege.",
+      "plainTitle": "Lifturi în blocurile vechi fără lift: program național, început cu 100 de proiecte-pilot",
+      "summaryTlDr": "Lege socială utilă, fără sancțiuni, taxe noi sau obligații pentru cetățeni, dar e mai mult cadru decât program. Nu garantează bani, nu spune cât plătesc locatarii și lasă unei hotărâri a Guvernului scutirile de taxe pe care Constituția le cere prin lege. Riscul principal e să rămână pe hârtie, iar întreținerea liftului cade pe asociații.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/90/6/se314.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Lifturi puse de stat în blocurile vechi fără lift, la cererea asociațiilor de proprietari",
-      "summaryTlDr": "Lege socială utilă, fără taxe, sancțiuni sau monopoluri pentru cetățeni. Riscul e de execuție: criterii de selecție vagi, finanțare neprecizată și neclarități despre acordul proprietarilor și costurile de întreținere.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Lifturi cu bani publici la blocurile vechi fără lift",
+      "summaryTlDr": "Este o lege socială utilă și voluntară, fără sancțiuni, care deblochează autorizarea lifturilor la blocurile existente. Lasă însă neclar al cui e liftul, pune toată întreținerea pe proprietari și nu are bani alocați pentru nimic în afara unui pilot de 100 de blocuri.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 3
-      }
+        "agy": 4,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl296_cd296_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Program național de lifturi pentru blocurile care nu au lift",
-      "summaryTlDr": "Este o lege socială utilă și voluntară, fără taxe, amenzi sau obligații impuse proprietarilor. Are însă două slăbiciuni reale: nu aduce niciun ban până nu intră în legea bugetului, iar blocurile se aleg după principiul „primul venit, primul servit”, nu după nevoie.",
+      "plainTitle": "Program național de montare a lifturilor în blocurile vechi fără lift",
+      "summaryTlDr": "Este o lege socială utilă, care creează un cadru clar pentru lifturi, rampe și platforme în blocurile fără lift, finanțate din fonduri publice. Riscurile sunt de redactare și de aplicare: criterii de selecție care se contrazic, prag de înălțime diferit între legea programului și Legea nr. 50/1991, autorizare fără titlu de proprietate și un program care depinde integral de bani bugetați ulterior.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "mai_putin_riscant",
-      "headline": "Programul de lifturi se extinde la toate blocurile cu cel puțin 3 niveluri, de orice vechime",
-      "summary": "Acum intră în program orice bloc cu cel puțin 3 niveluri, iar autorizarea lucrărilor e scutită de taxe. În schimb, liftul din pilot devine al primăriei, proprietarii plătesc toată întreținerea fără sprijin pentru cei vulnerabili, iar banii rămân nesiguri.",
+      "direction": "mai_riscant",
+      "headline": "Lifturi și pentru blocuri de la P+2, dar în pilot liftul e al primăriei, iar întreținerea a proprietarilor",
+      "summary": "Programul acoperă acum blocurile cu cel puțin 3 niveluri, din orice an, nu doar cele peste P+3 de dinainte de 1989. În pilot, liftul devine al primăriei, proprietarii plătesc întreținerea, ajutorul pentru vulnerabili nu mai e pomenit, iar selecția e în ordinea cererilor.",
       "changes": [
         {
-          "title": "Intră și blocurile mai mici, de orice vechime",
-          "text": "Inițial: doar blocuri de la P+4 în sus, construite până în 1989. Acum: orice condominiu cu 3 sau mai multe niveluri supraterane, fără limită de an; excepții: monumentele și blocurile RsI/RsII neconsolidate.",
+          "title": "Programul cuprinde blocuri mai mici și mai noi",
+          "text": "Inițial, doar blocurile peste P+3 construite până în 1989. Acum, toate condominiile cu cel puțin 3 niveluri supraterane, din orice an, fără monumente și fără blocurile cu risc seismic neconsolidate (art. 1).",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 1 alin. (2)-(3)",
-          "before": "Clădiri de locuințe colective construite în perioada anterioară datei de 31 decembrie 1989 cu regim de înălțime peste P+3 etaje, care nu sunt prevăzute cu lifturi",
-          "after": "Prezenta lege are ca obiect crearea cadrului normativ național care să asigure creșterea accesibilizării fizice a condominiilor cu 3 sau mai multe niveluri supraterane",
+          "article": "art. 1 alin. (2)",
+          "before": "(1) Clădiri de locuințe colective construite în perioada anterioară datei de 31 decembrie 1989 cu regim de înălțime peste P+3 etaje, care nu sunt prevăzute cu lifturi",
+          "after": "(2) Prezenta lege are ca obiect crearea cadrului normativ național care să asigure creșterea accesibilizării fizice a condominiilor cu 3 sau mai multe niveluri supraterane",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Dispare sprijinul pentru întreținere la persoanele vulnerabile",
-          "text": "Inițial, primăriile puteau subvenționa întreținerea liftului pentru cei vulnerabili. Acum toate costurile de exploatare și revizie sunt ale asociației, împărțite între proprietari, fără nicio formă de sprijin.",
+          "title": "În pilot, liftul devine proprietatea primăriei",
+          "text": "În pilot, primăria construiește liftul și devine proprietara lui, iar asociația primește doar dreptul de folosință. Legea nu spune cine plătește reparațiile capitale sau înlocuirea (art. 12).",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 12 alin. (4)",
-          "before": "Cheltuielile de exploatare și întreținere a lifturilor instalate în cadrul programului național sunt suportate de asociațiile de proprietari, cu posibilitatea acordării de subvenții sau facilități financiare persoanelor vulnerabile",
-          "after": "Toate cheltuielile de exploatare, întreținere și revizie a instalației liftului, precum și ale instalațiilor alternative/complementare sunt în sarcina asociației de proprietari și se repartizează proprietarilor din condominiu",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Liftul devine al primăriei, locatarii doar îl folosesc",
-          "text": "Regulă nouă: în proiectul pilot primăriile construiesc lifturile și devin proprietarele lor; asociația primește doar dreptul de folosință, deși plătește întreținerea.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 12 alin. (1)-(3)",
+          "article": "art. 12 alin. (1)–(3)",
           "before": null,
-          "after": "În cadrul proiectului pilot, lucrările de construire și instalare a lifturilor se realizează de către autoritățile administrației publice locale, care dobândesc proprietatea asupra instalațiilor astfel realizate",
+          "after": "(1) În cadrul proiectului pilot, lucrările de construire și instalare a lifturilor se realizează de către autoritățile administrației publice locale, care dobândesc proprietatea asupra instalațiilor astfel realizate, în condițiile prezentei legi.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Autorizare fără taxe și cu mai puține acte",
-          "text": "Inițial, scutirile de taxe erau lăsate Guvernului, iar „regimul simplificat” nu era definit. Acum legea scutește direct de taxe și cere mai puține acte: fără carte funciară, fără documentație de urbanism.",
-          "effect": "mai_bine",
+          "title": "Întreținerea pe proprietari, fără ajutor pentru vulnerabili",
+          "text": "Inițial, întreținerea era a asociației, dar primăriile puteau acorda subvenții celor vulnerabili. Acum toate cheltuielile de exploatare și revizie trec pe proprietari, fără nicio mențiune de ajutor (art. 12).",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. 13, art. 14",
-          "before": "Termenele de avizare și autorizare, precum și categoriile de taxe de la care se poate acorda scutire se stabilesc prin hotărâre a Guvernului.",
-          "after": "Lucrările de accesibilizare fizică realizate în temeiul prezentei legi se autorizează cu respectarea prevederilor Legii nr.50/1991, republicată, cu modificările și completările ulterioare, fără perceperea taxelor prevăzute de Legea nr.227/2015",
+          "article": "art. 12 alin. (4)",
+          "before": "(5) Cheltuielile de exploatare și întreținere a lifturilor instalate în cadrul programului național sunt suportate de asociațiile de proprietari, cu posibilitatea acordării de subvenții sau facilități financiare persoanelor vulnerabile",
+          "after": "(4) Toate cheltuielile de exploatare, întreținere și revizie a instalației liftului, precum și ale instalațiilor alternative/complementare sunt în sarcina asociației de proprietari și se repartizează proprietarilor din condominiu",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Pilotul: primul venit, fără garanția unui bloc pe județ",
-          "text": "Inițial cele 100 de lifturi pilot trebuiau să acopere fiecare județ. Acum se aleg în ordinea cererilor, iar criteriul de prioritate e ușor de îndeplinit; se adaugă un termen de 18 luni.",
+          "title": "Lifturile din pilot, în ordinea cererilor",
+          "text": "Inițial, 100 de lifturi după priorități, cel puțin unul în fiecare județ. Acum se aleg în ordinea cererilor, fără garanție pe județe, cu termen de 18 luni; contează și cât de repede trimite primăria (art. 4).",
           "effect": "mai_rau",
-          "major": false,
-          "article": "art. 4 alin. (1) lit. a), art. 5",
+          "major": true,
+          "article": "art. 4 alin. (1) lit. a)",
           "before": "a) prima etapă- proiectul pilot constă în realizarea a 100 de proiecte de instalare de lifturi ce vor fi realizate cel puțin unu în fiecare județ în funcție de criteriile de prioritizare de la art. 2;",
           "after": "Selecția se va face în ordinea solicitărilor primite de Ministerul Dezvoltării, Lucrărilor Publice și Administrației și vor fi prioritizate în funcție de criteriile prevăzute la art.5;",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Liftul poate intra în consolidare sau reabilitare termică",
-          "text": "Nou: lifturile, rampele sau platformele pot fi făcute odată cu consolidarea seismică a blocurilor RsI/RsII sau cu reabilitarea termică, prin completarea Legii 212/2022 și a OUG 18/2009.",
+          "title": "Autorizare fără taxe și fără act de proprietate",
+          "text": "Inițial, scutirile de taxe și termenele erau lăsate Guvernului. Acum lucrările nu plătesc taxe de autorizare, iar autorizația se dă fără act de proprietate sau carte funciară (art. 13, 14).",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 13",
+          "before": "(2) Termenele de avizare și autorizare, precum și categoriile de taxe de la care se poate acorda scutire se stabilesc prin hotărâre a Guvernului.",
+          "after": "autorizația de construire se emite fără prezentarea titlului asupra imobilului, teren și/sau construcție, a extrasului de plan cadastral și a extrasului de carte funciară de informare.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Lift odată cu consolidarea sau reabilitarea termică",
+          "text": "Blocurile cu risc seismic I sau II intră doar odată cu consolidarea sau după ea. Lifturile pot fi incluse în consolidarea seismică (Legea 212/2022) și în reabilitarea termică (OUG 18/2009) (art. 1, 15, 16).",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. 15, art. 16",
-          "before": null,
-          "after": "În cadrul lucrărilor de intervenție pentru creșterea performanței energetice a blocurilor de locuințe pot fi realizate, în mod integrat, lucrări de accesibilizare constând în instalarea de lifturi",
-          "beforeAbsent": true,
+          "article": "art. 1 alin. (3)–(4), art. 15, art. 16",
+          "before": "(3) Clădirile de locuințe expertizate tehnic și încadrate în clasele I si II de risc seismic pot fi incluse în programul național numai cu respectarea legislației în vigoare privind reducerea riscului seismic",
+          "after": "(1) În cadrul lucrărilor de intervenție pentru creșterea performanței energetice a blocurilor de locuințe pot fi realizate, în mod integrat, lucrări de accesibilizare constând în instalarea de lifturi",
+          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Nicio sumă sigură: pilotul fără buget, etapa a doua pe fonduri UE viitoare",
+            "text": "Nicio sumă de la buget; etapa a doua depinde de fonduri UE nesigure",
             "major": true,
             "article": "art. 4 alin. (2), art. 10"
           },
           {
-            "text": "Proprietarii plătesc toată întreținerea liftului, fără sprijin pentru cei vulnerabili",
+            "text": "Legea nu spune dacă și cât plătesc proprietarii din costul liftului",
+            "major": true,
+            "article": "art. 4"
+          },
+          {
+            "text": "Proprietarii plătesc toată întreținerea unui lift care e al primăriei",
             "major": true,
             "article": "art. 12 alin. (4)"
           },
           {
-            "text": "Liftul aparține primăriei, proprietarii au doar drept de folosință",
+            "text": "Nu se știe cine plătește reparațiile capitale și înlocuirea liftului",
             "major": true,
             "article": "art. 12"
           },
           {
-            "text": "Neclar dacă înscrierea cere acordul tuturor proprietarilor sau doar majoritatea",
+            "text": "Proprietatea liftului din casa scării și din etapa a doua, nereglementată",
             "major": true,
-            "article": "art. 7 alin. (2) lit. b)"
+            "article": "art. 12 alin. (2)"
           },
           {
-            "text": "Selecție practic „primul venit”, criterii foarte largi, „vârstnic” nedefinit",
-            "major": false,
-            "article": "art. 4 alin. (1), art. 5"
+            "text": "Niciun ajutor prevăzut pentru proprietarii vulnerabili la plata întreținerii",
+            "major": true,
+            "article": "art. 12"
           },
           {
-            "text": "Pilotul nu mai garantează cel puțin un bloc în fiecare județ",
-            "major": false,
+            "text": "Pilotul se dă în ordinea cererilor, fără garanție pentru fiecare județ",
+            "major": true,
             "article": "art. 4 alin. (1) lit. a)"
           },
           {
-            "text": "Expertiza doar pentru spațiul afectat poate fi insuficientă la blocuri vechi",
-            "major": false,
-            "article": "art. 7 alin. (4)"
-          },
-          {
-            "text": "Neconcordanță: 3 niveluri în lege, peste 3 etaje la modificarea Legii 50",
-            "major": false,
-            "article": "art. 1 alin. (2), art. 14"
-          },
-          {
-            "text": "Autorizare fără act de proprietate sau carte funciară, risc de dispute",
-            "major": false,
+            "text": "Autorizație fără act de proprietate, posibil pe terenuri cu situație juridică neclară",
+            "major": true,
             "article": "art. 13 alin. (2)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Intră toate blocurile cu cel puțin 3 niveluri, indiferent de anul construirii",
-            "major": true,
-            "article": "art. 1 alin. (2)"
           },
           {
-            "text": "Autorizarea lucrărilor de accesibilizare nu mai costă taxe",
-            "major": true,
-            "article": "art. 13 alin. (1)"
+            "text": "Neclar dacă liftul e în domeniul public sau privat al primăriei",
+            "major": false,
+            "article": "art. 12 alin. (1)"
           },
           {
-            "text": "Nu mai e nevoie de documentație de urbanism pentru lifturi și rampe",
+            "text": "Locul în coadă depinde de cât de repede trimite primăria cererea",
+            "major": false,
+            "article": "art. 4 alin. (4)"
+          },
+          {
+            "text": "Criteriile de prioritate sunt atât de largi încât aproape orice bloc trece",
+            "major": false,
+            "article": "art. 5"
+          },
+          {
+            "text": "„Persoană vârstnică” nu e definită",
+            "major": false,
+            "article": "art. 5"
+          },
+          {
+            "text": "Scutirea de urbanism vizează doar blocuri peste 3 etaje, programul de la 3 niveluri",
             "major": false,
             "article": "art. 14"
           },
           {
-            "text": "Pot fi instalate și rampe, platforme elevatoare sau scări mecanizate",
+            "text": "Neclar dacă acordul scris trebuie dat de toți proprietarii sau de majoritate",
             "major": false,
-            "article": "art. 4 alin. (1) lit. c), art. 6 alin. (2)"
+            "article": "art. 7 alin. (2) lit. b)"
           },
           {
-            "text": "Liftul poate fi făcut odată cu consolidarea seismică sau reabilitarea termică",
+            "text": "Blocurile fără asociație de proprietari nu mai au cale explicită de înscriere",
             "major": false,
-            "article": "art. 15, art. 16"
+            "article": "art. 7"
           },
           {
-            "text": "Blocurile cu risc seismic pot intra odată cu consolidarea sau după",
+            "text": "Etapa a doua nu are niciun termen",
             "major": false,
-            "article": "art. 1 alin. (4)"
+            "article": "art. 4 alin. (1) lit. b)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Programul cuprinde toate blocurile fără lift de la 3 niveluri, din orice an",
+            "major": true,
+            "article": "art. 1 alin. (2)"
           },
           {
-            "text": "Proiectul pilot are termen: 100 de blocuri în 18 luni",
+            "text": "Participarea e voluntară, doar la cererea și votul asociației",
+            "major": true,
+            "article": "art. 4 alin. (4), art. 7 alin. (2)"
+          },
+          {
+            "text": "Pilotul e finanțat și derulat de Ministerul Dezvoltării",
+            "major": true,
+            "article": "art. 4 alin. (2) lit. a)"
+          },
+          {
+            "text": "Fără taxe de autorizare pentru lucrările de accesibilizare",
+            "major": true,
+            "article": "art. 13 alin. (1)"
+          },
+          {
+            "text": "Pilotul de 100 de lifturi are termen de 18 luni",
             "major": false,
             "article": "art. 4 alin. (1) lit. a)"
           },
           {
-            "text": "Asociațiile neselectate pot cere bani de la primărie sau din fonduri UE",
+            "text": "Primăria face documentația tehnică simplificată, la cererea asociației",
+            "major": false,
+            "article": "art. 7 alin. (3)–(4)"
+          },
+          {
+            "text": "Autorizare fără documentație de urbanism pentru lifturi și rampe",
+            "major": false,
+            "article": "art. 14"
+          },
+          {
+            "text": "Liftul poate fi montat odată cu consolidarea seismică sau reabilitarea termică",
+            "major": false,
+            "article": "art. 15, art. 16"
+          },
+          {
+            "text": "Blocurile cu risc seismic primesc lift doar odată cu sau după consolidare",
+            "major": false,
+            "article": "art. 1 alin. (3)–(4)"
+          },
+          {
+            "text": "Se pot monta și rampe, platforme elevatoare sau scări mecanizate",
+            "major": false,
+            "article": "art. 4 alin. (1) lit. c), art. 6 alin. (2)"
+          },
+          {
+            "text": "Liftul trebuie să respecte normele pentru persoane cu dizabilități și să consume puțin",
+            "major": false,
+            "article": "art. 6 alin. (1)"
+          },
+          {
+            "text": "Cine nu intră în pilot poate cere bani locali sau europeni",
             "major": false,
             "article": "art. 4 alin. (5)"
           },
           {
-            "text": "Primăria întocmește documentația tehnică simplificată la cererea asociației",
+            "text": "Raport anual public al ministerului și evaluarea impactului social",
             "major": false,
-            "article": "art. 7 alin. (3)"
+            "article": "art. 9, art. 11"
           },
           {
-            "text": "Lifturile se montează fără a strica aspectul arhitectural al blocului",
+            "text": "Normele de aplicare, în 60 de zile, prin ordin comun a trei ministere",
             "major": false,
-            "article": "art. 6 alin. (3), art. 8 alin. (3)"
-          },
-          {
-            "text": "Raport anual public despre stadiul programului, trimis Guvernului și Parlamentului",
-            "major": false,
-            "article": "art. 9 lit. c)"
+            "article": "art. 17"
           }
         ],
         "partial": false
@@ -243,185 +299,191 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:28:13.471Z"
+      "basis": {
+        "a": "49887720ed167fcb",
+        "b": "6418c23eab423cb9",
+        "findings": "53448fda3a02d24f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:08:27.964Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Banii de la stat devin nerambursabili, iar liftul e al proprietarilor, nu al primăriei",
-      "summary": "Acum legea spune din ce bani se plătește programul, că banii statului nu se dau înapoi, că liftul e al proprietarilor și după ce criterii se aleg blocurile. Rămân riscuri: banii primăriei ar putea fi ceruți înapoi, iar ministerul selectează tot cronologic.",
+      "headline": "Liftul devine al proprietarilor din bloc, iar finanțarea programului are acum reguli",
+      "summary": "Acum liftul din bloc e al proprietarilor, nu al primăriei, iar legea spune de unde vin banii; cei de la stat nu se dau înapoi. Pilotul se limitează la două blocuri pe reședință de județ sau sector, iar ordinea cronologică se bate cap în cap cu noile criterii de prioritate.",
       "changes": [
         {
-          "title": "Bani de la stat nerambursabili, surse de finanțare precizate",
-          "text": "Art. 5 enumeră sursele (fonduri europene, buget de stat, buget local, donații), iar art. 7 alin. (1) spune că banii de la stat nu se dau înapoi. Sume concrete tot nu sunt.",
+          "title": "Liftul devine al proprietarilor din bloc, nu al primăriei",
+          "text": "Inițial, în pilot primăria devenea proprietara liftului. Acum, în tot programul, liftul e al proprietarilor în cotă-parte indiviză; primăria rămâne proprietară doar pe terenul de lângă bloc.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 5, art. 7 alin. (1)",
-          "before": "a) prima etapă - proiectul pilot se derulează și finanțează de către Ministerul Dezvoltării, Lucrărilor Publice și Administrației",
-          "after": "Finanțarea acordată de la bugetul de stat prin programul național este nerambursabilă.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Liftul devine al proprietarilor, nu al primăriei",
-          "text": "Art. 20 alin. (1): liftul și instalațiile aparțin în cote-părți proprietarilor din bloc. Inițial, la pilot, primăria devenea proprietara. Pe terenul de lângă bloc rămâne al primăriei.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 20 alin. (1)",
+          "article": "art. 20",
           "before": "În cadrul proiectului pilot, lucrările de construire și instalare a lifturilor se realizează de către autoritățile administrației publice locale, care dobândesc proprietatea asupra instalațiilor astfel realizate, în condițiile prezentei legi.",
           "after": "Proprietatea asupra liftului și a instalației liftului sau a instalațiilor alternative/complementare destinate sporirii accesibilizării fizice aparține, în cotă-parte indiviză, proprietarilor din condominiu.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Criterii reale de prioritate în locul „primul venit”",
-          "text": "Art. 13 alin. (2) prioritizează blocurile cu mai mulți vârstnici, persoane cu dizabilități sau copii mici, mai înalte și proiectate după 1978. Dar art. 9 alin. (2) cere tot selecție cronologică.",
+          "title": "Finanțare reglementată, banii de la stat nu se returnează",
+          "text": "Noile art. 5-11 spun de unde vin banii (fonduri europene, buget de stat, bugete locale, donații), că sumele de la stat sunt nerambursabile și permit contracte multianuale de finanțare.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 13 alin. (2)",
-          "before": "respectiv de către autoritățile administrației publice locale cu respectarea a cel puțin unuia dintre următoarele criterii de prioritizare:",
-          "after": "a) numărul persoanelor prevăzute la alin. (1), condominiile în care numărul acestora este mai mare fiind prioritare;",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Banii primăriei ar putea fi ceruți înapoi",
-          "text": "Art. 7 alin. (2): sumele din bugetul local sunt nerambursabile doar dacă le declară așa consiliul local. Altfel ar putea fi recuperate de la proprietari, fără cotă, termen sau procedură.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 7 alin. (2)",
+          "article": "art. 5-11",
           "before": null,
-          "after": "În baza hotărârii autorităților deliberative ale beneficiarilor programului național, sumele alocate de la bugetul local prevăzute la art. 6 pot fi declarate nerambursabile.",
+          "after": "Finanțarea acordată de la bugetul de stat prin programul național este nerambursabilă.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Pilotul: câte două blocuri în fiecare reședință de județ",
-          "text": "Art. 12 alin. (1) lit. a): pilotul, de maximum 100 de blocuri, finanțează două blocuri din fiecare reședință de județ sau sector, nu după ordinea cererilor. Celelalte localități așteaptă etapa a doua.",
+          "title": "Pilot: două blocuri în fiecare reședință de județ",
+          "text": "Inițial, blocurile din pilot se alegeau în ordinea cererilor. Acum se finanțează câte două blocuri din fiecare reședință de județ sau sector, cel mult 100; celelalte orașe rămân în afara pilotului.",
           "effect": "neutru",
           "major": true,
           "article": "art. 12 alin. (1) lit. a)",
           "before": "Selecția se va face în ordinea solicitărilor primite de Ministerul Dezvoltării, Lucrărilor Publice și Administrației și vor fi prioritizate în funcție de criteriile prevăzute la art.5;",
-          "after": "Pentru realizarea primei etape, se acordă finanțare pentru un număr de două condominii din fiecare reședință de județ/subdiviziune administrativ-teritorială, conform mecanismului de finanțare a programului pilot elaborat de Ministerul Investițiilor și Proiectelor Europene;",
+          "after": "Pentru realizarea primei etape, se acordă finanțare pentru un număr de două condominii din fiecare reședință de județ/subdiviziune administrativ-teritorială",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Cererile se depun abia după includerea în buget",
-          "text": "Art. 9 alin. (1): platforma pentru cereri se deschide doar după ce programul intră în legea bugetului, deși cele 18 luni ale pilotului curg de la intrarea în vigoare a legii.",
+          "title": "Două reguli de selecție care se contrazic",
+          "text": "Art. 9 alin. (2) cere selecția în ordine cronologică, iar noul art. 13 alin. (2) dă prioritate scărilor cu mai mulți beneficiari, blocurilor mai înalte și mai noi. Nu se spune ce primează.",
           "effect": "mai_rau",
-          "major": false,
-          "article": "art. 9 alin. (1)",
+          "major": true,
+          "article": "art. 9 alin. (2), art. 13 alin. (2)",
           "before": null,
-          "after": "Platforma electronică se va deschide după ce programul va fi cuprins în legea bugetului de stat.",
+          "after": "selectează în ordinea cronologică, precum și în limita creditelor de angajament, prevăzute în legea bugetară anuală, lista de obiective propuse spre finanțare",
           "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Și familiile cu copii mici pot cere lift",
+          "text": "Art. 13 adaugă o nouă condiție de eligibilitate: pe scară, mai sus de parter, locuiește o familie cu un copil antepreșcolar sau preșcolar. Mai multe blocuri pot intra în program.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 13 alin. (1) lit. d)",
+          "before": null,
+          "after": "d) pe scara condominiului locuiește, la alt nivel decât parter, cel puțin o familie care are în îngrijire un copil antepreșcolar sau preșcolar.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Blocurile cu risc seismic RsI/RsII ies din program",
+          "text": "Inițial erau excluse doar blocurile RsI/RsII neconsolidate. Acum art. 1 le exclude pe toate; lifturile lor se pot face doar integrat în programul de consolidare, după Legea 212/2022.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 1 alin. (3)-(4)",
+          "before": "b) condominiile expertizate tehnic și încadrate în clasa de risc seismic RsI sau RsII prin raport de expertiză tehnică, la care nu s-au executat lucrări de intervenție pentru creșterea nivelului de siguranță la acțiuni seismice a construcției existente.",
+          "after": "b) condominiile expertizate tehnic și încadrate în clasa de risc seismic RsI sau RsII prin raport de expertiză tehnică.",
+          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Ministerul selectează cererile cronologic, în conflict cu criteriile de prioritate din art. 13",
+            "text": "Selecția în ordine cronologică contrazice criteriile de prioritate; nu se spune care primează",
             "major": true,
-            "article": "art. 9 alin. (2)"
+            "article": "art. 9 alin. (2), art. 13 alin. (2)"
           },
           {
-            "text": "Banii primăriei ar putea fi recuperați de la proprietari, fără reguli clare",
-            "major": true,
-            "article": "art. 7 alin. (2)"
-          },
-          {
-            "text": "Nicio sumă alocată; totul depinde de bugetele anuale și de fonduri europene",
-            "major": true,
-            "article": "art. 5, art. 12 alin. (2)"
-          },
-          {
-            "text": "Mandatul cu două treimi îi obligă și pe proprietarii care nu vor liftul",
-            "major": true,
-            "article": "art. 7 alin. (3)"
-          },
-          {
-            "text": "Neclar dacă e nevoie de acordul scris al tuturor proprietarilor sau al majorității",
-            "major": true,
-            "article": "art. 15 alin. (2) lit. b)"
-          },
-          {
-            "text": "Pilotul finanțează doar blocuri din reședințele de județ și sectoarele Bucureștiului",
+            "text": "Pilotul finanțează doar câte două blocuri din reședințele de județ și sectoare",
             "major": true,
             "article": "art. 12 alin. (1) lit. a)"
           },
           {
-            "text": "Platforma de cereri se deschide doar după includerea programului în bugetul de stat",
+            "text": "Nu e clar dacă proprietarii trebuie să returneze banii din bugetul local",
+            "major": true,
+            "article": "art. 7 alin. (2)"
+          },
+          {
+            "text": "Cererile se pot depune abia după ce programul intră în bugetul de stat",
+            "major": true,
+            "article": "art. 9 alin. (1)"
+          },
+          {
+            "text": "Blocurile încadrate RsI/RsII sunt excluse, fără excepție pentru cele deja consolidate",
+            "major": true,
+            "article": "art. 1 alin. (3) lit. b)"
+          },
+          {
+            "text": "«Persoană vârstnică» nu e definită; aproape orice bloc îndeplinește condițiile",
+            "major": true,
+            "article": "art. 13 alin. (1)"
+          },
+          {
+            "text": "Scutirea de urbanism prinde doar blocuri cu peste 3 etaje, nu P+2 și P+3",
+            "major": true,
+            "article": "art. 22"
+          },
+          {
+            "text": "Autorizația se emite fără act de proprietate, extras de plan cadastral sau carte funciară",
+            "major": true,
+            "article": "art. 21 alin. (2)"
+          },
+          {
+            "text": "Liftul pe terenul de lângă bloc e al primăriei, dar întreținerea e a proprietarilor",
+            "major": true,
+            "article": "art. 20 alin. (2), (4)"
+          },
+          {
+            "text": "Evidențele fiscale se actualizează; nu e clar dacă impozitul pe clădire crește",
+            "major": true,
+            "article": "art. 20 alin. (5)"
+          },
+          {
+            "text": "Locul în coadă depinde de cât de repede depune primăria cererea",
             "major": false,
             "article": "art. 9 alin. (1)"
           },
           {
-            "text": "Aproape orice bloc e eligibil, iar „persoana vârstnică” nu e definită",
+            "text": "Dovada dizabilității implică date de sănătate, fără garanții de protecție în lege",
             "major": false,
             "article": "art. 13 alin. (1)"
           },
           {
-            "text": "Expertiza tehnică doar pentru spațiul afectat poate fi insuficientă la blocuri vechi",
+            "text": "Ministerul dezvoltării nu mai are obligația unui raport public anual",
             "major": false,
-            "article": "art. 15 alin. (4)"
+            "article": "art. 17"
           }
         ],
         "good": [
           {
-            "text": "Finanțarea de la bugetul de stat este nerambursabilă",
-            "major": true,
-            "article": "art. 7 alin. (1)"
-          },
-          {
-            "text": "Liftul devine proprietate comună a proprietarilor din bloc",
+            "text": "Liftul din bloc e proprietatea comună a proprietarilor, în cotă-parte indiviză",
             "major": true,
             "article": "art. 20 alin. (1)"
           },
           {
-            "text": "Prioritate pentru blocurile cu mai multe persoane vulnerabile, mai înalte și mai noi",
+            "text": "Banii de la bugetul de stat pentru lifturi sunt nerambursabili",
             "major": true,
-            "article": "art. 13 alin. (2)"
+            "article": "art. 7 alin. (1)"
           },
           {
-            "text": "Surse de finanțare precizate: fonduri europene, buget de stat, buget local, donații",
+            "text": "Legea enumeră sursele: fonduri europene, buget de stat, bugete locale, donații",
             "major": true,
-            "article": "art. 5 alin. (1)"
+            "article": "art. 5"
           },
           {
-            "text": "Pot intra și blocurile unde locuiesc familii cu copii mici",
+            "text": "Familiile cu copii antepreșcolari sau preșcolari pe scară pot cere lift",
             "major": true,
             "article": "art. 13 alin. (1) lit. d)"
           },
           {
-            "text": "Autorizație de construire fără taxe și fără acte de proprietate sau carte funciară",
+            "text": "Autorizarea lucrărilor de accesibilizare e scutită de taxe",
             "major": true,
-            "article": "art. 21"
+            "article": "art. 21 alin. (1)"
           },
           {
-            "text": "Autorizație fără documentație de urbanism pentru lucrările de accesibilizare",
-            "major": false,
-            "article": "art. 22"
-          },
-          {
-            "text": "Primăria face documentația tehnică simplificată la cererea asociației",
-            "major": false,
-            "article": "art. 15 alin. (3)"
-          },
-          {
-            "text": "Lifturile pot fi montate odată cu consolidarea seismică sau reabilitarea termică",
-            "major": false,
-            "article": "art. 23, art. 24"
-          },
-          {
-            "text": "Pe lângă lifturi, sunt permise platforme elevatoare, rampe și scări mecanizate",
+            "text": "Se pot finanța și platforme elevatoare, rampe sau scări mecanizate, nu doar lifturi",
             "major": false,
             "article": "art. 4 lit. a), art. 12 alin. (1) lit. c)"
           },
           {
-            "text": "Contracte de finanțare multianuale, iar creditele neutilizate se refolosesc pentru cereri amânate",
+            "text": "Primăria face documentația tehnică simplificată la cererea asociației",
             "major": false,
-            "article": "art. 10, art. 11"
+            "article": "art. 15 alin. (3)-(4)"
           },
           {
             "text": "Primăriile pot finanța lifturi și prin programe locale proprii",
@@ -429,14 +491,34 @@
             "article": "art. 1 alin. (5)"
           },
           {
-            "text": "Secțiune publică despre program pe site-ul ministerului",
+            "text": "Contracte de finanțare multianuale, de până la 3 ani plus un an",
+            "major": false,
+            "article": "art. 11"
+          },
+          {
+            "text": "Banii economisiți merg la cererile rămase anterior fără finanțare",
+            "major": false,
+            "article": "art. 10 alin. (2)-(3)"
+          },
+          {
+            "text": "Au prioritate scările cu mai mulți beneficiari și blocurile mai înalte",
+            "major": false,
+            "article": "art. 13 alin. (2)"
+          },
+          {
+            "text": "Primăriile inventariază în 6 luni blocurile fără lift",
+            "major": false,
+            "article": "art. 16 alin. (1)"
+          },
+          {
+            "text": "Secțiune publică despre program pe site-ul ministerului dezvoltării",
             "major": false,
             "article": "art. 9 alin. (1)"
           },
           {
-            "text": "Inventarul blocurilor fără lift, făcut de primării în 6 luni",
+            "text": "Lifturile se pot integra în consolidarea seismică și reabilitarea termică",
             "major": false,
-            "article": "art. 16 alin. (1)"
+            "article": "art. 23, art. 24"
           }
         ],
         "partial": false
@@ -448,7 +530,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:30:44.431Z"
+      "basis": {
+        "a": "6418c23eab423cb9",
+        "b": "0326f126898da193",
+        "findings": "60a9c94b7b0ce7cb",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:11:53.843Z"
     }
   ]
 }

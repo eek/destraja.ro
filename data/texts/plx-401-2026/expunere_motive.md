@@ -245,13 +245,35 @@ L E G E pentru 25 din Lege completarea avt.15 învățământului preuniversitar
 | 42 | BERGSCU MONICA-CELENA |  | USD |
 | 43 | STABO OBOH |  | USD/USD |
 
-LISTA SEMNĂTURI | completata ar at / >
-
 LEGE pentru propunerea legislativă pentru ai din Legea învățământului preuniversitar nr. 198/2023.
 
-NR. DEPUTAT/SENATOR | SEMNĂTURĂ PARTID
-
-y/4 COSTIN E MRNIJELA &J (2
+<table>
+<tbody>
+<tr><td>NR.</td><td>DEPUTAT/SENATOR</td><td rowspan="4">SEMNĂTURĂ</td><td>PARTID</td></tr>
+<tr><td>44</td><td>CRISTINA-EMANUELA DASCALU</td><td>AUR</td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
 
 ## LISTA SEMNĂTURI 15
 

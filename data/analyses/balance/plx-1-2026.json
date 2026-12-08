@@ -1,95 +1,87 @@
 {
   "slug": "plx-1-2026",
   "billId": "PL-x 1/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:23:39.493Z",
-  "inputHash": "bc95b5126326",
-  "riskScore": 3,
-  "summary": "Măsuri temporare utile pentru a preveni criza de personal în justiție, stricate de o eroare gravă de dată și de un plafon permanent neclar pentru promovarea pe loc.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:11:13.564Z",
+  "inputHash": "c153f664f743",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 10988,
+    "memoChars": 25265,
+    "baseline": {
+      "file": "data/baseline/plx-1-2026.json",
+      "key": "5728dd34deb9f73f",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O ordonanță de avarie în mare parte justificată de deficitul de magistrați, dar care strecoară o restricție permanentă de carieră fără fundamentare și fără analiză bugetară.",
   "good": [
     {
-      "text": "Menține formarea de 2 ani la INM pentru admișii din 2026, evitând un gol de absolvenți în 2029 și blocaje în recrutarea judecătorilor și procurorilor stagiari în instanțele cu deficit.",
+      "text": "Menținerea formării la INM la 2 ani pentru promoția 2026 previne apariția unui an fără absolvenți (2029), care ar agrava deficitul de magistrați, și evită blocarea INM în perioada renovării sediului.",
       "article": "Art. I alin. (1)",
       "quote": "Durata cursurilor de formare profesională a auditorilor de justiție admisi la Institutul Național al Magistraturii în anul 2026 este de 2 ani.",
       "weight": 3
     },
     {
-      "text": "Păstrează în 2026 perioada de auditor în calculul vechimii, menținând o bază largă de selecție pentru promovări și recrutări la parchetele specializate cu deficit de personal.",
-      "article": "Art. II pct. 2",
+      "text": "Includerea anilor de auditor în vechime până la 1 ianuarie 2027 păstrează mai mulți candidați eligibili pentru promovări efective și pentru posturile vacante de la DNA și DIICOT, fără a elimina concursurile.",
+      "article": "Art. II pct. 2 și Art. III",
       "quote": "Până la această dată, în calculul vechimilor prevăzute de prezenta lege se ia în considerare perioada cât judecătorul sau procurorul a avut calitatea de auditor de justiție",
       "weight": 3
     },
     {
-      "text": "Păstrează stagii practice obligatorii de minimum 3 luni în anul I și 6 luni în anul II, plus testul psihologic, asigurând pregătirea aplicată a viitorilor magistrați.",
-      "article": "Art. I alin. (2)",
-      "quote": "Stagiile de practică ale auditorilor de justiție trebuie să aibă o durată de minimum 3 luni în primul an și de minimum 6 luni în al doilea an.",
-      "weight": 2
-    },
-    {
-      "text": "Suspendă în 2026 doar promovarea pe loc, reducând cheltuieli cu grade salariale fără mutare la instanțe superioare, fără a bloca promovările efective unde lipsesc oameni.",
+      "text": "Suspendarea promovării pe loc până la 31 decembrie 2026 limitează acordarea de salarii de grad superior fără mutare efectivă și poate orienta magistrații spre posturile vacante de la instanțe și parchete superioare.",
       "article": "Art. II pct. 1",
       "quote": "Până la data de 31 decembrie 2026, prevederile prezentei legi privind concursul sau examenul de promovare pe loc la instanțe și parchete nu se aplică.",
       "weight": 2
     },
     {
-      "text": "Stabilește criterii obiective și ordonate de departajare la egalitate de medii pentru numirea absolvenților INM, limitând riscul de arbitrar la repartizare.",
-      "article": "Art. I alin. (4)",
-      "quote": "La egalitate de medii au prioritate, în următoarea ordine, candidații care au obținut: nota finală mai mare la examenul de absolvire, media mai mare a celor doi ani de formare profesională la Institutul Național al Magistraturii",
-      "weight": 1
+      "text": "Chiar cu durata de 2 ani, legea păstrează practica obligatorie (3 luni în anul I, 6 în anul II), testul psihologic, examenul de absolvire, buna reputație și reguli clare de departajare la repartizare.",
+      "article": "Art. I alin. (2)–(5)",
+      "quote": "Stagiile de practică ale auditorilor de justiție trebuie să aibă o durată de minimum 3 luni în primul an și de minimum 6 luni în al doilea an.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Conține o greșeală de redactare gravă, stabilind intrarea în vigoare „la data de anuarie 2027” în loc de „1 ianuarie 2027”, ceea ce creează neclaritate asupra momentului aplicării legii.",
-      "article": "Art. III",
-      "quote": "dispozițiile prezentei legi privind calculul vechimilor fără luarea în considerare a perioadei cât procurorul a avut calitatea de auditor de justiție intră în vigoare la data de anuarie 2027.",
-      "weight": 3
-    },
-    {
-      "text": "Introduce prin ordonanță de urgență un plafon permanent de 20% pentru promovarea pe loc după 2026, deși titlul vorbește de măsuri temporare și lipsește urgența pentru viitor.",
+      "text": "Introduce prin OUG un plafon permanent din 2027 (cel mult 20% din posturile vacante la promovarea pe loc), fără urgență reală, fără cifre justificative și fără reguli de calcul sau repartizare pe instanțe.",
       "article": "Art. II pct. 1",
       "quote": "După această dată, numărul de posturi care se scoate la concurs în vederea promovării pe loc la instanțe și parchete nu poate depăși 20% din totalul posturilor vacante pe fiecare nivel de instanțe sau, după caz, parchete.",
       "weight": 3
     },
     {
-      "text": "Plafonul de 20% pentru promovarea pe loc nu precizează perioada de calcul, data la care se numără posturile vacante sau modul de rotunjire a fracțiunilor, permițând interpretări arbitrare.",
-      "article": "Art. II pct. 1",
-      "quote": "numărul de posturi care se scoate la concurs în vederea promovării pe loc la instanțe și parchete nu poate depăși 20% din totalul posturilor vacante pe fiecare nivel de instanțe sau, după caz, parchete.",
+      "text": "Expunerea de motive lasă complet goale secțiunile de impact financiar și socioeconomic, deși Guvernul invocă presiuni bugetare majore la INM și schimbă reguli cu efect direct asupra cheltuielilor salariale.",
+      "article": "Art. I–III",
+      "quote": null,
       "weight": 2
     },
     {
-      "text": "Amână din nou, prin ordonanță adoptată pe 30 decembrie, formarea de 3 ani la INM, fără un calendar clar al tranziției și cu semne de întrebare privind urgența.",
-      "article": "Art. I alin. (1)",
-      "quote": "neadoptarea acestor măsuri până la data de 31 decembrie 2025 poate avea consecințe negative asupra funcționării sistemului judiciar, în general, și asupra capacității instituționale a Institutului Național al Magistraturii, în special,",
+      "text": "Emisă pe 30 decembrie 2025 pentru termene cunoscute din 2022, ordonanța perpetuează amânările anuale prin OUG în justiție, fără un calendar asumat pentru pregătirea INM și fără consultare reală.",
+      "article": "Art. I–III",
+      "quote": "se impune adoptarea de măsuri imediate prin ordonanță de urgență.",
       "weight": 2
     },
     {
-      "text": "Prelungește până în 2027 calcularea perioadei de cursant INM ca vechime pentru promovări și numiri la DNA și DIICOT, amânând aplicarea criteriului de experiență efectivă ca magistrat.",
-      "article": "Art. II pct. 2",
+      "text": "Păstrarea duratei de 2 ani la INM și includerea anilor de auditor în vechime amână standardele mai stricte din 2022, permițând promovări și numiri la DNA/DIICOT cu mai puțină practică efectivă.",
+      "article": "Art. I alin. (1), Art. II pct. 2 și Art. III",
       "quote": "dispozițiile prezentei legi care privesc calculul vechimilor fără luarea în considerare a perioadei cât judecătorul sau procurorul a avut calitatea de auditor de justiție",
       "weight": 2
-    },
-    {
-      "text": "Textul legii conține greșeli de tastare („admisi”, „stagiarî”), arătând o redactare grăbită și lipsă de verificare tehnică înainte de adoptare.",
-      "article": "Art. I alin. (4)",
-      "quote": "Absolvenții Institutului Național al Magistraturii care se bucură de bună reputație sunt numiți de secția corespunzătoare a Consiliului Superior al Magistraturii în funcțiile de judecători sau procurori stagiarî",
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Corectarea datei din Art. III în „1 ianuarie 2027” și eliminarea plafonului permanent și neclar de 20% pentru promovarea pe loc de după 2026 din Art. II pct. 1.",
+    "text": "Eliminarea plafonului permanent de 20% pentru promovarea pe loc din Art. II pct. 1 (pentru a fi dezbătut separat, prin lege ordinară și cu studiu de impact) ar limita ordonanța la măsuri strict temporare.",
     "removes": [
-      0,
-      1,
-      2
+      0
     ],
     "levelAfter": "green",
     "scoreAfter": 2
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

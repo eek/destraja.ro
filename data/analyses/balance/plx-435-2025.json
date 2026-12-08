@@ -1,86 +1,85 @@
 {
   "slug": "plx-435-2025",
   "billId": "Pl-x 435/2025",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-12T10:24:17.437Z",
-  "inputHash": "90621ecfae79",
-  "riskScore": 3,
-  "summary": "Un demers util pentru liceele agricole și silvice, dar redactat sumar, fără garanții că terenurile preluate de primării își vor păstra destinația didactică.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:26:46.176Z",
+  "inputHash": "cdd6c11c1c6c",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 997,
+    "memoChars": 2856,
+    "baseline": "no-acts"
+  },
+  "summary": "O intenție bună pentru școlile agricole și silvice, dar redactată sumar și fără garanții împotriva înstrăinării terenurilor.",
   "good": [
     {
-      "text": "Permite primăriilor să preia terenurile folosite de liceele agricole și silvice, astfel încât să poată investi fonduri europene și locale în modernizarea lor.",
+      "text": "Permite transferul terenurilor statului folosite de liceele agricole și silvice către autoritățile locale, facilitând atragerea de fonduri europene și modernizarea școlilor.",
       "article": "art. unic (art. 35 alin. (4))",
-      "quote": "în folosința instituțiilor de învățământ preuniversitar cu profil agricol sau silvic, pot trece, prin hotărâre a guvernului, în domeniul public al unităților administrativ-teritoriale pe raza cărora se află respectivele instituții de învățământ.",
-      "weight": 3
+      "quote": "pot trece, prin hotărâre a guvernului, în domeniul public al unităților administrativ-teritoriale pe raza cărora se află respectivele instituții de învățământ.",
+      "weight": 2
+    },
+    {
+      "text": "Transferul nu este automat, ci depinde de o hotărâre a Guvernului, iar terenurile intră în domeniul public local, permițând verificarea fiecărui caz în parte.",
+      "article": "art. unic (art. 35 alin. (4))",
+      "quote": "pot trece, prin hotărâre a guvernului, în domeniul public al unităților administrativ-teritoriale",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Nu obligă primăriile să păstreze destinația școlară a terenurilor preluate; ulterior, consiliul local le-ar putea schimba destinația sau trece în domeniul privat.",
+      "text": "Nu obligă autoritățile locale să păstreze destinația școlară sau agricolă și nu prevede revenirea terenului la stat; după transfer, terenurile valoroase pot fi trecute în domeniul privat și vândute.",
       "article": "art. unic (art. 35 alin. (4))",
       "quote": "pot trece, prin hotărâre a guvernului, în domeniul public al unităților administrativ-teritoriale pe raza cărora se află respectivele instituții de învățământ.",
       "weight": 3
     },
     {
-      "text": "Nu exclude de la transfer terenurile revendicate sau aflate în litigiu de retrocedare, ceea ce poate complica sau bloca restituirea lor către foștii proprietari.",
+      "text": "Nu condiționează hotărârea Guvernului de o cerere a consiliului local sau județean, cum cere Codul administrativ, și nu clarifică relația cu regulile speciale privind pădurile și terenurile ADS.",
       "article": "art. unic (art. 35 alin. (4))",
-      "quote": "Terenurile care la data intrării în vigoare a prezentei legi se află în domeniul public al statului și în folosința instituțiilor de învățământ preuniversitar cu profil agricol sau silvic, pot trece, prin hotărâre a guvernului",
+      "quote": "se află în domeniul public al statului și în folosința instituțiilor de învățământ preuniversitar cu profil agricol sau silvic, pot trece, prin hotărâre a guvernului",
       "weight": 2
     },
     {
-      "text": "Termenul „în folosința” este vag și nu lămurește dacă se aplică doar terenurilor deținute cu act legal de școli sau și celor folosite doar în fapt ori prin protocol.",
+      "text": "Trimite terenurile la localitatea unde se află școala, fără a clarifica alegerea dintre comună/oraș și județ și fără soluție când fermele didactice sau pădurile sunt în altă comună.",
       "article": "art. unic (art. 35 alin. (4))",
-      "quote": "Terenurile care la data intrării în vigoare a prezentei legi se află în domeniul public al statului și în folosința instituțiilor de învățământ preuniversitar cu profil agricol sau silvic, pot trece, prin hotărâre a guvernului",
+      "quote": "în domeniul public al unităților administrativ-teritoriale pe raza cărora se află respectivele instituții de învățământ.",
       "weight": 2
     },
     {
-      "text": "Terenul trece la localitatea unde are sediul școala, nu la cea unde se află terenul, ceea ce creează blocaje când loturile agricole ale liceului sunt în altă comună.",
+      "text": "Formula «în folosința» este vagă (nu arată dacă e necesar un act oficial), iar legea exclude terenurile din domeniul privat al statului administrate de ADS, putând lăsa problema nerezolvată.",
       "article": "art. unic (art. 35 alin. (4))",
-      "quote": "pot trece, prin hotărâre a guvernului, în domeniul public al unităților administrativ-teritoriale pe raza cărora se află respectivele instituții de învățământ.",
+      "quote": "se află în domeniul public al statului și în folosința instituțiilor de învățământ preuniversitar cu profil agricol sau silvic",
       "weight": 2
     },
     {
-      "text": "Nu precizează dacă terenul revine primăriei (comună, oraș, municipiu) sau consiliului județean, ambele fiind unități administrativ-teritoriale pe raza cărora se află școala.",
+      "text": "Expresia «la data intrării în vigoare a prezentei legi», pusă direct în Legea nr. 18/1991, trimite literal la anul 1991, nu la legea nouă, creând confuzie și risc de blocaj la aplicare.",
       "article": "art. unic (art. 35 alin. (4))",
-      "quote": "pot trece, prin hotărâre a guvernului, în domeniul public al unităților administrativ-teritoriale pe raza cărora se află respectivele instituții de învățământ.",
+      "quote": "Terenurile care la data intrării în vigoare a prezentei legi se află în domeniul public al statului",
       "weight": 2
     },
     {
-      "text": "Nu cere acordul sau solicitarea consiliului local pentru preluarea terenului, așa cum impune procedura generală din Codul administrativ pentru transferul bunurilor statului.",
-      "article": "art. unic (art. 35 alin. (4))",
-      "quote": "pot trece, prin hotărâre a guvernului, în domeniul public al unităților administrativ-teritoriale pe raza cărora se află respectivele instituții de învățământ.",
-      "weight": 2
-    },
-    {
-      "text": "Transferul este doar opțional („pot trece”), fără criterii clare sau termene pentru Guvern, lăsând decizia exclusiv la aprecierea politică a executivului.",
-      "article": "art. unic (art. 35 alin. (4))",
-      "quote": "în folosința instituțiilor de învățământ preuniversitar cu profil agricol sau silvic, pot trece, prin hotărâre a guvernului, în domeniul public al unităților administrativ-teritoriale pe raza cărora se află respectivele instituții de învățământ.",
-      "weight": 1
-    },
-    {
-      "text": "Formula de adoptare invocă greșit art. 74 alin. (1) din Constituție (inițiativa legislativă) în loc de art. 76 alin. (1), care reglementează adoptarea legilor organice.",
-      "article": "formula de adoptare",
-      "quote": "Această lege a fost adoptată de Camera Deputaților și Senat, cu respectarea prevederilor art. 74 alin. (1) din Constituția României.",
+      "text": "Greșeli de redactare și tehnică legislativă: apare forma greșită «aliniat», «guvernului» este scris cu literă mică, iar formula de adoptare citează greșit art. 74 alin. (1) din Constituție.",
+      "article": "art. unic și formula de atestare",
+      "quote": "după alin. (3) se adaugă un nou aliniat, alin.(4) cu următorul cuprins:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Condiționarea transferului de cererea consiliului local, de păstrarea destinației didactice și de lipsa cererilor de retrocedare, plus clarificarea UAT-ului beneficiar și a formulei de adoptare.",
+    "text": "Rescrierea art. 35 alin. (4) pentru a impune păstrarea destinației școlare (cu revenire la stat), cererea prealabilă a autorității locale, indicarea corectă a beneficiarului și data legii noi.",
     "removes": [
       0,
       1,
       2,
-      3,
-      4,
-      5,
-      7
+      4
     ],
     "levelAfter": "green",
-    "scoreAfter": 1
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

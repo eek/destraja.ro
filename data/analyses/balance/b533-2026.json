@@ -1,157 +1,115 @@
 {
   "slug": "b533-2026",
   "billId": "B533/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-20T09:38:23.736Z",
-  "inputHash": "d0815fc182f8",
+  "updatedAt": "2026-12-02T14:42:26.494Z",
+  "inputHash": "422342d6da87",
   "riskScore": 3,
-  "summary": "Un proiect bun care face datele publice mai accesibile și mai transparente, dar afectat de amenzi formulate vag, erori de numerotare și termene strânse.",
+  "input": {
+    "textChars": 40213,
+    "memoChars": 25183,
+    "baseline": {
+      "file": "data/baseline/b533-2026.json",
+      "key": "bd5b3b565dd13892",
+      "articlesShown": 8,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă pentru deschiderea reală a datelor publice, afectată de erori de numerotare, câteva contravenții vagi și termene strânse de aplicare.",
   "good": [
     {
-      "text": "Elimină obligația cetățenilor și firmelor de a explica de ce cer date publice; solicitarea cere doar identificarea, adresa și documentele dorite.",
-      "article": "Art. I pct. 3 (art. 4 alin. (2))",
-      "quote": "Solicitarea se poate depune în format digital sau în format hârtie, cu respectarea condițiilor privind identificarea solicitantului prin nume, prenume sau denumirea entității, adresa de corespondență și indicarea documentelor solicitate.",
+      "text": "Acces mai rapid și mai liber la datele publice: dispare obligația de a declara scopul reutilizării, iar termenul de răspuns scade de la 30 la 20 de zile lucrătoare (maxim 40 cu o singură prelungire, față de 50 acum).",
+      "article": "Art. I pct. 3–4 (art. 4 alin. (2) și (8))",
+      "quote": "finalizează oferta de licență pentru solicitant cât mai curând posibil, dar nu mai târziu de 20 de zile lucrătoare de la primirea cererii.",
+      "lawQuote": "cu respectarea condițiilor privind identificarea solicitantului cu nume, prenume sau denumirea entității și adresa de corespondență și a documentelor solicitate și scopul pentru care urmează să fie utilizate.",
       "weight": 3
     },
     {
-      "text": "Reduce termenul de răspuns al instituțiilor la 20 de zile lucrătoare (de la 30), cu cel mult o singură prelungire motivată de 20 de zile pentru cereri complexe.",
-      "article": "Art. I pct. 4 (art. 4 alin. (8))",
-      "quote": "dar nu mai târziu de 20 de zile lucrătoare de la primirea cererii. În cazul cererilor complexe, termenul prevăzut la alin. (8) poate fi prelungit o singură dată cu cel mult 20 de zile lucrătoare.",
+      "text": "«Date deschise prin proiectare» devine obligație în achizițiile IT publice: sistemele noi sau modernizate trebuie să permită export deschis, metadate și API, verificate la recepție, înlocuind simpla încurajare din legea actuală.",
+      "article": "Art. I pct. 7, 12 și Art. VI (art. 8 alin. (3), art. 12 alin. (8)–(10))",
+      "quote": "Entitățile publice și întreprinderile publice care dezvoltă, achiziționează, modernizează sau recepționează sisteme informatice care colectează, administrează ori generează date care intră în domeniul de aplicare al prezentei legi au obligația de a respecta principiul datelor deschise prin proiectare.",
+      "lawQuote": "Entitățile publice și întreprinderile publice sunt încurajate să producă și să pună la dispoziție documentele care intră în domeniul de aplicare al prezentei legi în conformitate cu principiul „deschiderii începând cu momentul conceperii și în mod implicit“",
       "weight": 3
     },
     {
-      "text": "Obligă statul să ceară export deschis, metadate și interfețe automate în caietele de sarcini IT și să le verifice la recepție, prevenind blocarea datelor în sisteme închise.",
-      "article": "Art. I pct. 7 și pct. 12 (art. 12 alin. (8)-(10))",
-      "quote": "Cerințele prevăzute la alin. (8) și (9) se includ în documentațiile de atribuire, caietele de sarcini și contractele de dezvoltare, modernizare sau mentenanță aferente sistemelor informatice publice",
-      "weight": 3
-    },
-    {
-      "text": "Creează Registrul național al datelor cu valoare ridicată și un panou public pe data.gov.ro unde oricine vede ce instituții respectă legea, cine întârzie și ce blocaje declară.",
-      "article": "Art. I pct. 18 (art. 16² și art. 16³)",
-      "quote": "Registrul național al seturilor de date cu valoare ridicată se publică pe Portalul național de date deschise în format accesibil public, deschis, prelucrabil automat și reutilizabil, inclusiv prin API.",
-      "weight": 3
-    },
-    {
-      "text": "Obligă instituțiile restante să publice planuri cu termene clare, iar vechile termene și motivele amânărilor rămân definitiv vizibile în istoricul public, fără a putea fi șterse.",
-      "article": "Art. I pct. 18 (art. 16⁵)",
+      "text": "Control public asupra instituțiilor restante: data.gov.ro devine evidență oficială cu Registrul datelor cu valoare ridicată, interfață de monitorizare, declarații motivate de deținere și istoric public nemodificabil al amânărilor.",
+      "article": "Art. I pct. 10, 18 (art. 12 alin. (6¹)–(6⁵), art. 16²–16⁶)",
       "quote": "Portalul național de date deschise păstrează și publică istoricul versiunilor planului de conformare, inclusiv termenele de remediere stabilite succesiv, data și autorul actualizărilor și motivele modificărilor. Versiunile anterioare ale planului nu pot fi eliminate din istoricul public.",
       "weight": 3
     },
     {
-      "text": "Impune ca seturile de date cu valoare ridicată să fie gratuite, sub licențe libere, cu descărcare integrală, documentație API publică și punct de contact tehnic.",
-      "article": "Art. I pct. 18 (art. 16¹ alin. (1)-(6))",
-      "quote": "Seturile de date cu valoare ridicată se pun la dispoziție pentru reutilizare gratuit, în format deschis și prelucrabil automat, prin API și, acolo unde este cazul, prin descărcare în masă",
+      "text": "Aliniere la regulile UE pentru datele cu valoare ridicată: formatul deschis devine independent de platformă, se introduc licențe libere (CC0/CC-BY 4.0) și API-uri documentate, iar excepțiile de la gratuitate se restrâng la cele UE.",
+      "article": "Art. I pct. 1, 13–18 (art. 2 lit. l), art. 16, art. 16¹)",
+      "quote": "format de fișier independent de platformă, pus la dispoziția publicului fără restricții tehnice, juridice sau financiare care împiedică reutilizarea documentelor, bazat, de regulă, pe standarde deschise;",
+      "lawQuote": "format deschis - format de fișier care poate fi procesat cu cel puțin un instrument software gratuit sau sursă deschisă;",
       "weight": 2
     },
     {
-      "text": "Transformă data.gov.ro în evidența oficială cu verificări automate ale linkurilor și oprește înlocuirea publicării reale prin simple tabele trimise separat către Guvern.",
-      "article": "Art. I pct. 10 (art. 12 alin. (6¹)-(6⁵)) și pct. 20 (art. 17 alin. (8))",
-      "quote": "Portalul național de date deschise, data.gov.ro, constituie evidența oficială electronică pentru publicarea, inventarierea, actualizarea și monitorizarea seturilor de date care intră în domeniul de aplicare al prezentei legi.",
+      "text": "Mai puțină birocrație de raportare și control parlamentar: dispare trimiterea anuală de tabele la SGG până pe 10 decembrie, raportul anual către Parlament fiind generat din portal și publicat cu datele aferente în format deschis.",
+      "article": "Art. I pct. 10, 20 (art. 12 alin. (6³), art. 17 alin. (4)–(8))",
+      "quote": "Transmiterea separată de situații, tabele, rapoarte sau documente către Secretariatul General al Guvernului nu înlocuiește obligația de actualizare a informațiilor în Portalul național de date deschise, cu excepția situațiilor expres prevăzute de lege sau de normele metodologice.",
+      "lawQuote": "Pentru elaborarea raportului de evaluare anual, entitățile publice și întreprinderile publice au obligația să transmită către Secretariatul General al Guvernului, până la data de 10 decembrie, inventarul datelor publicate potrivit prevederilor prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Definește formatul deschis ca independent de platformă și fără restricții tehnice, juridice sau financiare, împiedicând publicarea datelor în formate blocate sau greu de folosit.",
-      "article": "Art. I pct. 1 (art. 2 lit. l))",
-      "quote": "format de fișier independent de platformă, pus la dispoziția publicului fără restricții tehnice, juridice sau financiare care împiedică reutilizarea documentelor, bazat, de regulă, pe standarde deschise",
-      "weight": 2
-    },
-    {
-      "text": "Obligă instituțiile să declare public și motivat dacă dețin datele și permite SGG să indice provizoriu responsabilul în 30 de zile când două instituții își pasează vina.",
-      "article": "Art. I pct. 18 (art. 16⁴)",
-      "quote": "Declarația de nedeținere sau de deținere parțială trebuie motivată, cu indicarea temeiului legal, administrativ sau tehnic invocat.",
-      "weight": 2
-    },
-    {
-      "text": "Permite SGG să verifice și să corecteze motivat autoevaluările instituțiilor și impune un raport anual public, în format deschis, trimis Guvernului și Parlamentului.",
-      "article": "Art. I pct. 18 (art. 16⁶ alin. (4)-(5)) și pct. 20 (art. 17 alin. (4)-(7))",
-      "quote": "Secretariatul General al Guvernului poate confirma sau modifica motivat stadiul principal declarat și poate solicita entității responsabile completarea ori corectarea informațiilor care au stat la baza acestuia.",
-      "weight": 2
-    },
-    {
-      "text": "Garantează expres că noile obligații de transparență nu încalcă protecția datelor personale, securitatea națională, secretul comercial sau drepturile de proprietate intelectuală.",
-      "article": "Art. I pct. 18 (art. 16¹ alin. (8))",
-      "quote": "Aplicarea dispozițiilor art. 16-16⁷ nu extinde domeniul de aplicare al prezentei legi și nu aduce atingere excluderilor și limitărilor prevăzute la art. 1, legislației privind protecția datelor cu caracter personal",
-      "weight": 2
-    },
-    {
-      "text": "Impune fiecărei instituții și întreprinderi publice un responsabil cu datele deschise, cu contact afișat public, numit de regulă din personalul existent, fără cheltuieli cu posturi noi.",
-      "article": "Art. I pct. 9 și pct. 18 (art. 16⁷)",
+      "text": "Responsabilitate clară fără posturi noi și protecție a datelor păstrată: și întreprinderile publice desemnează un responsabil cu contact public din personalul existent, iar regulile GDPR, secretul comercial și securitatea rămân intacte.",
+      "article": "Art. I pct. 9, 18 (art. 12 alin. (4), art. 16¹ alin. (8), art. 16⁷)",
       "quote": "Desemnarea responsabilului prevăzut la alin. (1) se realizează, de regulă, din personalul existent și nu implică înființarea unei funcții sau structuri organizatorice distincte.",
+      "lawQuote": "În acest scop, entitățile publice vor desemna persoane responsabile de accesul și reutilizarea datelor și vor elabora și implementa proceduri de lucru interne, dedicate colectării datelor.",
       "weight": 2
-    },
-    {
-      "text": "Nu blochează contractele IT existente; cerințele de date deschise se aplică achizițiilor noi, iar în contractele vechi intră doar la modificare sau prelungire, conform legii achizițiilor.",
-      "article": "Art. VI",
-      "quote": "cerințele prevăzute la art. 12 alin. (8)-(10) se introduc cu ocazia modificării sau prelungirii contractului, în măsura permisă de legislația privind achizițiile publice și achizițiile sectoriale.",
-      "weight": 1
-    },
-    {
-      "text": "Clarifică faptul că declararea lipsei unui set de date nu obligă instituția să îl creeze sau să îl colecteze fără un temei legal distinct, evitând birocrația inutilă.",
-      "article": "Art. I pct. 18 (art. 16⁵ alin. (9))",
-      "quote": "Declararea nedeținerii unui set de date sau constatarea inexistenței acestuia nu generează, prin ea însăși, obligația de creare, colectare sau producere a setului de date, în lipsa unei obligații legale distincte în acest sens.",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Pedepsește cu amenzi de până la 50.000 lei restrângerea, întreruperea sau refuzul „nejustificat” al accesului, fără criterii legale clare, ceea ce lasă loc abuzurilor la control.",
-      "article": "Art. I pct. 5 (art. 6 alin. (1) lit. n), p) și u))",
-      "quote": "eliminarea, restrângerea sau întreruperea nejustificată a accesului la un set de date cu valoare ridicată publicat;",
-      "weight": 3
-    },
-    {
-      "text": "Sancționează cu până la 50.000 lei obligații privind descărcarea în masă lăsate la latitudinea Guvernului prin norme, iar litera este tipărită greșit „§)” în loc de „ș)”.",
-      "article": "Art. I pct. 5-6 (art. 6 alin. (1) lit. ș) și alin. (3) lit. d))",
-      "quote": "§) nerespectarea obligației de a asigura descărcarea în masă, atunci când aceasta este prevăzută de dreptul Uniunii Europene sau de normele metodologice;",
+      "text": "Contravenții vagi sancționate cu amenzi până la 50.000 lei și o faptă lăsată la norme metodologice: restrângerea sau refuzul «nejustificat» nu au criterii clare, iar descărcarea în masă se poate impune prin HG, permițând abuzuri.",
+      "article": "Art. I pct. 5–6 (art. 6 alin. (1) lit. n), p), ș)/§), u) și alin. (3))",
+      "quote": "nerespectarea obligației de a asigura descărcarea în masă, atunci când aceasta este prevăzută de dreptul Uniunii Europene sau de normele metodologice;",
+      "lawQuote": "cu amendă de la 500 de lei la 10.000 de lei, pentru faptele prevăzute la lit. b), d), e), h).",
       "weight": 2
     },
     {
-      "text": "Erori grave de redactare rup trimiterile din lege: lit. b) lipsește la art. 16 alin. (1) (scrisă „f)”), art. 16⁷ apare ca „art. 167”, iar art. 4 alin. (8) trimite circular la el însuși.",
-      "article": "Art. I pct. 13, pct. 9 și pct. 4",
-      "quote": "f) seturile de date cu valoare ridicată naționale prevăzute în anexa la prezenta lege.",
+      "text": "Erori de numerotare care rup aplicarea legii: art. 16 alin. (1) are lit. «e) a)» și «f)» în loc de «a)» și «b)» (rupând trimiterile la lit. b)), lit. «ș)» din art. 6 e scrisă «§)», iar art. 16⁷ apare ca «art. 167».",
+      "article": "Art. I pct. 4, 5, 9, 13, 18 (art. 4 alin. (8), art. 6 alin. (1), art. 12 alin. (",
+      "quote": "e) a) seturile de date cu valoare ridicată stabilite prin actele de punere în aplicare adoptate de Comisia Europeană în temeiul art. 14 alin. (1) din Directiva (UE) 2019/1024",
       "weight": 2
     },
     {
-      "text": "Nu limitează numărul sau durata prelungirilor planului de conformare; o instituție poate evita amenda la nesfârșit dacă publică motivat o nouă amânare înainte de fiecare termen.",
-      "article": "Art. I pct. 18 (art. 16⁵ alin. (7)) și pct. 5 (art. 6 alin. (1) lit. l))",
-      "quote": "depășirea termenului de remediere prevăzut în planul de conformare, în lipsa unei prelungiri motivate și publicate înainte de expirarea acestuia, în condițiile art. 16⁵;",
+      "text": "Contravenție necorelată și lacună în prevenție: proiectul crește amenda la art. 6 alin. (1) lit. b) până la 25.000 lei, dar scoate termenul din art. 12 alin. (7), iar abrogarea art. 18 șterge obligația de actualizare a HG nr. 33/2018.",
+      "article": "Art. I pct. 6, 11, 21 și Art. II (art. 6 alin. (3), art. 12 alin. (7), art. 18)",
+      "quote": "cu amendă de la 5.000 lei la 25.000 lei, pentru faptele prevăzute la lit. a), b), i), k), m), o) și p);",
+      "lawQuote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, Guvernul va completa în mod corespunzător Hotărârea Guvernului nr. 33/2018 privind stabilirea contravențiilor care intră sub incidența Legii prevenirii nr. 270/2017",
       "weight": 2
     },
     {
-      "text": "Impune cerințe de date deschise și verificare la recepție inclusiv la contractele de mentenanță a sistemelor vechi, cu amenzi de până la 50.000 lei, riscând blocarea achizițiilor IT.",
-      "article": "Art. I pct. 12 (art. 12 alin. (10)) și pct. 5 (art. 6 alin. (1) lit. t))",
-      "quote": "contractele de dezvoltare, modernizare sau mentenanță aferente sistemelor informatice publice ori a obligației de a verifica și atesta îndeplinirea acestora în documentele de recepție, potrivit art. 12 alin. (10);",
-      "weight": 2
-    },
-    {
-      "text": "Crește amenzile de până la 5 ori și exclude expres lipsa capacității tehnice sau a banilor ca scuză, fără a oferi sprijin financiar sau tehnic instituțiilor mici și primăriilor.",
-      "article": "Art. I pct. 12 (art. 12 alin. (11)) și pct. 6 (art. 6 alin. (3))",
-      "quote": "Lipsa capacității tehnice, inexistența unei funcționalități informatice adecvate sau existența unor costuri administrative nu exonerează entitatea publică ori întreprinderea publică de obligația de a inventaria datele",
-      "weight": 2
-    },
-    {
-      "text": "Oferă tuturor instituțiilor și firmelor de stat doar 30 de zile calendaristice de la pornirea registrului pentru declarații și planuri de conformare, sub riscul amenzilor de 5.000–25.000 lei.",
-      "article": "Art. IV",
-      "quote": "În termen de 30 de zile de la operaționalizarea Registrului național al seturilor de date cu valoare ridicată, entitățile publice și întreprinderile publice",
-      "weight": 1
-    },
-    {
-      "text": "Cere Guvernului normele în 30 de zile, registrul funcțional în 60 de zile și noul portal în 180 de zile, fără finanțare prevăzută în lege și fără sancțiuni dacă statul întârzie.",
-      "article": "Art. II, Art. III și Art. V",
+      "text": "Termene foarte strânse fără buget estimat: Guvernul are doar 30 de zile pentru norme, SGG/ADR 60 de zile pentru registru, iar instituțiile doar 30 de zile pentru declarații și planuri, sub risc de amendă, fără fonduri noi alocate.",
+      "article": "Art. II–V",
       "quote": "În termen de 30 de zile de la intrarea în vigoare a prezentei legi, Guvernul aprobă sau, după caz, actualizează normele metodologice de aplicare a Legii nr. 179/2022",
+      "weight": 2
+    },
+    {
+      "text": "Portiță pentru amânări nelimitate: termenul din planul de conformare poate fi prelungit de oricâte ori înainte de expirare, cu o simplă motivare, permițând instituțiilor să evite amenda de la art. 6 alin. (1) lit. l) fără o limită legală.",
+      "article": "Art. I pct. 5, 18 (art. 6 alin. (1) lit. l), art. 16⁵ alin. (7))",
+      "quote": "depășirea termenului de remediere prevăzut în planul de conformare, în lipsa unei prelungiri motivate și publicate înainte de expirarea acestuia, în condițiile art. 16⁵;",
       "weight": 1
     },
     {
-      "text": "Permite SGG să desemneze provizoriu o instituție ca responsabilă „până la clarificarea definitivă” a disputei, dar nu stabilește cine și în ce termen rezolvă definitiv conflictul.",
-      "article": "Art. I pct. 18 (art. 16⁴ alin. (7))",
-      "quote": "Înscrierea provizorie nu modifică și nu transferă atribuțiile sau competențele stabilite prin acte normative și produce efecte până la clarificarea definitivă a regimului juridic sau administrativ al datelor.",
+      "text": "Fără contestare clară a deciziilor SGG și fără evaluare de impact: lipsește calea de contestare când SGG modifică stadiul de conformare ori înscrie provizoriu o instituție, iar raportul anual renunță la evaluarea impactului pentru IMM-uri.",
+      "article": "Art. I pct. 18, 20 (art. 16⁴ alin. (7), art. 16⁶ alin. (5), art. 17 alin. (6))",
+      "quote": "Secretariatul General al Guvernului poate confirma sau modifica motivat stadiul principal declarat și poate solicita entității responsabile completarea ori corectarea informațiilor care au stat la baza acestuia.",
+      "lawQuote": "măsura în care a crescut gradul de reutilizare a documentelor din sectorul public cărora li se aplică prezenta lege, în special de către IMM-uri;",
+      "weight": 1
+    },
+    {
+      "text": "Scăpări de redactare și tehnoredactare: apar greșeli de ortografie («elaborază», «correspondente», «metadatale», «confidentțialitatea»), indici scriși greșit («(64)», «(65)», «(14)») și litera «l)» notată «1)» la art. 12 alin. (6⁴).",
+      "article": "Art. I pct. 2, 9, 10, 14, 18",
+      "quote": "1) secțiune publică privind reutilizarea datelor, cu exemple de aplicații, analize, cercetări, servicii sau produse dezvoltate pe baza datelor publicate.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Corectarea erorilor de numerotare și definirea precisă în lege a contravențiilor de la art. 6 (fără termeni vagi precum „nejustificat” și fără trimiteri la norme metodologice) ar face proiectul solid.",
+    "text": "Corectarea erorilor de numerotare și trimitere, definirea clară în lege a contravențiilor fără formulări vagi sau trimiteri la norme metodologice și adăugarea obligației de actualizare a HG nr. 33/2018 privind Legea prevenirii.",
     "removes": [
       0,
       1,
@@ -161,7 +119,9 @@
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 23,
-    "verified": 23
+    "checked": 13,
+    "verified": 13,
+    "lawChecked": 8,
+    "lawVerified": 8
   }
 }

@@ -1,57 +1,60 @@
 {
   "slug": "plx-284-2026",
   "billId": "Pl-x 284/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-12T10:21:22.935Z",
-  "inputHash": "2f8b479e95ca",
-  "riskScore": 1.3,
-  "summary": "O lege utilă și punctuală care corectează o veche eroare de tipar în numele comunei Bâra, dar căreia îi lipsește o regulă clară pentru valabilitatea actelor deja emise.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:11:23.284Z",
+  "inputHash": "3eacce0b8246",
+  "riskScore": 1.7,
+  "input": {
+    "textChars": 994,
+    "memoChars": 11585,
+    "baseline": "missing"
+  },
+  "summary": "O corectare locală utilă, cu risc redus, dar cu neclarități privind procedura, actualizarea actelor și formularea modificării.",
   "good": [
     {
-      "text": "Înlocuiește grafia greșită „Bira” cu „Bâra” pentru comună și satul de reședință din județul Neamț, eliminând confuziile administrative dintre evidențele instituțiilor și actele cetățenilor.",
-      "article": "art. unic",
+      "text": "Stabilește denumirea „Bâra” pentru comună și satul omonim, reducând neconcordanțele dintre lege și denumirea deja folosită în evidența populației și în actele de stare civilă.",
+      "article": "art. unic, poziția 7 din județul Neamț",
       "quote": "La județul Neamț, la litera C. „Comune”, numărul curent 7, la comuna Bira, prima coloană „Denumirea comunei” și coloana a doua „Satele componente” se modifică și vor avea următorul cuprins:",
-      "weight": 3
-    },
-    {
-      "text": "Finalizează trecerea la ortografia cu „â” prevăzută de Legea nr. 290/2018, care ocolise localitatea deoarece în republicarea din 1981 fusese tipărit greșit „Bira” în loc de „Bîra”.",
-      "article": "expunerea de motive",
-      "quote": null,
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Nu prevede expres că actele emise anterior cu denumirea „Bira” rămân valabile și nici că registrele publice sau cadastrul se actualizează din oficiu, fără taxe ori drumuri pentru cetățeni.",
-      "article": "art. unic",
+      "text": "Lipsesc reguli pentru păstrarea valabilității actelor cu „Bira” și actualizarea gratuită, din oficiu, a evidențelor; pot apărea practici neuniforme și cereri de rectificare pe cheltuiala cetățenilor sau firmelor.",
+      "article": "art. unic — lipsa dispozițiilor tranzitorii",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Formula introductivă spune că toată anexa legii „se modifică și va avea următorul cuprins”, ceea ce, citit literal, ar înlocui întreaga anexă națională doar cu rândul comunei Bâra.",
-      "article": "art. unic",
-      "quote": "Anexa la Legea nr.2/1968 privind organizarea administrativă a teritoriului României, republicată în Buletinul Oficial al României, Partea I, nr.54-55 din 27 iulie 1981, cu modificările și completările ulterioare, se modifică și va avea următorul cuprins:",
-      "weight": 1
+      "text": "Justificarea corectării plasează contradictoriu eroarea în 1968 sau 1981. Derogarea invocată lipsește din lege, deci nu poate înlătura consultarea locală, dacă operațiunea constituie juridic o redenumire.",
+      "article": "art. unic, în raport cu expunerea de motive și solicitarea primarului",
+      "quote": null,
+      "weight": 2
     },
     {
-      "text": "Expunerea de motive invocă o derogare de la procedura legală de schimbare a denumirii localităților (O.G. nr. 63/2002), însă textul legii nu conține nicio derogare expresă în acest sens.",
-      "article": "expunerea de motive",
-      "quote": null,
+      "text": "Formula introductivă sugerează înlocuirea întregii anexe naționale, deși continuarea identifică doar poziția 7 din Neamț; contradicția creează o ambiguitate de redactare, chiar dacă intervenția locală este evidentă.",
+      "article": "art. unic, partea introductivă",
+      "quote": "cu modificările și completările ulterioare, se modifică și va avea următorul cuprins:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Adăugarea unui alineat care să confirme valabilitatea actelor emise cu denumirea „Bira” și actualizarea gratuită, din oficiu, a evidențelor, plus corectarea formulei introductive de modificare.",
+    "text": "Limitați expres modificarea la poziția 7 din Neamț, documentați caracterul de eroare materială și respectați consultarea dacă este necesară, apoi garantați valabilitatea actelor existente și actualizarea gratuită, din oficiu, a evidențelor.",
     "removes": [
       0,
-      1
+      1,
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 0.2
+    "scoreAfter": 0.5
   },
   "quotes": {
-    "checked": 4,
-    "verified": 2
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

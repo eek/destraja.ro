@@ -1,22 +1,28 @@
 {
   "slug": "plx-200-2026",
   "billId": "PL-x 200/2026",
-  "updatedAt": "2026-10-29T12:47:02.120Z",
+  "updatedAt": "2026-11-30T21:55:43.550Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L004FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Corecții proporționale, nu recuperare totală, pentru greșelile din proiectele PNRR",
-      "summaryTlDr": "Lege tehnică și, în ansamblu, favorabilă beneficiarilor PNRR: renunță la regula „la orice abatere se ia înapoi tot” și introduce corecții proporționale, ca la fondurile de coeziune. Punctul slab este suma de 5.000–15.000 lei pentru beneficiarii privați, care nu ține cont de valoarea contractului.",
+      "plainTitle": "Corecții proporționale și raportarea la UE a neregulilor din banii PNRR",
+      "summaryTlDr": "Lege tehnică, în mare parte benefică. Renunță la recuperarea integrală a finanțării PNRR pentru orice abatere, introduce corecții proporționale și obligă statul să raporteze neregulile la Comisie, cum cere acordul de împrumut. Riscurile sunt în detalii: procedurile în curs rămân pe regimul vechi, sumele fixe pentru firmele private nu par raportate la paguba reală, iar metodologia vine prin ordin de ministru.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Greșelile mici din proiectele PNRR nu mai costă toată finanțarea",
-      "summaryTlDr": "Lege tehnică și, în esență, favorabilă beneficiarilor: pentru încălcări minore ale regulilor de achiziție, recuperarea integrală a banilor e înlocuită cu corecții proporționale. Rămân două semne de întrebare: suma fixă de 5.000–15.000 lei poate lovi greu contractele mici, iar extrasul nu arată ce se întâmplă cu debitele integrale deja stabilite.",
+      "plainTitle": "Penalizări proporționale în loc de recuperarea întregii finanțări PNRR și raportarea neregulilor către UE",
+      "summaryTlDr": "Este o lege tehnică și, în ansamblu, utilă. Pune capăt situației absurde în care orice mică abatere la un proiect PNRR ducea la recuperarea integrală a banilor și aliniază România la obligațiile de raportare antifraudă față de UE. Riscurile reale sunt mici și țin de regimul tranzitoriu și de delegarea metodologiei prin ordin de ministru.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
-        "codex": 5
-      }
+        "agy": 3,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,59 +47,55 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; corecțiile proporționale pentru fondurile PNRR rămân",
-      "summary": "Senatul a aprobat ordonanța exact cum a propus-o Guvernul. Au fost adăugate doar data ordonanței și Monitorul Oficial în care a fost publicată. Regulile privind corecțiile pentru abaterile la fondurile PNRR rămân neschimbate.",
+      "headline": "Senatul a aprobat ordonanța fără modificări; s-au completat doar data și Monitorul Oficial",
+      "summary": "Forma adoptată de Senat aprobă ordonanța la fel ca forma inițiatorului. S-au adăugat doar data ordonanței, numărul Monitorului Oficial și semnătura. Riscurile rămân aceleași, iar Camera poate încă modifica textul.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Corecție fixă de 5.000–15.000 lei pentru privați, nelegată de valoarea achiziției",
+            "text": "Plafonul corecțiilor e neclar: 15.000 sau 30.000 lei, după document",
             "major": true,
-            "article": "art. unic (OG nr. 3/2026)"
+            "article": "Anexa 13"
           },
           {
-            "text": "Raportarea în AFIS-IMS prelucrează date personale ale beneficiarilor, cu obligația respectării GDPR",
-            "major": false,
-            "article": "art. unic (OG nr. 3/2026)"
+            "text": "Sumele fixe de corecție nu par legate de valoarea contractului afectat",
+            "major": true,
+            "article": "Anexa 13"
           },
           {
-            "text": "Regulile concrete sunt doar în ordonanță, aplicabilă înainte de aprobarea Parlamentului",
-            "major": false,
-            "article": "art. unic"
+            "text": "Procedurile în curs rămân sub legea veche; firmele deja sancționate nu beneficiază",
+            "major": true,
+            "article": "dispozițiile tranzitorii"
           }
         ],
         "good": [
           {
-            "text": "Corecții proporționale cu gravitatea abaterii, în locul recuperării integrale a finanțării",
+            "text": "Reduceri fixe în loc de recuperare integrală pentru beneficiarii privați, inclusiv IMM-uri",
             "major": true,
-            "article": "art. unic (OG nr. 3/2026)"
+            "article": "Secțiunea 5^1, Anexa 13"
           },
           {
-            "text": "Regimul PNRR este aliniat la cel din OUG nr. 66/2011",
+            "text": "Neregulile se raportează Comisiei în AFIS-IMS, cum cere acordul de împrumut MRR",
             "major": false,
-            "article": "art. unic (OG nr. 3/2026)"
-          },
-          {
-            "text": "Răspunde semnalărilor DLAF și recomandării Curții de Conturi Europene",
-            "major": false,
-            "article": "art. unic (OG nr. 3/2026)"
-          },
-          {
-            "text": "Frauda, corupția și conflictul de interese se raportează obligatoriu către OLAF",
-            "major": false,
-            "article": "art. unic (OG nr. 3/2026)"
+            "article": "Cap. V^1"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 4,
+        "added": 5,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:46:42.715Z"
+      "schema": 4,
+      "basis": {
+        "a": "80f006f07d904b6c",
+        "b": "861abdb1fb3cc869",
+        "findings": "e16e5b8d9528c3de",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:01:32.000Z"
     }
   ]
 }

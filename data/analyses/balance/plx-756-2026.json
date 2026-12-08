@@ -1,0 +1,82 @@
+{
+  "slug": "plx-756-2026",
+  "billId": "Pl-x 756/2026",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:30:52.803Z",
+  "inputHash": "2ac2fdb7449e",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 2491,
+    "memoChars": 13367,
+    "baseline": {
+      "file": "data/baseline/plx-756-2026.json",
+      "key": "27400c9e4c02becd",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă pentru continuitatea administrării locale, dar cu reguli necorelate despre creșele care pot rămâne independente și despre tranziția la acest regim.",
+  "good": [
+    {
+      "text": "Personalitatea juridică era deja permisă; proiectul precizează că autoritatea locală fondatoare continuă administrarea și funcționarea, ceea ce poate evita transferuri și întreruperi la creșele eligibile.",
+      "article": "art. I pct. 1–2",
+      "quote": "În această situație, autoritățile administrației publice locale asigură în continuare administrarea și funcționarea acestora, în condițiile legii",
+      "lawQuote": "Creșele și grădinițele pot funcționa ca unități de învățământ cu personalitate juridică",
+      "weight": 2
+    },
+    {
+      "text": "Reafirmă că administrarea locală respectă curriculumul, standardele de calitate și coordonarea educațională; creșele rămân în sistemul de învățământ, unde sunt deja incluse.",
+      "article": "art. I pct. 1–2",
+      "quote": "cu respectarea curriculumului național, a standardelor de calitate și a celorlalte reglementări aplicabile învățământului antepreșcolar.",
+      "lawQuote": "Creșele și grădinițele, ca unități de educație timpurie, fac parte din sistemul național de învățământ preuniversitar",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Pragul de 120 de copii exista deja; noul art. 30 nu trimite la el, deși art. 248 îl păstrează, ceea ce permite interpretări divergente despre autonomia creșelor mai mici.",
+      "article": "art. I pct. 1–2",
+      "quote": "Creșele de stat pot funcționa ca unități de învățământ cu personalitate juridică, nearondate unei alte unități de învățământ preuniversitar, pentru care autoritățile administrației publice locale au calitatea de persoană juridică fondatoare.",
+      "lawQuote": "Prin excepție, creșele cu minimum 120 de antepreșcolari se pot reorganiza ca unități de învățământ cu personalitate juridică.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează termenul de trei ani școlari început în 2023, deja încheiat în 2026; modificarea nu îl repornește și nu stabilește un calendar aplicabil pentru reorganizările viitoare.",
+      "article": "art. I pct. 2; art. II",
+      "quote": "În termen de 3 ani școlari de la data intrării în vigoare a prezentei legi, creșele de stat cu personalitate juridică se reorganizează și se arondează",
+      "lawQuote": "În termen de 3 ani școlari de la data intrării în vigoare a prezentei legi, creșele de stat cu personalitate juridică se reorganizează și se arondează",
+      "weight": 2
+    },
+    {
+      "text": "Excepția actuală cere minimum 120 de copii; proiectul adaugă nearondarea și fondatorul local, excluzând creșele deja arondate, fără o procedură de revenire la autonomie pentru cele care îndeplinesc pragul.",
+      "article": "art. I pct. 2",
+      "quote": "Prin excepție, creșele nearondate, cu minimum 120 de antepreșcolari, pentru care autoritățile administrației publice locale au calitatea de persoană juridică fondatoare pot funcționa ca unități de învățământ de stat, cu personalitate juridică",
+      "lawQuote": "Prin excepție, creșele cu minimum 120 de antepreșcolari se pot reorganiza ca unități de învățământ cu personalitate juridică.",
+      "weight": 2
+    },
+    {
+      "text": "Formula de adoptare invocă art. 74 despre inițiativa legislativă, nu art. 76 despre vot; denumirile neuniforme ale coordonatorului și greșelile de redactare trebuie corectate.",
+      "article": "formula finală de adoptare; art. I pct. 1–2",
+      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor prevederile art. 74 alin. (1) din Constituția României, republicată.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Stabiliți în cele două alineate aceleași condiții de autonomie, înlocuiți termenul expirat cu unul nou și reglementați posibilitatea reorganizării creșelor deja arondate; ar rămâne corecturile formale.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 5,
+    "lawVerified": 5
+  }
+}

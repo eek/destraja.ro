@@ -1,37 +1,45 @@
 {
   "slug": "plx-349-2026",
   "billId": "PL-x 349/2026",
-  "updatedAt": "2026-10-29T13:07:13.198Z",
+  "updatedAt": "2026-11-30T21:59:07.052Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L216FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Bani în plus pentru copiii săraci și cu handicap și un ajutor de 600-1.000 lei pentru pensionarii cu venituri mici",
-      "summaryTlDr": "Este o lege de sprijin social, în esență pozitivă. Majorează ajutoarele pentru copiii din familii sărace și pentru copiii cu handicap și dă pensionarilor cu pensii de până la 3.000 lei între 600 și 1.000 lei, din oficiu. Problemele sunt de redactare: pragurile de venit pentru familii sunt scrise fără indexarea din martie, iar pensionarii care locuiesc în alt stat UE sunt excluși.",
+      "plainTitle": "Mai mulți bani pentru familii sărace, copii cu dizabilități și pensionari cu pensii mici (OUG 23/2026)",
+      "summaryTlDr": "Lege socială utilă, aplicată deja din 2 aprilie 2026. Crește permanent ajutoarele pentru familiile cu venituri mici și pentru copiii cu handicap și dă în 2026 până la 1.000 lei pensionarilor cu pensii de cel mult 3.000 lei. Problemele țin de redactare și de dreptul UE, nu de fondul măsurilor: praguri de venit corectate printr-o rectificare, pensionarii care locuiesc în străinătate excluși și o fișă financiară care se contrazice.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/40/9/se383.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Ajutoare mai mari pentru familii sărace și copii cu handicap, plus 600–1.000 lei pentru pensionarii cu pensii de până la 3.000 lei",
-      "summaryTlDr": "Lege de sprijin social, în esență pozitivă: majorează ajutoare care există deja și dă pensionarilor cu pensii mici 600–1.000 lei, plătiți din oficiu, fără cerere. Problemele sunt tehnice: pragurile de venit pentru familiile cu copii par să revină sub nivelul indexat, există salturi bruște la limitele tranșelor, iar cei cu reședința în străinătate sunt excluși.",
+      "plainTitle": "Bani în plus pentru familiile sărace cu copii, copiii cu handicap și pensionarii cu venituri de până la 3.000 lei",
+      "summaryTlDr": "Este o lege de aprobare a unei ordonanțe de urgență pur distributive, deja aplicată din aprilie 2026, care mărește ajutoare sociale și acordă pensionarilor cu venituri mici 600–1.000 lei în două tranșe. Riscurile sunt mici: praguri de venit redactate imperfect, o clauză de rezidență discutabilă față de dreptul UE și o expunere de motive cu cifre greșite.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
+        "agy": 4,
+        "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,74 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; s-a schimbat doar formula de adoptare a legii",
-      "summary": "Senatul a aprobat OUG 23/2026 exact cum a venit de la Guvern. Au fost adăugate doar data ordonanței, Monitorul Oficial în care a apărut și formula de adoptare. Creșterile de ajutoare, banii pentru pensionari și problema pragurilor de venit au rămas la fel.",
+      "headline": "Senatul a aprobat OUG 23/2026 fără modificări; s-a adăugat doar trimiterea la Monitorul Oficial",
+      "summary": "Senatul a aprobat ordonanța așa cum a dat-o Guvernul. Ajutoarele pentru familii, copii, părinții copiilor cu handicap și pensionari rămân aceleași. Acum legea indică doar data și Monitorul Oficial în care a apărut ordonanța, fără să pomenească rectificarea pragurilor.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Pragurile de venit fixate la 366 și 930 lei, sub cele indexate",
+            "text": "Pensionarii cu reședința în străinătate, inclusiv în UE, nu primesc ajutorul",
             "major": true,
-            "article": "art. I"
+            "article": "art. VII din OUG 23/2026"
           },
           {
-            "text": "Unele familii cu doi părinți ar putea primi mai puțin decât în martie",
+            "text": "Ajutorul ia în calcul doar pensiile publice, ignoră salariile și pensiile străine",
             "major": true,
-            "article": "art. I"
+            "article": "art. IV alin. (3) din OUG 23/2026"
           },
           {
-            "text": "Familiile cu venit între 931 și 998 lei nu mai intră în nicio tranșă",
-            "major": true,
-            "article": "art. I"
-          },
-          {
-            "text": "Eligibilitatea pensionarilor se verifică în aprilie și noiembrie; suma totală nu e garantată",
-            "major": true,
-            "article": "art. IV"
-          },
-          {
-            "text": "Expunerea de motive descrie greșit dublarea stimulentului ca o creștere de 50%",
+            "text": "Tranșele lasă neacoperite fracțiunile de leu, iar alin. (4) repetă confuz pragurile",
             "major": false,
-            "article": "art. II"
+            "article": "art. IV din OUG 23/2026"
+          },
+          {
+            "text": "Legea trimite la Monitorul Oficial nr. 268, fără rectificarea pragurilor de venit",
+            "major": false,
+            "article": "articol unic"
+          },
+          {
+            "text": "La ajutorul pentru familii, alin. (4) nu are „inclusiv” după 998 lei",
+            "major": false,
+            "article": "art. I din OUG 23/2026"
           }
         ],
         "good": [
           {
-            "text": "Ajutorul pentru familia cu copii crește cu 17–31%, până la 900 lei",
+            "text": "Ajutorul pentru circa 110.900 de familii cu copii crește permanent",
             "major": true,
-            "article": "art. I"
+            "article": "art. I din OUG 23/2026"
           },
           {
-            "text": "Stimulentul pentru grădiniță se dublează, de la circa 133 la 265 lei",
+            "text": "Stimulentul educațional se dublează, de la 133 la 265 lei pe lună",
             "major": true,
-            "article": "art. II"
+            "article": "art. II din OUG 23/2026"
           },
           {
-            "text": "Prestația pentru copilul cu handicap crește la 548, 397 și 199 lei",
+            "text": "Prestația pentru părintele copilului cu handicap crește cu 85–165 lei",
             "major": true,
-            "article": "art. III"
+            "article": "art. III din OUG 23/2026"
           },
           {
-            "text": "Pensionarii cu pensii până la 3.000 lei primesc 1.000, 800 sau 600 lei",
+            "text": "Pensionarii cu venituri de până la 3.000 lei primesc un ajutor în tranșe",
             "major": true,
-            "article": "art. IV–V"
-          },
-          {
-            "text": "Plata către pensionari se face din oficiu, fără cerere",
-            "major": false,
-            "article": "art. IV"
+            "article": "art. IV din OUG 23/2026"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:07:13.198Z"
+      "schema": 4,
+      "basis": {
+        "a": "d63fe69d77c17f1c",
+        "b": "60eb2d6e922d6824",
+        "findings": "d136d97493eba346",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:07:49.321Z"
     }
   ]
 }

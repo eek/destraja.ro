@@ -1,22 +1,28 @@
 {
   "slug": "plx-196-2026",
   "billId": "PL-x 196/2026",
-  "updatedAt": "2026-10-29T12:46:23.316Z",
+  "updatedAt": "2026-11-30T18:02:24.318Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L122FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Statul plătește până la 12 luni de salarii restante, dar doar la firmele alese de Guvern",
-      "summaryTlDr": "Salariații primesc o protecție reală, dar împărțită inegal. Guvernul alege prin HG, pe criterii foarte largi, firmele ai căror angajați primesc un an de salarii din Fondul alimentat de toți angajatorii. Lipsesc transparența selecției, costul estimat și orice analiză privind ajutorul de stat.",
+      "plainTitle": "Până la 12 luni de salarii restante din fondul de garantare, dar numai la firmele alese de Guvern",
+      "summaryTlDr": "Salariații primesc o protecție mai bună, dar numai cei de la anumite firme. Guvernul decide prin hotărâre care firme sunt „strategice”, după criterii în care încape orice angajator mare. Costul îl duc toți angajatorii, prin contribuția la fond: circa 302 milioane lei pe an, după fișa financiară. Pe alocuri, textul supus aprobării a fost deja depășit de OUG 44/2026.",
       "scores": {
-        "agy": 7,
+        "agy": 6,
         "claude": 5,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Mai mulți bani din fondul pentru salarii restante, dar doar pentru angajații firmelor „strategice” alese de Guvern",
-      "summaryTlDr": "Măsura e utilă pentru salariații unor firme mari aflate în dificultate, care pot primi până la 12 salarii medii restante în loc de 5. Problema este că Guvernul decide singur, prin HG și pe criterii foarte largi, care firme intră pe listă, iar plățile din fond riscă să devină ajutor de stat selectiv.",
+      "plainTitle": "Salarii restante plătite de stat până la 12 luni, dar numai pentru firmele alese de Guvern ca „strategice”",
+      "summaryTlDr": "Protecția mai mare pentru salariați e reală și utilă, dar cine o primește decide Guvernul prin HG, pe criterii foarte largi, fără termen și fără control efectiv. Rezultatul e un tratament inegal între salariați, cu risc de ajutor de stat mascat pentru câteva companii.",
       "scores": {
         "agy": 6,
         "claude": 5,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,99 +47,90 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări: plafonul de 12 salarii pentru firme strategice rămâne",
-      "summary": "Senatul a aprobat ordonanța fără modificări. Acum sunt completate doar numărul ei și datele de publicare. Rămân plafonul de 12 salarii pentru firmele strategice și criteriile largi prin care ministerele aleg aceste firme.",
+      "headline": "Senatul a aprobat OUG 6/2026 fără modificări; s-au completat doar numărul și datele de publicare",
+      "summary": "Senatul a aprobat ordonanța exact cum a venit de la Guvern. S-au completat doar numărul OUG și datele din Monitorul Oficial. Problemele rămân: lista firmelor strategice decisă de Guvern și dobânda la restituire pentru orice firmă redresată.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "„Poate depăși” nu spune cine decide plafonul de 12 salarii și după ce reguli",
+            "text": "Salariații firmelor de pe lista Guvernului primesc 12 salarii, ceilalți doar 5",
             "major": true,
-            "article": "art. 14 alin. (1¹), art. 15 alin. (2)"
+            "article": "art. 14 alin. (1^1), art. 15 alin. (2)"
           },
           {
-            "text": "Plafonul pentru firmele nestrategice rămâne 5 salarii, de 2,4 ori mai mic",
+            "text": "Un singur criteriu din patru ajunge; impactul asupra pieței muncii acoperă orice firmă mare",
             "major": true,
-            "article": "art. 14 alin. (1¹), art. 15 alin. (2)"
+            "article": "art. 14 alin. (1^3)"
           },
           {
-            "text": "Operator strategic în concordat: neclar dacă plafonul e 12 sau 6 salarii",
+            "text": "Fiecare minister de resort își face propriile criterii pentru firmele strategice",
             "major": true,
-            "article": "art. 14 alin. (1¹)–(1²)"
+            "article": "art. 14 alin. (1^4)"
           },
           {
-            "text": "Fondul public poate plăti salariile unor firme în concordat care încă funcționează",
+            "text": "Fără consultare, termen, revizuire, motivare sau cale de atac pentru lista firmelor strategice",
             "major": true,
-            "article": "art. 14 alin. (1²), art. 15 alin. (3)"
+            "article": "art. 14 alin. (1^4)-(1^5)"
           },
           {
-            "text": "Ajunge un criteriu din patru; lit. d) poate acoperi aproape orice angajator mare",
+            "text": "Dobânda la restituire se aplică tuturor firmelor redresate, inclusiv IMM-urilor, nu doar strategice",
             "major": true,
-            "article": "art. 14 alin. (1³)"
+            "article": "art. 17 alin. (2)"
           },
           {
-            "text": "Fiecare minister își stabilește singur criteriile pentru operatorii strategici",
+            "text": "Restituire în 6 luni la orice închidere a concordatului, chiar dacă acesta eșuează",
             "major": true,
-            "article": "art. 14 alin. (1³)–(1⁵)"
+            "article": "art. 17 alin. (1)"
           },
           {
-            "text": "Legea nu cere ca desemnarea să preceadă deschiderea insolvenței sau concordatului",
+            "text": "La concordat eșuat, sumele primite scad plafonul de la insolvență",
             "major": true,
-            "article": "art. 14 alin. (1³)–(1⁵)"
+            "article": "art. 14 alin. (1^6)"
           },
           {
-            "text": "D112 rămâne la angajatorul insolvent, virarea la agenție; pot apărea goluri în stagiu",
+            "text": "Cele 12 luni se numără înaintea cererii, nu a insolvenței, cum spune expunerea",
             "major": true,
-            "article": "art. 13 alin. (2)–(3)"
-          },
-          {
-            "text": "Alin. (1²) pare să vizeze toți angajatorii în concordat, restrânge abia la final",
-            "major": false,
-            "article": "art. 14 alin. (1²)"
-          },
-          {
-            "text": "Lista prin HG fără motivare, consultare, cost estimat, termen sau revizuire periodică",
-            "major": false,
-            "article": "art. 14 alin. (1³)–(1⁵)"
+            "article": "art. 15 alin. (4)"
           }
         ],
         "good": [
           {
-            "text": "Salariații operatorilor strategici în insolvență pot primi până la 12 salarii, pe 12 luni",
+            "text": "Pentru firmele strategice, plata acoperă 12 luni și până la 12 salarii medii",
             "major": true,
-            "article": "art. 14 alin. (1¹), art. 15 alin. (2)"
+            "article": "art. 14 alin. (1^1), art. 15 alin. (2)"
           },
           {
-            "text": "În concordat preventiv, salariații operatorilor strategici pot primi până la 6 salarii",
+            "text": "Restanțele sunt acoperite și la concordat preventiv, pentru 6 luni",
             "major": true,
-            "article": "art. 14 alin. (1²), art. 15 alin. (3)"
+            "article": "art. 15"
           },
           {
-            "text": "Agențiile virează impozitul și contribuțiile salariaților, ca plătitor la sursă",
-            "major": true,
-            "article": "art. 13 alin. (2)"
-          },
-          {
-            "text": "Fondul suportă exclusiv creanțele; sarcinile proprii rămân la angajator",
+            "text": "Regula pentru o nouă cerere se ajustează proporțional cu noile perioade",
             "major": false,
-            "article": "art. 13 alin. (2)–(3)"
+            "article": "art. 15 alin. (5)"
           },
           {
-            "text": "Lista operatorilor strategici se aprobă prin HG, cu avizul Ministerului Muncii",
+            "text": "Legea de aprobare indică acum numărul OUG și publicarea în Monitorul Oficial",
             "major": false,
-            "article": "art. 14 alin. (1³)–(1⁵)"
+            "article": "art. unic"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:46:23.316Z"
+      "schema": 4,
+      "basis": {
+        "a": "ecda82aa2bb8b8e8",
+        "b": "dbcab6af267885f3",
+        "findings": "60a83194cd1588a0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:34:13.802Z"
     }
   ]
 }

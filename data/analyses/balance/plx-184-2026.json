@@ -1,122 +1,249 @@
 {
   "slug": "plx-184-2026",
   "billId": "PL-x 184/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:25:01.817Z",
-  "inputHash": "bc4115419423",
-  "riskScore": 5,
-  "summary": "Un proiect de buget cu destinații sociale și educaționale utile, dar marcat de deficit ridicat, rețineri din veniturile locale și derogări care ocolesc controlul parlamentar.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:30:29.941Z",
+  "inputHash": "50ec0688c60b",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 122265,
+    "memoChars": 0,
+    "baseline": "no-acts"
+  },
+  "summary": "Un buget cu beneficii sociale concrete și protecții utile, dar cu riscuri fiscale, puteri executive largi și neclarități răspândite în mai multe prevederi.",
   "good": [
     {
-      "text": "Alocă 27,7 miliarde lei din TVA pentru bugetele locale, finanțând școlile, transportul elevilor, masa sănătoasă, protecția copilului, persoanele cu dizabilități, vârstnicii și drumurile locale.",
-      "article": "art. 4 și art. 5 alin. (1), (3)",
-      "quote": "Din taxa pe valoarea adăugată se alocă 27.706,5 milioane lei sume defalcate pentru bugetele locale",
+      "text": "Finanțează protecția copilului, sprijinul persoanelor cu handicap, îngrijirea vârstnicilor și prevenirea separării familiilor; rezervă și 10 milioane lei pentru asistența supraviețuitorilor Holocaustului.",
+      "article": "art. 4 lit. a)–b), art. 5 alin. (1) lit. a) și e), alin. (3) lit. b), f), h) și ",
+      "quote": "finanțării centrelor de zi licențiate, destinate prevenirii separării copilului de familie, organizate la nivelul comunelor, orașelor și municipiilor",
       "weight": 3
     },
     {
-      "text": "Garantează un prag minim de venituri pentru județele și localitățile cu încasări mici, completat din TVA, și obligă consiliile județene să împartă integral fondul de 6% către primării.",
-      "article": "art. 6 alin. (3)-(4) și (6)",
-      "quote": "în completare se repartizează sume defalcate din taxa pe valoarea adăugată pentru echilibrarea bugetelor locale.",
-      "weight": 2
+      "text": "Finanțează hrana și transportul elevilor, tichetele pentru preșcolarii defavorizați și drepturile copiilor cu cerințe educaționale speciale; pentru «Masă sănătoasă» prevede circa 1,53 miliarde lei.",
+      "article": "art. 5 alin. (1) lit. b)–d) și f), alin. (3) lit. c)–e), g) și j), alin. (4) lit",
+      "quote": "finanțării gratuității acordate elevilor prevăzuți la art. 83 alin. (1) din Legea nr. 198/2023, cu modificările și completările ulterioare, la transportul public local și metropolitan rutier",
+      "weight": 3
     },
     {
-      "text": "Interzice mutarea banilor de la proiectele cu fonduri europene către alte cheltuieli ale statului și protejează sumele nerambursabile la redistribuiri între ministere.",
-      "article": "art. 13, art. 16 alin. (1), art. 19 alin. (2) și art. 20 alin. (2)",
-      "quote": "Se interzice ordonatorilor principali de credite ai bugetului de stat să efectueze virări de credite bugetare și credite de angajament, de la titlul 58",
-      "weight": 2
-    },
-    {
-      "text": "Autorizează Casa Națională de Asigurări de Sănătate să negocieze contracte cost-volum și cost-volum-rezultat în limita a 8,75 miliarde lei pentru accesul pacienților la tratamente.",
+      "text": "Permite CNAS să negocieze și să încheie contracte cost-volum sau cost-volum-rezultat până la 8,75 miliarde lei; stabilește un plafon concret pentru acest mecanism de finanțare a tratamentelor.",
       "article": "art. 10 alin. (2)",
       "quote": "se autorizează Casa Națională de Asigurări de Sănătate să negocieze și să încheie contracte cost-volum/cost-volum-rezultat în limita sumei de 8.750.000 mii lei.",
+      "weight": 3
+    },
+    {
+      "text": "Direcționează fonduri de echilibrare către localitățile și județele cu venituri mici, folosind praguri numerice; prevede completări din TVA când sursele indicate nu acoperă alocările.",
+      "article": "art. 4 lit. d), art. 6 alin. (3)–(5) și (13)",
+      "quote": "În cazul în care veniturile estimate a fi încasate în anul 2026 din cotele prevăzute la alin. (1) lit. a) și b),",
+      "weight": 3
+    },
+    {
+      "text": "Limitează mutarea fondurilor europene către alte cheltuieli, protejează anumite componente nerambursabile și interzice redistribuirea unor sume din Fondul pentru modernizare; reduce riscul schimbării destinației banilor.",
+      "article": "art. 13, art. 16 alin. (1), art. 19 alin. (2) și (4), art. 20 alin. (2)–(3), art",
+      "quote": "nu pot face obiectul virărilor/redistribuirilor de credite de angajament și de credite bugetare.",
+      "weight": 3
+    },
+    {
+      "text": "Banii investițiilor publice semnificative pot fi mutați doar către alte investiții semnificative înscrise în anexele prevăzute; împiedică folosirea acestui mecanism pentru alte categorii de cheltuieli.",
+      "article": "art. 59–61",
+      "quote": "se pot face doar pentru cele cuprinse în anexa nr. 3/xx/29 la bugetul acestuia, cu respectarea prevederilor art. 38 alin. (3)",
+      "weight": 3
+    },
+    {
+      "text": "Permite prefinanțarea când banii europeni întârzie, utilizarea granturilor primite în cursul anului și realocări în limite contractuale sau bugetare; reduce blocajele proiectelor și asigură finanțarea sprijinului agricol.",
+      "article": "art. 12, art. 14–17, art. 20, art. 22–28, art. 43, art. 45 alin. (1), art. 58, a",
+      "quote": "pentru asigurarea prefinanțării și/sau continuării finanțării programelor/proiectelor în cazul indisponibilității temporare a fondurilor europene.",
+      "weight": 3
+    },
+    {
+      "text": "Prevede finanțarea proiectelor europene rămase neterminate și plata obligațiilor stabilite prin hotărâri definitive sau arbitrale; ajută finalizarea investițiilor și respectarea drepturilor creditorilor.",
+      "article": "art. 11, art. 12 alin. (1), art. 30 alin. (4)–(6), art. 72",
+      "quote": "Din sumele prevăzute la alin. (1) se asigură și sumele dispuse de instanțele de judecată/arbitrale prin hotărâri judecătorești definitive/arbitrale dispuse în favoarea prestatorilor, executanților și furnizorilor.",
       "weight": 2
     },
     {
-      "text": "Finanțează teatrele, operele și filarmonicile locale proporțional cu execuția din 2025 și obligă primăriile să publice rapoarte detaliate despre cheltuirea acestor bani.",
-      "article": "art. 7 alin. (1)-(2) și (6)",
-      "quote": "sunt obligate să întocmească și să prezinte un raport, detaliat pe secțiunea de funcționare și secțiunea de dezvoltare, cu privire la modalitatea de utilizare a sumelor primite",
+      "text": "Alocă bani drumurilor și întreținerii căii ferate și permite finanțarea consolidărilor seismice, locuințelor sociale și reabilitării energetice; pentru drumuri cere repartizare locală după lungime și stare tehnică.",
+      "article": "art. 4 lit. c), art. 30 alin. (1), art. 46",
+      "quote": "Repartizarea pe unități administrativ-teritoriale se face în funcție de lungimea și starea tehnică a acestora",
       "weight": 2
     },
     {
-      "text": "Acoperă și restanțele pe 3 luni din 2025 pentru unitățile de învățământ preuniversitar particular și confesional acreditate sau autorizate care nu percep taxe de la elevi.",
-      "article": "art. 4 lit. e) și art. 5 alin. (7)",
-      "quote": null,
-      "weight": 1
+      "text": "Rezervă 3,75 miliarde lei pentru decontările schemelor de sprijin energetic și permite plata din bugetele ministerelor dacă Fondul de Tranziție Energetică nu ajunge; oferă o sursă suplimentară pentru obligațiile existente.",
+      "article": "art. 38",
+      "quote": "Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale și Ministerul Energiei pot efectua plăți, din bugetul propriu, pentru achitarea acestora.",
+      "weight": 2
     },
     {
-      "text": "Stabilește că eventualele încasări suplimentare din impozitul pe venit față de estimări se virează integral bugetelor locale, fără a fi reținute arbitrar la centru.",
-      "article": "art. 6 alin. (12)-(13)",
-      "quote": "Impozitul pe venit încasat suplimentar în anul 2026, corespunzător cotelor prevăzute la alin. (1) lit. a) și b) și alin. (2), se repartizează integral bugetelor locale",
+      "text": "Finanțează funcționarea școlilor, inclusiv unitățile particulare eligibile și restanțele indicate, alocă 100 milioane lei pentru sport școlar și permite redistribuirea banilor liceelor agricole după utilizare.",
+      "article": "art. 4 lit. e), art. 5 alin. (3) lit. a) și alin. (7), art. 40–41, art. 45 alin.",
+      "quote": "este prevăzută suma de 100.000 mii lei, reprezentând credite de angajament și credite bugetare, pentru Programul \"Sport în Școală\".",
+      "weight": 2
+    },
+    {
+      "text": "Cere detalierea cheltuielilor, posturilor și salariilor medii și raportarea măsurilor de eficientizare; pentru finanțarea spectacolelor impune și publicarea rapoartelor de utilizare.",
+      "article": "art. 3, art. 7 alin. (6), art. 75–77",
+      "quote": "detalierea în structură, pe funcții, a numărului maxim de posturi finanțat în condițiile legii și salariul mediu de bază pe funcții din anul 2026.",
+      "weight": 2
+    },
+    {
+      "text": "Direcționează lunar cote determinate din contribuția asiguratorie pentru muncă spre garantarea salariilor, asigurarea pentru accidente de muncă și plata concediilor medicale; oferă surse dedicate acestor protecții.",
+      "article": "art. 78 lit. a), c) și d)",
+      "quote": "30%, care se face venit la bugetul Fondului național unic de asigurări sociale de sănătate pentru plata concediilor medicale;",
+      "weight": 2
+    },
+    {
+      "text": "Proiectele PNRR noi pot fi introduse doar până la 30 iunie și trebuie să poată fi finalizate până la 31 august 2026; condiționează includerea lor de posibilitatea respectării termenului.",
+      "article": "art. 18 alin. (1)",
+      "quote": "dar nu mai târziu de 30 iunie 2026 proiecte/investiții/reforme noi aferente Mecanismului de redresare și reziliență care pot fi finalizate până la data de 31 august 2026",
+      "weight": 2
+    },
+    {
+      "text": "Permite contracte multianuale pentru mentenanță, reparații, utilități și alte servicii la instituțiile enumerate, în limitele aprobate; ajută continuitatea funcționării acestora.",
+      "article": "art. 31, art. 33, art. 49–50",
+      "quote": "să încheie contracte multianuale, în limita creditelor de angajament aprobate la titlul 20 „Bunuri și servicii”",
+      "weight": 2
+    },
+    {
+      "text": "Finanțează instituțiile de spectacole, radioul și televiziunea publice și memoria victimelor comunismului; pentru spectacole stabilește o formulă de împărțire și utilizarea exclusivă în acest scop.",
+      "article": "art. 6 alin. (1) lit. e), art. 7 alin. (2) și (5), art. 29, art. 52–53",
+      "quote": "Sumele repartizate se utilizează exclusiv pentru finanțarea instituțiilor publice de spectacole din subordinea autorităților administrației publice locale, respectiv teatre, opere și filarmonici.",
+      "weight": 2
+    },
+    {
+      "text": "Leagă sprijinul TAROM de regulile UE, rezervă aporturile industriei de apărare investițiilor de securitate și cere BID justificarea utilizării celor 511 milioane lei pentru PNRR; introduce limite de destinație.",
+      "article": "art. 47, art. 51 alin. (3), art. 65",
+      "quote": "se alocă fonduri, cu respectarea legislației în domeniul ajutorului de stat, pentru majorarea contribuției statului la capitalul social",
+      "weight": 2
+    },
+    {
+      "text": "Permite spitalelor penitenciare să își adapteze bugetele contractelor medicale și facilitează finanțarea cercetării medico-militare; ajută funcționarea serviciilor medicale și realizarea proiectelor de cercetare.",
+      "article": "art. 32, art. 35–36",
+      "quote": "conform contractelor/actelor adiționale încheiate cu Casa Asigurărilor de Sănătate a Apărării, Ordinii Publice, Siguranței Naționale și Autorității Judecătorești și cu Direcția de Sănătate Publică",
+      "weight": 2
+    },
+    {
+      "text": "Înregistrarea primelor de emisiune și ajustarea sumelor pentru dobânzi trebuie să respecte plafonul anual aprobat; operațiunea contabilă nu permite depășirea acestuia.",
+      "article": "art. 56",
+      "quote": "astfel încât creditele de angajament și creditele bugetare aprobate pentru titlul 30 „Dobânzi” să nu depășească programul anual aprobat prin legea bugetului de stat.",
+      "weight": 2
+    },
+    {
+      "text": "Fixează la 1,1% din sumele plătite costul distribuirii la domiciliu a pensiilor și prestațiilor sociale; oferă o regulă previzibilă de calcul pentru acest serviciu.",
+      "article": "art. 64",
+      "quote": "se calculează prin aplicarea unui coeficient de 1,1% asupra valorii sumelor plătite.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Reține la bugetul de stat 25% (municipii) și 20% (orașe și comune) din surplusul cotei locale de impozit pe venit peste pragurile stabilite, banii nemaifiind folosiți pentru echilibrare locală.",
-      "article": "art. 6 alin. (1) lit. b) și alin. (10)",
-      "quote": "se aplică o reținere de 25% în cazul municipiilor și 20% în cazul orașelor și comunelor.",
+      "text": "Permite schimbarea programelor, investițiilor și indicatorilor în timpul anului, uneori peste limitele obișnuite, și mutarea banilor de la investiții la cheltuieli curente; slăbește controlul asupra priorităților votate.",
+      "article": "art. 14 alin. (1), art. 20, art. 23, art. 26, art. 30 alin. (1)–(3), art. 36, ar",
+      "quote": "să efectueze virări de credite bugetare și credite de angajament între programe pe tot parcursul anului, peste limita prevăzută, cu încadrarea în prevederile bugetare aprobate",
       "weight": 3
     },
     {
-      "text": "Stabilește un deficit mare de 135,7 miliarde lei (peste o treime din venituri) și credite de angajament cu aproape 187 miliarde lei peste creditele bugetare, împovărând bugetele anilor viitori.",
+      "text": "Limitele lunare depind de ministrul finanțelor, iar «cazurile deosebite» nu sunt definite. Nu sunt exceptate instituțiile judiciare și autoritățile autonome finanțate integral de stat: există risc de presiune bugetară.",
+      "article": "art. 10 alin. (3), art. 73",
+      "quote": "Se autorizează, ministrul finanțelor, să aprobe modificarea limitelor unor ordonatori principali de credite stabilite potrivit alin. (1) în cazuri deosebite și pe baza fundamentărilor justificate.",
+      "weight": 3
+    },
+    {
+      "text": "Autorizează un deficit de 135,7 miliarde lei și angajamente cu 186,9 miliarde lei peste plafonul plăților anuale; permite obligații mari pentru viitor. Diferența nu reprezintă datorie deja contractată.",
       "article": "art. 2 alin. (2)",
-      "quote": "la cheltuieli în sumă de 714.329,7 milioane lei credite de angajament și în sumă de 527.413,3 milioane lei credite bugetare, cu un deficit de 135.684,5 milioane lei.",
+      "quote": "iar la cheltuieli în sumă de 714.329,7 milioane lei credite de angajament și în sumă de 527.413,3 milioane lei credite bugetare, cu un deficit de 135.684,5 milioane lei.",
       "weight": 3
     },
     {
-      "text": "Permite ordonatorilor principali de credite să taie tot anul banii de investiții din proiectele europene pentru a crește cheltuielile curente și să modifice programul de investiții fără Parlament.",
-      "article": "art. 14 alin. (1)",
-      "quote": "virări de credite de angajament și credite bugetare în cadrul proiectelor finanțate din fonduri externe nerambursabile postaderare, inclusiv prin diminuarea cheltuielilor de natura investițiilor și majorarea cheltuielilor curente",
+      "text": "Lipsesc anexele nr. 1–10, deși sunt parte integrantă a legii; nu se pot identifica toate alocările pe instituții, investiții și sănătate sau verifica dacă finanțările corespund nevoilor.",
+      "article": "art. 2 alin. (1), (3)–(4), art. 4, art. 8–9, art. 79",
+      "quote": "Anexele nr. 1-10 fac parte integrantă din prezenta lege.",
       "weight": 3
     },
     {
-      "text": "Permite ordonatorilor și Finanțelor să introducă proiecte și titluri noi, să crească angajamente și să mute bani tot anul prin derogare de la Legea nr. 500/2002, ocolind rectificarea.",
-      "article": "art. 16 alin. (2), art. 18, art. 19 alin. (1), art. 20 alin. (1) și art. 22 alin",
-      "quote": "prin derogare de la prevederile art. 47 alin. (16) din Legea nr. 500/2002, cu modificările și completările ulterioare, în anul 2026",
+      "text": "Din cota locală de 63%, statul reține 25% doar din partea peste 2.000 lei/locuitor/an la municipii și 20% peste 1.500 lei la orașe/comune; banii rămân la stat, reducând resursele și autonomia locală.",
+      "article": "art. 6 alin. (1) lit. b), alin. (5), (10) și (16)",
+      "quote": "Reținerile astfel aplicate sunt venituri definitive ale bugetului de stat;",
       "weight": 3
     },
     {
-      "text": "Obligă primăriile și consiliile județene să acopere din venituri proprii diferențele pentru educație și asistență socială, fără garanții că sumele alocate de la centru acoperă costurile reale.",
+      "text": "Fondul de rezervă poate finanța PNDL și Anghel Saligny prin hotărâre de Guvern, fără condiție expresă de urgență sau caracter neprevăzut; scade rezerva disponibilă pentru nevoi apărute ulterior.",
+      "article": "art. 30 alin. (7)",
+      "quote": "sume din Fondul de rezervă bugetară la dispoziția Guvernului prevăzut în bugetul de stat pe anul 2026, pentru finanțarea Programului Național de Dezvoltare Locală, inclusiv etapa a II-a",
+      "weight": 3
+    },
+    {
+      "text": "Art. 57 permite transferuri către alte fonduri europene și SAFE, dar declară aceiași bani exclusivi PNRR; nu este clar ce utilizări sunt legale, cu risc de finanțare greșită și litigii.",
+      "article": "art. 57 alin. (2) și (6), în corelare cu art. 66 alin. (4)",
+      "quote": "sunt destinate exclusiv proiectelor finanțate din fonduri europene aferente asistenței financiare nerambursabile și rambursabile cuprinse în Planul național de redresare și reziliență al României",
+      "weight": 3
+    },
+    {
+      "text": "SAFE nu este definit sau legat de actul care îl reglementează. Permite angajamente pentru investiții întregi, iar redistribuirile nu au plafon total expres; art. 69 exclude o regulă fără să îi redea conținutul.",
+      "article": "art. 66–70",
+      "quote": "să introducă în bugetul propriu creditele de angajament aferente valorii totale a investițiilor finanțate prin Instrumentul SAFE",
+      "weight": 3
+    },
+    {
+      "text": "Fondul județean de 6% și aporturile pentru firmele de apărare se împart fără o grilă obligatorie în lege, iar cheltuielile olimpice se stabilesc prin ordin; lipsa criteriilor facilitează favorizarea unor beneficiari.",
+      "article": "art. 6 alin. (6) și (14), art. 39, art. 51 alin. (2)",
+      "quote": "fondul la dispoziția consiliului județean se repartizează integral în anul 2026 comunelor, orașelor și municipiilor, prin hotărâre a consiliului județean",
+      "weight": 2
+    },
+    {
+      "text": "Obligă autoritățile locale să completeze finanțarea serviciilor descentralizate din resurse proprii și fonduri de echilibrare; localitățile sărace pot avea dificultăți, fără ca textul să dovedească automat subfinanțarea.",
       "article": "art. 5 alin. (6)",
-      "quote": "Pentru finanțarea integrală a cheltuielilor prevăzute la alin. (1) și (3), pe lângă sumele defalcate din taxa pe valoarea adăugată, autoritățile administrației publice locale alocă și sume din veniturile proprii",
+      "quote": "autoritățile administrației publice locale alocă și sume din veniturile proprii ale bugetelor locale ale acestora",
       "weight": 2
     },
     {
-      "text": "Lasă coeficienții de reducere și repartizare a cotelor din impozitul pe venit la decizia ministrului finanțelor, prin ordin emis în 5 zile lucrătoare, derogând de la Legea nr. 273/2006.",
-      "article": "art. 6 alin. (1) lit. b) și alin. (5)",
-      "quote": "se calculează coeficienți de corecție care se utilizează lunar la determinarea sumelor aferente cotelor cuvenite unităților administrativ-teritoriale respective și care se aprobă prin ordin al ministrului finanțelor",
+      "text": "Plățile deja făcute și angajamentele mai vechi pot fi mutate la SAFE; nu cere o evidență publică distinctă a reîncadrărilor, ceea ce îngreunează urmărirea surselor. Reîncadrarea nu dovedește singură o cheltuială ilegală.",
+      "article": "art. 67–68",
+      "quote": "sunt autorizați să transfere prevederile bugetare și execuția aferentă anului 2026 de pe titlurile de cheltuieli la care au fost angajate cheltuielile",
       "weight": 2
     },
     {
-      "text": "Trece pe bugetul de stat proiectele UE 2014-2020 nefinalizate la timp și cheltuieli din afara contractelor inițiale, fără a recupera banii de la responsabili.",
+      "text": "Pentru întârzierea raportărilor, Ministerul Finanțelor poate restitui deschiderile de credite, fără termen de remediere sau protecție expresă a plăților esențiale; pot fi afectate serviciile și salariile.",
+      "article": "art. 75 alin. (3)–(4), art. 76",
+      "quote": "În cazul nerespectării termenului prevăzut la alin. (1), Ministerul Finanțelor este abilitat să restituie ordonatorilor principali de credite deschiderile de credite bugetare.",
+      "weight": 2
+    },
+    {
+      "text": "Statul suportă definitiv finalizarea proiectelor europene întârziate și alte costuri aferente, fără criterii explicite de selecție după utilitate sau costul rămas; contribuabilul preia consecințele întârzierilor.",
       "article": "art. 11 alin. (1) și (3)",
-      "quote": "finanțarea cheltuielilor se asigură de la bugetul de stat prin bugetele ordonatorilor principali de credite de la titlul 58",
+      "quote": "și reprezintă cheltuială definitivă a bugetului de stat.",
       "weight": 2
     },
     {
-      "text": "Retrage la bugetul de stat banii pentru instituții de spectacole și fondul județean dacă nu sunt împărțiți până pe 22-23 decembrie, deși ultima HG a Guvernului se inițiază abia pe 18 decembrie.",
-      "article": "art. 7 alin. (1) lit. c), alin. (3) și (4)",
-      "quote": "existente la data de 23 decembrie 2026 în conturile distincte deschise pe seama direcțiilor generale regionale ale finanțelor publice/administrațiilor județene ale finanțelor publice, se restituie",
+      "text": "Permite cheltuieli de administrare pentru mecanismele SEE și norvegian înainte de intrarea în vigoare a cadrului financiar național, fără plafoane distincte în articol; regulile speciale nu preced toate cheltuielile.",
+      "article": "art. 24 alin. (1)–(4)",
+      "quote": "până la intrarea în vigoare a cadrului financiar național de reglementare al Mecanismelor Financiare SEE și Norwegian 2021-2028",
       "weight": 2
     },
     {
-      "text": "Calculează reținerile de impozit și alocările pentru sectoarele Capitalei după datele de populație din decembrie 2021, care nu mai reflectă realitatea demografică din 2026.",
-      "article": "art. 6 alin. (2) lit. c) și alin. (16)",
-      "quote": "sunt stabilite pe baza datelor definitive publicate pe site-ul Institutului Național de Statistică cu privire la diseminarea Recensământului populației și locuințelor",
-      "weight": 1
+      "text": "Fondurile pentru spectacole se distribuie în tranșe până în decembrie, iar soldurile și unele sume locale nerepartizate revin la stat; întârzierile administrative pot lipsi serviciile de finanțarea așteptată.",
+      "article": "art. 6 alin. (14)–(15), art. 7 alin. (1), (3)–(4)",
+      "quote": "se restituie de către direcția generală regională a finanțelor publice/administrația județeană a finanțelor publice la bugetul de stat",
+      "weight": 2
     },
     {
-      "text": "Textul prezentat conține erori de redactare și o lipsă la art. 6 alin. (1) lit. c) unde dispare procentul cotei de 6%, creând confuzie la aplicarea legii.",
-      "article": "art. 4 lit. c), art. 5 alin. (1) lit. e) și art. 6 alin. (1) lit. c)",
+      "text": "Formula spectacolelor folosește cheltuielile din 2025, iar 850 din cele 880 milioane lei pentru drumuri păstrează împărțirea județeană din 2025; nevoile noi și eficiența nu au ponderi explicite în aceste formule.",
+      "article": "art. 4 lit. c), art. 7 alin. (2)",
+      "quote": "pro rata se calculează ca raport între execuția fiecărei instituții solicitante la nivelul anului 2025 și cumulul execuției tuturor instituțiilor solicitante din anul 2025.",
+      "weight": 2
+    },
+    {
+      "text": "Lipsesc fragmente din norme operative, inclusiv cota locală de 6% și unele excepții de la limitele lunare. Se amestecă populația rezidentă cu domiciliul, făcând nesigur calculul cotelor locale.",
+      "article": "art. 5 alin. (1) lit. e), art. 6 alin. (1) lit. c) și alin. (16), art. 7 alin. (",
       "quote": "finanțelor publice/administrației județene a finanțelor publice, ce bugetelor locale ale comunelor, orașelor și municipiilor prin hotărâre a consiliului județean;",
-      "weight": 1
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 17,
-    "verified": 16
+    "checked": 37,
+    "verified": 37,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

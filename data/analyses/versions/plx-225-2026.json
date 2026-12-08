@@ -1,7 +1,11 @@
 {
   "slug": "plx-225-2026",
   "billId": "PL-x 225/2026",
-  "updatedAt": "2026-10-29T12:51:38.972Z",
+  "updatedAt": "2026-11-30T22:34:22.461Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,13 +14,15 @@
       "source": "senat.ro",
       "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Guvernul va decide prin HG ce consultații online sunt permise pe fiecare specialitate; subiecte unice la examenul de specialist abia din semestrul II 2026",
-      "summaryTlDr": "Lege în mare parte tehnică și cu scop legitim, dar care dă Guvernului un cec în alb: ce consultații la distanță rămân permise și când devine obligatorie vizita la cabinet se va hotărî prin HG, fără criterii fixate de Parlament. Partea despre rezidențiat e o amânare logistică benignă.",
+      "plainTitle": "Guvernul stabilește pe specialități unde e permisă telemedicina; subiectele unice la examenul de medic specialist se aplică abia din a doua jumătate a lui 2026",
+      "summaryTlDr": "Lege tehnică și în mare parte utilă. Dă bază legală pentru reguli de telemedicină adaptate fiecărei specialități și amână cu o sesiune subiectele unice la examenul de specialitate. Riscul real e că legea nu fixează niciun criteriu, iar Guvernul poate restrânge telemedicina prin HG fără test de proporționalitate.",
       "scores": {
-        "agy": 3,
-        "claude": 4,
+        "agy": 4,
+        "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Telemedicina pe specialități, recuperarea medicală la distanță și amânarea subiectelor unice la examenul de medic specialist",
-      "summaryTlDr": "Lege tehnică și în mare utilă. Recunoaște explicit recuperarea medicală la distanță și amână cu un semestru subiectele unice pe țară la examenul de specialist. Riscul real e cecul în alb dat Guvernului: va decide prin HG, fără criterii fixate în lege, ce specialități pot lucra la distanță și când pacientul trebuie să vină fizic la medic.",
+      "plainTitle": "Telemedicina e reglementată pe specialități, se adaugă recuperarea medicală la distanță, iar subiectele unice la examenul de specialist se amână",
+      "summaryTlDr": "Este o lege tehnică și în mare parte utilă. Introduce temeiul legal pentru reguli de telemedicină diferențiate pe specialități și adaugă telerecuperarea. Riscul real e mutat în normele metodologice (HG), care vor stabili concret ce e permis și ce e interzis la distanță.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
+        "agy": 3,
+        "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,50 +47,50 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Senatul adaugă telerecuperarea în telemedicină, făcută de medici de recuperare și fizioterapeuți",
-      "summary": "Acum legea prevede explicit recuperarea medicală la distanță (telerecuperare), făcută de medici de recuperare și fizioterapeuți, la prescripția medicului curant. Riscul principal rămâne: regulile concrete ale telemedicinei se stabilesc ulterior prin hotărâre de guvern, fără termen.",
+      "headline": "Senatul adaugă recuperarea medicală la distanță, făcută de medici și fizioterapeuți pe prescripție",
+      "summary": "Senatul a introdus telerecuperarea: recuperare medicală la distanță, oferită de medici de recuperare și de fizioterapeuți, aceștia doar pe prescripția medicului. Pacienții câștigă o opțiune nouă, dar regulile de bază ale telemedicinei rămân lăsate pe seama normelor.",
       "changes": [
         {
           "title": "Recuperarea medicală la distanță devine serviciu de telemedicină",
-          "text": "Senatul adaugă la art. 30¹ alin. (6) o nouă literă, g) „telerecuperarea”, în lista serviciilor de telemedicină: recuperarea medicală poate fi făcută și la distanță.",
+          "text": "Art. 30¹ alin. (6) din Legea 95/2006 primește lit. g): telerecuperarea devine un tip distinct de serviciu de telemedicină, alături de cele existente.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 30¹ alin. (6) lit. g) din Legea 95/2006",
           "before": null,
-          "after": "g) telerecuperarea.",
+          "after": "La articolul 30I alineatul (6), după litera f) se introduce o nouă literă, lit.g), cu următorul cuprins:",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Cine poate face telerecuperare: medici de recuperare, fizioterapeuți",
-          "text": "Art. 30¹³ alin. (1), nou: telerecuperarea o fac medicii de medicină fizică și de reabilitare, cei de medicină fizică și balneologie și fizioterapeuții, în limitele competențelor stabilite prin lege.",
+          "title": "Fizioterapeuții și medicii de recuperare pot lucra la distanță",
+          "text": "Noul art. 30¹³ alin. (1) permite telerecuperarea de către medicii de medicină fizică și de reabilitare / balneologie și de fizioterapeuți, în limitele competențelor stabilite prin lege.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 30¹³ alin. (1) din Legea 95/2006",
           "before": null,
-          "after": "serviciile de telerecuperare furnizate de medicii specialiști în medicină fizică și de reabilitare, respectiv medicină fizică și balneologie, precum și de fizioterapeuți, în limitele competențelor profesionale stabilite prin lege.",
+          "after": "Din categoria serviciilor de telemedicină pot face parte și serviciile de telerecuperare furnizate de medicii specialiști în medicină fizică și de reabilitare, respectiv medicină fizică și balneologie, precum și de fizioterapeuți, în limitele competențelor profesionale stabilite prin lege.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Fizioterapeuții lucrează online doar pe prescripția medicului curant",
-          "text": "Art. 30¹³ alin. (3): serviciile conexe urmează strict prescripția medicului curant. E o garanție de siguranță, dar nu e clar dacă e medicul de recuperare sau orice medic care tratează pacientul.",
-          "effect": "neutru",
+          "title": "Fizioterapie la distanță doar pe prescripția medicului curant",
+          "text": "Art. 30¹³ alin. (3): la distanță, serviciile conexe actului medical se fac strict după prescripția medicului curant, deci fizioterapeutul nu poate lucra autonom.",
+          "effect": "mai_bine",
           "major": true,
           "article": "art. 30¹³ alin. (3) din Legea 95/2006",
           "before": null,
-          "after": "În cadrul telerecuperării, serviciile conexe actului medical se furnizează în strictă concordanță cu prescripția și recomandările cu caracter medical ale medicului curant",
+          "after": "(3) În cadrul telerecuperării, serviciile conexe actului medical se furnizează în strictă concordanță cu prescripția și recomandările cu caracter medical ale medicului curant",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Ce înseamnă telerecuperarea: consult, evaluare, terapie, monitorizare online",
-          "text": "Art. 30¹³ alin. (2) definește telerecuperarea: consult, evaluare funcțională, intervenție terapeutică, educarea și monitorizarea pacientului la distanță, prin mijloace digitale.",
-          "effect": "mai_bine",
+          "title": "Legea definește ce cuprinde telerecuperarea",
+          "text": "Art. 30¹³ alin. (2) definește telerecuperarea: consult, evaluare funcțională, intervenție terapeutică, educarea și monitorizarea pacientului, prin mijloace digitale.",
+          "effect": "neutru",
           "major": false,
           "article": "art. 30¹³ alin. (2) din Legea 95/2006",
           "before": null,
-          "after": "Telerecuperarea reprezintă furnizarea la distanță a serviciilor de medicină fizică și de reabilitare și a serviciilor conexe actului medical, utilizând mijloace digitale pentru realizarea consultului, evaluării funcționale, intervenției terapeutice de specialitate",
+          "after": "(2) Telerecuperarea reprezintă furnizarea la distanță a serviciilor de medicină fizică și de reabilitare și a serviciilor conexe actului medical, utilizând mijloace digitale",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -90,83 +98,74 @@
       "remaining": {
         "problems": [
           {
-            "text": "Limitele telemedicinei pe specialități, lăsate integral pe seama unei hotărâri de guvern viitoare",
+            "text": "Normele decid fără criterii în lege ce telemedicină e permisă pe specialități",
             "major": true,
-            "article": "art. 30¹² din Legea 95/2006"
+            "article": "art. 30¹ alin. (7) și art. 30¹² din Legea 95/2006"
           },
           {
-            "text": "Legea nu fixează criterii de proporționalitate pentru restricțiile din telemedicină",
-            "major": true,
-            "article": "art. 30¹² din Legea 95/2006"
-          },
-          {
-            "text": "Niciun termen pentru adoptarea normelor de aplicare a telemedicinei",
+            "text": "„Competențele stabilite prin lege” ale fizioterapeuților nu sunt precizate concret",
             "major": false,
-            "article": "art. 30¹² din Legea 95/2006"
+            "article": "art. 30¹³ alin. (1) din Legea 95/2006"
           },
           {
-            "text": "Nicio consultare obligatorie a CMR, CMSR, CFR sau a pacienților la normele de aplicare",
+            "text": "Subiectele unice pe țară vin abia din semestrul II 2026; efect practic epuizat",
             "major": false,
-            "article": "art. 30¹² din Legea 95/2006"
+            "article": "art. 15 alin. (3²) din OG 18/2009"
           },
           {
-            "text": "Principiul telemedicinei diferențiate e formulat general, fără criterii verificabile",
+            "text": "Consultare publică scurtată, secțiunile despre impactul asupra drepturilor au rămas goale",
             "major": false,
-            "article": "art. 30¹ alin. (7) din Legea 95/2006"
-          },
-          {
-            "text": "Neclar ce medic e „medicul curant” care prescrie telerecuperarea",
-            "major": false,
-            "article": "art. 30¹³ alin. (3) din Legea 95/2006"
-          },
-          {
-            "text": "Candidații din semestrul I 2026 au dat examenul de specialist fără subiecte unice",
-            "major": false,
-            "article": "art. 15 alin. (32) din OG 18/2009"
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Recuperarea medicală la distanță devine explicit serviciu de telemedicină",
+            "text": "Telerecuperarea e recunoscută ca serviciu distinct de telemedicină",
             "major": true,
             "article": "art. 30¹ alin. (6) lit. g) din Legea 95/2006"
           },
           {
-            "text": "Telerecuperarea e rezervată medicilor de recuperare și fizioterapeuților, în limitele competențelor",
+            "text": "Legea numește clar cine poate furniza telerecuperare",
             "major": true,
             "article": "art. 30¹³ alin. (1) din Legea 95/2006"
           },
           {
-            "text": "Serviciile conexe la distanță trebuie să urmeze prescripția și recomandările medicale",
+            "text": "Serviciile conexe la distanță se fac strict pe prescripția medicului curant",
             "major": true,
             "article": "art. 30¹³ alin. (3) din Legea 95/2006"
           },
           {
-            "text": "Definiție clară a telerecuperării: consult, evaluare, terapie, educare, monitorizare",
+            "text": "Normele trebuie să fixeze cazurile cu consult față în față obligatoriu",
+            "major": true,
+            "article": "art. 30¹² din Legea 95/2006"
+          },
+          {
+            "text": "Definiție clară a ce cuprinde telerecuperarea",
             "major": false,
             "article": "art. 30¹³ alin. (2) din Legea 95/2006"
           },
           {
-            "text": "Normele vor stabili când consultul față în față e obligatoriu",
+            "text": "Subiecte unice pe țară la proba scrisă a examenului de specialist",
             "major": false,
-            "article": "art. 30¹² din Legea 95/2006"
-          },
-          {
-            "text": "Subiecte unice pe țară la examenul de specialist din semestrul II 2026",
-            "major": false,
-            "article": "art. 15 alin. (32) din OG 18/2009"
+            "article": "art. 15 alin. (3²) din OG 18/2009"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 12,
+        "added": 14,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:51:27.671Z"
+      "schema": 4,
+      "basis": {
+        "a": "b55aeda015db9e57",
+        "b": "234f7a6045b1fb58",
+        "findings": "e66db7e93a3ac3af",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:30:48.342Z"
     }
   ]
 }

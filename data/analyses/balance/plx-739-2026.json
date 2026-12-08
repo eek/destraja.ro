@@ -1,97 +1,98 @@
 {
   "slug": "plx-739-2026",
   "billId": "PL-x 739/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:33:45.596Z",
-  "inputHash": "4c38cfd0ff8f",
-  "riskScore": 3,
-  "summary": "Un proiect util pentru familiile din diasporă, dar afectat de neclarități de redactare și contradicții în articolul introdus.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-07T09:30:04.117Z",
+  "inputHash": "e356f2af5def",
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 2183,
+    "memoChars": 10748,
+    "baseline": {
+      "file": "data/baseline/plx-739-2026.json",
+      "key": "91bbf34e0d30c1d0",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O inițiativă utilă pentru familiile românilor din diaspora, dar neclară la calculul termenului și lipsită de mecanisme de verificare a conviețuirii în străinătate.",
   "good": [
     {
-      "text": "Permite soților străini ai românilor să obțină cetățenia după 10 ani de conviețuire, fără obligația de a se muta în România.",
+      "text": "Deschide accesul la cetățenia română, cu menținerea domiciliului în străinătate, pentru soții străini sau apatrizi ai românilor după 10 ani de căsătorie și conviețuire; în prezent, legea cere ședere în România.",
       "article": "art. unic pct. 1 (art. 8³ alin. (1))",
       "quote": "Cetățenia română se poate acorda, la cerere, cu posibilitatea stabilirii domiciliului în țară sau cu menținerea acestuia în străinătate, persoanei fără cetățenie sau cetățeanului străin care este căsătorit cu un cetățean român",
       "weight": 3
     },
     {
-      "text": "Menține condițiile de integritate, loialitate, venit și limbă română, prevenind acordarea cetățeniei fără verificări de fond.",
+      "text": "Nu acordă cetățenia automat prin căsătorie: păstrează toate verificările de fond pentru naturalizare (art. 8 alin. (1) lit. b)-g)), analiza Comisiei pentru cetățenie și depunerea jurământului de credință.",
       "article": "art. unic pct. 1 (art. 8³ alin. (1))",
       "quote": "de cel puțin 10 ani de la data înregistrării sau transcrierii căsătoriei în registrele de stare civilă române, dacă îndeplinește condițiile prevăzute la art. 8 alin.(1) fit. b)- g).",
       "weight": 2
     },
     {
-      "text": "Recunoaște și adună perioadele de conviețuire atât din România, cât și din străinătate, fără a penaliza familiile care s-au mutat.",
+      "text": "Extinde depunerea cererii și a jurământului la ambasade și consulate și pentru soții din străinătate (în prezent, art. 13 alin. (3) și art. 20 alin. (16) permit asta doar pentru cazurile art. 8¹, 10 și 11).",
+      "article": "art. unic pct. 2 și 3 (art. 13 alin. (3), art. 20 alin. (16))",
+      "quote": "Cererile de acordare sau de redobândire a cetățeniei române întemeiate pe dispozițiile art. 8¹, 8³, 10 și 11 pot fi depuse și la misiunile diplomatice sau la oficiile consulare ale României",
+      "lawQuote": "Cererile de acordare sau de redobândire a cetățeniei române întemeiate pe dispozițiile art. 8^1, 10 și 11 pot fi depuse și la misiunile diplomatice sau la oficiile consulare ale României",
+      "weight": 2
+    },
+    {
+      "text": "Permite cumularea perioadelor de conviețuire din România cu cele din străinătate, evitând pierderea vechimii pentru familiile care și-au schimbat țara de rezidență.",
       "article": "art. unic pct. 1 (art. 8³ alin. (2))",
       "quote": "La calculul termenului prevăzut la alin. (1) se cumulează toate perioadele de conviețuire dintre soți, indiferent dacă acestea s-au desfășurat pe territoriul României sau în afara acestuia.",
-      "weight": 2
-    },
-    {
-      "text": "Permite depunerea cererii la ambasadele și consulatele din țara de reședință, scutind familiile din diaspora de drumuri în țară.",
-      "article": "art. unic pct. 2 (art. 13 alin. (3))",
-      "quote": "Cererile de acordare sau de redobândire a cetățeniei române întemeiate pe dispozițiile art. 8¹, 8³, 10 și 11 pot fi depuse și la misiunile diplomatice sau la oficiile consulare ale României",
-      "weight": 2
-    },
-    {
-      "text": "Extinde procedura depunerii jurământului de credință în străinătate și pentru acești solicitanți, la fel ca în cazul art. 8¹.",
-      "article": "art. unic pct. 3 (art. 20 alin. (16))",
-      "quote": "Dispozițiile alin. (14) și (15) se aplică în mod corespunzător și în cazul persoanelor cărora li s-a aprobat cererea de acordare a cetățeniei române în condițiile prevăzute la art. 8¹ sau 8³.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Alin. (1) cere ca soțul să conviețuiască în prezent în străinătate, contrazicând alin. (2) care adună și anii din România; un cuplu revenit recent poate fi exclus.",
-      "article": "art. unic pct. 1 (art. 8³ alin. (1)-(2))",
-      "quote": "care este căsătorit cu un cetățean român și conviețuiște cu acesta în străinătate, de cel puțin 10 ani de la data înregistrării sau transcrierii căsătoriei în registrele de stare civilă române",
-      "weight": 2
+      "text": "Alin. (1) și (2) se contrazic și lasă reguli neclare: alin. (1) cere 10 ani de conviețuire «în străinătate», dar alin. (2) cumulează și perioadele din România, fără a preciza dacă pot fi discontinue sau anterioare transcrierii.",
+      "article": "art. unic pct. 1 (art. 8³ alin. (1) și (2))",
+      "quote": "se cumulează toate perioadele de conviețuire dintre soți, indiferent dacă acestea s-au desfășurat pe territoriul României sau în afara acestuia.",
+      "weight": 3
     },
     {
-      "text": "Calculul celor 10 ani de la transcrierea căsătoriei în registrele române penalizează cuplurile căsătorite legitim în străinătate care au transcris actul mai târziu.",
+      "text": "Nu prevede ce documente dovedesc conviețuirea în străinătate și nici verificări consulare, spre deosebire de art. 8¹, unde art. 13 alin. (4)-(5) impune punct de vedere motivat al consulatului; asta permite interpretări și abuzuri.",
+      "article": "art. unic pct. 1 și 2 (art. 8³, art. 13 alin. (3))",
+      "quote": "În cazul în care cererile au fost depuse la misiunile diplomatice sau la oficiile consulare ale României, acestea vor fi trimise de îndată Comisiei pentru cetățenie",
+      "lawQuote": "Misiunea diplomatică sau, după caz, oficiul consular își exprimă motivat punctul de vedere cu privire la îndeplinirea condiției ca solicitantul să fi contribuit în mod deosebit la protejarea și promovarea culturii",
+      "weight": 3
+    },
+    {
+      "text": "Calculul celor 10 ani de la «data transcrierii» căsătoriei, nu de la încheierea ei, penalizează cuplurile căsătorite de decenii în străinătate care au transcris târziu certificatul, obligându-le să mai aștepte 10 ani.",
       "article": "art. unic pct. 1 (art. 8³ alin. (1))",
       "quote": "conviețuiște cu acesta în străinătate, de cel puțin 10 ani de la data înregistrării sau transcrierii căsătoriei în registrele de stare civilă române",
       "weight": 2
     },
     {
-      "text": "Trimiterea la toate condițiile de la art. 8 alin. (1) lit. b)-g) nu clarifică cum se aplică cerința mijloacelor de existență în România pentru cei stabiliți afară.",
+      "text": "Trimiterea integrală la art. 8 alin. (1) lit. b)-g) nu adaptează pentru rezidenții din străinătate condițiile gândite pentru viața în România (de exemplu, mijloacele de existență), lăsând aplicarea la discreția Comisiei.",
       "article": "art. unic pct. 1 (art. 8³ alin. (1))",
-      "quote": "în registrele de stare civilă române, dacă îndeplinește condițiile prevăzute la art. 8 alin.(1) fit. b)- g).",
+      "quote": "dacă îndeplinește condițiile prevăzute la art. 8 alin.(1) fit. b)- g).",
       "weight": 2
     },
     {
-      "text": "Legea nu stabilește cum se dovedește conviețuirea în străinătate și nici dacă pauzele temporare rup termenul, lăsând loc unor interpretări arbitrare.",
-      "article": "art. unic pct. 1 (art. 8³ alin. (2))",
-      "quote": "La calculul termenului prevăzut la alin. (1) se cumulează toate perioadele de conviețuire dintre soți, indiferent dacă acestea s-au desfășurat pe territoriul României sau în afara acestuia.",
-      "weight": 2
-    },
-    {
-      "text": "Adaugă dosare noi la ambasade și consulate fără a evalua capacitatea acestora de procesare, ceea ce poate crea întârzieri și blocaje consulare.",
-      "article": "art. unic pct. 2 (art. 13 alin. (3))",
-      "quote": "pot fi depuse și la misiunile diplomatice sau la oficiile consulare ale României din statul pe teritoriul căruia solicitantul își are domiciliul sau reședința legală.",
-      "weight": 1
-    },
-    {
-      "text": "Textul adoptat tacit conține greșeli de redactare („conviețuiște”, „fit. b)- g)”, „territoriul”) și nu are ghilimele de închidere la finalul alin. (2).",
-      "article": "art. unic pct. 1 (art. 8³ alin. (1)-(2))",
-      "quote": "și conviețuiște cu acesta în străinătate, de cel puțin 10 ani de la data înregistrării sau transcrierii căsătoriei în registrele de stare civilă române, dacă îndeplinește condițiile prevăzute la art. 8 alin.(1) fit. b)- g).",
+      "text": "Adoptat tacit la Senat, fără dezbatere sau evaluarea impactului asupra consulatelor și ANC, proiectul păstrează erori evidente de redactare («conviețuiște», «fit. b)- g)», «territoriul» și ghilimele neînchise).",
+      "article": "art. unic pct. 1 și mențiunea finală",
+      "quote": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 75 alineatul (2) teza a III-a din Constituția României, republicată.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Art. 8³ trebuie reformulat pentru a elimina contradicția dintre conviețuirea în străinătate și cumulul perioadelor, a lega termenul de data căsătoriei dovedite, a adapta condiția de venit și a corecta erorile de redactare.",
+    "text": "Reformularea art. 8³ pentru a corela alin. (1) și (2), a lega termenul de data căsătoriei (cu transcrierea ca cerință de verificare), a adapta condițiile din art. 8 și a corecta erorile de redactare, plus stabilirea în art. 13 a documentelor și verificărilor pentru conviețuirea în străinătate.",
     "removes": [
       0,
       1,
       2,
-      3,
-      5
+      3
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

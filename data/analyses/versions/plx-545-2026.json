@@ -1,7 +1,7 @@
 {
   "slug": "plx-545-2026",
   "billId": "PL-x 545/2026",
-  "updatedAt": "2026-11-24T10:20:07.558Z",
+  "updatedAt": "2026-12-02T12:19:38.666Z",
   "plan": [
     "initiator",
     "senat",
@@ -30,34 +30,34 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/40/5/se589.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Conturi de investiții la bursă fără impozit, cu banii blocați până la pensie sau 65 de ani",
-      "summaryTlDr": "Este o lege utilă pentru cetățeni: un cont voluntar de investiții cu impozitare redusă, după modelul IRA/ISA, fără obligații sau sancțiuni pentru populație. Problemele țin de redactare și de lipsa oricărui plafon al contribuțiilor, care deschide un cost bugetar neestimat. Nu conține capcane împotriva cetățenilor.",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Conturi de investiții fără impozit, cu banii blocați până la pensie sau 65 de ani",
+      "summaryTlDr": "Ideea e bună și voluntară, în linia conturilor de economii recomandate de Comisia Europeană, dar textul e scris în grabă. Nu are niciun plafon de contribuții, scutirea de impozit e nelimitată și pe viață, costul pentru buget nu e estimat, iar trimiterile fiscale ambigue și excluderea brokerilor din alte state UE pot bloca aplicarea.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
+        "agy": 5,
+        "claude": 4,
         "codex": 5
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl545_cd545_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Conturi de investiții cu avantaje fiscale, blocate până la pensie sau 65 de ani",
-      "summaryTlDr": "Ideea e bună, voluntară și susținută de toate partidele: un cont de investiții cu avantaje fiscale pentru bătrânețe. Problema serioasă e la art. 13 alin. (3). Banii din CEI devin insesizabili fără plafon și fără excepții, deci contul poate deveni un adăpost față de creditori, ANAF sau pensia de întreținere.",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Conturi de investiții cu impozit redus, blocate până la pensie (CEI)",
+      "summaryTlDr": "Instrumentul este util, voluntar și aliniat cu recomandarea UE privind conturile de economii și investiții. Are însă trei probleme serioase: deduceri și scutiri fără plafon, fără o estimare a costului bugetar; insesizabilitate absolută a activelor, care poate deveni scut împotriva creditorilor; avantajul fiscal rezervat furnizorilor autorizați în România.",
       "scores": {
-        "agy": 2,
-        "claude": 4,
-        "codex": 5
+        "agy": 7,
+        "claude": 5,
+        "codex": 6
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -65,72 +65,72 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Banii pot fi retrași la cerere după pensie sau 65 de ani, cu impozit clar, fără transfer forțat",
-      "summary": "Acum retragerea nu mai e automată la pensie: titularul scoate cât vrea după pensie sau 65 de ani. La conturile cu deducere, impozitul se reține la sursă, fără CAS/CASS. Pot administra conturi și băncile. Rămân lipsa plafonului și neclaritățile pentru nerezidenți și minori.",
+      "headline": "Banii se retrag la cerere de la pensie sau 65 de ani, fără vânzarea forțată a investițiilor",
+      "summary": "Senatul a scos transferul automat la pensie: banii se retrag la cerere, cu impozit reținut la sursă și fără CAS/CASS, iar conturile pot fi deschise și la bănci. Rămân probleme: deducerea are un plafon neclar, iar sumele adăpostite nu au nicio limită.",
       "changes": [
         {
-          "title": "Retragere la cerere, nu transfer automat la pensie",
-          "text": "Inițial, la pensie, toate activele erau mutate automat și impozitate deodată. Acum titularul retrage la cerere, cât dorește, după pensie sau după 65 de ani (art. 5 alin. (3)).",
+          "title": "Banii se retrag la cerere, fără transfer automat",
+          "text": "Inițial, la pensionare totul se muta automat într-un cont obișnuit. Acum titularul retrage când vrea și cât vrea, după deschiderea pensiei sau de la 65 de ani.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 5",
-          "before": "(5) La momentul deschiderii drepturilor de pensie ale titularului contului CIIP, fondurile și activele aflate în conturi CIIP vor fi transferate de către SSIF într-un cont de tranzacționare, reglementat conform Legii nr. 126/2018 privind piețele de instrumente financiare.",
-          "after": "(3) Fondurile pot fi retrase, la solicitarea titularului de cont CIIV și în cuantumul solicitat de acesta, de la momentul deschiderii drepturilor de pensie pentru limită de vârstă, pensie anticipată sau pensie de invaliditate",
+          "article": "art. 5 alin. (3)",
+          "before": "La momentul deschiderii drepturilor de pensie ale titularului contului CIIP, fondurile și activele aflate în conturi CIIP vor fi transferate de către SSIF într-un cont de tranzacționare",
+          "after": "Fondurile pot fi retrase, la solicitarea titularului de cont CIIV și în cuantumul solicitat de acesta, de la momentul deschiderii drepturilor de pensie pentru limită de vârstă, pensie anticipată sau pensie de invaliditate",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Impozit clar la retragere, fără contribuții sociale",
-          "text": "Retragerile din contul cu deducere sunt venituri din investiții. Se impozitează la sursă cu cota de la art. 64 alin. (1) și nu intră în baza CAS/CASS (art. 8 alin. (6)). Inițial, categoria și cota nu erau precizate.",
+          "title": "Impozit clar la retragere, fără CAS și CASS",
+          "text": "Inițial se impozita deodată toată valoarea, fără să spună cota sau dacă se plătesc CAS/CASS. Acum impozitul se reține la sursă la fiecare retragere, cu cota din art. 64 alin. (1), fără contribuții sociale.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 8",
-          "before": "(3) La momentul transferului activelor în contul de tranzacționare de la art. 9 alin. (4), valoarea totală a activelor transferate din contul CIIP-D se impozitează cu impozit pe venit conform prevederilor Legii nr. 227/2015 privind Codul Fiscal, cu modificările și completările ulterioare.",
-          "after": "Prin derogare de la prevederile Titlului V din Legea nr.227/2015, cu modificările și completările ulterioare, sumele provenite din conturile CIIV-D în urma retragerii nu se includ în baza de calcul a contribuțiilor sociale obligatorii.",
+          "article": "art. 8 alin. (6)",
+          "before": "La momentul transferului activelor în contul de tranzacționare de la art. 9 alin. (4), valoarea totală a activelor transferate din contul CIIP-D se impozitează cu impozit pe venit conform prevederilor Legii nr. 227/2015 privind Codul Fiscal",
+          "after": "se impozitează, la momentul retragerii, prin reținere la sursă, în integralitatea lor, cu impozit pe venit în cota prevăzută la art.64 alin.(1) din aceeași lege",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Și băncile pot deschide conturi",
-          "text": "Inițial, conturile se deschideau doar la SSIF-uri. Acum le pot administra și băncile autorizate să administreze portofolii (art. 1 alin. (3)).",
+          "title": "Conturile pot fi deschise și la bănci",
+          "text": "Inițial doar SSIF-urile puteau deschide conturi. Acum le pot administra și băncile autorizate pentru administrarea de portofolii.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 1",
-          "before": "k) SSIF — societatea de servicii de investiții financiare autorizată de Autoritatea de Supraveghere Financiară, denumită în continuare ASF, în conformitate cu prevederile Legii nr. 126/2018 privind piețele de instrumente financiare;",
-          "after": "b) bănci, astfel cum sunt reglementate de Ordonanță de urgență nr.99/2006 privind instituțiile de credit și adecvarea capitalului, aprobată cu modificări și completări prin Legea nr. 227/2007, cu modificările și completările ulterioare.",
+          "article": "art. 1 alin. (3)",
+          "before": "Conturile CIIP sunt conturi speciale deschise la societăți de servicii de investiții financiare, denumite în continuare SSIF",
+          "after": "b) bănci, astfel cum sunt reglementate de Ordonanță de urgență nr.99/2006 privind instituțiile de credit și adecvarea capitalului",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Deducerea și contribuția angajatorului, legate de Codul fiscal",
-          "text": "Inițial, deducerea era generală, fără reguli. Acum se aplică regulile din Codul fiscal (art. 68, art. 78). Contribuția angajatorului e neimpozabilă până la plafonul de 33% (art. 8 alin. (4)). PFA-urile la normă nu mai sunt incluse.",
+          "title": "Angajatorul poate plăti în cont, neimpozabil până la plafon",
+          "text": "Inițial angajatorul doar reținea și vira bani din salariul angajatului. Acum poate acorda el contribuții, neimpozabile în limita plafonului de 33%; nu spune dacă se plătesc CAS și CASS.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 8 alin. (4)",
+          "before": "se rețin și se virează de către angajator la solicitarea scrisă a angajatului și în numele acestuia",
+          "after": "Contribuțiile prevăzute la alin. (1) lit. c) nu sunt venituri impozabile, în limita plafonului lunar de cel mult 33% prevăzut la art.76 alin.(4¹) din Legea nr.227/2015",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Deducerea, legată de reguli fiscale cu plafon neclar",
+          "text": "Inițial contribuțiile se deduceau fără plafon. Acum se aplică regulile Codului fiscal, fără să spună dacă și plafonul de 400 €/an, și doar la salariul de bază și la venituri independente în sistem real.",
           "effect": "neutru",
           "major": true,
-          "article": "art. 8",
-          "before": "(2) Contribuțiile prevăzute la alin. (1) sunt deductibile la calculul bazei impozabile pentru impozitul pe venit al titularului contului CIIP-D.",
-          "after": "(4) Contribuțiile prevăzute la alin. (1) lit. c) nu sunt venituri impozabile, în limita plafonului lunar de cel mult 33% prevăzut la art.76 alin.(4¹) din Legea nr.227/2015, cu modificările și completările ulterioare.",
+          "article": "art. 8 alin. (2)-(3)",
+          "before": "Contribuțiile prevăzute la alin. (1) sunt deductibile la calculul bazei impozabile pentru impozitul pe venit al titularului contului CIIP-D.",
+          "after": "Contribuțiile prevăzute la alin.(1) lit. b) se scad din baza de calcul pentru determinarea impozitului pe veniturile din salarii și asimilate salariilor, cu aplicarea regulilor prevăzute la art.78 alin.(2) lit.a) din Legea nr.227/2015",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Oricine poate deschide cont, fără condiția de rezidență",
-          "text": "Au dispărut condițiile de rezidență în România și de venituri impozabile (art. 4). Accesul e mai larg, dar nu e clar cum se aplică facilitățile nerezidenților și minorilor.",
-          "effect": "neutru",
+          "title": "Pot deschide cont toate persoanele fizice",
+          "text": "Inițial doar rezidenții din România cu venituri impozabile puteau deschide conturi. Acum oricine, inclusiv cei fără venituri sau nerezidenții.",
+          "effect": "mai_bine",
           "major": true,
           "article": "art. 4",
-          "before": "(1) Orice persoană fizică rezidentă în România care obține venituri impozabile poate deschide unul sau mai multe conturi CIIP, de oricare dintre cele două tipuri, cu administrare discreționară sau individualizată, la una sau mai multe SSIF-uri autorizate în România.",
+          "before": "Orice persoană fizică rezidentă în România care obține venituri impozabile poate deschide unul sau mai multe conturi CIIP",
           "after": "Orice persoană fizică poate deschide unul sau mai multe conturi CIIV, de oricare dintre cele două tipuri, la unul sau mai mulți administratori de conturi CIIV.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Amenzi de până la 100.000 lei pentru administratori",
-          "text": "Amenda maximă pentru administratorii care încalcă obligațiile crește de la 10.000 la 100.000 lei (art. 15 alin. (2)).",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. 15",
-          "before": "a) avertisment scris; sau b) amendă contravențională pentru persoane juridice, de la 1.000 lei la 10.000 lei;",
-          "after": "b) amendă contravențională pentru persoane juridice, de la 1.000 lei la 100.000 lei.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -138,121 +138,126 @@
       "remaining": {
         "problems": [
           {
-            "text": "Niciun plafon al contribuțiilor; câștigurile CIIV-S sunt scutite fără limită",
+            "text": "Nu există plafon al contribuțiilor; dividendele și câștigurile devin neimpozabile fără limită",
             "major": true,
-            "article": "art. 8"
+            "article": "art. 4, art. 5, art. 8"
           },
           {
-            "text": "Impactul bugetar al scutirilor și deducerilor nu este cuantificat",
+            "text": "Neclar dacă deducerea are plafonul de 400 de euro al pensiilor facultative",
             "major": true,
-            "article": "art. 8"
+            "article": "art. 8 alin. (2)-(3)"
           },
           {
-            "text": "Fără condiție de rezidență sau vârstă; facilitățile pentru nerezidenți și minori sunt neclare",
+            "text": "Contribuția angajatorului: neclar cumulul cu plafonul de 33% și dacă datorează CAS, CASS",
             "major": true,
-            "article": "art. 4"
+            "article": "art. 8 alin. (4)"
           },
           {
-            "text": "Scutirea de impozit pe dividende nu funcționează la emitenții străini",
+            "text": "La CIIV-D se aplică cota de la retragere, care poate crește până atunci",
             "major": true,
-            "article": "art. 7"
+            "article": "art. 8 alin. (6)"
           },
           {
-            "text": "Banii sunt blocați până la pensie sau 65 de ani, fără excepții grave",
+            "text": "Nu se mai poate contribui după 65 de ani, chiar dacă titularul lucrează",
             "major": true,
-            "article": "art. 5"
+            "article": "art. 5 alin. (2)"
           },
           {
-            "text": "Firmele din SEE cu pașaport MiFID II nu apar printre administratori",
+            "text": "Firmele din SEE cu pașaport MiFID II nu sunt printre administratorii permiși",
             "major": true,
-            "article": "art. 1"
+            "article": "art. 1 alin. (3)"
           },
           {
-            "text": "PFA-urile impozitate la normă de venit nu pot deduce contribuțiile",
-            "major": true,
-            "article": "art. 8"
-          },
-          {
-            "text": "Tipul contului nu mai poate fi schimbat după deschidere",
-            "major": false,
-            "article": "art. 3"
-          },
-          {
-            "text": "Normele se emit doar de ASF, fără Ministerul Finanțelor, deși privesc impozite",
+            "text": "Normele le emite doar ASF, fără Ministerul Finanțelor, deși legea e și fiscală",
             "major": false,
             "article": "art. 17"
           },
           {
-            "text": "Greșeli de redactare: «CIIIV», «aferent;» mutat, capitole plasate greșit",
+            "text": "Greșeli de redactare: „CIIIV”, un „aferent” rătăcit, capitolul V pus greșit",
             "major": false,
-            "article": "art. 7"
+            "article": "art. 7, art. 12"
           }
         ],
         "good": [
           {
-            "text": "Retragere la cerere, în suma dorită, după pensie sau 65 de ani",
+            "text": "Retrageri la cerere, în orice sumă, după pensionare sau la 65 de ani",
             "major": true,
-            "article": "art. 5"
+            "article": "art. 5 alin. (3)"
           },
           {
-            "text": "Câștigurile din cont nu se impozitează pe durata deținerii",
+            "text": "La CIIV-D, impozit reținut la sursă, cotă clară, fără CAS și CASS",
             "major": true,
-            "article": "art. 8"
+            "article": "art. 8 alin. (6)"
           },
           {
-            "text": "Retragerile CIIV-D: impozit reținut la sursă, fără CAS și CASS",
+            "text": "Dividendele și câștigurile nu se impozitează cât timp banii rămân în cont",
             "major": true,
-            "article": "art. 8"
+            "article": "art. 8 alin. (5), art. 7 alin. (1)"
           },
           {
             "text": "Retragerile din CIIV-S sunt neimpozabile, inclusiv pentru moștenitori",
             "major": true,
-            "article": "art. 11"
+            "article": "art. 8 alin. (8), art. 11 alin. (3)"
           },
           {
-            "text": "Băncile pot administra conturi, alături de SSIF-uri",
+            "text": "Conturile pot fi deschise și la bănci, nu doar la SSIF-uri",
             "major": true,
-            "article": "art. 1"
+            "article": "art. 1 alin. (3)"
           },
           {
-            "text": "Angajatorul poate contribui, neimpozabil până la plafonul de 33%",
+            "text": "Angajatorul poate contribui; suma nu e impozabilă până la plafonul de 33%",
             "major": true,
-            "article": "art. 8"
+            "article": "art. 8 alin. (4)"
           },
           {
-            "text": "Amenzi de până la 100.000 lei pentru administratorii care încalcă legea",
+            "text": "Pot deschide cont toate persoanele fizice, nu doar rezidenții cu venituri impozabile",
+            "major": true,
+            "article": "art. 4"
+          },
+          {
+            "text": "Moștenitorii pot prelua contul de același tip sau încasa banii printr-o plată unică",
+            "major": true,
+            "article": "art. 11 alin. (2)"
+          },
+          {
+            "text": "Transfer la alt administrator în 15 zile lucrătoare, fără comision",
+            "major": true,
+            "article": "art. 9"
+          },
+          {
+            "text": "Activele sunt protejate de Fondul de compensare a investitorilor",
+            "major": true,
+            "article": "art. 10 alin. (2), art. 13"
+          },
+          {
+            "text": "Amenzi de până la 100.000 lei pentru administratorii care încalcă obligațiile",
             "major": true,
             "article": "art. 15"
           },
           {
-            "text": "Transfer gratuit la alt administrator în cel mult 15 zile lucrătoare",
+            "text": "Derivatele sunt interzise, cu excepția fondurilor care replică indici sau acoperă riscuri",
             "major": false,
-            "article": "art. 9"
+            "article": "art. 6 alin. (2)"
           },
           {
-            "text": "Activele sunt protejate de Fondul de Compensare a Investitorilor",
+            "text": "Acțiuni, obligațiuni de stat și fonduri OPCVM din OCDE și UE sunt permise",
             "major": false,
-            "article": "art. 10"
+            "article": "art. 6 alin. (1)"
           },
           {
-            "text": "Derivatele sunt interzise, cu excepția fondurilor care replică indici sau fac hedging",
+            "text": "Comisioanele se comunică dinainte, iar modificările cu preaviz de 30 de zile",
             "major": false,
-            "article": "art. 6"
+            "article": "art. 7 alin. (2)"
           },
           {
-            "text": "Document informativ standardizat, în limba română, înainte de deschidere",
+            "text": "Extras anual online și document informativ standardizat în limba română",
             "major": false,
-            "article": "art. 12"
+            "article": "art. 7 alin. (1), art. 12"
           },
           {
-            "text": "Comisioanele sunt transparente, iar modificările vin cu preaviz de 30 de zile",
+            "text": "Titularul poate schimba oricând tipul de administrare, discreționar sau individualizat",
             "major": false,
-            "article": "art. 7"
-          },
-          {
-            "text": "Tipul de administrare se poate schimba oricând",
-            "major": false,
-            "article": "art. 3"
+            "article": "art. 3 alin. (2)"
           }
         ],
         "partial": false
@@ -264,18 +269,24 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-24T10:19:04.593Z"
+      "basis": {
+        "a": "fcc69b955e2f7549",
+        "b": "edb0d58628c30279",
+        "findings": "b42dd84105c4693d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:46:28.733Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Activele din conturile CEI devin insesizabile; creditorii nu le mai pot executa silit",
-      "summary": "Acum activele din cont nu mai pot fi executate silit, cesionate sau gajate, fără plafon și fără excepții. Impozitarea s-a mutat în Codul fiscal, cu 10% final la retragerea din CEI-D. A dispărut dreptul titularului de a alege tipul de administrare.",
+      "headline": "Conturile devin insesizabile, iar deducerea pentru salariați nu mai are plafon",
+      "summary": "Regimul fiscal trece în Codul fiscal. Retragerile din contul cu deducere se impozitează fix cu 10%, dar deducerea pentru salariați și PFA e fără plafon, contribuțiile angajatorului ies din baza CAS, iar activele nu mai pot fi executate silit.",
       "changes": [
         {
           "title": "Activele din cont nu mai pot fi executate silit",
-          "text": "Art. 13 alin. (3)-(4) nou: activele CEI sunt insesizabile, nu pot fi cesionate sau gajate. Nu există plafon și nici excepții pentru pensia de întreținere sau datoriile la stat. Tranzacțiile sunt interzise sub sancțiunea nulității.",
+          "text": "Art. 13 alin. (3)-(4) este nou. Activele sunt insesizabile, nu pot fi gajate și nu pot face obiectul „unor tranzacții”. Nu există plafon și nici excepții pentru întreținere, datorii fiscale sau victime.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 13",
@@ -285,164 +296,153 @@
           "afterAbsent": false
         },
         {
-          "title": "Dispare dreptul de a alege tipul de administrare",
-          "text": "Inițial, art. 3 alin. (2) permitea titularului să aleagă oricând între administrare discreționară și individualizată. Acum textul lipsește și nu mai e clar cine decide investițiile.",
+          "title": "Deducere fără plafon pentru contribuțiile salariaților",
+          "text": "Inițial trimiterea la art. 78 nu clarifica dacă se aplică plafonul de 400 EUR. Acum pct. (vii) permite deducerea contribuțiilor fără nicio limită, deși deducerile similare sunt plafonate.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 3",
-          "before": "(2) Titularul de cont are dreptul de a alege sau schimba, oricând și de oricâte ori, tipul de administrare a contului, discreționar sau individualizat, în conformitate cu prevederile Legii 126/2018, cu modificările și completările ulterioare.",
-          "after": null,
+          "article": "art. 19 pct. 7",
+          "before": "(3) Contribuțiile prevăzute la alin.(1) lit. b) se scad din baza de calcul pentru determinarea impozitului pe veniturile din salarii și asimilate salariilor, cu aplicarea regulilor prevăzute la art.78 alin.(2) lit.a) din Legea nr.227/2015, cu modificările și completările ulterioare.",
+          "after": "(vii) contribuțiile în conturile de economii și de investiții CEI-D suportate de angajați, potrivit legii.",
           "beforeAbsent": false,
-          "afterAbsent": true
+          "afterAbsent": false
         },
         {
-          "title": "Retragerile din CEI-D: impozit final de 10%",
-          "text": "Regimul fiscal trece din lege în Codul fiscal (art. 19). Retragerile din CEI-D se impozitează cu 10% final, iar retragerile din CEI-S, inclusiv cele ale moștenitorilor, rămân neimpozabile.",
-          "effect": "neutru",
+          "title": "Contribuțiile angajatorului ies din baza CAS",
+          "text": "Inițial legea nu spunea dacă pe aceste sume se datorează CAS. Acum sunt scoase din baza CAS, în plafonul comun de 33%. Bugetul de pensii încasează mai puțin, iar salariatul are un stagiu valorizat mai mic.",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. 8, art. 19",
-          "before": "Fondurile retrase din conturile CIIV-D reprezintă venituri din investiții, definite la art.91 din Legea nr.227/2015, cu modificările și completările ulterioare, și se impozitează, la momentul retragerii, prin reținere la sursă, în integralitatea lor",
+          "article": "art. 19 pct. 15-16",
+          "before": "(4) Contribuțiile prevăzute la alin. (1) lit. c) nu sunt venituri impozabile, în limita plafonului lunar de cel mult 33% prevăzut la art.76 alin.(4¹) din Legea nr.227/2015, cu modificările și completările ulterioare.",
+          "after": "11. contribuțiile în conturile de economii și de investiții CEI-D suportate de angajator pentru angajații proprii, la locul unde se află funcția de bază, astfel cum este prevăzut în contractul de muncă sau în regulamentul intern;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Impozit fix de 10% la retragerea din CEI-D",
+          "text": "Inițial retragerea se impozita cu cota generală în vigoare la momentul retragerii, care putea crește. Acum cota este de 10% și impozitul este final, ceea ce face regimul mai previzibil pentru titular.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 19 pct. 13",
+          "before": "se impozitează, la momentul retragerii, prin reținere la sursă, în integralitatea lor, cu impozit pe venit în cota prevăzută la art.64 alin.(1) din aceeași lege.",
           "after": "Veniturile obținute de titularul contului sau, după caz, de moștenitorii acestuia, din retragerea sumelor din conturile de economii și de investiții CEI-D, potrivit legii, se impun cu o cotă de 10% din suma acestora, impozitul fiind final.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Dividendele: înștiințarea merge la plătitor, nu la Depozitarul Central",
-          "text": "Art. 7 alin. (1) lit. d) cere acum înștiințarea entităților plătitoare de venituri, în locul Depozitarului Central. Varianta inițială nu putea funcționa pentru emitenții străini și conținea greșeala „CIIIV”.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 7",
-          "before": "c) să înștiințeze depozitarul central despre deținerile de acțiuni în CIIIV, astfel încât emitenții care distribuie dividende să nu rețină la sursă impozitul pe dividende datorat de titularii conturilor CIIIV;",
-          "after": "d) să înștiințeze entitățile plătitoare de venituri obținute de titular ca urmare a deținerii de active investite în instrumente financiare eligibile prevăzute la art. 6 alin. (1), în vederea aplicării prevederilor art. 93 alin. (1) lit. e) din Legea nr. 227/2015",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Se schimbă instrumentele în care se poate investi",
-          "text": "Art. 6: dispare mențiunea separată a obligațiunilor de stat OCDE/UE. Piețele permise sunt acum cele din UE sau echivalente din țări OCDE. Fondurile OPCVM cu derivate nu mai trebuie să fie listate.",
-          "effect": "neutru",
+          "title": "PFA deduc integral contribuțiile, cu efect și la CASS",
+          "text": "Art. 68 alin. (4³) este nou în Codul fiscal. Contribuțiile PFA în sistem real devin cheltuieli deductibile fără plafon, ceea ce reduce și baza CASS.",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. 6",
-          "before": "precum și în titluri de participare emise de OPCVM-uri distribuite în conformitate cu legislația aplicabilă și în obligațiuni emise de state membre ale Organizației pentru Cooperare și Dezvoltare Economică și/sau ale Uniunii Europene.",
-          "after": "de pe orice piețe reglementate din Uniunea Europeană sau piețe echivalente ale unei țări terțe membră a Organizației pentru Cooperare și Dezvoltare Economică",
+          "article": "art. 19 pct. 2",
+          "before": "(2) Contribuțiile prevăzute la alin.(1) lit.a) sunt cheltuieli deductibile la calculul impozitului pe venit în cazul veniturilor din activități independente realizate din România sau din străinătate, cu aplicarea regulilor prevăzute la art.68 din Legea nr.227/2015",
+          "after": "(4³) Sunt cheltuieli deductibile cheltuielile reprezentând contribuții efectuate în conturile de economii și de investiții CEI-D, potrivit legii, plătite de către contribuabil, indiferent dacă activitatea se desfășoară individual sau într-o formă de asociere.",
           "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Extrasul de cont poate fi cerut gratuit pe hârtie",
-          "text": "Art. 7 alin. (3) nou: la cerere, extrasul anual se furnizează pe suport durabil sau pe hârtie, fără costuri pentru titular.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 7",
-          "before": null,
-          "after": "(3) La solicitarea titularului, documentul prevăzut la alin. (1) lit. b) poate fi furnizat pe suport durabil, iar la cererea expresă a acestuia să poată fi furnizat și pe hârtie, fără costuri pentru titular.",
-          "beforeAbsent": true,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Insesizabilitate fără plafon și fără excepții pentru pensie de întreținere sau datorii la stat",
+            "text": "Deducerea contribuțiilor salariaților în CEI-D nu are plafon, spre deosebire de pensiile facultative",
             "major": true,
-            "article": "art. 13"
+            "article": "art. 19 pct. 7"
           },
           {
-            "text": "Interdicția „tranzacțiilor” sub nulitate contrazice cumpărările, vânzările și transferurile din cont",
+            "text": "PFA deduc integral contribuțiile, ceea ce reduce și baza CASS",
             "major": true,
-            "article": "art. 13"
+            "article": "art. 19 pct. 2"
           },
           {
-            "text": "Niciun plafon al contribuțiilor; scutirea pentru CEI-S este nelimitată",
-            "major": true,
-            "article": "art. 19"
-          },
-          {
-            "text": "Banii sunt blocați până la pensie sau 65 de ani, fără excepții pentru situații grave",
-            "major": true,
-            "article": "art. 5"
-          },
-          {
-            "text": "Cine lucrează după 65 de ani nu mai poate contribui",
-            "major": true,
-            "article": "art. 5"
-          },
-          {
-            "text": "Nu există condiții de rezidență fiscală sau de vârstă pentru deschiderea contului",
+            "text": "Nu există plafon anual sau total al contribuțiilor, iar câștigurile rămân neimpozabile pe viață",
             "major": true,
             "article": "art. 4"
           },
           {
-            "text": "Firmele de investiții din alte state UE și brokerii de execuție par excluși",
+            "text": "Insesizabilitate fără plafon și fără excepții pentru întreținere, datorii fiscale sau victime",
             "major": true,
-            "article": "art. 1"
+            "article": "art. 13 alin. (3)"
           },
           {
-            "text": "Nu e clar cine decide investițiile: titularul sau administratorul",
+            "text": "Interdicția de „tranzacții”, citită literal, contrazice funcția de investiție a contului",
             "major": true,
-            "article": "art. 1"
+            "article": "art. 13 alin. (3)"
           },
           {
-            "text": "Scutire neclară pentru retragerile prin administratori nerezidenți fără sediu permanent",
-            "major": false,
-            "article": "art. 19"
+            "text": "Contribuțiile angajatorului ies din baza CAS, deci bugetul de pensii și stagiul scad",
+            "major": true,
+            "article": "art. 19 pct. 15-16"
+          },
+          {
+            "text": "Retragerile din conturi ies din baza CASS pe veniturile din investiții",
+            "major": true,
+            "article": "art. 19 pct. 17"
+          },
+          {
+            "text": "CEI-D: deducere plus 10% final înseamnă amânare și creștere scutită, cu cost bugetar",
+            "major": true,
+            "article": "art. 19 pct. 13"
+          },
+          {
+            "text": "Retragerile prin administratori nerezidenți fără sediu permanent sunt scutite integral în România",
+            "major": true,
+            "article": "art. 19 pct. 14"
           }
         ],
         "good": [
           {
-            "text": "Regimul fiscal e clar în Codul fiscal; CEI-D se impozitează cu 10% final",
+            "text": "Cota fixă de 10%, cu impozit final, face retragerea din CEI-D previzibilă",
             "major": true,
-            "article": "art. 19"
+            "article": "art. 19 pct. 13"
           },
           {
-            "text": "Contribuțiile CEI-D sunt deductibile, inclusiv cele plătite de angajator, în plafonul de 33%",
-            "major": true,
-            "article": "art. 19"
-          },
-          {
-            "text": "Transfer gratuit între administratori, în cel mult 15 zile lucrătoare",
+            "text": "Transferul între administratori este gratuit și se face în cel mult 15 zile lucrătoare",
             "major": true,
             "article": "art. 9"
           },
           {
-            "text": "Activele sunt protejate de Fondul de Compensare a Investitorilor",
+            "text": "Activele au protecție FCI și evidență separată la administrator",
             "major": true,
             "article": "art. 10"
           },
           {
-            "text": "Moștenitorii pot transfera activele sau le pot retrage printr-o plată unică",
+            "text": "Moștenitorii pot transfera activele sau le pot retrage, iar retragerea din CEI-S e scutită",
             "major": true,
             "article": "art. 11"
           },
           {
-            "text": "Titularul este declarat proprietarul activelor din cont",
+            "text": "Administratorii care încalcă obligațiile pot primi amenzi de până la 100.000 lei",
             "major": true,
-            "article": "art. 13"
+            "article": "art. 15"
           },
           {
-            "text": "Înștiințarea pentru dividende merge la plătitorii de venituri, fiind aplicabilă practic",
+            "text": "Regimul fiscal este scris direct în Codul fiscal, deci trimiterile ambigue dispar",
             "major": false,
-            "article": "art. 7"
+            "article": "art. 19"
           },
           {
-            "text": "Derivatele sunt interzise, cu excepția fondurilor OPCVM de indice sau hedging",
+            "text": "Comisioanele sunt comunicate transparent, cu preaviz de 30 de zile la modificare",
             "major": false,
-            "article": "art. 6"
+            "article": "art. 7 alin. (2)"
           },
           {
-            "text": "Document informativ standardizat, extras anual și extras pe hârtie gratuit",
+            "text": "Document informativ standardizat, în limba română, înainte de deschiderea contului",
             "major": false,
             "article": "art. 12"
           },
           {
-            "text": "Comisioane transparente, cu preaviz de 30 de zile la orice modificare",
+            "text": "Derivatele sunt interzise, cu excepția OPCVM-urilor indexate sau de acoperire a riscului",
             "major": false,
-            "article": "art. 7"
+            "article": "art. 6 alin. (2)"
           },
           {
-            "text": "ASF sancționează contravențional administratorii care nu își respectă obligațiile",
+            "text": "Administratorul eliberează un document justificativ pentru contribuțiile în CEI-D",
             "major": false,
-            "article": "art. 15"
+            "article": "art. 7 alin. (1) lit. c)"
+          },
+          {
+            "text": "Extrasul de cont se poate primi pe hârtie, gratuit, la cerere",
+            "major": false,
+            "article": "art. 7 alin. (3)"
           }
         ],
         "partial": false
@@ -454,7 +454,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-24T10:20:07.558Z"
+      "basis": {
+        "a": "edb0d58628c30279",
+        "b": "9d233b44d958bc46",
+        "findings": "091be0a2e8667b64",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:19:38.666Z"
     }
   ]
 }

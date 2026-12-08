@@ -1,54 +1,62 @@
 {
   "slug": "plx-378-2026",
   "billId": "Pl-x 378/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-11T11:08:07.408Z",
-  "inputHash": "d88d53498f7b",
-  "riskScore": 2.3,
-  "summary": "O inițiativă utilă care ajută pensionarii să își dovedească veniturile prin fișele de salarii, dar care conține o contradicție internă și formulări vagi ce pot menține blocajele birocratice.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T15:58:47.123Z",
+  "inputHash": "4fc0681d2173",
+  "riskScore": 2,
+  "input": {
+    "textChars": 1800,
+    "memoChars": 3394,
+    "baseline": {
+      "file": "data/baseline/plx-378-2026.json",
+      "key": "6e7a35e7dea509b0",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă pentru dovedirea veniturilor la pensie, slăbită în principal de condiția contradictorie din anexă.",
   "good": [
     {
-      "text": "Permite dovedirea veniturilor pentru pensie și prin fișele de salarii, nu doar prin statele de plată, ajutând oamenii să își valorifice munca.",
-      "article": "art. unic pct. 1",
-      "quote": "se dovedește prin adeverință întocmită conform modelului prevăzut în anexa nr. 6, eliberată pe baza statelor de plată sau a fișelor de evidență a retribuțiilor/salariilor",
+      "text": "Acum, adeverințele se eliberează pe baza statelor de plată. Proiectul admite și fișele salariale pentru veniturile anterioare datei de 1 aprilie 2001, ajutând pensionarii ale căror state s-au pierdut.",
+      "article": "art. unic pct. 1 și pct. 2",
+      "quote": "eliberată pe baza statelor de plată sau a fișelor de evidență a retribuțiilor/salariilor",
+      "lawQuote": "eliberată pe baza statelor de plată, de către angajatori, deținătorii legali de arhive",
       "weight": 3
     },
     {
-      "text": "Actualizează modelul oficial de adeverință din Anexa 6 pentru a include fișele de salarii, reducând refuzurile birocratice ale caselor de pensii.",
-      "article": "art. unic pct. 2",
-      "quote": "Adeverința se eliberează în baza statelor de plată sau a fișelor de evidență a retribuțiilor/salariilor, aflate în arhiva angajatorului, a deținătorilor legali de arhive",
+      "text": "Fișele trebuie să fie nominale și să permită stabilirea venitului. Se păstrează adeverința originală și emitentul cu drept de certificare, oferind garanții împotriva folosirii unor venituri nedovedite.",
+      "article": "art. unic pct. 1 și pct. 2",
+      "quote": "fișele de evidență a retribuțiilor/salariilor întocmite nominal pentru fiecare salariat sunt recunoscute ca documente justificative valide",
+      "lawQuote": "operatorii economici autorizați de Arhivele Naționale pentru prestarea serviciilor arhivistice care au dreptul legal de a certifica aceste date, în original.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Anexa 6 cere ca statele de plată să nu mai existe în arhive pentru a accepta fișele, contrazicând art. 139 care le pune pe picior de egalitate.",
-      "article": "art. unic pct. 2",
-      "quote": "În situația în care statele de plată nu mai există sau nu se mai regăsesc în arhive, fișele de evidență a retribuțiilor/salariilor întocmite nominal pentru fiecare salariat sunt recunoscute ca documente justificative valide",
-      "weight": 2
+      "text": "Articolul permite alternativ statele sau fișele, dar anexa condiționează valoarea egală a fișelor de lipsa statelor. Contradicția poate permite refuzuri și solicitări de dovedire a lipsei statelor, fără a preciza cine o verifică.",
+      "article": "art. unic pct. 1 și pct. 2, ultimul paragraf",
+      "quote": "În situația în care statele de plată nu mai există sau nu se mai regăsesc în arhive",
+      "weight": 3
     },
     {
-      "text": "Condiția ca fișele să conțină „toate elementele necesare”, fără a le enumera concret, lasă funcționarilor libertatea de a refuza în continuare documente.",
-      "article": "art. unic pct. 2",
-      "quote": "sunt recunoscute ca documente justificative valide, având aceeași valoare probatorie, în măsura în care conțin toate elementele necesare stabilirii venitului lunar realizat.",
-      "weight": 2
-    },
-    {
-      "text": "Inițiatorii susțin nerealist că legea nu are impact bugetar, deși recunoașterea unor venituri suplimentare va crește sumele plătite pentru pensii.",
-      "article": "Expunerea de motive",
+      "text": "Nu există o procedură specială pentru reexaminarea adeverințelor deja respinse și reutilizarea lor fără reemitere. Rămân procedurile generale, iar pensionarii pot suporta noi demersuri și costuri.",
+      "article": "art. unic, lipsa dispozițiilor tranzitorii",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Nu prevede reguli pentru dosarele de pensie aflate deja în lucru sau pentru adeverințele respinse anterior, lăsând oamenii în incertitudine.",
-      "article": "art. unic",
+      "text": "Expunerea de motive neagă impactul bugetar fără estimări. Admiterea unor venituri suplimentare poate crește pensiile și cheltuielile BASS; majorarea nu rezultă automat pentru fiecare beneficiar.",
+      "article": "Expunerea de motive, secțiunea 3; art. unic pct. 1",
       "quote": null,
+      "lawQuote": "la determinarea punctajelor lunare se utilizează salariile brute sau nete, după caz, în conformitate cu modul de înscriere a acestora în carnetul de muncă",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea condiției ca statele de plată să lipsească din arhive și precizarea clară a datelor obligatorii din fișele de salarii la art. unic pct. 2 ar asigura o aplicare fără blocaje.",
+    "text": "Eliminați condiția lipsei statelor din ultimul paragraf al anexei și introduceți reexaminarea la cerere a adeverințelor deja respinse, cu reutilizarea celor conforme fără reemitere obligatorie; ar rămâne lipsa estimării impactului bugetar.",
     "removes": [
       0,
       1
@@ -57,7 +65,9 @@
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 5,
-    "verified": 4
+    "checked": 3,
+    "verified": 3,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

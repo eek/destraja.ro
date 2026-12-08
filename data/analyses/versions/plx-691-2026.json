@@ -1,37 +1,45 @@
 {
   "slug": "plx-691-2026",
   "billId": "PL-x 691/2026",
-  "updatedAt": "2026-10-29T13:17:32.207Z",
+  "updatedAt": "2026-11-30T20:24:23.019Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L483FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Amenzi pentru ghișeele care îți cer dosar cu șină și acte pe care statul le are deja",
-      "summaryTlDr": "Lege utilă: dă în sfârșit consecințe regulilor anti-birocrație din OUG 41/2016, iar amenzile le plătesc funcționarii și șefii care le încalcă, nu cetățenii. Are însă fisuri de redactare care trebuie reparate în comisii, mai ales amenzile de până la 25.000 lei pentru obligații vagi de „informatizare”.",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Amenzi pentru funcționarii care cer dosar cu șină sau acte pe care statul le are deja",
+      "summaryTlDr": "Ideea e bună și așteptată de ani de zile: regulile anti-birocrație din OUG 41/2016 primesc în sfârșit sancțiuni. Dar textul amendează personal funcționarul de la ghișeu și pe șef pentru obligații vagi („să-și informatizeze procesele”), dă prefectului o pârghie nouă asupra primarilor și are greșeli de redactare care trebuie reparate la comisii.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
-        "codex": 4
-      }
+        "agy": 4,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/90/1/se786.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Amenzi pentru ghișeele care îți cer dosar cu șină și acte pe care statul le are deja",
-      "summaryTlDr": "Este o lege bună pentru cetățeni: regulile anti-birocrație din OUG 41/2016 primesc în sfârșit sancțiuni. Problemele sunt de redactare și de proporționalitate, nu de intenție. Cea mai serioasă: amenzile de până la 25.000 lei pentru obligații vagi de „informatizare”.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Amenzi pentru funcționarii și șefii de instituții care cer hârtii inutile sau ignoră digitalizarea",
+      "summaryTlDr": "Este o lege utilă, care pune în sfârșit sancțiuni în spatele regulilor anti-birocrație din OUG 41/2016, aplicate până acum rar. Problemele țin de redactare și de câteva fapte definite vag, sancționate cu amenzi mari pentru conducători. Nu există capcane ascunse.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,89 +47,115 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat fondul textului; a apărut doar o trimitere greșită la amenda pentru dosarele cu șină",
-      "summary": "Senatul a adoptat textul inițiatorului fără schimbări de fond: aceleași interdicții, aceleași amenzi și aceiași controlori. A apărut însă o trimitere greșită („art.²” în loc de „art. 2²”) chiar la amenda pentru cererea de dosare cu șină, ceea ce o poate face contestabilă.",
+      "headline": "Senatul a adoptat textul inițiatorului fără schimbări de fond",
+      "summary": "Senatul a păstrat neschimbate interdicția de a cere copii ale actelor emise de alte instituții, extinsă și la controale, și amenzile pentru funcționari și conducători. Diferențele față de forma inițiatorului sunt doar de redactare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Până la 25.000 lei pentru informatizare și e-servicii fără standard, termen sau buget",
-            "major": true,
-            "article": "art. 14¹ alin. (1) lit. C b)–c)"
-          },
-          {
-            "text": "Consimțământul beneficiarului e cerut și la controale; persoana controlată poate bloca documentele",
-            "major": true,
-            "article": "art. 2¹ alin. (2)"
-          },
-          {
-            "text": "Funcționarul nu e exonerat când aplică o procedură internă impusă în scris",
-            "major": true,
-            "article": "art. 14¹ alin. (2)"
-          },
-          {
-            "text": "Prefectul poate amenda personal primari aleși; risc de folosire politică",
-            "major": true,
-            "article": "art. 14² alin. (1) lit. b)"
-          },
-          {
-            "text": "Trimiterea greșită „art.²” face contestabilă amenda pentru dosarele cu șină",
-            "major": false,
-            "article": "art. 14¹ alin. (1) lit. A e)"
-          },
-          {
-            "text": "Nu se spune cine controlează ADR și prefectura, obligate și ele",
-            "major": false,
-            "article": "art. 14² alin. (1)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Controlorii nu mai pot cere copii după acte emise de alte instituții",
+            "text": "„Activitate de control” nu e definită; neclar dacă prevalează legile speciale de control.",
             "major": true,
             "article": "art. 2¹ alin. (1)"
           },
           {
-            "text": "Funcționarul care refuză CI pe e-mail sau cere dosar cu șină e amendat personal",
+            "text": "Consimțământul „beneficiarului serviciului public” nu are sens la control; refuzul nu e reglementat.",
+            "major": true,
+            "article": "art. 2¹ alin. (2)"
+          },
+          {
+            "text": "Amendat e funcționarul, nu șeful care a aprobat procedura; nicio exonerare pentru ordin scris.",
+            "major": true,
+            "article": "art. 14¹ alin. (2)"
+          },
+          {
+            "text": "Conducătorul, amendat până la 25.000 lei pentru „informatizare” fără standard, termen sau prag.",
+            "major": true,
+            "article": "art. 14¹ alin. (1) lit. C b) și c)"
+          },
+          {
+            "text": "Fapta depinde de buget: primarul poate fi amendat pentru ce votează consiliul local.",
+            "major": true,
+            "article": "art. 14¹ alin. (1) lit. C b) și c)"
+          },
+          {
+            "text": "Prefectul, numit de Guvern, poate amenda primari: risc de aplicare selectivă.",
+            "major": true,
+            "article": "art. 14² alin. (1) lit. b)"
+          },
+          {
+            "text": "ADR și prefectul au aceeași competență: suprapuneri și risc de dublă sancționare.",
+            "major": false,
+            "article": "art. 14² alin. (1)"
+          },
+          {
+            "text": "Nu e clar cine controlează prefecturile, ADR și conducătorii instituțiilor centrale, inclusiv miniștrii.",
+            "major": false,
+            "article": "art. 14²"
+          },
+          {
+            "text": "Interdicția privește doar copiile; originalul poate fi cerut în continuare.",
+            "major": false,
+            "article": "art. 2¹ alin. (1)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Interdicția de a cere copii de pe avize se extinde și la controale.",
+            "major": true,
+            "article": "art. 2¹ alin. (1)"
+          },
+          {
+            "text": "Instituția cere actele electronic direct de la emitent, cu acordul persoanei.",
+            "major": true,
+            "article": "art. 2¹ alin. (2)"
+          },
+          {
+            "text": "Amenzi pentru cererea de copii legalizate, dosare cu șină sau refuzul CI pe e-mail.",
             "major": true,
             "article": "art. 14¹ alin. (1) lit. A"
           },
           {
-            "text": "Conducătorii amendați fără formulare online, e-mail pentru CI, fotocopiere gratuită sau plată alternativă",
+            "text": "Conducătorii amendați dacă nu publică formularele, adresa de e-mail sau nu oferă plată alternativă.",
             "major": true,
             "article": "art. 14¹ alin. (1) lit. B"
           },
           {
-            "text": "Amendă dacă instituția nu preia drepturile de autor pe software-ul plătit",
+            "text": "Funcționarul poate primi avertisment sau plăti jumătate din minim în 15 zile.",
             "major": true,
-            "article": "art. 14¹ alin. (1) lit. C a)"
-          },
-          {
-            "text": "Avertisment posibil, iar amenda plătită în 15 zile scade la jumătate din minim",
-            "major": false,
             "article": "art. 14¹ alin. (4), art. 14⁴"
           },
           {
-            "text": "Orice persoană vătămată poate sesiza; formular online și raport anual publicat",
+            "text": "Drepturile de autor asupra softului cumpărat de instituție trec obligatoriu la ea.",
+            "major": false,
+            "article": "art. 14¹ alin. (1) lit. C a)"
+          },
+          {
+            "text": "Oricine e vătămat poate sesiza; ADR și prefecturile publică formular și raport anual.",
             "major": false,
             "article": "art. 14² alin. (2), art. 14⁶"
           },
           {
-            "text": "Amenda se poate contesta la judecătorie în 15 zile, cu suspendarea executării",
+            "text": "Plângerea la judecătorie suspendă executarea amenzii; amenda se prescrie în 6 luni.",
             "major": false,
-            "article": "art. 14⁵"
+            "article": "art. 14³, art. 14⁵"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 38,
-        "removed": 41,
-        "same": 0.24
+        "added": 15,
+        "removed": 16,
+        "same": 0.72
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:17:32.207Z"
+      "schema": 4,
+      "basis": {
+        "a": "a51014d5aeb65397",
+        "b": "538cf7e4807acba9",
+        "findings": "0f23449541de07c5",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:47:48.097Z"
     }
   ]
 }

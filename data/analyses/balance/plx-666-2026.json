@@ -1,123 +1,106 @@
 {
   "slug": "plx-666-2026",
   "billId": "PL-x 666/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:52:32.087Z",
-  "inputHash": "3e3414aa1c77",
-  "riskScore": 3,
-  "summary": "Un scop legitim și bine țintit, plata mai rapidă a banilor câștigați în instanță de pensionari, dar slăbit de termene de plată greșit formulate și de lipsa calculului de cost.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:12:18.473Z",
+  "inputHash": "ffcca909163b",
+  "riskScore": 4,
+  "input": {
+    "textChars": 1227,
+    "memoChars": 4944,
+    "baseline": {
+      "file": "data/baseline/plx-666-2026.json",
+      "key": "5183063d9a310618",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură utilă pentru plata mai rapidă a creanțelor celor care se pensionează, dar cu termene și garanții de aplicare insuficient corelate.",
   "good": [
     {
-      "text": "Oamenii care se pensionează primesc banii câștigați în instanță înainte de calculul pensiei, ca aceste venituri să poată conta la stabilirea pensiei.",
-      "article": "art. unic, art. XXIII alin. (1¹) lit. a)",
-      "quote": "plata tuturor drepturilor restante până la depunerea dosarului de pensionare la casa teritorială de pensii",
+      "text": "Înlocuiește eșalonarea pe cinci ani cu plata integrală înaintea depunerii dosarului de pensionare sau în șase luni pentru pensionari, grăbind accesul la banii câștigați în instanță.",
+      "article": "art. unic — art. XXIII alin. (1¹) lit. a) și b)",
+      "quote": "plata tuturor drepturilor restante până la depunerea dosarului de pensionare la casa teritorială de pensii;",
+      "lawQuote": "în primul an de la data la care hotărârea judecătorească devine executorie se plătește 5% din valoarea titlului executoriu;",
       "weight": 3
     },
     {
-      "text": "Pentru cei deja pensionați, statul are un termen maxim clar de plată integrală, în loc de o eșalonare pe mai mulți ani.",
-      "article": "art. unic, art. XXIII alin. (1¹) lit. b)",
-      "quote": "plata integrală în termen de maxim 6 luni de la data pronunțării hotărârii definitive",
-      "weight": 2
-    },
-    {
-      "text": "Excepția e limitată la o categorie precisă. Nu creează drepturi noi, doar grăbește plata unor datorii deja recunoscute, iar eșalonarea rămâne pentru restul.",
-      "article": "art. unic, art. XXIII alin. (1¹) partea introductivă",
-      "quote": "pentru personalul care îndeplinește condițiile de pensionare sau pentru cel aflat la pensie",
-      "weight": 2
-    },
-    {
-      "text": "Hotărârile judecătorești devin mai eficiente pentru persoanele vârstnice, la care o întârziere de ani poate face dreptul aproape inutil.",
-      "article": "art. unic, art. XXIII alin. (1¹)",
-      "quote": "plata drepturilor de natură salarială stabilite prin hotărâri judecătorești executorii",
+      "text": "Rezervă plata accelerată unor drepturi salariale deja recunoscute de instanțe și beneficiarilor aflați la pensionare; păstrarea eșalonării pentru ceilalți limitează presiunea asupra bugetului.",
+      "article": "art. unic — art. XXIII alin. (1¹), partea introductivă",
+      "quote": "plata drepturilor de natură salarială stabilite prin hotărâri judecătorești executorii pentru personalul care îndeplinește condițiile de pensionare sau pentru cel aflat la pensie",
+      "lawQuote": "Plata sumelor prevăzute prin hotărâri judecătorești definitive având ca obiect acordarea unor drepturi de natură salarială stabilite în favoarea personalului din instituțiile și autoritățile publice, devenite executorii în perioada 1 ianuarie 2026-31 decembrie 2026, se va realiza astfel:",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Plata e datorată „până la depunerea dosarului”, moment ales de angajat, fără anunț prealabil. Instituția nu poate ști când expiră termenul: poate fi mâine sau niciodată.",
-      "article": "art. unic, art. XXIII alin. (1¹) lit. a)",
-      "quote": "plata tuturor drepturilor restante până la depunerea dosarului de pensionare la casa teritorială de pensii",
+      "text": "Scadența depinde de depunerea dosarului, fără notificarea angajatorului sau reguli dacă dosarul nu se depune ori este deja depus; plata poate deveni imposibil de planificat, cu risc de răspundere disciplinară.",
+      "article": "art. unic — art. XXIII alin. (1¹) lit. a), în raport cu alin. (7)",
+      "quote": "plata tuturor drepturilor restante până la depunerea dosarului de pensionare la casa teritorială de pensii;",
+      "lawQuote": "Nerespectarea prevederilor alin. (1)-(6) de către ordonatorul principal de credite și conducătorul compartimentului financiar-contabil constituie abatere disciplinară și se sancționează conform legii.",
       "weight": 3
     },
     {
-      "text": "Cele 6 luni curg de la pronunțarea hotărârii, nu de la comunicare sau de la intrarea în vigoare. Pentru hotărârile mai vechi, termenul ar fi expirat înainte ca legea să se aplice.",
-      "article": "art. unic, art. XXIII alin. (1¹) lit. b)",
+      "text": "Noile scadențe nu sunt corelate cu suspendarea executării silite, legată în continuare de calendarul vechi; beneficiarii riscă să nu poată constrânge instituția să plătească nici după expirarea termenului.",
+      "article": "art. unic — art. XXIII alin. (1¹), în raport cu alin. (4)",
+      "quote": "Prin excepție de la prevederile alin.(1) plata drepturilor de natură salarială stabilite prin hotărâri judecătorești executorii",
+      "lawQuote": "În cursul termenului prevăzut la alin. (1), orice procedură de executare silită se suspendă de drept.",
+      "weight": 3
+    },
+    {
+      "text": "Cele șase luni curg de la pronunțare, fără legătură cu primirea hotărârii motivate; pentru titlurile vizate, executorii în 2026, termenul poate fi deja expirat la intrarea în vigoare, fără reguli tranzitorii.",
+      "article": "art. unic — art. XXIII alin. (1¹) lit. b), în raport cu alin. (1)",
       "quote": "plata integrală în termen de maxim 6 luni de la data pronunțării hotărârii definitive de către instanță",
+      "lawQuote": "devenite executorii în perioada 1 ianuarie 2026-31 decembrie 2026, se va realiza astfel:",
       "weight": 3
     },
     {
-      "text": "Costul plăților anticipate nu e calculat și nu se arată de unde vin banii, deși Constituția (art. 138 alin. 5) cere sursă de finanțare pentru cheltuieli noi.",
-      "article": "art. unic (ansamblu)",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Nu se spune ce înseamnă „îndeplinește condițiile de pensionare”: ce fel de pensie (vârstă, anticipată, invaliditate, de serviciu) și cine confirmă asta.",
-      "article": "art. unic, art. XXIII alin. (1¹) partea introductivă",
-      "quote": "pentru personalul care îndeplinește condițiile de pensionare sau pentru cel aflat la pensie",
+      "text": "Plata integrală devansează cheltuieli deja datorate, fără un mecanism de acoperire a efortului bugetar imediat; instituțiile pot întâmpina dificultăți în plata acestor creanțe și a celorlalte obligații.",
+      "article": "art. unic — art. XXIII alin. (1¹) lit. a) și b)",
+      "quote": "plata integrală în termen de maxim 6 luni de la data pronunțării hotărârii definitive",
+      "lawQuote": "în primul an de la data la care hotărârea judecătorească devine executorie se plătește 5% din valoarea titlului executoriu;",
       "weight": 2
     },
     {
-      "text": "Partea de început vorbește de hotărâri „executorii”, iar lit. b) de hotărâri „definitive”. La lit. a) s-ar putea plăti pe o hotărâre schimbată ulterior în apel.",
-      "article": "art. unic, art. XXIII alin. (1¹) partea introductivă și lit. b)",
-      "quote": "plata drepturilor de natură salarială stabilite prin hotărâri judecătorești executorii",
+      "text": "Menționarea exclusivă a casei teritoriale face neclar termenul pentru dosarele depuse la casele sectoriale; militarii și polițiștii riscă să nu beneficieze în aceleași condiții de plata accelerată.",
+      "article": "art. unic — art. XXIII alin. (1¹) lit. a)",
+      "quote": "până la depunerea dosarului de pensionare la casa teritorială de pensii;",
       "weight": 2
     },
     {
-      "text": "Nu se spune ce se întâmplă dacă instituția nu plătește la termen și nici dacă omul poate cere atunci executarea silită.",
-      "article": "art. unic, art. XXIII alin. (1¹)",
-      "quote": null,
+      "text": "Derogarea nu acoperă expres diurnele de misiune și dobânzile moratorii reglementate separat; beneficiarii pot primi salariile rapid, dar aceste creanțe pot rămâne eșalonate pe cinci ani.",
+      "article": "art. unic — art. XXIII alin. (1¹), în raport cu alin. (2) și (3)",
+      "quote": "Prin excepție de la prevederile alin.(1) plata drepturilor de natură salarială stabilite prin hotărâri judecătorești executorii",
+      "lawQuote": "Procedura de plată eșalonată prevăzută la alin. (1) se aplică și în ceea ce privește plata sumelor prevăzute prin hotărâri judecătorești devenite executorii în perioada 1 ianuarie 2026-31 decembrie 2026, având ca obiect acordarea de daune-interese moratorii",
       "weight": 2
     },
     {
-      "text": "Rămân descoperiți cei care au depus deja dosarul dar nu au încă decizie de pensie, și cei care primesc hotărârea după depunerea dosarului.",
-      "article": "art. unic, art. XXIII alin. (1¹) lit. a) și b)",
-      "quote": "plata integrală în termen de maxim 6 luni de la data pronunțării hotărârii definitive de către instanță privind acordarea drepturilor cuvenite pentru personalul aflat deja la pensie",
+      "text": "Nu precizează momentul verificării statutului de pensionar sau aplicarea la diferitele forme de pensionare; trecerea de la salariat la pensionar poate genera interpretări diferite asupra termenului de plată.",
+      "article": "art. unic — art. XXIII alin. (1¹), partea introductivă și lit. b)",
+      "quote": "pentru personalul care îndeplinește condițiile de pensionare sau pentru cel aflat la pensie se va realiza astfel:",
       "weight": 2
-    },
-    {
-      "text": "„Toate drepturile restante” nu spune clar dacă include tranșele eșalonate încă nescadente, dobânzile și actualizările.",
-      "article": "art. unic, art. XXIII alin. (1¹) lit. a)",
-      "quote": "plata tuturor drepturilor restante până la depunerea dosarului de pensionare la casa teritorială de pensii",
-      "weight": 1
-    },
-    {
-      "text": "Legarea plății de dosarul de pensie poate împinge oamenii să amâne pensionarea până primesc banii, deși legea nu le cere asta expres.",
-      "article": "art. unic, art. XXIII alin. (1¹) lit. a)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Nu se spune ce se întâmplă cu banii dacă beneficiarul moare înainte de plată și dacă moștenitorii beneficiază de termenul mai scurt.",
-      "article": "art. unic, art. XXIII alin. (1¹)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Alte persoane vulnerabile (bolnavi grav, persoane cu dizabilități) rămân în eșalonare, ceea ce poate fi contestat ca tratament inegal.",
-      "article": "art. unic, art. XXIII alin. (1¹) partea introductivă",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Motivarea spune că întârzierea scade definitiv pensia, dar nu o demonstrează. Legislația pensiilor permite în anumite condiții recalcularea, deci pierderea trebuie analizată concret.",
-      "article": "Expunerea de motive",
-      "quote": null,
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Rescrieți lit. a) cu un termen fix de plată (de ex. 60 de zile de la o cerere însoțită de dovada îndeplinirii condițiilor de pensionare) și faceți ca termenul de la lit. b) să curgă de la comunicarea hotărârii sau de la intrarea în vigoare a legii, oricare e mai târzie.",
+    "text": "Rescrieți alin. (1¹) cu termene calculate de la notificarea intenției de pensionare ori comunicarea hotărârii, reguli tranzitorii și de eligibilitate, includerea caselor sectoriale, tratament explicit pentru diurne și dobânzi, executare silită după scadență și acoperire bugetară; rămâne presiunea temporară a plăților accelerate asupra bugetului.",
     "removes": [
       0,
-      1
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
     ],
     "levelAfter": "yellow",
     "scoreAfter": 2
   },
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 7,
+    "lawVerified": 7
   }
 }

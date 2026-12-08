@@ -1,0 +1,85 @@
+{
+  "slug": "b665-2026",
+  "billId": "B665/2026",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:41:58.954Z",
+  "inputHash": "8e01485f5ce5",
+  "riskScore": 3,
+  "input": {
+    "textChars": 3669,
+    "memoChars": 20834,
+    "baseline": {
+      "file": "data/baseline/b665-2026.json",
+      "key": "e88502df33f17e4e",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O reducere eșalonată și bine scrisă tehnic a impozitului pe dividende, dar fără acoperire bugetară obligatorie și cu o dată fixă sensibilă la întârzieri.",
+  "good": [
+    {
+      "text": "Scade treptat impozitul pe dividende de la 16% (cota actuală) la 14% în 2028, 12% în 2029 și 10% din 2030, lăsând mai mulți bani antreprenorilor, micilor investitori și fondurilor de pensii Pilon II și III.",
+      "article": "art. I pct. 1-3",
+      "quote": "Impozitul pe dividende se stabilește prin aplicarea unei cote de impozit de 14% asupra dividendului brut plătit unei persoane juridice române, pentru dividendele distribuite în perioada 1 ianuarie 2028 - 31 decembrie 2028 inclusiv",
+      "lawQuote": "Impozitul pe dividende se stabilește prin aplicarea unei cote de impozit de 16% asupra dividendului brut plătit unei persoane juridice române.",
+      "weight": 3
+    },
+    {
+      "text": "Aplică aceleași cote reduse firmelor românești, persoanelor fizice și investitorilor nerezidenți, evitând discriminarea și conflictele cu dreptul UE, și păstrează intacte scutirile pentru dețineri de minimum 10% pe un an.",
+      "article": "art. I pct. 1-3",
+      "quote": "14% pentru veniturile din dividende prevăzute la art. 223 alin. (1) lit. a), distribuite în perioada 1 ianuarie 2028 - 31 decembrie 2028 inclusiv",
+      "lawQuote": "deține minimum 10% din titlurile de participare ale persoanei juridice române care plătește dividendele, pe o perioadă de un an împlinit până la data plății acestora inclusiv",
+      "weight": 2
+    },
+    {
+      "text": "Reguli tranzitorii clare: dividendele distribuite până la finalul lui 2027 păstrează cota veche indiferent de data plății, iar cele interimare de până la finalul lui 2029 nu își schimbă cota la regularizare, prevenind litigii.",
+      "article": "art. II alin. (1) și (2)",
+      "quote": "Impozitul pe dividendele distribuite până la data de 31 decembrie 2029 inclusiv în baza situațiilor financiare interimare se calculează cu cota în vigoare la data distribuirii, care nu se modifică la regularizarea acestora pe baza situațiilor financiare anuale.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Scade veniturile statului cu 1,04–3,52 mld. lei/an (până la 6,5 mld. în calcul static), fără o sursă obligatorie de acoperire în lege; tăierile de la SRI, SIE, STS și SPP din expunerea de motive nu au forță juridică.",
+      "article": "art. I pct. 1-3",
+      "quote": "cu o cotă de 10% din suma acestora, pentru cele distribuite începând cu data de 1 ianuarie 2030, impozitul fiind final.",
+      "lawQuote": "se impozitează cu o cotă de 16% din suma acestora, impozitul fiind final.",
+      "weight": 2
+    },
+    {
+      "text": "Data fixă de 1 ianuarie 2028 nu are o regulă de amânare dacă legea se publică după 30 iunie 2027, riscând să încalce termenul minim de 6 luni din Codul fiscal sau, la întârzieri mari, să devină retroactivă.",
+      "article": "art. III",
+      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie 2028.",
+      "weight": 2
+    },
+    {
+      "text": "Scăderea anunțată treptat în fiecare an (16%→14%→12%→10%) îi stimulează pe asociați să amâne distribuirea profiturilor pentru cote mai mici, ceea ce poate crea goluri temporare de încasări bugetare în 2027–2029.",
+      "article": "art. I pct. 1-3",
+      "quote": "a unei cote de impozit de 12%, pentru dividendele distribuite în perioada 1 ianuarie 2029 - 31 decembrie 2029 inclusiv",
+      "weight": 1
+    },
+    {
+      "text": "Scăpări de redactare: cota de 16% dispare din Cod și rămâne doar prin trimitere în art. II, care omite expres câștigurile din fonduri de investiții din art. 97 alin. (7), iar pragurile temporare 2028–2029 rămân în corpul Codului.",
+      "article": "art. I pct. 1-3 și art. II alin. (1)",
+      "quote": "Pentru dividendele distribuite până la data de 31 decembrie 2027 inclusiv, impozitul pe dividende se calculează cu cota în vigoare la data distribuirii acestora, indiferent de data plății.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Introducerea unei surse reale de acoperire a minusului bugetar în lege și a unei reguli de amânare automată în art. III dacă publicarea depășește 30 iunie 2027 ar elimina principalele riscuri.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

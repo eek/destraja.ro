@@ -1,37 +1,45 @@
 {
   "slug": "plx-21-2026",
   "billId": "PL-x 21/2026",
-  "updatedAt": "2026-10-29T12:25:44.367Z",
+  "updatedAt": "2026-11-27T10:48:57.772Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L562FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6,
+      "riskScore": 6.3,
       "riskLevel": "yellow",
-      "plainTitle": "Medicii care dezinformează public: suspendare obligatorie, apoi excludere",
-      "summaryTlDr": "Ținta e legitimă, pentru că medicii care fac propagandă antivaccin produc daune reale. Textul însă e formulat larg și pedepsește rigid: o afirmație publică «contrară dovezilor recunoscute», chiar dacă nu e falsă, aduce automat suspendarea, iar excepția pentru dezbaterea științifică din Codul deontologic dispare. Cu o formulare precisă și sancțiuni gradate, ar putea deveni o lege bună.",
+      "plainTitle": "Suspendare obligatorie pentru medicii care răspândesc informații false despre sănătate",
+      "summaryTlDr": "Scopul e legitim, pentru că medicii antivacciniști fac rău real. Textul însă e vag („contrare dovezilor”), nu cere intenție, nu exceptează dezbaterea științifică și impune automat suspendarea, apoi excluderea din profesie. Aplicat literal, poate lovi deopotrivă dezinformarea și disidența științifică legitimă.",
       "scores": {
         "agy": 6,
-        "claude": 5,
+        "claude": 6,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/20/1/se785.pdf",
       "source": "cdep.ro",
-      "riskScore": 6.3,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Medicii care răspândesc dezinformare medicală pot fi suspendați, apoi scoși din profesie",
-      "summaryTlDr": "Scopul e legitim: medicii antivacciniști fac rău real, măsurabil. Textul e însă prea vag și sancțiunea e automată. Prima „abatere” aduce suspendarea, a doua excluderea din profesie, fără să se spună cine decide ce e „dovadă științifică recunoscută” și fără excepția pentru dezbaterea științifică.",
+      "plainTitle": "Medicii care răspândesc public dezinformare medicală pot fi suspendați și apoi excluși din profesie",
+      "summaryTlDr": "Scopul, combaterea dezinformării medicale în contextul rujeolei și al scăderii vaccinării, este legitim și important. Textul are însă o formulare vagă și impune sancțiuni minime rigide: suspendare obligatorie la prima abatere și excludere automată la a doua, fără ca organul disciplinar să mai poată individualiza sancțiunea.",
       "scores": {
         "agy": 6,
-        "claude": 6,
+        "claude": 5,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,48 +47,90 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: medicii rămân suspendați obligatoriu pentru informații contrare dovezilor",
-      "summary": "Senatul a păstrat textul inițial; diferențele sunt doar de redactare. Rămâne suspendarea obligatorie (1 lună–1 an, apoi excluderea din CMR) a medicilor care spun public lucruri false sau contrare dovezilor recunoscute, fără să spună cine stabilește aceste dovezi.",
+      "headline": "Senatul a păstrat textul inițial: medicii care dezinformează pot fi suspendați sau excluși din CMR",
+      "summary": "Senatul a adoptat textul fără schimbări de fond, doar cu reformulări. Rămân sancțiunile obligatorii pentru medicii care răspândesc informații contrare dovezilor științifice: suspendare la prima abatere și excludere din CMR la a doua, pe criterii vagi.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Sancțiune fixă: suspendare la prima abatere, excludere la a doua, fără mustrare sau amendă",
+            "text": "Sancțiune minimă obligatorie: suspendarea; mustrarea, avertismentul, blamul și amenda nu se mai aplică",
             "major": true,
             "article": "art. 455 alin. (4)"
           },
           {
-            "text": "Abatere și pentru afirmații care nu sunt false, doar contrare consensului de moment",
+            "text": "La a doua abatere, excludere din CMR, deci pierderea dreptului de a profesa",
+            "major": true,
+            "article": "art. 455 alin. (4)"
+          },
+          {
+            "text": "Nu există termen de recidivă: o abatere veche poate atrage excluderea",
+            "major": true,
+            "article": "art. 455 alin. (4)"
+          },
+          {
+            "text": "Criteriu vag: cine stabilește dovezile recunoscute și ce prevalează între național și internațional",
             "major": true,
             "article": "art. 450 alin. (1)"
           },
           {
-            "text": "Nu spune cine stabilește dovezile recunoscute, nici ce primează când național și internațional diferă",
+            "text": "Ajunge un pericol posibil, fără intenție, culpă gravă sau pericol concret dovedit",
             "major": true,
             "article": "art. 450 alin. (1)"
           },
           {
-            "text": "Ajunge un pericol potențial; nu cere intenție, iar buna-credință nu contează",
+            "text": "Lipsește excepția din Codul deontologic CMR pentru dezbaterile din comunitatea medicală",
             "major": true,
             "article": "art. 450 alin. (1)"
           },
           {
-            "text": "Lipsește excepția pentru dezbaterile științifice: congresele și articolele sunt și ele vizate",
+            "text": "„Prin orice mijloace” prinde și articole științifice, congrese, semnalarea reacțiilor adverse",
+            "major": true,
+            "article": "art. 450 alin. (1)"
+          },
+          {
+            "text": "Nu distinge între afirmații de fapt și opinii, distincție cerută de jurisprudența CEDO",
             "major": true,
             "article": "art. 450 alin. (1)"
           }
         ],
-        "good": [],
+        "good": [
+          {
+            "text": "Urmărește protejarea sănătății publice de dezinformarea medicală răspândită de medici",
+            "major": true,
+            "article": "art. 450 alin. (1)"
+          },
+          {
+            "text": "La prima abatere, interdicția poate privi doar anumite activități medicale",
+            "major": true,
+            "article": "art. 455 alin. (4)"
+          },
+          {
+            "text": "Abaterea privește doar informațiile răspândite în spațiul public, nu discuțiile private",
+            "major": false,
+            "article": "art. 450 alin. (1)"
+          },
+          {
+            "text": "Durata interdicției, de la o lună la un an, se poate gradua",
+            "major": false,
+            "article": "art. 455 alin. (4)"
+          }
+        ],
         "partial": false
       },
       "diff": {
-        "added": 5,
+        "added": 6,
         "removed": 10,
-        "same": 0.17
+        "same": 0.14
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:25:12.269Z"
+      "schema": 4,
+      "basis": {
+        "a": "835414ee22a258ed",
+        "b": "1e22bb35baf6bb48",
+        "findings": "20cb64d191f7767a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:35:31.859Z"
     }
   ]
 }

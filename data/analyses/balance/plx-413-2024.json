@@ -1,0 +1,86 @@
+{
+  "slug": "plx-413-2024",
+  "billId": "PL-x 413/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-04T09:47:08.059Z",
+  "inputHash": "d2b9b319866e",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1017,
+    "memoChars": 2375,
+    "baseline": {
+      "file": "data/baseline/plx-413-2024.json",
+      "key": "9df8a460ea4c62b8",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un obiectiv legitim de integritate, afectat însă de formulări depășite și lipsa regulilor de aplicare.",
+  "good": [
+    {
+      "text": "Transformă cerința vagă din legea actuală privind «înalta ținută morală» în interdicții concrete pentru colaboratorii Securității și persoanele condamnate la închisoare.",
+      "article": "art. unic",
+      "quote": "Nu pot fi membri ai Academiei Române cetățenii pentru care există o hotărâre judecătorească rămasă definitivă",
+      "lawQuote": "Membrii Academiei Române sunt aleși dintre oamenii de știință și cultură de înaltă ținută spirituală și morală",
+      "weight": 3
+    },
+    {
+      "text": "Cere o hotărâre judecătorească definitivă pentru ambele interdicții, prevenind excluderea pe baza unor simple acuzații publice, zvonuri sau suspiciuni.",
+      "article": "art. unic",
+      "quote": "pentru care există o hotărâre judecătorească rămasă definitivă, prin care se constată că au fost lucrători sau colaboratori ai Securității",
+      "weight": 2
+    },
+    {
+      "text": "Înlătură interdicția penală după reabilitarea de drept sau judecătorească, evitând sancțiuni pe viață, și nu blochează persoanele condamnate doar la amendă.",
+      "article": "art. unic",
+      "quote": "de condamnare la pedeapsa privativă de libertate, cu excepția situației în care a intervenit reabilitarea de drept sau reabilitarea judecătorească.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Cere cumulativ dovada «activităților de poliție politică», o formulă scoasă din lege în 2008; instanțele nu o mai constată azi, riscând blocarea aplicării pentru deciziile recente.",
+      "article": "art. unic",
+      "quote": "prin care se constată că au fost lucrători sau colaboratori ai Securității și au desfășurat activități de poliție politică",
+      "weight": 3
+    },
+    {
+      "text": "Nu stabilește dacă interdicția îi vizează și pe membrii deja aleși, cine face verificările (CNSAS, cazier), cine decide excluderea și ce cale de atac există; legea actuală reglementează doar alegerea noilor membri.",
+      "article": "art. unic",
+      "quote": "Nu pot fi membri ai Academiei Române cetățenii pentru care există o hotărâre judecătorească rămasă definitivă",
+      "lawQuote": "Noii membri ai Academiei Române sunt aleși de Adunarea generală a Academiei Române, pe baza propunerilor formulate",
+      "weight": 3
+    },
+    {
+      "text": "Include orice condamnare cu închisoarea, fără a distinge infracțiunile din culpă (ex. accidente rutiere) de cele cu intenție, iar termenul «cetățenii» nu clarifică regimul membrilor de onoare străini.",
+      "article": "art. unic",
+      "quote": "și nici cetățenii pentru care există o hotărâre judecătorească rămasă definitivă de condamnare la pedeapsa privativă de libertate",
+      "lawQuote": "iar numărul maxim al membrilor de onoare din țară și din străinătate este de 135, din care cel mult 40 din țară.",
+      "weight": 2
+    },
+    {
+      "text": "Are erori de tehnică legislativă: introduce un «nou alineat (2)», deși art. 6 are deja alin. (2), iar textul propus apare numerotat greșit «(2')» în loc de «(2^1)».",
+      "article": "art. unic",
+      "quote": "La art.6 din Legea nr.752/2001 privind organizarea și funcționarea Academiei Române se adaugă un nou alineat, (2), care va avea următorul cuprins:",
+      "lawQuote": "(2) Membrii Academiei Române sunt aleși dintre oamenii de știință și cultură de înaltă ținută spirituală și morală",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Eliminarea cerinței depășite privind «activitățile de poliție politică» și introducerea unei proceduri clare de verificare, excludere și aplicare în timp ar face legea funcțională.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

@@ -1,45 +1,51 @@
 {
   "slug": "plx-709-2026",
   "billId": "PL-x 709/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:39:50.515Z",
-  "inputHash": "ba51286f0bb9",
-  "riskScore": 2.3,
-  "summary": "O lege mică și în general bună pentru parcurile științifice, cu două formulări vagi despre firma administrator care trebuie lămurite.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:07:43.965Z",
+  "inputHash": "05dc52e0bead",
+  "riskScore": 2,
+  "input": {
+    "textChars": 3417,
+    "memoChars": 5613,
+    "baseline": {
+      "file": "data/baseline/plx-709-2026.json",
+      "key": "396637c24554cc77",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O actualizare utilă a regulilor pentru parcurile științifice și tehnologice, cu o ambiguitate privind desemnarea administratorului și câteva defecte de redactare ușor de corectat.",
   "good": [
     {
-      "text": "Parcurile care funcționează deja nu o iau de la capăt cu autorizarea dacă administratorul își adaugă activități. E suficientă o notificare.",
+      "text": "Participarea mai multor universități sau institute devine explicită, inclusiv pentru autorizare; se reduce riscul blocării proiectelor comune prin interpretarea restrictivă a formulării actuale la singular.",
+      "article": "art. I pct. 1 – art. 1 alin. (4); art. I pct. 2 – art. 6 alin. (2) lit. b)",
+      "quote": "încheiat între una sau mai multe instituții de învățământ superior acreditate și/sau unități de cercetare-dezvoltare",
+      "lawQuote": "face dovada ca dintre membrii asocierii în participațiune fac parte o instituție de învățământ superior acreditata și/sau o unitate de cercetare-dezvoltare;",
+      "weight": 2
+    },
+    {
+      "text": "Administratorul poate înregistra activități secundare necesare obiectivelor parcului, păstrând administrarea ca activitate principală; poate astfel furniza servicii suplimentare care sprijină funcționarea parcului.",
+      "article": "art. I pct. 1 – art. 1 alin. (5)",
+      "quote": "orice alte activități necesare atingerii obiectivelor prevăzute la art.2, putând fi înregistrate ca activități secundare.",
+      "weight": 2
+    },
+    {
+      "text": "Administratorii existenți care adaugă activități secundare păstrează autorizația parcului fără reluarea autorizării; sunt evitate întreruperile și formalitățile suplimentare pentru această modificare.",
       "article": "art. II alin. (2)",
-      "quote": "Actualizarea obiectului de activitate prevăzută la alin.(1) nu afectează valabilitatea autorizației de funcționare a parcului științific și tehnologic și nu necesită reluarea procedurii de autorizare",
+      "quote": "nu afectează valabilitatea autorizației de funcționare a parcului științific și tehnologic și nu necesită reluarea procedurii de autorizare",
       "weight": 2
     },
     {
-      "text": "Spune clar că mai multe universități sau institute de cercetare pot înființa împreună un parc, nu doar unul singur.",
-      "article": "art. I pct. 1 (art. 1 alin. (4))",
-      "quote": "contract de asociere în participațiune încheiat între una sau mai multe instituții de învățământ superior acreditate și/sau unități de cercetare-dezvoltare",
-      "weight": 2
-    },
-    {
-      "text": "Firma care administrează parcul nu mai e limitată strict la administrare. Poate face și alte activități, dar numai dacă servesc obiectivelor parcului.",
-      "article": "art. I pct. 1 (art. 1 alin. (5))",
-      "quote": "precum și orice alte activități necesare atingerii obiectivelor prevăzute la art.2, putând fi înregistrate ca activități secundare",
-      "weight": 2
-    },
-    {
-      "text": "Condiția de autorizare cere „cel puțin o” universitate sau unitate de cercetare, la fel ca regula de înființare a parcului, deci cele două texte se potrivesc.",
-      "article": "art. I pct. 2 (art. 6 alin. (2) lit. b))",
-      "quote": "face dovada că din asocierea în participațiune fac parte cel puțin o instituție de învățământ superior acreditată și/sau o unitate de cercetare-dezvoltare",
+      "text": "Administratorii existenți trebuie să actualizeze obiectul de activitate la Registrul Comerțului și să notifice autoritatea în 30 de zile de la înregistrare; schimbările devin vizibile pentru public și autoritate.",
+      "article": "art. II alin. (1) și (2)",
+      "quote": "Actualizarea obiectului de activitate se notifică autorității competente în termen de 30 de zile de la înregistrarea acesteia.",
       "weight": 1
     },
     {
-      "text": "Înlocuiește termenul vechi „societăți comerciale” cu trimiterea corectă la Legea societăților nr. 31/1990, cum cere legislația de azi.",
-      "article": "art. I pct. 1 (art. 1 alin. (4) și (5))",
-      "quote": "societăți reglementate de Legea societăților nr.31/1990, republicată, cu modificările și completările ulterioare",
-      "weight": 1
-    },
-    {
-      "text": "Legea intră în vigoare după 30 de zile, așa că parcurile și administratorii au timp să se pregătească.",
+      "text": "Intrarea în vigoare la 30 de zile de la publicare oferă administratorilor, asociaților și autorității timp pentru pregătirea aplicării noilor reguli.",
       "article": "art. III",
       "quote": "Prezenta lege intră în vigoare la 30 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 1
@@ -47,55 +53,31 @@
   ],
   "bad": [
     {
-      "text": "Administratorul poate face „orice alte activități necesare”, dar nimeni nu verifică dacă sunt chiar necesare. Poate face afaceri proprii, chiar în concurență cu firmele din parc.",
-      "article": "art. I pct. 1 (art. 1 alin. (5))",
-      "quote": "orice alte activități necesare atingerii obiectivelor prevăzute la art.2, putând fi înregistrate ca activități secundare",
+      "text": "Nu se precizează dacă majoritatea pentru desemnarea administratorului se calculează după numărul asociaților sau după participații; pot apărea dispute privind validitatea numirii și controlul administrării parcului.",
+      "article": "art. I pct. 1 – art. 1 alin. (5)",
+      "quote": "Administratorul este desemnat de asocierea în participațiune, cu votul majorității, în cadrul actului de constituire prevăzut la alin.(4).",
       "weight": 2
     },
     {
-      "text": "Nu se spune ce majoritate alege administratorul: după numărul de asociați sau după cât a investit fiecare. Un investitor mare și-ar putea impune firma, peste universitate.",
-      "article": "art. I pct. 1 (art. 1 alin. (5), teza finală)",
-      "quote": "Administratorul este desemnat de asocierea în participațiune, cu votul majorității",
-      "weight": 2
-    },
-    {
-      "text": "Un vot cu majoritate „în actul de constituire” nu are sens, fiindcă actul e un contract semnat de toți. Nici schimbarea ulterioară a administratorului nu e reglementată.",
-      "article": "art. I pct. 1 (art. 1 alin. (5), teza finală)",
-      "quote": "cu votul majorității, în cadrul actului de constituire prevăzut la alin.(4)",
-      "weight": 1
-    },
-    {
-      "text": "Fraza e scrisă confuz: se poate citi că și celelalte activități fac parte din activitatea principală. Nimic nu asigură că administrarea parcului rămâne pe primul loc.",
-      "article": "art. I pct. 1 (art. 1 alin. (5))",
-      "quote": "a cărei activitate principală este administrarea parcului științific și tehnologic, precum și orice alte activități necesare",
-      "weight": 1
-    },
-    {
-      "text": "Textul trimite greșit la „Ordonanța nr. 14/2022” în loc de 14/2002. Eroarea trebuie corectată, ca să nu creeze dubii la aplicare.",
-      "article": "art. II alin. (1)",
-      "quote": "art.1 alin (5) din Ordonanța Guvernului nr.14/2022 privind constituirea și funcționarea parcurilor științifice și tehnologice",
-      "weight": 1
-    },
-    {
-      "text": "Nu există nicio urmare dacă administratorul nu își actualizează obiectul de activitate sau nu notifică autoritatea, așa că obligația poate rămâne doar pe hârtie.",
-      "article": "art. II alin. (2)",
-      "quote": "Actualizarea obiectului de activitate se notifică autorității competente în termen de 30 de zile de la înregistrarea acesteia",
+      "text": "Trimiterea la OG nr.14/2022, în loc de nr.14/2002, identifică greșit actul modificat. În plus, fraza despre activitățile secundare este construită defectuos, îngreunând aplicarea clară a regulii.",
+      "article": "art. II alin. (1); art. I pct. 1 – art. 1 alin. (5)",
+      "quote": "potrivit dispozițiilor art.1 alin (5) din Ordonanța Guvernului nr.14/2022 privind constituirea și funcționarea parcurilor științifice și tehnologice",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Precizați ce majoritate alege și înlocuiește administratorul (pe asociați sau pe cote), cereți autorității să verifice la notificare că activitățile secundare servesc parcului și corectați trimiterea la OG 14/2002.",
+    "text": "Precizați baza de calcul și ponderea voturilor pentru desemnarea administratorului, reformulați clar permisiunea activităților secundare și corectați în art. II alin. (1) numărul ordonanței din 14/2022 în 14/2002.",
     "removes": [
       0,
-      1,
-      2,
-      4
+      1
     ],
     "levelAfter": "green",
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

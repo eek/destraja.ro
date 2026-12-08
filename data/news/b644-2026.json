@@ -1,12 +1,149 @@
 {
   "slug": "b644-2026",
   "billId": "B644/2026",
-  "checkedAt": "2026-11-23T11:30:09.419Z",
+  "checkedAt": "2026-12-07T12:16:06.956Z",
+  "indexCheckedAt": "2026-12-03T14:41:53.678Z",
   "models": {
-    "agy": "error: cod 3: error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 9m10s. AGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 9m10s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"e",
+    "agy": "ok",
     "claude": "ok",
     "codex": "ok"
   },
-  "articles": [],
-  "pending": []
+  "articles": [
+    {
+      "url": "https://newsweek.ro/social/ai-luat-5000-de-lei-de-la-un-ifn-suma-pe-care-trebuie-sa-o-restitui-ar-putea-fi-plafonata-proiect",
+      "title": "Ai luat 5.000 de lei de la un IFN? Suma pe care trebuie să o restitui ar putea fi plafonată. Proiect • Newsweek România",
+      "outlet": "Newsweek România",
+      "domain": "newsweek.ro",
+      "publishedAt": "2026-12-05",
+      "foundBy": [
+        "agy",
+        "claude"
+      ],
+      "quote": "O inițiativă legislativă înregistrată la Senat pe 18 noiembrie 2026 propune modificarea Legii nr. 243/2024 privind protecția consumatorilor în ceea ce privește costurile creditării.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-07",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-08",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.935,
+            "source": "national_news",
+            "sourceP": 0.965,
+            "about": 0.998,
+            "release": 0.012
+          },
+          "d1": {
+            "stance": "neutral",
+            "stanceP": 0.871,
+            "source": "national_news",
+            "sourceP": 0.61,
+            "about": 0.755,
+            "release": 0.068
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.94,
+            "source": "national_news",
+            "sourceP": 0.99,
+            "about": 0.99,
+            "release": 0.01
+          }
+        }
+      }
+    },
+    {
+      "url": "https://observatornews.ro/advertoriale/p-de-la-5000-la-25000-de-lei-cum-se-schimba-conditiile-unui-credit-in-functie-de-suma-674271.html",
+      "title": "(P) De la 5.000 la 25.000 de lei: cum se schimbă condițiile unui credit în funcție de sumă",
+      "outlet": "Observator",
+      "domain": "observatornews.ro",
+      "publishedAt": "2026-12-03",
+      "foundBy": [
+        "index"
+      ],
+      "quote": "La data verificării, 24 noiembrie 2026, există o propunere legislativă care ar modifica articolul 6 și ar reduce plafonul valorii totale plătibile pentru anumite credite IFN, însă aceasta este doar înregistrată la Senat pentru dezbatere și nu este în vigoare.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-03",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-03",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.97,
+            "source": "national_news",
+            "sourceP": 0.38,
+            "about": 0.007,
+            "release": 0.024
+          },
+          "d1": {
+            "stance": "neutral",
+            "stanceP": 0.765,
+            "source": "national_news",
+            "sourceP": 0.391,
+            "about": 0.223,
+            "release": 0.148
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.97,
+            "source": "national_news",
+            "sourceP": 0.94,
+            "about": 0.01,
+            "release": 0.01
+          }
+        }
+      }
+    }
+  ],
+  "pending": [
+    {
+      "url": "https://agrointel.ro/363863/creditele-ifn-vizate-de-noi-reguli-plafon-de-150-pentru-suma-totala-de-rambursat",
+      "title": "Creditele IFN, vizate de noi reguli. Plafon de 150% pentru suma totală de rambursat",
+      "outlet": "agrointel.ro",
+      "domain": "agrointel.ro",
+      "publishedAt": "2026-11-23",
+      "foundBy": [
+        "agy",
+        "claude"
+      ],
+      "quote": "Proiectul de lege pentru modificarea articolului 6 din Legea nr. 243/2024 privind protecția consumatorilor cu privire la costul total al creditării și la cesiunea de creanțe a fost depus la Senat și prevede că prețul total al creditării nu va putea depăși anumite procente zilnice, în funcție de valoarea creditului.",
+      "match": "quote",
+      "firstSeenAt": "2026-11-30",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-01",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.964,
+            "source": "trade_press",
+            "sourceP": 0.629,
+            "about": 0.997,
+            "release": 0.028
+          },
+          "d1": {
+            "stance": "neutral",
+            "stanceP": 0.801,
+            "source": "trade_press",
+            "sourceP": 0.495,
+            "about": 0.818,
+            "release": 0.119
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.97,
+            "source": "trade_press",
+            "sourceP": 0.84,
+            "about": 0.99,
+            "release": 0.01
+          }
+        }
+      }
+    }
+  ]
 }

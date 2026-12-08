@@ -1,161 +1,119 @@
 {
   "slug": "plx-164-2026",
   "billId": "Pl-x 164/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:01:37.175Z",
-  "inputHash": "2cb891197ef9",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:21:51.251Z",
+  "inputHash": "c0d403e14594",
   "riskScore": 6,
-  "summary": "Un scop legitim și o idee bună de control pe bază de risc, dar redactată neglijent: sancțiuni foarte mari, prost definite, și obligații fără proceduri sau termene realiste.",
+  "input": {
+    "textChars": 4664,
+    "memoChars": 1608,
+    "baseline": "no-acts"
+  },
+  "summary": "Un proiect cu măsuri utile pentru siguranța alimentelor, dar cu probleme în mai multe mecanisme esențiale, care cer o revizuire amplă.",
   "good": [
     {
-      "text": "Controalele suplimentare se fac doar unde datele arată risc (alerte RASFF, istoric de probleme), nu pe toate importurile, ceea ce protejează sănătatea fără a bloca tot comerțul.",
-      "article": "art. 5",
-      "quote": "Prezenta lege se aplică exclusiv pe baza evaluării riscului realizate de ANSVSA.",
-      "weight": 3
-    },
-    {
-      "text": "Importatorii produselor cu risc trebuie să aducă analize pentru pesticide, metale grele, contaminanți și nitrați, deci consumatorii sunt mai bine protejați de reziduuri.",
-      "article": "art. 7 alin. (1)-(2)",
+      "text": "Loturile cu risc ridicat trebuie însoțite de analize pentru pesticide, metale grele și alți contaminanți. Reținerea celor fără buletin poate împiedica vânzarea unor produse periculoase.",
+      "article": "art. 7",
       "quote": "Importatorii loturilor aflate pe lista de risc ridicat trebuie să prezinte un buletin de analiză emis de un laborator acreditat.",
       "weight": 3
     },
     {
-      "text": "Lista produselor și țărilor cu risc se publică în Monitorul Oficial, așa că firmele pot afla din timp ce reguli li se aplică.",
-      "article": "art. 6 alin. (2)",
-      "quote": "Lista se aprobă prin ordin al președintelui ANSVSA și se publică în Monitorul Oficial.",
+      "text": "Controalele se bazează pe evaluarea riscului, folosind alerte RASFF, istoricul neconformităților și alte date. Actualizarea trimestrială a listei poate concentra verificările asupra produselor problematice.",
+      "article": "art. 5 și art. 6 alin. (1)",
+      "quote": "Evaluarea riscului are la bază:\n\na) notificările RASFF;\n\nb) istoricul de neconformități;",
+      "weight": 3
+    },
+    {
+      "text": "Înregistrarea provenienței, a codului lotului și a buletinului de analiză într-o platformă de control ajută autoritățile să urmărească produsele și să lege rezultatele analizelor de marfa verificată.",
+      "article": "art. 9",
+      "quote": "Operatorii au obligația de a încărca în platforma digitală ANSVSA datele privind:\n\na) proveniența lotului;\n\nb) codul lotului;\n\nc) buletinul de analiză.",
       "weight": 2
     },
     {
-      "text": "Rezultatele analizelor se publică săptămânal, iar oamenii pot vedea ce loturi au fost găsite neconforme.",
-      "article": "art. 11",
+      "text": "ANSVSA răspunde de aplicarea legii și cooperează cu autoritățile fitosanitare, sanitare și vamale. Coordonarea poate ajuta la depistarea loturilor problematice și la verificarea documentelor.",
+      "article": "art. 3 și art. 8",
+      "quote": "ANSVSA cooperează cu Autoritatea Fitosanitară, direcțiile sanitare și autoritățile vamale.",
+      "weight": 2
+    },
+    {
+      "text": "Măsurile trebuie să fie proporționale, nediscriminatorii și justificate prin protejarea sănătății. Aceste limite oferă un reper pentru contestarea controalelor care restrâng nejustificat comerțul.",
+      "article": "art. 4 și art. 6 alin. (4)",
+      "quote": "Măsurile prevăzute în prezenta lege sunt proporționale, nediscriminatorii și se aplică exclusiv în scopul protejării sănătății publice, fără a restricționa în mod nejustificat comerțul.",
+      "weight": 2
+    },
+    {
+      "text": "Lista de risc trebuie publicată în Monitorul Oficial, iar situația loturilor analizate apare săptămânal. Operatorii pot afla cerințele aplicabile, iar publicul poate urmări rezultatele controalelor.",
+      "article": "art. 6 alin. (2) și art. 11",
       "quote": "ANSVSA publică săptămânal situația loturilor analizate, cu mențiunea „Conform” sau „Neconform”.",
       "weight": 2
     },
     {
-      "text": "Lista trebuie să se bazeze doar pe criterii sanitare și nu poate deveni o barieră comercială ascunsă, ceea ce ajută la respectarea regulilor UE.",
-      "article": "art. 6 alin. (4), art. 4",
-      "quote": "Lista nu poate constitui o măsură cu efect echivalent unei restricții cantitative și este fundamentată exclusiv pe criterii sanitare și fitosanitare.",
-      "weight": 2
-    },
-    {
-      "text": "Pentru lipsa analizelor se folosește reținerea oficială deja definită de regulamentul UE, nu o măsură nouă inventată la nivel național.",
-      "article": "art. 7 alin. (3), art. 2 lit. d)",
-      "quote": "Loturile pentru care nu se prezintă buletin de analiză sunt supuse măsurii de reținere oficială.",
-      "weight": 1
-    },
-    {
-      "text": "Costul analizelor îl plătește importatorul care aduce produse cu risc, nu bugetul de stat.",
-      "article": "art. 7 alin. (1)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Datele din platformă trebuie prelucrate conform GDPR, iar ANSVSA trebuie să protejeze informațiile sensibile.",
+      "text": "Prelucrarea datelor trebuie să respecte GDPR, iar ANSVSA trebuie să adopte măsuri de protecție. Aceste obligații limitează riscul folosirii necorespunzătoare a datelor personale din platformă.",
       "article": "art. 10",
-      "quote": "Prelucrarea datelor în cadrul platformei se face în conformitate cu Regulamentul (UE) 2016/679 (GDPR).",
-      "weight": 1
-    },
-    {
-      "text": "ANSVSA trebuie să colaboreze cu autoritatea fitosanitară, direcțiile sanitare și vama, ceea ce poate reduce controalele dublate.",
-      "article": "art. 8",
-      "quote": "ANSVSA cooperează cu Autoritatea Fitosanitară, direcțiile sanitare și autoritățile vamale.",
-      "weight": 1
-    },
-    {
-      "text": "Lista națională de risc se transmite Comisiei Europene, ceea ce permite verificarea ei la nivel european.",
-      "article": "art. 6 alin. (3)",
-      "quote": "Lista se transmite Comisiei Europene conform art. 113 din Regulamentul (UE) 2017/625.",
-      "weight": 1
+      "quote": "Prelucrarea datelor în cadrul platformei se face în conformitate cu Regulamentul (UE) 2016/679 (GDPR). ANSVSA adoptă măsuri pentru protejarea datelor sensibile.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Se poate suspenda „dreptul de import” până la 12 luni, deși acesta nu e o autorizație definită, fără criterii și fără să se spună ce înseamnă „lot neconform”. Abuzul devine ușor.",
+      "text": "Suspendarea „dreptului de import” până la 12 luni nu precizează ce activități sau produse interzice, cine o dispune și cum se stabilește durata. Poate bloca disproporționat întreaga activitate a importatorului.",
       "article": "art. 12 alin. (2)",
       "quote": "Comercializarea unui lot neconform: 70.000–150.000 lei + suspendarea dreptului de import până la 12 luni.",
       "weight": 3
     },
     {
-      "text": "Amenzile nu precizează cine constată și aplică sancțiunea, cine răspunde (importator sau comerciant) și nici nu fac trimitere la legea generală a contravențiilor (OG 2/2001).",
-      "article": "art. 12, art. 3",
-      "quote": "ANSVSA este autoritatea competentă pentru implementarea și verificarea respectării prevederilor prezentei legi",
-      "weight": 3
-    },
-    {
-      "text": "Obligația de încărcare în platformă și amenda pot intra în vigoare la 3 zile de la publicare, înainte ca platforma și normele să existe. Firmele ar fi amendate pentru ceva imposibil.",
-      "article": "art. 9, art. 12 alin. (3), art. 13",
-      "quote": "Operatorii au obligația de a încărca în platforma digitală ANSVSA datele privind:",
-      "weight": 3
-    },
-    {
-      "text": "Nu se spune ce standard ISO se cere, cine prelevează probele, cât timp e valabil buletinul, ce înseamnă „contaminanți” sau dacă analizele deja făcute se recunosc.",
-      "article": "art. 2 lit. e), art. 7",
-      "quote": "determinări efectuate într-un laborator acreditat conform standardelor ISO",
-      "weight": 3
-    },
-    {
-      "text": "Marfa perisabilă poate fi reținută fără termen maxim și fără procedură clară, așa că importatorul riscă să piardă toată marfa fără a avea o cale rapidă de contestare.",
-      "article": "art. 7 alin. (3)",
+      "text": "Reținerea pentru lipsa buletinului nu are termene sau condiții clare de eliberare. Trimiterea la art. 138, despre neconformități constatate, nu clarifică etapa verificărilor; marfa perisabilă poate fi pierdută.",
+      "article": "art. 2 lit. d) și art. 7 alin. (3)",
       "quote": "Loturile pentru care nu se prezintă buletin de analiză sunt supuse măsurii de reținere oficială.",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Lista se schimbă trimestrial prin simplu ordin, fără praguri clare de includere sau scoatere și fără procedură pentru urgențe ori pentru retragerea rapidă a unei încadrări greșite.",
-      "article": "art. 5, art. 6",
+      "text": "Amenzile pot fi excesive pentru abateri minore; „lot neconform” și agenții constatatori sunt insuficient precizați. Lipsa trimiterii la O.G. nr. 2/2001 nu exclude regulile generale despre vinovăție și plata redusă.",
+      "article": "art. 3 și art. 12",
+      "quote": "Neprezentarea buletinului de analiză: amendă 30.000–70.000 lei.\n\n(2) Comercializarea unui lot neconform: 70.000–150.000 lei + suspendarea dreptului de import până la 12 luni.",
+      "weight": 3
+    },
+    {
+      "text": "Nu sunt clare prelevarea probelor, substanțele concrete căutate, cazurile pentru nitrați și analizele acoperite de acreditare. Lotul e definit doar prin documente; buletinul poate să nu reprezinte fidel marfa.",
+      "article": "art. 2 lit. c) și e) și art. 7 alin. (1)–(2)",
+      "quote": "Analiza trebuie să includă cel puțin:\n\na) reziduuri de pesticide;\n\nb) metale grele;\n\nc) contaminanți;\n\nd) nitrați, unde este cazul.",
+      "weight": 3
+    },
+    {
+      "text": "Lista activează obligații și amenzi fără praguri de includere ori eliminare și fără răgaz de conformare. Relația cu lista și controalele UE rămâne neclară, cu risc de selecție arbitrară și cerințe dublate.",
+      "article": "art. 1 și art. 5–7",
       "quote": "ANSVSA elaborează trimestrial lista produselor și țărilor terțe considerate cu risc ridicat.",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Nu există perioadă de tranziție pentru mărfurile deja pe drum când lista se schimbă, deci un lot pornit legal poate fi reținut la sosire.",
-      "article": "art. 6-7",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Controalele suplimentare la import pentru aceste produse sunt deja stabilite la nivel UE (Reg. 2019/1793). Condițiile naționale pot dubla regimul european sau intra în conflict cu el.",
-      "article": "art. 1, art. 7",
-      "quote": "stabilește cadrul național pentru aplicarea măsurilor suplimentare de control oficial asupra fructelor și legumelor provenite din țări terțe",
-      "weight": 2
-    },
-    {
-      "text": "Amenzile ajung la 150.000 lei, peste plafonul general de 100.000 lei, fără justificare și fără diferențiere între firme mici și mari.",
-      "article": "art. 12",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Clauza că legea „se adaptează automat” la schimbarea normelor UE nu are efect juridic și face neclar ce text e în vigoare.",
+      "text": "„Adaptarea automată” nu arată ce dispoziții se schimbă ori ce obligații și amenzi rămân aplicabile. Creează nesiguranță juridică în raport cu cerința de claritate din art. 1 alin. (5) al Constituției.",
       "article": "art. 14",
-      "quote": "Prezenta lege se aplică cu respectarea legislației europene. În cazul modificării normelor UE, prevederile se adaptează automat.",
+      "quote": "În cazul modificării normelor UE, prevederile se adaptează automat.",
+      "weight": 3
+    },
+    {
+      "text": "Normele au doar un termen de elaborare de 60 de zile, fără aprobarea precizată. Lipsesc tranziția până la funcționarea platformei și resursele pentru noile obligații; aplicarea poate deveni imposibilă sau costisitoare.",
+      "article": "art. 8 alin. (2), art. 9, art. 11–13",
+      "quote": "Normele metodologice se elaborează de ANSVSA în termen de 60 de zile.",
       "weight": 2
     },
     {
-      "text": "Nu se spune dacă publicarea include numele firmelor sau dacă un rezultat „Neconform” poate fi contestat înainte de publicare. Există risc de prejudiciu de imagine nejustificat.",
+      "text": "Obligația digitală nu spune clar dacă include și loturile fără risc ridicat sau când trebuie încărcate datele. Nu sunt prevăzute soluții pentru indisponibilitatea platformei, deși încălcarea se sancționează.",
+      "article": "art. 5 alin. (1), art. 9 și art. 12 alin. (3)",
+      "quote": "Operatorii au obligația de a încărca în platforma digitală ANSVSA datele privind:",
+      "weight": 2
+    },
+    {
+      "text": "Raportarea săptămânală nu cere identificarea lotului, indicarea pericolului sau corectarea rezultatelor greșite. Publicul poate primi informații insuficiente pentru a recunoaște și evita produsele riscante.",
       "article": "art. 11",
       "quote": "ANSVSA publică săptămânal situația loturilor analizate, cu mențiunea „Conform” sau „Neconform”.",
       "weight": 2
     },
     {
-      "text": "Expunerea afirmă că nu există costuri bugetare, deși ANSVSA trebuie să construiască și să opereze o platformă nouă și să facă publicări săptămânale.",
-      "article": "expunerea de motive, art. 9, art. 11",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Obligația de raportare digitală vizează generic „operatorii”. Nu e clar dacă privește doar loturile de pe lista de risc sau toate importurile, nici în ce termen se încarcă datele.",
-      "article": "art. 9",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Termenul de 60 de zile pentru norme nu spune de la ce dată curge și prin ce act se aprobă. Obligațiile nu sunt condiționate de apariția normelor.",
-      "article": "art. 13",
-      "quote": "Normele metodologice se elaborează de ANSVSA în termen de 60 de zile.",
-      "weight": 1
-    },
-    {
-      "text": "Trimiterea la art. 113 din Reg. 2017/625 pare greșită, deoarece acel articol privește rapoartele anuale, nu notificarea listelor naționale. Calea de comunicare cu Comisia rămâne neclară.",
+      "text": "Art. 113 din Regulamentul (UE) 2017/625 privește rapoartele anuale, nu notificarea listelor trimestriale. Trimiterea greșită lasă neclară procedura de transmitere a listei către Comisia Europeană.",
       "article": "art. 6 alin. (3)",
       "quote": "Lista se transmite Comisiei Europene conform art. 113 din Regulamentul (UE) 2017/625.",
       "weight": 1
@@ -163,7 +121,9 @@
   ],
   "fix": null,
   "quotes": {
-    "checked": 21,
-    "verified": 20
+    "checked": 17,
+    "verified": 17,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

@@ -1,82 +1,79 @@
 {
   "slug": "plx-706-2026",
   "billId": "PL-x 706/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:33:09.307Z",
-  "inputHash": "1ad0bc1bd65b",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:39:03.262Z",
+  "inputHash": "a18ce21c86b5",
   "riskScore": 3.3,
-  "summary": "O măsură de siguranță utilă pentru trotinete, scrisă neglijent: o extinde fără temei la „biciclete electrice” nedefinite și cere o cască „omologată” fără să spună după ce reguli.",
+  "input": {
+    "textChars": 1095,
+    "memoChars": 7499,
+    "baseline": {
+      "file": "data/baseline/plx-706-2026.json",
+      "key": "81c9e22783aee155",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură utilă de siguranță pentru trotinete electrice, dar redactată neclar la tipul de cască și la bicicletele electrice.",
   "good": [
     {
-      "text": "Casca devine obligatorie pentru toți cei care conduc trotinete electrice, la orice vârstă. Asta poate reduce rănile grave la cap, cele mai frecvente cauze de deces și invaliditate.",
-      "article": "art. unic (art. 70 alin. (4) teza a II-a)",
+      "text": "Extinde obligația purtării căștii la toți conducătorii de trotinete electrice, nu doar la cei sub 16 ani ca acum, reducând riscul de lovituri grave la cap și decese în trafic.",
+      "article": "art. unic, art. 70 alin. (4)",
       "quote": "Pentru conducătorii de trotinete electrice și biciclete electrice, purtarea căștii de protecție, omologată și fixată corespunzător, este obligatorie indiferent de vârstă",
+      "lawQuote": "Casca de protecție este obligatorie pentru conducătorii de biciclete și trotinete electrice a căror vârstă este sub 16 ani",
       "weight": 3
     },
     {
-      "text": "Casca trebuie purtată și prinsă corect pe cap, nu doar avută la tine sau pusă fără să fie fixată. Asta face regula utilă în practică.",
-      "article": "art. unic (art. 70 alin. (4) teza a II-a)",
+      "text": "Introduce cerința nouă ca casca să fie fixată corespunzător, nu doar așezată pe cap, ceea ce o face cu adevărat utilă în cazul unei căzături sau al unui impact.",
+      "article": "art. unic, art. 70 alin. (4)",
       "quote": "purtarea căștii de protecție, omologată și fixată corespunzător, este obligatorie indiferent de vârstă",
       "weight": 2
-    },
-    {
-      "text": "Se păstrează obligația existentă ca bicicliștii sub 16 ani să poarte cască în trafic, deci copiii rămân protejați ca până acum.",
-      "article": "art. unic (art. 70 alin. (4) teza I)",
-      "quote": "Casca de protecție este obligatorie pentru conducătorii de biciclete cu vârsta sub 16 ani, atunci când se deplasează pe partea carosabilă",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Termenul „biciclete electrice” nu e definit. Nu se știe dacă intră și bicicletele cu pedalare asistată, pe care legea le tratează ca biciclete obișnuite, deci teza I contrazice teza a II-a.",
-      "article": "art. unic (art. 70 alin. (4) teza a II-a)",
-      "quote": "Pentru conducătorii de trotinete electrice și biciclete electrice, purtarea căștii de protecție",
+      "text": "Cere cască „omologată”, termen specific căștilor moto, deși căștile de trotinetă și bicicletă au doar certificare europeană CE. Fără standard indicat, polițiștii pot amenda și căști obișnuite conforme.",
+      "article": "art. unic, art. 70 alin. (4)",
+      "quote": "purtarea căștii de protecție, omologată și fixată corespunzător, este obligatorie indiferent de vârstă",
       "weight": 3
     },
     {
-      "text": "Căștile de bicicletă sau trotinetă nu au omologare rutieră, ci marcaj CE după reguli UE. Cuvântul „omologată” e neclar și poate fi citit ca obligația de a purta cască de motocicletă.",
-      "article": "art. unic (art. 70 alin. (4) teza a II-a)",
-      "quote": "purtarea căștii de protecție, omologată și fixată corespunzător",
+      "text": "Include „bicicletele electrice”, deși legea rutieră nu definește termenul și motivarea promite că nu atinge bicicletele. Nu e clar dacă vizează și bicicletele cu pedalare asistată, tratate în UE ca biciclete obișnuite.",
+      "article": "art. unic, art. 70 alin. (4)",
+      "quote": "Pentru conducătorii de trotinete electrice și biciclete electrice, purtarea căștii de protecție, omologată și fixată corespunzător, este obligatorie",
+      "lawQuote": "Casca de protecție este obligatorie pentru conducătorii de biciclete și trotinete electrice a căror vârstă este sub 16 ani",
       "weight": 3
     },
     {
-      "text": "Expunerea de motive spune că bicicletele nu sunt vizate și aduce date doar despre trotinete, dar textul include și bicicletele electrice. Extinderea nu e justificată deloc.",
-      "article": "art. unic (art. 70 alin. (4) teza a II-a)",
-      "quote": "trotinete electrice și biciclete electrice, purtarea căștii de protecție, omologată și fixată corespunzător, este obligatorie",
+      "text": "Extinde obligația de la „partea carosabilă” la toate „drumurile publice”, deci casca devine obligatorie și pe pistele separate de mașini, unde riscul e mult mai mic, spre deosebire de bicicletele clasice.",
+      "article": "art. unic, art. 70 alin. (4)",
+      "quote": "este obligatorie indiferent de vârstă, atunci când se deplasează pe drumurile publice.",
+      "lawQuote": "a căror vârstă este sub 16 ani, atunci când se deplasează pe partea carosabilă.",
       "weight": 2
     },
     {
-      "text": "Pentru vehiculele electrice, casca e cerută pe toate drumurile publice, inclusiv pe piste. Pentru copiii pe bicicletă e cerută doar pe carosabil, deci aceeași alee are reguli incoerente.",
-      "article": "art. unic (art. 70 alin. (4))",
-      "quote": "este obligatorie indiferent de vârstă, atunci când se deplasează pe drumurile publice",
+      "text": "Nu prevede niciun termen de tranziție, așa că obligația intră în vigoare la 3 zile de la publicare, fără timp de adaptare pentru utilizatori, curieri și serviciile de închiriere de trotinete.",
+      "article": "art. unic",
+      "quote": null,
       "weight": 2
-    },
-    {
-      "text": "Inițiatorii spun că nu vor să amendeze pe nimeni, dar orice obligație din Codul rutier încălcată poate fi sancționată cu amenzile existente. Textul nu clarifică asta.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Nu există perioadă de tranziție. Utilizatorii, firmele de închiriere și curierii trebuie să se conformeze imediat după intrarea în vigoare.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminați „biciclete electrice” sau definiți-le prin trimitere la OUG 195/2002, și înlocuiți „omologată” cu „conformă cerințelor europene aplicabile (marcaj CE)”.",
+    "text": "Înlocuirea cerinței de cască „omologată” cu cască conformă standardelor europene (marcaj CE) și eliminarea ori definirea clară a „bicicletelor electrice” ar face legea clară și aplicabilă.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

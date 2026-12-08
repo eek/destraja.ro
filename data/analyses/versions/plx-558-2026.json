@@ -1,22 +1,28 @@
 {
   "slug": "plx-558-2026",
   "billId": "PL-x 558/2026",
-  "updatedAt": "2026-10-29T13:06:52.141Z",
+  "updatedAt": "2026-12-02T12:21:35.098Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L342FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Fără impozit pe casă dacă nu ai apă, canalizare sau gaze",
-      "summaryTlDr": "O scutire ușor de vândut, dar scrisă atât de vag încât fiecare primărie o poate aplica altfel. E plătită din bugetele exact ale comunelor care n-au bani de rețele. Se poate apăra doar dacă e limitată la casa de domiciliu și are o dovadă simplă, o dată de încetare și compensare de la stat.",
+      "plainTitle": "Fără impozit pe casă dacă nu ai apă, canalizare sau gaze la rețea",
+      "summaryTlDr": "Scutirea sună bine, dar e scrisă în grabă. Nu spune dacă ajunge lipsa unei singure rețele, se aplică oricărei clădiri a unei persoane fizice, nu doar locuinței, și scade încasările tocmai ale comunelor care n-au rețele. În plus, litera q) pe care o introduce există deja în lege.",
       "scores": {
         "agy": 6,
-        "claude": 4,
+        "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Fără impozit pe clădiri dacă nu ai apă, canalizare sau gaze",
-      "summaryTlDr": "Ideea are logică socială, dar textul e atât de vag încât poate scuti de impozit și vile sau case de vacanță din zone fără gaze. Nota de plată o achită comunele sărace, care ar trebui tocmai să construiască rețelele. Merită salvată doar dacă e țintită pe locuința de domiciliu și compensată de la bugetul de stat.",
+      "plainTitle": "Fără impozit pe casă dacă nu ai apă, canalizare sau gaze de la rețeaua publică",
+      "summaryTlDr": "Intenția socială e legitimă, dar textul e foarte larg și prost redactat: o singură lipsă dintre apă, canalizare sau gaze ajunge pentru scutire totală. Asta ar acoperi o mare parte din locuințele rurale, inclusiv casele de vacanță și proprietățile multiple. Primăriile ar pierde venituri fără nicio compensare, iar numerotarea intră în coliziune cu literele q) și r), deja existente.",
       "scores": {
         "agy": 6,
         "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,50 +47,60 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit textul inițial, fără nicio modificare de fond",
-      "summary": "Senatul nu a votat proiectul, care s-a considerat adoptat tacit în forma inițiatorului, cu text identic. Problemele rămân: scutirea e neclară, nu se limitează la locuința de domiciliu și lasă primăriile fără bani, fără compensare.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițială; scutirea largă de impozit pe clădiri rămâne neschimbată",
+      "summary": "Textul scutirii a rămas identic. Senatul l-a adoptat tacit, fără dezbatere, deci problemele inițiale rămân: litera q) există deja, scutirea e foarte largă, nu e limitată la locuința de domiciliu și termenii nu sunt definiți.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nu e clar dacă scutirea cere lipsa unei singure rețele sau a tuturor trei",
+            "text": "Lit. q) există deja; noua literă dublează sau înlocuiește scutirea pentru servicii sociale",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "„Acces la infrastructură” nedefinit; ar putea scuti și pe cine refuză racordarea",
+            "text": "Conjuncția „ori”: lipsa unei singure rețele, de exemplu gaze, aduce scutirea",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Scutirea nu se limitează la domiciliu: scapă și case de vacanță, vile, spații închiriate",
+            "text": "Scutirea nu se limitează la domiciliu: include case de vacanță, clădiri închiriate, spații comerciale",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Scutire obligatorie; consiliul local nu poate refuza, deși pierde venit propriu",
+            "text": "„Acces la infrastructură” nedefinit: rețea pe stradă sau branșament efectiv",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Fără estimare de cost și fără compensare; comunele rurale sărace pierd cel mai mult",
+            "text": "Fără plafon ori limită a numărului de clădiri scutite per proprietar",
             "major": true,
-            "article": null
+            "article": "art. 1"
           },
           {
-            "text": "Nu se spune cine eliberează dovada lipsei rețelelor",
+            "text": "Nu se știe cine atestă lipsa accesului și cum se face dovada",
             "major": false,
             "article": "art. 1"
+          },
+          {
+            "text": "Lipsesc data de referință și regula de încetare după racordarea rețelei",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Adoptat tacit de Senat, fără corectarea erorilor de numerotare și formulare",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Scutește de impozit clădirile persoanelor fizice fără apă, canalizare sau gaze",
+            "text": "Scutește de impozit clădirile persoanelor fizice fără acces la utilități publice",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Se aplică de la 1 ianuarie a anului următor, la început de an fiscal",
+            "text": "Intrarea în vigoare la 1 ianuarie următor dă timp primăriilor să se pregătească",
             "major": false,
             "article": "art. 2"
           }
@@ -90,13 +108,19 @@
         "partial": false
       },
       "diff": {
-        "added": 4,
-        "removed": 4,
-        "same": 0
+        "added": 5,
+        "removed": 5,
+        "same": 0.17
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:05:10.788Z"
+      "schema": 4,
+      "basis": {
+        "a": "816fda8ea8938a68",
+        "b": "0dfa71cc6c068d23",
+        "findings": "4adc466d47f30e64",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:21:35.098Z"
     }
   ]
 }

@@ -1,189 +1,163 @@
 {
   "slug": "plx-489-2026",
   "billId": "PL-x 489/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:44:25.267Z",
-  "inputHash": "88f912b17068",
-  "riskScore": 3.3,
-  "summary": "O lege necesară și în mare parte bună, slăbită de scăderea pedepsei pentru deținere și distribuire, de o obligație de denunț prea largă și de excepții pentru adolescenți prost croite.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:12:43.373Z",
+  "inputHash": "fe212cab693e",
+  "riskScore": 4,
+  "input": {
+    "textChars": 8856,
+    "memoChars": 21075,
+    "baseline": {
+      "file": "data/baseline/plx-489-2026.json",
+      "key": "e0bd73df01700e66",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul reproduce regimul deja în vigoare: păstrează protecții importante împotriva exploatării copiilor, dar și excepții incoerente pentru adolescenți și câteva incriminări insuficient delimitate.",
   "good": [
     {
-      "text": "Producerea de materiale cu abuz sexual asupra copiilor urcă la 5-12 ani. Se corectează anomalia în care cererea era pedepsită mai aspru decât producerea efectivă.",
-      "article": "art. I pct. 2 (art. 374 alin. (3))",
+      "text": "Menține sancționarea circuitului materialelor abuzive, inclusiv tentativa, și pedepse mai mari pentru producere și exploatarea în spectacole decât pentru deținere ori solicitare.",
+      "article": "art. I pct. 2, art. 374 alin. (1)–(7) și (15)",
       "quote": "Pedeapsa este închisoarea de la 5 la 12 ani și interzicerea exercitării unor drepturi în cazul producerii, în orice mod, de materiale ce conțin abuzuri sexuale asupra minorilor",
+      "lawQuote": "Pedeapsa este închisoarea de la 5 la 12 ani și interzicerea exercitării unor drepturi în cazul producerii, în orice mod, de materiale ce conțin abuzuri sexuale asupra minorilor",
       "weight": 3
     },
     {
-      "text": "Adolescenții apropiați ca vârstă (cel mult 3 ani diferență) care schimbă între ei imagini proprii, fără să le dea mai departe, nu mai sunt tratați ca infractori.",
-      "article": "art. I pct. 2 (art. 374 alin. (11) lit. b))",
-      "quote": "producerea, deținerea, stocarea, precum și transmiterea de către un minor către un alt minor, cu acordul acestuia, a unor materiale ce conțin abuzuri sexuale asupra minorilor",
+      "text": "Menține agravarea pedepselor pentru abuzul de funcție, familie, conviețuire, autoritate ori vulnerabilitate și pentru vătămarea copilului, protejând victimele aflate în relații de dependență.",
+      "article": "art. I pct. 2, art. 374 alin. (8) lit. a)–d)",
+      "quote": "de către o persoană în a cărei îngrijire, ocrotire, educare, pază sau tratament se afla minorul sau care a abuzat de poziția sa recunoscută de încredere sau de autoritate asupra minorului",
+      "lawQuote": "de către o persoană în a cărei îngrijire, ocrotire, educare, pază sau tratament se afla minorul sau care a abuzat de poziția sa recunoscută de încredere sau de autoritate asupra minorului",
       "weight": 3
     },
     {
-      "text": "Un minor care își face și păstrează imagini proprii, fără să le arate altora, nu mai comite infracțiune. Se evită pedepsirea copilului pentru propriul corp.",
-      "article": "art. I pct. 2 (art. 374 alin. (10))",
-      "quote": "Nu constituie infracțiune producerea, deținerea sau stocarea de materiale ce conțin abuzuri sexuale asupra minorilor dacă acestea înfățișează exclusiv pe făptuitor",
+      "text": "Menține excluderea infracțiunii pentru imaginile exclusiv proprii păstrate privat și nepedepsirea unor schimburi consensuale între minori la cel mult trei ani diferență, limitând incriminarea intimității lor.",
+      "article": "art. I pct. 2, art. 374 alin. (10)–(11)",
+      "quote": "Nu constituie infracțiune producerea, deținerea sau stocarea de materiale ce conțin abuzuri sexuale asupra minorilor dacă acestea înfățișează exclusiv pe făptuitor și nu sunt destinate distribuirii, expunerii, promovării ori punerii la dispoziția altor persoane.",
+      "lawQuote": "Nu constituie infracțiune producerea, deținerea sau stocarea de materiale ce conțin abuzuri sexuale asupra minorilor dacă acestea înfățișează exclusiv pe făptuitor și nu sunt destinate distribuirii, expunerii, promovării ori punerii la dispoziția altor persoane.",
+      "weight": 3
+    },
+    {
+      "text": "Menține includerea expresă a materialelor generate prin AI și a simulărilor credibile de minori, împiedicând evitarea incriminării prin invocarea originii artificiale a imaginilor.",
+      "article": "art. I pct. 2, art. 374 alin. (13)",
+      "quote": "orice material, inclusiv generat cu ajutorul sistemelor de inteligență artificială",
+      "lawQuote": "orice material, inclusiv generat cu ajutorul sistemelor de inteligență artificială",
       "weight": 2
     },
     {
-      "text": "Se pedepsesc ghidurile, manualele și programele făcute anume pentru abuz (1-5 ani). Condiția „concepute sau adaptate” lasă în afară instrumentele AI de uz general.",
-      "article": "art. I pct. 2 (art. 374 alin. (9))",
+      "text": "Menține sancționarea instrumentelor și instrucțiunilor destinate comiterii faptelor, permițând intervenția asupra pregătirii abuzurilor; instrumentele AI obișnuite nu sunt interzise generic.",
+      "article": "art. I pct. 2, art. 374 alin. (9)",
       "quote": "de programe informatice, manuale, ghiduri, instrucțiuni ori alte asemenea materiale, concepute sau adaptate în scopul comiterii faptelor prevăzute la alin. (1)-(7)",
+      "lawQuote": "de programe informatice, manuale, ghiduri, instrucțiuni ori alte asemenea materiale, concepute sau adaptate în scopul comiterii faptelor prevăzute la alin. (1)-(7)",
       "weight": 2
     },
     {
-      "text": "Definiția spune explicit că intră și materialele generate cu inteligență artificială. Astfel se închide o posibilă portiță de apărare.",
-      "article": "art. I pct. 2 (art. 374 alin. (13))",
-      "quote": "Prin materiale ce conțin abuzuri sexuale asupra minorilor se înțelege orice material, inclusiv generat cu ajutorul sistemelor de inteligență artificială",
+      "text": "Menține acoperirea accesării prin orice mijloc și a spectacolelor transmise unui singur destinatar, astfel încât abuzurile din conversații private nu scapă doar fiindcă nu sunt publice.",
+      "article": "art. I pct. 2, art. 374 alin. (4)–(6) și (14)",
+      "quote": "expunerea în direct destinată uneia sau mai multor persoane, inclusiv printr-un sistem informatic sau prin orice alte mijloace de comunicare bazate pe servicii de comunicații electronice",
+      "lawQuote": "expunerea în direct destinată uneia sau mai multor persoane, inclusiv printr-un sistem informatic sau prin orice alte mijloace de comunicare bazate pe servicii de comunicații electronice",
       "weight": 2
     },
     {
-      "text": "Pedepsele cresc cu o treime când abuzatorul este rudă, îngrijitor, profesor, funcționar sau recidivist ori când copilul este rănit sau vulnerabil.",
-      "article": "art. I pct. 2 (art. 374 alin. (8))",
-      "quote": "de către o persoană în a cărei îngrijire, ocrotire, educare, pază sau tratament se afla minorul",
+      "text": "Menține obligația sesizării rapide a autorităților despre materialele abuzive, favorizând identificarea victimelor; excepțiile existente pentru familie și denunțarea ulterioară rămân aplicabile.",
+      "article": "art. I pct. 1, art. 266 alin. (1¹), raportat la alin. (2)–(3)",
+      "quote": "precum și de operațiuni cu materiale ce conțin abuzuri sexuale asupra minorilor, nu înștiințează de îndată autoritățile",
+      "lawQuote": "Nu se pedepsește persoana care, înainte de punerea în mișcare a acțiunii penale împotriva unei persoane pentru săvârșirea faptei nedenunțate, încunoștințează autoritățile competente despre aceasta",
       "weight": 2
     },
     {
-      "text": "Recrutarea sau constrângerea unui copil pentru spectacole sexuale în direct și câștigul din ele se pedepsesc cu 5-12 ani, la nivelul faptelor celor mai grave.",
-      "article": "art. I pct. 2 (art. 374 alin. (4))",
-      "quote": "Îndemnarea, recrutarea sau constrângerea unui minor în scopul participării lui în cadrul unui spectacol ce conține abuzuri sexuale asupra minorilor",
+      "text": "Menține confiscarea instrumentelor folosite și a câștigurilor din spectacole abuzive, inclusiv prin echivalent, reducând resursele exploatării; garanțiile generale ale confiscării continuă să se aplice.",
+      "article": "art. I pct. 2, art. 374 alin. (12)",
+      "quote": "precum și foloasele obținute de pe urma unui spectacol ce conține abuzuri sexuale asupra minorilor ori din exploatarea unui minor pentru realizarea unor asemenea spectacole sunt supuse confiscării",
+      "lawQuote": "precum și foloasele obținute de pe urma unui spectacol ce conține abuzuri sexuale asupra minorilor ori din exploatarea unui minor pentru realizarea unor asemenea spectacole sunt supuse confiscării",
       "weight": 2
     },
     {
-      "text": "Cine află de materiale cu abuz asupra copiilor trebuie să anunțe autoritățile. Asta ajută la descoperirea victimelor, dar formularea are probleme (vezi lista de probleme).",
-      "article": "art. I pct. 1 (art. 266 alin. (1¹))",
-      "quote": "precum și de operațiuni cu materiale ce conțin abuzuri sexuale asupra minorilor, nu înștiințează de îndată autoritățile se pedepsește cu închisoare de la 6 luni la 2 ani",
-      "weight": 1
-    },
-    {
-      "text": "„Pornografie infantilă” este înlocuită cu „abuzuri sexuale asupra minorilor”, ca în standardele UE. Trimiterile din alte legi sunt actualizate automat.",
-      "article": "art. II și art. III",
-      "quote": "se face trimitere la infracțiunea de pornografie infantilă, trimiterea se consideră făcută la infracțiunea de operațiuni cu materiale ce conțin abuzuri sexuale asupra minorilor",
-      "weight": 1
-    },
-    {
-      "text": "Banii și echipamentele folosite la abuz se confiscă. Dacă nu mai există, se confiscă o valoare echivalentă.",
-      "article": "art. I pct. 2 (art. 374 alin. (12))",
-      "quote": "sunt supuse confiscării, iar când acestea nu se mai găsesc, se dispune confiscarea prin echivalent",
-      "weight": 1
-    },
-    {
-      "text": "Transmisiile live online cu abuz asupra copiilor sunt definite clar, iar vizionarea lor se pedepsește la fel ca deținerea.",
-      "article": "art. I pct. 2 (art. 374 alin. (5), (14))",
-      "quote": "se înțelege expunerea în direct destinată uneia sau mai multor persoane, inclusiv printr-un sistem informatic",
-      "weight": 1
-    },
-    {
-      "text": "Accesarea online a acestor materiale rămâne infracțiune (1-5 ani), chiar fără descărcare.",
-      "article": "art. I pct. 2 (art. 374 alin. (6))",
-      "quote": "Accesarea, fără drept, de materiale ce conțin abuzuri sexuale asupra minorilor, prin orice mijloace, inclusiv printr-un sistem informatic",
+      "text": "Păstrează corespondența dintre vechea denumire, noile definiții și trimiterile din celelalte legi, evitând pierderea aplicabilității acestora din cauza schimbării terminologiei și numerotării.",
+      "article": "art. II–III",
+      "quote": "trimiterea se consideră făcută la infracțiunea de operațiuni cu materiale ce conțin abuzuri sexuale asupra minorilor.",
+      "lawQuote": "trimiterea se consideră făcută la infracțiunea de operațiuni cu materiale ce conțin abuzuri sexuale asupra minorilor.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Deținerea, procurarea și distribuirea scad la 2-7 ani. Potrivit Expunerii, erau înainte în forma pedepsită cu 3-10 ani. Fiind lege mai blândă, scăderea se aplică și dosarelor în curs și condamnaților.",
-      "article": "art. I pct. 2 (art. 374 alin. (1))",
-      "quote": "operațiuni de procurare, deținere, stocare, distribuire, precum și punere la dispoziție de materiale ce conțin abuzuri sexuale asupra minorilor se pedepsește cu închisoarea de la 2 la 7 ani",
-      "weight": 3
-    },
-    {
-      "text": "Cererea de imagini adresată unui copil (grooming) scade de la 5-12 la 3-10 ani, conform Expunerii. Scăderea e logică, dar se aplică automat și cazurilor deja judecate.",
-      "article": "art. I pct. 2 (art. 374 alin. (7))",
-      "quote": "Fapta unei persoane de a solicita unui minor să înregistreze, să producă, să distribuie, să expună, să promoveze sau să transmită prin orice mijloace",
-      "weight": 2
-    },
-    {
-      "text": "Un copil de 15 ani care trimite o poză proprie adultului care i-a cerut-o nu e scutit. Formal, comite „distribuire” pedepsită cu 2-7 ani, deși e victimă.",
-      "article": "art. I pct. 2 (art. 374 alin. (1), (10), (11))",
-      "quote": "dacă acestea înfățișează exclusiv pe făptuitor și nu sunt destinate distribuirii, expunerii, promovării ori punerii la dispoziția altor persoane",
-      "weight": 3
-    },
-    {
-      "text": "Obligația de denunț acoperă orice operațiune, inclusiv schimburile scutite între adolescenți. Profesori, colegi peste 14 ani sau chiar victima riscă 6 luni-2 ani dacă tac.",
-      "article": "art. I pct. 1 (art. 266 alin. (1¹))",
-      "quote": "Fapta persoanei care, luând cunoștință de comiterea unei fapte prevăzute de legea penală",
-      "weight": 3
-    },
-    {
-      "text": "Un tânăr de 18 ani cu partener de 17 ani, într-o relație legală, nu are nicio excepție: dacă cere o poză riscă 3-10 ani, dacă o păstrează 2-7 ani.",
-      "article": "art. I pct. 2 (art. 374 alin. (11) lit. a))",
-      "quote": "fapta prevăzută la alin. (7), săvârșită de un minor, dacă diferența de vârstă dintre făptuitor și minorul căruia i se adresează solicitarea nu depășește 3 ani",
-      "weight": 2
-    },
-    {
-      "text": "Destinatarul e protejat doar cât e minor. Când împlinește 18 ani, aceeași poză primită legal devine deținere pedepsită, fără termen de ștergere.",
-      "article": "art. I pct. 2 (art. 374 alin. (11) lit. c))",
-      "quote": "deținerea sau stocarea de către minorul destinatar al materialelor prevăzute la lit.b), dacă acesta nu le distribuie",
-      "weight": 2
-    },
-    {
-      "text": "Excepția cere doar acordul destinatarului. Nu cere clar acordul tuturor celor din imagine și nici lipsa constrângerii sau a abuzului între minori.",
-      "article": "art. I pct. 2 (art. 374 alin. (11) lit. b))",
+      "text": "Menține excepții fără excluderea expresă a constrângerii sau exploatării; la schimbul de materiale cere acordul destinatarului, fără a cere clar consimțământul liber al tuturor celor reprezentați.",
+      "article": "art. I pct. 2, art. 374 alin. (11) lit. a)–b)",
       "quote": "transmiterea de către un minor către un alt minor, cu acordul acestuia",
-      "weight": 2
+      "lawQuote": "transmiterea de către un minor către un alt minor, cu acordul acestuia",
+      "weight": 3
     },
     {
-      "text": "Excepțiile nu au o vârstă minimă. Ele acoperă și copii foarte mici, sub vârsta consimțământului sexual, fără nicio verificare a maturității sau a lipsei manipulării.",
-      "article": "art. I pct. 2 (art. 374 alin. (11))",
-      "quote": "iar diferența de vârstă dintre minori nu depășește 3 ani",
-      "weight": 2
+      "text": "Menține contradicția: solicitantul minor poate răspunde dacă poza cerută este produsă, chiar când producerea și schimbul sunt exceptate; i se aplică regimul minorității, nu automat închisoarea de 3–10 ani.",
+      "article": "art. I pct. 2, art. 374 alin. (7), (10) și (11) lit. a)–c)",
+      "quote": "iar aceasta nu a fost urmată de producerea, distribuirea, expunerea, promovarea ori punerea materialelor la dispoziția altor persoane",
+      "lawQuote": "iar aceasta nu a fost urmată de producerea, distribuirea, expunerea, promovarea ori punerea materialelor la dispoziția altor persoane",
+      "weight": 3
     },
     {
-      "text": "Pedeapsa crește pentru cine „a mai comis anterior” o faptă similară. Textul nu cere o condamnare definitivă, ceea ce intră în conflict cu prezumția de nevinovăție.",
-      "article": "art. I pct. 2 (art. 374 alin. (8) lit. e))",
-      "quote": "de către o persoană care a mai comis anterior o infracțiune contra libertății și integrității sexuale asupra unui minor",
-      "weight": 2
-    },
-    {
-      "text": "Intră în definiție și adulții prezentați „drept un minor”, fără condiția de credibilitate. Poate prinde conținut legal cu actori adulți și lasă loc de interpretări.",
-      "article": "art. I pct. 2 (art. 374 alin. (13))",
-      "quote": "orice material, inclusiv generat cu ajutorul sistemelor de inteligență artificială, care prezintă un minor ori o persoană majoră drept un minor, având un comportament sexual explicit",
-      "weight": 2
-    },
-    {
-      "text": "„De îndată” nu e definit. Nu e clar nici dacă raportarea către platformă sau către o linie de semnalare (ex. moderatori, ONG-uri) îndeplinește obligația.",
-      "article": "art. I pct. 1 (art. 266 alin. (1¹))",
-      "quote": "nu înștiințează de îndată autoritățile se pedepsește cu închisoare de la 6 luni la 2 ani",
-      "weight": 1
-    },
-    {
-      "text": "Finalul frazei despre „reprezentarea organelor genitale” e prost legat. Se poate citi ca o faptă separată, fără legătură cu cererea adresată minorului.",
-      "article": "art. I pct. 2 (art. 374 alin. (7))",
-      "quote": "precum și orice reprezentare a organelor genitale ale unui minor cu scop sexual se pedepsește cu închisoare de la 3 la 10 ani",
-      "weight": 1
-    },
-    {
-      "text": "„Fără drept” nu e explicat. Cercetătorii în securitate, firmele care testează filtre și instituțiile care gestionează baze de date de detecție nu au o excepție clară.",
-      "article": "art. I pct. 2 (art. 374 alin. (9))",
-      "quote": "Producerea, deținerea, stocarea, procurarea, expunerea, promovarea, distribuirea, precum și punerea la dispoziție, fără drept, în orice mod",
-      "weight": 1
-    },
-    {
-      "text": "Se confiscă orice echipament „utilizat”, fără o protecție scrisă aici pentru proprietarii de bună-credință (ex. familie, angajator, serviciu online).",
-      "article": "art. I pct. 2 (art. 374 alin. (12))",
+      "text": "Menține simpla nepedepsire a schimbului consensual, nu excluderea infracțiunii: terții pot rămâne obligați să sesizeze autoritățile, iar confiscarea telefoanelor rămâne posibilă în condițiile generale.",
+      "article": "art. I pct. 1–2, art. 266 alin. (1¹) și art. 374 alin. (10)–(12)",
       "quote": "Echipamentele, mijloacele, materialele și instrumentele adaptate sau utilizate pentru săvârșirea ori facilitarea comiterii faptelor prevăzute la alin. (1)-(7) și alin. (9)",
-      "weight": 1
+      "lawQuote": "Fapta persoanei care, luând cunoștință de comiterea unei fapte prevăzute de legea penală",
+      "weight": 3
     },
     {
-      "text": "Tentativa se pedepsește pentru toate formele, inclusiv accesarea și vizionarea, unde granița dintre încercare și faptă e greu de stabilit.",
-      "article": "art. I pct. 2 (art. 374 alin. (15))",
-      "quote": null,
-      "weight": 1
+      "text": "Menține protecția doar între doi minori: partenerul de 18 ani poate răspunde pentru fotografia celui de 17 ani, iar păstrarea după majorat a imaginilor primite anterior nu este protejată expres.",
+      "article": "art. I pct. 2, art. 374 alin. (1), (10) și (11) lit. b)–c)",
+      "quote": "transmiterea de către un minor către un alt minor, cu acordul acestuia",
+      "lawQuote": "deținerea sau stocarea de către minorul destinatar a materialelor prevăzute la lit. b)",
+      "weight": 3
+    },
+    {
+      "text": "Menține scutiri pentru materiale, fără o scutire expresă pentru spectacole: o interacțiune sexuală video în direct între adolescenți poate fi pedepsibilă, deși schimbul privat de imagini este nepedepsit.",
+      "article": "art. I pct. 2, art. 374 alin. (4)–(5), (11) și (14)",
+      "quote": "Cu pedeapsa prevăzută la alin. (1) se sancționează și vizionarea de spectacole ce conțin abuzuri sexuale asupra minorilor.",
+      "lawQuote": "Cu pedeapsa prevăzută la alin. (1) se sancționează și vizionarea de spectacole ce conțin abuzuri sexuale asupra minorilor.",
+      "weight": 2
+    },
+    {
+      "text": "Menține includerea adulților prezentați drept minori fără un criteriu clar de aparență realistă; definiția poate cuprinde jocuri de rol între adulți, chiar fără implicarea unui copil.",
+      "article": "art. I pct. 2, art. 374 alin. (13), raportat la alin. (1)–(3)",
+      "quote": "care prezintă un minor ori o persoană majoră drept un minor, având un comportament sexual explicit",
+      "lawQuote": "care prezintă un minor ori o persoană majoră drept un minor, având un comportament sexual explicit",
+      "weight": 2
+    },
+    {
+      "text": "Menține agravarea pentru o infracțiune comisă anterior, fără a cere expres condamnare definitivă sau a clarifica raportul cu recidiva; stabilirea antecedentului și cumularea agravărilor rămân insuficient previzibile.",
+      "article": "art. I pct. 2, art. 374 alin. (8) lit. e)",
+      "quote": "de către o persoană care a mai comis anterior o infracțiune contra libertății și integrității sexuale asupra unui minor",
+      "lawQuote": "de către o persoană care a mai comis anterior o infracțiune contra libertății și integrității sexuale asupra unui minor",
+      "weight": 2
+    },
+    {
+      "text": "Menține termeni largi pentru instrumentele interzise; destinația infracțională și cerința «fără drept» limitează incriminarea, dar delimitarea cercetării, investigării și prevenirii legitime merită precizată.",
+      "article": "art. I pct. 2, art. 374 alin. (9)",
+      "quote": "de programe informatice, manuale, ghiduri, instrucțiuni ori alte asemenea materiale, concepute sau adaptate în scopul comiterii faptelor prevăzute la alin. (1)-(7)",
+      "lawQuote": "de programe informatice, manuale, ghiduri, instrucțiuni ori alte asemenea materiale, concepute sau adaptate în scopul comiterii faptelor prevăzute la alin. (1)-(7)",
+      "weight": 2
     }
   ],
   "fix": {
-    "text": "Păstrează 3-10 ani la alin. (1) și limitează art. 266 la faptele pedepsibile, scutind expres minorii-victimă și conduitele din alin. (10)-(11).",
+    "text": "Rescrieți alin. (11) ca excludere penală pentru interacțiuni private, liber consimțite și neexploatatoare între persoane apropiate ca vârstă, inclusiv în direct și la majoratul uneia, și precizați aparența realistă de minor la alin. (13).",
     "removes": [
       0,
-      3
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 3.5
+    "scoreAfter": 3
   },
   "quotes": {
-    "checked": 26,
-    "verified": 26
+    "checked": 17,
+    "verified": 17,
+    "lawChecked": 17,
+    "lawVerified": 17
   }
 }

@@ -1,45 +1,51 @@
 {
   "slug": "plx-134-2026",
   "billId": "Pl-x 134/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:57:00.374Z",
-  "inputHash": "48bdf2a4cb4d",
-  "riskScore": 5.3,
-  "summary": "O idee utilă, legalizarea campării controlate în Deltă, redactată neglijent: taxă fără limite, plătitori neclari, plată doar electronică și sancțiuni vagi, cu probleme în aproape fiecare articol.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:12:08.397Z",
+  "inputHash": "4d3e7de531c0",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 2621,
+    "memoChars": 2300,
+    "baseline": "no-acts"
+  },
+  "summary": "Un proiect cu măsuri utile pentru mediu, dar cu probleme importante în stabilirea taxei, autorizare, sancțiuni și aplicare, care cer mai multe corecturi.",
   "good": [
     {
-      "text": "ARBDD trebuie să stabilească și să publice zonele de campare după cât suportă natura și cât de protejate sunt habitatele. Asta poate scoate camparea din ilegalitate fără să afecteze mediul.",
+      "text": "ARBDD trebuie să delimiteze zonele după capacitatea mediului și protecția habitatelor și să le publice, oferind criterii ecologice pentru campare și informații accesibile vizitatorilor.",
       "article": "art. 4 alin. (1)",
-      "quote": "va delimita și publica pe site-ul propriu zonele de campare autorizate, în funcție de capacitatea de suport a mediului și graduul de protecție al habitatelor",
+      "quote": "va delimita și publica pe site-ul propriu zonele de campare autorizate, în funcție de capacitatea de suport a mediului și graduul de protecție al habitatelor.",
       "weight": 3
     },
     {
-      "text": "Camparea e permisă doar în zone autorizate, deci există o cale legală de a campa, în locul amenzilor de acum.",
-      "article": "art. 1 alin. (2)",
-      "quote": "Taxa de campare reprezintă o sumă datorată de persoanele fizice care instalează corturi, rulote sau alte mijloace de adăpost temporar",
-      "weight": 2
-    },
-    {
-      "text": "Campatorii sunt obligați să păstreze curățenia, să ia deșeurile cu ei, să nu strice natura și să respecte liniștea.",
+      "text": "Cei care plătesc trebuie să păstreze curățenia, să îndepărteze deșeurile, să protejeze mediul natural și să respecte liniștea, obligații concrete în folosul naturii și al celorlalți vizitatori.",
       "article": "art. 3 alin. (1)",
-      "quote": null,
+      "quote": "a) păstra curățenia în zona declarată;\n\nb) nu aduce modificări mediului natural;\n\nc) respecta liniștea și regulile de comportament în arii naturale protejate;\n\nd) îndepărta orice deșeu rezultat din activitatea de campare.",
       "weight": 2
     },
     {
-      "text": "Datele adunate prin platformă, inclusiv locul cortului, pot fi folosite doar pentru protecția mediului, cu respectarea regulilor de protecție a datelor personale.",
+      "text": "Platforma înregistrează amplasamentul și durata campării și emite dovada plății, ajutând administrația să urmărească ocuparea zonelor și vizitatorul să dovedească plata.",
+      "article": "art. 2 alin. (2)",
+      "quote": "a) declararea amplasamentului cortului/rulotei pe o hartă digitală;\n\nb) selectarea duratei de campare;",
+      "weight": 2
+    },
+    {
+      "text": "Utilizarea datelor este limitată expres la monitorizarea și protejarea mediului, cu respectarea legislației privind datele personale, ceea ce restrânge folosirea lor în alte scopuri.",
       "article": "art. 2 alin. (3)",
       "quote": "Datele colectate se utilizează exclusiv în scopul monitorizării și protejării mediului, cu respectarea legislației privind protecția datelor cu caracter personal.",
       "weight": 2
     },
     {
-      "text": "Platforma emite o dovadă electronică de plată, iar locul se declară pe hartă. Asta ajută la control și îl protejează pe campator la verificări.",
-      "article": "art. 2 alin. (2)",
-      "quote": null,
+      "text": "Tarifele și normele necesită avizul ministerului de resort, introducând o verificare suplimentară asupra deciziilor guvernatorului ARBDD.",
+      "article": "art. 1 alin. (3); art. 4 alin. (2)",
+      "quote": "conform tarifelor stabilite anual prin ordin al guvernatorului ARBDD, cu avizul Ministerului Mediului, Apelor și Pădurilor.",
       "weight": 1
     },
     {
-      "text": "Legea intră în vigoare abia după 6 luni, deci autoritățile și oamenii au timp să se pregătească.",
+      "text": "Intrarea în vigoare la șase luni de la publicare oferă administrației și vizitatorilor timp pentru pregătirea noului sistem.",
       "article": "art. 5",
       "quote": "Prezenta lege intră în vigoare la 6 luni de la publicarea în Monitorul Oficial al României, Partea I.",
       "weight": 1
@@ -47,93 +53,59 @@
   ],
   "bad": [
     {
-      "text": "Cât costă taxa decide anual guvernatorul ARBDD, fără plafon, formulă sau criterii în lege. Constituția cere ca taxele să fie stabilite prin lege, iar aici legea lasă totul unui ordin.",
-      "article": "art. 1 alin. (3)",
-      "quote": "conform tarifelor stabilite anual prin ordin al guvernatorului ARBDD, cu avizul Ministerului Mediului, Apelor și Pădurilor",
+      "text": "Legea nu stabilește cuantumul, limitele sau criteriile tarifelor, scadența și bugetul beneficiar. Guvernatorul primește o putere prea largă asupra costului campării, chiar dacă este necesar avizul ministerului.",
+      "article": "art. 1 alin. (2)-(3)",
+      "quote": "Taxa se aplică pentru fiecare loc de campare declarat, pentru o perioadă determinată, conform tarifelor stabilite anual prin ordin al guvernatorului ARBDD, cu avizul Ministerului Mediului, Apelor și Pădurilor.",
       "weight": 3
     },
     {
-      "text": "Titlul și alin. (1) vorbesc de pescari amatori, dar alin. (2) obligă la plată orice persoană care pune cort sau rulotă. Nu e clar dacă plătesc și turiștii, caiaciștii sau familiile.",
-      "article": "art. 1 alin. (1)-(2)",
-      "quote": "Se introduce taxa de campare pentru pescarii amatori în perimetrul Rezervației Biosferei Delta Dunăril.",
-      "weight": 3
-    },
-    {
-      "text": "Plata se face doar electronic. Cine nu are card, telefon sau internet nu are cum să plătească, deci nici să campeze legal. Nu există variantă de rezervă dacă platforma nu merge.",
-      "article": "art. 2 alin. (1)",
-      "quote": "Plata taxei de campare se realizează exclusiv prin mijloace electronice, printr-o platformă națională sau locală dedicată",
-      "weight": 3
-    },
-    {
-      "text": "Legea nu spune unde ajung banii: la ARBDD, la bugetul de stat sau la primării. Doar expunerea de motive pomenește ARBDD, dar asta nu e obligatoriu.",
-      "article": "art. 1",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Sancțiunea este anularea unei autorizații pe care legea nu o creează nicăieri, căci există doar o dovadă de plată. Nu se spune cine anulează, după ce procedură și dacă taxa se restituie.",
-      "article": "art. 3 alin. (2)",
+      "text": "Se anulează o autorizație fără procedură de emitere sau anulare, deși platforma emite doar dovada plății. Sancțiunile sunt invocate fără amenzi ori act normativ identificat, făcând consecințele imprevizibile.",
+      "article": "art. 2 alin. (2) lit. d); art. 3 alin. (2)",
       "quote": "Nerespectarea obligațiilor prevăzute la alin.(1) atrage anularea autorizației de campare și aplicarea sancțiunilor contravenționale prevăzute de lege.",
+      "weight": 3
+    },
+    {
+      "text": "Nu este clar cine datorează taxa: titlul și primul alineat vizează pescarii amatori, dar definiția îi cuprinde pe toți cei care instalează adăposturi temporare în zonele autorizate.",
+      "article": "titlu; art. 1 alin. (1)-(2)",
+      "quote": "Taxa de campare reprezintă o sumă datorată de persoanele fizice care instalează corturi, rulote sau alte mijloace de adăpost temporar",
+      "weight": 3
+    },
+    {
+      "text": "Plata exclusiv electronică nu oferă alternativă celor fără mijloace de plată electronice, acces digital sau conexiune și nici o soluție pentru indisponibilitatea platformei, putând împiedica accesul la campare.",
+      "article": "art. 2 alin. (1)-(2)",
+      "quote": "Plata taxei de campare se realizează exclusiv prin mijloace electronice, printr-o platformă națională sau locală dedicată, administrată de ARBDD sau de o instituție publică desemnată.",
       "weight": 2
     },
     {
-      "text": "Amenzile trimit vag la „sancțiunile prevăzute de lege”. Nu se spun faptele, limitele amenzilor sau cine le dă, ceea ce lasă loc de interpretări și abuz.",
-      "article": "art. 3 alin. (2)",
-      "quote": null,
+      "text": "Amplasamentul declarat poate dezvălui unde se află o persoană. Legea nu clarifică responsabilul pentru date, accesul și durata păstrării; obligația generală de respectare a protecției datelor nu detaliază aceste garanții.",
+      "article": "art. 2 alin. (1), alin. (2) lit. a) și alin. (3)",
+      "quote": "a) declararea amplasamentului cortului/rulotei pe o hartă digitală;",
       "weight": 2
     },
     {
-      "text": "Nu există nicio scutire sau reducere, de exemplu pentru localnici, copii sau persoane cu dizabilități.",
-      "article": "art. 1 alin. (3)",
-      "quote": null,
+      "text": "Delimitarea zonelor ține cont de mediu, dar legea nu cere limite de ocupare sau verificarea disponibilității înaintea plății. Nu este asigurată prevenirea supraaglomerării în interiorul zonelor autorizate.",
+      "article": "art. 2 alin. (2); art. 4 alin. (1)",
+      "quote": "în funcție de capacitatea de suport a mediului și graduul de protecție al habitatelor.",
       "weight": 2
     },
     {
-      "text": "Obligațiile de curățenie și protecție privesc doar cei care plătesc taxa. Cine campează fără să plătească pare să nu aibă aceste obligații prin legea de față.",
+      "text": "Obligațiile de protejare a mediului din proiect îi vizează numai pe cei care achită taxa, lăsând în afara acestor obligații chiar persoanele care campează fără să plătească.",
       "article": "art. 3 alin. (1)",
       "quote": "Persoanele care achită taxa de campare au obligația de a:",
       "weight": 2
     },
     {
-      "text": "Normele se fac în 90 de zile după intrarea în vigoare, deci legea poate fi în vigoare luni de zile fără reguli de aplicare. Pentru delimitarea zonelor nu există niciun termen.",
-      "article": "art. 4 alin. (2)",
+      "text": "Legea poate deveni aplicabilă fără norme, platformă sau zone publicate: termenul pentru elaborarea normelor începe abia la intrarea în vigoare, iar aprobarea lor și operaționalizarea sistemului nu au termene.",
+      "article": "art. 2 alin. (1); art. 4; art. 5",
       "quote": "În termen de 90 de zile de la intrarea în vigoare a prezentei legi, ARBDD va elabora normele metodologice de aplicare",
       "weight": 2
-    },
-    {
-      "text": "Legea nu se leagă de Legea 82/1993 și nici nu obligă ARBDD să facă zone lângă locurile de pescuit. Scopul declarat, camparea legală a pescarilor, poate rămâne pe hârtie.",
-      "article": "art. 4 alin. (1)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Platforma poate fi administrată de „o instituție publică desemnată”, dar nu se spune cine o desemnează și cum, deci nici cine răspunde de ea.",
-      "article": "art. 2 alin. (1)",
-      "quote": "administrată de ARBDD sau de o instituție publică desemnată",
-      "weight": 1
-    },
-    {
-      "text": "„Loc de campare” nu e definit: nu se știe dacă un loc înseamnă un cort, o familie sau o anumită suprafață, deci nici cât se plătește concret.",
-      "article": "art. 1 alin. (3)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Obligația de a „nu aduce modificări mediului natural” e atât de largă încât chiar instalarea cortului ar putea fi considerată încălcare.",
-      "article": "art. 3 alin. (1) lit. b)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare („Dunăril”, „graduul”) și denumește ministerul diferit în art. 1 și art. 4.",
-      "article": "art. 1 alin. (1), art. 4",
-      "quote": null,
-      "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 14,
+    "verified": 14,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

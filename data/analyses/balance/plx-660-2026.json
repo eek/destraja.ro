@@ -1,121 +1,104 @@
 {
   "slug": "plx-660-2026",
   "billId": "Pl-x 660/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:18:12.102Z",
-  "inputHash": "d919cded4615",
-  "riskScore": 3.7,
-  "summary": "O idee bună (plata continuă în timpul reevaluării), însoțită de o modificare contradictorie a indemnizației și de o plată retroactivă vagă, scrise cu greșeli de tehnică legislativă.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:09:49.574Z",
+  "inputHash": "2b6d8b7f5eeb",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 1931,
+    "memoChars": 4840,
+    "baseline": {
+      "file": "data/baseline/plx-660-2026.json",
+      "key": "79b6c9cd978f8e2b",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiectul protejează veniturile în timpul reevaluării, dar are o contradicție majoră privind indemnizația și probleme de finanțare, restituire a sumelor și redactare.",
   "good": [
     {
-      "text": "Oamenii nu mai rămân fără indemnizație și buget complementar cât timp comisia de evaluare întârzie reevaluarea gradului de handicap.",
-      "article": "art. I pct. 2 (art. 58 alin. (5) propus)",
-      "quote": "Prestațiile sociale prevăzute la alin.(3) și (4) nu pot fi suspendate pe durata procedurilor administrative de reevaluare",
+      "text": "Interzice suspendarea prestațiilor sociale indicate doar pentru desfășurarea reevaluării, până la emiterea și comunicarea noii decizii, protejând veniturile beneficiarilor în această perioadă.",
+      "article": "art. I pct. 2",
+      "quote": "nu pot fi suspendate pe durata procedurilor administrative de reevaluare a încadrării în grad de handicap, până la emiterea și comunicarea unei noi decizii de încadrare ori neîncadrare în grad de handicap.",
       "weight": 3
     },
     {
-      "text": "Plata se oprește abia după ce persoana primește efectiv noua decizie, nu doar după ce aceasta e emisă, deci omul nu e luat prin surprindere.",
-      "article": "art. I pct. 2 (art. 58 alin. (5) propus)",
-      "quote": "până la emiterea și comunicarea unei noi decizii de încadrare ori neîncadrare în grad de handicap",
-      "weight": 1
-    },
-    {
-      "text": "Cei care au pierdut bani doar din cauza întârzierilor la reevaluare își primesc înapoi sumele neplătite.",
+      "text": "Obligă la restituirea integrală a sumelor suspendate exclusiv pentru reevaluare și stabilește un termen de 30 de zile, oferind beneficiarilor recuperarea veniturilor întrerupte din acest motiv.",
       "article": "art. II",
-      "quote": "beneficiază de plata integrală a sumelor aferente perioadei de suspendare",
+      "quote": "beneficiază de plata integrală a sumelor aferente perioadei de suspendare, în termen de 30 de zile de la intrarea în vigoare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Încearcă să le lase persoanelor cu handicap grav din centre bani pentru nevoi personale, însă textul e scris contradictoriu și trebuie refăcut.",
-      "article": "art. I pct. 1 (art. 43 alin. (4) lit. b))",
-      "quote": "în centre rezidențiale ori în alte tipuri de instituții rezidențiale cu caracter social, medical sau medico-social, indiferent de durata șederii",
-      "weight": 1
+      "text": "Prevede indemnizația și pentru adulții întreținuți public în centre peste o lună, în prezent excluși în afara centrelor respiro; contradicția din același alineat face însă beneficiul nesigur.",
+      "article": "art. I pct. 1",
+      "quote": "în centre rezidențiale ori în alte tipuri de instituții rezidențiale cu caracter social, medical sau medico-social, indiferent de durata șederii.",
+      "lawQuote": "în centre rezidențiale, cu excepția centrului de tip respiro, ori în alte tipuri de instituții rezidențiale cu caracter social, medical și medico-social, în care se asigură întreținere din partea autorității administrației publice pe o perioadă mai mare de o lună;",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Alin. (4) al art. 43 începe cu „Nu pot beneficia de indemnizația lunară:”. Noua literă spune că aceste persoane „beneficiază”, deci norma se contrazice singură și nu poate fi aplicată.",
-      "article": "art. I pct. 1 (art. 43 alin. (4) lit. b))",
-      "quote": "adulții cu handicap grav sau reprezentanții lor legali beneficiază de indemnizația lunară prevăzută de prezenta lege inclusiv pe perioada",
+      "text": "Introduce „beneficiază” într-o listă care începe cu „Nu pot beneficia”. Aceeași dispoziție acordă și exclude indemnizația, favorizând refuzuri, aplicare diferită între primării și litigii.",
+      "article": "art. I pct. 1",
+      "quote": "adulții cu handicap grav sau reprezentanții lor legali beneficiază de indemnizația lunară prevăzută de prezenta lege",
+      "lawQuote": "(4) Nu pot beneficia de indemnizația lunară:\na) părinții sau reprezentanții legali ai copilului cu handicap grav",
       "weight": 3
     },
     {
-      "text": "Indemnizația de la art. 43 se dă în locul asistentului personal. Plata ei cât statul plătește deja asistentul profesionist sau centrul înseamnă plată dublă din bani publici.",
-      "article": "art. I pct. 1 (art. 43 alin. (4) lit. b))",
-      "quote": "se află în îngrijirea și protecția asistentului personal profesionist, în centre rezidențiale ori în alte tipuri de instituții rezidențiale cu caracter social, medical sau medico-social, indiferent de durata șederii",
+      "text": "Permite cumularea indemnizației, egală cu salariul net al asistentului personal, cu îngrijirea deja finanțată public. Elimină excluderea actuală și creează riscul plății duble pentru aceeași nevoie de îngrijire.",
+      "article": "art. I pct. 1",
+      "quote": "inclusiv pe perioada în care persoana cu handicap grav se află în îngrijirea și protecția asistentului personal profesionist",
+      "lawQuote": "Indemnizația lunară prevăzută la art. 42 alin. (4) este în cuantum egal cu salariul net al asistentului personal gradația 0",
       "weight": 3
     },
     {
-      "text": "Legea are mai multe indemnizații lunare, iar textul nu spune care. Costul și sensul diferă total între banii pentru nevoi personale și indemnizația în locul asistentului.",
-      "article": "art. I pct. 1 (art. 43 alin. (4) lit. b))",
-      "quote": "beneficiază de indemnizația lunară prevăzută de prezenta lege",
-      "weight": 2
+      "text": "Extinde cheltuielile cu indemnizațiile și impune plata restanțelor în 30 de zile, fără să indice finanțarea suplimentară. Există riscul întârzierilor sau al reducerii banilor disponibili pentru alte servicii.",
+      "article": "art. I pct. 1 și art. II",
+      "quote": "beneficiază de plata integrală a sumelor aferente perioadei de suspendare, în termen de 30 de zile",
+      "lawQuote": "Plata indemnizației lunare se asigură de primăriile în a căror rază teritorială își are domiciliul sau reședința persoana cu handicap grav.",
+      "weight": 3
     },
     {
-      "text": "Plata retroactivă se face integral și celor care, la reevaluare, s-au dovedit neîncadrabili sau au obținut gradul prin fraudă. Nu există nicio excepție.",
+      "text": "Nu delimitează perioada trecută acoperită de restituiri și tratamentul sumelor pentru perioade în care s-a constatat legal lipsa dreptului la prestație; pot apărea plăți necuvenite și litigii.",
       "article": "art. II",
-      "quote": "Persoanele ale căror prestații sociale au fost suspendate exclusiv ca urmare a procedurii de reevaluare prevăzute de lege",
-      "weight": 3
-    },
-    {
-      "text": "Textul nu precizează perioada acoperită, prestațiile vizate, dacă plata se face din oficiu sau la cerere și din ce buget. Termenul de 30 de zile e nerealist, deci aplicarea va fi neunitară.",
-      "article": "art. II",
-      "quote": "beneficiază de plata integrală a sumelor aferente perioadei de suspendare, în termen de 30 de zile de la intrarea în vigoare a prezentei legi",
+      "quote": "Persoanele ale căror prestații sociale au fost suspendate exclusiv ca urmare a procedurii de reevaluare prevăzute de lege beneficiază de plata integrală a sumelor aferente perioadei de suspendare",
       "weight": 2
     },
     {
-      "text": "Proiectul creează cheltuieli noi (indemnizații în centre, plăți retroactive) fără estimare de cost și fără sursă de finanțare, cu risc de neconstituționalitate (art. 138 alin. (5)).",
-      "article": "art. I pct. 1, art. II; expunerea de motive, secț. 5",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Alineatul e introdus „după articolul 58”, adică în afara oricărui articol, și primește numărul (5), deja ocupat în art. 58 de prestațiile pentru îngrijirea copilului cu handicap.",
+      "text": "Introduce un alineat „după articolul 58”, fără să îl încadreze corect în articol. Locul normei și trimiterile la alin. (3) și (4) devin nesigure, afectând aplicarea protecției promise.",
       "article": "art. I pct. 2",
-      "quote": "După articolul 58 se introduce un nou alineat, cu următorul cuprins",
+      "quote": "După articolul 58 se introduce un nou alineat, cu următorul cuprins:",
       "weight": 2
     },
     {
-      "text": "Interdicția suspendării nu cere ca reevaluarea să fi fost solicitată la timp, deci cine amână voit reevaluarea poate primi bani nelimitat.",
-      "article": "art. I pct. 2 (art. 58 alin. (5) propus)",
-      "quote": "nu pot fi suspendate pe durata procedurilor administrative de reevaluare a încadrării în grad de handicap",
+      "text": "Protecția împotriva suspendării nu acoperă indemnizația din art. 43. Dacă certificatul expiră în timpul reevaluării, plata acesteia rămâne condiționată de valabilitatea certificatului.",
+      "article": "art. I pct. 2",
+      "quote": "Prestațiile sociale prevăzute la alin.(3) și (4) nu pot fi suspendate",
+      "lawQuote": "Plata indemnizației se face pe perioada valabilității certificatului de încadrare în grad de handicap, emis de comisiile de protecție a copiilor sau de comisiile de evaluare a persoanelor adulte cu handicap, după caz.",
       "weight": 2
     },
     {
-      "text": "Abrogarea „oricăror dispoziții contrare” încalcă art. 65 alin. (3) din Legea nr. 24/2000 și lasă neclar ce mai rămâne în vigoare.",
+      "text": "Extinde indemnizația pentru adulții îngrijiți în centre, dar păstrează excluderea reprezentanților copiilor aflați în protecție specială la asistent maternal sau în servicii rezidențiale, fără justificarea diferenței.",
+      "article": "art. I pct. 1",
+      "quote": "adulții cu handicap grav sau reprezentanții lor legali beneficiază de indemnizația lunară prevăzută de prezenta lege",
+      "lawQuote": "părinții sau reprezentanții legali ai copilului cu handicap grav pentru care s-a stabilit măsură de protecție specială, în condițiile legii, la un asistent maternal sau într-un serviciu de tip rezidențial;",
+      "weight": 2
+    },
+    {
+      "text": "Abrogă generic toate dispozițiile contrare, fără să le identifice. Beneficiarii și autoritățile trebuie să stabilească singuri ce reguli dispar, ceea ce favorizează interpretări diferite.",
       "article": "art. III",
-      "quote": "La data intrării în vigoare a prezentei legi se abrogă orice dispoziții contrare",
+      "quote": "La data intrării în vigoare a prezentei legi se abrogă orice dispoziții contrare.",
       "weight": 2
-    },
-    {
-      "text": "Expunerea de motive anunță eliminarea obligației de opțiune din OUG nr. 90/2025, dar textul nu numește și nu abrogă acele prevederi. Scopul principal rămâne nerealizat.",
-      "article": "art. III",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Excluderea rezidenților de la prestațiile din art. 58 (alin. (6) lit. a)) nu e modificată, așa că legea rămâne incoerentă între art. 43 și art. 58.",
-      "article": "art. I",
-      "quote": null,
-      "weight": 1
     }
   ],
-  "fix": {
-    "text": "Înlocuirea art. I pct. 1 cu abrogarea lit. b) și o normă separată, clară, pentru banii de nevoi personale din centre, și înlocuirea art. III cu abrogarea expresă a prevederilor din OUG nr. 90/2025 privind opțiunea.",
-    "removes": [
-      0,
-      1,
-      2,
-      5,
-      8,
-      9
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

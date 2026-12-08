@@ -1,0 +1,93 @@
+{
+  "slug": "plx-300-2025",
+  "billId": "PL-x 300/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:36:29.561Z",
+  "inputHash": "7c4bcdd475cc",
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 1649,
+    "memoChars": 2522,
+    "baseline": {
+      "file": "data/baseline/plx-300-2025.json",
+      "key": "e82a9b351aad6457",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O simplificare utilă pentru monitorizare și avertizare, cu limite de siguranță păstrate, dar cu neclarități corectabile privind avizarea, răspunderea și întinderea scutirii.",
+  "good": [
+    {
+      "text": "Scutește montarea echipamentelor publice de monitorizare și avertizare de autorizația de construire, reducând formalitățile și costurile pentru supravegherea apelor și prevenirea pericolelor.",
+      "article": "art. unic — art. 11 alin. (1), noua lit. ț)",
+      "quote": "stații hidro-meteorologice, sisteme cu senzori, camere video, stații de avertizare sau alarmare, sisteme de transmitere a datelor",
+      "lawQuote": "Se pot executa fără autorizație de construire/desființare următoarele lucrări",
+      "weight": 3
+    },
+    {
+      "text": "Scutirea cere cumulativ lucrări neintruzive, reversibile, fără fundații ori construcții definitive; păstrează limitele existente privind structura, aspectul arhitectural și patrimoniul protejat.",
+      "article": "art. unic — art. 11 alin. (1), noua lit. ț), coroborat cu partea introductivă",
+      "quote": "cu condiția ca aceste lucrări să fie neintruzive, reversibile și să nu implice fundații sau construcții definitive.",
+      "lawQuote": "următoarele lucrări care nu modifică structura de rezistență și/sau aspectul arhitectural al construcțiilor, cu excepția cazurilor în care acestea se execută la categoriile de construcții prevăzute la art. 3 alin. (1) lit. b):",
+      "weight": 3
+    },
+    {
+      "text": "Impune obținerea unui aviz înaintea executării și atribuie unui specialist răspunderea pentru atestarea siguranței structurale, păstrând un control asupra lucrărilor scutite.",
+      "article": "art. unic — art. 11 alin. (1), noua lit. ț), teza a II-a",
+      "quote": "Executarea lucrărilor este condiționată de obținerea avizului de amplasament de la autoritatea publică responsabilă, iar responsabilitatea pentru atestarea faptului că lucrările nu afectează structura de rezistență a construcțiilor revine unui specialist autorizat.",
+      "weight": 2
+    },
+    {
+      "text": "Rezervă scutirea lucrărilor realizate de autoritățile publice competente, limitând folosirea ei pentru proiecte private fără legătură cu atribuțiile acestora.",
+      "article": "art. unic — art. 11 alin. (1), noua lit. ț)",
+      "quote": "realizate de autoritățile publice competente, inclusiv împrejmuirea cu structuri ușoare",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Nu identifică precis autoritatea care emite avizul și nu stabilește criterii, procedură sau termen; lucrări similare pot fi aprobate diferit ori blocate, diminuând beneficiul simplificării.",
+      "article": "art. unic — art. 11 alin. (1), noua lit. ț), teza a II-a",
+      "quote": "Executarea lucrărilor este condiționată de obținerea avizului de amplasament de la autoritatea publică responsabilă",
+      "weight": 2
+    },
+    {
+      "text": "Nu precizează calificarea «specialistului autorizat», forma atestării sau obligația întocmirii ei înaintea lucrărilor; verificarea siguranței și stabilirea răspunderii pot deveni neclare.",
+      "article": "art. unic — art. 11 alin. (1), noua lit. ț), teza a II-a",
+      "quote": "iar responsabilitatea pentru atestarea faptului că lucrările nu afectează structura de rezistență a construcțiilor revine unui specialist autorizat.",
+      "weight": 2
+    },
+    {
+      "text": "Include monitorizarea construcțiilor în general și nu limitează expres panourile la alimentarea echipamentelor de monitorizare; întinderea scutirii poate fi interpretată prea larg.",
+      "article": "art. unic — art. 11 alin. (1), noua lit. ț), teza I",
+      "quote": "panouri fotovoltaice, structuri de susținere și alte piese auxiliare, precum și sistemele pentru urmărirea comportării construcțiilor",
+      "weight": 2
+    },
+    {
+      "text": "Anunță lit. ț), dar marchează cuprinsul «t)», dublând litera existentă și făcând trimiterile ambigue. Scutirea actuală pentru întreținerea infrastructurii antiinundații, cu notificare prealabilă, nu este abrogată.",
+      "article": "art. unic — formula de completare și începutul noii litere",
+      "quote": "„,t) lucrările de montare a echipamentelor și sistemelor destinate monitorizării calitative și cantitative a apelor",
+      "lawQuote": "lucrările de întreținere periodică și reparațiile curente la infrastructura sistemului național de gospodărire a apelor cu rol de apărare împotriva inundațiilor, precum și la instalațiile aferente, inclusiv malurile și talvegul albiilor minore, cu notificarea prealabilă a unităților administrativ-teritoriale.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Precizați emitentul și procedura avizului, cereți atestare prealabilă de la un expert tehnic atestat, delimitați construcțiile vizate, limitați panourile la alimentarea monitorizării și corectați litera în «ț)».",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

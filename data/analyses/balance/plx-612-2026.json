@@ -1,89 +1,71 @@
 {
   "slug": "plx-612-2026",
   "billId": "PL-x 612/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:11:36.105Z",
-  "inputHash": "6786104c80b4",
-  "riskScore": 2,
-  "summary": "O prelungire tehnică utilă și îngustă, fără condiții pentru proiectele nepregătite și cu o fundamentare financiară neglijentă.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:40:24.521Z",
+  "inputHash": "bd65e43345d1",
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 953,
+    "memoChars": 7127,
+    "baseline": "no-acts"
+  },
+  "summary": "O prelungire tehnică utilă pentru investițiile locale, dar lipsită de filtre pentru proiectele blocate și cu o fișă financiară incompletă.",
   "good": [
     {
-      "text": "Proiectele de drumuri, apă, canalizare și gaze încă nesemnate (1.159) nu mai sunt eliminate din program la 31.12.2026. Primesc încă un an pentru semnarea contractului.",
-      "article": "art. unic",
-      "quote": "cu modificările și completările ulterioare, se prorogă până la data de 31 decembrie 2027, inclusiv.",
+      "text": "Salvează de la blocaj 1.159 de investiții locale în drumuri, apă, canalizare și gaze (641 au deja actele depuse), afectate și de lipsa banilor din bugetul pe 2026, fără a crește plafonul total al programului.",
+      "article": "Articol unic",
+      "quote": "Termenul prevăzut la articolul 7 alineatul (1¹) din Ordonanța de urgență a Guvernului nr. 95/2021 pentru aprobarea Programului național de investiții „Anghel Saligny”",
       "weight": 3
     },
     {
-      "text": "Legea schimbă doar data-limită. Valoarea programului, lista proiectelor și criteriile de finanțare rămân neatinse, iar noua dată este clară și precisă.",
-      "article": "art. unic; fișa financiară pct. 3",
-      "quote": null,
+      "text": "Amânarea termenului până la 31 decembrie 2027 permite statului să eșaloneze semnarea contractelor după posibilitățile bugetului, evitând o presiune bruscă asupra deficitului la final de 2026.",
+      "article": "Articol unic",
+      "quote": "cu modificările și completările ulterioare, se prorogă până la data de 31 decembrie 2027, inclusiv.",
       "weight": 2
     },
     {
-      "text": "Bugetul pe 2026 nu mai trebuie suplimentat la rectificare. Angajarea a circa 5,26 mld. lei se mută în 2027, în limita sumei deja aprobate pentru program.",
-      "article": "expunerea de motive; fișa financiară",
-      "quote": null,
+      "text": "Textul este scurt, clar și adoptat înainte de expirarea termenului legal, fără a introduce taxe, sancțiuni sau birocrație suplimentară pentru cetățeni și firme.",
+      "article": "Articol unic",
+      "quote": "Acest proiect de lege a fost adoptat de Camera Deputaților în ședința din 14 octombrie 2026, cu respectarea prevederilor art. 76 alin. (2) din Constituția României, republicată.",
       "weight": 2
-    },
-    {
-      "text": "Cetățenii și firmele nu primesc taxe, sancțiuni sau obligații administrative noi.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Prelungirea se dă tuturor proiectelor, inclusiv celor 518 (peste 4,8 mld. lei) fără niciun document depus. Nu există termen intermediar, condiții sau raportare.",
-      "article": "art. unic",
-      "quote": null,
-      "weight": 3
+      "text": "Prelungește la grămadă toate cele 1.159 de proiecte, fără termene intermediare sau realocarea banilor; 518 obiective (peste 4,8 miliarde lei) nu au nici actele depuse, riscând o nouă amânare în 2027.",
+      "article": "Articol unic",
+      "quote": "cu modificările și completările ulterioare, se prorogă până la data de 31 decembrie 2027, inclusiv.",
+      "weight": 2
     },
     {
-      "text": "Expunerea spune că nu cresc cheltuielile în 2027. Fișa financiară trece însă 5,26 mld. lei necesar în 2027 și apoi același sumă ca impact negativ, fără explicație.",
-      "article": "expunerea de motive; fișa financiară pct. 1–2",
+      "text": "Fișa financiară prevede 5,26 miliarde lei ca angajamente noi în 2027, dar trece nerealist zero lei la plăți efective până în 2030, ascunzând presiunea reală asupra deficitului bugetar din anii următori.",
+      "article": "Fișa financiară",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Fișa trece zero plăți pentru 2027–2030, deși contractele semnate vor duce la plăți reale. Costul pentru buget este astfel subestimat.",
-      "article": "fișa financiară pct. 1–3",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Fișa financiară poartă titlul altui proiect de lege. Pare copiată, ceea ce slăbește încrederea în calcule.",
-      "article": "fișa financiară, titlu",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Expunerea susține că includerea prin ordin dă un drept sigur la finanțare. Fără contract semnat și fără buget aprobat, afirmația este exagerată.",
-      "article": "expunerea de motive",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Cifrele din tabel nu se leagă. Contractele însumează 4.599, nu 4.597, iar valorile pe 2023–2026 diferă între două rânduri ale aceluiași tabel.",
-      "article": "expunerea de motive, tabel",
+      "text": "Fundamentarea conține erori evidente de redactare și calcul: fișa financiară poartă titlul altui program (PNDL), iar cifrele din tabelul cu contracte nu se potrivesc cu cele din expunerea de motive.",
+      "article": "Expunerea de motive și Fișa financiară",
       "quote": null,
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Proiectele fără documentație să primească un termen intermediar de depunere (de ex. 30.06.2027), cu raportare periodică, iar fișa financiară să fie refăcută cu titlul, semnul și plățile anuale corecte.",
+    "text": "Introducerea unui termen intermediar pentru depunerea documentațiilor, cu realocarea banilor de la proiectele blocate, și refacerea fișei financiare cu un calendar realist al plăților pentru 2027–2030.",
     "removes": [
       0,
-      1,
-      2,
-      3
+      1
     ],
     "levelAfter": "green",
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 9,
-    "verified": 1
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

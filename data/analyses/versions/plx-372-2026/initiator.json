@@ -2,122 +2,181 @@
   "billId": "PL-x 372/2026",
   "slug": "plx-372-2026",
   "version": "initiator",
-  "updatedAt": "2026-10-30T09:24:36.622Z",
+  "updatedAt": "2026-11-30T19:08:39.708Z",
+  "coverage": {
+    "method": "whole-text-v1",
+    "form": "initiator",
+    "billChars": 28080,
+    "ordinanceChars": 0,
+    "memoChars": 26085,
+    "memoSupplied": 26085,
+    "marker": "SF-D6EF710C"
+  },
+  "baseline": {
+    "method": "baseline-v2",
+    "file": "data/baseline/versions/plx-372-2026/initiator.json",
+    "form": "initiator",
+    "textHash": "d6ef710c694a1a7b",
+    "fetchedAt": "2026-11-26T14:59:31.534Z",
+    "acts": 0,
+    "actsFound": 0,
+    "actsRepealed": 0,
+    "articlesFound": 0,
+    "articlesShown": 0,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 0,
+    "truncated": false,
+    "included": false,
+    "reason": "proiectul nu modifică un act numit în text"
+  },
   "consensus": {
-    "riskScore": 3.3,
-    "riskLevel": "green",
-    "plainTitle": "Furnizorii de internet, cloud și mesagerie trebuie să aibă o «adresă» în UE unde procurorii pot trimite cereri de probe",
-    "summaryTlDr": "Este o lege tehnică de transpunere obligatorie, în mare parte fidelă Directivei (UE) 2023/1544, care nu dă noi puteri de acces la date. Are însă o obligație birocratică suplimentară (art. 8 alin. 6), o trimitere incompletă la regimul datelor din domeniul penal și multe greșeli de redactare.",
-    "initiatorClaim": "Guvernul (MEDAT și ANCOM) spune că transpune Directiva (UE) 2023/1544, pentru ca autoritățile să știe unde să trimită ordinele de obținere a probelor electronice. Scopul declarat este eliminarea cerințelor naționale disparate și creșterea securității juridice pentru furnizori și autorități.",
-    "realityCheck": "Legea obligă furnizorii de comunicații electronice, servicii de domenii/IP și servicii digitale de comunicare sau stocare care operează în UE să desemneze un sediu cu personalitate juridică sau un reprezentant legal într-un stat membru participant. Desemnarea se notifică autorității centrale, iar ANCOM devine autoritate centrală. Legea nu reglementează conținutul ordinelor de divulgare, care rămâne în Regulamentul (UE) 2023/1543 și în legislația procesual-penală. Chichițele sunt trei: obligația suplimentară de a trimite ANCOM dovada notificării făcute în alt stat (art. 8 alin. 6), schimbul de date personale între ANCOM, poliție și autoritățile judiciare doar sub GDPR (art. 6 alin. 3) și sintagma nedefinită «exclusiv pe teritoriul României», care decide cine e exceptat.",
+    "riskScore": 5.3,
+    "riskLevel": "yellow",
+    "plainTitle": "Furnizorii de internet și aplicații își numesc un „ghișeu” în UE pentru cererile de probe din dosarele penale",
+    "summaryTlDr": "Este o transpunere obligatorie și în mare parte tehnică a unei directive UE, adoptată după termenul din 18 februarie 2026. Problemele sunt la sancțiuni: o amendă judiciară cu minim 100.000 lei, care poate lovi și un reprezentant persoană fizică, și o obligație de raportare către ANCOM pe care directiva nu o cere.",
+    "initiatorClaim": "Guvernul (MEDAT, împreună cu ANCOM) spune că transpune Directiva (UE) 2023/1544. Scopul declarat este ca autoritățile din UE să aibă mereu o adresă clară în Uniune unde trimit ordinele de predare sau păstrare a probelor electronice, în locul cerințelor naționale disparate, cu mai multă securitate juridică pentru furnizori și autorități.",
+    "realityCheck": "Orice furnizor de comunicații electronice, servicii de domenii și IP, mesagerie sau stocare de date care are utilizatori și în alte state UE trebuie să desemneze un sediu sau un reprezentant legal și să-l notifice. ANCOM primește notificările, le publică și dă amenzi contravenționale de până la 2% din cifra de afaceri mondială. Pentru neexecutarea ordinelor apare o amendă judiciară de la 100.000 lei la 2% din cifra de afaceri, aplicată prin procedura sumară din art. 284 CPP. Lege prinde și firme românești mici cu clienți din alte state, deși analiza de impact spune că mediul de afaceri nu e afectat.",
     "affectedGroups": [
       "IT & AI",
       "IMM & Antreprenori",
       "Justiție & Drepturi Civile"
     ],
     "senatForm": {
-      "articleRef": "Art. 8 alin. (6)",
-      "proposalContent": "Se elimină alin. (6). Alternativ: «(6) ANCOM obține informațiile privind destinatarii desemnați în alte state membre de furnizorii care oferă servicii în România prin cooperare cu autoritățile centrale ale acestora, potrivit art. 7 alin. (2), fără obligații suplimentare pentru furnizori.»",
-      "argumentation": "Directiva (UE) 2023/1544 interzice statelor să impună furnizorilor obligații suplimentare celor derivate din ea. Alin. (6) dublează notificarea deja făcută în alt stat membru, adaugă birocrație și risc de sancțiuni pentru furnizorii mici, iar informația circulă oricum între autoritățile centrale (art. 7). Obligația poate necesita și notificare TRIS.",
-      "otherComments": "Art. 6 alin. (3) să trimită și la Legea nr. 363/2018 și să precizeze scopul și durata păstrării datelor. Să fie definită sintagma «exclusiv pe teritoriul României» (art. 3 alin. 2). Corecturi: «territoriul», «unul sau mai multe», «furnizori» (art. 5 alin. 3). Trimiterile la art. 2 și la art. 2 lit. a)-c) să fie uniformizate."
+      "articleRef": "Art. 15 alin. (2)-(3) și art. 17 alin. (2)",
+      "proposalContent": "Alin. (2): amenda judiciară se aplică doar pentru neexecutarea nejustificată potrivit regimului actului, cu plafon de 2% din cifra de afaceri mondială a furnizorului. Alin. (3): pentru reprezentanții persoane fizice și furnizorii fără cifră de afaceri, amenda e de 10.000–100.000 lei. Art. 17 alin. (2): cererea de anulare sau reducere o judecă instanța superioară.",
+      "argumentation": "Amenda judiciară din CPP e făcută pentru câteva mii de lei. Aici minimul e 100.000 lei chiar și pentru un reprezentant persoană fizică, nu se spune a cui cifră de afaceri dă plafonul, iar «a coopera» nu e definit. O sancțiune atât de mare e penală în sensul CEDO și cere faptă clară, proporționalitate și control judiciar deplin (art. 21, art. 23 alin. 12 Constituție).",
+      "otherComments": "Legea e deja adoptată (Lege 218/2026), deci propunerea poate fi preluată într-o lege de modificare. Tot acolo: art. 8 alin. (6)-(7) cer dovada notificării din alt stat și la ANCOM, sub amendă, deși directiva interzice obligații suplimentare (art. 1 alin. 4) și datele sunt publice pe site-ul RJE; iar art. 10 are termen fix 18.08.2026, nelegat de intrarea în vigoare."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
-      "status": "ok",
-      "durationMs": 66626,
-      "riskScore": 4,
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 76811,
+      "sourceEndMarker": "SF-D6EF710C",
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Puncte de contact obligatorii la ANCOM pentru firmele de IT și telecom care operează în UE, în vederea obținerii probelor electronice în dosarele penale",
-      "verdictShort": "Legea transpune necesar Directiva (UE) 2023/1544 și protejează firmele care activează exclusiv în România, dar strecoară la Art. 8 alin. (6) o obligație birocratică excesivă (gold-plating) de dublă raportare către ANCOM și impune noi formalități pentru firmele românești de IT/SaaS cu clienți în UE.",
-      "initiatorClaim": "Guvernul urmărește transpunerea Directivei (UE) 2023/1544 pentru a crea un mecanism armonizat prin care furnizorii de servicii digitale și de comunicații își desemnează un sediu sau un reprezentant legal în UE, facilitând transmiterea rapidă a ordinelor judiciare de obținere a probelor electronice în procedurile penale.",
-      "realityCheck": "Deși firmele românești care vând exclusiv pe piața internă sunt exceptate (Art. 3 alin. 2), orice firmă IT/SaaS, de hosting sau telecom din România care are clienți și în alte state UE va fi obligată să își notifice formal un sediu desemnat la ANCOM (Art. 5 alin. 1 lit. a și Art. 8 alin. 2). În plus, Art. 8 alin. (6) adaugă birocrație peste directiva europeană, obligând furnizorii care oferă servicii în România, dar și-au desemnat deja sediul responsabil în alt stat membru UE, să trimită la ANCOM dovada acelei notificări în 30 de zile.",
+      "plainTitle": "Reprezentanți obligatorii pentru firmele IT și telecom la cererile de probe penale din UE",
+      "verdictShort": "Legea transpune o directivă europeană obligatorie și necesară, dar introduce suprareglementare birocratică (gold-plating) și un regim de amenzi defectuos construit, cu praguri minime fixe care pot depăși plafonul legal pentru firmele mici.",
+      "initiatorClaim": "Guvernul și ANCOM susțin că proiectul doar transpune Directiva (UE) 2023/1544 pentru a crea un mecanism rapid și previzibil prin care autoritățile penale pot obține probe electronice de la furnizorii de servicii care activează în UE, declarând totodată în expunerea de motive că legea nu are niciun impact asupra drepturilor fundamentale sau mediului de afaceri.",
+      "realityCheck": "Pe lângă obligația europeană de bază, legea impune tuturor furnizorilor care oferă servicii în România și au desemnat un reprezentant în alt stat UE să notifice suplimentar și ANCOM în 30 de zile (inclusiv la orice modificare), sub sancțiunea amenzii. În plus, introduce amenzi judiciare de minimum 100.000 lei și până la 2% din cifra de afaceri mondială aplicate prin procedura sumară a art. 284 din Codul de procedură penală, fără a rezolva paradoxul firmelor mici la care 2% din cifra de afaceri este sub minimul amenzii, și mută toate procesele contra ANCOM exclusiv la București.",
       "affectedGroups": [
         "IT & AI",
         "IMM & Antreprenori",
         "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Excepție pentru afacerile strict locale, dar obligație nouă pentru exportatorii de servicii digitale (Art. 3 alin. 2 și Art. 5 alin. 1 lit. a): Furnizorii stabiliți în România care oferă servicii exclusiv pe teritoriul național sunt exceptați, însă IMM-urile românești de software/cloud/hosting care au utilizatori în alte state UE trebuie să desemneze un sediu și să notifice ANCOM.",
-        "Suprareglementare birocratică (gold-plating) la Art. 8 alin. (6): Furnizorii stabiliți sau care doar oferă servicii în România, dar care își desemnează destinatarul responsabil în alt stat membru UE, sunt obligați să trimită la ANCOM dovada notificării din acel stat în 30 de zile, deși directiva urmărea tocmai evitarea raportărilor paralele în 27 de state.",
-        "Schimb extins de date pentru localizarea furnizorilor (Art. 6 alin. 2-3): ANCOM, desemnată Autoritate Centrală, poate schimba date și informații (inclusiv date cu caracter personal) cu poliția, autoritățile judiciare și alte instituții publice pentru identificarea și localizarea furnizorilor, fără ca legea primară să detalieze procedura și garanțiile acestui schimb.",
-        "Facilitate utilă pentru IMM-uri (Art. 5 alin. 3): Mai mulți furnizori de servicii pot folosi în comun același sediu desemnat sau același reprezentant legal, ceea ce reduce costurile de conformare pentru companiile mici."
+        "Paradox matematic și disproporționalitate la amenzi (Art. 15 alin. 2-3 și Art. 16 alin. 2): amenzile au un prag minim fix de 100.000 lei (amenda judiciară), respectiv 10.000 lei (amenda ANCOM), și un maxim de 2% din cifra de afaceri mondială. Pentru un IMM, un PFA sau un reprezentant legal persoană fizică cu venituri sub 5 milioane lei (respectiv 500.000 lei), minimul legal depășește efectiv maximul legal; iar firmele în primul an de activitate riscă amenzi judiciare între 100.000 și 200.000 lei.",
+        "Sancțiuni cvasi-penale uriașe aplicate prin procedură sumară (Art. 15 alin. 2 și Art. 17 alin. 2): nerespectarea unor obligații inclusiv vag formulate („obligația de a coopera” - art. 15 alin. 2 lit. c) se sancționează cu până la 2% din cifra de afaceri mondială prin procedura amenzii judiciare din art. 284 Cod procedură penală (gândită pentru amenzi de până la 5.000 lei, fără dublu grad de jurisdicție).",
+        "Suprareglementare (gold-plating) la notificarea ANCOM (Art. 8 alin. 6-7 și Art. 15 alin. 1 lit. d-e): deși Directiva creează un ghișeu unic de notificare în statul unde se află reprezentantul și publicarea datelor prin Rețeaua Judiciară Europeană (art. 11), România obligă orice furnizor din UE sau din afara UE care oferă servicii în România să trimită în 30 de zile către ANCOM dovada notificării din celălalt stat membru și a fiecărei modificări ulterioare, sub amenințarea unei amenzi de 10.000–100.000 lei.",
+        "Derogări procedurale defavorabile operatorilor (Art. 18 și Art. 20): prin derogare de la OG nr. 2/2001, plângerile împotriva amenzilor ANCOM se judecă exclusiv la judecătoria în a cărei rază se află sediul ANCOM (București), îngreunând apărarea firmelor din restul țării, iar termenul de prescripție a aplicării sancțiunilor crește de 6 ori, de la 6 luni la 3 ani."
       ],
-      "blindSpotsCaught": "Art. 8 alin. (6) contrazice însăși logica din Expunerea de Motive: Guvernul explică în preambul că reglementările naționale disparate creează obstacole pe piața internă, dar în textul legii îi obligă pe toți furnizorii care oferă servicii pe teritoriul României și s-au înregistrat deja în alt stat membru UE să depună în termen de 30 de zile dovada înregistrării și la ANCOM, în loc ca ANCOM să preia informația prin mecanismul de cooperare inter-autorități prevăzut la Art. 7 alin. (1)-(2). De asemenea, la Art. 5 alin. (1) lit. a) și b) există o eroare de redactare („unul mai multe sedii” în loc de „unul sau mai multe sedii”).",
-      "constitutionalityNote": "Sub aspectul Art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii), criteriul „legăturii substanțiale” bazat pe un „număr semnificativ de utilizatori în România” (Art. 4 pct. 2 lit. b) este preluat din directivă, dar lasă o marjă largă de apreciere administrativă, iar trimiterea de la Art. 8 alin. (3) la o viitoare decizie ANCOM pentru stabilirea condițiilor de notificare necesită norme secundare clare și neîmpovărătoare.",
-      "euLawNote": "Proiectul transpune Directiva (UE) 2023/1544 și este complementar Regulamentului (UE) 2023/1543 privind ordinele europene de divulgare și păstrare a probelor electronice. Totuși, obligația de la Art. 8 alin. (6) impusă furnizorilor din alte state membre care doar oferă servicii în România de a transmite separat dovezi către ANCOM ridică probleme de proporționalitate și poate constitui o barieră administrativă pe piața unică a serviciilor digitale (Art. 56 TFUE).",
+      "blindSpotsCaught": "Capcana calendarului fix (Art. 10 alin. 1 raportat la Art. 8 alin. 3-4 și Art. 21): legea preia mecanic data din directivă — 18 august 2026 — ca termen-limită de desemnare și notificare, fără o dispoziție tranzitorie legată de intrarea în vigoare (30 de zile de la publicare) sau de adoptarea deciziei normative a ANCOM care stabilește formatul notificării (ce necesită consultare publică conform art. 135 din OUG 111/2011). În plus, Expunerea de motive (Secțiunea 3) bifează mecanic „nu se referă la acest subiect” la impactul asupra drepturilor fundamentale și asupra mediului de afaceri, ignorând obligațiile de fundamentare din Legea nr. 24/2000.",
+      "constitutionalityNote": "Există vulnerabilități serioase față de Art. 1 alin. (5) și Art. 23 alin. (12) din Constituție (calitatea, claritatea și previzibilitatea legii): pragurile minime fixe de 100.000 lei și 10.000 lei intră în contradicție logică cu plafonul de 2% din cifra de afaceri pentru operatorii mici, iar fapta de „nerespectare a obligației de a coopera” (Art. 15 alin. 2 lit. c) este lipsită de criterii obiective. Aplicarea unei amenzi de până la 2% din cifra de afaceri mondială prin procedura sumară a art. 284 CPP (fără calea de atac a apelului) ridică probleme majore de acces liber la justiție și drept la apărare (Art. 21 și Art. 24), iar concentrarea tuturor plângerilor contravenționale la judecătoria sediului ANCOM (Art. 18) afectează proporționalitatea accesului la instanță.",
+      "euLawNote": "Proiectul transpune Directiva (UE) 2023/1544 (termen de transpunere 18 februarie 2026) și se corelează cu Regulamentul (UE) 2023/1543. Totuși, obligația suplimentară din Art. 8 alin. (6)-(7) impusă furnizorilor stabiliți în alte state membre care au notificat deja autoritatea centrală din alt stat UE reprezintă gold-plating contrar obiectivului de armonizare al pieței unice (dublând portalul Rețelei Judiciare Europene de la Art. 11) și, fiind o cerință națională nouă asupra serviciilor societății informaționale neimpusă de directivă, poate ridica probleme de notificare în temeiul Directivei (UE) 2015/1535 (TRIS). Directiva (UE) 2018/958 nu este direct incidentă (nu reglementează profesii reglementate), însă principiul proporționalității din dreptul UE (Art. 49 alin. 3 Carta DFUE) este tensionat de pragul minim fix de 100.000 lei.",
       "senatForm": {
-        "articleRef": "Art. 8 alin. (6) și Art. 5 alin. (1) lit. a)-b)",
-        "proposalContent": "1. La art. 8, alin. (6) se elimină (sau se limitează strict la furnizorii stabiliți în România, fără cei care doar oferă servicii pe teritoriul României, informarea făcându-se între autorități conform art. 7). 2. La art. 5 alin. (1) lit. a) și b), sintagma „unul mai multe sedii” se înlocuiește cu „unul sau mai multe sedii”.",
-        "argumentation": "Art. 8 alin. (6) impune o dublă raportare (gold-plating) contrară Directivei (UE) 2023/1544: obligă orice furnizor care oferă servicii în România să trimită la ANCOM dovada notificării depuse în alt stat membru, deși art. 7 prevede deja cooperarea directă între autoritățile centrale din UE. La art. 5 alin. (1) lit. a)-b) lipsește conjuncția „sau”.",
-        "otherComments": "La art. 8 alin. (3)-(4), ar fi util ca ANCOM să asigure o procedură de notificare exclusiv electronică, simplificată și gratuită pentru IMM-urile din IT stabilite în România care oferă servicii în alte state UE, astfel încât desemnarea propriului sediu din România să nu genereze costuri administrative suplimentare."
-      }
+        "articleRef": "Art. 8 alin. (6)-(7) și Art. 15 alin. (2)-(3)",
+        "proposalContent": "Abrogarea art. 8 alin. (6)-(7) și art. 15 alin. (1) lit. d)-e) (dubla notificare la ANCOM). La art. 15 alin. (2)-(3) și art. 16 alin. (2), plafonarea amenzii la max. 2% din cifra de afaceri (eliminând pragul minim fix care depășește maximul la IMM-uri), clarificarea noțiunii de «cooperare» și garantarea căii de atac depline.",
+        "argumentation": "Art. 8 alin. (6)-(7) impune suprareglementare contrară Directivei (UE) 2023/1544, dublând portalul Rețelei Judiciare Europene. Pragurile fixe de 100.000/10.000 lei depășesc matematic maximul de 2% la IMM-uri (încălcând art. 1 alin. 5 Constituție), iar amenda de 2% prin procedura sumară a art. 284 CPP restrânge accesul la justiție (art. 21).",
+        "otherComments": "Solicităm și corelarea termenului fix din art. 10 alin. (1) (18 august 2026) cu data adoptării deciziei ANCOM de la art. 8 alin. (3), pentru a evita sancționarea retroactivă, precum și eliminarea derogării de la art. 18 (care obligă toate firmele din țară să conteste amenzile doar la judecătoria sediului ANCOM din București)."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "status": "ok",
-      "durationMs": 77693,
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Furnizorii de internet, cloud și mesagerie trebuie să aibă o «adresă» în UE unde procurorii pot trimite cereri de probe",
-      "verdictShort": "Este o lege tehnică de transpunere obligatorie, în mare parte fidelă Directivei (UE) 2023/1544, care nu dă noi puteri de acces la date. Are însă o obligație birocratică suplimentară (art. 8 alin. 6), o trimitere incompletă la regimul datelor din domeniul penal și multe greșeli de redactare.",
-      "initiatorClaim": "Guvernul (MEDAT și ANCOM) spune că transpune Directiva (UE) 2023/1544, pentru ca autoritățile să știe unde să trimită ordinele de obținere a probelor electronice. Scopul declarat este eliminarea cerințelor naționale disparate și creșterea securității juridice pentru furnizori și autorități.",
-      "realityCheck": "Legea obligă furnizorii de comunicații electronice, servicii de domenii/IP și servicii digitale de comunicare sau stocare care operează în UE să desemneze un sediu cu personalitate juridică sau un reprezentant legal într-un stat membru participant. Desemnarea se notifică autorității centrale, iar ANCOM devine autoritate centrală. Legea nu reglementează conținutul ordinelor de divulgare, care rămâne în Regulamentul (UE) 2023/1543 și în legislația procesual-penală. Chichițele sunt trei: obligația suplimentară de a trimite ANCOM dovada notificării făcute în alt stat (art. 8 alin. 6), schimbul de date personale între ANCOM, poliție și autoritățile judiciare doar sub GDPR (art. 6 alin. 3) și sintagma nedefinită «exclusiv pe teritoriul României», care decide cine e exceptat.",
+      "durationMs": 319424,
+      "sourceEndMarker": "SF-D6EF710C",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Furnizorii de internet și aplicații își numesc un „ghișeu” în UE pentru cererile de probe din dosarele penale",
+      "verdictShort": "Este o transpunere obligatorie și în mare parte tehnică a unei directive UE, adoptată după termenul din 18 februarie 2026. Problemele sunt la sancțiuni: o amendă judiciară cu minim 100.000 lei, care poate lovi și un reprezentant persoană fizică, și o obligație de raportare către ANCOM pe care directiva nu o cere.",
+      "initiatorClaim": "Guvernul (MEDAT, împreună cu ANCOM) spune că transpune Directiva (UE) 2023/1544. Scopul declarat este ca autoritățile din UE să aibă mereu o adresă clară în Uniune unde trimit ordinele de predare sau păstrare a probelor electronice, în locul cerințelor naționale disparate, cu mai multă securitate juridică pentru furnizori și autorități.",
+      "realityCheck": "Orice furnizor de comunicații electronice, servicii de domenii și IP, mesagerie sau stocare de date care are utilizatori și în alte state UE trebuie să desemneze un sediu sau un reprezentant legal și să-l notifice. ANCOM primește notificările, le publică și dă amenzi contravenționale de până la 2% din cifra de afaceri mondială. Pentru neexecutarea ordinelor apare o amendă judiciară de la 100.000 lei la 2% din cifra de afaceri, aplicată prin procedura sumară din art. 284 CPP. Lege prinde și firme românești mici cu clienți din alte state, deși analiza de impact spune că mediul de afaceri nu e afectat.",
       "affectedGroups": [
         "IT & AI",
         "IMM & Antreprenori",
         "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Art. 3 alin. (2) folosește opțiunea din Directivă de a excepta furnizorii stabiliți în România care oferă servicii exclusiv în România. «Exclusiv» nu este definit: un mic hosting românesc cu câțiva clienți în Bulgaria sau Republica Moldova nu știe sigur dacă intră sub incidența legii.",
-        "Art. 8 alin. (6) obligă furnizorii stabiliți sau activi în România, care și-au desemnat destinatarul în alt stat membru, să trimită ANCOM dovada notificării în 30 de zile. Directiva nu prevede această obligație, iar informația poate circula direct între autoritățile centrale prin cooperarea de la art. 7.",
-        "Art. 6 alin. (3) permite schimbul de date personale între ANCOM, poliție și autoritățile judiciare doar în condițiile GDPR și ale Legii nr. 190/2018. Pentru poliție și parchete se aplică însă Directiva (UE) 2016/680 și Legea nr. 363/2018, iar textul nu definește scopul, categoriile de date sau durata păstrării.",
-        "Art. 4 pct. 5 cere ca sediul desemnat să aibă personalitate juridică (regulă din Directivă). Un PFA sau un II care furnizează servicii în UE nu se poate desemna pe sine și trebuie să apeleze la o entitate terță. Costul este atenuat de art. 5 alin. (3), care permite un destinatar comun pentru mai mulți furnizori.",
-        "Redactarea are erori: «territoriul» apare repetat; la art. 5 alin. (1) lit. a) și b) lipsește «sau» din «unul mai multe»; la art. 5 alin. (3) scrie «furnizorii» în loc de «furnizori». Trimiterile alternează între «art. 2» și «art. 2 lit. a)-c)» (art. 4 pct. 5, art. 5 lit. b) vs. lit. d)), deși lit. d) vizează dreptul național."
+        "Art. 15 alin. (2)-(3): neexecutarea ordinelor, necooperarea sau lipsa măsurilor tehnice se sancționează cu «amendă judiciară» de la 100.000 lei la 2% din cifra de afaceri mondială. Textul nu spune a cui cifră de afaceri se ia, a furnizorului sau a reprezentantului. Cine nu are cifră de afaceri, inclusiv o persoană fizică numită reprezentant legal (art. 4 pct. 6), primește între 100.000 și 200.000 lei.",
+        "Art. 17 alin. (2): amenda judiciară o aplică autoritatea care execută ordinul (procuror sau judecător), după art. 284 CPP. Persoana amendată are 10 zile pentru o cerere de anulare sau reducere, iar amenda aplicată de instanță e revizuită tot de ea, definitiv. Procedura a fost gândită pentru amenzi de ordinul miilor de lei, nu pentru sume care pot ajunge la sute de milioane.",
+        "Art. 8 alin. (6)-(7) și art. 15 alin. (1) lit. d)-e): furnizorii care și-au desemnat sediul în alt stat trebuie să trimită și ANCOM dovada notificării de acolo, în 30 de zile, sub amendă de 10.000–100.000 lei (art. 16 alin. 1). Directiva cere notificare doar în statul ales, iar datele sunt oricum publice pe site-ul Rețelei Judiciare Europene (art. 11).",
+        "Art. 3 alin. (2) și art. 4 pct. 2-3: sunt exceptați doar furnizorii care oferă servicii exclusiv în România. O firmă românească de găzduire, un registrar de domenii, un forum sau o aplicație cu chat care are utilizatori și în alte state (de exemplu din diaspora) intră sub lege. Textul nu preia precizarea din considerentele directivei că simpla accesibilitate a site-ului nu înseamnă oferire de servicii.",
+        "Art. 16 alin. (2): amenzile pentru nedesemnare, nenotificare sau lipsa resurselor merg de la 10.000 lei la 2% din cifra de afaceri mondială, prin derogare de la plafonul de 100.000 lei din OG 2/2001. La o microfirmă cu sub 500.000 lei cifră de afaceri, maximul de 2% iese sub minim, iar art. 16 alin. (3) acoperă doar anul de început al activității.",
+        "Art. 10 și art. 21: termenul de desemnare este data fixă de 18 august 2026, preluată din calendarul directivei, în timp ce legea intră în vigoare la 30 de zile de la publicare. Fereastra reală de conformare a fost scurtă. Pentru cine a început activitatea după 18 februarie 2026, termenul de 6 luni curge de dinainte ca obligația să existe.",
+        "Art. 15 alin. (2) lit. b): neexecutarea ordinelor se sancționează fără excepție pentru refuzul justificat permis de regimul ordinului, de pildă imposibilitatea sau conflictul de legi din Regulamentul (UE) 2023/1543. Aceeași faptă poate fi sancționată și după art. 15 din regulament, prin legea separată a Ministerului Justiției pe care expunerea de motive o invocă drept model."
       ],
-      "blindSpotsCaught": "Textul extras se oprește la art. 8 alin. (7), deci regimul sancționator nu poate fi evaluat, deși art. 7 alin. (3) și (5) arată că el există. Trebuie verificat că sancțiunile sunt proporționale, diferențiate pentru IMM-uri și că nu sancționează reprezentantul legal pentru fapte proprii ale furnizorului fără garanții procedurale. Tot de verificat sunt trimiterile la OUG nr. 111/2011, art. 4 alin. (1) pct. 9 și art. 135, după modificările din transpunerea Codului european al comunicațiilor electronice, pentru că o trimitere greșită afectează previzibilitatea. Termenul de transpunere a Directivei (18 februarie 2026) a fost depășit, ceea ce explică procedura de urgență și expune România la procedură de infringement.",
-      "constitutionalityNote": "Legea nu pare să ridice probleme majore. Ea stabilește doar destinatarul ordinelor, iar garanțiile privind accesul la date rămân în Regulamentul 2023/1543 și în Codul de procedură penală. Pentru art. 1 alin. (5) din Constituție (claritate și previzibilitate) există trei riscuri: sintagma «exclusiv pe teritoriul României» nedefinită, trimiterile inconsecvente la art. 2 și erorile de redactare. Art. 6 alin. (3) poate fi criticat din perspectiva art. 26 (viața privată) și a art. 53 (restrângerea drepturilor), pentru că permite schimb de date personale între autorități fără o delimitare clară a scopului, a categoriilor de date și a duratei păstrării. Art. 23 alin. (12) nu este direct relevant, deoarece legea nu instituie infracțiuni sau pedepse penale în textul analizat.",
-      "euLawNote": "Proiectul transpune în general corect Directiva (UE) 2023/1544, iar excepția de la art. 3 alin. (2) este permisă de Directivă. Art. 8 alin. (6) riscă să încalce interdicția din Directivă de a impune furnizorilor obligații suplimentare celor derivate din ea, ceea ce ar fi supra-reglementare și o barieră pentru libera prestare a serviciilor. Directiva (UE) 2018/958 nu este aplicabilă, deoarece nu se reglementează o profesie. Pentru TRIS (Directiva 2015/1535), transpunerea unui act UE obligatoriu este în principiu exceptată de la notificare. O obligație suplimentară care vizează specific serviciile societății informaționale, precum art. 8 alin. (6), ar putea însă necesita notificare TRIS prealabilă.",
+      "blindSpotsCaught": "(1) Art. 15 alin. (3) leagă minimul de 100.000 lei de lipsa cifrei de afaceri, iar art. 4 pct. 6 permite reprezentanți persoane fizice. Regula care echivalează cifra de afaceri cu veniturile brute există doar pentru contravenții (art. 16 alin. 4), nu și pentru amenda judiciară. (2) Art. 16 alin. (4) arată că PFA-urile, întreprinderile individuale și cele familiale sunt vizate, dar art. 4 pct. 5 cere ca sediul desemnat să aibă personalitate juridică, pe care ele nu o au. Textul nu spune cum se conformează. (3) Art. 19 alin. (2) prezintă plata a jumătate din amendă ca facilitate, dar e vorba de jumătate din amenda aplicată, nu din minimul legal ca la art. 28 din OG 2/2001. La amenzi calculate pe cifra de afaceri, varianta e mult mai puțin favorabilă decât regula generală. Expunerea mai invocă o derogare de la Legea nr. 203/2018 care nu apare în text.",
+      "constitutionalityNote": "Nucleul legii este compatibil cu Constituția. Ea transpune o obligație UE (art. 148) și nu dă autorităților puteri noi de acces la date, ci doar stabilește unde se trimit ordinele emise după regulile existente. Vulnerabile sunt sancțiunile. (a) Previzibilitate (art. 1 alin. 5, art. 23 alin. 12): «a coopera» nu e definit și nu se spune a cui cifră de afaceri dă plafonul amenzii judiciare. (b) Acces la justiție și proces echitabil (art. 21, art. 6 CEDO): sunt amenzi cu caracter penal în sens CEDO, aplicate prin procedura sumară din art. 284 CPP, în care amenda dată de instanță e revizuită tot de ea. (c) Egalitate (art. 16): neexecutarea aceluiași ordin al procurorului român atrage regimul obișnuit din art. 283 CPP dacă ordinul e trimis direct furnizorului (art. 3 alin. 3), dar 100.000 lei – 2% din cifra de afaceri dacă e trimis sediului desemnat. (d) Neretroactivitate (art. 15 alin. 2): nedesemnarea nu poate fi sancționată pentru perioada de dinainte de intrarea în vigoare, oricare ar fi data din art. 10. Legea fiind adoptată, aceste critici pot ajunge la CCR doar pe calea excepției de neconstituționalitate.",
+      "euLawNote": "Directiva (UE) 2023/1544 trebuia transpusă până la 18 februarie 2026, deci legea închide o întârziere și riscul unei proceduri de constatare a neîndeplinirii obligațiilor. Transpunerea e în mare parte fidelă: definițiile, cele patru categorii de furnizori, excepția pentru furnizorii exclusiv naționali, limba română pentru sediile din România și publicarea pe site-ul RJE. Abaterile sunt următoarele. Art. 8 alin. (6)-(7) adaugă o obligație pe care art. 1 alin. (4) din directivă o interzice; dacă fiecare stat ar cere la fel, s-ar reface fragmentarea pe care directiva voia s-o elimine. Neexecutarea unui ordin european poate fi sancționată și după art. 15 din Regulamentul (UE) 2023/1543, cu risc de dublă sancționare (art. 50 din Cartă). La art. 6 alin. (3), schimbul de date cu poliția și autoritățile judiciare trimite doar la GDPR, deși pentru ele se aplică Directiva (UE) 2016/680 (Legea nr. 363/2018). TRIS (2015/1535): măsurile care transpun fidel directiva sunt scutite de notificare (art. 7), dar obligațiile suplimentare pentru serviciile societății informaționale ar fi trebuit notificate; dacă nu au fost, pot fi inopozabile furnizorilor. Directiva 2018/958 nu se aplică, pentru că legea nu reglementează o profesie.",
       "senatForm": {
-        "articleRef": "Art. 8 alin. (6)",
-        "proposalContent": "Se elimină alin. (6). Alternativ: «(6) ANCOM obține informațiile privind destinatarii desemnați în alte state membre de furnizorii care oferă servicii în România prin cooperare cu autoritățile centrale ale acestora, potrivit art. 7 alin. (2), fără obligații suplimentare pentru furnizori.»",
-        "argumentation": "Directiva (UE) 2023/1544 interzice statelor să impună furnizorilor obligații suplimentare celor derivate din ea. Alin. (6) dublează notificarea deja făcută în alt stat membru, adaugă birocrație și risc de sancțiuni pentru furnizorii mici, iar informația circulă oricum între autoritățile centrale (art. 7). Obligația poate necesita și notificare TRIS.",
-        "otherComments": "Art. 6 alin. (3) să trimită și la Legea nr. 363/2018 și să precizeze scopul și durata păstrării datelor. Să fie definită sintagma «exclusiv pe teritoriul României» (art. 3 alin. 2). Corecturi: «territoriul», «unul sau mai multe», «furnizori» (art. 5 alin. 3). Trimiterile la art. 2 și la art. 2 lit. a)-c) să fie uniformizate."
-      }
+        "articleRef": "Art. 15 alin. (2)-(3) și art. 17 alin. (2)",
+        "proposalContent": "Alin. (2): amenda judiciară se aplică doar pentru neexecutarea nejustificată potrivit regimului actului, cu plafon de 2% din cifra de afaceri mondială a furnizorului. Alin. (3): pentru reprezentanții persoane fizice și furnizorii fără cifră de afaceri, amenda e de 10.000–100.000 lei. Art. 17 alin. (2): cererea de anulare sau reducere o judecă instanța superioară.",
+        "argumentation": "Amenda judiciară din CPP e făcută pentru câteva mii de lei. Aici minimul e 100.000 lei chiar și pentru un reprezentant persoană fizică, nu se spune a cui cifră de afaceri dă plafonul, iar «a coopera» nu e definit. O sancțiune atât de mare e penală în sensul CEDO și cere faptă clară, proporționalitate și control judiciar deplin (art. 21, art. 23 alin. 12 Constituție).",
+        "otherComments": "Legea e deja adoptată (Lege 218/2026), deci propunerea poate fi preluată într-o lege de modificare. Tot acolo: art. 8 alin. (6)-(7) cer dovada notificării din alt stat și la ANCOM, sub amendă, deși directiva interzice obligații suplimentare (art. 1 alin. 4) și datele sunt publice pe site-ul RJE; iar art. 10 are termen fix 18.08.2026, nelegat de intrarea în vigoare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "status": "ok",
-      "durationMs": 99092,
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Un destinatar în UE pentru cererile de probe electronice",
-      "verdictShort": "Fragmentul descrie o transpunere europeană utilă, cu risc redus: stabilește cui pot fi comunicate cererile legale de probe electronice. Evaluarea este provizorie, deoarece textul se întrerupe la art. 8 alin. (7), înaintea dispozițiilor care ar permite verificarea completă a termenelor și sancțiunilor.",
-      "initiatorClaim": "Guvernul urmărește să elimine dificultățile de comunicare cu furnizorii de servicii digitale, inclusiv cei din afara UE. Desemnarea unui destinatar european ar accelera cooperarea pentru obținerea legală a probelor în procedurile penale.",
-      "realityCheck": "Art. 5 obligă furnizorii vizați să desemneze un sediu sau un reprezentant într-un stat membru eligibil, iar art. 6 atribuie ANCOM supravegherea acestui mecanism. Fragmentul nu instituie o putere autonomă de acces generalizat la date: legalitatea fiecărui ordin depinde de instrumentul aplicabil potrivit art. 2. Principala sarcină suplimentară identificabilă este dovada notificării din alt stat membru, cerută separat de ANCOM prin art. 8 alin. (6).",
+      "durationMs": 108831,
+      "sourceEndMarker": "SF-D6EF710C",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Reprezentanți ai platformelor pentru primirea ordinelor privind probele electronice",
+      "verdictShort": "Mecanismul este util cooperării judiciare, dar textul furnizat conține probleme serioase de calcul al amenzilor și îngreunează contestarea sancțiunilor. Riscul provine din aceste efecte concrete, nu din simpla desemnare a unui reprezentant.",
+      "initiatorClaim": "Inițiatorii urmăresc transpunerea Directivei (UE) 2023/1544 și asigurarea unui destinatar accesibil în UE pentru ordinele privind probele electronice. Ei promit cooperare mai rapidă și securitate juridică pentru autorități și furnizori.",
+      "realityCheck": "Legea instituie obligații de reprezentare, notificare și asigurare a resurselor pentru furnizorii vizați, fără să creeze prin ea însăși un drept general de acces la date: legalitatea fiecărui ordin depinde de instrumentul în baza căruia este emis. Introduce însă amenzi potențial contradictorii, notificări suplimentare către ANCOM și derogări procedurale mai împovărătoare decât dreptul comun. Analiza privește forma inițiatorului furnizată; identitatea acesteia cu Legea 218/2026 și sursele externe nu au putut fi verificate online.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "IT & AI",
         "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Art. 3 alin. (2) exclude numai furnizorii stabiliți în România care oferă servicii exclusiv în România; simpla stabilire în România nu acordă o scutire dacă furnizorul operează transfrontalier.",
-        "Art. 4 pct. 1 nu include automat orice site sau aplicație AI. Pentru serviciile societății informaționale contează comunicarea între utilizatori ori stocarea/prelucrarea datelor în condițiile definite; serviciile financiare indicate sunt exceptate.",
-        "Art. 5 permite desemnarea într-un alt stat membru eligibil, fără obligația generală de reprezentare în România. Alin. (3) permite folosirea aceluiași destinatar de mai mulți furnizori, ceea ce poate reduce costurile IMM-urilor.",
-        "Art. 8 alin. (6) cere furnizorului să trimită ANCOM dovada notificării din alt stat membru în 30 de zile. Această formalitate suplimentară necesită justificare în raport cu armonizarea europeană și cu posibilitatea cooperării între autorități prevăzută de art. 7.",
-        "Art. 6 alin. (3) permite schimburi de date personale pentru identificarea și localizarea furnizorilor. Trimiterea la GDPR nu autorizează colectarea nelimitată: sunt necesare un scop determinat, date strict necesare și respectarea regimului aplicabil fiecărei prelucrări.",
-        "Desemnarea, notificările și actualizarea datelor generează costuri administrative pentru furnizori; ANCOM primește atribuții de supraveghere și cooperare. Fragmentul nu introduce taxe pentru cetățeni și nu permite cuantificarea impactului bugetar sau evaluarea eventualelor amenzi."
+        "Art. 15 alin. (2) stabilește un minim de 100.000 lei și un maxim de 2% din cifra de afaceri mondială: pentru o cifră de afaceri pozitivă sub 5 milioane lei, maximul este inferior minimului. Art. 15 alin. (3) rezolvă unele situații speciale, dar nu această categorie în ansamblu.",
+        "Art. 16 alin. (2) repetă problema: sub 500.000 lei cifră de afaceri, plafonul de 2% este inferior minimului de 10.000 lei. Excepția pentru anul începerii activității nu acoperă toate firmele mici și nici toate situațiile ulterioare fără cifră de afaceri determinabilă.",
+        "Art. 18 trimite plângerea contravențională la judecătoria sediului autorității constatatoare, înlocuind alegerea teritorială din dreptul comun. Pentru sancțiunile ANCOM, aceasta poate concentra litigiile la București și crește costurile operatorilor din alte localități.",
+        "Art. 19 alin. (2) permite plata a jumătate din amenda efectiv aplicată, în locul jumătății minimului legal din dreptul comun. Art. 20 extinde prescripția aplicării sancțiunilor contravenționale la trei ani; aceste derogări se referă la contravenții, nu automat și la amenzile judiciare.",
+        "Art. 8 alin. (6)-(7) obligă furnizorul care și-a notificat reprezentantul într-un alt stat membru să transmită ANCOM și dovada notificării, inclusiv a actualizărilor. Este o sarcină administrativă suplimentară, sancționată distinct, care trebuie examinată în raport cu armonizarea europeană.",
+        "Art. 10, coroborat cu art. 21, necesită verificarea datei publicării: dacă obligațiile intră în vigoare după expirarea termenelor stabilite, lipsesc termene tranzitorii realizabile. Termenul european depășit nu permite sancționarea retroactivă a neexecutării unei obligații naționale încă neintratе în vigoare.",
+        "Art. 11 alin. (1) face publice informațiile notificate potrivit întregului art. 9, nu doar datele operative de contact. Formularea poate include declarații și date personale nenecesare publicității; trebuie delimitate informațiile publice de cele accesibile exclusiv autorităților.",
+        "Art. 3 alin. (2) exceptează furnizorii stabiliți în România care lucrează exclusiv în România; nu există însă o excepție generală pentru microîntreprinderile transfrontaliere. Nu sunt introduse taxe sau obligații generale de păstrare a tuturor datelor, iar costurile reprezentării și ale conformării nu sunt evaluate în expunerea de motive."
       ],
-      "blindSpotsCaught": "Directiva 2023/1544 organizează destinatarii cererilor, iar Regulamentul 2023/1543 reglementează ordinele europene: existența reprezentantului nu înlocuiește condițiile legale de acces la probe. Termenul european de transpunere a directivei era 18 februarie 2026, distinct de termenul de desemnare pentru furnizorii existenți și de aplicarea regulamentului, ambele la 18 august 2026. Nu am putut verifica online aceste surse, identificatorii parlamentari sau stadiul comunicat; analiza privește fragmentul furnizat.",
-      "constitutionalityNote": "Nu rezultă o neconstituționalitate evidentă din fragment. Art. 1 alin. (5) din Constituție impune delimitarea previzibilă a obligațiilor, inclusiv a formalităților pe care ANCOM le poate stabili potrivit art. 8 alin. (3); elementele esențiale nu trebuie lăsate integral deciziei administrative. Art. 23 alin. (12) privește legalitatea pedepsei, dar fragmentul nu conține incriminări sau sancțiuni care să poată fi evaluate. Protecția vieții private și a corespondenței, potrivit art. 26 și 28, precum și accesul la justiție, potrivit art. 21, rămân relevante pentru ordinele concrete; obligația de reprezentare nu suprimă aceste garanții. Dacă există restrângeri, trebuie analizate și condițiile art. 53.",
-      "euLawNote": "Mecanismul corespunde în principiu Directivei (UE) 2023/1544 și poate reduce fragmentarea pieței unice; fragmentul nu creează un monopol profesional. Directiva (UE) 2018/958 privește testul de proporționalitate pentru reglementarea profesiilor și nu devine aplicabilă doar pentru că există obligații pentru întreprinderi; aici nu apare o profesie rezervată sau o calificare obligatorie. Pentru TRIS, Directiva (UE) 2015/1535 nu impune notificarea oricărei legi despre servicii digitale: art. 7 alin. (1) lit. (a) exceptează măsurile care execută acte obligatorii ale UE. Cerințele naționale suplimentare trebuie însă examinate separat, inclusiv pentru a stabili dacă sunt reguli notificabile privind serviciile societății informaționale. Art. 8 alin. (6) merită verificat și față de interdicția obligațiilor suplimentare din art. 1 alin. (3) al Directivei 2023/1544; simpla invocare a transpunerii nu justifică automat această formalitate.",
+      "blindSpotsCaught": "Art. 17 alin. (2) trimite amenzile judiciare la procedura art. 284 CPP, în timp ce art. 18-20 reglementează circuitul contravențional: căile de contestare nu trebuie confundate. La final nu există abrogări ori modificări exprese ale altor legi, dar există derogări semnificative de la OG nr. 2/2001. Expunerea de motive invocă și Legea nr. 203/2018, însă această derogare nu apare în textul normativ furnizat; explicația nu o poate introduce în lege.",
+      "constitutionalityNote": "Obiectivul urmărit este legitim. Intervalele de amendă imposibil de aplicat coerent ridică însă o problemă serioasă de previzibilitate potrivit art. 1 alin. (5) din Constituție; pentru sancțiunile cu natură materială penală sunt relevante și garanțiile legalității sancționării, fără a echivala automat orice amendă cu o pedeapsă penală în sensul art. 23 alin. (12). Competența teritorială restrictivă trebuie justificată în raport cu accesul efectiv la justiție, art. 21, iar publicarea datelor trebuie evaluată prin art. 26 și, dacă produce o restrângere, art. 53. O eventuală aplicare retroactivă ar contraveni art. 15 alin. (2). Acestea sunt vulnerabilități argumentabile, nu constatări definitive de neconstituționalitate.",
+      "euLawNote": "Directiva (UE) 2023/1544 justifică mecanismul reprezentării, iar Regulamentul (UE) 2023/1543 reglementează separat ordinele europene și garanțiile acestora; prezenta lege nu le poate înlătura printr-o obligație generică de executare. Dubla notificare către ANCOM trebuie verificată în raport cu limitele armonizării și interdicția obligațiilor suplimentare privind desemnarea reprezentării. Directiva 2018/958 privește profesiile reglementate și nu devine aplicabilă doar pentru că sunt impuse obligații unor întreprinderi digitale; textul nu instituie evident o asemenea profesie. Pentru TRIS, Directiva 2015/1535 exceptează măsurile de conformare cu acte obligatorii ale UE, dar eventualele cerințe naționale suplimentare trebuie analizate separat: caracterul digital nu dovedește singur obligația notificării. Publicitatea prevăzută la art. 11 trebuie să respecte minimizarea datelor din GDPR, iar sancțiunile și sarcinile pentru IMM-uri trebuie să rămână proporționale.",
       "senatForm": {
-        "articleRef": "Art. 8 alin. (6)",
-        "proposalContent": "Alineatul (6) al articolului 8 se elimină.",
-        "argumentation": "Furnizorul notifică deja autoritatea statului în care desemnează destinatarul. Dovada suplimentară cerută de ANCOM dublează formalitățile și ridică probleme față de art. 1 alin. (3) din Directiva (UE) 2023/1544. Verificarea desemnării poate utiliza cooperarea dintre autorități prevăzută la art. 7.",
-        "otherComments": "Propunere cetățenească pentru eventuala preluare de un parlamentar. Analiza privește fragmentul furnizat; sancțiunile și termenele din articolele neincluse necesită verificarea textului integral. Potrivit datelor comunicate, Senatul este Camera decizională; depunerea trebuie adaptată etapei parlamentare efective."
-      }
+        "articleRef": "Art. 18",
+        "proposalContent": "Art. 18. – Plângerea împotriva procesului-verbal de constatare a contravenției și de aplicare a sancțiunii se introduce și se soluționează potrivit dispozițiilor Ordonanței Guvernului nr. 2/2001, inclusiv regulilor de competență teritorială alternativă.",
+        "argumentation": "Concentrarea litigiilor la sediul autorității crește costurile de contestare pentru operatorii din alte localități, mai ales IMM-uri. Revenirea la competența alternativă din dreptul comun facilitează accesul efectiv la justiție, fără să reducă atribuțiile de control ale ANCOM.",
+        "otherComments": "Fișa indică o lege deja adoptată; în acest stadiu propunerea necesită o inițiativă de modificare legislativă. Forma promulgată trebuie verificată. Separat, sunt prioritare corectarea limitelor amenzilor din art. 15-16 și corelarea termenelor din art. 10 cu intrarea în vigoare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "analyzedAt": "2026-10-30T09:24:36.622Z",
+      "method": "first-14k",
+      "textChars": null,
+      "form": "initiator",
+      "agyModel": "gemini-4-argon-high",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 3
+      },
+      "corrections": 0,
+      "replacedAt": "2026-11-30T19:08:39.708Z",
+      "reasons": [
+        "metoda"
+      ]
+    }
+  ]
 }

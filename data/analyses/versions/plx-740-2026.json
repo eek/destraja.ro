@@ -1,0 +1,150 @@
+{
+  "slug": "plx-740-2026",
+  "billId": "PL-x 740/2026",
+  "updatedAt": "2026-12-02T08:27:20.632Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L588FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 1.7,
+      "riskLevel": "green",
+      "plainTitle": "28 iunie devine zi oficială de comemorare a victimelor ocupației sovietice din Basarabia, Nordul Bucovinei și Ținutul Herța",
+      "summaryTlDr": "Este o lege simbolică și benignă. Nu creează obligații, taxe, sancțiuni sau zile libere. Toate dispozițiile sunt facultative („pot”), iar singurele probleme sunt de redactare.",
+      "scores": {
+        "agy": 2,
+        "claude": 1,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/40/0/se840.pdf",
+      "source": "cdep.ro",
+      "riskScore": 1.7,
+      "riskLevel": "green",
+      "plainTitle": "Zi de comemorare, pe 28 iunie, a victimelor ocupației sovietice din Basarabia, Nordul Bucovinei și Ținutul Herța",
+      "summaryTlDr": "Lege simbolică și benignă: instituie o zi de comemorare fără zi liberă, fără obligații, fără sancțiuni și fără costuri impuse. Toate dispozițiile sunt facultative („pot”). Are doar câteva stângăcii de redactare, ușor de corectat.",
+      "scores": {
+        "agy": 2,
+        "claude": 1,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Doar corecturi de formă: denumirea din titlu schimbată, greșeala „Zina” corectată la art. 1",
+      "summary": "Senatul a făcut doar modificări de formă: a corectat o greșeală de scriere, a schimbat denumirea din titlu și formula de adoptare. Legea rămâne permisivă, fără obligații sau costuri pentru cetățeni și firme.",
+      "changes": [
+        {
+          "title": "Titlul folosește acum „Nordului Bucovinei”",
+          "text": "Titlul spune acum „Nordului Bucovinei”, dar art. 1–4 au rămas cu „Bucovinei de Nord”. Denumirea oficială a zilei nu mai e aceeași peste tot.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": null,
+          "before": "LEGE pentru instituirea zilei de 28 iunie ca „Ziua comemorării victimelor ocupației sovietice a Basarabiei, Bucovinei de Nord și Ținutului Herța”",
+          "after": "LEGE pentru instituirea zilei de 28 iunie ca „Ziua comemorării victimelor ocupației sovietice a Basarabiei, Nordului Bucovinei și Ținutului Herța”",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Corectată greșeala „Zina” din denumirea zilei",
+          "text": "La art. 1, cuvântul greșit „Zina” a fost înlocuit cu „Ziua”, deci denumirea zilei este acum scrisă corect.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 1",
+          "before": "Se instituie ziua de 28 iunie ca „Zina comemorării victimelor ocupației sovietice a Basarabiei, Bucovinei de Nord și Ținutului Herța”.",
+          "after": "Se instituie ziua de 28 iunie ca „Ziua comemorării victimelor ocupației sovietice a Basarabiei, Bucovinei de Nord și Ținutului Herța”.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Formula de adoptare: votat de Senat ca lege ordinară",
+          "text": "Formula finală arată acum adoptarea de către Senat la 2 noiembrie 2026, cu trimitere la art. 76 alin. (2) din Constituție. Este o etapă de procedură.",
+          "effect": "neutru",
+          "major": false,
+          "article": null,
+          "before": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) din Constituția României, republicată.",
+          "after": "Acest proiect de lege a fost adoptat de Senat în ședința din 2 noiembrie 2026, cu respectarea prevederilor articolului 76 alineatul (2) din Constituția României, republicată.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Colaborare permisă doar cu ONG-uri care au ca obiect promovarea zilei",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "Sintagma „instituții religioase” nu corespunde termenului legal „culte” din Legea 489/2006",
+            "major": false,
+            "article": "art. 3"
+          },
+          {
+            "text": "Denumire incoerentă: „Nordului Bucovinei” în titlu, „Bucovinei de Nord” în articole",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Termenul „celebrării” e nepotrivit pentru o zi de comemorare",
+            "major": false,
+            "article": "art. 4"
+          }
+        ],
+        "good": [
+          {
+            "text": "Doar prevederi permisive: fără obligații, sancțiuni sau zi liberă pentru cetățeni și firme",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Sprijinul financiar se acordă doar în limita resurselor disponibile, fără cheltuieli obligatorii",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "Denumirea zilei este scrisă corect, fără greșeala „Zina”",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Pot participa și organizațiile minorităților naționale și instituțiile culturale din străinătate",
+            "major": false,
+            "article": "art. 2"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 4,
+        "same": 0.5
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "c0570c34a113664d",
+        "b": "237e6d5755d8b3fa",
+        "findings": "93f8c628b9fe2904",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T08:27:20.632Z"
+    }
+  ]
+}

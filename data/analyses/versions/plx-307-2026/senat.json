@@ -2,14 +2,41 @@
   "billId": "PL-x 307/2026",
   "slug": "plx-307-2026",
   "version": "senat",
-  "updatedAt": "2026-10-29T03:04:48.108Z",
+  "updatedAt": "2026-12-01T02:16:36.708Z",
+  "coverage": {
+    "method": "whole-text-v1",
+    "form": "senat",
+    "billChars": 685,
+    "ordinanceChars": 18986,
+    "memoChars": 30626,
+    "memoSupplied": 30626,
+    "marker": "SF-51F44FFA"
+  },
+  "baseline": {
+    "method": "baseline-v2",
+    "file": "data/baseline/plx-307-2026.json",
+    "form": "senat",
+    "textHash": "51f44ffaf65dad77",
+    "fetchedAt": "2026-11-27T07:42:51.323Z",
+    "acts": 4,
+    "actsFound": 4,
+    "actsRepealed": 0,
+    "articlesFound": 8,
+    "articlesShown": 8,
+    "articleCap": 8000,
+    "articlesCut": 3,
+    "chars": 35963,
+    "truncated": false,
+    "included": true,
+    "key": "6ffac7254fc4bdef"
+  },
   "consensus": {
-    "riskScore": 5.3,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
-    "plainTitle": "Vânzarea părților dintr-un SRL trece prin filtrul ANAF; regulile pentru comerțul cu carburanți se mai relaxează",
-    "summaryTlDr": "Ordonanța este în mare parte corectivă: îndulcește câteva excese ale OUG 89/2025 din comerțul cu produse accizabile. În schimb, extinde filtrul fiscal la vânzarea părților sociale de la asociatul care deține controlul la orice asociat de SRL, chiar minoritar, și păstrează bariere mari de intrare pe piața angro de carburanți.",
-    "initiatorClaim": "Guvernul spune că vrea să oprească ieșirea formală a asociaților din firmele cu datorii la stat prin cesionarea părților sociale. Mai spune că vrea să corecteze regulile din OUG 89/2025 pentru operatorii cu produse accizabile, ca aceștia să nu-și blocheze activitatea, iar bugetul să încaseze accizele.",
-    "realityCheck": "Mecanic, OUG face trei lucruri. (1) Condițiile fiscale ale cesiunii părților sociale se aplică oricărui asociat de SRL și se verifică chiar la înregistrarea în registrul comerțului, așa că și un asociat minoritar fără niciun rol în conducere poate vedea respinsă înregistrarea ieșirii lui dintr-o firmă cu datorii. (2) Relaxează regulile OUG 89/2025: dispare criteriul „firmă nouă = risc fiscal”, toleranța la depunerea cu întârziere a declarațiilor crește de la 5 la 15 zile, iar autorizarea ca importator se limitează la produsele energetice. (3) Păstrează garanția de 2,5 milioane lei pentru angrosiștii de carburanți, rezervă calitatea de distribuitor firmelor afiliate unui antrepozitar autorizat și interzice prin definiție revânzarea între angrosiști fără depozitare.",
+    "plainTitle": "Aprobarea OUG 13/2026: mai puține reguli la accize, dar orice vânzare de părți sociale dintr-un SRL cu datorii cere garanții",
+    "summaryTlDr": "Partea de accize repară, în mare, excesele din OUG 89/2025 și e favorabilă operatorilor. Două măsuri au însă efecte mai largi decât se vede. Art. I extinde la orice asociat, oricât de mic, condiția de garanție la cesiunea de părți sociale. Art. V suspendă dreptul contribuabilului de a-și afla clasa de risc fiscal.",
+    "initiatorClaim": "Guvernul spune că vrea să împiedice ieșirea formală a asociaților din societăți cu datorii prin cesiunea părților sociale. Mai spune că vrea să corecteze și să facă aplicabile măsurile din OUG 89/2025 privind comerțul cu produse accizabile, mai ales carburanți, cu o perioadă tranzitorie pentru noile categorii de operatori.",
+    "realityCheck": "Art. I elimină referința la asociatul care deține controlul. Astfel, orice cesiune într-un SRL cu restanțe devine opozabilă fiscului doar dacă societatea sau cesionarul garantează toate datoriile restante. Garanția se execută dacă datoriile nu se sting în 60 de zile (alin. 4, nemodificat). Pe partea de accize, măsurile sunt de relaxare: importatorul autorizat se limitează la produsele de la art. 435 alin. (3), dispare criteriul de risc pentru autorizare recentă, toleranța la depunere trece de la 5 la 15 zile, garanția pentru GPL și păcură scade la 250.000 lei, iar plata anticipată de 36 de luni nu repornește la reautorizare. În același timp, OUG abrogă fără explicații art. 16 din OUG 70/2024 și suspendă art. 7 alin. (10) din Codul de procedură fiscală.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
@@ -17,88 +44,59 @@
       "Agricultură & Mediu"
     ],
     "senatForm": {
-      "articleRef": "Art. I (art. V alin. (1) și (3) din L. 239/2025)",
-      "proposalContent": "Partea introductivă a alin. (1) devine: „Cesiunea părților sociale ale asociatului unei SRL care deține controlul, peste 25% din capitalul social sau calitatea de administrator este opozabilă organului fiscal central în următoarele condiții:”. La alin. (3) se adaugă: „ANAF transmite certificatul către ONRC în cel mult 2 zile lucrătoare de la solicitare.”",
-      "argumentation": "Asociatul minoritar fără rol de conducere nu decide plata impozitelor firmei. A-i condiționa ieșirea de datoriile societății restrânge disproporționat dreptul de proprietate (art. 44 și 53 din Constituție), cu risc față de art. 115 alin. (6). Pragul de beneficiar real (Legea 129/2019) și calitatea de administrator acoperă abuzurile invocate în Expunere.",
-      "otherComments": "Corectați erorile materiale: „depositare”/„depozitare”, „depuis”, „fâră”, „territoriale”. Art. II pct. 3 rezervă calitatea de distribuitor de produse energetice firmelor afiliate unui antrepozitar autorizat, avantajând grupurile integrate vertical; cereți avizul Consiliului Concurenței. La pct. 10, comunicarea prin SPV ar fi mai sigură decât afișarea pe ușă."
+      "articleRef": "Art. I OUG 13/2026 (art. V alin.1 L.239/2025)",
+      "proposalContent": "La art. V alin. (1) lit. b) din Legea nr. 239/2025 se adaugă teza: „În cazul cesiunii de către un asociat care nu deține controlul, garanția se limitează la cota din obligațiile restante proporțională cu ponderea părților sociale cedate în capitalul social.”",
+      "argumentation": "Art. I extinde condițiile la orice cesiune, inclusiv a unui asociat minoritar, care ar trebui să garanteze toate datoriile firmei. Măsura depășește scopul din preambul (ieșirea asociatului care deține controlul) și poate bloca transferuri legitime, contrar art. 44, 45 și 53 din Constituție privind proporționalitatea.",
+      "otherComments": "Solicităm și: motivarea abrogării art. 16 din OUG 70/2024, lipsă din expunere; garanția că art. 7 alin. (10) CPF se aplică din nou de la 1.01.2027, cu acces în SPV și fără o nouă amânare; respectarea dreptului de acces (art. 15 GDPR) pentru persoanele fizice; reducerea cerinței de active în proprietate pentru IMM-uri."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
-      "status": "ok",
-      "durationMs": 79916,
-      "riskScore": 5,
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 102526,
+      "sourceEndMarker": "SF-51F44FFA",
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Control ANAF extins la orice cesiune de părți sociale în SRL-uri și ajustarea regulilor privind accizele la carburanți",
-      "verdictShort": "O ordonanță cu dublu efect: repară erori birocratice din OUG 89/2025 în domeniul accizelor și interconectează ONRC cu ANAF, dar extinde pe tăcute filtrul fiscal la orice cesiune de părți sociale dintr-un SRL, chiar și pentru asociații minoritari fără putere de decizie.",
-      "initiatorClaim": "Guvernul susține că vizează prevenirea ieșirii formale din firmele cu datorii a asociatului care deține controlul și că deblochează activitatea operatorilor corecți din piața produselor accizabile prin eliminarea unor criterii de risc excesive introduse la finalul anului 2025.",
-      "realityCheck": "Deși preambulul invocă doar asociatul care deține controlul, Art. I elimină din Legea nr. 239/2025 tocmai sintagma „care deține controlul”, supunând verificării fiscale și condițiilor de garanție cesiunea părților sociale ale oricărui asociat dintr-un SRL. În paralel, în materia accizelor, ordonanța aduce corecții binevenite (elimină riscul fiscal automat pentru firmele autorizate în ultimele 12 luni și mărește de la 5 la 15 zile toleranța la întârzierea declarațiilor), dar introduce comunicarea instantanee prin afișare pe ușă a deciziilor de revocare a antrepozitelor fiscale.",
+      "plainTitle": "Blocaj la vânzarea părților sociale în SRL-uri cu datorii, ajustări la accize și eliminarea notificărilor RO e-TVA",
+      "verdictShort": "O ordonanță-pachet cu efecte mixte: repară excese birocratice anterioare (elimină notificările RO e-TVA și scade garanțiile la GPL și păcură), dar extinde disproporționat blocajul cesiunilor de părți sociale la toți asociații de SRL și suspendă dreptul contribuabililor de a-și afla clasa de risc fiscal.",
+      "initiatorClaim": "Guvernul susține că vizează prevenirea ieșirii formale a asociatului care deține controlul din SRL-uri cu datorii, evitarea blocării pieței produselor accizabile prin măsuri tranzitorii și de clarificare, eliminarea notificărilor redundante RO e-TVA și evitarea supraîncărcării ANAF până la digitalizarea accesului la clasa de risc fiscal.",
+      "realityCheck": "Contrar preambulului, Art. I elimină referința la «asociatul care deține controlul», astfel încât și vânzarea a 1% dintr-un SRL cu datorii restante la ANAF se blochează la Registrul Comerțului fără garanții pentru toate datoriile firmei. În plus, Art. V suspendă până la 31 decembrie 2026 dreptul contribuabililor de a-și afla clasa de risc fiscal (intrat în vigoare după 3 ani de amânare), iar Art. II pct. 16 păstrează bariere de 5 milioane lei pentru angrosiștii de carburanți și impune reîntregirea garanției la simple «indicii» de infracțiune.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Contabili & Fiscalitate",
         "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Art. I (modificarea art. V alin. (1) din Legea nr. 239/2025): Elimină sintagma „care deține controlul”, astfel încât orice cesiune de părți sociale într-un SRL devine condiționată de verificarea datoriilor fiscale și, după caz, de constituirea de garanții la ANAF, blocând ieșirea din societate chiar și a unui asociat minoritar de 1% fără atribuții de administrare (deși alin. (3) simplifică procedura obligând ONRC să ceară direct certificatul fiscal de la ANAF).",
-        "Art. II pct. 4, 7, 8 și 12: Corectează excesele OUG nr. 89/2025 prin abrogarea criteriului care încadra automat la risc fiscal operatorii autorizați în ultimele 12 luni (art. 367 alin. (1^3) pct. 5 Cod fiscal), creșterea pragului de întârziere la depunerea declarațiilor de la 5 la 15 zile și restrângerea obligației de autorizare ca importator doar la produsele accizabile de la art. 435 alin. (3).",
-        "Art. II pct. 10 (art. 369 alin. (4^1) Cod fiscal): Instituie o derogare severă de la art. 47 alin. (10) din Codul de procedură fiscală, stabilind că decizia de suspendare, revocare sau anulare a autorizației de antrepozit fiscal se consideră comunicată chiar în ziua afișării înștiințării pe ușă (fără termenul standard de 15 zile).",
-        "Art. II pct. 16 (art. 435 alin. (3^14) lit. a) Cod fiscal): Menține pragul de garanție de 2.500.000 lei pentru angrosiștii de produse energetice (cu sau fără depozitare) și leagă consecințe juridice de simpla constatare a „indiciilor săvârșirii unei infracțiuni” de către organele competente."
+        "Art. I (modificarea art. V alin. 1 și 3 din Legea 239/2025): elimină condiția «asociatului care deține controlul», extinzând obligația de notificare la ANAF, constituire de garanții pentru datoriile societății și obținere a acordului fiscal la ONRC asupra oricărei cesiuni de părți sociale, inclusiv pentru asociați minoritari fără putere de decizie.",
+        "Art. V: suspendă până la 31 decembrie 2026 aplicarea art. 7 alin. (10) din Codul de procedură fiscală, lăsând contribuabilii fără dreptul legal de a-și cunoaște clasa/subclasa de risc fiscal, deși încadrarea la risc ridicat atrage sancțiuni și garanții severe.",
+        "Art. II pct. 16 (art. 435 alin. 3^14–3^17 Cod fiscal): reduce garanția angro pentru GPL și păcură de la 2,5 mil. lei la 250.000 lei (măsură pozitivă), dar menține pentru carburanți și biocombustibili obligația cumulată de 2,5 mil. lei garanție + 2,5 mil. lei active corporale fixe în proprietate inclusiv pentru angrosiștii fără depozitare, și obligă la reîntregirea garanției la simpla constatare a unor «indicii» de infracțiune.",
+        "Art. II pct. 10 (art. 369 alin. 4^1 Cod fiscal): decizia autorității vamale teritoriale de suspendare, revocare sau anulare a autorizației de antrepozit fiscal se consideră comunicată instantaneu la data afișării înștiințării pe ușa domiciliului fiscal, dacă titularul nu este găsit sau refuză primirea.",
+        "Art. IV (modificarea OUG 70/2024): abrogă art. 5, 8, 16 și art. 14 alin. (2) lit. h), eliminând Notificarea de conformare RO e-TVA și dubla reglementare a selecției pentru control fiscal (măsură utilă de debirocratizare).",
+        "Art. II pct. 4–8, 11–13, 17 și Art. III: măsuri reparatorii binevenite față de OUG 89/2025 — scutesc micii producători de vinuri de atestatul angro pentru producția proprie, elimină criteriul de risc fiscal pentru autorizările din ultimele 12 luni, cresc toleranța întârzierii declarațiilor de impunere de la 5 la 15 zile, clarifică plata anticipată a accizelor (36 luni de la prima autorizare) și instituie o fereastră tranzitorie de autorizare (31 martie – 30 aprilie 2026)."
       ],
-      "blindSpotsCaught": "Contradicție directă între Preambulul OUG nr. 13/2026 (precum și sinteza oficială a proiectului), care afirmă că măsura de la Art. I vizează „situațiile vizând modificarea deținerii controlului”, și textul normativ propriu-zis al Art. I, care șterge cuvintele „care deține controlul” din art. V alin. (1) al Legii nr. 239/2025,transformând o regulă anti-evaziune țintită pe asociații majoritari într-o restricție generală aplicabilă tuturor cesiunilor de părți sociale din orice SRL.",
-      "constitutionalityNote": "Art. I ridică probleme de constituționalitate prin raportare la art. 1 alin. (5) (calitatea legii și neconcordanța dintre preambul și textul normativ), art. 44 (dreptul de proprietate privată asupra părților sociale) și art. 45 (libertatea economică), întrucât instituie o formă de captivitate societară pentru asociații minoritari care nu au calitatea de administrator și nu răspund, potrivit Legii nr. 31/1990 și Codului de procedură fiscală, pentru datoriile curente ale societății. Totodată, la Art. II pct. 16, declanșarea unor măsuri pe baza unor simple „indicii ale săvârșirii unei infracțiuni” este lipsită de previzibilitate (art. 1 alin. (5)) și afectează prezumția de nevinovăție (art. 23 alin. (11)).",
-      "euLawNote": "Măsurile privind autorizarea importatorilor, exportatorilor și angrosiștilor de produse energetice se circumscriu Directivei (UE) 2020/262 privind regimul general al accizelor, iar restrângerea obligației de autorizare la produsele de la art. 435 alin. (3) și eliminarea prezumției automate de risc fiscal pentru operatorii noi reduc riscul de încălcare a principiului proporționalității și a libertății de circulație a mărfurilor (art. 34-36 TFUE). Totuși, blocarea cesiunii părților sociale pentru asociații minoritari (Art. I) poate constitui o restricție disproporționată asupra libertății de stabilire și a liberei circulații a capitalurilor (art. 49 și art. 63 TFUE). Proiectul nu vizează servicii ale societății informaționale, nefiind incidentă Directiva (UE) 2015/1535 (TRIS).",
+      "blindSpotsCaught": "Trei chichițe procedurale ascunse: (1) Art. V (suspendarea accesului contribuabililor la propria clasă de risc fiscal) și Art. IV (abrogările RO e-TVA) nu sunt motivate deloc în preambulul de urgență al OUG și lipsesc chiar din obiectul de reglementare din fișa Camerei; (2) Art. IV pct. 1 abrogă și art. 16 din OUG 70/2024 fără nicio explicație în Expunerea de motive; (3) Art. VII derogă din nou de la regula predictibilității de 6 luni (art. 4 Cod fiscal), lăsând doar 22 de zile până la intrarea în vigoare (31 martie 2026) și 30 de zile pentru conformare, în condițiile unui text cu erori materiale de redactare («depositare», «au depuis», «fâră»).",
+      "constitutionalityNote": "Vulnerabilități serioase pe patru paliere: (1) Art. 115 alin. (4) — lipsa motivării situației extraordinare în preambulul OUG pentru Art. IV și Art. V; (2) Art. 44, 45 și 53 — extinderea blocajului de cesiune și a obligației de garantare la asociați minoritari fără control este disproporționată și contrazice chiar scopul declarat în preambul; (3) Art. 1 alin. (5) și art. 23 alin. (11) — obligația din Art. II pct. 16 de a reîntregi garanția la nivelul unui prejudiciu evaluat pe baza unor simple «indicii» de infracțiune constatate de «organe competente» nedefinite afectează previzibilitatea legii și prezumția de nevinovăție; (4) Art. II pct. 10 — prezumția de comunicare instantanee prin afișare pe ușă limitează efectiv dreptul la apărare al micilor producători.",
+      "euLawNote": "Directiva (UE) 2015/1535 (TRIS) nu este incidentă (măsuri fiscale, nu reglementări tehnice sau servicii ale societății informaționale), iar Directiva (UE) 2018/958 nu se aplică direct nefiind vorba de profesii reglementate. Totuși, din perspectiva pieței unice (art. 49 și 56 TFUE, Directiva Servicii 2006/123/CE și Directiva (UE) 2020/262 privind accizele), păstrarea la Art. II pct. 16 a obligației ca inclusiv angrosiștii fără depozitare de carburanți/biocombustibili să dețină în proprietate active corporale fixe de 2,5 mil. lei (pe lângă garanția de 2,5 mil. lei) și interdicția de revânzare către alți distribuitori/angrosiști ridică probleme serioase de proporționalitate și distorsionează concurența în favoarea marilor antrepozitari integrați vertical.",
       "senatForm": {
-        "articleRef": "Art. I din OUG nr. 13/2026",
-        "proposalContent": "La Art. I, partea introductivă a art. V alin. (1) din Legea nr. 239/2025 se modifică astfel: „(1) Cesiunea părților sociale ale asociatului care deține controlul sau are calitatea de administrator al unei societăți cu răspundere limitată este opozabilă organului fiscal central în următoarele condiții:”",
-        "argumentation": "Preambulul OUG 13/2026 vizează doar „asociatul care deține controlul”, dar Art. I elimină această sintagmă și blochează cesiunea pentru orice asociat. Un asociat minoritar fără rol de administrator rămâne captiv într-un SRL cu datorii, fiindu-i încălcate dreptul de proprietate (art. 44) și libertatea economică (art. 45 Constituție).",
-        "otherComments": "La Art. II pct. 10 (art. 369 alin. (4^1) Cod fiscal), comunicarea deciziei chiar în ziua afișării pe ușă (fără termenul de 15 zile din art. 47 alin. (10) CPF) afectează dreptul la apărare. De asemenea, la Art. II pct. 16, sintagma „indiciile săvârșirii unei infracțiuni” este imprecisă și încalcă prezumția de nevinovăție."
-      }
+        "articleRef": "Articol unic (Art. I din OUG nr. 13/2026)",
+        "proposalContent": "La Art. I din OUG 13/2026, art. V alin. (1) din Legea 239/2025 va avea următorul cuprins: «(1) Cesiunea părților sociale ale asociatului care deține controlul într-o societate cu răspundere limitată sau care determină schimbarea controlului este opozabilă organului fiscal central în următoarele condiții:»",
+        "argumentation": "Eliminarea condiției controlului contrazice preambulul OUG 13/2026 și blochează cesiunile asociaților minoritari fără putere de decizie, cerând garanții pentru toate datoriile firmei. Măsura încalcă proporționalitatea, proprietatea privată și libertatea economică (art. 44, 45 și 53 din Constituție), afectând investițiile în IMM-uri.",
+        "otherComments": "Solicităm și eliminarea Art. V (suspendarea dreptului contribuabililor de a-și afla clasa de risc fiscal, nemotivată în preambulul OUG) și revizuirea Art. II pct. 16 privind reîntregirea garanției la simple «indicii» de infracțiune și cerința de active fixe de 2,5 mil. lei pentru angrosiștii fără depozitare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "status": "ok",
-      "durationMs": 187715,
+      "durationMs": 85420,
+      "sourceEndMarker": "SF-51F44FFA",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Vânzarea părților dintr-un SRL trece prin filtrul ANAF; regulile pentru comerțul cu carburanți se mai relaxează",
-      "verdictShort": "Ordonanța este în mare parte corectivă: îndulcește câteva excese ale OUG 89/2025 din comerțul cu produse accizabile. În schimb, extinde filtrul fiscal la vânzarea părților sociale de la asociatul care deține controlul la orice asociat de SRL, chiar minoritar, și păstrează bariere mari de intrare pe piața angro de carburanți.",
-      "initiatorClaim": "Guvernul spune că vrea să oprească ieșirea formală a asociaților din firmele cu datorii la stat prin cesionarea părților sociale. Mai spune că vrea să corecteze regulile din OUG 89/2025 pentru operatorii cu produse accizabile, ca aceștia să nu-și blocheze activitatea, iar bugetul să încaseze accizele.",
-      "realityCheck": "Mecanic, OUG face trei lucruri. (1) Condițiile fiscale ale cesiunii părților sociale se aplică oricărui asociat de SRL și se verifică chiar la înregistrarea în registrul comerțului, așa că și un asociat minoritar fără niciun rol în conducere poate vedea respinsă înregistrarea ieșirii lui dintr-o firmă cu datorii. (2) Relaxează regulile OUG 89/2025: dispare criteriul „firmă nouă = risc fiscal”, toleranța la depunerea cu întârziere a declarațiilor crește de la 5 la 15 zile, iar autorizarea ca importator se limitează la produsele energetice. (3) Păstrează garanția de 2,5 milioane lei pentru angrosiștii de carburanți, rezervă calitatea de distribuitor firmelor afiliate unui antrepozitar autorizat și interzice prin definiție revânzarea între angrosiști fără depozitare.",
-      "affectedGroups": [
-        "IMM & Antreprenori",
-        "Contabili & Fiscalitate",
-        "Agricultură & Mediu"
-      ],
-      "keyFindings": [
-        "Art. I: condițiile de opozabilitate a cesiunii părților sociale (art. V din Legea nr. 239/2025) nu mai privesc doar asociatul care deține controlul, ci pe orice asociat al unui SRL. Ele se verifică la înregistrarea cesiunii în registrul comerțului, iar ONRC cere direct de la ANAF certificatul de atestare fiscală (art. 70^1 din Codul de procedură fiscală). Este un lucru bun că cetățeanul nu mai aleargă după certificat.",
-        "Art. II pct. 7–8: se abrogă criteriul de risc fiscal ridicat pentru operatorii autorizați sau înregistrați în ultimele 12 luni. Pragul de întârziere la depunerea declarațiilor de impunere crește de la 5 la 15 zile. Este o relaxare reală față de OUG 89/2025.",
-        "Art. II pct. 4, 12 și 13: obligația de autorizare ca importator se restrânge la produsele energetice prevăzute la art. 435 alin. (3) din Codul fiscal. Antrepozitarii autorizați și expeditorii înregistrați sunt scutiți de autorizare și de garanția prevăzută la art. 391 alin. (1).",
-        "Art. II pct. 3: „distribuitorul de produse energetice” trebuie să fie afiliat, în sensul art. 7 pct. 26, unui antrepozitar autorizat. Pct. 1 permite angrosistului fără depozitare să vândă doar către consumatori finali și stații de carburanți. Lanțul comercial este închis prin definiție.",
-        "Art. II pct. 6 și 9: antrepozitele fiscale ale micilor producători de vin (alții decât contribuabilii mari și mijlocii), ale micilor distilerii și ale micilor producători independenți de bere se autorizează de autoritatea vamală teritorială, după o procedură stabilită prin ordin al ministrului finanțelor. Tot această autoritate le notifică încadrarea în criteriile de risc fiscal.",
-        "Art. II pct. 10 (art. 369 alin. (4^1) nou): decizia vămii teritoriale de suspendare, revocare sau anulare a autorizației de antrepozit fiscal se consideră comunicată la data afișării unei înștiințări pe ușă, dacă antrepozitarul refuză primirea sau nu este găsit la domiciliul fiscal.",
-        "Art. II pct. 15–16: condițiile atestatului angro pentru alcool, tutun și carburanți se stabilesc prin ordin comun al președinților ANAF și AVR, fără aprobare tacită. Pentru angrosiștii de benzine, motorine, petrol lampant și biocombustibili, cu sau fără depozitare, rămâne garanția de 2.500.000 lei."
-      ],
-      "blindSpotsCaught": "(1) Art. 435 alin. (3) reglementează un „atestat”, dar exclude de la aprobarea tacită „procedura de înregistrare”. Nepotrivirea de termeni lasă loc argumentului că atestatul ar putea totuși fi obținut tacit. (2) Același concept apare ca „depositare” la art. 336 pct. 1^1 și 3^1 și ca „depozitare” la pct. 1^2 și la alin. (3^14). Textul mai conține „depuis”, „fâră”, „territoriale” și formula ciuntită „La articolul 393^1 se modifică”. (3) Dispoziția tranzitorie pentru importatori, exportatori și distribuitori, anunțată în preambul, nu apare în extrasul disponibil, deci termenele ei nu pot fi verificate. (4) OUG este în vigoare din 9 martie 2026, iar fereastra de reautorizare din OUG 89/2025 (31 martie – 31 mai 2026) s-a închis. Votul Camerei vine în mare parte după ce efectele s-au produs, iar eventualele modificări ar cere reglementarea efectelor deja produse (art. 115 alin. (8) din Constituție).",
-      "constitutionalityNote": "Urgența (art. 115 alin. (4)) este plauzibilă pentru partea de accize, legată de termenele de reautorizare și de riscul blocării aprovizionării. Pentru extinderea regimului cesiunii, ea se sprijină doar pe statistica cererilor transmise de ONRC. Riscul principal ține de art. 115 alin. (6) coroborat cu art. 44 și 53. Condiționarea înregistrării cesiunii unui asociat minoritar, care nu are controlul și nu decide plata obligațiilor fiscale, de situația fiscală a societății afectează dreptul de a dispune de părțile sociale, iar proporționalitatea măsurii este discutabilă. Pe claritate (art. 1 alin. (5)), erorile de redactare și termenii inconsecvenți slăbesc previzibilitatea normei, într-un domeniu sancționat cu revocarea autorizației. Comunicarea prin afișare (art. 369 alin. (4^1)) reia mecanismul art. 47 din Codul de procedură fiscală. Pentru o măsură atât de gravă precum revocarea autorizației de antrepozit fiscal, faptul că termenul de contestare curge de la afișare poate afecta accesul efectiv la justiție (art. 21).",
-      "euLawNote": "Directiva (UE) 2018/958 nu se aplică, pentru că angrosiștii de produse accizabile nu sunt o profesie reglementată. TRIS (2015/1535) nu este incident: nu există reguli tehnice de produs și nici reguli privind serviciile societății informaționale. Directiva (UE) 2020/262 privind accizele permite statelor să condiționeze autorizarea antrepozitarilor și destinatarilor pentru a preveni evaziunea. Statutele naționale de importator autorizat, exportator înregistrat și distribuitor sunt adăugiri naționale, acceptabile dacă nu creează formalități la frontierele intra-UE. Restrângerea autorizării de importator la produsele energetice reduce suprapunerile. Garanția de 2,5 milioane lei și condiția de afiliere pentru distribuitori restrâng libertatea de stabilire (art. 49 TFUE) și trebuie justificate ca cea mai puțin restrictivă măsură antifraudă. Filtrul fiscal pe cesiunea părților sociale atinge libera circulație a capitalurilor (art. 63 TFUE). Combaterea evaziunii este un obiectiv admis, dar extinderea filtrului la asociații minoritari slăbește testul de proporționalitate. Excluderea aprobării tacite este probabil acoperită de excepția privind domeniul fiscal din Directiva 2006/123.",
-      "senatForm": {
-        "articleRef": "Art. I (art. V alin. (1) și (3) din L. 239/2025)",
-        "proposalContent": "Partea introductivă a alin. (1) devine: „Cesiunea părților sociale ale asociatului unei SRL care deține controlul, peste 25% din capitalul social sau calitatea de administrator este opozabilă organului fiscal central în următoarele condiții:”. La alin. (3) se adaugă: „ANAF transmite certificatul către ONRC în cel mult 2 zile lucrătoare de la solicitare.”",
-        "argumentation": "Asociatul minoritar fără rol de conducere nu decide plata impozitelor firmei. A-i condiționa ieșirea de datoriile societății restrânge disproporționat dreptul de proprietate (art. 44 și 53 din Constituție), cu risc față de art. 115 alin. (6). Pragul de beneficiar real (Legea 129/2019) și calitatea de administrator acoperă abuzurile invocate în Expunere.",
-        "otherComments": "Corectați erorile materiale: „depositare”/„depozitare”, „depuis”, „fâră”, „territoriale”. Art. II pct. 3 rezervă calitatea de distribuitor de produse energetice firmelor afiliate unui antrepozitar autorizat, avantajând grupurile integrate vertical; cereți avizul Consiliului Concurenței. La pct. 10, comunicarea prin SPV ar fi mai sigură decât afișarea pe ușă."
-      }
-    },
-    "codex": {
-      "model": "codex",
-      "status": "ok",
-      "durationMs": 174422,
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Filtre fiscale pentru transferul părților sociale și comerțul cu carburanți",
-      "verdictShort": "Proiectul corectează unele obligații excesive, dar extinde controlul fiscal inclusiv asupra cesiunilor minoritare și păstrează bariere financiare importante pentru comercianții mici. Comunicarea unor decizii prin simpla afișare, chiar în absența destinatarului, necesită corectare.",
-      "initiatorClaim": "Guvernul urmărește să împiedice folosirea cesiunilor de părți sociale pentru evitarea datoriilor fiscale și să reducă fraudele cu accize și TVA. Totodată, susține că repară regulile de autorizare pentru a evita blocarea activităților economice.",
-      "realityCheck": "Art. I elimină condiția deținerii controlului: filtrul fiscal se extinde asupra tuturor cesiunilor de părți sociale la SRL, inclusiv celor minoritare, iar garanțiile rămân condiționate de existența restanțelor prevăzute de lege. Regimul accizelor este parțial relaxat, însă păstrează cerințe patrimoniale și restricții asupra circuitului comercial care pot dezavantaja întreprinderile mici. Garanțiile nu sunt taxe definitive, dar generează costuri de finanțare; documentele furnizate nu permit cuantificarea unui câștig bugetar net.",
+      "plainTitle": "Aprobarea OUG 13/2026: mai puține reguli la accize, dar orice vânzare de părți sociale dintr-un SRL cu datorii cere garanții",
+      "verdictShort": "Partea de accize repară, în mare, excesele din OUG 89/2025 și e favorabilă operatorilor. Două măsuri au însă efecte mai largi decât se vede. Art. I extinde la orice asociat, oricât de mic, condiția de garanție la cesiunea de părți sociale. Art. V suspendă dreptul contribuabilului de a-și afla clasa de risc fiscal.",
+      "initiatorClaim": "Guvernul spune că vrea să împiedice ieșirea formală a asociaților din societăți cu datorii prin cesiunea părților sociale. Mai spune că vrea să corecteze și să facă aplicabile măsurile din OUG 89/2025 privind comerțul cu produse accizabile, mai ales carburanți, cu o perioadă tranzitorie pentru noile categorii de operatori.",
+      "realityCheck": "Art. I elimină referința la asociatul care deține controlul. Astfel, orice cesiune într-un SRL cu restanțe devine opozabilă fiscului doar dacă societatea sau cesionarul garantează toate datoriile restante. Garanția se execută dacă datoriile nu se sting în 60 de zile (alin. 4, nemodificat). Pe partea de accize, măsurile sunt de relaxare: importatorul autorizat se limitează la produsele de la art. 435 alin. (3), dispare criteriul de risc pentru autorizare recentă, toleranța la depunere trece de la 5 la 15 zile, garanția pentru GPL și păcură scade la 250.000 lei, iar plata anticipată de 36 de luni nu repornește la reautorizare. În același timp, OUG abrogă fără explicații art. 16 din OUG 70/2024 și suspendă art. 7 alin. (10) din Codul de procedură fiscală.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Contabili & Fiscalitate",
@@ -106,22 +104,109 @@
         "Agricultură & Mediu"
       ],
       "keyFindings": [
-        "Art. I: justificarea pornește de la schimbarea controlului, dar efectul juridic privește orice cesiune. Prin condițiile păstrate din art. V al Legii nr. 239/2025, chiar transferul unei participații mici poate necesita garantarea tuturor restanțelor societății, nu doar a unei cote proporționale. ONRC solicită certificatul fiscal direct ANAF, ceea ce reduce sarcina documentară. [Regimul inițial](https://legislatie.just.ro/Public/DetaliiDocumentAfis/305208).",
-        "Art. II pct. 7–8: eliminarea criteriului de risc bazat pe autorizarea recentă și trecerea de la declarații fiscale întârziate peste 5 zile la declarații de impunere întârziate peste 15 zile reduc clasificările automate excesive. Nu este o prelungire a termenului legal de declarare.",
-        "Art. II pct. 10: noul art. 369 alin. (4¹) consideră decizia comunicată în ziua afișării inclusiv dacă antrepozitarul nu este găsit. Regula generală distinge absența de refuz și permite ridicarea actului în maximum 15 zile. Sunt afectate posibilitatea cunoașterii deciziei și exercitarea la timp a căilor de atac. [Art. 47 din Codul de procedură fiscală](https://static.anaf.ro/static/10/Anaf/cod_procedura/Cod_Procedura_Fiscala_2016_03072018.htm).",
-        "Art. II pct. 3: afilierea la un antrepozitar rămâne condiție pentru categoria de distribuitor. Împreună cu restricțiile aplicabile angrosiștilor fără depozitare, poate avantaja grupurile integrate; textul nu dovedește existența unui monopol.",
-        "Completarea oficială a art. II pct. 16 păstrează, pentru angrosiștii de benzine, motorine, petrol lampant și biocombustibili, garanția de 2.500.000 lei și active proprii de minimum 2.500.000 lei, inclusiv fără depozitare. Cerințele provin din regimul anterior; pentru GPL și păcură garanția scade la 250.000 lei. [OUG nr. 13/2026](https://legislatie.just.ro/Public/DetaliiDocument/308122).",
-        "Există beneficii concrete: art. II pct. 12–13 restrânge autorizarea importatorilor și elimină obligații suprapuse pentru operatori deja autorizați. În continuarea oficială, art. III pct. 3 scutește micii producători independenți de vinuri liniștite de atestatul angro pentru producția proprie. [Textul oficial](https://legislatie.just.ro/Public/DetaliiDocument/308122)."
+        "Art. I (art. V alin. 1 din Legea 239/2025): condițiile de opozabilitate se aplică oricărei cesiuni de părți sociale. Un asociat cu 1% care iese din firmă poate fi blocat la Registrul Comerțului dacă el sau cesionarul nu garantează integral restanțele societății. Garanția nu este proporțională cu cota cedată. Preambulul OUG vorbește tot de asociatul care deține controlul, deci textul depășește scopul declarat.",
+        "Art. II pct. 16 (art. 435 alin. 3^14): pentru angrosiștii de benzină, motorină, petrol lampant și biocombustibili rămân garanția de 2.500.000 lei și active fixe de minimum 2.500.000 lei deținute în proprietate (leasingul nu contează). Aceste condiții sunt o barieră de intrare majoră pentru IMM-uri. OUG 13 doar scutește GPL-ul și păcura și evită dubla garanție (alin. 3^17).",
+        "Art. II pct. 3 (art. 336 pct. 6^1): calitatea de distribuitor de produse energetice o pot avea doar operatorii afiliați unui antrepozitar autorizat. Distribuitorul se află într-o poziție privilegiată în lanț, ca furnizor al angrosiștilor, iar angrosistul fără depozitare nu poate vinde decât consumatorilor finali și stațiilor (alin. 3^16). Rezultatul este un avantaj structural pentru grupurile integrate vertical.",
+        "Art. II pct. 7-8: dispare criteriul de risc fiscal ridicat pentru operatorii autorizați în ultimele 12 luni. Pragul de întârziere crește de la 5 la 15 zile și se aplică doar declarațiilor de impunere. Măsuri pozitive și proporționale.",
+        "Art. III pct. 1 (art. 345 alin. 3^5): plata anticipată a accizelor se calculează pe 36 de luni de la prima autorizare, nu de la reautorizarea impusă de OUG 89/2025. Corecție echitabilă.",
+        "Art. II pct. 17 (art. V^1): noile categorii (importator autorizat, exportator înregistrat, distribuitor, angro și en detail păcură) au avut doar fereastra 31.03-30.04.2026 pentru cerere. Pentru operatorii deja autorizați, OUG 89 a acordat termen până la 31.05. Cine a ratat termenul nu mai poate opera din 1.05.2026, fără vreo posibilitate de cerere tardivă.",
+        "Art. II pct. 11 și 15 (art. 385^1, art. 435 alin. 3): procedura de înregistrare a exportatorilor și condițiile atestatului angro se stabilesc prin ordine ale AVR, respectiv ANAF și AVR. Elemente esențiale de acces la o activitate economică sunt astfel delegate unor acte infralegale.",
+        "Art. V: aplicarea art. 7 alin. (10) din Codul de procedură fiscală este suspendată până la 31.12.2026. Contribuabilul nu poate cere comunicarea clasei sau subclasei sale de risc fiscal, deși dreptul era în vigoare abia din 1.01.2026."
       ],
-      "blindSpotsCaught": "Extrasul este incomplet; forma Senatului aprobă ordonanța fără amendamente. Verificarea textului integral relevă suplimentar art. V: suspendarea până la 31.12.2026 a art. 7 alin. (10) din Codul de procedură fiscală, inclusiv a comunicării, la cerere, a clasei de risc fiscal. Aceasta reduce transparența pentru contribuabili. Nu confund această clasificare generală cu criteriile speciale din domeniul accizelor și nu tratez erorile OCR drept vicii legislative. [Forma Senatului](https://www.senat.ro/legis/PDF/2026/26L150FS.PDF), [ordonanța integrală](https://legislatie.just.ro/Public/DetaliiDocument/308122), [norma suspendată](https://legislatie.just.ro/Public/DetaliiDocument/170007).",
-      "constitutionalityNote": "Art. 1 alin. (5) impune reguli previzibile și corelarea condițiilor esențiale de autorizare cu ordinele administrative. Extinderea garanțiilor la cesiuni minoritare și cerințele patrimoniale uniforme trebuie justificate în raport cu libertatea economică și concurența, potrivit art. 45 și 135. Comunicarea imediată prin afișare în absența destinatarului ridică o problemă serioasă privind art. 21 și 24. Art. 23 alin. (12) nu este temeiul principal: dispozițiile analizate nu instituie pedepse penale. Pentru art. 115 alin. (4), riscul blocării autorizărilor susține urgența unor intervenții, dar nu justifică automat fiecare măsură; nu rezultă o neconstituționalitate certă a întregului act. [Constituția](https://www.cdep.ro/ords/pls/dic/site.page?id=339&prn=1).",
-      "euLawNote": "Directiva 2018/958 privește profesiile reglementate în sensul Directivei 2005/36/CE; autorizarea fiscală a comerțului cu produse accizabile nu atrage singură aplicarea acestui test obligatoriu. Rămâne necesară justificarea proporționalității barierelor de acces, inclusiv prin raportare la libertatea de stabilire când există un element transfrontalier. Directiva 2015/1535 nu este declanșată prin simpla folosire a sistemelor fiscale digitale: textul nu reglementează specific servicii digitale sau AI și nu identific aici specificații tehnice de produs care să fundamenteze o obligație TRIS. Nu există bază pentru afirmarea unei încălcări certe a acestor directive. [Directiva 2018/958, art. 2](https://eur-lex.europa.eu/eli/dir/2018/958/oj/eng), [art. 49 TFUE](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12012E049), [Directiva 2015/1535](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32015L1535).",
+      "blindSpotsCaught": "1) Art. IV abrogă și art. 16 din OUG 70/2024, dar expunerea de motive justifică doar abrogarea art. 5, 8 și 14 alin. (2) lit. h). Pentru art. 16 nu există nicio motivare. 2) Abrogarea notificării de conformare RO e-TVA (art. 5) elimină o etapă în care contribuabilul își putea corecta neconcordanțele înainte de a fi selectat pentru control. Pentru contribuabil este o pierdere, nu doar o simplificare. 3) Art. I a intrat în vigoare la publicare (9.03.2026), fără normă tranzitorie. Cesiunile încheiate înainte, dar înregistrate după, sunt prinse de noile condiții. 4) Proiectul se dezbate în decembrie 2026, după ce au trecut termenele tranzitorii (30.04.2026), termenul ordinelor (15 zile) și termenul pentru amendamente (23.04.2026). Suspendarea din art. V expiră la 31.12.2026, deci amendamentele pe aceste puncte sunt practic fără obiect. 5) Comunicarea deciziilor de suspendare sau revocare prin afișare pe ușă (art. 369 alin. 4^1), combinată cu contestația fără efect suspensiv, poate face ca efectele să se producă înainte ca operatorul să afle de decizie. 6) Textul transmis conține greșeli de redactare („depositare”, „depuis”, „fâră”, „La articolul 393¹ se modifică”), care trebuie corectate la aprobare, dar nu reprezintă riscuri de fond.",
+      "constitutionalityNote": "Art. 115 alin. (4): preambulul justifică urgența mai ales pentru măsurile de accize și cesiuni. Pentru abrogările din OUG 70/2024 și pentru suspendarea art. 7 alin. (10) din Codul de procedură fiscală nu arată o situație extraordinară. După jurisprudența CCR, urgența trebuie motivată pentru fiecare măsură. Art. 44, 45 și 53: obligația de a garanta integral datoriile societății pentru orice cesiune, inclusiv minoritară, este o restrângere a dreptului de a dispune de părțile sociale și a libertății economice. Aceasta pare excesivă față de scopul declarat (asociatul de control). Art. 1 alin. (5): delegarea condițiilor de acces la activitate către ordine ANAF și AVR slăbește previzibilitatea. Art. 115 alin. (6): suspendarea accesului la propria clasă de risc afectează dreptul la informare și la apărare (art. 21, 24, 31). Este discutabil dacă o OUG poate face acest lucru. Măsurile de relaxare din domeniul accizelor nu ridică probleme.",
+      "euLawNote": "Directiva 2018/958 (test de proporționalitate) nu se aplică: privește profesiile reglementate, nu comerțul angro cu produse accizabile. Directiva TRIS 2015/1535 nu e incidentă, pentru că nu sunt reglementate servicii ale societății informaționale sau specificații tehnice de produs. Directiva 2020/262 privind accizele permite garanții pentru antrepozitari și destinatari. Cerințele naționale pentru comerțul angro cu produse cu accize plătite (garanție și active de 2,5 milioane lei în proprietate, afilierea distribuitorului la un antrepozitar) trebuie însă să fie proporționale potrivit art. 34-36 și 49 TFUE, iar cerința de proprietate asupra activelor e greu de justificat. Suspendarea art. 7 alin. (10) din Codul de procedură fiscală nu poate înlătura dreptul de acces la datele personale, inclusiv profilul de risc, prevăzut de art. 15 GDPR pentru contribuabilii persoane fizice. O restrângere ar trebui să respecte art. 23 alin. (2) GDPR, cu dispoziții specifice, pe care OUG nu le conține.",
       "senatForm": {
-        "articleRef": "OUG nr. 13/2026, art. II pct. 10",
-        "proposalContent": "(4¹) Decizia autorității vamale teritoriale competente de suspendare, revocare sau anulare a autorizației de antrepozit fiscal se comunică antrepozitarului autorizat potrivit art. 47 din Legea nr. 207/2015. În cazul remiterii la domiciliul fiscal, refuzul primirii și absența destinatarului produc efectele distincte prevăzute la art. 47 alin. (10), respectiv alin. (11).",
-        "argumentation": "Absența de la domiciliul fiscal nu echivalează cu refuzul primirii. Comunicarea imediată prin afișare poate declanșa termenele de contestare înainte de cunoașterea actului. Aplicarea art. 47 alin. (11) păstrează termenul de maximum 15 zile pentru ridicarea actului și protejează apărarea efectivă, potrivit art. 21 și 24 din Constituție.",
-        "otherComments": "Propunere pentru Comisia pentru buget, finanțe și bănci a Camerei Deputaților, preluabilă de un deputat. Este necesară și corelarea regulii similare din art. 369 alin. (4) al Codului fiscal. Termenul indicat pentru amendamente, 23.04.2026, este expirat la data analizei; petiția nu garantează preluarea amendamentului."
-      }
+        "articleRef": "Art. I OUG 13/2026 (art. V alin.1 L.239/2025)",
+        "proposalContent": "La art. V alin. (1) lit. b) din Legea nr. 239/2025 se adaugă teza: „În cazul cesiunii de către un asociat care nu deține controlul, garanția se limitează la cota din obligațiile restante proporțională cu ponderea părților sociale cedate în capitalul social.”",
+        "argumentation": "Art. I extinde condițiile la orice cesiune, inclusiv a unui asociat minoritar, care ar trebui să garanteze toate datoriile firmei. Măsura depășește scopul din preambul (ieșirea asociatului care deține controlul) și poate bloca transferuri legitime, contrar art. 44, 45 și 53 din Constituție privind proporționalitatea.",
+        "otherComments": "Solicităm și: motivarea abrogării art. 16 din OUG 70/2024, lipsă din expunere; garanția că art. 7 alin. (10) CPF se aplică din nou de la 1.01.2027, cu acces în SPV și fără o nouă amânare; respectarea dreptului de acces (art. 15 GDPR) pentru persoanele fizice; reducerea cerinței de active în proprietate pentru IMM-uri."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    },
+    "codex": {
+      "model": "codex",
+      "durationMs": 117896,
+      "sourceEndMarker": "SF-51F44FFA",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Reguli fiscale pentru firme, cu garanții mari și transparență amânată",
+      "verdictShort": "Pachetul aduce simplificări utile, dar aprobă și suspendarea prea largă a unei garanții de transparență fiscală, precum și comunicarea imediată a unor decizii care pot opri activitatea unei firme. Riscurile justifică amendamente punctuale, fără a transforma întregul proiect într-o măsură nocivă.",
+      "initiatorClaim": "Guvernul urmărește recuperarea datoriilor societăților ale căror părți sociale sunt cesionate, prevenirea fraudei cu produse accizabile și evitarea blocajelor de autorizare. Invocă și reducerea birocrației RO e-TVA, respectiv pregătirea comunicării electronice a clasei de risc fiscal.",
+      "realityCheck": "Senatul aprobă fără modificări OUG nr. 13/2026: potrivit documentelor furnizate, principalele măsuri produc deja efecte, iar aprobarea nu introduce din nou obligațiile și nu redeschide termenele expirate. Ordonanța extinde controlul fiscal asupra cesiunilor inclusiv la participații minoritare, reduce unele sarcini din domeniul accizelor și elimină notificarea specială RO e-TVA. Totodată, suspendă întregul art. 7 alin. (10) din Codul de procedură fiscală, deși justificarea privește comunicarea riscului, și permite comunicarea unor decizii de suspendare, revocare sau anulare chiar în ziua afișării unei înștiințări.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
+        "Justiție & Drepturi Civile",
+        "Agricultură & Mediu"
+      ],
+      "keyFindings": [
+        "Articolul unic aprobă ordonanța fără amendamente. Consolidările furnizate includ deja intervențiile acesteia, astfel că trebuie comparate trei momente distincte: regimul anterior OUG nr. 13/2026, efectele ordonanței și aprobarea parlamentară. Aprobarea nu este o nouă intrare în vigoare a întregului pachet.",
+        "Art. I elimină condiția deținerii controlului pentru aplicarea mecanismului fiscal la cesiunea părților sociale. Față de regimul anterior ordonanței, sunt cuprinse și cesiunile minoritare, indiferent de capacitatea asociatului de a controla plata datoriilor societății. Notificarea și verificarea fiscală se extind, însă garanțiile sunt cerute când există obligațiile restante prevăzute de lege; cesiunea nu transferă automat datoria fiscală asupra cedentului.",
+        "Art. V suspendă până la 31 decembrie 2026 întregul art. 7 alin. (10), nu doar comunicarea clasei/subclasei de risc la cerere. Este suspendată astfel și obligația de analiză periodică și de stabilire a clasei/subclasei cuprinsă în acel alineat. Aceasta nu înseamnă interzicerea tuturor analizelor de risc: temeiurile distincte din Codul de procedură fiscală continuă să existe.",
+        "Art. II pct. 10 introduce art. 369 alin. (4¹): dacă antrepozitarul refuză primirea deciziei sau nu este găsit la domiciliul fiscal, aceasta se consideră comunicată chiar la afișarea înștiințării. Pentru absență, regula specială scurtează protecția temporală a procedurii generale la care textul trimite și poate porni termenele de contestare înaintea cunoașterii efective a deciziei. Căile generale de contestare și posibilitatea solicitării suspendării judiciare nu sunt eliminate prin acest text.",
+        "Art. II pct. 16 păstrează pentru angrosiștii de benzine, motorine, petrol lampant și biocombustibili garanția de 2.500.000 lei și cerința de active corporale fixe proprii de minimum 2.500.000 lei. Aceste praguri provin din OUG nr. 89/2025, nu sunt inventate acum. Nu reprezintă o taxă de 5 milioane lei și nici obligatoriu un depozit integral în numerar, dar pot constitui o barieră importantă pentru IMM-uri, inclusiv pentru angrosiștii fără depozitare.",
+        "Tot art. II pct. 16 reduce pentru GPL și păcură garanția la 250.000 lei și le scoate din categoria supusă cerinței patrimoniale speciale de 2.500.000 lei. Alin. (3¹⁷) înlătură cumularea garanțiilor din alin. (3¹⁴) și (3¹⁵), însă nu acordă o scutire generală de toate celelalte garanții fiscale, inclusiv de mecanismul distinct pentru operatorii cu risc ridicat.",
+        "Art. II pct. 3 definește distribuitorul de produse energetice prin afilierea la un antrepozitar autorizat. Condiția trebuie justificată concurențial și corelată cu obligațiile celorlalte categorii de comercianți. Existența angrosiștilor independenți împiedică însă concluzia că textul instituie, prin el însuși, un monopol; din materialul disponibil nu se poate demonstra nici că afilierea este introdusă pentru prima dată prin această ordonanță.",
+        "Art. II pct. 7-8 elimină criteriul de risc bazat pe autorizarea recentă și înlocuiește întârzierea de peste 5 zile a declarațiilor fiscale cu întârzierea de peste 15 zile a declarațiilor de impunere. Sunt relaxări concrete, utile pentru a evita tratarea reautorizării ca indiciu automat de risc și pentru a reduce consecințele întârzierilor minore.",
+        "Art. II pct. 11-13 limitează autorizarea importatorilor la produsele enumerate prin trimiterea legală, exceptează anumite categorii deja autorizate și înlătură pentru acestea garanția specifică indicată. Art. III evită repornirea perioadei de 36 de luni pentru plata anticipată a accizelor la reautorizare și scutește micii producători independenți de vinuri liniștite de atestatul angro pentru producția proprie, inclusiv la mai multe puncte de lucru.",
+        "Art. II pct. 17 introduce termenul de solicitare a autorizării/înregistrării până la 30 aprilie 2026, cu interdicția continuării activității de la 1 mai pentru cei care nu au solicitat-o. Cei care au depus cererea pot continua până la autorizare/înregistrare sau respingere. Termenul diferă de calendarul reautorizării din art. V al OUG nr. 89/2025; aprobarea parlamentară nu îl reînnoiește.",
+        "Art. IV abrogă integral art. 5, 8 și 16 din OUG nr. 70/2024 și art. 14 alin. (2) lit. h). Eliminarea notificării speciale RO e-TVA nu elimină decontul precompletat și nici competențele generale de control fiscal. Expunerea explică art. 5 și 8, dar nu justifică distinct abrogarea art. 16; cum conținutul său anterior nu este furnizat, efectul acelei abrogări nu poate fi stabilit riguros aici.",
+        "Art. VI impune emiterea a două ordine în 15 zile de la intrarea în vigoare a ordonanței, iar art. VII fixează aplicarea modificărilor fiscale indicate la 31 martie 2026, prin derogare de la art. 4 din Codul fiscal. Intervalul de adaptare este scurt. Expunerea nu oferă cuantificări ale costurilor de conformare, ale efectului pragurilor asupra IMM-urilor sau ale impactului bugetar; lipsa cifrelor nu dovedește, singură, un deficit ori încălcarea art. 138 alin. (5) din Constituție."
+      ],
+      "blindSpotsCaught": "Principala necorelare este între scopul declarat și întinderea art. V: dificultatea administrării cererilor de comunicare a riscului justifică în expunere suspendarea unui alineat care reglementează și analiza periodică. Separat, art. II pct. 10 trimite la procedura generală de comunicare, dar îi înlocuiește protecția pentru absență cu o ficțiune de comunicare imediată. Niciuna dintre aceste probleme nu este reparată de simpla aprobare parlamentară. Formularea listei din art. 435 alin. (3¹⁵), care alătură băuturile alcoolice și tutunul produselor energetice, necesită clarificare, însă această scăpare nu determină singură scorul.",
+      "constitutionalityNote": "Riscurile principale privesc art. 1 alin. (5), privind claritatea, previzibilitatea și securitatea juridică, în legătură cu suspendarea excesiv de largă și comunicarea imediată. Pentru aceasta din urmă sunt relevante și accesul efectiv la justiție, dreptul la apărare și protecția împotriva actelor administrative, potrivit art. 21, 24 și 52. Extinderea mecanismului cesiunilor și pragurile patrimoniale trebuie justificate proporțional cu libertatea economică și protecția concurenței, potrivit art. 45 și 135; nu rezultă automat neconstituționalitatea lor. Art. 23 alin. (12) nu este temeiul principal, deoarece proiectul nu instituie o pedeapsă penală, iar referirea la indicii de infracțiune pentru suplimentarea garanției nu înlătură garanțiile procesului penal. Sub art. 115 alin. (4), riscul apropiat al blocării autorizărilor oferă o justificare concretă pentru unele intervenții, dar urgența suspendării transparenței fiscale și a tuturor abrogărilor este mai slab individualizată. Aprobarea nu vindecă eventualele vicii constituționale originare ale ordonanței. Evaluarea se bazează pe documentele furnizate; verificarea externă nu a fost disponibilă.",
+      "euLawNote": "Directiva (UE) 2018/958 privește testul de proporționalitate pentru reglementarea profesiilor, nu orice autorizare comercială: materialul nu indică o profesie reglementată care să îi atragă aplicarea directă (https://eur-lex.europa.eu/eli/dir/2018/958/oj). Nu sunt introduse reguli pentru servicii digitale sau AI; administrarea fiscală prin RO e-TVA nu declanșează, prin ea însăși, notificarea TRIS din Directiva (UE) 2015/1535. Nici condițiile patrimoniale și autorizările fiscale nu constituie automat specificații tehnice notificabile pentru produse (https://eur-lex.europa.eu/eli/dir/2015/1535/oj). Rămân relevante normele UE privind accizele și, în situații transfrontaliere, libertățile pieței interne: garanțiile fixe, proprietatea obligatorie asupra activelor și condiția afilierii trebuie evaluate pentru necesitate, nediscriminare și proporționalitate. Nu există suficiente date pentru a constata o încălcare certă sau un ajutor de stat.",
+      "senatForm": {
+        "articleRef": "Articol unic – art. V din OUG nr. 13/2026",
+        "proposalContent": "Se aprobă Ordonanța de urgență a Guvernului nr. 13 din 5 martie 2026 privind modificarea și completarea unor acte normative în materie fiscal-bugetară, publicată în Monitorul Oficial al României, Partea I, nr. 181 din 9 martie 2026, cu următoarea modificare: «Articolul V se abrogă.»",
+        "argumentation": "Suspendarea întregului art. 7 alin. (10) înlătură temporar atât comunicarea clasei de risc, cât și obligația analizei periodice prevăzută acolo. Digitalizarea și volumul cererilor nu justifică această întindere. Eliminarea suspendării restabilește transparența și coerența procedurii fiscale.",
+        "otherComments": "Abrogarea produce efecte pentru viitor, fără reconstituirea retroactivă a obligațiilor suspendate. Dacă legea intră în vigoare după expirarea suspendării, amendamentul trebuie reevaluat. Separat, comunicarea imediată din art. 369 alin. (4¹) trebuie înlocuită cu regulile generale pentru absența destinatarului."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-11-19T16:47:12.730Z",
+      "method": "whole-text-v1",
+      "textChars": 19671,
+      "form": "senat",
+      "agyModel": "gemini-4-neon-high",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 6
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-01T02:16:36.708Z",
+      "reasons": [
+        "reluare"
+      ]
+    },
+    {
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-10-29T03:04:48.108Z",
+      "method": "first-14k",
+      "textChars": null,
+      "form": "senat",
+      "agyModel": "gemini-4-argon-high",
+      "scores": {
+        "agy": 5,
+        "claude": 5,
+        "codex": 6
+      },
+      "corrections": 0,
+      "replacedAt": "2026-11-19T16:47:12.730Z",
+      "reasons": [
+        "metoda",
+        "model"
+      ]
+    }
+  ]
 }

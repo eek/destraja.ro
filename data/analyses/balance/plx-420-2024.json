@@ -1,0 +1,82 @@
+{
+  "slug": "plx-420-2024",
+  "billId": "Pl-x 420/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-04T09:43:53.659Z",
+  "inputHash": "cf861eca59d9",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 2147,
+    "memoChars": 3125,
+    "baseline": {
+      "file": "data/baseline/plx-420-2024.json",
+      "key": "42140cb2be804c5a",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Scop util pentru abonații prin satelit și stabilitatea audiențelor, dar stricat de erori grave de redactare, de pragul nejustificat de minimum 25% și de reguli neclare pentru posturile locale.",
+  "good": [
+    {
+      "text": "Elimină obstacolul legal al încălcării licenței TV pentru difuzarea prin satelit (DTH) a posturilor regionale TVR și a celor locale, facilitând accesul abonaților din mediul rural la aceste canale.",
+      "article": "Art. I",
+      "quote": "Nu constituie o încălcare a licențelor TV deținute de radiodifuzori",
+      "weight": 2
+    },
+    {
+      "text": "Impune calcularea indicelui anual de audiență pe baza măsurării pe 12 luni neîntrerupte, ceea ce face clasamentul must-carry mai stabil și previne manipularea prin măsurători pe perioade scurte.",
+      "article": "Art. I",
+      "quote": "ordinea descrescătoare a indicelui anual de audiență ce se va calcula pe baza măsurării audienței realizată în decursul unei perioade neîntrerupte",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Impune includerea posturilor private gratuite în proporție de minimum 25% din grilă, fără plafon maxim și fără motivare; obligația devine imposibilă dacă nu sunt destule posturi eligibile sau restrânge excesiv operatorii.",
+      "article": "Art. I",
+      "quote": "ale radiodifuzorilor privați, aflați sub jurisdicția României, într-o proporție de minimum 25% din numărul total de servicii de programe distribuite prin rețeaua respectivă",
+      "weight": 3
+    },
+    {
+      "text": "Modifică și dispune republicarea «Legii audiovizualului nr. 54/2002» (act privind transportul feroviar) în loc de nr. 504/2002 și numerotează textul ca «Art. 84» în loc de art. 82, făcând legea inaplicabilă fără corectare.",
+      "article": "Art. I, Art. II",
+      "quote": "Alineatul (1) al articolului 82 din Legea audiovizualului nr.54/2002, publicată în Monitorul Oficial al României, Partea 1, nr. 534 din 22 iulie 2002",
+      "weight": 3
+    },
+    {
+      "text": "Teza despre DTH doar elimină încălcarea licenței TV, fără a clarifica dacă preluarea posturilor locale e obligatorie, care canale intră la acoperire națională, cum se aleg fără audiență ori dacă intră în cota de 25%.",
+      "article": "Art. I",
+      "quote": "a programelor regionale ale Societății Române de Televiziune și respectiv a programelor regionale/locale aferente județelor în care se asigură",
+      "weight": 2
+    },
+    {
+      "text": "Excepția pentru satelit (DTH) acoperă doar licența TV, nu și drepturile teritoriale de autor pentru emisiunile locale; dacă ar fi obligatorie pentru toate județele, ar impune operatorilor costuri mari de capacitate.",
+      "article": "Art. I",
+      "quote": "retransmiterea pe teritoriul României, prin spectrul radio (DTH), a programelor regionale ale Societății Române de Televiziune",
+      "weight": 2
+    },
+    {
+      "text": "Cerința de 12 luni neîntrerupte de măsurare a audienței nu are reguli pentru posturile nou-lansate ori pentru întreruperi temporare, dezavantajând intrările noi, și nu precizează perioada de referință sau cine măsoară.",
+      "article": "Art. I",
+      "quote": "Criteriul de departajare pentru radiodifuzorii privați este ordinea descrescătoare a indicelui anual de audiență ce se va calcula pe baza măsurării audienței realizată în decursul unei perioade neîntrerupte",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Corectarea trimiterilor la Legea nr. 504/2002 și art. 82 și înlocuirea pragului de «minimum 25%» cu un plafon maxim clar ar elimina defectele majore, rămânând de lămurit aplicarea pentru DTH și posturile noi.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2.5
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

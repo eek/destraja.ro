@@ -1,22 +1,28 @@
 {
   "slug": "plx-344-2026",
   "billId": "Pl-x 344/2026",
-  "updatedAt": "2026-10-30T09:22:55.222Z",
+  "updatedAt": "2026-11-30T20:47:27.330Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/300/40/4/pl380.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Profesorii cu peste 25 de ani vechime și gradul I predau 2 ore mai puțin, dar fac 2 ore de pregătire cu elevii",
-      "summaryTlDr": "Ideea e rezonabilă și favorabilă elevilor: experiența profesorilor seniori e mutată din catedră spre pregătire pentru olimpiade și remediere. Textul e însă scris neglijent. Are o contradicție internă între reducerea „cu până la 2 ore” și obligația fixă de 2 ore, introduce pe ușa din spate o categorie vagă de beneficiari („performanță educațională”) și nu are niciun calcul de cost.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Profesorii cu peste 25 de ani vechime și gradul I ar preda cu până la 2 ore mai puțin",
+      "summaryTlDr": "Proiectul mută din nou reducerea de 2 ore pe orele de predare. Legea nr. 141/2025 o mutase pe activitățile complementare. Nu spune însă cine plătește orele rămase descoperite, nu se corelează cu derogarea valabilă până în 2029 și le ia învățătorilor, educatorilor și mentorilor reducerea pe care o pot primi azi.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Profesorii cu vechime sau cu rezultate ar preda 2 ore mai puțin, în schimbul pregătirii elevilor",
-      "summaryTlDr": "Ideea e rezonabilă: experiența profesorilor vechi trece din catedră în pregătire pentru olimpiade și în remediere. Textul e însă scris neglijent. „Performanța educațională” nu e definită, reducerea depinde de consiliul de administrație al fiecărei școli, iar costul orelor cedate nu e calculat.",
+      "plainTitle": "Profesorii cu peste 25 de ani vechime și grad I ar preda cu până la 2 ore mai puțin pe săptămână, în schimbul a 2 ore de alte activități",
+      "summaryTlDr": "Ideea e rezonabilă: experiența profesorilor vechi ar merge spre remediere și performanță. Textul este însă vag și discreționar („până la 2 ore”, aprobat de consiliul de administrație), exclude fără motiv unele categorii, ignoră norma mărită temporar prin Legea 141/2025 și ascunde un cost bugetar real, pentru că orele de predare eliberate trebuie acoperite de altcineva.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 4,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,57 +47,52 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adoptat tacit proiectul în forma inițiatorului; reducerea normei profesorilor rămâne neschimbată",
-      "summary": "Camera Deputaților a adoptat tacit textul, fără modificări de fond. S-au schimbat doar formula de adoptare, referința la Monitorul Oficial și semnatarul, așa că problemele inițiale rămân toate.",
+      "headline": "Camera a adoptat tacit forma inițiatorului, fără nicio schimbare de fond",
+      "summary": "Textul de acum are același conținut ca forma inițiatorului. Proiectul s-a considerat adoptat de Cameră în forma inițială, fără amendamente. Rămân aceleași probleme: reducere a normei lăsată la decizia școlii, categorii excluse și costuri neacoperite.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Reducerea e facultativă, fără criterii de refuz și fără cale de contestare",
+            "text": "Reducerea e la discreția consiliului de administrație: 0, 1 sau 2 ore, revizuite anual",
             "major": true,
-            "article": "art. 207 alin. (3)"
+            "article": "art. I pct. 1 (art. 207 alin. 3)"
           },
           {
-            "text": "„Performanța educațională” nu e definită în lege, deci există risc de arbitrariu și favoritism",
+            "text": "Învățătorii, educatorii, mentorii și alte categorii excluse pierd reducerea actuală de 2 ore",
             "major": true,
-            "article": "art. 207 alin. (3)"
+            "article": "art. I pct. 1 (art. 207 alin. 3)"
           },
           {
-            "text": "Reducere „până la” 2 ore, dar obligație fixă de 2 ore, fără „/săptămână”",
+            "text": "Orele scoase din predare trebuie acoperite de alții, fără cifre și sursă de finanțare",
             "major": true,
-            "article": "art. 207 alin. (3)"
+            "article": "art. I pct. 1 (art. 207 alin. 3)"
           },
           {
-            "text": "„Suplimentar” sugerează muncă peste normă, deși se promit aceleași 40 de ore",
+            "text": "Neclar dacă reducerea se aplică la normele mărite până în 2029 de Legea 141/2025",
             "major": true,
-            "article": "art. 207 alin. (3)"
+            "article": "art. I pct. 1 (art. 207 alin. 3)"
           },
           {
-            "text": "Orele cedate generează costuri, dar lipsesc fișa financiară și sursa de finanțare",
+            "text": "Criteriul „performanță educațională” nu e definit în lege, ci prin ordin de ministru",
             "major": true,
-            "article": "art. 207 alin. (3)"
-          },
-          {
-            "text": "Metodologia prin ordin de ministru nu are termen de adoptare",
-            "major": false,
-            "article": "art. 207 alin. (3)"
+            "article": "art. I pct. 1 (art. 207 alin. 3)"
           }
         ],
         "good": [
           {
-            "text": "Profesorii cu peste 25 de ani vechime și gradul I pot preda mai puțin",
+            "text": "Predare redusă pentru profesori cu vechime și gradul I, fără tăieri de salariu",
             "major": true,
-            "article": "art. 207 alin. (3)"
+            "article": "art. I pct. 1 (art. 207 alin. 3)"
           },
           {
-            "text": "Reducerea normei se face fără afectarea drepturilor salariale",
-            "major": true,
-            "article": "art. 207 alin. (3)"
-          },
-          {
-            "text": "Reducerea se revizuiește anual și devine anexă la contractul de muncă",
+            "text": "Orele scăzute din predare se înlocuiesc cu 2 ore de activități complementare",
             "major": false,
-            "article": "art. 207 alin. (3)"
+            "article": "art. I pct. 1 (art. 207 alin. 3)"
+          },
+          {
+            "text": "Reducerea se trece în anexă la contractul individual de muncă",
+            "major": false,
+            "article": "art. I pct. 1 (art. 207 alin. 3)"
           }
         ],
         "partial": false
@@ -100,8 +103,14 @@
         "same": 0.25
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:24:35.351Z"
+      "schema": 4,
+      "basis": {
+        "a": "7d98650fbbf3f09a",
+        "b": "42bbe58deb06ec45",
+        "findings": "ba05497ae0e8b46a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:07:28.462Z"
     }
   ]
 }

@@ -169,22 +169,27 @@ Susținătorilor propunerii legislative – Lege pentru modificarea Legii nr. 22
 | 12 | Andrei Diflau | AVR |  |
 | 13 | STOICA CIPRIAN -PTI | A.V.R. |  |
 
-LISTA Susținătorilor propunerii legislative - Lege pentru modificarea Legii nr. 227/2015
+## LISTA
 
-privind Codul fiscal
+Susținătorilor propunerii legislative - Lege pentru modificarea Legii nr. 227/2015 privind Codul fiscal
 
-Nr. Numele și prenumele Grupul Semnătura parlamentar |
-
-n SLZseorus DALI RL
-
-(| STOCA num | Due.
-
-Il: | Vrsice. Pa Al UR
-
-”. au o Deum Ie
-
-d | SPA DunTreRv ACR
-
-8\. "se SU dare n U A J N |
-
-10 | flocu diohiu (Jolt | tul
+<table>
+<tbody>
+<tr><td>Nr.</td><td>Numele și prenumele</td><td>Grupul parlamentar</td><td rowspan="10">Semnătura</td></tr>
+<tr><td>14.</td><td>Silugeonu Cadolu</td><td>AUR</td></tr>
+<tr><td>15.</td><td>SIEUZA MICUUHA</td><td>AUR</td></tr>
+<tr><td>16.</td><td>VASICE MARIAN</td><td>AUR</td></tr>
+<tr><td>17.</td><td>Hauvic Souin</td><td>AUR</td></tr>
+<tr><td>18.</td><td>SPAU DUMITRU</td><td>A.V.R.</td></tr>
+<tr><td>19.</td><td>Ploșeșu Sauvențiu</td><td>AUR</td></tr>
+<tr><td>20.</td><td>Rouwau dăhians-Valentin</td><td>AUR</td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>

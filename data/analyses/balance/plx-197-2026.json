@@ -1,85 +1,102 @@
 {
   "slug": "plx-197-2026",
   "billId": "PL-x 197/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-11T11:05:02.539Z",
-  "inputHash": "b4728768f8b4",
-  "riskScore": 4.7,
-  "summary": "O încercare de digitalizare a etichetelor la cosmetice care încalcă regulamentul european, lasă consumatorii fără avertismente fizice de siguranță și conține erori de redactare în fiecare alineat.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:32:31.059Z",
+  "inputHash": "6d697d5a3821",
+  "riskScore": 5,
+  "input": {
+    "textChars": 2747,
+    "memoChars": 5222,
+    "baseline": {
+      "file": "data/baseline/plx-197-2026.json",
+      "key": "2e8afd76d77c4eb2",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O completare utilă pentru informarea digitală, slăbită de ambiguitatea privind păstrarea etichetelor fizice și de garanții incomplete pentru accesul ulterior la informații.",
   "good": [
     {
-      "text": "Permite afișarea informațiilor despre cosmetice și prin cod QR pe o pagină web în română, unde textul poate fi mărit și citit ușor de persoanele cu vedere slabă.",
-      "article": "art. 20¹ alin. (1) și lit. b)",
-      "quote": "pot fi puse la dispoziția consumatorului și prin mijloace electronice, prin intermediul unui cod QR sau al unui alt identificator electronic echivalent, lizibil și ușor accesibil, aplicat pe recipient sau ambalaj",
-      "weight": 2
-    },
-    {
-      "text": "Obligă ca scanarea codului QR să ducă direct la pagina dedicată produsului, evitând rătăcirea cumpărătorului pe site-uri generale sau pagini publicitare.",
-      "article": "art. 20¹ alin. (1) lit. a)",
-      "quote": "codul QR sau identificatorul electronic este aplicat într-o manieră lizibilă, durabilă și ușor accesibilă consumatorului și conduce direct la o pagină de internet dedicată produsului;",
-      "weight": 2
-    },
-    {
-      "text": "Precizează expres că folosirea codului QR nu scutește comerciantul sau producătorul de răspunderea legală privind siguranța și informarea consumatorului.",
+      "text": "Păstrează expres obligațiile legale existente și interzice ca folosirea codului QR să reducă protecția consumatorului; această garanție susține interpretarea că informația digitală este suplimentară.",
       "article": "art. 20¹ alin. (1) lit. d)",
-      "quote": "utilizarea codului QR sau a identificatorului electronic nu poate diminua nivelul de protecție al consumatorului și nu exonerează persoana responsabilă de obligațiile prevăzute de legislația în vigoare;",
-      "weight": 1
-    }
-  ],
-  "bad": [
-    {
-      "text": "Permite mutarea precauțiilor de utilizare și a ingredientelor doar pe internet, încălcând Regulamentul UE 1223/2009 și lăsând cumpărătorii fără avertismente fizice de siguranță.",
-      "article": "art. 20¹ alin. (1) și lit. c)",
-      "quote": "elementele prevăzute la art.19 alin.(1) lit.(a), (b), (c), (e) și (h) din Regulamentul (CE) nr.1223/2009 al Parlamentului European și al Consiliului din 30 noiembrie 2009 rămân obligatoriu înscrise fizic pe recipient sau pe ambalaj;",
+      "quote": "utilizarea codului QR sau a identificatorului electronic nu poate diminua nivelul de protecție al consumatorului și nu exonerează persoana responsabilă de obligațiile prevăzute de legislația în vigoare",
       "weight": 3
     },
     {
-      "text": "Pagina web cu precauții și ingrediente trebuie păstrată doar 12 luni de la punerea pe piață a lotului, deși cosmeticele sunt valabile și folosite acasă timp de 24-36 de luni.",
-      "article": "art. 20¹ alin. (2)",
-      "quote": "Pagina de internet prevăzută la alin.(1) trebuie să rămână accesibilă pe întreaga durată de comercializare a produsului și pentru o perioadă de cel puțin 12 luni după punerea pe piață a ultimei unități din lot.",
-      "weight": 3
-    },
-    {
-      "text": "Nu oferă nicio alternativă de informare pentru cumpărătorii fără smartphone sau internet, iar când codul QR nu merge trimite clientul la serviciul clienți, fără acces imediat la precauții.",
-      "article": "art. 20¹ alin. (1) lit. d)",
-      "quote": "vor fi puse la dispoziția consumatorilor prin intermediul paginii de internet generale a persoanei responsabile sau al serviciului de relații cu clienții.",
-      "weight": 3
-    },
-    {
-      "text": "Se contrazice intern: alin. (1) spune „și prin mijloace electronice” (suplimentar etichetei), dar lit. c) tratează codul QR ca înlocuitor al etichetei fizice, expunând firmele la amenzi ANPC.",
-      "article": "art. 20¹ alin. (1) și lit. c)",
-      "quote": null,
+      "text": "Codul trebuie să fie lizibil, durabil și să deschidă direct pagina produsului, oferind consumatorului o cale suplimentară de consultare, fără căutări prin site.",
+      "article": "art. 20¹ alin. (1), lit. a)",
+      "quote": "codul QR sau identificatorul electronic este aplicat într-o manieră lizibilă, durabilă și ușor accesibilă consumatorului și conduce direct la o pagină de internet dedicată produsului",
       "weight": 2
     },
     {
-      "text": "Face trimitere la o normă europeană inexistentă — art. 19 alin. (1) lit. (h) din Regulamentul 1223/2009, care are doar literele (a)-(g) — ceea ce face textul neclar și greu de aplicat.",
-      "article": "art. 20¹ alin. (1) lit. c)",
-      "quote": "elementele prevăzute la art.19 alin.(1) lit.(a), (b), (c), (e) și (h) din Regulamentul (CE) nr.1223/2009 al Parlamentului European și al Consiliului din 30 noiembrie 2009",
-      "weight": 2
-    },
-    {
-      "text": "Cere ca toate informațiile de pe site, inclusiv lista ingredientelor (lit. g), să fie integral în română, contrazicând norma UE care impune denumirile internaționale standard (INCI) netraduse.",
+      "text": "Pagina trebuie să prezinte informații complete și actualizate, cu precauțiile și funcția produsului în română; consumatorii pot înțelege mai ușor utilizarea produsului.",
       "article": "art. 20¹ alin. (1) lit. b)",
       "quote": "pagina de internet pune la dispoziția consumatorului în mod integral informațiile în limba română, putând conține suplimentar și versiuni în alte limbi de circulație internațională",
       "weight": 2
     },
     {
-      "text": "Cere înscrierea fizică a elementelor obligatorii „pe recipient sau pe ambalaj”, deși Regulamentul UE 1223/2009 obligă înscrierea lor pe ambele (atât pe recipient, cât și pe ambalaj).",
-      "article": "art. 20¹ alin. (1) lit. c)",
-      "quote": "din Regulamentul (CE) nr.1223/2009 al Parlamentului European și al Consiliului din 30 noiembrie 2009 rămân obligatoriu înscrise fizic pe recipient sau pe ambalaj;",
+      "text": "Impune păstrarea paginii în timpul comercializării și un termen minim ulterior, plus informare alternativă dacă identificatorul nu funcționează temporar; astfel reduce întreruperile accesului.",
+      "article": "art. 20¹ alin. (1) lit. d) și alin. (2)",
+      "quote": "pe întreaga durată de comercializare a produsului și pentru o perioadă de cel puțin 12 luni după punerea pe piață a ultimei unități din lot",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Lista fizică redusă sugerează înlocuirea etichetei prin QR, contrazicând „și” și păstrarea obligațiilor existente. UE cere precauțiile și funcția pe recipient și ambalaj, iar ingredientele cel puțin pe ambalaj.",
+      "article": "art. 20¹ alin. (1), lit. c) și d)",
+      "quote": "rămân obligatoriu înscrise fizic pe recipient sau pe ambalaj",
+      "weight": 3
+    },
+    {
+      "text": "Dacă lista fizică redusă permite înlocuirea etichetei, persoanele fără internet pierd accesul imediat la precauții și ingrediente; site-ul general sau relațiile cu clienții nu garantează informarea la raft.",
+      "article": "art. 20¹ alin. (1) lit. c) și d)",
+      "quote": "vor fi puse la dispoziția consumatorilor prin intermediul paginii de internet generale a persoanei responsabile sau al serviciului de relații cu clienții",
+      "weight": 3
+    },
+    {
+      "text": "Pagina poate fi închisă după încetarea comercializării și expirarea celor 12 luni, deși produsul încă poate fi utilizabil. Accesul nu este legat de valabilitate sau de perioada de utilizare după deschidere.",
+      "article": "art. 20¹ alin. (2)",
+      "quote": "pe întreaga durată de comercializare a produsului și pentru o perioadă de cel puțin 12 luni după punerea pe piață a ultimei unități din lot",
       "weight": 2
     },
     {
-      "text": "Cere ca pagina produsului să conțină informații actualizate, fără a impune păstrarea formulei fiecărui lot, riscând ca un client să vadă ingrediente noi, diferite de cele din produsul său.",
+      "text": "Cerința ca toate informațiile să fie în română include și ingredientele, putând impune traducerea denumirilor standardizate cerute de regulamentul UE și îngreuna identificarea substanțelor alergene.",
       "article": "art. 20¹ alin. (1) lit. b)",
-      "quote": "și conține complet și actualizat informațiile prevăzute la art.19 alin.(1) lit.(d), (f) și (g) din Regulamentul (CE) nr.1223/2009 al Parlamentului European și al Consiliului din 30 noiembrie 2009;",
+      "quote": "pagina de internet pune la dispoziția consumatorului în mod integral informațiile în limba română",
+      "weight": 2
+    },
+    {
+      "text": "Pagina este dedicată produsului și trebuie actualizată, dar nu trebuie să păstreze informațiile fiecărui lot. Dacă formula se schimbă, cumpărătorii vechi pot vedea ingrediente sau precauții pentru altă variantă.",
+      "article": "art. 20¹ alin. (1) lit. a) și b), alin. (2)",
+      "quote": "și conține complet și actualizat informațiile prevăzute la art.19 alin.(1) lit.(d), (f) și (g)",
+      "weight": 2
+    },
+    {
+      "text": "Trimite la litera h) a art. 19 alin. (1) din regulament, care se încheie la litera g); trimiterea nu identifică nicio obligație și trebuie corectată.",
+      "article": "art. 20¹ alin. (1) lit. c)",
+      "quote": "elementele prevăzute la art.19 alin.(1) lit.(a), (b), (c), (e) și (h) din Regulamentul (CE) nr.1223/2009",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Rescrieți lit. c) pentru a preciza că informațiile electronice sunt suplimentare și că toate obligațiile fizice din regulament rămân aplicabile, eliminând trimiterea inexistentă, și lit. b) pentru a păstra denumirile standardizate ale ingredientelor; ar rămâne riscurile privind durata accesului și identificarea loturilor.",
+    "removes": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2
+  },
   "quotes": {
-    "checked": 11,
-    "verified": 10
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

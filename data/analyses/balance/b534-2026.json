@@ -1,126 +1,97 @@
 {
   "slug": "b534-2026",
   "billId": "B534/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:40:25.611Z",
-  "inputHash": "14f475b655f3",
-  "riskScore": 1.4,
-  "summary": "O lege bună care scade birocrația, dar excepțiile largi și lipsa sancțiunilor îi pot slăbi mult efectul.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-04T09:50:43.829Z",
+  "inputHash": "9ae7c23c91e7",
+  "riskScore": 2,
+  "input": {
+    "textChars": 7369,
+    "memoChars": 13506,
+    "baseline": {
+      "file": "data/baseline/b534-2026.json",
+      "key": "f289e510040f34a8",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă de debirocratizare fiscală, cu riscuri mici, dar care riscă să fie aplicată inegal din lipsa sancțiunilor, a standardelor tehnice și a unei excepții prea largi pentru legile speciale.",
   "good": [
     {
-      "text": "Instituțiile nu mai pot cere certificatul de atestare fiscală dacă pot verifica singure, electronic, dacă omul sau firma are datorii.",
-      "article": "art. I pct. 1 (art. 160¹ alin. (1)-(2))",
-      "quote": "nu solicită contribuabilului certificatul de atestare fiscală ori alte documente care atestă situația sa fiscală sau lipsa obligațiilor fiscale restante",
+      "text": "Instituțiile sunt obligate să verifice direct situația fiscală prin sistemele statului și nu mai pot cere cetățenilor sau firmelor certificatul de atestare fiscală când datele pot fi obținute electronic.",
+      "article": "Art. I pct. 1 (art. 160¹ alin. (1)–(2))",
+      "quote": "nu solicită contribuabilului certificatul de atestare fiscală ori alte documente care atestă situația sa fiscală sau lipsa obligațiilor fiscale restante, în măsura în care informațiile necesare pot fi obținute ori verificate direct prin mijloace electronice.",
       "weight": 3
     },
     {
-      "text": "Instituțiile nu mai pot cere chitanța, ordinul de plată sau extrasul de cont dacă pot vedea singure că plata a fost făcută.",
-      "article": "art. I pct. 3 (art. 163¹ alin. (3))",
-      "quote": "nu solicită debitorului/plătitorului dovada plății, chitanța, ordinul de plată, extrasul de cont, confirmarea de plată ori alte documente cu funcție similară",
+      "text": "Pentru taxe, tarife, amenzi sau contribuții necesare într-o procedură administrativă, instituțiile trebuie să verifice singure plata și nu mai cer chitanța, ordinul de plată ori extrasul de cont dacă o pot verifica direct.",
+      "article": "Art. I pct. 3 (art. 163¹ alin. (1)–(3))",
+      "quote": "nu solicită debitorului/plătitorului dovada plății, chitanța, ordinul de plată, extrasul de cont, confirmarea de plată ori alte documente cu funcție similară, în măsura în care efectuarea plății sau, după caz, încasarea sumelor poate fi identificată și verificată direct",
       "weight": 3
     },
     {
-      "text": "Regula se aplică larg: oricărei cereri sau serviciu public care depinde de plata unei taxe, amenzi, tarif sau contribuții.",
-      "article": "art. I pct. 3 (art. 163¹ alin. (1))",
-      "quote": "autoritățile și instituțiile publice competente au obligația de a verifica direct efectuarea plății și, după caz, încasarea sumelor respective",
-      "weight": 3
-    },
-    {
-      "text": "Când totuși cere hârtia, funcționarul trebuie să scrie motivul concret, ceea ce face abuzurile mai ușor de urmărit.",
-      "article": "art. I pct. 1 (art. 160¹ alin. (3)) și pct. 3 (art. 163¹ alin. (6))",
-      "quote": "are obligația de a consemna în scris motivul concret pentru care plata nu a putut fi identificată ori verificată direct",
+      "text": "Acolo unde legea actuală doar permite instituțiilor să accepte electronic dovada plății („pot accepta”), proiectul le obligă („acceptă”), păstrând verificarea ulterioară în extrasele Trezoreriei.",
+      "article": "Art. I pct. 2 (art. 163 alin. (11²))",
+      "quote": "instituțiile publice care prestează servicii publice sau colectează sumele cuvenite bugetului general consolidat acceptă comunicarea acesteia prin mijloace electronice, în condițiile și în formatul stabilite de acestea, cu verificarea ulterioară a încasării",
+      "lawQuote": "Instituțiile publice care prestează serviciile publice sau colectează sumele cuvenite bugetului general consolidat pot accepta comunicarea de către debitori, prin mijloace electronice, a dovezii plății prevăzute la alin. (11^1), în condițiile și în formatul stabilite de acestea",
       "weight": 2
     },
     {
-      "text": "Accesul la datele fiscale e limitat la cât îi trebuie instituției și trebuie să respecte secretul fiscal, protecția datelor și jurnalizarea accesărilor.",
-      "article": "art. I pct. 1 (art. 160¹ alin. (4))",
-      "quote": "Verificarea directă se realizează numai în măsura necesară îndeplinirii atribuțiilor legale ale autorității sau instituției publice solicitante",
+      "text": "Când o instituție invocă o excepție și cere totuși certificatul fiscal sau dovada plății, trebuie să consemneze în scris motivul concret al imposibilității verificării directe, limitând refuzurile arbitrare.",
+      "article": "Art. I pct. 1 și 3 (art. 160¹ alin. (3), art. 163¹ alin. (6))",
+      "quote": "autoritatea sau instituția publică are obligația de a consemna în scris motivul concret pentru care informația sau documentul nu a putut fi obținută ori verificată direct.",
       "weight": 2
     },
     {
-      "text": "Ministerul Finanțelor, ANAF, primăriile și celelalte instituții sunt obligate să construiască și să întrețină sistemele de verificare.",
-      "article": "art. I pct. 1 (art. 160¹ alin. (4)) și pct. 3 (art. 163¹ alin. (4))",
-      "quote": "asigură, mențin și, după caz, dezvoltă mecanismele tehnice, procedurale și organizatorice necesare verificării directe prevăzute la alin. (1)",
+      "text": "Accesul la datele fiscale și de plăți respectă secretul fiscal, protecția datelor personale, securitatea cibernetică și trasabilitatea accesărilor, iar situația fiscală se verifică strict în limitele atribuțiilor legale.",
+      "article": "Art. I pct. 1 și 3 (art. 160¹ alin. (4), art. 163¹ alin. (4))",
+      "quote": "Verificarea directă se realizează numai în măsura necesară îndeplinirii atribuțiilor legale ale autorității sau instituției publice solicitante, cu respectarea dispozițiilor legale privind secretul fiscal, protecția datelor cu caracter personal, securitatea cibernetică, confidențialitatea informațiilor și trasabilitatea accesărilor.",
       "weight": 2
     },
     {
-      "text": "Acolo unde dovada plății tot trebuie prezentată, instituțiile sunt obligate să o accepte trimisă electronic, nu doar pe hârtie.",
-      "article": "art. I pct. 2 (art. 163 alin. (11²))",
-      "quote": "instituțiile publice care prestează servicii publice sau colectează sumele cuvenite bugetului general consolidat acceptă comunicarea acesteia prin mijloace electronice",
-      "weight": 2
-    },
-    {
-      "text": "Instituțiile au 90 de zile să-și schimbe formularele și listele de acte cerute, ca regula să ajungă efectiv la ghișeu.",
-      "article": "art. II",
-      "quote": "modifică și completează, după caz, procedurile administrative, instrucțiunile, formularele, listele de documente și fluxurile de lucru necesare aplicării prezentei legi",
-      "weight": 2
-    },
-    {
-      "text": "Ministerul Finanțelor trebuie să publice anual un raport despre cum se aplică verificarea directă, ceea ce permite controlul public.",
-      "article": "art. I pct. 3 (art. 163² alin. (1))",
-      "quote": "Ministerul Finanțelor publică anual, până la data de 31 mai a fiecărui an, pe pagina proprie de internet",
-      "weight": 1
-    },
-    {
-      "text": "Obligațiile noi intră în vigoare abia după 180 de zile, ceea ce lasă timp instituțiilor să se pregătească.",
-      "article": "art. IV",
-      "quote": "cu excepția dispozițiilor art. I, care intră în vigoare la 180 de zile de la data publicării prezentei legi",
+      "text": "Instituțiile au 90 de zile pentru actualizarea formularelor și 180 de zile pentru interoperabilitate înainte ca noile obligații să intre în vigoare, iar Ministerul Finanțelor publică anual, până la 31 mai, un raport de implementare.",
+      "article": "Art. I pct. 3 (art. 163²), Art. II–IV",
+      "quote": "Ministerul Finanțelor publică anual, până la data de 31 mai a fiecărui an, pe pagina proprie de internet, un raport privind stadiul implementării mecanismelor de verificare directă a situației fiscale și a plăților",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu există nicio sancțiune pentru funcționarul care cere hârtia fără motiv, iar motivul scris nu trebuie comunicat omului, care nu are cum să-l conteste.",
-      "article": "art. I pct. 1 (art. 160¹ alin. (3)) și pct. 3 (art. 163¹ alin. (6))",
-      "quote": "autoritatea sau instituția publică are obligația de a consemna în scris motivul concret pentru care informația sau documentul nu a putut fi obținută ori verificată direct",
-      "weight": 3
-    },
-    {
-      "text": "„Motive tehnice” nu sunt definite, iar instituția decide singură dacă verificarea e posibilă. Asta poate deveni o scuză permanentă pentru a cere tot certificatul.",
-      "article": "art. I pct. 1 (art. 160¹ alin. (2)-(3))",
-      "quote": "în cazul în care, din motive tehnice, informațiile necesare nu pot fi obținute ori validate direct prin sistemele fiscale și informatice ale statului",
-      "weight": 3
-    },
-    {
-      "text": "Certificatul poate fi cerut oricând o altă lege o prevede expres. Multe legi actuale îl cer, deci regula nouă poate rămâne fără efect în multe proceduri.",
-      "article": "art. I pct. 1 (art. 160¹ alin. (3))",
-      "quote": "ori atunci când legea stabilește în mod expres aceasta",
+      "text": "Toate instituțiile și primăriile au 180 de zile să devină interoperabile, dar legea nu prevede sancțiuni pentru nerespectare și nici acte subsecvente care să stabilească standardele tehnice de conectare.",
+      "article": "Art. I pct. 1 și 3 (art. 160¹ alin. (4), art. 163¹ alin. (4)), Art. II–III",
+      "quote": "organele fiscale locale, unitățile Trezoreriei Statului, precum și celelalte autorități și instituții publice competente asigură operaționalizarea mecanismelor de acces, verificare directă și interoperabilitate necesare aplicării dispozițiilor prezentei legi.",
       "weight": 2
     },
     {
-      "text": "La plăți, excepțiile sunt largi și vagi („date incomplete”, „neconcordanțe”, „canal neverificabil”), deci dovada poate fi cerută în continuare des.",
-      "article": "art. I pct. 3 (art. 163¹ alin. (5))",
-      "quote": "datele disponibile sunt incomplete sau prezintă neconcordanțe, plata a fost efectuată printr-un canal care nu permite verificarea directă",
+      "text": "Art. 160¹ permite cererea certificatului fiscal oricând „legea stabilește în mod expres aceasta”, fără condiția unui efect juridic distinct ca la plăți; numeroasele legi speciale care cer certificatul pot menține birocrația actuală.",
+      "article": "Art. I pct. 1 (art. 160¹ alin. (3))",
+      "quote": "documentele pot fi solicitate contribuabilului în cazul în care, din motive tehnice, informațiile necesare nu pot fi obținute ori validate direct prin sistemele fiscale și informatice ale statului ori atunci când legea stabilește în mod expres aceasta.",
       "weight": 2
     },
     {
-      "text": "Toate instituțiile, inclusiv primăriile mici, trebuie să fie conectate în 180 de zile, fără bani alocați. Termenul riscă să nu fie respectat.",
-      "article": "art. III",
-      "quote": "Trezoreriei Statului, precum și celelalte autorități și instituții publice competente asigură operaționalizarea mecanismelor de acces, verificare directă și interoperabilitate",
+      "text": "Art. 163 alin. (11²) lasă fiecare instituție să impună propriile condiții și formate pentru dovada electronică și scoate trimiterea din legea actuală la documentele prevăzute la alin. (11¹), creând risc de practici neunitare.",
+      "article": "Art. I pct. 2 (art. 163 alin. (11²))",
+      "quote": "acceptă comunicarea acesteia prin mijloace electronice, în condițiile și în formatul stabilite de acestea, cu verificarea ulterioară a încasării în conturile de disponibilități sau de venituri bugetare ale acestora",
+      "lawQuote": "pot accepta comunicarea de către debitori, prin mijloace electronice, a dovezii plății prevăzute la alin. (11^1), în condițiile și în formatul stabilite de acestea",
       "weight": 2
     },
     {
-      "text": "La plăți lipsește limita de acces „numai în măsura necesară”, iar „alte mecanisme de acces” e vag. Instituțiile pot accesa mai multe date decât le trebuie.",
-      "article": "art. I pct. 3 (art. 163¹ alin. (2) și (4))",
-      "quote": "prin sistemele electronice de plată puse la dispoziție potrivit legii ori prin alte mecanisme de acces, verificare sau interoperabilitate",
+      "text": "Nu se prevede dacă motivarea scrisă a refuzului se comunică cetățeanului sau rămâne la dosar, iar la situația fiscală lipsește excepția datelor incomplete ori neconcordante, prevăzută doar la plăți.",
+      "article": "Art. I pct. 1 și 3 (art. 160¹ alin. (3), art. 163¹ alin. (5)–(6))",
+      "quote": "în situațiile prevăzute la alin. (5), autoritatea sau instituția publică are obligația de a consemna în scris motivul concret pentru care plata nu a putut fi identificată ori verificată direct.",
       "weight": 1
     },
     {
-      "text": "Fiecare instituție își stabilește singură formatul pentru dovada electronică a plății. Asta poate duce la reguli diferite de la un ghișeu la altul.",
-      "article": "art. I pct. 2 (art. 163 alin. (11²))",
-      "quote": "acceptă comunicarea acesteia prin mijloace electronice, în condițiile și în formatul stabilite de acestea",
-      "weight": 1
-    },
-    {
-      "text": "Legea nu spune ce trebuie să conțină raportul anual, de exemplu câte certificate s-au mai cerut sau din ce motive. Raportul poate rămâne formal.",
-      "article": "art. I pct. 3 (art. 163² alin. (1))",
-      "quote": "un raport privind stadiul implementării mecanismelor de verificare directă a situației fiscale și a plăților efectuate către autoritățile și instituțiile publice",
+      "text": "Patru alineate încep cu literă mică („în situațiile”, „în procedurile”, „în vederea”), iar art. 160¹ alin. (3) folosește formularea improprie „informația sau documentul nu a putut fi obținută”, cu acord greșit.",
+      "article": "Art. I pct. 1–3 (art. 160¹ alin. (3), art. 163 alin. (11²), art. 163¹ alin. (1) ",
+      "quote": "în vederea elaborării raportului prevăzut la alin. (1), autoritățile și instituțiile publice competente transmit Ministerului Finanțelor, până la data de 31 martie a fiecărui an",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Motivul scris pentru cererea hârtiei să fie comunicat omului, cu drept de contestare și sancțiune pentru refuz nejustificat, iar „motivele tehnice” să fie definite și limitate în timp.",
+    "text": "Stabilirea prin ordin sau hotărâre de Guvern a standardelor tehnice comune și a sancțiunilor pentru neimplementare, plus limitarea excepției de la art. 160¹ alin. (3) strict la documentele cu efect juridic distinct.",
     "removes": [
       0,
       1
@@ -129,7 +100,9 @@
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 18,
-    "verified": 18
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

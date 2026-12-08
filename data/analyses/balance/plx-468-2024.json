@@ -1,0 +1,80 @@
+{
+  "slug": "plx-468-2024",
+  "billId": "PL-x 468/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:36:22.668Z",
+  "inputHash": "50de9508ad4e",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 2635,
+    "memoChars": 5758,
+    "baseline": {
+      "file": "data/baseline/plx-468-2024.json",
+      "key": "97809bc838f28b40",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Scop legitim (vechime în muncă pentru directori), dar stricat de definiții mult prea largi și contradicții cu Codul civil și Legea societăților.",
+  "good": [
+    {
+      "text": "Recunoaște ca vechime în muncă activitatea prestată pe contract de mandat, eliminând dezavantajul directorilor care plătesc deja taxe ca salariații, dar nu pot dovedi vechime la angajare sau la concursuri publice.",
+      "article": "art. I pct. 1 (art. 110¹ alin. 3) și art. II pct. 1 (art. 152 alin. 2²)",
+      "quote": "Munca prestată în temeiul contractului de mandat constituie vechime în muncă.",
+      "weight": 3
+    }
+  ],
+  "bad": [
+    {
+      "text": "Definește mandatul ca orice activitate profesională plătită și impozitează orice mandat ca salariu, intrând în conflict cu Codul civil și riscând recalificarea fiscală a prestărilor de servicii; acum, doar directorii au acest regim.",
+      "article": "art. I pct. 1 (art. 110¹ alin. 1-2)",
+      "quote": "Contractul de mandat este contractul în temeiul căruia o persoană desfășoară activități profesionale, în schimbul unei remunerații.",
+      "lawQuote": "Remunerația directorilor, obținută în temeiul contractului de mandat, este asimilată din punct de vedere fiscal veniturilor din salarii și se impozitează potrivit legislației în materie.",
+      "weight": 3
+    },
+    {
+      "text": "Asimilează la grămadă directorii cu salariații din Codul muncii, contrazicând art. 152 alin. (1) în vigoare (care exclude contractul de muncă pe durata mandatului) și creând litigii despre revocare, concedii sau program.",
+      "article": "art. II pct. 1 (art. 152 alin. 2¹)",
+      "quote": "Directorii care desfășoară o activitate pe baza unui contract de mandat încheiat potrivit Legii societăților nr.31/1990, republicată, cu modificările și completările ulterioară, sunt asimilate salariaților și/sau lucrătorilor în conformitate cu dispozițiile Legii nr.53/2003 privind Codul muncii",
+      "lawQuote": "Prevederile art. 137^1 alin. (3), ale art. 144^1, 144^3, 144^4, 150 și ale art. 153^12 alin. (4) se aplică directorilor în aceleași condiții ca și administratorilor.",
+      "weight": 3
+    },
+    {
+      "text": "Nu spune cum și cu ce act se dovedește vechimea (mandatul nu intră în Revisal), dacă se recunosc mandatele din trecut și omite vechimea în specialitate sau administratorii de SRL, deși expunerea de motive le invocă.",
+      "article": "art. I pct. 1 (art. 110¹ alin. 3) și art. II pct. 1 (art. 152 alin. 2²)",
+      "quote": "Munca prestată în temeiul unui contract de mandat constituie vechime în muncă.",
+      "weight": 2
+    },
+    {
+      "text": "Trimite la Legea pensiilor nr. 263/2010, deja abrogată, copiază inutil art. 152 alin. (3) în vigoare fără a-i corecta trimiterea veche la Legea 19/2000 și trece brusc de la orice mandat la doar «directori».",
+      "article": "art. I pct. 1 (art. 110¹ alin. 4)",
+      "quote": "Prin derogare de la art.6 din Legea nr.263/2010 privind sistemul unitar de pensii publice, cu modificările și completările ulterioare, remunerația directorilor obținută în temeiul contractului de mandat este asimilată salariului",
+      "lawQuote": "Prin derogare de la art. 5 din Legea nr. 19/2000 privind sistemul public de pensii și alte drepturi de asigurări sociale, cu modificările și completările ulterioare, remunerația directorilor obținută în temeiul contractului de mandat este asimilată salariului",
+      "weight": 2
+    },
+    {
+      "text": "Textul din Legea societăților are greșeli gramaticale și de redactare („Directorii ... sunt asimilate”, „completările ulterioară”, „privind Codul muncii”), semn al unei redactări neglijente.",
+      "article": "art. II pct. 1 (art. 152 alin. 2¹)",
+      "quote": "cu modificările și completările ulterioară, sunt asimilate salariaților și/sau lucrătorilor în conformitate cu dispozițiile Legii nr.53/2003 privind Codul muncii, republicată, cu modificările și completările ulterioară.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Eliminarea definiției generale a mandatului și a asimilării fiscale (art. 110¹ alin. 1-2) și a asimilării directorilor cu salariații (art. 152 alin. 2¹), păstrând doar recunoașterea vechimii în muncă.",
+    "removes": [
+      0,
+      1,
+      4
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

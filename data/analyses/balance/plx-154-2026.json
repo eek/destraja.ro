@@ -1,171 +1,144 @@
 {
   "slug": "plx-154-2026",
   "billId": "Pl-x 154/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:59:54.222Z",
-  "inputHash": "093c9410502b",
-  "riskScore": 5.3,
-  "summary": "O lege cu idei bune și garanții procedurale reale, slăbită grav de două prevederi: refuzul spus doar verbal de o rudă în urgență și accesul familiei la dosar pentru malpraxis.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:18:08.693Z",
+  "inputHash": "9d419779871b",
+  "riskScore": 6,
+  "input": {
+    "textChars": 5763,
+    "memoChars": 42125,
+    "baseline": {
+      "file": "data/baseline/plx-154-2026.json",
+      "key": "2f6068f2752ee111",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O reformă cu beneficii concrete, dar care necesită corecții substanțiale privind urgențele, confidențialitatea și accesul la date după deces.",
   "good": [
     {
-      "text": "Medicul trebuie să respecte refuzul scris al pacientului chiar și în urgență. Astfel se respectă voința omului, cum cere Convenția de la Oviedo.",
-      "article": "art. I, art. 14 alin. (2) lit. a)",
-      "quote": "există în dosarul medical al pacientului o declarație anterioară exprimată în cunoștință de cauză prin care acesta refuză anumite intervenții sau tratamente",
+      "text": "Față de deducerea acordului dintr-o voință anterioară, proiectul formulează explicit prezumția pentru intervenții urgente care salvează viața ori previn vătămări grave, când pacientul nu poate comunica.",
+      "article": "art. I – art. 14 alin. (1)",
+      "quote": "iar intervenția medicală este urgent necesară pentru salvarea vieții, prevenirea unui pericol grav și iminent pentru sănătate sau evitarea unor prejudicii irreversible, consimțământul poate fi prezumat.",
+      "lawQuote": "personalul medical are dreptul sa deducă acordul pacientului dintr-o exprimare anterioară a voinței acestuia.",
       "weight": 3
     },
     {
-      "text": "Spitalul trebuie să răspundă motivat în cel mult 30 de zile la cererea de acces la datele unui pacient decedat. Se termină cu tăcerea și cu amânările.",
-      "article": "art. I, art. 21 alin. (4)",
-      "quote": "Decizia privind acordarea sau refuzul accesului se emite, motivat, de către unitatea sanitară deținătoare a datelor",
+      "text": "Exclude explicit prezumția când dosarul conține refuzul informat al pacientului. Consolidează respectarea voinței anterioare, pe care și legea actuală o folosește la stabilirea acordului.",
+      "article": "art. I – art. 14 alin. (2) lit. a) și alin. (4)",
+      "quote": "există în dosarul medical al pacientului o declarație anterioară exprimată în cunoștință de cauză prin care acesta refuză anumite intervenții sau tratamente;",
+      "lawQuote": "personalul medical are dreptul sa deducă acordul pacientului dintr-o exprimare anterioară a voinței acestuia.",
       "weight": 3
     },
     {
-      "text": "Refuzul nejustificat al accesului poate fi atacat în instanță. Familia are astfel o cale clară de a-și apăra dreptul.",
-      "article": "art. I, art. 21 alin. (5)",
-      "quote": "Împotriva refuzului nejustificat sau a limitării nelegale a accesului se poate formula plângere, potrivit Legii nr. 554/2004",
+      "text": "Obligă medicii să consemneze aplicarea prezumției și verificările făcute. Consultarea electronică depinde de situația clinică și infrastructură, ceea ce permite verificarea fără o obligație tehnică imposibilă.",
+      "article": "art. I – art. 14 alin. (3)",
+      "quote": "cadrele medicale au obligația de a consemna în scris, în fișa pacientului, aplicarea consimțământului prezumat, precum și măsurile întreprinse pentru a verifica existența unui eventual refuz anterior exprimat",
       "weight": 2
     },
     {
-      "text": "Se dau doar datele strict necesare scopului cererii. Viața privată a celui decedat este protejată, nu se deschide tot dosarul.",
-      "article": "art. I, art. 21 alin. (3)",
-      "quote": "Accesul se acordă doar în limita datelor strict necesare realizării scopului pentru care au fost solicitate",
+      "text": "Precizează accesul după deces pentru sănătatea moștenitorilor, succesiuni, interese publice și anumite litigii. Confidențialitatea actuală nu trebuie confundată cu o interdicție absolută a accesului legal.",
+      "article": "art. I – art. 21 alin. (2)",
+      "quote": "obținerea actelor necesare procedurilor notarial-succesorale, identificarea bolilor ereditare cu impact direct asupra sănătății moștenitorilor legali.",
+      "lawQuote": "Informațiile cu caracter confidențial pot fi furnizate numai în cazul în care pacientul își dă consimțământul explicit sau dacă legea o cere în mod expres.",
       "weight": 2
     },
     {
-      "text": "Medicii trebuie să noteze în fișă că au intervenit fără acord și ce au verificat, inclusiv dosarul electronic. Rămâne o urmă clară, utilă la control.",
-      "article": "art. I, art. 14 alin. (3)",
-      "quote": "cadrele medicale au obligația de a consemna în scris, în fișa pacientului, aplicarea consimțământului prezumat",
+      "text": "Limitează comunicarea la datele strict necesare și condiționează accesul moștenitorilor de absența refuzului pacientului, protejând intimitatea împotriva divulgării excesive.",
+      "article": "art. I – art. 21 alin. (2) lit. a) și alin. (3)",
+      "quote": "Accesul se acordă doar în limita datelor strict necesare realizării scopului pentru care au fost solicitate, cu respectarea principiilor legalității, proporționalității și minimizării datelor.",
       "weight": 2
     },
     {
-      "text": "Fiecare acces la datele medicale ale unui decedat se trece într-un registru: cine a cerut, ce a primit și cine a aprobat. Abuzurile se pot depista.",
-      "article": "art. I, art. 21 alin. (6)",
-      "quote": "accesul la informații se consemnează în registre speciale, cu indicarea datelor comunicate, a temeiului legal, a persoanei care a autorizat accesul și a solicitantului",
+      "text": "Cere răspuns motivat în maximum 30 de zile, înregistrarea comunicărilor și posibilitatea contestării. Aceste garanții fac accesul mai ușor de urmărit și refuzurile mai ușor de verificat.",
+      "article": "art. I – art. 21 alin. (4)–(6)",
+      "quote": "accesul la informații se consemnează în registre speciale, cu indicarea datelor comunicate, a temeiului legal, a persoanei care a autorizat accesul și a solicitantului.",
       "weight": 2
     },
     {
-      "text": "Moștenitorii pot primi date medicale pentru succesiune, pentru boli ereditare care îi privesc sau pentru riscuri epidemiologice.",
-      "article": "art. I, art. 21 alin. (2) lit. a)",
-      "quote": "obținerea actelor necesare procedurilor notarial-succesorale, identificarea bolilor ereditare cu impact direct asupra sănătății moștenitorilor legali",
+      "text": "Permite acordul verbal, scris sau digital pentru informarea rudelor, cu înregistrarea în fișă, și obligă ministerul să creeze mecanisme de modificare și retragere, facilitând controlul pacientului asupra divulgării.",
+      "article": "art. I – art. 22 alin. (1), (2) și (4)",
+      "quote": "Consimțământul pacientului privind furnizarea de informații către rude poate fi exprimat verbal, scris sau în format digital, cu mențiunea înregistrării acestei voințe în fișa medicală.",
       "weight": 2
-    },
-    {
-      "text": "Legea spune mai clar când poate interveni medicul fără acord: doar dacă e urgent, pentru salvarea vieții sau pentru evitarea unui rău grav.",
-      "article": "art. I, art. 14 alin. (1)",
-      "quote": "intervenția medicală este urgent necesară pentru salvarea vieții, prevenirea unui pericol grav și iminent pentru sănătate sau evitarea unor prejudicii irreversible",
-      "weight": 2
-    },
-    {
-      "text": "Pacientul poate spune verbal, în scris sau digital pe cine să informeze medicii, iar voința lui se trece în fișă.",
-      "article": "art. I, art. 22 alin. (2)",
-      "quote": "Consimțământul pacientului privind furnizarea de informații către rude poate fi exprimat verbal, scris sau în format digital",
-      "weight": 1
-    },
-    {
-      "text": "Ministerul Sănătății are 6 luni să creeze sisteme prin care pacientul își poate da, schimba sau retrage acordul, inclusiv online.",
-      "article": "art. I, art. 22 alin. (4)",
-      "quote": "elaborază și pune în aplicare mecanismele administrative, tehnice și digitale necesare exercitării dreptului pacientului de a-și exprima, retrage sau modifica consimțământul",
-      "weight": 1
-    },
-    {
-      "text": "Confidențialitatea datelor medicale este legată explicit de regulile de protecție a datelor personale (GDPR).",
-      "article": "art. I, art. 21 alin. (1)",
-      "quote": "sunt confidențiale și se protejează conform legislației privind protecția datelor cu caracter personal",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "E de ajuns ca o rudă să spună că pacientul ar fi refuzat, fără nicio dovadă, ca medicul să nu mai intervină. Cine e rudă nu e definit, iar o rudă interesată poate bloca salvarea.",
-      "article": "art. I, art. 14 alin. (2) lit. b)",
-      "quote": "un membru al familiei apropiate declară în mod expres că pacientul, anterior, s-a opus intervenției respective",
+      "text": "Relatarea unui refuz de către o rudă insuficient definită înlătură prezumția fără probe ori reguli pentru declarații contradictorii sau interese contrare pacientului; poate întârzia o intervenție salvatoare.",
+      "article": "art. I – art. 14 alin. (2) lit. b)",
+      "quote": "reprezentantul legal, persoana împuternicită printr-un mandat de ocrotire ori un membru al familiei apropiate declară în mod expres că pacientul, anterior, s-a opus intervenției respective.",
       "weight": 3
     },
     {
-      "text": "Pentru malpraxis, datele se dau doar instituțiilor și doar dacă procesul a început deja. Familia nu poate vedea dosarul ca să decidă dacă merită să dea în judecată.",
-      "article": "art. I, art. 21 alin. (2) lit. b) liniuța a doua",
+      "text": "Refuzurile anticipate primesc efect decisiv fără proceduri suficiente pentru capacitate, autenticitate, actualitate și revocare. Lipsesc corelări clare cu urgențele, reprezentarea și protecția minorilor.",
+      "article": "art. I – art. 14 alin. (2)–(4)",
+      "quote": "Prevederile prezentului articol nu aduc atingere dreptului pacientului de a-și exprima consimțământul informat, prealabil, inclusiv prin acte scrise de tip „testament vital” sau „declarație anticipată privind tratamentele”.",
+      "weight": 3
+    },
+    {
+      "text": "Art. 22 permite acum divulgarea numai cu acord explicit ori când legea o cere expres. Înlocuirea sugerează secret facultativ și trimite doar la decedați; art. 21 și obligațiile din alte legi rămân însă aplicabile.",
+      "article": "art. I – înlocuirea art. 22, în special alin. (3)",
+      "quote": "În lipsa exprimării explicite, unitatea medicală este îndreptățită să păstreze confidențialitatea, cu excepția situațiilor prevăzute la art. 21 alin. (2).",
+      "lawQuote": "Informațiile cu caracter confidențial pot fi furnizate numai în cazul în care pacientul își dă consimțământul explicit sau dacă legea o cere în mod expres.",
+      "weight": 3
+    },
+    {
+      "text": "Lasă ministrului definirea situațiilor de interes public major fără criterii legale suficiente. Accesul instituțiilor la date sensibile poate fi extins prin ordin, cu risc de arbitrar și probleme de constituționalitate.",
+      "article": "art. I – art. 21 alin. (2) lit. b); art. II",
+      "quote": "criteriilor detaliate prin normele metodologice de aplicare a prezentei legi, care vor defini și exemplifica situațiile în care un astfel de interes public este incident și justificat",
+      "weight": 3
+    },
+    {
+      "text": "Nu prevede explicit accesul moștenitorilor pentru evaluarea malpraxisului înainte de proces; pentru instituții menționează doar procese deja începute. Această lacună nu abrogă celelalte căi legale de acces.",
+      "article": "art. I – art. 21 alin. (2) lit. a) și b)",
       "quote": "informațiile sunt necesare pentru soluționarea unui proces judiciar aflat pe rolul instanțelor judecătorești, care are ca obiect constatarea și sancționarea unei erori medicale sau de malpraxis medical",
-      "weight": 3
-    },
-    {
-      "text": "Legea pomenește „testamentul vital”, dar nu spune ce formă trebuie să aibă, cum se revocă sau unde se înregistrează. Medicii din urgențe nu știu ce document e valabil.",
-      "article": "art. I, art. 14 alin. (4)",
-      "quote": "inclusiv prin acte scrise de tip „testament vital” sau „declarație anticipată privind tratamentele”",
-      "weight": 3
-    },
-    {
-      "text": "Regula de acum, care interzice divulgarea fără acordul pacientului, devine o simplă permisiune: spitalul „este îndreptățit” să păstreze secretul, nu e obligat.",
-      "article": "art. I, art. 22 alin. (3)",
-      "quote": "În lipsa exprimării explicite, unitatea medicală este îndreptățită să păstreze confidențialitatea",
       "weight": 2
     },
     {
-      "text": "Când există „interes public major” care permite accesul la date lasă legea pe seama unui ordin al ministrului. Lucrurile esențiale ar trebui stabilite chiar de lege.",
-      "article": "art. I, art. 21 alin. (2) lit. b) liniuța întâi",
-      "quote": "în condițiile și cu respectarea criteriilor detaliate prin normele metodologice de aplicare a prezentei legi, care vor defini și exemplifica situațiile",
+      "text": "Calea pentru moștenitorii legali nu include rudele care nu moștenesc, deși pot avea același risc genetic, sau moștenitorii exclusiv testamentari. Aceste persoane nu primesc o cale echivalentă în noul articol.",
+      "article": "art. I – art. 21 alin. (2) lit. a)",
+      "quote": "identificarea bolilor ereditare cu impact direct asupra sănătății moștenitorilor legali.",
       "weight": 2
     },
     {
-      "text": "Noile reguli de acces după deces nu sunt corelate cu art. 24, care rămâne în vigoare și dă deja acces moștenitorilor. Vor exista două reguli diferite pentru aceeași situație.",
-      "article": "art. I, art. 21 alin. (2)",
-      "quote": "După decesul pacientului, informațiile medicale pot fi accesate, în condițiile legii, de către:",
-      "weight": 2
-    },
-    {
-      "text": "Contează doar refuzul aflat deja în dosarul medical. Un refuz scris pe care pacientul îl are la el sau îl ține la notar poate fi ignorat.",
-      "article": "art. I, art. 14 alin. (2) lit. a)",
-      "quote": "există în dosarul medical al pacientului o declarație anterioară",
-      "weight": 2
-    },
-    {
-      "text": "Nu se spune ce se întâmplă cu pacientul internat inconștient, care nu a putut spune pe cine să informeze. Familia poate rămâne fără vești.",
-      "article": "art. I, art. 22 alin. (1)-(3)",
-      "quote": "Pacientul are dreptul de a decide dacă dorește ca rudele apropiate sau alte persoane să fie informate",
-      "weight": 2
-    },
-    {
-      "text": "Un refuz al pacientului exprimat „în altă modalitate”, adică nescris, poate bloca accesul moștenitorilor. Cum se dovedește un astfel de refuz nu e clar.",
-      "article": "art. I, art. 21 alin. (2) lit. a) liniuța întâi",
-      "quote": "pacientul nu a exprimat un refuz expres exprimat în scris sau altă modalitate privind divulgarea acestor date",
-      "weight": 1
-    },
-    {
-      "text": "Accesul e dat doar moștenitorilor legali, nu și celor din testament sau partenerului. Nu e clar nici dacă lista de scopuri e completă sau doar un exemplu („precum”).",
-      "article": "art. I, art. 21 alin. (2) lit. a) liniuța a doua",
+      "text": "Nu precizează dacă motivele accesului instituțiilor sunt alternative sau cumulative. Pentru moștenitori, combină scopuri expres prevăzute cu o listă exemplificativă, permițând aprobări și refuzuri neunitare.",
+      "article": "art. I – art. 21 alin. (2) lit. a) și b)",
       "quote": "informațiile sunt solicitate în scopuri justificate, expres prevăzute de lege, precum: constatarea unor afecțiuni cu risc epidemiologic major",
-      "weight": 1
+      "weight": 2
     },
     {
-      "text": "Regula pentru pacientul în viață trimite la excepții care privesc doar pacientul decedat. Trimiterea e confuză și nu acoperă cazurile cu pacienți vii.",
-      "article": "art. I, art. 22 alin. (3)",
-      "quote": "păstreze confidențialitatea, cu excepția situațiilor prevăzute la art. 21 alin. (2)",
-      "weight": 1
+      "text": "Calea de contestare nu este clară pentru toate cererile: contenciosul administrativ nu acoperă automat spitalele private, iar GDPR nu se aplică, în sine, datelor decedaților. Protecția poate deveni greu de exercitat.",
+      "article": "art. I – art. 21 alin. (1) și (5)",
+      "quote": "Împotriva refuzului nejustificat sau a limitării nelegale a accesului se poate formula plângere, potrivit Legii nr. 554/2004 sau legislației speciale privind protecția datelor cu caracter personal.",
+      "weight": 2
     },
     {
-      "text": "Expunerea de motive descrie greșit legea actuală. Confidențialitatea nu e absolută acum, iar art. 24 dă deja acces moștenitorilor, deci justificarea e parțial falsă.",
-      "article": "expunerea de motive, pct. II.2",
-      "quote": null,
-      "weight": 1
+      "text": "Responsabilul cu protecția datelor poate fi pus să decidă divulgarea și să supravegheze ulterior aceeași operațiune. Nesepararea acestor roluri poate compromite independența controlului.",
+      "article": "art. I – art. 21 alin. (4)",
+      "quote": "Decizia privind acordarea sau refuzul accesului se emite, motivat, de către unitatea sanitară deținătoare a datelor, prin persoana responsabilă cu protecția datelor sau structura desemnată",
+      "weight": 2
     },
     {
-      "text": "Legea intră în vigoare după 30 de zile, dar normele care definesc interesul public vin abia după 60 de zile. Rămâne o perioadă fără reguli clare.",
-      "article": "art. II și art. III",
-      "quote": "În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Ministerul Sănătății va actualiza",
+      "text": "Impunerea mecanismelor digitale în șase luni, alături de registre și proceduri noi, nu este însoțită de costuri estimate, surse de finanțare ori cerințe de interoperabilitate; există risc de implementare inegală.",
+      "article": "art. I – art. 14 alin. (3), art. 21 alin. (4) și (6), art. 22 alin. (4)",
+      "quote": "mecanismele administrative, tehnice și digitale necesare exercitării dreptului pacientului de a-și exprima, retrage sau modifica consimțământul, inclusiv în format digital, în termen de 6 luni",
+      "weight": 2
+    },
+    {
+      "text": "Legea se aplică înaintea normelor și mecanismelor promise, fără tranziție clară. Termenul digital introdus în legea din 2003 folosește reperul ambiguu „prezentei legi”, ceea ce trebuie corectat.",
+      "article": "art. I – art. 22 alin. (4); art. II și III",
+      "quote": "în termen de 6 luni de la data intrării în vigoare a prezentei legi.",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "La art. 14 alin. (2) lit. b), declarația rudei să fie înlocuită cu cerința unei dovezi scrise sau verificabile, cu o ordine clară între rude, iar la art. 21 moștenitorii să poată accesa dosarul și pentru a pregăti o acțiune de malpraxis.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 24,
-    "verified": 23
+    "checked": 18,
+    "verified": 18,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

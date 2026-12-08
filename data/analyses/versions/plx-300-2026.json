@@ -1,37 +1,45 @@
 {
   "slug": "plx-300-2026",
   "billId": "PL-x 300/2026",
-  "updatedAt": "2026-10-29T13:02:52.364Z",
+  "updatedAt": "2026-11-30T20:43:16.260Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L167FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Site-urile și aplicațiile statului, construite după același model și accesibile tuturor",
-      "summaryTlDr": "Lege utilă și benignă: preia modelul GOV.UK, DSFR și USWDS și dă statului un set comun și gratuit de componente pentru site-uri și aplicații accesibile. Problemele sunt de redactare: trimiteri greșite, un termen de 24 de luni care curge înainte să existe standardul și amenzi personale pe șefii instituțiilor pentru costuri nefinanțate.",
+      "plainTitle": "Un design comun și accesibil pentru site-urile și aplicațiile statului",
+      "summaryTlDr": "Idee bună și utilă: statul primește un set comun și gratuit de componente și reguli de accesibilitate pentru site-uri și aplicații, iar cetățenii primesc dreptul de a semnala problemele și de a primi răspuns. Partea de sancțiuni e însă prost legată: trimite la articole inexistente, amendează personal șefii instituțiilor și pornește termenul de 24 de luni înainte ca standardul să existe.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/00/0/se323.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Un design unic și accesibil pentru toate site-urile și aplicațiile statului",
-      "summaryTlDr": "Lege utilă, după modelul GOV.UK sau al francezului DSFR: un set comun și deschis de componente care poate face serviciile online ale statului mai simple, mai accesibile și mai ieftin de construit. Forma Senatului are însă trei probleme: scăpări de redactare, un drept de reclamație care depinde de bunul plac al instituției și un termen fix în 2028 greu de ținut.",
+      "plainTitle": "Site-urile și aplicațiile statului trebuie să arate și să funcționeze la fel și să fie accesibile",
+      "summaryTlDr": "Este o lege utilă și în esență tehnică: creează un set comun de componente și reguli de design pentru serviciile digitale publice și nu impune obligații cetățenilor sau firmelor. Problemele sunt de redactare: un termen fix (1 ianuarie 2028) greu de respectat și sancționat cu amendă, un drept de sesizare golit de conținut la art. 5 alin. (2) și finanțarea neclară pentru primării.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,72 +47,72 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Remedierea problemelor semnalate de cetățeni devine la latitudinea instituției, fără termen",
-      "summary": "Acum instituțiile repară problemele semnalate de cetățeni doar dacă le consideră potrivite principiilor legii, fără termen și fără amendă; plângerea la instituția superioară dispare. În schimb, legea acoperă toate organismele publice, cu termen fix 1 ianuarie 2028 și rapoarte anuale.",
+      "headline": "Remedierea sesizărilor utilizatorilor devine la latitudinea instituției, fără termen și fără amendă",
+      "summary": "Legea se aplică acum tuturor instituțiilor publice, inclusiv celor locale, și prevede buget și derogări. Sesizările utilizatorilor nu mai au însă termen de 30 de zile și nici amendă, iar remedierea depinde de aprecierea instituției.",
       "changes": [
         {
-          "title": "Sesizările cetățenilor: fără termen, remediere la latitudinea instituției",
-          "text": "Art. 5: dispar termenul de 30 de zile și plângerea la instituția superioară; remedierea se face doar dacă instituția consideră sesizarea conformă principiilor de la art. 3.",
+          "title": "Sesizările nu mai au termen, remedierea devine opțională",
+          "text": "Art. 5 alin. (2): în loc de răspuns în 30 de zile, instituția remediază doar dacă apreciază că sesizarea se aliniază art. 3. Plângerea la instituția superioară nu mai apare.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 5 alin. (2)",
-          "before": "Entitățile publice au obligația de a analiza și de a răspunde semnalărilor prevăzute la alin. (1), în termen de 30 de zile. În acest termen, entitățile publice dispun măsuri de remediere pentru a asigura accesibilitatea și funcționalitățile interfeței digitale publice.",
+          "before": "(2) Entitățile publice au obligația de a analiza și de a răspunde semnalărilor prevăzute la alin. (1), în termen de 30 de zile.",
           "after": "Organismele din sectorul public verifică, de îndată, neconformitățile sesizate și dispun măsuri de remediere pentru a asigura accesibilitatea și funcționalitățile interfeței digitale publice, dacă consideră că acestea se aliniază principiilor prevăzute la art.3.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Amenzi pentru instituții, nu șefi, pe mai puține fapte",
-          "text": "Art. 10 alin. (1): amenda, acum 7.500–10.000 lei, se aplică instituției, nu conducătorului, și doar pentru art. 4; ignorarea sesizărilor și achizițiile fără cerințe SUDD nu mai sunt sancționate.",
+          "title": "Legea acoperă toate instituțiile publice, inclusiv cele locale",
+          "text": "Art. 1 alin. (2) și art. 2 lit. e): inițial legea viza instituțiile centrale și pe cele subordonate lor. Acum vizează toate organismele din sectorul public, centrale sau locale.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 1 alin. (2)",
+          "before": "(2) Prezenta lege se aplică autorităților și instituțiilor publice centrale, entităților publice aflate în subordonarea, coordonarea sau sub autoritatea acestora, care dezvoltă, administrează ori operează servicii publice digitale.",
+          "after": "(2) Prezenta lege se aplică tuturor organismelor din sectorul public care dezvoltă, administrează ori operează servicii publice digitale.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Amenzile lovesc instituția și nu mai apără utilizatorii",
+          "text": "Art. 10: amenda de 7.500–10.000 lei o plătește instituția, nu conducătorul, și doar pentru art. 4. Nerespectarea drepturilor din art. 5 și a regulii din art. 8 nu mai e amendată.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 10 alin. (1)",
-          "before": "Constituie contravenție și se sancționează cu amendă de la 5.000 lei la 10.000 lei, nerespectarea de către conducătorii entităților publice a dispozițiilor art. 4 alin. (3) și (4), art. 5 alin. (1) și (2), art. 8.",
+          "before": "(1) Constituie contravenție și se sancționează cu amendă de la 5.000 lei la 10.000 lei, nerespectarea de către conducătorii entităților publice a dispozițiilor art. 4 alin. (3) și (4), art. 5 alin. (1) și (2), art. 8.",
           "after": "Constituie contravenție și se sancționează cu amendă de la 7.500 lei la 10.000 lei, nerespectarea de către organismele din sectorul public a dispozițiilor art.4 alin.(3) și (4).",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Legea se aplică tuturor organismelor din sectorul public",
-          "text": "Art. 1 alin. (2) și art. 2 lit. e): legea vizează toate organismele din sectorul public, inclusiv organisme de drept public și asociațiile lor; trimiterile greșite din art. 4 sunt corectate.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 1 alin. (2)",
-          "before": "Prezenta lege se aplică autorităților și instituțiilor publice centrale, entităților publice aflate în subordonarea, coordonarea sau sub autoritatea acestora, care dezvoltă, administrează ori operează servicii publice digitale.",
-          "after": "Prezenta lege se aplică tuturor organismelor din sectorul public care dezvoltă, administrează ori operează servicii publice digitale.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Scutiri temporare de până la 12 luni",
-          "text": "Art. 4 alin. (5)-(6): ADR poate scuti temporar, cel mult 12 luni, servicii de securitate sau cu date sensibile, sisteme în migrare ori cazuri cu constrângeri tehnice majore; scutirile se publică.",
+          "title": "ADR poate amâna conformarea cu până la 12 luni",
+          "text": "Art. 4 alin. (5)-(6), nou: ADR poate scuti temporar serviciile de securitate, pe cele cu date sensibile, pe cele în migrare sau pe cele cu constrângeri tehnice majore. Derogările se publică.",
           "effect": "neutru",
           "major": true,
           "article": "art. 4 alin. (5)",
           "before": null,
-          "after": "Autoritatea pentru Digitalizarea României poate acorda, la cererea motivată a organismului din sectorul public, o derogare temporară de maximum 12 luni de la obligațiile de conformitate SUDD",
+          "after": "(5) Autoritatea pentru Digitalizarea României poate acorda, la cererea motivată a organismului din sectorul public, o derogare temporară de maximum 12 luni de la obligațiile de conformitate SUDD, pentru:",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Sprijin promis pentru primării și raport public anual",
-          "text": "Art. 6 alin. (2) lit. f)-i): ADR sprijină financiar și tehnic primăriile, publică raport anual de conformitate pe județe și susține formarea gratuită a personalului; nu e stabilită nicio sumă.",
+          "title": "Cod deschis, sprijin pentru autoritățile locale, rapoarte publice",
+          "text": "Art. 6 lit. f)-i) și art. 9, noi: SUDD devine open-source, ADR publică un raport anual pe județe și sprijină financiar autoritățile locale. Costurile conformării se suportă de la buget.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 6 alin. (2) lit. h)",
           "before": null,
-          "after": "asigură mecanisme concrete de sprijin financiar și tehnic pentru autoritățile administrației publice locale",
+          "after": "h) asigură mecanisme concrete de sprijin financiar și tehnic pentru autoritățile administrației publice locale;",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Termen fix: servicii existente conforme până în 2028",
-          "text": "Art. 4 alin. (4): serviciile existente trebuie aliniate până la 1 ianuarie 2028, nu în 24 de luni; cu legea încă la comisii, timpul real poate scădea sub un an.",
-          "effect": "neutru",
+          "title": "Termen fix: 1 ianuarie 2028 pentru serviciile existente",
+          "text": "Art. 4 alin. (4): inițial erau 24 de luni de la intrarea în vigoare, acum e 1 ianuarie 2028. Legea e încă în Parlament, iar normele vin după 120 de zile, așa că timpul real poate scădea sub un an.",
+          "effect": "mai_rau",
           "major": false,
           "article": "art. 4 alin. (4)",
-          "before": "în termen de 24 de luni de la data intrării în vigoare a prezentei legi, acestea să fie conforme dispozițiilor legale și normelor metodologice de aplicare legii.",
-          "after": "până la data de 1 ianuarie 2028, acestea să fie conforme dispozițiilor legale și normelor metodologice de aplicare a legii.",
+          "before": "asigură alinierea interfețelor publice ale serviciilor publice digitale existente la cerințele SUDD, astfel încât, în termen de 24 de luni de la data intrării în vigoare a prezentei legi",
+          "after": "asigură alinierea interfețelor digitale publice ale serviciilor publice digitale existente la cerințele SUDD, astfel încât, până la data de 1 ianuarie 2028",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -112,124 +120,124 @@
       "remaining": {
         "problems": [
           {
-            "text": "Remedierea sesizărilor e la latitudinea instituției, fără termen de răspuns",
+            "text": "Remedierea sesizărilor depinde de aprecierea instituției, fără termen și fără escaladare",
             "major": true,
             "article": "art. 5 alin. (2)"
           },
           {
-            "text": "Nicio amendă și nicio escaladare dacă instituția ignoră sesizarea cetățeanului",
-            "major": true,
-            "article": "art. 5, art. 10 alin. (1)"
-          },
-          {
-            "text": "Amenda o plătește instituția din bani publici, nu conducătorul responsabil",
+            "text": "Încălcarea dreptului utilizatorilor la canale accesibile și sesizare nu se mai amendează",
             "major": true,
             "article": "art. 10 alin. (1)"
           },
           {
-            "text": "Obligațiile amendabile depind de norme și cerințe SUDD încă neadoptate",
+            "text": "Amenda o plătește instituția din bani publici, nu conducătorul vinovat",
             "major": true,
-            "article": "art. 2 lit. i), art. 4"
+            "article": "art. 10 alin. (1)"
           },
           {
-            "text": "Neclar dacă primăriile pot fi amendate din 2028, înaintea calendarului din HG",
+            "text": "Termenul general nu exceptează autoritățile locale, deși acestea au calendar etapizat prin HG",
             "major": true,
-            "article": "art. 1 alin. (3), art. 4 alin. (4)"
+            "article": "art. 4 alin. (4)"
           },
           {
-            "text": "Costurile primăriilor puse „de la bugetul de stat”, deși au bugete proprii",
+            "text": "Amendă pentru o obligație vagă: proiecte concepute de la inițiere conform SUDD",
+            "major": true,
+            "article": "art. 10 alin. (1)"
+          },
+          {
+            "text": "Costurile conformării doar în limita bugetelor aprobate, fără finanțare dedicată",
             "major": true,
             "article": "art. 9 alin. (2)"
           },
           {
-            "text": "Sprijinul financiar promis nu e cuantificat; nu există nicio estimare de cost",
-            "major": true,
-            "article": "art. 6 alin. (2) lit. h)"
-          },
-          {
-            "text": "Termenul fix 1 ianuarie 2028 poate lăsa sub un an pentru conformare",
+            "text": "Termenul de 1 ianuarie 2028 poate lăsa sub un an pentru aliniere",
             "major": false,
             "article": "art. 4 alin. (4)"
           },
           {
-            "text": "ADR constată și amendează, deși este ea însăși organism vizat de lege",
+            "text": "ADR scrie standardul, oferă suport, acordă derogări și tot ea amendează",
             "major": false,
             "article": "art. 10 alin. (2)"
           },
           {
-            "text": "Feedback-ul se suprapune cu cel din OUG 112/2018, fără regulă de prioritate",
+            "text": "Criterii largi pentru derogări: „date sensibile”, „constrângeri tehnice majore”",
             "major": false,
-            "article": "art. 5, art. 1 alin. (4)"
+            "article": "art. 4 alin. (5)"
           },
           {
-            "text": "Derogarea pentru „constrângeri tehnice majore” nu are criterii, deci e largă",
-            "major": false,
-            "article": "art. 4 alin. (5) lit. c)"
-          },
-          {
-            "text": "Definiția SUDD e trunchiată („cu titlu”), gratuitatea nu mai e explicită",
+            "text": "Definiția SUDD e trunchiată („cu titlu”), gratuitatea nu mai e scrisă explicit",
             "major": false,
             "article": "art. 2 lit. f)"
+          },
+          {
+            "text": "Achizițiile cer conformitate SUDD fără mențiunea „sau echivalent”",
+            "major": false,
+            "article": "art. 8"
           }
         ],
         "good": [
           {
-            "text": "Legea vizează toate organismele din sectorul public, cu definiție clară",
+            "text": "Legea se aplică tuturor organismelor din sectorul public, inclusiv celor locale",
             "major": true,
-            "article": "art. 1 alin. (2), art. 2 lit. e)"
+            "article": "art. 1 alin. (2)"
           },
           {
-            "text": "Utilizatorii au dreptul la canale digitale accesibile și la mecanism de sesizare",
+            "text": "Drept la canale digitale accesibile și la un mecanism vizibil de sesizare",
             "major": true,
             "article": "art. 5 alin. (1)"
           },
           {
-            "text": "Achizițiile de servicii digitale publice trebuie să ceară conformitate cu SUDD",
+            "text": "Costurile SUDD și ale conformării se suportă de la bugetul de stat",
             "major": true,
-            "article": "art. 8"
+            "article": "art. 9"
           },
           {
-            "text": "Proiectele digitale noi trebuie concepute conform SUDD încă de la început",
+            "text": "Sprijin financiar și tehnic pentru autoritățile administrației publice locale",
             "major": true,
-            "article": "art. 4 alin. (3)"
+            "article": "art. 6 alin. (2) lit. h)"
           },
           {
-            "text": "ADR trebuie să sprijine financiar și tehnic primăriile și formarea gratuită",
-            "major": true,
-            "article": "art. 6 alin. (2) lit. h)-i)"
-          },
-          {
-            "text": "Trimiterile greșite din art. 4 au fost corectate, obligațiile sunt aplicabile",
-            "major": false,
-            "article": "art. 4 alin. (1), (4)"
-          },
-          {
-            "text": "Raport public anual de conformitate, pe județe, cu servicii neconforme",
-            "major": false,
-            "article": "art. 6 alin. (2) lit. f)"
-          },
-          {
-            "text": "SUDD devine resursă open-source integrală, deschisă contribuțiilor controlate",
+            "text": "SUDD publicat integral open-source, cu contribuții controlate",
             "major": false,
             "article": "art. 6 alin. (2) lit. g)"
           },
           {
-            "text": "Derogările sunt limitate la 12 luni și publicate de ADR",
+            "text": "Raport anual public de conformitate, cu lista serviciilor și procente pe județe",
             "major": false,
-            "article": "art. 4 alin. (5)-(6)"
+            "article": "art. 6 alin. (2) lit. f)"
           },
           {
-            "text": "Raport independent de impact, cu costuri reale, după 36 de luni",
+            "text": "Formare și certificare gratuită a personalului care lucrează cu SUDD",
+            "major": false,
+            "article": "art. 6 alin. (2) lit. i)"
+          },
+          {
+            "text": "Derogările acordate de ADR se publică pe site-ul acesteia",
+            "major": false,
+            "article": "art. 4 alin. (6)"
+          },
+          {
+            "text": "Raport independent de impact după 36 de luni, publicat de Guvern și ADR",
             "major": false,
             "article": "art. 11 alin. (4)"
           },
           {
-            "text": "Principii clare: accesibilitate, limbaj simplu, protecția datelor, standarde deschise",
+            "text": "Licitațiile pentru servicii digitale publice includ cerințe de conformitate SUDD",
+            "major": false,
+            "article": "art. 8"
+          },
+          {
+            "text": "Trimiterile greșite din art. 4 au fost corectate",
+            "major": false,
+            "article": "art. 4"
+          },
+          {
+            "text": "Principii clare: accesibilitate, limbaj simplificat, protecția datelor, standarde deschise",
             "major": false,
             "article": "art. 3"
           },
           {
-            "text": "Aplicarea respectă explicit OUG 112/2018 privind accesibilitatea site-urilor publice",
+            "text": "Se respectă regulile existente privind accesibilitatea site-urilor publice (OUG 112/2018)",
             "major": false,
             "article": "art. 1 alin. (4)"
           }
@@ -237,13 +245,19 @@
         "partial": false
       },
       "diff": {
-        "added": 55,
-        "removed": 54,
-        "same": 0.23
+        "added": 53,
+        "removed": 51,
+        "same": 0.26
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:02:52.364Z"
+      "schema": 4,
+      "basis": {
+        "a": "0c36170032af3148",
+        "b": "cff643e51f6b1b63",
+        "findings": "e23e844940e5d875",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:03:58.444Z"
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "slug": "b637-2026",
   "billId": "B637/2026",
-  "checkedAt": "2026-11-23T11:24:52.028Z",
+  "checkedAt": "2026-12-07T12:10:17.712Z",
   "indexCheckedAt": "2026-11-23T10:02:10.205Z",
   "models": {
-    "agy": "error: cod 3: error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 14m28s. AGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 14m28s.\",\"status\":\"RESOURCE_EXHAUSTED\",",
+    "agy": "ok",
     "claude": "ok",
     "codex": "ok"
   },
@@ -16,9 +16,11 @@
       "domain": "evz.ro",
       "publishedAt": "2026-11-21",
       "foundBy": [
-        "index"
+        "index",
+        "agy",
+        "claude"
       ],
-      "quote": "Propunerea legislativă vizează modificarea art. 13 alin. (4) din OUG nr. 49/2019, astfel încât transportul alternativ să poată fi desfășurat permanent în localitățile componente ale zonei metropolitane din care face parte localitatea în care operatorul are sediul sau domiciliul.",
+      "quote": "Un proiect legislativ propune extinderea ariei în care șoferii de transport alternativ, care lucrează prin platforme precum Uber și Bolt, pot prelua și efectua curse, astfel încât să opereze în toate localitățile componente ale unei zone metropolitane, fără limitările teritoriale actuale.",
       "match": "quote",
       "firstSeenAt": "2026-11-23",
       "decision": {
@@ -49,6 +51,50 @@
             "sourceP": 0.97,
             "about": 0.99,
             "release": 0.01
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.cotidianul.ro/?p=1035648",
+      "title": "Schimbări importante pentru Uber și Bolt. Șoferii ar putea face curse fără restricții și în afara orașelor",
+      "outlet": "Cotidianul",
+      "domain": "cotidianul.ro",
+      "publishedAt": "2026-11-17",
+      "foundBy": [
+        "agy"
+      ],
+      "quote": "Un nou proiect de lege propune extinderea la nivel național a modelului aplicat în prezent în București-Ilfov.",
+      "match": "quote",
+      "firstSeenAt": "2026-11-30",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-01",
+        "text": "citat",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.903,
+            "source": "national_news",
+            "sourceP": 0.901,
+            "about": 0.963,
+            "release": 0.107
+          },
+          "d1": {
+            "stance": "neutral",
+            "stanceP": 0.623,
+            "source": "national_news",
+            "sourceP": 0.524,
+            "about": 0.679,
+            "release": 0.068
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.84,
+            "source": "national_news",
+            "sourceP": 0.9,
+            "about": 0.98,
+            "release": 0.02
           }
         }
       }
@@ -142,13 +188,103 @@
       }
     },
     {
+      "url": "https://hotnews.ro/schimbari-in-romania-la-uber-si-bolt-soferii-vor-putea-face-curse-fara-restrictii-in-toate-zonele-metropolitane-ale-unui-oras-2405143",
+      "title": "Schimbări în România la Uber și Bolt: Șoferii vor putea face curse fără restricții în toate zonele metropolitane ale unui oraș - HotNews.ro",
+      "outlet": "HotNews",
+      "domain": "hotnews.ro",
+      "publishedAt": "2026-11-16",
+      "foundBy": [
+        "agy"
+      ],
+      "quote": "Modelul regiunii București-Ilfov va fi preluat în toate zonele metropolitane din țară, astfel încât șoferii de Uber și Bolt să poată efectua curse în toate localitățile unei astfel de zone, fără restricții, prevede un proiect analizat de Profit.ro.",
+      "match": "quote",
+      "firstSeenAt": "2026-11-30",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-01",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.924,
+            "source": "national_news",
+            "sourceP": 0.772,
+            "about": 0.978,
+            "release": 0.064
+          },
+          "d1": {
+            "stance": "neutral",
+            "stanceP": 0.651,
+            "source": "aggregator",
+            "sourceP": 0.49,
+            "about": 0.531,
+            "release": 0.119
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.97,
+            "source": "aggregator",
+            "sourceP": 0.84,
+            "about": 0.99,
+            "release": 0.01
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.profit.ro/perspective/schimbari-legislative-pentru-firme/schimbari-la-uber-si-bolt-soferii-vor-putea-face-curse-fara-restrictii-in-toate-zonele-metropolitane-ale-unui-oras-dupa-modelul-din-zona-bucuresti-ilfov-proiect-22981484",
+      "title": "Schimbări la Uber și Bolt: Șoferii vor putea face curse fără restricții în toate zonele metropolitane ale unui oraș, după modelul din zona București-Ilfov - proiect",
+      "outlet": "Profit.ro",
+      "domain": "profit.ro",
+      "publishedAt": "2026-11-16",
+      "foundBy": [
+        "agy",
+        "claude"
+      ],
+      "quote": "Modelul regiunii București-Ilfov va fi preluat în toate zonele metropolitane din țară",
+      "match": "quote",
+      "firstSeenAt": "2026-11-30",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-01",
+        "text": "citat",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.886,
+            "source": "national_news",
+            "sourceP": 0.76,
+            "about": 0.984,
+            "release": 0.107
+          },
+          "d1": {
+            "stance": "neutral",
+            "stanceP": 0.658,
+            "source": "trade_press",
+            "sourceP": 0.564,
+            "about": 0.651,
+            "release": 0.133
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.97,
+            "source": "national_news",
+            "sourceP": 0.9,
+            "about": 0.99,
+            "release": 0.01
+          }
+        }
+      }
+    },
+    {
       "url": "https://stirileprotv.ro/stiri/actualitate/soferii-bolt-si-uber-ar-putea-prelua-clienti-si-din-afara-orasului-in-care-sunt-inregistrati-ce-prevede-proiectul-de-lege.html",
       "title": "Șoferii Bolt și Uber ar putea prelua clienți și din afara orașului în care sunt înregistrați, prevede un nou proiect de lege - Știrile ProTV",
       "outlet": "Știrile ProTV",
       "domain": "stirileprotv.ro",
       "publishedAt": "2026-11-16",
       "foundBy": [
-        "index"
+        "index",
+        "agy"
       ],
       "quote": "Proiectul de lege aflat pe masa Senatului își propune să rezolve problema – dacă se aprobă, șoferii vor putea activa legal în întreaga zonă metropolitană în care își au sediul.",
       "match": "quote",
@@ -196,7 +332,7 @@
         "agy",
         "claude"
       ],
-      "quote": "inclusiv în cadrul zonelor metropolitane din care acestea fac parte.",
+      "quote": "Proiectul a fost semnat de parlamentari din mai multe formațiuni politice, inclusiv UDMR, PSD, PNL și USR.",
       "match": "quote",
       "firstSeenAt": "2026-11-13",
       "decision": {
@@ -238,9 +374,10 @@
       "domain": "dcbusiness.ro",
       "publishedAt": "2026-11-12",
       "foundBy": [
-        "claude"
+        "claude",
+        "agy"
       ],
-      "quote": "modificarea art. 13 alin. (4) lit. a) și b) din Ordonanța de urgență a Guvernului nr. 49/2019",
+      "quote": "prin includerea zonelor metropolitane din care fac parte localitățile",
       "match": "quote",
       "firstSeenAt": "2026-11-16",
       "decision": {
@@ -284,9 +421,10 @@
       "domain": "efainlacluj.ro",
       "publishedAt": "2026-11-18",
       "foundBy": [
-        "claude"
+        "claude",
+        "agy"
       ],
-      "quote": "Proiectul B637/2026 modifică articolul 13 din Ordonanța de urgență 49/2019",
+      "quote": "Proiectul B637/2026 modifică articolul 13 din Ordonanța de urgență 49/2019, actul care reglementează acum activitățile de transport alternativ cu autoturism și conducător auto.",
       "match": "quote",
       "firstSeenAt": "2026-11-23",
       "decision": {
@@ -331,7 +469,7 @@
         "agy",
         "claude"
       ],
-      "quote": "ci și în localitățile vecine și în toată zona metropolitană din jurul lui, oriunde în țară.",
+      "quote": "Propunerea a fost depusă la Senat pe 11 noiembrie de 43 de parlamentari, cei mai mulți de la UDMR.",
       "match": "quote",
       "firstSeenAt": "2026-11-16",
       "decision": {

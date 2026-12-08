@@ -1,37 +1,45 @@
 {
   "slug": "plx-307-2026",
   "billId": "PL-x 307/2026",
-  "updatedAt": "2026-10-29T13:03:31.512Z",
+  "updatedAt": "2026-12-02T12:20:09.078Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L150FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Vânzarea părților dintr-un SRL cu datorii devine condiționată pentru orice asociat; regulile pentru comercianții de carburanți se corectează",
-      "summaryTlDr": "OUG-ul repară corect câteva excese ale OUG 89/2025 la accize: import autorizat doar pentru produsele de la art. 435 alin. (3), fără penalizarea firmelor nou-autorizate și cu un prag de întârziere de 15 zile în loc de 5. În schimb, extinde la orice asociat de SRL condiționarea cesiunii de părți sociale când firma are datorii și păstrează barierele de câte 2,5 milioane lei, care favorizează marii jucători din carburanți.",
+      "plainTitle": "Reguli mai blânde pentru comercianții de carburanți, mai stricte la vânzarea părților din SRL-urile cu datorii",
+      "summaryTlDr": "O ordonanță în mare parte reparatorie: îndulcește regulile dure din OUG 89/2025 pentru comerțul cu carburanți, alcool și tutun și dă firmelor timp să se autorizeze. Problemele vin din două articole scurte. Primul face ca orice cesiune de părți dintr-un SRL cu restanțe, chiar de 1%, să ceară garanții pentru toate datoriile firmei. Al doilea suspendă dreptul de a-ți afla clasa de risc fiscal.",
       "scores": {
-        "agy": 7,
+        "agy": 6,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/00/7/se334.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Vânzarea părților dintr-un SRL trece prin filtrul ANAF; regulile pentru comerțul cu carburanți se mai relaxează",
-      "summaryTlDr": "Ordonanța este în mare parte corectivă: îndulcește câteva excese ale OUG 89/2025 din comerțul cu produse accizabile. În schimb, extinde filtrul fiscal la vânzarea părților sociale de la asociatul care deține controlul la orice asociat de SRL, chiar minoritar, și păstrează bariere mari de intrare pe piața angro de carburanți.",
+      "plainTitle": "Aprobarea OUG 13/2026: mai puține reguli la accize, dar orice vânzare de părți sociale dintr-un SRL cu datorii cere garanții",
+      "summaryTlDr": "Partea de accize repară, în mare, excesele din OUG 89/2025 și e favorabilă operatorilor. Două măsuri au însă efecte mai largi decât se vede. Art. I extinde la orice asociat, oricât de mic, condiția de garanție la cesiunea de părți sociale. Art. V suspendă dreptul contribuabilului de a-și afla clasa de risc fiscal.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,95 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fiscal-bugetară fără modificări; regulile au rămas aceleași",
-      "summary": "Senatul a aprobat OUG 13/2026 așa cum a propus-o inițiatorul, fără amendamente. Diferențele dintre texte sunt doar de redactare: formula de adoptare și datele de publicare. Regulile pentru asociați și pentru firmele din domeniul accizelor rămân aceleași.",
+      "headline": "Senatul a aprobat ordonanța fără modificări de fond; s-au schimbat doar formulări de tehnică legislativă",
+      "summary": "Diferențele sunt doar de formă: antetul, formula de adoptare și datele de publicare ale ordonanței. Ordonanța se aprobă la fel ca inițial, fără amendamente, așa că riscurile și beneficiile pentru cetățeni și firme rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Condițiile de opozabilitate a cesiunii se aplică oricărui asociat, nu doar celui cu control",
+            "text": "Orice cesiune din SRL cu restanțe cere garanții pentru toate datoriile firmei",
             "major": true,
+            "article": "art. I (art. V alin. (1) din Legea 239/2025)"
+          },
+          {
+            "text": "Garanția nu e proporțională cu cota cedată; poate bloca asociatul cu 1%",
+            "major": true,
+            "article": "art. I (art. V alin. (1) din Legea 239/2025)"
+          },
+          {
+            "text": "Garanția o dau doar firma sau cumpărătorul; minoritarul depinde de majoritari",
+            "major": true,
+            "article": "art. I (art. V alin. (1) lit. b) din Legea 239/2025)"
+          },
+          {
+            "text": "Garanțiile se execută dacă datoriile nu se sting în 60 de zile",
+            "major": true,
+            "article": "art. I (art. V alin. (4) din Legea 239/2025)"
+          },
+          {
+            "text": "Angrosiștii de carburanți: garanție de 2.500.000 lei și active fixe proprii de 2.500.000 lei",
+            "major": true,
+            "article": "art. II pct. 16 (art. 435 alin. (3^14) C. fisc.)"
+          },
+          {
+            "text": "Doar operatorii afiliați unui antrepozitar pot fi distribuitori; avantaj pentru grupurile integrate",
+            "major": true,
+            "article": "art. II pct. 3 (art. 336 pct. 6^1 C. fisc.)"
+          },
+          {
+            "text": "Angrosistul fără depozitare vinde doar consumatorilor finali și stațiilor",
+            "major": true,
+            "article": "art. II pct. 16 (art. 435 alin. (3^16) C. fisc.)"
+          },
+          {
+            "text": "Textul depășește scopul din preambul, care vizează doar asociatul care deține controlul",
+            "major": false,
             "article": "art. I"
-          },
-          {
-            "text": "Distribuitorul de produse energetice trebuie să fie afiliat unui antrepozitar autorizat",
-            "major": true,
-            "article": "art. II pct. 3"
-          },
-          {
-            "text": "Angrosistul fără depozitare poate vinde doar consumatorilor finali și stațiilor de carburanți",
-            "major": true,
-            "article": "art. II pct. 1"
           }
         ],
         "good": [
           {
-            "text": "Se abrogă criteriul de risc fiscal ridicat pentru operatorii autorizați recent",
+            "text": "GPL, păcură, alcool și tutun trec la garanție de 250.000 lei",
             "major": true,
-            "article": "art. II pct. 7"
+            "article": "art. II pct. 16 (art. 435 C. fisc.)"
           },
           {
-            "text": "Autorizarea ca importator devine obligatorie doar pentru anumite produse energetice",
+            "text": "Cine vinde mai multe produse depune o singură garanție",
             "major": true,
-            "article": "art. II pct. 4, 12, 13"
+            "article": "art. II pct. 16 (art. 435 alin. (3^17) C. fisc.)"
           },
           {
-            "text": "Antrepozitarii autorizați și expeditorii înregistrați scapă de autorizare și de garanție",
+            "text": "Dispare riscul fiscal ridicat automat pentru firmele autorizate în ultimele 12 luni",
             "major": true,
-            "article": "art. II pct. 4, 12, 13"
+            "article": "art. II pct. 7-8 (art. 367 alin. (1^3) C. fisc.)"
           },
           {
-            "text": "ONRC cere direct de la ANAF certificatul de atestare fiscală la cesiune",
+            "text": "Întârzierea care duce la risc fiscal crește de la 5 la 15 zile",
+            "major": true,
+            "article": "art. II pct. 7-8 (art. 367 alin. (1^3) C. fisc.)"
+          },
+          {
+            "text": "Întârzierea se socotește doar la declarațiile de impunere",
             "major": false,
-            "article": "art. I"
-          },
-          {
-            "text": "Pragul de întârziere la declarații crește de la 5 la 15 zile",
-            "major": false,
-            "article": "art. II pct. 8"
+            "article": "art. II pct. 7-8 (art. 367 alin. (1^3) C. fisc.)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:02:04.452Z"
+      "schema": 4,
+      "basis": {
+        "a": "3182dcc9f316af6c",
+        "b": "d66329b58c769180",
+        "findings": "c9ee31c832965876",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:20:09.078Z"
     }
   ]
 }

@@ -1,0 +1,88 @@
+{
+  "slug": "plx-778-2026",
+  "billId": "PL-x 778/2026",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:44:51.358Z",
+  "inputHash": "aa44eb1dbc9c",
+  "riskScore": 4,
+  "input": {
+    "textChars": 2240,
+    "memoChars": 7352,
+    "baseline": {
+      "file": "data/baseline/plx-778-2026.json",
+      "key": "6b623d317d36007f",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un stimulent util pentru revenirea părinților la muncă, dar fără sursă de finanțare, cu efect regresiv și procedură incompletă de recalculare.",
+  "good": [
+    {
+      "text": "Elimină pragul rigid de 6 luni (1 an pentru copil cu dizabilități) și ridică stimulentul de la 650/1.500 lei la 100% din indemnizație, ajutând părinții să revină flexibil la muncă fără pierdere financiară.",
+      "article": "Art. I (art. 7 alin. (1))",
+      "quote": "obțin venituri supuse impozitului potrivit art.3 alin.(1), au dreptul la un stimulent de inserție, în cuantum egal cu indemnizația lunară prevăzută la art.2 alin.(2).",
+      "lawQuote": "a) în cuantum de 1.500 lei, dacă persoanele îndreptățite obțin venituri înainte de împlinirea de către copil a vârstei de 6 luni, respectiv 1 an în cazul copilului cu dizabilități.",
+      "weight": 3
+    },
+    {
+      "text": "Recalculează și stimulentele aflate deja în plată pentru copiii sub 2 ani (3 ani cu dizabilități), asigurând tratament egal între părinții reveniți la muncă înainte și după intrarea în vigoare.",
+      "article": "Art. II alin. (2)",
+      "quote": "stimulentul de inserție acordat până la împlinirea de către copil a vârstei de 2 ani, respectiv 3 ani în cazul copilului cu dizabilități, se recalculează, potrivit prevederilor art.7 alin.(1)",
+      "weight": 2
+    },
+    {
+      "text": "Amână intrarea în vigoare pentru anul următor publicării, oferind statului și instituțiilor de plăți sociale timp pentru pregătirea bugetului și a sistemelor, în locul unei aplicări bruște.",
+      "article": "Art. II alin. (1)",
+      "quote": "Prevederile prezentei legi intră în vigoare începând cu anul următor publicării legii în Monitorul Oficial al României, Partea I.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Crește brusc cheltuielile statului fără sursă de finanțare și fără calcul real, contrar art. 138 alin. (5) din Constituție; recalcularea stimulentelor deja în plată contrazice afirmația de «impact neutru».",
+      "article": "Art. I (art. 7 alin. (1)) și Art. II alin. (2)",
+      "quote": "au dreptul la un stimulent de inserție, în cuantum egal cu indemnizația lunară prevăzută la art.2 alin.(2).",
+      "lawQuote": "b) în cuantum de 650 lei dacă persoanele îndreptățite obțin venituri după împlinirea de către copil a vârstei de 6 luni, respectiv 1 an în cazul copilului cu dizabilități.",
+      "weight": 3
+    },
+    {
+      "text": "Favorizează disproporționat veniturile mari: părinții care oricum nu intrau în concediu vor încasa și salariul întreg, și 100% din indemnizație, generând costuri mari fără muncă sau taxe noi.",
+      "article": "Art. I (art. 7 alin. (1))",
+      "quote": "Persoanele care, în perioada în care sunt îndreptățite să beneficieze de concediul pentru creșterea copilului, prevăzut la art.2 alin.(1), obțin venituri supuse impozitului potrivit art.3 alin.(1), au dreptul la un stimulent de inserție",
+      "lawQuote": "Indemnizația lunară prevăzută la art. 2 alin. (1) nu se cumulează cu stimulentul de inserție.",
+      "weight": 2
+    },
+    {
+      "text": "Nu spune dacă recalcularea stimulentelor în plată se face din oficiu sau la cerere, nici în ce termen ori pe ce acte, riscând blocaje administrative; legea din 2021 prevedea expres acordarea din oficiu.",
+      "article": "Art. II alin. (2)",
+      "quote": "La data intrării în vigoare a prezentei legi, stimulentul de inserție acordat până la împlinirea de către copil a vârstei de 2 ani, respectiv 3 ani în cazul copilului cu dizabilități, se recalculează",
+      "lawQuote": "stimulentul de inserție se acordă, din oficiu, în cuantumul prevăzut la art. 7 alin. (1) lit. a) din Ordonanța de urgență a Guvernului nr. 111/2010",
+      "weight": 2
+    },
+    {
+      "text": "Redactare imprecisă: intrarea în vigoare «începând cu anul următor» nu indică o dată calendaristică exactă (1 ianuarie), iar noul alin. (1) nu mai menționează direct durata maximă de 2 ani (3 ani cu dizabilități).",
+      "article": "Art. I (art. 7 alin. (1)) și Art. II alin. (1)",
+      "quote": "Prevederile prezentei legi intră în vigoare începând cu anul următor publicării legii în Monitorul Oficial al României, Partea I.",
+      "lawQuote": "Cuantumul de 1.500 lei se acordă până la împlinirea de către copil a vârstei de 2 ani, respectiv 3 ani în cazul copilului cu dizabilități;",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Indicarea unei surse reale de finanțare, plafonarea ori țintirea stimulentului pentru a evita subvenționarea veniturilor mari și precizarea recalculării din oficiu la art. II alin. (2).",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 5,
+    "lawVerified": 5
+  }
+}

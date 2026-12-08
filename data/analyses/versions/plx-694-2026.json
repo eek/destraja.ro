@@ -1,37 +1,45 @@
 {
   "slug": "plx-694-2026",
   "billId": "PL-x 694/2026",
-  "updatedAt": "2026-10-29T13:17:32.209Z",
+  "updatedAt": "2026-12-02T12:17:43.320Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L481FG.PDF",
       "source": "senat.ro",
-      "riskScore": 7,
+      "riskScore": 7.3,
       "riskLevel": "red",
-      "plainTitle": "Firmele din același grup nu-și mai pot deduce serviciile între ele, iar dobânzile interne se plafonează",
-      "summaryTlDr": "Ținta e legitimă, pentru că mutarea profitului prin facturi intra-grup chiar există, dar unealta e prea brutală: lit. w) interzice orice deducere a serviciilor intra-grup, chiar dacă sunt reale, la preț de piață sau prestate de o firmă românească. Plafonul de dobândă e vag și ușor de ocolit, așa că proiectul e bine intenționat, dar prost croit.",
+      "plainTitle": "Firmele din grupuri nu mai pot deduce managementul și consultanța cumpărate de la propriul grup, iar dobânzile din grup primesc un plafon",
+      "summaryTlDr": "Ținta e reală: mutarea profiturilor prin facturi din interiorul grupului. Unealta e însă un baros, pentru că interzice deducerea oricărui serviciu de management, consultanță sau asistență din grup, chiar real și la preț de piață, inclusiv între firme românești. Plafonul pentru dobânzi e neclar și se suprapune peste limita europeană deja în vigoare (art. 40^2).",
       "scores": {
         "agy": 8,
-        "claude": 6,
+        "claude": 7,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/600/90/4/se785.pdf",
       "source": "cdep.ro",
-      "riskScore": 7.3,
+      "riskScore": 7,
       "riskLevel": "red",
-      "plainTitle": "Consultanța și licențele plătite în grup devin nedeductibile, dobânzile intra-grup se plafonează",
-      "summaryTlDr": "Problema vizată e reală: mutarea profiturilor din România prin facturi interne de grup. Dar lit. w) nu separă facturile fictive de cele reale, ci interzice deducerea oricărui serviciu de management, consultanță, asistență sau proprietate intelectuală între firme din același grup, chiar real și la preț de piață, ceea ce produce dublă impunere și pentru grupurile cu capital românesc. Plafonul la dobânzi e o idee defendabilă, dar e formulat vag și intră în vigoare la 1 ianuarie 2027, aproape fără perioadă de pregătire.",
+      "plainTitle": "Firmele din grupuri nu vor mai putea scădea din impozit consultanța, managementul și licențele plătite altor firme din grup, iar dobânzile la împrumuturile din grup vor fi plafonate",
+      "summaryTlDr": "Scopul, combaterea mutării profiturilor din România, este legitim. Totuși, lit. w) interzice deducerea și pentru serviciile reale, plătite la preț de piață, fără nicio posibilitate de probă contrară. Lit. o) plafonează dobânzile după o „dobândă medie” pe care legea nu o definește. Data intrării în vigoare contrazice regula de stabilitate a Codului fiscal.",
       "scores": {
         "agy": 8,
-        "claude": 7,
+        "claude": 6,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,83 +47,85 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului: aceleași limite la dobânzi și servicii intra-grup",
-      "summary": "Senatul a adoptat proiectul fără modificări de fond. Rămân plafonul pentru dobânzile intra-grup și interzicerea deducerii serviciilor de management și consultanță intra-grup. Diferențele sunt doar de redactare, deci riscurile pentru firme rămân aceleași.",
+      "headline": "Senatul a adoptat textul inițiatorului fără modificări de fond; s-au schimbat doar formulele de adoptare",
+      "summary": "Senatul a păstrat neschimbate regulile despre dobânzile și serviciile intra-grup. S-au schimbat doar antetul, formula de adoptare și semnătura. Riscurile pentru firme sunt aceleași ca inițial.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Serviciile intra-grup devin nedeductibile chiar dacă sunt reale și la preț de piață",
+            "text": "Servicii intra-grup de management și consultanță devin nedeductibile total, fără probă contrară",
             "major": true,
-            "article": "art. 25 alin. (4) lit. w)"
+            "article": "art. I pct. 2"
           },
           {
-            "text": "Dublă impunere internă: prestatorul român plătește impozit, beneficiarul nu poate deduce costul",
+            "text": "Regula prinde și firme românești înrudite, rezultând dublă impunere internă",
             "major": true,
-            "article": "art. 25 alin. (4) lit. w)"
+            "article": "art. I pct. 2"
           },
           {
-            "text": "Sunt lovite și IMM-urile cu mai multe firme ale aceluiași proprietar",
+            "text": "Ignoră principiul valorii de piață din prețurile de transfer, art. 11",
             "major": true,
-            "article": "art. 25 alin. (4) lit. w)"
+            "article": "art. I pct. 2"
           },
           {
-            "text": "„Intra-grup” nu e definit în Codul fiscal; nu se știe pe cine prinde",
+            "text": "Noțiunea „intra-grup” nedefinită, fără trimitere la persoane afiliate din art. 7",
             "major": true,
-            "article": "art. 25 alin. (3) lit. o) și alin. (4) lit. w)"
+            "article": "art. I"
           },
           {
-            "text": "Plafonul dobânzii nu spune sursa datelor, moneda, scadența sau tipul creditului",
+            "text": "Plafon de dobândă intra-grup suprapus peste lit. h) și art. 40^2",
             "major": true,
-            "article": "art. 25 alin. (3) lit. o)"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Plafonul după statul creditorului penalizează creditele în lei date din zona euro",
+            "text": "Nu spune dacă dobânda peste plafon se reportează sau se pierde definitiv",
             "major": true,
-            "article": "art. 25 alin. (3) lit. o)"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Creditorii din state cu dobânzi mari primesc un plafon umflat",
+            "text": "Împrumuturile în lei pot fi plafonate la dobânzi mai mici din străinătate",
             "major": true,
-            "article": "art. 25 alin. (3) lit. o)"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Împrumuturi reale către filiale riscante pot depăși plafonul fără să fie abuzive",
-            "major": true,
-            "article": "art. 25 alin. (3) lit. o)"
-          },
-          {
-            "text": "Dobânda peste plafon se pierde definitiv, fără reportare ca la art. 40^2",
-            "major": true,
-            "article": "art. 25 alin. (3) lit. o)"
-          },
-          {
-            "text": "Nu se spune în ce ordine se aplică plafonul și limita din art. 40^2",
+            "text": "Neclar dacă proprietatea intelectuală include licențele și redevențele sau achizițiile capitalizate",
             "major": false,
-            "article": "art. 25 alin. (3) lit. o)"
+            "article": "art. I pct. 2"
           },
           {
-            "text": "Nu e clar dacă marja de „1%” înseamnă un punct procentual",
+            "text": "„Dobânda medie” fără sursă, monedă, scadență sau tip de credit definit",
             "major": false,
-            "article": "art. 25 alin. (3) lit. o)"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Majorările de întârziere sunt puse sub același plafon cu dobânzile, deși sunt altceva",
+            "text": "„Marjă fixă de cel mult 1%” e contradictorie; nu spune cine o stabilește",
             "major": false,
-            "article": "art. 25 alin. (3) lit. o)"
+            "article": "art. I pct. 1"
           }
         ],
-        "good": [],
+        "good": [
+          {
+            "text": "Intrare în vigoare la 1 ianuarie 2027, lăsând timp de adaptare",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
         "partial": false
       },
       "diff": {
-        "added": 6,
-        "removed": 6,
-        "same": 0.25
+        "added": 3,
+        "removed": 3,
+        "same": 0.73
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:16:47.240Z"
+      "schema": 4,
+      "basis": {
+        "a": "8f866c2b4fe5769a",
+        "b": "e92943c63bb29771",
+        "findings": "a3151dd3f8a30bd4",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:17:43.320Z"
     }
   ]
 }

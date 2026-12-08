@@ -1,136 +1,93 @@
 {
   "slug": "plx-645-2026",
   "billId": "Pl-x 645/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:26:48.070Z",
-  "inputHash": "75ff84fcb4a6",
-  "riskScore": 2.7,
-  "summary": "O lege utilă și cu risc mic, slăbită doar de formulări vagi la dovada limbii și la publicarea evaluărilor.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:43:40.697Z",
+  "inputHash": "9a5e1cf37b64",
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 2445,
+    "memoChars": 9585,
+    "baseline": {
+      "file": "data/baseline/plx-645-2026.json",
+      "key": "3bacb537a46aebf8",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O inițiativă utilă pentru profesionalizarea și transparența consulilor onorifici, dar prea rigidă în lipsa unor excepții și insuficient de clară în detalii.",
   "good": [
     {
-      "text": "Consulii onorifici numiți de acum înainte trebuie să știe bine română (nivel B2), ca să poată vorbi direct cu românii care le cer ajutorul, inclusiv în situații de criză.",
-      "article": "art. I pct. 1 (art. 71 alin. (2¹))",
+      "text": "Introduce un criteriu clar de limbă română (nivel B2), dovedit prin certificat sau diplome, acolo unde legea cere azi doar persoane «apropiate de România», facilitând comunicarea directă cu cetățenii români.",
+      "article": "art. I pct. 1 (art. 71 alin. (2¹) și (2²))",
       "quote": "Persoana desemnată ca funcționar consular onorific trebuie să facă dovada cunoașterii limbii române la nivelul B2, potrivit Cadrului european comun de referință pentru limbi.",
+      "lawQuote": "Candidații la funcțiile desemnate la alin. (1) sunt desemnați dintre personalitățile din statul de reședință apropiate de România, care beneficiază de independență financiară",
       "weight": 3
     },
     {
-      "text": "MAE trebuie să publice în fiecare an pe site concluziile evaluărilor consulilor onorifici, ceea ce face activitatea lor mai ușor de urmărit de comunități.",
+      "text": "Obligă MAE să publice anual online concluziile evaluărilor consulilor onorifici, care acum rămân doar interne, crescând transparența și responsabilitatea acestora, cu protejarea datelor personale și clasificate.",
       "article": "art. I pct. 2 (art. 72 alin. (2¹))",
-      "quote": "Ministerul Afacerilor Externe publică anual, pe pagina proprie de internet, concluziile rapoartelor de evaluare prevăzute la alin. (2)",
-      "weight": 2
+      "quote": "Ministerul Afacerilor Externe publică anual, pe pagina proprie de internet, concluziile rapoartelor de evaluare prevăzute la alin. (2), cu respectarea dispozițiilor privind protecția datelor cu caracter personal, a informațiilor clasificate",
+      "lawQuote": "Șeful misiunii diplomatice competente, potrivit alin. (1), evaluează anual activitatea oficiului consular condus de funcționarul consular onorific și elaborează rapoarte în acest sens, pe care le prezintă Ministerului Afacerilor Externe.",
+      "weight": 3
     },
     {
-      "text": "Limba se poate dovedi în mai multe feluri (certificat, diplomă de școală sau facultate în română), deci vorbitorii nativi nu sunt obligați să plătească un examen.",
-      "article": "art. I pct. 1 (art. 71 alin. (2²))",
-      "quote": "Dovada îndeplinirii condiției prevăzute la alin. (2¹) se realizează prin unul dintre următoarele documente:",
-      "weight": 2
-    },
-    {
-      "text": "Regula nu îi scoate din funcție pe consulii deja numiți; se aplică doar celor desemnați după intrarea în vigoare, ceea ce dă siguranță juridică.",
+      "text": "Aplică cerința de limbă română doar numirilor făcute după intrarea în vigoare, protejând stabilitatea juridică și evitând blocarea bruscă a rețelei actuale de consuli onorifici.",
       "article": "art. II",
       "quote": "se aplică persoanelor desemnate ca funcționari consulari onorifici după întrarea în vigoare a prezentei legi",
       "weight": 2
     },
     {
-      "text": "Publicarea se face fără a expune date personale sau informații clasificate, deci transparența nu încalcă viața privată.",
-      "article": "art. I pct. 2 (art. 72 alin. (2¹))",
-      "quote": "cu respectarea dispozițiilor privind protecția datelor cu caracter personal, a informațiilor clasificate și a informațiilor exceptate de la liberul acces, potrivit legii",
-      "weight": 1
-    },
-    {
-      "text": "MAE are 60 de zile să-și actualizeze regulile interne, ca legea să poată fi aplicată repede.",
+      "text": "Fixează un termen concret de 60 de zile pentru actualizarea normelor MAE, astfel încât legea să poată fi aplicată rapid, prin structurile deja existente și fără cheltuieli noi pentru buget.",
       "article": "art. III",
-      "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, Ministerul Afacerilor Externe va actualiza",
+      "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, Ministerul Afacerilor Externe va actualiza, în mod corespunzător, actele administrative cu caracter normativ emise în aplicarea Legii nr. 62/2019",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Lit. d) acceptă «alte documente oficiale» fără să spună care. MAE decide singur ce echivalează cu B2, deci cerința poate fi ocolită sau aplicată diferit de la caz la caz.",
-      "article": "art. I pct. 1 (art. 71 alin. (2²) lit. d))",
-      "quote": "alte documente oficiale emise în condițiile legii, care atestă competențe de comunicare în limba română la nivelul B2 sau superior",
-      "weight": 2
-    },
-    {
-      "text": "Se publică doar «concluziile» evaluărilor, nu rapoartele, deși Expunerea de motive promite publicarea rapoartelor. Transparența reală e mai mică decât cea anunțată.",
-      "article": "art. I pct. 2 (art. 72 alin. (2¹))",
-      "quote": "concluziile rapoartelor de evaluare prevăzute la alin. (2), cu respectarea dispozițiilor privind protecția datelor cu caracter personal",
-      "weight": 2
-    },
-    {
-      "text": "Nu există termen de publicare, conținut minim sau obligația de a prezenta fiecare consulat separat, așa că MAE poate publica un text general, inutil pentru comunități.",
-      "article": "art. I pct. 2 (art. 72 alin. (2¹))",
-      "quote": "Ministerul Afacerilor Externe publică anual, pe pagina proprie de internet",
-      "weight": 2
-    },
-    {
-      "text": "Nicio excepție pentru țări sau zone unde aproape nimeni dintre personalitățile locale nu vorbește română; unele consulate onorifice pot rămâne fără titular.",
+      "text": "Nu prevede nicio excepție pentru țările fără diasporă românească, deși legea permite numirea de străini locali care își finanțează singuri consulatul, riscând să lase România fără reprezentare în state îndepărtate.",
       "article": "art. I pct. 1 (art. 71 alin. (2¹))",
-      "quote": "Persoana desemnată ca funcționar consular onorific trebuie să facă dovada cunoașterii limbii române la nivelul B2",
+      "quote": "Persoana desemnată ca funcționar consular onorific trebuie să facă dovada cunoașterii limbii române la nivelul B2, potrivit Cadrului european comun de referință pentru limbi.",
+      "lawQuote": "În calitate de funcționari consulari onorifici care conduc astfel de oficii consulare pot fi numite doar persoane domiciliate pe teritoriul statului acreditar, indiferent de cetățenie.",
       "weight": 2
     },
     {
-      "text": "Nu e clar dacă un consul aflat deja în funcție și redesemnat la expirarea mandatului trebuie să dovedească nivelul B2; textul spune doar «desemnate».",
-      "article": "art. II",
-      "quote": "se aplică persoanelor desemnate ca funcționari consulari onorifici după întrarea în vigoare a prezentei legi",
-      "weight": 1
+      "text": "Lasă neclar ce «alte documente oficiale» dovedesc nivelul B2, cine le echivalează și dacă sunt acceptate certificate de la instituții acreditate din străinătate, permițând decizii arbitrare la numire.",
+      "article": "art. I pct. 1 (art. 71 alin. (2²) lit. a) și d))",
+      "quote": "alte documente oficiale emise în condițiile legii, care atestă competențe de comunicare în limba română la nivelul B2 sau superior.",
+      "weight": 2
     },
     {
-      "text": "Lit. b) nu spune ce ciclu de școală contează (gimnaziu sau liceu) și nici dacă se acceptă școlile cu predare în română din Moldova, Ucraina sau Serbia.",
-      "article": "art. I pct. 1 (art. 71 alin. (2²) lit. b))",
-      "quote": "diplomă de absolvire a unei instituții de învățământ preuniversitar cu predare în limba română;",
-      "weight": 1
-    },
-    {
-      "text": "Lit. a) nu spune care instituții sunt competente să dea certificatul și nici cum se recunosc certificatele obținute în străinătate.",
-      "article": "art. I pct. 1 (art. 71 alin. (2²) lit. a))",
-      "quote": "certificat de competență lingvistică în limba română, nivel B2 sau superior, emis de o instituție sau autoritate competentă, acreditată potrivit legii",
-      "weight": 1
-    },
-    {
-      "text": "Legea nu spune cine verifică documentele de limbă și în ce etapă a numirii; totul e lăsat pe seama normelor interne ale MAE.",
-      "article": "art. III",
-      "quote": "va actualiza, în mod corespunzător, actele administrative cu caracter normativ emise în aplicarea Legii nr. 62/2019",
-      "weight": 1
-    },
-    {
-      "text": "Consulii actuali care nu vorbesc română rămân în funcție fără nicio obligație, deci problema de comunicare în criză invocată în Expunerea de motive nu se rezolvă acum.",
-      "article": "art. II",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Excepția pentru «informațiile exceptate de la liberul acces» e largă și îi permite MAE să scoată din concluzii mult din ce ar interesa publicul.",
+      "text": "Cere publicarea doar a unor «concluzii» nedefinite, fără termen în an, și omite consulii onorifici evaluați de oficiile consulare de carieră potrivit art. 72 alin. (3), putând transforma transparența într-o formalitate.",
       "article": "art. I pct. 2 (art. 72 alin. (2¹))",
-      "quote": "a informațiilor clasificate și a informațiilor exceptate de la liberul acces, potrivit legii",
-      "weight": 1
+      "quote": "Ministerul Afacerilor Externe publică anual, pe pagina proprie de internet, concluziile rapoartelor de evaluare prevăzute la alin. (2)",
+      "lawQuote": "funcționarii consulari onorifici de pe teritoriul statului acreditar în cauză încheie protocolul stabilit la alin. (1) cu șeful oficiului consular de carieră acreditat să îndeplinească acte diplomatice în statul respectiv și sunt evaluați anual de către acesta.",
+      "weight": 2
     },
     {
-      "text": "Candidații pot avea costuri de pregătire și examen, iar MAE primește sarcini noi de verificare și publicare pe care textul nu le estimează.",
-      "article": "art. I pct. 1 și pct. 2",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Greșeli de redactare: ghilimele închise greșit după alin. (2¹), «întrarea» în loc de «intrarea», lipsa punctului final la art. II; trebuie corectate înainte de vot.",
-      "article": "art. I pct. 1; art. II",
-      "quote": null,
+      "text": "Conține greșeli de redactare: anunță «modificarea» deși doar completează legea, indică eronat publicarea Legii 62/2019 pe 9 aprilie (anterior datei legii, 15 aprilie) și are scăpări de ortografie («întrarea») și ghilimele.",
+      "article": "titlu, art. I și art. II",
+      "quote": "Legea nr. 62/2019 privind activitatea consulară, publicată în Monitorul Oficial al României, Partea I, nr. 269 din 9 aprilie 2019",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Precizați la lit. d) ce documente se acceptă (sau eliminați-o) și cereți publicarea, până la o dată fixă, a concluziilor separat pentru fiecare oficiu consular.",
+    "text": "Introducerea unei excepții motivate pentru statele fără candidați vorbitori de română, clarificarea documentelor B2 acceptate și includerea evaluărilor de la art. 72 alin. (3) cu un termen anual de publicare ar elimina aproape toate riscurile.",
     "removes": [
       0,
       1,
       2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 0.5
   },
   "quotes": {
-    "checked": 15,
-    "verified": 15
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

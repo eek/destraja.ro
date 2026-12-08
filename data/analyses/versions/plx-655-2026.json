@@ -1,22 +1,28 @@
 {
   "slug": "plx-655-2026",
   "billId": "PL-x 655/2026",
-  "updatedAt": "2026-10-29T13:31:58.798Z",
+  "updatedAt": "2026-11-30T23:58:35.437Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L495FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Poliția poate amenda vânzătorii de lucrări de licență fără să aștepte cererea universității",
-      "summaryTlDr": "Corecție utilă și simplă: elimină o condiție care bloca poliția până când o universitate făcea o cerere motivată. Efectul de luat în seamă: amenzile foarte mari care există deja vor fi aplicate mult mai des, inclusiv studenților care cumpără lucrări și celor care fac «formare» fără autorizare ARACIS.",
+      "plainTitle": "Poliția poate amenda vânzarea de lucrări de licență și fără cererea universității",
+      "summaryTlDr": "Corecție utilă și punctuală. Poliția va putea amenda comerțul cu lucrări de licență și disertație din oficiu sau la sesizarea oricui, fără să mai aștepte cererea motivată a universității. Proiectul nu creează fapte sau amenzi noi, ci revine la regula obișnuită din dreptul contravențional.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Oricine poate reclama la poliție vânzarea de lucrări de licență",
-      "summaryTlDr": "Corecție procedurală utilă: elimină condiția care lăsa poliția să intervină numai după cererea motivată a universității. Nu creează fapte noi și nu mărește amenzile, dar le face mai ușor de aplicat, inclusiv pe cele, deja foarte mari, pentru cumpărători.",
+      "plainTitle": "Poliția poate amenda vânzarea de lucrări de licență și fără cererea universității",
+      "summaryTlDr": "Este o corectură procedurală utilă și benignă. Elimină o condiție atipică, care lega acțiunea poliției de o cerere a universității, și aliniază textul la regula generală din dreptul contravențional. Nu creează fapte noi și nu mărește amenzile.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,69 +47,75 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițial: poliția poate amenda din oficiu sau la sesizarea oricui",
-      "summary": "Senatul a votat textul fără schimbări de fond. Ca inițial, poliția poate amenda din oficiu sau la sesizarea oricui, fără cererea universității: de la 100.000 lei pentru cumpărarea unei lucrări și de la 50.000 lei pentru cursuri neautorizate.",
+      "headline": "Senatul a păstrat textul inițiatorului: poliția constată din oficiu sau la cererea oricui",
+      "summary": "Forma adoptată de Senat are același text de fond ca forma inițiatorului. S-au schimbat doar antetul, formula de adoptare și semnăturile. Poliția poate constata contravențiile din oficiu sau la cererea oricui, nu doar la cererea universității.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Un student care cumpără un referat riscă minimum 100.000 lei, fără treaptă mai mică",
-            "major": true,
-            "article": "art. 259 alin. (3) și (5)"
-          },
-          {
-            "text": "Orice coleg sau terț poate denunța un student; universitatea nu mai filtrează cazurile",
-            "major": true,
-            "article": "art. 259 alin. (6)"
-          },
-          {
-            "text": "Formularea largă „activități de formare” poate prinde furnizori privați de cursuri, amendați din oficiu",
-            "major": true,
-            "article": "art. 259 alin. (4) și (5) lit. b)"
-          },
-          {
-            "text": "„La solicitarea oricărei persoane” e imprecis: sesizarea ar trebui doar să declanșeze verificarea",
-            "major": false,
-            "article": "art. 259 alin. (6)"
-          },
-          {
-            "text": "Expunerea de motive nu discută extinderea asupra cursurilor și programelor neautorizate",
-            "major": false,
-            "article": "art. 259 alin. (4)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Poliția poate amenda din oficiu, ca în regimul general al contravențiilor (OG 2/2001)",
-            "major": true,
-            "article": "art. 259 alin. (6)"
-          },
-          {
-            "text": "Cursurile și programele de studii neautorizate de ARACIS pot fi sancționate fără cererea universității",
-            "major": true,
-            "article": "art. 259 alin. (4)"
-          },
-          {
-            "text": "Nu creează contravenții noi și nu mărește amenzile",
+            "text": "Amenda pentru cumpărarea lucrărilor rămâne 100.000–200.000 lei, ca pentru vânzare",
             "major": true,
             "article": "art. 259 alin. (5)"
           },
           {
-            "text": "Dispare un motiv de anulare în instanță a proceselor-verbale încheiate fără cererea universității",
+            "text": "Sesizarea liberă îi expune mult mai mult pe studenții care au cumpărat lucrări",
+            "major": true,
+            "article": "art. 259 alin. (6)"
+          },
+          {
+            "text": "Poliția dovedește singură scopul, fără evaluarea academică a universității",
             "major": false,
             "article": "art. 259 alin. (6)"
+          },
+          {
+            "text": "Poliția preia un posibil volum suplimentar de sesizări",
+            "major": false,
+            "article": "art. 259 alin. (6)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Poliția poate acționa din oficiu sau la cererea oricărei persoane",
+            "major": true,
+            "article": "art. 259 alin. (6)"
+          },
+          {
+            "text": "Programele de studii neautorizate devin practic sancționabile",
+            "major": true,
+            "article": "art. 259 alin. (4)"
+          },
+          {
+            "text": "Scade riscul ca amenda să se prescrie în termenul de 6 luni",
+            "major": false,
+            "article": "art. 259 alin. (6)"
+          },
+          {
+            "text": "Blocarea site-urilor devine utilizabilă, cu aceleași garanții și contestație în contencios",
+            "major": false,
+            "article": "art. 259 alin. (7)-(15)"
+          },
+          {
+            "text": "Fără impact bugetar direct și fără obligații noi pentru firme sau cetățeni",
+            "major": false,
+            "article": null
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 3,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:25:44.162Z"
+      "schema": 4,
+      "basis": {
+        "a": "dab9bea4999240a5",
+        "b": "bfb9ac7001bceb08",
+        "findings": "869f053b7aa527c4",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:57:52.090Z"
     }
   ]
 }

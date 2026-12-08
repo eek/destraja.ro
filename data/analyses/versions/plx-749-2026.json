@@ -1,0 +1,175 @@
+{
+  "slug": "plx-749-2026",
+  "billId": "PL-x 749/2026",
+  "updatedAt": "2026-12-02T08:30:06.922Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L576FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "CE Oltenia primește încă 425,8 milioane lei de la buget și termene prelungite pentru ajutorul de stat, până în 2029",
+      "summaryTlDr": "Ca fond, proiectul e în mare o lege tehnică: continuă un ajutor de stat deja autorizat de Comisia Europeană și nu mărește suma totală. Riscul vine din altă parte: prelungește garanțiile și aportul de capital pe baza unui plan de restructurare modificat, despre care nici textul, nici expunerea nu spun că a fost aprobat la Bruxelles. În plus, impune o plată până la 31.12.2026, termen practic imposibil, și nu are fișă financiară.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/40/9/se855.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Încă 425 milioane lei pentru certificatele CO2 ale CE Oltenia și termene amânate pentru aportul la capital și împrumuturi",
+      "summaryTlDr": "Proiectul nu creează un ajutor nou, ci plătește restul dintr-un grant deja autorizat de Comisia Europeană și amână termene ratate. Riscul real vine din altă parte: termenele se prelungesc până în 2027–2029 fără ca textul să ceară aprobarea UE a planului modificat, Art.II nu are sursă de finanțare clară, iar o redactare confuză la art.4 alin.(3) amestecă grantul cu aportul la capital.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_riscant",
+      "headline": "Senatul a introdus o excepție confuză de 425,8 mil. lei la aportul de capital pentru CE Oltenia",
+      "summary": "Acum, la aportul de capital din 2027 apare o excepție pentru suma de 425.838,4 mii lei. Acea sumă este însă grantul pentru certificate, nu aport, așa că nu mai e clar cât capital primește firma. Restul schimbărilor sunt clarificări.",
+      "changes": [
+        {
+          "title": "Excepție neclară la aportul de capital din 2027",
+          "text": "La art. 4 alin. (3), suma de 425.838,4 mii lei pentru certificate e exceptată din aportul cerut la buget. Acea sumă e grant (art. 3), nu aport, deci cuantumul aportului devine neclar.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. I pct. 2 (art. 4 alin. 3)",
+          "before": null,
+          "after": "cu excepția sumei de 425.838,4 mii lei reprezentând finanțarea cheltuielilor cu certificatele de emisii de gaze cu efect de seră corespunzătoare emisiilor de gaze provenite de la instalațiile societății",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Plata aportului în 2027, formulată ca obligație",
+          "text": "Inițial plata în semestrul I 2027 era legată de autorizarea cererii de buget („urmând ca”). Acum e o propoziție separată („se va realiza”), o formulare ceva mai fermă.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. I pct. 2 (art. 4 alin. 3)",
+          "before": "urmând ca plata aportului în numerar în conformitate cu hotărârea adunării generale extraordinare a acționarilor societății pentru aprobarea majorării capitalului social să se realizeze în semestru I al anului 2027",
+          "after": "Plata aportului în numerar în conformitate cu hotărârea adunării generale extraordinare a acționarilor societății pentru aprobarea majorării capitalului social se va realiza în semestrul I al anului 2027",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Se precizează actul de la care se derogă",
+          "text": "Art. II arată acum explicit că excepția privește art. 3 alin. (3) din OUG nr. 21/2022. Inițial nu era clar din ce act face parte articolul.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. II",
+          "before": "Prin excepție de la prevederile art 3 alin. (3), diferența de grant în sumă de 425.838,4 mii lei",
+          "after": "Prin excepție de la prevederile art.3 alin.(3) din Ordonanța de urgență a Guvernului nr. 21/2022",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Excepția confundă grantul cu aportul, cuantumul aportului de capital devine neclar",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Aportul de capital de circa 180 mil. euro, prevăzut pentru 2023, e amânat în 2027",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Ministerul e doar autorizat să ceară banii, creditele bugetare nu sunt garantate",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Tragerile din împrumuturi garantate de stat se prelungesc până la 31.12.2029",
+            "major": true,
+            "article": "art. I pct. 3"
+          },
+          {
+            "text": "Valoarea și plafonul garanțiilor de stat nu sunt menționate",
+            "major": true,
+            "article": "art. I pct. 3"
+          },
+          {
+            "text": "Grantul de 425.838,4 mii lei se acordă direct prin lege, fără HG",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Nu se indică sursa de finanțare și nici o rectificare bugetară",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Termenul de plată 31.12.2026 e greu de respectat, proiectul încă e în Cameră",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Termenul de acordare a granturilor se prelungește până în 2026 inclusiv",
+            "major": false,
+            "article": "art. I pct. 1"
+          }
+        ],
+        "good": [
+          {
+            "text": "Plafonul total al grantului rămâne 1.090 mil. euro, ajutorul total nu crește",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Grantul rămâne limitat la certificatele CO2 aferente perioadei 2021-2025",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Folosirea greșită a banilor duce la recuperarea ajutorului, cu dobânzi",
+            "major": true,
+            "article": "art. III"
+          },
+          {
+            "text": "Derogarea indică acum explicit actul normativ vizat",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 13,
+        "removed": 10,
+        "same": 0.24
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "865f4d47bd7f5647",
+        "b": "25446ac9031c1ad4",
+        "findings": "1e879a3eb79a70e1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T08:30:06.922Z"
+    }
+  ]
+}

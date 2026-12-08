@@ -8,17 +8,15 @@ Membru fondator al Asociației Internaționale a Consiliilor Economice și Socia
 
 „Consiliul Economic și Social este organ consultativ al Parlamentului și al Guvernului în domeniile de specialitate stabilite prin legea sa organică de înființare, organizare și funcționare.” (Art. 141 din Constituția României revizuită)
 
-Nr. 7411/11.11.2026
+Nr. 7411/11,11.2026
 
-Biroul permanent al Senatului
+Biroul permanent al Senatului,
 
-## AVIZ
+AVIZ
 
-Bp.584/11###2025
+## —referitor la propunerea legislativă pentru completarea Legii nr.448/2006 privind protecția și promovarea drepturilor, persoanelor cu handicap (b584/21.10.2026)
 
-## referitor la propunerea legislativă pentru completarea Legii nr.448/2006 privind protecția și promovarea drepturilor persoanelor cu handicap (b584/21.10.2026)
-
-În temeiul art. 2 alin. (1): din Legea nr. 248/2013 privind organizarea și funcționarea Consiliului Economic și Social, republicată, cu modificările și completările ulterioare, și art. 11 lit. a) din Regulamentul de organizare și funcționare, Consiliul Economic și Social a fost sesizat cu privire la avizarea propunerii legislative pentru completarea Legii nr.448/2006 privind protecția și promovarea drepturilor persoanelor cu handicap (b584/21.10.2026).
+În temeiul art. 2 alin. (1) din Legea nr. 248/2013 privind organizarea și funcționarea Consiliului Economic și Social, republicată, cu modificările și completările ulterioare, și art. 11 lit. a) din Regulamentul de organizare și funcționare, Consiliul Economic și Social a fost sesizat cu privire la avizarea propunerii legislative pentru completarea Legii nr.448/2006 privind protecția și promovarea drepturilor persoanelor cu handicap (b584/21.10.2026).
 
 ## CONSILIUL ECONOMIC ȘI SOCIAL
 
@@ -27,5 +25,3 @@ Bp.584/11###2025
 Președinte,
 
 Sterică FUDULEA
-
-IANCA 6

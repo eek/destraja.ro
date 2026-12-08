@@ -1,37 +1,45 @@
 {
   "slug": "plx-3-2026",
   "billId": "Pl-x 3/2026",
-  "updatedAt": "2026-10-29T13:45:01.252Z",
+  "updatedAt": "2026-11-27T10:03:49.770Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/000/00/3/pl772.pdf",
       "source": "cdep.ro",
-      "riskScore": 8.3,
+      "riskScore": 9.3,
       "riskLevel": "red",
-      "plainTitle": "CSAT poate declara hidrocentrale «securitate națională», ocolind regulile de mediu, păduri și licitații",
-      "summaryTlDr": "Hidroenergia e o miză legitimă, dar legea nu repară procedura, ci o ocolește. O hotărâre CSAT fără criterii mută proiectele în regimuri de excepție de la regulile de mediu, de licitație și de acces public. Legea e vulnerabilă la CCR și la Comisia Europeană și riscă să blocheze din nou exact proiectele pe care vrea să le salveze.",
+      "plainTitle": "Hidrocentralele declarate de CSAT scapă de evaluarea de mediu, de debitul ecologic și de licitații",
+      "summaryTlDr": "Scopul, adică finalizarea unor hidrocentrale blocate de ani buni, e legitim. Textul însă nu le grăbește, ci dă CSAT un comutator fără criterii, care scoate orice proiect hidro de sub evaluarea de mediu, debitul ecologic, protecția parcurilor naționale, avizele de patrimoniu și legea achizițiilor, iar ONG-urilor le ia practic dreptul de a contesta. Expunerea de motive promite proceduri accelerate conforme UE, dar articolele le elimină.",
       "scores": {
         "agy": 9,
-        "claude": 8,
-        "codex": 8
-      }
+        "claude": 9,
+        "codex": 10
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl003_plx_3_2026_cd.pdf",
       "source": "cdep.ro",
-      "riskScore": 8.3,
+      "riskScore": 9,
       "riskLevel": "red",
-      "plainTitle": "Hidrocentrale declarate „securitate națională” de CSAT, fără regulile obișnuite de mediu, pădure și licitație",
-      "summaryTlDr": "Scopul este legitim: finalizarea unor hidrocentrale aproape gata. Instrumentul este însă un cec în alb. CSAT decide, fără criterii legale și de regulă fără publicitate, ce proiecte scapă automat de evaluarea de mediu, de avizele pentru defrișare și terenuri agricole, de licitații și, în bună măsură, de controlul instanțelor.",
+      "plainTitle": "Hidrocentralele declarate „de securitate națională” de CSAT scapă de evaluarea de mediu, de debitul ecologic, de avizele de patrimoniu și de achizițiile publice",
+      "summaryTlDr": "Scopul declarat, adică finalizarea hidrocentralelor blocate, este legitim. Mijloacele sunt însă cele ale unei legi de excepție totale: o hotărâre CSAT, fără criterii în lege, scoate proiectul de sub dreptul mediului, al pădurilor, al patrimoniului, al achizițiilor și, practic, de sub controlul instanțelor. Textul contrazice frontal mai multe directive UE și principii constituționale, iar expunerea de motive descrie garanții care nu se regăsesc în articole.",
       "scores": {
         "agy": 9,
-        "claude": 8,
-        "codex": 8
-      }
+        "claude": 9,
+        "codex": 9
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,169 +47,175 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adoptat textul inițiatorului fără schimbări de fond, doar corecturi de formă",
-      "summary": "Camera Deputaților a votat textul inițiatorului practic neschimbat: în diferențele analizate apar doar corecturi de scriere, cratime și antetul legii. Derogările de la mediu, păduri, achiziții și proprietate rămân la fel.",
+      "headline": "Adoptat tacit de Cameră, neschimbat: rămân scutirea de acord de mediu și lipsa debitului ecologic",
+      "summary": "Proiectul a trecut de Camera Deputaților prin adoptare tacită, în forma inițială; diferențele sunt doar greșeli de scriere. Rămân toate derogările: fără acord de mediu, construcții în parcuri naționale, fără debit ecologic obligatoriu.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "CSAT declară proiectele fără criterii în lege și fără Ministerul Mediului",
+            "text": "Orice proiect hidro intră sub lege prin hotărâre CSAT, fără criterii în lege",
             "major": true,
-            "article": "art. 1 alin. (2)-(3)"
+            "article": "art. 1 alin. (2), art. 2 alin. (1) lit. g)"
           },
           {
-            "text": "Legea nu cere publicarea hotărârii CSAT care declară proiectul",
+            "text": "Definiția include operarea și întreținerea, deci poate acoperi și centrale existente sau private",
             "major": true,
-            "article": "art. 1 alin. (2)-(3)"
+            "article": "art. 2 alin. (1) lit. c)"
           },
           {
-            "text": "O singură hotărâre CSAT activează automat excepții din zece legi",
+            "text": "Se aplică și proiectelor aflate deja în proiectare, autorizare sau execuție",
             "major": true,
-            "article": "art. 1 alin. (4)"
+            "article": "art. 21 alin. (1)"
           },
           {
-            "text": "Statutul de zonă militară restricționată poate închide accesul public în zone turistice sau protejate",
-            "major": true,
-            "article": "art. 1 alin. (4) lit. j); art. 12 alin. (2)"
-          },
-          {
-            "text": "Scutire de taxa locală pentru certificat de urbanism și autorizație, fără compensare",
-            "major": true,
-            "article": "art. 1 alin. (4) lit. c)"
-          },
-          {
-            "text": "Definiții deschise: include operare și întreținere, «fără a se limita la»",
-            "major": true,
-            "article": "art. 2 alin. (1) lit. c), f)"
-          },
-          {
-            "text": "Pădurea iese definitiv din fondul forestier prin lege, fără teren compensatoriu clar",
-            "major": true,
-            "article": "art. 3 alin. (1)-(2)"
-          },
-          {
-            "text": "Serviciile silvice pentru tăierea lemnului sunt gratuite pentru beneficiar",
-            "major": true,
-            "article": "art. 3 alin. (5)"
-          },
-          {
-            "text": "Primăriile trebuie să facă documentațiile cadastrale în 3 luni; legea nu spune cine plătește",
-            "major": true,
-            "article": "art. 3 alin. (3)"
-          },
-          {
-            "text": "Terenul agricol se scoate din circuit fără avize, consimțământ sau garanție financiară",
-            "major": true,
-            "article": "art. 4 alin. (1), (4), (6)"
-          },
-          {
-            "text": "Drepturi de uz și servitute pe terenuri private, fără acordul proprietarului",
-            "major": true,
-            "article": "art. 6 alin. (1)-(2)"
-          },
-          {
-            "text": "Terenurile publice ale statului și comunelor se folosesc gratuit, fără despăgubire",
-            "major": true,
-            "article": "art. 6 alin. (3)"
-          },
-          {
-            "text": "Contestarea despăgubirilor: un an, sub decădere; procesele nu opresc lucrările",
-            "major": true,
-            "article": "art. 8 alin. (3), (5)"
-          },
-          {
-            "text": "Avizele terților pe culoarul lucrărilor sunt nule; e nevoie de acordul inițiatorului",
-            "major": true,
-            "article": "art. 9"
-          },
-          {
-            "text": "Fără evaluare de impact asupra mediului și fără acord de mediu",
+            "text": "Fără evaluarea impactului asupra mediului și fără acord de mediu, nimic în loc",
             "major": true,
             "article": "art. 10 alin. (1)-(2)"
           },
           {
-            "text": "Interesul public legitim poate fi invocat în instanță doar subsidiar celui privat",
+            "text": "ONG-urile de mediu greu mai pot ataca în instanță: interesul public devine subsidiar",
             "major": true,
             "article": "art. 10 alin. (3)"
           },
           {
-            "text": "Construcții permise în zonele de protecție integrală și tampon ale parcurilor naționale",
+            "text": "Construcții permise în zonele de protecție integrală și tampon ale parcurilor naționale și naturale",
             "major": true,
             "article": "art. 11 alin. (1)"
           },
           {
-            "text": "Pădure și teren din arii protejate ocupate fără restricțiile de protecție",
+            "text": "Păduri și terenuri agricole din arii protejate ocupate fără restricțiile de protecție",
             "major": true,
             "article": "art. 11 alin. (2)"
           },
           {
-            "text": "Limitele ariilor protejate se restrâng prin lege în jurul amenajărilor aprobate înainte de 2007",
+            "text": "Ariile protejate se micșorează automat, cu bandă de 100 m zonă militară",
             "major": true,
             "article": "art. 12"
           },
           {
-            "text": "Interzise zone de protecție strictă lângă orice hidrocentrală existentă, nu doar cele declarate",
+            "text": "Nicio zonă strict protejată peste hidrocentrale existente și 100 m în jur",
             "major": true,
             "article": "art. 13"
+          },
+          {
+            "text": "Niciun debit ecologic obligatoriu: râul poate seca în aval de captare",
+            "major": true,
+            "article": "art. 14"
+          },
+          {
+            "text": "Pădurile ies definitiv din fondul forestier prin lege, iar serviciile silvice sunt gratuite",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "Terenuri agricole ocupate fără avize, fără garanție și fără acordul deținătorilor",
+            "major": true,
+            "article": "art. 4 alin. (1), (4), (6)"
+          },
+          {
+            "text": "Drept de uz și servitute de drept, fără acordul proprietarilor; acces după 10 zile",
+            "major": true,
+            "article": "art. 6 alin. (1)-(2)"
+          },
+          {
+            "text": "Terenurile statului și ale primăriilor, inclusiv păduri publice, se folosesc gratuit",
+            "major": true,
+            "article": "art. 6 alin. (3)"
+          },
+          {
+            "text": "Procesele pentru despăgubiri sau proprietate nu opresc lucrările",
+            "major": true,
+            "article": "art. 8 alin. (3), (5)"
+          },
+          {
+            "text": "Autorizațiile altora pe culoarul lucrărilor sunt nule; noile acte cer acordul inițiatorului",
+            "major": true,
+            "article": "art. 9"
+          },
+          {
+            "text": "Fără aviz de patrimoniu; vestigiile descoperite nu opresc lucrările",
+            "major": true,
+            "article": "art. 16 alin. (2)"
+          },
+          {
+            "text": "Contracte atribuite fără legea achizițiilor publice, după procedura proprie a inițiatorului",
+            "major": true,
+            "article": "art. 18 alin. (1)"
+          },
+          {
+            "text": "Autorizațiile expirate redevin valabile, iar cele noi țin până la finalul lucrărilor",
+            "major": true,
+            "article": "art. 15 alin. (5), art. 17"
+          },
+          {
+            "text": "Trimite greșit la OUG nr. 195/2002, adică la Codul rutier",
+            "major": false,
+            "article": "art. 10 alin. (3)"
           }
         ],
         "good": [
           {
-            "text": "Proprietarii privați primesc indemnizații, despăgubiri și expropriere la valoarea de piață",
+            "text": "Exproprierea se plătește la valoarea de piață a imobilului",
             "major": true,
-            "article": "art. 7 alin. (1)-(3); art. 8 alin. (4)"
+            "article": "art. 7 alin. (3)"
           },
           {
-            "text": "Plata sau consemnarea sumelor înainte de începerea lucrărilor pe teren",
+            "text": "Uzul terenurilor private se plătește, inclusiv cu indemnizații anuale pe durata exploatării",
+            "major": true,
+            "article": "art. 6 alin. (4), art. 7 alin. (1)"
+          },
+          {
+            "text": "Banii se plătesc sau se consemnează înainte de începerea lucrărilor",
             "major": true,
             "article": "art. 8 alin. (1)"
           },
           {
-            "text": "Persoanele nemulțumite pot cere în instanță stabilirea unui cuantum corect",
+            "text": "Proprietarii pot contesta în instanță cuantumul despăgubirilor, timp de un an",
             "major": true,
             "article": "art. 8 alin. (3)"
           },
           {
-            "text": "Terenul agricol trebuie redat folosinței anterioare la cel mult trei ani după autorizație",
-            "major": true,
-            "article": "art. 4 alin. (5)"
-          },
-          {
-            "text": "Listele cu plăți afișate la primărie și publicate pe internet",
+            "text": "Listele cu plățile se afișează la primărie și se publică online",
             "major": false,
             "article": "art. 8 alin. (2)"
           },
           {
-            "text": "Plan de amplasament exact, cu imobilele afectate, recepționat de cadastru",
+            "text": "Proprietarii primesc notificare scrisă cu 10 zile lucrătoare înainte de acces",
             "major": false,
-            "article": "art. 5 alin. (2)-(4)"
+            "article": "art. 6 alin. (2)"
           },
           {
-            "text": "Lemnul tăiat e valorificat de autoritatea silvică, cu respectarea legii",
+            "text": "Terenurile agricole trebuie redate folosinței anterioare în cel mult trei ani",
             "major": false,
-            "article": "art. 3 alin. (4)"
+            "article": "art. 4 alin. (5)"
           },
           {
-            "text": "Achizițiile proprii trebuie să respecte transparența și tratamentul nediscriminatoriu",
+            "text": "Achizițiile trebuie să respecte transparența și tratamentul nediscriminatoriu, cât permite securitatea",
             "major": false,
             "article": "art. 18 alin. (2)"
           },
           {
-            "text": "Lucrările se opresc totuși în perimetrul restrâns al descoperirilor arheologice",
+            "text": "Planul amplasamentului, cu imobilele afectate, ajunge la primării și prefecturi",
             "major": false,
-            "article": "art. 16 alin. (2) lit. b)-c)"
+            "article": "art. 5 alin. (2), (5)"
           }
         ],
         "partial": true
       },
       "diff": {
-        "added": 31,
-        "removed": 32,
-        "same": 0.78
+        "added": 13,
+        "removed": 13,
+        "same": 0.91
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:45:01.252Z"
+      "schema": 4,
+      "basis": {
+        "a": "38eef4213aa6111d",
+        "b": "d058fbf76ecf78a6",
+        "findings": "0dcbfe66e88e0997",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:12:04.522Z"
     }
   ]
 }

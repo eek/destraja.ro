@@ -1,60 +1,85 @@
 {
   "slug": "plx-351-2026",
   "billId": "Pl-x 351/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-10-30T10:38:14.180Z",
-  "inputHash": "ef7f5617b32c",
-  "riskScore": 7.7,
-  "summary": "Problematică de la un capăt la altul: blochează funcționarea primăriilor, introduce modalități inaplicabile de ștergere a datoriilor fiscale, protejează imobilele de lux de executare silită și încalcă direct Constituția.",
-  "good": [],
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-04T09:37:05.667Z",
+  "inputHash": "eaefb74f6348",
+  "riskScore": 7.3,
+  "input": {
+    "textChars": 3014,
+    "memoChars": 4078,
+    "baseline": {
+      "file": "data/baseline/plx-351-2026.json",
+      "key": "607525d36660444c",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect problematic de la un capăt la altul: blochează bugetele locale sub amenințare penală neclară, lasă neaplicabile noile metode de stingere a datoriilor, creează o portiță pentru imobilele de lux și încalcă direct Constituția.",
+  "good": [
+    {
+      "text": "Protejează împotriva executării silite fiscale întreaga locuință de domiciliu a familiei (inclusiv în coproprietate), o regulă mai clară decât «spațiul minim locuit» din legea actuală, greu de delimitat la un apartament.",
+      "article": "art. I – art. 242 alin. (3)",
+      "quote": "nu poate fi supusă executării silite clădirea rezidențială aflată în proprietatea sau coproprietatea sa, aleasă de debitor și familia sa ca domiciliu",
+      "lawQuote": "În cazul debitorului persoană fizică nu poate fi supus executării silite spațiul minim locuit de debitor și familia sa, stabilit în conformitate cu normele legale în vigoare.",
+      "weight": 2
+    }
+  ],
   "bad": [
     {
-      "text": "Interzice folosirea taxelor locale pentru cheltuieli curente sau salarii, permițând doar investițiile, ceea ce blochează funcționarea primăriilor și încalcă Legea finanțelor publice locale.",
-      "article": "art. I (art. 2 alin. (7) și (8))",
+      "text": "Blochează impozitele și taxele locale exclusiv pentru «investiții» nedefinite, interzicând cheltuielile administrative; poate paraliza serviciile publice locale și contravine Legii finanțelor locale nr. 273/2006.",
+      "article": "art. I – art. 2 alin. (7)-(8)",
       "quote": "Impozitele și taxele locale ce constituie venituri la bugetul județean sau la bugetul local se folosesc numai pentru investiții județene și locale.",
+      "lawQuote": "Codul de procedură fiscală reglementează drepturile și obligațiile părților din raporturile juridice fiscale privind administrarea creanțelor fiscale datorate bugetului general consolidat, indiferent de autoritatea care le administrează, cu excepția cazului când prin lege se prevede altfel.",
       "weight": 3
     },
     {
-      "text": "Transformă în infracțiune de deturnare de fonduri orice plată din taxe locale care nu e investiție, deși termenul nu e definit iar sursele de venit nu sunt separate în execuția bugetară.",
-      "article": "art. I (art. 2 alin. (9))",
-      "quote": "Folosirea impozitelor și taxelor, ce constituie venituri la bugetul județean sau la bugetul local, în alt mod decât pentru investiții, constituie deturnare de fonduri",
+      "text": "Transformă orice cheltuire a taxelor locale în afara «investițiilor» în deturnare de fonduri (art. 307 Cod penal); fără o definiție a «investițiilor», primarii riscă dosare penale pentru cheltuieli curente obligatorii.",
+      "article": "art. I – art. 2 alin. (9)",
+      "quote": "Folosirea impozitelor și taxelor, ce constituie venituri la bugetul județean sau la bugetul local, în alt mod decât pentru investiții, constituie deturnare de fonduri sub sancțiunea aplicabilității art.307 din Legea nr.286/ 2009 privind Codul penal",
       "weight": 3
     },
     {
-      "text": "Permite stingerea oricăror datorii fiscale prin muncă în folosul comunității sau cesiune, fără a stabili procedura, tariful orar, beneficiarul muncii sau condițiile de aplicare.",
-      "article": "art. I (art. 22)",
-      "quote": "se sting prin plată, compensare, executare silită, scutire, anulare, prescripție, dare în plată, cesiune, muncă în folosul comunității și prin alte modalități prevăzute expres de lege.",
-      "weight": 3
-    },
-    {
-      "text": "Scutește de executare silită clădirea declarată ca domiciliu fără niciun plafon valoric și chiar dacă datornicul deține și alte imobile, protejând proprietățile de lux ale marilor datornici.",
-      "article": "art. I (art. 242 alin. (3))",
-      "quote": "În cazul debitorului persoană fizică nu poate fi supusă executării silite clădirea rezidențială aflată în proprietatea sau coproprietatea sa, aleasă de debitor și familia sa ca domiciliu",
-      "weight": 3
-    },
-    {
-      "text": "Încalcă Constituția prevăzând intrarea în vigoare la data publicării (fără termenul obligatoriu de 3 zile) și adoptarea ca lege ordinară, deși extinde o infracțiune (domeniu de lege organică).",
+      "text": "Încalcă direct Constituția: dispune intrarea în vigoare în ziua publicării în Monitorul Oficial (în loc de minim 3 zile) și adoptarea ca lege ordinară, deși extinde o infracțiune penală, domeniu rezervat legii organice.",
       "article": "art. II",
       "quote": "Prezenta lege se adoptă în temeiul art.75(1) și art.76(2) din Constituția României și intră în vigoare la data publicării în Monitorul Oficial al României.",
       "weight": 3
     },
     {
-      "text": "Se suprapune peste alin. (3) deja în vigoare (care protejează spațiul minim locuit) și condiționează protecția de depunerea unei declarații și a unor acte, dezavantajând datornicii vulnerabili.",
-      "article": "art. I (art. 242 alin. (3) lit. a)-c))",
-      "quote": "Declarația va fi însoțită de documente doveditoare privind domiciliul și dreptul de proprietate sau coproprietate al clădirii.",
+      "text": "Înlocuiește protecția «spațiului minim locuit» cu scutirea întregii clădiri de domiciliu, fără plafon de valoare sau suprafață, permițând datornicilor să ferească de executarea fiscală vile sau imobile de lux.",
+      "article": "art. I – art. 242 alin. (3)",
+      "quote": "În cazul debitorului persoană fizică nu poate fi supusă executării silite clădirea rezidențială aflată în proprietatea sau coproprietatea sa, aleasă de debitor și familia sa ca domiciliu, sub condiția ca aceasta să fie declarată astfel în evidențele fiscale",
+      "lawQuote": "În cazul debitorului persoană fizică nu poate fi supus executării silite spațiul minim locuit de debitor și familia sa, stabilit în conformitate cu normele legale în vigoare.",
+      "weight": 3
+    },
+    {
+      "text": "Spre deosebire de legea actuală, care protejează automat spațiul minim locuit, cere declarație prealabilă la fisc sub sancțiune penală și actualizare în 30 de zile; cine omite pierde protecția locuinței.",
+      "article": "art. I – art. 242 alin. (3) lit. a)-c)",
+      "quote": "Declarația se depune la organul fiscal competent pe propria răspundere a proprietarului, sub sancțiunea aplicabilității art.326 din Legea nr.286/2009 privind Codul penal cu modificările și completările ulterioare.",
+      "lawQuote": "În cazul debitorului persoană fizică nu poate fi supus executării silite spațiul minim locuit de debitor și familia sa, stabilit în conformitate cu normele legale în vigoare.",
       "weight": 2
     },
     {
-      "text": "Pune reguli despre cheltuirea bugetelor locale în Codul de procedură fiscală (care vizează doar administrarea taxelor), fără corelare cu Legea nr. 273/2006 privind finanțele publice locale.",
-      "article": "art. I (art. 2 alin. (7)-(9))",
-      "quote": "Este interzisă utilizarea impozitelor și taxelor județene și locale pentru suplimentarea fondurilor de salarii, acordarea de premii, sporuri sau cheltuieli administrative.",
+      "text": "Adaugă «munca în folosul comunității» și «cesiunea» (darea în plată există deja), dar fără procedură: lipsesc echivalarea în lei, condițiile, supravegherea și regulile pentru firme, astfel că rămân inaplicabile.",
+      "article": "art. I – art. 22",
+      "quote": "se sting prin plată, compensare, executare silită, scutire, anulare, prescripție, dare în plată, cesiune, muncă în folosul comunității și prin alte modalități prevăzute expres de lege.",
+      "lawQuote": "Creanțele fiscale se sting prin plată, compensare, executare silită, scutire, anulare, prescripție, dare în plată și prin alte modalități prevăzute expres de lege.",
       "weight": 2
+    },
+    {
+      "text": "Vicii de redactare: numește «completare» rescrierea art. 22 și suprascrierea art. 242 alin. (3) (creând confuzie față de excepția din alin. 4) și plasează reguli de cheltuire bugetară în articolul privind obiectul Codului.",
+      "article": "art. I – art. 2, art. 22 și art. 242",
+      "quote": "Articolul I: Legea nr.207/2015 privind Codul de procedură fiscală, publicată în Monitorul Oficial nr.547 din 23 iulie 2015, se completează, după cum urmează:",
+      "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

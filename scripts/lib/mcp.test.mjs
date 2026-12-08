@@ -355,6 +355,7 @@ function makeEnv({ files = FILES, limit = true, searchLimit = true } = {}) {
   const calls = { assets: 0, limit: 0, search: 0 };
   return {
     calls,
+    ACTE_ORIGIN: 'https://acte-origin.test',
     ASSETS: {
       async fetch(req) {
         calls.assets++;
@@ -753,12 +754,14 @@ test.after(() => {
   fsm.rmSync(actsTmp, { recursive: true, force: true });
 });
 
-/** fetch-urile spre acte.destraja.ro merg la serverul local; hook poate răspunde în locul lui (căderi, server vechi). */
+/** fetch-urile spre originea actelor (env.ACTE_ORIGIN, cu prefixul /acte) merg la serverul local; `seen` le ține fără
+ *  prefix; hook poate răspunde în locul lui (căderi, server vechi). */
 function stubActs(origin, hook = null) {
   const seen = [];
   globalThis.fetch = async (url, init) => {
     const u = new URL(String(url));
-    if (u.host === 'acte.destraja.ro') {
+    if (u.host === 'acte-origin.test') {
+      if (u.pathname.startsWith('/acte/')) u.pathname = u.pathname.slice(5);
       seen.push(u.pathname + u.search);
       const r = hook ? await hook(u) : null;
       return r ?? realFetch(`${origin}${u.pathname}${u.search}`, { headers: init?.headers });
@@ -848,7 +851,7 @@ test('get_act: starea, modificările confirmate, versiunile, relațiile cu încr
     assert.equal(amb.confidence, 'neconfirmat');
     assert.match(amb.note, /^Neconfirmat: .* listează o legătură de tip/);
     for (const x of r.changes_made_by_this_act) assert.ok(Array.isArray(x.sources));
-    assert.equal(r.links.acte, 'https://acte.destraja.ro/lege-95-2006');
+    assert.equal(r.links.acte, 'https://destraja.ro/acte/lege-95-2006');
     assert.match(r.links.portal, /legislatie\.just\.ro\/Public\/DetaliiDocument\/71139/);
     assert.ok(r.notice.includes('Textul oficial e cel publicat în Monitorul Oficial'));
     const repealed = data(await call(makeEnv(), 'get_act', { id: 'lege-1-2011' }));
@@ -994,7 +997,7 @@ test('search: actele și proiectele într-o singură unealtă; o parte căzută 
 
 test('get_bill: actele modificate (amends_acts) trec din dosar, cu id-ul pentru get_act_text', async () => {
   const files = new Map(FILES);
-  const d = { ...files.get('/date/proiecte/b563-2026.json'), amends_acts: [{ reference: 'Legea nr. 95/2006', id: 'portal:71139', portal_id: 71139, units: ['art-1'], acte_url: 'https://acte.destraja.ro/p/71139', portal_url: 'https://legislatie.just.ro/Public/DetaliiDocument/71139' }], amends_acts_form: 'forma inițiatorului' };
+  const d = { ...files.get('/date/proiecte/b563-2026.json'), amends_acts: [{ reference: 'Legea nr. 95/2006', id: 'portal:71139', portal_id: 71139, units: ['art-1'], acte_url: 'https://destraja.ro/acte/p/71139', portal_url: 'https://legislatie.just.ro/Public/DetaliiDocument/71139' }], amends_acts_form: 'forma inițiatorului' };
   files.set('/date/proiecte/b563-2026.json', d);
   const r = data(await call(makeEnv({ files }), 'get_bill', { id: 'B563/2026' }));
   assert.equal(r.amends_acts[0].id, 'portal:71139');
@@ -1020,7 +1023,7 @@ test('date reale: dosarul unui proiect cu baseline are actele modificate, cu id 
   assert.ok(d.amends_acts?.length, slug);
   for (const a of d.amends_acts) {
     assert.match(a.id, /^portal:\d+$/);
-    assert.equal(a.acte_url, `https://acte.destraja.ro/p/${a.portal_id}`);
+    assert.equal(a.acte_url, `https://destraja.ro/acte/p/${a.portal_id}`);
     assert.ok(a.units.every((u) => /^art-[0-9a-z^]+$/.test(u)));
   }
   assert.ok(d.amends_acts_form);

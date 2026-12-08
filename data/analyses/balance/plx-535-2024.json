@@ -1,0 +1,100 @@
+{
+  "slug": "plx-535-2024",
+  "billId": "Pl-x 535/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:40:39.830Z",
+  "inputHash": "68a650930e72",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 1676,
+    "memoChars": 8625,
+    "baseline": {
+      "file": "data/baseline/plx-535-2024.json",
+      "key": "042ff710bd735226",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect care vrea să șteargă și să restituie amenzile din pandemie, dar este scris cu erori tehnice care îi pot bloca aplicarea și lasă nota de plată neacoperită pe primării.",
+  "good": [
+    {
+      "text": "Anulează automat amenzile neachitate vizate de proiect și dispune ștergerea lor din evidențele fiscale, scutind cetățenii de cereri, procese sau executări silite.",
+      "article": "Art. II",
+      "quote": "neachitate până la data intrării în vigoare a prezentei legi, se anulează și se scad din evidențele organelor de executare.",
+      "weight": 2
+    },
+    {
+      "text": "Recunoaște dreptul la returnarea banilor pentru persoanele care au plătit deja amenzile, evitând nedreptatea de a-i avantaja doar pe cei care nu au plătit.",
+      "article": "Art. III",
+      "quote": "se restituie la solicitarea contravenientului, în baza unei cereri depuse la organul fiscal de executare competent",
+      "weight": 2
+    },
+    {
+      "text": "Stabilește un termen clar, de 30 de zile de la intrarea în vigoare a legii, în care Ministerul Finanțelor trebuie să emită procedura de restituire a banilor.",
+      "article": "Art. IV",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Ministerul Finanțelor stabilește, prin ordin al ministrului, procedura de restituire",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Vizează amenzi aplicate „în temeiul art. 13”, dar art. 13 stabilește doar obligații (mască, triaj, dezinfectare), nu contravenții (prevăzute la art. 65–66). Din această eroare, fiscul poate refuza anularea sau restituirea.",
+      "article": "Art. II și Art. III",
+      "quote": "Amenzile contravenționale aplicate în temeiul art. 13 din Legea nr. 55/2020 privind unele măsuri pentru prevenirea și combaterea efectelor pandemiei de COVID-19, neachitate până la data intrării în vigoare a prezentei legi, se anulează",
+      "lawQuote": "Pe durata stării de alertă, prin ordin comun al ministrului sănătății și ministrului afacerilor interne se poate institui:",
+      "weight": 3
+    },
+    {
+      "text": "Obligă primăriile să restituie amenzi încasate în 2020–2022 și deja cheltuite, fără să indice sursa de finanțare și fără compensare de la bugetul de stat, ceea ce pune presiune pe bugetele locale și contravine Constituției.",
+      "article": "Art. III și Art. IV",
+      "quote": "Sumele de bani achitate până la data intrării în vigoare a prezentei legi, reprezentând amenzi contravenționale aplicate în temeiul prevederilor art. 13 din Legea nr. 55/2020",
+      "weight": 3
+    },
+    {
+      "text": "Art. III trimite cererea la organul fiscal competent, dar Art. IV limitează procedura exclusiv la organele fiscale locale. Amenzile firmelor (de ex. pentru lipsa triajului și dezinfectării), încasate de ANAF, rămân fără procedură.",
+      "article": "Art. III și Art. IV",
+      "quote": "Ministerul Finanțelor stabilește, prin ordin al ministrului, procedura de restituire de către organele fiscale locale a sumelor de bani prevăzute la art. III.",
+      "lawQuote": "obligativitatea organizării activității instituțiilor și autorităților publice, operatorilor economici și profesioniștilor, astfel încât să se asigure la intrarea în sediu, în mod obligatoriu, triajul epidemiologic și dezinfectarea obligatorie a mâinilor",
+      "weight": 3
+    },
+    {
+      "text": "Nu clarifică dacă termenul de 90 de zile este limita pentru depunerea cererii sau pentru plată. Nu obligă statul să anunțe oamenii, deci mulți își pot pierde dreptul fără să știe, iar dacă ordinul întârzie, restituirea se blochează.",
+      "article": "Art. III",
+      "quote": "se restituie la solicitarea contravenientului, în baza unei cereri depuse la organul fiscal de executare competent, în termen de 90 de zile de la data intrării în vigoare a ordinului de ministru prevăzut la art. IV.",
+      "weight": 2
+    },
+    {
+      "text": "Șterge și restituie toate amenzile legate de art. 13, inclusiv cele date legal pentru lipsa măștii în spații închise sau a triajului și dezinfectării la firme, fără să le separe de cele bazate pe acte declarate neconstituționale.",
+      "article": "Art. II și Art. III",
+      "quote": "reprezentând amenzi contravenționale aplicate în temeiul prevederilor art. 13 din Legea nr. 55/2020 privind unele măsuri pentru prevenirea și combaterea efectelor pandemiei de COVID-19, se restituie la solicitarea contravenientului",
+      "lawQuote": "a) obligativitatea purtării măștii de protecție în spațiile publice, spațiile comerciale, mijloacele de transport în comun și la locul de muncă;",
+      "weight": 2
+    },
+    {
+      "text": "Abrogă complet art. 13, care permite acum, doar în stare de alertă, impunerea măștii și a triajului cu dezinfectare la intrarea în sedii; deși starea de alertă a încetat, dispare acest temei pentru o viitoare criză sanitară.",
+      "article": "Art. I",
+      "quote": "Articolul 13 din Legea nr. 55/2020 privind unele măsuri pentru prevenirea și combaterea efectelor pandemiei de COVID-19, publicată în Monitorul Oficial al României, Partea I, nr. 396 din 15 mai 2020, se abrogă.",
+      "lawQuote": "Pe durata stării de alertă, prin ordin comun al ministrului sănătății și ministrului afacerilor interne se poate institui:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Ar trebui rescrise Art. II–IV ca să trimită corect la articolele cu contravenții (art. 65–66), să includă ANAF, să prevadă finanțarea de la bugetul de stat pentru primării și să clarifice termenul de 90 de zile.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

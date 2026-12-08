@@ -1,7 +1,12 @@
 {
   "slug": "plx-124-2026",
   "billId": "PL-x 124/2026",
-  "updatedAt": "2026-10-30T09:52:45.688Z",
+  "updatedAt": "2026-11-30T23:39:00.707Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,13 +15,15 @@
       "source": "senat.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "După divorț, fiecare își păstrează numele din căsătorie, fără acordul fostului partener",
-      "summaryTlDr": "Este o lege benignă și utilă. Mută decizia asupra numelui din mâna fostului soț în mâna titularului și simplifică divorțul la notar sau la starea civilă. Are o singură scăpare reală: persoana al cărei nume a devenit nume comun nu mai are niciun remediu, nici măcar în cazuri excepționale.",
+      "plainTitle": "După divorț, fiecare își poate păstra numele din căsătorie fără acordul celuilalt",
+      "summaryTlDr": "Lege benignă și utilă, deja în vigoare din 3 mai 2026: numele devine o alegere personală a fiecărui fost soț, iar disputa pe nume nu mai blochează divorțul la notar sau la starea civilă. Îi lipsesc reguli pentru cei divorțați înainte și o supapă pentru cazurile grave de abuz.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +32,15 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "După divorț îți păstrezi numele de căsătorie fără să mai ai nevoie de acordul fostului partener",
-      "summaryTlDr": "Lege benignă și utilă, care elimină un drept de veto al fostului soț asupra identității celuilalt și deblochează divorțul la notar sau la starea civilă. Are o singură lacună practică reală: nu există o fereastră simplă de revenire la numele vechi după divorț.",
+      "plainTitle": "După divorț îți poți păstra numele din căsătorie fără acordul fostului soț",
+      "summaryTlDr": "Lege utilă, deja în vigoare din 3 mai 2026 ca Legea nr. 57/2026: numele de după divorț nu mai depinde de acordul fostului soț și nu mai blochează divorțul la notar. Îi lipsesc o normă tranzitorie și o cale de excepție pentru cel al cărui nume e folosit abuziv.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -40,13 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "După divorț îți păstrezi numele din căsătorie, fără acordul fostului soț",
-      "summaryTlDr": "Lege benignă și utilă: numele devine o alegere personală, nu un subiect de negociere sau de proces. Lipsesc doar o normă tranzitorie pentru cei deja divorțați și o supapă pentru cazurile-limită.",
+      "plainTitle": "După divorț îți păstrezi numele de căsătorie fără acordul fostului soț",
+      "summaryTlDr": "Lege scurtă, utilă și favorabilă autonomiei personale: fiecare fost soț alege singur dacă păstrează numele din căsătorie sau revine la cel vechi. Problema reală este că dreptul devine absolut, fără nicio excepție pentru soțul de la care provine numele, nici măcar în cazuri grave.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,83 +65,99 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat neschimbate regulile privind numele după divorț din forma inițiatorului",
-      "summary": "Față de forma inițiatorului, Senatul a schimbat doar formulări de tehnică legislativă. Regulile despre numele după divorț rămân aceleași: fiecare fost soț alege singur, iar dacă nu alege, își păstrează numele din căsătorie.",
+      "headline": "Fără schimbări de fond: Senatul a păstrat alegerea liberă a numelui după divorț",
+      "summary": "Senatul a păstrat textul inițiatorului. Diferă doar formula de adoptare și câteva detalii de redactare. Fiecare fost soț alege singur numele după divorț, dar lipsesc în continuare reguli pentru procesele în curs și pentru cei deja divorțați.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nicio excepție pentru titularul originar al numelui, nici la folosire abuzivă",
+            "text": "Nicio regulă pentru procesele de divorț aflate în curs la intrarea în vigoare",
             "major": true,
-            "article": "art. 383 alin. (1)"
+            "article": null
           },
           {
-            "text": "Dispare controlul instanței asupra motivelor temeinice; instanța doar ia act de alegere",
+            "text": "Cei deja divorțați au nevoie tot de acordul fostului soț pentru numele din căsătorie",
             "major": true,
-            "article": "art. 383 alin. (1)"
+            "article": null
           },
           {
-            "text": "„Numele purtat anterior” e neclar pentru cei aflați la a doua căsătorie",
+            "text": "Soțul cu numele preluat nu-l mai poate interzice fostului partener, nici pentru motive grave",
+            "major": true,
+            "article": "art. 383"
+          },
+          {
+            "text": "Revenirea ulterioară la numele vechi cere procedură administrativă separată, fără termen de grație",
             "major": false,
-            "article": "art. 383 alin. (1)"
+            "article": "art. 383 alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Fiecare fost soț alege singur numele după divorț, fără acordul celuilalt",
+            "text": "Fiecare fost soț alege singur numele, fără acordul celuilalt sau încuviințarea instanței",
             "major": true,
             "article": "art. 383 alin. (1)"
           },
           {
-            "text": "Fără opțiune, se păstrează numele din căsătorie; acte schimbate mai rar",
+            "text": "Cine nu alege păstrează numele din căsătorie, fără revenire automată la cel vechi",
             "major": true,
             "article": "art. 383 alin. (2)"
           },
           {
-            "text": "Divorț la notar sau primărie posibil fără acord asupra numelui",
+            "text": "Neînțelegerea privind numele nu mai împiedică divorțul la notar sau starea civilă",
             "major": true,
             "article": "art. 375 alin. (2), art. 376 alin. (5)"
-          },
-          {
-            "text": "Mai puține divorțuri trimise în instanță, deci costuri și timp mai mici",
-            "major": false,
-            "article": "art. 376 alin. (5)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 10,
-        "removed": 10,
-        "same": 0.23
+        "added": 8,
+        "removed": 8,
+        "same": 0.5
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:13:04.047Z"
+      "schema": 4,
+      "basis": {
+        "a": "d20e15630b1c8e79",
+        "b": "a6cfc628516e03cf",
+        "findings": "7ef2b31e286b6813",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:24:44.323Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a păstrat textul Senatului: fiecare fost soț își alege singur numele după divorț",
-      "summary": "Camera nu a schimbat nimic de fond față de Senat, doar formulări de tehnică legislativă. Rămâne regula: fiecare fost soț alege singur numele, iar dacă nu alege, îl păstrează pe cel din căsătorie.",
+      "headline": "Camera a păstrat fondul: fiecare fost soț alege singur numele după divorț",
+      "summary": "Camera a adoptat aceleași reguli ca Senatul. S-au schimbat doar formulări tehnice și trimiterea la art. 383, care are tot două alineate, deci fără efect practic. Rămân riscurile: nu există norme tranzitorii și nici protecție pentru soțul de la care provine numele.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Fostul soț de la care provine numele nu se mai poate opune",
-            "major": true,
-            "article": "art. 383 alin. (1)"
-          },
-          {
-            "text": "Fără alegere expresă, păstrezi automat numele din căsătorie, nu pe cel vechi",
+            "text": "Cine nu alege la divorț rămâne automat cu numele fostului soț",
             "major": true,
             "article": "art. 383 alin. (2)"
           },
           {
-            "text": "„Numele purtat anterior” e neclar pentru cei aflați la a doua căsătorie",
-            "major": false,
+            "text": "Nicio excepție pentru soțul de la care provine numele, nici la violență domestică",
+            "major": true,
             "article": "art. 383 alin. (1)"
+          },
+          {
+            "text": "Lipsește norma tranzitorie pentru procesele de divorț aflate în curs",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Divorțații deja au nevoie în continuare de acordul fostului soț pentru nume",
+            "major": true,
+            "article": "art. 41¹ alin. (3) lit. f) din Legea nr. 119/1996"
+          },
+          {
+            "text": "Revenirea ulterioară la numele anterior cere procedură administrativă separată, fără termen de grație",
+            "major": false,
+            "article": "art. 383 alin. (2)"
           }
         ],
         "good": [
@@ -140,21 +167,32 @@
             "article": "art. 383 alin. (1)"
           },
           {
-            "text": "Disputa pe nume nu mai blochează divorțul la notar sau la primărie",
-            "major": true,
+            "text": "Numele nu mai blochează divorțul la notar sau la starea civilă",
+            "major": false,
             "article": "art. 375 alin. (2), art. 376 alin. (5)"
+          },
+          {
+            "text": "Alegerea liberă a numelui se aplică și la notar și la ofițerul de stare civilă",
+            "major": false,
+            "article": "art. 376 alin. (5)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 10,
-        "removed": 9,
-        "same": 0.29
+        "added": 7,
+        "removed": 7,
+        "same": 0.56
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:13:17.616Z"
+      "schema": 4,
+      "basis": {
+        "a": "a6cfc628516e03cf",
+        "b": "0de52762db2fec29",
+        "findings": "b5602150aa243b1c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:25:04.998Z"
     }
   ]
 }

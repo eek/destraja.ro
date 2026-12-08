@@ -1,0 +1,89 @@
+{
+  "slug": "plx-324-2025",
+  "billId": "PL-x 324/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:32:17.185Z",
+  "inputHash": "ac0ac4ed867c",
+  "riskScore": 3,
+  "input": {
+    "textChars": 896,
+    "memoChars": 2902,
+    "baseline": {
+      "file": "data/baseline/plx-324-2025.json",
+      "key": "e82a9b351aad6457",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O simplificare utilă pentru gospodării, dar cu o scutire insuficient delimitată și o eroare de numerotare.",
+  "good": [
+    {
+      "text": "Pentru solariile eligibile care ar necesita autorizație, scutirea reduce costurile și formalitățile proprietarilor, precum și munca primăriilor pentru autorizare.",
+      "article": "art. unic – completarea art. 11 alin. (1)",
+      "quote": "obiective de investiții cu destinație solarii de legume amplasate pe terenurile aferente casei de locuit",
+      "lawQuote": "Se pot executa fără autorizație de construire/desființare următoarele lucrări",
+      "weight": 3
+    },
+    {
+      "text": "Scutirea păstrează restricțiile existente privind structura, aspectul construcțiilor și patrimoniul; nu înlătură protecția monumentelor și a zonelor protejate.",
+      "article": "art. unic, raportat la art. 11 alin. (1), teza introductivă",
+      "quote": null,
+      "lawQuote": "care nu modifică structura de rezistență și/sau aspectul arhitectural al construcțiilor, cu excepția cazurilor în care acestea se execută la categoriile de construcții prevăzute la art. 3 alin. (1) lit. b)",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Lipsesc limitele de suprafață și înălțime, condițiile pentru fundații și demontabilitate și un control înlocuitor; scutirea poate acoperi solarii comerciale permanente, reducând verificarea preventivă a impactului asupra vecinilor.",
+      "article": "art. unic – noua literă din art. 11 alin. (1)",
+      "quote": "obiective de investiții cu destinație solarii de legume amplasate pe terenurile aferente casei de locuit",
+      "weight": 3
+    },
+    {
+      "text": "Nu este clar cum se aplică unui solar nou condiția existentă de a nu modifica structura ori aspectul construcțiilor; autoritățile pot interpreta diferit întinderea scutirii.",
+      "article": "art. unic, raportat la art. 11 alin. (1), teza introductivă",
+      "quote": "obiective de investiții cu destinație solarii de legume",
+      "lawQuote": "următoarele lucrări care nu modifică structura de rezistență și/sau aspectul arhitectural al construcțiilor",
+      "weight": 2
+    },
+    {
+      "text": "Legătura necesară dintre teren și locuință nu este delimitată precis; pot apărea dispute privind grădinile separate de casă. Solariile de pe terenuri agricole independente nu sunt incluse automat.",
+      "article": "art. unic – noua literă din art. 11 alin. (1)",
+      "quote": "amplasate pe terenurile aferente casei de locuit, precum și curți și grădini din jurul acesteia.",
+      "weight": 2
+    },
+    {
+      "text": "Scutirea privește numai legumele, fără reguli pentru culturi mixte sau schimbarea culturii; același tip de solar poate primi un tratament diferit dacă găzduiește fructe ori struguri.",
+      "article": "art. unic – noua literă din art. 11 alin. (1)",
+      "quote": "obiective de investiții cu destinație solarii de legume",
+      "weight": 2
+    },
+    {
+      "text": "Articolul unic introduce încă o literă t), deja existentă, iar prevederea apare marcată „†)”; identificarea noii scutiri devine confuză. Numerotarea trebuie corectată consecvent la ț).",
+      "article": "art. unic – formula de completare și marcajul noii litere",
+      "quote": "după litera t) se introduce o nouă literă, lit.t), cu următorul cuprins:",
+      "lawQuote": "t) lucrările de întreținere periodică și reparațiile curente la infrastructura sistemului național de gospodărire a apelor cu rol de apărare împotriva inundațiilor",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Rescrieți noua literă ca ț), cu praguri explicite de suprafață și înălțime, structuri ușoare demontabile fără fundații din beton, notificare simplă, criterii clare pentru teren și culturi mixte și corelare cu teza introductivă; ar rămâne un risc redus de nerespectare a condițiilor în practică.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

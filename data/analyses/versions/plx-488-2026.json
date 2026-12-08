@@ -1,7 +1,7 @@
 {
   "slug": "plx-488-2026",
   "billId": "PL-x 488/2026",
-  "updatedAt": "2026-11-17T09:22:00.984Z",
+  "updatedAt": "2026-11-27T10:35:42.492Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L270FG.PDF",
       "source": "senat.ro",
-      "riskScore": 8,
+      "riskScore": 8.3,
       "riskLevel": "red",
-      "plainTitle": "Depozitele de gaze intră în regimul gazoductelor, iar lucrările nu mai pot fi oprite în instanță",
-      "summaryTlDr": "Scopul e legitim: depozitele de gaze lipseau din legea care grăbește marile gazoducte, iar includerea lor e firească. Dar proiectul adaugă un regim aproape imun la instanțe: interzice suspendarea lucrărilor, obligă reemiterea în 5 zile a autorizației căzute «din oricare cauze», inclusiv după anulare judecătorească, și lasă Ministerul Energiei să decidă soarta construcțiilor.",
+      "plainTitle": "Conducte și depozite de gaze: avize ușurate, iar instanțele nu mai pot opri lucrările",
+      "summaryTlDr": "Scopul e legitim: depozite de gaze și conducte construite mai repede, pentru securitatea energetică. Mijloacele trec însă linia. Instanțele nu mai pot suspenda lucrările, o autorizație căzută „din oricare cauze” trebuie reemisă în 5 zile, iar construcțiile deja ridicate pot fi menținute prin decizia Ministerului Energiei. Proiectele declarate de importanță națională ajung practic deasupra controlului judecătoresc.",
       "scores": {
         "agy": 8,
         "claude": 8,
-        "codex": 8
-      }
+        "codex": 9
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/80/8/se551.pdf",
       "source": "cdep.ro",
-      "riskScore": 6.3,
+      "riskScore": 6.7,
       "riskLevel": "yellow",
-      "plainTitle": "Conducte și depozite de gaze pe repede-înainte: avize fără termen, păduri gratuite și acces în zonele de biodiversitate",
-      "summaryTlDr": "Scopul e legitim: depozitele de gaze contează pentru iarnă, iar includerea înmagazinării în Legea 185/2016 are logică. Problema e pachetul de derogări din forma Senatului: avize valabile până la recepție, păduri publice ocupate gratuit pe toată durata existenței, acces în zonele prioritare pentru biodiversitate și o indemnizație pentru proprietari formulată restrictiv, toate acordate prin HG fără criterii.",
+      "plainTitle": "Depozitele de gaze intră pe „banda rapidă” a gazoductelor, cu mai puține avize și compensații",
+      "summaryTlDr": "Scopul e legitim: securitatea aprovizionării cu gaze și depozite moderne. Proiectul nu doar trece depozitele sub regimul de excepție al Legii 185/2016, ci îl și lărgește: avize valabile fără termen, scoatere definitivă de păduri și terenuri agricole fără tarif, acces în zonele prioritare pentru biodiversitate și indemnizații mai înguste pentru proprietari.",
       "scores": {
-        "agy": 6,
+        "agy": 7,
         "claude": 6,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl488_cd488_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 6.3,
-      "riskLevel": "yellow",
-      "plainTitle": "Depozitele și conductele de gaze trec mai repede prin păduri, terenuri agricole și zone protejate, cu mai puține avize",
-      "summaryTlDr": "Scopul, securitatea energetică prin depozite și conducte, este legitim. Totuși, textul folosește scurtături riscante: derogări generale în zone prioritare pentru biodiversitate, avize valabile pe termen nelimitat și un articol despre OUG 9/2025 care pare adăugat doar la Camera decizională.",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Depozitele și conductele de gaze trec mai ușor prin păduri, terenuri agricole și zone protejate, cu avize valabile până la finalul lucrărilor",
+      "summaryTlDr": "Scopul, securitatea aprovizionării cu gaze, este legitim, iar includerea depozitelor de înmagazinare în Legea nr. 185/2016 e de înțeles. Totuși, proiectul folosește acest scop pentru a slăbi protecția mediului (zonele prioritare pentru biodiversitate, scoaterea definitivă din fondul forestier și agricol fără taxe) și pentru a face avizele valabile practic fără limită, fără garanții compensatorii.",
       "scores": {
-        "agy": 6,
-        "claude": 6,
+        "agy": 7,
+        "claude": 7,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,34 +65,23 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Senatul a scos interdicția de a suspenda lucrările în instanță și reemiterea rapidă a autorizației căzute",
-      "summary": "Senatul a scos interdicția de a suspenda lucrările în instanță, obligația de a reemite în 5 zile o autorizație căzută și decizia Ministerului Energiei asupra construcțiilor. În schimb, scutirea de tarif acoperă acum și scoaterea definitivă a terenurilor agricole.",
+      "headline": "Instanțele pot din nou suspenda lucrările; Senatul permite însă proiecte în zone de biodiversitate",
+      "summary": "Acum instanțele pot suspenda din nou lucrările și dispar reemiterea forțată a autorizațiilor și legalizarea ulterioară a construcțiilor. În schimb, proiectele pot intra în zone prioritare pentru biodiversitate, iar terenurile agricole se scot definitiv fără tarif.",
       "changes": [
         {
-          "title": "Instanța poate din nou suspenda lucrările",
-          "text": "Art. 21 alin. (10), care interzicea orice suspendare a lucrărilor în instanță, a fost scos. Proprietarii și cei care apără mediul pot cere din nou suspendarea.",
+          "title": "Instanțele pot suspenda din nou lucrările",
+          "text": "Inițial, art. 21 alin. (10) interzicea suspendarea lucrărilor, prin derogare de la Legea contenciosului 554/2004 și de la ordonanța președințială. Acum prevederea a fost scoasă.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 21 alin. (10)",
-          "before": "nu se poate dispune suspendarea lucrărilor pentru proiectele ce fac obiectul prezentei legi",
+          "before": "nu se poate dispune suspendarea lucrărilor pentru proiectele ce fac obiectul prezentei legi.",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "Nu mai e obligatorie reemiterea autorizației în 5 zile",
-          "text": "Art. 22 alin. (6¹), care obliga autoritatea să elibereze în 5 zile lucrătoare o nouă autorizație după suspendare sau încetarea efectelor, a fost scos. O hotărâre judecătorească nu mai poate fi ocolită astfel.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. 22 alin. (6¹)",
-          "before": "autoritatea competentă are obligația de a elibera, la solicitarea beneficiarului, pentru rațiuni ce țin de securitatea națională, în termen de maximum 5 zile lucrătoare de la data înregistrării cererii motivate, o nouă autorizație de construire",
-          "after": null,
-          "beforeAbsent": false,
-          "afterAbsent": true
-        },
-        {
-          "title": "Ministerul Energiei nu mai decide menținerea sau demolarea construcțiilor",
-          "text": "Art. 22¹, prin care Ministerul Energiei decidea menținerea sau desființarea construcțiilor pe baza documentației depuse chiar de inițiator, a fost scos.",
+          "title": "Nu mai există legalizarea ulterioară a construcțiilor",
+          "text": "Inițial, art. 22¹ lăsa Ministerul Energiei să decidă, pe documentația inițiatorului, menținerea construcțiilor deja realizate, o legalizare ulterioară. Acum articolul a fost scos.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 22¹",
@@ -96,121 +91,143 @@
           "afterAbsent": true
         },
         {
-          "title": "Fără tarif și la scoaterea definitivă a terenurilor agricole",
-          "text": "Art. 4 alin. (6): scutirea de plata tarifului la Fondul de ameliorare a fondului funciar se aplica doar la scoaterea temporară; acum acoperă și scoaterea definitivă a terenurilor agricole.",
+          "title": "Autorizația anulată nu mai e reemisă obligatoriu",
+          "text": "Inițial, art. 22 alin. (6¹) obliga autoritatea să emită în 5 zile o nouă autorizație dacă cea existentă era suspendată sau încetată din orice cauză, inclusiv prin instanță. Acum e scos.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 22 alin. (6¹)",
+          "before": "În situația în care autorizația de construire este suspendată sau își încetează efectele din oricare cauze, înainte de finalizarea tuturor lucrărilor proiectului, autoritatea competentă are obligația de a elibera, la solicitarea beneficiarului",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Proiecte permise în zonele prioritare pentru biodiversitate",
+          "text": "Nou la art. 23 alin. (1¹): prin derogare de la art. 40⁶ din OUG 57/2007, proiectele de gaze sunt permise în zonele prioritare pentru biodiversitate, în interiorul și în afara ariilor protejate.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 23 alin. (1¹)",
+          "before": null,
+          "after": "dezvoltarea proiectelor de importanță națională în domeniul gazelor naturale este permisă în zonele prioritare pentru biodiversitate",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Scoatere definitivă din agricultură, fără tarif",
+          "text": "La art. 4 alin. (6), scutirea de tariful la Fondul de ameliorare a fondului funciar acoperea inițial doar scoaterea temporară din circuitul agricol; acum o acoperă și pe cea definitivă.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 4 alin. (6)",
-          "before": "Scoaterea temporară a terenurilor din circuitul agricol se realizează prin efectul prezentei legi, fără plata tarifului la Fondul de ameliorare a fondului funciar",
-          "after": "Scoaterea temporară/definitivă a terenurilor din circuitul agricol se realizează prin efectul prezentei legi, fără plata tarifului la Fondul de ameliorare a fondului funciar",
+          "before": "(6) Scoaterea temporară a terenurilor din circuitul agricol se realizează prin efectul prezentei legi, fără plata tarifului la Fondul de ameliorare a fondului funciar",
+          "after": "(6) Scoaterea temporară/definitivă a terenurilor din circuitul agricol se realizează prin efectul prezentei legi, fără plata tarifului la Fondul de ameliorare a fondului funciar",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Scoaterea definitivă a pădurilor, limitată la instalațiile de suprafață",
-          "text": "Art. 3 alin. (2¹): inițial, pădurile statului și ale UAT din tot culoarul de lucru ieșeau definitiv și gratuit din fondul forestier; acum doar perimetrele instalațiilor de suprafață, fără mențiunea de gratuitate.",
-          "effect": "mai_bine",
+          "title": "Noile reguli se aplică și procedurilor în curs",
+          "text": "Nou, art. II: legea se aplică și avizărilor și aprobărilor aflate în curs când intră în vigoare, deci noile derogări ajung și la proiectele deja în procedură.",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. 3 alin. (2¹)",
-          "before": "din culoarul de lucru pentru realizarea lucrărilor specifice proiectelor de importanță națională în domeniul gazelor naturale se face cu titlu gratuit atât pe toată durata de realizare a lucrărilor",
-          "after": "aferente perimetrelor instalațiilor de suprafață specifice proiectelor de importanță națională în domeniul gazelor naturale se scot definitiv din fondul forestier național în temeiul art.40 alin.(1) lit.a) și alin.(2) din Legea nr.331/2024",
-          "beforeAbsent": false,
+          "article": "art. II",
+          "before": null,
+          "after": "Prevederile prezentei legi se aplică și procedurilor aflate în curs de avizare sau aprobare la data intrării în vigoare a acesteia.",
+          "beforeAbsent": true,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Guvernul declară prin HG proiectele de importanță națională, fără criterii sau consultare publică",
+            "text": "Depozitele, sondele, instalațiile tehnologice și clădirile primesc aceleași derogări ca gazoductele",
             "major": true,
-            "article": "art. 1 alin. (3)"
+            "article": "art. 1 alin. (2), art. 2 alin. (1) lit. d), h), k), l)"
           },
           {
-            "text": "Regimul derogatoriu se extinde la depozitele de înmagazinare, inclusiv ale operatorilor privați",
+            "text": "Guvernul declară prin HG proiectele de utilitate publică, fără niciun criteriu în lege",
             "major": true,
-            "article": "art. 1 alin. (2)"
+            "article": "art. 1 alin. (3), art. 2 alin. (1) lit. m)"
           },
           {
-            "text": "„Lucrările” includ operarea și exploatarea, deci derogările acoperă toată viața instalațiilor",
-            "major": true,
-            "article": "art. 2 alin. (1) lit. k)"
-          },
-          {
-            "text": "Proiectele sunt permise în zonele prioritare pentru biodiversitate, în și în afara ariilor protejate",
+            "text": "Proiecte de gaze permise în zonele prioritare pentru biodiversitate, inclusiv în arii protejate",
             "major": true,
             "article": "art. 23 alin. (1¹)"
           },
           {
-            "text": "Proiectele sunt considerate prin lege de siguranță și securitate națională pentru ariile protejate",
+            "text": "Terenuri agricole scoase definitiv prin listă HG, fără aviz agricol și fără tarif",
             "major": true,
-            "article": "art. 2 alin. (1) lit. m)"
+            "article": "art. 4 alin. (1) și (6)"
           },
           {
-            "text": "Pădurile statului și ale UAT sunt ocupate gratuit pe toată durata existenței instalațiilor",
-            "major": true,
-            "article": "art. 3 alin. (1)"
-          },
-          {
-            "text": "Pădurile de sub instalații ies definitiv din fondul forestier; compensațiile silvice rămân neclare",
+            "text": "Pădurile publice de sub instalațiile de suprafață se scot definitiv din fondul forestier",
             "major": true,
             "article": "art. 3 alin. (2¹)"
           },
           {
-            "text": "Terenurile agricole din extravilan ies din circuitul agricol prin lege, fără avizul organelor agricole",
+            "text": "Pădurile publice se ocupă gratuit pe toată durata existenței conductelor și sondelor",
             "major": true,
-            "article": "art. 4 alin. (1)"
+            "article": "art. 3 alin. (1)"
           },
           {
-            "text": "Scoaterea temporară și definitivă a terenurilor agricole, fără tarif la Fondul de ameliorare",
-            "major": true,
-            "article": "art. 4 alin. (6)"
-          },
-          {
-            "text": "Avizele și autorizațiile rămân valabile până la recepție, indiferent de data emiterii",
-            "major": false,
-            "article": "art. 22 alin. (6)"
-          },
-          {
-            "text": "Autorizație nouă pe aceeași documentație, fără certificat de urbanism și avize noi",
-            "major": false,
-            "article": "art. 22 alin. (8)"
-          },
-          {
-            "text": "Noile reguli se aplică și procedurilor de avizare sau aprobare aflate în curs",
-            "major": false,
-            "article": "Art. II"
-          },
-          {
-            "text": "Acordul proprietarului de pădure privată e doar înscris sub semnătură privată, prin derogare",
-            "major": false,
-            "article": "art. 3 alin. (4)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Proprietarii afectați, inclusiv de operare și exploatare, au dreptul la indemnizații și despăgubiri",
-            "major": true,
-            "article": "art. 2 alin. (1) lit. l)"
-          },
-          {
-            "text": "Indemnizațiile pentru limitarea folosinței se stabilesc prin rapoarte ale evaluatorilor autorizați",
-            "major": true,
-            "article": "art. 8 alin. (2)"
-          },
-          {
-            "text": "Inițiatorul plătește chiria și pierderea de creștere pentru pădurile private ocupate",
+            "text": "Chiria pădurilor private nu se mai stabilește prin înțelegere cu proprietarul",
             "major": true,
             "article": "art. 3 alin. (3)"
           },
           {
-            "text": "Avizul se reconfirmă dacă se schimbă regimul de protecție al zonei",
+            "text": "Indemnizațiile nu mai sunt lunare și acoperă doar limitările din timpul lucrărilor",
+            "major": true,
+            "article": "art. 8 alin. (1) lit. a) și (2)"
+          },
+          {
+            "text": "Autorizarea nu mai cere respectarea regulilor generale privind autorizarea construcțiilor",
+            "major": true,
+            "article": "art. 22 alin. (4) lit. b)"
+          },
+          {
+            "text": "Noile reguli se aplică și avizărilor și aprobărilor aflate deja în curs",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Avizele și acordul de mediu rămân valabile până la recepție, indiferent de dată",
+            "major": false,
+            "article": "art. 22 alin. (6)"
+          },
+          {
+            "text": "Nouă autorizație pe aceeași documentație, fără avize noi, chiar la schimbarea de temă",
             "major": false,
             "article": "art. 22 alin. (8)"
           },
           {
-            "text": "Predarea terenului forestier se face în prezența Gărzii Forestiere",
+            "text": "Dispare condiția de a începe lucrările în 12 luni",
             "major": false,
-            "article": "art. 3 alin. (13)"
+            "article": "art. 22 alin. (4) lit. e)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Nu există interdicție generală de suspendare a lucrărilor în instanță",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Autoritatea nu mai e obligată să reemită în 5 zile autorizația căzută",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Nu mai există legalizare ulterioară a construcțiilor prin decizie a ministerului",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Reconfirmarea avizului dacă s-a schimbat regimul de protecție al zonei",
+            "major": false,
+            "article": "art. 22 alin. (8)"
+          },
+          {
+            "text": "Indemnizațiile se stabilesc pe baza rapoartelor unor evaluatori autorizați",
+            "major": false,
+            "article": "art. 8 alin. (2)"
           }
         ],
         "partial": false
@@ -218,136 +235,141 @@
       "diff": {
         "added": 27,
         "removed": 32,
-        "same": 0.29
+        "same": 0.47
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:50:36.982Z"
+      "schema": 4,
+      "basis": {
+        "a": "2452924bd625ab0c",
+        "b": "e942ce32f6d07286",
+        "findings": "5b6a1c2d819a5bd2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:13:55.238Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adăugat redistribuirea economiilor din proiectele de rețele de gaze finanțate prin OUG 9/2025",
-      "summary": "Nucleul proiectului e același: derogări largi pentru păduri, terenuri agricole și zone de biodiversitate. Acum legea permite și mutarea banilor economisiți din proiectele de rețele de gaze către alți beneficiari, cu aprobarea ministerului.",
+      "headline": "Camera a adăugat: economiile din proiectele de rețele de gaze pot merge la alți beneficiari",
+      "summary": "Camera a adăugat un articol care permite ca banii rămași din proiectele de rețele de gaze să meargă la alți beneficiari, cu aprobarea ministerului și fără criterii de alegere. Derogările pentru păduri, terenuri agricole și biodiversitate au rămas neschimbate.",
       "changes": [
         {
-          "title": "Banii economisiți pot fi mutați la alți beneficiari",
-          "text": "Art. III nou completează OUG 9/2025. Economiile din proiectele de extindere și conversie a rețelelor de gaze pot fi redistribuite altor beneficiari, ca să-și termine proiectele. Textul nu dă criterii de selecție.",
+          "title": "Banii rămași din proiecte pot ajunge la alții",
+          "text": "Art. III nou completează OUG nr. 9/2025: economiile din proiectele de rețele de gaze din anexă pot fi date altor beneficiari, socotite și pe cheltuieli doar estimate a fi decontate.",
           "effect": "neutru",
           "major": true,
-          "article": "art. III",
+          "article": "art. III (art. I alin. (4¹) din OUG nr. 9/2025)",
           "before": null,
           "after": "Economiile rezultate în urma implementării proiectelor prevăzute în anexă, determinate ca diferență între valoarea finanțării aprobate și valoarea cheltuielilor eligibile efectiv realizate și cele estimate a fi decontate, pot fi redistribuite către alți beneficiari",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Ministerul aprobă realocarea prin act adițional",
-          "text": "Art. III: Ministerul Investițiilor și Proiectelor Europene aprobă realocarea, la cererea beneficiarilor, în limita bugetului deja stabilit. Nu se adaugă cheltuieli noi.",
+          "title": "Ministerul aprobă mutarea banilor, la cererea beneficiarilor",
+          "text": "Alocarea o aprobă Ministerul Investițiilor și Proiectelor Europene prin act adițional, la cerere, fără criterii de alegere, dar în limita anvelopei financiare deja stabilite.",
           "effect": "neutru",
           "major": false,
-          "article": "art. III",
+          "article": "art. III (art. I alin. (4¹) din OUG nr. 9/2025)",
           "before": null,
           "after": "Alocarea economicilor către alți beneficiari se aprobă de către Ministerul Investițiilor și Proiectelor Europene prin act adițional la contractele de finanțare, la solicitarea beneficiarilor, în limita anvelopei financiare de la art. 1 alin. (2).",
           "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Legea modifică acum și OUG 9/2025",
-          "text": "Titlul legii s-a extins: legea completează acum și OUG 9/2025 privind finanțarea rețelelor de gaze. Prevederea e adăugată într-o lege despre alt subiect.",
-          "effect": "neutru",
-          "major": false,
-          "article": null,
-          "before": "LEGE pentru modificarea și completarea Legii nr.185/2016 privind unele măsuri necesare pentru implementarea proiectelor de importanță națională în domeniul gazelor naturale",
-          "after": "precum și privind completarea Ordonanței de urgență a Guvernului nr. 9/2025 pentru reglementarea unor măsuri referitoare la unele proiecte de extindere și schimbare a destinației",
-          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Guvernul declară proiectele de importanță națională prin HG, fără criterii sau consultare",
-            "major": true,
-            "article": "art. I pct. 1 (art. 1 alin. (3))"
-          },
-          {
-            "text": "Regimul derogatoriu se extinde la depozitele de înmagazinare, inclusiv ale operatorilor privați",
-            "major": true,
-            "article": "art. I pct. 1 (art. 1 alin. (2))"
-          },
-          {
-            "text": "«Lucrările» includ operarea și exploatarea, deci derogările acoperă toată viața instalațiilor",
-            "major": true,
-            "article": "art. I pct. 2 (art. 2 lit. k))"
-          },
-          {
-            "text": "Toate proiectele sunt declarate prin lege de siguranță și securitate națională",
-            "major": true,
-            "article": "art. I pct. 2 (art. 2 lit. m))"
-          },
-          {
-            "text": "Proiecte permise în zone prioritare pentru biodiversitate, fără evaluare sau compensare în text",
+            "text": "Proiectele de gaze permise în zonele prioritare pentru biodiversitate, fără alternative sau compensări",
             "major": true,
             "article": "art. I pct. 12 (art. 23 alin. (1¹))"
           },
           {
-            "text": "Pădurile statului și ale UAT ocupate gratuit pe toată durata existenței instalațiilor",
-            "major": true,
-            "article": "art. I pct. 3 (art. 3 alin. (1))"
-          },
-          {
-            "text": "Terenuri forestiere publice și private ale UAT scoase definitiv din fondul forestier",
+            "text": "Pădurile publice de sub instalațiile de suprafață ies definitiv din fondul forestier, prin lege",
             "major": true,
             "article": "art. I pct. 4 (art. 3 alin. (2¹))"
           },
           {
-            "text": "Terenuri agricole scoase din circuit fără avizul organelor agricole și fără tarif",
+            "text": "Pădurile publice ocupate gratuit cât există conductele, instalațiile de înmagazinare și sondele",
+            "major": true,
+            "article": "art. I pct. 3 (art. 3 alin. (1))"
+          },
+          {
+            "text": "Terenuri agricole scoase definitiv din circuit fără avizul organelor agricole și fără tarif",
             "major": true,
             "article": "art. I pct. 7 (art. 4 alin. (1) și (6))"
           },
           {
-            "text": "Indemnizațiile acoperă doar limitarea folosinței pe durata efectuării lucrărilor",
+            "text": "Guvernul declară prin HG proiectele de importanță națională și utilitate publică, fără criterii",
             "major": true,
-            "article": "art. I pct. 8 (art. 8 alin. (1) lit. a))"
+            "article": "art. I pct. 1–2 (art. 1 alin. (3), art. 2 lit. m))"
           },
           {
-            "text": "Noile reguli se aplică și procedurilor de avizare aflate deja în curs",
+            "text": "Derogările se extind la depozite subterane, sonde, instalații tehnologice și clădiri",
             "major": true,
-            "article": "art. II"
+            "article": "art. I pct. 1–2 (art. 1 alin. (2), art. 2 lit. d), h), k), l))"
           },
           {
-            "text": "Redistribuirea economiilor se face fără criterii de selecție a beneficiarilor",
+            "text": "Indemnizațiile nu mai sunt lunare și acoperă doar limitările din timpul lucrărilor",
             "major": true,
-            "article": "art. III"
+            "article": "art. I pct. 8 (art. 8 alin. (1) lit. a) și (2))"
           },
           {
-            "text": "Lipsește o estimare a veniturilor pierdute din tarife și chirii",
-            "major": false,
-            "article": "art. I pct. 7 (art. 4 alin. (6))"
-          },
-          {
-            "text": "Autorizație nouă de construire fără certificat de urbanism și fără avize noi",
-            "major": false,
-            "article": "art. I pct. 11 (art. 22 alin. (8))"
-          },
-          {
-            "text": "Avizele și autorizațiile rămân valabile până la finalizarea lucrărilor, indiferent de emitere",
-            "major": false,
-            "article": "art. I pct. 10 (art. 22 alin. (6))"
-          }
-        ],
-        "good": [
-          {
-            "text": "Proprietarii privați de păduri primesc chirie și despăgubire pentru pierderea de creștere",
+            "text": "Chiria pădurilor private nu se mai stabilește prin înțelegere cu proprietarul",
             "major": true,
             "article": "art. I pct. 5 (art. 3 alin. (3))"
           },
           {
-            "text": "Economiile pot finaliza proiecte de rețele de gaze, fără depășirea bugetului aprobat",
+            "text": "Ministerul redistribuie economiile fără criterii de alegere a beneficiarilor, inclusiv pe estimări",
             "major": true,
             "article": "art. III"
+          },
+          {
+            "text": "Terenurile scoase definitiv nu au regim de redare; neclar dacă se datorează garanția",
+            "major": false,
+            "article": "art. I pct. 7 (art. 4 alin. (4)–(6))"
+          },
+          {
+            "text": "Avizele, inclusiv de mediu, rămân valabile până la recepția finală, oricât de vechi",
+            "major": false,
+            "article": "art. I pct. 10 (art. 22 alin. (6))"
+          },
+          {
+            "text": "Dispare condiția ca lucrările să înceapă în 12 luni",
+            "major": false,
+            "article": "art. I pct. 9 (art. 22 alin. (4) lit. e))"
+          },
+          {
+            "text": "Text contradictoriu: avize emise după intrarea în vigoare, dar valabile indiferent de data emiterii",
+            "major": false,
+            "article": "art. I pct. 10 (art. 22 alin. (6))"
+          },
+          {
+            "text": "Autorizație nouă pe aceeași documentație, fără certificat de urbanism și avize noi",
+            "major": false,
+            "article": "art. I pct. 11 (art. 22 alin. (8))"
+          },
+          {
+            "text": "Noile derogări se aplică și procedurilor de avizare deja în curs",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Prevedere despre alt act, OUG nr. 9/2025, adăugată abia la Cameră",
+            "major": false,
+            "article": "art. III"
+          }
+        ],
+        "good": [
+          {
+            "text": "Economiile rămase pot termina alte proiecte de rețele de gaze, fără bani în plus",
+            "major": true,
+            "article": "art. III"
+          },
+          {
+            "text": "Chiria și pierderea de creștere pentru pădurile private rămân datorate și se consemnează",
+            "major": true,
+            "article": "art. I pct. 5 (art. 3 alin. (3))"
           },
           {
             "text": "Indemnizațiile se stabilesc pe baza rapoartelor unor evaluatori autorizați",
@@ -355,14 +377,9 @@
             "article": "art. I pct. 8 (art. 8 alin. (2))"
           },
           {
-            "text": "Avizul trebuie reconfirmat dacă s-a schimbat regimul de protecție al zonei",
+            "text": "Avizul trebuie reconfirmat dacă se schimbă regimul de protecție al zonei",
             "major": false,
             "article": "art. I pct. 11 (art. 22 alin. (8))"
-          },
-          {
-            "text": "Predarea terenului forestier se face în prezența Gărzii Forestiere",
-            "major": false,
-            "article": "art. I pct. 6 (art. 3 alin. (13))"
           }
         ],
         "partial": false
@@ -374,7 +391,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-17T09:22:00.984Z"
+      "basis": {
+        "a": "e942ce32f6d07286",
+        "b": "c09e45d3f398bb44",
+        "findings": "6de90e4e1fe5c02b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:16:07.267Z"
     }
   ]
 }

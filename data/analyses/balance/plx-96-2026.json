@@ -1,57 +1,69 @@
 {
   "slug": "plx-96-2026",
   "billId": "Pl-x 96/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:44:22.489Z",
-  "inputHash": "5236806a8a18",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T15:47:25.088Z",
+  "inputHash": "75809d4108ca",
   "riskScore": 2,
-  "summary": "O lege mică, cu un scop echitabil pentru viceprimari, dar redactată neglijent: o trimitere vagă și o mențiune greșită despre Revisal.",
+  "input": {
+    "textChars": 1064,
+    "memoChars": 1921,
+    "baseline": {
+      "file": "data/baseline/plx-96-2026.json",
+      "key": "e88c28f81147cf1f",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O inițiativă cu scop legitim, dar cu beneficiul principal deja în lege și cu două completări care creează neclarități.",
   "good": [
     {
-      "text": "Anii de mandat ca viceprimar contează ca vechime în muncă, la fel ca la primari și președinții sau vicepreședinții de consilii județene. Se elimină o diferență greu de justificat între aleși.",
-      "article": "art. unic (art. 152 alin. (9))",
+      "text": "Recunoaște mandatul viceprimarului ca vechime în muncă și în specialitatea studiilor, protejând continuitatea carierei; dreptul există însă deja, deci nu este un beneficiu nou.",
+      "article": "art. unic, alin. (9) propus",
       "quote": "Durata mandatului viceprimarului constituie vechime în muncă și în specialitatea studiilor absolvite",
+      "lawQuote": "Durata mandatului viceprimarului constituie vechime în muncă și în specialitatea studiilor absolvite.",
       "weight": 2
-    },
-    {
-      "text": "Cine revine în profesia sa după mandat nu pierde anii de vechime în specialitate, de care are nevoie pentru posturi sau trepte profesionale.",
-      "article": "art. unic (art. 152 alin. (9))",
-      "quote": "vechime în muncă și în specialitatea studiilor absolvite, în aceleași condiții ca pentru primari",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Cere ca mandatul să fie trecut în registrul salariaților (Revisal), deși viceprimarul nu are contract de muncă, ci o funcție de demnitate publică. Pot apărea confuzii și înregistrări greșite.",
-      "article": "art. unic (art. 152 alin. (9))",
+      "text": "Impune înscrierea mandatului ales în registrul salariaților, fără să reglementeze procedura pentru acest mandat, responsabilul sau termenul; obligația riscă să fie aplicată diferit ori să rămână neexecutată.",
+      "article": "art. unic, alin. (9) propus",
       "quote": "și se înregistrează în Registrul general de evidență a salariaților (Revisal), conform legii.",
+      "lawQuote": "Viceprimarul este ales, prin vot secret, cu majoritate absolută, din rândul membrilor consiliului local, la propunerea primarului sau a consilierilor locali.",
       "weight": 2
     },
     {
-      "text": "Spune „în aceleași condiții ca pentru primari”, dar nu arată unde sunt scrise acele condiții. Fiecare primărie poate înțelege altceva, deci aplicarea poate diferi de la un loc la altul.",
-      "article": "art. unic (art. 152 alin. (9))",
+      "text": "Trimite la condițiile aplicabile altor funcții fără să identifice regulile respective; adaugă incertitudine unui drept deja recunoscut expres și poate provoca dispute privind calcularea vechimii.",
+      "article": "art. unic, alin. (9) propus",
       "quote": "în aceleași condiții ca pentru primari, președinți și vicepreședinți de consilii județene",
+      "lawQuote": "Durata mandatului viceprimarului constituie vechime în muncă și în specialitatea studiilor absolvite.",
       "weight": 2
     },
     {
-      "text": "Regula este adăugată separat, fără legătură cu prevederea existentă pentru primari. Pot rezulta două reguli paralele pe același subiect, care se pot contrazice la modificări viitoare.",
-      "article": "art. unic (partea introductivă)",
+      "text": "Introduce încă un alineat (9), deși acesta există și recunoaște aceeași vechime; dublează numerotarea și regula, fără beneficiu nou, și creează confuzie la citarea și aplicarea articolului.",
+      "article": "art. unic, dispoziția de completare a art. 152",
       "quote": "La articolul 152, după alineatul (8) se introduce un alineat nou, alin. (9), cu următorul cuprins:",
+      "lawQuote": "(9) Durata mandatului viceprimarului constituie vechime în muncă și în specialitatea studiilor absolvite.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Scoateți mențiunea despre Revisal și înlocuiți „în aceleași condiții ca pentru primari” cu trimiterea exactă la articolul care reglementează vechimea primarilor, eventual extins și la viceprimari.",
+    "text": "Eliminați completarea propusă la art. 152: dreptul la vechime rămâne garantat de alineatul existent, iar obligația neclară privind registrul și trimiterea vagă dispar.",
     "removes": [
       0,
-      1
+      1,
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1
+    "scoreAfter": 0
   },
   "quotes": {
-    "checked": 5,
-    "verified": 5
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

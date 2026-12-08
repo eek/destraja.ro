@@ -1,52 +1,63 @@
 {
   "slug": "plx-42-2026",
   "billId": "PL-x 42/2026",
-  "updatedAt": "2026-10-29T13:57:28.780Z",
+  "updatedAt": "2026-11-30T21:17:35.147Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L509FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Statul trebuie să numere, să analizeze și să prevină uciderile de femei",
-      "summaryTlDr": "O lege utilă, susținută de aproape toate partidele: face din femicid o categorie pe care statul trebuie să o măsoare, să o analizeze și să o prevină. Problemele sunt tehnice și țin de circuitul datelor spre ORAPO, garanțiile GDPR și finanțare. Nu am găsit capcane în textul analizat.",
+      "plainTitle": "Uciderea partenerului devine omor calificat, iar statul începe să numere femicidele",
+      "summaryTlDr": "Lege utilă, deja în vigoare ca Legea 53/2026. Uciderea unui (fost) partener din control sau din răzbunare poate aduce detențiune pe viață, iar statul e obligat să numere și să analizeze femicidele. Problemele țin de redactare și de protecția datelor, nu de fond.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/40/2/se21.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Legea anti-femicid: statistici oficiale despre femeile ucise și evaluarea riscului pentru victime",
-      "summaryTlDr": "Lege utilă și în mare parte tehnică. Obligă statul să numere și să analizeze uciderile de femei și să evalueze riscul în dosarele de violență, iar în textul analizat nu apar sancțiuni noi pentru cetățeni. Problemele țin de redactare și de protecția datelor, nu de fond.",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Legea femicidului: pedepse mai mari pentru violența în cuplu și o evidență reală a omorurilor de femei",
+      "summaryTlDr": "Lege utilă și deja în vigoare (Legea nr. 53/2026, din 26.04.2026). Uciderea partenerei devine omor calificat, violența în familie se urmărește din oficiu, iar statul e obligat să numere femicidele și să evalueze riscul. Problemele sunt tehnice, dar reale: agravante care se cumulează pentru aceeași împrejurare, criteriul vag al «controlului» și date penale date unui laborator de cercetare fără garanții scrise în lege.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
+        "agy": 5,
+        "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl042_cd042_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Femei ucise: date oficiale, rapoarte anuale și evaluarea riscului",
-      "summaryTlDr": "Lege utilă: obligă poliția, parchetele, Ministerul Justiției și medicina legală să numere și să publice anual cazurile de femei ucise, astfel încât prevenirea să pornească de la date. Partea vizibilă nu creează infracțiuni noi. Are însă greșeli de tehnică legislativă și nu dă garanții pentru prelucrarea datelor despre condamnări.",
+      "plainTitle": "Legea femicidului: pedepse mai aspre pentru violența în cuplu, date centralizate și evaluarea riscului",
+      "summaryTlDr": "Este o lege de protecție, utilă și în mare parte bine țintită: crește pedepsele pentru violența din cuplu, elimină plângerea prealabilă la viol și obligă statul să numere și să analizeze femicidele. Problemele sunt de redactare și de garanții: o agravantă cu final deschis care poate duce la detențiune pe viață, un posibil cumul de agravante la soți și o prelucrare de date penale fără garanții clare.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,271 +65,257 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Femicidul e definit acum prin infracțiuni violente concrete, nu prin practici vătămătoare vagi",
-      "summary": "Acum femicidul înseamnă uciderea unei femei sau moartea ei după loviri ori alte infracțiuni violente, iar rapoartele acoperă și violența din afara familiei. Senatul a introdus însă o trimitere greșită în definiția tentativei.",
+      "headline": "Vătămarea din culpă a unei rude nu mai e urmărită obligatoriu din oficiu; pedepsele rămân",
+      "summary": "Agravantele pentru omorul și violența în cuplu rămân aceleași. Acum vătămarea din culpă a unei rude nu mai e urmărită automat, femicidul e definit prin infracțiuni violente, iar rapoartele cuprind și violența asupra femeilor din afara familiei.",
       "changes": [
         {
-          "title": "Femicidul, legat acum de infracțiuni violente concrete",
-          "text": "Inițial, femicid era și moartea după „practici care cauzează vătămări femeilor”. Acum, art. 1 alin. (3) lit. a) leagă decesul de loviri cauzatoare de moarte sau de alte infracțiuni violente.",
+          "title": "Rănirea rudei din culpă nu mai e urmărită automat",
+          "text": "Art. 199: inițial, vătămarea din culpă a unui membru de familie (art. 196) se urmărea obligatoriu din oficiu. Acum urmărirea din oficiu e doar posibilă, deci un accident între rude nu mai duce obligatoriu la acuzare.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 1 alin. (3) lit. a)",
+          "article": "art. II pct. 7 (art. 199 alin. (2)–(3) C.pen.)",
+          "before": "(2) În cazul infracțiunilor prevăzute în art. 193 și art. 196 săvârșite asupra unui membru de familie sau în condițiile prevăzute de art. 195¹, acțiunea penală se pune în mișcare din oficiu.",
+          "after": "(3) În cazul infracțiunii prevăzute la art.196 săvârșite asupra unui membru de familie acțiunea penală poate fi pusă în mișcare și din oficiu.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Femicidul, definit prin infracțiuni violente, nu prin «practici»",
+          "text": "Art. 1: inițial era femicid și moartea unei femei din «practici care cauzează vătămări». Acum e moartea în urma lovirilor cauzatoare de moarte sau a altor infracțiuni cu violență; fetele sub 18 ani sunt incluse.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. I, art. 1 alin. (3)–(6)",
           "before": "„femicidul” înseamnă uciderea cu intenție a unei femei sau moartea unei femei ca urmare a unor practici care cauzează vătămări femeilor",
-          "after": "femicidul este aciderea cu intenție a unei femei, precum și moartea unei femei, survenită ca urmare a lovirilor sau vătămârilor cauzatoare de moarte ori a altor infracțiuni săvârșite cu violență",
+          "after": "a) femicidul este aciderea cu intenție a unei femei, precum și moartea unei femei, survenită ca urmare a lovirilor sau vătămârilor cauzatoare de moarte ori a altor infracțiuni săvârșite cu violență",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Tentativa de femicid trimite acum la un alineat greșit",
-          "text": "Inițial, tentativa trimitea corect la femicidul intim și non-intim. Acum art. 1 alin. (4) trimite la alin. (2), care are doar principii. Art. 2 alin. (3) trimite tot la alin. (2).",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "art. 1 alin. (4)",
-          "before": "hotărârea de a acționa astfel cum prevede alin. (2) lit. a) și b)",
-          "after": "hotărârea de a acționa potrivit dispozițiilor alin.(2) lit.b) și c)",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Rapoartele acoperă și violența asupra femeilor din afara familiei",
-          "text": "Art. 2 alin. (4) cere date și despre decesele femeilor după infracțiuni din orice context, nu doar din familie. Raportul îl fac acum Ministerul Public și MJ, cu sprijinul MAI. Similar la alin. (6).",
+          "title": "Statistici și despre violența asupra femeilor din afara familiei",
+          "text": "Art. 2 alin. (4) și (6): raportul anual îl fac Ministerul Public și Ministerul Justiției, cu sprijinul MAI, și cuprinde și faptele violente asupra femeilor în orice context, nu doar violența domestică.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. 2 alin. (4) și (6)",
-          "before": "alte infracțiuni urmate de moartea victimei săvârșite în cadrul violenței domestice, inclusiv tentativele la acestea",
-          "after": "alte infracțiuni urmate de moartea victimei săvârșite în cadrul violenței domestice sau asupra unei femei în orice alt context, inclusiv tentativele la acestea",
+          "article": "art. I, art. 2 alin. (4)–(6)",
+          "before": "precum și pentru alte infracțiuni urmate de moartea victimei săvârșite în cadrul violenței domestice, inclusiv tentativele la acestea.",
+          "after": "precum și pentru alte infracțiuni urmate de moartea victimei săvârșite în cadrul violenței domestice sau asupra unei femei în orice alt context, inclusiv tentativele la acestea.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Fetele sub 18 ani, incluse explicit în definiții",
-          "text": "Inițial, fetele apăreau doar în unele definiții. Acum art. 1 alin. (6) prevede că „femei” include și fetele sub 18 ani, deci și în definiția generală.",
+          "title": "Colectarea datelor începe la 1 octombrie 2026",
+          "text": "Inițial, colectarea datelor începea la 1 ianuarie al anului de după intrarea în vigoare. Acum are dată fixă, 1 octombrie 2026, iar art. IV repetă termenul de 90 de zile pentru ordinele comune.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. IV alin. (1)",
+          "before": "(11) Colectarea datelor prevăzută în prezentul articol începe la data de 1 ianuarie a anului următor intrării în vigoare a prezentei legi.",
+          "after": "(1) Colectarea datelor prevăzută la art.2 al art.I se va pune în aplicare la data de 1 octombrie 2026.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Bani pentru proiecte educaționale contra violenței asupra femeilor",
+          "text": "Art. 5 alin. (3): Ministerul Educației trebuie să identifice linii de finanțare pentru proiecte de educație, formare și conștientizare despre egalitatea de gen și prevenirea violenței asupra femeilor.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. 1 alin. (6)",
+          "article": "art. I, art. 5 alin. (3)",
           "before": null,
-          "after": "Termenul „femei” include și fetele sub 18 ani.",
+          "after": "Ministerul Educației și Cercetării identifică linii de finanțare dedicate proiectelor educaționale, de formare și conștientizare publică, care să sprijine înțelegerea și aplicarea principiilor privind egalitatea de gen",
           "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Femicidul non-intim trimite la traficul din Codul penal",
-          "text": "Art. 1 alin. (3) lit. c) pct. (iv) nu mai vorbește generic de trafic de ființe umane, ci trimite la infracțiunile din Codul penal. Se precizează și că autorul nu e membru de familie.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 1 alin. (3) lit. c)",
-          "before": "într-un context de exploatare sexuală, de trafic de ființe umane sau de trecere ilegală a frontierei sau în orice situație de trafic de migranți",
-          "after": "de trafic și exploatare a persoanelor vulnerabile astfel cum sunt prevăzute infracțiunile în Partea specială - Titlul I - Capitolul VII „Traficul și exploatarea persoanelor vulnerabile” din Legea nr.286/2009 privind Codul penal",
-          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Definiția femicidului e foarte largă: bună pentru statistică, nu pentru încadrarea penală",
+            "text": "Aceeași relație de cuplu majorează pedeapsa de două ori, inclusiv la omor",
             "major": true,
-            "article": "art. 1 alin. (3) lit. a)"
+            "article": "art. II pct. 2, 6, 7 (art. 189 lit. j), 195¹, 199 C.pen.)"
           },
           {
-            "text": "ORAPO prelucrează date despre condamnări fără garanții sau termene de păstrare stabilite",
+            "text": "Majorare pentru violență «în prezența unui minor», chiar și copil străin",
             "major": true,
-            "article": "art. 3 alin. (3)"
+            "article": "art. II pct. 6 (art. 195¹ alin. (2) C.pen.)"
           },
           {
-            "text": "Majorările din art. 195¹ și art. 199 se pot cumula pentru soți",
+            "text": "Lovirea în familie se urmărește obligatoriu; victima nu mai poate opri procesul",
             "major": true,
-            "article": "art. II pct. 6 și 7"
+            "article": "art. II pct. 7 (art. 199 alin. (2) C.pen.)"
           },
           {
-            "text": "Femicidul intim cuprinde orice ucidere în familie, cu listă deschisă de motive",
-            "major": false,
-            "article": "art. 1 alin. (3) lit. b)"
+            "text": "«Control sau dominație» și «relație asemănătoare celei dintre soți» nu sunt definite",
+            "major": true,
+            "article": "art. II pct. 2, 3, 6, 8 (art. 189, 191, 195¹, 208¹ C.pen.)"
           },
           {
-            "text": "Sinuciderea după violență e femicid, dar nu se spune cine stabilește legătura",
-            "major": false,
-            "article": "art. 1 alin. (3) lit. d)"
+            "text": "Lit. k): clauză deschisă «alte împrejurări», iar averea și vârsta dublează alte agravante",
+            "major": true,
+            "article": "art. II pct. 2 (art. 189 lit. k) C.pen.)"
           },
           {
-            "text": "Analiza post omor nu acoperă sinuciderile femeilor după violență",
+            "text": "Trimiteri greșite: tentativa de femicid trimite la alin. (2), fără litere",
             "major": false,
-            "article": "art. 3 alin. (3)"
-          },
-          {
-            "text": "Trimiteri greșite la art. 1 alin. (2), care cuprinde doar principii",
-            "major": false,
-            "article": "art. 1 alin. (4); art. 2 alin. (3)"
-          },
-          {
-            "text": "„Instanța de executare” nedefinită; lipsesc termenul, forma transmiterii, personalul și bugetul",
-            "major": false,
-            "article": "art. 2 alin. (10)"
-          },
-          {
-            "text": "Data fixă 1 octombrie 2026 pentru colectarea datelor poate fi deja depășită",
-            "major": false,
-            "article": "art. IV alin. (1)"
+            "article": "art. I, art. 1 alin. (4); art. 2 alin. (3)"
           }
         ],
         "good": [
           {
-            "text": "Omor calificat pentru uciderea partenerului, din motive discriminatorii sau după despărțire",
+            "text": "Omor calificat: uciderea partenerului din control, discriminare sau pentru despărțire",
             "major": true,
-            "article": "art. II pct. 2"
+            "article": "art. II pct. 2 (art. 189 lit. j)–l) C.pen.)"
           },
           {
-            "text": "Pedepse majorate pentru fapte asupra partenerului, fostului partener sau în fața unui minor",
+            "text": "Agravantele sunt neutre ca sex și protejează orice victimă",
             "major": true,
-            "article": "art. II pct. 3, 6 și 8"
+            "article": "art. II"
           },
           {
-            "text": "Lovirea unui membru de familie se urmărește obligatoriu din oficiu",
+            "text": "Sunt protejați și foștii parteneri și cei care nu locuiesc împreună",
             "major": true,
-            "article": "art. II pct. 7"
+            "article": "art. II pct. 2, 6, 8 (art. 189 lit. j), 195¹, 208¹ C.pen.)"
           },
           {
-            "text": "Închisoare de la 1 la 5 ani pentru violare de domiciliu cu ordin de protecție",
+            "text": "Violul se urmărește din oficiu, fără plângerea victimei",
             "major": true,
-            "article": "art. II pct. 11"
+            "article": "art. II pct. 9 (art. 218 alin. (5) C.pen.)"
           },
           {
-            "text": "Instanța penală constată nedemnitatea la moștenire a celui condamnat pentru ucidere",
+            "text": "Amenințarea, șantajul și hărțuirea în cuplu, pedepsite cu o pătrime mai mult",
             "major": true,
-            "article": "art. III pct. 2"
+            "article": "art. II pct. 8 (art. 208¹ C.pen.)"
           },
           {
-            "text": "Anchetatorii anunță de îndată autoritățile când victima lasă copii sau dependenți",
-            "major": false,
-            "article": "art. III pct. 1"
+            "text": "Determinarea partenerului la sinucidere, pedepsită cu o pătrime mai mult",
+            "major": true,
+            "article": "art. II pct. 3 (art. 191 alin. (3¹) C.pen.)"
           },
           {
-            "text": "Date compatibile între poliție și justiție, dosar urmărit de la sesizare la hotărâre",
-            "major": false,
-            "article": "art. 2 alin. (3)"
+            "text": "Încălcarea ordinului de protecție prin intrarea în casă: 1–5 ani închisoare",
+            "major": true,
+            "article": "art. II pct. 11 (art. 224 alin. (2¹) C.pen.)"
           },
           {
-            "text": "Rapoarte anuale anonimizate, publicate până la 31 martie",
-            "major": false,
-            "article": "art. 2 alin. (9)"
+            "text": "Vătămarea din culpă a unei rude nu mai e urmărită obligatoriu",
+            "major": true,
+            "article": "art. II pct. 7 (art. 199 alin. (3) C.pen.)"
           },
           {
-            "text": "Rapoartele includ și decesele femeilor după infracțiuni din afara familiei",
-            "major": false,
-            "article": "art. 2 alin. (4) și (6)"
+            "text": "Instanța constată nedemnitatea ucigașului la moștenire, în anumite condiții",
+            "major": true,
+            "article": "art. III pct. 2 (art. 404 alin. (6²) CPP)"
           },
           {
-            "text": "Registru la instanțe privind executarea ordinelor de protecție",
-            "major": false,
-            "article": "art. 2 alin. (10)"
+            "text": "Poliția anunță autoritățile să ocrotească copiii și dependenții victimei decedate",
+            "major": true,
+            "article": "art. III pct. 1 (art. 294² CPP)"
           },
           {
-            "text": "Raport anual ORAPO cu recomandări pentru prevenirea femicidelor",
+            "text": "Definiția femicidului e legată de infracțiuni violente, fetele incluse explicit",
             "major": false,
-            "article": "art. 3"
+            "article": "art. I, art. 1"
           },
           {
-            "text": "Evaluarea riscului devine obligatorie în cauzele penale de violență împotriva femeilor",
+            "text": "Date și rapoarte anuale publice, anonimizate, despre femicid și violența domestică",
             "major": false,
-            "article": "art. 4"
+            "article": "art. I, art. 2–3"
           },
           {
-            "text": "Fetele sub 18 ani sunt incluse explicit în definiții",
+            "text": "Instrumente obligatorii de evaluare a riscului în dosarele de violență",
             "major": false,
-            "article": "art. 1 alin. (6)"
+            "article": "art. I, art. 4"
           },
           {
-            "text": "Traficul din definiția femicidului non-intim trimite la Codul penal",
+            "text": "Educație despre egalitate de gen și relații non-violente în școli",
             "major": false,
-            "article": "art. 1 alin. (3) lit. c)"
-          },
-          {
-            "text": "Teme despre prevenirea violenței împotriva femeilor în programa școlară și formarea profesorilor",
-            "major": false,
-            "article": "art. 5"
+            "article": "art. I, art. 5"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 76,
-        "removed": 67,
-        "same": 0.13
+        "added": 66,
+        "removed": 52,
+        "same": 0.34
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:54:45.352Z"
+      "schema": 4,
+      "basis": {
+        "a": "1af36f2be755fea5",
+        "b": "bf730a5599b9eeb6",
+        "findings": "8443b583c9c449d1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:41:17.209Z"
     },
     {
       "from": "senat",
       "to": "camera",
-      "direction": "mai_putin_riscant",
-      "headline": "Datele despre victime și agresori se culeg doar din dosare penale și din cele cu ordin de protecție",
-      "summary": "Acum datele despre victime și agresori nu se mai culeg din orice proces civil, ci doar din dosarele penale și din cele cu ordin de protecție. Legea cere explicit respectarea legalității penale și corectează o trimitere greșită, dar extinde femicidul la fapte la care tentativa nu se poate aplica.",
+      "direction": "mai_riscant",
+      "headline": "Agresiunea sexuală simplă poate fi stinsă prin împăcare; omorul calificat are o clauză mai vagă",
+      "summary": "Acum agresiunea sexuală simplă se poate încheia prin împăcare, iar omorul calificat acoperă vag „alte împrejurări de același fel”. Dispar pedepsele mai mari pentru amenințare și hărțuire în cuplu și pentru încălcarea ordinului de protecție prin intrarea în casă.",
       "changes": [
         {
-          "title": "Date personale culese din mai puține procese civile",
-          "text": "Art. 2 alin. (3): datele despre victimă, agresor și copii nu se mai culeg din orice cauză civilă. Se culeg doar din cauzele penale și din cele civile privind ordinul de protecție.",
+          "title": "Agresiunea sexuală simplă se poate stinge prin împăcare",
+          "text": "Inițial art. 219 alin. (5) era abrogat; acum împăcarea înlătură răspunderea pentru agresiunea sexuală simplă, deci victima poate fi presată să oprească procesul.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 6 pct. 9 (art. 219 alin. 5 C.pen.)",
+          "before": "La articolul 219, alineatul (5) se abrogă.",
+          "after": "(5) Pentru fapta prevăzută la alin. (1) împăcarea înlătură răspunderea penală.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Clauză mai vagă la omorul din motive discriminatorii",
+          "text": "La art. 189 lit. k) a dispărut condiția ca motivul să fie văzut de făptuitor drept cauză a inferiorității victimei; lista, inclusiv „avere” și „alte împrejurări de același fel”, devine greu de delimitat.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 6 pct. 2 (art. 189 lit. k C.pen.)",
+          "before": "avere, origine socială, vârstă, dizabilitate, boală sau infecție HIV/SIDA ori pentru alte împrejurări de același fel, considerate de făptuitor drept cauze ale inferiorității unei persoane în raport cu celelalte;",
+          "after": "avere, origine socială, vârstă, dizabilitate, boală sau infecție HIV/SIDA ori pentru alte împrejurări de același fel;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Dispare agravanta de cuplu la amenințare și hărțuire",
+          "text": "Inițial art. 208¹ majora cu o pătrime pedeapsa pentru amenințare, șantaj, hărțuire și lipsire de libertate în cuplu; acum nu mai există, nici posibilitatea urmăririi din oficiu la amenințare și hărțuire.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 208¹ C.pen. (scos)",
+          "before": "Art.208¹.- (1) Dacă faptele prevăzute în prezentul capitol sunt săvârșite asupra unei persoane cu privire la care făptuitorul exercită sau pretinde că este îndreptățit să exercite control sau dominație",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Dispare pedeapsa pentru intrarea în casă interzisă prin ordin",
+          "text": "Inițial art. 224 alin. (2¹) dădea 1–5 ani celui care intra în locuința de care trebuia să stea departe prin ordin de protecție sau altă măsură judiciară; acum prevederea e scoasă.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 224 alin. (2¹)–(2²) C.pen. (scos)",
+          "before": "printr-un ordin de protecție, ordin de protecție provizoriu, ordin european de protecție, printr-o măsură preventivă, măsură educativă sau prin orice altă măsură ori interdicție stabilită printr-o hotărâre judecătorească, pedeapsa este închisoarea de la unu la 5 ani.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Fără majorarea cu o treime la loviri mortale",
+          "text": "Art. 195 pierde majorarea cu o treime când victima e minoră sau în grija făptuitorului, fapta e în public ori cu armă. Se cumulează mai puține agravante, dar și protecția acestor victime scade.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 6 pct. 5 (art. 195 C.pen.)",
+          "before": "(2) Limitele speciale ale pedepsei prevăzute în alin.(1) se majorează cu o treime atunci când:",
+          "after": "Art. 195. – Dacă vreuna dintre faptele prevăzute la art. 193 alin. (1) și (2) și la art. 194 alin. (1) și (2) a avut ca urmare moartea victimei, pedeapsa este închisoarea de la 6 la 12 ani.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "ORAPO primește doar date anonimizate din dosare",
+          "text": "Inițial ORAPO putea cere informații din dosarele penale soluționate; acum doar date anonimizate, fără date de identificare, iar hotărârile definitive îi sunt trimise anonimizat.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 2 alin. (3)",
-          "before": "Datele primare culese în fiecare cauză civilă sau penală cuprind cel puțin vârsta și sexul victimei și agresorului",
-          "after": "Datele primare culese în fiecare cauză penală, precum și în cauzele civile având ca obiect ordinul de protecție, cuprind cel puțin vârsta și sexul victimei și agresorului",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Legea trebuie aplicată cu respectarea legalității penale",
-          "text": "Art. 1 alin. (7) este nou: aplicarea legii trebuie să respecte legalitatea incriminării, proporționalitatea și previzibilitatea legii penale.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 1 alin. (7)",
-          "before": null,
-          "after": "Aplicarea dispozițiilor prezentei legi se realizează cu respectarea principiilor legalității incriminării, proporționalității și previzibilității legii penale.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Femicidul include și infracțiunile intenționate urmate de moarte",
-          "text": "Art. 1 alin. (3) lit. b) și c) cuprind acum și infracțiunile intenționate urmate de moartea femeii. Definiția tentativei de la alin. (4) nu se poate însă aplica la ele.",
-          "effect": "mai_rau",
-          "major": false,
-          "article": "art. 1 alin. (3) lit. b)–c)",
-          "before": "femicidul intim esteuciderea cu intenție a unei femei comisă de un membru de familie",
-          "after": "femicidul intim este uciderea cu intenție a unei femei sau săvârșirea unei infracțiuni intenționate urmate de moartea femeii, comisă de un membru de familie",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Trimiterea greșită din definiția tentativei a fost corectată",
-          "text": "Art. 1 alin. (4) trimitea inițial la alin. (2), care nu are litere. Acum trimite corect la definițiile din alin. (3) lit. b) și c).",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 1 alin. (4)",
-          "before": "hotărârea de a acționa potrivit dispozițiilor alin.(2) lit.b) și c) s-a realizat prin acte de punere în executare",
-          "after": "hotărârea de a acționa potrivit dispozițiilor alin. (3) lit. b) și c) s-a realizat prin acte de punere în executare",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Criteriul de control asupra femeii devine mai obiectiv",
-          "text": "Art. 1 alin. (3) lit. c) pct. 1 nu mai cere dovada unei convingeri a agresorului, ci ca acesta să exercite sau să pretindă control. Lit. b) pierde formula deschisă „din orice alte motive”.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 1 alin. (3) lit. b)–c)",
-          "before": "motivată de convingerea că agresorul/agresoarea poate exercita control și dominație asupra femeii",
-          "after": "făptuitorul exercită sau pretinde că este îndreptățit să exercite control sau dominație asupra femeii",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Fiecare instituție are acum raportul ei anual",
-          "text": "Art. 2 alin. (4) împarte rapoartele între MAI, Parchetul General și Ministerul Justiției. Raportarea încălcărilor ordinelor de protecție trece la Justiție și Parchet, la alin. (7).",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 2 alin. (4) și (7)",
-          "before": "Ministerul Public și Ministerul Justiției, cu sprijinul Ministerului Afacerilor Interne, dau publicității, anual, un raport",
-          "after": "Ministerul Afacerilor Interne și Parchetul de pe lângă Înalta Curte de Casație și Justiție dau publicității, anual, un raport",
+          "article": "art. 3 alin. (4)–(5)",
+          "before": "(4) ORAPO poate solicita informații din dosarele penale soluționate în scopul realizării raportului prevăzut la alin.(1).",
+          "after": "(4) În scopul realizării raportului prevăzut la alin. (1), ORAPO poate solicita date anonimizate din dosarele penale soluționate, fără acces la datele de identificare ale persoanelor implicate.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -326,133 +323,154 @@
       "remaining": {
         "problems": [
           {
-            "text": "Raportul medico-legal nu are termen de publicare și nici obligație de anonimizare",
+            "text": "Clauza „alte împrejurări de același fel” face omorul calificat greu de prevăzut",
             "major": true,
-            "article": "art. 2 alin. (9)–(10)"
+            "article": "art. 6 pct. 2 (art. 189 lit. k C.pen.)"
           },
           {
-            "text": "Aceeași ucidere a unei femei poate fi numărată diferit, de pildă într-un jaf",
+            "text": "Împăcarea înlătură răspunderea la agresiunea sexuală simplă, dar nu la lovirea în familie",
+            "major": true,
+            "article": "art. 6 pct. 9 (art. 219 alin. 5 C.pen.)"
+          },
+          {
+            "text": "Aceeași calitate de soț majorează pedeapsa de două ori, inclusiv la omor",
+            "major": true,
+            "article": "art. 189 lit. j), 195¹, 199 C.pen."
+          },
+          {
+            "text": "Încă o pătrime pentru violență în prezența oricărui minor, chiar străin",
+            "major": true,
+            "article": "art. 6 pct. 6 (art. 195¹ alin. 2 C.pen.)"
+          },
+          {
+            "text": "Formula „ca formă de exercitare a unui control” e vagă, greu de dovedit",
+            "major": true,
+            "article": "art. 189 lit. j), 195¹ alin. (1) C.pen."
+          },
+          {
+            "text": "Victima nu poate opri procesul pentru loviri în familie; parchetele, mai aglomerate",
+            "major": true,
+            "article": "art. 6 pct. 7 (art. 199 alin. 2 C.pen.)"
+          },
+          {
+            "text": "Amenințarea, șantajul și hărțuirea partenerului nu au pedeapsă agravată",
+            "major": true,
+            "article": "art. 206–208 C.pen."
+          },
+          {
+            "text": "Intrarea în casă contrar ordinului de protecție nu are pedeapsă proprie",
+            "major": true,
+            "article": "art. 224 C.pen."
+          },
+          {
+            "text": "ORAPO prelucrează date despre condamnări, deși alin. (4) cere date anonimizate",
+            "major": true,
+            "article": "art. 3 alin. (3)–(4)"
+          },
+          {
+            "text": "Termenele din art. 8 au expirat; nu se știe dacă ordinul și HG există",
             "major": false,
-            "article": "art. 1 alin. (3)"
+            "article": "art. 8"
           },
           {
-            "text": "Tentativa nu se poate aplica faptelor în care moartea femeii nu era urmărită",
+            "text": "Procesul-verbal despre ocrotirea celor rămași fără îngrijire nu mai e confidențial",
             "major": false,
-            "article": "art. 1 alin. (4)"
+            "article": "art. 7 pct. 1 (art. 294² alin. 4 CPP)"
           },
           {
-            "text": "Registrul ordinelor de protecție trimite greșit la alin. (7), care privește rapoarte",
+            "text": "Criteriile de vulnerabilitate sunt opționale și trimit generic la art. 77 C.pen.",
+            "major": false,
+            "article": "art. 4 alin. (3)"
+          },
+          {
+            "text": "Plata pensiei de întreținere nu mai e raportată instanței de executare",
             "major": false,
             "article": "art. 2 alin. (11)"
-          },
-          {
-            "text": "„Instanța de executare” nedefinită; lipsesc termenul și forma transmiterii informațiilor",
-            "major": false,
-            "article": "art. 2 alin. (11)"
-          },
-          {
-            "text": "Datele medico-legale, cele mai detaliate, nu se numără printre sursele ORAPO",
-            "major": false,
-            "article": "art. 3 alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Date personale culese doar din dosare penale și din cele cu ordin de protecție",
+            "text": "Uciderea partenerului din control sau pentru despărțire devine omor calificat",
             "major": true,
-            "article": "art. 2 alin. (3)"
+            "article": "art. 6 pct. 2 (art. 189 lit. j, l C.pen.)"
           },
           {
-            "text": "Omor calificat pentru control în cuplu, motive de ură sau părăsirea relației",
+            "text": "Lovirea în familie se urmărește din oficiu, conform Convenției de la Istanbul",
             "major": true,
-            "article": "art. 6 pct. 2"
+            "article": "art. 6 pct. 7 (art. 199 alin. 2 C.pen.)"
           },
           {
-            "text": "Determinarea la sinucidere a partenerei controlate se pedepsește mai aspru",
+            "text": "Violul nu mai cere plângerea prealabilă a victimei",
             "major": true,
-            "article": "art. 6 pct. 3"
+            "article": "art. 6 pct. 8 (art. 218 alin. 5 C.pen.)"
           },
           {
-            "text": "Pedepse mai mari pentru violența de control în cuplu ori în prezența unui minor",
+            "text": "Violarea de domiciliu agravată se urmărește din oficiu",
             "major": true,
-            "article": "art. 6 pct. 6"
+            "article": "art. 6 pct. 10 (art. 224 alin. 3 C.pen.)"
           },
           {
-            "text": "Lovirile asupra unui membru de familie se urmăresc din oficiu",
+            "text": "Pedeapsă mai mare pentru determinarea partenerului la sinucidere",
             "major": true,
-            "article": "art. 6 pct. 7"
+            "article": "art. 6 pct. 3–4 (art. 191 C.pen.)"
           },
           {
-            "text": "Copiii și dependenții victimei decedate sunt semnalați de îndată pentru ocrotire",
+            "text": "Instanța penală poate constata nedemnitatea la moștenire a celui care ucide",
             "major": true,
-            "article": "art. 7 pct. 1"
+            "article": "art. 7 pct. 2 (art. 404 alin. 6² CPP)"
           },
           {
-            "text": "Sentința de condamnare constată nedemnitatea făptuitorului de a moșteni victima",
+            "text": "Anchetatorii anunță de îndată autoritățile când victima decedată avea persoane în grijă",
             "major": true,
-            "article": "art. 7 pct. 2"
+            "article": "art. 7 pct. 1 (art. 294² CPP)"
           },
           {
-            "text": "Aplicarea legii trebuie să respecte legalitatea și previzibilitatea legii penale",
+            "text": "ORAPO primește doar date anonimizate din dosare și hotărâri",
+            "major": true,
+            "article": "art. 3 alin. (4)–(5)"
+          },
+          {
+            "text": "Date anuale publice despre femicid, ordine de protecție și încălcarea lor",
             "major": false,
-            "article": "art. 1 alin. (7)"
+            "article": "art. 2"
           },
           {
-            "text": "Trimiterea din definiția tentativei de femicid a fost corectată",
-            "major": false,
-            "article": "art. 1 alin. (4)"
-          },
-          {
-            "text": "Criteriul de control asupra femeii se judecă după fapte, nu după convingeri",
-            "major": false,
-            "article": "art. 1 alin. (3) lit. c)"
-          },
-          {
-            "text": "Metodologie comună poliție–parchet–justiție în 90 de zile, urmărește dosarul până la hotărâre",
-            "major": false,
-            "article": "art. 2 alin. (3), art. 8 alin. (2)"
-          },
-          {
-            "text": "Rapoarte anuale anonimizate, publicate online până la 31 martie",
-            "major": false,
-            "article": "art. 2 alin. (10)"
-          },
-          {
-            "text": "Raport anual separat despre încălcarea ordinelor de protecție",
-            "major": false,
-            "article": "art. 2 alin. (7)"
-          },
-          {
-            "text": "Instanțele țin un registru al executării ordinelor de protecție",
-            "major": false,
-            "article": "art. 2 alin. (11)"
-          },
-          {
-            "text": "ORAPO publică anual un raport anonimizat cu recomandări de prevenire",
+            "text": "Raport anual ORAPO cu recomandări pentru prevenirea femicidului",
             "major": false,
             "article": "art. 3"
           },
           {
-            "text": "Organele judiciare folosesc instrumente de evaluare a riscului de femicid",
+            "text": "Instrumente de evaluare a riscului pentru toate organele judiciare, prin HG",
             "major": false,
             "article": "art. 4"
           },
           {
-            "text": "Școala include teme despre egalitatea de gen și violența împotriva femeilor",
+            "text": "Educație despre egalitatea de gen și formarea profesorilor pe această temă",
             "major": false,
             "article": "art. 5"
+          },
+          {
+            "text": "Legea cere explicit legalitate, proporționalitate și previzibilitate în aplicare",
+            "major": false,
+            "article": "art. 1 alin. (7)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 71,
-        "removed": 71,
-        "same": 0.18
+        "added": 54,
+        "removed": 56,
+        "same": 0.45
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:57:28.780Z"
+      "schema": 4,
+      "basis": {
+        "a": "bf730a5599b9eeb6",
+        "b": "e257dec01603c275",
+        "findings": "26303dd8412b42b8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:46:00.206Z"
     }
   ]
 }

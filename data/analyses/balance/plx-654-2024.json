@@ -1,0 +1,53 @@
+{
+  "slug": "plx-654-2024",
+  "billId": "PL-x 654/2024",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:41:15.657Z",
+  "inputHash": "610dcfbe5967",
+  "riskScore": 1.3,
+  "input": {
+    "textChars": 838,
+    "memoChars": 3766,
+    "baseline": {
+      "file": "data/baseline/plx-654-2024.json",
+      "key": "135dc3f47121b920",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O schimbare simbolică a unei sărbători existente, fără beneficii materiale directe identificabile și cu riscuri reduse privind participarea și incluziunea.",
+  "good": [],
+  "bad": [
+    {
+      "text": "Sărbătoarea trece din ultima duminică din mai pe 30 noiembrie, care poate fi o zi lucrătoare în țările unde trăiesc românii; dispare astfel garanția unei duminici, ceea ce poate îngreuna participarea.",
+      "article": "art. unic — art. 10 propus",
+      "quote": "care se va sărbători în fiecare an la data de 30 noiembrie",
+      "lawQuote": "care se va sărbători în fiecare an în ultima duminică din luna mai.",
+      "weight": 1
+    },
+    {
+      "text": "Față de formularea actuală neutră, ziua tuturor românilor de pretutindeni primește o caracterizare religioasă, cu risc de excludere simbolică a celor de alte credințe sau fără religie, fără a impune participarea religioasă.",
+      "article": "art. unic — art. 10 propus",
+      "quote": "la data de 30 noiembrie, ziua Sfântului Andrei, Apostolul românilor.",
+      "lawQuote": "Se instituie Ziua românilor de pretutindeni, care se va sărbători în fiecare an în ultima duminică din luna mai.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Stabiliți sărbătoarea într-o duminică apropiată de 30 noiembrie și eliminați sintagma „ziua Sfântului Andrei, Apostolul românilor”; ar rămâne doar riscul minor de reprogramare a evenimentelor.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 0.5
+  },
+  "quotes": {
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

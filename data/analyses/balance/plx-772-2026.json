@@ -1,0 +1,80 @@
+{
+  "slug": "plx-772-2026",
+  "billId": "PL-x 772/2026",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:33:09.397Z",
+  "inputHash": "41ef5408737a",
+  "riskScore": 6,
+  "input": {
+    "textChars": 1027,
+    "memoChars": 15412,
+    "baseline": {
+      "file": "data/baseline/plx-772-2026.json",
+      "key": "134df766bc9674b3",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop legitim, compromis de o formulare fără limite și de un viciu major de procedură constituțională.",
+  "good": [
+    {
+      "text": "Introduce direct în legea ariilor protejate o excepție de la pedepsele penale ale art. 52 (închisoare sau amendă) pentru cine se apără de atacul unui animal, oferind un reper mai clar în cazurile reale de autoapărare.",
+      "article": "art. unic (art. 52¹)",
+      "quote": "Nu constituie infracțiune fapta persoanei de rănire sau ucidere a unui animal ca reacție la atacul acestuia.",
+      "lawQuote": "Constituie infracțiune și se pedepsește cu închisoare de la 3 luni la un an sau cu amendă săvârșirea următoarelor fapte:",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Proiectul modifică regimul infracțiunilor din art. 52 (pedepsite cu închisoare sau amendă), domeniu rezervat legii organice, dar a fost adoptat de Senat cu vot de lege ordinară (art. 76 alin. 2), riscând neconstituționalitatea.",
+      "article": "formula de adoptare, art. unic",
+      "quote": "Acest proiect de lege a fost adoptat de Senat, în ședința din 16 noiembrie 2026, cu respectarea prevederilor articolului 76 alineatul (2) din Constituția României, republicată.",
+      "lawQuote": "Constituie infracțiune și se pedepsește cu închisoare de la 3 luni la un an sau cu amendă săvârșirea următoarelor fapte:",
+      "weight": 3
+    },
+    {
+      "text": "Nu cere ca atacul să fie iminent, neprovocat și asupra unei persoane, nici ca reacția să fie proporțională; poate scuti inclusiv răzbunări ulterioare sau uciderea speciilor protejate cu metode și mijloace ilegale.",
+      "article": "art. unic (art. 52¹)",
+      "quote": "Nu constituie infracțiune fapta persoanei de rănire sau ucidere a unui animal ca reacție la atacul acestuia.",
+      "lawQuote": "prelevarea, capturarea sau uciderea speciilor prevăzute în anexele nr. 4 A și 4 B cu metodele sau mijloacele prevăzute în anexa nr. 6;",
+      "weight": 3
+    },
+    {
+      "text": "Preia o formulă din legea animalelor domestice într-un regim european de protecție strictă (Directiva Habitate) fără obligația de anunțare imediată a autorităților, permițând mascarea braconajului ca autoapărare.",
+      "article": "art. unic (art. 52¹)",
+      "quote": "Nu constituie infracțiune fapta persoanei de rănire sau ucidere a unui animal ca reacție la atacul acestuia.",
+      "weight": 2
+    },
+    {
+      "text": "Codul penal (art. 20) apără deja viața la atacul unui animal, dar cu limite clare; formula vagă a proiectului nu clarifică temeiul achitării și poate expune cetățeanul la un proces civil separat.",
+      "article": "art. unic (art. 52¹)",
+      "quote": "Nu constituie infracțiune fapta persoanei de rănire sau ucidere a unui animal ca reacție la atacul acestuia.",
+      "weight": 2
+    },
+    {
+      "text": "Scutirea acoperă doar infracțiunile din OUG nr. 57/2007, nu și contravențiile sau infracțiunile de braconaj din Legea vânătorii nr. 407/2006, așa că protecția completă promisă cetățenilor rămâne parțială.",
+      "article": "art. unic",
+      "quote": "După articolul 52 din Ordonanța de urgență a Guvernului nr.57/2007 privind regimul ariilor naturale protejate, conservarea habitatelor naturale, a florei și faunei sălbatice",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Art. 52¹ ar trebui reformulat cu condiții stricte (atac iminent și neprovocat asupra unei persoane, reacție proporțională, anunțare imediată a autorităților), iar legea adoptată ca lege organică.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2.5
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

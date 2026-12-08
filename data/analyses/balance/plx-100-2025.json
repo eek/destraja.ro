@@ -1,75 +1,112 @@
 {
   "slug": "plx-100-2025",
   "billId": "PL-x 100/2025",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-09T09:35:35.828Z",
-  "inputHash": "d56ed43687d4",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T09:03:16.857Z",
+  "inputHash": "a7a114e7c790",
   "riskScore": 5.3,
-  "summary": "O lege necesară care repară impozitarea abuzivă a firmelor cu activități mixte și a comercianților de lemne, dar care are erori de redactare în formula bazei de calcul și riscuri de aplicare în cursul anului.",
+  "input": {
+    "textChars": 4993,
+    "memoChars": 18875,
+    "baseline": {
+      "file": "data/baseline/plx-100-2025.json",
+      "key": "06aad8041ee03b08",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O corecție utilă a taxei pe petrol și gaze, afectată de garanția fixă de 1 milion de euro, scutiri discriminatorii și lipsa impactului bugetar.",
   "good": [
     {
-      "text": "Restrânge impozitul de 0,5% (ICAS) doar la veniturile din codurile CAEN de petrol și gaze, protejând firmele cu activități mixte de taxarea altor venituri.",
-      "article": "art. unic pct. 5",
+      "text": "Restrânge taxa ICAS de 0,5% strict la veniturile din petrol și gaze și scade accizele plus investițiile noi, astfel că firmele cu activități mixte nu mai plătesc pe toată cifra de afaceri.",
+      "article": "art. unic pct. 5 (art. 46² alin. (2) Cod fiscal)",
       "quote": "VT - venituri totale din livrări/prestări de servicii corespunzătoare codurilor CAEN prevăzute la alin.(1²), determinate cumulat de la începutul anului fiscal/anului fiscal modificat până la sfârșitul trimestrului/anului de calcul, după caz.",
       "weight": 3
     },
     {
-      "text": "Aprobă ordonanța care scoate lemnele de foc, peleții, cărbunele, lubrifianții și antigelul din sfera impozitului destinat sectorului de petrol și gaze.",
-      "article": "art. unic",
-      "quote": "Se aprobă Ordonanța Guvernului nr.3 din 31 ianuarie 2025 pentru modificarea și completarea art.46² din Legea nr.227/2015 privind Codul fiscal, adoptată în temeiul art.1 pct.I.1 din Legea nr.332/2024",
+      "text": "Confirmă taxarea firmelor străine fără sediu permanent care vând petrol și gaze prin terminalele din România, eliminând un avantaj neloial față de firmele locale.",
+      "article": "art. unic (aprobă OG 3/2025 art. I pct. 1-2; art. 46² alin. (1) și (1¹))",
+      "quote": null,
+      "lawQuote": "desfășurând activități în sectoarele petrol și gaze naturale, care nu au înregistrat un sediu permanent în România, datorează impozit specific pe cifra de afaceri, calculat potrivit alin. (2).",
       "weight": 3
     },
     {
-      "text": "Include bateriile de stocare în definiția kiturilor de panouri fotovoltaice care beneficiază de cotă redusă de TVA, încurajând stocarea energiei verzi.",
-      "article": "art. unic pct. 9",
+      "text": "Include bateriile de stocare în kitul de panouri fotovoltaice cu TVA redus, ceea ce scade costul investiției pentru gospodării și prosumatori.",
+      "article": "art. unic pct. 9 (art. 291 alin. (3⁶) pct. 2 lit. a) Cod fiscal)",
       "quote": "a) kit panouri fotovoltaice - panou fotovoltaic, invertor, modul comandă, optimizatoare, sisteme de fixare, cablaj și conectică, tablou electric, disjunctoare, cutie contor, contor electric, bateriile de stocare;",
       "weight": 2
     },
     {
-      "text": "Permite scăderea investițiilor în active noi, a amortizării și a accizelor din baza de calcul a impozitului suplimentar din sectorul petrol și gaze.",
-      "article": "art. unic pct. 5",
-      "quote": "I - valoarea imobilizărilor în curs de execuție ocazionate de achiziția/productția de active, înregistrate în evidența contabilă începând cu data de 1 ianuarie 2025, respectiv începând cu prima zi a anului fiscal modificat",
+      "text": "Mută lista codurilor CAEN taxate din ordin de ministru direct în lege și clarifică regulile trimestriale pentru firmele noi sau care încep ori opresc aceste activități.",
+      "article": "art. unic (aprobă OG 3/2025 art. I pct. 2; art. 46² alin. (1²), (1⁴) și (1⁵))",
+      "quote": null,
+      "lawQuote": "Codurile CAEN corespunzătoare activităților, principale sau secundare, desfășurate în sectoarele petrol și gaze naturale sunt următoarele:",
       "weight": 2
+    },
+    {
+      "text": "Menține scutirea de taxa pe petrol și gaze pentru firmele cu alt obiect principal de activitate care vând secundar lemne de foc, peleți, cărbune, antigel sau lubrifianți.",
+      "article": "art. unic (aprobă OG 3/2025 art. I pct. 2; art. 46² alin. (1³))",
+      "quote": null,
+      "lawQuote": "Contribuabilii care obțin venituri din vânzarea combustibililor solizi, naftalinei, uleiului pentru încălzire, petrolului lampant, hidrogenului, produselor lubrifiante și de răcire, în cadrul activităților corespunzătoare codurilor CAEN:",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Conține o eroare de redactare în lista veniturilor excluse din impozit: cuvântul „necorporale;” apare izolat, lăsând punctul (iv) neterminat și baza fiscală neclară.",
-      "article": "art. unic pct. 5",
-      "quote": "(iii) veniturile aferente costurilor serviciilor în curs de execuție;\n\nnecorporale;\n\n(iv) veniturile din producția de imobilizări corporale și\n\n(v) veniturile din subvenții;",
+      "text": "Aprobă garanția fixă de 1 milion de euro în 15 zile pentru orice firmă străină fără sediu permanent, inclusiv din UE, indiferent de volumul vânzărilor, blocând accesul firmelor mici.",
+      "article": "art. unic (aprobă OG 3/2025 art. I pct. 5; art. 46² alin. (16)-(19))",
+      "quote": null,
+      "lawQuote": "Cuantumul garanției este de 1 milion euro, echivalent în lei, stabilit la cursul comunicat de Banca Națională a României la data constituirii garanției.",
       "weight": 3
     },
     {
-      "text": "Modifică în cursul anului formula de calcul a impozitului aplicată cumulat de la începutul anului fiscal, afectând predictibilitatea fiscală pentru firme.",
-      "article": "art. unic pct. 5",
-      "quote": "ICAS - impozit specific pe cifra de afaceri, determinat cumulat de la începutul anului fiscal/anului fiscal modificat până la sfârșitul trimestrului/anului de calcul;",
+      "text": "Scutirea pentru lemne de foc, peleți, cărbune, lubrifianți sau antigel exclude firmele cu CAEN principal 4671/4681 ori 4730, obligând IMM-uri specializate să plătească taxa pe petrol și gaze.",
+      "article": "art. unic (aprobă OG 3/2025 art. I pct. 2; art. 46² alin. (1³))",
+      "quote": null,
+      "lawQuote": "și a căror activitate principală desfășurată corespunde altor coduri CAEN decât celor prevăzute la alin. (1^2) nu datorează impozit specific pe cifra de afaceri începând cu trimestrul în care obțin aceste venituri.",
+      "weight": 3
+    },
+    {
+      "text": "Declară unilateral că ICAS nu intră sub tratatele de evitare a dublei impuneri și taxează orice scoatere de bunuri din țară, riscând dublă impunere și litigii fiscale internaționale.",
+      "article": "art. unic (aprobă OG 3/2025 art. I pct. 2 și 4; art. 46² alin. (1¹) și (12))",
+      "quote": null,
+      "lawQuote": "Impozitul specific pe cifra de afaceri datorat de persoane nerezidente din tranzacțiile prevăzute la alin. (1) și (1^1) nu intră în sfera de aplicare a convențiilor de evitare a dublei impuneri încheiate de România cu alt stat.",
+      "weight": 3
+    },
+    {
+      "text": "Modifică formula ICAS în cursul anului fără reguli tranzitorii și nu explică cum se împart investițiile și amortizarea activelor folosite la comun, creând incertitudine și risc de dispute cu ANAF.",
+      "article": "art. unic pct. 5 (art. 46² alin. (2) Cod fiscal)",
+      "quote": "A - amortizarea contabilă la nivelul costului istoric aferentă activelor achiziționate/produse începând cu data de 1 ianuarie 2025/prima zi a anului fiscal modificat care începe în anul 2025, utilizate în activitățile corespunzătoare codurilor CAEN prevăzute la alin.(1²).",
       "weight": 2
     },
     {
-      "text": "Impune impozitul pe cifra de afaceri și firmelor străine fără sediu permanent în România, ocolind convențiile de evitare a dublei impuneri și riscând litigii.",
-      "article": "art. unic pct. 8",
-      "quote": "5. La articolul 46², după alineatul (13) se introduc nouă noi alineate, alin.(14)-(22), cu următorul cuprins:",
-      "weight": 2
-    },
-    {
-      "text": "Introduce cota redusă de TVA doar pentru bateriile vândute în kit fotovoltaic, nu și separat, printr-un amendament adăugat unei ordonanțe cu alt obiect.",
-      "article": "art. unic pct. 1 și pct. 9",
+      "text": "Lipește o reducere de TVA pentru baterii fotovoltaice într-o lege despre petrol și gaze, modificându-i chiar titlul, fără niciun calcul de impact bugetar pentru TVA sau pentru noua bază ICAS.",
+      "article": "art. unic pct. 1, 5 și 9 (art. 291 alin. (3⁶) pct. 2 lit. a) Cod fiscal)",
       "quote": "6. La articolul 291, alineatul (3⁶) punctul 2, litera a) se modifică și va avea următorul cuprins:",
+      "weight": 2
+    },
+    {
+      "text": "Textul modificat al formulei ICAS conține greșeli de redactare: cuvântul «necorporale;» e mutat înaintea literei (iv), rupând propoziția, iar la indicatorul I apare forma greșită «productția».",
+      "article": "art. unic pct. 5 (art. 46² alin. (2) Cod fiscal)",
+      "quote": "I - valoarea imobilizărilor în curs de execuție ocazionate de achiziția/productția de active, înregistrate în evidența contabilă începând cu data de 1 ianuarie 2025",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Corectarea erorii materiale de redactare de la pct. 5 (alin. 2 pct. iv) și asigurarea că noua formulă cumulată nu dezavantajează retroactiv contribuabilii pentru trimestrele deja încheiate.",
+    "text": "Garanția de 1 milion de euro ar trebui calibrată proporțional cu impozitul estimat, iar scutirea pentru lemne, peleți și lubrifianți aplicată după produsul vândut, nu după codul CAEN principal.",
     "removes": [
       0,
       1
     ],
-    "levelAfter": "green",
-    "scoreAfter": 2
+    "levelAfter": "yellow",
+    "scoreAfter": 3.5
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

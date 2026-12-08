@@ -1,115 +1,118 @@
 {
   "slug": "plx-570-2026",
   "billId": "Pl-x 570/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-10-30T10:48:51.191Z",
-  "inputHash": "104764338a7b",
-  "riskScore": 7,
-  "summary": "Intenția de a proteja infrastructura critică este compromisă de numeroase erori de drept societar, încălcări ale dreptului UE, politizarea conducerii și costuri bugetare nesusținute.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T13:27:33.053Z",
+  "inputHash": "45fd1ab86a14",
+  "riskScore": 7.3,
+  "input": {
+    "textChars": 7594,
+    "memoChars": 32765,
+    "baseline": {
+      "file": "data/baseline/plx-570-2026.json",
+      "key": "80193a84b33727a4",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu garanții utile pentru controlul public, dar cu probleme majore privind veto-ul, accesul investitorilor, finanțarea și întinderea restricțiilor.",
   "good": [
     {
-      "text": "Exclude companiile și regiile din infrastructura critică de la legea privatizării accelerate, prevenind vânzarea pe bucăți a unor active strategice ale statului.",
-      "article": "art. II (art. 2 alin. (2))",
-      "quote": "Prin excepție de la prevederile alin. (1), prevederile prezentei legi nu se aplică societăților comerciale, filialelor și regiilor autonome care desfășoară activități în domenii considerate infrastructură critică națională",
+      "text": "Protejează controlul public prin minimum două treimi din voturi, interzice coborârea sub prag fără lege specială și exclude sectoarele critice din legea accelerării privatizării.",
+      "article": "art. I, art. 46² alin. (1)-(2); art. II",
+      "quote": "care are ca efect diminuarea participației statului sub pragul prevăzut la alin. (1) este interzisă, cu excepția situației în care prin lege specială se prevede altfel.",
+      "lawQuote": "la care statul sau o autoritate a administrației publice locale este acționar sau asociat, filialelor la care sunt acționari/asociați majoritari societăți comerciale cu capital majoritar de stat, precum și regiilor autonome.",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează posibilitatea atragerii banilor privați prin acțiuni noi și obligațiuni convertibile, cu respectarea pragului de control și a regulilor existente privind preferința acționarilor, piața de capital și ajutorul de stat.",
+      "article": "art. I, art. 46² alin. (3)",
+      "quote": "prin majorarea capitalului social prin emisiunea de acțiuni noi sau părți sociale noi, subscrise de investitori, cu respectarea dreptului de preferință al acționarilor sau asociaților existenți, în condițiile legii.",
       "weight": 2
     },
     {
-      "text": "Interzice operațiunile (vânzări, fuziuni, divizări) care ar scădea cota statului sub două treimi din voturi în companiile ce administrează infrastructură critică.",
-      "article": "art. I (art. 46² alin. (1)-(2))",
-      "quote": "statul român, direct sau prin autoritățile publice tutelare ori alte entități publice mandatate în acest scop, trebuie să dețină și să mențină o participație care să îi asigure cel puțin două treimi din totalul drepturilor de vot",
-      "weight": 2
-    },
-    {
-      "text": "Rezervă cel puțin 50% din acțiunile nou oferite pentru micii investitori (retail), încurajând populația să investească direct în companiile strategice.",
-      "article": "art. I (art. 46² alin. (4) lit. a))",
+      "text": "Oferă investitorilor mici acces prioritar la minimum jumătate din titlurile oferite spre subscriere, dacă există cerere suficientă, facilitând participarea directă la capitalul companiilor.",
+      "article": "art. I, art. 46² alin. (4) lit. a)",
       "quote": "cel puțin 50% din numărul total de acțiuni sau părți sociale oferite spre subscriere va fi alocat investitorilor de retail;",
       "weight": 2
     },
     {
-      "text": "Extinde regulile de protecție și la filialele controlate de întreprinderile din infrastructura critică, prevenind ocolirea legii prin mutarea activelor.",
-      "article": "art. I (art. 46² alin. (6))",
-      "quote": "Dispozițiile alin. (1)-(5) se aplică în mod corespunzător și filialelor întreprinderilor publice prevăzute la alin. (1), la care acestea dețin o participație majoritară sau care le asigură controlul",
-      "weight": 1
+      "text": "Permite redistribuirea titlurilor când cererea categoriilor favorizate este insuficientă, cu transparență și tratament egal, reducând riscul ca aceste cote să împiedice finanțarea.",
+      "article": "art. I, art. 46² alin. (4)-(5)",
+      "quote": "acțiunile sau părțile sociale rămase nealocate pot fi redistribuite către alte categorii de investitori, cu respectarea principiilor transparenței, tratamentului egal și nediscriminării",
+      "weight": 2
     },
     {
-      "text": "Obligă Guvernul să stabilească în 3 luni lista exactă a companiilor din infrastructura critică vizate de lege, oferind previzibilitate asupra aplicării.",
-      "article": "art. III alin. (1)",
-      "quote": "În termen de 3 luni de la intrarea în vigoare a prezentei legi, Guvernul României adoptă, prin hotărâre, lista întreprinderilor publice care se încadrează la art. 2 pct. 2 lit. b) și c)",
+      "text": "Veto-ul necesită un vot negativ explicit, înregistrat în procesul-verbal; absența reprezentantului nu îl activează. În AGA, dreptul încetează la obținerea majorității, fără a aștepta pragul de două treimi.",
+      "article": "art. I, art. 46³ alin. (1)-(2) și (4)",
+      "quote": "Dreptul de veto prevăzut la alin. (1) se exercită prin vot negativ explicit al reprezentantului statului, consemnat în procesul-verbal al ședinței adunării generale.",
+      "weight": 2
+    },
+    {
+      "text": "Cere lista companiilor în trei luni și planurile autorităților în 18 luni, stabilind responsabilități concrete; republicarea OUG 109/2011 facilitează consultarea regulilor.",
+      "article": "art. III alin. (1)-(2); art. IV",
+      "quote": "În termen de 3 luni de la intrarea în vigoare a prezentei legi, Guvernul României adoptă, prin hotărâre, lista întreprinderilor publice",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Acordă statului minoritar veto absolut în AGA asupra oricărei decizii, fără motivare, încălcând libera circulație a capitalurilor în UE și drepturile acționarilor privați.",
-      "article": "art. I (art. 46³ alin. (1)-(2))",
+      "text": "Statul poate bloca orice hotărâre AGA și decizii ale conducerii fără criterii de securitate ori motivare obligatorie. Nulitatea absolută amplifică riscurile pentru acționari și tranzacții; există risc de încălcare a dreptului UE.",
+      "article": "art. I, art. 46³ alin. (1)-(5)",
       "quote": "statul beneficiază de un drept de veto în adunarea generală a acționarilor sau asociaților asupra hotărârilor, indiferent de obiectul hotărârii, până la obținerea participației majoritare.",
       "weight": 3
     },
     {
-      "text": "Subordonează politic conducerea companiilor, dând „reprezentanților statului” din consilii și directorat drept de veto și lovind cu nulitate absolută deciziile peste 5% din patrimoniu.",
-      "article": "art. I (art. 46³ alin. (3)-(5))",
-      "quote": "Dreptul de veto al statului român se aplică și deciziilor consiliului de administrație, consiliului de supraveghere, directoratului sau altor organe de administrare și conducere",
+      "text": "Impune atingerea și păstrarea pragului de 2/3 fără finanțare și fără termen pentru executarea planurilor; cele 18 luni privesc elaborarea lor. Pot apărea cheltuieli publice mari și blocaje ale finanțării companiilor.",
+      "article": "art. I, art. 46² alin. (1)-(3); art. III alin. (2)",
+      "quote": "autoritățile publice tutelare elaborează, în termen de 18 luni de la data intrării în vigoare a prezentei legi, planuri de acțiune pentru creșterea participației statului",
       "weight": 3
     },
     {
-      "text": "Impune alocarea a minimum 30% din noile acțiuni către fonduri cu cel puțin 90% active în România, o condiție protecționistă care încalcă libera circulație a capitalurilor în UE.",
-      "article": "art. I (art. 46² alin. (4) lit. b))",
-      "quote": "fondurilor de investiții sau altor vehicule de investiții reglementate care, la data operațiunii, au investit minimum 90% din valoarea activelor în instrumente financiare, proiecte sau active situate pe territoriul României",
+      "text": "Rezervarea a 30% pentru fonduri cu 90% din active legate de România dezavantajează fonduri diversificate, inclusiv românești; poate reduce concurența la oferte și încălca libera circulație a capitalurilor.",
+      "article": "art. I, art. 46² alin. (4) lit. b)",
+      "quote": "au investit minimum 90% din valoarea activelor în instrumente financiare, proiecte sau active situate pe territoriul României ori emise de entități românești.",
       "weight": 3
     },
     {
-      "text": "Obligă la planuri de creștere a cotei statului la 2/3 în marile companii energetice în 18 luni, implicând costuri bugetare de miliarde de lei fără sursă de finanțare.",
-      "article": "art. III alin. (2)",
-      "quote": "autoritățile publice tutelare elaborează, în termen de 18 luni de la data intrării în vigoare a prezentei legi, planuri de acțiune pentru creșterea participației statului până la nivelul prevăzut la art. 46¹ alin. (1)",
+      "text": "Legea 137/2002 acoperă acum firmele cu participații publice, filialele vizate și regiile. Proiectul exclude sectoare întregi din întreaga lege, fără lista HG și fără verificarea caracterului critic al fiecărei entități.",
+      "article": "art. II, noul art. 2 alin. (1)-(2) din Legea 137/2002",
+      "quote": "prevederile prezentei legi nu se aplică societăților comerciale, filialelor și regiilor autonome care desfășoară activități în domenii considerate infrastructură critică națională",
+      "lawQuote": "la care statul sau o autoritate a administrației publice locale este acționar sau asociat, filialelor la care sunt acționari/asociați majoritari societăți comerciale cu capital majoritar de stat, precum și regiilor autonome.",
       "weight": 3
     },
     {
-      "text": "Confundă vânzarea acțiunilor statului cu emisiunea de acțiuni noi sau obligațiuni convertibile, care diluează statul, interzicând totodată vânzarea directă a acțiunilor peste pragul de 2/3.",
-      "article": "art. I (art. 46² alin. (3))",
-      "quote": "Prin excepție de la prevederile alin. (2), vânzarea de acțiuni sau părți sociale ale întreprinderilor publice prevăzute la alin. (1), deținute de stat, este posibilă, dacă nu se coboară sub pragul prevăzut la alin. (1), astfel:",
-      "weight": 3
-    },
-    {
-      "text": "Cere simultan respectarea dreptului de preferință al acționarilor existenți și alocarea a 80% din noile acțiuni către retail și fonduri, două reguli care se exclud reciproc în practică.",
-      "article": "art. I (art. 46² alin. (3) lit. b) și alin. (4))",
-      "quote": "prin majorarea capitalului social prin emisiunea de acțiuni noi sau părți sociale noi, subscrise de investitori, cu respectarea dreptului de preferință al acționarilor sau asociaților existenți, în condițiile legii.",
+      "text": "Cotele de 50% și 30% nu sunt corelate cu preferința acționarilor existenți; exercitarea acesteia poate împiedica alocările cerute. Proiectul nu stabilește ce regulă prevalează, generând riscuri de contestare a emisiunilor.",
+      "article": "art. I, art. 46² alin. (3) lit. b) și alin. (4)",
+      "quote": "structura alocării acțiunilor sau părților sociale către investitori va respecta, în măsura în care există cerere suficientă, următoarele condiții minime:",
       "weight": 2
     },
     {
-      "text": "Nu definește contabil „valoarea patrimoniului” și nici cumulul tranzacțiilor pentru pragul de 5%, expunând contractele comerciale ale companiei la litigii și risc de nulitate absolută.",
-      "article": "art. I (art. 46³ alin. (3))",
-      "quote": "atunci când acestea privesc operațiuni care afectează mai mult de 5% din valoarea patrimoniului companiei, determinată potrivit ultimei situații financiare anuale aprobate sau, după caz, potrivit unor situații financiare interimare auditate.",
+      "text": "Veto-ul conducerii are un prag de 5% cu bază de calcul neclară, fără reguli pentru operațiuni fragmentate ori alegerea situației financiare; nu este clar dacă încetează odată cu veto-ul AGA.",
+      "article": "art. I, art. 46³ alin. (3)-(5)",
+      "quote": "operațiuni care afectează mai mult de 5% din valoarea patrimoniului companiei, determinată potrivit ultimei situații financiare anuale aprobate sau, după caz, potrivit unor situații financiare interimare auditate.",
       "weight": 2
     },
     {
-      "text": "Deși legea cere pragul de 2/3, veto-ul în AGA se aplică doar când statul are sub 50%, lăsând fără acest mecanism tocmai companiile în care statul deține între 50% și două treimi.",
-      "article": "art. I (art. 46³ alin. (1))",
-      "quote": "În întreprinderile publice prevăzute la art. 46² alin. (1), în situația în care nu este îndeplinită condiția prevăzută la art. 2 pct. 2 lit. b) și c) privind participația majoritară",
+      "text": "Selectarea companiilor folosește criterii sectoriale largi, iar restricțiile se extind filialelor chiar fără activitate critică. Nu sunt clarificate calculul voturilor indirecte și tratamentul participațiilor autorităților locale.",
+      "article": "art. I, art. 46² alin. (1) și (6); art. III alin. (1)",
+      "quote": "Dispozițiile alin. (1)-(5) se aplică în mod corespunzător și filialelor întreprinderilor publice prevăzute la alin. (1), la care acestea dețin o participație majoritară sau care le asigură controlul",
       "weight": 2
     },
     {
-      "text": "Permite scăderea participației statului sub pragul de 2/3 prin orice „lege specială” ulterioară (inclusiv ordonanță de urgență), făcând protecția în mare parte declarativă.",
-      "article": "art. I (art. 46² alin. (2))",
-      "quote": "care are ca efect diminuarea participației statului sub pragul prevăzut la alin. (1) este interzisă, cu excepția situației în care prin lege specială se prevede altfel.",
-      "weight": 2
-    },
-    {
-      "text": "Trimite din eroare la „art. 46¹ alin. (1)” în loc de „art. 46² alin. (1)” pentru pragul de 2/3, o greșeală de tehnică legislativă care creează confuzie la aplicarea legii.",
-      "article": "art. III alin. (2)",
+      "text": "Art. III trimite greșit la art. 46¹ pentru prag. Separat, proiectul confundă vânzarea acțiunilor statului cu emiterea de titluri noi, lăsând neclar dacă și cum sunt permise vânzările obișnuite peste prag.",
+      "article": "art. III alin. (2); art. I, art. 46² alin. (3)",
       "quote": "planuri de acțiune pentru creșterea participației statului până la nivelul prevăzut la art. 46¹ alin. (1), prin mecanismele permise de lege.",
-      "weight": 1
-    },
-    {
-      "text": "Restrânge lista Guvernului doar la societățile de la art. 2 pct. 2 lit. b) și c) din OUG 109/2011, necorelându-se cu art. 46² alin. (1) și cu ipoteza de la art. 46³ alin. (1).",
-      "article": "art. III alin. (1)",
-      "quote": "lista întreprinderilor publice care se încadrează la art. 2 pct. 2 lit. b) și c) din Ordonanța de urgență a Guvernului nr. 109/2011 privind guvernanța corporativă a întreprinderilor publice",
-      "weight": 1
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 16,
-    "verified": 16
+    "checked": 14,
+    "verified": 14,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

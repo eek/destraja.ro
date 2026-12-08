@@ -1,88 +1,100 @@
 {
   "slug": "plx-398-2025",
   "billId": "PL-x 398/2025",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-12T10:23:48.166Z",
-  "inputHash": "1578d099731f",
-  "riskScore": 5,
-  "summary": "O măsură utilă de deblocare a Centrului de soluționare a litigiilor bancare, viciată însă de o imunitate la incompatibilitate și conflict de interese și de înlocuirea ONG-urilor cu statul.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:53:08.305Z",
+  "inputHash": "65d45ab90c1a",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 2860,
+    "memoChars": 4446,
+    "baseline": {
+      "file": "data/baseline/plx-398-2025.json",
+      "key": "66035f6796e22c0b",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O soluție utilă contra blocajelor, slăbită de eliminarea limitei reînnoirilor, preluarea reprezentării asociațiilor de către ANPC și proceduri insuficient de clare.",
   "good": [
     {
-      "text": "Permite Colegiului să funcționeze și să ia decizii dacă o entitate nu își numește reprezentantul în 30 de zile, prevenind blocarea centrului de soluționare a litigiilor bancare.",
-      "article": "art. unic pct. 3 (art. 22 alin. (10))",
+      "text": "Independentul poate fi ales de membrii în funcție, în locul celor patru desemnați; Colegiul poate decide cu un loc vacant după 30 de zile, respectând art. 23 alin. (1). Ambele schimbări reduc blocajele.",
+      "article": "art. unic pct. 1, art. 22 alin. (1) lit. e); pct. 3, alin. (10)",
       "quote": "acesta își poate desfășura activitatea, poate delibera și poate lua decizii în plen în componența rămasă, în condițiile art.23 alin.(1).",
+      "lawQuote": "un membru independent ales de către cei 4 membri desemnați conform lit. a)-d).",
       "weight": 3
     },
     {
-      "text": "Membrul independent poate fi ales de membrii aflați efectiv în mandat, evitând blocajul atunci când una dintre entități întârzie desemnarea propriului reprezentant.",
-      "article": "art. unic pct. 1 (art. 22 alin. (1) lit. e))",
-      "quote": "un membru independent ales de către ceilalți membri ai Colegiului de coordonare care se află în exercitarea mandatului la data alegerii membrului independent.",
+      "text": "Colegiul trebuie să convoace asociațiile în maximum 5 zile lucrătoare după expirarea termenului de desemnare, oferindu-le o nouă ocazie de a-și ocupa locul înaintea intervenției ANPC.",
+      "article": "art. unic pct. 3, art. 22 alin. (11)-(12)",
+      "quote": "acesta are obligația de a convoca, de urgență, reprezentanții asociațiilor de consumatori, în termen de maximum 5 zile lucrătoare",
       "weight": 2
     },
     {
-      "text": "Cere ca asociațiile de consumatori care desemnează un reprezentant să aibă proiecte de informare financiar-bancară în ultimii 3 ani, crescând competența profesională în domeniu.",
-      "article": "art. unic pct. 1 (art. 22 alin. (1) lit. d))",
+      "text": "Față de condițiile generale actuale, asociațiile trebuie să dovedească și informarea consumatorilor în domeniul financiar-bancar în ultimii 3 ani, ceea ce poate aduce experiență relevantă în Colegiu.",
+      "article": "art. unic pct. 1, art. 22 alin. (1) lit. d)",
       "quote": "și care fac dovada că au desfășurat proiecte/acțiuni de informare a consumatorilor în domeniul/serviciilor financiar-bancare, în ultimii 3 ani;",
+      "lawQuote": "asociațiile de consumatori care îndeplinesc condițiile prevăzute în art. 32 sau în art. 33 din Ordonanța Guvernului nr. 21/1992, republicată, cu modificările și completările ulterioare;",
       "weight": 2
-    },
-    {
-      "text": "Obligă Colegiul să convoace de urgență asociațiile de consumatori în cel mult 5 zile lucrătoare după expirarea termenului, oferindu-le o șansă în plus să își numească reprezentantul.",
-      "article": "art. unic pct. 3 (art. 22 alin. (11))",
-      "quote": "acesta are obligația de a convoca, de urgență, reprezentanții asociațiilor de consumatori, în termen de maximum 5 zile lucrătoare de la expirarea termenului prevăzut la alin.(10)",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Scutește membrii Colegiului de orice incompatibilitate sau conflict de interese, fără justificare în expunerea de motive, riscând decizii părtinitoare în gestionarea bugetului și a centrului.",
-      "article": "art. unic pct. 2 (art. 22 alin. (4))",
-      "quote": "Calitatea de membru al Colegiului de coordonare de către persoanele care fac parte din acesta nu atrage o stare de incompatibilitate ori de conflict de interese, în sensul legii.",
+      "text": "Dispare limita unei singure reînnoiri: aceleași persoane pot primi succesiv mandate de câte 5 ani fără plafon, reducând rotația. Expunerea nu justifică schimbarea; mandatele nu se prelungesc automat.",
+      "article": "art. unic pct. 2, art. 22 alin. (4)",
+      "quote": "Durata mandatului membrilor Colegiului de coordonare este de 5 ani, acesta putând fi reînnoit.",
+      "lawQuote": "Durata mandatului membrilor Colegiului de coordonare este de 5 ani, acesta putând fi reînnoit o singură dată.",
       "weight": 3
     },
     {
-      "text": "Dacă asociațiile nu desemnează un membru, locul lor este preluat de un al doilea reprezentant ANPC, fără limită de timp sau reguli de încetare când ONG-urile reușesc desemnarea.",
-      "article": "art. unic pct. 3 (art. 22 alin. (12))",
-      "quote": "În situația în care, după convocare, asociațiile de consumatori nu desemnează un membru, Colegiul de coordonare solicită Autorității Naționale pentru Protecția Consumatorilor să desemneze un membru care să înlocuiască membrul asociațiilor de consumatori.",
+      "text": "ANPC ar desemna două locuri în loc de unul, reducând reprezentarea autonomă a asociațiilor; nu există o cale expresă de revenire a acestora. Condițiile generale de numire rămân aplicabile.",
+      "article": "art. unic pct. 3, art. 22 alin. (12), raportat la alin. (1) lit. a), alin. (5) ș",
+      "quote": "Colegiul de coordonare solicită Autorității Naționale pentru Protecția Consumatorilor să desemneze un membru care să înlocuiască membrul asociațiilor de consumatori.",
+      "lawQuote": "Activitatea Centrului SAL este coordonată de un Colegiu de coordonare format din 5 membri desemnați, câte unul, de către următoarele entități:\na) Autoritatea Națională pentru Protecția Consumatorilor;",
       "weight": 3
     },
     {
-      "text": "Permite reînnoirea mandatelor de 5 ani fără nicio limită și lasă Colegiul să își stabilească singur atribuțiile prin propriul regulament, eliminând controlul legal asupra conducerii.",
-      "article": "art. unic pct. 2 (art. 22 alin. (4))",
-      "quote": "Durata mandatului membrilor Colegiului de coordonare este de 5 ani, acesta putând fi reînnoit. Membrii Colegiului de coordonare au atribuțiile prevăzute în regulamentul Colegiului, aprobat de către acesta.",
+      "text": "Trimiterea la art. 32/33 devine una generală, iar filtrul proiectelor exclude asociații fără informare financiar-bancară recentă. Nu sunt precizate criteriile de evaluare a dovezilor și cine le verifică.",
+      "article": "art. unic pct. 1, art. 22 alin. (1) lit. d)",
+      "quote": "condițiile prevăzute de Ordonanța Guvernului nr.21/1992, republicată, cu modificările și completările ulterioare, și care fac dovada că au desfășurat proiecte/acțiuni de informare a consumatorilor în domeniul/serviciilor financiar-bancare, în ultimii 3 ani;",
+      "lawQuote": "asociațiile de consumatori care îndeplinesc condițiile prevăzute în art. 32 sau în art. 33 din Ordonanța Guvernului nr. 21/1992, republicată, cu modificările și completările ulterioare;",
       "weight": 2
     },
     {
-      "text": "Nu stabilește cine verifică dovezile privind proiectele de informare bancară ale ONG-urilor și nici cu ce majoritate votează acestea la convocare, lăsând loc de blocaje sau abuzuri.",
-      "article": "art. unic pct. 1 (art. 22 alin. (1) lit. d))",
-      "quote": "asociațiile de consumatori care îndeplinesc condițiile prevăzute de Ordonanța Guvernului nr.21/1992, republicată, cu modificările și completările ulterioare, și care fac dovada că au desfășurat proiecte/acțiuni de informare a consumatorilor",
+      "text": "Convocarea nu este însoțită de reguli pentru alegerea unui reprezentant comun. Trimiterea greșită la alin. (1) și lipsa termenelor după convocare permit dispute sau grăbirea înlocuirii prin ANPC.",
+      "article": "art. unic pct. 3, art. 22 alin. (11)-(12)",
+      "quote": "nu desemnează, în termenul prevăzut la alin.(1), un membru în Colegiul de coordonare",
       "weight": 2
     },
     {
-      "text": "Trimite greșit la un termen inexistent la alin. (1), în loc de alin. (10), și folosește ambiguu pronumele „acesta”, nefiind clar cine are obligația legală de a convoca asociațiile.",
-      "article": "art. unic pct. 3 (art. 22 alin. (11))",
-      "quote": "În cazul în care asociațiile de consumatori legal constituite și recunoscute nu desemnează, în termenul prevăzut la alin.(1), un membru în Colegiul de coordonare, acesta are obligația de a convoca",
-      "weight": 1
+      "text": "Independentul poate fi ales de membrii rămași, dar revocarea rămâne atribuită celor patru membri. Dacă un loc este vacant, apare o neclaritate care poate îngreuna revocarea pentru încălcarea legii.",
+      "article": "art. unic pct. 1, art. 22 alin. (1) lit. e), necorelat cu alin. (8)",
+      "quote": "un membru independent ales de către ceilalți membri ai Colegiului de coordonare care se află în exercitarea mandatului la data alegerii membrului independent.",
+      "lawQuote": "Membrii Colegiului de coordonare sunt revocabili, în cazul prevăzut la alin. (7) lit. f), de către autoritatea care i-a numit, respectiv de cei 4 membri ai Colegiului de coordonare pentru membrul independent ales.",
+      "weight": 2
     },
     {
-      "text": "Permite luarea deciziilor în componența rămasă, dar nu clarifică modul de calcul al cvorumului și al majorității de vot atunci când există locuri vacante în Colegiu.",
-      "article": "art. unic pct. 3 (art. 22 alin. (10))",
-      "quote": "niciun reprezentant în Colegiul de coordonare, acesta își poate desfășura activitatea, poate delibera și poate lua decizii în plen în componența rămasă, în condițiile art.23 alin.(1).",
+      "text": "Formularea „domeniul/serviciilor financiar-bancare” este defectuoasă și trebuie corectată pentru a exprima clar domeniul activităților cerute asociațiilor.",
+      "article": "art. unic pct. 1, art. 22 alin. (1) lit. d)",
+      "quote": "proiecte/acțiuni de informare a consumatorilor în domeniul/serviciilor financiar-bancare, în ultimii 3 ani;",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea scutirii de incompatibilitate, conflict de interese și autoreglementare din art. 22 alin. (4) și limitarea mandatului înlocuitorului numit de ANPC doar până la desemnarea unui reprezentant de către asociațiile de consumatori.",
+    "text": "Păstrați limita unei singure reînnoiri la alin. (4) și eliminați înlocuirea reprezentantului asociațiilor prin desemnare de către ANPC la alin. (12); rămân de clarificat eligibilitatea, procedura desemnării și revocarea independentului.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
-    "levelAfter": "green",
-    "scoreAfter": 2
+    "levelAfter": "yellow",
+    "scoreAfter": 3
   },
   "quotes": {
-    "checked": 10,
-    "verified": 10
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

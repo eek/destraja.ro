@@ -1,81 +1,90 @@
 {
   "slug": "plx-201-2026",
   "billId": "PL-x 201/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:51:06.235Z",
-  "inputHash": "ef99204f036a",
-  "riskScore": 3,
-  "summary": "O lege de simplificare utilă pentru firmele cu multe puncte de lucru, însoțită de abrogarea definitivă, insuficient justificată, a unei reguli din Codul fiscal.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:18:18.061Z",
+  "inputHash": "9508ad8b724a",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 834,
+    "memoChars": 16782,
+    "baseline": "no-acts"
+  },
+  "summary": "Un proiect în mare parte util pentru debirocratizarea firmelor, dar umbrit de lipsa impactului bugetar, abrogarea definitivă a art. 25¹ din Codul fiscal și o derogare neclară la taxele locale.",
   "good": [
     {
-      "text": "Firmele cu mai multe puncte de lucru cu salariați în aceeași localitate aleg unul singur care se înregistrează și declară pentru toate, deci au mai puține coduri fiscale și declarații.",
-      "article": "art. unic (OG nr. 6/2026, completarea Codului de procedură fiscală, conform expu",
-      "quote": null,
+      "text": "Simplifică birocrația pentru circa 400.000 de sedii secundare: firmele cu mai multe puncte de lucru în aceeași localitate desemnează un singur sediu, iar cele din localitatea domiciliului fiscal folosesc CIF-ul propriu.",
+      "article": "Articol unic (Expunerea de motive, Secț. 2.3)",
+      "quote": "Se aprobă Ordonanța Guvernului nr.6 din 30 ianuarie 2026 pentru completarea Legii nr.207/2015 privind Codul de procedură fiscală, precum și unele măsuri fiscal-bugetare",
       "weight": 3
     },
     {
-      "text": "Punctele de lucru aflate în aceeași localitate cu sediul firmei nu mai trebuie înregistrate separat. Impozitul pe salarii se plătește pe codul fiscal al firmei.",
-      "article": "art. unic (OG nr. 6/2026, completarea Codului de procedură fiscală, conform expu",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Amenda pentru neînregistrarea punctelor de lucru existente se suspendă. Termenul de 30 de zile pentru circa 400.000 de sedii era nerealist, așa că firmele nu sunt amendate pentru un termen imposibil.",
-      "article": "art. unic (OG nr. 6/2026, conform expunerii de motive pct. 2.3)",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Codul fiscal al sediului ales rămâne valabil, iar celelalte coduri se închid automat de fisc. Firma nu mai trebuie să ceară separat închiderea fiecăruia.",
-      "article": "art. unic (OG nr. 6/2026, norme tranzitorii, conform expunerii de motive pct. 2.",
+      "text": "Acordă persoanelor fizice impozabile TVA identificate prin CNP un termen de tranziție până la 1 iunie 2026 pentru RO e-Factura, aliniindu-le la excepția deja acordată agricultorilor persoane fizice.",
+      "article": "Articol unic (Expunerea de motive, Secț. 2.3, pct. II)",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Se clarifică faptul că plafonul de creștere de 5% nu se aplică localităților din Apuseni și Delta Dunării. Primăriile au aplicat regula diferit, iar clarificarea pune capăt acestor tratamente neunitare.",
-      "article": "art. unic (OG nr. 6/2026, art. 489¹ alin. (4) Cod fiscal, conform expunerii de m",
+      "text": "Suspendă amenda pentru neînregistrarea în 30 de zile a sediilor secundare deja existente la intrarea în vigoare a Legii nr. 245/2025, protejând firmele de sancțiuni pentru un termen greu de respectat.",
+      "article": "Articol unic (Expunerea de motive, Secț. 2.3)",
       "quote": null,
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Art. 25¹ din Codul fiscal este abrogat definitiv, deși OCDE a recomandat doar o suspendare temporară pentru analiză. Revenirea regulii e promisă doar «după caz», iar statul poate pierde venituri.",
-      "article": "art. unic (OG nr. 6/2026, abrogarea art. 25¹ Cod fiscal, conform expunerii de mo",
+      "text": "Expunerea de motive lasă complet goală evaluarea impactului bugetar pe 5 ani, deși ordonanța abrogă art. 25¹ din Codul fiscal, schimbă reguli de taxe locale și amână RO e-Factura, lăsând necunoscut efectul asupra banilor publici.",
+      "article": "Expunerea de motive, Secț. 3 și Secț. 4",
       "quote": null,
       "weight": 3
     },
     {
-      "text": "Codurile fiscale ale punctelor de lucru se închid automat. Textul disponibil nu spune ce se întâmplă cu datoriile, declarațiile restante sau banii de primit înapoi de pe ele, nici în ce termen se face notificarea.",
-      "article": "art. unic (OG nr. 6/2026, norme tranzitorii, conform expunerii de motive pct. 2.",
+      "text": "Abrogă definitiv art. 25¹ din Codul fiscal, introdus recent prin Legea nr. 239/2025, deși expunerea invocă doar o recomandare OCDE de suspendare temporară pentru analiză, fără termen ori obligație de reintroducere.",
+      "article": "Articol unic (Expunerea de motive, Secț. 2.3, pct. I.A)",
+      "quote": null,
+      "weight": 3
+    },
+    {
+      "text": "Scoate localitățile din Munții Apuseni și Delta Dunării de sub plafonul de majorare de 5% al taxelor locale (art. 489¹ alin. 4 Cod fiscal); prezentată ca o clarificare, măsura poate permite creșteri mai mari de impozite.",
+      "article": "Articol unic (Expunerea de motive, Secț. 2.3, pct. I.B)",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Suspendarea amenzii acoperă doar punctele de lucru existente la intrarea în vigoare a Legii 245/2025. Din textul disponibil nu reiese cât durează și dacă amenzile deja date se anulează.",
-      "article": "art. unic (OG nr. 6/2026, conform expunerii de motive pct. 2.3)",
-      "quote": null,
+      "text": "Aprobă la pachet, printr-un singur articol fără amendamente, măsuri fiscale fără legătură între ele (sedii secundare, abrogări din Codul fiscal, taxe locale și e-Factura), îngreunând dezbaterea lor separată în Parlament.",
+      "article": "Articol unic",
+      "quote": "Articol unic.- Se aprobă Ordonanța Guvernului nr.6 din 30 ianuarie 2026 pentru completarea Legii nr.207/2015 privind Codul de procedură fiscală, precum și unele măsuri fiscal-bugetare",
       "weight": 2
     },
     {
-      "text": "Facilitățile pentru Apuseni și Delta sunt «revizuite» invocând consolidarea bugetară. Textul disponibil nu arată clar dacă locuitorii câștigă sau pierd.",
-      "article": "art. unic (OG nr. 6/2026, art. 489¹ Cod fiscal, conform expunerii de motive secț",
+      "text": "Suspendă doar sancțiunea pentru neînregistrarea sediilor secundare vechi, fără ca expunerea să arate prelungirea termenului obligației sau durata suspendării, lăsând firmele într-o situație juridică neclară.",
+      "article": "Articol unic (Expunerea de motive, Secț. 2.3)",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Documentația proiectului are goluri de formă și transparență: lipsesc analizele de costuri și digitalizare, rubricile de avize și implementare sunt necompletate, iar consultarea autorităților locale apare contradictoriu.",
+      "article": "Expunerea de motive, Secț. 6 și Secț. 8",
       "quote": null,
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Abrogarea art. 25¹ să fie înlocuită cu o suspendare pe termen fix, cum a recomandat OCDE. Normele tranzitorii trebuie să spună clar unde se mută datoriile, declarațiile și rambursările de pe codurile închise.",
+    "text": "Parlamentul ar trebui să modifice ordonanța prin legea de aprobare: să transforme abrogarea art. 25¹ într-o suspendare cu termen clar, să garanteze că derogarea de la plafonul de 5% nu mărește taxele în Apuseni și Deltă și să solicite fișa de impact bugetar.",
     "removes": [
       0,
-      1
+      1,
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 9,
-    "verified": 0
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

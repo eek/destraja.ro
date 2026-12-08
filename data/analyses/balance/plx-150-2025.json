@@ -1,0 +1,84 @@
+{
+  "slug": "plx-150-2025",
+  "billId": "PL-x 150/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:39:53.702Z",
+  "inputHash": "e55eaf81adf3",
+  "riskScore": 2,
+  "input": {
+    "textChars": 4468,
+    "memoChars": 16750,
+    "baseline": "no-acts"
+  },
+  "summary": "O măsură utilă pentru asigurarea profesorilor, cu limite de acoperire și neclarități care pot îngreuna aplicarea.",
+  "good": [
+    {
+      "text": "Permite organizarea concursurilor pentru profesori în școlile și universitățile de stat în 2025, de la 30 aprilie, ajutând instituțiile să asigure personalul necesar predării.",
+      "article": "art. unic din OUG nr. 30/2025, aprobată prin articolul unic al legii",
+      "quote": "pot fi organizate concursuri pentru ocuparea posturilor didactice de predare din unitățile de învățământ preuniversitar de stat și instituțiile de învățământ superior de stat",
+      "weight": 3
+    },
+    {
+      "text": "Include expres posturile didactice din educația extrașcolară și centrele de resurse și asistență educațională, sprijinind continuitatea activităților și a serviciilor de sprijin pentru elevi.",
+      "article": "art. unic din OUG nr. 30/2025",
+      "quote": "inclusiv posturile didactice din unitățile de educație extrașcolară și centrele județene/al municipiului București de resurse și asistență educațională",
+      "weight": 2
+    },
+    {
+      "text": "Condiționează recrutările de încadrarea în cheltuielile de personal aprobate pentru 2025, limitând cheltuielile salariale permise prin această măsură.",
+      "article": "art. unic din OUG nr. 30/2025",
+      "quote": "cheltuielile de personal aprobate prin Legea bugetului de stat pe anul 2025 nr.9/2025.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Permite concursurile fără să identifice expres interdicția de la care face excepție. Raportul cu blocarea recrutărilor descrisă în expunere rămâne insuficient de clar și poate genera interpretări diferite.",
+      "article": "art. unic din OUG nr. 30/2025",
+      "quote": "In anul 2025, începând cu data de 30 aprilie, pot fi organizate concursuri pentru ocuparea posturilor didactice de predare",
+      "weight": 2
+    },
+    {
+      "text": "Referirea la posturile care devin vacante în cursul anului poate exclude posturile vacante anterior; nici continuarea concursurilor începute înainte de 30 aprilie nu este reglementată expres.",
+      "article": "art. unic din OUG nr. 30/2025",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Cere justificarea necesității recrutării, dar nu precizează criteriile, procedura sau cine o validează. Condiția poate fi aplicată diferit între instituții și poate întârzia ocuparea posturilor.",
+      "article": "art. unic din OUG nr. 30/2025",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Deschiderea concursurilor nu acoperă personalul didactic auxiliar și nedidactic. Măsura nu rezolvă eventualele lipsuri din aceste categorii, care pot afecta funcționarea instituțiilor.",
+      "article": "art. unic din OUG nr. 30/2025",
+      "quote": "posturilor didactice de predare din unitățile de învățământ preuniversitar de stat și instituțiile de învățământ superior de stat",
+      "weight": 1
+    },
+    {
+      "text": "Angajările pot genera obligații salariale și după 2025, dar fundamentarea nu estimează aceste efecte. Încadrarea în bugetul anual nu demonstrează singură absența unui impact financiar ulterior.",
+      "article": "art. unic din OUG nr. 30/2025; expunerea de motive, secțiunea a 4-a",
+      "quote": null,
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Rescrieți articolul unic al OUG pentru a identifica expres interdicția exceptată, a include posturile deja vacante și continuarea concursurilor începute și a preciza criteriile, procedura și responsabilul pentru justificarea necesității.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 5,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

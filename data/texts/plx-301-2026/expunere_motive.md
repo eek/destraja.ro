@@ -183,25 +183,19 @@ Susținătorilor propunerii legislative – Lege pentru completarea Legii nr. 28
 | 13. | AUMITRESOU CRISTINA | AUE. |  |
 | 14. | EANDAMINESCU ROJICA | AUE |  |
 
-LISTA
+## LISTA
 
 Susținătorilor propunerii legislative — Lege pentru completarea Legii nr. 286/2009 privind Codul penal
 
-Nr. Numele și prenumeie Grupul Semnătura parlamentar
-
-15 Tauasca loo[l BOR
-
-IG Andra ol NR
-
-\+ | STorca CPUAN-ID ZUR.
-
-Sâ SPAG dirt | AUMAR
-
-| ]
-
-o. | VISE off MR
-
-4\. fai IM AK.
+| Nr. | Numele și prenumele | Grupul parlamentar | Semnătura |
+| --- | --- | --- | --- |
+| 15 | Porasea Teofil | AOR |  |
+| 16 | Andrei Dialau | AVR |  |
+| 17 | STOICA CIPRIAN-717 | A.V.R. |  |
+| 18 | SPAU DUMITRE | A.V.R. |  |
+| 19. | Plöesu-lawemiu | AVR |  |
+| 20. | VASILE MARIAN | AVR |  |
+| 21. | hauvie Soim | AVR |  |
 
 ## LISTA
 
@@ -272,15 +266,13 @@ Susținătorilor propunerii legislative – Lege pentru completarea Legii nr. 28
 </tbody>
 </table>
 
-LISTA
+## LISTA
 
-Susținătorilor propunerii legislative - Lege pentru completarea Legii nr. 286/2009
+Susținătorilor propunerii legislative - Lege pentru completarea Legii nr. 286/2009 privind Codul penal
 
-privind Codul penal
-
-Nr. Numele și prenumele Grupul Semnătura parlamentar
-
-| bot, cot | fue
+| Nr. | Numele și prenumele | Grupul parlamentar | Semnătura |
+| --- | --- | --- | --- |
+| 43. | SOPROF EVENA | AUR |  |
 
 ## LISTA
 

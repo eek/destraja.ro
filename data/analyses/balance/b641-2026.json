@@ -1,136 +1,250 @@
 {
   "slug": "b641-2026",
   "billId": "B641/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-20T09:33:06.865Z",
-  "inputHash": "79b567767bda",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:11:31.975Z",
+  "inputHash": "87127e95233f",
   "riskScore": 4.3,
-  "summary": "O reformă pro-concurență solidă, dar vulnerabilă la abuzuri tarifare în stații și la turismul de autorizare în zonele metropolitane.",
+  "input": {
+    "textChars": 25632,
+    "memoChars": 10691,
+    "baseline": {
+      "file": "data/baseline/b641-2026.json",
+      "key": "f613445009b2b2d8",
+      "articlesShown": 25,
+      "truncated": false
+    }
+  },
+  "summary": "O liberalizare în mare parte utilă, cu riscuri importante la protecția călătorilor și la calendarul aplicării, plus câteva restricții și corelări care trebuie revizuite.",
   "good": [
     {
-      "text": "Elimină limita de 4 taxiuri la 1.000 de locuitori și listele de așteptare; orice firmă eligibilă primește autorizație în 30 de zile, iar funcționarii care blochează procesul sunt amendați.",
-      "article": "Art. I pct. 16–17, 44",
-      "quote": "Numărul autorizațiilor taxi nu se limitează. Eliberarea acestora nu poate fi condiționată de numărul locuitorilor, de numărul autorizațiilor existente, de disponibilizarea unor autorizații sau de înscrierea pe liste de așteptare.",
+      "text": "Dispar plafonul de 4 autorizații la 1.000 de locuitori și selecția comparativă. Toți solicitanții eligibili pot intra pe piață, fără eliminarea autorizării și a condițiilor legale.",
+      "article": "Art. I pct. 6, 8, 12, 16–17; art. II alin. (2)–(3)",
+      "quote": "Autorizațiile taxi se eliberează, la cerere, tuturor transportatorilor autorizați care îndeplinesc condițiile prevăzute de prezenta lege.",
+      "lawQuote": "Numărul maxim de autorizații taxi stabilit a se atribui în conformitate cu prevederile alin. (2) și/sau (3) va fi de maximum 4 la 1.000 de locuitori ai localității de autorizare.",
       "weight": 3
     },
     {
-      "text": "Dispeceratul și stația radio devin opționale, eliminând costuri obligatorii cu tehnologii depășite și permițând preluarea comenzilor prin telefon sau aplicații.",
-      "article": "Art. I pct. 20, 22–23, 33, 38",
-      "quote": "Taxiurile sunt dotate cu telefoane mobile sau, la opțiunea transportatorului autorizat, cu stații radio de emisie-recepție deținute și utilizate în condițiile legii, pentru preluarea comenzilor.",
+      "text": "Pe lângă proprietate și leasing, taxiurile pot folosi mașini închiriate sau primite gratuit, inclusiv înmatriculate în alte județe. Scade capitalul necesar începerii activității.",
+      "article": "Art. I pct. 2–9 și 11",
+      "quote": "cu titlu de proprietate sau în temeiul unui contract de leasing, de închiriere ori de comodat",
+      "lawQuote": "Transportul în regim de taxi sau transportul în regim de închiriere se realizează numai cu autovehicule deținute de către transportatorii autorizați, cu titlu de proprietate sau în temeiul unui contract de leasing.",
       "weight": 3
     },
     {
-      "text": "Permite taxiul cu mașini închiriate sau în comodat, reducând bariera de intrare, dar impune contract de minim 6 luni, plată bancară a chiriei, raportare la ANAF și suspendare automată la încetare.",
-      "article": "Art. I pct. 2–3, 18–19",
-      "quote": "Plata chiriei se efectuează exclusiv prin transfer bancar în contul locatorului indicat în contract. Transportatorul autorizat prezintă documentele privind plata chiriei la solicitarea organelor fiscale competente.",
-      "weight": 3
+      "text": "Primăria trebuie să decidă în maximum 30 de zile de la dosarul complet și să motiveze refuzul. Încălcarea procedurii poate atrage amendarea funcționarilor, reducând riscul blocării arbitrare.",
+      "article": "Art. I pct. 17 și 44",
+      "quote": "Respingerea cererii se motivează în fapt și în drept și se comunică solicitantului în același termen.",
+      "weight": 2
     },
     {
-      "text": "Obligă toate taxiurile să accepte plata cu cardul prin POS sau aplicație și amendează refuzul, ceea ce ajută pasagerii și reduce încasările nefiscalizate.",
-      "article": "Art. I pct. 35, 40, 42–43",
+      "text": "Dispeceratul devine opțional și în localitățile cu minimum 100 de autorizații. Telefonul poate înlocui radioul, iar documentele radio se cer numai când tehnologia folosită le impune.",
+      "article": "Art. I pct. 8, 20–23, 33, 38, 42 și 45",
+      "quote": "Transportatorii autorizați care execută servicii de transport în regim de taxi pot utiliza serviciile unui dispecerat",
+      "lawQuote": "Serviciile de dispecerat sunt obligatorii pentru toate taxiurile transportatorilor autorizați, care își desfășoară activitatea într-o localitate, cu excepția localităților unde s-au atribuit mai puțin de 100 de autorizații taxi",
+      "weight": 2
+    },
+    {
+      "text": "Operatorii pot primi comenzi direct și prin mai multe aplicații sau dispecerate. Exclusivitatea contractuală este nulă, ceea ce reduce dependența de un singur intermediar.",
+      "article": "Art. I pct. 24",
+      "quote": "Transportatorii autorizați pot prelua comenzi direct de la clienți, prin unul sau mai multe dispecerate ori prin una sau mai multe aplicații informatice.",
+      "weight": 2
+    },
+    {
+      "text": "Plata cu cardul devine obligatoriu disponibilă și trebuie acceptată la cererea clientului. Lipsa soluției funcționale și refuzul sunt sancționate cu 500–1.000 lei; sunt admise și soluții software.",
+      "article": "Art. I pct. 35, 40 și 42–43",
       "quote": "Taxiul este dotat cu un dispozitiv sau cu o soluție software funcțională care permite plata cu cardul bancar la finalizarea cursei.",
+      "lawQuote": "Un taxi poate avea dotări opționale, cum ar fi: dispozitivul fix de înregistrare a precizărilor făcute de client, perete despărțitor între conducătorul auto și clienți, dispozitiv de plată prin intermediul cardului bancar.",
       "weight": 2
     },
     {
-      "text": "Interzice dispeceratelor și aplicațiilor să impună exclusivitate sau prețuri unice, lăsând șoferii să lucreze simultan pe mai multe platforme și să concureze prin tarif.",
-      "article": "Art. I pct. 20, 24, 26",
+      "text": "Operarea permanentă se extinde din localitatea de autorizare la zona de 30 km și la întreg București–Ilfov. Sunt lărgite și posibilitățile de acces la aeroporturile din București și Ilfov.",
+      "article": "Art. I pct. 20, 27, 29 și 31",
+      "quote": "Distanța prevăzută la alin. (1) lit. a) se determină în linie dreaptă de la cel mai apropiat punct al limitei administrativ-teritoriale a localității de autorizare.",
+      "lawQuote": "permanent, în interiorul localității de autorizare, la cererea clientului;",
+      "weight": 2
+    },
+    {
+      "text": "Fiecare transportator își stabilește tarifele, iar dispeceratul nu le poate impune sau aproba. Se permite concurența prin preț, păstrând taximetrul și limitele legale de calcul, inclusiv majorarea nocturnă.",
+      "article": "Art. I pct. 14, 20, 26 și 36–37",
       "quote": "Dispeceratul nu poate stabili, impune sau condiționa tarifele practicate de transportatorii autorizați deserviți.",
+      "lawQuote": "nivelul tarifelor de distanță nu poate depăși tarifele maximale de distanță stabilite prin hotărâri ale autorității administrației publice locale",
       "weight": 2
     },
     {
-      "text": "Creează un sistem informatic național unde cetățenii pot verifica autorizația taxiului și trimite sesizări, protejând datele personale și evitând blocarea autorizărilor dacă sistemul întârzie.",
-      "article": "Art. I pct. 15",
-      "quote": "Publicul are acces la denumirea și codul de identificare fiscală ale transportatorului autorizat, localitatea de autorizare, numărul autorizației taxi, numărul de înmatriculare al autovehiculului și starea de valabilitate a autorizației.",
+      "text": "La cererea clientului, dispeceratul trebuie să prezinte tarifele taxiurilor disponibile înaintea confirmării comenzii și să respecte alegerea acestuia.",
+      "article": "Art. I pct. 41, art. 52 alin. (5) lit. d)",
+      "quote": "să informeze clientul, la cererea acestuia și înainte de confirmarea comenzii, cu privire la tarifele stabilite de transportatorii autorizați ale căror taxiuri pot prelua comanda și să respecte opțiunea clientului;",
       "weight": 2
     },
     {
-      "text": "Extinde zona de operare permanentă la 30 km și în tot București–Ilfov și interzice refuzul curselor din această zonă, adaptând legea la naveta periurbană.",
-      "article": "Art. I pct. 27, 39",
-      "quote": "să nu refuze efectuarea unei curse în zona prevăzută la art. 18 alin. (1) lit. a) și să respecte solicitările legale ale clientului;",
+      "text": "Registrul național permite verificarea publică a autorizațiilor și urmărirea reclamațiilor. Actualizarea în cinci zile și verificarea atestatelor prin ARR pot face controlul mai eficient.",
+      "article": "Art. I pct. 15, art. 13^1 alin. (1)–(5)",
+      "quote": "Sistemul permite transmiterea sesizărilor către autoritățile competente și urmărirea soluționării acestora potrivit art. 66.",
       "weight": 2
     },
     {
-      "text": "Elimină taxele locale pentru autorizațiile taxi și ecusoanele mașinilor electrice sau hibride, încurajând înnoirea flotelor cu vehicule mai puțin poluante.",
+      "text": "Registrul are acces diferențiat, scopuri limitate și un termen maxim de păstrare a datelor. Evaluările clienților nu pot justifica singure sancțiuni, iar indisponibilitatea sistemului nu poate opri activitatea.",
+      "article": "Art. I pct. 15, art. 13^1 alin. (4)–(7)",
+      "quote": "Evaluările clienților nu constituie, prin ele însele, temei pentru aplicarea sancțiunilor.",
+      "weight": 2
+    },
+    {
+      "text": "Contractele scrise identifică mașina și acordul pentru folosirea ca taxi. Plata chiriei prin bancă, comunicarea modificărilor și raportarea electronică la ANAF fac relațiile contractuale mai ușor de verificat.",
+      "article": "Art. I pct. 3, 7, 11 și 44",
+      "quote": "Plata chiriei se efectuează exclusiv prin transfer bancar în contul locatorului indicat în contract.",
+      "weight": 2
+    },
+    {
+      "text": "Încetarea închirierii sau comodatului oprește de drept folosirea autorizației pentru acea mașină. Sunt protejate drepturile proprietarului, iar verificarea continuării folosinței are termen de cinci zile lucrătoare.",
+      "article": "Art. I pct. 3 și 18–19",
+      "quote": "autorizația taxi și ecusoanele aferente autovehiculului deținut în temeiul unui contract de închiriere sau de comodat se suspendă de drept de la încetarea contractului",
+      "lawQuote": "Autorizația taxi sau orice altă copie conformă poate fi suspendată odată cu ecusoanele aferente, pentru 1-3 luni",
+      "weight": 2
+    },
+    {
+      "text": "Obligația acceptării curselor acoperă zona extinsă. Oprirea la semnul clientului are excepții explicite pentru traficul nesigur și comenzile deja acceptate, protejând circulația și rezervările.",
+      "article": "Art. I pct. 27 și 39",
+      "quote": "cu excepția situației în care se deplasează pentru preluarea unui client în urma unei comenzi acceptate sau condițiile de trafic nu permit oprirea",
+      "lawQuote": "ocazional, între localitatea de autorizare și alte localități sau puncte de interes, numai la cererea expresă a clientului, cu acordul taximetristului",
+      "weight": 2
+    },
+    {
+      "text": "Autorizațiile și contractele valabile se păstrează. Cererile nesoluționate intră în noul regim, iar clauzele vechi nu pot reintroduce contingentul, plafonul tarifar, dispeceratul sau radioul obligatoriu.",
+      "article": "Art. II alin. (1)–(3)",
+      "quote": "Cererile de eliberare a autorizațiilor taxi și procedurile de atribuire nesoluționate la intrarea în vigoare a prezentei legi se soluționează potrivit art. 14^2",
+      "weight": 2
+    },
+    {
+      "text": "Mașinile electrice și hibride sunt scutite de taxele locale pentru emiterea și prelungirea autorizației și pentru ecusoane. Este redus un cost al trecerii la vehicule potențial mai puțin poluante.",
       "article": "Art. I pct. 10",
-      "quote": "Pentru autovehiculele cu propulsie exclusiv electrică sau hibridă, potrivit mențiunilor din cartea de identitate a vehiculului, nu se percep taxe locale pentru eliberarea și prelungirea autorizației taxi și pentru eliberarea ecusoanelor aferente.",
-      "weight": 2
+      "quote": "nu se percep taxe locale pentru eliberarea și prelungirea autorizației taxi și pentru eliberarea ecusoanelor aferente.",
+      "weight": 1
     },
     {
-      "text": "Permite autorizarea mașinilor închiriate din orice județ, păstrează agrearea RAR la schimbarea titlului, anulează automat vechile clauze restrictive și restituie garanțiile.",
-      "article": "Art. I pct. 9, 13; Art. II alin. (3)–(4)",
-      "quote": "Schimbarea titlului juridic al deținerii autovehiculului de către transportatorul autorizat nu afectează valabilitatea certificatului de agreare, cu obligația actualizării datelor înscrise în acesta.",
+      "text": "Înlocuirea mașinii nu mai depinde de punctaje speciale, agrearea RAR se păstrează și la alte schimbări ale folosinței, iar lista tarifelor cere semnătura operatorului în locul ștampilei primăriei.",
+      "article": "Art. I pct. 5, 13 și 34",
+      "quote": "Schimbarea titlului juridic al deținerii autovehiculului de către transportatorul autorizat nu afectează valabilitatea certificatului de agreare",
+      "lawQuote": "certificatul de agreare obținut își menține valabilitatea și în cazul în care utilizatorul devine proprietar",
+      "weight": 1
+    },
+    {
+      "text": "Garanțiile din vechea procedură care nu au fost restituite sau reținute legal trebuie înapoiate în 30 de zile. Banii operatorilor nu mai rămân blocați după schimbarea procedurii.",
+      "article": "Art. II alin. (4)",
+      "quote": "care nu au fost restituite sau reținute potrivit legii, se restituie în termen de 30 de zile de la intrarea în vigoare a prezentei legi.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Elimină plafoanele de preț și afișarea lor la aeroport fără nicio protecție la cursele din stații sau stradă, expunând turiștii și călătorii la tarife abuzive.",
-      "article": "Art. I pct. 14, 32, 34, 36–37",
-      "quote": "tarifele pentru transportul în regim de taxi se stabilesc în mod liber și independent de fiecare transportator autorizat, cu respectarea regulilor prevăzute de prezentul articol, fără aprobarea autorităților administrației publice locale sau a dispeceratelor;",
+      "text": "Dispar plafoanele locale și afișajul tarifelor maximale la aeroport. La stații rămâne regula „primul sosit”, fără comunicarea și acceptarea obligatorie a tarifului înaintea cursei: cresc riscurile de surprize scumpe.",
+      "article": "Art. I pct. 14, 32 și 36–37; art. 20 alin. (6), nemodificat",
+      "quote": "tarifele pentru transportul în regim de taxi se stabilesc în mod liber și independent de fiecare transportator autorizat",
+      "lawQuote": "Administrația aeroportului are obligația să afișeze la peronul de îmbarcare a clienților în taxiuri lista cu tarifele maximale, aprobate de autoritățile de autorizare prevăzute la alin. (4).",
       "weight": 3
     },
     {
-      "text": "Operarea permanentă pe 30 km și în tot București–Ilfov permite firmelor să se autorizeze în comune cu taxe mici și standarde locale slabe pentru a lucra permanent în marile orașe și la aeroport.",
-      "article": "Art. I pct. 27, 31",
+      "text": "Art. IV este gol: noile obligații nu au un răgaz special de adaptare. Normele au termene de 60 sau 180 de zile, dar ar trebui să intre în vigoare odată cu legea; raportarea fiscală și plata cu cardul pot începe nepregătite.",
+      "article": "Art. III alin. (1)–(4); art. IV; art. I pct. 3 și 35",
+      "quote": "Actele normative prevăzute la alin. (1) și (2) intră în vigoare odată cu dispozițiile legale pentru aplicarea cărora au fost adoptate.",
+      "weight": 3
+    },
+    {
+      "text": "Un taxi autorizat într-o comună poate lucra permanent în municipiul vecin. Fără reguli comune între primării, apare stimulentul alegerii autorității cu taxe ori cerințe mai mici, iar controlul devine mai greu de coordonat.",
+      "article": "Art. I pct. 27 și 29; art. 13, nemodificat în rest",
       "quote": "permanent, la cererea clientului, în interiorul localității de autorizare și în zona situată la o distanță de cel mult 30 de kilometri de limita administrativ-teritorială a acesteia",
-      "weight": 3
-    },
-    {
-      "text": "Un articol permite dispeceratului să deservească taxiuri pe toată zona de 30 km sau București–Ilfov, dar alt articol îl obligă să lucreze doar cu taxiuri autorizate în aceeași localitate.",
-      "article": "Art. I pct. 20 și pct. 41",
-      "quote": "să deservească numai taxiuri care dețin autorizații taxi valabile, emise de autoritatea de autorizare competentă pentru localitatea în care este autorizat dispeceratul.",
+      "lawQuote": "permanent, în interiorul localității de autorizare, la cererea clientului;",
       "weight": 2
     },
     {
-      "text": "Deși fiecare taxi poate avea alt tarif chiar în același dispecerat, operatorul trebuie să spună prețul înainte de comandă doar la cererea clientului, nu din oficiu.",
-      "article": "Art. I pct. 41",
-      "quote": "să informeze clientul, la cererea acestuia și înainte de confirmarea comenzii, cu privire la tarifele stabilite de transportatorii autorizați ale căror taxiuri pot prelua comanda și să respecte opțiunea clientului;",
+      "text": "O aplicație poate influența accesul șoferilor și repartizarea comenzilor fără să fixeze tarife. Excluderea bazată pe lipsa stabilirii prețului poate permite evitarea obligațiilor de dispecerat pentru activități apropiate.",
+      "article": "Art. I pct. 1 și 25",
+      "quote": "fără stabilirea tarifelor de transport de către furnizorul aplicației, nu constituie activitate de dispecerat taxi în sensul prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Scoate aplicațiile care nu fixează prețuri din categoria dispeceratelor, dar nu le obligă să afișeze tariful înainte de comandă sau să verifice autorizațiile taxi.",
-      "article": "Art. I pct. 25",
-      "quote": "Intermedierea comenzilor exclusiv prin aplicații informatice care pun în legătură directă clienții cu transportatorii autorizați, fără stabilirea tarifelor de transport de către furnizorul aplicației, nu constituie activitate de dispecerat taxi în sensul prezentei legi.",
+      "text": "Abrogarea art. 14 elimină și obligația corelării autorizării cu transportul public, poluarea și aglomerația. Nu apare o evaluare înlocuitoare, deși accesul nelimitat poate adăuga trafic și emisii.",
+      "article": "Art. I pct. 16–17",
+      "quote": "Numărul autorizațiilor taxi nu se limitează. Eliberarea acestora nu poate fi condiționată de numărul locuitorilor",
+      "lawQuote": "Activitatea de transport public local de persoane în regim de taxi trebuie dimensionată în raport cu gradul de satisfacere a transportului public local de persoane realizat cu autobuze, troleibuze, microbuze, tramvaie și metrou, după caz.",
       "weight": 2
     },
     {
-      "text": "Interzice cursele pe trasee fixe doar dincolo de 30 km sau București–Ilfov, lăsând o portiță pentru operarea taxiurilor ca microbuze între comunele din jur și marile orașe.",
-      "article": "Art. I pct. 28",
+      "text": "Interdicția traseelor fixe prestabilite de șofer se mută de la limita localității la limita zonei extinse. Devin posibile trasee interurbane în interiorul zonei, fără reguli noi de coordonare cu transportul public.",
+      "article": "Art. I pct. 27–28",
       "quote": "Este interzis transportul persoanelor în regim de taxi pe trasee fixe, prestabilite de taximetrist, care depășesc zona prevăzută la art. 18 alin. (1) lit. a).",
-      "weight": 1
+      "lawQuote": "Este interzis transportul persoanelor în regim de taxi pe trasee fixe, prestabilite de taximetrist, care depășesc localitatea de autorizare.",
+      "weight": 2
     },
     {
-      "text": "Permite închirierea și comodatul mașinilor doar pentru taxi, nu și pentru transportul în regim de închiriere, fără a justifica acest tratament diferențiat între operatori.",
+      "text": "La înlocuirea mașinii dispare garanția păstrării punctajului inițial. Autorizația poate continua cu un vehicul inferior celui pentru care a fost atribuită, dacă sunt respectate cerințele legale rămase.",
+      "article": "Art. I pct. 5 și 17",
+      "quote": "cu un alt autovehicul deținut în condițiile art. 4, care îndeplinește cerințele legale pentru categoria de transport respectivă.",
+      "lawQuote": "care îndeplinește criteriile de departajare prevăzute la art. 14^2 alin. (6) cu cel puțin același punctaj",
+      "weight": 2
+    },
+    {
+      "text": "Încetarea contractului suspendă automat autorizația chiar dacă folosința continuă prin cumpărare sau alt contract. Până la verificare poate apărea o întrerupere de până la cinci zile lucrătoare, fără lipsirea efectivă de mașină.",
+      "article": "Art. I pct. 18, art. 14^3 alin. (4^1)–(4^2)",
+      "quote": "până la verificarea de către autoritatea de autorizare a documentelor care dovedesc deținerea în continuare a autovehiculului în condițiile art. 4.",
+      "lawQuote": "Autorizația taxi sau orice altă copie conformă poate fi suspendată odată cu ecusoanele aferente, pentru 1-3 luni",
+      "weight": 2
+    },
+    {
+      "text": "Taxiurile pot lucra într-o zonă comună, dar dispeceratele pot deservi numai taxiuri autorizate în propria localitate. Restricția și riscul retragerii autorizației limitează alegerea intermediarului între localități.",
+      "article": "Art. I pct. 20, 27 și 41; art. 16 lit. d), nemodificat",
+      "quote": "să deservească numai taxiuri care dețin autorizații taxi valabile, emise de autoritatea de autorizare competentă pentru localitatea în care este autorizat dispeceratul.",
+      "lawQuote": "dispeceratul deservește autovehicule pentru care nu s-au atribuit autorizații taxi sau dețin autorizații taxi atribuite de autoritățile de autorizare ale altor localități;",
+      "weight": 2
+    },
+    {
+      "text": "Inclusiv pentru leasing, proiectul cere înmatriculare în România, deși acum regula permite atribuirea indiferent de locul înmatriculării. Vehiculele cu numere străine pierd această excepție.",
+      "article": "Art. I pct. 9",
+      "quote": "se eliberează indiferent de județul în care acestea sunt înmatriculate, cu condiția înmatriculării în România.",
+      "lawQuote": "Pentru autovehiculele deținute în temeiul unui contract de leasing de către transportatorul autorizat, copia conformă se atribuie indiferent unde sunt înmatriculate acestea.",
+      "weight": 2
+    },
+    {
+      "text": "Minimum șase luni exclude contractele pentru nevoi scurte, iar limita de o mașină în comodat restrânge flotele bazate pe folosință gratuită. Nu sunt prevăzute excepții pentru înlocuiri temporare.",
+      "article": "Art. I pct. 3, art. 4 alin. (3^1)–(3^2)",
+      "quote": "Un transportator autorizat poate utiliza simultan pentru efectuarea transportului în regim de taxi cel mult un autovehicul deținut în temeiul unui contract de comodat.",
+      "weight": 2
+    },
+    {
+      "text": "Scutirea se acordă oricărui hibrid, fără prag de emisii sau condiție de rulare electrică. Se reduc veniturile locale fără compensare prevăzută, chiar când avantajul de mediu poate fi mic.",
+      "article": "Art. I pct. 10",
+      "quote": "Pentru autovehiculele cu propulsie exclusiv electrică sau hibridă, potrivit mențiunilor din cartea de identitate a vehiculului, nu se percep taxe locale",
+      "weight": 2
+    },
+    {
+      "text": "Registrul național și actualizările locale în cinci zile adaugă cheltuieli și muncă administrativă. Legea indică bugetul ANRSC, dar nu cuantifică necesarul și nu prevede resurse distincte pentru sarcinile primăriilor.",
+      "article": "Art. I pct. 15, art. 13^1 alin. (3); art. III alin. (3)",
+      "quote": "Cheltuielile aferente realizării și funcționării sistemului se finanțează din bugetul A.N.R.S.C., în limita creditelor bugetare aprobate cu această destinație.",
+      "weight": 2
+    },
+    {
+      "text": "Închirierea și comodatul sunt admise numai pentru taxi. Transportul cu șofer în regim de închiriere rămâne limitat la proprietate și leasing, păstrând bariere patrimoniale diferite pentru servicii apropiate.",
       "article": "Art. I pct. 2",
       "quote": "Transportul în regim de închiriere se realizează numai cu autovehicule deținute de transportatorii autorizați cu titlu de proprietate sau în temeiul unui contract de leasing.",
-      "weight": 1
-    },
-    {
-      "text": "Interzice taxiul după suspendarea de drept la încetarea chiriei sau comodatului, dar omite să includă această interdicție în articolul de sancțiuni modificat în același proiect.",
-      "article": "Art. I pct. 18 și pct. 45",
-      "quote": "Pe durata suspendării este interzisă efectuarea transportului în regim de taxi cu autovehiculul respectiv.",
-      "weight": 1
-    },
-    {
-      "text": "Sistemul informatic colectează evaluările clienților, dar acestea nu apar printre datele accesibile publicului și nu pot fundamenta sancțiuni, lăsând neclară utilitatea lor practică.",
-      "article": "Art. I pct. 15",
-      "quote": "Evaluările clienților nu constituie, prin ele însele, temei pentru aplicarea sancțiunilor.",
+      "lawQuote": "Transportul în regim de taxi sau transportul în regim de închiriere se realizează numai cu autovehicule deținute de către transportatorii autorizați, cu titlu de proprietate sau în temeiul unui contract de leasing.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Păstrarea unei plase de siguranță tarifare pentru cursele din stații și aeroporturi (plafon sau acord prealabil explicit al pasagerului) și introducerea unor standarde minime comune pentru operarea în zona metropolitană de 30 km și București–Ilfov.",
+    "text": "Completează art. 49 cu informarea și acceptarea tarifului înaintea cursei, alegerea explicită a taxiului și afișarea comparativă la aeroport, iar art. IV cu aplicarea etapizată după pregătirea normelor; rămân riscurile teritoriale, administrative și de mediu.",
     "removes": [
       0,
       1
     ],
-    "levelAfter": "green",
-    "scoreAfter": 2
+    "levelAfter": "yellow",
+    "scoreAfter": 3.5
   },
   "quotes": {
-    "checked": 18,
-    "verified": 18
+    "checked": 32,
+    "verified": 32,
+    "lawChecked": 18,
+    "lawVerified": 18
   }
 }

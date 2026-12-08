@@ -1,22 +1,28 @@
 {
   "slug": "plx-106-2026",
   "billId": "PL-x 106/2026",
-  "updatedAt": "2026-10-29T12:35:03.198Z",
+  "updatedAt": "2026-11-30T18:00:47.424Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L598FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Primăriile ar putea plăti salariile sportivilor din cluburile private",
-      "summaryTlDr": "O lege de un singur alineat care permite bugetelor locale să plătească salariile din cluburile sportive private. Plafonul este doar pe persoană, nu pe club, pe UAT sau pe buget. Scopul e legitim, dar textul nu are procedură, transparență sau filtru de ajutor de stat, așa că bugetul local poate ajunge sponsorul de salarii al echipei preferate a primăriei.",
+      "plainTitle": "Primăriile și județele ar putea plăti salariile și primele sportivilor din cluburile private",
+      "summaryTlDr": "Un articol scurt care deschide bugetele locale pentru salariile și primele sportivilor, antrenorilor și staff-ului din cluburile private. Pune plafon pe om, dar nu pe club, nu cere expres hotărâre de consiliu și nu spune nimic despre ajutorul de stat. Ideea se poate apăra, însă redactarea lasă prea multe uși deschise pentru bani publici.",
       "scores": {
         "agy": 6,
         "claude": 5,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Primăriile ar putea plăti salariile și primele sportivilor din cluburile private",
-      "summaryTlDr": "Sprijinul pentru sportul local e legitim, dar textul permite plata salariilor din cluburile private cu bani publici fără plafon pe club, fără procedură transparentă și fără protecție privind ajutorul de stat. Riscul real este dublu: bani locali cheltuiți discreționar, apoi recuperați de la cluburi, cu dobândă, dacă intervine Comisia Europeană.",
+      "plainTitle": "Primăriile și consiliile județene ar putea plăti din banii locali salariile și primele de victorie ale sportivilor din cluburile private",
+      "summaryTlDr": "Un singur alineat deschide un canal de bani publici spre salariile cluburilor private, fără să ceară hotărâre de consiliu, selecție competitivă sau plafon pe club. Mai e și riscul serios de ajutor de stat nenotificat. Intenția de a sprijini sportul local e legitimă, dar textul e prea vag pentru sumele pe care le permite.",
       "scores": {
         "agy": 6,
-        "claude": 5,
-        "codex": 4
-      }
+        "claude": 6,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,79 +47,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul neschimbat: autoritățile locale pot da până la ~145.000 lei/an de persoană",
-      "summary": "Senatul a adoptat textul inițiatorului fără nicio schimbare de fond. Diferă doar formula de adoptare și semnăturile. Rămân aceleași riscuri: ~145.000 lei/an de persoană din bani locali, fără plafon pe club, fără selecție competitivă și fără transparență.",
+      "headline": "Senatul a păstrat textul inițial: autoritățile locale pot plăti salarii sportivilor, fără plafon pe club",
+      "summary": "Senatul a adoptat textul fără schimbări de fond. Diferă doar formula de adoptare și semnăturile. Rămân aceleași riscuri: până la 36 de salarii minime pe an de persoană din bugete locale, fără limită pe club și fără o procedură clară de decizie.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Până la ~36 salarii minime/an de persoană, peste 145.000 lei, din bugete locale",
+            "text": "Plafon de 30 salarii minime pe persoană, fără limită totală pe club sau buget",
             "major": true,
-            "article": "art. unic, alin. (3¹)"
+            "article": "art. unic"
           },
           {
-            "text": "Niciun plafon pe club, pe număr de persoane sau ca procent din buget",
+            "text": "Neclar dacă cota de 30% pentru copii și juniori se aplică acestor bani",
             "major": true,
-            "article": "art. unic, alin. (3¹)"
+            "article": "art. unic"
           },
           {
-            "text": "Fără selecție competitivă sau criterii; „pot” lasă banii la discreția politică locală",
-            "major": true,
-            "article": "art. unic, alin. (3¹)"
-          },
-          {
-            "text": "Nu cere legătura clubului cu comunitatea, contract cu obiective sau lipsa datoriilor la buget",
-            "major": true,
-            "article": "art. unic, alin. (3¹)"
-          },
-          {
-            "text": "„Colectiv tehnic”: neclar dacă plafonul e pentru tot colectivul sau fiecare membru",
-            "major": true,
-            "article": "art. unic, alin. (3¹)"
-          },
-          {
-            "text": "Nicio obligație de a publica contractele, sumele și beneficiarii",
+            "text": "Nu cere expres hotărâre de consiliu; nu e clar cine și cum decide plata",
             "major": false,
-            "article": "art. unic, alin. (3¹)"
+            "article": "art. unic"
           },
           {
-            "text": "„De orice altă natură” poate acoperi contracte civile, drepturi de imagine, intermediari",
+            "text": "Primele de victorie se suprapun cu premierea deja permisă la alin. (2) lit. f)",
             "major": false,
-            "article": "art. unic, alin. (3¹)"
+            "article": "art. unic"
           },
           {
-            "text": "Nu spune cine stabilește obiectivul „final sau intermediar” pentru prime",
+            "text": "Nu se spune cine stabilește obiectivele pentru care se plătesc prime",
             "major": false,
-            "article": "art. unic, alin. (3¹)"
-          },
-          {
-            "text": "„Pe an”: neclar dacă e an calendaristic sau sezon competițional",
-            "major": false,
-            "article": "art. unic, alin. (3¹)"
-          },
-          {
-            "text": "Greșeală de redactare în text: „prime de victoriei”",
-            "major": false,
-            "article": "art. unic, alin. (3¹)"
+            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Primele sunt limitate: maximum 12 pe an, câte 0,5 salarii minime",
+            "text": "Plafon pe persoană: maximum 30 salarii minime pe an pentru salarii",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Primele au limită: 0,5 salarii minime fiecare, cel mult 12 pe an",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Finanțarea e opțională: autoritățile locale pot, nu sunt obligate, să aloce bani",
             "major": false,
-            "article": "art. unic, alin. (3¹)"
+            "article": "art. unic"
           }
         ],
         "partial": false
       },
       "diff": {
         "added": 3,
-        "removed": 4,
-        "same": 0
+        "removed": 3,
+        "same": 0.25
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:34:45.799Z"
+      "schema": 4,
+      "basis": {
+        "a": "524d63e74a4a643e",
+        "b": "df97e823f71f3c23",
+        "findings": "bde9a0eb684b1c1b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:30:34.146Z"
     }
   ]
 }

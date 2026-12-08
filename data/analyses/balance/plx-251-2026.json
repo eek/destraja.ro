@@ -1,81 +1,89 @@
 {
   "slug": "plx-251-2026",
   "billId": "Pl-x 251/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:54:23.886Z",
-  "inputHash": "10f3d3ad816d",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:13:42.037Z",
+  "inputHash": "89784f771022",
   "riskScore": 2.7,
-  "summary": "Un scop educativ legitim, stricat de o redactare stângace a unei singure fraze care încurcă denumirea disciplinei și calendarul ei.",
+  "input": {
+    "textChars": 1023,
+    "memoChars": 2254,
+    "baseline": {
+      "file": "data/baseline/plx-251-2026.json",
+      "key": "01ad061662735673",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop educativ util, dar redactat stângaci într-un singur alineat care amână involuntar materii deja obligatorii și încurcă denumirea disciplinei.",
   "good": [
     {
-      "text": "Adaugă în programa de istorie a comunismului un modul obligatoriu despre Mineriada din iunie 1990. Elevii vor afla despre o represiune violentă petrecută după 1989.",
+      "text": "Introduce obligatoriu în liceu studiul Mineriadei din iunie 1990 ca parte a tranziției democratice, completând istoria recentă predată elevilor cu un episod major de după 1989.",
       "article": "art. unic (art. 88 alin. (3))",
-      "quote": "Istoria comunismului din România, care conține și modulul obligatoriu despre Mineriada din iunie 1990",
+      "quote": "\"Istoria comunismului din România, care conține și modulul obligatoriu despre Mineriada din iunie 1990 ca parte a tranziției democratice post-comuniste\"",
       "weight": 2
     },
     {
-      "text": "Confirmă că istoria Holocaustului și istoria comunismului rămân discipline obligatorii pentru toți liceenii, în trunchiul comun.",
+      "text": "Integrează tema ca modul într-o materie deja existentă din trunchiul comun, fără a crea o disciplină separată care să încarce orarul elevilor, păstrând cadrul actual de colaborare cu IICCMER.",
       "article": "art. unic (art. 88 alin. (3))",
-      "quote": "(3) Planurile-cadru ale învățământului liceal includ \"Istoria evreilor. Holocaustul\" și",
-      "weight": 1
-    },
-    {
-      "text": "Modulul nou începe abia în 2027-2028. Ministerul are timp să pregătească programa, materialele și profesorii.",
-      "article": "art. unic (art. 88 alin. (3))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Nu impune taxe, autorizații, raportări sau sancțiuni pentru cetățeni ori firme. Nu rezervă manualele unui anumit furnizor.",
-      "article": "art. unic",
-      "quote": null,
+      "quote": "Planurile-cadru ale învățământului liceal includ \"Istoria evreilor. Holocaustul\" și \"Istoria comunismului din România, care conține și modulul obligatoriu despre Mineriada din iunie 1990 ca parte a tranziției democratice post-comuniste\", ca discipline școlare, parte a trunchiului comun",
+      "lawQuote": "Planurile-cadru ale învățământului liceal includ „Istoria evreilor. Holocaustul“ și „Istoria comunismului din România“, ca discipline școlare, parte a trunchiului comun.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Ghilimelele se închid după descrierea modulului. Legal, numele disciplinei devine o frază lungă, care ar trebui trecută ca atare în cataloage, foi matricole și planuri-cadru.",
-      "article": "art. unic (art. 88 alin. (3))",
-      "quote": "modulul obligatoriu despre Mineriada din iunie 1990 ca parte a tranziției democratice post-comuniste\", ca discipline școlare",
-      "weight": 3
-    },
-    {
-      "text": "Alineatul e rescris în întregime, cu un singur an de start pentru ambele discipline. Pare să le amâne până în 2027-2028, deși ele se predau deja și au termene proprii în dispozițiile tranzitorii.",
+      "text": "Termenul «începând cu anul școlar 2027-2028» e pus la finalul frazei și se aplică literal ambelor discipline, riscând să pară o amânare a două materii deja obligatorii prin legea în vigoare.",
       "article": "art. unic (art. 88 alin. (3))",
       "quote": "ca discipline școlare, parte a trunchiului comun, începând cu anul școlar 2027-2028",
-      "weight": 3
-    },
-    {
-      "text": "Conținutul pe module ține de programa școlară, aprobată de ministru împreună cu instituțiile de specialitate (art. 88 alin. (2) și (6)), nu de lege. Legea devine rigidă la orice actualizare.",
-      "article": "art. unic (art. 88 alin. (3))",
-      "quote": null,
+      "lawQuote": "Planurile-cadru ale învățământului liceal includ „Istoria evreilor. Holocaustul“ și „Istoria comunismului din România“, ca discipline școlare, parte a trunchiului comun.",
       "weight": 2
     },
     {
-      "text": "Nu prevede ore în plus și nici o estimare a costurilor pentru programă, materiale și formarea profesorilor. Modulul intră în timpul deja alocat, iar impactul bugetar nu e evaluat.",
+      "text": "Include întreaga descriere a modulului între ghilimelele numelui disciplinei, schimbându-i accidental denumirea oficială și rupând corelarea cu art. 88 alin. (6), unde materia rămâne «Istoria comunismului din România».",
+      "article": "art. unic (art. 88 alin. (3))",
+      "quote": "\"Istoria comunismului din România, care conține și modulul obligatoriu despre Mineriada din iunie 1990 ca parte a tranziției democratice post-comuniste\"",
+      "lawQuote": "Programa școlară, manualele, materialele didactice și metodologiile specifice pentru disciplina „Istoria comunismului din România“ se elaborează de către Ministerul Educației",
+      "weight": 2
+    },
+    {
+      "text": "Introduce conținut tematic (un modul) în articolul care stabilește lista materiilor din planul-cadru, fără a modifica art. 88 alin. (6), unde Ministerul Educației și IICCMER elaborează efectiv programa și manualele.",
+      "article": "art. unic (art. 88 alin. (3))",
+      "quote": "Planurile-cadru ale învățământului liceal includ \"Istoria evreilor. Holocaustul\" și \"Istoria comunismului din România, care conține și modulul obligatoriu despre Mineriada din iunie 1990 ca parte a tranziției democratice post-comuniste\"",
+      "lawQuote": "Programele școlare, ca documente curriculare reglatoare, stabilesc oferta educațională pentru discipline de studiu/domenii de studiu/module de pregătire, având în vedere un buget de timp și un parcurs școlar determinat",
+      "weight": 2
+    },
+    {
+      "text": "Nu prevede niciun termen pentru revizuirea programelor liceale deja aprobate și a manualelor existente, nici impactul bugetar al actualizării și retipăririi acestora înainte de 2027-2028.",
       "article": "art. unic",
       "quote": null,
       "weight": 1
     },
     {
-      "text": "Are greșeli de redactare: „nru.” în loc de „nr.” și ghilimele deschise „ și închise \" fără pereche. Sunt mărunte, dar arată o tehnică legislativă neglijentă.",
-      "article": "art. unic (partea introductivă)",
-      "quote": "publicată în Monitorul Oficial al României, Partea I, nru. 613 din data de 5 iulie 2023",
+      "text": "Conține greșeli de tehnică legislativă și redactare: anunță că legea «se modifică și se completează» deși face o singură modificare, scrie greșit «nru. 613» și folosește incorect ghilimelele și punctuația finală.",
+      "article": "art. unic",
+      "quote": "publicată în Monitorul Oficial al României, Partea I, nru. 613 din data de 5 iulie 2023, cu modificările și completările ulterioare, se modifică și se completează după cum urmează:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Păstrați alin. (3) nemodificat. Adăugați un alineat nou care să spună doar că programa disciplinei „Istoria comunismului din România” include, din 2027-2028, un modul despre Mineriada din iunie 1990.",
+    "text": "Păstrarea denumirii scurte la art. 88 alin. (3), mutarea obligației modulului la art. 88 alin. (6), stabilirea termenului 2027-2028 și a revizuirii manualelor într-un articol tranzitoriu separat și corectarea erorilor de redactare.",
     "removes": [
       0,
-      1
+      1,
+      2,
+      3,
+      4
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 5,
-    "verified": 5
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

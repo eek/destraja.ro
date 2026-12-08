@@ -1,0 +1,80 @@
+{
+  "slug": "plx-221-2025",
+  "billId": "PL-x 221/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:36:07.988Z",
+  "inputHash": "e6e31169d7ed",
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 1474,
+    "memoChars": 4605,
+    "baseline": {
+      "file": "data/baseline/plx-221-2025.json",
+      "key": "25ed5982f5c011b9",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O regulă utilă, cu sancțiune moderată, dar cu situațiile de aplicare și modul de alternare insuficient precizate.",
+  "good": [
+    {
+      "text": "Când o bandă este blocată, șoferii de alături trebuie să permită intrarea alternativă a vehiculelor; obligația, susținută de amendă, poate reduce blocajele și împiedică refuzul sistematic al accesului.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": "conducătorii vehiculelor de pe banda adiacentă sunt obligați să permită, alternativ, vehiculelor de pe banda afectată să se încadreze pe banda adiacentă.",
+      "weight": 3
+    },
+    {
+      "text": "Noua abatere primește amenda din clasa I, cu excluderea expresă din clasa a III-a aplicabilă regulilor pe benzi; sancțiunea este moderată, fără introducerea unor puncte de penalizare sau suspendări specifice.",
+      "article": "art. unic pct. 2 și 3",
+      "quote": "nerespectarea regulilor privind circulația pe benzi, cu excepția cazului prevăzut la art.99 pct.19;",
+      "lawQuote": "(1) Constituie contravenții și se sancționează cu amenda prevăzută în clasa a III-a de sancțiuni următoarele fapte săvârșite de persoane fizice:",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Regula nu distinge clar blocarea benzii de opririle temporare, precum așteptarea la semafor, și se aplică indiferent de viteza traficului; șoferii pot interpreta diferit când trebuie să permită intrarea.",
+      "article": "art. unic pct. 1 – art. 42 alin. (2)",
+      "quote": "circulația pe una dintre benzi nu poate fi continuată din cauza unui obstacol, unei îngustări a drumului sau din orice alte motive",
+      "weight": 2
+    },
+    {
+      "text": "Nu fixează locul alternării și conduita celui care intră, deci nu asigură folosirea ambelor benzi până la îngustare; coordonarea cu obligația existentă de asigurare poate genera dispute la accident.",
+      "article": "art. unic pct. 1 – art. 42 alin. (2)",
+      "quote": "conducătorii vehiculelor de pe banda adiacentă sunt obligați să permită, alternativ, vehiculelor de pe banda afectată să se încadreze pe banda adiacentă.",
+      "weight": 2
+    },
+    {
+      "text": "La trei sau mai multe benzi, nu precizează cum se distribuie vehiculele dacă banda din mijloc se blochează și nici cum se aplică alternarea când banda vecină este rezervată; pot apărea manevre concurente și dispute.",
+      "article": "art. unic pct. 1 – art. 42 alin. (2)",
+      "quote": "Atunci când, pe drumurile cu mai multe benzi de circulație pe sens, circulația pe una dintre benzi nu poate fi continuată",
+      "weight": 2
+    },
+    {
+      "text": "Art. 42 are acum un singur alineat nenumerotat, dar proiectul adaugă alin. (2) după „alineatul (1)”; trimiterile la art. 99 și 101 omit alin. (1). Sunt imprecizii de structură și trimitere, ușor de corectat.",
+      "article": "art. unic pct. 1–3",
+      "quote": "La articolul 42, după alineatul (1) se introduce un nou alineat, alin.(2), cu următorul cuprins:",
+      "lawQuote": "Când circulația se desfășoară pe două sau mai multe benzi pe sens, acestea se folosesc de către conducătorii de vehicule în funcție de intensitatea traficului și viteza de deplasare,",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Rescrieți pct. 1 pentru blocaje în trafic lent, cu alternare lângă îngustare, obligații coordonate pentru ambele benzi și reguli pentru benzi multiple sau rezervate, apoi corectați numerotarea și trimiterile; ar rămâne riscurile obișnuite de aplicare.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

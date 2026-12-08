@@ -1,110 +1,171 @@
 {
   "slug": "plx-78-2026",
   "billId": "PL-x 78/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-20T09:46:56.521Z",
-  "inputHash": "04547d962bb7",
-  "riskScore": 5.7,
-  "summary": "Proiectul prelungește programe necesare de consolidare a școlilor, spitalelor și blocurilor avariate, dar adaugă multiple prevederi abuzive, neclare sau nemotivate.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:00:43.915Z",
+  "inputHash": "204d9dca43d2",
+  "riskScore": 6,
+  "input": {
+    "textChars": 32789,
+    "memoChars": 60000,
+    "baseline": {
+      "file": "data/baseline/plx-78-2026.json",
+      "key": "6ad78bf1125c2b9b",
+      "articlesShown": 17,
+      "truncated": false
+    }
+  },
+  "summary": "Aprobă fără modificări o ordonanță deja aplicabilă, cu măsuri utile pentru siguranța clădirilor, dar cu mai multe probleme independente privind locuirea, accesul la finanțare și sarcinile proprietarilor.",
   "good": [
     {
-      "text": "Prelungește până în 2028 programele naționale de consolidare seismică și eficientizare energetică pentru școli și spitale publice, evitând blocarea lucrărilor.",
-      "article": "Art. I pct. 1 și Art. III pct. 1",
-      "quote": "Programul se derulează în perioada 2023-2028 și are ca obiectiv general proiectarea și execuția lucrărilor de intervenții la clădirile aferente infrastructurii de sănătate publică",
+      "text": "Menține până în 2028 consolidarea și eficientizarea energetică a școlilor și spitalelor, iar expertizele până în 2027; investițiile pentru siguranța elevilor și pacienților pot continua.",
+      "article": "art. unic; OUG, art. I pct. 1 și 3; art. III pct. 1, 3, 4 și 6",
+      "quote": "Programul se derulează în perioada 2023-2028 și are ca obiectiv general proiectarea și execuția lucrărilor de intervenții",
+      "lawQuote": "Programul prevăzut la alin. (1) se derulează în perioada 2023-2027.",
       "weight": 3
     },
     {
-      "text": "Permite includerea blocurilor afectate de incendii, explozii sau accidente tehnice în programul național, finanțând inclusiv demolarea și reconstrucția clădirii.",
-      "article": "Art. V pct. 9 și 10 (art. 15¹ și art. 17 alin. 1²)",
-      "quote": "pot fi incluse și clădirile multietajate cu destinație principală de locuință afectate de acțiuni accidentale sau accidente tehnice, generate de incendii, explozii sau alte asemenea cauze.",
+      "text": "Permite sprijinirea blocurilor lovite de incendii ori explozii, inclusiv demolarea și reconstruirea când expertiza o cere; accesul se bazează pe expertiză și constatarea ISU, fără criteriile seismice obișnuite.",
+      "article": "OUG, art. V pct. 9 și 10 — art. 15¹ și art. 17 alin. (1²)-(1³)",
+      "quote": "în situația în care expertiza tehnică prevăzută la art. 15¹ alin. (2) stabilește necesitatea demolării clădirii",
+      "lawQuote": "în situația în care expertiza tehnică prevăzută la art. 15^1 alin. (2) stabilește necesitatea demolării clădirii",
       "weight": 3
     },
     {
-      "text": "Permite autorităților locale să execute imediat lucrări de punere în siguranță la blocurile afectate de accidente tehnice, la cererea proprietarilor, pentru a proteja viețile.",
-      "article": "Art. V pct. 5 (art. 9 alin. 3 lit. l)",
-      "quote": "executarea, de îndată, a lucrărilor de intervenție în primă urgență pentru punerea în siguranță a clădirilor prevăzute la art. 15¹, la solicitarea asociației de proprietari/proprietarilor",
+      "text": "Obligă primarii să pună de îndată în siguranță blocurile avariate de accidente, la cererea proprietarilor; intervenția rapidă poate împiedica agravarea avariilor și vătămarea oamenilor.",
+      "article": "OUG, art. V pct. 5 — art. 9 alin. (3) lit. l); art. VI",
+      "quote": "executarea, de îndată, a lucrărilor de intervenție în primă urgență pentru punerea în siguranță a clădirilor prevăzute la art. 15¹",
+      "weight": 3
+    },
+    {
+      "text": "Obligă ANCPI să noteze riscul seismic pentru întregul imobil și cere cadastrarea clădirilor RsI/RsII; cumpărătorii și coproprietarii pot afla vulnerabilitatea clădirii, iar consolidarea se poate pregăti mai ușor.",
+      "article": "OUG, art. V pct. 2 și 3 — art. 3¹ și art. 5¹",
+      "quote": "Notarea se efectuează pentru întregul imobil înscris în cartea funciară, indiferent de forma de proprietate, în vederea asigurării informării corecte și complete a tuturor coproprietarilor și a terților",
       "weight": 2
     },
     {
-      "text": "Obligă ANCPI să noteze din oficiu în cartea funciară clasa de risc seismic a întregii clădiri, asigurând transparență pentru proprietari, cumpărători și chiriași.",
-      "article": "Art. V pct. 2 (art. 3¹)",
-      "quote": "Notarea se efectuează pentru întregul imobil înscris în cartea funciară, indiferent de forma de proprietate, în vederea asigurării informării corecte și complete a tuturor coproprietarilor și a terților asupra vulnerabilității seismice a construcției.",
+      "text": "Permite consolidări RsI/RsII din bani locali când nu se accesează programul și intervenții după accidente; consiliile pot face nerambursabile cheltuielile locale pentru locuințele din program, cu excepțiile legale.",
+      "article": "OUG, art. V pct. 8 și 11 — art. 11 alin. (5) și art. 18 alin. (1¹)",
+      "quote": "sumele alocate de la bugetul local prevăzute la art. 17 alin. (2) pot fi declarate nerambursabile, cu excepția situațiilor prevăzute la alin. (6) și (7).",
+      "lawQuote": "pentru toate clădirile care întrunesc criteriile prevăzute de Programul național de consolidare a clădirilor cu risc seismic ridicat și pentru care nu se accesează fondurile alocate prin program",
       "weight": 2
     },
     {
-      "text": "Prelungește până în 2027 programul național care finanțează expertizele tehnice pentru clădirile din învățământ și sănătate, corelându-l cu obligația legală de expertizare.",
-      "article": "Art. III pct. 4 (art. 18 alin. 2)",
-      "quote": "Programul prevăzut la alin. (1) se derulează în perioada 2023-2027.",
+      "text": "Păstrează avizarea tehnică, la cerere, pentru clădirile esențiale ori cu pericol major și pentru locuințele și clădirile publice RsI/RsII din program; soluțiile de consolidare pot fi verificate de specialiști.",
+      "article": "OUG, art. V pct. 4 — art. 8 alin. (1) lit. a) și b)",
+      "quote": "precum și în clasa II de importanță, care prezintă un pericol major pentru siguranța publică în cazul prăbușirii sau avarierii grave",
+      "lawQuote": "Ministerul Dezvoltării, Lucrărilor Publice și Administrației, în calitatea sa de autoritate de reglementare în domeniul construcțiilor, va acționa, la solicitarea factorilor interesați, pentru:",
       "weight": 2
     },
     {
-      "text": "Permite primăriilor să finanțeze consolidări din bugetul local și să declare nerambursabile sumele alocate blocurilor de locuințe, reducând povara financiară pe locatari.",
-      "article": "Art. V pct. 8 și 11 (art. 11 alin. 5 și art. 18 alin. 1¹)",
-      "quote": "Autoritățile administrației publice locale pot finanța din bugetele locale, în limita fondurilor aprobate anual cu această destinație, prin programe multianuale proprii de acțiuni privind expertizarea, proiectarea și execuția lucrărilor de intervenție",
-      "weight": 2
-    },
-    {
-      "text": "Include spațiile de depozitare a rezervelor de stat și de mobilizare în categoria clădirilor de utilitate publică eligibile pentru măsuri de reducere a riscului seismic.",
-      "article": "Art. V pct. 1 (art. 2 lit. b)",
+      "text": "Menține accesul la program pentru clădirile apărării, ordinii publice și rezervelor strategice, cu program separat pentru SIE; permite protejarea serviciilor esențiale și a stocurilor de urgență.",
+      "article": "OUG, art. V pct. 1 și 7 — art. 2 lit. b) și art. 11 alin. (4)",
       "quote": "precum și spații în care sunt depozitate produse de interes strategic, respectiv stocuri rezervă de stat și/sau stocuri rezervă de mobilizare.",
+      "lawQuote": "Prin excepție de la prevederile alin. (3), Serviciul de Informații Externe întocmește propriile programe de consolidare a clădirilor cu risc seismic ridicat, aprobate de către ordonatorul principal de credite.",
+      "weight": 2
+    },
+    {
+      "text": "Cere evidențierea relocării și a surselor de plată în bugetul lucrării; transferurile pentru cheltuielile din capitolul 7 cer act adițional. Aceste cerințe fac finanțarea mai ușor de verificat.",
+      "article": "OUG, art. V pct. 10 și 14 — art. 17 alin. (1³) și art. 23 lit. b)",
+      "quote": "devizul general, cu includerea cheltuielilor prevăzute la art. 10 alin. (3), precum și cu identificarea categoriilor de cheltuieli ce se finanțează de la bugetul de stat și a celor suportate de autoritatea locală/beneficiar;",
+      "lawQuote": "sumele aferente pot fi transferate de la bugetul de stat numai după încheierea unui act adițional la contractul de finanțare.",
+      "weight": 2
+    },
+    {
+      "text": "Permite constatarea refuzului de informații sau sprijin și include instituțiile publice între cei sancționabili pentru obligațiile legale; ajută deblocarea consolidărilor și responsabilizarea autorităților.",
+      "article": "OUG, art. V pct. 6 și 16 — art. 9 alin. (5) și art. 33 alin. (2)",
+      "quote": "precum și nerespectarea obligației de furnizare a informațiilor și sprijinului prevăzute la art. 10 alin. (6).",
+      "lawQuote": "precum și instituțiilor și autorităților publice care au obligații prevăzute de prezenta lege.",
+      "weight": 2
+    },
+    {
+      "text": "Permite avansarea banilor locali pentru reparații și revizii după avarii edilitare extinse, cu rambursare inclusiv în rate; lucrările pot începe fără plata integrală imediată din partea locatarilor.",
+      "article": "OUG, art. VIII — art. 10¹ alin. (1)-(3) din Legea nr. 196/2018",
+      "quote": "se recuperează, într-o singură tranșă sau în mai multe rate, în termenul și condițiile stabilite prin hotărârea autorității deliberative.",
+      "weight": 2
+    },
+    {
+      "text": "Cere notificarea proprietarilor și a celor care folosesc spațiile după semnarea contractului de proiectare; aceștia primesc o informare formală despre obligația de eliberare a clădirii.",
+      "article": "OUG, art. V pct. 13 — art. 20 alin. (3)",
+      "quote": "beneficiarii notifică proprietarii și deținătorii cu orice titlu, ai spațiilor cu destinația principală de locuință, precum și a spațiilor cu altă destinație",
+      "lawQuote": "beneficiarii notifică proprietarii și deținătorii, cu orice titlu, ai spațiilor cu destinația principală de locuință, precum și ai spațiilor cu altă destinație",
+      "weight": 1
+    },
+    {
+      "text": "Termenele pentru contractare și acte limitează menținerea nelimitată pe liste a proiectelor care nu avansează; pentru revenirea în programul de consolidare se cere autorizație, deci pregătire efectivă.",
+      "article": "OUG, art. I pct. 2; art. III pct. 2 și 5; art. V pct. 12",
+      "quote": "Depunerea unei noi solicitării de includere în program pentru același obiectiv de investiții se poate face numai dacă aceasta este însoțită de autorizația de construire",
+      "lawQuote": "Depunerea unei noi solicitări de includere în program pentru același obiectiv de investiții se poate face numai dacă aceasta este însoțită de autorizația de construire",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Interzice orice activitate în locuințe la 45 de zile de la contractul de proiectare, deși eliberarea are termen de 6 luni și șantierul nu a început, fără a garanta locuință alternativă.",
-      "article": "Art. V pct. 13 (art. 20 alin. 3-5)",
-      "quote": "le este strict interzisă desfășurarea activităților comerciale, precum și a oricăror activități de orice natură, atât în spațiile de locuit și anexele aferente, cât și în spațiile cu altă destinație decât cea de locuință",
+      "text": "Interzice orice activitate la 45 de zile după notificarea legată de proiectare, putând atinge locuirea inclusiv în RsII, deși mutarea are șase luni; nu garantează începerea lucrărilor și nu fixează expres sfârșitul interdicției.",
+      "article": "OUG, art. V pct. 13 — art. 20 alin. (3)-(5)",
+      "quote": "le este strict interzisă desfășurarea activităților comerciale, precum și a oricăror activități de orice natură, atât în spațiile de locuit și anexele aferente",
+      "lawQuote": "de la data încheierii contractului de achiziție publică de servicii de proiectare pentru clădirile incluse în program",
       "weight": 3
     },
     {
-      "text": "Obligă la cadastrarea în 1 an a clădirilor RsI/RsII sub amendă, fără a stabili cine răspunde într-un bloc, fără reguli pentru expertize vechi și cu intrare în vigoare necorelată în Art. VI.",
-      "article": "Art. V pct. 3, pct. 15 și Art. VI",
-      "quote": "au obligația de a proceda la întocmirea documentației cadastrale și la înscrierea imobilului în sistemul integrat de cadastru și carte funciară, în termen de maxim un an",
+      "text": "Elimină proiectele fără contract la 31.12.2026, chiar dacă ministerul nu are fonduri; în programul de consolidare, elimină proiectele fără acte în doi ani, fără tranziție pentru cele vechi, și cere autorizație la revenire.",
+      "article": "OUG, art. I pct. 2; art. III pct. 2 și 5; art. V pct. 12",
+      "quote": "există obiective de investiții pentru care nu au fost încheiate contracte de finanțare între beneficiari și Ministerul Dezvoltării, Lucrărilor Publice și Administrației, acestea se elimină din listă.",
+      "lawQuote": "iar pentru documentațiile conforme, în limita creditelor de angajament aprobate anual cu această destinație, prevăzute în legea bugetară anuală, încheie contracte de finanțare.",
+      "weight": 3
+    },
+    {
+      "text": "Termenul cadastral de un an vine cu amenzi de 5.000–10.000 lei, fără reguli clare pentru expertizele vechi, blocajele de proprietate ori împărțirea obligației între proprietari, asociație și administratori.",
+      "article": "OUG, art. V pct. 3, 15 și 16 — art. 5¹ și art. 33; art. VI",
+      "quote": "au obligația de a proceda la întocmirea documentației cadastrale și la înscrierea imobilului în sistemul integrat de cadastru și carte funciară",
+      "lawQuote": "a) cu amendă de la 5.000 de lei la 10.000 de lei:",
       "weight": 2
     },
     {
-      "text": "Transformă ajutorul primăriei la avarii de minim 25% din blocuri în creanță fiscală cu penalități pentru proprietari, fără regres contra operatorului vinovat.",
-      "article": "Art. VIII (art. 10¹ din Legea 196/2018)",
-      "quote": "Sumele virate în contul asociației de proprietari, potrivit alin. (1), reprezintă creanțe bugetare de încasat de la asociațiile de proprietari sau de la proprietari, după caz",
+      "text": "Condiționează avansarea banilor pentru avarii de afectarea a minimum 25% din condominiile localității; un bloc grav avariat poate rămâne fără acest ajutor, indiferent câte persoane sunt afectate.",
+      "article": "OUG, art. VIII — art. 10¹ alin. (1) din Legea nr. 196/2018",
+      "quote": "care afectează minim 25% din condominiile aflate în raza teritorială",
       "weight": 2
     },
     {
-      "text": "Elimină automat din programe școlile și spitalele care nu semnează contract până la 31 decembrie 2026, chiar dacă întârzierea vine de la buget sau minister, lăsând doar 7 luni după expertizare.",
-      "article": "Art. I pct. 2, Art. III pct. 2 și pct. 5",
-      "quote": "Includerea în lista prevăzută la art. 8 alin. (2) și încheierea contractelor de finanțare prevăzute la alin. (1) se face cel târziu până la data de 31 decembrie 2026.",
+      "text": "Avansul pentru avarii se recuperează fiscal de la proprietari/asociații, cu majorări și fără protecții pentru veniturile mici; recuperarea de la eventualul vinovat rămâne pe căile generale, fără mecanism special.",
+      "article": "OUG, art. VIII — art. 10¹ alin. (2)-(3) din Legea nr. 196/2018",
+      "quote": "În caz de neplată la termenul stabilit, autoritățile administrației publice locale calculează majorări de întârziere",
       "weight": 2
     },
     {
-      "text": "Elimină din program clădirile fără documente depuse în 2 ani și cere autorizație de construire la reaplicare; lipsa normei tranzitorii poate scoate imediat proiectele incluse din 2023.",
-      "article": "Art. V pct. 12 (art. 19 alin. 6)",
-      "quote": "Depunerea unei noi solicitării de includere în program pentru același obiectiv de investiții se poate face numai dacă aceasta este însoțită de autorizația de construire pentru obiectivul de investiții respectiv.",
+      "text": "Reconstrucția trebuie să copieze compartimentarea veche și poate avea locuințe sub suprafețele minime legale; ajutorul reface proprietatea, dar perpetuează condiții locative sub standardele actuale.",
+      "article": "OUG, art. V pct. 10 — art. 17 alin. (1⁴)",
+      "quote": "clădirile noi se realizează pe același amplasament, cu aceeași configurație și compartimentare ca cele inițiale, fără a fi obligatorie respectarea exigențelor minimale pentru suprafețe.",
+      "lawQuote": "clădirile noi se realizează pe același amplasament, cu aceeași configurație și compartimentare ca cele inițiale, fără a fi obligatorie respectarea exigențelor minimale pentru suprafețe.",
       "weight": 2
     },
     {
-      "text": "Transferă Corpul B3 al Palatului Parlamentului (115 mil. lei) de la RA-APPS la MDLPA prin derogare de la coduri, fără motivarea urgenței în preambul și cu date tehnice lipsă în anexă.",
-      "article": "Art. IX și Anexa",
-      "quote": "Prin derogare de la prevederile art. 299 din Ordonanța de urgență a Guvernului nr.57/2019 privind Codul administrativ, cu modificările și completările ulterioare și ale art. 867 din Legea nr. 287/2009 privind Codul Civil",
+      "text": "Obligația primarilor de a executa imediat lucrări după accidente nu este însoțită de o alocare dedicată sau de reguli pentru lipsa fondurilor; bugetele locale pot primi sarcini urgente pe care nu le pot acoperi.",
+      "article": "OUG, art. V pct. 5 — art. 9 alin. (3) lit. l)",
+      "quote": "executarea, de îndată, a lucrărilor de intervenție în primă urgență pentru punerea în siguranță a clădirilor prevăzute la art. 15¹",
       "weight": 2
     },
     {
-      "text": "Textul articolului X se oprește brusc la „alineatele (2) – (6)” fără a spune ce se întâmplă cu ele (ex. abrogare), încălcând claritatea legii și nefiind motivat în preambul.",
-      "article": "Art. X",
+      "text": "Transferul administrării Corpului B3, de 115,05 milioane lei, nu are o urgență proprie motivată în preambul, deși este făcut prin OUG și derogă de la regulile generale; există risc de neconstituționalitate.",
+      "article": "OUG, preambulul și art. IX; anexa",
+      "quote": "Prin derogare de la prevederile art. 299 din Ordonanța de urgență a Guvernului nr.57/2019 privind Codul administrativ",
+      "weight": 2
+    },
+    {
+      "text": "Art. X nu spune ce se întâmplă cu alineatele (2)–(6) din OUG nr. 31/2024; lipsește operațiunea juridică. Anexa lasă rubrici tehnice goale și nu distinge coerent suprafețele construite de cele desfășurate.",
+      "article": "OUG, art. X și anexa",
       "quote": "aprobată cu modificări prin Legea nr. 204/2024, cu modificările și completările ulterioare, alineatele (2) – (6)",
       "weight": 2
-    },
-    {
-      "text": "Permite construirea de blocuri noi, după demolare, fără respectarea suprafețelor minimale din Legea locuinței, perpetuând standarde subdimensionate pentru construcții finanțate public.",
-      "article": "Art. V pct. 10 (art. 17 alin. 1⁴)",
-      "quote": "clădirile noi se realizează pe același amplasament, cu aceeași configurație și compartimentare ca cele inițiale, fără a fi obligatorie respectarea exigențelor minimale pentru suprafețe.",
-      "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 15,
-    "verified": 15
+    "checked": 21,
+    "verified": 21,
+    "lawChecked": 13,
+    "lawVerified": 13
   }
 }

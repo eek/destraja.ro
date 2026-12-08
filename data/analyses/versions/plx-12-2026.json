@@ -1,7 +1,12 @@
 {
   "slug": "plx-12-2026",
   "billId": "PL-x 12/2026",
-  "updatedAt": "2026-10-29T13:46:56.681Z",
+  "updatedAt": "2026-12-01T00:01:31.288Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +15,32 @@
       "source": "senat.ro",
       "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "Actele de stare civilă din străinătate pot fi transcrise prin avocat, fără drum la notar sau la consulat",
-      "summaryTlDr": "Lege tehnică și utilă, mai ales pentru diaspora: avocatul devine o cale în plus de a depune cererile de stare civilă, pe baza unei simple împuterniciri avocațiale. Riscurile sunt mici și țin de aplicare. Principala întrebare este dacă avocatul poate și ridica certificatul, nu doar depune cererea.",
+      "plainTitle": "Românii din străinătate își pot transcrie actele străine prin avocat, fără procură la notar",
+      "summaryTlDr": "Lege mică, precisă și utilă. Românii din străinătate își pot transcrie certificatele de stare civilă străine și printr-un avocat cu împuternicire avocațială, fără procură la notar sau la consulat. Nu aduce taxe, sancțiuni sau obligații noi și e deja în vigoare din 6 iulie 2026.",
       "scores": {
-        "agy": 1,
-        "claude": 2,
+        "agy": 2,
+        "claude": 1,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/10/2/se781.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "Românii din străinătate pot trimite un avocat să le transcrie actele de stare civilă",
-      "summaryTlDr": "Lege tehnică și utilă: cererile de transcriere și celelalte cereri de stare civilă enumerate pot fi depuse și de un avocat, cu împuternicire avocațială, fără procură la notar sau la consulat. Singurul punct de verificat este redactarea, pentru că legea rescrie integral art. 59¹.",
+      "plainTitle": "Românii din străinătate își pot depune actele de stare civilă prin avocat, fără procură la notar",
+      "summaryTlDr": "Lege utilă și fără capcane: adaugă avocatul, pe bază de împuternicire avocațială, ca a treia cale de depunere a cererilor de stare civilă, lângă depunerea personală și procura notarială. Textul e deja în vigoare ca Legea nr. 120/2026.",
       "scores": {
-        "agy": 1,
-        "claude": 3,
-        "codex": 2
-      }
+        "agy": 2,
+        "claude": 2,
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -40,13 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "Avocatul tău poate depune cererile de stare civilă, fără procură la notar",
-      "summaryTlDr": "Lege tehnică și utilă. Cine trăiește în străinătate poate trimite un avocat la ghișeul de stare civilă, pe bază de împuternicire avocațială, fără procură notarială sau consulară. Singura atenție ține de redactare: articolul este rescris integral, deci trebuie confirmat că vechile căi de depunere rămân valabile.",
+      "plainTitle": "Avocatul poate depune în numele tău cererile de stare civilă, inclusiv transcrierea actelor din străinătate",
+      "summaryTlDr": "Lege tehnică și utilă, fără capcane: permite folosirea împuternicirii avocațiale pentru o listă închisă de cereri de stare civilă, ca alternativă la procura notarială sau consulară. Nu impune obligații, taxe sau sancțiuni noi.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
-        "codex": 2
-      }
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,28 +65,28 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Senatul restrânge lista: nu toate cererile din art. 41 mai pot fi depuse prin avocat",
-      "summary": "Ca și inițial, unele cereri de stare civilă pot fi depuse prin avocat. Senatul a restrâns însă opțiunea la art. 41: acum sunt acoperite doar alin. (1)-(6) și (11)-(16), nu tot articolul. Cererile din celelalte alineate nu mai pot fi depuse prin avocat.",
+      "headline": "Senatul a scos cererile de la art. 41 alin. (7)-(10) dintre cele care pot fi depuse prin avocat",
+      "summary": "Inițial, toate cererile de la art. 41 puteau fi depuse prin avocat. Acum pot fi depuse așa doar cele de la alin. (1)-(6) și (11)-(16). Pentru alin. (7)-(10) rămân depunerea personală sau procura. Restul textului nu s-a schimbat și e identic cu legea deja în vigoare.",
       "changes": [
         {
-          "title": "Mai puține cereri din art. 41 depuse prin avocat",
-          "text": "Art. 59¹: inițial, toate cererile de la art. 41 puteau fi depuse prin avocat. Acum pot fi depuse doar cele de la alin. (1)-(6) și (11)-(16). Orice cerere din alin. (7)-(10) rămâne fără această opțiune.",
+          "title": "Lista cererilor prin avocat, restrânsă la art. 41",
+          "text": "La art. 59¹, trimiterea la tot art. 41 a devenit art. 41 alin. (1)-(6) și (11)-(16). Cererile de la alin. (7)-(10) nu mai pot fi depuse prin avocat, ci personal sau prin procură.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 59¹",
-          "before": "Cererile prevăzute la art. 41, art. 41³ alin. (1), art. 41¹⁷ alin. (2)",
-          "after": "Cererile prevăzute la art.41 alin.(1)-(6) și (11)-(16), art.41³ alin.(1), art.41¹⁷ alin.(2)",
+          "before": "Art. 59¹ - Cererile prevăzute la art. 41, art. 41³ alin. (1), art. 41¹⁷ alin. (2)",
+          "after": "Art.59¹.- Cererile prevăzute la art.41 alin.(1)-(6) și (11)-(16), art.41³ alin.(1), art.41¹⁷ alin.(2)",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Senatul a votat-o ca lege ordinară, nu organică",
-          "text": "Inițial, formula finală trimitea la art. 76 alin. (1) din Constituție, adică lege organică. Senatul a adoptat-o după art. 76 alin. (2), ca lege ordinară, cu votul majorității celor prezenți.",
+          "title": "Senatul l-a votat ca lege ordinară",
+          "text": "Formula de adoptare trimite acum la art. 76 alin. (2) din Constituție, cu votul Senatului din 22 decembrie 2025. Inițial, formula trimitea la art. 75 și la art. 76 alin. (1).",
           "effect": "neutru",
           "major": false,
           "article": null,
-          "before": "cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) din Constituția României",
-          "after": "cu respectarea prevederilor articolului 76 alineatul (2) din Constituția României",
+          "before": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) din Constituția României, republicată.",
+          "after": "Acest proiect de lege a fost adoptat de Senat, în ședința din 22 decembrie 2025, cu respectarea prevederilor articolului 76 alineatul (2) din Constituția României, republicată.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -83,97 +94,49 @@
       "remaining": {
         "problems": [
           {
-            "text": "Lista e închisă: alte cereri, inclusiv art. 41 alin. (7)-(10), rămân fără avocat",
+            "text": "Cererile de la art. 41 alin. (7)-(10) rămân doar personal sau prin procură",
             "major": true,
             "article": "art. 59¹"
           },
           {
-            "text": "Ridicarea certificatului și pașii următori prin avocat nu sunt acoperiți expres",
+            "text": "Ce poate face avocatul reiese doar din trimiteri la peste zece articole",
             "major": false,
             "article": "art. 59¹"
           },
           {
-            "text": "Expunerea de motive vorbește doar de transcriere, dar lista acoperă mult mai mult",
+            "text": "Expunerea explică doar transcrierea, deși legea acoperă și art. 44, 46, 47, 48, 54",
             "major": false,
             "article": "art. 59¹"
+          },
+          {
+            "text": "Nu spune expres că avocatul poate ridica certificatul sau primi comunicările",
+            "major": false,
+            "article": "art. 59¹"
+          },
+          {
+            "text": "Textul e deja în vigoare prin Legea 120/2026; proiectul nu mai schimbă nimic",
+            "major": false,
+            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Cererile listate pot fi depuse prin avocat, fără procură autentică la consulat",
+            "text": "Cererile pot fi depuse și prin avocat; depunerea personală și procura rămân",
             "major": true,
             "article": "art. 59¹"
           },
           {
-            "text": "Avocatul atestă identitatea clientului și răspunde disciplinar, conform Legii nr. 51/1995",
-            "major": false,
-            "article": "art. 59¹"
-          },
-          {
-            "text": "Cerințele pentru documente străine rămân: apostilă sau supralegalizare și traducere",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Opțională: nu aduce taxe, obligații sau sancțiuni noi și nu costă bani publici",
-            "major": false,
-            "article": null
-          }
-        ],
-        "partial": false
-      },
-      "diff": {
-        "added": 3,
-        "removed": 7,
-        "same": 0
-      },
-      "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:33:52.081Z"
-    },
-    {
-      "from": "senat",
-      "to": "camera",
-      "direction": "la_fel",
-      "headline": "Fără schimbări de fond: cererile de stare civilă pot fi depuse și prin avocat, ca inițial",
-      "summary": "Forma adoptată de cameră reia cuvânt cu cuvânt textul adoptat de senat. Diferă doar spațierea, data adoptării și semnătura. Cererile de stare civilă enumerate pot fi depuse și prin avocat, cu împuternicire avocațială, fără costuri sau obligații noi.",
-      "changes": [],
-      "remaining": {
-        "problems": [
-          {
-            "text": "Lista de cereri e mai largă decât spune expunerea de motive",
-            "major": false,
-            "article": "art. 59¹"
-          },
-          {
-            "text": "Art. 59¹ e înlocuit integral, nu completat; noul text menționează doar avocatul",
-            "major": false,
-            "article": "art. 59¹"
-          }
-        ],
-        "good": [
-          {
-            "text": "Cererile enumerate pot fi depuse prin avocat, cu împuternicire avocațială, fără procură autentică",
+            "text": "Transcrierea certificatelor de stare civilă străine se poate cere prin avocat",
             "major": true,
             "article": "art. 59¹"
           },
           {
-            "text": "Opțiune în plus: fără obligații, taxe, sancțiuni sau costuri pentru buget",
+            "text": "Fără costuri pentru buget, taxe noi sau sancțiuni",
             "major": false,
-            "article": "art. 59¹"
+            "article": null
           },
           {
-            "text": "Împuternicirea poate fi dată de titular, reprezentanți legali sau persoane îndreptățite",
-            "major": false,
-            "article": "art. 59¹"
-          },
-          {
-            "text": "Aliniază legea stării civile cu Legea nr. 51/1995 privind profesia de avocat",
-            "major": false,
-            "article": "art. 59¹"
-          },
-          {
-            "text": "Poate reduce cozile la consulate pentru procuri",
+            "text": "Avocatul atestă identitatea și semnătura clientului și răspunde disciplinar",
             "major": false,
             "article": "art. 59¹"
           }
@@ -182,12 +145,92 @@
       },
       "diff": {
         "added": 4,
-        "removed": 3,
+        "removed": 7,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:34:18.555Z"
+      "schema": 4,
+      "basis": {
+        "a": "196a8f68a68efa01",
+        "b": "df14b144897c6398",
+        "findings": "ddc0cc3552f3490c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:43:24.659Z"
+    },
+    {
+      "from": "senat",
+      "to": "camera",
+      "direction": "la_fel",
+      "headline": "Același text ca la Senat: cererile de stare civilă pot fi depuse și prin avocat",
+      "summary": "Camera Deputaților a adoptat exact textul Senatului: cererile de stare civilă enumerate pot fi depuse și prin avocat împuternicit. Diferă doar antetul, data adoptării și semnătura, așa că riscul pentru cetățeni rămâne același.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Lista cererilor e dată doar prin trimiteri la peste zece articole și alineate",
+            "major": false,
+            "article": "art. unic (art. 59¹)"
+          },
+          {
+            "text": "Nu spune expres dacă avocatul poate ridica certificatul sau primi comunicările",
+            "major": false,
+            "article": "art. unic (art. 59¹)"
+          },
+          {
+            "text": "Textul repetă art. 59¹ deja în vigoare prin Legea nr. 120/2026",
+            "major": false,
+            "article": "art. unic (art. 59¹)"
+          },
+          {
+            "text": "Expunerea de motive explică doar transcrierea, deși lista cuprinde mai multe cereri",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Cererile de stare civilă enumerate pot fi depuse prin avocat împuternicit",
+            "major": true,
+            "article": "art. unic (art. 59¹)"
+          },
+          {
+            "text": "Poate costa mai puțin decât o procură notarială sau consulară",
+            "major": true,
+            "article": "art. unic (art. 59¹)"
+          },
+          {
+            "text": "Împuternicirea poate veni de la titular, reprezentanți legali sau persoane îndreptățite",
+            "major": true,
+            "article": "art. unic (art. 59¹)"
+          },
+          {
+            "text": "Ruta e opțională: depunerea personală și procura notarială rămân la alegere",
+            "major": false,
+            "article": "art. unic (art. 59¹)"
+          },
+          {
+            "text": "Mai puțină încărcare pentru serviciile de stare civilă și consulate",
+            "major": false,
+            "article": "art. unic (art. 59¹)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 3,
+        "same": 0.25
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "df14b144897c6398",
+        "b": "7a3ff09c9be0bb5a",
+        "findings": "2b1c6b00171047cc",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:43:48.541Z"
     }
   ]
 }

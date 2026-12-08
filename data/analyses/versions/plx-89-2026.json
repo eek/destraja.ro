@@ -1,22 +1,28 @@
 {
   "slug": "plx-89-2026",
   "billId": "PL-x 89/2026",
-  "updatedAt": "2026-10-29T12:33:45.834Z",
+  "updatedAt": "2026-11-30T22:58:06.958Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L571FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "ONG-urile și instituțiile care folosesc gratuit clădiri publice vor putea să le extindă și să le modernizeze",
-      "summaryTlDr": "Lege tehnică și utilă, care deblochează fonduri nerambursabile pentru clădirile publice date în folosință gratuită, fără costuri pentru buget. Are o scăpare la lit. e): titularul ar fi scutit de răspundere și pentru daunele produse de propriile lucrări.",
+      "plainTitle": "Cine folosește gratuit o clădire publică o va putea extinde sau moderniza, cu acordul proprietarului",
+      "summaryTlDr": "Idee utilă și cu risc mic: permite ONG-urilor și instituțiilor care folosesc gratuit bunuri publice să le modernizeze, de exemplu cu fonduri europene. Textul are însă două scăpări serioase. Îl scutește pe titular de răspundere pentru stricăciunile făcute chiar de lucrări și nu-i garantează folosința bunului cât timp o cer finanțatorii.",
       "scores": {
-        "agy": 3,
+        "agy": 5,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Cine primește gratuit o clădire publică va putea s-o modernizeze, dacă proprietarul public își dă acordul",
-      "summaryTlDr": "Lege tehnică și utilă: deblochează investiții din fonduri nerambursabile în bunuri publice date gratuit ONG-urilor și serviciilor publice, iar proprietarul public păstrează controlul prin acord. Riscurile țin doar de redactare: nu spune clar dacă se permit extinderi, cum se dă acordul și ce se întâmplă cu investiția la încetarea folosinței.",
+      "plainTitle": "Cine primește gratuit o clădire a statului o poate renova, cu acordul proprietarului",
+      "summaryTlDr": "Este o modificare tehnică și utilă. Ridică interdicția absolută de a modifica bunul public primit în folosință gratuită, pentru investiții aprobate de autoritate. Riscul e mic, dar textul lasă nereglementate forma acordului, despăgubirea și soarta investiției la încetare.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,103 +47,110 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Cine folosește gratuit un bun public răspunde acum de stricăciunile făcute de propriile lucrări",
-      "summary": "Acum, cine folosește gratuit un bun public răspunde pentru stricăciunile făcute de propriile lucrări și poate doar îmbunătăți bunul, fără ca extinderile să mai fie menționate. Legea tot nu spune dacă investitorul primește vreo despăgubire.",
+      "headline": "Cine folosește gratuit un bun public răspunde acum de stricăciunile făcute prin lucrări",
+      "summary": "Inițial, cine primea gratuit un bun public îl putea extinde și nu răspundea de stricăciunile din lucrări. Acum îl poate doar îmbunătăți, cu acord, și răspunde de avariile din lucrări. Legea nu mai spune însă clar al cui e investiția și dacă se plătește.",
       "changes": [
         {
-          "title": "Titularul răspunde pentru stricăciunile propriilor lucrări",
-          "text": "La art. 350 alin. (2) lit. e), inițial titularul nu răspundea pentru deteriorările cauzate de lucrările de investiții. Acum e scuzată doar uzura din vechime.",
+          "title": "Titularul răspunde de stricăciunile făcute prin lucrări",
+          "text": "Art. 350 alin. (2) lit. e): inițial, titularul nu răspundea de deteriorările cauzate de lucrările de investiții. Acum e scuzată doar vechimea, deci bunul nu mai poate fi returnat avariat de lucrări.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 350 alin. (2) lit. e)",
+          "article": "art. unic pct. 1 (art. 350 alin. (2) lit. e))",
           "before": "în afară de ceea ce a pierit sau s-a deteriorat din cauza vechimii sau a lucrărilor de investiții",
-          "after": "în afară de ceea ce a pierit sau s-a deteriorat din cauza vechimii, și liber de orice sarcini",
+          "after": "în afară de ceea ce a pierit sau s-a deteriorat din cauza vechimii, și liber de orice sarcini.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Extinderile bunului nu mai sunt menționate",
-          "text": "La art. 350 alin. (3) (inițial lit. d¹), lucrările sunt permise doar pentru buna funcționalitate, nu și pentru extindere. Bunul public e mai protejat, dar rămâne neclar dacă se pot face extinderi.",
+          "title": "Extinderea bunului nu mai e permisă explicit",
+          "text": "Art. 350 alin. (3): inițial erau permise lucrări de extindere sau de îmbunătățire. Acum doar cele pentru buna funcționalitate. Bunul public e mai protejat, dar titularul poate face mai puțin, iar extinderile rămân neclare.",
           "effect": "neutru",
           "major": true,
-          "article": "art. 350 alin. (3)",
-          "before": "poate efectua lucrări de investiții asupra bunului în scopul extinderii sau îmbunătățirii funcționalității acestuia și cu respectarea destinației inițiale",
-          "after": "poate efectua lucrări de investiții asupra bunului în scopul îmbunătățirii pentru asigurarea bunei funcționalități a acestuia și cu respectarea destinației inițiale",
+          "article": "art. unic pct. 2 (art. 350 alin. (3))",
+          "before": "poate efectua lucrări de investiții asupra bunului în scopul extinderii sau îmbunătățirii funcționalității acestuia și cu respectarea destinației inițiale.",
+          "after": "poate efectua lucrări de investiții asupra bunului în scopul îmbunătățirii pentru asigurarea bunei funcționalități a acestuia și cu respectarea destinației inițiale.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Dispare precizarea că investiția devine proprietate publică",
-          "text": "Inițial, îmbunătățirile intrau explicit în proprietatea publică și puteau fi lăsate investitorului. Acum fraza lipsește, dar bunul se restituie îmbunătățit, deci investiția rămâne în bunul public.",
+          "title": "Dispare regula despre cui aparțin lucrările făcute",
+          "text": "Inițial, lucrările intrau în proprietatea publică „a autorităților” (formulare greșită) și puteau fi date titularului în folosință. Acum textul tace, iar plata și folosința se vor judeca după Codul civil.",
           "effect": "neutru",
-          "major": false,
-          "article": "art. 350 alin. (2) lit. d¹)",
+          "major": true,
+          "article": "art. unic pct. 2 (art. 350 alin. (3))",
           "before": "Extinderile sau îmbunătățirile astfel efectuate intră în proprietatea publică a autorităților prevăzute la art. 287 și pot fi date în folosință gratuită titularului care a efectuat investiția.",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
+        },
+        {
+          "title": "Restituirea bunului legată de lucrările aprobate",
+          "text": "Art. 350 alin. (2) lit. e): bunul se returnează îmbunătățit potrivit noului alin. (3), nu „inclusiv extinderile”. Lucrările aprobate rămân la bun, dar formula „primit sau îmbunătățit” rămâne ambiguă.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. unic pct. 1 (art. 350 alin. (2) lit. e))",
+          "before": "să restituie bunul în starea în care l-a primit sau îmbunătățit, inclusiv extinderile,",
+          "after": "să restituie bunul în starea în care l-a primit sau îmbunătățit potrivit alin.(3)",
+          "beforeAbsent": false,
+          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Legea nu spune dacă titularul e despăgubit pentru investiție, mai ales la încetare anticipată",
+            "text": "Nu e clar dacă extinderea unei construcții intră în excepție",
             "major": true,
-            "article": "art. 350 alin. (2) lit. e)"
+            "article": "art. unic pct. 2 (art. 350 alin. (3))"
           },
           {
-            "text": "Nu e clar dacă titularul poate construi extinderi, deși asta voia inițiatorul",
+            "text": "Nu spune al cui e investiția și dacă titularul primește despăgubire",
             "major": true,
-            "article": "art. 350 alin. (3)"
+            "article": "art. unic pct. 1 (art. 350 alin. (2) lit. e))"
           },
           {
-            "text": "Nimic nu garantează că investitorul păstrează folosința cât cere finanțatorul",
-            "major": true,
-            "article": "art. 350 alin. (3)"
-          },
-          {
-            "text": "Acordul autorității e la latitudinea ei; legea nu fixează termen de răspuns",
+            "text": "Forma, criteriile și termenul acordului autorității lipsesc; risc de tratament inegal",
             "major": false,
-            "article": "art. 350 alin. (3)"
+            "article": "art. unic pct. 2 (art. 350 alin. (3))"
+          },
+          {
+            "text": "„Primit sau îmbunătățit” poate fi citit ca alegere a titularului la restituire",
+            "major": false,
+            "article": "art. unic pct. 1 (art. 350 alin. (2) lit. e))"
           }
         ],
         "good": [
           {
-            "text": "Titularul folosinței gratuite poate investi în bun, ceea ce înainte era interzis",
+            "text": "Titularul poate îmbunătăți bunul public, doar cu acordul autorității și aceeași destinație",
             "major": true,
-            "article": "art. 350 alin. (3)"
+            "article": "art. unic pct. 2 (art. 350 alin. (3))"
           },
           {
-            "text": "Lucrările cer acordul proprietarului public și respectarea destinației inițiale a bunului",
+            "text": "Titularul răspunde de stricăciunile cauzate de lucrări la returnarea bunului",
             "major": true,
-            "article": "art. 350 alin. (3)"
+            "article": "art. unic pct. 1 (art. 350 alin. (2) lit. e))"
           },
           {
-            "text": "Titularul răspunde pentru stricăciunile lucrărilor; e scuzată doar uzura din vechime",
-            "major": true,
-            "article": "art. 350 alin. (2) lit. e)"
-          },
-          {
-            "text": "Investiția rămâne în bunul public, care se restituie îmbunătățit",
-            "major": true,
-            "article": "art. 350 alin. (2) lit. e)"
-          },
-          {
-            "text": "Nu introduce taxe, sancțiuni sau obligații pentru cetățeni și IMM-uri",
+            "text": "Bunul public poate fi îmbunătățit fără bani de la buget",
             "major": false,
-            "article": null
+            "article": "art. unic pct. 2 (art. 350 alin. (3))"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 6,
-        "removed": 6,
-        "same": 0.14
+        "added": 7,
+        "removed": 7,
+        "same": 0.22
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:33:45.834Z"
+      "schema": 4,
+      "basis": {
+        "a": "689c82eb81f560d3",
+        "b": "7fd078702b316bc0",
+        "findings": "4c3622180c78349b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:50:25.945Z"
     }
   ]
 }

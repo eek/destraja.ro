@@ -1,0 +1,157 @@
+{
+  "slug": "plx-266-2025",
+  "billId": "Pl-x 266/2025",
+  "updatedAt": "2026-12-07T08:54:06.502Z",
+  "plan": [
+    "initiator",
+    "camera",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.cdep.ro/proiecte/2025/200/60/6/pl343.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Cine e condamnat definitiv pentru corupție pierde pensia specială și rămâne doar cu pensia din contribuții",
+      "summaryTlDr": "Scopul e legitim și, în principiu, constituțional: partea necontributivă a pensiei nu e un drept intangibil, iar pensia din contribuții e păstrată. Redactarea e însă slabă. Definițiile deschise, includerea neglijenței în serviciu, aplicarea la condamnări mai vechi și restituirea «de îndată» fără procedură fac legea vulnerabilă la CCR și la CEDO.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "camera",
+      "label": "Forma adoptată de Cameră",
+      "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2025/pl266_cd266_25.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Pensia specială se pierde dacă ești condamnat definitiv pentru corupție",
+      "summaryTlDr": "Scopul e legitim și popular, dar textul e redactat larg și imprecis. Include neglijența în serviciu printre faptele de „corupție”, se aplică și condamnărilor vechi și tratează plățile ca „nule” cu restituire imediată, ceea ce îl expune la o declarare de neconstituționalitate.",
+      "scores": {
+        "agy": 6,
+        "claude": 6,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "camera",
+      "direction": "la_fel",
+      "headline": "Fără schimbări de fond: Camera a adoptat tacit proiectul în forma inițiatorului",
+      "summary": "Textul de fond este identic. S-au schimbat doar antetul, formula de adoptare (adoptare tacită de Camera Deputaților, în forma inițială) și semnatarul. Problemele inițiale rămân toate, inclusiv aplicarea pentru condamnări vechi.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Corupția include infracțiuni de serviciu, chiar neglijența din culpă (art. 298 Cod penal)",
+            "major": true,
+            "article": "art. 6 lit. c)"
+          },
+          {
+            "text": "Listă deschisă de infracțiuni și trimiteri la convenții care nu incriminează direct",
+            "major": true,
+            "article": "art. 6 lit. c)"
+          },
+          {
+            "text": "Definiție deschisă a pensiei speciale; autoritățile decid singure ce intră",
+            "major": true,
+            "article": "art. 6 lit. a)"
+          },
+          {
+            "text": "Neclar dacă sunt incluse pensii de urmaș, indemnizații reparatorii sau pentru merite",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Se aplică și condamnărilor definitive dinaintea legii, posibil retroactivitate a unei sancțiuni",
+            "major": true,
+            "article": "art. 11 alin. (3)"
+          },
+          {
+            "text": "Plăți declarate nule și restituire integrală imediată, fără procedură sau termen",
+            "major": true,
+            "article": "art. 8 alin. (3)-(4)"
+          },
+          {
+            "text": "Nicio protecție pentru cine a primit banii cu bună-credință",
+            "major": true,
+            "article": "art. 8 alin. (4)"
+          },
+          {
+            "text": "Restituirea plăților contrazice regula aplicării numai pentru plățile viitoare",
+            "major": true,
+            "article": "art. 11 alin. (4)"
+          },
+          {
+            "text": "Mențiunea obligatorie în dispozitiv e imposibilă pentru hotărârile deja pronunțate",
+            "major": false,
+            "article": "art. 7 alin. (2)"
+          },
+          {
+            "text": "Lipsește o decizie de recuperare care să poată fi contestată",
+            "major": false,
+            "article": "art. 8"
+          },
+          {
+            "text": "Unele legi enumerate și-au schimbat între timp regimul pensiilor de serviciu",
+            "major": false,
+            "article": "art. 6 lit. a)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Persoana condamnată păstrează pensia contributivă, dacă îndeplinește condițiile legii",
+            "major": true,
+            "article": "art. 9"
+          },
+          {
+            "text": "Pensiile stabilite exclusiv pe principiul contributivității sunt exceptate",
+            "major": true,
+            "article": "art. 5"
+          },
+          {
+            "text": "Dreptul la pensia specială revine dacă persoana e achitată într-o cale extraordinară",
+            "major": true,
+            "article": "art. 12"
+          },
+          {
+            "text": "Pierderea pensiei intervine doar după condamnare definitivă",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "Rapoarte anuale ale Guvernului către Parlament și registru național unic",
+            "major": false,
+            "article": "art. 13-14"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 7,
+        "removed": 11,
+        "same": 0.85
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "7ca3012c0756aaf6",
+        "b": "5db86139974bfe84",
+        "findings": "8f9ae8ef0a3acd75",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-07T08:54:06.502Z"
+    }
+  ]
+}

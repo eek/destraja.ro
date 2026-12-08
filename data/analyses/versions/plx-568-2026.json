@@ -1,7 +1,11 @@
 {
   "slug": "plx-568-2026",
   "billId": "PL-x 568/2026",
-  "updatedAt": "2026-10-29T13:13:55.149Z",
+  "updatedAt": "2026-11-30T19:46:14.371Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,13 +14,15 @@
       "source": "senat.ro",
       "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Procesele pentru dosarele de cetățenie blocate la ANC se pot judeca și în afara Bucureștiului",
-      "summaryTlDr": "Măsură procedurală utilă. Cine așteaptă de ani de zile un răspuns de la ANC ar putea da autoritatea în judecată la tribunalul din județul său, nu doar la București. Textul e însă scris neglijent și tratează simptomul (aglomerarea instanțelor din București), nu cauza (întârzierile ANC).",
+      "plainTitle": "Procesele cu ANC pentru cetățenie, judecate și în afara Bucureștiului",
+      "summaryTlDr": "Măsură tehnică și utilă. Cine dă în judecată Autoritatea Națională pentru Cetățenie (ANC) pentru că nu-i rezolvă dosarul ar putea alege și tribunalul de acasă sau pe cel de lângă un birou teritorial ANC, nu doar Bucureștiul. Textul e însă scris neglijent și nu spune care birou teritorial contează.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
+        "agy": 3,
+        "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Procesele cu ANC pentru cetățenie se pot judeca și în afara Bucureștiului",
-      "summaryTlDr": "Lege tehnică și în general utilă: mută procesele cu Autoritatea Națională pentru Cetățenie din București la tribunalele din țară, fără să schimbe condițiile de obținere a cetățeniei. Are însă o greșeală de redactare la art. 32 alin. (7) și câteva neclarități care trebuie reparate la Cameră.",
+      "plainTitle": "Procesele pentru cetățenie nu se mai judecă doar la București, ci și la tribunalul de acasă",
+      "summaryTlDr": "Este o lege utilă, care descongestionează instanțele din București și apropie justiția de solicitanții de cetățenie. Are însă o greșeală de redactare la retragerea cetățeniei (art. 32 alin. 7), care trebuie corectată în Cameră.",
       "scores": {
         "agy": 5,
         "claude": 3,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,14 +47,14 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Respingerea cererii de cetățenie se poate contesta acum explicit și la tribunalul de acasă",
-      "summary": "Acum regula tribunalului de acasă sau al unui birou ANC se aplică explicit și ordinelor de respingere, ceea ce ajută solicitanții. În schimb, ordinul de la art. 32 trimite la o curte de apel imposibil de stabilit, iar instanța din București nu mai apare.",
+      "headline": "Respingerile cererilor de cetățenie se pot contesta la tribunalul de acasă, nu doar la București",
+      "summary": "Acum, respingerea cererilor de acordare, redobândire sau renunțare la cetățenie se contestă la tribunalul de la domiciliu ori al unui birou ANC. Dar la retragerea cetățeniei textul trimite la un „tribunal sesizat” care nu există, deci nu e clar unde se contestă în 15 zile.",
       "changes": [
         {
-          "title": "Respingerea cererii se contestă și la tribunalul local",
-          "text": "Art. 19 alin. (4) și art. 31 alin. (6): ordinele de respingere (acordare, redobândire, renunțare) se atacă la tribunalul de domiciliu, reședință sau al unui birou ANC; inițial era neclar dacă intră.",
+          "title": "Respingerile cererilor de cetățenie se contestă la tribunalul local",
+          "text": "Art. 19 alin. (4) și art. 31 alin. (6): respingerea cererilor de acordare, redobândire sau renunțare se atacă la tribunalul domiciliului, reședinței sau al unui birou ANC; inițial rămâneau neschimbate.",
           "effect": "mai_bine",
-          "major": false,
+          "major": true,
           "article": "art. 19 alin. (4), art. 31 alin. (6)",
           "before": null,
           "after": "Ordinul de respingere a cererii de acordare sau redobândire a cetățeniei române poate fi atacat, în termen de 15 zile de la data comunicării, la secția de contencios administrativ și fiscal a tribunalului în a cărui circumscripție reclamantul are domiciliul sau reședința",
@@ -54,35 +62,35 @@
           "afterAbsent": false
         },
         {
-          "title": "Ordinul din art. 32: curtea de apel e neclară",
-          "text": "Art. 32 alin. (7): ordinul se atacă direct la curtea de apel „în a cărei circumscripție se află tribunalul sesizat”, dar aici nu e sesizat niciun tribunal, deci criteriul nu se poate aplica.",
+          "title": "Retragerea cetățeniei: instanță neclară, termen de 15 zile",
+          "text": "Art. 32 alin. (7): retragerea cetățeniei se atacă direct la curtea de apel „în a cărei circumscripție se află tribunalul sesizat”, dar aici nu e sesizat niciun tribunal; termenul e de 15 zile.",
           "effect": "mai_rau",
-          "major": false,
+          "major": true,
           "article": "art. 32 alin. (7)",
           "before": null,
-          "after": "Ordinul poate fi atacat, în termen de 15 zile de la data comunicării, la secția de contencios administrativ și fiscal a curții de apel în a cărei circumscripție se află tribunalul sesizat.",
+          "after": "Ordinul poate fi atacat, în termen de 15 zile de la data comunicării, la secția de contencios administrativ și fiscal a curții de apel în a cărei circumscripție se află tribunalul sesizat. Hotărârea pronunțată este definitivă.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Regula acoperă acum și actele emise, nu doar refuzurile",
-          "text": "Art. 37¹: formularea contradictorie despre refuzul unor acte deja emise dispare; acum sunt incluse explicit și litigiile privind actele emise. Lipsește însă rezerva pentru regulile speciale din art. 19, 31, 32.",
-          "effect": "mai_bine",
+          "title": "Două instanțe competente pentru retragerea cetățeniei",
+          "text": "Art. 37¹ acoperă acum toate actele date în baza legii și scoate excepția pentru art. 32 alin. (7), păstrată inițial; retragerea cetățeniei ar merge și la tribunal, și direct la curtea de apel.",
+          "effect": "mai_rau",
           "major": false,
           "article": "art. 37¹",
-          "before": "Litigiile privind refuzul nejustificat al emiterii actelor administrative, emise sau adoptate în aplicarea dispozițiilor prezentei legi",
-          "after": "Litigiile privind refuzul nejustificat al emiterii actelor administrative, precum și litigiile privind actele emise sau adoptate în aplicarea dispozițiilor prezentei legi",
+          "before": "Litigiile privind refuzul nejustificat al emiterii actelor administrative, emise sau adoptate în aplicarea dispozițiilor prezentei legi precum și litigiile privind nesoluționarea cererilor în termenul prevăzut de lege",
+          "after": "Litigiile privind refuzul nejustificat al emiterii actelor administrative, precum și litigiile privind actele emise sau adoptate în aplicarea dispozițiilor prezentei legi, respectiv litigiile privind nesoluționarea cererilor în termenul prevăzut de lege",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Instanța din București nu mai e păstrată explicit",
-          "text": "Inițial instanțele locale se adăugau celor existente („sunt și de competența”); acum art. 37¹ e rescris, iar sediul ANC din București nu mai apare. Neclar pentru diaspora care a depus la consulat.",
-          "effect": "mai_rau",
+          "title": "Tribunalul local devine regula, nu doar o alternativă",
+          "text": "Art. 37¹: inițial tribunalul local sau al unui birou ANC era o variantă în plus („sunt și de competența”); acum e regula, iar sediul ANC din București nu mai e o opțiune expresă.",
+          "effect": "neutru",
           "major": false,
           "article": "art. 37¹",
-          "before": "sunt și de competența secției de contencios administrativ și fiscal a tribunalului",
-          "after": "sunt de competența secției de contencios administrativ și fiscal a tribunalului",
+          "before": "sunt și de competența secției de contencios administrativ și fiscal a tribunalului în a cărui circumscripție reclamantul are domiciliul/reședința legală/permisul de ședere",
+          "after": "sunt de competența secției de contencios administrativ și fiscal a tribunalului în a cărui circumscripție reclamantul are domiciliul sau reședința",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -90,54 +98,44 @@
       "remaining": {
         "problems": [
           {
-            "text": "Curtea de apel pentru ordinul de la art. 32 nu poate fi stabilită",
-            "major": false,
+            "text": "Retragerea cetățeniei: textul trimite la un tribunal inexistent, unde contești rămâne neclar",
+            "major": true,
             "article": "art. 32 alin. (7)"
           },
           {
-            "text": "Nu se precizează care birou ANC contează, deci se poate alege orice tribunal",
+            "text": "Art. 37¹ și art. 32 dau instanțe diferite pentru retragerea cetățeniei",
+            "major": false,
+            "article": "art. 37¹, art. 32 alin. (7)"
+          },
+          {
+            "text": "Neclar care birou ANC contează; reclamantul își poate alege instanța după preferință",
             "major": false,
             "article": "art. 19 alin. (4), art. 31 alin. (6), art. 37¹"
           },
           {
-            "text": "Sediul ANC din București lipsește; situația diasporei care a depus la consulat e neclară",
+            "text": "Tribunalul București nu mai e opțiune expresă, deși ANC are sediul acolo",
             "major": false,
-            "article": "art. 37¹"
-          },
-          {
-            "text": "Art. 37¹ se suprapune cu regulile speciale din art. 19, 31 și 32",
-            "major": false,
-            "article": "art. 37¹"
-          },
-          {
-            "text": "Fără normă tranzitorie: procesele deja începute rămân la instanțele din București",
-            "major": false,
-            "article": null
+            "article": "art. 19 alin. (4), art. 31 alin. (6), art. 37¹"
           }
         ],
         "good": [
           {
-            "text": "Ordinul de respingere se atacă la tribunalul de domiciliu, reședință sau birou ANC",
-            "major": false,
+            "text": "Respingerile de acordare, redobândire sau renunțare se contestă la tribunalul local",
+            "major": true,
             "article": "art. 19 alin. (4), art. 31 alin. (6)"
           },
           {
-            "text": "Recursul se judecă tot local, la curtea de apel a tribunalului ales",
+            "text": "Cererile nesoluționate în termen se pot contesta la tribunalul local",
+            "major": true,
+            "article": "art. 37¹"
+          },
+          {
+            "text": "Recursul se judecă la curtea de apel din zona tribunalului care a judecat",
             "major": false,
             "article": "art. 19 alin. (4), art. 31 alin. (6), art. 37¹"
           },
           {
-            "text": "Termenul de 15 zile și cele două grade de jurisdicție rămân",
-            "major": false,
-            "article": "art. 19 alin. (4), art. 31 alin. (6)"
-          },
-          {
-            "text": "Și nesoluționarea cererilor în termen se poate ataca la tribunalul local",
-            "major": false,
-            "article": "art. 37¹"
-          },
-          {
-            "text": "Actele emise în aplicarea legii sunt incluse explicit, nu doar refuzurile",
+            "text": "Formularea e mai clară: domiciliu sau reședință, fără bare oblice",
             "major": false,
             "article": "art. 37¹"
           }
@@ -145,13 +143,19 @@
         "partial": false
       },
       "diff": {
-        "added": 15,
-        "removed": 4,
+        "added": 19,
+        "removed": 5,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:11:06.415Z"
+      "schema": 4,
+      "basis": {
+        "a": "1b96737e942ad9f6",
+        "b": "37aecc1369e4f378",
+        "findings": "bb5abfdfb79301c0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:10:38.283Z"
     }
   ]
 }

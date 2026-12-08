@@ -1,213 +1,193 @@
 {
   "slug": "plx-496-2026",
   "billId": "PL-x 496/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:47:30.894Z",
-  "inputHash": "b367b25c72ee",
-  "riskScore": 3.3,
-  "summary": "O lege bună de digitalizare a autorizării farmaciilor, slăbită de lipsa unui termen pentru Minister și de suspendarea automată a contractelor cu casa de asigurări.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:17:16.701Z",
+  "inputHash": "a8269e77bffb",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 26688,
+    "memoChars": 4946,
+    "baseline": {
+      "file": "data/baseline/plx-496-2026.json",
+      "key": "dccb99e46068048f",
+      "articlesShown": 6,
+      "truncated": false
+    }
+  },
+  "summary": "O reformă cu beneficii reale de debirocratizare, afectată de sancțiuni excesive la înrolare și de garanții insuficiente pentru verificările digitale.",
   "good": [
     {
-      "text": "Datele despre firmă, sediu, coduri CAEN, contractul și certificatul farmacistului-șef se iau automat din registrele statului, în aceeași zi. Omul nu mai aduce acte pe care statul le are deja.",
-      "article": "art. I pct. 2 – art. 10 alin. (8)",
-      "quote": "preluarea automată a informațiilor, în aceeași zi în care se face solicitarea, în formularul electronic, fâră a fi necesară depunerea de către solicitant a documentelor justificative aferente",
+      "text": "Reduce documentele cerute farmaciilor și drogheriilor prin preluarea datelor din registre și preîncarcă autorizațiile existente, economisind timp și bani. Depunerea electronică era deja permisă; simplificarea este câștigul real.",
+      "article": "art. I pct. 2 și 5: art. 10 alin. (7)-(9), art. 24 alin. (4)-(5); art. II alin. ",
+      "quote": "și preluarea automată a informațiilor în formularul electronic, fără a fi necesară depunerea de către solicitant a documentelor justificative aferente.",
+      "lawQuote": "solicitantul depune la direcțiile de sănătate publică județene, respectiv a municipiului București următoarele documente pe suport hârtie sau în format electronic:",
       "weight": 3
     },
     {
-      "text": "Autorizarea farmaciilor se face integral online, pe o platformă unică. Dispare dosarul pe hârtie la DSP și trimiterea de acte scanate la Minister.",
-      "article": "art. I pct. 2 – art. 10 alin. (2) și (6)-(7)",
-      "quote": "solicitantul are obligația să se înregistreze pe platforma informatică dezvoltată de Ministerul Sănătății, în colaborare cu Serviciul de Telecomunicații Speciale",
-      "weight": 3
-    },
-    {
-      "text": "Înainte de o amendă dată doar pe baza datelor din registre, farmacia este anunțată și are 10 zile lucrătoare să conteste datele. Asta protejează împotriva sancțiunilor date din erori de sistem.",
-      "article": "art. I pct. 6 – art. 31¹ alin. (3)",
-      "quote": "deținătorul autorizației de funcționare este notificat prin platformă de către Ministerul Sănătății și are dreptul de a contesta datele în termen de 10 zile lucrătoare de la notificare",
+      "text": "Permite verificarea periodică a menținerii condițiilor de autorizare și dă și DSP competența de a aplica sancțiuni, alături de autoritățile centrale, ceea ce poate grăbi intervențiile locale.",
+      "article": "art. I pct. 6 și 7: art. 31¹ alin. (1)-(4), art. 39 alin. (1)",
+      "quote": "Ministerul Sănătății verifică periodic, prin interoperabilitate, actualizările intervenite în sistemele informatice ale Oficiului Național al Registrului Comerțului",
+      "lawQuote": "Constatarea faptelor ce constituie contravenții și aplicarea sancțiunilor se fac de către personalul de specialitate împuternicit din cadrul Ministerului Sănătății și Agenției Naționale a Medicamentului și a Dispozitivelor Medicale din România.",
       "weight": 2
     },
     {
-      "text": "Dacă verificările găsesc nereguli, farmacia primește 30 de zile să le repare înainte de orice măsură. Autorizația se suspendă doar până la remediere, nu se anulează.",
-      "article": "art. I pct. 6 – art. 31¹ alin. (5)",
-      "quote": "are obligația de a remedia situația sau de a transmite documentele justificative corespunzătoare în termen de maximum 30 de zile calendaristice",
+      "text": "Înaintea sancțiunilor bazate exclusiv pe registre, permite contestarea datelor în 10 zile lucrătoare; înaintea suspendării, permite remedierea sau trimiterea justificărilor în 30 de zile.",
+      "article": "art. I pct. 6: art. 31¹ alin. (3) și (5)",
+      "quote": "are dreptul de a contesta datele în termen de 10 zile lucrătoare de la notificare.",
       "weight": 2
     },
     {
-      "text": "Inspecția DSP, decizia și eliberarea autorizației au termene maxime scrise în lege. Solicitantul știe cât poate dura fiecare etapă de după validare.",
-      "article": "art. I pct. 2 – art. 10 alin. (11) și (19)",
-      "quote": "se eliberează de către Ministerul Sănătății în termen de maximum 30 de zile calendaristice de la primirea deciziei de conformitate",
+      "text": "Introduce anularea autorizațiilor pentru titulari radiați, puncte de lucru radiate și unități desființate. Pentru desființarea efectivă cere constatare la fața locului, ajutând la curățarea evidențelor.",
+      "article": "art. I pct. 3: art. 22 lit. f)-h)",
+      "quote": "în cazul constatării, de către personalul de specialitate împuternicit, prin inspecție la fața locului, a desființării unității farmaceutice care funcționează la adresa înscrisă în autorizația de funcționare.",
       "weight": 2
     },
     {
-      "text": "Farmaciile autorizate existente nu reintroduc datele de la zero. Ministerul le încarcă din evidențele proprii, iar firma doar le verifică și le confirmă.",
-      "article": "art. II alin. (2) și (4)",
-      "quote": "Ministerul Sănătății încarcă în platformă, pentru fiecare unitate farmaceutică autorizată, următoarele date din evidentele proprii",
+      "text": "Condiționează accesul la datele societății de verificarea identității și a reprezentării, cere semnături electronice și obligă ministerul să motiveze refuzul accesului, reducând riscul folosirii unei identități false.",
+      "article": "art. I pct. 2 și 5: art. 10 alin. (4) și (10), art. 24 alin. (3)",
+      "quote": "Ministerul Sănătății aprobă sau respinge motivat accesul, în termenul și condițiile stabilite prin norme.",
       "weight": 2
     },
     {
-      "text": "Autorizațiile farmaciilor care nu mai există (firmă sau punct de lucru radiat) se anulează. Excepția pentru vânzarea fondului de comerț sau insolvență protejează cumpărătorii.",
-      "article": "art. I pct. 3 – art. 22 lit. f) și g)",
-      "quote": "cu excepția situațiilor în care aceasta face obiectul unei tranzacții privind transferul autorizației către o altă persoană juridică",
+      "text": "Extinde la drogherii contestația administrativă la minister după a doua inspecție nefavorabilă, inclusiv posibilitatea unei noi inspecții. Legea actuală nu prevede pentru ele această cale specială.",
+      "article": "art. I pct. 5: art. 24 alin. (7), cu trimitere la art. 10 alin. (16)-(18)",
+      "quote": "Prevederile referitoare la procedura de inspecție, contestație și eliberare autorizație de funcționare a drogheriilor se aplică, în mod corespunzător, conform art.10 alin.(11) - (18).",
+      "lawQuote": "inspecția se reprogramează de către direcțiile de sănătate publică județene, respectiv a municipiului București, o singură dată, în termen de 30 de zile calendaristice",
       "weight": 2
     },
     {
-      "text": "Dacă platforma nu funcționează, termenul de înrolare pentru farmaciile existente se prelungește automat. Firmele nu plătesc pentru defectele sistemului statului.",
-      "article": "art. II alin. (1)",
+      "text": "Mărește timpul pentru completarea dosarelor de la 15 zile calendaristice la 15 zile lucrătoare, atât pentru farmacii, cât și pentru drogherii, reducând riscul clasării pentru întârzieri scurte.",
+      "article": "art. I pct. 2 și 5: art. 10 alin. (12), art. 24 alin. (6)",
+      "quote": "Solicitantul are obligația de a se conforma în termen de maximum 15 zile lucrătoare de la data comunicării solicitării.",
+      "lawQuote": "acesta va fi notificat și va avea la dispoziție 15 zile calendaristice din momentul notificării pentru completarea dosarului.",
+      "weight": 2
+    },
+    {
+      "text": "Exceptează de la anularea pentru radierea punctului de lucru autorizațiile aflate în transfer prin vânzarea afacerii sau adjudecare în insolvență, protejând tranzacțiile de această cauză de anulare.",
+      "article": "art. I pct. 3: art. 22 lit. g)",
+      "quote": "cu excepția situațiilor în care aceasta face obiectul unei tranzacții privind transferul autorizației către o altă persoană juridică, prin vânzarea-cumpărarea fondului de comerț sau prin adjudecare în cadrul procedurii de insolvență",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează procedurile vechi până la intrarea în vigoare a noilor norme și prelungește termenul înrolării cu durata nefuncționării platformei, protejând continuitatea autorizării și titularii afectați de avarii.",
+      "article": "art. II alin. (1); art. III",
       "quote": "În cazul apariției unor disfuncționalități ale platformei, termenul se prelungește corespunzător cu durata perioadei de nefuncționare.",
       "weight": 2
     },
     {
-      "text": "Același sistem digital și aceleași scutiri de acte se aplică și drogheriilor, nu doar farmaciilor.",
-      "article": "art. I pct. 5 – art. 24 alin. (2)-(5)",
-      "quote": "se urmează procedura de înregistrare pe platforma prevăzută la art.10 alin.(2) și (3)",
-      "weight": 2
-    },
-    {
-      "text": "Solicitantul poate contesta la Minister o decizie negativă a DSP. Contestația are termene și poate duce la o nouă inspecție la fața locului.",
-      "article": "art. I pct. 2 – art. 10 alin. (16)-(17)",
-      "quote": "în termen de 15 zile calendaristice de la comunicarea acestora, solicitantul poate depune contestație la Ministerul Sănătății",
-      "weight": 1
-    },
-    {
-      "text": "Când farmacia trece la altă firmă, numărul autorizației se păstrează și există un termen maxim pentru noua autorizație.",
-      "article": "art. I pct. 2 – art. 10 alin. (20)",
-      "quote": "Ministerul Sănătății emite o nouă autorizație de funcționare, cu păstrarea și menționarea numărului atribuit inițial",
-      "weight": 1
-    },
-    {
-      "text": "Statul poate verifica farmaciile și din registre, fără controale fizice inutile. Asta scade costurile și pentru stat, și pentru farmacii.",
-      "article": "art. I pct. 6 – art. 31¹ alin. (2)",
-      "quote": "prin controale la fața locului și/sau prin interogarea, prin interoperabilitate, a datelor actualizate din sistemele informatice ale instituțiilor și autorităților publice",
-      "weight": 1
-    },
-    {
-      "text": "Farmacistul-șef care lucrează în formă liberală nu e exclus. Dovada se cere doar când datele nu pot fi luate automat de la Inspecția Muncii.",
-      "article": "art. I pct. 2 – art. 10 alin. (9) lit. d)",
-      "quote": "informațiile nu pot fi preluate automat prin interogarea datelor de la Inspectția Muncii",
-      "weight": 1
-    },
-    {
-      "text": "Cererea este semnată electronic și de reprezentantul firmei, și de farmacistul-șef. Răspunderea pentru datele declarate e clară.",
-      "article": "art. I pct. 2 – art. 10 alin. (10)",
-      "quote": "Cererea este semnată de reprezentantul legal/împuternicit și de farmacistul-șef",
-      "weight": 1
-    },
-    {
-      "text": "Dosarele deja începute se termină după regulile vechi. Nimeni nu e prins la mijloc de schimbarea procedurii.",
-      "article": "art. III",
-      "quote": "procedurile de autorizare și de modificare a autorizațiilor se desfășoară și se finalizează potrivit reglementărilor anterior intrării în vigoare a prezentei legi",
+      "text": "Introduce colaborarea Colegiului Farmaciștilor la elaborarea regulilor de bună practică pentru drogherii, adăugând participarea profesională la o atribuție exercitată acum de minister.",
+      "article": "art. I pct. 5: art. 24 alin. (11)",
+      "quote": "elaborate de Ministerul Sănătății în colaborare cu Colegiul Farmaciștilor din România și aprobate prin ordin al ministrului sănătății.",
+      "lawQuote": "elaborate de Ministerul Sănătății și aprobate prin ordin al ministrului sănătății.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Ministerul nu are niciun termen în lege pentru a aproba accesul în platformă și a valida formularul. Cele 30 de zile pentru inspecție încep abia după aceea, deci durata totală rămâne deschisă.",
-      "article": "art. I pct. 2 – art. 10 alin. (4) lit. d) și alin. (11)",
+      "text": "Neînrolarea imputabilă în 30 de zile lucrătoare suspendă automat contractele CAS, fără termen suplimentar; formularea poate afecta toate farmaciile societății și accesul pacienților la medicamente compensate.",
+      "article": "art. II alin. (1) și (6)",
+      "quote": "iar societățile deținătoare de autorizații de funcționare nu pot încheia sau prelungi contracte cu casele de asigurări de sănătate privind furnizarea de servicii farmaceutice, iar contractele aflate în derulare se suspendă de drept",
+      "weight": 3
+    },
+    {
+      "text": "Date eronate pot fundamenta sancțiuni și suspendări. Deși permite contestații și justificări, legea lasă procedurile normelor, fără termene de soluționare ori ridicare a suspendării; peste 180 de zile poate urma anularea.",
+      "article": "art. I pct. 6: art. 31¹ alin. (3)-(5), în legătură cu art. 22 lit. d) în vigoare",
+      "quote": "În lipsa remedierii situației sau a transmiterii documentelor în acest termen, Ministerul Sănătății dispune suspendarea autorizației de funcționare până la data remedierii.",
+      "lawQuote": "în situația suspendării activității pentru o perioadă mai mare de 180 de zile;",
+      "weight": 3
+    },
+    {
+      "text": "Inspecția și transferul așteaptă validarea ministerului, fără termen maxim legal pentru acces sau validare. Azi inspecția trebuie făcută în 30 de zile de la depunere; la drogherii se adaugă și timp de transmitere a actelor.",
+      "article": "art. I pct. 2 și 5: art. 10 alin. (4) lit. d), (10)-(14) și (20); art. 24 alin. ",
       "quote": "În termen de maximum 30 de zile calendaristice de la data validării formularului prevăzut la alin.(6) de către Ministerul Sănătății",
+      "lawQuote": "În termen de maximum 30 de zile calendaristice de la data depunerii documentației prevăzute la alin. (2)",
       "weight": 3
     },
     {
-      "text": "O farmacie existentă care nu se înrolează în 30 de zile lucrătoare pierde automat contractul cu casa de asigurări. Pacienții pot rămâne fără medicamente compensate, iar „motive imputabile” nu e definit.",
+      "text": "Înrolarea cere asocierea cu un punct de lucru ONRC, fără alternativă expresă pentru unitățile sanitare neînregistrate acolo ori sediile sociale cu activitate. Lipsa asocierii poate declanșa suspendarea sau anularea.",
+      "article": "art. II alin. (1), (4) lit. a) și (5)",
+      "quote": "În cazul în care o autorizație de funcționare nu poate fi asociată cu niciun punct de lucru activ din evidența ONRC la adresa autorizată",
+      "lawQuote": "care atestă înregistrarea ca punct de lucru a spațiului destinat farmaciei comunitare sau, după caz, a sediului social cu activitate, pentru care se solicită autorizarea;",
+      "weight": 2
+    },
+    {
+      "text": "O unitate încă autorizată este exclusă din evidențe și din lista publică pentru neînrolare, fără anularea autorizației. Registrul devine incomplet și poate induce în eroare pacienții și partenerii.",
       "article": "art. II alin. (6)",
-      "quote": "nu pot încheia sau prelungi contracte cu casele de asigurări de sănătate privind furnizarea de servicii farmaceutice, iar contractele aflate în derulare se suspendă de drept",
-      "weight": 3
-    },
-    {
-      "text": "Dosarul se clasează după 15 zile lucrătoare dacă rămâne incomplet. Termenul nu se oprește când greșeala vine din registrele statului sau când platforma nu merge, deși solicitantul trebuie să o semnaleze.",
-      "article": "art. I pct. 2 – art. 10 alin. (12)-(13)",
-      "quote": "Solicitantul are obligația de a se conforma în termen de maximum 15 zile lucrătoare de la data comunicării solicitării.",
+      "quote": "unitatea farmaceutică nu este preluată în evidențele electronice ale Ministerului Sănătății și nu este publicată pe site-ul Ministerului Sănătății în lista unităților farmaceutice autorizate",
       "weight": 2
     },
     {
-      "text": "După o inspecție negativă, solicitantul are doar 30 de zile să repare spațiul, altfel dosarul se clasează. Prima decizie negativă nu poate fi contestată, doar cea de după reinspecție.",
-      "article": "art. I pct. 2 – art. 10 alin. (15)-(16)",
-      "quote": "în cazul neremedierii acestora în termen de 30 de zile calendaristice de la comunicarea deciziei de neconformitate",
+      "text": "La transferul drogheriei, cele 30 de zile calendaristice devin 30 lucrătoare după validare și dispare dreptul expres de a funcționa între timp pe autorizația veche, creând risc de întrerupere a activității.",
+      "article": "art. I pct. 5: art. 24 alin. (9), care înlocuiește regula actuală de la alin. (8",
+      "quote": "în termen de maximum 30 de zile lucrătoare de la validarea formularului electronic.",
+      "lawQuote": "până la înscrierea noii denumiri, drogheria funcționează în baza autorizației emise pe numele persoanei juridice anterioare.",
       "weight": 2
     },
     {
-      "text": "Multe reguli importante sunt lăsate pe seama normelor Ministerului: suspendarea autorizației, verificările periodice și soluționarea erorilor. Ministerul își poate fixa singur regulile, fără control parlamentar.",
-      "article": "art. I pct. 6 – art. 31¹ alin. (4)-(5); art. 10 alin. (4), (13)",
-      "quote": "Ministerul Sănătății dispune suspendarea autorizației de funcționare până la data remedierii. Procedura de notificare, de remediere și de anulare a suspendării se stabilește prin norme.",
+      "text": "Platforma și semnătura electronică devin obligatorii, fără canal alternativ pentru cereri și notificările din platformă. Doar termenul înrolării este prelungit expres la avarii; alte termene pot expira fără acces efectiv.",
+      "article": "art. I pct. 2, 5 și 6: art. 10 alin. (2), (4), (10), (12)-(13), art. 24 alin. (2",
+      "quote": "solicitantul are obligația să se înregistreze pe platforma informatică dezvoltată de Ministerul Sănătății, în colaborare cu Serviciul de Telecomunicații Speciale",
+      "lawQuote": "următoarele documente pe suport hârtie sau în format electronic:",
       "weight": 2
     },
     {
-      "text": "Autorizația se anulează dacă inspectorul constată „desființarea” farmaciei, dar cuvântul nu e definit. O farmacie închisă temporar, de exemplu pentru renovare, ar putea fi tratată ca desființată.",
-      "article": "art. I pct. 3 – art. 22 lit. h)",
-      "quote": "a desființării unității farmaceutice care funcționează la adresa înscrisă în autorizația de funcționare",
+      "text": "Pentru drogherii dispare obligația expresă de a solicita inspecție când se modifică spațiul; rămâne notificarea. Regula nu este corelată clar cu dispozițiile generale despre inspecțiile reorganizărilor.",
+      "article": "art. I pct. 5: art. 24 alin. (7) și (10), în raport cu art. 10 alin. (22)",
+      "quote": "Orice altă modificare ulterioară a condițiilor care au stat la baza eliberării autorizației de funcționare a drogheriei se notifică Ministerului Sănătății în termen de 5 zile calendaristice de la data modificării.",
+      "lawQuote": "Dacă aceste modificări se referă la spațiul drogheriei, se va solicita direcțiilor de sănătate publică județene, respectiv a municipiului București inspecția în vederea emiterii deciziei de conformitate a spațiului cu destinație de unitate farmaceutică.",
       "weight": 2
     },
     {
-      "text": "La contestație, Ministerul cere actele de la DSP pe e-mail, deși ele sunt deja în platformă. Apoi are 45 de zile să decidă, iar contestația e judecată tot de administrație.",
-      "article": "art. I pct. 2 – art. 10 alin. (17)",
-      "quote": "Ministerul Sănătății solicită direcțiilor de sănătate publică județene, respectiv a municipiului București, prin intermediul poștei electronice, întreaga documentație",
-      "weight": 1
+      "text": "Elimină dovada dreptului de folosință asupra spațiului, fără verificare înlocuitoare expresă. Înregistrarea la ONRC și inspecția spațiului nu confirmă singure existența actuală a dreptului de folosire.",
+      "article": "art. I pct. 2: art. 10 alin. (8)-(9), care înlocuiește inclusiv actualul alin. (",
+      "quote": null,
+      "lawQuote": "documentul care atestă dreptul de folosință asupra spațiului pentru care s-a solicitat autorizarea unității farmaceutice;",
+      "weight": 2
     },
     {
-      "text": "DSP are până la 15 zile ca să trimită decizia la Minister prin platformă, un simplu clic. Asta lungește inutil procedura.",
-      "article": "art. I pct. 2 – art. 10 alin. (14)",
-      "quote": "se transmite Ministerului Sănătății, prin intermediul platformei, în termen de maximum 15 zile calendaristice de la data emiterii",
-      "weight": 1
+      "text": "La farmacii, schița certificată de reprezentantul legal trebuie semnată și de o persoană autorizată; cerința apare și pentru drogherii, fără calificare precizată, cu risc de costuri suplimentare și interpretări diferite.",
+      "article": "art. I pct. 2 și 5: art. 10 alin. (9) lit. b), art. 24 alin. (5) lit. a)",
+      "quote": "schița spațiului în care sunt evidențiate suprafețele încăperilor, întocmită și asumată prin semnătură de către o persoană autorizată potrivit legii și certificată de reprezentantul legal al solicitantului",
+      "lawQuote": "schița în care să fie prezentate suprafețele încăperilor, certificată de reprezentantul legal al solicitantului;",
+      "weight": 2
     },
     {
-      "text": "Norma de 8 ore e formulată diferit la farmacii și la drogherii („8 ore și/sau 40 pe săptămână”). În plus, se potrivește greu cu farmacistul-șef care lucrează liberal, fără contract de muncă.",
-      "article": "art. I pct. 1 – art. 7; art. I pct. 4 – art. 23 alin. (2)",
-      "quote": "care își exercită profesia pentru o normă întreagă cu durata timpului de lucru de 8 ore",
-      "weight": 1
+      "text": "Verifică și datele personalului înregistrat și centralizează CNP-uri, fără reguli specifice de acces intern și păstrare. Protecția generală a datelor rămâne aplicabilă, dar utilizarea excesivă este un risc.",
+      "article": "art. I pct. 2, 5 și 6: art. 10 alin. (5) și (8) lit. a), art. 24 alin. (4) lit. ",
+      "quote": "Datele oricărei persoane fizice înregistrate în platformă, indiferent de calitate (reprezentant legal, împuternicit, farmacist-șef, personal de specialitate) și de momentul înregistrării, se verifică",
+      "weight": 2
     },
     {
-      "text": "Regula despre numărul de împuterniciți e neclară: nu se înțelege dacă peste 15 puncte de lucru se adaugă un singur om sau câte unul la fiecare 15. Pentru lanțurile mari, limita pare arbitrară.",
-      "article": "art. I pct. 2 – art. 10 alin. (3)",
-      "quote": "2 împuterniciți pentru până la 15 puncte de lucru și un nou împuternicit, pentru peste 15 puncte de lucru",
-      "weight": 1
+      "text": "Protecția transferurilor în insolvență privește doar radierea punctului de lucru; rămâne anularea autorizației la pronunțarea falimentului. Vânzarea în faliment nu este astfel protejată coerent.",
+      "article": "art. I pct. 3: art. 22 lit. g), în raport cu lit. c) în vigoare",
+      "quote": "prin vânzarea-cumpărarea fondului de comerț sau prin adjudecare în cadrul procedurii de insolvență, în condițiile stabilite prin norme;",
+      "lawQuote": "în urma unei hotărâri judecătorești definitive sau a pronunțării falimentului societății deținătoare a autorizației;",
+      "weight": 2
     },
     {
-      "text": "Orice schimbare trebuie anunțată în doar 5 zile calendaristice, inclusiv weekendul. Termenul e foarte scurt și expune farmaciile la sancțiuni pentru întârzieri mici.",
-      "article": "art. I pct. 2 – art. 10 alin. (21); art. 24 alin. (10)",
-      "quote": "se notifică Ministerului Sănătății în termen de 5 zile calendaristice de la data modificării",
-      "weight": 1
-    },
-    {
-      "text": "Trimiterea e greșită: alin. (3) vorbește de termenul de la alin. (2), dar termenul de înrolare pentru farmacii e la alin. (1). Nu e clar de când curge termenul.",
-      "article": "art. II alin. (3)",
+      "text": "Numărul împuterniciților este formulat ambiguu, validarea „în timp real” nu este corelată cu validarea ministerului, iar publicarea începutului termenului trimite la încărcarea datelor, nu la înrolare.",
+      "article": "art. I pct. 2: art. 10 alin. (3) și (10)-(11); art. II alin. (3)",
       "quote": "Ministerul Sănătății publică pe site-ul propriu, într-o secțiune dedicată procedura prevăzută la alin.(2), precum și data de la care începe să curgă termenul prevăzut la același alineat.",
-      "weight": 1
-    },
-    {
-      "text": "Noua procedură se aplică abia după modificarea normelor, iar termenul de 60 de zile e adesea depășit. Debirocratizarea poate întârzia oricât, fără nicio sancțiune.",
-      "article": "art. III și art. IV",
-      "quote": "procedurile de autorizare și de modificare a autorizațiilor se desfășoară și se finalizează potrivit reglementărilor anterior intrării în vigoare a prezentei legi",
-      "weight": 1
-    },
-    {
-      "text": "La drogherii, textul nu e corelat cu cel pentru farmacii. Lipsește „în aceeași zi”, iar dovada formei liberale e prevăzută doar pentru farmacist, nu și pentru asistentul-șef.",
-      "article": "art. I pct. 5 – art. 24 alin. (4) și (5) lit. b)",
-      "quote": "dovada exercitării profesiei în formă liberală, exclusiv pentru situația în care farmacistul-șef nu deține contract individual de muncă",
-      "weight": 1
-    },
-    {
-      "text": "Se verifică în registrele de evidență datele oricărei persoane din platformă, inclusiv ale personalului. Legea nu spune ce date se păstrează, cât timp și cine le vede.",
-      "article": "art. I pct. 2 – art. 10 alin. (5)",
-      "quote": "indiferent de calitate (reprezentant legal, împuternicit, farmacist-șef, personal de specialitate) și de momentul înregistrării",
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare: „procedura se soluționează”, „fâră”, „Inspectția”, „Conditiiile”, „territoriale”. Nu schimbă fondul, dar arată o redactare grăbită.",
-      "article": "art. I pct. 2 – art. 10 alin. (13), (8), (9); art. 24 alin. (4), (12)",
-      "quote": "Procedura de soluționare a sesizărilor se soluționează în condițiile reglementate prin norme.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Ar trebui fixat în lege un termen scurt (de exemplu 5 zile lucrătoare) pentru aprobarea accesului și validarea formularului de către Minister. Suspendarea automată a contractelor cu casa de asigurări ar trebui înlocuită cu o notificare și un termen suplimentar de conformare.",
+    "text": "Rescrieți art. II alin. (6) și art. 31¹ alin. (3)-(5), eliminând suspendarea contractelor CAS și ascunderea unităților autorizate pentru simpla neînrolare și impunând verificarea datelor contestate, notificare efectivă, termene de soluționare și ridicare a suspendării și protecție împotriva anulării pentru erori ale autorităților; rămân riscurile întârzierilor de autorizare și celelalte neclarităț",
     "removes": [
       0,
-      1
+      1,
+      4
     ],
-    "levelAfter": "green",
-    "scoreAfter": 2
+    "levelAfter": "yellow",
+    "scoreAfter": 4
   },
   "quotes": {
-    "checked": 31,
-    "verified": 31
+    "checked": 22,
+    "verified": 22,
+    "lawChecked": 14,
+    "lawVerified": 14
   }
 }

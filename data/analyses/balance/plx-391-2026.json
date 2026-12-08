@@ -1,106 +1,79 @@
 {
   "slug": "plx-391-2026",
   "billId": "Pl-x 391/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:01:19.363Z",
-  "inputHash": "ecc57f1ea5b6",
-  "riskScore": 2.7,
-  "summary": "O lege cu scop bun și o idee utilă, scrisă însă prea sumar: obligația neclară și lipsa regulilor pentru asistenți și personal auxiliar pot bloca sau expune la contestații angajările.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:50:50.949Z",
+  "inputHash": "347d6fba734b",
+  "riskScore": 3,
+  "input": {
+    "textChars": 1808,
+    "memoChars": 6299,
+    "baseline": {
+      "file": "data/baseline/plx-391-2026.json",
+      "key": "8311dbb3121e9c2e",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop bun de transparență în concursurile din spitale, dar redactat incomplet și cu risc de blocare a angajărilor.",
   "good": [
     {
-      "text": "La concursurile de angajare din spitale vor asista observatori din afara spitalului, ceea ce face mai greu favoritismul și dă candidaților mai multă încredere.",
-      "article": "art. I (art. 180 alin. (3) din Legea nr. 95/2006)",
-      "quote": "La concursul pentru ocuparea posturilor vacante participă observatori independenți acreditați din partea societății civile",
+      "text": "Introduce observatori independenți din societatea civilă la concursurile de angajare din spitale; legea actuală nu prevede nicio supraveghere externă, astfel că măsura poate crește transparența și descuraja favoritismul.",
+      "article": "art. I (art. 180 alin. (3))",
+      "quote": "La concursul pentru ocuparea posturilor vacante participă observatori independenți acreditați din partea societății civile în conformitate cu metodologia aprobată prin ordin al ministrului sănătății.",
+      "lawQuote": "Concursul pentru ocuparea posturilor vacante se organizează la nivelul spitalului, iar repartizarea personalului pe locuri de muncă este de competența managerului.",
       "weight": 3
     },
     {
-      "text": "Observatorii trebuie să fie independenți și acreditați, nu oricine se prezintă. Asta filtrează persoanele care pot asista la concurs.",
-      "article": "art. I (art. 180 alin. (3) din Legea nr. 95/2006)",
-      "quote": "participă observatori independenți acreditați din partea societății civile în conformitate cu metodologia",
-      "weight": 2
-    },
-    {
-      "text": "Spitalul organizează în continuare concursul și managerul repartizează personalul. Observatorii nu primesc vot, veto sau puterea de a anula concursul.",
-      "article": "art. I (art. 180 alin. (3) din Legea nr. 95/2006)",
-      "quote": "Concursul pentru ocuparea posturilor vacante se organizează la nivelul spitalului, iar repartizarea personalului pe locuri de muncă este de competența managerului.",
-      "weight": 2
-    },
-    {
-      "text": "Ministerul primește un termen fix, de 90 de zile, pentru regulile de aplicare, așa că măsura nu poate fi amânată la nesfârșit.",
+      "text": "Fixează un termen ferm de 90 de zile pentru ca Ministerul Sănătății să actualizeze metodologia concursurilor medicale (OMS nr. 166/2023), evitând amânarea aplicării pe termen nelimitat.",
       "article": "art. II",
-      "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi, Ministrul Sănătății va modifica, prin ordin",
-      "weight": 1
-    },
-    {
-      "text": "Regula privește toate posturile vacante din spital, nu doar pe cele de medic, deci transparența se poate extinde la tot personalul.",
-      "article": "art. I (art. 180 alin. (3) din Legea nr. 95/2006)",
-      "quote": null,
+      "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi, Ministrul Sănătății va modifica, prin ordin, metodologia privind organizarea și desfășurarea concursurilor",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea spune că observatorii „participă”, ca obligație, dar nu spune ce se întâmplă dacă nu vine niciunul. Concursurile pot fi blocate sau contestate, mai ales unde nu există ONG-uri acreditate.",
-      "article": "art. I (art. 180 alin. (3) din Legea nr. 95/2006)",
-      "quote": "La concursul pentru ocuparea posturilor vacante participă observatori independenți acreditați din partea societății civile",
+      "text": "Formularea obligatorie „participă” nu clarifică dacă un concurs rămâne valabil când nu există ONG-uri acreditate local sau observatorul lipsește, creând risc de blocare a angajărilor și anulare în instanță.",
+      "article": "art. I (art. 180 alin. (3))",
+      "quote": "La concursul pentru ocuparea posturilor vacante participă observatori independenți acreditați din partea societății civile în conformitate cu metodologia aprobată prin ordin al ministrului sănătății.",
       "weight": 3
     },
     {
-      "text": "Legea nu spune cine acreditează observatorii, după ce criterii, ce pot vedea, ce nu au voie să facă și la ce folosește raportul lor. Totul rămâne la decizia ministrului.",
-      "article": "art. I (art. 180 alin. (3) din Legea nr. 95/2006)",
-      "quote": "observatori independenți acreditați din partea societății civile în conformitate cu metodologia aprobată prin ordin al ministrului sănătății",
+      "text": "Lasă toate regulile esențiale la discreția ministrului: legea nu definește criteriile de independență și acreditare, conflictul de interese, confidențialitatea sau interdicția de a interveni în evaluare și bareme.",
+      "article": "art. I (art. 180 alin. (3))",
+      "quote": "participă observatori independenți acreditați din partea societății civile în conformitate cu metodologia aprobată prin ordin al ministrului sănătății.",
       "weight": 3
     },
     {
-      "text": "Obligația privește toate posturile din spital, dar ministrul trebuie să modifice doar regulile pentru medici, farmaciști, biologi și chimiști. Pentru asistenți și personal auxiliar nu se cer reguli.",
-      "article": "art. I vs. art. II",
-      "quote": "metodologia privind organizarea și desfășurarea concursurilor de ocupare a posturilor vacante și temporar vacante de medic, medic stomatolog, farmacist, biolog, biochimist și chimist",
-      "weight": 3
-    },
-    {
-      "text": "Legea intră în vigoare la 3 zile de la publicare, dar regulile pot apărea abia după 90 de zile. Nu există o regulă pentru perioada dintre ele, deci concursurile din acest interval pot fi contestate.",
-      "article": "art. II",
-      "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi, Ministrul Sănătății va modifica, prin ordin",
-      "weight": 2
-    },
-    {
-      "text": "Legea nu le impune observatorilor confidențialitate față de datele candidaților și nici reguli de conflict de interese, de exemplu legături cu un candidat sau cu spitalul.",
-      "article": "art. I (art. 180 alin. (3) din Legea nr. 95/2006)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Ordinul de modificat se aplică și direcțiilor de sănătate publică, unităților fără paturi și posturilor temporar vacante, deși art. I vorbește doar de posturile vacante din spitale. Nu e clar unde sunt obligatorii observatorii.",
-      "article": "art. II",
-      "quote": "din unitățile sanitare publice sau din direcțiile de sănătate publică, precum și a funcțiilor de șef de secție",
-      "weight": 1
-    },
-    {
-      "text": "Art. I trimite la „metodologia aprobată prin ordin”, iar art. II cere modificarea unui ordin existent. Nu e clar dacă e nevoie de o metodologie nouă sau doar de modificarea celei vechi.",
+      "text": "Art. I vizează toate posturile vacante din spital, dar art. II cere modificarea doar a OMS nr. 166/2023 (medici, farmaciști, biologi, chimiști, șefi), lăsând asistenții, infirmierii și personalul TESA fără norme de aplicare.",
       "article": "art. I și art. II",
-      "quote": "în conformitate cu metodologia aprobată prin ordin al ministrului sănătății",
-      "weight": 1
+      "quote": "va modifica, prin ordin, metodologia privind organizarea și desfășurarea concursurilor de ocupare a posturilor vacante și temporar vacante de medic, medic stomatolog, farmacist, biolog, biochimist și chimist",
+      "weight": 2
     },
     {
-      "text": "Art. II vorbește de o singură metodologie, deși Ordinul nr. 166/2023 aprobă mai multe metodologii distincte. Trimiterea e imprecisă și trebuie corectată.",
-      "article": "art. II",
-      "quote": "Ministrul Sănătății va modifica, prin ordin, metodologia privind organizarea și desfășurarea concursurilor",
-      "weight": 1
+      "text": "Lipsesc norme tranzitorii pentru cele 90 de zile până la adoptarea ordinului: obligația participării observatorilor intră în vigoare imediat, deși metodologia și ONG-urile acreditate nu vor exista încă.",
+      "article": "art. I și art. II",
+      "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi, Ministrul Sănătății va modifica, prin ordin, metodologia",
+      "weight": 2
     }
   ],
   "fix": {
-    "text": "Trebuie spus clar dacă un concurs fără observator rămâne valabil, art. II trebuie să ceară reguli pentru toate categoriile de personal din spital și trebuie adăugată o normă care să amâne obligația până la apariția ordinului.",
+    "text": "Înlocuirea „participă” cu „pot participa” (precizând că absența observatorului nu anulează concursul), introducerea în lege a criteriilor de independență și a limitelor rolului, corelarea cu toate metodologiile din spitale și adăugarea unei norme tranzitorii.",
     "removes": [
       0,
+      1,
       2,
       3
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.8
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

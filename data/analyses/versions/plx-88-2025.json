@@ -1,0 +1,121 @@
+{
+  "slug": "plx-88-2025",
+  "billId": "PL-x 88/2025",
+  "updatedAt": "2026-12-04T09:08:58.590Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L038FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Bani în plus pentru creșele PNRR, plata weekendurilor pentru polițiști și militari și relaxarea plafonului salarial la unele firme de stat",
+      "summaryTlDr": "Un pachet omnibus în mare parte util, aflat deja în vigoare din 21.02.2025, pe care legea doar îl aprobă. Riscurile reale sunt două: MDLPA poate depăși cofinanțarea națională pentru creșe fără garanțiile procedurale aplicate altor ministere, iar companiile de stat «strategice» scapă de plafonul salarial pe baza unor criterii vagi și alternative.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/80/8/se81.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Bani în plus de la buget pentru creșele PNRR, plata orelor suplimentare pentru militari și polițiști și relaxarea plafoanelor salariale la companiile de stat (2025)",
+      "summaryTlDr": "Este o ordonanță „omnibus” deja aplicată din februarie 2025, iar măsurile ei privesc în mare parte doar anul 2025. Are scopuri legitime (creșele PNRR, plata muncii militarilor în zilele libere), dar slăbește controlul bugetar. MDLPA poate depăși plafonul de cofinanțare de 25% fără memorandum și fără evaluare de impact. Companiile de stat „strategice” pot majora salariile pe baza unor condiții foarte largi.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit ordonanța, fără nicio modificare de fond față de forma inițiatorului",
+      "summary": "Proiectul a trecut tacit de Senat, în forma inițială. S-au schimbat doar formula de adoptare și datele de publicare ale ordonanței. Regulile despre creșe, sporurile militarilor și polițiștilor și salariile din companiile de stat au rămas aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "MDLPA poate depăși cofinanțarea de 25% fără memorandum și fără avizele MIPE/MF",
+            "major": true,
+            "article": "art. I pct. 2 (art. 13 alin. (10) OUG 124/2021)"
+          },
+          {
+            "text": "Creșele se plătesc din bani naționali înaintea fondurilor UE; statul riscă să suporte costul",
+            "major": true,
+            "article": "art. I pct. 1 (art. 5 alin. (3^6) OUG 124/2021)"
+          },
+          {
+            "text": "Drepturile se acordă retroactiv pentru tot februarie 2025, deși ordonanța a apărut pe 21",
+            "major": true,
+            "article": "art. II pct. 2 (art. III alin. (4^8) OUG 156/2024)"
+          },
+          {
+            "text": "„Interesul strategic național” nu este definit și nu trimite la o listă oficială",
+            "major": true,
+            "article": "art. II pct. 6 (art. XXXIV alin. (1^4) OUG 156/2024)"
+          },
+          {
+            "text": "Companiile de stat pot majora salariile fără limite, pe baza unor condiții foarte permisive",
+            "major": true,
+            "article": "art. II pct. 6 (art. XXXIV alin. (1^4) OUG 156/2024)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Militarii și polițiștii își păstrează în 2025 drepturile pentru munca în zile libere",
+            "major": true,
+            "article": "art. II pct. 2 (art. III alin. (4^1)-(4^8) OUG 156/2024)"
+          },
+          {
+            "text": "Plata e plafonată conform Legii 153/2017 și cere un raport justificativ aprobat",
+            "major": true,
+            "article": "art. II pct. 2 (art. III OUG 156/2024)"
+          },
+          {
+            "text": "Turele de weekend sunt limitate la maximum 40% din timpul lunar de lucru",
+            "major": true,
+            "article": "art. II pct. 2 (art. III OUG 156/2024)"
+          },
+          {
+            "text": "Excepția pentru creșele «Sfânta Ana» deblochează plata proiectelor aflate în stadiu avansat",
+            "major": true,
+            "article": "art. I pct. 1 (art. 5 alin. (3^6) OUG 124/2021)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "459651b69415548a",
+        "b": "1ccadecc98c5f6a3",
+        "findings": "c0db2bfe8f236141",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-04T09:08:58.590Z"
+    }
+  ]
+}

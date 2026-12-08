@@ -1,158 +1,248 @@
 {
   "slug": "b563-2026",
   "billId": "B563/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-20T09:34:23.508Z",
-  "inputHash": "2af6a21c5295",
-  "riskScore": 7,
-  "summary": "Un pachet mixt: aduce garanții utile pentru victime, minori și secretul profesional, dar impune privilegii, costuri forțate și sancțiuni vagi în favoarea breslei.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:22:58.892Z",
+  "inputHash": "019a913fef4a",
+  "riskScore": 6.7,
+  "input": {
+    "textChars": 31076,
+    "memoChars": 40199,
+    "baseline": {
+      "file": "data/baseline/b563-2026.json",
+      "key": "dbebd4cf9d0011b2",
+      "articlesShown": 11,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect cu protecții reale pentru victime și apărare, dar cu mai multe probleme independente privind costurile obligatorii, activitățile rezervate avocaților și controlul conținutului online.",
   "good": [
     {
-      "text": "Obligă barourile să desemneze doar avocați specializați pentru minori abuzați, victime ale traficului de persoane și solicitanți de azil, oferind o apărare mai bună persoanelor vulnerabile.",
-      "article": "art. I pct. 22, art. 77¹ alin. (1)",
+      "text": "Întărește interdicția existentă de a taxa asistența gratuită: interzice și cererea ori reținerea banilor, protejează beneficiarii cu avocat ales și interzice onorariul de succes pentru compensația victimei.",
+      "article": "Art. I pct. 12, 19–20: art. 30 alin. (6), art. 70 alin. (1) lit. d), art. 74",
+      "quote": "Clauzele contrare prevederilor alin. (1) și (2) sunt nule absolut. Încălcarea acestor interdicții constituie abatere disciplinară gravă.",
+      "lawQuote": "nu are dreptul să primească de la client sau de la cel apărat niciun fel de remunerație sau de alte mijloace de recompensă",
+      "weight": 3
+    },
+    {
+      "text": "Adaugă pregătire specializată verificată pentru anumite victime vulnerabile și persoane din procedurile de azil, cu perfecționare și evidență publică actualizată; permite înlocuirea temporară motivată când lipsesc specialiștii.",
+      "article": "Art. I pct. 21–23: art. 77 lit. c), art. 77¹, art. 79 alin. (7)–(8); art. III al",
       "quote": "Barourile desemnează numai avocați înscriși în Registrul de asistență judiciară care au pregătire specializată atestată, corespunzătoare obiectului cauzei și nevoilor persoanei asistate",
+      "lawQuote": "ținând cont de experiența profesională și de calificarea avocatului, precum și de natura și complexitatea cazului",
       "weight": 3
     },
     {
-      "text": "Interzice avocaților să ceară onorarii de succes sau să rețină bani din compensațiile acordate de stat victimelor infracțiunilor, protejând integral sprijinul financiar al acestora.",
-      "article": "art. I pct. 12, art. 30 alin. (6)",
-      "quote": "Avocatul nu poate conveni un onorariu de succes pentru obținerea compensației financiare sau a avansului din aceasta, acordate victimei unei infracțiuni potrivit Legii nr. 211/2004",
+      "text": "Extinde secretul profesional la date digitale și prestatori externi și îl protejează în controale; instanța verifică protecția contestată. Garanțiile existente privind perchezițiile și supravegherea rămân aplicabile.",
+      "article": "Art. I pct. 13 și 15: art. 34 alin. (1), art. 34¹",
+      "quote": "acestea nu pot fi examinate până la stabilirea caracterului protejat al acestora",
+      "lawQuote": "actele și lucrările cu caracter profesional aflate asupra avocatului sau în cabinetul său sunt inviolabile.",
       "weight": 3
     },
     {
-      "text": "Clarifică finanțarea asistenței gratuite pentru victimele infracțiunilor și interzice strict avocaților plătiți de stat să ceară bani de la beneficiari, sancționând abaterile.",
-      "article": "art. I pct. 20 și 24, art. 74 și art. 82¹",
-      "quote": "Avocatul care acordă asistență judiciară potrivit prezentului capitol nu are dreptul să pretindă ori să primească de la client ori de la cel apărat sau asistat și nici să rețină din sumele cuvenite acestuia niciun fel de remunerație",
-      "weight": 3
-    },
-    {
-      "text": "Asigură copiilor un curator special plătit din fondurile de ajutor public în procedurile unde le sunt afectate drepturile, fără ca sprijinul să depindă de veniturile părinților.",
-      "article": "art. I pct. 7, art. 3 alin. (1) lit. k⁴)",
+      "text": "Pentru curatorul minorului numit de instanță, precizează apărarea exclusivă a copilului și plata publică fără verificarea veniturilor părinților. Curatela specială exista deja; numirea nu devine automată.",
+      "article": "Art. I pct. 7: art. 3 alin. (1) lit. k⁴)",
       "quote": "asistența juridică se suportă din fondurile destinate ajutorului public judiciar și nu este condiționată de dovedirea veniturilor părinților sau ale reprezentantului legal.",
+      "lawQuote": "j) activități de curatelă specială potrivit legii și Statutului profesiei de avocat;",
       "weight": 3
     },
     {
-      "text": "Stabilește conturi bugetare dedicate și termene clare cu penalități pentru plata avocaților din oficiu, prevenind blocajele care afectează dreptul la apărare al persoanelor fără venituri.",
-      "article": "art. I pct. 25 și 26, art. 84 alin. (2) și (3¹)",
-      "quote": "Sumele de bani alocate în acest cont sau subcont nu vor putea fi utilizate în alte scopuri.",
+      "text": "Organizează plata asistenței gratuite deja prevăzute pentru victime: tribunalul plătește direct avocatul ales în 45 de zile, iar sumele avansate pentru aceleași servicii trebuie restituite beneficiarului.",
+      "article": "Art. I pct. 24: art. 82¹; art. III alin. (3)",
+      "quote": "Plata se efectuează în cuantumul stabilit prin încheierea de încuviințare, în termen de 45 de zile de la depunerea cererii de plată.",
       "weight": 2
     },
     {
-      "text": "Extinde protecția secretului profesional la fișierele și comunicările digitale, inclusiv cele stocate în cloud, apărând confidențialitatea dintre cetățean și avocat în mediul modern.",
-      "article": "art. I pct. 13, art. 34 alin. (1)",
-      "quote": "datele, informațiile, comunicările, corespondența, actele, lucrările și orice alte materiale cu caracter profesional sunt inviolabile, indiferent de suportul, forma, modalitatea de creare, comunicare, prelucrare ori stocare",
+      "text": "Asistența juridică în cauzele cu minori poate preveni acorduri păgubitoare; pentru persoanele eligibile la ajutor public judiciar, proiectul prevede gratuitatea acestei asistențe.",
+      "article": "Art. I pct. 7: art. 3 alin. (1) lit. k³)",
+      "quote": "obligația se aplică cu asigurarea asistenței juridice gratuite pentru persoanele care îndeplinesc condițiile pentru acordarea ajutorului public judiciar în materie civilă;",
       "weight": 2
     },
     {
-      "text": "Permite avocaților să păstreze și să folosească dispozitivele electronice în instanțe, parchete și locuri de deținere, cu limite proporționale pentru securitate, facilitând apărarea efectivă.",
-      "article": "art. I pct. 14, art. 34 alin. (5) și (6)",
-      "quote": "Avocatul are dreptul de a păstra asupra sa dispozitivele electronice și de a le utiliza în scop profesional în sediile instanțelor judecătorești, parchetelor, organelor de cercetare penală, în locurile de deținere",
-      "weight": 2
-    },
-    {
-      "text": "Garantează accesul avocatului la documentele necesare de la instituțiile publice și prezența sa în orice procedură administrativă sau judiciară, întărind dreptul la apărare al cetățeanului.",
-      "article": "art. I pct. 8, art. 3 alin. (2¹) și (2²)",
-      "quote": "Prezența avocatului în orice procedură jurisdicțională și administrativă, indiferent de specificul acesteia sau de faza în care se află, nu poate fi restricționată atâta timp cât persoana asistată sau reprezentată este implicată în procedura respectivă.",
-      "weight": 2
-    },
-    {
-      "text": "Exclude explicit din sfera consultanței rezervate informarea generală, cercetarea, presa, modelele standardizate și activitatea altor profesii reglementate, protejând accesul public la informație.",
-      "article": "art. I pct. 9, art. 3¹ alin. (2) și (4)",
-      "quote": "Nu constituie consultanță juridică furnizarea de informații generale privind dreptul și nici activitățile de documentare, cercetare, publicare sau furnizare de instrumente juridice standardizate",
-      "weight": 2
-    },
-    {
-      "text": "Reglementează mecanismele de plată tip escrow prin avocat cu obligarea păstrării banilor clienților în conturi separate și trasabile, crescând siguranța tranzacțiilor private.",
-      "article": "art. I pct. 3, art. 3 alin. (1) lit. g¹)",
+      "text": "Pentru mandatele de plată, separă banii clientului de patrimoniul avocatului și cere trasabilitate și restituire; păstrarea documentelor este supusă confidențialității și protecției datelor.",
+      "article": "Art. I pct. 3: art. 3 alin. (1) lit. g¹)–g²)",
       "quote": "fondurile clienților se păstrează în conturi distincte de cele utilizate pentru fondurile proprii ale avocatului sau ale formei de exercitare a profesiei, cu afectațiune specială, nu intră în patrimoniul acestora",
       "weight": 2
     },
     {
-      "text": "Precizează că noile activități conexe ale avocaților (escrow, păstrare acte, curatelă, tutelă) nu blochează alte profesii sau persoane să desfășoare aceleași activități potrivit legii.",
-      "article": "art. I pct. 4, art. 3 alin. (1¹)",
-      "quote": "Dispozițiile alin. (1) lit. g¹)-g⁴) nu aduc atingere competențelor altor profesii reglementate și nici dreptului altor persoane de a desfășura aceste activități sau de a fi numite",
-      "weight": 1
+      "text": "Cere ca măsurile împotriva conținutului online să fie motivate, proporționale și țintite; interzice monitorizarea generală și limitează informațiile cerute instanței la date existente, necesare identificării.",
+      "article": "Art. I pct. 10: art. 25¹ alin. (3)–(5), (8), (10)–(12)",
+      "quote": "Nu pot fi instituite obligații generale de monitorizare și nici restricții asupra conținutului legal dincolo de ceea ce este strict necesar.",
+      "weight": 2
     },
     {
-      "text": "Unifică modul în care avocatul își dovedește mandatul față de terți prin împuternicirea avocațială, simplificând procedurile și reducând birocrația pentru clienți.",
-      "article": "art. I pct. 11, art. 28 alin. (1¹)",
-      "quote": "În exercitarea mandatului prevăzut la alin. (1), pentru toate activitățile de la art.3 avocatul se legitimează față de terți prin împuternicirea avocațială emisă în baza contractului de asistență juridică.",
+      "text": "Obligă instituțiile să furnizeze informațiile necesare apărării, în condițiile legii, și generalizează dovada mandatului prin împuternicire; poate reduce deplasările și formalitățile inutile pentru client.",
+      "article": "Art. I pct. 8 și 11: art. 3 alin. (2¹), art. 28 alin. (1¹)",
+      "quote": "Solicitarea se formulează în scris și cuprinde dovada mandatului, obiectul și temeiul cererii.",
+      "weight": 2
+    },
+    {
+      "text": "Protejează prezența avocatului în proceduri și folosirea profesională a dispozitivelor în instanțe și detenție; funcțiile pot fi limitate legal dacă măsura este necesară și proporțională.",
+      "article": "Art. I pct. 8 și 14: art. 3 alin. (2²), art. 34 alin. (5)–(6)",
+      "quote": "Accesul avocatului în aceste locuri nu poate fi condiționat de predarea ori depozitarea dispozitivelor.",
+      "weight": 2
+    },
+    {
+      "text": "Exclude din consultanța rezervată informațiile juridice generale, cercetarea, publicațiile și instrumentele standardizate care nu analizează un caz concret, protejând accesul publicului la informație juridică.",
+      "article": "Art. I pct. 9: art. 3¹ alin. (2)–(3)",
+      "quote": "Nu constituie consultanță juridică furnizarea de informații generale privind dreptul și nici activitățile de documentare, cercetare, publicare sau furnizare de instrumente juridice standardizate",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează competențele altor profesii și permite altor persoane activitățile conexe și recuperarea creanțelor autorizate de lege; nu rezervă avocaților toate plățile, mandatele de ocrotire sau recuperările.",
+      "article": "Art. I pct. 4, 7 și 9: art. 3 alin. (1¹), lit. k¹)–k²), art. 3¹ alin. (4)",
+      "quote": "nu aduc atingere competențelor altor profesii reglementate și nici dreptului altor persoane de a desfășura aceste activități sau de a fi numite",
+      "weight": 2
+    },
+    {
+      "text": "Rezervă distinct fondurile pentru asistența judiciară și urmărește plata în luna depunerii, în locul termenului de 45 de zile; poate stabiliza apărarea din oficiu. Dobânzile pentru întârziere existau deja.",
+      "article": "Art. I pct. 25–26: art. 84 alin. (2) și (3¹)",
+      "quote": "Sumele de bani alocate în acest cont sau subcont nu vor putea fi utilizate în alte scopuri.",
+      "lawQuote": "Plata onorariilor prevăzute la alin. (1) se face în termen de 45 de zile de la data depunerii deconturilor de către barouri la organul judiciar competent.",
+      "weight": 2
+    },
+    {
+      "text": "Extinde protecția penală existentă la falsa calitate de avocat și la prezentări înșelătoare, inclusiv online, pentru a proteja oamenii care ar încredința bani și date sensibile unor impostori.",
+      "article": "Art. I pct. 16–17: art. 59 alin. (6)–(8)",
+      "quote": "sunt de natură să inducă publicul în eroare cu privire la deținerea calității de avocat",
+      "lawQuote": "Folosirea fără drept a denumirilor „Barou“, „Uniunea Națională a Barourilor din România“, „U.N.B.R.“ ori „Uniunea Avocaților din România“",
+      "weight": 2
+    },
+    {
+      "text": "Înscrie expres interdicția ca același avocat să fie mediator și să asiste ori să reprezinte părțile în aceeași cauză, întărind delimitarea dintre mediere și apărarea intereselor unui client.",
+      "article": "Art. I pct. 2: art. 3 alin. (1) lit. f)",
+      "quote": "Avocatul nu poate exercita, în aceeași cauză, activitatea de mediator și activități de asistare sau reprezentare a părților.",
+      "weight": 2
+    },
+    {
+      "text": "Obligă autoritățile să consulte efectiv UNBR înaintea reglementărilor privind profesia; experiența practică poate ajuta la depistarea regulilor care îngreunează apărarea cetățenilor.",
+      "article": "Art. I pct. 18: art. 65 lit. w)",
+      "quote": "autoritățile și instituțiile publice consultă U.N.B.R. într-o perioadă rezonabilă de timp și în mod efectiv",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Impune avocat obligatoriu în toate divorțurile cu copii minori, inclusiv cele amiabile la notar, și în procedurile privind autoritatea părintească, creând costuri forțate familiilor.",
-      "article": "art. I pct. 7, art. 3 alin. (1) lit. k³)",
-      "quote": "asistarea obligatorie a soților în procedurile de divorț, indiferent de calea procedurală aleasă, în condițiile Codului civil și ale Codului de procedură civilă, în cazul în care există copii minori",
+      "text": "Impune avocat în divorțurile cu minori, inclusiv notariale, și în toate procedurile privind autoritatea părintească; părinții neeligibili la ajutor public suportă un cost obligatoriu, fără evaluarea necesității în fiecare caz.",
+      "article": "Art. I pct. 7: art. 3 alin. (1) lit. k³)",
+      "quote": "asistarea obligatorie a soților în procedurile de divorț, indiferent de calea procedurală aleasă",
       "weight": 3
     },
     {
-      "text": "Pedepsirea cu închisoare până la 3 ani a „oricărei expresii” sau combinații cu termenul „avocat” care ar induce în eroare din context este prea vagă și amenință libertatea de exprimare.",
-      "article": "art. I pct. 16 și 17, art. 59 alin. (6)–(8)",
-      "quote": "folosirea fără drept a oricărei denumiri, titulaturi sau expresii care, prin modul de prezentare ori prin contextul în care sunt utilizate, sunt de natură să inducă publicul în eroare",
+      "text": "Extinde explicit rezerva avocaților la formalitățile firmelor; delimitarea consultanței individualizate poate expune servicii AI, ONG-uri și consultanți fără excepție legală la sancțiuni și poate reduce oferta accesibilă.",
+      "article": "Art. I pct. 7 și 9: art. 3 alin. (1) lit. k¹), art. 3¹, corelate cu art. 3 alin.",
+      "quote": "inclusiv îndeplinirea formalităților legale și a demersurilor necesare înregistrării sau înscrierii acestor operațiuni în registrele publice",
+      "lawQuote": "Activitățile prevăzute la alin. (1) se exercită numai de avocat, dacă legea nu prevede altfel.",
       "weight": 3
     },
     {
-      "text": "Oferă UNBR un mecanism fulger de ștergere a conținutului online și identificare a utilizatorilor, cu termen în 5 zile și hotărâre imediat executorie, slăbind garanțiile dreptului la apărare.",
-      "article": "art. I pct. 10, art. 25¹ alin. (1)–(5)",
+      "text": "Măsurile online sunt executorii, pot privi autori încă neidentificați și au numai recurs în 5 zile; apărarea și reexaminarea faptelor sunt îngreunate. Cele 5 zile pentru instanță privesc primul termen, nu soluționarea.",
+      "article": "Art. I pct. 10: art. 25¹ alin. (2)–(5)",
       "quote": "Hotărârea este executorie și poate fi atacată numai cu recurs, în termen de 5 zile de la comunicare.",
       "weight": 3
     },
     {
-      "text": "Include orice tehnologie (AI, aplicații LegalTech) în monopolul consultanței juridice pentru situații concrete, expunând inovația la dosare penale și blocări, printr-o definiție circulară.",
-      "article": "art. I pct. 9, art. 3¹ alin. (1) și (3)",
-      "quote": "Calificarea unei activități drept consultanță juridică se realizează potrivit alin. (1), indiferent de mijlocul sau tehnologia utilizată pentru furnizarea acesteia.",
+      "text": "Adaugă cuvântul «avocat», combinațiile de denumiri și expresiile înșelătoare la infracțiunea existentă, cu aceeași pedeapsă de până la 3 ani; delimitarea insuficientă a folosirilor legitime poate descuraja ONG-uri și publicații.",
+      "article": "Art. I pct. 16–17: art. 59 alin. (6)–(8)",
+      "quote": "folosirea fără drept a oricărei denumiri, titulaturi sau expresii care, prin modul de prezentare ori prin contextul în care sunt utilizate",
+      "lawQuote": "constituie infracțiune și se pedepsește cu închisoare de la 6 luni la 3 ani sau cu amendă.",
       "weight": 3
     },
     {
-      "text": "Permite UNBR să sesizeze simultan instanța și Poliția pentru același conținut online, iar ordinele Poliției nu se suspendă nici în timpul procesului, creând risc de abuz și măsuri contradictorii.",
-      "article": "art. I pct. 10, art. 25¹ alin. (6)–(10)",
-      "quote": "Procedurile desfășurate în fața instanței civile și, respectiv, în fața Poliției Române sunt independente și pot fi inițiate și desfășurate concomitent.",
-      "weight": 2
-    },
-    {
-      "text": "Dă actelor atestate de avocat forță probantă deplină până la înscrierea în fals față de oricine, deși avocatul reprezintă o singură parte și nu este autoritate publică imparțială.",
-      "article": "art. I pct. 1, art. 3 alin. (1) lit. c)",
+      "text": "Atestarea exista deja; noua dovadă deplină privește constatările personale, fără a autentifica întregul act. Contestarea devine mai grea pentru terți, fără corelare expresă cu proba civilă și inopozabilitatea actelor neînregistrate.",
+      "article": "Art. I pct. 1: art. 3 alin. (1) lit. c), corelat cu alin. (3)",
       "quote": "actele atestate de avocat fac dovadă deplină față de orice persoană, până la înscrierea în fals, cu privire la constatările făcute personal de către avocat.",
+      "lawQuote": "conform procedurii prevăzute în Regulamentul de organizare și funcționare a registrului, aprobat de Consiliul U.N.B.R., sub sancțiunea inopozabilității față de terți.",
+      "weight": 3
+    },
+    {
+      "text": "Instanța civilă și Poliția pot lua măsuri în paralel, fără urmărire penală; procesul civil nu suspendă ordinul administrativ, contestabil separat. Pot apărea măsuri divergente, deși textul cere coordonarea lor.",
+      "article": "Art. I pct. 10: art. 25¹ alin. (6)–(12)",
+      "quote": "Procedurile desfășurate în fața instanței civile și, respectiv, în fața Poliției Române sunt independente și pot fi inițiate și desfășurate concomitent.",
+      "weight": 3
+    },
+    {
+      "text": "Adaugă obligații de finanțare pentru asistența în cauzele de familie și curatorii minorilor, fără estimarea costurilor sau dimensionarea resurselor. Trimiterea la fonduri existente nu garantează bani suficienți.",
+      "article": "Art. I pct. 7: art. 3 alin. (1) lit. k³)–k⁴), corelat cu pct. 22 și 26",
+      "quote": "asistența juridică se suportă din fondurile destinate ajutorului public judiciar și nu este condiționată de dovedirea veniturilor părinților sau ale reprezentantului legal.",
+      "weight": 3
+    },
+    {
+      "text": "Definiția consultanței cere o recomandare «asumată de avocat», dar este folosită și pentru identificarea serviciilor fără avocat; această formulare circulară slăbește previzibilitatea sancțiunilor și a măsurilor online.",
+      "article": "Art. I pct. 9–10: art. 3¹ alin. (1) și (3), art. 25¹ alin. (1) lit. a)",
+      "quote": "formularea unei opinii sau recomandări individualizate, asumate de avocat, în vederea orientării clientului asupra conduitei de urmat.",
       "weight": 2
     },
     {
-      "text": "Permite avocaților definitivi să se înscrie în Tabloul mediatorilor fără formare specifică, examen sau autorizare, creând un privilegiu nejustificat și scăzând garanțiile de calitate în mediere.",
-      "article": "art. I pct. 2, art. 3 alin. (1) lit. f)",
+      "text": "Simpla invocare a secretului oprește examinarea datelor până la verificarea protecției; lipsesc reguli clare de conservare și separare a datelor contestate, ceea ce poate întârzia controale și afecta probe.",
+      "article": "Art. I pct. 15: art. 34¹ alin. (3)–(4)",
+      "quote": "avocatul invocă secretul profesional cu privire la anumite date, aplicații sau materiale, acestea nu pot fi examinate până la stabilirea caracterului protejat al acestora.",
+      "weight": 2
+    },
+    {
+      "text": "Permite avocatului definitiv înscrierea ca mediator fără altă autorizare, deși medierea era deja permisă; nu clarifică verificarea competențelor de mediere și raportul cu supravegherea din legea specială.",
+      "article": "Art. I pct. 2: art. 3 alin. (1) lit. f)",
       "quote": "persoanele care au dobândit titlul profesional de avocat definitiv se înscriu, la cerere, în Tabloul mediatorilor, fără altă autorizare.",
       "weight": 2
     },
     {
-      "text": "Nu clarifică sancțiunile, conflictele de interese între soți, aplicarea ajutorului public la notar sau situația copiilor necomuni pentru divorțul obligatoriu cu avocat, generând haos în practică.",
-      "article": "art. I pct. 7, art. 3 alin. (1) lit. k³)",
-      "quote": "obligația se aplică cu asigurarea asistenței juridice gratuite pentru persoanele care îndeplinesc condițiile pentru acordarea ajutorului public judiciar în materie civilă",
+      "text": "Suprapune curatela minorului peste curatela specială existentă, fără să clarifice dacă extinde cazurile de numire din coduri și cum se delimitează rolul curatorului de reprezentarea copilului prin părinți.",
+      "article": "Art. I pct. 7: art. 3 alin. (1) lit. k⁴), corelat cu lit. j)",
+      "quote": "în procedurile judiciare sau extra-judiciare în care drepturile, libertățile ori interesele legitime ale minorului sunt afectate ori pot fi afectate",
+      "lawQuote": "j) activități de curatelă specială potrivit legii și Statutului profesiei de avocat;",
       "weight": 2
     },
     {
-      "text": "Permite blocarea imediată a controalelor fiscale sau administrative prin simpla invocare a secretului profesional, obligând instituțiile statului să deschidă procese la curtea de apel.",
-      "article": "art. I pct. 15, art. 34¹ alin. (3)",
-      "quote": "Atunci când, cu ocazia unei măsuri prevăzute la alin. (1), avocatul invocă secretul profesional cu privire la anumite date, aplicații sau materiale, acestea nu pot fi examinate până la stabilirea caracterului protejat al acestora.",
+      "text": "Prezența avocatului în orice fază și păstrarea dispozitivelor inclusiv în detenție sunt formulate foarte larg; raportul cu procedurile confidențiale și măsurile concrete de securitate necesită corelări, dincolo de limitarea funcțiilor.",
+      "article": "Art. I pct. 8 și 14: art. 3 alin. (2²), art. 34 alin. (5)–(6)",
+      "quote": "Prezența avocatului în orice procedură jurisdicțională și administrativă, indiferent de specificul acesteia sau de faza în care se află, nu poate fi restricționată",
       "weight": 2
     },
     {
-      "text": "Obligă toate autoritățile să consulte UNBR „într-o perioadă rezonabilă și în mod efectiv”, fără termene clare, oferind pretext pentru contestarea și blocarea proiectelor de acte normative.",
-      "article": "art. I pct. 18, art. 65 lit. w)",
-      "quote": "În acest scop, autoritățile și instituțiile publice consultă U.N.B.R. într-o perioadă rezonabilă de timp și în mod efectiv, într-o etapă care permite formularea observațiilor și propunerilor înainte de adoptarea sau emiterea actului normativ.",
+      "text": "Excepția pentru lipsa specialiștilor nu are durată maximă sau termen precis de înlocuire; în barourile fără capacitate suficientă, persoanele vulnerabile pot rămâne mult timp cu asistență nespecializată.",
+      "article": "Art. I pct. 22: art. 77¹ alin. (4)–(5)",
+      "quote": "Baroul asigură desemnarea unui avocat care îndeplinește condiția prevăzută la alin. (1) de îndată ce este posibil.",
+      "weight": 2
+    },
+    {
+      "text": "Înlocuiește termenul de 45 de zile cu plata în luna depunerii, pe 24–30/31; nu reglementează deconturile depuse după interval sau la sfârșitul lunii și nici adaptarea intervalului pentru februarie.",
+      "article": "Art. I pct. 25: art. 84 alin. (2)",
+      "quote": "Plata onorariilor prevăzute la alin. (1) se face în perioada 24-30/31 ale lunii în care au fost depuse deconturile de către barouri la organul judiciar competent.",
+      "lawQuote": "Plata onorariilor prevăzute la alin. (1) se face în termen de 45 de zile de la data depunerii deconturilor de către barouri la organul judiciar competent.",
+      "weight": 2
+    },
+    {
+      "text": "Nu distinge suficient dovada mandatului de forma specială cerută unor acte; generalizarea împuternicirii poate genera interpretări greșite, deși cerințele Codului civil privind validitatea mandatului rămân aplicabile.",
+      "article": "Art. I pct. 11: art. 28 alin. (1¹)",
+      "quote": "pentru toate activitățile de la art.3 avocatul se legitimează față de terți prin împuternicirea avocațială emisă în baza contractului de asistență juridică.",
+      "weight": 2
+    },
+    {
+      "text": "Restituirea avansurilor pentru serviciile acoperite de asistența gratuită este legată de încasarea banilor publici; întârzierile statului pot prelungi lipsa banilor pentru victime, deși serviciile sunt finanțate public.",
+      "article": "Art. I pct. 24: art. 82¹ alin. (4)",
+      "quote": "După încasarea plății prevăzute la alin. (2), forma de exercitare a profesiei restituie de îndată beneficiarului sumele primite de la acesta pentru serviciile acoperite de această plată.",
+      "weight": 2
+    },
+    {
+      "text": "Elimină din lit. h) înregistrarea participațiilor și leagă sediul temporar de constituire și autorizare; nu clarifică efectul restrângerii asupra continuării găzduirii societăților existente.",
+      "article": "Art. I pct. 5: art. 3 alin. (1) lit. h)",
+      "quote": "stabilirea temporară a sediului societăților la sediul profesional al avocatului, în vederea constituirii și autorizării funcționării acestora",
+      "lawQuote": "stabilirea temporară a sediului pentru societăți la sediul profesional al avocatului și înregistrarea acestora, în numele și pe seama clientului, a părților de interes, a părților sociale sau a acțiunilor societăților astfel înregistrate;",
       "weight": 1
     },
     {
-      "text": "Textul conține note redacționale necurățate, greșeli de redactare și necorelări cu titlul și expunerea de motive (unde mai apar articole eliminate), afectând claritatea legii.",
-      "article": "art. I și art. II",
+      "text": "Păstrează instrucțiuni editoriale și numerotări neuniforme; obligațiile noi nu au o tranziție completă, iar corelările cu legile speciale sunt lăsate parțial pentru ulterior, ceea ce îngreunează aplicarea previzibilă.",
+      "article": "Art. I pct. 3, 7–8 și 26; art. II–III",
       "quote": "Renumerotarea ca art. II rezultă din eliminarea articolului privind Codul civil.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 23,
-    "verified": 23
+    "checked": 34,
+    "verified": 34,
+    "lawChecked": 12,
+    "lawVerified": 12
   }
 }

@@ -1,22 +1,28 @@
 {
   "slug": "plx-465-2026",
   "billId": "Pl-x 465/2026",
-  "updatedAt": "2026-10-30T09:29:33.174Z",
+  "updatedAt": "2026-11-30T22:06:19.592Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/400/60/5/pl512.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Educația pentru sănătate devine materie obligatorie pentru toți elevii",
-      "summaryTlDr": "Este o lege de politică educațională cu scop legitim și fără sancțiuni, taxe sau poveri pentru cetățeni ori firme. Problema ei e că e redactată prea sumar: nu spune la ce clase se predă, cu câte ore, cine predă și din ce bani.",
+      "plainTitle": "Educația pentru sănătate devine materie obligatorie în școli",
+      "summaryTlDr": "Ideea e utilă pentru sănătatea publică, dar textul e scris ca o declarație de intenție. Face din „Educație pentru sănătate” materie obligatorie, fără să spună la ce clase, cu câte ore, cine o predă și cu ce bani. Riscul juridic e mic; riscul practic e ca materia să rămână pe hârtie sau să fie introdusă în grabă.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Educația pentru sănătate devine materie obligatorie la școală",
-      "summaryTlDr": "Este o idee utilă de sănătate publică și nu conține capcane pentru firme sau cetățeni. Textul e însă scris în grabă: nu spune la ce clase se predă, câte ore are, cine o predă și din ce bani se plătește. A trecut tacit prin Camera Deputaților, așa că Senatul e singurul loc unde mai poate fi reparat.",
+      "plainTitle": "„Educație pentru sănătate” devine materie obligatorie în școli",
+      "summaryTlDr": "Este o lege utilă ca intenție și fără capcane pentru cetățeni sau firme, dar e scrisă în grabă. Nu spune la ce clase se aplică disciplina, câte ore are, cine o predă și din ce bani se finanțează, iar termenul de aplicare este nerealist.",
       "scores": {
         "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,94 +47,95 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: forma adoptată de Cameră reia textul inițiatorului, doar cu noul nume al ministerului",
-      "summary": "Forma adoptată de cameră e aceeași cu cea inițială. S-a actualizat doar denumirea ministerului (Ministerul Educației și Cercetării) și s-au făcut retușuri de redactare. Problemele inițiale rămân toate.",
+      "headline": "Camera a adoptat tacit proiectul neschimbat: „Educație pentru sănătate” rămâne în trunchiul comun",
+      "summary": "Camera Deputaților l-a adoptat tacit, în forma inițială. S-au schimbat doar detalii de redactare, cum ar fi noul nume al Ministerului Educației și Cercetării. Problemele rămân aceleași, mai ales lipsa nivelurilor de studiu și termenul strâns de aplicare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Disciplină obligatorie în trunchiul comun, fără clase, cicluri sau număr minim de ore",
+            "text": "Nu precizează nivelurile: literal include și antepreșcolarul, preșcolarul și postliceala",
             "major": true,
-            "article": "art. I pct. 2, art. 88 alin. (10¹)"
+            "article": "art. I pct. 2 (art. 88 alin. (10¹))"
           },
           {
-            "text": "Lipsește sursa de finanțare și estimarea impactului bugetar cerută de Legea 500/2002",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "Formarea „în țară sau în străinătate” generează costuri neestimate",
-            "major": true,
-            "article": "art. I pct. 2, art. 88 alin. (10³)"
-          },
-          {
-            "text": "Nivelurile și orele rămân la planurile-cadru ale ministerului, fără delegare expresă și criterii",
+            "text": "Nu se stabilește o alocare orară minimă pentru disciplină",
             "major": false,
-            "article": "art. I pct. 2, art. 88 alin. (10¹)"
+            "article": "art. I pct. 2 (art. 88 alin. (10¹))"
           },
           {
-            "text": "Manualele pot fi elaborate direct de minister, în afara regimului obișnuit de selecție",
+            "text": "Nu se spune ce specializare au profesorii și cum intră orele în normă",
             "major": false,
-            "article": "art. I pct. 2, art. 88 alin. (10²)"
+            "article": "art. I pct. 2 (art. 88 alin. (10³))"
           },
           {
-            "text": "Formarea profesorilor e doar facultativă, coordonată de INSP, nu prin formarea continuă",
+            "text": "Formarea profesorilor e facultativă; nu se știe dacă aduce credite de formare continuă",
             "major": false,
-            "article": "art. I pct. 2, art. 88 alin. (10³)"
+            "article": "art. I pct. 2 (art. 88 alin. (10³))"
           },
           {
-            "text": "Nu se cere o specializare pentru cine predă; risc de ore pentru completarea normei",
+            "text": "Noua competență-cheie nu e în lista europeană din 2018; se suprapune cu lit. e)",
             "major": false,
-            "article": "art. I pct. 2, art. 88 alin. (10³)"
+            "article": "art. I pct. 3 (art. 91 lit. i))"
           },
           {
-            "text": "90 de zile și aplicare din anul școlar următor: termen nerealist pentru programe și manuale",
+            "text": "Aplicare din primul an școlar: programa, manualele și profesorii pot să nu fie gata",
             "major": false,
-            "article": "art. II și art. III"
+            "article": "art. III"
           },
           {
-            "text": "Greșeală de redactare: „elaborază” în loc de „elaborează”",
+            "text": "Planurile-cadru de liceu, abia aprobate prin OME 3.716/2026, trebuie din nou modificate",
             "major": false,
-            "article": "art. I pct. 2, art. 88 alin. (10²)"
+            "article": "art. III"
+          },
+          {
+            "text": "Ministerul are 90 de zile pentru măsuri, fără act precizat sau conținut minim",
+            "major": false,
+            "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Educația pentru sănătate devine disciplină școlară în trunchiul comun",
+            "text": "„Educație pentru sănătate” devine disciplină în trunchiul comun, pentru toți elevii",
             "major": true,
-            "article": "art. I pct. 2, art. 88 alin. (10¹)"
+            "article": "art. I pct. 2 (art. 88 alin. (10¹))"
           },
           {
-            "text": "Conținutul se adaptează vârstei și particularităților de dezvoltare ale elevilor",
+            "text": "Programa și manualele se fac cu Ministerul Sănătății, adaptate vârstei elevilor",
             "major": false,
-            "article": "art. I pct. 2, art. 88 alin. (10²)"
+            "article": "art. I pct. 2 (art. 88 alin. (10²))"
           },
           {
-            "text": "Programa și manualele se fac în colaborare cu Ministerul Sănătății",
+            "text": "Profesorii pot primi formare de specialitate de la INSP și direcțiile de sănătate publică",
             "major": false,
-            "article": "art. I pct. 2, art. 88 alin. (10²)"
+            "article": "art. I pct. 2 (art. 88 alin. (10³))"
           },
           {
-            "text": "Obiectivele curriculumului includ stil de viață sănătos și educație pentru prevenție",
+            "text": "Stilul de viață sănătos și prevenția devin obiectiv explicit al curriculumului",
             "major": false,
-            "article": "art. I pct. 1, art. 85 alin. (1) lit. j)"
+            "article": "art. I pct. 1 (art. 85 alin. (1) lit. j))"
           },
           {
-            "text": "Competența pentru sănătate și prevenție se adaugă între competențele-cheie",
+            "text": "Ministerul are un termen fix, de 90 de zile, pentru măsurile de aplicare",
             "major": false,
-            "article": "art. I pct. 3, art. 91 lit. i)"
+            "article": "art. II"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 10,
-        "removed": 12,
-        "same": 0.17
+        "added": 8,
+        "removed": 7,
+        "same": 0.47
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:30:16.788Z"
+      "schema": 4,
+      "basis": {
+        "a": "776a7f4d851a19f5",
+        "b": "d484a9a8e5212634",
+        "findings": "7104a62a5ee7a0fb",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:12:18.998Z"
     }
   ]
 }

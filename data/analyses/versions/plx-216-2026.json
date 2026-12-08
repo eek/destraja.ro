@@ -1,37 +1,45 @@
 {
   "slug": "plx-216-2026",
   "billId": "PL-x 216/2026",
-  "updatedAt": "2026-10-29T12:50:27.727Z",
+  "updatedAt": "2026-11-30T23:02:12.946Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L654FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Producția și depozitarea îngrășămintelor intră pe lista infrastructurilor critice",
-      "summaryTlDr": "Lege tehnică și benignă: adaugă un rând în lista sectoarelor de infrastructură critică, pentru ca fabricile și depozitele mari de îngrășăminte să poată primi planuri de protecție. Nu aduce însă nimic din ce promite expunerea de motive: nici ajutor de stat, nici gaze mai ieftine, nici repornirea producției.",
+      "plainTitle": "Fabricile și depozitele de îngrășăminte pot deveni infrastructură critică",
+      "summaryTlDr": "Lege scurtă și în esență benignă: instalațiile de îngrășăminte pot fi desemnate infrastructură critică. Asta înseamnă protecție și planuri de securitate, nu bani. Expunerea de motive promite însă ajutor de stat și sprijin pentru producția locală, pe care textul nu le conține.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/10/6/se236.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Fabricile și depozitele de îngrășăminte pot deveni „infrastructură critică”",
-      "summaryTlDr": "Lege scurtă, tehnică și în esență benignă: adaugă îngrășămintele chimice pe lista sectoarelor de infrastructură critică, fără costuri directe pentru cetățeni. Nu aduce însă ajutor de stat, gaz mai ieftin sau sprijin pentru fermieri, deși expunerea de motive lasă impresia asta.",
+      "plainTitle": "Fabricile și depozitele de îngrășăminte chimice pot fi declarate infrastructură critică",
+      "summaryTlDr": "Este o modificare tehnică, de un rând, care adaugă îngrășămintele chimice pe lista sectoarelor din care statul poate desemna infrastructuri critice. Riscul e mic. Problema reală e formularea vagă („chimice”, „transportul”), nu un abuz.",
       "scores": {
-        "agy": 4,
+        "agy": 3,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,28 +47,28 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul doar precizează că Guvernul modifică HG 35/2019; pentru firme, textul rămâne același",
-      "summary": "Senatul a păstrat același subsector 9.3 și aceleași termene. A precizat doar că Guvernul trebuie să modifice HG 35/2019, privind autoritățile responsabile. Pentru cetățeni și firme, riscurile rămân aceleași.",
+      "headline": "Senatul a păstrat subsectorul îngrășămintelor; a precizat doar că Guvernul modifică HG nr. 35/2019",
+      "summary": "Ca și inițial, legea doar adaugă îngrășămintele chimice printre domeniile în care pot fi desemnate infrastructuri critice. Acum textul spune că Guvernul trebuie să modifice HG nr. 35/2019, actul despre autoritățile responsabile, dar ministerul tot nu e numit.",
       "changes": [
         {
-          "title": "Se precizează hotărârea pe care o modifică Guvernul",
-          "text": "Art. II alin. (1) numește acum HG 35/2019 pentru desemnarea autorităților publice responsabile. Practic, Guvernul trebuie să stabilească cine se ocupă de noul subsector 9.3.",
+          "title": "Guvernul știe ce hotărâre trebuie să modifice",
+          "text": "Art. II alin. (1): inițial Guvernul trebuia să „adopte” hotărârea de la art. 6², fără alte precizări. Acum trebuie să modifice HG nr. 35/2019, care desemnează autoritățile responsabile. Ministerul tot nu e numit.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. II alin. (1)",
-          "before": null,
+          "before": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, Guvernul adoptă hotărârea prevăzută la art. 62 alin. (1) din Ordonanța de urgență a Guvernului nr. 98/2010",
           "after": "respectiv Hotărârea Guvernului nr.35/2019 pentru desemnarea autorităților publice responsabile în domeniul protecției infrastructurilor critice naționale și europene",
-          "beforeAbsent": true,
+          "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Guvernul modifică hotărârea existentă, nu adoptă alta",
-          "text": "Inițial, art. II alin. (1) cerea Guvernului să „adopte” hotărârea prevăzută de ordonanță, deși ea există deja. Acum trebuie s-o modifice, tot în 60 de zile.",
-          "effect": "mai_bine",
+          "title": "Subsectorul îngrășămintelor chimice rămâne neschimbat",
+          "text": "Art. I: subsectorul 9.3 „Producția, procesarea, transportul și depozitarea îngrășămintelor chimice” are același text. S-a refăcut doar formula prin care e introdus în anexa nr. 1.",
+          "effect": "neutru",
           "major": false,
-          "article": "art. II alin. (1)",
-          "before": "Guvernul adoptă hotărârea prevăzută la art. 62 alin. (1)",
-          "after": "Guvernul modifică hotărârea prevăzută la art.6² alin.(1)",
+          "article": "art. I",
+          "before": "La ANEXA nr. 1 - LISTA sectoarelor, subsectoarelor infrastructurii critice naționale/infrastructurii critice europene (ICN/ICE), sectorul Industrie, la categoria Subsectoare, după punctul 9.2. se introduce un nou punct, pct 9.3., cu următorul cuprins:",
+          "after": "la Sectorul Industrie, după subsectorul 9.2 se introduce un nou subsector, subsectorul 9.3., cu următorul cuprins:",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -68,68 +76,69 @@
       "remaining": {
         "problems": [
           {
-            "text": "„Îngrășăminte chimice” nu e definit și nu urmează terminologia Regulamentului (UE) 2019/1009",
+            "text": "„Îngrășăminte chimice” nedefinit și nealiniat Regulamentului UE 2019/1009; aria de aplicare neclară",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Transportul și depozitarea ar putea cuprinde transportatori și depozite agricole, chiar IMM-uri",
+            "text": "Operatorii desemnați primesc obligații de securitate, fără sprijinul promis în expunere",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Legea nu fixează criterii sau praguri; totul depinde de hotărâri ulterioare",
-            "major": true,
-            "article": "art. I"
-          },
-          {
-            "text": "Transportul se suprapune parțial cu sectorul Transporturi deja existent în anexă",
+            "text": "Posibilă suprapunere cu subsectorul 9.1, Seveso și NIS2; valoare adăugată limitată",
             "major": false,
             "article": "art. I"
           },
           {
-            "text": "Termenul de 60 de zile n-are sancțiune; între timp subsectorul n-are autoritate",
+            "text": "Nu spune ce minister devine autoritate responsabilă: Economie sau Agricultură",
             "major": false,
             "article": "art. II alin. (1)"
           },
           {
-            "text": "Hotărârea Guvernului poate veni abia la circa 150 de zile de la publicare",
+            "text": "Termenul de 60 de zile nu are consecințe; operațional abia după circa 150 zile",
             "major": false,
             "article": "art. II"
-          },
-          {
-            "text": "Ajutorul de stat și sprijinul pentru fermieri promise în expunere lipsesc din text",
-            "major": false,
-            "article": null
           }
         ],
         "good": [
           {
-            "text": "Producția de îngrășăminte poate fi protejată ca infrastructură critică",
+            "text": "Instalațiile de îngrășăminte pot fi protejate ca infrastructură critică națională",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Hotărârea de modificat e numită: HG 35/2019 privind autoritățile responsabile",
+            "text": "Nu desemnează automat nicio fabrică; rămân criteriile și procedura ordonanței",
+            "major": false,
+            "article": "art. I"
+          },
+          {
+            "text": "Indică precis HG nr. 35/2019 ca act de modificat pentru autoritatea responsabilă",
             "major": false,
             "article": "art. II alin. (1)"
           },
           {
-            "text": "Obligațiile apar doar după desemnarea individuală a fiecărei infrastructuri",
+            "text": "Cele 90 de zile până la intrarea în vigoare dau timp de pregătire",
             "major": false,
-            "article": "art. I"
+            "article": "art. II alin. (2)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 5,
+        "added": 6,
         "removed": 7,
-        "same": 0.17
+        "same": 0.25
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:49:53.264Z"
+      "schema": 4,
+      "basis": {
+        "a": "51b678ec9ea913a0",
+        "b": "4d7f70c98a1661d8",
+        "findings": "5d01b448ed05c717",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:50:47.877Z"
     }
   ]
 }

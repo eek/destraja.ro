@@ -1,99 +1,93 @@
 {
   "slug": "plx-394-2026",
   "billId": "Pl-x 394/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:34:48.031Z",
-  "inputHash": "d34597079b7b",
-  "riskScore": 4,
-  "summary": "Un scop util, pus în practică sumar, cu costuri necalculate și cu o dată de intrare în vigoare deja depășită.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:57:49.117Z",
+  "inputHash": "c14cb300d915",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 1991,
+    "memoChars": 5517,
+    "baseline": {
+      "file": "data/baseline/plx-394-2026.json",
+      "key": "72192e47cd058f73",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop util pentru elevi, dar cu o dată de aplicare deja depășită și fără detalii despre finanțare, orar și cine predă ora.",
   "good": [
     {
-      "text": "Toți elevii din clasa pregătitoare până în clasa a VIII-a ar avea o oră obligatorie pe săptămână despre emoții și prevenirea violenței, la fel în toată țara.",
-      "article": "art. I, alin. (4¹)",
-      "quote": "includ „Educație pentru dezvoltare emoțională și prevenirea violenței” ca disciplină școlară obligatorie, parte a trunchiului comun, cu o durată de o oră pe săptămână.",
+      "text": "Introduce o oră săptămânală obligatorie la primar și gimnaziu pentru dezvoltare emoțională și prevenirea violenței, trecând de la o simplă temă generală din art. 88 alin. (10) la o disciplină unitară național.",
+      "article": "art. I (art. 88 alin. (4¹))",
+      "quote": "Planurile-cadru ale învățământului primar și gimnazial, includ „Educație pentru dezvoltare emoțională și prevenirea violenței” ca disciplină școlară obligatorie, parte a trunchiului comun, cu o durată de o oră pe săptămână.",
+      "lawQuote": "egalitate de șanse, etică, gândire critică, oratorie și dezvoltare personală, educație pentru cetățenie europeană, securitate cibernetică, educație pentru alimentație sănătoasă.",
       "weight": 3
     },
     {
-      "text": "Ministerul Educației primește clar sarcina de a face programa, manualele și materialele. Se știe cine răspunde de conținutul disciplinei.",
-      "article": "art. I, alin. (4²)",
-      "quote": "Programa școlară, manualele, materialele didactice și metodologiile specifice pentru disciplina „Educație pentru dezvoltare emoțională și prevenirea violenței” se elaborază de către Ministerul Educației și Cercetării.",
+      "text": "Deschide formarea profesorilor către universități, case ale corpului didactic și furnizori acreditați, fără monopol, implicând și instituțiile din sănătate, muncă și protecția copilului.",
+      "article": "art. I (art. 88 alin. (4³))",
+      "quote": "prin instituții de învățământ superior acreditate, casele corpului didactic și alți furnizori de formare profesională acreditați, precum și, în țară, în colaborare cu Ministerul Sănătății",
       "weight": 2
     },
     {
-      "text": "Formarea profesorilor poate fi făcută cu sprijinul Ministerului Sănătății, al Ministerului Muncii și al autorității pentru protecția copilului. Aceste instituții au experiență directă în domeniu.",
-      "article": "art. I, alin. (4³)",
-      "quote": "în colaborare cu Ministerul Sănătății, Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale și Autoritatea Națională pentru Protecția Drepturilor Copilului și Adopție, potrivit competențelor legale ale acestora",
-      "weight": 2
+      "text": "Stabilește expres că Ministerul Educației și Cercetării elaborează programa, manualele, materialele didactice și metodologiile noii discipline, asigurând un conținut unitar la nivel național.",
+      "article": "art. I (art. 88 alin. (4²))",
+      "quote": "Programa școlară, manualele, materialele didactice și metodologiile specifice pentru disciplina „Educație pentru dezvoltare emoțională și prevenirea violenței” se elaborază de către Ministerul Educației și Cercetării.",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea ar intra în vigoare la 1 septembrie 2026, dată deja trecută. O lege nu se poate aplica înainte de publicare, iar introducerea unei discipline noi în mijlocul anului școlar nu e realistă.",
+      "text": "Fixează intrarea în vigoare la 1 septembrie 2026, prin derogare de la art. 10 alin. (2) din Legea nr. 198/2023. Data este deja depășită, ceea ce face norma inaplicabilă și vulnerabilă la neconstituționalitate pentru retroactivitate.",
       "article": "art. II",
-      "quote": "prezenta lege intră în vigoare la data de 1 septembrie 2026",
+      "quote": "Prin derogare de la prevederile art. 10 alin. (2) din Legea învățământului preuniversitar nr. 198/2023, cu modificările și completările ulterioare, prezenta lege intră în vigoare la data de 1 septembrie 2026.",
       "weight": 3
     },
     {
-      "text": "O oră în plus la fiecare clasă din primar și gimnaziu costă salarii, manuale și formare. Expunerea spune doar că impactul e „limitat”, fără cifre și fără sursă de bani.",
-      "article": "art. I, alin. (4¹)-(4³); expunerea de motive",
-      "quote": null,
+      "text": "Creează costuri permanente pentru o oră în plus la toate clasele primare și gimnaziale, manuale și cursuri de formare în țară și străinătate, dar nu prevede nicio sursă de finanțare, deși impactul bugetar este inevitabil.",
+      "article": "art. I (art. 88 alin. (4¹)-(4³))",
+      "quote": "ca disciplină școlară obligatorie, parte a trunchiului comun, cu o durată de o oră pe săptămână.",
       "weight": 3
     },
     {
-      "text": "Ora fixată prin lege nu spune dacă se adaugă la orar sau înlocuiește altă materie. Elevii pot avea mai multe ore, ori altă disciplină pierde timp.",
-      "article": "art. I, alin. (4¹)",
-      "quote": "parte a trunchiului comun, cu o durată de o oră pe săptămână",
+      "text": "Nu precizează ce specializare trebuie să aibă profesorul care predă materia (învățător, psiholog, consilier școlar) și lasă formarea opțională («pot beneficia»), deși subiectul violenței și emoțiilor cere competențe specifice.",
+      "article": "art. I (art. 88 alin. (4³))",
+      "quote": "Cadrele didactice care predau disciplina prevăzută la alin. (4¹) pot beneficia de pregătire profesională și cursuri de perfecționare de specialitate, în țară sau în străinătate",
       "weight": 2
     },
     {
-      "text": "Chiar expunerea admite că teme similare se predau deja la alte materii, dar legea nu le corelează. Pot apărea două ore paralele pe același subiect.",
-      "article": "art. I, alin. (4¹); expunerea de motive",
-      "quote": null,
+      "text": "Impune prin lege o oră pe săptămână la primar și gimnaziu fără a spune dacă crește numărul total de ore al elevilor sau dacă se reduc alte materii; pentru liceu, art. 88 alin. (3) nu fixează durata săptămânală prin lege.",
+      "article": "art. I (art. 88 alin. (4¹))",
+      "quote": "Planurile-cadru ale învățământului primar și gimnazial, includ „Educație pentru dezvoltare emoțională și prevenirea violenței” ca disciplină școlară obligatorie, parte a trunchiului comun, cu o durată de o oră pe săptămână.",
+      "lawQuote": "Planurile-cadru ale învățământului liceal includ „Istoria evreilor. Holocaustul“ și „Istoria comunismului din România“, ca discipline școlare, parte a trunchiului comun.",
       "weight": 2
     },
     {
-      "text": "Legea nu spune ce pregătire trebuie să aibă profesorul care predă materia, iar formarea e doar o posibilitate. Ora poate fi predată de oameni nepregătiți.",
-      "article": "art. I, alin. (4³)",
-      "quote": "Cadrele didactice care predau disciplina prevăzută la alin. (4¹) pot beneficia de pregătire profesională și cursuri de perfecționare de specialitate",
-      "weight": 2
-    },
-    {
-      "text": "Nu există niciun termen pentru programă și manuale, care trebuie făcute pentru nouă ani de studiu. Disciplina poate deveni obligatorie fără materiale.",
-      "article": "art. I, alin. (4²)",
-      "quote": "manualele, materialele didactice și metodologiile specifice pentru disciplina „Educație pentru dezvoltare emoțională și prevenirea violenței” se elaborază",
-      "weight": 2
-    },
-    {
-      "text": "Cursurile în străinătate sunt permise fără criterii sau limite de cost, deci rămâne loc pentru cheltuieli greu de controlat.",
-      "article": "art. I, alin. (4³)",
-      "quote": "pot beneficia de pregătire profesională și cursuri de perfecționare de specialitate, în țară sau în străinătate, sub coordonarea Ministerului Educației și Cercetării",
-      "weight": 1
-    },
-    {
-      "text": "Creșterea violenței e afirmată fără date, iar legea nu prevede nicio evaluare a efectului noii materii. Nu se va ști dacă ora chiar reduce violența.",
-      "article": "expunerea de motive; art. I",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare: virgulă între subiect și verb și forma „se elaborază”. Sunt greșeli mărunte, dar nepotrivite într-o lege.",
-      "article": "art. I, alin. (4¹) și (4²)",
-      "quote": "Planurile-cadru ale învățământului primar și gimnazial, includ „Educație pentru dezvoltare emoțională",
+      "text": "A trecut tacit de Camera Deputaților fără dezbatere și păstrează greșeli de redactare («se elaborază», virgulă între subiect și predicat) și denumiri necorelate ale ministerului în același articol.",
+      "article": "art. I și clauza de adoptare",
+      "quote": "Acest proiect de lege se consideră adoptat de Camera Deputaților în forma inițială, în condițiile art. 75 alin. (2) teza a III-a din Constituția României, republicată.",
+      "lawQuote": "Planurile-cadru de învățământ și programele școlare pentru disciplinele de studiu și modulele de pregătire obligatorii din învățământul preuniversitar sunt elaborate de instituțiile și organismele abilitate ale Ministerului Educației și se aprobă prin ordin al ministrului educației.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Data de intrare în vigoare trebuie mutată la 1 septembrie 2027. Ministerul trebuie lăsat să integreze ora în numărul de ore existent, prin corelare cu disciplinele de dezvoltare personală deja prezente.",
+    "text": "Stabilirea unui an școlar viitor realist în art. II și completarea art. I cu sursa de finanțare, calificarea necesară a profesorilor și modul de integrare a orei în planurile-cadru.",
     "removes": [
       0,
-      2
+      1,
+      2,
+      3
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
+    "levelAfter": "green",
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 12,
-    "verified": 9
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

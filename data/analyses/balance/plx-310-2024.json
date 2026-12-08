@@ -1,0 +1,71 @@
+{
+  "slug": "plx-310-2024",
+  "billId": "Pl-x 310/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-07T09:30:40.817Z",
+  "inputHash": "cb02701c3106",
+  "riskScore": 3,
+  "input": {
+    "textChars": 1332,
+    "memoChars": 6086,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege simbolică cu impact bugetar limitat, dar depășită de timp deoarece vizează anul 2025 și redactată cu obligații improprii pentru instituții.",
+  "good": [
+    {
+      "text": "Cheltuielile instituțiilor sunt limitate la bugetele deja aprobate, astfel încât legea nu creează taxe noi, fonduri speciale sau dreptul de a depăși bugetul.",
+      "article": "art. 2 alin. (2)",
+      "quote": "alocă fonduri din bugetele proprii în vederea organizării și derulării în bune condiții a manifestărilor prevăzute la alin. (1), în limita alocărilor bugetare aprobate.",
+      "weight": 2
+    },
+    {
+      "text": "Legea vizează doar instituțiile publice și le lasă să aleagă între a organiza sau a sprijini evenimente culturale și educaționale, fără obligații ori sancțiuni pentru cetățeni sau firme.",
+      "article": "art. 2 alin. (1)",
+      "quote": "organizează sau sprijină logistic și material manifestări culturale, artistice sau educaționale dedicate onorării memoriei, personalității și jertfei Părintelui Gheorghe Calciu-Dumitreasa.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Legea declară anul 2025 an omagial, dar anul s-a încheiat deja; adoptarea ei acum ar fi fără efect practic și ar încălca regula constituțională că legile nu se aplică retroactiv.",
+      "article": "art. 1",
+      "quote": "Se instituie anul 2025 ca Anul omagial Gheorghe Calciu-Dumitreasa, în contextul aniversării a 100 de ani de la nașterea",
+      "weight": 3
+    },
+    {
+      "text": "Obligă toate instituțiile centrale și locale să organizeze sau să finanțeze manifestări („organizează”, „alocă”), în loc să le lase această opțiune, impunând cheltuieli pe bugetele locale.",
+      "article": "art. 2 alin. (1) și (2)",
+      "quote": "autoritățile administrației publice locale, precum și instituțiile publice aflate în subordinea sau coordonarea acestora, alocă fonduri din bugetele proprii",
+      "weight": 2
+    },
+    {
+      "text": "Nu estimează costurile totale, nu indică surse concrete de finanțare și nu stabilește criterii de selecție ori raportare pentru evenimentele plătite din bani publici.",
+      "article": "art. 2 alin. (2)",
+      "quote": "în vederea organizării și derulării în bune condiții a manifestărilor prevăzute la alin. (1), în limita alocărilor bugetare aprobate.",
+      "weight": 2
+    },
+    {
+      "text": "Introduce direct în textul legii aprecieri subiective și religioase („mărturisitori creștini și martiri”), care încalcă regulile de redactare neutră și obiectivă a legilor statului.",
+      "article": "art. 1",
+      "quote": "aniversării a 100 de ani de la nașterea unuia dintre cei mai mari duhovnici, - mărturisitori creștini și martiri ai secolului al XX-lea.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Stabilirea unui an viitor în locul anului 2025 deja încheiat (art. 1) și înlocuirea obligației de organizare și finanțare cu o formulă opțională, „pot organiza” și „pot aloca” (art. 2).",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

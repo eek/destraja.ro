@@ -1,16 +1,26 @@
+Cod fiscal: 10464660
+
+E-mail: ces@ces.ro
+
+www.ces.ro
+
 Membru fondator al Asociației Internaționale a Consiliilor Economice și Sociale și Instituțiilor Similare (AICESIS) Membru al Uniunii Consiliilor Economice și Sociale și Instituțiilor Similare Francofone (UCESIF)
 
 „Consiliul Economic și Social este organ consultativ al Parlamentului și al Guvernului în domeniile de specialitate stabilite prin legea sa organică de înființare, organizare și funcționare.” (Art. 141 din Constituția României revizuită)
 
 Nr. 7268/04.11.2026
 
-Biroul permanent al Senatului
-
-Bp 524 11 nojewbie 2026
+Biroui permanent al Senatului
 
 ## AVIZ
 
-## referitor la propunerea legislativă pentru completarea Legii nr.53/2003 - Codul muncii și a Ordonanței de urgență a Guvernului nr.57/2019 privind Codul administrativ (b574/19.10.2026)
+Bp 524 11 nojewbie 2026
+
+Legii nr.53/2003 - Codul muncii și a Ordonanței de urgență
+
+a Guvernului nr.57/2019 privind Codul administrativ
+
+(b574/19.10.2026)
 
 În temeiul art. 2 alin. (1) din Legea nr. 248/2013 privind organizarea și funcționarea Consiliului Economic și Social, republicată, cu modificările și completările ulterioare, și art. 11 lit. a) din Regulamentul de organizare și funcționare, Consiliul Economic și Social a fost sesizat cu privire la avizarea propunerii legislative pentru completarea Legii nr.53/2003 - Codul muncii și a Ordonanței de urgență a Guvernului nr.57/2019 privind Codul administrativ (b574/19.10.2026).
 
@@ -24,7 +34,7 @@ Bp 524 11 nojewbie 2026
 
 \- având în vedere dispozițiile art. 53 alin. (1) din Constituția României, restrângerea exercițiului unor drepturi poate fi făcută doar în condiții expres și limitativ prevăzute de lege, fiind necesar să rămână proporțională cu situația care a determinat-o. Inițiativa de a suspenda contractul aparține exclusiv angajatorului, bazată pe o suspiciune (cum ar fi formularea unei plângeri penale);
 
-\- deși legiutitorul recunoaște dreptul angajatorului de a-și proteja interesele și organizarea prin această măsură preventivă, alin. (2) al art. 52 are tocmai rolul imperativ de a garanta restabilirea echilibrului și repararea prejudiciului în cazul în care suspiciunea nu se confirmă:
+\- deși legiutorul recunoaște dreptul angajatorului de a-și proteja interesele și organizarea prin această măsură preventivă, alin. (2) al art. 52 are tocmai rolul imperativ de a garanta restabilirea echilibrului și repararea prejudiciului în cazul în care suspiciunea nu se confirmă;
 
 \- propunerea legislativă pornește de la o gravă eroare de calificare juridică, confundând contraprestația muncii cu reparația unui prejudiciu. Potrivit art. 159 alin. (1) din Codul muncii, salariul reprezintă contraprestația muncii depuse. Prin contrast, sumele cuvenite lucrătorului în temeiul art. 52 alin. (2) reprezintă o despăgubire acordată în condițiile răspunderii civile contractuale, menită să acopere prejudiciul cauzat de o privare nejustificată de dreptul la muncă;
 
@@ -32,15 +42,15 @@ Bp 524 11 nojewbie 2026
 
 \- se constată deci o confuzie juridică gravă între „salariu” și „despăgubire” (Restitutio in integrum):
 
-o natura juridică a sumelor: Inițiatorii Propunerea legislativă califică în mod eronat sumele cuvenite salariatului sau funcționarului public pe perioada suspendării ca fiind simple „drepturi salariale”;
+o natura juridică a sumelor: Inițiatorii Propunerea legislativă califică în įmod eronat sumele cuvenite salariatului sau funcționarului public pe perioada suspendării ca fiind simple „drepturi salariale”;
 
-o effectul încetării suspendării: În momentul în care suspendarea încetează ca urmare a constatării nevinovăției (achitare, clasare, anularea actului de suspendare), aceste sume dobândesc natura juridică a unei despăgubiri civile; o aplicarea dreptului comun: Conform art. 1381 și următoarele din Codul civil, se impune aplicarea principiului restitutio în integrum (repunerea integrală în situația anterioară). Diminuarea despăgubirii cu veniturile obținute din altă muncă înseamnă că angajatorul culpabil beneficiază financiar de pe urma efortului depus de angajat.
+o efectul încetării suspendării: În momentul în care suspendarea încetează ca urmare a constatării nevinovăției (achitare, clasare, anularea actului de suspendare), aceste sume dobândesc natura juridică a unei despăgubiri civile; o aplicarea dreptului comun: Conform art. 1381 și următoarele din Codul civil, se impune aplicarea principiului restitutio în integrum (repunerea integrală în situația anterioară). Diminuarea despăgubirii cu veniturile obținute din altă muncă înseamnă că angajatorul culpabil beneficiază financiar de pe urma efortului depus de angajat.
 
 \- potrivit art. 52 alin. (2) din Codul muncii, în situațiile reglementate de acest text, salariatul căruia i s-a constatat nevinovăția beneficiază de o despăgubire egală cu salariul și celelalte drepturi de care a fost lipsit pe perioada suspendării contractului individual de muncă, în temeiul normelor și principiilor răspunderii civile contractuale. Această reglementare urmărește protejarea salariatului împotriva consecințelor patrimoniale ale măsurii de suspendare, prin recunoașterea unui drept la despăgubire corespunzător drepturilor de care persoana a fost lipsită;
 
 ## 2. Diminuarea despăgubirii cu veniturile obținute din alte activități și caracterul inechitabil al măsurii
 
-\- prin măsurile propuse se creează o situație profund discriminatorie, care penalizează exclusiv lucrătorul diligent și nevinovat. Salariatul suspendat abuziv sau dintr-o eroare de apreciere a angajatorului s-ar regăsi într-o dilemă inacceptabilă: fie așteaptă luni sau ani de zile infirmarea suspiciunii, lipsit de orice venit și cu subzistența pusă în pericol, fie își exercită dreptul de a se angaja în altă parte, situație în care propunerea legislativă îi anulează dreptul la despăgubire;
+\- prin măsurile propuse se creează o situație profund discriminatorie, care penalizează exclusiv lucrătorul diligent și nevinovat. Salariatul suspendat abuziv sau dintr-o eroare de apreciere a angajatorului s-àr regăsi într-o dilemă inacceptabilă: fie așteaptă luni sau ani de zile infirmarea suspiciunii, lipsit de orice venit și cu subzistența pusă în pericol, fie își exercită dreptul de a se angaja în altă parte, situație în care propunerea legislativă îi anulează dreptul la despăgubire;
 
 \- o astfel de dihotomie încalcă flagrant art. 41 din Constituția României și art. 23 din Declarația Universală a Drepturilor Omului (DUDO), care garantează libertatea alegerii locului de muncă. Este o dublă măsură ilogică: angajatorul care a greșit este practic iertat de consecințele financiare ale erorii sale doar pentru că salariatul a refuzat să rămână lipsit de mijloace de subzistență și și-a valorificat forța de muncă la un terț de bună-credință;
 
@@ -52,19 +62,19 @@ o effectul încetării suspendării: În momentul în care suspendarea înceteaz
 
 o recompensarea pasivității: Un angajat care rămâne inactiv pe durata suspendării va primi despăgubirea integrală la încetarea măsurii;
 
-○ penalizarea diligenței: Un angajat activ, care prestează o muncă efectivă în altă parte pentru a-și asigura subzistența, va vedea avea despăgubirea diminuată sau anulată;
+o penalizarea diligenței: Un angajat activ, care prestează o muncă efectivă în altă parte pentru a-și asigura subzistența, va vedea avea despăgubirea diminuată sau anulată;
 
 o effect social negativ: Se descurajează munca și se recompensează financiar un comportament pasiv, fapt contrar spiritului pieței muncii și sistemului de protecție socială.
 
-\- propunerea legislativă este susceptibilă să afecteze caracterul efectiv al protecției acordate salariaților împotriva consecințelor patrimoniale ale suspendării raporturilor de muncă, întrucât instituie o diminuare automată a despăgubirii în funcție de veniturile realizate dintr-un raport juridic distinct:
+\- propunerea legislativă este susceptibilă să afecteze caracterul efectiv al protecției acordate salariaților împotriva consecințelor patrimoniale ale suspendării raporturilor de muncă, întrucât instituie o diminuare automată a despăgubirii în funcție de veniturile realizate dintr-un raport juridic distinct;
 
-\- veniturile obținute prin prestarea unei activități profesionale în beneficiul unui alt angajator au o cauză juridică proprie, reprezentată de munca efectiv prestată în cadrul acelui raport contractual. Aceste venituri nu constituie, prin simplul fapt al încasării lor în aceeași perioadă, o reparare a prejudiciului rezultat din suspendarea raportului de muncă inițial;
+\- veniturile obținute prin prestarea unei activități profesionale în beneficiul unui alt angajator au o cauză juridică proprie,.reprezentată de munca efectiv prestată în cadrul acelui raport contractual. Aceste venituri nu constituie, prin simplul fapt al încasării lor în aceeași perioadă, o reparare a prejudiciului rezultat din suspendarea raportului de muncă inițial;
 
-\- propunerea legislativă nu distinge între drepturile salariale aferente activității efectiv desfășurate și despăgubirile datorate pentru lipsirea persoanei de drepturile asociate raportului de muncă suspendat, deși cele două categorii de venituri au temeiuri juridice și funcții distincte. Aplicarea automată a diminuării poate conduce la situația în care salariatul care a depus eforturi pentru identificarea unui nou loc de muncă, în vederea asigurării mijloacelor necesare existenței, să primească o despăgubire inferioară celei acordate unei persoane care nu a desfășurat nicio activitate profesională în aceeași perioadă:
+\- propunerea legislativă nu distinge între drepturile salariale aferente activității efectiv desfășurate și despăgubirile datorate pentru lipsirea persoanei de drepturile asociate raportului de muncă suspendat, deși cele două categorii de venituri au temeiuri juridice și funcții distincte. Aplicarea automată a diminuării poate conduce la situația în care salariatul care a depus eforturi pentru identificarea unui nou loc de muncă, în vederea asigurării mijloacelor necesare existenței, să primească o despăgubire inferioară celei acordate unei persoane care nu a desfășurat nicio activitate profesională în aceeași perioadă;
 
 \- în aceste condiții, măsura poate produce consecințe contrare obiectivului de protecție a dreptului la muncă, garantat de art. 41 din Constituția României, și necesită o justificare riguroasă din perspectiva proporționalității și a principiului reparării prejudiciului;
 
-\- soluția legislativă propusă introduce o prezumție generală potrivit căreia veniturile salariale obținute dintr-un alt raport juridic diminuează în mod corespunzător prejudiciul rezultat din suspendarea raportului inițial. O asemenea prezumție nu permite evaluarea particularităților situației concrete, inclusiv a naturii activității desfășurate, a eforturilor suplimentare depuse de persoana prejudiciată, a eventualelor pierderi profesionale și a celorlalte consecințe patrimoniale produse de suspendare;
+\- soluția legislativă propusă introduce o prezumție generală potrivit căreia veniturile salariale obținute dintr-un alt raport juridic diminuează în mod corespunzător prejudiciul rezultat din suspendarea raportului inițial. O ăsemenea prezumție nu permite evaluarea particularităților situației concrete, inclusiv a naturii activității desfășurate, a eforturilor suplimentare depuse de persoana prejudiciată, a eventualelor pierderi profesionale și a celorlalte consecințe patrimoniale produse de suspendare;
 
 eventuala luare în considerare a unor venituri realizate în perioada suspendării trebuie fundamentată prin raportare la existența unei legături juridice și cauzale între aceste venituri și prejudiciul efectiv supus reparării, cu respectarea principiilor răspunderii civile și a dreptului persoanei la o reparație adecvată. Diminuarea automată a despăgubirii, exclusiv în considerarea existenței unor venituri salariale realizate în aceeași perioadă, poate conduce la o repartizare inechitabilă a consecințelor patrimoniale ale suspendării;
 
@@ -72,11 +82,11 @@ eventuala luare în considerare a unor venituri realizate în perioada suspendă
 
 o afectarea unui drept patrimonial: Această diminuare reprezintă o restrângere disproporționată a unui drept de creanță patrimonială ocrotit de lege;
 
-\- penalizarea efortului propriu: Este sancționat salariatul sau funcționarul public care a depus un efort suplimentar prin încadrarea la un alt angajator pentru a supraviețui pe perioada suspendării;
+○ penalizarea efortului propriu: Este sancționat salariatul sau funcționarul public care a depus un efort suplimentar prin încadrarea la un alt angajator pentru a supraviețui pe perioada suspendării;
 
 o protejarea abuzului: Propunerea legislativă protejează parțial angajatorul de riscurile patrimoniale ale propriilor decizii nelegale, încurajând indirect soluțiile abuzive de suspendare;
 
-\- reglementarea actuală cuprinsă în art. 52 din Codul muncii este, în acest moment, clară, predictibilă și suficient de bine echilibrată. Cazurile în care angajatorul poate lua decizia unilaterală de a suspenda contractul individual de muncă reprezintă, în esență, o restrângere a exercitării dreptului la muncă.
+\- reglementarea actuă cuprinsă în art. 52 din Codul muncii este, în acest moment, clară, predictibilă și suficient de bine echilibrată. Cazurile în care angajatorul poate lua decizia unilaterală de a suspenda contractul individual de muncă reprezintă, în esență, o restrângere a exercitării dreptului la muncă.
 
 ## 3. Tratamentul diferențiat al veniturilor și situația funcționarilor publici
 
@@ -86,7 +96,7 @@ o protejarea abuzului: Propunerea legislativă protejează parțial angajatorul 
 
 \- prin completarea art. 513 din Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ se propune diminuarea drepturilor salariale aferente perioadei de suspendare cu veniturile salariale obținute de funcționarul public în același interval, ca urmare a încadrării în muncă la aceeași ori la altă autoritate sau instituție publică. Această soluție trebuie analizată în raport cu particularitățile statutului funcționarului public și cu garanțiile instituite pentru protejarea raporturilor de serviciu;
 
-\- art. 513 alin. (4) din Codul administrativ prevede reluarea activității și achitarea drepturilor salariale aferente perioadei de suspendare în situațiile expres reglementate, inclusiv în cazul achitării sau al clasării cauzei penale. Diminuarea acestor drepturi în funcție de veniturile obținute prin exercitarea unei activități profesionale distincte poate conduce la reducerea protecției patrimoniale recunoscute funcționarului public și la transferarea unei părți din consecințele suspendării asupra persoanei care a suportat măsura;
+\- art. 513 alin. (4) din Codul administrativ prevede reluarea activității și achitarea drepturilor salariale aferente perioadei de suspendare în situațiile expres reglementate, inclusiv în cazul achitării sau al clasării cauzei penale. Diminuarea acestor-drepturi în funcție de veniturile obținute prin exercitarea unei activități profesionale distincte poate conduce la reducerea protecției patrimoniale recunoscute funcționarului public și la transferarea unei părți din consecințele suspendării asupra persoanei care a suportat măsura;
 
 \- drepturile salariale aferente unui nou raport de muncă sau de serviciu sunt acordate în considerarea activității efectiv prestate, a atribuțiilor îndeplinite și a responsabilităților asumate în cadrul acelui raport juridic. Eventuala împrejurare că ambele raporturi juridice implică autorități sau instituții publice și resurse bugetare nu înlătură necesitatea respectării naturii juridice distincte a obligațiilor de plată;
 
@@ -98,7 +108,7 @@ o protejarea abuzului: Propunerea legislativă protejează parțial angajatorul 
 
 \- actualizarea cu indicele prețurilor de consum reprezintă un instrument de conservare a valorii reale a creanțelor, însă aceasta are o funcție juridică distinctă de dobânda legală sau de alte remedii aplicabile în situația executării cu întârziere a unei obligații bănești. Actualizarea compensează, în principal, deprecierea monetară, în timp ce dobânda legală poate acoperi prejudiciul asociat lipsei de folosință a sumelor datorate, în condițiile prevăzute de lege. Utilizarea expresiei „exclusiv cu indicele prețurilor de consum” poate fi interpretată ca instituind o interdicție generală de acordare a dobânzilor sau a altor despăgubiri pentru întârzierea executării obligației de plată. O asemenea soluție este susceptibilă să afecteze caracterul efectiv al reparației patrimoniale și să creeze un tratament juridic distinct față de alte categorii de creanțe salariale sau despăgubiri recunoscute în materia raporturilor de muncă;
 
-\- dincolo de aspectele referitoare la deducerea veniturilor, limitarea actualizării despăgubirilor încalcă dreptul creditorului la reparația integrală a prejudiciului produs prin întârziere. Potrivit art. 1535 din Codul civil, creditorul unei sume de bani are dreptul nu doar la actualizarea creanței cu rata inflației, ci și la dobânda legală penalizatoare, ambele fiind componente distincte ale reparației echitabile:
+\- dincolo de aspectele referitoare la deducerea veniturilor, limitarea actualizării despăgubirilor încalcă dreptul creditorului la reparația integrală a prejudiciului produs prin întârziere. Potrivit art. 1535 din Codul civil, creditorul unei sume de bani are dreptul nu doar la actualizarea creanței cu rata inflației, ci și la dobânda legală penalizatoare, ambele fiind componente distincte ale reparației echitabile;
 
 \- art. 52 alin. (2) din Codul muncii trimite la răspunderea civilă contractuală, iar art. 253 din Codul muncii și Codul civil consacră principiul reparării integrale a prejudiciului. Practica judiciară constantă admite cumulul actualizării cu rata inflației cu dobânda legală, deoarece cele două au naturi juridice și scopuri diferite. Textul propus reprezintă un regres față de nivelul actual de protecție;
 
@@ -108,23 +118,23 @@ o protejarea abuzului: Propunerea legislativă protejează parțial angajatorul 
 
 confuzia componentelor prejudiciului: Indicele prețurilor de consum acoperă doar pierderea valorii economice a banilor cauzată de inflație (damnum emergens — daune-interese compensatorii). Dobânda legală penalizează lipsa de folosință a sumelor de bani de care angajatul a fost lipsit (lucrum cessans — daune-interese moratorii);
 
-\- încurajarea abuzurilor: Eliminarea dobânzii penalizatoare lipsește angajatorul de o sancțiune firească pentru executarea cu întârziere a obligațiilor bănești, favorizând abuzurile instituțiilor.
+o încurajarea abuzurilor: Eliminarea dobânzii penalizatoare lipsește angajatorul de o sancțiune firească pentru executarea cu întârziere a obligațiilor bănești, favorizând abuzurile instituțiilor.
 
 ## 5. Constituționalitatea propunerii și raportarea la jurisprudența instanțelor
 
 \- există o contradicție între propunerea legislativă și jurisprudența Curții Constituționale și jurisprudența Înaltei Curți de Casație și Justiție: Modificările propuse ignoră deciziile obligatorii ale instanțelor supreme:
 
-\- jurisprudența Curții Constituționale: CCR a statuat în mod repetat că măsurile reparatorii în cazul încetării unei suspendări nejustificate au rolul de a șterge integral consecințele unui act administrativ dovedit a fi lipsit de temei. Legiutitorul nu poate diminua cuantumul acestei reparații fără a goli de conținut stabilitatea în muncă și statutul funcționarului public;
+\- jurisprudența Curții Constituționale: CCR a statuat în mod repetat că măsurile reparatorii în cazul încetării unei suspendări nejustificate au rolul de a șterge integral consecințele unui act administrativ dovedit a fi lipsit de temei. Legiutorul nu poate diminua cuantumul acestei reparații fără a goli de conținut stabilitatea în muncă și statutul funcționarului public;
 
-\- jurisprudența Înaltei Curți de Casație și Justiție: Prin deciziile pronunțate în interesul legii (RIL), ICCJ a stabilit constant că despăgubirea prevăzută de art. 52 alin. (2) din Codul muncii acoperă integral prejudiciul material constând în „salariile și celelalte drepturi de care a fost lipsit salariatul”, independent de alte raporturi juridice de muncă pe care acesta le-a contractat temporar cu terțe persoane;
+\- jurisprudența Înaltei Curți de Casație și Justiție: Prin deciziile pronunțate în interesul legii (RIL), ICCJ a stabilit constant că despăgubirea prevăzută de art. 52 alin. (2) din Codul muncii acoperă integral prejudiciul material constând în „salariile și celelalte drepturi de câre a fost lipsit salariatul”, independent de alte raporturi juridice de muncă pe care acesta le-a contractat temporar cu terțe persoane;
 
 \- asemenea diferență de tratament necesită o justificare obiectivă și rezonabilă, în conformitate cu art. 16 alin. (1) din Constituție, iar criteriile utilizate trebuie să păstreze un raport de proporționalitate cu scopul urmărit. Expunerea de motive nu demonstrează în mod suficient că utilizarea exclusivă a veniturilor de natură salarială drept criteriu de diminuare a despăgubirii reprezintă o soluție necesară, adecvată și proporțională;
 
-\- în conformitate cu art. I alin. (5) din Constituție și cu cerințele Legii nr. 24/2000 privind normele de tehnică legislativă pentru elaborarea actelor normtive, dispozițiile referitoare la calculul și diminuarea unor drepturi patrimoniale trebuie să fie clare, precise și previzibile:
+\- în conformitate cu art. 1 alin. (5) din Constituție și cu cerințele Legii nr. 24/2000 privind normele de tehnică legislativă pentru elaborarea actelor normtive, dispozițiile referitoare la calculul și diminuarea unor drepturi patrimoniale trebuie să fie clare, precise și previzibile;
 
 \- din analiza cadrului normativ care reglementează la nivel național, european și internațional, relațiile de muncă, propunerea legislativă încalcă grav drepturi fundamentale, deturnează scopul reparator al normei actuale și instituie un dezechilibru major în relațiile de muncă, prin nesocotirea principiului bunei-credințe;
 
-ansamblul normativ care reglementează relațiile de muncă are ca fundament protejarea demnității lucrătorului și menținerea unui raport de forțe echitabil. Această propunere legislativă nu rezolvă o problemă de practică, ci legalizează transferul riscului și al prejudiciului generat de o decizie patronală infirmată exclusiv pe umerii salariatului
+\- ansamblul normativ care reglementează relațiile de muncă are ca fundament protejărea demnității lucrătorului și menținerea unui raport de forțe echitabil. Această propunere legislativă nu rezolvă o problemă de practică, ci legalizează transferul riscului și al prejudiciului generat de o decizie patronală infirmată exclusiv pe umerii salariatului
 
 ## 6. Claritatea reglementării și dispozițiile tranzitorii
 
@@ -142,9 +152,7 @@ Președinte,
 
 Sterică FUDULEA
 
-Digitally signed
-
-by Fudulea
+Digitally signed by Fudulea
 
 Sterica
 

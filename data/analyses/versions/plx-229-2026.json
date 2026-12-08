@@ -1,7 +1,7 @@
 {
   "slug": "plx-229-2026",
   "billId": "PL-x 229/2026",
-  "updatedAt": "2026-11-10T09:34:10.823Z",
+  "updatedAt": "2026-11-30T23:04:33.459Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L019FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Cine îl agresează pe executorul judecătoresc va fi pedepsit la fel ca pentru agresarea unui judecător, procuror sau avocat",
-      "summaryTlDr": "Este o lege penală scurtă, tehnică și în mare parte justificată. Executorii judecătorești primesc aceeași protecție penală întărită pe care o au deja magistrații și avocații. Nu există taxe, monopoluri sau poveri pentru cetățeni, iar singura slăbiciune este o formulare care putea fi mai precisă.",
+      "plainTitle": "Cine lovește sau amenință un executor judecătoresc e pedepsit la fel de aspru ca pentru un judecător",
+      "summaryTlDr": "Lege scurtă, rezonabilă și deja în vigoare din 6 iulie 2026. Executorii judecătorești primesc aceeași protecție penală întărită ca judecătorii, procurorii și avocații. Singurul punct slab e o formulare care, citită larg, îi poate proteja în unele situații chiar mai mult decât pe judecători.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/20/9/se238.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Cine îl agresează pe executorul judecătoresc va fi pedepsit ca pentru agresarea unui judecător",
-      "summaryTlDr": "Lege penală scurtă, punctuală și în mare parte benignă: extinde protecția sporită de la ultrajul judiciar și la executorii judecătorești, după modelul deja aplicat avocaților. Singura problemă reală este trimiterea vagă «în mod corespunzător», care lasă instanțelor să stabilească întinderea exactă a protecției.",
+      "plainTitle": "Agresiunea asupra executorilor judecătorești, pedepsită la fel ca ultrajul împotriva judecătorilor",
+      "summaryTlDr": "O lege de un singur articol, deja în vigoare (Legea nr. 125/2026), care le dă executorilor judecătorești aceeași protecție penală pe care o au judecătorii, procurorii și avocații. Efectul este limitat și previzibil. Singura problemă reală este o formulare care îi protejează pe executori ceva mai larg decât pe magistrați.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl229_cd229_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 2.3,
       "riskLevel": "green",
-      "plainTitle": "Cine agresează un executor judecătoresc va fi pedepsit ca pentru ultrajul asupra unui judecător",
-      "summaryTlDr": "Legea e scurtă și în mare parte benignă: dă executorilor judecătorești protecția penală pe care avocații o au deja. Singura problemă reală e formularea „sau în legătură cu exercitarea atribuțiilor”, care poate întinde protecția dincolo de cea a magistraților.",
+      "plainTitle": "Cine îl agresează pe executorul judecătoresc primește pedeapsă mai mare, ca pentru judecători și avocați",
+      "summaryTlDr": "Este o lege scurtă, tehnică și cu scop legitim: extinde ultrajul judiciar la executorii judecătorești. Riscul real este mic. Rămân doar câteva neclarități de redactare, cea mai importantă fiind dacă sunt protejați și membrii de familie ai executorului.",
       "scores": {
-        "agy": 2,
-        "claude": 3,
-        "codex": 3
-      }
+        "agy": 3,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,117 +65,119 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Textul despre ultrajul contra executorilor judecătorești a rămas identic; s-a schimbat doar forma",
-      "summary": "Noul alin. (5) al art. 279 din Codul penal are același cuprins inițial și acum. Fapte precum amenințarea sau lovirea executorului judecătoresc se pedepsesc ca ultraj judiciar. Diferențele țin doar de formula de adoptare și semnături.",
+      "headline": "Senatul n-a schimbat fondul: executorii primesc aceeași protecție penală sporită",
+      "summary": "Acum diferă doar antetul, semnăturile și formula de adoptare. Noul alin. (5) din art. 279 Cod penal a rămas identic: faptele împotriva executorilor judecătorești au limite de pedeapsă mai mari cu jumătate și nu mai pot fi pedepsite cu amendă.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Neclar dacă sunt protejați și membrii familiei executorului judecătoresc",
+            "text": "Pedepse mai mari cu jumătate, fără amendă, pentru fapte împotriva executorilor judecătorești",
             "major": true,
-            "article": "art. 279 alin. (5)"
+            "article": "art. 279 alin. (5) C. pen."
           },
           {
-            "text": "Raportul cu ultrajul comun (art. 257) și art. 175 nu e clarificat",
+            "text": "Formularea „în legătură cu” poate agrava fapte fără scop de intimidare sau răzbunare",
+            "major": true,
+            "article": "art. 279 alin. (5) C. pen."
+          },
+          {
+            "text": "Executorul poate fi protejat mai larg decât judecătorul, din cauza formulării diferite",
             "major": false,
-            "article": "art. 279 alin. (5)"
+            "article": "art. 279 alin. (5) C. pen."
           }
         ],
         "good": [
           {
-            "text": "Executorii judecătorești primesc protecție penală sporită, ca la ultrajul judiciar",
+            "text": "Normă specială clară: executorul nu mai depinde de încadrarea ca funcționar",
             "major": true,
-            "article": "art. 279 alin. (5)"
+            "article": "art. 279 alin. (5) C. pen."
           },
           {
-            "text": "Încadrare unitară a faptelor contra executorilor, mai puțină practică neunitară",
-            "major": false,
-            "article": "art. 279 alin. (5)"
+            "text": "Familia executorului e protejată doar când fapta urmărește intimidarea sau răzbunarea",
+            "major": true,
+            "article": "art. 279 alin. (5) C. pen."
           },
           {
-            "text": "Nu incriminează conduite legale: opoziția pașnică și contestația la executare rămân permise",
+            "text": "Pedepsele mai mari se aplică doar faptelor comise după 6 iulie 2026",
             "major": false,
-            "article": "art. 279 alin. (5)"
+            "article": "art. 279 alin. (5) C. pen."
           }
         ],
         "partial": false
       },
       "diff": {
         "added": 3,
-        "removed": 4,
-        "same": 0
+        "removed": 3,
+        "same": 0.25
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-11-10T09:33:53.526Z"
+      "schema": 4,
+      "basis": {
+        "a": "18890bfa02e43636",
+        "b": "1eadebd059d84a0f",
+        "findings": "c141a086eb867045",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:50:58.127Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Textul votat de Cameră este identic cu cel al Senatului: executorii judecătorești, protejați ca magistrații",
-      "summary": "Camera Deputaților a adoptat același text ca Senatul. Diferențele sunt doar de redactare (spații, punctuație). Agresiunile asupra executorilor judecătorești vor fi pedepsite ca ultrajul judiciar, cu limitele pedepsei crescute cu jumătate.",
+      "headline": "Camera a adoptat textul Senatului neschimbat; diferă doar antetul, data ședinței și semnătura",
+      "summary": "Camera Deputaților a păstrat cuvânt cu cuvânt noul alineat despre executorii judecătorești. Diferă doar numele camerei, data ședinței și semnătura președintelui, așa că efectele și riscurile rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Executorul stagiar și angajații biroului de executare rămân în afara protecției",
+            "text": "Majorarea vizează doar închisoarea; amenda alternativă poate deveni inaplicabilă",
             "major": true,
-            "article": "art. 279 alin. (5)"
+            "article": "art. unic (art. 279 alin. (5) Cod penal)"
           },
           {
-            "text": "Executorii fiscali (ANAF, primării) primesc majorare de doar o treime, prin ultraj",
+            "text": "Agravare posibilă și pentru fapte „în legătură cu” atribuțiile, fără scop de intimidare",
             "major": true,
-            "article": "art. 279 alin. (5)"
+            "article": "art. unic (art. 279 alin. (5) Cod penal)"
           },
           {
-            "text": "Sintagma «în legătură cu» poate proteja executorul mai larg decât pe magistrat",
-            "major": false,
-            "article": "art. 279 alin. (5)"
+            "text": "Neclar dacă protecția pentru familie (alin. 3) se extinde la familia executorului",
+            "major": true,
+            "article": "art. unic (art. 279 alin. (5) Cod penal)"
           },
           {
-            "text": "Formularea «în mod corespunzător» lasă loc de interpretări diferite în instanțe",
+            "text": "Formulare mai largă decât pentru avocați (alin. 4), asimetrie între protecțiile speciale",
             "major": false,
-            "article": "art. 279 alin. (5)"
-          },
-          {
-            "text": "Raportul cu ultrajul comun și art. 175 C.pen. nu e clarificat expres",
-            "major": false,
-            "article": "art. 279 alin. (5)"
+            "article": "art. unic (art. 279 alin. (5) Cod penal)"
           }
         ],
         "good": [
           {
-            "text": "Pedepse mai mari cu jumătate pentru agresiuni asupra executorilor judecătorești",
+            "text": "Executorul judecătoresc protejat expres, cu limitele pedepselor majorate cu jumătate",
             "major": true,
-            "article": "art. 279 alin. (5)"
+            "article": "art. unic (art. 279 alin. (5) Cod penal)"
           },
           {
-            "text": "Protecția acoperă și bunurile și familia executorului, când se urmărește intimidarea",
-            "major": true,
-            "article": "art. 279 alin. (5)"
-          },
-          {
-            "text": "Nu creează infracțiuni noi; opoziția pașnică și contestația la executare rămân permise",
-            "major": true,
-            "article": "art. 279 alin. (5)"
-          },
-          {
-            "text": "Folosește aceeași tehnică de trimitere aplicată deja pentru avocați",
+            "text": "Normă specială clară, fără dispute dacă executorul intră la ultrajul obișnuit",
             "major": false,
-            "article": "art. 279 alin. (4)"
+            "article": "art. unic (art. 279 alin. (5) Cod penal)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 4,
+        "added": 3,
         "removed": 3,
-        "same": 0
+        "same": 0.25
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-11-10T09:34:10.823Z"
+      "schema": 4,
+      "basis": {
+        "a": "1eadebd059d84a0f",
+        "b": "5e44e75cf2a5456f",
+        "findings": "59f9283894ade79b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:51:22.189Z"
     }
   ]
 }

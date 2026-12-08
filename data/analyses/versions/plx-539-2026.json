@@ -1,7 +1,7 @@
 {
   "slug": "plx-539-2026",
   "billId": "PL-x 539/2026",
-  "updatedAt": "2026-11-24T10:14:21.018Z",
+  "updatedAt": "2026-11-30T16:59:52.592Z",
   "plan": [
     "initiator",
     "senat",
@@ -30,34 +30,34 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/30/9/se539.pdf",
       "source": "cdep.ro",
-      "riskScore": 5,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Cum închide România PNRR: cine plătește proiectele neterminate și ce se întâmplă după 2026",
-      "summaryTlDr": "Este o lege tehnică și necesară, fiindcă fără ea închiderea PNRR ar fi un haos administrativ. Are însă trei probleme: termene adoptate după ce expiraseră, multe decizii lăsate pe seama ordinelor de ministru și costul proiectelor abandonate mutat discret la bugetul de stat.",
+      "plainTitle": "Cum se închide PNRR: cine termină proiectele din bani proprii și cine returnează bani",
+      "summaryTlDr": "Lege tehnică necesară: pune ordine în închiderea PNRR și scutește de recuperare cheltuielile din proiectele tăiate de stat. În schimb, mută pe primării și firme costul investițiilor neterminate, cu un termen (31.12.2026) care poate veni la câteva săptămâni după notificare, are costuri necuantificate și a trecut prin Parlament în două zile.",
       "scores": {
-        "agy": 6,
-        "claude": 4,
-        "codex": 5
+        "agy": 5,
+        "claude": 5,
+        "codex": 6
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl539_cd539_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Cum se închide PNRR: termene, rapoarte și proiecte neterminate mutate pe bani naționali",
-      "summaryTlDr": "Lege tehnică și în mare parte necesară, pentru că România nu avea reguli unitare pentru închiderea PNRR. Pe lângă termene și rapoarte, însă, dă ministerelor puteri largi: pot schimba proiecte prin ordin și pot muta pe bugetul național și pe AFM costul investițiilor neterminate, fără criterii fixate în lege.",
+      "plainTitle": "Cum se închide PNRR: termene, cine plătește ce a rămas neterminat și cine răspunde după 2026",
+      "summaryTlDr": "Este o lege tehnică necesară, iar unele măsuri sunt reale paraveți pentru beneficiari: plăți definitive fără recuperare la contractele denunțate și recuperare proporțională. Totuși, obligă UAT-urile și firmele să termine din bani proprii, în patru luni, investițiile rămase, sub amenințarea recuperării. Textul adoptat se abate de la calendarul promis în expunerea de motive, iar costul bugetar declarat este zero.",
       "scores": {
         "agy": 6,
-        "claude": 4,
-        "codex": 4
+        "claude": 5,
+        "codex": 6
       },
-      "method": "first-14k",
-      "agyModel": "gemini-4-argon-high"
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -65,12 +65,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "Senatul protejează beneficiarii: plăți nerecuperabile la denunțare și preluare la AFM pentru apă și deșeuri",
-      "summary": "Acum beneficiarii ale căror contracte sunt denunțate nu mai returnează banii primiți, iar proiectele de apă și deșeuri pot fi finanțate de AFM. Costul trece la buget, nu e estimat, iar denunțarea unilaterală și înlocuirea proiectelor prin ordin aduc riscuri noi.",
+      "headline": "Contractele PNRR denunțate la Fondul Local și Valul Renovării: banii plătiți nu se recuperează",
+      "summary": "Forma adoptată de Senat adaugă scutiri: banii plătiți în contractele denunțate la Fondul Local și Valul Renovării nu se recuperează, iar proiectele de apă și deșeuri pot fi finanțate de AFM. Termenul 31.12.2026 și recuperarea pentru investițiile nefinalizate rămân.",
       "changes": [
         {
-          "title": "Plățile din contractele Fondul Local denunțate nu se recuperează",
-          "text": "Art. 11 este nou: contractele din Fondul Local cu mai multe obiective pot fi denunțate parțial. Sumele plătite pentru partea denunțată nu se mai cer înapoi de la beneficiari.",
+          "title": "Fondul Local: banii pentru obiective abandonate nu se recuperează",
+          "text": "Nou la art. 11: contractele din Fondul Local cu mai multe obiective pot fi denunțate parțial, pentru obiectivele care nu mai pot fi terminate; plățile deja făcute rămân definitive și nu se cer înapoi beneficiarilor.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 11",
@@ -80,154 +80,189 @@
           "afterAbsent": false
         },
         {
-          "title": "Proiectele de apă și deșeuri pot primi bani de la AFM",
-          "text": "Art. 14 este nou: contractele din C1 și C3, Investițiile 1 și 2, care nu se vor finaliza pot fi preluate de Administrația Fondului pentru Mediu, în limita bugetului acesteia.",
+          "title": "Valul Renovării: contracte reziliate fără returnarea banilor",
+          "text": "Nou la art. 12: coordonatorul poate denunța unilateral contractele de renovare neincluse în memorandumul din OUG 41/2025; ce s-a plătit rămâne definitiv și nu se recuperează de la beneficiari.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 12",
+          "before": null,
+          "after": "Plățile efectuate pentru partea din contract denunțată unilateral rămân cheltuieli definitive ale bugetelor din care au fost efectuate și nu sunt supuse recuperării de la beneficiari.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Apă și deșeuri: proiectele neterminate pot trece la AFM",
+          "text": "Nou la art. 14: contractele PNRR de apă și deșeuri care nu se vor termina pot fi finanțate din bugetul Fondului pentru Mediu, prin act adițional, dar numai în limita bugetului anual al AFM.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 14",
           "before": null,
-          "after": "Contractele de finanțare încheiate prin PNRR în cadrul Componentei 1 – Managementul Apei, Investițiile 1 și 2, precum și în cadrul Componentei 3 – Managementul Deșeurilor – Investițiile 1 și 2 care nu se vor finaliza, pot fi finanțate din bugetul Administrației Fondului pentru Mediu",
+          "after": "(1) Contractele de finanțare încheiate prin PNRR în cadrul Componentei 1 – Managementul Apei, Investițiile 1 și 2, precum și în cadrul Componentei 3 – Managementul Deșeurilor – Investițiile 1 și 2 care nu se vor finaliza, pot fi finanțate din bugetul Administrației Fondului pentru Mediu",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Școlile cu contracte denunțate prin OUG 72/2025 sunt plătite",
-          "text": "La art. 16 a apărut alin. (3): cererile de transfer din contractele de la Educație denunțate în temeiul OUG 72/2025 se plătesc din bani publici naționali.",
+          "title": "Contractele de educație denunțate prin OUG 72/2025 se plătesc",
+          "text": "Nou la art. 16 alin. (3): cererile de plată din contractele de la Educație denunțate prin OUG 72/2025 se plătesc din bani naționali, dar doar cu încadrarea în bugetul aprobat al ministerului.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 16 alin. (3)",
           "before": null,
-          "after": "Cererile de transfer depuse de beneficiarii contractelor/deciziilor/ordinelor de finanțare prevăzute la alin. (1), denunțate în temeiul art.II din Ordonanța de urgență a Guvernului nr.72/2025, se plătesc de către coordonatorul de reforme și/sau investiții din finanțare publică națională",
+          "after": "denunțate în temeiul art.II din Ordonanța de urgență a Guvernului nr.72/2025, se plătesc de către coordonatorul de reforme și/sau investiții din finanțare publică națională, cu încadrarea în bugetul aprobat al ordonatorului principal de credite.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Proiectele eliminate pot continua și din alte surse",
-          "text": "La art. 15 alin. (13), plățile pentru proiectele eliminate din PNRR care continuă nu mai trebuie făcute doar din sursele proprii ale beneficiarului. Acum pot veni și din alte surse de finanțare.",
+          "title": "Renovare: costul maxim verificat pe tot contractul, pentru toți",
+          "text": "Art. 17: costul unitar maxim se verifică pe tot contractul, nu pe fiecare clădire, iar regula se aplică acum tuturor contractelor din Investiția 1 a Valului Renovării, indiferent de stadiul verificării.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 15 alin. (13)",
-          "before": "iar plățile aferente se efectuează din surse proprii ale beneficiarului.",
-          "after": "iar plățile aferente se efectuează din surse proprii ale beneficiarului/alte surse de finanțare.",
+          "article": "art. 17 alin. (3)",
+          "before": "(4) Dispozițiile prezentului articol se aplică contractelor de finanțare aflate în curs de implementare la data intrării în vigoare a prezentei legi, inclusiv celor aflate în procedură de verificare și decontare.",
+          "after": "(3) Dispozițiile prezentului articol se aplică tuturor contractelor de finanțare încheiate în cadrul Investiției 1 - Componenta 5 - Valul Renovării, indiferent de stadiul procedurii de verificare și autorizare a cheltuielilor.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Contractele Valul Renovării pot fi reziliate unilateral",
-          "text": "Art. 12 este nou și permite denunțarea unilaterală a unor contracte din C5. Nu prevede preaviz, motivare sau reguli pentru lucrările deja executate. Plățile făcute nu se recuperează.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 12",
-          "before": null,
-          "after": "Coordonatorii de reforme și/sau investiții pot denunța unilateral contractele de finanțare încheiate în cadrul PNRR din cadrul Componentei 5 – Valul Renovării",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Înlocuirea proiectelor prin ordin se extinde la apă și deșeuri",
-          "text": "Art. 9 permite acum și în C1 și C3 înlocuirea, prin ordin de ministru, a proiectelor din memorandum cu proiecte deja finalizate. Crește riscul de lipsă de transparență și de dublă finanțare.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 9",
-          "before": "În vederea îndeplinirii țintelor și jaloanelor din cadrul Componentei 5 – Valul Renovării și Componentei 10 – Fondul Local",
-          "after": "În vederea îndeplinirii țintelor și jaloanelor din cadrul Componentei 1 – Managementul Apei, Componentei 3 – Managementul Deșeurilor, Componentei 5 – Valul Renovării, Componentei 10 – Fondul Local",
+          "title": "Dispare menținerea raportării neregulilor către OLAF după 2026",
+          "text": "Inițial, art. 38 alin. (3) ținea active după 2026 punctul unic de contact și raportarea neregulilor grave către OLAF, EPPO și ECA; acum lipsește, dar art. 3 lit. g) și art. 32 alin. (6) acoperă parțial.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 42 alin. (3)",
+          "before": "(3) Structura punctului unic de contact și procedurile naționale de raportare a neregulilor grave către OLAF, EPPO și Curtea de Conturi Europeană se mențin active după anul 2026, utilizând obligatoriu sistemul informatic PNRR.",
+          "after": null,
           "beforeAbsent": false,
-          "afterAbsent": false
+          "afterAbsent": true
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Finalizare până la 31.12.2026 din surse proprii, altfel recuperare fără analiza culpei",
+            "text": "Investițiile nefinalizate trebuie terminate din bani proprii până la 31.12.2026, altfel se returnează",
             "major": true,
-            "article": "art. 27"
+            "article": "art. 27 alin. (1) și (4)"
           },
           {
-            "text": "Termene expirate sau aproape expirate la adoptare, fără dispoziție tranzitorie în text",
+            "text": "Recuperarea lovește și investiții care nu au dus la pierderea banilor UE",
             "major": true,
-            "article": "art. 8"
+            "article": "art. 24 alin. (1) lit. c), art. 27"
           },
           {
-            "text": "Costul cheltuielilor definitive suportate de bugetul de stat nu este estimat",
+            "text": "Recuperarea nu prevede excepții pentru forță majoră sau lipsă de vină",
             "major": true,
-            "article": "art. 11"
+            "article": "art. 27 alin. (4)"
           },
           {
-            "text": "Denunțare unilaterală fără preaviz, motivare sau reguli pentru lucrările executate",
-            "major": true,
-            "article": "art. 12"
-          },
-          {
-            "text": "Proiecte înlocuite prin ordin cu unele finalizate: risc de transparență și dublă finanțare",
-            "major": true,
-            "article": "art. 9"
-          },
-          {
-            "text": "Contractele PUG preluate fără selecție, cu prioritate față de localitățile care așteaptă",
-            "major": true,
-            "article": "art. 10"
-          },
-          {
-            "text": "Majorarea salarială menținută până în 2031, fără impact bugetar declarat",
+            "text": "Sporul salarial pentru fonduri europene rămâne până în 2031, fără cost estimat",
             "major": true,
             "article": "art. 43"
           },
           {
+            "text": "Impactul bugetar trecut «-» pe toți anii, deși legea lasă cheltuieli pe bugetul național",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Plățile pentru contractele de la Educație depind de buget și exclud facturile de avans",
+            "major": true,
+            "article": "art. 16 alin. (2) și (4)"
+          },
+          {
+            "text": "Contractele de renovare neincluse în memorandum pot fi denunțate unilateral de coordonator",
+            "major": true,
+            "article": "art. 12"
+          },
+          {
+            "text": "Notificarea poate veni cu doar două săptămâni înainte de termenul de finalizare",
+            "major": false,
+            "article": "art. 27 alin. (3)"
+          },
+          {
+            "text": "Expunerea de motive dă două termene de finalizare: 31.12.2026 și 31.12.2027",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Lipsește dispoziția tranzitorie promisă pentru recalcularea termenelor deja împlinite",
+            "major": false,
+            "article": "art. 8"
+          },
+          {
+            "text": "Expunerea spune că operațiunile bugetare 2026 nu sunt reglementate, dar art. 34–40 le reglementează",
+            "major": false,
+            "article": "art. 34–40"
+          },
+          {
             "text": "Sursa de finanțare se schimbă fără act adițional, prin simplă notificare",
             "major": false,
-            "article": "art. 36"
+            "article": "art. 36 alin. (1)–(2)"
           },
           {
-            "text": "Transferul obiectivelor între PNRR și alt program se face prin ordin, fără criterii",
+            "text": "Trimitere greșită: art. 15 alin. (6) citează art. 16 pentru deciziile Consiliului",
             "major": false,
-            "article": "art. 13"
-          },
-          {
-            "text": "Nu mai e prevăzută explicit raportarea neregulilor către OLAF și EPPO după 2026",
-            "major": false,
-            "article": "art. 42"
+            "article": "art. 15 alin. (6)"
           }
         ],
         "good": [
           {
-            "text": "Plățile din contractele denunțate nu se recuperează de la beneficiari",
+            "text": "Cheltuielile din măsurile eliminate sau contractele reziliate prin OUG 41/2025 nu se recuperează",
+            "major": true,
+            "article": "art. 15 alin. (6), art. 22, art. 26 alin. (2)"
+          },
+          {
+            "text": "Fondul Local: plățile pentru obiectivele denunțate parțial nu se recuperează",
             "major": true,
             "article": "art. 11"
           },
           {
-            "text": "Proiectele nefinalizate de apă și deșeuri pot fi preluate la finanțare de AFM",
+            "text": "Valul Renovării: plățile din contractele denunțate unilateral nu se recuperează",
+            "major": true,
+            "article": "art. 12"
+          },
+          {
+            "text": "Proiectele de apă și deșeuri neterminate pot fi finanțate de Fondul pentru Mediu",
             "major": true,
             "article": "art. 14"
           },
           {
-            "text": "Cheltuielile pentru măsurile eliminate din PNRR nu se recuperează de la beneficiari",
-            "major": true,
-            "article": "art. 15 alin. (6)"
-          },
-          {
-            "text": "Beneficiarii de la Educație cu contracte denunțate sau eliminate primesc plata din buget",
+            "text": "Contractele denunțate de la Educație se plătesc din bani naționali, fără recuperare",
             "major": true,
             "article": "art. 16"
           },
           {
-            "text": "Costul unitar se verifică la nivelul contractului, nu pe fiecare clădire",
+            "text": "Planurile urbanistice generale pot fi preluate de programul național, fără nouă selecție",
+            "major": true,
+            "article": "art. 10"
+          },
+          {
+            "text": "Costul unitar la renovare se verifică pe tot contractul, nu pe fiecare clădire",
             "major": true,
             "article": "art. 17"
           },
           {
-            "text": "Recuperarea sumelor e proporțională, după o metodologie cu ponderi diferențiate",
+            "text": "Recuperarea e proporțională, după o metodologie care ține cont de partea realizată",
             "major": true,
-            "article": "art. 44"
+            "article": "art. 44 pct. 1"
           },
           {
-            "text": "Contractele de cogenerare pot fi prelungite pentru teste în sezonul de încălzire",
+            "text": "Proiectele de cogenerare terminate tehnic își pot prelungi contractele pentru probe",
             "major": false,
             "article": "art. 15 alin. (5)"
           },
           {
-            "text": "Rapoartele de închidere se publică pe internet în 15 zile",
+            "text": "Contractele pentru ținte dezangajate pot fi prelungite până la 31.12.2027",
             "major": false,
-            "article": "art. 30"
+            "article": "art. 38"
+          },
+          {
+            "text": "Proiectele din memorandum pot fi înlocuite cu proiecte finalizate, inclusiv la apă și deșeuri",
+            "major": false,
+            "article": "art. 9"
+          },
+          {
+            "text": "Rapoartele de închidere a PNRR se publică online în 15 zile",
+            "major": false,
+            "article": "art. 30 alin. (4)"
           }
         ],
         "partial": true
@@ -239,21 +274,27 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-24T10:13:23.902Z"
+      "basis": {
+        "a": "5ce909472da29e29",
+        "b": "e0d1d4448f930817",
+        "findings": "a2b780a2cc8eeac7",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:42:04.167Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Analiza găurii bugetare din PNRR nu mai trebuie să cuprindă măsuri concrete de acoperire",
-      "summary": "Acum, analiza pierderilor din PNRR nu mai cere măsuri cuantificate și un calendar, dar MIPE capătă mai multe atribuții de control pe durabilitate. Problemele principale (art. 9-13) au rămas neschimbate.",
+      "headline": "Ministerele nu mai sunt obligate să propună tăieri și venituri care să acopere banii UE pierduți",
+      "summary": "Acum ministerele doar analizează banii UE pierduți pe investiții nefinalizate, fără un plan obligatoriu de tăieri și venituri. MIPE primește rol de control pentru 5 ani. Pentru beneficiari, termenele, plățile și recuperările rămân aceleași ca inițial.",
       "changes": [
         {
-          "title": "Dispar măsurile concrete pentru acoperirea pierderii de bani",
-          "text": "Art. 28 alin. (2) nu mai cere măsuri cuantificate pe 3 ani de tăiere a cheltuielilor sau de creștere a veniturilor și nici un calendar. Analiza doar se transmite și servește la strategia bugetară.",
-          "effect": "mai_rau",
+          "title": "Fără plan obligatoriu pentru banii UE pierduți",
+          "text": "Art. 28 alin. (2): inițial, coordonatorul trebuia să propună tăieri de cheltuieli și creșteri de venituri pe 3 ani, cu calendar. Acum face doar o analiză pentru Guvern, iar alin. (3) încă vorbește de «măsurile propuse».",
+          "effect": "neutru",
           "major": true,
-          "article": "art. 28",
+          "article": "art. 28 alin. (2)",
           "before": "c) măsuri de reducere a cheltuielilor sectoriale aflate în competența sa, cuantificate pentru fiecare dintre următorii 3 ani;",
           "after": "Analiza se utilizează de Guvern în fundamentarea strategiei fiscal - bugetare prin politici sectoriale bugetare și în programarea intervențiilor viitoare finanțate din fonduri europene și/sau naționale.",
           "beforeAbsent": false,
@@ -261,45 +302,34 @@
         },
         {
           "title": "MIPE avizează legile care pot strica reformele",
-          "text": "Noul art. 32 alin. (8): coordonatorul național monitorizează durabilitatea proiectelor și avizează proiectele de acte normative care pot afecta ireversibilitatea măsurilor validate de Comisie.",
+          "text": "Art. 32 alin. (8), nou: timp de 5 ani, coordonatorul național urmărește durabilitatea proiectelor și avizează proiectele de acte normative care pot afecta reformele deja validate de Comisie.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. 32",
+          "article": "art. 32 alin. (8)",
           "before": null,
           "after": "coordonatorul național al PNRR monitorizează durabilitatea rezultatelor proiectelor și îndeplinirea indicatorilor post-implementare și totodată avizează proiectele de acte normative care pot avea impact direct/indirect asupra asigurării irreversibilității măsurilor",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "MIPE verifică cum controlează ministerele proiectele",
-          "text": "Noul art. 32 alin. (9): coordonatorul național verifică activitatea de control și de raportare a neregulilor făcută de coordonatorii de reforme și investiții, ca să raporteze Comisiei.",
-          "effect": "mai_bine",
+          "title": "MIPE răspunde și el de controlul după PNRR",
+          "text": "Art. 32 alin. (7) și (9): coordonatorul național trebuie și el să păstreze capacitatea de control. Timp de 5 ani, verifică și cum urmăresc ministerele durabilitatea și neregulile.",
+          "effect": "neutru",
           "major": false,
-          "article": "art. 32",
-          "before": null,
-          "after": "(9) În perioada prevăzută la alin. (1), coordonatorul național al PNRR efectuează procedurile de verificare și monitorizare a activităților desfășurate de coordonatorii de reformă și/sau investiții la alin. (5) și (6)",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Și MIPE trebuie să păstreze structuri de control",
-          "text": "Art. 32 alin. (7) extinde și la coordonatorul național obligația de a păstra capacitatea administrativă și structurile de monitorizare, control și audit timp de 5 ani.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 32",
+          "article": "art. 32 alin. (7), (9)",
           "before": "(7) În perioada prevăzută la alin. (1), coordonatorii de reforme și/sau investiții au obligația de a asigura capacitatea administrativă",
           "after": "(7) În perioada prevăzută la alin. (1), coordonatorul național și coordonatorii de reforme și/sau investiții au obligația de a asigura capacitatea administrativa",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Un cuvânt schimbat inversează sensul unei obligații",
-          "text": "În art. 32 alin. (2), „ireversibilității” a devenit „reversibilității”. Probabil e o greșeală, dar literal textul cere acum evaluarea reversibilității reformelor.",
-          "effect": "neutru",
+          "title": "Greșeală: «reversibilității» în loc de «ireversibilității»",
+          "text": "Art. 32 alin. (2) cere acum evaluarea «reversibilității» reformelor, adică opusul a ce spun celelalte alineate. Pare o eroare de redactare, dar așa scrie în textul adoptat.",
+          "effect": "mai_rau",
           "major": false,
-          "article": "art. 32",
-          "before": "asupra sustenabilității și ireversibilității reformelor",
-          "after": "asupra sustenabilității și reversibilității reformelor",
+          "article": "art. 32 alin. (2)",
+          "before": "coordonatorii de reforme și/sau investiții valuează impactul măsurilor normative promovate ulterior îndeplinirii țintelor și jaloanelor asupra sustenabilității și ireversibilității reformelor",
+          "after": "coordonatorii de reforme și/sau investiții valuează impactul măsurilor normative promovate ulterior îndeplinirii țintelor și jaloanelor asupra sustenabilității și reversibilității reformelor",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -307,106 +337,121 @@
       "remaining": {
         "problems": [
           {
-            "text": "Proiectele din memorandum pot fi înlocuite prin ordin, fără criterii sau publicare",
+            "text": "Investițiile nefinalizate trebuie terminate până la 31.12.2026 din surse proprii",
             "major": true,
-            "article": "art. 9"
+            "article": "art. 27 alin. (1)"
           },
           {
-            "text": "Plățile pentru contractele denunțate nu se recuperează, indiferent de vină",
+            "text": "Recuperare proporțională și pentru investițiile care nu au dus la pierderi UE",
             "major": true,
-            "article": "art. 11"
+            "article": "art. 27 alin. (4)"
           },
           {
-            "text": "Denunțare unilaterală fără preaviz și fără reguli pentru lucrările executate neplătite",
+            "text": "Nicio excepție când nefinalizarea nu e din vina beneficiarului",
             "major": true,
-            "article": "art. 12"
+            "article": "art. 27 alin. (4)"
           },
           {
-            "text": "Contractele PUG preluate fără selecție, înaintea UAT-urilor care așteaptă finanțare",
+            "text": "Activitățile de după 31.08.2026 nu se mai plătesc, deși contractul permitea",
             "major": true,
-            "article": "art. 10"
+            "article": "art. 8 alin. (1)-(2)"
           },
           {
-            "text": "Transferul investițiilor PNRR–program național prin ordin, fără condiții sau plafon",
+            "text": "Majorarea salarială pentru fonduri europene păstrată până în 2031, cu cost necuantificat",
             "major": true,
-            "article": "art. 13"
+            "article": "art. 43"
           },
           {
-            "text": "Costurile preluate de bugetul de stat nu sunt estimate în text",
+            "text": "Plățile pentru Educație depind de buget și exclud facturile de avans",
             "major": true,
-            "article": "art. 11"
+            "article": "art. 16 alin. (2)-(4)"
           },
           {
-            "text": "Costul unitar maxim se verifică cumulat, nu pe fiecare componentă",
+            "text": "Banii UE pierduți nu mai au un plan obligatoriu de acoperire",
             "major": true,
-            "article": "art. 17"
+            "article": "art. 28 alin. (2)"
           },
           {
-            "text": "Termene de 31 august–30 septembrie 2026 expirate sau aproape expirate la adoptare",
+            "text": "Notificarea poate veni cu doar circa două săptămâni înainte de termen",
             "major": false,
-            "article": "art. 6"
+            "article": "art. 27 alin. (3)"
           },
           {
-            "text": "Art. 28 alin. (2) și (3) au termene și destinatari diferiți pentru aceeași analiză",
+            "text": "Lipsește dispoziția tranzitorie promisă pentru termenele deja împlinite",
             "major": false,
-            "article": "art. 28"
+            "article": "cap. XI (art. 43-46)"
           },
           {
-            "text": "Art. 4, 5 și 25 trimit la măsuri din art. 28 alin. (2), care nu mai există",
+            "text": "Trimiteri la măsuri de compensare care nu mai sunt definite în lege",
             "major": false,
-            "article": "art. 28"
+            "article": "art. 5 lit. b), art. 28 alin. (3)"
           },
           {
-            "text": "Definiția minusului de venituri trimite greșit la art. 26 alin. (2)",
+            "text": "Cheltuielile pentru probele cogenerării rămân în sarcina beneficiarilor publici",
             "major": false,
-            "article": "art. 2"
+            "article": "art. 15 alin. (5)"
           },
           {
-            "text": "„Reversibilității” în loc de „ireversibilității” inversează sensul obligației",
+            "text": "Eroare: se cere evaluarea «reversibilității» reformelor",
             "major": false,
-            "article": "art. 32"
+            "article": "art. 32 alin. (2)"
+          },
+          {
+            "text": "Expunerea de motive se contrazice la termene și la operațiunile bugetare pe 2026",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Cheltuielile pentru măsurile eliminate din PNRR nu se recuperează de la beneficiari",
+            "text": "Cheltuielile din măsurile eliminate sau contractele suspendate nu se recuperează",
             "major": true,
-            "article": "art. 15"
+            "article": "art. 15 alin. (6), art. 22 lit. c), art. 26 alin. (2)"
           },
           {
-            "text": "Contractele denunțate din educație se plătesc din bani naționali, fără recuperare",
+            "text": "Plățile pe contractele denunțate din Fondul Local și Valul Renovării rămân definitive",
+            "major": true,
+            "article": "art. 11, art. 12"
+          },
+          {
+            "text": "Cererile din Educație pentru contractele denunțate se plătesc din bani naționali",
             "major": true,
             "article": "art. 16"
           },
           {
-            "text": "Proiectele nefinalizate de apă și deșeuri pot fi finanțate de AFM",
+            "text": "Planurile urbanistice pot trece în programul național, fără o nouă selecție",
+            "major": true,
+            "article": "art. 10"
+          },
+          {
+            "text": "Proiectele de apă și deșeuri nefinalizate pot fi finanțate de AFM",
             "major": true,
             "article": "art. 14"
           },
           {
-            "text": "Investițiile nefinalizate până la 31.12.2026 atrag recuperare proporțională",
+            "text": "Costul unitar la Valul Renovării se verifică cumulat, pe tot contractul",
             "major": true,
-            "article": "art. 27"
+            "article": "art. 17"
           },
           {
-            "text": "Rapoartele de închidere se publică pe site-urile instituțiilor",
+            "text": "Investițiile terminate până la 31.12.2026 sunt reclasificate ca finalizate",
             "major": false,
-            "article": "art. 30"
+            "article": "art. 25 alin. (1)"
           },
           {
-            "text": "Control MIPE asupra durabilității și aviz pe actele care pot afecta reformele",
+            "text": "MIPE urmărește 5 ani durabilitatea și avizează legile care pot afecta reformele",
             "major": false,
-            "article": "art. 32"
+            "article": "art. 32 alin. (8)-(9)"
           },
           {
-            "text": "Contractele transferate respectă principiul evitării dublei finanțări",
+            "text": "Contractele de cogenerare pot fi prelungite pentru teste și punere în funcțiune",
             "major": false,
-            "article": "art. 13"
+            "article": "art. 15 alin. (5)"
           },
           {
-            "text": "Clasificarea reformelor și investițiilor are termene și categorii clare",
+            "text": "Rapoartele de închidere se publică pe site-urile ministerelor",
             "major": false,
-            "article": "art. 24"
+            "article": "art. 30 alin. (4)"
           }
         ],
         "partial": true
@@ -418,7 +463,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-24T10:14:21.018Z"
+      "basis": {
+        "a": "e0d1d4448f930817",
+        "b": "f3764c13df9740ad",
+        "findings": "1c9a1f40e0c54bd6",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:44:21.822Z"
     }
   ]
 }

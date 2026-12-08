@@ -1,22 +1,28 @@
 {
   "slug": "plx-615-2026",
   "billId": "PL-x 615/2026",
-  "updatedAt": "2026-10-29T13:21:05.865Z",
+  "updatedAt": "2026-11-30T19:04:16.471Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L393FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.3,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Amenzi pentru umilirea publică a persoanelor cu handicap și reacție obligatorie în 24 de ore",
-      "summaryTlDr": "Scopul e legitim și util: persoanele cu handicap umilite online sau în centre primesc o protecție explicită. Textul are însă obligații vagi sancționate cu amenzi mari, excepții diferite pentru aceeași faptă în cele două legi și amenzi aplicabile înainte să existe normele, toate reparabile prin amendamente.",
+      "plainTitle": "Amenzi pentru umilirea persoanelor cu handicap și reacție obligatorie în 24 de ore",
+      "summaryTlDr": "Scopul e corect și necesar, dar redactarea trebuie reparată în comisie. Orice angajator al unei persoane cu handicap poate primi o amendă de 10.000–30.000 lei pentru o „situație de risc” pe care legea nu o definește, iar noua amendă pentru mesaje pornește de la 5.000 lei și se suprapune cu OG 137.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Amenzi pentru umilirea publică a persoanelor cu handicap și reacție obligatorie în 24 de ore",
-      "summaryTlDr": "Scopul e legitim și util: legea sancționează filmările și postările făcute ca să umilească persoane cu handicap și obligă centrele să țină evidența abuzurilor. Textul a fost însă adoptat tacit de Senat și are probleme: obligații vagi pentru orice angajator, amenzi mari și două regimuri de excepții diferite pentru aceeași faptă.",
+      "plainTitle": "Amenzi pentru umilirea persoanelor cu handicap și obligația instituțiilor de a interveni în 24 de ore",
+      "summaryTlDr": "Scopul e legitim și o parte din text e utilă: protecția explicită, registrul de incidente și excepțiile pentru presă. Execuția însă e neclară. Obligația de a interveni în 24 de ore nu spune ce o declanșează, sancțiunea acoperă și dispoziții facultative, iar agentul constatator nu are competență asupra majorității entităților vizate.",
       "scores": {
         "agy": 5,
         "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,104 +47,105 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Adoptat tacit de Senat în forma inițiatorului: doar corecturi de redactare, fondul a rămas neschimbat",
-      "summary": "Senatul a depășit termenul de vot, așa că proiectul s-a considerat adoptat în forma inițiatorului. Diferențele sunt doar de redactare (diacritice, spații, antet), deci obligațiile și amenzile au rămas aceleași.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără nicio modificare de fond",
+      "summary": "Textul nu s-a schimbat: Senatul nu l-a votat, iar proiectul s-a considerat adoptat tacit, în forma inițială. Rămân aceleași riscuri: obligații în 24 de ore fără definirea riscului, amenzi mari și control doar prin inspectorii sociali.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "„Situația de risc” nedefinită, deși reacția e obligatorie în 24 de ore",
+            "text": "Situația de risc e nedefinită, iar obligația în 24 de ore nu se limitează la entitate",
             "major": true,
-            "article": "art. 25¹ alin. (4) din Legea 448/2006"
+            "article": "art. 25¹ alin. (4) L. 448/2006"
           },
           {
-            "text": "Amenda de 10.000–30.000 lei acoperă și lista de măsuri doar facultative",
+            "text": "Orice angajator cu salariat cu handicap riscă 10.000–30.000 lei; poate descuraja angajarea",
             "major": true,
-            "article": "art. 100 alin. (1) lit. i) din Legea 448/2006"
+            "article": "art. 100 alin. (1) lit. i) L. 448/2006"
           },
           {
-            "text": "Obligă la măsuri disciplinare, deși Codul muncii cere întâi cercetare prealabilă",
+            "text": "Amendă pentru „nerespectarea” alin. (5), care e doar o listă facultativă",
             "major": true,
-            "article": "art. 25¹ alin. (6) din Legea 448/2006"
+            "article": "art. 100 alin. (1) lit. i) L. 448/2006"
           },
           {
-            "text": "Obligația lovește orice angajator cu salariat cu handicap, inclusiv microîntreprinderi",
+            "text": "Amenda presează angajatorul să sancționeze salariatul fără cercetarea disciplinară din Codul muncii",
             "major": true,
-            "article": "art. 25¹ alin. (4) din Legea 448/2006"
+            "article": "art. 25¹ alin. (6), art. 100 alin. (1) lit. i) L. 448/2006"
           },
           {
-            "text": "Obligația nu e limitată la fapte din activitatea entității, inclusiv umiliri online",
+            "text": "Amendă de 5.000–50.000 lei pentru simpla transmitere a unui material, chiar privat",
             "major": true,
-            "article": "art. 25¹ alin. (4) din Legea 448/2006"
+            "article": "art. 26 alin. (1³) OG 137/2000"
           },
           {
-            "text": "Amenzi 5.000–100.000 lei pentru orice persoană, minim de cinci ori peste cel general",
+            "text": "Minimul de 5.000 lei e de cinci ori peste cel pentru discriminare",
             "major": true,
-            "article": "art. 26 alin. (1³) din OG 137/2000"
+            "article": "art. 26 alin. (1³) OG 137/2000"
           },
           {
-            "text": "Două regimuri de excepții pentru aceeași postare; legea discriminării nu are test de proporționalitate",
+            "text": "Excepțiile din OG 137 sunt mai înguste decât cele din Legea 448",
             "major": true,
-            "article": "art. 25³ din Legea 448/2006 și art. 26 alin. (1³) din OG 137/2000"
+            "article": "art. 26 alin. (1³) OG 137/2000; art. 25³ L. 448/2006"
           },
           {
-            "text": "Definiția hărțuirii dublează, cu altă formulare, pe cea din OG 137/2000",
+            "text": "Doar inspectorii sociali constată, deși nu controlează școli, spitale sau firme private",
             "major": false,
-            "article": "art. 5 pct. 32 din Legea 448/2006"
+            "article": "art. 100 alin. (2²) L. 448/2006"
           }
         ],
         "good": [
           {
-            "text": "Interzice explicit hărțuirea și umilirea publică a persoanelor cu handicap",
+            "text": "Hărțuirea persoanei cu handicap este definită și interzisă explicit",
             "major": true,
-            "article": "art. 25¹ alin. (1)-(2) din Legea 448/2006"
+            "article": "art. 5 pct. 32, art. 25¹ alin. (1)–(2) L. 448/2006"
           },
           {
-            "text": "Umilirea publică cere intenție; distribuirile din neatenție sau pentru denunț nu intră",
+            "text": "Excepții pentru jurnalism, educație, artă și sesizarea infracțiunilor, cu test de proporționalitate",
             "major": true,
-            "article": "art. 25¹ alin. (3) din Legea 448/2006 și art. 26 alin. (1³) din OG 137/2000"
+            "article": "art. 25³ L. 448/2006"
           },
           {
-            "text": "Excepții pentru presă, educație, artă și sesizarea infracțiunilor, cu test de proporționalitate",
+            "text": "Centrele și furnizorii sociali înregistrează incidentele și le raportează trimestrial autorității",
             "major": true,
-            "article": "art. 25³ din Legea 448/2006"
+            "article": "art. 25² alin. (1) și (3) L. 448/2006"
           },
           {
-            "text": "Centrele țin evidența incidentelor și o raportează trimestrial autorității pentru dizabilități",
-            "major": true,
-            "article": "art. 25² alin. (1) și (3) din Legea 448/2006"
-          },
-          {
-            "text": "Măsurile de sprijin sunt concrete: reprezentant legal, psiholog, servicii specializate, sesizare",
+            "text": "Termenul de 24 de ore curge de la luarea la cunoștință",
             "major": false,
-            "article": "art. 25¹ alin. (5) din Legea 448/2006"
+            "article": "art. 25¹ alin. (4) L. 448/2006"
           },
           {
-            "text": "Datele din evidență sunt confidențiale și limitate la strictul necesar",
+            "text": "Evidența incidentelor conține doar date strict necesare și rămâne confidențială",
             "major": false,
-            "article": "art. 25² alin. (4)-(5) din Legea 448/2006"
+            "article": "art. 25² alin. (4)–(5) L. 448/2006"
           },
           {
-            "text": "Controlul și amenzile sunt date clar în sarcina inspectorilor sociali",
+            "text": "Victima poate primi sprijin psihologic, îndrumare și sesizarea autorităților",
             "major": false,
-            "article": "art. 100 alin. (2²) din Legea 448/2006"
+            "article": "art. 25¹ alin. (5) L. 448/2006"
           },
           {
-            "text": "Norme metodologice obligatorii în 90 de zile, aprobate prin hotărâre de Guvern",
+            "text": "Intrare în vigoare la 30 de zile, norme metodologice în 90 de zile",
             "major": false,
-            "article": "art. III alin. (1)"
+            "article": "art. III"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 14,
-        "removed": 12,
-        "same": 0.69
+        "added": 4,
+        "removed": 2,
+        "same": 0.91
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:19:12.974Z"
+      "schema": 4,
+      "basis": {
+        "a": "d651fe9b65eb520f",
+        "b": "6d88e3653892ce37",
+        "findings": "587a8386bd012cae",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:42:01.888Z"
     }
   ]
 }

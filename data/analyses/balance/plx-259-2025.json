@@ -1,0 +1,66 @@
+{
+  "slug": "plx-259-2025",
+  "billId": "Pl-x 259/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:45:06.272Z",
+  "inputHash": "04c391922a85",
+  "riskScore": 4,
+  "input": {
+    "textChars": 1265,
+    "memoChars": 4131,
+    "baseline": "no-acts"
+  },
+  "summary": "Proiectul oferă o zi de repaus, dar nu asigură prevenția cancerului și nu evaluează costurile acestei alegeri.",
+  "good": [
+    {
+      "text": "Instituie repausul pe 4 februarie pentru salariații cărora li se aplică sărbătorile legale, oferind timp pentru odihnă, familie sau nevoi personale, indiferent de existența unui diagnostic oncologic.",
+      "article": "articolul nenumerotat, art. 139 alin. (1) propus, ultima poziție",
+      "quote": "4 februarie Ziua Mondială de Luptă Împotriva Cancerului.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Ziua nelucrătoare reduce timpul disponibil pentru activitate și poate genera costuri de reorganizare sau înlocuire a personalului. Proiectul nu estimează impactul asupra firmelor și bugetului public.",
+      "article": "articolul nenumerotat, art. 139 alin. (1) propus",
+      "quote": "Zilele de sarbatoare legala in care nu se lucreaza sunt:",
+      "weight": 2
+    },
+    {
+      "text": "Nu instituie screening, campanii sau obligații pentru autorități. Dacă ambulatoriile și laboratoarele își reduc programul de sărbători, accesul la investigații poate scădea chiar în ziua dedicată combaterii cancerului.",
+      "article": "articolul nenumerotat, art. 139 alin. (1) propus, ultima poziție",
+      "quote": "4 februarie Ziua Mondială de Luptă Împotriva Cancerului.",
+      "weight": 2
+    },
+    {
+      "text": "Nu acordă o zi alternativă când 4 februarie coincide cu repausul săptămânal. Beneficiul efectiv depinde astfel de calendar și de programul salariatului.",
+      "article": "articolul nenumerotat, art. 139 alin. (1) propus, ultima poziție",
+      "quote": "4 februarie Ziua Mondială de Luptă Împotriva Cancerului.",
+      "weight": 1
+    },
+    {
+      "text": "Dispoziția nu numește legea modificată și nu are formula „Articol unic”. Lipsesc majoritatea diacriticelor, iar 4 februarie apare la final, după punctul care închide lista, fără separator între dată și denumire.",
+      "article": "articolul nenumerotat, formula de modificare și lista propusă",
+      "quote": "Articolul 139 alin.(1) se modifica si va avea urmatorul cuprins:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Înlocuiți ziua liberă generală cu timp liber pentru screening pe bază de programare și obligații de organizare a serviciilor, cu evaluarea costurilor; rămân costuri de aplicare și deficiențele de redactare.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

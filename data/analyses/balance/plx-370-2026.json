@@ -1,62 +1,77 @@
 {
   "slug": "plx-370-2026",
   "billId": "PL-x 370/2026",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-11T11:07:41.635Z",
-  "inputHash": "eaf8066bfc9d",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:12:09.171Z",
+  "inputHash": "9c2555eb2d2b",
   "riskScore": 1.7,
-  "summary": "O lege aniversară echilibrată, fără cheltuieli obligatorii, structuri noi sau zile libere suplimentare, cu doar mici omisiuni tehnice privind coordonarea calendarului.",
+  "input": {
+    "textChars": 1615,
+    "memoChars": 5703,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege comemorativă cu risc redus, cu participare facultativă și limite bugetare, dar cu lipsuri privind transparența cheltuielilor și funcționarea calendarului public.",
   "good": [
     {
-      "text": "Cheltuielile pentru manifestări sunt opționale și permise doar în limita bugetelor deja aprobate, fără a impune cheltuieli suplimentare obligatorii.",
+      "text": "Finanțarea manifestărilor este limitată la bugetele aprobate, iar atragerea finanțărilor nerambursabile, sponsorizărilor și donațiilor trebuie să respecte legea; nu sunt prevăzute derogări.",
       "article": "art. 2 alin. (2)",
-      "quote": "Autoritățile și instituțiile prevăzute la alin.(1) pot aloca fonduri din bugetele proprii pentru organizarea și derularea manifestărilor, în limita alocărilor bugetare aprobate",
+      "quote": "în limita alocărilor bugetare aprobate, și pot atrage, potrivit legii, finanțări nerambursabile, sponsorizări și donații.",
       "weight": 2
     },
     {
-      "text": "Excluderea expresă a unor noi zile libere legale protejează angajatorii și economia de costuri suplimentare și întreruperi ale activității.",
+      "text": "Organizarea manifestărilor și alocarea banilor sunt facultative, astfel încât autoritățile nu sunt obligate să finanțeze evenimente. Proiectul nu instituie taxe pentru cetățeni sau firme.",
+      "article": "art. 2 alin. (1)-(2)",
+      "quote": "pot organiza sau sprijini logistic și material manifestări culturale, artistice, educaționale ori comemorative dedicate marcării Anului Independenței României.",
+      "weight": 2
+    },
+    {
+      "text": "Exclude expres zilele nelucrătoare suplimentare, evitând costurile și schimbările programului de muncă pe care le-ar produce introducerea unor asemenea zile.",
       "article": "art. 2 alin. (4)",
       "quote": "Aplicarea prezentei legi nu conduce la instituirea de zile nelucrătoare suplimentare.",
       "weight": 2
     },
     {
-      "text": "Coordonarea informării și identitatea vizuală se fac prin structurile existente ale Ministerului Culturii, fără a înființa agenții sau posturi noi.",
+      "text": "Obligă Ministerul Culturii să publice online un calendar al manifestărilor și o identitate vizuală comună, oferind publicului un punct central de informare despre evenimente.",
       "article": "art. 2 alin. (3)",
-      "quote": "Ministerul Culturii asigură, prin structurile existente, coordonarea informării publice la nivel național privind Anul Independenței României, prin publicarea pe pagina proprie de internet a unui calendar orientativ al manifestărilor",
-      "weight": 2
+      "quote": "prin publicarea pe pagina proprie de internet a unui calendar orientativ al manifestărilor și a unei identități vizuale de comunicare",
+      "weight": 1
     },
     {
-      "text": "Organizarea de evenimente culturale și educaționale este facultativă, lăsând fiecărei instituții libertatea de a decide în funcție de resurse.",
-      "article": "art. 2 alin. (1)",
-      "quote": "pot organiza sau sprijini logistic și material manifestări culturale, artistice, educaționale ori comemorative dedicate marcării Anului Independenței României.",
+      "text": "Coordonarea informării revine structurilor existente ale Ministerului Culturii, evitând înființarea unei instituții dedicate. Sarcina administrativă există totuși și poate consuma resurse.",
+      "article": "art. 2 alin. (3)",
+      "quote": "Ministerul Culturii asigură, prin structurile existente, coordonarea informării publice la nivel național privind Anul Independenței României",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu se precizează cum colectează și actualizează Ministerul Culturii evenimentele în calendar și nici regulile de folosire a identității vizuale.",
-      "article": "art. 2 alin. (3)",
-      "quote": "prin publicarea pe pagina proprie de internet a unui calendar orientativ al manifestărilor și a unei identități vizuale de comunicare, în termen de 60 de zile de la intrarea în vigoare a prezentei legi.",
-      "weight": 1
+      "text": "Nu cere un raport public al cheltuielilor și al surselor de finanțare pentru manifestări, ceea ce îngreunează urmărirea folosirii banilor. Această lipsă nu înlătură obligațiile generale de transparență.",
+      "article": "art. 2 alin. (1)-(2)",
+      "quote": "și pot atrage, potrivit legii, finanțări nerambursabile, sponsorizări și donații.",
+      "weight": 2
     },
     {
-      "text": "Deși încadrate în bugetele aprobate, cheltuielile pentru festivități nu au criterii de eficiență și pot lua fonduri de la alte activități curente.",
-      "article": "art. 2 alin. (2)",
-      "quote": "pot aloca fonduri din bugetele proprii pentru organizarea și derularea manifestărilor, în limita alocărilor bugetare aprobate, și pot atrage, potrivit legii, finanțări nerambursabile, sponsorizări și donații.",
+      "text": "Calendarul poate apărea după începutul anului aniversar sau poate rămâne incomplet: termenul depinde de intrarea în vigoare, iar transmiterea și actualizarea informațiilor nu sunt reglementate.",
+      "article": "art. 2 alin. (3)",
+      "quote": "în termen de 60 de zile de la intrarea în vigoare a prezentei legi.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Completarea art. 2 alin. (3) cu procedura de transmitere și actualizare a calendarului de evenimente și cu regimul de utilizare gratuită a identității vizuale.",
+    "text": "Completați art. 2 alin. (2)-(3) cu un raport public al cheltuielilor și surselor de finanțare și cu reguli pentru transmiterea și actualizarea calendarului, publicat la un termen corelat cu începutul anului 2027.",
     "removes": [
-      0
+      0,
+      1
     ],
     "levelAfter": "green",
-    "scoreAfter": 1
+    "scoreAfter": 0.5
   },
   "quotes": {
-    "checked": 6,
-    "verified": 6
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

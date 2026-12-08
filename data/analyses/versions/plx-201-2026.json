@@ -1,37 +1,45 @@
 {
   "slug": "plx-201-2026",
   "billId": "PL-x 201/2026",
-  "updatedAt": "2026-10-29T12:47:02.123Z",
+  "updatedAt": "2026-11-30T21:23:18.395Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L007FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Mai puține coduri fiscale pentru sediile cu angajați, amânare e-Factura și o regulă fiscală pentru firme abrogată",
-      "summaryTlDr": "În mare parte o ordonanță utilă. Ușurează situația celor circa 400.000 de sedii secundare care ar fi trebuit înregistrate fiscal și suspendă amenzile pentru un termen de 30 de zile imposibil de respectat. Totuși, sub un titlu tehnic, abrogă definitiv art. 25¹ din Codul fiscal, deși OCDE ceruse doar suspendarea lui, și introduce o derogare neclară de la plafonul de 5% pentru Apuseni și Delta.",
+      "plainTitle": "Un singur cod fiscal pe localitate pentru punctele de lucru cu angajați, plus alte trei schimbări fiscale",
+      "summaryTlDr": "Partea principală e o simplificare reală pentru circa 400.000 de puncte de lucru, iar amenzile pentru neînregistrare sunt suspendate. Sub eticheta «unele măsuri fiscal-bugetare», ordonanța mai abrogă un articol din Codul fiscal și scoate locuitorii din Apuseni și Delta de sub plafonul de 5% la creșterea impozitelor locale. Pentru niciuna dintre aceste măsuri nu există vreo cifră de impact bugetar.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/00/1/se212.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Mai puțină birocrație pentru firmele cu angajați în mai multe sedii, plus o abrogare fiscală strecurată în pachet",
-      "summaryTlDr": "Partea principală e utilă: scutește circa 400.000 de sedii secundare de înregistrări inutile și suspendă amenzile. Sub eticheta «unele măsuri fiscal-bugetare» se abrogă însă definitiv art. 25¹ din Codul fiscal, deși motivarea vorbește de o suspendare temporară, iar fișa Camerei nu pomenește deloc această abrogare.",
+      "plainTitle": "Mai puțină birocrație pentru firmele cu puncte de lucru, plus o regulă anti-evaziune scoasă din Codul fiscal",
+      "summaryTlDr": "În mare parte e o lege tehnică și utilă: scutește în jur de 400.000 de puncte de lucru de înregistrări fiscale inutile. Sub același titlu despre procedura fiscală intră însă abrogarea art. 25¹ din Codul fiscal și o derogare de la plafonul de 5% la impozitele locale, fără niciun calcul de impact bugetar.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 4,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,50 +47,55 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; diferențele față de forma inițială sunt doar de redactare",
-      "summary": "Senatul a aprobat ordonanța exact cum a emis-o Guvernul. Acum legea adaugă doar data ordonanței și Monitorul Oficial în care a apărut. Rămân un singur CIF pentru salarii în fiecare UAT și suspendarea amenzii, dar și abrogarea definitivă a art. 25¹ din Codul fiscal.",
+      "headline": "Senatul a aprobat ordonanța fără modificări; s-a schimbat doar formula de adoptare",
+      "summary": "Senatul a aprobat ordonanța exact cum a propus-o inițiatorul. Diferențele sunt doar în formula de adoptare și în datele de publicare ale ordonanței, așa că riscurile și beneficiile rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Art. 25¹ abrogat definitiv, deși OCDE recomanda suspendare temporară; revenirea doar „după caz”",
+            "text": "Abrogarea art. 25¹ e definitivă, deși expunerea vorbește de suspendare temporară",
             "major": true,
-            "article": "art. 25¹ din Codul fiscal"
+            "article": "art. 25¹ Cod fiscal"
           },
           {
-            "text": "Nu se spune ce devin obligațiile, declarațiile restante și rambursările CIF-urilor radiate",
+            "text": "Plafonul de 5% exclus în Deltă și Apuseni: impozitele locale pot crește mai mult",
+            "major": true,
+            "article": "art. 489¹ alin. (4) Cod fiscal"
+          },
+          {
+            "text": "Efectul abrogării asupra veniturilor bugetare nu este cuantificat deloc",
             "major": false,
             "article": null
           },
           {
-            "text": "Textul nu arată până când durează suspendarea amenzii",
+            "text": "Nu se spune până când durează suspendarea amenzii pentru sediile neînregistrate",
             "major": false,
-            "article": "art. 336 alin. (2) lit. d) din Codul de procedură fiscală"
+            "article": "art. 336 alin. (2) lit. d) Cod procedură fiscală"
+          },
+          {
+            "text": "Lipsesc termenul notificării, efectul lipsei ei și soarta declarațiilor pe codurile radiate",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Un singur sediu desemnat pentru impozitul pe salarii în fiecare UAT",
+            "text": "Un singur sediu secundar înregistrat pe UAT pentru angajatorii cu mai multe sedii",
             "major": true,
             "article": null
           },
           {
-            "text": "Sediile din UAT-ul domiciliului fiscal nu mai trebuie înregistrate separat",
+            "text": "Impozitul pe salarii din aceeași UAT cu domiciliul fiscal, plătit pe CIF propriu",
             "major": true,
             "article": null
           },
           {
-            "text": "Amenda pentru neînregistrarea sediilor existente, cu termen nerealist de 30 de zile, se suspendă",
+            "text": "Suspendată amenda pentru neînregistrarea sediilor existente la intrarea în vigoare a Legii 245/2025",
             "major": true,
-            "article": "art. 336 alin. (2) lit. d) din Codul de procedură fiscală"
+            "article": "art. 336 alin. (2) lit. d) Cod procedură fiscală"
           },
           {
-            "text": "CIF-urile sediilor nedesemnate se radiază din oficiu, după notificarea organului fiscal",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "UAT-ul care încasează cota din impozitul pe salarii rămâne același",
+            "text": "Impozitul rămâne în aceeași UAT; repartizarea către bugetele locale nu se schimbă",
             "major": false,
             "article": null
           }
@@ -90,13 +103,19 @@
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:46:58.564Z"
+      "schema": 4,
+      "basis": {
+        "a": "08fe380609e341d4",
+        "b": "58aa13880f937f28",
+        "findings": "ea80d7f4f2c936e7",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:38:17.124Z"
     }
   ]
 }

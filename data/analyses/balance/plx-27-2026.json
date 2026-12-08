@@ -1,119 +1,86 @@
 {
   "slug": "plx-27-2026",
   "billId": "Pl-x 27/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:42:15.046Z",
-  "inputHash": "99942dd97338",
-  "riskScore": 2.3,
-  "summary": "O lege cu scop bun și fără costuri pentru oameni, dar formulată vag: promite consiliere gratuită fără să spună clar cine, cât și unde, și o amână până în 2027.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:46:35.305Z",
+  "inputHash": "940d754a268b",
+  "riskScore": 2,
+  "input": {
+    "textChars": 2292,
+    "memoChars": 5031,
+    "baseline": {
+      "file": "data/baseline/plx-27-2026.json",
+      "key": "4c30b016723ef46d",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă pentru sprijinirea familiilor copiilor cu sindrom Down sau autism, dar amânată până în 2027 și cu câteva neclarități de aplicare.",
   "good": [
     {
-      "text": "Consilierea psihologică pentru părinții și tutorii copiilor cu sindrom Down sau autism se plătește integral din fondul de sănătate, deci familia nu plătește nimic.",
-      "article": "art. I pct. 3 (art. 230 alin. (5))",
-      "quote": "pot beneficia de servicii de consiliere psihologică, cu decontare integrală din fondurile asigurărilor sociale de sănătate",
+      "text": "Introduce decontarea integrală din FNUASS a consilierii psihologice pentru părinții și tutorii copiilor cu sindrom Down sau autism, depășind dreptul general actual acordat doar în limita bugetului aprobat.",
+      "article": "art. I pct. 3",
+      "quote": "Părinții ori tutorii legali ai copiilor cu sindrom Down sau cu tulburări din spectrul autist pot beneficia de servicii de consiliere psihologică, cu decontare integrală din fondurile asigurărilor sociale de sănătate.",
+      "lawQuote": "g^1) să poată beneficia de servicii de consiliere psihologică, în limita bugetului aprobat;",
       "weight": 3
     },
     {
-      "text": "Consilierea pentru acești părinți și tutori devine oficial un serviciu de sănătate în lege, ceea ce dă temei pentru finanțarea și organizarea ei.",
-      "article": "art. I pct. 1 (art. 6 lit. h) pct. 11)",
-      "quote": "servicii de consiliere psihologică pentru părinții ori tutorii legali ai copiilor cu sindrom Down sau cu tulburări din spectrul autist",
+      "text": "Include consilierea psihologică a părinților copiilor cu Down sau autism în programele naționale curative și în serviciile de sănătate publică, păstrând intacte serviciile deja existente pentru persoanele cu autism.",
+      "article": "art. I pct. 1 și pct. 2",
+      "quote": "servicii de consiliere psihologică acordate părinților ori tutorilor legali ai copiilor cu sindrom Down sau cu tulburări din spectrul autist, în unități de specialitate",
+      "lawQuote": "precum și acordarea de servicii medicale, servicii de îngrijiri paliative și servicii conexe actului medical pentru persoanele diagnosticate cu tulburări din spectrul autist",
       "weight": 2
     },
     {
-      "text": "Legea intră în vigoare după bugetul pe 2027, deci banii pot fi prevăzuți din timp și nu rămâne o promisiune fără finanțare.",
+      "text": "Corelează aplicarea măsurii cu adoptarea Legii bugetului de stat pe 2027, evitând cheltuieli neacoperite în cursul exercițiului bugetar și permițând includerea finanțării în bugetul FNUASS.",
       "article": "art. II alin. (1)",
-      "quote": "Prevederile prezentei legi intră în vigoare în termen de 30 de zile de la data intrării în vigoare a Legii bugetului de stat pe anul 2027",
-      "weight": 2
-    },
-    {
-      "text": "Guvernul are un termen fix, de 90 de zile, pentru a adapta regulile de aplicare.",
-      "article": "art. II alin. (2)",
-      "quote": "În termen de 90 de zile de la intrarea în vigoare a prezentei legi, Guvernul României actualizează normele metodologice de aplicare ale legii",
-      "weight": 1
-    },
-    {
-      "text": "Legea nu introduce taxe, amenzi sau obligații noi pentru cetățeni ori firme.",
-      "article": "întregul proiect",
-      "quote": null,
+      "quote": "Prevederile prezentei legi intră în vigoare în termen de 30 de zile de la data intrării în vigoare a Legii bugetului de stat pe anul 2027.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "„Pot beneficia” nu dă un drept clar: nu spune câte ședințe, cât timp, la ce furnizori. Totul e lăsat pe seama normelor, care pot reduce mult beneficiul.",
-      "article": "art. I pct. 3 (art. 230 alin. (5))",
-      "quote": "Părinții ori tutorii legali ai copiilor cu sindrom Down sau cu tulburări din spectrul autist pot beneficia de servicii de consiliere psihologică",
-      "weight": 3
-    },
-    {
-      "text": "Serviciul e pus și într-un program național cu bani limitați și criterii de intrare, ceea ce contrazice plata integrală și lasă Ministerul și CNAS să-și paseze răspunderea.",
-      "article": "art. I pct. 2 (art. 48 alin. (2) lit. b))",
-      "quote": "programe naționale de sănătate curative care au drept scop asigurarea tratamentului specific în cazul bolilor cu impact major asupra sănătății publice",
+      "text": "Folosește formula permisivă „pot beneficia” și nu clarifică dacă părinții neasigurați sunt eligibili ori dacă decontarea integrală derogă de la plafonul „în limita bugetului aprobat” din art. 230 alin. (2) lit. g^1).",
+      "article": "art. I pct. 3",
+      "quote": "Părinții ori tutorii legali ai copiilor cu sindrom Down sau cu tulburări din spectrul autist pot beneficia de servicii de consiliere psihologică, cu decontare integrală din fondurile asigurărilor sociale de sănătate.",
+      "lawQuote": "g^1) să poată beneficia de servicii de consiliere psihologică, în limita bugetului aprobat;",
       "weight": 2
     },
     {
-      "text": "Nu spune dacă părintele trebuie să fie asigurat. Plata vine din fondul asiguraților, deci părinții neasigurați pot fi refuzați, deși motivarea promite gratuitate.",
-      "article": "art. I pct. 3 (art. 230 alin. (5))",
-      "quote": "cu decontare integrală din fondurile asigurărilor sociale de sănătate",
-      "weight": 2
-    },
-    {
-      "text": "Consilierea e limitată la „unități de specialitate”, termen nedefinit, deși motivarea promite cabinete de psihologie și centre comunitare. Inserarea strică și sensul frazei.",
-      "article": "art. I pct. 2 (art. 48 alin. (2) lit. b))",
-      "quote": "servicii de consiliere psihologică acordate părinților ori tutorilor legali ai copiilor cu sindrom Down sau cu tulburări din spectrul autist, în unități de specialitate",
-      "weight": 2
-    },
-    {
-      "text": "Legea nu produce efecte până după bugetul pe 2027, plus încă 90 de zile pentru norme; părinții pot aștepta peste un an după adoptare.",
+      "text": "Amână aplicarea până după bugetul pe 2027 și încă 90 de zile pentru norme, iar formula „în termen de 30 de zile” nu fixează o dată exactă de intrare în vigoare, împingând accesul real cel puțin spre mijlocul lui 2027.",
       "article": "art. II alin. (1) și (2)",
-      "quote": "Prevederile prezentei legi intră în vigoare în termen de 30 de zile de la data intrării în vigoare a Legii bugetului de stat pe anul 2027",
+      "quote": "Prevederile prezentei legi intră în vigoare în termen de 30 de zile de la data intrării în vigoare a Legii bugetului de stat pe anul 2027.",
       "weight": 2
     },
     {
-      "text": "Nu se estimează câți părinți vor beneficia și cât costă, deși Constituția cere sursă de finanțare pentru cheltuieli noi.",
-      "article": "întregul proiect",
-      "quote": null,
+      "text": "Restrânge acordarea în programele curative la „unități de specialitate” definite ca structuri din sistemul de sănătate publică și lasă integral la mâna normelor numărul de ședințe și condițiile de acces.",
+      "article": "art. I pct. 2 și art. II alin. (2)",
+      "quote": "servicii de consiliere psihologică acordate părinților ori tutorilor legali ai copiilor cu sindrom Down sau cu tulburări din spectrul autist, în unități de specialitate",
+      "lawQuote": "d) unitate de specialitate - structură din cadrul sistemului de sănătate publică cu atribuții în implementarea programelor naționale de sănătate;",
       "weight": 2
     },
     {
-      "text": "Nu e clar ce norme trebuie actualizate și de cine; Legea 95/2006 are multe acte de aplicare (contract-cadru, ordine CNAS), iar normele vin abia după intrarea în vigoare.",
-      "article": "art. II alin. (2)",
-      "quote": "Guvernul României actualizează normele metodologice de aplicare ale legii",
-      "weight": 1
-    },
-    {
-      "text": "„În termen de 30 de zile” nu fixează o zi exactă de intrare în vigoare, ceea ce creează incertitudine.",
-      "article": "art. II alin. (1)",
-      "quote": "Prevederile prezentei legi intră în vigoare în termen de 30 de zile de la data intrării în vigoare",
-      "weight": 1
-    },
-    {
-      "text": "Sunt excluși părinții copiilor cu alte dizabilități grave și asistenții maternali sau rudele care au copilul în plasament, fără o justificare.",
-      "article": "art. I pct. 1–3",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Nu spune până la ce vârstă e „copil” și cum se dovedește diagnosticul, lucruri lăsate tot normelor.",
-      "article": "art. I pct. 3 (art. 230 alin. (5))",
-      "quote": null,
+      "text": "Redactarea este imprecisă: enumerarea din art. 48 alin. (2) lit. b) nu clarifică la ce servicii se referă „în unități de specialitate”, iar art. II alin. (2) nu precizează exact care norme de aplicare trebuie actualizate.",
+      "article": "art. I pct. 2 și art. II alin. (2)",
+      "quote": "În termen de 90 de zile de la intrarea în vigoare a prezentei legi, Guvernul României actualizează normele metodologice de aplicare ale legii.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Art. 230 alin. (5) trebuie rescris ca drept clar, indiferent de asigurare, cu număr minim de ședințe și cabinete de psihologie ca furnizori; inserarea din art. 48 trebuie scoasă.",
+    "text": "Clarificarea în art. I pct. 3 a dreptului ferm, a eligibilității părinților neasigurați și a raportului cu plafonul bugetar, plus fixarea în art. II alin. (1) a unei date exacte de intrare în vigoare („la 30 de zile”).",
     "removes": [
       0,
-      1,
-      2,
-      3
+      1
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

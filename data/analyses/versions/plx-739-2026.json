@@ -1,0 +1,121 @@
+{
+  "slug": "plx-739-2026",
+  "billId": "PL-x 739/2026",
+  "updatedAt": "2026-12-02T08:22:08.461Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L540FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Cetățenie română pentru soții străini ai românilor din diaspora, după 10 ani de căsătorie",
+      "summaryTlDr": "Lege benignă și favorabilă familiilor mixte din diaspora: nu creează taxe, sancțiuni sau privilegii arbitrare. Riscul real e de redactare: alin. (1) și (2) ale noului art. 8³ nu spun limpede ce anume trebuie să dureze 10 ani, iar pe exact această temă Curtea Constituțională s-a mai pronunțat (Decizia nr. 17/2023).",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/30/9/se837.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Cetățenie română pentru soții străini ai românilor din diaspora, după 10 ani de căsnicie",
+      "summaryTlDr": "Este o lege benignă, care lărgește un drept și nu impune obligații sau sancțiuni nimănui. Principalul defect este redactarea art. 8³: nu e limpede dacă cei 10 ani înseamnă vechimea căsătoriei sau conviețuire efectivă, iar alin. (1) cere conviețuirea „în străinătate”, deși alin. (2) adună și perioadele petrecute în România.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără schimbări de fond",
+      "summary": "Textul adoptat de Senat este cel al inițiatorului. Diferențele sunt doar de formă: antetul, formula de adoptare tacită și greșeli de scanare. Soțul străin al unui român poate primi în continuare cetățenia după 10 ani de căsătorie, fără să locuiască în România.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Neclar dacă se cer 10 ani de conviețuire efectivă sau de căsătorie",
+            "major": true,
+            "article": "art. 8³ alin. (1)-(2)"
+          },
+          {
+            "text": "Termenul curge de la transcrierea căsătoriei, nu de la încheierea ei",
+            "major": true,
+            "article": "art. 8³ alin. (1)"
+          },
+          {
+            "text": "Neclar cum se aplică condiții precum mijloacele de existență celor din străinătate",
+            "major": true,
+            "article": "art. 8³ alin. (1)"
+          },
+          {
+            "text": "Consulatul nu verifică prin procedură specifică conviețuirea efectivă a soților",
+            "major": false,
+            "article": "art. 13 alin. (3)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Soțul străin al unui român poate primi cetățenia fără domiciliu în România",
+            "major": true,
+            "article": "art. 8³ alin. (1)"
+          },
+          {
+            "text": "Termenul de 10 ani compensează lipsa legăturii cu teritoriul României",
+            "major": false,
+            "article": "art. 8³ alin. (1)"
+          },
+          {
+            "text": "Termenul se calculează după un criteriu obiectiv și ușor de verificat",
+            "major": false,
+            "article": "art. 8³ alin. (1)"
+          },
+          {
+            "text": "Cererea poate fi depusă la misiunile diplomatice și oficiile consulare",
+            "major": false,
+            "article": "art. 13 alin. (3)"
+          },
+          {
+            "text": "Jurământul de credință poate fi depus și în străinătate",
+            "major": false,
+            "article": "art. 20 alin. (16)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 5,
+        "removed": 4,
+        "same": 0.67
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "2103beb7a9ac9f64",
+        "b": "27ebbf943ca2921e",
+        "findings": "37022576c7c7c5bd",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T08:22:08.461Z"
+    }
+  ]
+}

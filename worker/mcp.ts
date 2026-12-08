@@ -3,10 +3,11 @@
 // fără SSE: fiecare POST are un singur mesaj JSON-RPC, iar răspunsul e JSON simplu; notificările și răspunsurile primesc
 // 202 fără corp; GET primește 405, cum cere specificația pentru un server care nu deschide fluxuri. Versiunea 2025-03-26
 // e acceptată pentru clienții mai vechi (acolo, și loturile JSON-RPC). Uneltele: worker/mcp-tools.ts (proiectele și căutarea comună)
-// și worker/mcp-acts.ts (actele, din API-ul de la acte.destraja.ro).
+// și worker/mcp-acts.ts (actele, din API-ul serverului actelor, cerut la origine cu fetchActeOrigin din worker/acte.ts).
 // Designul și recenziile: destraja-eval/mcp.
 
 import { bucharestToday } from '../src/lib/bill-ids';
+import { fetchActeOrigin } from './acte';
 import { logError } from './http';
 import { ActsError, DataError, InvalidParams, ToolError, TOOLS, runTool, validateArgs, type McpContext, type SemanticHit, type SemanticResult } from './mcp-tools';
 
@@ -18,11 +19,9 @@ const SEARCH_API = 'https://cauta.destraja.ro/api/cauta';
 const MAX_BODY = 32 * 1024;
 const MAX_BATCH = 10;
 const SEARCH_TIMEOUT_MS = 4000;
-const ACTS_API = 'https://acte.destraja.ro';
-const ACTS_TIMEOUT_MS = 8000;
+const ACTS_API = 'https://destraja.ro/acte/api';
 const ACTS_MAX_BYTES = 2 * 1024 * 1024;
 // Datele actelor se schimbă o dată pe zi (o generație nouă dimineața): o oră în cache-ul Cloudflare e ieftin și sigur.
-const ACTS_CACHE: RequestInitCfProperties = { cacheEverything: true, cacheTtlByStatus: { '200-299': 3600, '404': 600, '400-403': 0, '405-599': 0 } };
 
 const CORS: Record<string, string> = {
   'access-control-allow-origin': '*',
@@ -165,13 +164,15 @@ async function semantic(env: Env, key: string, query: string, n: number): Promis
   }
 }
 
-/** Un GET la API-ul actelor: JSON-ul la 200, altfel ActsError (not_found/bad_request cu mesajul serverului, limit, down). */
-async function actsFetch<T>(path: string, query: Record<string, string | undefined> = {}): Promise<T> {
-  const url = new URL(path, ACTS_API);
-  for (const [k, v] of Object.entries(query)) if (v !== undefined && v !== '') url.searchParams.set(k, v);
+/** Un GET la API-ul actelor, direct la originea de pe VM (cheia Worker-ului, IP-ul celui care întreabă pentru limitele
+ *  serverului): JSON-ul la 200, altfel ActsError (not_found/bad_request cu mesajul serverului, limit, down). */
+async function actsFetch<T>(env: Env, ip: string | null, path: string, query: Record<string, string | undefined> = {}): Promise<T> {
+  const params = new URLSearchParams();
+  for (const [k, v] of Object.entries(query)) if (v !== undefined && v !== '') params.set(k, v);
+  const qs = params.toString();
   let r: Response;
   try {
-    r = await fetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(ACTS_TIMEOUT_MS), cf: ACTS_CACHE });
+    r = await fetchActeOrigin(env, `/acte${path}${qs ? `?${qs}` : ''}`, { ip });
   } catch (err) {
     const timeout = err instanceof Error && (err.name === 'TimeoutError' || err.name === 'AbortError');
     logError(timeout ? 'mcp_acts_timeout' : 'mcp_acts_down', err);
@@ -196,7 +197,7 @@ async function actsFetch<T>(path: string, query: Record<string, string | undefin
 // ─── JSON-RPC ────────────────────────────────────────────────────────────────────────────────────────────────────
 
 /** Un singur mesaj: răspunsul pentru o cerere, null pentru o notificare sau un răspuns al clientului (202). */
-async function handleMessage(m: unknown, env: Env, key: string, version: string | null, inBatch: boolean): Promise<{ body: unknown; status: number } | null> {
+async function handleMessage(m: unknown, env: Env, key: string, ip: string | null, version: string | null, inBatch: boolean): Promise<{ body: unknown; status: number } | null> {
   if (!isObject(m) || m.jsonrpc !== '2.0') return { body: fail(isObject(m) && isId(m.id) ? m.id : null, -32600, 'Cerere JSON-RPC invalidă: lipsește jsonrpc: "2.0".'), status: 400 };
   const msg = m as Message;
   if (msg.method === undefined) {
@@ -244,7 +245,7 @@ async function handleMessage(m: unknown, env: Env, key: string, version: string 
         if (err instanceof InvalidParams) return error(-32602, err.message);
         throw err;
       }
-      const ctx: McpContext = { load: (file) => loadAsset(env, file), semantic: (q, n) => semantic(env, key, q, n), acts: actsFetch, today: bucharestToday() };
+      const ctx: McpContext = { load: (file) => loadAsset(env, file), semantic: (q, n) => semantic(env, key, q, n), acts: (path, query) => actsFetch(env, ip, path, query), today: bucharestToday() };
       try {
         const data = await runTool(ctx, name, args);
         // structuredContent e din 2025-06-18; pentru clienții mai vechi ajunge doar textul (același JSON).
@@ -256,7 +257,7 @@ async function handleMessage(m: unknown, env: Env, key: string, version: string 
           logError('mcp_data_unavailable', err);
           return done({ content: [{ type: 'text', text: 'Datele destrajă.ro nu se pot citi acum (nu înseamnă că nu există rezultate). Încearcă din nou peste câteva minute.' }], isError: true });
         }
-        if (err instanceof ActsError) return done({ content: [{ type: 'text', text: 'Serverul actelor (acte.destraja.ro) nu răspunde acum; încearcă din nou peste câteva minute.' }], isError: true });
+        if (err instanceof ActsError) return done({ content: [{ type: 'text', text: 'Serverul actelor nu răspunde acum; încearcă din nou peste câteva minute.' }], isError: true });
         logError('mcp_tool_failed', err);
         return done({ content: [{ type: 'text', text: 'Eroare internă; încearcă din nou.' }], isError: true });
       }
@@ -295,7 +296,8 @@ export async function handleMcp(request: Request, env: Env): Promise<Response> {
   if (accept && !/application\/json|application\/\*|\*\/\*/i.test(accept)) return reply(fail(null, -32600, 'Accept trebuie să includă application/json.'), 406);
   if (!/^application\/json\s*(;|$)/i.test(request.headers.get('content-type') ?? '')) return reply(fail(null, -32600, 'Content-Type trebuie să fie application/json.'), 415);
 
-  const key = rateKey(request.headers.get('cf-connecting-ip'));
+  const ip = request.headers.get('cf-connecting-ip');
+  const key = rateKey(ip);
   if (!(await underLimit(env.MCP_LIMIT, key))) return reply(fail(null, -32000, 'Prea multe cereri de la aceeași adresă; încearcă peste un minut.'), 429, { 'retry-after': '60' });
 
   const raw = await readBody(request);
@@ -320,9 +322,9 @@ export async function handleMcp(request: Request, env: Env): Promise<Response> {
     if (!body.length || body.length > MAX_BATCH) return reply(fail(null, -32600, `Un lot are între 1 și ${MAX_BATCH} mesaje.`), 400);
     // Fiecare mesaj din lot se numără la limită, nu doar cererea HTTP.
     for (let i = 1; i < body.length; i++) if (!(await underLimit(env.MCP_LIMIT, key))) return reply(fail(null, -32000, 'Prea multe cereri de la aceeași adresă; încearcă peste un minut.'), 429, { 'retry-after': '60' });
-    const out = (await Promise.all(body.map((m) => handleMessage(m, env, key, version ?? '2025-03-26', true)))).filter((r) => r !== null).map((r) => r!.body);
+    const out = (await Promise.all(body.map((m) => handleMessage(m, env, key, ip, version ?? '2025-03-26', true)))).filter((r) => r !== null).map((r) => r!.body);
     return out.length ? reply(out) : accepted();
   }
-  const res = await handleMessage(body, env, key, version, false);
+  const res = await handleMessage(body, env, key, ip, version, false);
   return res ? reply(res.body, res.status) : accepted();
 }

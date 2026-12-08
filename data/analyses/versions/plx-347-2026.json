@@ -1,7 +1,7 @@
 {
   "slug": "plx-347-2026",
   "billId": "Pl-x 347/2026",
-  "updatedAt": "2026-11-11T13:34:42.270Z",
+  "updatedAt": "2026-11-27T10:31:51.751Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,15 +13,17 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/300/40/7/pl381.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Anii de mandat ai viceprimarilor se vor număra ca vechime în muncă",
-      "summaryTlDr": "Este o lege tehnică și în mare parte benignă. Pune viceprimarii pe picior de egalitate cu primarii și conducerea consiliilor județene la recunoașterea vechimii. Singura stângăcie reală este trimiterea la Revisal, un registru gândit pentru salariați cu contract de muncă.",
+      "plainTitle": "Anii de viceprimar socotiți vechime în muncă: un drept deja în vigoare",
+      "summaryTlDr": "Măsură benignă de egalizare: viceprimarii primesc aceeași recunoaștere a vechimii ca primarii. Problema e de redactare: art. 152 alin. (9) din Codul administrativ spune deja exact asta din 9 august 2026 (Legea 165/2026), iar trimiterea la Revisal nu se potrivește unui demnitar ales.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -30,13 +32,15 @@
       "source": "cdep.ro",
       "riskScore": 7.3,
       "riskLevel": "red",
-      "plainTitle": "Șterge regulile noi de incompatibilitate din Codul administrativ și iartă retroactiv încălcările din 2026",
-      "summaryTlDr": "Textul extras ca formă adoptată nu are nicio legătură cu vechimea viceprimarilor din titlu: abrogă art. 550 alin. (2)–(6) și declară retroactiv că incompatibilitățile și conflictele de interese apărute între timp «nu constituie» încălcări și nu atrag răspundere. Fie a fost extras documentul greșit, fie inițiativa a fost folosită ca vehicul pentru o exonerare. În ambele cazuri, Art. II ridică o problemă serioasă de stat de drept.",
+      "plainTitle": "Proiectul despre vechimea viceprimarilor a devenit lege care abrogă incompatibilitățile personalului contractual și le iartă retroactiv",
+      "summaryTlDr": "Proiectul a fost înregistrat ca beneficiu de vechime pentru viceprimari, dar a fost adoptat ca text total diferit: abrogă art. 550 alin. (2)-(6) din Codul administrativ și exonerează retroactiv de răspundere pentru incompatibilitățile și conflictele de interese născute sub aceste reguli. Substituirea obiectului și amnistia administrativă generică sunt motivele scorului ridicat.",
       "scores": {
         "agy": 8,
         "claude": 7,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -45,13 +49,15 @@
       "source": "senat.ro",
       "riskScore": 7.7,
       "riskLevel": "red",
-      "plainTitle": "Proiect despre vechimea viceprimarilor, transformat la Senat în iertare pentru incompatibilități și conflicte de interese",
-      "summaryTlDr": "Textul adoptat de Senat nu mai conține nimic despre viceprimari. Abrogă art. 550 alin. (2)-(6) din Codul administrativ și șterge retroactiv incompatibilitățile și conflictele de interese apărute sub Legea 165/2026. Schimbarea completă a obiectului ridică o problemă serioasă de bicameralism, iar exonerarea generală este vagă și nemotivată.",
+      "plainTitle": "Proiectul despre vechimea viceprimarilor a devenit la Senat o lege care șterge reguli de incompatibilitate și iartă retroactiv abaterile",
+      "summaryTlDr": "Un proiect despre vechimea viceprimarilor a fost golit la Senat și umplut cu altceva: Senatul a abrogat regulile de incompatibilitate ale personalului contractual și a dat o absolvire retroactivă de răspundere. Fondul poate avea o justificare, dar calea aleasă ocolește prima cameră și dezbaterea publică, iar iertarea e formulată larg și neclar.",
       "scores": {
-        "agy": 8,
+        "agy": 9,
         "claude": 7,
-        "codex": 8
-      }
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,23 +65,12 @@
       "from": "initiator",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Nu mai e despre viceprimari: acum iartă retroactiv incompatibilități și conflicte de interese",
-      "summary": "Inițial, proiectul recunoștea mandatul de viceprimar ca vechime în muncă. Acum abrogă art. 550 alin. (2)–(6) din Codul administrativ și iartă retroactiv incompatibilitățile și conflictele de interese apărute de la Legea 165/2026, fără justificare în expunerea de motive.",
+      "headline": "Proiectul despre viceprimari a devenit abrogarea unor incompatibilități, cu iertare retroactivă",
+      "summary": "Inițial, proiectul dădea viceprimarilor vechime în muncă pentru mandat. Acum abrogă art. 550 alin. (2)-(6) din Codul administrativ și declară retroactiv că incompatibilitățile și conflictele de interese apărute după Legea 165/2026 nu atrag răspundere.",
       "changes": [
         {
-          "title": "Iertare retroactivă pentru incompatibilități și conflicte de interese",
-          "text": "Art. II prevede că situațiile apărute între intrarea în vigoare a Legii 165/2026 și a noii legi nu constituie incompatibilitate sau conflict de interese și nu atrag răspundere juridică.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. II",
-          "before": null,
-          "after": "ar fi fost de natură să genereze o stare de incompatibilitate sau un conflict de interese, după caz, nu constituie incompatibilități sau conflict de interese, după caz, și nu atrag răspunderea juridică aferentă acestora.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Se abrogă reguli din art. 550 al Codului administrativ",
-          "text": "Art. I abrogă art. 550 alin. (2)–(6), care, după art. II, priveau incompatibilități și conflicte de interese. Textul abrogat nu e în extras, deci nu se poate verifica ce reguli dispar.",
+          "title": "Dispar reguli de incompatibilitate din Codul administrativ",
+          "text": "Art. I abrogă art. 550 alin. (2)-(6) (incompatibilități și conflicte de interese, în forma Legii 165/2026). Rămân doar declarațiile de avere și interese și constatarea prin Legea 176/2010.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. I",
@@ -85,19 +80,30 @@
           "afterAbsent": false
         },
         {
-          "title": "Dispare vechimea în muncă pentru viceprimari",
-          "text": "Inițial, noul alin. (9) al art. 152 făcea ca mandatul de viceprimar să conteze ca vechime în muncă și în specialitate. Forma adoptată de cameră nu mai conține această prevedere.",
+          "title": "Iertare retroactivă pentru incompatibilități și conflicte de interese",
+          "text": "Art. II spune că situațiile apărute între Legea 165/2026 și noua lege nu mai sunt incompatibilități sau conflicte de interese și nu atrag răspundere. Nu precizează ce fel de răspundere.",
           "effect": "mai_rau",
           "major": true,
+          "article": "art. II",
+          "before": null,
+          "after": "ar fi fost de natură să genereze o stare de incompatibilitate sau un conflict de interese, după caz, nu constituie incompatibilități sau conflict de interese, după caz, și nu atrag răspunderea juridică aferentă acestora.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Scoasă vechimea în muncă pentru mandatul de viceprimar",
+          "text": "Noul alin. (9) din art. 152 a fost scos. Vechimea viceprimarilor e deja prevăzută de alin. (9) introdus prin Legea 165/2026, așa că dispar doar dublarea și înregistrarea neclară în Revisal.",
+          "effect": "neutru",
+          "major": false,
           "article": "art. 152 alin. (9)",
-          "before": "(9) Durata mandatului viceprimarului constituie vechime în muncă și în specialitatea studiilor absolvite, în aceleași condiții ca pentru primari, președinți și vicepreședinți de consilii județene",
+          "before": "Durata mandatului viceprimarului constituie vechime în muncă și în specialitatea studiilor absolvite, în aceleași condiții ca pentru primari, președinți și vicepreședinți de consilii județene, și se înregistrează în Registrul general de evidență a salariaților (Revisal), conform legii.",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
         },
         {
-          "title": "Legea are alt obiect decât cel anunțat",
-          "text": "Titlul trece de la completarea art. 152 la abrogarea unor dispoziții din Codul administrativ; expunerea de motive nu explică abrogarea sau exonerarea.",
+          "title": "Legea are acum alt obiect decât cel anunțat",
+          "text": "Titlul nu mai privește completarea art. 152 (vechimea viceprimarilor), ci abrogarea unor dispoziții din Codul administrativ. Expunerea de motive nu justifică noua soluție.",
           "effect": "mai_rau",
           "major": false,
           "article": null,
@@ -110,31 +116,41 @@
       "remaining": {
         "problems": [
           {
-            "text": "Exonerare retroactivă de răspundere pentru incompatibilități și conflicte de interese dintr-o perioadă dată",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Neclar ce acoperă «răspunderea juridică aferentă»: procese în curs, hotărâri definitive, nulitatea actelor",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Abrogă reguli de incompatibilitate din art. 550, fără nicio justificare în expunerea de motive",
+            "text": "Abrogă regulile de incompatibilitate și conflict de interese din art. 550 alin. (2)-(6)",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Obiectul legii adoptate diferă complet de inițiativă și de expunerea de motive",
+            "text": "Exonerează retroactiv incompatibilitățile și conflictele de interese apărute după Legea 165/2026",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Nu precizează ce răspundere înlătură: disciplinară, administrativă, civilă sau penală",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Evaluările ANI și procedurile disciplinare în curs pe acea perioadă își pierd temeiul",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Textul adoptat nu are legătură cu obiectul înregistrat și expunerea de motive",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Exonerarea e limitată la perioada dintre cele două legi, nu e generală",
+            "text": "Păstrează obligația declarațiilor de avere și de interese și constatarea prin Legea 176/2010",
             "major": false,
-            "article": "art. II"
+            "article": "art. I"
+          },
+          {
+            "text": "Nu mai dublează vechimea viceprimarilor și nu mai cere înregistrarea neclară în Revisal",
+            "major": false,
+            "article": "art. 152"
           }
         ],
         "partial": false
@@ -146,53 +162,59 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:34:19.768Z"
+      "basis": {
+        "a": "62e830216b8febc5",
+        "b": "f746586e6b0db690",
+        "findings": "0d7183f0db48e1f3",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:41:09.432Z"
     },
     {
       "from": "camera",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Între Cameră și Senat textul e identic ca fond; rămâne exonerarea retroactivă pentru incompatibilități",
-      "summary": "Forma adoptată de senat are aceleași reguli ca cea a camerei; s-au schimbat doar numele camerei și formulări tehnice. Rămâne exonerarea retroactivă pentru incompatibilitățile și conflictele de interese din perioada Legii 165/2026.",
+      "headline": "Același text: abrogarea art. 550 alin. (2)-(6) și iertarea retroactivă a incompatibilităților rămân",
+      "summary": "Între forma adoptată de cameră și cea adoptată de senat diferă doar redactarea și semnăturile. Rămân abrogarea regulilor de incompatibilitate din art. 550 alin. (2)-(6) și iertarea retroactivă, fără limite clare, a celor aflați în incompatibilitate sau conflict de interese.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Iartă retroactiv incompatibilitățile și conflictele de interese din perioada Legii 165/2026",
+            "text": "Măsura inițială privind vechimea viceprimarilor a dispărut; legea reglementează altceva decât s-a propus",
             "major": true,
-            "article": "art. II"
+            "article": null
           },
           {
-            "text": "Nu precizează ce răspundere dispare și ce devin sancțiunile sau rapoartele deja emise",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Abrogă art. 550 alin. (2)-(6) fără ca textul să arate ce reguli elimină",
+            "text": "Abrogă art. 550 alin. (2)-(6) fără motivare sau notă de impact",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Formula „ar fi fost de natură să genereze” nu dă criterii de aplicare",
-            "major": false,
+            "text": "Iartă retroactiv incompatibilitățile și conflictele de interese apărute sub Legea 165/2026",
+            "major": true,
             "article": "art. II"
           },
           {
-            "text": "Titlul și conținutul nu mai corespund inițiativei despre vechimea viceprimarilor (art. 152)",
-            "major": false,
-            "article": null
+            "text": "Nu precizează ce răspundere înlătură, nici efectul asupra infracțiunii din art. 301 Cod penal",
+            "major": true,
+            "article": "art. II"
           },
           {
-            "text": "Art. 550 modificat și apoi abrogat parțial în câteva luni: previzibilitate slabă",
+            "text": "Nu spune ce devin rapoartele ANI, procedurile disciplinare în curs și hotărârile definitive",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Alineatele abrogate fuseseră modificate prin Legea 165/2026 doar cu câteva luni înainte",
             "major": false,
             "article": "art. I"
           }
         ],
         "good": [
           {
-            "text": "Perioada acoperită de exonerare e delimitată clar între două date de intrare în vigoare",
+            "text": "Declarațiile de avere și de interese din art. 550 alin. (1) rămân obligatorii",
             "major": false,
-            "article": "art. II"
+            "article": "art. I"
           }
         ],
         "partial": false
@@ -204,7 +226,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:34:42.270Z"
+      "basis": {
+        "a": "f746586e6b0db690",
+        "b": "ea23114f4574c938",
+        "findings": "5c8d7a2497f67cd1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:41:41.101Z"
     }
   ]
 }

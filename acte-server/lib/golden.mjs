@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
+import { statusProblems } from './status.mjs';
 
 const INDEX_KINDS = ['lege', 'oug', 'og', 'hg', 'decret-lege', 'cod', 'decizie-ccr', 'decizie-iccj', 'decizie-iccj-ril', 'decizie-iccj-hp', 'ordin'];
 
@@ -113,6 +114,24 @@ export function runGolden(db, golden) {
       if (bad.length) throw new Error(`acte indexabile de alt tip: ${bad.map((b) => `${b.kind} ${b.n}`).join(', ')}`);
       const noText = db.prepare('SELECT count(*) AS n FROM acts WHERE indexable = 1 AND has_text = 0').get().n;
       if (noText) throw new Error(`${noText} acte indexabile fără text`);
+      return;
+    }
+    if (ch.rule === 'status_values') {
+      // Stările din contract (§3.3–§3.4, v1.6), aceeași verificare ca la activare (lib/status.mjs).
+      const bad = statusProblems(db, 3);
+      if (bad.length) throw new Error(bad.join('; '));
+      return;
+    }
+    if (ch.rule === 'unique_act_key') {
+      // Un singur act pe (tip, număr, an, emitent); codurile pe (numele codului, an, emitent). Excepțiile listate sunt
+      // acte distincte care chiar au aceeași cheie. La fel ca bin/acte-golden.mjs din monitorul-oficial.
+      const kinds = ch.kinds ?? ['lege', 'oug', 'og', 'hg', 'decret', 'decret-lege', 'cod'];
+      const allowed = new Set((ch.exceptions ?? []).map((e) => [...e.slugs].sort().join('|')));
+      const rows = db.prepare(`SELECT kind, COALESCE(number_norm, CASE WHEN kind = 'cod' THEN code_name END) AS n, year, COALESCE(issuer_key, '') AS i,
+          group_concat(slug, '|') AS s, count(*) AS c FROM acts WHERE kind IN (${kinds.map(() => '?').join(',')}) AND year IS NOT NULL
+          AND (number_norm IS NOT NULL OR (kind = 'cod' AND code_name IS NOT NULL)) GROUP BY 1, 2, 3, 4 HAVING c > 1`).all(...kinds);
+      const bad = rows.filter((r) => !allowed.has(r.s.split('|').sort().join('|')));
+      if (bad.length) throw new Error(`${bad.length} chei folosite de mai multe acte: ${bad.slice(0, 5).map((r) => `${r.kind} ${r.n}/${r.year} [${r.s}]`).join('; ')}`);
       return;
     }
     throw new Error(`verificare necunoscută: ${JSON.stringify(ch).slice(0, 80)}`);

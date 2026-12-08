@@ -31,6 +31,13 @@ function resultOf(g, a, match) {
   };
 }
 
+function statusJson(g, act) {
+  const v = g.statusView(act);
+  if (!v) return { value: 'necunoscut', source: null, by: null, from: null, confirmed: false };
+  if (v.follows) return { value: 'urmeaza_ordonanta', source: act.status_source === 'decree' ? 'decree' : 'ordinance', by: actRef(v.follows), from: act.status_from, confirmed: true, ordinance_status: v.inner || 'necunoscut' };
+  return { value: v.value, source: act.status_source, by: act.status_by ? actRef(g.byId(act.status_by)) : null, from: act.status_from, confirmed: true };
+}
+
 /** Căutarea din §10.1. params: { q, tip, de_la, pana_la, toate, limit } (șiruri, din query). */
 export function search(g, params) {
   const q = String(params.q || '').trim();
@@ -200,10 +207,9 @@ export function actJson(g, act, params = {}) {
     act: {
       act_id: act.slug, cite: act.cite, title: act.title, kind: act.kind, kind_label: act.kind_label, issuers: act.issuers, number: nums, year: act.year,
       act_date: act.act_date, mo: mo(act), in_force_from: act.in_force_from, in_force_source: act.in_force_source,
-      // Doar starea pe care o susține o relație confirmată (contract §3.4); altfel „necunoscut”.
-      status: g.statusShown(act)
-        ? { value: act.status, source: act.status_source, by: act.status_by ? actRef(g.byId(act.status_by)) : null, from: act.status_from, confirmed: true }
-        : { value: 'necunoscut', source: null, by: null, from: null, confirmed: false },
+      // Doar starea pe care pagina o poate afirma (contract §3.4, v1.6); altfel „necunoscut”. O lege de aprobare dă
+      // „urmeaza_ordonanta”, cu ordonanța în `by` și starea ei (după regulile ordonanței) în `ordinance_status`.
+      status: statusJson(g, act),
       contested: g.contested.acts.has(act.slug),
       portal_ids: g.portalIds(act.id), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, url: actUrl(act), text_policy: act.text_policy,
       indexable: robotsFor(act).startsWith('index'), code_name: act.code_name, code_of: act.code_of ? actRef(g.byId(act.code_of)) : null, flags: act.flags,

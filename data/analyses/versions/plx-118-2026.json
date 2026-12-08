@@ -1,37 +1,46 @@
 {
   "slug": "plx-118-2026",
   "billId": "PL-x 118/2026",
-  "updatedAt": "2026-10-29T12:40:35.726Z",
+  "updatedAt": "2026-12-02T12:21:19.619Z",
+  "plan": [
+    "initiator",
+    "senat",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L568FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Prime din profit pentru angajați, fără contribuții la pensie și sănătate",
-      "summaryTlDr": "Ideea e bună, dar construcția e șubredă. Legea deschide un canal de plată cu impozit de 10% și fără CAS, CASS și CAM, nu pune plafon pe angajat și nu estimează costul pentru bugetul de pensii. În practică exclude microîntreprinderile și IMM-urile neauditate, iar greșelile de redactare trebuie corectate înainte de vot.",
+      "plainTitle": "Bani din profit pentru angajați, fără CAS, CASS și CAM",
+      "summaryTlDr": "Ideea e bună pentru salariați, dar e construită cu găuri. Suma din profit scapă de toate contribuțiile, fără plafon pe angajat, și poate înlocui prime sau dividende. Cerința de bilanț auditat lasă pe dinafară majoritatea IMM-urilor, iar nimeni n-a calculat cât pierde bugetul de pensii.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
+        "agy": 6,
+        "claude": 6,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/10/8/se103.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Bonus din profitul firmei pentru angajați, fără contribuții la pensie și sănătate",
-      "summaryTlDr": "Ideea, ca angajații să primească o parte din profit, e bună, dar textul are găuri. Scutirea de CAS, CASS și CAM nu are plafon pe angajat și nu obligă firma să includă toți salariații, așa că poate deveni un bonus fiscal pentru manageri și rudele patronilor, plătit din bugetul de pensii și din cel de sănătate.",
+      "plainTitle": "Bani din profit pentru angajați, fără contribuții la pensie și sănătate",
+      "summaryTlDr": "Ideea de a împărți profitul cu angajații e bună, dar textul are scăpări serioase. Abrogă general contribuțiile pe orice participare la profit, nu are plafon pe angajat și nu dă nicio cifră despre gaura din bugetele de pensii și sănătate. Câștigă mai ales firmele mari, auditate, și angajații bine plătiți.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 5,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -40,13 +49,15 @@
       "source": "cdep.ro",
       "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Primă din profitul firmei pentru angajați, cu 10% impozit și fără CAS/CASS",
-      "summaryTlDr": "Pentru salariați e un stimulent real, dar textul are greșeli de trimitere și o portiță fiscală. Angajatul care deține o singură acțiune e exclus, în timp ce rudele patronului pot scoate profitul cu 10% impozit și fără contribuții, în locul dividendelor.",
+      "plainTitle": "Bonus din profit pentru angajați, impozitat cu 10% și fără contribuții sociale",
+      "summaryTlDr": "Ideea de a-i lăsa pe angajați să câștige din profitul firmei e sănătoasă. Textul are însă o problemă: abrogă în bloc contribuțiile pentru orice participare la profit, nu doar pentru cea nouă. Vine și fără fișă financiară, cu trimiteri greșite și cu un regim fiscal care permite mutarea bonusurilor salariale într-o zonă aproape neimpozitată.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 5,
-        "codex": 6
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -54,85 +65,85 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără nicio schimbare de fond",
-      "summary": "Senatul nu a votat modificări: proiectul s-a considerat adoptat tacit, în forma inițială. Diferențele sunt doar de redactare (antet, diacritice, formula finală), așa că scutirea de contribuții și riscurile ei rămân aceleași.",
+      "headline": "Senatul a adoptat tacit forma inițială: textul nu s-a schimbat pe fond",
+      "summary": "Senatul a adoptat proiectul tacit, prin depășirea termenului, în forma inițiatorului. Diferă doar antetul, formula finală și greșeli de scanare. Rămân aceleași probleme: audit obligatoriu, excluderea oricărui acționar și lipsa unui plafon pe angajat.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Sumele scapă de CAS, CASS și CAM; pierd bugetul de pensii și FNUASS",
+            "text": "Abrogările scot participarea la profit din CAS, CASS și CAM la toți angajatorii",
             "major": true,
-            "article": "art. I pct. 5–9 (art. 139, 142, 155, 157, 220⁴)"
+            "article": "art. I pct. 3, 5, 8, 9"
           },
           {
-            "text": "Fără CAS, sumele nu aduc stagiu de cotizare și nici puncte de pensie",
+            "text": "Microîntreprinderile sunt excluse; tratamentul participării acordate de ele rămâne neclar",
             "major": true,
-            "article": "art. 142 lit. z³)"
+            "article": "art. 25¹ alin. (1)"
           },
           {
-            "text": "Părți din salariu sau prime pot fi mutate în participare, fără contribuții",
-            "major": true,
-            "article": "art. 25¹"
-          },
-          {
-            "text": "Fără plafon pe angajat și fără obligația de a include toți salariații",
-            "major": true,
-            "article": "art. 25¹ alin. (4)"
-          },
-          {
-            "text": "Criteriile le stabilește conducerea, fără sindicat; sumele pot ajunge la câțiva directori",
-            "major": true,
-            "article": "art. 25¹ alin. (5)"
-          },
-          {
-            "text": "Rudele asociaților, angajate cu CIM, nu sunt excluse; profitul poate ocoli dividendele",
-            "major": true,
-            "article": "art. 25¹ alin. (3) lit. c)"
-          },
-          {
-            "text": "O singură acțiune deținută în ultimii 5 ani exclude angajatul",
-            "major": true,
-            "article": "art. 25¹ alin. (3) lit. c)"
-          },
-          {
-            "text": "Cerința de 12 luni consecutive poate exclude angajații întorși din concedii",
-            "major": true,
-            "article": "art. 25¹ alin. (3) lit. c)"
-          },
-          {
-            "text": "Cere situații financiare auditate; IMM-urile fără audit ar plăti audit special",
+            "text": "Profit din situații auditate: IMM-urile fără audit obligatoriu ar trebui să plătească unul",
             "major": true,
             "article": "art. 25¹ alin. (2)"
           },
           {
-            "text": "Microîntreprinderile sunt excluse; facilitatea e doar pentru plătitorii de impozit pe profit",
-            "major": true,
-            "article": "art. 25¹ alin. (1)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Angajații primesc mai mult net: doar impozit de 10%, fără contribuții",
-            "major": true,
-            "article": "art. 114 alin. (2) lit. n)"
-          },
-          {
-            "text": "Plafon total de 15% din profitul brut al anului precedent",
-            "major": true,
-            "article": "art. 25¹ alin. (4)"
-          },
-          {
-            "text": "Doar firmele cu profit și fără datorii fiscale scadente pot acorda participarea",
-            "major": true,
-            "article": "art. 25¹ alin. (3) lit. a) și b)"
-          },
-          {
-            "text": "Asociații, acționarii și administratorii nu pot primi participarea la profit",
+            "text": "Exclude fără prag orice acționar din ultimii 5 ani, chiar cu o acțiune",
             "major": true,
             "article": "art. 25¹ alin. (3) lit. c)"
           },
           {
-            "text": "Sumele acordate peste limite sunt tratate ca salarii, cu tot regimul fiscal",
+            "text": "Niciun plafon pe angajat; conducerea poate da cei 15% câtorva directori",
+            "major": true,
+            "article": "art. 25¹ alin. (5)"
+          },
+          {
+            "text": "Fără CAS pe aceste sume, ele nu se adună la pensia angajatului",
+            "major": true,
+            "article": "art. I pct. 6 (art. 142 lit. z³)"
+          },
+          {
+            "text": "Deductibilitatea prezentată ca noutate există deja la art. 25 alin. (2)",
+            "major": false,
+            "article": "art. I pct. 1; art. 25¹ alin. (6)"
+          },
+          {
+            "text": "Litera n) adăugată la art. 25 alin. (1), care nu are litere",
+            "major": false,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Ghilimelele se închid după alin. (3), deci alin. (4)-(8) par în afara art. 25¹",
+            "major": false,
+            "article": "art. 25¹"
+          }
+        ],
+        "good": [
+          {
+            "text": "Angajatul încasează circa 900 din 1.000 lei, față de 585 ca salariu",
+            "major": true,
+            "article": "art. I pct. 3-9"
+          },
+          {
+            "text": "Angajatorul nu mai plătește CAM de 2,25% pe participarea la profit",
+            "major": true,
+            "article": "art. I pct. 9"
+          },
+          {
+            "text": "Plafon total de 15% din profitul brut al exercițiului precedent",
+            "major": true,
+            "article": "art. 25¹ alin. (1), (4)"
+          },
+          {
+            "text": "Condiții clare: profit, datorii fiscale plătite, minimum 12 luni vechime",
+            "major": true,
+            "article": "art. 25¹ alin. (3)"
+          },
+          {
+            "text": "Administratorii și asociații sunt excluși, deci proprietarii nu-și pot plăti bani fără contribuții",
+            "major": true,
+            "article": "art. 25¹ alin. (3) lit. c)"
+          },
+          {
+            "text": "Sumele acordate peste limite sau fără condiții se impozitează ca salarii",
             "major": true,
             "article": "art. 25¹ alin. (8)"
           },
@@ -142,202 +153,203 @@
             "article": "art. 25¹ alin. (7)"
           },
           {
-            "text": "Normele trebuie să arate cum se justifică criteriile obiective și cum se controlează",
+            "text": "Norme metodologice în 60 de zile, inclusiv reguli de control fiscal",
             "major": false,
             "article": "art. II alin. (2)"
-          },
-          {
-            "text": "Se aplică doar profiturilor din exerciții încheiate după intrarea în vigoare",
-            "major": false,
-            "article": "art. II alin. (1)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 18,
-        "removed": 20,
-        "same": 0.49
+        "added": 8,
+        "removed": 10,
+        "same": 0.8
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:37:18.984Z"
+      "schema": 4,
+      "basis": {
+        "a": "0d6997e49aaaa3e9",
+        "b": "4f9c45c53ab1747f",
+        "findings": "c889d57f16285992",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:19:32.290Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Acum fiecare angajat poate primi cel mult salariul net pe 12 luni, iar salariul de bază trebuie păstrat",
-      "summary": "Camera a pus un plafon pe angajat, a legat facilitatea de păstrarea salariului de bază, a cerut 24 de luni vechime și a exclus firmele de stat. Riscul de abuz scade, dar banii rămân fără CAS și CASS: bugetele pierd, iar angajatul nu strânge puncte de pensie pe ei.",
+      "headline": "Participarea la profit primește plafon pe angajat și interdicția de a reduce salariul de bază",
+      "summary": "Acum fiecare angajat poate primi cel mult cât salariul net pe 12 luni, salariul de bază nu poate fi redus, vechimea cerută crește la 24 de luni, iar firmele de stat sunt excluse. Apar însă plăți pe situații interimare și o trimitere greșită la plafon.",
       "changes": [
         {
-          "title": "Plafon per angajat: salariul net din ultimele 12 luni",
-          "text": "Art. 25² alin. (10)-(11): fiecare angajat poate primi cel mult veniturile salariale nete încasate de la același angajator în ultimele 12 luni. Inițial exista doar plafonul total de 15% din profit.",
+          "title": "Plafon de participare la profit pentru fiecare angajat",
+          "text": "Inițial nu exista limită pe angajat. Acum suma nu poate depăși veniturile salariale nete din ultimele 12 luni (art. 25² alin. (10)-(11)), deci nu mai poate merge toată la câțiva directori.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 25² alin. (10)",
           "before": null,
-          "after": "Cuantumul venitului din participarea la profit acordat unui angajat beneficiar nu poate depăși, pe an financiar, totalul veniturilor salariale nete încasate de acesta de la același angajator în ultimele 12 luni anterioare lunii în care se efectuează plata.",
+          "after": "(10) Cuantumul venitului din participarea la profit acordat unui angajat beneficiar nu poate depăși, pe an financiar, totalul veniturilor salariale nete încasate de acesta de la același angajator în ultimele 12 luni anterioare lunii în care se efectuează plata.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Salariul de bază trebuie păstrat tot anul",
-          "text": "Art. 25² alin. (9) condiționează facilitatea de păstrarea salariului de bază brut al fiecărui beneficiar pe tot anul. Inițial, firma putea înlocui o parte din salariu cu participare fără contribuții.",
+          "title": "Salariul de bază nu poate fi redus în schimb",
+          "text": "Acum facilitatea e condiționată de menținerea salariului de bază brut pe tot anul. Acționarii, asociații și administratorii salariați sunt excluși, iar sumele lor se reîncadrează ca salarii (art. 25² alin. (9)).",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 25² alin. (9)",
           "before": null,
-          "after": "este condiționată de menținerea, pentru fiecare angajat beneficiar, a salariului de bază brut lunar prevăzut în contractul individual de muncă aflat în plată la data acordării, pe durata întregului an financiar care face obiectul realizării profitului brut",
+          "after": "(9) Acordarea veniturilor din participarea la profit potrivit prezentului articol este condiționată de menținerea, pentru fiecare angajat beneficiar, a salariului de bază brut lunar prevăzut în contractul individual de muncă aflat în plată la data acordării",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Vechime cerută: 24 de luni în loc de 12",
-          "text": "Art. 25² alin. (3) lit. c): primesc doar angajații cu minimum 24 de luni vechime neîntreruptă, nu 12. Se numără și perioadele de dinainte de un transfer, o fuziune sau o divizare.",
+          "title": "Vechime minimă crescută de la 12 la 24 luni",
+          "text": "Angajatul trebuie să aibă acum 24 de luni de vechime neîntreruptă, nu 12. Se recunoaște vechimea din transferuri de întreprindere, fuziuni sau divizări (art. 25² alin. (3) lit. c)). Mai puțini angajați noi beneficiază.",
           "effect": "neutru",
           "major": true,
           "article": "art. 25² alin. (3) lit. c)",
-          "before": "angajatul beneficiar a lucrat efectiv în cadrul contribuabilului cel puțin 12 luni consecutive la data acordării venitului",
-          "after": "angajatul beneficiar a avut un raport de muncă cu același angajator și o vechime neîntreruptă de minimum 24 de luni, calculată la data efectuării plății",
+          "before": "c) angajatul beneficiar a lucrat efectiv în cadrul contribuabilului cel puțin 12 luni consecutive la data acordării venitului",
+          "after": "c) angajatul beneficiar a avut un raport de muncă cu același angajator și o vechime neîntreruptă de minimum 24 de luni, calculată la data efectuării plății",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Participarea poate fi plătită și în cursul anului",
-          "text": "Art. II alin. (2): participarea poate fi plătită în timpul anului, pe baza situațiilor financiare interimare. Dacă la final depășește plafonul, diferența se recuperează sau se reîncadrează fiscal.",
-          "effect": "neutru",
+          "title": "Plăți în cursul anului pe situații interimare",
+          "text": "Acum sumele pot fi plătite în cursul anului, pe baza situațiilor interimare, cu regularizare și recuperare ulterioară. Dispare termenul de 60 de zile pentru normele Ministerului Finanțelor (art. II alin. (2)).",
+          "effect": "mai_rau",
           "major": true,
           "article": "art. II alin. (2)",
-          "before": null,
-          "after": "Veniturile prevăzute la alin. (1) pot fi acordate și în cursul exercițiului financiar, în baza situațiilor financiare interimare",
-          "beforeAbsent": true,
+          "before": "(2) În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Ministerul Finanțelor va elabora norme metodologice pentru aplicarea dispozițiilor privind participarea angajaților la profit, care vor stabili:",
+          "after": "(2) Veniturile prevăzute la alin. (1) pot fi acordate și în cursul exercițiului financiar, în baza situațiilor financiare interimare întocmite potrivit art. 28 alin. (10) din Legea contabilității nr. 82/1991, republicată, cu modificările și completările ulterioare",
+          "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Companiile și regiile de stat nu pot folosi facilitatea",
-          "text": "Art. III exclude companiile cu capital majoritar de stat și regiile autonome. Bugetul pierde mai puțin, dar angajații acestor firme nu au acces la facilitate.",
-          "effect": "mai_bine",
+          "title": "Companiile și instituțiile statului excluse din facilitate",
+          "text": "Art. III nou interzice facilitatea pentru companiile cu capital majoritar de stat, regii autonome, agenții și autorități. Participarea la profit pe care o acordă acestea rămâne fără regim clar.",
+          "effect": "neutru",
           "major": true,
           "article": "art. III",
           "before": null,
-          "after": "Companiile cu capital majoritar de stat, precum și regiile autonome, agențiile și autoritățile statului nu vor folosi facilitatea prevăzută la art. 25²",
+          "after": "Art. III. – Companiile cu capital majoritar de stat, precum și regiile autonome, agențiile și autoritățile statului nu vor folosi facilitatea prevăzută la art. 25² din Legea nr. 227/2015 privind Codul fiscal",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Dispare termenul de 60 de zile pentru norme",
-          "text": "Inițial, Ministerul Finanțelor avea 60 de zile să stabilească prin norme criteriile, documentele și controlul. Acum legea trimite la norme, dar nu spune cine le face și până când.",
+          "title": "Trimitere greșită la alineatul cu plafonul",
+          "text": "Noul alin. (12) trimite la plafonul de la alin. (11), dar plafonul e la alin. (10). Alin. (11) conține doar definiția venitului net.",
           "effect": "mai_rau",
           "major": false,
-          "article": "art. II alin. (2)",
-          "before": "În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Ministerul Finanțelor va elabora norme metodologice pentru aplicarea dispozițiilor privind participarea angajaților la profit",
-          "after": "diferența se recuperează sau se reîncadrează fiscal, după caz, potrivit normelor metodologice.",
-          "beforeAbsent": false,
+          "article": "art. 25² alin. (12)",
+          "before": null,
+          "after": "(12) Sumele care exced plafonul prevăzut la alin. (11) se reîncadrează fiscal și se supun regimului fiscal aplicabil veniturilor din salarii și asimilate salariilor.",
+          "beforeAbsent": true,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Sumele nu plătesc CAS, CASS și CAM; bugetele de pensii și sănătate pierd",
+            "text": "Participarea la profit e scoasă general din salarii și din baza contribuțiilor",
             "major": true,
-            "article": "art. 139, 142, 155, 157, 220⁴"
+            "article": "art. I pct. 3, 6, 9, 10"
           },
           {
-            "text": "Angajatul nu acumulează stagiu de cotizare și puncte de pensie pe acești bani",
-            "major": true,
-            "article": "art. 142 lit. y¹)"
-          },
-          {
-            "text": "Conducerea decide repartizarea, fără sindicat și fără obligația de a include toți angajații",
-            "major": true,
-            "article": "art. 25² alin. (5)"
-          },
-          {
-            "text": "Rudele asociaților angajate cu CIM nu sunt excluse; profitul poate ieși cu 10%",
-            "major": true,
-            "article": "art. 25² alin. (3) lit. c)"
-          },
-          {
-            "text": "Un angajat cu o singură acțiune pierde dreptul timp de 5 ani",
-            "major": true,
-            "article": "art. 25² alin. (3) lit. c)"
-          },
-          {
-            "text": "Plățile din cursul anului pot fi recuperate dacă depășesc plafonul anual",
-            "major": true,
-            "article": "art. II alin. (2)"
-          },
-          {
-            "text": "Plafonul legat de salariu le permite celor mai bine plătiți sume mai mari",
-            "major": false,
-            "article": "art. 25² alin. (10)"
-          },
-          {
-            "text": "Deductibilitatea prezentată ca noutate există deja pentru salarii; câștigul real e scutirea",
-            "major": false,
-            "article": "art. 25² alin. (6)"
-          },
-          {
-            "text": "Normele metodologice invocate nu au termen și nici instituție responsabilă",
-            "major": false,
-            "article": "art. II alin. (2)"
-          },
-          {
-            "text": "Alin. (12) trimite greșit la alin. (11); plafonul e la alin. (10)",
-            "major": false,
-            "article": "art. 25² alin. (12)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Fiecare angajat poate primi cel mult salariul net din ultimele 12 luni",
-            "major": true,
-            "article": "art. 25² alin. (10)"
-          },
-          {
-            "text": "Salariul de bază trebuie păstrat, nu poate fi înlocuit cu participare",
-            "major": true,
-            "article": "art. 25² alin. (9)"
-          },
-          {
-            "text": "Totalul pentru toți angajații e limitat la 15% din profitul anului precedent",
-            "major": true,
-            "article": "art. 25² alin. (4)"
-          },
-          {
-            "text": "Angajatul primește mai mult net: 9.000 lei din 10.000, față de circa 5.850",
-            "major": true,
-            "article": "art. 114 alin. (2) lit. m³), art. 115"
-          },
-          {
-            "text": "Acționarii, asociații și administratorii sunt excluși, chiar dacă sunt salariați",
-            "major": true,
-            "article": "art. 25² alin. (3) lit. c), alin. (9)"
-          },
-          {
-            "text": "Sumele acordate peste limite se impozitează ca salarii",
-            "major": true,
-            "article": "art. 25² alin. (8)"
-          },
-          {
-            "text": "Facilitatea cere profit din situații auditate și obligații fiscale la zi",
-            "major": true,
-            "article": "art. 25² alin. (2)-(3)"
-          },
-          {
-            "text": "Vechimea de la angajatorul anterior contează la transfer, fuziune sau divizare",
-            "major": true,
-            "article": "art. 25² alin. (3) lit. c)"
-          },
-          {
-            "text": "Firmele și regiile de stat nu pot folosi facilitatea, deci bugetul pierde mai puțin",
+            "text": "Participarea acordată la firmele de stat rămâne fără regim fiscal clar",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Firma trebuie să țină evidență separată și documente justificative",
+            "text": "Doar impozit 10%, fără CAS, CASS și CAM: stimulent să transformi bonusurile",
+            "major": true,
+            "article": "art. I pct. 5, 7, 8"
+          },
+          {
+            "text": "Plafonul permite aproape dublarea venitului net fără contribuții sociale",
+            "major": true,
+            "article": "art. 25² alin. (10)"
+          },
+          {
+            "text": "Sumele primite nu aduc stagiu de cotizare pentru pensie",
+            "major": true,
+            "article": "art. 142 lit. y¹)"
+          },
+          {
+            "text": "Microîntreprinderile, adică majoritatea IMM-urilor, sunt excluse",
+            "major": true,
+            "article": "art. 25² alin. (1)"
+          },
+          {
+            "text": "Cerința de situații auditate exclude practic firmele mici fără audit",
+            "major": true,
+            "article": "art. 25² alin. (2)"
+          },
+          {
+            "text": "Plățile pe situații interimare contrazic cerința de situații anuale auditate",
+            "major": false,
+            "article": "art. II alin. (2)"
+          },
+          {
+            "text": "Profitul se ia din exercițiul precedent, dar condiția cere profit în anul acordării",
+            "major": false,
+            "article": "art. 25² alin. (1), (3)"
+          },
+          {
+            "text": "Alin. (12) trimite greșit la alin. (11) în loc de alin. (10)",
+            "major": false,
+            "article": "art. 25² alin. (12)"
+          },
+          {
+            "text": "Nu există termen pentru normele metodologice la care trimite legea",
+            "major": false,
+            "article": "art. II alin. (2)"
+          },
+          {
+            "text": "Deductibilitatea prezentată ca noutate exista deja",
+            "major": false,
+            "article": "art. 25² alin. (6)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Plafon individual: suma nu poate merge doar la câțiva angajați",
+            "major": true,
+            "article": "art. 25² alin. (10)"
+          },
+          {
+            "text": "Salariul de bază nu poate fi redus în schimbul participării",
+            "major": true,
+            "article": "art. 25² alin. (9)"
+          },
+          {
+            "text": "Acționarii, asociații și administratorii nu pot beneficia",
+            "major": true,
+            "article": "art. 25² alin. (3) lit. c), alin. (9)"
+          },
+          {
+            "text": "Sumele peste limite sunt impozitate ca salarii",
+            "major": true,
+            "article": "art. 25² alin. (8)"
+          },
+          {
+            "text": "Angajații plătesc impozit de 10% în loc de contribuții salariale",
+            "major": true,
+            "article": "art. 115 alin. (1) lit. a)"
+          },
+          {
+            "text": "Vechimea se păstrează la transfer, fuziune sau divizare",
+            "major": false,
+            "article": "art. 25² alin. (3) lit. c)"
+          },
+          {
+            "text": "Facilitatea cere obligațiile fiscale plătite la zi",
+            "major": false,
+            "article": "art. 25² alin. (3) lit. b)"
+          },
+          {
+            "text": "Evidența separată a sumelor și documente justificative sunt obligatorii",
             "major": false,
             "article": "art. 25² alin. (7)"
           }
@@ -345,13 +357,19 @@
         "partial": false
       },
       "diff": {
-        "added": 36,
-        "removed": 27,
-        "same": 0.18
+        "added": 32,
+        "removed": 23,
+        "same": 0.36
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:40:35.726Z"
+      "schema": 4,
+      "basis": {
+        "a": "4f9c45c53ab1747f",
+        "b": "b8cd906d2aed9a70",
+        "findings": "432b7ab747fad977",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:21:19.619Z"
     }
   ]
 }

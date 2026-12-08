@@ -1,0 +1,121 @@
+{
+  "slug": "plx-727-2026",
+  "billId": "PL-x 727/2026",
+  "updatedAt": "2026-12-02T12:26:36.641Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L549FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Desființarea taxei de 0,5% pe cifra de afaceri a companiilor de petrol și gaze",
+      "summaryTlDr": "Este o abrogare simplă, fără capcane ascunse, care scutește tot sectorul de petrol și gaze, nu doar operatorii de tranzit invocați în motivare. Problemele reale sunt pierderea de venituri bugetare necuantificată, lipsa oricărei dispoziții tranzitorii și riscul ca proiectul să rămână fără obiect dacă impozitul expiră oricum la 31.12.2026.",
+      "scores": {
+        "agy": 3,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/20/7/se838.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Desființarea taxei de 0,5% pe cifra de afaceri a firmelor din petrol și gaze",
+      "summaryTlDr": "Este o abrogare simplă, cu un singur articol, care elimină o taxă sectorială și nu adaugă obligații sau sancțiuni. Riscul vine din ce lipsește: proiectul nu are norme tranzitorii, nu cuantifică impactul bugetar și s-ar putea să nu mai aibă obiect dacă taxa expiră oricum la 31.12.2026.",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Text neschimbat: Senatul a adoptat tacit abrogarea totală a impozitului de 0,5% din art. 46²",
+      "summary": "Conținutul nu s-a schimbat. Senatul a adoptat proiectul tacit, fără dezbatere, în forma inițiatorului. Diferențele sunt doar de antet, formulă de adoptare și semnături. Riscurile și beneficiile au rămas aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Abrogarea totală scutește și producătorii și rafinorii interni, fără analiză separată",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Lipsesc cifrele impactului bugetar și fișa financiară cu sursă de compensare",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Fără norme tranzitorii: neclar ce se datorează pentru trimestrul și anul în curs",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Neclar dacă se mai aplică recalcularea impozitului pentru activele deduse",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Taxa poate expira la 31.12.2026 înainte de intrarea legii în vigoare",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Adoptat tacit de Senat, fără dezbatere și fără amendamente",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "good": [
+          {
+            "text": "Dispare impozitul de 0,5% pe cifra de afaceri ajustată din sectorul petrolier",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nerezidenții nu mai trebuie să depună garanția de 1 milion de euro",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Dispar obligația de reprezentant fiscal și interdicția formalităților vamale pentru nerezidenți",
+            "major": true,
+            "article": "art. unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 3,
+        "same": 0.25
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "d0c7e0d3e4fd44c7",
+        "b": "50d3073054838c10",
+        "findings": "26b24856e08eb735",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:26:36.641Z"
+    }
+  ]
+}

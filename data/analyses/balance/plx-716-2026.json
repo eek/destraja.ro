@@ -1,79 +1,81 @@
 {
   "slug": "plx-716-2026",
   "billId": "PL-x 716/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:29:19.790Z",
-  "inputHash": "9dc37d598abb",
-  "riskScore": 3.7,
-  "summary": "Un proiect cu intenție și garanții bune pentru creditori, dar cu neclarități și asimetrii în modul de aplicare și sancționare.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:40:27.823Z",
+  "inputHash": "7afb7dc81a7e",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 2086,
+    "memoChars": 7822,
+    "baseline": {
+      "file": "data/baseline/plx-716-2026.json",
+      "key": "6287aa2d62a0f551",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O corecție utilă pentru finanțarea firmelor de către asociați, cu câteva neclarități procedurale și condiții rigide care pot genera riscuri la control.",
   "good": [
     {
-      "text": "Asociații își pot recupera împrumuturile doar dacă firma nu are datorii restante la salariați, buget și furnizori și își acoperă plățile din următoarele 30 de zile.",
+      "text": "Față de interdicția totală actuală, firmele cu activ net sub 50% din capital pot restitui împrumuturile asociaților dacă nu au restanțe și acoperă plățile următoarelor 30 de zile, deblocând finanțarea IMM-urilor.",
       "article": "art. I, art. 67 alin. (2⁴)",
-      "quote": "dacă, la data restituirii, societatea nu are obligații certe, lichide și exigibile neachitate față de salariați, bugetul general consolidat ori creditori neafiliați și dacă, după restituire, disponibilitățile bănești acoperă",
+      "quote": "Prin excepție, împrumuturile primite de la acționari sau asociați, evidențiate distinct în contabilitatea societății, pot fi restituite, integral sau parțial, dacă, la data restituirii, societatea nu are obligații certe, lichide și exigibile neachitate",
+      "lawQuote": "Societățile care, pe baza situațiilor financiare anuale, aprobate potrivit legii, au o valoare a activului net diminuată la mai puțin de jumătate din valoarea capitalului social subscris nu pot restitui acționarilor sau asociaților",
       "weight": 3
     },
     {
-      "text": "Permite firmelor cu pierderi să returneze împrumuturile primite de la asociați când situația o permite, încurajând finanțarea lor în perioade grele.",
-      "article": "art. I, art. 67 alin. (2⁴)",
-      "quote": "Prin excepție, împrumuturile primite de la acționari sau asociați, evidențiate distinct în contabilitatea societății, pot fi restituite, integral sau parțial",
-      "weight": 2
-    },
-    {
-      "text": "Menține interdicția generală de restituire pentru firmele subcapitalizate și cere evidențierea separată a împrumuturilor în contabilitate, prevenind scoaterea necontrolată a banilor.",
-      "article": "art. I, art. 67 alin. (2⁴)",
-      "quote": "au activul net mai mic decât jumătate din capitalul social subscris nu pot restitui împrumuturile primite de la acționari, asociați ori alte persoane afiliate",
-      "weight": 2
-    },
-    {
-      "text": "Limitează răspunderea pentru datoriile la stat la suma restituită ilegal, evitând sancțiuni financiare disproporționate față de valoarea împrumutului.",
+      "text": "Corectează trimiterea eronată din legea actuală la dividende interimare și extinde răspunderea solidară pentru datoriile la stat la orice persoană afiliată care primește împrumuturi ilegal, în limita sumei primite.",
       "article": "art. I, art. 67 alin. (2⁵)",
-      "quote": "răspund solidar pentru obligațiile bugetare restante datorate de societate și administrate de organul fiscal central, în limita sumelor acordate ori restituite cu încălcarea interdicțiilor.",
+      "quote": "societatea și persoana căreia i-au fost acordate ori restituite împrumuturi cu încălcarea acestor dispoziții răspund solidar pentru obligațiile bugetare restante datorate de societate și administrate de organul fiscal central, în limita sumelor acordate ori restituite cu încălcarea interdicțiilor.",
+      "lawQuote": "se dispune atragerea răspunderii solidare a societății și a acționarului/asociatului care a beneficiat de plata de dividende interimare, fără a fi regularizate, sau căruia i s-au restituit împrumuturi, deși societatea avea activul net sub limita prevăzută de lege.",
+      "weight": 2
+    },
+    {
+      "text": "Dispune republicarea și renumerotarea Legii societăților nr. 31/1990, necesară după numeroasele modificări din 2004 încoace care au dus la alineate greoaie precum (2⁴)–(2⁶).",
+      "article": "art. II",
+      "quote": "Legea societăților nr.31/1990, republicată în Monitorul Oficial al României, Partea I, nr. 1066 din 17 noiembrie 2004, cu modificările și completările ulterioare, precum și cu modificările aduse prin prezenta lege, va fi republicată, dându-se textelor o nouă numerotare.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Excepția folosește termeni neclari și nu spune cum sunt tratate taxele eșalonate, facturile contestate ori banii blocați în conturi, lipsind și obligația de a întocmi un act doveditor.",
+      "text": "Condiția de a nu avea nicio datorie scadentă neachitată nu are prag minim și nu clarifică datoriile contestate sau eșalonate; o singură factură mică neplătită poate atrage amenda de 10.000–200.000 lei deja prevăzută de lege.",
       "article": "art. I, art. 67 alin. (2⁴)",
-      "quote": "societatea nu are obligații certe, lichide și exigibile neachitate față de salariați, bugetul general consolidat ori creditori neafiliați și dacă, după restituire, disponibilitățile bănești acoperă",
+      "quote": "dacă, la data restituirii, societatea nu are obligații certe, lichide și exigibile neachitate față de salariați, bugetul general consolidat ori creditori neafiliați",
+      "lawQuote": "aceasta se sancționează cu amendă de la 10.000 lei la 200.000 lei de către persoanele cu atribuții în acest sens din cadrul Agenției Naționale de Administrare Fiscală",
       "weight": 2
     },
     {
-      "text": "Excepția îi ajută doar pe acționari și asociați, lăsând blocate fără explicație împrumuturile de la firme din același grup, precum firmele-surori.",
+      "text": "Testul de lichiditate acoperă doar plățile din următoarele 30 de zile; o firmă cu capital negativ își poate plăti asociații chiar dacă are taxe, rate sau facturi mari scadente în ziua 31, slăbind protecția creditorilor.",
       "article": "art. I, art. 67 alin. (2⁴)",
-      "quote": "Prin excepție, împrumuturile primite de la acționari sau asociați, evidențiate distinct în contabilitatea societății, pot fi restituite, integral sau parțial",
+      "quote": "și dacă, după restituire, disponibilitățile bănești acoperă obligațiile certe și lichide față de aceștia, a căror scadență intervine în următoarele 30 de zile.",
       "weight": 2
     },
     {
-      "text": "Răspunderea solidară protejează doar taxele administrate de ANAF, lăsând fără această garanție bugetele locale, salariații și furnizorii neplătiți.",
+      "text": "Elimină formula «se dispune atragerea» din legea actuală și nu trimite expres la Codul de procedură fiscală, lăsând neclar prin ce act și procedură stabilește ANAF răspunderea solidară a persoanelor care au primit bani.",
       "article": "art. I, art. 67 alin. (2⁵)",
-      "quote": "răspund solidar pentru obligațiile bugetare restante datorate de societate și administrate de organul fiscal central, în limita sumelor acordate ori restituite",
+      "quote": "societatea și persoana căreia i-au fost acordate ori restituite împrumuturi cu încălcarea acestor dispoziții răspund solidar pentru obligațiile bugetare restante datorate de societate și administrate de organul fiscal central",
+      "lawQuote": "În cazul nerespectării interdicției prevăzute la alin. (2^3) și (2^4) se dispune atragerea răspunderii solidare a societății și a acționarului/asociatului",
       "weight": 2
     },
     {
-      "text": "Verificarea banilor doar pentru următoarele 30 de zile nu dovedește că firma va supraviețui și nu îi protejează pe creditorii cu plăți scadente imediat după acest termen.",
+      "text": "Excepția se aplică doar acționarilor și asociaților, nu și altor persoane afiliate; o firmă-soră din același grup care a împrumutat societatea rămâne blocată complet, chiar dacă firma îndeplinește toate condițiile de plată.",
       "article": "art. I, art. 67 alin. (2⁴)",
-      "quote": "disponibilitățile bănești acoperă obligațiile certe și lichide față de aceștia, a căror scadență intervine în următoarele 30 de zile.",
-      "weight": 2
-    },
-    {
-      "text": "Textul spune greșit că firma răspunde solidar pentru propriile ei datorii la stat, deși firma este oricum obligată să le plătească singură.",
-      "article": "art. I, art. 67 alin. (2⁵)",
-      "quote": "societatea și persoana căreia i-au fost acordate ori restituite împrumuturi cu încălcarea acestor dispoziții răspund solidar pentru obligațiile bugetare restante datorate de societate",
+      "quote": "nu pot restitui împrumuturile primite de la acționari, asociați ori alte persoane afiliate, astfel cum sunt definite potrivit reglementărilor contabile aplicabile. Prin excepție, împrumuturile primite de la acționari sau asociați",
       "weight": 1
     },
     {
-      "text": "Expunerea de motive justifică eliminarea totală a interdicției printr-un alt articol, neexplicând deloc excepția cu condiții și regulile adoptate efectiv de Senat.",
-      "article": "art. I",
-      "quote": null,
+      "text": "Dispune republicarea Legii societăților nr. 31/1990 fără a stabili un termen-limită, astfel că renumerotarea poate fi amânată pe termen nedefinit.",
+      "article": "art. II",
+      "quote": "precum și cu modificările aduse prin prezenta lege, va fi republicată, dându-se textelor o nouă numerotare.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Clarificați în art. 67 alin. (2⁴) termenii financiari, tratamentul datoriilor eșalonate sau contestate și al firmelor afiliate, iar în alin. (2⁵) extindeți răspunderea solidară la tot bugetul consolidat și corectați redactarea.",
+    "text": "La art. 67 alin. (2⁴) ar trebui clarificat regimul datoriilor mici, contestate ori eșalonate și extins orizontul de lichiditate, iar la alin. (2⁵) introdusă trimiterea expresă la procedura de atragere a răspunderii din Codul de procedură fiscală.",
     "removes": [
       0,
       1,
@@ -83,7 +85,9 @@
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

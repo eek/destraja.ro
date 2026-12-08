@@ -1,105 +1,101 @@
 {
   "slug": "plx-336-2026",
   "billId": "Pl-x 336/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:58:18.715Z",
-  "inputHash": "d42d08082ca6",
-  "riskScore": 2.7,
-  "summary": "O lege utilă care confirmă în lege durata de 2 ani deja aplicată prin excepții; are câteva scăpări de redactare și o lacună în tranziție, dar nimic grav.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:23:23.073Z",
+  "inputHash": "f63f4e93cc49",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 4013,
+    "memoChars": 10128,
+    "baseline": {
+      "file": "data/baseline/plx-336-2026.json",
+      "key": "eb5d563ddf0d896b",
+      "articlesShown": 5,
+      "truncated": false
+    }
+  },
+  "summary": "O reformă coerentă și utilă pentru stabilitatea formării la INM, dar stricată de o intrare în vigoare neconstituțională și câteva scăpări tehnice ușor de corectat.",
   "good": [
     {
-      "text": "Scrie în lege durata de 2 ani a formării la INM, aplicată deja în practică. Nu mai e nevoie de o ordonanță de urgență nouă în fiecare an, iar posturile libere se ocupă mai repede.",
-      "article": "art. I pct. 1 (art. 25 alin. (3))",
+      "text": "Transformă formarea de 2 ani la INM în regulă permanentă prin lege, în locul derogărilor anuale prin OUG, corelând stagiile, examenul și media finală fără a elimina verificările psihologice ori de bună reputație.",
+      "article": "art. I pct. 1–4",
       "quote": "Durata cursurilor de formare profesională a auditorilor de justiție este de 2 ani.",
+      "lawQuote": "Durata cursurilor de formare profesională a auditorilor de justiție este de 3 ani.",
       "weight": 3
     },
     {
-      "text": "Cei deja admiși la INM își termină formarea după regulile din momentul admiterii. Nimeni nu e schimbat din mers, ceea ce respectă neretroactivitatea.",
-      "article": "art. II alin. (2)",
-      "quote": "Auditorilor de justiție admiși anterior intrării în vigoare a prezentei legi li se aplică dispozițiile privind durata cursurilor",
+      "text": "Păstrează expres regulile de la data admiterii și regimurile speciale pentru promoțiile 2022–2026, astfel încât cursanții deja înscriși să nu aibă regulile schimbate pe parcurs.",
+      "article": "art. II alin. (2)–(5)",
+      "quote": "Auditorilor de justiție admiși anterior intrării în vigoare a prezentei legi li se aplică dispozițiile privind durata cursurilor, stagiiile de practică, momentul susținerii testului psihologic și a examenului de absolvire",
       "weight": 2
     },
     {
-      "text": "Păstrează explicit regimurile speciale pentru promoțiile admise în 2022-2024, 2025 și 2026, așa că fiecare promoție știe ce reguli i se aplică.",
-      "article": "art. II alin. (3)-(5)",
-      "quote": "Pentru auditorii de justiție admiși la Institutul Național al Magistraturii în anul 2026 continuă să se aplice dispozițiile Ordonanței de urgență a Guvernului nr. 93/2025",
-      "weight": 2
-    },
-    {
-      "text": "Păstrează filtrele de calitate la finalul formării: testul psihologic și examenul cu probe teoretice și practice, susținute după terminarea cursurilor.",
-      "article": "art. I pct. 3 (art. 33 alin. (1))",
-      "quote": "auditorii de justiție susțin un test psihologic și examenul de absolvire care constă în probe teoretice și practice",
-      "weight": 2
-    },
-    {
-      "text": "Adaptează stagiile de practică la structura pe 2 ani, cu un minim garantat în instanțe și parchete în fiecare an, astfel încât legea să rămână coerentă.",
-      "article": "art. I pct. 2 (art. 26 alin. (3))",
-      "quote": "Stagiile de practică prevăzute la alin. (1) trebuie să aibă o durată de minimum 3 luni în primul an și de minimum 6 luni în al doilea an.",
-      "weight": 1
-    },
-    {
-      "text": "Obligă CSM să actualizeze în 60 de zile programul și regulamentele INM, ca să nu apară blocaje administrative pentru cursanți.",
+      "text": "Obligă CSM ca, în 60 de zile de la intrarea în vigoare, să adapteze programa de formare și regulamentele de stagiu și absolvire, prevenind blocajele administrative.",
       "article": "art. II alin. (6)",
-      "quote": "În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Plenul Consiliului Superior al Magistraturii aprobă modificările corespunzătoare",
-      "weight": 1
-    },
-    {
-      "text": "Stabilește o ordine clară de departajare la medii egale, adaptată la cei 2 ani de formare, pentru alegerea posturilor.",
-      "article": "art. I pct. 4 (art. 41 alin. (1))",
-      "quote": "La egalitate de medii au prioritate, în următoarea ordine, candidații care au obținut: nota finală mai mare la examenul de absolvire",
+      "quote": "În termen de 60 de zile de la intrarea în vigoare a prezentei legi, Plenul Consiliului Superior al Magistraturii aprobă modificările corespunzătoare ale programului de formare profesională inițială",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "O promoție cu concursul anunțat înainte de intrarea în vigoare, dar admisă după, nu intră sub nicio regulă. Ar putea rămâne pe 3 ani, exact decalajul pe care legea vrea să-l evite.",
-      "article": "art. II alin. (1)-(2)",
-      "quote": "în baza concursurilor al căror anunț se publică, după data intrării în vigoare a prezentei legi",
+      "text": "Prevede intrarea în vigoare chiar în ziua publicării în Monitorul Oficial, încălcând direct art. 78 din Constituție, care permite cel devreme intrarea în vigoare la 3 zile de la publicare.",
+      "article": "art. III",
+      "quote": "Prezenta lege intră în vigoare la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 3
     },
     {
-      "text": "Nu spune clar cum se calculează media generală: câte medii intră și cu ce pondere. Nota examenului e numită „medie anuală”, deși media decide ordinea alegerii posturilor.",
-      "article": "art. I pct. 4 (art. 41 alin. (1))",
-      "quote": "pe baza mediei generale, calculată cu 3 zecimale, obținută pe baza mediilor anuale: de la sfârșitul fiecărui an de studiu și de la examenul de absolvire a institutului.",
+      "text": "Rescrie art. 25 alin. (3) fără a doua teză în vigoare, ștergând din lege regula expresă că auditorii optează la finalul cursurilor pentru judecători sau procurori stagiari, deși art. 41 încă se referă la această opțiune.",
+      "article": "art. I pct. 1",
+      "quote": "La articolul 25, (3) se modifică și va avea următorul cuprins: „Durata cursurilor de formare profesională a auditorilor de justiție este de 2 ani.”",
+      "lawQuote": "La finalul cursurilor, auditorii de justiție optează, în condițiile prezentei legi, pentru posturile de judecători stagiari, respectiv procurori stagiari.",
       "weight": 2
     },
     {
-      "text": "Intrarea în vigoare la publicare contrazice Constituția (art. 78), care cere minimum 3 zile. Poate crea incertitudine privind data de la care se aplică regulile tranzitorii.",
-      "article": "art. III",
-      "quote": "Prezenta lege intră în vigoare la data publicării în Monitorul Oficial al României, Partea I.",
+      "text": "Lasă fără regulă clară candidații admiși după intrarea în vigoare dintr-un concurs anunțat anterior: nu se încadrează nici la noul regim de 2 ani, nici la excepția celor deja admiși, deschizând calea interpretărilor.",
+      "article": "art. II alin. (1) și (2)",
+      "quote": "Dispozițiile art. I pct. 1-4 se aplică auditorilor de justiție admiși la Institutul Național al Magistraturii, în baza concursurilor al căror anunț se publică, după data intrării în vigoare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Abrogă art. 283, dar în același articol spune că acesta continuă să se aplice promoțiilor 2022-2024. Formularea e confuză, deși efectul practic e mic.",
-      "article": "art. II alin. (7) raportat la alin. (3)",
+      "text": "Abrogă art. 283 fix la 1 ianuarie 2027, deși alin. (3) îl menține pentru promoțiile 2022–2024; cursanții cu studii suspendate sau amânate rămân în aer, iar data fixă riscă să fie depășită până la promulgare.",
+      "article": "art. II alin. (3) și (7)",
       "quote": "La data de 1 ianuarie 2027, articolul 283 din Legea nr. 303/2022 se abrogă.",
-      "weight": 1
+      "lawQuote": "Durata cursurilor de formare profesională a auditorilor de justiție admiși la Institutul Național al Magistraturii în anii 2022-2024 este de 2 ani.",
+      "weight": 2
     },
     {
-      "text": "Face permanentă formarea scurtată fără vreun mecanism de evaluare a efectului asupra pregătirii viitorilor magistrați.",
-      "article": "art. I pct. 1-2",
-      "quote": null,
-      "weight": 1
+      "text": "Reduce durata minimă obligatorie a stagiilor de practică din regula generală de la 15 luni în 3 ani la 9 luni în 2 ani, ceea ce poate slăbi pregătirea practică a viitorilor magistrați dacă programa nu compensează.",
+      "article": "art. I pct. 2",
+      "quote": "Stagiile de practică prevăzute la alin. (1) trebuie să aibă o durată de minimum 3 luni în primul an și de minimum 6 luni în al doilea an.",
+      "lawQuote": "Stagiile de practică prevăzute la alin. (1) trebuie să aibă o durată de minimum 3 luni în primul an și de minimum 6 luni în al doilea și al treilea an.",
+      "weight": 2
     },
     {
-      "text": "Are greșeli de redactare: „stagiarii”, „stagiiile”, ghilimele lipsă, „(3)” fără „alin.”. Titlul anunță și completări, dar textul doar modifică.",
-      "article": "art. I pct. 1, 2, 4; art. II alin. (2)",
-      "quote": "în funcțiile de judecători sau procurori stagiarii, după caz, în funcție de opțiunea exprimată",
+      "text": "Include examenul de absolvire în categoria «mediilor anuale» în art. 41 alin. (1) și conține numeroase greșeli tehnice (ghilimele și semne de punctuație lipsă, «stagiarii», «stagiiile», titlu ce promite completări inexistente).",
+      "article": "art. I pct. 1–4 și art. II alin. (2)",
+      "quote": "pe baza mediei generale, calculată cu 3 zecimale, obținută pe baza mediilor anuale: de la sfârșitul fiecărui an de studiu și de la examenul de absolvire a institutului.",
+      "lawQuote": "pe baza mediei generale, calculată cu 3 zecimale, obținută pe baza celor 4 medii: de la sfârșitul fiecărui an de studiu și de la examenul de absolvire a institutului.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Art. II trebuie să acopere expres concursurile anunțate înainte de intrarea în vigoare, iar media generală trebuie definită clar ca medie aritmetică a celor două medii anuale și a mediei examenului.",
+    "text": "Corectarea intrării în vigoare din art. III la cel puțin 3 zile de la publicare, păstrarea tezei privind opțiunea în art. 25 alin. (3) și clarificarea tranziției din art. II pentru concursurile în curs și promoțiile 2022–2024 ar elimina defectele constituționale și juridice.",
     "removes": [
       0,
-      1
+      1,
+      2,
+      3
     ],
     "levelAfter": "green",
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

@@ -1,0 +1,92 @@
+{
+  "slug": "plx-389-2025",
+  "billId": "Pl-x 389/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:50:38.501Z",
+  "inputHash": "7ad07b81f790",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 1411,
+    "memoChars": 11091,
+    "baseline": {
+      "file": "data/baseline/plx-389-2025.json",
+      "key": "dde3c59190db7f52",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "O extindere punctuală a controlului care poate ajuta consumatorii, însoțită de eliminarea prea largă a plății reduse a amenzilor și de competențe insuficient clarificate.",
+  "good": [
+    {
+      "text": "Permite primăriei, Poliției, Jandarmeriei și poliției locale să sancționeze încălcările art. 26 alin. (1) și (2), sporind capacitatea de control strict pentru aceste fapte.",
+      "article": "ART. II — modificarea art. 54 alin. (1), fraza a treia",
+      "quote": "pentru încălcarea dispozițiilor art.26 alin.(1) și (2) revin funcționarilor din aparatul de specialitate al primarului, ofițerilor și agenților de poliție din cadrul Poliției Române",
+      "weight": 2
+    },
+    {
+      "text": "Eliminarea plății reduse poate descuraja încălcările profitabile: comerciantul nu mai poate conta pe stingerea amenzii prin plata unei jumătăți din minimul legal.",
+      "article": "ART. II — introducerea art. 62 alin. (2)",
+      "quote": "nu se aplică în cazul săvârșirii contravențiilor prevăzute la art.54 alin.(1).",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "În locul plății unei jumătăți din minim în 15 zile, se datorează amenda aplicată pentru întreaga sferă a art. 50 și 51, inclusiv abateri minore. Trimiterea la articolul despre autorități îngreunează delimitarea excepției.",
+      "article": "ART. II — introducerea art. 62 alin. (2), raportat la art. 54 alin. (1)",
+      "quote": "nu se aplică în cazul săvârșirii contravențiilor prevăzute la art.54 alin.(1).",
+      "weight": 3
+    },
+    {
+      "text": "Extinderea controlului la patru categorii suplimentare de agenți, fără reguli de coordonare în proiect, poate aduce controale suprapuse și interpretări diferite pentru aceleași fapte.",
+      "article": "ART. II — modificarea art. 54 alin. (1)",
+      "quote": "ofițerilor și agenților de poliție din cadrul Poliției Române, ofițerilor și subofițerilor din cadrul Jandarmeriei Române și polițiștilor locali.",
+      "weight": 2
+    },
+    {
+      "text": "Pentru noile autorități, formularea «revin», fără «și», permite disputa dacă acestea completează sau înlocuiesc ANPC și ANAF pentru faptele vizate, făcând contestabilă competența de sancționare.",
+      "article": "ART. II — modificarea art. 54 alin. (1), fraza a treia",
+      "quote": "pentru încălcarea dispozițiilor art.26 alin.(1) și (2) revin funcționarilor din aparatul de specialitate al primarului",
+      "weight": 2
+    },
+    {
+      "text": "Atribuie sancționarea generic funcționarilor din aparatul primarului, fără să precizeze funcțiile ori desemnarea necesară. Rămâne neclar cine poate întocmi legal procesul-verbal și aplica sancțiunea.",
+      "article": "ART. II — modificarea art. 54 alin. (1), fraza a treia",
+      "quote": "revin funcționarilor din aparatul de specialitate al primarului, ofițerilor și agenților de poliție",
+      "weight": 2
+    },
+    {
+      "text": "Expunerea prezintă opinia MAI despre alt proiect drept acord al Guvernului pentru acesta. Opinia unui minister nu dovedește susținerea Guvernului pentru proiectul actual și nu înlocuiește punctul său de vedere.",
+      "article": "Expunerea de motive — justificarea acordului Guvernului",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "ART. I conține doar introducerea, iar modificările sunt plasate la ART. II, fără puncte numerotate. Structura defectuoasă îngreunează identificarea și integrarea modificărilor în ordonanță.",
+      "article": "ART. I și ART. II",
+      "quote": "Ordonanța Guvernului nr. 21/1992 privind protecția consumatorilor se modifică și completează după cum urmează :",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Eliminați noul art. 62 alin. (2), precizați în art. 54 alin. (1) competența suplimentară, funcționarii desemnați și coordonarea controalelor și corectați structura și motivarea; rămâne riscul aplicării neunitare de către instituții cu specializări diferite.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

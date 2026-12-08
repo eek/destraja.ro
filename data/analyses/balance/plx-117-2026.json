@@ -1,163 +1,98 @@
 {
   "slug": "plx-117-2026",
   "billId": "PL-x 117/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:55:42.954Z",
-  "inputHash": "ab999d37636e",
-  "riskScore": 5.3,
-  "summary": "Un scop social bun, dar scris neglijent și fără bani asigurați: problemele apar în mai multe articole, nu într-unul singur.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-01T09:11:51.550Z",
+  "inputHash": "05bcec4a2e8c",
+  "riskScore": 6,
+  "input": {
+    "textChars": 2995,
+    "memoChars": 3415,
+    "baseline": {
+      "file": "data/baseline/plx-117-2026.json",
+      "key": "0ffb5d646e6091bd",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Scop social legitim, dar legea este redactată contradictoriu, imposibil de aplicat în forma actuală și neacoperită bugetar.",
   "good": [
     {
-      "text": "Părinții salariați cu cel puțin doi copii nu mai plătesc impozit pe salariu, deci le rămân mai mulți bani în fiecare lună.",
-      "article": "art. unic pct. I, art. 60¹ alin. (1)",
-      "quote": "Scutirea de la plata impozitului pe venitul din salarii pentru părinții care cresc cel puțin doi copii",
+      "text": "Scutește de impozit salariile părinților cu cel puțin doi copii la funcția de bază, crescând venitul net lunar al familiilor cu copii.",
+      "article": "art. 60¹ alin. (1)",
+      "quote": "Sunt scutite de la plata impozitului pe venitul din salarii și asimilate salariilor, potrivit art.76, persoanele fizice care îndeplinesc cumulativ următoarele condiții:",
       "weight": 3
     },
     {
-      "text": "Scutirea nu se limitează la părinții biologici. Primesc ajutorul și părinții adoptivi, tutorii și cei care au copii în plasament.",
-      "article": "art. unic pct. I, art. 60¹ alin. (3)",
+      "text": "Include explicit părinții singuri, părinții adoptatori, tutorii legali și persoanele cu copii în plasament familial, nu doar familiile clasice.",
+      "article": "art. 60¹ alin. (3) și (7)",
       "quote": "pentru care contribuabilul are calitatea de părinte biologic, părinte adoptator, tutore legal sau persoană desemnată potrivit legii în plasament familial.",
       "weight": 2
     },
     {
-      "text": "Părinții singuri sunt incluși explicit, deci nu e nevoie de doi părinți în familie ca să se primească scutirea.",
-      "article": "art. unic pct. I, art. 60¹ alin. (7)",
-      "quote": "Prevederile prezentului articol se aplică și părinților singuri care cresce cel puțin doi copii",
+      "text": "Plafonează scutirea la un venit impozabil de 150.000 de lei pe an de contribuabil, evitând subvenționarea nelimitată a salariilor foarte mari.",
+      "article": "art. 60¹ alin. (2)",
+      "quote": "Plafonul anual al venitului impozabil până la care se aplică scutirea este de 150.000 de lei pentru fiecare contribuabil.",
       "weight": 2
-    },
-    {
-      "text": "Există un plafon de venit: cei cu salarii foarte mari nu primesc scutire nelimitată, iar ajutorul se concentrează pe clasa de mijloc.",
-      "article": "art. unic pct. I, art. 60¹ alin. (2)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Procedura e simplă pentru părinte: depune câteva acte la angajator, iar scutirea se aplică direct pe fluturașul de salariu.",
-      "article": "art. unic pct. I, art. 60¹ alin. (1) lit. c) și alin. (5)",
-      "quote": "prezintă angajatorului documentele justificative prevăzute la alin. (5).",
-      "weight": 1
-    },
-    {
-      "text": "Scutirea se oprește când părintele nu mai îndeplinește condițiile, iar declarația pe propria răspundere descurajează cererile false.",
-      "article": "art. unic pct. I, art. 60¹ alin. (4) și alin. (5) lit. c)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Ministerul Finanțelor e obligat să emită, într-un termen fix, regulile de aplicare, ceea ce poate limita interpretările diferite.",
-      "article": "art. unic pct. I, art. 60¹ alin. (6)",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Costă 7–8 miliarde lei pe an, fără sursă de bani și fără măsuri compensatorii, deși România are deficit excesiv. Pierd bani și bugetele locale.",
-      "article": "Expunerea de motive",
+      "text": "Alin. (1) cere doi copii minori, dar alin. (3) definește copilul prin studii universitare până la 25 de ani; regulile se anulează reciproc, exclud elevii majori, iar alin. (5) omite adeverința de student.",
+      "article": "art. 60¹ alin. (1) lit. a), alin. (3) și (5)",
+      "quote": "În sensul prezentului articol, se consideră copil aflat în întreținere orice persoană până la vârsta de 25 de ani, dacă urmează o formă de învățământ superior acreditată",
+      "weight": 3
+    },
+    {
+      "text": "Plafonul anual de 150.000 lei nu spune dacă peste prag pierzi toată scutirea ori doar diferența și cere angajatorilor să cumuleze plafonul cu cel al soțului, deși aceștia nu au acces la salariile altor firme.",
+      "article": "art. 60¹ alin. (2) și (4)",
+      "quote": "Plafonul anual al venitului impozabil până la care se aplică scutirea este de 150.000 de lei pentru fiecare contribuabil. În cazul familiilor în care ambii soți îndeplinesc condițiile prevăzute la alin. (1), plafonul se cumulează.",
+      "weight": 3
+    },
+    {
+      "text": "Produce o gaură bugetară recunoscută de 7–8 miliarde lei anual fără nicio sursă concretă de finanțare și fără a compensa pierderile primăriilor, care primesc cote din impozitul pe venit.",
+      "article": "art. 60¹ alin. (1)",
       "quote": null,
       "weight": 3
     },
     {
-      "text": "Alin. (1) cere „copii minori”, dar alin. (3) definește copilul ca persoana sub 25 de ani care face facultate. Citit literal, copiii mici n-ar mai conta.",
-      "article": "art. unic pct. I, art. 60¹ alin. (1) lit. a) și alin. (3)",
-      "quote": "se consideră copil aflat în întreținere orice persoană până la vârsta de 25 de ani, dacă urmează o formă de învățământ superior acreditată",
+      "text": "Fixează intrarea în vigoare retroactiv, la 1 ianuarie 2026, încălcând Constituția, și contrazice termenul de 60 de zile pentru ordinul ministrului: de la intrarea în vigoare într-un loc, de la publicare în altul.",
+      "article": "art. unic pct. II și art. 60¹ alin. (6)",
+      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie 2026. In termen de 60 de zile de la publicarea prezentei legi în Monitorul Oficial al României, Ministerul Finanțelor va emite ordinul prevăzut la art.60¹ alin. (6).",
       "weight": 3
     },
     {
-      "text": "Legea ar intra în vigoare la 1 ianuarie 2026, dată deja trecută. Asta încalcă art. 78 din Constituție și art. 4 din Codul fiscal și ar obliga la recalcularea impozitelor reținute.",
-      "article": "art. unic pct. II",
-      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie 2026.",
-      "weight": 3
-    },
-    {
-      "text": "Nu e clar ce se întâmplă peste 150.000 lei: se pierde toată scutirea sau se impozitează doar suma în plus? Angajatorii și ANAF pot aplica regula diferit.",
-      "article": "art. unic pct. I, art. 60¹ alin. (1) lit. b)",
-      "quote": "realizează venituri din salarii sau asimilate salariilor dintr-o funcție de bază, potrivit art.78 alin.(2), însă în limita plafonului prevăzut la alin.(2).",
-      "weight": 3
-    },
-    {
-      "text": "Plafonul e anual, dar impozitul se reține lunar. Angajatorul nu poate ști din timp dacă plafonul va fi depășit, mai ales dacă omul își schimbă locul de muncă.",
-      "article": "art. unic pct. I, art. 60¹ alin. (2)",
-      "quote": "Plafonul anual al venitului impozabil până la care se aplică scutirea este de 150.000 de lei pentru fiecare contribuabil.",
-      "weight": 3
-    },
-    {
-      "text": "Nu e clar ce înseamnă „cumularea” plafonului între soți și cum o urmăresc doi angajatori diferiți. Părinții necăsătoriți pot fi tratați diferit.",
-      "article": "art. unic pct. I, art. 60¹ alin. (2)",
-      "quote": "În cazul familiilor în care ambii soți îndeplinesc condițiile prevăzute la alin. (1), plafonul se cumulează.",
-      "weight": 2
-    },
-    {
-      "text": "„Întreținerea efectivă” nu e definită. Nimic nu împiedică doi părinți despărțiți sau alte persoane să declare aceiași copii la angajatori diferiți.",
-      "article": "art. unic pct. I, art. 60¹ alin. (5) lit. c)",
+      "text": "Nu împarte copiii între părinții separați sau divorțați și nu prevede verificări ANAF, astfel că ambii părinți pot declara aceiași copii la angajatori diferiți doar pe baza unei declarații pe propria răspundere.",
+      "article": "art. 60¹ alin. (5)",
       "quote": "o declarație pe propria răspundere privind întreținerea efectivă a copilului.",
       "weight": 2
     },
     {
-      "text": "Lista de acte nu cere dovada că tânărul e student, deși alin. (3) leagă calitatea de copil întreținut de facultate. Condiția nu poate fi verificată.",
-      "article": "art. unic pct. I, art. 60¹ alin. (5)",
-      "quote": "certificatul de adopție, hotărârea de instituire a tutelei sau documentul privind plasamentul, după caz;",
+      "text": "Lasă prin ordin de ministru reguli fiscale esențiale și omite cum se urmărește plafonul la schimbarea angajatorului sau cum se recuperează impozitul dacă pragul este depășit ori condițiile încetează.",
+      "article": "art. 60¹ alin. (4) și (6)",
+      "quote": "Procedura de aplicare, verificare și evidențiere a scutirii se stabilește prin ordin al ministrului finanțelor, emis în termen de 60 de zile de la intrarea în vigoare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Legea nu spune cum se calculează luna în care se pierde dreptul, de exemplu când copilul împlinește 18 ani. Nici nu obligă părintele să anunțe angajatorul.",
-      "article": "art. unic pct. I, art. 60¹ alin. (4)",
-      "quote": "se aplică începând cu luna următoare depunerii documentelor justificative la angajator și încetează la data la care contribuabilul nu mai îndeplinește condițiile prevăzute de prezentul articol.",
+      "text": "Exclude părinții care câștigă din activități independente ori contracte secundare și permite cumularea plafonului doar între soți căsătoriți, lăsând neclar regimul părinților necăsătoriți care cresc împreună copiii.",
+      "article": "art. 60¹ alin. (1) lit. b) și alin. (2)",
+      "quote": "realizează venituri din salarii sau asimilate salariilor dintr-o funcție de bază, potrivit art.78 alin.(2), însă în limita plafonului prevăzut la alin.(2).",
       "weight": 2
     },
     {
-      "text": "Scutirea acoperă doar salariul de la funcția de bază. Părinții cu PFA, profesii liberale, venituri agricole sau al doilea job sunt tratați diferit fără justificare.",
-      "article": "art. unic pct. I, art. 60¹ alin. (1)",
-      "quote": "Sunt scutite de la plata impozitului pe venitul din salarii și asimilate salariilor, potrivit art.76, persoanele fizice care îndeplinesc cumulativ următoarele condiții:",
-      "weight": 2
-    },
-    {
-      "text": "Ajutorul crește odată cu salariul: cei cu venituri mici câștigă puțin, părinții fără loc de muncă nimic. Familiile cu un singur copil sunt excluse complet.",
-      "article": "art. unic pct. I, art. 60¹ alin. (1)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Termenul pentru ordinul ministrului curge de la publicare în pct. II, dar de la intrarea în vigoare în alin. (6). Legea s-ar aplica înainte să existe regulile de aplicare.",
-      "article": "art. unic pct. II și art. 60¹ alin. (6)",
-      "quote": "In termen de 60 de zile de la publicarea prezentei legi în Monitorul Oficial al României, Ministerul Finanțelor va emite ordinul",
-      "weight": 2
-    },
-    {
-      "text": "Verificarea și evidența sunt lăsate pe seama unui ordin de ministru. Angajatorii, inclusiv firmele mici, primesc sarcini noi fără reguli clare în lege.",
-      "article": "art. unic pct. I, art. 60¹ alin. (6)",
-      "quote": "Procedura de aplicare, verificare și evidențiere a scutirii se stabilește prin ordin al ministrului finanțelor",
-      "weight": 1
-    },
-    {
-      "text": "Alin. (7) adaugă vag „persoane cu responsabilitate parentală”, fără să spună cine sunt și ce acte prezintă. Lista beneficiarilor nu se potrivește cu cea din alin. (3).",
-      "article": "art. unic pct. I, art. 60¹ alin. (7)",
-      "quote": "precum și persoanelor cu responsabilitate parentală potrivit legii",
-      "weight": 1
-    },
-    {
-      "text": "Textul are greșeli de redactare („cresce” în loc de „cresc”), semn de lucru neglijent într-o lege fiscală.",
-      "article": "art. unic pct. I, art. 60¹ alin. (7)",
-      "quote": "părinților singuri care cresce cel puțin doi copii",
-      "weight": 1
-    },
-    {
-      "text": "Senatul a adoptat proiectul tacit, fără dezbatere și fără să corecteze erorile evidente.",
-      "article": "formula de adoptare",
-      "quote": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 75 alineatul (2) teza a III-a",
-      "weight": 1
-    },
-    {
-      "text": "Legea nu prevede nicio evaluare a efectului asupra natalității și nicio limită în timp, deși costul anual este uriaș.",
-      "article": "art. unic",
-      "quote": null,
+      "text": "Conține greșeli evidente de redactare și tehnică legislativă („care cresce”, „In termen”, structurarea cu pct. I și II în cadrul unui articol unic), arătând lipsa corecției înainte de adoptarea tacită.",
+      "article": "art. unic și art. 60¹ alin. (7)",
+      "quote": "Prevederile prezentului articol se aplică și părinților singuri care cresce cel puțin doi copii, precum și persoanelor cu responsabilitate parentală potrivit legii.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 19,
-    "verified": 18
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

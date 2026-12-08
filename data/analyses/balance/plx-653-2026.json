@@ -1,91 +1,97 @@
 {
   "slug": "plx-653-2026",
   "billId": "PL-x 653/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:07:31.803Z",
-  "inputHash": "9752e5440eed",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:08:35.204Z",
+  "inputHash": "ab6147f24f50",
   "riskScore": 5.3,
-  "summary": "O lege cu o singură măsură, iar tocmai aceasta restrânge votul la locale mai mult decât e necesar și decât recomandă standardele europene.",
+  "input": {
+    "textChars": 1705,
+    "memoChars": 25273,
+    "baseline": {
+      "file": "data/baseline/plx-653-2026.json",
+      "key": "22aad2b61a52633e",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un filtru suplimentar împotriva mutărilor electorale de complezență, dar cu restricții pentru alegătorii mutați legitim și reguli de aplicare incomplete.",
   "good": [
     {
-      "text": "Mutările de reședință făcute cu puțin înainte de alegeri, doar ca să votezi în altă localitate, devin mai greu de folosit, pentru că pragul crește de la 6 luni la un an.",
-      "article": "art. unic, art. 18 alin. (1)",
-      "quote": "cetățenii cu drept de vot care și-au stabilit reședința de mai mult de un an înaintea datei scrutinului în circumscripția electorală în care au loc alegeri",
+      "text": "Prelungirea pragului poate îngreuna folosirea reședințelor stabilite cu 6–12 luni înaintea scrutinului pentru mutări electorale de complezență; eficiența împotriva fraudei nu este însă garantată.",
+      "article": "art. unic — art. 18 alin. (1) și (4¹)",
+      "quote": "cetățenii cu drept de vot care și-au stabilit reședința de mai mult de un an înaintea datei scrutinului",
+      "lawQuote": "cetățenii cu drept de vot care și-au stabilit reședința de mai mult de 6 luni înaintea datei scrutinului",
       "weight": 2
     },
     {
-      "text": "Cine are domiciliul în România și nu îndeplinește pragul nu pierde dreptul de vot. Îl poate exercita în localitatea de domiciliu.",
-      "article": "art. unic, art. 18 alin. (4¹)",
-      "quote": "își vor putea exercita dreptul de vot doar în comuna, orașul, municipiul sau subdiviziunea administrativ-teritorială a municipiului în care își au domiciliul",
-      "weight": 1
+      "text": "Păstrează votul la domiciliu pentru alegătorii care nu ating pragul de reședință. Este o posibilitate deja existentă, nu un drept nou acordat de proiect.",
+      "article": "art. unic — art. 18 alin. (4¹)",
+      "quote": "își vor putea exercita dreptul de vot doar în comuna, orașul, municipiul sau subdiviziunea administrativ-teritorială a municipiului în care își au domiciliul.",
+      "lawQuote": "își vor putea exercita dreptul de vot doar în comuna, orașul, municipiul sau subdiviziunea administrativ-teritorială a municipiului în care își au domiciliul.",
+      "weight": 2
     },
     {
-      "text": "Cele două alineate sunt aliniate la același prag de un an, deci nu se contrazic între ele (cu excepția cazului de exact un an).",
-      "article": "art. unic, art. 18 alin. (1) și (4¹)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Procedura rămâne aceeași: cererea se face la primar, cu cel mult 45 de zile înainte de vot. Nu apar amenzi, taxe sau obligații noi pentru cetățeni ori firme.",
-      "article": "art. unic, art. 18 alin. (1)",
-      "quote": "Până cel mai târziu cu 45 de zile înaintea datei scrutinului, cetățenii cu drept de vot",
+      "text": "Pentru alegătorii eligibili, păstrează cererea până cu 45 de zile înainte și posibilitatea votului pe lista suplimentară fără cerere prealabilă; nu introduce formalități suplimentare.",
+      "article": "art. unic — art. 18 alin. (1), raportat la alin. (4), nemodificat",
+      "quote": "Până cel mai târziu cu 45 de zile înaintea datei scrutinului",
+      "lawQuote": "persoanele prevăzute la alin. (1) care nu au solicitat înscrierea în Registrul electoral cu adresa de reședință.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Studenții și angajații mutați de mai puțin de un an nu pot vota acolo unde trăiesc. Trebuie să meargă acasă, fiindcă la locale nu există vot prin corespondență.",
-      "article": "art. unic, art. 18 alin. (4¹)",
+      "text": "Pragul crește de la peste șase luni la peste un an, inclusiv pe lista suplimentară. Cei deveniți neeligibili suportă deplasarea la domiciliu; la alegeri parțiale pot să nu aibă unde vota dacă acolo nu sunt alegeri.",
+      "article": "art. unic — art. 18 alin. (1) și (4¹), raportat la alin. (4), nemodificat",
       "quote": "Cetățenii care și-au stabilit reședința în circumscripția electorală de mai puțin de un an înaintea datei scrutinului",
+      "lawQuote": "Cetățenii care și-au stabilit reședința în circumscripția electorală de mai puțin de 6 luni înaintea datei scrutinului",
       "weight": 3
     },
     {
-      "text": "Românii cu domiciliul în străinătate care locuiesc în țară de mai puțin de un an nu au domiciliu în România unde să voteze, deci sunt excluși complet de la locale.",
-      "article": "art. unic, art. 18 alin. (4¹)",
-      "quote": "își vor putea exercita dreptul de vot doar în comuna, orașul, municipiul sau subdiviziunea administrativ-teritorială a municipiului în care își au domiciliul",
-      "weight": 3
-    },
-    {
-      "text": "Comisia de la Veneția recomandă ca vechimea reședinței cerută la locale să nu depășească 6 luni. Proiectul o dublează, fără un motiv legat de minorități.",
-      "article": "art. unic, art. 18 alin. (1)",
-      "quote": null,
+      "text": "Pragul depășește recomandarea Comisiei de la Veneția de maximum șase luni, fără legătură cu excepția pentru protejarea minorităților. Ridică o problemă de proporționalitate, nu dovedește automat încălcarea dreptului UE.",
+      "article": "art. unic — art. 18 alin. (1) și (4¹)",
+      "quote": "care și-au stabilit reședința de mai mult de un an înaintea datei scrutinului",
       "weight": 2
     },
     {
-      "text": "Viza de reședință de pe buletin arată doar reședința curentă, de cel mult un an. Legea nu spune cum dovedești vechimea mai mare, așa că primarii pot decide diferit.",
-      "article": "art. unic, art. 18 alin. (1)",
-      "quote": "pot solicita primarului, pe baza actului de identitate, înscrierea în Registrul electoral cu adresa de reședință pentru scrutinul respectiv",
+      "text": "Mențiunea de reședință este valabilă cel mult un an, dar proiectul cere peste un an fără să clarifice cumularea perioadelor reînnoite și dovada continuității. Apar riscuri de refuzuri și interpretări neunitare.",
+      "article": "art. unic — art. 18 alin. (1) și (4¹), în raport cu OUG nr. 97/2005",
+      "quote": "care și-au stabilit reședința de mai mult de un an înaintea datei scrutinului",
       "weight": 2
     },
     {
-      "text": "Proiectul nu verifică dacă omul chiar locuiește la adresă. O reședință fictivă poate fi făcută pur și simplu mai devreme, în timp ce rezidenții reali sunt penalizați.",
-      "article": "art. unic",
+      "text": "Lipsesc regulile tranzitorii: noul prag poate afecta și scrutine apropiate, inclusiv parțiale. Alegătorii cu 7–11 luni de reședință pot pierde brusc posibilitatea de a vota în localitatea de reședință.",
+      "article": "art. unic — lipsa dispozițiilor tranzitorii",
       "quote": null,
+      "lawQuote": "cetățenii cu drept de vot care și-au stabilit reședința de mai mult de 6 luni înaintea datei scrutinului",
       "weight": 2
     },
     {
-      "text": "Expunerea de motive invocă statistici și opinii de specialitate fără cifre sau surse și vorbește despre „ultimul deceniu” fără dovezi. Necesitatea dublării pragului nu este demonstrată.",
-      "article": "expunerea de motive",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Alin. (1) cere „mai mult de un an”, iar alin. (4¹) vorbește de „mai puțin de un an”. Cine are reședința de exact un an nu este încadrat clar în niciuna dintre reguli.",
-      "article": "art. unic, art. 18 alin. (1) și (4¹)",
-      "quote": "și-au stabilit reședința de mai mult de un an înaintea datei scrutinului în circumscripția electorală",
-      "weight": 1
-    },
-    {
-      "text": "Costurile de deplasare pentru alegători și cele de informare și adaptare a evidențelor nu sunt evaluate deloc.",
-      "article": "art. unic",
-      "quote": null,
+      "text": "Formulele „mai mult de un an” și „mai puțin de un an” nu acoperă expres împlinirea exactă a unui an. Proiectul preia defectul existent la șase luni și lasă neclar regimul acestei zile.",
+      "article": "art. unic — art. 18 alin. (1) și (4¹)",
+      "quote": "Cetățenii care și-au stabilit reședința în circumscripția electorală de mai puțin de un an înaintea datei scrutinului",
+      "lawQuote": "Cetățenii care și-au stabilit reședința în circumscripția electorală de mai puțin de 6 luni înaintea datei scrutinului",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Înlocuiți pragul cu „cel puțin șase luni”, corelați interdicția cu acest prag, precizați cumularea perioadelor de reședință reînnoite fără întrerupere în aceeași circumscripție și introduceți o tranziție care protejează scrutinele deja declanșate și oferă timp de adaptare.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2
+  },
   "quotes": {
-    "checked": 8,
-    "verified": 7
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

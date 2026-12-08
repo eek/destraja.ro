@@ -1,7 +1,11 @@
 {
   "slug": "plx-407-2026",
   "billId": "PL-x 407/2026",
-  "updatedAt": "2026-10-29T12:32:02.872Z",
+  "updatedAt": "2026-11-30T18:59:27.768Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "AAAS primește bani de la buget pentru bunurile sancționate și dreptul de a porni firme de stat",
-      "summaryTlDr": "Partea despre bunurile înghețate prin sancțiuni internaționale e necesară și tehnică. Problema e ce s-a adăugat sub aceeași urgență: o autoritate cu conturile poprite poate iniția firme de stat, aprobate prin HG și finanțate de la buget, fără criterii de piață sau de ajutor de stat vizibile în text.",
+      "plainTitle": "Autoritatea activelor statului: bani de la buget pentru bunurile sancționate, buget «estimat» și firme noi de stat",
+      "summaryTlDr": "Ordonanța e în vigoare din 21 aprilie 2026. Rezolvă o problemă reală: cine plătește paza bunurilor înghețate prin sancțiuni internaționale. Odată cu ea vin însă o derogare permanentă de la o regulă de prudență bugetară și o abilitare vagă și prost redactată pentru firme noi de stat, fără cifre și fără analiză de ajutor de stat.",
       "scores": {
         "agy": 6,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/00/7/se442.pdf",
       "source": "cdep.ro",
-      "riskScore": 5,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "AAAS primește bani de la buget pentru bunurile înghețate prin sancțiuni și dreptul de a înființa firme de stat",
-      "summaryTlDr": "Partea despre bunurile înghețate prin sancțiuni internaționale e necesară și în mare tehnică. Problema e ce vine la pachet: bani de la buget fără plafon pentru firme noi de stat, criterii vagi („sector privat absent sau ineficient”) și o derogare de la Legea finanțelor publice pentru o instituție cu conturile poprite.",
+      "plainTitle": "AAAS: finanțare de la buget, bani din bunuri sancționate și puterea de a propune firme de stat noi",
+      "summaryTlDr": "Ordonanța e în vigoare din 21.04.2026, iar legea doar o aprobă. Rezolvă probleme reale, cum ar fi administrarea bunurilor sancționate și blocajul bugetar al AAAS. Totodată slăbește disciplina bugetară prin derogarea de la art. 28² din Legea 500/2002 și deschide, cu formulări vagi, drumul spre firme de stat noi.",
       "scores": {
         "agy": 6,
-        "claude": 5,
+        "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,54 +47,80 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; s-au schimbat doar formulele de adoptare",
-      "summary": "Senatul a aprobat ordonanța exact cum a dat-o Guvernul. A adăugat doar data ei și Monitorul Oficial în care a apărut. Riscurile rămân aceleași, între ele finanțarea fără plafon de la buget și bugetul AAAS fundamentat „la nivelul estimat”.",
+      "headline": "Senatul a aprobat ordonanța fără modificări de fond; s-au schimbat doar formule de tehnică legislativă",
+      "summary": "Senatul a aprobat ordonanța așa cum a venit de la Guvern: s-au adăugat doar data ordonanței, Monitorul Oficial și formula de adoptare. Rămân neschimbate problemele ei: bugetul AAAS fără plafon, banii neurmăribili de creditori și conturile fără dobândă.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Bugetul de stat finanțează integral bunurile sancționate și înființarea de societăți, fără plafon",
+            "text": "Buget de privatizare planificat „la nivelul estimat”, ocolind permanent plafonul din Legea 500/2002",
             "major": true,
-            "article": "art. 3 alin. (1) din OUG 23/2004"
+            "article": "art. 3 alin. (3²)"
           },
           {
-            "text": "AAAS își face bugetul „la nivelul estimat”, fără metodă de estimare definită",
+            "text": "Banii pentru firme noi devin neurmăribili de creditorii AAAS, printre care păgubiții FNI",
             "major": true,
-            "article": "art. 3 alin. (3²) din OUG 23/2004"
+            "article": "art. 3 alin. (1) și (3¹)"
           },
           {
-            "text": "Textul nu spune că sumele din contul 50.85.03 sunt ferite de creditorii AAAS",
+            "text": "Banii proprietarilor de bunuri sancționate stau în cont fără dobândă, erodați de inflație",
             "major": true,
-            "article": "art. 4 alin. (4) din OUG 23/2004"
+            "article": "art. 4 alin. (4)"
           },
           {
-            "text": "AAAS poate administra bunuri ale statului într-o formulare foarte largă, extensibilă prin HG",
+            "text": "Legea nu spune expres că sumele terților din contul blocat sunt neurmăribile",
             "major": true,
-            "article": "art. 5 lit. f) din OUG 23/2004"
+            "article": "art. 4 alin. (4)"
+          },
+          {
+            "text": "Frază defectă: neclar dacă AAAS doar propune sau și cumpără și vinde participații",
+            "major": true,
+            "article": "art. 5 lit. h)"
+          },
+          {
+            "text": "Firme de stat înființate prin HG, fără criterii și fără control parlamentar",
+            "major": true,
+            "article": "art. 5 lit. h)"
+          },
+          {
+            "text": "Impact bugetar necuantificat: lipsește fișa financiară, tabelul din expunerea de motive e gol",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Sumele din bunuri sancționate merg într-un cont special la Trezorerie, păstrând valoarea înghețată",
+            "text": "Înghețarea sumelor e temporară, iar proprietarul bunului sancționat rămâne proprietar",
             "major": true,
-            "article": "art. 4 alin. (4) din OUG 23/2004"
+            "article": "art. 4 alin. (4)"
           },
           {
-            "text": "Clarifică faptul că personalul AAAS e salarizat după Legea-cadru 153/2017",
+            "text": "Cheltuielile cu administrarea bunurilor sancționate sunt ferite justificat de executare silită",
             "major": false,
-            "article": "art. 2 alin. (3) din OUG 23/2004"
+            "article": "art. 3 alin. (3¹)"
+          },
+          {
+            "text": "Bugetul AAAS rămâne supus avizului Ministerului Finanțelor și aprobării prin HG",
+            "major": false,
+            "article": "art. 3 alin. (2)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:28:07.436Z"
+      "schema": 4,
+      "basis": {
+        "a": "e0b455c725c900cd",
+        "b": "8a26d2def7b25806",
+        "findings": "6e18669606ec660b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:37:30.375Z"
     }
   ]
 }

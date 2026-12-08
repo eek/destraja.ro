@@ -1,103 +1,85 @@
 {
   "slug": "plx-312-2026",
   "billId": "Pl-x 312/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-24T11:18:06.407Z",
-  "inputHash": "14ad1370712f",
+  "updatedAt": "2026-12-02T15:15:41.432Z",
+  "inputHash": "909ea499b803",
   "riskScore": 2.7,
-  "summary": "O lege simbolică cu impact redus, dar redactată neglijent, cu o medalie nereglementată și contradicții între text și regulament.",
+  "input": {
+    "textChars": 22434,
+    "memoChars": 39748,
+    "baseline": {
+      "file": "data/baseline/plx-312-2026.json",
+      "key": "7669ad262df14c7f",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O lege simbolică fără riscuri majore, dar redactată neglijent: introduce o medalie nereglementată, omite modelul grafic și fișa financiară și are contradicții interne.",
   "good": [
     {
-      "text": "Obligă acordarea începând cu gradul de Cavaler și impune stagii minime între grade (2, 3 și 4 ani), eliberând automat locul la avansare pentru a limita acordările discreționare.",
-      "article": "art. 15 alin. (1)-(3) și art. 17 alin. (1) din Regulament",
-      "quote": "Conferirea Ordinului „Meritul pentru Energie” se face în mod obligatoriu începând cu gradul de Cavaler, cu excepția primei promoții a ordinului.",
+      "text": "Instituie o distincție exclusiv onorifică pentru merite în energie (securitate, inovație, infrastructură), plasată la egalitate cu celelalte ordine civile din Legea nr. 29/2000, fără privilegii financiare noi.",
+      "article": "art. 1 alin. (2)–(4), art. 15 pct. 1, 3, 5–8",
+      "quote": "Ordinul Meritul pentru Energie este o decorație ce se acordă cetățenilor români și străini, precum și unităților economice, instituțiilor sau altor organizații din țară și din străinătate, pentru contribuții excepționale la dezvoltarea și securitatea sectorului energetic național.",
+      "lawQuote": "6. gradul de Mare Ofițer al Ordinului Pentru Merit este egal cu gradul de Comandor al Ordinului Steaua României, egal cu gradul de Mare Ofițer al ordinelor: Meritul Agricol, Meritul Cultural",
       "weight": 2
     },
     {
-      "text": "Stabilește pierderea decorației pentru condamnări definitive sau fapte dezonorante printr-un Consiliu de Onoare ales pe 5 ani, cu termene ferme și convocarea de două ori a celui vizat.",
+      "text": "Limitează acordările arbitrare prin avizul obligatoriu al Cancelariei Ordinelor, plafon de 6.000 de membri cu nulitatea depășirilor, prag de 15% în primul an, cotă prezidențială de 1% și stagii de 2–4 ani între grade.",
+      "article": "art. 4–6, Anexa nr. 1 art. 2, art. 15–17",
+      "quote": "Depășirea numărului membrilor fiecărui grad constituie o încălcare a prezentului regulament. Decorațiile conferite peste numărul limită sunt nule de drept, iar însemnele se restituie.",
+      "weight": 2
+    },
+    {
+      "text": "Instituie un Consiliu de onoare ales pe 5 ani de membri și o procedură cu termene clare (30–60 de zile) pentru judecarea faptelor dezonorante și retragerea decorației prin decret prezidențial.",
       "article": "art. 11–13",
-      "quote": "În cazul în care persoana învinuită nu se prezintă la termenul fixat, consiliul de onoare o convoacă la alt termen, iar în cazul neprezentării și a doua oară, cazul va fi judecat în lipsă.",
-      "weight": 2
-    },
-    {
-      "text": "Limitează decorările din primul an la cel mult 15% pe grad și restrânge inițiativa proprie a Președintelui la 1%, fără gradul de Mare Ofițer, reducând riscul de acordări politice în masă.",
-      "article": "art. 4 alin. (3) și art. 5 alin. (2)",
-      "quote": "Pentru primul an de la intrarea în vigoare a prezentei legi se poate conferi maximum 15% din numărul decorațiilor pentru fiecare grad.",
-      "weight": 2
-    },
-    {
-      "text": "Creează o distincție oficială pentru securitate energetică, inovație tehnologică, modernizarea infrastructurii și managementul sustenabil al resurselor.",
-      "article": "art. 1 alin. (3)-(4)",
-      "quote": "Se recompensează, de asemenea, inovația tehnologică, modernizarea infrastructurii energetice și managementul sustenabil al resurselor naționale, cu un impact semnificativ la nivel local, regional, național sau internațional.",
-      "weight": 2
-    },
-    {
-      "text": "Propunerile de decorare ale ministerelor și instituțiilor trebuie avizate de Cancelaria Ordinelor înainte de emiterea decretului prezidențial, asigurând un control administrativ suplimentar.",
-      "article": "art. 4 alin. (1)-(2)",
-      "quote": "Propunerile nominale pentru conferirea Ordinului Meritul pentru Energie sunt avizate de Cancelaria Ordinelor, în conformitate cu prevederile art. 5 din Legea nr. 29/2000, republicată.",
+      "quote": "Consiliul de onoare deliberează și decide după cercetarea cazului, dar nu mai târziu de 60 de zile de la prima întrunire pentru cazul respectiv.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Introduce în Legea nr. 29/2000 „Medalia Meritul pentru Energie” cu 3 clase, dar restul proiectului reglementează doar Ordinul, lăsând medalia fără înființare, reguli, descriere sau finanțare.",
-      "article": "art. 15 pct. 2, 4, 9-11",
-      "quote": "Medalia Serviciul Credincios clasa a II-a este egală cu medaliile: Meritul Agricol, Meritul Cultural, Meritul Industrial și Comercial, Meritul pentru Învățământ, Meritul Sanitar, Meritul pentru Energie",
-      "weight": 3
+      "text": "Introduce în Legea nr. 29/2000 o „Medalie Meritul pentru Energie” pe 3 clase, dar proiectul instituie și reglementează doar Ordinul, lăsând medalia fără descriere, plafon, criterii sau procedură de acordare.",
+      "article": "art. 15 pct. 2, 4, 9–11",
+      "quote": "Medalia Serviciul Credincios clasa a II-a este egală cu medaliile: Meritul Agricol, Meritul Cultural, Meritul Industrial și Comercial, Meritul pentru Învățământ, Meritul Sanitar, Meritul pentru Energie, Meritul Diplomatic",
+      "lawQuote": "21. Medalia Serviciul Credincios clasa a II-a este egală cu medaliile: Meritul Agricol, Meritul Cultural, Meritul Industrial și Comercial, Meritul pentru Învățământ, Meritul Sanitar, Meritul Diplomatic, Virtutea Militară de pace",
+      "weight": 2
     },
     {
-      "text": "Legea cere contrasemnătura autografă a ministrului și delimitează clar parafa de semnătura Președintelui, dar Regulamentul omite ministrul și lasă nediferențiată validarea prezidențială.",
-      "article": "art. 8 alin. (2) și art. 10 din Regulament",
+      "text": "Corpul legii și Regulamentul din Anexa nr. 1 se contrazic la contrasemnarea brevetelor, materialul și inscripția însemnului, dar și la nulitatea depășirii plafonului, care ignoră excepțiile din art. 6.",
+      "article": "art. 2 alin. (2), art. 6, art. 8 alin. (2), Anexa nr. 1 art. 2–3, 10",
       "quote": "Brevetele pentru toate gradele sunt contrasemnate autograf de ministrul de resort și de cancelarul ordinelor, în conformitate cu art. 25 lit. b) din Legea nr. 29/2000, republicată.",
       "weight": 2
     },
     {
-      "text": "Legea prevede însemn din argint aurit cu numele ordinului pe revers, dar Regulamentul stabilește pentru gradul de Cavaler argint neaurit și elimină numele ordinului de pe revers.",
-      "article": "art. 2 alin. (2) și art. 3 alin. (1), (3), (5) din Regulament",
-      "quote": "Marginile însemnului, medalionul, stema României de pe avers, inscripția de pe revers și sistemul de prindere de panglică păstrează aspectul natural al argintului.",
-      "weight": 2
-    },
-    {
-      "text": "Confecționarea decorațiilor din argint se plătește din bugetul Administrației Prezidențiale fără plafon real, iar excepțiile pentru străini și organizații contrazic nulitatea din Regulament.",
-      "article": "art. 6 alin. (2)-(3), art. 14 și art. 2 alin. (2) din Regulament",
+      "text": "Impune confecționarea din bani publici a însemnelor din argint 800‰–925‰, cutiilor și brevetelor (până la 6.000 de membri plus străini și organizații excluse din plafon), deși expunerea de motive susține că impactul financiar e zero.",
+      "article": "art. 6, art. 14, Anexa nr. 1 art. 3–7",
       "quote": "Sumele necesare confecționării însemnelor, rozetelor, brevetelor și cutiilor decorațiilor Ordinului Meritul pentru Energie vor fi asigurate din bugetul aprobat anual al Administrației Prezidențiale.",
       "weight": 2
     },
     {
-      "text": "Folosește noțiuni nedefinite („patriotism energetic”), favorizează „energia în bandă” în fața regenerabilelor și coboară pragul la 5 ani de activitate meritorie, lăsând discreție politică largă.",
-      "article": "art. 1 alin. (4), art. 7 alin. (2) și art. 18 alin. (2) lit. b)-c), e) din Regul",
+      "text": "Anexa nr. 2 este declarată parte integrantă a legii, dar conține doar titlul, fără modelul desenat al ordinului, ceea ce împiedică aplicarea unitară la confecționarea însemnelor.",
+      "article": "art. 3, Anexa nr. 2",
+      "quote": "Regulamentul privind descrierea și modul de acordare a Ordinului Meritul pentru Energie, pentru fiecare grad, precum și modelul desenat sunt prevăzute în anexele nr. 1 și 2 care fac parte integrantă din prezenta lege.",
+      "weight": 2
+    },
+    {
+      "text": "Criteriile folosesc formule vagi sau părtinitoare („patriotism energetic”, „energie în bandă”, 5 ani de activitate meritorie), lăsând miniștrilor discreție largă, inclusiv la decorarea firmelor private.",
+      "article": "art. 1 alin. (4)–(5), Anexa nr. 1 art. 18 alin. (2)–(3)",
       "quote": "promovarea unui patriotism energetic, manifestat prin inițierea, susținerea sau implementarea unor proiecte strategice ce consolidează independența energetică a României;",
       "weight": 2
     },
     {
-      "text": "Permite decorarea societăților comerciale private fără reguli de integritate sau conflict de interese și nu clarifică dacă firmele intră sau nu în limita de 6.000 de membri.",
-      "article": "art. 1 alin. (5), art. 6 alin. (2) și art. 18 alin. (3) din Regulament",
-      "quote": "instituțiilor autonome, regiilor autonome și societăților comerciale cu capital de stat, mixt sau privat.",
-      "weight": 1
-    },
-    {
-      "text": "Art. 3 declară modelul desenat din Anexa nr. 2 parte integrantă a legii, dar în textul proiectului apare doar titlul anexei, fără reprezentarea grafică oficială.",
-      "article": "art. 3 și Anexa nr. 2",
-      "quote": "Regulamentul privind descrierea și modul de acordare a Ordinului Meritul pentru Energie, pentru fiecare grad, precum și modelul desenat sunt prevăzute în anexele nr. 1 și 2 care fac parte integrantă din prezenta lege.",
-      "weight": 1
-    },
-    {
-      "text": "Prevede cooptarea a doi membri „din aceeași categorie cu persoana învinuită” în Consiliul de Onoare, deși legea nu definește nicio categorie a ordinului, blocând aplicarea regulii.",
-      "article": "art. 12 alin. (2)",
-      "quote": "În cazul în care din consiliul de onoare nu face parte niciun membru din aceeași categorie cu persoana învinuită, în consiliul de onoare vor fi cooptați pentru cauza în speță",
-      "weight": 1
-    },
-    {
-      "text": "Conține greșeli repetate de redactare („Mare Ofter”, „pentru pentru Energie”, „successive”, puncte de enumerare omise la modificarea art. 30), afectând calitatea textului oficial.",
-      "article": "art. 6 alin. (3), art. 8 alin. (2), art. 10 alin. (2), art. 15 pct. 3, 6-11",
+      "text": "Conține greșeli de redactare și tehnică legislativă („Mare Ofter”, „pentru pentru”, numere de puncte omise la art. 30 din Legea nr. 29/2000) și nu clarifică dacă firmele și regiile intră în plafonul de 6.000.",
+      "article": "art. 6 alin. (2), art. 8–10, art. 15 pct. 3–11, Anexa nr. 1 art. 2–3, 13",
       "quote": "Cetățenii străini sau instituțiile, asociațiile, fundațiile și organizațiile neguvernamentale din străinătate cărora li s-a conferit Ordinul Meritul pentru pentru Energie nu intră în numărul prevăzut la alin. (1).",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea referirilor la Medalia Meritul pentru Energie din art. 15 și corelarea Regulamentului cu art. 2, art. 6 și art. 8 din lege privind însemnul, brevetele și excepțiile de la plafon.",
+    "text": "Eliminarea Medaliei nereglementate din art. 15, corelarea Anexei nr. 1 cu corpul legii și atașarea modelului desenat (Anexa nr. 2) și a fișei financiare ar face proiectul coerent și aplicabil.",
     "removes": [
       0,
       1,
@@ -108,7 +90,9 @@
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 14,
-    "verified": 14
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

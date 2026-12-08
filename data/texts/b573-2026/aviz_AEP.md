@@ -1,12 +1,12 @@
 Către: Domnul Mario-Ovidiu OPREA Secretar general, Senatul României secretariat.sg@senat.ro
 
+Stimate domnule secretar general,
+
 Biroul permanent al Senatului
 
-Bp. 573 11 noiencialse 2026
+Bp....73....11 novembre 2026
 
-AUTORITATEA ELECTORALĂ PERMANENTĂ Nr. 20945, 11.11. 2026
-
-Stimate domnule secretar general,
+AUTORITATEA ELECTORALĂ PERMANENTĂ 20945, 11.11.2026
 
 Ca urmare a solicitării formulate în cadrul adresei dumneavoastră nr. 5173 din 26.10.2026, înregistrată la Autoritatea Electorală Permanentă cu nr. 20945 din 04.11.2026, având ca obiect Propunerea legislativă pentru modificarea art.94 alin. (2) lit. a) din Legea nr. 208/2015 privind alegerea Senatului și a Camerei Deputaților, precum și pentru organizarea și funcționarea Autorității Electorale Permanente – Bp. 573/2026, vă comunicăm următoarele:
 
@@ -20,7 +20,7 @@ Referitor la soluția legislativă propusă, facem trimitere la jurisprudența C
 
 Pragul electoral constituie un instrument eficient de conturare a dimensiunii politice a corpului legislativ, oferind posibilitatea de a se evita o fragmentare excesivă a acestuia. În cadrul Liniilor directoare privind reglementarea partidelor politice, adoptate de Comisia de la Veneția², se precizează că legislația electorală poate stabili praguri minime de vot pentru candidații care urmează să fie aleși în parlament. În astfel de cazuri, acest prag minim trebuie să fie atins de partidul politic în ansamblul său pentru ca membrii partidului să fie eligibili pentru a deține locuri în parlament. Pragurile minime nu ar trebui considerate nelegitime sau discriminatorii, atât timp cât sunt aplicate în mod obiectiv și egal și permit candidatura candidaților independenți.
 
-În cadrul documentului menționat se precizează, de asemenea, faptul că astfel de praguri trebuie adoptate la un nivel suficient de scăzut pentru a nu exclude pluralismul politic sau pentru a nu amenința caracterul reprezentativ al legiutorului.
+În cadrul documentului menționat se precizează, de asemenea, faptul că astfel de praguri trebuie adoptate la un nivel suficient de scăzut pentru a nu exclude pluralismul politic sau pentru a nu amenința caracterul reprezentativ al legiuitorului.
 
 Legiutitorul național a avut în vedere necesitatea asigurării pluralismului în societatea românească, ca fundament al democrației constituționale autentice, consacrând acest principiu în cadrul art. 8 alin. (1) din Legea fundamentală a statului român și dezvoltându-l în cadrul art. 2 din Legea partidelor politice nr. 14/2003, republicată, după cum urmează:
 

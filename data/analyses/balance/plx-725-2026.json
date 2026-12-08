@@ -1,100 +1,97 @@
 {
   "slug": "plx-725-2026",
   "billId": "PL-x 725/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:31:11.458Z",
-  "inputHash": "2c84ce2ababa",
-  "riskScore": 4.3,
-  "summary": "Un scop bun de a limita pensionarea militară anticipată pe vechime cumpărată, stricat de validarea retroactivă a deciziilor trecute și de câteva neclarități tehnice.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:28:39.406Z",
+  "inputHash": "5cea83feda6e",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 3986,
+    "memoChars": 15769,
+    "baseline": {
+      "file": "data/baseline/plx-725-2026.json",
+      "key": "4cf2785d7f954afb",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O clarificare utilă a pensiilor militare, cu o validare prea largă a deciziilor anterioare și câteva lacune importante.",
   "good": [
     {
-      "text": "Interzice folosirea vechimii cumpărate în sistemul public pentru pensionarea militară anticipată sau anticipată parțială, limitând ieșirile timpurii la pensie.",
-      "article": "art. I (art. 25¹ alin. (2))",
-      "quote": null,
+      "text": "Extinde recunoașterea vechimii, limitată acum de art. 25 la perioadele de până la intrarea legii în vigoare, la perioade asigurate prin contracte din 2018 încoace, ajutând accesul la pensia pentru limită de vârstă.",
+      "article": "art. I – art. 25¹ alin. (1) și (3)",
+      "quote": "se valorifică în sistemul pensiilor militare de stat exclusiv la stabilirea vechimii effective necesare deschiderii dreptului la pensia de serviciu pentru limită de vârstă",
+      "lawQuote": "și perioadele recunoscute ca vechime în serviciu, vechime în muncă, stagiu de cotizare sau perioade asimilate în condițiile legii, până la data intrării în vigoare a prezentei legi.",
       "weight": 3
     },
     {
-      "text": "Păstrează distincția între vechimea cumpărată și activitatea militară reală, precizând că perioadele asigurate nu constituie vechime în serviciu.",
-      "article": "art. I (art. 25¹ alin. (1))",
-      "quote": "exclusiv la stabilirea vechimii effective necesare deschiderii dreptului la pensia de serviciu pentru limită de vârstă prevăzută la art. 16. Aceste perioade nu constituie vechime în serviciu.",
+      "text": "Perioadele nu înlocuiesc serviciul militar minim ori vârsta cerută, nu cresc direct cuantumul și sunt excluse din condițiile pensiilor anticipate și din vechimea pentru calculul pensiei de invaliditate.",
+      "article": "art. I – art. 25¹ alin. (1)–(2)",
+      "quote": "la pensia de serviciu anticipată parțială prevăzută la art. 18 și nici la stabilirea vechimii utilizate pentru determinarea și calculul pensiei militare de invaliditate potrivit art. 39.",
       "weight": 3
     },
     {
-      "text": "Clarifică faptul că asigurările plătite legal în sistemul public pot fi recunoscute la deschiderea dreptului la pensia militară pentru limită de vârstă.",
-      "article": "art. I (art. 25¹ alin. (1) și (3))",
-      "quote": "Perioadele în care persoana a avut calitatea de asigurat în sistemul public de pensii, în temeiul unui contract de asigurare socială încheiat începând cu data de 1 ianuarie 2018",
+      "text": "Noile restricții se aplică pentru viitor: schimbarea legii nu poate, singură, reduce pensiile existente ori crea datorii, iar cererile în curs păstrează regulile de la depunere.",
+      "article": "art. I – art. 25¹ alin. (4); art. II alin. (2)–(3)",
+      "quote": "Intrarea în vigoare a prezentei legi nu constituie temei pentru revizuirea, recalcularea, suspendarea, încetarea sau diminuarea pensiilor prevăzute la alin. (1)",
       "weight": 2
     },
     {
-      "text": "Protejează pensionarii împotriva tăierii pensiei sau imputării unor sume exclusiv ca efect retroactiv al intrării în vigoare a noii legi.",
-      "article": "art. II alin. (2)",
-      "quote": "Intrarea în vigoare a prezentei legi nu constituie temei pentru revizuirea, recalcularea, suspendarea, încetarea sau diminuarea pensiilor prevăzute la alin. (1) și nici pentru stabilirea unor debite în sarcina beneficiarilor",
-      "weight": 2
-    },
-    {
-      "text": "Stabilește un termen clar de 30 de zile pentru ca instituțiile din apărare și ordine publică să își actualizeze normele și procedurile.",
+      "text": "Obligă autoritățile să actualizeze în 30 de zile regulile de verificare și valorificare a vechimii, sprijinind aplicarea unitară a noilor condiții.",
       "article": "art. III",
-      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, autoritățile publice competente din sistemul de apărare națională, ordine publică și securitate națională actualizează, potrivit competențelor legale, normele metodologice și procedurile administrative",
+      "quote": "actualizează, potrivit competențelor legale, normele metodologice și procedurile administrative incidente privind verificarea și valorificarea perioadelor de vechime și a stagiiilor de cotizare",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Declară prin lege «legal stabilite» pensiile deja acordate pe baza «practicii administrative», blocând contestarea sau revizuirea unor decizii eventual ilegale din trecut.",
-      "article": "art. II alin. (1)",
+      "text": "Declară legale în bloc pensiile bazate pe aceste perioade, inclusiv cele anticipate sau de invaliditate, fără să distingă interpretările rezonabile de încălcările legii; poate împiedica verificarea deciziilor nelegale.",
+      "article": "art. II alin. (1), în raport cu alin. (2)",
       "quote": "se consideră pensii legal stabilite și acordate, în temeiul cadrului normativ și al practicii administrative aplicabile la data emiterii deciziei de pensionare.",
       "weight": 3
     },
     {
-      "text": "Cererile depuse înainte de intrarea în vigoare se judecă după vechea regulă, creând o fereastră în care militarii pot depune în grabă dosare de pensionare anticipată.",
-      "article": "art. II alin. (3) și art. I (art. 25¹ alin. (4))",
+      "text": "Recunoașterea poate deschide pensii militare suplimentare, iar validarea poate împiedica recuperarea unor plăți necuvenite; proiectul nu cuantifică aceste efecte și nu indică resurse pentru acoperirea lor.",
+      "article": "art. I – art. 25¹ alin. (1); art. II alin. (1)–(2)",
+      "quote": "se valorifică în sistemul pensiilor militare de stat exclusiv la stabilirea vechimii effective necesare deschiderii dreptului la pensia de serviciu pentru limită de vârstă",
+      "weight": 2
+    },
+    {
+      "text": "Interdicția actuală a dublei valorificări trimite numai la art. 25 alin. (1), iar proiectul nu o corelează cu noul articol; rămâne neclar dacă aceleași perioade pot fi folosite și pentru pensia publică.",
+      "article": "art. I – art. 25¹ alin. (1), în raport cu art. 25 alin. (2) în vigoare",
+      "quote": "se valorifică în sistemul pensiilor militare de stat exclusiv la stabilirea vechimii effective necesare deschiderii dreptului la pensia de serviciu pentru limită de vârstă",
+      "lawQuote": "Vechimea valorificată pentru stabilirea pensiei militare de stat conform alin. (1) nu se poate valorifica și în sistemul public de pensii",
+      "weight": 2
+    },
+    {
+      "text": "Pragul din 2018 privește semnarea, nu anii asigurați: contractele retroactive pot acoperi ani mai vechi, iar cele semnate în 2016–2017 rămân neclarificate, ceea ce poate trata diferit perioade similare.",
+      "article": "art. I – art. 25¹ alin. (1) și (3), în raport cu art. 25 alin. (1) în vigoare",
+      "quote": "în temeiul unui contract de asigurare socială încheiat începând cu data de 1 ianuarie 2018",
+      "lawQuote": "și perioadele recunoscute ca vechime în serviciu, vechime în muncă, stagiu de cotizare sau perioade asimilate în condițiile legii, până la data intrării în vigoare a prezentei legi.",
+      "weight": 2
+    },
+    {
+      "text": "Cererile depuse înainte de intrarea în vigoare evită noile interdicții și rămân la regulile vechi; unde acestea permit interpretări diferite, depunerea mai devreme poate favoriza pensionări excluse de noua regulă.",
+      "article": "art. I – art. 25¹ alin. (4); art. II alin. (3)",
       "quote": "Cererile de pensionare înregistrate și nesoluționate până la data intrării în vigoare a prezentei legi se soluționează potrivit dispozițiilor legale în vigoare la data înregistrării cererii.",
       "weight": 2
-    },
-    {
-      "text": "Pragul de 1 ianuarie 2018 vizează data semnării contractului, lăsând neclar regimul contractelor de asigurare încheiate anterior acestei date sub Legea nr. 263/2010.",
-      "article": "art. I (art. 25¹ alin. (1) și (3))",
-      "quote": "în temeiul unui contract de asigurare socială încheiat începând cu data de 1 ianuarie 2018, potrivit actelor normative prevăzute la alin. (3)",
-      "weight": 2
-    },
-    {
-      "text": "Nu precizează clar dacă perioadele cumpărate cresc și suma pensiei pentru limită de vârstă sau contează doar la îndeplinirea vechimii minime.",
-      "article": "art. I (art. 25¹ alin. (1))",
-      "quote": "se valorifică în sistemul pensiilor militare de stat exclusiv la stabilirea vechimii effective necesare deschiderii dreptului la pensia de serviciu pentru limită de vârstă prevăzută la art. 16.",
-      "weight": 2
-    },
-    {
-      "text": "Exclude perioadele plătite legal prin contract de asigurare din calculul pensiei de invaliditate, dezavantajând militarii care își pierd capacitatea de muncă.",
-      "article": "art. I (art. 25¹ alin. (2))",
-      "quote": "și nici la stabilirea vechimii utilizate pentru determinarea și calculul pensiei militare de invaliditate potrivit art. 39.",
-      "weight": 2
-    },
-    {
-      "text": "Proiectul a trecut prin Senat prin adoptare tacită, fără dezbatere și vot, deși reglementează pensii speciale și validarea retroactivă a unor decizii.",
-      "article": "clauza de adoptare",
-      "quote": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 75 alineatul (2) teza a III-a din Constituția României, republicată.",
-      "weight": 1
-    },
-    {
-      "text": "Textul conține erori de redactare și greșeli de tipar («vechimii effective», «stagiiilor», «intrării' în vigoare», «anticipată prevăzute»).",
-      "article": "art. I (art. 25¹ alin. (1), (2), (4)) și art. III",
-      "quote": "normele metodologice și procedurile administrative incidente privind verificarea și valorificarea perioadelor de vechime și a stagiiilor de cotizare, în concordanță cu dispozițiile prezentei legi.",
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea declarării în bloc drept «legal stabilite» a pensiilor anterioare (păstrând doar neretroactivitatea legii noi) și aplicarea interdicției privind pensionarea anticipată și cererilor nesoluționate.",
+    "text": "Limitați art. II alin. (1) la protecția față de noile restricții și interziceți dubla valorificare în art. 25¹ alin. (1); rămân de clarificat contractele vechi, cererile în curs și costurile bugetare.",
     "removes": [
       0,
-      1
+      2
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 2.5
+    "scoreAfter": 3.5
   },
   "quotes": {
-    "checked": 12,
-    "verified": 11
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

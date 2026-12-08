@@ -1,37 +1,45 @@
 {
   "slug": "plx-485-2026",
   "billId": "PL-x 485/2026",
-  "updatedAt": "2026-10-30T09:31:04.557Z",
+  "updatedAt": "2026-11-30T23:51:59.228Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/400/80/5/pl543.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Legea veche despre trimiterea întrebărilor la Curtea UE în procesele penale este actualizată după Tratatul de la Lisabona și după o decizie CCR",
-      "summaryTlDr": "Este o lege tehnică, de curățenie legislativă, care aduce un câștig real pentru dreptul la apărare: plângerea împotriva suspendării procesului se va judeca de acum cu citarea părților. Riscul este minim. Rămân însă câteva scăpări de redactare (alin. 1 și alin. 8) care merită corectate, plus întârzierea de aproape doi ani față de termenul impus de CCR.",
+      "plainTitle": "Întrebările către Curtea UE în procesele penale: părțile vor fi citate când se atacă suspendarea",
+      "summaryTlDr": "Lege tehnică și utilă. Aplică Decizia CCR 219/2024, cu aproape doi ani întârziere: părțile vor fi citate când se judecă atacul împotriva suspendării. Șterge și o declarație a României rămasă fără obiect după Tratatul de la Lisabona. Singurul punct sensibil e că nu spune ce are voie să verifice instanța care judecă contestația, aspect delicat față de jurisprudența CJUE.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl485_cd485_26_(1).pdf",
       "source": "cdep.ro",
-      "riskScore": 1.7,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Instanțele penale întreabă direct Curtea UE, iar suspendarea procesului se contestă cu părțile citate",
-      "summaryTlDr": "Lege tehnică și utilă. Curăță o lege din 2009 rămasă în logica de dinainte de Tratatul de la Lisabona și repară, cu aproape doi ani întârziere, viciul constatat de CCR în Decizia 219/2024. Nu creează taxe, sancțiuni sau sarcini noi; are doar câteva formulări neglijente, ușor de corectat la Senat.",
+      "plainTitle": "Actualizarea legii despre întrebările adresate Curții UE în procesele penale, după o decizie CCR",
+      "summaryTlDr": "Este o lege tehnică și utilă. Pune legea de acord cu Decizia CCR nr. 219/2024 și cu Tratatul de la Lisabona, iar părțile primesc o cale de atac cu citare. Riscurile țin doar de redactare: lipsesc o normă tranzitorie și o precizare privind relația cu dreptul UE.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -40,68 +48,64 @@
       "to": "camera",
       "direction": "la_fel",
       "headline": "Fără schimbări de fond: Camera a adoptat tacit proiectul în forma inițiatorului",
-      "summary": "Camera Deputaților a adoptat tacit proiectul, în forma inițiatorului. Față de forma inițială s-au modificat doar antetul, formula de adoptare și o greșeală de tipar la Art. II. Regulile despre întrebările adresate CJUE în procesele penale sunt aceleași.",
+      "summary": "Proiectul se consideră adoptat de Camera Deputaților în forma inițială. Diferențele sunt doar de formă: antetul, câteva cuvinte corectate și semnătura. Conținutul legii a rămas același.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Contestația poate viza și trimiterea la CJUE, nu doar suspendarea judecății",
+            "text": "Nu mai amintește posibilitatea procedurii de urgență la CJUE în dosarele cu arestați",
             "major": false,
-            "article": "art. I pct. 3 (art. 2 alin. (4))"
+            "article": "art. I pct. 3, art. 2"
           },
           {
-            "text": "„Dacă cererea este formulată” sugerează greșit că sesizarea obligatorie depinde de cererea părților",
+            "text": "Verificarea măsurilor preventive pe durata suspendării nu mai e menționată expres",
             "major": false,
-            "article": "art. I pct. 3 (art. 2 alin. (2))"
-          },
-          {
-            "text": "Condiția „necesară pentru pronunțarea unei hotărâri” apare doar la lit. b), nu și la a)",
-            "major": false,
-            "article": "art. I pct. 3 (art. 2 alin. (1))"
-          },
-          {
-            "text": "Textul poate fi citit ca și cum hotărârea CJUE obligă doar în cauza respectivă",
-            "major": false,
-            "article": "art. I pct. 3 (art. 2 alin. (8))"
-          },
-          {
-            "text": "Citarea părților la contestație rezultă doar din Codul de procedură penală, nu expres",
-            "major": false,
-            "article": "art. I pct. 3 (art. 2 alin. (4)-(5))"
+            "article": "art. I pct. 3, art. 2 alin. (5)"
           }
         ],
         "good": [
           {
-            "text": "Recursul judecat fără citarea părților devine contestație cu citare, conform Deciziei CCR 219/2024",
+            "text": "Contestația împotriva suspendării se judecă cu citare, conform Deciziei CCR 219/2024",
             "major": true,
-            "article": "art. I pct. 3 (art. 2 alin. (4)-(5))"
+            "article": "art. I pct. 3, art. 2 alin. (4)"
           },
           {
-            "text": "Se abrogă declarația depășită; orice instanță penală poate sesiza CJUE",
+            "text": "Bază clară pentru întrebări la CJUE în procese penale, despre orice act UE",
+            "major": true,
+            "article": "art. I pct. 3, art. 2 alin. (1)"
+          },
+          {
+            "text": "Trimiterea la vechiul Cod de procedură penală, înlocuită cu Codul actual",
+            "major": false,
+            "article": "art. I pct. 3, art. 2 alin. (5)"
+          },
+          {
+            "text": "Judecata suspendată se reia din oficiu după hotărârea CJUE",
+            "major": false,
+            "article": "art. I pct. 3, art. 2 alin. (6)"
+          },
+          {
+            "text": "Abrogarea art. 1 nu afectează procesele civile, acoperite de Codul de procedură civilă",
             "major": false,
             "article": "art. I pct. 2"
-          },
-          {
-            "text": "Instanța de ultim grad este obligată să sesizeze CJUE și să suspende judecata",
-            "major": false,
-            "article": "art. I pct. 3 (art. 2 alin. (2)-(3))"
-          },
-          {
-            "text": "Dezbaterile nu se pot încheia înainte ca CJUE să se pronunțe",
-            "major": false,
-            "article": "art. I pct. 3 (art. 2 alin. (7))"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 7,
-        "removed": 3,
-        "same": 0.67
+        "added": 4,
+        "removed": 2,
+        "same": 0.82
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:31:48.340Z"
+      "schema": 4,
+      "basis": {
+        "a": "5f98cd9e4eb99945",
+        "b": "fdb7f3071ad2dfe6",
+        "findings": "68058ef9137a54d5",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:35:09.228Z"
     }
   ]
 }

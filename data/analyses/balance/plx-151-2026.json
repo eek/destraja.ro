@@ -1,79 +1,75 @@
 {
   "slug": "plx-151-2026",
   "billId": "Pl-x 151/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-11T11:05:03.268Z",
-  "inputHash": "62a2ad6fb045",
-  "riskScore": 3.7,
-  "summary": "O propunere de actualizare administrativă a unui oraș în expansiune, dar viciată de neîndeplinirea criteriului privind depozitul de deșeuri, un referendum din 2004 și creșteri automate de taxe și salarii în primărie.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:28:03.515Z",
+  "inputHash": "a9aea958ed8c",
+  "riskScore": 4,
+  "input": {
+    "textChars": 989,
+    "memoChars": 55591,
+    "baseline": "missing"
+  },
+  "summary": "O schimbare de statut motivată de creșterea populației, dar bazată pe un referendum din 2004, criterii legale neîndeplinite și fără evaluarea impactului fiscal.",
   "good": [
     {
-      "text": "Actualizează statutul orașului Voluntari (ajuns la 49.417 locuitori, peste pragul de 40.000) la rangul de municipiu, oferind județului Ilfov primul său centru urban de acest rang.",
-      "article": "Art. 1",
-      "quote": "Senatul adoptă prezentul proiect de lege Art.1.- Orașul Voluntari, județul Ilfov, se declară municipiu.",
+      "text": "Aliniază statutul administrativ la dimensiunea demografică reală (49.417 locuitori, peste 99% din locuințe cu apă și canalizare, conform statisticii) și oferă județului Ilfov primul său municipiu.",
+      "article": "art. 1",
+      "quote": "Art.1.- Orașul Voluntari, județul Ilfov, se declară municipiu.",
       "weight": 2
     },
     {
-      "text": "Corelează statutul de municipiu cu anexele Legii nr. 2/1968 și Legii nr. 351/2001, menținând evidența unitară a rețelei naționale de localități.",
-      "article": "Art. 2",
-      "quote": "pct. 2.0. și 4.3 din anexa nr. II la Legea nr.351/2001 privind aprobarea Planului de amenajare a territoriului național - Secțiunea a IV-a - Rețeaua de localități, publicată în Monitorul Oficial",
+      "text": "Se limitează strict la schimbarea categoriei administrative, fără să modifice limitele teritoriale ale localității și fără să introducă direct instituții noi, sancțiuni ori exclusivități economice.",
+      "article": "art. 1–2",
+      "quote": null,
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Acordă rangul de municipiu deși fișa oficială recunoaște explicit („NU”) că orașul nu îndeplinește criteriul legal obligatoriu privind accesul la un depozit controlat de deșeuri.",
-      "article": "Art. 1 și Fișa orașului (pct. B poz. 17)",
+      "text": "Fișa orașului consemnează explicit „NU” la accesul asigurat la un depozit controlat de deșeuri, contrazicând expunerea de motive care susține că toate condițiile Legii nr. 351/2001 sunt îndeplinite.",
+      "article": "art. 1",
       "quote": null,
       "weight": 3
     },
     {
-      "text": "Se bazează pe un referendum local organizat acum 22 de ani (31.10.2004), când orașul avea jumătate din populația actuală, fără a consulta zecile de mii de locuitori mutați ulterior.",
-      "article": "Art. 1 și Fișa orașului (pct. C)",
+      "text": "Statistica a validat doar 5 din 17 indicatori; restul sunt declarați de primărie și conțin cifre neverosimile (25 paturi de spital/1.000 locuitori, 220 mp spații verzi/locuitor) și unități postliceale neclare.",
+      "article": "art. 1",
       "quote": null,
       "weight": 3
     },
     {
-      "text": "Schimbarea încadrării din oraș (rang III) în municipiu (rang II) crește automat coeficienții de impozitare din Codul Fiscal pentru clădiri și terenuri, scumpind taxele locale.",
-      "article": "Art. 1 și Art. 2",
+      "text": "Proiectul se sprijină pe un referendum local din 2004 (24.426 alegători pe liste), deși populația aproape s-a dublat la 49.417 locuitori, astfel că zeci de mii de rezidenți actuali nu au fost consultați.",
+      "article": "art. 1",
       "quote": null,
+      "weight": 3
+    },
+    {
+      "text": "Trecerea la rang de municipiu (rang II) poate crește impozitele locale pe clădiri și terenuri și majorează grilele de salarizare ale conducerii primăriei, fără nicio fișă financiară care să arate costurile.",
+      "article": "art. 1–2",
+      "quote": null,
+      "weight": 3
+    },
+    {
+      "text": "Art. 2 modifică două legi doar prin formula vagă „se modifică în mod corespunzător”, fără a preciza textele exacte, și omite complet norme tranzitorii pentru valabilitatea actelor și aplicarea fiscală.",
+      "article": "art. 2",
+      "quote": "cu modificările și completările ulterioare, se modifică în mod corespunzător.",
       "weight": 2
     },
     {
-      "text": "Trecerea la rangul de municipiu majorează coeficienții indemnizațiilor primarului și viceprimarului, ridicând automat plafonul maxim legal pentru salariile întregii Primării.",
-      "article": "Art. 1",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Fișa nu dovedește existența învățământului postliceal (enumeră școli gimnaziale, licee și o universitate) și nici epurarea mecanică și biologică a apelor uzate trimise spre București.",
-      "article": "Fișa orașului (pct. B poz. 8 și 14)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Avizul INS certifică doar primii 5 indicatori; restul sunt neavizați statistic și includ cifre nerealiste, precum 220 mp/locuitor de parcuri și scuaruri (prin includerea pădurilor).",
-      "article": "Fișa orașului (pct. B poz. 16 și pct. D)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Deși 99,02% din locuințe figurează cu canalizare (incluzând fosele septice), doar 71,82% din străzi au conducte de canalizare, iar dosarul folosește acte și hotărâri perimate din 2004.",
-      "article": "Fișa orașului (pct. B poz. 4 și 13) și Anexe",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Art. 2 conține de două ori eroarea de tipar „territoriului” și modifică anexele legilor prin formula vagă „în mod corespunzător”, fără a reda textul nou.",
-      "article": "Art. 2",
-      "quote": "Anexa la Legea nr.2/1968 privind organizarea administrativă a territoriului României, republicată în Buletinul Oficial al României, Partea I, nr. 54 - 55 din 27 iulie 1981",
+      "text": "Fundamentarea reia avize și note de urbanism învechite din 2004, iar în chiar textul art. 2 apar erori de redactare repetate („territoriului” scris greșit de două ori).",
+      "article": "art. 2",
+      "quote": "Anexa la Legea nr.2/1968 privind organizarea administrativă a territoriului României",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 3
+    "checked": 3,
+    "verified": 3,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

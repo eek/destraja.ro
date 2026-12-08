@@ -1,0 +1,93 @@
+{
+  "slug": "plx-766-2026",
+  "billId": "Pl-x 766/2026",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:24:23.158Z",
+  "inputHash": "c45f8c019836",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 2054,
+    "memoChars": 5855,
+    "baseline": {
+      "file": "data/baseline/plx-766-2026.json",
+      "key": "b201d92710025cfe",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O reformă utilă pentru suplinire, dar cu efectul asupra selecției lăsat prea mult ministrului și cu o tranziție insuficient clarificată.",
+  "good": [
+    {
+      "text": "Legea actuală lasă procedura metodologiei; proiectul impune o listă județeană unică și prioritatea tranșelor cu note mai mari, inclusiv pentru rezultate din sesiuni anterioare.",
+      "article": "art. I pct. 2, noul art. 177 alin. (4^1)",
+      "quote": "Repartizarea se face cu respectarea strictă a ordinii descrescătoare a tranșelor.",
+      "lawQuote": "posturile didactice/catedrele vacante/rezervate se ocupă prin concurs național unic organizat de DJIP/DMBIP, conform metodologiei-cadru aprobate prin ordin al ministrului educației",
+      "weight": 3
+    },
+    {
+      "text": "Legea actuală nu fixează durata valabilității rezultatelor. Proiectul stabilește trei ani școlari pentru folosirea lor la suplinire, reducând nevoia repetării anuale a concursului.",
+      "article": "art. I pct. 1, art. 177 alin. (3)",
+      "quote": "Rezultatele obținute la concursul național sunt valabile pentru o perioadă de 3 ani școlari, în vederea angajării pe perioadă determinată.",
+      "lawQuote": "Concursul pentru ocuparea posturilor didactice/catedrelor vacante/rezervate are caracter deschis. La concurs se poate prezenta orice persoană care îndeplinește condițiile prevăzute la art. 176.",
+      "weight": 2
+    },
+    {
+      "text": "Aplicarea pentru mobilitatea aferentă anului școlar următor oferă un reper comun de trecere la noile reguli și păstrează regulile pentru mobilitatea aferentă anului școlar în curs.",
+      "article": "art. II",
+      "quote": "Prevederile prezentei legi devin aplicabile începând cu etapele de mobilitate a personalului didactic organizate pentru anul școlar următor intrării sale în vigoare.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează condițiile de participare din art. 176. Valabilitatea unei note și lista unică nu înlătură celelalte cerințe de angajare și nu dau dreptul la orice catedră.",
+      "article": "art. I pct. 1–2, art. 177 alin. (3) și (4^1)",
+      "quote": "La concurs se poate prezenta orice persoană care îndeplinește condițiile prevăzute la art. 176.",
+      "lawQuote": "La concurs se poate prezenta orice persoană care îndeplinește condițiile prevăzute la art. 176.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Ministrul stabilește integral limitele tranșelor, iar în fiecare tranșă anul precedă nota. Dacă tranșa este 7–10, un 7,05 recent trece înaintea unui 9,90 mai vechi; selecția depinde decisiv de ordin.",
+      "article": "art. I pct. 2, noul art. 177 alin. (4^1)",
+      "quote": "În interiorul fiecărei tranșe, ierarhizarea candidaților se realizează prioritar în funcție de anul susținerii concursului, acordându-se întâietate sesiunilor mai recente, și, în subsidiar, în ordinea descrescătoare a notelor obținute.",
+      "weight": 3
+    },
+    {
+      "text": "Acum, caracterul deschis este garantat pentru toate concursurile; proiectul îl garantează expres doar concursului național. Pentru concursurile proprii ale școlilor private dispare această garanție explicită.",
+      "article": "art. I pct. 1, art. 177 alin. (3)",
+      "quote": "Concursul național pentru ocuparea posturilor didactice/catedrelor vacante/rezervate are caracter deschis.",
+      "lawQuote": "Concursul pentru ocuparea posturilor didactice/catedrelor vacante/rezervate are caracter deschis.",
+      "weight": 2
+    },
+    {
+      "text": "Nu spune când începe termenul de trei ani sau cum sunt tratate etapele deja începute pentru anul următor. Dacă metodologia permite note mai vechi, acestea pot fi excluse fără o tranziție expresă.",
+      "article": "art. I pct. 1 și art. II",
+      "quote": "Prevederile prezentei legi devin aplicabile începând cu etapele de mobilitate a personalului didactic organizate pentru anul școlar următor intrării sale în vigoare.",
+      "lawQuote": "Concursul pentru ocuparea posturilor didactice/catedrelor vacante/rezervate are caracter deschis. La concurs se poate prezenta orice persoană care îndeplinește condițiile prevăzute la art. 176.",
+      "weight": 2
+    },
+    {
+      "text": "Formula finală indică majoritatea legilor ordinare. Dacă dispozițiile modificate țin de domeniul organic, este necesar art. 76 alin. (1); caracterul organic al legii existente nu dovedește singur o încălcare.",
+      "article": "formula finală de atestare a adoptării",
+      "quote": "cu respectarea prevederilor art. 75 alin. (1) și ale art. 76 alin. (2) din Constituția României, republicata.",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "În art. I pct. 2, fixează tranșele în lege și acordă prioritate sesiunii recente numai la note egale, iar în art. I pct. 1 păstrează caracterul deschis pentru toate concursurile; rămân de clarificat tranziția și majoritatea necesară adoptării.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 5,
+    "lawVerified": 5
+  }
+}

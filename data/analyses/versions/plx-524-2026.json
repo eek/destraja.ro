@@ -1,7 +1,7 @@
 {
   "slug": "plx-524-2026",
   "billId": "PL-x 524/2026",
-  "updatedAt": "2026-11-18T10:23:13.683Z",
+  "updatedAt": "2026-11-30T17:46:23.261Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,92 +13,65 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L449FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Trei trepte noi de carieră pentru funcționarii publici, iar ANFP se ocupă și de personalul contractual",
-      "summaryTlDr": "Reformă tehnică cerută de PNRR, fără efecte directe pentru firme sau cetățeni: adaugă trei niveluri peste gradul „superior” și dă ANFP un rol și pentru personalul contractual. Riscurile rămân în interiorul administrației: accesul la promovare depinde de o notă 5/5 dată de evaluator, iar costul noilor grade nu e lămurit.",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Trepte noi de carieră pentru funcționarii publici și reguli de funcționar pentru contractualii din instituții",
+      "summaryTlDr": "Reformă tehnică, cerută de PNRR, în mare parte utilă. Deschide trei trepte de carieră peste gradul superior, plafonate la 20% din posturi, și aduce personalul contractual din instituții sub reguli de integritate și răspundere. Riscul este că accesul la noile trepte trece printr-o notă dată de șeful direct, iar regimul disciplinar al contractualilor e scris vag și pe jumătate împrumutat de la funcționari.",
       "scores": {
-        "agy": 4,
-        "claude": 3,
-        "codex": 3
-      }
+        "agy": 6,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/20/4/se605.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Noi trepte de carieră pentru funcționarii publici de execuție și preluarea de către ANFP a gestiunii personalului contractual",
-      "summaryTlDr": "Este o lege tehnică de resurse umane în administrație, cerută de jalonul PNRR 418, fără efecte directe asupra cetățenilor sau firmelor. Riscurile sunt de redactare: plafoane ambigue, o condiție de promovare lăsată la aprecierea șefului direct și trimiteri la anexe care nu apar în text.",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Trepte noi de carieră pentru funcționari, reguli de funcționar pentru angajații contractuali",
+      "summaryTlDr": "Reformă PNRR în mare parte utilă: trepte noi de carieră, reguli de integritate pentru contractuali și înregistrarea video a probelor de concurs. Are însă o portiță serioasă, un an în care angajații contractuali pot deveni funcționari publici fără concurs, plus un avantaj pentru viceprimari și o anexă de concurs plină de trimiteri greșite, în care orice abatere e sancționată cu nulitatea.",
       "scores": {
-        "agy": 4,
-        "claude": 3,
-        "codex": 3
-      }
+        "agy": 7,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?cd524_26_(final).pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Funcționarii publici primesc trei trepte noi de „superior”, cu promovare pe competențe",
-      "summaryTlDr": "Este o reformă tehnică cerută de PNRR și, în mare, utilă. Introduce trei trepte noi de carieră, plafonate la 20% și 8% din posturi, cu promovare pe competențe. Problemele: accesul la trepte depinde de nota dată de șef, costul salarial nu e arătat, iar viceprimarii primesc un bonus de vechime fără legătură cu reforma.",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Noi trepte de carieră pentru funcționari, dispare funcția de expert și reguli mai stricte pentru angajații contractuali din primării și ministere",
+      "summaryTlDr": "Reformă de resurse umane cerută de PNRR, în mare parte tehnică și cu intenții bune: avansare pe merit și reguli comune pentru contractuali. Totuși, legea strecoară două excepții problematice: posturi contractuale transformate în funcții publice fără concurs timp de 12 luni și mandatul de viceprimar socotit vechime în specialitatea studiilor. Are și erori de redactare care vor naște litigii.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 4,
-        "codex": 3
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "mai_putin_riscant",
-      "headline": "Contractualii pot deveni funcționari publici prin transformarea posturilor, timp de 12 luni",
-      "summary": "Senatul a adăugat înregistrarea video a probelor de recrutare, reguli de tranziție (concursurile în curs continuă, gradele se păstrează) și reguli pentru concursurile locale. A introdus însă și numirea contractualilor ca funcționari publici prin transformarea posturilor.",
+      "direction": "mai_riscant",
+      "headline": "Senatul a adăugat: mandatul de viceprimar contează ca vechime în muncă și în specialitate",
+      "summary": "Forma adoptată de Senat face din mandatul de viceprimar vechime în specialitate și, față de textul inițial comparat, aduce numiri fără concurs ale contractualilor ca funcționari timp de 12 luni. În schimb, experții și inspectorii fără control devin consilieri cu același grad.",
       "changes": [
         {
-          "title": "Contractualii devin funcționari prin transformarea posturilor",
-          "text": "Art. VI, nou: timp de 12 luni, prin excepție de la art. 464, angajații contractuali pe durată nedeterminată pot fi numiți funcționari publici prin transformarea posturilor.",
+          "title": "Mandatul de viceprimar devine vechime în specialitate",
+          "text": "Art. 152 alin. (9), nou: durata mandatului de viceprimar contează ca vechime în muncă și în specialitate, utilă pentru grade și funcții de conducere, indiferent de activitatea efectivă.",
           "effect": "mai_rau",
-          "major": true,
-          "article": "art. VI",
-          "before": null,
-          "after": "în termen de 12 luni de la data intrării în vigoare a prezentei legi, calitatea de funcționar public se poate dobândi și prin transformarea posturilor aferente personalului contractual în posturi aferente funcțiilor publice",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Probele de recrutare se filmează obligatoriu",
-          "text": "Anexa nr. 10, art. 126, nou: toate probele din etapa de recrutare, cu excepția verificării eligibilității, se înregistrează audio-video. Înregistrările pot fi folosite la suspiciuni de fraudă și la contestații.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "anexa nr. 10 art. 126",
-          "before": null,
-          "after": "Toate probele de concurs din etapa de recrutare, cu excepția probei de verificare a eligibilității candidaților, se înregistrează audio-video.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Experții și inspectorii fără control devin consilieri",
-          "text": "Art. II, nou: până la 1 ianuarie 2027, funcțiile de expert și inspector clasa I care nu au atribuții de inspecție și control se transformă în consilier, iar gradele profesionale se păstrează.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. II",
-          "before": null,
-          "after": "cu obligația să transforme funcțiile publice de expert, clasa I și de inspector, clasa I, care nu au prevăzute în fișa postului atribuții de inspecție și control, în funcții publice de consilier, clasa I, cu menținerea gradelor profesionale corespunzătoare pentru funcțiile publice ocupate.",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Mandatul de viceprimar contează ca vechime",
-          "text": "Art. 152 alin. (9), nou: durata mandatului de viceprimar se socotește vechime în muncă și în specialitatea studiilor absolvite.",
-          "effect": "neutru",
           "major": true,
           "article": "art. 152 alin. (9)",
           "before": null,
@@ -107,24 +80,46 @@
           "afterAbsent": false
         },
         {
-          "title": "Promovarea la nivelul 2 abia din 2027",
-          "text": "Art. VII, nou: funcționarii își păstrează gradul profesional. Concursurile de promovare în gradul superior nivel 2 se pot organiza abia de la 1 ianuarie 2027.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. VII",
+          "title": "Contractualii devin funcționari publici fără concurs, 12 luni",
+          "text": "Art. VI, care nu apare în textul inițial comparat: 12 luni, angajații pe durată nedeterminată din posturi stabilite ca funcții publice devin funcționari fără concurs, doar cu condițiile generale.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. VI",
           "before": null,
-          "after": "pot organiza concurs/examen de promovare în gradul profesional superior nivel 2 pentru funcționarii publici de execuție clasa I încadrați în grad profesional superior începând cu data de 1 ianuarie 2027.",
+          "after": "persoanele încadrate cu contract individual de muncă pe perioadă nedeterminată în posturi de natură contractuală care au fost stabilite ca funcții publice sunt numite în funcții publice pentru care îndeplinesc condițiile prevăzute la art. 465",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Concursurile deja începute continuă după regulile vechi",
-          "text": "Art. IV, nou: concursurile notificate la ANFP înainte de intrarea în vigoare a legii, precum și mutările deja inițiate, se finalizează după regulile valabile la începutul lor.",
+          "title": "Experții și inspectorii fără control devin consilieri, același grad",
+          "text": "Art. II, care nu apare în textul inițial comparat: până la 1 ianuarie 2027, expertul și inspectorul clasa I fără atribuții de control devin consilier, cu păstrarea gradului profesional.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. II",
+          "before": null,
+          "after": "transforme funcțiile publice de expert, clasa I și de inspector, clasa I, care nu au prevăzute în fișa postului atribuții de inspecție și control, în funcții publice de consilier, clasa I, cu menținerea gradelor profesionale corespunzătoare pentru funcțiile publice ocupate",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Reguli proprii pentru concursurile din administrația locală",
+          "text": "Apare acum textul anexei nr. 12 (pct. 52): concurs organizat de fiecare instituție locală, cu contestații, acces la instanță, comisii fără conflicte de interese și adaptări pentru dizabilități; din 2029.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. IV",
+          "article": "anexa nr. 12, art. 3",
           "before": null,
-          "after": "se desfășoară în continuare până la finalizarea acestora, în conformitate cu prevederile legale în vigoare la data demarării procedurii de concurs.",
+          "after": "Funcțiile publice vacante prevăzute la art. 385 alin. (3) din prezentul cod, cu excepția celor care beneficiază de statute speciale, se ocupă prin concurs organizat în condițiile prezentei anexe.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Probele de recrutare se înregistrează audio-video",
+          "text": "Anexa nr. 10 art. 126, modificat acum prin pct. 48: probele de recrutare, cu excepția verificării eligibilității, se filmează; înregistrarea se folosește la suspiciuni de fraudă, notare și contestații.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "anexa nr. 10, art. 126",
+          "before": null,
+          "after": "Toate probele de concurs din etapa de recrutare, cu excepția probei de verificare a eligibilității candidaților, se înregistrează audio-video.",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -132,91 +127,96 @@
       "remaining": {
         "problems": [
           {
-            "text": "Șeful alege competența și dă nota 5/5 care decide dreptul de a candida",
+            "text": "Mandatul de viceprimar devine vechime în specialitate, indiferent de activitatea efectivă",
             "major": true,
-            "article": "art. 479 alin. (1¹), (1³)"
+            "article": "art. 152 alin. (9)"
           },
           {
-            "text": "Contractualii pot deveni funcționari publici prin transformarea posturilor, fără concurs obișnuit",
+            "text": "Contractualii pe durată nedeterminată devin funcționari publici fără concurs, timp de 12 luni",
             "major": true,
             "article": "art. VI"
           },
           {
-            "text": "Condițiile de 3 ani în grad și 1 an în instituție contrazic expunerea de motive",
+            "text": "Promovarea cere nota 5/5 dată de același evaluator care adaugă competența",
             "major": true,
-            "article": "art. 479 alin. (1²), (3)"
+            "article": "art. 479 alin. (1¹)–(1³)"
           },
           {
-            "text": "Baza plafoanelor de 20% și 8% e neclară; nu reiese dacă se cumulează",
-            "major": false,
-            "article": "art. 393 alin. (7)-(8)"
+            "text": "Noile grade superioare nu se pot ocupa din afară; posturile libere coboară în grad",
+            "major": true,
+            "article": "art. 393 alin. (6)"
           },
           {
-            "text": "ANFP doar monitorizează contractualii, fără sancțiuni și fără coordonare cu Inspecția Muncii",
-            "major": false,
-            "article": "art. 401 alin. (5)"
+            "text": "Legea nu spune cum se transferă nivelurile 2–4 fără coborâre în grad",
+            "major": true,
+            "article": "art. 393 alin. (6), art. 506"
           },
           {
-            "text": "Formulări diferite: „aceluiași domeniu” la detașare, „acelorași domenii” la transfer",
-            "major": false,
-            "article": "art. 505 alin. (12), art. 506 alin. (8²)"
+            "text": "Salarizarea gradelor superior nivel 2–4 nu e stabilită în lege",
+            "major": true,
+            "article": "art. 393 alin. (2) lit. e)–g)"
           },
           {
-            "text": "Termenul de 30 septembrie 2026 trecuse deja la adoptarea din Senat",
-            "major": false,
-            "article": "art. III alin. (2)"
+            "text": "Contractualii preiau limitele funcționarilor la libera exprimare, inclusiv medici și psihologi",
+            "major": true,
+            "article": "art. 549¹"
           },
           {
-            "text": "Erori de text: „secretului de serviciu și tea;”, „1)” în loc de „l)”",
+            "text": "Abatere vagă: „manifestări care aduc atingere prestigiului” instituției",
+            "major": true,
+            "article": "art. 553² alin. (2) lit. g)"
+          },
+          {
+            "text": "La nivel local, consiliul stabilește posturile contractuale fără avizul ANFP cerut la centru",
             "major": false,
-            "article": "art. 549¹, art. 553²"
+            "article": "art. V alin. (3)"
           }
         ],
         "good": [
           {
-            "text": "Contractualii sunt supuși regimului incompatibilităților, conflictelor de interese și răspunderii disciplinare",
+            "text": "Experții și inspectorii fără atribuții de control devin consilieri cu același grad",
             "major": true,
-            "article": "art. 550, art. 553²"
+            "article": "art. II"
           },
           {
-            "text": "Adaptări obligatorii la concurs pentru candidații cu dizabilități",
+            "text": "Candidații cu dizabilități primesc timp suplimentar, interpret și alte adaptări la concurs",
             "major": true,
-            "article": "anexa nr. 12 art. 55-61"
+            "article": "anexa nr. 12, art. 56–61"
           },
           {
             "text": "Contractualii pot refuza în scris semnarea documentelor pe care le consideră ilegale",
             "major": true,
-            "article": "art. 553 alin. (3)"
+            "article": "art. 553 alin. (3)–(4)"
           },
           {
-            "text": "Funcționarii își păstrează gradele, iar concursurile în curs continuă după regulile vechi",
+            "text": "Contractualii cu funcții vizate de Legea 176/2010 depun declarații de avere și interese",
             "major": true,
-            "article": "art. IV, art. VII"
+            "article": "art. 550 alin. (1)"
           },
           {
-            "text": "Probele de recrutare se înregistrează audio-video",
+            "text": "Concursuri locale cu contestații, acces la instanță și comisii fără conflicte de interese",
             "major": false,
-            "article": "anexa nr. 10 art. 126"
+            "article": "anexa nr. 12"
           },
           {
-            "text": "Nota 5/5 nu intră în calificativul final",
+            "text": "Probele de recrutare se înregistrează audio-video, util la fraude și contestații",
             "major": false,
-            "article": "art. 479 alin. (1⁴)"
+            "article": "anexa nr. 10, art. 126"
           },
           {
-            "text": "Posturile de nivel superior care devin vacante revin la gradele obișnuite",
+            "text": "La interviu sunt interzise întrebări despre politică, religie, etnie sau sindicat",
             "major": false,
-            "article": "art. 393 alin. (6)"
+            "article": "anexa nr. 12, art. 38"
           },
           {
-            "text": "Fără verificarea competențelor la mutarea în același domeniu funcțional",
+            "text": "Concursurile și transferurile începute continuă după regulile în vigoare la pornire",
             "major": false,
-            "article": "art. 505 alin. (12), art. 506 alin. (8²)"
+            "article": "art. IV"
           },
           {
-            "text": "Contestații prin platformă și acces la contencios administrativ la concursurile locale",
+            "text": "Funcționarii de execuție își păstrează gradul profesional la intrarea în vigoare",
             "major": false,
-            "article": "anexa nr. 12 art. 45-52"
+            "article": "art. VII alin. (1)"
           }
         ],
         "partial": true
@@ -230,40 +230,46 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-18T10:22:08.641Z"
+      "basis": {
+        "a": "981ddad32660b550",
+        "b": "f1509a6705f49cce",
+        "findings": "4c8126aef7d3b3d1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:25:18.509Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Administratorul public, scos din regulile de concurs; noile norme de concurs, amânate până la final de 2030",
-      "summary": "Acum administratorul public e scos din regulile de concurs și competențe ale personalului contractual. Noile norme de concurs se amână cu aproape doi ani. La promovarea în gradele superioare nu se mai testează competențele generale, deci contează mai mult nota dată de șef.",
+      "headline": "Administratorul public iese de sub regulile de concurs ale contractualilor; ANRE trece în regim special",
+      "summary": "Camera a scos administratorul public de sub regulile de concurs ale contractualilor, a trecut ANRE în regim special, a renunțat la testul obligatoriu de competențe generale pentru gradele noi și a amânat noile reguli de concurs la final de 2030. Restul problemelor mari rămân.",
       "changes": [
         {
-          "title": "Administratorul public scos din regulile pentru contractuali",
-          "text": "Inițial, administratorul public era dat ca exemplu de personal contractual de specialitate. Acum regulile de concurs, promovare și competențe nu i se aplică, iar regimul lui rămâne cel din art. 244 (art. 539 alin. 10, art. 554¹ alin. 8).",
+          "title": "Administratorul public, scos din regulile pentru contractuali",
+          "text": "Inițial era dat ca exemplu de personal contractual de specialitate. Acum nu i se aplică regulile de angajare prin concurs, promovare și evaluare (art. 539 alin. 10, art. 554¹ alin. 8), ci art. 244.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 539 alin. (2) lit. a) și alin. (10); art. 554¹ alin. (8)",
+          "article": "art. 539 alin. (10), art. 554¹ alin. (8)",
           "before": "cum ar fi administratorul public, conducătorii serviciilor publice deconcentrate prevăzuți la art. 280 alin. (2) care nu sunt funcționari publici",
           "after": "(10) Dispozițiile alin. (2) lit. a) și ale alin. (3)-(8) nu se aplică funcției de administrator public.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Noile reguli de concurs amânate până la final de 2030",
-          "text": "Anexa nr. 12, cu normele de organizare a concursurilor, intră în vigoare pe 31 decembrie 2030, nu pe 1 ianuarie 2029. Până atunci se prelungește regimul tranzitoriu din OUG nr. 121/2023 (art. 597 alin. 1 lit. m).",
+          "title": "ANRE și Academia Oamenilor de Știință, în regim special",
+          "text": "ANRE trece din lista autorităților obligate să-și pună actele proprii de acord cu codul (anexa 13, art. 2) în cea cu regim special (art. 1). Pe listă intră și Academia Oamenilor de Știință.",
           "effect": "mai_rau",
-          "major": false,
-          "article": "art. 597 alin. (1) lit. m)",
-          "before": "m) prevederile anexei nr. 12 intră în vigoare la data de 1 ianuarie 2029.",
-          "after": "m) prevederile anexei nr. 12 intră în vigoare la data de 31 decembrie 2030.”",
+          "major": true,
+          "article": "anexa nr. 13, art. 1-2",
+          "before": "a) Autoritatea Națională de Reglementare în Domeniul Energiei;",
+          "after": "m)Autoritatea Națională de Reglementare în Domeniul Energiei.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "La promovare nu se mai testează competențele generale",
-          "text": "Examenele pentru nivelurile superioare 2-4 aveau probe suplimentare pentru competențele generale. Acum au probe doar pentru competențele specifice, deci accesul depinde mai mult de nota dată de evaluator (art. 478 alin. 5).",
+          "title": "Mai puține probe la promovarea în gradele superioare",
+          "text": "Inițial, examenele pentru gradele superior nivel 2-4 aveau și probe pentru competențele generale ale acestor grade. Acum art. 478 alin. (5) cere probe doar pentru competențele specifice ale instituției.",
           "effect": "mai_rau",
           "major": false,
           "article": "art. 478 alin. (5)",
@@ -273,137 +279,136 @@
           "afterAbsent": false
         },
         {
-          "title": "Personalul contractual cu regim special, definit doar prin anexă",
-          "text": "Inițial, la art. 539 alin. (2) lit. f), ministerele de interne și apărare erau numite direct în text. Acum categoria se stabilește doar prin lista din anexa nr. 13, în care a fost adăugată Academia Oamenilor de Știință.",
+          "title": "Noile reguli de concurs, amânate aproape doi ani",
+          "text": "Normele de concurs din anexa nr. 12 intră în vigoare la 31 decembrie 2030, nu la 1 ianuarie 2029 (art. 597 alin. 1 lit. m). Până atunci rămân regulile tranzitorii din OUG 121/2023 (art. X).",
           "effect": "neutru",
-          "major": true,
-          "article": "art. 539 alin. (2) lit. f); anexa nr. 13 art. 1",
-          "before": "f) personal contractual cu regim special reglementat de legislația specifică aplicabilă, încadrat la nivelul ministerelor cu atribuții în domeniul afacerilor interne și apărării, precum și în cadrul altor autorități și instituții publice prevăzute în anexa nr. 13.",
-          "after": "f) personal contractual cu regim special reglementat de legislația specifică aplicabilă, încadrat la nivelul autorităților și instituțiilor publice prevăzute în anexa nr. 13.",
+          "major": false,
+          "article": "art. 597 alin. (1) lit. m)",
+          "before": "m) prevederile anexei nr. 12 intră în vigoare la data de 1 ianuarie 2029.",
+          "after": "m) prevederile anexei nr. 12 intră în vigoare la data de 31 decembrie 2030.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "ANRE trecută la personal contractual cu regim special",
-          "text": "Autoritatea Națională de Reglementare în Domeniul Energiei nu mai e printre autoritățile obligate să-și armonizeze cadrele de competențe (anexa 13 art. 2). Acum apare la cele cu personal contractual cu regim special (art. 1).",
-          "effect": "neutru",
-          "major": true,
-          "article": "anexa nr. 13 art. 1-2",
-          "before": "a) Autoritatea Națională de Reglementare în Domeniul Energiei;",
-          "after": "m)Autoritatea Națională de Reglementare în Domeniul Energiei.",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Comisiile de concurs, constituite înainte de publicarea anunțului",
-          "text": "Un articol nou (art. IX) rescrie art. VII alin. (9) din OUG 121/2023. Comisiile de concurs și de contestații se constituie prin act al conducătorului, cel târziu la publicarea anunțului.",
+          "title": "Comisiile de concurs, constituite de conducătorul instituției",
+          "text": "În loc să abroge teza a doua din art. VII alin. (9) al OUG 121/2023, Camera rescrie alineatul: comisiile de concurs se constituie prin act al conducătorului instituției organizatoare (art. IX).",
           "effect": "neutru",
           "major": false,
           "article": "art. IX",
-          "before": null,
-          "after": "(9) În vederea organizării și desfășurării concursurilor de recrutare, de la momentul înștiințării Agenției Naționale a Funcționarilor Publici, dar nu mai târziu de data publicării anunțului privind concursul în condițiile legii, se constituie comisii de concurs",
-          "beforeAbsent": true,
+          "before": "se abrogă prevederile art. VII alin. (2), teza a doua a alin. (9) și alin. (11)",
+          "after": "se constituie comisii de concurs, respectiv comisii de soluționare a contestațiilor, prin act administrativ al conducătorului autorității sau instituției publice organizatoare a concursului.",
+          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Baza plafoanelor de 20% și 8% e neclară, la fel rotunjirea",
+            "text": "Contractualii pe durată nedeterminată devin funcționari publici fără concurs, timp de 12 luni",
             "major": true,
-            "article": "art. 393 alin. (7)-(8)"
+            "article": "art. VI"
           },
           {
-            "text": "Accesul la promovare depinde de nota 5 dată de șeful direct",
-            "major": true,
-            "article": "art. 479 alin. (1¹), (1³)"
-          },
-          {
-            "text": "Nota de acces nu intră în calificativ; nu e clar dacă poate fi contestată",
-            "major": true,
-            "article": "art. 479 alin. (1⁴)-(1⁵)"
-          },
-          {
-            "text": "Vechimea de 3 ani în grad și un an în instituție revine ca filtru",
-            "major": true,
-            "article": "art. 479 alin. (3), (1²)"
-          },
-          {
-            "text": "Administratorul public e exceptat de la concurs și cadrele de competențe",
-            "major": true,
-            "article": "art. 539 alin. (10); art. 554¹ alin. (8)"
-          },
-          {
-            "text": "Probele de promovare nu mai verifică competențele generale, deși anexa 10 le cere",
-            "major": false,
-            "article": "art. 478 alin. (5); anexa nr. 10 art. 157 alin. (3)"
-          },
-          {
-            "text": "Formulări diferite la detașare și transfer: „aceluiași domeniu”, „acelorași domenii”",
-            "major": false,
-            "article": "art. 505 alin. (12); art. 506 alin. (8²)"
-          },
-          {
-            "text": "Normele noi de concurs (anexa 12) se aplică abia din 31 decembrie 2030",
-            "major": false,
-            "article": "art. 597 alin. (1) lit. m)"
-          },
-          {
-            "text": "Nu e clar cine plătește deplasarea reprezentantului ANFP, din cauza termenului „acesteia”",
-            "major": false,
-            "article": "anexa nr. 12 art. 57 alin. (4)"
-          },
-          {
-            "text": "Rămân greșeli de redactare: „clasa l”, „elaborază”, „transparente”, „1)” în loc de „l)”",
-            "major": false,
-            "article": "art. 393 alin. (8); art. 401 alin. (5); art. 550 alin. (9)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Gradele superioare noi, doar pentru clasa I, prin transformare, reversibile la vacantare",
-            "major": true,
-            "article": "art. 393 alin. (3)-(6)"
-          },
-          {
-            "text": "Mandatul de viceprimar contează ca vechime în muncă și în specialitate",
+            "text": "Mandatul de viceprimar devine vechime în specialitate, oricare ar fi studiile",
             "major": true,
             "article": "art. 152 alin. (9)"
           },
           {
-            "text": "Incompatibilitatea constatată definitiv devine motiv de încetare pentru administratorul public",
+            "text": "Legea nu stabilește salariile pentru gradele superior nivel 2-4",
             "major": true,
-            "article": "art. 244 alin. (8) lit. c¹)"
+            "article": "art. 393"
           },
           {
-            "text": "Personalul contractual are îndatoriri, incompatibilități și răspundere disciplinară clar reglementate",
+            "text": "Contractualii, inclusiv informaticieni și medici, preiau limitele funcționarilor la libera exprimare",
             "major": true,
-            "article": "art. 549¹, 550, 553-553³"
+            "article": "art. 549¹"
           },
           {
-            "text": "Contractualii de specialitate se angajează prin concurs, după normele funcționarilor publici",
+            "text": "Abatere disciplinară vagă: „manifestări care aduc atingere prestigiului” instituției",
             "major": true,
+            "article": "art. 553² alin. (2) lit. g)"
+          },
+          {
+            "text": "Contractualii vinovați plătesc daune solidar cu instituția",
+            "major": true,
+            "article": "art. 553¹ alin. (2)"
+          },
+          {
+            "text": "Administratorul public e scos de sub regulile de concurs și promovare",
+            "major": true,
+            "article": "art. 539 alin. (10), art. 554¹ alin. (8)"
+          },
+          {
+            "text": "ANRE și Academia Oamenilor de Știință primesc regim special pentru contractuali",
+            "major": true,
+            "article": "anexa nr. 13, art. 1"
+          },
+          {
+            "text": "La nivel local, consiliul aprobă posturile transformate fără avizul ANFP",
+            "major": false,
+            "article": "art. V alin. (2)-(3)"
+          },
+          {
+            "text": "Promovarea depinde de nota 5 dată de evaluator unei competențe alese",
+            "major": false,
+            "article": "art. 479 alin. (1¹)-(1³)"
+          },
+          {
+            "text": "Proba de competențe generale la promovarea în gradele noi nu e obligatorie",
+            "major": false,
+            "article": "art. 478 alin. (5)"
+          },
+          {
+            "text": "Regim disciplinar hibrid, fără precizarea instanței care judecă contestațiile",
+            "major": false,
+            "article": "art. 553²"
+          }
+        ],
+        "good": [
+          {
+            "text": "Contractualii pot refuza în scris semnarea documentelor pe care le consideră ilegale",
+            "major": true,
+            "article": "art. 553 alin. (3)-(4)"
+          },
+          {
+            "text": "Contractualii nu răspund dacă au respectat legea și procedurile instituției",
+            "major": true,
+            "article": "art. 553¹ alin. (3)"
+          },
+          {
+            "text": "Reguli de conflict de interese și incompatibilități pentru contractuali, inclusiv declarații de avere",
+            "major": true,
+            "article": "art. 550"
+          },
+          {
+            "text": "Gradele superior nivel 2-4 sunt plafonate la 20%, respectiv 8% din posturi",
+            "major": false,
+            "article": "art. 393 alin. (7)-(8)"
+          },
+          {
+            "text": "Promovarea în nivelurile superioare cere 3 ani în grad și concurs sau examen",
+            "major": false,
+            "article": "art. 479 alin. (3)"
+          },
+          {
+            "text": "Sindicatul are reprezentant în comisia de disciplină pentru contractuali",
+            "major": false,
+            "article": "art. 553² alin. (5)"
+          },
+          {
+            "text": "Contractualii de specialitate se angajează prin concurs, după normele funcției publice",
+            "major": false,
             "article": "art. 554¹ alin. (1)"
           },
           {
-            "text": "Plafoanele de 20% și 8% limitează inflația de grade superioare",
+            "text": "Probele concursurilor de recrutare se înregistrează audio-video",
             "major": false,
-            "article": "art. 393 alin. (7)-(9); art. 478 alin. (6)"
+            "article": "anexa nr. 10, art. 126"
           },
           {
-            "text": "Detașarea și transferul în același domeniu nu mai cer reverificarea competențelor",
+            "text": "Raportul anual privind conduita contractualilor se publică și ajunge la ANFP",
             "major": false,
-            "article": "art. 505 alin. (12); art. 506 alin. (8²)"
-          },
-          {
-            "text": "Probele de concurs din etapa de recrutare se înregistrează audio-video",
-            "major": false,
-            "article": "anexa nr. 10 art. 126"
-          },
-          {
-            "text": "ANFP primește atribuții de gestiune și monitorizare pentru personalul contractual",
-            "major": false,
-            "article": "art. 401 alin. (5)"
+            "article": "art. 560 alin. (2)"
           }
         ],
         "partial": true
@@ -417,7 +422,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-18T10:23:13.683Z"
+      "basis": {
+        "a": "f1509a6705f49cce",
+        "b": "4e68834f26078a9c",
+        "findings": "3f5710e7ea18657b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:28:51.026Z"
     }
   ]
 }

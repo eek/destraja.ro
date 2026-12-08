@@ -1,69 +1,88 @@
 {
   "slug": "plx-677-2026",
   "billId": "PL-x 677/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:32:59.067Z",
-  "inputHash": "a27d16f11328",
-  "riskScore": 2.3,
-  "summary": "O lege bună și țintită, care extinde concediul la investigații, dar adaugă o condiție de recomandare medicală neclară care poate îngreuna și cazurile deja acoperite.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:22:58.003Z",
+  "inputHash": "0fde0c0a2edd",
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 1475,
+    "memoChars": 15275,
+    "baseline": {
+      "file": "data/baseline/plx-677-2026.json",
+      "key": "630b5d7980c0f067",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O extindere utilă pentru pacienții oncologici, dar cu o condiție nouă restrictivă și fără sursă de finanțare indicată.",
   "good": [
     {
-      "text": "Însoțitorul unui bolnav de cancer adult primește concediu plătit și pentru zilele de investigații (CT, RMN, biopsii, analize), nu doar pentru operații și tratamente.",
+      "text": "Extinde concediul plătit al însoțitorului pacientului oncologic adult și la investigații medicale; legea actuală acoperă doar operațiile și tratamentele.",
       "article": "art. unic, art. 30¹ alin. (1)",
-      "quote": "îl însoțește pe acesta la investigații, la intervenții chirurgicale și tratamente prescrise de medicul curant de specialitate",
+      "quote": "îl însoțește pe acesta la investigații, la intervenții chirurgicale și tratamente prescrise de medicul curant de specialitate.",
+      "lawQuote": "îl însoțește pe acesta la intervenții chirurgicale și tratamente prescrise de medicul specialist.",
       "weight": 3
     },
     {
-      "text": "Rămâne un singur însoțitor plătit pe zi, dar familia poate alterna de la o zi la alta. Regula se aplică acum și la investigații, ceea ce ține costurile sub control.",
+      "text": "Raportează acordul pentru un singur însoțitor la fiecare zi, nu la întregul tratament sau operație, permițând familiei să facă mai ușor cu schimbul.",
       "article": "art. unic, art. 30¹ alin. (2)",
-      "quote": "numai pentru o singură persoană pentru fiecare zi de investigație, intervenție chirurgicală, respectiv tratament",
+      "quote": "numai pentru o singură persoană pentru fiecare zi de investigație, intervenție chirurgicală, respectiv tratament, prescrise de medicul curant de specialitate.",
+      "lawQuote": "își poate exprima acordul prevăzut la alin. (1) numai pentru o singură persoană la fiecare intervenție chirurgicală, respectiv tratament.",
       "weight": 2
     },
     {
-      "text": "Recomandarea medicului curant leagă concediul de o nevoie medicală reală și reduce riscul ca dreptul să fie folosit abuziv din bani publici.",
-      "article": "art. unic, art. 30¹ alin. (1)",
-      "quote": "cu acordul pacientului, la recomandarea medicului curant de specialitate, îl însoțește pe acesta",
-      "weight": 1
-    },
-    {
-      "text": "Modificarea e îngustă: schimbă doar situațiile în care se poate lua concediul. Nu creează un concediu nou și nu mărește durata maximă sau indemnizația.",
-      "article": "art. unic",
-      "quote": "alineatele (1) și (2) se modifică și vor avea următorul cuprins",
-      "weight": 1
+      "text": "Păstrează neschimbat plafonul actual de cel mult 45 de zile pe an per pacient, astfel încât extinderea nu creează concedii nelimitate.",
+      "article": "art. 30¹ alin. (3) (nemodificat)",
+      "quote": null,
+      "lawQuote": "Durata de acordare a concediului și a indemnizației pentru îngrijirea pacientului cu afecțiuni oncologice este de cel mult 45 de zile calendaristice în interval de un an pentru un pacient.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Condiția nouă a recomandării medicului se aplică și la operații și tratamente, unde dreptul exista deja fără ea. Unii însoțitori pot pierde concediul sau îl pot primi mai târziu.",
+      "text": "Introduce cerința «la recomandarea medicului curant de specialitate» și pentru operații sau tratamente, îngreunând accesul la un drept pe care legea actuală îl dă fără această condiție.",
       "article": "art. unic, art. 30¹ alin. (1)",
-      "quote": "asiguratul care, cu acordul pacientului, la recomandarea medicului curant de specialitate, îl însoțește pe acesta",
-      "weight": 2
+      "quote": "asiguratul care, cu acordul pacientului, la recomandarea medicului curant de specialitate, îl însoțește pe acesta la investigații, la intervenții chirurgicale și tratamente",
+      "lawQuote": "asiguratul care, cu acordul pacientului, îl însoțește pe acesta la intervenții chirurgicale și tratamente prescrise de medicul specialist.",
+      "weight": 3
     },
     {
-      "text": "Legea nu spune în ce document se dă recomandarea și după ce criterii. Nici nu cere actualizarea normelor CNAS, așa că medicii și casele pot aplica regula diferit.",
-      "article": "art. unic, art. 30¹ alin. (1)",
-      "quote": "la recomandarea medicului curant de specialitate, îl însoțește pe acesta la investigații",
-      "weight": 2
+      "text": "Nu indică nicio sursă de finanțare, deși inițiatorii estimează un cost brut de 815 milioane lei/an din FNUASS, ceea ce ridică un risc constituțional și bugetar.",
+      "article": "art. unic",
+      "quote": null,
+      "weight": 3
     },
     {
-      "text": "Investigațiile trebuie prescrise de medicul curant de specialitate. Cele trimise de medicul de familie, cum sunt unele analize de rutină, par să rămână în afara dreptului.",
+      "text": "Înlocuiește «medicul specialist» cu «medicul curant de specialitate», riscând să excludă investigațiile sau procedurile prescrise de alți medici specialiști ori de medicul de familie.",
       "article": "art. unic, art. 30¹ alin. (1) și (2)",
-      "quote": "fiecare zi de investigație, intervenție chirurgicală, respectiv tratament, prescrise de medicul curant de specialitate",
+      "quote": "îl însoțește pe acesta la investigații, la intervenții chirurgicale și tratamente prescrise de medicul curant de specialitate.",
+      "lawQuote": "îl însoțește pe acesta la intervenții chirurgicale și tratamente prescrise de medicul specialist.",
+      "weight": 2
+    },
+    {
+      "text": "Nu clarifică forma recomandării medicale și nici dacă limita de un însoțitor se aplică întregii zile când pacientul face atât investigații, cât și tratament.",
+      "article": "art. unic, art. 30¹ alin. (1) și (2)",
+      "quote": "numai pentru o singură persoană pentru fiecare zi de investigație, intervenție chirurgicală, respectiv tratament, prescrise de medicul curant de specialitate.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Condiția «la recomandarea medicului curant de specialitate» ar trebui scoasă sau limitată la investigații, iar legea ar trebui să spună în ce document se consemnează.",
+    "text": "Eliminarea cerinței «la recomandarea medicului curant de specialitate», păstrarea termenului actual «medicul specialist» și indicarea sursei de finanțare în bugetul FNUASS.",
     "removes": [
       0,
-      1
+      1,
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.3
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

@@ -315,9 +315,16 @@ async function announcements() {
       // Două loturi la rând din care nu s-a deschis niciun articol: mai degrabă n-avem rețea decât au dispărut toate.
       dead = !r.calls && r.missed ? dead + 1 : 0;
       if (dead >= 2) {
-        console.log('  ⏸️ două loturi la rând fără niciun articol deschis; restul rămâne pe mâine');
-        saveHistory(q.h);
-        return report(calls, added, true);
+        // Înainte să tragem concluzia că n-avem rețea, verificăm: pe 1 decembrie rețeaua mergea, doar câteva site-uri
+        // (cotidianul.ro, dcnews.ro) răspundeau 403 la toate articolele unui proiect. fetchPage vrea HTML, deci prima pagină,
+        // nu robots.txt (pe 2 decembrie verificarea a dat „fără rețea” din cauza asta). Atunci mergem mai departe; articolele
+        // acelea ajung citite după TRIES zile de încercări.
+        if (!(await fetchPage('https://destraja.ro/')).error) dead = 0;
+        else {
+          console.log('  ⏸️ două loturi la rând fără niciun articol deschis și nici destraja.ro nu răspunde; restul rămâne pe mâine');
+          saveHistory(q.h);
+          return report(calls, added, true);
+        }
       }
       if (r.failed && ++failures >= 3) {
         console.log('  ⏸️ trei răspunsuri ratate la rând; restul rămâne pe mâine');
@@ -340,7 +347,8 @@ async function announcements() {
 
 function report(calls, added, stopped) {
   console.log(`✅ istoric: ${JSON.stringify({ calls, added, stopped })}`);
-  if (stopped) process.exitCode = 1;
+  // 3: oprit fără rețea, nu eșuat; rularea zilnică spune „amânat pe mâine”.
+  if (stopped) process.exitCode = 3;
 }
 
 fs.mkdirSync(OUT, { recursive: true });

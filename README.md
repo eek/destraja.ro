@@ -9,7 +9,7 @@
 
 <p align="center">
   <b>Stăm de strajă. Să știi ce se pregătește.</b><br>
-  Proiectele aflate în consultare la Senat, ce înseamnă pentru tine și cum trimiți o obiecție oficială. Pe înțelesul tuturor.
+  Proiectele de lege de la Senat și Camera Deputaților, ordonanțele de urgență și legislația în vigoare, pe înțelesul tuturor.
 </p>
 
 <p align="center">
@@ -22,105 +22,63 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/home-dark.webp">
-  <img src=".github/readme/home-light.webp" alt="Prima pagină destrajă.ro: titlul „Stăm de strajă. Să știi ce se pregătește.” și satul 3D, cu avizierul proiectelor aflate în consultare">
+  <img src=".github/readme/home-light.webp" alt="Prima pagină destrajă.ro">
 </picture>
 
-## Ce este
+## De ce am făcut site-ul
 
-**destrajă.ro** (până pe 28 octombrie 2026, lastraja.ro) urmărește fiecare proiect de lege aflat în consultare publică la
-[Senatul României](https://www.senat.ro/LegiProiect.aspx). Trei modele AI, Gemini, Claude și ChatGPT, citesc separat
-textul oficial. Site-ul traduce fiecare proiect într-o propoziție, îi dă un scor de risc și te ajută să trimiți o opinie
-oficială la Senat înainte să expire termenul.
+Când se pregătește o lege care te afectează, de obicei afli abia după ce a trecut. Textele stau în PDF-uri scanate pe site-urile Parlamentului, scrise în limbaj juridic, fără să-ți spună ce articol modifică de fapt din legea de azi.
 
-Proiect civic independent: nu reprezentăm Senatul și nu lucrăm pentru niciun partid.
+Am făcut **destrajă.ro** (până pe 28 octombrie 2026, lastraja.ro) ca să poți urmări din timp ce se schimbă: proiectele de lege de la Senat și Camera Deputaților, ordonanțele de urgență ale Guvernului (inclusiv unde a ajuns legea lor de aprobare și când expiră termenul de adoptare tacită) și legislația în vigoare, la [destrajă.ro/acte](https://destraja.ro/acte).
+
+Pentru fiecare proiect sau ordonanță, trei modele AI (Gemini, Claude și ChatGPT) citesc separat textul oficial și legea pe care o modifică. Fiecare dă un scor de risc de la 1 la 10, explică pe românește ce schimbă în viața de zi cu zi și unde sunt problemele. La Senat, unde consultarea e deschisă, site-ul îți pregătește textele pentru formular și un memoriu `.docx` completat direct în browser.
+
+Un exemplu concret: la **OUG nr. 47/2026**, despre gazul pentru termoficare (scor 5,7), modelele au semnalat două schimbări strecurate fără legătură cu titlul, anume devansarea bonusurilor de performanță pentru ANAF și vamă pe 1 decembrie 2026 și măriri de salarii la firmele de stat fără memorandum al Guvernului. La **B660/2026**, proiect de la Senat despre accesul la informațiile publice (risc ridicat, 7,7), analiza arată cum criteriile vagi de refuz și tarifele neplafonate pot bloca cererile pe Legea 544.
+
+La 8 decembrie 2026, site-ul urmărește 118 proiecte din consultarea Senatului, 781 de proiecte înregistrate la Camera Deputaților în 2026 (plus 1.773 rămase din 2020–2025), 760 de ordonanțe de urgență din 2021–2026 și 249.516 acte din Monitorul Oficial pe `/acte`. Are 1.121 de analize complete și voturi nominale pentru 622 de proiecte.
+
+E un proiect civic independent, pe care îl fac și îl întrețin în timpul meu. Nu reprezint Parlamentul, Guvernul sau vreun partid.
 
 ## Ce găsești pe site
 
-- **O propoziție pe înțeles** pentru fiecare proiect: ce schimbă pentru tine, nu doar ce scrie în titlul oficial.
-- **Trei lecturi AI, separate.** Scorul fiecărui model e la vedere, la fel și locurile în care nu sunt de acord.
-  Afirmațiile inițiatorilor sunt verificate față de text.
-- **Kitul de obiecție în 60 de secunde:** textele gata dimensionate pentru formularul Senatului (50 și 400 de
-  caractere) și un memoriu .docx, completat cu numele tău direct în browser.
-- **Semnale:** procedura de urgență, avizele negative ale Consiliului Economic și Social (cu motivele, citate din aviz)
-  și proiectele semnate împreună de putere și opoziție.
-- **Presa:** doar articole verificate, care există și citează proiectul, cu poziția lor față de proiect (critic,
-  favorabil, neutru, mixt) acolo unde cel puțin doi din trei cititori sunt de acord.
-- **Ce spun organizațiile:** scrisorile, petițiile și punctele de vedere ale ONG-urilor, sindicatelor, patronatelor și
-  organizațiilor profesionale, cu semnatarii numărați din document.
-- **Parlamentarii:** proiectele fiecăruia și datele de contact oficiale de pe cdep.ro și senat.ro.
-- **Cum s-a votat:** voturile nominale din plenul Camerei și al Senatului, pe grupuri și pe nume, cu linkul oficial; pe
-  pagina fiecărui parlamentar, cum a votat la proiectele urmărite.
-- **Alerte pe e-mail** în zilele lucrătoare, doar când apare ceva nou.
-- **Camera de presă:** rezumat, titluri verificabile, harta coalițiilor și export CSV.
+- **Senat și Camera Deputaților** (`/senat`, `/camera`, `/uitate`): proiectele din consultarea Senatului, toate proiectele de la Cameră din 2026 și cele din 2020–2025 încă în dezbatere, inclusiv proiectele blocate de luni sau ani fără niciun pas procedural.
+- **Ordonanțe de urgență** (`/ordonante`): lista ordonanțelor pe ani, starea fiecăreia (în vigoare, abrogată, încorporată), unde e legea de aprobare, termenul de adoptare tacită cât e la Senat și marcaj când cel puțin două modele găsesc schimbări fără legătură cu titlul.
+- **Legislația în vigoare și Monitorul Oficial** (`/acte`, `/monitorul-oficial`): biblioteca actelor din Monitorul Oficial, cu relații între acte și forme consolidate, plus statistici pe zile și ani din 1990 încoace și actele păstrate de dinainte de 1990.
+- **Pagina fiecărui proiect** (`/legi/...`, `/camera/...`): scorul celor trei modele și unde nu sunt de acord, comparația pe perechi, lista „Ce e bine și ce strică”, ce s-a schimbat între forme, amendamentele din comisii, textul exact al articolelor modificate (la click pe referință) și kitul pentru trimiterea unei opinii oficiale.
+- **Căutare** (`/cauta`): după număr de proiect, cuvinte obișnuite, numele unui parlamentar sau legea modificată.
+- **Voturi nominale și parlamentari** (`/parlamentari`): cum a votat fiecare senator și deputat în plen, proiectele semnate ca inițiator și datele oficiale de contact de pe `senat.ro` și `cdep.ro`.
+- **Avize și agendă** (`/agenda`): avizele CES (cu motivele citate), punctul de vedere al Guvernului, Consiliul Legislativ, Consiliul Fiscal, avizele comisiilor Camerei și calendarul ședințelor din ambele camere.
+- **Presă, organizații și date pentru jurnaliști** (`/presa`): articole verificate cu poziția lor față de proiect, scrisorile și petițiile ONG-urilor și sindicatelor (cu semnatarii numărați din document), harta coalițiilor și export CSV.
+- **Alerte pe e-mail** (`/abonare`): în zilele lucrătoare, doar când apare ceva nou, pe trei niveluri (toate proiectele, risc moderat și ridicat, doar risc ridicat).
+- **MCP public și date deschise** (`/mcp`, `/date`): server MCP gratuit, fără cont și doar citire la `https://destraja.ro/api/mcp` (`search_bills`, `list_bills`, `get_bill`, `get_submission_context`), ca să poți întreba Claude, ChatGPT sau alt asistent direct despre proiecte.
+- **Raportare de greșeli și noutăți** (`/noutati`): buton „Semnalează o greșeală” sub fiecare analiză și jurnalul tuturor schimbărilor făcute pe site.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/bill-dark.webp">
-  <img src=".github/readme/bill-light.webp" alt="Pagina unui proiect: scorul de risc, propoziția pe înțeles, termenul, procedura de urgență, presa și partidele inițiatorilor">
+  <img src=".github/readme/bill-light.webp" alt="Pagina unui proiect pe destrajă.ro">
 </picture>
 
 ## Cum funcționează
 
-În fiecare zi lucrătoare la 09:30 rulează `npm run straja:daily`:
+În fiecare zi lucrătoare la 09:30 rulează pe Mac-ul meu lanțul zilnic (`npm run straja:daily`), ajutat de două mașini virtuale pe NAS-ul meu: una citește listele și agendele Parlamentului pe parcursul zilei, cealaltă servește paginile de la `/acte` și căutarea.
 
-```mermaid
-flowchart LR
-  S[senat.ro] -->|proiecte noi și PDF-uri| T[Textul scanărilor<br/>MinerU + Tesseract]
-  T --> A[Gemini · Claude · ChatGPT<br/>fiecare separat, fără unelte]
-  A --> D[(data/)]
-  P[Presa] -->|doar linkuri verificate| D
-  O[Pozițiile organizațiilor] -->|doar documente verificate| D
-  R[Rapoartele cititorilor] -->|reverificate de cele trei modele| D
-  D --> B[Next.js, export static]
-  B --> C[Cloudflare]
-  C --> E[Alerte pe e-mail]
-```
+1. **Sursele oficiale:** citim proiectele și documentele de pe `senat.ro` și `cdep.ro`, textul în vigoare al articolelor modificate și indexul de pe `legislatie.just.ro`, prima pagină a Monitorului Oficial și notele de fundamentare de pe `gov.ro`. PDF-urile scanate sunt citite local cu [MinerU](https://github.com/opendatalab/MinerU) și verificate pagină cu pagină cu Tesseract.
+2. **Consiliul celor trei modele:** fiecare text nou e citit separat de Gemini (Gemini 4 Neon prin `agy`), Claude și ChatGPT (GPT 6.1 Sol prin `codex`), împreună cu textul în vigoare al articolelor pe care le modifică. Separat, un model deschis (`d3-ultra`) compară proiectele pe perechi, iar poziția articolelor de presă o clasifică `GLiDE`, `d1-3B` și `GPT-6 Luna`.
+3. **Verificări deterministe în cod:** dincolo de modele, codul verifică citatele față de documentele oficiale, numără semnatarii petițiilor, citește voturile și avizele comisiilor, verifică prospețimea datelor și publică site-ul static pe Cloudflare.
 
-1. **Senatul** (`scripts/straja-sync.mjs`): proiectele noi, PDF-urile lor și textul. PDF-urile Senatului sunt scanări,
-   așa că le citim cu [MinerU](https://github.com/opendatalab/MinerU) 4, local, care păstrează titlurile și tabelele, și
-   verificăm fiecare pagină cu Tesseract în română. O pagină pe care MinerU o repetă în buclă sau din care pierde text
-   vine de la Tesseract (`scripts/lib/pdf-text.mjs`).
-2. **Analiza** (`straja-council.mjs`): fiecare model citește proiectul separat și dă un scor de la 1 la 10. Publicăm
-   consensul și scorul fiecăruia. Apoi `straja-ces.mjs` rezumă motivele avizelor negative CES.
-3. **Presa** (`straja-news.mjs`): caută articole despre proiectele aflate în consultare și păstrează doar linkurile care
-   se încarcă și conțin citatul dat de model. Apoi `straja-stance.mjs` dă textul fiecărui articol, curățat cu
-   trafilatura, la trei cititori: două modele de decizie open source rulate pe Mac, Clef (Cloudflare) și d1-3B (Liquid
-   AI), plus GPT-6 Luna prin Codex. Răspund la patru întrebări fixe: poziția față de proiect, tipul sursei, dacă e chiar
-   despre proiect și dacă e un comunicat de partid. Pe site punem eticheta doar unde cel puțin doi sunt de acord (detalii
-   în [`scripts/local-models`](scripts/local-models/README.md)).
-4. **Pozițiile organizațiilor** (`straja-positions.mjs`): caută scrisori deschise, petiții, solicitări și puncte de vedere,
-   inclusiv pe site-urile emitenților. O poziție apare doar dacă pagina sau PDF-ul se deschide, pomenește proiectul și
-   conține citatul; lista semnatarilor e numărată din document, cu numerotarea verificată. Proiectele cu risc ridicat
-   sau aproape de termen sunt verificate zilnic, cele cu risc moderat la 3 zile, restul o dată pe săptămână, cel mult 16
-   pe zi.
-5. **Parlamentarii** (`straja-mps.mjs`): datele de contact de pe fișele oficiale, o cerere pe secundă.
-6. **Voturile din plen** (`straja-votes.mjs`): lista nominală a fiecărui vot, de pe pagina legată din fișa proiectului.
-   La Cameră, `evot2015.Nominal?idv=N` (doar deputații prezenți); la Senat, `VoturiPlenDetaliu.aspx?AppID=…`, legată din
-   rândul „adoptat/respins de Senat” al fișei. Zilnic doar fișele noi sau schimbate, cel mult 15 cereri la cdep.ro;
-   `--backfill` trece prin tot anul. Comisiile nu votează nominal: din raportul comisiei păstrăm fraza cu majoritatea.
-7. **Rapoartele cititorilor** (`straja-reports.mjs`): o greșeală semnalată pe site e reverificată de cele trei modele față
-   de textul oficial.
-8. **Memoriile .docx** (`straja-docx.mjs`), apoi verificări, build, publicare pe Cloudflare și ediția zilnică a alertelor
-   (`straja-digest.mjs`).
-
-Rezultatele intră în `data/`, cu tot istoricul lor în git.
+Toate detaliile pentru cititori sunt pe [destrajă.ro/metodologie](https://destraja.ro/metodologie). Partea tehnică de operare e în [docs/intretinere.md](docs/intretinere.md).
 
 ## De ce poți avea încredere
 
-- **Totul e public:** codul, prompturile, răspunsurile modelelor și datele. Poți vedea exact ce a primit fiecare model
-  și ce a răspuns.
-- **Modelele nu au unelte când citesc proiectele și rapoartele.** Primesc textul în prompt și răspund cu JSON; nu pot
-  naviga, rula comenzi sau scrie fișiere. Doar căutarea în presă și cea a pozițiilor organizațiilor folosesc căutare
-  web, tot fără terminal și fără fișiere.
-- **Citatele se verifică în cod.** Un motiv dintr-un aviz CES apare doar dacă citatul lui e găsit literal în aviz. O
-  poziție a unei organizații apare doar dacă documentul pomenește proiectul și conține citatul; semnatarii sunt
-  numărați din listă, nu luați de la model.
-- **Corecturile au reguli.** O greșeală raportată corectează analiza doar dacă toate trei modelele o confirmă cu citate
-  verificate, iar corectura apare pe pagină, cu data. Restul rapoartelor ajung la un om.
-- **Fără conturi și fără reclame.** Statisticile pornesc doar după ce accepți.
+- **Modelele nu au unelte când citesc proiectele și rapoartele.** Primesc textul în prompt, într-un folder gol, fără terminal, fără fișiere și fără chei de acces, și răspund cu JSON. Doar căutarea în presă și cea a pozițiilor organizațiilor au acces la căutare web, tot fără terminal și fără fișiere.
+- **Citatele și documentele sunt verificate în cod.** Un motiv dintr-un aviz, un punct din „Ce e bine și ce strică”, un articol de presă sau o poziție a unei organizații apare pe site doar dacă documentul există și citatul se găsește literal în text. Păstrăm copii ale PDF-urilor oficiale, cu amprente publice la `/documente/amprente.json`, și le verificăm săptămânal față de sursă.
+- **Tot istoricul e în git.** Codul, prompturile, datele și răspunsurile modelelor sunt publice. Fiecare pagină de proiect spune când a fost făcută analiza și marchează deschis dacă o secțiune e în curs de actualizare.
+- **Corecturile au reguli clare.** Când cineva semnalează o greșeală, toate cele trei modele o verifică față de textul oficial. Analiza se corectează automat doar dacă toate trei confirmă eroarea cu citate verificate; altfel, raportul ajunge la mine. Corecturile rămân vizibile pe pagina proiectului.
+- **Fără conturi și fără reclame.** Statisticile (Google Analytics) pornesc doar după ce accepți.
 
 ## Pornește site-ul local
 
-Ai nevoie doar de Node.js 20 sau mai nou. Datele sunt deja în `data/`, deci nu-ți trebuie abonamente AI.
+Pentru site ajunge Node.js 20; testele și scripturile au nevoie de Node.js 24. Datele sunt deja în `data/`, deci nu-ți trebuie chei AI ca să rulezi site-ul.
 
 ```bash
 git clone https://github.com/eek/destraja.ro.git
@@ -131,162 +89,39 @@ npm run dev       # http://localhost:3000
 
 | Comandă | Ce face |
 |---|---|
-| `npm run dev` | site-ul în modul de dezvoltare |
-| `npm run build` | exportul static în `out/` |
-| `npm run preview` | build plus Worker-ul și D1 local, ca pe Cloudflare (`wrangler dev`) |
-| `npm run deploy` | migrațiile D1, build și publicarea pe destraja.ro (doar pentru întreținător) |
+| `npm run dev` | pornește site-ul în modul de dezvoltare |
+| `npm run build` | face exportul static în `out/` |
+| `npm run preview` | build plus Worker-ul și D1 local (`wrangler dev`) |
+| `npm test` | rulează testele scripturilor din `scripts/lib/` |
+| `npm run deploy` | migrațiile D1, build și publicarea pe destraja.ro (pentru întreținere) |
 
-## Structura
-
-| Folder | Ce e |
-|---|---|
-| `src/app/` | paginile (Next.js, export static) |
-| `src/components/` | componentele; satul 3D (three.js) e în `home/sat/` |
-| `src/lib/` | citirea datelor, calculele pentru grafice, exportul, Google Analytics |
-| `worker/` | Worker-ul Cloudflare: rapoarte, abonări, confirmări, preferințe, alerte |
-| `migrations/` | schema bazei D1 |
-| `scripts/` | lanțul zilnic: Senat, OCR, modele, presă, parlamentari, alerte |
-| `.agents/` | agenții Gemini: unul fără unelte, unul doar cu căutare web |
-| `email/` | șablonul e-mailurilor |
-| `data/` | datele publicate |
-| `public/docs/` | memoriile .docx |
-
-## Pentru întreținere
-
-### Lanțul zilnic
-
-`npm run straja:daily` rulează luni–vineri la 09:30 prin launchd (`scripts/install-daily.sh`; `--remove` îl oprește).
-Are nevoie de:
-- CLI-urile `agy` (Gemini), `claude` și `codex`, autentificate (implicit în `~/.local/bin`, sau căile din `AGY_BIN`,
-  `CLAUDE_BIN`, `CODEX_BIN`);
-- OCR-ul: `brew install uv tesseract ocrmypdf`, apoi `sh scripts/install-ocr.sh`. Scriptul pune MinerU 4 într-un venv
-  Python 3.12 în `~/.local/share/lastraja-ocr` (cu modelele, ~3 GB pe disc; o rulare ține 4–9 GB de RAM) și copiază
-  acolo limbile Tesseract `ron`, `eng` și `osd`, ca un `brew upgrade` să nu strice româna. Fără MinerU textele se citesc
-  doar cu Tesseract, iar fără ocrmypdf rămâne stratul de text al PDF-ului;
-- un token Cloudflare în `.env`.
-
-La final face commit cu datele zilei (doar `data/`, `public/docs` și `public/email`, și doar de pe ramura `main`) și push
-pe GitHub, după ce preia ce s-a aprobat între timp prin PR. Jurnalul e în `ops/logs/`, iar la final apare o notificare
-macOS. Un pas care eșuează nu oprește restul, cu excepția verificării datelor: fără date valide nu publicăm.
-
-Ce face rularea când ceva nu merge:
-- fără rețea la pornire așteaptă cel mult 15 minute, iar pasul Senatului, dacă a căzut din lipsă de rețea, se reia o dată;
-- un pas care își depășește limita de timp e oprit cu tot ce a pornit (modelele, OCR-ul), ca să nu rămână procese în urmă;
-- dacă semnarea commit-ului sau GitHub cer 1Password deblocat, apare o notificare și mai încearcă de trei ori, din zece
-  în zece minute. Dacă tot nu merge, datele rămân necomise, cu un semn în `.cache/commit-pending`, și intră în git la
-  începutul rulării următoare;
-- o ediție de e-mail oprită pe drum (`data/digests/pending.json`) se reia înaintea celei de azi.
-
-Supravegherea: rularea anunță site-ul când pornește și când termină (`POST /api/run`, `worker/watch.ts`). Dacă într-o zi
-lucrătoare n-a pornit până la 11:30, n-a terminat până la 18:00 sau a terminat cu pași eșuați, site-ul scrie la
-contact@destraja.ro, o singură dată pentru fiecare fel de problemă. După trei zile la rând fără rulare nu mai scrie până
-la următoarea. `node scripts/straja-daily.mjs --test-alert` cere un mesaj de probă. Cu `--no-deploy` rularea nu anunță
-nimic.
-
-Fiecare pas merge și separat: `npm run straja:sync`, `straja:council <slug>`, `straja:news`, `straja:stance`,
-`straja:positions`, `straja:mps`, `straja:votes`, `straja:reports`, `straja:docx`, `straja:digest`, `straja:baseline`. `--skip-news`, `--skip-positions` și
-`--skip-mps` sar peste pașii respectivi în rularea zilnică. Textele PDF-urilor se refac cu
-`node scripts/straja-texts.mjs --force [slug]`; rezultatele OCR rămân în `.cache/ocr`, așa că o refacere după o schimbare
-de cod durează secunde, iar o recitire completă (`--fresh`) durează 1,5–2 ore.
-
-### Date
-
-- `data/senat-bills.json`: proiectele preluate de pe senat.ro.
-- `data/analyses/*.json`: analizele celor trei modele, cu consensul.
-- `data/texts/<slug>/`: textul fiecărui PDF, în Markdown (`.md`, afișat pe pagina proiectului, cu titluri și tabele) și
-  ca text simplu (`.txt`, pentru modele și pentru verificarea citatelor). `_meta.json` spune cum a fost citit:
-  `mineru`, `mineru+ocr` (unele pagini de la Tesseract), `ocr` (doar Tesseract) sau `text` (stratul PDF-ului).
-- `data/baseline/<slug>.json`: textul în vigoare al articolelor pe care le modifică proiectul, din forma consolidată de
-  pe legislatie.just.ro (`scripts/straja-baseline.mjs`, `scripts/lib/baseline.mjs`), pentru toate proiectele cu text de
-  la Senat și de la Cameră, pe forma analizată (`form`), cu linkul oficial și momentul preluării. Ce nu se găsește
-  apare ca `not-found` (cu motivul), articolele pe care proiectul le introduce ca `new`, instrucțiunile fără articol
-  (anexe, capitole) în `unresolved`; un act abrogat în întregime are `repealed: true` (și tot textul, dacă e scurt).
-  `data/baseline/_acts.json` ține actele citite, cu adresa, ziua ultimei verificări
-  și amprenta textului; actele întregi stau o zi în `.cache/legislatie`. Rularea zilnică reface proiectele noi sau
-  schimbate și recitește legile o dată pe săptămână. Intră în promptul consiliului doar cu `COUNCIL_BASELINE=1`
-  (secțiunea „TEXTUL ÎN VIGOARE AL ARTICOLELOR MODIFICATE”, cel mult 40.000 de caractere, între 1.500 și 8.000 pe
-  articol, după câte sunt, cu alineatele atinse de proiect păstrate întâi), iar analiza spune ce bază a folosit
-  (`baseline`). `npm test` rulează testele cititorului.
-- `data/ces/`, `data/news/`, `data/mp-contacts.json`: avizele CES, presa verificată, contactele parlamentarilor.
-- `data/votes/<slug>.json`: voturile nominale din plen ale proiectului (Camera și Senatul), cu totalurile, grupurile, votul
-  fiecărui parlamentar (`mp` e slug-ul paginii lui) și pagina oficială, plus ce spune raportul comisiei despre majoritate.
-  Paginile oficiale stau în `.cache/cdep-votes` și `.cache/senat-votes`, ce s-a verificat în `.cache/votes-state.json`;
-  `node scripts/straja-votes.mjs --offline` reface fișierele din cache, fără nicio cerere.
-- `data/positions/<slug>.json`: pozițiile organizațiilor. `positions` sunt cele verificate (pe site): emitentul, poziția
-  (`retragere`, `respingere`, `modificare`, `sustinere`), citatul, data, pagina și documentul, semnatarii numărați din
-  document (doar organizațiile cu nume) și ziua verificării. `pending` sunt propunerile care au picat o verificare, cu
-  motivul, doar pentru tine. O poziție găsită altfel se adaugă cu
-  `npm run straja:positions -- <slug> --add --issuer=… --stance=… --quote=… --page=… --doc=…` și trece prin aceeași
-  verificare; `--recheck` le reverifică pe cele salvate, fără modele.
-- `data/citizen-one-liners.json`: propoziția pe înțelesul tuturor, scrisă pentru proiectele de la lansare. Un proiect
-  nou fără intrare aici afișează rezumatul modelelor (`summaryTlDr`).
-- `src/lib/site.ts`: proiectul pus în față, împărțirea putere/opoziție (de revizuit când se schimbă coaliția), datele
-  operatorului și cheile publice.
-
-### Rapoarte de erori
-
-`worker/index.ts` primește raportul pe `POST /api/report`, îl verifică cu Turnstile (`TURNSTILE_SECRET`, pus cu
-`wrangler secret put`) și îl salvează în D1, fără IP și fără e-mail. `npm run straja:reports` le verifică: cele trei
-modele, fără unelte, compară raportul cu textul oficial. Analiza se corectează singură doar dacă toate trei confirmă
-greșeala cu citate găsite literal în analiză și în textul oficial, iar corectura propusă de Claude e aprobată de
-celelalte două. Textul raportului nu ajunge niciodată la modelul care scrie corectura. Restul ajunge în
-`ops/digest/AAAA-LL-ZZ.md`, de decis manual.
-
-### Alerte pe e-mail
-
-Vizitatorii aleg un nivel (`all`: tot, cu rezumat; `yellow`: risc mediu și ridicat; `red`: doar risc ridicat) și confirmă
-adresa din e-mail. `worker/subscribe.ts` trimite confirmarea și ține abonații în D1. Toate e-mailurile pleacă prin Resend
-(`worker/mail.ts`, de la `alerte@destraja.ro`, cu secretul `RESEND_API_KEY`); adresele care resping definitiv mesajele
-sau le marchează ca spam ies din listă prin webhookul Resend (`POST /api/mail/events`, cu `RESEND_WEBHOOK_SECRET`). Linkurile de preferințe și dezabonare sunt semnate cu `SUBSCRIBE_KEY`;
-dezabonarea dintr-un click (`List-Unsubscribe`) șterge adresa.
-
-`npm run straja:digest` scrie ediția zilei în `ops/digest/` (previzualizare). Cu `--send` o trimite prin Worker
-(`POST /api/digest`, cu `DIGEST_TOKEN`) și actualizează `data/digests/state.json`, evidența a ce au primit deja abonații.
-Un nivel primește e-mail doar dacă are ceva nou. Adresele nu ajung pe calculatorul care rulează scriptul.
-
-- `.cache/email-paused-until` cu o dată `AAAA-LL-ZZ` oprește trimiterea până în ziua aceea inclusiv.
-- După mai mult de 7 zile fără nicio ediție, `--send` nu trimite de la sine tot ce s-a strâns: cere `--anunt=<nume>` (un
-  anunț scris de mână în `email/anunturi/<nume>.md`, apoi noutățile), `--tot` (ediția strânsă, așa cum e) sau `--de-azi`
-  (nimic, și evidența se mută la zi). În rularea zilnică anunțul se alege scriind numele lui în `.cache/digest-anunt`.
-- O ediție oprită pe drum de serviciul de e-mail rămâne în `data/digests/pending.json` și se reia la rularea următoare,
-  înaintea ediției zilei, doar către cine n-a primit-o.
-
-### Statistici
-
-Google Analytics pornește doar după acordul vizitatorului. Un link sau un buton nou se măsoară cu
-`{...trackAttrs('nume_eveniment', { bill_id })}` (lista evenimentelor e în `src/lib/analytics.ts`); nu trimitem
-niciodată texte scrise de vizitator.
-
-### Local, cu Worker
-
-`npm run preview` folosește cheile de test Turnstile și secretele din `.dev.vars` (ignorat de git) și o bază D1 locală
-(`npx wrangler d1 migrations apply lastraja --local`). Cu `RESEND_API_KEY=local` în `.dev.vars` e-mailurile nu pleacă:
-Worker-ul le scrie în consola lui `wrangler dev`. Cu cheia adevărată pleacă de-adevăratelea, deci doar spre adresele de
-probă ale Resend (`delivered@resend.dev`).
+Pentru lanțul zilnic, structura folderelor, datele din `data/`, alerte și rularea locală cu Worker, vezi [docs/intretinere.md](docs/intretinere.md).
 
 ## Contribuie
 
-Greșelile de afișare, textele, accesibilitatea și codul se repară prin pull request; vezi [CONTRIBUTING.md](CONTRIBUTING.md).
-O greșeală într-o analiză se semnalează de pe pagina proiectului, nu prin PR. Problemele de securitate se trimit
-privat; vezi [SECURITY.md](SECURITY.md).
+Dacă găsești un bug, o problemă de afișare sau ai o idee bună, deschide un issue sau un pull request. Pașii sunt în [CONTRIBUTING.md](CONTRIBUTING.md). Dacă vezi o greșeală într-o analiză de proiect, trimite-o direct din butonul „Semnalează o greșeală” de pe pagina proiectului, nu prin PR. Problemele de securitate se trimit privat; vezi [SECURITY.md](SECURITY.md).
+
+Site-ul e mai bun datorită celor care au pus umărul (lista completă e pe [destrajă.ro/contributori](https://destraja.ro/contributori)):
+
+- [@rboarescu](https://github.com/rboarescu), pentru codul care aduce textul în vigoare al articolelor modificate de pe `legislatie.just.ro` ([PR #5](https://github.com/eek/destraja.ro/pull/5)) și ideea verificării capcanelor pe articole cu citate exacte;
+- [Gabi Udrescu](https://github.com/gabiudrescu), pentru skill-ul Claude Code care te ajută să scrii un punct de vedere pas cu pas ([PR #4](https://github.com/eek/destraja.ro/pull/4));
+- [@pdumitri](https://github.com/pdumitri), pentru observațiile despre site și descărcarea punctelor de vedere ([issues #2](https://github.com/eek/destraja.ro/issues/2) și [#7](https://github.com/eek/destraja.ro/issues/7));
+- și toți cititorii care semnalează greșeli în analize.
 
 ## Licență
 
 - **Codul:** [AGPL-3.0](LICENSE). Dacă rulezi o versiune modificată pe un site, publică și tu modificările.
-- **Analizele și datele:** [CC BY 4.0](LICENSE-DATA.md). Le poți prelua și adapta, inclusiv în scop comercial, dacă
-  citezi sursa: online, cu link la pagina proiectului pe destrajă.ro; în tipar, la radio sau la TV, „potrivit
-  destrajă.ro”. Textele oficiale, citatele de presă, datele de contact ale parlamentarilor și logoul nu intră în
-  licență; detalii în [LICENSE-DATA.md](LICENSE-DATA.md).
-- **OCR:** textul documentelor scanate e recunoscut cu [MinerU](https://github.com/opendatalab/MinerU) (OpenDataLab,
-  MinerU Open Source License, bazată pe Apache-2.0; modelul MinerU2.5-Pro, Apache-2.0) și verificat cu
-  [Tesseract](https://github.com/tesseract-ocr/tesseract) (Apache-2.0).
+- **Analizele și datele:** [CC BY 4.0](LICENSE-DATA.md). Le poți prelua și adapta, inclusiv în scop comercial, dacă citezi sursa: online, cu link la pagina proiectului pe destrajă.ro; în tipar, la radio sau la TV, „potrivit destrajă.ro”. Textele oficiale, citatele de presă, datele de contact ale parlamentarilor și logoul nu intră în licență; detalii în [LICENSE-DATA.md](LICENSE-DATA.md).
+- **OCR:** textul documentelor scanate e recunoscut cu [MinerU](https://github.com/opendatalab/MinerU) (OpenDataLab, MinerU Open Source License, bazată pe Apache-2.0; modelul MinerU2.5-Pro, Apache-2.0) și verificat cu [Tesseract](https://github.com/tesseract-ocr/tesseract) (Apache-2.0).
 
 ## In English
 
-**destrajă.ro** ("on guard", from *a sta de strajă*) is an independent civic watch over every bill in public consultation at the
-Romanian Senate. Three AI models (Gemini, Claude and ChatGPT) read each official text separately. The site turns each
-bill into one plain sentence and a risk score, shows where the models disagree, and helps citizens file an official
-opinion before the deadline. The Senate's PDFs are scans: their text is recognised locally with MinerU (OpenDataLab)
-and checked page by page with Tesseract. Built with Next.js (static export) on Cloudflare; the daily pipeline runs on the
-maintainer's Mac. Code: AGPL-3.0. Analyses and data: CC BY 4.0. Please credit "destrajă.ro" and link
-to the bill page.
+I built **destrajă.ro** ("on guard", from *a sta de strajă*) so people in Romania can see what laws are being prepared before they quietly pass. It tracks bills in both chambers of Parliament (the Senate and the Chamber of Deputies), Government emergency ordinances (with their approval bill, tacit-adoption deadline, and riders unrelated to the title), and the law in force at [destrajă.ro/acte](https://destraja.ro/acte). It is an independent civic project, not affiliated with any party or institution.
+
+Every weekday at 09:30, a pipeline on my Mac pulls new bills, ordinances and documents from `senat.ro`, `cdep.ro`, `legislatie.just.ro`, Monitorul Oficial and `gov.ro`. Scanned PDFs are read locally with MinerU (OpenDataLab) and checked page by page with Tesseract. Three AI models (Gemini 4 Neon, Claude, and GPT 6.1 Sol) read each official text separately, along with the current law it amends, and each produces a 1–10 risk score and plain-Romanian findings.
+
+You get search, nominal plenary votes, MP profiles with official contacts, committee and institution opinions, verified press coverage, organisations' letters and petitions, weekday e-mail alerts, and a free read-only public MCP server at `https://destraja.ro/api/mcp` (`search_bills`, `list_bills`, `get_bill`, `get_submission_context`).
+
+The models run without tools when reading bills or error reports, quotes and signatories are verified in code against the source documents, copies of official PDFs are archived with public hashes, and all data history lives in git. Reader-reported errors are re-checked by all three models against the official text and only auto-corrected when all three agree with verified quotes.
+
+Built with Next.js (static export) on Cloudflare, with two VMs on my NAS feeding `/acte`, search and the parliamentary agendas. Code is [AGPL-3.0](LICENSE); analyses and structured data are [CC BY 4.0](LICENSE-DATA.md) (credit "destrajă.ro" with a link to the page).

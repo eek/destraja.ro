@@ -1,0 +1,80 @@
+{
+  "slug": "plx-578-2024",
+  "billId": "Pl-x 578/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:44:41.072Z",
+  "inputHash": "48c48ab6f0f1",
+  "riskScore": 4,
+  "input": {
+    "textChars": 2097,
+    "memoChars": 7887,
+    "baseline": {
+      "file": "data/baseline/plx-578-2024.json",
+      "key": "81677754b23b15f5",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Idee utilă pentru studenți, dar redactată pe un text depășit din 2023 și fără reguli de tranziție către bugetele locale.",
+  "good": [
+    {
+      "text": "Mută finanțarea transportului local al studenților de la universități la bugetele locale, eliminând subvenția prin facultăți și deschizând calea pentru reducerea directă la casă, fără birocrația deconturilor.",
+      "article": "art. unic pct. 2 și 3",
+      "quote": "În vederea asigurării reducerii/gratuității pentru studenți, finanțarea cheltuielilor pentru transportul local în comun se asigură din bugetele locale",
+      "lawQuote": "g) subvenții pentru transportul local în comun al studenților;",
+      "weight": 3
+    },
+    {
+      "text": "Asigură finanțarea reducerilor din sume defalcate de la bugetul de stat, aprobate anual cu această destinație, evitând să lase întreaga povară financiară pe veniturile proprii ale primăriilor.",
+      "article": "art. unic pct. 2",
+      "quote": "se asigură din bugetele locale, din sume defalcate din unele venituri ale bugetului de stat, aprobate anual cu această destinație.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Rescrie art. 11 alin. (4) după forma din 2023 și anulează involuntar modificările din 2026: taie dreptul universităților de a folosi solduri pentru credite de investiții, active financiare, „Alte cheltuieli” și burse nerepartizate.",
+      "article": "art. unic pct. 1",
+      "quote": "pentru obiective de investiții noi, pentru obiective de investiții în continuare, precum și alte cheltuieli de natura investițiilor. Sumele rămase în sold, subvenții pentru cămine-cantine și sumele pentru bursele studenților neridicate în termen",
+      "lawQuote": "a activelor financiare, a rambursării împrumuturilor/ creditelor contractate pentru investiții și a cheltuielilor încadrate la titlul „Alte cheltuieli“. Sumele rămase în sold, pentru facilități de transport pentru studenți, subvenții pentru cămine-cantine și sumele pentru bursele studenților neridicate/nerepartizate",
+      "weight": 3
+    },
+    {
+      "text": "Taie imediat subvenția prin universități, fără termen legat de anul bugetar și fără reguli tranzitorii; studenții pot rămâne descoperiți până la bugetul anual, iar deconturile în curs și soldurile vechi rămân neclare.",
+      "article": "art. unic pct. 1–3",
+      "quote": "La articolul 149, alineatul (3), lit. g) se abrogă.",
+      "lawQuote": "g) subvenții pentru transportul local în comun al studenților;",
+      "weight": 3
+    },
+    {
+      "text": "Nu stabilește norme de aplicare, termene sau proceduri pentru reducerea directă la casă, compensarea operatorilor, autoritatea locală competentă ori transportul metropolitan, lăsând aplicarea practică blocată sau neunitară.",
+      "article": "art. unic pct. 2",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Formula „din bugetele locale, din sume defalcate” e neclară: nu spune dacă statul acoperă tot costul sau primăriile completează din bani proprii și nu fixează criterii de împărțire a banilor între localități.",
+      "article": "art. unic pct. 2",
+      "quote": "finanțarea cheltuielilor pentru transportul local în comun se asigură din bugetele locale, din sume defalcate din unele venituri ale bugetului de stat, aprobate anual cu această destinație.",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Actualizarea art. 11 alin. (4) la forma din 2026 (păstrând regulile noi) și adăugarea unui articol tranzitoriu cu intrare în vigoare din anul bugetar următor, regimul deconturilor și soldurilor vechi și termen pentru norme de aplicare.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

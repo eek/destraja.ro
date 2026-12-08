@@ -1,0 +1,71 @@
+{
+  "slug": "plx-303-2024",
+  "billId": "Pl-x 303/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-04T20:06:26.268Z",
+  "inputHash": "f0cf38fa8c12",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 926,
+    "memoChars": 4865,
+    "baseline": {
+      "file": "data/baseline/plx-303-2024.json",
+      "key": "35c7da2b7651ba6d",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect scurt, prost corelat cu legea în vigoare, care promite simplificare dar creează o capcană pentru proprietari.",
+  "good": [
+    {
+      "text": "Acum asigurătorii nu pot vinde polițe facultative fără PAD (cu excepția clădirilor cu risc seismic I). Proiectul le permite asta, dând oamenilor acces mai flexibil la asigurări pentru riscuri uzuale.",
+      "article": "art. unic pct. 1 (art. 3 alin. (9))",
+      "quote": "(9) Societățile de asigurare pot încheia asigurări facultative pentru acea locuință care nu are încheiată în prealabil o asigurare obligatorie PAD.",
+      "lawQuote": "(9) Societățile de asigurare nu pot încheia asigurări facultative pentru acea locuință care nu are încheiată în prealabil o asigurare obligatorie PAD; sunt exceptate în acest caz locuințele situate în clădiri încadrate în categoria I de risc seismic.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Creează o capcană pentru proprietari: permite polița facultativă fără PAD, dar lasă neschimbate obligația de a avea PAD (art. 3 alin. 1) și dovada ei (alin. 8), deci oamenii rămân pasibili de amendă.",
+      "article": "art. unic pct. 1 (art. 3 alin. (9))",
+      "quote": "(9) Societățile de asigurare pot încheia asigurări facultative pentru acea locuință care nu are încheiată în prealabil o asigurare obligatorie PAD.",
+      "lawQuote": "(8) Dovada existenței asigurării obligatorii PAD o constituie contractul de asigurare PAD sau contractul de asigurare în care PAID are calitate de coasigurător.",
+      "weight": 3
+    },
+    {
+      "text": "Deși promite înlocuirea PAD cu o poliță completă, textul nu cere ca asigurarea facultativă să acopere cutremure, alunecări sau inundații și nici o sumă minimă, lăsând locuințele descoperite la dezastre.",
+      "article": "art. unic pct. 1 (art. 3 alin. (9))",
+      "quote": "(9) Societățile de asigurare pot încheia asigurări facultative pentru acea locuință care nu are încheiată în prealabil o asigurare obligatorie PAD.",
+      "weight": 3
+    },
+    {
+      "text": "Abrogă regula care permite polițe facultative pentru dezastre în coasigurare cu PAID (art. 3 alin. 10), dar păstrează trimiterea la acest contract în alin. (8), creând o lege neclară și contradictorie.",
+      "article": "art. unic pct. 2 (art. 3 alin. (10))",
+      "quote": null,
+      "lawQuote": "(10) Prin excepție de la prevederile alin. (9), societățile de asigurare pot încheia asigurări facultative pentru dezastre naturale pentru acea locuință pentru care contractul de asigurare se încheie în coasigurare cu PAID.",
+      "weight": 2
+    },
+    {
+      "text": "Rupe legătura dintre polițele facultative și PAD fără nicio analiză financiară: locuințele cu risc mic pot migra spre asigurători privați, lăsând fondul solidar PAID cu casele vulnerabile și mai puțini bani.",
+      "article": "art. unic pct. 1 (art. 3 alin. (9))",
+      "quote": "(9) Societățile de asigurare pot încheia asigurări facultative pentru acea locuință care nu are încheiată în prealabil o asigurare obligatorie PAD.",
+      "weight": 2
+    },
+    {
+      "text": "Redactare neglijentă: articolul unic spune că legea «se completeaza», deși face doar o modificare și o abrogare, iar titlul scrie greșit «și inundațiilor» în loc de «sau inundațiilor» din legea în vigoare.",
+      "article": "art. unic, partea introductivă",
+      "quote": "Articol unic – Legea nr. 260/2008 privind asigurarea obligatorie a locuințelor împotriva cutremurelor, alunecărilor de teren și inundațiilor se completeaza dupa cum urmeaza:",
+      "weight": 1
+    }
+  ],
+  "fix": null,
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

@@ -1,63 +1,87 @@
 {
   "slug": "plx-352-2023",
   "billId": "PL-x 352/2023",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-12T10:26:33.761Z",
-  "inputHash": "2399408fbc64",
-  "riskScore": 2.3,
-  "summary": "Un proiect benefic care elimină supraimpozitarea contractelor part-time, dar căruia îi lipsește o normă tranzitorie pentru aplicarea de la începutul lunii.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:50:24.901Z",
+  "inputHash": "6d613fefb075",
+  "riskScore": 3,
+  "input": {
+    "textChars": 1165,
+    "memoChars": 4437,
+    "baseline": {
+      "file": "data/baseline/plx-352-2023.json",
+      "key": "ae925ff78f84a8d0",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Scop clar de reducere a taxării muncii part-time, dar cu scăpări de redactare, o trimitere neexplicată și fără impact bugetar calculat.",
   "good": [
     {
-      "text": "Elimină supraimpozitarea cu CAS (pensii) a contractelor part-time, astfel încât contribuția de 25% se va calcula doar la salariul efectiv lucrat, nu la salariul minim.",
-      "article": "art. unic pct. 1",
+      "text": "Elimină obligația ca CAS și CASS să se plătească cel puțin la nivelul salariului minim, iar angajatorul să suporte diferența; contribuțiile revin la venitul brut efectiv realizat, reducând costul muncii cu timp parțial.",
+      "article": "art. unic pct. 1 și 3",
       "quote": "1. La articolul 146, alineatele (5⁶)- (5⁹) se abrogă.",
+      "lawQuote": "În cazul în care contribuția de asigurări sociale calculată potrivit alin. (5) este mai mică decât contribuția de asigurări sociale stabilită potrivit alin. (5^6), diferența se suportă de către angajator/plătitorul de venit în numele angajatului/beneficiarului de venit.",
       "weight": 3
     },
     {
-      "text": "Elimină plafonul minim de calcul și pentru contribuția la sănătate (CASS) la contractele part-time, taxa de 10% urmând să se aplice doar la venitul real.",
-      "article": "art. unic pct. 3",
-      "quote": "„(6¹) Prevederile art.154 alin.(1) lit.r) și s) se aplică în mod corespunzător.”",
-      "weight": 3
-    },
-    {
-      "text": "Corelează regulile pentru salariații care își declară singuri contribuțiile (la angajatori străini), eliminând și pentru ei plata CAS la nivelul salariului minim.",
+      "text": "Corelează corect calculul CAS pentru salariații angajatorilor din afara UE și a acordurilor de securitate socială, scoțând trimiterea la alineatele abrogate și păstrând termenul de plată existent (data de 25).",
       "article": "art. unic pct. 2",
-      "quote": "„(8) Calculul contribuției de asigurări sociale datorate de persoanele prevăzute la alin.(2) se realizează de către acestea conform prevederilor alin.(5) și (7), după caz.",
-      "weight": 2
+      "quote": "Calculul contribuției de asigurări sociale datorate de persoanele prevăzute la alin.(2) se realizează de către acestea conform prevederilor alin.(5) și (7), după caz.",
+      "lawQuote": "Calculul contribuției de asigurări sociale datorate de persoanele prevăzute la alin. (2) se realizează de către acestea conform prevederilor alin. (5), (5^6)-(5^8) și (7), după caz.",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu prevede că noile reguli se aplică din luna următoare publicării, putând intra în vigoare la mijlocul lunii și bloca calculul salariilor și Declarația 112.",
-      "article": "ansamblul proiectului",
+      "text": "În loc să abroge art. 168 alin. (6¹), proiectul introduce o trimitere neexplicată la art. 154 alin. (1) lit. r) și s), preluată dintr-o formă veche a legii, riscând o normă moartă sau confuzie privind scutirile de CASS.",
+      "article": "art. unic pct. 3",
+      "quote": "„(6¹) Prevederile art.154 alin.(1) lit.r) și s) se aplică în mod corespunzător.”",
+      "lawQuote": "(6^1) Prevederile art. 146 alin. (5^6)-(5^9) se aplică în mod corespunzător.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul nu stabilește de când se aplică (de exemplu, de la veniturile lunii următoare). Intrarea în vigoare în mijlocul lunii creează confuzie și blocaje pentru angajatori și Fisc la calculul contribuțiilor salariale.",
+      "article": "art. unic",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Modificarea art. 168 alin. (6¹) păstrează o trimitere la scutirile din construcții și agricultură fără nicio explicație în expunerea de motive.",
-      "article": "art. unic pct. 3",
-      "quote": "„(6¹) Prevederile art.154 alin.(1) lit.r) și s) se aplică în mod corespunzător.”",
+      "text": "Reducerea bazei de calcul pentru CAS și CASS scade direct, pe termen scurt, încasările la bugetele de pensii și sănătate, dar proiectul nu are nicio estimare financiară, bazându-se doar pe presupuneri optimiste.",
+      "article": "art. unic pct. 1 și 3",
+      "quote": "1. La articolul 146, alineatele (5⁶)- (5⁹) se abrogă.",
+      "weight": 2
+    },
+    {
+      "text": "Deși motivele vizează doar timpul parțial, abrogarea elimină baza minimă și la contractele cu normă întreagă cu venituri reduse (de ex. absențe nemotivate) și scoate o frână împotriva mascării muncii prin contracte parțiale.",
+      "article": "art. unic pct. 1",
+      "quote": "1. La articolul 146, alineatele (5⁶)- (5⁹) se abrogă.",
+      "lawQuote": "persoanele fizice care obțin venituri din salarii sau asimilate salariilor, în baza unui contract individual de muncă cu normă întreagă sau cu timp parțial, calculată potrivit alin. (5), nu poate fi mai mică decât nivelul contribuției",
       "weight": 1
     },
     {
-      "text": "Formula introductivă („se modifică și va avea următorul cuprins”) este greșită tehnic, sugerând înlocuirea întregului Cod fiscal, nu doar a celor trei puncte.",
-      "article": "art. unic partea introductivă",
-      "quote": "Articol unic.- Legea nr.227 din 8 septembrie 2015 privind Codul fiscal, publicată în Monitorul Oficial al României, Partea I, nr.688 din 10 septembrie 2015, cu modificările și completările ulterioare, se modifică și va avea următorul cuprins:",
+      "text": "Partea introductivă folosește formula greșită „se modifică și va avea următorul cuprins:” pentru întregul Cod fiscal, în loc de „se modifică după cum urmează:”, o scăpare de redactare rămasă după adoptarea tacită la Senat.",
+      "article": "art. unic",
+      "quote": "Legea nr.227 din 8 septembrie 2015 privind Codul fiscal, publicată în Monitorul Oficial al României, Partea I, nr.688 din 10 septembrie 2015, cu modificările și completările ulterioare, se modifică și va avea următorul cuprins:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Introducerea unui articol care să prevadă aplicarea măsurii începând cu veniturile aferente lunii următoare publicării în Monitorul Oficial și corectarea formulei introductive.",
+    "text": "Abrogarea simplă a art. 168 alin. (6¹) (fără trimiterea la art. 154), stabilirea aplicării de la veniturile lunii următoare și corectarea formulei introductive a articolului unic ar face legea clară tehnic.",
     "removes": [
       0,
-      2
+      1,
+      4
     ],
     "levelAfter": "green",
-    "scoreAfter": 1
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 5,
-    "verified": 5
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

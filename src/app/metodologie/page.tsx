@@ -6,6 +6,7 @@ import { getTechFacts, LOCAL_MODELS, OCR_ENGINE } from '@/lib/tech';
 import { ARC_DATE, MODELS, OPOZITIE, PUTERE, SENAT_URL, SOURCE_URL, SPRIJIN } from '@/lib/site';
 import { RISK, RISK_LEVELS, RISK_MEANING, RISK_MEANING_MORE } from '@/lib/risk';
 import { countWord, formatDateRo } from '@/lib/format';
+import { pairwiseFacts } from '@/lib/pairwise';
 
 const fmtInt = (n: number) => n.toLocaleString('ro-RO');
 const countRo = (n: number, one: string, many: string) => countWord(n, one, many).replace(/^\d+/, (d) => fmtInt(Number(d)));
@@ -25,6 +26,7 @@ const DESCRIPTION =
   'Ce urmărim pe senat.ro și cdep.ro, cum citesc Gemini, Claude și ChatGPT fiecare proiect, ce înseamnă culorile, ce verifică codul înainte să publicăm, unde rulează totul și ce limite au analizele.';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/metodologie' },
   title: 'Metodologie: cum funcționează',
   description: DESCRIPTION,
   openGraph: { title: 'Cum funcționează destrajă.ro', description: DESCRIPTION },
@@ -35,6 +37,7 @@ const TOC = [
   { href: '#lant', label: 'Lanțul de dimineață' },
   { href: '#modele', label: 'Cele trei lecturi' },
   { href: '#niveluri', label: 'Culorile' },
+  { href: '#comparatii', label: 'Comparația pe perechi' },
   { href: '#verificare', label: 'Presa' },
   { href: '#corecturi', label: 'Corecturile' },
   { href: '#siguranta', label: 'Ce au voie modelele' },
@@ -104,8 +107,17 @@ const FAQ = [
     a: 'Din documentele oficiale de pe fișa proiectului: punctul de vedere al Guvernului, raportul comisiei care face raportul, avizul Consiliului Legislativ și opinia Consiliului Fiscal. ChatGPT (sau Gemini, dacă ChatGPT nu răspunde) le rezumă: verdictul și una până la trei observații. Păstrăm verdictul și fiecare observație doar dacă citatul lor apare cuvânt cu cuvânt în document; altfel scriem „neclar”. Verdictul raportului îl luăm direct din fișă, fără model.',
   },
   {
+    q: 'Cum citiți avizele comisiilor Camerei?',
+    a: 'În derularea procedurii, fiecare rând „primire aviz de la” are lângă comisie PDF-ul avizului. Îl descărcăm de pe cdep.ro (cel mult o cerere pe minut) și căutăm în cod, fără model, formula comisiei: aviz favorabil, favorabil cu amendamente sau negativ, plus votul, dacă e scris. Lângă verdict arătăm propoziția din document care îl conține. Când nu găsim formula, scriem „necunoscut”; un aviz pe care nu l-am descărcat încă are doar linkul. Avizele sunt consultative: comisia care face raportul ține cont de ele, apoi plenul votează.',
+  },
+  {
     q: 'Ce e „Ce e bine și ce strică”?',
     a: 'Pentru fiecare proiect, Gemini scoate prevederile bune și problemele din text, fiecare cu articolul și cu un citat verificat cuvânt cu cuvânt, plus schimbarea care l-ar face acceptabil. Lista se reface când se schimbă textul proiectului sau scorul lui.',
+  },
+  {
+    id: 'citari',
+    q: 'De unde vine textul articolelor din popover?',
+    a: 'Pe pagina unui proiect, trimiterile la articolele legii modificate („art. 54 alin. (3)”) se deschid cu textul exact al alineatului sau al literei, iar trimiterile la proiect („art. I pct. 3”) cu textul proiectului, din forma numită acolo. Textul legii e forma consolidată de pe legislatie.just.ro (Portalul Legislativ al Ministerului Justiției) din ziua în care analiza a citit legea; articolele pe care analiza nu le-a citit le luăm din paginile de acte ale site-ului (destraja.ro/acte), tot pentru acea zi. Dacă legea are între timp o formă mai nouă, o spunem. Formele consolidate ale portalului sunt informative; textul oficial e cel publicat în Monitorul Oficial. Legăm o trimitere de o lege doar când e limpede care e (o spune textul sau proiectul modifică o singură lege); altfel rămâne text simplu.',
   },
   {
     q: 'Cum găsiți proiectele care modifică aceeași lege?',
@@ -185,6 +197,7 @@ function ToolList({ title, tools }: { title: string; tools: Tool[] }) {
 export default async function MethodPage() {
   const [facts, syncedAt] = await Promise.all([getTechFacts(), getDataSyncedAt()]);
   const v = facts.versions;
+  const pw = pairwiseFacts();
 
   const site: Tool[] = [
     { name: 'Next.js', version: v.next, role: 'paginile, exportate static' },
@@ -290,6 +303,17 @@ export default async function MethodPage() {
           <div className="mt-12">
             <MorningLine facts={facts} />
           </div>
+          <p id="documente" className="mt-14 max-w-3xl scroll-mt-24 text-[15px] leading-7 text-body">
+            <strong className="font-semibold text-ink">Copiile documentelor.</strong> Păstrăm o copie a fiecărui PDF citit de pe senat.ro
+            și cdep.ro, cu linkul „copie destrajă.ro” lângă documentul oficial. O dată pe săptămână descărcăm din nou documentele
+            proiectelor aflate încă în dezbatere și le comparăm cu copia. Dacă unul s-a schimbat, originalul rămâne la adresa lui, iar
+            versiunea nouă primește alta, cu o notă pe pagina proiectului. Ca să verifici o copie, descarc-o și compară amprenta ei
+            (<code className="font-mono text-[13px]">shasum -a 256 fișier.pdf</code>) cu cea din{' '}
+            <a href="/documente/amprente.json" className="font-semibold text-link underline underline-offset-4">
+              lista amprentelor
+            </a>
+            .
+          </p>
         </Container>
       </section>
 
@@ -378,6 +402,69 @@ export default async function MethodPage() {
               </p>
             </div>
           </div>
+        </Container>
+      </section>
+
+      <section id="comparatii" aria-labelledby="comparatii-title" className="deferred scroll-mt-20 border-t border-line py-16 sm:py-24">
+        <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div>
+            <QHead id="comparatii-title" q="Ce e comparația pe perechi?" a="Un loc printre celelalte proiecte, făcut cu d3-ultra, nu un al patrulea scor." />
+            <p className="mt-5 max-w-[60ch] text-lg leading-8 text-body">
+              Sub verdictele celor trei modele arătăm unde se așază proiectul printre toate cele analizate. Nu-l notăm de la 1 la 10: îl punem față în față
+              cu 12 proiecte de referință și întrebăm, de fiecare dată, care dintre cele două e mai riscant așa cum e scris.
+            </p>
+            <p className="mt-4 max-w-[60ch] text-[15px] leading-7 text-muted">
+              Nu schimbă scorul, culoarea sau ordinea proiectelor. Cele două metode se potrivesc în mare, dar nu la fiecare proiect. Când tot intervalul
+              comparației iese din zona în care stau 90% dintre proiectele cu aceeași culoare, pagina proiectului o spune, ca să știi că merită citite
+              constatările modelelor.
+            </p>
+          </div>
+          <dl className="divide-y divide-line border-y border-line text-[15px] leading-7 lg:mt-3">
+            <div className="py-4">
+              <dt className="font-semibold text-ink">Cine compară</dt>
+              <dd className="mt-1 text-body">
+                d3-ultra, un model deschis de 27 de miliarde de parametri (licență Apache-2.0), prin serviciul gratuit System One al vLLM. Nu e unul
+                dintre cele trei modele care dau scorul. vLLM păstrează cererile; trimitem doar date publice despre proiecte.
+              </dd>
+            </div>
+            <div className="py-4">
+              <dt className="font-semibold text-ink">Ce vede</dt>
+              <dd className="mt-1 text-body">
+                O fișă fără scoruri, fără culori și fără numele modelelor: titlul pe înțeles, ce spun inițiatorii, constatările celor trei analize amestecate
+                și pasaje din articolele citate, ca să le poată verifica.
+              </dd>
+            </div>
+            <div className="py-4">
+              <dt className="font-semibold text-ink">Cum se face</dt>
+              <dd className="mt-1 text-body">
+                Fiecare pereche e întrebată în ambele ordini, pentru că modelul preferă puțin proiectul arătat primul: 24 de întrebări pe proiect. Din
+                răspunsuri calculăm o poziție (modelul Bradley–Terry) cu o marjă de eroare, apoi procentul proiectelor de sub ea. Banda de pe pagină arată
+                și marja.
+              </dd>
+            </div>
+            <div className="py-4">
+              <dt className="font-semibold text-ink">Reperele</dt>
+              <dd className="mt-1 text-body">
+                12 proiecte la care Gemini, Claude și ChatGPT au dat scoruri la cel mult un punct unul de altul, de la risc foarte mic la foarte mare, mai
+                dese lângă pragurile dintre culori. Ordinea lor iese din comparațiile dintre ele.
+              </dd>
+            </div>
+            <div className="py-4">
+              <dt className="font-semibold text-ink">Cât de bine merge</dt>
+              <dd className="mt-1 text-body">
+                Pe un test cu 157 de perechi la care două modele mari, Gemini și GPT, au fost de acord, d3-ultra a dat același răspuns în 86% din cazuri; cu
+                ordinea inversată, aceeași decizie în 82%. E un model mic: poate greși la un proiect anume, de aceea scorul celor trei modele rămâne cel de
+                referință.
+                {pw && (
+                  <>
+                    {' '}
+                    Acum au poziție {countRo(pw.bills, 'proiect', 'proiecte')}: cele din rularea mare din {formatDateRo(pw.run)} și cele analizate de
+                    atunci, plasate în fiecare dimineață.
+                  </>
+                )}
+              </dd>
+            </div>
+          </dl>
         </Container>
       </section>
 

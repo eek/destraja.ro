@@ -85,38 +85,27 @@ Susținătorilor propunerii legislative – Lege privind modificarea Legii nr. 2
 | 12. | Andrei D'Inlora | AUR |  |
 | 13. | STOICA CIPRIAN-7IN | A.U.R. |  |
 
-Susținătorilor propunerii legislative - Lege privind modificarea Legii nr. 227/2015
+## LISTA
 
-LISTA
+Susținătorilor propunerii legislative - Lege privind modificarea Legii nr. 227/2015 privind Codul fiscal
 
-privind Codul fiscal
-
-Nr.
-
-Numele și prenumele
-
-Grupul parlamentar
-
-/4.
-
-AVE
-
-Flea GHb
-
-6\.
-
-VASILE
-
-MARA fox
-
-RR
-
-duse
-
-Spri
-
-SPIU durtTRU
-
-Motwos clobii Oslo
-
-Semnătura
+<table>
+<tbody>
+<tr><td>Nr.</td><td>Numele și prenumele</td><td>Grupul parlamentar</td><td rowspan="8">Semnătura</td></tr>
+<tr><td>14.</td><td>Silgeomu Cobini</td><td>AUR</td></tr>
+<tr><td>15.</td><td>Stelco Miculna</td><td>AUR</td></tr>
+<tr><td>16.</td><td>VASICE MARIANI</td><td>AUR</td></tr>
+<tr><td>17.</td><td>Lauvic Soriu</td><td>AUR</td></tr>
+<tr><td>18.</td><td>SPAU DUMITRU</td><td>A.U.R.</td></tr>
+<tr><td>20.</td><td>Rouman Alabius Valentiu</td><td>AUR</td></tr>
+<tr><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>

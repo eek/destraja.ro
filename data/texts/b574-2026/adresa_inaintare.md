@@ -1,6 +1,8 @@
-PARLAMENTUL ROMÂNIEI CAMERA DEPUTAȚILOR GRUP PARLAMENTAR S.O.S. ROMÂNIA
+# PARLAMENTUL ROMÂNIEI · CAMERA DEPUTAȚILOR GRUP PARLAMENTAR S.O.S. ROMÂNIA
 
 Către,
+
+Biroul permanent al Senatului 6H 7.12.2026.
 
 ## BIROUL PERMANENT AL SENATULUI ROMÂNIEI
 
@@ -12,4 +14,4 @@ Propunerea legislativă pentru completarea Legii nr.53/2003 – Codul muncii și
 
 ## INIȚIATOR:
 
-Prof. univ. dr. Verginia VEDINAȘ - deputat S.O.S. România
+Prof. univ. dr. Verginia VEDINAȘ - deputat S.O.S./România

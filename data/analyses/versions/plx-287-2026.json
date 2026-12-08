@@ -1,37 +1,45 @@
 {
   "slug": "plx-287-2026",
   "billId": "PL-x 287/2026",
-  "updatedAt": "2026-10-29T12:57:28.715Z",
+  "updatedAt": "2026-12-02T12:19:56.099Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L136FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Ordonanța-ghiveci: biometan în rețeaua de gaze, impozite locale mai mici și burse înghețate",
-      "summaryTlDr": "Cadrul pentru biometan și reducerile de impozite locale sunt utile, dar ordonanța modifică cel puțin șase acte fără legătură între ele și strecoară înghețarea burselor studențești. Preambulul motivează urgența doar pentru biometan și pensiile de serviciu, așa că celelalte măsuri sunt vulnerabile constituțional.",
+      "plainTitle": "Biometan în rețeaua de gaze, reduceri la impozitele locale și burse înghețate, toate într-o singură ordonanță",
+      "summaryTlDr": "Ordonanța e în vigoare din februarie și strânge multe măsuri sub același titlu. Cadrul pentru biometan și reducerile de impozit pentru persoanele cu handicap și pentru casele vechi sunt utile. În schimb, producătorul de biometan plătește singur și mărirea rețelei, iar bursele studenților rămân înghețate la nivelul din 2025. Jumătate din măsuri nu au urgența motivată în preambul, deci sunt vulnerabile la CCR.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 4,
-        "codex": 3
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/80/7/se307.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Ordonanța-„trenuleț”: reguli pentru biometan, burse studențești înghețate și reduceri de taxe locale",
-      "summaryTlDr": "Cadrul pentru biometan și reducerile de taxe locale sunt utile. Ordonanța e însă un „trenuleț” care ascunde înghețarea burselor studențești pe 2026 și o modificare a legii pensiilor de serviciu, fără să motiveze urgența pentru ele, iar Senatul a aprobat-o tacit, fără dezbatere.",
+      "plainTitle": "Ordonanța-«trenuleț»: reguli pentru biometan, reduceri la impozitele locale, burse înghețate și o corectură la pensiile magistraților",
+      "summaryTlDr": "Partea de biometan și reducerile de impozit pentru persoanele cu handicap și pentru clădirile vechi sunt, în fond, utile. Problema este pachetul: șase domenii fără legătură între ele, urgența motivată în preambul doar pentru două, impact bugetar declarat «zero» și câteva neclarități reale privind costurile și proprietatea activelor de racordare.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 5,
-        "codex": 4
-      }
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,79 +47,105 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Adoptat tacit de Senat, fără modificări: ordonanța pe biometan și taxe locale rămâne neschimbată",
-      "summary": "Senatul a adoptat tacit proiectul în forma inițială. Ordonanța e aprobată fără modificări, doar cu numărul și datele de publicare completate. Problemele privind biometanul rămân: accesul condiționat la rețea, costul racordării și obligațiile pentru fermele mici.",
+      "headline": "Senatul a aprobat tacit ordonanța, fără nicio modificare de fond față de forma inițiatorului",
+      "summary": "S-au completat doar numărul și data ordonanței și s-a notat adoptarea tacită de Senat. Conținutul nu s-a schimbat: biometan, impozite locale pentru persoanele cu handicap și clădirile vechi, burse înghețate.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Accesul biometanului la rețea depinde de «posibil tehnic», fără criterii, termene sau motivarea refuzului",
+            "text": "Producătorul de biometan plătește singur extinderea rețelei, fără rambursare când alții o folosesc",
             "major": true,
-            "article": "art. I pct. 1 (art. 98 alin. 2 din Legea nr. 123/2012)"
+            "article": "art. I pct. 17 și 22 (art. 138 alin. (1) lit. p), art. 151 alin. (1²), (1³) din "
           },
           {
-            "text": "Producătorul plătește integral racordarea; barieră pentru fermele și IMM-urile agricole mici",
+            "text": "Activele de racordare se predau gratuit operatorului, iar valoarea lor nu intră în tarife",
             "major": true,
-            "article": null
+            "article": "art. I pct. 20–23 (art. 151 din Legea 123/2012)"
           },
           {
-            "text": "Oricine produce sau stochează biogaz devine operator; posibile obligații ANRE pentru ferme mici",
+            "text": "Neclar cine deține activele predate „în exploatare”, spre deosebire de alin. (7) și (1²)",
             "major": true,
-            "article": "art. I pct. 2 (art. 100 pct. 67 din Legea nr. 123/2012)"
+            "article": "art. I pct. 23 (art. 151 alin. (6) din Legea 123/2012)"
           },
           {
-            "text": "Neclar cine deține și operează instalația de injecție plătită de producător",
+            "text": "Preluarea biometanului poate fi întreruptă fără limită de durată și fără compensare",
             "major": true,
-            "article": "art. I pct. 2 (art. 100 pct. 32¹ și 59 din Legea nr. 123/2012)"
+            "article": "art. 130 alin. (2) lit. p), art. 138 alin. (2) lit. k) din Legea 123/2012"
           },
           {
-            "text": "Neclar ce se întâmplă cu taxele locale pe 2026 deja plătite",
+            "text": "Reducerile de impozit pentru persoanele cu handicap sunt mai mici decât înainte de 2026",
             "major": true,
-            "article": null
+            "article": "art. VII"
+          },
+          {
+            "text": "Reducerea pentru locuințele vechi e mai mică decât facilitatea anterioară",
+            "major": true,
+            "article": "art. VII (art. 457)"
+          },
+          {
+            "text": "Bursele și fondul de burse pe 2026 rămân la nivelul din decembrie 2025",
+            "major": true,
+            "article": "art. XII (art. 107 alin. (3) și art. 149 alin. (21) din Legea 199/2023)"
+          },
+          {
+            "text": "Contradicție: operatorul poate refuza racordarea, dar și „nu poate refuza” biometanul",
+            "major": false,
+            "article": "art. 130 alin. (1) lit. v), art. 138 alin. (1) lit. o), art. 151 alin. (1³) din "
           }
         ],
         "good": [
           {
-            "text": "Biometanul și alte gaze primesc, în principiu, acces nediscriminatoriu la rețelele de gaze",
+            "text": "Biometanul primește statut juridic complet, iar producătorul are drepturi și obligații proprii",
             "major": true,
-            "article": "art. I pct. 1 (art. 98 alin. 2 din Legea nr. 123/2012)"
+            "article": "art. I pct. 4–10 și 19 (art. 123¹, art. 124¹ din Legea 123/2012)"
           },
           {
-            "text": "Racordarea nu e plătită din tarife, deci consumatorii nu suportă costul",
+            "text": "Producătorii de biometan au acces la rețelele de transport, distribuție și din amonte",
             "major": true,
-            "article": null
+            "article": "art. I pct. 4–10 și 19"
           },
           {
-            "text": "Valoarea impozabilă scade cu 15% la clădiri de 50–100 ani, 25% peste 100",
+            "text": "Furnizorii și traderii pot vinde biometan cu licența pe care o au deja",
             "major": true,
-            "article": null
+            "article": "art. I pct. 4–10 și 19"
           },
           {
-            "text": "Reduceri de taxe locale pentru persoanele cu dizabilități și reprezentanții lor legali",
+            "text": "Operatorul nu poate refuza racordarea producătorilor de biometan",
             "major": true,
-            "article": null
+            "article": "art. I pct. 22 (art. 151 alin. (1³) din Legea 123/2012)"
           },
           {
-            "text": "Consiliile locale pot reduce în 2026 cotele adiționale, dar nu sub standard",
+            "text": "Reduceri obligatorii de 50% sau 25% la impozite pentru persoanele cu handicap",
             "major": true,
-            "article": null
+            "article": "art. VII"
           },
           {
-            "text": "Legea definește explicit biogazul și biometanul",
+            "text": "Impozitul scade cu 15% sau 25% pentru locuințele de peste 50 de ani",
+            "major": true,
+            "article": "art. VII (art. 457)"
+          },
+          {
+            "text": "ANRE are termene fixe de 90 și 120 de zile pentru reglementări",
             "major": false,
-            "article": "art. I pct. 2 (art. 100 pct. 11 și 12 din Legea nr. 123/2012)"
+            "article": "art. III"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:57:28.715Z"
+      "schema": 4,
+      "basis": {
+        "a": "cd21aba6053aee61",
+        "b": "57cfb6d93375a550",
+        "findings": "9c60292aabaff593",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:19:56.099Z"
     }
   ]
 }

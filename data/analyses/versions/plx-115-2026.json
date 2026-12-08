@@ -1,7 +1,11 @@
 {
   "slug": "plx-115-2026",
   "billId": "PL-x 115/2026",
-  "updatedAt": "2026-10-29T12:36:31.034Z",
+  "updatedAt": "2026-11-27T10:51:15.456Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Cantinele publice obligate să cumpere alimente „de aproape” și să nu mai aleagă doar după preț",
-      "summaryTlDr": "Scopul este legitim: alimente proaspete și acces pentru producătorii mici în școli și spitale. Instrumentul ales este însă o ierarhie după originea geografică, pe care dreptul UE o interzice, iar trimiterile greșite fac obligațiile, și amenzile atașate lor, greu de aplicat.",
+      "plainTitle": "Alimentele cumpărate de stat: punctaj pentru prospețime și proveniență apropiată, prețul cântărește cel mult 50%",
+      "summaryTlDr": "Ideea e bună: alimente proaspete de la producători apropiați pentru școli și spitale. Scara „lanțului scurt” clasează însă ofertele după granițe, așa că orice produs românesc trece înaintea unuia din UE, ceea ce dreptul UE interzice. În plus, o greșeală de redactare („contracte de servicii” pentru produse) poate face ca regulile obligatorii să ocolească tocmai cumpărarea de alimente.",
       "scores": {
         "agy": 6,
         "claude": 5,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/10/5/se99.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.7,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Licitațiile publice pentru alimente ar trebui să puncteze produsele proaspete și din apropiere, iar prețul să conteze cel mult 50%",
-      "summaryTlDr": "Scopul e bun: alimente proaspete și fermieri locali în cantinele publice. Textul are însă trimiteri greșite care îl fac parțial inaplicabil și introduce o preferință geografică pe care dreptul UE o interzice. Rezultatul probabil: amenzi pentru autorități, contestații și cantine mai scumpe, fără garanția că fermierul mic câștigă.",
+      "plainTitle": "Alimente „locale” obligatorii în achizițiile publice: prețul contează cel mult 50%",
+      "summaryTlDr": "Scopul e legitim: hrană proaspătă în cantine și mai puțin transport. Mecanismul are însă probleme serioase: suspendă regula accesului egal la licitații și transformă distanța geografică în criteriu obligatoriu de punctaj, ceea ce intră în coliziune frontală cu Directiva 2014/24/UE și cu art. 34 TFUE. În plus, articolul-cheie (art.187 alin.(8) lit.d) e redactat atât de confuz încât s-ar putea să nu acopere chiar achizițiile de alimente.",
       "scores": {
         "agy": 6,
-        "claude": 5,
+        "claude": 6,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,109 +47,85 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul nu a schimbat nimic de fond: proiectul se consideră adoptat în forma inițială",
-      "summary": "Senatul nu a modificat textul: proiectul se consideră adoptat în forma inițiatorului. Rămân aceleași probleme: factorii de calitate trimiși la criterii doar de preț, alimentele cumpărate tratate ca servicii și o preferință locală greu de împăcat cu dreptul UE.",
+      "headline": "Senatul a adoptat tacit forma inițiatorului, fără schimbări de fond: problemele rămân",
+      "summary": "Senatul nu s-a pronunțat la timp, așa că proiectul s-a considerat adoptat în forma inițiatorului. Diferențele sunt doar de scriere și scanare, deci rămân toate problemele: scara „lanțului scurt” după granițe și litera care ar lăsa cumpărarea de alimente în afara regimului.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Trimitere greșită: prospețimea se punctează la criterii bazate doar pe preț sau cost",
+            "text": "Scara „lanțului scurt” pune piața națională peste UE: contează granițele, nu distanța",
             "major": true,
-            "article": "art. unic pct. 3 (art. 187 alin. (4²))"
+            "article": "art. 3 alin. (1) pct. 60.hhh)"
           },
           {
-            "text": "Alimentele cumpărate pot scăpa de reguli: textul vorbește doar de contracte de servicii",
+            "text": "Regimul obligatoriu vizează doar contracte de servicii, nu și cumpărarea de alimente",
             "major": true,
-            "article": "art. unic pct. 5 (art. 187 alin. (8) lit. d))"
+            "article": "art. 187 alin. (8) lit. d)"
           },
           {
-            "text": "Încălcarea unei obligații greu de aplicat devine contravenție pentru autoritățile contractante",
+            "text": "Derogarea de la „prevederile prezentei legi” poate suspenda regula accesului egal",
             "major": true,
-            "article": "art. unic pct. 9 (art. 224 alin. (1) lit. g¹))"
+            "article": "art. 155 alin. (4¹)"
           },
           {
-            "text": "Derogare vagă care poate acoperi toată legea, inclusiv nediscriminarea și tratamentul egal",
+            "text": "Prospețimea devine obligatorie și pentru făină, ulei, conserve și achiziții directe mici",
             "major": true,
-            "article": "art. unic pct. 2 (art. 155 alin. (4¹))"
+            "article": "art. 155 alin. (4¹)"
           },
           {
-            "text": "Proximitatea devine condiție eliminatorie, contrar interdicției UE de a cere o anumită origine",
+            "text": "Prețul: maximum 50% din punctaj, și sub pragurile UE; câștigătorul poate fi mai scump",
             "major": true,
-            "article": "art. unic pct. 2 (art. 155 alin. (4¹))"
+            "article": "art. 187 alin. (9²)"
           },
           {
-            "text": "Regula se aplică indiferent de procedură, inclusiv la achizițiile directe mici",
-            "major": true,
-            "article": "art. unic pct. 2 (art. 155 alin. (4¹))"
-          },
-          {
-            "text": "Nivelurile pun producția națională înaintea celei din alte state membre UE",
-            "major": true,
-            "article": "art. unic pct. 1 (art. 3 alin. (1) pct. 60.hhh))"
-          },
-          {
-            "text": "Lanțul scurt are 8 niveluri, inclusiv piețe terțe; legea nu spune cum se punctează",
-            "major": true,
-            "article": "art. unic pct. 1 (art. 3 alin. (1) pct. 60.hhh))"
-          },
-          {
-            "text": "Lanțul 2 depinde de un ordin ANAF care se poate schimba oricând",
+            "text": "Lanțul „scurt” include și piețe terțe, contrar definiției UE bazate pe intermediari",
             "major": false,
-            "article": "art. unic pct. 1 (art. 3 alin. (1) pct. 60.hhh))"
+            "article": "art. 3 alin. (1) pct. 59.ggg) și 60.hhh)"
           },
           {
-            "text": "Impactul social al ofertelor trebuie punctat, dar legea nu îl definește",
+            "text": "Expunerea afirmă că nu există impact bugetar, dar nu prezintă niciun calcul",
             "major": false,
-            "article": "art. unic pct. 3 (art. 187 alin. (4²))"
+            "article": null
           },
           {
-            "text": "Erori de numerotare: litera e) se introduce după litera c)",
+            "text": "Dublare cu art. 188 alin. (3), care cere deja factori privind canalele scurte",
             "major": false,
-            "article": "art. unic pct. 4 (art. 187 alin. (5))"
+            "article": "art. 187 alin. (4²)"
           }
         ],
         "good": [
           {
-            "text": "Specificațiile trebuie să ceară prospețime: interval maxim de la producție la livrare",
+            "text": "Prospețimea și lanțul scurt intră în evaluare, nu doar prețul alimentelor",
             "major": true,
-            "article": "art. unic pct. 2 (art. 155 alin. (4¹))"
+            "article": "art. 187 alin. (4²)"
           },
           {
-            "text": "Prețul sau costul poate cântări cel mult 50% la contractele cu produse agroalimentare",
-            "major": true,
-            "article": "art. unic pct. 6 (art. 187 alin. (9²))"
-          },
-          {
-            "text": "La contractele cu produse agroalimentare se cer factori minimi de evaluare",
+            "text": "Departajarea ofertelor egale după lanțul scurt e opțională și anunțată din timp",
             "major": false,
-            "article": "art. unic pct. 8 (art. 188 alin. (3))"
+            "article": "art. 187 alin. (11)"
           },
           {
-            "text": "Definiție clară a produsului agroalimentar, din agricultură, zootehnie sau pescuit",
+            "text": "Definiție clară pentru „produs agroalimentar”: produse agricole naturale sau cu prelucrare de bază",
             "major": false,
-            "article": "art. unic pct. 1 (art. 3 alin. (1) pct. 62.jjj))"
-          },
-          {
-            "text": "Distanța de la producție la livrare contează ca performanță de mediu",
-            "major": false,
-            "article": "art. unic pct. 4 (art. 187 alin. (5) lit. e))"
-          },
-          {
-            "text": "Departajarea după lanțul scurt e opțională și trebuie anunțată explicit",
-            "major": false,
-            "article": "art. unic pct. 7 (art. 187 alin. (11))"
+            "article": "art. 3 alin. (1) pct. 62.jjj)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 20,
-        "removed": 24,
-        "same": 0.09
+        "added": 8,
+        "removed": 6,
+        "same": 0.74
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:36:14.607Z"
+      "schema": 4,
+      "basis": {
+        "a": "38f62a421eea0868",
+        "b": "8b219354dea148f0",
+        "findings": "75b4b8f41e486d09",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T13:40:05.644Z"
     }
   ]
 }

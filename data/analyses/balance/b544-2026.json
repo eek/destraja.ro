@@ -1,143 +1,174 @@
 {
   "slug": "b544-2026",
   "billId": "B544/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-20T09:38:07.688Z",
-  "inputHash": "3002af1f5a04",
-  "riskScore": 3.7,
-  "summary": "O reformă utilă de sănătate publică ce dezincriminează consumul propriu, dar vulnerabilă la aplicare arbitrară prin lipsa definirii acestuia și prin câteva lacune procedurale.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:29:25.202Z",
+  "inputHash": "c808a0943fa8",
+  "riskScore": 4,
+  "input": {
+    "textChars": 15058,
+    "memoChars": 60000,
+    "baseline": {
+      "file": "data/baseline/b544-2026.json",
+      "key": "697aad99e4d840dc",
+      "articlesShown": 15,
+      "truncated": false
+    }
+  },
+  "summary": "O reformă utilă de dezincriminare, cu mai multe lacune de aplicare și o restrângere nejustificată a posibilității instanței de a dispune terapie în penitenciar.",
   "good": [
     {
-      "text": "Transformă deținerea de droguri pentru consum propriu din infracțiune în contravenție cu amendă, evitând dosarele penale și cazierul pentru consumatori și degrevând parchetele.",
-      "article": "art. I pct. 2 (art. 4 alin. (1)-(2))",
-      "quote": "Cultivarea, producerea, fabricarea, experimentarea, extragerea, prepararea, transformarea, cumpărarea sau deținerea de droguri de risc pentru consum propriu, fără drept, constituie contravenție și se sancționează cu amendă de la 1.000 lei la 1.500 lei.",
+      "text": "Înlocuiește răspunderea penală pentru faptele de consum propriu cu amenzi de bază de 1.000–3.500 lei, inclusiv la frontieră; evită condamnările și reduce cheltuielile procedurilor penale.",
+      "article": "Art. I pct. 1–2 — art. 3 alin. (3)–(4) și art. 4",
+      "quote": "pentru consum propriu, fără drept, constituie contravenție și se sancționează cu amendă de la 1.000 lei la 1.500 lei.",
+      "lawQuote": "pentru consum propriu, fără drept, se pedepsește cu închisoare de la 3 luni la 2 ani sau cu amendă.",
       "weight": 3
     },
     {
-      "text": "Exclude trecerea frontierei cu droguri pentru consum propriu de la pedepsele penale de trafic și contrabandă vamală, aplicând o amendă proporțională în locul închisorii.",
-      "article": "art. I pct. 1 (art. 3 alin. (3)-(4)) și art. II",
-      "quote": "Introducerea sau scoaterea din țară, precum și importul ori exportul de droguri de risc, fără drept, în vederea consumului propriu, constituie contravenție și se sancționează cu amendă de la 1.500 lei la 2.000 lei.",
+      "text": "Aplică dezincriminarea și faptelor trecute, fără amenzi retroactive; prevede eliberarea celor deținuți exclusiv pentru aceste fapte, încetarea pedepselor și scoaterea condamnărilor din cazier.",
+      "article": "Art. III alin. (2)–(3) și (5)–(6)",
+      "quote": "Persoanele reținute, arestate preventiv sau aflate în arest la domiciliu exclusiv pentru aceste fapte sunt puse de îndată în libertate.",
       "weight": 3
     },
     {
-      "text": "Permite unităților sanitare să amenajeze spații autorizate de DSP pentru consum supravegheat destinat adulților dependenți, cu personal medical instruit să prevină decesele prin supradoză.",
-      "article": "art. I pct. 3 (art. 5 alin. (2)-(3))",
-      "quote": "spațiile sunt autorizate de direcțiile de sănătate publică județene, respectiv a municipiului București, pentru desfășurarea activităților de prevenire a supradozelor și de reducere a riscurilor asociate consumului de droguri prin supravegherea consumului",
+      "text": "Permite spații medicale pentru consum supravegheat, anterior acoperite de interdicția penală; cere autorizare, personal instruit și mijloace de intervenție la supradoză, fără furnizarea drogurilor de către unitate.",
+      "article": "Art. I pct. 3 — art. 5 alin. (2)–(4)",
+      "quote": "supravegherea este asigurată de medici sau asistenți medicali cu drept de exercitare a profesiei, instruiți pentru intervenția în caz de supradoză, prezenți pe întreaga durată a utilizării spațiilor de către beneficiari",
+      "lawQuote": "Punerea la dispoziție, cu știință, cu orice titlu, a unei locuințe sau a unui local ori a oricărui alt loc amenajat, în care are acces publicul, pentru consumul ilicit de droguri",
       "weight": 3
     },
     {
-      "text": "Separă constatarea faptei de aplicarea amenzii și impune analiza de laborator a substanței, protejând cetățenii împotriva sancțiunilor greșite bazate pe simple suspiciuni.",
-      "article": "art. I pct. 15 (art. 21¹ alin. (1)-(4))",
+      "text": "Exclude contrabanda calificată pentru trecerea frontierei cu droguri pentru consum propriu; împiedică înlocuirea pedepsei eliminate cu închisoarea de 3–12 ani din Codul vamal.",
+      "article": "Art. II — art. 271 alin. (4) din Codul vamal",
+      "quote": "Dispozițiile alin. (1) nu se aplică faptelor prevăzute la art. 3 alin. (3) și (4) din Legea nr. 143/2000",
+      "lawQuote": "constituie infracțiunea de contrabandă calificată și se pedepsește cu închisoare de la 3 la 12 ani și interzicerea unor drepturi, dacă legea penală nu prevede o pedeapsă mai mare.",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează accesul la evaluare și asistență după trecerea la contravenții, inclusiv pentru faptele transfrontaliere; menține consimțământul și continuarea îngrijirii pentru persoanele deja tratate.",
+      "article": "Art. I pct. 13 — art. 19 alin. (1), (3)–(4)",
+      "quote": "Dacă consumatorul face dovada că este deja inclus într-un program, raportul de evaluare se transmite centrului sau unității medicale care îi acordă asistență, în vederea reevaluării programului individual.",
+      "lawQuote": "Evaluarea consumatorului se realizează cu consimțământul acestuia de către centrul de prevenire, evaluare și consiliere antidrog.",
+      "weight": 2
+    },
+    {
+      "text": "Adaugă implicarea părinților și sesizarea serviciilor sociale când minorul este în pericol sau nu este prezentat nejustificat la evaluare; consumul poate declanșa și sprijin pentru copil.",
+      "article": "Art. I pct. 13 — art. 19 alin. (2)–(3) și (5)",
+      "quote": "organul competenț să aplice sancțiunea sesizează de îndată serviciul public de asistență socială sau, după caz, direcția generală de asistență socială și protecția copilului",
+      "weight": 2
+    },
+    {
+      "text": "Rezervă sancționarea polițiștilor specializați și cere identificarea substanței prin laborator; aplicarea OG nr. 2/2001 păstrează avertismentul, proporționalitatea sancțiunii și plângerea la instanță.",
+      "article": "Art. I pct. 15 — art. 21¹ alin. (3)–(4) și (7)",
       "quote": "Natura substanței se stabilește prin raport de analiză întocmit de laboratoarele specializate ale Poliției Române sau de un alt laborator acreditat potrivit legii.",
       "weight": 2
     },
     {
-      "text": "Leagă sancțiunea de evaluarea în centrele de adicții și obligă autoritățile să dispună evaluarea minorilor, cu implicarea părinților și sesizarea protecției copilului în caz de risc.",
-      "article": "art. I pct. 13 (art. 19 alin. (1)-(5))",
-      "quote": "În cazul consumatorilor minori, dispunerea evaluării prevăzute la alin. (1) este obligatorie. Evaluarea minorului se realizează cu înștiințarea și în prezența părinților sau, după caz, a reprezentantului legal",
+      "text": "Elimină și incriminările conexe finanțării și tentativei pentru consum propriu; păstrează sancțiunile pentru finanțarea traficului, fără să reducă pedepsele traficanților.",
+      "article": "Art. I pct. 4–6 și 8–10 — art. 9, 12–16",
+      "quote": "Finanțarea săvârșirii faptelor prevăzute la art. 2, art. 3 alin. (1) și(2) și art. 5 se sancționează cu pedepsele prevăzute de lege pentru aceste fapte",
+      "lawQuote": "Finanțarea săvârșirii faptelor prevăzute la art. 2-5 se sancționează cu pedepsele prevăzute de lege pentru aceste fapte, limitele speciale ale acestora majorându-se cu o treime.",
       "weight": 2
     },
     {
-      "text": "Reglementează clar dezincriminarea faptelor vechi, cu eliberarea imediată a celor reținuți exclusiv pentru consum propriu și ștergerea din oficiu a cazierului, păstrând confiscarea drogurilor.",
-      "article": "art. III alin. (2)-(6)",
-      "quote": "Persoanele reținute, arestate preventiv sau aflate în arest la domiciliu exclusiv pentru aceste fapte sunt puse de îndată în libertate.",
+      "text": "Destinează veniturile din noile amenzi programelor de prevenire și asistență medicală, psihologică și socială, inclusiv programelor realizate de societatea civilă.",
+      "article": "Art. I pct. 16 — art. 23 alin. (8)",
+      "quote": "Sumele provenite din aplicarea amenzilor prevăzute la art. 3 alin. (3) și (4) și la art. 4 se fac venit la bugetul de stat și se folosesc pentru finanțarea programelor naționale de prevenire",
+      "lawQuote": "Programele de interes național de prevenire și asistență medicală, psihologică și socială a consumatorilor de droguri se implementează de către entități aparținând societății civile cu responsabilități în domeniul antidrog",
       "weight": 2
     },
     {
-      "text": "Direcționează banii încasați din amenzi către programele naționale de prevenire și asistență medicală, psihologică și socială pentru consumatorii de droguri.",
-      "article": "art. I pct. 16 (art. 23 alin. (8))",
-      "quote": "Sumele provenite din aplicarea amenzilor prevăzute la art. 3 alin. (3) și (4) și la art. 4 se fac venit la bugetul de stat și se folosesc pentru finanțarea programelor naționale de prevenire și asistență",
+      "text": "Extinde la contravenții distrugerea controlată a drogurilor, păstrând contraprobe și excepțiile pentru utilizări legale; distrugerea așteaptă ca actul de confiscare să devină executoriu.",
+      "article": "Art. I pct. 11 și 15 — art. 17 alin. (5) și art. 21¹ alin. (5); art. III alin. (",
+      "quote": "după ce procesul-verbal de constatare a contravenției sau, după caz, hotărârea judecătorească a devenit titlu executoriu.",
+      "lawQuote": "Drogurile ridicate în vederea confiscării se distrug potrivit art. 574 lit. d) din Codul de procedură penală. Păstrarea de contraprobe este obligatorie.",
       "weight": 2
-    },
-    {
-      "text": "Păstrează o sancțiune dublă ca plafon maxim al amenzii atunci când faptele sunt comise în împrejurările agravante sau în locurile sensibile prevăzute de lege.",
-      "article": "art. I pct. 7 (art. 13 alin. (3))",
-      "quote": "săvârșite în vreuna dintre împrejurările prevăzute la alin. (1) lit. a) sau b) ori în locurile prevăzute la alin. (1) lit. c), limita maximă a amenzii prevăzute de lege se majorează la dublu.",
-      "weight": 1
-    },
-    {
-      "text": "Permite instanței să includă consumatorii condamnați la închisoare pentru alte infracțiuni la regimul drogurilor în programe terapeutice din penitenciar.",
-      "article": "art. I pct. 12 (art. 18)",
-      "quote": "În cazul în care un consumator este condamnat la pedeapsa închisorii pentru săvârșirea unei infracțiuni prevăzute de prezenta lege, instanța poate dispune includerea acestuia într-un program terapeutic derulat în sistemul penitenciar.",
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea nu definește «consumul propriu» și nu pune praguri ori criterii clare; aceeași faptă poate primi amendă sau dosar penal de trafic, după aprecierea agentului sau a procurorului.",
-      "article": "art. I pct. 1, 2 și 15 (art. 3 alin. (3)-(4), art. 4, art. 21¹ alin. (3))",
-      "quote": "Dacă din materialul probator rezultă că fapta a fost săvârșită în astfel de condiții încât constituie infracțiune, se procedează potrivit art. 30 alin. (1) din Ordonanța Guvernului nr. 2/2001.",
+      "text": "Extinde la frontieră criteriul consumului propriu, deja folosit la art. 4, fără repere legale noi; încadrarea inițială făcută de poliție poate separa amenda de 5–20 de ani de închisoare.",
+      "article": "Art. I pct. 1–2 și 15 — art. 3 alin. (3)–(4), art. 4 și art. 21¹ alin. (3)",
+      "quote": "de către ofițerii și agenții de poliție din cadrul formațiunilor specializate în prevenirea și combaterea traficului și consumului ilicit de droguri ale Poliției Române, pe baza materialului probator administrat.",
+      "lawQuote": "pentru consum propriu, fără drept, se pedepsește cu închisoare de la 3 luni la 2 ani sau cu amendă.",
       "weight": 3
     },
     {
-      "text": "Transformă în simplă amendă și fabricarea, producerea sau extragerea drogurilor de mare risc pentru consum propriu, fără limite cantitative și fără a ține cont de riscurile preparării artizanale.",
-      "article": "art. I pct. 2 (art. 4 alin. (1)-(2))",
-      "quote": "Dacă faptele prevăzute la alin. (1) privesc droguri de mare risc, amenda este de la 1.500 lei la 3.000 lei.",
+      "text": "Restrânge posibilitatea instanței de a dispune terapie în penitenciar la infracțiunile din această lege; acum măsura este permisă și pentru consumatori condamnați pentru furt sau conducere sub influență.",
+      "article": "Art. I pct. 12 — art. 18",
+      "quote": "În cazul în care un consumator este condamnat la pedeapsa închisorii pentru săvârșirea unei infracțiuni prevăzute de prezenta lege, instanța poate dispune includerea acestuia într-un program terapeutic derulat în sistemul penitenciar.",
+      "lawQuote": "În cazul în care un consumator este condamnat la pedeapsa închisorii pentru săvârșirea unei alte infracțiuni decât cele prevăzute la art. 4, instanța poate dispune includerea acestuia într-un program terapeutic derulat în sistemul penitenciar.",
+      "weight": 3
+    },
+    {
+      "text": "Pentru vechile dosare de frontieră nu explică stabilirea consumului propriu când scopul nu a fost lămurit; pentru condamnați fixează 30 de zile doar pentru sesizarea instanței, ceea ce poate întârzia eliberarea.",
+      "article": "Art. III alin. (2)–(3) și (5)",
+      "quote": "instanța competentă potrivit art. 595 alin. (2) din Codul de procedură penală se sesizează din oficiu în termen de 30 de zile de la data intrării în vigoare a prezentei legi.",
+      "lawQuote": "Introducerea sau scoaterea din țară, precum și importul ori exportul de droguri de risc, fără drept, se pedepsesc cu închisoare de la 5 la 15 ani și interzicerea unor drepturi.",
       "weight": 2
     },
     {
-      "text": "Scutirea de amendă pentru dependenții care folosesc spațiile medicale de consum se aplică doar în incintă, nu și pe drum, astfel că pot fi sancționați chiar la intrarea în spital.",
-      "article": "art. I pct. 3 (art. 5 alin. (3))",
-      "quote": "Deținerea de droguri pentru consum propriu de către beneficiarii prevăzuți la alin. (2) lit. b), în incinta spațiilor autorizate potrivit alin. (2) lit. a), nu constituie contravenție.",
+      "text": "Nu stabilește o cale distinctă de trimitere la evaluare pentru copiii sub 14 ani, care nu răspund contravențional; mecanismul evaluării este legat de actul de aplicare a sancțiunii.",
+      "article": "Art. I pct. 13 — art. 19 alin. (1)–(3), raportat la art. 11 din OG nr. 2/2001",
+      "quote": "organul competent să aplice sancțiunea poate dispune, prin actul de aplicare a sancțiunii, evaluarea consumatorului",
       "weight": 2
     },
     {
-      "text": "Funcționarea spațiilor de consum supravegheat depinde de un ordin al ministrului sănătății pentru care legea nu fixează niciun termen, riscând blocarea pe termen nedeterminat a măsurii.",
-      "article": "art. I pct. 3 (art. 5 alin. (4))",
+      "text": "Mută raportul medical de la procuror la poliția care sancționează, fără să limiteze conținutul la informațiile necesare îndrumării spre tratament; creează un risc de acces excesiv la date medicale.",
+      "article": "Art. I pct. 13 și 15 — art. 19 alin. (4) și art. 21¹ alin. (3)",
+      "quote": "În funcție de concluziile raportului de evaluare, în termen de 5 zile de la primirea acestuia, organul competent să aplice sancțiunea dispune, cu acordul scris al consumatorului,",
+      "lawQuote": "În funcție de concluziile raportului de evaluare întocmit de centrul de prevenire, evaluare și consiliere antidrog, în termen de 5 zile de la primirea acestuia, procurorul dispune, cu acordul scris al consumatorului,",
+      "weight": 2
+    },
+    {
+      "text": "Amenzile pot împovăra persoanele fără venituri; maximul urcă la 7.000 lei inclusiv pentru cadre medicale în afara serviciului ori pentru deținere în apropierea școlilor, fără delimitarea clară a zonei.",
+      "article": "Art. I pct. 1–2 și 7 — art. 3 alin. (3)–(4), art. 4 și art. 13 alin. (3)",
+      "quote": "săvârșite în vreuna dintre împrejurările prevăzute la alin. (1) lit. a) sau b) ori în locurile prevăzute la alin. (1) lit. c), limita maximă a amenzii prevăzute de lege se majorează la dublu.",
+      "lawQuote": "locuri în care elevii, studenții și tinerii desfășoară activități educative, sportive, sociale ori în apropierea acestora",
+      "weight": 2
+    },
+    {
+      "text": "Abrogă beneficiul prin care respectarea tratamentului putea evita aplicarea pedepsei, fără un stimulent echivalent pentru amendă; tratamentul nu conferă o scutire sau reducere specială, distinctă de regulile generale.",
+      "article": "Art. I pct. 13–14 — art. 19 și abrogarea art. 20",
+      "quote": null,
+      "lawQuote": "Dacă, până în momentul pronunțării hotărârii, inculpatul menționat la art. 19 respectă protocolul programului integrat de asistență a persoanelor consumatoare de droguri, instanța de judecată poate dispune renunțarea la aplicarea pedepsei",
+      "weight": 2
+    },
+    {
+      "text": "Lasă ordinul pentru spațiile de consum fără termen și permite actualizarea regulamentului după intrarea legii în vigoare; finanțarea existentă și noile amenzi nu garantează resurse suficiente pentru serviciile noi.",
+      "article": "Art. I pct. 3, 13 și 16 — art. 5 alin. (4), art. 19 și art. 23 alin. (8); art. I",
       "quote": "cerințele de instruire a personalului și protocoalele de supraveghere, intervenție în caz de supradoză și îndrumare către servicii de tratament și de asistență psihologică și socială se aprobă prin ordin al ministrului sănătății.",
+      "lawQuote": "se finanțează de la bugetul de stat, prin bugetul aprobat Ministerului Afacerilor Interne, în limita fondurilor bugetare aprobate Agenției Naționale Antidrog.",
       "weight": 2
     },
     {
-      "text": "Înlocuiește judecătorul delegat din comisia de distrugere a drogurilor confiscate cu șeful structurii antidrog care le-a confiscat, eliminând controlul independent asupra substanțelor ridicate.",
-      "article": "art. I pct. 11 (art. 17 alin. (5))",
-      "quote": "în comisia prevăzută la alin. (3), judecătorul delegat cu executarea este înlocuit de conducătorul formațiunii specializate care a dispus confiscarea sau de un reprezentant desemnat de acesta",
+      "text": "Spațiile supravegheate îi exclud pe minori și pe cei fără diagnostic de dependență; cumpărarea și deținerea pe drumul spre centru rămân sancționabile, putând descuraja accesul la serviciu.",
+      "article": "Art. I pct. 2–3 — art. 4 și art. 5 alin. (2) lit. b) și alin. (3)",
+      "quote": "beneficiarii sunt persoane care au împlinit vârsta de 18 ani și care au calitatea de consumator dependent",
+      "lawQuote": "pentru consum propriu, fără drept, se pedepsește cu închisoare de la 3 luni la 2 ani sau cu amendă.",
       "weight": 2
     },
     {
-      "text": "Legea intră în vigoare la 30 de zile de la publicare, dar Guvernul are 60 de zile să actualizeze regulamentul de aplicare, lăsând cel puțin o lună fără norme procedurale actualizate.",
-      "article": "art. III alin. (1) și (7)",
-      "quote": "În termen de 60 de zile de la data publicării prezentei legi, Guvernul actualizează Regulamentul de aplicare a dispozițiilor Legii nr. 143/2000, aprobat prin Hotărârea Guvernului nr. 860/2005",
-      "weight": 2
-    },
-    {
-      "text": "Obligă părinții să ducă minorul la evaluare sub riscul sesizării protecției copilului, dar cere totodată consimțământul lor și al minorului peste 14 ani, fără a clarifica ce se întâmplă la refuz.",
-      "article": "art. I pct. 13 (art. 19 alin. (2), (3) și (5))",
-      "quote": "Dacă părinții sau reprezentantul legal nu asigură, în mod nejustificat, prezentarea minorului la evaluare ori dacă din raportul de evaluare sau din împrejurările faptei rezultă că minorul se află într-o situație de risc",
-      "weight": 1
-    },
-    {
-      "text": "La contravenții prevede doar confiscarea drogurilor, nu și a instalațiilor sau aparaturii folosite la cultivarea ori fabricarea lor, spre deosebire de confiscarea extinsă de la infracțiuni.",
-      "article": "art. I pct. 15 (art. 21¹ alin. (5))",
-      "quote": "Drogurile care fac obiectul contravenției se confiscă prin actul de aplicare a sancțiunii și se distrug potrivit art. 17.",
-      "weight": 1
-    },
-    {
-      "text": "Dublează termenul de prescripție al amenzii la un an față de regula generală de șase luni, lăsând cetățeanul în incertitudine juridică îndelungată, fără un termen maxim pentru analiza de laborator.",
-      "article": "art. I pct. 15 (art. 21¹ alin. (6))",
+      "text": "Permite aplicarea amenzii timp de un an, față de termenul general de șase luni; lipsa unui termen propriu pentru analiza de laborator poate prelungi incertitudinea persoanei.",
+      "article": "Art. I pct. 15 — art. 21¹ alin. (4) și (6)",
       "quote": "Aplicarea sancțiunii se prescrie în termen de un an de la data săvârșirii faptei.",
       "weight": 1
     },
     {
-      "text": "Banii din amenzi intră în bugetul general de stat, fără un fond dedicat sau o procedură clară de repartizare, existând riscul ca finanțarea programelor de prevenire să rămână doar pe hârtie.",
-      "article": "art. I pct. 16 (art. 23 alin. (8))",
-      "quote": "se fac venit la bugetul de stat și se folosesc pentru finanțarea programelor naționale de prevenire și asistență medicală, psihologică și socială a consumatorilor de droguri",
+      "text": "Înlocuiește judecătorul din comisia de distrugere cu șeful formațiunii care a confiscat drogurile sau reprezentantul său; reduce controlul extern asupra distrugerii, deși păstrează contraprobe și contestarea confiscării.",
+      "article": "Art. I pct. 11 — art. 17 alin. (5)",
+      "quote": "judecătorul delegat cu executarea este înlocuit de conducătorul formațiunii specializate care a dispus confiscarea sau de un reprezentant desemnat de acesta",
+      "lawQuote": "în prezența unei comisii formate din judecătorul delegat cu executarea, câte un reprezentant al Agenției Naționale Antidrog, al Ministerului Mediului și Schimbărilor Climatice,",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Definirea clară a «consumului propriu» prin criterii și praguri orientative, alături de stabilirea unui termen pentru ordinul ministrului sănătății și protejarea accesului spre spațiile de consum supravegheat (art. 5).",
-    "removes": [
-      0,
-      2,
-      3
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 2
-  },
+  "fix": null,
   "quotes": {
-    "checked": 19,
-    "verified": 19
+    "checked": 20,
+    "verified": 20,
+    "lawChecked": 16,
+    "lawVerified": 16
   }
 }

@@ -1,122 +1,112 @@
 {
   "slug": "plx-754-2026",
   "billId": "PL-x 754/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-18T11:05:45.952Z",
-  "inputHash": "dddaac584936",
-  "riskScore": 4,
-  "summary": "Măsuri utile de relaxare a plății TollRo, dar subminate în aproape fiecare articol de capcane tehnice, neclarități și lipsa protecției reale la avarii.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:07:02.618Z",
+  "inputHash": "c323047d9537",
+  "riskScore": 3,
+  "input": {
+    "textChars": 3120,
+    "memoChars": 17297,
+    "baseline": {
+      "file": "data/baseline/plx-754-2026.json",
+      "key": "50c07314713a2c26",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O lege în mare parte utilă transportatorilor, dar cu scăpări importante la protecția în caz de avarii ale sistemului.",
   "good": [
     {
-      "text": "Prelungește de la 72 de ore la 30 de zile termenul de plată după scrisoarea de informare, oferind șoferilor și firmelor timp realist să achite.",
-      "article": "art. unic pct. 5 (art. 19 alin. (14))",
+      "text": "Termenul de plată după scrisoarea de informare crește de la 72 de ore la maximum 30 de zile, oferind timp realist pentru plăți, inclusiv din străinătate, fără a ajunge automat la amendă.",
+      "article": "art. unic pct. 5 (art. 19 alin. 14)",
       "quote": "Plata sumelor datorate comunicate prin scrisoarea de informare prevăzută la alin.(7) se efectuează în maximum 30 de zile de la primirea acesteia.",
+      "lawQuote": "Plata sumelor datorate comunicate prin scrisoarea de informare prevăzută la alin. (7) se efectuează în termen de 72 de ore de la primirea acesteia.",
       "weight": 3
     },
     {
-      "text": "Scade de la 2.000 la 500 de lei tariful fix cerut atunci când sistemul nu poate măsura distanța parcursă pe drumurile taxabile.",
-      "article": "art. unic pct. 4 (art. 19 alin. (5) lit. b))",
+      "text": "Când sistemul nu poate stabili distanța parcursă, taxa fixă scade de la 2.000 lei la 12 ore la 500 lei o dată la 24 de ore, reducând de până la 8 ori pe zi povara pe transportatori.",
+      "article": "art. unic pct. 4 și 5 (art. 19 alin. 5 lit. b și alin. 6)",
       "quote": "500 lei, în situația în care nu se poate stabili distanța parcursă pe domeniul SETRE România.",
+      "lawQuote": "de 2.000 lei, în situația în care nu se poate stabili distanța parcursă pe domeniul SETRE România.",
       "weight": 3
     },
     {
-      "text": "Limitează aplicarea tarifului fix de 500 de lei la o singură dată într-un interval de 24 de ore, evitând taxarea repetată în aceeași zi.",
-      "article": "art. unic pct. 5 (art. 19 alin. (6))",
-      "quote": "TollRo prevăzut la alin.(5) lit.b) se aplică o singură dată într-un interval de 24 ore.",
-      "weight": 2
-    },
-    {
-      "text": "La avarii de peste 12 ore ale sistemului, șoferii nu sunt trecuți ca neplătitori, iar taxa se calculează ulterior fără costuri în plus.",
+      "text": "La avarii de peste 12 ore ale aplicației, sistemului STRR sau camerelor, șoferii nu sunt înregistrați ca neplătitori, taxa se calculează ulterior fără costuri în plus, iar CNAIR trebuie să anunțe imediat avaria.",
       "article": "art. unic pct. 6 (art. 20¹)",
       "quote": "vehiculele nu se înregistrează în STRR ca aflate în situație de neplată a TollRo pentru intervalul disfuncționalității, iar TollRo aferent se stabilește ulterior, pe baza datelor disponibile, fără cheltuieli suplimentare în sarcina utilizatorului.",
+      "weight": 3
+    },
+    {
+      "text": "Distribuitorii agreați de CNAIR, care acum vând doar rovinieta, vor putea încasa și TollRo prin tichet de rută, ceea ce face plata în avans mai accesibilă pentru șoferi.",
+      "article": "art. unic pct. 1 și 2 (art. 2 lit. b și art. 12 alin. 7 lit. b)",
+      "quote": "care încasează rovinieta și/sau TollRo achitat prin tichet de rută și înregistrează informațiile aferente în SER, respectiv STRR;",
+      "lawQuote": "care încasează rovinieta și înregistrează informațiile în baza de date a SER;",
       "weight": 2
     },
     {
-      "text": "Permite plata TollRo și prin distribuitori agreați și aplicații interconectate, nu doar direct la stat, ușurând cumpărarea tichetelor de rută.",
-      "article": "art. unic pct. 1 și 2 (art. 2 lit. b) și art. 12 alin. (7) lit. b))",
-      "quote": "emis prin intermediul aplicațiilor informatice interconectate cu STRR, operate de CNAIR și de distribuitorii agreați de CNAIR în condițiile prezentei legi și ale normelor metodologice.",
-      "weight": 2
-    },
-    {
-      "text": "Obligă CNAIR să anunțe imediat pe site și în aplicație orice defecțiune a sistemului și intervalul ei, crescând transparența față de șoferi.",
-      "article": "art. unic pct. 6 (art. 20¹)",
-      "quote": "CNAIR asigură funcționarea STRR în condiții de avarie și publică de îndată, pe pagina proprie de internet și în aplicația mobilă, informarea privind disfuncționalitatea și intervalul acesteia.",
-      "weight": 1
-    },
-    {
-      "text": "Obligă distribuitorii să emită factura imediat ce încasează banii de la șofer sau firmă, ajutând contabilitatea transportatorilor.",
+      "text": "Se introduce obligația de emitere a facturilor la momentul plății pentru distribuitori și bilunar pentru ceilalți încasatori de tarife rutiere, facilitând contabilitatea firmelor.",
       "article": "art. unic pct. 3 (art. 17¹)",
-      "quote": "sau, în cazul distribuitorilor, la momentul încasării sumei plătite de utilizator.",
+      "quote": "Entitatea juridică care încasează tarifele rutiere pe rețeaua de drumuri naționale din România va emite bilunar facturile aferente plăților încasate sau, în cazul distribuitorilor, la momentul încasării sumei plătite de utilizator.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Protecția la avarii se aplică doar dacă defecțiunea ține peste 12 ore; la pene mai scurte, șoferii pot fi sancționați deși nu pot plăti dinainte.",
+      "text": "Protecția la avarii se aplică doar dacă sistemul cade peste 12 ore; la defecțiuni de 1–12 ore, suficiente pentru un tranzit întreg, șoferii pot fi înregistrați ca rău-platnici din vina statului.",
       "article": "art. unic pct. 6 (art. 20¹)",
-      "quote": "În cazul unei disfuncționalități a aplicației mobile, a STRR sau a mijloacelor automate de control, indiferent de cauză, pentru o perioadă mai mare de 12 ore, vehiculele nu se înregistrează în STRR",
+      "quote": "În cazul unei disfuncționalități a aplicației mobile, a STRR sau a mijloacelor automate de control, indiferent de cauză, pentru o perioadă mai mare de 12 ore,",
       "weight": 3
     },
     {
-      "text": "Transportatorul nu poate dovedi prin GPS, OBU sau RO e-Transport câți kilometri a mers real pentru a plăti doar atât în loc de 500 de lei.",
-      "article": "art. unic pct. 4 (art. 19 alin. (5) lit. b))",
-      "quote": "500 lei, în situația în care nu se poate stabili distanța parcursă pe domeniul SETRE România.",
-      "weight": 3
-    },
-    {
-      "text": "Protecția la avarii acoperă doar aplicația CNAIR, STRR și controalele automate, nu și căderile platformelor distribuitorilor, EETS sau ale aparatelor OBU.",
+      "text": "Legea nu spune cine constată oficial avaria, cum o dovedește șoferul dacă CNAIR nu publică anunțul, în ce termen se recalculează taxa și nu exclude expres aplicarea taxei fixe de 500 lei când datele lipsesc din cauza avariei.",
       "article": "art. unic pct. 6 (art. 20¹)",
-      "quote": "În cazul unei disfuncționalități a aplicației mobile, a STRR sau a mijloacelor automate de control, indiferent de cauză",
-      "weight": 3
-    },
-    {
-      "text": "Plata se consideră făcută abia când intră banii în contul CNAIR, astfel că întârzierile bancare îl pot penaliza pe cel care a plătit la timp.",
-      "article": "art. unic pct. 5 (art. 19 alin. (14))",
-      "quote": "Plata se consideră efectuată la momentul creditării contului CNAIR cu suma datorată.",
+      "quote": "iar TollRo aferent se stabilește ulterior, pe baza datelor disponibile, fără cheltuieli suplimentare în sarcina utilizatorului.",
       "weight": 2
     },
     {
-      "text": "Doar firmele românești pot fi distribuitori, iar condițiile sunt lăsate integral la normele Guvernului, fără criterii clare și nediscriminatorii în lege.",
-      "article": "art. unic pct. 1 (art. 2 lit. b))",
-      "quote": "distribuitor - persoană juridică română agreată de CNAIR, în condițiile prevăzute în normele metodologice de aplicare a prezentei legi",
-      "weight": 2
-    },
-    {
-      "text": "Termenul «bilunar» este neclar (la două săptămâni sau la două luni), necorelat cu e-Factura, iar textul nu spune clar cine și în numele cui emite factura.",
-      "article": "art. unic pct. 3 (art. 17¹)",
-      "quote": "Entitatea juridică care încasează tarifele rutiere pe rețeaua de drumuri naționale din România va emite bilunar facturile aferente plăților încasate",
-      "weight": 2
-    },
-    {
-      "text": "Lipsesc norme tranzitorii pentru scrisorile deja emise, iar legea adoptată nu preia amânarea amenzilor cerută în expunerea de motive pentru erorile sistemului.",
-      "article": "art. unic pct. 5 (art. 19 alin. (14)) și lipsa dispozițiilor tranzitorii",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Legea nu definește clar când nu se poate stabili distanța și nici de când curg cele 24 de ore pentru tariful de 500 de lei.",
-      "article": "art. unic pct. 4 și 5 (art. 19 alin. (5) lit. b) și alin. (6))",
+      "text": "Pe rute lungi, taxa fixă de 500 lei pe 24 de ore poate fi mai mică decât tariful real pe kilometri; cum plata ei în 30 de zile stinge orice sancțiune, ascunderea traseului poate deveni profitabilă și scade încasările statului.",
+      "article": "art. unic pct. 4 și 5 (art. 19 alin. 5 lit. b și alin. 6)",
       "quote": "TollRo prevăzut la alin.(5) lit.b) se aplică o singură dată într-un interval de 24 ore.",
+      "lawQuote": "Plata efectuată conform alin. (14) pune capăt neplății și oricăror sancțiuni ulterioare împotriva deținătorului vehiculului.",
+      "weight": 2
+    },
+    {
+      "text": "Regula din legea actuală privind agrearea doar a firmelor românești după criterii din norme se extinde la tichetele TollRo, lăsând CNAIR putere discreționară asupra pieței fără criterii clare în lege.",
+      "article": "art. unic pct. 1 și 2 (art. 2 lit. b și art. 12 alin. 7 lit. b)",
+      "quote": "persoană juridică română agreată de CNAIR, în condițiile prevăzute în normele metodologice de aplicare a prezentei legi,",
+      "lawQuote": "persoană juridică română agreată de către CNAIR, în condițiile prevăzute în normele metodologice de aplicare a prezentei legi,",
+      "weight": 2
+    },
+    {
+      "text": "Expunerea de motive justifică o amânare temporară a amenzilor, dar proiectul adoptat face modificări permanente cu impact bugetar neevaluat și introduce reguli neclare de facturare („bilunar”) necorelate cu Codul fiscal.",
+      "article": "art. unic pct. 3–6",
+      "quote": "va emite bilunar facturile aferente plăților încasate sau, în cazul distribuitorilor, la momentul încasării sumei plătite de utilizator.",
       "weight": 1
     },
     {
-      "text": "Definiția include și CNAIR în categoria «distribuitorilor», deși alte articole tratează CNAIR separat de distribuitorii privați.",
-      "article": "art. unic pct. 1 (art. 2 lit. b))",
-      "quote": "precum și CNAIR și subunitățile acesteia, care încasează rovinieta și/sau TollRo achitat prin tichet de rută și înregistrează informațiile aferente în SER, respectiv STRR",
-      "weight": 1
-    },
-    {
-      "text": "Termenul de 30 de zile curge de la primirea scrisorii de informare, fără a stabili cum se dovedește primirea în caz de dispută.",
-      "article": "art. unic pct. 5 (art. 19 alin. (14))",
-      "quote": "Plata sumelor datorate comunicate prin scrisoarea de informare prevăzută la alin.(7) se efectuează în maximum 30 de zile de la primirea acesteia.",
+      "text": "Deși termenul crește la 30 de zile, rămâne regula actuală că plata contează abia când banii intră în contul CNAIR, deci un transfer inițiat în ultimele zile poate atrage amenda din cauza întârzierilor bancare.",
+      "article": "art. unic pct. 5 (art. 19 alin. 14)",
+      "quote": "Plata se consideră efectuată la momentul creditării contului CNAIR cu suma datorată.",
+      "lawQuote": "Plata se consideră efectuată la momentul creditării contului CNAIR cu suma datorată.",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Modificarea art. 20¹ pentru a proteja șoferii indiferent de durata avariei sistemului, cu procedură clară de constatare și dovadă și cu excluderea expresă a taxei fixe de 500 lei când datele lipsesc din vina sistemului.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
   "quotes": {
-    "checked": 16,
-    "verified": 16
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

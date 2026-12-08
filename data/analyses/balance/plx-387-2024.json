@@ -1,0 +1,85 @@
+{
+  "slug": "plx-387-2024",
+  "billId": "Pl-x 387/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-03T14:28:56.816Z",
+  "inputHash": "279e1affa10d",
+  "riskScore": 4,
+  "input": {
+    "textChars": 1297,
+    "memoChars": 5266,
+    "baseline": "no-acts"
+  },
+  "summary": "O idee practică pentru plățile directe în numerar, dar redactată sumar și extinsă greșit la facturile de utilități, unde poate tăia din sprijin.",
+  "good": [
+    {
+      "text": "Pentru beneficiarii care primesc sprijinul direct (combustibili solizi sau petrolieri), plata unică anuală elimină drumurile lunare după sume mici și oferă mai mulți bani la începutul iernii.",
+      "article": "art. unic pct. 1 (art. 25 alin. (2) lit. b)",
+      "quote": "direct titularului, în cazul suplimentului prevăzut la alin. (1) lit. d).",
+      "weight": 2
+    },
+    {
+      "text": "Trecerea la o singură plată anuală pentru sumele înmânate direct scade birocrația și cheltuielile primăriilor cu distribuirea lunară, mai ales în comunitățile izolate.",
+      "article": "art. unic pct. 1 (art. 25 alin. (2))",
+      "quote": "se acordă cumulat, o singură dată, la începutul sezonului rece, pentru întreaga perioadă a anului",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Plata anuală către furnizori rămâne limitată la consumul facturat, fără a spune la ce perioadă se raportează sau dacă diferența se reportează, așa că beneficiarii riscă să piardă mare parte din sprijin.",
+      "article": "art. unic pct. 1 (art. 25 alin. (2) lit. a)",
+      "quote": "furnizorului, dar nu mai mult decât consumul facturat, în cazul suplimentului prevăzut la alin. (1) lit. a) - c);",
+      "weight": 3
+    },
+    {
+      "text": "Legea nu reglementează accesul celor care devin vulnerabili după începutul sezonului rece și nici recuperarea sau transferul banilor plătiți în avans la creșterea veniturilor, deces ori schimbarea furnizorului.",
+      "article": "art. unic pct. 1 (art. 25 alin. (2))",
+      "quote": "Sumele prevăzute la alin. (1), datorate lunar, ce reprezintă suplimentul pentru energie, se acordă cumulat, o singură dată, la începutul sezonului rece",
+      "weight": 3
+    },
+    {
+      "text": "Formula «pentru întreaga perioadă a anului» nu clarifică dacă e vorba de anul calendaristic sau de următoarele 12 luni și dacă plata e în avans, iar lipsa regulilor tranzitorii poate duce la suprapuneri cu plățile lunare.",
+      "article": "art. unic pct. 1 (art. 25 alin. (2))",
+      "quote": "o singură dată, la începutul sezonului rece, pentru întreaga perioadă a anului, și se plătește astfel:",
+      "weight": 2
+    },
+    {
+      "text": "Extinderea plății unice la facturile de utilități contrazice chiar motivarea legii, care invocă doar dificultățile ridicării banilor în numerar de la primărie, problemă inexistentă la plățile către furnizori.",
+      "article": "art. unic pct. 1 (art. 25 alin. (2) lit. a)",
+      "quote": "furnizorului, dar nu mai mult decât consumul facturat, în cazul suplimentului prevăzut la alin. (1) lit. a) - c);",
+      "weight": 2
+    },
+    {
+      "text": "Plata pe un an întreg la începutul sezonului rece concentrează cheltuieli în bugetul anului de tranziție și crește riscul de sume nerecuperate, dar lipsește fișa financiară care să evalueze acest impact.",
+      "article": "art. unic pct. 1 (art. 25 alin. (2))",
+      "quote": "Sumele prevăzute la alin. (1), datorate lunar, ce reprezintă suplimentul pentru energie, se acordă cumulat, o singură dată",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul nu prevede un termen de aplicare sau actualizarea normelor metodologice și conține erori de redactare, precum dezacordul «Sumele... se plătește» și repetarea nefirească a trimiterii la articolul 25.",
+      "article": "art. unic",
+      "quote": "Sumele prevăzute la alin. (1), datorate lunar, ce reprezintă suplimentul pentru energie, se acordă cumulat, o singură dată, la începutul sezonului rece, pentru întreaga perioadă a anului, și se plătește astfel:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Păstrarea plății lunare pentru furnizori (lit. a), limitând plata anuală la sprijinul direct (lit. b), alături de reguli clare pentru eligibilitatea în cursul anului, perioadă și tranziție, ar rezolva riscurile majore.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

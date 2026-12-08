@@ -1,7 +1,11 @@
 {
   "slug": "plx-215-2026",
   "billId": "PL-x 215/2026",
-  "updatedAt": "2026-10-29T12:50:27.723Z",
+  "updatedAt": "2026-11-30T17:15:51.173Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "senat.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Informațiile publice ale băncilor ajung și în portalul unic european ESAP",
-      "summaryTlDr": "Este o lege tehnică de transpunere, fără taxe sau obligații noi pentru cetățeni și IMM-uri. Băncile, conglomeratele financiare și autoritățile vor trimite din 10 ianuarie 2030 aceleași informații publice și în portalul european ESAP. Problemele sunt de redactare, iar fișa de pe cdep.ro descrie o altă lege.",
+      "plainTitle": "Din 2030, datele publice ale băncilor ajung și într-un portal unic european (ESAP)",
+      "summaryTlDr": "Este o lege tehnică de transpunere, fără taxe, monopoluri sau sancțiuni noi. Informațiile pe care băncile, firmele de investiții, BNR, ASF și CNSM le publică deja vor fi trimise, din 2030, și în portalul european ESAP, într-un format pe care îl poate citi un calculator. Problemele reale sunt de etichetă (fișa Camerei descrie alt proiect) și o trimitere neclară în legea CNSM.",
       "scores": {
         "agy": 2,
         "claude": 2,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/10/5/se234.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
-      "riskLevel": "green",
-      "plainTitle": "Rapoartele publice ale băncilor, BNR, ASF și CNSM ajung, din 2030, într-un portal european unic (ESAP)",
-      "summaryTlDr": "Lege tehnică, utilă și întârziată: transpune Directiva ESAP, astfel încât informațiile deja publice din sectorul bancar și de rezoluție să fie trimise din 2030 într-un portal european unic, în format care permite extragerea datelor. Riscul pentru cetățeni e minim; problemele reale sunt câteva erori de redactare și o fișă oficială pe cdep.ro care descrie alt proiect.",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Datele publice ale băncilor ajung pe portalul european ESAP, iar Senatul a adăugat reguli noi pentru acționarii din privatizarea în masă",
+      "summaryTlDr": "Partea de transpunere ESAP este tehnică, utilă și benignă. Riscul vine din Art. VII, adăugat fără legătură cu directiva: campanii zilnice obligatorii la TV și radio publice pe banii emitenților, sume din fracțiuni de acțiuni devenite imprescriptibile printr-o formulare confuză și o trimitere greșită în Art. IX.",
       "scores": {
-        "agy": 2,
-        "claude": 2,
-        "codex": 3
-      }
+        "agy": 6,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,72 +47,72 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Senatul a adăugat reguli pentru acționarii din privatizare: preț minim la fracțiuni și campanii TV",
-      "summary": "Pe lângă transmiterea informațiilor în ESAP, Senatul a adăugat reguli pentru acționarii din privatizare: preț minim la fracțiunile de acțiuni, sume care nu se prescriu și campanii TV obligatorii pentru emitenți. Apar și sancțiuni noi legate de ESAP.",
+      "headline": "Senatul impune emitenților cu acționari din privatizare campanii TV zilnice și preț minim la fracțiuni",
+      "summary": "Senatul a adăugat sancțiuni pentru neraportarea în ESAP și reguli noi pentru emitenții cu acționari din privatizarea în masă: preț minim la fracțiuni, sume neprescriptibile, campanii TV zilnice. Acționarii câștigă protecții, firmele costuri noi.",
       "changes": [
         {
+          "title": "Campanii TV și radio zilnice, obligatorii pentru unii emitenți",
+          "text": "Nou la art. VII pct. 3: emitenții cu acționari din privatizarea în masă difuzează minimum 2 săptămâni, la ore de maximă audiență, comunicate la TV și radio publice. Nu are prag și nu spune cine plătește.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. VII pct. 3 (art. 91 alin. (5¹) din Legea 24/2017)",
+          "before": null,
+          "after": "Campania națională va fi realizată prin difuzarea zilnică, la ore de maximă audiență, pe o perioadă de minimum 2 săptămâni",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
           "title": "Preț minim pentru fracțiunile de acțiuni compensate",
-          "text": "Nou la art. VII pct. 2: prețul pentru fracțiunile de acțiuni nu poate fi sub cea mai mare dintre valoarea de piață și cea nominală, iar sumele datorate acționarilor nu se prescriu.",
+          "text": "Art. VII pct. 2: la compensarea fracțiunilor, prețul nu poate fi sub cea mai mare dintre valoarea de piață (media pe 12 luni) și valoarea nominală. Acționarii mici primesc mai mult.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. VII pct. 2",
+          "article": "art. VII pct. 2 (art. 91 alin. (5) din Legea 24/2017)",
           "before": null,
-          "after": "organul statutar al emitentului stabilește prețul instrumentului financiar la care se compensează fracțiunile de instrumente financiare, care nu poate fi mai mic decât cea mai mare valoare dintre valoarea de piață și valoarea nominală a respectivului instrument financiar.",
+          "after": "care nu poate fi mai mic decât cea mai mare valoare dintre valoarea de piață și valoarea nominală a respectivului instrument financiar",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Campanii TV și radio obligatorii pentru unii emitenți",
-          "text": "Nou la art. VII pct. 3: emitenții cu acționari din privatizarea în masă difuzează zilnic, cel puțin 2 săptămâni, comunicate la TV și radio publice. Costul poate fi mare, iar regulile sunt vagi.",
-          "effect": "mai_rau",
+          "title": "Sumele pentru fracțiunile de acțiuni nu se prescriu",
+          "text": "Art. VII pct. 2: sumele datorate acționarilor pentru fracțiunile compensate nu sunt prescriptibile, deci pot fi cerute oricând.",
+          "effect": "mai_bine",
           "major": true,
-          "article": "art. VII pct. 3",
+          "article": "art. VII pct. 2 (art. 91 alin. (5) din Legea 24/2017)",
           "before": null,
-          "after": "emitentul de acțiuni care are în structura acționariatului acționari care au beneficiat de programul de privatizare în masă desfășurat în anii 1990 derulează campanii naționale de informare a acționarilor privind respectivul eveniment corporativ.",
+          "after": "sumele datorate acționarilor ca urmare a compensării fracțiunilor de acțiuni nu sunt prescriptibile",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Sancțiuni pentru netransmiterea informațiilor în ESAP",
-          "text": "Nou la art. I pct. 2 (art. 46 din OUG 98/2006): încălcarea obligațiilor ESAP se sancționează prin trimitere la regulile sectoriale, fără gradare pentru simple erori de format sau metadate.",
-          "effect": "mai_rau",
+          "title": "Sancțiuni pentru cine nu trimite informațiile în ESAP",
+          "text": "Art. I pct. 2 și art. V pct. 2: nerespectarea obligației de transmitere către ESAP poate fi sancționată cu măsurile din regulile sectoriale; inițial textul nu menționa sancțiuni.",
+          "effect": "neutru",
           "major": true,
-          "article": "art. I pct. 2",
+          "article": "art. I pct. 2 (art. 46 din OUG 98/2006), art. V pct. 2 (art. 48 din Legea 233/20",
           "before": null,
           "after": "pentru nerespectarea obligațiilor prevăzute la art.24², autoritățile competente pot aplica entităților reglementate aflate sub supravegherea lor oricare dintre măsurile sau sancțiunile prevăzute de regulile sectoriale",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Obligații și sancțiuni noi pentru emitenții de obligațiuni garantate",
-          "text": "Nou la art. V (Legea 233/2022): emitenții transmit informațiile la BNR pentru ESAP și obțin cod LEI; nerespectarea sau raportarea incorectă ori incompletă intră la art. 48 alin. (2) lit. l).",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. V",
-          "before": null,
-          "after": "a obligațiilor privind furnizarea de informații către Banca Națională a României, prevăzute la art.30 alin.(5), art.33¹ și, după caz, la art.51 alin.(8), sau raportarea de informații incorecte sau incomplete",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "ASF colectează și pentru firmele pe care le supraveghează",
-          "text": "Art. IV are acum art. 633¹–633⁶: și entitățile supravegheate de ASF îi transmit informațiile pentru ESAP și obțin LEI. ASF devine organism de colectare și prin art. VI (Legea 236/2022).",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. IV",
-          "before": null,
-          "after": "entitatea relevantă transmite concomitent informațiile respective Autorității de Supraveghere Financiară",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Comunicare electronică cu acționarii doar cu acordul adunării",
-          "text": "Nou la art. VII pct. 1 (art. 79 din Legea 24/2017): acționarii nu pot fi împiedicați să își exercite drepturile prin împuternicire, iar comunicarea electronică cere decizia adunării generale.",
+          "title": "Comunicare electronică cu acționarii doar cu votul adunării generale",
+          "text": "Art. VII pct. 1: emitentul folosește calea electronică doar dacă decide adunarea generală; acționarii nu pot fi împiedicați să-și exercite drepturile prin împuternicire.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. VII pct. 1",
+          "article": "art. VII pct. 1 (art. 79 din Legea 24/2017)",
           "before": null,
           "after": "Emitenții pot utiliza calea electronică pentru transmiterea de informații acționarilor, numai în măsura în care această decizie este luată în cadrul adunării generale",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Condiții pentru consolidarea acțiunilor după rotunjire",
+          "text": "Art. VII pct. 4: când emitentul dobândește acțiuni proprii din rotunjire, consolidarea valorii nominale e permisă doar cu cerințele art. 103¹ alin. (1) lit. b) și d) din Legea 31/1990.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. VII pct. 4 (art. 91 alin. (8) din Legea 24/2017)",
+          "before": null,
+          "after": "consolidarea valorii nominale a acțiunilor este permisă numai sub condiția îndeplinirii cerințelor prevăzute la art.103¹ alin.(1) lit.b) și d) din Legea nr.31/1990",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -112,98 +120,114 @@
       "remaining": {
         "problems": [
           {
-            "text": "Nume de persoane fizice ajung în ESAP, fără garanții naționale privind păstrarea datelor",
+            "text": "Campanii TV zilnice obligatorii, fără prag de dimensiune pentru emitenții mici",
             "major": true,
-            "article": "art. II pct. 3"
+            "article": "art. VII pct. 3 (art. 91 alin. (5¹) din Legea 24/2017)"
           },
           {
-            "text": "Sancțiuni prin trimitere la regulile sectoriale, fără gradare pentru erori de format",
+            "text": "Nu spune cine plătește campaniile și ce sancțiune există",
             "major": true,
-            "article": "art. I pct. 2"
+            "article": "art. VII pct. 3 (art. 91 alin. (5¹) din Legea 24/2017)"
           },
           {
-            "text": "Campanii TV și radio zilnice obligatorii, costisitoare și vag definite, pentru unii emitenți",
+            "text": "Obligație de a obține cod LEI; cost mic, marile instituții îl au",
             "major": true,
-            "article": "art. VII pct. 3"
+            "article": "art. I, art. IV, art. V"
           },
           {
-            "text": "Raportarea incorectă sau incompletă către BNR poate fi sancționată la emitenții de obligațiuni",
-            "major": true,
-            "article": "art. V pct. 2"
-          },
-          {
-            "text": "Entitățile fără cod LEI trebuie să și-l obțină",
-            "major": true,
-            "article": "art. I pct. 1, art. IV, art. V"
-          },
-          {
-            "text": "ASF și CNA trebuie să facă campanii, fără termen, buget sau conținut stabilit",
+            "text": "CNA, fără rol pe piața de capital, obligat la campanii vagi, fără buget",
             "major": false,
-            "article": "art. VII pct. 3"
+            "article": "art. VII pct. 3 (art. 91 alin. (5²) din Legea 24/2017)"
           },
           {
-            "text": "Art. IX trimite greșit la art. VII pct. 4, nu la pct. 5",
+            "text": "Noile reguli pentru acționari nu au evaluare de impact în expunerea de motive",
+            "major": false,
+            "article": "art. VII"
+          },
+          {
+            "text": "Art. IX trimite la art. VII pct. 4, deși datele sunt la pct. 5",
             "major": false,
             "article": "art. IX"
+          },
+          {
+            "text": "Metadatele pot include nume de persoane fizice publicate în ESAP",
+            "major": false,
+            "article": "art. II pct. 3 (art. 234³ din OUG 99/2006)"
+          },
+          {
+            "text": "Fișa Camerei descrie greșit obiectul: cadre bugetare în loc de ESAP",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Fracțiunile de acțiuni se compensează la preț minim, iar sumele nu se prescriu",
+            "text": "Informațiile financiare publice ajung centralizat în ESAP din 10 ianuarie 2030",
             "major": true,
-            "article": "art. VII pct. 2"
+            "article": "art. I–VI"
           },
           {
-            "text": "Acționarii pot folosi împuternicire; comunicarea electronică cere decizia adunării generale",
+            "text": "Obligația de raportare în ESAP poate fi sancționată, deci se aplică efectiv",
             "major": true,
-            "article": "art. VII pct. 1"
+            "article": "art. I pct. 2, art. V pct. 2"
           },
           {
-            "text": "Informațiile financiare deja publice devin căutabile centralizat în ESAP din 2030",
+            "text": "Preț minim la fracțiuni: cel puțin cea mai mare dintre valoarea de piață și nominală",
+            "major": true,
+            "article": "art. VII pct. 2 (art. 91 alin. (5) din Legea 24/2017)"
+          },
+          {
+            "text": "Sumele pentru fracțiunile de acțiuni nu se prescriu",
+            "major": true,
+            "article": "art. VII pct. 2 (art. 91 alin. (5) din Legea 24/2017)"
+          },
+          {
+            "text": "Acționarii nu pot fi împiedicați să-și exercite drepturile prin împuternicire",
+            "major": true,
+            "article": "art. VII pct. 1 (art. 79 din Legea 24/2017)"
+          },
+          {
+            "text": "Comunicarea electronică cu acționarii doar cu acordul adunării generale",
+            "major": true,
+            "article": "art. VII pct. 1 (art. 79 din Legea 24/2017)"
+          },
+          {
+            "text": "Fiecare informație arată dacă include date cu caracter personal",
             "major": false,
             "article": "art. I–VI"
           },
           {
-            "text": "Obligațiile ESAP se aplică abia din 10 ianuarie 2030, cu timp de pregătire",
-            "major": false,
-            "article": "art. I–VI"
-          },
-          {
-            "text": "Fiecare autoritate are clar stabilit ce informații colectează pentru ESAP",
-            "major": false,
-            "article": "art. I–VI, art. VIII"
-          },
-          {
-            "text": "Metadatele semnalează dacă informațiile conțin date cu caracter personal",
-            "major": false,
-            "article": "art. I pct. 1, art. II pct. 3"
-          },
-          {
-            "text": "Codul LEI al instituțiilor e cerut doar dacă este disponibil",
-            "major": false,
-            "article": "art. II pct. 3, art. IV"
-          },
-          {
-            "text": "BNR și ASF trebuie să anunțe ESMA până la 9 ianuarie 2030",
+            "text": "BNR și ASF au roluri clare de colectare și notifică AEVMP la timp",
             "major": false,
             "article": "art. IV, art. V"
           },
           {
-            "text": "ASF și Depozitarul Central au 90 de zile pentru planul de actualizare a datelor",
+            "text": "Date actualizate pentru acționarii din privatizare: Depozitarul Central și plan ASF în 90 zile",
             "major": false,
-            "article": "art. IX"
+            "article": "art. VII pct. 5, art. IX"
+          },
+          {
+            "text": "BNR desemnată organism de colectare pentru entitățile din aria sa contabilă",
+            "major": false,
+            "article": "art. VIII"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 103,
-        "removed": 81,
-        "same": 0.12
+        "added": 67,
+        "removed": 35,
+        "same": 0.52
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:50:27.723Z"
+      "schema": 4,
+      "basis": {
+        "a": "a609024706f43f9e",
+        "b": "4dc9b4c3e6ac99dc",
+        "findings": "ad83c6980ff57093",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:54:36.957Z"
     }
   ]
 }

@@ -1,121 +1,141 @@
 {
   "slug": "plx-742-2023",
   "billId": "PL-x 742/2023",
-  "schema": 1,
-  "model": "agy",
-  "updatedAt": "2026-11-10T10:51:19.126Z",
-  "inputHash": "15a48f6586db",
-  "riskScore": 5,
-  "summary": "O ordonanță de austeritate bugetară care protejează sănătatea, educația și fondurile europene, dar amână artificial plata facturilor către firme, blochează despăgubirile ANRP și creează filtre politice netransparente.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T19:16:33.614Z",
+  "inputHash": "6d916f11edeb",
+  "riskScore": 5.7,
+  "input": {
+    "textChars": 25307,
+    "memoChars": 29875,
+    "baseline": {
+      "file": "data/baseline/plx-742-2023.json",
+      "key": "d8fa660179072ffa",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un pachet de austeritate cu protecții utile, dar cu mai multe riscuri independente pentru creditori, investiții și controlul banilor publici; lipsesc continuarea art. XIII și articolele următoare, necesare evaluării integrale.",
   "good": [
     {
-      "text": "Exceptează de la blocajul cheltuielilor și al plăților domeniile vitale: spitalele, medicamentele, hrana din centrele sociale, școlile, ordinea publică, urgențele și deszăpezirea.",
-      "article": "art. I alin. (3)",
-      "quote": "Prevederile alin. (1) și (2) nu se aplică pentru cheltuielile cu medicamentele și materialele sanitare, cu serviciile medicale cu îngrijirea bolnavilor, cu serviciile cu asigurarea hranei în unitățile sanitare",
+      "text": "Exceptează de la restricțiile generale medicamentele, serviciile medicale, hrana în instituțiile sociale, învățământul, intervențiile de urgență, ordinea publică și deszăpezirea, protejând servicii esențiale.",
+      "article": "art. I alin. (1) lit. j) și alin. (3)",
+      "quote": "cheltuielile aferente unităților de învățământ preuniversitar și universitar, precum și în cazul cheltuielilor generate de intervenții în situații de urgență",
       "weight": 3
     },
     {
-      "text": "Scutește proiectele finanțate din fonduri europene nerambursabile și din PNRR de la blocarea investițiilor și plafonarea plăților, prevenind pierderea banilor europeni.",
-      "article": "art. II alin. (3)",
+      "text": "Exceptează proiectele europene și PNRR de la restricțiile asupra investițiilor. Protejează anumite alocări externe și permite virări și folosirea excedentelor locale pentru finanțarea proiectelor.",
+      "article": "art. II alin. (3), art. VII alin. (2)-(5) și art. VIII",
       "quote": "Se exceptează de la prevederile alin. (1) și (2) cheltuielile aferente implementării proiectelor finanțate din fonduri externe nerambursabile și din Planul Național de Redresare și Reziliență.",
       "weight": 3
     },
     {
-      "text": "Oprește pe final de an achizițiile publice neesențiale, precum mobilierul, furniturile de birou, studiile și consultanța, pentru a limita creșterea deficitului bugetar.",
-      "article": "art. I alin. (1)",
-      "quote": "nu pot încheia angajamente legale pentru categoriile de cheltuieli prevăzute la următoarele articole de cheltuieli bugetare: a) \"Bunuri și servicii\" pentru alineatul \"Furnituri de birou\" ; b) Reparații curente;",
+      "text": "Permite suplimentarea bugetelor de pensii și șomaj din Fondul de rezervă, oferind o sursă suplimentară pentru plata obligațiilor sociale.",
+      "article": "art. XII alin. (1)-(3)",
+      "quote": "sume pentru suplimentarea transferurilor din bugetul de stat către bugetul asigurărilor sociale de stat și bugetul asigurărilor pentru șomaj.",
+      "weight": 3
+    },
+    {
+      "text": "Limitează temporar contractele noi pentru anumite cheltuieli și investiții și plafonează plățile la sfârșitul lui 2023; restrânge astfel cheltuirea accelerată a banilor rămași în bugete.",
+      "article": "art. I alin. (1)-(2) și (4)-(5), art. II alin. (1)-(2) și art. IV",
+      "quote": "nu pot încheia angajamente legale pentru categoriile de cheltuieli prevăzute la următoarele articole de cheltuieli bugetare",
       "weight": 2
     },
     {
-      "text": "Interzice primăriilor și instituțiilor locale să mai cheltuiască bani publici pe festivaluri, concerte și alte petreceri pe final de an, permițând doar finanțarea din sponsorizări.",
-      "article": "art. I alin. (4)",
-      "quote": "instituțiile și autoritățile publice locale, indiferent de modul de finanțare și subordonare, nu pot finanța din fonduri publice, cu excepția celor provenite din donații și sponsorizări, organizarea de evenimente comunitare",
-      "weight": 2
-    },
-    {
-      "text": "Permite mutarea rapidă a banilor între liniile bugetare pentru proiecte europene și PNRR, protejând totodată sumele nerambursabile de orice tăiere.",
-      "article": "art. VII alin. (3)-(5)",
-      "quote": "se autorizează ordonatorii principali de credite ai bugetului de stat să efectueze virări de credite de angajament și credite bugetare între articolele și alineatele din cadrul titlului 56",
-      "weight": 2
-    },
-    {
-      "text": "Permite suplimentarea rapidă a bugetelor de pensii și de șomaj din Fondul de rezervă, asigurând plata la timp a drepturilor sociale până la sfârșitul anului.",
-      "article": "art. XII alin. (1)",
-      "quote": "din Fondul de rezervă bugetară la dispoziția Guvernului se pot aloca, prin hotărâri ale Guvernului, sume pentru suplimentarea transferurilor din bugetul de stat către bugetul asigurărilor sociale de stat",
-      "weight": 2
-    },
-    {
-      "text": "Permite finalizarea licitațiilor de investiții ajunse deja la desemnarea câștigătorului și ajustarea prețurilor pentru șantierele CNI care se termină în 2023.",
+      "text": "Păstrează posibilitatea semnării achizițiilor ajunse la comunicarea rezultatului și permite ajustări de preț strict necesare finalizării unor lucrări CNI până la sfârșitul anului.",
       "article": "art. II alin. (1) și art. IV",
-      "quote": "cu excepția angajamentelor legale pentru ajustările de preț necesare ca urmare a creșterilor de preț la elementele de cost care intră în structura costului investițiilor",
-      "weight": 1
+      "quote": "cu excepția procedurilor de achiziție publică care se află în etapa de comunicare a rezultatului procedurii de achiziție publică.",
+      "weight": 2
     },
     {
-      "text": "Permite ministerelor să redistribuie plafoanele de plăți între instituțiile subordonate, astfel încât unitățile cu facturi urgente să le poată achita fără a depăși limita totală.",
+      "text": "Permite reutilizarea alocărilor nefolosite; la burse și Programul pentru școli sunt retrase numai resturile după stingerea obligațiilor perioadelor vizate, fără anularea acelor drepturi.",
+      "article": "art. VII alin. (1), art. IX-X și art. XI",
+      "quote": "rămase neutilizate după stingerea obligațiilor de plată aferente perioadei de implementare",
+      "weight": 2
+    },
+    {
+      "text": "Obligă ministerul să anunțe epuizarea finanțării CNI și compania să ia măsuri împotriva acumulării restanțelor; permite continuarea investițiilor dacă există alte surse legale.",
+      "article": "art. III",
+      "quote": "C.N.I. dispune măsurile necesare pentru a nu înregistra plăți restante",
+      "weight": 2
+    },
+    {
+      "text": "Permite depășirea justificată a plafonului unei instituții subordonate dacă plafonul este respectat cumulat, pentru fiecare sursă de finanțare; banii pot fi orientați spre nevoile mai urgente.",
       "article": "art. I alin. (8) și art. II alin. (5)",
-      "quote": "ordonatorul principal de credite poate aproba ordonatorilor secundari și/sau terțiari de credite din subordine depășirea nivelului prevăzut la alin. (2), situație în care respectarea condiționalității prevăzute la alin. (2) se urmărește cumulat",
-      "weight": 1
+      "quote": "se urmărește cumulat la nivel de ordonator principal de credite, pentru fiecare sursă de finanțare în parte.",
+      "weight": 2
     },
     {
-      "text": "Protejează instituțiile publice de cultură, permițându-le să își continue proiectele culturale finanțate nerambursabil.",
-      "article": "art. I alin. (6)",
-      "quote": "instituțiile publice de cultura care organizează și desfășoară activități și/sau oferă servicii cultural-artistice, inindiferent de forma de finanțare și subordonare, care organizează și/sau desfășoară proiecte culturale, pot efectua cheltuieli",
+      "text": "Pentru compensarea energiei prevede și alte surse legale de finanțare. Rămân aplicabile verificările ANRE și răspunderea furnizorilor pentru sumele cerute, garanții deja existente în lege.",
+      "article": "art. XIII pct. 1, în raport cu art. 9 alin. (3)-(4) din OUG nr. 27/2022",
+      "quote": "conform prevederilor alin. (5), din Fondul de TrargtE74 Energetică și din alte surse legal constituite;",
+      "lawQuote": "Răspunderea privind corectitudinea și modul de calcul al sumelor solicitate prin cererea de decontare revine exclusiv furnizorilor.",
+      "weight": 2
+    },
+    {
+      "text": "Permite finanțarea evenimentelor locale din donații și sponsorizări și păstrează unele excepții culturale și pentru sărbători, reducând efectele restricțiilor asupra vieții comunitare.",
+      "article": "art. I alin. (4)-(6)",
+      "quote": "Eventualele cheltuieli de această, CARLA GIN natură care depășesc plafonul stabilit anterior pot fi suportate din donații și sponsorizări;",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Plafonează plățile din noiembrie-decembrie pentru bunuri, servicii și investiții la media primelor nouă luni, amânând artificial achitarea facturilor pentru lucrări deja prestate de firme.",
-      "article": "art. I alin. (2) și art. II alin. (2)",
-      "quote": "plățile lunare efectuate în perioada noiembrie-decembrie 2023 la titlul de cheltuieli bugetare \"Bunuri și servicii\", să fie cel mult la nivelul mediei plăților efectuate în perioada ianuarie-septembrie 2023",
+      "text": "Amână plățile ANRP până cel mai devreme la 1 aprilie 2024 și suspendă emiterea titlurilor cinci luni, fără compensare expresă pentru întârziere; măsura împovărează creditorii și ridică un risc pentru dreptul de proprietate.",
+      "article": "art. V alin. (1)-(2)",
+      "quote": "În perioada 1 noiembrie 2023 - 31 martie 2024, se suspendă emiterea de către Autoritatea Națională pentru Restituirea Proprietăților a titlurilor de plată",
       "weight": 3
     },
     {
-      "text": "Obligă permanent Compania Națională de Investiții să oprească șantierele când se termină bugetul anual al ministerului, mutând costurile de conservare și riscurile pe umerii constructorilor.",
+      "text": "Virările derogatorii și redistribuirea prin Fondul de rezervă reduc controlul parlamentar asupra alocărilor. Art. XII permite explicit finanțarea bugetelor sociale fără condiția cheltuielilor urgente sau neprevăzute.",
+      "article": "art. VII alin. (1) și (6), art. IX-X, art. XI și art. XII",
+      "quote": "din Fondul de rezervă bugetară la dispoziția Guvernului se pot aloca, prin hotărâri ale Guvernului, sume pentru suplimentarea transferurilor din bugetul de stat",
+      "weight": 3
+    },
+    {
+      "text": "Regula permanentă permite CNI să oprească lucrările sau să continue inclusiv din împrumuturi când se epuizează bugetul, fără reguli speciale pentru conservare și costurile opririi; apar riscuri de degradare și datorii.",
       "article": "art. III",
-      "quote": "După primirea înștiințării prevăzute la alin. (1'), C.N.I. dispune măsurile necesare pentru a nu înregistra plăți restante, respectiv sistarea livrării de bunuri, prestarea de servicii, execuția de lucrări",
+      "quote": "C.N.I. dispune măsurile necesare pentru a nu înregistra plăți restante, respectiv sistarea livrării de bunuri, prestarea de servicii, execuția de lucrări",
       "weight": 3
     },
     {
-      "text": "Permite Guvernului să acorde derogări de la blocajul cheltuielilor și investițiilor prin simple memorandumuri, fără criterii clare sau transparență, încurajând favoritismele politice.",
+      "text": "Plafoanele bazate pe media ianuarie–septembrie și blocarea unor contracte noi ignoră sezonalitatea și nevoile noi; pot întârzia plăți, reparații și investiții, fără să desființeze contractele existente.",
+      "article": "art. I alin. (1)-(2), art. II alin. (1)-(2) și art. IV",
+      "quote": "plățile lunare efectuate în perioada noiembrie-decembrie 2023 la titlul de cheltuieli bugetare \"Bunuri și servicii\", să fie cel mult la nivelul mediei plăților efectuate în perioada ianuarie-septembrie 2023",
+      "weight": 2
+    },
+    {
+      "text": "Derogările prin memorandum nu au criterii detaliate de selecție, termene sau o obligație expresă de publicare a motivărilor; aprobarea centralizată poate favoriza tratamente inegale, inclusiv între primării.",
       "article": "art. I alin. (7) și art. II alin. (4) și (6)",
-      "quote": "în situații excepționale, temeinic justificate, Guvernul României poate aproba pe bază de memorandum inițiat de ordonatorii principali de credite sau, după caz, Ministerul Dezvoltării, Lucrărilor Publice și Administrației",
-      "weight": 3
-    },
-    {
-      "text": "Suspendă timp de cinci luni atât plata despăgubirilor ANRP deja emise pentru proprietățile confiscate abuziv, cât și emiterea de noi titluri de plată, afectând dreptul de proprietate.",
-      "article": "art. V alin. (1) și (2)",
-      "quote": "În perioada 1 noiembrie 2023 - 31 martie 2024, se suspendă emiterea de către Autoritatea Națională pentru Restituirea Proprietăților a titlurilor de plată realizată în baza dispozițiilor Legii nr. 165/2013",
-      "weight": 3
-    },
-    {
-      "text": "Elimină limitele legale pentru mutarea banilor între capitolele bugetare și alimentează Fondul de rezervă al Guvernului, ocolind procedura transparentă a rectificării bugetare în Parlament.",
-      "article": "art. VII alin. (1) și art. XI",
-      "quote": "se autorizează ordonatorii principali de credite ai bugetului de stat, ai bugetului Fondului național unic de asigurări sociale de sănătate, bugetului asigurărilor sociale de stat și bugetul asigurărilor pentru șomaj să efectueze virări",
+      "quote": "Guvernul României poate aproba pe bază de memorandum inițiat de ordonatorii principali de credite",
       "weight": 2
     },
     {
-      "text": "Interzice primăriilor și consiliilor județene să își mai folosească economiile din anii trecuți pentru investiții locale proprii, limitând utilizarea excedentului doar la proiecte europene.",
+      "text": "Permite retragerea alocărilor pentru proiecte europene și PNRR. Protecția împotriva retragerii finanțării externe privește doar titlurile 56 și 58; cofinanțarea și termenele proiectelor pot fi afectate.",
+      "article": "art. VII alin. (1)-(2)",
+      "quote": "pot fi cedate la Fondul de rezervă bugetară la dispoziția Guvernului, prevăzut în bugetul de stat pe anul 2023",
+      "weight": 2
+    },
+    {
+      "text": "Rezervarea excedentului local nerepartizat exclusiv proiectelor europene și PNRR restrânge finanțarea altor nevoi locale; sunt exceptate numai sumele cu destinație specială stabilită prin acte normative.",
       "article": "art. VIII",
-      "quote": "autoritățile deliberative ale administrației publice locale pot aproba utilizarea excedentului anilor anteriori nerepartizat, exclusiv pentru asigurarea finanțării proiectelor ce beneficiază de fonduri externe nerambursabile",
+      "quote": "utilizarea excedentului anilor anteriori nerepartizat, exclusiv pentru asigurarea finanțării proiectelor ce beneficiază de fonduri externe nerambursabile",
       "weight": 2
     },
     {
-      "text": "Lasă o portiță pentru finanțarea zilelor localităților și a serbărilor de sfârșit de an, dar le plafonează printr-o formulă neclară, raportată la media lunilor ianuarie-septembrie.",
-      "article": "art. I alin. (5)",
-      "quote": "Sunt exceptate de la prevederile alin.(4) cheltuielile cu evenimentele ocazionate de zilele declarate ca fiind zile oficiale ale unităților administrativ-teritoriale, alte sărbători publice stabilite prin lege, cheltuielile cu evenimentele ocazionate de sfârșitul de an",
-      "weight": 2
-    },
-    {
-      "text": "Definește vag evenimentele locale interzise, printr-o listă deschisă, ceea ce creează neclaritate juridică în privința competițiilor școlare, sportive sau a activităților comunitare.",
-      "article": "art. I alin. (4)",
+      "text": "Interdicția evenimentelor locale are o sferă deschisă și excepții largi, precum sfârșitul de an; poate fi aplicată inegal și restrânge decizia locală. Excepția culturală de la alin. (6) nu înlătură această interdicție.",
+      "article": "art. I alin. (4)-(6)",
       "quote": "organizarea de evenimente comunitare cum ar fi festivaluri, concerte, competiții locale, festivități, sărbători tematice, dar fără a se limita la acestea.",
-      "weight": 1
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 17,
-    "verified": 17
+    "checked": 18,
+    "verified": 18,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

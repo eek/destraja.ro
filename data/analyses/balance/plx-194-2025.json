@@ -1,83 +1,94 @@
 {
   "slug": "plx-194-2025",
   "billId": "PL-x 194/2025",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-09T09:36:32.549Z",
-  "inputHash": "9545b74d3a18",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:29:00.581Z",
+  "inputHash": "3ed2359da256",
   "riskScore": 2.3,
-  "summary": "O măsură binevenită de digitalizare a instanțelor, care economisește timpul și banii părților la termenele de amânare, dar are câteva lacune procedurale ușor de corectat.",
+  "input": {
+    "textChars": 1236,
+    "memoChars": 7508,
+    "baseline": {
+      "file": "data/baseline/plx-194-2025.json",
+      "key": "c4c99a5c2cdb702e",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O idee utilă de digitalizare pentru amânările fără dezbateri, dar scrisă incomplet și greu de aplicat practic fără reguli clare și comunicare electronică.",
   "good": [
     {
-      "text": "Permite participarea prin videoconferință la începutul ședinței pentru cauzele care se amână fără discuții, economisind timpul și banii părților.",
-      "article": "art. unic (art. 220 alin. (2))",
-      "quote": "asupra stării cauzei și a posibilității de a participă la termenul de judecată prin videoconferință. Dacă cel puțin una dintre părți optează în acest sens, cauza se discută la începutul ședinței prin videoconferință",
+      "text": "Părțile pot participa prin videoconferință la termenele care se amână fără dezbateri, economisind bani și timp de deplasare, fără a afecta garanțiile judecății pe fond.",
+      "article": "art. unic – art. 220 alin. (2)",
+      "quote": "asupra stării cauzei și a posibilității de a participă la termenul de judecată prin videoconferință.",
+      "lawQuote": "Părțile pot cere instanței, la începutul ședinței, amânarea cauzelor care nu sunt în stare de judecată, dacă aceste cereri nu provoacă dezbateri.",
       "weight": 3
     },
     {
-      "text": "Părțile sunt anunțate cu cel puțin două zile înainte că procesul este în stare de amânare, evitând deplasări inutile până la instanță.",
-      "article": "art. unic (art. 220 alin. (2))",
-      "quote": "Grefierul de ședință încunoștiințează părțile telefonic cu cel puțin două zile înainte de termenul de judecată, dacă acestea au înaintat instanței datele corespunzătoare în acest scop, asupra stării cauzei",
-      "weight": 3
-    },
-    {
-      "text": "Participarea online este opțională și nu cere acordul adversarului, care poate alege în continuare să vină fizic în sala de judecată.",
-      "article": "art. unic (art. 220 alin. (2))",
+      "text": "O singură parte poate activa participarea online fără acordul adversarului, iar cealaltă parte poate veni în continuare fizic în sală, prevenind atât blocajele, cât și excluderea digitală.",
+      "article": "art. unic – art. 220 alin. (2)",
       "quote": "Dacă cel puțin una dintre părți optează în acest sens, cauza se discută la începutul ședinței prin videoconferință, chiar dacă cealaltă parte participă la judecată la sediul instanței.",
+      "weight": 2
+    },
+    {
+      "text": "Instanța trebuie să identifice din timp dosarele care se amână și să anunțe părțile cu cel puțin două zile înainte, oferind predictibilitate și evitând drumurile inutile la instanță.",
+      "article": "art. unic – art. 220 alin. (2)",
+      "quote": "Instanța identifică înaintea termenului de judecată cauzele prevăzute la alin.(1). Grefierul de ședință încunoștiințează părțile telefonic cu cel puțin două zile înainte de termenul de judecată",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Impune grefierului să anunțe părțile doar telefonic, ignorând comunicarea mult mai rapidă și ușor de dovedit prin e-mail sau SMS.",
-      "article": "art. unic (art. 220 alin. (2))",
+      "text": "Lipsesc reguli esențiale de procedură: nu se fixează un termen-limită pentru opțiunea părții, cum se trimite linkul de conectare și ce se întâmplă în caz de eșec tehnic ori neanunțare, riscând contestații.",
+      "article": "art. unic – art. 220 alin. (2)",
+      "quote": "Dacă cel puțin una dintre părți optează în acest sens, cauza se discută la începutul ședinței prin videoconferință, chiar dacă cealaltă parte participă la judecată la sediul instanței.",
+      "weight": 3
+    },
+    {
+      "text": "Informarea părților se face exclusiv telefonic, fără e-mail sau SMS, ceea ce încarcă mult grefierii cu apeluri individuale și nu lasă dovadă scrisă a anunțării sau a trimiterii datelor de conectare.",
+      "article": "art. unic – art. 220 alin. (2)",
       "quote": "Grefierul de ședință încunoștiințează părțile telefonic cu cel puțin două zile înainte de termenul de judecată, dacă acestea au înaintat instanței datele corespunzătoare în acest scop",
       "weight": 2
     },
     {
-      "text": "Nu stabilește cum și până când își exprimă partea opțiunea pentru videoconferință și nici cum se consemnează apelul telefonic al grefierului.",
-      "article": "art. unic (art. 220 alin. (2))",
-      "quote": "Dacă cel puțin una dintre părți optează în acest sens, cauza se discută la începutul ședinței prin videoconferință, chiar dacă cealaltă parte participă la judecată la sediul instanței.",
+      "text": "Obligația de a ține ședința video intră în vigoare imediat și necondiționat, fără termen de tranziție ori excepție tehnică, deși 32 din 243 de instanțe nu au sisteme funcționale în toate sălile.",
+      "article": "art. unic – art. 220 alin. (2)",
+      "quote": "Dacă cel puțin una dintre părți optează în acest sens, cauza se discută la începutul ședinței prin videoconferință",
       "weight": 2
     },
     {
-      "text": "Obligă toate instanțele să asigure videoconferința fără a ține cont dacă sala are echipamente funcționale (13% din instanțe au încă lipsuri).",
-      "article": "art. unic (art. 220 alin. (2))",
-      "quote": "Dacă cel puțin una dintre părți optează în acest sens, cauza se discută la începutul ședinței prin videoconferință, chiar dacă cealaltă parte participă la judecată la sediul instanței.",
+      "text": "Art. 220 în vigoare vizează amânări cerute de părți care nu provoacă dezbateri, dar textul nou prevede că instanța le identifică dinainte și «cauza se discută», creând confuzie de procedură.",
+      "article": "art. unic – art. 220 alin. (2)",
+      "quote": "cauza se discută la începutul ședinței prin videoconferință, chiar dacă cealaltă parte participă la judecată la sediul instanței.",
+      "lawQuote": "Părțile pot cere instanței, la începutul ședinței, amânarea cauzelor care nu sunt în stare de judecată, dacă aceste cereri nu provoacă dezbateri.",
       "weight": 2
     },
     {
-      "text": "Nu prevede ce se întâmplă dacă la termen apar cereri noi care cer dezbateri pe loc sau dacă conexiunea video se întrerupe.",
-      "article": "art. unic (art. 220 alin. (2))",
-      "quote": "Instanța identifică înaintea termenului de judecată cauzele prevăzute la alin.(1). Grefierul de ședință încunoștiințează părțile telefonic cu cel puțin două zile înainte de termenul de judecată",
-      "weight": 2
-    },
-    {
-      "text": "Ordinea strigării cauzelor este neclară: legea le plasează la începutul ședinței, dar expunerea de motive le pune după amânările din sală.",
-      "article": "art. unic (art. 220 alin. (2))",
-      "quote": "Dacă cel puțin una dintre părți optează în acest sens, cauza se discută la începutul ședinței prin videoconferință, chiar dacă cealaltă parte participă la judecată la sediul instanței.",
-      "weight": 1
-    },
-    {
-      "text": "Textul adoptat de Senat conține o greșeală gramaticală („posibilității de a participă” în loc de „posibilității de a participa”).",
-      "article": "art. unic (art. 220 alin. (2))",
-      "quote": "dacă acestea au înaintat instanței datele corespunzătoare în acest scop, asupra stării cauzei și a posibilității de a participă la termenul de judecată prin videoconferință.",
+      "text": "Erori de tehnică legislativă și redactare: introduce «alin. (2)» și trimite la «alin. (1)», deși art. 220 în vigoare are un singur alineat nenumerotat, și conține greșeala gramaticală «de a participă».",
+      "article": "art. unic",
+      "quote": "după alineatul (1) se introduce un nou alineat, alin.(2), cu următorul cuprins:",
+      "lawQuote": "Părțile pot cere instanței, la începutul ședinței, amânarea cauzelor care nu sunt în stare de judecată, dacă aceste cereri nu provoacă dezbateri.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Completarea articolului unic prin includerea comunicării prin e-mail sau SMS, stabilirea unui termen pentru exprimarea opțiunii, condiționarea de dotarea tehnică disponibilă și corectarea dezacordului gramatical.",
+    "text": "Completarea art. 220 alin. (2) cu informare prin e-mail/SMS, termen-limită pentru opțiune, reguli pentru link și eșec tehnic, excepție temporară pentru instanțele nedotate și corectarea numerotării și redactării.",
     "removes": [
       0,
       1,
       2,
-      5
+      3,
+      4
     ],
     "levelAfter": "green",
-    "scoreAfter": 0.8
+    "scoreAfter": 0.5
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

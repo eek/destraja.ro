@@ -1,100 +1,72 @@
 {
   "slug": "plx-276-2026",
   "billId": "Pl-x 276/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:55:28.882Z",
-  "inputHash": "6377b17e9d4d",
-  "riskScore": 2.7,
-  "summary": "O lege mică, de corelare, care nu rezolvă problema anunțată (compensarea de la buget) și introduce un criteriu nou și neclar de acordare.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:20:35.155Z",
+  "inputHash": "9ea718109f20",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 2767,
+    "memoChars": 3702,
+    "baseline": {
+      "file": "data/baseline/plx-276-2026.json",
+      "key": "5f2d67c99f15be65",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop legitim, dar scris greșit pe texte deja abrogate și fără să rezolve compensarea bugetară urmărită.",
   "good": [
     {
-      "text": "Leagă scutirile din Codul fiscal pentru casă, teren și un vehicul de OG 27/1996, deci cele două legi nu se mai contrazic atât de mult.",
-      "article": "art. I pct. 1-3",
-      "quote": "Hotărârea Guvernului nr. 395/1996, cu modificările ulterioare, în conformitate cu Ordonanța Guvernului nr. 27/1996",
-      "weight": 2
-    },
-    {
-      "text": "Păstrează sprijinul fiscal pentru localitățile sărace și izolate din Munții Apuseni și din Delta Dunării.",
-      "article": "art. I pct. 1",
-      "quote": "localitățile prevăzute în Hotărârea Guvernului nr. 323/1996 privind aprobarea Programului special pentru sprijinirea dezvoltării economico-sociale a unor localități din Munții Apuseni",
-      "weight": 2
-    },
-    {
-      "text": "Facilitatea e limitată la casa de domiciliu, terenul ei și un singur vehicul, ceea ce ține costul sub control.",
-      "article": "art. I pct. 1-3",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Proiectul nu creează declarații, taxe sau sancțiuni noi pentru cetățeni ori firme mici.",
-      "article": "art. I",
-      "quote": null,
+      "text": "Teoretic, ar da consiliilor locale din Munții Apuseni și Delta Dunării libertatea să acorde reduceri mai mari de 50% sau chiar scutire totală de impozit pentru locuință, terenul aferent și un vehicul, peste reducerea legală actuală.",
+      "article": "art. I pct. 1–3",
+      "quote": "terenul aferent clădirii folosite ca domiciliu aflate în proprietatea persoanelor care locuiesc efectiv în localitățile prevăzute în Hotărârea Guvernului nr. 323/1996",
+      "lawQuote": "Consiliile locale/Consiliul General al Municipiului București pot/poate hotărî să acorde scutirea sau reducerea impozitului/taxei pe teren datorat/datorate pentru:",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Problema anunțată, adică banii de la bugetul de stat pentru primării, nu e rezolvată în text. Există doar o trimitere generală la OG 27/1996.",
-      "article": "art. I pct. 1-3",
-      "quote": "în conformitate cu Ordonanța Guvernului nr. 27/1996 privind acordarea unor facilități persoanelor care domiciliază sau lucrează în unele localități din Munții Apuseni",
+      "text": "Proiectul modifică trei litere deja abrogate și lasă neatinsă reducerea obligatorie de 50% aflată în vigoare, creând două reguli paralele și neclare (una obligatorie, alta la decizia primăriei) pentru aceleași impozite.",
+      "article": "art. I pct. 1–3",
+      "quote": "1. La articolul 456, alineatul (2), litera i) se modifică și va avea următorul cuprins:",
+      "lawQuote": "persoanelor care domiciliază și locuiesc efectiv în localitățile prevăzute în Hotărârea Guvernului nr. 323/1996, cu modificările și completările ulterioare, și în Hotărârea Guvernului nr. 395/1996, cu modificările ulterioare, impozitul se reduce cu 50%.",
       "weight": 3
     },
     {
-      "text": "Consiliul local poate da scutire totală, dar OG 27/1996 compensează doar reducerea de 50%. Nu e clar cine plătește diferența.",
-      "article": "art. I pct. 1-3 (alin. (2) al art. 456, 464, 469)",
-      "quote": null,
+      "text": "Trimiterea vagă la OG nr. 27/1996 nu creează un mecanism clar de compensare pentru primării, nu acoperă reducerile de 50% în vigoare și nu indică sursa de finanțare pentru eventuale cheltuieli de la bugetul de stat.",
+      "article": "art. I pct. 1–3",
+      "quote": "în conformitate cu Ordonanța Guvernului nr. 27/1996 privind acordarea unor facilități persoanelor care domiciliază sau lucrează în unele localități din Munții Apuseni și în Rezervația Biosferei \"Delta Dunării\", republicată, cu modificările ulterioare;",
       "weight": 3
     },
     {
-      "text": "„Locuiesc efectiv” nu e definit, iar OG 27/1996 vorbește de domiciliu. Primăria nu are cum verifica, iar asta deschide calea la refuzuri sau cereri abuzive.",
-      "article": "art. I pct. 1-3",
+      "text": "La impozitul pe clădiri, proiectul omite excepția din legea în vigoare pentru încăperile folosite la activități economice, permițând consiliilor locale să scutească total și spații comerciale sau de afaceri aflate în locuințe.",
+      "article": "art. I pct. 1",
       "quote": "clădirea folosită ca domiciliu aflată în proprietatea persoanelor care locuiesc efectiv în localitățile prevăzute în Hotărârea Guvernului nr. 323/1996",
-      "weight": 3
-    },
-    {
-      "text": "Scutirea rămâne la mâna consiliului local („pot hotărî”) și nu devine un drept sigur al locuitorilor.",
-      "article": "art. I pct. 1-3 (partea introductivă a alin. (2), nemodificată)",
-      "quote": null,
+      "lawQuote": "impozitul se reduce cu 50%, cu excepția încăperilor care sunt folosite pentru activități economice.",
       "weight": 2
     },
     {
-      "text": "Costul pentru bugetul de stat nu e calculat și nu are sursă de finanțare. Consiliul Fiscal a semnalat că cerințele legii responsabilității fiscale nu sunt îndeplinite.",
-      "article": "art. I",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Textul spune doar „în proprietatea”, fără „coproprietate”. Casele deținute de soți sau moștenitori în comun pot fi excluse printr-o interpretare strictă.",
-      "article": "art. I pct. 1-3",
-      "quote": "terenul aferent clădirii folosite ca domiciliu aflate în proprietatea persoanelor care locuiesc efectiv în localitățile prevăzute",
-      "weight": 1
-    },
-    {
-      "text": "Legea nu are dată de aplicare. Schimbarea criteriului în mijlocul anului fiscal poate încurca impozitele locale, care se stabilesc anual.",
-      "article": "art. I",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Pct. 3 nu spune care vehicul e scutit dacă omul are mai multe. Textul are și greșeli de redactare („Hotărârea 59 Guvernului”, „nr. nr.”).",
-      "article": "art. I pct. 3",
+      "text": "Pentru teren și mașină, proiectul cere doar locuirea efectivă, nu și domiciliul ca legea actuală, omite regula alegerii vehiculului de către contribuabil și supune facilitatea condiției plății la termen pe anul anterior.",
+      "article": "art. I pct. 2–3",
       "quote": "un mijloc de transport în cazul celor aflate în proprietatea persoanelor care locuiesc efectiv în localitățile prevăzute în Hotărârea 59 Guvernului nr. 323/1996",
+      "lawQuote": "impozitul se reduce cu 50% pentru un singur mijloc de transport, la alegerea contribuabilului.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul invocă greșit votul de lege organică pentru o modificare fiscală ordinară, nu stabilește o dată de intrare în vigoare pentru impozite și are greșeli grosolane de redactare («Legea nr. nr. 227/2015», «Hotărârea 59 Guvernului»).",
+      "article": "art. I și formula finală",
+      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) din Constituția României, republicată.",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Înlocuirea „locuiesc efectiv” cu „domiciliază” (ca în OG 27/1996) și scrierea expresă în lege a compensării de la bugetul de stat, cu precizarea procentului acoperit.",
-    "removes": [
-      0,
-      1,
-      2
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
-  },
+  "fix": null,
   "quotes": {
     "checked": 6,
-    "verified": 6
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

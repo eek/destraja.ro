@@ -1,37 +1,45 @@
 {
   "slug": "plx-319-2026",
   "billId": "PL-x 319/2026",
-  "updatedAt": "2026-10-29T13:05:55.962Z",
+  "updatedAt": "2026-12-01T00:08:55.442Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L163FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2,
+      "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "18 iulie devine zi națională de comemorare a rezistenței anticomuniste",
-      "summaryTlDr": "Lege simbolică și inofensivă: adaugă o zi comemorativă în calendar, fără zi liberă, fără obligații și fără sancțiuni. Problemele sunt doar de redactare și se pot repara ușor prin amendament.",
+      "plainTitle": "18 iulie devine Ziua Rezistenței Anticomuniste (fără zi liberă)",
+      "summaryTlDr": "Lege comemorativă benignă. Instituie o zi națională, nu o zi liberă, și le dă autorităților doar posibilitatea, nu obligația, să organizeze și să finanțeze evenimente. Singurul defect real este o condiție prost scrisă la art. 3 alin. (2).",
       "scores": {
         "agy": 2,
-        "claude": 2,
+        "claude": 1,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/10/9/se341.pdf",
       "source": "cdep.ro",
-      "riskScore": 2,
+      "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "18 iulie devine Ziua Rezistenței Anticomuniste (zi de comemorare, nu zi liberă)",
-      "summaryTlDr": "Lege simbolică și inofensivă: instituie o zi de comemorare, fără zi liberă, fără obligații, taxe sau sancțiuni. Are doar câteva scăpări de redactare (art. 3 alin. 2) și o formulă bugetară mai largă decât promite expunerea de motive.",
+      "plainTitle": "18 iulie devine Ziua Națională a Rezistenței Anticomuniste",
+      "summaryTlDr": "Lege simbolică și benignă: instituie o zi comemorativă, nu o zi liberă, și doar permite autorităților, instituțiilor de cultură și presei publice să organizeze evenimente. Nu creează obligații, taxe sau sancțiuni.",
       "scores": {
         "agy": 2,
-        "claude": 2,
+        "claude": 1,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,49 +47,65 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițiatorului; s-au schimbat doar ghilimelele și formula de adoptare",
-      "summary": "Senatul a adoptat textul fără schimbări de fond. Au dispărut doar ghilimelele din jurul numelui zilei și s-a schimbat formula de adoptare. Riscurile și avantajele au rămas aceleași: 18 iulie rămâne zi de comemorare, nu zi liberă.",
+      "headline": "Senatul a adoptat textul neschimbat; diferă doar antetul și mențiunea de adoptare",
+      "summary": "Senatul a păstrat neschimbate toate cele patru articole. S-au modificat doar antetul, formula de adoptare și semnătura. Ziua rămâne comemorativă, fără zi liberă, obligații sau costuri noi pentru cetățeni și firme.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Parteneriatele cer asociații dedicate unei zile inexistente, excluzând asociațiile foștilor deținuți politici",
+            "text": "Partenerii sunt limitați la asociațiile care promovează chiar această zi, încă inexistentă",
             "major": true,
-            "article": "art. 3 alin. (2)"
+            "article": "art. 3"
           },
           {
-            "text": "Banii publici pot fi cheltuiți mai larg decât promite expunerea de motive",
-            "major": true,
-            "article": "art. 3 alin. (1)"
-          },
-          {
-            "text": "Totul e opțional, deci efectul practic depinde doar de voința autorităților",
+            "text": "Sprijinul financiar e discreționar, fără criterii de alocare între organizatori",
             "major": false,
-            "article": "art. 2–4"
+            "article": "art. 3"
+          },
+          {
+            "text": "Prevederea despre AGERPRES, SRR și SRTV e declarativă, fără efect practic",
+            "major": false,
+            "article": "art. 4"
           }
         ],
         "good": [
           {
-            "text": "18 iulie nu devine zi liberă; fără costuri pentru angajatori și angajați",
+            "text": "Nu e zi nelucrătoare, Codul muncii nu se modifică, angajatorii nu sunt afectați",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Fără obligații, termene sau sancțiuni pentru cetățeni ori firme",
+            "text": "Nicio obligație, taxă sau sancțiune: activitățile sunt doar permise",
             "major": true,
-            "article": "art. 2–4"
+            "article": "art. 2"
+          },
+          {
+            "text": "Sprijinul se acordă doar din resursele disponibile, fără costuri bugetare noi",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "Independența editorială a presei publice rămâne neatinsă",
+            "major": false,
+            "article": "art. 4"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 7,
-        "removed": 6,
-        "same": 0
+        "added": 3,
+        "removed": 1,
+        "same": 0.63
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:04:54.803Z"
+      "schema": 4,
+      "basis": {
+        "a": "d02dd020f7609e64",
+        "b": "1e71b5088dfd4a0d",
+        "findings": "fdcbf3735995d575",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:51:08.980Z"
     }
   ]
 }

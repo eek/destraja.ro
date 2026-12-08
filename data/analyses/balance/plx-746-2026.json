@@ -1,55 +1,68 @@
 {
   "slug": "plx-746-2026",
   "billId": "Pl-x 746/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-18T11:03:26.426Z",
-  "inputHash": "557d50a74fc2",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:45:10.383Z",
+  "inputHash": "13c3effbff55",
   "riskScore": 2.3,
-  "summary": "Extindere corectă a accesului prin concurs la magistratură, afectată de o eroare de procedură constituțională și de formulări neclare.",
+  "input": {
+    "textChars": 2128,
+    "memoChars": 4202,
+    "baseline": {
+      "file": "data/baseline/plx-746-2026.json",
+      "key": "fb9fe18f8fde7ef0",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O modificare punctuală și echilibrată pentru admiterea în magistratură, dar cu o eroare de procedură constituțională în formula de adoptare.",
   "good": [
     {
-      "text": "Juriștii cu 5 ani vechime din AEP pot intra în magistratură doar prin concurs, îndeplinind aceleași condiții de integritate și fără locuri rezervate sau scutiri de probe.",
+      "text": "Permite juriștilor cu cel puțin 5 ani experiență din Autoritatea Electorală Permanentă să participe la concursul de admitere în magistratură, la fel ca cei din Parlament sau Consiliul Legislativ.",
       "article": "art. I",
-      "quote": "Pot fi numiți în magistratură, pe bază de concurs, dacă îndeplinesc condițiile prevăzute la art. 5 alin. (3)",
+      "quote": "persoanele care au îndeplinit funcții de specialitate juridică în aparatul Parlamentului, Administrației Prezidențiale, Guvernului, ministerelor, Curții Constituționale, Avocatului Poporului, Curții de Conturi, Consiliului Legislativ, Autorității Electorale Permanente",
+      "lawQuote": "persoanele care au îndeplinit funcții de specialitate juridică în aparatul Parlamentului, Administrației Prezidențiale, Guvernului, ministerelor, Curții Constituționale, Avocatului Poporului, Curții de Conturi sau al Consiliului Legislativ",
       "weight": 2
     },
     {
-      "text": "CSM trebuie să actualizeze regulamentul de concurs la propunerea INM și să îl publice în Monitorul Oficial, păstrând regulile profesionale ale admiterii.",
+      "text": "Nu creează privilegii și nici cheltuieli bugetare: candidații din AEP trebuie să fi ocupat efectiv funcții juridice, să treacă același concurs și rămân supuși interdicției din lege de 3 ani pentru transfer sau promovare.",
+      "article": "art. I",
+      "quote": "Pot fi numiți în magistratură, pe bază de concurs, dacă îndeplinesc condițiile prevăzute la art. 5 alin. (3)",
+      "lawQuote": "Persoanele numite în condițiile prezentului articol nu pot fi delegate, detașate, transferate și nu pot promova la alte instanțe sau parchete timp de cel puțin 3 ani de la numirea în funcție.",
+      "weight": 2
+    },
+    {
+      "text": "Obligă CSM, la propunerea INM, să actualizeze regulamentul concursului în 30 de zile de la intrarea în vigoare și să îl publice în Monitorul Oficial, prevenind întârzierile administrative.",
       "article": "art. II",
-      "quote": "Plenul Consiliului Superior al Magistraturii, la propunerea Institutului Național al Magistraturii, modifică în mod corespunzător Regulamentul privind concursul de admitere în magistratură",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Plenul Consiliului Superior al Magistraturii, la propunerea Institutului Național al Magistraturii, modifică în mod corespunzător Regulamentul privind concursul de admitere în magistratură",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea folosește formula pentru legi ordinare, deși modifică statutul magistraților, care cere lege organică și votul majorității absolute, riscând neconstituționalitatea.",
-      "article": "formula de adoptare",
+      "text": "Formula finală prevede adoptarea ca lege ordinară (art. 76 alin. (2) din Constituție), deși modifică statutul magistraților, domeniu de lege organică (art. 76 alin. (1)), riscând declararea neconstituționalității.",
+      "article": "Formula de atestare",
       "quote": "Aceasta lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (2) din Constituția României, republicată.",
       "weight": 3
     },
     {
-      "text": "Nu se precizează ce funcții din AEP sunt de specialitate juridică și nu se cere expres licența în drept, ceea ce poate duce la contestații privind înscrierea candidaților.",
-      "article": "art. I",
-      "quote": "persoanele care au îndeplinit funcții de specialitate juridică în aparatul Parlamentului, Administrației Prezidențiale, Guvernului, ministerelor, Curții Constituționale, Avocatului Poporului, Curții de Conturi, Consiliului Legislativ, Autorității Electorale Permanente",
-      "weight": 2
-    },
-    {
-      "text": "Alineatul este rescris integral în loc să fie completat punctual, riscând să șteargă din greșeală alte modificări aduse legii între timp.",
-      "article": "art. I",
-      "quote": "alineatul (1) se modifică și va avea următorul cuprins:",
-      "weight": 2
-    },
-    {
-      "text": "Termenul de 30 de zile pentru schimbarea regulamentului este scurt, nu are sancțiune dacă este depășit și nu clarifică ce se întâmplă cu concursurile aflate deja în desfășurare.",
+      "text": "Lipsesc regulile tranzitorii: textul nu clarifică dacă juriștii din AEP se pot înscrie imediat după intrarea în vigoare sau doar după modificarea regulamentului CSM, nici ce se întâmplă cu concursurile deja începute.",
       "article": "art. II",
-      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Plenul Consiliului Superior al Magistraturii, la propunerea Institutului Național al Magistraturii, modifică",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Plenul Consiliului Superior al Magistraturii, la propunerea Institutului Național al Magistraturii, modifică în mod corespunzător Regulamentul",
+      "weight": 1
+    },
+    {
+      "text": "Expunerea de motive confundă numirea directă în magistratură cu admiterea la INM și juriștii Parlamentului cu personalul asimilat, iar legea are mici scăpări de redactare („Aceasta lege”, enumerare fără „sau”).",
+      "article": "art. I și Formula de atestare",
+      "quote": "Curții de Conturi, Consiliului Legislativ, Autorității Electorale Permanente, în Institutul de Cercetări Juridice al Academiei Române",
+      "lawQuote": "Curții de Conturi sau al Consiliului Legislativ, în Institutul de Cercetări Juridice al Academiei Române",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Trebuie corectată formula de adoptare la art. 76 alin. (1) pentru lege organică și precizată expres condiția studiilor superioare juridice pentru funcțiile din AEP.",
+    "text": "Corectarea formulei de atestare pentru adoptarea ca lege organică (art. 76 alin. (1) din Constituție) și adăugarea unei reguli tranzitorii clare în art. II pentru concursurile în curs.",
     "removes": [
       0,
       1
@@ -59,6 +72,8 @@
   },
   "quotes": {
     "checked": 6,
-    "verified": 6
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

@@ -1,0 +1,116 @@
+{
+  "slug": "plx-190-2025",
+  "billId": "PL-x 190/2025",
+  "updatedAt": "2026-12-07T08:44:06.976Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L129FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Avansurile plătite de primării și județe pot fi justificate până la finalul contractului, nu doar până la 31 decembrie",
+      "summaryTlDr": "Este o lege tehnică și în mare parte utilă. Generalizează la toate sursele de finanțare o regulă care azi se aplică doar proiectelor cu fonduri europene. Riscul real nu ține de textul propriu-zis, ci de ce lipsește din el: nu cere garanție pentru avans și nu limitează amânarea termenului prin acte adiționale.",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/100/90/0/se222.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Primăriile și instituțiile locale pot lăsa avansurile date firmelor nejustificate până la plata finală din contract, nu doar până la 31 decembrie",
+      "summaryTlDr": "Este o lege tehnică de execuție bugetară, utilă pentru proiectele care durează mai mulți ani. Extinde însă regula până acum rezervată fondurilor UE și la banii proprii ai bugetelor locale, fără o limită de timp sau o garanție obligatorie, ceea ce mărește puțin riscul ca avansurile să rămână blocate la contractori.",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Fără schimbări de fond: Senatul a păstrat textul inițiatorului, cu modificări doar de redactare",
+      "summary": "Forma adoptată de Senat are aceleași reguli ca forma inițiatorului. Avansurile se justifică până la plata finală din contract, iar cele nejustificate se recuperează cu majorări. S-au schimbat doar antetul, formula de adoptare și redactarea.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Majorări de întârziere de la data acordării avansului, extinse la toate avansurile nejustificate",
+            "major": true,
+            "article": "art. unic pct. 1 (art. 54 alin. (9))"
+          },
+          {
+            "text": "Banii publici avansați pot rămâne nejustificați la contractor până la plata finală, chiar ani",
+            "major": true,
+            "article": "art. unic pct. 1 (art. 54 alin. (9))"
+          },
+          {
+            "text": "Regula se extinde la proiectele POS Transport, excluse până acum de la excepție",
+            "major": true,
+            "article": "art. unic pct. 2 (abrogarea art. 54 alin. (9¹))"
+          },
+          {
+            "text": "Dispare obligația stabilirii prin hotărâre de Guvern a proiectelor POS Mediu",
+            "major": false,
+            "article": "art. unic pct. 2 (abrogarea art. 54 alin. (9¹))"
+          }
+        ],
+        "good": [
+          {
+            "text": "Avansul se justifică până la plata finală din contract, nu până la sfârșitul anului",
+            "major": true,
+            "article": "art. unic pct. 1 (art. 54 alin. (9))"
+          },
+          {
+            "text": "Plafonul avansului de 30% rămâne neschimbat, deci expunerea bugetului nu crește",
+            "major": true,
+            "article": "art. 54 alin. (8) din Legea nr. 273/2006"
+          },
+          {
+            "text": "Sunt respectate prevederile specifice din acordurile și deciziile de finanțare, inclusiv UE și PNRR",
+            "major": false,
+            "article": "art. unic pct. 1 (art. 54 alin. (9))"
+          },
+          {
+            "text": "Aceeași regulă pentru avansuri din orice sursă de finanțare, mai simplu de aplicat",
+            "major": false,
+            "article": "art. unic pct. 1 (art. 54 alin. (9))"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 5,
+        "removed": 3,
+        "same": 0.44
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "faf044f95cc4d40e",
+        "b": "832f1d591657efb6",
+        "findings": "dafc02ec78b1abac",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-07T08:44:06.976Z"
+    }
+  ]
+}

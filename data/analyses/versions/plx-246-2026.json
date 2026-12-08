@@ -1,37 +1,45 @@
 {
   "slug": "plx-246-2026",
   "billId": "PL-x 246/2026",
-  "updatedAt": "2026-10-29T12:54:52.994Z",
+  "updatedAt": "2026-12-02T12:25:23.156Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L653FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Auditorii interni din universitățile de stat, salarizați ca personal didactic auxiliar",
-      "summaryTlDr": "Lege mică, de salarizare, fără capcane pentru cetățeni sau firme: auditorul intern din universitățile de stat ar fi încadrat în aceeași categorie ca cel din școli. Problemele țin de redactare: nu spune pe ce poziție din grilă e încadrat, iar afirmația că nu costă nimic nu e demonstrată.",
+      "plainTitle": "Auditorii interni din universitățile de stat, salarizați ca personal didactic auxiliar, ca în școli",
+      "summaryTlDr": "Măsură îngustă și în esență inofensivă: aliniază auditorii interni din universitățile de stat cu cei din preuniversitar. Problema e redactarea. Nu spune ce grilă, grad și coeficient primesc și nici dacă li se schimbă și statutul, iar afirmația că nu costă nimic nu e demonstrată.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/40/6/se268.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Auditorii interni din universitățile de stat trec la personal didactic auxiliar, ca în școli",
-      "summaryTlDr": "Lege mică și de nișă, care corectează o diferență de statut între auditorii interni din școli și cei din universități. Intenția e rezonabilă, dar textul e incomplet: nu spune cum se salarizează concret funcția, iar „fără impact bugetar” este doar afirmat, nu demonstrat.",
+      "plainTitle": "Auditorii interni din universitățile de stat ar fi plătiți ca personal didactic auxiliar, la fel ca cei din școli",
+      "summaryTlDr": "Lege scurtă, cu scop legitim: elimină o diferență de tratament între auditorii interni din preuniversitar și cei din universitățile de stat. Riscul e mic, dar textul e vag și nu spune nici ce grilă de salarizare se aplică, nici cât costă.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,45 +47,55 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat neschimbat textul: auditorul intern din universități devine didactic auxiliar",
-      "summary": "Senatul a adoptat aceeași prevedere ca inițiatorul: auditorul intern din universitățile de stat trece la personal didactic auxiliar. S-au schimbat doar titlul și locul exact din anexă, deci riscurile rămân aceleași.",
+      "headline": "Senatul a păstrat neschimbat textul care trece auditorii interni din universități la didactic auxiliar",
+      "summary": "Prevederea de fond a rămas identică: auditorul intern din universitățile de stat devine personal didactic auxiliar. S-au schimbat doar titlul, locul exact al articolului în anexă și formula de adoptare. Problemele inițiale rămân.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nu precizează grila, nivelul de studii sau regulile de reîncadrare ale auditorului",
+            "text": "Nu stabilește funcția, gradul sau coeficientul din grilă pentru auditori",
             "major": true,
             "article": "art. unic (art. 1¹ din anexa nr. I)"
           },
           {
-            "text": "Lipsește clauza de menținere a salariului în plată; reîncadrarea poate reduce venitul",
+            "text": "Lipsește procedura de reîncadrare a auditorilor existenți; diferențele între universități pot rămâne",
             "major": true,
             "article": "art. unic (art. 1¹ din anexa nr. I)"
           },
           {
-            "text": "Neclar dacă se aplică și șefilor compartimentelor de audit public intern",
+            "text": "Neclar dacă se schimbă doar salariul sau și statutul; Legea 199/2023 nemodificată",
             "major": true,
             "article": "art. unic (art. 1¹ din anexa nr. I)"
           },
           {
-            "text": "Lipsește fișa financiară, deși eventualele creșteri salariale se plătesc din bani publici",
+            "text": "Lipsesc norma tranzitorie, menținerea salariului mai mare și data de aplicare",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Se afirmă lipsa impactului bugetar fără fișă financiară, deși sunt bani publici",
             "major": true,
             "article": null
           },
           {
-            "text": "Statutul se schimbă doar în legea salarizării, fără corelare cu Legea nr. 199/2023",
-            "major": true,
-            "article": "art. unic (art. 1¹ din anexa nr. I)"
+            "text": "Articolul e plasat la reglementări pentru personal didactic, nu didactic auxiliar",
+            "major": false,
+            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Aplicare limitată: doar auditorul intern din universitățile de stat, nu alte funcții",
+            "text": "Se aplică doar universităților de stat, conform domeniului Legii nr. 153/2017",
             "major": true,
             "article": "art. unic (art. 1¹ din anexa nr. I)"
           },
           {
-            "text": "Locul exact în anexă e precizat: capitolul I litera B",
+            "text": "Urmărește salarizarea unitară a auditorilor interni din universitățile de stat",
+            "major": true,
+            "article": "art. unic (art. 1¹ din anexa nr. I)"
+          },
+          {
+            "text": "Precizează exact locul noului articol în anexa nr. I",
             "major": false,
             "article": "art. unic"
           }
@@ -85,13 +103,19 @@
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 7,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:53:58.707Z"
+      "schema": 4,
+      "basis": {
+        "a": "72b68687b1a9ecd3",
+        "b": "80c39c092cb70852",
+        "findings": "386b667618e38199",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:25:23.156Z"
     }
   ]
 }

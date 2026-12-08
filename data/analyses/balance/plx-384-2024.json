@@ -1,0 +1,92 @@
+{
+  "slug": "plx-384-2024",
+  "billId": "PL-x 384/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-04T09:47:54.846Z",
+  "inputHash": "d20fa309a820",
+  "riskScore": 3,
+  "input": {
+    "textChars": 3958,
+    "memoChars": 2348,
+    "baseline": {
+      "file": "data/baseline/plx-384-2024.json",
+      "key": "653e278a1a5110b3",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util pentru deblocarea drumurilor locale, dar cu câteva neclarități de redactare și o garanție anti-risipă formulată slab.",
+  "good": [
+    {
+      "text": "Extinde excepția de la POIM la PNRR, AFM, CNI și PODD, permițând semnarea contractelor de drumuri „Anghel Saligny” fără blocaje, dar cerând declarație că rețelele de apă/canalizare nu afectează drumul.",
+      "article": "art. 5 alin. (1) și (2)",
+      "quote": "sunt finanțate în cadrul Programului Operațional Dezvoltare Durabilă, Programului Național de Redresare și Reziliență (PNRR), Administrația Fondului de Mediu sau prin Compania Națională de Investiții.",
+      "lawQuote": "sunt finanțate în cadrul Programului operațional Infrastructură mare, iar operatorul regional al serviciului de alimentare cu apă și/sau canalizare declară pe propria răspundere",
+      "weight": 3
+    },
+    {
+      "text": "Introduce o regulă nouă împotriva spargerii drumurilor proaspăt asfaltate: lucrările nu se execută și nu se decontează înainte de recepție, dar se permit recepții parțiale pe porțiuni pentru a nu bloca șantierul.",
+      "article": "art. 5 alin. (3)",
+      "quote": "că nu se vor executa și deconta lucrări pentru obiectivele de investiții din categoria prevăzută la art.4 alin.(1) lit.c) din Ordonanța de urgență a Guvernului nr.95/2021",
+      "weight": 2
+    },
+    {
+      "text": "Restrânge derogarea față de legea în vigoare, care scutea proiectele de condițiile de la art. 4 alin. (6) și (7) din OUG 95/2021, limitând-o acum doar la cele de la art. 4 alin. (6).",
+      "article": "art. 5 alin. (1)",
+      "quote": "fără a fi necesară îndeplinirea condițiilor prevăzute la art.4 alin.(6) din aceeași ordonanță de urgență",
+      "lawQuote": "fără a fi necesară îndeplinirea condițiilor prevăzute la art. 4 alin. (6) și (7) din aceeași ordonanță de urgență",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "În loc să interzică direct decontarea drumului fără recepție, legea cere doar o declarație despre fapte viitoare sub art. 326 Cod penal, sancțiune greu de aplicat pentru o promisiune încălcată ulterior.",
+      "article": "art. 5 alin. (3)",
+      "quote": "beneficiarul va declara pe propria răspundere, sub sancțiunea prevăzută la art.326 din Legea nr.286/2009, cu modificările și completările ulterioare, că nu se vor executa și deconta lucrări",
+      "weight": 2
+    },
+    {
+      "text": "Textul nu precizează expres că recepția obligatorie privește rețelele de apă/canalizare și nici că recepția parțială permite lucrări la drum doar pe sectorul respectiv, lăsând loc de interpretări.",
+      "article": "art. 5 alin. (3)",
+      "quote": "decât după emiterea procesului-verbal de recepție la terminarea lucrărilor care poate fi emis și pentru parte/părți din amplasamentul obiectivului de investiții",
+      "weight": 2
+    },
+    {
+      "text": "Elimină POIM din textul în vigoare și îl înlocuiește cu PODD, deși expunerea de motive vizează POIM; proiectele vechi de apă/canalizare din POIM nefazate în PODD riscă să piardă derogarea de care beneficiau deja.",
+      "article": "art. 5 alin. (1) și (2)",
+      "quote": "că soluția tehnică aplicată pentru sistemele finanțate prin Programul Operațional Dezvoltare Durabilă, nu implică intervenții asupra drumului finanțat",
+      "lawQuote": "că soluția tehnică aplicată pentru sistemele finanțate prin Programul operațional Infrastructură mare nu implică intervenții asupra drumului finanțat",
+      "weight": 2
+    },
+    {
+      "text": "Pentru PNRR, AFM și CNI, declarația revine „beneficiarului” fără a preciza că este UAT-ul (cum spune expunerea de motive), ceea ce creează neclaritate dacă beneficiarii drumului și ai rețelelor diferă.",
+      "article": "art. 5 alin. (2) și (3)",
+      "quote": "Administrația Fondului de Mediu sau prin Compania Națională de Investiții, beneficiarul va declara pe propria răspundere, sub sancțiunea prevăzută la art.326 din Legea nr.286/2009",
+      "weight": 1
+    },
+    {
+      "text": "Trimite dintr-o lege direct la un ordin de ministru (Ordinul MDLPA 1333/2021), pe care ministrul îl poate schimba oricând, și conține mici scăpări de redactare, precum lipsa lui „I” la „Partea, nr.1065”.",
+      "article": "art. unic și art. 5 alin. (3)",
+      "quote": "conform prevederilor art.9 alin.(10) din Ordinul ministrului dezvoltării, lucrărilor publice și administrației nr.1333/2021 privind aprobarea Normelor metodologice pentru punerea în aplicare",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Menținerea POIM alături de PODD și transformarea declarației de la alin. (3) într-o condiție directă de decontare, legată explicit de recepția rețelelor de apă/canalizare pe sectorul vizat.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

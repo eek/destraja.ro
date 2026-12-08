@@ -1,87 +1,88 @@
 {
   "slug": "b574-2026",
   "billId": "B574/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T17:34:56.692Z",
-  "inputHash": "f90f39d9c02e",
-  "riskScore": 6.5,
-  "summary": "O lege mai degrabă rea: singurul câștig real, evitarea plății duble din bani publici, e umbrit de reducerea despăgubirilor pentru salariații suspendați pe nedrept și de excluderea dobânzilor.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T14:18:04.148Z",
+  "inputHash": "e9aeefc7c120",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 2266,
+    "memoChars": 12980,
+    "baseline": {
+      "file": "data/baseline/b574-2026.json",
+      "key": "c2674dca311c4153",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu economii posibile și actualizare explicită cu inflația, dar cu deduceri prea largi, tratament inegal și risc de pierdere a dobânzii.",
   "good": [
     {
-      "text": "La funcționarii publici, statul nu mai plătește de două ori pentru aceeași perioadă: dacă omul a lucrat între timp tot la stat, salariul primit se scade din sumele restante.",
-      "article": "art. II (art. 513 alin. (5) Cod administrativ)",
-      "quote": "la aceeași sau la o altă autoritate ori instituție publică, drepturile salariale aferente perioadei de suspendare, acordate în condițiile alin.(4), se diminuează",
+      "text": "Deducerea salariilor care înlocuiesc efectiv venitul pierdut reduce obligațiile de plată ale angajatorilor și poate economisi bani publici.",
+      "article": "art. I — art. 52 alin. (2¹); art. II — art. 513 alin. (5)",
+      "quote": "despăgubirea acordată în condițiile alin.(2) se diminuează cu salariile și celelalte drepturi de natură salarială încasate pentru aceeași perioadă.",
+      "lawQuote": "o despăgubire egală cu salariul și celelalte drepturi de care a fost lipsit pe perioada suspendării contractului.",
       "weight": 2
     },
     {
-      "text": "Scăderea privește doar banii câștigați în aceeași perioadă cu suspendarea, nu venituri din alte intervale. Asta limitează abuzurile la calcul.",
-      "article": "art. I (art. 52 alin. (2¹) Codul muncii); art. II (art. 513 alin. (5))",
-      "quote": "se diminuează cu salariile și celelalte drepturi de natură salarială încasate pentru aceeași perioadă",
-      "weight": 1
+      "text": "Prevede expres actualizarea cu inflația a sumelor rămase de plată, pentru a limita pierderea puterii de cumpărare până la încasare.",
+      "article": "art. I — art. 52 alin. (2²); art. II — art. 513 alin. (6)",
+      "quote": "se actualizează exclusiv cu indicele prețurilor de consum comunicat de Institutul Național de Statistică la data plății.",
+      "weight": 2
     },
     {
-      "text": "Legea spune clar că sumele restante se actualizează cu inflația până la plată, așa că banii plătiți târziu nu se mai pierd din cauza scumpirilor.",
-      "article": "art. I (art. 52 alin. (2²)); art. II (art. 513 alin. (6))",
-      "quote": "Drepturile salariale aferente perioadei de suspendare, acordate în condițiile alin.(4), astfel cum au fost, după caz, diminuate potrivit alin.(5), se actualizează exclusiv",
-      "weight": 1
+      "text": "Limitează deducerea la venituri salariale efectiv încasate pentru aceeași perioadă; salariile neplătite și veniturile aferente altor perioade nu pot diminua reparația.",
+      "article": "art. I — art. 52 alin. (2¹); art. II — art. 513 alin. (5)",
+      "quote": "se diminuează cu salariile și celelalte drepturi de natură salarială încasate pentru aceeași perioadă.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "În privat, salariatul suspendat și apoi achitat primește mai puțin dacă s-a angajat în altă parte ca să trăiască. Angajatorul plătește mai puțin datorită muncii omului, iar cine a stat degeaba nu pierde nimic.",
-      "article": "art. I (art. 52 alin. (2¹) Codul muncii)",
-      "quote": "În situația în care salariatul a fost încadrat în muncă pe perioada suspendării contractului individual de muncă, despăgubirea acordată în condițiile alin.(2) se diminuează",
+      "text": "Reparația egală acum cu drepturile pierdute poate scădea până la zero pentru cine muncește în timpul suspendării, inclusiv într-un post cumulabil anterior; regula poate descuraja munca.",
+      "article": "art. I — art. 52 alin. (2¹); art. II — art. 513 alin. (5)",
+      "quote": "despăgubirea acordată în condițiile alin.(2) se diminuează cu salariile și celelalte drepturi de natură salarială încasate pentru aceeași perioadă.",
+      "lawQuote": "o despăgubire egală cu salariul și celelalte drepturi de care a fost lipsit pe perioada suspendării contractului.",
       "weight": 3
     },
     {
-      "text": "Cuvântul „exclusiv” poate fi folosit ca să nu se mai acorde dobânda legală și alte daune pentru întârziere. Pentru procesele care durează ani, reparația scade simțitor.",
-      "article": "art. I (art. 52 alin. (2²)); art. II (art. 513 alin. (6))",
-      "quote": "se actualizează exclusiv cu indicele prețurilor de consum comunicat de Institutul Național de Statistică la data plății",
+      "text": "Cuvântul „exclusiv” poate fi interpretat ca eliminând dobânda pentru întârziere. Inflația protejează valoarea banilor, dar nu compensează separat lipsa lor de folosință, ceea ce poate reduce reparația.",
+      "article": "art. I — art. 52 alin. (2²); art. II — art. 513 alin. (6)",
+      "quote": "se actualizează exclusiv cu indicele prețurilor de consum comunicat de Institutul Național de Statistică la data plății.",
       "weight": 3
     },
     {
-      "text": "Legea nu are reguli de tranziție. Nu e clar dacă se aplică și suspendărilor sau proceselor aflate deja în curs, deci există riscul unei aplicări retroactive, interzise de art. 15 din Constituție.",
-      "article": "art. I și art. II (lipsa dispozițiilor tranzitorii)",
+      "text": "Salariatului i se scad veniturile de la orice angajator; funcționarului, doar cele din instituții publice. Funcționarul care lucrează în privat păstrează drepturile integrale, cu risc de tratament inegal nejustificat.",
+      "article": "art. I — art. 52 alin. (2¹); art. II — art. 513 alin. (5)",
+      "quote": "la aceeași sau la o altă autoritate ori instituție publică, drepturile salariale aferente perioadei de suspendare, acordate în condițiile alin.(4), se diminuează",
+      "weight": 3
+    },
+    {
+      "text": "Lipsesc reguli pentru suspendările în curs și procesele pendinte; aplicarea reducerilor asupra drepturilor acumulate înaintea legii poate deveni litigioasă, cu risc de interpretări retroactive.",
+      "article": "art. I și art. II — lipsa dispozițiilor tranzitorii",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Formula „încadrat în muncă pe perioada suspendării” ar putea permite scăderea și a salariului de la un al doilea job pe care omul îl avea deja dinainte, deci bani pe care i-ar fi câștigat oricum.",
-      "article": "art. I (art. 52 alin. (2¹)); art. II (art. 513 alin. (5))",
-      "quote": "În situația în care funcționarul public a fost încadrat în muncă, pe perioada suspendării raportului de serviciu",
+      "text": "Nu este precizat intervalul pentru calcularea inflației fiecărei sume: data comunicării indicelui nu arată de când începe actualizarea, ceea ce poate produce calcule diferite și litigii.",
+      "article": "art. I — art. 52 alin. (2²); art. II — art. 513 alin. (6)",
+      "quote": "indicele prețurilor de consum comunicat de Institutul Național de Statistică la data plății.",
       "weight": 2
     },
     {
-      "text": "Regulile diferă după cum ai lucrat: la salariații din privat se scade orice salariu, la funcționari doar cel de la stat, iar veniturile ca PFA nu se scad deloc. Tratamentul e inegal, deși legea pretinde că egalizează.",
-      "article": "art. I (art. 52 alin. (2¹)) comparat cu art. II (art. 513 alin. (5))",
-      "quote": "la aceeași sau la o altă autoritate ori instituție publică",
+      "text": "Nu se precizează dacă deducerea compară sume brute sau nete și cum se corelează cu taxele și contribuțiile sociale aferente; pot apărea diferențe de calcul ale sumelor datorate.",
+      "article": "art. I — art. 52 alin. (2¹); art. II — art. 513 alin. (5)",
+      "quote": "se diminuează cu salariile și celelalte drepturi de natură salarială încasate pentru aceeași perioadă.",
       "weight": 2
-    },
-    {
-      "text": "Nu e clar cum se calculează actualizarea „la data plății”: de la ce lună, cu ce indice și pentru fiecare lună restantă sau global. Asta poate duce la calcule diferite de la o instanță la alta.",
-      "article": "art. I (art. 52 alin. (2²)); art. II (art. 513 alin. (6))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Expresia „celelalte drepturi de natură salarială” e vagă: nu se știe dacă include bonusuri, tichete sau indemnizații de concediu, așa că se pot scădea mai mulți bani decât e corect.",
-      "article": "art. I (art. 52 alin. (2¹)); art. II (art. 513 alin. (5))",
-      "quote": null,
-      "weight": 1
     }
   ],
-  "fix": {
-    "text": "Trebuie scoasă scăderea veniturilor din Codul muncii (alin. 2¹) și cuvântul „exclusiv”, astfel încât actualizarea cu inflația să se adauge la dobânda legală, nu să o înlocuiască. Se păstrează doar evitarea plății duble din bani publici.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

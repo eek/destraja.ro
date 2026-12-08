@@ -1,147 +1,177 @@
 {
   "slug": "plx-128-2026",
   "billId": "PL-x 128/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-23T09:45:40.533Z",
-  "inputHash": "1038c2e08766",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:11:52.878Z",
+  "inputHash": "e4c4a7127a0d",
   "riskScore": 4.7,
-  "summary": "O lege utilă pentru transparență și economii la software, dar afectată de obligații NIS2 extinse abuziv, termene nerealiste și sancțiuni neclare.",
+  "input": {
+    "textChars": 23263,
+    "memoChars": 8895,
+    "baseline": "no-acts"
+  },
+  "summary": "Un cadru util pentru evidența și reutilizarea infrastructurii digitale publice, cu mai multe probleme de sancționare, aplicare și protecție a datelor, care nu se rezolvă prin eliminarea unei singure prevederi.",
   "good": [
     {
-      "text": "Orice cetățean poate verifica pe data.gov.ro dacă un site, e-mail, telefon sau document electronic aparține real statului, reducând riscul de fraude și phishing.",
-      "article": "art. 21 alin. (1)",
-      "quote": "ADR pune la dispoziția cetățenilor datele publice, înregistrate în PNIDP, pe portalul informatic național https://data.gov.ro/, prin care orice persoană poate verifica autenticitatea și apartenența resursei digitale publice la o entitate publică.",
+      "text": "Inventarul comun identifică resursele digitale, instituțiile care le folosesc și drepturile asupra lor, ajutând statul să descopere risipa și situațiile juridice neclare.",
+      "article": "art. 8; art. 9 alin. (1) și (2)",
+      "quote": "Pentru categoriile de resurse care implică licențe, contracte sau alte acte juridice, registrul cuprinde și referințe la documentația tehnică corespunzătoare sau la temeiul legal aplicabil.",
       "weight": 3
     },
     {
-      "text": "Aplicațiile, platformele și codul sursă finanțate din fonduri publice pot fi reutilizate de alte instituții, evitând plata repetată a aceluiași software din bani publici.",
-      "article": "art. 19 alin. (1)",
-      "quote": "Aplicațiile, platformele și celelalte resurse digitale publice dezvoltate/finanțate din fonduri publice, susceptibile de reutilizare, sunt puse la dispoziția altor entități publice, cu respectarea standardelor de securitate și a legislației speciale aplicabile.",
-      "weight": 3
-    },
-    {
-      "text": "Licențele software cumpărate dar nefolosite de o instituție sunt redistribuite altor entități publice cu avizul ADR, reducând risipa bugetară.",
-      "article": "art. 11 alin. (3)",
+      "text": "Redistribuirea licențelor nefolosite și reutilizarea aplicațiilor pot reduce achizițiile repetate, cu respectarea securității și a drepturilor legale și contractuale existente.",
+      "article": "art. 11 alin. (3); art. 19",
       "quote": "licențele software neutilizate și disponibile vor fi redistribuite între entitățile publice, cu avizul conform al ADR, pentru a evita risipa resurselor digitale publice",
       "weight": 3
     },
     {
-      "text": "Platformele digitale ale instituțiilor trebuie să respecte standardele internaționale de accesibilitate pentru persoanele cu dizabilități, monitorizate de autoritățile de profil.",
-      "article": "art. 23 alin. (1)",
+      "text": "Platformele publice trebuie să fie accesibile persoanelor cu dizabilități, iar respectarea cerințelor este monitorizată cu participarea organizației și autorității de profil.",
+      "article": "art. 23",
       "quote": "Platformele digitale ale entităților publice trebuie să respecte standardele internaționale de accesibilitate digitală pentru persoanele cu dizabilități.",
-      "weight": 2
+      "weight": 3
     },
     {
-      "text": "Creează un inventar național unic cu opt registre specializate pentru domenii, site-uri, aplicații, licențe, hardware și proiecte IT, eliminând lipsa de evidență din stat.",
-      "article": "art. 8 alin. (1)",
-      "quote": "PNIDP este alcătuită din registre specializate destinate inventarierii categoriilor de resurse digitale publice utilizate de entitățile publice.",
-      "weight": 2
+      "text": "Publicarea resurselor oficiale și a codurilor de identificare permite verificarea apartenenței lor la instituții și poate ajuta cetățenii să evite site-urile și contactele frauduloase.",
+      "article": "art. 6 alin. (5)–(7); art. 8 alin. (2) lit. a)–d); art. 21",
+      "quote": "prin care orice persoană poate verifica autenticitatea și apartenența resursei digitale publice la o entitate publică.",
+      "weight": 3
     },
     {
-      "text": "Interzice expres stocarea datelor cu caracter personal protejate de GDPR în registrele platformei, protejând viața privată a cetățenilor.",
-      "article": "art. 9 alin. (3)",
-      "quote": "Nu se înscriu în registrele specializate date cu caracter personal astfel cum sunt definite în Regulamentul (UE) 2016/679 al Parlamentului European și al Consiliului",
-      "weight": 2
+      "text": "Interdicția introducerii datelor personale și separarea informațiilor publice de cele interne sau sensibile limitează expunerea informațiilor care nu trebuie publicate.",
+      "article": "art. 7; art. 9 alin. (3)",
+      "quote": "Nu se înscriu în registrele specializate date cu caracter personal astfel cum sunt definite în Regulamentul (UE) 2016/679",
+      "weight": 3
     },
     {
-      "text": "Scutește instituțiile de raportări suplimentare pentru datele deja disponibile prin Platforma națională de interoperabilitate, reducând birocrația.",
-      "article": "art. 17 alin. (3)",
+      "text": "Standardele obligatorii, verificările și măsurile corective creează instrumente concrete pentru îmbunătățirea securității și funcționării infrastructurii digitale.",
+      "article": "art. 3 alin. (3) și (4); art. 16 alin. (2)–(4); art. 20",
+      "quote": "Entitățile publice au obligația să implementeze măsurile corective stabilite în urma controalelor și auditurilor.",
+      "weight": 3
+    },
+    {
+      "text": "Schimbul automatizat între registre și eliminarea raportărilor suplimentare pentru datele deja disponibile pot reduce munca repetitivă și erorile administrative.",
+      "article": "art. 12 alin. (1); art. 17 alin. (1) și (3)",
       "quote": "Datele gestionate prin PNIDP nu fac obiectul unor obligații suplimentare de raportare în măsura în care sunt deja disponibile prin Platforma națională de interoperabilitate.",
       "weight": 2
     },
     {
-      "text": "Mai multe instituții mici pot desemna un responsabil digital comun, iar ADR le asigură instruirea inițială și periodică, ușurând aplicarea legii în primării și școli.",
-      "article": "art. 13 alin. (3)",
-      "quote": "Mai multe entități publice pot desemna, în baza unui protocol avizat de ADR, un responsabil digital comun, dacă persoana este funcționar public sau personal contractual",
-      "weight": 1
+      "text": "Desemnarea unui responsabil, instruirea periodică și posibilitatea folosirii unui responsabil comun oferă instituțiilor o organizare clară și permit împărțirea personalului specializat.",
+      "article": "art. 13; art. 14",
+      "quote": "Mai multe entități publice pot desemna, în baza unui protocol avizat de ADR, un responsabil digital comun",
+      "weight": 2
     },
     {
-      "text": "ADR publică anual un raport privind gradul de conformare al instituțiilor și îl trimite Parlamentului până la 15 martie, sporind transparența și controlul public.",
-      "article": "art. 22",
-      "quote": "ADR publică anual pe site-ul propriu un raport privind gradul de conformare a entităților publice cu dispozițiile prezentei legi, pe care îl comunică comisiilor de specialitate ale Parlamentului",
+      "text": "Rapoartele publice anuale și transmiterea lor Parlamentului permit urmărirea conformării instituțiilor și a performanței infrastructurii digitale.",
+      "article": "art. 4 lit. f); art. 22",
+      "quote": "ADR publică anual pe site-ul propriu un raport privind gradul de conformare a entităților publice cu dispozițiile prezentei legi",
+      "weight": 2
+    },
+    {
+      "text": "Actualizarea rapidă, validările automate și semnalarea erorilor ajută la păstrarea unui inventar corect; notificarea și termenul suplimentar de 30 de zile oferă o posibilitate de remediere.",
+      "article": "art. 6 alin. (2) și (3); art. 12 alin. (3)",
+      "quote": "ADR notifică entitățile publice care nu și-au îndeplinit obligația de înregistrare și stabilește un termen de conformare de 30 de zile.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectarea modulară permite extinderea platformei, iar găzduirea în Cloudul Privat Guvernamental folosește infrastructura comună a statului.",
+      "article": "art. 5 alin. (2); art. 18",
+      "quote": "PNIDP este proiectată modular, astfel încât să permită adăugarea de noi registre sau funcționalități în funcție de evoluția tehnologică și de nevoile administrației publice centrale și locale.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Trece automat toate resursele înregistrate sub regulile stricte și scumpe NIS2 (OUG 155/2024), inclusiv pentru primării mici și școli, deși expunerea susține impact bugetar zero.",
-      "article": "art. 16 alin. (1)",
-      "quote": "Resursele digitale publice înregistrate în PNIDP intră sub incidența dispozițiilor Ordonanței de urgență a Guvernului nr. 155/2024, aprobată cu modificări și completări prin Legea nr. 124/2025.",
+      "text": "Amenzile personale de 5.000–10.000 lei pot viza angajați fără control asupra achizițiilor, pentru obligații instituționale și noțiuni vagi; este sancționată inclusiv o obligație atribuită ADR.",
+      "article": "art. 2 lit. g); art. 6 alin. (3); art. 12 alin. (2); art. 13; art. 16 alin. (4);",
+      "quote": "nerespectarea de către responsabilii digitali sau de conducătorii entităților publice a obligațiilor art. 6 alin. (1) – (3), art. 12 alin. (2)",
       "weight": 3
     },
     {
-      "text": "Interzice finanțarea sau achiziția de modernizări pentru resursele neînregistrate, fără amânare până la lansarea registrelor, putând bloca actualizări critice de securitate.",
-      "article": "art. 6 alin. (4)",
+      "text": "Înregistrarea tuturor resurselor are termen fix, dar registrele apar gradual; interdicția modernizării celor neînregistrate nu așteaptă termenul sau disponibilitatea platformei și poate bloca inclusiv securizarea lor.",
+      "article": "art. 5 alin. (1); art. 6 alin. (1), (3) și (4); art. 25",
       "quote": "Nu pot fi finanțate, respectiv achiziționate soluții de modernizare a resurselor digitale publice neînregistrate în PNIDP.",
       "weight": 3
     },
     {
-      "text": "La repetarea abaterii în 6 luni, suspendă accesul la PNIDP până la conformare, creând un cerc vicios care împiedică tocmai remedierea datelor în platformă.",
+      "text": "Trimiterea tuturor resurselor înscrise la OUG nr. 155/2024 nu precizează ce obligații revin fiecărei instituții; poate extinde sarcinile de securitate asupra entităților mici, fără adaptare expresă la risc.",
+      "article": "art. 1 alin. (2); art. 15 alin. (3); art. 16 alin. (1)",
+      "quote": "Resursele digitale publice înregistrate în PNIDP intră sub incidența dispozițiilor Ordonanței de urgență a Guvernului nr. 155/2024, aprobată cu modificări și completări prin Legea nr. 124/2025.",
+      "weight": 3
+    },
+    {
+      "text": "Suspendarea accesului până la conformare poate bloca tocmai înregistrarea sau corectarea cerută. Legea nu garantează păstrarea funcțiilor necesare remedierii și nici o durată maximă a suspendării.",
       "article": "art. 24 alin. (3)",
-      "quote": "Repetarea contravențiilor prevăzute la alin. (1) într-un interval de 6 luni de la constatarea primei fapte se sancționează, pe lângă amendă, cu suspendarea accesului la funcționalitățile PNIDP aferente până la data conformării.",
+      "quote": "se sancționează, pe lângă amendă, cu suspendarea accesului la funcționalitățile PNIDP aferente până la data conformării.",
       "weight": 3
     },
     {
-      "text": "Aplică amenzi personale de 5.000–10.000 lei funcționarului desemnat responsabil digital pentru obligații ale instituției pe care nu le controlează, cum ar fi bugetul sau măsurile de audit.",
-      "article": "art. 24 alin. (1)",
-      "quote": "nerespectarea de către responsabilii digitali sau de conducătorii entităților publice a obligațiilor art. 6 alin. (1) – (3), art. 12 alin. (2), art. 16 alin. (4), art. 19 alin. (1) și se sancționează cu amendă",
+      "text": "Platforma, instruirea și conformarea pot genera costuri suplimentare, dar legea nu stabilește finanțarea sau sprijinul pentru instituțiile mici; lipsa posturilor noi nu dovedește un impact bugetar zero.",
+      "article": "art. 3; art. 6; art. 13 alin. (4); art. 16; art. 20",
+      "quote": "Autoritatea competentă, conform Legii nr. 92/1996 privind organizarea și funcționarea Serviciului de Telecomunicații Speciale, cu modificările și completările ulterioare, asigură serviciile de infrastructură și comunicații necesare operaționalizării și funcționării PNIDP",
       "weight": 3
     },
     {
-      "text": "Impune înregistrarea tuturor resurselor în 6 luni de la intrarea în vigoare, deși normele apar abia după 60 de zile, iar registrele se construiesc gradual după un calendar ulterior.",
-      "article": "art. 6 alin. (1)",
-      "quote": "În termen de 6 luni de la data intrării în vigoare a prezentei legi, entitățile publice prevăzute la art. 1 alin. (2), prin responsabili digitali, înregistrează în PNIDP toate resursele digitale publice deținute, utilizate și administrate.",
-      "weight": 3
-    },
-    {
-      "text": "Sancționează cu amendă noțiuni vagi și nedefinite, precum „duplicarea funcțională a datelor” sau resurse „susceptibile de reutilizare”, deschizând ușa aplicării arbitrare.",
-      "article": "art. 12 alin. (2)",
-      "quote": "Este interzisă duplicarea funcțională a datelor informatice între resursele digitale publice care utilizează codul unic persistent, cu excepția copiilor de siguranță și a replicilor necesare funcționării și integrității infrastructurii digitale publice",
+      "text": "Inventarul concentrează configurații și informații critice de securitate, dar garanțiile concrete de acces și protecție rămân pentru norme; legea nu cere expres evidența accesărilor sau continuitatea platformei.",
+      "article": "art. 7 alin. (1) lit. b) și c) și alin. (3); art. 9 alin. (1) lit. d); art. 11 a",
+      "quote": "Regimul de acces și protecție a datelor informatice interne și sensibile se stabilește prin norme metodologice.",
       "weight": 2
     },
     {
-      "text": "Sancționează responsabilii digitali printr-o trimitere greșită la art. 6 alin. (3), care vizează obligația ADR de notificare, și lasă neclar dacă termenul de 30 de zile amână amenda.",
-      "article": "art. 6 alin. (3)",
-      "quote": "La expirarea termenului prevăzut la alin. (1), ADR notifică entitățile publice care nu și-au îndeplinit obligația de înregistrare și stabilește un termen de conformare de 30 de zile.",
+      "text": "PNIDP prevalează asupra altor evidențe chiar dacă înregistrarea sa este greșită; legea nu stabilește procedura de soluționare a neconcordanțelor, iar cel afectat trebuie să dovedească eroarea.",
+      "article": "art. 8 alin. (3); art. 17 alin. (2)",
+      "quote": "În caz de neconcordanță între datele informatice înscrise în PNIDP și cele cuprinse în alte evidențe publice, până la proba contrară, prevalează datele informatice înscrise în PNIDP.",
       "weight": 2
     },
     {
-      "text": "Atribuie SRI securitatea cibernetică a unei platforme civile (repetat și la art. 16 alin. 3), dar art. 7 nu include SRI la accesul pe date și lasă regulile de protecție la hotărâre de guvern.",
-      "article": "art. 3 alin. (3)",
-      "quote": "Autoritatea competentă, conform Legii nr. 14/1992, privind organizarea și funcționarea Serviciului Român de Informații, cu modificările și completările ulterioare, asigură securitatea cibernetică a PNIDP, precum și prevenirea și contracararea amenințărilor",
+      "text": "Standardele sunt aprobate de Guvern și actualizate de ADR, fără procedură sau termen clar de adaptare; standardele de accesibilitate nu sunt identificate, iar normele pot adăuga atribuții responsabililor.",
+      "article": "art. 2 lit. f); art. 14 lit. f); art. 20; art. 23 alin. (1)",
+      "quote": "orice alte atribuții stabilite prin legi speciale sau prin normele metodologice de aplicare a legii",
       "weight": 2
     },
     {
-      "text": "Obligă toate resursele să respecte standarde tehnice minime actualizate anual de ADR, fără a stabili forma actului, termenul de conformare sau finanțarea adaptărilor.",
-      "article": "art. 20 alin. (1)–(2)",
-      "quote": "Toate resursele digitale publice înscrise în PNIDP trebuie să respecte standardele tehnice minime.",
-      "weight": 1
+      "text": "Contactele responsabilului digital și adresele de e-mail nominale pot fi date personale, deși înscrierea acestora este interzisă; legea nu distinge clar contactele persoanelor de cele ale instituției.",
+      "article": "art. 7 alin. (1) lit. a); art. 8 alin. (2) lit. b); art. 9 alin. (1) lit. c) și ",
+      "quote": "Nu se înscriu în registrele specializate date cu caracter personal astfel cum sunt definite în Regulamentul (UE) 2016/679",
+      "weight": 2
     },
     {
-      "text": "Definițiile au neconcordanțe: extind legea la entități „sub controlul” statului peste art. 1 alin. (2), omit bugetele locale la proiecte și numesc echipamentele hardware „date informatice”.",
-      "article": "art. 2 lit. k)",
-      "quote": "entități publice – autoritățile și instituțiile publice centrale și locale, precum și entitățile aflate în subordinea, în administrarea, sub autoritatea, coordonarea sau controlul acestora.",
+      "text": "Responsabilul digital trebuie să actualizeze informațiile și să asigure standardele, dar nu figurează între cei cu acces la datele sensibile, nici pentru instituția sa; corectarea lor poate fi îngreunată.",
+      "article": "art. 7 alin. (1) lit. c); art. 14 lit. a), b) și e)",
+      "quote": "date informatice referitoare la elemente critice de securitate cibernetică, care sunt accesibile ADR, STS și DNSC",
+      "weight": 2
+    },
+    {
+      "text": "Un cod public poate fi copiat pe un document fals; folosirea sa ca marcă de proveniență nu este însoțită în lege de un mecanism care să verifice emitentul și integritatea documentului.",
+      "article": "art. 2 lit. i); art. 6 alin. (6) și (7); art. 21 alin. (2)",
+      "quote": "Fiecărei entități publice i se atribuie un cod unic sursă, folosit drept marcă de proveniență în toate înscrisurile în formă electronică emise de entitatea publică",
+      "weight": 2
+    },
+    {
+      "text": "Redistribuirea licențelor și reutilizarea resurselor depind de avizul obligatoriu al ADR; legea nu spune ce se întâmplă dacă ADR depășește termenul, ceea ce poate întârzia economiile urmărite.",
+      "article": "art. 11 alin. (3); art. 19 alin. (3)–(5)",
+      "quote": "ADR emite avizul conform în termen de 15 zile de la primirea evaluării preliminare a entității publice.",
+      "weight": 2
+    },
+    {
+      "text": "Instituțiile de apărare, ordine publică și securitate națională sunt excluse integral, inclusiv pentru resurse neclasificate; inventarul comun și obligațiile de reutilizare nu le acoperă.",
+      "article": "art. 1 alin. (3) și (4)",
+      "quote": "prezenta lege nu se aplică autorităților sau instituțiilor publice din sistemul național de apărare, ordine publică și securitate națională.",
+      "weight": 2
+    },
+    {
+      "text": "Definițiile amestecă datele cu echipamentele, omit proiectele finanțate exclusiv din venituri locale proprii și descriu diferit entitățile vizate, făcând neclară întinderea inventarierii.",
+      "article": "art. 1 alin. (2); art. 2 lit. e), h) și k); art. 8 alin. (2) lit. h)",
+      "quote": "finanțată din fonduri ale bugetului de stat, sau fonduri europene, indiferent de cuantumul acestora și de mecanismul de cofinanțare",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Eliminarea extinderii automate a NIS2 (art. 16 alin. 1), corelarea termenelor și a interdicției de finanțare cu lansarea efectivă a registrelor (art. 6) și refacerea art. 24 fără amenzi vagi, răspundere personală abuzivă sau blocarea accesului necesar conformării.",
-    "removes": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 1.5
-  },
+  "fix": null,
   "quotes": {
-    "checked": 19,
-    "verified": 19
+    "checked": 25,
+    "verified": 25,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

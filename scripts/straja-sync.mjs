@@ -1,11 +1,34 @@
 #!/usr/bin/env node
+// Sincronizarea cu Senatul (pasul „Senat” al rulării zilnice): lista proiectelor în consultare, fișa, opiniile și PDF-urile
+// fiecăruia, cu textul lor; apoi fișele proiectelor ieșite din consultare (mersul în lib/senat-sync.mjs).
+//
+//   node scripts/straja-sync.mjs [b660]       lista întreagă (sau doar proiectul cerut)
+//   node scripts/straja-sync.mjs --texte      textele documentelor noi ale proiectelor recitite (pasul următor)
+//   node scripts/straja-sync.mjs --restore B517/2026=27956 …
+//   node scripts/straja-sync.mjs --vm         pe VM-ul destraja: lista, fișele, recitirile și PDF-urile, fără texte
+//                                             (scripts/vm/install-senat-vm.sh; ~/senat-vm/data și status.json)
+//   --fara-vm            pe Mac: citește Senatul singur, fără să întrebe VM-ul
+//
+// Pe Mac, pasul întreabă întâi VM-ul (lib/senat-vm.mjs): dacă lista lui e de azi, aduce de acolo fișierul și PDF-urile
+// care lipsesc, citește doar textele (proiectele din consultare acum, celelalte prin coada lui --texte) și nu mai cere
+// nimic de la senat.ro; altfel citește singur, ca înainte.
+//
+//   --recitiri-minute=N  după N minute de lucru nu mai începe alte recitiri (implicit 90)
+//   --minute=N           la --texte: după N minute de lucru nu mai începe alt proiect (implicit 45)
+//
+// Recitirile aduc fișa și PDF-urile noi, dar textul lor (MinerU, ~7 s pe pagină) îl citește --texte, cu bugetul lui:
+// pasul Senatului rămâne scurt, iar un document lung nu mai amână fișele celorlalte proiecte.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dropSuperseded, writeBillTexts } from './lib/pdf-text.mjs';
+import { dropSuperseded, textName, writeBillTexts } from './lib/pdf-text.mjs';
 import { todayBucharest } from './lib/web.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
-import { senatRereadDays } from './lib/senat-votes.mjs';
+import { queueTexts, readQueuedTexts, syncBills } from './lib/senat-sync.mjs';
+import { awakeClock } from './lib/awake-clock.mjs';
+import { bucharestTime, mergeBills, neededPdfs, senatStep, shortError, sourceLine } from './lib/senat-vm.mjs';
+import os from 'node:os';
+import { execFile } from 'node:child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -15,6 +38,31 @@ const TEXT_DIR = path.join(DATA_DIR, 'texts');
 const BILLS_FILE = path.join(DATA_DIR, 'senat-bills.json');
 // Ziua ultimei sincronizări reușite a întregii liste: fără ea de azi, straja-digest.mjs nu trimite alertele.
 const SYNC_DAY_FILE = path.join(ROOT_DIR, '.cache', 'senat-sync-day');
+// Recitirea fișelor proiectelor ieșite din consultare e întreținere: după atâtea minute de lucru nu mai începe alta (ce
+// rămâne vine mâine, cele mai vechi întâi). Minutele se numără pe timpul treaz (lib/awake-clock.mjs): pe 25 noiembrie
+// 2026 Mac-ul a dormit trei ore cu capacul închis în timpul recitirilor. --recitiri-minute=N.
+const REREAD_MINUTES = 90;
+// Textele documentelor noi ale proiectelor recitite (--texte): după atâtea minute de lucru nu mai începe alt proiect.
+const TEXTS_MINUTES = 45;
+const TEXTS_QUEUE = path.join(ROOT_DIR, '.cache', 'senat-texte.json');
+const ARGS = process.argv.slice(2);
+// Pe VM (--vm): doar ce vine de pe senat.ro, fără texte și fără coada lor; starea rulării în data/status.json, iar ce i-a
+// trimis Mac-ul (put-bills) în inbox/mac-bills.json.
+const IS_VM = ARGS.includes('--vm');
+const VM_STATUS_FILE = path.join(DATA_DIR, 'status.json');
+const VM_INBOX = path.join(ROOT_DIR, 'inbox', 'mac-bills.json');
+// Pe Mac: gazda prin care ajungem la VM (ca agendele) și cheia restrânsă a Senatului (doar rsync din ~/senat-vm/data și
+// put-bills, scripts/vm/senat-vm-ssh.sh). Fără una din ele, sau cu --fara-vm, Mac-ul citește singur.
+const JUMP_FILE = path.join(ROOT_DIR, '.cache', 'agenda-vm');
+const VM_KEY = path.join(os.homedir(), '.ssh', 'destraja_senat_vm');
+const VM_HOST = 'destraja@192.168.153.10';
+const VM_STAGE = path.join(ROOT_DIR, '.cache', 'senat-vm');
+// De unde au venit datele azi, pentru /admin/rapoarte (src/components/admin/AdminSenatSource.tsx).
+const SOURCE_FILE = path.join(DATA_DIR, 'senat-sursa.json');
+let pdfsAdded = 0;
+const clock = awakeClock();
+// Ceasul treaz trebuie citit des: un interval care nu ține procesul în viață.
+setInterval(() => clock.sample(), 5000).unref();
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(PDF_DIR, { recursive: true });
@@ -313,32 +361,78 @@ async function parsePublicOpinions(bill) {
   }
 }
 
-async function downloadPdfsAndExtractText(bill, shouldDownload = false) {
+function readTextsQueue() {
+  try {
+    return JSON.parse(fs.readFileSync(TEXTS_QUEUE, 'utf8'));
+  } catch {
+    return {};
+  }
+}
+const saveTextsQueue = (queue) => writeFileAtomic(TEXTS_QUEUE, JSON.stringify(queue, null, 2) + '\n');
+
+async function loadPdfParse() {
+  try {
+    const mod = await import('pdf-parse/lib/pdf-parse.js');
+    return mod.default || mod;
+  } catch {
+    return null;
+  }
+}
+
+/** Textele PDF-urilor unui proiect (writeBillTexts), cu `reread` textele de citit din nou. */
+async function readTexts(slug, reread = []) {
+  const pdfParse = await loadPdfParse();
+  if (!pdfParse) return {};
+  return writeBillTexts(path.join(PDF_DIR, slug), path.join(TEXT_DIR, slug), { pdfParse, cacheDir: path.join(ROOT_DIR, '.cache', 'ocr'), reread });
+}
+
+/**
+ * Descarcă PDF-urile noi ale proiectului. Cu `texts` le citește și textul acum (proiectele din lista în consultare, pe
+ * care le analizăm azi); fără, proiectul intră în coada lui --texte, dacă a venit ceva nou. `pulled`: câte PDF-uri au
+ * venit chiar acum de pe VM (sunt noi, deși fișierul există deja).
+ */
+async function downloadPdfsAndExtractText(bill, shouldDownload = false, { texts = true, pulled = 0 } = {}) {
   if (!shouldDownload) return {};
   const billPdfDir = path.join(PDF_DIR, bill.slug);
   fs.mkdirSync(billPdfDir, { recursive: true });
 
+  let added = 0;
   for (const pdf of bill.pdfs || []) {
     const filePath = path.join(billPdfDir, `${pdf.type}_${path.basename(pdf.url)}`);
     if (fs.existsSync(filePath)) continue;
     try {
       const res = await fetch(pdf.url, { signal: AbortSignal.timeout(180_000) });
-      if (res.ok) writeFileAtomic(filePath, Buffer.from(await res.arrayBuffer()));
+      if (res.ok) {
+        writeFileAtomic(filePath, Buffer.from(await res.arrayBuffer()));
+        added++;
+        pdfsAdded++;
+      }
     } catch (err) {
       console.warn(`⚠️ Eroare PDF ${pdf.url}:`, err.message);
     }
   }
   // După numărul L fișa trimite la alte fișiere (26L622ES.PDF în loc de 26b523ES.PDF): rămân doar cele din fișa de azi.
   const reread = dropSuperseded(billPdfDir, (bill.pdfs || []).map((pdf) => `${pdf.type}_${path.basename(pdf.url)}`));
+  // Pe VM nu se citesc texte: Mac-ul le citește după ce aduce PDF-urile (syncFromVm).
+  if (IS_VM) return {};
+  if (texts) return readTexts(bill.slug, reread);
+  added += pulled;
+  // Coada se scrie pe loc: o oprire a pasului după descărcare nu pierde ce e de citit (fișierul PDF există deja, deci
+  // rularea următoare nu l-ar mai vedea ca nou). Intră și proiectele cu un PDF încă fără text (o citire căzută ieri),
+  // cum le găsea până acum recitirea, care le citea pe loc.
+  if (added || reread.length || withoutText(bill.slug)) saveTextsQueue(queueTexts(readTextsQueue(), bill.slug, reread));
+  return {};
+}
 
-  let pdfParse = null;
+/** Are proiectul un PDF fără text notat în _meta.json? */
+function withoutText(slug) {
+  let meta = {};
   try {
-    const mod = await import('pdf-parse/lib/pdf-parse.js');
-    pdfParse = mod.default || mod;
+    meta = JSON.parse(fs.readFileSync(path.join(TEXT_DIR, slug, '_meta.json'), 'utf8'));
   } catch {
-    return {};
+    // fără meta: niciun text
   }
-  return writeBillTexts(billPdfDir, path.join(TEXT_DIR, bill.slug), { pdfParse, cacheDir: path.join(ROOT_DIR, '.cache', 'ocr'), reread });
+  return fs.readdirSync(path.join(PDF_DIR, slug)).some((f) => /\.pdf$/i.test(f) && !meta[textName(f)]);
 }
 
 function addDays(iso, n) {
@@ -361,51 +455,31 @@ function sheetProblem(details, prev) {
   return null;
 }
 
-// ── Proiectele ieșite din consultare ──
-// Senatul le scoate din listă când primesc număr L, dar drumul lor abia începe: comisii, avize, raport, vot. Fișa se
-// recitește mai departe (senat.ro n-are limită de cereri): zilnic cât s-a mișcat ceva în ultima lună, apoi tot mai rar.
-// După un stadiu final, săptămânal încă două luni (reexaminări, corecturi), apoi deloc.
-const DAY_MS = 24 * 3_600_000;
-
-function rereadDue(b, now = Date.now()) {
-  if (!b.sheetUrl) return false;
-  const every = senatRereadDays(b, now);
-  // Rularea zilnică nu ajunge la fiecare proiect la aceeași oră: șase ore de joc, ca „zilnic” să nu devină „la două zile”.
-  return now - (b.syncedAt ? Date.parse(b.syncedAt) : 0) >= every * DAY_MS - 6 * 3_600_000;
+/** Recitește fișa unui proiect păstrat; ce vine din listă (termen, opinii) și datele noastre rămân cum erau. */
+async function rereadBill(b) {
+  const details = await parseBillSheet(b);
+  const problem = sheetProblem(details, b);
+  if (problem) throw new Error(problem);
+  const news = [
+    details.stage !== b.stage && `stadiu: ${details.stage}`,
+    details.senatNr && details.senatNr !== b.senatNr && `număr: ${details.senatNr}`,
+    details.timeline.length !== (b.timeline?.length ?? 0) && `${details.timeline.length - (b.timeline?.length ?? 0)} rânduri noi`,
+    details.pdfs.length !== (b.pdfs?.length ?? 0) && `${details.pdfs.length - (b.pdfs?.length ?? 0)} documente noi`,
+  ].filter(Boolean);
+  const next = { ...b, ...details, syncedAt: new Date().toISOString() };
+  await downloadPdfsAndExtractText(next, true, { texts: false });
+  return { next, news };
 }
 
-/** Recitește fișele proiectelor păstrate; ce vine din listă (termen, opinii) și datele noastre rămân cum erau. */
-async function rereadKept(kept) {
-  const due = kept.filter((b) => rereadDue(b));
-  if (!due.length) return;
-  console.log(`🔁 Recitesc ${due.length} din ${kept.length} fișe ale proiectelor ieșite din consultare.`);
-  let changed = 0;
-  let failed = 0;
-  for (const b of due) {
-    try {
-      const details = await parseBillSheet(b);
-      const problem = sheetProblem(details, b);
-      if (problem) throw new Error(problem);
-      const news = [
-        details.stage !== b.stage && `stadiu: ${details.stage}`,
-        details.senatNr && details.senatNr !== b.senatNr && `număr: ${details.senatNr}`,
-        details.timeline.length !== (b.timeline?.length ?? 0) && `${details.timeline.length - (b.timeline?.length ?? 0)} rânduri noi`,
-        details.pdfs.length !== (b.pdfs?.length ?? 0) && `${details.pdfs.length - (b.pdfs?.length ?? 0)} documente noi`,
-      ].filter(Boolean);
-      const next = { ...b, ...details, syncedAt: new Date().toISOString() };
-      await downloadPdfsAndExtractText(next, true);
-      Object.assign(b, next);
-      if (news.length) {
-        changed++;
-        console.log(`   ${b.id}: ${news.join(', ')}`);
-      }
-    } catch (err) {
-      failed++;
-      console.log(`   ${b.id}: EROARE: ${err.message} (păstrez datele anterioare)`);
-    }
-    await new Promise((r) => setTimeout(r, 1000));
-  }
-  console.log(`🔁 ${changed} fișe schimbate, ${due.length - changed - failed} la fel${failed ? `, ${failed} necitite` : ''}.`);
+/** Un proiect din lista în consultare: fișa, opiniile (cele necitite azi rămân cele de ieri) și PDF-urile. */
+async function fetchBill(item, prev) {
+  const details = await parseBillSheet(item);
+  const problem = sheetProblem(details, prev);
+  if (problem) throw new Error(problem);
+  const opinions = (await parsePublicOpinions(item)) ?? prev?.publicOpinions ?? [];
+  const fullBill = { ...item, ...details, publicOpinions: opinions, syncedAt: new Date().toISOString() };
+  await downloadPdfsAndExtractText(fullBill, true);
+  return fullBill;
 }
 
 // ── Proiecte recuperate după cod ──
@@ -457,81 +531,311 @@ async function restoreBills(pairs) {
   console.log(`\n🎉 Salvat ${previous.size} proiecte în ${BILLS_FILE}`);
 }
 
-async function main() {
-  const args = process.argv.slice(2);
-  if (args.includes('--restore')) return restoreBills(args.filter((a) => !a.startsWith('--')));
-  const downloadAllPdfs = args.includes('--download-pdfs');
-  const targetFilter = args.find((a) => !a.startsWith('--'));
+/** --texte: textele documentelor noi ale proiectelor recitite, din coada lăsată de recitiri. */
+async function readQueue(minutes) {
+  const queue = readTextsQueue();
+  const stats = await readQueuedTexts(queue, {
+    read: async (slug, reread) => {
+      if (!fs.existsSync(path.join(PDF_DIR, slug))) return;
+      await readTexts(slug, reread);
+    },
+    save: saveTextsQueue,
+    stop: () => clock.awakeMs() >= minutes * 60_000,
+  });
+  console.log(`✅ texte: ${JSON.stringify(stats)}`);
+}
 
+// ── VM-ul destraja ──
+
+const readJsonFile = (file, fallback = null) => {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return fallback;
+  }
+};
+const writeJson = (file, value) => writeFileAtomic(file, JSON.stringify(value, null, 2) + '\n');
+const saveBills = (all) => writeFileAtomic(BILLS_FILE, JSON.stringify(all, null, 2));
+const vmConfigured = () => !IS_VM && fs.existsSync(JUMP_FILE) && fs.existsSync(VM_KEY);
+
+/** ssh spre VM cu cheia restrânsă, prin gazda de salt; fără agent (1Password poate fi blocat). */
+function vmSsh() {
+  const jump = fs.readFileSync(JUMP_FILE, 'utf8').trim();
+  if (!/^[\w@.-]+$/.test(jump)) throw new Error(`.cache/agenda-vm nu e o gazdă: „${jump}”`);
+  return ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', '-o', 'ServerAliveInterval=15', '-o', 'IdentitiesOnly=yes', '-o', 'IdentityAgent=none', '-i', VM_KEY, '-J', jump];
+}
+
+function run(cmd, argv, { input = null, timeoutMs = 300_000 } = {}) {
+  return new Promise((resolve, reject) => {
+    const child = execFile(cmd, argv, { timeout: timeoutMs, maxBuffer: 8 * 1024 * 1024 }, (err, stdout, stderr) => {
+      if (err) reject(new Error(`${cmd}: ${shortError(stderr, err.message)}`));
+      else resolve(stdout);
+    });
+    // ssh închis înainte să citească tot (VM-ul nu răspunde): eroarea vine din codul de ieșire, nu din scriere.
+    child.stdin.on('error', () => {});
+    if (input != null) child.stdin.end(input);
+    else child.stdin.end();
+  });
+}
+
+/** Aduce `files` (relative la ~/senat-vm/data pe VM) în .cache/senat-vm; cu `list`, căile vin printr-un fișier. */
+async function vmPull(files, { list = false } = {}) {
+  fs.mkdirSync(VM_STAGE, { recursive: true });
+  const e = vmSsh().map((a) => (/\s/.test(a) ? `'${a}'` : a)).join(' ');
+  const base = ['-a', '--timeout=120', '--exclude=*.tmp', '-e', e];
+  if (!list) return run('rsync', [...base, ...files.map((f, i) => (i ? `:${f}` : `${VM_HOST}:${f}`)), `${VM_STAGE}/`]);
+  const listFile = path.join(VM_STAGE, '.de-adus');
+  fs.writeFileSync(listFile, files.join('\n') + '\n');
+  try {
+    // --ignore-missing-args: un PDF pe care nici VM-ul nu l-a putut descărca îl cere Mac-ul de la senat.ro.
+    return await run('rsync', [...base, '--ignore-missing-args', `--files-from=${listFile}`, `${VM_HOST}:.`, `${VM_STAGE}/`], { timeoutMs: 1_800_000 });
+  } finally {
+    fs.rmSync(listFile, { force: true });
+  }
+}
+
+/** Îi trimite VM-ului fișierul nostru: proiectele știute doar de Mac și citirile mai noi ale Mac-ului ajung și acolo. */
+async function vmPush() {
+  if (!vmConfigured() || !fs.existsSync(BILLS_FILE)) return;
+  try {
+    await run(vmSsh()[0], [...vmSsh().slice(1), VM_HOST, 'put-bills'], { input: fs.readFileSync(BILLS_FILE), timeoutMs: 120_000 });
+  } catch (err) {
+    console.log(`⚠️ Fișierul n-a ajuns pe VM (${err.message}); îl trimit la rularea următoare.`);
+  }
+}
+
+/** Rândul pentru rularea zilnică (scripts/straja-daily.mjs îl pune în rezumat) și data/senat-sursa.json pentru /admin. */
+function reportSource(source) {
+  writeJson(SOURCE_FILE, { day: todayBucharest(), at: new Date().toISOString(), ...source });
+  console.log(`📡 ${sourceLine(source)}`);
+  console.log(`✅ sursa: ${JSON.stringify({ from: source.from, listTime: source.listTime ?? null, why: source.why ?? null, vmConfigured: source.vmConfigured })}`);
+}
+
+/** status.json de pe VM, adus acum; aruncă dacă VM-ul nu răspunde. */
+async function pullVmStatus() {
+  fs.rmSync(path.join(VM_STAGE, 'status.json'), { force: true });
+  await vmPull(['status.json']);
+  return readJsonFile(path.join(VM_STAGE, 'status.json'));
+}
+
+/**
+ * Pasul Senatului din datele VM-ului, a cărui listă e de azi (`status`, adus de pullVmStatus). Întoarce { used: true, … }
+ * după ce a scris fișierul, sau { used: false, why } fără să fi schimbat nimic (Mac-ul citește atunci singur).
+ */
+async function syncFromVm(status) {
+  // Fișierul după stare: VM-ul scrie starea după fișier, deci fișierul adus acum e cel puțin la fel de nou.
+  try {
+    await vmPull(['senat-bills.json']);
+  } catch (err) {
+    return { used: false, why: `fișierul VM-ului n-a venit: ${err.message.slice(0, 160)}` };
+  }
+  const vmBills = readJsonFile(path.join(VM_STAGE, 'senat-bills.json'));
+  if (!Array.isArray(vmBills) || vmBills.length < 5) return { used: false, why: 'fișierul VM-ului e gol sau stricat' };
+
+  const macBills = readJsonFile(BILLS_FILE, []);
+  const macHad = new Set(macBills.map((b) => b.id));
+  const { bills, fromVm, macOnly } = mergeBills(vmBills, macBills);
+  const byId = new Map(bills.map((b) => [b.id, b]));
+  const listIds = (status.listIds ?? []).filter((id) => byId.has(id));
+  const inList = new Set(listIds);
+  console.log(
+    `📥 De pe VM (lista din ${bucharestTime(status.listAt)}, ${status.listCount} proiecte în consultare): ` +
+      `${fromVm.length} proiecte noi sau mai noi${macOnly.length ? `, ${macOnly.length} știute doar de Mac` : ''}.`,
+  );
+
+  // Un proiect nou pentru Mac intră în fișier abia după ce are PDF-urile (și, în consultare, textul), ca la citirea de pe
+  // Mac: oprit la jumătate, pasul nu lasă proiecte fără documente pentru analizele de după.
+  const pending = new Set(fromVm.filter((id) => !macHad.has(id)));
+  const save = () => saveBills(bills.filter((b) => !pending.has(b.id)));
+  save();
+
+  // PDF-urile care lipsesc pe Mac, într-o singură cerere; ce nu are nici VM-ul se cere de la senat.ro mai jos.
+  const exists = (slug, name) => fs.existsSync(path.join(PDF_DIR, slug, name));
+  const want = neededPdfs(bills, [...fromVm, ...listIds], exists);
+  const pulled = new Map();
+  if (want.length) {
+    try {
+      await vmPull(want, { list: true });
+    } catch (err) {
+      console.log(`⚠️ PDF-urile de pe VM n-au venit toate (${err.message}); le cer de la senat.ro.`);
+    }
+    for (const rel of want) {
+      const from = path.join(VM_STAGE, rel);
+      if (!fs.existsSync(from)) continue;
+      const [, slug, name] = rel.split('/');
+      fs.mkdirSync(path.join(PDF_DIR, slug), { recursive: true });
+      fs.renameSync(from, path.join(PDF_DIR, slug, name));
+      pulled.set(slug, (pulled.get(slug) ?? 0) + 1);
+    }
+    console.log(`📥 ${[...pulled.values()].reduce((a, n) => a + n, 0)} din ${want.length} PDF-uri noi aduse de pe VM.`);
+  }
+
+  // Proiectele din consultare acum: textul se citește azi, pentru analize (doar ce lipsește; restul e deja citit).
+  for (const id of listIds) {
+    const b = byId.get(id);
+    process.stdout.write(`📄 ${id}: `);
+    try {
+      await downloadPdfsAndExtractText(b, true, { texts: true, pulled: pulled.get(b.slug) ?? 0 });
+      console.log(`OK (${b.pdfs?.length ?? 0} PDF-uri)`);
+    } catch (err) {
+      console.log(`EROARE la texte: ${err.message}`);
+    }
+    pending.delete(id);
+    save();
+  }
+  // Celelalte, aduse de VM din recitiri: PDF-urile noi intră în coada lui --texte (pasul următor).
+  for (const id of fromVm.filter((x) => !inList.has(x))) {
+    const b = byId.get(id);
+    try {
+      await downloadPdfsAndExtractText(b, true, { texts: false, pulled: pulled.get(b.slug) ?? 0 });
+    } catch (err) {
+      console.log(`⚠️ ${id}: ${err.message}`);
+    }
+    pending.delete(id);
+  }
+  save();
+
+  // Proiectele noi din lista de azi pe care VM-ul nu le-a putut citi: Mac-ul încearcă singur, o dată.
+  for (const item of status.failedNew ?? []) {
+    if (byId.has(item.id) || !item.sheetUrl?.startsWith(SENAT_BASE)) continue;
+    process.stdout.write(`🔍 ${item.id} (necitit de VM): `);
+    try {
+      const bill = await fetchBill(item, undefined);
+      bills.push(bill);
+      byId.set(bill.id, bill);
+      save();
+      console.log('OK');
+    } catch (err) {
+      console.log(`EROARE: ${err.message} (îl reiau la rularea următoare)`);
+    }
+  }
+
+  // Lista în consultare e întreagă, din ziua VM-ului: alertele de azi o pot folosi (straja-digest.mjs).
+  fs.mkdirSync(path.dirname(SYNC_DAY_FILE), { recursive: true });
+  writeFileAtomic(SYNC_DAY_FILE, status.listDay + '\n');
+  return { used: true, fromVm: fromVm.length, pdfs: [...pulled.values()].reduce((a, n) => a + n, 0) };
+}
+
+/** Pe VM: ce i-a trimis Mac-ul (put-bills) se unește cu fișierul VM-ului înainte de citire, o singură dată. */
+function adoptMacBills(previous) {
+  const mac = readJsonFile(VM_INBOX);
+  if (!Array.isArray(mac)) return previous;
+  const { bills, macOnly } = mergeBills(previous, mac.filter((b) => b?.id && b.slug && b.consultationDeadline));
+  fs.renameSync(VM_INBOX, `${VM_INBOX}.folosit`);
+  console.log(`📨 Fișierul Mac-ului: ${mac.length} proiecte${macOnly.length ? `, ${macOnly.length} noi pentru VM` : ''}.`);
+  return bills;
+}
+
+/** Pe VM: rularea întreagă, cu status.json scris după listă și la sfârșit (și la o eroare). */
+async function syncOnVm() {
+  const startedAt = new Date().toISOString();
+  const today = todayBucharest();
+  // Ce știm din rulările de azi rămâne (o rulare de la 12:30 căzută nu șterge lista de la 07:30).
+  const before = readJsonFile(VM_STATUS_FILE, {});
+  let status = { ...(before.listDay === today ? before : {}), startedAt, finishedAt: null, ok: null, error: null };
+  const writeStatus = (patch) => {
+    status = { ...status, ...patch };
+    writeJson(VM_STATUS_FILE, status);
+  };
+  writeStatus({});
+  try {
+    const list = await parseConsultationList();
+    if (list.length < 5) throw new Error(`Lista Senatului are doar ${list.length} proiecte; formatul s-a schimbat?`);
+    const previous = adoptMacBills(readJsonFile(BILLS_FILE, []));
+    const failed = [];
+    const { bills, reread } = await syncBills({
+      list,
+      previous,
+      fetchBill: async (item, prev) => {
+        try {
+          return await fetchBill(item, prev);
+        } catch (err) {
+          failed.push({ item, isNew: !prev, error: err.message });
+          throw err;
+        }
+      },
+      reread: rereadBill,
+      save: saveBills,
+      onListSaved: () =>
+        writeStatus({
+          listDay: today,
+          listAt: new Date().toISOString(),
+          listCount: list.length,
+          listIds: list.map((i) => i.id),
+          failedNew: failed.filter((f) => f.isNew).map((f) => f.item),
+          failedCount: failed.length,
+        }),
+      today,
+      rereadStop: () => clock.awakeMs() >= opt('recitiri-minute', REREAD_MINUTES) * 60_000,
+    });
+    writeStatus({
+      finishedAt: new Date().toISOString(),
+      ok: true,
+      bills: bills.length,
+      pdfsDownloaded: pdfsAdded,
+      reread,
+      durationSec: Math.round((Date.now() - Date.parse(startedAt)) / 1000),
+    });
+    console.log(`\n🎉 Salvat ${bills.length} proiecte, ${pdfsAdded} PDF-uri noi.`);
+  } catch (err) {
+    writeStatus({ finishedAt: new Date().toISOString(), ok: false, error: String(err.message ?? err).slice(0, 300), pdfsDownloaded: pdfsAdded });
+    throw err;
+  }
+}
+
+const opt = (name, def) => Number(ARGS.find((a) => a.startsWith(`--${name}=`))?.split('=')[1] ?? def);
+
+/** Citirea de pe Mac, ca înainte de VM: lista, fișele, recitirile, PDF-urile și textul lor. */
+async function syncOnMac(targetFilter) {
   const list = await parseConsultationList();
   // O listă aproape goală înseamnă o pagină stricată, nu proiecte închise: nu marcăm nimic pe baza ei.
   if (list.length < 5) throw new Error(`Lista Senatului are doar ${list.length} proiecte; formatul s-a schimbat?`);
-  const enriched = [];
   // Rulează nesupravegheat în fiecare dimineață: nu pierdem niciodată ce aveam deja.
   // Proiectele scoase din lista Senatului rămân (consultare încheiată), iar o fișă care nu se
-  // încarcă azi își păstrează datele de ieri.
-  const previous = new Map(
-    (fs.existsSync(BILLS_FILE) ? JSON.parse(fs.readFileSync(BILLS_FILE, 'utf8')) : []).map((b) => [b.id, b]),
-  );
+  // încarcă azi își păstrează datele de ieri. Fișierul se scrie după fiecare proiect (lib/senat-sync.mjs).
+  const previous = readJsonFile(BILLS_FILE, []);
+  const { bills } = await syncBills({
+    list,
+    previous,
+    targetFilter,
+    fetchBill,
+    reread: rereadBill,
+    save: saveBills,
+    onListSaved: () => {
+      // Lista întreagă e citită și salvată: alertele de azi o pot folosi, oricât ar ține recitirile.
+      fs.mkdirSync(path.dirname(SYNC_DAY_FILE), { recursive: true });
+      writeFileAtomic(SYNC_DAY_FILE, todayBucharest() + '\n');
+      console.log(`💾 Lista în consultare e salvată în ${BILLS_FILE}`);
+    },
+    today: todayBucharest(),
+    rereadStop: () => clock.awakeMs() >= opt('recitiri-minute', REREAD_MINUTES) * 60_000,
+  });
+  console.log(`\n🎉 Salvat ${bills.length} proiecte în ${BILLS_FILE}`);
+}
 
-  for (let i = 0; i < list.length; i++) {
-    const item = list[i];
-    if (targetFilter && !item.id.toLowerCase().includes(targetFilter.toLowerCase()) && !item.slug.includes(targetFilter.toLowerCase())) {
-      continue;
-    }
-    process.stdout.write(`🔍 [${i + 1}/${list.length}] Se extrage fișa pentru ${item.id}... `);
-    try {
-      const details = await parseBillSheet(item);
-      const problem = sheetProblem(details, previous.get(item.id));
-      if (problem) throw new Error(problem);
-      // Opiniile necitite azi rămân cele de ieri.
-      const opinions = (await parsePublicOpinions(item)) ?? previous.get(item.id)?.publicOpinions ?? [];
-      const fullBill = {
-        ...item,
-        ...details,
-        publicOpinions: opinions,
-        syncedAt: new Date().toISOString(),
-      };
-      await downloadPdfsAndExtractText(fullBill, true);
-      enriched.push(fullBill);
-      console.log(`OK (${details.initiators.length} inițiatori, ${details.pdfs.length} PDF-uri, ${opinions.length} opinii)`);
-    } catch (err) {
-      // Un proiect nou fără fișă n-are inițiatori, documente sau parcurs: nu-l publicăm pe jumătate, îl luăm la rularea următoare.
-      console.log(`EROARE: ${err.message}${previous.has(item.id) ? ' (păstrez datele anterioare)' : ' (proiect nou; îl reiau la rularea următoare)'}`);
-      if (previous.has(item.id)) enriched.push(previous.get(item.id));
-    }
+async function main() {
+  if (ARGS.includes('--restore')) {
+    await restoreBills(ARGS.filter((a) => !a.startsWith('--')));
+    return vmPush();
   }
+  if (ARGS.includes('--texte')) return readQueue(opt('minute', TEXTS_MINUTES));
+  if (IS_VM) return syncOnVm();
+  const targetFilter = ARGS.find((a) => !a.startsWith('--'));
+  if (targetFilter) return syncOnMac(targetFilter);
 
-  if (!targetFilter) {
-    const seen = new Set(enriched.map((b) => b.id));
-    const kept = [...previous.values()].filter((b) => !seen.has(b.id));
-    if (kept.length) console.log(`📁 Păstrez ${kept.length} proiecte care nu mai sunt în lista Senatului.`);
-    // Senatul scoate un proiect din consultare când îi dă număr L (sau îl trece „pt. informare”), uneori cu săptămâni
-    // înainte de termenul afișat. Lista e o interogare pe starea proiectului, deci o singură citire validă ajunge.
-    // Păstrăm termenul anunțat și mutăm termenul efectiv în ziua dinainte, ca site-ul să-l arate închis.
-    // Termenele Senatului sunt „ZZ-LL-AAAA”; leftListAt e ISO.
-    const today = todayBucharest();
-    const iso = (ddmmyyyy) => ddmmyyyy.split('-').reverse().join('-');
-    for (const b of kept) {
-      if (b.leftListAt || iso(b.consultationDeadline) <= today) continue;
-      const closed = addDays(today, -1).split('-').reverse().join('-');
-      Object.assign(b, { leftListAt: today, announcedDeadline: b.consultationDeadline, consultationDeadline: closed });
-      console.log(`🔒 ${b.id} a ieșit din consultare pe ${today}, înainte de termenul anunțat (${b.announcedDeadline}).`);
-    }
-    await rereadKept(kept);
-    enriched.push(...kept);
-  } else {
-    // Cu filtru actualizăm doar proiectele cerute, restul rămân neatinse.
-    for (const b of enriched) previous.set(b.id, b);
-    enriched.splice(0, enriched.length, ...previous.values());
-  }
-
-  writeFileAtomic(BILLS_FILE, JSON.stringify(enriched, null, 2));
-  if (!targetFilter) {
-    fs.mkdirSync(path.dirname(SYNC_DAY_FILE), { recursive: true });
-    writeFileAtomic(SYNC_DAY_FILE, todayBucharest() + '\n');
-  }
-  console.log(`\n🎉 Salvat ${enriched.length} proiecte în ${BILLS_FILE}`);
+  const source = await senatStep({
+    vmConfigured: vmConfigured() && !ARGS.includes('--fara-vm'),
+    today: todayBucharest(),
+    pullStatus: pullVmStatus,
+    fromVm: syncFromVm,
+    fromMac: async (why) => {
+      if (why) console.log(`📡 ${why}: citesc Senatul de pe Mac.`);
+      await syncOnMac(null);
+    },
+  });
+  if (!source.vmConfigured && ARGS.includes('--fara-vm')) source.why = 'cu --fara-vm';
+  reportSource(source);
+  await vmPush();
 }
 
 main().catch((err) => {

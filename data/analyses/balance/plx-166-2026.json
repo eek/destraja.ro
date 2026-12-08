@@ -1,139 +1,111 @@
 {
   "slug": "plx-166-2026",
   "billId": "Pl-x 166/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:02:05.744Z",
-  "inputHash": "3cf162c89d3d",
-  "riskScore": 6.3,
-  "summary": "O problemă reală (citrice de procesare vândute ca fructe de calitate), tratată cu prevederi excesive și neclare în aproape toate articolele importante.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T15:21:58.533Z",
+  "inputHash": "8915e156808c",
+  "riskScore": 6.7,
+  "input": {
+    "textChars": 3511,
+    "memoChars": 5040,
+    "baseline": "no-acts"
+  },
+  "summary": "Un proiect cu măsuri utile de informare, dar cu probleme majore în etichetare, restricțiile comerciale și regimul sancțiunilor, care cer revizuirea mai multor articole.",
   "good": [
     {
-      "text": "Interzice vânzarea pentru consum a citricelor aduse inițial pentru procesare sau industrie. Atacă direct abuzul semnalat în expunerea de motive.",
-      "article": "art. 5",
-      "quote": "Este interzisă schimbarea destinației comerciale a citricelor care au fost introduse pe teritoriul României cu destinația inițială de procesare, utilizare industrială sau alte utilizări non-alimentare",
-      "weight": 2
+      "text": "Afișarea clară a categoriei reale de calitate și a dimensiunii ajută cumpărătorul să compare produsele și să înțeleagă ce cumpără.",
+      "article": "art. 3 alin. (1) lit. a) și b)",
+      "quote": "etichetare distinctă, clară și vizibilă, care va cuprinde în mod obligatoriu:\n\na) categoria reală de calitate;\n\nb) calibru sau dimensiune;",
+      "weight": 3
     },
     {
-      "text": "Sancționează explicit vânzarea citricelor de calitate slabă drept produse superioare. Este o faptă clară de înșelare, deși e deja interzisă de regulile generale.",
+      "text": "Sancționarea vânzării citricelor inferioare drept produse de calitate superioară oferă un instrument concret împotriva înșelării cumpărătorilor.",
       "article": "art. 7 alin. (2) lit. a)",
-      "quote": "comercializarea citricelor sub standard ca produse de calitate superioară",
+      "quote": "a) comercializarea citricelor sub standard ca produse de calitate superioară;",
       "weight": 2
     },
     {
-      "text": "Cere afișarea vizibilă a categoriei reale și a calibrului, ceea ce ajută cumpărătorul să compare. Efectul e mic, pentru că dreptul UE cere deja mare parte din aceste informații.",
-      "article": "art. 3 alin. (1) lit. a)–b)",
-      "quote": "li se aplică o etichetare distinctă, clară și vizibilă, care va cuprinde în mod obligatoriu:",
-      "weight": 1
+      "text": "Interdicția redirecționării către consum a citricelor destinate utilizărilor nealimentare poate împiedica ajungerea la cumpărător a unor loturi nepotrivite alimentației.",
+      "article": "art. 5",
+      "quote": "utilizare industrială sau alte utilizări non-alimentare, în scopul comercializării acestora pentru consum uman.",
+      "weight": 2
     },
     {
-      "text": "Controlul revine instituțiilor existente (ANPC și ANSVSA), fără structuri sau cheltuieli publice noi.",
+      "text": "Desemnarea ANPC și ANSVSA identifică autoritățile responsabile de control și permite aplicarea legii prin structuri existente, în limitele competențelor lor.",
       "article": "art. 7 alin. (1)",
-      "quote": "Controlul respectării prezentei legi se realizează de către Autoritatea Națională pentru Protecția Consumatorilor",
+      "quote": "Controlul respectării prezentei legi se realizează de către Autoritatea Națională pentru Protecția Consumatorilor și Autoritatea Națională Sanitară Veterinară și pentru Siguranța Alimentelor, în limitele competențelor legale.",
+      "weight": 2
+    },
+    {
+      "text": "Delimitarea și semnalizarea distinctă pot reduce confuzia între categorii, dacă sunt aplicate proporțional cu spațiul disponibil.",
+      "article": "art. 4 alin. (2)",
+      "quote": "se expun în spații delimitate și semnalizate distinct, astfel încât consumatorul să poată face o alegere informată.",
       "weight": 1
     },
     {
-      "text": "Lasă 90 de zile până la intrarea în vigoare, ca magazinele să se poată adapta.",
+      "text": "Termenul de 90 de zile oferă comercianților și autorităților timp pentru pregătirea etichetelor, organizarea spațiilor și adaptarea controalelor.",
       "article": "art. 8",
-      "quote": "Prezenta lege intră în vigoare la 90 de zile de la data publicării în Monitorul Oficial",
-      "weight": 1
-    },
-    {
-      "text": "Afirmă că legea nu modifică standardele UE. Formularea poate ajuta la o interpretare restrânsă, compatibilă cu dreptul european.",
-      "article": "art. 2 alin. (2)",
-      "quote": "Prezenta lege nu aduce atingere standardelor de comercializare stabilite la nivelul Uniunii Europene, reglementând exclusiv obligațiile de informare și prezentare a produselor",
+      "quote": "Prezenta lege intră în vigoare la 90 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Pragul „sub categoria I” cuprinde și categoria a II-a, permisă legal de UE. Textul obligă eticheta „produs sub standardul comercial uzual” pe fructe conforme, adică o informare falsă.",
-      "article": "art. 3 alin. (1) lit. c)",
-      "quote": "Citricelor care nu îndeplinesc standardele de calibru sau calitate corespunzătoare categoriei I li se aplică o etichetare distinctă",
+      "text": "Eticheta obligatorie prezintă inclusiv Categoria II, admisă de standardele UE, ca fiind sub standardul uzual. Poate dezinforma cumpărătorii, stigmatiza fructele conforme și îngreuna comercializarea lor.",
+      "article": "art. 3 alin. (1) lit. c) și alin. (2)",
+      "quote": "c) mențiunea „produs sub standardul comercial uzual”.\n\n(2) Comercializarea citricelor fără respectarea obligațiilor de etichetare prevăzute la alin. (1) este interzisă.",
       "weight": 3
     },
     {
-      "text": "Cere separarea fizică de categoria I fără să definească „zona comercială” (raft, stand sau raion). Pentru magazine mici și tarabe e greu de aplicat și poate scoate de la vânzare citricele ieftine.",
-      "article": "art. 4 alin. (1)–(2)",
-      "quote": "le este interzisă expunerea la același raft sau în aceeași zonă comercială cu produsele încadrate la categoria I sau Extra",
-      "weight": 3
-    },
-    {
-      "text": "Importatorul și comerciantul răspund solidar, iar comerciantul nu se poate apăra cu actele furnizorului. Rezultă amendă fără vină proprie, contrar caracterului personal al sancțiunii.",
-      "article": "art. 6 alin. (1)–(2)",
+      "text": "Obligația solidară și excluderea apărării prin actele furnizorului creează riscul sancționării pentru greșeala altuia. Textul nu delimitează culpa fiecăruia, dar nici nu instituie expres răspunderea fără vinovăție.",
+      "article": "art. 6 alin. (1) și (2), raportat la art. 7",
       "quote": "Respectarea dispozițiilor prezentei legi revine în mod solidar importatorului și comerciantului care pune produsul la dispoziția consumatorului final.",
       "weight": 3
     },
     {
-      "text": "Amenzile de 50.000–500.000 lei sunt „raportate la cifra de afaceri” fără niciun procent sau criteriu. Controlorul are astfel o marjă largă și arbitrară.",
+      "text": "Amenda de 50.000–500.000 lei are același minim pentru tarabă și hipermarket. Raportarea la cifra de afaceri nu are mecanism ori perioadă de referință, creând risc de disproporție și aplicare inegală.",
       "article": "art. 7 alin. (2)",
       "quote": "Constituie contravenție și se sancționează cu amendă de la 50.000 lei la 500.000 lei, raportată la cifra de afaceri, următoarele fapte:",
       "weight": 3
     },
     {
-      "text": "O etichetă greșită se pedepsește la fel ca frauda deliberată, cu minimum 50.000 lei. Suma e disproporționată și poate închide un magazin mic.",
-      "article": "art. 7 alin. (2) lit. a)–d)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Suspendarea poate viza toate fructele, nu doar citricele. Durata, autoritatea care decide și sensul cuvântului „repetare” nu sunt precizate.",
+      "text": "Suspendarea poate opri vânzarea tuturor fructelor, inclusiv a celor conforme. Lipsesc durata maximă și condițiile ori intervalul «repetării», lăsând autorităților o marjă excesivă de apreciere.",
       "article": "art. 7 alin. (3)",
       "quote": "În cazul repetării contravențiilor, se poate dispune suspendarea temporară a activității de comercializare a fructelor.",
+      "weight": 3
+    },
+    {
+      "text": "Interdicția aceleiași «zone comerciale» nu precizează distanța sau delimitarea necesară. Poate impune costuri disproporționate magazinelor mici și le poate determina să retragă citricele mai ieftine.",
+      "article": "art. 4 alin. (1) și (2)",
+      "quote": "le este interzisă expunerea la același raft sau în aceeași zonă comercială cu produsele încadrate la categoria I sau Extra.",
       "weight": 2
     },
     {
-      "text": "Eticheta stigmatizantă și separarea la raft lovesc mai ales citricele aduse din alte state UE. Pot fi socotite obstacol la libera circulație, iar proiectul nu prevede notificarea Comisiei.",
-      "article": "art. 3–4",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Textul tratează calibrul ca semn de calitate și ignoră toleranțele pe lot din normele UE. Câteva fructe mai mici dintr-un lot conform ar putea atrage eticheta și separarea.",
-      "article": "art. 3 alin. (1), art. 4 alin. (1)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Termenul „importator” nu e definit pentru marfa adusă din alte state UE, unde nu există import propriu-zis. Nu e clar cine răspunde.",
-      "article": "art. 6 alin. (1)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Proiectul trimite la Regulamentul 543/2011, abrogat și înlocuit de Regulamentele (UE) 2023/2429 și 2023/2430, aplicabile din 2025. Este o greșeală de tehnică legislativă.",
-      "article": "art. 2 alin. (1)",
-      "quote": "cu respectarea standardelor de comercializare stabilite prin legislația Uniunii Europene, în special Regulamentul (UE) nr. 543/2011.",
-      "weight": 1
-    },
-    {
-      "text": "Nu se spune cum se dovedește „destinația inițială” de procesare. Poate fi blocată și vânzarea legală a unor fructe care, verificate, îndeplinesc standardele de consum.",
+      "text": "Destinația inițială blochează vânzarea fără o cale de reevaluare a conformității, inclusiv pentru loturi destinate procesării alimentare. Regula vizează doar fructele aduse în țară și poate provoca risipă.",
       "article": "art. 5",
-      "quote": null,
-      "weight": 1
+      "quote": "Este interzisă schimbarea destinației comerciale a citricelor care au fost introduse pe teritoriul României cu destinația inițială de procesare, utilizare industrială sau alte utilizări non-alimentare",
+      "weight": 2
     },
     {
-      "text": "Termenii „sub standard” și „calitate superioară” nu sunt definiți. Nu e clar, de exemplu, dacă vânzarea categoriei a II-a la preț mare constituie contravenție.",
-      "article": "art. 7 alin. (2) lit. a)",
-      "quote": null,
-      "weight": 1
+      "text": "Trimiterea la Regulamentul 543/2011 este depășită față de cadrul aplicabil din 2025, cu Regulamentele 2023/2429 și 2023/2430. Clauza de respectare a dreptului UE nu corectează obligațiile naționale incompatibile.",
+      "article": "art. 2, raportat la art. 3–5",
+      "quote": "Comercializarea citricelor destinate consumului uman se realizează cu respectarea standardelor de comercializare stabilite prin legislația Uniunii Europene, în special Regulamentul (UE) nr. 543/2011.",
+      "weight": 2
     },
     {
-      "text": "Categoria și originea trebuie deja afișate conform dreptului UE, iar înșelarea e deja interzisă de Legea 363/2007. „Vidul legislativ” invocat este exagerat.",
-      "article": "art. 3 alin. (1) lit. a)–b)",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Expunerea de motive susține că nu există efecte asupra concurenței, fără nicio analiză. Costurile separării și amenzile mari apasă mai ales pe magazinele mici.",
-      "article": "expunerea de motive, pct. V",
-      "quote": null,
-      "weight": 1
+      "text": "Proiectul amestecă dimensiunea cu categoria de calitate și nu definește «sub standard» ori «calitate superioară». Devine neclar ce loturi trebuie etichetate, separate sau pot atrage amenzi.",
+      "article": "art. 3 alin. (1), art. 4 alin. (1) și art. 7 alin. (2) lit. a)",
+      "quote": "Citricelor care nu îndeplinesc standardele de calibru sau calitate corespunzătoare categoriei I li se aplică o etichetare distinctă, clară și vizibilă",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 12,
-    "verified": 12
+    "checked": 14,
+    "verified": 14,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

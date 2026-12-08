@@ -1,37 +1,45 @@
 {
   "slug": "plx-84-2026",
   "billId": "PL-x 84/2026",
-  "updatedAt": "2026-10-29T12:32:55.264Z",
+  "updatedAt": "2026-12-02T12:24:36.441Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L492FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Firmele pot plăti angajaților tratamente de fertilitate fără impozit, iar cele „prietenoase cu familia” deduc mai mult",
-      "summaryTlDr": "Măsura e utilă și costă puțin statul: angajatorul poate plăti tratamente de infertilitate fără impozit și contribuții, ca la ajutorul de naștere. Textul e însă scris neglijent: Art. II trimite la alt punct decât cel corect, nu e clar dacă plafonul de 7% se adaugă celui de 5%, iar certificarea MMFTSS e lăsată în întregime pe seama unui ordin.",
+      "plainTitle": "Firmele pot plăti angajaților tratamente de fertilitate fără impozit, iar cele „prietenoase cu familia” primesc o deducere mai mare",
+      "summaryTlDr": "Măsură pro-natalitate utilă și ieftină, dar scrisă în grabă. Art. II trimite la alt punct decât cel corect, data de intrare în vigoare nu mai poate fi respectată, iar plafonul de 7% nu spune dacă înlocuiește plafonul de 5% sau se adaugă lui. Riscul e mic, iar problemele se pot repara ușor în comisie.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/80/4/se79.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
-      "riskLevel": "green",
-      "plainTitle": "Firmele pot plăti angajaților tratamente de fertilitate fără impozit, iar angajatorii „prietenoși cu familia” deduc mai mult",
-      "summaryTlDr": "Este o lege utilă, cu impact bugetar modest. Clarifică faptul că sprijinul dat de firme pentru tratamente de infertilitate nu se impozitează și încurajează politicile favorabile familiei. Textul are însă greșeli de redactare care trebuie corectate în comisie: o trimitere greșită în Art. II, un plafon de 7% ambiguu și o dată de intrare în vigoare care nu mai poate fi respectată.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Firmele pot plăti angajaților tratamente de fertilitate fără impozit, iar angajatorii „prietenoși cu familia” pot deduce mai multe cheltuieli sociale",
+      "summaryTlDr": "Proiectul este util și are riscuri mici: scutește de impozit și CAS ajutoarele pentru fertilitate date angajaților și crește la 7% plafonul de deducere pentru firmele certificate. Textul are însă câteva scăpări de redactare: nu spune dacă plafonul de 7% se cumulează cu cel de 5%, trimite la un articol greșit și lasă aproape toate regulile certificării pe seama unui ordin de ministru.",
       "scores": {
-        "agy": 3,
+        "agy": 5,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,67 +47,77 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit forma inițiatorului, fără nicio schimbare de fond",
-      "summary": "Senatul nu a modificat nimic: proiectul se consideră adoptat tacit, în forma inițială. Rămân aceleași probleme: trimiterea greșită din Art. II, plafonul de 7% neclar față de cel de 5% și certificarea lăsată unui ordin.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără nicio schimbare de fond",
+      "summary": "Textul articolelor a rămas neschimbat. Diferă doar antetul, formula de adoptare tacită de către Senat și semnăturile. Problemele inițiale rămân toate: scutiri fără plafon, plafonul de 7% neclar și trimiterea greșită din Art. II.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Nu e clar dacă plafonul de 7% înlocuiește sau se adaugă celui de 5%",
-            "major": true,
-            "article": "art. I pct. 2 (art. 25 alin. (3) lit. b¹))"
-          },
-          {
-            "text": "Criteriile, durata, retragerea și contestarea certificării sunt lăsate integral unui ordin al Ministerului Muncii",
-            "major": true,
-            "article": "art. I pct. 2 (art. 25 alin. (3) lit. b¹))"
-          },
-          {
-            "text": "Ajutorul de natalitate e scutit fără plafon individual; administratorul și-l poate acorda singur",
+            "text": "Ajutorul pentru natalitate e scutit de impozit, CAS și CASS fără plafon pe persoană",
             "major": true,
             "article": "art. I pct. 1, 3 și 4"
           },
           {
-            "text": "Tratamentele făcute partenerei salariatului ar putea să nu fie acoperite",
+            "text": "Ajutorul pentru natalitate nu cere facturi sau alte documente justificative",
             "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (3) lit. b) pct. 1¹)"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Art. II trimite greșit la pct. 3, deci ordinul de certificare nu are termen",
+            "text": "Neclar dacă plafonul de 7% înlocuiește plafonul de 5% sau se adaugă lui",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Plafonul de 7% acoperă toate cheltuielile sociale, inclusiv cadouri și excursii",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Criteriile și procedura certificării sunt lăsate integral în instrucțiunile ministerului",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Lipsesc registrul public, termenul de soluționare și calea de contestare a certificării",
+            "major": false,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Nu se reglementează obținerea sau pierderea certificării în cursul anului fiscal",
+            "major": false,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Art. II trimite greșit la pct. 3 în loc de pct. 2",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Neclar cum se deduce dacă certificarea e obținută sau pierdută în cursul anului",
+            "text": "Greșeala „dispositive medicale” înlocuiește termenul corect din legea în vigoare",
             "major": false,
-            "article": "art. I pct. 2 (art. 25 alin. (3) lit. b¹))"
-          },
-          {
-            "text": "Finanțele și ANAF nu au rol; lipsesc registrul public și verificarea la control",
-            "major": false,
-            "article": "art. I pct. 2 (art. 25 alin. (3) lit. b¹))"
+            "article": "art. I pct. 3 și 4"
           }
         ],
         "good": [
           {
-            "text": "Ajutoarele pentru tratamente de fertilitate, inclusiv ale persoanelor singure, devin cheltuieli sociale deductibile",
+            "text": "Sprijin fiscal pentru costurile medicamentelor și procedurilor de fertilitate",
             "major": true,
-            "article": "art. I pct. 1 (art. 25 alin. (3) lit. b) pct. 1¹)"
+            "article": "art. I pct. 1"
           },
           {
-            "text": "Ajutoarele pentru creșterea natalității devin neimpozabile și scutite de contribuții sociale",
+            "text": "Stimulent fiscal pentru angajatorii care susțin echilibrul dintre familie și muncă",
             "major": true,
-            "article": "art. I pct. 3 și 4 (art. 76 alin. (4) lit. a), art. 142 lit. b))"
+            "article": "art. I pct. 2"
           },
           {
-            "text": "Angajatorii certificați favorabili familiei pot deduce cheltuieli sociale de până la 7%",
-            "major": true,
-            "article": "art. I pct. 2 (art. 25 alin. (3) lit. b¹))"
-          },
-          {
-            "text": "Ajutorul cere recomandarea unui medic specialist, ceea ce limitează abuzurile",
+            "text": "Ajutorul pentru natalitate cere recomandarea unui medic specialist",
             "major": false,
-            "article": "art. I pct. 1 (art. 25 alin. (3) lit. b) pct. 1¹)"
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Pentru firmă, ajutorul pentru natalitate intră în plafonul de deductibilitate existent",
+            "major": false,
+            "article": "art. I pct. 1"
           },
           {
             "text": "Intrarea în vigoare la 1 ianuarie 2027 lasă timp de pregătire",
@@ -110,13 +128,19 @@
         "partial": false
       },
       "diff": {
-        "added": 11,
-        "removed": 8,
-        "same": 0.52
+        "added": 9,
+        "removed": 6,
+        "same": 0.67
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:31:49.657Z"
+      "schema": 4,
+      "basis": {
+        "a": "48378333b96f2185",
+        "b": "4d8901c11cc0ce84",
+        "findings": "9069c9faf55f24de",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:24:36.441Z"
     }
   ]
 }

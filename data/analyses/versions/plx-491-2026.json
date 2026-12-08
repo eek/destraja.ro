@@ -1,37 +1,45 @@
 {
   "slug": "plx-491-2026",
   "billId": "PL-x 491/2026",
-  "updatedAt": "2026-10-29T12:50:36.987Z",
+  "updatedAt": "2026-11-30T21:32:51.612Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L239FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "1% din taxele pe jocurile de noroc, pentru prevenirea și tratarea dependenței",
-      "summaryTlDr": "Idee utilă, care nu crește taxele: mută 1% din taxele deja plătite de operatorii de jocuri de noroc într-un fond pentru prevenția și tratarea dependenței. Textul e însă subțire. Nu spune cine acreditează beneficiarii și nu cere raportarea banilor. În plus, pune fondul pe mâna autorității care supraveghează industria, nu a unui organism cu competențe medicale.",
+      "plainTitle": "1% din taxele pe jocurile de noroc, pentru tratarea dependenței",
+      "summaryTlDr": "Ideea e utilă și nu costă nimic în plus pentru operatori: 1% din taxele deja plătite pe jocurile de noroc ar merge la prevenirea și tratarea dependenței, fără taxe noi. Problema e execuția: proiectul nu spune cum ajung banii la ONJN, cine acreditează beneficiarii și cine verifică rezultatele.",
       "scores": {
-        "agy": 4,
+        "agy": 5,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/90/1/se550.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "1% din taxele pe jocuri de noroc pentru tratarea dependenței",
-      "summaryTlDr": "Măsura e bine intenționată și nu aduce costuri noi pentru operatori: mută 1% din taxele existente spre prevenirea și tratarea dependenței de jocuri. Problemele țin de execuție, pentru că textul nu spune cine acreditează beneficiarii, cum se împart banii și cine verifică rezultatele.",
+      "plainTitle": "1% din taxele pe jocurile de noroc merge la tratarea dependenței de jocuri",
+      "summaryTlDr": "Este o măsură socială utilă, care nu aduce taxe noi: mută 1 punct procentual din taxele existente de la bugetul de stat într-un fond pentru prevenirea și tratarea dependenței. Problema e de redactare. Nu spune cine declară și virează banii și lasă ONJN, autoritatea care reglementează industria, să administreze programe de sănătate fără niciun rol pentru Ministerul Sănătății.",
       "scores": {
-        "agy": 3,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,80 +47,65 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul n-a schimbat nimic de fond: proiectul se consideră adoptat în forma inițială",
-      "summary": "Textul a rămas același, doar cu retușuri de redactare: proiectul se consideră adoptat de Senat în forma inițială. Rămân aceleași probleme: fondul de 1% e gestionat de ONJN, iar beneficiarii „acreditați” nu au criterii clare.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițială, cu doar corecturi de redactare",
+      "summary": "Textul a rămas același. Senatul l-a adoptat tacit, în forma inițiatorului, cu doar corecturi de redactare. Problemele au rămas: nu e clar cum se colectează cei 1% pentru fondul ONJN și nici cine acreditează centrele și ONG-urile care primesc bani.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Fondul e gestionat de ONJN, care controlează industria jocurilor și nu are competențe medicale",
+            "text": "Nu e clar cine virează cei 1% pentru fondul ONJN și cum",
             "major": true,
-            "article": "art. 13 alin. (3⁴)"
+            "article": "art. I pct. 1 (art. 13 alin. (3))"
           },
           {
-            "text": "Baza e mai mică decât în expunerea de motive: fără impozitele din Codul fiscal",
+            "text": "Bugetul de stat pierde 1% din taxe, iar suma nu e cuantificată",
             "major": true,
-            "article": "art. 13 alin. (3)"
+            "article": "art. I pct. 1 (art. 13 alin. (3))"
           },
           {
-            "text": "Nu se spune cine acreditează centrele și ONG-urile beneficiare și după ce criterii",
+            "text": "Nu se spune cine acreditează centrele și ONG-urile, nici după ce criterii",
             "major": true,
-            "article": "art. 13 alin. (3⁵) lit. a) și d)"
+            "article": "art. I pct. 2 (art. 13 alin. (3⁵) lit. a) și d))"
           },
           {
-            "text": "Centrele private pot primi bani fără o procedură competitivă de selecție",
-            "major": true,
-            "article": "art. 13 alin. (3⁵) lit. a)"
-          },
-          {
-            "text": "Fără plafon pentru costuri administrative și fără reguli pentru sumele necheltuite",
-            "major": true,
-            "article": "art. 13 alin. (3⁵)"
-          },
-          {
-            "text": "ONJN poate derula chiar el campaniile de informare, fără nicio limită",
-            "major": true,
-            "article": "art. 13 alin. (3⁵) lit. b)"
-          },
-          {
-            "text": "Ministerul Sănătății nu are niciun rol în stabilirea programelor de tratament",
+            "text": "ONJN, regulatorul industriei, gestionează fondul fără rol pentru Ministerul Sănătății",
             "major": false,
-            "article": "art. 13 alin. (3⁴)"
+            "article": "art. I pct. 2 (art. 13 alin. (3⁴))"
           },
           {
-            "text": "Lipsesc raportul public anual, indicatorii de rezultat și regulile privind conflictele de interese",
+            "text": "Lipsesc criteriile de selecție, raportarea publică și evaluarea programelor finanțate",
             "major": false,
-            "article": "art. 13 alin. (3⁴)"
+            "article": "art. I pct. 2 (art. 13 alin. (3⁵))"
+          },
+          {
+            "text": "Nu se spune ce se întâmplă cu sumele necheltuite la sfârșitul anului",
+            "major": false,
+            "article": "art. I pct. 2 (art. 13 alin. (3⁴))"
           }
         ],
         "good": [
           {
-            "text": "Nicio taxă nouă: operatorii plătesc la fel, doar 1% se mută la fond",
+            "text": "Fond nou pentru prevenirea și tratamentul dependenței de jocuri de noroc",
             "major": true,
-            "article": "art. 13 alin. (3)"
+            "article": "art. I pct. 1 (art. 13 alin. (3))"
           },
           {
-            "text": "Un fond dedicat prevenirii, tratamentului și reintegrării persoanelor dependente de jocuri de noroc",
+            "text": "Operatorii nu plătesc mai mult, iar sarcina fiscală totală rămâne aceeași",
             "major": true,
-            "article": "art. 13 alin. (3)"
+            "article": "art. I pct. 1 (art. 13 alin. (3))"
           },
           {
-            "text": "Procentele însumează corect 100%, iar cotele COSR și Paralimpic rămân neschimbate",
+            "text": "COSR și Comitetul Paralimpic își păstrează cotele de 1% și 0,2%",
             "major": false,
-            "article": "art. 13 alin. (3)"
+            "article": "art. I pct. 1 (art. 13 alin. (3))"
           },
           {
-            "text": "Destinațiile banilor sunt enumerate: centre, campanii, formarea specialiștilor, proiecte ONG",
+            "text": "Destinații clare: centre de tratament, campanii, formarea specialiștilor, granturi pentru ONG-uri",
             "major": false,
-            "article": "art. 13 alin. (3⁵)"
+            "article": "art. I pct. 2 (art. 13 alin. (3⁵))"
           },
           {
-            "text": "Cheltuielile fondului urmează un plan anual aprobat prin hotărâre de Guvern",
-            "major": false,
-            "article": "art. 13 alin. (3⁴)"
-          },
-          {
-            "text": "Normele de gestionare și alocare a fondului trebuie aprobate în 90 de zile",
+            "text": "Normele de gestionare a fondului se aprobă prin hotărâre de Guvern în 90 de zile",
             "major": false,
             "article": "art. II"
           }
@@ -120,13 +113,19 @@
         "partial": false
       },
       "diff": {
-        "added": 9,
-        "removed": 12,
-        "same": 0.25
+        "added": 7,
+        "removed": 9,
+        "same": 0.53
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:49:23.029Z"
+      "schema": 4,
+      "basis": {
+        "a": "fb27e490bbe87506",
+        "b": "38a358f74bd54940",
+        "findings": "55006685684188a3",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:47:31.434Z"
     }
   ]
 }

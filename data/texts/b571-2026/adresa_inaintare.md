@@ -1,4 +1,8 @@
-# PARLAMENTUL ROMÂNIEI SENATUL
+Biroul permanent al Senatului 668.7.12.2026
+
+# PARLAMENTUL ROMÂNIEI
+
+# SENATUL
 
 ## Către: Biroul permanent al Senatului
 
@@ -12,4 +16,4 @@ Inițiator,
 
 Radu-Dinel Miruță
 
-Deputat USR®
+Deputat USR'

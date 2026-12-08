@@ -44,98 +44,70 @@ Susținătorilor propunerii legislative – „Lege pentru completarea alin. (1)
 </tbody>
 </table>
 
-Susținătorilor propunerii legislative - „Lege pentru completarea alin. (1) al art.
+## LISTA
 
-LISTA
+Susținătorilor propunerii legislative - „Lege pentru completarea alin. (1) al art. din Legea nr. 227/2015 privind Codul fiscal” AVR
 
-456 din Legea nr. 227/2015 privind Codul fiscal”
-
-due
-
-W-
-
-WR
-
-\< PU DINTR
-
-IA a
-
-CONTINE Rob! 0-
-
-VE
-
-AD,
-
-R-uR
-
-i /
-
-foarea-3 OUA
-
-ME
-
-PUȚ Bor
-
-Hub
-
-Andleei O Neu
-
-—\_
-
-7 AVR
-
-OUPECARU NURUA
-
-ra
-
-lot
-
-a
-
-Nr. Numele și prenumele Grupul Semnătura | parlamentar : N IS HSS O. CiRRauĂ UI. R.
-
-| Nr. | Numele și prenumele | Grupul parlamentar | Semnătura |
-| --- | --- | --- | --- |
-| 1. | Simion GEORGE NICOLAE | AUR |  |
-| 2. | AVRÂMESCU STEPAÑLIAI - ACIN | AUR |  |
-| 3. | Muteauu Valeriu | AUR |  |
-| 4. | Butuna Cishina - Julia | AUR |  |
-| 5. | MADIM - TUDOR LIDIA | AUR |  |
-| 6. | BADIU GEORGOL | AUR |  |
-| 7. | Velcesu thorin Bogdon | AUR |  |
-| 8. | PUSEASU PETRE | AUR |  |
-| 9. | ENACHE MIHAI ENACHE | AUR |  |
-| 10. | MUSAF LUEAN | AUR |  |
-| 11. | MICLAYI SAMUEL - UIRUC | J4R |  |
-| 12. | Vulpoiu Dorel | AUR |  |
-| 13. | MiHESCU MIGUR | AUR |  |
-| 14. | RADU FABIAN - GASTIN | AVR |  |
-| 15. | TILEA DTRE | AVR |  |
-| 16. | GATHERASIN LTHUR | AVR |  |
-| 17. | CONSTANTINESEUANIDA - LLACDIA | AVR |  |
-| 18. | Priesu loneliè | AVR |  |
-| 19. | GURLUI FILVIU - OCRNVIAN | AVR |  |
-| 20. | COLESA IUCIE - AEIN | AVR |  |
-| 21. | PARASCHIV CEIPRAV CONSPAUN | AVR |  |
-| 22. | IAGAL MORICA | AVR |  |
-| 23. | TAMPASAP DAN | AVR |  |
-| 24. | BABA EA WEZU NALENTIN | AVR |  |
-| 25. | BORDIAN ALEXANDRO | AVR |  |
-| 26. | DASCALV CRISTINA - EMANVEZA | AVR |  |
-| Nr. | Numele și prenumele | Grupul parlamentar | Semnăfura |
-| 29. | COMAN DRAGOS | AUR |  |
-| 28. | CIORX107 DANICENTALI' | AUR |  |
-| 29. | BABOS EENH | AUR |  |
-| 30. | MIMORESEU'NIC. | AUR |  |
-| 31. | PASCARIUMIHAI-COSMIN | AUR |  |
-| 32. | POPESCU ANTONIOQABI | AUR |  |
-| 33. | SOPACZYJENIE | AUR |  |
-| 34. | Luciau FloriuPUSCAȘU | AUR |  |
-| 35. | GIANINASERBATH | AUR |  |
-| 36. | BIRO RAZVAN | AUR |  |
-| 37. | Pauneseu Silvia-Titus | AUR |  |
-| 38. | RACWONA JOANABOUYH SEELS | AUR |  |
-| 39. | BARSAN TIBORUCLEAVON | AUR |  |
+<table>
+<tbody>
+<tr><td>Nr.</td><td>Numele și prenumele</td><td>Grupul parlamentar</td><td>Semnătura</td></tr>
+<tr><td>15.</td><td>IACOB C. CIPRIAN</td><td>A.N.R.</td><td rowspan="12"></td></tr>
+<tr><td>16.</td><td>SIRZA ADEUENIA</td><td>AUR</td></tr>
+<tr><td>17.</td><td>LAVIC SOCIU</td><td>AUR</td></tr>
+<tr><td>18.</td><td>SPAU DUMITRE</td><td>A.V.R.</td></tr>
+<tr><td>19.</td><td>CONSAMINESCU ROAICA</td><td>AUR</td></tr>
+<tr><td>20.</td><td>SANDU M. IONUT</td><td>AUR</td></tr>
+<tr><td>21.</td><td>BAREGJ SONIO</td><td>AUR</td></tr>
+<tr><td>22.</td><td>FFFA GEAMUN</td><td>AUR</td></tr>
+<tr><td>23.</td><td>Andrei GINLAU</td><td>AUR</td></tr>
+<tr><td>24.</td><td>SILUGOON GOLINI</td><td>AUR</td></tr>
+<tr><td>25.</td><td>CHELADU MIRCA</td><td>AUR</td></tr>
+<tr><td>26.</td><td>VLOREZ VOPHI</td><td>AUR</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td>1.</td><td>Simion GEORGE NICOLAE</td><td>AUR</td><td></td></tr>
+<tr><td>2.</td><td>AVRÂMESCU STEPAÑLIAI - ACIN</td><td>AUR</td><td></td></tr>
+<tr><td>3.</td><td>Muteauu Valeriu</td><td>AUR</td><td></td></tr>
+<tr><td>4.</td><td>Butuna Cishina - Julia</td><td>AUR</td><td></td></tr>
+<tr><td>5.</td><td>MADIM - TUDOR LIDIA</td><td>AUR</td><td></td></tr>
+<tr><td>6.</td><td>BADIU GEORGOL</td><td>AUR</td><td></td></tr>
+<tr><td>7.</td><td>Velcesu thorin Bogdon</td><td>AUR</td><td></td></tr>
+<tr><td>8.</td><td>PUSEASU PETRE</td><td>AUR</td><td></td></tr>
+<tr><td>9.</td><td>ENACHE MIHAI ENACHE</td><td>AUR</td><td></td></tr>
+<tr><td>10.</td><td>MUSAF LUEAN</td><td>AUR</td><td></td></tr>
+<tr><td>11.</td><td>MICLAYI SAMUEL - UIRUC</td><td>J4R</td><td></td></tr>
+<tr><td>12.</td><td>Vulpoiu Dorel</td><td>AUR</td><td></td></tr>
+<tr><td>13.</td><td>MiHESCU MIGUR</td><td>AUR</td><td></td></tr>
+<tr><td>14.</td><td>RADU FABIAN - GASTIN</td><td>AVR</td><td></td></tr>
+<tr><td>15.</td><td>TILEA DTRE</td><td>AVR</td><td></td></tr>
+<tr><td>16.</td><td>GATHERASIN LTHUR</td><td>AVR</td><td></td></tr>
+<tr><td>17.</td><td>CONSTANTINESEUANIDA - LLACDIA</td><td>AVR</td><td></td></tr>
+<tr><td>18.</td><td>Priesu loneliè</td><td>AVR</td><td></td></tr>
+<tr><td>19.</td><td>GURLUI FILVIU - OCRNVIAN</td><td>AVR</td><td></td></tr>
+<tr><td>20.</td><td>COLESA IUCIE - AEIN</td><td>AVR</td><td></td></tr>
+<tr><td>21.</td><td>PARASCHIV CEIPRAV CONSPAUN</td><td>AVR</td><td></td></tr>
+<tr><td>22.</td><td>IAGAL MORICA</td><td>AVR</td><td></td></tr>
+<tr><td>23.</td><td>TAMPASAP DAN</td><td>AVR</td><td></td></tr>
+<tr><td>24.</td><td>BABA EA WEZU NALENTIN</td><td>AVR</td><td></td></tr>
+<tr><td>25.</td><td>BORDIAN ALEXANDRO</td><td>AVR</td><td></td></tr>
+<tr><td>26.</td><td>DASCALV CRISTINA - EMANVEZA</td><td>AVR</td><td></td></tr>
+<tr><td>Nr.</td><td>Numele și prenumele</td><td>Grupul parlamentar</td><td>Semnăfura</td></tr>
+<tr><td>29.</td><td>COMAN DRAGOS</td><td>AUR</td><td></td></tr>
+<tr><td>28.</td><td>CIORX107 DANICENTALI'</td><td>AUR</td><td></td></tr>
+<tr><td>29.</td><td>BABOS EENH</td><td>AUR</td><td></td></tr>
+<tr><td>30.</td><td>MIMORESEU'NIC.</td><td>AUR</td><td></td></tr>
+<tr><td>31.</td><td>PASCARIUMIHAI-COSMIN</td><td>AUR</td><td></td></tr>
+<tr><td>32.</td><td>POPESCU ANTONIOQABI</td><td>AUR</td><td></td></tr>
+<tr><td>33.</td><td>SOPACZYJENIE</td><td>AUR</td><td></td></tr>
+<tr><td>34.</td><td>Luciau FloriuPUSCAȘU</td><td>AUR</td><td></td></tr>
+<tr><td>35.</td><td>GIANINASERBATH</td><td>AUR</td><td></td></tr>
+<tr><td>36.</td><td>BIRO RAZVAN</td><td>AUR</td><td></td></tr>
+<tr><td>37.</td><td>Pauneseu Silvia-Titus</td><td>AUR</td><td></td></tr>
+<tr><td>38.</td><td>RACWONA JOANABOUYH SEELS</td><td>AUR</td><td></td></tr>
+<tr><td>39.</td><td>BARSAN TIBORUCLEAVON</td><td>AUR</td><td></td></tr>
+</tbody>
+</table>
 
 ## LISTA
 

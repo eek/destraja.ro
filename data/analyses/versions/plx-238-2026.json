@@ -1,7 +1,7 @@
 {
   "slug": "plx-238-2026",
   "billId": "Pl-x 238/2026",
-  "updatedAt": "2026-11-10T09:34:39.661Z",
+  "updatedAt": "2026-12-01T00:25:57.424Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,45 +13,49 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/200/30/8/pl256.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "Amenzile pentru panouri publicitare ilegale se pot plăti pe jumătate în 15 zile, ca la orice altă amendă",
-      "summaryTlDr": "Este o lege tehnică și favorabilă cetățenilor: extinde la amenzile pentru publicitate regula obișnuită a plății a jumătate din minim. Riscul real nu vine din fond, ci dintr-o redactare neglijentă, care trimite la un articol aparent greșit și restrânge inutil aplicarea dreptului comun contravențional.",
+      "plainTitle": "Amenzile pentru reclame și panouri se pot plăti pe jumătate în 15 zile, ca orice amendă",
+      "summaryTlDr": "Lege mică, tehnică și utilă: spune expres că amenzile date pentru reclame, panouri și firme neautorizate urmează regulile generale ale contravențiilor, inclusiv plata a jumătate din minim în 15 zile. Forma inițială avea o trimitere greșită, dar textul adoptat (Legea 152/2026) a corectat-o.",
       "scores": {
-        "agy": 3,
-        "claude": 2,
-        "codex": 3
-      }
+        "agy": 2,
+        "claude": 1,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl238_cd238_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.7,
+      "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Amenzile pentru reclame și panouri ilegale urmează regulile generale ale amenzilor",
-      "summaryTlDr": "Modificarea este tehnică și benignă. Confirmă că amenzile din legea publicității stradale urmează dreptul comun contravențional, inclusiv plata a jumătate din minim. Efectul real e mic, iar trimiterea generică putea fi formulată mai precis.",
+      "plainTitle": "Amenzile pentru reclame ilegale se pot plăti la jumătate, ca orice altă amendă",
+      "summaryTlDr": "Lege scurtă, tehnică și benefică. Confirmă expres că regula generală a contravențiilor (OG nr. 2/2001), inclusiv plata a jumătate din minimul amenzii, se aplică și sancțiunilor din Legea publicității. Nu creează obligații, taxe sau sancțiuni noi.",
       "scores": {
         "agy": 1,
-        "claude": 2,
-        "codex": 2
-      }
+        "claude": 1,
+        "codex": 1
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "camera",
-      "direction": "mai_putin_riscant",
-      "headline": "Trimitere la toată OG 2/2001 în loc de două articole, dar doar pentru faptele de la art. 49 alin. (1)",
-      "summary": "Inițial, legea trimitea doar la două articole din OG 2/2001, unul greșit. Acum trimite la toată ordonanța, deci se aplică și plata redusă, și căile de atac. În schimb, regula acoperă doar faptele de la art. 49 alin. (1).",
+      "direction": "la_fel",
+      "headline": "Trimiterea greșită la OG 2/2001 a fost corectată; plata a jumătate din amendă rămâne",
+      "summary": "Acum legea nu mai rescrie tot art. 50, ci adaugă un alineat care aplică toată OG 2/2001 contravențiilor de la art. 49 alin. (1), fără trimiterea greșită inițială la art. 4. Plata a jumătate din minimul amenzii în 15 zile rămâne, iar amenzile nu se schimbă.",
       "changes": [
         {
-          "title": "Se aplică toată legea generală a contravențiilor",
-          "text": "Art. 50 alin. (2) nu mai enumeră doar art. 4 alin. (1), trimitere eronată, și art. 28. Trimite generic la OG 2/2001, deci acoperă și art. 29, prescripția și căile de atac.",
+          "title": "Se aplică toată ordonanța contravențiilor, nu două articole",
+          "text": "Inițial, art. 50 trimitea doar la art. 4 alin. (1) din OG 2/2001, o trimitere greșită, și la art. 28. Acum alin. (2) aplică toată ordonanța, deci și plata la jumătate, și plângerea.",
           "effect": "mai_bine",
-          "major": true,
+          "major": false,
           "article": "art. 50 alin. (2)",
           "before": "se completează cu prevederile art. 4 alin. (1) și art. 28 din Ordonanța Guvernului nr. 2/2001 privind regimul juridic al contravențiilor",
           "after": "le sunt aplicabile dispozițiile Ordonanței Guvernului nr. 2/2001, aprobată cu modificări și completări prin Legea nr. 180/2002, cu modificările și completările ulterioare.",
@@ -59,24 +63,24 @@
           "afterAbsent": false
         },
         {
-          "title": "Regula acoperă doar faptele de la art. 49 alin. (1)",
-          "text": "Inițial, regula viza toate dispozițiile legii despre contravenții. Acum vizează doar art. 49 alin. (1). Faptele sancționate în alte articole pot rămâne în afara ei, prin interpretare a contrario.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 50 alin. (2)",
-          "before": "Dispozițiile prezentei legi referitoare la constatarea contravențiilor și aplicarea sancțiunilor contravenționale",
-          "after": "Contravențiilor prevăzute la art. 49 alin. (1)",
+          "title": "Art. 50 nu mai e rescris în întregime",
+          "text": "Inițial, tot art. 50 era înlocuit, așa că alin. (1), despre intrarea în vigoare a sancțiunilor, dispărea. Acum se adaugă doar alin. (2), iar alin. (1) rămâne, fără efect practic nou.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 50",
+          "before": "cu modificările și completările ulterioare, se completează și va avea următorul cuprins:",
+          "after": "se introduce un nou alineat, alineatul (2), cu următorul cuprins:",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Plata a jumătate din amendă nu mai e numită expres",
-          "text": "Art. 28, adică plata a jumătate din minim în 15 zile, nu mai este menționat explicit, deși era scopul declarat. Se aplică doar prin trimiterea generică la OG 2/2001.",
-          "effect": "mai_rau",
-          "major": true,
+          "title": "Trimiterea vizează expres contravențiile de la art. 49",
+          "text": "Inițial, completarea privea în general dispozițiile legii despre constatarea contravențiilor și aplicarea sancțiunilor. Acum privește explicit contravențiile de la art. 49 alin. (1).",
+          "effect": "neutru",
+          "major": false,
           "article": "art. 50 alin. (2)",
-          "before": "art. 28 din Ordonanța Guvernului nr. 2/2001 privind regimul juridic al contravențiilor",
-          "after": "le sunt aplicabile dispozițiile Ordonanței Guvernului nr. 2/2001",
+          "before": "Dispozițiile prezentei legi referitoare la constatarea contravențiilor și aplicarea sancțiunilor contravenționale",
+          "after": "Contravențiilor prevăzute la art. 49 alin. (1)",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -84,39 +88,29 @@
       "remaining": {
         "problems": [
           {
-            "text": "Regula acoperă doar art. 49 alin. (1); alte contravenții pot fi excluse a contrario",
-            "major": true,
-            "article": "art. 50 alin. (2)"
-          },
-          {
-            "text": "Plata a jumătate din minim (art. 28) nu e menționată expres",
+            "text": "Alin. (1), normă tranzitorie din 2013 epuizată, rămâne lângă noul alineat",
             "major": false,
-            "article": "art. 50 alin. (2)"
-          },
-          {
-            "text": "Impactul bugetar e nedocumentat; există doar exemplul de 8.000 lei din Iași",
-            "major": false,
-            "article": null
+            "article": "art. 50 alin. (1)"
           }
         ],
         "good": [
           {
-            "text": "Plata redusă, căile de atac și prescripția din OG 2/2001 se aplică",
+            "text": "Amendații pot plăti jumătate din minimul amenzii în 15 zile",
             "major": true,
             "article": "art. 50 alin. (2)"
           },
           {
-            "text": "Nu modifică faptele sancționate, cuantumul amenzilor sau procedura de autorizare",
+            "text": "Se aplică expres garanțiile din OG 2/2001, inclusiv plângerea în instanță",
             "major": false,
             "article": "art. 50 alin. (2)"
           },
           {
-            "text": "Dispare trimiterea eronată la art. 4 alin. (1) din OG 2/2001",
+            "text": "Trimitere corectă și clară la OG 2/2001, fără erori de articol",
             "major": false,
             "article": "art. 50 alin. (2)"
           },
           {
-            "text": "Poate crește încasarea efectivă și reduce contestațiile în instanță",
+            "text": "Nu modifică amenzile, faptele sancționate sau regimul autorizării",
             "major": false,
             "article": null
           }
@@ -129,8 +123,14 @@
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-11-10T09:34:39.661Z"
+      "schema": 4,
+      "basis": {
+        "a": "14a90afbf4889e38",
+        "b": "6c6e0e27260b1fe4",
+        "findings": "5efa42b2c8a0f10c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T21:04:27.631Z"
     }
   ]
 }

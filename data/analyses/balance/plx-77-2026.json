@@ -1,170 +1,272 @@
 {
   "slug": "plx-77-2026",
   "billId": "Pl-x 77/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:25:09.581Z",
-  "inputHash": "04c5a40b6d49",
-  "riskScore": 8.3,
-  "summary": "În textul disponibil (art. 1–45), proiectul aduce garanții procedurale utile pentru cetățeni, dar este afectat de contradicții majore privind legea aplicabilă, excluderi eronate și riscuri de abuz.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T12:38:40.392Z",
+  "inputHash": "9cc77d891d5c",
+  "riskScore": 8.7,
+  "input": {
+    "textChars": 880674,
+    "memoChars": 60000,
+    "baseline": {
+      "file": "data/baseline/plx-77-2026.json",
+      "key": "0afb06b7374a7fe2",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Un cod cu garanții utile pentru cetățeni, dar cu probleme răspândite privind accesul la justiție, sancțiunile și coerența regulilor, care necesită o rescriere amplă.",
   "good": [
     {
-      "text": "Obligă autoritățile și instanțele să aplice direct și cu prioritate normele UE obligatorii în caz de conflict cu legea internă, iar cetățenii le pot invoca direct în proceduri.",
-      "article": "art. 24 alin. (1)-(2) și (5)",
-      "quote": "În cazul unui conflict între o normă națională și o normă europeană cu efect direct, autoritatea publică sau instanța de judecată aplică în mod prioritar norma europeană",
+      "text": "Obligă administrația să audieze persoana înaintea unei decizii nefavorabile, să permită consultarea dosarului și prezentarea probelor și să răspundă argumentelor esențiale.",
+      "article": "art. 34, art. 39–40, art. 54, art. 57–58 și art. 188",
+      "quote": "Autoritatea publică are obligația de a analiza cu bună-credință și imparțialitate punctele de vedere și probele prezentate",
       "weight": 3
     },
     {
-      "text": "Garantează accesul oricărei persoane interesate la dosarul administrativ în maximum 10 zile lucrătoare, cu copii digitale gratuite și obligația motivării oricărei restricții.",
-      "article": "art. 39 alin. (2)-(4) și (6)",
-      "quote": "Persoana are dreptul de a accesa și consulta dosarul administrativ aferent procedurii, în orice etapă a acesteia, fără a fi necesară justificarea unui interes personal suplimentar",
+      "text": "Ajută cetățeanul când probele sunt la administrație: permite schimbarea sarcinii probei și consecințe împotriva autorității care ascunde dosarul; în litigiile fiscale și de serviciu, autoritatea trebuie să justifice actul.",
+      "article": "art. 88 alin. (2), art. 538, art. 664 și art. 669–671",
+      "quote": "Dacă imposibilitatea administrării probelor se datorează exclusiv autorității, aceasta profită reclamantului.",
       "weight": 3
     },
     {
-      "text": "Asigură dreptul la audiere, prezentare de probe și răspuns motivat la argumentele esențiale înainte de emiterea oricărui act administrativ cu efect negativ.",
-      "article": "art. 40 alin. (1)-(3)",
-      "quote": "Persoana implicată, vizată sau interesată într-o procedură administrativă are dreptul de a fi audiată, cu respectarea unui termen rezonabil și după o informare prealabilă completă",
+      "text": "Prevede despăgubiri pentru acte ilegale, întârzieri și servicii publice defectuoase, inclusiv când funcționarul vinovat nu poate fi identificat; victimele pot cere și repararea prejudiciului moral.",
+      "article": "art. 63, art. 80, art. 137, art. 288–291, art. 355, art. 368–369, art. 398–406 ș",
+      "quote": "Răspunderea instituțională se angajează independent de identificarea individuală a unui vinovat și nu exclude răspunderea personală a persoanelor fizice implicate.",
       "weight": 3
     },
     {
-      "text": "Oferă interpretare și traducere gratuită persoanelor care nu vorbesc româna sau au dizabilități de comunicare, sub sancțiunea nulității absolute a actului emis fără acest drept.",
-      "article": "art. 43 alin. (1)-(3)",
-      "quote": "Asistența prevăzută la alin. (1) este asigurată de autoritatea publică în mod gratuit, prin interpreți și traducători calificați sau prin mijloace tehnice omologate",
+      "text": "Cere executarea hotărârilor împotriva administrației, raportarea măsurilor luate și penalități pentru neexecutare; permite protejarea bunurilor necesare plății și executarea unor obligații prin altă instituție.",
+      "article": "art. 617–621, art. 637, art. 644 și art. 647–657",
+      "quote": "instanța poate desemna o altă persoană sau instituție publică pentru a îndeplini obligația în locul autorității debitoare.",
       "weight": 3
     },
     {
-      "text": "Impune declararea în scris a conflictelor de interese chiar în ziua constatării, înlocuirea imediată a funcționarului și verificarea prealabilă a membrilor comisiilor decizionale.",
-      "article": "art. 35–38",
-      "quote": "Persoana aflată sau care ia cunoștință că se află într-un posibil conflict de interese are obligația de a declara, în scris, această situație superiorului ierarhic sau entității competente",
+      "text": "Prevede îndrumare administrativă gratuită, interpretare, comunicări adaptate și ajutor pentru persoanele vulnerabile; asistența juridică poate acoperi procesul, căile de atac și executarea.",
+      "article": "art. 41–43, art. 114–115, art. 132 și art. 679–682",
+      "quote": "Asistența prevăzută la alin. (1) este asigurată de autoritatea publică în mod gratuit, prin interpreți și traducători calificați",
       "weight": 3
     },
     {
-      "text": "Obligă autoritatea necompetentă să redirecționeze din oficiu cererea către instituția competentă în cel mult 5 zile lucrătoare și să notifice solicitantul.",
-      "article": "art. 33 alin. (3)-(4)",
-      "quote": "transmite, din oficiu și în termen de cel mult 5 zile lucrătoare de la primirea cererii, către instituția competentă material și teritorial, notificând simultan solicitantul despre această redirecționare.",
-      "weight": 2
-    },
-    {
-      "text": "Permite persoanelor și ONG-urilor cu interes legitim colectiv să intervină în procedură, să consulte dosarul și să depună observații pe care autoritatea trebuie să le consemneze.",
-      "article": "art. 34 alin. (1), (3) și (5)",
-      "quote": "inclusiv organizațiile neguvernamentale sau asociațiile legal constituite, care dovedește existența unui interes legitim, personal, direct, actual ori colectiv, susceptibil de a fi afectat de actele sau măsurile supuse procedurii administrative",
-      "weight": 2
-    },
-    {
-      "text": "Interzice instituțiilor să ceară cetățenilor documente pe care le pot lua din oficiu din registre oficiale și le obligă să justifice imposibilitatea obținerii lor.",
-      "article": "art. 44 alin. (2)",
-      "quote": "Datele și documentele care nu pot fi obținute de autoritatea publică din oficiu, prin accesarea registrelor sau bazelor de date oficiale, se prezintă de către persoană în termenele comunicate",
-      "weight": 2
-    },
-    {
-      "text": "Instituie dreptul la asistență și consultanță administrativă gratuită pentru completarea cererilor și înțelegerea procedurilor, inclusiv prin materiale accesibile persoanelor cu dizabilități.",
-      "article": "art. 41 alin. (1) și art. 42",
-      "quote": "Persoanele au dreptul de a primi, în mod gratuit și fără discriminare, consultanță administrativă din partea autorităților administrației publice, constând în explicații, îndrumări și clarificări",
-      "weight": 2
-    },
-    {
-      "text": "Creează dreptul la replică administrativă prin care cetățeanul poate cere corectarea datelor inexacte sau prejudiciabile din evidențe, cu răspuns motivat în 15 zile lucrătoare.",
-      "article": "art. 41 alin. (3)",
-      "quote": "Persoana are dreptul să formuleze o replică administrativă atunci când identifică informații, documente sau mențiuni administrative inexacte, incomplete ori prejudiciabile, solicitând corectarea sau completarea acestora.",
-      "weight": 2
-    },
-    {
-      "text": "Obligă administrația să aleagă măsura cea mai puțin intruzivă asupra drepturilor persoanei și să folosească avertizări și consultări preventive înainte de măsuri represive.",
-      "article": "art. 12 alin. (1) și art. 16",
-      "quote": "alegându-se, dintre mai multe măsuri posibile, pe aceea care afectează în cel mai mic grad drepturile și interesele legitime ale persoanelor.",
-      "weight": 1
-    }
-  ],
-  "bad": [
-    {
-      "text": "Exclude din cod actele autorităților deliberative locale, asimilându-le celor legislative, deși art. 19 le definește ca acte administrative, lăsând hotărârile locale fără garanții.",
-      "article": "art. 7 alin. (1) lit. a)",
-      "quote": "actele adoptate de Parlament, de autoritățile deliberative locale sau de alte autorități legislative, precum și actele emise de autoritățile judecătorești",
+      "text": "Interzice refuzarea informațiilor publice pentru lipsa unui formular sau a semnăturii electronice și obligă la comunicarea părții publice din documentele care conțin și informații protejate.",
+      "article": "art. 109, art. 112–113, art. 115, art. 119 și art. 124–127",
+      "quote": "Lipsa unor formalități auxiliare, precum semnătura electronică sau redactarea în termeni tehnici, nu poate constitui motiv de refuz al înregistrării.",
       "weight": 3
     },
     {
-      "text": "Art. 3 și 7 dau prioritate legii speciale, dar art. 31 dă prioritate codului în caz de conflict, iar art. 29 abrogă generic normele contrare fără a le enumera, creând haos normativ.",
-      "article": "art. 3 alin. (3), art. 7 alin. (2), art. 29 alin. (3) și art. 31 alin. (1)",
-      "quote": "În cazul în care există divergențe sau conflicte între dispozițiile prezentului cod și reglementările cuprinse în alte acte normative privind desfășurarea procedurii administrative generale, se aplică cu prioritate normele prezentului cod",
+      "text": "Cere publicarea bugetelor, execuției bugetare, procedurilor și rapoartelor în formate căutabile și reutilizabile; publicul poate verifica mai ușor cheltuielile și activitatea instituțiilor.",
+      "article": "art. 128–143",
+      "quote": "posibilitatea descărcării integrale, reutilizării și citării informațiilor de către terți, fără restricții tehnice nejustificate.",
       "weight": 3
     },
     {
-      "text": "Permite autorităților să execute silit „fără concursul instanței” obligațiile din acte administrative ce pot fi executorii de drept din momentul emiterii, deschizând calea executărilor abuzive.",
-      "article": "art. 19 alin. (2) pct. 32 și art. 8 alin. (3) lit. a)",
-      "quote": "procedura prin care autoritatea publică pune în aplicare, fără concursul instanței, obligațiile prevăzute într-un act administrativ executoriu.",
+      "text": "Obligă autoritățile să publice proiectele și să explice acceptarea sau respingerea propunerilor; extinde consultarea la strategii și programe și prelungește termenul când platforma nu funcționează.",
+      "article": "art. 145–159 și art. 167–174",
+      "quote": "termenul de consultare publică se prelungește automat cu o durată egală perioadei de nefuncționare.",
       "weight": 3
     },
     {
-      "text": "Actele emise de un funcționar aflat în conflict de interese sunt lovite doar de nulitate relativă și numai dacă victima dovedește că influența lui a afectat efectiv decizia.",
-      "article": "art. 37 alin. (3)",
-      "quote": "Continuarea participării persoanei aflate în conflict de interese atrage nulitatea relativă a actelor semnate sau emise de aceasta, dacă se dovedește că influența sa a afectat decizia administrativă.",
+      "text": "Menține protecția avertizorilor și o completează cu monitorizarea măsurilor care îi pot afecta timp de 12 luni; represaliile sunt declarate nule și dau dreptul la restabilirea situației și despăgubiri.",
+      "article": "art. 430 alin. (2) lit. c) și art. 473–482",
+      "quote": "Măsurile de represalii sunt nule de drept, iar avertizorul are dreptul la repunerea în situația anterioară și la despăgubiri integrale pentru prejudiciile suferite.",
       "weight": 3
     },
     {
-      "text": "Declară inaplicabile de drept ordinele și regulamentele subsecvente contrare din ziua intrării în vigoare, înainte de armonizare, lăsând cetățeanul să ghicească ce regulă mai este valabilă.",
-      "article": "art. 30 alin. (3)",
-      "quote": "Dispozițiile subsecvente contrare prezentului cod devin inaplicabile de drept de la data intrării în vigoare a acestuia, iar neîndeplinirea obligațiilor de armonizare în termen atrage răspunderea",
+      "text": "Cere declararea conflictelor de interese, înlocuirea persoanei implicate și verificări documentate ale comisiilor; permite anularea actelor atunci când conflictul a compromis decizia.",
+      "article": "art. 35–38, art. 299 și art. 322–323",
+      "quote": "Persoanele aflate în situație de conflict de interese sau incompatibilitate au obligația de a se abține de la orice act ori decizie",
+      "weight": 3
+    },
+    {
+      "text": "Cere verificarea bugetului și a livrărilor, criterii de atribuire stabile și documentarea evaluării ofertelor; aceste reguli ajută la prevenirea plăților nejustificate și favorizării contractanților.",
+      "article": "art. 293–302, art. 309–312 și art. 313–326",
+      "quote": "Recepția formală a bunurilor/serviciilor/lucrărilor nu se poate face fără verificarea efectivă a conformității livrabilelor.",
+      "weight": 3
+    },
+    {
+      "text": "Prevede oprirea activităților periculoase, remedierea pagubelor de mediu și protejarea patrimoniului; măsurile urgente trebuie motivate, proporționale și confirmate în cel mult 10 zile lucrătoare.",
+      "article": "art. 81–83, art. 257–261, art. 334, art. 338 și art. 340–341",
+      "quote": "obligarea la remedierea pagubelor de mediu, inclusiv la refacerea, compensarea sau neutralizarea degradărilor cauzate;",
+      "weight": 3
+    },
+    {
+      "text": "Obligă administrația să accepte interacțiunea electronică, să permită urmărirea cererilor și să creeze o platformă națională gratuită; documentele disponibile în registre trebuie obținute de autoritate.",
+      "article": "art. 44, art. 56, art. 73–75, art. 176–179 și art. 698–700",
+      "quote": "Platforma este gratuită pentru utilizatori și finanțată din bugetul de stat, prin fonduri gestionate de Guvern",
       "weight": 2
     },
     {
-      "text": "Stabilește un termen general de „30 de zile” fără a preciza dacă sunt lucrătoare sau calendaristice și permite amânarea unilaterală cu un simplu „nou termen estimat”, fără limită maximă.",
-      "article": "art. 41 alin. (2)",
-      "quote": "autoritatea este obligată să informeze proactiv solicitantul, indicând motivele întârzierii și noul termen estimat.",
+      "text": "Păstrează comunicarea fizică și cere puncte de sprijin pentru persoanele fără internet, competențe digitale sau echipamente; digitalizarea nu trebuie să le împiedice accesul la administrație.",
+      "article": "art. 56 alin. (2)–(3), art. 77, art. 181 și art. 702",
+      "quote": "Utilizarea platformelor digitale nu poate restrânge dreptul persoanei de a opta pentru corespondență fizică sau comunicare directă cu funcționarii publici",
       "weight": 2
     },
     {
-      "text": "Prevede vag răspundere contravențională sau penală pentru „lipsa de cooperare”, „îngrădirea accesului” ori refuzul traducerii, fără a defini faptele sau sancțiunile, încălcând claritatea legii.",
-      "article": "art. 18 alin. (3), art. 39 alin. (7) și art. 43 alin. (3)",
-      "quote": "Refuzul nejustificat de a acorda interpretarea sau traducerea atrage nulitatea absolută a actului administrativ emis fără respectarea dreptului la comunicare efectivă și răspunderea disciplinară, contravențională sau penală",
+      "text": "Cere înregistrarea cererilor incomplete, solicitarea completărilor și redirecționarea către instituția competentă; plângerea prealabilă depusă în termen la instituția greșită își păstrează termenul.",
+      "article": "art. 33, art. 48–49, art. 53, art. 92–99, art. 103–104 și art. 517–518",
+      "quote": "Termenul se consideră respectat dacă cererea a fost depusă inițial în termen legal.",
       "weight": 2
     },
     {
-      "text": "Art. 20 alin. (2) aplică codul procedurilor în curs dacă nu afectează drepturi câștigate, dar art. 21 alin. (2) cere cumulativ dispoziții tranzitorii exprese și chiar acordul persoanei vizate.",
-      "article": "art. 20 alin. (2) și art. 21 alin. (2)",
-      "quote": "Normele procedurale prevăzute de prezentul cod pot fi aplicate și procedurilor aflate în curs la data intrării sale în vigoare, numai dacă",
+      "text": "Menține posibilitatea de a cere instanței un răspuns și despăgubiri pentru tăcerea administrației; când legea permite aprobarea tacită, autoritatea trebuie să o certifice în cinci zile lucrătoare.",
+      "article": "art. 78–80, art. 98, art. 106 și art. 520–522",
+      "quote": "Autoritatea are obligația de a emite certificatul în termen de 5 zile lucrătoare de la primirea solicitării",
       "weight": 2
     },
     {
-      "text": "Obligă autoritățile administrative să sesizeze instanța pentru trimiteri preliminare la CJUE, deși doar instanțele într-un litigiu pot sesiza CJUE, riscând blocaje procedurale nejustificate.",
-      "article": "art. 25 alin. (3)",
-      "quote": "autoritățile administrative au obligația de a sesiza instanța competentă în acest scop, atunci când apare o astfel de necesitate.",
+      "text": "Permite controlul clauzelor abuzive din contractele administrative și despăgubiri pentru exercitarea excesivă a puterii publice; protejează firmele împotriva unor obligații și sancțiuni contractuale dezechilibrate.",
+      "article": "art. 324, art. 327 și art. 329–333",
+      "quote": "acordă autorității contractante drepturi unilaterale excesive, fără o justificare obiectivă și proporțională;",
       "weight": 2
     },
     {
-      "text": "Permite autorității să închidă procedura dacă persoana nu răspunde la solicitări sau convocări, fără a reglementa dovada comunicării efective a acestora ori procedura de redeschidere.",
-      "article": "art. 45 alin. (2)",
-      "quote": "Nerespectarea acestei obligații, fără un motiv justificat și după acordarea unui termen suplimentar rezonabil, poate conduce la întârzieri în soluționarea cererii sau, dacă lipsa cooperării face imposibilă continuarea procedurii, la închiderea acesteia",
+      "text": "Cere protejarea drepturilor dobândite și compensarea terților de bună-credință la schimbarea actelor; păstrează, ca regulă, legislația veche pentru procesele deja începute.",
+      "article": "art. 20–21, art. 66, art. 223–227, art. 413, art. 514, art. 684 și art. 696",
+      "quote": "revocarea sau modificarea actului administrativ trebuie să respecte drepturile câștigate și raporturile juridice deja epuizate",
       "weight": 2
     },
     {
-      "text": "Expunerea de motive confundă grav legi de bază: atribuie Legii nr. 233/2002 contractele de achiziție (aprobă OG 27/2002 privind petițiile) și citează Legea nr. 269/2022 în loc de 242/2022.",
-      "article": "Expunerea de motive, Capitolul I",
+      "text": "Cere controale bazate pe riscuri, urmărirea măsurilor corective și recuperarea prejudiciilor publice; impune analize de impact și evaluarea aplicării codului, utile pentru depistarea risipei și regulilor defectuoase.",
+      "article": "art. 71, art. 85–87, art. 148, art. 315, art. 407, art. 425–461, art. 697 și art",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Condiționează măsurile de sprijin pentru vârstnici, persoane cu dizabilități sau vulnerabile de „resursele disponibile”, oferind instituțiilor un pretext ușor pentru refuz.",
-      "article": "art. 32 alin. (2)",
-      "quote": "pot beneficia, în funcție de natura procedurii și de resursele disponibile, de măsuri de sprijin adaptate pentru asigurarea participării effective",
-      "weight": 1
+      "text": "Atribuie litigii locale simple judecătoriilor și cere complete specializate și formare profesională; această distribuire poate reduce distanța până la instanță pentru unele persoane.",
+      "article": "art. 494–498 și art. 688 alin. (6)",
+      "quote": "constituirea de secții sau complete specializate, la fiecare nivel de instanță;",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Reduce termenul general de la 6 luni la 30 de zile; notificarea în 24 de ore, plafonul pentru actele necomunicate și termenele funcției publice pot împiedica acțiunea. Regula de 6 luni din art. 218 rămâne insuficient corelată.",
+      "article": "art. 76, art. 180, art. 218 alin. (2), art. 490–491, art. 518 alin. (2), art. 65",
+      "quote": "Termenul de 30 de zile este un termen de decădere, dacă prin lege nu se prevede altfel, și nu poate fi prorogat.",
+      "weight": 3
     },
     {
-      "text": "Art. 5 sare direct la alineatul (2), fără alineat (1), iar art. 19 definește separat „partea interesată” și „persoana interesată” cu conținut aproape identic, afectând claritatea legii.",
-      "article": "art. 5 și art. 19 alin. (2) pct. 43 și 47",
-      "quote": "Persoană interesată – orice persoană fizică sau juridică ce dovedește existența unui interes legitim, personal, direct și actual, potrivit legii",
-      "weight": 1
+      "text": "Abrogă categorii de dispoziții din legile administrației, achizițiilor, construcțiilor, finanțelor și auditului fără identificarea exactă a articolelor; inventarierea ulterioară lasă incertitudine de la intrarea în vigoare.",
+      "article": "art. 29 alin. (3), art. 683, art. 686–687 și art. 693–694",
+      "quote": "La data intrării în vigoare a prezentului cod se abrogă dispozițiile contrare sau care reglementează domenii preluate de prezentul cod",
+      "weight": 3
     },
     {
-      "text": "Permite suspendarea procedurii cetățeanului până la 10 zile lucrătoare dacă funcționarul incompatibil nu are înlocuitor imediat, transferând blocajul intern al instituției asupra solicitantului.",
-      "article": "art. 37 alin. (1) lit. b)",
-      "quote": "suspendarea procedurii administrative pentru o perioadă de cel mult 10 zile lucrătoare, dacă persoana incompatibilă are un rol esențial și nu există înlocuitor imediat disponibil",
-      "weight": 1
+      "text": "Folosește reguli diferite pentru alegerea legii aplicabile: norma specială, codul sau norma mai protectoare. Declararea normelor sectoriale contrare ca nule poate permite înlăturarea unor legi pe un temei neclar.",
+      "article": "art. 3, art. 27–31, art. 234–237, art. 677 și art. 683–687",
+      "quote": "Normele procedurale sectoriale care contravin dispozițiilor prezentului cod sunt lovite de nulitate absolută",
+      "weight": 3
+    },
+    {
+      "text": "Prevede simultan recurs direct și apel urmat de recurs, fără delimitarea coerentă a situațiilor; alte hotărâri sunt declarate definitive. Persoana poate alege greșit calea de atac și pierde controlul hotărârii.",
+      "article": "art. 417 alin. (4), art. 495–500, art. 587–602 și art. 660–676",
+      "quote": "Hotărârile judecătoriilor pronunțate în materie de contencios administrativ sunt supuse recursului la tribunal, în condițiile prezentului cod.",
+      "weight": 3
+    },
+    {
+      "text": "Instanța depinde și de aprecieri despre complexitate și importanță și poate fi schimbată prin preluarea cauzei; regula sediului autorității mărește costurile față de judecarea la domiciliul reclamantului privat.",
+      "article": "art. 495 alin. (5), art. 496–513, art. 615–616, art. 639 și art. 662",
+      "quote": "Competența teritorială a instanțelor de contencios administrativ se stabilește, de regulă, în funcție de sediul autorității publice pârâte",
+      "weight": 3
+    },
+    {
+      "text": "Acțiunea însoțită de cerere de suspendare poate opri automat actul, iar alte cereri pot bloca executarea sau licitațiile; aceste reguli se suprapun peste suspendarea decisă de judecător și permit întârzieri abuzive.",
+      "article": "art. 232 alin. (2) lit. c), art. 257, art. 306, art. 318, art. 384, art. 417, ar",
+      "quote": "în cazul formulării unei acțiuni în contencios administrativ cu cerere de suspendare a executării actului.",
+      "weight": 3
+    },
+    {
+      "text": "Permite contravenții prin ordine și regulamente interne și interzicerea accesului la proceduri fără limite clare; prescripția poate reîncepe prin orice act procedural, iar aplicarea sancțiunii se confundă cu executarea.",
+      "article": "art. 350, art. 364–366, art. 389–397 și art. 424",
+      "quote": "legi, hotărâri ale Guvernului, ordine de ministru ori regulamente interne cu caracter normativ",
+      "weight": 3
+    },
+    {
+      "text": "Impune plângeri prealabile și pentru tăcerea administrației și accesul la informații; permite anularea pentru acte nedisponibile ori instanță greșită și respingerea cererii după executarea actului contestat.",
+      "article": "art. 135–136, art. 305, art. 515–525, art. 527, art. 582 și art. 620",
+      "quote": "lipsa de competență materială sau teritorială a instanței sesizate, atunci când aceasta nu poate fi remediată prin regularizarea cererii;",
+      "weight": 3
+    },
+    {
+      "text": "Permite revocarea autorizației de construire pentru oportunitate, fără corelare clară cu drepturile dobândite; efectele nulității și revocării diferă între articole, iar despăgubirea poate cere culpa exclusivă a administrației.",
+      "article": "art. 66, art. 194, art. 199, art. 216–228, art. 241, art. 248, art. 255 și art. ",
+      "quote": "Autorizația poate fi revocată de autoritatea emitentă pentru motive de oportunitate justificate.",
+      "weight": 3
+    },
+    {
+      "text": "Permite clasarea petiției pe baza aprecierii administrative a sănătății mintale, fără evaluare medicală obligatorie sau sprijin prealabil; există risc de discriminare și de înlăturare a sesizărilor incomode.",
+      "article": "art. 100 alin. (4), în raport cu art. 41–43 și art. 680",
+      "quote": "persoana semnatară nu are discernământ sau suferă de tulburări psihice grave care afectează capacitatea de înțelegere",
+      "weight": 3
+    },
+    {
+      "text": "Cere o garanție de 100% pentru suspendarea fiscală, care poate bloca protecția firmelor fără lichidități; obligația este necorelată cu prioritatea legii fiscale și cu posibilitatea unei cauțiuni proporționale.",
+      "article": "art. 267–268, art. 276–277, art. 675 și art. 677",
+      "quote": "Cererea de suspendare trebuie să fie însoțită de constituirea unei garanții egale cu cuantumul creanței contestate.",
+      "weight": 3
+    },
+    {
+      "text": "Permite prelungirea prescripției fiscale prin cereri de rectificare, acțiuni ale autorității și impedimente larg definite; restituirea limitată la cinci ani de la plată poate expira înainte de anularea impunerii.",
+      "article": "art. 279–280 și art. 282 alin. (1), în raport cu art. 267",
+      "quote": "la data depunerii de către contribuabil a unei cereri de reexaminare sau de rectificare care vizează obligația fiscală;",
+      "weight": 2
+    },
+    {
+      "text": "Termenul obișnuit pentru informații crește de la 10 zile la 10 zile lucrătoare; excepțiile pentru deliberări interne și buna funcționare a instituției sunt largi și pot ascunde decizii și cheltuieli publice.",
+      "article": "art. 110, art. 113 alin. (2), art. 120–126 și art. 692 alin. (1) lit. b)",
+      "quote": "informațiile care privesc procesul deliberativ intern al autorităților publice, până la adoptarea unei decizii oficiale, astfel cum este definit în prezentul cod;",
+      "weight": 2
+    },
+    {
+      "text": "Excluderea actelor consiliilor locale și a gestiunii interne contrazice reglementarea lor ulterioară; deciziile obligatorii ale executivului asupra instituțiilor autonome pot depăși controlul legal.",
+      "article": "art. 7, art. 33, art. 67–72, art. 191, art. 250, art. 466 și art. 658–665",
+      "quote": "Secretariatul General al Guvernului – pentru conflictele interministeriale sau între instituții publice centrale autonome;",
+      "weight": 2
+    },
+    {
+      "text": "Publicarea registrelor cererilor ca date deschise poate expune nume și interese personale, deși se cere respectarea GDPR; lipsesc câmpurile publice clar delimitate, iar pentru cererile generale se solicită CNP.",
+      "article": "art. 48 alin. (1) lit. a), art. 138 și art. 141 alin. (3)–(4)",
+      "quote": "Transmiterea și publicarea acestor date se realizează în format de date deschise (open data), structurate și accesibile,",
+      "weight": 2
+    },
+    {
+      "text": "În urgențe, consultarea poate dura 24 de ore și se face numai online; oportunitățile financiare justifică accelerarea, iar partenerii acreditați intern primesc acces preferențial la documente.",
+      "article": "art. 146–150, art. 160–163, art. 168–169, art. 172 și art. 175",
+      "quote": "acces preferențial la documentele de fundamentare aferente deciziilor administrative supuse consultării.",
+      "weight": 2
+    },
+    {
+      "text": "Lasă unele reduceri salariale și suspendări fără limite clare; sancționarea lezării imaginii instituției și condițiile necorelate pentru raportarea externă pot încuraja represaliile împotriva angajaților.",
+      "article": "art. 362, art. 373 secțiunea C, art. 376, art. 381–388, art. 402–422 și art. 478",
+      "quote": "lezarea imaginii autorității publice prin comportamente contrare demnității funcției sau postului ocupat;",
+      "weight": 2
+    },
+    {
+      "text": "Redă imprecis regulile privind directivele și sesizarea CJUE și confundă semnătura calificată cu actul autentic; obligațiile și sancțiunile largi pentru judecători pot afecta independența și aplicarea corectă a dreptului UE.",
+      "article": "art. 24–25, art. 60, art. 635 alin. (4) și art. 689–691",
+      "quote": "sunt semnate cu semnătură electronică calificată, echivalată legal actului autentic",
+      "weight": 2
+    },
+    {
+      "text": "Impune platforme, structuri și raportări cu finanțare doar generică; termenele de răspuns și tranziție se contrazic, iar atribuțiile de sancționare date auditului afectează separarea sa de control.",
+      "article": "art. 20–21, art. 41, art. 50–62, art. 93–105, art. 345, art. 363, art. 432–455 ș",
+      "quote": "Auditul public intern are un caracter consultativ, preventiv și formativ, orientat către sprijinirea managementului în luarea deciziilor, prin recomandări profesionale neobligatorii;",
+      "weight": 2
+    },
+    {
+      "text": "Legea 233/2002 aprobă regulile petițiilor, iar interoperabilitatea este reglementată de Legea 242/2022; trimiterile greșite, identificarea lipsă a art. 405 și alte corelări defectuoase fac neclară aplicarea normelor.",
+      "article": "art. 5, art. 70, art. 208, art. 240, art. 252, între art. 404 și 406, art. 411–4",
+      "quote": "Legea nr. 233/2002 privind reglementarea contractelor administrative, publicată în Monitorul Oficial al României, Partea I, nr. 299 din 8 mai 2002",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 25,
-    "verified": 24
+    "checked": 40,
+    "verified": 39,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

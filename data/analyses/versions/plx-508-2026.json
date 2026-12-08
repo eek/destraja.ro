@@ -1,88 +1,107 @@
 {
   "slug": "plx-508-2026",
   "billId": "PL-x 508/2026",
-  "updatedAt": "2026-10-29T12:53:49.863Z",
+  "updatedAt": "2026-11-30T21:38:13.678Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L331FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2.7,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Instituțiile nu-ți mai pot cere copie după buletin",
-      "summaryTlDr": "Lege utilă, care mută povara de pe cetățean pe stat: instituțiile verifică identitatea și domiciliul direct în registrul de evidență, în loc să-ți ceară copie după buletin. Redactarea are însă scăpări reparabile: verificarea depinde de „consimțământul” tău, nu e clar cine răspunde pentru amendă, iar băncile și operatorii privați rămân în afara interdicției.",
+      "plainTitle": "Instituțiile nu-ți mai pot cere copia buletinului",
+      "summaryTlDr": "Lege utilă: instituțiile verifică identitatea și domiciliul direct în registrul de evidență a persoanelor și nu mai pot cere copia actului de identitate, sub sancțiunea unei amenzi. Mai trebuie reparate trei lucruri: consimțământul care poate bloca cererea, situația străinilor și ordinea în care intră în vigoare regulile.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/00/8/se565.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.7,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Gata cu copia după buletin la ghișeu: instituțiile verifică datele direct în registrul statului",
-      "summaryTlDr": "Lege utilă și de bun-simț: statul nu mai are voie să-ți ceară copie după un buletin emis tot de el. Textul are însă scăpări de redactare și un decalaj de calendar care pot bloca ghișeele în primele luni.",
+      "plainTitle": "Instituțiile nu-ți mai pot cere copia buletinului: îți verifică datele direct în registrul statului",
+      "summaryTlDr": "Este o lege utilă, care aplică principiul „o singură dată”: statul își verifică singur datele, în loc să-i ceară cetățeanului o fotocopie după un act emis tot de el. Riscurile reale vin din calendar și din redactare: amenda poate deveni aplicabilă înainte ca instituțiile să aibă acces tehnic gratuit la registru.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "mai_putin_riscant",
-      "headline": "Amenda pentru cererea copiei de buletin crește la 3.000–5.000 lei; constată și ANSPDCP",
-      "summary": "Acum instituțiile verifică datele în registrul populației fără să mai ceară acordul persoanei. Amenda pentru cine cere copia buletinului urcă la 3.000–5.000 lei, iar ANSPDCP poate amenda alături de Poliție. Rămâne neclar cine plătește amenda.",
+      "direction": "mai_riscant",
+      "headline": "Verificarea datelor tale în registrul populației nu mai cere acordul tău; amenda pentru copia CI crește",
+      "summary": "Acum instituțiile și unele firme îți verifică datele în registrul populației fără să-ți mai ceară acordul. În schimb, amenda pentru cine îți cere copia buletinului crește la 3.000–5.000 lei și o poate da și autoritatea pentru protecția datelor.",
       "changes": [
         {
+          "title": "Verificarea în registrul populației nu mai cere acordul tău",
+          "text": "Inițial, identitatea și domiciliul se verificau în registru cu consimțământul persoanei. Acum condiția a dispărut din art. 2 alin. (1), deci datele se verifică fără acordul tău.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. I pct. 1, art. 2 alin. (1) OUG 41/2016",
+          "before": "verifică, cu consimțământul persoanei, datele privind identitatea acesteia și, după caz, datele privind domiciliul ori reședința sa înregistrate în Registrul național de evidență a persoanelor",
+          "after": "verifică datele privind identitatea acesteia și, după caz, datele privind domiciliul ori reședința sa înregistrate în Registrul național de evidență a persoanelor",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
           "title": "Amenda pentru cererea copiei de buletin crește",
-          "text": "Art. 13¹ alin. (1) din OUG 41/2016: amenda pentru cererea sau reținerea copiei actului de identitate urcă de la 2.000–3.000 lei la 3.000–5.000 lei. Nici acum nu se spune cine o plătește.",
+          "text": "Cine cere sau reține copia actului de identitate riscă acum 3.000–5.000 lei, față de 2.000–3.000 lei inițial (art. 13¹). Interdicția e mai fermă, dar costul pentru entitățile vizate crește.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. I pct. 2 (art. 13¹ alin. (1) OUG 41/2016)",
+          "article": "art. I pct. 2, art. 13¹ alin. (1) OUG 41/2016",
           "before": "Nerespectarea prevederilor art. 2 alin. (2) constituie contravenție și se sanționează cu amendă de la 2000 lei la 3000 lei.",
           "after": "Nerespectarea prevederilor art.2 alin.(2) constituie contravenție și se sancționează cu amendă de la 3000 lei la 5000 lei.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Verificarea în registru nu mai cere acordul persoanei",
-          "text": "Art. 2 alin. (1) din OUG 41/2016: inițial verificarea în RNEP se făcea „cu consimțământul persoanei”, fără să se spună ce urmează la refuz. Acum instituțiile verifică direct, pe temeiul legii.",
-          "effect": "mai_bine",
+          "title": "Cine verifică datele: trimitere la art. 1, nu listă",
+          "text": "Inițial, art. 2 alin. (1) enumera instituțiile și firmele de utilitate publică. Acum trimite la „entitățile prevăzute la art. 1”, care pot să nu coincidă cu cele cărora alin. (2) le interzice copia.",
+          "effect": "neutru",
           "major": true,
-          "article": "art. I pct. 1 (art. 2 alin. (1) OUG 41/2016)",
-          "before": "verifică, cu consimțământul persoanei, datele privind identitatea acesteia",
-          "after": "entitățile prevăzute la art. 1 verifică datele privind identitatea acesteia",
+          "article": "art. I pct. 1, art. 2 alin. (1) OUG 41/2016",
+          "before": "instituțiile publice, organele de specialitate ale administrației publice centrale și locale, precum și persoanele juridice de drept privat care, potrivit legii, au obținut statut de utilitate publică sau sunt autorizate să presteze un serviciu public, în regim de putere publică",
+          "after": "a îndeplinirii unei obligații legale, entitățile prevăzute la art. 1 verifică",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Și ANSPDCP poate da amenzi, nu doar Poliția",
-          "text": "Art. 13¹ alin. (2): pe lângă Poliție, poate constata și amenda și ANSPDCP, autoritatea pentru protecția datelor personale. Inițial amenda o dădea doar Poliția, care nu controlează procedurile administrative.",
+          "title": "Și ANSPDCP poate amenda, nu doar Poliția",
+          "text": "Pe lângă polițiști, acum și personalul autorității de supraveghere a datelor personale poate constata contravenția și aplica amenda (art. 13¹ alin. (2)). Crește șansa ca încălcările să fie sancționate.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. I pct. 2 (art. 13¹ alin. (2) OUG 41/2016)",
-          "before": "Constatarea contravențiilor și aplicarea sancțiunilor se fac de către ofițerii și agenții de poliție din cadrul Poliției Române.",
-          "after": "Constatarea contravențiilor și aplicarea sancțiunilor se fac de către ofițerii și agenții de poliție din cadrul Poliției Române, precum și de către personalul împuternicit al Autorității Naționale de Supraveghere a Prelucrării Datelor cu Caracter Personal.",
+          "article": "art. I pct. 2, art. 13¹ alin. (2) OUG 41/2016",
+          "before": "(2) Constatarea contravențiilor și aplicarea sancțiunilor se fac de către ofițerii și agenții de poliție din cadrul Poliției Române.",
+          "after": "(2) Constatarea contravențiilor și aplicarea sancțiunilor se fac de către ofițerii și agenții de poliție din cadrul Poliției Române, precum și de către personalul împuternicit al Autorității Naționale de Supraveghere a Prelucrării Datelor cu Caracter Personal.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Regulile de acces la registru, prin hotărâre de Guvern",
-          "text": "Art. 11 alin. (8) din OUG 97/2005: condițiile verificării gratuite în RNEP se stabilesc prin hotărâre a Guvernului, nu prin ordin al ministrului de interne.",
+          "title": "Condițiile verificării gratuite, prin hotărâre de Guvern",
+          "text": "Regulile pentru verificarea gratuită în registru se stabilesc acum prin hotărâre a Guvernului, nu prin ordin al ministrului de interne (art. II, alin. (8)). Nici acum alineatul nu fixează un termen.",
           "effect": "neutru",
           "major": false,
-          "article": "art. II (art. 11 alin. (8) OUG 97/2005)",
-          "before": "verificarea datelor se face în condițiile stabilite prin ordin al ministrului afacerilor interne.",
-          "after": "verificarea datelor se face în condițiile stabilite prin hotărâre a Guvernului.",
+          "article": "art. II, art. 11 alin. (8) OUG 97/2005",
+          "before": "(8) în cazul prevăzut la alin. (7), verificarea datelor se face în condițiile stabilite prin ordin al ministrului afacerilor interne.",
+          "after": "(8) În cazul prevăzut la alin.(7), verificarea datelor se face în condițiile stabilite prin hotărâre a Guvernului.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -90,83 +109,109 @@
       "remaining": {
         "problems": [
           {
-            "text": "Nu se spune dacă amenda o plătește instituția (bani publici) sau funcționarul",
+            "text": "Datele din registrul populației se verifică fără acordul persoanei",
             "major": true,
-            "article": "art. 13¹ OUG 41/2016"
+            "article": "art. I pct. 1, art. 2 alin. (1) OUG 41/2016"
           },
           {
-            "text": "Excepția „prin lege se dispune altfel” poate păstra copiile cerute prin HG sau ordine",
+            "text": "Băncile și firmele private obișnuite pot cere în continuare copia buletinului",
             "major": true,
-            "article": "art. 2 alin. (2) OUG 41/2016"
+            "article": "art. I pct. 1, art. 2 alin. (2) OUG 41/2016"
           },
           {
-            "text": "Străinii nu apar în RNEP, dar nici lor nu li se poate cere copia",
+            "text": "Unde o lege cere încă copia, dispare dreptul de a o trimite pe e-mail",
             "major": true,
-            "article": "art. 2 OUG 41/2016"
+            "article": "art. I pct. 1, art. 2 OUG 41/2016"
           },
           {
-            "text": "Amenzile pot începe înainte ca ghișeele să aibă reguli de acces la registru",
-            "major": false,
-            "article": "art. III, art. IV"
+            "text": "Nu e clar cine plătește amenda; la instituții, ea iese din bani publici",
+            "major": true,
+            "article": "art. I pct. 2, art. 13¹ OUG 41/2016"
           },
           {
-            "text": "Nu e clar dacă „copia” include scanarea, poza cu telefonul sau pașaportul",
-            "major": false,
-            "article": "art. 2 alin. (2) OUG 41/2016"
+            "text": "Cine verifică (art. 1) și cine nu poate cere copia pot să difere",
+            "major": true,
+            "article": "art. I pct. 1, art. 2 OUG 41/2016"
           },
           {
-            "text": "Legea despre registru spune „pot verifica”, deși OUG 41/2016 obligă la verificare",
+            "text": "Textul vorbește de „identitatea acesteia” fără să mai numească persoana",
             "major": false,
-            "article": "art. 11 alin. (7) OUG 97/2005"
+            "article": "art. I pct. 1, art. 2 alin. (1) OUG 41/2016"
           },
           {
-            "text": "Controlul accesărilor în registru nu e în lege, ci lăsat unei hotărâri de Guvern",
+            "text": "Hotărârea de Guvern pentru verificarea gratuită nu are termen de adoptare",
             "major": false,
-            "article": "art. 11 alin. (8) OUG 97/2005"
+            "article": "art. II, art. 11 alin. (8) OUG 97/2005"
+          },
+          {
+            "text": "Nu e clar dacă mai trebuie protocol cu DGEP pentru acces gratuit",
+            "major": false,
+            "article": "art. II, art. 11 alin. (7) OUG 97/2005"
           }
         ],
         "good": [
           {
-            "text": "Instituțiile și furnizorii de servicii publice nu pot cere sau reține copia buletinului",
+            "text": "Instituțiile nu mai pot cere sau reține copia actului de identitate",
             "major": true,
-            "article": "art. 2 alin. (2) OUG 41/2016"
+            "article": "art. I pct. 1, art. 2 alin. (2) OUG 41/2016"
           },
           {
-            "text": "Instituțiile verifică identitatea și domiciliul direct în registrul populației",
+            "text": "Identitatea și domiciliul se verifică direct în registrul populației",
             "major": true,
-            "article": "art. 2 alin. (1) OUG 41/2016"
+            "article": "art. I pct. 1, art. 2 alin. (1) OUG 41/2016"
           },
           {
-            "text": "Temeiul verificării e obligația legală, nu un acord neclar al persoanei",
+            "text": "Verificarea în registru e gratuită pentru instituții și entitățile de utilitate publică",
             "major": true,
-            "article": "art. 2 alin. (1) OUG 41/2016"
+            "article": "art. II, art. 11 alin. (7) OUG 97/2005"
           },
           {
-            "text": "Încălcarea interdicției se amendează cu 3.000–5.000 lei",
+            "text": "Amendă de 3.000–5.000 lei pentru cine cere ilegal copia buletinului",
             "major": true,
-            "article": "art. 13¹ alin. (1) OUG 41/2016"
+            "article": "art. I pct. 2, art. 13¹ alin. (1) OUG 41/2016"
           },
           {
-            "text": "Verificarea datelor în RNEP e gratuită pentru instituții și furnizori de servicii publice",
-            "major": true,
-            "article": "art. 11 alin. (7) OUG 97/2005"
-          },
-          {
-            "text": "ANSPDCP, autoritatea pentru protecția datelor, poate constata și amenda abaterile",
+            "text": "ANSPDCP și Poliția pot constata și sancționa încălcările",
             "major": false,
-            "article": "art. 13¹ alin. (2) OUG 41/2016"
+            "article": "art. I pct. 2, art. 13¹ alin. (2) OUG 41/2016"
+          },
+          {
+            "text": "Se aplică regimul general al contravențiilor, inclusiv avertismentul",
+            "major": false,
+            "article": "art. I pct. 2, art. 13¹ alin. (3) OUG 41/2016"
+          },
+          {
+            "text": "Verificarea trebuie să respecte regulile de protecție a datelor personale",
+            "major": false,
+            "article": "art. I pct. 1, art. 2 alin. (1) OUG 41/2016"
+          },
+          {
+            "text": "Guvernul are 60 de zile să adapteze normele privind actele de identitate",
+            "major": false,
+            "article": "art. III"
+          },
+          {
+            "text": "Legea intră în vigoare după 180 de zile, timp de pregătire",
+            "major": false,
+            "article": "art. IV"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 13,
+        "added": 14,
         "removed": 15,
-        "same": 0.07
+        "same": 0.22
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:51:45.811Z"
+      "schema": 4,
+      "basis": {
+        "a": "b9c81fe45341310d",
+        "b": "f48345e9c105ea47",
+        "findings": "f4ec475875712f1b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:51:56.540Z"
     }
   ]
 }

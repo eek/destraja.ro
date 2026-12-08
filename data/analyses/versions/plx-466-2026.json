@@ -1,7 +1,7 @@
 {
   "slug": "plx-466-2026",
   "billId": "PL-x 466/2026",
-  "updatedAt": "2026-11-11T13:50:08.335Z",
+  "updatedAt": "2026-11-30T20:06:58.471Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L308FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Prima de 1.500 lei pentru profesori pe 2025-2026, cu minimum 975 lei doar pentru cursuri",
-      "summaryTlDr": "Lege benefică și în mare parte tehnică. Reia prima de carieră pentru anul 2025-2026, după ce în 2024-2025 nu s-a acordat deloc, în forma cerută de Comisia Europeană ca să poată fi plătită din fonduri UE. Riscurile sunt mici: pragul de 65% pentru cursuri e mai strict decât cere UE, iar personalul didactic auxiliar e numit în lege, dar lipsește din lista de beneficiari.",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Prima de 1.500 lei pentru profesori: ultima rundă, cu 65% doar pe cursuri",
+      "summaryTlDr": "Sprijin util pentru profesori, plătit din bani europeni, dar acordat în grabă: banii au putut fi folosiți doar câteva luni, textul are erori de redactare, iar sumele se pot recupera fără nicio procedură. Mai puțin vizibil: aceeași ordonanță închide programul și taie anul 2026-2027, iar expunerea de motive nu spune nimic despre asta.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 3
-      }
+        "agy": 5,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/60/6/se514.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Profesorii primesc din nou voucherul de 1.500 lei, cu cel puțin 65% obligatoriu pe cursuri",
-      "summaryTlDr": "Este o lege tehnică și în general benefică. Repune în funcțiune prima de carieră didactică pentru 2025-2026, de data aceasta pe banii UE și în forma cerută de Comisia Europeană. Riscurile țin de execuție: termene neclare, liste stabilite prin ordin de ministru și un posibil conflict cu condițiile de eligibilitate FSE+.",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Voucherul de 1.500 lei pentru profesori: încă un an, mai ales pe cursuri, apoi gata",
+      "summaryTlDr": "Deblochează voucherul de 1.500 lei pe 2025-2026 aliniindu-l la condițiile Comisiei Europene, dar desființează pe tăcute anul 2026-2027 promis prin lege și lasă fără primă personalul administrativ. Partea care îi poate lovi pe profesori mai târziu e recuperarea «sumelor necuvenite», lăsată fără definiție și fără procedură.",
       "scores": {
-        "agy": 4,
-        "claude": 2,
-        "codex": 3
-      }
+        "agy": 5,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl466_cd466_26_(1).pdf",
       "source": "cdep.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Voucherul de 1.500 lei pentru profesori revine, pentru anul școlar 2025-2026",
-      "summaryTlDr": "Lege benefică și în mare parte tehnică: repornește prima de carieră didactică de 1.500 lei, blocată în 2024-2025, și o aliniază la condițiile Comisiei Europene ca să nu se piardă fonduri FSE+. Riscurile reale sunt două: verificarea automată prin REGES-ONLINE a celor care au rămas în activitate, fără o cale vizibilă de contestare, și neclaritatea privind cei care au părăsit sistemul.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Prima de 1.500 lei pentru profesori pe 2025-2026: aprobarea ordonanței și prelungirea utilizării până în 2027",
+      "summaryTlDr": "Este o lege tehnică și favorabilă celor vizați: aprobă OUG 39/2026, care reia prima de carieră didactică pe fonduri europene, și le permite celor rămași în sistem să o folosească până în vara lui 2027. Riscurile sunt administrative: lista de verificare se face devreme pentru suplinitori, iar unele mecanisme (retragerea sumelor, neîncărcarea certificatului) sunt lăsate neclare.",
       "scores": {
         "agy": 4,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,57 +65,102 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit ordonanța despre prima didactică, fără nicio modificare",
-      "summary": "Senatul nu a schimbat nimic de fond. Proiectul s-a considerat adoptat în forma Guvernului, pentru că Senatul nu s-a pronunțat în termen. Problemele ordonanței rămân: cursurile obligatorii plătite din primă și lipsa unei rezerve de bani.",
+      "headline": "Senatul a aprobat tacit ordonanța fără modificări: programul tot se încheie cu 2025-2026",
+      "summary": "Senatul n-a schimbat nimic de fond: proiectul a trecut tacit, în forma inițială. Rămân tăierea anului 2026-2027, voucherul de 1.500 lei din care 65% merge doar pe cursuri avizate de MEC și eligibilitatea strictă din REGES la 1 mai 2026.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Minimum 65% din cei 1.500 lei merg obligatoriu pe cursuri acreditate de minister",
+            "text": "Programul se încheie cu 2025-2026; anul 2026-2027 promis prin Legea 249/2024 dispare",
             "major": true,
-            "article": "art. 2 alin. (1³) și art. 3 alin. (3¹) lit. a) OUG 58/2023"
+            "article": "art. III, art. IV, pct. 19"
           },
           {
-            "text": "Personalul didactic auxiliar poate rămâne în afara listei de beneficiari, deși legea îl numește",
+            "text": "Anul școlar 2024-2025, neplătit din cauza OUG 156/2024, nu se mai recuperează",
             "major": true,
-            "article": "art. 6¹ alin. (3) OUG 58/2023"
+            "article": "art. III alin. (1)"
           },
           {
-            "text": "Nicio rezervă de bani și nicio prioritate dacă fondurile PEO nu ajung",
+            "text": "Minimum 975 lei din 1.500 doar pe cursuri avizate sau acreditate de MEC",
             "major": true,
-            "article": "art. 2 alin. (1⁴) OUG 58/2023"
+            "article": "art. 2 alin. (1^3), art. 3 alin. (3^1)"
           },
           {
-            "text": "Nu se spune ce se întâmplă cu sumele nefolosite din primă",
+            "text": "Echipamentele IT și cei 30% pentru nevoi didactice individuale nu mai sunt permise",
             "major": true,
-            "article": "art. 3 alin. (3¹) lit. a) OUG 58/2023"
+            "article": "art. 3 alin. (3)"
           },
           {
-            "text": "Lista cheltuielilor și a cursurilor se stabilește și se schimbă prin ordin, fără criterii",
+            "text": "Personalul administrativ nu primește nimic în 2025-2026, iar excluderea vizează prima greșită",
+            "major": true,
+            "article": "art. III alin. (2)"
+          },
+          {
+            "text": "Pensionații și suplinitorii plecați înainte de 1 mai 2026 pică, deși au lucrat",
+            "major": true,
+            "article": "art. 6^1 alin. (6)"
+          },
+          {
+            "text": "Erorile din REGES se corectează doar în limita fondurilor disponibile",
+            "major": true,
+            "article": "art. 6^1 alin. (11)"
+          },
+          {
+            "text": "Bugetul acoperă exact 275.850 de vouchere, fără regulă de prioritate la mai mulți eligibili",
+            "major": true,
+            "article": "art. 20 alin. (3)"
+          },
+          {
+            "text": "Lista «altor cheltuieli» o stabilește ordinul ministrului, nu legea",
             "major": false,
-            "article": "art. 2 alin. (1²) OUG 58/2023"
+            "article": "art. 3 alin. (3^1)"
           },
           {
-            "text": "Listele cu CNP nu au termen de păstrare și limitare expresă a scopului",
+            "text": "Art. 5 lit. c) promite în continuare personalului administrativ prima până în 2026-2027",
             "major": false,
-            "article": "art. 6¹ alin. (2)-(3) OUG 58/2023"
+            "article": "art. 5 lit. c)"
+          },
+          {
+            "text": "Banii, din mai 2026, trebuie cheltuiți până la 31 august, respectiv 30 septembrie",
+            "major": false,
+            "article": "art. 6^1 alin. (14)-(15)"
+          },
+          {
+            "text": "Ordinul de procedură a apărut abia pe 28 iulie 2026, nu în 20 de zile",
+            "major": false,
+            "article": "art. II alin. (2)"
+          },
+          {
+            "text": "Nu se spune ce se întâmplă cu sumele rămase nefolosite pe card",
+            "major": false,
+            "article": "art. 6^1"
+          },
+          {
+            "text": "Expunerea de motive nu pomenește renunțarea la anul 2026-2027",
+            "major": false,
+            "article": null
           }
         ],
         "good": [
           {
-            "text": "Prima se acordă și personalului didactic auxiliar, nu doar profesorilor",
+            "text": "Cadrele didactice primesc pentru 2025-2026 un voucher de 1.500 lei net",
             "major": true,
-            "article": "art. 2 alin. (1¹) OUG 58/2023"
+            "article": "art. 3 alin. (3^1)"
           },
           {
-            "text": "Prima e plătită integral din fonduri europene PEO 2021-2027",
+            "text": "Restul sumei poate merge pe cărți de specialitate și cheltuieli didactice directe",
             "major": false,
-            "article": "art. 2 alin. (1⁴) OUG 58/2023"
+            "article": "art. 3 alin. (3^1)"
           },
           {
-            "text": "Transmiterea datelor personale între instituții are temei stabilit prin lege",
+            "text": "Cardurile se alimentează cu cel puțin 30 de zile înainte de termen",
             "major": false,
-            "article": "art. 6¹ alin. (2)-(3) OUG 58/2023"
+            "article": "art. 6^1 alin. (14)-(15)"
+          },
+          {
+            "text": "Eligibilitatea se verifică din REGES după CNP, iar erorile se pot corecta prin MEC",
+            "major": false,
+            "article": "art. 6^1 alin. (6), (10)-(11)"
           }
         ],
         "partial": false
@@ -121,76 +172,82 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:48:33.017Z"
+      "basis": {
+        "a": "1f1a6ad22fa6c95a",
+        "b": "0c58f576fd1ab6c4",
+        "findings": "889665e4f7296e4f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:34:42.820Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Cei care rămân în învățământ pot folosi prima de carieră până la 31 august 2027",
-      "summary": "Camera a adăugat modificări: cei care rămân în învățământ pot cheltui prima încă un an, până în 2027, iar celor plecați li se retrag sumele necheltuite. STS verifică prin REGES-ONLINE cine a rămas, iar textul nu prevede informarea celor vizați.",
+      "headline": "Cadrele didactice rămase în sistem pot folosi prima până la 31 august 2027, nu doar până în 2026",
+      "summary": "Camera a prelungit cu un an, până la 31 august 2027, termenul de folosire a primei pentru cei care rămân în învățământ. Celor plecați din sistem li se retrag banii nefolosiți, fără să se spună cum, iar noua verificare în REGES nu are fereastră de corecție.",
       "changes": [
         {
-          "title": "Prima poate fi folosită până în august 2027",
-          "text": "Nou la art. 6¹ alin. (14¹): cei care rămân în învățământ și în 2026-2027 pot folosi prima pentru 2025-2026 până la 31 august 2027 (școli) sau 30 septembrie 2027 (universități).",
+          "title": "Prima poate fi folosită până la 31 august 2027",
+          "text": "Art. 6¹ alin. (14¹): cine rămâne în învățământ în 2026-2027 poate cheltui prima până la 31 august 2027 (școli) sau 30 septembrie 2027 (universități), nu doar până în 2026.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. 6¹ alin. (14¹) OUG 58/2023",
+          "article": "art. 6¹ alin. (14¹)",
           "before": null,
-          "after": "Beneficiarii finali ai primei de carieră didactică acordată în anul școlar/universitar 2025-2026 care rămân în activitate în anul școlar/universitar 2026-2027 pot utiliza prima până la finalul anului școlar/universitar 2026-2027, respectiv până la data de 31 august 2027",
+          "after": "care rămân în activitate în anul școlar/universitar 2026-2027 pot utiliza prima până la finalul anului școlar/universitar 2026-2027, respectiv până la data de 31 august 2027 pentru anul școlar",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Sumele necheltuite se retrag celor care au plecat",
-          "text": "Nou la art. 6¹ alin. (15¹): celor care nu mai lucrează în învățământ în 2026-2027 li se retrag sumele din primă rămase necheltuite la finalul anului 2025-2026.",
+          "title": "Celor plecați din sistem li se retrag banii nefolosiți",
+          "text": "Art. 6¹ alin. (15¹): cei care nu mai sunt activi în 2026-2027 (pensionați, plecați, suplinitori fără contract nou) pierd suma rămasă. Nu se spune cine retrage banii, cum și dacă omul e anunțat.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. 6¹ alin. (15¹) OUG 58/2023",
+          "article": "art. 6¹ alin. (15¹)",
           "before": null,
           "after": "care nu mai sunt în activitate în sistemul de învățământ în anul școlar/universitar 2026-2027, se retrag sumele din prima de carieră didactică rămase neutilizate la finalul anului școlar/universitar 2025-2026",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Liste pentru creșe, școli militare și ale Justiției",
-          "text": "Nou la art. 6¹ alin. (2¹) și (4¹): pentru creșe, colegii militare, școli din apărare, ordine publică și ale Ministerului Justiției, inspectoratele trimit lista beneficiarilor, încărcată apoi de MEC.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 6¹ alin. (2¹) și (4¹) OUG 58/2023",
-          "before": null,
-          "after": "Pentru anul școlar/ universitar 2025-2026, pentru creșele cu personalitate juridică nearondate unei unități de învățământ, pentru care autoritățile administrației publice locale au calitatea de persoană juridică fondatoare, colegiile naționale militare",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "STS verifică prin REGES cine a rămas în sistem",
-          "text": "Nou la art. 6¹ alin. (7¹): STS verifică cine a rămas în activitate și trimite către MIPE liste cu starea contractului din REGES-ONLINE. Textul nu prevede informarea celor vizați sau corectarea erorilor.",
+          "title": "Verificare nouă în REGES, fără posibilitate de corectare",
+          "text": "Art. 6¹ alin. (4²), (7¹), (8): MEC introduce lista pe 2026-2027 în 15 zile, STS verifică în REGES-ONLINE cine mai e activ. Suplinitorii repartizați târziu pot apărea greșit inactivi, fără cale de corecție.",
           "effect": "mai_rau",
           "major": false,
-          "article": "art. 6¹ alin. (7¹) OUG 58/2023",
+          "article": "art. 6¹ alin. (7¹)",
           "before": null,
           "after": "lista beneficiarilor finali identificați în anul școlar/universitar 2025-2026 care nu mai sunt în activitate în anul școlar/universitar 2026-2027, cu detaliile obținute din REGES-ONLINE privind starea contractului lor",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Certificatul de curs, încărcat cel târziu în martie 2028",
-          "text": "Art. 6¹ alin. (22) modificat: dovada absolvirii cursului se încarcă în cel mult 5 luni de la plata cursului, dar nu mai târziu de 31 martie 2028.",
+          "title": "Listele includ creșe, colegii militare și școli ale Justiției",
+          "text": "Art. 6¹ alin. (2¹), (4¹): pentru 2025-2026, inspectoratele trimit la MEC lista beneficiarilor din creșe, colegii militare, școli din apărare, ordine publică și Justiție, iar MEC o încarcă în aplicație.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 6¹ alin. (2¹)",
+          "before": null,
+          "after": "pentru creșele cu personalitate juridică nearondate unei unități de învățământ, pentru care autoritățile administrației publice locale au calitatea de persoană juridică fondatoare, colegiile naționale militare, unitățile de învățământ preuniversitar din sistemul de apărare",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Certificatul de curs, încărcat până la 31 martie 2028",
+          "text": "Art. 6¹ alin. (22): certificatul se încarcă în 5 luni de la plata cursului, dar cel târziu la 31 martie 2028. Tot nu se spune ce urmează dacă nu e încărcat.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 6¹ alin. (22) OUG 58/2023",
+          "article": "art. 6¹ alin. (22)",
           "before": null,
-          "after": "În termen de maximum 5 luni de la data utilizării sumei aferente primei de carieră didactică pentru achiziționarea cursurilor de formare profesională, dar nu mai târziu de 31 martie 2028",
+          "after": "(22) În termen de maximum 5 luni de la data utilizării sumei aferente primei de carieră didactică pentru achiziționarea cursurilor de formare profesională, dar nu mai târziu de 31 martie 2028",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
           "title": "Procedura de aplicare, aprobată în 20 de zile",
-          "text": "Art. II alin. (2) modificat: procedura comună MIPE–MEC–STS pentru 2025-2026 se aprobă prin ordin în 20 de zile de la intrarea în vigoare a legii de aprobare.",
+          "text": "Art. II alin. (2): ordinul comun al ministerelor Investițiilor și Educației și al STS, cu procedura pentru 2025-2026, se aprobă în 20 de zile de la intrarea în vigoare a legii de aprobare.",
           "effect": "neutru",
           "major": false,
-          "article": "art. II alin. (2) OUG 39/2026",
+          "article": "art. II alin. (2)",
           "before": null,
           "after": "În termen de 20 de zile de la data intrării în vigoare a legii de aprobare a prezentei ordonanțe de urgență, procedura specifică de implementare a măsurii de susținere a activității didactice emisă pe suport electronic",
           "beforeAbsent": true,
@@ -200,66 +257,81 @@
       "remaining": {
         "problems": [
           {
-            "text": "Minimum 65% din primă doar pe cursuri avizate de MEC, favorizând furnizorii acreditați",
+            "text": "Minimum 65% din prima doar pe cursuri avizate MEC; fără echipamente IT anul acesta",
             "major": true,
-            "article": "art. 3 alin. (3¹) OUG 58/2023"
+            "article": "art. 3 alin. (3¹)"
           },
           {
-            "text": "Plata doar „în limita sumelor alocate”, fără sursă de rezervă sau priorități",
+            "text": "Schema se încheie în 2025-2026, deși Legea 249/2024 o prelungise până în 2026-2027",
             "major": true,
-            "article": "art. 2 alin. (1⁴) OUG 58/2023"
+            "article": "art. III alin. (1), art. IV alin. (1)"
           },
           {
-            "text": "Celor care părăsesc învățământul li se retrag sumele rămase necheltuite",
+            "text": "Prima pe 2024-2025, blocată de OUG 156/2024, nu se mai recuperează",
             "major": true,
-            "article": "art. 6¹ alin. (15¹) OUG 58/2023"
+            "article": "art. III alin. (1)"
           },
           {
-            "text": "Lista cheltuielilor se aprobă prin ordin, fără termen și fără criterii în lege",
-            "major": false,
-            "article": "art. 2 alin. (1²) OUG 58/2023"
+            "text": "Personalul administrativ nu primește nimic în 2025-2026, iar textul e contradictoriu",
+            "major": true,
+            "article": "art. III alin. (2), art. 5 lit. c)"
           },
           {
-            "text": "Listele cu CNP circulă fără termen de păstrare și fără limitare expresă a scopului",
-            "major": false,
-            "article": "art. 6¹ alin. (2)-(3) OUG 58/2023"
+            "text": "Eligibilitatea verificată la 1 mai 2026: pensionații și suplinitorii plecați pierd prima",
+            "major": true,
+            "article": "art. 6¹ alin. (6), (11)"
           },
           {
-            "text": "Verificarea REGES fără informarea persoanei sau procedură de corectare a erorilor",
+            "text": "Corecțiile doar în limita fondurilor; buget fix, fără regulă de prioritate",
+            "major": true,
+            "article": "art. 6¹ alin. (11)"
+          },
+          {
+            "text": "Retragerea banilor nefolosiți nu are procedură și nici notificarea persoanei",
+            "major": true,
+            "article": "art. 6¹ alin. (15¹)"
+          },
+          {
+            "text": "Recuperarea sumelor necuvenite revine școlilor, fără o procedură clară",
+            "major": true,
+            "article": "art. 6¹ alin. (28)-(29)"
+          },
+          {
+            "text": "Suplinitorii repartizați târziu pot apărea inactivi, fără fereastră de corecție",
             "major": false,
-            "article": "art. 6¹ alin. (7¹) OUG 58/2023"
+            "article": "art. 6¹ alin. (4²), (7¹)"
+          },
+          {
+            "text": "Nu se spune ce se întâmplă dacă certificatul de curs nu e încărcat",
+            "major": false,
+            "article": "art. 6¹ alin. (22)"
           }
         ],
         "good": [
           {
-            "text": "Prima de 1.500 lei net pentru fiecare beneficiar, pentru anul 2025-2026",
+            "text": "Personalul didactic primește prima de 1.500 lei net pentru 2025-2026",
             "major": true,
-            "article": "art. 3 alin. (3¹) OUG 58/2023"
+            "article": "art. 3 alin. (3¹)"
           },
           {
             "text": "Cei rămași în sistem pot folosi prima până la 31 august 2027",
             "major": true,
-            "article": "art. 6¹ alin. (14¹) OUG 58/2023"
+            "article": "art. 6¹ alin. (14¹)"
           },
           {
-            "text": "Finanțare din fonduri europene, fără taxe noi pentru cetățeni sau firme",
+            "text": "Personalul din creșe, colegii militare, apărare și Justiție intră pe listă prin inspectorate",
             "major": false,
-            "article": "art. 2 alin. (1⁴) OUG 58/2023"
+            "article": "art. 6¹ alin. (2¹), (4¹)"
           },
           {
-            "text": "Personalul din creșe, școli militare și ale Justiției are cale clară spre listă",
+            "text": "Termen-limită clar pentru certificatul de curs: 31 martie 2028",
             "major": false,
-            "article": "art. 6¹ alin. (2¹) OUG 58/2023"
+            "article": "art. 6¹ alin. (22)"
           },
           {
-            "text": "Prelucrarea datelor beneficiarilor are temei stabilit prin lege",
+            "text": "Procedura de implementare trebuie aprobată în 20 de zile de la lege",
             "major": false,
-            "article": "art. 6¹ OUG 58/2023"
-          },
-          {
-            "text": "Termene clare: certificat până la 31 martie 2028, procedură în 20 de zile",
-            "major": false,
-            "article": "art. 6¹ alin. (22); art. II alin. (2)"
+            "article": "art. II alin. (2)"
           }
         ],
         "partial": false
@@ -271,7 +343,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:50:08.335Z"
+      "basis": {
+        "a": "0c58f576fd1ab6c4",
+        "b": "63c63440acc41809",
+        "findings": "5a195e0356a343b1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T17:36:43.436Z"
     }
   ]
 }

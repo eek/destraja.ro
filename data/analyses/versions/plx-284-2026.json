@@ -1,7 +1,7 @@
 {
   "slug": "plx-284-2026",
   "billId": "Pl-x 284/2026",
-  "updatedAt": "2026-11-11T13:24:35.226Z",
+  "updatedAt": "2026-12-01T00:14:21.220Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,15 +13,17 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/200/80/4/pl303.pdf",
       "source": "cdep.ro",
-      "riskScore": 1.3,
+      "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "Comuna „Bira” din Neamț își recapătă oficial numele corect: „Bâra”",
-      "summaryTlDr": "Lege pur tehnică și benignă: corectează o greșeală de tipar din 1981 și aduce numele comunei în linie cu grafia cu „â”. Nu creează obligații, taxe sau sancțiuni. Singura scăpare este lipsa unei norme tranzitorii pentru actele emise sub vechea denumire.",
+      "plainTitle": "Comuna Bira din Neamț redevine oficial Bâra",
+      "summaryTlDr": "Lege tehnică și benignă: corectează o greșeală apărută la republicarea din 1981, care a transformat «Bîra» în «Bira», și aliniază legea cu actele de identitate și de stare civilă, care scriu deja «Bâra». Nu creează obligații, taxe sau sancțiuni.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 1,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
@@ -30,28 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Comuna Bira din Neamț devine oficial «Bâra»",
-      "summaryTlDr": "Lege benignă și utilă: repară o literă scrisă greșit de 45 de ani în numele comunei Bâra (Neamț). Nu aduce taxe și nu impune obligații noi. Singurul cusur este o formulă de tehnică legislativă stângace.",
+      "plainTitle": "Comuna Bira din Neamț își recapătă oficial numele corect: Bâra",
+      "summaryTlDr": "Lege pur tehnică și benignă. Corectează o greșeală de literă din 1981 și pune legea în acord cu actele de identitate și cu uzul local, fără costuri, sancțiuni sau obligații noi.",
       "scores": {
         "agy": 2,
         "claude": 1,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.senat.ro/legis/PDF/2026/26L380FS.PDF",
       "source": "senat.ro",
-      "riskScore": 1.3,
+      "riskScore": 1.7,
       "riskLevel": "green",
-      "plainTitle": "Comuna Bira din Neamț devine oficial Bâra",
-      "summaryTlDr": "O corectură de nume, fără taxe, sancțiuni sau obligații noi pentru nimeni. Risc minim; singurul lucru care lipsește este o frază despre actele vechi pe care scrie Bira.",
+      "plainTitle": "Comuna Bira din Neamț își recapătă numele corect: Bâra",
+      "summaryTlDr": "Lege tehnică și benignă: îndreaptă o literă greșită de 45 de ani în numele unei comune din Neamț și aduce legea în acord cu buletinele locuitorilor. Singurul defect este o formulă de redactare neglijentă, fără efect practic.",
       "scores": {
-        "agy": 1,
+        "agy": 2,
         "claude": 1,
         "codex": 2
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,47 +65,65 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Forma adoptată de Cameră doar precizează textul: comuna Bira devine tot Bâra, ca inițial",
-      "summary": "Față de forma inițiatorului s-au schimbat doar formulări: trimiterea la republicarea din 1981 și indicarea exactă a coloanelor din anexă. Fondul e același: Bira devine Bâra, satele rămân aceleași, iar actele emise cu vechea grafie tot nu au o regulă de tranziție.",
-      "changes": [],
+      "headline": "Doar schimbări de formă: textul precizează că se modifică numai rândul comunei Bira din anexă",
+      "summary": "Camera a păstrat fondul: comuna Bira din Neamț și satul de reședință devin Bâra, iar satele Negrești și Rediu rămân. S-au schimbat doar formulări tehnice, ca trimiterea la republicarea legii și precizarea rândului modificat. Riscul pentru cetățeni e același.",
+      "changes": [
+        {
+          "title": "Se precizează exact ce rând din anexă se schimbă",
+          "text": "Acum articolul unic numește comuna Bira și cele două coloane modificate (denumirea comunei și satele componente). Inițial se spunea doar că punctul 7 se modifică. Fondul e același.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. unic",
+          "before": "Comune, punctul 7 se modifică și va avea următorul cuprins:",
+          "after": "La județul Neamț, la litera C. «Comune», numărul curent 7, la comuna Bira, prima coloană «Denumirea comunei» și coloana a doua «Satele componente» se modifică și vor avea următorul cuprins:",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Adăugată trimiterea la republicarea legii din 1981",
+          "text": "Acum articolul unic indică Buletinul Oficial în care a fost republicată Legea nr. 2/1968. Este o precizare de tehnică legislativă, fără efect pentru cetățeni sau firme.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. unic",
+          "before": "Articol unic – Anexa la Legea nr. 2/1968 privind organizarea administrativă a teritoriului României, cu modificările și completările ulterioare, se modifică și va avea următorul cuprins:",
+          "after": "Anexa la Legea nr. 2/1968 privind organizarea administrativă a teritoriului României, republicată în Buletinul Oficial al României, Partea I, nr. 54 – 55 din 27 iulie 1981, cu modificările și completările ulterioare",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
       "remaining": {
         "problems": [
           {
-            "text": "Nicio regulă de tranziție pentru actele emise cu «Bira»: buletine, stare civilă, carte funciară",
-            "major": true,
-            "article": "art. unic"
-          },
-          {
-            "text": "Nu spune cine plătește și cum se actualizează evidențele cu vechea grafie",
+            "text": "Formula „va avea următorul cuprins” poate sugera înlocuirea întregii anexe",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Formula introductivă sugerează, citită literal, înlocuirea întregii anexe",
+            "text": "Nicio regulă tranzitorie pentru actele și înscrierile emise cu denumirea „Bira”",
             "major": false,
             "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Doar corectează grafia; satele Negrești și Rediu și teritoriul rămân neschimbate",
+            "text": "Corectează eroarea din 1981 și aliniază legea la buletinele care scriu deja Bâra",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Repară o eroare documentată: circumflexul pierdut la republicarea legii din 1981",
+            "text": "Nu schimbă limitele, satele componente sau reședința comunei",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Indică exact poziția 7 și coloanele din anexă care se modifică",
+            "text": "Nu obligă locuitorii sau firmele să-și înlocuiască actele existente",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Corectare de grafie prin lege, fără referendum local costisitor",
+            "text": "Costuri neglijabile, suportate de autorități, nu de cetățeni",
             "major": false,
-            "article": "art. unic"
+            "article": null
           }
         ],
         "partial": false
@@ -111,46 +135,47 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:24:22.334Z"
+      "basis": {
+        "a": "4a827a32cf9b2f5e",
+        "b": "7f765ddf6a976f04",
+        "findings": "1aeaf54cf49bb00e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:30:32.890Z"
     },
     {
       "from": "camera",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: Senatul a votat același text, comuna Bira din Neamț devine Bâra",
-      "summary": "Senatul a adoptat același text ca forma votată de Cameră. S-au schimbat doar numele camerei, data ședinței și semnătura președintelui. Comuna și satul reședință Bira din Neamț devin Bâra, iar Negrești și Rediu rămân la fel.",
+      "headline": "Textul votat de Senat e identic în fond cu cel al Camerei: comuna Bira din Neamț devine Bâra",
+      "summary": "Senatul a adoptat același text ca, inițial, Camera Deputaților. Diferă doar antetul, data ședinței și semnătura președintelui. Comuna și satul de reședință Bira din județul Neamț se vor numi Bâra, iar pentru locuitori nu se schimbă nimic altceva.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Lipsește regula de tranziție pentru actele și evidențele emise cu forma Bira",
+            "text": "Formula „va avea următorul cuprins” sugerează, citită literal, înlocuirea întregii anexe",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Formula introductivă, citită literal, ar înlocui toată anexa, nu doar poziția 7",
+            "text": "Lipsește o normă tranzitorie pentru actele și evidențele emise cu denumirea „Bira”",
             "major": false,
             "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Corectează numele comunei și al satului reședință din Bira în Bâra",
+            "text": "Comuna și satul de reședință primesc denumirea corectă „Bâra”",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Schimbă doar poziția 7; satele Negrești și Rediu rămân neschimbate",
+            "text": "Legea se aliniază la cărțile de identitate, care folosesc deja „Bâra”",
             "major": false,
             "article": "art. unic"
           },
           {
-            "text": "Nu creează obligații, taxe sau sancțiuni pentru cetățeni ori firme",
-            "major": false,
-            "article": "art. unic"
-          },
-          {
-            "text": "Costuri mici, suportate mai ales de primărie: ștampile, indicatoare, nomenclatoare",
+            "text": "Se schimbă doar denumirea; satele componente Negrești și Rediu rămân neschimbate",
             "major": false,
             "article": "art. unic"
           }
@@ -164,7 +189,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:24:35.226Z"
+      "basis": {
+        "a": "7f765ddf6a976f04",
+        "b": "8d66924e85253e21",
+        "findings": "c6e2679c0410a670",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:30:45.713Z"
     }
   ]
 }

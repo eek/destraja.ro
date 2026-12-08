@@ -1,115 +1,96 @@
 {
   "slug": "plx-500-2026",
   "billId": "PL-x 500/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:35:13.124Z",
-  "inputHash": "6a9a71999b86",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T14:30:45.839Z",
+  "inputHash": "2b6803d45396",
   "riskScore": 3.3,
-  "summary": "O lege utilă pentru pacienți, slăbită de obligația de programare prin portal, formulată prea larg și fără garanții de funcționare.",
+  "input": {
+    "textChars": 1627,
+    "memoChars": 4831,
+    "baseline": {
+      "file": "data/baseline/plx-500-2026.json",
+      "key": "9b36c144587c5419",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O inițiativă utilă de digitalizare pentru pacienți, dar redactată sumar, cu obligații neclare pentru furnizori și fără reguli tehnice de aplicare.",
   "good": [
     {
-      "text": "Pacienții pot vedea online, într-un mod securizat, propriile informații medicale și pot interacționa electronic cu medicii, farmaciile și furnizorii de dispozitive.",
-      "article": "art. unic, art. 280 alin. (2²)",
-      "quote": "permite accesul securizat al pacienților la informații medicale personale, la servicii electronice de interacțiune cu furnizorii de servicii medicale",
+      "text": "Creează portalul «e-SănătateaMea» în cadrul platformei CNAS, oferind pacienților acces securizat la datele lor medicale, interacțiune online cu furnizorii și instrumente digitale de monitorizare.",
+      "article": "art. unic, art. 280 alin. (2¹)–(2²)",
+      "quote": "permite accesul securizat al pacienților la informații medicale personale, la servicii electronice de interacțiune cu furnizorii de servicii medicale, medicamente și dispozitive medicale, precum și accesul la informații și servicii digitale destinate monitorizării stării de sănătate.",
       "weight": 3
     },
     {
-      "text": "Legea numește clar cine răspunde de portal: CNAS îl construiește, îl administrează și îl oferă asiguraților, în cadrul platformei informatice existente.",
-      "article": "art. unic, art. 280 alin. (2¹)",
-      "quote": "Casa Națională de Asigurări de Sănătate dezvoltă, administrează și pune la dispoziția asiguraților portalul «e-SănătateaMea», funcționalitate a Platformei informatice din asigurările de sănătate",
-      "weight": 2
-    },
-    {
-      "text": "Un singur portal public de programări poate face mai ușoară găsirea unui loc liber la medic și mai transparentă disponibilitatea serviciilor.",
+      "text": "Introduce un portal centralizat de programări la care furnizorii sunt obligați să participe, fără să oblige pacienții să renunțe la programarea telefonică sau directă la cabinet.",
       "article": "art. unic, art. 280 alin. (2³)",
-      "quote": "În cadrul portalului «e-SănătateaMea» funcționează un portal electronic pentru programarea pacienților",
+      "quote": "În cadrul portalului «e-SănătateaMea» funcționează un portal electronic pentru programarea pacienților, pe care toți furnizorii au obligația să îl utilizeze începând cu trimestrul IV al anului 2026.",
       "weight": 2
     },
     {
-      "text": "Portalul trebuie să ofere și informații și servicii digitale pentru urmărirea stării de sănătate, ceea ce poate ajuta prevenția.",
-      "article": "art. unic, art. 280 alin. (2²)",
-      "quote": "precum și accesul la informații și servicii digitale destinate monitorizării stării de sănătate",
-      "weight": 1
-    },
-    {
-      "text": "Înainte ca programarea prin portal să devină obligatorie, legea cere un proiect-pilot, adică un test în condiții reale.",
+      "text": "Prevede un proiect-pilot înainte de utilizarea obligatorie a portalului de programări, introducând o etapă de testare tehnică înainte de extinderea la nivel național.",
       "article": "art. unic, art. 280 alin. (2⁴)",
-      "quote": "Până la data prevăzută la alin. (2³) se derulează un proiect-pilot de operaționalizare a acestui portal",
+      "quote": "Până la data prevăzută la alin. (2³) se derulează un proiect-pilot de operaționalizare a acestui portal.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Obligația vizează „toți furnizorii”, fără să spună dacă e vorba doar de cei cu contract cu Casa sau și de clinici private, farmacii ori furnizori de dispozitive.",
-      "article": "art. unic, art. 280 alin. (2³)",
-      "quote": "pe care toți furnizorii au obligația să îl utilizeze începând cu trimestrul IV al anului 2026",
+      "text": "Obligă «toți furnizorii» să folosească portalul de programări, fără să precizeze dacă se aplică și clinicilor private fără contract cu CNAS, farmaciilor sau firmelor de dispozitive medicale.",
+      "article": "art. unic, art. 280 alin. (2²)–(2³)",
+      "quote": "În cadrul portalului «e-SănătateaMea» funcționează un portal electronic pentru programarea pacienților, pe care toți furnizorii au obligația să îl utilizeze începând cu trimestrul IV al anului 2026.",
       "weight": 3
     },
     {
-      "text": "Nu se spune ce înseamnă concret obligația: toate programările sau doar cele decontate, manual pe site sau prin legare automată cu programele clinicilor.",
-      "article": "art. unic, art. 280 alin. (2³)",
-      "quote": "funcționează un portal electronic pentru programarea pacienților, pe care toți furnizorii au obligația să îl utilizeze",
+      "text": "Nu cere norme de aplicare, nu fixează o zi exactă de start și nu obligă CNAS să permită conectarea cu softurile cabinetelor, riscând ca medicii să introducă programările manual în două sisteme.",
+      "article": "art. unic, art. 280 alin. (2¹)–(2³)",
+      "quote": "Începând cu semestrul II al anului 2026, Casa Națională de Asigurări de Sănătate dezvoltă, administrează și pune la dispoziția asiguraților portalul «e-SănătateaMea», funcționalitate a Platformei informatice din asigurările de sănătate.",
       "weight": 3
     },
     {
-      "text": "Datele de sănătate sunt foarte sensibile, dar legea nu spune ce date intră, cine le mai vede și ce garanții există; GDPR apare doar în motivare.",
-      "article": "art. unic, art. 280 alin. (2²)",
-      "quote": "permite accesul securizat al pacienților la informații medicale personale",
-      "weight": 3
-    },
-    {
-      "text": "Proiectul-pilot nu are participanți, durată, criterii de reușită sau raport public, iar obligația începe oricum, chiar dacă testul eșuează.",
+      "text": "Impune un proiect-pilot fără reguli de selecție, criterii de evaluare sau raportare publică și nu condiționează trecerea la folosirea obligatorie de dovada că platforma chiar funcționează.",
       "article": "art. unic, art. 280 alin. (2⁴)",
-      "quote": "Până la data prevăzută la alin. (2³) se derulează un proiect-pilot de operaționalizare a acestui portal",
+      "quote": "Până la data prevăzută la alin. (2³) se derulează un proiect-pilot de operaționalizare a acestui portal.",
       "weight": 2
     },
     {
-      "text": "Nu există termen pentru normele de aplicare, nici sancțiuni; regulile reale vor fi stabilite ulterior prin ordine, fără control parlamentar.",
+      "text": "Nu stabilește nicio sancțiune și nicio procedură de verificare pentru furnizorii care ignoră portalul de programări, lăsând obligația fie fără efect, fie la mâna unor reguli ulterioare ale CNAS.",
       "article": "art. unic, art. 280 alin. (2³)",
-      "quote": null,
+      "quote": "pe care toți furnizorii au obligația să îl utilizeze începând cu trimestrul IV al anului 2026.",
       "weight": 2
     },
     {
-      "text": "Termenele sunt vagi și foarte strânse: adoptat la 30 iunie 2026, cu obligație din T4 2026, fără perioadă de tranziție dacă legea intră târziu în vigoare.",
-      "article": "art. unic, art. 280 alin. (2¹), (2³)",
-      "quote": "Începând cu semestrul II al anului 2026, Casa Națională de Asigurări de Sănătate dezvoltă",
+      "text": "Lasă vag conținutul «serviciilor digitale de monitorizare a stării de sănătate» și nu trimite la garanțiile stricte pentru date medicale din Titlul IX¹, deși alin. (2) face asta pentru dosarul electronic.",
+      "article": "art. unic, art. 280 alin. (2²)",
+      "quote": "precum și accesul la informații și servicii digitale destinate monitorizării stării de sănătate.",
+      "lawQuote": "sistemul dosarului electronic de sănătate al pacientului care cuprinde datele și se constituie în condițiile stabilite prin titlul IX^1",
       "weight": 2
     },
     {
-      "text": "Cabinetele mici pot avea costuri de adaptare, instruire și dublă introducere a datelor, iar CNAS costuri permanente; nimic nu e calculat, PNRR acoperă doar investiția.",
-      "article": "art. unic, art. 280 alin. (2³)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Portalul e pus la dispoziția „asiguraților”, deși alineatul următor vorbește de „pacienți”; neasigurații ar putea rămâne pe dinafară, inclusiv la programări.",
+      "text": "Descrie portalul în termeni generali, fără a clarifica raportul cu dosarul electronic deja gestionat de CNAS potrivit alin. (2) și fără reguli privind răspunderea când platforma nu funcționează.",
       "article": "art. unic, art. 280 alin. (2¹)–(2²)",
-      "quote": "dezvoltă, administrează și pune la dispoziția asiguraților portalul «e-SănătateaMea», funcționalitate a Platformei informatice",
-      "weight": 1
-    },
-    {
-      "text": "Legea nu garantează o cale alternativă (telefon, ghișeu) pentru vârstnici sau oameni fără internet, dacă programarea trece obligatoriu prin portal.",
-      "article": "art. unic, art. 280 alin. (2³)",
-      "quote": null,
+      "quote": "Casa Națională de Asigurări de Sănătate dezvoltă, administrează și pune la dispoziția asiguraților portalul «e-SănătateaMea», funcționalitate a Platformei informatice din asigurările de sănătate.",
+      "lawQuote": "CNAS organizează și administrează Platforma informatică din asigurările de sănătate - de interes național și utilitate publică",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Alin. (2³) să limiteze obligația la furnizorii în contract cu casele și la serviciile decontate, cu integrare prin API și norme într-un termen fix; alin. (2⁴) să condiționeze obligația de un pilot evaluat public.",
+    "text": "Ar trebui precizat expres că obligația vizează doar furnizorii de servicii medicale programabile aflați în contract cu CNAS și introdusă cerința unor norme de aplicare cu date exacte și integrare tehnică cu softurile cabinetelor.",
     "removes": [
       0,
-      1,
-      3,
-      4,
-      5,
-      6
+      1
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.8
+    "levelAfter": "green",
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 11,
-    "verified": 11
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

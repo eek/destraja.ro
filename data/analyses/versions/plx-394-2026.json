@@ -1,7 +1,11 @@
 {
   "slug": "plx-394-2026",
   "billId": "Pl-x 394/2026",
-  "updatedAt": "2026-10-30T09:26:35.873Z",
+  "updatedAt": "2026-11-30T20:51:45.840Z",
+  "plan": [
+    "initiator",
+    "camera"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,28 +14,32 @@
       "source": "cdep.ro",
       "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "O oră pe săptămână de educație emoțională și anti-violență, obligatorie la clasele primare și gimnaziale",
-      "summaryTlDr": "Scopul este legitim și benefic, iar legea nu ascunde taxe, sancțiuni sau favoruri economice. Are însă defecte tehnice serioase care trebuie corectate. Cel mai grav este data de intrare în vigoare, 1 septembrie 2026, care a trecut deja. În plus, lipsesc sursa de finanțare și precizarea cine predă disciplina.",
+      "plainTitle": "O oră obligatorie pe săptămână de educație emoțională și prevenirea violenței, în clasele primare și gimnaziale",
+      "summaryTlDr": "Scopul e util, iar legea nu impune nimic firmelor sau cetățenilor, dar textul e doar o schiță. Data de intrare în vigoare, 1 septembrie 2026, a trecut deja. Proiectul nu spune ce clase sunt vizate, cine predă, dacă ora se adaugă la program și cât costă.",
       "scores": {
         "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl394_cd394_26_(1).pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
-      "riskLevel": "yellow",
-      "plainTitle": "O oră pe săptămână de educație emoțională și anti-violență, obligatorie din clasa pregătitoare până în a VIII-a",
-      "summaryTlDr": "Intenția este bună, iar efectul se limitează la școli: o oră obligatorie nouă pe săptămână, fără sancțiuni, taxe sau sarcini pentru cetățeni. Problema mare este tehnică. Data de intrare în vigoare, 1 septembrie 2026, a trecut deja, iar costul și cine predă ora nu sunt lămurite.",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "O oră pe săptămână de educație emoțională și prevenirea violenței, obligatorie la clasele I–VIII",
+      "summaryTlDr": "Scopul e legitim și nu afectează drepturi sau mediul de afaceri. Problema principală e data de intrare în vigoare: 1 septembrie 2026 a trecut deja, iar proiectul e încă la Senat. Mai lipsesc finanțarea, profesorii calificați și corelarea cu materiile care există deja.",
       "scores": {
-        "agy": 5,
+        "agy": 4,
         "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,69 +47,90 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Fără schimbări de fond: Camera a adoptat tacit textul inițial, cu data de intrare în vigoare deja depășită",
-      "summary": "Camera Deputaților a adoptat proiectul tacit, în forma inițială. Diferențele sunt doar de redactare, deci problemele rămân: data de 1 septembrie 2026 e depășită, costul nu e calculat, iar ora nouă nu e corelată cu orele existente.",
+      "headline": "Camera a adoptat tacit forma inițială; doar corecturi de formulare, fără schimbări de fond",
+      "summary": "Proiectul a trecut tacit de Cameră, în forma inițială. S-au corectat doar formulări („includ” în loc de „include”, numele complet al legii). Ora obligatorie rămâne aceeași, iar data de intrare în vigoare, 1 septembrie 2026, a trecut deja și trebuie schimbată la Senat.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Costul nu e calculat: lipsesc fișa financiară și sursa de finanțare",
+            "text": "Nu spune dacă ora în plus lungește programul sau taie din alte discipline",
             "major": true,
-            "article": "art. I"
+            "article": "art. I alin. (4¹)"
           },
           {
-            "text": "Ora obligatorie fixată prin lege încarcă orarul sau înlocuiește alte discipline",
+            "text": "Costul nu e estimat: lipsesc cifrele și fișa financiară pentru ore și manuale",
             "major": true,
-            "article": "art. I, alin. (4¹)"
+            "article": null
           },
           {
-            "text": "Intrarea în vigoare la 1 septembrie 2026 este deja depășită",
+            "text": "Nu stabilește ce specializare trebuie să aibă profesorul care predă disciplina",
+            "major": true,
+            "article": "art. I alin. (4³)"
+          },
+          {
+            "text": "Formarea profesorilor pentru teme sensibile, ca violența și abuzul, e doar opțională",
+            "major": false,
+            "article": "art. I alin. (4³)"
+          },
+          {
+            "text": "Intrare în vigoare la 1 septembrie 2026, dată deja trecută; trebuie înlocuită",
             "major": false,
             "article": "art. II"
           },
           {
-            "text": "Se suprapune cu orele existente de dezvoltare personală și consiliere",
+            "text": "Derogă de la art. 10 alin. (2) fără să spună ce prevede acesta",
             "major": false,
-            "article": "art. I, alin. (4¹)"
+            "article": "art. II"
           },
           {
-            "text": "Nu precizează ce specializare trebuie să aibă profesorul disciplinei",
+            "text": "Neclar dacă include clasa pregătitoare; risc de suprapunere cu Dezvoltare personală",
             "major": false,
-            "article": "art. I, alin. (4¹)"
+            "article": "art. I alin. (4¹)"
           },
           {
-            "text": "Formarea profesorilor e doar opțională („pot beneficia”), fără finanțare garantată",
+            "text": "Nu cere aprobarea programei școlare prin ordin de ministru",
             "major": false,
-            "article": "art. I, alin. (4³)"
+            "article": "art. I alin. (4²)"
+          },
+          {
+            "text": "Greșeală de redactare: „elaborază” în loc de „elaborează”",
+            "major": false,
+            "article": "art. I alin. (4²)"
           }
         ],
         "good": [
           {
-            "text": "Introduce educație emoțională și prevenirea violenței ca disciplină obligatorie",
+            "text": "Educație emoțională și prevenirea violenței devine materie obligatorie, o oră pe săptămână",
             "major": true,
-            "article": "art. I, alin. (4¹)"
+            "article": "art. I alin. (4¹)"
           },
           {
-            "text": "Ministerul elaborează programa, manualele și materialele didactice ale disciplinei",
+            "text": "Ministerul elaborează programa, manualele și materialele didactice pentru noua disciplină",
             "major": false,
-            "article": "art. I, alin. (4²)"
+            "article": "art. I alin. (4²)"
           },
           {
-            "text": "Prevede formare pentru profesori, cu furnizori acreditați și mai multe instituții",
+            "text": "Profesorii pot primi formare, cu sprijinul ministerelor Sănătății, Muncii și ANPDCA",
             "major": false,
-            "article": "art. I, alin. (4³)"
+            "article": "art. I alin. (4³)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 5,
+        "added": 6,
         "removed": 3,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-30T08:27:22.248Z"
+      "schema": 4,
+      "basis": {
+        "a": "032398a82232f94f",
+        "b": "1cf55cc1cfad11f0",
+        "findings": "1fb954ac357766a8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:12:41.591Z"
     }
   ]
 }

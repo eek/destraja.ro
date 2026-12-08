@@ -1,115 +1,103 @@
 {
   "slug": "plx-320-2026",
   "billId": "PL-x 320/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:23:56.190Z",
-  "inputHash": "7900da45e147",
-  "riskScore": 5.3,
-  "summary": "O lege cu un scop legitim, protejarea fermelor legale, stricată de extinderea protecției la fabrici și depozite și de riscul demolării caselor cu autorizație.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T16:20:19.275Z",
+  "inputHash": "73041a456d87",
+  "riskScore": 4,
+  "input": {
+    "textChars": 2742,
+    "memoChars": 2993,
+    "baseline": {
+      "file": "data/baseline/plx-320-2026.json",
+      "key": "cf31e84541f10312",
+      "articlesShown": 5,
+      "truncated": false
+    }
+  },
+  "summary": "O actualizare utilă, cu riscuri concentrate în extinderea protecției asupra unor fabrici și distribuitori și în definirea neclară a noilor beneficiari.",
   "good": [
     {
-      "text": "Doar fermele înființate legal și care funcționează legal pot cere în instanță demolarea construcțiilor ridicate în zona lor de protecție sanitară. Fermele ilegale nu se pot folosi de lege.",
-      "article": "art. unic pct. 5 (art. 5)",
-      "quote": "Deținătorii de exploatații agricole care au fost înființate și funcționează cu respectarea prevederilor legale",
+      "text": "Clarifică faptul că înființarea se judecă după legea de atunci, păstrând obligația funcționării legale în prezent. Vechimea fermei nu devine o scutire de cerințele actuale de sănătate și mediu.",
+      "article": "art. unic pct. 1 — art. 1",
+      "quote": "care au fost înființate în baza actelor normative aflate în vigoare la data respectivă și funcționează cu respectarea prevederilor legale",
+      "lawQuote": "Prezenta lege stabileşte păstrarea amplasamentelor exploataţiilor agricole care au fost înfiinţate şi funcţionează cu respectarea prevederilor legale în vigoare.",
       "weight": 2
     },
     {
-      "text": "Înființarea fermei se judecă după regulile de atunci, dar funcționarea trebuie să respecte legea de azi. Fermele vechi nu sunt scutite de obligațiile actuale.",
-      "article": "art. unic pct. 1 (art. 1)",
-      "quote": "păstrarea amplasamentelor exploatațiilor agricole care au fost înființate în baza actelor normative aflate în vigoare la data respectivă și funcționează cu respectarea prevederilor legale",
+      "text": "Înlocuiește trimiterea la vechiul ordin sanitar cu una generală la normele Ministerului Sănătății, atât pentru distanțe, cât și pentru acțiunea în demolare deja existentă. Reduce dependența legii de un ordin depășit.",
+      "article": "art. unic pct. 4–5 — art. 3 alin. (2) și art. 5",
+      "quote": "Zonele de protecție sanitară și distanțele minime de protecție sunt definite și stabilite prin norme de igienă și recomandări privind mediul de viață al populației emise de Ministerul Sănătății",
+      "lawQuote": "cu modificările şi completările ulterioare, aprobate prin Ordinul ministrului sănătăţii nr. 536/1997.",
       "weight": 2
     },
     {
-      "text": "Normele privind zonele de protecție sanitară rămân emise de Ministerul Sănătății, nu de Ministerul Agriculturii.",
-      "article": "art. unic pct. 4 (art. 3 alin. (2))",
-      "quote": "prin norme de igienă și recomandări privind mediul de viață al populației emise de Ministerul Sănătății",
-      "weight": 1
+      "text": "Extinde protecția amplasamentului la procesarea cărnii și fabricarea nutrețurilor. Unitățile legale pot astfel să își protejeze investițiile față de construirea unor vecinătăți incompatibile în zonele sanitare.",
+      "article": "art. unic pct. 2 — art. 2 lit. j)",
+      "quote": "abatoarele și bazele de recepție a animalelor, fabricile de procesare carne și nutrețuri combinate, precum și incubațiile sau alte instalații similare",
+      "lawQuote": "j) abatoarele şi bazele de recepţie a animalelor;",
+      "weight": 2
     },
     {
-      "text": "Arată explicit că și fermele familiale și cele clasificate după Legea 37/2015 pot cere fonduri europene. Efectul practic e mic, pentru că eligibilitatea o stabilesc regulile UE.",
-      "article": "art. unic pct. 6 (art. 6)",
-      "quote": "cât și ai celor organizate și dimensionate în conformitate cu Legea nr.37/2015 privind clasificarea fermelor și exploatațiilor agricole",
+      "text": "Actualizează referințele pentru modernizarea fermelor: Legea nr. 37/2015 înlocuiește OUG nr. 108/2001, iar Planul Strategic PAC înlocuiește PNDR. Posibilitatea accesării fondurilor exista deja.",
+      "article": "art. unic pct. 6 — art. 6",
+      "quote": "pot accesa fonduri structurale în vederea modernizării și restructurării fermelor agricole prin Planul Strategic PAC 2023-2027.",
+      "lawQuote": "pot accesa fonduri structurale în vederea modernizării şi restructurării fermelor agricole prin Programul Naţional de Dezvoltare Rurală.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Fermierul poate cere demolarea și a caselor care au autorizație, dacă autorizația a fost dată greșit. Legea nu cere anularea prealabilă a autorizației și nu prevede despăgubiri, deci greșeala primăriei o plătește proprietarul.",
-      "article": "art. unic pct. 5 (art. 5)",
-      "quote": "în vederea demolării acelor construcții neautorizate sau a celor autorizate fără respectarea prevederilor legale în vigoare",
-      "weight": 3
-    },
-    {
-      "text": "Fabricile și chiar depozitele sau magazinele de îngrășăminte devin exploatații agricole protejate. Asta poate bloca construirea în jurul lor și le dă dreptul să ceară demolări.",
-      "article": "art. unic pct. 3 (art. 2 lit. n))",
+      "text": "Protecția se extinde la fabrici și distribuitori de fertilizanți: în zonele sanitare aplicabile, vecinii nu pot construi, iar construcțiile nelegale pot face obiectul acțiunilor în demolare deja prevăzute de lege.",
+      "article": "art. unic pct. 2–3 — art. 2 lit. j) și n), cu efect prin art. 3 alin. (1) și art",
       "quote": "unitățile de producție sau distribuție de fertilizanți agricoli, cu condiții stricte de autorizare și control de mediu",
+      "lawQuote": "În zona de protecţie sanitară a exploataţiilor agricole existente şi care funcţionează conform prevederilor legale se interzic eliberarea autorizaţiilor de construcţie şi construirea clădirilor destinate locuinţelor şi altor obiective socioeconomice.",
       "weight": 3
     },
     {
-      "text": "Fabricile de carne, cele de nutrețuri și „alte instalații similare” sunt tratate ca ferme. Sunt activități industriale, iar formula „similare” lasă lista deschisă.",
-      "article": "art. unic pct. 2 (art. 2 lit. j))",
-      "quote": "abatoarele și bazele de recepție a animalelor, fabricile de procesare carne și nutrețuri combinate, precum și incubațiile sau alte instalații similare",
-      "weight": 3
+      "text": "Lista actuală a abatoarelor și bazelor de recepție devine deschisă. „Alte instalații similare” nu are criterii, iar „incubațiile” nu identifică precis unitățile: beneficiarii restricțiilor asupra vecinilor pot fi interpretați diferit.",
+      "article": "art. unic pct. 2 — art. 2 lit. j)",
+      "quote": "fabricile de procesare carne și nutrețuri combinate, precum și incubațiile sau alte instalații similare",
+      "lawQuote": "j) abatoarele şi bazele de recepţie a animalelor;",
+      "weight": 2
     },
     {
-      "text": "Normele de protecție a sănătății au nevoie de avizul Ministerului Agriculturii, care reprezintă fermierii. Legea nu spune dacă avizul e obligatoriu sau în ce termen se dă.",
-      "article": "art. unic pct. 4 (art. 3 alin. (2))",
+      "text": "Promite „condiții stricte” pentru fertilizanți fără să stabilească cerințe sau criterii verificabile. Formula nu adaugă un control de mediu concret și lasă neclar ce condiții suplimentare trebuie îndeplinite pentru protecție.",
+      "article": "art. unic pct. 3 — art. 2 lit. n)",
+      "quote": "unitățile de producție sau distribuție de fertilizanți agricoli, cu condiții stricte de autorizare și control de mediu",
+      "weight": 2
+    },
+    {
+      "text": "Avizul MADR este introdus fără termen, efect precizat sau tranziție pentru normele existente. Pot apărea întârzieri și dispute de aplicare; nu rezultă însă un veto expres ori suspendarea automată a normelor actuale.",
+      "article": "art. unic pct. 4 — art. 3 alin. (2)",
       "quote": "emise de Ministerul Sănătății cu avizul Ministerului Agriculturii și Dezvoltării Rurale",
+      "lawQuote": "Zonele de protecţie sanitară şi distanţele minime de protecţie sunt definite şi stabilite la art. 13 din Normele de igienă şi recomandările privind mediul de viaţă al populaţiei",
       "weight": 2
     },
     {
-      "text": "Apare noțiunea nouă de „distanțe minime de protecție”, fără să se spună prin ce diferă de zonele de protecție sanitară. Asta lasă loc la interpretări.",
-      "article": "art. unic pct. 4 (art. 3 alin. (2))",
-      "quote": "Zonele de protecție sanitară și distanțele minime de protecție sunt definite și stabilite prin norme de igienă",
-      "weight": 2
-    },
-    {
-      "text": "„Condiții stricte de autorizare și control de mediu” nu spune care condiții, cine le verifică și dacă înseamnă mai mult decât autorizația de mediu obișnuită.",
-      "article": "art. unic pct. 3 (art. 2 lit. n))",
-      "quote": "cu condiții stricte de autorizare și control de mediu",
-      "weight": 2
-    },
-    {
-      "text": "Fondurile sunt îndreptate spre modernizarea fermelor, inclusiv a celor din interiorul localităților, fără vreun stimulent de mutare. Fermele rămân lângă case, iar conflictele continuă.",
-      "article": "art. unic pct. 6 (art. 6)",
-      "quote": "amplasate în intravilanul localităților sau în afara acestora, care au fost înființate și funcționează legal",
-      "weight": 2
-    },
-    {
-      "text": "Articolul trimite la Planul Strategic PAC 2023-2027, deci devine depășit după 2027. În plus, e doar declarativ: nu acordă bani și nu creează drepturi noi.",
-      "article": "art. unic pct. 6 (art. 6)",
-      "quote": "pot accesa fonduri structurale în vederea modernizării și restructurării fermelor agricole prin Planul Strategic PAC 2023-2027",
-      "weight": 1
-    },
-    {
-      "text": "Condiția că acțiunea în demolare are „scopul exclusiv” de a preveni disconfortul nu are niciun criteriu prin care instanța să o verifice.",
-      "article": "art. unic pct. 5 (art. 5)",
-      "quote": "cu scopul exclusiv de a preveni și limita disconfortul și riscurile sanitare",
-      "weight": 1
-    },
-    {
-      "text": "Termenul „incubațiile” pare greșit (probabil „incubatoarele”). Trebuie verificat față de documentul oficial, ca să nu creeze confuzie.",
-      "article": "art. unic pct. 2 (art. 2 lit. j))",
-      "quote": "nutrețuri combinate, precum și incubațiile sau alte instalații similare",
+      "text": "Leagă modernizarea de planul pentru 2023–2027, fără referire la programele succesoare. La schimbarea cadrului de finanțare, articolul riscă să devină din nou depășit și să necesite modificare.",
+      "article": "art. unic pct. 6 — art. 6",
+      "quote": "pot accesa fonduri structurale în vederea modernizării și restructurării fermelor agricole prin Planul Strategic PAC 2023-2027.",
+      "lawQuote": "pot accesa fonduri structurale în vederea modernizării şi restructurării fermelor agricole prin Programul Naţional de Dezvoltare Rurală.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Renunțarea la extinderea din art. 2 (fabrici de carne, nutrețuri, fertilizanți, „alte instalații similare”) și condiționarea demolării caselor autorizate de anularea prealabilă a autorizației, cu despăgubiri.",
+    "text": "Eliminați pct. 2 și 3, păstrând beneficiarii actuali; rămân de clarificat procedura avizului MADR, aplicarea normelor sanitare existente și referirea exclusivă la planul pentru 2023–2027.",
     "removes": [
       0,
       1,
-      2,
-      5,
-      8,
-      9
+      2
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 3.5
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 14,
-    "verified": 14
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 8,
+    "lawVerified": 8
   }
 }

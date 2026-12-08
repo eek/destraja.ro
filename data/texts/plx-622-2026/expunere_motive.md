@@ -115,33 +115,24 @@ Deputat AUR Florin-Bogdan Velcescu
 |  |  |  |  |
 |  |  |  |  |
 
-Susținătorilor propunerii legislative — Lege pentru completarea Legii nr. 227/2015
-
-LISTA
-
-privind Codul fiscal
-
-Nr.
-
-Numele și prenumele
-
-Grupul parlamentar
-
-Semnătura
-
-PET fisor PE i
-
-AVP AVE
-
-7 SR, Ge RE
-
-AOC
-
-| VAS ce NE RHI AUR ȘI) Sfe- fe E 6 Ord WTRSt | fue + AREA iri oo rr AVP. 2 Viu Hong | LAB Il An d-le n laud AVE A Yocof = CTpriom AIR. DI Cita înz |Secl
+Susținătorilor propunerii legislative — Lege pentru completarea Legii nr. 227/2015 LISTA privind Codul fiscal
 
 <table>
 <tbody>
 <tr><td>Nr.</td><td>Numele și prenumele</td><td>Grupul parlamentar</td><td>Semnătura</td></tr>
+<tr><td>1</td><td>PETRIGOR PEIV</td><td>AVR</td><td rowspan="13"></td></tr>
+<tr><td>2</td><td>Paroasea Teefe</td><td>AUR</td></tr>
+<tr><td>3</td><td>Pete George Casiol</td><td>AER</td></tr>
+<tr><td>4</td><td>VASICE MARIAH</td><td>AUR</td></tr>
+<tr><td>5</td><td>Sheu Geannin</td><td>AUR</td></tr>
+<tr><td>6</td><td>CRISTINA SUMITESCU</td><td>AOE</td></tr>
+<tr><td>7</td><td>STOICA CITRIAN-TITI</td><td>A.V.R.</td></tr>
+<tr><td>8</td><td>BANIELA STEFANESC</td><td>AVR</td></tr>
+<tr><td>9</td><td>VLTHU HICOLHE</td><td>AUR</td></tr>
+<tr><td>10</td><td>Silgeon Coblin</td><td>AUR</td></tr>
+<tr><td>11</td><td>Andrei Girlau</td><td>AVR</td></tr>
+<tr><td>12</td><td>LocoB E. Cipzion</td><td>A.V.R.</td></tr>
+<tr><td>13</td><td>Odfoc VAKIN</td><td>AER</td></tr>
 <tr><td>15.</td><td>Constantineau Rosica</td><td>Aue</td><td rowspan="14"></td></tr>
 <tr><td>15.</td><td>Sondu M. lonuf</td><td>AUR</td></tr>
 <tr><td>16</td><td>Andrei Gralale</td><td>AVR</td></tr>

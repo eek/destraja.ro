@@ -1,0 +1,67 @@
+{
+  "slug": "plx-559-2024",
+  "billId": "PL-x 559/2024",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:22:22.939Z",
+  "inputHash": "1288cdedd657",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 905,
+    "memoChars": 14732,
+    "baseline": {
+      "file": "data/baseline/plx-559-2024.json",
+      "key": "486158736c11a841",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O majorare a grilei salariale cu beneficii condiționate, slăbită de suma fixă, de necorelarea cu grilele speciale și de fundamentarea bugetară insuficientă.",
+  "good": [
+    {
+      "text": "Ridică valoarea din grilă de la 2.535 la 3.500 lei; prin aplicarea gradațiilor existente, poate crește venitul asistenților personali dacă rezultatul depășește salariul minim obligatoriu.",
+      "article": "art. unic, rândul 45",
+      "quote": "Părinte social, îngrijitor la domiciliu, asistent personal, asistent personal profesionist | M,G | 3.500 | 1,01",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Derogă fără termen de la calculul prin salariul minim și fixează grila la 3.500 lei; coeficientul 1,01 nu asigură actualizarea. Minimul obligatoriu poate absorbi majorarea și diferențele efective de vechime.",
+      "article": "art. unic, derogarea de la art. 12 alin. (2) și rândul 45",
+      "quote": "Prin derogare de la prevederile art.12 alin.(2) din Legea-cadru nr.153/2017 privind salarizarea personalului plătit din fonduri publice",
+      "lawQuote": "se stabilesc prin înmulțirea coeficienților prevăzuți în anexele nr. I-VIII cu salariul de bază minim brut pe țară garantat în plată în vigoare.",
+      "weight": 3
+    },
+    {
+      "text": "Nu corelează suma de 3.500 lei cu grilele OUG nr. 19/2024, deja aplicabile pentru trei dintre cele patru funcții; rămâne neclar ce bază salarială trebuie folosită pentru acestea.",
+      "article": "art. unic, rândul 45; raportarea la art. I alin. (2) din OUG nr. 19/2024",
+      "quote": "Părinte social, îngrijitor la domiciliu, asistent personal, asistent personal profesionist | M,G | 3.500 | 1,01",
+      "lawQuote": "se stabilesc și se acordă eșalonat, în două tranșe, conform anexei nr. 2 la prezenta ordonanță de urgență.",
+      "weight": 2
+    },
+    {
+      "text": "Nu identifică sursa finanțării majorării, iar estimarea din motivare nu prezintă un calcul verificabil; există risc de cheltuieli neacoperite și de contestare a respectării cerințelor constituționale bugetare.",
+      "article": "art. unic — finanțarea aplicării",
+      "quote": null,
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Înlocuiți suma fixă cu o bază indexată cu salariul minim pentru gradațiile existente, corelați-o cu OUG nr. 19/2024 fără reduceri salariale și identificați finanțarea pe baza unui calcul verificabil.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 3,
+    "verified": 3,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

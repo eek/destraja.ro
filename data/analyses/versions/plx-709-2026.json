@@ -1,72 +1,69 @@
 {
   "slug": "plx-709-2026",
   "billId": "PL-x 709/2026",
-  "updatedAt": "2026-10-29T13:35:40.064Z",
+  "updatedAt": "2026-11-30T23:59:36.995Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L571FG.PDF",
       "source": "senat.ro",
-      "riskScore": 2,
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Parcuri științifice: pot avea mai multe universități partenere, iar administratorul are mână mai liberă",
-      "summaryTlDr": "Lege tehnică și în mare utilă: confirmă că un parc științific poate avea mai multe universități sau institute partenere și relaxează rolul administratorului. Problemele sunt de redactare (majoritatea la desemnarea administratorului, termenul de 12 luni), nu de fond.",
+      "plainTitle": "Parcuri științifice: pot fi mai multe universități fondatoare, iar administratorul poate face mai mult decât să administreze spații",
+      "summaryTlDr": "Este o actualizare tehnică utilă pentru o ordonanță din 2002 rămasă aproape neschimbată. Nu introduce taxe, sancțiuni sau poveri noi. Punctele slabe sunt două: „votul majorității” nu e definit și lipsesc reguli care să împiedice administratorul, acum cu activitate lărgită, să-și favorizeze propriile afaceri față de firmele găzduite.",
       "scores": {
-        "agy": 2,
+        "agy": 4,
         "claude": 2,
-        "codex": 2
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/700/00/9/se802.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Parcurile științifice pot avea mai multe universități partenere, iar administratorii pot face mai mult decât să gestioneze clădiri",
-      "summaryTlDr": "Lege tehnică și în general utilă: deschide parcurile științifice către mai mulți parteneri academici și scoate administratorul din rolul de simplu gestionar de spații. Problemele sunt de redactare (o trimitere greșită la „OG 14/2022” și o regulă de vot neclară) plus o schimbare de fond prezentată drept simplă corelare.",
+      "plainTitle": "Parcurile științifice: administratorul poate face și altceva decât să administreze, iar universitățile pot fi mai multe",
+      "summaryTlDr": "Este o lege tehnică și în mare parte benefică: scoate o restricție rigidă pentru firmele care administrează parcurile științifice și clarifică faptul că un parc poate avea mai mulți parteneri academici. Are însă scăpări de redactare: Art. II trimite la o ordonanță din 2022 care nu există, nu spune cine este «autoritatea competentă» și nu precizează ce înseamnă «majoritatea».",
       "scores": {
         "agy": 2,
         "claude": 2,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
     {
       "from": "initiator",
       "to": "senat",
-      "direction": "mai_putin_riscant",
-      "headline": "Activitățile în plus ale administratorului parcului pot fi doar secundare, nu principale",
-      "summary": "Acum se precizează că administratorul parcului poate face alte activități doar ca activități secundare. Dispare termenul de 12 luni pentru actualizare și apare o notificare în 30 de zile. Rămân problemele mari: majoritatea de vot nedefinită și parcuri autorizate fără nicio universitate.",
+      "direction": "la_fel",
+      "headline": "Administratorii de parcuri nu mai au termen de 12 luni, dar trebuie să anunțe schimbarea în 30 de zile",
+      "summary": "Acum, activitățile în plus ale administratorului sunt numite explicit secundare, termenul de 12 luni pentru actualizarea obiectului de activitate dispare și apare o notificare la 30 de zile după înregistrare. Riscul rămâne cam același, dar textul trimite greșit la o ordonanță din 2022.",
       "changes": [
         {
-          "title": "Activitățile în plus ale administratorului devin doar secundare",
-          "text": "La art. 1 alin. (5), activitățile în plus ale administratorului, necesare obiectivelor parcului, pot fi acum înregistrate ca activități secundare. Activitatea principală rămâne administrarea parcului.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 1 alin. (5)",
-          "before": "precum și orice activitate necesară atingerii obiectivelor prevăzute la art. 2 din prezenta ordonanță",
-          "after": "precum și orice alte activități necesare atingerii obiectivelor prevăzute la art.2, putând fi înregistrate ca activități secundare",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
           "title": "Dispare termenul de 12 luni pentru actualizarea activității",
-          "text": "La art. II alin. (1), administratorii existenți care vor activități secundare au acum obligația de a-și actualiza obiectul de activitate. Termenul de 12 luni prevăzut inițial dispare.",
+          "text": "Art. II alin. (1): inițial, administratorii care voiau activități noi își actualizau obiectul de activitate în 12 luni. Acum obligația rămâne, dar fără niciun termen.",
           "effect": "neutru",
           "major": false,
           "article": "art. II alin. (1)",
           "before": "procedează la actualizarea obiectului de activitate înscris în Registrul Comerțului, în termen de 12 luni de la data intrării în vigoare a prezentei legi",
-          "after": "au obligația de a-și actualiza obiectul de activitate înscris în Registrul Comerțului",
+          "after": "astfel cum a fost modificată prin prezenta lege, au obligația de a-și actualiza obiectul de activitate înscris în Registrul Comerțului.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Actualizarea trebuie notificată autorității în 30 de zile",
-          "text": "Art. II alin. (2) adaugă obligația de a notifica actualizarea obiectului de activitate «autorității competente» în 30 de zile. Textul nu spune care este această autoritate.",
+          "title": "Notificare nouă în 30 de zile, autoritate nenumită",
+          "text": "Art. II alin. (2): acum, actualizarea obiectului de activitate trebuie notificată în 30 de zile „autorității competente”, fără să se spună care este aceasta.",
           "effect": "neutru",
           "major": false,
           "article": "art. II alin. (2)",
@@ -74,78 +71,106 @@
           "after": "Actualizarea obiectului de activitate se notifică autorității competente în termen de 30 de zile de la înregistrarea acesteia.",
           "beforeAbsent": true,
           "afterAbsent": false
+        },
+        {
+          "title": "Activitățile în plus ale administratorului devin secundare",
+          "text": "Art. I pct. 1, art. 1 alin. (5): activitățile necesare obiectivelor parcului, pe lângă administrare, pot fi acum înregistrate explicit ca activități secundare.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. I pct. 1, art. 1 alin. (5)",
+          "before": "a cărei activitate principală este administrarea parcului știintific și tehnologic, precum și orice activitate necesară atingerii obiectivelor prevăzute la art. 2 din prezenta ordonanță.",
+          "after": "a cărei activitate principală este administrarea parcului științific și tehnologic, precum și orice alte activități necesare atingerii obiectivelor prevăzute la art.2, putând fi înregistrate ca activități secundare.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Trimitere greșită la o ordonanță din 2022",
+          "text": "Art. II alin. (1): textul adoptat trimite la „Ordonanța Guvernului nr.14/2022”, an greșit; ordonanța modificată e din 2002. Eroarea materială trebuie corectată.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": "art. II alin. (1)",
+          "before": "care doresc să desfășoare activitățile prevăzute la art. 1 alin. (5)",
+          "after": "intenționează să desfășoare activități secundare potrivit dispozițiilor art.1 alin (5) din Ordonanța Guvernului nr.14/2022 privind constituirea și funcționarea parcurilor științifice și tehnologice",
+          "beforeAbsent": false,
+          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Un parc poate fi autorizat fără nicio universitate, doar cu o unitate de cercetare",
+            "text": "Administratorul poate presta servicii proprii fără contabilitate separată sau reguli contra favorizării",
             "major": true,
-            "article": "art. 6 alin. (2) lit. b)"
+            "article": "art. I pct. 1, art. 1 alin. (5)"
           },
           {
-            "text": "Nu se spune dacă majoritatea pentru administrator e pe cap sau pe cote",
-            "major": true,
-            "article": "art. 1 alin. (5)"
-          },
-          {
-            "text": "Înlocuirea sau revocarea ulterioară a administratorului nu e reglementată",
+            "text": "„Votul majorității” nu spune dacă e al membrilor sau al cotelor",
             "major": false,
-            "article": "art. 1 alin. (5)"
+            "article": "art. I pct. 1, art. 1 alin. (5)"
           },
           {
-            "text": "Nicio autoritate nu verifică dacă activitățile secundare sunt «necesare» obiectivelor parcului",
+            "text": "Nu se spune cum se înlocuiește administratorul după constituirea parcului",
             "major": false,
-            "article": "art. 1 alin. (5)"
+            "article": "art. I pct. 1, art. 1 alin. (5)"
           },
           {
-            "text": "Nu se spune care e «autoritatea competentă» ce primește notificarea",
-            "major": false,
-            "article": "art. II alin. (2)"
-          },
-          {
-            "text": "Trimitere greșită la «Ordonanța Guvernului nr.14/2022» în loc de 14/2002",
+            "text": "Trimitere greșită la Ordonanța Guvernului nr. 14/2022 în loc de 14/2002",
             "major": false,
             "article": "art. II alin. (1)"
+          },
+          {
+            "text": "Obligația de actualizare a obiectului de activitate nu are termen",
+            "major": false,
+            "article": "art. II alin. (1)"
+          },
+          {
+            "text": "Nu se spune care este autoritatea competentă care primește notificarea",
+            "major": false,
+            "article": "art. II alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Administratorul poate face și activități secundare, nu doar administrarea parcului",
+            "text": "Administratorul poate desfășura, ca secundare, activități necesare obiectivelor parcului",
             "major": true,
-            "article": "art. 1 alin. (5)"
+            "article": "art. I pct. 1, art. 1 alin. (5)"
           },
           {
             "text": "Asocierea poate include una sau mai multe universități sau unități de cercetare",
             "major": false,
-            "article": "art. 1 alin. (4)"
+            "article": "art. I pct. 1, art. 1 alin. (4)"
           },
           {
-            "text": "Schimbarea obiectului de activitate nu afectează autorizația și nu cere reautorizare",
+            "text": "Actualizarea obiectului de activitate nu afectează autorizația și nu cere reautorizare",
             "major": false,
             "article": "art. II alin. (2)"
           },
           {
-            "text": "Autoritatea este anunțată de actualizarea obiectului de activitate în 30 de zile",
+            "text": "Condiția de autorizare e corelată cu posibilitatea mai multor instituții",
             "major": false,
-            "article": "art. II alin. (2)"
+            "article": "art. I pct. 2, art. 6 alin. (2) lit. b)"
           },
           {
-            "text": "Terminologie actualizată: societăți reglementate de Legea 31/1990, nu «societăți comerciale»",
+            "text": "Terminologie actualizată: societăți reglementate de Legea nr. 31/1990",
             "major": false,
-            "article": "art. 1 alin. (4)-(5)"
+            "article": "art. I pct. 1"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 12,
-        "removed": 12,
-        "same": 0.08
+        "added": 14,
+        "removed": 14,
+        "same": 0.13
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:29:51.431Z"
+      "schema": 4,
+      "basis": {
+        "a": "c46241a3bed92f19",
+        "b": "62e729a776e30708",
+        "findings": "3f954cbf8621ac65",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T20:42:03.214Z"
     }
   ]
 }

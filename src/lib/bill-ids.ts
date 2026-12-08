@@ -35,7 +35,7 @@ export type BillRef =
 export function parseBillRef(input: string): BillRef | null {
   const q = input.trim().replace(/[‐-―−]/g, '-');
   if (!q || q.length > 300) return null;
-  if (/^https?:\/\//i.test(q) || /^(www\.)?(destraja\.ro|lastraja\.ro|cdep\.ro|senat\.ro)\//i.test(q)) {
+  if (isLink(q)) {
     let url: URL;
     try {
       url = new URL(/^https?:/i.test(q) ? q : `https://${q}`);
@@ -64,6 +64,37 @@ export function parseBillRef(input: string): BillRef | null {
   if (bare) return { kind: 'keys', keys: BARE_PREFIXES.map((p) => `${p}${Number(bare[1])}${bare[2]}`), any: true };
   if (SLUG.test(q.toLowerCase())) return { kind: 'keys', keys: [normalizeId(q)], any: false };
   return null;
+}
+
+/** /date/index-id.json (src/lib/open-data.ts): cheia unui număr sau a unei adrese („cod:27972”, „idp:22931”) → slug-ul
+ *  proiectului; câteva chei duc la mai multe proiecte (`ambiguous`). */
+export type IdIndex = { ids: Record<string, string>; ambiguous?: Record<string, string[]> };
+
+/** O adresă lipită în căutare: site-ul ei și proiectele la care duce (niciunul: nu e adresa unui proiect pe care îl avem). */
+export type LinkMatch = { host: string; slugs: string[] };
+
+const LINK = /^https?:\/\/|^(www\.)?(destraja\.ro|lastraja\.ro|cdep\.ro|senat\.ro)\//i;
+/** Textul e o adresă (cu http sau începând cu unul dintre site-urile noastre). */
+export const isLink = (q: string) => LINK.test(q.trim());
+
+/** Dacă textul e o adresă, proiectele de la ea după index; null dacă nu e o adresă. Adresa nu se deschide niciodată. */
+export function billsFromLink(q: string, index: IdIndex): LinkMatch | null {
+  const text = q.trim();
+  if (!isLink(text)) return null;
+  let host = '';
+  try {
+    host = new URL(/^https?:/i.test(text) ? text : `https://${text}`).hostname.toLowerCase().replace(/^www\./, '');
+  } catch {
+    return { host, slugs: [] };
+  }
+  if (host === 'xn--destraj-f4a.ro') host = 'destrajă.ro';
+  const ref = parseBillRef(text);
+  if (ref?.kind !== 'keys') return { host, slugs: [] };
+  for (const key of ref.keys) {
+    if (Object.hasOwn(index.ids, key)) return { host, slugs: [index.ids[key]] };
+    if (index.ambiguous && Object.hasOwn(index.ambiguous, key)) return { host, slugs: index.ambiguous[key] };
+  }
+  return { host, slugs: [] };
 }
 
 /** „20-11-2026”, „20.11.2026”, „5.3.2026” sau „2026-11-20” → „2026-11-20”; orice altceva (sau o dată imposibilă) → null. */

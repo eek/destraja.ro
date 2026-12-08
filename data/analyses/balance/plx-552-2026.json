@@ -1,60 +1,64 @@
 {
   "slug": "plx-552-2026",
   "billId": "PL-x 552/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:08:20.398Z",
-  "inputHash": "f3a59798c29e",
-  "riskScore": 2,
-  "summary": "O lege mică și utilă, care clarifică cine poate folosi zilieri, dar al cărei singur alineat nou este redactat stângaci și poate rata o parte din țintă.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:20:25.219Z",
+  "inputHash": "019869836877",
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 1476,
+    "memoChars": 4717,
+    "baseline": {
+      "file": "data/baseline/plx-552-2026.json",
+      "key": "8523fdf9f4e9619d",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O clarificare utilă pentru ONG-uri și culte, dar redactată stângaci la articolul privind beneficiarii fără cod CAEN.",
   "good": [
     {
-      "text": "Entitățile fără cod CAEN, cum ar fi multe parohii sau asociații, pot folosi legal zilieri. Munca lor ocazională iese astfel din zona muncii la negru.",
-      "article": "art. unic pct. 2 (art. 13 alin. (3))",
-      "quote": "Activitățile prevăzute la alin.(1) pot fi prestate inclusiv de către beneficiarii care nu au cod CAEN prevăzute la art.1 alin.(1) lit.b).",
-      "weight": 3
-    },
-    {
-      "text": "Asociațiile, fundațiile, unitățile de cult și instituțiile cultelor sunt numite expres ca beneficiari. Se încheie interpretările diferite de la o instituție la alta.",
-      "article": "art. unic pct. 1 (art. 1 alin. (1) lit. b))",
-      "quote": "inclusiv asociațiile și fundațiile, precum și unitățile de cult și instituțiile aparținând cultelor religioase recunoscute potrivit legii",
+      "text": "Menționează expres asociațiile, fundațiile și unitățile de cult ca beneficiari, deși persoanele juridice erau deja incluse, reducând interpretările neunitare ale inspectorilor de muncă.",
+      "article": "art. unic pct. 1",
+      "quote": "persoanele juridice, inclusiv asociațiile și fundațiile, precum și unitățile de cult și instituțiile aparținând cultelor religioase recunoscute potrivit legii",
+      "lawQuote": "unitățile administrativ-teritoriale, persoana juridică, persoana fizică autorizată, întreprinderea individuală, întreprinderea familială, pentru care zilierul desfășoară activități necalificate cu caracter ocazional;",
       "weight": 2
     },
     {
-      "text": "Extinderea privește doar activitățile deja permise de lege. Nu adaugă domenii noi și nu atinge durata maximă, plata minimă sau drepturile zilierului.",
-      "article": "art. unic pct. 2 (art. 13 alin. (3))",
-      "quote": "Activitățile prevăzute la alin.(1) pot fi prestate inclusiv",
-      "weight": 1
+      "text": "Permite beneficiarilor fără cod CAEN să folosească legal zilieri în domeniile deja permise de lege, reducând munca la negru fără a extinde lista activităților acceptate.",
+      "article": "art. unic pct. 2",
+      "quote": "Activitățile prevăzute la alin.(1) pot fi prestate inclusiv de către beneficiarii care nu au cod CAEN prevăzute la art.1 alin.(1) lit.b).",
+      "lawQuote": "Munca necalificată cu caracter ocazional se poate presta în următoarele domenii prevăzute în Clasificarea activităților din economia națională, actualizată:",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Textul vizează doar cine „nu are cod CAEN”. Asociațiile sau parohiile care au un cod din alt domeniu (ex. 9491) pot rămâne pe dinafară, deși sunt în aceeași situație.",
-      "article": "art. unic pct. 2 (art. 13 alin. (3))",
-      "quote": "pot fi prestate inclusiv de către beneficiarii care nu au cod CAEN",
+      "text": "Art. 13 alin. (3) inversează rolurile și scrie că activitățile sunt „prestate de către beneficiarii”, nu de zilieri pentru beneficiari, cu dezacord gramatical („prevăzute”), ceea ce riscă blocaje la aplicare.",
+      "article": "art. unic pct. 2",
+      "quote": "Activitățile prevăzute la alin.(1) pot fi prestate inclusiv de către beneficiarii care nu au cod CAEN prevăzute la art.1 alin.(1) lit.b).",
+      "lawQuote": "zilier - persoana fizică, cetățean român sau străin, ce are capacitate de muncă și care desfășoară activități necalificate cu caracter ocazional, pentru un beneficiar",
       "weight": 2
     },
     {
-      "text": "Textul spune că activitățile sunt prestate „de către beneficiari”, dar munca o face zilierul pentru beneficiar. Formularea greșită lasă loc de interpretări.",
-      "article": "art. unic pct. 2 (art. 13 alin. (3))",
-      "quote": "Activitățile prevăzute la alin.(1) pot fi prestate inclusiv de către beneficiarii",
+      "text": "Nu clarifică dacă beneficiarii fără cod CAEN pot folosi zilieri și pentru curățenia, întreținerea și manipularea mărfurilor din alin. (2) și nici cum se verifică încadrarea în domeniile CAEN din alin. (1).",
+      "article": "art. unic pct. 2",
+      "quote": "Activitățile prevăzute la alin.(1) pot fi prestate inclusiv de către beneficiarii care nu au cod CAEN prevăzute la art.1 alin.(1) lit.b).",
+      "lawQuote": "Activitățile de manipulare mărfuri și activitățile de curățenie și întreținere se prestează numai în domeniile de activitate prevăzute la alin. (1).",
       "weight": 2
     },
     {
-      "text": "„Prevăzute” nu se acordă cu „beneficiarii”. Nu e clar dacă trimiterea la art. 1 privește beneficiarii sau activitățile, deci textul e neclar.",
-      "article": "art. unic pct. 2 (art. 13 alin. (3))",
-      "quote": "beneficiarii care nu au cod CAEN prevăzute la art.1 alin.(1) lit.b)",
+      "text": "Sintagma „instituțiile aparținând cultelor” nu precizează dacă vizează doar structuri cu personalitate juridică; entitățile fără personalitate juridică nu pot ține legal Registrul electronic și plăti taxele.",
+      "article": "art. unic pct. 1",
+      "quote": "precum și unitățile de cult și instituțiile aparținând cultelor religioase recunoscute potrivit legii, persoanele fizice autorizate, întreprinderile individuale și întreprinderile familiale",
+      "lawQuote": "registrul electronic de evidență a zilierilor, denumit în continuare Registru - registru cu regim special, întocmit de către beneficiar sau un împuternicit al acestuia",
       "weight": 2
-    },
-    {
-      "text": "Fără cod CAEN, nu se mai poate verifica dacă munca zilierului are legătură cu activitatea reală a beneficiarului. Controlul devine mai greu pentru inspectori.",
-      "article": "art. unic pct. 2 (art. 13 alin. (3))",
-      "quote": "inclusiv de către beneficiarii care nu au cod CAEN",
-      "weight": 1
     }
   ],
   "fix": {
-    "text": "Alin. (3) ar trebui rescris: „Activitățile prevăzute la alin. (1) pot fi desfășurate de zilieri și pentru beneficiarii prevăzuți la art. 1 alin. (1) lit. b) care nu au cod CAEN sau al căror cod CAEN nu corespunde acestor domenii.”",
+    "text": "Reformularea art. 13 alin. (3) pentru a indica clar că zilierii prestează activitățile din alin. (1) și (2) pentru beneficiarii fără cod CAEN și precizarea că instituțiile de cult vizate au personalitate juridică.",
     "removes": [
       0,
       1,
@@ -64,7 +68,9 @@
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

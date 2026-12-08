@@ -1,7 +1,11 @@
 {
   "slug": "plx-100-2026",
   "billId": "PL-x 100/2026",
-  "updatedAt": "2026-10-29T12:33:45.836Z",
+  "updatedAt": "2026-11-30T18:39:43.042Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
@@ -10,13 +14,15 @@
       "source": "senat.ro",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Ordonanța-omnibus din sănătate: ghiduri medicale fără avizul ministerului, malpraxis, rezidențiat și angajări fără concurs",
-      "summaryTlDr": "Pachetul are măsuri bune pentru pacienți: spitalul răspunde solidar pentru malpraxis, cabinetele de familie devin de utilitate publică, rezidențiatul se simplifică. În aceeași ordonanță intră însă și angajări fără concurs, interimate fără termen la ANDIS și ghiduri medicale scoase de sub orice control public, toate justificate cu o urgență formulată generic.",
+      "plainTitle": "Colegiile medicale preiau ghidurile și experții de malpraxis, iar spitalele răspund și pentru medicii colaboratori",
+      "summaryTlDr": "Ordonanță-omnibus deja în vigoare, cu un câștig real pentru pacienți: spitalul răspunde și pentru medicii pe contract. În schimb, dă colegiilor profesionale atât ghidurile după care se judecă greșeala medicală, cât și lista experților de malpraxis, fără garanții de transparență. Urgența e justificată parțial prin măsuri care nu apar în text, iar câteva articole sunt redactate neglijent.",
       "scores": {
         "agy": 6,
         "claude": 5,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Ordonanța-omnibus din sănătate: ghiduri medicale fără avizul ministerului, spitale răspunzătoare la malpraxis, angajări fără concurs",
-      "summaryTlDr": "Ordonanța e în mare parte utilă: spitalele răspund alături de personal față de pacienți, rezidențiatul se simplifică, iar medicina de familie primește statutul de utilitate publică anunțat în preambul. În schimb, colegiile profesionale ajung să stabilească atât standardul de practică, cât și cine îl judecă în malpraxis, iar angajările și interimatele se pot face fără concurs. Merită aprobată cu amendamente de transparență, nu în bloc.",
+      "plainTitle": "Ordonanța-omnibus din sănătate: ghiduri medicale date colegiilor, răspundere pentru malpraxis extinsă, angajări scoase de sub înghețare",
+      "summaryTlDr": "Multe măsuri sunt utile: spitalul răspunde și pentru medicii colaboratori, rezidențiatul se simplifică, iar înghețarea posturilor nu mai blochează sănătatea și 112. Însă statul cedează colegiilor profesionale controlul asupra ghidurilor și al experților din malpraxis, iar textul are norme trunchiate și o motivare a urgenței pentru măsuri care nici nu apar în ordonanță.",
       "scores": {
         "agy": 6,
         "claude": 4,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,69 +47,80 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit ordonanța în forma inițială; textul nu s-a schimbat",
-      "summary": "Senatul nu a modificat nimic: proiectul a fost adoptat tacit, în forma inițiatorului. Rămân ghidurile medicale fără avizul Ministerului Sănătății și MAI co-autor al regulilor pentru ambulanțele private; rămâne și câștigul pentru pacienți: spitalul răspunde solidar pentru malpraxis.",
+      "headline": "Senatul a adoptat tacit ordonanța, fără nicio modificare: rămân aceleași riscuri și câștiguri",
+      "summary": "Senatul nu a schimbat nimic de fond. Ordonanța a trecut tacit, în forma inițială. Ghidurile medicale și experții de malpraxis rămân la colegiile profesionale, iar spitalele răspund în continuare și pentru medicii pe contract.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Ghidurile de practică, reper în malpraxis, nu mai au avizul Ministerului Sănătății",
+            "text": "Ghidurile medicale, etalon în malpraxis, avizate doar de CMR/CMSR, fără minister",
             "major": true,
-            "article": "art. I pct. 1 (art. 4 alin. (1) lit. g) din Legea 95/2006)"
+            "article": "OUG 84/2025, art. I pct. 1, 9, 10 (art. 4 lit. g, art. 414, art. 512)"
           },
           {
-            "text": "MAI, care coordonează SMURD, scrie împreună cu MS regulile pentru ambulanțele private",
+            "text": "Experții de malpraxis aprobați de colegiile profesionale, care judecă propriii membri",
             "major": true,
-            "article": "art. I pct. 2 (art. 92^1 din Legea 95/2006)"
+            "article": "OUG 84/2025, art. I pct. 12, 13 (art. 680 alin. 1)"
           },
           {
-            "text": "Răspunderea solidară crește costurile de asigurare pentru clinicile private mici",
+            "text": "Integrare clinică fără concurs pentru angajații publici deveniți cadre didactice",
             "major": true,
-            "article": null
+            "article": "OUG 84/2025, art. I pct. 3"
           },
           {
-            "text": "Ghidurile se publică fără consultare publică, dată de aplicare sau arhivă a versiunilor",
+            "text": "Ghiduri fără consultare publică, declarații de interese sau revizuire cerută de minister",
             "major": false,
-            "article": "art. I pct. 1 (art. 4 alin. (1) lit. g) din Legea 95/2006)"
+            "article": "OUG 84/2025, art. I pct. 1, 9, 10"
           },
           {
-            "text": "Condițiile de autorizare sunt lăsate unui ordin, fără termen de adoptare sau tranziție",
+            "text": "Formulare contradictorie: „listă națională” aprobată „pentru fiecare județ”",
             "major": false,
-            "article": "art. I pct. 2 (art. 92^1 din Legea 95/2006)"
+            "article": "OUG 84/2025, art. I pct. 12 (art. 680 alin. 1)"
           },
           {
-            "text": "Integrarea clinică fără concurs nu precizează unitatea, specialitatea sau postul",
+            "text": "Plata cheltuielilor comisiei și sancțiunile pentru experți, promise, lipsesc din text",
             "major": false,
-            "article": "art. I pct. 3 (art. 165 din Legea 95/2006)"
+            "article": "OUG 84/2025, art. I pct. 12, 13"
+          },
+          {
+            "text": "Legea nu spune pe ce post și în ce unitate se face integrarea",
+            "major": false,
+            "article": "OUG 84/2025, art. I pct. 3"
           }
         ],
         "good": [
           {
-            "text": "Spitalul răspunde solidar pentru malpraxis, inclusiv pentru medicii în prestări servicii",
+            "text": "Spitalele răspund solidar și pentru medicii pe contract de prestări servicii",
             "major": true,
-            "article": null
+            "article": "OUG 84/2025, art. I pct. 11 (art. 655 alin. 2)"
           },
           {
-            "text": "Cadru unitar de autorizare pentru ambulanțe publice și private, emis de DSP",
+            "text": "Protocoalele naționale de practică rămân la Ministerul Sănătății",
             "major": false,
-            "article": "art. I pct. 2 (art. 92^1 din Legea 95/2006)"
+            "article": "OUG 84/2025, art. I pct. 1 (art. 4 lit. g¹)"
           },
           {
-            "text": "Integrare clinică fără concurs pentru cei care au câștigat deja postul prin concurs",
+            "text": "Comisia de malpraxis e reprezentată de direcția de sănătate publică",
             "major": false,
-            "article": "art. I pct. 3 (art. 165 din Legea 95/2006)"
+            "article": "OUG 84/2025, art. I pct. 12, 13"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:33:35.359Z"
+      "schema": 4,
+      "basis": {
+        "a": "0da749f0ae2baf83",
+        "b": "2ef0b7c70f63636e",
+        "findings": "fb80cc39c07e2f0a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T16:08:37.314Z"
     }
   ]
 }

@@ -1,22 +1,32 @@
 {
   "slug": "plx-474-2025",
   "billId": "Pl-x 474/2025",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-19T10:29:54.873Z",
-  "inputHash": "9857c440d4aa",
-  "riskScore": 4,
-  "summary": "Un scop legitim, dar redactat defectuos în aproape toate prevederile sale.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-07T09:28:43.553Z",
+  "inputHash": "0d0d994bba7c",
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 1855,
+    "memoChars": 4345,
+    "baseline": {
+      "file": "data/baseline/plx-474-2025.json",
+      "key": "24e34455e389ca8b",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Scop legitim de reducere a întârzierilor, dar proiectul este prost redactat cap-coadă: se contrazice singur, lărgește nejustificat prioritatea și nu are reguli clare de aplicare.",
   "good": [
     {
-      "text": "Introduce un termen de 6 luni și programare prioritară la verificare și interviu, urmărind reducerea așteptării de câțiva ani pentru solicitanți.",
-      "article": "art. 19² alin. (1) lit. b)",
-      "quote": "programare cu prioritate la verificarea administrativă a dosarului și la interviul aferent, dacă este cazul.",
+      "text": "Introduce un termen maxim explicit de 6 luni (prelungibil cu 3 luni) și programare prioritară la verificare și interviu, oferind solicitanților vizați un reper legal clar față de așteptările de ani de zile.",
+      "article": "art. 10 alin. (7), art. 19² alin. (1)-(2)",
+      "quote": "termen de soluționare de maximum 6 luni de la data înregistrării complete a dosarului;",
       "weight": 2
     },
     {
-      "text": "Include în procedura prioritară și cererile aflate deja în curs, evitând ca persoanele care așteaptă de mult timp să fie depășite de cererile noi.",
+      "text": "Aplică regimul prioritar și dosarelor deja aflate în lucru, evitând ca persoanele care depun cereri noi să le depășească la coadă pe cele care așteaptă de mult timp.",
       "article": "art. 19² alin. (3)",
       "quote": "Cererile aflate în curs de soluționare la data intrării în vigoare a prezentei legi, formulate de persoanele prevăzute la alin. (1), se soluționează în regim prioritar",
       "weight": 1
@@ -24,45 +34,42 @@
   ],
   "bad": [
     {
-      "text": "Acordă prioritate după cetățenia R. Moldova și la naturalizare, nu după calitatea de fost cetățean român. Discriminează alți solicitanți și depășește scopul reparatoriu.",
-      "article": "art. 19² alin. (1)",
-      "quote": "Cetățenii Republicii Moldova, precum și descendenții acestora până la gradul II inclusiv, care solicită acordarea sau redobândirea cetățeniei române beneficiază de următoarele măsuri procedurale prioritare:",
+      "text": "Prioritatea se dă oricărui cetățean al Republicii Moldova și copiilor sau nepoților săi, inclusiv la naturalizare, fără dovada descendenței din foști cetățeni români cerută de art. 10, discriminând alți solicitanți.",
+      "article": "art. 19² alin. (1), art. 10 alin. (7)",
+      "quote": "Cetățenii Republicii Moldova, precum și descendenții acestora până la gradul II inclusiv, care solicită acordarea sau redobândirea cetățeniei române beneficiază de următoarele măsuri procedurale prioritare",
+      "lawQuote": "Cetățenia română se poate acorda și persoanelor care au pierdut această cetățenie, precum și descendenților acestora până la gradul II inclusiv și care cer redobândirea ei",
       "weight": 3
     },
     {
-      "text": "Art. 10 impune maxim 6 luni la redobândire, dar art. 19² permite 9 luni. Dublarea normelor pe art. 10 în loc de art. 11 lasă neclară situația descendenților de gradul III.",
-      "article": "art. 10 alin. (7) și art. 19² alin. (2)",
-      "quote": "beneficiază de soluționarea cu prioritate a cererii de redobândire a cetățeniei române, în termen de cel mult 6 luni de la data înregistrării complete a dosarului.",
+      "text": "Proiectul obligă la soluționarea prioritară a dosarelor deja depuse, dar nu spune dacă cele 6 luni curg de la depunerea veche sau de la intrarea în vigoare, putând băga instituția în ilegalitate din prima zi.",
+      "article": "art. 19² alin. (3)",
+      "quote": "Cererile aflate în curs de soluționare la data intrării în vigoare a prezentei legi, formulate de persoanele prevăzute la alin. (1), se soluționează în regim prioritar, potrivit dispozițiilor prezentului articol.",
       "weight": 3
     },
     {
-      "text": "Nu definește «înregistrarea completă a dosarului» și nu prevede sancțiuni sau căi de atac la depășirea celor 6 luni, astfel că termenul poate fi amânat sau ignorat.",
-      "article": "art. 19² alin. (1) lit. a)",
-      "quote": "termen de soluționare de maximum 6 luni de la data înregistrării complete a dosarului;",
-      "weight": 2
-    },
-    {
-      "text": "Permite prelungirea cu cel mult 3 luni în «cazuri temeinic justificate», fără criterii legale și fără obligația de motivare sau comunicare către solicitant.",
-      "article": "art. 19² alin. (2)",
+      "text": "Art. 10 alin. (7) impune un termen fix de 6 luni doar pentru redobândire, dar art. 19² dublează regula, o extinde la acordare și permite prelungirea cu 3 luni; nu e clar care regulă primează și ce justifică prelungirea.",
+      "article": "art. 10 alin. (7), art. 19² alin. (1)-(2)",
       "quote": "Termenul prevăzut la alin. (1) lit. a) poate fi prelungit cu cel mult 3 luni, în cazuri temeinic justificate.",
       "weight": 2
     },
     {
-      "text": "Aplică prioritatea cererilor în curs fără a spune de când curge termenul de 6 luni, lăsând dosarele depuse deja de peste 6-9 luni fără o regulă clară.",
-      "article": "art. 19² alin. (3)",
-      "quote": "Cererile aflate în curs de soluționare la data intrării în vigoare a prezentei legi, formulate de persoanele prevăzute la alin. (1), se soluționează în regim prioritar, potrivit dispozițiilor prezentului articol.",
+      "text": "Prioritizarea unui volum mare de dosare fără personal sau buget în plus riscă să lungească așteptarea altor solicitanți, să grăbească verificările de securitate sau să aducă statului procese pierdute pe bani publici.",
+      "article": "art. 19² alin. (1) lit. b) și alin. (3)",
+      "quote": "programare cu prioritate la verificarea administrativă a dosarului și la interviul aferent, dacă este cazul.",
       "weight": 2
     },
     {
-      "text": "Impune programare prioritară pentru cererile noi și vechi fără reguli pentru coada generală, riscând blocarea cererilor celorlalți solicitanți de cetățenie.",
-      "article": "art. 19² alin. (1) lit. b)",
-      "quote": "programare cu prioritate la verificarea administrativă a dosarului și la interviul aferent, dacă este cazul.",
-      "weight": 1
+      "text": "Legea nu definește ce înseamnă «înregistrarea completă a dosarului» de la care curg cele 6 luni și nu prevede nicio sancțiune sau remediu dacă termenul este depășit, lăsând loc blocajelor și interpretărilor.",
+      "article": "art. 10 alin. (7), art. 19² alin. (1) lit. a)",
+      "quote": "beneficiază de soluționarea cu prioritate a cererii de redobândire a cetățeniei române, în termen de cel mult 6 luni de la data înregistrării complete a dosarului.",
+      "weight": 2
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 1,
+    "lawVerified": 1
   }
 }

@@ -1,76 +1,103 @@
 {
   "slug": "plx-406-2024",
   "billId": "PL-x 406/2024",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-10T10:48:37.223Z",
-  "inputHash": "d446bd5aa8e4",
-  "riskScore": 5,
-  "summary": "Măsuri utile pentru salariații cu venitul minim și combaterea evaziunii la accize, dar viciate de incriminări penale neclare, aplicate în 13 zile, și de o cheltuială bugetară neplafonată fără legătură cu legea.",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T09:06:40.120Z",
+  "inputHash": "9dc4a900f512",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 8599,
+    "memoChars": 18729,
+    "baseline": {
+      "file": "data/baseline/plx-406-2024.json",
+      "key": "5afc35a8de1966b9",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "Măsuri utile pentru salariați și combaterea evaziunii, dar compromise de o incriminare penală vagă, un articol-parazit fără buget și un viciu de procedură la Senat.",
   "good": [
     {
-      "text": "Crește de la 200 la 300 lei/lună suma scutită de impozit și contribuții pentru angajații cu salariul minim brut de 3.700 lei, mărind venitul net al salariaților cu venituri mici.",
-      "article": "Art. II din OUG",
+      "text": "Crește de la 200 la 300 lei/lună suma scutită de impozit și contribuții din salariul minim, majorând venitul net al angajaților și reducând contribuția asiguratorie pentru muncă plătită de angajatori.",
+      "article": "art. II din OUG nr. 59/2024",
       "quote": "Începând cu veniturile din salarii și asimilate salariilor aferente lunii iulie 2024, suma de 200 lei/lună reprezentând venituri din salarii și asimilate salariilor pentru care nu se datorează impozit pe venit",
       "weight": 3
     },
     {
-      "text": "Prevenirea evaziunii la accize prin condiționarea mutării produselor accizabile în alte depozite sau a livrării tutunului prelucrat de plata anticipată a accizelor la bugetul de stat.",
-      "article": "Art. I pct. 1 și 2 din OUG (art. 345 alin. (3^1)-(3^4), (4) și (5) Cod fiscal)",
-      "quote": "numai în momentul în care antrepozitarul autorizat sau destinatarul înregistrat face dovada plații la bugetul de stat a valorii accizelor aferente cantității ce urmează a fi deplasată fără a avea loc livrarea produselor către cumpărător.",
+      "text": "Închide o portiță de evaziune: mutarea alcoolului, carburanților și tutunului în alte depozite fără vânzare și livrarea tutunului de către destinatarii înregistrați se fac doar după plata accizei, cu aviz „accize plătite”.",
+      "article": "art. I pct. 1–2 din OUG nr. 59/2024 (art. 345 Cod fiscal)",
+      "quote": "se efectuează numai în momentul în care destinatarul înregistrat face dovada plății la bugetul de stat a valorii accizelor aferente cantității ce urmează a fi deplasată fără a avea loc livrarea produselor către cumpărător.",
+      "weight": 3
+    },
+    {
+      "text": "Permite Ministerului Cercetării să încheie un contract multianual și să finanțeze sediul Centrului European de Competențe în Securitate Cibernetică, îndeplinind angajamentele României față de instituțiile europene.",
+      "article": "art. IV din OUG nr. 59/2024",
+      "quote": "pentru asigurarea sediului Centrului European de Competențe în domeniul Securității Cibernetice și ale altor norme europene sau a înțelegerilor încheiate cu instituțiile europene, Ministerul Cercetării, Inovării și Digitalizării încheie un contract de închiriere multianual",
       "weight": 2
     },
     {
-      "text": "Abrogă obligația rigidă și infracțiunea suprapusă de a depozita produsele accizabile recepționate exclusiv în spațiile declarate, permițând mutarea lor după plata accizelor.",
-      "article": "Art. I pct. 3 și 6 din OUG (art. 375 alin. (1) lit. f) și art. 452 alin. (1) lit",
-      "quote": "3. La articolul 375 alineatul (1), litera f) se abrogă.",
-      "weight": 2
-    },
-    {
-      "text": "Simplifică birocrația prin scutirea destinatarilor certificați de la înregistrarea separată pentru distribuție angro în locurile deja declarate pentru recepția produselor accizabile.",
-      "article": "Art. I pct. 4 din OUG (art. 435 alin. (5) Cod fiscal)",
+      "text": "Scutește destinatarii certificați de obligația obținerii atestatului de distribuție angro pentru spațiile de recepție deja declarate, aplicându-le același tratament ca antrepozitarilor autorizați și destinatarilor înregistrați.",
+      "article": "art. I pct. 4 din OUG nr. 59/2024 (art. 435 alin. (5) Cod fiscal)",
       "quote": "Nu intră sub incidența alin. (3) antrepozitarii autorizați pentru locurile autorizate ca antrepozite fiscale, destinatarii înregistrați și destinatarii certificați, pentru locurile declarate pentru recepția produselor accizabile.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Extinde pedeapsa cu închisoarea de la 2 la 7 ani la toate regulile din art. 345 alin. (3)-(3^3), fără a separa clar neplata accizei de simple erori privind documentele sau regularizarea.",
-      "article": "Art. I pct. 5 și 7 din OUG (art. 452 alin. (1) lit. c) și alin. (2) lit. c) Cod ",
-      "quote": "»c) cu închisoare de la 2 ani la 7 ani, cele prevăzute la lit. a), c), d), h), h'), 1), m) și n).\"",
+      "text": "Trimiterea penală vagă la art. 345 alin. (3)-(3^3) pedepsește cu 2–7 ani închisoare (fără amendă) și sigilarea instalației inclusiv erorile de regularizare lunară, fără prag valoric, estompând limita dintre greșeală și evaziune.",
+      "article": "art. I pct. 5 și 7 din OUG nr. 59/2024 (art. 452 Cod fiscal)",
+      "quote": "cu închisoare de la 2 ani la 7 ani, cele prevăzute la lit. a), c), d)",
+      "lawQuote": "După constatarea faptelor prevăzute la alin. (1) lit. b)-e), g) și i), organul de control competent dispune oprirea activității, sigilarea instalației în conformitate cu procedurile tehnologice de închidere a instalației",
       "weight": 3
     },
     {
-      "text": "Anulează regula de predictibilitate fiscală de 6 luni și impune intrarea în vigoare a noilor obligații și infracțiuni privind accizele în doar 13 zile de la publicare.",
-      "article": "Art. III din OUG",
-      "quote": "Art. III1. - Prin derogare de la prevederile art. 4 alin. (1) din Legea nr. 227/2015 privind Codul fiscal, cu modificările și completările ulterioare, prevederile art. I intră în vigoare la data de 20 iunie 2024.",
+      "text": "OUG modifică infracțiuni (art. 452 Cod fiscal), materie de lege organică (art. 73 alin. 3 lit. h) Constituție), dar Senatul a adoptat aprobarea ca lege ordinară (art. 76 alin. 2), creând risc major de neconstituționalitate.",
+      "article": "art. unic (formula de adoptare a Senatului)",
+      "quote": "Acest proiect de lege a fost adoptat de Senat în ședința din 25 iunie 2024, cu respectarea prevederilor articolului 76 alineatul (2) din Constituția României, republicată.",
       "weight": 3
     },
     {
-      "text": "Introduce o măsură fără legătură cu Codul fiscal, permițând Ministerului Digitalizării să închirieze și să amenajeze multianual un sediu din bugetul de stat, fără niciun plafon de cost.",
-      "article": "Art. IV din OUG",
-      "quote": "Ministerul Cercetării, Inovării și Digitalizării încheie un contract de închiriere multianual, iar costurile aferente închirierii, precum și costurile aferente amenajării, serviciilor și echipamentelor de securitate, al întreținerii si functionar spațiului sunt asigurate din bugetul de stat",
+      "text": "Introduce într-o OUG fiscală un contract multianual și cheltuieli de amenajare și securitate pentru sediul Centrului Cibernetic UE fără nicio motivare a urgenței în preambul și fără vreun leu estimat la impactul bugetar.",
+      "article": "art. IV din OUG nr. 59/2024",
+      "quote": "Ministerul Cercetării, Inovării și Digitalizării încheie un contract de închiriere multianual, iar costurile aferente închirierii, precum și costurile aferente amenajării, serviciilor și echipamentelor de securitate",
+      "weight": 3
+    },
+    {
+      "text": "Derogă de la regula de 6 luni (art. 4 Cod fiscal) și aplică în 13 zile, după 3 zile de consultare, plata anticipată a accizelor și noi infracțiuni, blocând brusc lichiditățile firmelor, mai ales ale IMM-urilor.",
+      "article": "art. III și art. I pct. 1–2 din OUG nr. 59/2024",
+      "quote": "Prin derogare de la prevederile art. 4 alin. (1) din Legea nr. 227/2015 privind Codul fiscal, cu modificările și completările ulterioare, prevederile art. I intră în vigoare la data de 20 iunie 2024.",
+      "lawQuote": "Termenul de plată a accizelor este până la data de 25 inclusiv a lunii următoare celei în care accizele devin exigibile, cu excepția cazurilor pentru care se prevede în mod expres un alt termen de plată.",
       "weight": 2
     },
     {
-      "text": "Obligă firmele să achite anticipat acciza la simpla mutare a mărfii între depozite fără vânzare, blocând lichiditățile, iar noțiunea de „alte locuri de depozitare” nu este definită clar.",
-      "article": "Art. I pct. 1 din OUG (art. 345 alin. (3^1) și (3^3) Cod fiscal)",
-      "quote": "Deplasarea produselor prevăzute la art. 354 alin. (1) din locația în care acestea au fost recepționate de către destinatarul înregistrat către alte locuri de depozitare se efectuează numai în momentul în care destinatarul înregistrat face dovada plății",
+      "text": "Abrogă obligația destinatarilor înregistrați de a depozita marfa doar în spații declarate și infracțiunea aferentă; faptele anterioare lui 20 iunie 2024 neacoperite de noua lit. c) riscă dezincriminarea ca lege penală mai favorabilă.",
+      "article": "art. I pct. 3, 6 și 7 din OUG nr. 59/2024 (art. 375 și 452 Cod fiscal)",
+      "quote": "La articolul 375 alineatul (1), litera f) se abrogă.",
       "weight": 2
+    },
+    {
+      "text": "Textul nu fixează direct durata sumei netaxabile de 300 lei (limitarea la finalul lui 2024 reiese doar din trimiterea la OUG 115/2023), iar gaura bugetară de 261 mil. lei e compensată doar declarativ, fără calcule privind accizele.",
+      "article": "art. II din OUG nr. 59/2024",
+      "quote": "prevăzută la art. LXXIII alin. (1), (4) și (5) din Ordonanța de urgență a Guvernului nr. 115/2023 privind unele măsuri fiscal-bugetare în domeniul cheltuielilor publice, pentru consolidare fiscală, combaterea evaziunii fiscale",
+      "weight": 1
     }
   ],
   "fix": {
-    "text": "Limitarea infracțiunii strict la deplasarea sau livrarea fără plata accizei, acordarea unui termen rezonabil de conformare și eliminarea articolului neplafonat privind închirierea sediului.",
+    "text": "Legea ar trebui adoptată în procedură de lege organică, infracțiunea de la art. 452 alin. (1) lit. c) reformulată strict pe neplata accizelor fără erori de regularizare, iar art. IV mutat într-un act separat cu impact bugetar calculat.",
     "removes": [
       0,
       1,
       2
     ],
     "levelAfter": "green",
-    "scoreAfter": 2
+    "scoreAfter": 2.5
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

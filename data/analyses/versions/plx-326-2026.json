@@ -1,7 +1,7 @@
 {
   "slug": "plx-326-2026",
   "billId": "Pl-x 326/2026",
-  "updatedAt": "2026-11-13T08:57:46.424Z",
+  "updatedAt": "2026-11-30T20:44:42.585Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/300/20/6/pl353.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "România aderă oficial la convenția europeană împotriva meciurilor aranjate",
-      "summaryTlDr": "Este o lege de ratificare utilă și în esență benignă: aduce România în rețeaua europeană anti-blat sportiv. Are însă scăpări de tehnică legislativă: art. 3 este vag și fără sancțiune, ANAD primește atribuții noi fără finanțare, iar ruta parlamentară aleasă pentru ratificare este atipică.",
+      "plainTitle": "România ratifică convenția europeană împotriva meciurilor trucate, iar Agenția Anti-Doping o coordonează",
+      "summaryTlDr": "Ratificarea e utilă și benignă. România intră în singurul tratat obligatoriu dedicat meciurilor trucate, fără taxe sau sancțiuni noi pentru cetățeni. Slăbiciunile sunt tehnice: ANAD primește un rol nou fără bani, iar art. 3 cere „acte normative” în 90 de zile fără să spună cine le face.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
+        "agy": 5,
+        "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl326_cd326_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "România aderă la convenția europeană împotriva meciurilor aranjate",
-      "summaryTlDr": "Lege utilă și în mare parte tehnică. Prin ea, România aderă la singurul tratat obligatoriu împotriva meciurilor trucate și numește ANAD coordonator național. Punctul slab e art. 3: un termen de 90 de zile adresat unor «autorități competente» nenumite, fără sancțiune pentru nerespectare și fără buget.",
+      "plainTitle": "România ratifică convenția europeană împotriva meciurilor aranjate",
+      "summaryTlDr": "Este o lege de ratificare utilă și în esență benignă: aduce România într-un tratat european împotriva aranjării meciurilor și dă coordonarea Agenției Naționale Anti-Doping. Slăbiciunile sunt de redactare și de implementare, mai ales art. 3, care e vag și nerealist, nu capcane pentru cetățeni.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -44,75 +48,75 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a adoptat tacit forma inițiatorului; schimbările sunt doar de formă, fără impact de fond",
-      "summary": "Textul de fond este același. S-au schimbat doar antetul, formula de adoptare (proiectul se consideră adoptat tacit de Cameră, în forma inițială), semnătura și o liniuță din art. 3. Riscurile pentru cetățeni și firme rămân cele de la început.",
+      "headline": "Camera Deputaților a adoptat tacit proiectul în forma inițiatorului, fără nicio schimbare de fond",
+      "summary": "Textul legii a rămas același: Camera Deputaților l-a adoptat tacit, în forma inițială. S-au schimbat doar antetul, formula de adoptare și semnătura. Problemele rămân: ANAD coordonează fără atribuții clare, iar termenul de 90 de zile e vag și fără sancțiune.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Autorități nenumite trebuie să adopte acte administrative în materii penale ce cer lege organică",
+            "text": "ANAD coordonează fără atribuții, buget sau obligații clare pentru celelalte instituții",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Incriminările și răspunderea firmelor cer lege organică, nu acte ale administrației",
             "major": true,
             "article": "art. 3"
           },
           {
-            "text": "ANAD, agenție antidoping, devine coordonator și platformă națională, deși mandatul ei e dopajul",
-            "major": true,
-            "article": "art. 2"
-          },
-          {
-            "text": "ANAD nu primește acces explicit la datele ONJN, ale operatorilor de pariuri sau ale Poliției",
-            "major": true,
-            "article": "art. 2"
-          },
-          {
-            "text": "Nu se prevăd personal, buget sau fișă de impact pentru noile atribuții ANAD",
-            "major": true,
-            "article": "art. 2"
-          },
-          {
-            "text": "Nu se desemnează autoritatea de reglementare a pariurilor cerută de Convenție (ONJN)",
+            "text": "Nu se desemnează autoritatea de reglementare a pariurilor cerută de Convenție",
             "major": true,
             "article": null
           },
           {
-            "text": "Neclar cine primește raportările de pariuri suspecte și cine combate pariurile ilegale",
+            "text": "Lipsesc măsurile contra pariurilor ilegale cerute de Convenție",
             "major": true,
             "article": null
           },
           {
-            "text": "Fără rezerve: se acceptă integral regulile de jurisdicție penală, fără analiză în motivare",
+            "text": "Renunță la toate rezervele, fără explicație sau evaluarea impactului penal",
             "major": true,
             "article": "art. 4"
           },
           {
-            "text": "Termenul de 90 de zile pentru actele de aplicare nu are nicio consecință",
+            "text": "ANAD nu are atribuții de anchetă și nu supraveghează pariurile",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Legea nr. 310/2021 a ANAD nu este modificată pentru noile roluri",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Termenul de 90 de zile vizează autorități nenumite și nu are sancțiune",
             "major": false,
             "article": "art. 3"
           },
           {
-            "text": "Nicio declarație interpretativă privind compatibilitatea cu dreptul Uniunii Europene",
+            "text": "Multe obligații ale Convenției nu se aplică direct fără legi de punere în aplicare",
             "major": false,
-            "article": "art. 4"
-          },
-          {
-            "text": "Proiectul a trecut tacit de Cameră, fără dezbatere și fără corectarea problemelor",
-            "major": false,
-            "article": null
+            "article": "art. 1"
           }
         ],
         "good": [
           {
-            "text": "România ratifică Convenția împotriva manipulării competițiilor sportive",
+            "text": "România ratifică Convenția contra manipulării competițiilor sportive și intră în cooperarea internațională",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Se desemnează explicit o autoritate de coordonare și o platformă națională",
+            "text": "Convenția aduce definiții comune și reguli de protecție a datelor",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "ANAD devine coordonator unic pentru politici și platforma națională",
             "major": false,
             "article": "art. 2"
           },
           {
-            "text": "Se stabilește un termen concret pentru adoptarea actelor de aplicare",
+            "text": "Autoritățile au termen de 90 de zile pentru adaptarea legislației",
             "major": false,
             "article": "art. 3"
           }
@@ -126,7 +130,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-13T08:57:46.424Z"
+      "basis": {
+        "a": "f550a53ff693306c",
+        "b": "4eef7af1e58d301a",
+        "findings": "0f5d993cdd9a332c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:04:41.522Z"
     }
   ]
 }

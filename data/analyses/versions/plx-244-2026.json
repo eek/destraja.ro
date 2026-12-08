@@ -1,37 +1,45 @@
 {
   "slug": "plx-244-2026",
   "billId": "PL-x 244/2026",
-  "updatedAt": "2026-10-29T12:54:52.990Z",
+  "updatedAt": "2026-11-27T10:07:39.694Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L608FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Primăriile cu datorii își pot îngheța executările și renegocia datoriile în instanță",
-      "summaryTlDr": "Ideea unei renegocieri sub controlul instanței pentru primăriile sufocate de datorii este legitimă. Textul le permite însă să înghețe executările și să-și reducă datoriile pe seama furnizorilor și a propriilor salariați, are definiții vagi și erori de redactare. Fără protecții clare pentru salarii și pentru creanțele IMM-urilor, legea riscă să devină o ștergere de datorii plătită de creditori.",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Primăriile cu datorii pot cere la tribunal amânarea și reducerea plăților către creditori",
+      "summaryTlDr": "Un instrument de restructurare pentru primăriile cu datorii are sens, dar textul dă aproape toate pârghiile debitorului. Blochează orice executare și orice proces, iar planul poate fi impus chiar dacă toți creditorii votează împotrivă. Costul îl duc în primul rând firmele mici care lucrează cu primăriile, iar textul e plin de trimiteri greșite.",
       "scores": {
-        "agy": 7,
-        "claude": 6,
-        "codex": 5
-      }
+        "agy": 9,
+        "claude": 7,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/40/4/se263.pdf",
       "source": "cdep.ro",
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Primăriile cu datorii pot cere instanței oprirea executărilor și reducerea datoriilor",
-      "summaryTlDr": "Un colac de salvare pentru primăriile strânse de decontările întârziate de la centru este legitim. Textul însă copiază insolvența firmelor fără praguri de acces și are erori de trimitere. În plus, riscă să le mute pe umerii furnizorilor și salariaților, prin reduceri de creanțe, costul întârzierilor statului.",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Primăriile cu datorii își pot îngheța plățile către firme și pot impune reeșalonări, sub controlul unui tribunal",
+      "summaryTlDr": "Ideea unei restructurări preventive pentru primăriile cu probleme de plată e legitimă. Textul este însă copiat din insolvența firmelor, păstrează uneltele care apasă pe creditori și scoate garanțiile: un plan poate fi impus chiar dacă toate categoriile de creditori l-au respins, iar tăcerea creditorului contează ca vot pentru.",
       "scores": {
-        "agy": 7,
-        "claude": 6,
-        "codex": 5
-      }
+        "agy": 9,
+        "claude": 7,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,90 +47,100 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat fondul textului inițiatorului; s-au schimbat doar numerotarea și punctuația",
-      "summary": "În textul comparat, Senatul a schimbat doar numerotarea, punctuația și grafia. Fondul rămâne: o definiție vagă a dificultății permite oprirea executărilor silite, iar datoriile pot fi plătite doar parțial prin planul votat de creditori.",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițială; conținutul a rămas același",
+      "summary": "Proiectul a trecut tacit de Senat, fără schimbări de fond: diferențele sunt doar de redactare și scanare. Rămân aceleași riscuri: toate executările silite se suspendă, iar un plan respins de creditori poate fi impus tuturor.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "„Dificultatea financiară” e vagă, fără praguri; aproape orice UAT poate opri executările",
+            "text": "Judecătorul omologhează planul chiar dacă toate categoriile de creditori l-au respins",
             "major": true,
-            "article": "art. 4 alin. (1) lit. n)"
+            "article": "art. 29 alin. (2) pct. B, art. 33 alin. (2)"
           },
           {
-            "text": "Planul votat de creditori poate șterge o parte din datorii, fără acordul fiecăruia",
+            "text": "Creditorul care nu votează la termen e socotit că a aprobat planul",
             "major": true,
-            "article": "art. 3 pct. 1, art. 4 alin. (1) lit. r)"
+            "article": "art. 27 alin. (4)"
           },
           {
-            "text": "Salariații sunt creditori; salariile restante pot fi plătite doar parțial prin plan",
+            "text": "Creditorii care votează contra nu au garanția că primesc cât la executare silită",
             "major": true,
-            "article": "art. 4 alin. (1) lit. k)"
+            "article": "art. 29 alin. (4)"
           },
           {
-            "text": "Toate executările silite se suspendă de drept, iar suspendarea nu poate fi ridicată",
+            "text": "Toate executările silite se suspendă, inclusiv pe hotărâri definitive, fără posibilitate de ridicare",
             "major": true,
             "article": "art. 25 alin. (1)-(2)"
           },
           {
-            "text": "Dobânzile și penalitățile datorate creditorilor nu curg până la omologarea planului",
+            "text": "Dobânzile și penalitățile creanțelor afectate nu mai curg de la deschiderea procedurii",
             "major": true,
             "article": "art. 25 alin. (7)"
           },
           {
-            "text": "Furnizorii nu pot rezilia contractele pentru datorii vechi până la omologare",
+            "text": "Procesele creditorilor se suspendă; se reiau doar dacă planul eșuează",
+            "major": true,
+            "article": "art. 46 alin. (2)"
+          },
+          {
+            "text": "Plată parțială, eșalonată până la 48 de luni; doar 10% obligatoriu în primul an",
+            "major": true,
+            "article": "art. 4 lit. r), art. 23 alin. (5)"
+          },
+          {
+            "text": "Dificultatea se dovedește doar prin raportul practicianului ales și plătit de autoritatea locală datoare",
+            "major": true,
+            "article": "art. 8 alin. (2), art. 14, art. 17"
+          },
+          {
+            "text": "Furnizorii trebuie să continue contractele deși nu sunt plătiți pentru datoriile vechi",
             "major": true,
             "article": "art. 26 alin. (1)"
           },
           {
-            "text": "Clauzele contractuale legate de starea de dificultate a UAT sunt considerate nescrise",
-            "major": true,
-            "article": "art. 9 alin. (1)"
-          },
-          {
-            "text": "Primarul poate cere concordatul singur, chiar dacă consiliul local refuză",
-            "major": true,
+            "text": "Primarul sau președintele consiliului județean poate cere procedura și dacă consiliul refuză",
+            "major": false,
             "article": "art. 10 alin. (2)"
           },
           {
-            "text": "Art. 12 permite ridicarea suspendării, dar art. 25 o interzice",
+            "text": "Părțile sunt citate în 48 de ore; încheierea de deschidere nu poate fi suspendată",
+            "major": false,
+            "article": "art. 18 alin. (1), (5)"
+          },
+          {
+            "text": "Deschiderea procedurii se publică doar pe site-ul primăriei și al practicianului",
+            "major": false,
+            "article": "art. 18 alin. (4)"
+          },
+          {
+            "text": "Planul poate fi respins de judecător doar pentru motive de legalitate",
+            "major": false,
+            "article": "art. 29 alin. (5)"
+          },
+          {
+            "text": "Hotărârea de omologare a planului nu poate fi suspendată pe durata apelului",
+            "major": false,
+            "article": "art. 29 alin. (7)"
+          },
+          {
+            "text": "Contradicție: judecătorul poate ridica suspendarea, dar ridicarea e interzisă",
             "major": false,
             "article": "art. 12 alin. (1) lit. f), art. 25 alin. (2)"
           },
           {
-            "text": "UAT își alege administratorul care îi atestă starea de dificultate",
+            "text": "Formulare greșită: planul se modifică „numai dacă se aduce atingere” plăților",
             "major": false,
-            "article": "art. 17 alin. (2), art. 18 alin. (3)"
+            "article": "art. 36"
           },
           {
-            "text": "Titlu greșit al OUG 46/2013 și trimitere la lit. n) în loc de m)",
+            "text": "Trimiteri greșite și mențiuni de „ordonanță de urgență” preluate din alt act",
             "major": false,
-            "article": "art. 4 alin. (2)"
-          },
-          {
-            "text": "Textul își spune „ordonanță de urgență” sau „titlu”, deși e lege",
-            "major": false,
-            "article": "art. 4 alin. (1) lit. k), art. 7 alin. (4), art. 9 alin. (1), art. 11 alin. (2)"
-          },
-          {
-            "text": "Trimiteri interne greșite: „prezentul alineat”, „art.1” în loc de art. 19",
-            "major": false,
-            "article": "art. 6 alin. (8), art. 20 alin. (1)"
-          },
-          {
-            "text": "Denumiri diferite pentru același administrator: „judiciar concordatar” și „concordatar”",
-            "major": false,
-            "article": "art. 4 alin. (1) lit. a) și i)"
-          },
-          {
-            "text": "Fraza despre apelul contra prelungirii termenului de 90 zile e trunchiată",
-            "major": false,
-            "article": "art. 25 alin. (5)"
+            "article": "art. 4 lit. k), art. 11 alin. (2), art. 20 alin. (1), art. 29 alin. (3), art. 43"
           }
         ],
         "good": [
           {
-            "text": "Executarea silită pentru salarii nu se suspendă automat",
+            "text": "Executarea silită a salariilor datorate nu se suspendă automat",
             "major": true,
             "article": "art. 25 alin. (3)"
           },
@@ -132,71 +150,82 @@
             "article": "art. 23 alin. (2)"
           },
           {
-            "text": "Plan de maximum 36+12 luni; minimum 10% plătit în primul an",
+            "text": "Fără plan depus în 90 de zile, creditorii pot relua executarea silită",
             "major": true,
-            "article": "art. 23 alin. (5)"
+            "article": "art. 25 alin. (4)-(5)"
           },
           {
-            "text": "Apel contra omologării pentru creanțe fictive, cu restituirea plăților nedatorate",
+            "text": "Dacă planul eșuează, creanțele reduse renasc și dobânzile se calculează retroactiv",
             "major": true,
-            "article": "art. 7 alin. (2)"
+            "article": "art. 44 alin. (2)"
           },
           {
-            "text": "UAT care a eșuat un concordat în ultimii 3 ani nu poate repeta",
+            "text": "Procedura nu e permisă dacă un concordat a eșuat în ultimii 3 ani",
             "major": true,
             "article": "art. 8 alin. (1)"
           },
           {
-            "text": "Fără plan depus în 90 de zile (prelungibil cu 45), creditorii pot executa",
+            "text": "Creanțele false sau fictive pot fi contestate și după omologarea planului",
             "major": false,
-            "article": "art. 25 alin. (4)-(5)"
+            "article": "art. 31"
           },
           {
-            "text": "Dificultatea trebuie dovedită prin raport cu indicatori financiari și cauze",
-            "major": false,
-            "article": "art. 8 alin. (2)"
-          },
-          {
-            "text": "Registru public al concordatelor, publicat pe site-ul Ministerului Finanțelor",
-            "major": false,
-            "article": "art. 11 alin. (1)"
-          },
-          {
-            "text": "Încheierea de deschidere se publică pe site-ul UAT și al administratorului",
-            "major": false,
-            "article": "art. 18 alin. (4)"
-          },
-          {
-            "text": "Orice persoană interesată poate contesta tabelul preliminar de creanțe în 7 zile",
+            "text": "Orice persoană interesată poate contesta tabelul preliminar al creanțelor în 7 zile",
             "major": false,
             "article": "art. 21 alin. (4)"
           },
           {
-            "text": "Creditorii cu cel puțin 30% din creanțe pot cere convocarea ședinței",
+            "text": "Apel la curtea de apel, inclusiv pentru tratament inechitabil al creditorului",
+            "major": false,
+            "article": "art. 7 alin. (2)"
+          },
+          {
+            "text": "Creditorii votează separat pe categorii, de exemplu salariați și bugetari",
+            "major": false,
+            "article": "art. 28 alin. (2)"
+          },
+          {
+            "text": "Creditorii legați de debitor votează doar dacă primesc mai puțin decât cer",
+            "major": false,
+            "article": "art. 28 alin. (7)"
+          },
+          {
+            "text": "Creditorii afectați primesc rapoarte trimestriale; lipsa informațiilor se prezumă eșec al planului",
+            "major": false,
+            "article": "art. 33 alin. (4)-(5)"
+          },
+          {
+            "text": "Fiecare creditor e anunțat prin scrisoare recomandată despre creanța sa verificată",
+            "major": false,
+            "article": "art. 20 alin. (1)"
+          },
+          {
+            "text": "Registru public al localităților în concordat, pe site-ul Ministerului Finanțelor",
+            "major": false,
+            "article": "art. 11 alin. (1)"
+          },
+          {
+            "text": "Creditorii cu 30% din creanțele afectate pot cere convocarea ședinței creditorilor",
             "major": false,
             "article": "art. 15 alin. (1)"
-          },
-          {
-            "text": "Judecătorul verifică trimestrial procedura pe baza rapoartelor administratorului",
-            "major": false,
-            "article": "art. 12 alin. (2)"
-          },
-          {
-            "text": "Planul trebuie să prevadă măsuri pentru continuarea serviciilor publice locale",
-            "major": false,
-            "article": "art. 23 alin. (1) lit. l)"
           }
         ],
         "partial": true
       },
       "diff": {
-        "added": 161,
-        "removed": 153,
-        "same": 0.49
+        "added": 122,
+        "removed": 112,
+        "same": 0.63
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:53:54.226Z"
+      "schema": 4,
+      "basis": {
+        "a": "39dff443f9ae19e6",
+        "b": "edc8b75babff2895",
+        "findings": "9ab410cc3f6b0ec0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:16:50.281Z"
     }
   ]
 }

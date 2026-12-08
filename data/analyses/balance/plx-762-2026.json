@@ -1,0 +1,68 @@
+{
+  "slug": "plx-762-2026",
+  "billId": "Pl-x 762/2026",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:41:40.817Z",
+  "inputHash": "20284d4fab9e",
+  "riskScore": 2,
+  "input": {
+    "textChars": 1069,
+    "memoChars": 2979,
+    "baseline": {
+      "file": "data/baseline/plx-762-2026.json",
+      "key": "6f189201d4826214",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O modificare utilă și cu risc redus, care clarifică diploma și durata studiilor de Arhitectură, dar necesită o formulare mai precisă a statutului diplomei.",
+  "good": [
+    {
+      "text": "Proiectul introduce expres diploma de arhitect pentru programul Arhitectură, oferind un temei clar pentru această denumire; articolul actual menționează doar diploma de licență și master.",
+      "article": "art. unic — art. 46 alin. (1)",
+      "quote": "se acordă diploma de licență și masterat, respectiv diploma de arhitect pentru programul de studii Arhitectură",
+      "lawQuote": "se acordă diploma de licență și master.",
+      "weight": 2
+    },
+    {
+      "text": "Pentru Arhitectură sunt stabilite expres 6 ani și 360 de credite, făcând cerințele mai previzibile; alineatul actual prevede numai intervalul general de 5–6 ani pentru studiile comasate.",
+      "article": "art. unic — art. 46 alin. (1)",
+      "quote": "pentru programul de studii Arhitectură cu o durată de 6 ani de studii și 360 credite de studii transferabile ECTS/SECT.",
+      "lawQuote": "într-un program de studii universitare cu o durată cuprinsă între 5 și 6 ani",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Relația dintre diploma de arhitect și diploma de licență și master nu este explicitată suficient; pot apărea interpretări administrative diferite privind actul eliberat și valoarea sa academică.",
+      "article": "art. unic — art. 46 alin. (1)",
+      "quote": "se acordă diploma de licență și masterat, respectiv diploma de arhitect pentru programul de studii Arhitectură",
+      "lawQuote": "Pentru profesiile reglementate, unde ciclul I și ciclul II de studii universitare sunt oferite comasat",
+      "weight": 2
+    },
+    {
+      "text": "„Master” devine „masterat” pentru toate profesiile vizate, fără explicarea schimbării denumirii diplomei. Împreună cu greșeala „La articolului 46”, aceasta necesită corectarea redactării.",
+      "article": "art. unic — formula introductivă și art. 46 alin. (1)",
+      "quote": "se acordă diploma de licență și masterat, respectiv diploma de arhitect",
+      "lawQuote": "se acordă diploma de licență și master.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Separați regula generală, păstrând denumirea „diploma de licență și master”, de regula pentru Arhitectură, precizați că diploma de arhitect este actul unic care atestă absolvirea ambelor cicluri comasate și corectați „La articolului 46” în „La articolul 46”.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

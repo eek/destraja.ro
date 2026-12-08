@@ -1,22 +1,28 @@
 {
   "slug": "plx-695-2026",
   "billId": "PL-x 695/2026",
-  "updatedAt": "2026-10-29T13:17:32.210Z",
+  "updatedAt": "2026-12-02T12:26:21.882Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L497FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Fără impozit pe premiile mici de la concursuri sportive, culturale și școlare",
-      "summaryTlDr": "Intenția e bună și costul bugetar e mic, dar textul ratează ținta din Expunerea de motive. Pragul fix de 600 lei pentru premiile impozitate după art. 110 rămâne neschimbat, iar noua scutire acoperă doar premiile impuse pe alte regimuri, cu o formulare („până la o șesime”) care se poate interpreta în mai multe feluri.",
+      "plainTitle": "Premiile mici de la concursuri sportive, culturale și școlare, scutite de impozit",
+      "summaryTlDr": "Măsura e mică și bine intenționată: scutește de impozit premiile modeste din sport, cultură și concursuri educaționale, cu un plafon legat de salariul minim. O excepție prost scrisă („altele decât cele supuse art. 110”) poate însă să golească scutirea de conținut sau să o mute pe premii la care nu s-a gândit nimeni.",
       "scores": {
         "agy": 3,
-        "claude": 3,
+        "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Premiile mici de la concursuri sportive, culturale și școlare, fără impozit",
-      "summaryTlDr": "Ideea e benignă și costă puțin bugetul. Textul are însă o excepție care o poate lăsa aproape fără obiect: premiile impozitate la art. 110, adică majoritatea premiilor din concursuri, sunt scoase din scutire. De susținut, dar după reformulare.",
+      "plainTitle": "Premiile mici de la concursuri sportive, culturale și școlare ar scăpa de impozit",
+      "summaryTlDr": "Legea e benignă și cu impact bugetar mic: scutește de impozit premiile de până la circa o șesime din salariul minim. Problema reală este redactarea. Excepția «altele decât cele supuse art. 110» poate face norma circulară sau aproape fără obiect, așa că organizatorii nu vor ști sigur dacă trebuie să rețină impozit.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 3,
-        "codex": 4
-      }
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,74 +47,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat textul inițial: scutire de impozit pentru premii de până la 1/6 din salariul minim",
-      "summary": "Senatul a adoptat textul inițiatorului fără schimbări de fond, doar cu retușuri de redactare. Problemele rămân aceleași: nu e clar ce premii scapă de regimul art. 110, câștigul față de pragul de 600 lei e mic, iar formula „până la” e ambiguă.",
+      "headline": "Scutirea premiilor până la 1/6 din salariul minim a rămas neschimbată; s-au corectat doar aspecte de formă",
+      "summary": "Senatul a păstrat neschimbat textul scutirii pentru premiile din concursuri sportive, culturale și educaționale. Au fost modificate doar trimiterea la articol, formula de adoptare și semnăturile, așa că riscurile pentru cetățeni și firme rămân aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Exclude premiile impozitate la art. 110, deci e neclar ce premii mai acoperă",
+            "text": "Excepția „altele decât cele supuse art. 110” e circulară și golește scutirea",
             "major": true,
             "article": "art. 62 lit. w¹)"
           },
           {
-            "text": "Plafonul de circa 675–720 lei depășește cu puțin pragul actual de 600 lei",
+            "text": "Neclar dacă premiul peste plafon se impozitează integral sau doar diferența",
             "major": true,
             "article": "art. 62 lit. w¹)"
           },
           {
-            "text": "Neclar dacă un premiu peste plafon e impozitat integral sau doar pe diferență",
+            "text": "Neclar cum se combină plafonul cu suma neimpozabilă din art. 110",
             "major": true,
             "article": "art. 62 lit. w¹)"
           },
           {
-            "text": "Plafon pe fiecare premiu, fără limită anuală: un premiu mare poate fi fragmentat",
+            "text": "Fără limită pe organizator sau an; premiile pot fi fragmentate",
             "major": true,
             "article": "art. 62 lit. w¹)"
           },
           {
-            "text": "Lipsesc reguli de evaluare pentru premiile în natură",
-            "major": false,
-            "article": "art. 62 lit. w¹)"
-          },
-          {
-            "text": "„Concursuri cu caracter educațional” și „alte surse similare” nu sunt definite",
-            "major": false,
-            "article": "art. 62 lit. w¹)"
-          },
-          {
-            "text": "Competițiile pe meserii, invocate în expunerea de motive, lipsesc din text",
-            "major": false,
+            "text": "Câștig modest: câteva sute de lei, apropiat de suma deja neimpozabilă",
+            "major": true,
             "article": "art. 62 lit. w¹)"
           }
         ],
         "good": [
           {
-            "text": "Scutire de impozit pentru premiile din competiții sportive, culturale și educaționale",
+            "text": "Plafon indexat automat cu salariul minim în vigoare la acordare",
             "major": true,
             "article": "art. 62 lit. w¹)"
           },
           {
-            "text": "Plafonul urmează salariul minim în vigoare la data acordării premiului",
+            "text": "Acoperă premii în bani și în natură, inclusiv din sponsorizări",
             "major": true,
             "article": "art. 62 lit. w¹)"
           },
           {
-            "text": "Acoperă și premiile în natură și cele finanțate din sponsorizări sau taxe",
-            "major": true,
+            "text": "Vizează explicit competiții sportive, manifestări culturale și concursuri educaționale",
+            "major": false,
             "article": "art. 62 lit. w¹)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 4,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:16:54.796Z"
+      "schema": 4,
+      "basis": {
+        "a": "d01b33503dfd0f53",
+        "b": "20edebf76c1f9b39",
+        "findings": "7cf47629ebaa508d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:26:21.882Z"
     }
   ]
 }

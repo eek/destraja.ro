@@ -1,0 +1,66 @@
+{
+  "slug": "plx-162-2025",
+  "billId": "Pl-x 162/2025",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:40:31.318Z",
+  "inputHash": "d340fa01e20d",
+  "riskScore": 2,
+  "input": {
+    "textChars": 1415,
+    "memoChars": 4077,
+    "baseline": {
+      "file": "data/baseline/plx-162-2025.json",
+      "key": "201bbb7204bafc1c",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O completare utilă pentru foștii angajați, cu o condiție care poate limita protecția și cu o eroare minoră de redactare.",
+  "good": [
+    {
+      "text": "Garantează păstrarea apartenenței sindicale pentru foștii angajați și funcționari deja membri, până la încheierea definitivă a litigiilor privind încetarea raportului sau drepturile anterioare, chiar dacă nu sunt șomeri.",
+      "article": "Articol unic – art. 3 alin. (2^1), prima teză",
+      "quote": "își păstrează calitatea de membri de sindicat până la soluționarea definitivă a proceselor în care se judecă, dacă sunt apărate de sindicat în condițiile legii.",
+      "lawQuote": "Șomerii au dreptul să adere sau să rămână membri de sindicat.",
+      "weight": 3
+    },
+    {
+      "text": "Exclude persoanele protejate prin noul alineat din calculul reprezentativității sindicale, împiedicând creșterea acesteia prin numărarea foștilor angajați; regula există deja pentru șomeri.",
+      "article": "Articol unic – art. 3 alin. (2^1), a doua teză",
+      "quote": "Aceste persoane nu vor fi luate în considerare la stabilirea numărului de membri de sindicat în raport cu care se constată reprezentativitatea sindicatului.",
+      "lawQuote": "Șomerii membri de sindicat nu vor fi luați în considerare la stabilirea numărului de membri de sindicat în raport cu care se constată reprezentativitatea sindicatului.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Apartenența depinde de apărarea sindicală, care presupune deja un membru; continuitatea rămâne neclară până la proces și preluarea apărării, iar noua garanție lipsește pentru cei cu alt apărător sau fără sprijin sindical.",
+      "article": "Articol unic – art. 3 alin. (2^1), prima teză",
+      "quote": "își păstrează calitatea de membri de sindicat până la soluționarea definitivă a proceselor în care se judecă, dacă sunt apărate de sindicat în condițiile legii.",
+      "weight": 2
+    },
+    {
+      "text": "Titlul și introducerea anunță și modificarea art. 3, deși proiectul doar adaugă un alineat; este o neconcordanță de redactare, fără eliminarea regulilor existente.",
+      "article": "Titlul și partea introductivă a articolului unic",
+      "quote": "privind modificarea și completarea Art. 3 din Legea nr. 367/2022 privind dialogul social",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Reformulați alin. (2^1) pentru a garanta continuitatea apartenenței de la încetarea raportului, în termenul legal pentru introducerea acțiunii și apoi până la soluționarea definitivă, indiferent cine asigură apărarea și cu respectarea libertății de retragere, iar în titlu și introducere indicați doar completarea art. 3.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 0.5
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

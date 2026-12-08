@@ -1,0 +1,81 @@
+{
+  "slug": "plx-438-2024",
+  "billId": "Pl-x 438/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-08T10:44:36.494Z",
+  "inputHash": "8c7c9087cb30",
+  "riskScore": 6,
+  "input": {
+    "textChars": 3637,
+    "memoChars": 18573,
+    "baseline": {
+      "file": "data/baseline/plx-438-2024.json",
+      "key": "fe26baa2681baf40",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "Scop util pentru start-up-uri, dar redactat defectuos în aproape toate cele 5 puncte, cu încălcări ale Directivei UE 2017/1132 și riscuri majore de abuz.",
+  "good": [
+    {
+      "text": "Extinde și la SRL posibilitatea de a răscumpăra propriile părți sociale, ajutând firmele și start-up-urile să ofere angajaților planuri de acțiuni (ESOP) fără a se transforma în SA.",
+      "article": "art. unic pct. 5 (art. 193^1)",
+      "quote": "prevăzute la art.103!, 104 și 105, se aplică și în cazul părților sociale ale societăților cu răspundere limitată.",
+      "weight": 2
+    },
+    {
+      "text": "Crește durata maximă a autorizației AGEA de răscumpărare de la 18 luni la 4 ani și 6 luni și plafonul de la 10% la 25% din capital, reducând birocrația în limitele permise de Directiva UE 2017/1132.",
+      "article": "art. unic pct. 3 (art. 103^1 alin. (1) lit. a) și b))",
+      "quote": "durata pentru care este acordată autorizația și care nu poate depăși 4 ani și 6 luni de la data înregistrării în registrul comerțului",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Conducerea SA și SRL poate răscumpăra titluri proprii fără votul asociaților, eliminând destinația pentru angajați, fără a spune cui le distribuie în 12 luni; încalcă Directiva UE 2017/1132 și permite abuzuri de control.",
+      "article": "art. unic pct. 4 și 5 (art. 103^1 alin. (2), art. 193^1)",
+      "quote": "fără îndeplinirea condiției prevăzute la alin.(1) lit.a) prima teză, situație în care acțiunile astfel dobândite trebuie distribuite în termen de 12 luni de la data dobândirii.",
+      "weight": 3
+    },
+    {
+      "text": "Plata răscumpărării din împrumuturi ale fondatorilor, fără plafon de preț, poate scădea activul net sub capitalul social, păgubind creditorii și încălcând protecția obligatorie a capitalului din Directiva UE 2017/1132.",
+      "article": "art. unic pct. 3 și 5 (art. 103^1 alin. (1) lit. d), art. 193^1)",
+      "quote": "plata acțiunilor astfel dobândite se va face numai din profitul distribuibil, din rezervele disponibile ale societății cu excepția rezervelor legale, înscrise în ultima situație financiară anuală aprobată, sau din împrumuturile acordate de fondatori.",
+      "weight": 3
+    },
+    {
+      "text": "Trimiteri greșite și categorii inexistente: părțile sociale fără vot trimit la art. 193^1 (care reglementează răscumpărarea, nu emiterea), iar la SA prevede conversia unor acțiuni «executive» și «fără vot» absente din lege.",
+      "article": "art. unic pct. 1 și 2 (art. 11 alin. (1^1) și (1^3), art. 95 alin. (5))",
+      "quote": "Acțiunile preferențiale, acțiunile executive, acțiunile fără drept de vot și acțiunile ordinare vor putea fi convertite dintr-o categorie în cealaltă prin hotărâre a adunării generale extraordinare a acționarilor",
+      "lawQuote": "Acțiunile preferențiale și acțiunile ordinare vor putea fi convertite dintr-o categorie în cealaltă prin hotărâre a adunării generale extraordinare a acționarilor, luată în condițiile art. 115.",
+      "weight": 3
+    },
+    {
+      "text": "Părțile sociale «executive» cu vot multiplu nelimitat la SRL contrazic regula unui vot pe parte socială (art. 193), iar conversia fără acordul celor afectați permite lipsirea asociaților minoritari de dreptul de vot.",
+      "article": "art. unic pct. 1 (art. 11 alin. (1^2) și (1^3))",
+      "quote": "părți sociale executive care conferă titularului drepturile recunoscute asociaților cu părți sociale ordinare, precum și drept de vot multiplu constând în mai multe voturi pe parte socială",
+      "weight": 2
+    },
+    {
+      "text": "Art. 193^1 extinde mecanic la SRL regulile de răscumpărare scrise pentru SA (art. 103^1, 104 și 105), fără adaptare la adunarea asociaților, cvorum sau transferul părților sociale, generând incertitudine și blocaje.",
+      "article": "art. unic pct. 5 (art. 193^1)",
+      "quote": "Dispozițiile privind dobândirea propriilor acțiuni, fie direct, fie prin intermediul unei persoane acționând în nume propriu, dar pe seama societății în cauză",
+      "weight": 2
+    },
+    {
+      "text": "Redactare neglijentă: titlul conține o greșeală gramaticală, trimiterea la «prima teză» din lit. a) anulează întreaga literă (o singură frază), iar limitele promise în expunerea de motive lipsesc din lege.",
+      "article": "titlul legii, art. unic pct. 1, 3 și 4",
+      "quote": "LEGE pentru modificarea și completarea Legea societăților nr.31/1990",
+      "weight": 1
+    }
+  ],
+  "fix": null,
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

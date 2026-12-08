@@ -1,71 +1,71 @@
 {
   "slug": "plx-202-2026",
   "billId": "PL-x 202/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-24T11:13:53.232Z",
-  "inputHash": "e237c6cbfafe",
+  "updatedAt": "2026-12-02T15:29:52.863Z",
+  "inputHash": "11edeb3108d6",
   "riskScore": 2.3,
-  "summary": "O lege tehnică în general corectă pentru majorarea participației României la o bancă regională, dar cu omisiuni de transparență privind anexa, biletul la ordin și capitalul apelabil.",
+  "input": {
+    "textChars": 1640,
+    "memoChars": 14141,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege tehnică și eșalonată corect, dar cu lipsuri de transparență privind anexa, instrumentul de plată și datoria potențială de 70%.",
   "good": [
     {
-      "text": "Plata efectivă de 34,59 milioane EUR se eșalonează transparent în 8 rate anuale egale din 2027, prin bugetul Ministerului Finanțelor, evitând un șoc bugetar.",
-      "article": "art. 2",
-      "quote": "Plata capitalului vărsat în valoare de 34.588.320 EUR reprezentând 30% din capitalul subscris, se realizează în opt tranșe anuale successive, fiecare în valoare de 4.323.540 EUR începând cu anul 2027.",
-      "weight": 3
-    },
-    {
-      "text": "Aprobă prin lege majorarea participației României la BCDMN cu 100.256 de acțiuni, susținând puterea de vot a statului și finanțarea proiectelor regionale.",
+      "text": "Majorează participația României la Banca Mării Negre cu 100.256 de acțiuni, păstrând puterea de vot și influența țării într-o instituție regională de dezvoltare și susținând capacitatea băncii de a finanța proiecte.",
       "article": "art. 1",
       "quote": "Se aprobă majorarea capitalului deținut de România, în calitate de membru fondator, la Banca pentru Comerț și Dezvoltare a Mării Negre cu 100.256 de acțiuni în valoare totală de 115.294.400 EUR",
       "weight": 2
     },
     {
-      "text": "Stabilește clar sursa finanțării din bugetul de stat, calculele sunt exacte și nu introduce taxe, sancțiuni sau obligații noi pentru cetățeni și firme.",
+      "text": "Eșalonează plata celor 34,59 milioane EUR (30% capital vărsat) în opt rate anuale egale de 4,32 milioane EUR din 2027, prin bugetul Ministerului Finanțelor, ceea ce evită un șoc bugetar unic și face cheltuiala previzibilă.",
       "article": "art. 2",
-      "quote": "Sumele necesare efectuării plății se asigură anual de la bugetul de stat, prin bugetul Ministerului Finanțelor.",
-      "weight": 1
+      "quote": "Plata capitalului vărsat în valoare de 34.588.320 EUR reprezentând 30% din capitalul subscris, se realizează în opt tranșe anuale successive, fiecare în valoare de 4.323.540 EUR începând cu anul 2027.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Restul de 70% din subscriere (80,71 milioane EUR, capital apelabil) nu este menționat în lege, lăsând fără procedură clară o datorie potențială mare a statului.",
-      "article": "art. 1 și art. 2",
-      "quote": "majorarea capitalului deținut de România, în calitate de membru fondator, la Banca pentru Comerț și Dezvoltare a Mării Negre cu 100.256 de acțiuni în valoare totală de 115.294.400 EUR",
-      "weight": 2
-    },
-    {
-      "text": "Rezoluția nr. 220, declarată parte integrantă a legii, lipsește din textul proiectului, astfel încât condițiile exacte ale majorării de capital nu pot fi verificate.",
+      "text": "Legea face trimitere la Rezoluția nr. 220 ca anexă integrantă, dar anexa lipsește din text, iar legea nu precizează emiterea biletului la ordin și termenul de 31 decembrie 2026 de care depind acțiunile și votul.",
       "article": "art. 1",
       "quote": "încheierea celei de a doua majorări de capital a Băncii pentru Comerț și Dezvoltare a Mării Negre, prevăzută în anexa care face parte integrantă din prezenta lege.",
       "weight": 2
     },
     {
-      "text": "Legea nu precizează modul concret de plată (bilet la ordin sau numerar) și nici cine îl emite până la 31 decembrie 2026, riscând blocarea transferului de acțiuni.",
-      "article": "art. 1",
-      "quote": "și modalitățile de plată a acesteia, în conformitate cu Rezoluția nr. 220 a Consiliului Guvernatorilor Băncii pentru Comerț și Dezvoltare a Mării Negre",
+      "text": "Art. 1 aprobă subscrierea totală de 115,29 milioane EUR, dar legea tace despre restul de 70% (80,71 milioane EUR capital apelabil), o obligație potențială a statului fără reguli de aprobare sau plată dacă banca o cere.",
+      "article": "art. 1–2",
+      "quote": "Plata capitalului vărsat în valoare de 34.588.320 EUR reprezentând 30% din capitalul subscris, se realizează în opt tranșe anuale successive",
       "weight": 2
     },
     {
-      "text": "Proiectul lasă necompletate evaluările de impact economic din motivare și angajează plăți anuale în euro timp de 8 ani fără o estimare a costului în lei.",
-      "article": "art. 2 și expunerea de motive",
-      "quote": null,
+      "text": "Deși angajează plăți certe de 4,32 milioane EUR pe an timp de opt ani, fundamentarea lasă complet gol tabelul de impact bugetar în lei și invocă neutralitatea contabilă ESA, omițând să explice finanțarea în numerar.",
+      "article": "art. 2",
+      "quote": "Sumele necesare efectuării plății se asigură anual de la bugetul de stat, prin bugetul Ministerului Finanțelor.",
+      "weight": 2
+    },
+    {
+      "text": "Textul are greșeli de redactare în art. 2: cuvântul «successive» scris greșit cu doi de «s» și o virgulă pusă greșit între subiect și predicat.",
+      "article": "art. 2",
+      "quote": "se realizează în opt tranșe anuale successive, fiecare în valoare de 4.323.540 EUR începând cu anul 2027.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Publicarea anexei cu Rezoluția nr. 220 și completarea art. 1–2 cu regimul capitalului apelabil de 70% și mandatul clar pentru emiterea biletului la ordin elimină neclaritățile.",
+    "text": "Atașarea anexei cu Rezoluția nr. 220 și precizarea expresă în lege a emiterii biletului la ordin, a termenului-limită și a regimului celor 70% din capitalul apelabil.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
     "levelAfter": "green",
     "scoreAfter": 1
   },
   "quotes": {
     "checked": 6,
-    "verified": 6
+    "verified": 6,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

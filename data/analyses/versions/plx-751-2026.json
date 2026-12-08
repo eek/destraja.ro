@@ -1,0 +1,198 @@
+{
+  "slug": "plx-751-2026",
+  "billId": "PL-x 751/2026",
+  "updatedAt": "2026-12-03T13:12:59.179Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L589FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Amendă de până la 20.000 lei pentru cel care apare pe afișele lipite ilegal",
+      "summaryTlDr": "Scopul este legitim: afișajul sălbatic e o problemă reală, iar autorul material rar e prins. Totuși, amenda minimă de 15.000 lei, la fel pentru o persoană fizică și pentru o corporație, și definiția foarte largă a „beneficiarului” fac ca mecanismul să fie disproporționat și expus abuzurilor.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/50/1/se856.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Amenzi de 15.000–20.000 lei pentru cel al cărui nume apare pe afișele lipite ilegal",
+      "summaryTlDr": "Ideea e legitimă: cel care profită de afișajul ilegal trebuie să răspundă. Totuși, textul votat de Senat pedepsește beneficiarul mai aspru decât pe cel care lipește afișele. În plus, garanțiile promise în expunerea de motive (prezumție răsturnabilă, dreptul de a se delimita) lipsesc din text.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_riscant",
+      "headline": "Beneficiarul nu se mai poate delimita de afișe: le îndepărtează în 5 zile sau riscă 15.000–20.000 lei",
+      "summary": "Inițial, cine apărea pe un afiș lipit ilegal se putea delimita de el, iar prezumția putea fi răsturnată. Acum trebuie să asigure singur îndepărtarea afișelor în 5 zile lucrătoare, altfel riscă 15.000–20.000 lei. Notificarea și termenul sunt însă mai clare.",
+      "changes": [
+        {
+          "title": "Dispare delimitarea, apare obligația de a curăța afișele",
+          "text": "Art. 49 alin. (4): inițial, beneficiarul se putea delimita de afiș, iar prezumția era relativă. Acum este obligat să asigure îndepărtarea afișelor în 5 zile lucrătoare de la notificare.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 49 alin. (4)",
+          "before": "Prezumția este relativă și poate fi răsturnată prin orice mijloc de probă.",
+          "after": "(4) În termen de 5 zile lucrătoare de la comunicarea notificării prevăzute la alin.(3), beneficiarul publicității are obligația de a asigura îndepărtarea afișelor sau a anunțurilor de mică publicitate amplasate în alte locuri decât pe panourile special destinate acestora.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Amendă de 15.000–20.000 lei și pentru neîndepărtare",
+          "text": "Art. 49 alin. (2) lit. d): amenda mare se aplică acum și noii contravenții de la lit. i), adică neîndepărtării afișelor după notificare.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 49 alin. (2) lit. d)",
+          "before": "„d) cu amendă de la 15.000 lei la 20.000 lei, cea prevăzută la lit. h);”",
+          "after": "„d) cu amendă de la 15.000 lei la 20.000 lei, faptele prevăzute la alin. (1) lit. h) și i).”",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Momentul contravenției e clar și se cere vinovăție",
+          "text": "Art. 49 alin. (1): „menținerea după notificare”, fără termen, iese din lit. h). Noua lit. i) sancționează doar neîndeplinirea cu vinovăție a obligației, după expirarea termenului.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 49 alin. (1) lit. h) și i)",
+          "before": "precum și menținerea acestora după notificarea beneficiarului cu privire la caracterul nelegal al amplasării",
+          "after": "i) neîndeplinirea de către beneficiarul publicității, cu vinovăție, a obligației prevăzute la alin. (4), după comunicarea notificării beneficiarului cu privire la caracterul nelegal al amplasării;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Se știe cine trimite notificarea și ce cuprinde",
+          "text": "Art. 49 alin. (3): notificarea o trimite organul constatator. Ea trebuie să indice motivele nelegalității, obligația de îndepărtare și termenul.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 49 alin. (3)",
+          "before": "(3) Notificarea prevăzută la alin. (1) lit. h) se comunică beneficiarului publicității prin poștă, poștă electronică sau prin orice alt mijloc care asigură dovada comunicării",
+          "after": "notificarea se comunică beneficiarului publicității de către organul constatator, prin poștă, poștă electronică sau prin orice alt mijloc care asigură dovada comunicării",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Proprietarul clădirii nu e automat beneficiar",
+          "text": "Art. 3 lit. v): s-a precizat că beneficiarul publicității este distinct de proprietarul imobilului și de cel care amplasează sau exploatează mijlocul de publicitate.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 3 lit. v)",
+          "before": null,
+          "after": "Calitatea de beneficiar al publicității este distinctă de calitatea de titular al drepturilor asupra imobilului pe care este amplasat mijlocul de publicitate",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Scos textul despre răspunderea separată de autorul material",
+          "text": "A fost eliminat fostul art. 49 alin. (5), care spunea că beneficiarul răspunde independent de identificarea sau sancționarea celui care a lipit afișele.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 49 alin. (5)",
+          "before": "(5) Răspunderea contravențională a beneficiarului publicității, prevăzută la alin. (1) lit. h), este distinctă de răspunderea autorului material al amplasării, prevăzută la alin. (1) lit. f), și se poate angaja independent de identificarea sau sancționarea acestuia.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Amenda minimă pentru beneficiar depășește amenda maximă a celui care lipește afișele",
+            "major": true,
+            "article": "art. 49 alin. (2) lit. d)"
+          },
+          {
+            "text": "Aceeași amendă pentru persoane fizice și firme, indiferent de numărul de afișe",
+            "major": true,
+            "article": "art. 49 alin. (2) lit. d)"
+          },
+          {
+            "text": "Definiția largă poate viza sponsori, artiști, ONG-uri sau culte de pe afiș",
+            "major": true,
+            "article": "art. 3 lit. v)"
+          },
+          {
+            "text": "Cel ale cărui date au fost folosite fără acord trebuie să curețe sau riscă amenda",
+            "major": true,
+            "article": "art. 49 alin. (4)"
+          },
+          {
+            "text": "Prezumția relativă și delimitarea apar doar în expunerea de motive, nu în lege",
+            "major": true,
+            "article": "art. 49 alin. (4)"
+          },
+          {
+            "text": "Lit. h) e greu de dovedit, deci sancțiunile vor trece pe lit. i)",
+            "major": false,
+            "article": "art. 49 alin. (1) lit. h)"
+          },
+          {
+            "text": "Notificarea prin e-mail către persoane fizice ridică probleme de dovadă",
+            "major": false,
+            "article": "art. 49 alin. (3)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Sancțiunea pentru neîndepărtarea afișelor se aplică doar dacă există vinovăție",
+            "major": true,
+            "article": "art. 49 alin. (1) lit. i)"
+          },
+          {
+            "text": "Notificarea vine de la organul constatator și cuprinde motive, obligație și termen",
+            "major": false,
+            "article": "art. 49 alin. (3)"
+          },
+          {
+            "text": "Termen clar de 5 zile lucrătoare înainte ca fapta să devină contravenție",
+            "major": false,
+            "article": "art. 49 alin. (4)"
+          },
+          {
+            "text": "Beneficiarul publicității nu se confundă cu proprietarul clădirii",
+            "major": false,
+            "article": "art. 3 lit. v)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 14,
+        "removed": 13,
+        "same": 0.26
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "d5e19b8ec6243e9a",
+        "b": "8dbf377c56c5fd6b",
+        "findings": "7bc7407667eba458",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-03T13:12:59.179Z"
+    }
+  ]
+}

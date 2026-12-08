@@ -1,127 +1,114 @@
 {
   "slug": "plx-518-2026",
   "billId": "Pl-x 518/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T18:51:08.527Z",
-  "inputHash": "8aa33e4db6db",
-  "riskScore": 5.7,
-  "summary": "Un scop bun, care dă debitorului dreptul să-și păstreze casa printr-un curs fix, dar textul e incomplet și neclar în mai multe locuri, nu doar într-o singură prevedere.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T17:22:04.084Z",
+  "inputHash": "0a571ccd7800",
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 4090,
+    "memoChars": 9423,
+    "baseline": {
+      "file": "data/baseline/plx-518-2026.json",
+      "key": "94cf9ca8e361328c",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "O procedură utilă pentru păstrarea locuinței, afectată de o formulă rigidă, excluderi și garanții procedurale insuficient corelate.",
   "good": [
     {
-      "text": "Debitorul cu credit în valută care îndeplinește condițiile de impreviziune poate alege să continue creditul în condiții reechilibrate și să-și păstreze locuința, nu doar s-o dea băncii.",
-      "article": "art. unic pct. 1 (art. 4¹ alin. (1))",
-      "quote": "consumatorul poate decide dacă dorește echilibrarea condițiilor contractuale și continuarea contractului de credit, conform prevederilor art. 4²",
-      "weight": 3
-    },
-    {
-      "text": "Legea dă o regulă unică de calcul al cursului de reechilibrare. Asta pune capăt soluțiilor diferite ale instanțelor și face rezultatul previzibil pentru ambele părți.",
-      "article": "art. unic pct. 2 (art. 4² alin. (2))",
-      "quote": "un curs valutar fix, calculat ca media simplă dintre cursul valutar din ziua contractării creditului și cursul valutar din ziua formulării notificării de restabilire a echilibrului contractual",
-      "weight": 3
-    },
-    {
-      "text": "Se stabilește clar momentul de la care se aplică noul curs, adică data notificării. Acesta era unul dintre golurile semnalate în practică.",
-      "article": "art. unic pct. 2 (art. 4² alin. (2))",
-      "quote": "Cursul astfel stabilit va fi aplicat contractului de credit cu începere de la data la care consumatorul a notificat creditorul",
-      "weight": 2
-    },
-    {
-      "text": "Se creează o procedură înainte de proces: notificare și întâlnire la notar pentru act adițional. Litigiul poate fi astfel evitat.",
-      "article": "art. unic pct. 2 (art. 4² alin. (1) și (3))",
-      "quote": "să se prezinte la un notar public propus de debitor în vederea negocierii și a încheierii actului adițional la contractul de credit",
-      "weight": 2
-    },
-    {
-      "text": "Dacă banca refuză, debitorul poate cere expres instanței reechilibrarea contractului, nu doar constatarea dării în plată.",
-      "article": "art. unic pct. 4 (art. 8 alin. (1))",
+      "text": "Adaugă expres adaptarea creditului la soluțiile cerute instanței și creează o notificare distinctă pentru aceasta; face mai accesibilă păstrarea locuinței, posibilitate deja recunoscută în principiu.",
+      "article": "art. unic pct. 1–4: art. 4¹, art. 4² alin. (1), art. 5 alin. (1) și art. 8 alin.",
       "quote": "debitorul poate cere instanței să pronunțe, după caz, fie o hotărâre prin care să stabilească reechilibrarea contractului de credit",
+      "weight": 3
+    },
+    {
+      "text": "Pentru creditele eligibile afectate de creșterea cursului, media reduce sumele datorate față de calculul la cursul notificării și face componenta valutară a plăților viitoare previzibilă.",
+      "article": "art. unic pct. 2: art. 4² alin. (2)",
+      "quote": "un curs valutar fix, calculat ca media simplă dintre cursul valutar din ziua contractării creditului și cursul valutar din ziua formulării notificării de restabilire a echilibrului contractual",
       "weight": 2
     },
     {
-      "text": "Banca are o cale de apărare, contestația din procedura existentă. Astfel se păstrează un control judecătoresc asupra condițiilor.",
-      "article": "art. unic pct. 2 (art. 4² alin. (4))",
-      "quote": "Creditorul poate contesta îndeplinirea condițiilor de admisibilitate în termenul și cu respectarea procedurii prevăzute de art. 7",
-      "weight": 1
+      "text": "Stabilește aplicarea cursului nou de la notificare, astfel încât întârzierea negocierilor sau a procesului să nu amâne data de la care consumatorul beneficiază de recalculare.",
+      "article": "art. unic pct. 2: art. 4² alin. (2)",
+      "quote": "Cursul astfel stabilit va fi aplicat contractului de credit cu începere de la data la care consumatorul a notificat creditorul conform prevederilor alin. (1).",
+      "weight": 2
+    },
+    {
+      "text": "Aplică noii proceduri contestația existentă privind eligibilitatea, oferind creditorului acces la instanță și protecție împotriva cererilor care nu îndeplinesc condițiile legale.",
+      "article": "art. unic pct. 2: art. 4² alin. (4)",
+      "quote": "Creditorul poate contesta îndeplinirea condițiilor de admisibilitate în termenul și cu respectarea procedurii prevăzute de art. 7, care se aplică în mod corespunzător.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Noua opțiune e permisă doar dacă locuința nu a fost supusă executării silite. Cei deja executați pot fi excluși chiar de la începutul executării, iar momentul exact nu e definit.",
-      "article": "art. unic pct. 1 (art. 4¹ alin. (1))",
-      "quote": "În situația incidenței cazului de impreviziune prevăzut la art. 4, și cât timp imobilul ipotecat nu a fost supus executării silite",
+      "text": "Impune și judecătorului cursul mediu, fără ajustare la pierderile reale ori restructurările anterioare și fără reguli de revizuire; dacă valuta scade ulterior, cursul fix poate deveni mai scump pentru debitor.",
+      "article": "art. unic pct. 2 și 4: art. 4² alin. (2) și art. 8 alin. (1)",
+      "quote": "o hotărâre prin care să stabilească reechilibrarea contractului de credit conform prevederilor art. 4² alin. (2)",
       "weight": 3
     },
     {
-      "text": "Judecătorul poate dispune doar formula fixă de curs. Nu mai poate ține cont de plăți anticipate, conversii parțiale sau situația concretă a părților, deși expunerea laudă tocmai adaptarea echitabilă.",
-      "article": "art. unic pct. 4 (art. 8 alin. (1))",
-      "quote": "fie o hotărâre prin care să stabilească reechilibrarea contractului de credit conform prevederilor art. 4² alin. (2)",
+      "text": "Condiționează noua opțiune de lipsa executării imobilului; formularea poate exclude debitorii încă de la începerea urmăririi, înaintea vânzării locuinței, fără corelare cu protecția existentă pentru debitorii executați.",
+      "article": "art. unic pct. 1: art. 4¹ alin. (1)",
+      "quote": "și cât timp imobilul ipotecat nu a fost supus executării silite",
       "weight": 3
     },
     {
-      "text": "Formula acoperă doar creșterea cursului valutar. Cine e în impreviziune din cauza creșterii dobânzii nu primește nicio regulă de reechilibrare, iar instanța e trimisă tot la formula de curs.",
-      "article": "art. unic pct. 2 și 4 (art. 4² alin. (2), art. 8 alin. (1))",
-      "quote": "Restabilirea echilibrului contractual în cazul riscului supraadăugat rezultat din diferențele de curs valutar presupune determinarea sumelor datorate de consumator",
+      "text": "Deschide procedura pentru impreviziunea de la art. 4, dar trimite instanța numai la formula valutară; pentru creșterea excesivă a dobânzii, deja recunoscută de lege, nu stabilește un remediu corespunzător.",
+      "article": "art. unic pct. 2 și 4: art. 4² alin. (1)–(2) și art. 8 alin. (1)",
+      "quote": "Restabilirea echilibrului contractual în cazul riscului supraadăugat rezultat din diferențele de curs valutar",
       "weight": 3
     },
     {
-      "text": "Textul nu spune ce se plătește cât durează procedura și nu prevede suspendare, restituirea sumelor plătite în plus sau protecție la Biroul de Credit, deși expunerea le promite.",
-      "article": "art. unic pct. 2 (art. 4²)",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Formula de curs e incompletă. Nu spune ce curs se folosește (BNR sau al băncii), ce înseamnă ziua contractării și dacă datoria trece în lei sau ce dobândă se aplică.",
-      "article": "art. unic pct. 2 (art. 4² alin. (2))",
-      "quote": "calculat ca media simplă dintre cursul valutar din ziua contractării creditului și cursul valutar din ziua formulării notificării",
+      "text": "Prezintă darea în plată ca alegere a consumatorului, fără corelare cu regula existentă care prioritizează continuarea creditului și permite încetarea numai dacă aceasta este vădit imposibilă; soluțiile pot deveni contradictorii.",
+      "article": "art. unic pct. 1: art. 4¹ alin. (1), în raport cu art. 4 alin. (4) nemodificat",
+      "quote": "sau optează pentru darea în plată a imobilului ipotecat, conform prevederilor art. 5.",
       "weight": 2
     },
     {
-      "text": "Debitorul alege ziua notificării, deci și cursul intrat în medie. Formula împarte doar creșterea deja produsă și îngheață cursul pentru viitor, nu împarte egal riscul pe toată durata.",
-      "article": "art. unic pct. 2 (art. 4² alin. (2))",
-      "quote": "cursul valutar din ziua formulării notificării de restabilire a echilibrului contractual",
+      "text": "Nu clarifică suspendarea ratelor și executării între noua notificare și contestație, nici procedura contestării calculului; garanțiile existente nu sunt abrogate, dar aplicarea lor noii proceduri rămâne disputabilă.",
+      "article": "art. unic pct. 2–3: art. 4² alin. (1), (2) și (4) și art. 5 alin. (1)",
+      "quote": "Creditorul poate contesta îndeplinirea condițiilor de admisibilitate în termenul și cu respectarea procedurii prevăzute de art. 7, care se aplică în mod corespunzător.",
       "weight": 2
     },
     {
-      "text": "Cursul se aplică de la notificare, dar abia apoi urmează negocierea și actul adițional. Nu e clar ce se aplică provizoriu, ce se mai poate negocia și cum se regularizează plățile.",
-      "article": "art. unic pct. 2 (art. 4² alin. (2)-(3))",
-      "quote": "Cursul astfel stabilit va fi aplicat contractului de credit cu începere de la data la care consumatorul a notificat creditorul conform prevederilor alin. (1)",
-      "weight": 2
-    },
-    {
-      "text": "Nu există un termen minim până la întâlnirea de la notar. Banca poate fi convocată de pe o zi pe alta, ceea ce poate duce la contestații și blocaje.",
-      "article": "art. unic pct. 2 (art. 4² alin. (3))",
-      "quote": "stabilirea unui interval orar, în două zile diferite, în care reprezentantul legal sau convențional al instituției de credit să se prezinte",
-      "weight": 2
-    },
-    {
-      "text": "Trimiterea vagă la art. 7, aplicat „în mod corespunzător”, nu spune clar dacă se aplică și garanțiile din art. 5 și 6. Asta lasă loc de interpretări diferite.",
-      "article": "art. unic pct. 2 (art. 4² alin. (4))",
-      "quote": "Creditorul poate contesta îndeplinirea condițiilor de admisibilitate în termenul și cu respectarea procedurii prevăzute de art. 7, care se aplică în mod corespunzător",
-      "weight": 2
-    },
-    {
-      "text": "Lipsesc regulile de tranziție pentru contractele în curs și procesele aflate pe rol. O formulă impusă retroactiv contractelor existente riscă probleme de constituționalitate.",
-      "article": "art. unic (lipsă dispoziții tranzitorii)",
+      "text": "Nu precizează dacă protecția împotriva raportării negative acoperă și notificarea de adaptare; debitorul riscă raportări pentru diferențe de plată încă disputate.",
+      "article": "art. unic pct. 2–3: art. 4² și art. 5 alin. (1)",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Toate costurile de notar, executor sau avocat cad pe debitor, adică tocmai pe cel aflat deja în dificultate.",
-      "article": "art. unic pct. 2 (art. 4² alin. (5))",
-      "quote": "Toate costurile notariale și, după caz, ale executorului judecătoresc sau ale avocatului se suportă de către debitor",
-      "weight": 1
+      "text": "Extinde asupra procedurii de adaptare costurile obligatorii ale notificării prin profesionist și ale notarului, integral suportate de debitor; aceste cheltuieli pot descuraja cererile justificate ale persoanelor în dificultate.",
+      "article": "art. unic pct. 2: art. 4² alin. (1), (3) și (5)",
+      "quote": "Toate costurile notariale și, după caz, ale executorului judecătoresc sau ale avocatului se suportă de către debitor.",
+      "weight": 2
     },
     {
-      "text": "Debitorul trebuie să „detalieze măsurile” de reechilibrare, deși formula e fixă. Nu e clar dacă poate propune și alte măsuri decât cursul mediu.",
-      "article": "art. unic pct. 2 (art. 4² alin. (1))",
-      "quote": "detaliind și măsurile de restabilire a echilibrului contractual care se impun a fi implementate, cu respectarea prevederilor prezentului articol",
+      "text": "Nu stabilește un termen minim până la întâlnirea la notar, iar obligația de prezentare privește doar instituțiile de credit; pentru alți creditori, inclusiv cesionari, procedura rămâne neclară.",
+      "article": "art. unic pct. 2: art. 4² alin. (3)",
+      "quote": "în care reprezentantul legal sau convențional al instituției de credit să se prezinte la un notar public propus de debitor",
       "weight": 1
     }
   ],
-  "fix": null,
+  "fix": {
+    "text": "Rescrieți art. 4² alin. (2) pentru adaptare proporțională și revizuibilă la riscul valutar sau de dobândă și art. 4¹ alin. (1) pentru acces și în executare, cu respectarea priorității continuării contractului.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 3.5
+  },
   "quotes": {
-    "checked": 16,
-    "verified": 16
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

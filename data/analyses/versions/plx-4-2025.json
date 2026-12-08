@@ -1,0 +1,183 @@
+{
+  "slug": "plx-4-2025",
+  "billId": "PL-x 4/2025",
+  "updatedAt": "2026-12-04T09:01:38.875Z",
+  "plan": [
+    "initiator",
+    "camera",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.cdep.ro/proiecte/2025/000/00/4/pl804.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Parlamentul confirmă remanierea ministerelor din decembrie 2024: Familia trece la Muncă, Cercetarea la Educație, Digitalizarea la Economie",
+      "summaryTlDr": "E o ordonanță de reorganizare instituțională, în mare parte tehnică, fără taxe, sancțiuni sau obligații noi pentru cetățeni și firme. Riscurile reale sunt de redactare și de guvernanță internă: o putere de aviz nelimitată pentru vicepremierul fără portofoliu, o trimitere greșită și o contradicție privind momentul desființării ministerelor.",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "camera",
+      "label": "Forma adoptată de Cameră",
+      "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2025/pl004_cd004_25.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Remanierea ministerelor din decembrie 2024: cercetarea trece la Educație, digitalizarea la Economie, familia la Muncă",
+      "summaryTlDr": "Este o ordonanță tehnică de reorganizare a Guvernului, fără taxe, sancțiuni sau obligații noi pentru cetățeni ori firme. Problemele sunt de redactare: o trimitere greșită, o suprapunere de competențe pe „inovare” și un termen ambiguu pentru desființarea ministerelor.",
+      "scores": {
+        "agy": 4,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L045FS.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Reorganizarea ministerelor după instalarea Guvernului din decembrie 2024: Muncă cu Familie, Cercetare la Educație, Digitalizare la Economie",
+      "summaryTlDr": "Este o ordonanță tehnică de reorganizare a ministerelor, fără taxe, sancțiuni sau obligații noi pentru cetățeni ori firme. Are însă scăpări de redactare reale: o trimitere internă greșită, un conflict de competențe pe «inovare» și o putere de aviz extinsă pentru un viceprim-ministru, legată de un guvern deja înlocuit.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "camera",
+      "direction": "la_fel",
+      "headline": "Camera a adoptat tacit OUG 153/2024 fără modificări; problemele din ordonanță rămân",
+      "summary": "Ordonanța a trecut de Cameră prin adoptare tacită, fără nicio modificare de fond. Acum s-au adăugat doar referința de publicare în Monitorul Oficial și mențiunea adoptării tacite. Riscurile din textul ordonanței rămân aceleași ca inițial.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Desființarea ministerelor e amânată până la actele de organizare: nu e clar cine răspunde",
+            "major": true,
+            "article": "art. 12"
+          },
+          {
+            "text": "Trimitere greșită la art. 8 alin. (2) afectează regimul finanțării tranzitorii",
+            "major": true,
+            "article": "art. 11 alin. (4)"
+          },
+          {
+            "text": "Aviz obligatoriu al vicepremierului pe actele cu impact bugetar, fără termen sau efecte",
+            "major": false,
+            "article": "art. 9 alin. (3)"
+          },
+          {
+            "text": "Inovarea e atribuită și Ministerului Economiei, și ANC",
+            "major": false,
+            "article": "art. 5 lit. b), art. 7 alin. (3)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Legea indică exact publicarea ordonanței în Monitorul Oficial nr. 1319/2024",
+            "major": false,
+            "article": "Articol unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "1edc3abd187d3f97",
+        "b": "8e0abcdee99f3741",
+        "findings": "3e899eacb7d1401e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-04T09:01:23.840Z"
+    },
+    {
+      "from": "camera",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a votat explicit aprobarea OUG 153/2024, fără modificări de fond față de Cameră",
+      "summary": "Inițial, Camera Deputaților adoptase legea tacit. Acum Senatul a votat-o explicit, iar textul aprobat e același. Se schimbă doar formulele de adoptare și apare data ordonanței, deci riscul pentru cetățeni și firme rămâne neschimbat.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Inovarea are doi titulari: Ministerul Economiei și ANC, cu competențe suprapuse",
+            "major": true,
+            "article": "art. 5 lit. b), art. 7 alin. (3)"
+          },
+          {
+            "text": "Desființarea e amânată până la actele de organizare; nu e clar cine răspunde juridic",
+            "major": true,
+            "article": "art. 12"
+          },
+          {
+            "text": "Art. 11 alin. (4) trimite greșit la art. 8 alin. (2) pentru protocoalele de predare-preluare",
+            "major": false,
+            "article": "art. 11 alin. (4)"
+          },
+          {
+            "text": "Înlocuirea denumirilor nu rezolvă dubla alocare și omite domeniul comunicațiilor",
+            "major": false,
+            "article": "art. 13 lit. b)"
+          },
+          {
+            "text": "Aviz obligatoriu al vicepremierului pentru acte cu impact bugetar, fără termen sau efecte",
+            "major": false,
+            "article": "art. 9 alin. (3)"
+          },
+          {
+            "text": "Funcția de vicepremier fără portofoliu e legată de un Guvern deja înlocuit",
+            "major": false,
+            "article": "art. 9 alin. (2)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Legea a fost votată explicit de Senat, nu adoptată tacit",
+            "major": false,
+            "article": "Articol unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 4,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "8e0abcdee99f3741",
+        "b": "ab18f4ae10aed516",
+        "findings": "44970a815bb1548b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-04T09:01:38.875Z"
+    }
+  ]
+}

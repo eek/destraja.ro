@@ -1,70 +1,84 @@
 {
   "slug": "plx-736-2026",
   "billId": "PL-x 736/2026",
-  "schema": 1,
-  "model": "agy",
-  "modelId": "gemini-4-hydrogen-high",
-  "updatedAt": "2026-11-16T08:33:12.258Z",
-  "inputHash": "f816c189853c",
-  "riskScore": 2.3,
-  "summary": "O lege simbolică cu activități opționale și fără costuri impuse cetățenilor, dar afectată de obligații editoriale și termeni vagi pentru presa publică la art. 3.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:08:35.629Z",
+  "inputHash": "53a24a64f3f4",
+  "riskScore": 2,
+  "input": {
+    "textChars": 2102,
+    "memoChars": 8356,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege comemorativă cu risc redus, ale cărei principale probleme sunt obligația editorială impusă presei publice și delimitarea insuficientă a acesteia.",
   "good": [
     {
-      "text": "Autoritățile publice pot organiza manifestări doar opțional și în limita bugetelor alocate, deci legea nu impune cheltuieli noi sau obligații cetățenilor și firmelor.",
-      "article": "art. 2 alin. (1)",
-      "quote": "pot organiza, cu ocazia sărbătoririi zilei de 17 mai, manifestări educaționale, culturale, artistice, sportive, precum și orice alte activități de acest fel, în limita bugetelor alocate.",
+      "text": "Manifestările sunt facultative pentru autorități, școli și universități. Pentru autoritățile enumerate la alin. (1), cheltuielile sunt expres limitate la bugetele alocate.",
+      "article": "art. 2 alin. (1)–(2)",
+      "quote": "autoritățile administrației publice locale pot organiza, cu ocazia sărbătoririi zilei de 17 mai, manifestări educaționale, culturale, artistice, sportive, precum și orice alte activități de acest fel, în limita bugetelor alocate.",
       "weight": 2
     },
     {
-      "text": "Universitățile și școlile pot organiza voluntar dezbateri, ateliere de istorie și evenimente culturale, sprijinind educația civică fără sarcini birocratice obligatorii.",
+      "text": "Școlile și universitățile pot organiza ateliere de istorie, proiecții și dezbateri, oferind oportunități concrete de învățare și participare publică, dacă aleg să aplice prevederea.",
       "article": "art. 2 alin. (2)",
-      "quote": "În vederea îndeplinirii scopului prevăzut la art. 1 alin. (2), instituțiile de învățământ superior și unitățile de învățământ preuniversitar pot organiza:",
-      "weight": 2
-    },
-    {
-      "text": "Legea intră în vigoare la 30 de zile de la publicare, oferind instituțiilor publice și media timp suficient pentru pregătire fără aplicare imediată forțată.",
-      "article": "art. 4",
-      "quote": "Prezenta lege intră în vigoare în termen de 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "quote": "b) ateliere educative și interactive despre istorie;\n\nc) proiecții de filme documentare sau artistice;\n\nd) dezbateri publice sau conferințe;",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Obligă radioul, televiziunea publică și AGERPRES să producă și să difuzeze materiale tematice, fără limită de buget și fără garanții privind autonomia editorială.",
+      "text": "Presa publică este obligată să promoveze teme stabilite prin lege, ceea ce poate restrânge autonomia editorială. Proiectul nu prevede sancțiuni pentru neexecutare.",
       "article": "art. 3",
       "quote": "Societatea Română de Radiodifuziune, Societatea Română de Televiziune și Agenția Națională de Presă AGERPRES produc, difuzează sau redifuzează, după caz, materiale de promovare a studențimii române",
       "weight": 2
     },
     {
-      "text": "Folosește termeni vagi precum „victimelor agresiunii totalitare” și „personalităților marcante relevante”, fără criterii de selecție, lăsând loc interpretărilor arbitrare.",
+      "text": "Obligația presei publice nu are volum, frecvență sau plafon bugetar și nici nu este legată expres de 17 mai. Amploarea activităților și costurile obligatorii rămân astfel neprecizate.",
       "article": "art. 3",
-      "quote": null,
+      "quote": "produc, difuzează sau redifuzează, după caz, materiale de promovare a studențimii române",
       "weight": 2
     },
     {
-      "text": "Termenul „zi de sărbătoare națională” nu clarifică statutul de zi lucrătoare și poate crea confuzie cu Ziua Națională din Constituție sau cu zilele libere legale.",
+      "text": "Legea nu precizează ce victime și personalități trebuie comemorate, lăsând o marjă largă de selecție și posibilitatea unor interpretări arbitrare ale obligației editoriale.",
+      "article": "art. 3",
+      "quote": "de comemorare a victimelor agresiunii totalitare precum și a personalităților marcante relevante.",
+      "weight": 1
+    },
+    {
+      "text": "Expresia „zi de sărbătoare națională” poate crea confuzie cu sărbătorile legale nelucrătoare, deși proiectul nu acordă o zi liberă și nu modifică legislația muncii.",
       "article": "art. 1 alin. (1)",
       "quote": "Se instituie ziua de 17 mai ca Ziua Studențimii Române, zi de sărbătoare națională.",
       "weight": 1
     },
     {
-      "text": "Introduce formulări istorico-politice declarative fără efect juridic („clasei studenților”, „rol determinant”), încălcând rigoarea tehnicii legislative.",
-      "article": "art. 1 alin. (2)",
-      "quote": "recunoașterea oficială a contribuției clasei studenților care a avut un rol determinant în dezvoltarea și constituirea statului român",
+      "text": "Formula „în termen de 30 de zile” exprimă un interval, fără să fixeze neechivoc ziua intrării în vigoare. Formularea „la 30 de zile de la publicare” ar elimina această neclaritate.",
+      "article": "art. 4",
+      "quote": "Prezenta lege intră în vigoare în termen de 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "weight": 1
+    },
+    {
+      "text": "Greșelile „Artticolul 1” și „Piața Universități”, precum și expresia imprecisă „clasa studenților”, reduc claritatea redactării și trebuie corectate.",
+      "article": "art. 1 și art. 3",
+      "quote": "recunoașterea oficială a contribuției clasei studenților care a avut un rol determinant",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Transformarea art. 3 într-o simplă facultate în limita bugetului și eliminarea termenilor vagi ar transforma proiectul într-o lege simbolică fără riscuri practice.",
+    "text": "Reformulați art. 3 pentru ca materialele să fie facultative, realizate în limita bugetelor alocate și cu respectarea autonomiei editoriale, precizând sfera victimelor și personalităților vizate; ar rămâne neclaritățile minore de formulare.",
     "removes": [
       0,
-      1
+      1,
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 0.8
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 7,
-    "verified": 6
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

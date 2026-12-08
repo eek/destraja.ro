@@ -1,7 +1,7 @@
 {
   "slug": "plx-343-2026",
   "billId": "Pl-x 343/2026",
-  "updatedAt": "2026-11-19T09:12:32.305Z",
+  "updatedAt": "2026-11-30T22:53:42.116Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,30 +13,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/300/40/3/pl376.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 2.7,
       "riskLevel": "green",
       "plainTitle": "Orașul Căzănești (Ialomița) redevine comună",
-      "summaryTlDr": "Lege locală, benignă, care pune în acord statutul juridic cu voința exprimată de localnici și reduce impozitele pe proprietăți. Riscul real ține de tehnica legislativă: anexele sunt modificate imprecis, iar rangul noii comune nu este stabilit expres.",
+      "summaryTlDr": "Lege locală și tehnică: Căzănești redevine comună, cum au cerut localnicii la referendumul din 2015. Riscul e mic. Problemele țin de redactare (rangul nou nu e scris în lege) și de bugetul local, nu de drepturi.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl343_cd343_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 2.3,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Căzănești (Ialomița) redevine comună după 22 de ani ca oraș",
-      "summaryTlDr": "Lege administrativă benignă: Căzănești redevine comună, cum au cerut localnicii la referendum. Problemele sunt doar de tehnică legislativă: lipsesc regulile de tranziție și o estimare a efectului asupra impozitelor locale.",
+      "plainTitle": "Căzănești, județul Ialomița, redevine comună după 22 de ani ca oraș",
+      "summaryTlDr": "Legea e scurtă, tehnică și nu ascunde nimic: anulează declararea ca oraș din 2004, la cererea localnicilor exprimată prin referendum. Îi lipsesc dispozițiile tranzitorii, dar nu conține taxe, monopoluri sau sancțiuni.",
       "scores": {
-        "agy": 2,
+        "agy": 3,
         "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -46,12 +50,14 @@
       "riskScore": 3,
       "riskLevel": "green",
       "plainTitle": "Orașul Căzănești (Ialomița) redevine comună",
-      "summaryTlDr": "Lege administrativă punctuală și în esență benignă: îndreaptă o declarare ca oraș făcută în 2004 fără ca localitatea să îndeplinească criteriile legale. Problemele sunt de redactare: anexele sunt modificate „în mod corespunzător”, fără text explicit, și lipsesc complet dispozițiile tranzitorii.",
+      "summaryTlDr": "Lege tehnică și benignă: Căzănești redevine comună, cum au cerut localnicii la referendumul validat din 2015, fără taxe, sancțiuni sau obligații noi. Lipsesc doar regulile de tranziție și o estimare a efectului asupra bugetului local.",
       "scores": {
-        "agy": 3,
-        "claude": 3,
+        "agy": 4,
+        "claude": 2,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,23 +65,12 @@
       "from": "initiator",
       "to": "camera",
       "direction": "mai_riscant",
-      "headline": "Au dispărut garanțiile pentru contracte, mandatele aleșilor și data de aplicare a impozitelor de comună",
-      "summary": "Legea a fost redusă la cinci articole. Au fost scoase regulile de tranziție: valabilitatea contractelor, continuarea mandatelor, anul de la care se aplică impozitele de comună și termenul pentru actualizarea evidențelor. Acum rămân mai multe incertitudini pentru localnici și firme.",
+      "headline": "Au dispărut regulile de tranziție: impozite, contracte și mandate rămân neclarificate",
+      "summary": "Trecerea orașului la comună a rămas, dar regulile de tranziție au fost scoase. Legea nu mai spune de când se aplică impozitele pentru comune și nici că mandatele și contractele în curs continuă. Locuitorii și firmele au acum mai multă incertitudine.",
       "changes": [
         {
-          "title": "Nu mai e garantată valabilitatea contractelor în curs",
-          "text": "Inițial, art. 7 spunea că contractele rămân valabile și că patrimoniul trece la comună. Acum legea nu mai spune nimic despre contracte sau patrimoniu.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "art. 7 (forma inițiatorului)",
-          "before": "(2) Contractele încheiate anterior intrării în vigoare a prezentei legi își păstrează valabilitatea, fără a fi afectate de schimbarea rangului administrativ.",
-          "after": null,
-          "beforeAbsent": false,
-          "afterAbsent": true
-        },
-        {
-          "title": "Nu se mai spune când scad impozitele locale",
-          "text": "Inițial, art. 8 aplica impozitele de comună din anul fiscal următor. Acum nu se mai precizează momentul, deci nu e clar de când plătesc localnicii noile niveluri.",
+          "title": "Nu mai spune de când se schimbă impozitele locale",
+          "text": "Inițial, impozitele și taxele locale treceau pe nivelurile pentru comune din anul fiscal următor (art. 8). Acum legea nu mai fixează data, deci proprietarii nu știu de când se schimbă.",
           "effect": "mai_rau",
           "major": true,
           "article": "art. 8 (forma inițiatorului)",
@@ -85,8 +80,19 @@
           "afterAbsent": true
         },
         {
-          "title": "Dispare regula privind mandatele autorităților locale",
-          "text": "Inițial, art. 6 spunea că primarul și consiliul își continuă mandatul cu atribuții de comună, iar la alegerile următoare se aplică regimul comunelor. Acum legea tace.",
+          "title": "Contractele în curs nu mai sunt garantate explicit",
+          "text": "Inițial, contractele încheiate înainte își păstrau valabilitatea, iar patrimoniul rămânea comunei (art. 7). Acum aceste garanții lipsesc din text.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 7 (forma inițiatorului)",
+          "before": "(2) Contractele încheiate anterior intrării în vigoare a prezentei legi își păstrează valabilitatea, fără a fi afectate de schimbarea rangului administrativ.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Mandatul primarului și consiliului nu mai e reglementat",
+          "text": "Inițial, primarul și consiliul își continuau mandatul, iar următoarele alegeri se țineau după regimul comunelor (art. 6). Acum legea nu mai spune nimic despre asta.",
           "effect": "mai_rau",
           "major": false,
           "article": "art. 6 (forma inițiatorului)",
@@ -96,92 +102,86 @@
           "afterAbsent": true
         },
         {
-          "title": "Fără termen pentru actualizarea registrelor și documentelor oficiale",
-          "text": "Inițial, art. 5 alin. (2) și art. 9 obligau autoritățile să actualizeze evidențele în 60 de zile și să ia măsuri în 90 de zile. Acum nu mai există niciun termen.",
-          "effect": "mai_rau",
+          "title": "Anexele se modifică „în mod corespunzător”, fără text exact",
+          "text": "Inițial, legea spunea exact ce se schimbă în anexele Legii nr. 2/1968 și ale Legii nr. 351/2001. Acum spune doar că acestea se modifică „în mod corespunzător” (art. 2 și 4).",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 2 și art. 4",
+          "before": "2.Orice referire la „Orașul Căzănești” din cuprinsul anexei se înlocuiește cu sintagma „Comuna Căzănești”.",
+          "after": "Anexa la Legea nr. 2/1968 privind organizarea administrativă a teritoriului României, republicată în Buletinul Oficial al României, Partea I, nr. 54-55 din 27 iulie 1981, cu modificările și completările ulterioare, se modifică în mod corespunzător.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Dispar termenele pentru registre și măsurile de aplicare",
+          "text": "Au fost scoase înlocuirea denumirii în toate actele, termenul de 60 de zile pentru registre (art. 5) și termenul de 90 de zile pentru măsurile de aplicare (art. 9).",
+          "effect": "neutru",
           "major": false,
           "article": "art. 5 și art. 9 (forma inițiatorului)",
           "before": "(2) Autoritățile și instituțiile publice centrale și locale vor opera modificările corespunzătoare în evidențele, registrele și documentele oficiale, în termen de 60 de zile de la intrarea în vigoare a prezentei legi.",
           "after": null,
           "beforeAbsent": false,
           "afterAbsent": true
-        },
-        {
-          "title": "Scoasă înlocuirea generică în toate actele normative",
-          "text": "A fost eliminată înlocuirea denumirii «în cuprinsul tuturor actelor normative în vigoare» (art. 5 alin. 1). Formularea era vagă și putea atinge acte istorice sau individuale.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. 5 (forma inițiatorului)",
-          "before": "(1) În cuprinsul tuturor actelor normative în vigoare, sintagma „Orașul Căzănești” se înlocuiește cu sintagma „Comuna Căzănești”.",
-          "after": null,
-          "beforeAbsent": false,
-          "afterAbsent": true
-        },
-        {
-          "title": "Anexele se modifică doar „în mod corespunzător”",
-          "text": "Inițial, art. 4 descria mutarea localității din categoria orașelor în cea a comunelor. Acum anexa Legii 351/2001 (pct. 5.6) se modifică doar generic, fără textul nou.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 4",
-          "before": "2.Localitatea Căzănești se introduce în categoria comunelor, cu mențiunea corespunzătoare.",
-          "after": "punctul 5.6 se modifică în mod corespunzător.",
-          "beforeAbsent": false,
-          "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Venituri mai mici pentru primărie, fără estimare a impactului bugetar",
-            "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Nu precizează de când se aplică impozitele locale de comună",
-            "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Nicio regulă pentru contractele de finanțare și celelalte contracte în derulare",
+            "text": "Nu spune de când se aplică impozitele și taxele locale pentru comune",
             "major": true,
             "article": null
           },
           {
-            "text": "Nimic despre acte de identitate, stare civilă, carte funciară sau urbanism",
+            "text": "Nu garantează explicit valabilitatea contractelor și proiectelor în derulare",
             "major": true,
             "article": null
           },
           {
-            "text": "Anexele Legilor 2/1968 și 351/2001 se modifică fără textul nou",
+            "text": "Nicio estimare a pierderii de venituri, deși bugetul local are deficit și restanțe",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Nu reglementează continuitatea mandatelor primarului și consiliului local ales în 2024",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Anexele se modifică „în mod corespunzător”, fără textul exact al modificării",
             "major": false,
             "article": "art. 2, art. 4"
           },
           {
-            "text": "Nu reglementează mandatul autorităților locale aflate în funcție",
+            "text": "„Rangul de comună” nu corespunde rangurilor numerotate din Legea nr. 351/2001",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Dosarul se contrazice privind apa, canalizarea și stația de epurare",
             "major": false,
             "article": null
           }
         ],
         "good": [
           {
-            "text": "Rangul IV de comună aduce impozite locale mai mici pentru localnici",
+            "text": "Impozitele pe clădiri și teren vor fi, de regulă, mai mici",
             "major": true,
             "article": "art. 1"
           },
           {
-            "text": "Statutul de comună e stabilit expres, textul e coerent",
+            "text": "Corespunde realității: 2.938 de locuitori, sub pragul de 5.000, fără spital sau liceu",
             "major": false,
             "article": "art. 1"
           },
           {
-            "text": "Termen rezonabil de 30 de zile până la intrarea în vigoare",
+            "text": "Abrogă Legea nr. 134/2004 și reface simetric modificările din anexe",
             "major": false,
-            "article": "art. 5"
+            "article": "art. 2, art. 3, art. 4"
           },
           {
-            "text": "Nu mai înlocuiește generic denumirea în toate actele normative",
+            "text": "Intră în vigoare la 30 de zile de la publicare",
             "major": false,
-            "article": null
+            "article": "art. 5"
           }
         ],
         "partial": false
@@ -193,68 +193,69 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-19T09:12:19.237Z"
+      "basis": {
+        "a": "4ec341ab77011425",
+        "b": "0e7f6e3d4adf51a7",
+        "findings": "42490bd8631c1ca3",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:43:10.651Z"
     },
     {
       "from": "camera",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat neschimbat fondul: Căzănești redevine comună, fără dispoziții tranzitorii",
-      "summary": "Acum textul diferă doar ca formă: antetul Senatului, formula de adoptare și citarea scurtată a Legii nr. 134/2004 la abrogare. Pentru locuitori și firme efectele rămân aceleași ca inițial.",
+      "headline": "Senatul a păstrat textul Camerei: s-au schimbat doar antetul, data adoptării și o trimitere scurtată",
+      "summary": "Acum textul e același ca în forma adoptată de cameră: Căzănești redevine comună la 30 de zile de la publicare. S-au schimbat doar antetul, data adoptării și felul în care e citată Legea 134/2004 la art. 3. Nimic nu se schimbă pentru cetățeni sau firme.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Lipsesc dispozițiile tranzitorii pentru acte, contracte, buget, mandate și urbanism",
+            "text": "Nu spune de când se calculează impozitele locale după noul rang",
             "major": true,
-            "article": "art. 5"
+            "article": null
           },
           {
-            "text": "Scăderea impozitelor locale legate de rang nu are nicio estimare de impact bugetar",
-            "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Anexa Legii nr. 2/1968 se modifică „în mod corespunzător”, fără text nou",
-            "major": false,
-            "article": "art. 2"
-          },
-          {
-            "text": "Pct. 5.6 din Anexa II la Legea nr. 351/2001 modificat fără text expres",
-            "major": false,
-            "article": "art. 4"
-          },
-          {
-            "text": "Datele din dosar despre străzi, canalizare și stație de epurare se contrazic",
+            "text": "Nu reglementează mandatele aleșilor, contractele și proiectele aflate în derulare",
             "major": false,
             "article": null
+          },
+          {
+            "text": "Anexele se modifică „în mod corespunzător”, fără textul exact al modificării",
+            "major": false,
+            "article": "art. 2, art. 4"
+          },
+          {
+            "text": "Dosarul se contrazice: inițiatorii folosesc date din 2012, primăria date din 2025",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "„Rangul de comună” nu corespunde rangurilor numerotate din Legea 351/2001",
+            "major": false,
+            "article": "art. 1"
           }
         ],
         "good": [
           {
-            "text": "Statutul de comună este stabilit expres, textul legii este coerent",
-            "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Coborârea la rangul IV reduce unele impozite locale pentru localnici",
-            "major": true,
-            "article": "art. 1"
-          },
-          {
-            "text": "Abrogarea Legii nr. 134/2004 curăță fondul activ, fără efecte retroactive",
-            "major": false,
-            "article": "art. 3"
-          },
-          {
-            "text": "Termen rezonabil de 30 de zile până la intrarea în vigoare",
-            "major": false,
-            "article": "art. 5"
-          },
-          {
-            "text": "Populația de circa 2.938 locuitori e clar sub pragul urban de 5.000",
+            "text": "Nu creează taxe, sancțiuni sau obligații noi pentru cetățeni ori firme",
             "major": false,
             "article": null
+          },
+          {
+            "text": "Criteriile urbane rămân neîndeplinite: sub 5.000 locuitori, fără spital, hotel, liceu",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Abrogarea Legii 134/2004 și refacerea anexelor sunt coerente, ca în 2004",
+            "major": false,
+            "article": "art. 2-4"
+          },
+          {
+            "text": "Intră în vigoare la 30 de zile de la publicare",
+            "major": false,
+            "article": "art. 5"
           }
         ],
         "partial": false
@@ -266,7 +267,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-19T09:12:32.305Z"
+      "basis": {
+        "a": "0e7f6e3d4adf51a7",
+        "b": "2a841f234bebf7aa",
+        "findings": "f1f8b9ca56984f16",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:43:39.649Z"
     }
   ]
 }

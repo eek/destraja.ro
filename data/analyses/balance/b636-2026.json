@@ -1,70 +1,73 @@
 {
   "slug": "b636-2026",
   "billId": "B636/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:40:01.236Z",
-  "inputHash": "4a45339b6fb7",
-  "riskScore": 2.3,
-  "summary": "O lege benefică pentru eliminarea supraimpozitării muncii part-time, dar căreia îi lipsesc data clară de aplicare și evaluarea impactului bugetar.",
+  "updatedAt": "2026-12-02T15:07:40.195Z",
+  "inputHash": "e9e153e8ae17",
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 1098,
+    "memoChars": 4654,
+    "baseline": {
+      "file": "data/baseline/b636-2026.json",
+      "key": "66743b32950dc6e8",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O lege scurtă și coerentă care elimină supraimpozitarea muncii part-time, dar căreia îi lipsesc data de aplicare și regulile de tranziție.",
   "good": [
     {
-      "text": "Elimină pragul minim al contribuției la pensii (CAS), astfel încât taxele se plătesc pe venitul real, iar angajatorii nu mai acoperă diferența pentru contractele part-time.",
-      "article": "art. unic pct. 1",
+      "text": "Elimină obligația ca angajatorii să plătească CAS și CASS la nivelul salariului minim pentru contractele part-time; contribuțiile se calculează strict pe venitul real, ceea ce reduce costurile și încurajează angajarea legală.",
+      "article": "art. unic pct. 1 și 3",
       "quote": "1. La articolul 146. alineatele (5⁶) - (5⁹) se abrogă.",
+      "lawQuote": "nu poate fi mai mică decât nivelul contribuției de asigurări sociale calculate prin aplicarea cotei prevăzute la art. 138 lit. a) asupra salariului de bază minim brut pe țară",
       "weight": 3
     },
     {
-      "text": "Elimină supraimpozitarea contribuției la sănătate (CASS), calculând-o strict la salariul real, în timp ce angajații part-time își păstrează calitatea de asigurat.",
-      "article": "art. unic pct. 3",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Corelează textul pentru angajații firmelor din afara UE fără acorduri sociale, scoțând trimiterile abrogate și păstrând termenul clar de plată la data de 25 a lunii următoare.",
+      "text": "Actualizează corelativ regula pentru salariații angajatorilor din state fără acord de securitate socială, eliminând trimiterile la alineatele abrogate și păstrând calculul pe venitul real și termenul de plată din ziua de 25.",
       "article": "art. unic pct. 2",
       "quote": "Calculul contribuției de asigurări sociale datorate de persoanele prevăzute la alin. (2) se realizează de către acestea conform prevederilor alin. (5) și (7), după caz.",
+      "lawQuote": "Calculul contribuției de asigurări sociale datorate de persoanele prevăzute la alin. (2) se realizează de către acestea conform prevederilor alin. (5), (5^6)-(5^8) și (7), după caz.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu prevede o dată clară de aplicare, putând intra în vigoare la 3 zile de la publicare, în mijlocul lunii, contrar regulilor Codului fiscal și încurcând raportarea salariilor.",
+      "text": "Nu stabilește data intrării în vigoare și nici prima lună de venit vizată; fără reguli de tranziție, apar neclarități între termenul de 3 zile și cel de 6 luni și dificultăți la calculul salariilor și al declarației D112.",
       "article": "întregul proiect",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Nu are fișă financiară și nu arată cum se acoperă scăderea pe termen scurt a încasărilor la pensii și sănătate, deși expunerea de motive recunoaște acest impact negativ.",
-      "article": "întregul proiect",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Scoate complet pragul minim fără măsuri alternative contra muncii la gri și se aplică inclusiv contractelor cu normă întreagă care au venituri lunare sub salariul minim.",
+      "text": "Eliminarea pragului minim fără măsuri de control poate încuraja munca la gri (program redus declarat și bani la negru), reducând punctajul de pensie al angajaților și încasările imediate la buget, fără o estimare a impactului.",
       "article": "art. unic pct. 1 și 3",
-      "quote": null,
+      "quote": "1. La articolul 146. alineatele (5⁶) - (5⁹) se abrogă.",
+      "lawQuote": "În cazul în care contribuția de asigurări sociale calculată potrivit alin. (5) este mai mică decât contribuția de asigurări sociale stabilită potrivit alin. (5^6), diferența se suportă de către angajator/plătitorul de venit în numele angajatului/beneficiarului de venit.",
       "weight": 2
     },
     {
-      "text": "Partea introductivă anunță și completarea Codului fiscal, deși legea doar modifică și abrogă articole, iar la pct. 1 există o greșeală de punctuație după numărul articolului.",
-      "article": "art. unic",
+      "text": "Scăpări de redactare: articolul unic spune că legea «se completează», deși doar abrogă și modifică texte, pct. 1 are un punct în loc de virgulă după «146», iar formula de adoptare invocă majoritatea pentru legi organice.",
+      "article": "art. unic și formula de adoptare",
       "quote": "cu modificările și completările ulterioare, se modifică și se completează după cum urmează",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Ar trebui adăugat un articol care să stabilească aplicarea de la începutul unei luni viitoare sau de la 1 ianuarie și atașată fișa financiară cu impactul bugetar estimat.",
+    "text": "Adăugarea unui articol care să stabilească o dată clară de aplicare de la începutul unei luni și reguli de tranziție pentru D112, împreună cu corectarea scăpărilor de redactare.",
     "removes": [
       0,
-      1
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 3,
-    "verified": 3
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

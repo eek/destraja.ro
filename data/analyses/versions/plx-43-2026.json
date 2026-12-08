@@ -1,37 +1,45 @@
 {
   "slug": "plx-43-2026",
   "billId": "PL-x 43/2026",
-  "updatedAt": "2026-10-29T12:28:02.363Z",
+  "updatedAt": "2026-11-30T16:26:02.845Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2025/25L421FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.7,
-      "riskLevel": "green",
-      "plainTitle": "Clasa a VIII-a doar dimineața, imediat, nu din 2030",
-      "summaryTlDr": "Intenția e bună și are sprijin din mai multe partide. Textul însă transformă o țintă pentru 2030 într-o obligație absolută, imediată, fără bani și fără excepții. Fără săli noi, școlile aglomerate vor muta pur și simplu clasele V-VII după-amiaza.",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Clasa a VIII-a doar dimineața, de îndată, nu din 2030",
+      "summaryTlDr": "Scopul e bun, dar redactarea e greșită. Proiectul vrea ca toți elevii de clasa a VIII-a să învețe dimineața de îndată. În forma inițiatorului rescrie însă un articol care nu are legătură cu tema, cel despre școlile de aplicație, și impune obligația fără termen, fără excepții și fără bani pentru săli.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 4,
-        "codex": 3
-      }
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/40/3/se35.pdf",
       "source": "cdep.ro",
-      "riskScore": 4,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Clasa a VIII-a doar dimineața, de îndată, nu din 2030",
-      "summaryTlDr": "Scopul e bun, dar textul e redactat în grabă: transformă un obiectiv cu termen în 2030 într-o obligație absolută și imediată, fără perioadă de tranziție, fără bani și fără o definiție a «programului de dimineață». Riscul nu îi privește pe elevii de clasa a VIII-a. Îi privește pe colegii lor mai mici, care pot fi mutați după-amiaza ca să le facă loc.",
+      "plainTitle": "Clasa a VIII-a doar dimineața, imediat, nu din 2030. Dar legea modifică articolul greșit",
+      "summaryTlDr": "Scopul e legitim și favorabil elevilor. Textul adoptat tacit de Senat modifică însă art. 24 alin. (3), care în legea actuală definește unitățile de aplicație pentru practica pedagogică. Așa cum e scris, ar șterge acea normă și ar lăsa neatinsă prevederea cu termenul 2030. În plus, nu are perioadă de tranziție și nu spune de unde vin banii.",
       "scores": {
-        "agy": 4,
-        "claude": 4,
-        "codex": 4
-      }
+        "agy": 7,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,59 +47,70 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Textul a rămas neschimbat: clasa a VIII-a, obligatoriu dimineața, fără excepții și fără termen",
-      "summary": "Senatul a adoptat tacit, în forma inițială, același text: clasa a VIII-a trebuie să învețe dimineața, fără excepții, la 3 zile de la publicare. Riscurile rămân: lipsesc spațiile, banii și o definiție a „programului de dimineață”.",
+      "headline": "Senatul a adoptat tacit textul inițiatorului, fără nicio schimbare de fond",
+      "summary": "Senatul nu a schimbat nimic de fond: proiectul a fost adoptat tacit, în forma inițiatorului. Rămân trimiterea greșită la art. 24 alin. (3), care ar șterge regulile despre unitățile de aplicație, și programul de dimineață obligatoriu, fără excepții, pentru clasa a VIII-a.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Fără „de regulă”, nicio excepție: reabilitări, clase simultane, forță majoră",
+            "text": "Trimiterea greșită la art. 24 alin. (3) șterge definiția unităților de aplicație",
             "major": true,
-            "article": "art. unic (art. 24 alin. (3))"
+            "article": "art. 24 alin. (3)"
           },
           {
-            "text": "Nu creează spații: alte clase, mai mici, sunt mutate după-amiaza",
+            "text": "Două norme contradictorii despre clasa a VIII-a: una imediată, una „de regulă” din 2030",
             "major": true,
-            "article": "art. unic (art. 24 alin. (3))"
+            "article": "art. 24 alin. (3)"
           },
           {
-            "text": "„Program de dimineață” nedefinit: o clasă care începe la 12:00 poate fi „conformă”",
+            "text": "Program de dimineață obligatoriu, fără excepții pentru școlile cu mai multe schimburi",
             "major": true,
-            "article": "art. unic (art. 24 alin. (3))"
+            "article": "art. 24 alin. (3)"
           },
           {
-            "text": "Se aplică la 3 zile de la publicare, fără dispoziție tranzitorie",
-            "major": false,
-            "article": "art. unic"
+            "text": "Lipsesc estimarea costurilor și sursa de finanțare pentru săli noi sau chirii",
+            "major": true,
+            "article": null
           },
           {
-            "text": "Nu stabilește finanțare, autoritate responsabilă sau consecințe la nerespectare",
+            "text": "Niciun termen de aplicare sau tranziție, deci s-ar aplica în mijlocul anului școlar",
             "major": false,
-            "article": "art. unic"
+            "article": "art. 24 alin. (3)"
           },
           {
-            "text": "Nu atinge ora de 40 de minute și schimbul III invocate în Expunere",
+            "text": "Expunerea nu spune câte școli au azi clasa a VIII-a după-amiaza",
             "major": false,
-            "article": "art. unic"
+            "article": null
+          },
+          {
+            "text": "În școlile aglomerate, alte clase gimnaziale ar putea fi mutate după-amiaza",
+            "major": false,
+            "article": "art. 24 alin. (3)"
           }
         ],
         "good": [
           {
-            "text": "Elevii de clasa a VIII-a primesc program de dimineață imediat, nu din 2030",
+            "text": "Elevii de clasa a VIII-a ar avea garantat programul de dimineață",
             "major": true,
-            "article": "art. unic (art. 24 alin. (3))"
+            "article": "art. 24 alin. (3)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 4,
+        "added": 5,
         "removed": 4,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:27:30.179Z"
+      "schema": 4,
+      "basis": {
+        "a": "2e7c65f1b90db52c",
+        "b": "1699029a837d9d66",
+        "findings": "64093f076fab82b2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T14:07:42.089Z"
     }
   ]
 }

@@ -1,83 +1,100 @@
 {
   "slug": "plx-406-2026",
   "billId": "PL-x 406/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
-  "updatedAt": "2026-11-11T11:08:46.307Z",
-  "inputHash": "695333f5aee5",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T13:59:39.596Z",
+  "inputHash": "4dd6ce842427",
   "riskScore": 3.7,
-  "summary": "O lege utilă care deblochează angajări necesare în justiție și apărare și egalează salariul minim în agricultură, dar care condiționează politic concursurile magistraților de aprobarea Guvernului și adaugă nemotivat excepții pentru SIE.",
+  "input": {
+    "textChars": 10780,
+    "memoChars": 23734,
+    "baseline": {
+      "file": "data/baseline/plx-406-2026.json",
+      "key": "43050b04bbdb5848",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Măsuri utile pentru justiție și angajații din agroalimentar, dar cu un control guvernamental riscant asupra recrutării magistraților și cu adăugarea nejustificată a SIE.",
   "good": [
     {
-      "text": "Elimină de la 1 iulie 2026 salariul minim redus din agricultură și industria alimentară, asigurând angajaților din aceste sectoare salariul minim general de 4.325 lei brut.",
-      "article": "Art. II",
-      "quote": "La data de 1 iulie 2026, articolul LXX din Ordonanța de urgență a Guvernului nr.156/2024 privind unele măsuri fiscal-bugetare în domeniul cheltuielilor publice",
+      "text": "De la 1 iulie 2026 dispare salariul minim mai mic din agricultură și industria alimentară (4.050 lei), iar circa 25.000 de angajați trec la minimul general de 4.325 lei, eliminând o discriminare.",
+      "article": "art. unic (aprobare art. II din OUG nr. 29/2026)",
+      "quote": "precum și pentru abrogarea art.LXX din Ordonanța de urgență a Guvernului nr.156/2024 privind unele măsuri fiscal-bugetare în domeniul cheltuielilor publice",
       "weight": 3
     },
     {
-      "text": "Deblochează concursurile pentru judecători, procurori, grefieri și experți criminaliști, permițând reducerea deficitului mare de personal din instanțe și parchete.",
-      "article": "Art. I (art. XXII alin. (18))",
+      "text": "Confirmă deblocarea concursurilor pentru judecători, procurori, grefieri și experți criminaliști, prevenind blocarea proceselor și a expertizelor penale unde deficitul de personal este critic.",
+      "article": "art. unic (aprobare art. I – art. XXII alin. (18) din Legea nr. 141/2025)",
       "quote": "se poate aproba organizarea de concursuri sau examene pentru ocuparea posturilor vacante aferente personalului al cărui statut este prevăzut de Legea nr. 303/2022 privind statutul judecătorilor și procurorilor",
+      "lawQuote": "În perioada 1 ianuarie-31 decembrie 2026 se suspendă ocuparea prin concurs sau examen a posturilor vacante din autoritățile și instituțiile publice",
       "weight": 3
     },
     {
-      "text": "Permite MApN să angajeze personal sezonier în limita bugetului aprobat, asigurând funcționarea centrelor militare de recuperare și cazare care aduc venituri la buget.",
-      "article": "Art. I (art. XXII alin. (16))",
-      "quote": "se poate aproba pentru Ministerul Apărării Naționale organizarea de concursuri sau examene pentru ocuparea pe durată determinată a unor posturi contractuale cu caracter sezonier",
-      "weight": 2
-    },
-    {
-      "text": "Permite STS să angajeze, în limita bugetului aprobat, personal pentru întreținerea centrelor de date ale Cloudului Privat Guvernamental, protejând securitatea spațiilor.",
-      "article": "Art. I (art. XXII alin. (17))",
-      "quote": "se poate aproba pentru Serviciul de Telecomunicații Speciale organizarea de concursuri pentru ocuparea unor posturi vacante de personal civil contractual, necesare pentru întreținerea și administrarea spațiilor",
+      "text": "Excepțiile pentru angajările de întreținere la STS și cele sezoniere nu sunt automate: cer memorandum în Guvern, justificare și încadrare în bugetul de personal deja aprobat, limitând cheltuielile.",
+      "article": "art. unic și art. I – art. XXII alin. (16) și (17) din Legea nr. 141/2025",
+      "quote": "organizarea de concursuri pentru ocuparea unor posturi vacante de personal civil contractual, necesare pentru întreținerea și administrarea spațiilor, cu justificarea necesității și încadrarea în cheltuielile de personal aprobate în buget.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Condiționează concursurile pentru judecători și procurori de un memorandum aprobat de Guvern, oferind Executivului un drept de veto politic asupra recrutărilor din justiție.",
-      "article": "Art. I (art. XXII alin. (18))",
+      "text": "Menține regula din ordonanță prin care concursurile pentru judecători, procurori și personalul din justiție depind de aprobarea Guvernului, oferind Executivului o pârghie de control asupra recrutării în justiție.",
+      "article": "art. unic (aprobare art. I – art. XXII alin. (18) din Legea nr. 141/2025)",
       "quote": "în cazuri temeinic justificate, prin memorandum aprobat în ședința Guvernului se poate aproba organizarea de concursuri sau examene pentru ocuparea posturilor vacante aferente personalului al cărui statut este prevăzut de Legea nr. 303/2022",
+      "lawQuote": "în cazuri temeinic justificate, prin memorandum aprobat în ședința Guvernului, se poate aproba organizarea de concursuri sau examene pentru ocuparea posturilor vacante aferente personalului al cărui statut este prevăzut de Legea nr. 303/2022",
       "weight": 3
     },
     {
-      "text": "Extinde excepția angajărilor sezoniere și la Serviciul de Informații Externe (SIE) prin amendament în Senat, fără nicio explicație sau fundamentare în expunerea de motive.",
-      "article": "Art. unic (art. XXII alin. (16))",
+      "text": "Față de ordonanța în vigoare, care vizează doar MApN, Senatul adaugă și Serviciul de Informații Externe la excepția pentru angajări sezoniere, fără nicio explicație, nevoie concretă sau estimare de costuri.",
+      "article": "art. unic (modificare art. I – art. XXII alin. (16) din Legea nr. 141/2025)",
       "quote": "se poate aproba pentru Ministerul Apărării Naționale și Serviciul de Informații Externe organizarea de concursuri sau examene pentru ocuparea pe durată determinată a unor posturi contractuale cu caracter sezonier",
+      "lawQuote": "se poate aproba pentru Ministerul Apărării Naționale organizarea de concursuri sau examene pentru ocuparea pe durată determinată a unor posturi contractuale cu caracter sezonier",
+      "weight": 3
+    },
+    {
+      "text": "Derogările pentru STS, MApN și SIE sunt mult mai largi decât scopul declarat: STS poate angaja permanent pentru orice spații, nu doar centrele Cloud, iar la MApN și SIE nu sunt limitate durata la 6 luni și obiectivele vizate.",
+      "article": "art. unic și art. I – art. XXII alin. (16) și (17) din Legea nr. 141/2025",
+      "quote": "se poate aproba pentru Serviciul de Telecomunicații Speciale organizarea de concursuri pentru ocuparea unor posturi vacante de personal civil contractual, necesare pentru întreținerea și administrarea spațiilor",
+      "lawQuote": "se poate aproba pentru Serviciul de Telecomunicații Speciale organizarea de concursuri pentru ocuparea unor posturi vacante de personal civil contractual, necesare pentru întreținerea și administrarea spațiilor",
       "weight": 2
     },
     {
-      "text": "Spre deosebire de excepțiile pentru MApN și STS, textul legii omite condiția expresă ca angajările din sistemul de justiție să se încadreze în bugetul de personal aprobat.",
-      "article": "Art. I (art. XXII alin. (18))",
-      "quote": "cele aferente magistraților asistenți, asistenților judiciari, personalului de specialitate criminalistică și personalului auxiliar din sistemul de justiție.",
+      "text": "Spre deosebire de excepțiile pentru MApN, SIE și STS, articolul privind angajările din justiție și criminalistică omite obligația de încadrare în cheltuielile de personal aprobate în buget, lăsând o breșă de control bugetar.",
+      "article": "art. unic (aprobare art. I – art. XXII alin. (18) din Legea nr. 141/2025)",
+      "quote": "privind statutul judecătorilor și procurorilor, cele aferente magistraților asistenți, asistenților judiciari, personalului de specialitate criminalistică și personalului auxiliar din sistemul de justiție.",
+      "lawQuote": "cele aferente magistraților-asistenți, asistenților judiciari, personalului de specialitate criminalistică și personalului auxiliar din sistemul de justiție.",
       "weight": 2
     },
     {
-      "text": "Durata angajărilor sezoniere din MApN și SIE nu este plafonată în textul legii, deși expunerea de motive justifică măsura doar pentru o perioadă de 6 luni.",
-      "article": "Art. unic (art. XXII alin. (16))",
-      "quote": "organizarea de concursuri sau examene pentru ocuparea pe durată determinată a unor posturi contractuale cu caracter sezonier, cu justificarea necesității și încadrarea în cheltuielile de personal aprobate",
-      "weight": 1
+      "text": "Creșterea salariului minim în agricultură și industria alimentară și noile excepții de angajare nu au nicio analiză de impact economic sau bugetar: costurile suplimentare pentru firme și buget nu sunt calculate.",
+      "article": "art. unic (aprobare art. I și art. II din OUG nr. 29/2026)",
+      "quote": null,
+      "weight": 2
     },
     {
-      "text": "Eliminarea plafonului salarial derogatoriu obligă angajatorii din agricultură și industria alimentară să suporte costul majorării salariului minim la 4.325 lei de la 1 iulie 2026.",
-      "article": "Art. II",
-      "quote": "menținerea în vigoare a dispozițiilor art. LXX din Ordonanța de urgență a Guvernului nr. 156/2024 privind unele măsuri fiscal-bugetare în domeniul cheltuielilor publice pentru fundamentarea bugetului general consolidat pe anul 2025",
+      "text": "Standardul de aprobare diferă nejustificat între alineate („cazuri justificate” față de „cazuri temeinic justificate”) și lipsesc criterii clare după care Guvernul decide cui îi aprobă sau refuză memorandumul.",
+      "article": "art. I – art. XXII alin. (16)–(18) din Legea nr. 141/2025",
+      "quote": "Prin excepție de la prevederile alin. (1), în cazuri justificate, prin memorandum aprobat în ședința Guvernului, se poate aproba pentru Ministerul Apărării Naționale",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea aprobării prin memorandum guvernamental pentru concursurile din justiție (cu menținerea încadrării în bugetul aprobat), scoaterea SIE din excepția sezonieră nemotivată și limitarea angajărilor sezoniere la 6 luni.",
+    "text": "Eliminarea SIE din art. XXII alin. (16) și înlocuirea memorandumului guvernamental de la alin. (18) cu o excepție directă pentru justiție, condiționată explicit de încadrarea în bugetul aprobat.",
     "removes": [
       0,
       1,
-      2,
       3
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 9,
-    "verified": 9
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

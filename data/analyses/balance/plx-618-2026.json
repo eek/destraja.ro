@@ -1,99 +1,71 @@
 {
   "slug": "plx-618-2026",
   "billId": "PL-x 618/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:11:37.809Z",
-  "inputHash": "81046bab46cd",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:12:46.399Z",
+  "inputHash": "0a3d8594cb27",
   "riskScore": 1.7,
-  "summary": "O lege simbolică și aproape inofensivă, fără costuri obligatorii, cu o formulare ambiguă în art. 1 și câteva greșeli de redactare.",
+  "input": {
+    "textChars": 1593,
+    "memoChars": 5380,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege comemorativă cu risc redus: activitățile sunt facultative, dar pot costa bani publici, iar unele formulări necesită clarificare.",
   "good": [
     {
-      "text": "Banii publici se pot cheltui doar din bugetele deja aprobate sau din sponsorizări și donații. Legea nu cere fonduri noi de la buget.",
+      "text": "Finanțarea publică este limitată la creditele bugetare aprobate și rămâne facultativă. Sponsorizările și donațiile permit acoperirea cheltuielilor și din surse private.",
       "article": "art. 4",
-      "quote": "pot fi asigurate din bugetele autorităților și instituțiilor publice organizatoare, în limita creditelor bugetare aprobate, precum și din sponsorizări, donații ori alte surse legal constituite",
-      "weight": 3
-    },
-    {
-      "text": "Primăriile, școlile, cluburile și ONG-urile pot organiza evenimente, dar nu sunt obligate. Autonomia locală rămâne neatinsă.",
-      "article": "art. 2",
-      "quote": "autoritățile administrației publice centrale și locale, instituțiile publice de cultură și sport, unitățile de învățământ, federațiile sportive naționale, cluburile sportive și organizațiile neguvernamentale pot organiza",
+      "quote": "în limita creditelor bugetare aprobate, precum și din sponsorizări, donații ori alte surse legal constituite.",
       "weight": 2
     },
     {
-      "text": "Radioul și televiziunea publică pot difuza emisiuni despre această zi, dar nu sunt obligate. Independența editorială e respectată.",
-      "article": "art. 3",
+      "text": "Instituțiile, școlile și organizațiile sportive decid dacă organizează sau sprijină manifestări, iar radioul și televiziunea publică decid dacă includ emisiuni dedicate zilei.",
+      "article": "art. 2–3",
       "quote": "Societatea Română de Radiodifuziune și Societatea Română de Televiziune, în calitate de servicii publice, pot include în programele lor emisiuni ori aspecte de la manifestările dedicate acestei zile.",
       "weight": 2
     },
     {
-      "text": "Legea nu adaugă 7 aprilie la zilele libere din Codul muncii. Nu apar costuri pentru angajatori și nici pierderi pentru economie.",
-      "article": "art. 1",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Legea nu impune cetățenilor sau firmelor taxe, autorizații, raportări ori sancțiuni.",
-      "article": "art. 1–5",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Cele 30 de zile până la intrarea în vigoare lasă timp instituțiilor să se pregătească.",
-      "article": "art. 5",
-      "quote": "Prezenta lege intră în vigoare la 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "text": "Permite sprijin logistic și material pentru manifestări sportive, culturale și educative dedicate lui Mircea Lucescu, facilitând organizarea unor activități pentru comunitate.",
+      "article": "art. 2",
+      "quote": "pot organiza și/sau sprijini logistic și material manifestări sportive, culturale, educative și comemorative",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Formula „sărbătoare națională” îi poate face pe oameni să creadă că 7 aprilie e zi liberă. Doar expunerea de motive spune că nu este, legea nu o spune.",
+      "text": "Manifestările pot consuma bani din bugetele publice existente și pot reduce resursele disponibile altor activități. Lipsa unei alocări obligatorii nu înseamnă că organizarea lor nu costă.",
+      "article": "art. 4",
+      "quote": "Fondurile necesare organizării și desfășurării manifestărilor prevăzute la art. 2 pot fi asigurate din bugetele autorităților și instituțiilor publice organizatoare,",
+      "weight": 1
+    },
+    {
+      "text": "Denumirea „sărbătoare națională” poate crea confuzie privind acordarea unei zile libere. Proiectul nu instituie o zi nelucrătoare, dar nici nu precizează expres acest lucru.",
       "article": "art. 1",
       "quote": "Se declară ziua de 7 aprilie „Ziua Mircea Lucescu”, ca sărbătoare națională.",
-      "weight": 2
+      "weight": 1
     },
     {
-      "text": "Instituțiile pot da sprijin „material” cluburilor și ONG-urilor fără criterii, plafon sau transparență. Costurile nu sunt estimate nicăieri.",
-      "article": "art. 2 și art. 4",
-      "quote": "sprijini logistic și material manifestări sportive, culturale, educative și comemorative dedicate personalității, moștenirii sportive și contribuției lui Mircea Lucescu",
-      "weight": 2
-    },
-    {
-      "text": "Expresia „afirmarea României în sportul românesc european și mondial” e greșită. România nu se poate afirma în propriul sport, iar virgula lipsește.",
+      "text": "Formularea „afirmarea României în sportul românesc european și mondial” este incoerentă și descrie imprecis contribuția căreia îi sunt dedicate manifestările.",
       "article": "art. 2",
-      "quote": "contribuției lui Mircea Lucescu la afirmarea României în sportul românesc european și mondial",
-      "weight": 1
-    },
-    {
-      "text": "Formula „și/sau” este evitată în tehnica legislativă, pentru că lasă loc de interpretări.",
-      "article": "art. 2",
-      "quote": "organizațiile neguvernamentale pot organiza și/sau sprijini logistic și material manifestări sportive, culturale",
-      "weight": 1
-    },
-    {
-      "text": "Legea e doar declarativă: instituțiile puteau organiza astfel de evenimente și fără ea. Înmulțirea zilelor „naționale” le scade importanța.",
-      "article": "art. 1–3",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Doar art. 5 are titlu, articolele 1–4 nu au. Structura e inconsecventă.",
-      "article": "art. 5",
-      "quote": null,
+      "quote": "contribuției lui Mircea Lucescu la afirmarea României în sportul românesc european și mondial.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "În art. 1 trebuie precizat că ziua nu este nelucrătoare, iar în art. 2 formularea trebuie corectată în „afirmarea României în sportul european și mondial”.",
+    "text": "Precizați în art. 1 că ziua nu este nelucrătoare și corectați în art. 2 formularea despre sportul european și mondial; rămâne posibilitatea unor cheltuieli publice facultative, în limitele bugetelor aprobate.",
     "removes": [
-      0,
+      1,
       2
     ],
     "levelAfter": "green",
-    "scoreAfter": 0.8
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

@@ -1,7 +1,7 @@
 {
   "slug": "plx-197-2026",
   "billId": "PL-x 197/2026",
-  "updatedAt": "2026-11-10T20:41:47.210Z",
+  "updatedAt": "2026-11-30T18:03:42.320Z",
   "plan": [
     "initiator",
     "senat"
@@ -12,30 +12,34 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L044FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4.7,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Precauțiile și ingredientele cosmeticelor, mutate de pe ambalaj într-un cod QR",
-      "summaryTlDr": "Problema reală e costul stickerelor în română pentru produsele importate, dar soluția aleasă intră în conflict cu un regulament UE direct aplicabil, care cere ca precauțiile și ingredientele să fie pe ambalaj. Nu are capcane fiscale sau monopoluri, însă poate lăsa firmele într-o zonă juridică riscantă și poate lăsa consumatorul la raft cu mai puține informații, inclusiv pe cel alergic.",
+      "plainTitle": "Cosmetice: avertismentele în română mutate într-un cod QR",
+      "summaryTlDr": "Ideea de a scăpa de stickerele lipite manual pe cosmeticele importate e rezonabilă. Textul permite însă ca precauțiile de utilizare, funcția și ingredientele să ajungă doar online, deși Regulamentul UE, direct aplicabil, le cere pe ambalaj. Rezultatul ar fi o normă națională care nu poate fi aplicată și care poate lăsa avertismentele în română accesibile doar prin telefon.",
       "scores": {
-        "agy": 4,
+        "agy": 6,
         "claude": 4,
         "codex": 6
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/100/90/7/se217.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.7,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Etichetele cosmeticelor pot trimite la un cod QR în loc de stickerul în limba română",
-      "summaryTlDr": "Este o lege tehnică, cu un scop util: mai puține stickere lipite manual și informații mai ușor de citit. Are însă trei probleme: mută și avertismentele de siguranță în online, trimite la o literă din Regulamentul UE care pare să nu existe și intră în tensiune cu armonizarea deplină a etichetării cosmeticelor la nivel UE.",
+      "plainTitle": "Cosmeticele ar putea avea ingredientele și avertizările doar printr-un cod QR",
+      "summaryTlDr": "Ideea de a reduce stickerele lipite peste ambalaje este bună, dar textul permite ca ingredientele și precauțiile de utilizare să nu mai fie scrise fizic pe ambalaj. Asta intră în conflict cu un regulament UE direct aplicabil și slăbește informarea despre alergeni și siguranță.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 4,
         "codex": 5
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -43,12 +47,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Fond neschimbat: Senatul a precizat trimiterile la Regulamentul UE pentru codul QR pe cosmetice",
-      "summary": "Regulile pentru codul QR pe cosmetice au rămas în fond la fel, cu aceleași probleme. Senatul a precizat că trimiterile sunt la Regulamentul UE și a limitat versiunile suplimentare ale paginii la limbi de circulație internațională.",
+      "headline": "Senatul a numit clar Regulamentul UE; precauțiile și ingredientele pot lipsi în continuare de pe ambalaj",
+      "summary": "Senatul a precizat că trimiterile sunt la Regulamentul UE privind cosmeticele și a limitat versiunile suplimentare la limbi de circulație internațională. Problemele rămân: precauțiile și ingredientele pot fi oferite doar prin cod QR, iar pagina poate fi închisă la 12 luni după ultima unitate din lot.",
       "changes": [
         {
-          "title": "Trimiterile la regulamentul european sunt acum explicite",
-          "text": "Inițial, la art. 20¹ alin. (1) lit. b)–d), trimiterea era doar la „art. 19”, fără să spună din ce act. Acum numesc Regulamentul (CE) nr. 1223/2009. Trimiterea greșită la lit. (h) a rămas.",
+          "title": "Trimiterile numesc acum clar Regulamentul UE",
+          "text": "La art. 20¹ alin. (1) lit. b)–d), „art. 19” trimite acum explicit la Regulamentul (CE) nr. 1223/2009 și nu mai poate fi confundat cu art. 19 din Codul consumului. Trimiterea la lit. (h), inexistentă, a rămas.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 20¹ alin. (1) lit. b)–d)",
@@ -58,24 +62,13 @@
           "afterAbsent": false
         },
         {
-          "title": "Pagina produsului: alte limbi doar de circulație internațională",
-          "text": "La art. 20¹ alin. (1) lit. b), româna rămâne obligatorie. Inițial pagina putea avea în plus versiuni în orice limbă, acum doar în limbi „de circulație internațională”.",
-          "effect": "neutru",
+          "title": "Alte limbi doar dacă sunt „de circulație internațională”",
+          "text": "Pe lângă româna obligatorie, pagina poate avea acum versiuni doar în limbi „de circulație internațională”, nu în orice limbă. Termenul nu e definit și poate restrânge paginile multilingve.",
+          "effect": "mai_rau",
           "major": false,
           "article": "art. 20¹ alin. (1) lit. b)",
-          "before": "în limba română, putând conține suplimentar și versiuni în alte limbi, și conține complet și actualizat informațiile",
-          "after": "în limba română, putând conține suplimentar și versiuni în alte limbi de circulație internațională, și conține complet și actualizat informațiile",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Obligația paginii de 12 luni, acum clar în articol",
-          "text": "Inițial, ghilimelele se închideau înainte de alin. (2), care părea astfel în afara art. 20¹. Acum alin. (2) face clar parte din articol. Termenul de 12 luni după ultima unitate din lot a rămas același.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. 20¹ alin. (2)",
-          "before": "serviciului de relații cu clienții.” (2) Pagina web prevăzută la alin. (1) trebuie să rămână accesibilă pe întreaga durată de comercializare a produsului",
-          "after": "(2) Pagina de internet prevăzută la alin.(1) trebuie să rămână accesibilă pe întreaga durată de comercializare a produsului și pentru o perioadă de cel puțin 12 luni după punerea pe piață a ultimei unități din lot.",
+          "before": "b) pagina web pune la dispoziția consumatorului în mod integral informațiile în limba română, putând conține suplimentar și versiuni în alte limbi,",
+          "after": "b) pagina de internet pune la dispoziția consumatorului în mod integral informațiile în limba română, putând conține suplimentar și versiuni în alte limbi de circulație internațională,",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -83,66 +76,71 @@
       "remaining": {
         "problems": [
           {
-            "text": "Precauțiile de utilizare, inclusiv avertismentele de siguranță, pot lipsi de pe ambalaj",
-            "major": true,
-            "article": "art. 20¹ alin. (1)"
-          },
-          {
-            "text": "Neclar dacă QR-ul completează eticheta sau o înlocuiește; posibil conflict cu Regulamentul UE",
-            "major": true,
-            "article": "art. 20¹ alin. (1)"
-          },
-          {
-            "text": "Cine nu are smartphone sau internet nu are soluție pentru informațiile mutate online",
-            "major": true,
-            "article": "art. 20¹ alin. (1) lit. d)"
-          },
-          {
-            "text": "Trimite la litera (h) din art. 19 al Regulamentului, care pare să nu existe",
+            "text": "Precauțiile și ingredientele pot lipsi de pe ambalaj, contrar Regulamentului (CE) nr. 1223/2009",
             "major": true,
             "article": "art. 20¹ alin. (1) lit. c)"
           },
           {
-            "text": "Pagina rămâne obligatorie doar 12 luni după lot, mai puțin decât durata produsului",
+            "text": "Alergicii pierd lista ingredientelor la raft, deși denumirile INCI nu necesită traducere",
+            "major": true,
+            "article": "art. 20¹ alin. (1)"
+          },
+          {
+            "text": "Trimitere la art. 19 alin. (1) lit. (h) din Regulament, care nu există",
+            "major": false,
+            "article": "art. 20¹ alin. (1) lit. c)"
+          },
+          {
+            "text": "Nu e clar dacă codul QR completează sau înlocuiește informațiile de pe ambalaj",
+            "major": false,
+            "article": "art. 20¹ alin. (1)"
+          },
+          {
+            "text": "Pagina trebuie păstrată doar 12 luni după ultima unitate din lot, prea puțin",
             "major": false,
             "article": "art. 20¹ alin. (2)"
           },
           {
-            "text": "Varianta de rezervă nu ajută la raft, iar „temporar inaccesibil” nu e definit",
-            "major": false,
-            "article": "art. 20¹ alin. (1) lit. d)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Toate informațiile de pe pagina produsului trebuie să fie integral în limba română",
-            "major": true,
-            "article": "art. 20¹ alin. (1) lit. b)"
-          },
-          {
-            "text": "Unele mențiuni de bază rămân obligatoriu tipărite pe recipient sau ambalaj",
-            "major": true,
-            "article": "art. 20¹ alin. (1) lit. c)"
-          },
-          {
-            "text": "Codul QR trebuie să fie lizibil, durabil și să ducă direct la produs",
+            "text": "Pagina e dedicată produsului, nu lotului, deși formula poate varia între loturi",
             "major": false,
             "article": "art. 20¹ alin. (1) lit. a)"
           },
           {
-            "text": "Pagina trebuie să fie completă, actualizată și accesibilă cât timp produsul se vinde",
+            "text": "„Limbi de circulație internațională” nedefinit; poate restrânge versiunile suplimentare",
             "major": false,
-            "article": "art. 20¹ alin. (1) lit. b) și alin. (2)"
+            "article": "art. 20¹ alin. (1) lit. b)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Numele persoanei responsabile, cantitatea, durabilitatea și lotul rămân obligatoriu pe ambalaj",
+            "major": true,
+            "article": "art. 20¹ alin. (1) lit. c)"
           },
           {
-            "text": "QR-ul nu poate scădea protecția consumatorului și nu scutește firma de obligații",
+            "text": "Pagina trebuie să aibă informațiile integral în română, complete și actualizate",
+            "major": true,
+            "article": "art. 20¹ alin. (1) lit. b)"
+          },
+          {
+            "text": "Codul QR nu exonerează persoana responsabilă și nu poate reduce protecția consumatorului",
             "major": false,
             "article": "art. 20¹ alin. (1) lit. d)"
           },
           {
-            "text": "Trimiterile la Regulamentul UE sunt acum explicite, fără confuzie cu alte articole",
+            "text": "Dacă codul nu funcționează, informațiile rămân disponibile pe site-ul general sau la relații clienți",
             "major": false,
-            "article": "art. 20¹ alin. (1) lit. b)–d)"
+            "article": "art. 20¹ alin. (1) lit. d)"
+          },
+          {
+            "text": "Codul trebuie să fie lizibil, durabil și să ducă direct la pagina produsului",
+            "major": false,
+            "article": "art. 20¹ alin. (1) lit. a)"
+          },
+          {
+            "text": "Trimiterile numesc explicit Regulamentul (CE) nr. 1223/2009, fără confuzie cu Codul consumului",
+            "major": false,
+            "article": "art. 20¹ alin. (1)"
           }
         ],
         "partial": false
@@ -154,7 +152,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-10T20:41:47.210Z"
+      "basis": {
+        "a": "1af7cbca728d8a48",
+        "b": "ead71ed21eefa559",
+        "findings": "33005a792651464d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T15:35:08.883Z"
     }
   ]
 }

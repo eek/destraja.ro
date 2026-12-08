@@ -1,22 +1,28 @@
 {
   "slug": "plx-706-2026",
   "billId": "PL-x 706/2026",
-  "updatedAt": "2026-10-29T13:19:24.029Z",
+  "updatedAt": "2026-11-30T21:48:15.947Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L511FG.PDF",
       "source": "senat.ro",
-      "riskScore": 3.3,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "Cască obligatorie, la orice vârstă, pentru cei care merg cu trotineta electrică",
-      "summaryTlDr": "Este o măsură de siguranță simplă și rezonabilă, fără taxe, avize sau monopoluri ascunse. Problemele țin de redactare: „omologată” și „fixată corespunzător” sunt vagi, iar lipsa unui termen de intrare în vigoare îi prinde nepregătiți pe utilizatori și pe operatorii de închiriere.",
+      "plainTitle": "Cască obligatorie pentru toți cei care merg cu trotineta electrică",
+      "summaryTlDr": "O măsură de siguranță rezonabilă, în linia altor state europene, care nu creează taxe, monopoluri sau sancțiuni noi. Textul e însă scris grăbit: „omologată” nu e definit, obligația trece discret de pe carosabil pe toate drumurile publice și nu există perioadă de tranziție.",
       "scores": {
-        "agy": 4,
+        "agy": 3,
         "claude": 3,
-        "codex": 3
-      }
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -25,13 +31,15 @@
       "source": "cdep.ro",
       "riskScore": 3.3,
       "riskLevel": "green",
-      "plainTitle": "Cască obligatorie la orice vârstă pe trotineta și pe bicicleta electrică",
-      "summaryTlDr": "Scopul e legitim, iar costul e mic pentru stat și pentru cetățeni. Totuși, textul votat de Senat e mai larg și mai vag decât spune Expunerea: include tacit bicicletele electrice și cere o cască «omologată» fără să precizeze după ce standard. E o lege benignă, care merită corectată la redactare înainte de votul final.",
+      "plainTitle": "Cască obligatorie pentru toți cei care merg cu trotineta electrică sau cu bicicleta electrică",
+      "summaryTlDr": "Este o măsură de siguranță rutieră simplă și, în esență, utilă. Forma Senatului merge însă mai departe decât spune expunerea de motive: include și bicicletele electrice, fără să le definească, și cere o cască „omologată”, un termen care nu se potrivește căștilor de bicicletă.",
       "scores": {
         "agy": 4,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,28 +47,28 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Senatul extinde casca obligatorie la toți conducătorii de biciclete electrice, la orice vârstă",
-      "summary": "Inițial, casca obligatorie la orice vârstă privea doar trotinetele electrice. Acum se aplică și bicicletelor electrice, pe orice drum public, inclusiv pe piste. Noțiunea nu e definită, iar extinderea nu e justificată în expunerea de motive.",
+      "headline": "Senatul a extins casca obligatorie la toți conducătorii de biciclete electrice, oriunde pe drumul public",
+      "summary": "Inițial, casca obligatorie la orice vârstă privea doar trotinetele electrice. Acum se aplică și bicicletelor electrice, pe toate drumurile publice, inclusiv pe piste, deși termenul nu e definit în lege și nu e clar dacă include bicicletele cu pedalare asistată.",
       "changes": [
         {
-          "title": "Casca devine obligatorie și pe bicicleta electrică",
-          "text": "Art. 70 alin. (4): casca obligatorie la orice vârstă se extinde de la trotinete și la biciclete electrice. Termenul nu e definit, iar extinderea nu e justificată în expunerea de motive.",
+          "title": "Casca devine obligatorie pe bicicleta electrică, la orice vârstă",
+          "text": "Art. unic (art. 70 alin. 4): obligația de cască pentru toți conducătorii se extinde de la trotinete la bicicletele electrice, deși expunerea de motive spunea că regimul bicicletelor nu se schimbă.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. unic (art. 70 alin. (4) din OUG 195/2002)",
+          "article": "art. unic",
           "before": "Pentru conducătorii de trotinete electrice, purtarea căștii de protecție, omologată și fixată corespunzător, este obligatorie indiferent de vârstă, atunci când se deplasează pe drumurile publice.",
           "after": "Pentru conducătorii de trotinete electrice și biciclete electrice, purtarea căștii de protecție, omologată și fixată corespunzător, este obligatorie indiferent de vârstă, atunci când se deplasează pe drumurile publice.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Biciclete electrice: cască și pe piste, nu doar carosabil",
-          "text": "Inițial, bicicletele asistate electric intrau în regula generală: cască doar sub 16 ani, pe partea carosabilă. Acum, pentru cele electrice, obligația se aplică pe toate drumurile publice, inclusiv pe piste.",
+          "title": "Termen nedefinit: pot intra și bicicletele cu pedalare asistată",
+          "text": "„Biciclete electrice” nu e definit în OUG 195/2002, deci nu e clar dacă intră și cele cu pedalare asistată, tratate ca biciclete în dreptul UE; obligația ar valora și pe piste.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. unic (art. 70 alin. (4) din OUG 195/2002)",
-          "before": "Casca de protecție este obligatorie pentru conducătorii de biciclete cu vârsta sub 16 ani, atunci când se deplasează pe partea carosabilă.",
-          "after": "biciclete electrice, purtarea căștii de protecție, omologată și fixată corespunzător, este obligatorie indiferent de vârstă, atunci când se deplasează pe drumurile publice.",
+          "article": "art. unic",
+          "before": "Pentru conducătorii de trotinete electrice, purtarea căștii de protecție, omologată și fixată corespunzător",
+          "after": "biciclete electrice, purtarea căștii de protecție, omologată și fixată corespunzător, este obligatorie indiferent de vârstă, atunci când se deplasează pe drumurile publice",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -68,54 +76,49 @@
       "remaining": {
         "problems": [
           {
-            "text": "«Bicicletă electrică» nedefinită: nu e clar dacă include bicicletele cu pedalare asistată",
+            "text": "Bicicletele electrice nu sunt definite; neclar dacă intră cele cu pedalare asistată",
             "major": true,
-            "article": "art. 70 alin. (4) din OUG 195/2002"
+            "article": "art. unic"
           },
           {
-            "text": "Extinderea la biciclete electrice nu e fundamentată în expunerea de motive",
+            "text": "Casca „omologată” nu are corespondent pentru căștile de bicicletă sau trotinetă",
             "major": true,
-            "article": "art. 70 alin. (4) din OUG 195/2002"
+            "article": "art. unic"
           },
           {
-            "text": "«Omologată» nedefinită: poate fi citită ca obligație de cască de motocicletă",
+            "text": "Obligația se extinde pe piste și alte căi, fără justificare în expunerea de motive",
             "major": true,
-            "article": "art. 70 alin. (4) din OUG 195/2002"
+            "article": "art. unic"
           },
           {
-            "text": "Casca e cerută și pe piste, nu doar în traficul cu mașini",
+            "text": "Sancțiunea pentru lipsa căștii nu e precizată; rămâne regimul contravențional existent",
             "major": true,
-            "article": "art. 70 alin. (4) din OUG 195/2002"
+            "article": "art. unic"
           },
           {
-            "text": "Nu e clar dacă și cu ce amendă se sancționează lipsa căștii",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "«Fixată corespunzător» lasă agentului o apreciere subiectivă",
+            "text": "Includerea bicicletelor electrice contrazice expunerea de motive, care excludea bicicletele",
             "major": false,
-            "article": "art. 70 alin. (4) din OUG 195/2002"
+            "article": "art. unic"
           },
           {
-            "text": "Intră în vigoare la 3 zile, fără timp de adaptare pentru public și operatori",
+            "text": "Tratament diferit între bicicleta clasică și cea electrică, cu viteze apropiate",
             "major": false,
-            "article": null
+            "article": "art. unic"
           }
         ],
         "good": [
           {
-            "text": "Casca poate reduce rănile grave ale conducătorilor de trotinete și biciclete electrice",
+            "text": "Cască obligatorie pentru toți conducătorii de trotinete electrice, indiferent de vârstă",
             "major": true,
-            "article": "art. 70 alin. (4) din OUG 195/2002"
+            "article": "art. unic"
           },
           {
-            "text": "Regula pentru bicicletele obișnuite rămâne neschimbată: cască doar sub 16 ani, pe carosabil",
+            "text": "Regimul bicicletelor clasice rămâne neschimbat: cască doar sub 16 ani, pe carosabil",
             "major": false,
-            "article": "art. 70 alin. (4) din OUG 195/2002"
+            "article": "art. unic"
           },
           {
-            "text": "Text scurt, modifică un singur alineat din codul rutier",
+            "text": "Nu introduce sancțiuni noi față de normele existente",
             "major": false,
             "article": "art. unic"
           }
@@ -125,11 +128,17 @@
       "diff": {
         "added": 3,
         "removed": 3,
-        "same": 0.25
+        "same": 0.4
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:18:58.904Z"
+      "schema": 4,
+      "basis": {
+        "a": "3aa70d1dd853e726",
+        "b": "2caaada52c2104bd",
+        "findings": "a07dc28ba1c9ab83",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:57:21.202Z"
     }
   ]
 }

@@ -1,28 +1,33 @@
 {
   "slug": "b635-2026",
   "billId": "B635/2026",
-  "schema": 1,
+  "schema": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-11-25T12:36:18.677Z",
-  "inputHash": "cf7718fd6479",
-  "riskScore": 4.3,
-  "summary": "Un scop bun pentru tinerii care muncesc, dar scris mult prea vag și incomplet pentru a funcționa fără abuzuri și blocaje.",
+  "updatedAt": "2026-12-02T14:10:32.494Z",
+  "inputHash": "55eb2213bb33",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1382,
+    "memoChars": 3903,
+    "baseline": {
+      "file": "data/baseline/b635-2026.json",
+      "key": "d3b706a8942df8bc",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O facilitate fiscală bine intenționată pentru elevii și studenții care muncesc, dar scrisă prea vag și necorelată cu pensia, sănătatea și salariul minim.",
   "good": [
     {
-      "text": "Scutește de impozitul pe venit salariile elevilor și studenților sub 26 de ani, lăsând mai mulți bani în mână tinerilor care lucrează legal.",
-      "article": "art. unic pct. 1",
-      "quote": "veniturile din salarii și asimilate salariilor realizate de către elevi sau studenți, cu vârsta până la 26 de ani",
+      "text": "Elevii și studenții sub 26 de ani sunt scutiți de impozit pe venit și de CAS la salarii de până la 3.900 lei/lună, 3 luni pe an, față de legea actuală care taxează aceste venituri, rămânând cu mai mulți bani.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": "veniturile din salarii și asimilate salariilor realizate de către elevi sau studenți, cu vârsta până la 26 de ani, aflați într-o formă de școlarizare în decursul a trei luni/an în limita plafonului lunar de cel mult 3900 lei.",
+      "lawQuote": "Următoarele venituri nu sunt impozabile, în înțelesul impozitului pe venit:",
       "weight": 3
     },
     {
-      "text": "Scutește aceleași venituri și de contribuția la pensii (CAS), reducând mult povara taxelor pe munca tinerilor și încurajând angajarea cu forme legale.",
-      "article": "art. unic pct. 2",
-      "quote": "La articolul 142 după litera aa¹) se introduce litera ab) cu următorul cuprins:",
-      "weight": 3
-    },
-    {
-      "text": "Limitează facilitatea la 3 luni pe an și la un plafon lunar de 3.900 lei, evitând o scutire nelimitată care ar lovi greu bugetul de stat.",
+      "text": "Facilitatea este limitată la 3 luni pe an și la un plafon lunar de 3.900 lei, ceea ce menține caracterul punctual al măsurii și reduce riscul de abuzuri fiscale majore față de o scutire nelimitată.",
       "article": "art. unic pct. 1 și 2",
       "quote": "în decursul a trei luni/an în limita plafonului lunar de cel mult 3900 lei.",
       "weight": 2
@@ -30,54 +35,59 @@
   ],
   "bad": [
     {
-      "text": "Nu spune ce an se numără, dacă cele 3 luni sunt consecutive, cine le alege sau cum se verifică la mai mulți angajatori, lăsând reguli esențiale unui ordin de ministru.",
+      "text": "Legea lasă neclare reguli esențiale (cum se aleg cele 3 luni, cum se aplică la mai mulți angajatori și dacă depășirea sumei de 3.900 lei anulează toată scutirea), delegându-le unui ordin de ministru.",
       "article": "art. unic pct. 1 și 2",
-      "quote": "în decursul a trei luni/an în limita plafonului lunar de cel mult 3900 lei. Procedura de aplicare se stabilește prin ordin al ministrului finanțelor.",
+      "quote": "aflați într-o formă de școlarizare în decursul a trei luni/an în limita plafonului lunar de cel mult 3900 lei. Procedura de aplicare se stabilește prin ordin al ministrului finanțelor.",
       "weight": 3
     },
     {
-      "text": "Plafonul de 3.900 lei nu spune dacă e brut sau net ori dacă depășirea anulează toată scutirea; fiind fix și sub salariul minim brut, poate exclude munca cu normă întreagă.",
-      "article": "art. unic pct. 1 și 2",
-      "quote": "în limita plafonului lunar de cel mult 3900 lei.",
-      "weight": 3
-    },
-    {
-      "text": "Include venituri asimilate salariilor și orice formă de școlarizare, fără școală acreditată, cursuri la zi sau claritate pentru vârsta de 26 de ani, deschizând portițe de abuz.",
-      "article": "art. unic pct. 1 și 2",
-      "quote": "veniturile din salarii și asimilate salariilor realizate de către elevi sau studenți, cu vârsta până la 26 de ani, aflați într-o formă de școlarizare",
-      "weight": 2
-    },
-    {
-      "text": "Scutirea de CAS nu prevede ca statul să acopere contribuția, așa că tinerii riscă să nu adune stagiu și puncte de pensie pentru lunile lucrate cu facilitate.",
+      "text": "Scutirea de CAS fără o contribuție plătită de stat înseamnă că tinerii nu acumulează vechime (stagiu de cotizare) și puncte de pensie pentru cele 3 luni scutite, deși muncesc legal.",
       "article": "art. unic pct. 2",
       "quote": "La articolul 142 după litera aa¹) se introduce litera ab) cu următorul cuprins:",
+      "lawQuote": "Nu se cuprind în baza lunară de calcul al contribuțiilor de asigurări sociale următoarele:",
       "weight": 2
     },
     {
-      "text": "Nu are calcul de impact bugetar, sursă de finanțare și nici dată de intrare în vigoare corelată cu Codul fiscal și cu emiterea ordinului de aplicare.",
+      "text": "Proiectul modifică doar impozitul pe venit și CAS, fără a clarifica situația contribuției de sănătate (CASS) și a contribuției pentru muncă (CAM), unde Codul fiscal face trimiteri generale ce pot crea blocaje.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": "Legea nr. 227/2015 privind Codul fiscal, publicată în Monitorul Oficial al României, Partea I, nr. 688 din 10 septembrie 2015, cu modificările și completările ulterioare, se completează după cum urmează:",
+      "weight": 2
+    },
+    {
+      "text": "Plafonul fix de 3.900 lei/lună este sub salariul minim brut și nu se actualizează automat, astfel încât un student angajat cu normă întreagă îl depășește din start, măsura vizând mai ales munca part-time.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": "în decursul a trei luni/an în limita plafonului lunar de cel mult 3900 lei.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul nu stabilește data intrării în vigoare, încălcând regula de predictibilitate fiscală de 6 luni, și nu indică de unde se acoperă banii pierduți la bugetul de stat și la cel de pensii.",
       "article": "art. unic",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Modifică doar impozitul și pensia (art. 142), fără să clarifice efectul în lanț asupra contribuției la sănătate (CASS) și contribuției angajatorului (CAM).",
+      "text": "Formularea „aflați într-o formă de școlarizare în decursul a trei luni/an” e neclară sintactic și nu precizează exact cum se verifică vârsta de 26 de ani sau statutul de elev ori student.",
       "article": "art. unic pct. 1 și 2",
-      "quote": null,
-      "weight": 2
+      "quote": "elevi sau studenți, cu vârsta până la 26 de ani, aflați într-o formă de școlarizare în decursul a trei luni/an",
+      "weight": 1
     }
   ],
   "fix": {
-    "text": "Reformulate punctele 1 și 2 ca să stabilească direct în lege plafonul brut corelat cu salariul minim, regula celor 3 luni, impozitarea doar a diferenței și condiția studiilor acreditate.",
+    "text": "Rescrierea art. unic pct. 1 și 2 pentru a stabili prin lege regulile celor 3 luni, plafonul corelat cu salariul minim și regimul pentru CASS, CAM și pensii, plus adăugarea unei date de intrare în vigoare.",
     "removes": [
       0,
       1,
-      2
+      2,
+      3,
+      5
     ],
     "levelAfter": "green",
-    "scoreAfter": 2.2
+    "scoreAfter": 1.5
   },
   "quotes": {
     "checked": 7,
-    "verified": 7
+    "verified": 7,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

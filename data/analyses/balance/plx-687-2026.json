@@ -1,84 +1,81 @@
 {
   "slug": "plx-687-2026",
   "billId": "Pl-x 687/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:36:05.086Z",
-  "inputHash": "a048a7524e97",
-  "riskScore": 2.3,
-  "summary": "O clarificare mică și în general utilă, dar formulată imprecis, ceea ce poate fie îngreuna măsura, fie înmulți procesele.",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-04T20:08:45.380Z",
+  "inputHash": "19e5ee1362b5",
+  "riskScore": 2,
+  "input": {
+    "textChars": 618,
+    "memoChars": 2859,
+    "baseline": {
+      "file": "data/baseline/plx-687-2026.json",
+      "key": "142c68a0cd6e1bee",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O completare scurtă și în mare parte inofensivă a Codului civil, care lasă decizia la judecător, dar folosește o formulare ambiguă și termeni nedefiniți.",
   "good": [
     {
-      "text": "Spune clar că un părinte care, cu rea-credință, își încalcă grav sau repetat obligațiile (de pildă blochează decizii despre copil) poate pierde exercitarea în comun a autorității.",
-      "article": "art. unic (art. 398 alin. (3) C.civ.)",
-      "quote": "poate constitui motiv întemeiat încălcarea cu rea-credință, gravă ori repetată, a obligațiilor care decurg din exercitarea autorității părintești",
-      "weight": 2
-    },
-    {
-      "text": "Nu e o sancțiune automată: judecătorul verifică în fiecare caz faptele și interesul copilului, pentru că textul spune „poate constitui” și trimite la alin. (1).",
-      "article": "art. unic (art. 398 alin. (3) C.civ.)",
-      "quote": "În sensul alin. (1), poate constitui motiv întemeiat încălcarea cu rea-credință",
-      "weight": 2
-    },
-    {
-      "text": "Măsura rămâne mai blândă decât decăderea: celălalt părinte păstrează dreptul de a urmări creșterea copilului și de a consimți la adopție, fiindcă alin. (2) nu se schimbă.",
-      "article": "art. unic (partea introductivă)",
-      "quote": "După alineatul (2) al articolului 398 din Legea nr. 287/2009 privind Codul civil",
-      "weight": 1
-    },
-    {
-      "text": "Nu creează taxe, instituții, formulare sau cheltuieli noi de la buget; se aplică în procesele care există deja.",
+      "text": "Clarifică în Codul civil că încălcarea gravă ori repetată, cu rea-credință, a obligațiilor părintești poate justifica autoritatea unui singur părinte, ajutând la deblocarea deciziilor pentru copil.",
       "article": "art. unic",
-      "quote": null,
+      "quote": "În sensul alin. (1), poate constitui motiv întemeiat încălcarea cu rea-credință, gravă ori repetată, a obligațiilor care decurg din exercitarea autorității părintești.",
+      "lawQuote": "Dacă există motive întemeiate, având în vedere interesul superior al copilului, instanța hotărăște ca autoritatea părintească să fie exercitată numai de către unul dintre părinți.",
+      "weight": 2
+    },
+    {
+      "text": "Nu impune o sancțiune automată: formula «poate constitui» lasă judecătorul să analizeze fiecare caz în funcție de interesul copilului, astfel încât simplele neînțelegeri nu duc la pierderea drepturilor.",
+      "article": "art. unic",
+      "quote": "În sensul alin. (1), poate constitui motiv întemeiat încălcarea cu rea-credință, gravă ori repetată, a obligațiilor care decurg din exercitarea autorității părintești.",
+      "lawQuote": "Dacă există motive întemeiate, având în vedere interesul superior al copilului, instanța hotărăște ca autoritatea părintească să fie exercitată numai de către unul dintre părinți.",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează intacte drepturile actuale ale celuilalt părinte din art. 398 alin. (2), precum dreptul de a veghea la creșterea copilului și de a consimți la adopție, și nu adaugă taxe, instituții sau cheltuieli publice.",
+      "article": "art. unic",
+      "quote": "După alineatul (2) al articolului 398 din Legea nr. 287/2009 privind Codul civil",
+      "lawQuote": "Celălalt părinte păstrează dreptul de a veghea asupra modului de creștere și educare a copilului, precum și dreptul de a consimți la adopția acestuia.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Virgulele fac textul ambiguu: poate fi citit ca trei variante alternative, deci ar ajunge orice încălcare repetată, chiar măruntă; și certurile obișnuite pe program pot alimenta procese.",
-      "article": "art. unic (art. 398 alin. (3) C.civ.)",
-      "quote": "motiv întemeiat încălcarea cu rea-credință, gravă ori repetată, a obligațiilor",
-      "weight": 2
-    },
-    {
-      "text": "Dacă se cere rea-credință, ea trebuie dovedită, deși legea prezumă buna-credință; părintele care cere autoritatea exclusivă ar trebui să arate intenția celuilalt, nu doar răul făcut copilului.",
-      "article": "art. unic (art. 398 alin. (3) C.civ.)",
-      "quote": "poate constitui motiv întemeiat încălcarea cu rea-credință, gravă ori repetată",
-      "weight": 2
-    },
-    {
-      "text": "Pentru decădere, o măsură mult mai dură, ajunge neglijența gravă (art. 508 C.civ.); aici se cere rea-credință, așa că un părinte doar neglijent pare să scape de măsura mai blândă.",
-      "article": "art. unic (art. 398 alin. (3) C.civ.)",
-      "quote": "încălcarea cu rea-credință, gravă ori repetată, a obligațiilor care decurg din exercitarea autorității părintești",
-      "weight": 2
-    },
-    {
-      "text": "Nu spune ce obligații contează și nu numește cazul din expunere (blocarea deciziilor despre școală sau sănătate), așa că instanțele pot aplica textul foarte diferit.",
-      "article": "art. unic (art. 398 alin. (3) C.civ.)",
-      "quote": "a obligațiilor care decurg din exercitarea autorității părintești",
-      "weight": 1
-    },
-    {
-      "text": "Adaugă puțin față de alin. (1) actual și nu e corelat cu art. 36 alin. (7) din Legea 272/2004, care enumeră deja motive întemeiate; rezultă două liste paralele.",
+      "text": "Nu definește ce înseamnă «rea-credință» sau cât de «gravă» ori «repetată» trebuie să fie încălcarea; dovedirea intenției este grea în familie și poate duce la procese conflictuale și hotărâri diferite între instanțe.",
       "article": "art. unic",
-      "quote": null,
+      "quote": "încălcarea cu rea-credință, gravă ori repetată, a obligațiilor care decurg din exercitarea autorității părintești.",
+      "weight": 2
+    },
+    {
+      "text": "Topica «cu rea-credință, gravă ori repetată» este ambiguă: nu reiese clar din text dacă reaua-credință trebuie dovedită atât la o încălcare gravă, cât și la una repetată, sau doar într-una dintre situații.",
+      "article": "art. unic",
+      "quote": "poate constitui motiv întemeiat încălcarea cu rea-credință, gravă ori repetată, a obligațiilor care decurg din exercitarea autorității părintești",
+      "weight": 2
+    },
+    {
+      "text": "Art. 398 alin. (1) permite deja autoritatea exclusivă pentru motive întemeiate; noul alineat pune accentul pe vina părintelui fără să ceară expres dovada că fapta afectează concret copilul sau îi blochează deciziile.",
+      "article": "art. unic",
+      "quote": "În sensul alin. (1), poate constitui motiv întemeiat încălcarea cu rea-credință, gravă ori repetată, a obligațiilor care decurg din exercitarea autorității părintești.",
+      "lawQuote": "Dacă există motive întemeiate, având în vedere interesul superior al copilului, instanța hotărăște ca autoritatea părintească să fie exercitată numai de către unul dintre părinți.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Reformulați ca „încălcarea gravă sau repetată, cu rea-credință ori din neglijență gravă, a obligațiilor părintești, inclusiv blocarea deciziilor importante”, corelat cu art. 36 din Legea 272/2004.",
+    "text": "Reformularea art. 398 alin. (3) cu o topică clară, criterii concrete pentru reaua-credință și legarea expresă de afectarea interesului copilului ar elimina ambiguitățile și riscul de practică neunitară.",
     "removes": [
       0,
       1,
-      2,
-      3,
-      4
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

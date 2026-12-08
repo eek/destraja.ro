@@ -1,7 +1,7 @@
 {
   "slug": "plx-443-2026",
   "billId": "PL-x 443/2026",
-  "updatedAt": "2026-11-11T13:43:53.228Z",
+  "updatedAt": "2026-11-30T22:41:33.912Z",
   "plan": [
     "initiator",
     "senat",
@@ -15,13 +15,15 @@
       "source": "senat.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "STS poate cumpăra licențe pentru cloudul guvernamental fără să mai aștepte acordurile Guvernului cu producătorii de software",
-      "summaryTlDr": "Lege tehnică, cu o miză de circa 6 milioane de euro din PNRR. Permite STS să cumpere licențe de sisteme de operare și baze de date fără condițiile de licențiere negociate centralizat de Guvern. Pe termen scurt e utilă. Problema este că derogarea nu expiră, deși a fost justificată doar prin termenul PNRR, iar statul poate ajunge să plătească prețuri comerciale standard.",
+      "plainTitle": "Cloudul statului: licențele se cumpără fără să mai aștepte acordurile cu producătorii",
+      "summaryTlDr": "Lege tehnică, făcută ca să nu se piardă bani din PNRR. Lasă STS să cumpere licențe de sisteme de operare și baze de date fără să mai aștepte acordurile guvernamentale pe care Guvernul nu le-a încheiat. Riscul real e mic, dar statul renunță la avantajul de a negocia întâi condițiile, iar derogarea nu are un termen propriu.",
       "scores": {
         "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
@@ -30,28 +32,32 @@
       "source": "cdep.ro",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "STS poate cumpăra licențele pentru cloudul statului fără să mai aștepte acordurile guvernamentale cu producătorii, iar termenul PNRR pentru Cloudul Guvernamental se prelungește până la 31 august 2026",
-      "summaryTlDr": "Este o lege tehnică de deblocare a unei achiziții PNRR de aproximativ 6 milioane de euro și nu atinge direct cetățenii sau firmele. Are totuși o problemă de redactare: derogarea pentru STS este permanentă și nelimitată, deși justificarea invocată este una temporară, legată de termenul PNRR.",
+      "plainTitle": "Licențe pentru cloudul statului, cumpărate fără să mai aștepte acordurile cu producătorii",
+      "summaryTlDr": "Lege tehnică, făcută ca să nu se piardă bani PNRR: STS poate cumpăra licențe de sisteme de operare și baze de date pentru cloudul statului fără să mai aștepte condițiile negociate de Guvern cu producătorii. Este rezonabilă ca măsură de urgență, dar excepția nu expiră odată cu PNRR și nu obligă la alinierea contractelor cu acordurile încheiate mai târziu.",
       "scores": {
         "agy": 3,
         "claude": 3,
         "codex": 3
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl443_cd443_26.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 2.7,
       "riskLevel": "green",
-      "plainTitle": "STS poate cumpăra licențe pentru cloudul statului fără să mai aștepte acordurile cu producătorii de software",
-      "summaryTlDr": "Este o lege tehnică, făcută ca să salveze circa 6 milioane de euro din PNRR, și nu are efecte directe asupra cetățenilor sau firmelor. Problema e că scurtătura, justificată printr-un termen din august 2026, a rămas permanentă și ocolește negocierea centralizată a licențelor la nivel de stat.",
+      "plainTitle": "STS poate cumpăra licențe pentru cloudul statului fără să aștepte acordurile cu producătorii de software",
+      "summaryTlDr": "Lege tehnică, de salvare a unor bani PNRR (circa 6 milioane euro), fără efecte directe asupra cetățenilor sau firmelor. Problema ei e că derogarea nu are limită în timp: ocolește mecanismul acordurilor guvernamentale de licențiere pentru toată perioada de implementare a cloudului intern, nu doar până la termenul PNRR.",
       "scores": {
         "agy": 3,
-        "claude": 4,
-        "codex": 3
-      }
+        "claude": 3,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,12 +65,12 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a prelungit până la 31 august 2026 finanțarea PNRR pentru cloudul guvernamental",
-      "summary": "Senatul a adăugat un articol care prelungește până la 31 august 2026 contractul de finanțare PNRR pentru cloudul guvernamental. Derogarea care permite cumpărarea licențelor înaintea acordurilor guvernamentale rămâne neschimbată și fără limită în timp.",
+      "headline": "Senatul a adăugat prelungirea finanțării PNRR pentru Cloudul Guvernamental până la 31 august 2026",
+      "summary": "Senatul a aprobat ordonanța fără modificări, deci excepția pentru licențele cloudului rămâne aceeași. A adăugat un articol care permite prelungirea finanțării PNRR a Cloudului Guvernamental până la 31 august 2026; restul investițiilor din cererea de plată 5 rămân la 30 iunie.",
       "changes": [
         {
-          "title": "Finanțarea PNRR a cloudului guvernamental, prelungită la 31 august",
-          "text": "Art. II nou modifică Legea 102/2024: contractul de finanțare pentru Investiția I1 din Componenta 7 poate fi prelungit până la 31 august 2026, peste termenul general de 30 iunie 2026.",
+          "title": "Finanțarea PNRR a cloudului, prelungită până la 31 august",
+          "text": "Art. II, adăugat de Senat, modifică Legea 102/2024: la cererea de plată nr. 5, contractul pentru Cloud Guvernamental poate fi prelungit până la 31 august 2026; restul rămân la 30 iunie 2026.",
           "effect": "neutru",
           "major": false,
           "article": "art. II",
@@ -74,13 +80,24 @@
           "afterAbsent": false
         },
         {
-          "title": "Corectat numărul ordonanței aprobate în titlu",
-          "text": "Inițial, titlul legii indica OUG nr. 37/2026, deși articolul aproba OUG nr. 34/2026. Acum titlul spune corect nr. 34/2026 și anunță și modificarea Legii 102/2024.",
+          "title": "Ordonanța e aprobată tot fără modificări",
+          "text": "Art. I aprobă OUG 34/2026 la fel ca articolul unic inițial; se adaugă doar data ordonanței și Monitorul Oficial. Excepția pentru licențe rămâne neschimbată.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. I",
+          "before": "Articol unic. – Se aprobă Ordonanța de urgență a Guvernului nr. 34/2026 pentru completarea art. 10 din Ordonanța de urgență a Guvernului nr. 89/2022",
+          "after": "Art.I.- Se aprobă Ordonanța de urgență a Guvernului nr.34 din 4 mai 2026 pentru completarea art.10 din Ordonanța de urgență a Guvernului nr.89/2022",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Numărul ordonanței corectat în titlu: 34, nu 37",
+          "text": "Titlul din forma inițiatorului indica greșit OUG nr. 37/2026; forma adoptată de Senat îl corectează la nr. 34/2026 și adaugă în titlu modificarea Legii 102/2024.",
           "effect": "neutru",
           "major": false,
           "article": null,
-          "before": "LEGE privind aprobarea Ordonanței de urgență a Guvernului nr.37/2026 pentru completarea art. 10",
-          "after": "LEGE privind aprobarea Ordonanței de urgență a Guvernului nr.34/2026 pentru completarea art.10",
+          "before": "LEGE privind aprobarea Ordonanței de urgență a Guvernului nr.37/2026 pentru completarea art. 10 din Ordonanța de urgență a Guvernului nr. 89/2022",
+          "after": "LEGE privind aprobarea Ordonanței de urgență a Guvernului nr.34/2026 pentru completarea art.10 din Ordonanța de urgență a Guvernului nr.89/2022",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -88,39 +105,44 @@
       "remaining": {
         "problems": [
           {
-            "text": "Licențele pot fi cumpărate înaintea acordurilor guvernamentale, fără limită în timp sau condiția PNRR",
+            "text": "Licențele pot fi cumpărate înainte de acordurile cu producătorii; risc de blocare",
             "major": true,
-            "article": "art. I (art. 10 alin. (12¹) din OUG 89/2022)"
+            "article": "art. I (art. 10 alin. (12^1) din OUG 89/2022)"
           },
           {
-            "text": "Licențele cumpărate acum pot lega statul de furnizorii actuali, fără obligație de renegociere",
+            "text": "Excepția nu expiră; singura limită, perioada de implementare, nu e definită",
             "major": true,
-            "article": "art. I (art. 10 alin. (12¹) din OUG 89/2022)"
+            "article": "art. I (art. 10 alin. (12^1) și (14) din OUG 89/2022)"
           },
           {
-            "text": "Expunerea invocă Investiția 2, iar art. II vorbește de Investiția I1",
-            "major": false,
-            "article": "art. II"
+            "text": "Excepția nu e limitată la licențele finanțate din PNRR",
+            "major": true,
+            "article": "art. I (art. 10 alin. (12^1) din OUG 89/2022)"
           },
           {
-            "text": "Impactul financiar asupra bugetului nu este completat în expunerea de motive",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Analiza impactului asupra concurenței lipsește, deși achizițiile sunt de circa 6 milioane euro",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Expunerea se contrazice: spune că nu e excepție, dar introduce o derogare",
-            "major": false,
-            "article": null
+            "text": "Contractele semnate nu se aliniază la acorduri ulterioare; risc de prețuri mai mari",
+            "major": true,
+            "article": "art. I (art. 10 alin. (11) și (12^1) din OUG 89/2022)"
           }
         ],
         "good": [
           {
-            "text": "Finanțarea PNRR a cloudului guvernamental poate continua până la 31 august 2026",
+            "text": "Legea achizițiilor publice rămâne aplicabilă; excepția nu permite atribuire directă",
+            "major": true,
+            "article": "art. I (art. 10 alin. (11) din OUG 89/2022)"
+          },
+          {
+            "text": "Cumpărarea licențelor se face doar în limita resurselor disponibile",
+            "major": true,
+            "article": "art. I (art. 10 alin. (11) din OUG 89/2022)"
+          },
+          {
+            "text": "Licențele trec fără plată la ADR",
+            "major": false,
+            "article": "art. I (art. 10 alin. (13) din OUG 89/2022)"
+          },
+          {
+            "text": "Finanțarea PNRR a Cloudului Guvernamental poate continua până la 31 august 2026",
             "major": false,
             "article": "art. II"
           }
@@ -134,58 +156,64 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:43:22.739Z"
+      "basis": {
+        "a": "b93d144aad7835dd",
+        "b": "fe453dc038fcbbd5",
+        "findings": "dfd42b5ac8b3b306",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:40:49.892Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a păstrat textul Senatului; diferă doar formulele de adoptare și o literă corectată",
-      "summary": "Camera Deputaților a adoptat același text ca Senatul. Diferă doar numele camerei, data ședinței, semnătura și scrierea corectă a codului Investiției I1. Riscurile rămân aceleași, mai ales derogarea fără termen care lasă STS să cumpere licențe.",
+      "headline": "Camera a adoptat textul Senatului fără modificări de fond; derogarea pentru licențele cloud rămâne",
+      "summary": "Camera Deputaților a votat aceleași prevederi ca Senatul. Diferă doar formula de adoptare și o literă citită greșit la scanare. Riscul rămâne: STS poate cumpăra licențe pentru cloud înainte de acordurile guvernamentale, fără un termen-limită.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "STS poate încheia acorduri-cadru înainte de acordurile guvernamentale prevăzute de lege",
+            "text": "Derogarea de la acordurile guvernamentale nu are termen și nu se limitează la PNRR",
             "major": true,
-            "article": "art. I (art. 10 alin. (12¹) din OUG 89/2022)"
+            "article": "art. I"
           },
           {
-            "text": "Derogarea nu are termen, plafon de valoare sau limitare la fondurile PNRR",
+            "text": "Contractele semnate înainte nu se aliniază la acorduri ulterioare; risc de prețuri mai mari",
             "major": true,
-            "article": "art. I (art. 10 alin. (12¹) din OUG 89/2022)"
+            "article": "art. I"
           },
           {
-            "text": "Acorduri-cadru de până la 4 ani pot încărca bugetul cu licențe după PNRR",
-            "major": true,
-            "article": "art. I (art. 10 alin. (12¹) din OUG 89/2022)"
-          },
-          {
-            "text": "Lipsește regula pentru contractele STS după încheierea acordurilor guvernamentale",
+            "text": "„Perioada de implementare a cloudului intern”, singura limită, nu e definită în lege",
             "major": false,
-            "article": "art. I (art. 10 alin. (12¹) din OUG 89/2022)"
+            "article": "art. I"
           },
           {
-            "text": "Expunerea de motive nu arată impactul asupra bugetului, deși invocă 6 milioane euro",
-            "major": false,
-            "article": null
-          },
-          {
-            "text": "Expunerea vorbește de Investiția 2, legea de Investiția I1: neclar ce se salvează",
+            "text": "Expunerea de motive invocă Investiția 2, dar legea vizează Investiția I1",
             "major": false,
             "article": "art. II"
           }
         ],
         "good": [
           {
-            "text": "Termen până la 31 august 2026 poate salva circa 6 milioane euro din PNRR",
-            "major": true,
+            "text": "Contractul pentru Cloudul Guvernamental (C7, I1) poate fi prelungit până la 31 august 2026",
+            "major": false,
             "article": "art. II"
           },
           {
-            "text": "Excepția de la 30 iunie 2026 privește doar investiția Cloud Guvernamental",
+            "text": "Celelalte jaloane din cererea de plată nr. 5 rămân plafonate la 30 iunie 2026",
             "major": false,
             "article": "art. II"
+          },
+          {
+            "text": "Achizițiile de licențe rămân supuse legislației achizițiilor publice",
+            "major": false,
+            "article": "art. I"
+          },
+          {
+            "text": "Licențele se cumpără doar în limita resurselor disponibile",
+            "major": false,
+            "article": "art. I"
           }
         ],
         "partial": false
@@ -197,7 +225,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T13:43:53.228Z"
+      "basis": {
+        "a": "fe453dc038fcbbd5",
+        "b": "e989ef37caa69ccc",
+        "findings": "e4c96039e850f549",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T19:41:25.023Z"
     }
   ]
 }

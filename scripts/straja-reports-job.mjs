@@ -57,7 +57,7 @@ async function main() {
     const decided = (counts.fixed ?? 0) + (counts.rejected ?? 0);
     if (decided && !paused) {
       await run('git', ['add', 'data/reports', 'data/analyses']);
-      await run('git', ['commit', '-q', '-m', `Rapoarte: ${decided} verificate (${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(', ')})`, '--', 'data/reports', 'data/analyses']);
+      await run('git', ['-c', 'commit.gpgsign=false', 'commit', '-q', '-m', `Rapoarte: ${decided} verificate (${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(', ')})`, '--', 'data/reports', 'data/analyses']);
       const migrate = await run('npx', ['wrangler', 'd1', 'migrations', 'apply', 'lastraja', '--remote']);
       const build = migrate.ok && (await run('npx', ['next', 'build'], 3_600_000));
       const deploy = build?.ok && (await run('npx', ['wrangler', 'deploy']));

@@ -1,37 +1,45 @@
 {
   "slug": "plx-243-2026",
   "billId": "PL-x 243/2026",
-  "updatedAt": "2026-10-29T12:54:52.987Z",
+  "updatedAt": "2026-12-02T12:21:03.946Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L127FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Pachetul de relansare: facilități fiscale, ajutoare de stat și limite relaxate pentru fondurile de pensii",
-      "summaryTlDr": "Măsurile fiscale sunt în mare favorabile contribuabililor: TVA la încasare, bonificații pentru plata la termen, credit C-D și tratament egal pentru PEPP. Pachetul omnibus adoptat prin urgență lasă însă criteriile ajutoarelor de stat pe seama Guvernului și relaxează limitele de investiții ale Pilonului II chiar când statul vrea să «mobilizeze capitalul intern» prin BID. Riscul e moderat și vine din garanțiile care lipsesc, nu din taxe noi.",
+      "plainTitle": "Pachetul de relansare: facilități fiscale utile, ajutoare de stat de miliarde și bani din Pilonul II spre firme cu stat",
+      "summaryTlDr": "Partea fiscală e în mare benefică și se aplică deja: TVA la încasare până la 5–5,5 mil. lei, credit fiscal de 10% pentru cercetare, pragul de 100.000 € la micro calculat pe cifra de afaceri și bonificații de 3%. Riscul real e în rest: ajutoare ad-hoc de peste 1 mld. lei acordate discreționar de Ministerul Finanțelor, scheme de circa 4 mld. € în plină procedură de deficit excesiv și deschiderea economiilor obligatorii din Pilonul II spre entități cu stat sau BID, fără un plafon cumulat clar.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 3
-      }
+        "agy": 6,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/40/3/se262.pdf",
       "source": "cdep.ro",
-      "riskScore": 4.3,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Pachetul de relansare: facilități fiscale, ajutoare de stat și pensii private lăsate să investească în firme nelistate",
-      "summaryTlDr": "Partea fiscală e în mare parte favorabilă firmelor și contribuabililor corecți: TVA la încasare extins, bonificații pentru buni platnici și credit fiscal pentru cercetare. Prin același articol unic se aprobă însă și relaxarea regulilor de investiții pentru economiile din Pilonul II și noi ajutoare de stat cu criterii neclare, care cer atenție.",
+      "plainTitle": "Pachetul de relansare economică: ajutoare de stat de miliarde, bani din Pilonul II în fonduri de capital și relaxări fiscale pentru firme",
+      "summaryTlDr": "Partea fiscală este în mare parte benefică și tehnică: TVA la încasare cu plafon mai mare, condiții mai blânde pentru microîntreprinderi, credit fiscal pentru cercetare și deduceri pentru pensii private. Problemele serioase sunt altele: o putere discreționară foarte mare a Ministerului Finanțelor de a da ajutoare ad-hoc marilor investitori, relaxarea fără plafon cumulat clar a investițiilor Pilonului II și o schemă condiționată de cetățenia română, greu de apărat în dreptul UE.",
       "scores": {
-        "agy": 5,
-        "claude": 4,
-        "codex": 4
-      }
+        "agy": 6,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,64 +47,120 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; diferențele față de forma inițială sunt doar de formă",
-      "summary": "Senatul a aprobat ordonanța neschimbată; a adăugat doar data ei, numărul Monitorului Oficial și data ședinței. Riscurile rămân: banii din Pilonul II pot merge spre firme nelistate, iar criteriile ajutoarelor de stat sunt lăsate pe seama actelor ulterioare.",
+      "headline": "Senatul a aprobat ordonanța fără modificări de fond; s-au schimbat doar formulele legii de aprobare",
+      "summary": "Senatul a aprobat ordonanța așa cum a venit de la Guvern. S-au schimbat doar formula de adoptare și trimiterea la data și la Monitorul Oficial. Toate riscurile inițiale rămân: ajutoare ad-hoc discreționare, investiții din Pilonul II și angajamente bugetare mari.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Fondurile Pilonului II pot investi mai mult în firme nelistate, alături de BID",
+            "text": "Ajutor ad-hoc personalizat pentru investiții de peste 1 mld. lei, fără criterii clare",
             "major": true,
-            "article": "art. 1 alin. (2) lit. c)"
+            "article": "art. 2"
           },
           {
-            "text": "Ajutoare de stat fără criterii, plafoane sau buget vizibile în text",
+            "text": "„Alte măsuri de sprijin” nedefinite și aport la capital, acordate discreționar",
             "major": true,
-            "article": "art. 1 alin. (2) lit. a), art. 2"
+            "article": "art. 2 alin. (10) lit. f)"
           },
           {
-            "text": "Omnibus de urgență cu nouă categorii de măsuri, greu de urmărit și amendat",
-            "major": false,
-            "article": "art. 1 alin. (2) lit. a)–i)"
+            "text": "Pilonul II poate investi în firme cu participație de stat oricât de mică",
+            "major": true,
+            "article": "art. 5"
           },
           {
-            "text": "Costul bugetar al bonificațiilor și plafonului TVA nu apare cuantificat",
-            "major": false,
-            "article": "art. 1 alin. (2) lit. g), h)"
+            "text": "Nu e clar dacă plafoanele h³) și h⁴) se cumulează, până la 10%",
+            "major": true,
+            "article": "art. 5"
           },
           {
-            "text": "Creditul pentru cercetare poate fi recuperat prin impozitul minim global suplimentar",
+            "text": "Dispare condiția aprobării ASF/MIPE pentru majorarea plafonului la 5%",
+            "major": true,
+            "article": "art. 5"
+          },
+          {
+            "text": "Angajamente bugetare de miliarde de euro, în context de deficit excesiv",
+            "major": true,
+            "article": "art. 3 alin. (8)"
+          },
+          {
+            "text": "Bugetele schemelor g)–h), algoritmul creditului fiscal și grila de punctaj, lăsate pe HG",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "Grantul pentru diaspora are drept criteriu de acces cetățenia română",
+            "major": true,
+            "article": "art. 3 alin. (1) lit. f)"
+          },
+          {
+            "text": "Dreptul la restituirea creditului C-D se prescrie în 4 ani, nu în 5",
+            "major": true,
+            "article": "art. 6 pct. 2"
+          },
+          {
+            "text": "Acordul de principiu nu are termen, criterii de departajare sau cale de contestare",
             "major": false,
-            "article": "art. 1 alin. (2) lit. d)"
+            "article": "art. 2"
+          },
+          {
+            "text": "Condiția „efect multiplicator” nu poate fi măsurată",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Transparență doar după acordare: actul final se publică în 30 de zile",
+            "major": false,
+            "article": "art. 2 alin. (17)"
+          },
+          {
+            "text": "Fondurile BID se redistribuie prin HG, deși expunerea vorbește de ordin",
+            "major": false,
+            "article": "art. 4 alin. (6)"
+          },
+          {
+            "text": "Momentul, forma și irevocabilitatea opțiunii între deducere și credit fiscal sunt neclare",
+            "major": false,
+            "article": "art. 6 pct. 2"
           }
         ],
         "good": [
           {
-            "text": "Plafonul pentru TVA la încasare crește, ajutând cash-flow-ul IMM-urilor",
+            "text": "Credit fiscal de 10% pentru cercetare-dezvoltare, compensabil sau restituibil",
             "major": true,
-            "article": "art. 1 alin. (2) lit. g)"
+            "article": "art. 6 pct. 2"
           },
           {
-            "text": "Bonificații la impozitul pe profit, pe microîntreprinderi și pe venit pentru buni platnici",
+            "text": "Scheme de sprijin pentru investiții, apărare, convergență regională și diaspora",
             "major": true,
-            "article": "art. 1 alin. (2) lit. h)"
+            "article": "art. 3 alin. (8)"
           },
           {
-            "text": "Credit fiscal unitar pentru cercetare-dezvoltare, accesibil și grupurilor cu impozit minim global",
-            "major": true,
-            "article": "art. 1 alin. (2) lit. d)"
+            "text": "Creditul pentru cercetare-dezvoltare funcționează și sub impozitul minim global OCDE",
+            "major": false,
+            "article": "art. 6 pct. 2"
+          },
+          {
+            "text": "Actele de acordare a ajutorului ad-hoc se publică în 30 de zile",
+            "major": false,
+            "article": "art. 2 alin. (17)"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:52:17.231Z"
+      "schema": 4,
+      "basis": {
+        "a": "bea319534d0987eb",
+        "b": "4acd47b7bdd4f124",
+        "findings": "bd026bfc4036dc04",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:21:03.946Z"
     }
   ]
 }

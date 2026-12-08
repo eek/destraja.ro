@@ -1,37 +1,45 @@
 {
   "slug": "plx-473-2026",
   "billId": "PL-x 473/2026",
-  "updatedAt": "2026-10-29T12:46:53.897Z",
+  "updatedAt": "2026-11-30T20:56:32.699Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L300FG.PDF",
       "source": "senat.ro",
-      "riskScore": 4,
+      "riskScore": 4.3,
       "riskLevel": "yellow",
-      "plainTitle": "Anunțurile de vânzare din insolvență vor apărea obligatoriu și gratuit pe un portal online al UNPIR",
-      "summaryTlDr": "Ideea e bună și aproape fără cost: anunțurile de vânzare ale firmelor insolvente ajung și online, gratuit, indiferent de modul de vânzare. Problema e sancțiunea. Orice scăpare de publicitate face vânzarea nulă absolut, invocabil de oricine și oricând, iar asta poate speria tocmai cumpărătorii pe care legea vrea să-i atragă.",
+      "plainTitle": "Anunțurile de vânzare din insolvență, obligatoriu și gratuit pe un portal UNPIR",
+      "summaryTlDr": "Ideea e bună: anunțurile de vânzare din insolvență ar ajunge gratuit online, nu doar în ziar. Problema e că textul sancționează orice scăpare de publicitate cu nulitatea absolută și trimite la un portal pe care legea nu îl definește, așa că o vânzare ar putea fi atacată oricând, chiar după ani.",
       "scores": {
-        "agy": 3,
+        "agy": 5,
         "claude": 4,
-        "codex": 5
-      }
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/400/70/3/se519.pdf",
       "source": "cdep.ro",
-      "riskScore": 3.3,
+      "riskScore": 3.7,
       "riskLevel": "green",
-      "plainTitle": "Bunurile firmelor în insolvență, anunțate obligatoriu și gratuit pe un site UNPIR",
-      "summaryTlDr": "Ideea e bună: anunțurile de vânzare din insolvență ajung gratuit online, pentru toate tipurile de vânzare, nu doar în ziare. Problema e că textul leagă sancțiunea nulității de o platformă pe care legea nu o definește. Nu există nici un plan B dacă site-ul pică sau nu e gata în 6 luni.",
+      "plainTitle": "Anunțurile de vânzare din falimente vor apărea gratuit și pe o platformă online a UNPIR",
+      "summaryTlDr": "Este o lege mică și utilă, care adaugă publicitatea online gratuită la vânzările din insolvență. Forma Senatului lasă însă neclar ce fel de nulitate se aplică și nu are norme tranzitorii, iar asta poate crea litigii exact acolo unde voia să aducă transparență.",
       "scores": {
-        "agy": 2,
-        "claude": 4,
+        "agy": 4,
+        "claude": 3,
         "codex": 4
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,119 +47,141 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_putin_riscant",
-      "headline": "UNPIR trebuie să creeze platforma de anunțuri în 6 luni; nulitatea nu mai e numită „absolută”",
-      "summary": "Acum UNPIR trebuie să facă în 6 luni o platformă unică de anunțuri gratuite, iar legea se aplică abia după acest termen. Nulitatea nu mai e numită „absolută”, deci instanțele vor decide cine o poate invoca și când, iar anunțul plătit în ziar rămâne obligatoriu.",
+      "headline": "Senatul a scos „nulitatea absolută” și obligă UNPIR să pornească platforma de anunțuri în 6 luni",
+      "summary": "Acum o vânzare făcută fără anunțurile cerute nu mai e lovită de nulitate absolută, ci de o nulitate nedefinită. UNPIR trebuie să pună în funcțiune platforma gratuită în 6 luni. Rămâne riscul blocării vânzărilor dacă platforma întârzie.",
       "changes": [
         {
-          "title": "UNPIR obligată să facă platforma în 6 luni",
-          "text": "Art. III obligă acum UNPIR să pună în funcțiune platforma și să asigure publicarea gratuită a anunțurilor. Inițial, portalul era doar numit, fără ca cineva să fie obligat să îl creeze.",
+          "title": "Nulitatea nu mai e declarată absolută",
+          "text": "Art. I: inițial, vânzarea fără anunțuri era lovită de nulitate absolută, invocabilă oricând de oricine. Acum scrie doar „nulității”, fără să spună cine o poate cere și în ce termen.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. I",
+          "before": "administrat de către Uniunea Națională a Practicienilor în Insolvență din România, sub sancțiunea nulității absolute.",
+          "after": "administrată de Uniunea Națională a Practicienilor în Insolvență din România, sub sancțiunea nulității.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "UNPIR obligată să pornească platforma în 6 luni",
+          "text": "Art. III, nou: UNPIR trebuie să pună în funcțiune platforma și să asigure publicarea gratuită a anunțurilor în 6 luni. Legea nu spune ce se întâmplă dacă nu o face.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. III",
           "before": null,
-          "after": "În termenul prevăzut la art.II, Uniunea Națională a Practicienilor în Insolvență din România asigură operaționalizarea platformei electronice unice de publicitate a vânzărilor din procedurile de insolvență",
+          "after": "Uniunea Națională a Practicienilor în Insolvență din România asigură operaționalizarea platformei electronice unice de publicitate a vânzărilor din procedurile de insolvență și adoptă măsurile tehnice necesare pentru publicarea, gratuită a anunțurilor de vânzare",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Nulitatea nu mai e numită „absolută”",
-          "text": "Art. I spune acum doar „sub sancțiunea nulității”. Inițial, nulitatea absolută lăsa vânzarea atacabilă oricând, de orice persoană interesată; acum instanțele decid cine o invocă și în ce termen.",
-          "effect": "neutru",
-          "major": true,
+          "title": "Vânzarea permisă „numai” după publicarea anunțurilor",
+          "text": "Art. I: s-a adăugat „numai”. Condiția devine mai strictă: orice omisiune sau greșeală în anunțuri poate fi folosită pentru a contesta vânzarea, ceea ce poate speria cumpărătorii.",
+          "effect": "mai_rau",
+          "major": false,
           "article": "art. I",
-          "before": "sub sancțiunea nulității absolute",
-          "after": "sub sancțiunea nulității",
+          "before": "Vânzarea activelor se va face după efectuarea publicațiilor de vânzare",
+          "after": "Vânzarea activelor se va face numai după efectuarea publicațiilor de vânzare",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "O singură platformă de anunțuri, legată de UNPIR",
+          "text": "Art. I: în locul unui portal cu nume nedefinit în lege, textul vorbește de o platformă unică pentru vânzările din insolvență, pe care UNPIR trebuie s-o pună în funcțiune (art. III).",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. I",
+          "before": "pe Portalul Electronic al Publicațiilor de Vânzare administrat de către Uniunea Națională",
+          "after": "pe platforma electronică unică de publicitate a vânzărilor din procedurile de insolvență",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
           "title": "Legea se aplică abia după 6 luni",
-          "text": "Art. II amână intrarea în vigoare cu 6 luni de la publicare, adică exact termenul dat UNPIR pentru platformă. Inițial, legea intra în vigoare la 3 zile de la publicare.",
+          "text": "Art. II, nou: legea intră în vigoare la 6 luni de la publicare, timp în care UNPIR și practicienii se pot pregăti. Inițial nu exista un astfel de termen de pregătire.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. II",
           "before": null,
-          "after": "Prezenta lege intră în vigoare la 6 luni de la data publicării în Monitorul Oficial al României, Partea I.",
+          "after": "Art.II.- Prezenta lege intră în vigoare la 6 luni de la data publicării în Monitorul Oficial al României, Partea I.",
           "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "O singură platformă, în loc de un portal neclar",
-          "text": "Art. I numește acum „platforma electronică unică”. Inițial, „Portalul” nu era înființat de lege, iar expunerea trimitea la două site-uri, deci nu se știa unde trebuie publicat.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. I",
-          "before": "în mod gratuit pe Portalul Electronic al Publicațiilor de Vânzare administrat de către Uniunea Națională a Practicienilor în Insolvență din România",
-          "after": "în mod gratuit, pe platforma electronică unică de publicitate a vânzărilor din procedurile de insolvență, administrată de Uniunea Națională a Practicienilor în Insolvență din România",
-          "beforeAbsent": false,
           "afterAbsent": false
         }
       ],
       "remaining": {
         "problems": [
           {
-            "text": "Felul nulității nu e precizat, deși expunerea spune „absolută”; decid instanțele",
+            "text": "Nulitatea nu spune dacă e absolută sau relativă, cine o cere și până când",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Anunțul plătit în ziar rămâne obligatoriu; costurile nu scad cum promite expunerea",
+            "text": "Orice greșeală de anunț poate duce la anularea vânzării, speriind cumpărătorii",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "Nu se spune ce se întâmplă dacă platforma nu e gata sau nu funcționează",
+            "text": "Dacă UNPIR întârzie platforma, vânzările se pot bloca; legea nu prevede consecințe",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Lipsește o regulă pentru vânzările deja anunțate la intrarea în vigoare",
-            "major": true,
-            "article": null
-          },
-          {
-            "text": "„Ziar de largă circulație” rămâne nedefinit, deși lipsa lui duce la nulitate",
+            "text": "Anunțul din ziar rămâne obligatoriu și plătit din averea debitorului",
             "major": false,
             "article": "art. I"
           },
           {
-            "text": "Lipsesc termenul minim până la vânzare și conținutul minim al anunțului",
+            "text": "Legea nu spune cine finanțează platforma gratuită",
             "major": false,
-            "article": "art. I"
+            "article": "art. III"
           }
         ],
         "good": [
           {
-            "text": "Vânzarea se face numai după anunț în ziar și gratuit pe platforma UNPIR",
+            "text": "Toate vânzările, inclusiv negocierea directă, se anunță obligatoriu și online",
             "major": true,
             "article": "art. I"
           },
           {
-            "text": "UNPIR are obligația și termenul de 6 luni să facă platforma funcțională",
+            "text": "Publicarea anunțurilor pe platforma UNPIR este gratuită",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "UNPIR are obligația legală să pună platforma în funcțiune în 6 luni",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Cei interesați pot inspecta bunurile după publicarea anunțurilor de vânzare",
-            "major": true,
+            "text": "O singură platformă, deci practicienii știu unde trebuie să publice",
+            "major": false,
             "article": "art. I"
           },
           {
-            "text": "Legea se aplică după 6 luni, timp de pregătire pentru platformă",
+            "text": "Șase luni de pregătire înainte ca noile reguli să se aplice",
             "major": false,
             "article": "art. II"
+          },
+          {
+            "text": "Cumpărătorii pot inspecta bunurile după publicarea anunțurilor",
+            "major": false,
+            "article": "art. I"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 6,
-        "removed": 4,
+        "added": 8,
+        "removed": 5,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T12:46:29.405Z"
+      "schema": 4,
+      "basis": {
+        "a": "b232b38616d7779b",
+        "b": "466bdeeae28e47c5",
+        "findings": "f92b46278724a79d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T18:15:55.230Z"
     }
   ]
 }

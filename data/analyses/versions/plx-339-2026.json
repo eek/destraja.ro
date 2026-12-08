@@ -1,37 +1,45 @@
 {
   "slug": "plx-339-2026",
   "billId": "PL-x 339/2026",
-  "updatedAt": "2026-10-29T13:07:10.323Z",
+  "updatedAt": "2026-12-02T12:17:29.821Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
   "versions": [
     {
       "key": "initiator",
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L195FG.PDF",
       "source": "senat.ro",
-      "riskScore": 6,
+      "riskScore": 6.7,
       "riskLevel": "yellow",
-      "plainTitle": "Criza carburanților: adaos plafonat, export doar cu aviz, mai puțin bioetanol și reguli noi pentru gazul populației",
-      "summaryTlDr": "Intervenție temporară de urgență, cu un scop legitim (oprirea speculei și motorină pe piața internă). Textul are însă formule vagi: un plafon de adaos greu de verificat, export condiționat de un acord ministerial pentru care nu se văd criterii și o criză care se poate prelungi fără limită, aparent chiar prin hotărâre de Guvern. Partea de gaze e în mare tehnică și utilă.",
+      "plainTitle": "Criza carburanților: marjă plafonată, export cu aprobare și gaze împărțite pentru iarnă",
+      "summaryTlDr": "Scopul e legitim, iar plafonul pe marja proprie a fiecărei firme e mai puțin distorsionant decât un preț maxim. Problema sunt amenzile calculate pe toată cifra de afaceri (până la 10% plus confiscare pentru un export fără hârtie) și un acord de export fără criterii, cerut chiar și pentru livrările în UE. Aprobarea fără modificări le păstrează pe toate, iar amenzile pentru aprilie–iunie 2026 se pot aplica încă trei ani.",
       "scores": {
-        "agy": 6,
-        "claude": 5,
+        "agy": 7,
+        "claude": 6,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/300/30/9/se369.pdf",
       "source": "cdep.ro",
-      "riskScore": 6,
-      "riskLevel": "yellow",
-      "plainTitle": "Criza carburanților: adaos plafonat la benzină și motorină, exporturi doar cu aprobare și reguli noi la gazele pentru casnici",
-      "summaryTlDr": "Intervenția de criză are o justificare reală și protejează consumatorul, dar e scrisă în grabă. Poate fi prelungită fără limită totală printr-un act al Guvernului, condiționează exporturile de un acord fără criterii vizibile și lasă goluri în calculul plafonului.",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Plafon pe adaosul la benzină și motorină, exporturi doar cu aprobarea ministerelor, mai puțin bioetanol și corecții la împărțirea gazelor pentru populație",
+      "summaryTlDr": "Intervenția are o justificare reală în criză și este temporară. Este însă scrisă grăbit: acordul de export se dă fără criterii și fără termen, amenzile se calculează din cifra de afaceri totală, iar plafonul de adaos are lacune de calcul și de sancționare care îl fac greu de aplicat corect.",
       "scores": {
-        "agy": 6,
-        "claude": 5,
+        "agy": 8,
+        "claude": 6,
         "codex": 7
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -39,94 +47,115 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; plafonul pe adaosul la carburanți rămâne la fel",
-      "summary": "Senatul a aprobat ordonanța despre criza pe piața carburanților fără nicio modificare. Diferențele față de forma inițiatorului sunt doar de redactare, iar plafonul de adaos rămâne neschimbat, cu aceleași probleme.",
+      "headline": "Senatul a aprobat ordonanța fără modificări: plafonul de adaos și acordul pentru export rămân neschimbate",
+      "summary": "Forma adoptată de Senat aprobă ordonanța exact cum era inițial. S-au schimbat doar formulări tehnice ale legii de aprobare: data și Monitorul Oficial. Plafonul de adaos, amenzile și acordul pentru export rămân la fel.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Plafonul ignoră creșterea în 2026 a salariilor, energiei și logisticii",
+            "text": "Exportul de motorină și țiței cere acord ministerial fără criterii, termen sau motivare",
             "major": true,
-            "article": "art. 3 alin. (3)–(4)"
+            "article": "art. 4"
           },
           {
-            "text": "Operatorii cu adaos mic în 2025 sunt dezavantajați față de cei cu adaos mare",
+            "text": "Regula acordului pentru export se aplică și contractelor semnate înainte de ordonanță",
             "major": true,
-            "article": "art. 3 alin. (1)–(4)"
+            "article": "art. 4"
           },
           {
-            "text": "Neclar dacă plafonul de adaos se prelungește odată cu criza",
+            "text": "Export fără acord: amendă 5-10% din cifra de afaceri totală plus confiscare",
             "major": true,
-            "article": "art. 2 alin. (2), art. 3"
+            "article": "art. 6 alin. (13)-(14)"
           },
           {
-            "text": "Criza poate fi prelungită succesiv cu câte 3 luni, fără durată maximă",
+            "text": "Sancțiunea pentru export e disproporționată față de cea pentru depășirea adaosului",
             "major": true,
-            "article": "art. 2 alin. (2)"
+            "article": "art. 6"
           },
           {
-            "text": "Lipsește regula pentru operatorii intrați pe piață în 2026",
+            "text": "Amenda pentru adaos se calculează din toată cifra de afaceri, nu doar carburanți",
             "major": true,
-            "article": "art. 3 alin. (1)–(2)"
+            "article": "art. 6 alin. (2)"
           },
           {
-            "text": "Neclar cum se încadrează benzinăriile independente în segmentul de rafinare și vânzare",
+            "text": "Sunt înlăturate avertismentul, plafoanele generale ale amenzii și plata a jumătate din minim",
+            "major": true,
+            "article": "art. 6"
+          },
+          {
+            "text": "Evaluarea stocurilor poate umfla adaosul contabil fără speculă reală",
             "major": true,
             "article": "art. 3"
           },
           {
-            "text": "Prelungirea e posibilă și prin hotărâre de Guvern, fără indicatori măsurabili",
-            "major": false,
-            "article": "art. 2 alin. (2)"
+            "text": "Firmele înființate în 2026 nu au nicio referință pentru calculul adaosului",
+            "major": true,
+            "article": "art. 3"
           },
           {
-            "text": "Nu se spune cine dispune încetarea anticipată a crizei și prin ce act",
+            "text": "Nu se precizează dacă plafonul se verifică per tranzacție, lunar sau trimestrial",
             "major": false,
-            "article": "art. 2 alin. (3)"
+            "article": "art. 3 alin. (4)"
           },
           {
-            "text": "Unitatea de calcul „litri, tone” nu precizează care se aplică",
+            "text": "Unitatea de măsură a adaosului este ambiguă: „litri, tone”",
             "major": false,
-            "article": "art. 3 alin. (3)–(4)"
+            "article": "art. 3"
+          },
+          {
+            "text": "Depășirea limitei pentru firmele înființate în 2025 nu este sancționată explicit",
+            "major": false,
+            "article": "art. 6 alin. (1)"
+          },
+          {
+            "text": "Prelungirea crizei nu prelungește automat plafonul, care are date fixe",
+            "major": false,
+            "article": "art. 3, art. 2 alin. (2)"
+          },
+          {
+            "text": "Țițeiul nu e plafonat, deși expunerea de motive vizează tot lanțul",
+            "major": false,
+            "article": "art. 3"
           }
         ],
         "good": [
           {
-            "text": "Exporturile și livrările intracomunitare sunt exceptate de la plafonul de adaos",
+            "text": "Limitează adaosul pe litru la media din 2025 pe tot lanțul de distribuție",
             "major": true,
             "article": "art. 3"
           },
           {
-            "text": "Plafonul limitează adaosul, nu prețul, deci costul de achiziție rămâne acoperit",
-            "major": true,
-            "article": "art. 3 alin. (3)–(4)"
-          },
-          {
-            "text": "Firmele înființate în 2025 au reper propriu pentru calculul plafonului",
-            "major": true,
-            "article": "art. 3 alin. (2)"
-          },
-          {
-            "text": "Plafonul de adaos are perioadă fixă: 1 aprilie–30 iunie 2026",
+            "text": "Este o limită de marjă, nu un preț maxim, deci nu blochează aprovizionarea",
             "major": false,
             "article": "art. 3"
           },
           {
-            "text": "Situația de criză poate înceta anticipat",
+            "text": "Măsura este temporară, limitată la 1 aprilie - 30 iunie 2026",
             "major": false,
-            "article": "art. 2 alin. (3)"
+            "article": "art. 3"
+          },
+          {
+            "text": "Exporturile sunt excluse din plafonul de adaos",
+            "major": false,
+            "article": "art. 3"
           }
         ],
         "partial": false
       },
       "diff": {
-        "added": 3,
+        "added": 4,
         "removed": 2,
         "same": 0
       },
       "model": "claude",
-      "schema": 3,
-      "updatedAt": "2026-10-29T13:07:10.010Z"
+      "schema": 4,
+      "basis": {
+        "a": "b0cedfa165b75649",
+        "b": "3314f7636e8fea6a",
+        "findings": "9cc6c2f227df62e8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-02T12:17:29.821Z"
     }
   ]
 }

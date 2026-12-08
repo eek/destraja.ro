@@ -1,94 +1,84 @@
 {
   "slug": "plx-37-2026",
   "billId": "PL-x 37/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T07:42:18.636Z",
-  "inputHash": "e3cfe76b9cbd",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:26:01.615Z",
+  "inputHash": "5f5389a4d590",
   "riskScore": 2.3,
-  "summary": "O lege măruntă și inofensivă, cu un scop bun, dar formulată prea slab: cere doar trimiterea unei cereri de aviz, fără efect obligatoriu sau sancțiune.",
+  "input": {
+    "textChars": 5185,
+    "memoChars": 28845,
+    "baseline": {
+      "file": "data/baseline/plx-37-2026.json",
+      "key": "69b69e8b5b7be6aa",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură simplă, fără riscuri majore, dar prea vagă ca să împiedice ocolirea Testului IMM.",
   "good": [
     {
-      "text": "Ministerele care pregătesc acte ce afectează firmele trebuie să ceară avizul autorității pentru IMM-uri înainte de adoptare. E un filtru în plus împotriva regulilor scrise fără gândul la firmele mici.",
-      "article": "art. unic din OUG 75/2025 (art. 9 alin. (4²) din Legea 346/2004)",
-      "quote": "Inițiatorul actului normativ cu impact asupra întreprinderilor mici și mijlocii sau asupra mediului de afaceri are obligația de a solicita avizul",
+      "text": "Obligă instituțiile care propun acte cu impact asupra firmelor să ceară avizul ministerului de resort înainte de aprobarea în Guvern, ca un filtru în plus pentru respectarea Testului IMM.",
+      "article": "art. unic din OUG nr. 75/2025 (art. 9 alin. (4²) din Legea nr. 346/2004)",
+      "quote": "Inițiatorul actului normativ cu impact asupra întreprinderilor mici și mijlocii sau asupra mediului de afaceri are obligația de a solicita avizul autorității publice centrale cu atribuții în domeniul întreprinderilor mici și mijlocii",
       "weight": 2
     },
     {
-      "text": "Obligația acoperă nu doar actele despre IMM-uri, ci orice act cu impact asupra mediului de afaceri, deci poate prinde și măsuri fiscale sau administrative din alte domenii.",
-      "article": "art. unic din OUG 75/2025 (art. 9 alin. (4²) din Legea 346/2004)",
-      "quote": "cu impact asupra întreprinderilor mici și mijlocii sau asupra mediului de afaceri are obligația",
+      "text": "Păstrează intacte garanțiile existente în Legea nr. 346/2004 (Testul IMM, eliminarea unei sarcini vechi pentru fiecare sarcină nouă și publicarea rezultatelor) și nu ascunde alte modificări sau derogări.",
+      "article": "art. unic din proiectul de lege",
+      "quote": "Se aprobă Ordonanța de urgență a Guvernului nr.75 din 11 decembrie 2025 pentru completarea art.9 din Legea nr.346/2004 privind stimularea înființării și dezvoltării întreprinderilor mici și mijlocii",
+      "lawQuote": "În elaborarea actului normativ cu impact asupra întreprinderilor mici și mijlocii, inițiatorul se va asigura de respectarea principiului numărului constant, respectiv, în cazul introducerii unei sarcini administrative va elimina obligatoriu cel puțin o alta existentă.",
       "weight": 1
     },
     {
-      "text": "Ajută la îndeplinirea unei ținte din PNRR legate de Testul IMM, ceea ce reduce riscul ca România să piardă bani europeni.",
-      "article": "preambulul OUG 75/2025",
+      "text": "Sprijină îndeplinirea angajamentului din PNRR privind aplicarea Testului IMM (Ținta 245) fără cheltuieli suplimentare de la buget și fără obligații noi pentru firme sau cetățeni.",
+      "article": "preambul și art. unic din OUG nr. 75/2025",
       "quote": "menținerea riscului major de neîndeplinire a indicatorului aferent Țintei 245 din Planul Național de Redresare și Reziliență",
-      "weight": 1
-    },
-    {
-      "text": "Nu introduce taxe, amenzi, costuri sau condiții noi pentru cetățeni ori firme; este doar o regulă de procedură pentru administrație.",
-      "article": "art. unic din OUG 75/2025",
-      "quote": null,
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Legea cere doar ca avizul să fie cerut, nu obținut sau respectat. Guvernul poate adopta actul și cu aviz negativ, deci obligația poate fi bifată formal.",
-      "article": "art. unic din OUG 75/2025 (art. 9 alin. (4²) din Legea 346/2004)",
+      "text": "Inițiatorul decide singur dacă proiectul afectează firmele, iar legea nu stabilește termen de răspuns, dacă avizul e obligatoriu sau ce sancțiune există dacă nu e cerut, lăsând deschisă portița ocolirii.",
+      "article": "art. unic din OUG nr. 75/2025 (art. 9 alin. (4²) din Legea nr. 346/2004)",
+      "quote": "Inițiatorul actului normativ cu impact asupra întreprinderilor mici și mijlocii sau asupra mediului de afaceri are obligația de a solicita avizul autorității publice centrale cu atribuții în domeniul întreprinderilor mici și mijlocii",
+      "weight": 2
+    },
+    {
+      "text": "Motivarea menționează doar avizul Consiliului Legislativ, nu și consultarea Consiliului Economic și Social, deși legea vizează mediul de afaceri, iar urgența OUG invocă un termen PNRR cunoscut din timp.",
+      "article": "preambulul OUG nr. 75/2025",
+      "quote": "În considerarea faptului că aceste elemente vizează interesul public general și constituie situații extraordinare a căror reglementare nu poate fi amânată",
+      "weight": 2
+    },
+    {
+      "text": "Obligația vizează doar actele adoptate de Guvern, lăsând pe dinafară inițiativele parlamentare, ordinele de ministru și hotărârile locale, și se suprapune parțial cu analiza GEIEAN deja cerută de lege.",
+      "article": "art. unic din OUG nr. 75/2025 (art. 9 alin. (4²) din Legea nr. 346/2004)",
       "quote": "are obligația de a solicita avizul autorității publice centrale cu atribuții în domeniul întreprinderilor mici și mijlocii sau a mediului de afaceri",
-      "weight": 3
-    },
-    {
-      "text": "Nu există termen pentru emiterea avizului și nicio consecință dacă inițiatorul nu îl cere. Regula poate fi ignorată fără urmări.",
-      "article": "art. unic din OUG 75/2025 (art. 9 alin. (4²) din Legea 346/2004)",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Preambulul spune că problema este omiterea Testului IMM, dar noul text nu pomenește testul și nu explică legătura cu avizul GEIEAN deja existent. Pot apărea două avize suprapuse.",
-      "article": "preambulul OUG 75/2025 și art. 9 alin. (4²)",
-      "quote": "Procedurile accelerate din practica recentă au determinat omiterea aplicării Testului IMM pentru anumite proiecte de acte normative",
-      "weight": 2
-    },
-    {
-      "text": "Nu se spune cine decide dacă un act are „impact asupra mediului de afaceri”. Inițiatorul își poate declara singur actul fără impact și scapă de obligație.",
-      "article": "art. unic din OUG 75/2025 (art. 9 alin. (4²) din Legea 346/2004)",
-      "quote": "Inițiatorul actului normativ cu impact asupra întreprinderilor mici și mijlocii sau asupra mediului de afaceri",
-      "weight": 2
-    },
-    {
-      "text": "Guvernul repară o problemă cauzată de procedurile grăbite tot printr-o ordonanță de urgență, motivată în principal de termenul PNRR. Urgența reală pentru o regulă de procedură e discutabilă.",
-      "article": "preambulul OUG 75/2025",
-      "quote": "fiind necesară o intervenție legislativă imediată pentru corectarea acestei situații",
+      "lawQuote": "Principalele proiecte de acte normative cu impact asupra mediului de afaceri vor fi supuse de inițiatori, înainte de a fi transmise spre avizare, analizei Grupului pentru evaluarea impactului economic al actelor normative asupra întreprinderilor mici și mijlocii.",
       "weight": 1
     },
     {
-      "text": "Regula pare să se aplice doar actelor adoptate de Guvern. Ordinele miniștrilor sau ANAF și inițiativele parlamentarilor, care pot împovăra firmele, rămân în afara ei.",
-      "article": "art. unic din OUG 75/2025 (art. 9 alin. (4²) din Legea 346/2004)",
-      "quote": "sau a mediului de afaceri, anterior adoptării acestuia de către",
-      "weight": 1
-    },
-    {
-      "text": "În textul primit, noul alineat se oprește la „de către”, fără să se încheie fraza. Formularea completă trebuie verificată în Monitorul Oficial.",
-      "article": "art. unic din OUG 75/2025 (art. 9 alin. (4²) din Legea 346/2004)",
-      "quote": null,
+      "text": "Redactare neglijentă: ordonanța are dezacorduri gramaticale, la finalul alin. (4²) din proiect lipsește cuvântul „Guvern”, iar motivarea afirmă contradictoriu că nu se introduc obligații noi.",
+      "article": "preambul și art. unic din OUG nr. 75/2025",
+      "quote": "Importanța creării unui cadru favorabil de realizare a unei creșteri economice inteligente, sustenabile și inclusiv, bazate pe digitalizare, dezvoltare durabilă, inovare și pregătire antreprenorială",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "În art. 9 alin. (4²), înlocuiți „a solicita” cu „a obține” avizul, stabiliți un termen de emitere, legați avizul explicit de efectuarea Testului IMM și prevedeți că lipsa lui blochează adoptarea actului.",
+    "text": "Modificarea art. 9 alin. (4²) în Parlament pentru a stabili criterii clare de impact, termen de răspuns, efecte în lipsa avizului și aplicarea și la ordinele de ministru.",
     "removes": [
       0,
-      1,
       2
     ],
     "levelAfter": "green",
     "scoreAfter": 1
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

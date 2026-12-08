@@ -1,78 +1,69 @@
 {
   "slug": "plx-385-2026",
   "billId": "PL-x 385/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-03T08:00:40.157Z",
-  "inputHash": "46468610494a",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-02T15:35:16.553Z",
+  "inputHash": "09f89689957f",
   "riskScore": 2.3,
-  "summary": "O lege utilă și cu risc mic, dar incompletă: dă o opțiune nouă fermierilor fără să spună cum se face concret transformarea în cooperativă.",
+  "input": {
+    "textChars": 1036,
+    "memoChars": 3947,
+    "baseline": {
+      "file": "data/baseline/plx-385-2026.json",
+      "key": "db6291f9e0af0c5d",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O idee utilă care extinde opțiunile fermierilor, dar scrisă incomplet: lasă necorelată toată procedura de transformare.",
   "good": [
     {
-      "text": "Societățile agricole pot deveni cooperative agricole, nu doar firme obișnuite (SRL, SA). Fermierii asociați primesc o formă de organizare apropiată de cea pe care o au deja.",
-      "article": "art. unic (art. 4¹ alin. (1))",
-      "quote": "sau în cooperative agricole cu respectarea Legii cooperației agricole nr.566/2004, cu modificările și completările ulterioare",
+      "text": "Pe lângă transformarea deja permisă în societăți după Legea 31/1990, societățile agricole primesc opțiunea de a se transforma în cooperative agricole, accesând organizarea și sprijinul dedicat acestora.",
+      "article": "art. unic",
+      "quote": "Societățile agricole se pot transforma, în condițiile prezentei legi, în societăți cu respectarea dispozițiilor Legii nr.31/1990, republicată, cu modificările și completările ulterioare, sau în cooperative agricole cu respectarea Legii cooperației agricole nr.566/2004",
+      "lawQuote": "Societățile agricole se pot reorganiza prin transformare, în condițiile prezentei legi, în una dintre formele societare prevăzute și reglementate de Legea societăților nr. 31/1990",
       "weight": 3
     },
     {
-      "text": "Transformarea e o posibilitate, nu o obligație. Nicio societate agricolă nu e forțată să se schimbe, iar varianta de a deveni SRL sau SA rămâne valabilă.",
-      "article": "art. unic (art. 4¹ alin. (1))",
-      "quote": "Societățile agricole se pot transforma, în condițiile prezentei legi, în societăți cu respectarea dispozițiilor Legii nr.31/1990",
-      "weight": 2
-    },
-    {
-      "text": "Cooperativa rezultată trebuie să respecte legea cooperației (de exemplu numărul minim de membri). Transformarea nu poate fi folosită ca scurtătură peste aceste reguli.",
-      "article": "art. unic (art. 4¹ alin. (1))",
-      "quote": "în cooperative agricole cu respectarea Legii cooperației agricole nr.566/2004",
-      "weight": 2
-    },
-    {
-      "text": "Trecerea se face prin transformare, nu prin desființare și reînființare, deci ar putea păstra activitatea și istoricul. Textul nu garantează însă explicit contractele și terenurile.",
-      "article": "art. unic (art. 4¹ alin. (1))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Nu introduce taxe, amenzi sau cheltuieli noi de la buget.",
+      "text": "Transformarea rămâne strict voluntară („se pot transforma”) și nu creează scurtături: societățile agricole trebuie să respecte toate condițiile legale din Legea cooperației agricole nr. 566/2004.",
       "article": "art. unic",
-      "quote": null,
-      "weight": 1
+      "quote": "sau în cooperative agricole cu respectarea Legii cooperației agricole nr.566/2004, cu modificările și completările ulterioare.",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Trimite la „condițiile prezentei legi”, dar restul legii descrie doar transformarea în SRL sau SA. Pentru cooperative nu e clar ce procedură se aplică, așa că pot apărea interpretări diferite.",
-      "article": "art. unic (art. 4¹ alin. (1))",
-      "quote": "Societățile agricole se pot transforma, în condițiile prezentei legi",
+      "text": "Restul articolului (alin. 2-5) nu e modificat: procedura la judecătorie, actele cerute și dreptul de preferință pe 5 ani rămân scrise doar pentru societăți după Legea 31/1990, riscând blocaje sau practici neunitare.",
+      "article": "art. unic (raportat la art. 4¹ alin. (2)-(5) din Legea nr. 36/1991)",
+      "quote": "sau în cooperative agricole cu respectarea Legii cooperației agricole nr.566/2004, cu modificările și completările ulterioare.",
+      "lawQuote": "Cererea având ca obiect transformarea societății agricole în societate, înmatricularea în registrul comerțului și radierea din registrul societăților agricole",
       "weight": 3
     },
     {
-      "text": "Nu spune câți asociați trebuie să fie de acord, ce se întâmplă cu cei care se opun, cum ies și cum li se evaluează și plătește partea. Minoritarii pot fi dezavantajați.",
+      "text": "Dispare expresia „reorganiza prin” din legea în vigoare („se pot reorganiza prin transformare” devine „se pot transforma”), slăbind legătura cu reorganizarea din Codul civil privind preluarea automată a arendelor și subvențiilor.",
       "article": "art. unic",
-      "quote": null,
-      "weight": 3
-    },
-    {
-      "text": "Nu clarifică soarta terenurilor aduse de asociați în folosință și a contractelor de arendă la trecerea în cooperativă. Proprietarii de teren pot rămâne în incertitudine.",
-      "article": "art. unic",
-      "quote": null,
+      "quote": "Societățile agricole se pot transforma, în condițiile prezentei legi, în societăți cu respectarea dispozițiilor Legii nr.31/1990",
+      "lawQuote": "Societățile agricole se pot reorganiza prin transformare, în condițiile prezentei legi, în una dintre formele societare prevăzute și reglementate de Legea societăților nr. 31/1990",
       "weight": 2
     },
     {
-      "text": "Nu spune cine verifică, la înregistrare, că societatea care se transformă respectă regulile cooperativei (aderare liberă, vot egal). Se pot crea cooperative doar formal, pentru facilități și fonduri.",
+      "text": "Lipsesc reguli de tranziție pentru transformarea în cooperativă: nu se clarifică conversia părților sociale, retragerea asociaților care se opun, verificarea condițiilor de membru sau accesul la facilitățile fiscale.",
       "article": "art. unic",
-      "quote": null,
+      "quote": "sau în cooperative agricole cu respectarea Legii cooperației agricole nr.566/2004, cu modificările și completările ulterioare.",
       "weight": 2
     },
     {
-      "text": "Expunerea de motive invocă facilități fiscale și fonduri europene, dar nu are studiu de impact și nicio cifră despre câte societăți ar fi interesate sau ce costă.",
-      "article": "expunerea de motive",
-      "quote": null,
+      "text": "Scăpări tehnice: formularea pentru firme devine mai vagă („în societăți” față de „formele societare prevăzute de Legea 31/1990”), iar art. 4¹ alin. (3) rămâne cu trimiterea la Legea nr. 26/1990, deja abrogată.",
+      "article": "art. unic (raportat la art. 4¹ alin. (3) din Legea nr. 36/1991)",
+      "quote": "în societăți cu respectarea dispozițiilor Legii nr.31/1990, republicată, cu modificările și completările ulterioare",
+      "lawQuote": "prevăzute de Legea nr. 31/1990, republicată, cu modificările și completările ulterioare, și de Legea nr. 26/1990 privind registrul comerțului, republicată, cu modificările și completările ulterioare",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Completarea articolului cu reguli clare pentru transformarea în cooperativă: majoritatea de vot, drepturile asociaților care se opun, evaluarea părților, soarta terenurilor și autoritatea care verifică înregistrarea.",
+    "text": "Ar trebui păstrată expresia „reorganiza prin”, actualizate alin. (2)-(5) ale art. 4¹ pentru cooperative și legea actuală a registrului comerțului și adăugate reguli clare de tranziție pentru asociați și părțile sociale.",
     "removes": [
       0,
       1,
@@ -80,10 +71,12 @@
       3
     ],
     "levelAfter": "green",
-    "scoreAfter": 1
+    "scoreAfter": 0.8
   },
   "quotes": {
-    "checked": 4,
-    "verified": 4
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

@@ -1,7 +1,7 @@
 {
   "slug": "plx-502-2026",
   "billId": "PL-x 502/2026",
-  "updatedAt": "2026-11-11T14:11:22.612Z",
+  "updatedAt": "2026-11-27T10:22:34.715Z",
   "plan": [
     "initiator",
     "senat",
@@ -13,45 +13,51 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L415FG.PDF",
       "source": "senat.ro",
-      "riskScore": 7,
+      "riskScore": 7.7,
       "riskLevel": "red",
-      "plainTitle": "Pesta porcină: mistreți vânați în masă, teste la carnea adusă din afară și camioane confiscate",
-      "summaryTlDr": "Scopul e legitim și urgent: pesta porcină a blocat sectorul, iar Comisia Europeană taie din cofinanțare. Legea lasă însă pe seama unor ordine ale ANSVSA restricții nedefinite pe raze de 10 km. Mai face din refuzul unui control și din transportul a 6 porci fără acte infracțiuni, permite confiscarea automată a vehiculului și riscă un conflict cu piața unică prin testarea mărfurilor din alte state membre.",
+      "plainTitle": "Pesta porcină: vânătoare totală de mistreți, transporturi pedepsite penal și despăgubiri plafonate la 5 porci",
+      "summaryTlDr": "Problema e reală și gravă, iar unele măsuri sunt utile: stimulente mai mari pentru mistreții găsiți morți, bani pentru veterinari, vânătoare dispusă în jurul focarelor. Dar proiectul taie despăgubirile pentru porcii uciși din ordinul statului peste 5 capete în gospodărie. Face infracțiuni din transport și din refuzul controlului, într-un text care le numește în același timp contravenții. Iar ANSVSA primește prin ordin puteri fără limite clare.",
       "scores": {
         "agy": 8,
-        "claude": 6,
-        "codex": 7
-      }
+        "claude": 7,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/500/00/2/se578.pdf",
       "source": "cdep.ro",
-      "riskScore": 7,
+      "riskScore": 7.7,
       "riskLevel": "red",
-      "plainTitle": "Pesta porcină: vânătoare totală de mistreți, testarea cărnii din import, închisoare și confiscarea mașinii pentru transporturi ilegale de porci",
-      "summaryTlDr": "Scopul sanitar este real și urgent, iar unele măsuri sunt utile (stimulente pentru raportarea mistreților morți, finanțare din Fondul de rezervă). Legea are însă și probleme serioase: aceeași faptă este pedepsită de două ori, poate fi confiscat vehiculul unui terț, iar ANSVSA primește prin ordin puteri largi și vag definite, inclusiv asupra comerțului intra-UE.",
+      "plainTitle": "Pesta porcină: vânătoare totală de mistreți, controale cu poliția acasă și despăgubiri plafonate pentru micii crescători",
+      "summaryTlDr": "Răspunde unei crize reale și presiunii Comisiei Europene și dă mai mulți bani pentru supravegherea mistreților. Costul cade însă aproape tot pe gospodării și fermele mici: despăgubiri plafonate la 5, respectiv 50 de porci, vânzări limitate la circumscripție și închisoare pentru refuzul controlului, iar mai multe texte sunt neclare sau se contrazic.",
       "scores": {
-        "agy": 7,
-        "claude": 6,
+        "agy": 8,
+        "claude": 7,
         "codex": 8
-      }
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?cd502_26--cuanexe--.pdf",
       "source": "cdep.ro",
-      "riskScore": 6.3,
-      "riskLevel": "yellow",
-      "plainTitle": "Pesta porcină: toți mistreții împușcați pe o rază de 20 km, porci mutați doar local și închisoare pentru cine refuză controlul",
-      "summaryTlDr": "Scopul e legitim și presant: PPA a devastat sectorul, iar Comisia Europeană taie bani. Totuși, legea lasă ANSVSA să stabilească prin ordin măsuri fără limite, incriminează direct neacordarea accesului la control și permite testări la mărfurile din UE greu de împăcat cu piața unică, iar costurile cad mai ales pe crescătorii mici, nu pe marile ferme.",
+      "riskScore": 7.3,
+      "riskLevel": "red",
+      "plainTitle": "Pesta porcină: vânătoare totală de mistreți, testări la import, confiscări și despăgubiri plafonate pentru porcii din gospodării",
+      "summaryTlDr": "Scopul este legitim: pesta porcină africană e o problemă reală, iar mai multe măsuri sunt utile, cum ar fi stimulentele mai mari pentru mistreții raportați, competențele clare de control și valorificarea bunurilor confiscate. Textul vine însă la pachet cu trei capcane serioase. Despăgubirile pentru porcii uciși din ordinul statului sunt plafonate la 5 capete în gospodării. Refuzul accesului la control devine infracțiune. ANSVSA poate impune testări pe mărfurile din comerțul intra-UE, ceea ce intră în conflict cu piața unică.",
       "scores": {
         "agy": 7,
-        "claude": 6,
-        "codex": 6
-      }
+        "claude": 7,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
     }
   ],
   "changes": [
@@ -59,97 +65,112 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat fondul textului inițial; s-au corectat doar greșeli de redactare",
-      "summary": "Senatul a adoptat proiectul aproape cuvânt cu cuvânt: s-au corectat greșeli de scriere și trimiteri, iar tabelul cu mișcarea porcilor a fost mutat într-o anexă. Riscurile rămân: vânătoarea tuturor mistreților pe 20 km, zona de 10 km din jurul fermelor și confiscarea automată a vehiculelor.",
+      "headline": "Senatul a adoptat textul inițiatorului fără schimbări de fond, doar cu corecturi de redactare",
+      "summary": "Forma adoptată de Senat păstrează neschimbate despăgubirile plafonate la 5 și 50 de porci, refuzul controlului ca infracțiune și confiscările. Diferențele față de forma inițiatorului sunt doar corecturi de redactare și o renumerotare.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Recoltarea tuturor mistreților pe 20 km poate dispersa boala, contrar recomandărilor EFSA",
-            "major": true,
-            "article": "art. 13¹"
-          },
-          {
-            "text": "Gestionarii fondurilor cinegetice răspund penal sau contravențional, fără faptă și sancțiune definite",
-            "major": true,
-            "article": "art. 13¹ alin. (3)"
-          },
-          {
-            "text": "Zonă de 10 km în jurul fermelor autorizate, cu măsuri nelimitate prin ordin ANSVSA",
-            "major": true,
-            "article": "art. 10¹"
-          },
-          {
-            "text": "Fermele mici vând porci vii doar în circumscripție; altfel testare individuală, cost nereglementat",
-            "major": true,
-            "article": "art. 10²"
-          },
-          {
-            "text": "Testarea PPA prin ordin lovește importurile și marfa din UE, mai puțin producția internă",
-            "major": true,
-            "article": "art. 27¹ alin. (2)"
-          },
-          {
-            "text": "Transportul neregulamentar e pedepsit simultan ca infracțiune și ca contravenție",
-            "major": true,
-            "article": "art. 33 alin. (1¹) și (4)"
-          },
-          {
-            "text": "Vehiculul se confiscă automat la orice neregulă, fără protecție pentru proprietarul de bună-credință",
-            "major": true,
-            "article": "art. 33 alin. (4)"
-          },
-          {
-            "text": "Despăgubirile pentru porcii uciși, plafonate la 5 capete în gospodării, 50 la fermele mici",
+            "text": "Despăgubiri doar pentru 5 porci în gospodării și 50 în fermele înregistrate",
             "major": true,
             "article": "anexa nr. 5, art. 1¹"
           },
           {
-            "text": "Trimiterea la «art.3 alin.(1) lit. 1)» pare eroare materială pentru lit. l)",
-            "major": false,
-            "article": "art. 10², anexa nr. 5, art. 1¹"
+            "text": "Refuzul accesului în curte sau fermă devine infracțiune, cu închisoare până la 6 luni",
+            "major": true,
+            "article": "art. 10 alin. (1) lit. g), art. 33 alin. (1¹)"
           },
           {
-            "text": "Text trunchiat la finanțarea stimulentelor: «în situația aplicării» nu spune a cărei măsuri",
+            "text": "Poliția și jandarmeria pot controla gospodăriile pentru toată legislația sanitar-veterinară",
+            "major": true,
+            "article": "art. 21 alin. (2) lit. i), art. 33 alin. (6)"
+          },
+          {
+            "text": "Aceeași faptă e și infracțiune, și contravenție cu amendă și confiscare",
+            "major": true,
+            "article": "art. 33 alin. (1¹), (4) și (7)"
+          },
+          {
+            "text": "Porcii și mașina se confiscă și cu acte, dacă nu provin din fermă comercială",
+            "major": true,
+            "article": "art. 33 alin. (4)"
+          },
+          {
+            "text": "Sub 6 porci fără acte doar 500 lei; la 6, dosar penal și confiscare",
+            "major": true,
+            "article": "art. 33 alin. (4¹)"
+          },
+          {
+            "text": "Fermele asociative și înregistrate mută porci vii doar în circumscripție sau cu teste individuale",
+            "major": true,
+            "article": "art. 10²"
+          },
+          {
+            "text": "Măsurile din zona de 10 km sunt lăsate integral pe seama unui ordin ANSVSA",
+            "major": false,
+            "article": "art. 10¹ alin. (2)"
+          },
+          {
+            "text": "Gestionarii fondurilor de vânătoare răspund „contravențional sau penal”, fără sancțiune precisă",
+            "major": false,
+            "article": "art. 13¹ alin. (3)"
+          },
+          {
+            "text": "Frază neterminată la finanțarea stimulentelor pentru mistreți: „în situația aplicării”",
             "major": false,
             "article": "art. 14 alin. (3)"
           }
         ],
         "good": [
           {
-            "text": "Stimulente de 150–300 euro pentru mistreții găsiți morți sau împușcați și testați",
+            "text": "Stimulente de 300 sau 150 euro pentru mistreții găsiți morți sau bolnavi și testați",
             "major": true,
-            "article": "art. 13 alin. (1), art. 14"
+            "article": "art. 13 alin. (1)"
           },
           {
-            "text": "Sub 6 porci transportați neregulamentar: amendă de 500 lei, fără confiscarea vehiculului",
+            "text": "Gestionarii fondurilor cinegetice primesc bani pentru mistreții testați și combustibil de patrulare",
             "major": true,
-            "article": "art. 33 alin. (4¹)"
+            "article": "art. 14 alin. (1)"
           },
           {
-            "text": "Ordinul de testare PPA trebuie să precizeze produsele, laboratoarele și durata măsurii",
-            "major": false,
-            "article": "art. 27¹ alin. (3)"
+            "text": "Vânarea mistreților pe 20 km în jurul unui focar, plătită din fondul de rezervă",
+            "major": true,
+            "article": "art. 13¹, art. 14 alin. (5)"
           },
           {
-            "text": "Măsurile din focare și plata veterinarilor, finanțate din Fondul de rezervă al Guvernului",
-            "major": false,
-            "article": "art. 6 alin. (2), art. 14 alin. (5)"
+            "text": "Medicii veterinari împuterniciți în focare sunt plătiți din fondul de rezervă al Guvernului",
+            "major": true,
+            "article": "art. 6 alin. (2)"
           },
           {
-            "text": "Porcii pot fi duși oricând la sacrificare imediată, fără limita circumscripției",
+            "text": "Testarea porcilor și cărnii aduse din afară poate deveni obligatorie la risc major",
+            "major": true,
+            "article": "art. 27¹"
+          },
+          {
+            "text": "Despăgubire integrală pentru fermele autorizate, la preț de referință actualizat trimestrial",
+            "major": true,
+            "article": "anexa nr. 5, art. 1 pct. 1 și art. 1¹ lit. c)"
+          },
+          {
+            "text": "Mutarea la abator pentru sacrificare imediată rămâne permisă fără limita circumscripției",
             "major": false,
             "article": "art. 10² alin. (3)"
           },
           {
-            "text": "Asociațiile țin registre de comercializare, pentru transparența vânzărilor",
+            "text": "Bunurile confiscate se valorifică după procedura legală pentru bunurile statului",
             "major": false,
-            "article": "art. 10 alin. (3)"
+            "article": "art. 29 lit. e)"
           },
           {
-            "text": "Autoritatea informează crescătorii și face parteneriate pentru valorificarea porcilor vii",
+            "text": "ANSVSA informează crescătorii despre pesta porcină și biosecuritate",
             "major": false,
-            "article": "art. 21 alin. (2)"
+            "article": "art. 20 lit. b), art. 21 alin. (2) lit. ș)"
+          },
+          {
+            "text": "ANSVSA poate încheia parteneriate pentru valorificarea porcilor vii",
+            "major": false,
+            "article": "art. 21 alin. (2) lit. ț)"
           }
         ],
         "partial": false
@@ -161,18 +182,24 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:08:42.678Z"
+      "basis": {
+        "a": "e2643c25efcce659",
+        "b": "f2cbf38188faab5a",
+        "findings": "f335e39695b231bf",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:48:46.115Z"
     },
     {
       "from": "senat",
       "to": "camera",
       "direction": "mai_putin_riscant",
-      "headline": "Transportul de porci cu nereguli nu mai e infracțiune; rămân amenda și confiscarea",
-      "summary": "Acum transportul a 6 sau mai mulți porci cu nereguli nu mai e și infracțiune, rămân amenda și confiscarea; la sub 6 porci amenda e 300–500 lei, nu fix 500. În schimb, combustibilul pentru patrule se dă pe fond de vânătoare, nu la 1.000 ha.",
+      "headline": "Transportul a 6 sau mai mulți porci fără acte nu mai e infracțiune, rămân amenda și confiscarea",
+      "summary": "Acum, transportul a 6 sau mai mulți porci fără acte sau contrar anexei 3 nu mai e pedepsit cu închisoare, ci doar cu amendă și confiscarea mașinii. Rămân însă infracțiunea pentru refuzul controlului și plafonul despăgubirilor la 5 și 50 de porci.",
       "changes": [
         {
-          "title": "Transportul de porci cu nereguli nu mai e infracțiune",
-          "text": "Art. 33 alin. (1¹) nu mai face infracțiune din faptele de la alin. (4); rămân amenda de 10.000–15.000 lei și confiscarea. Dispare cumulul penal-contravențional; nepermiterea accesului la control rămâne infracțiune.",
+          "title": "Transportul ilegal de porci nu mai e infracțiune",
+          "text": "Art. 33 alin. (1¹): inițial, transportul a 6 sau mai mulți porci fără acte sau contrar anexei 3 era și infracțiune, cu închisoare. Acum doar refuzul controlului e infracțiune; rămân amenda și confiscarea.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 33 alin. (1¹)",
@@ -182,20 +209,20 @@
           "afterAbsent": false
         },
         {
-          "title": "Amendă de 300–500 lei pentru sub 6 porci",
-          "text": "Art. 33 alin. (4¹): la transportul a mai puțin de 6 porcine cu nereguli, amenda nu mai e fixă, de 500 lei, ci între 300 și 500 lei.",
+          "title": "Amendă mai mică pentru transporturi de sub 6 porci",
+          "text": "Art. 33 alin. (4¹): pentru transporturi cu mai puțin de 6 porci fără acte, amenda fixă de 500 lei devine o amendă între 300 și 500 lei. Rămâne tentația de a împărți transporturile în loturi de 5.",
           "effect": "mai_bine",
           "major": true,
           "article": "art. 33 alin. (4¹)",
-          "before": "prevederile anexei nr.3, deținătorul se sancționează cu amendă de 500 lei.",
-          "after": "prevederile anexei nr. 3, deținătorul se sancționează cu amendă de la 300 lei până la 500 lei.",
+          "before": "deținătorul se sancționează cu amendă de 500 lei.",
+          "after": "deținătorul se sancționează cu amendă de la 300 lei până la 500 lei.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Combustibil pentru patrule: pe fond, nu la 1.000 ha",
-          "text": "Art. 14 alin. (1) lit. d): gestionarii primesc 100 litri de combustibil lunar pe fond cinegetic, indiferent de suprafață, nu la fiecare 1.000 ha; fondurile peste 1.000 ha primesc mai puțin.",
-          "effect": "mai_rau",
+          "title": "Combustibil pentru patrule: pe fond, nu pe 1.000 ha",
+          "text": "Art. 14 alin. (1) lit. d): suma lunară pentru patrularea după mistreți morți se dă pentru 100 de litri de combustibil pe fond cinegetic, indiferent de suprafață, nu pe fiecare 1.000 ha.",
+          "effect": "neutru",
           "major": true,
           "article": "art. 14 alin. (1) lit. d)",
           "before": "d) suma echivalentă pentru 100 litri combustibil/1.000 ha, lunar, pentru efectuarea patrulărilor în vederea depistării cadavrelor de mistreți.",
@@ -204,8 +231,8 @@
           "afterAbsent": false
         },
         {
-          "title": "Testarea pentru pesta porcină, doar în laboratoare acreditate",
-          "text": "Regulile de testare trec din art. 27¹ în art. 21 alin. (3)–(5); ordinul ANSVSA trebuie să numească laboratoare acreditate, nu doar „acceptate”.",
+          "title": "Testele de pestă, doar în laboratoare acreditate",
+          "text": "Art. 21 alin. (5) lit. d), fost art. 27¹: ordinul ANSVSA care impune testarea pentru pestă stabilește laboratoarele acreditate, nu doar unele acceptate.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. 21 alin. (5) lit. d)",
@@ -215,19 +242,19 @@
           "afterAbsent": false
         },
         {
-          "title": "ANSVSA poate cere oricând convocarea comitetului de urgență",
-          "text": "Art. 21 alin. (2) lit. j) și p): ANSVSA cere întrunirea Comitetului Național pentru Situații de Urgență lunar și ori de câte ori e nevoie, inclusiv în ședință extraordinară.",
-          "effect": "neutru",
+          "title": "ANSVSA poate cere oricând ședințe de urgență",
+          "text": "Art. 21 alin. (2) lit. j) și p): ANSVSA cere întrunirea Comitetului Național pentru Situații de Urgență lunar și ori de câte ori e nevoie, iar la schimbarea situației poate cere ședințe extraordinare.",
+          "effect": "mai_bine",
           "major": false,
           "article": "art. 21 alin. (2) lit. j), p)",
-          "before": "j) solicită, inclusiv lunar, în situația creșterii gradului de risc cu privire la pesta porcină africană, boală cu declarare obligatorie, întrunirea Comitetului Național pentru Situații Speciale de Urgență, în vederea convocării CNCB;",
-          "after": "j) solicită, lunar și ori de câte ori situația impune, în cazul creșterii gradului de risc cu privire la pesta porcină africană, boală cu declarare obligatorie, întrunirea Comitetului Național pentru Situații de Urgență, în vederea convocării CNCB;",
+          "before": "solicită, inclusiv lunar, în situația creșterii gradului de risc cu privire la pesta porcină africană, boală cu declarare obligatorie, întrunirea Comitetului Național pentru Situații Speciale de Urgență",
+          "after": "solicită, lunar și ori de câte ori situația impune, în cazul creșterii gradului de risc cu privire la pesta porcină africană, boală cu declarare obligatorie, întrunirea Comitetului Național pentru Situații de Urgență",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Vânarea mistreților trece înaintea actelor anuale de vânătoare",
-          "text": "Art. 13¹ alin. (2): măsurile CLCB au prioritate față de actele administrative anuale emise în baza Legii nr. 407/2006, nu față de „planurile de gestionare cinegetică”. Obligația rămâne aceeași.",
+          "title": "Vânătoarea dispusă de CLCB primează față de actele anuale",
+          "text": "Art. 13¹ alin. (2): recoltarea mistreților dispusă de CLCB are prioritate față de actele administrative anuale emise în baza Legii nr. 407/2006, nu față de planurile de gestionare cinegetică.",
           "effect": "neutru",
           "major": false,
           "article": "art. 13¹ alin. (2)",
@@ -240,121 +267,131 @@
       "remaining": {
         "problems": [
           {
-            "text": "Vânarea întregului efectiv de mistreți pe 20 km în 30 de zile, greu realizabilă",
-            "major": true,
-            "article": "art. 13¹ alin. (1)"
-          },
-          {
-            "text": "Gestionarii răspund „contravențional sau penal”, fără ca fapta să fie definită",
-            "major": true,
-            "article": "art. 13¹ alin. (3)"
-          },
-          {
-            "text": "Nepermiterea accesului la control e direct infracțiune, fără treaptă contravențională",
-            "major": true,
-            "article": "art. 33 alin. (1¹)"
-          },
-          {
-            "text": "Confiscarea automată a vehiculului, fără excepție pentru bună-credință sau proporționalitate",
-            "major": true,
-            "article": "art. 33 alin. (4)"
-          },
-          {
-            "text": "Zonă permanentă de 10 km în jurul fermelor, cu măsuri stabilite doar prin ordin",
-            "major": true,
-            "article": "art. 10¹"
-          },
-          {
-            "text": "În afara circumscripției, porcii se mută doar cu teste individuale, plătitor nestabilit",
-            "major": true,
-            "article": "art. 10² alin. (2)"
-          },
-          {
-            "text": "Testare prin ordin și pentru producția internă, „în situații justificate”, nedefinite",
-            "major": true,
-            "article": "art. 21 alin. (4)"
-          },
-          {
-            "text": "Despăgubiri limitate la 5 porci în exploatațiile noncomerciale, 50 în cele înregistrate",
+            "text": "Despăgubiri doar pentru 5 porci în gospodării și 50 în fermele asociative sau înregistrate",
             "major": true,
             "article": "anexa nr. 5 art. 1¹"
           },
           {
-            "text": "Combustibil pentru patrule fix pe fond cinegetic, indiferent de suprafață",
+            "text": "Plafonul despăgubirilor încurajează ascunderea bolii și vânzarea porcilor bolnavi",
             "major": true,
-            "article": "art. 14 alin. (1) lit. d)"
+            "article": "anexa nr. 5 art. 1¹"
           },
           {
-            "text": "Trimitere greșită la „lit. 1)” în loc de lit. l)",
-            "major": false,
-            "article": "art. 10² alin. (1)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Transportul de porci cu nereguli nu mai e și infracțiune",
+            "text": "Refuzul accesului inspectorilor, chiar în curtea casei, se pedepsește cu închisoare",
             "major": true,
-            "article": "art. 33 alin. (1¹)"
+            "article": "art. 10 alin. (1) lit. g), art. 33 alin. (1¹)"
           },
           {
-            "text": "Amendă între 300 și 500 lei pentru transporturi sub 6 porci",
+            "text": "Controlul acoperă toată legislația sanitar-veterinară; poliția constată orice contravenție din lege",
+            "major": true,
+            "article": "art. 21 alin. (2) lit. i), art. 33 alin. (6)"
+          },
+          {
+            "text": "Confiscarea mașinii și amenda mare se aplică și transporturilor cu acte, contrar anexei 3",
+            "major": true,
+            "article": "art. 33 alin. (4)"
+          },
+          {
+            "text": "Mașina se confiscă fără protecție pentru proprietarul de bună-credință, de exemplu leasing",
+            "major": true,
+            "article": "art. 33 alin. (4)"
+          },
+          {
+            "text": "Anexa 3, care arată ce mișcări de porci sunt permise, e greu de citit",
+            "major": true,
+            "article": "anexa nr. 3"
+          },
+          {
+            "text": "Sub 6 porci doar amendă de 300–500 lei, deci transporturile pot fi împărțite",
             "major": true,
             "article": "art. 33 alin. (4¹)"
           },
           {
-            "text": "Stimulent de 300 sau 150 euro pentru fiecare mistreț mort testat și neutralizat",
+            "text": "Recoltarea tuturor mistreților pe 20 km în 30 de zile, greu realizabilă și riscantă",
             "major": true,
-            "article": "art. 13 alin. (1)"
+            "article": "art. 13¹ alin. (1)"
           },
           {
-            "text": "Gestionarii primesc 150–300 euro pentru fiecare mistreț împușcat și testat",
+            "text": "Sancțiune vagă pentru gestionari: «contravențional sau penal, după caz», fără faptă precisă",
             "major": true,
-            "article": "art. 14 alin. (1)"
+            "article": "art. 13¹ alin. (3)"
           },
           {
-            "text": "Măsurile CLCB și vânarea în focare, plătite din Fondul de rezervă al Guvernului",
+            "text": "Măsurile suplimentare din zona de 10 km, stabilite doar prin ordin ANSVSA",
+            "major": false,
+            "article": "art. 10¹ alin. (2)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Transportul de porci fără acte se sancționează contravențional, fără închisoare",
             "major": true,
-            "article": "art. 6 alin. (2); art. 14 alin. (5)"
+            "article": "art. 33 alin. (1¹), (4)"
           },
           {
-            "text": "Transportul la abator pentru sacrificare imediată rămâne permis",
-            "major": true,
-            "article": "art. 10² alin. (3)"
-          },
-          {
-            "text": "Despăgubire integrală pentru porcii uciși din fermele autorizate sanitar-veterinar",
+            "text": "Fermele autorizate sanitar-veterinar primesc despăgubire integrală pentru porcii uciși",
             "major": true,
             "article": "anexa nr. 5 art. 1¹ lit. c)"
           },
           {
-            "text": "Despăgubiri la preț de referință stabilit trimestrial, după prețul pieței",
+            "text": "Despăgubirea se plătește și la uciderea dispusă înainte de confirmarea bolii",
             "major": true,
             "article": "anexa nr. 5 art. 1 pct. 1"
           },
           {
-            "text": "Asociațiile țin registre de comercializare, pentru transparență",
+            "text": "Stimulente de 300 sau 150 de euro pentru mistreții morți găsiți și testați",
             "major": true,
-            "article": "art. 10 alin. (3)"
+            "article": "art. 13 alin. (1)"
           },
           {
-            "text": "Ordinul de testare trebuie să precizeze produse, prelevare, laboratoare acreditate și durata",
+            "text": "Gestionarii fondurilor cinegetice primesc bani pentru mistreții testați și combustibil pentru patrule",
+            "major": true,
+            "article": "art. 14 alin. (1)"
+          },
+          {
+            "text": "ANSVSA poate cere teste în laboratoare acreditate pentru porcii și carnea aduse",
+            "major": true,
+            "article": "art. 21 alin. (3)-(5)"
+          },
+          {
+            "text": "Porcii din fermele asociative și înregistrate se mută în circumscripție sau cu testare",
+            "major": true,
+            "article": "art. 10²"
+          },
+          {
+            "text": "Măsurile CLCB și vânătoarea din jurul focarelor, plătite din Fondul de rezervă",
             "major": false,
-            "article": "art. 21 alin. (5)"
+            "article": "art. 6 alin. (2), art. 14 alin. (5)"
           },
           {
-            "text": "Instrucțiuni comune ANSVSA–MAI pentru confiscarea animalelor și vehiculelor",
+            "text": "Un ordin comun ANSVSA–MAI va stabili cum se aplică confiscările",
             "major": false,
             "article": "art. 33 alin. (7)"
           },
           {
-            "text": "ANSVSA informează crescătorii despre pesta porcină și biosecuritate",
-            "major": false,
-            "article": "art. 21 alin. (2)"
-          },
-          {
-            "text": "ANSVSA poate cere oricând convocarea comitetului pentru situații de urgență",
+            "text": "ANSVSA cere ședințe ale Comitetului pentru Situații de Urgență lunar și la nevoie",
             "major": false,
             "article": "art. 21 alin. (2) lit. j), p)"
+          },
+          {
+            "text": "Campanii de informare a crescătorilor despre pestă și biosecuritate",
+            "major": false,
+            "article": "art. 20 lit. b), art. 21 alin. (2) lit. ș)"
+          },
+          {
+            "text": "Asociațiile țin registre de comercializare, pentru transparență",
+            "major": false,
+            "article": "art. 10 alin. (3)"
+          },
+          {
+            "text": "Bunurile confiscate se valorifică după regulile OG nr. 14/2007",
+            "major": false,
+            "article": "art. 29 lit. e)"
+          },
+          {
+            "text": "ANSVSA încheie parteneriate pentru valorificarea porcilor vii",
+            "major": false,
+            "article": "art. 21 alin. (2)"
           }
         ],
         "partial": false
@@ -366,7 +403,13 @@
       },
       "model": "claude",
       "schema": 4,
-      "updatedAt": "2026-11-11T14:11:22.612Z"
+      "basis": {
+        "a": "f2cbf38188faab5a",
+        "b": "3b3328ab0473f3f6",
+        "findings": "1aafacd83d01bcc6",
+        "prompt": 4
+      },
+      "updatedAt": "2026-11-26T12:52:06.068Z"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # AVIZ
 
-## referitor la propunerea legislativă intitulată PROIECT DE LEGE privind instituirea obligativității testării antidrog a parlamentarilor și a personalului angajat în structurile Parlamentului României
+referitor la propunerea legislativă intitulată PROIECT DE LEGE privind instituirea obligativității testării antidrog a parlamentarilor și a personalului angajat în structurile Parlamentului României Biroul permanent al Senatului 1673....17.12.2026
 
 Analizând propunerea legislativă intitulată PROIECT DE LEGE privind instituirea obligativității testării antidrog a parlamentarilor și a personalului angajat în structurile Parlamentului României (b578/20.10.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5175/26.10.2026 și înregistrată la Consiliul Legislativ cu nr. D893/27.10.2026,
 
@@ -54,13 +54,13 @@ De asemenea, tot în ceea ce privește „suspendarea contractului de muncă”,
 
 Mai mult decât atât, proiectul, în ansamblul său, este susceptibil să aducă atingere dreptului fundamental la muncă, garantat de art. 41 din Constituție, întrucât instituirea obligativității testării antidrog a personalului angajat în structurile Parlamentului, în lipsa unor criterii obiective, a unor garanții procedurale adecvate și a unei evaluări individualizate, poate conduce la restrângerea nejustificată a exercitării dreptului la muncă, inclusiv prin crearea premiselor unor măsuri discriminatorii sau disproporționate, care să afecteze raporturile de muncă sau de serviciu.
 
-\* \*
+## \* \*
 
 Prin urmare, având în vedere cele de mai sus, prezenta propunere legislativă nu poate fi adoptată.
 
-PRESEINTE
+PRESEANTE
 
-Florin JORDACHE
+Florin IORDACHES
 
 București
 

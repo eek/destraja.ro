@@ -2,14 +2,41 @@
   "billId": "PL-x 229/2026",
   "slug": "plx-229-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-10T09:33:41.594Z",
+  "updatedAt": "2026-11-30T23:03:20.062Z",
+  "coverage": {
+    "method": "whole-text-v1",
+    "form": "initiator",
+    "billChars": 926,
+    "ordinanceChars": 0,
+    "memoChars": 7722,
+    "memoSupplied": 7722,
+    "marker": "SF-18890BFA"
+  },
+  "baseline": {
+    "method": "baseline-v2",
+    "file": "data/baseline/versions/plx-229-2026/initiator.json",
+    "form": "initiator",
+    "textHash": "18890bfa02e43636",
+    "fetchedAt": "2026-11-26T19:46:53.995Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 1,
+    "articlesShown": 1,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 2920,
+    "truncated": false,
+    "included": true,
+    "key": "429cd3a7bc13ec26"
+  },
   "consensus": {
-    "riskScore": 2,
+    "riskScore": 2.3,
     "riskLevel": "green",
-    "plainTitle": "Cine îl agresează pe executorul judecătoresc va fi pedepsit la fel ca pentru agresarea unui judecător, procuror sau avocat",
-    "summaryTlDr": "Este o lege penală scurtă, tehnică și în mare parte justificată. Executorii judecătorești primesc aceeași protecție penală întărită pe care o au deja magistrații și avocații. Nu există taxe, monopoluri sau poveri pentru cetățeni, iar singura slăbiciune este o formulare care putea fi mai precisă.",
-    "initiatorClaim": "Inițiatorii susțin că executarea silită face parte din actul de justiție (art. 6 CEDO, cauza Hornsby c. Grecia). Executorii sunt expuși direct la violențe în teren, așa că ar trebui protejați la fel ca judecătorii, procurorii și avocații prin infracțiunea de ultraj judiciar.",
-    "realityCheck": "Articolul unic adaugă alin. (5) la art. 279 C.pen.: alin. (1)-(3) se aplică «în mod corespunzător» și faptelor comise împotriva executorului judecătoresc aflat în exercitarea atribuțiilor sau în legătură cu acestea. Concret, limitele pedepselor pentru amenințare, lovire, vătămare și alte infracțiuni comise asupra executorului cresc cu jumătate. În regimul ultrajului comun (art. 257), creșterea ar fi fost de o treime, iar aplicarea art. 257 la executori putea fi oricum discutabilă. Formula «în mod corespunzător» lasă loc de interpretare: nu este clar dacă sunt protejați expres și membrii familiei executorului și bunurile acestora, situații prevăzute la alin. (2)-(3) pentru magistrați.",
+    "plainTitle": "Cine lovește sau amenință un executor judecătoresc e pedepsit la fel de aspru ca pentru un judecător",
+    "summaryTlDr": "Lege scurtă, rezonabilă și deja în vigoare din 6 iulie 2026. Executorii judecătorești primesc aceeași protecție penală întărită ca judecătorii, procurorii și avocații. Singurul punct slab e o formulare care, citită larg, îi poate proteja în unele situații chiar mai mult decât pe judecători.",
+    "initiatorClaim": "Inițiatorii vor ca executorii judecătorești, care pun în aplicare hotărârile instanțelor și sunt des expuși la violențe în teren, să fie protejați prin ultrajul judiciar, ca avocații. Argumentul lor este că executarea hotărârii face parte din proces, după CEDO, Hornsby c. Grecia.",
+    "realityCheck": "Articolul unic adaugă alin. (5) la art. 279 din Codul penal. Pentru orice amenințare, lovire, vătămare sau omor comis asupra unui executor aflat în exercitarea atribuțiilor sau în legătură cu ele, limitele pedepsei cresc cu jumătate și se aplică doar închisoarea, fără opțiunea amenzii. Prin trimiterea la alin. (2)-(3), majorarea acoperă și orice infracțiune comisă pentru intimidare sau răzbunare, inclusiv asupra bunurilor executorului și asupra membrilor lui de familie. Formularea adaugă însă „în legătură cu atribuțiile” lângă alin. (1), care la judecători cere ca fapta să fie comisă chiar în timpul serviciului, de unde un dubiu de interpretare.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Proprietari & Imobiliare",
@@ -17,106 +44,136 @@
       "IMM & Antreprenori"
     ],
     "senatForm": {
-      "articleRef": "Art. unic – art. 279 alin. (5) Cod penal",
-      "proposalContent": "„(5) Dispozițiile alin. (1)-(3) se aplică în mod corespunzător și faptelor comise împotriva unui executor judecătoresc aflat în exercitarea atribuțiilor de serviciu sau în legătură cu exercitarea acestora, inclusiv împotriva membrilor de familie ori bunurilor acestuia, în condițiile alin. (2) și (3).”",
-      "argumentation": "Formula „în mod corespunzător” lasă neclar dacă protecția se extinde la membrii familiei și la bunurile executorului, situații prevăzute la alin. (2)-(3). Precizarea expresă asigură previzibilitatea normei penale (art. 1 alin. 5 și art. 23 alin. 12 din Constituție) și evită practica neunitară, inclusiv în raport cu ultrajul (art. 257 C.pen.).",
-      "otherComments": "Expunerea de motive trimite eronat la art. 297 C.pen. (abuz în serviciu) în loc de art. 279. Legea fiind deja adoptată (Lege 125/2026), propunerea poate servi unei viitoare intervenții legislative sau evaluări ex-post. Recomandăm o analiză unitară a protecției altor auxiliari ai justiției (grefieri, practicieni în insolvență)."
+      "articleRef": "Art. 279 alin. (5) Cod penal (Legea 125/2026)",
+      "proposalContent": "Text pentru o modificare ulterioară: „(5) Dispozițiile alin. (1)-(3) se aplică în mod corespunzător și faptelor comise împotriva unui executor judecătoresc, în condițiile prevăzute de fiecare dintre aceste alineate.”",
+      "argumentation": "Forma actuală pune „în legătură cu atribuțiile” lângă alin. (1), care la judecători cere ca fapta să fie comisă în exercitarea atribuțiilor. Se poate susține că o lovire a executorului în afara serviciului, fără scop de intimidare sau răzbunare, primește majorarea cu jumătate, mai mult decât la judecător. Trimiterea la condițiile fiecărui alineat elimină dubiul.",
+      "otherComments": "Legea 125/2026 e deja publicată (MO nr. 550/3.07.2026) și în vigoare din 6.07.2026, deci propunerea poate fi doar o inițiativă de modificare ulterioară. Se aplică doar faptelor de după această dată. Expunerea de motive trimite greșit la art. 297 în loc de art. 279; textul legii e corect."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
-      "durationMs": 68690,
-      "riskScore": 2,
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 67110,
+      "sourceEndMarker": "SF-18890BFA",
+      "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Pedepse mai mari pentru agresarea sau amenințarea executorilor judecătorești (ultraj judiciar)",
-      "verdictShort": "O modificare punctuală și coerentă a Codului penal care oferă executorilor judecătorești aceeași protecție penală ca judecătorilor, procurorilor și avocaților. Nu introduce birocrație sau costuri bugetare, dar prezintă o mică imperfecțiune de redactare la preluarea normei de trimitere.",
-      "initiatorClaim": "Inițiatorii urmăresc creșterea protecției penale a executorilor judecătorești împotriva violențelor și intimidărilor la care sunt expuși pe teren, asimilându-i magistraților și avocaților în cadrul infracțiunii de ultraj judiciar.",
-      "realityCheck": "Legea mută agresiunile și amenințările împotriva executorilor judecătorești în sfera ultrajului judiciar (art. 279 Cod penal), ceea ce majorează cu jumătate limitele speciale de pedeapsă, față de majorarea cu o treime aplicabilă la ultrajul comun (art. 257 Cod penal). În practică, orice amenințare directă sau distrugere de bunuri în scop de intimidare proferată de un debitor în timpul executării silite devine infracțiune de ultraj judiciar.",
+      "plainTitle": "Agresiunile împotriva executorilor judecătorești devin ultraj judiciar",
+      "verdictShort": "O lege cu scop legitim, deja adoptată ca Legea nr. 125/2026, care aliniază protecția penală a executorilor judecătorești la cea a magistraților și avocaților. Nu introduce abuzuri sistemice sau taxe, dar înăsprește semnificativ pedepsele pentru cetățeni (eliminând amenda chiar și la amenințare) și preia o neclaritate de redactare din Codul penal.",
+      "initiatorClaim": "Inițiatorii susțin că executorii judecătorești sunt direct expuși violențelor în teren și îndeplinesc ultima fază a procesului civil, motiv pentru care au nevoie de aceeași protecție penală sporită ca judecătorii, procurorii și avocații.",
+      "realityCheck": "Înainte de Legea nr. 125/2026, executorii judecătorești beneficiau deja de protecția infracțiunii de ultraj (art. 257 Cod penal, majorarea pedepsei cu o treime, cu păstrarea amenzii ca alternativă pentru fapte ușoare). Noul alin. (5) al art. 279 îi mută în sfera ultrajului judiciar, unde limitele pedepsei cresc cu jumătate și sancțiunea devine exclusiv privativă de libertate (închisoare, conform modificării din 2023), fără a distinge între actele de executare silită și atribuțiile extrajudiciare.",
       "affectedGroups": [
         "Justiție & Drepturi Civile",
         "Proprietari & Imobiliare",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Articol unic (art. 279 alin. 5 Cod penal): Limitele speciale ale pedepsei pentru amenințare, lovire, vătămare corporală sau omor comise împotriva unui executor judecătoresc aflat în exercitarea atribuțiilor ori în legătură cu acestea se majorează cu jumătate (+1/2).",
-        "Prin trimiterea la alin. (2) și (3) ale art. 279 Cod penal, protecția penală agravată se extinde și asupra bunurilor executorului judecătoresc, precum și asupra membrilor săi de familie, atunci când faptele sunt comise în scop de intimidare sau răzbunare.",
-        "Se elimină controversele din practică privind încadrarea executorului judecătoresc (profesie liberală învestită cu exercițiul autorității de stat conform art. 175 alin. 2 Cod penal) în norma generală de ultraj de la art. 257 Cod penal."
+        "Articolul unic (art. 279 alin. (5) Cod penal, deja în vigoare din 6 iulie 2026 prin Legea nr. 125/2026) extinde ultrajul judiciar la executorii judecătorești; combinat cu Legea nr. 248/2023, aceasta înseamnă pedeapsă exclusiv cu închisoarea majorată cu 1/2 chiar și pentru infracțiuni de gravitate redusă (ex. o amenințare verbală în timpul unei executări silite).",
+        "Formularea „faptelor comise împotriva unui executor judecătoresc”, corelată cu trimiterea la alin. (2) și (3) din art. 279 CP, reproduce ambiguitatea deja semnalată de doctrină la alin. (4) (avocați) privind întinderea protecției asupra bunurilor și membrilor de familie ai executorului.",
+        "Legea acoperă generic toate „atribuțiile de serviciu” ale executorului judecătoresc, incluzând astfel sub regimul ultrajului judiciar și activități fără caracter de autoritate judiciară (ex. recuperări amiabile de creanțe sau notificări extrajudiciare)."
       ],
-      "blindSpotsCaught": "Textul noului alin. (5) copiază formula de la alin. (4) (avocați), prevăzând că alin. (1)-(3) se aplică „în mod corespunzător și faptelor comise împotriva unui executor judecătoresc”. Cum alin. (3) vizează faptele comise împotriva unui membru de familie, iar alin. (2) include faptele contra bunurilor, formularea creează o tensiune cu principiul strictelor interpretări a legii penale (interzicerea analogiei in malam partem), aspect semnalat chiar în doctrina citată în subsolul Expunerii de motive. Suplimentar, Expunerea de motive conține o eroare materială în paragraful al doilea, invocând „art. 297 alin. (1)-(3)” (abuzul în serviciu) în loc de art. 279.",
-      "constitutionalityNote": "Proiectul respectă marja de apreciere a legiuitorului în materie de politică penală și principiul egalității în drepturi (art. 16 Constituție), având în vedere rolul executorului judecătoresc în ultima fază a procesului civil (jurisprudența CEDO, cauza Hornsby c. Greciei). Din perspectiva art. 1 alin. (5) și art. 23 alin. (12) din Constituție (previzibilitatea legii penale), trimiterea „în mod corespunzător” la alin. (3) ar fi beneficiat de o menționare expresă a membrilor de familie.",
-      "euLawNote": "Nu ridică probleme de compatibilitate cu dreptul Uniunii Europene. Nu instituie restricții de acces în profesie, deci nu necesită test de proporționalitate conform Directivei (UE) 2018/958, și nu vizează servicii ale societății informaționale sub incidența Directivei (UE) 2015/1535 (TRIS).",
+      "blindSpotsCaught": "Expunerea de motive omite să menționeze că executorii erau deja protejați de art. 257 CP (ultrajul obișnuit) și nu analizează efectul combinat cu modificarea din 2023 a art. 279, care a eliminat complet pedeapsa amenzii penale. În plus, paragraful 2 al Expunerii de motive conține o eroare materială de redactare, citând „art. 297 alin. (1)-(3)” (abuzul în serviciu) în loc de art. 279, deși textul propriu-zis al legii indică corect art. 279.",
+      "constitutionalityNote": "Opțiunea de politică penală se încadrează în marja de apreciere a Parlamentului (art. 61 și art. 73 alin. 3 lit. h din Constituție) și urmărește protejarea înfăptuirii justiției. Totuși, trimiterea la alin. (3) (membri de familie) printr-o formulare care vizează textual doar faptele „împotriva unui executor judecătoresc” generează o vulnerabilitate minoră sub aspectul clarității și previzibilității legii penale (art. 1 alin. 5 și art. 23 alin. 12 din Constituție).",
+      "euLawNote": "Proiectul nu contravine dreptului Uniunii Europene: nu introduce restricții de acces sau exercitare a unei profesii reglementate (Directiva (UE) 2018/958 privind testul de proporționalitate nu este incidentă), nu vizează servicii digitale sau AI (Directiva (UE) 2015/1535 TRIS nu se aplică) și nu afectează piața unică. Protejarea executării hotărârilor judecătorești este în acord cu jurisprudența CEDO privind art. 6 (dreptul la un proces echitabil).",
       "senatForm": {
-        "articleRef": "Articol unic - Art. 279 alin. (5) Cod penal",
-        "proposalContent": "„(5) Dispozițiile alin. (1) și (2) se aplică în mod corespunzător și faptelor comise împotriva unui executor judecătoresc ori a bunurilor acestuia, în exercitarea atribuțiilor de serviciu sau în legătură cu acestea, iar dispozițiile alin. (3) se aplică dacă faptele privesc un membru de familie al executorului judecătoresc.”",
-        "argumentation": "Trimiterea generică la alin. (1)-(3) doar pentru faptele comise „împotriva unui executor judecătoresc” creează echivoc la aplicarea alin. (3) (membrii de familie) și a alin. (2) (bunurile). În dreptul penal, principiul legalității (art. 1 alin. 5 și art. 23 alin. 12 Constituție) interzice analogia în defavoarea inculpatului, fiind necesară menționarea expresă a familiei și bunurilor.",
-        "otherComments": "Legea este deja promulgată (Legea 125/2026), însă observația de tehnică legislativă rămâne utilă pentru viitoare intervenții pe art. 279 alin. (4) și (5) din Codul penal. De asemenea, în Expunerea de motive s-a strecurat o eroare materială, făcându-se trimitere la art. 297 (abuzul în serviciu) în loc de art. 279."
+        "articleRef": "Articol unic (art. 279 alin. (5) Cod penal)",
+        "proposalContent": "„(5) Dispozițiile alin. (1)-(3) se aplică în mod corespunzător și faptelor comise împotriva unui executor judecătoresc, a bunurilor ori a unui membru de familie al acestuia, în exercitarea sau în legătură cu exercitarea atribuțiilor de executare silită.”",
+        "argumentation": "Textul trimite la alin. (3) (membri de familie), dar vizează doar faptele „împotriva unui executor”, generând neclarități (art. 1 alin. 5 Constituție). În plus, pedeapsa exclusiv cu închisoarea majorată cu 1/2 se justifică strict pentru executarea silită, nu pentru activități extrajudiciare.",
+        "otherComments": "Deși legea este deja adoptată (Legea nr. 125/2026), această clarificare poate fi preluată într-o viitoare modificare a Codului penal. De asemenea, merită reevaluată eliminarea completă a amenzii penale din art. 279 pentru infracțiuni minore (ex. amenințarea)."
       },
+      "reachedEnd": true,
       "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "durationMs": 54339,
+      "durationMs": 105849,
+      "sourceEndMarker": "SF-18890BFA",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Cine îl agresează pe executorul judecătoresc va fi pedepsit la fel ca pentru agresarea unui judecător, procuror sau avocat",
-      "verdictShort": "Este o lege penală scurtă, tehnică și în mare parte justificată. Executorii judecătorești primesc aceeași protecție penală întărită pe care o au deja magistrații și avocații. Nu există taxe, monopoluri sau poveri pentru cetățeni, iar singura slăbiciune este o formulare care putea fi mai precisă.",
-      "initiatorClaim": "Inițiatorii susțin că executarea silită face parte din actul de justiție (art. 6 CEDO, cauza Hornsby c. Grecia). Executorii sunt expuși direct la violențe în teren, așa că ar trebui protejați la fel ca judecătorii, procurorii și avocații prin infracțiunea de ultraj judiciar.",
-      "realityCheck": "Articolul unic adaugă alin. (5) la art. 279 C.pen.: alin. (1)-(3) se aplică «în mod corespunzător» și faptelor comise împotriva executorului judecătoresc aflat în exercitarea atribuțiilor sau în legătură cu acestea. Concret, limitele pedepselor pentru amenințare, lovire, vătămare și alte infracțiuni comise asupra executorului cresc cu jumătate. În regimul ultrajului comun (art. 257), creșterea ar fi fost de o treime, iar aplicarea art. 257 la executori putea fi oricum discutabilă. Formula «în mod corespunzător» lasă loc de interpretare: nu este clar dacă sunt protejați expres și membrii familiei executorului și bunurile acestora, situații prevăzute la alin. (2)-(3) pentru magistrați.",
+      "plainTitle": "Cine lovește sau amenință un executor judecătoresc e pedepsit la fel de aspru ca pentru un judecător",
+      "verdictShort": "Lege scurtă, rezonabilă și deja în vigoare din 6 iulie 2026. Executorii judecătorești primesc aceeași protecție penală întărită ca judecătorii, procurorii și avocații. Singurul punct slab e o formulare care, citită larg, îi poate proteja în unele situații chiar mai mult decât pe judecători.",
+      "initiatorClaim": "Inițiatorii vor ca executorii judecătorești, care pun în aplicare hotărârile instanțelor și sunt des expuși la violențe în teren, să fie protejați prin ultrajul judiciar, ca avocații. Argumentul lor este că executarea hotărârii face parte din proces, după CEDO, Hornsby c. Grecia.",
+      "realityCheck": "Articolul unic adaugă alin. (5) la art. 279 din Codul penal. Pentru orice amenințare, lovire, vătămare sau omor comis asupra unui executor aflat în exercitarea atribuțiilor sau în legătură cu ele, limitele pedepsei cresc cu jumătate și se aplică doar închisoarea, fără opțiunea amenzii. Prin trimiterea la alin. (2)-(3), majorarea acoperă și orice infracțiune comisă pentru intimidare sau răzbunare, inclusiv asupra bunurilor executorului și asupra membrilor lui de familie. Formularea adaugă însă „în legătură cu atribuțiile” lângă alin. (1), care la judecători cere ca fapta să fie comisă chiar în timpul serviciului, de unde un dubiu de interpretare.",
       "affectedGroups": [
         "Justiție & Drepturi Civile",
-        "Proprietari & Imobiliare",
-        "Toți cetățenii"
+        "Proprietari & Imobiliare"
       ],
       "keyFindings": [
-        "Art. unic introduce art. 279 alin. (5) C.pen. după modelul alin. (4), care privește avocații. Executorul judecătoresc devine subiect pasiv al ultrajului judiciar, cu limitele speciale ale pedepsei majorate cu jumătate.",
-        "Efectul practic este clarificarea și agravarea protecției. Până acum, încadrarea faptelor contra executorilor ca ultraj (art. 257) depindea de calificarea lor drept persoane care exercită autoritatea de stat, ceea ce putea genera practică neunitară. Norma specială rezolvă problema prin regula lex specialis.",
-        "Trimiterea «în mod corespunzător» la alin. (2)-(3) ridică problema extinderii protecției la membrii familiei executorului și la bunurile acestuia. Pentru magistrați, aceste situații sunt prevăzute expres, dar pentru executori textul nu le enumeră.",
-        "Formula de adoptare invocă art. 75 și art. 76 alin. (1) din Constituție, adică lege organică (art. 73 alin. 3 lit. h – infracțiuni și pedepse). Senatul a fost prima cameră sesizată, iar Camera Deputaților cameră decizională, ceea ce este corect procedural.",
-        "Legea nu are impact bugetar direct și nu creează obligații pentru cetățeni sau IMM-uri. Singurul efect este o răspundere penală mai severă pentru cei care agresează executorii."
+        "Art. 279 alin. (5) C. pen. e deja în textul consolidat, introdus de Legea nr. 125/2026 (MO nr. 550 din 3.07.2026) și în vigoare din 6.07.2026. Fiind o normă penală mai severă, se aplică doar faptelor comise după această dată (art. 15 alin. 2 și art. 23 alin. 12 din Constituție).",
+        "Efect concret, de pildă la amenințare (art. 206 C. pen.: 3 luni–1 an închisoare sau amendă): comisă asupra unui executor, se pedepsește cu 4 luni și 15 zile–1 an și 6 luni, numai cu închisoare. Înainte, executorul putea fi cel mult protejat prin ultrajul obișnuit (art. 257, majorare cu o treime), dacă instanța îl considera funcționar care exercită autoritatea de stat.",
+        "Formularea alin. (5), „aflat în exercitarea atribuțiilor de serviciu sau în legătură cu exercitarea atribuțiilor”, preia tiparul art. 257 și diferă de alin. (1), care pentru judecător/procuror cere fapta în timpul serviciului, și de alin. (4) pentru avocați („în legătură cu exercitarea profesiei”). Se poate susține că o lovire a executorului în afara serviciului, fără scop de intimidare sau răzbunare, primește majorarea cu jumătate, pe când la judecător ar intra cel mult la art. 257 (o treime).",
+        "Prin aplicarea „corespunzătoare” a alin. (2) și (3), protecția depășește violența din teren. Acoperă orice infracțiune, inclusiv distrugerea mașinii sau a biroului, comisă pentru intimidarea sau răzbunarea executorului, precum și faptele asupra membrilor săi de familie.",
+        "Rămân în afară executorii fiscali (ANAF, primării), executorii stagiari și personalul biroului care merge în teren. Pentru executorii fiscali, ultrajul se judecă în continuare pe art. 257, cu majorare cu o treime, deși fac în esență aceeași muncă de executare silită.",
+        "Debitorii nu pierd nimic procedural: contestația la executare, legitima apărare și regulile generale rămân neschimbate. Ultrajul presupune exercitarea legală a atribuțiilor, deci un act de executare abuziv se contestă în continuare pe căile obișnuite.",
+        "Legea nu are impact bugetar sau birocratic pentru cetățeni ori IMM-uri, în afara unor costuri marginale de detenție. Expunerea de motive trimite din greșeală la „art. 297 alin. (1)-(3)” (abuzul în serviciu) în loc de art. 279, dar textul legii e corect."
       ],
-      "blindSpotsCaught": "Expunerea de motive trimite eronat la «art. 297 alin. (1)-(3)» din Codul penal, care reglementează abuzul în serviciu, în loc de art. 279. Este o eroare materială fără efect asupra textului normativ, dar arată o redactare grăbită. Textul nu precizează dacă protecția acoperă și executorul judecătoresc stagiar. Rămâne deschisă și discuția despre coerența sistemului: alți auxiliari ai justiției expuși la riscuri similare, precum grefierii sau practicienii în insolvență, rămân în afara ultrajului judiciar, ceea ce poate alimenta pe viitor extinderi punctuale, nesistematice, ale art. 279.",
-      "constitutionalityNote": "Nu identific probleme majore de constituționalitate. Tratamentul diferențiat față de alte categorii (art. 16) are o justificare obiectivă: executorul exercită un serviciu de interes public prin care se pun în executare hotărârile judecătorești. Majorarea cu jumătate a limitelor pedepsei urmează un model deja existent și nu pare disproporționată (art. 53). Previzibilitatea (art. 1 alin. 5, art. 23 alin. 12) este în general asigurată, cu o rezervă: sintagma «în mod corespunzător» poate crea incertitudine privind membrii familiei și bunurile executorului. Caracterul organic (art. 73 alin. 3 lit. h) și traseul procedural (art. 75) sunt respectate.",
-      "euLawNote": "Directiva (UE) 2018/958 nu este incidentă, deoarece legea nu reglementează accesul la profesia de executor sau exercitarea ei, ci doar protecția penală a celor care o exercită. Directiva (UE) 2015/1535 (TRIS) nu se aplică, fiindcă textul nu privește servicii ale societății informaționale sau reglementări tehnice. Legea nu afectează piața unică, libera circulație a serviciilor sau concurența. Legea este conformă cu jurisprudența CEDO privind executarea hotărârilor ca parte a dreptului la un proces echitabil.",
+      "blindSpotsCaught": "Formula „aflat în exercitarea atribuțiilor sau în legătură cu exercitarea atribuțiilor” e preluată din art. 257 (ultrajul obișnuit) și lipită pe alin. (1)-(3) ale ultrajului judiciar. Rezultatul e un hibrid: domeniul larg al art. 257 combinat cu majorarea mai mare a art. 279. Expresia „în mod corespunzător” ar trebui să păstreze condițiile fiecărui alineat, dar textul nu o spune explicit, așa că instanțele pot ajunge la soluții diferite. O a doua asimetrie: protecția întărită depinde de titlul profesional (executor judecătoresc), nu de activitate. Executorul fiscal care sechestrează aceeași casă rămâne cu protecția mai slabă de la art. 257.",
+      "constitutionalityNote": "Reglementează infracțiuni și pedepse, deci e lege organică (art. 73 alin. 3 lit. h). A fost adoptată cu mențiunea art. 76 alin. (1), ceea ce e corect. Tratamentul diferit față de alte profesii (notari, grefieri, executori fiscali) ține de marja de politică penală a Parlamentului. Are și o justificare obiectivă, rolul executorului în punerea în executare a hotărârilor judecătorești, analog cu cel invocat la avocați, așa că riscul unei încălcări a art. 16 e redus. Majorarea cu jumătate nu e disproporționată, fiind identică cu cea pentru magistrați și avocați. Ambiguitatea privind fapta „în legătură cu” atribuțiile fără scop de intimidare ține de interpretare și nu face norma imprevizibilă în sensul art. 1 alin. (5). Ar fi totuși utilă o clarificare. Neretroactivitatea e garantată de art. 15 alin. (2) din Constituție și de art. 3-5 din Codul penal.",
+      "euLawNote": "Nu intră sub Directiva (UE) 2018/958: nu reglementează accesul la profesia de executor sau exercitarea ei, ci doar protecția penală a celor care o exercită. Nu privește servicii digitale ori ale societății informaționale, deci nu cere notificare TRIS (Directiva 2015/1535). Nu atinge piața unică sau concurența și nu creează obligații pentru operatori economici. Dreptul penal material de acest tip nu e armonizat la nivelul UE, iar norma e compatibilă cu Carta drepturilor fundamentale (art. 49, legalitatea și proporționalitatea pedepselor).",
       "senatForm": {
-        "articleRef": "Art. unic – art. 279 alin. (5) Cod penal",
-        "proposalContent": "„(5) Dispozițiile alin. (1)-(3) se aplică în mod corespunzător și faptelor comise împotriva unui executor judecătoresc aflat în exercitarea atribuțiilor de serviciu sau în legătură cu exercitarea acestora, inclusiv împotriva membrilor de familie ori bunurilor acestuia, în condițiile alin. (2) și (3).”",
-        "argumentation": "Formula „în mod corespunzător” lasă neclar dacă protecția se extinde la membrii familiei și la bunurile executorului, situații prevăzute la alin. (2)-(3). Precizarea expresă asigură previzibilitatea normei penale (art. 1 alin. 5 și art. 23 alin. 12 din Constituție) și evită practica neunitară, inclusiv în raport cu ultrajul (art. 257 C.pen.).",
-        "otherComments": "Expunerea de motive trimite eronat la art. 297 C.pen. (abuz în serviciu) în loc de art. 279. Legea fiind deja adoptată (Lege 125/2026), propunerea poate servi unei viitoare intervenții legislative sau evaluări ex-post. Recomandăm o analiză unitară a protecției altor auxiliari ai justiției (grefieri, practicieni în insolvență)."
+        "articleRef": "Art. 279 alin. (5) Cod penal (Legea 125/2026)",
+        "proposalContent": "Text pentru o modificare ulterioară: „(5) Dispozițiile alin. (1)-(3) se aplică în mod corespunzător și faptelor comise împotriva unui executor judecătoresc, în condițiile prevăzute de fiecare dintre aceste alineate.”",
+        "argumentation": "Forma actuală pune „în legătură cu atribuțiile” lângă alin. (1), care la judecători cere ca fapta să fie comisă în exercitarea atribuțiilor. Se poate susține că o lovire a executorului în afara serviciului, fără scop de intimidare sau răzbunare, primește majorarea cu jumătate, mai mult decât la judecător. Trimiterea la condițiile fiecărui alineat elimină dubiul.",
+        "otherComments": "Legea 125/2026 e deja publicată (MO nr. 550/3.07.2026) și în vigoare din 6.07.2026, deci propunerea poate fi doar o inițiativă de modificare ulterioară. Se aplică doar faptelor de după această dată. Expunerea de motive trimite greșit la art. 297 în loc de art. 279; textul legii e corect."
       },
+      "reachedEnd": true,
       "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "durationMs": 92938,
+      "durationMs": 68132,
+      "sourceEndMarker": "SF-18890BFA",
       "riskScore": 2,
       "riskLevel": "green",
       "plainTitle": "Protecție penală sporită pentru executorii judecătorești",
-      "verdictShort": "În forma furnizată, măsura are un scop legitim și un risc legislativ redus: întărește protecția executorilor împotriva agresiunilor și intimidării. Nu introduce taxe și nu extinde puterile executorilor asupra debitorilor.",
-      "initiatorClaim": "Inițiatorii urmăresc protejarea executorilor judecătorești asemenea celorlalți participanți la înfăptuirea justiției. Invocă expunerea acestora la violență și rolul executării hotărârilor în asigurarea unui proces echitabil.",
-      "realityCheck": "Noul art. 279 alin. (5) extinde asupra executorilor mecanismul ultrajului judiciar, inclusiv dispozițiile privind intimidarea sau răzbunarea prin infracțiuni împotriva bunurilor ori membrilor de familie, în condițiile alineatelor la care trimite. Pentru faptele încadrabile anterior la art. 257 alin. (1)-(3), efectul este trecerea de la majorarea cu o treime la majorarea cu jumătate a limitelor speciale ale pedepsei. Simpla contestare a executării sau formularea unei plângeri nu devine infracțiune.",
+      "verdictShort": "Legea întărește justificat protecția executorilor împotriva violenței și intimidării legate de activitatea lor. Riscul este redus: nu introduce taxe, monopoluri sau restricții asupra contestării legale a executării silite.",
+      "initiatorClaim": "Inițiatorii urmăresc protejarea executorilor judecătorești, considerați participanți esențiali la înfăptuirea justiției și expuși agresiunilor în timpul executării silite. Ei susțin că protecția penală sporită poate descuraja intimidarea și violența.",
+      "realityCheck": "Completarea extinde asupra executorilor regimul ultrajului judiciar: pentru infracțiunile și condițiile prevăzute de art. 279 alin. (1)-(3), limitele speciale ale pedepsei privative de libertate cresc cu jumătate. Trimiterea acoperă și infracțiunile împotriva bunurilor sau membrilor familiei, în condițiile speciale privind intimidarea ori răzbunarea, fără să transforme orice conflict cu un executor în ultraj judiciar. Potrivit formei consolidate furnizate, completarea este deja în vigoare din 6 iulie 2026; analiza privește efectul introducerii sale, nu o modificare încă în așteptare.",
       "affectedGroups": [
         "Justiție & Drepturi Civile",
         "Proprietari & Imobiliare",
-        "IMM & Antreprenori",
-        "Toți cetățenii"
+        "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Art. 279 alin. (5) oferă protecție penală suplimentară; executorii nu erau complet lipsiți de protecție, întrucât art. 257 privind ultrajul este deja aplicabil atunci când sunt îndeplinite condițiile sale.",
-        "Trimiterea la art. 279 alin. (1)-(3) cuprinde și protecția împotriva infracțiunilor asupra bunurilor sau membrilor de familie folosite pentru intimidare ori răzbunare. Nu acoperă orice conflict privat fără legătură cu atribuțiile executorului.",
-        "Expunerea de motive indică eronat art. 297 drept sediul ultrajului judiciar; acesta reglementează abuzul în serviciu. Textul normativ furnizat indică însă corect art. 279.",
-        "Nu apar taxe, formalități administrative sau obligații de raportare pentru cetățeni și IMM-uri. Pot exista costuri indirecte pentru sistemul judiciar și penitenciar, astfel că lipsa oricărui impact bugetar nu este demonstrată doar prin afirmația inițiatorilor."
+        "Articolul unic introduce exclusiv art. 279 alin. (5). Textul furnizat nu conține alte modificări, derogări, abrogări sau dispoziții tranzitorii.",
+        "Înaintea completării, art. 279 îi menționa pe judecători, procurori și avocați; completarea îi include expres pe executorii judecătorești. Aceasta nu înseamnă că executorii erau anterior lipsiți de protecție penală, inclusiv prin ultrajul general, când erau îndeplinite condițiile art. 257.",
+        "Majorarea cu jumătate este preluată din regimul existent al ultrajului judiciar. Aplicarea alin. (2)-(3) presupune scopul de intimidare sau răzbunare și legătura cu atribuțiile de serviciu.",
+        "Contestația la executare, plângerile și criticile care nu întrunesc elementele unei infracțiuni rămân permise. Completarea nu validează actele nelegale ale executorului și nu elimină garanțiile procesuale generale.",
+        "Nu apar taxe, formalități administrative sau obligații noi pentru cetățeni și IMM-uri. Pot exista costuri indirecte de aplicare a sancțiunilor; afirmația inițiatorilor despre absența impactului bugetar nu demonstrează că aceste costuri sunt inexistente.",
+        "Regimul mai sever nu poate fi aplicat retroactiv în defavoarea persoanei acuzate. Absența unor dispoziții tranzitorii speciale nu înlătură regulile generale privind aplicarea legii penale în timp."
       ],
-      "blindSpotsCaught": "Protecția se extinde și asupra familiei și bunurilor, prin trimiterea la alin. (2)-(3), deși prezentarea proiectului pune accentul pe agresarea executorului. Formula «atribuții de serviciu» poate fi adaptată la «atribuții profesionale», pentru concordanță cu statutul profesiei. Dacă stadiul comunicat, Legea nr. 125/2026, este corect, procedura amendamentelor la acest proiect este încheiată. Verificarea online a surselor oficiale nu a fost disponibilă; analiza privește textul furnizat, iar identitatea sa cu forma promulgată nu este confirmată.",
-      "constitutionalityNote": "Nu rezultă o încălcare evidentă a Constituției. Categoria protejată și mecanismul sancționator sunt identificabile prin art. 279 alin. (1)-(3), ceea ce susține respectarea art. 1 alin. (5) și art. 23 alin. (12); aplicarea trebuie să păstreze strict condițiile fiecărui alineat, fără analogie în defavoarea inculpatului. Diferența de protecție poate fi justificată obiectiv, în raport cu art. 16, prin exercitarea autorității publice și riscurile profesiei. Majorarea pedepsei nu apare vădit disproporționată prin simplul text analizat. Reglementarea infracțiunilor și pedepselor necesită lege organică, potrivit art. 73 alin. (3) lit. h) și art. 76 alin. (1); formula finală furnizată nu dovedește singură respectarea majorității de vot.",
-      "euLawNote": "Directiva (UE) 2018/958 privește evaluarea proporționalității dispozițiilor care restrâng accesul la profesii reglementate sau exercitarea acestora. Textul analizat protejează penal executorii, fără să introducă asemenea restricții, tarife obligatorii ori activități rezervate noi; nu rezultă obligația unui test în temeiul acestei directive. Directiva (UE) 2015/1535 privind notificarea reglementărilor tehnice nu este incidentă: nu sunt reglementate produse, servicii ale societății informaționale sau AI. Nu se identifică o restrângere nouă a concurenței ori a accesului transfrontalier la profesie.",
+      "blindSpotsCaught": "Expunerea de motive trimite greșit la art. 297 alin. (1)-(3), deși norma modificată și ultrajul judiciar se află la art. 279. Eroarea este în justificare, nu în dispoziția normativă. Un alt detaliu important este protecția indirectă a bunurilor și familiei, rezultată din trimiterea la alin. (2)-(3). Stadiul furnizat, Lege 125/2026, exclude prezentarea formularului de mai jos ca amendament încă depunabil în procedura inițială.",
+      "constitutionalityNote": "Pe textul furnizat nu rezultă o neconstituționalitate evidentă. Trimiterea la alin. (1)-(3) permite identificarea faptelor, condițiilor și sancțiunilor, fiind în principiu compatibilă cu art. 1 alin. (5) și art. 23 alin. (12) din Constituție; aplicarea corespunzătoare nu permite extinderea incriminării prin analogie în defavoarea acuzatului. Protecția diferențiată are o justificare obiectivă în atribuțiile executorului și nu constituie, prin ea însăși, un privilegiu contrar art. 16. Majorarea pedepselor trebuie apreciată proporțional cu protejarea justiției, fără ca textul să indice o disproporție vădită. Materia ține de legea organică, potrivit art. 73 alin. (3) lit. h); formula de adoptare invocă art. 76 alin. (1), dar nu dovedește singură respectarea efectivă a procedurii și a majorității.",
+      "euLawNote": "Nu sunt introduse condiții de acces la profesie, activități rezervate, tarife sau bariere concurențiale. Prin obiectul său, completarea nu instituie o cerință profesională restrictivă care să declanșeze testul prevăzut de Directiva (UE) 2018/958. Nu reglementează produse ori servicii ale societății informaționale, astfel că nu se identifică o obligație de notificare TRIS în temeiul Directivei (UE) 2015/1535. Nu rezultă restricții asupra pieței unice. Hotărârea Hornsby, invocată în justificare, aparține sistemului CEDO, distinct de dreptul UE, și nu impune această majorare concretă a pedepselor.",
       "senatForm": {
-        "articleRef": "Articol unic – art. 279 alin. (5) Cod penal",
-        "proposalContent": "„(5) Dispozițiile alin. (1)-(3) se aplică în mod corespunzător și faptelor comise împotriva unui executor judecătoresc aflat în exercitarea atribuțiilor profesionale sau în legătură cu exercitarea acestora.”",
-        "argumentation": "Sintagma «atribuții profesionale» reflectă mai precis statutul executorului judecătoresc și evită asocierea protecției cu existența unui raport de serviciu. Modificarea păstrează scopul și întinderea protecției rezultate din trimiterea la alin. (1)-(3).",
-        "otherComments": "Potrivit stadiului comunicat, proiectul a devenit Legea nr. 125/2026, iar termenul de amendamente a expirat. Propunerea poate fundamenta o modificare legislativă ulterioară, nu un amendament în procedura încheiată. Forma promulgată trebuie verificată înaintea transmiterii."
+        "articleRef": "Art. 279 alin. (5) din Codul penal",
+        "proposalContent": "(5) Dispozițiile alin. (1)-(3) se aplică în mod corespunzător și faptelor comise împotriva unui executor judecătoresc aflat în exercitarea atribuțiilor de serviciu sau în legătură cu exercitarea acestora. În condițiile alin. (2) și (3), protecția se extinde asupra bunurilor sale și a membrilor săi de familie.",
+        "argumentation": "Reformularea explicitează protecția bunurilor și a membrilor familiei, deja rezultată din trimiterea la alin. (1)-(3), păstrând condițiile privind intimidarea sau răzbunarea. Este o clarificare de lizibilitate, nu remedierea unei neconstituționalități demonstrate.",
+        "otherComments": "Potrivit datelor furnizate, legea este deja în vigoare, iar termenul pentru amendamente a expirat. Textul reprezintă o sugestie pentru o eventuală inițiativă legislativă ulterioară, nu un amendament depunabil în procedura încheiată."
       },
+      "reachedEnd": true,
       "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 2,
+      "riskLevel": "green",
+      "analyzedAt": "2026-11-10T09:33:41.594Z",
+      "method": "first-14k",
+      "textChars": null,
+      "form": "initiator",
+      "agyModel": "gemini-4-argon-high",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "corrections": 0,
+      "replacedAt": "2026-11-30T23:03:20.062Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

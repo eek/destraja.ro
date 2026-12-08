@@ -1,0 +1,93 @@
+{
+  "slug": "plx-761-2026",
+  "billId": "Pl-x 761/2026",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-12-02T16:37:53.805Z",
+  "inputHash": "456d94c7cf6f",
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 2771,
+    "memoChars": 6324,
+    "baseline": {
+      "file": "data/baseline/plx-761-2026.json",
+      "key": "02c4398d8034d0b8",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Un program util pentru sportul liceal, cu finanțare insuficient clarificată și câteva lacune de organizare, fără prevederi care să îl facă nociv în ansamblu.",
+  "good": [
+    {
+      "text": "Instituie competiții permanente pentru licee, cu etape locale, județene și naționale, oferind un cadru stabil pentru practicarea sportului și identificarea elevilor talentați.",
+      "article": "art. 46¹ alin. (1), (2) și (6)",
+      "quote": "Programul se desfășoară în unitățile de învățământ liceal și se organizează pe etape locale, județene și naționale",
+      "weight": 3
+    },
+    {
+      "text": "Prevede folosirea bazelor sportive și susținerea transportului și cazării, măsuri care pot reduce obstacolele materiale în participarea elevilor.",
+      "article": "art. 46¹ alin. (3) lit. a)–c)",
+      "quote": "susținerea transportului și cazării participanților la fazele superioare ale competiției",
+      "weight": 2
+    },
+    {
+      "text": "Desemnează Ministerul Educației drept coordonator și implică instituțiile sportive și autoritățile locale, oferind un cadru comun pentru organizarea competițiilor.",
+      "article": "art. 46¹ alin. (1), (2) și (4)",
+      "quote": "coordonat de Ministerul Educației și Cercetării, în colaborare cu Agenția Națională pentru Sport, cu autoritățile administrației publice locale și județene",
+      "weight": 2
+    },
+    {
+      "text": "Permite finanțarea din bugetul educației și atragerea donațiilor și sponsorizărilor; contribuțiile bugetelor locale sunt încadrate în limitele aprobate anual.",
+      "article": "art. 46¹ alin. (5) lit. a), b) și d)",
+      "quote": "a) bugetul Ministerului Educației și Cercetării;\n\nb) bugetele autorităților locale și județene, în limitele aprobate anual;",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Sprijinul local este obligatoriu, dar contribuțiile și acoperirea lipsei de bani nu sunt stabilite. Sunt prevăzuți banii școlilor, dar nu bugetul ANS; accesul elevilor poate depinde de resursele localității.",
+      "article": "art. 46¹ alin. (3) și (5)",
+      "quote": "Unitățile administrativ-teritoriale (UAT-urile), consiliile județene și consiliile locale sprijină organizarea competițiilor prin:",
+      "weight": 3
+    },
+    {
+      "text": "Regulamentul nu are termen de adoptare, iar structurile locale care trebuie să îl avizeze nu sunt identificate precis; organizarea și începerea programului pot întârzia.",
+      "article": "art. 46¹ alin. (2)",
+      "quote": "conform regulamentului aprobat prin ordin comun al Ministrului Educației și Cercetării și al Președintelui Agenției Naționale pentru Sport, cu avizul structurilor reprezentative ale autorităților locale",
+      "weight": 2
+    },
+    {
+      "text": "Nu stabilește legătura cu celelalte competiții sportive școlare. Lipsa coordonării poate produce calendare suprapuse, activități dublate și cheltuieli suplimentare.",
+      "article": "art. 46¹ alin. (1), (2) și (6)",
+      "quote": "Se instituie Programul Național „Liga Liceelor”, coordonat de Ministerul Educației și Cercetării",
+      "weight": 2
+    },
+    {
+      "text": "Nu precizează criteriile de alegere și atribuțiile partenerilor privați, lăsând loc favoritismului în cooptare. Trimiterea la legislația generală nu clarifică rolul lor în program.",
+      "article": "art. 46¹ alin. (4)",
+      "quote": "pot coopta, în condițiile legii, federații sportive, cluburi, asociații, instituții publice și parteneri privați, pentru susținerea și extinderea Programului.",
+      "weight": 1
+    },
+    {
+      "text": "Amplasarea în secțiunea pentru învățământul de artă și sport derutează asupra sferei programului; apar și eroarea „alte surselor” și neconcordanța cu motivarea privind etapele regionale.",
+      "article": "art. unic pct. 1; art. 46¹ alin. (2) și (5) lit. d)",
+      "quote": "sponsorizări, donații, parteneriate și alte surselor de finanțare nerambursabile legal constituite.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corelați alin. (3) și (5) prin repartizarea responsabilităților financiare, precizarea contribuției ANS și asigurarea unui mecanism de sprijin pentru localitățile fără resurse suficiente.",
+    "removes": [
+      0
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

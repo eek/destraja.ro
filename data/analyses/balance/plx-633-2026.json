@@ -1,177 +1,132 @@
 {
   "slug": "plx-633-2026",
   "billId": "Pl-x 633/2026",
-  "schema": 1,
-  "model": "claude",
-  "updatedAt": "2026-11-02T19:45:44.562Z",
-  "inputHash": "a2b775fa63fb",
-  "riskScore": 3.3,
-  "summary": "O lege bună de protecție a copilului, cu garanții serioase pentru date, slăbită de un regim de amenzi scris neglijent și de prea multe detalii lăsate pe seama ministerului.",
+  "schema": 2,
+  "model": "codex",
+  "modelId": "gpt-6.1-sol",
+  "updatedAt": "2026-11-26T18:02:22.965Z",
+  "inputHash": "e99bfe897183",
+  "riskScore": 4,
+  "input": {
+    "textChars": 13132,
+    "memoChars": 7150,
+    "baseline": {
+      "file": "data/baseline/plx-633-2026.json",
+      "key": "5b17b58ebd57fb8d",
+      "articlesShown": 9,
+      "truncated": false
+    }
+  },
+  "summary": "Extinde util evidența copiilor vulnerabili, dar are lacune serioase și corectabile privind aplicarea amenzilor, protecția datelor și responsabilitățile instituțiilor.",
   "good": [
     {
-      "text": "Fiecare deschidere, vizualizare sau modificare a datelor unui copil se înregistrează automat cu numele utilizatorului și ora, deci orice abuz poate fi urmărit.",
-      "article": "art. I pct. 10 (art. 19 alin. (2))",
+      "text": "Extinde Observatorul existent la protecția specială și victimele abuzului, cu obligații de înregistrare pentru DGASPC; noutatea este evidența informatică comună, monitorizarea măsurilor fiind deja obligatorie.",
+      "article": "art. I pct. 1–7; art. II pct. 1–2",
+      "quote": "Observatorul copilului asigură, prin mijloace informatice, evidența, monitorizarea și urmărirea intervențiilor instituționale privind copiii aflați în situații de risc și copiii aflați în sistemul de protecție specială.",
+      "lawQuote": "are obligația de a urmări modul în care sunt puse în aplicare măsurile de protecție specială, dezvoltarea și îngrijirea copilului pe perioada aplicării măsurii.",
+      "weight": 3
+    },
+    {
+      "text": "Întărește protecția datelor: Registrul este expres nepublic, datele sunt limitate la strictul necesar, accesul depinde de atribuții, iar folosirea electorală, comercială sau străină protecției copilului este interzisă.",
+      "article": "art. I pct. 6, art. 16 alin. (4)–(5); pct. 8, art. 18 alin. (5); pct. 11, art. 1",
+      "quote": "Se interzice utilizarea datelor din Registru în scopuri electorale, comerciale, de publicitate, de profilare neautorizată",
+      "lawQuote": "Fiecare utilizator al Observatorului copilului are anumite drepturi privind introducerea, modificarea și vizualizarea datelor din baza de date.",
+      "weight": 3
+    },
+    {
+      "text": "Cere motivarea închiderii și menținerea cazului activ până la încetarea justificată a riscului, monitorizării ori măsurii; înregistrarea intervențiilor și serviciilor face mai greu de ascuns abandonarea unui caz.",
+      "article": "art. I pct. 9, art. 18¹ alin. (1)–(3)",
+      "quote": "Închiderea cazului în Registru se face numai prin mențiune motivată, introdusă de serviciul public de asistență socială sau de direcția generală de asistență socială și protecția copilului, după caz, potrivit competențelor prevăzute de lege.",
+      "weight": 3
+    },
+    {
+      "text": "Impune înregistrarea cazurilor noi în maximum 5 zile lucrătoare de la constatare ori măsură și actualizarea în 5 zile lucrătoare de la aflarea schimbării, plus la etapele legale, reducând întârzierile evidențelor.",
+      "article": "art. I pct. 8, art. 18 alin. (2)–(3)",
+      "quote": "Înregistrarea copilului în Registru se realizează de îndată, dar nu mai târziu de 5 zile lucrătoare de la data constatării situației de risc sau de la data dispunerii unei măsuri de protecție specială, după caz.",
+      "weight": 2
+    },
+    {
+      "text": "Extinde jurnalizarea deja existentă pentru modificări și adăugări la accesări și simple vizualizări, înregistrând și tipul operațiunii; consultarea abuzivă a dosarelor devine mai ușor de depistat.",
+      "article": "art. I pct. 10, art. 19 alin. (2)",
       "quote": "Orice accesare, vizualizare, introducere, modificare sau completare a datelor în sistem este înregistrată automat, cu indicarea utilizatorului, a datei, a orei și a tipului operațiunii efectuate.",
-      "weight": 3
-    },
-    {
-      "text": "Toate intervențiile, serviciile, planurile și termenele pentru un copil sunt urmărite într-un singur loc, așa că un caz nu se mai pierde între instituții.",
-      "article": "art. I pct. 9 (art. 18¹ alin. (3))",
-      "quote": "În Registru se consemnează intervențiile instituționale, serviciile acordate, planurile de servicii, planurile individualizate de protecție, termenele de monitorizare și modificările intervenite în situația copilului",
-      "weight": 3
-    },
-    {
-      "text": "Copilul în pericol trebuie înregistrat imediat, cel târziu în 5 zile lucrătoare, iar schimbările se actualizează tot în 5 zile, ceea ce grăbește reacția autorităților.",
-      "article": "art. I pct. 8 (art. 18 alin. (2)-(3))",
-      "quote": "Înregistrarea copilului în Registru se realizează de îndată, dar nu mai târziu de 5 zile lucrătoare de la data constatării situației de risc",
+      "lawQuote": "Orice modificare sau adăugare în baza de date este înregistrată automat, indicându-se utilizatorul, data și ora la care aceasta a fost operată.",
       "weight": 2
     },
     {
-      "text": "Legea spune clar că se colectează doar datele strict necesare, iar păstrarea lor trebuie să respecte regula europeană a limitării în timp.",
-      "article": "art. I pct. 8 (art. 18 alin. (5)-(6))",
-      "quote": "În Registru se prelucrează numai datele cu caracter personal strict necesare pentru identificarea copilului, evaluarea și monitorizarea situației de risc",
+      "text": "Adaugă urmărirea intervențiilor locale până la încetarea motivată a riscului și semnalarea către DGASPC când ajutorul local nu este suficient, pentru ca un copil să nu rămână blocat la nivelul primăriei.",
+      "article": "art. I pct. 12, art. 20 alin. (2) lit. c)–d)",
+      "quote": "semnalarea către direcția generală de asistență socială și protecția copilului a cazurilor în care intervenția la nivel local nu este suficientă pentru protejarea copilului.",
       "weight": 2
     },
     {
-      "text": "Fiecare utilizator vede doar ce îi trebuie pentru atribuțiile lui și numai în scopul protecției copilului.",
-      "article": "art. I pct. 11 (art. 19 alin. (5))",
-      "quote": "Accesul la datele din Registru se realizează diferențiat, în funcție de atribuțiile legale ale utilizatorilor, și exclusiv în scopul îndeplinirii atribuțiilor privind protecția și promovarea drepturilor copilului.",
+      "text": "Prevede amenzi de 2.000–5.000 lei pentru întârzieri, neactualizare și închidere nelegală, respectiv 5.000–10.000 lei pentru abuzul de date; amenzile vechi de 1.000–2.000 lei rămân neschimbate.",
+      "article": "art. I pct. 13, art. 23 alin. (1)–(4)",
+      "quote": "Contravenția prevăzută la alin. (1) lit. g) se sancționează cu amendă de la 5.000 lei la 10.000 lei, fără a aduce atingere răspunderii disciplinare, civile sau penale, după caz.",
+      "lawQuote": "Contravențiile prevăzute la alin. (1) se sancționează cu amendă de la 1.000 lei la 2.000 lei.",
       "weight": 2
     },
     {
-      "text": "Folosirea datelor în campanii electorale, reclame sau alte scopuri e interzisă, iar accesul sau divulgarea neautorizată se amendează cu 5.000–10.000 lei.",
-      "article": "art. I pct. 11 (art. 19 alin. (6)) și pct. 13 (art. 23 alin. (1) lit. g) și alin",
-      "quote": "accesarea, divulgarea, transmiterea sau utilizarea neautorizată a datelor din Registru ori utilizarea acestora în alte scopuri decât cele prevăzute de prezenta lege",
+      "text": "Lasă 90 de zile până la aplicare și acordă DGASPC un an pentru încărcarea cazurilor deja existente, pe baza evidențelor proprii; acestea beneficiază de un termen distinct de cele 5 zile pentru cazurile noi.",
+      "article": "art. III–V",
+      "quote": "În termen de un an de la data intrării în vigoare a prezentei legi, direcțiile generale de asistență socială și protecția copilului introduc în Observatorul național al copilului",
       "weight": 2
-    },
-    {
-      "text": "Registrul nu este public, deci datele despre copii abuzați sau ocrotiți nu pot fi consultate de oricine.",
-      "article": "art. I pct. 6 (art. 16 alin. (4))",
-      "quote": null,
-      "weight": 2
-    },
-    {
-      "text": "Un caz se poate închide doar cu o justificare scrisă, ca să nu fie abandonat în tăcere un copil aflat încă în pericol.",
-      "article": "art. I pct. 9 (art. 18¹ alin. (1)-(2))",
-      "quote": "Închiderea cazului în Registru se face numai prin mențiune motivată, introdusă de serviciul public de asistență socială sau de direcția generală de asistență socială și protecția copilului",
-      "weight": 2
-    },
-    {
-      "text": "Rolurile sunt împărțite clar: ANPDCA administrează sistemul, DGASPC coordonează și introduce cazurile grave, primăriile introduc cazurile de risc de separare.",
-      "article": "art. I pct. 7 (art. 16 alin. (6))",
-      "quote": "ANPDCA administrează sistemul informatic, gestionează evidența națională și asigură organizarea, coordonarea și controlul metodologic al activității autorităților și instituțiilor implicate",
-      "weight": 1
-    },
-    {
-      "text": "Cazurile deja existente sunt introduse în sistem în cel mult un an, ca registrul să fie complet de la început.",
-      "article": "art. III",
-      "quote": "direcțiile generale de asistență socială și protecția copilului introduc în Observatorul național al copilului, în condițiile metodologiei prevăzute la art. IV și pe baza datelor existente în evidențele proprii",
-      "weight": 1
-    },
-    {
-      "text": "Primăria trebuie să anunțe DGASPC când ajutorul local nu e suficient pentru a proteja copilul.",
-      "article": "art. I pct. 12 (art. 20 alin. (2) lit. d))",
-      "quote": "semnalarea către direcția generală de asistență socială și protecția copilului a cazurilor în care intervenția la nivel local nu este suficientă pentru protejarea copilului",
-      "weight": 1
-    },
-    {
-      "text": "Legea de bază a protecției copilului e corelată, iar DGASPC primesc explicit obligația de a introduce datele despre măsurile de protecție și victime.",
-      "article": "art. II pct. 1-2",
-      "quote": "datele necesare privind dispunerea, monitorizarea, modificarea, înlocuirea și încetarea măsurilor de protecție specială",
-      "weight": 1
-    },
-    {
-      "text": "Se extinde sistemul informatic existent, fără o instituție nouă sau un sistem paralel.",
-      "article": "art. I pct. 3 (art. 3 lit. k)) și pct. 6 (art. 16 alin. (3))",
-      "quote": null,
-      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Noul articol despre amenzi nu mai spune cine constată și aplică amenzile. Fără acest organ, sancțiunile riscă să rămână doar pe hârtie.",
-      "article": "art. I pct. 13 (art. 23)",
+      "text": "Elimină desemnarea expresă a agenților din minister și agențiile teritoriale, păstrând doar trimiterea generală la OG nr. 2/2001; aplicarea amenzilor vechi și noi devine juridic nesigură și poate fi contestată.",
+      "article": "art. I pct. 13, înlocuirea art. 23, inclusiv actualul alin. (3)",
       "quote": "Contravențiilor prevăzute la alin. (1) le sunt aplicabile dispozițiile Ordonanței Guvernului nr. 2/2001 privind regimul juridic al contravențiilor",
+      "lawQuote": "Constatarea contravențiilor și aplicarea sancțiunii se fac de către persoanele împuternicite din cadrul Ministerului Muncii și Solidarității Sociale și din agențiile teritoriale pentru plăți și inspecție socială.",
       "weight": 3
     },
     {
-      "text": "Nu e clar cine plătește amenda pentru întârziere, asistentul social sau instituția, și nu există excepție pentru pana de sistem ori lipsa de personal.",
-      "article": "art. I pct. 13 (art. 23 alin. (1) lit. d)-f) și alin. (3))",
-      "quote": "nerespectarea termenului de înregistrare prevăzut la art. 18 alin. (2);",
-      "weight": 2
-    },
-    {
-      "text": "Definiția copilului în risc include orice altă situație care cere intervenția autorităților, deci poate cuprinde aproape orice copil ajuns la asistența socială.",
-      "article": "art. I pct. 3 (art. 3 lit. i))",
-      "quote": "o situație de risc de separare de familie, abuz, neglijare, exploatare, trafic, orice formă de violență ori o altă situație care impune intervenția instituțiilor competente",
-      "weight": 2
-    },
-    {
-      "text": "Cât timp se păstrează datele, ce documente se încarcă și cine vede ce decide doar ministrul prin ordin. Legea nu fixează niciun termen maxim după închiderea cazului.",
-      "article": "art. I pct. 8 (art. 18 alin. (6))",
+      "text": "Precizează scopurile prelucrării, dar nu categoriile de date sensibile ori limitele păstrării; documentele, accesul și durata sunt lăsate unui ordin, cu risc de colectare excesivă și păstrare îndelungată.",
+      "article": "art. I pct. 8, art. 18 alin. (5)–(6)",
       "quote": "documentele care pot fi încărcate în sistem, nivelurile de acces ale utilizatorilor, responsabilitățile instituțiilor implicate, durata de păstrare a datelor",
+      "weight": 3
+    },
+    {
+      "text": "Nu precizează clar dacă amenzile de 2.000–5.000 lei vizează instituția sau angajatul desemnat; împărțirea obligațiilor între aceștia permite interpretări diferite și sancțiuni personale contestabile.",
+      "article": "art. I pct. 8, art. 18 alin. (1)–(3); pct. 13, art. 23 alin. (1) lit. d)–f) și a",
+      "quote": "Contravențiile prevăzute la alin. (1) lit. d) - f) se sancționează cu amendă de la 2.000 lei la 5.000 lei.",
       "weight": 2
     },
     {
-      "text": "Termenul de 5 zile curge de la constatarea riscului sau de la data la care instituția află de schimbare, momente nedefinite, deși de ele depinde o amendă.",
-      "article": "art. I pct. 8 (art. 18 alin. (2)-(3))",
-      "quote": "de la data la care serviciul public de asistență socială sau direcția generală de asistență socială și protecția copilului, după caz, ia cunoștință de modificarea situației copilului",
+      "text": "Definiția cuprinde și alte intervenții din Legea nr. 272/2004, dar înregistrarea este repartizată explicit doar pentru separare, protecție specială și victime; celelalte cazuri pot rămâne fără responsabil clar.",
+      "article": "art. I pct. 3, art. 3 lit. i); pct. 7, art. 16 alin. (6) lit. c)–d)",
+      "quote": "ori o altă situație care impune intervenția instituțiilor competente potrivit Legii nr. 272/2004 privind protecția și promovarea drepturilor copilului",
       "weight": 2
     },
     {
-      "text": "Proiectul nu estimează costul adaptării sistemului și al muncii în plus și nu indică sursa banilor. Ambele sunt amânate pentru etapa de implementare.",
-      "article": "art. III; expunerea de motive",
-      "quote": null,
+      "text": "Înlocuiește operatorii calificați cu personal desemnat, fără cerințe explicite de instruire, și elimină coordonarea printr-un reprezentant DGASPC; coordonarea instituției rămâne, dar responsabilitatea practică se diluează.",
+      "article": "art. I pct. 8, înlocuirea art. 18 alin. (1)–(2); pct. 7, art. 16 alin. (6) lit. ",
+      "quote": "se realizează de personalul desemnat din cadrul serviciului public de asistență socială sau al direcției generale de asistență socială și protecția copilului",
+      "lawQuote": "se realizează de către asistentul social sau, după caz, de către tehnicianul în asistență socială responsabil cu activitatea de prevenire a separării copilului de familie",
       "weight": 2
     },
     {
-      "text": "Închiderea greșită a cazului se amendează, dar ținerea lui deschisă fără motiv nu. Asta împinge spre dosare care nu se mai închid și spre familii urmărite inutil ani la rând.",
-      "article": "art. I pct. 9 (art. 18¹ alin. (1)) și pct. 13 (art. 23 alin. (1) lit. f))",
-      "quote": "Cazul copilului înregistrat în Registru rămâne activ până la constatarea motivată a încetării situației de risc",
-      "weight": 1
-    },
-    {
-      "text": "Primăriile introduc doar cazurile de risc de separare, iar DGASPC doar victimele și copiii ocrotiți. Pentru „alte situații” din definiție nu e clar cine înregistrează.",
-      "article": "art. I pct. 7 (art. 16 alin. (6) lit. c)-d))",
-      "quote": "introduc și actualizează datele privind copiii aflați în situație de risc de separare de familie, cu domiciliul sau reședința în unitatea administrativ-teritorială respectivă",
-      "weight": 1
-    },
-    {
-      "text": "Ordinul ministrului poate apărea chiar în ziua în care obligațiile și amenzile intră în vigoare, deci instituțiile nu au timp să se adapteze.",
-      "article": "art. IV și art. V",
+      "text": "Nu prevede resurse suplimentare pentru noile sarcini, iar metodologia poate apărea chiar la intrarea în vigoare; termenele de 5 zile pot începe înainte ca sistemul și personalul să fie pregătite.",
+      "article": "art. I pct. 7–10; art. IV–V",
       "quote": "În termen de 90 de zile de la data publicării prezentei legi, ministrul muncii, familiei, tineretului și solidarității sociale modifică și completează metodologia",
-      "weight": 1
-    },
-    {
-      "text": "Interdicția vizează doar profilarea „neautorizată”, ceea ce sugerează că profilarea copiilor ar putea fi permisă dacă e autorizată, fără să spună de cine și cum.",
-      "article": "art. I pct. 11 (art. 19 alin. (6))",
-      "quote": "Se interzice utilizarea datelor din Registru în scopuri electorale, comerciale, de publicitate, de profilare neautorizată sau în orice alt scop străin de protecția copilului",
-      "weight": 1
-    },
-    {
-      "text": "Legea nu spune explicit că părinții sau copilul sunt informați despre înregistrare și pot cere acces sau corectarea datelor. Se bazează doar pe trimiterea generală la GDPR.",
-      "article": "art. I pct. 6 (art. 16 alin. (5))",
-      "quote": null,
-      "weight": 1
-    },
-    {
-      "text": "Greșeală de redactare („exploataării”) repetată în două locuri, mărunt dar de corectat.",
-      "article": "art. I pct. 7 (art. 16 alin. (6) lit. d)); art. II pct. 2",
-      "quote": "datele privind copiii victime ale abuzului, neglijării, exploataării, traficului sau oricărei forme de violență",
-      "weight": 1
+      "weight": 2
     }
   ],
   "fix": {
-    "text": "Art. 23 trebuie să desemneze agenții constatatori (ex. inspectorii sociali și ANPDCA) și să precizeze cine răspunde pentru întârzieri, exceptând situațiile tehnice neimputabile.",
+    "text": "La art. I pct. 13, numiți agenții și destinatarii amenzilor, iar la pct. 8, fixați categoriile datelor, limitele păstrării, accesul, instruirea și coordonarea; rămân riscuri privind cazurile neatribuite și resursele aplicării.",
     "removes": [
       0,
-      1
+      1,
+      2,
+      4
     ],
-    "levelAfter": "green",
+    "levelAfter": "yellow",
     "scoreAfter": 2.5
   },
   "quotes": {
-    "checked": 21,
-    "verified": 21
+    "checked": 14,
+    "verified": 14,
+    "lawChecked": 6,
+    "lawVerified": 6
   }
 }

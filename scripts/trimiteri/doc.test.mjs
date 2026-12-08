@@ -106,6 +106,14 @@ test('parseDocument cleanly reconstructs major Romanian codes and tricky real do
     // Old portal notes („eliminat prin respingerea”, „a revenit la forma inițială”) stripped cleanly
     const og26 = load('og-26-2000');
     assert.ok(!og26.mainById.get('art-1^1')?.parsed.fullText.includes('MONITORUL OFICIAL'));
+    // v5 regressions: Notă quoted-article exits, paren points `1)`, unnumbered paragraphs, partial annex HG wrapper
+    assert.equal(checkUnitPath(load('lege-18-1991'), 'art-92/alin-3').status, 'ok');
+    assert.equal(checkUnitPath(cf, 'art-76/alin-2/lit-s').status, 'ok');
+    assert.equal(checkUnitPath(load('lege-61-1991'), 'art-2/pct-3').status, 'ok');
+    assert.equal(checkUnitPath(load('lege-504-2002'), 'art-1/alin-1/pct-1').status, 'ok');
+    assert.equal(checkUnitPath(load('lege-114-1996'), 'art-53/alin-2/lit-a').status, 'ok');
+    assert.equal(checkUnitPath(load('hg-1516-2004'), 'art-32').status, 'incomplete_annexes');
+    assert.equal(checkUnitPath(load('lege-35-1994'), 'art-5/alin-3').status, 'repealed');
   } finally {
     store.close();
   }

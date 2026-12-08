@@ -191,6 +191,23 @@ test('extractReferences handles external, internal, same-act backref, no-guessin
       src,
     );
     assert.equal(e19.refs[0].context, 'historical_ack');
+
+    // v5 regression: multi-line list items under an intro line naming an external act must NOT become bare_internal!
+    const e20 = extractReferences(
+      '(1) Aplicabilitatea unor dispoziții prevăzute în Legea nr. 198/2023 se prorogă după cum urmează:\na) art. 67 alin. (4) se prorogă;\nh) art. 77 alin. (4) se prorogă.',
+      idx,
+      src,
+    );
+    assert.equal(e20.refs.filter((r) => r.kind === 'internal').length, 0);
+    assert.ok(e20.stats.ambiguousUnitRefs >= 2);
+
+    // v5 regression: explicit historical-version snapshot „în vigoare la data de 31 decembrie 2023”
+    const e21 = extractReferences(
+      'Prin derogare de la prevederile art. 120 din Legea nr. 227/2015, în vigoare la data de 31 decembrie 2023, contribuabilii depun declarația.',
+      idx,
+      src,
+    );
+    assert.equal(e21.refs[0].context, 'historical_ack');
   } finally {
     store.close();
   }

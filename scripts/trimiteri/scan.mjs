@@ -321,7 +321,12 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
       }
       for (const ax of pd.annexes) {
         if (ax.repealed) continue;
-        if (ax.text.trim()) {
+        // Ignorăm tabelele istorice de referință din anexe (ex. Anexa nr. 8 din Legea 360/2023: „SALARIUL MINIM PE ȚARĂ | Anul | Actul normativ prin care s-a stabilit”)
+        const isHistoricalLookupTable =
+          /Actul\s+normativ\s+prin\s+care\s+s-a\s+stabilit|SALARIUL\s+MINIM\s+PE\s+[ȚŢ]AR[ĂA]|CÂ[ȘŞ]TIGUL\s+SALARIAL\s+MEDIU/iu.test(
+            ax.text.slice(0, 400),
+          );
+        if (ax.text.trim() && !isHistoricalLookupTable) {
           scanItems.push({ id: ax.id, label: ax.label, section: 'annex', text: ax.text, notes: ax.notes, annex: ax, isAmendingUnit: false });
         }
         for (const u of ax.units) {
@@ -338,11 +343,16 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
         }
       }
 
+      // Dacă actul sursă însuși este un act pur de modificare/completare al altor acte („pentru modificarea și completarea...”),
+      // textele citate ale articolelor modificate pot fi sparte în unități proprii de portal (ex. OG 6/2025, OG 13/2011),
+      // astfel încât trimiterile goale `art. X` se referă adesea la actul modificat, nu la actul de modificare.
+      const isAmendingAct = /^\s*(?:pentru|privind)\s+(?:modificarea|completarea|abrogarea)\b/iu.test(srcAct.title ?? '');
+
       for (const item of scanItems) {
         totals.units_scanned++;
         const { refs, stats } = extractReferences(item.text, actIndex, srcAct, {
           numbering: pd.numbering ?? 'arabic',
-          allowBareInternal: item.section !== 'preamble' && !item.isAmendingUnit,
+          allowBareInternal: item.section !== 'preamble' && !item.isAmendingUnit && !isAmendingAct,
         });
 
         totals.refs_unit_total += stats.totalUnitRefs;

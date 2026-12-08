@@ -19,15 +19,16 @@ import { aknRef } from './akn.mjs';
 import { parseDocument, checkUnitPath } from './doc.mjs';
 import { buildActIndex, extractReferences, findActMentions } from './resolver.mjs';
 import { createRedirectFinder, createBlameTracer } from './redirect.mjs';
+import {
+  ACTE_DIR as DEFAULT_ACTE_DIR,
+  DATA_DIR as DEFAULT_DATA_DIR,
+  TRIMITERI_CACHE_DIR as DEFAULT_OUT_DIR,
+} from './paths.mjs';
 
 register('../lib/ts-resolve.mjs', import.meta.url);
 const { findRefs, refIds } = await import('../../src/lib/citari.ts');
 const { supNorm, idPart } = await import('../../src/lib/citari-text.ts');
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const DEFAULT_ACTE_DIR = path.join(ROOT, '.cache/acte');
-const DEFAULT_DATA_DIR = path.join(ROOT, 'data');
-const DEFAULT_OUT_DIR = path.join(ROOT, 'out');
 const BASE_URL = 'https://destraja.ro';
 
 const CLOSED_STAGE_RE =

@@ -10,11 +10,7 @@ import { openStore } from './store.mjs';
 import { parseDocument } from './doc.mjs';
 import { buildActIndex } from './resolver.mjs';
 import { loadBillMetadata, extractBillRepublicationYears, readBillFormText } from './lint-bills.mjs';
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const ACTE_DIR = path.join(ROOT, '.cache/acte');
-const DATA_DIR = path.join(ROOT, 'data');
-const OUT_DIR = path.join(ROOT, 'out');
+import { ACTE_DIR, DATA_DIR, TRIMITERI_CACHE_DIR as OUT_DIR } from './paths.mjs';
 
 /** Extrage anii de republicare menționați în antetele proiectelor active (`data/texts/` + `data/citari/`) pentru fiecare act țintă. */
 export function collectBillRepublicationHints(actIndex, dataDir = DATA_DIR) {

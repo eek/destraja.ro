@@ -19,10 +19,8 @@ import { aknRef } from './akn.mjs';
 import { parseDocument, checkUnitPath } from './doc.mjs';
 import { buildActIndex, extractReferences } from './resolver.mjs';
 import { createRedirectFinder, createBlameTracer } from './redirect.mjs';
+import { ACTE_DIR as DEFAULT_ACTE_DIR, TRIMITERI_CACHE_DIR as DEFAULT_OUT_DIR } from './paths.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const DEFAULT_ACTE_DIR = path.join(ROOT, '.cache/acte');
-const DEFAULT_OUT_DIR = path.join(ROOT, 'out');
 const BASE_URL = 'https://destraja.ro/acte/';
 
 /**

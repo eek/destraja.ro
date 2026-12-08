@@ -22,13 +22,15 @@ import {
   RENUMBER_CLAUSE_RE,
 } from './lint-bills.mjs';
 
+import {
+  ACTE_DIR as DEFAULT_ACTE_DIR,
+  DATA_DIR as DEFAULT_DATA_DIR,
+  TRIMITERI_CACHE_DIR as DEFAULT_OUT_DIR,
+} from './paths.mjs';
+
 register('../lib/ts-resolve.mjs', import.meta.url);
 const { findRefs, refIds } = await import('../../src/lib/citari.ts');
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const DEFAULT_ACTE_DIR = path.join(ROOT, '.cache/acte');
-const DEFAULT_DATA_DIR = path.join(ROOT, 'data');
-const DEFAULT_OUT_DIR = path.join(ROOT, 'out');
 const BASE_URL = 'https://destraja.ro';
 
 const normBillNum = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9/]+/g, '').trim();

@@ -4,7 +4,7 @@ import StrajaLegi.Core
 # StrajaLegi.Generated.AknFacts
 
 Fișier generat determinist de `scripts/trimiteri/gen-lean.mjs` din documentele
-OASIS Akoma Ntoso 3.0 XML (`out/akn/acts/*.akn.xml` și `out/akn/bills/*.akn.xml`)
+OASIS Akoma Ntoso 3.0 XML (`.cache/trimiteri/akn/acts/*.akn.xml` și `.cache/trimiteri/akn/bills/*.akn.xml`)
 și din constatările verificate manual pe Monitorul Oficial / PDF-urile oficiale ale Parlamentului.
 
 Toate teoremele de mai jos sunt verificate automat de kernelul Lean 4 (0 `sorry`).

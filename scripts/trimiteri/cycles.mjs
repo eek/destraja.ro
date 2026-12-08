@@ -19,13 +19,11 @@ import { openStore } from './store.mjs';
 import { aknRef } from './akn.mjs';
 import { parseDocument, isRepealedText } from './doc.mjs';
 import { buildActIndex, extractReferences } from './resolver.mjs';
+import { ACTE_DIR as DEFAULT_ACTE_DIR, TRIMITERI_CACHE_DIR as DEFAULT_OUT_DIR } from './paths.mjs';
 
 register('../lib/ts-resolve.mjs', import.meta.url);
 const { supNorm, idPart } = await import('../../src/lib/citari-text.ts');
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const DEFAULT_ACTE_DIR = path.join(ROOT, '.cache/acte');
-const DEFAULT_OUT_DIR = path.join(ROOT, 'out');
 const BASE_URL = 'https://destraja.ro';
 
 // ─── 1. Detectarea articolelor și unităților de definiții ────────────────────────────────────────────────────────

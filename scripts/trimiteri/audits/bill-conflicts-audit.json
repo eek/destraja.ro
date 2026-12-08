@@ -1,0 +1,1430 @@
+{
+  "generated_at": "2026-12-09T00:25:00+02:00",
+  "method": "exhaustive_manual_visual_verification_against_official_parliament_pdfs",
+  "pre_fix_audited": 46,
+  "pre_fix_tp": 45,
+  "pre_fix_fp": 1,
+  "pre_fix_precision": 0.9783,
+  "total_audited": 45,
+  "tp": 45,
+  "fp": 0,
+  "precision": 1.0,
+  "fixed_false_positives": [
+    {
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-303-2022",
+      "target_cite": "Legea nr. 303/2022",
+      "target_unit_id": "art-63",
+      "bills": ["b599-2026", "plx-746-2026"],
+      "verdict": "FP",
+      "reason": "Același scan PDF (pagina 4 identică). B599/2026 a fost retras de inițiatori la 16.11.2026 (stadiu «Retras de către inițiator» în data/senat-bills.json) și redepus la Cameră ca Pl-x 746/2026.",
+      "fix": "loadBillMetadata din lint-bills.mjs citește acum câmpul b.stage din data/senat-bills.json și exclude automat proiectele retrase/închise la Senat."
+    }
+  ],
+  "items": [
+    {
+      "id": "BC-0001",
+      "natural_key": "concurrent_insert_collision|cod-de-procedura-civila-2010|art-782/alin-1^1|plx-637-2026,plx-638-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "cod-de-procedura-civila-2010",
+      "target_cite": "Codul de procedură civilă (Legea nr. 134/2010)",
+      "target_unit_id": "art-782/alin-1^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-637-2026",
+          "bill_id": "Pl-x 637/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-9",
+          "pdf_file": "forma_initiatorului_pl726.pdf",
+          "pdf_page": "5",
+          "summary": "Introduce alin. (1^1)-(1^3) la art. 782 privind poprirea pentru creanțe sub 10.000 lei abia după termenul de la art. 630 alin. (4)."
+        },
+        {
+          "slug": "plx-638-2026",
+          "bill_id": "Pl-x 638/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-5",
+          "pdf_file": "forma_initiatorului_pl727.pdf",
+          "pdf_page": "2",
+          "summary": "Introduce un alt alin. (1^1) la art. 782 privind poprirea înainte de termenul de somație de la art. 667 alin. (1)."
+        }
+      ],
+      "note": "Ambele proiecte sunt simultan pe ordinea de zi a Camerei Deputaților și inserează două alineate (1^1) complet diferite în art. 782 din Codul de procedură civilă."
+    },
+    {
+      "id": "BC-0002",
+      "natural_key": "concurrent_insert_collision|cod-muncii-2003|art-260/alin-1/lit-v|plx-111-2026,plx-82-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "cod-muncii-2003",
+      "target_cite": "Codul muncii (Legea nr. 53/2003)",
+      "target_unit_id": "art-260/alin-1/lit-v",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-111-2026",
+          "bill_id": "Pl-x 111/2026",
+          "op": "introduce",
+          "unit_id": "art-unic/pct-2",
+          "pdf_file": "forma_initiatorului_pl122.pdf",
+          "pdf_page": "3",
+          "summary": "Introduce lit. v) la art. 260 alin. (1): amendă 5.000-10.000 lei pentru neaplicarea majorărilor salariului minim pe vechime și studii (art. 164 alin. 2-3)."
+        },
+        {
+          "slug": "plx-82-2026",
+          "bill_id": "PL-x 82/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-12",
+          "pdf_file": "forma_senat_se73.pdf",
+          "pdf_page": "5",
+          "summary": "Forma adoptată de Senat (16 feb. 2026) introduce lit. v) și w) la art. 260 alin. (1): amendă 30.000-50.000 lei pentru nerespectarea obligațiilor anti-hărțuire (art. 40^1 alin. 1)."
+        }
+      ],
+      "note": "Două proiecte pe teme complet diferite (salariu minim vs. prevenirea violenței și hărțuirii) revendică simultan exact poziția lit. v) din art. 260 alin. (1) al Codului muncii."
+    },
+    {
+      "id": "BC-0003",
+      "natural_key": "concurrent_insert_collision|lege-123-2012|art-73^2|b585-2026,b618-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-123-2012",
+      "target_cite": "Legea nr. 123/2012",
+      "target_unit_id": "art-73^2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b585-2026",
+          "bill_id": "B585/2026",
+          "op": "introduce",
+          "unit_id": "art-ii",
+          "pdf_file": "forma_initiatorului_26L678FG.PDF",
+          "pdf_page": "7",
+          "summary": "Art. II introduce art. 73^2-73^10 privind producerea, stocarea și partajarea energiei fotovoltaice pe părțile comune ale condominiilor."
+        },
+        {
+          "slug": "b618-2026",
+          "bill_id": "B618/2026",
+          "op": "introduce",
+          "unit_id": "art-ii/pct-2",
+          "pdf_file": "forma_initiatorului_26b618FG.PDF",
+          "pdf_page": "2",
+          "summary": "Art. II pct. 2 introduce un alt art. 73^2 privind sistemele fotovoltaice de balcon (≤ 800 VA, injecție zero)."
+        }
+      ],
+      "note": "Două proiecte simultan la Senat pe energie solară rezidențială inserează ambele art. 73^2 în Legea energiei nr. 123/2012 cu regimuri complet diferite."
+    },
+    {
+      "id": "BC-0004",
+      "natural_key": "concurrent_insert_collision|lege-145-2014|art-13^1|b634-2026,plx-161-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-145-2014",
+      "target_cite": "Legea nr. 145/2014",
+      "target_unit_id": "art-13^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b634-2026",
+          "bill_id": "B634/2026",
+          "op": "introduce",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_26b634FG.PDF",
+          "pdf_page": "1",
+          "summary": "Articol unic introduce art. 13^1: microproducătorii agricoli sub 100.000 euro pot vinde în orice loc, inclusiv în parcări publice sau private."
+        },
+        {
+          "slug": "plx-161-2026",
+          "bill_id": "Pl-x 161/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl172.pdf",
+          "pdf_page": "1",
+          "summary": "Art. I pct. 2 introduce un alt art. 13^1: obligațiile primăriilor privind dotările minime (toalete, apă curentă) pentru piețele volante."
+        }
+      ],
+      "note": "Coliziune directă de inserare pe art. 13^1 din Legea nr. 145/2014 (piața produselor agricole) între un proiect din Senat și unul din Camera Deputaților."
+    },
+    {
+      "id": "BC-0005",
+      "natural_key": "concurrent_insert_collision|lege-18-1991|art-27/alin-2^4|b667-2026,plx-452-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-18-1991",
+      "target_cite": "Legea nr. 18/1991",
+      "target_unit_id": "art-27/alin-2^4",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b667-2026",
+          "bill_id": "B667/2026",
+          "op": "introduce",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_26b667FG.PDF",
+          "pdf_page": "1",
+          "summary": "Introduce art. 27 alin. (2^4)-(2^10) privind emiterea titlurilor pe terenuri necooperativizate FĂRĂ obligativitatea înscrierii în registrul agricol/fiscal."
+        },
+        {
+          "slug": "plx-452-2026",
+          "bill_id": "Pl-x 452/2026",
+          "op": "introduce",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_pl496.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce un alt art. 27 alin. (2^4) care cere EXPRES ca deținătorii să figureze în registrele agricole și evidențele fiscale."
+        }
+      ],
+      "note": "Atât coliziune de numerotare pe art. 27 alin. (2^4) din Legea fondului funciar nr. 18/1991, cât și contradicție deontică directă privind cerința înscrierii în registrul agricol și fiscal."
+    },
+    {
+      "id": "BC-0006",
+      "natural_key": "concurrent_insert_collision|lege-334-2006|art-25/alin-4|plx-678-2026,plx-781-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-334-2006",
+      "target_cite": "Legea nr. 334/2006",
+      "target_unit_id": "art-25/alin-4",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-678-2026",
+          "bill_id": "Pl-x 678/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl771.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce art. 25 alin. (4)-(5): plafon de 20% din subvenții pentru presă/propagandă și raport anual către AEP."
+        },
+        {
+          "slug": "plx-781-2026",
+          "bill_id": "Pl-x 781/2026",
+          "op": "introduce",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl898.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce art. 25 alin. (4)-(7): interdicție de a încheia contracte din subvenții cu conducerea partidului sau rude până la gradul IV."
+        }
+      ],
+      "note": "Două proiecte la comisii în Camera Deputaților inserează simultan texte diferite în art. 25 alin. (4)-(5) din Legea nr. 334/2006 privind finanțarea partidelor."
+    },
+    {
+      "id": "BC-0007",
+      "natural_key": "concurrent_insert_collision|lege-411-2004|art-43/alin-5|plx-44-2026,plx-86-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-411-2004",
+      "target_cite": "Legea nr. 411/2004",
+      "target_unit_id": "art-43/alin-5",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-44-2026",
+          "bill_id": "PL-x 44/2026",
+          "op": "introduce",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_senat_se36.pdf",
+          "pdf_page": "1",
+          "summary": "Adoptat tacit de Senat: introduce alin. (5) care majorează cota Pilonului II la 5,25% de la 1 ianuarie 2026."
+        },
+        {
+          "slug": "plx-86-2026",
+          "bill_id": "PL-x 86/2026",
+          "op": "introduce",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_senat_se78.pdf",
+          "pdf_page": "1",
+          "summary": "Adoptat tacit de Senat: introduce alin. (5) privind contribuția opțională suplimentară a angajatorului deductibilă în limita a 150 euro/lună."
+        }
+      ],
+      "note": "Ambele proiecte au trecut tacit de Senat și introduc simultan două alineate (5) complet diferite în art. 43 din Legea nr. 411/2004 (Pilonul II)."
+    },
+    {
+      "id": "BC-0008",
+      "natural_key": "concurrent_insert_collision|lege-411-2004|art-43/alin-6|plx-44-2026,plx-86-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-411-2004",
+      "target_cite": "Legea nr. 411/2004",
+      "target_unit_id": "art-43/alin-6",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-44-2026",
+          "bill_id": "PL-x 44/2026",
+          "op": "introduce",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_senat_se36.pdf",
+          "pdf_page": "1",
+          "summary": "Adoptat tacit de Senat: introduce alin. (6) care majorează cota Pilonului II la 6% de la 1 ianuarie 2027."
+        },
+        {
+          "slug": "plx-86-2026",
+          "bill_id": "PL-x 86/2026",
+          "op": "introduce",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_senat_se78.pdf",
+          "pdf_page": "1",
+          "summary": "Adoptat tacit de Senat: introduce alin. (6) privind normele metodologice prin HG în termen de 60 de zile pentru contribuția opțională."
+        }
+      ],
+      "note": "Același cuplu de proiecte adoptate tacit de Senat intră în coliziune și pe art. 43 alin. (6) din Legea nr. 411/2004."
+    },
+    {
+      "id": "BC-0009",
+      "natural_key": "concurrent_insert_collision|lege-45-2009|art-54/alin-7|plx-177-2026,plx-311-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-45-2009",
+      "target_cite": "Legea nr. 45/2009",
+      "target_unit_id": "art-54/alin-7",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-177-2026",
+          "bill_id": "PL-x 177/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_senat_se196.pdf",
+          "pdf_page": "1",
+          "summary": "Adoptat de Senat (9 mar. 2026, pe ordinea de zi): introduce alin. (7) pentru trecerea a 0,2387 ha din Băneasa (MF 108348) în administrarea ISTIS."
+        },
+        {
+          "slug": "plx-311-2026",
+          "bill_id": "PL-x 311/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_senat_se342.pdf",
+          "pdf_page": "2",
+          "summary": "Adoptat de Senat (7 apr. 2026, pe ordinea de zi): introduce alin. (7) pentru trecerea a 53,2382 ha din Oradea (MF 152071) în proprietatea Municipiului Oradea."
+        }
+      ],
+      "note": "Ambele proiecte au trecut de Senat și sunt simultan pe ordinea de zi a Camerei Deputaților, inserând două transferuri imobiliare distincte exact la art. 54 alin. (7) din Legea nr. 45/2009."
+    },
+    {
+      "id": "BC-0010",
+      "natural_key": "concurrent_insert_collision|lege-544-2001|art-5/alin-6|b660-2026,plx-160-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-544-2001",
+      "target_cite": "Legea nr. 544/2001",
+      "target_unit_id": "art-5/alin-6",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b660-2026",
+          "bill_id": "B660/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_26b660FG.PDF",
+          "pdf_page": "1",
+          "summary": "Introduce art. 5 alin. (6): autoritățile pot răspunde la cereri 544 printr-un link direct către pagina unde informația e deja publicată."
+        },
+        {
+          "slug": "plx-160-2026",
+          "bill_id": "Pl-x 160/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl171.pdf",
+          "pdf_page": "2",
+          "summary": "Introduce art. 5 alin. (6): instituțiile publice au obligația de a menține publicate din oficiu informațiile de la alin. (1)-(3) timp de 5 ani."
+        }
+      ],
+      "note": "Două proiecte distincte de modificare a Legii nr. 544/2001 (B660/2026 la Senat și Pl-x 160/2026 la Cameră) inserează două alineate (6) diferite la art. 5."
+    },
+    {
+      "id": "BC-0011",
+      "natural_key": "concurrent_insert_collision|lege-544-2001|art-6/alin-4|b660-2026,plx-160-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-544-2001",
+      "target_cite": "Legea nr. 544/2001",
+      "target_unit_id": "art-6/alin-4",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b660-2026",
+          "bill_id": "B660/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_26b660FG.PDF",
+          "pdf_page": "1",
+          "summary": "Introduce art. 6 alin. (4)-(6): autoritatea poate cere solicitantului confirmarea identității când are indicii privind caracterul real al datelor."
+        },
+        {
+          "slug": "plx-160-2026",
+          "bill_id": "Pl-x 160/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_initiatorului_pl171.pdf",
+          "pdf_page": "2",
+          "summary": "Introduce art. 6 alin. (4)-(5): instituțiile pot refuza motivat comunicarea informațiilor încadrate la regim special și stabilesc modalitățile de comunicare."
+        }
+      ],
+      "note": "Același cuplu de proiecte (B660/2026 vs. Pl-x 160/2026) intră în coliziune dublă și pe art. 6 alin. (4)-(5) din Legea nr. 544/2001."
+    },
+    {
+      "id": "BC-0012",
+      "natural_key": "concurrent_insert_collision|lege-61-1993|art-3^1|plx-137-2026,plx-679-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-61-1993",
+      "target_cite": "Legea nr. 61/1993",
+      "target_unit_id": "art-3^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-137-2026",
+          "bill_id": "Pl-x 137/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl141.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce art. 3^1: card social educațional alimentat lunar cu 500 lei pentru manuale, rechizite, uniforme și alimente."
+        },
+        {
+          "slug": "plx-679-2026",
+          "bill_id": "Pl-x 679/2026",
+          "op": "introduce",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl772.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce art. 3^1: alocație unică pentru nou-născut de 2.500 lei (5.000 lei pentru copil cu handicap)."
+        }
+      ],
+      "note": "Două beneficii sociale distincte (card educațional lunar vs. primă unică de naștere) revendică simultan art. 3^1 în Legea nr. 61/1993 privind alocația de stat pentru copii."
+    },
+    {
+      "id": "BC-0013",
+      "natural_key": "concurrent_insert_collision|lege-69-2000|art-88/lit-q|plx-420-2025,plx-440-2025",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-69-2000",
+      "target_cite": "Legea nr. 69/2000",
+      "target_unit_id": "art-88/lit-q",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-420-2025",
+          "bill_id": "PL-x 420/2025",
+          "op": "introduce",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_senat_se523.pdf",
+          "pdf_page": "2",
+          "summary": "Adoptat de Senat (20 oct. 2025, raport): introduce art. 88 lit. q) — nemotivarea hotărârilor disciplinare (art. 47^1), amendă 2.000-6.000 lei (art. 89 alin. 1 lit. g)."
+        },
+        {
+          "slug": "plx-440-2025",
+          "bill_id": "PL-x 440/2025",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_senat_se547.pdf",
+          "pdf_page": "2",
+          "summary": "Adoptat de Senat (27 oct. 2025, raport): introduce art. 88 lit. q) — necomunicarea premiilor publice în 5 zile (art. 67^1 alin. 5), amendă 3.000-10.000 lei (art. 89 alin. 1 lit. e)."
+        }
+      ],
+      "note": "Risc grav de deturnare a sancțiunii: ambele proiecte au trecut de Senat la o săptămână distanță, sunt la raport și definesc două contravenții diferite la art. 88 lit. q), cu amenzi diferite în art. 89."
+    },
+    {
+      "id": "BC-0014",
+      "natural_key": "concurrent_insert_collision|lege-69-2000|art-88/lit-r|plx-418-2026,plx-688-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-69-2000",
+      "target_cite": "Legea nr. 69/2000",
+      "target_unit_id": "art-88/lit-r",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-418-2026",
+          "bill_id": "Pl-x 418/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl452.pdf",
+          "pdf_page": "4",
+          "summary": "Introduce art. 88 lit. r) privind protecția sportivilor contra abuzurilor (art. 86^3-86^7); bonus: la p. 5 pct. 3, amenda de la art. 89 lit. h) citează eronat art. 88 lit. q) în loc de lit. r)."
+        },
+        {
+          "slug": "plx-688-2026",
+          "bill_id": "Pl-x 688/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_initiatorului_pl782.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce art. 88 lit. r) pentru nerespectarea cotei de 30% din bugetul local alocat sportului pentru copii și juniori (art. 18^1 alin. 5), amendă 10.000-50.000 lei la art. 89 lit. h)."
+        }
+      ],
+      "note": "Două contravenții complet distincte (abuzuri în sport vs. finanțarea sportului juvenil) intră în coliziune pe exact art. 88 lit. r) (și pe art. 89 lit. h)) din Legea sportului nr. 69/2000."
+    },
+    {
+      "id": "BC-0015",
+      "natural_key": "concurrent_insert_collision|lege-82-1993|art-4^6|b632-2026,plx-453-2025",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-82-1993",
+      "target_cite": "Legea nr. 82/1993",
+      "target_unit_id": "art-4^6",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b632-2026",
+          "bill_id": "B632/2026",
+          "op": "introduce",
+          "unit_id": "art-ii",
+          "pdf_file": "forma_initiatorului_26b632FG.PDF",
+          "pdf_page": "2",
+          "summary": "Art. II introduce art. 4^6: înregistrarea foto-audio-video (bodycam) fără consimțământ a controalelor personalului ARBDD."
+        },
+        {
+          "slug": "plx-453-2025",
+          "bill_id": "Pl-x 453/2025",
+          "op": "introduce",
+          "unit_id": "art-i/pct-5",
+          "pdf_file": "forma_initiatorului_pl570.pdf",
+          "pdf_page": "3",
+          "summary": "Art. I pct. 5 introduce art. 4^6: limitarea ambarcațiunilor de agrement din Delta Dunării la maximum 16 pasageri + 1 conducător."
+        }
+      ],
+      "note": "Coliziune de inserare pe art. 4^6 din Legea Rezervației Biosferei Delta Dunării nr. 82/1993 (bodycam ARBDD vs. capacitate ambarcațiuni)."
+    },
+    {
+      "id": "BC-0016",
+      "natural_key": "concurrent_insert_collision|oug-195-2002|art-100/alin-1/pct-15|b539-2026,plx-560-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "oug-195-2002",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 195/2002",
+      "target_unit_id": "art-100/alin-1/pct-15",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b539-2026",
+          "bill_id": "B539/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_26L636FG.PDF",
+          "pdf_page": "2",
+          "summary": "Introduce art. 100 alin. (1) pct. 15: sancționarea filtrării traficului de motociclete cu nerespectarea art. 45^1 alin. (3) (în contextul legalizării filtrării ≤ 20 km/h)."
+        },
+        {
+          "slug": "plx-560-2026",
+          "bill_id": "PL-x 560/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_senat_se637.pdf",
+          "pdf_page": "2",
+          "summary": "Adoptat tacit de Senat: introduce art. 100 alin. (1) pct. 15: sancționarea staționării pe locurile de încărcare pentru vehicule electrice."
+        }
+      ],
+      "note": "Două contravenții rutiere complet distincte (filtrarea traficului moto vs. ocuparea stațiilor EV) revendică exact poziția art. 100 alin. (1) pct. 15 din Codul rutier (OUG nr. 195/2002)."
+    },
+    {
+      "id": "BC-0017",
+      "natural_key": "concurrent_insert_collision|oug-195-2002|art-101/alin-3/lit-i|plx-507-2026,plx-658-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "oug-195-2002",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 195/2002",
+      "target_unit_id": "art-101/alin-3/lit-i",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-507-2026",
+          "bill_id": "PL-x 507/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_senat_se563.pdf",
+          "pdf_page": "2",
+          "summary": "Adoptat de Senat (23 iun. 2026): introduce art. 101 alin. (3) lit. i) — nerespectarea obligației de oprire în spatele autovehiculului școlar oprit (art. 53^1)."
+        },
+        {
+          "slug": "plx-658-2026",
+          "bill_id": "Pl-x 658/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_initiatorului_pl749.pdf",
+          "pdf_page": "2",
+          "summary": "Introduce art. 101 alin. (3) lit. i) — încălcarea interdicției de filtrare moto (art. 54^2 alin. 2-3) soldată cu pagube materiale (notă: în contradicție deontică directă cu B539/2026 care permite filtrarea!)."
+        }
+      ],
+      "note": "Coliziune pe art. 101 alin. (3) lit. i) din Codul rutier (oprire la autobuz școlar vs. interzicerea filtrării moto, care la rândul ei contrazice frontal B539/2026)."
+    },
+    {
+      "id": "BC-0018",
+      "natural_key": "concurrent_insert_collision|oug-195-2002|art-70/alin-2^1|plx-267-2026,plx-672-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "oug-195-2002",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 195/2002",
+      "target_unit_id": "art-70/alin-2^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-267-2026",
+          "bill_id": "Pl-x 267/2026",
+          "op": "introduce",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl285.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce art. 70 alin. (2^1): interzicerea trotinetelor electrice sub 14 ani și obligația de supraveghere a părinților."
+        },
+        {
+          "slug": "plx-672-2026",
+          "bill_id": "PL-x 672/2026",
+          "op": "introduce",
+          "unit_id": "art-i",
+          "pdf_file": "forma_senat_se767.pdf",
+          "pdf_page": "1",
+          "summary": "Adoptat de Senat (12 oct. 2026): introduce art. 70 alin. (2^1): obligativitatea promovării unui curs de legislație rutieră și înscrierea în registrul ARR pentru conducerea trotinetei electrice."
+        }
+      ],
+      "note": "Două proiecte despre trotinete electrice (dintre care unul deja adoptat de Senat) inserează două alineate (2^1) distincte în art. 70 din Codul rutier."
+    },
+    {
+      "id": "BC-0019",
+      "natural_key": "concurrent_repeal_vs_modify|cod-fiscal-2015|art-168/alin-6^1|b636-2026,plx-352-2023",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-168/alin-6^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b636-2026",
+          "bill_id": "B636/2026",
+          "op": "abroga",
+          "unit_id": "art-unic/pct-3",
+          "pdf_file": "forma_initiatorului_26L659FG.PDF",
+          "pdf_page": "1",
+          "summary": "Pct. 3: «La articolul 168, alineatul (6^1) se abrogă.»"
+        },
+        {
+          "slug": "plx-352-2023",
+          "bill_id": "PL-x 352/2023",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-3",
+          "pdf_file": "forma_senat_se384.pdf",
+          "pdf_page": "1",
+          "summary": "Pct. 3 (pe ordinea de zi a Camerei): modifică art. 168 alin. (6^1) la «Prevederile art. 154 alin. (1) lit. r) și s) se aplică în mod corespunzător.»"
+        }
+      ],
+      "note": "Conflict direct abrogare vs. modificare pe art. 168 alin. (6^1) din Codul fiscal (suprataxarea part-time): B636/2026 îl abrogă, iar PL-x 352/2023 îl rescrie."
+    },
+    {
+      "id": "BC-0020",
+      "natural_key": "concurrent_repeal_vs_modify|lege-143-2000|art-20|b544-2026,plx-353-2026",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-20",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b544-2026",
+          "bill_id": "B544/2026",
+          "op": "abroga",
+          "unit_id": "art-i/pct-14",
+          "pdf_file": "forma_initiatorului_26L643FG.PDF",
+          "pdf_page": "4",
+          "summary": "Pct. 14: «Articolul 20 se abrogă.» (proiect de dezincriminare a deținerii pentru consum propriu în contravenție)."
+        },
+        {
+          "slug": "plx-353-2026",
+          "bill_id": "Pl-x 353/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-18",
+          "pdf_file": "forma_initiatorului_pl393.pdf",
+          "pdf_page": "4",
+          "summary": "Pct. 18 (pe ordinea de zi): modifică integral art. 20 privind suspendarea pedepsei sub supraveghere pentru inculpatul care respectă programul antidrog."
+        }
+      ],
+      "note": "Două reforme diametral opuse ale Legii nr. 143/2000 privind traficul și consumul de droguri: B544/2026 abrogă art. 20, iar Pl-x 353/2026 (pe ordinea de zi) îl rescrie."
+    },
+    {
+      "id": "BC-0021",
+      "natural_key": "concurrent_repeal_vs_modify|lege-349-2002|art-3/alin-1^2|b656-2026,plx-547-2026",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "lege-349-2002",
+      "target_cite": "Legea nr. 349/2002",
+      "target_unit_id": "art-3/alin-1^2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b656-2026",
+          "bill_id": "B656/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_initiatorului_26b656FG.PDF",
+          "pdf_page": "2",
+          "summary": "Pct. 4: modifică art. 3 alin. (1^2) pentru a extinde interdicția țigaretei electronice și în autovehiculele cu minori sau femei însărcinate (art. 2 lit. n^4)."
+        },
+        {
+          "slug": "plx-547-2026",
+          "bill_id": "Pl-x 547/2026",
+          "op": "abroga",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl594.pdf",
+          "pdf_page": "1",
+          "summary": "Pct. 2: «La articolul 3, alineatul (1^2) se abrogă.» (absorbind aerosolii direct în definiția fumatului de la art. 2 lit. e)."
+        }
+      ],
+      "note": "Conflict direct abrogare vs. modificare pe art. 3 alin. (1^2) din Legea antifumat nr. 349/2002: B656/2026 îl extinde la autovehicule, în timp ce Pl-x 547/2026 îl abrogă."
+    },
+    {
+      "id": "BC-0022",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-456/alin-2/lit-i|plx-276-2026,plx-322-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-456/alin-2/lit-i",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-276-2026",
+          "bill_id": "Pl-x 276/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl295.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 456 alin. (2) lit. i): scutire conform OG 27/1996 pentru clădirea de domiciliu în Munții Apuseni și Delta Dunării."
+        },
+        {
+          "slug": "plx-322-2026",
+          "bill_id": "Pl-x 322/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl348.pdf",
+          "pdf_page": "1",
+          "summary": "Rescrie același art. 456 alin. (2) lit. i) ca reducere explicită de 50% a impozitului (cu excepția încăperilor economice) și compensare din bugetul de stat."
+        }
+      ],
+      "note": "Două proiecte concurente la comisii rescriu diferit facilitatea fiscală pe clădiri pentru Munții Apuseni și Delta Dunării (art. 456 alin. 2 lit. i)."
+    },
+    {
+      "id": "BC-0023",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-464/alin-2/lit-h|plx-276-2026,plx-322-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-464/alin-2/lit-h",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-276-2026",
+          "bill_id": "Pl-x 276/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl295.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 464 alin. (2) lit. h) privind terenul aferent domiciliului în Munții Apuseni și Delta Dunării (trimitere OG 27/1996)."
+        },
+        {
+          "slug": "plx-322-2026",
+          "bill_id": "Pl-x 322/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl348.pdf",
+          "pdf_page": "1",
+          "summary": "Rescrie art. 464 alin. (2) lit. h) cu reducere fixă de 50% pentru persoanele care domiciliază și locuiesc efectiv."
+        }
+      ],
+      "note": "Același cuplu (Pl-x 276/2026 vs. Pl-x 322/2026) rescrie divergent și art. 464 alin. (2) lit. h) (impozitul pe teren)."
+    },
+    {
+      "id": "BC-0024",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-469/alin-2/lit-e|plx-276-2026,plx-322-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-469/alin-2/lit-e",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-276-2026",
+          "bill_id": "Pl-x 276/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_initiatorului_pl295.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 469 alin. (2) lit. e) privind un mijloc de transport în Munții Apuseni și Delta Dunării (include și eroarea de redactare «Hotărârea 59 Guvernului»)."
+        },
+        {
+          "slug": "plx-322-2026",
+          "bill_id": "Pl-x 322/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_initiatorului_pl348.pdf",
+          "pdf_page": "1-2",
+          "summary": "Rescrie art. 469 alin. (2) lit. e) cu reducere de 50% pentru un singur mijloc de transport la alegerea contribuabilului."
+        }
+      ],
+      "note": "A treia modificare divergentă a cuplului Pl-x 276/2026 vs. Pl-x 322/2026 pe impozitele locale din Munții Apuseni și Delta Dunării."
+    },
+    {
+      "id": "BC-0025",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-494/alin-10|b629-2026,plx-176-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-494/alin-10",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b629-2026",
+          "bill_id": "B629/2026",
+          "op": "modifica",
+          "unit_id": "art-ii",
+          "pdf_file": "forma_initiatorului_26b629FG.PDF",
+          "pdf_page": "3",
+          "summary": "Art. II modifică art. 494 alin. (10) lit. b): SCATE taxele judiciare de timbru din bugetele locale și le direcționează la bugetul de stat (Ministerul Justiției / Ministerul Public)."
+        },
+        {
+          "slug": "plx-176-2026",
+          "bill_id": "PL-x 176/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-11",
+          "pdf_file": "forma_senat_se189.pdf",
+          "pdf_page": "4-6",
+          "summary": "Proiectul referendumului București (adoptat tacit de Senat) rescrie art. 494 alin. (1)-(10) și păstrează expres taxele judiciare de timbru la bugetul local / PMB."
+        }
+      ],
+      "note": "Conflict bugetar frontal: B629/2026 mută taxele judiciare de timbru la bugetul central pentru infrastructura instanțelor, în timp ce PL-x 176/2026 (referendumul București) le menține venit al bugetului local/PMB."
+    },
+    {
+      "id": "BC-0026",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-52/alin-1|plx-119-2026,plx-714-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-52/alin-1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-119-2026",
+          "bill_id": "PL-x 119/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_senat_se104.pdf",
+          "pdf_page": "2",
+          "summary": "Adoptat de Senat: plafon microîntreprinderi de 250.000 euro (respectiv 100.000 euro din 1 ian. 2028), fără posibilitate de revenire."
+        },
+        {
+          "slug": "plx-714-2026",
+          "bill_id": "Pl-x 714/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl809.pdf",
+          "pdf_page": "1",
+          "summary": "Rescrie art. 52 alin. (1) stabilind plafonul microîntreprinderilor la 500.000 euro (dublu față de PL-x 119/2026)."
+        }
+      ],
+      "note": "Două plafoane fiscale incompatibile pentru microîntreprinderi pe același art. 52 alin. (1) din Codul fiscal: 250.000/100.000 euro vs. 500.000 euro."
+    },
+    {
+      "id": "BC-0027",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-52/alin-5^1|plx-119-2026,plx-714-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-52/alin-5^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-119-2026",
+          "bill_id": "PL-x 119/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-5",
+          "pdf_file": "forma_senat_se104.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 52 alin. (5^1): verificarea plafonului cumulat cu întreprinderile legate la 250.000 / 100.000 euro."
+        },
+        {
+          "slug": "plx-714-2026",
+          "bill_id": "Pl-x 714/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl809.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 52 alin. (5^1): verificarea plafonului cumulat cu întreprinderile legate la 500.000 euro."
+        }
+      ],
+      "note": "Conflict pereche al PL-x 119/2026 vs. Pl-x 714/2026 pe art. 52 alin. (5^1) (plafon cumulat întreprinderi legate)."
+    },
+    {
+      "id": "BC-0028",
+      "natural_key": "concurrent_unit_modification|cod-penal-2009|art-113|plx-352-2026,plx-396-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-penal-2009",
+      "target_cite": "Codul penal (Legea nr. 286/2009)",
+      "target_unit_id": "art-113",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-352-2026",
+          "bill_id": "Pl-x 352/2026",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_pl390.pdf",
+          "pdf_page": "1",
+          "summary": "Rescrie art. 113: răspundere penală de la 12 ani EXCLUSIV pentru omor (art. 188) cu discernământ, păstrând pragul de discernământ 14-16 ani."
+        },
+        {
+          "slug": "plx-396-2026",
+          "bill_id": "Pl-x 396/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl433.pdf",
+          "pdf_page": "1",
+          "summary": "Rescrie art. 113: răspundere penală de la 12 ani pentru 9 infracțiuni grave (omor, loviri cauzatoare de moarte, viol, tâlhărie etc.) și elimină banda de discernământ 14-16 ani."
+        }
+      ],
+      "note": "Două reforme concurente ale vârstei răspunderii penale a minorilor (art. 113 din Codul penal) cu sfere de infracțiuni și praguri complet diferite."
+    },
+    {
+      "id": "BC-0029",
+      "natural_key": "concurrent_unit_modification|lege-143-2000|art-14|b544-2026,plx-353-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-14",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b544-2026",
+          "bill_id": "B544/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-8",
+          "pdf_file": "forma_initiatorului_26L643FG.PDF",
+          "pdf_page": "2",
+          "summary": "Păstrează cauza de nepedepsire pentru denunț înainte de începerea urmăririi penale (exclus art. 4 dezincriminat)."
+        },
+        {
+          "slug": "plx-353-2026",
+          "bill_id": "Pl-x 353/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-13",
+          "pdf_file": "forma_initiatorului_pl393.pdf",
+          "pdf_page": "3",
+          "summary": "Pe ordinea de zi: elimină nepedepsirea din art. 14 și o înlocuiește cu o reducere cu două treimi a limitelor pedepsei (pentru art. 2-10)."
+        }
+      ],
+      "note": "Reforme opuse pe art. 14 din Legea nr. 143/2000: nepedepsire pentru autodenunț (B544/2026) vs. pedeapsă redusă cu 2/3 (Pl-x 353/2026)."
+    },
+    {
+      "id": "BC-0030",
+      "natural_key": "concurrent_unit_modification|lege-143-2000|art-15|b544-2026,plx-353-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-15",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b544-2026",
+          "bill_id": "B544/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-9",
+          "pdf_file": "forma_initiatorului_26L643FG.PDF",
+          "pdf_page": "2",
+          "summary": "Păstrează reducerea la jumătate (1/2) a pedepsei pentru denunț în cursul urmăririi penale."
+        },
+        {
+          "slug": "plx-353-2026",
+          "bill_id": "Pl-x 353/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-14",
+          "pdf_file": "forma_initiatorului_pl393.pdf",
+          "pdf_page": "3",
+          "summary": "Pe ordinea de zi: micșorează beneficiul denunțului la o reducere cu o treime (1/3) a limitelor pedepsei."
+        }
+      ],
+      "note": "B544/2026 vs. Pl-x 353/2026 pe art. 15 din Legea nr. 143/2000: reducere de 1/2 vs. 1/3 pentru denunț."
+    },
+    {
+      "id": "BC-0031",
+      "natural_key": "concurrent_unit_modification|lege-143-2000|art-18|b544-2026,plx-353-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-18",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b544-2026",
+          "bill_id": "B544/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-12",
+          "pdf_file": "forma_initiatorului_26L643FG.PDF",
+          "pdf_page": "3",
+          "summary": "Instanța «poate dispune» includerea consumatorului condamnat într-un program terapeutic în penitenciar."
+        },
+        {
+          "slug": "plx-353-2026",
+          "bill_id": "Pl-x 353/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-16",
+          "pdf_file": "forma_initiatorului_pl393.pdf",
+          "pdf_page": "3",
+          "summary": "Pe ordinea de zi: instanța «dispune» obligatoriu programul terapeutic (pentru alte infracțiuni decât art. 4)."
+        }
+      ],
+      "note": "B544/2026 vs. Pl-x 353/2026 pe art. 18 din Legea nr. 143/2000 (program terapeutic facultativ vs. obligatoriu)."
+    },
+    {
+      "id": "BC-0032",
+      "natural_key": "concurrent_unit_modification|lege-143-2000|art-19|b544-2026,plx-353-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-19",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b544-2026",
+          "bill_id": "B544/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-13",
+          "pdf_file": "forma_initiatorului_26L643FG.PDF",
+          "pdf_page": "3",
+          "summary": "Rescrie art. 19 pentru contravenții (art. 3 alin. 3-4 și art. 4): organul constatator poate dispune evaluarea la centrele de sănătate mintală (OUG 147/2024)."
+        },
+        {
+          "slug": "plx-353-2026",
+          "bill_id": "Pl-x 353/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-17",
+          "pdf_file": "forma_initiatorului_pl393.pdf",
+          "pdf_page": "3-4",
+          "summary": "Pe ordinea de zi: păstrează art. 4 drept infracțiune; procurorul dispune evaluarea consumatorului în circuitul integrat de asistență."
+        }
+      ],
+      "note": "B544/2026 vs. Pl-x 353/2026 pe art. 19 din Legea nr. 143/2000 (evaluare contravențională vs. evaluare penală dispusă de procuror)."
+    },
+    {
+      "id": "BC-0033",
+      "natural_key": "concurrent_unit_modification|lege-143-2000|art-4|b544-2026,plx-353-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-4",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b544-2026",
+          "bill_id": "B544/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_26L643FG.PDF",
+          "pdf_page": "1",
+          "summary": "Dezincriminează deținerea pentru consum propriu în contravenție: amendă 1.000-1.500 lei (risc) și 1.500-3.000 lei (mare risc)."
+        },
+        {
+          "slug": "plx-353-2026",
+          "bill_id": "Pl-x 353/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-3",
+          "pdf_file": "forma_initiatorului_pl393.pdf",
+          "pdf_page": "1",
+          "summary": "Pe ordinea de zi: înăsprește drastic art. 4 la închisoare 1-5 ani (droguri de risc ≤ 1g) și 2-7 ani (droguri de mare risc ≤ 1g)."
+        }
+      ],
+      "note": "Cea mai abruptă coliziune de politică penală din Parlament: exact același art. 4 din Legea nr. 143/2000 este rescris concomitent ca amendă 1.000-3.000 lei vs. închisoare 1-7 ani."
+    },
+    {
+      "id": "BC-0034",
+      "natural_key": "concurrent_unit_modification|lege-143-2000|art-5|b544-2026,plx-353-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-5",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b544-2026",
+          "bill_id": "B544/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_initiatorului_26L643FG.PDF",
+          "pdf_page": "1-2",
+          "summary": "Pedeapsă 2-7 ani și introduce alin. (2) care EXONEREAZĂ camerele de consum supravegheat medical/de reducere a riscurilor."
+        },
+        {
+          "slug": "plx-353-2026",
+          "bill_id": "Pl-x 353/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-4",
+          "pdf_file": "forma_initiatorului_pl393.pdf",
+          "pdf_page": "1",
+          "summary": "Pe ordinea de zi: majorează pedeapsa la 3-10 ani închisoare, fără nicio excepție pentru spații medicale supravegheate."
+        }
+      ],
+      "note": "B544/2026 vs. Pl-x 353/2026 pe art. 5 din Legea nr. 143/2000 (2-7 ani + excepție medicală vs. 3-10 ani fără excepție)."
+    },
+    {
+      "id": "BC-0035",
+      "natural_key": "concurrent_unit_modification|lege-143-2000|art-8|plx-259-2026,plx-353-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-8",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-259-2026",
+          "bill_id": "Pl-x 259/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl275.pdf",
+          "pdf_page": "2",
+          "summary": "Furnizarea de inhalanți chimici toxici unui minor: închisoare de la 1 la 5 ani."
+        },
+        {
+          "slug": "plx-353-2026",
+          "bill_id": "Pl-x 353/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-7",
+          "pdf_file": "forma_initiatorului_pl393.pdf",
+          "pdf_page": "2",
+          "summary": "Pe ordinea de zi: aceeași faptă pedepsită cu închisoare de la 3 la 10 ani și interzicerea unor drepturi."
+        }
+      ],
+      "note": "Două praguri penale incompatibile (1-5 ani vs. 3-10 ani) pe exact art. 8 din Legea nr. 143/2000."
+    },
+    {
+      "id": "BC-0036",
+      "natural_key": "concurrent_unit_modification|lege-143-2000|art-9|b544-2026,plx-353-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-9",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b544-2026",
+          "bill_id": "B544/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_initiatorului_26L643FG.PDF",
+          "pdf_page": "2",
+          "summary": "Finanțarea art. 2, art. 3 alin. (1)-(2) și art. 5 se sancționează cu limitele speciale majorate cu o treime (+1/3)."
+        },
+        {
+          "slug": "plx-353-2026",
+          "bill_id": "Pl-x 353/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-8",
+          "pdf_file": "forma_initiatorului_pl393.pdf",
+          "pdf_page": "2",
+          "summary": "Pe ordinea de zi: finanțarea art. 2-8 se sancționează cu pedepsele prevăzute pentru acele fapte, fără majorarea cu 1/3."
+        }
+      ],
+      "note": "B544/2026 vs. Pl-x 353/2026 pe art. 9 din Legea nr. 143/2000 (sferă de articole și spor de 1/3 divergente)."
+    },
+    {
+      "id": "BC-0037",
+      "natural_key": "concurrent_unit_modification|lege-198-2023|art-108|plx-321-2024,plx-757-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-198-2023",
+      "target_cite": "Legea nr. 198/2023",
+      "target_unit_id": "art-108",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-321-2024",
+          "bill_id": "PL-x 321/2024",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_senat_se366.pdf",
+          "pdf_page": "1",
+          "summary": "Adoptat tacit de Senat (raport): burse doar pentru învățământul de stat, prin ordin de ministru, bursa socială fixată la 1/4 din salariul minim."
+        },
+        {
+          "slug": "plx-757-2026",
+          "bill_id": "Pl-x 757/2026",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_pl867.pdf",
+          "pdf_page": "1",
+          "summary": "Extinde bursele la învățământul de stat, particular și confesional, cuantum aprobat prin HG, și abrogă alin. (15)."
+        }
+      ],
+      "note": "Modificări incompatibile ale art. 108 alin. (1) din Legea învățământului preuniversitar nr. 198/2023 (beneficiari și autoritate de aprobare a cuantumului)."
+    },
+    {
+      "id": "BC-0038",
+      "natural_key": "concurrent_unit_modification|lege-198-2023|art-108^1|plx-596-2026,plx-768-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-198-2023",
+      "target_cite": "Legea nr. 198/2023",
+      "target_unit_id": "art-108^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-596-2026",
+          "bill_id": "PL-x 596/2026",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_senat_se682.pdf",
+          "pdf_page": "1",
+          "summary": "Adoptat de Senat (16 sept. 2026): extinde bursele tehnologice (alin. 2 lit. c și alin. 3 lit. b) la liceal tehnologic și dual, și introduce alin. (15) pentru plata în vacanțe."
+        },
+        {
+          "slug": "plx-768-2026",
+          "bill_id": "Pl-x 768/2026",
+          "op": "modifica",
+          "unit_id": "art-ii",
+          "pdf_file": "forma_initiatorului_pl878.pdf",
+          "pdf_page": "1-4",
+          "summary": "Rescrie integral art. 108^1 introducând bursa de prezență (min. 250 lei/lună) și mutând bursa tehnologică la alin. (2) lit. d) / alin. (3) lit. c) doar pentru învățământul profesional."
+        }
+      ],
+      "note": "Două rescrieri concurente ale art. 108^1 din Legea nr. 198/2023 cu structuri de litere și categorii de burse incompatibile."
+    },
+    {
+      "id": "BC-0039",
+      "natural_key": "concurrent_unit_modification|lege-198-2023|art-207/alin-3|plx-344-2026,plx-593-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-198-2023",
+      "target_cite": "Legea nr. 198/2023",
+      "target_unit_id": "art-207/alin-3",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-344-2026",
+          "bill_id": "Pl-x 344/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_camera_pl344cd34426.pdf",
+          "pdf_page": "1",
+          "summary": "Adoptat tacit de Cameră (la Senat): integrează reducerea cu 2 ore/săptămână a normei didactice direct în art. 207 alin. (3), cu obligația a 2 ore suplimentare complementare."
+        },
+        {
+          "slug": "plx-593-2026",
+          "bill_id": "Pl-x 593/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-7",
+          "pdf_file": "forma_initiatorului_pl691.pdf",
+          "pdf_page": "3",
+          "summary": "Inițiativă cetățenească: elimină reducerea din alin. (3) (fișa postului anexă la CIM) și o mută în alin. (10^1) FĂRĂ obligația celor 2 ore complementare."
+        }
+      ],
+      "note": "Conflict direct între forma adoptată tacit de Cameră (Pl-x 344/2026) și inițiativa cetățenească (Pl-x 593/2026) pe art. 207 alin. (3) din Legea educației nr. 198/2023."
+    },
+    {
+      "id": "BC-0040",
+      "natural_key": "concurrent_unit_modification|lege-208-2015|art-94|plx-362-2026,plx-579-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-208-2015",
+      "target_cite": "Legea nr. 208/2015",
+      "target_unit_id": "art-94",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-362-2026",
+          "bill_id": "Pl-x 362/2026",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_pl392.pdf",
+          "pdf_page": "1-2",
+          "summary": "Modifică art. 94 alin. (2): prag electoral 5% național sau 20% în cel puțin 8 circumscripții; alianțe +3% / +1% până la 10%."
+        },
+        {
+          "slug": "plx-579-2026",
+          "bill_id": "Pl-x 579/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-2",
+          "pdf_file": "forma_initiatorului_pl668.pdf",
+          "pdf_page": "2-5",
+          "summary": "Rescrie integral art. 94: desființează redistribuirea națională și introduce prag 5% la nivel de circumscripție (alianțe +2%, max. 8%)."
+        }
+      ],
+      "note": "Două reforme electorale incompatibile pe art. 94 din Legea alegerilor parlamentare nr. 208/2015."
+    },
+    {
+      "id": "BC-0041",
+      "natural_key": "concurrent_unit_modification|lege-243-2024|art-6|b644-2026,plx-571-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-243-2024",
+      "target_cite": "Legea nr. 243/2024",
+      "target_unit_id": "art-6",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b644-2026",
+          "bill_id": "B644/2026",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_26b644FG.PDF",
+          "pdf_page": "1",
+          "summary": "Plafoane IFN: ≤ 5.000 lei (1%/zi), 5.001-10.000 lei (0,8%/zi), 10.001-25.000 lei (0,6%/zi); total plătibil max. 150% din credit."
+        },
+        {
+          "slug": "plx-571-2026",
+          "bill_id": "Pl-x 571/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-9",
+          "pdf_file": "forma_initiatorului_pl651.pdf",
+          "pdf_page": "3",
+          "summary": "Plafoane diferite: ≤ 15.000 lei (1%/zi), 15.001-20.000 lei (0,8%/zi), 20.001-25.000 lei (0,6%/zi); total plătibil max. 200% (dublul creditului) — plus gol numeric între 15.000 și 15.001 lei!"
+        }
+      ],
+      "note": "Plafoane incompatibile ale dobânzilor IFN pe art. 6 din Legea nr. 243/2024: pentru un credit de 12.000 lei, B644/2026 plafonează la 0,6%/zi și 18.000 lei total, iar Pl-x 571/2026 la 1%/zi și 24.000 lei total."
+    },
+    {
+      "id": "BC-0042",
+      "natural_key": "concurrent_unit_modification|lege-360-2023|art-133/alin-4|plx-365-2026,plx-553-2024",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-360-2023",
+      "target_cite": "Legea nr. 360/2023",
+      "target_unit_id": "art-133/alin-4",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-365-2026",
+          "bill_id": "Pl-x 365/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-5",
+          "pdf_file": "forma_initiatorului_pl398.pdf",
+          "pdf_page": "2",
+          "summary": "Include în art. 133 alin. (4) atât art. 28 alin. (1) lit. d) și f)-j) (grupa I), cât și lit. h) pentru grupa II."
+        },
+        {
+          "slug": "plx-553-2024",
+          "bill_id": "PL-x 553/2024",
+          "op": "modifica",
+          "unit_id": "art-i/pct-5",
+          "pdf_file": "forma_senat_se625.pdf",
+          "pdf_page": "2",
+          "summary": "Adoptat de Senat (1 oct. 2024, raport): exclude lit. h) din alin. (4) (păstrând doar d, f, g, i, j) și mută lit. h) într-un nou alin. (4^1)."
+        }
+      ],
+      "note": "Două proiecte distincte (2024 vs. 2026) rescriu diferit art. 133 alin. (4) din Legea pensiilor nr. 360/2023 privind stagiul în condiții speciale."
+    },
+    {
+      "id": "BC-0043",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-146/alin-8|b636-2026,plx-119-2026,plx-352-2023",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-146/alin-8",
+      "verdict": "TP",
+      "divergent_texts": false,
+      "bills": [
+        {
+          "slug": "b636-2026",
+          "bill_id": "B636/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-2",
+          "pdf_file": "forma_initiatorului_26L659FG.PDF",
+          "pdf_page": "1",
+          "summary": "Pct. 2 rescrie art. 146 alin. (8) (eliminarea suprataxării contractelor part-time)."
+        },
+        {
+          "slug": "plx-119-2026",
+          "bill_id": "PL-x 119/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-7",
+          "pdf_file": "forma_senat_se104.pdf",
+          "pdf_page": "2",
+          "summary": "Pct. 7 rescrie art. 146 alin. (8) și pct. 8 introduce în plus alin. (8^1) privind calculul proporțional cu fracțiunea de normă."
+        },
+        {
+          "slug": "plx-352-2023",
+          "bill_id": "PL-x 352/2023",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-2",
+          "pdf_file": "forma_senat_se384.pdf",
+          "pdf_page": "1",
+          "summary": "Pct. 2 rescrie același art. 146 alin. (8) (pe ordinea de zi a Camerei)."
+        }
+      ],
+      "note": "Trei proiecte active simultan modifică exact același art. 146 alin. (8) din Codul fiscal (eliminarea suprataxării part-time); formularea alin. (8) coincide, dar proiectele diferă pe alin. (8^1) și pe art. 168 alin. (6^1)."
+    },
+    {
+      "id": "BC-0044",
+      "natural_key": "concurrent_unit_modification|lege-360-2023|art-88/alin-4|plx-365-2026,plx-553-2024",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-360-2023",
+      "target_cite": "Legea nr. 360/2023",
+      "target_unit_id": "art-88/alin-4",
+      "verdict": "TP",
+      "divergent_texts": false,
+      "bills": [
+        {
+          "slug": "plx-365-2026",
+          "bill_id": "Pl-x 365/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_initiatorului_pl398.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 88 alin. (4): acordă 1 punct suplimentar/lună pentru persoanele de la art. 28 lit. a), b) și h)."
+        },
+        {
+          "slug": "plx-553-2024",
+          "bill_id": "PL-x 553/2024",
+          "op": "modifica",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_senat_se625.pdf",
+          "pdf_page": "2",
+          "summary": "Adoptat de Senat (1 oct. 2024, raport): modifică identic art. 88 alin. (4) pentru art. 28 lit. a), b) și h)."
+        }
+      ],
+      "note": "Modificare paralelă convergentă a art. 88 alin. (4) din Legea nr. 360/2023 de către două proiecte distincte (care însă diverg pe art. 133 alin. 4)."
+    },
+    {
+      "id": "BC-0045",
+      "natural_key": "concurrent_unit_modification|og-19-2002|art-4|plx-388-2025,plx-412-2025",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "og-19-2002",
+      "target_cite": "Ordonanța Guvernului nr. 19/2002",
+      "target_unit_id": "art-4",
+      "verdict": "TP",
+      "divergent_texts": false,
+      "bills": [
+        {
+          "slug": "plx-388-2025",
+          "bill_id": "Pl-x 388/2025",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl495.pdf",
+          "pdf_page": "1",
+          "summary": "Raport depus: modifică art. 4 alin. (3) din OG nr. 19/2002 (locuințe de protocol RA-APPS doar fără altă locuință în localitate)."
+        },
+        {
+          "slug": "plx-412-2025",
+          "bill_id": "PL-x 412/2025",
+          "op": "modifica",
+          "unit_id": "art-ii",
+          "pdf_file": "forma_senat_se516.pdf",
+          "pdf_page": "2",
+          "summary": "Adoptat tacit de Senat, raport depus: modifică identic art. 4 alin. (3) din OG nr. 19/2002 (ca Art. II într-un pachet mai larg ce include și Statutul deputaților și senatorilor)."
+        }
+      ],
+      "note": "Două proiecte distincte aflate simultan la raport în Cameră operează aceeași modificare asupra art. 4 alin. (3) din OG nr. 19/2002."
+    }
+  ]
+}

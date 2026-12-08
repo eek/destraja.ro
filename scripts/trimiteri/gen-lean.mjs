@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Layer 4 Generator: Citește direct fișierele OASIS Akoma Ntoso 3.0 XML din `out/akn/`
+// Layer 4 Generator: Citește direct fișierele OASIS Akoma Ntoso 3.0 XML din `.cache/trimiteri/akn/`
 // (`acts/*.akn.xml`, `bills/*.akn.xml`, `whole-corpus-semantics.json`) și auditul PDF al conflictelor
-// (`out/bill-conflicts-audit.json` + `out/bill-conflicts.ndjson`) și generează modulele Lean 4:
+// (`scripts/trimiteri/audits/bill-conflicts-audit.json` + `.cache/trimiteri/bill-conflicts.ndjson`) și generează modulele Lean 4:
 //   1. `lean/StrajaLegi/StrajaLegi/Generated/AknFacts.lean`
 //   2. `lean/StrajaLegi/StrajaLegi/Generated/WholeCorpus.lean`
 // Niciun `sorry`, nicio axiomă externă — fiecare teoremă este verificată în kernelul Lean 4.
@@ -9,10 +9,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ROOT, TRIMITERI_CACHE_DIR, resolveAuditFile } from './paths.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const OUT_DIR = path.join(ROOT, 'out');
-const AKN_DIR = path.join(OUT_DIR, 'akn');
 const LEAN_OUT = path.join(ROOT, 'lean/StrajaLegi/StrajaLegi/Generated/AknFacts.lean');
 const LEAN_WHOLE_OUT = path.join(ROOT, 'lean/StrajaLegi/StrajaLegi/Generated/WholeCorpus.lean');
 
@@ -92,11 +90,12 @@ function chunkArray(arr, size) {
   return out;
 }
 
-export function generateWholeCorpusLean() {
-  const wcPath = path.join(AKN_DIR, 'whole-corpus-semantics.json');
-  const auditPath = path.join(OUT_DIR, 'bill-conflicts-audit.json');
-  const conflictsPath = path.join(OUT_DIR, 'bill-conflicts.ndjson');
-  const l198Xml = parseActXmlFacts(path.join(AKN_DIR, 'acts/lege-198-2023.akn.xml'));
+export function generateWholeCorpusLean({ outDir = TRIMITERI_CACHE_DIR } = {}) {
+  const aknDir = path.join(outDir, 'akn');
+  const wcPath = path.join(aknDir, 'whole-corpus-semantics.json');
+  const auditPath = resolveAuditFile('bill-conflicts-audit.json', outDir);
+  const conflictsPath = path.join(outDir, 'bill-conflicts.ndjson');
+  const l198Xml = parseActXmlFacts(path.join(aknDir, 'acts/lege-198-2023.akn.xml'));
 
   const wc = JSON.parse(fs.readFileSync(wcPath, 'utf8'));
   const audit = JSON.parse(fs.readFileSync(auditPath, 'utf8'));
@@ -368,14 +367,15 @@ end StrajaLegi.Generated.WholeCorpus
   };
 }
 
-export function generateLeanFacts() {
-  const cfXml = parseActXmlFacts(path.join(AKN_DIR, 'acts/cod-fiscal-2015.akn.xml'));
-  const cmXml = parseActXmlFacts(path.join(AKN_DIR, 'acts/cod-muncii-2003.akn.xml'));
-  const cpcXml = parseActXmlFacts(path.join(AKN_DIR, 'acts/cod-de-procedura-civila-2010.akn.xml'));
-  const camXml = parseActXmlFacts(path.join(AKN_DIR, 'acts/cod-amenajarii-2026.akn.xml'));
-  const og2Xml = parseActXmlFacts(path.join(AKN_DIR, 'acts/og-2-2001.akn.xml'));
-  const l265Xml = parseActXmlFacts(path.join(AKN_DIR, 'acts/lege-265-2022.akn.xml'));
-  const oug124Xml = parseActXmlFacts(path.join(AKN_DIR, 'acts/oug-124-2021.akn.xml'));
+export function generateLeanFacts({ outDir = TRIMITERI_CACHE_DIR } = {}) {
+  const aknDir = path.join(outDir, 'akn');
+  const cfXml = parseActXmlFacts(path.join(aknDir, 'acts/cod-fiscal-2015.akn.xml'));
+  const cmXml = parseActXmlFacts(path.join(aknDir, 'acts/cod-muncii-2003.akn.xml'));
+  const cpcXml = parseActXmlFacts(path.join(aknDir, 'acts/cod-de-procedura-civila-2010.akn.xml'));
+  const camXml = parseActXmlFacts(path.join(aknDir, 'acts/cod-amenajarii-2026.akn.xml'));
+  const og2Xml = parseActXmlFacts(path.join(aknDir, 'acts/og-2-2001.akn.xml'));
+  const l265Xml = parseActXmlFacts(path.join(aknDir, 'acts/lege-265-2022.akn.xml'));
+  const oug124Xml = parseActXmlFacts(path.join(aknDir, 'acts/oug-124-2021.akn.xml'));
 
   // Parsăm patch-urile reale direct din fișierele AKN 3.0 XML ale proiectelor de lege!
   const billXmlFiles = [
@@ -389,7 +389,7 @@ export function generateLeanFacts() {
     'plx-353-2026',
   ];
   const parsedBills = Object.fromEntries(
-    billXmlFiles.map((s) => [s, parseBillXmlMods(path.join(AKN_DIR, 'bills', `${s}.akn.xml`))]),
+    billXmlFiles.map((s) => [s, parseBillXmlMods(path.join(aknDir, 'bills', `${s}.akn.xml`))]),
   );
 
   // Găsim exact patch-urile de coliziune verificate pe PDF din XML-urile AKN ale proiectelor
@@ -430,7 +430,7 @@ export function generateLeanFacts() {
 # StrajaLegi.Generated.AknFacts
 
 Fișier generat determinist de \`scripts/trimiteri/gen-lean.mjs\` din documentele
-OASIS Akoma Ntoso 3.0 XML (\`out/akn/acts/*.akn.xml\` și \`out/akn/bills/*.akn.xml\`)
+OASIS Akoma Ntoso 3.0 XML (\`.cache/trimiteri/akn/acts/*.akn.xml\` și \`.cache/trimiteri/akn/bills/*.akn.xml\`)
 și din constatările verificate manual pe Monitorul Oficial / PDF-urile oficiale ale Parlamentului.
 
 Toate teoremele de mai jos sunt verificate automat de kernelul Lean 4 (0 \`sorry\`).
@@ -604,8 +604,8 @@ end StrajaLegi.Generated
   fs.writeFileSync(LEAN_OUT, leanSrc, 'utf8');
 
   let wholeStats = null;
-  if (fs.existsSync(path.join(AKN_DIR, 'whole-corpus-semantics.json')) && fs.existsSync(path.join(OUT_DIR, 'bill-conflicts-audit.json'))) {
-    wholeStats = generateWholeCorpusLean();
+  if (fs.existsSync(path.join(aknDir, 'whole-corpus-semantics.json')) && fs.existsSync(resolveAuditFile('bill-conflicts-audit.json', outDir))) {
+    wholeStats = generateWholeCorpusLean({ outDir });
   }
 
   return {

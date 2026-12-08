@@ -9,11 +9,10 @@ import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
 import { parseDocument, checkUnitPath } from './doc.mjs';
 import { buildActIndex } from './resolver.mjs';
+import { ACTE_DIR, TRIMITERI_CACHE_DIR } from './paths.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const ACTE_DIR = path.join(ROOT, '.cache/acte');
-const FINDINGS_PATH = path.join(ROOT, 'out/findings.ndjson');
-const OUT_SAMPLE = path.join(ROOT, 'out/audit-sample.json');
+const FINDINGS_PATH = path.join(TRIMITERI_CACHE_DIR, 'findings.ndjson');
+const OUT_SAMPLE = path.join(TRIMITERI_CACHE_DIR, 'audit-sample.json');
 
 // Mulberry32 PRNG determinist (reproductibil)
 function mulberry32(seed) {

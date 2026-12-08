@@ -24,13 +24,14 @@ import {
   RENUMBER_CLAUSE_RE,
 } from './lint-bills.mjs';
 
+import {
+  ACTE_DIR as DEFAULT_ACTE_DIR,
+  DATA_DIR as DEFAULT_DATA_DIR,
+  TRIMITERI_AKN_DIR as DEFAULT_OUT_DIR,
+} from './paths.mjs';
+
 register('../lib/ts-resolve.mjs', import.meta.url);
 const { findRefs, refIds } = await import('../../src/lib/citari.ts');
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const DEFAULT_ACTE_DIR = path.join(ROOT, '.cache/acte');
-const DEFAULT_DATA_DIR = path.join(ROOT, 'data');
-const DEFAULT_OUT_DIR = path.join(ROOT, 'out/akn');
 
 export const AKN_NS = 'http://docs.oasis-open.org/legaldocml/ns/akn/3.0';
 export const STRAJA_NS = 'https://destraja.ro/ns/straja-legi/1.0';

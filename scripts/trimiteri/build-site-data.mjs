@@ -10,10 +10,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
 import { buildActIndex } from './resolver.mjs';
+import { ROOT, ACTE_DIR, TRIMITERI_CACHE_DIR as OUT_DIR, resolveAuditFile } from './paths.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const OUT_DIR = path.join(ROOT, 'out');
-const ACTE_DIR = path.join(ROOT, '.cache/acte');
 const TARGET_PATH = path.join(ROOT, 'data/trimiteri.json');
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -26,12 +24,12 @@ const readNdjson = (p) =>
     .map((l) => JSON.parse(l));
 
 const summary = readJson(path.join(OUT_DIR, 'summary.json'));
-const audit = readJson(path.join(OUT_DIR, 'audit-results.json'));
+const audit = readJson(resolveAuditFile('audit-results.json', OUT_DIR));
 const billSummary = readJson(path.join(OUT_DIR, 'bill-lint-summary.json'));
-const billAudit = readJson(path.join(OUT_DIR, 'bill-audit-results.json'));
+const billAudit = readJson(resolveAuditFile('bill-audit-results.json', OUT_DIR));
 const cycleSummary = readJson(path.join(OUT_DIR, 'cycles-summary.json'));
 const conflictSummaryPath = path.join(OUT_DIR, 'bill-conflicts-summary.json');
-const conflictAuditPath = path.join(OUT_DIR, 'bill-conflicts-audit.json');
+const conflictAuditPath = resolveAuditFile('bill-conflicts-audit.json', OUT_DIR);
 const conflictNdjsonPath = path.join(OUT_DIR, 'bill-conflicts.ndjson');
 const corpusHealthPath = path.join(OUT_DIR, 'corpus-health.json');
 const aknManifestPath = path.join(OUT_DIR, 'akn/manifest.json');
@@ -208,7 +206,7 @@ const VERIFIED_SELF_REF_SPECS = [
 
 const featuredCycles = VERIFIED_SELF_REF_SPECS.map((spec) => {
   const c = cycleFindings.find(spec.match);
-  if (!c) throw new Error(`Verified self-reference not found in out/cycles.ndjson: ${spec.headline}`);
+  if (!c) throw new Error(`Verified self-reference not found in .cache/trimiteri/cycles.ndjson: ${spec.headline}`);
   return {
     id: c.id,
     check: c.check,
@@ -561,9 +559,9 @@ function buildInspectorCases() {
       category: 'Algebră de patch-uri · BC-0001',
       summary:
         'Două proiecte simultan pe ordinea de zi (PL-x 637/2026 și PL-x 638/2026) inserează două alineate (1^1) incompatibile la art. 782 din Codul de procedură civilă. Teorema demonstrează că rezultatul final depinde strict de ordinea promulgării.',
-      akn_file: 'out/akn/bills/plx-637-2026.akn.xml',
+      akn_file: 'akn/bills/plx-637-2026.akn.xml',
       akn_xml_snippet:
-        readExcerpt('out/akn/bills/plx-637-2026.akn.xml', 'art_782__para_1-1', 10) ||
+        readExcerpt('.cache/trimiteri/akn/bills/plx-637-2026.akn.xml', 'art_782__para_1-1', 10) ||
         '<textualMod type="insertion"><destination href="/akn/ro/act/lege/2010/134#art_782__para_1-1"/></textualMod>',
       lean_module: 'StrajaLegi.PatchAlgebra',
       lean_theorem: 'insert_collision_non_commutative',
@@ -575,11 +573,11 @@ function buildInspectorCases() {
       category: 'Nulla poena sine lege · Întreg corpusul',
       summary:
         'Legea nr. 141/2025 a abrogat art. 108 din Legea învățământului preuniversitar nr. 198/2023, mutând bursele la art. 108^1 — dar art. 148 alin. (1) lit. b) aplică încă amendă de 1.000–5.000 lei pentru «nerespectarea art. 108».',
-      akn_file: 'out/akn/acts/lege-198-2023.akn.xml',
+      akn_file: 'akn/acts/lege-198-2023.akn.xml',
       akn_xml_snippet:
-        readExcerpt('out/akn/acts/lege-198-2023.akn.xml', 'obligationStatus="repealed"', 5) +
+        readExcerpt('.cache/trimiteri/akn/acts/lege-198-2023.akn.xml', 'obligationStatus="repealed"', 5) +
         '\n\n' +
-        readExcerpt('out/akn/acts/lege-198-2023.akn.xml', '<article eId="art_108" status="repealed">', 6),
+        readExcerpt('.cache/trimiteri/akn/acts/lege-198-2023.akn.xml', '<article eId="art_108" status="repealed">', 6),
       lean_module: 'StrajaLegi.Generated.WholeCorpus',
       lean_theorem: 'lege_198_2023_art148_sanction_range_valid_but_unenforceable',
       lean_code_snippet: readExcerpt('lean/StrajaLegi/StrajaLegi/Generated/WholeCorpus.lean', 'theorem lege_198_2023_art148_sanction_range_valid_but_unenforceable', 12),
@@ -590,8 +588,8 @@ function buildInspectorCases() {
       category: 'Logică deontică · B539 vs. PL-x 658/2026',
       summary:
         'B539/2026 introduce art. 45^1 care PERMITE filtrarea traficului de către motociclete (≤ 20 km/h), în timp ce PL-x 658/2026 introduce art. 54^2 care INTERZICE expres deplasarea printre benzi. Exercitarea permisiunii încalcă inevitabil interdicția.',
-      akn_file: 'out/akn/acts/oug-195-2002.akn.xml',
-      akn_xml_snippet: readExcerpt('out/akn/acts/oug-195-2002.akn.xml', '<FRBRWork>', 16),
+      akn_file: 'akn/acts/oug-195-2002.akn.xml',
+      akn_xml_snippet: readExcerpt('.cache/trimiteri/akn/acts/oug-195-2002.akn.xml', '<FRBRWork>', 16),
       lean_module: 'StrajaLegi.Deontic',
       lean_theorem: 'lane_filtering_bills_deontic_clash',
       lean_code_snippet: readExcerpt('lean/StrajaLegi/StrajaLegi/Deontic.lean', 'theorem lane_filtering_bills_deontic_clash', 16),
@@ -602,8 +600,8 @@ function buildInspectorCases() {
       category: 'Aritmetică fiscală & credite · CodFiscal.lean',
       summary:
         'Demonstrații aritmetice exacte în Lean 4: suprataxarea part-time depășește 100% din salariul brut sub 35% din salariul minim, iar PL-x 571/2026 lasă neacoperit un credit de 15.000,50 lei între tranșele sale.',
-      akn_file: 'out/akn/acts/cod-fiscal-2015.akn.xml',
-      akn_xml_snippet: readExcerpt('out/akn/acts/cod-fiscal-2015.akn.xml', '<article eId="art_27" status="repealed">', 9),
+      akn_file: 'akn/acts/cod-fiscal-2015.akn.xml',
+      akn_xml_snippet: readExcerpt('.cache/trimiteri/akn/acts/cod-fiscal-2015.akn.xml', '<article eId="art_27" status="repealed">', 9),
       lean_module: 'StrajaLegi.CodFiscal',
       lean_theorem: 'part_time_exceeds_100_percent_gross',
       lean_code_snippet: readExcerpt('lean/StrajaLegi/StrajaLegi/CodFiscal.lean', 'theorem part_time_exceeds_100_percent_gross', 14),

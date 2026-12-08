@@ -647,3 +647,20 @@ test('șablonul: scripturile Next ies, rămân tema și antetul, legăturile duc
   assert.equal((out.match(/<script/g) || []).length, 2);
   assert.throws(() => transformShell(shell.replace('<!--ACT:MAIN-->', '')), /ACT:MAIN/);
 });
+
+test('legea care doar adoptă un cod: actul arată corpul codului, iar textul cerut vine din cod, cu notă', () => {
+  const fiscal = g.bySlug('cod-fiscal-2015');
+  const law = g.byId(fiscal.code_of);
+  assert.ok(law, 'legea de adoptare e în date');
+  assert.equal(g.codeBodyOf(law.id).slug, 'cod-fiscal-2015');
+  assert.equal(g.codeBodyOf(fiscal.id), null, 'codul însuși nu are alt corp');
+  assert.equal(actJson(g, law).act.code_body.act_id, 'cod-fiscal-2015');
+  assert.equal(actJson(g, fiscal).act.code_body, null);
+  const own = textJson(g, fiscal, { unitati: 'art-1' });
+  const viaLaw = textJson(g, law, { unitati: 'art-1' });
+  assert.equal(viaLaw.act.act_id, 'cod-fiscal-2015');
+  assert.equal(viaLaw.code_of_law.act_id, law.slug);
+  assert.match(viaLaw.code_note, /adoptă Codul fiscal; textul de mai jos e al codului/);
+  assert.deepEqual(viaLaw.units.map((u) => u.id), own.units.map((u) => u.id));
+  assert.equal(textJson(g, fiscal, { max: '3000' }).code_note, undefined, 'codul cerut direct: fără notă');
+});

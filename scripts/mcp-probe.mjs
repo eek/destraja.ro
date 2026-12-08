@@ -37,7 +37,7 @@ const CASES = [
   ['get_act_text', { id: 'Legea 95/2006', unit: 'art. 652' }, (r) => r.units?.[0]?.id === 'art-652'],
   ['get_act_text', { id: 'codul muncii', unit: 'art. 82' }, (r) => r.units?.[0]?.id === 'art-82'],
   ['get_act_text', { id: 'cod-fiscal-2015', toc: true }, (r) => r.toc?.length > 100],
-  ['get_act_text', { id: 'hg-1-2016', max_chars: 4000 }, (r) => r.units?.length > 0 && r.next_cursor],
+  ['get_act_text', { id: 'lege-53-2003', max_chars: 4000 }, (r) => r.units?.length > 0 && r.next_cursor],
   ['get_act_relations', { id: 'oug-57-2019', direction: 'in', confidence: 'unconfirmed', limit: 3 }, (r) => r.items.every((x) => x.confidence === 'neconfirmat')],
   ['search', { query: 'codul muncii', limit: 3 }, (r) => r.acts.results?.length > 0 && Array.isArray(r.bills.results ?? [])],
   ['search_bills', { query: 'Codul muncii', limit: 3 }, (r) => Array.isArray(r.results)],

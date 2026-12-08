@@ -227,6 +227,16 @@ export class Generation {
     return id == null ? null : this.act(this.q.actById.get(id));
   }
 
+  /** Corpul codului adoptat de o lege (acts.code_of = legea; Codul muncii pentru Legea nr. 53/2003), sau null. Legea
+   *  are de obicei doar preambulul; textul e în corpul codului (contract §2.5). Cel mai nou corp, dacă sunt mai multe. */
+  codeBodyOf(lawId) {
+    if (!this._codeBodies) {
+      this._codeBodies = new Map();
+      for (const r of this.db.prepare('SELECT id, code_of FROM acts WHERE code_of IS NOT NULL ORDER BY id').all()) this._codeBodies.set(r.code_of, r.id);
+    }
+    return lawId == null ? null : this.byId(this._codeBodies.get(lawId) ?? null);
+  }
+
   /** Slug, alias sau nimic: { act, canonical: bool }. */
   resolve(slug) {
     const a = this.bySlug(slug);

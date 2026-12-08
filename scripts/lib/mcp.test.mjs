@@ -1028,3 +1028,20 @@ test('date reale: dosarul unui proiect cu baseline are actele modificate, cu id 
   }
   assert.ok(d.amends_acts_form);
 });
+
+test('get_act_text: legea care doar adoptă un cod dă articolul din cod și spune asta', async () => {
+  const law = (await (await realFetch(`${main.origin}/api/acte/cod-fiscal-2015`)).json()).act.code_of;
+  assert.ok(law?.act_id, 'codul fiscal are legea de adoptare în date');
+  stubActs(main.origin);
+  try {
+    const r = data(await call(makeEnv(), 'get_act_text', { id: law.act_id, unit: 'art. 1' }));
+    assert.equal(r.act.act_id, 'cod-fiscal-2015');
+    assert.equal(r.asked_for.act_id, law.act_id);
+    assert.match(r.warnings[0], /adoptă Codul fiscal; textul de mai jos e al codului/);
+    assert.deepEqual(r.units.map((u) => u.id), ['art-1']);
+    const a = data(await call(makeEnv(), 'get_act', { id: law.act_id }));
+    assert.equal(a.act.code_text_in.act_id, 'cod-fiscal-2015');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

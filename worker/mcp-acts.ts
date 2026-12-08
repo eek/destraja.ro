@@ -39,6 +39,8 @@ type ActBody = {
     text_policy: string;
     code_name: string | null;
     code_of?: ActRef | null;
+    /** Corpul codului pe care legea doar îl adoptă (Legea nr. 53/2003 → Codul muncii); textul e acolo. */
+    code_body?: ActRef | null;
     flags: string[];
   };
   stats: {
@@ -82,6 +84,9 @@ type TextBody = {
   act: ActRef;
   portal_url: string | null;
   available: boolean;
+  /** Legea cerută, când serverul a răspuns cu textul codului adoptat de ea (code_note spune asta în română). */
+  code_of_law?: ActRef | null;
+  code_note?: string;
   reason?: string;
   message?: string;
   form?: { kind: 'published' | 'republished' | 'consolidated'; form_id: number | null; valid_from: string | null; era: number; integrated?: string };
@@ -504,6 +509,7 @@ async function getAct(ctx: McpContext, args: Json) {
       kind_label: a.kind_label,
       ...(a.code_name ? { code_name: a.code_name } : {}),
       ...(a.code_of ? { adopted_by: ref(a.code_of) } : {}),
+      ...(a.code_body ? { code_text_in: ref(a.code_body) } : {}),
       issuers: a.issuers,
       number: a.number,
       year: a.year,
@@ -586,6 +592,7 @@ function textView(t: TextBody, asked: string[]) {
   if (!t.available) return { act: ref(t.act), available: false, reason: t.reason, message: t.message, links, ...meta(t) };
   const f = t.form!;
   const warnings: string[] = [];
+  if (t.code_note) warnings.push(t.code_note);
   if (f.kind === 'consolidated') {
     warnings.push(`Formă consolidată informativă (nu e textul oficial), aplicabilă de la ${f.valid_from}.`);
     const after = (t.changes_after_form ?? []).filter((c) => c.act);
@@ -602,7 +609,7 @@ function textView(t: TextBody, asked: string[]) {
   for (const n of c?.notes ?? []) warnings.push(n);
   if (t.units?.some((u) => u.text_truncated)) warnings.push('O unitate e prea lungă și e tăiată; restul e pe Portalul Legislativ.');
   const version = { kind: f.kind, label: t.label, applies_from: f.valid_from, ...(f.form_id ? { version: `form-${f.form_id}` } : {}), ...(f.era ? { era: f.era } : {}) };
-  const base = { act: ref(t.act), version, warnings, total_units: t.total_units, links: f.kind === 'consolidated' && f.valid_from ? { ...links, version: `${t.act.url}/forma/${f.valid_from}` } : { ...links, text: `${t.act.url}/text` } };
+  const base = { act: ref(t.act), ...(t.code_of_law ? { asked_for: ref(t.code_of_law) } : {}), version, warnings, total_units: t.total_units, links: f.kind === 'consolidated' && f.valid_from ? { ...links, version: `${t.act.url}/forma/${f.valid_from}` } : { ...links, text: `${t.act.url}/text` } };
   if (t.toc) return { ...base, toc: t.toc, ...(t.toc_truncated ? { toc_truncated: true } : {}), next_step: 'get_act_text cu unit=<id> pentru un articol sau cu cursor=<id> pentru a citi de acolo.', ...meta(t) };
   return {
     ...base,

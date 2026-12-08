@@ -212,7 +212,7 @@ export function actJson(g, act, params = {}) {
       status: statusJson(g, act),
       contested: g.contested.acts.has(act.slug),
       portal_ids: g.portalIds(act.id), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, url: actUrl(act), text_policy: act.text_policy,
-      indexable: robotsFor(act).startsWith('index'), code_name: act.code_name, code_of: act.code_of ? actRef(g.byId(act.code_of)) : null, flags: act.flags,
+      indexable: robotsFor(act).startsWith('index'), code_name: act.code_name, code_of: act.code_of ? actRef(g.byId(act.code_of)) : null, code_body: g.codeBodyOf ? (actRef(g.codeBodyOf(act.id)) ?? null) : null, flags: act.flags,
     },
     // Doar relațiile confirmate; null cât timp generația nu are încă încrederea pe relații.
     stats: st.verified
@@ -376,7 +376,24 @@ const unitLabel = (it) => (it.u ? it.u.label || labelFromId(it.u.id) : labelFrom
 const unitText = (u) => [u.title, flatten(u)].filter(Boolean).join('\n');
 
 /** GET /api/acte/<slug>/text?forma=&unitati=&de_la=&max=&cuprins=1. */
+/**
+ * Textul unui act. Legea care doar adoptă un cod (Legea nr. 53/2003 → Codul muncii) are de obicei doar preambulul: când
+ * are corpul codului și nu are unitățile cerute (sau are cel mult preambulul și un articol), răspundem cu textul codului,
+ * cu `code_of_law` și o notă, ca „Legea nr. 227/2015 art. 291” să ducă la art. 291 din Codul fiscal.
+ */
 export function textJson(g, act, params = {}, today = todayUtc()) {
+  const own = actTextJson(g, act, params, today);
+  const body = g.codeBodyOf ? g.codeBodyOf(act.id) : null;
+  if (!body || body.id === act.id) return own;
+  const asked = String(params.unitati || '').split(',').filter(Boolean);
+  const thin = own.available === false || (own.total_units ?? 0) <= 2;
+  if (!(asked.length ? (own.missing?.length ?? 0) > 0 && thin : thin)) return own;
+  const code = actTextJson(g, body, params, today);
+  if (code.available === false) return own;
+  return { ...code, code_of_law: actRef(act), code_note: `${act.cite} adoptă ${body.code_name || body.cite}; textul de mai jos e al codului (${body.cite}).` };
+}
+
+function actTextJson(g, act, params = {}, today = todayUtc()) {
   const base = { generation: g.generation, data_date: g.dataDate, act: actRef(act), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, notice: FOOTER_NOTE };
   if (act.text_policy === 'link_only') return { ...base, available: false, reason: 'link_only', message: 'Textul conține date personale și nu îl copiem; e pe Portalul Legislativ.' };
   const forma = String(params.forma || 'ultima');

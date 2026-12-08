@@ -75,6 +75,17 @@ test('createBlameTracer traces act repeals and unit-level repeals with exact dat
     assert.equal(b28.broken_by_slug, 'og-18-2021');
     assert.equal(b28.broken_on, '2021-09-03');
     assert.equal(b28.blame_source, 'portal_unit_note');
+
+    // Suspect `abrogat` acts in meta.sqlite (actually still in force): Legea 2/1968, Legea 94/1992, OG 15/2002
+    assert.equal(tracer.traceActBreak(idx.bySlug.get('lege-2-1968')).repeal_suspect, true);
+    assert.equal(tracer.traceActBreak(idx.bySlug.get('lege-94-1992')).repeal_suspect, true);
+    assert.equal(tracer.traceActBreak(idx.bySlug.get('og-15-2002')).repeal_suspect, true);
+    // Truly repealed act: OUG 34/2006
+    assert.equal(b34.repeal_suspect, false);
+    // Deferred repeal (Legea 196/2016 effective 2024, not 2016): effective_broken_on advances past 2016
+    const b277 = tracer.traceActBreak(idx.bySlug.get('lege-277-2010'));
+    assert.equal(b277.repeal_suspect, false);
+    assert.ok(b277.effective_broken_on >= '2023-03-16');
   } finally {
     store.close();
   }

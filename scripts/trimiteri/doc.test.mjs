@@ -86,6 +86,15 @@ test('parseDocument cleanly reconstructs major Romanian codes and tricky real do
     assert.equal(hg.mainUnits.length, 2);
     assert.equal(checkUnitPath(hg, 'art-1').status, 'ok');
     assert.equal(checkUnitPath(hg, 'anexa/art-1').status, 'ok');
+
+    // Regression checks for portal note exits, leading ellipses, superscripts, and pct-under-alin:
+    assert.equal(checkUnitPath(load('cod-muncii-2003'), 'art-56/alin-1/lit-e').status, 'ok');
+    assert.equal(checkUnitPath(cf, 'art-78/alin-2/lit-b').status, 'ok');
+    assert.equal(checkUnitPath(load('lege-500-2002'), 'art-2/alin-1/pct-30').status, 'ok');
+    assert.equal(checkUnitPath(load('lege-500-2002'), 'art-2/alin-1/pct-27').status, 'ok');
+    assert.equal(checkUnitPath(load('og-27-2011'), 'art-3/pct-23').status, 'ok');
+    assert.equal(checkUnitPath(load('hg-29-2018'), 'art-4/alin-1/lit-b/pct-23').status, 'ok');
+    assert.equal(checkUnitPath(load('hg-1079-2013'), 'art-14^9').status, 'ok');
   } finally {
     store.close();
   }

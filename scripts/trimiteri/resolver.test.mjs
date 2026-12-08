@@ -123,6 +123,31 @@ test('extractReferences handles external, internal, same-act backref, no-guessin
     // Historical grandfathering clause is classified `historical_ack`
     const e8 = extractReferences('Drepturile stabilite în baza Legii nr. 19/2000 rămân valabile.', idx, src);
     assert.equal(e8.refs[0].context, 'historical_ack');
+
+    // Regression: „precum și la” keeps list bound to external tail
+    const e9 = extractReferences(
+      'Pentru persoanele prevăzute la art. 180 alin. (1) lit. c) și d), precum și la art. 182^1 din Legea nr. 227/2015.',
+      idx,
+      src,
+    );
+    assert.equal(e9.refs.length, 2);
+    assert.equal(e9.refs[0].targetAct.slug, 'lege-227-2015');
+    assert.equal(e9.refs[1].targetAct.slug, 'lege-227-2015');
+
+    // Regression: article range `-14` keeps list bound to external tail
+    const e10 = extractReferences('Potrivit art. 10 alin. (1) și art. 12-14 din Legea nr. 126/2018.', idx, src);
+    assert.equal(e10.refs.length, 2);
+    assert.equal(e10.refs[0].targetAct.slug, 'lege-126-2018');
+    assert.equal(e10.refs[1].targetAct.slug, 'lege-126-2018');
+
+    // Regression: `din anexa nr. 10` resolves to `anexa-10/art-37/alin-8`
+    const e11 = extractReferences('Prevederile art. 37 alin. (8) din anexa nr. 10 intră în vigoare.', idx, src);
+    assert.equal(e11.refs.length, 1);
+    assert.deepEqual(e11.refs[0].unitIds, ['anexa-10/art-37/alin-8']);
+
+    // Regression: `art. 25 alin. (1) și (3) lit. l)` does NOT apply `lit-l` to `alin-1`
+    const e12 = extractReferences('Se aplică prevederile art. 25 alin. (1) și (3) lit. l).', idx, src);
+    assert.deepEqual(e12.refs[0].unitIds, ['art-25/alin-1', 'art-25/alin-3/lit-l']);
   } finally {
     store.close();
   }

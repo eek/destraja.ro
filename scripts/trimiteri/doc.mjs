@@ -20,6 +20,7 @@ const { romanValue } = await import('../../src/lib/citari.ts');
 const SUPC = String.raw`(?:\s*\^\s*\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)`;
 const AMEND_START = /^\(la\s+(\d{2}-\d{2}-\d{4})\s*,?/i;
 const NOTA_HEAD = /^Not[ăa]\s*(?:\.\.\.|…|:)?\s*$/iu;
+const COURT_DECISION_NOTE = /^(?:Decizie\s+de\s+(?:admitere|respingere)|Prin\s+DECIZIA\s+CUR[ȚŢ]II)/iu;
 const FOOTNOTE_EDITORIAL =
   /^\*{1,5}\)\s*(?:Republicat|A se vedea|Dispozi[țţ]iile de punere|Modificat|Abrogat|Introdus|Textul|Not[ăa]|Legea nr\.|Ordonan[țţ]a|Hot[ăa]r[âa]rea|Conform|Potrivit)/iu;
 
@@ -43,17 +44,40 @@ const ANEXA_HEAD = new RegExp(
 
 // Introducere de text citat dintr-un alt act (clauză de modificare/completare într-un act în vigoare)
 const AMEND_QUOTE_INTRO =
-  /(?:va\s+avea\s+urm[ăa]torul\s+cuprins|vor\s+avea\s+urm[ăa]torul\s+cuprins|cu\s+urm[ăa]torul\s+cuprins|se\s+modific[ăa]\s+[șş]i\s+va\s+avea|se\s+introduc[e]?\s+.*cu\s+urm[ăa]torul\s+cuprins|dup[ăa]\s+cum\s+urmeaz[ăa])\s*:\s*$/iu;
+  /(?:va\s+avea\s+urm[ăa]torul\s+cuprins|vor\s+avea\s+urm[ăa]torul\s+cuprins|cu\s+urm[ăa]torul\s+cuprins|se\s+modific[ăa]\s+[șş]i\s+va\s+avea|se\s+introduc[e]?\s+.*cu\s+urm[ăa]torul\s+cuprins|se\s+modific[ăa](?:\s+[șş]i\s+se\s+completeaz[ăa])?\s+dup[ăa]\s+cum\s+urmeaz[ăa]|se\s+completeaz[ăa]\s+dup[ăa]\s+cum\s+urmeaz[ăa])\s*:\s*$/iu;
 
-// Marcaje de sub-unități în interiorul unui articol
+// Unitate care conține instrucțiuni de modificare a altui act (ex. „Art. I - Legea nr. X se modifică după cum urmează: 1. La articolul...”)
+const AMENDING_UNIT_BODY =
+  /(?:se\s+(?:modific[ăa]|completeaz[ăa])(?:\s+[șş]i\s+se\s+completeaz[ăa])?\s+(?:dup[ăa]\s+cum\s+urmeaz[ăa]|astfel)\s*:|(?:^|\n)\s*\d+(?:\^\d+)?\.\s+(?:La\s+articolul|Dup[ăa]\s+articolul|Articolul\s+\d+(?:\^\d+)?\s+.*se\s+(?:modific|abrog|complet|introduc)))/iu;
+
+// Marcaje de sub-unități în interiorul unui articol (inclusiv diacritice românești la litere: lit. ș), lit. ț))
 const ALIN_LINE = /^\(\s*(\d{1,3}(?:\^\d+)?)\s*\)(?:\s+(.*)|$)/;
-const LIT_LINE = /^([a-z](?:\^\d+)?)\)(?:\s+(.*)|$)/;
+const LIT_LINE = /^([a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?)\)(?:\s+(.*)|$)/u;
 const PCT_LINE = /^(\d{1,3}(?:\^\d+)?)[.)]\s+(.*)$/;
-const SUB_MARK = /^(?:\(\s*\d{1,3}(?:\^\d+)?\s*\)|[a-z](?:\^\d+)?\)|\d{1,3}(?:\^\d+)?[.)])(?:\s|$)/;
+const SUB_MARK = /^(?:\(\s*\d{1,3}(?:\^\d+)?\s*\)|[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\)|\d{1,3}(?:\^\d+)?[.)])(?:\s|$)/u;
 
 // Text care indică faptul că unitatea (sau sub-unitatea) este abrogată — nu o propoziție care doar pomenește „abrogat”.
 const ABROGAT_STUB =
   /^(?:\*{1,3}\s*)?\[?\s*(?:abrogat[ăaei]?|eliminat[ăaei]?|suprimat[ăaei]?)(?:\s+(?:prin|de|la|începând)\b[^.]{0,160})?\s*[.;,]*\s*\]?\s*(?:\*{1,3}\)?)?\s*$/iu;
+
+const parseSup = (s) => {
+  if (!s) return 0;
+  const m = /\^(\d+)/.exec(supNorm(s));
+  return m ? Number(m[1]) : 0;
+};
+
+/** Curăță spațiile/punctele de suspensie puse de portal la începutul sau sfârșitul unui rând. */
+function normalizeLine(raw) {
+  return supNorm(
+    String(raw ?? '')
+      .trim()
+      .replace(/^(?:\.{2,}|…)\s*/, '')
+      .replace(/\s+([,.;:)])/g, '$1')
+      .replace(/\(\s+/g, '(')
+      .replace(/\s{2,}/g, ' ')
+      .replace(/([;,:.])\s*(?:\.{3,}|…)$/, '$1'),
+  );
+}
 
 /** Parsează o notă de modificare a portalului: „(la 03-09-2021, Articolul 28 ... a fost abrogat de ... ORDONANȚA nr. 18 din 30 august 2021 ... )”. */
 export function parseAmendmentNote(text) {
@@ -71,7 +95,7 @@ export function parseAmendmentNote(text) {
 
   const subject = body.split(/\b(?:a|au)\s+fost\b/i)[0] ?? '';
   let subPath = null;
-  const mLit = /Liter[aă]\s+([a-z](?:\^\d+)?)\)/iu.exec(subject);
+  const mLit = /Liter[aă]\s+([a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?)\)/iu.exec(subject);
   const mAlin = /Alineat(?:ul)?\s+\((\d{1,3}(?:\^\d+)?)\)/iu.exec(subject);
   const mPct = /Punct(?:ul)?\s+(\d{1,3}(?:\^\d+)?)/iu.exec(subject);
   const segs = [];
@@ -87,18 +111,18 @@ export function parseAmendmentNote(text) {
 export function parseArtHeading(line) {
   const s = supNorm(line.trim());
   let m = ART_UNIC_HEAD.exec(s);
-  if (m) return { id: 'art-unic', num: 'unic', arabic: null, roman: false, inlineText: (m[1] || '').trim() };
+  if (m) return { id: 'art-unic', num: 'unic', arabic: null, sup: 0, roman: false, inlineText: (m[1] || '').trim() };
   m = ART_HEAD.exec(s);
   if (!m) return null;
-  if (m[1]) return { id: 'art-unic', num: 'unic', arabic: null, roman: false, inlineText: (m[6] || '').trim() };
+  if (m[1]) return { id: 'art-unic', num: 'unic', arabic: null, sup: 0, roman: false, inlineText: (m[6] || '').trim() };
   if (m[2]) {
     const num = `${m[2].toLowerCase()}${m[3] ? supNorm(m[3]) : ''}`;
-    return { id: `art-${idPart(num)}`, num, arabic: romanValue(m[2]), roman: true, inlineText: (m[6] || '').trim() };
+    return { id: `art-${idPart(num)}`, num, arabic: romanValue(m[2]), sup: parseSup(m[3]), roman: true, inlineText: (m[6] || '').trim() };
   }
   if (m[4]) {
     const cleanNum = m[4].replace(/\./g, '');
     const num = `${cleanNum}${m[5] ? supNorm(m[5]) : ''}`;
-    return { id: `art-${idPart(num)}`, num, arabic: Number(cleanNum), roman: false, inlineText: (m[6] || '').trim() };
+    return { id: `art-${idPart(num)}`, num, arabic: Number(cleanNum), sup: parseSup(m[5]), roman: false, inlineText: (m[6] || '').trim() };
   }
   return null;
 }
@@ -127,7 +151,8 @@ export function isRepealedText(text, hasTitleLine = false) {
     .map((l) => l.trim())
     .filter(Boolean);
   if (!lines.length) return false;
-  const stripMark = (l) => l.replace(/^(?:\(\s*\d{1,3}(?:\^\d+)?\s*\)|[a-z](?:\^\d+)?\)|\d{1,3}(?:\^\d+)?[.)])\s*/, '').trim();
+  const stripMark = (l) =>
+    l.replace(/^(?:\(\s*\d{1,3}(?:\^\d+)?\s*\)|[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\)|\d{1,3}(?:\^\d+)?[.)])\s*/u, '').trim();
   if (lines.length === 1) return ABROGAT_STUB.test(stripMark(lines[0]));
   if (hasTitleLine && lines.length === 2 && !SUB_MARK.test(lines[0]) && lines[0].length < 220 && !/[.;:]$/.test(lines[0])) {
     return ABROGAT_STUB.test(stripMark(lines[1]));
@@ -138,18 +163,16 @@ export function isRepealedText(text, hasTitleLine = false) {
 }
 
 /**
- * Desface punctele comprimate pe un singur rând de portal (`...: 1. foo;... 2. bar;...... 3. baz`),
- * păstrând intacte propozițiile normale.
+ * Desface punctele/literele comprimate pe un singur rând de portal (`...: 1. foo;... 2. bar; ... 3. baz`),
+ * păstrând liniaritate O(n) (fără cuantificatori imbricați).
  */
 function splitInlineEnumerations(line) {
-  // Portalul concatenează adesea puncte/litere cu `;... ` sau `...... ` sau `: 1. ` pe o singură linie lungă.
-  if (line.length < 40 || !/(?:[;.:]\.{2,}\s+|\:\s+1\.\s+)/.test(line)) return [line];
-  // Desfacem înainte de `N. ` (sau `N^k. `) după `: ` (pentru `1. `) sau după `;...` / `....` / `…`
+  if (line.length < 30 || !/(?:[;.:]\s*(?:\.{2,}|…)|\:\s+1(?:\^\d+)?\.\s+)/.test(line)) return [line];
   const parts = line
     .replace(/(:\s*)(1(?:\^\d+)?\.\s+)/g, '$1\n$2')
-    .replace(/([;.:]\s*(?:\.{3,}|…+))\s+(?=(?:\d{1,3}(?:\^\d+)?\.\s+|[a-z](?:\^\d+)?\)\s+|\(\d{1,3}(?:\^\d+)?\)\s+))/g, '$1\n')
+    .replace(/([;.:]\s*(?:\.{3,}|…+))\s+(?=(?:\d{1,3}(?:\^\d+)?\.\s+|[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\)\s+|\(\d{1,3}(?:\^\d+)?\)\s+))/gu, '$1\n')
     .split('\n')
-    .map((p) => p.trim())
+    .map((p) => p.trim().replace(/^(?:\.{2,}|…)\s*/, ''))
     .filter(Boolean);
   return parts.length > 1 ? parts : [line];
 }
@@ -158,7 +181,7 @@ function splitInlineEnumerations(line) {
  * Construiește arborele de sub-unități (`alin-*`, `lit-*`, `pct-*`) din liniile curate ale unui articol.
  */
 export function parseArticleBody(rawLines) {
-  const lines = rawLines.flatMap((l) => splitInlineEnumerations(supNorm(l.trim()))).filter(Boolean);
+  const lines = rawLines.flatMap((l) => splitInlineEnumerations(normalizeLine(l))).filter(Boolean);
   let title = null;
   let bodyStart = 0;
   if (
@@ -193,32 +216,31 @@ export function parseArticleBody(rawLines) {
       pushChild(root, alin);
       lit = pct = null;
     } else if ((m = LIT_LINE.exec(l))) {
-      lit = { id: `lit-${idPart(m[1])}`, kind: 'lit', num: idPart(m[1]), lines: [l], children: [] };
-      pushChild(alin ?? root, lit);
-      pct = null;
+      const litId = `lit-${m[1].toLowerCase()}`;
+      lit = { id: litId, kind: 'lit', num: m[1].toLowerCase(), lines: [l], children: [] };
+      // Dacă părintele curent are deja puncte top-level (ex. art. 7 CF sau art. 2 Legea 500/2002: `22. ... a) ... b) ...`),
+      // literele stau sub punctul curent (`pct`); altfel sub `alin ?? root`.
+      const litParent = pct && (alin ?? root).children.includes(pct) ? pct : (alin ?? root);
+      pushChild(litParent, lit);
+      if (litParent !== pct) pct = null;
     } else if ((m = PCT_LINE.exec(l))) {
-      // Atenție: subpuncte precum „3.1.” NU intră aici (au punct după cifre urmat de cifre, nu spațiu).
-      // Dacă suntem într-un articol cu puncte top-level (ex. art. 7 Codul fiscal: 1. ... 7. ... a) b) c) ... 8. ...),
-      // când apare `8. ` după literele lui `7.`, punctul 8 este frate cu punctul 7 (sub `alin ?? root`), NU sub `lit-e`!
-      const parentForPct =
-        pct && Number(m[1].split('^')[0]) === Number(pct.num.split('^')[0]) + 1 && !alin
-          ? root
-          : lit && !root.children.some((c) => c.kind === 'pct')
-            ? lit
-            : (alin ?? root);
+      const container = alin ?? root;
+      const containerHasPct = container.children.some((c) => c.kind === 'pct');
+      const parentForPct = lit && !containerHasPct ? lit : container;
       pct = { id: `pct-${idPart(m[1])}`, kind: 'pct', num: idPart(m[1]), lines: [l], children: [] };
       pushChild(parentForPct, pct);
-      if (parentForPct === root || parentForPct === alin) lit = null;
+      if (parentForPct === container) lit = null;
     } else {
-      (pct ?? lit ?? alin ?? root).lines.push(l);
+      (lit ?? pct ?? alin ?? root).lines.push(l);
     }
   }
 
   const flattenNode = (n) => [...n.lines, ...n.children.flatMap(flattenNode)];
   const bodyText = lines.slice(bodyStart).join('\n');
   const repealed = isRepealedText(lines.join('\n'), Boolean(title));
+  const isAmendingUnit = AMENDING_UNIT_BODY.test(bodyText);
 
-  return { title, text: bodyText, fullText: lines.join('\n'), root, repealed, subDuplicates, flattenNode };
+  return { title, text: bodyText, fullText: lines.join('\n'), root, repealed, isAmendingUnit, subDuplicates, flattenNode };
 }
 
 /**
@@ -250,7 +272,8 @@ export function lookupSubPath(parsedArt, path) {
   for (let i = idx; i < path.length; i++) {
     const seg = path[i];
     const direct = cur.flatMap((n) => n.children.filter((c) => c.id === seg));
-    const found = direct.length ? direct : i === idx && !seg.startsWith('alin-') ? findAll(root, seg) : [];
+    // Căutăm oriunde sub nodul curent (nu doar copii direcți) dacă un nivel intermediar lipsește (ex. `art-7/lit-a` sau `alin-1/pct-26`).
+    const found = direct.length ? direct : !seg.startsWith('alin-') ? cur.flatMap((n) => findAll(n, seg)) : [];
     if (!found.length) {
       if (parsedArt.repealed) return { status: 'repealed', text: parsedArt.fullText, parentRepealed: true };
       if (i > idx && cur.every((n) => n !== root && isRepealedText(flattenNode(n).join('\n'), false))) {
@@ -300,7 +323,7 @@ export function parseDocument(doc, docUnits) {
       const firstLine = (rawBlocks[0]?.text || '').split('\n')[0]?.trim() || '';
       const isSplitNota =
         itemId.startsWith('art-') &&
-        /^(?:(?:[șş]i\s+\d+|[-–]\s*\d+|(?:alin\.|lit\.|pct\.)[^\n]{0,60})\s+)?din\s+(?:LEGEA|ORDONAN[ȚŢ]A|HOT[ĂA]R[ÂA]REA|DECRETUL|O\.?U\.?G\.?|O\.?G\.?|H\.?G\.?)\b/iu.test(
+        /^(?:(?:[șş]i\s+\d+|[-–]\s*\d+|,\s*(?:Capitolul|Titlul|Sec[țţ]iunea)[^\n]{0,60}|(?:alin\.|lit\.|pct\.)[^\n]{0,60})\s+)?din\s+(?:LEGEA|ORDONAN[ȚŢ]A|HOT[ĂA]R[ÂA]REA|DECRETUL|O\.?U\.?G\.?|O\.?G\.?|H\.?G\.?)\b/iu.test(
           firstLine,
         );
       if (isSplitNota) {
@@ -325,23 +348,41 @@ export function parseDocument(doc, docUnits) {
       }
       const txt = String(b.text ?? '').replace(/\r/g, '');
       for (const rawLine of txt.split('\n')) {
-        const line = rawLine.trim().replace(/\s+([,.;:])/g, '$1').replace(/\s{2,}/g, ' ');
-        if (line) events.push({ type: 'line', text: line, itemId, isTopItem: false });
+        const trimmed = rawLine.trim().replace(/\s+([,.;:])/g, '$1').replace(/\s{2,}/g, ' ');
+        if (!trimmed) continue;
+        // Uneori o notă „Decizie de respingere: HP nr. 254/2025 ... 2025. 16. structurile...” are lipit un punct la final!
+        if (COURT_DECISION_NOTE.test(trimmed)) {
+          const mGlued = /^(Decizie\s+de\s+respingere:[^.]+\.\s+)(\d{1,3}(?:\^\d+)?\.\s+.+)$/iu.exec(trimmed);
+          if (mGlued) {
+            events.push({ type: 'line', text: mGlued[1].trim(), itemId, isTopItem: false });
+            events.push({ type: 'line', text: mGlued[2].trim(), itemId, isTopItem: false });
+            continue;
+          }
+        }
+        events.push({ type: 'line', text: trimmed, itemId, isTopItem: false });
       }
     }
   }
 
   // Pas 2: detectăm numerotarea predominantă a corpului (arabic vs roman)
+  // Atenție: într-o lege omnibus de modificare (Art. I, II, III...), articolele romane apar ca top-level items la început!
   let arabicSeqCount = 0;
   let romanSeqCount = 0;
+  let firstArtIsRoman = false;
+  let sawFirstArt = false;
   for (const ev of events) {
     if (ev.type === 'heading') continue;
     const ah = parseArtHeading(ev.text);
     if (!ah) continue;
+    if (!sawFirstArt && (ah.arabic === 1 || ah.id === 'art-unic')) {
+      sawFirstArt = true;
+      firstArtIsRoman = ah.roman;
+    }
     if (!ah.roman && ah.arabic >= 1 && ah.arabic <= 10) arabicSeqCount++;
     if (ah.roman && ah.arabic >= 1 && ah.arabic <= 10) romanSeqCount++;
   }
-  const prefersArabic = arabicSeqCount >= 2;
+  const prefersRoman = firstArtIsRoman && romanSeqCount >= 2;
+  const prefersArabic = !prefersRoman && arabicSeqCount >= 2;
 
   // Pas 3: parcurgem fluxul, eliminând notele `(la ...)` și `Notă ...`, și separând preambul / corp / anexe.
   const preambleLines = [];
@@ -352,8 +393,12 @@ export function parseDocument(doc, docUnits) {
   let curUnit = null;
   let curAnnex = null;
   let lastMainArabic = 0;
+  let lastMainSup = 0;
   let lastMainRoman = 0;
+  let lastMainRomanSup = 0;
   let lastAlinNum = 0;
+  let lastLitCode = 0;
+  let lastPctNum = 0;
   let prevNonEmptyLine = '';
 
   let inAmend = false;
@@ -361,13 +406,15 @@ export function parseDocument(doc, docUnits) {
   let inNota = false;
   let notaQuoting = false;
   let notaQuotedArt = false;
+  let notaIsCourtDecision = false;
   let notaStartAlin = 0;
+  let notaStartLit = 0;
+  let notaStartPct = 0;
   let notaLines = 0;
   let notaItemId = null;
 
-  // Când un articol din act modifică un alt act („se modifică și va avea următorul cuprins:”),
-  // antetele „Articolul X” de după „:” sunt citate din actul modificat, nu articole ale actului curent.
   let inQuotedAmendBlock = false;
+  let quotedAmendInRoman = false; // true când suntem într-un Art. I/II/III care modifică un alt act
 
   const pushNote = (parsed) => {
     if (!parsed) return;
@@ -380,21 +427,56 @@ export function parseDocument(doc, docUnits) {
     pushNote(parseAmendmentNote(amendBuf.join(' ')));
     amendBuf = [];
     inAmend = false;
+    // O notă de modificare „(la DD-MM-YYYY, ...)” aparține articolului real, deci închide o „Notă ...” inline precedentă
+    if (inNota && !notaQuotedArt && mode !== 'preamble') {
+      inNota = false;
+      notaQuoting = false;
+      notaIsCourtDecision = false;
+    }
   }
+
+  function advanceArabic(ah) {
+    if (ah.arabic == null) return;
+    if (ah.arabic > lastMainArabic || (ah.arabic === lastMainArabic && ah.sup > lastMainSup)) {
+      lastMainArabic = ah.arabic;
+      lastMainSup = ah.sup;
+    }
+  }
+  function advanceRoman(ah) {
+    if (ah.arabic == null) return;
+    if (ah.arabic > lastMainRoman || (ah.arabic === lastMainRoman && ah.sup > lastMainRomanSup)) {
+      lastMainRoman = ah.arabic;
+      lastMainRomanSup = ah.sup;
+    }
+  }
+  const isStrictlyAheadArabic = (ah) =>
+    !ah.roman &&
+    ah.arabic != null &&
+    ((ah.arabic > lastMainArabic && ah.arabic <= lastMainArabic + 5) ||
+      (ah.arabic === lastMainArabic && ah.sup > lastMainSup));
+  const isStrictlyAheadRoman = (ah) =>
+    ah.roman &&
+    ah.arabic != null &&
+    ((ah.arabic > lastMainRoman && ah.arabic <= lastMainRoman + 3) ||
+      (ah.arabic === lastMainRoman && ah.sup > lastMainRomanSup));
 
   function startMainArticle(ah, rawLabel, itemId) {
     mode = 'body';
     curAnnex = null;
     inQuotedAmendBlock = false;
-    if (!ah.roman && ah.arabic != null) lastMainArabic = Math.max(lastMainArabic, ah.arabic);
-    if (ah.roman && ah.arabic != null) lastMainRoman = Math.max(lastMainRoman, ah.arabic);
+    quotedAmendInRoman = false;
+    if (!ah.roman) advanceArabic(ah);
+    else advanceRoman(ah);
     lastAlinNum = 0;
+    lastLitCode = 0;
+    lastPctNum = 0;
     const u = {
       id: ah.id,
       label: rawLabel,
       num: ah.num,
       roman: ah.roman,
       arabic: ah.arabic,
+      sup: ah.sup,
       lines: ah.inlineText ? [ah.inlineText] : [],
       notes: [],
       sourceItemId: itemId,
@@ -407,6 +489,7 @@ export function parseDocument(doc, docUnits) {
   function startAnnex(anh, itemId) {
     mode = 'annex';
     inQuotedAmendBlock = false;
+    quotedAmendInRoman = false;
     const ax = {
       id: anh.id,
       num: anh.num,
@@ -420,10 +503,14 @@ export function parseDocument(doc, docUnits) {
     curAnnex = ax;
     curUnit = null;
     lastAlinNum = 0;
+    lastLitCode = 0;
+    lastPctNum = 0;
   }
 
   function startAnnexArticle(ah, rawLabel, itemId) {
     lastAlinNum = 0;
+    lastLitCode = 0;
+    lastPctNum = 0;
     const u = {
       id: `${curAnnex.id}/${ah.id}`,
       localId: ah.id,
@@ -431,6 +518,7 @@ export function parseDocument(doc, docUnits) {
       num: ah.num,
       roman: ah.roman,
       arabic: ah.arabic,
+      sup: ah.sup,
       lines: ah.inlineText ? [ah.inlineText] : [],
       notes: [],
       sourceItemId: itemId,
@@ -450,36 +538,38 @@ export function parseDocument(doc, docUnits) {
         inNota = false;
         notaQuoting = false;
         notaQuotedArt = false;
+        notaIsCourtDecision = false;
       }
-      // Un titlu major (Titlul III, Cartea a II-a, Partea ...) închide o anexă de titlu (ca în Codul fiscal!)
       if (mode === 'annex' && /^(?:Titlul|Cartea|Partea)\b/iu.test(ev.label)) {
         mode = 'body';
         curAnnex = null;
         curUnit = null;
       }
-      inQuotedAmendBlock = false;
+      if (!quotedAmendInRoman) inQuotedAmendBlock = false;
       continue;
     }
 
-    const line = ev.text;
-    if (line === '...' || line === '…') continue;
+    const rawLine = ev.text;
+    if (rawLine === '...' || rawLine === '…' || rawLine === '... ...') continue;
 
     // 3a. Note de modificare ale portalului: „(la DD-MM-YYYY, ... )”
     if (inAmend) {
-      amendBuf.push(line);
-      if (line === ')' || (line.endsWith(')') && !SUB_MARK.test(line))) flushAmend();
+      amendBuf.push(rawLine);
+      if (rawLine === ')' || (rawLine.endsWith(')') && !SUB_MARK.test(rawLine))) flushAmend();
       continue;
     }
-    if (AMEND_START.test(line)) {
-      amendBuf = [line];
-      if (/\)\s*$/.test(line)) flushAmend();
+    if (AMEND_START.test(rawLine)) {
+      amendBuf = [rawLine];
+      if (/\)\s*$/.test(rawLine)) flushAmend();
       else inAmend = true;
       continue;
     }
 
-    // Un nou top-level `unit_label` dintr-un alt itemId închide un bloc citat dintr-o notă/modificare,
-    // CU EXCEPȚIA cazului în care suntem în `Notă ...` din preambul (înainte de Articolul 1) și apare un articol
-    // reprodus din alt act (ex. Articolul VII, Articolul 6, Articolul 12, Articolul 16, Articolul 47).
+    const line = normalizeLine(rawLine);
+    if (!line) continue;
+
+    // Un nou top-level `unit_label` dintr-un alt itemId închide o notă inline (dar NU în preambul înainte de art. 1
+    // și NU un Articolul N arab citat în interiorul unui Art. III roman de modificare!).
     if (ev.isTopItem && ev.itemId !== notaItemId) {
       const ahTop = parseArtHeading(line);
       if (inNota) {
@@ -492,10 +582,14 @@ export function parseDocument(doc, docUnits) {
           inNota = false;
           notaQuoting = false;
           notaQuotedArt = false;
+          notaIsCourtDecision = false;
         }
       }
       if (inQuotedAmendBlock) {
-        inQuotedAmendBlock = false;
+        if (!quotedAmendInRoman || ahTop?.roman) {
+          inQuotedAmendBlock = false;
+          quotedAmendInRoman = false;
+        }
       }
     }
 
@@ -504,7 +598,10 @@ export function parseDocument(doc, docUnits) {
       inNota = true;
       notaQuoting = false;
       notaQuotedArt = false;
+      notaIsCourtDecision = false;
       notaStartAlin = lastAlinNum;
+      notaStartLit = lastLitCode;
+      notaStartPct = lastPctNum;
       notaLines = 0;
       notaItemId = ev.itemId;
       continue;
@@ -517,6 +614,7 @@ export function parseDocument(doc, docUnits) {
         inNota = false;
         notaQuoting = false;
         notaQuotedArt = false;
+        notaIsCourtDecision = false;
         preambleLines.push(line);
         prevNonEmptyLine = line;
         continue;
@@ -525,28 +623,17 @@ export function parseDocument(doc, docUnits) {
       const ah = parseArtHeading(line);
       if (ah) {
         const afterColon = /:\s*$/.test(prevNonEmptyLine);
-        // Ca să ieșim din notă pe un `Articolul N` aflat în același itemId, trebuie să fie STRICT > lastMainArabic
-        // și să nu vină imediat după `:` (altfel e un articol citat, ca Art. 97 după „cuprins:” în Legea 196/2016
-        // sau Art. 60 din nota de intrare în vigoare din 2027 a Legii 500/2002!).
         const continuesArabic =
-          !ah.roman &&
-          !afterColon &&
-          ah.arabic != null &&
-          ((mode === 'preamble' && ah.arabic === 1) ||
-            (lastMainArabic > 0 && ah.arabic > lastMainArabic && ah.arabic <= lastMainArabic + 5));
+          !ah.roman && !afterColon && ((mode === 'preamble' && ah.arabic === 1) || (lastMainArabic > 0 && isStrictlyAheadArabic(ah)));
         const continuesRoman =
-          ah.roman &&
-          !prefersArabic &&
-          !afterColon &&
-          ah.arabic != null &&
-          ((mode === 'preamble' && ah.arabic === 1) ||
-            (lastMainRoman > 0 && ah.arabic > lastMainRoman && ah.arabic <= lastMainRoman + 3));
+          ah.roman && !prefersArabic && !afterColon && ((mode === 'preamble' && ah.arabic === 1) || (lastMainRoman > 0 && isStrictlyAheadRoman(ah)));
         const isUnicStart = mode === 'preamble' && ah.id === 'art-unic' && !notaQuoting;
 
         if (continuesArabic || continuesRoman || isUnicStart) {
           inNota = false;
           notaQuoting = false;
           notaQuotedArt = false;
+          notaIsCourtDecision = false;
         } else {
           notaQuoting = true;
           notaQuotedArt = true;
@@ -554,9 +641,13 @@ export function parseDocument(doc, docUnits) {
           continue;
         }
       } else {
+        if (notaLines === 1 && COURT_DECISION_NOTE.test(line)) {
+          notaIsCourtDecision = true;
+        }
         if (
           notaLines <= 2 &&
-          /(?:Reproducem|prev[ăa]d[e]?\s*:|cuprins:|Decizie de admitere|Articolele\s+\d|Articolul\s+[IVXL\d]+.*(?:prev[ăa]d|dispune)|va avea urm[ăa]torul|:\s*$|[ÎI]ncep[âa]nd cu data de|din\s+(?:LEGEA|ORDONAN[ȚŢ]A|HOT[ĂA]R[ÂA]REA|O\.?U\.?G\.?|H\.?G\.?)\s+nr\.)/iu.test(
+          !notaIsCourtDecision &&
+          /(?:Reproducem|prev[ăa]d[e]?\s*:|cuprins:|Articolele\s+\d|Articolul\s+[IVXL\d]+.*(?:prev[ăa]d|dispune)|va avea urm[ăa]torul|:\s*$|[ÎI]ncep[âa]nd cu data de|din\s+(?:LEGEA|ORDONAN[ȚŢ]A|HOT[ĂA]R[ÂA]REA|O\.?U\.?G\.?|H\.?G\.?)\s+nr\.)/iu.test(
             line,
           )
         ) {
@@ -565,21 +656,48 @@ export function parseDocument(doc, docUnits) {
         prevNonEmptyLine = line;
         if (notaQuotedArt) continue;
         if (mode === 'preamble') continue;
+
         const mAl = ALIN_LINE.exec(line);
+        const mLit = !mAl ? LIT_LINE.exec(line) : null;
+        const mPct = !mAl && !mLit ? PCT_LINE.exec(line) : null;
+
         if (mAl) {
           const alNum = Number(mAl[1].split('^')[0]);
-          if (!notaQuoting || (notaStartAlin > 0 && alNum === notaStartAlin + 1)) {
+          const alSup = parseSup(mAl[1]);
+          if (
+            !notaQuoting ||
+            notaIsCourtDecision ||
+            (notaStartAlin > 0 && ((alNum > notaStartAlin && alNum <= notaStartAlin + 2) || (alNum === notaStartAlin && alSup > 0)))
+          ) {
             inNota = false;
             notaQuoting = false;
+            notaIsCourtDecision = false;
           } else {
             continue;
           }
-        } else if (!notaQuoting && SUB_MARK.test(line)) {
-          inNota = false;
+        } else if (mLit) {
+          const litCode = mLit[1].charCodeAt(0);
+          if (!notaQuoting || notaIsCourtDecision || (notaStartLit > 0 && litCode > notaStartLit && litCode <= notaStartLit + 2)) {
+            inNota = false;
+            notaQuoting = false;
+            notaIsCourtDecision = false;
+          } else {
+            continue;
+          }
+        } else if (mPct) {
+          const pctNum = Number(mPct[1].split('^')[0]);
+          if (!notaQuoting || notaIsCourtDecision || (notaStartPct > 0 && pctNum > notaStartPct && pctNum <= notaStartPct + 3)) {
+            inNota = false;
+            notaQuoting = false;
+            notaIsCourtDecision = false;
+          } else {
+            continue;
+          }
         } else {
           const anh = parseAnexaHeading(line);
           if (anh && !notaQuoting) {
             inNota = false;
+            notaIsCourtDecision = false;
           } else {
             continue;
           }
@@ -593,6 +711,7 @@ export function parseDocument(doc, docUnits) {
         inNota = true;
         notaQuoting = false;
         notaQuotedArt = false;
+        notaIsCourtDecision = false;
         notaLines = 1;
         notaItemId = ev.itemId;
       }
@@ -613,6 +732,7 @@ export function parseDocument(doc, docUnits) {
       mode = 'signature';
       curUnit = null;
       inQuotedAmendBlock = false;
+      quotedAmendInRoman = false;
       prevNonEmptyLine = line;
       continue;
     }
@@ -621,8 +741,6 @@ export function parseDocument(doc, docUnits) {
     const ah = parseArtHeading(line);
     if (ah) {
       if (mode === 'annex' && curAnnex) {
-        // Dacă în interiorul unei anexe apare continuarea numerotării principale (ca în Codul fiscal după anexele
-        // Titlului II, VII, VIII), închidem anexa și revenim în corpul principal!
         const resumesMain =
           !ah.roman &&
           ah.arabic != null &&
@@ -630,17 +748,14 @@ export function parseDocument(doc, docUnits) {
           ah.arabic > lastMainArabic &&
           ah.arabic <= lastMainArabic + 15 &&
           (ev.isTopItem || !curAnnex.units.length || ah.arabic !== (curAnnex.units.at(-1)?.arabic ?? 0) + 1);
-        if (resumesMain) {
-          startMainArticle(ah, line, ev.itemId);
-        } else {
-          startAnnexArticle(ah, line, ev.itemId);
-        }
+        if (resumesMain) startMainArticle(ah, line, ev.itemId);
+        else startAnnexArticle(ah, line, ev.itemId);
         prevNonEmptyLine = line;
         continue;
       }
 
       if (mode === 'signature') {
-        if (!ah.roman && ah.arabic != null && lastMainArabic > 0 && ah.arabic > lastMainArabic && ah.arabic <= lastMainArabic + 5) {
+        if (!ah.roman && lastMainArabic > 0 && isStrictlyAheadArabic(ah)) {
           startMainArticle(ah, line, ev.itemId);
         } else if (!ah.roman && ah.arabic === 1 && lastMainArabic >= 1) {
           startAnnex({ id: 'anexa', num: null, label: 'Anexa (implicită)' }, ev.itemId);
@@ -655,11 +770,17 @@ export function parseDocument(doc, docUnits) {
         continue;
       }
 
-      // Dacă linia dinainte a introdus un text citat de modificare („va avea următorul cuprins:”)
-      // și acest `Articolul X` e în interiorul aceluiași item (`!ev.isTopItem`), e articolul modificat al ALTUI act!
+      // Într-un act cu numerotare romană (omnibus de modificare, ex. Legea 296/2023, Legea 158/2020),
+      // un „Articolul 18^1” arab aflat în corpul unui Art. III care modifică o altă lege e text citat, nu articol al actului!
+      if (mode === 'body' && quotedAmendInRoman && !ah.roman) {
+        if (curUnit) curUnit.lines.push(line);
+        prevNonEmptyLine = line;
+        continue;
+      }
+
+      // Text citat de modificare într-un articol arab („va avea următorul cuprins:”)
       if (mode === 'body' && !ev.isTopItem && (inQuotedAmendBlock || AMEND_QUOTE_INTRO.test(prevNonEmptyLine))) {
-        const resumesNextMain =
-          !ah.roman && ah.arabic != null && lastMainArabic > 0 && ah.arabic === lastMainArabic + 1 && !AMEND_QUOTE_INTRO.test(prevNonEmptyLine);
+        const resumesNextMain = !ah.roman && lastMainArabic > 0 && isStrictlyAheadArabic(ah) && !AMEND_QUOTE_INTRO.test(prevNonEmptyLine);
         if (!resumesNextMain) {
           inQuotedAmendBlock = true;
           if (curUnit) curUnit.lines.push(line);
@@ -668,9 +789,6 @@ export function parseDocument(doc, docUnits) {
         }
       }
 
-      // Dacă suntem într-un act arabic la art. > 10 și apare brusc un „Articolul 1” inline (nu top-item)
-      // sau un articol cu număr mult mai mic (ex. art. 3 în art. 637 al OUG 57/2019 — citat de modificare),
-      // verificăm dacă în articolul curent există o dispoziție de modificare („se modifică” / „se completează”).
       if (
         mode === 'body' &&
         !ev.isTopItem &&
@@ -692,26 +810,38 @@ export function parseDocument(doc, docUnits) {
     }
 
     // 3h. Linie obișnuită de text
-    const cleanLine = line.replace(/([;,:.])\s*(?:\.\.\.|…)$/, '$1');
-    if (AMEND_QUOTE_INTRO.test(cleanLine)) {
+    if (AMEND_QUOTE_INTRO.test(line)) {
       inQuotedAmendBlock = true;
+      if (curUnit?.roman) quotedAmendInRoman = true;
     }
     if (mode === 'preamble') {
-      preambleLines.push(cleanLine);
+      preambleLines.push(line);
     } else if (mode === 'body' && curUnit) {
-      const mAl = ALIN_LINE.exec(cleanLine);
-      if (mAl && !inQuotedAmendBlock) lastAlinNum = Number(mAl[1].split('^')[0]);
-      curUnit.lines.push(cleanLine);
+      if (!inQuotedAmendBlock) {
+        const mAl = ALIN_LINE.exec(line);
+        const mLit = !mAl ? LIT_LINE.exec(line) : null;
+        const mPct = !mAl && !mLit ? PCT_LINE.exec(line) : null;
+        if (mAl) {
+          lastAlinNum = Number(mAl[1].split('^')[0]);
+          lastLitCode = 0;
+          lastPctNum = 0;
+        } else if (mLit) {
+          lastLitCode = mLit[1].charCodeAt(0);
+        } else if (mPct) {
+          lastPctNum = Number(mPct[1].split('^')[0]);
+        }
+      }
+      curUnit.lines.push(line);
     } else if (mode === 'annex' && curAnnex) {
       if (curUnit) {
-        const mAl = ALIN_LINE.exec(cleanLine);
+        const mAl = ALIN_LINE.exec(line);
         if (mAl) lastAlinNum = Number(mAl[1].split('^')[0]);
-        curUnit.lines.push(cleanLine);
+        curUnit.lines.push(line);
       } else {
-        curAnnex.lines.push(cleanLine);
+        curAnnex.lines.push(line);
       }
     }
-    prevNonEmptyLine = cleanLine;
+    prevNonEmptyLine = line;
   }
 
   if (inAmend) flushAmend();
@@ -756,7 +886,7 @@ export function parseDocument(doc, docUnits) {
     });
   }
 
-  const numbering = prefersArabic ? 'arabic' : romanSeqCount >= 1 ? 'roman' : mainById.has('art-unic') ? 'unic' : null;
+  const numbering = prefersRoman ? 'roman' : prefersArabic ? 'arabic' : mainById.has('art-unic') ? 'unic' : null;
 
   return {
     preamble: { lines: preambleLines, text: preambleLines.join('\n') },

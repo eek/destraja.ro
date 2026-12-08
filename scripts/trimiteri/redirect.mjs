@@ -180,20 +180,85 @@ export function createBlameTracer(store, actIndex) {
     };
   }
 
+  const qTargetActivityAfter = store.meta.prepare(
+    `SELECT
+       (SELECT max(coalesce(r.effective_on, r.published_on)) FROM relations r
+        WHERE r.to_id = ? AND r.confidence = 'confirmed' AND r.effect IN ('modifica','completeaza','republica')) last_mod,
+       (SELECT max(v.valid_from) FROM versions v WHERE v.act_id = ?) last_ver`,
+  );
+  const qRepealerStruckDown = store.meta.prepare(
+    `SELECT from_id, effect, published_on FROM relations
+     WHERE to_id = ? AND effect IN ('ccr_admite','respinge') AND confidence = 'confirmed' LIMIT 1`,
+  );
+
+  /**
+   * Verifică dacă un act marcat `status = 'abrogat'` în `meta.sqlite` pare în realitate încă în vigoare
+   * (de ex. abrogare amânată ca OG 15/2002, OUG declarată neconstituțională ca OUG 43/2006 / Legea 94/1992,
+   * sau abrogare din 1989 anulată în 1990 ca Legea 2/1968).
+   */
+  function assessRepealValidity(targetAct, dataDate = '2026-11-27') {
+    const eff = actIndex.effectiveStatusOf(targetAct);
+    const statusFrom = eff?.from ?? targetAct.status_from;
+    const peer = actIndex.codeBodyByWrapper.get(targetAct.id) ?? actIndex.wrapperByCodeBody.get(targetAct.id);
+    const a1 = qTargetActivityAfter.get(targetAct.id, targetAct.id);
+    const a2 = peer ? qTargetActivityAfter.get(peer.id, peer.id) : null;
+    const lastMod = [a1?.last_mod, a2?.last_mod].filter(Boolean).sort().at(-1) ?? null;
+    const lastVer = [a1?.last_ver, a2?.last_ver].filter(Boolean).sort().at(-1) ?? null;
+    const lastActivity = [lastMod, lastVer].filter(Boolean).sort().at(-1) ?? null;
+
+    const cutoff3y = `${Number(dataDate.slice(0, 4)) - 3}${dataDate.slice(4)}`;
+    const oneYearAfter = statusFrom ? `${Number(statusFrom.slice(0, 4)) + 1}${statusFrom.slice(4)}` : null;
+
+    // 1. Actul abrogator a fost declarat neconstituțional (ccr_admite) sau respins de Parlament
+    const repealerId = eff?.by ?? targetAct.status_by;
+    const struck = repealerId ? qRepealerStruckDown.get(repealerId) : null;
+    if (struck && lastActivity && statusFrom && lastActivity > oneYearAfter) {
+      return {
+        suspect: true,
+        reason: `repealer_struck_down_${struck.effect}_and_amended_until_${lastActivity}`,
+        lastMod,
+        lastVer,
+        effectiveBrokenOn: null,
+      };
+    }
+
+    // 2. Actul are modificări confirmate sau forme consolidate recente (în ultimii 3 ani) LA PESTE 1 AN după status_from!
+    if (statusFrom && lastActivity && lastActivity > oneYearAfter && lastActivity >= cutoff3y) {
+      return {
+        suspect: true,
+        reason: `active_after_status_from_${statusFrom}_until_${lastActivity}`,
+        lastMod,
+        lastVer,
+        effectiveBrokenOn: null,
+      };
+    }
+
+    // 3. Altfel, actul este într-adevăr abrogat; dar dacă a mai primit versiuni/modificări după status_from
+    // (ex. Legea 196/2016 publicată în 2016 dar intrată în vigoare abia în 2024!), data efectivă a rupturii
+    // pentru `inserted_after_break` este cel puțin ultima activitate confirmată.
+    const effectiveBrokenOn = [statusFrom, lastMod, lastVer].filter(Boolean).sort().at(-1) ?? statusFrom;
+    return { suspect: false, reason: null, lastMod, lastVer, effectiveBrokenOn };
+  }
+
   /** Urmărește actul și data care au abrogat un act întreg. */
-  function traceActBreak(targetAct) {
+  function traceActBreak(targetAct, dataDate = '2026-11-27') {
     const eff = actIndex.effectiveStatusOf(targetAct);
     const peer = actIndex.codeBodyByWrapper.get(targetAct.id) ?? actIndex.wrapperByCodeBody.get(targetAct.id);
     const rel = qActRepealRel.get(targetAct.id) ?? (peer ? qActRepealRel.get(peer.id) : null);
 
     const byId = eff?.by ?? rel?.from_id ?? null;
     const byAct = byId ? actIndex.getAct(byId) : null;
-    const brokenOn =
+    const rawBrokenOn =
       rel?.effective_on ?? eff?.from ?? rel?.published_on ?? byAct?.in_force_from ?? byAct?.mo_date ?? null;
+    const validity = assessRepealValidity(targetAct, dataDate);
+    const effectiveBrokenOn = [rawBrokenOn, validity.effectiveBrokenOn].filter(Boolean).sort().at(-1) ?? rawBrokenOn;
 
     return {
       ...actInfo(byAct),
-      broken_on: brokenOn,
+      broken_on: rawBrokenOn,
+      effective_broken_on: effectiveBrokenOn,
+      repeal_suspect: validity.suspect,
+      repeal_suspect_reason: validity.reason,
       blame_source: rel ? `relations:${rel.confidence ?? 'unknown'}` : 'acts.status_by',
     };
   }

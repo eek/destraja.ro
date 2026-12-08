@@ -267,7 +267,10 @@ const ACT_RE = new RegExp(
 
 // Alte acte normative / ne-țintă (UE, Constituție, ordine, regulamente, hotărâri ne-guvernamentale, decizii, coduri UE)
 const OTHER_ACT_RE =
-  /(?<![\p{L}])(?:Constitu[țţ]i(?:e|a|ei)(?![\p{L}])|CCR(?![\p{L}])|Cur[țţ]i[il]?\s+Constitu|Curtea\s+Constitu|Directiv(?:elor|ele|ei|a)\s+(?:\(UE\)|\(CE\)|\(CEE\)|UE|CE|CEE|nr\.|\d)|Regulament(?:ul|ului)\s+(?:\(UE\)|\(CE\)|\(CEE\)|\(Euratom\)|UE|CE|delegat|de\s+punere|nr\.\s*\d)|Decizi(?:a|ei)\s+(?:\(UE\)|\(CE\)|UE|CE|CCR|ÎCCJ|nr\.\s*\d|Comisiei|Consiliului|Parlamentului)|TFUE(?![\p{L}])|Tratat(?:ul|ului)|Conven[țţ]i(?:a|ei)\s+(?:european|pentru|privind|ONU|de\s+la)|Cart(?:a|ei)\s+(?:drepturilor|european|social)|Ordin(?:ul|ului)\s+(?:ministr|comun|pre[șş]edintelui|guvernatorului|A\.?N\.?A\.?F|B\.?N\.?R|nr\.)|Hot[ăa]r[âa]r(?:ea|ii)\s+(?:Parlamentului|Senatului|Camerei|Consiliului|C\.?S\.?M|nr\.)|Cod(?:ul|ului)\s+vamal\s+(?:al\s+Uniunii|comunitar|european)|Cod(?:ul|ului)\s+(?:de\s+etic[ăa]|deontologic|de\s+conduit[ăa]|de\s+bun[ăa]|tehnic|re[țţ]elei|CAEN|COR|CPV|NC|numeric|rutier))/giu;
+  /(?<![\p{L}])(?:Constitu[țţ]i(?:e|a|ei)(?![\p{L}])|CCR(?![\p{L}])|Cur[țţ]i[il]?\s+Constitu|Curtea\s+Constitu|Directiv(?:elor|ele|ei|a)\s+(?:\(UE\)|\(CE\)|\(CEE\)|UE|CE|CEE|nr\.|\d)|Regulament(?:ul|ului)\s+(?:\(UE\)|\(CE\)|\(CEE\)|\(Euratom\)|UE|CE|delegat|de\s+punere|nr\.\s*\d)|Reglement[ăa]ril(?:e|or)\s+contabile|Decizi(?:a|ei)\s+(?:\(UE\)|\(CE\)|UE|CE|CCR|ÎCCJ|nr\.\s*\d|Comisiei|Consiliului|Parlamentului)|TFUE(?![\p{L}])|Tratat(?:ul|ului)|Conven[țţ]i(?:a|ei)\s+(?:european|pentru|privind|ONU|de\s+la)|Cart(?:a|ei)\s+(?:drepturilor|european|social)|Ordin(?:ul|ului)\s+(?:ministr|comun|pre[șş]edintelui|guvernatorului|A\.?N\.?A\.?F|B\.?N\.?R|nr\.)|Hot[ăa]r[âa]r(?:ea|ii)\s+(?:Parlamentului|Senatului|Camerei|Consiliului|C\.?S\.?M|nr\.)|Cod(?:ul|ului)\s+vamal\s+(?:al\s+Uniunii|comunitar|european)|Cod(?:ul|ului)\s+(?:de\s+etic[ăa]|deontologic|de\s+conduit[ăa]|de\s+bun[ăa]|tehnic|re[țţ]elei|CAEN|COR|CPV|NC|numeric|rutier))/giu;
+
+// Referire la o anexă proprie („art. 37 alin. (8) din anexa nr. 10”)
+const ANNEX_TAIL_RE = /anex(?:a|ei|ele|elor)\s+(?:nr\.?\s*)?(\d{1,3}(?:\^\d+)?|[IVXL]+)?(?![\p{L}\d])/iuy;
 
 // Referire la același act („din prezenta lege”, „al prezentului cod”)
 const SELF_TAIL_RE =
@@ -279,11 +282,16 @@ const SAME_ACT_TAIL_RE =
 
 // Act generic numit după trimitere („din legea specială”, „din regulament”, „din ordinul”, „din normele”)
 const GENERIC_TAIL_RE =
-  /(?:Leg(?:ea|ii|e)(?![\p{L}])|Cod(?:ul|ului)(?![\p{L}])|Constitu[țţ]i|Cart(?:a|ei)(?![\p{L}])|Conven[țţ]i|Tratat|Directiv|Decizi|Pact(?:ul|ului)(?![\p{L}])|Ordonan[țţ]|Hot[ăa]r[âa]r|Ordin(?:ul|ului)(?![\p{L}])|Norm(?:ele|elor|a|ei)(?![\p{L}])|Regulament|Statut(?:ul|ului)(?![\p{L}])|Contract(?:ul|ului)(?![\p{L}])|Protocol(?:ul|ului)(?![\p{L}])|Acord(?:ul|ului)(?![\p{L}])|Metodologi|Procedur|O\.?U\.?G(?![\p{L}])|H\.?G(?![\p{L}])|O\.?G(?![\p{L}])|Decret|actul(?:ui)?\s+normativ)/iuy;
+  /(?:Leg(?:ea|ii|e)(?![\p{L}])|Cod(?:ul|ului)(?![\p{L}])|Constitu[țţ]i|Cart(?:a|ei)(?![\p{L}])|Conven[țţ]i|Tratat|Directiv|Decizi|Pact(?:ul|ului)(?![\p{L}])|Ordonan[țţ]|Hot[ăa]r[âa]r|Ordin(?:ul|ului)(?![\p{L}])|Norm(?:ele|elor|a|ei)(?![\p{L}])|Regulament|Reglement[ăa]r|Statut(?:ul|ului)(?![\p{L}])|Contract(?:ul|ului)(?![\p{L}])|Protocol(?:ul|ului)(?![\p{L}])|Acord(?:ul|ului)(?![\p{L}])|Metodologi|Procedur|O\.?U\.?G(?![\p{L}])|H\.?G(?![\p{L}])|O\.?G(?![\p{L}])|Decret|actul(?:ui)?\s+normativ)/iuy;
 
-const TAIL_GAP = /\s*,?\s*(?:(?:din|al|ale|a|la|de\s+la|prev[ăa]zut(?:[ăa]|e|ele|ul)?\s+(?:de|în|la)|ale\s+prevederilor|ai)\s+)?/iuy;
-const LSEP = String.raw`\s*(?:,|și|şi|sau|ori|respectiv)\s*`;
-const LIST_GAP = new RegExp(String.raw`^${LSEP}(?:(?:ale?|la|și\s+ale?|de\s+la)\s+)?$`, 'iu');
+// Sufixe opționale de sub-unitate pe care `citari.ts` nu le consumă (`-14`, `lit. a)` după `pct. 77`, `lit. ș)/ț)`, `teza a II-a`, `subpct. 1`, `(i)`).
+const SUB_SKIP = String.raw`(?:\s*[-–]\s*(?:\d{1,4}(?:\^\d+)?|\(\d{1,3}(?:\^\d+)?\)|[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\))|\s*,?\s*lit\.?\s*[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\)(?:\s*[-–,]\s*[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\))*|\s*,?\s*(?:subpct\.?|pct\.?)\s*\(?[a-z0-9ivx^]+\)?|\s*,?\s*tez[aă]\s+(?:I|II|a\s+II-a|a\s+III-a|întâi|a\s+doua|final[ăa])|\s*,?\s*partea\s+introductiv[ăa]){0,3}`;
+const TAIL_GAP = new RegExp(
+  String.raw`${SUB_SKIP}\s*,?\s*(?:(?:din|al|ale|a|la|de\s+la|prev[ăa]zut(?:[ăa]|e|ele|ul)?\s+(?:de|în|la)|ale\s+prevederilor|ai)\s+)?`,
+  'iuy',
+);
+const LSEP = String.raw`\s*(?:,\s*precum\s+[șş]i|,\s*respectiv|precum\s+[șş]i|,|[șş]i|sau|ori|respectiv)\s*`;
+const LIST_GAP = new RegExp(String.raw`^${SUB_SKIP}${LSEP}(?:(?:ale?|la|[șş]i\s+ale?|[șş]i\s+la|de\s+la)\s+)?$`, 'iu');
 
 // Prefix imediat înaintea unei mențiuni care arată că actul e doar citat ca act de aprobare/modificare al altui act:
 // „OUG nr. 34/2006, aprobată cu modificări și completări prin Legea nr. 337/2006” → Legea 337/2006 e `history_tail`.
@@ -459,7 +467,7 @@ function isInsideAmendmentQuote(text, pos) {
 const REPEAL_CLAUSE_RE =
   /(?:se\s+abrog[ăa]|sunt\s+abrogat[e]?|este\s+abrogat[ăa]?|[îi][șş]i\s+[îi]nceteaz[ăa]\s+aplicabilitatea|[îi]nceteaz[ăa]\s+de\s+drept)/iu;
 const REDIRECT_CLAUSE_RE =
-  /(?:trimiteril(?:e|or)|referiril(?:e|or)|se\s+face\s+trimitere|orice\s+(?:referire|trimitere))[\s\S]{0,450}(?:se\s+(?:vor\s+)?consider[ăa]\s+(?:a\s+fi\s+)?f[ăa]cut[ăe]|se\s+(?:vor\s+)?[îi]n[țţ]eleg(?:e)?\s+ca\s+fiind\s+f[ăa]cut[ăe]|se\s+(?:vor\s+)?[îi]nlocui(?:esc|e[șş]te)?\s+cu|se\s+(?:vor\s+)?substitui(?:e)?\s+cu|se\s+consider[ăa]\s+(?:f[ăa]cut[ăe]|referiri|trimiteri)\s+la)/iu;
+  /(?:trimiter(?:i|ile|ea|ilor)|referir(?:i|ile|ea|ilor)|se\s+face\s+trimitere|orice\s+(?:trimitere|referire))[\s\S]{0,450}(?:se\s+(?:v(?:a|or)\s+)?consider[aă]\s+(?:a\s+fi\s+)?(?:f[ăa]cut[ăe]|efectuat[ăe]|referiri|trimiteri)|se\s+(?:v(?:a|or)\s+)?[îi]n[țţ]eleg(?:e)?\s+ca\s+fiind\s+(?:f[ăa]cut[ăe]|efectuat[ăe])|se\s+(?:v(?:a|or)\s+)?socot(?:i|esc|e[șş]te)\s+(?:a\s+fi\s+)?f[ăa]cut[ăe]|se\s+(?:v(?:a|or)\s+)?interpret(?:a|eaz[ăa])\s+ca\s+(?:fiind\s+)?(?:trimiteri|referiri|o\s+trimitere|o\s+referire)|v(?:a|or)\s+fi\s+considerat[ăe]\s+(?:trimiteri|referiri)|se\s+(?:v(?:a|or)\s+)?[îi]nlocui(?:esc|e[șş]te)?\s+cu|se\s+(?:v(?:a|or)\s+)?substitui(?:e)?\s+cu|se\s+consider[ăa]\s+(?:f[ăa]cut[ăe]|referiri|trimiteri)\s+la)/iu;
 const AMEND_CLAUSE_RE =
   /(?:se\s+modific[ăa](?:\s+[șş]i\s+se\s+completeaz[ăa])?\s+(?:dup[ăa]\s+cum\s+urmeaz[ăa]|[șş]i\s+va\s+avea|astfel)|se\s+completeaz[ăa]\s+(?:dup[ăa]\s+cum\s+urmeaz[ăa]|astfel)|se\s+introduc(?:e)?\s+(?:un\s+nou|o\s+nou[ăa]|dup[ăa])|se\s+renumeroteaz[ăa]|va\s+avea\s+urm[ăa]torul\s+cuprins|vor\s+avea\s+urm[ăa]torul\s+cuprins)/iu;
 const HISTORICAL_ACK_RE =
@@ -475,9 +483,12 @@ export function classifyContext(sentenceText, unitText, sourceAct, targetAct, ac
     // Dacă propoziția zice „se abrogă ...” (sau articolul începe cu „La data intrării în vigoare se abrogă:”)
     return 'repeal_clause';
   }
-  // Uneori clauza de abrogare e o enumerare pe mai multe rânduri: „La data intrării în vigoare se abrogă:\na) Legea nr. 416/2001;”
-  if (unitText && /^(?:La\s+data\s+intr[ăa]rii\s+[îi]n\s+vigoare[^:\n]{0,120})?se\s+abrog[ăa]\s*:/imu.test(unitText.slice(0, 350))) {
-    if (actIndex.repealsAct(sourceAct, targetAct) || /^\s*[a-z](?:\^\d+)?\)\s+(?:Legea|Ordonan|Hot[ăa]r|Decret|art\.)/iu.test(sentenceText)) {
+  // Uneori clauza de abrogare e o enumerare pe mai multe rânduri: „La data intrării în vigoare se abrogă:\na) Legea nr. 416/2001;” sau „8. art. 16...”
+  if (unitText && /(?:La\s+data\s+intr[ăa]rii\s+[îi]n\s+vigoare[^:\n]{0,160})?se\s+abrog[ăa]\s*:/imu.test(unitText.slice(0, 900))) {
+    if (
+      actIndex.repealsAct(sourceAct, targetAct) ||
+      /^\s*(?:[a-z](?:\^\d+)?\)|\d{1,3}(?:\^\d+)?[.)])\s+(?:Legea|Ordonan|Hot[ăa]r|Decret|art\.|articolul|alin\.|lit\.)/iu.test(sentenceText)
+    ) {
       return 'repeal_clause';
     }
   }
@@ -517,39 +528,99 @@ export function extractReferences(text, actIndex, sourceAct, { numbering = 'arab
 
   // 1. Grupăm trimiterile la articole/anexe unite prin liste („art. 47, 52 și 54 din Legea nr. 227/2015”)
   const tails = new Array(rawRefs.length).fill(null);
+  const consumedAsAnnexTail = new Set();
   let groupStart = 0;
   for (let i = 0; i < rawRefs.length; i++) {
     const last = i === rawRefs.length - 1 || !LIST_GAP.test(text.slice(rawRefs[i].end, rawRefs[i + 1].start));
     if (!last) continue;
     const gap = sticky(TAIL_GAP, text, rawRefs[i].end);
     const at = gap.index + gap[0].length;
-    const hasGapText = gap[0].trim().length > 0;
+    const hasLinkWord = /(?:din|al|ale|a|la|de\s+la|prev[ăa]zut(?:[ăa]|e|ele|ul)?\s+(?:de|în|la)|ale\s+prevederilor|ai)\s+$/iu.test(gap[0]);
 
     let tail = null;
     const mIdx = mentions.findIndex((x) => x.start === at);
+    let mAx;
     if (mIdx >= 0) {
       tail = { type: 'mention', idx: mIdx, mention: mentions[mIdx] };
-    } else if (hasGapText && sticky(SELF_TAIL_RE, text, at)) {
+    } else if (hasLinkWord && (mAx = sticky(ANNEX_TAIL_RE, text, at))) {
+      const axNum = mAx[1] ? mAx[1].toLowerCase() : null;
+      const axEnd = mAx.index + mAx[0].length;
+      tail = { type: 'self_annex', annexId: axNum ? `anexa-${axNum}` : 'anexa', end: axEnd };
+      for (let k = i + 1; k < rawRefs.length; k++) {
+        if (rawRefs[k].kind === 'anexa' && rawRefs[k].start >= at && rawRefs[k].end <= axEnd) {
+          consumedAsAnnexTail.add(k);
+        }
+      }
+    } else if (hasLinkWord && sticky(SELF_TAIL_RE, text, at)) {
       tail = { type: 'self' };
-    } else if (hasGapText && sticky(SAME_ACT_TAIL_RE, text, at)) {
+    } else if (hasLinkWord && sticky(SAME_ACT_TAIL_RE, text, at)) {
       tail = { type: 'same_act' };
-    } else if (hasGapText && sticky(GENERIC_TAIL_RE, text, at)) {
+    } else if (hasLinkWord && sticky(GENERIC_TAIL_RE, text, at)) {
       tail = { type: 'generic' };
     }
     for (let j = groupStart; j <= i; j++) tails[j] = tail;
     groupStart = i + 1;
   }
 
+  // Detectăm cazurile de tip „art. 25 alin. (1) și (3) lit. l)” unde `citari.ts` face produs cartezian
+  // între lista de alineate și litera atașată doar ultimului alineat.
+  const expandIdsForRef = (r, rawSpan) => {
+    const ids = refIds(r);
+    const hasMultiAlinAndSub =
+      r.paths.length >= 2 &&
+      /alin(?:eat(?:ul|ele|ului|elor)?)?\.?\s*\(\d+(?:\^\d+)?\)\s*(?:,|și|şi|sau)\s*\(\d+(?:\^\d+)?\)[^a-z]*lit/iu.test(rawSpan);
+    if (!hasMultiAlinAndSub) return ids;
+    // Păstrăm neschimbat ultimul alineat cu litera lui; pentru alineatele anterioare păstrăm doar alineatul
+    const alins = [...new Set(r.paths.map((p) => p[0]).filter((x) => x?.startsWith('alin-')))];
+    if (alins.length < 2) return ids;
+    const lastAlin = alins[alins.length - 1];
+    const top = topId(r);
+    const outIds = [];
+    for (const a of alins.slice(0, -1)) outIds.push(`${top}/${a}`);
+    for (const p of r.paths) if (p[0] === lastAlin) outIds.push([top, ...p].join('/'));
+    return [...new Set(outIds)];
+  };
+
   // 2. Procesăm fiecare RawRef (trimitere cu cale de unitate)
   for (let i = 0; i < rawRefs.length; i++) {
+    if (consumedAsAnnexTail.has(i)) continue;
     const r = rawRefs[i];
     const tail = tails[i];
-    const ids = refIds(r);
     const rawSpan = text.slice(r.start, r.end);
+    const ids = expandIdsForRef(r, rawSpan);
     const hasRange = /[-–]/.test(rawSpan) && ids.length > 2;
     const sent = sentenceBounds(text, r.start, r.end);
 
+    // Ignorăm liniile care sunt pur și simplu un antet de articol („Articolul 14^20”)
+    if (/^(?:Articolul|ARTICOLUL|Art\.|ART\.)\s+(?:\d{1,4}(?:\^\d+)?|[IVXL]+(?:\^\d+)?|unic)\.?\s*$/u.test(sent.text)) {
+      continue;
+    }
+
     stats.totalUnitRefs += ids.length;
+
+    if (tail?.type === 'self_annex') {
+      if (isInsideAmendmentQuote(text, r.start)) {
+        stats.otherUnitRefs += ids.length;
+        continue;
+      }
+      stats.resolvedUnitRefs += ids.length;
+      const prefixedIds = ids.map((id) => (id.startsWith('art-') ? `${tail.annexId}/${id}` : id));
+      out.push({
+        kind: 'internal',
+        via: 'explicit_self_annex',
+        targetAct: sourceAct,
+        unitIds: prefixedIds,
+        fromRange: hasRange,
+        raw: text.slice(r.start, tail.end),
+        refRaw: rawSpan,
+        start: r.start,
+        end: tail.end,
+        sentence: sent.text,
+        context: 'active',
+        byCodeName: false,
+      });
+      continue;
+    }
 
     if (tail?.type === 'mention') {
       const m = tail.mention;

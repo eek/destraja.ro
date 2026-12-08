@@ -207,11 +207,13 @@ export function createBlameTracer(store, actIndex) {
     `SELECT era, mo_date FROM publications WHERE act_id = ? AND kind = 'republicare' ORDER BY era ASC`,
   );
 
-  // Cache pe (actId, form_id) -> parsedDoc, mărginit pentru memorie
+  // Cache pe (actId, form_id) -> parsedDoc, mărginit pentru memorie, plus cache pe blame per țintă
   const verDocCache = new Map();
+  const actBreakCache = new Map();
+  const unitBreakCache = new Map();
   function parseBlobCached(docHash) {
     if (verDocCache.has(docHash)) return verDocCache.get(docHash);
-    if (verDocCache.size > 400) verDocCache.clear();
+    if (verDocCache.size > 200) verDocCache.clear();
     const d = store.blob(docHash);
     const pd = parseDocument(d, store.units(d));
     verDocCache.set(docHash, pd);
@@ -297,8 +299,10 @@ export function createBlameTracer(store, actIndex) {
     return { suspect: false, reason: null, lastMod, lastVer, effectiveBrokenOn };
   }
 
-  /** Urmărește actul și data care au abrogat un act întreg. */
+  /** Urmărește actul și data care au abrogat un act întreg (cu cache pe targetAct.id). */
   function traceActBreak(targetAct, dataDate = '2026-11-27') {
+    const cacheKey = `${targetAct.id}:${dataDate}`;
+    if (actBreakCache.has(cacheKey)) return actBreakCache.get(cacheKey);
     const eff = actIndex.effectiveStatusOf(targetAct);
     const peer = actIndex.codeBodyByWrapper.get(targetAct.id) ?? actIndex.wrapperByCodeBody.get(targetAct.id);
     const rel = qActRepealRel.get(targetAct.id) ?? (peer ? qActRepealRel.get(peer.id) : null);
@@ -310,7 +314,7 @@ export function createBlameTracer(store, actIndex) {
     const validity = assessRepealValidity(targetAct, dataDate);
     const effectiveBrokenOn = [rawBrokenOn, validity.effectiveBrokenOn].filter(Boolean).sort().at(-1) ?? rawBrokenOn;
 
-    return {
+    const result = {
       ...actInfo(byAct),
       broken_on: rawBrokenOn,
       effective_broken_on: effectiveBrokenOn,
@@ -318,11 +322,22 @@ export function createBlameTracer(store, actIndex) {
       repeal_suspect_reason: validity.reason,
       blame_source: rel ? `relations:${rel.confidence ?? 'unknown'}` : 'acts.status_by',
     };
+    actBreakCache.set(cacheKey, result);
+    return result;
   }
 
-  /** Urmărește actul și data care au abrogat sau șters o unitate din `targetAct`. */
+  /** Urmărește actul și data care au abrogat sau șters o unitate din `targetAct` (cu cache pe textAct.id + unitPath). */
   function traceUnitBreak(targetAct, unitPath, checkResult) {
     const textAct = actIndex.textTargetOf(targetAct);
+    const cacheKey = `${textAct.id}:${unitPath}`;
+    if (unitBreakCache.has(cacheKey)) return unitBreakCache.get(cacheKey);
+    if (unitBreakCache.size > 10000) unitBreakCache.clear();
+    const res = traceUnitBreakUncached(targetAct, textAct, unitPath, checkResult);
+    unitBreakCache.set(cacheKey, res);
+    return res;
+  }
+
+  function traceUnitBreakUncached(targetAct, textAct, unitPath, checkResult) {
     const peer = actIndex.adoptingActOf(textAct) ?? actIndex.codeBodyByWrapper.get(targetAct.id);
     const [topId, ...subParts] = unitPath.split('/');
     const subPath = subParts.length ? subParts.join('/') : null;

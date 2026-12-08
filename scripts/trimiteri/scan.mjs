@@ -1,10 +1,15 @@
 #!/usr/bin/env node
-// Scanner de trimiteri legislative rupte în legislația românească în vigoare (destrajă.ro/acte).
+// Scanner de trimiteri legislative rupte în legislația românească (destrajă.ro/acte).
 // Rulează determinist peste `.cache/acte/gen-40/meta.sqlite` și shard-urile de blob-uri.
 //
+// Corpus lărgit în două grupuri raportate strict separat:
+//   1. `confirmed_in_force`:   `status = 'in_vigoare'` (fără relație `abroga` cu `scope = 'total'`) — baza cifrelor principale;
+//   2. `unknown_not_repealed`: `status = 'necunoscut'` fără relație `abroga` cu `scope = 'total'` — raportat separat.
+// Ambele acoperă `kind IN ('lege','oug','og','hg','cod')`.
+//
 // Ieșiri:
-//   - `out/findings.ndjson` (o constatare per linie, cu identificatori interni + Akoma Ntoso + trasare blame)
-//   - `out/summary.json`    (statistici de corpus, extracție, categorii, top ținte abrogate, runtime)
+//   - `out/findings.ndjson` (o constatare per linie, etichetată cu `corpus_group`, ID-uri interne + Akoma Ntoso + blame)
+//   - `out/summary.json`    (statistici separate per grup + inventar `cod` + estimare `ordin` + top ținte abrogate + runtime)
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,32 +25,102 @@ const DEFAULT_ACTE_DIR = path.join(ROOT, '.cache/acte');
 const DEFAULT_OUT_DIR = path.join(ROOT, 'out');
 const BASE_URL = 'https://destraja.ro/acte/';
 
-/** Selectează corpusul de scanat: acte `in_vigoare` de tip lege, oug, og, hg (+ codurile statutare ale Parlamentului). */
+/**
+ * Selectează corpusul lărgit în două grupuri separate:
+ * - `confirmed_in_force`:   `status = 'in_vigoare'` și fără relație `abroga` (`scope = 'total'`)
+ * - `unknown_not_repealed`: `status = 'necunoscut'` și fără relație `abroga` (`scope = 'total'`)
+ * Ambele pe `kind IN ('lege','oug','og','hg','cod')`, cu deduplicarea wrapper-elor parlamentare 1-unit (`lege-227-2015` → `cod-fiscal-2015`).
+ */
 export function selectCorpus(meta, actIndex) {
-  const raw = meta
+  const totalRepealedSet = new Set(
+    meta
+      .prepare("SELECT DISTINCT to_id FROM relations WHERE effect = 'abroga' AND scope = 'total' AND to_id IS NOT NULL")
+      .all()
+      .map((r) => r.to_id),
+  );
+
+  const rawRows = meta
     .prepare(
-      `SELECT id FROM acts
-       WHERE status = 'in_vigoare'
-         AND (kind IN ('lege','oug','og','hg')
-              OR (kind = 'cod' AND issuer_key = 'parlamentul'))
-       ORDER BY kind, year, id`,
+      `SELECT id, kind, status FROM acts
+       WHERE kind IN ('lege','oug','og','hg','cod')
+         AND status IN ('in_vigoare', 'necunoscut')
+       ORDER BY CASE status WHEN 'in_vigoare' THEN 0 ELSE 1 END,
+                CASE kind WHEN 'cod' THEN 0 WHEN 'lege' THEN 1 WHEN 'oug' THEN 2 WHEN 'og' THEN 3 ELSE 4 END,
+                year, id`,
     )
     .all();
 
+  const rawByGroupAndKind = {
+    confirmed_in_force: {},
+    unknown_not_repealed: {},
+  };
+  const excludedByTotalAbroga = {
+    confirmed_in_force: {},
+    unknown_not_repealed: {},
+  };
+  const wrappersMapped = {
+    confirmed_in_force: 0,
+    unknown_not_repealed: 0,
+  };
+
   const seen = new Set();
-  const corpus = [];
-  let replacedWrappers = 0;
-  for (const r of raw) {
+  const items = []; // { act, group }
+
+  for (const r of rawRows) {
     const act = actIndex.getAct(r.id);
     if (!act) continue;
-    // Dacă e o lege-wrapper al unui cod (ex. lege-227-2015 → cod-fiscal-2015), scanăm corpul codului o singură dată.
+    const group = r.status === 'in_vigoare' ? 'confirmed_in_force' : 'unknown_not_repealed';
     const target = actIndex.textTargetOf(act);
-    if (target.id !== act.id) replacedWrappers++;
+    const adopting = actIndex.adoptingActOf(target);
+
+    // Excludem orice act care are o relație `abroga` cu `scope = 'total'` spre el (sau spre perechea wrapper/cod)
+    const isTotalRepealed =
+      totalRepealedSet.has(act.id) ||
+      totalRepealedSet.has(target.id) ||
+      (adopting && totalRepealedSet.has(adopting.id));
+    if (isTotalRepealed) {
+      excludedByTotalAbroga[group][r.kind] = (excludedByTotalAbroga[group][r.kind] ?? 0) + 1;
+      continue;
+    }
+
+    rawByGroupAndKind[group][r.kind] = (rawByGroupAndKind[group][r.kind] ?? 0) + 1;
+
+    if (target.id !== act.id) {
+      wrappersMapped[group]++;
+    }
     if (seen.has(target.id)) continue;
     seen.add(target.id);
-    corpus.push(target);
+    items.push({ act: target, group });
   }
-  return { corpus, replacedWrappers };
+
+  return { items, rawByGroupAndKind, excludedByTotalAbroga, wrappersMapped };
+}
+
+/** Inventar complet al rândurilor `kind = 'cod'` din `gen-40`. */
+export function codInventory(meta) {
+  const byStatus = meta
+    .prepare(
+      `SELECT a.status,
+              count(*) total,
+              sum(a.has_text) with_text,
+              sum(CASE WHEN a.latest_form_id IS NOT NULL THEN 1 ELSE 0 END) consolidated,
+              sum(CASE WHEN EXISTS (
+                SELECT 1 FROM relations r WHERE r.to_id = a.id AND r.effect = 'abroga' AND r.scope = 'total'
+              ) THEN 1 ELSE 0 END) with_total_abroga,
+              sum(CASE WHEN a.issuer_key = 'parlamentul' THEN 1 ELSE 0 END) parliamentary
+       FROM acts a WHERE a.kind = 'cod'
+       GROUP BY a.status ORDER BY a.status`,
+    )
+    .all();
+  const confirmedList = meta
+    .prepare(
+      `SELECT slug, issuer_key, year, code_name, title,
+              CASE WHEN latest_form_id IS NOT NULL THEN 1 ELSE 0 END consolidated
+       FROM acts WHERE kind = 'cod' AND status = 'in_vigoare'
+       ORDER BY year, slug`,
+    )
+    .all();
+  return { byStatus, confirmedList };
 }
 
 /** Calculează statisticile corpusului de ordine ministeriale (lăsat pentru etapa următoare). */
@@ -65,12 +140,127 @@ export function ordinStats(meta, dataDate) {
        WHERE a.kind = 'ordin' AND a.status != 'abrogat' AND v.valid_from >= ?`,
     )
     .get(cutoff).n;
-  return { byStatus, recentConsolidatedWithin3Years: recentForm, cutoffDate: cutoff };
+  const unknownNotRepealed = meta
+    .prepare(
+      `SELECT count(*) n FROM acts a
+       WHERE a.kind = 'ordin' AND a.status = 'necunoscut'
+         AND NOT EXISTS (SELECT 1 FROM relations r WHERE r.to_id = a.id AND r.effect = 'abroga' AND r.scope = 'total')`,
+    )
+    .get().n;
+  return { byStatus, unknownNotRepealed, recentConsolidatedWithin3Years: recentForm, cutoffDate: cutoff };
 }
 
-export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, includePreamble = false, log = console.log } = {}) {
+function makeGroupStats() {
+  return {
+    totals: {
+      corpus_acts: 0,
+      corpus_by_kind: {},
+      corpus_with_text: 0,
+      corpus_no_text_count: 0,
+      corpus_no_text_sample: [],
+      corpus_consolidated: 0,
+      corpus_published_only: 0,
+      corpus_integrated_confirmed: 0,
+      corpus_integrated_other: 0,
+      corpus_flagged_low_quality: 0,
+      units_scanned: 0,
+      refs_unit_total: 0,
+      refs_unit_resolved: 0,
+      refs_unit_ambiguous: 0,
+      refs_unit_unresolved: 0,
+      refs_unit_other: 0,
+      mentions_act_total: 0,
+      mentions_act_resolved: 0,
+      mentions_act_ambiguous: 0,
+      mentions_act_unresolved: 0,
+      skipped_non_normative: { repeal_clause: 0, redirect_clause: 0, amendment_clause: 0, historical_ack: 0, self_repealer: 0 },
+      skipped_preamble: 0,
+      skipped_suspect_abrogat: 0,
+      suspect_abrogat_targets: {},
+      skipped_unconsolidated_target: 0,
+      skipped_incomplete_annexes: 0,
+      skipped_target_no_text: 0,
+      skipped_range_interior: 0,
+      dropped_noisy_duplicate_numbering: 0,
+    },
+    droppedDuplicateSamples: [],
+    findings_total: 0,
+    by_check_and_classification: {},
+    inserted_after_break: { all: 0, broken_only: 0 },
+    target_lag_notes: { may_lag_findings: 0, target_integrated_not_confirmed: 0 },
+    deadTargetCounts: new Map(),
+  };
+}
+
+function finalizeGroupStats(g) {
+  const topDeadTargets = [...g.deadTargetCounts.values()]
+    .map((r) => ({ ...r, citing_acts: r.citing_acts.size }))
+    .sort((a, b) => b.citing_acts - a.citing_acts || b.findings - a.findings)
+    .slice(0, 30);
+
+  return {
+    totals: g.totals,
+    findings_total: g.findings_total,
+    by_check_and_classification: g.by_check_and_classification,
+    inserted_after_break: g.inserted_after_break,
+    target_lag_notes: g.target_lag_notes,
+    dropped_noisy_checks: {
+      duplicate_numbering: {
+        candidates: g.totals.dropped_noisy_duplicate_numbering,
+        reason: '0% precision on manual audit in gen-40 (portal consolidation artifacts, reproduced notes, umbrella acts)',
+        examples: g.droppedDuplicateSamples,
+      },
+    },
+    top_dead_targets: topDeadTargets,
+  };
+}
+
+function recordFindingInStats(g, f) {
+  g.findings_total++;
+  const k = `${f.check}:${f.classification}`;
+  g.by_check_and_classification[k] = (g.by_check_and_classification[k] ?? 0) + 1;
+  if (f.blame?.inserted_after_break) {
+    g.inserted_after_break.all++;
+    if (f.classification === 'broken') g.inserted_after_break.broken_only++;
+  }
+  if (f.target?.may_lag) g.target_lag_notes.may_lag_findings++;
+  if (f.target?.doc_source === 'consolidated' && f.target?.integrated !== 'confirmed') {
+    g.target_lag_notes.target_integrated_not_confirmed++;
+  }
+  if (f.check === 'repealed_act' && f.target) {
+    const key = f.target.slug;
+    let rec = g.deadTargetCounts.get(key);
+    if (!rec) {
+      rec = {
+        slug: f.target.slug,
+        cite: f.target.cite,
+        url: f.target.url,
+        classification: f.classification,
+        redirect_act: f.redirect?.act_cite ?? null,
+        redirect_unit: f.redirect?.unit_id ?? null,
+        broken_by: f.blame?.broken_by_cite ?? null,
+        broken_on: f.blame?.broken_on ?? null,
+        findings: 0,
+        citing_acts: new Set(),
+      };
+      g.deadTargetCounts.set(key, rec);
+    }
+    rec.findings++;
+    rec.citing_acts.add(f.source.slug);
+  }
+}
+
+export function runScan({
+  acteDir = DEFAULT_ACTE_DIR,
+  outDir = DEFAULT_OUT_DIR,
+  includePreamble = false,
+  onlyConfirmed = false,
+  log = console.log,
+} = {}) {
   const t0 = Date.now();
   const store = openStore(acteDir);
+  let outFd = null;
+
   try {
     const metaRows = Object.fromEntries(store.meta.prepare('SELECT key, value FROM meta').all().map((r) => [r.key, r.value]));
     const dataDate = metaRows.data_date ?? '2026-11-27';
@@ -79,30 +269,11 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
     const actIndex = buildActIndex(store.meta);
     log(`[scan] Indexed ${actIndex.byId.size} acts (${Date.now() - t0}ms).`);
 
-    // Cache LRU simplu pentru documentele parsate (evită re-parsarea aceluiași cod de sute de ori)
-    const docMetaCache = new Map(); // actId -> { latest, parsed, lag }
-    function loadParsed(actId) {
-      if (docMetaCache.has(actId)) return docMetaCache.get(actId);
-      const act = actIndex.getAct(actId);
-      const textAct = actIndex.textTargetOf(act);
-      if (!textAct) {
-        docMetaCache.set(actId, null);
-        return null;
-      }
-      if (docMetaCache.has(textAct.id)) {
-        const res = docMetaCache.get(textAct.id);
-        docMetaCache.set(actId, res);
-        return res;
-      }
+    function buildParsedEntry(textAct) {
       const latest = store.latestDoc(textAct.id);
-      if (!latest) {
-        docMetaCache.set(textAct.id, null);
-        docMetaCache.set(actId, null);
-        return null;
-      }
+      if (!latest) return null;
       const parsed = parseDocument(latest.doc, store.units(latest.doc));
 
-      // Evaluăm dacă forma textului țintă poate fi în urmă (`integrated !== 'confirmed'` sau neconsolidat cu modificări)
       const chMain = actIndex.confirmedChangesIn.get(textAct.id);
       const adopting = actIndex.adoptingActOf(textAct);
       const chAdopt = adopting ? actIndex.confirmedChangesIn.get(adopting.id) : null;
@@ -128,7 +299,7 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
         lagReasons.push('low_quality_text');
       }
 
-      const entry = {
+      return {
         textAct,
         latest,
         parsed,
@@ -139,68 +310,72 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
         integrated: latest.version?.integrated ?? null,
         validFrom: latest.version?.valid_from ?? latest.doc.as_of ?? null,
       };
-      // Păstrăm până la 1800 documente în cache (~250MB max, foarte rapid)
-      if (docMetaCache.size > 1800) {
-        const firstKey = docMetaCache.keys().next().value;
-        docMetaCache.delete(firstKey);
+    }
+
+    // Cache LRU dedicat EXCLUSIV țintelor și abrogatorilor (separat de actele sursă, ca 42k HG-uri sursă să nu evicteze Codul fiscal!)
+    const targetDocCache = new Map();
+    const MAX_TARGET_CACHE = 1800;
+
+    function loadTargetParsed(actId) {
+      if (targetDocCache.has(actId)) {
+        const v = targetDocCache.get(actId);
+        // Refresh LRU position
+        targetDocCache.delete(actId);
+        targetDocCache.set(actId, v);
+        return v;
       }
-      docMetaCache.set(textAct.id, entry);
-      if (actId !== textAct.id) docMetaCache.set(actId, entry);
+      const act = actIndex.getAct(actId);
+      const textAct = actIndex.textTargetOf(act);
+      if (!textAct) {
+        targetDocCache.set(actId, null);
+        return null;
+      }
+      if (targetDocCache.has(textAct.id)) {
+        const v = targetDocCache.get(textAct.id);
+        targetDocCache.delete(textAct.id);
+        targetDocCache.set(textAct.id, v);
+        return v;
+      }
+      const entry = buildParsedEntry(textAct);
+      if (targetDocCache.size >= MAX_TARGET_CACHE) {
+        const oldestKey = targetDocCache.keys().next().value;
+        targetDocCache.delete(oldestKey);
+      }
+      targetDocCache.set(textAct.id, entry);
       return entry;
     }
 
-    const getParsedDoc = (actId) => loadParsed(actId)?.parsed ?? null;
+    // Pentru actul sursă curent: reutilizăm cache-ul dacă e deja acolo, altfel parsăm fără să poluăm cache-ul de ținte.
+    function loadSourceParsed(srcAct) {
+      if (targetDocCache.has(srcAct.id)) return targetDocCache.get(srcAct.id);
+      return buildParsedEntry(srcAct);
+    }
+
+    const getParsedDoc = (actId) => loadTargetParsed(actId)?.parsed ?? null;
     const redirectFinder = createRedirectFinder(store, actIndex, getParsedDoc);
     const blameTracer = createBlameTracer(store, actIndex);
 
-    const { corpus, replacedWrappers } = selectCorpus(store.meta, actIndex);
-    log(`[scan] Selected ${corpus.length} in-force acts to scan (${replacedWrappers} code wrappers mapped to code bodies).`);
+    const { items: allCorpusItems, rawByGroupAndKind, excludedByTotalAbroga, wrappersMapped } = selectCorpus(
+      store.meta,
+      actIndex,
+    );
+    const corpusItems = onlyConfirmed ? allCorpusItems.filter((x) => x.group === 'confirmed_in_force') : allCorpusItems;
+    const confirmedCount = corpusItems.filter((x) => x.group === 'confirmed_in_force').length;
+    const unknownCount = corpusItems.filter((x) => x.group === 'unknown_not_repealed').length;
+    log(
+      `[scan] Selected ${corpusItems.length} acts: ${confirmedCount} confirmed_in_force + ${unknownCount} unknown_not_repealed (wrappers mapped: ${wrappersMapped.confirmed_in_force}+${wrappersMapped.unknown_not_repealed}).`,
+    );
 
-    // Contoare globale
-    const totals = {
-      corpus_acts: corpus.length,
-      corpus_by_kind: {},
-      corpus_with_text: 0,
-      corpus_no_text: [],
-      corpus_consolidated: 0,
-      corpus_published_only: 0,
-      corpus_integrated_confirmed: 0,
-      corpus_integrated_other: 0,
-      corpus_flagged_low_quality: 0,
-      units_scanned: 0,
-      refs_unit_total: 0,
-      refs_unit_resolved: 0,
-      refs_unit_ambiguous: 0,
-      refs_unit_unresolved: 0,
-      refs_unit_other: 0,
-      mentions_act_total: 0,
-      mentions_act_resolved: 0,
-      mentions_act_ambiguous: 0,
-      mentions_act_unresolved: 0,
-      skipped_non_normative: { repeal_clause: 0, redirect_clause: 0, amendment_clause: 0, historical_ack: 0, self_repealer: 0 },
-      skipped_preamble: 0,
-      skipped_suspect_abrogat: 0,
-      suspect_abrogat_targets: {},
-      skipped_unconsolidated_target: 0,
-      skipped_incomplete_annexes: 0,
-      skipped_target_no_text: 0,
-      skipped_range_interior: 0,
-      dropped_noisy_duplicate_numbering: 0,
+    const groupStats = {
+      confirmed_in_force: makeGroupStats(),
+      unknown_not_repealed: makeGroupStats(),
     };
-    const droppedDuplicateSamples = [];
+    const combinedStats = makeGroupStats();
 
-    const findings = [];
-    const dedupMap = new Map(); // key -> finding
-
-    function addFinding(key, obj) {
-      if (dedupMap.has(key)) {
-        dedupMap.get(key).ref.occurrences++;
-        return;
-      }
-      obj.id = `F-${String(findings.length + 1).padStart(5, '0')}`;
-      dedupMap.set(key, obj);
-      findings.push(obj);
-    }
+    fs.mkdirSync(outDir, { recursive: true });
+    const ndjsonPath = path.join(outDir, 'findings.ndjson');
+    outFd = fs.openSync(ndjsonPath, 'w');
+    let nextFindingSeq = 1;
 
     function sourceBlock(srcAct, srcEntry, unitId, unitLabel) {
       const adopting = actIndex.adoptingActOf(srcAct);
@@ -210,6 +385,7 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
         url: `${BASE_URL}${srcAct.slug}`,
         cite: adopting ? `${srcAct.code_name ?? srcAct.cite} (${adopting.cite})` : srcAct.cite,
         kind: srcAct.kind,
+        status: srcAct.status,
         unit_id: unitId,
         unit_label: unitLabel,
         akn: aknRef(srcAct, unitId, adopting),
@@ -242,13 +418,12 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
       };
     }
 
-    // Detectează o clauză internă de redirecționare în același act (ex. Codul fiscal art. 45 alin. (23) pentru art. 18^3 în art. 40^2)
     function findInternalRedirect(parsedDoc, srcUnitId, targetUnitId) {
       const srcNum = srcUnitId.replace(/^art-/, '');
       const tgtNum = targetUnitId.split('/')[0].replace(/^art-/, '');
       const srcEsc = srcNum.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const tgtEsc = tgtNum.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const re = new RegExp(`trimiter(?:ea|ile)[\\s\\S]{0,160}art\\.?\\s*${tgtEsc}[\\s\\S]{0,120}(?:se\\s+consider|se\\s+[îi]n[țţ]eleg|se\\s+[îi]nlocui)`, 'iu');
+      const re = new RegExp(`trimiter(?:e|ea|ile)[\\s\\S]{0,160}art\\.?\\s*${tgtEsc}[\\s\\S]{0,120}(?:se\\s+consider|se\\s+[îi]n[țţ]eleg|se\\s+[îi]nlocui)`, 'iu');
       for (const u of parsedDoc.mainUnits) {
         const txt = u.parsed.fullText;
         if (!/trimiter/iu.test(txt)) continue;
@@ -262,38 +437,57 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
     }
 
     // ─── Scanare pe fiecare act din corpus ──────────────────────────────────────────────────────────────────────
-    for (let i = 0; i < corpus.length; i++) {
-      const srcAct = corpus[i];
-      totals.corpus_by_kind[srcAct.kind] = (totals.corpus_by_kind[srcAct.kind] ?? 0) + 1;
-      if (srcAct.flags?.includes('low_quality_text')) totals.corpus_flagged_low_quality++;
+    for (let i = 0; i < corpusItems.length; i++) {
+      const { act: srcAct, group } = corpusItems[i];
+      const gs = groupStats[group];
+      const gt = gs.totals;
+      const ct = combinedStats.totals;
 
-      const srcEntry = loadParsed(srcAct.id);
+      gt.corpus_acts++;
+      ct.corpus_acts++;
+      gt.corpus_by_kind[srcAct.kind] = (gt.corpus_by_kind[srcAct.kind] ?? 0) + 1;
+      ct.corpus_by_kind[srcAct.kind] = (ct.corpus_by_kind[srcAct.kind] ?? 0) + 1;
+      if (srcAct.flags?.includes('low_quality_text')) {
+        gt.corpus_flagged_low_quality++;
+        ct.corpus_flagged_low_quality++;
+      }
+
+      const srcEntry = loadSourceParsed(srcAct);
       if (!srcEntry) {
-        totals.corpus_no_text.push({ slug: srcAct.slug, flags: srcAct.flags });
+        gt.corpus_no_text_count++;
+        ct.corpus_no_text_count++;
+        if (gt.corpus_no_text_sample.length < 20) gt.corpus_no_text_sample.push({ slug: srcAct.slug, flags: srcAct.flags });
+        if (ct.corpus_no_text_sample.length < 20) ct.corpus_no_text_sample.push({ slug: srcAct.slug, flags: srcAct.flags });
         continue;
       }
-      totals.corpus_with_text++;
+      gt.corpus_with_text++;
+      ct.corpus_with_text++;
       if (srcEntry.docSource === 'consolidated') {
-        totals.corpus_consolidated++;
-        if (srcEntry.integrated === 'confirmed') totals.corpus_integrated_confirmed++;
-        else totals.corpus_integrated_other++;
+        gt.corpus_consolidated++;
+        ct.corpus_consolidated++;
+        if (srcEntry.integrated === 'confirmed') {
+          gt.corpus_integrated_confirmed++;
+          ct.corpus_integrated_confirmed++;
+        } else {
+          gt.corpus_integrated_other++;
+          ct.corpus_integrated_other++;
+        }
       } else {
-        totals.corpus_published_only++;
+        gt.corpus_published_only++;
+        ct.corpus_published_only++;
       }
 
       const pd = srcEntry.parsed;
 
-      // Check 5: Duplicate numbering în corpul principal al actului.
-      // Auditul manual pe gen-40 a arătat precizie 0% (toate candidatele sunt artefacte de consolidare ale portalului,
-      // note reproduse sau acte-umbrelă cu capitole independente gen OUG 119/2006). Le consemnăm transparent în
-      // `summary.json`, dar le excludem din `findings.ndjson` (categorie zgomotoasă eliminată conform BRIEF.md).
+      // Check 5 (noisy category dropped from findings.ndjson, tracked transparently in summary.json)
       for (const dup of pd.duplicates) {
         if (/^art-[ivxl]+/.test(dup.unit_id) && pd.numbering === 'arabic') continue;
         const nonEmpty = dup.occurrences.filter((o) => o.snippet.trim().length > 0);
         if (nonEmpty.length < 2) continue;
-        totals.dropped_noisy_duplicate_numbering++;
-        if (droppedDuplicateSamples.length < 15) {
-          droppedDuplicateSamples.push({
+        gt.dropped_noisy_duplicate_numbering++;
+        ct.dropped_noisy_duplicate_numbering++;
+        if (gs.droppedDuplicateSamples.length < 15) {
+          gs.droppedDuplicateSamples.push({
             slug: srcAct.slug,
             unit_id: dup.unit_id,
             count: dup.count,
@@ -302,13 +496,26 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
         }
       }
 
-      // Pregătim lista de unități de scanat (preambul opțional + corp principal + anexe)
+      // Deduplicare strict per act sursă (scriem în stream la finalul fiecărui act)
+      const actFindings = [];
+      const actDedup = new Map();
+      function addFinding(key, obj) {
+        if (actDedup.has(key)) {
+          actDedup.get(key).ref.occurrences++;
+          return;
+        }
+        obj.id = `F-${String(nextFindingSeq++).padStart(6, '0')}`;
+        obj.corpus_group = group;
+        actDedup.set(key, obj);
+        actFindings.push(obj);
+      }
+
       const scanItems = [];
       if (pd.preamble.text.trim()) {
         scanItems.push({ id: 'preambul', label: 'Preambul', section: 'preamble', text: pd.preamble.text, notes: [], annex: null });
       }
       for (const u of pd.mainUnits) {
-        if (u.parsed.repealed) continue; // un articol deja abrogat nu produce trimiteri active!
+        if (u.parsed.repealed) continue;
         scanItems.push({
           id: u.id,
           label: u.label,
@@ -321,7 +528,6 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
       }
       for (const ax of pd.annexes) {
         if (ax.repealed) continue;
-        // Ignorăm tabelele istorice de referință din anexe (ex. Anexa nr. 8 din Legea 360/2023: „SALARIUL MINIM PE ȚARĂ | Anul | Actul normativ prin care s-a stabilit”)
         const isHistoricalLookupTable =
           /Actul\s+normativ\s+prin\s+care\s+s-a\s+stabilit|SALARIUL\s+MINIM\s+PE\s+[ȚŢ]AR[ĂA]|CÂ[ȘŞ]TIGUL\s+SALARIAL\s+MEDIU/iu.test(
             ax.text.slice(0, 400),
@@ -343,35 +549,45 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
         }
       }
 
-      // Dacă actul sursă însuși este un act pur de modificare/completare al altor acte („pentru modificarea și completarea...”),
-      // textele citate ale articolelor modificate pot fi sparte în unități proprii de portal (ex. OG 6/2025, OG 13/2011),
-      // astfel încât trimiterile goale `art. X` se referă adesea la actul modificat, nu la actul de modificare.
       const isAmendingAct = /^\s*(?:pentru|privind)\s+(?:modificarea|completarea|abrogarea)\b/iu.test(srcAct.title ?? '');
 
       for (const item of scanItems) {
-        totals.units_scanned++;
+        gt.units_scanned++;
+        ct.units_scanned++;
         const { refs, stats } = extractReferences(item.text, actIndex, srcAct, {
           numbering: pd.numbering ?? 'arabic',
           allowBareInternal: item.section !== 'preamble' && !item.isAmendingUnit && !isAmendingAct,
         });
 
-        totals.refs_unit_total += stats.totalUnitRefs;
-        totals.refs_unit_resolved += stats.resolvedUnitRefs;
-        totals.refs_unit_ambiguous += stats.ambiguousUnitRefs;
-        totals.refs_unit_unresolved += stats.unresolvedUnitRefs;
-        totals.refs_unit_other += stats.otherUnitRefs;
-        totals.mentions_act_total += stats.totalActMentions;
-        totals.mentions_act_resolved += stats.resolvedActMentions;
-        totals.mentions_act_ambiguous += stats.ambiguousActMentions;
-        totals.mentions_act_unresolved += stats.unresolvedActMentions;
+        gt.refs_unit_total += stats.totalUnitRefs;
+        gt.refs_unit_resolved += stats.resolvedUnitRefs;
+        gt.refs_unit_ambiguous += stats.ambiguousUnitRefs;
+        gt.refs_unit_unresolved += stats.unresolvedUnitRefs;
+        gt.refs_unit_other += stats.otherUnitRefs;
+        gt.mentions_act_total += stats.totalActMentions;
+        gt.mentions_act_resolved += stats.resolvedActMentions;
+        gt.mentions_act_ambiguous += stats.ambiguousActMentions;
+        gt.mentions_act_unresolved += stats.unresolvedActMentions;
+
+        ct.refs_unit_total += stats.totalUnitRefs;
+        ct.refs_unit_resolved += stats.resolvedUnitRefs;
+        ct.refs_unit_ambiguous += stats.ambiguousUnitRefs;
+        ct.refs_unit_unresolved += stats.unresolvedUnitRefs;
+        ct.refs_unit_other += stats.otherUnitRefs;
+        ct.mentions_act_total += stats.totalActMentions;
+        ct.mentions_act_resolved += stats.resolvedActMentions;
+        ct.mentions_act_ambiguous += stats.ambiguousActMentions;
+        ct.mentions_act_unresolved += stats.unresolvedActMentions;
 
         for (const ref of refs) {
           if (ref.context !== 'active') {
-            totals.skipped_non_normative[ref.context] = (totals.skipped_non_normative[ref.context] ?? 0) + 1;
+            gt.skipped_non_normative[ref.context] = (gt.skipped_non_normative[ref.context] ?? 0) + 1;
+            ct.skipped_non_normative[ref.context] = (ct.skipped_non_normative[ref.context] ?? 0) + 1;
             continue;
           }
           if (item.section === 'preamble' && !includePreamble) {
-            totals.skipped_preamble++;
+            gt.skipped_preamble++;
+            ct.skipped_preamble++;
             continue;
           }
 
@@ -383,19 +599,24 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
             // Check 1: Reference to a repealed act
             if (effStatus?.status === 'abrogat') {
               const blame = blameTracer.traceActBreak(targetAct, dataDate);
-              // Excludem țintele cu status `abrogat` suspect în `meta.sqlite` (ex. Legea 2/1968, Legea 94/1992, OG 15/2002)
               if (blame.repeal_suspect) {
-                totals.skipped_suspect_abrogat++;
-                totals.suspect_abrogat_targets[targetAct.slug] = {
+                gt.skipped_suspect_abrogat++;
+                ct.skipped_suspect_abrogat++;
+                gt.suspect_abrogat_targets[targetAct.slug] = {
                   cite: targetAct.cite,
                   reason: blame.repeal_suspect_reason,
-                  refs: (totals.suspect_abrogat_targets[targetAct.slug]?.refs ?? 0) + 1,
+                  refs: (gt.suspect_abrogat_targets[targetAct.slug]?.refs ?? 0) + 1,
+                };
+                ct.suspect_abrogat_targets[targetAct.slug] = {
+                  cite: targetAct.cite,
+                  reason: blame.repeal_suspect_reason,
+                  refs: (ct.suspect_abrogat_targets[targetAct.slug]?.refs ?? 0) + 1,
                 };
                 continue;
               }
-              // Dacă actul sursă însuși este cel care a abrogat actul țintă, e clauza sa de abrogare/tranzitorie!
               if (blame.broken_by_id && actIndex.isSameAct(srcAct, actIndex.getAct(blame.broken_by_id))) {
-                totals.skipped_non_normative.self_repealer++;
+                gt.skipped_non_normative.self_repealer++;
+                ct.skipped_non_normative.self_repealer++;
                 continue;
               }
               const unitId = ref.unitIds?.[0] ?? null;
@@ -408,7 +629,7 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
                 unitPath: unitId,
                 brokenOn: blame.effective_broken_on ?? blame.broken_on,
               });
-              addFinding(`rep_act:${srcAct.id}:${item.id}:${targetAct.id}:${unitId ?? ''}`, {
+              addFinding(`rep_act:${item.id}:${targetAct.id}:${unitId ?? ''}`, {
                 check: 'repealed_act',
                 classification: redirect ? 'stale_redirected' : 'broken',
                 section: item.section,
@@ -434,14 +655,14 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
             // Check 2 & 3: Target act is NOT abrogat, and ref has specific unit path(s)
             if (!ref.unitIds || !ref.unitIds.length) continue;
 
-            const targetEntry = loadParsed(targetAct.id);
+            const targetEntry = loadTargetParsed(targetAct.id);
             if (!targetEntry) {
-              totals.skipped_target_no_text += ref.unitIds.length;
+              gt.skipped_target_no_text += ref.unitIds.length;
+              ct.skipped_target_no_text += ref.unitIds.length;
               continue;
             }
             const targetTextAct = targetEntry.textAct;
 
-            // Evaluăm toate unitățile din ref (pentru a detecta intervalele de tip `lit. a)-e)` cu interior lipsă)
             const checks = ref.unitIds.map((uid) => ({ uid, res: checkUnitPath(targetEntry.parsed, uid) }));
             const endpointsOk =
               ref.fromRange &&
@@ -453,26 +674,26 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
               const { uid, res } = checks[ci];
               if (res.status === 'ok' || res.status === 'ambiguous') continue;
               if (res.status === 'incomplete_annexes') {
-                totals.skipped_incomplete_annexes++;
+                gt.skipped_incomplete_annexes++;
+                ct.skipped_incomplete_annexes++;
                 continue;
               }
               if (endpointsOk && ci > 0 && ci < checks.length - 1) {
-                totals.skipped_range_interior++;
+                gt.skipped_range_interior++;
+                ct.skipped_range_interior++;
                 continue;
               }
               if (res.status === 'missing' && targetEntry.unconsolidatedWithAmendments) {
-                totals.skipped_unconsolidated_target++;
+                gt.skipped_unconsolidated_target++;
+                ct.skipped_unconsolidated_target++;
                 continue;
               }
-              // Dacă trimiterea e doar prin numele generic al codului (fără nr.) și un articol lipsește din noul cod
-              // (ex. trimitere veche la „art. 215 din Codul penal” scrisă înainte de 2014), verificăm oricum,
-              // dar păstrăm flag-ul `by_code_name: true` pentru transparență în audit.
 
               const checkType = res.status === 'repealed' ? 'repealed_unit' : 'missing_unit';
               const blame = blameTracer.traceUnitBreak(targetTextAct, uid, res);
-              // Dacă actul sursă însuși a abrogat/eliminat unitatea respectivă, nu e o trimitere stricată (e clauza de abrogare/tranzitorie)
               if (blame.broken_by_id && actIndex.isSameAct(srcAct, actIndex.getAct(blame.broken_by_id))) {
-                totals.skipped_non_normative.self_repealer++;
+                gt.skipped_non_normative.self_repealer++;
+                ct.skipped_non_normative.self_repealer++;
                 continue;
               }
               const ins = blameTracer.checkInsertedAfterBreak({
@@ -484,7 +705,7 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
                 brokenOn: blame.broken_on,
               });
 
-              addFinding(`${checkType}:${srcAct.id}:${item.id}:${targetTextAct.id}:${uid}`, {
+              addFinding(`${checkType}:${item.id}:${targetTextAct.id}:${uid}`, {
                 check: checkType,
                 classification: 'broken',
                 section: item.section,
@@ -511,7 +732,6 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
           // ── B. Trimitere INTERNĂ (Check 4) ──
           if (ref.kind === 'internal' && ref.unitIds?.length) {
             const evalInternal = (uid) => {
-              // Dacă suntem într-o anexă cu articole proprii (regulament/norme), încercăm întâi articolul din anexă!
               if (item.annex && item.annex.units.length > 0 && uid.startsWith('art-')) {
                 const axRes = checkUnitPath(pd, `${item.annex.id}/${uid}`);
                 if (axRes.status === 'ok' || axRes.status === 'ambiguous') return axRes;
@@ -533,15 +753,18 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
               const { uid, res } = checks[ci];
               if (res.status === 'ok' || res.status === 'ambiguous') continue;
               if (res.status === 'incomplete_annexes') {
-                totals.skipped_incomplete_annexes++;
+                gt.skipped_incomplete_annexes++;
+                ct.skipped_incomplete_annexes++;
                 continue;
               }
               if (endpointsOk && ci > 0 && ci < checks.length - 1) {
-                totals.skipped_range_interior++;
+                gt.skipped_range_interior++;
+                ct.skipped_range_interior++;
                 continue;
               }
               if (res.status === 'missing' && srcEntry.unconsolidatedWithAmendments) {
-                totals.skipped_unconsolidated_target++;
+                gt.skipped_unconsolidated_target++;
+                ct.skipped_unconsolidated_target++;
                 continue;
               }
 
@@ -557,7 +780,7 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
                 brokenOn: blame.broken_on,
               });
 
-              addFinding(`${checkType}:${srcAct.id}:${item.id}:${uid}`, {
+              addFinding(`${checkType}:${item.id}:${uid}`, {
                 check: checkType,
                 classification: intRedirect ? 'stale_redirected' : 'broken',
                 section: item.section,
@@ -582,62 +805,26 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
         }
       }
 
-      if ((i + 1) % 200 === 0 || i === corpus.length - 1) {
-        log(`[scan] Progress: ${i + 1}/${corpus.length} acts, ${findings.length} findings so far (${Date.now() - t0}ms)`);
-      }
-    }
-
-    // ─── Sumar și scriere fișiere ───────────────────────────────────────────────────────────────────────────────
-    fs.mkdirSync(outDir, { recursive: true });
-    const ndjsonPath = path.join(outDir, 'findings.ndjson');
-    fs.writeFileSync(ndjsonPath, findings.map((f) => JSON.stringify(f)).join('\n') + (findings.length ? '\n' : ''), 'utf8');
-
-    // Agregăm statisticile pe categorii și top dead targets
-    const byCheckClass = {};
-    const deadTargetCounts = new Map();
-    let insertedAfterBreakBroken = 0;
-    let insertedAfterBreakAll = 0;
-    let targetMayLagCount = 0;
-    let targetIntegratedNotConfirmed = 0;
-
-    for (const f of findings) {
-      const k = `${f.check}:${f.classification}`;
-      byCheckClass[k] = (byCheckClass[k] ?? 0) + 1;
-      if (f.blame?.inserted_after_break) {
-        insertedAfterBreakAll++;
-        if (f.classification === 'broken') insertedAfterBreakBroken++;
-      }
-      if (f.target?.may_lag) targetMayLagCount++;
-      if (f.target?.doc_source === 'consolidated' && f.target?.integrated !== 'confirmed') {
-        targetIntegratedNotConfirmed++;
-      }
-      if (f.check === 'repealed_act' && f.target) {
-        const key = f.target.slug;
-        let rec = deadTargetCounts.get(key);
-        if (!rec) {
-          rec = {
-            slug: f.target.slug,
-            cite: f.target.cite,
-            url: f.target.url,
-            classification: f.classification,
-            redirect_act: f.redirect?.act_cite ?? null,
-            redirect_unit: f.redirect?.unit_id ?? null,
-            broken_by: f.blame?.broken_by_cite ?? null,
-            broken_on: f.blame?.broken_on ?? null,
-            findings: 0,
-            citing_acts: new Set(),
-          };
-          deadTargetCounts.set(key, rec);
+      // Scriem în stream constatările acestui act și actualizăm agregările
+      if (actFindings.length) {
+        let chunk = '';
+        for (const f of actFindings) {
+          recordFindingInStats(gs, f);
+          recordFindingInStats(combinedStats, f);
+          chunk += JSON.stringify(f) + '\n';
         }
-        rec.findings++;
-        rec.citing_acts.add(f.source.slug);
+        fs.writeSync(outFd, chunk, null, 'utf8');
+      }
+
+      if ((i + 1) % 2000 === 0 || i === confirmedCount - 1 || i === corpusItems.length - 1) {
+        log(
+          `[scan] Progress: ${i + 1}/${corpusItems.length} acts | confirmed=${groupStats.confirmed_in_force.findings_total} unknown=${groupStats.unknown_not_repealed.findings_total} (${((Date.now() - t0) / 1000).toFixed(1)}s)`,
+        );
       }
     }
 
-    const topDeadTargets = [...deadTargetCounts.values()]
-      .map((r) => ({ ...r, citing_acts: r.citing_acts.size }))
-      .sort((a, b) => b.citing_acts - a.citing_acts || b.findings - a.findings)
-      .slice(0, 30);
+    fs.closeSync(outFd);
+    outFd = null;
 
     const runtimeMs = Date.now() - t0;
     const summary = {
@@ -645,43 +832,46 @@ export function runScan({ acteDir = DEFAULT_ACTE_DIR, outDir = DEFAULT_OUT_DIR, 
       data_generation: metaRows.generation,
       data_date: dataDate,
       runtime_ms: runtimeMs,
-      totals,
+      corpus_selection: {
+        raw_non_repealed_by_group_and_kind: rawByGroupAndKind,
+        excluded_by_total_abroga: excludedByTotalAbroga,
+        parliamentary_code_wrappers_mapped: wrappersMapped,
+      },
+      cod_inventory: codInventory(store.meta),
       ordin_corpus: ordinStats(store.meta, dataDate),
-      findings_total: findings.length,
-      by_check_and_classification: byCheckClass,
-      inserted_after_break: { all: insertedAfterBreakAll, broken_only: insertedAfterBreakBroken },
-      target_lag_notes: {
-        may_lag_findings: targetMayLagCount,
-        target_integrated_not_confirmed: targetIntegratedNotConfirmed,
+      groups: {
+        confirmed_in_force: finalizeGroupStats(groupStats.confirmed_in_force),
+        unknown_not_repealed: finalizeGroupStats(groupStats.unknown_not_repealed),
       },
-      dropped_noisy_checks: {
-        duplicate_numbering: {
-          candidates: totals.dropped_noisy_duplicate_numbering,
-          reason: '0% precision on manual audit in gen-40 (portal consolidation artifacts, reproduced notes, umbrella acts)',
-          examples: droppedDuplicateSamples,
-        },
-      },
-      top_dead_targets: topDeadTargets,
+      combined: finalizeGroupStats(combinedStats),
     };
 
     const summaryPath = path.join(outDir, 'summary.json');
     fs.writeFileSync(summaryPath, JSON.stringify(summary, null, 2) + '\n', 'utf8');
-    log(`[scan] Done in ${(runtimeMs / 1000).toFixed(2)}s. Wrote ${findings.length} findings to ${ndjsonPath}.`);
+    log(
+      `[scan] Done in ${(runtimeMs / 1000).toFixed(2)}s. Wrote ${combinedStats.findings_total} findings (${groupStats.confirmed_in_force.findings_total} confirmed + ${groupStats.unknown_not_repealed.findings_total} unknown_not_repealed) to ${ndjsonPath}.`,
+    );
     return summary;
   } finally {
+    if (outFd != null) {
+      try {
+        fs.closeSync(outFd);
+      } catch {
+        // ignore
+      }
+    }
     store.close();
   }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const includePreamble = process.argv.includes('--include-preamble');
-  const summary = runScan({ includePreamble });
-  console.log('\n=== SUMMARY ===');
-  console.log(JSON.stringify(summary.by_check_and_classification, null, 2));
-  console.log('Inserted after break:', summary.inserted_after_break);
-  console.log('Target lag notes:', summary.target_lag_notes);
-  console.log('Top 10 dead targets:');
-  for (const t of summary.top_dead_targets.slice(0, 10)) {
-    console.log(`  ${t.cite} (${t.slug}): ${t.findings} refs from ${t.citing_acts} acts [${t.classification}] broken_by=${t.broken_by} (${t.broken_on})`);
-  }
+  const onlyConfirmed = process.argv.includes('--confirmed-only');
+  const summary = runScan({ includePreamble, onlyConfirmed });
+  console.log('\n=== CONFIRMED IN FORCE (HEADLINE) ===');
+  console.log(JSON.stringify(summary.groups.confirmed_in_force.by_check_and_classification, null, 2));
+  console.log('Inserted after break (confirmed):', summary.groups.confirmed_in_force.inserted_after_break);
+  console.log('\n=== STATUS UNKNOWN, NOT KNOWN REPEALED ===');
+  console.log(JSON.stringify(summary.groups.unknown_not_repealed.by_check_and_classification, null, 2));
+  console.log('Inserted after break (unknown):', summary.groups.unknown_not_repealed.inserted_after_break);
 }

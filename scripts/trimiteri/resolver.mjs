@@ -86,11 +86,12 @@ export function buildActIndex(meta) {
     if (act) addNum(nr.kind, nr.number_norm, nr.year, act);
   }
 
-  // Mapare bidirecțională între legea adoptatoare (wrapper) și corpul codului (`kind = 'cod'`).
+  // Mapare bidirecțională între legea adoptatoare (wrapper 1-unit) și corpul codului statutar (`kind = 'cod'`, `issuer_key = 'parlamentul'`).
+  // Nu mapăm legile de ratificare ale codurilor maritime OMI/internaționale (care au articole proprii de ratificare).
   const codeBodyByWrapper = new Map();
   const wrapperByCodeBody = new Map();
   for (const act of byId.values()) {
-    if (act.kind !== 'cod') continue;
+    if (act.kind !== 'cod' || act.issuer_key !== 'parlamentul') continue;
     let wrapper = act.code_of ? byId.get(act.code_of) : null;
     // Caz special (ex. cod-de-procedura-civila-2010): `code_of` e NULL, dar `title` este „Legea nr. 134/2010”.
     if (!wrapper && act.title) {

@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Extrage un eșantion aleatoriu stratificat (determinist, cu seed fix) din `out/findings.ndjson`
-// și afișează textele primare (unitatea sursă + unitatea țintă / vecinii ei) pentru verificare manuală.
+// Extrage un eșantion aleatoriu stratificat (determinist, cu seed fix) din `out/findings.ndjson`,
+// acoperind AMBELE grupuri de corpus (`confirmed_in_force` și `unknown_not_repealed`),
+// folosind reservoir sampling în flux (memorie O(k) indiferent de mărimea fișierului NDJSON).
 import fs from 'node:fs';
 import path from 'node:path';
+import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
 import { parseDocument, checkUnitPath } from './doc.mjs';
@@ -25,33 +27,53 @@ function mulberry32(seed) {
   };
 }
 
-function shuffle(arr, rng) {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
+// Cote stratificate pe (corpus_group | check:classification): 56 confirmed + 36 unknown_not_repealed = 92 total
 const QUOTAS = {
-  'repealed_act:broken': 12,
-  'repealed_act:stale_redirected': 10,
-  'repealed_unit:broken': 10,
-  'missing_unit:broken': 10,
-  'internal_repealed_unit:broken': 10,
-  'internal_missing_unit:broken': 8,
+  'confirmed_in_force|repealed_act:broken': 12,
+  'confirmed_in_force|repealed_act:stale_redirected': 10,
+  'confirmed_in_force|repealed_unit:broken': 10,
+  'confirmed_in_force|missing_unit:broken': 10,
+  'confirmed_in_force|internal_repealed_unit:broken': 8,
+  'confirmed_in_force|internal_missing_unit:broken': 6,
+
+  'unknown_not_repealed|repealed_act:broken': 8,
+  'unknown_not_repealed|repealed_act:stale_redirected': 6,
+  'unknown_not_repealed|repealed_unit:broken': 6,
+  'unknown_not_repealed|missing_unit:broken': 6,
+  'unknown_not_repealed|internal_repealed_unit:broken': 5,
+  'unknown_not_repealed|internal_missing_unit:broken': 5,
 };
 
-const seed = Number(process.argv[2] ?? 20261208);
+const seed = Number(process.argv[2] ?? 20261210);
 const rng = mulberry32(seed);
-const findings = fs.readFileSync(FINDINGS_PATH, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
 
-const byBucket = new Map();
-for (const f of findings) {
-  const k = `${f.check}:${f.classification}`;
-  if (!byBucket.has(k)) byBucket.set(k, []);
-  byBucket.get(k).push(f);
+const reservoirs = new Map();
+const seenCounts = new Map();
+for (const key of Object.keys(QUOTAS)) {
+  reservoirs.set(key, []);
+  seenCounts.set(key, 0);
+}
+
+const rl = readline.createInterface({
+  input: fs.createReadStream(FINDINGS_PATH, { encoding: 'utf8' }),
+  crlfDelay: Infinity,
+});
+
+for await (const line of rl) {
+  if (!line.trim()) continue;
+  const f = JSON.parse(line);
+  const key = `${f.corpus_group ?? 'confirmed_in_force'}|${f.check}:${f.classification}`;
+  const quota = QUOTAS[key];
+  if (!quota) continue;
+  const n = seenCounts.get(key) + 1;
+  seenCounts.set(key, n);
+  const res = reservoirs.get(key);
+  if (res.length < quota) {
+    res.push(f);
+  } else {
+    const j = Math.floor(rng() * n);
+    if (j < quota) res[j] = f;
+  }
 }
 
 const store = openStore(ACTE_DIR);
@@ -68,16 +90,14 @@ function getPd(actId) {
 }
 
 const sample = [];
-for (const [bucket, quota] of Object.entries(QUOTAS)) {
-  const pool = shuffle(byBucket.get(bucket) ?? [], rng);
-  const picked = pool.slice(0, Math.min(quota, pool.length));
+for (const key of Object.keys(QUOTAS)) {
+  const picked = reservoirs.get(key) ?? [];
+  const [group, bucket] = key.split('|');
   for (const f of picked) {
     const src = getPd(f.source.act_id);
     const tgt = f.target ? getPd(f.target.act_id) : null;
 
-    // Context sursă: unitatea curățată
     const srcCheck = src ? checkUnitPath(src.parsed, f.source.unit_id) : null;
-    // Context țintă: unitatea țintă (sau top-unit dacă sub-unitatea lipsește, sau vecinii dacă articolul lipsește!)
     let targetInspection = null;
     if (f.target && tgt) {
       if (f.target.unit_id) {
@@ -89,7 +109,10 @@ for (const [bucket, quota] of Object.entries(QUOTAS)) {
           exact_status: exact.status,
           exact_text: exact.text?.slice(0, 500) ?? null,
           top_exists: Boolean(topUnit),
-          top_parsed_children: topUnit?.parsed?.root?.children?.map((c) => c.id + (c.children.length ? `[${c.children.map((x) => x.id).join(',')}]` : '')) ?? null,
+          top_parsed_children:
+            topUnit?.parsed?.root?.children?.map(
+              (c) => c.id + (c.children.length ? `[${c.children.map((x) => x.id).join(',')}]` : ''),
+            ) ?? null,
           top_cleaned_preview: topUnit?.parsed?.fullText?.slice(0, 700) ?? topUnit?.text?.slice(0, 700) ?? null,
           raw_top_blocks_count: rawTop?.unit?.blocks?.length ?? 0,
           raw_top_preview: rawTop ? rawTop.unit.blocks.slice(0, 8).map((b) => b.text.slice(0, 140)) : null,
@@ -108,7 +131,9 @@ for (const [bucket, quota] of Object.entries(QUOTAS)) {
 
     sample.push({
       sample_no: sample.length + 1,
+      corpus_group: group,
       bucket,
+      pool_size: seenCounts.get(key),
       finding: f,
       source_unit_preview: srcCheck?.text?.slice(0, 500) ?? null,
       target_inspection: targetInspection,
@@ -117,5 +142,19 @@ for (const [bucket, quota] of Object.entries(QUOTAS)) {
 }
 
 store.close();
-fs.writeFileSync(OUT_SAMPLE, JSON.stringify({ seed, total: sample.length, quotas: QUOTAS, sample }, null, 2) + '\n', 'utf8');
-console.log(`Wrote ${sample.length} stratified random findings (seed=${seed}) to ${OUT_SAMPLE}`);
+fs.writeFileSync(
+  OUT_SAMPLE,
+  JSON.stringify(
+    {
+      seed,
+      total: sample.length,
+      quotas: QUOTAS,
+      pool_sizes: Object.fromEntries(seenCounts.entries()),
+      sample,
+    },
+    null,
+    2,
+  ) + '\n',
+  'utf8',
+);
+console.log(`Wrote ${sample.length} stratified random findings across both groups (seed=${seed}) to ${OUT_SAMPLE}`);

@@ -114,6 +114,21 @@ test('parseDocument cleanly reconstructs major Romanian codes and tricky real do
     assert.equal(checkUnitPath(load('lege-114-1996'), 'art-53/alin-2/lit-a').status, 'ok');
     assert.equal(checkUnitPath(load('hg-1516-2004'), 'art-32').status, 'incomplete_annexes');
     assert.equal(checkUnitPath(load('lege-35-1994'), 'art-5/alin-3').status, 'repealed');
+    // v6 regressions: inline Notă quoted-article exit on lit/pct/gap + Roman main article resume inside quoted block
+    assert.equal(checkUnitPath(ca, 'art-468/alin-2/lit-b').status, 'ok');
+    const oug120 = load('oug-120-2021');
+    assert.equal(checkUnitPath(oug120, 'art-2/alin-1/lit-n').status, 'ok');
+    assert.equal(checkUnitPath(oug120, 'art-2/alin-1/lit-n^1').status, 'ok');
+    assert.equal(checkUnitPath(oug120, 'art-2/alin-1/lit-p').status, 'ok');
+    assert.equal(checkUnitPath(oug120, 'art-2/alin-2').status, 'ok');
+    assert.equal(checkUnitPath(load('lege-199-2023'), 'art-128/alin-9').status, 'ok');
+    const l21 = load('lege-21-1991');
+    assert.equal(checkUnitPath(l21, 'art-20/alin-16').status, 'ok');
+    assert.equal(checkUnitPath(l21, 'art-20/alin-18/lit-c').status, 'ok');
+    const l141 = load('lege-141-2025');
+    assert.equal(checkUnitPath(l141, 'art-xvi/alin-1').status, 'ok');
+    assert.equal(checkUnitPath(l141, 'art-xvii').status, 'ok');
+    assert.equal(checkUnitPath(l141, 'art-xviii/alin-9').status, 'ok');
   } finally {
     store.close();
   }

@@ -279,7 +279,24 @@ export function parseArticleBody(rawLines) {
   const repealed = isRepealedText(lines.join('\n'), Boolean(title));
   const isAmendingUnit = AMENDING_UNIT_BODY.test(bodyText);
 
-  return { title, text: bodyText, fullText: lines.join('\n'), root, repealed, isAmendingUnit, subDuplicates, flattenNode };
+  // Detectăm eventualele salturi de numerotare la alineate (ex. alin. (3) -> alin. (11) fără stub-uri de abrogare),
+  // util pentru diagnosticul de integritate al corpusului (corpus-health).
+  const alinNums = [];
+  for (const c of root.children) {
+    if (c.kind === 'alin' && /^\d+$/.test(c.num)) alinNums.push(Number(c.num));
+  }
+  const paraGaps = [];
+  if (alinNums.length >= 2) {
+    const present = new Set(alinNums);
+    const maxA = Math.max(...alinNums);
+    if (maxA <= 120) {
+      for (let k = 1; k < maxA; k++) {
+        if (!present.has(k)) paraGaps.push(k);
+      }
+    }
+  }
+
+  return { title, text: bodyText, fullText: lines.join('\n'), root, repealed, isAmendingUnit, subDuplicates, paraGaps, flattenNode };
 }
 
 /**
@@ -479,8 +496,22 @@ export function parseDocument(doc, docUnits) {
   let notaStartLit = 0;
   let notaStartPct = 0;
   let notaLastQuotedAlin = 0;
+  let notaLastQuotedLit = 0;
+  let notaLastQuotedPct = 0;
+  let notaQuotedBodyLines = 0;
   let notaLines = 0;
   let notaItemId = null;
+
+  function resetNota() {
+    inNota = false;
+    notaQuoting = false;
+    notaQuotedArt = false;
+    notaIsCourtDecision = false;
+    notaLastQuotedAlin = 0;
+    notaLastQuotedLit = 0;
+    notaLastQuotedPct = 0;
+    notaQuotedBodyLines = 0;
+  }
 
   let inQuotedAmendBlock = false;
   let quotedAmendInRoman = false; // true când suntem într-un Art. I/II/III care modifică un alt act
@@ -504,11 +535,7 @@ export function parseDocument(doc, docUnits) {
         curUnit?.num &&
         new RegExp(`Art(?:icolul|\\.)\\s+${String(curUnit.num).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\d^])`, 'iu').test(rawAmend);
       if (!notaQuotedArt || mentionsHostArt) {
-        inNota = false;
-        notaQuoting = false;
-        notaQuotedArt = false;
-        notaIsCourtDecision = false;
-        notaLastQuotedAlin = 0;
+        resetNota();
       }
     }
   }
@@ -613,10 +640,7 @@ export function parseDocument(doc, docUnits) {
     if (ev.type === 'heading') {
       if (inAmend) flushAmend();
       if (inNota && (!notaQuotedArt || mode === 'preamble')) {
-        inNota = false;
-        notaQuoting = false;
-        notaQuotedArt = false;
-        notaIsCourtDecision = false;
+        resetNota();
       }
       if (mode === 'annex' && /^(?:Titlul|Cartea|Partea)\b/iu.test(ev.label)) {
         mode = 'body';
@@ -676,13 +700,10 @@ export function parseDocument(doc, docUnits) {
           ((ahTop.id === 'art-unic' && (lastMainArabic >= 1 || lastMainRoman >= 1)) ||
             (notaQuoting &&
               /:\s*$/.test(prevNonEmptyLine) &&
-              !isStrictlyAheadArabic(ahTop) &&
-              !isStrictlyAheadRoman(ahTop)));
+              !(lastMainArabic > 0 && isStrictlyAheadArabic(ahTop)) &&
+              !(lastMainRoman > 0 && isStrictlyAheadRoman(ahTop))));
         if (!preambleNonStart && !bodyReproducedArt) {
-          inNota = false;
-          notaQuoting = false;
-          notaQuotedArt = false;
-          notaIsCourtDecision = false;
+          resetNota();
         }
       }
       if (inQuotedAmendBlock) {
@@ -695,14 +716,11 @@ export function parseDocument(doc, docUnits) {
 
     // 3b. Început de „Notă ...” a portalului
     if (NOTA_HEAD.test(line)) {
+      resetNota();
       inNota = true;
-      notaQuoting = false;
-      notaQuotedArt = false;
-      notaIsCourtDecision = false;
       notaStartAlin = lastAlinNum;
       notaStartLit = lastLitCode;
       notaStartPct = lastPctNum;
-      notaLastQuotedAlin = 0;
       notaLines = 0;
       notaItemId = ev.itemId;
       continue;
@@ -712,10 +730,7 @@ export function parseDocument(doc, docUnits) {
     if (inNota) {
       notaLines++;
       if (ENACTING_FORMULA.test(line)) {
-        inNota = false;
-        notaQuoting = false;
-        notaQuotedArt = false;
-        notaIsCourtDecision = false;
+        resetNota();
         preambleLines.push(line);
         prevNonEmptyLine = line;
         continue;
@@ -731,14 +746,14 @@ export function parseDocument(doc, docUnits) {
         const isUnicStart = mode === 'preamble' && ah.id === 'art-unic' && !notaQuoting;
 
         if (continuesArabic || continuesRoman || isUnicStart) {
-          inNota = false;
-          notaQuoting = false;
-          notaQuotedArt = false;
-          notaIsCourtDecision = false;
+          resetNota();
         } else {
           notaQuoting = true;
           notaQuotedArt = true;
           notaLastQuotedAlin = 0;
+          notaLastQuotedLit = 0;
+          notaLastQuotedPct = 0;
+          notaQuotedBodyLines = 0;
           prevNonEmptyLine = line;
           continue;
         }
@@ -757,35 +772,77 @@ export function parseDocument(doc, docUnits) {
         }
         prevNonEmptyLine = line;
         if (ev.fromPortalEllipsis && mode !== 'preamble') {
-          inNota = false;
-          notaQuoting = false;
-          notaQuotedArt = false;
-          notaIsCourtDecision = false;
-          notaLastQuotedAlin = 0;
+          resetNota();
         } else {
           if (mode === 'preamble') continue;
 
           const mAl = ALIN_LINE.exec(line);
           if (notaQuotedArt) {
-            // Un articol reprodus într-o „Notă ...” se termină când articolul gazdă își reia numerotarea alineatelor:
-            // fie un superscript imediat după `notaStartAlin` (ex. `(2^1)` în Legea 18/1991 art. 92),
-            // fie `notaStartAlin + 1` revenind DUPĂ ce articolul reprodus deja a trecut de acel număr (ex. `(6) -> (2)` în Codul fiscal art. 76).
+            // Un articol reprodus într-o „Notă ...” se termină când articolul gazdă își reia numerotarea:
+            //  1) alineat superscript imediat după `notaStartAlin` (ex. `(2^1)` în Legea 18/1991 art. 92),
+            //  2) `notaStartAlin + 1` revenind după ce articolul reprodus a trecut de acel număr (ex. `(6) -> (2)` în CF art. 76),
+            //  3) `notaStartAlin + 1` sărind peste numerotarea articolului reprodus (ex. `(2) -> (4)` în Legea 199/2023 art. 128,
+            //     `(4) -> (10)` în Legea 21/1991 art. 20),
+            //  4) literă sau punct care continuă secvența articolului gazdă fără a continua enumerarea articolului reprodus
+            //     (ex. `lit. b)` în OUG 57/2019 art. 468 alin. (2), `lit. n)` în OUG 120/2021 art. 2 alin. (1)).
+            const mLit = !mAl ? LIT_LINE.exec(line) : null;
+            const mPct = !mAl && !mLit ? PCT_LINE.exec(line) : null;
             if (mAl) {
               const alNum = Number(mAl[1].split('^')[0]);
               const alSup = parseSup(mAl[1]);
               const resumesSup = notaStartAlin > 0 && alNum === notaStartAlin && alSup > 0;
               const resumesAfterCycle = notaStartAlin > 0 && alNum === notaStartAlin + 1 && alSup === 0 && notaLastQuotedAlin >= alNum;
-              if (resumesSup || resumesAfterCycle) {
-                inNota = false;
-                notaQuoting = false;
-                notaQuotedArt = false;
-                notaIsCourtDecision = false;
-                notaLastQuotedAlin = 0;
+              const resumesAfterGap =
+                notaStartAlin > 0 &&
+                alNum === notaStartAlin + 1 &&
+                alSup === 0 &&
+                ((notaLastQuotedAlin > 0 && alNum > notaLastQuotedAlin + 1) ||
+                  (notaLastQuotedAlin === 0 && notaQuotedBodyLines > 0 && alNum >= 2));
+              if (resumesSup || resumesAfterCycle || resumesAfterGap) {
+                resetNota();
               } else {
                 if (alNum > notaLastQuotedAlin) notaLastQuotedAlin = alNum;
+                notaLastQuotedLit = 0;
+                notaLastQuotedPct = 0;
+                notaQuotedBodyLines++;
+                continue;
+              }
+            } else if (mLit) {
+              const litCode = mLit[1].charCodeAt(0);
+              const litSup = parseSup(mLit[1]);
+              const resumesLitSup = notaStartLit > 0 && litCode === notaStartLit && litSup > 0 && notaLastQuotedLit < litCode;
+              const resumesLitSeq =
+                notaStartLit > 0 &&
+                litSup === 0 &&
+                litCode > notaStartLit &&
+                litCode <= notaStartLit + 2 &&
+                (notaLastQuotedLit >= litCode || litCode > notaLastQuotedLit + 1);
+              if (resumesLitSup || resumesLitSeq) {
+                resetNota();
+              } else {
+                if (litCode > notaLastQuotedLit) notaLastQuotedLit = litCode;
+                notaQuotedBodyLines++;
+                continue;
+              }
+            } else if (mPct) {
+              const pctNum = Number(mPct[1].split('^')[0]);
+              const pctSup = parseSup(mPct[1]);
+              const resumesPctSup = notaStartPct > 0 && pctNum === notaStartPct && pctSup > 0 && notaLastQuotedPct < pctNum;
+              const resumesPctSeq =
+                notaStartPct > 0 &&
+                pctSup === 0 &&
+                pctNum > notaStartPct &&
+                pctNum <= notaStartPct + 2 &&
+                (notaLastQuotedPct >= pctNum || pctNum > notaLastQuotedPct + 1);
+              if (resumesPctSup || resumesPctSeq) {
+                resetNota();
+              } else {
+                if (pctNum > notaLastQuotedPct) notaLastQuotedPct = pctNum;
+                notaQuotedBodyLines++;
                 continue;
               }
             } else {
+              notaQuotedBodyLines++;
               continue;
             }
           } else {
@@ -911,9 +968,12 @@ export function parseDocument(doc, docUnits) {
         continue;
       }
 
-      // Text citat de modificare într-un articol arab („va avea următorul cuprins:”)
+      // Text citat de modificare într-un articol („va avea următorul cuprins:”)
       if (mode === 'body' && !ev.isTopItem && (inQuotedAmendBlock || AMEND_QUOTE_INTRO.test(prevNonEmptyLine))) {
-        const resumesNextMain = !ah.roman && lastMainArabic > 0 && isStrictlyAheadArabic(ah) && !AMEND_QUOTE_INTRO.test(prevNonEmptyLine);
+        const resumesNextMain =
+          !AMEND_QUOTE_INTRO.test(prevNonEmptyLine) &&
+          ((!ah.roman && lastMainArabic > 0 && isStrictlyAheadArabic(ah)) ||
+            (ah.roman && prefersRoman && lastMainRoman > 0 && isStrictlyAheadRoman(ah)));
         if (!resumesNextMain) {
           inQuotedAmendBlock = true;
           if (curUnit) curUnit.lines.push(line);

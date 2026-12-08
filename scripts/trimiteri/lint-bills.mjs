@@ -43,14 +43,16 @@ export function loadBillMetadata(dataDir = DEFAULT_DATA_DIR) {
     const raw = JSON.parse(fs.readFileSync(senatPath, 'utf8'));
     const list = Array.isArray(raw) ? raw : raw.bills ?? [];
     for (const b of list) {
+      const stage = String(b.stage ?? '').trim() || 'în consultare la Senat';
+      const pending = !CLOSED_STAGE_RE.test(stage);
       meta.set(b.slug, {
         slug: b.slug,
         billId: b.id,
         title: b.officialTitle ?? b.title ?? b.id,
         chamber: 'senat',
-        stage: 'în consultare la Senat',
+        stage,
         registered: null,
-        pending: true,
+        pending,
         url: `${BASE_URL}/legi/${b.slug}`,
         sourceUrl: b.sheetUrl ?? null,
       });

@@ -138,7 +138,10 @@ export function buildInitiativeGroups(dataDir = DEFAULT_DATA_DIR) {
 export function normalizeProposalText(text) {
   return String(text ?? '')
     .toLowerCase()
+    .replace(/ş/g, 'ș')
+    .replace(/ţ/g, 'ț')
     .replace(/[„”«»"']/g, '')
+    .replace(/\b(art|alin|lit|pct)\.\s*/g, '$1. ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -161,7 +164,7 @@ export function classifyUnitOperations(ops) {
   // 1. `concurrent_insert_collision`: >= 2 inițiative distincte inserează EXACT același unitId
   if (byOp.introduce.size >= 2) {
     const entries = [...byOp.introduce.values()];
-    const distinctBodies = new Set(entries.map((e) => normalizeProposalText(e.body).slice(0, 200))).size;
+    const distinctBodies = new Set(entries.map((e) => normalizeProposalText(e.body).slice(0, 1500))).size;
     out.push({
       conflict_kind: 'concurrent_insert_collision',
       severity: 'error',
@@ -194,7 +197,7 @@ export function classifyUnitOperations(ops) {
   // 3. `concurrent_unit_modification`: >= 2 inițiative distincte modifică (`se modifică`) aceeași unitate precisă
   if (byOp.modifica.size >= 2) {
     const entries = [...byOp.modifica.values()];
-    const distinctBodies = new Set(entries.map((e) => normalizeProposalText(e.body).slice(0, 200))).size;
+    const distinctBodies = new Set(entries.map((e) => normalizeProposalText(e.body).slice(0, 1500))).size;
     out.push({
       conflict_kind: 'concurrent_unit_modification',
       severity: 'warning',

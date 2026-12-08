@@ -191,7 +191,7 @@ def codMunciiSanctions : List SanctionRule := [
   { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_o", minLei := 5000, maxLei := 10000, obligationRef := some "art_102" },
   { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_p", minLei := 1500, maxLei := 2000, obligationRef := some "art_16__para_3" },
   { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_r", minLei := 4000, maxLei := 8000, obligationRef := some "art_59__point_c" },
-  { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_s", minLei := 5000, maxLei := 10000, obligationRef := none },
+  { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_s", minLei := 5000, maxLei := 10000, obligationRef := some "art_166__para_1" },
   { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_s-1", minLei := 300, maxLei := 1000, obligationRef := some "art_34__para_6-1" },
   { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_t", minLei := 4000, maxLei := 8000, obligationRef := some "art_152-1" },
   { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_u", minLei := 4000, maxLei := 8000, obligationRef := some "art_153-2" }

@@ -91,6 +91,19 @@ structure SanctionRule where
   obligationRef : Option String := none
   deriving DecidableEq, Repr
 
+/-- Pedeapsă penală privativă de libertate extrasă din `<sl:criminalPenalty>` (în luni canonice). -/
+structure CriminalPenaltyRule where
+  slug : String
+  unitEid : String
+  minMonths : Nat
+  maxMonths : Nat
+  fineAlternative : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Intervalul penal este valid dacă minimul în luni este strict pozitiv și cel mult egal cu maximul. -/
+def criminalRangeValid (c : CriminalPenaltyRule) : Bool :=
+  decide (0 < c.minMonths ∧ c.minMonths ≤ c.maxMonths)
+
 /-- Caută starea unui act într-o listă de lucrări Akoma Ntoso. -/
 def lookupWork (works : List AknWork) (uri : String) : Option AknWork :=
   works.find? (fun w => w.workUri == uri)
@@ -208,5 +221,11 @@ theorem iso_date_lt_trans (a b c : IsoDate)
   unfold IsoDate.lt at hab hbc ⊢
   simp only [decide_eq_true_eq] at hab hbc ⊢
   exact Nat.lt_trans hab hbc
+
+/-- Pentru orice pedeapsă penală validă, minimul este strict pozitiv și nu depășește maximul. -/
+theorem criminal_range_valid_bounds (c : CriminalPenaltyRule) (h : criminalRangeValid c = true) :
+    0 < c.minMonths ∧ c.minMonths ≤ c.maxMonths := by
+  unfold criminalRangeValid at h
+  exact of_decide_eq_true h
 
 end StrajaLegi

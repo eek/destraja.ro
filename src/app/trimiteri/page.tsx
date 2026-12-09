@@ -15,7 +15,7 @@ import {
 } from '@/lib/trimiteri';
 
 const DESCRIPTION =
-  'Audit determinist (0 tokene LLM, identificatori Akoma Ntoso) asupra legislației românești consolidate și proiectelor din Parlament: totaluri cu precizie măsurată și constatări verificate manual pe text și PDF.';
+  'Audit determinist (0 tokene LLM, identificatori Akoma Ntoso) asupra legislației românești consolidate și proiectelor din Parlament: totaluri cu precizie măsurată și constatări verificate caz cu caz pe text și pe PDF.';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/trimiteri' },
@@ -144,7 +144,7 @@ export default async function TrimiteriPage() {
               </p>
               <p className="mt-3 max-w-[64ch] text-[14.5px] leading-6 text-body">
                 Publicăm individual <strong className="font-semibold text-ink">doar cele {nr(totalVerifiedPublic)} de
-                constatări verificate manual</strong> pe textul actelor, pe PDF-urile oficiale ale Parlamentului sau în
+                constatări verificate caz cu caz</strong> pe textul actelor, pe PDF-urile oficiale ale Parlamentului sau în
                 Monitorul Oficial; restul semnalărilor automate rămân interne până la verificarea fiecărui caz (date{' '}
                 {dateRo(meta.data_date)}, rulare deterministă în ~{totalMin} min., 0 tokene).{' '}
                 <a href="#metodologie" className={linkCls}>
@@ -231,7 +231,7 @@ export default async function TrimiteriPage() {
               verificate pe PDF; 0 erori OCR).
             </Stat>
             <Stat value={`${nr(totalVerifiedPublic)}`}>
-              constatări verificate manual și publicate individual mai jos ({verified_rows.broken.length} legislație,{' '}
+              constatări verificate caz cu caz și publicate individual mai jos ({verified_rows.broken.length} legislație,{' '}
               {verified_rows.bills.length} PDF proiecte, {verifiedConflicts.length} conflicte PDF,{' '}
               {verified_rows.cycles.length} auto-referințe MO).
             </Stat>
@@ -245,7 +245,7 @@ export default async function TrimiteriPage() {
           <Container className={section}>
             <SectionTitle
               id="graf"
-              lead="Explorează vizual toate cele 45 de coliziuni parlamentare verificate pe PDF, graful trimiterilor rupte cu cronologia «după abrogare» și demonstrațiile formale compilate din XML Akoma Ntoso 3.0 direct în Lean 4."
+              lead={`Explorează vizual toate cele ${verifiedConflicts.length} de coliziuni parlamentare verificate pe PDF, graful trimiterilor rupte cu cronologia «după abrogare» și demonstrațiile formale compilate din XML Akoma Ntoso 3.0 direct în Lean 4.`}
             >
               Hartă interactivă a coliziunilor și dovezilor formale
             </SectionTitle>
@@ -283,7 +283,7 @@ export default async function TrimiteriPage() {
         <Container className={section}>
           <SectionTitle
             id="proiecte"
-            lead={`Am rulat verificatorul pe toate cele ${nr(kpis.bills.pending_linted)} de proiecte aflate în dezbatere la Senat (${nr(kpis.bills.senat)}) și Camera Deputaților (${nr(kpis.bills.camera)}), excluzând cele ${nr(kpis.bills.closed_skipped)} promulgate sau respinse. Din ${nr(kpis.bills.findings_total)} de semnalări am auditat un eșantion aleatoriu stratificat de ${kpis.bills.audit_sample_n} pe PDF-urile oficiale: ${kpis.bills.audit_sample_tp}/${kpis.bills.audit_sample_n} confirmate (${pctRo(kpis.bills.audit_precision_weighted)} ponderat, ~${Math.round(kpis.bills.audit_estimated_tp)} estimate reale, 0 erori de OCR). Mai jos sunt 8 cazuri confirmate pe PDF.`}
+            lead={`Am rulat verificatorul pe toate cele ${nr(kpis.bills.pending_linted)} de proiecte aflate în dezbatere la Senat (${nr(kpis.bills.senat)}) și Camera Deputaților (${nr(kpis.bills.camera)}), excluzând cele ${nr(kpis.bills.closed_skipped)} promulgate sau respinse. Azi rămân ${nr(kpis.bills.findings_total)} de semnalări în ${nr(kpis.bills.distinct_bills)} de proiecte. Pe 8 decembrie am tras la întâmplare ${kpis.bills.audit_sample_n} din cele ${nr(kpis.bills.audit_pool ?? kpis.bills.findings_total)} de semnalări de atunci și le-am verificat pe PDF-urile oficiale: ${kpis.bills.audit_sample_tp} confirmate (${pctRo(kpis.bills.audit_precision_weighted)} ponderat, 0 erori de OCR). Mai jos sunt ${featured.bills.length} cazuri confirmate pe PDF.`}
           >
             Linter înainte de vot: erori verificate pe PDF-urile din Parlament
           </SectionTitle>
@@ -471,9 +471,9 @@ export default async function TrimiteriPage() {
         <Container className={section}>
           <SectionTitle
             id="verificate"
-            lead={`Aici apar exclusiv cele ${nr(totalVerifiedPublic)} de constatări verificate individual: ${verified_rows.broken.length} din legislație (${ag.verified_public_broken} rupte + ${ag.verified_public_redirected} redirecționate), ${verified_rows.bills.length} din proiectele parlamentare verificate pe PDF și ${verified_rows.cycles.length} auto-referințe confirmate în Monitorul Oficial. La o precizie automată de ~90%, publicarea listei brute ar atribui erori inexistente către ~110 acte — de aceea restul semnalărilor rămân interne până la verificarea manuală.`}
+            lead={`Aici apar exclusiv cele ${nr(totalVerifiedPublic)} de constatări verificate individual: ${verified_rows.broken.length} din legislație (${ag.verified_public_broken} rupte + ${ag.verified_public_redirected} redirecționate), ${verified_rows.bills.length} din proiectele parlamentare verificate pe PDF și ${verified_rows.cycles.length} auto-referințe confirmate în Monitorul Oficial. La o precizie automată de ~90%, publicarea listei brute ar atribui erori inexistente către ~110 acte — de aceea restul semnalărilor rămân interne până la verificarea fiecărui caz.`}
           >
-            Constatări verificate manual
+            Constatări verificate caz cu caz
           </SectionTitle>
           <div className="mt-5">
             <TrimiteriExplorer
@@ -615,7 +615,7 @@ export default async function TrimiteriPage() {
         <Container className={section}>
           <SectionTitle
             id="metodologie"
-            lead="Transparență integrală asupra preciziei, surselor și limitelor: am măsurat precizia pe două eșantioane aleatorii stratificate — 92 de semnalări din legislația publicată și 35 de semnalări din proiectele parlamentare verificate direct pe PDF-urile oficiale."
+            lead="Transparență integrală asupra preciziei, surselor și limitelor: am măsurat precizia pe două eșantioane aleatorii stratificate — 92 de semnalări din legislația publicată și 35 de semnalări din proiectele parlamentare verificate direct pe PDF-urile oficiale. Verificarea caz cu caz a făcut-o un model AI (Gemini), cu textul legii și PDF-ul oficial în față; fiecare rând dă fișierul și pagina din PDF, ca oricine să o poată reface."
           >
             Metodologie, precizie măsurată și limite
           </SectionTitle>
@@ -629,7 +629,7 @@ export default async function TrimiteriPage() {
                     id="audit-caption"
                     className="border-b border-line bg-surface px-4 py-3 text-left text-sm font-semibold text-ink"
                   >
-                    1. Audit manual pe legislație (92 constatări, seed 20261210)
+                    1. Audit pe legislație, caz cu caz (92 constatări, seed 20261210)
                   </caption>
                   <thead className="sticky top-0 z-10 bg-sunken text-[11.5px] font-semibold text-muted">
                     <tr>
@@ -687,7 +687,7 @@ export default async function TrimiteriPage() {
                       className="border-b border-line bg-surface px-4 py-3 text-left text-sm font-semibold text-ink"
                     >
                       2. Audit pe PDF-urile proiectelor parlamentare ({kpis.bills.audit_sample_n}/
-                      {kpis.bills.findings_total}, seed 20261208)
+                      {kpis.bills.audit_pool ?? kpis.bills.findings_total}, 8 decembrie, seed 20261208)
                     </caption>
                     <thead className="bg-sunken text-[11.5px] font-semibold text-muted">
                       <tr>
@@ -724,7 +724,7 @@ export default async function TrimiteriPage() {
                         <th scope="row" className="px-4 py-2.5">
                           Total ponderat ({kpis.bills.audit_sample_tp}/{kpis.bills.audit_sample_n} neponderat · 0 erori OCR)
                         </th>
-                        <td className="px-3 py-2.5 text-right tabular-nums">{nr(kpis.bills.findings_total)}</td>
+                        <td className="px-3 py-2.5 text-right tabular-nums">{nr(kpis.bills.audit_pool ?? kpis.bills.findings_total)}</td>
                         <td className="px-3 py-2.5 text-right tabular-nums">~{Math.round(kpis.bills.audit_estimated_tp)}</td>
                         <td className="px-4 py-2.5 text-right tabular-nums">
                           {pctRo(kpis.bills.audit_precision_weighted)}

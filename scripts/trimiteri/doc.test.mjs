@@ -6,7 +6,7 @@ import { openStore } from './store.mjs';
 import { parseDocument, checkUnitPath, parseAmendmentNote, isRepealedText, parseArticleBody, lookupSubPath } from './doc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const ACTE_DIR = path.join(ROOT, '.cache/acte');
+import { ACTE_DIR } from './paths.mjs';
 
 test('parseAmendmentNote extracts date, operation, and sub-unit path', () => {
   const n = parseAmendmentNote(

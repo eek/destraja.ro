@@ -17,7 +17,7 @@ import {
 } from './akn-xml.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const ACTE_DIR = path.join(ROOT, '.cache/acte');
+import { ACTE_DIR } from './paths.mjs';
 
 describe('Akoma Ntoso 3.0 XML generator & validator', () => {
   it('generates strictly valid AKN 3.0 XML for Codul fiscal, OG 2/2001 and Legea 265/2022', () => {

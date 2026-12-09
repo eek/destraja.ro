@@ -276,6 +276,7 @@ export interface TrimiteriData {
       audit_estimated_tp: number;
       audit_ocr_fps: number;
       verified_public_count: number;
+      audit_pool?: number;
       v2_findings_total?: number;
       v2_benchmark_tp?: number;
       v2_benchmark_fp?: number;
@@ -322,11 +323,11 @@ export const BROKEN_CHECK_LABEL: Record<BrokenCheckKey, string> = {
 };
 
 export const BILL_CHECK_LABEL: Record<BillCheckKey, string> = {
-  bill_targets_repealed_unit: 'Modifică unitate abrogată',
-  bill_insert_collision: 'Coliziune de numerotare',
-  bill_targets_missing_unit: 'Unitate / lege greșită',
-  bill_introduces_broken_ref: 'Citează act/unitate moartă',
-  bill_amends_repealed_act: 'Modifică act abrogat',
+  bill_targets_repealed_unit: 'Modifică un text abrogat',
+  bill_insert_collision: 'Număr deja folosit',
+  bill_targets_missing_unit: 'Articol sau lege greșită',
+  bill_introduces_broken_ref: 'Trimite la un text abrogat',
+  bill_amends_repealed_act: 'Modifică o lege abrogată',
 };
 
 export const CYCLE_CHECK_LABEL: Record<CycleCheckKey, string> = {
@@ -337,9 +338,9 @@ export const CYCLE_CHECK_LABEL: Record<CycleCheckKey, string> = {
 };
 
 export const CONFLICT_KIND_LABEL: Record<ConflictKindKey, string> = {
-  concurrent_insert_collision: 'Coliziune de numerotare (același ID nou)',
-  concurrent_repeal_vs_modify: 'Abrogare vs. modificare pe aceeași unitate',
-  concurrent_unit_modification: 'Proiecte concurente pe aceeași unitate',
+  concurrent_insert_collision: 'Același număr nou, texte diferite',
+  concurrent_repeal_vs_modify: 'Unul abrogă, altul modifică același text',
+  concurrent_unit_modification: 'Proiecte care schimbă același text',
 };
 
 /** Formatează un unit_id intern (`art-68/alin-4^3/lit-a`) pentru citire umană (`art. 68 alin. (4^3) lit. a)`). */

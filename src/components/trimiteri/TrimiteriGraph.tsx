@@ -790,7 +790,7 @@ export default function TrimiteriGraph({
               </button>
             </div>
             <p className="text-xs text-muted">
-              Exclusiv trimiteri verificate manual pe textul consolidat ({verifiedBrokenOnly.length} rupte efectiv).
+              Exclusiv trimiteri verificate caz cu caz pe textul consolidat ({verifiedBrokenOnly.length} rupte efectiv).
             </p>
           </div>
 
@@ -800,7 +800,7 @@ export default function TrimiteriGraph({
                 <svg
                   viewBox={`0 0 860 ${brokenGraph.height}`}
                   role="img"
-                  aria-label="Graf bipartit al trimiterilor rupte verificate manual: acte sursă active către acte sau articole abrogate ori inexistente"
+                  aria-label="Graf bipartit al trimiterilor rupte verificate caz cu caz: acte sursă active către acte sau articole abrogate ori inexistente"
                   className="block h-auto w-full min-w-[620px]"
                 >
                   <text x="16" y="18" fill="var(--muted)" fontSize="11" fontWeight="600">

@@ -6,7 +6,7 @@ import { openStore } from './store.mjs';
 import { buildActIndex, findActMentions, extractReferences } from './resolver.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const ACTE_DIR = path.join(ROOT, '.cache/acte');
+import { ACTE_DIR } from './paths.mjs';
 
 test('buildActIndex resolves numbers (including thousands dots), detects ambiguity, and links code wrappers', () => {
   const store = openStore(ACTE_DIR);

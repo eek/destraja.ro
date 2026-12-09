@@ -28,26 +28,30 @@ export default function BillLintNotice({
     );
   const headingText = hasTechnicalIssue
     ? total === 1
-      ? 'Problemă tehnică sau coliziune verificată pe PDF'
-      : `${total} semnalări tehnice și proiecte concurente verificate pe PDF`
+      ? 'Problemă de redactare, verificată pe PDF'
+      : `${total} probleme de redactare sau proiecte concurente, verificate pe PDF`
     : total === 1
-      ? 'Proiect concurent pe aceeași unitate (verificat pe PDF)'
-      : `${total} proiecte concurente pe aceleași unități (verificate pe PDF)`;
+      ? 'Alt proiect schimbă același text (verificat pe PDF)'
+      : `${total} proiecte care schimbă același text (verificate pe PDF)`;
 
   return (
     <section
       aria-labelledby="verificare-trimiteri"
-      className={`${panel} mt-6 border-risk-amber/40 bg-risk-amber-soft/45 p-5 sm:p-6`}
+      className={`${panel} mt-6 p-5 sm:p-6 ${hasTechnicalIssue ? "border-risk-amber/40 bg-risk-amber-soft/45" : ""}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-2.5">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-risk-amber" aria-hidden />
+          {hasTechnicalIssue ? (
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-risk-amber" aria-hidden />
+          ) : (
+            <GitCompare className="mt-0.5 h-5 w-5 shrink-0 text-muted" aria-hidden />
+          )}
           <div>
             <h2 id="verificare-trimiteri" className="text-base font-semibold text-ink">
               {headingText}
             </h2>
             <p className="mt-1 text-sm leading-6 text-body">
-              Verificat manual pe textul oficial depus la Parlament, față de forma consolidată a legii modificate.
+              Verificat caz cu caz de un model AI pe PDF-ul depus la Parlament, față de forma în vigoare a legii modificate; pagina din PDF e trecută la fiecare caz.
             </p>
           </div>
         </div>

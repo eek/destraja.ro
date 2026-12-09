@@ -21,7 +21,9 @@ import {
   DATA_DIR as DEFAULT_DATA_DIR,
   TRIMITERI_CACHE_DIR as DEFAULT_OUT_DIR,
   resolveAuditFile,
-} from './trimiteri/paths.mjs';
+  hasActeArchive,
+} from "./trimiteri/paths.mjs";
+import { syncActeArchive } from "./trimiteri/sync-acte.mjs";
 import { runBillLint } from './trimiteri/lint-bills.mjs';
 import { runBillConflicts } from './trimiteri/bill-conflicts.mjs';
 import { runScan } from './trimiteri/scan.mjs';
@@ -195,9 +197,9 @@ export function runDailyEngine({
   const t0 = Date.now();
   const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' });
 
-  if (!fs.existsSync(acteDir)) {
-    log(`[trimiteri-daily] Lipsește arhiva consolidată (${acteDir}); sar peste pas fără eroare.`);
-    return { skipped: true, reason: 'missing_acte_archive' };
+  if (!hasActeArchive(acteDir)) {
+    log(`⚠️ trimiteri: lipsește copia arhivei actelor (${acteDir}); data/trimiteri.json rămâne cea de ieri`);
+    return { skipped: true, reason: "missing_acte_archive" };
   }
 
   // 1. Re-rulăm verificările rapide pe proiectele parlamentare (~10s total)
@@ -316,6 +318,8 @@ export function runDailyEngine({
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const argv = new Set(process.argv.slice(2));
+  // Întâi copia arhivei actelor de pe VM-ul de căutare (doar când s-a schimbat generația); fără VM rămâne cea de ieri.
+  if (!argv.has("--no-sync")) syncActeArchive();
   runDailyEngine({
     skipLean: argv.has('--skip-lean'),
     fullCorpus: argv.has('--full-corpus'),

@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
 import { buildActIndex } from './resolver.mjs';
-import { ROOT, ACTE_DIR, TRIMITERI_CACHE_DIR as OUT_DIR, resolveAuditFile } from './paths.mjs';
+import { ROOT, ACTE_DIR, hasActeArchive, TRIMITERI_CACHE_DIR as OUT_DIR, resolveAuditFile } from './paths.mjs';
 
 const TARGET_PATH = path.join(ROOT, 'data/trimiteri.json');
 
@@ -54,20 +54,21 @@ const findingKeyOf = (f) =>
     f.target?.slug ?? f.target_slug ?? '',
     f.target?.unit_id ?? f.target_unit ?? '',
   ].join('|');
-const findingById = new Map(allFindings.map((f) => [f.id, f]));
+// Potrivire DOAR prin cheie naturală. Id-urile (BL-0002, F-…) se renumerotează la fiecare rulare: o potrivire după id
+// lipea nota verificată a unui proiect pe rândul altuia (BL-0002 din auditul B606/2026, Codul fiscal, ajunsese pe
+// PL-x 107/2026, OUG nr. 57/2007). Un rând verificat care nu mai apare azi în semnalări nu se publică.
 const findingByKey = new Map();
 for (const f of allFindings) {
   const k = findingKeyOf(f);
   if (!findingByKey.has(k)) findingByKey.set(k, f);
 }
-const lookupFinding = (spec) =>
-  findingByKey.get(spec.natural_key ?? findingKeyOf(spec)) ?? findingById.get(spec.finding_id ?? spec.id) ?? null;
+const lookupFinding = (spec) => findingByKey.get(spec.natural_key ?? findingKeyOf(spec)) ?? null;
 
 const billKeyOf = (x) =>
   [x.check, x.bill?.slug ?? x.bill_slug, x.target?.slug ?? x.target_slug, x.target?.unit_id ?? x.target_unit_id ?? ''].join('|');
 const billByKey = new Map(billFindings.map((b) => [billKeyOf(b), b]));
-const billById = new Map(billFindings.map((b) => [b.id, b]));
-const lookupBillFinding = (auditItem) => billByKey.get(billKeyOf(auditItem)) ?? billById.get(auditItem.id) ?? null;
+const lookupBillFinding = (auditItem) => billByKey.get(billKeyOf(auditItem)) ?? null;
+const dropped = [];
 
 const conflictKeyOf = (c) => {
   const slugs = (c.bills ?? []).map((b) => b.slug).sort().join(',');
@@ -77,7 +78,7 @@ const conflictKeyOf = (c) => {
 // Măsurăm exact distribuția `status_source` pentru cele 1.044 de acte deduplicate cu `status = 'in_vigoare'`
 // ca să explicăm transparent regula din `acte-server` (unde `/acte` nu afișează etichetă „în vigoare”).
 let statusSourceBreakdown = { portal_form: 0, amendments: 0, other: 0 };
-if (fs.existsSync(ACTE_DIR)) {
+if (hasActeArchive()) {
   const store = openStore(ACTE_DIR);
   try {
     const actIndex = buildActIndex(store.meta);
@@ -156,10 +157,13 @@ const FEATURED_BROKEN_SPECS = [
 
 const featuredBrokenNoteByKey = new Map(FEATURED_BROKEN_SPECS.map((s) => [s.natural_key, s.note]));
 
-const featuredBroken = FEATURED_BROKEN_SPECS.map((spec) => {
+const featuredBroken = FEATURED_BROKEN_SPECS.flatMap((spec) => {
   const f = lookupFinding(spec);
-  if (!f) throw new Error(`Featured broken finding not found: ${spec.id} (${spec.natural_key})`);
-  return {
+  if (!f) {
+    dropped.push(`vitrină legislație ${spec.id} (${spec.natural_key})`);
+    return [];
+  }
+  return [{
     id: f.id,
     check: f.check,
     source_slug: f.source.slug,
@@ -178,7 +182,7 @@ const featuredBroken = FEATURED_BROKEN_SPECS.map((spec) => {
     inserted_by: f.blame?.inserted_by_cite ?? null,
     inserted_on: f.blame?.inserted_on ?? null,
     note: spec.note,
-  };
+  }];
 });
 
 // ─── 2. Auto-referințe verificate pe textele originale din Monitorul Oficial ────────────────────────────────────
@@ -204,10 +208,13 @@ const VERIFIED_SELF_REF_SPECS = [
   },
 ];
 
-const featuredCycles = VERIFIED_SELF_REF_SPECS.map((spec) => {
+const featuredCycles = VERIFIED_SELF_REF_SPECS.flatMap((spec) => {
   const c = cycleFindings.find(spec.match);
-  if (!c) throw new Error(`Verified self-reference not found in .cache/trimiteri/cycles.ndjson: ${spec.headline}`);
-  return {
+  if (!c) {
+    dropped.push(`auto-referință ${spec.headline}`);
+    return [];
+  }
+  return [{
     id: c.id,
     check: c.check,
     cycle_length: c.cycle_length,
@@ -224,7 +231,7 @@ const featuredCycles = VERIFIED_SELF_REF_SPECS.map((spec) => {
       defined_term: n.defined_term,
       text: n.text.slice(0, 320),
     })),
-  };
+  }];
 });
 
 // ─── 3. Proiecte în Parlament verificate vizual pe PDF-urile oficiale ───────────────────────────────────────────
@@ -279,12 +286,15 @@ const BILL_SPOTLIGHT_SPECS = [
   },
 ];
 
-const featuredBills = BILL_SPOTLIGHT_SPECS.map((spec) => {
+const featuredBills = BILL_SPOTLIGHT_SPECS.flatMap((spec) => {
   const v = billAuditById.get(spec.id);
-  const b = v ? lookupBillFinding(v) : billById.get(spec.id);
-  if (!b || !v) throw new Error(`Featured bill must be PDF-verified TP: ${spec.id}`);
+  const b = v ? lookupBillFinding(v) : null;
+  if (!b) {
+    dropped.push(`vitrină proiect ${spec.id}`);
+    return [];
+  }
   const billPath = b.bill.chamber === 'senat' ? `/legi/${b.bill.slug}` : `/camera/${b.bill.slug}`;
-  return {
+  return [{
     id: v.id,
     check: b.check,
     tag: spec.tag,
@@ -306,7 +316,7 @@ const featuredBills = BILL_SPOTLIGHT_SPECS.map((spec) => {
     existing: b.target.existing_text ? b.target.existing_text.slice(0, 220) : null,
     broken_by: b.blame?.broken_by_cite ?? null,
     broken_on: b.blame?.effective_broken_on ?? b.blame?.broken_on ?? null,
-  };
+  }];
 });
 
 // ─── 4. Lista publică a constatărilor: STRICT rândurile verificate manual (0 rânduri neverificate!) ──────────────
@@ -373,12 +383,16 @@ const verifiedBrokenRows = [...verifiedBrokenMap.values()].sort((a, b) => {
   return a.sc.localeCompare(b.sc, 'ro');
 });
 
-// 4b. Proiecte parlamentare: STRICT cele 29 TP verificate vizual pe PDF (28 din eșantionul de 35 + 1 suplimentar)
+// 4b. Proiecte parlamentare: STRICT cele TP verificate pe PDF care apar și azi în semnalări (aceeași cheie naturală);
+// un proiect închis, corectat sau renumerotat iese de pe pagină în loc să rămână cu o notă veche.
 const verifiedBillRows = [...billAuditById.values()]
-  .map((v) => {
+  .flatMap((v) => {
     const b = lookupBillFinding(v);
-    if (!b) throw new Error(`Bill finding missing: ${v.id}`);
-    return {
+    if (!b) {
+      dropped.push(`proiect ${v.id} (${v.bill_slug} → ${v.target_slug} ${v.target_unit_id ?? ""})`);
+      return [];
+    }
+    return [{
       id: v.id,
       ch: b.check,
       vs: v.source_tag,
@@ -400,7 +414,7 @@ const verifiedBillRows = [...billAuditById.values()]
       ex: (b.target.existing_text ?? b.target.unit_text ?? '').slice(0, 200),
       bb: b.blame?.broken_by_cite ?? '',
       bo: b.blame?.effective_broken_on ?? b.blame?.broken_on ?? '',
-    };
+    }];
   })
   .sort((a, b) => a.bi.localeCompare(b.bi, 'ro'));
 
@@ -432,13 +446,17 @@ const verifiedCycleRows = featuredCycles.map((fc) => {
 
 // 4d. Conflicte multi-proiect: STRICT cele verificate vizual pe PDF-urile oficiale ale ambelor proiecte (potrivire prin cheie naturală!)
 const conflictRawByKey = new Map(conflictRowsRaw.map((c) => [conflictKeyOf(c), c]));
-const conflictRawById = new Map(conflictRowsRaw.map((c) => [c.id, c]));
 const verifiedConflictRows = (conflictAudit?.items ?? [])
-  .filter((it) => it.verdict === 'TP')
-  .map((it) => {
-    const raw = conflictRawByKey.get(it.natural_key ?? conflictKeyOf(it)) ?? conflictRawById.get(it.id);
+  .filter((it) => it.verdict === "TP")
+  .flatMap((it) => {
+    // Doar conflictele care se văd și azi între aceleași proiecte: unul adoptat, respins sau corectat iese de pe pagină.
+    const raw = conflictRawByKey.get(it.natural_key ?? conflictKeyOf(it));
+    if (!raw) {
+      dropped.push(`conflict ${it.id} (${it.natural_key ?? conflictKeyOf(it)})`);
+      return [];
+    }
     const rawBillBySlug = new Map((raw?.bills ?? []).map((b) => [b.slug, b]));
-    return {
+    return [{
       id: raw?.id ?? it.id,
       conflict_kind: it.conflict_kind,
       divergent_texts: Boolean(raw?.divergent_texts ?? it.divergent_texts),
@@ -460,7 +478,7 @@ const verifiedConflictRows = (conflictAudit?.items ?? [])
           summary: b.summary,
         };
       }),
-    };
+    }];
   });
 
 // 4e. Sumar formal pipeline (Layer 1 diagnostic corpus + Layer 3 Akoma Ntoso 3.0 XML + Layer 4 Lean 4)
@@ -798,7 +816,9 @@ const payload = {
       senat: billSummary.stats.by_chamber.senat,
       camera: billSummary.stats.by_chamber.camera,
       points_scanned: billSummary.stats.points_scanned,
-      findings_total: billAudit.total_pool,
+      // Semnalările de azi (se schimbă zilnic); eșantionul auditat pe PDF a fost tras din `audit_pool` (8 decembrie).
+      findings_total: billSummary.findings_total,
+      audit_pool: billAudit.total_pool,
       distinct_bills: billSummary.distinct_bills_flagged,
       by_check: billSummary.stats.findings_by_check,
       audit_sample_n: billAudit.total_audited,
@@ -888,6 +908,7 @@ const payload = {
 
 fs.mkdirSync(path.dirname(TARGET_PATH), { recursive: true });
 fs.writeFileSync(TARGET_PATH, JSON.stringify(payload) + '\n', 'utf8');
+if (dropped.length) console.log(`[build-site-data] Nepublicate (nu mai apar azi cu aceeași cheie): ${dropped.join("; ")}`);
 const kb = (fs.statSync(TARGET_PATH).size / 1024).toFixed(1);
 console.log(
   `[build-site-data] Wrote ${TARGET_PATH} (${kb} KB) — STRICTLY VERIFIED ROWS ONLY: ` +

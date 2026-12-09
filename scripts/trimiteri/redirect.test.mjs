@@ -8,7 +8,7 @@ import { buildActIndex } from './resolver.mjs';
 import { createRedirectFinder, createBlameTracer } from './redirect.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const ACTE_DIR = path.join(ROOT, '.cache/acte');
+import { ACTE_DIR } from './paths.mjs';
 
 test('createRedirectFinder classifies top repealed acts with vs without redirect clauses', () => {
   const store = openStore(ACTE_DIR);

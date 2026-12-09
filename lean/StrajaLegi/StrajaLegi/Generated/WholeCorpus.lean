@@ -5,14 +5,14 @@ import StrajaLegi.PatchAlgebra
 # StrajaLegi.Generated.WholeCorpus
 
 Modul generat automat de `scripts/trimiteri/gen-lean.mjs` din exportul complet
-**OASIS Akoma Ntoso 3.0 XML al întregului corpus activ** (`1042` acte active,
-`40671` articole, `1313` amenzi contravenționale,
-`655` pedepse penale privative de libertate) și din auditul
+**OASIS Akoma Ntoso 3.0 XML al întregului corpus activ** (`1039` acte active,
+`40747` articole, `1332` amenzi contravenționale,
+`697` pedepse penale privative de libertate) și din auditul
 exhaustiv pe PDF al tuturor celor **45 conflicte concurente** din Parlament.
 
 Toate teoremele de mai jos sunt verificate integral de kernelul Lean 4 (0 `sorry`, 0 axiome externe):
-1. **Validitatea tuturor celor 1313 intervale de amendă contravențională** (`0 < minLei ≤ maxLei`).
-2. **Validitatea tuturor celor 655 intervale de pedeapsă penală** (`0 < minMonths ≤ maxMonths`).
+1. **Validitatea tuturor celor 1332 intervale de amendă contravențională** (`0 < minLei ≤ maxLei`).
+2. **Validitatea tuturor celor 697 intervale de pedeapsă penală** (`0 < minMonths ≤ maxMonths`).
 3. **Necomutativitatea dovedită formal pentru toate cele 42 conflicte divergente verificate pe PDF**
    (18 coliziuni de inserare + 3 conflicte abrogare vs. modificare + 21 rescrieri divergente).
 4. **Contraexemplul real de sancțiune neexecutabilă (`nulla poena sine lege`)**:
@@ -29,7 +29,7 @@ open StrajaLegi.PatchAlgebra
 def boundsValid (p : Nat × Nat) : Bool :=
   decide (0 < p.1 ∧ p.1 ≤ p.2)
 
-/-! ### 1. Toate cele 1313 amenzi contravenționale din cele 1042 acte active (AKN 3.0) -/
+/-! ### 1. Toate cele 1332 amenzi contravenționale din cele 1039 acte active (AKN 3.0) -/
 
 def sanctionBoundsChunk_0 : List (Nat × Nat) := [
   (10000, 200000),
@@ -314,12 +314,6 @@ def sanctionBoundsChunk_1 : List (Nat × Nat) := [
   (10000, 20000),
   (10000, 20000),
   (10000, 20000),
-  (30000, 50000),
-  (10000, 30000),
-  (5000, 15000),
-  (1500, 3000),
-  (500, 1000),
-  (100, 300),
   (50000, 100000),
   (30000, 50000),
   (30000, 50000),
@@ -336,18 +330,18 @@ def sanctionBoundsChunk_1 : List (Nat × Nat) := [
   (2500, 5000),
   (5000, 10000),
   (20000, 50000),
-  (30000, 100000)
-]
-
-theorem sanction_bounds_chunk_1_valid : sanctionBoundsChunk_1.all boundsValid = true := by decide
-
-def sanctionBoundsChunk_2 : List (Nat × Nat) := [
+  (30000, 100000),
   (20000, 50000),
   (30000, 100000),
   (5000, 10000),
   (10000, 30000),
   (10000, 30000),
-  (10000, 20000),
+  (10000, 20000)
+]
+
+theorem sanction_bounds_chunk_1_valid : sanctionBoundsChunk_1.all boundsValid = true := by decide
+
+def sanctionBoundsChunk_2 : List (Nat × Nat) := [
   (500, 5000),
   (5000, 10000),
   (500, 1000),
@@ -491,18 +485,18 @@ def sanctionBoundsChunk_2 : List (Nat × Nat) := [
   (10000, 20000),
   (20000, 30000),
   (3000, 7000),
+  (5000, 10000),
+  (10000, 20000),
+  (20000, 30000),
+  (3000, 6000),
+  (2000, 5000),
+  (1000, 2000),
   (5000, 10000)
 ]
 
 theorem sanction_bounds_chunk_2_valid : sanctionBoundsChunk_2.all boundsValid = true := by decide
 
 def sanctionBoundsChunk_3 : List (Nat × Nat) := [
-  (10000, 20000),
-  (20000, 30000),
-  (3000, 6000),
-  (2000, 5000),
-  (1000, 2000),
-  (5000, 10000),
   (1000, 5000),
   (1000, 5000),
   (5000, 10000),
@@ -646,18 +640,18 @@ def sanctionBoundsChunk_3 : List (Nat × Nat) := [
   (1000, 2000),
   (10000, 20000),
   (1000, 2000),
-  (10000, 30000)
-]
-
-theorem sanction_bounds_chunk_3_valid : sanctionBoundsChunk_3.all boundsValid = true := by decide
-
-def sanctionBoundsChunk_4 : List (Nat × Nat) := [
+  (10000, 30000),
   (10000, 20000),
   (25000, 30000),
   (2000, 6000),
   (7000, 10000),
   (20000, 50000),
-  (500, 1000),
+  (500, 1000)
+]
+
+theorem sanction_bounds_chunk_3_valid : sanctionBoundsChunk_3.all boundsValid = true := by decide
+
+def sanctionBoundsChunk_4 : List (Nat × Nat) := [
   (2000, 5000),
   (500, 1000),
   (2000, 5000),
@@ -801,18 +795,18 @@ def sanctionBoundsChunk_4 : List (Nat × Nat) := [
   (4000, 9000),
   (5000, 15000),
   (4000, 10000),
-  (3000, 10000)
-]
-
-theorem sanction_bounds_chunk_4_valid : sanctionBoundsChunk_4.all boundsValid = true := by decide
-
-def sanctionBoundsChunk_5 : List (Nat × Nat) := [
+  (3000, 10000),
   (2000, 9000),
   (4000, 15000),
   (4000, 15000),
   (5000, 15000),
   (5000, 15000),
-  (5000, 15000),
+  (5000, 15000)
+]
+
+theorem sanction_bounds_chunk_4_valid : sanctionBoundsChunk_4.all boundsValid = true := by decide
+
+def sanctionBoundsChunk_5 : List (Nat × Nat) := [
   (5000, 15000),
   (5000, 15000),
   (5000, 15000),
@@ -878,7 +872,32 @@ def sanctionBoundsChunk_5 : List (Nat × Nat) := [
   (10000, 50000),
   (1000, 5000),
   (1000, 5000),
+  (2000, 5000),
+  (5000, 10000),
+  (20000, 100000),
+  (20000, 100000),
+  (10000, 50000),
+  (30000, 50000),
+  (70000, 100000),
+  (20000, 100000),
+  (5000, 30000),
+  (20000, 100000),
+  (20000, 100000),
+  (20000, 50000),
+  (20000, 100000),
+  (2000, 5000),
+  (2000, 10000),
+  (1000, 5000),
+  (20000, 100000),
+  (50000, 150000),
+  (20000, 100000),
+  (10000, 30000),
   (50, 500),
+  (50, 100),
+  (2500, 5000),
+  (500, 1000),
+  (1000, 5000),
+  (500, 1500),
   (1000, 5000),
   (500, 1500),
   (10000, 500000),
@@ -937,7 +956,12 @@ def sanctionBoundsChunk_5 : List (Nat × Nat) := [
   (10000, 80000),
   (20000, 100000),
   (20000, 100000),
-  (20000, 100000),
+  (20000, 100000)
+]
+
+theorem sanction_bounds_chunk_5_valid : sanctionBoundsChunk_5.all boundsValid = true := by decide
+
+def sanctionBoundsChunk_6 : List (Nat × Nat) := [
   (20000, 100000),
   (30000, 100000),
   (30000, 100000),
@@ -956,12 +980,7 @@ def sanctionBoundsChunk_5 : List (Nat × Nat) := [
   (10000, 50000),
   (2500, 25000),
   (5500, 25000),
-  (7500, 35000)
-]
-
-theorem sanction_bounds_chunk_5_valid : sanctionBoundsChunk_5.all boundsValid = true := by decide
-
-def sanctionBoundsChunk_6 : List (Nat × Nat) := [
+  (7500, 35000),
   (2500, 25000),
   (2500, 15000),
   (5000, 35000),
@@ -1092,7 +1111,12 @@ def sanctionBoundsChunk_6 : List (Nat × Nat) := [
   (15000, 45000000),
   (1000, 2000000),
   (7000, 4000000),
-  (10000, 23500000),
+  (10000, 23500000)
+]
+
+theorem sanction_bounds_chunk_6_valid : sanctionBoundsChunk_6.all boundsValid = true := by decide
+
+def sanctionBoundsChunk_7 : List (Nat × Nat) := [
   (10000, 23500000),
   (20000, 50000),
   (100, 500),
@@ -1111,12 +1135,7 @@ def sanctionBoundsChunk_6 : List (Nat × Nat) := [
   (10000, 15000),
   (5000, 10000),
   (8000, 10000),
-  (5000, 10000)
-]
-
-theorem sanction_bounds_chunk_6_valid : sanctionBoundsChunk_6.all boundsValid = true := by decide
-
-def sanctionBoundsChunk_7 : List (Nat × Nat) := [
+  (5000, 10000),
   (5000, 10000),
   (5000, 10000),
   (3000, 10000),
@@ -1247,7 +1266,12 @@ def sanctionBoundsChunk_7 : List (Nat × Nat) := [
   (8000, 10000),
   (40000, 50000),
   (1000, 2000),
-  (15000, 20000),
+  (15000, 20000)
+]
+
+theorem sanction_bounds_chunk_7_valid : sanctionBoundsChunk_7.all boundsValid = true := by decide
+
+def sanctionBoundsChunk_8 : List (Nat × Nat) := [
   (500, 1000),
   (5000, 10000),
   (2500, 5000),
@@ -1266,12 +1290,7 @@ def sanctionBoundsChunk_7 : List (Nat × Nat) := [
   (4000, 10000),
   (2000, 20000),
   (3000, 20000),
-  (2000, 3000)
-]
-
-theorem sanction_bounds_chunk_7_valid : sanctionBoundsChunk_7.all boundsValid = true := by decide
-
-def sanctionBoundsChunk_8 : List (Nat × Nat) := [
+  (2000, 3000),
   (300, 1000),
   (1000, 3000),
   (1500, 4500),
@@ -1389,18 +1408,18 @@ def sanctionBoundsChunk_8 : List (Nat × Nat) := [
 
 theorem sanction_bounds_chunk_8_valid : sanctionBoundsChunk_8.all boundsValid = true := by decide
 
-/-- Lista agregată a tuturor celor 1313 intervale contravenționale din corpusul activ. -/
+/-- Lista agregată a tuturor celor 1332 intervale contravenționale din corpusul activ. -/
 def allActiveSanctionBounds : List (Nat × Nat) :=
   sanctionBoundsChunk_0 ++ sanctionBoundsChunk_1 ++ sanctionBoundsChunk_2 ++ sanctionBoundsChunk_3 ++ sanctionBoundsChunk_4 ++ sanctionBoundsChunk_5 ++ sanctionBoundsChunk_6 ++ sanctionBoundsChunk_7 ++ sanctionBoundsChunk_8
 
-/-- **Teoremă pe întreg corpusul**: absolut toate cele 1313 intervale de amendă
-    extrase din cele 1042 acte active satisfac `0 < minLei ≤ maxLei`. -/
-theorem whole_corpus_all_1313_sanctions_valid :
+/-- **Teoremă pe întreg corpusul**: absolut toate cele 1332 intervale de amendă
+    extrase din cele 1039 acte active satisfac `0 < minLei ≤ maxLei`. -/
+theorem whole_corpus_all_1332_sanctions_valid :
     allActiveSanctionBounds.all boundsValid = true := by
   unfold allActiveSanctionBounds
   simp only [List.all_append, Bool.and_eq_true, sanction_bounds_chunk_0_valid, sanction_bounds_chunk_1_valid, sanction_bounds_chunk_2_valid, sanction_bounds_chunk_3_valid, sanction_bounds_chunk_4_valid, sanction_bounds_chunk_5_valid, sanction_bounds_chunk_6_valid, sanction_bounds_chunk_7_valid, sanction_bounds_chunk_8_valid, and_self]
 
-/-! ### 2. Toate cele 655 pedepse penale privative de libertate din corpusul activ (luni canonice) -/
+/-! ### 2. Toate cele 697 pedepse penale privative de libertate din corpusul activ (luni canonice) -/
 
 def criminalBoundsChunk_0 : List (Nat × Nat) := [
   (6, 36),
@@ -1589,16 +1608,16 @@ def criminalBoundsChunk_1 : List (Nat × Nat) := [
   (60, 120),
   (12, 60),
   (24, 84),
-  (3, 24),
-  (6, 60),
+  (6, 36),
+  (12, 60),
   (24, 84),
   (36, 120),
   (72, 144),
   (3, 12),
   (6, 24),
   (6, 36),
-  (36, 84),
-  (3, 12),
+  (60, 120),
+  (6, 36),
   (72, 144),
   (12, 60),
   (6, 36),
@@ -1619,32 +1638,41 @@ def criminalBoundsChunk_1 : List (Nat × Nat) := [
   (24, 84),
   (3, 6),
   (1, 3),
-  (36, 120),
-  (36, 120),
-  (36, 120),
   (60, 144),
+  (60, 144),
+  (84, 180),
+  (84, 180),
   (12, 36),
   (24, 84),
-  (36, 120),
   (6, 36),
   (12, 60),
   (3, 24),
   (6, 36),
-  (36, 120),
-  (60, 144),
-  (84, 216),
-  (24, 84),
-  (36, 120),
+  (6, 36),
+  (60, 120),
+  (84, 144),
   (84, 180),
-  (12, 60),
-  (24, 84),
-  (24, 84),
+  (108, 216),
+  (84, 144),
+  (96, 180),
   (36, 120),
+  (24, 108),
+  (36, 120),
+  (108, 216),
+  (36, 84),
+  (48, 120),
+  (72, 144),
+  (96, 180),
+  (24, 108),
   (12, 60),
+  (36, 120),
   (24, 84),
-  (6, 24),
-  (3, 12),
-  (1, 12),
+  (6, 36),
+  (96, 180),
+  (6, 36),
+  (3, 36),
+  (6, 36),
+  (6, 36),
   (3, 12),
   (3, 24),
   (6, 36),
@@ -1652,6 +1680,7 @@ def criminalBoundsChunk_1 : List (Nat × Nat) := [
   (6, 36),
   (1, 6),
   (3, 24),
+  (6, 36),
   (12, 60),
   (3, 36),
   (6, 36),
@@ -1682,8 +1711,12 @@ def criminalBoundsChunk_1 : List (Nat × Nat) := [
   (24, 84),
   (24, 84),
   (12, 60),
+  (24, 84),
+  (24, 84),
+  (24, 84),
   (12, 60),
   (3, 24),
+  (6, 36),
   (6, 36),
   (12, 60),
   (24, 84),
@@ -1693,7 +1726,12 @@ def criminalBoundsChunk_1 : List (Nat × Nat) := [
   (12, 60),
   (6, 36),
   (12, 60),
-  (12, 60),
+  (12, 60)
+]
+
+theorem criminal_bounds_chunk_1_valid : criminalBoundsChunk_1.all boundsValid = true := by decide
+
+def criminalBoundsChunk_2 : List (Nat × Nat) := [
   (3, 12),
   (6, 24),
   (3, 12),
@@ -1705,14 +1743,10 @@ def criminalBoundsChunk_1 : List (Nat × Nat) := [
   (12, 60),
   (24, 84),
   (3, 24),
+  (12, 36),
   (6, 24),
   (3, 36),
-  (3, 12)
-]
-
-theorem criminal_bounds_chunk_1_valid : criminalBoundsChunk_1.all boundsValid = true := by decide
-
-def criminalBoundsChunk_2 : List (Nat × Nat) := [
+  (3, 12),
   (6, 36),
   (12, 60),
   (12, 60),
@@ -1722,7 +1756,6 @@ def criminalBoundsChunk_2 : List (Nat × Nat) := [
   (6, 36),
   (12, 60),
   (6, 60),
-  (3, 12),
   (3, 24),
   (1, 12),
   (1, 12),
@@ -1743,7 +1776,7 @@ def criminalBoundsChunk_2 : List (Nat × Nat) := [
   (3, 24),
   (3, 24),
   (3, 12),
-  (24, 84),
+  (36, 120),
   (24, 84),
   (24, 84),
   (24, 84),
@@ -1758,6 +1791,7 @@ def criminalBoundsChunk_2 : List (Nat × Nat) := [
   (3, 12),
   (6, 36),
   (12, 60),
+  (3, 24),
   (3, 24),
   (24, 84),
   (3, 24),
@@ -1772,6 +1806,7 @@ def criminalBoundsChunk_2 : List (Nat × Nat) := [
   (24, 84),
   (36, 120),
   (6, 36),
+  (24, 84),
   (12, 60),
   (24, 84),
   (24, 84),
@@ -1786,7 +1821,8 @@ def criminalBoundsChunk_2 : List (Nat × Nat) := [
   (3, 24),
   (6, 36),
   (12, 60),
-  (3, 24),
+  (6, 24),
+  (12, 60),
   (6, 36),
   (12, 60),
   (3, 24),
@@ -1794,6 +1830,7 @@ def criminalBoundsChunk_2 : List (Nat × Nat) := [
   (36, 120),
   (3, 36),
   (12, 60),
+  (24, 84),
   (24, 84),
   (36, 120),
   (24, 84),
@@ -1808,6 +1845,8 @@ def criminalBoundsChunk_2 : List (Nat × Nat) := [
   (24, 84),
   (12, 60),
   (24, 84),
+  (12, 60),
+  (24, 84),
   (3, 24),
   (3, 12),
   (12, 36),
@@ -1822,6 +1861,8 @@ def criminalBoundsChunk_2 : List (Nat × Nat) := [
   (3, 12),
   (24, 84),
   (12, 60),
+  (6, 36),
+  (24, 84),
   (12, 36),
   (6, 24),
   (12, 36),
@@ -1831,55 +1872,73 @@ def criminalBoundsChunk_2 : List (Nat × Nat) := [
   (24, 84),
   (36, 120),
   (60, 144),
+  (12, 60),
+  (24, 84),
+  (24, 84),
   (3, 12),
   (6, 36),
   (3, 12),
   (6, 36),
   (3, 12),
   (6, 60),
-  (6, 24),
-  (1, 6),
-  (6, 36),
-  (36, 120),
-  (60, 144),
-  (84, 180),
-  (6, 36),
-  (24, 84),
-  (3, 36),
-  (6, 36),
-  (3, 36),
-  (6, 60),
-  (6, 36),
-  (12, 60),
-  (24, 84),
-  (3, 36),
-  (6, 60),
-  (24, 84),
-  (12, 60),
-  (12, 60),
-  (24, 84),
-  (12, 60),
-  (6, 36),
-  (3, 24),
-  (12, 60),
-  (36, 120)
+  (6, 36)
 ]
 
 theorem criminal_bounds_chunk_2_valid : criminalBoundsChunk_2.all boundsValid = true := by decide
 
 def criminalBoundsChunk_3 : List (Nat × Nat) := [
+  (12, 60),
+  (24, 84),
+  (6, 36),
+  (24, 84),
+  (60, 144),
+  (36, 120),
+  (84, 180),
+  (12, 60),
+  (24, 84),
+  (6, 36),
+  (6, 36),
+  (36, 120),
+  (60, 144),
+  (84, 180),
+  (6, 36),
+  (24, 84),
+  (3, 36),
+  (12, 60),
+  (6, 36),
+  (3, 36),
+  (6, 60),
+  (6, 36),
+  (12, 60),
+  (24, 84),
+  (3, 36),
+  (6, 60),
+  (24, 84),
+  (12, 60),
+  (12, 60),
+  (24, 84),
+  (12, 60),
+  (6, 36),
+  (3, 24),
+  (12, 60),
+  (36, 120),
   (3, 36),
   (12, 60),
   (6, 36),
   (12, 60),
   (3, 24),
+  (12, 60),
   (3, 12),
   (6, 24),
   (12, 36),
   (3, 12),
-  (12, 60),
   (24, 84),
-  (3, 36),
+  (36, 120),
+  (60, 144),
+  (60, 144),
+  (12, 60),
+  (36, 120),
+  (12, 60),
   (3, 24),
   (3, 24),
   (1, 12),
@@ -1908,6 +1967,7 @@ def criminalBoundsChunk_3 : List (Nat × Nat) := [
   (84, 180),
   (84, 180),
   (60, 120),
+  (12, 60),
   (36, 120),
   (24, 84),
   (12, 36),
@@ -1941,6 +2001,7 @@ def criminalBoundsChunk_3 : List (Nat × Nat) := [
   (12, 60),
   (24, 84),
   (36, 120),
+  (2, 18),
   (24, 84),
   (60, 120),
   (24, 84),
@@ -1975,7 +2036,12 @@ def criminalBoundsChunk_3 : List (Nat × Nat) := [
   (24, 84),
   (6, 36),
   (6, 36),
-  (3, 24),
+  (3, 24)
+]
+
+theorem criminal_bounds_chunk_3_valid : criminalBoundsChunk_3.all boundsValid = true := by decide
+
+def criminalBoundsChunk_4 : List (Nat × Nat) := [
   (12, 60),
   (60, 144),
   (6, 60),
@@ -2017,12 +2083,7 @@ def criminalBoundsChunk_3 : List (Nat × Nat) := [
   (1, 12),
   (6, 60),
   (6, 36),
-  (84, 180)
-]
-
-theorem criminal_bounds_chunk_3_valid : criminalBoundsChunk_3.all boundsValid = true := by decide
-
-def criminalBoundsChunk_4 : List (Nat × Nat) := [
+  (84, 180),
   (84, 144),
   (96, 180),
   (36, 120),
@@ -2082,13 +2143,13 @@ def criminalBoundsChunk_4 : List (Nat × Nat) := [
 
 theorem criminal_bounds_chunk_4_valid : criminalBoundsChunk_4.all boundsValid = true := by decide
 
-/-- Lista agregată a tuturor celor 655 pedepse cu închisoarea din corpusul activ. -/
+/-- Lista agregată a tuturor celor 697 pedepse cu închisoarea din corpusul activ. -/
 def allActiveCriminalBounds : List (Nat × Nat) :=
   criminalBoundsChunk_0 ++ criminalBoundsChunk_1 ++ criminalBoundsChunk_2 ++ criminalBoundsChunk_3 ++ criminalBoundsChunk_4
 
-/-- **Teoremă pe întreg corpusul**: absolut toate cele 655 pedepse cu închisoarea
-    extrase din cele 1042 acte active satisfac `0 < minMonths ≤ maxMonths`. -/
-theorem whole_corpus_all_655_criminal_penalties_valid :
+/-- **Teoremă pe întreg corpusul**: absolut toate cele 697 pedepse cu închisoarea
+    extrase din cele 1039 acte active satisfac `0 < minMonths ≤ maxMonths`. -/
+theorem whole_corpus_all_697_criminal_penalties_valid :
     allActiveCriminalBounds.all boundsValid = true := by
   unfold allActiveCriminalBounds
   simp only [List.all_append, Bool.and_eq_true, criminal_bounds_chunk_0_valid, criminal_bounds_chunk_1_valid, criminal_bounds_chunk_2_valid, criminal_bounds_chunk_3_valid, criminal_bounds_chunk_4_valid, and_self]
@@ -2136,7 +2197,7 @@ def verifiedDivergentModificationPairs : List (BillPatch × BillPatch) := [
   ({ billSlug := "b544-2026", billId := "B544/2026", sourceEid := "art-i/pct-13", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_19" }, { billSlug := "plx-353-2026", billId := "Pl-x 353/2026", sourceEid := "art-unic/pct-17", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_19" }),
   ({ billSlug := "b544-2026", billId := "B544/2026", sourceEid := "art-i/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_4" }, { billSlug := "plx-353-2026", billId := "Pl-x 353/2026", sourceEid := "art-unic/pct-3", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_4" }),
   ({ billSlug := "b544-2026", billId := "B544/2026", sourceEid := "art-i/pct-3", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_5" }, { billSlug := "plx-353-2026", billId := "Pl-x 353/2026", sourceEid := "art-unic/pct-4", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_5" }),
-  ({ billSlug := "plx-259-2026", billId := "Pl-x 259/2026", sourceEid := "art-i/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_8" }, { billSlug := "plx-353-2026", billId := "Pl-x 353/2026", sourceEid := "art-unic/pct-7", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_8" }),
+  ({ billSlug := "b544-2026", billId := "B544/2026", sourceEid := "art-i/pct-3", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_5" }, { billSlug := "plx-353-2026", billId := "Pl-x 353/2026", sourceEid := "art-unic/pct-4", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_5" }),
   ({ billSlug := "b544-2026", billId := "B544/2026", sourceEid := "art-i/pct-4", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_9" }, { billSlug := "plx-353-2026", billId := "Pl-x 353/2026", sourceEid := "art-unic/pct-8", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_9" }),
   ({ billSlug := "plx-321-2024", billId := "PL-x 321/2024", sourceEid := "art-i", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2023/198", dstEid := "art_108" }, { billSlug := "plx-757-2026", billId := "Pl-x 757/2026", sourceEid := "art-unic", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2023/198", dstEid := "art_108" }),
   ({ billSlug := "plx-596-2026", billId := "PL-x 596/2026", sourceEid := "art-i", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2023/198", dstEid := "art_108-1" }, { billSlug := "plx-768-2026", billId := "Pl-x 768/2026", sourceEid := "art-ii", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2023/198", dstEid := "art_108-1" }),

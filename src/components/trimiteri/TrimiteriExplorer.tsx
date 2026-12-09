@@ -1,6 +1,6 @@
 'use client';
 
-// Explorator interactiv pentru constatările VERIFICATE MANUAL publicate pe /trimiteri:
+// Explorator interactiv pentru constatările VERIFICATE CAZ CU CAZ publicate pe /trimiteri:
 //   1. Legislație consolidată: strict TP-urile verificate pe textul actelor (audit stratificat + vitrină)
 //   2. Proiecte în Parlament: strict TP-urile verificate vizual pe PDF-urile oficiale
 //   3. Auto-referințe: strict cele 2 articole confirmate pe textele originale din Monitorul Oficial
@@ -187,7 +187,7 @@ export default function TrimiteriExplorer({
       <div className="border-b border-line bg-sunken/50 px-2 sm:px-4">
         <div
           role="tablist"
-          aria-label="Categorii de constatări verificate manual"
+          aria-label="Categorii de constatări verificate caz cu caz"
           className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <button
@@ -274,7 +274,7 @@ export default function TrimiteriExplorer({
           <div className="relative flex-1">
             <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
             <label htmlFor="trimiteri-search" className="sr-only">
-              Caută printre constatările verificate manual
+              Caută printre constatările verificate caz cu caz
             </label>
             <input
               id="trimiteri-search"
@@ -427,7 +427,7 @@ export default function TrimiteriExplorer({
         )}
       </div>
 
-      {/* ─── Panou 1: Legislație verificată manual ─── */}
+      {/* ─── Panou 1: Legislație verificată caz cu caz ─── */}
       {tab === 'broken' && (
         <div role="tabpanel" aria-labelledby="tab-broken">
           {filteredBroken.length === 0 ? (
@@ -696,7 +696,7 @@ export default function TrimiteriExplorer({
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-sunken/40 px-4 py-3 text-xs sm:px-5">
         <span className="tabular-nums text-muted">
           Afișate {activeListLen === 0 ? 0 : sliceStart + 1}–{Math.min(sliceStart + PAGE_SIZE, activeListLen)} din{' '}
-          {nr(activeListLen)} constatări verificate manual
+          {nr(activeListLen)} constatări verificate caz cu caz
         </span>
 
         {totalPages > 1 && (

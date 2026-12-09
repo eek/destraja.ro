@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const ACTE_DIR = path.join(ROOT, '.cache/acte');
+import { ACTE_DIR } from './paths.mjs';
 
 test('openStore reads meta, verifies blobs, loads doc units, and closes cleanly', () => {
   const store = openStore(ACTE_DIR, { verify: true });
@@ -26,12 +26,18 @@ test('openStore reads meta, verifies blobs, loads doc units, and closes cleanly'
     assert.ok(us.length > 500);
     assert.ok(us.some((u) => u.id === 'art-1' && Array.isArray(u.unit.blocks)));
 
-    // Codul penal (cod-penal-2009, id 109855) has published text only -> fallback works
-    const cp = store.meta.prepare("SELECT id FROM acts WHERE slug = 'cod-penal-2009'").get();
-    const cpLatest = store.latestDoc(cp.id);
-    assert.ok(cpLatest);
-    assert.equal(cpLatest.source, 'published');
-    assert.ok(store.units(cpLatest.doc).length > 400);
+    // Un act doar cu textul publicat (fără formă consolidată) -> fallback la textul publicat. Ales din date, nu fixat:
+    // Codul penal avea doar textul publicat în gen-40 și a primit formă consolidată în gen-43.
+    const pub = store.meta
+      .prepare(
+        "SELECT a.id FROM acts a WHERE EXISTS (SELECT 1 FROM texts t WHERE t.act_id = a.id AND t.doc IS NOT NULL AND t.units > 20) AND NOT EXISTS (SELECT 1 FROM versions v WHERE v.act_id = a.id AND v.doc IS NOT NULL) LIMIT 1",
+      )
+      .get();
+    assert.ok(pub);
+    const pubLatest = store.latestDoc(pub.id);
+    assert.ok(pubLatest);
+    assert.equal(pubLatest.source, "published");
+    assert.ok(store.units(pubLatest.doc).length > 0);
 
     // Nonexistent hash throws clearly
     assert.throws(() => store.blob('0'.repeat(64)), /not in blob_index/);

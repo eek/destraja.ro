@@ -103,7 +103,8 @@ const REPORTS_LOCK = path.join(ROOT, 'ops', 'reports.lock');
 // Ediția de e-mail oprită pe drum (straja-digest.mjs): ziua ei și ce cuprindea.
 const DIGEST_PENDING = path.join(DATA, 'digests', 'pending.json');
 // Ce intră în commit-ul zilei, și ziua datelor rămase necomise la o rulare trecută.
-const COMMIT_PATHS = ['data', 'public/docs', 'public/email'];
+// lean/…/Generated: faptele Lean pe care motorul de trimiteri le regenerează din arhiva actelor.
+const COMMIT_PATHS = ["data", "public/docs", "public/email", "lean/StrajaLegi/StrajaLegi/Generated"];
 const COMMIT_PENDING = path.join(ROOT, '.cache', 'commit-pending');
 const COMMIT_TRIES = 4;
 const COMMIT_WAIT_MS = 10 * 60_000;
@@ -682,9 +683,10 @@ async function main() {
     if (!args.has('--skip-trimiteri')) {
       // Verificare deterministă zilnică (0 tokene LLM): linter proiecte, conflicte concurente, Akoma Ntoso 3.0 XML,
       // verificare formală Lean 4, coadă de triaj PDF (.cache/trimiteri/trimiteri-daily-queue.md) și data/trimiteri.json.
-      const trimiteri = await step('Trimiteri și conflicte legislative', 'node', ['scripts/straja-trimiteri-daily.mjs'], { timeoutMs: 900_000 });
+      const trimiteri = await step('Trimiteri și conflicte legislative', 'node', ['scripts/straja-trimiteri-daily.mjs'], { timeoutMs: 2_400_000 });
       const tr = trimiteri.tail.match(/✅ trimiteri: (\{.*\})/);
       if (!trimiteri.ok) fail('verificarea trimiterilor legislative a eșuat');
+      else if (/⚠️ trimiteri: (.*)/.test(trimiteri.tail)) fail(`trimiteri: ${trimiteri.tail.match(/⚠️ trimiteri: (.*)/)[1]}`);
       else if (tr) {
         const t = JSON.parse(tr[1]);
         if (t.new_conflicts) summary.push(`${t.new_conflicts} conflicte noi de verificat pe PDF`);

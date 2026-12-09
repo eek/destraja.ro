@@ -23,8 +23,9 @@
 //    termen zilnic, cele cu risc moderat la 3 zile, restul o dată pe săptămână; cel mult 16 proiecte pe zi
 // 5. datele de contact oficiale ale parlamentarilor (straja-mps): în fiecare zi inițiatorii noi, apoi cel mult 15 fișe
 //    de deputați mai vechi de 3 săptămâni, în pauza comună a cdep.ro
-// 6. textul articolelor pomenite pe paginile proiectelor (straja-citari → data/citari), apoi rapoartele cititorilor din
-//    D1 (straja-reports)
+// 6. textul articolelor pomenite pe paginile proiectelor (straja-citari → data/citari), motorul zilnic de trimiteri și
+//    conflicte legislative + Akoma Ntoso + Lean 4 (straja-trimiteri-daily → .cache/trimiteri + data/trimiteri.json),
+//    apoi rapoartele cititorilor din D1 (straja-reports)
 // 7. memoriile .docx pentru proiectele noi sau corectate (straja-docx <slug>…)
 // 8. Monitorul Oficial: publicarea legilor proiectelor noastre și cifrele de pe /monitorul-oficial, din setul de date
 //    ~/work/monitorul-oficial (straja-mo, fără rețea; fără setul de date pasul lipsește); apoi copiile documentelor
@@ -73,6 +74,7 @@
 //   --skip-mps    fără datele de contact ale parlamentarilor
 //   --skip-pairwise  fără comparația pe perechi, chiar dacă există .cache/pairwise-on
 //   --skip-oug-backfill  fără recuperarea ordonanțelor vechi (cele noi se analizează oricum)
+//   --skip-trimiteri  fără motorul zilnic de trimiteri/conflicte legislative + Lean 4
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -101,7 +103,8 @@ const REPORTS_LOCK = path.join(ROOT, 'ops', 'reports.lock');
 // Ediția de e-mail oprită pe drum (straja-digest.mjs): ziua ei și ce cuprindea.
 const DIGEST_PENDING = path.join(DATA, 'digests', 'pending.json');
 // Ce intră în commit-ul zilei, și ziua datelor rămase necomise la o rulare trecută.
-const COMMIT_PATHS = ['data', 'public/docs', 'public/email'];
+// lean/…/Generated: faptele Lean pe care motorul de trimiteri le regenerează din arhiva actelor.
+const COMMIT_PATHS = ["data", "public/docs", "public/email", "lean/StrajaLegi/StrajaLegi/Generated"];
 const COMMIT_PENDING = path.join(ROOT, '.cache', 'commit-pending');
 const COMMIT_TRIES = 4;
 const COMMIT_WAIT_MS = 10 * 60_000;
@@ -676,6 +679,23 @@ async function main() {
     // ce strică”, din care vin trimiterile. Răspunsurile de la destraja.ro/acte stau 7 zile în cache.
     const citari = await step('Textul articolelor pomenite', 'node', ['scripts/straja-citari.mjs'], { timeoutMs: 2_700_000 });
     if (!citari.ok) fail('textul articolelor pomenite a eșuat');
+
+    if (!args.has('--skip-trimiteri')) {
+      // Verificare deterministă zilnică (0 tokene LLM): linter proiecte, conflicte concurente, Akoma Ntoso 3.0 XML,
+      // verificare formală Lean 4, coadă de triaj PDF (.cache/trimiteri/trimiteri-daily-queue.md) și data/trimiteri.json.
+      const trimiteri = await step('Trimiteri și conflicte legislative', 'node', ['scripts/straja-trimiteri-daily.mjs'], { timeoutMs: 2_400_000 });
+      const tr = trimiteri.tail.match(/✅ trimiteri: (\{.*\})/);
+      if (!trimiteri.ok) fail('verificarea trimiterilor legislative a eșuat');
+      else if (/⚠️ trimiteri: (.*)/.test(trimiteri.tail)) fail(`trimiteri: ${trimiteri.tail.match(/⚠️ trimiteri: (.*)/)[1]}`);
+      else if (tr) {
+        const t = JSON.parse(tr[1]);
+        if (t.new_conflicts) summary.push(`${t.new_conflicts} conflicte noi de verificat pe PDF`);
+        if (t.new_bills) summary.push(`${t.new_bills} semnalări noi în proiecte`);
+        log(
+          `Trimiteri: ${t.bills} semnalări proiecte (${t.unverified_bills} de triat, ${t.new_bills} noi azi), ${t.conflicts} conflicte (${t.unverified_conflicts} de triat, ${t.new_conflicts} noi azi), Lean ${t.lean_ok ? 'OK' : 'omis'}`,
+        );
+      }
+    }
 
     // Rezultatele pe e-mail pleacă după publicare, ca pagina să le arate deja.
     // Jurnalul complet de pe /noutati: câte un rând în română pentru fiecare schimbare nouă din cod (Gemini).

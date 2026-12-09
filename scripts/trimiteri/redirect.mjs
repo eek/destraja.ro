@@ -1,0 +1,615 @@
+// Detectarea clauzelor de redirecționare („trimiterile la Legea X se consideră a fi făcute la ...”),
+// identificarea actului și datei care au produs ruptura (blame tracing), și detectarea trimiterilor
+// introduse DUPĂ ruptură (inserted-after-break).
+
+import { register } from 'node:module';
+import { parseDocument, checkUnitPath } from './doc.mjs';
+import { findActMentions, sentenceBounds } from './resolver.mjs';
+
+register('../lib/ts-resolve.mjs', import.meta.url);
+const { findRefs, refIds } = await import('../../src/lib/citari.ts');
+
+// Verbe și formule românești folosite în clauzele de redirecționare legislativă.
+const REDIRECT_TRIGGER_RE = /(?:trimiter(?:e|i|ile|ea|ilor)|referir(?:e|i|ile|ea|ilor)|ori\s+de\s+c[âa]te\s+ori)/iu;
+const REDIRECT_EFFECT_RE =
+  /(?:se\s+(?:v(?:a|or)\s+)?consider[aă]\s+(?:a\s+fi\s+)?(?:f[ăa]cut[ăe]|efectuat[ăe]|referiri|trimiteri)|se\s+(?:v(?:a|or)\s+)?[îi]n[țţ]eleg(?:e)?\s+ca\s+fiind\s+(?:f[ăa]cut[ăe]|efectuat[ăe])|se\s+(?:v(?:a|or)\s+)?socot(?:i|esc|e[șş]te)\s+(?:a\s+fi\s+)?f[ăa]cut[ăe]|se\s+(?:v(?:a|or)\s+)?interpret(?:a|eaz[ăa])\s+ca\s+(?:fiind\s+)?(?:trimiteri|referiri|o\s+trimitere|o\s+referire)|v(?:a|or)\s+fi\s+considerat[ăe]\s+(?:trimiteri|referiri|o\s+trimitere|o\s+referire)|se\s+(?:v(?:a|or)\s+)?[îi]nlocui(?:esc|e[șş]te)?\s+cu\s+(?:trimiteri|referiri|prevederi|dispozi)|se\s+(?:v(?:a|or)\s+)?substitui(?:e)?\s+cu|se\s+face\s+la\s+art\.)/iu;
+const BLANKET_REPEALED_RE =
+  /(?:actel(?:e|or)\s+normative\s+abrogate|actul(?:ui)?\s+normativ\s+abrogat|legil(?:e|or)\s+abrogate|ordonan[țţ]el(?:e|or)\s+abrogate|prevederil(?:e|or)\s+abrogate|dispozi[țţ]iil(?:e|or)\s+abrogate|actel(?:e|or)\s+normative\s+prev[ăa]zute\s+la\s+art)/iu;
+
+/**
+ * Caută clauze de redirecționare în actul/actele care au abrogat un act țintă (`status = 'abrogat'`).
+ * Întoarce un obiect cu `findRedirect(targetAct)` (cu cache pe `targetAct.id`).
+ */
+export function createRedirectFinder(store, actIndex, getParsedDoc) {
+  const cache = new Map();
+  const qTotalRepealers = store.meta.prepare(
+    `SELECT DISTINCT from_id FROM relations
+     WHERE to_id = ? AND effect = 'abroga' AND scope = 'total'`,
+  );
+
+  function candidateRepealers(targetAct) {
+    const ids = new Set();
+    const eff = actIndex.effectiveStatusOf(targetAct);
+    if (eff?.by) ids.add(eff.by);
+    if (targetAct.status_by) ids.add(targetAct.status_by);
+
+    const peer = actIndex.codeBodyByWrapper.get(targetAct.id) ?? actIndex.wrapperByCodeBody.get(targetAct.id);
+    for (const tid of [targetAct.id, peer?.id].filter(Boolean)) {
+      for (const r of qTotalRepealers.all(tid)) ids.add(r.from_id);
+    }
+
+    const acts = [];
+    const seen = new Set();
+    for (const id of ids) {
+      const a = actIndex.getAct(id);
+      if (!a) continue;
+      // Verificăm atât actul în sine cât și corpul codului (dacă abrogatorul e wrapper, ex. lege-227-2015 → cod-fiscal-2015)
+      for (const cand of [actIndex.textTargetOf(a), a]) {
+        if (cand && !seen.has(cand.id)) {
+          seen.add(cand.id);
+          acts.push(cand);
+        }
+      }
+    }
+    return acts;
+  }
+
+  function scanRepealerForTarget(repealerAct, targetAct) {
+    const parsed = getParsedDoc(repealerAct.id);
+    if (!parsed) return { whole: null, scoped: [] };
+
+    let wholeExplicit = null;
+    let blanketHit = null;
+    const scoped = [];
+    const unitsToScan = [...parsed.mainUnits, ...parsed.annexes.flatMap((ax) => ax.units)];
+
+    for (const u of unitsToScan) {
+      const full = u.parsed.fullText;
+      if (!REDIRECT_TRIGGER_RE.test(full) || !REDIRECT_EFFECT_RE.test(full)) continue;
+
+      for (const line of full.split('\n')) {
+        if (!REDIRECT_TRIGGER_RE.test(line) || !REDIRECT_EFFECT_RE.test(line)) continue;
+        const mEff = REDIRECT_EFFECT_RE.exec(line);
+        const sent = mEff ? sentenceBounds(line, mEff.index, mEff.index + mEff[0].length).text : line.trim();
+        const mSentEff = REDIRECT_EFFECT_RE.exec(sent);
+        if (!REDIRECT_TRIGGER_RE.test(sent) || !mSentEff) continue;
+
+        const beforeEff = sent.slice(0, mSentEff.index);
+        const mentionsBefore = findActMentions(beforeEff, actIndex);
+        const targetMention = mentionsBefore.find((m) => m.status === 'resolved' && actIndex.isSameAct(m.act, targetAct));
+
+        // Pattern A: propoziția numește explicit actul abrogat ÎNAINTE de verbul de redirecționare
+        if (targetMention) {
+          // Verificăm dacă redirecționarea e limitată doar la anumite articole („Orice trimitere la art. 36-42 din Legea nr. 46/2008...”)
+          const preTarget = beforeEff.slice(0, targetMention.start);
+          const preRefs = findRefs(preTarget);
+          const attachedUnitIds = [];
+          for (const rr of preRefs) {
+            const between = preTarget.slice(rr.end);
+            if (/^\s*(?:din|al|ale)\s+$/iu.test(between) || preTarget.length - rr.end < 40) {
+              const ids = refIds(rr);
+              attachedUnitIds.push(...ids);
+              // Expandăm și intervale numerice de articole („art. 36-42”) pe care `citari.ts` nu le expandează
+              const mStart = ids.length ? /^art-(\d+)$/.exec(ids[0]) : null;
+              const mRange = /^\s*[-–]\s*(\d{1,4})\b/.exec(between);
+              if (mStart && mRange) {
+                const a = Number(mStart[1]);
+                const b = Number(mRange[1]);
+                if (b > a && b - a <= 50) {
+                  for (let k = a; k <= b; k++) attachedUnitIds.push(`art-${k}`);
+                }
+              }
+            }
+          }
+          const isUnitScoped = attachedUnitIds.length > 0 && /trimitere\s+la\s+art\./iu.test(preTarget);
+          const hitObj = {
+            found: true,
+            kind: isUnitScoped ? 'unit_scoped' : 'explicit',
+            act_id: repealerAct.id,
+            act_slug: repealerAct.slug,
+            act_cite: actIndex.adoptingActOf(repealerAct)?.cite ?? repealerAct.cite,
+            unit_id: u.id,
+            unit_label: u.label,
+            quote: sent.slice(0, 600),
+            ...(isUnitScoped ? { scoped_units: [...new Set(attachedUnitIds)] } : {}),
+          };
+          if (isUnitScoped) {
+            scoped.push(hitObj);
+          } else if (!wholeExplicit) {
+            wholeExplicit = hitObj;
+          }
+          continue;
+        }
+
+        // Pattern B: clauză generală pentru actele abrogate de același act („actele normative abrogate potrivit art. X...”)
+        if (!blanketHit && !/se\s+face\s+la\s+art\./iu.test(mSentEff[0]) && BLANKET_REPEALED_RE.test(beforeEff)) {
+          blanketHit = {
+            found: true,
+            kind: 'blanket',
+            act_id: repealerAct.id,
+            act_slug: repealerAct.slug,
+            act_cite: actIndex.adoptingActOf(repealerAct)?.cite ?? repealerAct.cite,
+            unit_id: u.id,
+            unit_label: u.label,
+            quote: sent.slice(0, 600),
+          };
+        }
+      }
+    }
+    return { whole: wholeExplicit ?? blanketHit, scoped };
+  }
+
+  function findRedirect(targetAct, unitId = null) {
+    if (!targetAct) return null;
+    let rec = cache.get(targetAct.id);
+    if (rec === undefined) {
+      const candidates = candidateRepealers(targetAct);
+      let whole = null;
+      const scoped = [];
+      for (const rep of candidates) {
+        const res = scanRepealerForTarget(rep, targetAct);
+        if (res.scoped.length) scoped.push(...res.scoped);
+        if (res.whole?.kind === 'explicit' && whole?.kind !== 'explicit') {
+          whole = res.whole;
+        } else if (res.whole && !whole) {
+          whole = res.whole;
+        }
+      }
+      rec = { whole, scoped };
+      cache.set(targetAct.id, rec);
+    }
+    if (rec.whole) return rec.whole;
+    if (unitId && rec.scoped.length) {
+      const topUnit = unitId.split('/')[0];
+      const match = rec.scoped.find((s) => s.scoped_units.includes(unitId) || s.scoped_units.includes(topUnit));
+      if (match) return match;
+    }
+    return null;
+  }
+
+  return { findRedirect };
+}
+
+// ─── Blame tracing & Inserted-after-break ────────────────────────────────────────────────────────────────────────
+
+export function createBlameTracer(store, actIndex) {
+  const qActRepealRel = store.meta.prepare(
+    `SELECT from_id, published_on, effective_on, confidence
+     FROM relations
+     WHERE to_id = ? AND effect = 'abroga' AND scope = 'total'
+     ORDER BY CASE confidence WHEN 'confirmed' THEN 0 WHEN 'single' THEN 1 ELSE 2 END,
+              coalesce(effective_on, published_on) ASC
+     LIMIT 1`,
+  );
+  const qUnitRepealRels = store.meta.prepare(
+    `SELECT from_id, units, units_raw, published_on, effective_on, confidence
+     FROM relations
+     WHERE to_id = ? AND effect = 'abroga' AND units IS NOT NULL
+     ORDER BY CASE confidence WHEN 'confirmed' THEN 0 WHEN 'single' THEN 1 ELSE 2 END,
+              coalesce(effective_on, published_on) DESC`,
+  );
+  const qVersionsAsc = store.meta.prepare(
+    `SELECT form_id, seq, valid_from, integrated, doc
+     FROM versions
+     WHERE act_id = ? AND doc IS NOT NULL
+     ORDER BY seq ASC`,
+  );
+  const qPublishedTexts = store.meta.prepare(
+    `SELECT id, era, doc FROM texts WHERE act_id = ? ORDER BY era ASC, id ASC`,
+  );
+  const qVersionIncludes = store.meta.prepare(
+    `SELECT ord, amending_id, amending_cite, state, operations, effective
+     FROM version_includes
+     WHERE form_id = ?
+     ORDER BY ord ASC`,
+  );
+  const qRepublications = store.meta.prepare(
+    `SELECT era, mo_date FROM publications WHERE act_id = ? AND kind = 'republicare' ORDER BY era ASC`,
+  );
+
+  // Cache pe (actId, form_id) -> parsedDoc, mărginit pentru memorie, plus cache pe blame per țintă
+  const verDocCache = new Map();
+  const actBreakCache = new Map();
+  const unitBreakCache = new Map();
+  function parseBlobCached(docHash) {
+    if (verDocCache.has(docHash)) return verDocCache.get(docHash);
+    if (verDocCache.size > 200) verDocCache.clear();
+    const d = store.blob(docHash);
+    const pd = parseDocument(d, store.units(d));
+    verDocCache.set(docHash, pd);
+    return pd;
+  }
+
+  function actInfo(act) {
+    if (!act) return { broken_by_id: null, broken_by_slug: null, broken_by_cite: null };
+    const adopting = actIndex.adoptingActOf(act);
+    return {
+      broken_by_id: act.id,
+      broken_by_slug: act.slug,
+      broken_by_cite: adopting?.cite ?? act.cite,
+    };
+  }
+
+  const qTargetActivityAfter = store.meta.prepare(
+    `SELECT
+       (SELECT max(coalesce(r.effective_on, r.published_on)) FROM relations r
+        WHERE r.to_id = ? AND r.confidence = 'confirmed' AND r.effect IN ('modifica','completeaza','republica')) last_mod,
+       (SELECT max(v.valid_from) FROM versions v WHERE v.act_id = ?) last_ver`,
+  );
+  const qRepealerStruckDown = store.meta.prepare(
+    `SELECT from_id, effect, published_on FROM relations
+     WHERE to_id = ? AND effect IN ('ccr_admite','respinge') AND confidence = 'confirmed' LIMIT 1`,
+  );
+
+  /**
+   * Verifică dacă un act marcat `status = 'abrogat'` în `meta.sqlite` pare în realitate încă în vigoare
+   * (de ex. abrogare amânată ca OG 15/2002, OUG declarată neconstituțională ca OUG 43/2006 / Legea 94/1992,
+   * sau abrogare din 1989 anulată în 1990 ca Legea 2/1968).
+   */
+  function assessRepealValidity(targetAct, dataDate = '2026-11-27') {
+    const eff = actIndex.effectiveStatusOf(targetAct);
+    const statusFrom = eff?.from ?? targetAct.status_from;
+    const peer = actIndex.codeBodyByWrapper.get(targetAct.id) ?? actIndex.wrapperByCodeBody.get(targetAct.id);
+    const a1 = qTargetActivityAfter.get(targetAct.id, targetAct.id);
+    const a2 = peer ? qTargetActivityAfter.get(peer.id, peer.id) : null;
+    const lastMod = [a1?.last_mod, a2?.last_mod].filter(Boolean).sort().at(-1) ?? null;
+    const lastVer = [a1?.last_ver, a2?.last_ver].filter(Boolean).sort().at(-1) ?? null;
+    const lastActivity = [lastMod, lastVer].filter(Boolean).sort().at(-1) ?? null;
+
+    const cutoff3y = `${Number(dataDate.slice(0, 4)) - 3}${dataDate.slice(4)}`;
+    const oneYearAfter = statusFrom ? `${Number(statusFrom.slice(0, 4)) + 1}${statusFrom.slice(4)}` : null;
+
+    // 1. Actul abrogator a fost declarat neconstituțional (ccr_admite) sau respins de Parlament,
+    //    iar actul-țintă a continuat să fie modificat DUPĂ decizia CCR / respingere (nu e doar un cod cu o decizie CCR parțială ulterioară!).
+    const repealerId = eff?.by ?? targetAct.status_by;
+    const repealerAct = repealerId ? actIndex.getAct(repealerId) : null;
+    const struck = repealerId ? qRepealerStruckDown.get(repealerId) : null;
+    if (
+      struck &&
+      lastActivity &&
+      statusFrom &&
+      lastActivity > oneYearAfter &&
+      (struck.effect === 'respinge' ||
+        (repealerAct?.kind !== 'cod' && (!struck.published_on || lastActivity > struck.published_on)))
+    ) {
+      return {
+        suspect: true,
+        reason: `repealer_struck_down_${struck.effect}_and_amended_until_${lastActivity}`,
+        lastMod,
+        lastVer,
+        effectiveBrokenOn: null,
+      };
+    }
+
+    // 2. Actul are modificări confirmate sau forme consolidate recente (în ultimii 3 ani) LA PESTE 1 AN după status_from!
+    if (statusFrom && lastActivity && lastActivity > oneYearAfter && lastActivity >= cutoff3y) {
+      return {
+        suspect: true,
+        reason: `active_after_status_from_${statusFrom}_until_${lastActivity}`,
+        lastMod,
+        lastVer,
+        effectiveBrokenOn: null,
+      };
+    }
+
+    // 3. Altfel, actul este într-adevăr abrogat; dar dacă a mai primit versiuni/modificări după status_from
+    // (ex. Legea 196/2016 publicată în 2016 dar intrată în vigoare abia în 2024!), data efectivă a rupturii
+    // pentru `inserted_after_break` este cel puțin ultima activitate confirmată.
+    const effectiveBrokenOn = [statusFrom, lastMod, lastVer].filter(Boolean).sort().at(-1) ?? statusFrom;
+    return { suspect: false, reason: null, lastMod, lastVer, effectiveBrokenOn };
+  }
+
+  /** Urmărește actul și data care au abrogat un act întreg (cu cache pe targetAct.id). */
+  function traceActBreak(targetAct, dataDate = '2026-11-27') {
+    const cacheKey = `${targetAct.id}:${dataDate}`;
+    if (actBreakCache.has(cacheKey)) return actBreakCache.get(cacheKey);
+    const eff = actIndex.effectiveStatusOf(targetAct);
+    const peer = actIndex.codeBodyByWrapper.get(targetAct.id) ?? actIndex.wrapperByCodeBody.get(targetAct.id);
+    const rel = qActRepealRel.get(targetAct.id) ?? (peer ? qActRepealRel.get(peer.id) : null);
+
+    const byId = eff?.by ?? rel?.from_id ?? null;
+    const byAct = byId ? actIndex.getAct(byId) : null;
+    const rawBrokenOn =
+      rel?.effective_on ?? eff?.from ?? rel?.published_on ?? byAct?.in_force_from ?? byAct?.mo_date ?? null;
+    const validity = assessRepealValidity(targetAct, dataDate);
+    const effectiveBrokenOn = [rawBrokenOn, validity.effectiveBrokenOn].filter(Boolean).sort().at(-1) ?? rawBrokenOn;
+
+    const result = {
+      ...actInfo(byAct),
+      broken_on: rawBrokenOn,
+      effective_broken_on: effectiveBrokenOn,
+      repeal_suspect: validity.suspect,
+      repeal_suspect_reason: validity.reason,
+      blame_source: rel ? `relations:${rel.confidence ?? 'unknown'}` : 'acts.status_by',
+    };
+    actBreakCache.set(cacheKey, result);
+    return result;
+  }
+
+  /** Urmărește actul și data care au abrogat sau șters o unitate din `targetAct` (cu cache pe textAct.id + unitPath). */
+  function traceUnitBreak(targetAct, unitPath, checkResult) {
+    const textAct = actIndex.textTargetOf(targetAct);
+    const cacheKey = `${textAct.id}:${unitPath}`;
+    if (unitBreakCache.has(cacheKey)) return unitBreakCache.get(cacheKey);
+    if (unitBreakCache.size > 10000) unitBreakCache.clear();
+    const res = traceUnitBreakUncached(targetAct, textAct, unitPath, checkResult);
+    unitBreakCache.set(cacheKey, res);
+    return res;
+  }
+
+  function traceUnitBreakUncached(targetAct, textAct, unitPath, checkResult) {
+    const peer = actIndex.adoptingActOf(textAct) ?? actIndex.codeBodyByWrapper.get(targetAct.id);
+    const [topId, ...subParts] = unitPath.split('/');
+    const subPath = subParts.length ? subParts.join('/') : null;
+
+    // 1. Notele portalului atașate direct unității („(la DD-MM-YYYY, ... a fost abrogat de ... LEGEA nr. X)”)
+    const notes = checkResult?.notes ?? [];
+    if (notes.length) {
+      const abrogaNotes = notes.filter((n) => n.op === 'abroga');
+      // Potrivire exactă pe subPath, apoi pe prefix al lui subPath (părinte abrogat), apoi pe tot articolul (subPath == null)
+      const matched =
+        (subPath && abrogaNotes.find((n) => n.subPath === subPath)) ??
+        (subPath && abrogaNotes.find((n) => n.subPath && subPath.startsWith(`${n.subPath}/`))) ??
+        abrogaNotes.find((n) => !n.subPath) ??
+        null;
+      if (matched) {
+        const mentions = findActMentions(matched.text, actIndex).filter((m) => m.status === 'resolved');
+        // Ultima mențiune rezolvată dintr-o notă „a fost abrogat de ... din <ACT>” e actul abrogator
+        const byAct = mentions.at(-1)?.act ?? null;
+        return {
+          ...actInfo(byAct),
+          broken_on: matched.date,
+          blame_source: 'portal_unit_note',
+          blame_note: matched.text.slice(0, 320),
+        };
+      }
+    }
+
+    // 2. Tabelul `relations` (`effect = 'abroga'` cu lista `units`)
+    const rels = [
+      ...qUnitRepealRels.all(textAct.id),
+      ...(peer && peer.id !== textAct.id ? qUnitRepealRels.all(peer.id) : []),
+    ];
+    for (const r of rels) {
+      let arr;
+      try {
+        arr = JSON.parse(r.units);
+      } catch {
+        continue;
+      }
+      if (!Array.isArray(arr)) continue;
+      if (arr.includes(unitPath) || arr.includes(topId)) {
+        const byAct = actIndex.getAct(r.from_id);
+        return {
+          ...actInfo(byAct),
+          broken_on: r.effective_on ?? r.published_on ?? byAct?.in_force_from ?? byAct?.mo_date ?? null,
+          blame_source: `relations:${r.confidence ?? 'single'}`,
+        };
+      }
+    }
+
+    // 3. Căutare în istoricul versiunilor consolidate (`versions` + `version_includes`)
+    const versions = qVersionsAsc.all(textAct.id);
+    const repubs = qRepublications.all(textAct.id);
+    if (versions.length >= 2) {
+      // Căutare binară / scanare inversă: verificăm întâi cea mai veche versiune (sau textul publicat)
+      // ca să vedem dacă unitatea a existat vreodată.
+      const pubTexts = qPublishedTexts.all(textAct.id);
+      const firstDocHash = pubTexts[0]?.doc ?? versions[0].doc;
+      const firstStatus = checkUnitPath(parseBlobCached(firstDocHash), unitPath).status;
+
+      // Dacă a existat activă la început (sau într-o versiune intermediară), găsim prima versiune unde a dispărut/fost abrogată.
+      let breakVerIdx = -1;
+      if (firstStatus === 'ok') {
+        let lo = 0;
+        let hi = versions.length - 1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          const st = checkUnitPath(parseBlobCached(versions[mid].doc), unitPath).status;
+          if (st === 'ok') {
+            lo = mid + 1;
+          } else {
+            breakVerIdx = mid;
+            hi = mid - 1;
+          }
+        }
+      } else {
+        // Poate a fost introdusă mai târziu și apoi abrogată! Verificăm câteva puncte intermediare (până la 8).
+        const step = Math.max(1, Math.floor(versions.length / 8));
+        let okIdx = -1;
+        for (let i = versions.length - 2; i >= 0; i -= step) {
+          if (checkUnitPath(parseBlobCached(versions[i].doc), unitPath).status === 'ok') {
+            okIdx = i;
+            break;
+          }
+        }
+        if (okIdx >= 0) {
+          let lo = okIdx + 1;
+          let hi = versions.length - 1;
+          while (lo <= hi) {
+            const mid = (lo + hi) >> 1;
+            const st = checkUnitPath(parseBlobCached(versions[mid].doc), unitPath).status;
+            if (st === 'ok') lo = mid + 1;
+            else {
+              breakVerIdx = mid;
+              hi = mid - 1;
+            }
+          }
+        }
+      }
+
+      if (breakVerIdx >= 0) {
+        const bv = versions[breakVerIdx];
+        const prev = breakVerIdx > 0 ? versions[breakVerIdx - 1] : null;
+        const incNow = qVersionIncludes.all(bv.form_id);
+        const prevIds = new Set((prev ? qVersionIncludes.all(prev.form_id) : []).map((x) => x.amending_cite));
+        const added = incNow.filter((x) => !prevIds.has(x.amending_cite));
+        // Preferăm actul nou-inclus cu operații de abrogare/modificare, altfel ultimul act inclus în versiune
+        const pick =
+          added.find((x) => x.operations && /abrogat/i.test(x.operations)) ??
+          added[0] ??
+          incNow.at(-1) ??
+          null;
+        const byAct = pick?.amending_id ? actIndex.getAct(pick.amending_id) : null;
+        return {
+          broken_by_id: byAct?.id ?? pick?.amending_id ?? null,
+          broken_by_slug: byAct?.slug ?? null,
+          broken_by_cite: byAct ? (actIndex.adoptingActOf(byAct)?.cite ?? byAct.cite) : (pick?.amending_cite ?? null),
+          broken_on: bv.valid_from,
+          blame_source: 'version_diff',
+          ...(repubs.length ? { target_republished_on: repubs.at(-1).mo_date } : {}),
+        };
+      }
+
+      return {
+        broken_by_id: null,
+        broken_by_slug: null,
+        broken_by_cite: null,
+        broken_on: null,
+        blame_source: 'never_present_in_versions',
+        ...(repubs.length ? { target_republished_on: repubs.at(-1).mo_date } : {}),
+      };
+    }
+
+    return {
+      broken_by_id: null,
+      broken_by_slug: null,
+      broken_by_cite: null,
+      broken_on: null,
+      blame_source: 'untraced',
+      ...(repubs.length ? { target_republished_on: repubs.at(-1).mo_date } : {}),
+    };
+  }
+
+  /**
+   * Detectează dacă trimiterea stricată a fost introdusă DUPĂ ce ținta era deja moartă (`inserted_after_break`).
+   * Cazurile cele mai grave:
+   *  - `enacted_after_break`: actul sursă a fost adoptat/publicat după `brokenOn`;
+   *  - `amended_after_break`: actul sursă exista înainte de `brokenOn`, dar trimiterea nu era prezentă în
+   *    versiunea de dinainte de `brokenOn` și a fost inserată printr-o modificare ulterioară!
+   */
+  function checkInsertedAfterBreak({ sourceAct, sourceUnitId, sourceUnitNotes, targetAct, unitPath, brokenOn }) {
+    if (!brokenOn || !/^\d{4}-\d{2}-\d{2}$/.test(brokenOn)) {
+      return { inserted_after_break: false };
+    }
+
+    const srcBase = actIndex.adoptingActOf(sourceAct) ?? sourceAct;
+    const dates = [srcBase.act_date, srcBase.mo_date, sourceAct.act_date, sourceAct.mo_date].filter(
+      (d) => d && /^\d{4}-\d{2}-\d{2}$/.test(d),
+    );
+    const earliestEnacted = dates.sort()[0] ?? null;
+
+    // 1. Actul sursă însuși a fost adoptat și publicat DUPĂ data rupturii!
+    if (earliestEnacted && earliestEnacted > brokenOn) {
+      return {
+        inserted_after_break: true,
+        inserted_after_break_kind: 'enacted_after_break',
+        inserted_on: earliestEnacted,
+        inserted_by_id: sourceAct.id,
+        inserted_by_slug: sourceAct.slug,
+        inserted_by_cite: srcBase.cite,
+      };
+    }
+
+    // 2. Actul sursă a fost adoptat înainte de `brokenOn`: verificăm dacă trimiterea a apărut într-o versiune
+    // consolidată ulterioară lui `brokenOn`, absentă în ultima versiune de dinainte de `brokenOn`.
+    const textSrc = actIndex.textTargetOf(sourceAct);
+    const versions = qVersionsAsc.all(textSrc.id);
+    if (!versions.length) return { inserted_after_break: false };
+
+    // Găsim ultima versiune cu `valid_from <= brokenOn` (sau textul publicat dacă `earliestEnacted <= brokenOn`)
+    let preIdx = -1;
+    for (let i = 0; i < versions.length; i++) {
+      if (versions[i].valid_from && versions[i].valid_from <= brokenOn) preIdx = i;
+    }
+    const pubTexts = qPublishedTexts.all(textSrc.id);
+    const preDocHash =
+      preIdx >= 0 ? versions[preIdx].doc : earliestEnacted && earliestEnacted <= brokenOn ? pubTexts[0]?.doc : null;
+    if (!preDocHash) return { inserted_after_break: false };
+
+    // Construim un predicate conservator pentru prezența trimiterii în unitatea sursă
+    const isInternal = actIndex.isSameAct(sourceAct, targetAct);
+    const targetAdopting = actIndex.adoptingActOf(targetAct) ?? targetAct;
+    const refPresentInUnit = (parsedDoc) => {
+      const check = checkUnitPath(parsedDoc, sourceUnitId);
+      if (check.status === 'missing' || !check.text) return false;
+      const txt = check.text;
+      if (isInternal) {
+        const topNum = unitPath.split('/')[0].replace(/^(?:art|anexa)-/, '');
+        const esc = topNum.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp(`(?:art\\.?|articolul|anexa)\\s*(?:nr\\.?\\s*)?${esc}(?![\\d^])`, 'iu').test(txt);
+      }
+      // Extern: verificăm mențiunea actului țintă (număr/an sau nume de cod)
+      const mentions = findActMentions(txt, actIndex);
+      if (!mentions.some((m) => m.status === 'resolved' && actIndex.isSameAct(m.act, targetAdopting))) return false;
+      if (!unitPath) return true;
+      const topNum = unitPath.split('/')[0].replace(/^(?:art|anexa)-/, '');
+      const esc = topNum.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`(?:art\\.?|articolul|anexa)\\s*(?:nr\\.?\\s*)?${esc}(?![\\d^])`, 'iu').test(txt);
+    };
+
+    // Dacă trimiterea era deja prezentă înainte de `brokenOn`, NU a fost introdusă după ruptură.
+    if (refPresentInUnit(parseBlobCached(preDocHash))) {
+      return { inserted_after_break: false };
+    }
+
+    // Căutăm prima versiune de după `brokenOn` în care apare trimiterea!
+    const startIdx = preIdx + 1;
+    let firstAppearIdx = -1;
+    let lo = startIdx;
+    let hi = versions.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (refPresentInUnit(parseBlobCached(versions[mid].doc))) {
+        firstAppearIdx = mid;
+        hi = mid - 1;
+      } else {
+        lo = mid + 1;
+      }
+    }
+    if (firstAppearIdx < 0) return { inserted_after_break: false };
+
+    const appearVer = versions[firstAppearIdx];
+    if (!appearVer.valid_from || appearVer.valid_from <= brokenOn) {
+      return { inserted_after_break: false };
+    }
+
+    // Identificăm actul de modificare din notele unității sursă sau din `version_includes`
+    let insertedBy = null;
+    const noteHit = (sourceUnitNotes ?? []).find(
+      (n) => (n.op === 'modifica' || n.op === 'completeaza') && n.date === appearVer.valid_from,
+    );
+    if (noteHit) {
+      const ms = findActMentions(noteHit.text, actIndex).filter((m) => m.status === 'resolved');
+      insertedBy = ms.at(-1)?.act ?? null;
+    }
+    if (!insertedBy) {
+      const prev = firstAppearIdx > 0 ? versions[firstAppearIdx - 1] : null;
+      const prevSet = new Set((prev ? qVersionIncludes.all(prev.form_id) : []).map((x) => x.amending_cite));
+      const added = qVersionIncludes.all(appearVer.form_id).filter((x) => !prevSet.has(x.amending_cite));
+      const pick = added[0];
+      if (pick?.amending_id) insertedBy = actIndex.getAct(pick.amending_id);
+      else if (pick?.amending_cite) {
+        return {
+          inserted_after_break: true,
+          inserted_after_break_kind: 'amended_after_break',
+          inserted_on: appearVer.valid_from,
+          inserted_by_id: null,
+          inserted_by_slug: null,
+          inserted_by_cite: pick.amending_cite,
+        };
+      }
+    }
+
+    return {
+      inserted_after_break: true,
+      inserted_after_break_kind: 'amended_after_break',
+      inserted_on: appearVer.valid_from,
+      inserted_by_id: insertedBy?.id ?? null,
+      inserted_by_slug: insertedBy?.slug ?? null,
+      inserted_by_cite: insertedBy ? (actIndex.adoptingActOf(insertedBy)?.cite ?? insertedBy.cite) : null,
+    };
+  }
+
+  return { traceActBreak, traceUnitBreak, checkInsertedAfterBreak };
+}

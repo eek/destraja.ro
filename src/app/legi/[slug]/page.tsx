@@ -56,6 +56,8 @@ import Cited from '@/components/cite/Cited';
 import ShareBill, { ShareBillButtons } from '@/components/bills/ShareBill';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
+import { getVerifiedBillNotices } from '@/lib/trimiteri';
+import BillLintNotice from '@/components/trimiteri/BillLintNotice';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -97,6 +99,7 @@ export default async function BillDetailPage({ params }: PageProps) {
   const votes = await getBillVotes(slug);
   const mpPages = votes ? await getMpPageSlugs() : new Set<string>();
   const related = await getRelatedActs({ senat: slug });
+  const trimiteriNotices = await getVerifiedBillNotices(`/legi/${slug}`);
   const otherChamber = await nonCanonicalPair(`/legi/${slug}`);
   // Copiile noastre ale PDF-urilor de pe senat.ro (data/documente/manifest.jsonl, servite din R2 la /documente/…).
   const copies = await getDocumentCopies(slug);
@@ -232,6 +235,7 @@ export default async function BillDetailPage({ params }: PageProps) {
           </div>
         </header>
 
+        {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentPath={`/legi/${slug}`} />}
         <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.id} />
 
         <ModelsVerdict score={c.riskScore} level={c.riskLevel} summary={c.summaryTlDr} council={bill.analysis.council} slug={slug}>

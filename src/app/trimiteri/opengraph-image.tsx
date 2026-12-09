@@ -12,7 +12,8 @@ const nr = (n: number) => n.toLocaleString('ro-RO');
 
 export default async function Image() {
   const [fonts, logo, data] = await Promise.all([ogFonts(), logoSrc(), getTrimiteriData()]);
-  const laws = data?.verified_rows.broken.length ?? 0;
+  // Doar cele rupte efectiv; cele acoperite de o clauză de redirecționare (cl = 'r') nu sunt rupte.
+  const laws = data?.verified_rows.broken.filter((r) => r.cl === 'b').length ?? 0;
   const bills = data?.verified_rows.bills.length ?? 0;
 
   return new ImageResponse(

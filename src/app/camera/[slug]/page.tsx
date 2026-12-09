@@ -109,7 +109,7 @@ export default async function CameraBillPage({ params }: PageProps) {
     getRelatedActs({ camera: slug }),
     getBillAvize(slug),
     getCommitteeAvize(slug),
-    getVerifiedBillNotices(slug),
+    getVerifiedBillNotices(`/camera/${slug}`),
   ]);
   const mpPages = amendments || votes ? await getMpPageSlugs() : new Set<string>();
   const otherChamber = await nonCanonicalPair(`/camera/${slug}`);
@@ -318,7 +318,7 @@ export default async function CameraBillPage({ params }: PageProps) {
         </header>
 
         <BillStatusCard status={status} readAt={bill.cititLa} builtOn={builtOn} still={still} />
-        {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentSlug={slug} />}
+        {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentPath={`/camera/${slug}`} />}
         {mo && <MoPublication law={mo.law} readOn={mo.readOn} />}
 
         {f.consultare && (

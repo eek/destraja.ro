@@ -14,10 +14,10 @@ import { panel } from '@/components/ui';
  */
 export default function BillLintNotice({
   notices,
-  currentSlug,
+  currentPath,
 }: {
   notices: BillTrimiteriNotices;
-  currentSlug: string;
+  currentPath: string;
 }) {
   const total = notices.findings.length + notices.conflicts.length;
   if (!total) return null;
@@ -85,7 +85,6 @@ export default function BillLintNotice({
                   <Link href={`/acte/${f.ts}`} className="font-semibold text-link underline underline-offset-4">
                     Vezi {f.tc}
                   </Link>
-                  {f.ta && <span className="font-mono text-muted">{f.ta}</span>}
                 </div>
               )}
             </li>
@@ -96,11 +95,15 @@ export default function BillLintNotice({
       {notices.conflicts.length > 0 && (
         <ul className="mt-4 space-y-3">
           {notices.conflicts.map((c) => {
-            const peers = c.bills.filter((b) => b.slug !== currentSlug);
+            const peers = c.bills.filter((b) => b.bill_path !== currentPath);
             return (
               <li key={c.id} className="rounded-xl border border-line bg-surface p-4 text-sm">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1 rounded-md bg-risk-amber-soft px-2 py-0.5 font-semibold text-risk-amber">
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-semibold ${
+                      c.conflict_kind === "concurrent_unit_modification" ? "bg-sunken text-body" : "bg-risk-amber-soft text-risk-amber"
+                    }`}
+                  >
                     <GitCompare className="h-3.5 w-3.5" aria-hidden />
                     {CONFLICT_KIND_LABEL[c.conflict_kind]}
                   </span>

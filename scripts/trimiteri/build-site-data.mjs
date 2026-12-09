@@ -68,6 +68,19 @@ const billKeyOf = (x) =>
   [x.check, x.bill?.slug ?? x.bill_slug, x.target?.slug ?? x.target_slug, x.target?.unit_id ?? x.target_unit_id ?? ''].join('|');
 const billByKey = new Map(billFindings.map((b) => [billKeyOf(b), b]));
 const lookupBillFinding = (auditItem) => billByKey.get(billKeyOf(auditItem)) ?? null;
+
+// Pagina proiectului pe site: un proiect al Camerei legat de unul al Senatului are o singură pagină, la Senat
+// (src/lib/cdep.ts getCdepSlugs: /camera/<slug> se construiește doar pentru proiectele fără pereche).
+const cdepIndexPath = path.join(ROOT, "data/cdep/index.json");
+const senateOfCamera = new Map(
+  (fs.existsSync(cdepIndexPath) ? readJson(cdepIndexPath).proiecte ?? [] : []).filter((p) => p.senat).map((p) => [p.slug, p.senat]),
+);
+const billPathOf = (slug, chamber) => {
+  if (chamber === "senat") return `/legi/${slug}`;
+  const senat = senateOfCamera.get(slug);
+  if (senat) return `/legi/${senat}`;
+  return chamber === "camera" || slug.startsWith("plx-") ? `/camera/${slug}` : `/legi/${slug}`;
+};
 const dropped = [];
 
 const conflictKeyOf = (c) => {
@@ -293,7 +306,7 @@ const featuredBills = BILL_SPOTLIGHT_SPECS.flatMap((spec) => {
     dropped.push(`vitrină proiect ${spec.id}`);
     return [];
   }
-  const billPath = b.bill.chamber === 'senat' ? `/legi/${b.bill.slug}` : `/camera/${b.bill.slug}`;
+  const billPath = billPathOf(b.bill.slug, b.bill.chamber);
   return [{
     id: v.id,
     check: b.check,
@@ -400,7 +413,7 @@ const verifiedBillRows = [...billAuditById.values()]
       vn: v.note,
       bi: b.bill.bill_id,
       bs: b.bill.slug,
-      bp: b.bill.chamber === 'senat' ? `/legi/${b.bill.slug}` : `/camera/${b.bill.slug}`,
+      bp: billPathOf(b.bill.slug, b.bill.chamber),
       bt: b.bill.title,
       cm: b.bill.chamber,
       st: b.bill.stage,
@@ -470,7 +483,7 @@ const verifiedConflictRows = (conflictAudit?.items ?? [])
         return {
           slug: b.slug,
           bill_id: b.bill_id,
-          bill_path: b.slug.startsWith('plx-') ? `/camera/${b.slug}` : `/legi/${b.slug}`,
+          bill_path: billPathOf(b.slug, rb?.chamber ?? null),
           stage: rb?.stage ?? (b.slug.startsWith('plx-') ? 'la Cameră' : 'la Senat'),
           op: b.op,
           unit_id: b.unit_id,

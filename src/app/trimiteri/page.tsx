@@ -15,7 +15,7 @@ import {
 } from '@/lib/trimiteri';
 
 const DESCRIPTION =
-  'Audit determinist (0 tokene LLM, identificatori Akoma Ntoso) asupra legislației românești consolidate și proiectelor din Parlament: totaluri cu precizie măsurată și constatări verificate caz cu caz pe text și pe PDF.';
+  'Legi în vigoare și proiecte din Parlament care trimit la articole abrogate sau inexistente: totaluri găsite automat, cu precizia măsurată, și constatări verificate caz cu caz pe text și pe PDF.';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/trimiteri' },
@@ -57,7 +57,7 @@ function HighlightQuote({ text, needle }: { text: string; needle: string }) {
 
 function SelfRefCard({ c }: { c: FeaturedCycle }) {
   return (
-    <article className={`${panel} flex flex-col justify-between p-5`}>
+    <article className={`${panel} flex min-w-0 flex-col justify-between p-5`}>
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="inline-flex items-center rounded-full bg-risk-amber-soft px-2.5 py-0.5 font-semibold text-risk-amber-text">
@@ -123,7 +123,7 @@ export default async function TrimiteriPage() {
           <div className="grid gap-7 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
-                Analiză structurală · Akoma Ntoso · 0 tokene LLM
+                Căutare automată · verificare caz cu caz
               </p>
               <h1
                 id="trimiteri-title"
@@ -146,7 +146,7 @@ export default async function TrimiteriPage() {
                 Publicăm individual <strong className="font-semibold text-ink">doar cele {nr(totalVerifiedPublic)} de
                 constatări verificate caz cu caz</strong> pe textul actelor, pe PDF-urile oficiale ale Parlamentului sau în
                 Monitorul Oficial; restul semnalărilor automate rămân interne până la verificarea fiecărui caz (date{' '}
-                {dateRo(meta.data_date)}, rulare deterministă în ~{totalMin} min., 0 tokene).{' '}
+                {dateRo(meta.data_date)}, căutarea automată durează ~{totalMin} min.).{' '}
                 <a href="#metodologie" className={linkCls}>
                   Metodologie și ambele audituri
                 </a>
@@ -290,7 +290,7 @@ export default async function TrimiteriPage() {
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {featured.bills.map((b) => (
-              <article key={b.id} className={`${panel} flex flex-col justify-between p-5`}>
+              <article key={b.id} className={`${panel} flex min-w-0 flex-col justify-between p-5`}>
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="inline-flex items-center rounded-full bg-risk-red-soft px-2.5 py-0.5 font-semibold text-risk-red-text">
@@ -355,7 +355,7 @@ export default async function TrimiteriPage() {
               {verifiedConflicts
                 .filter((c) => ['BC-0001', 'BC-0002', 'BC-0019', 'BC-0020', 'BC-0025', 'BC-0041'].includes(c.id))
                 .map((c) => (
-                <article key={c.id} className={`${panel} flex flex-col justify-between p-5`}>
+                <article key={c.id} className={`${panel} flex min-w-0 flex-col justify-between p-5`}>
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="inline-flex items-center rounded-full bg-risk-amber-soft px-2.5 py-0.5 font-semibold text-risk-amber-text">
@@ -411,7 +411,7 @@ export default async function TrimiteriPage() {
 
           <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {featured.broken.map((f) => (
-              <article key={f.id} className={`${panel} flex flex-col justify-between p-5`}>
+              <article key={f.id} className={`${panel} flex min-w-0 flex-col justify-between p-5`}>
                 <div>
                   <div className="flex flex-wrap items-center gap-1.5 text-xs">
                     <span className="inline-flex items-center rounded-full bg-risk-red-soft px-2 py-0.5 font-semibold text-risk-red-text">
@@ -586,7 +586,7 @@ export default async function TrimiteriPage() {
               {formal_pipeline.lean4.highlights.map((h) => (
                 <div key={h.theorem} className={`${panel} p-4 text-xs`}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <code className="font-mono font-semibold text-ink">{h.theorem}</code>
+                    <code className="min-w-0 font-mono font-semibold text-ink [overflow-wrap:anywhere]">{h.theorem}</code>
                     <div className="flex items-center gap-1.5">
                       <span
                         className={`rounded px-1.5 py-0.5 text-[10.5px] font-semibold ${

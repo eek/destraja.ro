@@ -1,0 +1,116 @@
+{
+  "slug": "plx-307-2025",
+  "billId": "PL-x 307/2025",
+  "updatedAt": "2026-12-09T10:32:50.966Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L221FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Camioanele supraîncărcate vor fi cântărite automat din mers, amenzile cresc, iar convoaiele agabaritice pot ajunge la 200 m",
+      "summaryTlDr": "Este în mare o lege tehnică și necesară după intrarea în Schengen terestru. Riscul real stă în amenzile automate WIM date de o companie de stat (S.A.): regulile de aplicare sunt lăsate unui ordin de ministru, iar amenzile majorate ajung la 15.000–30.000 lei.",
+      "scores": {
+        "agy": 4,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/300/00/7/se390.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Camioanele supraîncărcate vor putea fi amendate automat de CNAIR, prin cântărire din mers",
+      "summaryTlDr": "Este o lege în mare parte tehnică și utilă: adaptează controlul pe drumuri la Schengen, protejează drumurile de camioanele supraîncărcate și ajută transportul turbinelor eoliene. Riscul real vine din amenzile automate aplicate de o companie de stat, ale căror garanții sunt lăsate pe seama unui ordin de ministru.",
+      "scores": {
+        "agy": 4,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat ordonanța privind regimul drumurilor fără modificări de fond",
+      "summary": "Senatul a aprobat ordonanța fără să-i schimbe conținutul. S-au adăugat doar data ordonanței, publicarea în Monitorul Oficial și formula de adoptare. Pentru cetățeni și firme regulile rămân cele inițiale.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Condițiile de certificare WIM, toleranțele și probele sunt lăsate unui ordin al ministrului",
+            "major": true,
+            "article": "art. 61^2 lit. c)"
+          },
+          {
+            "text": "Amenzi de 15.000–30.000 lei, aceleași pentru camioane mici și transporturi agabaritice",
+            "major": true,
+            "article": "art. 61 alin. (1) lit. k) și l)"
+          },
+          {
+            "text": "Minimul de 15.000 lei se aplică și la refuzul prezentării documentelor",
+            "major": true,
+            "article": "art. 61 alin. (1) lit. l)"
+          },
+          {
+            "text": "Convoiul agabaritic de până la 200 m nu are evaluare de siguranță rutieră",
+            "major": true,
+            "article": "art. 41"
+          }
+        ],
+        "good": [
+          {
+            "text": "Dispare vizarea documentului de acces la frontieră, conform Codului Frontierelor Schengen",
+            "major": true,
+            "article": "art. 40^1 lit. b) și art. 41^1 alin. (1)"
+          },
+          {
+            "text": "Se elimină tarifele suplimentare fără temei cerute camioanelor la ieșirea din țară",
+            "major": true,
+            "article": "art. 41^1 alin. (1)"
+          },
+          {
+            "text": "Controlul automat al maselor prin WIM are bază în Directiva 96/53/CE",
+            "major": false,
+            "article": "art. 61^2 lit. c)"
+          },
+          {
+            "text": "Convoaie mai lungi permit transportul turbinelor eoliene pentru proiecte PNRR și CfD",
+            "major": false,
+            "article": "art. 41"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "9713bc6493c7b222",
+        "b": "f68a82af03017705",
+        "findings": "f62e5227b9e99a2f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-09T10:32:50.966Z"
+    }
+  ]
+}

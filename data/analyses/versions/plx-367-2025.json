@@ -1,0 +1,121 @@
+{
+  "slug": "plx-367-2025",
+  "billId": "PL-x 367/2025",
+  "updatedAt": "2026-12-09T10:38:15.095Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L224FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2.3,
+      "riskLevel": "green",
+      "plainTitle": "Încă trei ani pentru două proiecte de mediu restante: deșeurile din Satu Mare și grădina zoologică din Turda",
+      "summaryTlDr": "Lege tehnică și benignă: aprobă o ordonanță care prelungește până la 31.12.2028 termenul de finanțare pentru două investiții începute în 2006–2008, ca să nu se piardă banii deja cheltuiți. Problema reală nu e textul, ci tiparul: este a șaptea prorogare succesivă, iar impactul bugetar nu este cuantificat.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/300/60/7/se451.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Încă doi ani pentru două investiții de mediu întârziate: deșeurile din Satu Mare și grădina zoologică din Turda",
+      "summaryTlDr": "Lege tehnică și benignă, care aprobă prelungirea până la 31.12.2028 a unui program de finanțare început în 2006. Problema reală este cronicizarea: e a șaptea prorogare, fără cifre despre cât mai costă și fără niciun mecanism care să oblige la finalizare.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat fără modificări OG 18/2025, a șaptea prorogare a programelor de mediu din 2006",
+      "summary": "Senatul a schimbat doar forma: a adăugat data ordonanței, Monitorul Oficial în care a apărut și formula de adoptare. Pentru cetățeni și firme nu s-a schimbat nimic față de forma inițiatorului.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "A șaptea prorogare succesivă a aceluiași termen pentru proiecte începute în 2006 și 2008",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Impactul bugetar nu are cifre, deși finanțarea de la buget continuă până în 2028",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Cauza întârzierilor recunoscută de inițiator este finanțarea anuală insuficientă",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Calendarul de 36 de luni lasă marjă minimă, deci o nouă prorogare e plauzibilă",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Proiectul Satu Mare trebuie reproiectat, soluția din 2015–2017 fiind depășită",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Stațiile de sortare și compostare Doba funcționează mult sub capacitate",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Nu impune obligații noi cetățenilor sau firmelor și nu aduce derogări sau abrogări",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Indică temeiul legal: art. 1 pct. XIV din Legea de abilitare nr. 134/2025",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Ordonanța aprobată e identificată precis, cu data și Monitorul Oficial nr. 801/2025",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "091723d7ffc1b654",
+        "b": "08b89ffd8777d39e",
+        "findings": "99ed1d3c400ca22c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-09T10:38:15.095Z"
+    }
+  ]
+}

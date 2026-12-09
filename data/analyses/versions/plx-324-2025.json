@@ -1,0 +1,121 @@
+{
+  "slug": "plx-324-2025",
+  "billId": "PL-x 324/2025",
+  "updatedAt": "2026-12-09T10:34:36.330Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L289FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Solarul de legume din grădina casei, fără autorizație de construire",
+      "summaryTlDr": "Măsură de bun-simț, care scoate gospodarii de sub o birocrație disproporționată pentru un solar în propria curte. E însă redactată neglijent: nu definește solarul și nu pune limite de mărime, așa că scutirea poate acoperi mai mult decât intenționează inițiatorii.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/300/20/4/se419.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Solarul de legume din curte nu mai are nevoie de autorizație de construire",
+      "summaryTlDr": "Lege scurtă și în esență benefică: scutește gospodarii de birocrația și amenzile pentru un solar în propria curte. Textul e însă redactat neglijent, fără limite de mărime, materiale sau fundație, așa că scutirea poate acoperi mai mult decât solarul gospodăresc.",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Fără schimbări de fond: solariile de legume din curte rămân scutite de autorizație de construire",
+      "summary": "Acum textul precizează că noua literă intră la art. 11 alin. (1). Scutirea pentru solariile de legume din curți și grădini a rămas aceeași. Rămân și problemele: litera greșit numerotată și lipsa limitelor de mărime sau de structură.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Fără limită de suprafață, înălțime, structură ușoară sau interdicție de fundație din beton",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "„Obiective de investiții” poate permite sere comerciale permanente fără control urbanistic",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Eroare de numerotare: se introduce o nouă „lit. t)”, deși lit. t) există",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Construcții noi, în contradicție cu partea introductivă a art. 11 alin. (1)",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu cere nici notificare, nici aviz de amplasare, spre deosebire de lit. ș)",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "good": [
+          {
+            "text": "Solariile de legume din curte și grădină nu mai cer autorizație de construire",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Proprietarii scapă de costurile de documentație și de riscul amenzilor din art. 26",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Scutirea nu se aplică la monumente istorice și în zonele protejate",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Textul precizează acum alineatul (1) al art. 11 vizat",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "cdbb772102dcc922",
+        "b": "dd5ba565815907db",
+        "findings": "fc97e59ce17d3bf8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-09T10:34:36.330Z"
+    }
+  ]
+}

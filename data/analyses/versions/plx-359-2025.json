@@ -1,0 +1,160 @@
+{
+  "slug": "plx-359-2025",
+  "billId": "PL-x 359/2025",
+  "updatedAt": "2026-12-09T10:36:41.636Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L338FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Închisoare de până la 5 ani pentru cine profesează fără autorizație (fals avocat, fals medic etc.)",
+      "summaryTlDr": "Scopul e legitim: falșii avocați și falșii medici fac rău real. Totuși, proiectul crește pedeapsa de aproape cinci ori și elimină amenda pentru toate profesiile și toate situațiile. Așa ajung în aceeași categorie impostorul care operează pacienți și profesionistul autorizat care a încălcat o condiție administrativă.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/300/50/9/se459.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Închisoare de la 1 la 5 ani, fără variantă de amendă, pentru profesarea fără autorizație (falși avocați, medici, contabili etc.)",
+      "summaryTlDr": "Problema reală a falșilor avocați și medici justifică o pedeapsă mai mare, dar proiectul ridică toată plaja de la 3 luni–1 an sau amendă la 1–5 ani, fără nicio graduare și fără amendă. Asta se aplică uniform tuturor profesiilor și tuturor neregulilor de exercitare la care trimit legile speciale, iar rezultatul e o sancțiune posibil disproporționată pentru cazurile ușoare.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_riscant",
+      "headline": "Minimul pedepsei pentru exercitarea fără drept a unei profesii crește de la 6 luni la 1 an",
+      "summary": "Senatul a păstrat maximul de 5 ani și eliminarea amenzii. A ridicat însă minimul pedepsei de la 6 luni la 1 an închisoare. Chiar și cei cu abateri minore sau formale riscă acum cel puțin un an de închisoare.",
+      "changes": [
+        {
+          "title": "Pedeapsa minimă crește de la 6 luni la 1 an",
+          "text": "La art. 348, minimul închisorii urcă de la 6 luni la 1 an, iar maximul rămâne 5 ani. Pedeapsa e mai aspră pentru oricine exercită o profesie fără drept sau în alte condiții decât cele legale.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 348",
+          "before": "se pedepsește cu închisoare de la 6 luni la 5 ani.",
+          "after": "se pedepsește cu închisoare de la unu la 5 ani.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Articolul primește denumire marginală",
+          "text": "Art. 348 are acum denumirea marginală „Exercitarea fără drept a unei profesii sau activități”. Schimbarea ține de tehnica legislativă și nu modifică fondul.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 348",
+          "before": null,
+          "after": "Exercitarea fără drept a unei profesii sau activități",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Proiectul e adoptat doar de Senat, ca primă cameră",
+          "text": "Formula finală arată adoptarea de către Senat, pe 6 octombrie 2025, nu de către Parlament. Proiectul trebuie să treacă și de Camera Deputaților.",
+          "effect": "neutru",
+          "major": false,
+          "article": null,
+          "before": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin (1) din Constituția României republicată.",
+          "after": "Acest proiect de lege a fost adoptat de Senat, în ședința din 6 octombrie 2025, cu respectarea prevederilor articolului 76 alineatul (1) din Constituția României, republicată.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Amenda dispare; singura pedeapsă rămâne închisoarea, chiar și pentru fapte minore",
+            "major": true,
+            "article": "art. 348"
+          },
+          {
+            "text": "Pedeapsa de 1–5 ani egalează înșelăciunea cu calitate mincinoasă, fără prejudiciu",
+            "major": true,
+            "article": "art. 348"
+          },
+          {
+            "text": "Pedeapsa depășește uzurparea calităților oficiale și înșelăciunea simplă; Codul devine incoerent",
+            "major": true,
+            "article": "art. 348"
+          },
+          {
+            "text": "Impostorii și profesioniștii cu abateri formale primesc aceeași pedeapsă",
+            "major": true,
+            "article": "art. 348"
+          },
+          {
+            "text": "Nicio graduare după gravitate, prejudiciu, pericol pentru sănătate sau recidivă",
+            "major": true,
+            "article": "art. 348"
+          },
+          {
+            "text": "Teza vagă „alte condiții decât cele legale” poate pedepsi și persoane autorizate",
+            "major": true,
+            "article": "art. 348"
+          },
+          {
+            "text": "Se aplică uniform tuturor profesiilor la care legile speciale trimit",
+            "major": true,
+            "article": "art. 348"
+          }
+        ],
+        "good": [
+          {
+            "text": "Prescripția crește de la 3 la 5 ani, rezolvând problema din expunerea de motive",
+            "major": true,
+            "article": "art. 348"
+          },
+          {
+            "text": "Renunțarea la urmărirea penală rămâne posibilă pentru cazurile de mică gravitate",
+            "major": false,
+            "article": "art. 348"
+          },
+          {
+            "text": "Instanța poate amâna aplicarea pedepsei sau suspenda executarea sub supraveghere",
+            "major": false,
+            "article": "art. 348"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 5,
+        "removed": 5,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "09b682659dad56e5",
+        "b": "9be86c1f759d7bd5",
+        "findings": "b881be7679340f79",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-09T10:36:41.636Z"
+    }
+  ]
+}

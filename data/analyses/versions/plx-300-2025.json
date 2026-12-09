@@ -1,0 +1,187 @@
+{
+  "slug": "plx-300-2025",
+  "billId": "PL-x 300/2025",
+  "updatedAt": "2026-12-09T10:30:48.056Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L180FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2.3,
+      "riskLevel": "green",
+      "plainTitle": "Senzorii și stațiile de monitorizare a apelor puse de stat nu mai au nevoie de autorizație de construire",
+      "summaryTlDr": "Lege tehnică și în esență utilă: scutește de autorizație echipamentele ușoare de monitorizare hidrologică și de urmărire a barajelor, instalate de autorități. Riscurile vin doar din formulări vagi („autoritățile statului”, „împrejmuirea acestora”, „sistemele pentru urmărirea comportării construcțiilor”), care pot fi corectate prin amendament.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/300/00/0/se393.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Senzorii și stațiile de monitorizare a apelor și barajelor se pot monta fără autorizație de construire",
+      "summaryTlDr": "Proiectul e tehnic și util: scutește de autorizație echipamente mici, demontabile și de interes public, montate de autorități pentru prevenirea inundațiilor și urmărirea barajelor. Riscurile reale sunt de redactare: câțiva termeni nedefiniți și o literă greșit numerotată.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Scutirea de autorizație pentru monitorizarea apelor: doar lucrări fără fundații, reversibile și cu aviz",
+      "summary": "Inițial, orice „autoritate a statului” putea monta fără autorizație echipamente de monitorizare. Acum scutirea e doar pentru autoritățile competente, pentru lucrări ușoare, reversibile și fără fundații, și cere aviz de amplasament și atestarea unui specialist.",
+      "changes": [
+        {
+          "title": "Lucrările scutite trebuie să fie ușoare și reversibile",
+          "text": "Art. unic: inițial singura condiție era să nu fie afectată stabilitatea construcțiilor. Acum lucrările trebuie să fie neintruzive, reversibile și fără fundații sau construcții definitive.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. unic",
+          "before": "cu condiția ca aceste lucrări să nu afecteze stabilitatea construcțiilor existente și să nu schimbe regimul juridic al terenului.",
+          "after": "cu condiția ca aceste lucrări să fie neintruzive, reversibile și să nu implice fundații sau construcții definitive.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Scutirea, doar pentru autoritățile publice competente",
+          "text": "Art. unic: „autoritățile statului”, o formulare vagă, a fost înlocuită cu „autoritățile publice competente”. Cercul celor care pot folosi excepția s-a restrâns.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. unic",
+          "before": "realizate de autoritățile statului",
+          "after": "realizate de autoritățile publice competente",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Aviz de amplasament și atestare de la specialist",
+          "text": "Art. unic: lucrările se pot face acum doar cu aviz de amplasament de la autoritatea responsabilă. Un specialist autorizat răspunde că structura de rezistență nu e afectată.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. unic",
+          "before": null,
+          "after": "Executarea lucrărilor este condiționată de obținerea avizului de amplasament de la autoritatea publică responsabilă, iar responsabilitatea pentru atestarea faptului că lucrările nu afectează structura de rezistență a construcțiilor revine unui specialist autorizat.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Împrejmuirea scutită trebuie să fie ușoară",
+          "text": "Art. unic: inițial era scutită orice împrejmuire a echipamentelor. Acum e scutită doar împrejmuirea cu structuri ușoare.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. unic",
+          "before": "inclusiv împrejmuirea acestora",
+          "after": "inclusiv împrejmuirea cu structuri ușoare",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Dispare condiția privind regimul juridic al terenului",
+          "text": "Art. unic: textul nu mai cere expres ca lucrările să nu schimbe regimul juridic al terenului. Interdicția fundațiilor și a construcțiilor definitive atenuează parțial efectul.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": "art. unic",
+          "before": "și să nu schimbe regimul juridic al terenului.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Sistemele de urmărire a comportării construcțiilor nu sunt legate explicit de cele hidrotehnice",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Litera nouă e marcată „t)” în loc de „ț)”, confuzie cu lit. t) existentă",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "„Avizul de amplasament” nu e definit; nu se știe cine îl emite",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "„Specialist autorizat” nu corespunde clar categoriilor din Legea 10/1995; răspundere neclară",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu se precizează care sunt „autoritățile publice competente” și dacă intră contractorii",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu mai e cerută expres păstrarea regimului juridic al terenului",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "good": [
+          {
+            "text": "Scutirea vizează doar autorități publice; firmele nu primesc avantaje",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Lucrările trebuie să fie neintruzive, reversibile, fără fundații sau construcții definitive",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Sunt necesare aviz de amplasament și atestarea unui specialist autorizat",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Împrejmuirea scutită e limitată la structuri ușoare",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Montarea echipamentelor de monitorizare a apelor și de avertizare devine mai simplă",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 5,
+        "removed": 4,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "ac63aada15efafbb",
+        "b": "2913670e36127a07",
+        "findings": "edac48f5851f50d3",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-09T10:30:48.056Z"
+    }
+  ]
+}

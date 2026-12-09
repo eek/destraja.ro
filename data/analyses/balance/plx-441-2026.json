@@ -2,92 +2,85 @@
   "slug": "plx-441-2026",
   "billId": "Pl-x 441/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T16:58:53.327Z",
-  "inputHash": "63d601331ec5",
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-09T11:15:55.038Z",
+  "inputHash": "a203a096e156",
   "riskScore": 5,
   "input": {
     "textChars": 1360,
     "memoChars": 4606,
     "baseline": {
       "file": "data/baseline/plx-441-2026.json",
-      "key": "eb202dd054ce1711",
+      "key": "d724dab2b85dbf94",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O înăsprire punctuală, cu neretroactivitate și garanții păstrate, dar cu două probleme majore: intrarea imediată în vigoare și pragul de 30 de ani.",
+  "summary": "O înăsprire pentru omorul calificat stricată de o intrare în vigoare neconstituțională, un prag cu risc la CEDO și o aplicare necorelată cu crime la fel de grave.",
   "good": [
     {
-      "text": "Aplică pragul mai sever numai faptelor comise după intrarea în vigoare; o condamnare ulterioară pentru o faptă anterioară nu atrage cei 30 de ani.",
+      "text": "Regula mai aspră se aplică doar faptelor comise după intrarea în vigoare, respectând Constituția și evitând modificarea retroactivă a regimului celor deja condamnați.",
       "article": "art. II",
-      "quote": "se aplică numai persoanelor condamnate definitiv pentru fapte săvârșite după intrarea în vigoare a prezentei legi.",
-      "weight": 3
-    },
-    {
-      "text": "Păstrează garanțiile existente: verificarea conduitei, obligațiilor civile și reintegrării, precum și supravegherea de 10 ani după liberare. Împlinirea termenului nu produce liberarea automată.",
-      "article": "art. I pct. 1",
-      "quote": "Prin derogare de la dispozițiile alin. (1) lit. a),",
-      "lawQuote": "De la data liberării condiționate, condamnatul este supus unui termen de supraveghere de 10 ani.",
+      "quote": "Dispozițiile art. 99 alin. (1¹) din Legea nr. 286/2009 privind Codul penal se aplică numai persoanelor condamnate definitiv pentru fapte săvârșite după intrarea în vigoare a prezentei legi.",
       "weight": 2
     },
     {
-      "text": "Amânarea liberării condiționate de la 20 la 30 de ani menține condamnații vizați mai mult timp în detenție și limitează posibilitatea comiterii de noi infracțiuni în comunitate în acel interval.",
-      "article": "art. I pct. 1",
-      "quote": "liberarea condiționată poate fi dispusă numai dacă persoana condamnată a executat efectiv 30 de ani de detențiune.",
-      "lawQuote": "cel condamnat a executat efectiv 20 de ani de detențiune;",
+      "text": "Păstrează posibilitatea liberării condiționate analizate de judecător și nu elimină garanțiile actuale din Codul penal, precum plata despăgubirilor către victime, buna conduită și supravegherea de 10 ani.",
+      "article": "art. I pct. 1 (art. 99 alin. (1¹))",
+      "quote": "Prin derogare de la dispozițiile alin. (1) lit. a), în cazul persoanei condamnate la pedeapsa detențiunii pe viață pentru săvârșirea infracțiunii de omor calificat prevăzute la art. 189",
+      "lawQuote": "cel condamnat a îndeplinit integral obligațiile civile stabilite prin hotărârea de condamnare, afară de cazul când dovedește că nu a avut nicio posibilitate să le îndeplinească;",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Intrarea în vigoare chiar în ziua publicării încalcă art. 78 din Constituție, care impune trei zile de la publicare sau o dată ulterioară.",
+      "text": "Legea ar intra în vigoare chiar în ziua publicării în Monitorul Oficial, ceea ce încalcă direct art. 78 din Constituție, care cere un termen minim de 3 zile de la publicare.",
       "article": "art. III",
       "quote": "Prezenta lege intră în vigoare la data publicării în Monitorul Oficial al României, Partea I.",
       "weight": 3
     },
     {
-      "text": "Amână examinarea liberării condiționate de la 20 la 30 de ani, inclusiv pentru persoane reabilitate; apare un risc serios privind art. 3 CEDO și reperul revizuirii la 25 de ani, care nu presupune liberare automată.",
-      "article": "art. I pct. 1",
-      "quote": "liberarea condiționată poate fi dispusă numai dacă persoana condamnată a executat efectiv 30 de ani de detențiune.",
+      "text": "Crește pragul de la 20 la 30 de ani efectivi fără nicio reevaluare intermediară, peste limita de 25 de ani indicată de CEDO, riscând condamnări pentru tratamente inumane.",
+      "article": "art. I pct. 1 (art. 99 alin. (1¹))",
+      "quote": "în cazul persoanei condamnate la pedeapsa detențiunii pe viață pentru săvârșirea infracțiunii de omor calificat prevăzute la art. 189, liberarea condiționată poate fi dispusă numai dacă persoana condamnată a executat efectiv 30 de ani de detențiune.",
       "lawQuote": "cel condamnat a executat efectiv 20 de ani de detențiune;",
       "weight": 3
     },
     {
-      "text": "Doar omorul calificat trece la 30 de ani; celelalte condamnări pe viață rămân la 20. Gravitatea invocată nu explică suficient diferența față de alte infracțiuni extrem de grave, cu risc de tratament disproporționat.",
-      "article": "art. I pct. 1",
-      "quote": "pentru săvârșirea infracțiunii de omor calificat prevăzute la art. 189",
+      "text": "Aplică pragul de 30 de ani izolat doar pentru omorul calificat, lăsând la 20 de ani infracțiuni cel puțin la fel de grave pedepsite pe viață, precum genocidul și crimele de război.",
+      "article": "art. I pct. 1 (art. 99 alin. (1¹))",
+      "quote": "Prin derogare de la dispozițiile alin. (1) lit. a), în cazul persoanei condamnate la pedeapsa detențiunii pe viață pentru săvârșirea infracțiunii de omor calificat prevăzute la art. 189",
       "lawQuote": "cel condamnat a executat efectiv 20 de ani de detențiune;",
       "weight": 2
     },
     {
-      "text": "Detenția suplimentară a celor care ar fi obținut liberarea între 20 și 30 de ani poate crește cheltuielile penitenciare; amploarea acestui cost nu este stabilită.",
-      "article": "art. I pct. 1",
+      "text": "Prelungirea detenției minime cu 10 ani generează costuri suplimentare pentru penitenciare pe termen lung, dar proiectul nu include nicio estimare a impactului bugetar.",
+      "article": "art. I pct. 1 (art. 99 alin. (1¹))",
       "quote": "liberarea condiționată poate fi dispusă numai dacă persoana condamnată a executat efectiv 30 de ani de detențiune.",
-      "lawQuote": "cel condamnat a executat efectiv 20 de ani de detențiune;",
-      "weight": 2
+      "weight": 1
     },
     {
-      "text": "Titlul anunță modificări și completări, deși intervenția constă exclusiv în adăugarea unui alineat; este o neconcordanță de redactare, fără efect direct asupra drepturilor.",
-      "article": "titlul proiectului și art. I",
+      "text": "Titlul anunță eronat „modificarea și completarea” Codului penal, deși articolul unic de fond introduce doar un alineat nou, adică operează exclusiv o completare.",
+      "article": "titlu, art. I",
       "quote": "pentru modificarea și completarea Legii nr. 286/2009 privind Codul penal",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Reduceți pragul din art. I la cel mult 25 de ani, cu acces efectiv la examinarea liberării, și modificați art. III pentru intrarea în vigoare la trei zile de la publicare; rămân diferența față de celelalte condamnări pe viață și posibilele costuri suplimentare.",
+    "text": "Art. III trebuie aliniat la Constituție cu intrare în vigoare la 3 zile de la publicare, iar art. I pct. 1 trebuie limitat la cel mult 25 de ani și corelat cu celelalte infracțiuni pedepsite cu detențiunea pe viață.",
     "removes": [
       0,
-      1
+      1,
+      2
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
+    "levelAfter": "green",
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8,
-    "lawChecked": 5,
-    "lawVerified": 5
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

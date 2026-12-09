@@ -5,7 +5,7 @@
 import { parseCitation, ftsQuery } from './cite.mjs';
 import { numberNorm } from './norm.mjs';
 import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate } from './format.mjs';
-import { actUrl, robotsFor, labelFromId } from './render.mjs';
+import { actUrl, robotsFor, labelFromId, blockAnchors } from './render.mjs';
 
 const KIND_WEIGHT = { cod: 6, lege: 5, oug: 5, og: 4, hg: 4, 'decret-lege': 3, 'decizie-ccr': 3 };
 const KIND_RE = /^[a-z0-9-]{1,40}$/;
@@ -141,18 +141,17 @@ function textOf(g, act, unitIds, at) {
     const top = it.u.id;
     for (const id of want) {
       if (id !== top && !id.startsWith(`${top}/`)) continue;
-      const u = id === top ? it.u : findChild(it.u, id);
-      if (!u) continue;
-      const text = flatten(u);
+      const hit = locate(it.u, id, top);
+      const text = flatten(hit.u);
       if (chars + text.length > 30000) {
         truncated = true;
         continue;
       }
       chars += text.length;
-      units.push({ id, label: u.label || id, path: path.filter(Boolean), text });
+      units.push({ id: hit.id, ...(hit.within ? { within: hit.within } : {}), label: hit.u.label || subLabel(hit.id), path: path.filter(Boolean), text });
     }
   }
-  const found = new Set(units.map((u) => u.id));
+  const found = new Set(units.flatMap((u) => [u.id, u.within].filter(Boolean)));
   return {
     form,
     label: form.kind === 'consolidated' ? `Formă consolidată informativă a Portalului Legislativ, datată ${form.valid_from}.` : 'Forma publicată în Monitorul Oficial, după Portalul Legislativ.',
@@ -168,6 +167,67 @@ function findChild(u, id) {
     if (id.startsWith(`${c.id}/`)) return findChild(c, id);
   }
   return null;
+}
+
+const ROMAN = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+const roman = (n) => ROMAN.reduce((out, [v, r]) => { while (n >= v) { out += r; n -= v; } return out; }, '');
+
+/** „art-291/alin-2/lit-a” → „Art. 291 alin. (2) lit. a)”; „titlul-4/pct-12” → „Titlul IV pct. 12”. */
+export function subLabel(id) {
+  const words = id.split('/').map((seg) => {
+    const m = /^([a-z]+)-(.+)$/.exec(seg);
+    if (!m) return seg;
+    const [, k, v] = m;
+    if (k === 'art') return v === 'unic' ? 'articolul unic' : `art. ${v}`;
+    if (k === 'alin') return `alin. (${v})`;
+    if (k === 'lit') return `lit. ${v})`;
+    if (k === 'pct') return `pct. ${v}`;
+    if (k === 'teza') return `teza a ${v}-a`;
+    if (k === 'anexa') return `anexa nr. ${v}`;
+    if (['titlul', 'capitolul', 'sectiunea', 'partea'].includes(k)) return `${k === 'sectiunea' ? 'secțiunea' : k} ${/^\d+$/.test(v) ? roman(Number(v)) : v}`;
+    return seg;
+  });
+  const text = words.join(' ');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** Alineatul sau litera `id` tăiate din blocurile unei unități care nu le are ca unități separate (faza 1: text pe
+ *  articole), după aceleași ancore ca pagina: „(2) …” începe alineatul 2, „a) …” litera a. Alineatul ține până la
+ *  următorul alineat, litera până la următoarea ancoră. */
+function sliceBlocks(node, nodeId, id) {
+  const blocks = node.blocks || [];
+  const anchors = blockAnchors(nodeId, blocks);
+  const i = anchors.indexOf(id);
+  if (i < 0) return null;
+  const isAlin = /\/alin-[^/]+$/.test(id);
+  let j = i + 1;
+  while (j < blocks.length && !(anchors[j] && (!isAlin || /\/alin-[^/]+$/.test(anchors[j])))) j++;
+  return { id, label: subLabel(id), blocks: blocks.slice(i, j) };
+}
+
+/**
+ * Unitatea `id` din unitatea de sus `u` (cu id-ul `topId`): copilul structurat, altfel bucata din blocuri, altfel cea
+ * mai mică unitate găsită care o conține, cu `within: id`. Un articol care există nu e niciodată „lipsă” doar pentru
+ * că alineatele lui nu sunt separate în copia noastră.
+ */
+function locate(u, id, topId = u.id) {
+  if (id === topId) return { u, id };
+  let node = u;
+  let nodeId = topId;
+  for (;;) {
+    const next = (node.children || []).find((c) => c.id === id || id.startsWith(`${c.id}/`));
+    if (!next) break;
+    node = next;
+    nodeId = next.id;
+    if (nodeId === id) return { u: node, id };
+  }
+  const segs = id.split('/');
+  for (let n = segs.length; n > nodeId.split('/').length; n--) {
+    const cand = segs.slice(0, n).join('/');
+    const part = sliceBlocks(node, nodeId, cand);
+    if (part) return n === segs.length ? { u: part, id } : { u: part, id: cand, within: id };
+  }
+  return { u: node, id: nodeId, within: id };
 }
 
 /** Un bloc ca text simplu: tabelele pe rânduri cu „ | ”, ce lipsește din copie spus ca atare. */
@@ -212,7 +272,9 @@ export function actJson(g, act, params = {}) {
       status: statusJson(g, act),
       contested: g.contested.acts.has(act.slug),
       portal_ids: g.portalIds(act.id), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, url: actUrl(act), text_policy: act.text_policy,
-      indexable: robotsFor(act).startsWith('index'), code_name: act.code_name, code_of: act.code_of ? actRef(g.byId(act.code_of)) : null, code_body: g.codeBodyOf ? (actRef(g.codeBodyOf(act.id)) ?? null) : null, flags: act.flags,
+      indexable: robotsFor(act).startsWith('index'), code_name: act.code_name, code_of: act.code_of ? actRef(g.byId(act.code_of)) : null, code_body: g.codeBodyOf ? (actRef(g.codeBodyOf(act.id)) ?? null) : null,
+      // Anexă publicată ca act separat (contract v1.7): actul care o aprobă, și invers, anexele lui.
+      annex_of: act.annex_of ? actRef(g.byId(act.annex_of)) : null, annexes: g.annexesOf ? g.annexesOf(act.id).map(actRef) : [], flags: act.flags,
     },
     // Doar relațiile confirmate; null cât timp generația nu are încă încrederea pe relații.
     stats: st.verified
@@ -377,20 +439,35 @@ const unitText = (u) => [u.title, flatten(u)].filter(Boolean).join('\n');
 
 /** GET /api/acte/<slug>/text?forma=&unitati=&de_la=&max=&cuprins=1. */
 /**
- * Textul unui act. Legea care doar adoptă un cod (Legea nr. 53/2003 → Codul muncii) are de obicei doar preambulul: când
- * are corpul codului și nu are unitățile cerute (sau are cel mult preambulul și un articol), răspundem cu textul codului,
- * cu `code_of_law` și o notă, ca „Legea nr. 227/2015 art. 291” să ducă la art. 291 din Codul fiscal.
+ * Textul unui act. Unele acte sunt doar un înveliș: legea care adoptă un cod (Legea nr. 53/2003 → Codul muncii) și
+ * actul care aprobă o anexă publicată ca act separat (HG nr. 1/2016 → Normele metodologice ale Codului fiscal) au de
+ * obicei doar preambulul. Când învelișul nu are unitățile cerute (sau are cel mult preambulul și un articol), răspundem
+ * cu textul codului ori al singurei anexe cu text, cu `asked_for` (actul cerut) și `text_note`, ca „Legea 227/2015
+ * art. 291” să ducă la art. 291 din Codul fiscal. Mai multe anexe: textul propriu, cu lista lor în `annexes`.
  */
 export function textJson(g, act, params = {}, today = todayUtc()) {
   const own = actTextJson(g, act, params, today);
-  const body = g.codeBodyOf ? g.codeBodyOf(act.id) : null;
-  if (!body || body.id === act.id) return own;
   const asked = String(params.unitati || '').split(',').filter(Boolean);
   const thin = own.available === false || (own.total_units ?? 0) <= 2;
-  if (!(asked.length ? (own.missing?.length ?? 0) > 0 && thin : thin)) return own;
-  const code = actTextJson(g, body, params, today);
-  if (code.available === false) return own;
-  return { ...code, code_of_law: actRef(act), code_note: `${act.cite} adoptă ${body.code_name || body.cite}; textul de mai jos e al codului (${body.cite}).` };
+  const lacking = asked.length ? (own.missing?.length ?? 0) > 0 && thin : thin;
+  const served = (other, note, extra = {}) => {
+    const t = actTextJson(g, other, params, today);
+    return t.available === false ? null : { ...t, asked_for: actRef(act), text_note: note, ...extra };
+  };
+  const body = g.codeBodyOf ? g.codeBodyOf(act.id) : null;
+  if (body && body.id !== act.id) {
+    if (!lacking) return own;
+    return served(body, `${act.cite} adoptă ${body.code_name || body.cite}; textul de mai jos e al codului (${body.cite}).`) || own;
+  }
+  const annexes = g.annexesOf ? g.annexesOf(act.id) : [];
+  if (!annexes.length) return own;
+  const list = annexes.map(actRef);
+  const withText = annexes.filter((a) => a.has_text);
+  if (lacking && withText.length === 1) {
+    const one = served(withText[0], `Anexa la ${act.cite} e publicată ca act separat; textul de mai jos e al anexei (${withText[0].cite}).`, { annexes: list });
+    if (one) return one;
+  }
+  return { ...own, annexes: list, ...(thin ? { text_note: `Anexele la ${act.cite} sunt publicate ca acte separate: ${annexes.map((a) => a.cite).join('; ')}.` } : {}) };
 }
 
 function actTextJson(g, act, params = {}, today = todayUtc()) {
@@ -442,22 +519,41 @@ function actTextJson(g, act, params = {}, today = todayUtc()) {
     const got = [];
     let chars = 0;
     let truncated = false;
-    for (const id of ids) {
-      const top = units.find((x) => x.id === id || id.startsWith(`${x.id}/`));
-      if (!top) continue;
-      const tu = resolve(top);
-      const u = id === top.id ? tu : findChild(tu, id);
-      if (!u) continue;
+    // Punctele numerotate din nou în fiecare titlu au id-uri calificate (titlul-4/pct-12, contract §4.3 v1.7): „pct-12”
+    // fără titlu e luat când un singur titlu îl are; altfel spunem în `ambiguous` între care să aleagă.
+    const ambiguous = {};
+    const answered = new Set();
+    const topOf = (id) => {
+      const exact = units.find((x) => x.id === id || id.startsWith(`${x.id}/`));
+      if (exact) return { top: exact, id };
+      const [head, ...rest] = id.split('/');
+      const tail = rest.length ? `/${rest.join('/')}` : '';
+      const many = units.filter((x) => x.id.endsWith(`/${head}`));
+      if (many.length === 1) return { top: many[0], id: `${many[0].id}${tail}` };
+      if (many.length > 1) ambiguous[id] = many.slice(0, 12).map((x) => `${x.id}${tail}`);
+      return null;
+    };
+    for (const asked of ids) {
+      const hit = topOf(asked);
+      if (!hit) continue;
+      const loc = locate(resolve(hit.top), hit.id, hit.top.id);
+      const { top } = hit;
+      const { u, id } = loc;
+      if (got.some((x) => x.id === id)) {
+        answered.add(asked); // aceeași unitate, cerută a doua oară (art-1 și art-1/alin-9 care nu e separat)
+        continue;
+      }
       const text = unitText(u);
       if (chars + text.length > max && got.length) {
         truncated = true;
         continue;
       }
       chars += text.length;
-      got.push({ id, label: u.label || labelFromId(id), path: top.path, text: text.length > max ? `${text.slice(0, max)} […]` : text, ...(text.length > max ? { text_truncated: true } : {}) });
+      answered.add(asked);
+      got.push({ id, ...(loc.within ? { within: loc.within } : {}), label: u.label || (id.includes('/') ? subLabel(id) : labelFromId(id)), path: top.path, text: text.length > max ? `${text.slice(0, max)} […]` : text, ...(text.length > max ? { text_truncated: true } : {}) });
     }
-    const found = new Set(got.map((u) => u.id));
-    return { ...out, units: got, missing: ids.filter((id) => !found.has(id) && !truncated), truncated, next_unit: null };
+    const missing = ids.filter((id) => !truncated && !answered.has(id));
+    return { ...out, units: got, missing, ...(Object.keys(ambiguous).length ? { ambiguous } : {}), truncated, next_unit: null };
   }
   let start = 0;
   if (params.de_la) {

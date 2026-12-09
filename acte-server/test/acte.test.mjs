@@ -246,7 +246,10 @@ test('API pentru MCP: textul pe bucăți, cuprinsul, unitățile și formele', (
   assert.equal(toc.total_units, toc.toc.filter((x) => x.id).length);
   const one = textJson(g, a, { unitati: 'art-1,art-1/alin-9,art-99999' });
   assert.deepEqual(one.units.map((u) => u.id), ['art-1']);
-  assert.deepEqual(one.missing, ['art-1/alin-9', 'art-99999']);
+  assert.deepEqual(one.missing, ['art-99999'], 'un alineat care nu e separat nu e „lipsă” cât timp articolul există');
+  const within = textJson(g, a, { unitati: 'art-1/alin-9' });
+  assert.deepEqual(within.units.map((u) => [u.id, u.within]), [['art-1', 'art-1/alin-9']]);
+  assert.deepEqual(within.missing, []);
   assert.throws(() => textJson(g, a, { de_la: 'art-99999' }), (e) => e instanceof ApiError && e.status === 400);
   assert.throws(() => textJson(g, a, { forma: '2001-01-01' }), (e) => e instanceof ApiError && e.status === 404);
   assert.throws(() => textJson(g, a, { forma: 'altceva' }), (e) => e instanceof ApiError && e.status === 400);
@@ -659,8 +662,42 @@ test('legea care doar adoptă un cod: actul arată corpul codului, iar textul ce
   const own = textJson(g, fiscal, { unitati: 'art-1' });
   const viaLaw = textJson(g, law, { unitati: 'art-1' });
   assert.equal(viaLaw.act.act_id, 'cod-fiscal-2015');
-  assert.equal(viaLaw.code_of_law.act_id, law.slug);
-  assert.match(viaLaw.code_note, /adoptă Codul fiscal; textul de mai jos e al codului/);
+  assert.equal(viaLaw.asked_for.act_id, law.slug);
+  assert.match(viaLaw.text_note, /adoptă Codul fiscal; textul de mai jos e al codului/);
   assert.deepEqual(viaLaw.units.map((u) => u.id), own.units.map((u) => u.id));
-  assert.equal(textJson(g, fiscal, { max: '3000' }).code_note, undefined, 'codul cerut direct: fără notă');
+  assert.equal(textJson(g, fiscal, { max: '3000' }).text_note, undefined, 'codul cerut direct: fără notă');
+  assert.deepEqual(actJson(g, law).act.annexes, [], 'generația fără annex_of: fără anexe');
+});
+
+test('anexa publicată ca act separat (acts.annex_of, v1.7): legături în ambele sensuri, textul vine din anexă la un act-înveliș', () => {
+  const fx2 = buildFixture({ outDir: path.join(tmp, 'annex'), generation: 1, synthetic: false });
+  const file = path.join(fx2.genDir, 'meta.sqlite');
+  const db = new DatabaseSync(file);
+  const shell = db.prepare("SELECT id, slug FROM acts WHERE has_text = 0 AND code_of IS NULL AND is_code = 0 AND (flags IS NULL OR flags NOT LIKE '%fixture_stub%') ORDER BY id LIMIT 1").get();
+  const shell2 = db.prepare("SELECT id, slug FROM acts WHERE has_text = 0 AND code_of IS NULL AND is_code = 0 AND id > ? AND (flags IS NULL OR flags NOT LIKE '%fixture_stub%') ORDER BY id LIMIT 1").get(shell.id);
+  db.exec('ALTER TABLE acts ADD COLUMN annex_of INTEGER');
+  db.prepare("UPDATE acts SET annex_of = ? WHERE slug = 'lege-95-2006'").run(shell.id);
+  db.prepare("UPDATE acts SET annex_of = ? WHERE slug IN ('lege-203-1999', 'lege-265-2005')").run(shell2.id);
+  db.close();
+  const ga = new Generation(fx2.genDir, path.join(fx2.dataDir, 'blobs')).open();
+  try {
+    const hg = ga.bySlug(shell.slug);
+    const annex = ga.bySlug('lege-95-2006');
+    assert.equal(actJson(ga, annex).act.annex_of.act_id, shell.slug);
+    assert.deepEqual(actJson(ga, hg).act.annexes.map((a) => a.act_id), ['lege-95-2006']);
+    const t = textJson(ga, hg, { max: '3000' });
+    assert.equal(t.act.act_id, 'lege-95-2006');
+    assert.equal(t.asked_for.act_id, shell.slug);
+    assert.match(t.text_note, /e publicată ca act separat; textul de mai jos e al anexei \(Legea nr\. 95\/2006\)/);
+    assert.equal(textJson(ga, annex, { max: '3000' }).text_note, undefined, 'anexa cerută direct: fără notă');
+    const many = textJson(ga, ga.bySlug(shell2.slug), { max: '3000' });
+    assert.equal(many.act.act_id, shell2.slug, 'două anexe cu text: rămâne textul actului, cu lista');
+    assert.equal(many.annexes.length, 2);
+    assert.match(many.text_note, /Anexele la .+ sunt publicate ca acte separate: /);
+    const page = R.actPage(tpl, ga, hg);
+    assert.match(page, /Anexa e publicată ca act separat: <a [^>]*href="\/acte\/lege-95-2006"/);
+    assert.match(R.actPage(tpl, ga, annex), /Anexă la <a /);
+  } finally {
+    ga.close?.();
+  }
 });

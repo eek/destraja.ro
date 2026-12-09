@@ -416,7 +416,12 @@ function completenessNotes(doc) {
   if (c.annexes === 'partial') notes.unshift('Unele anexe lipsesc din copia noastră.');
   if (c.tables === 'unreadable') notes.unshift('Unele tabele nu se pot citi în copia noastră.');
   if (!notes.length) return '';
-  return html`<ul class="mt-3 space-y-1 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">${notes.map((n) => html`<li>${n}</li>`)}</ul>`;
+  return html`<ul class="mt-3 space-y-1 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">${notes.map((n) => html`<li>${noteWithLinks(n)}</li>`)}</ul>`;
+}
+
+/** Notele de completitudine trimit la alte acte cu o cale relativă la /acte: „… Norma din 6 ianuarie 2016 (/act-174823)”. */
+function noteWithLinks(n) {
+  return String(n).split(/\((\/[a-z0-9][a-z0-9^-]*)\)/).map((x, i) => (i % 2 ? html`(<a class="underline" href="${BASE}${x}">deschide</a>)` : x));
 }
 
 // ---------------------------------------------------------------- pagina actului
@@ -487,10 +492,23 @@ function actHeader(g, act, { sub = null } = {}) {
     ${mo ? html`<div><dt class="sr-only">Publicare</dt><dd class="text-body">${mo}</dd></div>` : html`<div><dd class="text-muted">Nu știm în ce Monitor a apărut.</dd></div>`}
     ${act.in_force_from ? html`<div><dt class="sr-only">Intrare în vigoare</dt><dd class="text-body">${agree(act, 'Intrat', 'Intrată')} în vigoare pe ${dateRo(act.in_force_from)}${act.in_force_source === 'rule' ? ' (regula celor 3 zile de la publicare)' : ''}</dd></div>` : ''}
     ${g.contested.acts.has(act.slug) ? html`<div class="sm:col-span-2"><dd class="text-risk-amber-text">Un cititor a semnalat o problemă la acest act; verificăm.</dd></div>` : ''}
-    ${statusLine(g, act)}
+    ${statusLine(g, act)}${wrapperLinks(g, act)}
     ${act.portal_id ? html`<div><dd><a class="${C.quiet}" href="${portalUrl(act.portal_id)}" rel="noopener">Pe Portalul Legislativ</a></dd></div>` : ''}
   </dl>
 </header>`;
+}
+
+/** Unde e textul unui act-înveliș, și invers: legea care adoptă un cod → corpul codului; actul care aprobă anexe
+ *  publicate separat → anexele; anexa → actul care o aprobă (contract §2.5, v1.7). */
+function wrapperLinks(g, act) {
+  const row = (body) => html`<div class="sm:col-span-2"><dd class="text-body">${body}</dd></div>`;
+  const out = [];
+  const body = act.kind !== 'cod' && g.codeBodyOf ? g.codeBodyOf(act.id) : null;
+  if (body && body.id !== act.id) out.push(row(html`Aprobă ${refLink(g, body.id)}; textul codului e pe pagina lui.`));
+  if (act.annex_of) out.push(row(html`Anexă la ${refLink(g, act.annex_of)}, publicată ca act separat.`));
+  const annexes = g.annexesOf ? g.annexesOf(act.id) : [];
+  if (annexes.length) out.push(row(html`${annexes.length === 1 ? 'Anexa e publicată ca act separat' : 'Anexele sunt publicate ca acte separate'}: ${annexes.map((a, i) => html`${i ? '; ' : ''}${refLink(g, a.id)}`)}.`));
+  return out;
 }
 
 /** Pagina principală a actului (starea curentă). */

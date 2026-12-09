@@ -788,6 +788,32 @@ test('unitId: articolele scrise ca oamenii devin id-urile contractului', () => {
   assert.equal(unitId('preambulul'), 'preambul');
   assert.equal(unitId('art5'), 'art-5');
   assert.equal(unitId('ce zice legea'), null);
+  // Texte numerotate pe puncte (contract §4.3 v1.7): titlul calificat, cifre romane în arabe.
+  assert.equal(unitId('pct. 12 din titlul IV'), 'titlul-4/pct-12');
+  assert.equal(unitId('Titlul IV pct. 12 alin. (3)'), 'titlul-4/pct-12/alin-3');
+  assert.equal(unitId('punctul 12 al titlului IV'), 'titlul-4/pct-12');
+  assert.equal(unitId('pct. 5 din capitolul II al titlului III'), 'titlul-3/capitolul-2/pct-5');
+  assert.equal(unitId('pct. 12'), 'pct-12');
+  assert.equal(unitId('titlul-4/pct-12/lit-a'), 'titlul-4/pct-12/lit-a');
+  assert.equal(unitId('par-3'), 'par-3');
+  assert.equal(unitId('art. 12 lit. a)'), 'art-12/lit-a', '„a” din „lit. a)” nu e luat drept „a titlului”');
+});
+
+test('get_act_text: alineatul dintr-un articol fără alineate separate vine tăiat din text; unul care nu există dă articolul întreg, spus ca atare', async () => {
+  stubActs(main.origin);
+  try {
+    const r = data(await call(makeEnv(), 'get_act_text', { id: 'Legea 95/2006', unit: 'art. 2 alin. (3)', version: 'published' }));
+    assert.deepEqual(r.units.map((u) => u.id), ['art-2/alin-3']);
+    assert.match(r.units[0].text, /^\(3\) Strategia sistemului sănătății publice/);
+    assert.ok(!/\(4\)/.test(r.units[0].text), 'alineatul se oprește înaintea următorului');
+    assert.deepEqual(r.missing, []);
+    const whole = data(await call(makeEnv(), 'get_act_text', { id: 'Legea 95/2006', unit: 'art. 2 alin. (99)', version: 'published' }));
+    assert.deepEqual(whole.units.map((u) => [u.id, u.requested]), [['art-2', 'art-2/alin-99']]);
+    assert.deepEqual(whole.missing, []);
+    assert.ok(whole.warnings.some((w) => /„art-2\/alin-99” nu e o parte separată în copia noastră/.test(w)));
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });
 
 test('tools/list: căutarea comună, patru unelte pentru acte și patru pentru proiecte, toate doar citire, descrieri în engleză', async () => {

@@ -138,9 +138,12 @@ export class Generation {
 
   prepare() {
     const p = (sql) => this.db.prepare(sql);
+    // acts.annex_of (contract v1.7, aditivă): o generație mai veche n-o are, iar actele nu au atunci anexe legate.
+    this.hasAnnexOf = p('PRAGMA table_info(acts)').all().some((c) => c.name === 'annex_of');
+    const cols = this.hasAnnexOf ? `${ACT_COLS}, annex_of` : ACT_COLS;
     this.q = {
-      actBySlug: p(`SELECT ${ACT_COLS} FROM acts WHERE slug = ?`),
-      actById: p(`SELECT ${ACT_COLS} FROM acts WHERE id = ?`),
+      actBySlug: p(`SELECT ${cols} FROM acts WHERE slug = ?`),
+      actById: p(`SELECT ${cols} FROM acts WHERE id = ?`),
       alias: p('SELECT act_id, why FROM act_aliases WHERE alias = ?'),
       pubByPortal: p('SELECT act_id FROM publications WHERE portal_id = ?'),
       actByPortal: p('SELECT id AS act_id FROM acts WHERE portal_id = ?'),
@@ -216,7 +219,7 @@ export class Generation {
 
   act(row) {
     if (!row) return null;
-    return { ...row, issuers: parseJson(row.issuers, []), flags: parseJson(row.flags, []), mo_bis: !!row.mo_bis };
+    return { annex_of: null, ...row, issuers: parseJson(row.issuers, []), flags: parseJson(row.flags, []), mo_bis: !!row.mo_bis };
   }
 
   bySlug(slug) {
@@ -235,6 +238,20 @@ export class Generation {
       for (const r of this.db.prepare('SELECT id, code_of FROM acts WHERE code_of IS NOT NULL ORDER BY id').all()) this._codeBodies.set(r.code_of, r.id);
     }
     return lawId == null ? null : this.byId(this._codeBodies.get(lawId) ?? null);
+  }
+
+  /** Anexele publicate ca acte separate ale unui act (acts.annex_of = actul care le aprobă; Normele metodologice ale
+   *  Codului fiscal pentru HG nr. 1/2016, contract §2.5), în ordinea id-urilor. [] când generația nu are coloana. */
+  annexesOf(id) {
+    if (!this.hasAnnexOf || id == null) return [];
+    if (!this._annexes) {
+      this._annexes = new Map();
+      for (const r of this.db.prepare('SELECT id, annex_of FROM acts WHERE annex_of IS NOT NULL ORDER BY id').all()) {
+        if (!this._annexes.has(r.annex_of)) this._annexes.set(r.annex_of, []);
+        this._annexes.get(r.annex_of).push(r.id);
+      }
+    }
+    return (this._annexes.get(id) || []).map((x) => this.byId(x)).filter(Boolean);
   }
 
   /** Slug, alias sau nimic: { act, canonical: bool }. */

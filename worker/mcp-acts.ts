@@ -41,6 +41,10 @@ type ActBody = {
     code_of?: ActRef | null;
     /** Corpul codului pe care legea doar îl adoptă (Legea nr. 53/2003 → Codul muncii); textul e acolo. */
     code_body?: ActRef | null;
+    /** Anexă publicată ca act separat (contract v1.7): actul care o aprobă (Normele Codului fiscal → HG nr. 1/2016). */
+    annex_of?: ActRef | null;
+    /** Invers: anexele actului publicate ca acte separate. */
+    annexes?: ActRef[];
     flags: string[];
   };
   stats: {
@@ -77,14 +81,18 @@ type Relation = {
   via: ActRef | null;
 };
 type RelationsBody = { generation: number; data_date: string; act_id: string; dir: 'in' | 'out'; confidence_filter?: string | null; items: Relation[]; next_cursor: string | null };
-type TextUnit = { id: string; label: string; path: string[]; text: string; text_truncated?: boolean };
+type TextUnit = { id: string; label: string; path: string[]; text: string; text_truncated?: boolean; /** Unitatea cerută, când serverul a dat partea mai mare care o conține. */ within?: string };
 type TextBody = {
   generation: number;
   data_date: string;
   act: ActRef;
   portal_url: string | null;
   available: boolean;
-  /** Legea cerută, când serverul a răspuns cu textul codului adoptat de ea (code_note spune asta în română). */
+  /** Actul cerut, când serverul a răspuns cu textul codului adoptat de el sau al anexei lui publicate separat
+   *  (text_note spune asta în română). code_of_law/code_note: numele vechi, până la release-ul serverului. */
+  asked_for?: ActRef | null;
+  text_note?: string;
+  annexes?: ActRef[];
   code_of_law?: ActRef | null;
   code_note?: string;
   reason?: string;
@@ -100,6 +108,8 @@ type TextBody = {
   toc_truncated?: boolean;
   units?: TextUnit[];
   missing?: string[];
+  /** Un punct cerut fără titlu, când mai multe titluri au un punct cu acest număr: id-ul cerut → id-urile posibile. */
+  ambiguous?: Record<string, string[]>;
   truncated?: boolean;
   position?: number;
   next_unit?: string | null;
@@ -371,6 +381,13 @@ async function withAct<T>(ctx: McpContext, raw: string, get: (slug: string) => P
   return get(quote(await slugFromCitation(ctx, raw)));
 }
 
+const fromRoman = (r: string) => {
+  const v: Record<string, number> = { i: 1, v: 5, x: 10, l: 50, c: 100, d: 500, m: 1000 };
+  let n = 0;
+  for (let i = 0; i < r.length; i++) n += v[r[i]] < (v[r[i + 1]] ?? 0) ? -v[r[i]] : v[r[i]];
+  return n;
+};
+
 /** „art. 5^1”, „articolul 12 alin. (2) lit. b)”, „anexa nr. 1” → id-urile din contract §4.3 (art-5^1, art-12/alin-2/lit-b, anexa-1). */
 export function unitId(input: string): string | null {
   const t = input
@@ -381,7 +398,7 @@ export function unitId(input: string): string | null {
     .replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰]/g, (c) => `^${'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)}`)
     .replace(/\s*indice\s*/g, '^')
     .replace(/\s+/g, ' ');
-  if (/^(?:art-[a-z0-9^]+|anexa(?:-[a-z0-9^]+)?|preambul|formula|nota-\d+|partea-\d+)(?:\/[a-z0-9^-]+)*$/.test(t)) return t;
+  if (/^(?:art-[a-z0-9^]+|anexa(?:-[a-z0-9^]+)?|preambul|formula|nota-\d+|partea-\d+|par-\d+|(?:(?:titlul|capitolul|sectiunea|partea)-[a-z0-9^]+\/)*pct-[a-z0-9^]+)(?:\/[a-z0-9^-]+)*$/.test(t)) return t;
   if (/^preambul/.test(t)) return 'preambul';
   const num = '(\\d+(?:\\^\\d+)?|unic)';
   const parts: string[] = [];
@@ -395,7 +412,24 @@ export function unitId(input: string): string | null {
   if (art) {
     parts.push(`art-${art[1]}`);
     rest = rest.slice(art[0].length).trim();
-  } else if (!anexa) return null;
+  } else if (!anexa) {
+    // Texte numerotate pe puncte (normele de aplicare): „pct. 12 din titlul IV”, „titlul IV pct. 12 alin. (3)” →
+    // titlul-4/pct-12[/alin-3] (contract §4.3 v1.7); fără titlu, „pct-12”, iar serverul alege titlul dacă e unul singur.
+    const quals: Record<string, string> = {};
+    const QUAL: Record<string, string> = { titlul: 'titlul', titlului: 'titlul', capitolul: 'capitolul', capitolului: 'capitolul', sectiunea: 'sectiunea', sectiunii: 'sectiunea', partea: 'partea', partii: 'partea' };
+    rest = rest
+      .replace(/(?:\b(?:din|al|a|ale)\s+)?\b(titlul(?:ui)?|capitolul(?:ui)?|sectiun(?:ea|ii)|part(?:ea|ii))\s+(?:nr\.?\s*)?([ivxlcdm]+|\d+(?:\^\d+)?)\b/g, (_m, k: string, v: string) => {
+        quals[QUAL[k]] = /^\d/.test(v) ? v : String(fromRoman(v));
+        return ' ';
+      })
+      .replace(/\s+/g, ' ')
+      .trim();
+    const pct = /^,?\s*(?:pct\.?|punctul)\s*(\d+(?:\^\d+)?)/.exec(rest);
+    if (!pct) return null;
+    for (const k of ['partea', 'titlul', 'capitolul', 'sectiunea']) if (quals[k]) parts.push(`${k}-${quals[k]}`);
+    parts.push(`pct-${pct[1]}`);
+    rest = rest.slice(pct[0].length).trim();
+  }
   const sub: [RegExp, string][] = [
     [/^,?\s*(?:alin(?:eatul|\.)?)\s*\(?\s*(\d+(?:\^\d+)?)\s*\)?/, 'alin'],
     [/^,?\s*(?:lit(?:era|\.)?)\s*([a-z](?:\^\d+)?)\s*\)?/, 'lit'],
@@ -510,6 +544,8 @@ async function getAct(ctx: McpContext, args: Json) {
       ...(a.code_name ? { code_name: a.code_name } : {}),
       ...(a.code_of ? { adopted_by: ref(a.code_of) } : {}),
       ...(a.code_body ? { code_text_in: ref(a.code_body) } : {}),
+      ...(a.annex_of ? { annex_of: ref(a.annex_of) } : {}),
+      ...(a.annexes?.length ? { annexes_published_separately: a.annexes.map(ref) } : {}),
       issuers: a.issuers,
       number: a.number,
       year: a.year,
@@ -566,10 +602,10 @@ async function getActText(ctx: McpContext, args: Json) {
   const max = String((args.max_chars as number | undefined) ?? 12000);
   let units: string[] = [];
   if (args.unit !== undefined && (args.unit as string).trim()) {
-    const raw = (args.unit as string).split(/[;,](?!\s*(?:alin|lit|pct|teza|\())/i).map((s) => s.trim()).filter(Boolean).slice(0, 10);
+    const raw = (args.unit as string).split(/[;,](?!\s*(?:alin|lit|pct|teza|din|titlul|capitolul|sec|partea|\())/i).map((s) => s.trim()).filter(Boolean).slice(0, 10);
     for (const r of raw) {
       const u = unitId(r);
-      if (!u) throw new ToolError(`Nu înțeleg unitatea „${echo(r)}”. Scrie-o ca „art. 5^1”, „art. 12 alin. (2)”, „anexa 1” sau ca id: art-5^1, art-12/alin-2.`);
+      if (!u) throw new ToolError(`Nu înțeleg unitatea „${echo(r)}”. Scrie-o ca „art. 5^1”, „art. 12 alin. (2)”, „anexa 1”, „pct. 12 din titlul IV” sau ca id: art-5^1, art-12/alin-2, titlul-4/pct-12.`);
       units.push(u);
     }
     units = [...new Set(units)];
@@ -592,7 +628,8 @@ function textView(t: TextBody, asked: string[]) {
   if (!t.available) return { act: ref(t.act), available: false, reason: t.reason, message: t.message, links, ...meta(t) };
   const f = t.form!;
   const warnings: string[] = [];
-  if (t.code_note) warnings.push(t.code_note);
+  const note = t.text_note ?? t.code_note;
+  if (note) warnings.push(note);
   if (f.kind === 'consolidated') {
     warnings.push(`Formă consolidată informativă (nu e textul oficial), aplicabilă de la ${f.valid_from}.`);
     const after = (t.changes_after_form ?? []).filter((c) => c.act);
@@ -606,15 +643,19 @@ function textView(t: TextBody, asked: string[]) {
   if (c?.annexes === 'missing') warnings.push('Anexele lipsesc din copia noastră.');
   if (c?.annexes === 'partial') warnings.push('Unele anexe lipsesc din copia noastră.');
   if (c?.tables === 'unreadable') warnings.push('Unele tabele nu se pot citi în copia noastră.');
-  for (const n of c?.notes ?? []) warnings.push(n);
+  // Notele trimit la alte acte cu o cale relativă la /acte („… (/act-174823)”); asistentul primește adresa întreagă.
+  for (const n of c?.notes ?? []) warnings.push(n.replace(/\((\/[a-z0-9][a-z0-9^-]*)\)/g, `(${ACTS_SITE}$1)`));
+  for (const u of t.units ?? []) if (u.within) warnings.push(`„${u.within}” nu e o parte separată în copia noastră; ai primit ${u.label} (${u.id}) întreg, ca să cauți în el.`);
   if (t.units?.some((u) => u.text_truncated)) warnings.push('O unitate e prea lungă și e tăiată; restul e pe Portalul Legislativ.');
   const version = { kind: f.kind, label: t.label, applies_from: f.valid_from, ...(f.form_id ? { version: `form-${f.form_id}` } : {}), ...(f.era ? { era: f.era } : {}) };
-  const base = { act: ref(t.act), ...(t.code_of_law ? { asked_for: ref(t.code_of_law) } : {}), version, warnings, total_units: t.total_units, links: f.kind === 'consolidated' && f.valid_from ? { ...links, version: `${t.act.url}/forma/${f.valid_from}` } : { ...links, text: `${t.act.url}/text` } };
+  const askedAct = t.asked_for ?? t.code_of_law;
+  const base = { act: ref(t.act), ...(askedAct ? { asked_for: ref(askedAct) } : {}), ...(t.annexes?.length ? { annexes_published_separately: t.annexes.map(ref) } : {}), version, warnings, total_units: t.total_units, links: f.kind === 'consolidated' && f.valid_from ? { ...links, version: `${t.act.url}/forma/${f.valid_from}` } : { ...links, text: `${t.act.url}/text` } };
   if (t.toc) return { ...base, toc: t.toc, ...(t.toc_truncated ? { toc_truncated: true } : {}), next_step: 'get_act_text cu unit=<id> pentru un articol sau cu cursor=<id> pentru a citi de acolo.', ...meta(t) };
   return {
     ...base,
-    units: (t.units ?? []).map((u) => ({ id: u.id, label: u.label, path: u.path, text: u.text })),
-    ...(asked.length ? { missing: t.missing ?? [], ...(t.missing?.length ? { missing_hint: 'Unitatea nu există în această formă (numerotarea se poate schimba la republicare). Vezi cuprinsul cu toc=true.' } : {}) } : {}),
+    units: (t.units ?? []).map((u) => ({ id: u.id, label: u.label, path: u.path, text: u.text, ...(u.within ? { requested: u.within } : {}) })),
+    ...(asked.length ? { missing: (t.missing ?? []).filter((id) => !t.ambiguous?.[id]), ...((t.missing ?? []).some((id) => !t.ambiguous?.[id]) ? { missing_hint: 'Unitatea nu există în această formă (numerotarea se poate schimba la republicare). Vezi cuprinsul cu toc=true.' } : {}) } : {}),
+    ...(t.ambiguous && Object.keys(t.ambiguous).length ? { ambiguous: t.ambiguous, ambiguous_hint: 'Punctele sunt numerotate din nou în fiecare titlu: cere unul dintre id-urile din ambiguous (de exemplu titlul-4/pct-12).' } : {}),
     ...(t.truncated ? { truncated: true } : {}),
     ...(t.position ? { position: t.position } : {}),
     next_cursor: t.next_unit ?? null,

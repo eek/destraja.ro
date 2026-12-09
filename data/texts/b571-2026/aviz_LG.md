@@ -1,6 +1,6 @@
 ## AVIZ
 
-# referitor la propunerea legislativă privind utilizarea daunelor-interese încasate din executarea contractelor de achiziții publice din cadrul Ministerul Apărării Naționale
+referitor la propunerea legislativă privind utilizarea daunelor-interese încasate din executarea contractelor de achiziții publice din cadrul Ministerul Apărării Naționale
 
 Analizând propunerea legislativă privind utilizarea daunelor-interese încasate din executarea contractelor de achiziții publice din cadrul Ministerul Apărării Naționale (b571/19.10.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5175/26.10.2026 și înregistrată la Consiliul Legislativ cu nr. D888/27.10.2026,
 
@@ -26,7 +26,7 @@ Potrivit Expunerii de motive, „Mecanismul propus urmărește un echilibru înt
 
 6\. La art. 1, întrucât mecanismul de repartizare preconizat se aplică indiferent de sursa de finanțare a contractelor de achiziții publice, propunem să se precizeze în mod expres că, în cazul contractelor finanțate integral sau parțial din fonduri ale Uniunii Europene ori prin instrumente de finanțare ale acesteia, repartizarea daunelor-interese încasate se face cu respectarea obligațiilor de regularizare, de restituire sau de utilizare cu o destinație determinată, în măsura în care regimul finanțării prevede asemenea obligații pentru sumele încasate cu acest titlu.
 
-La lit. a), având în vedere că, potrivit soluției preconizate, Ministerul Apărării Naționale reține cota de 30% inclusiv din sumele încasate de instituțiile publice din subordinea sa, pentru precizia normei, propunem să se precizeze cui îi revine obligația de a vira această cotă către minister și cum se înscriu sumele astfel virate în bugetul acestuia.
+La lit. a), având în vedere că, potrivit soluției preconizate, Ministerul Apărării Naționale reține cota de 30% inclusiv din sumele încasate de instituțiile publice din subordinea sa, pentru precizia normei,, propunem să se precizeze cui îi revine obligația de a vira această cotă către minister și cum se înscriu sumele astfel virate în bugetul acestuia.
 
 La lit. c), propunem să se precizeze data de la care cota de 20% primește destinația specială preconizată pentru constituirea fondului pentru actualizarea pensiilor militare de stat, precum și regimul sumelor aferente acestei cote până la acea dată. În ipoteza în care fondul respectiv urmează să fie constituit printr-o lege ulterioară, propunem ca, până la intrarea în vigoare a acesteia, sumele respective să urmeze regimul general al veniturilor bugetului de stat.
 
@@ -52,6 +52,6 @@ Totodată, întrucât textul califică aceste stimulente ca fiind distincte de p
 
 Totodată, pe cale de consecință, propunem ca ordinul ministrului prevăzut la art. 7 să reglementeze modalitățile de aplicare a acestor reguli, inclusiv documentele justificative, procedura de evaluare a contribuției individuale, evidența sumelor și plata stimulentelor.
 
-PRESEDANIE
+PRESEDINTE \*
 
 Florin IORDACHE

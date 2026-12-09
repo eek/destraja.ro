@@ -4,9 +4,14 @@
 // numerele de proiect potrivite exact („B598”, „PL-x 136/2026”) și întoarce pasajul din text care se potrivește. Tot
 // de acolo vine presa: articolele despre ce cauți, din indexul nostru de știri, doar cu titlul, publicația, data și
 // linkul (fără textul articolului); /cauta/presa.json adaugă numele publicațiilor și proiectul, la articolele verificate.
+// O adresă lipită în câmp (fișa de pe senat.ro sau cdep.ro, pagina de pe destrajă.ro) nu se caută după sens: o citim cu
+// parseBillRef, ca MCP-ul, și găsim proiectul în /date/index-id.json; rezultatul spune că adresa s-a potrivit exact.
 // Jurnalul căutărilor merge la Worker-ul nostru (/api/cauta, worker/search.ts), niciodată la Google Analytics.
 
+import { billsFromLink, isLink, type IdIndex, type LinkMatch } from './bill-ids';
 import { normalize } from './format';
+
+export type { LinkMatch };
 import type { RiskLevel } from './types';
 
 export const SEARCH_API = 'https://cauta.destraja.ro/api/cauta';
@@ -27,6 +32,8 @@ export type BillHit = {
   exact: boolean;
   /** De ce a venit primul: e inițiat de omul căutat sau se referă la legea căutată (lipsește la API-ul vechi). */
   why?: { kind: 'person' | 'law'; label: string } | null;
+  /** Pus de noi, nu de API: site-ul adresei lipite în căutare care a dus exact la proiect („senat.ro”). */
+  via?: string;
   /** `terms`: cuvintele din pasaj (fără diacritice) care se potrivesc cu căutarea, după aceeași regulă ca în API (aceeași
    *  rădăcină, același cuvânt sau rădăcina lungă în interior: „anticomuniste” la „comunism”); lipsește la API-ul vechi. */
   match: { score: number; text: string; where: string; terms?: string[] } | null;
@@ -112,13 +119,35 @@ export function mergePress(found: PressHit[], exactSlugs: string[], index: Press
   });
 }
 
-/** Proiectele și presa pentru o căutare, într-o singură cerere (vectorul întrebării se calculează o dată). */
-export async function searchSite(q: string, signal?: AbortSignal): Promise<{ bills: BillHit[]; press: PressHit[] }> {
+let idIndex: Promise<IdIndex | null> | null = null;
+/** Indexul de numere, o singură dată pe pagină și doar când cineva lipește o adresă; la eroare, căutarea merge mai departe după sens. */
+function loadIdIndex(): Promise<IdIndex | null> {
+  idIndex ??= fetch('/date/index-id.json')
+    .then((r) => (r.ok ? (r.json() as Promise<IdIndex>) : null))
+    .catch(() => null);
+  return idIndex;
+}
+
+async function askApi(q: string, signal?: AbortSignal): Promise<{ results: BillHit[]; presa?: PressHit[] }> {
   const r = await fetch(`${SEARCH_API}?${new URLSearchParams({ q, n: '20', presa: '1' })}`, { signal });
   if (r.status === 429) throw new SearchError('rate');
   if (!r.ok) throw new SearchError('down');
-  const body = (await r.json()) as { results: BillHit[]; presa?: PressHit[] };
-  return { bills: body.results, press: body.presa ?? [] };
+  return (await r.json()) as { results: BillHit[]; presa?: PressHit[] };
+}
+
+/** Proiectele și presa pentru o căutare, într-o singură cerere (vectorul întrebării se calculează o dată). La o adresă:
+ *  doar proiectele de la ea, marcate cu site-ul ei, sau niciunul cu `link` pus, ca pagina să spună că adresa nu e cunoscută. */
+export async function searchSite(q: string, signal?: AbortSignal): Promise<{ bills: BillHit[]; press: PressHit[]; link: LinkMatch | null }> {
+  const index = isLink(q) ? await loadIdIndex() : null;
+  const link = index ? billsFromLink(q, index) : null;
+  if (!link) {
+    const body = await askApi(q, signal);
+    return { bills: body.results, press: body.presa ?? [], link: null };
+  }
+  if (!link.slugs.length) return { bills: [], press: [], link };
+  const bodies = await Promise.all(link.slugs.slice(0, 4).map((slug) => askApi(slug, signal)));
+  const bills = bodies.flatMap((body, i) => body.results.filter((b) => b.slug === link.slugs[i]).map((b) => ({ ...b, exact: true, via: link.host })));
+  return { bills, press: bodies[0]?.presa ?? [], link };
 }
 
 /** Cuvintele căutate care merită evidențiate în pasaj: fără diacritice, de cel puțin 3 litere. */

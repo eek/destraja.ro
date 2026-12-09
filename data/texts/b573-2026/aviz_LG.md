@@ -1,6 +1,6 @@
-# AVIZ
+AVIZ
 
-# referitor la propunerea legislativă pentru modificarea art. 94 alin. (2) lit. a) din Legea nr. 208/2015 privind alegerea Senatului și a Camerei Deputaților, precum și pentru organizarea și funcționarea Autorității Electorale Permanente
+referitor la propunerea legislativă pentru modificarea art. 94 alin. (2) lit. a) din Legea nr. 208/2015 privind alegerea Senatului și a Camerei Deputaților, precum și pentru organizarea și funcționarea Autorității Electorale Permanente
 
 Analizând propunerea legislativă pentru modificarea art. 94 alin. (2) lit. a) din Legea nr. 208/2015 privind alegerea Senatului și a Camerei Deputaților, precum și pentru organizarea și funcționarea Autorității Electorale Permanente (b573/19.10.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5175/26.10.2026 și înregistrată la Consiliul Legislativ cu nr. D890/27.10.2026,
 
@@ -28,7 +28,7 @@ Față de aceste aspecte, apreciem că limita temporală de un an reprezintă o 
 
 5\. Sub rezerva celor de mai sus, pentru respectarea exigențelor de redactare a actelor normative, expresia „Articol Unic” se va reda sub forma „Articol unic”.
 
-PRESEDANTE
+PREȘEDANTE
 
 Florin IORDACHE
 

@@ -129,8 +129,24 @@ export interface BillDossier extends BillSummary {
     memo_url: string | null;
   };
   links: { page: string | null; official: string; senate: string | null; chamber: string | null };
+  /** Actele în vigoare pe care le modifică textul proiectului, găsite automat (data/baseline); lipsește când nu știm. */
+  amends_acts?: AmendedAct[];
+  /** Forma textului din care sunt luate amends_acts (forma inițiatorului, a Senatului…). */
+  amends_acts_form?: string;
   licence: string;
   built_at: string;
+}
+
+export interface AmendedAct {
+  /** Cum e citat actul în proiect: „Legea nr. 227/2015”. */
+  reference: string;
+  /** Id-ul pentru uneltele MCP de acte (get_act, get_act_text): „portal:171282”, exact, după documentul de pe Portalul Legislativ. */
+  id: string;
+  portal_id: number;
+  /** Articolele atinse, ca id-uri de unități (art-291, art-34^1), pe numerotarea formei consolidate citite. */
+  units: string[];
+  acte_url: string;
+  portal_url: string;
 }
 
 const LICENCE = `${CONTENT_LICENSE.name} (${CONTENT_LICENSE.url}). Sursa: destrajă.ro, cu legătura la pagina proiectului.`;
@@ -172,6 +188,21 @@ async function memoUrl(id: string): Promise<string | null> {
   } catch {
     return null;
   }
+}
+
+type BaselineFile = { form?: string; acts?: { reference?: string; status?: string; url?: string; articles?: { num?: string; status?: string }[] }[] };
+
+/** Actele modificate de proiect, din data/baseline/<slug>.json (doar cele găsite pe Portalul Legislativ). */
+async function amendedActs(slug: string): Promise<Pick<BillDossier, 'amends_acts' | 'amends_acts_form'>> {
+  const b = await readJson<BaselineFile>(path.join('data', 'baseline', `${slug}.json`));
+  const out: AmendedAct[] = [];
+  for (const a of b?.acts ?? []) {
+    const pid = Number(/DetaliiDocument(?:Afis)?\/(\d{1,9})/.exec(a.url ?? '')?.[1]);
+    if (a.status !== 'found' || !pid || !a.reference || out.some((x) => x.portal_id === pid)) continue;
+    const units = unique((a.articles ?? []).filter((x) => x.status === 'found' && x.num && /^[0-9a-z^]{1,12}$/i.test(x.num)).map((x) => `art-${x.num!.toLowerCase()}`)).slice(0, 40);
+    out.push({ reference: a.reference.replace(/\s+/g, ' ').trim(), id: `portal:${pid}`, portal_id: pid, units, acte_url: `https://destraja.ro/acte/p/${pid}`, portal_url: `https://legislatie.just.ro/Public/DetaliiDocument/${pid}` });
+  }
+  return out.length ? { amends_acts: out, amends_acts_form: (b?.form && FORM_LABEL[b.form]) || b?.form || undefined } : {};
 }
 
 function pairwiseComparison(slug: string | undefined, level: RiskLevel): NonNullable<BillDossier['analysis']>['pairwise_comparison'] {
@@ -442,6 +473,7 @@ async function senateDossier(b: EnrichedBill, today: string): Promise<BillDossie
     analysis,
     submission: { window: stage.window, how: stage.guidance, recipients, ...(stage.in_debate ? formFields(b.analysis, analysis, outdated) : NO_FORM), memo_url: stage.in_debate ? await memoUrl(b.id) : null },
     links: { page: s.url, official: chamber?.row.url ?? b.sheetUrl, senate: b.sheetUrl, chamber: chamber?.row.url ?? null },
+    ...(await amendedActs(b.slug)),
     licence: LICENCE,
     built_at: builtAt,
   };
@@ -499,6 +531,7 @@ async function chamberDossier(bill: CdepBill, a: BillAnalysis | null, today: str
       memo_url: stage.in_debate ? await memoUrl(bill.numar) : null,
     },
     links: { page, official: bill.url, senate: null, chamber: bill.url },
+    ...(await amendedActs(bill.slug)),
     licence: LICENCE,
     built_at: builtAt,
   };

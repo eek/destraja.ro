@@ -1,10 +1,11 @@
 {
   "slug": "plx-482-2026",
   "billId": "PL-x 482/2026",
-  "updatedAt": "2026-11-30T22:07:39.325Z",
+  "updatedAt": "2026-12-08T09:55:09.729Z",
   "plan": [
     "initiator",
-    "senat"
+    "senat",
+    "camera"
   ],
   "versions": [
     {
@@ -37,6 +38,23 @@
         "agy": 4,
         "claude": 2,
         "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "camera",
+      "label": "Forma adoptată de Cameră",
+      "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl482_cd482_26.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Pedepse mai mari pentru cine îi amenință sau agresează pe notari",
+      "summaryTlDr": "Este o modificare penală punctuală și coerentă: notarii primesc aceeași protecție deja acordată avocaților și executorilor judecătorești. Riscul pentru cetățeni e minim. Singurele puncte discutabile sunt extinderea conceptului de „ultraj judiciar” la o activitate necontencioasă și câteva neclarități de redactare.",
+      "scores": {
+        "agy": 4,
+        "claude": 2,
+        "codex": 2
       },
       "method": "whole-text-v1",
       "agyModel": "gemini-4-neon-high"
@@ -101,6 +119,70 @@
         "prompt": 4
       },
       "updatedAt": "2026-11-26T19:11:22.499Z"
+    },
+    {
+      "from": "senat",
+      "to": "camera",
+      "direction": "la_fel",
+      "headline": "Fără schimbări de fond: protecția notarilor ca la executori rămâne, doar alineatul e renumerotat (6)",
+      "summary": "Conținutul e identic: notarul public e protejat ca un magistrat, cu pedepse mai mari cu jumătate pentru agresori. Acum textul e numerotat alin. (6), evitând dublarea alin. (5) al executorilor. Schimbarea e doar de tehnică legislativă.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Trimiterea „în mod corespunzător” la alin. (3) lasă neclar dacă familia notarului e protejată",
+            "major": false,
+            "article": "art. 279 alin. (6) Cod penal"
+          },
+          {
+            "text": "Notarul e protejat mai larg decât judecătorul și procurorul din alin. (1)",
+            "major": false,
+            "article": "art. 279 alin. (6) Cod penal"
+          }
+        ],
+        "good": [
+          {
+            "text": "Violența sau amenințarea contra notarului se pedepsește cu limite majorate cu jumătate",
+            "major": true,
+            "article": "art. 279 alin. (6) Cod penal"
+          },
+          {
+            "text": "Sunt acoperite și faptele „în legătură cu” atribuțiile, inclusiv răzbunarea ulterioară",
+            "major": true,
+            "article": "art. 279 alin. (6) Cod penal"
+          },
+          {
+            "text": "Prin trimiterea la alin. (3), protecția se poate extinde la membrii familiei notarului",
+            "major": true,
+            "article": "art. 279 alin. (6) Cod penal"
+          },
+          {
+            "text": "Numerotarea alin. (6) e corectă, fără conflict cu alin. (5) pentru executori",
+            "major": false,
+            "article": "art. 279 alin. (6) Cod penal"
+          },
+          {
+            "text": "Textul urmează modelul deja în vigoare pentru executori, deci aplicare coerentă",
+            "major": false,
+            "article": "art. 279 alin. (6) Cod penal"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 4,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "b7183630ac2e4937",
+        "b": "0283ff18c74d9c75",
+        "findings": "ae040a81060f416c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-08T09:55:09.729Z"
     }
   ]
 }

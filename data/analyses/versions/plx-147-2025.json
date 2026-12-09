@@ -1,0 +1,233 @@
+{
+  "slug": "plx-147-2025",
+  "billId": "PL-x 147/2025",
+  "updatedAt": "2026-12-08T10:05:58.661Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L107FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Standardul național de competențe digitale și un registru cu datele celor care fac cursuri",
+      "summaryTlDr": "Cadrul DigCompRo este util și inofensiv: un set de repere care nu obligă cetățenii sau firmele și nu prevede sancțiuni. Problema reală e registrul de date personale de la ADR. Legea nu spune ce date se strâng, cât timp se păstrează și cine are acces, ci lasă totul pe seama unui ordin de ministru.",
+      "scores": {
+        "agy": 4,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/100/40/7/se153.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Cadrul de competențe digitale: ordonanța e inofensivă, dar Senatul a adăugat salarii speciale la ADR și filtrul CSAT în securitatea cibernetică",
+      "summaryTlDr": "Ordonanța inițială este un cadru de referință tehnic și util, practic fără obligații pentru cetățeni. Forma Senatului adaugă însă prevederi fără legătură cu tema: angajări IT la ADR cu salarii de până la 6 ori câștigul mediu, fixate prin decizia președintelui, contracte pe durată determinată fără limită și un aviz conform CSAT, fără cale de atac expresă, pentru intrarea în comunitatea de securitate cibernetică.",
+      "scores": {
+        "agy": 8,
+        "claude": 6,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_riscant",
+      "headline": "Senatul a adăugat aviz CSAT pentru firmele de securitate cibernetică și angajări IT la ADR fără limite",
+      "summary": "Inițial proiectul doar aproba cadrul de competențe digitale. Acum ADR poate angaja specialiști IT temporar fără limitele Codului muncii, cu salarii stabilite intern. Firmele intră în comunitatea de securitate cibernetică doar cu aviz CSAT, fără cale de atac prevăzută.",
+      "changes": [
+        {
+          "title": "Firmele de securitate cibernetică au nevoie de aviz CSAT",
+          "text": "Art. 1⁵, nou: intrarea în comunitatea de competențe în securitate cibernetică depinde de un aviz conform CSAT, cu criterii vagi, termen de până la 4 luni și fără motivare sau cale de atac prevăzute.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 1⁵",
+          "before": null,
+          "after": "pe baza avizului conform emis de Consiliului Suprem de Apărare al Țării, denumit în continuare CSAT, în termen de maximum 4 luni de la data solicitării",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Membrii pot fi excluși oricând la cererea CSAT",
+          "text": "Art. 1⁵ alin. (8), nou: calitatea de membru poate fi retrasă oricând la solicitarea CSAT. Textul nu prevede procedură, termen sau drept de contestare.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 1⁵ alin. (8)",
+          "before": null,
+          "after": "calitatea de membru este retrasă prin decizie a NCC-RO, la solicitarea CSAT",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Contracte temporare IT la ADR, reînnoibile fără limită",
+          "text": "Art. 1³ alin. (1), nou: ADR angajează specialiști IT pe durată determinată prin derogare de la Codul muncii. Dispar plafonul de 36 de luni și limita contractelor succesive.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 1³ alin. (1)",
+          "before": null,
+          "after": "ADR poate angaja personal calificat în domeniul tehnologiei informației și comunicațiilor, personal contractual încadrat cu contract individual de muncă, pe perioadă determinată, încheiat prin derogare de la prevederile art.82 alin.(3)-(5) și ale art.84 alin.(1) din Legea nr.53/2003 - Codul muncii",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Salarii de până la 6 ori media, stabilite intern",
+          "text": "Art. 1³ alin. (3), (5) și (6), noi: numărul posturilor, selecția și salariile se decid de președintele ADR, prin derogare de la Legea-cadru 153/2017. Legea nu prevede o fișă financiară.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 1³ alin. (6)",
+          "before": null,
+          "after": "în cuantum de până la de 6 ori valoarea câștigului salarial mediu brut utilizat la fundamentarea bugetului asigurărilor sociale de stat, prin decizie a președintelui ADR, cu avizul MEDAT",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Specialiștii IT pot fi concediați după evaluări semestriale",
+          "text": "Art. 1⁴, nou: specialiștii sunt evaluați la 6 luni, iar contractul poate înceta. Criteriile și procedura se stabilesc prin decizie internă a președintelui ADR.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 1⁴ alin. (1)",
+          "before": null,
+          "after": "Performanțele profesionale ale specialiștilor prevăzuți la art.1³ se evaluează periodic, la fiecare 6 luni, cu posibilitatea încetării contractului de muncă, pe baza criteriilor și procedurii de evaluare, aprobată prin decizie a președintelui ADR.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Stimulentele din fonduri UE, stabilite prin decizie ADR",
+          "text": "Art. 1⁶, nou: modifică art. 11 alin. (3) din OUG 133/2021. Președintele ADR poate stabili prin decizie stimulentele pentru personalul care gestionează programe cu fonduri europene.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": "art. 1⁶",
+          "before": null,
+          "after": "respectiv prin decizie a președintelui Autorității pentru Digitalizarea României",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Registrul beneficiarilor e accesibil «altor autorități», fără autorități și scop precizate",
+            "major": true,
+            "article": "art. 1 alin. (2)-(3) OUG"
+          },
+          {
+            "text": "Categoriile de date și măsurile de protecție sunt delegate unui ordin MEDAT",
+            "major": true,
+            "article": "art. 2 OUG"
+          },
+          {
+            "text": "Legea nu fixează durata de păstrare a datelor personale",
+            "major": true,
+            "article": "art. 2 OUG"
+          },
+          {
+            "text": "Aviz CSAT obligatoriu pentru firme, cu criterii vagi precum «conduită corporativă etică»",
+            "major": true,
+            "article": "art. 1⁵ alin. (5)"
+          },
+          {
+            "text": "Respingerea sau excluderea din comunitate nu are motivare ori cale de atac",
+            "major": true,
+            "article": "art. 1⁵ alin. (7)-(8)"
+          },
+          {
+            "text": "Contracte temporare reînnoibile nelimitat, prin derogare de la Codul muncii",
+            "major": true,
+            "article": "art. 1³ alin. (1)"
+          },
+          {
+            "text": "Posturile, selecția și salariile se decid intern, fără concurs reglementat prin lege",
+            "major": true,
+            "article": "art. 1³ alin. (3)-(6)"
+          },
+          {
+            "text": "Lipsește fișa financiară, deși sunt create posturi bine plătite",
+            "major": true,
+            "article": "art. 1³ alin. (6)"
+          },
+          {
+            "text": "Destinatarii datelor apar în expunerea de motive, dar nu în lege",
+            "major": false,
+            "article": "art. 1 OUG"
+          },
+          {
+            "text": "Statut precar pentru personalul care administrează SEAP, ROeID, Ghișeul.ro",
+            "major": false,
+            "article": "art. 1⁴"
+          }
+        ],
+        "good": [
+          {
+            "text": "Cetățenii și firmele nu au obligații, taxe sau sancțiuni din cadrul DigCompRo",
+            "major": true,
+            "article": "art. 9 anexă"
+          },
+          {
+            "text": "Ordinul privind datele personale se emite cu avizul ANSPDCP",
+            "major": false,
+            "article": "art. 2 OUG"
+          },
+          {
+            "text": "DigCompRo devine referință pentru standardele ocupaționale și educație",
+            "major": false,
+            "article": "art. 9 anexă"
+          },
+          {
+            "text": "ADR devine punct unic de contact pentru Europa Digitală și identitatea digitală",
+            "major": false,
+            "article": "art. 1¹ alin. (1)"
+          },
+          {
+            "text": "Se înființează o direcție pentru guvernanța datelor și interoperabilitate, din structuri existente",
+            "major": false,
+            "article": "art. 1¹ alin. (3)"
+          },
+          {
+            "text": "Comisia de concurs include și reprezentanți MEDAT, nu doar ai ADR",
+            "major": false,
+            "article": "art. 1³ alin. (4)"
+          },
+          {
+            "text": "Evaluarea specialiștilor se bazează pe indicatori de performanță",
+            "major": false,
+            "article": "art. 1⁴ alin. (2)"
+          },
+          {
+            "text": "Deciziile privind aderarea se publică pe site și se comunică solicitantului",
+            "major": false,
+            "article": "art. 1⁵ alin. (2)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 53,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "1a0ceb007c449f95",
+        "b": "b8799a88c41aae51",
+        "findings": "fc1f30c6849c4b50",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-08T10:05:58.661Z"
+    }
+  ]
+}

@@ -1,13 +1,17 @@
-// Căutarea și API-ul JSON (contract §10): aceleași forme pentru site (/cauta), MCP-ul Worker-ului și /urmaresc.
+// Căutarea și API-ul JSON (contract §10): aceleași forme pentru site (/cauta), MCP-ul Worker-ului și /urmaresc. Pentru MCP
+// (ramura mcp-acte) sunt în plus: /api/acte/<slug>/text (textul pe bucăți, cuprinsul, formele), versions și texts în
+// /api/acte/<slug>, filtrul incredere= pe /relatii. De trecut în contract la versiunea următoare.
 
 import { parseCitation, ftsQuery } from './cite.mjs';
 import { numberNorm } from './norm.mjs';
-import { FOOTER_NOTE, portalUrl } from './format.mjs';
-import { actUrl, robotsFor } from './render.mjs';
-import { isIsoDate } from './format.mjs';
+import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate } from './format.mjs';
+import { actUrl, robotsFor, labelFromId } from './render.mjs';
 
 const KIND_WEIGHT = { cod: 6, lege: 5, oug: 5, og: 4, hg: 4, 'decret-lege': 3, 'decizie-ccr': 3 };
 const KIND_RE = /^[a-z0-9-]{1,40}$/;
+const VERSIONS_MAX = 400;
+const RELATIONS_SCAN = 20000;
+const UNIT_RE = /^[a-z0-9^/-]{1,80}$/;
 
 export class ApiError extends Error {
   constructor(status, code, message) {
@@ -166,11 +170,18 @@ function findChild(u, id) {
   return null;
 }
 
+/** Un bloc ca text simplu: tabelele pe rânduri cu „ | ”, ce lipsește din copie spus ca atare. */
+function blockText(b) {
+  if (b.t === 'missing') return `[Lipsește din copia noastră (${b.what || 'conținut'})${b.text ? `: ${b.text}` : ''}]`;
+  if (b.t === 'table' && Array.isArray(b.rows)) return b.rows.map((r) => r.join(' | ')).join('\n');
+  return b.text ?? '';
+}
+
 function flatten(u) {
   const parts = [];
   const walk = (x) => {
     if (x.label && x !== u) parts.push(x.label);
-    for (const b of x.blocks || []) parts.push(b.text ?? (b.rows ? b.rows.map((r) => r.join(' | ')).join('\n') : ''));
+    for (const b of x.blocks || []) parts.push(blockText(b));
     for (const c of x.children || []) walk(c);
   };
   walk(u);
@@ -183,6 +194,7 @@ export function actJson(g, act, params = {}) {
   const latest = act.latest_form_id ? g.version(act.latest_form_id) : null;
   const pending = latest ? g.includes(latest.form_id).filter((i) => i.state !== 'confirmed').map((i) => ({ act_id: g.byId(i.amending_id)?.slug ?? null, cite: i.amending_cite, state: i.state })) : [];
   const nums = act.number_raw ?? null;
+  const versions = g.versions(act.id);
   let text = null;
   if (params.unitati) {
     const ids = String(params.unitati).split(',').map((s) => s.trim()).filter((s) => /^[a-z0-9^/-]{1,80}$/.test(s)).slice(0, 20);
@@ -200,7 +212,7 @@ export function actJson(g, act, params = {}) {
       status: statusJson(g, act),
       contested: g.contested.acts.has(act.slug),
       portal_ids: g.portalIds(act.id), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, url: actUrl(act), text_policy: act.text_policy,
-      indexable: robotsFor(act).startsWith('index'), code_name: act.code_name, code_of: act.code_of ? actRef(g.byId(act.code_of)) : null, flags: act.flags,
+      indexable: robotsFor(act).startsWith('index'), code_name: act.code_name, code_of: act.code_of ? actRef(g.byId(act.code_of)) : null, code_body: g.codeBodyOf ? (actRef(g.codeBodyOf(act.id)) ?? null) : null, flags: act.flags,
     },
     // Doar relațiile confirmate; null cât timp generația nu are încă încrederea pe relații.
     stats: st.verified
@@ -212,6 +224,10 @@ export function actJson(g, act, params = {}) {
     latest_form: latest ? { form_id: latest.form_id, valid_from: latest.valid_from, integrated: latest.integrated, has_text: !!latest.doc, pending } : null,
     publications: g.publications(act.id).filter((p) => p.kind !== 'original').map((p) => ({ portal_id: p.portal_id, kind: p.kind, era: p.era, mo: mo(p) })),
     relations: g.relationCounts(act.id),
+    // Pentru MCP (ramura mcp-acte): formele consolidate (cele mai noi întâi) și textele publicate, pentru MCP (get_act, get_act_text).
+    versions_total: versions.length,
+    versions: versions.slice(0, VERSIONS_MAX).map((v) => ({ form_id: v.form_id, valid_from: v.valid_from, integrated: v.integrated, has_text: !!v.doc })),
+    texts: act.text_policy === 'link_only' ? [] : g.texts(act.id).map((t) => ({ era: t.era, portal_id: t.portal_id, chars: t.chars, units: t.units, origin: t.origin })),
     text,
     labels: { text: act.text_policy === 'link_only' ? 'Textul conține date personale și nu e copiat.' : 'Forma publicată în Monitorul Oficial, după Portalul Legislativ.' },
     notice: FOOTER_NOTE,
@@ -232,7 +248,22 @@ export function relationsJson(g, act, params = {}) {
       throw new ApiError(400, 'bad_request', 'Cursor invalid.');
     }
   }
-  const rows = g.relations(act.id, dir, { effect, since, cursor, limit: limit + 1 });
+  // Pentru MCP: incredere=confirmat | neconfirmat filtrează după încrederea efectivă (cu lista contestată), deci în JS, pe loturi.
+  const want = params.incredere === 'confirmat' ? true : params.incredere === 'neconfirmat' ? false : null;
+  let rows;
+  if (want === null) rows = g.relations(act.id, dir, { effect, since, cursor, limit: limit + 1 });
+  else {
+    rows = [];
+    let cur = cursor;
+    for (let scanned = 0; rows.length <= limit && scanned < RELATIONS_SCAN; ) {
+      const batch = g.relations(act.id, dir, { effect, since, cursor: cur, limit: 500 });
+      scanned += batch.length;
+      for (const r of batch) if (g.isConfirmed(r) === want && rows.length <= limit) rows.push(r);
+      if (batch.length < 500) break;
+      const lastRow = batch[batch.length - 1];
+      cur = `${lastRow.published_on || ''}|${lastRow.id}`;
+    }
+  }
   const items = rows.slice(0, limit).map((r) => {
     const other = dir === 'in' ? g.byId(r.from_id) : r.to_id != null && !r.target_ambiguous ? g.byId(r.to_id) : null;
     const confidence = g.confidence(r);
@@ -249,5 +280,206 @@ export function relationsJson(g, act, params = {}) {
   });
   const last = rows[limit - 1];
   const next = rows.length > limit && last ? Buffer.from(`${last.published_on || ''}|${last.id}`).toString('base64url') : null;
-  return { generation: g.generation, data_date: g.dataDate, act_id: act.slug, dir, items, next_cursor: next };
+  return { generation: g.generation, data_date: g.dataDate, act_id: act.slug, dir, confidence_filter: want === null ? null : want ? 'confirmat' : 'neconfirmat', items, next_cursor: next };
+}
+
+// ---------------------------------------------------------------- textul pe bucăți (pentru MCP get_act_text)
+
+const TEXT_DEFAULT = 15000;
+const TEXT_MAX = 30000;
+const TOC_MAX = 3000;
+const CHANGE_EFFECTS = new Set(['modifica', 'completeaza', 'abroga', 'suspenda', 'proroga', 'deroga', 'aproba_cu_modificari']);
+const todayUtc = () => new Date().toISOString().slice(0, 10);
+
+function moText(p) {
+  if (!p) return 'Monitorul Oficial';
+  if (p.mo_number === 0) return 'fără număr de Monitor Oficial';
+  const part = p.mo_part === 'BO' ? 'Buletinul Oficial' : 'Monitorul Oficial';
+  return `${part}${p.mo_number != null ? ` nr. ${p.mo_number}${p.mo_bis ? ' bis' : ''}` : ''}${p.mo_date ? ` din ${dateRo(p.mo_date)}` : ''}`;
+}
+
+/** Textul publicat dintr-o eră (0 = publicarea inițială, 1, 2… = republicările). */
+function publishedForm(g, act, era) {
+  const all = g.texts(act.id);
+  const t = era == null ? all[all.length - 1] : all.find((x) => x.era === era);
+  if (!t) return null;
+  const pub = t.era ? g.publications(act.id).find((p) => p.kind === 'republicare' && p.era === t.era) : null;
+  const where = t.era ? moText(pub) : moText(act);
+  return {
+    hash: t.doc,
+    form: { kind: t.era ? 'republished' : 'published', form_id: null, valid_from: null, era: t.era, portal_id: t.portal_id, origin: t.origin },
+    label: t.era ? `Forma republicată în ${where}, după Portalul Legislativ (fără modificările de după republicare).` : `Forma publicată în ${where}, după Portalul Legislativ.`,
+  };
+}
+
+function consolidatedForm(v) {
+  return {
+    hash: v.doc,
+    form: { kind: 'consolidated', form_id: v.form_id, valid_from: v.valid_from, era: v.era, integrated: v.integrated },
+    label: `Formă consolidată informativă a Portalului Legislativ, aplicabilă de la ${dateRo(v.valid_from)}.`,
+  };
+}
+
+/** Forma cerută: ultima (implicit: forma consolidată aplicabilă azi, altfel ultimul text publicat), publicata, r<era>, o dată, v<formId>. */
+function pickForm(g, act, forma, today) {
+  if (forma === 'ultima') {
+    const v = g.versionAt(act.id, today);
+    const out = v ? consolidatedForm(v) : publishedForm(g, act, null);
+    if (out) {
+      const newer = g.versions(act.id).find((x) => x.doc && x.valid_from && x.valid_from > today);
+      if (newer) out.newer = { form_id: newer.form_id, valid_from: newer.valid_from };
+    }
+    return out;
+  }
+  if (forma === 'publicata') return publishedForm(g, act, 0) || publishedForm(g, act, g.texts(act.id)[0]?.era ?? 0);
+  let m;
+  if ((m = /^r(\d{1,2})$/.exec(forma))) {
+    const out = publishedForm(g, act, Number(m[1]));
+    if (!out) throw new ApiError(404, 'not_found', `Nu avem textul republicării ${m[1]} pentru ${act.cite}.`);
+    return out;
+  }
+  if (isIsoDate(forma)) {
+    const v = g.versionAt(act.id, forma);
+    if (!v) throw new ApiError(404, 'not_found', `Nu avem o formă consolidată a actului ${act.cite} aplicabilă la ${forma}.`);
+    return consolidatedForm(v);
+  }
+  if ((m = /^v(\d{1,9})$/.exec(forma))) {
+    const v = g.version(Number(m[1]));
+    if (!v || v.act_id !== act.id) throw new ApiError(404, 'not_found', `Forma v${m[1]} nu e a actului ${act.cite}.`);
+    if (!v.doc) throw new ApiError(404, 'not_found', `Textul formei v${m[1]} nu e preluat încă de pe Portalul Legislativ.`);
+    return consolidatedForm(v);
+  }
+  throw new ApiError(400, 'bad_request', 'forma: ultima, publicata, r<număr>, AAAA-LL-ZZ sau v<id>.');
+}
+
+/** Modificările confirmate publicate după data formei: pot lipsi din ea. */
+function changesAfter(g, act, validFrom) {
+  if (!validFrom) return [];
+  const out = [];
+  for (const r of g.q.relInAll.iterate(act.id)) {
+    if (!r.published_on || r.published_on <= validFrom || !CHANGE_EFFECTS.has(r.effect) || !g.isConfirmed(r)) continue;
+    out.push(r);
+  }
+  out.sort((a, b) => (b.published_on || '').localeCompare(a.published_on || ''));
+  const seen = new Set();
+  const list = [];
+  for (const r of out) {
+    if (seen.has(r.from_id)) continue;
+    seen.add(r.from_id);
+    list.push({ act: actRef(g.byId(r.from_id)), effect: r.effect, published_on: r.published_on, effective_on: r.effective_on });
+    if (list.length >= 10) break;
+  }
+  return list;
+}
+
+const unitLabel = (it) => (it.u ? it.u.label || labelFromId(it.u.id) : labelFromId(it.id));
+const unitText = (u) => [u.title, flatten(u)].filter(Boolean).join('\n');
+
+/** GET /api/acte/<slug>/text?forma=&unitati=&de_la=&max=&cuprins=1. */
+/**
+ * Textul unui act. Legea care doar adoptă un cod (Legea nr. 53/2003 → Codul muncii) are de obicei doar preambulul: când
+ * are corpul codului și nu are unitățile cerute (sau are cel mult preambulul și un articol), răspundem cu textul codului,
+ * cu `code_of_law` și o notă, ca „Legea nr. 227/2015 art. 291” să ducă la art. 291 din Codul fiscal.
+ */
+export function textJson(g, act, params = {}, today = todayUtc()) {
+  const own = actTextJson(g, act, params, today);
+  const body = g.codeBodyOf ? g.codeBodyOf(act.id) : null;
+  if (!body || body.id === act.id) return own;
+  const asked = String(params.unitati || '').split(',').filter(Boolean);
+  const thin = own.available === false || (own.total_units ?? 0) <= 2;
+  if (!(asked.length ? (own.missing?.length ?? 0) > 0 && thin : thin)) return own;
+  const code = actTextJson(g, body, params, today);
+  if (code.available === false) return own;
+  return { ...code, code_of_law: actRef(act), code_note: `${act.cite} adoptă ${body.code_name || body.cite}; textul de mai jos e al codului (${body.cite}).` };
+}
+
+function actTextJson(g, act, params = {}, today = todayUtc()) {
+  const base = { generation: g.generation, data_date: g.dataDate, act: actRef(act), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, notice: FOOTER_NOTE };
+  if (act.text_policy === 'link_only') return { ...base, available: false, reason: 'link_only', message: 'Textul conține date personale și nu îl copiem; e pe Portalul Legislativ.' };
+  const forma = String(params.forma || 'ultima');
+  const max = Math.min(TEXT_MAX, Math.max(1000, Number(params.max) || TEXT_DEFAULT));
+  const picked = pickForm(g, act, forma, today);
+  if (!picked) {
+    const large = (act.flags || []).includes('too_large');
+    return { ...base, available: false, reason: large ? 'too_large' : 'no_text', message: large ? 'Textul e prea mare ca să-l copiem; e pe Portalul Legislativ.' : 'Nu avem încă textul acestui act; vezi Portalul Legislativ.' };
+  }
+  const doc = g.docShallow(picked.hash);
+  const items = doc.items || [];
+  // Unitățile de vârf, în ordine, cu calea titlurilor deasupra lor.
+  const units = [];
+  const toc = [];
+  const path = [];
+  for (const it of items) {
+    if (it.k === 'h') {
+      path.length = Math.max(0, (it.level || 1) - 1);
+      path.push(`${it.label}${it.title ? ` ${it.title}` : ''}`);
+      toc.push({ heading: path[path.length - 1], level: it.level || 1 });
+      continue;
+    }
+    if (it.k !== 'u') continue;
+    const id = it.u?.id || it.id;
+    if (!id) continue;
+    units.push({ it, id, path: path.filter(Boolean) });
+    toc.push({ id, label: unitLabel(it), chars: it.u ? JSON.stringify(it.u).length : it.n || 0 });
+  }
+  const out = {
+    ...base,
+    available: true,
+    form: picked.form,
+    label: picked.label,
+    newer_form: picked.newer || null,
+    changes_after_form: picked.form.kind === 'consolidated' ? changesAfter(g, act, picked.form.valid_from) : [],
+    pending: picked.form.kind === 'consolidated' ? g.includes(picked.form.form_id).filter((i) => i.state !== 'confirmed').map((i) => ({ act_id: g.byId(i.amending_id)?.slug ?? null, cite: i.amending_cite, state: i.state })) : [],
+    completeness: doc.completeness || null,
+    total_units: units.length,
+  };
+  if (params.cuprins === '1' || params.cuprins === 'true') {
+    return { ...out, toc: toc.slice(0, TOC_MAX), toc_truncated: toc.length > TOC_MAX };
+  }
+  const resolve = (x) => (x.it.u ? x.it.u : g.blob(x.it.h));
+  if (params.unitati) {
+    const ids = [...new Set(String(params.unitati).split(',').map((s) => s.trim()).filter((s) => UNIT_RE.test(s)))].slice(0, 20);
+    const got = [];
+    let chars = 0;
+    let truncated = false;
+    for (const id of ids) {
+      const top = units.find((x) => x.id === id || id.startsWith(`${x.id}/`));
+      if (!top) continue;
+      const tu = resolve(top);
+      const u = id === top.id ? tu : findChild(tu, id);
+      if (!u) continue;
+      const text = unitText(u);
+      if (chars + text.length > max && got.length) {
+        truncated = true;
+        continue;
+      }
+      chars += text.length;
+      got.push({ id, label: u.label || labelFromId(id), path: top.path, text: text.length > max ? `${text.slice(0, max)} […]` : text, ...(text.length > max ? { text_truncated: true } : {}) });
+    }
+    const found = new Set(got.map((u) => u.id));
+    return { ...out, units: got, missing: ids.filter((id) => !found.has(id) && !truncated), truncated, next_unit: null };
+  }
+  let start = 0;
+  if (params.de_la) {
+    const from = String(params.de_la);
+    start = units.findIndex((x) => x.id === from);
+    if (start < 0) throw new ApiError(400, 'bad_request', `Unitatea ${from.slice(0, 80)} nu există în această formă.`);
+  }
+  const got = [];
+  let chars = 0;
+  let i = start;
+  for (; i < units.length; i++) {
+    const x = units[i];
+    const u = resolve(x);
+    const text = unitText(u);
+    if (got.length && chars + text.length > max) break;
+    const cut = text.length > max;
+    got.push({ id: x.id, label: u.label || labelFromId(x.id), path: x.path, text: cut ? `${text.slice(0, max)} […]` : text, ...(cut ? { text_truncated: true } : {}) });
+    chars += Math.min(text.length, max);
+    if (cut) {
+      i++;
+      break;
+    }
+  }
+  return { ...out, units: got, position: start + 1, next_unit: i < units.length ? units[i].id : null };
 }

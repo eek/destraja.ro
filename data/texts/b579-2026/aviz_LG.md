@@ -52,7 +52,7 @@ Așa cum se va arăta mai jos cu titlu exemplificativ, prin redactarea propusă,
 
 Astfel, acestea trebuie să respecte standardele de claritate, precizie și predictibilitate consacrate de jurisprudența Curții Constituționale, respectiv în Decizia nr. 448 din 29 octombrie 2013, în care instanța de contencios constituțional a arătat, la paragraful 5, că „Deși normele de tehnică legislativă nu au valoare constituțională, Curtea a constatat că prin reglementarea acestora au fost impuse o serie de criterii obligatorii pentru adoptarea oricărui act normativ, a căror respectare este necesară pentru a asigura sistematizarea, unificarea și coordonarea legislației, precum și conținutul și forma juridică adecvate pentru fiecare act normativ. Astfel, respectarea acestor norme concură la asigurarea unei legislații care respectă principiul securității raporturilor juridice, având claritatea și previzibilitatea necesară”.
 
-Cu privire la aceste aspecte, Curtea Constituțională s-a pronunțat în mai multe rânduri², statuând că „una dintre cerințele principiului respectării legilor vizează calitatea actelor normative” și că „respectarea prevederilor Legii nr. 24/2000 privind normele de tehnică legislativă pentru elaborarea actelor normative se constituie într-un veritabil criteriu de constituționalitate prin prisma aplicării art. 1 alin. (5) din Constituție”.
+Cu privire la aceste aspecte, Curtea Constituțională s-a pronunțat în mai multe rânduri², statuând că „una dintre cerințele principiului respectării legilor vizează calitatea actelor normative” și că „respectarea prevederilor Legii nr. 24/2000 privind normele de tehnică legislativă pentru elaborarea actelor normative se constituie într-un veritabil criteriu de constitutionalitate prin prisma aplicării art. 1 alin. (5) din Constituție”.
 
 ² A se vedea paragraful 35 din Decizia Curții Constituționale nr. 22/2016 care trimite la Decizia nr. 1 din 10 ianuarie 2014, Decizia nr. 17 din 21 ianuarie 2015, publicată în Monitorul Oficial al României, Partea I, nr. 79 din 30 ianuarie 2015, paragrafele 95 și 96.
 
@@ -68,13 +68,13 @@ Astfel, de pildă, în titlu, se face referire în mod generic la cetățeni și
 
 8.2. La art. 1, sintagma „în termen optim” nu este specifică stilului normativ. Pe de o parte, imprimă un caracter ambiguu normei, iar pe de altă parte, nu se corelează cu norma propusă la art. 4 alin. (1) care prevede că „Racordarea la utilitățile esențiale se realizează în termen de maximum 90 de zile calendaristice de la data eliberării autorizației de construire”;
 
-8.3. La art. 2 lit. a) și art. 6 alin. (1) lit. c), sintagma „reședință principală” nu este consacrată juridic, generând confuzii în raport cu distinția legală dintre domiciliu și reședință, prin raportare acesteia la art. 87 și 88 din Codul civil, potrivit cărora domiciliul persoanei fizice este acolo unde aceasta declară că își are locuința principală, în timp ce reședința persoanei fizice este în locul unde aceasta își are locuința secundară. Totodată, aceasta nu permite identificarea cu suficientă precizie a situației juridice pe care legiuiitorul urmărește să o reglementeze în aplicarea condițiilor de eligibilitate, afectând astfel norma preconizată;
+8.3. La art. 2 lit. a) și art. 6 alin. (1) lit. c), sintagma „reședință principală” nu este consacrată juridic, generând confuzii în raport cu distincția legală dintre domiciliu și reședință, prin raportare acesteia la art. 87 și 88 din Codul civil, potrivit cărora domiciliul persoanei fizice este acolo unde aceasta declară că își are locuința principală, în timp ce reședința persoanei fizice este în locul unde aceasta își are locuința secundară. Totodată, aceasta nu permite identificarea cu suficientă precizie a situației juridice pe care legiuiitorul urmărește să o reglementeze în aplicarea condițiilor de eligibilitate, afectând astfel norma preconizată;
 
 ³ A se vedea, în acest sens, spre exemplu, Decizia nr.193 din 6 aprilie 2022, paragraful 23, Decizia nr. 189 din 2 martie 2006, sau Decizia nr. 26 din 18 ianuarie 2012.
 
 ⁴ A se vedea Decizia nr. 845 din 18 noiembrie 2020, paragraful 92.
 
-8.4. La art. 2 lit. b), expresia „și care nu deține, la momentul solicitării, o altă locuință în proprietate” este eliptică, întrucât nu se precizează obiectul solicitării, fiind astfel afectată claritatea și predictibilitatea normei;
+8.4. La art. 2 lit. b), expresia ,, și care nu deține, la momentul solicitării, o altă locuință în proprietate” este eliptică, întrucât nu se precizează obiectul solicitării, fiind astfel afectată claritatea și predictibilitatea normei;
 
 8.5. La art. 2 lit. c), formularea definiției „utilităților esențiale” nu este corelată din punct de vedere terminologic cu prevederile Legii serviciilor comunitare de utilități publice nr. 51/2006 republicată, cu modificările și completările ulterioare, respectiv ale Legii energiei electrice și a gazelor naturale nr. 123/2012, cu modificările și completările ulterioare;
 
@@ -102,11 +102,13 @@ Pe de altă parte, nu se înțelege la ce se referă sintagma „incapacitatea p
 
 8.11. La art. 8 alin. (2), sintagma „în cadrul proiectului” este neclară, întrucât nu se înțelege la ce proiect se face referire.
 
+\* \*
+
 Ținând seama de cele de mai sus, reglementarea preconizată nu poate fi promovată astfel cum a fost propusă.
 
 PRESEDENTE
 
-Florin IORIACHE
+Florin IORDACHE
 
 București
 

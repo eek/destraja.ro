@@ -1,6 +1,4 @@
-# AVIZ
-
-# referitor la propunerea legislativă pentru completarea Legii nr. 448/2006 privind protecția și promovarea drepturilor persoanelor cu handicap
+referitor la propunerea legislativă pentru completarea Legii nr. 448/2006 privind protecția și promovarea drepturilor persoanelor cu handicap
 
 Analizând propunerea legislativă pentru completarea Legii nr. 448/2006 privind protecția și promovarea drepturilor persoanelor cu handicap (b584/21.10.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5175/26.10.2026 și înregistrată la Consiliul Legislativ cu nr. D898/27.10.2026,
 
@@ -12,7 +10,7 @@ Avizează negativ propunerea legislativă, pentru următoarele considerente:
 
 1\. Propunerea legislativă are ca obiect de reglementare completarea Legii nr. 448/2006 privind protecția și promovarea drepturilor persoanelor cu handicap, republicată, cu modificările și completările ulterioare.
 
-Potrivit Expunerii de motive, se urmărește „instituirea unei prestații sociale distincte, finanțate de la bugetul de stat și reglementate prin Legea nr. 448/2006”, pentru „persoanele adulte cu handicap grav, permanent și irreversibil, determinat de o afectțiune congenitală ori de o afecțiune, boală sau vătămare dobândită anterior împlinirii vârstei de 18 ani, care, ca urmare a afectării funcționale grave, se află în imposibilitatea totală și permanentă de a desfășura o activitate profesională în condiții obișnuite de muncă”.
+Potrivit Expunerii de motive, se urmărește „instituirea unei prestații sociale distincte, finanțate de la bugetul de stat și reglementate prin Legea nr. 448/2006”, pentru „persoanele adulte cu handicap grav, permanent și irreversibil, determinat de o afecțiune congenitală ori de o afecțiune, boală sau vătămare dobândită anterior împlinirii vârstei de 18 ani, care, ca urmare a afectării funcționale grave, se află în imposibilitatea totală și permanentă de a desfășura o activitate profesională în condiții obișnuite de muncă”.
 
 2\. Prin conținutul său normativ, propunerea legislativă se încadrează în categoria legilor organice, fiind incidente prevederile art. 73 alin. (3) lit. p) din Constituția României, republicată, iar în aplicarea dispozițiilor art. 75 alin. (1) din Legea fundamentală, prima Cameră sesizată este Senatul.
 
@@ -34,7 +32,7 @@ Referitor la aceste aspecte, Curtea Constituțională în mod constant a statuat
 
 În plus, semnalăm următoarele:
 
-6.1. La pct. I Necesitatea intervenției legislative, precizăm că nu se justifică în ce constă insuficiența reglementărilor privind persoanele adulte cu handicap grav, permanent și ireversibil, determinat de o afecțiune congenitală sau dobândită înainte de împlinirea vârstei de 18 ani.
+6.1. La pct. I Necesitatea intervenției legislative, precizăm că nu se justifică în ce constă insuficiența reglementărilor privind persoanele adulte cu handicap grav, permanent și irreversibil, determinat de o afecțiune congenitală sau dobândită înainte de împlinirea vârstei de 18 ani.
 
 Referitor la sintagma „facilități în sistemul public de pensii persoanelor care au realizat stagii de cotizare contributive în condiții de handicap”, menționăm că pentru acele persoane nu sunt facilități, ci pensii și se cuvin nu doar în temeiul handicapului, ci și al contribuției la sistemul public de pensii.
 
@@ -88,7 +86,7 @@ O intervenție legislativă asupra alin. (6) lit. c) apare ca necesară și din 
 
 Mai mult, trecerea de la acordarea drepturilor stabilite la alin. (4) lit. a) și b), „indiferent de venituri”, inclusiv pentru adulții cu handicap grav sau accentuat, aflați în îngrijirea și protecția asistentului personal profesionist, la neacordarea acestora pe motivul realizării unui venit în orice cuantum este deosebit de abruptă, norma de la alin. (6) lit. c) de lege lata fiind în mod vădit discriminatorie prin lipsa de proporționalitate a acesteia.
 
-PRESEDINTE
+PRESEDINTEM
 
 Florin IORDACHE
 

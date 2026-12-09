@@ -12,13 +12,19 @@ Nr. 7273/04.11.2026
 
 Biroul permanent al Senatului
 
-## AVIZ
+AVIZ
 
-Bp. \\sqrt81 11 noiembre 2026
+Bp. 581. 11 novembre 2026
 
-## referitor la propunerea legislativă pentru modificarea și completarea art.181 din Legea învățământului preuniversitar nr.198/2023 (b581/21.10.2026)
+# referitor la propunerea legislativă pentru modificarea
 
-În temeiul art. 2 alin. (1) din Legea nr. 248/2013 privind organizarea și funcționarea Consiliului Economic și Social, republicată, cu modificările și completările ulterioare, și art. 11 lit. a) din Regulamentul de organizare și funcționare, Consiliul Economic și Social a fost sesizat cu privire la avizarea propunerii legislative pentru modificarea și completarea art.181 din Legea învățământului preuniversitar nr.198/2023 (b581/21.10.2026).
+# și completarea art.181 din Legea învățământului preuniversitar.
+
+nr.198/2023 (b581/21.10.2026)
+
+Biroul permanent al Senatului
+
+În temeiul art. 2 alin. (1) din Legea nr. 248/2013 privind organizarea și funcționarea. Consiliului Economic și Social, republicată, cu modificările și completările ulterioare, și art. 11 lit. a) din Regulâmentul de organizare și funcționare, Consiliul Economic și Social a fost sesizat cu privire la avizarea propunerii legislative pentru modificarea și completarea art.181 din Legea învățământului preuniversitar nr.198/2023 (b581/21.10.2026).
 
 ## CONSILIUL ECONOMIC ȘI SOCIAL
 
@@ -32,14 +38,12 @@ Bp. \\sqrt81 11 noiembre 2026
 
 \- recunoașterea rezultatelor „Admis” obținute anterior intrării în vigoare a legii și aplicarea noilor reguli inclusiv cadrelor didactice care au promovat deja probele de competențe lingvistice;
 
-clarificarea modului de calcul al perioadei de valabilitate în situația desfășurării activității didactice în mai multe unități de învățământ. cu fracțiune de normă sau în perioade successive;
+clarificarea modului de calcul al perioadei de valabilitate în situația desfășurării activității didactice în mai multe unități de învățământ, cu fracțiune de normă sau în perioade successive;
 
 o corelarea expresă a prevederilor art. 181 alin. (10)–(10²) cu dispozițiile Metodologiei-cadru de mobilitate, în special cu art. 4 și art. 67, astfel încât rezultatul probei să fie recunoscut în toate etapele de mobilitate vizate de lege;
 
-\- introducerea unei proceduri unitare de dovedire a activității didactice desfășurate în limba pentru care a fost obținut rezultatul „Admis”, prin documente emise de unitățile de învățământ:
+o introducerea unei proceduri unitare de dovedire a activității didactice desfășurate în limba pentru care a fost obținut rezultatul „Admis”, prin documente emise de unitățile de învățământ;
 
 o reglementarea expresă a situațiilor tranzitorii, astfel încât cadrele didactice să nu fie obligate să susțină din nou proba până la actualizarea Metodologiei-cadru.
 
 \- totodată, în stabilirea perioadei de valabilitate a rezultatului „Admis” obținut la proba de competențe lingvistice de specialitate, este necesară luarea în considerare a naturii și finalității probei, prin raportare la modalitatea de evaluare și la competențele efectiv verificate. Astfel, certificatele internaționale de competență lingvistică prezintă regimuri diferite de valabilitate: testele TEF și TCF pentru limba franceză, respectiv IELTS, TOEFL și PTE pentru limba engleză, au, în general, o valabilitate de 2 ani, în timp ce certificatele Cambridge pentru limba engleză și DELF/DALF pentru limba franceză nu au o perioadă de valabilitate limitată. Prin urmare, apreciem că termenul de valabilitate al rezultatului probei de competențe lingvistice de specialitate trebuie stabilit în funcție de specificul acesteia, de competențele evaluate și de garanțiile privind menținerea nivelului de competență necesar desfășurării activității didactice.
-
-Președinte,

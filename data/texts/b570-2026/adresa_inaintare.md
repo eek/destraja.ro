@@ -1,6 +1,6 @@
-## PARLAMENTUL ROMÂNIEI
+# PARLAMENTUL ROMÂNIEI
 
-## SENATUL
+# SENATUL
 
 ## Către: Biroul permanent al Senatului
 
@@ -12,6 +12,6 @@ Cu deosebită considerație,
 
 Inițiator,
 
-Radu-Dinel Miruță
+Radu-Dinel Mirută
 
 Deputat USR

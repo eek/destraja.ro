@@ -63,7 +63,7 @@ const GROUPS: NavGroup[] = [
     label: 'Date',
     items: [
       { href: '/presa', label: 'Presă și date', desc: 'Partide, coaliții, presă și export CSV', icon: Newspaper, match: starts('/presa') },
-      { href: '/mcp', label: 'MCP pentru asistenți AI', desc: 'destrajă.ro în Claude, ChatGPT și alții', icon: Plug, match: starts('/mcp') },
+      { href: '/mcp', label: 'Conectează-ți AI-ul', desc: 'Legile și proiectele, în Claude, ChatGPT și alții', icon: Plug, match: starts('/mcp') },
     ],
   },
   {

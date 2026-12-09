@@ -514,6 +514,29 @@ export default function HomeClient({
         </section>
       )}
 
+      <section aria-labelledby="ai-title" className="border-t border-line bg-sunken/60 py-14 lg:py-18">
+        <Container className="grid gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-18">
+          <div>
+            <h2 id="ai-title" className="font-display text-[clamp(1.95rem,4.2vw,3rem)] leading-[1.06] font-medium tracking-[-0.022em] text-ink">
+              <span className="block font-normal text-muted">Conectează-ți asistentul AI</span>
+              la legislația României.
+            </h2>
+            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-body">
+              Claude, ChatGPT sau alt asistent pe care îl folosești poate căuta direct în legile în vigoare și în proiectele din Parlament, cu
+              articolul citat și legătura la sursă. Gratuit, fără cont.
+            </p>
+          </div>
+          <div className="grid gap-4 lg:border-l lg:border-line-strong lg:pl-10">
+            <p className="font-display text-[1.2rem] leading-snug text-ink">„Ce proiecte din Parlament schimbă Codul muncii și cât de riscante sunt?”</p>
+            <p className="text-[15px] leading-relaxed text-muted">Adaugi o singură adresă în asistent, iar el caută legea, citește articolul și găsește proiectele care o schimbă.</p>
+            <Link href="/mcp" {...trackAttrs('mcp_open', { from: 'home' })} className={`${btnSecondary} min-h-12 justify-self-start px-5 text-[15px]`}>
+              Conectează-ți AI-ul
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
       <section aria-labelledby="cum-title" className="border-t border-line py-14 lg:py-22">
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start lg:gap-18">
           <div>

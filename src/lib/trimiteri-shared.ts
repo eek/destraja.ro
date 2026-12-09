@@ -33,11 +33,15 @@ export interface VerifiedConflictRow {
   bills: VerifiedConflictBill[];
 }
 
+export type EpistemicTier = 'mechanical' | 'model';
+
 export interface InspectorCase {
   id: string;
   label: string;
+  tier: EpistemicTier;
   category: string;
   summary: string;
+  caveat?: string;
   akn_file: string;
   akn_xml_snippet: string;
   lean_module: string;
@@ -75,9 +79,11 @@ export interface FormalPipelineSummary {
     toolchain: string;
     modules: string[];
     theorems_count: number;
+    mechanical_theorems_count?: number;
+    model_theorems_count?: number;
     sorry_count: number;
     compiled_ok: boolean;
-    highlights: { module: string; theorem: string; statement: string }[];
+    highlights: { module: string; theorem: string; tier?: EpistemicTier; statement: string }[];
   };
   inspector_cases?: InspectorCase[];
 }
@@ -331,9 +337,9 @@ export const CYCLE_CHECK_LABEL: Record<CycleCheckKey, string> = {
 };
 
 export const CONFLICT_KIND_LABEL: Record<ConflictKindKey, string> = {
-  concurrent_insert_collision: 'Coliziune de inserare între proiecte',
-  concurrent_repeal_vs_modify: 'Abrogare vs. modificare concurentă',
-  concurrent_unit_modification: 'Modificare simultană a aceleiași unități',
+  concurrent_insert_collision: 'Coliziune de numerotare (același ID nou)',
+  concurrent_repeal_vs_modify: 'Abrogare vs. modificare pe aceeași unitate',
+  concurrent_unit_modification: 'Proiecte concurente pe aceeași unitate',
 };
 
 /** Formatează un unit_id intern (`art-68/alin-4^3/lit-a`) pentru citire umană (`art. 68 alin. (4^3) lit. a)`). */

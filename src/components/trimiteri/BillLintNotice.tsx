@@ -21,6 +21,18 @@ export default function BillLintNotice({
 }) {
   const total = notices.findings.length + notices.conflicts.length;
   if (!total) return null;
+  const hasTechnicalIssue =
+    notices.findings.length > 0 ||
+    notices.conflicts.some(
+      (c) => c.conflict_kind === 'concurrent_insert_collision' || c.conflict_kind === 'concurrent_repeal_vs_modify',
+    );
+  const headingText = hasTechnicalIssue
+    ? total === 1
+      ? 'Problemă tehnică sau coliziune verificată pe PDF'
+      : `${total} semnalări tehnice și proiecte concurente verificate pe PDF`
+    : total === 1
+      ? 'Proiect concurent pe aceeași unitate (verificat pe PDF)'
+      : `${total} proiecte concurente pe aceleași unități (verificate pe PDF)`;
 
   return (
     <section
@@ -32,9 +44,7 @@ export default function BillLintNotice({
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-risk-amber" aria-hidden />
           <div>
             <h2 id="verificare-trimiteri" className="text-base font-semibold text-ink">
-              {total === 1
-                ? 'Problemă de redactare sau conflict verificat pe PDF'
-                : `${total} probleme de redactare sau conflicte verificate pe PDF`}
+              {headingText}
             </h2>
             <p className="mt-1 text-sm leading-6 text-body">
               Verificat manual pe textul oficial depus la Parlament, față de forma consolidată a legii modificate.

@@ -347,9 +347,9 @@ export default async function TrimiteriPage() {
           <Container className={section}>
             <SectionTitle
               id="conflicte"
-              lead={`Pe cele ${nr(kpis.conflicts.distinct_initiatives)} de inițiative active distincte (cu perechile Senat–Cameră deduplicate și proiectele retrase excluse), toate cele ${nr(kpis.conflicts.conflicts_total)} de conflicte live au fost verificate exhaustiv pe PDF-urile oficiale (45/45 confirmate: ${kpis.conflicts.by_kind.concurrent_insert_collision} coliziuni de inserare pe același ID nou, ${kpis.conflicts.by_kind.concurrent_repeal_vs_modify} conflicte abrogare vs. modificare, ${kpis.conflicts.by_kind.concurrent_unit_modification} rescrieri concurente). Mai jos sunt 6 cazuri reprezentative — toate cele ${nr(verifiedConflicts.length)} sunt explorabile în harta interactivă și în tabelul verificat.`}
+              lead={`Pe cele ${nr(kpis.conflicts.distinct_initiatives)} de inițiative active distincte (cu perechile Senat–Cameră deduplicate și proiectele retrase excluse), am verificat exhaustiv pe PDF-urile oficiale toate cele ${nr(kpis.conflicts.conflicts_total)} de suprapuneri (45/45 confirmate). Separăm strict cele ${kpis.conflicts.by_kind.concurrent_insert_collision + kpis.conflicts.by_kind.concurrent_repeal_vs_modify} coliziuni tehnice (${kpis.conflicts.by_kind.concurrent_insert_collision} coliziuni de numerotare — proiecte adesea fără legătură pe fond care revendică același ID nou, exact ca un merge conflict în cod — și ${kpis.conflicts.by_kind.concurrent_repeal_vs_modify} cazuri abrogare vs. modificare) de cele ${kpis.conflicts.by_kind.concurrent_unit_modification} proiecte concurente pe același articol (semnal de coordonare pentru comisii, tranșabil prin comasare sau vot).`}
             >
-              Conflicte live între proiecte aflate simultan în Parlament
+              Coliziuni de numerotare și proiecte concurente în Parlament
             </SectionTitle>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               {verifiedConflicts
@@ -529,17 +529,56 @@ export default async function TrimiteriPage() {
               </div>
 
               <div className={`${panel} p-5`}>
-                <h3 className="text-sm font-semibold text-ink">Demonstrații formale în Lean 4</h3>
+                <h3 className="text-sm font-semibold text-ink">Verificare formală în Lean 4</h3>
                 <p className="mt-2 font-display text-2xl tabular-nums text-ink">
                   {formal_pipeline.lean4.theorems_count} teoreme · {formal_pipeline.lean4.sorry_count} sorry
                 </p>
                 <p className="mt-2 text-[13.5px] leading-5 text-body">
                   Compilat fără avertismente cu{' '}
                   <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">{formal_pipeline.lean4.toolchain}</code>{' '}
-                  în <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">lean/StrajaLegi</code> (
-                  {formal_pipeline.lean4.modules.length} module: algebră de patch-uri, logică deontică, Constituție,
-                  Cod fiscal, termene și întregul corpus activ).
+                  în două straturi distincte:{' '}
+                  <strong className="font-semibold text-ink">
+                    {formal_pipeline.lean4.mechanical_theorems_count ?? 52} verificări mecanice
+                  </strong>{' '}
+                  extrase direct din XML AKN (0 interpretare juridică) și{' '}
+                  <strong className="font-semibold text-ink">
+                    {formal_pipeline.lean4.model_theorems_count ?? 37} teoreme pe modele formale
+                  </strong>{' '}
+                  scrise manual pentru reguli numerice și procedurale punctuale.
                 </p>
+              </div>
+            </div>
+
+            {/* Delimitare epistemică explicită — răspuns la cele 3 obiecții clasice ale juriștilor */}
+            <div className={`${panel} mt-5 p-5`}>
+              <h3 className="text-sm font-semibold text-ink">Ce dovedește și ce NU dovedește verificarea formală</h3>
+              <div className="mt-3 grid gap-4 text-[13px] leading-5 text-body md:grid-cols-3">
+                <div>
+                  <p className="font-semibold text-ink">1. Nu formalizăm standarde deschise</p>
+                  <p className="mt-1">
+                    Ambiguitatea din termeni precum „bună-credință”, „termen rezonabil” sau „interes public” este adesea
+                    intenționată și aparține instanțelor. Verificăm doar fapte mecanice: referințe către acte/unități
+                    abrogate, auto-referințe, coliziuni de numerotare și intervale numerice.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-ink">2. Canoane juridice vs. defecte tehnice</p>
+                  <p className="mt-1">
+                    Nu tratăm orice suprapunere drept „eroare”: separăm explicit clauzele de redirecționare (195) și
+                    proiectele concurente de politică publică (24, tranșabile prin comasare sau <em>lex posterior</em>)
+                    de defectele pe care <em>lex posterior</em> nu le curăță (coliziuni de numerotare între teme diferite,
+                    contravenții cu țintă abrogată fără normă de corelare).
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-ink">3. Fapte mecanice vs. modele scrise manual</p>
+                  <p className="mt-1">
+                    Pentru teoremele mecanice (extrase automat din XML AKN), nu există alegeri subiective de lectură.
+                    Pentru modelele scrise manual (Cod fiscal, Constituție, logică deontică), Lean 4 garantează doar
+                    consecințele <em>în interiorul modelului ales</em>, nu epuizarea tuturor excepțiilor și canoanelor
+                    de interpretare aplicate de instanțe.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -548,7 +587,20 @@ export default async function TrimiteriPage() {
                 <div key={h.theorem} className={`${panel} p-4 text-xs`}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <code className="font-mono font-semibold text-ink">{h.theorem}</code>
-                    <span className="rounded bg-sunken px-1.5 py-0.5 font-mono text-[11px] text-muted">{h.module}</span>
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className={`rounded px-1.5 py-0.5 text-[10.5px] font-semibold ${
+                          h.tier === 'mechanical'
+                            ? 'bg-brand-soft text-ink'
+                            : 'bg-sunken text-muted'
+                        }`}
+                      >
+                        {h.tier === 'mechanical' ? 'Mecanic AKN' : 'Model formal'}
+                      </span>
+                      <span className="rounded bg-sunken px-1.5 py-0.5 font-mono text-[11px] text-muted">
+                        {h.module}
+                      </span>
+                    </div>
                   </div>
                   <p className="mt-1.5 text-[13px] leading-5 text-body">{h.statement}</p>
                 </div>

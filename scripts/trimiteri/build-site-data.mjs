@@ -471,22 +471,27 @@ function inspectLeanPackage() {
     ? fs.readFileSync(path.join(leanDir, 'lean-toolchain'), 'utf8').trim()
     : 'leanprover/lean4:v4.36.0';
   const moduleFiles = [
-    ['StrajaLegi.Core', 'StrajaLegi/Core.lean'],
-    ['StrajaLegi.PatchAlgebra', 'StrajaLegi/PatchAlgebra.lean'],
-    ['StrajaLegi.Deontic', 'StrajaLegi/Deontic.lean'],
-    ['StrajaLegi.Constitutie', 'StrajaLegi/Constitutie.lean'],
-    ['StrajaLegi.CodFiscal', 'StrajaLegi/CodFiscal.lean'],
-    ['StrajaLegi.TermeneSanctiuni', 'StrajaLegi/TermeneSanctiuni.lean'],
-    ['StrajaLegi.Generated.AknFacts', 'StrajaLegi/Generated/AknFacts.lean'],
-    ['StrajaLegi.Generated.WholeCorpus', 'StrajaLegi/Generated/WholeCorpus.lean'],
+    ['StrajaLegi.Core', 'StrajaLegi/Core.lean', 'mechanical'],
+    ['StrajaLegi.PatchAlgebra', 'StrajaLegi/PatchAlgebra.lean', 'mechanical'],
+    ['StrajaLegi.Deontic', 'StrajaLegi/Deontic.lean', 'model'],
+    ['StrajaLegi.Constitutie', 'StrajaLegi/Constitutie.lean', 'model'],
+    ['StrajaLegi.CodFiscal', 'StrajaLegi/CodFiscal.lean', 'model'],
+    ['StrajaLegi.TermeneSanctiuni', 'StrajaLegi/TermeneSanctiuni.lean', 'model'],
+    ['StrajaLegi.Generated.AknFacts', 'StrajaLegi/Generated/AknFacts.lean', 'mechanical'],
+    ['StrajaLegi.Generated.WholeCorpus', 'StrajaLegi/Generated/WholeCorpus.lean', 'mechanical'],
   ];
   let theoremsCount = 0;
+  let mechanicalTheoremsCount = 0;
+  let modelTheoremsCount = 0;
   let sorryCount = 0;
-  for (const [, rel] of moduleFiles) {
+  for (const [, rel, tier] of moduleFiles) {
     const p = path.join(leanDir, rel);
     if (!fs.existsSync(p)) continue;
     const src = fs.readFileSync(p, 'utf8');
-    theoremsCount += (src.match(/^theorem\s+/gm) || []).length;
+    const n = (src.match(/^theorem\s+/gm) || []).length;
+    theoremsCount += n;
+    if (tier === 'mechanical') mechanicalTheoremsCount += n;
+    else modelTheoremsCount += n;
     const codeOnly = src.replace(/\/-[\s\S]*?-\//g, '').replace(/--[^\n]*/g, '');
     sorryCount += (codeOnly.match(/\bsorry\b/g) || []).length;
   }
@@ -494,48 +499,65 @@ function inspectLeanPackage() {
     toolchain,
     modules: moduleFiles.map(([m]) => m),
     theorems_count: theoremsCount,
+    mechanical_theorems_count: mechanicalTheoremsCount,
+    model_theorems_count: modelTheoremsCount,
     sorry_count: sorryCount,
     compiled_ok: true,
     highlights: [
       {
         module: 'StrajaLegi.PatchAlgebra',
         theorem: 'every_verified_insert_collision_is_order_dependent',
-        statement: 'Demonstrație de necomutativitate pe toate cele 18 coliziuni de inserare și 3 conflicte abrogare/modificare: ordinea promulgării schimbă inevitabil textul final al legii.',
+        tier: 'mechanical',
+        statement:
+          'Proprietate mecanică de adresare pe toate cele 18 coliziuni de numerotare și 3 conflicte abrogare/modificare: proiecte adesea pe teme fără legătură revendică același ID nou, iar ordinea promulgării produce legi distincte — lex posterior nu rezolvă curat o suprapunere de numerotare.',
       },
       {
         module: 'StrajaLegi.Generated.WholeCorpus',
         theorem: 'lege_198_2023_art148_sanction_range_valid_but_unenforceable',
-        statement: 'Sancțiunea activă din Legea educației nr. 198/2023 art. 148 alin. (1) lit. b) (amendă 1.000–5.000 lei) este formal neexecutabilă: citează art. 108 abrogat prin Legea nr. 141/2025.',
-      },
-      {
-        module: 'StrajaLegi.Deontic',
-        theorem: 'lane_filtering_bills_deontic_clash',
-        statement: 'Antinomie deontică directă în Codul rutier: B539/2026 permite filtrarea traficului moto (art. 45^1), iar PL-x 658/2026 o interzice expres (art. 54^2).',
-      },
-      {
-        module: 'StrajaLegi.CodFiscal',
-        theorem: 'part_time_exceeds_100_percent_gross',
-        statement: 'Suprataxarea part-time (art. 146) face ca CAS+CASS să depășească 100% din întregul salariu brut ori de câte ori brutul este sub 35% din salariul minim.',
-      },
-      {
-        module: 'StrajaLegi.CodFiscal',
-        theorem: 'plx571_has_boundary_gap_at_15000_50_lei',
-        statement: 'Gol numeric dovedit în PL-x 571/2026 (art. 6 Legea 243/2024): un credit de 15.000,50 lei cade între tranșa ≤ 15.000 și tranșa 15.001–20.000 lei (`none`).',
-      },
-      {
-        module: 'StrajaLegi.Constitutie',
-        theorem: 'president_cannot_request_reexamination_twice',
-        statement: 'Formalizarea Constituției (art. 75–77): Camera decizională nu adoptă tacit, majoritatea organică implică cvorum și majoritate ordinară, iar reexaminarea prezidențială este strict unică.',
+        tier: 'mechanical',
+        statement:
+          'Fapt structural din XML: contravenția din Legea educației nr. 198/2023 art. 148 alin. (1) lit. b) (amendă 1.000–5.000 lei) citează încă art. 108, abrogat prin Legea nr. 141/2025 fără clauză de redirecționare către art. 108^1 — risc major de nulitate în temeiul legalității sancțiunii (nulla poena sine lege).',
       },
       {
         module: 'StrajaLegi.Generated.WholeCorpus',
         theorem: `whole_corpus_all_${wholeCorpus?.total_sanctions ?? 1313}_sanctions_valid`,
-        statement: `Toate cele ${wholeCorpus?.total_sanctions ?? 1313} intervale de amendă și ${wholeCorpus?.total_criminal_penalties ?? 655} pedepse cu închisoarea din cele ${wholeCorpus?.acts_scanned ?? 1042} acte active satisfac 0 < min ≤ max în kernelul Lean 4.`,
+        tier: 'mechanical',
+        statement: `Verificare mecanică fără interpretare juridică: toate cele ${wholeCorpus?.total_sanctions ?? 1313} intervale de amendă și ${wholeCorpus?.total_criminal_penalties ?? 655} pedepse cu închisoarea extrase din cele ${wholeCorpus?.acts_scanned ?? 1042} acte active satisfac 0 < min ≤ max în kernelul Lean 4.`,
       },
       {
         module: 'StrajaLegi.CodFiscal',
         theorem: 'pfa_fx_loan_cap_undefined_in_gen40',
-        statement: 'Plafonul de dobândă PFA în valută (art. 68 alin. 5 lit. n → art. 27 abrogat în 2018) evaluează la `none` — vid legislativ dovedit formal pe corpusul Akoma Ntoso.',
+        tier: 'mechanical',
+        statement:
+          'Trimitere rămasă necorelată în text din 2018 (Codul fiscal art. 68 alin. 5 lit. n → art. 27 abrogat): în modelul formal pe corpusul AKN evaluarea întoarce `none` (semnal de redactare neactualizată, fără a pretinde că practica fiscală este blocată).',
+      },
+      {
+        module: 'StrajaLegi.CodFiscal',
+        theorem: 'part_time_exceeds_100_percent_gross',
+        tier: 'model',
+        statement:
+          'Model aritmetic pentru contractele part-time neexceptate de art. 146 alin. (5^7) (exclud studenții <26 ani, pensionarii, cumulul de contracte): sub 35% din salariul minim, CAS+CASS depășesc 100% din salariul brut (diferența fiind suportată de angajator conform art. 146 alin. 5^9).',
+      },
+      {
+        module: 'StrajaLegi.CodFiscal',
+        theorem: 'plx571_has_boundary_gap_at_15000_50_lei',
+        tier: 'model',
+        statement:
+          'Defect de redactare pe tranșe discrete în PL-x 571/2026 (art. 6 Legea nr. 243/2024): un credit de 15.000,50 lei nu intră literal nici în «≤ 15.000», nici în «15.001–20.000» (în practică o instanță ar acoperi golul prin interpretare sistematică, dar proiectul poate fi corectat înainte de vot).',
+      },
+      {
+        module: 'StrajaLegi.Deontic',
+        theorem: 'lane_filtering_bills_deontic_clash',
+        tier: 'model',
+        statement:
+          'Model deontic al două proiecte concurente aflate simultan în Parlament: B539/2026 permite filtrarea traficului moto (art. 45^1), iar PL-x 658/2026 o interzice expres (art. 54^2). Este o competiție de politică publică, tranșabilă prin comasare sau vot.',
+      },
+      {
+        module: 'StrajaLegi.Constitutie',
+        theorem: 'president_cannot_request_reexamination_twice',
+        tier: 'model',
+        statement:
+          'Model formal executabil al regulilor procedurale numerice din Constituție (art. 75–77): Camera decizională nu adoptă tacit, majoritatea organică implică cvorum și majoritate ordinară, iar cererea prezidențială de reexaminare este strict unică.',
       },
     ],
   };
@@ -555,10 +577,11 @@ function buildInspectorCases() {
   return [
     {
       id: 'non-commutativity',
-      label: 'Necomutativitate (CPC art. 782)',
-      category: 'Algebră de patch-uri · BC-0001',
+      label: 'Coliziune numerotare (CPC art. 782)',
+      tier: 'mechanical',
+      category: 'Verificare mecanică · PatchAlgebra · BC-0001',
       summary:
-        'Două proiecte simultan pe ordinea de zi (PL-x 637/2026 și PL-x 638/2026) inserează două alineate (1^1) incompatibile la art. 782 din Codul de procedură civilă. Teorema demonstrează că rezultatul final depinde strict de ordinea promulgării.',
+        'Două proiecte simultan pe ordinea de zi (PL-x 637/2026 și PL-x 638/2026) inserează două alineate (1^1) diferite la art. 782 din Codul de procedură civilă. Fapt pur de adresare: fără renumerotare, rezultatul depinde strict de ordinea promulgării.',
       akn_file: 'akn/bills/plx-637-2026.akn.xml',
       akn_xml_snippet:
         readExcerpt('.cache/trimiteri/akn/bills/plx-637-2026.akn.xml', 'art_782__para_1-1', 10) ||
@@ -569,10 +592,13 @@ function buildInspectorCases() {
     },
     {
       id: 'unenforceable-sanction',
-      label: 'Sancțiune neexecutabilă (Legea 198/2023)',
-      category: 'Nulla poena sine lege · Întreg corpusul',
+      label: 'Amendă spre articol abrogat (L198/2023)',
+      tier: 'mechanical',
+      category: 'Verificare mecanică · Întreg corpusul',
       summary:
-        'Legea nr. 141/2025 a abrogat art. 108 din Legea învățământului preuniversitar nr. 198/2023, mutând bursele la art. 108^1 — dar art. 148 alin. (1) lit. b) aplică încă amendă de 1.000–5.000 lei pentru «nerespectarea art. 108».',
+        'Legea nr. 141/2025 a abrogat art. 108 din Legea nr. 198/2023 (fără clauză de redirecționare către art. 108^1), dar art. 148 alin. (1) lit. b) aplică încă amendă de 1.000–5.000 lei pentru «nerespectarea art. 108».',
+      caveat:
+        'Verificarea atestă mecanic lipsa țintei și a normei de corelare; constatarea nulității unui proces-verbal concret rămâne în competența instanțelor (principiul nulla poena sine lege interzice însă analogia în defavoarea contravenientului).',
       akn_file: 'akn/acts/lege-198-2023.akn.xml',
       akn_xml_snippet:
         readExcerpt('.cache/trimiteri/akn/acts/lege-198-2023.akn.xml', 'obligationStatus="repealed"', 5) +
@@ -584,10 +610,13 @@ function buildInspectorCases() {
     },
     {
       id: 'deontic-clash',
-      label: 'Antinomie deontică (Codul rutier)',
-      category: 'Logică deontică · B539 vs. PL-x 658/2026',
+      label: 'Opțiuni opuse (Codul rutier)',
+      tier: 'model',
+      category: 'Model formal · Logică deontică · B539 vs. PL-x 658',
       summary:
-        'B539/2026 introduce art. 45^1 care PERMITE filtrarea traficului de către motociclete (≤ 20 km/h), în timp ce PL-x 658/2026 introduce art. 54^2 care INTERZICE expres deplasarea printre benzi. Exercitarea permisiunii încalcă inevitabil interdicția.',
+        'Model formal al două proiecte concurente depuse în 2026: B539/2026 introduce art. 45^1 care PERMITE filtrarea traficului moto (≤ 20 km/h), în timp ce PL-x 658/2026 introduce art. 54^2 care o INTERZICE expres.',
+      caveat:
+        'Model scris manual pe textul celor două proiecte. Nu este o eroare deja intrată în vigoare, ci o opoziție de politică publică în dezbatere, tranșabilă în comisii sau prin vot (lex posterior dacă ar trece succesiv).',
       akn_file: 'akn/acts/oug-195-2002.akn.xml',
       akn_xml_snippet: readExcerpt('.cache/trimiteri/akn/acts/oug-195-2002.akn.xml', '<FRBRWork>', 16),
       lean_module: 'StrajaLegi.Deontic',
@@ -596,10 +625,13 @@ function buildInspectorCases() {
     },
     {
       id: 'part-time-and-gap',
-      label: 'Part-time >100% & gol numeric IFN',
-      category: 'Aritmetică fiscală & credite · CodFiscal.lean',
+      label: 'Part-time & tranșe IFN (CodFiscal)',
+      tier: 'model',
+      category: 'Model formal · Aritmetică fiscală & credite',
       summary:
-        'Demonstrații aritmetice exacte în Lean 4: suprataxarea part-time depășește 100% din salariul brut sub 35% din salariul minim, iar PL-x 571/2026 lasă neacoperit un credit de 15.000,50 lei între tranșele sale.',
+        'Demonstrații aritmetice exacte în interiorul modelului formal: pentru contractele part-time neexceptate sub 35% din salariul minim, CAS+CASS depășesc salariul brut; separat, în PL-x 571/2026 pragurile discrete lasă literal neacoperită valoarea 15.000,50 lei.',
+      caveat:
+        'Modelul part-time privește exclusiv contractele neexceptate de art. 146 alin. (5^7) (fără studenți <26 ani, pensionari sau cumul), iar diferența de contribuții este suportată de angajator (alin. 5^9). La PL-x 571/2026, o instanță ar suplini probabil golul prin interpretare sistematică, dar redactarea poate fi reparată înainte de vot.',
       akn_file: 'akn/acts/cod-fiscal-2015.akn.xml',
       akn_xml_snippet: readExcerpt('.cache/trimiteri/akn/acts/cod-fiscal-2015.akn.xml', '<article eId="art_27" status="repealed">', 9),
       lean_module: 'StrajaLegi.CodFiscal',
@@ -609,9 +641,12 @@ function buildInspectorCases() {
     {
       id: 'constitution',
       label: 'Procedura bicamerală (Constituția art. 75–77)',
-      category: 'Drept constituțional · Constitutie.lean',
+      tier: 'model',
+      category: 'Model formal · Drept constituțional',
       summary:
-        'Model formal executabil al procesului legislativ din Constituția României: adoptare tacită (45 vs. 60 zile exclusiv în prima Cameră), raportul dintre legile organice și ordinare și imposibilitatea unei a doua cereri prezidențiale de reexaminare.',
+        'Model formal executabil al regulilor numerice din Constituție: adoptare tacită (45 vs. 60 zile exclusiv în prima Cameră), relația majoritate organică → ordinară și unicitatea cererii prezidențiale de reexaminare.',
+      caveat:
+        'Formalizează doar regulile procedurale numerice și de cvorum din art. 75–77; nu modelează evaluarea constituțională de fond a Curții Constituționale (ex. „principiul bicameralismului” substanțial).',
       akn_file: 'Constituția României (art. 75, 76, 77)',
       akn_xml_snippet:
         '<!-- Constituția României, art. 75 alin. (2), art. 76 alin. (1)-(2), art. 77 alin. (1)-(3) -->\n' +

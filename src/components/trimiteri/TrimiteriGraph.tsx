@@ -400,7 +400,7 @@ export default function TrimiteriGraph({
                 onClick={() => setKindFilter('concurrent_insert_collision')}
                 className={pillCls(kindFilter === 'concurrent_insert_collision')}
               >
-                Coliziuni inserare <span className="tabular-nums text-muted">({countByKind.insert})</span>
+                Coliziuni numerotare <span className="tabular-nums text-muted">({countByKind.insert})</span>
               </button>
               <button
                 type="button"
@@ -416,7 +416,7 @@ export default function TrimiteriGraph({
                 onClick={() => setKindFilter('concurrent_unit_modification')}
                 className={pillCls(kindFilter === 'concurrent_unit_modification')}
               >
-                Rescrieri unitate <span className="tabular-nums text-muted">({countByKind.mod})</span>
+                Proiecte concurente <span className="tabular-nums text-muted">({countByKind.mod})</span>
               </button>
             </div>
 
@@ -452,13 +452,13 @@ export default function TrimiteriGraph({
               <svg width="26" height="8" aria-hidden="true">
                 <line x1="0" y1="4" x2="26" y2="4" stroke="var(--risk-amber)" strokeWidth="2.5" strokeDasharray="6 4" />
               </svg>
-              Coliziune inserare același ID (linie întreruptă)
+              Coliziune de numerotare — același ID nou (linie întreruptă)
             </span>
             <span className="inline-flex items-center gap-2">
               <svg width="26" height="8" aria-hidden="true">
                 <line x1="0" y1="4" x2="26" y2="4" stroke="var(--viz-lege)" strokeWidth="2.5" strokeDasharray="2 4" />
               </svg>
-              Rescriere simultană (linie punctată)
+              Proiecte concurente pe aceeași unitate (linie punctată)
             </span>
             {conflictGraph.totalFiltered > conflictGraph.visibleCount && (
               <span className="ml-auto tabular-nums text-muted">
@@ -730,11 +730,25 @@ export default function TrimiteriGraph({
 
               {activeConflict && (
                 <div className="mt-4 space-y-1.5 border-t border-line pt-3 text-xs">
-                  {activeConflict.divergent_texts ? (
+                  {activeConflict.conflict_kind === 'concurrent_insert_collision' ? (
                     <p className="text-body">
-                      <strong className="font-semibold text-ink">Dovadă Lean 4 (PatchAlgebra): </strong>
-                      texte divergente — ordinea promulgării produce stări distincte (
-                      <code className="font-mono text-[11px]">p1 ∘ p2 ≠ p2 ∘ p1</code>).
+                      <strong className="font-semibold text-ink">Coliziune de numerotare (merge conflict): </strong>
+                      proiectele nu se contrazic neapărat pe fond, dar revendică exact aceeași adresă nouă (
+                      <code className="font-mono text-[11px]">p1 ∘ p2 ≠ p2 ∘ p1</code> în{' '}
+                      <code className="font-mono text-[11px]">PatchAlgebra.lean</code>); fără renumerotare în comisie,{' '}
+                      <em>lex posterior</em> nu rezolvă curat suprapunerea.
+                    </p>
+                  ) : activeConflict.conflict_kind === 'concurrent_repeal_vs_modify' ? (
+                    <p className="text-body">
+                      <strong className="font-semibold text-ink">Conflict abrogare vs. modificare (PatchAlgebra): </strong>
+                      un proiect șterge unitatea pe care celălalt o rescrie — rezultatul depinde strict de ordinea
+                      promulgării (<code className="font-mono text-[11px]">p1 ∘ p2 ≠ p2 ∘ p1</code>).
+                    </p>
+                  ) : activeConflict.divergent_texts ? (
+                    <p className="text-body">
+                      <strong className="font-semibold text-ink">Proiecte concurente (coordonare în comisii): </strong>
+                      două variante de politică publică pe aceeași normă; nu este o eroare în sine (Parlamentul le
+                      comasează sau decide prin vot / <em>lex posterior</em>), dar merită urmărite împreună.
                     </p>
                   ) : (
                     <p className="text-body">
@@ -1008,10 +1022,24 @@ export default function TrimiteriGraph({
             <div className="mt-4" aria-live="polite">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-[14px] leading-6 text-body max-w-[75ch]">{activeInspector.summary}</p>
-                <span className="rounded-full bg-sunken px-2.5 py-0.5 text-xs font-semibold text-muted">
-                  {activeInspector.category}
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    activeInspector.tier === 'mechanical'
+                      ? 'bg-brand-soft text-ink'
+                      : 'bg-sunken text-muted'
+                  }`}
+                >
+                  {activeInspector.tier === 'mechanical'
+                    ? 'Verificare mecanică AKN'
+                    : 'Model formal (pe lectura textului)'}
                 </span>
               </div>
+              {activeInspector.caveat && (
+                <p className="mt-2.5 rounded-lg border border-line bg-sunken/45 px-3 py-2 text-xs leading-5 text-muted">
+                  <strong className="font-semibold text-ink">Limita formalizării: </strong>
+                  {activeInspector.caveat}
+                </p>
+              )}
 
               <div className="mt-4 grid gap-4 lg:grid-cols-2">
                 {/* Coloana stângă: Akoma Ntoso 3.0 XML */}

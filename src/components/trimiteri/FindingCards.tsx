@@ -1,0 +1,260 @@
+// Cardurile unei constatări verificate, aceleași pe /trimiteri (vitrină și listă) și pe paginile proiectelor.
+// Fiecare card spune într-o propoziție ce e greșit, arată textul exact și dă dovada la un clic:
+// articolul pe destraja.ro/acte sau PDF-ul oficial al Parlamentului deschis la pagina verificată.
+
+import type { ReactNode } from 'react';
+import Link from 'next/link';
+import { ExternalLink } from 'lucide-react';
+import {
+  BILL_CHECK_LABEL,
+  BROKEN_CHECK_LABEL,
+  CONFLICT_KIND_LABEL,
+  actHref,
+  billHeadline,
+  brokenHeadline,
+  conflictHeadline,
+  dateLong,
+  formatUnitId,
+  pdfHref,
+  plainNote,
+  shortCite,
+  supText,
+  unitOf,
+  type VerifiedBillRow,
+  type VerifiedBrokenRow,
+  type VerifiedConflictRow,
+  type VerifiedCycleRow,
+} from '@/lib/trimiteri-shared';
+
+const chip = 'inline-flex items-center rounded-full bg-sunken px-2.5 py-0.5 text-xs font-semibold text-body';
+const chipBrand = 'inline-flex items-center rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-ink';
+const headline = 'mt-3 font-display text-[1.2rem] font-normal leading-[1.35] tracking-[-0.01em] text-ink [text-wrap:pretty]';
+const evidence =
+  'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2';
+
+/** Cu chenar în grilele din pagină; fără chenar în lista din explorator (acolo rândurile sunt despărțite de linii). */
+function Frame({ framed, children }: { framed: boolean; children: ReactNode }) {
+  return framed ? (
+    <article className="flex min-w-0 flex-col rounded-2xl border border-line bg-surface p-5 sm:p-6">{children}</article>
+  ) : (
+    <article className="flex min-w-0 flex-col px-4 py-5 sm:px-6">{children}</article>
+  );
+}
+
+/** Textul citat, cu trimiterea evidențiată. */
+function Quote({ caption, text: rawText, mark: rawMark }: { caption: string; text: string; mark?: string }) {
+  const text = supText(rawText);
+  const mark = rawMark ? supText(rawMark) : undefined;
+  let body: ReactNode = text;
+  const at = mark ? text.indexOf(mark) : -1;
+  if (mark && at >= 0) {
+    body = (
+      <>
+        {text.slice(0, at)}
+        <mark className="rounded-sm bg-brand-soft px-0.5 font-semibold text-ink">{mark}</mark>
+        {text.slice(at + mark.length)}
+      </>
+    );
+  }
+  return (
+    <figure className="mt-3 rounded-xl bg-sunken/70 px-4 py-3">
+      <figcaption className="text-xs font-semibold text-muted">{caption}</figcaption>
+      <blockquote className="mt-1 text-[14.5px] leading-6 text-body [overflow-wrap:anywhere]">„{body}”</blockquote>
+    </figure>
+  );
+}
+
+function Proof({ children }: { children: ReactNode }) {
+  return <div className="mt-auto flex flex-wrap items-center gap-x-5 border-t border-line pt-1">{children}</div>;
+}
+
+function PdfLink({ url, page, label = 'PDF-ul oficial' }: { url?: string; page?: number | null; label?: string }) {
+  const href = pdfHref(url, page);
+  if (!href) return null;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={evidence}>
+      {label}
+      {page ? `, pagina ${page}` : ''}
+      <ExternalLink aria-hidden className="h-3.5 w-3.5" />
+      <span className="sr-only"> (se deschide într-o filă nouă)</span>
+    </a>
+  );
+}
+
+const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+export function BrokenFindingCard({ r, framed = false }: { r: VerifiedBrokenRow; framed?: boolean }) {
+  const missing = r.ch === 'missing_unit';
+  const targetUnit = missing && r.tu ? r.tu.split('/')[0] : r.tu;
+  return (
+    <Frame framed={framed}>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className={chip}>{r.cl === 'r' ? 'Trimite la o lege înlocuită' : BROKEN_CHECK_LABEL[r.ch]}</span>
+        {r.ab === 1 && <span className={chipBrand}>Scrisă după abrogare</span>}
+      </div>
+      <h3 className={headline}>{supText(brokenHeadline(r))}</h3>
+      {r.q && <Quote caption={`Ce scrie în ${shortCite(r.sc)}`} text={r.q} mark={r.rw} />}
+      {r.vn && <p className="mt-3 text-[14.5px] leading-6 text-body">{plainNote(r.vn)}</p>}
+      {r.cl === 'r' && (
+        <p className="mt-2 text-sm leading-6 text-muted">
+          Regula încă se aplică: {r.rd ? shortCite(r.rd) : 'legea nouă'} spune că trimiterile la vechea lege se citesc ca
+          trimiteri la ea. Doar textul a rămas neactualizat.
+        </p>
+      )}
+      {(r.bb || (r.ab === 1 && r.ib)) && (
+        <p className="mt-2 text-xs leading-5 text-muted">
+          {r.bb && (
+            <>
+              Scos din vigoare de {shortCite(r.bb)}
+              {r.bo ? `, la ${dateLong(r.bo)}` : ''}.
+            </>
+          )}
+          {r.ab === 1 && r.ib && (
+            <>
+              {' '}
+              Trimiterea a fost scrisă după aceea, de {shortCite(r.ib)}
+              {r.io ? `, la ${dateLong(r.io)}` : ''}.
+            </>
+          )}
+        </p>
+      )}
+      <Proof>
+        <a href={actHref(r.ss, r.su)} className={evidence}>
+          Citește {formatUnitId(r.su)} din {shortCite(r.sc)}
+        </a>
+        <a href={actHref(r.ts, targetUnit)} className={evidence}>
+          {missing && targetUnit ? `Vezi ce cuprinde ${formatUnitId(targetUnit)}` : `Vezi ${unitOf(r.tu, r.tc)}`}
+        </a>
+      </Proof>
+    </Frame>
+  );
+}
+
+const chamberName = (cm: string) => (cm === 'senat' ? 'Senat' : 'Camera Deputaților');
+
+export function BillFindingCard({
+  r,
+  framed = false,
+  showBill = true,
+}: {
+  r: VerifiedBillRow;
+  framed?: boolean;
+  /** Pe pagina proiectului numele lui e deja în titlu. */
+  showBill?: boolean;
+}) {
+  return (
+    <Frame framed={framed}>
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs">
+        <span className={chip}>{BILL_CHECK_LABEL[r.ch]}</span>
+        {showBill && (
+          <span className="text-muted">
+            <Link href={r.bp} className="font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2">
+              {r.bi}
+            </Link>{' '}
+            · {chamberName(r.cm)} · {r.st}
+          </span>
+        )}
+      </div>
+      <h3 className={headline}>{supText(billHeadline(r))}</h3>
+      {showBill && r.bt && <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-muted">{r.bt}</p>}
+      {r.aq && <Quote caption="Ce scrie în proiect, la art. I" text={r.aq} mark={r.mk} />}
+      {r.q && (
+        <Quote caption={`Ce scrie în proiect${r.bu ? `, la ${formatUnitId(r.bu)}` : ''}`} text={r.q} mark={r.aq ? undefined : r.mk} />
+      )}
+      {r.ex && (
+        <Quote
+          caption={`Ce scrie deja în ${shortCite(r.tc)}${r.tu ? `, la ${formatUnitId(r.tu)}` : ''}`}
+          text={r.ex}
+        />
+      )}
+      {r.vn && <p className="mt-3 text-[14.5px] leading-6 text-body">{plainNote(r.vn)}</p>}
+      {r.bb && (
+        <p className="mt-2 text-xs leading-5 text-muted">
+          Scos din vigoare de {shortCite(r.bb)}
+          {r.bo ? `, la ${dateLong(r.bo)}` : ''}.
+        </p>
+      )}
+      <Proof>
+        <PdfLink url={r.pu} page={r.pg} label="Vezi în PDF-ul oficial" />
+        {showBill && (
+          <Link href={r.bp} className={evidence}>
+            Pagina proiectului
+          </Link>
+        )}
+        {!r.wl && (
+          <a href={actHref(r.ts, r.tu, r.ch === 'bill_targets_missing_unit')} className={evidence}>
+            {r.tu && r.ch !== 'bill_targets_missing_unit' ? `Vezi ${unitOf(r.tu, r.tc)}` : `Vezi ${shortCite(r.tc)}`}
+          </a>
+        )}
+      </Proof>
+    </Frame>
+  );
+}
+
+export function ConflictCard({
+  c,
+  framed = false,
+  currentPath,
+}: {
+  c: VerifiedConflictRow;
+  framed?: boolean;
+  /** Pe pagina unui proiect îl marcăm „acest proiect” în loc să-l legăm la el însuși. */
+  currentPath?: string;
+}) {
+  return (
+    <Frame framed={framed}>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className={chip}>{CONFLICT_KIND_LABEL[c.conflict_kind]}</span>
+      </div>
+      <h3 className={headline}>{supText(conflictHeadline(c))}</h3>
+      {c.note && <p className="mt-2 text-[14.5px] leading-6 text-body">{plainNote(c.note)}</p>}
+      <ul className="mt-3 divide-y divide-line border-y border-line">
+        {c.bills.map((b) => (
+          <li key={b.slug} className="py-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-sm">
+              {b.bill_path === currentPath ? (
+                <span className="font-semibold text-ink">{b.bill_id} (acest proiect)</span>
+              ) : (
+                <Link href={b.bill_path} className="font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2">
+                  {b.bill_id}
+                </Link>
+              )}
+              <span className="text-xs text-muted">{b.stage}</span>
+            </div>
+            <p className="mt-1 text-sm leading-6 text-body">{plainNote(b.summary)}</p>
+            <PdfLink url={b.pdf_url} page={b.pdf_page} label="Vezi în PDF" />
+          </li>
+        ))}
+      </ul>
+      <Proof>
+        <a href={actHref(c.target_slug, c.target_unit, true)} className={evidence}>
+          Vezi {unitOf(c.target_unit?.split('/')[0], c.target_cite)} în forma de azi
+        </a>
+      </Proof>
+    </Frame>
+  );
+}
+
+export function SelfReferenceCard({ r, framed = false }: { r: VerifiedCycleRow; framed?: boolean }) {
+  const n = r.ns[0];
+  const e = r.es[0];
+  if (!n) return null;
+  return (
+    <Frame framed={framed}>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className={chip}>Trimite la el însuși</span>
+      </div>
+      <h3 className={headline}>
+        {upperFirst(unitOf(n.u, n.c))} trimite la „{e?.r ?? formatUnitId(n.u)}”, adică la el însuși.
+      </h3>
+      {(e?.s || n.tx) && <Quote caption={`Ce scrie în ${shortCite(n.c)}`} text={e?.s || n.tx} mark={e?.r} />}
+      {r.vn && <p className="mt-3 text-[14.5px] leading-6 text-body">{plainNote(r.vn)}</p>}
+      {r.mo && <p className="mt-2 text-xs leading-5 text-muted">{r.mo}</p>}
+      <Proof>
+        <a href={actHref(n.s, n.u)} className={evidence}>
+          Citește {formatUnitId(n.u)} din {shortCite(n.c)}
+        </a>
+      </Proof>
+    </Frame>
+  );
+}

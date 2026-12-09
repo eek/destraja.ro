@@ -9,14 +9,11 @@
 // Constatările neverificate din scanarea brută rămân interne până la verificarea individuală.
 
 import { useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import Link from 'next/link';
-import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
+import { BillFindingCard, BrokenFindingCard, ConflictCard, SelfReferenceCard } from '@/components/trimiteri/FindingCards';
 import {
   BILL_CHECK_LABEL,
   BROKEN_CHECK_LABEL,
-  CONFLICT_KIND_LABEL,
-  CYCLE_CHECK_LABEL,
-  formatUnitId,
   type BillCheckKey,
   type BrokenCheckKey,
   type VerifiedBillRow,
@@ -24,19 +21,11 @@ import {
   type VerifiedConflictRow,
   type VerifiedCycleRow,
 } from '@/lib/trimiteri-shared';
-import { inputCls, linkCls, panel } from '@/components/ui';
+import { inputCls, panel } from '@/components/ui';
 
 type TabKey = 'broken' | 'bills' | 'conflicts' | 'cycles';
 
 const PAGE_SIZE = 20;
-const MONTHS_SHORT = ['ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.', 'iul.', 'aug.', 'sept.', 'oct.', 'nov.', 'dec.'];
-
-function dateShort(iso?: string) {
-  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso ?? '';
-  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
-  return `${d} ${MONTHS_SHORT[m - 1]} ${y}`;
-}
-
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const nr = (n: number) => n.toLocaleString('ro-RO');
 
@@ -49,6 +38,14 @@ const pillCls = (on: boolean) =>
 
 const tabCls =
   'relative inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-4 py-3 text-sm font-semibold text-muted transition-colors hover:text-ink aria-selected:text-ink after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:border-b-2 after:border-transparent aria-selected:after:border-brand';
+
+function Empty() {
+  return (
+    <div className="px-6 py-12 text-center text-sm text-muted">
+      Niciun caz nu se potrivește cu ce ai căutat. Încearcă alt cuvânt sau resetează filtrele.
+    </div>
+  );
+}
 
 interface Props {
   verifiedBroken: VerifiedBrokenRow[];
@@ -187,7 +184,7 @@ export default function TrimiteriExplorer({
       <div className="border-b border-line bg-sunken/50 px-2 sm:px-4">
         <div
           role="tablist"
-          aria-label="Categorii de constatări verificate caz cu caz"
+          aria-label="Tipuri de cazuri verificate"
           className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <button
@@ -203,7 +200,7 @@ export default function TrimiteriExplorer({
             onKeyDown={(e) => onTabKeyDown(e, 'broken')}
             className={tabCls}
           >
-            <span>Legislație verificată</span>
+            <span>Legi în vigoare</span>
             <span className="rounded-full bg-sunken px-2 py-0.5 text-[11px] tabular-nums text-body">
               {nr(verifiedBroken.length)}
             </span>
@@ -222,7 +219,7 @@ export default function TrimiteriExplorer({
             onKeyDown={(e) => onTabKeyDown(e, 'bills')}
             className={tabCls}
           >
-            <span>Proiecte verificate pe PDF</span>
+            <span>Proiecte din Parlament</span>
             <span className="rounded-full bg-sunken px-2 py-0.5 text-[11px] tabular-nums text-body">
               {nr(verifiedBills.length)}
             </span>
@@ -241,7 +238,7 @@ export default function TrimiteriExplorer({
             onKeyDown={(e) => onTabKeyDown(e, 'conflicts')}
             className={tabCls}
           >
-            <span>Conflicte între proiecte</span>
+            <span>Proiecte care schimbă același text</span>
             <span className="rounded-full bg-sunken px-2 py-0.5 text-[11px] tabular-nums text-body">
               {nr(verifiedConflicts.length)}
             </span>
@@ -260,7 +257,7 @@ export default function TrimiteriExplorer({
             onKeyDown={(e) => onTabKeyDown(e, 'cycles')}
             className={tabCls}
           >
-            <span>Auto-referințe (MO)</span>
+            <span>Trimit la ele însele</span>
             <span className="rounded-full bg-sunken px-2 py-0.5 text-[11px] tabular-nums text-body">
               {nr(verifiedCycles.length)}
             </span>
@@ -274,7 +271,7 @@ export default function TrimiteriExplorer({
           <div className="relative flex-1">
             <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
             <label htmlFor="trimiteri-search" className="sr-only">
-              Caută printre constatările verificate caz cu caz
+              Caută printre cazurile verificate
             </label>
             <input
               id="trimiteri-search"
@@ -288,7 +285,7 @@ export default function TrimiteriExplorer({
                 tab === 'broken'
                   ? 'Caută după lege, cod, articol (ex. Codul fiscal, Legea nr. 277/2010, art. 79)…'
                   : tab === 'bills'
-                    ? 'Caută după PL-x, B606, Codul fiscal, Legea nr. 135/2020, PDF…'
+                    ? 'Caută după numărul proiectului (Pl-x 138/2026, B606) sau lege…'
                     : 'Caută după Legea nr. 265/2022, OUG nr. 124/2021, art. 90…'
               }
               className={`${inputCls} h-10 pl-10 pr-9 text-sm`}
@@ -308,7 +305,7 @@ export default function TrimiteriExplorer({
             )}
           </div>
           <div className="flex items-center justify-between gap-3 text-xs text-muted sm:justify-end">
-            <span className="tabular-nums">{nr(activeListLen)} verificate</span>
+            <span className="tabular-nums">{nr(activeListLen)} {activeListLen === 1 ? 'caz' : 'cazuri'}</span>
             {hasActiveFilters && (
               <button type="button" onClick={clearFilters} className="font-semibold text-link hover:underline">
                 Resetează filtrele
@@ -340,7 +337,7 @@ export default function TrimiteriExplorer({
                   }}
                   className={pillCls(brokenClass === 'r')}
                 >
-                  Cu redirecționare ({nr(redirectedOnlyCount)})
+                  Acoperite de o lege nouă ({nr(redirectedOnlyCount)})
                 </button>
                 <button
                   type="button"
@@ -364,7 +361,7 @@ export default function TrimiteriExplorer({
                       }}
                       className={pillCls(brokenCheck === k)}
                     >
-                      {k === 'all' ? 'Orice tip' : BROKEN_CHECK_LABEL[k]}
+                      {k === 'all' ? 'Orice tip' : BROKEN_CHECK_LABEL[k].replace(/^Trimite la /, '')}
                     </button>
                   ),
                 )}
@@ -378,7 +375,7 @@ export default function TrimiteriExplorer({
                   }}
                   className={pillCls(onlyAfterBreak)}
                 >
-                  Introduse după rupere
+                  Scrise după abrogare
                 </button>
               </>
             )}
@@ -427,95 +424,16 @@ export default function TrimiteriExplorer({
         )}
       </div>
 
-      {/* ─── Panou 1: Legislație verificată caz cu caz ─── */}
+      {/* ─── Panou 1: legile în vigoare ─── */}
       {tab === 'broken' && (
         <div role="tabpanel" aria-labelledby="tab-broken">
           {filteredBroken.length === 0 ? (
-            <div className="px-6 py-12 text-center text-sm text-muted">
-              Nicio constatare verificată nu corespunde filtrelor curente.
-            </div>
+            <Empty />
           ) : (
             <ul className="divide-y divide-line">
               {filteredBroken.slice(sliceStart, sliceStart + PAGE_SIZE).map((r) => (
-                <li key={r.id} className="p-4 transition-colors hover:bg-sunken/30 sm:px-5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span
-                      className={`inline-flex items-center rounded-full px-2 py-0.5 font-semibold ${
-                        r.cl === 'r' ? 'bg-risk-amber-soft text-risk-amber-text' : 'bg-risk-red-soft text-risk-red-text'
-                      }`}
-                    >
-                      {r.cl === 'r' ? 'Redirecționată' : BROKEN_CHECK_LABEL[r.ch]}
-                    </span>
-                    <span className="inline-flex items-center rounded-full border border-line bg-surface px-2 py-0.5 font-semibold text-body">
-                      {r.vs === 'audit_esantion' ? 'Verificat în audit' : 'Verificat pe text'}
-                    </span>
-                    {r.ab === 1 && (
-                      <span className="inline-flex items-center rounded-full bg-brand-soft px-2 py-0.5 font-semibold text-ink">
-                        {r.ak === 'enacted_after_break' ? 'Adoptată după rupere' : 'Modificată după rupere'}
-                      </span>
-                    )}
-                    <span className="font-mono text-[11px] text-muted">{r.id}</span>
-                  </div>
-
-                  <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[14.5px] leading-6">
-                    <a href={`/acte/${r.ss}`} className={linkCls}>
-                      {r.sc}
-                    </a>
-                    <span className="text-xs font-medium text-muted">{formatUnitId(r.su)}</span>
-                    <ArrowRight aria-hidden className="inline h-3.5 w-3.5 shrink-0 self-center text-muted" />
-                    <a href={`/acte/${r.ts}`} className={linkCls}>
-                      {r.tc}
-                    </a>
-                    {r.tu && <span className="text-xs font-medium text-muted">{formatUnitId(r.tu)}</span>}
-                  </div>
-
-                  <p className="mt-1.5 text-[13.5px] leading-5 text-body">„{r.q}”</p>
-                  {r.vn && <p className="mt-1.5 text-xs leading-5 text-muted">{r.vn}</p>}
-
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
-                    {r.bb && (
-                      <span>
-                        Ruptă de <strong className="font-semibold text-body">{r.bb}</strong>
-                        {r.bo ? ` (${dateShort(r.bo)})` : ''}
-                      </span>
-                    )}
-                    {r.ab === 1 && r.ib && (
-                      <span>
-                        Introdusă de <strong className="font-semibold text-body">{r.ib}</strong>
-                        {r.io ? ` (${dateShort(r.io)})` : ''}
-                      </span>
-                    )}
-                    {r.rd && (
-                      <span>
-                        Clauză de redirecționare: <strong className="font-semibold text-body">{r.rd}</strong>
-                      </span>
-                    )}
-                  </div>
-
-                  {(r.sa || r.ta) && (
-                    <details className="mt-2 group">
-                      <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-xs font-semibold text-muted hover:text-ink [&::-webkit-details-marker]:hidden">
-                        <span aria-hidden className="inline-block transition-transform group-open:rotate-90">
-                          ›
-                        </span>
-                        Identificatori Akoma Ntoso (AKN)
-                      </summary>
-                      <div className="mt-1.5 space-y-1 rounded-lg bg-sunken/70 p-2.5 font-mono text-[11.5px] text-body">
-                        {r.sa && (
-                          <div className="truncate">
-                            <span className="text-muted">sursă: </span>
-                            {r.sa}
-                          </div>
-                        )}
-                        {r.ta && (
-                          <div className="truncate">
-                            <span className="text-muted">țintă: </span>
-                            {r.ta}
-                          </div>
-                        )}
-                      </div>
-                    </details>
-                  )}
+                <li key={r.id}>
+                  <BrokenFindingCard r={r} />
                 </li>
               ))}
             </ul>
@@ -523,66 +441,16 @@ export default function TrimiteriExplorer({
         </div>
       )}
 
-      {/* ─── Panou 2: Proiecte parlamentare verificate vizual pe PDF ─── */}
+      {/* ─── Panou 2: proiectele din Parlament ─── */}
       {tab === 'bills' && (
         <div role="tabpanel" aria-labelledby="tab-bills">
           {filteredBills.length === 0 ? (
-            <div className="px-6 py-12 text-center text-sm text-muted">
-              Niciun proiect verificat pe PDF nu corespunde filtrelor curente.
-            </div>
+            <Empty />
           ) : (
             <ul className="divide-y divide-line">
               {filteredBills.slice(sliceStart, sliceStart + PAGE_SIZE).map((r) => (
-                <li key={r.id} className="p-4 transition-colors hover:bg-sunken/30 sm:px-5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="inline-flex items-center rounded-full bg-risk-red-soft px-2 py-0.5 font-semibold text-risk-red-text">
-                      {BILL_CHECK_LABEL[r.ch]}
-                    </span>
-                    <span className="inline-flex items-center rounded-md border border-line px-1.5 py-0.5 font-semibold text-body">
-                      {r.cm === 'senat' ? 'Senat' : 'Camera'} · {r.st}
-                    </span>
-                    <span className="inline-flex items-center rounded-full bg-brand-soft px-2 py-0.5 font-semibold text-ink">
-                      Verificat pe PDF
-                    </span>
-                    {r.rg && <span className="tabular-nums text-muted">înreg. {dateShort(r.rg)}</span>}
-                    <span className="font-mono text-[11px] text-muted">{r.id}</span>
-                  </div>
-
-                  <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[14.5px] leading-6">
-                    <Link href={r.bp} className={linkCls}>
-                      {r.bi}
-                    </Link>
-                    <span className="text-xs font-medium text-muted">{formatUnitId(r.bu)}</span>
-                    <ArrowRight aria-hidden className="inline h-3.5 w-3.5 shrink-0 self-center text-muted" />
-                    <a href={`/acte/${r.ts}`} className={linkCls}>
-                      {r.tc}
-                    </a>
-                    {r.tu && <span className="text-xs font-medium text-muted">{formatUnitId(r.tu)}</span>}
-                  </div>
-
-                  <p className="mt-1 text-xs leading-5 text-muted">{r.bt}</p>
-                  <p className="mt-1.5 text-[13.5px] leading-5 text-body">„{r.q}”</p>
-                  <p className="mt-1.5 text-xs leading-5 text-body">
-                    <strong className="font-semibold text-ink">Verificare PDF ({r.pdf}): </strong>
-                    {r.vn}
-                  </p>
-
-                  {r.ex && (
-                    <p className="mt-2 rounded-lg border border-line bg-sunken/60 px-3 py-2 text-xs leading-5 text-body">
-                      <strong className="font-semibold text-ink">Text existent în lege: </strong>
-                      {r.ex}
-                    </p>
-                  )}
-
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
-                    {r.bb && (
-                      <span>
-                        Abrogat anterior prin <strong className="font-semibold text-body">{r.bb}</strong>
-                        {r.bo ? ` (${dateShort(r.bo)})` : ''}
-                      </span>
-                    )}
-                    {r.ta && <span className="font-mono text-[11px]">{r.ta}</span>}
-                  </div>
+                <li key={r.id}>
+                  <BillFindingCard r={r} />
                 </li>
               ))}
             </ul>
@@ -590,53 +458,16 @@ export default function TrimiteriExplorer({
         </div>
       )}
 
-      {/* ─── Panou 3: Conflicte multi-proiect verificate pe PDF-uri ─── */}
+      {/* ─── Panou 3: proiecte care schimbă același text ─── */}
       {tab === 'conflicts' && (
         <div role="tabpanel" aria-labelledby="tab-conflicts">
           {filteredConflicts.length === 0 ? (
-            <div className="px-6 py-12 text-center text-sm text-muted">
-              Niciun conflict verificat nu corespunde căutării curente.
-            </div>
+            <Empty />
           ) : (
             <ul className="divide-y divide-line">
               {filteredConflicts.slice(sliceStart, sliceStart + PAGE_SIZE).map((c) => (
-                <li key={c.id} className="p-4 transition-colors hover:bg-sunken/30 sm:px-5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="inline-flex items-center rounded-full bg-risk-amber-soft px-2 py-0.5 font-semibold text-risk-amber-text">
-                      {CONFLICT_KIND_LABEL[c.conflict_kind]}
-                    </span>
-                    <span className="inline-flex items-center rounded-full bg-brand-soft px-2 py-0.5 font-semibold text-ink">
-                      Verificat pe PDF ({c.bills.length} proiecte)
-                    </span>
-                    <span className="font-mono text-[11px] text-muted">{c.id}</span>
-                  </div>
-
-                  <div className="mt-2 text-[14.5px] leading-6">
-                    <a href={`/acte/${c.target_slug}`} className={linkCls}>
-                      {c.target_cite}
-                    </a>{' '}
-                    <span className="text-xs font-medium text-muted">· {formatUnitId(c.target_unit)}</span>
-                    {c.target_akn && <span className="ml-2 font-mono text-[11px] text-muted">{c.target_akn}</span>}
-                  </div>
-
-                  <p className="mt-1.5 text-[13.5px] leading-5 text-body">{c.note}</p>
-
-                  <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
-                    {c.bills.map((b) => (
-                      <div key={b.slug} className="rounded-xl border border-line bg-sunken/40 p-3 text-xs">
-                        <div className="flex flex-wrap items-center justify-between gap-1.5">
-                          <Link href={b.bill_path} className="font-semibold text-link underline underline-offset-4">
-                            {b.bill_id}
-                          </Link>
-                          <span className="rounded bg-surface px-1.5 py-0.5 font-medium text-muted">
-                            {b.op} · {b.stage}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 leading-5 text-body">{b.summary}</p>
-                        <p className="mt-1 font-mono text-[11px] text-muted">{b.pdf_ref}</p>
-                      </div>
-                    ))}
-                  </div>
+                <li key={c.id}>
+                  <ConflictCard c={c} />
                 </li>
               ))}
             </ul>
@@ -644,47 +475,16 @@ export default function TrimiteriExplorer({
         </div>
       )}
 
-      {/* ─── Panou 4: Auto-referințe verificate în Monitorul Oficial ─── */}
+      {/* ─── Panou 4: articole care trimit la ele însele ─── */}
       {tab === 'cycles' && (
         <div role="tabpanel" aria-labelledby="tab-cycles">
           {filteredCycles.length === 0 ? (
-            <div className="px-6 py-12 text-center text-sm text-muted">
-              Nicio auto-referință nu corespunde căutării curente.
-            </div>
+            <Empty />
           ) : (
             <ul className="divide-y divide-line">
               {filteredCycles.map((r) => (
-                <li key={r.id} className="p-4 transition-colors hover:bg-sunken/30 sm:px-5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="inline-flex items-center rounded-full bg-risk-amber-soft px-2 py-0.5 font-semibold text-risk-amber-text">
-                      {CYCLE_CHECK_LABEL[r.ch]}
-                    </span>
-                    <span className="inline-flex items-center rounded-full bg-brand-soft px-2 py-0.5 font-semibold text-ink">
-                      Confirmat în MO
-                    </span>
-                    <span className="font-mono text-[11px] text-muted">{r.id}</span>
-                  </div>
-
-                  <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[14.5px] leading-6">
-                    {r.ns.map((n, i) => (
-                      <span key={`${n.s}-${n.u}-${i}`} className="inline-flex flex-wrap items-baseline gap-1.5">
-                        <a href={`/acte/${n.s}`} className={linkCls}>
-                          {n.c}
-                        </a>
-                        <span className="text-xs font-medium text-muted">{formatUnitId(n.u)}</span>
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-2 space-y-1.5">
-                    {r.es.map((e, i) => (
-                      <p key={i} className="text-[13.5px] leading-5 text-body">
-                        <span className="font-mono text-[11.5px] text-muted">[{e.r}]</span> „{e.s}”
-                      </p>
-                    ))}
-                  </div>
-                  <p className="mt-2 text-xs leading-5 text-body">{r.vn}</p>
-                  <p className="mt-1 text-xs leading-5 text-muted">{r.mo}</p>
+                <li key={r.id}>
+                  <SelfReferenceCard r={r} />
                 </li>
               ))}
             </ul>
@@ -696,7 +496,7 @@ export default function TrimiteriExplorer({
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-sunken/40 px-4 py-3 text-xs sm:px-5">
         <span className="tabular-nums text-muted">
           Afișate {activeListLen === 0 ? 0 : sliceStart + 1}–{Math.min(sliceStart + PAGE_SIZE, activeListLen)} din{' '}
-          {nr(activeListLen)} constatări verificate caz cu caz
+          {nr(activeListLen)} cazuri verificate
         </span>
 
         {totalPages > 1 && (

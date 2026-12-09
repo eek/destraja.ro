@@ -50,7 +50,7 @@ function conflictStroke(kind: ConflictKindKey): { color: string; dash?: string; 
     return {
       color: 'var(--risk-red)',
       badgeCls: 'bg-risk-red-soft text-risk-red-text',
-      shortLabel: 'Abrogare vs. modificare',
+      shortLabel: 'Unul abrogă, altul modifică',
     };
   }
   if (kind === 'concurrent_insert_collision') {
@@ -58,14 +58,14 @@ function conflictStroke(kind: ConflictKindKey): { color: string; dash?: string; 
       color: 'var(--risk-amber)',
       dash: '6 4',
       badgeCls: 'bg-risk-amber-soft text-risk-amber-text',
-      shortLabel: 'Coliziune inserare',
+      shortLabel: 'Același număr nou',
     };
   }
   return {
     color: 'var(--viz-lege)',
     dash: '2 4',
     badgeCls: 'bg-brand-soft text-ink',
-    shortLabel: 'Rescriere simultană',
+    shortLabel: 'Schimbă același text',
   };
 }
 
@@ -333,7 +333,7 @@ export default function TrimiteriGraph({
           className={tabCls}
         >
           <GitCompareArrows aria-hidden className="h-4 w-4 shrink-0" />
-          <span>Harta coliziunilor din Parlament</span>
+          <span>Proiecte care schimbă același text</span>
           <span className="rounded-full bg-sunken px-2 py-0.5 text-[11px] tabular-nums text-muted">
             {conflicts.length}
           </span>
@@ -353,7 +353,7 @@ export default function TrimiteriGraph({
           className={tabCls}
         >
           <Network aria-hidden className="h-4 w-4 shrink-0" />
-          <span>Graf trimiteri rupte &amp; cronologie</span>
+          <span>Trimiteri rupte în timp</span>
           <span className="rounded-full bg-sunken px-2 py-0.5 text-[11px] tabular-nums text-muted">
             {verifiedBrokenOnly.length}
           </span>
@@ -400,7 +400,7 @@ export default function TrimiteriGraph({
                 onClick={() => setKindFilter('concurrent_insert_collision')}
                 className={pillCls(kindFilter === 'concurrent_insert_collision')}
               >
-                Coliziuni numerotare <span className="tabular-nums text-muted">({countByKind.insert})</span>
+                Același număr nou <span className="tabular-nums text-muted">({countByKind.insert})</span>
               </button>
               <button
                 type="button"
@@ -408,7 +408,7 @@ export default function TrimiteriGraph({
                 onClick={() => setKindFilter('concurrent_repeal_vs_modify')}
                 className={pillCls(kindFilter === 'concurrent_repeal_vs_modify')}
               >
-                Abrogare vs. modificare <span className="tabular-nums text-muted">({countByKind.repeal})</span>
+                Unul abrogă, altul modifică <span className="tabular-nums text-muted">({countByKind.repeal})</span>
               </button>
               <button
                 type="button"
@@ -416,13 +416,13 @@ export default function TrimiteriGraph({
                 onClick={() => setKindFilter('concurrent_unit_modification')}
                 className={pillCls(kindFilter === 'concurrent_unit_modification')}
               >
-                Proiecte concurente <span className="tabular-nums text-muted">({countByKind.mod})</span>
+                Schimbă același text <span className="tabular-nums text-muted">({countByKind.mod})</span>
               </button>
             </div>
 
             <div className="flex items-center gap-2 text-xs">
               <label htmlFor="conflict-act-filter" className="font-semibold text-muted">
-                Lege țintă:
+                Legea:
               </label>
               <select
                 id="conflict-act-filter"
@@ -446,19 +446,19 @@ export default function TrimiteriGraph({
               <svg width="26" height="8" aria-hidden="true">
                 <line x1="0" y1="4" x2="26" y2="4" stroke="var(--risk-red)" strokeWidth="2.5" />
               </svg>
-              Abrogare vs. modificare (linie continuă)
+              Unul abrogă, altul modifică (linie continuă)
             </span>
             <span className="inline-flex items-center gap-2">
               <svg width="26" height="8" aria-hidden="true">
                 <line x1="0" y1="4" x2="26" y2="4" stroke="var(--risk-amber)" strokeWidth="2.5" strokeDasharray="6 4" />
               </svg>
-              Coliziune de numerotare — același ID nou (linie întreruptă)
+              Același număr nou, texte diferite (linie întreruptă)
             </span>
             <span className="inline-flex items-center gap-2">
               <svg width="26" height="8" aria-hidden="true">
                 <line x1="0" y1="4" x2="26" y2="4" stroke="var(--viz-lege)" strokeWidth="2.5" strokeDasharray="2 4" />
               </svg>
-              Proiecte concurente pe aceeași unitate (linie punctată)
+              Schimbă același text (linie punctată)
             </span>
             {conflictGraph.totalFiltered > conflictGraph.visibleCount && (
               <span className="ml-auto tabular-nums text-muted">
@@ -478,13 +478,13 @@ export default function TrimiteriGraph({
               >
                 {/* Antete coloane */}
                 <text x="16" y="18" fill="var(--muted)" fontSize="11" fontWeight="600">
-                  PROIECTE ACTIVE ({conflictGraph.billNodes.length})
+                  Proiecte ({conflictGraph.billNodes.length})
                 </text>
                 <text x="446" y="18" textAnchor="middle" fill="var(--muted)" fontSize="11" fontWeight="600">
-                  UNITĂȚI DISPUTATE ({conflictGraph.visibleCount})
+                  Prevederi schimbate ({conflictGraph.visibleCount})
                 </text>
                 <text x="716" y="18" fill="var(--muted)" fontSize="11" fontWeight="600">
-                  LEGI / CODURI ȚINTĂ ({conflictGraph.actNodes.length})
+                  Legi ({conflictGraph.actNodes.length})
                 </text>
 
                 {/* Muchii Bezier: Proiect -> Unitate și Unitate -> Lege */}
@@ -732,7 +732,7 @@ export default function TrimiteriGraph({
                 <div className="mt-4 space-y-1.5 border-t border-line pt-3 text-xs">
                   {activeConflict.conflict_kind === 'concurrent_insert_collision' ? (
                     <p className="text-body">
-                      <strong className="font-semibold text-ink">Coliziune de numerotare (merge conflict): </strong>
+                      <strong className="font-semibold text-ink">Același număr nou, texte diferite: </strong>
                       proiectele nu se contrazic neapărat pe fond, dar revendică exact aceeași adresă nouă (
                       <code className="font-mono text-[11px]">p1 ∘ p2 ≠ p2 ∘ p1</code> în{' '}
                       <code className="font-mono text-[11px]">PatchAlgebra.lean</code>); fără renumerotare în comisie,{' '}
@@ -740,13 +740,13 @@ export default function TrimiteriGraph({
                     </p>
                   ) : activeConflict.conflict_kind === 'concurrent_repeal_vs_modify' ? (
                     <p className="text-body">
-                      <strong className="font-semibold text-ink">Conflict abrogare vs. modificare (PatchAlgebra): </strong>
+                      <strong className="font-semibold text-ink">Unul abrogă, altul modifică: </strong>
                       un proiect șterge unitatea pe care celălalt o rescrie — rezultatul depinde strict de ordinea
                       promulgării (<code className="font-mono text-[11px]">p1 ∘ p2 ≠ p2 ∘ p1</code>).
                     </p>
                   ) : activeConflict.divergent_texts ? (
                     <p className="text-body">
-                      <strong className="font-semibold text-ink">Proiecte concurente (coordonare în comisii): </strong>
+                      <strong className="font-semibold text-ink">Schimbă același text: </strong>
                       două variante de politică publică pe aceeași normă; nu este o eroare în sine (Parlamentul le
                       comasează sau decide prin vot / <em>lex posterior</em>), dar merită urmărite împreună.
                     </p>

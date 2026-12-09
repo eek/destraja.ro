@@ -28,6 +28,21 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-09',
+    items: [
+      {
+        kind: 'nou',
+        title: 'Legi care trimit la articole care nu mai există',
+        text: 'O lege spune „potrivit art. 7 din Legea X”, dar art. 7 a fost abrogat sau n-a existat niciodată. Am căutat automat astfel de trimiteri în legile în vigoare și în proiectele aflate acum în Parlament: 1.090 în 297 de legi și 63 de greșeli în 45 de proiecte. Pagina nouă explică cum am lucrat și arată cele 121 de cazuri verificate unul câte unul, fiecare cu textul exact și cu linkul spre articol sau spre PDF-ul oficial, deschis la pagina cu greșeala. Pe pagina unui proiect cu o astfel de greșeală o vezi într-o casetă.',
+        link: { href: '/trimiteri', label: 'Vezi trimiterile rupte' },
+        shot: {
+          id: '2026-12-09-trimiteri',
+          alt: 'Pagina „Legi care trimit la articole care nu mai există”: titlul, propoziția cu cifrele găsite și, alături, un exemplu verificat: art. 197 din Codul amenajării, adoptat în august 2026, trimite la Legea nr. 95/2016, care nu mai e în vigoare, cu textul citat și linkurile spre cele două articole.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-08',
     items: [
       {

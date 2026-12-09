@@ -83,6 +83,135 @@ const billPathOf = (slug, chamber) => {
 };
 const dropped = [];
 
+// ─── Pentru cititori: PDF-ul oficial la pagina verificată, citatul din jurul trimiterii, note în română ──────────
+
+// Toate adresele de PDF ale unui proiect: fișa Camerei (data/cdep/proiecte) și fișa Senatului (data/senat-bills.json).
+const collectPdfUrls = (value, out) => {
+  if (typeof value === 'string') {
+    if (/^https?:\/\/\S+\.pdf$/i.test(value)) out.push(value);
+  } else if (Array.isArray(value)) value.forEach((v) => collectPdfUrls(v, out));
+  else if (value && typeof value === 'object') Object.values(value).forEach((v) => collectPdfUrls(v, out));
+  return out;
+};
+const senatBillsPath = path.join(ROOT, 'data/senat-bills.json');
+const senatBills = fs.existsSync(senatBillsPath) ? readJson(senatBillsPath) : [];
+const senatBillBySlug = new Map((Array.isArray(senatBills) ? senatBills : senatBills.bills ?? []).map((b) => [b.slug, b]));
+const cameraOfSenate = new Map([...senateOfCamera].map(([camera, senat]) => [senat, camera]));
+const pdfUrlsCache = new Map();
+const pdfUrlsOf = (slug) => {
+  if (pdfUrlsCache.has(slug)) return pdfUrlsCache.get(slug);
+  const urls = [];
+  for (const s of [slug, senateOfCamera.get(slug), cameraOfSenate.get(slug)].filter(Boolean)) {
+    const cdep = path.join(ROOT, 'data/cdep/proiecte', `${s}.json`);
+    if (fs.existsSync(cdep)) collectPdfUrls(readJson(cdep), urls);
+    if (senatBillBySlug.has(s)) collectPdfUrls(senatBillBySlug.get(s).pdfs ?? [], urls);
+  }
+  pdfUrlsCache.set(slug, urls);
+  return urls;
+};
+// „forma_initiatorului_pl142.pdf” e copia noastră a lui …/pl142.pdf: potrivim după numele original al fișierului.
+const pdfUrlFor = (slug, pdfFile) => {
+  const file = String(pdfFile ?? '').toLowerCase();
+  if (!file) return null;
+  // Documentele Camerei din …/docs?2025/pl266_cd266_25.pdf le salvăm fără „_” (forma_camera_pl266cd26625.pdf).
+  return (
+    pdfUrlsOf(slug).find((u) => {
+      const base = u.split('/').pop().toLowerCase();
+      return file.endsWith(`_${base}`) || file.endsWith(`_${base.replace(/_/g, '')}`);
+    }) ?? null
+  );
+};
+const firstPage = (pages) => {
+  const m = String(pages ?? '').match(/\d+/);
+  return m ? Number(m[0]) : null;
+};
+
+// Fraza din lege tăiată în jurul trimiterii (nu de la început), la margini de cuvânt.
+const snippetAround = (sentence, raw, max = 280) => {
+  const text = String(sentence ?? '').replace(/\s+/g, ' ').trim();
+  if (text.length <= max) return text;
+  let at = raw ? text.indexOf(raw) : -1;
+  if (at < 0) at = 0;
+  const span = raw ? raw.length : 0;
+  let start = Math.max(0, at - Math.round((max - span) / 2));
+  let end = Math.min(text.length, start + max);
+  start = Math.max(0, end - max);
+  if (start > 0) start = text.indexOf(' ', start) + 1 || start;
+  if (end < text.length) end = text.lastIndexOf(' ', end) > start ? text.lastIndexOf(' ', end) : end;
+  return `${start > 0 ? '…' : ''}${text.slice(start, end).trim()}${end < text.length ? '…' : ''}`;
+};
+
+// Notele de verificare scrise în engleză, în română (după cheia naturală, ca să nu se lipească de alt rând).
+const NOTE_RO = new Map([
+  ['repealed_act|hg-1178-2024|anexa-2|oug-15-2022|art-1/alin-10', 'HG nr. 1.178/2024 a fost adoptată pe 25 septembrie 2024, ca să aplice OUG nr. 96/2024, dar formularul din anexa 2 trimite tot la art. 1 alin. (10) din OUG nr. 15/2022, abrogată în iunie 2024.'],
+  ['missing_unit|hg-316-2021|art-4|oug-60-2022|art-6/alin-6/lit-a', 'Art. 4 pct. 57 din HG nr. 316/2021 trimite la art. 6 alin. (6) lit. a) din OUG nr. 60/2022, dar alin. (6) a fost rescris în octombrie 2022 (OUG nr. 138/2022) și nu mai are litere.'],
+  ['internal_repealed_unit|cod-fiscal-2015|art-315^3|cod-fiscal-2015|art-291/alin-3', 'Art. 315^3 alin. (4) din Codul fiscal trimite la art. 291 alin. (3) din același cod, abrogat la 1 august 2025 prin Legea nr. 141/2025.'],
+  ['repealed_act|lege-226-2021|art-14|lege-416-2001|', 'Legea nr. 226/2021 privind consumatorul vulnerabil de energie cere și acum cererea-tip din Legea nr. 416/2001 a venitului minim garantat, lege abrogată prin Legea nr. 196/2016.'],
+  ['missing_unit|lege-236-2018|art-28|oug-93-2012|art-7/alin-6', 'Art. 28 alin. (6) din Legea nr. 236/2018 trimite la art. 7 alin. (4)–(6) din OUG nr. 93/2012, dar art. 7 are doar alineatele (1)–(3).'],
+  ['missing_unit|lege-236-2018|art-28|oug-93-2012|art-7/alin-14', 'Același alin. (6) trimite și la art. 7 alin. (14) din OUG nr. 93/2012, dar art. 7 are doar alineatele (1)–(3).'],
+  ['missing_unit|lege-296-2023|anexa-1|cod-fiscal-2015|art-291/alin-2/lit-q', 'Formularul de TVA din anexa 1 la Legea nr. 296/2023 trimite la art. 291 alin. (2) lit. n)–q) din Codul fiscal, dar din 2025 (Legea nr. 141/2025) alin. (2) are doar literele a)–o).'],
+  ['internal_repealed_unit|lege-303-2022|art-216|lege-303-2022|art-211/alin-2', 'Art. 216 alin. (4) din Legea nr. 303/2022 trimite la art. 211 alin. (2) din aceeași lege, abrogat la 1 ianuarie 2024 prin Legea nr. 282/2023.'],
+  ['repealed_act|lege-361-2022|anexa-2|hg-729-2018|', 'Lista din anexa 2 la legea avertizorilor de integritate (Legea nr. 361/2022) cuprinde și acum HG nr. 729/2018, abrogată pe 16 iulie 2024 prin HG nr. 828/2024.'],
+  ['internal_repealed_unit|lege-362-2018|art-27|lege-362-2018|art-16', 'Art. 27 din Legea nr. 362/2018 trimite la art. 16 din aceeași lege, abrogat la 31 decembrie 2024 prin OUG nr. 155/2024.'],
+  ['internal_repealed_unit|lege-362-2018|art-33|lege-362-2018|art-20/lit-e', 'Art. 33 din Legea nr. 362/2018 trimite la art. 20 lit. e) din aceeași lege, abrogată la 31 decembrie 2024 prin OUG nr. 155/2024.'],
+  ['missing_unit|lege-4-2008|art-23|lege-61-1991|art-3/pct-4', 'Art. 23 din Legea nr. 4/2008 trimite la art. 3 pct. 4 din Legea nr. 61/1991; la republicare, faptele au fost mutate la art. 2, iar art. 3 are acum doar alineatele (1)–(8).'],
+  ['missing_unit|lege-95-2006|art-188|lege-176-2010|art-5/alin-2/lit-i', 'Art. 188 alin. (2) din Legea nr. 95/2006 trimite la art. 5 alin. (2) lit. i) din Legea nr. 176/2010, dar pe 31 august 2026 Legea nr. 180/2026 a rescris art. 5 în alineatele (1)–(4), fără litere.'],
+  ['repealed_act|oug-41-2015|art-xii|lege-416-2001|art-28^1/alin-1/lit-a', 'O derogare încă în vigoare trimite la art. 28^1 din Legea nr. 416/2001, lege abrogată prin Legea nr. 196/2016.'],
+  ['repealed_act|oug-41-2015|art-xiv|oug-70-2011|art-19/alin-2', 'O derogare încă în vigoare trimite la art. 19 alin. (2) din OUG nr. 70/2011, ordonanță abrogată prin Legea nr. 196/2016.'],
+  ['internal_repealed_unit|oug-80-2018|art-13|oug-80-2018|art-11/alin-5', 'Art. 13 din OUG nr. 80/2018 trimite la art. 11 alin. (5) din aceeași ordonanță, abrogat la 7 noiembrie 2025 prin OUG nr. 59/2025.'],
+]);
+
+// Notele de pe PDF fără mențiunile pentru auditori („Verificat suplimentar pe PDF (…):”, „Nu este eroare OCR:”, „tipărit”).
+const plainBillNote = (note) => {
+  const s = String(note ?? '')
+    .replace(/^Verificat( suplimentar)? pe PDF(\s*\([^)]*\))?:\s*/i, '')
+    .replace(/^Nu este eroare (de )?OCR:\s*/i, '')
+    .replace(/^PDF-ul tipărit\s+/i, 'Proiectul ')
+    .replace(/\b(din )?PDF-ul tipărit\b/g, 'din PDF')
+    .replace(/\s+tipărit[ăe]?(?=[\s,.;:)]|$)/g, '')
+    .replace(/«([^»]*)»/g, '„$1”')
+    .trim();
+  return s ? s[0].toUpperCase() + s.slice(1) : s;
+};
+
+// Ce e greșit, scris de mână, pentru cazurile din vitrină (altfel îl compune pagina din tipul greșelii).
+const BILL_HEADLINE = new Map([
+  ['BL-0005', 'Vrea să schimbe Codul de procedură penală, dar scrie alt număr de lege: 135/2020 în loc de 135/2010.'],
+  ['BL-0006', 'Vrea să schimbe Codul de procedură penală, dar scrie alt număr de lege: 135/2020 în loc de 135/2010.'],
+  ['BL-0031', 'Vrea să schimbe Legea audiovizualului (nr. 504/2002), dar în text scrie „nr. 54/2002”.'],
+  ['BL-0060', 'Modifică „art. 665 alin. (4)” din Codul de procedură civilă, dar din 2015 textul acela e la art. 666.'],
+  ['BL-0018', 'Modifică vechiul Cod silvic, abrogat din ianuarie 2025.'],
+  ['BL-0004', 'Adaugă la art. 68 din Codul fiscal un alin. (4^3), dar numărul acesta e deja folosit.'],
+  ['BL-0061', 'Adaugă un alin. (5) la art. 663 din Codul de procedură civilă, dar alin. (5) există deja.'],
+  ['BL-0015', 'Modifică art. 456 alin. (2) lit. i) din Codul fiscal, abrogată în ianuarie 2026.'],
+  ['BL-0009', 'Trimite la legea semnăturii electronice din 2001, abrogată în iulie 2024.'],
+]);
+// Unde ținta din proiect e chiar numărul greșit: nu trimitem cititorul la legea greșită.
+const BILL_WRONG_LAW = new Set(['BL-0005', 'BL-0006', 'BL-0031']);
+// Numărul greșit, exact cum apare în textul proiectului: îl evidențiem în citat. Când punctul semnalat nu-l conține
+// (Pl-x 138/2026, pct. 5 și 6), arătăm întâi rândul din proiect care îl conține (art. I), luat din textul PDF-ului.
+const BILL_WRONG_NUMBER = new Map([
+  ['BL-0005', 'Legea nr. 135/ 2020'],
+  ['BL-0006', 'Legea nr. 135/ 2020'],
+  ['BL-0031', 'nr.54/2002'],
+]);
+function lineWith(slug, needle) {
+  const dir = path.join(ROOT, 'data/texts', slug);
+  if (!needle || !fs.existsSync(dir)) return '';
+  for (const fn of fs.readdirSync(dir).filter((f) => f.startsWith('forma_') && f.endsWith('.txt'))) {
+    const line = fs.readFileSync(path.join(dir, fn), 'utf8').split('\n').find((l) => l.includes(needle));
+    if (line) return line.trim().slice(0, 320);
+  }
+  return '';
+}
+function wrongNumberQuote(id, slug, quote) {
+  const mk = BILL_WRONG_NUMBER.get(id);
+  if (!mk) return {};
+  if ((quote ?? '').includes(mk)) return { mk };
+  const aq = lineWith(slug, mk);
+  return aq ? { mk, aq } : {};
+}
+
 const conflictKeyOf = (c) => {
   const slugs = (c.bills ?? []).map((b) => b.slug).sort().join(',');
   return [c.conflict_kind, c.target?.slug ?? c.target_slug, c.target?.unit_id ?? c.target_unit_id, slugs].join('|');
@@ -351,7 +480,7 @@ const toVerifiedBrokenRow = (f, verificationSource, verificationNote) => {
     ts: f.target.slug,
     tc: f.target.cite,
     rw: f.ref?.raw ?? '',
-    q: (f.ref?.sentence ?? '').slice(0, 240),
+    q: snippetAround(f.ref?.sentence, f.ref?.raw),
   };
   if (f.source.akn?.uri) row.sa = f.source.akn.uri;
   if (f.target.unit_id) row.tu = f.target.unit_id;
@@ -375,7 +504,7 @@ for (const item of audit.items) {
   const f = lookupFinding(item);
   if (!f) continue;
   const nk = findingKeyOf(f);
-  const note = featuredBrokenNoteByKey.get(nk) ?? item.note;
+  const note = featuredBrokenNoteByKey.get(nk) ?? NOTE_RO.get(nk) ?? item.note;
   verifiedBrokenMap.set(nk, toVerifiedBrokenRow(f, 'audit_esantion', note));
 }
 
@@ -410,7 +539,7 @@ const verifiedBillRows = [...billAuditById.values()]
       ch: b.check,
       vs: v.source_tag,
       pdf: `${v.pdf_file} (p. ${v.pdf_pages})`,
-      vn: v.note,
+      vn: plainBillNote(v.note),
       bi: b.bill.bill_id,
       bs: b.bill.slug,
       bp: billPathOf(b.bill.slug, b.bill.chamber),
@@ -427,6 +556,11 @@ const verifiedBillRows = [...billAuditById.values()]
       ex: (b.target.existing_text ?? b.target.unit_text ?? '').slice(0, 200),
       bb: b.blame?.broken_by_cite ?? '',
       bo: b.blame?.effective_broken_on ?? b.blame?.broken_on ?? '',
+      ...(BILL_HEADLINE.has(v.id) ? { hl: BILL_HEADLINE.get(v.id) } : {}),
+      ...(BILL_WRONG_LAW.has(v.id) ? { wl: 1 } : {}),
+      ...wrongNumberQuote(v.id, b.bill.slug, b.quote),
+      ...(pdfUrlFor(b.bill.slug, v.pdf_file) ? { pu: pdfUrlFor(b.bill.slug, v.pdf_file) } : {}),
+      ...(firstPage(v.pdf_pages) ? { pg: firstPage(v.pdf_pages) } : {}),
     }];
   })
   .sort((a, b) => a.bi.localeCompare(b.bi, 'ro'));
@@ -488,6 +622,8 @@ const verifiedConflictRows = (conflictAudit?.items ?? [])
           op: b.op,
           unit_id: b.unit_id,
           pdf_ref: `${b.pdf_file} (p. ${b.pdf_page})`,
+          ...(pdfUrlFor(b.slug, b.pdf_file) ? { pdf_url: pdfUrlFor(b.slug, b.pdf_file) } : {}),
+          ...(firstPage(b.pdf_page) ? { pdf_page: firstPage(b.pdf_page) } : {}),
           summary: b.summary,
         };
       }),

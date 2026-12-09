@@ -18,6 +18,9 @@ export interface VerifiedConflictBill {
   op: string;
   unit_id: string;
   pdf_ref: string;
+  /** PDF-ul oficial (cdep.ro / senat.ro) și pagina verificată. */
+  pdf_url?: string;
+  pdf_page?: number;
   summary: string;
 }
 
@@ -136,6 +139,17 @@ export interface VerifiedBillRow {
   ex: string;
   bb: string;
   bo: string;
+  /** Propoziția scrisă de mână pentru cazurile din vitrină (altfel o compune billHeadline). */
+  hl?: string;
+  /** Ținta din proiect e chiar numărul de lege greșit: fără link spre ea. */
+  wl?: 1;
+  /** Numărul greșit, cum apare în proiect (evidențiat în citat). */
+  mk?: string;
+  /** Rândul din proiect care conține numărul greșit, când punctul semnalat nu-l conține (de obicei art. I). */
+  aq?: string;
+  /** PDF-ul oficial și pagina verificată. */
+  pu?: string;
+  pg?: number;
 }
 
 export interface VerifiedCycleRow {
@@ -316,45 +330,165 @@ export interface TrimiteriData {
 }
 
 export const BROKEN_CHECK_LABEL: Record<BrokenCheckKey, string> = {
-  repealed_act: 'Act abrogat',
-  repealed_unit: 'Unitate abrogată',
-  missing_unit: 'Unitate inexistentă',
-  internal_repealed_unit: 'Internă abrogată',
+  repealed_act: 'Trimite la o lege abrogată',
+  repealed_unit: 'Trimite la o prevedere abrogată',
+  missing_unit: 'Trimite la o prevedere care nu există',
+  internal_repealed_unit: 'Trimite la o prevedere abrogată din același act',
 };
 
 export const BILL_CHECK_LABEL: Record<BillCheckKey, string> = {
-  bill_targets_repealed_unit: 'Modifică un text abrogat',
+  bill_targets_repealed_unit: 'Modifică o prevedere abrogată',
   bill_insert_collision: 'Număr deja folosit',
   bill_targets_missing_unit: 'Articol sau lege greșită',
-  bill_introduces_broken_ref: 'Trimite la un text abrogat',
+  bill_introduces_broken_ref: 'Trimite la o prevedere abrogată',
   bill_amends_repealed_act: 'Modifică o lege abrogată',
 };
 
 export const CYCLE_CHECK_LABEL: Record<CycleCheckKey, string> = {
-  self_reference: 'Auto-referință directă',
-  definition_cycle: 'Ciclu structural de definiții',
+  self_reference: 'Trimite la el însuși',
+  definition_cycle: 'Definiții în cerc',
   mutual_delegation_cycle: 'Delegare reciprocă',
   cross_act_delegation_cycle: 'Delegare între acte',
 };
 
 export const CONFLICT_KIND_LABEL: Record<ConflictKindKey, string> = {
   concurrent_insert_collision: 'Același număr nou, texte diferite',
-  concurrent_repeal_vs_modify: 'Unul abrogă, altul modifică același text',
-  concurrent_unit_modification: 'Proiecte care schimbă același text',
+  concurrent_repeal_vs_modify: 'Unul abrogă, altul modifică',
+  concurrent_unit_modification: 'Schimbă același text',
 };
 
 /** Formatează un unit_id intern (`art-68/alin-4^3/lit-a`) pentru citire umană (`art. 68 alin. (4^3) lit. a)`). */
+const SUP_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+
+/** „118^1”, „alin. (4^3)” → „118¹”, „alin. (4³)”: indicii articolelor cum apar în Monitorul Oficial. */
+export function supText(text: string): string {
+  return text.replace(/(\d)\^(\d+)/g, (_, d: string, n: string) => d + [...n].map((c) => SUP_DIGITS[Number(c)]).join(''));
+}
+
 export function formatUnitId(uid: string | null | undefined): string {
   if (!uid) return 'întreg actul';
   return uid
     .split('/')
     .map((seg) => {
-      if (seg.startsWith('art-')) return `art. ${seg.slice(4)}`;
+      if (seg.startsWith('art-')) {
+        const n = seg.slice(4);
+        // Articolele cu cifre romane (art. I, art. XXVIII) se scriu cu majuscule; „art-unic” e articolul unic.
+        if (n === 'unic') return 'articolul unic';
+        return `art. ${/^[ivxlcdm]+$/.test(n) ? n.toUpperCase() : n}`;
+      }
       if (seg.startsWith('alin-')) return `alin. (${seg.slice(5)})`;
       if (seg.startsWith('lit-')) return `lit. ${seg.slice(4)})`;
       if (seg.startsWith('pct-')) return `pct. ${seg.slice(4)}`;
       if (seg.startsWith('anexa-')) return `anexa ${seg.slice(6)}`;
       return seg;
     })
-    .join(' ');
+    .join(' ')
+    .replace(/(\d)\^(\d+)/g, (_, d: string, n: string) => d + [...n].map((c) => SUP_DIGITS[Number(c)]).join(''));
+}
+
+// ─── Fraze pe înțelesul oricui (aceleași pe /trimiteri și pe paginile proiectelor) ─────────────────────────
+
+const MONTHS_RO = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
+
+/** `2025-01-09` → `9 ianuarie 2025`. */
+export function dateLong(iso: string | null | undefined): string {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso ?? '';
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  return `${d} ${MONTHS_RO[m - 1]} ${y}`;
+}
+
+/** Numele scurte pe care le folosește oricine: „OUG nr. 93/2012”, „Codul fiscal”. */
+export function shortCite(cite: string): string {
+  const code = cite.match(/^(Codul [^()]+?)\s*\((?:Legea|Ordonanța|OUG|OG|Decretul|Hotărârea)[^)]*\)$/);
+  if (code) return code[1];
+  return cite
+    .replace(/^Ordonanța de urgență a Guvernului/, 'OUG')
+    .replace(/^Ordonanța Guvernului/, 'OG')
+    .replace(/^Hotărârea Guvernului/, 'HG');
+}
+
+const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+/** „art. 7 alin. (6) din OUG nr. 93/2012” (sau doar actul, dacă trimiterea e la tot actul). */
+export function unitOf(uid: string | null | undefined, cite: string): string {
+  return uid ? `${formatUnitId(uid)} din ${shortCite(cite)}` : shortCite(cite);
+}
+
+/** Adresa articolului pe destraja.ro/acte; o prevedere care nu există duce la articolul din care ar face parte. */
+export function actHref(slug: string, uid?: string | null, parentOnly = false): string {
+  if (!uid) return `/acte/${slug}`;
+  return `/acte/${slug}#${parentOnly ? uid.split('/')[0] : uid}`;
+}
+
+function sameActPhrase(cite: string): string {
+  if (/^Codul/.test(cite)) return 'același cod';
+  if (/^(Ordonanța|OUG|OG)/.test(cite)) return 'aceeași ordonanță';
+  if (/^(Hotărârea|HG)/.test(cite)) return 'aceeași hotărâre';
+  if (/^Legea/.test(cite)) return 'aceeași lege';
+  return 'același act';
+}
+
+/** Ce e greșit, într-o propoziție, pentru o trimitere ruptă din legislația în vigoare. */
+export function brokenHeadline(r: Pick<VerifiedBrokenRow, 'ch' | 'cl' | 'sc' | 'su' | 'tc' | 'tu'>): string {
+  const src = upperFirst(unitOf(r.su, r.sc));
+  if (r.cl === 'r') return `${src} trimite la ${unitOf(r.tu, r.tc)}; între timp, o lege nouă i-a luat locul.`;
+  switch (r.ch) {
+    case 'repealed_act':
+      return `${src} trimite la ${unitOf(r.tu, r.tc)}, care nu mai e în vigoare.`;
+    case 'repealed_unit':
+      return `${src} trimite la ${unitOf(r.tu, r.tc)}, care nu mai e în vigoare.`;
+    case 'missing_unit':
+      return `${src} trimite la ${unitOf(r.tu, r.tc)}, care nu există.`;
+    case 'internal_repealed_unit':
+      return `${src} trimite la ${formatUnitId(r.tu)} din ${sameActPhrase(r.sc)}, care nu mai e în vigoare.`;
+  }
+}
+
+/** Ce e greșit, într-o propoziție, pentru o greșeală dintr-un proiect aflat în Parlament. */
+export function billHeadline(r: Pick<VerifiedBillRow, 'ch' | 'tc' | 'tu'> & { hl?: string }): string {
+  if (r.hl) return r.hl;
+  const target = unitOf(r.tu, r.tc);
+  switch (r.ch) {
+    case 'bill_targets_missing_unit':
+      return `Vrea să modifice ${target}, dar prevederea nu există.`;
+    case 'bill_targets_repealed_unit':
+      return `Vrea să modifice ${target}, care nu mai e în vigoare.`;
+    case 'bill_amends_repealed_act':
+      return `Vrea să modifice ${shortCite(r.tc)}, care nu mai e în vigoare.`;
+    case 'bill_insert_collision':
+      return `Adaugă ${formatUnitId(r.tu)} în ${shortCite(r.tc)}, dar numărul acesta e deja folosit.`;
+    case 'bill_introduces_broken_ref':
+      return `Introduce o trimitere la ${target}, care nu mai e în vigoare.`;
+  }
+}
+
+/** Ce e greșit, într-o propoziție, când mai multe proiecte schimbă aceeași prevedere. */
+export function conflictHeadline(c: Pick<VerifiedConflictRow, 'conflict_kind' | 'target_cite' | 'target_unit' | 'bills'>): string {
+  const target = unitOf(c.target_unit, c.target_cite);
+  const n = c.bills.length === 2 ? 'Două proiecte' : `${c.bills.length} proiecte`;
+  switch (c.conflict_kind) {
+    case 'concurrent_insert_collision':
+      return `${n} adaugă ${target}, fiecare cu alt text.`;
+    case 'concurrent_repeal_vs_modify':
+      return `Un proiect abrogă ${target}, iar altul vrea să schimbe același text.`;
+    case 'concurrent_unit_modification':
+      return `${n} schimbă, fiecare altfel, ${target}.`;
+  }
+}
+
+/** Datele ISO din notele de verificare, scrise ca în română (`2025-01-09` → `9 ianuarie 2025`). */
+export function plainNote(note: string | null | undefined): string {
+  return supText((note ?? '').replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (d) => dateLong(d)));
+}
+
+/** Prima pagină dintr-o mențiune ca „forma_initiatorului_pl142.pdf (p. 1-2)”. */
+export function pdfPage(ref: string | null | undefined): number | null {
+  const m = (ref ?? '').match(/\(p+\.\s*(\d+)/);
+  return m ? Number(m[1]) : null;
+}
+
+/** Adresa PDF-ului oficial deschis la pagina verificată. */
+export function pdfHref(url: string | null | undefined, page: number | null | undefined): string | null {
+  if (!url) return null;
+  return page ? `${url}#page=${page}` : url;
 }

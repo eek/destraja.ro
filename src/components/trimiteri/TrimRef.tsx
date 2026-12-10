@@ -212,6 +212,19 @@ function Body({ card, loading, href, external }: { card: RefCard | null; loading
       <span className="block overflow-y-auto overscroll-contain px-5 pb-3">
         {card.n && <span className="block text-[13px] leading-5 text-muted">{card.n}</span>}
         {card.s && <span className="mt-1 block text-[14px] leading-6 text-ink">{supText(card.s)}</span>}
+        {/* Unde e scrisă abrogarea, sus, ca să se vadă și când fișa nu încape întreagă pe ecran. */}
+        {card.rt && (
+          <span className="mt-1.5 block text-[13px] leading-5 text-body">
+            Unde scrie abrogarea:{' '}
+            {card.rh ? (
+              <a href={card.rh} className="font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2">
+                {supText(card.rt)}
+              </a>
+            ) : (
+              supText(card.rt)
+            )}
+          </span>
+        )}
         {card.x && (
           <span className="mt-3 block">
             {card.l && <span className="mb-1.5 block text-[13px] font-semibold leading-5 text-muted">{supText(card.l)}</span>}
@@ -221,16 +234,12 @@ function Body({ card, loading, href, external }: { card: RefCard | null; loading
         )}
         {card.rx && (
           <span className="mt-4 block border-t border-line pt-3">
-            <span className="block text-[13px] font-semibold leading-5 text-muted">Unde scrie abrogarea</span>
-            {card.rt && <span className="block text-[13px] leading-5 text-body">{supText(card.rt)}</span>}
+            <span className="block text-[13px] font-semibold leading-5 text-muted">
+              Ce scrie {card.rt ? `la ${supText(card.rt.replace(/^Art\./, 'art.'))}` : 'în prevederea care abrogă'}
+            </span>
             <span className="mt-1.5 block">
               <LawText text={card.rx} />
             </span>
-            {card.rh && (
-              <a href={card.rh} className={`${linkCls} mt-2 text-[13px]`}>
-                Vezi prevederea
-              </a>
-            )}
           </span>
         )}
         {card.note && <span className="mt-3 block text-[13px] leading-5 text-muted">{card.note}</span>}

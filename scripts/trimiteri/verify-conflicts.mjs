@@ -88,18 +88,18 @@ export function pickPages(pageTexts, needles) {
   return [at - 1, at, at + 1].filter((p) => p >= 1 && p <= pageTexts.length);
 }
 
-function pageCount(pdf) {
+export function pageCount(pdf) {
   const r = spawnSync('gs', ['-q', '-dNODISPLAY', '-dNOSAFER', '-c', `(${pdf}) (r) file runpdfbegin pdfpagecount = quit`], { encoding: 'utf8' });
   const n = Number(r.stdout.trim());
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
-function pageText(pdf, page) {
+export function pageText(pdf, page) {
   const r = spawnSync('gs', ['-q', '-sDEVICE=txtwrite', `-dFirstPage=${page}`, `-dLastPage=${page}`, '-o', '-', pdf], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
   return r.status === 0 ? r.stdout : '';
 }
 
-function renderPage(pdf, page, out) {
+export function renderPage(pdf, page, out) {
   const r = spawnSync('magick', ['-density', String(DPI), `${pdf}[${page - 1}]`, '-colorspace', 'gray', '-strip', out], { encoding: 'utf8' });
   return r.status === 0 && fs.existsSync(out);
 }

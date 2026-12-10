@@ -707,6 +707,16 @@ async function main() {
         if (r.tp) summary.push(`${r.tp} conflicte noi confirmate pe PDF`);
         log(`Conflicte verificate pe PDF: ${r.checked} (${r.tp} confirmate, ${r.fp} infirmate, ${r.unclear} nesigure, ${r.errors} erori, ${r.left} rămase)`);
       } else if (!ver.ok) log('Conflicte verificate pe PDF: pasul a eșuat; cazurile rămân în coadă');
+
+      // La fel, semnalările noi din proiecte (lege abrogată modificată, număr nou deja folosit, prevedere care nu există).
+      const bv = await step('Semnalări noi din proiecte verificate pe PDF', 'node', ['scripts/trimiteri/verify-bill-findings.mjs', '--max=10'], { timeoutMs: 1_800_000 });
+      const bm = bv.tail.match(/✅ semnalări verificate: (\{.*\})/);
+      if (bm) {
+        const r = JSON.parse(bm[1]);
+        if (r.tp) summary.push(`${r.tp} greșeli noi din proiecte confirmate pe PDF`);
+        if (r.human) summary.push(`${r.human} semnalări din proiecte de verificat de mână (în .cache/trimiteri/verify-bill-findings-state.json)`);
+        log(`Semnalări din proiecte verificate pe PDF: ${r.checked} (${r.tp} confirmate, ${r.fp} infirmate, ${r.unclear} nesigure, ${r.human} de verificat de mână, ${r.errors} erori, ${r.left} rămase)`);
+      } else if (!bv.ok) log('Semnalări din proiecte verificate pe PDF: pasul a eșuat; cazurile rămân în coadă');
     }
 
     // Rezultatele pe e-mail pleacă după publicare, ca pagina să le arate deja.

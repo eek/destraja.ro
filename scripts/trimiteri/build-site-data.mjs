@@ -420,6 +420,10 @@ for (const item of billAudit.items) {
 for (const item of billAudit.extra_verified_outside_sample ?? []) {
   if (item.verdict === 'TP') billAuditById.set(item.id, { ...item, source_tag: 'verificat_pdf' });
 }
+// Verificate zilnic de Gemini pe paginile PDF (verify-bill-findings.mjs), în afara eșantionului de audit.
+for (const item of billAudit.auto_verified ?? []) {
+  if (item.verdict === 'TP') billAuditById.set(item.id, { ...item, source_tag: 'verificat_pdf' });
+}
 
 const BILL_SPOTLIGHT_SPECS = [
   {

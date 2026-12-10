@@ -73,6 +73,9 @@ export function buildDailyTriageQueue({
   const auditedBillKeys = new Set();
   for (const item of billAudit?.items ?? []) auditedBillKeys.add(billNaturalKey(item));
   for (const item of billAudit?.extra_verified_outside_sample ?? []) auditedBillKeys.add(billNaturalKey(item));
+  // Verificate (sau infirmate) automat pe PDF de verify-bill-findings.mjs: nu mai revin în coadă.
+  for (const item of billAudit?.auto_verified ?? []) auditedBillKeys.add(billNaturalKey(item));
+  for (const item of billAudit?.auto_rejected ?? []) auditedBillKeys.add(billNaturalKey(item));
 
   const auditedConflictKeys = new Set();
   for (const item of conflictAudit?.items ?? []) {

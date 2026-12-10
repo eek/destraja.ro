@@ -491,18 +491,22 @@ export function brokenHeadlineParts(
 export const brokenHeadline = (r: Parameters<typeof brokenHeadlineParts>[0]): string => partsText(brokenHeadlineParts(r));
 
 /** Ce e greșit, într-o propoziție, pentru o greșeală dintr-un proiect aflat în Parlament. */
+const isDay = (s?: string): s is string => /^\d{4}-\d{2}-\d{2}/.test(s ?? '');
+
 export function billHeadlineParts(
-  r: Pick<VerifiedBillRow, 'ch' | 'tc' | 'tu'> & { hl?: string; hlr?: RefSpan[]; kt?: string },
+  r: Pick<VerifiedBillRow, 'ch' | 'tc' | 'tu'> & { hl?: string; hlr?: RefSpan[]; kt?: string; rg?: string; bo?: string },
 ): RefPart[] {
   if (r.hl) return spanParts(r.hl, r.hlr);
   const target = ref(unitOf(r.tu, r.tc), r.kt);
+  // Abrogată după ce proiectul a fost depus: nu e o greșeală a autorilor, legea s-a schimbat între timp.
+  const later = isDay(r.rg) && isDay(r.bo) && r.bo > r.rg ? '; legea s-a schimbat după ce proiectul a fost depus.' : '.';
   switch (r.ch) {
     case 'bill_targets_missing_unit':
       return ['Vrea să modifice ', target, ', dar prevederea nu există.'];
     case 'bill_targets_repealed_unit':
-      return ['Vrea să modifice ', target, ', care nu mai e în vigoare.'];
+      return ['Vrea să modifice ', target, `, care nu mai e în vigoare${later}`];
     case 'bill_amends_repealed_act':
-      return ['Vrea să modifice ', ref(shortCite(r.tc), r.kt), ', care nu mai e în vigoare.'];
+      return ['Vrea să modifice ', ref(shortCite(r.tc), r.kt), `, care nu mai e în vigoare${later}`];
     case 'bill_insert_collision':
       return ['Adaugă ', ref(`${formatUnitId(r.tu)} în ${shortCite(r.tc)}`, r.kt), ', dar numărul acesta e deja folosit.'];
     case 'bill_introduces_broken_ref':

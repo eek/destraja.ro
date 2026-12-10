@@ -168,7 +168,7 @@ export default async function TrimiteriPage() {
               },
               {
                 t: 'Am verificat fiecare caz publicat',
-                d: 'Un model AI (Gemini) a verificat fiecare caz cu textul legii și PDF-ul oficial în față, iar proiectele noi care schimbă același text le verifică în fiecare zi. Publicăm doar ce a trecut verificarea, cu linkul spre sursă.',
+                d: 'Un model AI (Gemini) a verificat fiecare caz cu textul legii și PDF-ul oficial în față, iar cazurile noi din proiecte le verifică în fiecare zi. Când arhiva noastră pare să aibă textul legii incomplet, cazul așteaptă să-l verifice un om. Publicăm doar ce a trecut verificarea, cu linkul spre sursă.',
               },
             ].map((s, i) => (
               <li key={s.t} className="border-t border-line-strong pt-4">

@@ -43,7 +43,7 @@ export const CHANGELOG: ChangeDay[] = [
       {
         kind: 'schimbat',
         title: 'Proiectele care schimbă același text, verificate în fiecare zi',
-        text: 'Când două proiecte din Parlament schimbă aceeași prevedere, le arătăm pe pagina despre trimiterile rupte, fiecare cu linkul spre PDF-ul oficial. Până acum, cazurile noi așteptau să le verifice cineva; de azi, Gemini le verifică în fiecare zi pe paginile PDF-urilor, iar cele confirmate apar pe site în aceeași zi. Explicațiile spun pe scurt ce schimbă fiecare proiect, fără termeni juridici și fără stadiul de ieri, iar pe telefon harta lor e o listă. Citatele din legi arată acum mereu trimiterea găsită, și în frazele lungi.',
+        text: 'Când două proiecte din Parlament schimbă aceeași prevedere, le arătăm pe pagina despre trimiterile rupte, fiecare cu linkul spre PDF-ul oficial. Până acum, cazurile noi așteptau să le verifice cineva; de azi, Gemini le verifică în fiecare zi pe paginile PDF-urilor, iar cele confirmate apar pe site în aceeași zi. La fel și greșelile de trimitere din proiecte, cum ar fi o lege abrogată pe care un proiect vrea s-o modifice; când arhiva noastră pare să aibă textul legii incomplet, cazul așteaptă să-l verifice un om. Explicațiile spun pe scurt ce schimbă fiecare proiect, fără termeni juridici și fără stadiul de ieri, iar pe telefon harta lor e o listă. Citatele din legi arată acum mereu trimiterea găsită, și în frazele lungi.',
         link: { href: '/trimiteri#conflicte', label: 'Vezi proiectele care schimbă același text' },
         shot: {
           id: '2026-12-10-trimiteri-conflicte',

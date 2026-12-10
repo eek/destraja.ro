@@ -1,0 +1,206 @@
+{
+  "slug": "plx-399-2025",
+  "billId": "PL-x 399/2025",
+  "updatedAt": "2026-12-10T08:59:15.957Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L242FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Pădurarii și paznicii de vânătoare și arii protejate pot filma și înregistra audio intervențiile, fără acordul celor filmați",
+      "summaryTlDr": "Lege utilă și în mare măsură benignă: dă bază legală explicită pentru camerele de corp ale pădurarilor, copiind aproape literal modelul din Legea Poliției. Problemele sunt de redactare: nu e clar cine răspunde de date, nu e prevăzută informarea persoanei filmate, iar înregistrarea rămâne facultativă, deci poate fi selectivă.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/300/90/9/se488.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Pădurarii și paznicii de vânătoare pot purta camere corp (bodycam)",
+      "summaryTlDr": "Lege utilă și în esență benignă: le dă pădurarilor, des agresați de hoții de lemne, aceeași bază legală pentru bodycam pe care o are deja Poliția. Riscul real e scăzut. Problemele sunt garanțiile lipsă: nu se spune când e obligatorie pornirea camerei, nici cine răspunde de date și cine are acces la ele.",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Filmarea de către silvicultori, limitată la personalul cu autoritate publică, dar în situații mai largi",
+      "summary": "Acum pot filma doar silvicultorii învestiți cu autoritate publică, dar și în acțiuni doar „în legătură cu” atribuțiile lor. Nu se mai spune cine răspunde de date. Riscurile principale rămân: filmarea e facultativă, fără limite de loc și fără informarea persoanei.",
+      "changes": [
+        {
+          "title": "Filmează doar personalul învestit cu autoritate publică",
+          "text": "La art. 23¹ alin. (1) s-a adăugat condiția ca personalul silvic să fie învestit cu exercițiul autorității publice. Asta restrânge, cel puțin formal, cine poate face înregistrări.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 23¹ alin. (1)",
+          "before": "acțiunile personalului silvic prevăzut la art. 2 lit. a) - f) și n) pot fi înregistrate cu mijloacele foto-audio-video din dotare, fără consimțământul persoanelor vizate.",
+          "after": "acțiunile personalului silvic învestit cu exercițiul autorității publice, aflat în exercitarea atribuțiilor de serviciu specificate sau în legătură cu exercitarea acestor atribuții, prevăzut la art. 2 lit. a) - f) și n) pot fi înregistrate",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Filmare permisă și „în legătură cu” atribuțiile",
+          "text": "Art. 23¹ alin. (1) permite acum înregistrarea și în situații doar legate de atribuții, nu numai în timpul exercitării lor. Formula e largă și greu de delimitat.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 23¹ alin. (1)",
+          "before": null,
+          "after": "aflat în exercitarea atribuțiilor de serviciu specificate sau în legătură cu exercitarea acestor atribuții",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Nu se mai spune cine prelucrează datele",
+          "text": "La art. 23¹ alin. (4) a fost scoasă trimiterea la „entitățile prevăzute la alin. (1)”. Operatorul de date, adică cel care răspunde de înregistrări, rămâne nedesemnat.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 23¹ alin. (4)",
+          "before": "(4) Prelucrarea datelor cu caracter personal, efectuată de entitățile prevăzute la alin. (1), se realizează cu respectarea prevederilor",
+          "after": "(4) Prelucrarea datelor cu caracter personal se realizează cu respectarea prevederilor",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Scoasă trimiterea la legislația națională de protecția datelor",
+          "text": "Art. 23¹ alin. (4) trimite acum doar la GDPR. Trimiterea expresă la legislația națională aplicabile protecției datelor a fost eliminată.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 23¹ alin. (4)",
+          "before": "precum și a legislației naționale aplicabile domeniului protecției datelor.",
+          "after": "(Regulamentul general privind protecția datelor)",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Filmarea e facultativă: nicio obligație de pornire sau de neîntrerupere a camerei",
+            "major": true,
+            "article": "art. 23¹ alin. (1)"
+          },
+          {
+            "text": "Persoana filmată nu trebuie informată că este înregistrată",
+            "major": true,
+            "article": "art. 23¹ alin. (1)"
+          },
+          {
+            "text": "Înregistrarea nu e limitată la spații publice sau la intervenții determinate",
+            "major": true,
+            "article": "art. 23¹ alin. (1)"
+          },
+          {
+            "text": "Formula „în legătură cu exercitarea acestor atribuții” este prea largă",
+            "major": true,
+            "article": "art. 23¹ alin. (1)"
+          },
+          {
+            "text": "Include structuri private, gestionari cinegetici și unități de creștere a cabalinelor",
+            "major": true,
+            "article": "art. 23¹ alin. (1)"
+          },
+          {
+            "text": "Operatorul de date responsabil de înregistrări nu este desemnat",
+            "major": true,
+            "article": "art. 23¹ alin. (4)"
+          },
+          {
+            "text": "Obligativitatea promisă în expunerea de motive lipsește din text",
+            "major": false,
+            "article": "art. 23¹ alin. (1)"
+          },
+          {
+            "text": "Lipsește interdicția ștergerii sau editării selective a înregistrărilor",
+            "major": false,
+            "article": "art. 23¹ alin. (3)"
+          },
+          {
+            "text": "Nu există obligația de păstrare când există o reclamație împotriva agentului",
+            "major": false,
+            "article": "art. 23¹ alin. (3)"
+          },
+          {
+            "text": "Lipsesc reguli privind accesul la înregistrări",
+            "major": false,
+            "article": "art. 23¹"
+          },
+          {
+            "text": "„Pot fi păstrate 6 luni” este ambiguu: termen maxim sau facultativ",
+            "major": false,
+            "article": "art. 23¹ alin. (3)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Interzisă folosirea înregistrărilor în alte scopuri decât cele de colectare",
+            "major": true,
+            "article": "art. 23¹ alin. (2)"
+          },
+          {
+            "text": "Doar personalul învestit cu autoritate publică poate fi înregistrat în acțiuni",
+            "major": true,
+            "article": "art. 23¹ alin. (1)"
+          },
+          {
+            "text": "Nu se creează un drept nou de pătrundere în spații private",
+            "major": true,
+            "article": "art. 23¹ alin. (1)"
+          },
+          {
+            "text": "Înregistrările se distrug ireversibil după 6 luni",
+            "major": false,
+            "article": "art. 23¹ alin. (3)"
+          },
+          {
+            "text": "Înregistrările folosite în procese urmează regimul probelor",
+            "major": false,
+            "article": "art. 23¹ alin. (3)"
+          },
+          {
+            "text": "Prelucrarea datelor trebuie să respecte GDPR",
+            "major": false,
+            "article": "art. 23¹ alin. (4)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 6,
+        "removed": 6,
+        "same": 0.25
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "f8297d0b2659bc6f",
+        "b": "8e1389d31fde0bf4",
+        "findings": "245c8ef3897438d8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-10T08:59:15.957Z"
+    }
+  ]
+}

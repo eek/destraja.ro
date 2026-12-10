@@ -1,0 +1,99 @@
+{
+  "slug": "plx-223-2024",
+  "billId": "PL-x 223/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-10T09:51:58.748Z",
+  "inputHash": "1441d6e6b73a",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1500,
+    "memoChars": 12468,
+    "baseline": {
+      "file": "data/baseline/plx-223-2024.json",
+      "key": "2c882009e2f67737",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop bun de reducere a poluării urbane, afectat de redactare necorelată și excepții prost formulate.",
+  "good": [
+    {
+      "text": "Interzice staționarea (peste 5 minute, conform legii în vigoare) cu motorul termic pornit în orașe și municipii, reducând o sursă evitabilă de poluare a aerului și de zgomot în zonele urbane.",
+      "article": "art. unic pct. 1 (art. 63 alin. (6))",
+      "quote": "(6) Este interzisă staționarea autovehiculelor cu motorul termic pornit în orașe și municipii.",
+      "lawQuote": "Se consideră oprire imobilizarea voluntară a unui vehicul pe drumul public, pe o durată de cel mult 5 minute. Peste aceasta durată, imobilizarea se consideră staționare.",
+      "weight": 3
+    },
+    {
+      "text": "Păstrează nemodificată limita de 5 minute pentru oprirea voluntară și sancționează fapta proporțional, în clasa I de amenzi, fără puncte de penalizare și fără suspendarea permisului.",
+      "article": "art. unic pct. 2 (art. 99 alin. (1) pct. 19)",
+      "quote": "19. nerespectarea obligației de a opri funcționarea motorului termic când autovehiculul se află în staționare voluntară.",
+      "lawQuote": "Constituie contravenții și se sancționează cu amenda prevăzută în clasa I de sancțiuni următoarele fapte săvârșite de către persoane fizice:",
+      "weight": 2
+    },
+    {
+      "text": "Exceptează situațiile tehnice reale în care motorul trebuie să funcționeze, precum vehiculele frigorifice de marfă și utilajele care acționează echipamente hidraulice ori mecanice.",
+      "article": "art. unic pct. 1 (art. 63 alin. (7) lit. b)-c))",
+      "quote": "b) vehicule refrigerate de transport marfa care necesită putere de la motor pentru funcționarea refrigerării;",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Sancțiunea nu trimite la art. 63 alin. (6)–(7), amendează o obligație neformulată expres acolo și omite limita „orașe și municipii” ori excepțiile, permițând amenzi abuzive oriunde.",
+      "article": "art. unic pct. 2 (art. 99 alin. (1) pct. 19)",
+      "quote": "19. nerespectarea obligației de a opri funcționarea motorului termic când autovehiculul se află în staționare voluntară.",
+      "weight": 3
+    },
+    {
+      "text": "Art. 63 alin. (7) scutește vehiculele „de la interdicția staționării”, nu de la oprirea motorului, putând părea că pot staționa oriunde, iar „etc.” de la lit. c) lasă excepțiile la discreția polițistului.",
+      "article": "art. unic pct. 1 (art. 63 alin. (7))",
+      "quote": "c) vehicule care utilizează activ echipamente hidraulice/mecanice, cum ar fi camioane de transport ciment, compactoare, etc.",
+      "weight": 3
+    },
+    {
+      "text": "Lipsesc excepții necesare pentru ger sau caniculă extremă (copii, vârstnici, bolnavi în mașină), dezghețarea parbrizului pentru vizibilitate, aparatură medicală sau transportul public la capăt de linie.",
+      "article": "art. unic pct. 1 (art. 63 alin. (7))",
+      "quote": null,
+      "weight": 3
+    },
+    {
+      "text": "Toate vehiculele autorizate cu girofar (roșu, albastru sau galben, conform art. 32 alin. (2)) sunt exceptate necondiționat, chiar și când nu se află într-o misiune sau intervenție.",
+      "article": "art. unic pct. 1 (art. 63 alin. (7) lit. a))",
+      "quote": "a) autovehiculele care sunt autorizate să utilizeze semnale speciale de avertizare luminoase, așa cum sunt acestea definite la art. 32, alin.(2);",
+      "weight": 2
+    },
+    {
+      "text": "Pragul de 5 minute rezultă doar implicit din definiția staționării (art. 63 alin. (1)), iar legea nu arată cum se probează funcționarea continuă a motorului, riscând inaplicabilitate sau amenzi contestabile.",
+      "article": "art. unic pct. 1–2 (art. 63 alin. (6), art. 99 alin. (1) pct. 19)",
+      "quote": "(6) Este interzisă staționarea autovehiculelor cu motorul termic pornit în orașe și municipii.",
+      "lawQuote": "Se consideră oprire imobilizarea voluntară a unui vehicul pe drumul public, pe o durată de cel mult 5 minute. Peste aceasta durată, imobilizarea se consideră staționare.",
+      "weight": 2
+    },
+    {
+      "text": "Redactare neglijentă cu greșeli de limbă și tehnică legislativă, precum acordul greșit „alin (6) și (7) care va avea”, lipsa diacriticelor („marfa”) și punctuația neuniformă.",
+      "article": "art. unic pct. 1",
+      "quote": "1. Art.63 se completează cu alin (6) și (7) care va avea următorul cuprins:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corelarea art. 99 alin. (1) pct. 19 cu trimitere expresă la art. 63 alin. (6)–(7) și rescrierea art. 63 alin. (7) pentru a elimina „etc.”, a condiționa scutirea girofarelor de misiune și a adăuga excepții pentru vreme extremă și siguranță.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

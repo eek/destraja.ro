@@ -4,67 +4,73 @@
   "schema": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-12-02T15:36:28.863Z",
-  "inputHash": "b614f02234f9",
+  "updatedAt": "2026-12-10T09:48:56.533Z",
+  "inputHash": "b892376a29d0",
   "riskScore": 2.3,
   "input": {
-    "textChars": 739,
+    "textChars": 853,
     "memoChars": 9841,
-    "baseline": "no-acts"
+    "baseline": "missing"
   },
-  "summary": "O prelungire punctuală și utilă pentru proiectele de energie regenerabilă, dar lipsită de reguli tranzitorii și de un bilanț al impactului asupra terenurilor agricole.",
+  "summary": "O lege punctuală și utilă pentru continuitatea proiectelor de energie regenerabilă, dar adoptată pe ultima sută de metri și fără reguli tranzitorii.",
   "good": [
     {
-      "text": "Prelungește până la 31 decembrie 2028 regimul care permite amplasarea proiectelor de energie regenerabilă pe terenuri agricole mai puțin fertile, evitând blocarea investițiilor multianuale aflate în autorizare.",
+      "text": "Prelungește până la 31 decembrie 2028 regimul din Legea nr. 254/2022, evitând blocarea bruscă la finalul lui 2026 a investițiilor în energie regenerabilă pe terenuri agricole din extravilan.",
       "article": "art. unic",
-      "quote": "sintagma „31 decembrie 2026” se înlocuiește cu sintagma „31 decembrie 2028”.",
+      "quote": "„Art. II. – Dispozițiile prezentei legi produc efecte juridice până la data de 31 decembrie 2028.”",
       "weight": 2
     },
     {
-      "text": "Modifică strict data de expirare, fără să elimine limitele de protecție a terenurilor agricole și fără să introducă taxe, sancțiuni, instituții sau obligații birocratice noi.",
+      "text": "Păstrează neschimbate toate condițiile și limitele de protecție ale fondului funciar din legea existentă, fără să slăbească regulile de mediu, de urbanism sau plafoanele de suprafață.",
       "article": "art. unic",
-      "quote": "La articolul II din Legea nr.254/2022 pentru modificarea și completarea Legii fondului funciar nr.18/1991 și a altor acte normative",
+      "quote": "Articolul II din Legea nr. 254/2022 pentru modificarea și completarea Legii fondului funciar nr. 18/1991 și a altor acte normative",
       "weight": 2
+    },
+    {
+      "text": "Intervenția este scurtă, clară și direct aplicabilă, fără să creeze instituții noi, proceduri suplimentare sau cheltuieli în plus la buget.",
+      "article": "art. unic",
+      "quote": null,
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu include reguli tranzitorii pentru proiectele aflate în autorizare la 31 decembrie 2028, ceea ce doar amână cu doi ani incertitudinea juridică și riscul de interpretări administrative neunitare.",
+      "text": "Nu include nicio regulă tranzitorie pentru avizele, autorizațiile și scoaterile din circuitul agricol aflate în curs la 31 decembrie 2028, repetând exact riscul de blocaj administrativ de la finalul lui 2026.",
       "article": "art. unic",
-      "quote": null,
+      "quote": "„Art. II. – Dispozițiile prezentei legi produc efecte juridice până la data de 31 decembrie 2028.”",
       "weight": 2
     },
     {
-      "text": "Nu reglementează situația în care legea intră în vigoare după 31 decembrie 2026, caz în care ar încerca să prelungească un regim deja expirat, creând vid legislativ și risc de litigii.",
-      "article": "art. unic",
-      "quote": null,
+      "text": "Adoptată abia pe 9 decembrie 2026, cu trei săptămâni înainte de expirarea legii; orice întârziere la promulgare, reexaminare sau sesizare la CCR ar face modificarea să intervină pe o normă deja expirată.",
+      "article": "clauza de adoptare",
+      "quote": "Acest proiect de lege a fost adoptat de Camera Deputaților în ședința din 9 decembrie 2026, cu respectarea prevederilor art. 76 alin. (1) din Constituția României, republicată.",
       "weight": 2
     },
     {
-      "text": "Extinde cu doi ani scoaterea din circuitul agricol a terenurilor de clasele III–V fără un bilanț al suprafețelor deja afectate din 2022 și fără un plafon cumulat care să protejeze fondul funciar.",
+      "text": "Reduce termenul la 2028, deși motivarea justifică prelungirea până în 2030 pentru Fondul pentru Modernizare și țintele UE, ceea ce scade predictibilitatea și va impune o nouă modificare peste doi ani.",
       "article": "art. unic",
-      "quote": "nr.736 din 21 iulie 2022, sintagma „31 decembrie 2026” se înlocuiește cu sintagma „31 decembrie 2028”.",
-      "weight": 2
+      "quote": "„Art. II. – Dispozițiile prezentei legi produc efecte juridice până la data de 31 decembrie 2028.”",
+      "weight": 1
     },
     {
-      "text": "Termenul de 31 decembrie 2028 nu are nicio justificare în motivarea legii, care susține exclusiv orizontul 2030, lăsând investițiile expuse unei noi prelungiri pe ultima sută de metri.",
+      "text": "Păstrează formula generală ce prelungește în bloc toate efectele Legii nr. 254/2022, inclusiv asupra altor acte normative, fără a delimita strict doar investițiile în energie regenerabilă.",
       "article": "art. unic",
-      "quote": "sintagma „31 decembrie 2026” se înlocuiește cu sintagma „31 decembrie 2028”.",
+      "quote": "Articolul II din Legea nr. 254/2022 pentru modificarea și completarea Legii fondului funciar nr. 18/1991 și a altor acte normative",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Adăugarea unui alineat cu norme tranzitorii pentru proiectele aflate în autorizare la 31 decembrie 2028 și o regulă clară pentru cazul intrării în vigoare după 31 decembrie 2026.",
+    "text": "Introducerea unei reguli tranzitorii care să permită finalizarea procedurilor începute înainte de expirare și alinierea termenului la orizontul 2030 din expunerea de motive.",
     "removes": [
       0,
-      1
+      2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.2
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 4,
-    "verified": 4,
+    "checked": 6,
+    "verified": 6,
     "lawChecked": 0,
     "lawVerified": 0
   }

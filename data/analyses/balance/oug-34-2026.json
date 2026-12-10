@@ -1,0 +1,70 @@
+{
+  "slug": "oug-34-2026",
+  "billId": "OUG nr. 34/2026",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-10T09:52:22.955Z",
+  "inputHash": "b5cecff4c95a",
+  "riskScore": 3,
+  "input": {
+    "textChars": 7901,
+    "memoChars": 0,
+    "baseline": {
+      "file": "data/baseline/oug-34-2026.json",
+      "key": "9b995bea14f297e9",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "O derogare utilă pentru salvarea fondurilor PNRR, dar redactată permanent și fără garanții de preț.",
+  "good": [
+    {
+      "text": "Deblochează cumpărarea licențelor software pentru cloudul guvernamental fără așteptarea acordurilor guvernamentale, protejând 6 milioane de euro din PNRR și migrarea serviciilor publice digitale.",
+      "article": "art. unic",
+      "quote": "Încheierea de către STS a acordurilor-cadru și a contractelor subsecvente prevăzute la alin. (11) și (12) se poate realiza și anterior încheierii acordurilor guvernamentale prevăzute la art. 3 alin. (5^1).",
+      "weight": 3
+    },
+    {
+      "text": "Măsura are un singur articol și este o simplă opțiune, nu o obligație; nu elimină licitațiile publice, nu acordă exclusivități unor furnizori și nu introduce sarcini noi pentru cetățeni sau firme.",
+      "article": "art. unic",
+      "quote": "Încheierea de către STS a acordurilor-cadru și a contractelor subsecvente prevăzute la alin. (11) și (12) se poate realiza",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Deși justificată doar prin termenul PNRR din 31 august 2026, excepția nu are dată de expirare și nu e limitată la PNRR, putând goli permanent de conținut negocierea centralizată a licențelor.",
+      "article": "art. unic",
+      "quote": "Încheierea de către STS a acordurilor-cadru și a contractelor subsecvente prevăzute la alin. (11) și (12) se poate realiza și anterior încheierii acordurilor guvernamentale prevăzute la art. 3 alin. (5^1).",
+      "weight": 3
+    },
+    {
+      "text": "Nu stabilește reguli de tranziție sau clauze de ajustare a prețului dacă Guvernul negociază ulterior condiții mai avantajoase cu producătorii software, riscând cheltuieli publice mai mari.",
+      "article": "art. unic",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Ordonanța a fost adoptată fără o notă de fundamentare publică, lăsând neexplicate blocajul negocierilor cu producătorii software și diferența de cost față de achiziția centralizată.",
+      "article": "preambul",
+      "quote": "până în prezent, demersurile privind încheierea acordurilor guvernamentale anterior menționate nu s-au concretizat încă, iar acest fapt conduce la imposibilitatea îndeplinirii obligațiilor",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Parlamentul ar trebui să limiteze derogarea strict la achizițiile finanțate prin PNRR până la 31 august 2026 și să prevadă alinierea contractelor la condițiile mai avantajoase obținute ulterior prin acordurile guvernamentale.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

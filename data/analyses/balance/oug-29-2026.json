@@ -1,0 +1,89 @@
+{
+  "slug": "oug-29-2026",
+  "billId": "OUG nr. 29/2026",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-10T09:50:14.406Z",
+  "inputHash": "fa661ddd076a",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 9248,
+    "memoChars": 15991,
+    "baseline": {
+      "file": "data/baseline/oug-29-2026.json",
+      "key": "a14b91789028c5ce",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Măsuri utile pentru justiție, instituții și salariul minim din agricultură, dar slăbite de controlul discreționar al Guvernului asupra recrutării din justiție și de excepții formulate prea larg.",
+  "good": [
+    {
+      "text": "Din 1 iulie 2026 elimină pragul salarial mai mic din agricultură și industria alimentară, aliniind salariul minim brut la nivelul general de 4.325 lei pentru peste 25.000 de salariați.",
+      "article": "art. II",
+      "quote": "precum și pentru abrogarea art. LXX din Ordonanța de urgență a Guvernului nr. 156/2024",
+      "weight": 3
+    },
+    {
+      "text": "Permite deblocarea concursurilor pentru judecători, procurori, experți criminaliști și personal auxiliar, reducând deficitul grav din instanțe, parchete și INEC și riscul întârzierii dosarelor.",
+      "article": "art. I (art. XXII alin. (18))",
+      "quote": "se poate aproba organizarea de concursuri sau examene pentru ocuparea posturilor vacante aferente personalului al cărui statut este prevăzut de Legea nr. 303/2022 privind statutul judecătorilor și procurorilor",
+      "weight": 3
+    },
+    {
+      "text": "Deblochează ocuparea prin concurs a posturilor sezoniere la MApN și de întreținere la STS, dar impune justificarea necesității și încadrarea strictă în cheltuielile de personal aprobate în buget.",
+      "article": "art. I (art. XXII alin. (16) și (17))",
+      "quote": "ocuparea pe durată determinată a unor posturi contractuale cu caracter sezonier, cu justificarea necesității și încadrarea în cheltuielile de personal aprobate cu această destinație în buget",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Condiționează concursurile pentru judecători, procurori și personalul din justiție de un memorandum al Guvernului, fără criterii sau termene, dând Executivului control discreționar asupra recrutării în justiție.",
+      "article": "art. I (art. XXII alin. (18))",
+      "quote": "în cazuri temeinic justificate, prin memorandum aprobat în ședința Guvernului, se poate aproba organizarea de concursuri sau examene pentru ocuparea posturilor vacante aferente personalului al cărui statut este prevăzut de Legea nr. 303/2022",
+      "weight": 3
+    },
+    {
+      "text": "Deși preambulul invocă încadrarea în cheltuielile aprobate, textul alin. (18) omite obligația justificării necesității și a încadrării în bugetul de personal aprobat, lăsând o breșă față de regulile impuse la MApN și STS.",
+      "article": "art. I (art. XXII alin. (18))",
+      "quote": "în cazuri temeinic justificate și cu încadrarea în cheltuielile aprobate, prin memorandum aprobat în ședința Guvernului",
+      "weight": 2
+    },
+    {
+      "text": "Excepțiile sunt mult mai largi decât justificarea și fără plafon de posturi: la MApN lipsesc limita de 6 luni și restrângerea la Complexul «Litoral», iar la STS vizează orice clădire și nu fixează durata contractelor.",
+      "article": "art. I (art. XXII alin. (16)–(18))",
+      "quote": "ocuparea unor posturi vacante de personal civil contractual, necesare pentru întreținerea și administrarea spațiilor, cu justificarea necesității",
+      "weight": 2
+    },
+    {
+      "text": "Lipește artificial salariul minim din agricultură (aplicabil abia din 1 iulie 2026) de o OUG inițiată de MApN despre angajări la stat, ocolind dezbaterea parlamentară și slăbind justificarea constituțională a urgenței.",
+      "article": "art. I și art. II",
+      "quote": "aceste elemente vizează interesul public și constituie o situație de urgență și extraordinară a cărei reglementare nu poate fi amânată",
+      "weight": 2
+    },
+    {
+      "text": "Vicii de procedură și redactare grăbită: lipsesc contrasemnăturile miniștrilor justiției și agriculturii (deși actul îi vizează direct), iar preambulul lipește printr-o virgulă fraza despre justiție de cea despre salariul minim.",
+      "article": "preambul și semnături",
+      "quote": "care să asigure realizarea efectivă și eficientă a politicii resurselor umane din sistemul justiției, dat fiind faptul că, la data de 1 iulie 2026, intră în vigoare prevederile Hotărârii Guvernului nr. 146/2026",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "La aprobarea prin lege, Parlamentul ar trebui să modifice art. I pentru a elimina avizul discreționar al Guvernului la concursurile din justiție, a impune încadrarea în buget și în alin. (18) și a limita strict excepțiile MApN și STS la durata și obiectul justificate.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

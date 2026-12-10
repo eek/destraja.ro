@@ -1,0 +1,126 @@
+{
+  "slug": "plx-412-2025",
+  "billId": "PL-x 412/2025",
+  "updatedAt": "2026-12-10T09:01:29.965Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L273FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Fără bani de cazare pentru parlamentarii și șefii administrației Parlamentului care au deja locuință în București sau Ilfov",
+      "summaryTlDr": "Intenția e bună și ieftină pentru buget, dar textul folosește „sau” acolo unde trebuia „și”. Literal, poate lărgi cercul beneficiarilor în loc să-l restrângă. Mai mult, rescrierea completă a art. 41 riscă să elimine regula mai strictă, deja în vigoare din iulie 2025, care ia în calcul și locuința soțului.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/400/10/2/se516.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Fără bani de cazare pentru parlamentarii și șefii de aparat care au deja casă în București sau Ilfov",
+      "summaryTlDr": "Scopul e corect și nu afectează cetățenii sau firmele, dar textul are o greșeală logică: folosește „sau” în loc de „și”. Citit literal, poate lărgi cercul beneficiarilor în loc să-l restrângă. În plus, rescrierea integrală a art. 41 elimină tacit o restricție mai strictă adoptată în iulie 2025.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițială; doar referințele și formula finală s-au schimbat",
+      "summary": "Textul de fond este identic cu cel inițial. S-au corectat doar referințele la Monitorul Oficial și formula de adoptare (adoptare tacită de Senat). Problemele inițiale rămân, inclusiv „sau” în loc de „și”.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "„Sau” în loc de „și” poate extinde diurna și cazarea parlamentarilor",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Dispare regula care exclude locuința deținută de soț/soție (alin. 2^1)",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Bunul comun al soților nu e acoperit de „coproprietate”",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Aceeași eroare cu „sau” la cazarea secretarilor generali și adjuncților",
+            "major": true,
+            "article": "art. III"
+          },
+          {
+            "text": "Decontarea călătoriilor e posibilă literal și pentru domiciliați în București",
+            "major": true,
+            "article": "art. III"
+          },
+          {
+            "text": "Locuințele de protocol raportate la „localitate”, nu la București și Ilfov",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Formulare inconsecventă: „București sau Ilfov” fără „județul”",
+            "major": false,
+            "article": "art. III"
+          }
+        ],
+        "good": [
+          {
+            "text": "Orice locuință deținută în localitate blochează atribuirea locuinței de protocol",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Domiciliul în Ilfov exclude secretarii generali de la cazare și transport",
+            "major": true,
+            "article": "art. III"
+          },
+          {
+            "text": "Referințele la republicările din Monitorul Oficial au fost corectate",
+            "major": false,
+            "article": "art. I"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 6,
+        "removed": 6,
+        "same": 0.67
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "b54598dbefe61e6b",
+        "b": "e74bc4b55f9f3e97",
+        "findings": "47a5261b7e8e6f42",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-10T09:01:29.965Z"
+    }
+  ]
+}

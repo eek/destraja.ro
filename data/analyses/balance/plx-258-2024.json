@@ -1,0 +1,87 @@
+{
+  "slug": "plx-258-2024",
+  "billId": "Pl-x 258/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-10T09:48:57.896Z",
+  "inputHash": "2c8c0b57d3f8",
+  "riskScore": 4,
+  "input": {
+    "textChars": 3689,
+    "memoChars": 5063,
+    "baseline": {
+      "file": "data/baseline/plx-258-2024.json",
+      "key": "9470ae25d2b215c4",
+      "articlesShown": 5,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util de digitalizare a dispeceratelor taxi, stricat însă de formulări neclare care riscă retrageri abuzive de autorizații.",
+  "good": [
+    {
+      "text": "Recunoaște transmiterea comenzilor prin aplicație și scutește dispeceratele exclusiv digitale de licența radio ANCOM, echipamentele radio și certificatele de radiotelefonist, cerând doar declarație pe propria răspundere.",
+      "article": "art. unic pct. 1 și 3 (art. 1¹ lit. j și art. 15 alin. 2 lit. b–d)",
+      "quote": "cu excepția situației în care este utilizată exclusiv o aplicație informatică de plasare și preluare a comenzilor, caz în care este suficientă o declarație pe proprie răspundere",
+      "lawQuote": "copie de pe licența de utilizare a frecvențelor radioelectrice, eliberată de autoritatea în domeniu.",
+      "weight": 3
+    },
+    {
+      "text": "Permite dispeceratelor să pună la dispoziția transportatorilor telefoane sau tablete pentru folosirea aplicației, nu doar stații radio ca în legea actuală, adaptând dotarea la practica de azi.",
+      "article": "art. unic pct. 4 (art. 15 alin. 10)",
+      "quote": "pe bază de contract de închiriere, încheiat în condiții nediscriminatorii sau telefoane ori tablete, în cazul utilizării unei aplicații informatice.",
+      "lawQuote": "Dispeceratul poate pune la dispoziția transportatorilor autorizați pe care îi deservește stații radio de emisie-recepție pentru dotarea taxiurilor, pe bază de contract de închiriere, încheiat în condiții nediscriminatorii.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Prevede retragerea autorizației de dispecerat și dacă acesta „nu utilizează o asemenea aplicație”, fără a excepta dispeceratele pe stație radio; citit literal, poate închide chiar dispeceratele clasice permise de lege.",
+      "article": "art. unic pct. 5 (art. 16 lit. c)",
+      "quote": "sau folosește o aplicație informatică de preluare și plasare a comenzilor care nu îndeplinește particularitățile tehnice necesare destinației sale ori nu utilizează o asemenea aplicație;",
+      "lawQuote": "dispeceratul deservește taxiuri dotate cu stații radio neînregistrate în registrul de evidență a acestora;",
+      "weight": 3
+    },
+    {
+      "text": "Cere o aplicație „dedicată exclusiv” și cu „particularități tehnice necesare destinației sale”, fără criterii în lege; nu e clar dacă blochează aplicațiile cu mai multe servicii și permite retrageri arbitrare de autorizații.",
+      "article": "art. unic pct. 1, 3 și 5 (art. 1¹ lit. j, art. 15 alin. 2 lit. b, d și art. 16 l",
+      "quote": "din care să rezulte particularitățile tehnice ale aplicației și că aceasta este aptă să fie utilizată doar în acest scop, după caz;",
+      "weight": 2
+    },
+    {
+      "text": "Restrânge obligația registrului de evidență a transportatorilor și valabilității autorizațiilor taxi doar la dispeceratele radio; cele prin aplicație scapă de orice registru, chiar electronic, slăbind controlul.",
+      "article": "art. unic pct. 6 (art. 52 alin. 5 lit. a)",
+      "quote": "în cazul dispeceratelor care preiau telefonic sau prin alte mijloace comenzile clientului prin stația radio de emisie-recepție către taximetrist, dispeceratul trebuie să țină un registru special de evidență",
+      "lawQuote": "dispeceratul trebuie să țină un registru special de evidență a elementelor de identificare a tuturor stațiilor radio de emisie-recepție, aflate în dotarea taxiurilor deservite, numerelor de apel, denumirii transportatorului autorizat deservit",
+      "weight": 2
+    },
+    {
+      "text": "Scoate condiția ca dovada contractului cu dispeceratul să se ceară doar unde acesta e obligatoriu; necorelarea cu excepția localităților sub 100 de taxiuri riscă reținerea autorizației la control.",
+      "article": "art. unic pct. 2 (art. 12 alin. 1 lit. g)",
+      "quote": "copia contractului cu dispeceratul taxi, din care să rezulte că taxiul este arondat unui dispecerat taxi;",
+      "lawQuote": "copia contractului cu dispeceratul taxi, în cazul în care taxiul trebuie să fie dotat, conform prevederilor prezentei legi, cu stație radio emisie-recepție și este arondat unui dispecerat taxi;",
+      "weight": 2
+    },
+    {
+      "text": "Are greșeli de redactare: la art. 52 lipsește verbul „transmit”, la art. 15 apar „plasărea”, dezacordul „preiau... transmite” și formularea neclară dacă telefoanele și tabletele se închiriază tot în condiții nediscriminatorii.",
+      "article": "art. unic pct. 3, 4 și 6 (art. 15 alin. 2 lit. b, c, alin. 10 și art. 52 alin. 5",
+      "quote": "în cazul dispeceratelor care preiau telefonic sau prin alte mijloace comenzile clientului și le transmite prin stația radio de emisie-recepție către taximetrist, după caz;",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Trebuie rescris art. 16 lit. c) astfel încât retragerea pentru lipsa aplicației să vizeze doar dispeceratele autorizate exclusiv digital, și definite clar cerințele tehnice ale aplicației, fără exclusivitate vagă.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 5,
+    "lawVerified": 5
+  }
+}

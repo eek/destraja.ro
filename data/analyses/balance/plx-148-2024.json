@@ -1,0 +1,72 @@
+{
+  "slug": "plx-148-2024",
+  "billId": "Pl-x 148/2024",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-10T09:46:42.976Z",
+  "inputHash": "8629990f898d",
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 1281,
+    "memoChars": 3310,
+    "baseline": {
+      "file": "data/baseline/plx-148-2024.json",
+      "key": "e43eb0b249a43946",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "O intenție bună de a introduce criterii obiective, dar prost redactată: expune proprietarii de bună-credință și creează portițe pentru epave.",
+  "good": [
+    {
+      "text": "Înlocuiește criteriul vag al „indiciilor temeinice” cu două repere obiective și verificabile (ITP și RCA), reducând arbitrariul autorităților și ajutând la eliberarea spațiilor ocupate de mașini nefolosite.",
+      "article": "art. unic",
+      "quote": "al cărui termen de valabilitate a inspecției tehnice periodice a expirat de 6 luni și care este neasigurat pentru răspundere civilă",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Elimină cerința actuală ca vehiculul să stea cel puțin 6 luni pe domeniul public sau privat; o mașină scoasă temporar din garaj sau parcată pe un loc închiriat de la primărie poate fi declarată abandonată din prima zi.",
+      "article": "art. unic",
+      "quote": "vehiculul de orice categorie, aflat pe domeniul public sau privat al statului ori al unităților administrativ-teritoriale, al cărui proprietar sau deținător legal este cunoscut",
+      "weight": 3
+    },
+    {
+      "text": "ITP-ul expirat și lipsa RCA devin condiții cumulative, iar criteriul stării tehnice dispare: o epavă dezmembrată sau lăsată cu anii pe stradă nu mai poate fi declarată abandonată dacă proprietarul îi menține RCA sau ITP valabil.",
+      "article": "art. unic",
+      "quote": "a expirat de 6 luni și care este neasigurat pentru răspundere civilă pentru caz de pagube produse terților prin accidente de circulație",
+      "weight": 3
+    },
+    {
+      "text": "Deși vizează „vehiculul de orice categorie”, criteriile ITP și RCA lasă în afara legii vehiculele fără aceste obligații (biciclete, căruțe, unele remorci) și nu clarifică verificarea celor înmatriculate în străinătate.",
+      "article": "art. unic",
+      "quote": "vehiculul de orice categorie, aflat pe domeniul public sau privat al statului ori al unităților administrativ-teritoriale",
+      "weight": 2
+    },
+    {
+      "text": "Formularea „a expirat de 6 luni” omite cuvintele „cel puțin”, ceea ce lasă loc interpretării literale și poate genera contestații în instanță pentru mașinile cu ITP expirat de 7 luni sau mai mult.",
+      "article": "art. unic",
+      "quote": "al cărui termen de valabilitate a inspecției tehnice periodice a expirat de 6 luni",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Păstrarea unei durate minime de staționare pe domeniul public/privat, adăugarea sintagmei „cel puțin” la termenul ITP și menținerea criteriului general ca alternativă pentru epavele cu RCA activ, vehiculele fără ITP și cele înmatriculate în străinătate.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

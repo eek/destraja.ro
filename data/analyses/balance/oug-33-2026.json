@@ -1,0 +1,95 @@
+{
+  "slug": "oug-33-2026",
+  "billId": "OUG nr. 33/2026",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-10T09:51:55.087Z",
+  "inputHash": "efc1773a05c7",
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 6601,
+    "memoChars": 20986,
+    "baseline": {
+      "file": "data/baseline/oug-33-2026.json",
+      "key": "15a12c101ad23778",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Scop legitim și necesar pentru organizarea competițiilor olimpice, dar lăsat fără reguli esențiale de control pentru banii publici administrați de o asociație privată.",
+  "good": [
+    {
+      "text": "Creează un comitet unic, fără scop lucrativ și pe durată limitată, pentru fiecare competiție olimpică (precum FOTE 2027), aducând împreună COSR, ANS și primăriile gazdă fără a înființa instituții permanente.",
+      "article": "art. unic pct. 5 (art. 20^3 alin. (1)-(3))",
+      "quote": "funcționează ca persoană juridică de drept privat, fără scop patrimonial, pe durată determinată, exclusiv pentru organizarea și desfășurarea evenimentului sportiv pentru care a fost înființat.",
+      "weight": 3
+    },
+    {
+      "text": "Oferă bază legală explicită pentru cooperarea dintre ANS și COSR și pentru finanțarea publică a evenimentelor olimpice organizate în România, eliminând blocajele privind susținerea acestor competiții.",
+      "article": "art. unic pct. 1, 2 și 4",
+      "quote": "conlucrează cu Comitetul Olimpic și Sportiv Român în finanțarea, pregătirea și desfășurarea evenimentelor sportive organizate sub egida Mișcării Olimpice.",
+      "weight": 2
+    },
+    {
+      "text": "Clarifică rolul COSR în organizarea sau tutelarea competițiilor olimpice din România, păstrând filtrul obligatoriu al acordului Guvernului ca statul să nu fie angajat unilateral.",
+      "article": "art. unic pct. 3 (art. 20^2 alin. (1^1))",
+      "quote": "Organizează sau tutelează competițiile și evenimentele sportive organizate sub egida Mișcării Olimpice care au loc pe teritoriul României, cu acordul Guvernului României.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Comitetul de organizare este o asociație privată care poate coopta parteneri privați și cheltui bani publici, dar fără reguli exprese de achiziții publice, audit, transparență sau returnare a bunurilor la dizolvare.",
+      "article": "art. unic pct. 5 (art. 20^3 alin. (2) și (5))",
+      "quote": "Comitetul de organizare se constituie în conformitate cu dispozițiile legale privind asociațiile și fundațiile și funcționează ca persoană juridică de drept privat, fără scop patrimonial",
+      "weight": 3
+    },
+    {
+      "text": "Modul de conducere, atribuțiile și ponderea de vot a statului și a primăriilor față de partenerii privați nu sunt stabilite în lege, ci lăsate integral la actul de înființare al asociației.",
+      "article": "art. unic pct. 5 (art. 20^3 alin. (3)-(5))",
+      "quote": "Componența nominală, atribuțiile și modul de organizare și funcționare ale comitetului de organizare se stabilesc prin actul de înființare, cu respectarea dispozițiilor legale incidente și a cerințelor stabilite de organismele sportive internaționale competente.",
+      "weight": 2
+    },
+    {
+      "text": "Condiția „acordului Guvernului” pentru organizarea evenimentelor olimpice nu are formă juridică, termen sau criterii, permițând aprobări informale și netransparente, în afara unei hotărâri publicate.",
+      "article": "art. unic pct. 3 (art. 20^2 alin. (1^1))",
+      "quote": "Organizează sau tutelează competițiile și evenimentele sportive organizate sub egida Mișcării Olimpice care au loc pe teritoriul României, cu acordul Guvernului României.",
+      "weight": 2
+    },
+    {
+      "text": "Extinde finanțarea publică și accesul prioritar la sprijin guvernamental pentru evenimente olimpice fără criterii de alocare, fără împărțirea costurilor între stat și primării și fără estimarea impactului bugetar.",
+      "article": "art. unic pct. 1, 2 și 4",
+      "quote": "Comitetul Olimpic și Sportiv Român poate beneficia cu prioritate de sprijin financiar guvernamental pentru îndeplinirea programelor olimpice și pentru organizarea competițiilor și evenimentelor sportive care au loc pe teritoriul României, organizate sub egida Mișcării Olimpice.",
+      "weight": 2
+    },
+    {
+      "text": "Expresia „evenimente sportive organizate sub egida Mișcării Olimpice” nu este definită în lege, lăsând loc interpretărilor privind ce competiții pot primi finanțare prioritară și comitet propriu.",
+      "article": "art. unic pct. 1-5",
+      "quote": "Pentru organizarea și desfășurarea competițiilor și/sau evenimentelor sportive organizate sub egida Mișcării Olimpice, inclusiv a celor derulate în conformitate cu Carta Olimpică și/sau Carta Festivalului Olimpic al Tineretului European (FOTE), se înființează un comitet de organizare.",
+      "weight": 1
+    },
+    {
+      "text": "Modifică permanent Legea sportului prin ordonanță de urgență invocând calendarul FOTE 2027, o competiție cunoscută din timp, ceea ce slăbește justificarea urgenței și ocolește dezbaterea parlamentară.",
+      "article": "preambul",
+      "quote": "neadoptarea în regim de urgență a acestor măsuri ar conduce la întârzieri în constituirea structurilor organizatorice și la dificultăți în respectarea angajamentelor asumate la nivel internațional",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "La aprobarea ordonanței, Parlamentul ar trebui să adauge la art. 20^3 reguli clare de achiziții publice, audit al Curții de Conturi, control public al votului și returnarea bunurilor publice la dizolvare, iar la art. 20^2 alin. (1^1) să impună acordul Guvernului prin hotărâre motivată.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "slug": "b679-2026",
+  "billId": "B679/2026",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-10T09:53:16.504Z",
+  "inputHash": "73a53a33b1bd",
+  "riskScore": 3,
+  "input": {
+    "textChars": 2493,
+    "memoChars": 6303,
+    "baseline": {
+      "file": "data/baseline/b679-2026.json",
+      "key": "822e4b48e5ecc7c4",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util pentru autonomia locală și firmele agricole, dar cu termen de aplicare imposibil și câteva neclarități ușor de corectat.",
+  "good": [
+    {
+      "text": "Elimină interdicția din art. 457 alin. (1¹) de a scădea cota pe locuințe sub nivelul din 2025 și lasă consiliile locale să reducă anual cotele în limitele actuale, fără a le obliga la tăieri bugetare.",
+      "article": "Art. I pct. 1 și pct. 3 (art. 460¹)",
+      "quote": "consiliile locale, respectiv Consiliul General al Municipiului București, pot stabili cote de impozitare mai mici decât cele aplicate în anul fiscal precedent, cu respectarea limitelor minime și maxime prevăzute la alin. (1).",
+      "lawQuote": "Cota impozitului pe clădiri stabilită potrivit alin. (1) pentru anul, nu poate fi mai mică decât cota stabilită pentru anul 2025.",
+      "weight": 3
+    },
+    {
+      "text": "Înlocuiește cota fixă de 0,4% pentru clădirile agricole ale firmelor cu intervalul 0,20%–0,40%, permițând reducerea impozitului până la jumătate, fără riscul ca vreun fermier persoană juridică să plătească mai mult.",
+      "article": "Art. I pct. 2 (art. 460 alin. 3)",
+      "quote": "impozitul/taxa pe clădiri se calculează prin aplicarea unei cote stabilite anual prin hotărâre a consiliului local, cuprinse între 0,20% și 0,40%, inclusiv, asupra valorii impozabile a clădirii.",
+      "lawQuote": "Pentru clădirile nerezidențiale aflate în proprietatea sau deținute de persoanele juridice, utilizate pentru activități din domeniul agricol, impozitul/taxa pe clădiri se calculează prin aplicarea unei cote de 0,4% asupra valorii impozabile a clădirii.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Stabilește intrarea în vigoare la 1 ianuarie 2027, prin derogare de la regula de predictibilitate fiscală; adoptarea după această dată ar face legea retroactivă și neconstituțională și ar bloca bugetele locale.",
+      "article": "Art. II",
+      "quote": "Prin derogare de la prevederile art.4 alin.(1)de la Legea nr. 227/2015 privind Codul fiscal, prezenta lege intră în vigoare la data de 1 ianuarie 2027.",
+      "weight": 3
+    },
+    {
+      "text": "Flexibilizează cota pe clădirile agricole doar pentru firme (art. 460 alin. 3), nu și pentru persoanele fizice (art. 458), creând un tratament fiscal inegal între producătorii agricoli.",
+      "article": "Art. I pct. 2 (art. 460 alin. 3)",
+      "quote": "Pentru clădirile nerezidențiale aflate în proprietatea sau deținute de persoanele juridice, utilizate pentru activități din domeniul agricol, impozitul/taxa pe clădiri se calculează prin aplicarea unei cote stabilite anual prin hotărâre a consiliului local",
+      "weight": 2
+    },
+    {
+      "text": "Extinde competența consiliilor locale de la alin. (1) și (2) la toate cotele din art. 457, 458 și 460, lăsând neclar dacă pot modifica și cote fixe fără interval, precum cota sancționatorie de 5% din art. 460 alin. (8).",
+      "article": "Art. I pct. 3 (art. 460¹ alin. 1) și pct. 4 (art. 460 alin. 10)",
+      "quote": "Cotele impozitului/taxei pe clădiri prevăzute la art. 457, 458 și 460 se stabilesc anual prin hotărâre a consiliului local, respectiv a Consiliului General al Municipiului București, în condițiile art. 460¹.",
+      "lawQuote": "În cazul în care proprietarul clădirii nu a actualizat valoarea impozabilă în ultimii 5 ani anteriori anului de referință, cota impozitului/taxei pe clădiri este de 5%",
+      "weight": 2
+    },
+    {
+      "text": "Conține scăpări de redactare și suprapuneri: art. 460 alin. (10) reglementează articole pentru persoane fizice într-un articol dedicat firmelor, art. 460¹ repetă aceeași regulă, iar Art. II scrie greșit «art.4 alin.(1)de la Legea».",
+      "article": "Art. I pct. 3, pct. 4 și Art. II",
+      "quote": "Stabilirea cotelor de impozitare pentru anul fiscal 2027 și pentru anii fiscali următori nu este condiționată de nivelul cotelor aplicate în anul fiscal precedent, cu respectarea prevederilor alin. (1) și (2).",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Mutarea intrării în vigoare la 1 ianuarie 2028 cu respectarea art. 4 alin. (1) din Codul fiscal și precizarea expresă în art. 460¹ și art. 460 alin. (10) că se aplică doar cotelor cu interval, excluzând cotele fixe precum cea de 5%.",
+    "removes": [
+      0,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

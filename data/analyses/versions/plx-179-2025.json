@@ -1,0 +1,160 @@
+{
+  "slug": "plx-179-2025",
+  "billId": "PL-x 179/2025",
+  "updatedAt": "2026-12-10T08:54:29.760Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L123FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Hidroelectrica și alte companii din energie vor putea decide singure dacă termină sau abandonează barajele începute",
+      "summaryTlDr": "Măsura are o logică de guvernanță corporativă și nu creează taxe sau sancțiuni. Dă însă companiilor o putere largă, fără criterii și fără controale, de a abandona lucrări hidrotehnice începute din bani publici, pe terenuri expropriate și cu rol în apărarea împotriva inundațiilor și alimentarea cu apă.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/100/70/9/se201.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Hidroelectrica și alți operatori pot decide singuri să continue sau să abandoneze barajele neterminate; Tarnița-Lăpuștești intră pe lista proiectelor prioritare",
+      "summaryTlDr": "Scopul este legitim: deblocarea deciziilor corporative pentru proiecte istorice nerentabile care costă bani doar ca să fie păzite. Forma Senatului lărgește însă textul fără explicații: nu mai exclude proiectele din anexă și adaugă proiectul de miliarde Tarnița-Lăpuștești fără nicio fundamentare. Abandonul unor amenajări cu rol de apărare împotriva inundațiilor și cu terenuri expropriate nu este însoțit de nicio garanție.",
+      "scores": {
+        "agy": 7,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_riscant",
+      "headline": "Proiectele hidro de interes public major din anexă pot fi abandonate prin simpla decizie a companiei",
+      "summary": "Acum, compania poate decide abandonarea oricărui proiect hidroenergetic nefinalizat, inclusiv a celor de interes public major. Derogările de la finanțele publice și exproprieri sunt mai largi, iar Tarnița-Lăpuștești primește regim derogatoriu fără costuri sau evaluare de mediu.",
+      "changes": [
+        {
+          "title": "Și proiectele de interes public major pot fi abandonate",
+          "text": "Inițial, art. 2 alin. (2) excludea proiectele din anexă. Acum se aplică tuturor proiectelor hidro nefinalizate, deci și celor declarate de interes public major.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. unic pct. 1 (art. 2 alin. (2))",
+          "before": "operatorii economici care dețin în portofoliu proiecte de investitii hidroenergetice nefinalizate, altfele decât cele incluse în Anexa la prezenta ordonanță de urgență, indiferent de forma de finanțare initială a acestora",
+          "after": "operatorii economici care dețin în portofoliu proiecte de investiții hidroenergetice nefinalizate, indiferent de forma de finanțare inițială a acestora",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Derogări mai largi de la finanțe publice și exproprieri",
+          "text": "Derogarea se extinde la art. 42 alin. (4) din Legea 500/2002 și la art. 5 alin. (3) din Legea 255/2010. Sunt înlăturate mai multe reguli de control bugetar și de expropriere.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. unic pct. 1 (art. 2 alin. (2))",
+          "before": "Prin derogare de la prevederile art. 42 alin. (1) și (2) din Legea nr. 500/2002 privind finanțele publice, modificările și completările ulterioare și ale art. 5 alin. (1) din Legea nr. 255/2010",
+          "after": "Prin derogare de la prevederile art.42 alin.(1), (2) și (4) din Legea nr.500/2002, cu modificările și completările ulterioare, și de la prevederile art.5 alin.(1) și (3) din Legea nr.255/2010",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Tarnița-Lăpuștești intră în regimul derogatoriu",
+          "text": "Un punct nou adaugă CHEAP Tarnița-Lăpuștești în anexă (nr. crt. 12). Textul nu precizează costul, finanțarea, operatorul sau evaluarea de mediu.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. unic pct. 2 (anexa, nr. crt. 12)",
+          "before": null,
+          "after": "Centrala hidroelectrică cu acumulare prin pompaj (CHEAP)Tarnița-Lăpuștești",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Compania poate abandona proiecte fără evaluarea siguranței barajelor parțial executate",
+            "major": true,
+            "article": "art. unic pct. 1 (art. 2 alin. (2))"
+          },
+          {
+            "text": "Nu se cere aviz de la autoritățile de gospodărire a apelor",
+            "major": true,
+            "article": "art. unic pct. 1 (art. 2 alin. (2))"
+          },
+          {
+            "text": "Nicio soluție pentru alimentarea cu apă și apărarea împotriva inundațiilor",
+            "major": true,
+            "article": "art. unic pct. 1 (art. 2 alin. (2))"
+          },
+          {
+            "text": "Proiectele finanțate istoric din bugetul de stat ies de sub controlul finanțelor publice",
+            "major": true,
+            "article": "art. unic pct. 1 (art. 2 alin. (2))"
+          },
+          {
+            "text": "Proiectele de interes public major din anexă pot fi abandonate prin decizie corporativă",
+            "major": true,
+            "article": "art. unic pct. 1 (art. 2 alin. (2))"
+          },
+          {
+            "text": "Drepturile foștilor proprietari expropriați la abandonarea lucrărilor rămân nereglementate",
+            "major": true,
+            "article": "art. unic pct. 1 (art. 2 alin. (2))"
+          },
+          {
+            "text": "Tarnița-Lăpuștești adăugat fără cost, finanțare, operator sau evaluare de mediu",
+            "major": true,
+            "article": "art. unic pct. 2"
+          },
+          {
+            "text": "Expunerea de motive nu justifică includerea proiectului Tarnița-Lăpuștești",
+            "major": false,
+            "article": "art. unic pct. 2"
+          }
+        ],
+        "good": [
+          {
+            "text": "Stabilește clar cine decide asupra proiectelor hidroenergetice nefinalizate",
+            "major": false,
+            "article": "art. unic pct. 1 (art. 2 alin. (2))"
+          },
+          {
+            "text": "Permite reactualizarea indicatorilor pentru dezvoltarea sau continuarea proiectelor blocate",
+            "major": false,
+            "article": "art. unic pct. 1 (art. 2 alin. (2))"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 10,
+        "removed": 3,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "9a32d5133b04e477",
+        "b": "e9bce1f14a34d466",
+        "findings": "e26be70f318432de",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-10T08:54:29.760Z"
+    }
+  ]
+}

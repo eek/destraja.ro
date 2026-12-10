@@ -1,0 +1,95 @@
+{
+  "slug": "plx-506-2025",
+  "billId": "PL-x 506/2025",
+  "schema": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-10T09:52:15.344Z",
+  "inputHash": "c4b216a49d4f",
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 4651,
+    "memoChars": 5973,
+    "baseline": {
+      "file": "data/baseline/plx-506-2025.json",
+      "key": "fb75c7a49160226d",
+      "articlesShown": 3,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură socială justificată, dar redactată neglijent, cu contradicții directe între Codul fiscal și Legea sănătății și fără sursă de finanțare.",
+  "good": [
+    {
+      "text": "Scutește de CASS indemnizațiile veteranilor, invalizilor și văduvelor de război, persecutaților politic sau etnic și revoluționarilor, înlocuind reținerea la sursă actuală cu asigurarea gratuită la sănătate.",
+      "article": "art. I pct. 1-2, art. II pct. 1",
+      "quote": "prin Legea nr.44/1994 privind veteranii de război, precum și unele drepturi ale invalizilor și văduvelor de război, republicată, cu modificările și completările ulterioare",
+      "lawQuote": "Sunt asigurate persoanele aflate în una dintre următoarele situații, pe durata acestora, prin reținere la sursă",
+      "weight": 3
+    },
+    {
+      "text": "Acordă asigurare de sănătate fără plata CASS personalului monahal din toate cultele recunoscute, oferind protecție medicală unei categorii care de regulă nu are venituri salariale.",
+      "article": "art. I pct. 2, art. II pct. 1",
+      "quote": "personalul monahal al cultelor recunoscute, aflat în evidența Secretariatului de Stat pentru Culte;",
+      "weight": 2
+    },
+    {
+      "text": "Încadrează noile scutiri sub regula din Codul fiscal prin care beneficiarii plătesc în continuare CASS dacă au alte venituri (salarii, chirii etc.) și exclude urmașii, limitând costul bugetar.",
+      "article": "art. I pct. 2",
+      "quote": "La articolul 154 alineatul (1), după litera d) se introduc două noi litere, lit.d¹) și d²), cu următorul cuprins:",
+      "lawQuote": "Persoanele fizice aflate în situațiile prevăzute la alin. (1) lit. d)-ș), dacă realizează venituri dintre cele prevăzute la art. 155 alin. (1), altele decât cele pentru care sunt exceptate, datorează contribuția de asigurări sociale de sănătate",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Creează o contradicție directă în Legea sănătății: adaugă veteranii, persecutații și revoluționarii la asigurații fără plată, dar lasă în vigoare art. 224 alin. (1^4) lit. b), care îi obligă la reținerea CASS la sursă.",
+      "article": "art. II pct. 1",
+      "quote": "La articolul 224 alineatul (1), după litera s) se introduc două noi litere",
+      "lawQuote": "Sunt asigurate persoanele aflate în una dintre următoarele situații, pe durata acestora, prin reținere la sursă, în condițiile Legii nr. 227/2015, cu modificările și completările ulterioare:",
+      "weight": 3
+    },
+    {
+      "text": "Exclude urmașii din scutire doar în Codul fiscal, nu și în Legea sănătății, și abrogă complet obligația instituțiilor de a reține CASS, lăsând neclar cine plătește pentru urmași și dacă văduvele de război sunt excluse.",
+      "article": "art. I pct. 1-2, art. II pct. 1",
+      "quote": "De aceste prevederi nu beneficiază urmașii acestor categorii de persoane.",
+      "lawQuote": "plătitorii drepturilor bănești stabilite prin Decretul-lege nr. 118/1990 privind acordarea unor drepturi persoanelor persecutate din motive politice de dictatura instaurată cu începere de la 6 martie 1945",
+      "weight": 3
+    },
+    {
+      "text": "Folosește singularul „acordate de această lege” după o listă de șase legi, spre deosebire de pluralul „aceste legi” din legea actuală, riscând limitarea scutirii doar la revoluționari (Legea nr. 341/2004).",
+      "article": "art. I pct. 2, art. II pct. 1",
+      "quote": "august 1977 nr.341/2004, cu modificările și completările ulterioare, pentru drepturile bănești acordate de această lege.",
+      "lawQuote": "august 1977 nr. 341/2004, cu modificările și completările ulterioare, pentru drepturile bănești acordate de aceste legi;",
+      "weight": 2
+    },
+    {
+      "text": "Nu indică nicio sursă de finanțare pentru fondul de sănătate: estimarea de 10,84 mil. lei acoperă doar o lună, omite complet personalul monahal și trece sub tăcere categorii scutite în text, precum revoluționarii.",
+      "article": "întregul proiect",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Nu stabilește cum ajunge lista personalului monahal de la Secretariatul pentru Culte la CNAS și ANAF și nu fixează un termen de intrare în vigoare, aplicându-se la 3 zile de la publicare, în mijlocul lunii fiscale.",
+      "article": "art. I pct. 2, art. II pct. 1",
+      "quote": "personalul monahal al cultelor recunoscute, aflat în evidența Secretariatului de Stat pentru Culte;",
+      "lawQuote": "Casa Națională de Asigurări de Sănătate transmite A.N.A.F. lista persoanelor fizice înregistrate în Registrul unic de evidență al asiguraților din Platforma informatică din asigurările de sănătate",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corelarea art. I și II prin abrogarea sau ajustarea art. 224 alin. (1^4) lit. b) din Legea sănătății, păstrarea reținerii CASS doar pentru urmașii excluși (cu clarificarea văduvelor de război) și înlocuirea formulei „această lege” cu „aceste legi”.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 6,
+    "lawVerified": 6
+  }
+}

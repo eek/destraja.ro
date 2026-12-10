@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
 import { buildActIndex } from './resolver.mjs';
+import { createTextRefs, billKey } from './text-refs.mjs';
 import { ROOT, ACTE_DIR, hasActeArchive, TRIMITERI_CACHE_DIR as OUT_DIR, resolveAuditFile } from './paths.mjs';
 
 const TARGET_PATH = path.join(ROOT, 'data/trimiteri.json');
@@ -127,10 +128,15 @@ const firstPage = (pages) => {
 };
 
 // Fraza din lege tăiată în jurul trimiterii (nu de la început), la margini de cuvânt.
-const snippetAround = (sentence, raw, max = 280) => {
-  const text = String(sentence ?? '').replace(/\s+/g, ' ').trim();
+const oneLine = (x) => String(x ?? '').replace(/\s+/g, ' ').trim();
+const snippetAround = (sentence, rawRef, max = 280) => {
+  const text = oneLine(sentence);
+  const raw = oneLine(rawRef);
+  // O trimitere lungă (o listă de articole) încape întreagă, cu puțin context.
+  if (raw.length > max - 40) max = Math.min(raw.length + 80, 520);
   if (text.length <= max) return text;
   let at = raw ? text.indexOf(raw) : -1;
+  if (at < 0 && raw) at = text.toLowerCase().indexOf(raw.toLowerCase());
   if (at < 0) at = 0;
   const span = raw ? raw.length : 0;
   let start = Math.max(0, at - Math.round((max - span) / 2));
@@ -139,6 +145,36 @@ const snippetAround = (sentence, raw, max = 280) => {
   if (start > 0) start = text.indexOf(' ', start) + 1 || start;
   if (end < text.length) end = text.lastIndexOf(' ', end) > start ? text.lastIndexOf(' ', end) : end;
   return `${start > 0 ? '…' : ''}${text.slice(start, end).trim()}${end < text.length ? '…' : ''}`;
+};
+
+// Fraza din proiect centrată pe prevederea vizată („alin. (4^3)”, „art. 68”), nu primele caractere.
+const unitPatterns = (unitId) => {
+  const segs = String(unitId ?? '').split('/').filter(Boolean).reverse();
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return segs.flatMap((seg) => {
+    const [, kind, n] = seg.match(/^(art|alin|lit|pct)-(.+)$/) ?? [];
+    if (!kind) return [];
+    const num = esc(n).replace(/\\\^/g, '\\s*\\^?\\s*');
+    if (kind === 'art') return [new RegExp(`\\b(?:art\\.|articolul(?:ui)?)\\s*${num}\\b`, 'i')];
+    if (kind === 'alin') return [new RegExp(`\\b(?:alin\\.|alineatul(?:ui)?)\\s*\\(${num}\\)`, 'i')];
+    if (kind === 'lit') return [new RegExp(`\\b(?:lit\\.|litera)\\s*${num}\\)`, 'i')];
+    return [new RegExp(`\\b(?:pct\\.|punctul)\\s*${num}\\b`, 'i')];
+  });
+};
+const snippetOnUnit = (sentence, unitId, max = 280) => {
+  const text = String(sentence ?? '').replace(/\s+/g, ' ').trim();
+  if (text.length <= max) return text;
+  for (const re of unitPatterns(unitId)) {
+    const m = text.match(re);
+    if (m) return snippetAround(text, m[0], max);
+  }
+  return snippetAround(text, null, max);
+};
+const cutAtWord = (text, max = 240) => {
+  const t = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const end = t.lastIndexOf(' ', max);
+  return `${t.slice(0, end > max * 0.6 ? end : max).replace(/[,;:]$/, '')}…`;
 };
 
 // Notele de verificare scrise în engleză, în română (după cheia naturală, ca să nu se lipească de alt rând).
@@ -317,7 +353,7 @@ const featuredBroken = FEATURED_BROKEN_SPECS.flatMap((spec) => {
     target_unit: f.target.unit_id,
     target_akn: f.target.akn?.uri ?? null,
     ref_raw: f.ref?.raw ?? '',
-    quote: (f.ref?.sentence ?? '').slice(0, 320),
+    quote: snippetAround(f.ref?.sentence, f.ref?.raw, 320),
     broken_by: f.blame?.broken_by_cite ?? null,
     broken_on: f.blame?.effective_broken_on ?? f.blame?.broken_on ?? null,
     inserted_after_break: Boolean(f.blame?.inserted_after_break),
@@ -479,7 +515,7 @@ const toVerifiedBrokenRow = (f, verificationSource, verificationNote) => {
     su: f.source.unit_id,
     ts: f.target.slug,
     tc: f.target.cite,
-    rw: f.ref?.raw ?? '',
+    rw: oneLine(f.ref?.raw),
     q: snippetAround(f.ref?.sentence, f.ref?.raw),
   };
   if (f.source.akn?.uri) row.sa = f.source.akn.uri;
@@ -552,8 +588,8 @@ const verifiedBillRows = [...billAuditById.values()]
       tc: b.target.cite,
       tu: b.target.unit_id ?? '',
       ta: b.target.akn?.uri ?? '',
-      q: (b.quote ?? '').slice(0, 280),
-      ex: (b.target.existing_text ?? b.target.unit_text ?? '').slice(0, 200),
+      q: snippetOnUnit(b.quote, b.target.unit_id),
+      ex: cutAtWord(b.target.existing_text ?? b.target.unit_text ?? ''),
       bb: b.blame?.broken_by_cite ?? '',
       bo: b.blame?.effective_broken_on ?? b.blame?.broken_on ?? '',
       ...(BILL_HEADLINE.has(v.id) ? { hl: BILL_HEADLINE.get(v.id) } : {}),
@@ -593,6 +629,11 @@ const verifiedCycleRows = featuredCycles.map((fc) => {
 
 // 4d. Conflicte multi-proiect: STRICT cele verificate vizual pe PDF-urile oficiale ale ambelor proiecte (potrivire prin cheie naturală!)
 const conflictRawByKey = new Map(conflictRowsRaw.map((c) => [conflictKeyOf(c), c]));
+// Notele și rezumatele afișate, fără stadiul de azi al proiectelor (cardul îl arată la zi) și fără jargon; verificarea
+// rămâne cea din bill-conflicts-audit.json. Conflictele verificate de acum înainte au deja textul scris așa.
+const conflictTextPath = path.join(ROOT, 'scripts/trimiteri/audits/conflict-text-ro.json');
+const conflictTextByKey = new Map(Object.entries(fs.existsSync(conflictTextPath) ? JSON.parse(fs.readFileSync(conflictTextPath, 'utf8')).items ?? {} : {}));
+
 const verifiedConflictRows = (conflictAudit?.items ?? [])
   .filter((it) => it.verdict === "TP")
   .flatMap((it) => {
@@ -603,15 +644,17 @@ const verifiedConflictRows = (conflictAudit?.items ?? [])
       return [];
     }
     const rawBillBySlug = new Map((raw?.bills ?? []).map((b) => [b.slug, b]));
+    const shown = conflictTextByKey.get(it.natural_key ?? conflictKeyOf(it));
     return [{
       id: raw?.id ?? it.id,
       conflict_kind: it.conflict_kind,
-      divergent_texts: Boolean(raw?.divergent_texts ?? it.divergent_texts),
+      // Ce s-a văzut pe PDF bate ce a dedus detectorul din textul recunoscut automat.
+      divergent_texts: typeof it.divergent_texts === 'boolean' ? it.divergent_texts : Boolean(raw?.divergent_texts),
       target_slug: it.target_slug,
       target_cite: it.target_cite,
       target_unit: it.target_unit_id,
       target_akn: raw?.target?.akn?.uri ?? null,
-      note: it.note,
+      note: shown?.note ?? it.note,
       bills: it.bills.map((b) => {
         const rb = rawBillBySlug.get(b.slug);
         return {
@@ -624,7 +667,7 @@ const verifiedConflictRows = (conflictAudit?.items ?? [])
           pdf_ref: `${b.pdf_file} (p. ${b.pdf_page})`,
           ...(pdfUrlFor(b.slug, b.pdf_file) ? { pdf_url: pdfUrlFor(b.slug, b.pdf_file) } : {}),
           ...(firstPage(b.pdf_page) ? { pdf_page: firstPage(b.pdf_page) } : {}),
-          summary: b.summary,
+          summary: shown?.summaries?.[b.slug] ?? b.summary,
         };
       }),
     }];
@@ -676,55 +719,55 @@ function inspectLeanPackage() {
         theorem: 'every_verified_insert_collision_is_order_dependent',
         tier: 'mechanical',
         statement:
-          'Proprietate mecanică de adresare pe toate cele 18 coliziuni de numerotare și 3 conflicte abrogare/modificare: proiecte adesea pe teme fără legătură revendică același ID nou, iar ordinea promulgării produce legi distincte — lex posterior nu rezolvă curat o suprapunere de numerotare.',
+          'Pe cele 18 cazuri în care două proiecte adaugă același număr nou și pe cele 3 în care unul abrogă ce altul modifică, Lean verifică un singur lucru: aplicate în ordini diferite, cele două modificări dau texte diferite. Nu spune care ordine e cea bună; asta decide Parlamentul, de obicei prin renumerotare în comisie.',
       },
       {
         module: 'StrajaLegi.Generated.WholeCorpus',
         theorem: 'lege_198_2023_art148_sanction_range_valid_but_unenforceable',
         tier: 'mechanical',
         statement:
-          'Fapt structural din XML: contravenția din Legea educației nr. 198/2023 art. 148 alin. (1) lit. b) (amendă 1.000–5.000 lei) citează încă art. 108, abrogat prin Legea nr. 141/2025 fără clauză de redirecționare către art. 108^1 — risc major de nulitate în temeiul legalității sancțiunii (nulla poena sine lege).',
+          'Amenda de 1.000–5.000 lei din Legea nr. 198/2023, art. 148 alin. (1) lit. b), trimite la art. 108, abrogat prin Legea nr. 141/2025, fără o regulă care să spună unde se citește acum trimiterea. Lean confirmă doar că ținta lipsește din text; ce înseamnă asta pentru o amendă anume decide o instanță.',
       },
       {
         module: 'StrajaLegi.Generated.WholeCorpus',
         theorem: `whole_corpus_all_${wholeCorpus?.total_sanctions ?? 1313}_sanctions_valid`,
         tier: 'mechanical',
-        statement: `Verificare mecanică fără interpretare juridică: toate cele ${wholeCorpus?.total_sanctions ?? 1313} intervale de amendă și ${wholeCorpus?.total_criminal_penalties ?? 655} pedepse cu închisoarea extrase din cele ${wholeCorpus?.acts_scanned ?? 1042} acte active satisfac 0 < min ≤ max în kernelul Lean 4.`,
+        statement: `În toate cele ${wholeCorpus?.total_sanctions ?? 1313} intervale de amendă și ${wholeCorpus?.total_criminal_penalties ?? 655} pedepse cu închisoarea extrase din ${wholeCorpus?.acts_scanned ?? 1042} de acte, minimul e pozitiv și nu depășește maximul. Lean verifică numerele extrase; un număr extras greșit din text nu are cum să-l vadă.`,
       },
       {
         module: 'StrajaLegi.CodFiscal',
         theorem: 'pfa_fx_loan_cap_undefined_in_gen40',
         tier: 'mechanical',
         statement:
-          'Trimitere rămasă necorelată în text din 2018 (Codul fiscal art. 68 alin. 5 lit. n → art. 27 abrogat): în modelul formal pe corpusul AKN evaluarea întoarce `none` (semnal de redactare neactualizată, fără a pretinde că practica fiscală este blocată).',
+          'Codul fiscal, art. 68 alin. (5) lit. n), trimite din 2018 la art. 27, abrogat. În model, plafonul nu mai are o valoare definită. E un semn că textul n-a fost actualizat, nu o afirmație despre cum se aplică legea în practică.',
       },
       {
         module: 'StrajaLegi.CodFiscal',
         theorem: 'part_time_exceeds_100_percent_gross',
         tier: 'model',
         statement:
-          'Model aritmetic pentru contractele part-time neexceptate de art. 146 alin. (5^7) (exclud studenții <26 ani, pensionarii, cumulul de contracte): sub 35% din salariul minim, CAS+CASS depășesc 100% din salariul brut (diferența fiind suportată de angajator conform art. 146 alin. 5^9).',
+          'Model scris de noi pentru contractele part-time care nu sunt exceptate la art. 146 alin. (5^7) din Codul fiscal: sub 35% din salariul minim, contribuțiile CAS și CASS trec de salariul brut (diferența o plătește angajatorul, alin. (5^9)). Rezultatul e la fel de corect ca lectura noastră a articolului.',
       },
       {
         module: 'StrajaLegi.CodFiscal',
         theorem: 'plx571_has_boundary_gap_at_15000_50_lei',
         tier: 'model',
         statement:
-          'Defect de redactare pe tranșe discrete în PL-x 571/2026 (art. 6 Legea nr. 243/2024): un credit de 15.000,50 lei nu intră literal nici în «≤ 15.000», nici în «15.001–20.000» (în practică o instanță ar acoperi golul prin interpretare sistematică, dar proiectul poate fi corectat înainte de vot).',
+          'În Pl-x 571/2026 (art. 6 din Legea nr. 243/2024), tranșele „până la 15.000 lei” și „15.001–20.000 lei” lasă pe dinafară, literal, un credit de 15.000,50 lei. O instanță ar acoperi probabil golul; proiectul se poate corecta înainte de vot.',
       },
       {
         module: 'StrajaLegi.Deontic',
         theorem: 'lane_filtering_bills_deontic_clash',
         tier: 'model',
         statement:
-          'Model deontic al două proiecte concurente aflate simultan în Parlament: B539/2026 permite filtrarea traficului moto (art. 45^1), iar PL-x 658/2026 o interzice expres (art. 54^2). Este o competiție de politică publică, tranșabilă prin comasare sau vot.',
+          'B539/2026 permite filtrarea motocicletelor printre mașini (art. 45^1), iar Pl-x 658/2026 o interzice (art. 54^2). Nu e o greșeală, ci două opțiuni opuse; Parlamentul alege între ele.',
       },
       {
         module: 'StrajaLegi.Constitutie',
         theorem: 'president_cannot_request_reexamination_twice',
         tier: 'model',
         statement:
-          'Model formal executabil al regulilor procedurale numerice din Constituție (art. 75–77): Camera decizională nu adoptă tacit, majoritatea organică implică cvorum și majoritate ordinară, iar cererea prezidențială de reexaminare este strict unică.',
+          'Câteva reguli numerice din Constituție (art. 75–77), scrise ca model: termenele de adoptare tacită în prima cameră, legătura dintre majoritatea pentru legile organice și cea pentru legile ordinare și faptul că președintele poate cere reexaminarea o singură dată. Modelul nu cuprinde interpretările Curții Constituționale.',
       },
     ],
   };
@@ -744,11 +787,11 @@ function buildInspectorCases() {
   return [
     {
       id: 'non-commutativity',
-      label: 'Coliziune numerotare (CPC art. 782)',
+      label: 'Același număr nou (CPC art. 782)',
       tier: 'mechanical',
       category: 'Verificare mecanică · PatchAlgebra · BC-0001',
       summary:
-        'Două proiecte simultan pe ordinea de zi (PL-x 637/2026 și PL-x 638/2026) inserează două alineate (1^1) diferite la art. 782 din Codul de procedură civilă. Fapt pur de adresare: fără renumerotare, rezultatul depinde strict de ordinea promulgării.',
+        'Pl-x 637/2026 și Pl-x 638/2026 adaugă fiecare un alin. (1^1) la art. 782 din Codul de procedură civilă, cu texte diferite. Dacă trec amândouă fără renumerotare, textul final depinde de ordinea în care sunt adoptate.',
       akn_file: 'akn/bills/plx-637-2026.akn.xml',
       akn_xml_snippet:
         readExcerpt('.cache/trimiteri/akn/bills/plx-637-2026.akn.xml', 'art_782__para_1-1', 10) ||
@@ -765,7 +808,7 @@ function buildInspectorCases() {
       summary:
         'Legea nr. 141/2025 a abrogat art. 108 din Legea nr. 198/2023 (fără clauză de redirecționare către art. 108^1), dar art. 148 alin. (1) lit. b) aplică încă amendă de 1.000–5.000 lei pentru «nerespectarea art. 108».',
       caveat:
-        'Verificarea atestă mecanic lipsa țintei și a normei de corelare; constatarea nulității unui proces-verbal concret rămâne în competența instanțelor (principiul nulla poena sine lege interzice însă analogia în defavoarea contravenientului).',
+        'Verificarea arată doar că ținta lipsește și că nu există o regulă de corelare. Ce înseamnă asta pentru un proces-verbal anume decide o instanță.',
       akn_file: 'akn/acts/lege-198-2023.akn.xml',
       akn_xml_snippet:
         readExcerpt('.cache/trimiteri/akn/acts/lege-198-2023.akn.xml', 'obligationStatus="repealed"', 5) +
@@ -781,9 +824,9 @@ function buildInspectorCases() {
       tier: 'model',
       category: 'Model formal · Logică deontică · B539 vs. PL-x 658',
       summary:
-        'Model formal al două proiecte concurente depuse în 2026: B539/2026 introduce art. 45^1 care PERMITE filtrarea traficului moto (≤ 20 km/h), în timp ce PL-x 658/2026 introduce art. 54^2 care o INTERZICE expres.',
+        'Două proiecte din 2026: B539/2026 introduce art. 45^1, care permite filtrarea motocicletelor printre mașini (cu cel mult 20 km/h), iar Pl-x 658/2026 introduce art. 54^2, care o interzice.',
       caveat:
-        'Model scris manual pe textul celor două proiecte. Nu este o eroare deja intrată în vigoare, ci o opoziție de politică publică în dezbatere, tranșabilă în comisii sau prin vot (lex posterior dacă ar trece succesiv).',
+        'Model scris de noi pe textul celor două proiecte. Nu e o greșeală, ci o alegere care se face în comisii sau la vot.',
       akn_file: 'akn/acts/oug-195-2002.akn.xml',
       akn_xml_snippet: readExcerpt('.cache/trimiteri/akn/acts/oug-195-2002.akn.xml', '<FRBRWork>', 16),
       lean_module: 'StrajaLegi.Deontic',
@@ -796,7 +839,7 @@ function buildInspectorCases() {
       tier: 'model',
       category: 'Model formal · Aritmetică fiscală & credite',
       summary:
-        'Demonstrații aritmetice exacte în interiorul modelului formal: pentru contractele part-time neexceptate sub 35% din salariul minim, CAS+CASS depășesc salariul brut; separat, în PL-x 571/2026 pragurile discrete lasă literal neacoperită valoarea 15.000,50 lei.',
+        'Calcule verificate în Lean, pe un model scris de noi: la contractele part-time neexceptate, sub 35% din salariul minim, CAS și CASS trec de salariul brut; separat, în Pl-x 571/2026 tranșele lasă literal neacoperită valoarea de 15.000,50 lei.',
       caveat:
         'Modelul part-time privește exclusiv contractele neexceptate de art. 146 alin. (5^7) (fără studenți <26 ani, pensionari sau cumul), iar diferența de contribuții este suportată de angajator (alin. 5^9). La PL-x 571/2026, o instanță ar suplini probabil golul prin interpretare sistematică, dar redactarea poate fi reparată înainte de vot.',
       akn_file: 'akn/acts/cod-fiscal-2015.akn.xml',
@@ -811,7 +854,7 @@ function buildInspectorCases() {
       tier: 'model',
       category: 'Model formal · Drept constituțional',
       summary:
-        'Model formal executabil al regulilor numerice din Constituție: adoptare tacită (45 vs. 60 zile exclusiv în prima Cameră), relația majoritate organică → ordinară și unicitatea cererii prezidențiale de reexaminare.',
+        'Câteva reguli numerice din Constituție, scrise ca model: adoptarea tacită (45 sau 60 de zile, doar în prima cameră), legătura dintre majoritatea pentru legile organice și cea pentru legile ordinare și faptul că reexaminarea se poate cere o singură dată.',
       caveat:
         'Formalizează doar regulile procedurale numerice și de cvorum din art. 75–77; nu modelează evaluarea constituțională de fond a Curții Constituționale (ex. „principiul bicameralismului” substanțial).',
       akn_file: 'Constituția României (art. 75, 76, 77)',
@@ -907,6 +950,56 @@ const unkBy = summary.groups.unknown_not_repealed.by_check_and_classification;
 const codInForce = summary.cod_inventory.byStatus.find((x) => x.status === 'in_vigoare')?.total ?? 0;
 const codUnknown = summary.cod_inventory.byStatus.find((x) => x.status === 'necunoscut')?.total ?? 0;
 const codRepealed = summary.cod_inventory.byStatus.find((x) => x.status === 'abrogat')?.total ?? 0;
+
+// 4f. Trimiterile din frazele publicate devin legături: fiecare lege, articol sau proiect pomenit are o fișă (ce scria,
+// când și prin ce a fost abrogat, prevederea care a abrogat) în data/trimiteri-refs.json, iar rândurile primesc
+// pozițiile lor în text (…r) și cheile fișelor pentru titlurile compuse pe pagină (ks/kt/kb).
+const REFS_PATH = path.join(ROOT, 'data/trimiteri-refs.json');
+if (hasActeArchive()) {
+  const refStore = openStore(ACTE_DIR);
+  try {
+    const billPaths = new Map();
+    for (const r of verifiedBillRows) if (billKey(r.bi)) billPaths.set(billKey(r.bi), r.bp);
+    for (const c of verifiedConflictRows) for (const b of c.bills) if (billKey(b.bill_id)) billPaths.set(billKey(b.bill_id), b.bill_path);
+    const refs = createTextRefs(refStore, { dataDate: summary.data_date, billPaths });
+    const put = (row, field, text, ctx) => {
+      const sp = text ? refs.spans(text, ctx) : [];
+      if (sp.length) row[field] = sp;
+    };
+    const keys = (row, entries) => {
+      for (const [field, k] of entries) if (k) row[field] = k;
+    };
+    const top = (uid) => (uid ? uid.split('/')[0] : null);
+    for (const r of verifiedBrokenRows) {
+      put(r, 'vnr', r.vn, { slug: r.ts, bareSlug: r.ts, bareArt: top(r.tu) });
+      keys(r, [['ks', refs.keyFor(r.ss, r.su)], ['kt', refs.keyFor(r.ts, r.tu)], ['kb', r.bb ? refs.repealKeyFor(r.ts, r.tu) : null]]);
+    }
+    for (const r of verifiedBillRows) {
+      // La un număr de lege greșit, ținta din date e legea greșită: articolele pomenite singure nu sunt ale ei.
+      const ctx = r.wl ? { slug: r.ts } : { slug: r.ts, bareSlug: r.ts, bareArt: top(r.tu) };
+      put(r, 'hlr', r.hl, ctx);
+      put(r, 'vnr', r.vn, ctx);
+      keys(r, [['kt', refs.keyFor(r.ts, r.tu)], ['kb', r.bb ? refs.repealKeyFor(r.ts, r.tu) : null]]);
+    }
+    for (const c of verifiedConflictRows) {
+      const ctx = { slug: c.target_slug, bareSlug: c.target_slug, bareArt: top(c.target_unit) };
+      put(c, 'nr', c.note, ctx);
+      for (const b of c.bills) put(b, 'sr', b.summary, ctx);
+      keys(c, [['kt', refs.keyFor(c.target_slug, c.target_unit)]]);
+    }
+    for (const r of verifiedCycleRows) {
+      put(r, 'vnr', r.vn, { slug: r.ns?.[0]?.s, bareSlug: r.ns?.[0]?.s, bareArt: '*' });
+      for (const n of r.ns ?? []) keys(n, [['k', refs.keyFor(n.s, n.u)]]);
+    }
+    const cards = refs.cards();
+    fs.writeFileSync(REFS_PATH, JSON.stringify(cards) + '\n', 'utf8');
+    console.log(`[build-site-data] Fișe pentru trimiterile din fraze: ${Object.keys(cards).length} (${(fs.statSync(REFS_PATH).size / 1024).toFixed(1)} KB)`);
+  } finally {
+    refStore.close?.();
+  }
+} else if (!fs.existsSync(REFS_PATH)) {
+  fs.writeFileSync(REFS_PATH, '{}\n', 'utf8');
+}
 
 const verifiedBrokenCount = verifiedBrokenRows.filter((r) => r.cl === 'b').length;
 const verifiedRedirectedCount = verifiedBrokenRows.filter((r) => r.cl === 'r').length;
@@ -1055,8 +1148,13 @@ const payload = {
   ...(formalPipeline ? { formal_pipeline: formalPipeline } : {}),
 };
 
+// Fiecare citat publicat trebuie să conțină trimiterea semnalată (altfel cititorul nu o vede).
+const quoteMisses = verifiedBrokenRows.filter((r) => r.rw && r.q && !r.q.includes(r.rw)).map((r) => r.id);
+if (quoteMisses.length) console.warn(`[build-site-data] ATENȚIE: citate fără trimiterea semnalată: ${quoteMisses.join(', ')}`);
 fs.mkdirSync(path.dirname(TARGET_PATH), { recursive: true });
-fs.writeFileSync(TARGET_PATH, JSON.stringify(payload) + '\n', 'utf8');
+// Numerele proiectelor vin din cdep.ro când „PL-x”, când „Pl-x”; pe pagină le scriem la fel peste tot.
+const sameBillIds = (k, v) => (typeof v === 'string' && /bill_id$|^bid?$/.test(k) ? v.replace(/^PL-x\b/, 'Pl-x') : v);
+fs.writeFileSync(TARGET_PATH, JSON.stringify(payload, sameBillIds) + '\n', 'utf8');
 if (dropped.length) console.log(`[build-site-data] Nepublicate (nu mai apar azi cu aceeași cheie): ${dropped.join("; ")}`);
 const kb = (fs.statSync(TARGET_PATH).size / 1024).toFixed(1);
 console.log(

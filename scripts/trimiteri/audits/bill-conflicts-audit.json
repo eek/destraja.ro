@@ -5,17 +5,20 @@
   "pre_fix_tp": 45,
   "pre_fix_fp": 1,
   "pre_fix_precision": 0.9783,
-  "total_audited": 45,
-  "tp": 45,
+  "total_audited": 54,
+  "tp": 54,
   "fp": 0,
-  "precision": 1.0,
+  "precision": 1,
   "fixed_false_positives": [
     {
       "conflict_kind": "concurrent_unit_modification",
       "target_slug": "lege-303-2022",
       "target_cite": "Legea nr. 303/2022",
       "target_unit_id": "art-63",
-      "bills": ["b599-2026", "plx-746-2026"],
+      "bills": [
+        "b599-2026",
+        "plx-746-2026"
+      ],
       "verdict": "FP",
       "reason": "Același scan PDF (pagina 4 identică). B599/2026 a fost retras de inițiatori la 16.11.2026 (stadiu «Retras de către inițiator» în data/senat-bills.json) și redepus la Cameră ca Pl-x 746/2026.",
       "fix": "loadBillMetadata din lint-bills.mjs citește acum câmpul b.stage din data/senat-bills.json și exclude automat proiectele retrase/închise la Senat."
@@ -1425,6 +1428,330 @@
         }
       ],
       "note": "Două proiecte distincte aflate simultan la raport în Cameră operează aceeași modificare asupra art. 4 alin. (3) din OG nr. 19/2002."
+    },
+    {
+      "id": "BC-0046",
+      "natural_key": "concurrent_insert_collision|cod-penal-2009|art-108/lit-a^1|plx-141-2026,plx-288-2024",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "cod-penal-2009",
+      "target_cite": "Codul penal (Legea nr. 286/2009)",
+      "target_unit_id": "art-108/lit-a^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-141-2026",
+          "bill_id": "Pl-x 141/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl145.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce la art. 108 lit. a^1) din Codul penal măsura de siguranță a tratamentului medical hormonal de suprimare a funcțiilor sexuale."
+        },
+        {
+          "slug": "plx-288-2024",
+          "bill_id": "Pl-x 288/2024",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl329.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce la art. 108 lit. a^1) din Codul penal măsura de siguranță a castrării chimice."
+        }
+      ],
+      "note": "Ambele proiecte adaugă o nouă măsură de siguranță la art. 108 lit. a^1) din Codul penal: tratamentul hormonal de suprimare a funcțiilor sexuale (Pl-x 141/2026), respectiv castrarea chimică (Pl-x 288/2024).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-10",
+      "method": "gemini_vision_pdf_pages",
+      "note_edited_by": "review"
+    },
+    {
+      "id": "BC-0047",
+      "natural_key": "concurrent_insert_collision|cod-penal-2009|art-109^1|plx-141-2026,plx-288-2024",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "cod-penal-2009",
+      "target_cite": "Codul penal (Legea nr. 286/2009)",
+      "target_unit_id": "art-109^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-141-2026",
+          "bill_id": "Pl-x 141/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl145.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce art. 109^1 privind tratamentul medical hormonal de suprimare a funcțiilor sexuale pentru infracțiunile de la art. 218^1 și art. 219^1, care poate fi dispus doar cu consimțământul scris al făptuitorului, expertiză medico-legală și avizul unei comisii medicale."
+        },
+        {
+          "slug": "plx-288-2024",
+          "bill_id": "Pl-x 288/2024",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl329.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce art. 109^1 privind castrarea chimică pentru faptele prevăzute la art. 218^1, 219^1 sau 222, fără cerința consimțământului și cu posibilitatea internării medicale dacă persoana nu urmează tratamentul."
+        }
+      ],
+      "note": "Ambele proiecte adaugă un art. 109^1 în Codul penal, cu reguli diferite: Pl-x 141/2026 cere consimțământul scris al condamnatului, Pl-x 288/2024 nu îl cere.",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-10",
+      "method": "gemini_vision_pdf_pages",
+      "note_edited_by": "review"
+    },
+    {
+      "id": "BC-0048",
+      "natural_key": "concurrent_unit_modification|lege-143-2000|art-8|plx-259-2026,plx-282-2024,plx-353-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-8",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-259-2026",
+          "bill_id": "Pl-x 259/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl275.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 8 stabilind pedeapsa cu închisoarea de la unu la 5 ani pentru furnizarea, în vederea consumului, de inhalanți chimici toxici unui minor."
+        },
+        {
+          "slug": "plx-282-2024",
+          "bill_id": "Pl-x 282/2024",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-3",
+          "pdf_file": "forma_initiatorului_pl322.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 8 stabilind pedeapsa cu închisoarea de la 3 la 7 ani pentru furnizarea, în vederea consumului, de inhalanți chimici toxici unui minor."
+        },
+        {
+          "slug": "plx-353-2026",
+          "bill_id": "Pl-x 353/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-7",
+          "pdf_file": "forma_initiatorului_pl393.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 8 stabilind pedeapsa cu închisoarea de la 3 la 10 ani și interzicerea exercitării unor drepturi pentru furnizarea, în vederea consumului, de inhalanți chimici toxici unui minor."
+        }
+      ],
+      "note": "Toate trei schimbă pedeapsa pentru furnizarea de inhalanți toxici unui minor: închisoare de la 1 la 5 ani (Pl-x 259/2026), de la 3 la 7 ani (Pl-x 282/2024) sau de la 3 la 10 ani (Pl-x 353/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-10",
+      "method": "gemini_vision_pdf_pages",
+      "note_edited_by": "review"
+    },
+    {
+      "id": "BC-0049",
+      "natural_key": "concurrent_unit_modification|lege-143-2000|art-7|plx-282-2024,plx-353-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-143-2000",
+      "target_cite": "Legea nr. 143/2000",
+      "target_unit_id": "art-7",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-282-2024",
+          "bill_id": "Pl-x 282/2024",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-2",
+          "pdf_file": "forma_initiatorului_pl322.pdf",
+          "pdf_page": "1",
+          "summary": "Stabilește pedeapsa cu închisoarea de la 5 la 10 ani pentru administrarea de droguri de mare risc unei persoane în afara condițiilor legale."
+        },
+        {
+          "slug": "plx-353-2026",
+          "bill_id": "Pl-x 353/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-6",
+          "pdf_file": "forma_initiatorului_pl393.pdf",
+          "pdf_page": "2",
+          "summary": "Stabilește pedeapsa cu închisoarea de la 3 la 10 ani și interzicerea exercitării unor drepturi pentru administrarea de droguri de mare risc unei persoane în afara condițiilor legale."
+        }
+      ],
+      "note": "Ambele schimbă pedeapsa pentru administrarea de droguri de mare risc unei persoane, în afara condițiilor legale: închisoare de la 5 la 10 ani (Pl-x 282/2024), respectiv de la 3 la 10 ani (Pl-x 353/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-10",
+      "method": "gemini_vision_pdf_pages",
+      "note_edited_by": "review"
+    },
+    {
+      "id": "BC-0050",
+      "natural_key": "concurrent_unit_modification|lege-38-2003|art-1^1/lit-j|b641-2026,plx-258-2024",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-38-2003",
+      "target_cite": "Legea nr. 38/2003",
+      "target_unit_id": "art-1^1/lit-j",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b641-2026",
+          "bill_id": "B641/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_26b641FG.PDF",
+          "pdf_page": "1",
+          "summary": "Redefinește dispeceratul taxi ca activitate de preluare și transmitere a comenzilor clienților către taximetriști prin telefon, stații radio de emisie-recepție sau alte mijloace de comunicații, inclusiv aplicații informatice, în condițiile art. 15."
+        },
+        {
+          "slug": "plx-258-2024",
+          "bill_id": "Pl-x 258/2024",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl301.pdf",
+          "pdf_page": "1",
+          "summary": "Redefinește dispeceratul taxi ca activitate care preia telefonic sau prin alte mijloace comenzile clientului și le transmite taximetristului prin stația radio de emisie-recepție sau printr-o aplicație informatică dedicată exclusiv activității de taximetrie."
+        }
+      ],
+      "note": "Ambele rescriu definiția dispeceratului taxi: B641/2026 permite transmiterea comenzilor prin orice mijloc de comunicare, inclusiv aplicații, iar Pl-x 258/2024 doar prin stația radio sau printr-o aplicație dedicată taximetriei.",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-10",
+      "method": "gemini_vision_pdf_pages",
+      "note_edited_by": "review"
+    },
+    {
+      "id": "BC-0051",
+      "natural_key": "concurrent_unit_modification|lege-38-2003|art-12/alin-1/lit-g|b641-2026,plx-258-2024",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-38-2003",
+      "target_cite": "Legea nr. 38/2003",
+      "target_unit_id": "art-12/alin-1/lit-g",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b641-2026",
+          "bill_id": "B641/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-11",
+          "pdf_file": "forma_initiatorului_26b641FG.PDF",
+          "pdf_page": "3",
+          "summary": "Modifică art. 12 alin. (1) lit. g) pentru a include copia contractului de leasing, de închiriere sau de comodat în temeiul căruia este deținut autovehiculul, după caz."
+        },
+        {
+          "slug": "plx-258-2024",
+          "bill_id": "Pl-x 258/2024",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-2",
+          "pdf_file": "forma_initiatorului_pl301.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 12 alin. (1) lit. g) pentru a include copia contractului cu dispeceratul taxi, din care să rezulte că taxiul este arondat unui dispecerat taxi."
+        }
+      ],
+      "note": "Ambele rescriu lit. g), cu documente diferite: copia contractului de leasing, închiriere sau comodat al mașinii (B641/2026), respectiv copia contractului cu un dispecerat taxi (Pl-x 258/2024).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-10",
+      "method": "gemini_vision_pdf_pages",
+      "note_edited_by": "review"
+    },
+    {
+      "id": "BC-0052",
+      "natural_key": "concurrent_unit_modification|lege-38-2003|art-52/alin-5/lit-a|b641-2026,plx-258-2024",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-38-2003",
+      "target_cite": "Legea nr. 38/2003",
+      "target_unit_id": "art-52/alin-5/lit-a",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b641-2026",
+          "bill_id": "B641/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-41",
+          "pdf_file": "forma_initiatorului_26b641FG.PDF",
+          "pdf_page": "9",
+          "summary": "Propune ca dispeceratele să țină un registru de evidență a transportatorilor și taxiurilor deservite, cu numărul de înmatriculare, mijloacele de comunicații utilizate și, după caz, datele stațiilor radio."
+        },
+        {
+          "slug": "plx-258-2024",
+          "bill_id": "Pl-x 258/2024",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-6",
+          "pdf_file": "forma_initiatorului_pl301.pdf",
+          "pdf_page": "2",
+          "summary": "Propune ca obligația de a ține registrul special al stațiilor radio, numerelor de apel, transportatorilor și autorizațiilor taxi să se aplice numai dispeceratelor care transmit comenzi prin stație radio."
+        }
+      ],
+      "note": "Ambele rescriu registrul ținut de dispecerate: B641/2026 îl cere tuturor, cu taxiurile deservite și mijloacele de comunicare folosite, iar Pl-x 258/2024 doar dispeceratelor care lucrează prin stație radio.",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-10",
+      "method": "gemini_vision_pdf_pages",
+      "note_edited_by": "review"
+    },
+    {
+      "id": "BC-0053",
+      "natural_key": "concurrent_unit_modification|oug-49-2019|art-13/alin-4|b637-2026,b678-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "oug-49-2019",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 49/2019",
+      "target_unit_id": "art-13/alin-4",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b637-2026",
+          "bill_id": "B637/2026",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_26b637FG.PDF",
+          "pdf_page": "1",
+          "summary": "Modifică lit. a) și b) ale art. 13 alin. (4) pentru a extinde activitatea permanentă la unitățile administrativ-teritoriale limitrofe și la zonele metropolitane, precum și pentru a permite plecarea din zonele metropolitane și cursa retur la transportul ocazional."
+        },
+        {
+          "slug": "b678-2026",
+          "bill_id": "B678/2026",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_26b678FG.PDF",
+          "pdf_page": "1",
+          "summary": "Modifică lit. a) a art. 13 alin. (4) pentru a permite desfășurarea permanentă a transportului alternativ pe întregul teritoriu al județului din care face parte localitatea de sediu sau domiciliu ori în regiunea de dezvoltare București-Ilfov."
+        }
+      ],
+      "note": "Ambele schimbă unde pot lucra permanent mașinile de transport alternativ (lit. a): B637/2026 adaugă localitățile vecine și zonele metropolitane, B678/2026 tot județul sau regiunea București-Ilfov.",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-10",
+      "method": "gemini_vision_pdf_pages",
+      "note_edited_by": "review"
+    },
+    {
+      "id": "BC-0054",
+      "natural_key": "concurrent_unit_modification|lege-38-2003|art-15/alin-2/lit-b|b641-2026,plx-258-2024",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-38-2003",
+      "target_cite": "Legea nr. 38/2003",
+      "target_unit_id": "art-15/alin-2/lit-b",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b641-2026",
+          "bill_id": "B641/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-21",
+          "pdf_file": "forma_initiatorului_26b641FG.PDF",
+          "pdf_page": "6",
+          "summary": "Stabilește că declarația pe propria răspundere este dată de reprezentantul legal și atestă deținerea bazei tehnice, a mijloacelor de comunicații, a personalului și a spațiilor necesare desfășurării activității."
+        },
+        {
+          "slug": "plx-258-2024",
+          "bill_id": "Pl-x 258/2024",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-3",
+          "pdf_file": "forma_initiatorului_pl301.pdf",
+          "pdf_page": "1",
+          "summary": "Stabilește că declarația pe propria răspundere este dată de managerul de transport și atestă deținerea bazei tehnice, a stației și frecvenței radio protejate, a personalului autorizat și a spațiilor necesare ori a unei aplicații informatice pentru preluarea și plasarea comenzilor."
+        }
+      ],
+      "note": "Ambele rescriu declarația pe propria răspundere a dispeceratului, cu dotări cerute diferite: o dă reprezentantul legal (B641/2026), respectiv managerul de transport (Pl-x 258/2024).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-10",
+      "method": "gemini_vision_pdf_pages",
+      "note_edited_by": "review"
     }
   ]
 }

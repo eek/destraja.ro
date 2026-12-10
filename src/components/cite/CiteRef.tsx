@@ -168,7 +168,7 @@ function Sup({ text }: { text: string }) {
   );
 }
 
-function LawText({ text }: { text: string }) {
+export function LawText({ text }: { text: string }) {
   return (
     <span className="block space-y-1.5 rounded-xl bg-sunken px-4 py-3 text-sm leading-[1.6] text-ink">
       {text.split('\n').map((l, i) => (

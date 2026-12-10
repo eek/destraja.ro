@@ -12,9 +12,10 @@ const SHEET_BELOW = 640;
  * foaie jos, peste un fundal întunecat, cu pagina oprită dedesubt. Se închide cu Esc sau click în afară, ca orice
  * popover="auto".
  */
-export function useAnchoredPopover<T extends HTMLElement = HTMLElement>() {
+export function useAnchoredPopover<T extends HTMLElement = HTMLElement, A extends HTMLElement = HTMLButtonElement>() {
   const id = useId();
-  const btn = useRef<HTMLButtonElement>(null);
+  // Elementul de care se lipește: de obicei un buton; o legătură (trimiterile de pe /trimiteri) merge la fel.
+  const btn = useRef<A>(null);
   const pop = useRef<T>(null);
 
   const place = useCallback(() => {

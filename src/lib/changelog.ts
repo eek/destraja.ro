@@ -28,6 +28,31 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-10',
+    items: [
+      {
+        kind: 'schimbat',
+        title: 'Legile pomenite pe pagina trimiterilor se deschid cu un clic',
+        text: 'Pe pagina despre trimiterile rupte și în casetele de pe paginile proiectelor, fiecare lege, articol și proiect pomenit într-o frază e acum o legătură. Ține mouse-ul pe ea și vezi ce scria articolul înainte să fie abrogat, când și prin ce lege a fost abrogat și prevederea exactă care l-a abrogat, de exemplu art. 167 lit. a) din noul Cod silvic. Un clic te duce la textul legii așa cum era în ziua dinaintea abrogării, chiar la articol. Pe telefon, prima atingere deschide fișa, cu legătura în ea.',
+        link: { href: '/trimiteri#verificate', label: 'Vezi cazurile verificate' },
+        shot: {
+          id: '2026-12-10-trimiteri-legaturi',
+          alt: 'Un caz verificat de pe pagina trimiterilor, cu fișa deschisă peste legea pomenită: când și prin ce a fost abrogată, prevederea care a abrogat-o și legătura spre lege.',
+        },
+      },
+      {
+        kind: 'schimbat',
+        title: 'Proiectele care schimbă același text, verificate în fiecare zi',
+        text: 'Când două proiecte din Parlament schimbă aceeași prevedere, le arătăm pe pagina despre trimiterile rupte, fiecare cu linkul spre PDF-ul oficial. Până acum, cazurile noi așteptau să le verifice cineva; de azi, Gemini le verifică în fiecare zi pe paginile PDF-urilor, iar cele confirmate apar pe site în aceeași zi. Explicațiile spun pe scurt ce schimbă fiecare proiect, fără termeni juridici și fără stadiul de ieri, iar pe telefon harta lor e o listă. Citatele din legi arată acum mereu trimiterea găsită, și în frazele lungi.',
+        link: { href: '/trimiteri#conflicte', label: 'Vezi proiectele care schimbă același text' },
+        shot: {
+          id: '2026-12-10-trimiteri-conflicte',
+          alt: 'Secțiunea „Proiecte care schimbă același text”: carduri cu propoziția care spune ce adaugă sau schimbă fiecare proiect, explicația pe scurt și, pentru fiecare proiect, stadiul și linkul spre PDF-ul oficial la pagina respectivă.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-09',
     items: [
       {

@@ -78,6 +78,8 @@ export function buildDailyTriageQueue({
   for (const item of conflictAudit?.items ?? []) {
     auditedConflictKeys.add(item.natural_key ?? conflictNaturalKey(item));
   }
+  // Infirmate la verificarea pe PDF (verify-conflicts.mjs): nu mai revin în coadă.
+  for (const r of conflictAudit?.rejected ?? []) if (r.natural_key) auditedConflictKeys.add(r.natural_key);
   for (const fp of conflictAudit?.fixed_false_positives ?? []) {
     const slugs = (fp.bills ?? []).slice().sort().join(',');
     auditedConflictKeys.add([fp.conflict_kind, fp.target_slug, fp.target_unit_id, slugs].join('|'));

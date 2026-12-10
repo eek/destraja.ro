@@ -697,6 +697,18 @@ async function main() {
       }
     }
 
+    if (!args.has('--skip-trimiteri')) {
+      // Conflictele noi dintre proiecte, verificate de Gemini pe paginile PDF-urilor oficiale (cel mult 10 pe zi, ca să nu
+      // ia din cota consiliului); cele confirmate apar pe /trimiteri. Un eșec nu oprește ziua: cazurile rămân în coadă.
+      const ver = await step('Conflicte noi verificate pe PDF', 'node', ['scripts/trimiteri/verify-conflicts.mjs', '--max=10'], { timeoutMs: 1_800_000 });
+      const v = ver.tail.match(/✅ conflicte verificate: (\{.*\})/);
+      if (v) {
+        const r = JSON.parse(v[1]);
+        if (r.tp) summary.push(`${r.tp} conflicte noi confirmate pe PDF`);
+        log(`Conflicte verificate pe PDF: ${r.checked} (${r.tp} confirmate, ${r.fp} infirmate, ${r.unclear} nesigure, ${r.errors} erori, ${r.left} rămase)`);
+      } else if (!ver.ok) log('Conflicte verificate pe PDF: pasul a eșuat; cazurile rămân în coadă');
+    }
+
     // Rezultatele pe e-mail pleacă după publicare, ca pagina să le arate deja.
     // Jurnalul complet de pe /noutati: câte un rând în română pentru fiecare schimbare nouă din cod (Gemini).
     await step('Jurnalul complet', 'node', ['scripts/straja-jurnal.mjs'], { timeoutMs: 1_800_000 });

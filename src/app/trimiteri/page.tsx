@@ -74,6 +74,8 @@ export default async function TrimiteriPage() {
   const totalSec = Math.round((meta.scan_runtime_ms + meta.bill_lint_runtime_ms + meta.cycles_runtime_ms) / 1000);
   const totalMin = Math.max(1, Math.round(totalSec / 60));
   const verifiedConflicts = verified_rows.conflicts ?? [];
+  const redirectedCount = breakdown.find((b) => b.key === 'stale_redirected')?.count ?? 0;
+  const policyCount = verifiedConflicts.filter((c) => c.conflict_kind === 'concurrent_unit_modification' && c.divergent_texts).length;
   const totalVerifiedPublic =
     verified_rows.broken.length + verified_rows.bills.length + verifiedConflicts.length + verified_rows.cycles.length;
 
@@ -148,6 +150,7 @@ export default async function TrimiteriPage() {
       {/* ─── Cum am lucrat: patru pași, cât de des greșește programul și ce nu facem ─── */}
       <section aria-labelledby="cum" className={sunkenBand}>
         <Container className={section}>
+          <span id="metodologie" className="block scroll-mt-24" aria-hidden />
           <SectionTitle id="cum">Cum am lucrat</SectionTitle>
           <ol className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -165,7 +168,7 @@ export default async function TrimiteriPage() {
               },
               {
                 t: 'Am verificat fiecare caz publicat',
-                d: 'Un model AI (Gemini) a verificat fiecare caz cu textul legii și PDF-ul oficial în față. Publicăm doar ce a trecut verificarea, cu linkul spre sursă.',
+                d: 'Un model AI (Gemini) a verificat fiecare caz cu textul legii și PDF-ul oficial în față, iar proiectele noi care schimbă același text le verifică în fiecare zi. Publicăm doar ce a trecut verificarea, cu linkul spre sursă.',
               },
             ].map((s, i) => (
               <li key={s.t} className="border-t border-line-strong pt-4">
@@ -201,6 +204,7 @@ export default async function TrimiteriPage() {
       {/* ─── Legile în vigoare: tipurile, câte sunt și exemplele verificate ─── */}
       <section aria-labelledby="legi" className="border-b border-line">
         <Container className={section}>
+          <span id="rupte" className="block scroll-mt-24" aria-hidden />
           <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
             <SectionTitle
               id="legi"
@@ -239,7 +243,7 @@ export default async function TrimiteriPage() {
 
           {verified_rows.cycles.length > 0 && (
             <>
-              <h3 className="mt-14 font-display text-[1.4rem] font-normal leading-tight text-ink sm:text-[1.6rem]">
+              <h3 id="autoreferinte" className="mt-14 scroll-mt-24 font-display text-[1.4rem] font-normal leading-tight text-ink sm:text-[1.6rem]">
                 Articole care trimit la ele însele
               </h3>
               <p className="mt-2 max-w-[68ch] text-[14.5px] leading-6 text-body">
@@ -283,7 +287,7 @@ export default async function TrimiteriPage() {
 
           {showcaseConflicts.length > 0 && (
             <>
-              <h3 className="mt-14 font-display text-[1.4rem] font-normal leading-tight text-ink sm:text-[1.6rem]">
+              <h3 id="conflicte" className="mt-14 scroll-mt-24 font-display text-[1.4rem] font-normal leading-tight text-ink sm:text-[1.6rem]">
                 Proiecte care schimbă același text
               </h3>
               <p className="mt-2 max-w-[68ch] text-[14.5px] leading-6 text-body">
@@ -304,6 +308,8 @@ export default async function TrimiteriPage() {
       {/* ─── Lista completă a cazurilor verificate ─── */}
       <section aria-labelledby="toate" className="border-b border-line">
         <Container className={section}>
+          {/* Adresa veche a listei (linkuri distribuite înainte de 9 decembrie 2026). */}
+          <span id="verificate" className="block scroll-mt-24" aria-hidden />
           <SectionTitle
             id="toate"
             lead="Toate cazurile verificate, cu căutare după lege, articol sau numărul proiectului. Semnalările automate pe care nu le-am verificat nu apar aici."
@@ -333,7 +339,7 @@ export default async function TrimiteriPage() {
 
           {verifiedConflicts.length > 0 && (
             <div className="mt-8">
-              <h3 className="text-[1.05rem] font-semibold text-ink">Harta proiectelor care schimbă același text</h3>
+              <h3 id="graf" className="scroll-mt-24 text-[1.05rem] font-semibold text-ink">Harta proiectelor care schimbă același text</h3>
               <div className="mt-4">
                 <TrimiteriGraph
                   conflicts={verifiedConflicts}
@@ -509,11 +515,12 @@ export default async function TrimiteriPage() {
 
           {formal_pipeline && (
             <>
-              <h3 className="mt-12 text-[1.05rem] font-semibold text-ink">Legile ca date: Akoma Ntoso și Lean 4</h3>
+              <h3 id="formal" className="mt-12 scroll-mt-24 text-[1.05rem] font-semibold text-ink">Legile ca date: Akoma Ntoso și Lean 4</h3>
               <p className="mt-2 max-w-[68ch] text-[14.5px] leading-6 text-body">
                 Transformăm actele și proiectele, fără AI, în XML după standardul internațional Akoma Ntoso 3.0, apoi
-                generăm din XML fapte și reguli pe care le verifică Lean 4, un program care demonstrează matematic
-                afirmații.
+                generăm din XML fapte și reguli pentru Lean 4, un program care verifică pas cu pas că o concluzie decurge din
+                faptele și regulile date. Lean nu verifică dacă faptele au fost extrase corect din text și nici dacă un model
+                scris de noi redă fidel legea.
               </p>
               <div className="mt-6 grid gap-4 md:grid-cols-3">
                 <div className={`${panel} p-5`}>
@@ -553,48 +560,47 @@ export default async function TrimiteriPage() {
                   </p>
                   <p className="mt-2 text-[13.5px] leading-5 text-body">
                     Compilat fără avertismente cu{' '}
-                    <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">{formal_pipeline.lean4.toolchain}</code>{' '}
-                    în două straturi distincte:{' '}
+                    <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">{formal_pipeline.lean4.toolchain}</code>:{' '}
                     <strong className="font-semibold text-ink">
                       {formal_pipeline.lean4.mechanical_theorems_count ?? 52} verificări mecanice
-                    </strong>{' '}
-                    extrase direct din XML AKN (0 interpretare juridică) și{' '}
+                    </strong>
+                    , pe fapte extrase automat din XML, și{' '}
                     <strong className="font-semibold text-ink">
-                      {formal_pipeline.lean4.model_theorems_count ?? 37} teoreme pe modele formale
+                      {formal_pipeline.lean4.model_theorems_count ?? 37} teoreme pe modele scrise de noi
                     </strong>{' '}
-                    scrise manual pentru reguli numerice și procedurale punctuale.
+                    pentru câteva reguli numerice și de procedură.
                   </p>
                 </div>
               </div>
   
-              {/* Delimitare epistemică explicită — răspuns la cele 3 obiecții clasice ale juriștilor */}
+              {/* Ce verifică Lean și ce nu: răspunsul la cele trei obiecții obișnuite ale juriștilor */}
               <div className={`${panel} mt-5 p-5`}>
-                <h3 className="text-sm font-semibold text-ink">Ce dovedește și ce NU dovedește verificarea formală</h3>
+                <h3 className="text-sm font-semibold text-ink">Ce verifică Lean și ce nu</h3>
                 <div className="mt-3 grid gap-4 text-[13px] leading-5 text-body md:grid-cols-3">
                   <div>
                     <p className="font-semibold text-ink">1. Nu formalizăm standarde deschise</p>
                     <p className="mt-1">
                       Ambiguitatea din termeni precum „bună-credință”, „termen rezonabil” sau „interes public” este adesea
-                      intenționată și aparține instanțelor. Verificăm doar fapte mecanice: referințe către acte/unități
-                      abrogate, auto-referințe, coliziuni de numerotare și intervale numerice.
+                      intenționată și aparține instanțelor. Verificăm doar lucruri care se pot număra: trimiteri la acte sau
+                      prevederi abrogate, articole care trimit la ele însele, numere noi deja ocupate și intervale de amendă.
                     </p>
                   </div>
                   <div>
-                    <p className="font-semibold text-ink">2. Canoane juridice vs. defecte tehnice</p>
+                    <p className="font-semibold text-ink">2. Nu orice suprapunere e o greșeală</p>
                     <p className="mt-1">
-                      Nu tratăm orice suprapunere drept „eroare”: separăm explicit clauzele de redirecționare (195) și
-                      proiectele concurente de politică publică (24, tranșabile prin comasare sau <em>lex posterior</em>)
-                      de defectele pe care <em>lex posterior</em> nu le curăță (coliziuni de numerotare între teme diferite,
-                      contravenții cu țintă abrogată fără normă de corelare).
+                      Ținem separat trimiterile acoperite de o clauză de înlocuire ({nr(redirectedCount)}) și proiectele care
+                      propun variante diferite pentru același text ({nr(policyCount)}), între care Parlamentul alege la vot,
+                      de greșelile pe care nicio regulă nu le repară singură: același număr nou cu texte diferite sau o
+                      amendă care trimite la un articol abrogat.
                     </p>
                   </div>
                   <div>
-                    <p className="font-semibold text-ink">3. Fapte mecanice vs. modele scrise manual</p>
+                    <p className="font-semibold text-ink">3. Fapte extrase și modele scrise de noi</p>
                     <p className="mt-1">
-                      Pentru teoremele mecanice (extrase automat din XML AKN), nu există alegeri subiective de lectură.
-                      Pentru modelele scrise manual (Cod fiscal, Constituție, logică deontică), Lean 4 garantează doar
-                      consecințele <em>în interiorul modelului ales</em>, nu epuizarea tuturor excepțiilor și canoanelor
-                      de interpretare aplicate de instanțe.
+                      La verificările mecanice, faptele sunt extrase automat din XML, la fel pentru toate actele; dacă
+                      extragerea greșește, Lean nu are cum să vadă. La modelele scrise de noi (Codul fiscal, Constituția,
+                      opțiunile opuse din proiecte), Lean garantează doar că rezultatul decurge din model, nu că modelul
+                      cuprinde toate excepțiile și interpretările instanțelor.
                     </p>
                   </div>
                 </div>

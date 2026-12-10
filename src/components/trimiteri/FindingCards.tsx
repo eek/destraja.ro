@@ -1,6 +1,7 @@
 // Cardurile unei constatări verificate, aceleași pe /trimiteri (vitrină și listă) și pe paginile proiectelor.
 // Fiecare card spune într-o propoziție ce e greșit, arată textul exact și dă dovada la un clic:
-// articolul pe destraja.ro/acte sau PDF-ul oficial al Parlamentului deschis la pagina verificată.
+// articolul pe destraja.ro/acte sau PDF-ul oficial al Parlamentului deschis la pagina verificată. Fiecare lege sau
+// articol pomenit în frază e o legătură: la hover arată ce scria și unde a fost abrogat (TrimRef).
 
 import type { ReactNode } from 'react';
 import Link from 'next/link';
@@ -8,16 +9,16 @@ import { ExternalLink } from 'lucide-react';
 import {
   BILL_CHECK_LABEL,
   BROKEN_CHECK_LABEL,
-  CONFLICT_KIND_LABEL,
+  conflictLabel,
   actHref,
-  billHeadline,
-  brokenHeadline,
-  conflictHeadline,
+  billHeadlineParts,
+  brokenHeadlineParts,
+  conflictHeadlineParts,
   dateLong,
   formatUnitId,
   pdfHref,
-  plainNote,
   shortCite,
+  spanParts,
   supText,
   unitOf,
   type VerifiedBillRow,
@@ -25,6 +26,7 @@ import {
   type VerifiedConflictRow,
   type VerifiedCycleRow,
 } from '@/lib/trimiteri-shared';
+import TrimRef, { RefLink, RefParts } from '@/components/trimiteri/TrimRef';
 
 const chip = 'inline-flex items-center rounded-full bg-sunken px-2.5 py-0.5 text-xs font-semibold text-body';
 const chipBrand = 'inline-flex items-center rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-ink';
@@ -64,6 +66,17 @@ function Quote({ caption, text: rawText, mark: rawMark }: { caption: string; tex
   );
 }
 
+/** „Scos din vigoare de Legea nr. 331/2024, la 9 ianuarie 2025.”, cu legea care a abrogat legată la prevederea ei. */
+function RepealedBy({ by, on, k }: { by: string; on?: string; k?: string }) {
+  const name = shortCite(by);
+  return (
+    <>
+      Scos din vigoare de {k ? <TrimRef k={k}>{supText(name)}</TrimRef> : name}
+      {on ? `, la ${dateLong(on)}` : ''}.
+    </>
+  );
+}
+
 function Proof({ children }: { children: ReactNode }) {
   return <div className="mt-auto flex flex-wrap items-center gap-x-5 border-t border-line pt-1">{children}</div>;
 }
@@ -92,9 +105,15 @@ export function BrokenFindingCard({ r, framed = false }: { r: VerifiedBrokenRow;
         <span className={chip}>{r.cl === 'r' ? 'Trimite la o lege înlocuită' : BROKEN_CHECK_LABEL[r.ch]}</span>
         {r.ab === 1 && <span className={chipBrand}>Scrisă după abrogare</span>}
       </div>
-      <h3 className={headline}>{supText(brokenHeadline(r))}</h3>
+      <h3 className={headline}>
+        <RefParts parts={brokenHeadlineParts(r)} />
+      </h3>
       {r.q && <Quote caption={`Ce scrie în ${shortCite(r.sc)}`} text={r.q} mark={r.rw} />}
-      {r.vn && <p className="mt-3 text-[14.5px] leading-6 text-body">{plainNote(r.vn)}</p>}
+      {r.vn && (
+        <p className="mt-3 text-[14.5px] leading-6 text-body">
+          <RefParts parts={spanParts(r.vn, r.vnr)} note />
+        </p>
+      )}
       {r.cl === 'r' && (
         <p className="mt-2 text-sm leading-6 text-muted">
           Regula încă se aplică: {r.rd ? shortCite(r.rd) : 'legea nouă'} spune că trimiterile la vechea lege se citesc ca
@@ -103,12 +122,7 @@ export function BrokenFindingCard({ r, framed = false }: { r: VerifiedBrokenRow;
       )}
       {(r.bb || (r.ab === 1 && r.ib)) && (
         <p className="mt-2 text-xs leading-5 text-muted">
-          {r.bb && (
-            <>
-              Scos din vigoare de {shortCite(r.bb)}
-              {r.bo ? `, la ${dateLong(r.bo)}` : ''}.
-            </>
-          )}
+          {r.bb && <RepealedBy by={r.bb} on={r.bo} k={r.kb} />}
           {r.ab === 1 && r.ib && (
             <>
               {' '}
@@ -119,12 +133,12 @@ export function BrokenFindingCard({ r, framed = false }: { r: VerifiedBrokenRow;
         </p>
       )}
       <Proof>
-        <a href={actHref(r.ss, r.su)} className={evidence}>
-          Citește {formatUnitId(r.su)} din {shortCite(r.sc)}
-        </a>
-        <a href={actHref(r.ts, targetUnit)} className={evidence}>
-          {missing && targetUnit ? `Vezi ce cuprinde ${formatUnitId(targetUnit)}` : `Vezi ${unitOf(r.tu, r.tc)}`}
-        </a>
+        <RefLink k={r.ks} fallback={actHref(r.ss, r.su)} className={evidence}>
+          Citește {supText(formatUnitId(r.su))} din {shortCite(r.sc)}
+        </RefLink>
+        <RefLink k={r.kt} fallback={actHref(r.ts, targetUnit)} className={evidence}>
+          {missing && targetUnit ? `Vezi ce cuprinde ${supText(formatUnitId(targetUnit))}` : `Vezi ${supText(unitOf(r.tu, r.tc))}`}
+        </RefLink>
       </Proof>
     </Frame>
   );
@@ -155,7 +169,9 @@ export function BillFindingCard({
           </span>
         )}
       </div>
-      <h3 className={headline}>{supText(billHeadline(r))}</h3>
+      <h3 className={headline}>
+        <RefParts parts={billHeadlineParts(r)} note />
+      </h3>
       {showBill && r.bt && <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-muted">{r.bt}</p>}
       {r.aq && <Quote caption="Ce scrie în proiect, la art. I" text={r.aq} mark={r.mk} />}
       {r.q && (
@@ -167,11 +183,14 @@ export function BillFindingCard({
           text={r.ex}
         />
       )}
-      {r.vn && <p className="mt-3 text-[14.5px] leading-6 text-body">{plainNote(r.vn)}</p>}
+      {r.vn && (
+        <p className="mt-3 text-[14.5px] leading-6 text-body">
+          <RefParts parts={spanParts(r.vn, r.vnr)} note />
+        </p>
+      )}
       {r.bb && (
         <p className="mt-2 text-xs leading-5 text-muted">
-          Scos din vigoare de {shortCite(r.bb)}
-          {r.bo ? `, la ${dateLong(r.bo)}` : ''}.
+          <RepealedBy by={r.bb} on={r.bo} k={r.kb} />
         </p>
       )}
       <Proof>
@@ -182,9 +201,13 @@ export function BillFindingCard({
           </Link>
         )}
         {!r.wl && (
-          <a href={actHref(r.ts, r.tu, r.ch === 'bill_targets_missing_unit')} className={evidence}>
-            {r.tu && r.ch !== 'bill_targets_missing_unit' ? `Vezi ${unitOf(r.tu, r.tc)}` : `Vezi ${shortCite(r.tc)}`}
-          </a>
+          <RefLink
+            k={r.ch === 'bill_targets_missing_unit' ? undefined : r.kt}
+            fallback={actHref(r.ts, r.tu, r.ch === 'bill_targets_missing_unit')}
+            className={evidence}
+          >
+            {r.tu && r.ch !== 'bill_targets_missing_unit' ? `Vezi ${supText(unitOf(r.tu, r.tc))}` : `Vezi ${shortCite(r.tc)}`}
+          </RefLink>
         )}
       </Proof>
     </Frame>
@@ -204,10 +227,16 @@ export function ConflictCard({
   return (
     <Frame framed={framed}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className={chip}>{CONFLICT_KIND_LABEL[c.conflict_kind]}</span>
+        <span className={chip}>{conflictLabel(c)}</span>
       </div>
-      <h3 className={headline}>{supText(conflictHeadline(c))}</h3>
-      {c.note && <p className="mt-2 text-[14.5px] leading-6 text-body">{plainNote(c.note)}</p>}
+      <h3 className={headline}>
+        <RefParts parts={conflictHeadlineParts(c)} />
+      </h3>
+      {c.note && (
+        <p className="mt-2 text-[14.5px] leading-6 text-body">
+          <RefParts parts={spanParts(c.note, c.nr)} note />
+        </p>
+      )}
       <ul className="mt-3 divide-y divide-line border-y border-line">
         {c.bills.map((b) => (
           <li key={b.slug} className="py-3">
@@ -221,7 +250,9 @@ export function ConflictCard({
               )}
               <span className="text-xs text-muted">{b.stage}</span>
             </div>
-            <p className="mt-1 text-sm leading-6 text-body">{plainNote(b.summary)}</p>
+            <p className="mt-1 text-sm leading-6 text-body">
+              <RefParts parts={spanParts(b.summary, b.sr)} note />
+            </p>
             <PdfLink url={b.pdf_url} page={b.pdf_page} label="Vezi în PDF" />
           </li>
         ))}
@@ -245,10 +276,15 @@ export function SelfReferenceCard({ r, framed = false }: { r: VerifiedCycleRow; 
         <span className={chip}>Trimite la el însuși</span>
       </div>
       <h3 className={headline}>
-        {upperFirst(unitOf(n.u, n.c))} trimite la „{e?.r ?? formatUnitId(n.u)}”, adică la el însuși.
+        {n.k ? <TrimRef k={n.k}>{supText(upperFirst(unitOf(n.u, n.c)))}</TrimRef> : supText(upperFirst(unitOf(n.u, n.c)))} trimite
+        la „{supText(e?.r ?? formatUnitId(n.u))}”, adică la el însuși.
       </h3>
       {(e?.s || n.tx) && <Quote caption={`Ce scrie în ${shortCite(n.c)}`} text={e?.s || n.tx} mark={e?.r} />}
-      {r.vn && <p className="mt-3 text-[14.5px] leading-6 text-body">{plainNote(r.vn)}</p>}
+      {r.vn && (
+        <p className="mt-3 text-[14.5px] leading-6 text-body">
+          <RefParts parts={spanParts(r.vn, r.vnr)} note />
+        </p>
+      )}
       {r.mo && <p className="mt-2 text-xs leading-5 text-muted">{r.mo}</p>}
       <Proof>
         <a href={actHref(n.s, n.u)} className={evidence}>

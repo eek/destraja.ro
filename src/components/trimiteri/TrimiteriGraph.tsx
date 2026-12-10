@@ -11,13 +11,17 @@ import { ArrowRight, Check, Code2, Copy, GitCompareArrows, Network } from 'lucid
 import {
   BROKEN_CHECK_LABEL,
   CONFLICT_KIND_LABEL,
+  conflictLabel,
   formatUnitId,
+  shortCite,
+  spanParts,
   type ConflictKindKey,
   type InspectorCase,
   type VerifiedBrokenRow,
   type VerifiedConflictRow,
 } from '@/lib/trimiteri-shared';
 import { linkCls, panel } from '@/components/ui';
+import TrimRef, { RefParts } from '@/components/trimiteri/TrimRef';
 
 type StudioTab = 'conflicts' | 'broken' | 'inspector';
 
@@ -86,6 +90,9 @@ interface Props {
   leanTheoremsCount: number;
 }
 
+// Câte cazuri arată lista de pe telefon înainte de „Arată toate”.
+const PHONE_LIST_LIMIT = 12;
+
 export default function TrimiteriGraph({
   conflicts,
   brokenRows,
@@ -103,6 +110,16 @@ export default function TrimiteriGraph({
   const [kindFilter, setKindFilter] = useState<'all' | ConflictKindKey>('all');
   const [actFilter, setActFilter] = useState<string>('all');
   const [selectedConflictId, setSelectedConflictId] = useState<string>(conflicts[0]?.id ?? '');
+  // Pe telefon: primele cazuri, restul la cerere; după alegere, detaliile (sub listă) se aduc în ecran.
+  const [phoneShowAll, setPhoneShowAll] = useState(false);
+  const conflictDetailRef = useRef<HTMLElement | null>(null);
+  const pickOnPhone = (id: string) => {
+    setSelectedConflictId(id);
+    requestAnimationFrame(() => {
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      conflictDetailRef.current?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    });
+  };
   const [hoveredConflictId, setHoveredConflictId] = useState<string | null>(null);
 
   // ── State Tab 2: Graful trimiterilor rupte + cronologia „după abrogare” ───────────
@@ -440,8 +457,8 @@ export default function TrimiteriGraph({
             </div>
           </div>
 
-          {/* Legendă cu linie distinctă (nu doar culoare, WCAG 1.4.1) */}
-          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted">
+          {/* Legendă cu linie distinctă (nu doar culoare, WCAG 1.4.1); pe telefon harta e listă, fără linii. */}
+          <div className="mt-3 hidden flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted md:flex">
             <span className="inline-flex items-center gap-2">
               <svg width="26" height="8" aria-hidden="true">
                 <line x1="0" y1="4" x2="26" y2="4" stroke="var(--risk-red)" strokeWidth="2.5" />
@@ -462,14 +479,54 @@ export default function TrimiteriGraph({
             </span>
             {conflictGraph.totalFiltered > conflictGraph.visibleCount && (
               <span className="ml-auto tabular-nums text-muted">
-                Afișate primele {conflictGraph.visibleCount} din {conflictGraph.totalFiltered} — filtrează după lege pentru restul.
+                Afișate primele {conflictGraph.visibleCount} din {conflictGraph.totalFiltered}; alege o lege pentru restul.
               </span>
             )}
           </div>
 
           {/* Canvas SVG + Inspector lateral */}
           <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.95fr)]">
-            <div className="overflow-x-auto rounded-xl border border-line bg-sunken/35 p-2">
+            {/* Pe telefon, harta nu încape: aceleași cazuri, ca listă; cel ales apare dedesubt. */}
+            <div className="md:hidden">
+              <ul className="divide-y divide-line rounded-xl border border-line bg-surface" aria-label="Proiecte care schimbă același text">
+                {(phoneShowAll ? filteredConflicts : filteredConflicts.slice(0, PHONE_LIST_LIMIT)).map((c) => {
+                  const selected = activeConflict?.id === c.id;
+                  return (
+                    <li key={`m-${c.id}`}>
+                      <button
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => pickOnPhone(c.id)}
+                        className={`flex min-h-11 w-full flex-col items-start gap-0.5 px-4 py-3 text-left transition-colors ${selected ? 'bg-brand-soft/60' : 'hover:bg-sunken'}`}
+                      >
+                        <span className="text-sm font-semibold text-ink">
+                          {formatUnitId(c.target_unit)} · {shortCite(c.target_cite)}
+                        </span>
+                        <span className="text-xs text-muted">
+                          {conflictLabel(c)} ·{' '}
+                          {c.bills.map((b, i) => (
+                            <span key={b.slug} className="whitespace-nowrap">
+                              {b.bill_id}
+                              {i < c.bills.length - 1 ? ', ' : ''}
+                            </span>
+                          ))}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              {!phoneShowAll && filteredConflicts.length > PHONE_LIST_LIMIT ? (
+                <button
+                  type="button"
+                  onClick={() => setPhoneShowAll(true)}
+                  className="mt-2 min-h-11 w-full rounded-xl border border-line bg-surface px-4 text-sm font-semibold text-ink hover:bg-sunken"
+                >
+                  Arată toate cele {filteredConflicts.length}
+                </button>
+              ) : null}
+            </div>
+            <div className="hidden overflow-x-auto rounded-xl border border-line bg-sunken/35 p-2 md:block">
               <svg
                 viewBox={`0 0 920 ${conflictGraph.height}`}
                 role="img"
@@ -595,7 +652,7 @@ export default function TrimiteriGraph({
                       key={`node-${conflict.id}`}
                       role="button"
                       tabIndex={0}
-                      aria-label={`${conflict.id}: ${CONFLICT_KIND_LABEL[conflict.conflict_kind]} pe ${conflict.target_cite} ${label}`}
+                      aria-label={`${conflict.id}: ${conflictLabel(conflict)} pe ${conflict.target_cite} ${label}`}
                       onClick={() => setSelectedConflictId(conflict.id)}
                       onMouseEnter={() => setHoveredConflictId(conflict.id)}
                       onMouseLeave={() => setHoveredConflictId(null)}
@@ -682,8 +739,9 @@ export default function TrimiteriGraph({
 
             {/* Inspector lateral pentru conflictul selectat */}
             <aside
+              ref={conflictDetailRef}
               aria-live="polite"
-              className="flex flex-col justify-between rounded-xl border border-line bg-surface p-4 sm:p-5"
+              className="flex scroll-mt-20 flex-col justify-between rounded-xl border border-line bg-surface p-4 sm:p-5"
             >
               {activeConflict ? (
                 <div>
@@ -693,7 +751,7 @@ export default function TrimiteriGraph({
                         conflictStroke(activeConflict.conflict_kind).badgeCls
                       }`}
                     >
-                      {CONFLICT_KIND_LABEL[activeConflict.conflict_kind]}
+                      {conflictLabel(activeConflict)}
                     </span>
                     <span className="font-mono text-[11px] text-muted">{activeConflict.id} · PDF verificat</span>
                   </div>
@@ -705,7 +763,9 @@ export default function TrimiteriGraph({
                     <span className="font-normal text-muted">· {formatUnitId(activeConflict.target_unit)}</span>
                   </h3>
 
-                  <p className="mt-1.5 text-[13.5px] leading-5 text-body">{activeConflict.note}</p>
+                  <p className="mt-1.5 text-[13.5px] leading-5 text-body">
+                    <RefParts parts={spanParts(activeConflict.note, activeConflict.nr)} note />
+                  </p>
 
                   <div className="mt-3.5 space-y-2.5">
                     {activeConflict.bills.map((b) => (
@@ -718,7 +778,9 @@ export default function TrimiteriGraph({
                             {b.op} · {b.stage}
                           </span>
                         </div>
-                        <p className="mt-1.5 leading-5 text-body">{b.summary}</p>
+                        <p className="mt-1.5 leading-5 text-body">
+                          <RefParts parts={spanParts(b.summary, b.sr)} note />
+                        </p>
                         <p className="mt-1 font-mono text-[11px] text-muted">{b.pdf_ref}</p>
                       </div>
                     ))}
@@ -733,28 +795,26 @@ export default function TrimiteriGraph({
                   {activeConflict.conflict_kind === 'concurrent_insert_collision' ? (
                     <p className="text-body">
                       <strong className="font-semibold text-ink">Același număr nou, texte diferite: </strong>
-                      proiectele nu se contrazic neapărat pe fond, dar revendică exact aceeași adresă nouă (
-                      <code className="font-mono text-[11px]">p1 ∘ p2 ≠ p2 ∘ p1</code> în{' '}
-                      <code className="font-mono text-[11px]">PatchAlgebra.lean</code>); fără renumerotare în comisie,{' '}
-                      <em>lex posterior</em> nu rezolvă curat suprapunerea.
+                      proiectele nu se contrazic neapărat pe fond, dar folosesc același număr nou. Dacă trec amândouă
+                      fără renumerotare, textul final depinde de ordinea în care sunt adoptate (
+                      <code className="font-mono text-[11px]">PatchAlgebra.lean</code>).
                     </p>
                   ) : activeConflict.conflict_kind === 'concurrent_repeal_vs_modify' ? (
                     <p className="text-body">
                       <strong className="font-semibold text-ink">Unul abrogă, altul modifică: </strong>
-                      un proiect șterge unitatea pe care celălalt o rescrie — rezultatul depinde strict de ordinea
-                      promulgării (<code className="font-mono text-[11px]">p1 ∘ p2 ≠ p2 ∘ p1</code>).
+                      un proiect abrogă prevederea pe care celălalt o rescrie, așa că rezultatul depinde de ordinea în
+                      care sunt adoptate.
                     </p>
                   ) : activeConflict.divergent_texts ? (
                     <p className="text-body">
                       <strong className="font-semibold text-ink">Schimbă același text: </strong>
-                      două variante de politică publică pe aceeași normă; nu este o eroare în sine (Parlamentul le
-                      comasează sau decide prin vot / <em>lex posterior</em>), dar merită urmărite împreună.
+                      două variante pentru aceeași prevedere. Nu e o greșeală în sine: Parlamentul le poate discuta
+                      împreună sau alege la vot.
                     </p>
                   ) : (
                     <p className="text-body">
-                      <strong className="font-semibold text-ink">Redundanță parlamentară: </strong>
-                      formulare convergentă pe această unitate (verificată în{' '}
-                      <code className="font-mono text-[11px]">WholeCorpus.lean</code>).
+                      <strong className="font-semibold text-ink">Aceeași schimbare: </strong>
+                      proiectele propun același text pentru această prevedere.
                     </p>
                   )}
                   {activeConflict.target_akn && (
@@ -931,14 +991,19 @@ export default function TrimiteriGraph({
                         )}
                       </div>
                     </div>
-                    <p className="mt-2 text-[13.5px] leading-5 text-body">{activeBroken.vn}</p>
+                    <p className="mt-2 text-[13.5px] leading-5 text-body">
+                      <RefParts parts={spanParts(activeBroken.vn, activeBroken.vnr)} note />
+                    </p>
                     <blockquote className="mt-3 rounded-lg border border-line bg-sunken/45 p-3 text-xs leading-5 text-muted">
                       „{activeBroken.q}”
                     </blockquote>
                     <div className="mt-3 space-y-1 border-t border-line pt-2.5 text-xs text-muted">
                       {activeBroken.bb && (
                         <p>
-                          Abrogat de <strong className="font-semibold text-body">{activeBroken.bb}</strong>
+                          Abrogat de{' '}
+                          <strong className="font-semibold text-body">
+                            {activeBroken.kb ? <TrimRef k={activeBroken.kb}>{activeBroken.bb}</TrimRef> : activeBroken.bb}
+                          </strong>
                           {activeBroken.bo ? ` (${dateShort(activeBroken.bo)})` : ''}
                         </p>
                       )}
@@ -991,7 +1056,9 @@ export default function TrimiteriGraph({
                         </div>
                         <span className="shrink-0 font-semibold text-ink">Adoptat/introdus: {dateShort(row.io)}</span>
                       </div>
-                      <p className="mt-2 text-xs leading-5 text-body">{row.vn}</p>
+                      <p className="mt-2 text-xs leading-5 text-body">
+                        <RefParts parts={spanParts(row.vn, row.vnr)} note />
+                      </p>
                     </div>
                   );
                 })

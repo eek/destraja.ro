@@ -21,6 +21,19 @@ import { buildActIndex, extractReferences } from './resolver.mjs';
 import { createRedirectFinder, createBlameTracer } from './redirect.mjs';
 import { ACTE_DIR as DEFAULT_ACTE_DIR, TRIMITERI_CACHE_DIR as DEFAULT_OUT_DIR } from './paths.mjs';
 
+// Fraza păstrată în semnalare: cel mult 600 de caractere, în jurul trimiterii (într-o listă lungă, trimiterea poate fi
+// după primele 600). Capetele tăiate sunt marcate cu „…”.
+export function sentenceAround(sentence, raw, max = 600) {
+  const text = String(sentence ?? '');
+  if (text.length <= max) return text;
+  const at = raw ? text.indexOf(raw) : -1;
+  if (at < 0) return `${text.slice(0, max)}…`;
+  let start = Math.max(0, at - Math.round((max - raw.length) / 2));
+  const end = Math.min(text.length, start + max);
+  start = Math.max(0, end - max);
+  return `${start > 0 ? '…' : ''}${text.slice(start, end)}${end < text.length ? '…' : ''}`;
+}
+
 const BASE_URL = 'https://destraja.ro/acte/';
 
 /**
@@ -636,7 +649,7 @@ export function runScan({
                 ref: {
                   via: ref.via,
                   raw: ref.raw,
-                  sentence: ref.sentence.slice(0, 600),
+                  sentence: sentenceAround(ref.sentence, ref.raw),
                   by_code_name: ref.byCodeName,
                   occurrences: 1,
                 },
@@ -712,7 +725,7 @@ export function runScan({
                 ref: {
                   via: ref.via,
                   raw: ref.raw,
-                  sentence: ref.sentence.slice(0, 600),
+                  sentence: sentenceAround(ref.sentence, ref.raw),
                   by_code_name: ref.byCodeName,
                   occurrences: 1,
                 },
@@ -787,7 +800,7 @@ export function runScan({
                 ref: {
                   via: ref.via,
                   raw: ref.raw,
-                  sentence: ref.sentence.slice(0, 600),
+                  sentence: sentenceAround(ref.sentence, ref.raw),
                   by_code_name: false,
                   occurrences: 1,
                 },

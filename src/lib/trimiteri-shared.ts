@@ -10,6 +10,14 @@ export type BillCheckKey =
 export type CycleCheckKey = 'self_reference' | 'definition_cycle' | 'mutual_delegation_cycle' | 'cross_act_delegation_cycle';
 export type ConflictKindKey = 'concurrent_insert_collision' | 'concurrent_repeal_vs_modify' | 'concurrent_unit_modification';
 
+/**
+ * O trimitere dintr-o frază, [început, sfârșit, cheie]: cheia unei fișe din /trimiteri/refs.json (ce scria, cine a
+ * abrogat, unde duce) sau „@/cale” pentru pagina unui proiect. Le calculează scripts/trimiteri/text-refs.mjs.
+ */
+export type RefSpan = [number, number, string];
+/** O bucată de frază: text simplu sau o trimitere cu cheia fișei ei. */
+export type RefPart = string | { t: string; k: string };
+
 export interface VerifiedConflictBill {
   slug: string;
   bill_id: string;
@@ -22,6 +30,8 @@ export interface VerifiedConflictBill {
   pdf_url?: string;
   pdf_page?: number;
   summary: string;
+  /** Trimiterile din rezumat. */
+  sr?: RefSpan[];
 }
 
 export interface VerifiedConflictRow {
@@ -34,6 +44,9 @@ export interface VerifiedConflictRow {
   target_akn: string | null;
   note: string;
   bills: VerifiedConflictBill[];
+  /** Trimiterile din notă și fișa prevederii schimbate. */
+  nr?: RefSpan[];
+  kt?: string;
 }
 
 export type EpistemicTier = 'mechanical' | 'model';
@@ -115,6 +128,11 @@ export interface VerifiedBrokenRow {
   ib?: string;
   io?: string;
   rd?: string;
+  /** Trimiterile din notă; fișele sursei, ale țintei și a prevederii care a abrogat ținta. */
+  vnr?: RefSpan[];
+  ks?: string;
+  kt?: string;
+  kb?: string;
 }
 
 export interface VerifiedBillRow {
@@ -150,6 +168,11 @@ export interface VerifiedBillRow {
   /** PDF-ul oficial și pagina verificată. */
   pu?: string;
   pg?: number;
+  /** Trimiterile din titlu și din notă; fișa țintei și a prevederii care a abrogat-o. */
+  hlr?: RefSpan[];
+  vnr?: RefSpan[];
+  kt?: string;
+  kb?: string;
 }
 
 export interface VerifiedCycleRow {
@@ -158,8 +181,9 @@ export interface VerifiedCycleRow {
   ln: number;
   mo: string;
   vn: string;
-  ns: { s: string; c: string; u: string; a: string; t: string; tx: string }[];
+  ns: { s: string; c: string; u: string; a: string; t: string; tx: string; k?: string }[];
   es: { f: string; t: string; r: string; s: string }[];
+  vnr?: RefSpan[];
 }
 
 export interface FeaturedBroken {
@@ -409,6 +433,25 @@ export function shortCite(cite: string): string {
 
 const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
+const ref = (t: string, k?: string | null): RefPart => (k ? { t, k } : t);
+/** Textul unei fraze din bucăți (pentru căutare și pentru locurile fără legături). */
+export const partsText = (parts: RefPart[]): string => parts.map((p) => (typeof p === 'string' ? p : p.t)).join('');
+/** O frază din date, cu trimiterile ei, în bucăți. */
+export function spanParts(text: string | null | undefined, spans?: RefSpan[]): RefPart[] {
+  const t = text ?? '';
+  if (!spans?.length) return t ? [t] : [];
+  const out: RefPart[] = [];
+  let at = 0;
+  for (const [s, e, k] of spans) {
+    if (s < at || e > t.length) continue;
+    if (s > at) out.push(t.slice(at, s));
+    out.push({ t: t.slice(s, e), k });
+    at = e;
+  }
+  if (at < t.length) out.push(t.slice(at));
+  return out;
+}
+
 /** „art. 7 alin. (6) din OUG nr. 93/2012” (sau doar actul, dacă trimiterea e la tot actul). */
 export function unitOf(uid: string | null | undefined, cite: string): string {
   return uid ? `${formatUnitId(uid)} din ${shortCite(cite)}` : shortCite(cite);
@@ -428,52 +471,73 @@ function sameActPhrase(cite: string): string {
   return 'același act';
 }
 
-/** Ce e greșit, într-o propoziție, pentru o trimitere ruptă din legislația în vigoare. */
-export function brokenHeadline(r: Pick<VerifiedBrokenRow, 'ch' | 'cl' | 'sc' | 'su' | 'tc' | 'tu'>): string {
-  const src = upperFirst(unitOf(r.su, r.sc));
-  if (r.cl === 'r') return `${src} trimite la ${unitOf(r.tu, r.tc)}; între timp, o lege nouă i-a luat locul.`;
+/** Ce e greșit, într-o propoziție, pentru o trimitere ruptă din legislația în vigoare; sursa și ținta sunt legături. */
+export function brokenHeadlineParts(
+  r: Pick<VerifiedBrokenRow, 'ch' | 'cl' | 'sc' | 'su' | 'tc' | 'tu'> & { ks?: string; kt?: string },
+): RefPart[] {
+  const src = ref(upperFirst(unitOf(r.su, r.sc)), r.ks);
+  const tgt = ref(unitOf(r.tu, r.tc), r.kt);
+  if (r.cl === 'r') return [src, ' trimite la ', tgt, '; între timp, o lege nouă i-a luat locul.'];
   switch (r.ch) {
     case 'repealed_act':
-      return `${src} trimite la ${unitOf(r.tu, r.tc)}, care nu mai e în vigoare.`;
     case 'repealed_unit':
-      return `${src} trimite la ${unitOf(r.tu, r.tc)}, care nu mai e în vigoare.`;
+      return [src, ' trimite la ', tgt, ', care nu mai e în vigoare.'];
     case 'missing_unit':
-      return `${src} trimite la ${unitOf(r.tu, r.tc)}, care nu există.`;
+      return [src, ' trimite la ', tgt, ', care nu există.'];
     case 'internal_repealed_unit':
-      return `${src} trimite la ${formatUnitId(r.tu)} din ${sameActPhrase(r.sc)}, care nu mai e în vigoare.`;
+      return [src, ' trimite la ', ref(`${formatUnitId(r.tu)} din ${sameActPhrase(r.sc)}`, r.kt), ', care nu mai e în vigoare.'];
   }
 }
+export const brokenHeadline = (r: Parameters<typeof brokenHeadlineParts>[0]): string => partsText(brokenHeadlineParts(r));
 
 /** Ce e greșit, într-o propoziție, pentru o greșeală dintr-un proiect aflat în Parlament. */
-export function billHeadline(r: Pick<VerifiedBillRow, 'ch' | 'tc' | 'tu'> & { hl?: string }): string {
-  if (r.hl) return r.hl;
-  const target = unitOf(r.tu, r.tc);
+export function billHeadlineParts(
+  r: Pick<VerifiedBillRow, 'ch' | 'tc' | 'tu'> & { hl?: string; hlr?: RefSpan[]; kt?: string },
+): RefPart[] {
+  if (r.hl) return spanParts(r.hl, r.hlr);
+  const target = ref(unitOf(r.tu, r.tc), r.kt);
   switch (r.ch) {
     case 'bill_targets_missing_unit':
-      return `Vrea să modifice ${target}, dar prevederea nu există.`;
+      return ['Vrea să modifice ', target, ', dar prevederea nu există.'];
     case 'bill_targets_repealed_unit':
-      return `Vrea să modifice ${target}, care nu mai e în vigoare.`;
+      return ['Vrea să modifice ', target, ', care nu mai e în vigoare.'];
     case 'bill_amends_repealed_act':
-      return `Vrea să modifice ${shortCite(r.tc)}, care nu mai e în vigoare.`;
+      return ['Vrea să modifice ', ref(shortCite(r.tc), r.kt), ', care nu mai e în vigoare.'];
     case 'bill_insert_collision':
-      return `Adaugă ${formatUnitId(r.tu)} în ${shortCite(r.tc)}, dar numărul acesta e deja folosit.`;
+      return ['Adaugă ', ref(`${formatUnitId(r.tu)} în ${shortCite(r.tc)}`, r.kt), ', dar numărul acesta e deja folosit.'];
     case 'bill_introduces_broken_ref':
-      return `Introduce o trimitere la ${target}, care nu mai e în vigoare.`;
+      return ['Introduce o trimitere la ', target, ', care nu mai e în vigoare.'];
   }
 }
+export const billHeadline = (r: Parameters<typeof billHeadlineParts>[0]): string => partsText(billHeadlineParts(r));
 
 /** Ce e greșit, într-o propoziție, când mai multe proiecte schimbă aceeași prevedere. */
-export function conflictHeadline(c: Pick<VerifiedConflictRow, 'conflict_kind' | 'target_cite' | 'target_unit' | 'bills'>): string {
-  const target = unitOf(c.target_unit, c.target_cite);
-  const n = c.bills.length === 2 ? 'Două proiecte' : `${c.bills.length} proiecte`;
+const BILLS_WORD = ['', 'Un proiect', 'Două proiecte', 'Trei proiecte', 'Patru proiecte', 'Cinci proiecte'];
+
+export function conflictHeadlineParts(
+  c: Pick<VerifiedConflictRow, 'conflict_kind' | 'target_cite' | 'target_unit' | 'bills'> & { divergent_texts?: boolean; kt?: string },
+): RefPart[] {
+  const target = ref(unitOf(c.target_unit, c.target_cite), c.kt);
+  const n = BILLS_WORD[c.bills.length] ?? `${c.bills.length} proiecte`;
+  const same = c.divergent_texts === false;
   switch (c.conflict_kind) {
     case 'concurrent_insert_collision':
-      return `${n} adaugă ${target}, fiecare cu alt text.`;
+      return same ? [`${n} adaugă `, target, ', cu același text.'] : [`${n} adaugă `, target, ', fiecare cu alt text.'];
     case 'concurrent_repeal_vs_modify':
-      return `Un proiect abrogă ${target}, iar altul vrea să schimbe același text.`;
+      return ['Un proiect abrogă ', target, ', iar altul vrea să schimbe același text.'];
     case 'concurrent_unit_modification':
-      return `${n} schimbă, fiecare altfel, ${target}.`;
+      return same ? [`${n} fac aceeași schimbare la `, target, '.'] : [`${n} schimbă, fiecare altfel, `, target, '.'];
   }
+}
+export const conflictHeadline = (c: Parameters<typeof conflictHeadlineParts>[0]): string => partsText(conflictHeadlineParts(c));
+
+/** Eticheta scurtă a unui conflict; „texte diferite” doar când chiar diferă. */
+export function conflictLabel(c: Pick<VerifiedConflictRow, 'conflict_kind'> & { divergent_texts?: boolean }): string {
+  if (c.divergent_texts === false) {
+    if (c.conflict_kind === 'concurrent_insert_collision') return 'Același număr nou, același text';
+    if (c.conflict_kind === 'concurrent_unit_modification') return 'Aceeași schimbare, în mai multe proiecte';
+  }
+  return CONFLICT_KIND_LABEL[c.conflict_kind];
 }
 
 /** Datele ISO din notele de verificare, scrise ca în română (`2025-01-09` → `9 ianuarie 2025`). */

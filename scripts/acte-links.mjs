@@ -96,11 +96,14 @@ async function refreshExport() {
   if (OFFLINE) return 'offline';
   fs.mkdirSync(CACHE, { recursive: true });
   const etag = fs.existsSync(EXPORT_FILE) && fs.existsSync(ETAG_FILE) ? fs.readFileSync(ETAG_FILE, 'utf8').trim() : null;
+  const headers = { 'User-Agent': 'destraja-acte-links/1 (+https://destraja.ro)', ...(etag ? { 'If-None-Match': etag } : {}) };
   try {
-    const res = await fetch(EXPORT_URL, {
-      headers: { 'User-Agent': 'destraja-acte-links/1 (+https://destraja.ro)', ...(etag ? { 'If-None-Match': etag } : {}) },
-      signal: AbortSignal.timeout(180_000),
-    });
+    // Serverul nu răspunde cu 304 la acest fișier: întâi HEAD, iar cele 20 MB doar când s-a schimbat ETag-ul.
+    if (etag) {
+      const head = await fetch(EXPORT_URL, { method: 'HEAD', headers, signal: AbortSignal.timeout(60_000) });
+      if (head.status === 304 || (head.ok && head.headers.get('etag') === etag)) return 'neschimbat';
+    }
+    const res = await fetch(EXPORT_URL, { headers, signal: AbortSignal.timeout(180_000) });
     if (res.status === 304) return 'neschimbat';
     if (!res.ok) return `HTTP ${res.status}`;
     const buf = Buffer.from(await res.arrayBuffer());

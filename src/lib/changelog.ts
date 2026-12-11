@@ -28,6 +28,21 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-11',
+    items: [
+      {
+        kind: 'schimbat',
+        title: 'Căutarea găsește și legile',
+        text: 'Scrie „Legea 101/2006”, „OUG 57/2019” sau „Codul muncii” și găsești chiar legea, cu legătura spre textul ei la zi și istoricul modificărilor. Merge și cu un subiect: „salubrizare” găsește Legea 101/2006. Proiectele care o modifică vin alături, iar eticheta „Se referă la Legea 101/2006” de pe fiecare e acum o legătură spre lege.',
+        link: { href: '/cauta?q=Legea%20101%2F2006', label: 'Încearcă: Legea 101/2006' },
+        shot: {
+          id: '2026-12-11-cauta-legi',
+          alt: 'Pagina de căutare pentru „Legea 101/2006”: în dreapta, Legea nr. 101/2006 a serviciului de salubrizare, cu legătura spre text; în stânga, proiectele care o modifică, fiecare cu eticheta „Se referă la Legea 101/2006”.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-10',
     items: [
       {

@@ -3,11 +3,12 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ExternalLink, UserRound } from 'lucide-react';
+import { ExternalLink, Scale, UserRound } from 'lucide-react';
 import { PartyTag, RiskChip, linkCls } from '@/components/ui';
 import { formatDateRo, normalize } from '@/lib/format';
 import {
   SearchError,
+  actForLabel,
   highlightWords,
   loadPeople,
   loadPressIndex,
@@ -16,8 +17,10 @@ import {
   mergePress,
   pressAbout,
   pressKey,
+  searchActs,
   searchHref,
   searchSite,
+  type ActHit,
   type BillHit,
   type LinkMatch,
   type Person,
@@ -31,6 +34,7 @@ const SOURCE = { senat: 'Senat', camera: 'Camera Deputaților' } as const;
 
 type Bills = { state: 'idle' } | { state: 'loading' } | { state: 'done'; hits: BillHit[]; press: PressHit[]; link: LinkMatch | null } | { state: 'error'; kind: 'rate' | 'down' };
 const PRESS_SHOWN = 6;
+const ROW_START = ['lg:row-start-1', 'lg:row-start-2', 'lg:row-start-3'];
 
 // Pasajele vin din textele recunoscute automat, cu marcaje Markdown („# PARLAMENTUL ROMÂNIEI”) și linii de tabel
 // („-----”, „=====”): le scoatem. Un pasaj cu prea puține litere (doar chenarul unui tabel) nu se mai arată.
@@ -88,6 +92,28 @@ function PersonRow({ p, onOpen }: { p: Person; onOpen: () => void }) {
   );
 }
 
+// Starea unei legi, doar când arhiva o dă confirmată; „necunoscut” nu se arată (nu afirmăm nici că e în vigoare).
+const ACT_STATUS: Record<string, string> = { abrogat: 'Nu mai e în vigoare', suspendat: 'Aplicarea e suspendată', respins: 'Respinsă de Parlament' };
+
+/** O lege din arhivă: citarea, titlul și, dacă e cazul, că nu mai e în vigoare; duce la textul ei pe destrajă.ro. */
+function ActRow({ a, onOpen }: { a: ActHit; onOpen: () => void }) {
+  const status = ACT_STATUS[a.status];
+  return (
+    <li>
+      <Link href={a.path} onClick={onOpen} className="group flex min-h-14 items-center gap-3.5 py-3">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sunken text-muted">
+          <Scale className="h-5 w-5" aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold text-ink group-hover:underline group-hover:underline-offset-4">{a.cite}</span>
+          {a.title && <span className="mt-0.5 line-clamp-2 block text-sm leading-5 text-muted first-letter:uppercase">{a.title}</span>}
+          {status && <span className="mt-1 block text-sm font-semibold text-risk-red-text">{status}</span>}
+        </span>
+      </Link>
+    </li>
+  );
+}
+
 /** Un articol: publicația, data, titlul (spre site-ul publicației) și, dacă l-am verificat la un proiect, proiectul. */
 function PressRow({ a, outlets, about: aboutAll, onOpen }: { a: PressHit; outlets: Record<string, string>; about: Record<string, [string, string][]>; onOpen: () => void }) {
   const outlet = outlets[a.domain] ?? a.outlet ?? a.domain;
@@ -120,7 +146,9 @@ function PressRow({ a, outlets, about: aboutAll, onOpen }: { a: PressHit; outlet
   );
 }
 
-function BillRow({ b, q, onOpen }: { b: BillHit; q: string; onOpen: () => void }) {
+const chip = 'rounded-md bg-brand-soft px-2 py-0.5 text-xs font-semibold text-ink';
+
+function BillRow({ b, q, lawHref, onOpen }: { b: BillHit; q: string; lawHref?: string; onOpen: () => void }) {
   return (
     <li className="py-6 first:pt-2">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
@@ -128,15 +156,14 @@ function BillRow({ b, q, onOpen }: { b: BillHit; q: string; onOpen: () => void }
         <span className="font-semibold text-ink tabular-nums">{b.id}</span>
         <span className="text-muted">{SOURCE[b.source]}</span>
         {b.exact ? (
-          <span className="rounded-md bg-brand-soft px-2 py-0.5 text-xs font-semibold text-ink">
-            {b.via ? `Adresa de pe ${b.via} se potrivește` : 'Numărul se potrivește'}
-          </span>
+          <span className={chip}>{b.via ? `Adresa de pe ${b.via} se potrivește` : 'Numărul se potrivește'}</span>
+        ) : b.why?.kind === 'law' && lawHref ? (
+          // Legea la care se referă proiectul: eticheta duce la textul ei.
+          <Link href={lawHref} className={`${chip} inline-flex min-h-6 items-center underline decoration-1 underline-offset-2 hover:decoration-2`}>
+            Se referă la {b.why.label}
+          </Link>
         ) : (
-          b.why && (
-            <span className="rounded-md bg-brand-soft px-2 py-0.5 text-xs font-semibold text-ink">
-              {b.why.kind === 'person' ? `Inițiat de ${b.why.label}` : `Se referă la ${b.why.label}`}
-            </span>
-          )
+          b.why && <span className={chip}>{b.why.kind === 'person' ? `Inițiat de ${b.why.label}` : `Se referă la ${b.why.label}`}</span>
         )}
       </div>
       <h3 className="mt-2.5 font-display text-[1.3rem] leading-[1.25] text-ink">
@@ -165,6 +192,8 @@ export default function SearchResults() {
   const [people, setPeople] = useState<Person[] | null>(null);
   const [bills, setBills] = useState<Bills>({ state: 'idle' });
   const [pressIndex, setPressIndex] = useState<PressIndex | null>(null);
+  const [acts, setActs] = useState<{ q: string; hits: ActHit[] }>({ q: '', hits: [] });
+  const [lawHrefs, setLawHrefs] = useState<Record<string, string>>({});
   const logged = useRef('');
 
   useEffect(() => {
@@ -188,6 +217,30 @@ export default function SearchResults() {
     return () => ctrl.abort();
   }, [q]);
 
+  // Legile: căutarea actelor merge în paralel cu a proiectelor; un răspuns întârziat la o căutare veche nu se arată.
+  useEffect(() => {
+    let live = true;
+    if (q.length >= 2) searchActs(q).then((hits) => live && setActs({ q, hits }));
+    return () => {
+      live = false;
+    };
+  }, [q]);
+
+  // Eticheta „Se referă la Legea 101/2006” devine legătură spre lege, când legea e în arhivă.
+  const lawLabels = bills.state === 'done' ? [...new Set(bills.hits.flatMap((h) => (h.why?.kind === 'law' ? [h.why.label] : [])))] : [];
+  const labelsKey = lawLabels.join('|');
+  useEffect(() => {
+    if (!labelsKey) return;
+    let live = true;
+    Promise.all(labelsKey.split('|').map(async (label) => [label, (await actForLabel(label))?.path] as const)).then((pairs) => {
+      if (live) setLawHrefs((prev) => ({ ...prev, ...Object.fromEntries(pairs.filter((p): p is readonly [string, string] => Boolean(p[1]))) }));
+    });
+    return () => {
+      live = false;
+    };
+  }, [labelsKey]);
+  const laws = acts.q === q ? acts.hits : [];
+
   const found = people ? matchPeople(people, q, 8) : [];
   const about = useMemo(() => (pressIndex ? pressAbout(pressIndex) : {}), [pressIndex]);
   const press =
@@ -199,6 +252,8 @@ export default function SearchResults() {
         ).slice(0, PRESS_SHOWN)
       : [];
   const done = bills.state === 'done' || bills.state === 'error';
+  // Coloana din dreapta, pe ecran lat: legea, parlamentarii, presa, în ordinea asta, fiecare pe rândul ei.
+  const side = [laws.length && 'laws', found.length && 'people', press.length && 'press'].filter(Boolean) as string[];
 
   // O intrare în jurnal pentru fiecare căutare, după ce știm câte rezultate au ieșit.
   useEffect(() => {
@@ -231,11 +286,25 @@ export default function SearchResults() {
       </div>
 
       {q && (
-        <div className={`grid gap-12 lg:gap-x-16 ${found.length || press.length ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:grid-rows-[auto_1fr]' : ''}`}>
-          {/* Pe telefon: parlamentarii întâi (cine scrie un nume caută un om), apoi proiectele, apoi presa. Pe ecran lat,
-              proiectele în stânga, parlamentarii și presa în dreapta, unul sub altul. */}
+        <div className={`grid gap-12 lg:gap-x-16 ${side.length ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:grid-rows-[auto_auto_1fr]' : ''}`}>
+          {/* Pe telefon: legea întâi (cine scrie „Legea 101/2006” caută legea), apoi parlamentarii (cine scrie un nume caută
+              un om), apoi proiectele, apoi presa. Pe ecran lat, proiectele în stânga, restul în dreapta, unul sub altul. */}
+          {laws.length > 0 && (
+            <section aria-labelledby="rez-legi" className={`min-w-0 lg:col-start-2 ${ROW_START[side.indexOf('laws')]}`}>
+              <h2 id="rez-legi" className="border-b border-line pb-3 text-lg font-semibold text-ink">
+                {laws.length === 1 ? 'Lege' : 'Legi'}
+                {laws.length > 1 && <span className="ml-2 font-normal text-muted tabular-nums">{laws.length}</span>}
+              </h2>
+              <ul className="divide-y divide-line">
+                {laws.map((a, i) => (
+                  <ActRow key={a.slug} a={a} onOpen={open(a.path, i + 1)} />
+                ))}
+              </ul>
+              <p className="mt-2 text-xs leading-5 text-muted">Textul la zi și istoricul modificărilor, după Portalul Legislativ.</p>
+            </section>
+          )}
           {found.length > 0 && (
-            <section aria-labelledby="rez-oameni" className="min-w-0 lg:col-start-2 lg:row-start-1">
+            <section aria-labelledby="rez-oameni" className={`min-w-0 lg:col-start-2 ${ROW_START[side.indexOf('people')]}`}>
               <h2 id="rez-oameni" className="border-b border-line pb-3 text-lg font-semibold text-ink">
                 Parlamentari
                 <span className="ml-2 font-normal text-muted tabular-nums">{found.length}</span>
@@ -247,7 +316,7 @@ export default function SearchResults() {
               </ul>
             </section>
           )}
-          <section aria-labelledby="rez-proiecte" className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <section aria-labelledby="rez-proiecte" className="min-w-0 lg:col-start-1 lg:row-span-3 lg:row-start-1">
             <h2 id="rez-proiecte" className="border-b border-line pb-3 text-lg font-semibold text-ink">
               Proiecte
               {bills.state === 'done' && bills.hits.length > 0 && <span className="ml-2 font-normal text-muted tabular-nums">{bills.hits.length}</span>}
@@ -294,13 +363,13 @@ export default function SearchResults() {
             {bills.state === 'done' && bills.hits.length > 0 && (
               <ol className="divide-y divide-line">
                 {bills.hits.map((b, i) => (
-                  <BillRow key={b.slug} b={b} q={q} onOpen={open(b.url, i + 1)} />
+                  <BillRow key={b.slug} b={b} q={q} lawHref={b.why?.kind === 'law' ? lawHrefs[b.why.label] : undefined} onOpen={open(b.url, i + 1)} />
                 ))}
               </ol>
             )}
           </section>
           {press.length > 0 && (
-            <section aria-labelledby="rez-presa" className={`min-w-0 self-start lg:col-start-2 ${found.length ? 'lg:row-start-2' : 'lg:row-start-1'}`}>
+            <section aria-labelledby="rez-presa" className={`min-w-0 self-start lg:col-start-2 ${ROW_START[side.indexOf('press')]}`}>
               <h2 id="rez-presa" className="border-b border-line pb-3 text-lg font-semibold text-ink">
                 Presă
                 <span className="ml-2 font-normal text-muted tabular-nums">{press.length}</span>

@@ -150,6 +150,57 @@ export async function searchSite(q: string, signal?: AbortSignal): Promise<{ bil
   return { bills, press: bodies[0]?.presa ?? [], link };
 }
 
+/** O lege găsită în arhiva actelor (destrajă.ro/acte/api/cauta, același API ca uneltele MCP): `exact` când căutarea e
+ *  chiar citarea ei („Legea 101/2006”, „OUG 57/2019”, „Codul muncii”), altfel s-a potrivit doar titlul. */
+export type ActHit = { slug: string; cite: string; title: string | null; status: string; path: string; exact: boolean };
+
+type ActsBody = { results: { act_id: string; cite: string; title: string | null; kind: string; status: string; url: string; match: 'exact' | 'title'; minor: boolean }[] };
+
+// După titlu, căutarea actelor găsește și hotărâri de numire („Popescu”), comunicate și legi care doar au modificat
+// alta: le arătăm doar legile, codurile și ordonanțele încă în vigoare, și doar când nu există o potrivire exactă.
+const TITLE_KINDS = new Set(['lege', 'cod', 'oug', 'og', 'constitutie']);
+const TITLE_GONE = new Set(['abrogat', 'incorporat', 'urmeaza_ordonanta', 'respins', 'suspendat']);
+// O lege care doar schimbă alta („pentru modificarea și completarea Legii nr. 101/2006”) nu e ce caută cine scrie un subiect.
+const AMENDING = /^(?:pentru|privind)\s+(?:modificarea|completarea|aprobarea|abrogarea|respingerea|prorogarea)/i;
+const actSearches = new Map<string, Promise<ActHit[]>>();
+
+/** Legile pentru o căutare: potrivirile exacte, iar dacă nu sunt, cel mult trei legi în vigoare după titlu. O singură
+ *  cerere pe text (și eticheta „Se referă la” a proiectelor o refolosește); la eroare, nicio lege, căutarea merge mai departe. */
+export function searchActs(q: string): Promise<ActHit[]> {
+  const key = normalize(q).replace(/\s+/g, ' ').trim();
+  if (key.length < 2) return Promise.resolve([]);
+  let found = actSearches.get(key);
+  if (!found) {
+    found = fetch(`/acte/api/cauta?${new URLSearchParams({ q: q.slice(0, 200), limit: '8' })}`)
+      .then((r) => {
+        if (!r.ok) throw new Error(`acte ${r.status}`);
+        return r.json() as Promise<ActsBody>;
+      })
+      .then(({ results }) => {
+        const hits = results.map((a) => ({
+          slug: a.act_id,
+          cite: a.cite,
+          title: a.title,
+          status: a.status,
+          path: a.url.replace(/^https?:\/\/[^/]+/, ''),
+          exact: a.match === 'exact',
+          ok: TITLE_KINDS.has(a.kind) && !a.minor && !TITLE_GONE.has(a.status) && !AMENDING.test(a.title ?? ''),
+        }));
+        const exact = hits.filter((a) => a.exact);
+        return (exact.length ? exact : hits.filter((a) => a.ok)).slice(0, 3).map(({ ok: _ok, ...a }) => a);
+      })
+      .catch(() => {
+        actSearches.delete(key);
+        return [];
+      });
+    actSearches.set(key, found);
+  }
+  return found;
+}
+
+/** Legea pe care o numește eticheta „Se referă la Legea 101/2006” a unui proiect, dacă o avem în arhivă. */
+export const actForLabel = (label: string): Promise<ActHit | null> => searchActs(label).then((hits) => hits.find((a) => a.exact) ?? null);
+
 /** Cuvintele căutate care merită evidențiate în pasaj: fără diacritice, de cel puțin 3 litere. */
 export const highlightWords = (q: string) => words(q).filter((w) => w.length >= 3);
 

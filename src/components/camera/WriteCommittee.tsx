@@ -6,7 +6,23 @@ import { trackAttrs } from '@/lib/analytics';
 import { CopyButton, btnPrimary } from '@/components/ui';
 
 /** Mesajul către comisia care face raportul: îl vezi întreg, îl copiezi sau îl deschizi în programul tău de e-mail. */
-export default function WriteCommittee({ billId, to, subject, body }: { billId: string; to: string[]; subject: string; body: string }) {
+export default function WriteCommittee({
+  billId,
+  to,
+  subject,
+  body,
+  label = 'Scrie comisiei',
+  kind,
+}: {
+  billId: string;
+  to: string[];
+  subject: string;
+  body: string;
+  /** Textul butonului („Cere raportul comisiilor” când raportul întârzie). */
+  label?: string;
+  /** Starea din „Ce poți face” (src/lib/camera-action.ts), pentru statistici. */
+  kind?: string;
+}) {
   const [copied, setCopied] = useState(false);
   const mailto = `mailto:${to.join(',')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   const copy = async () => {
@@ -30,11 +46,11 @@ export default function WriteCommittee({ billId, to, subject, body }: { billId: 
         <p className="mt-3 whitespace-pre-line border-t border-line pt-3 text-sm leading-6 text-body">{body}</p>
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <a href={mailto} {...trackAttrs('committee_email', { bill_id: billId })} className={`${btnPrimary} min-h-12 px-5 text-[15px]`}>
+        <a href={mailto} {...trackAttrs('committee_email', { bill_id: billId, ...(kind ? { kind } : {}) })} className={`${btnPrimary} min-h-12 px-5 text-[15px]`}>
           <Mail className="h-4 w-4" aria-hidden />
-          Scrie comisiei
+          {label}
         </a>
-        <CopyButton active={copied} onClick={copy} label="Copiază textul" track={trackAttrs('committee_email_copy', { bill_id: billId })} />
+        <CopyButton active={copied} onClick={copy} label="Copiază textul" track={trackAttrs('committee_email_copy', { bill_id: billId, ...(kind ? { kind } : {}) })} />
       </div>
     </div>
   );

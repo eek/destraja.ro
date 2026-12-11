@@ -1,0 +1,9 @@
+EXPUNERE DE MOTIVE
+
+Conform art. 127 din Legea nr. 198/2023 a învățământului preuniversitar, autoritățile administrației publice locale asigură personalului didactic care nu dispune de locuință în unitatea administrativ-teritorială, decontarea cheltuielilor de transport. Prin acesta initiativă legislativă propunem ca prin similitudine, în cazul în care inspectorul școlar general/ inspectorul școlar general adjunct al direcției județene de învățământ preuniversitar/Direcției Municipiului București de Învățământ Preuniversitar nu dispune de locuință în unitatea administrativ-teritorială în care direcția de învățământ preuniversitar își are sediul și în care acesta își desfășoară activitatea, să i se asigure din bugetul Ministerului Educației, decontarea cheltuielilor de transport. Având în vedere că Direcțiile județene de învățământ preuniversitar/ Direcția Municipiului București de Învățământ Preuniversitar au un rol extrem de important, fiind servicii publice deconcentrate ale Ministerului Educației, organizate la nivel județean și care acționează pentru realizarea obiectivelor educaționale prevăzute de Legea Educației în domeniul învățământului preuniversitar, considerăm că acestă măsura ar fi extrem de benefică si încurajatoare pentru inspectori. Avand în vedere cele mentionate mai sus, va propunem spre dezbatere si adoptare prezenta propunere legislativa.
+
+Inițiatori:
+
+Adrian Miroslay ME
+
+Lista susținătorilor propunerii legislative privind completarea art. 116 din Legea nr. 198 din 4 iulie 2023 a învățământului preuniversitar Nr crt | Nume și prenume | Grup | Semnătura parlamentar STANCU iONEL | MÌNO PETRETCHi MIROSLAY | LONGIER GHERVAZEN | MINI IBRAM , ULEIN | MÍXÍ GHERA GIURECI-SLOBODAM ZISOPOL DRAGOS | AMET VAROL | Main OViDM ViCTOR GANT | MiN OPlEnCi OGLEAL MANE ZAMFIR CAT ĐUN | FINOSTATI

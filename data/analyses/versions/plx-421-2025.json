@@ -1,0 +1,149 @@
+{
+  "slug": "plx-421-2025",
+  "billId": "PL-x 421/2025",
+  "updatedAt": "2026-12-11T09:16:00.121Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L356FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Agenția Națională pentru Sport va trebui să publice anual controalele, auditurile și amenzile date cluburilor și federațiilor",
+      "summaryTlDr": "Este o lege scurtă și utilă pentru transparență, fără costuri pentru cetățeni sau firme și fără sancțiuni noi. Are însă scăpări de redactare: textul articolului e mai îngust decât promite expunerea de motive și nu are termen de publicare, anonimizare sau corelare cu alin. (1).",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/400/20/1/se524.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Agenția Națională pentru Sport trebuie să publice anual controalele și amenzile date cluburilor și federațiilor",
+      "summaryTlDr": "Este o lege scurtă și utilă de transparență, care nu creează taxe și nu impune obligații cetățenilor sau firmelor. Redactarea are însă goluri: sancțiunile fără sumă nu apar, nu există un termen de publicare, nu se spune nimic despre protecția datelor personale și nici despre ce se întâmplă dacă ANS nu publică.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a păstrat obligația ANS de a publica anual controalele și sancțiunile, cu mici retușuri de formulare",
+      "summary": "Senatul a schimbat doar formulări: „suma” a devenit „cuantumul” sancțiunii, iar rapoartele „efectuate” au devenit „întocmite”. Obligația de transparență a ANS a rămas aceeași, cu aceleași lipsuri: termen, anonimizare și sancțiunile fără valoare bănească.",
+      "changes": [
+        {
+          "title": "„Suma” sancțiunii devine „cuantumul” ei",
+          "text": "În art. unic (art. 49 alin. 3 nou), lista sancțiunilor indică acum „cuantumul” în loc de „suma”. Sensul rămâne bănesc, așa că sancțiunile fără valoare în bani tot nu sunt cuprinse expres.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. unic",
+          "before": "data aplicării sancțiunii și suma.",
+          "after": "data aplicării sancțiunii și cuantumul acesteia.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Rapoartele „întocmite”, nu „efectuate”",
+          "text": "În art. unic, rapoartele de control și audit sunt acum „întocmite” la structurile sportive, nu „efectuate”. Este o precizare de formulare, fără efect asupra celor obligați.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. unic",
+          "before": "rapoartele de control și audit efectuate la structurile sportive",
+          "after": "rapoartele de control și audit întocmite la structurile sportive",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Se cere doar cuantumul, deci avertismentele și suspendările pot rămâne nepublicate",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu se cere anonimizarea datelor personale din rapoartele publicate",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu se spune dacă sancțiunea publicată e definitivă sau contestată",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Obligația cade pe ANS, deși controlul e dat Ministerului Tineretului și Sportului",
+            "major": false,
+            "article": "art. 49 alin. (1), (3)"
+          },
+          {
+            "text": "Nu e clar dacă se publică și controalele delegate direcțiilor județene și federațiilor",
+            "major": false,
+            "article": "art. 49 alin. (2), (3)"
+          },
+          {
+            "text": "Lipsește termenul de publicare: „anual”, dar fără o dată limită",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "good": [
+          {
+            "text": "ANS trebuie să publice anual online rapoartele de control, audit și sancțiunile",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Obligația nouă cade pe o autoritate publică, nu pe cetățeni sau firme",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Se aplică tuturor structurilor sportive, nu doar celor finanțate public",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Lista indică minimum persoana juridică, motivul, data și cuantumul sancțiunii",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 3,
+        "same": 0.25
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "0e4bad9e195b4d30",
+        "b": "fadfc3d2da9f477a",
+        "findings": "9a6a2ae3a71d9da9",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-11T09:16:00.121Z"
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 {
   "slug": "plx-519-2026",
   "billId": "PL-x 519/2026",
-  "updatedAt": "2026-12-01T00:18:20.481Z",
+  "updatedAt": "2026-12-11T09:09:06.696Z",
   "plan": [
     "initiator",
-    "camera"
+    "camera",
+    "senat"
   ],
   "versions": [
     {
@@ -37,6 +38,23 @@
         "agy": 1,
         "claude": 1,
         "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L615FS.PDF",
+      "source": "senat.ro",
+      "riskScore": 1,
+      "riskLevel": "green",
+      "plainTitle": "România aprobă noul acord de cooperare UE–Kârgâzstan",
+      "summaryTlDr": "Lege tehnică de ratificare, cu un singur articol: nu creează taxe, obligații, sancțiuni sau monopoluri pentru cetățeni ori firme. Riscul real este zero pe fond; există doar mici neconcordanțe de titlu și de procedură, care merită verificate.",
+      "scores": {
+        "agy": 1,
+        "claude": 1,
+        "codex": 1
       },
       "method": "whole-text-v1",
       "agyModel": "gemini-4-neon-high"
@@ -129,6 +147,80 @@
         "prompt": 4
       },
       "updatedAt": "2026-11-26T20:55:39.731Z"
+    },
+    {
+      "from": "camera",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Ratificarea acordului UE–Kârgâzstan rămâne neschimbată; Senatul a corectat doar formulări",
+      "summary": "Între forma adoptată de cameră și cea adoptată de senat s-au schimbat doar formulări: „între” a devenit „dintre” și formula de adoptare. Acordul se ratifică la fel, fără efecte noi pentru cetățeni sau firme.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Impactul pentru firme nu e evaluat, deși acordul are componente comerciale",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Camera a adoptat tacit, fără dezbatere de fond",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Titlul diferă între documente („între” față de „dintre”) și trebuie uniformizat",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Acordul intră în vigoare doar după ratificarea de către toate părțile",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Mecanismul de neîndeplinire permite măsuri de răspuns cu efecte comerciale indirecte",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Ratificare pură, fără rezerve, derogări sau modificări ale altor legi",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu are impact bugetar și nu creează instituții noi",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Acordul include clauze privind drepturile omului, terorismul și spălarea banilor",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Senatul a adoptat proiectul prin vot, cu respectarea art. 76 din Constituție",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 4,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "867fa401c33c7aea",
+        "b": "35e5d65c9a68ed3f",
+        "findings": "7279d750876160bf",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-11T09:09:06.696Z"
     }
   ]
 }

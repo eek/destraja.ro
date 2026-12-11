@@ -1,0 +1,170 @@
+{
+  "slug": "plx-420-2025",
+  "billId": "PL-x 420/2025",
+  "updatedAt": "2026-12-11T09:13:54.185Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L353FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Comisiile disciplinare din sport trebuie să-și explice și să-și publice deciziile",
+      "summaryTlDr": "Este o lege benignă și utilă, care aduce în justiția sportivă internă garanții elementare: citarea părților, contradictorialitate, hotărâri motivate și publicate anonimizat. Problema reală e una de redactare: proiectul introduce o literă q) la art. 88 și o literă g) la art. 89 alin. (1), dar ambele există deja în lege. Fără corectură, nu e clar ce faptă se sancționează și cu ce amendă.",
+      "scores": {
+        "agy": 4,
+        "claude": 2,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/400/20/0/se523.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Federațiile sportive vor fi obligate să explice și să publice deciziile disciplinare",
+      "summaryTlDr": "Este o lege utilă pentru transparență și dreptul la apărare în justiția sportivă, iar amenzile sunt modeste. Are însă o greșeală de redactare reală: folosește litere de articol care există deja în lege, ceea ce face neclară amenda care se aplică.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a făcut mai ales retușuri de formă; dublarea lit. q) și g) la sancțiuni rămâne nerezolvată",
+      "summary": "Acum, regulile despre motivarea hotărârilor disciplinare stau într-un articol separat, 47¹. Regula pentru dosarele aflate în curs vizează explicit doar cererile disciplinare. Drepturile, amenzile și obligațiile rămân aceleași. Numerotarea dublă la sancțiuni nu a fost corectată.",
+      "changes": [
+        {
+          "title": "Regula tranzitorie vizează explicit doar cererile disciplinare",
+          "text": "Art. II precizează acum că doar cererile în materie disciplinare nesoluționate definitiv rămân sub legea de la data introducerii lor.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. II",
+          "before": "Cererile care nu au fost soluționate în mod definitiv pana la momentul intrării în vigoare a prezentei legi, se soluționează conform normelor legale de la momentul introducerii cererii la autoritatea disciplinară.",
+          "after": "Art.II.- Cererile în materie disciplinară care nu au fost soluționate în mod definitiv până la data intrării în vigoare a prezentei legi, se soluționează potrivit normelor legale în vigoare la data introducerii cererii la autoritatea disciplinară.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Motivarea hotărârilor mutată într-un articol nou",
+          "text": "Inițial, regulile despre motivare și publicare erau alineate noi la art. 47. Acum sunt art. 47¹, iar contravenția de la art. 88 trimite la el. Conținutul nu se schimbă.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 47¹",
+          "before": "La articolul 47, se introduc trei noi alineate, alin. (2), (3) și (4), cu următorul cuprins:",
+          "after": "După articolul 47 se introduce un nou articol, art. 47¹, cu următorul cuprins:",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Amânarea sancțiunii, reformulată, dar tot ambiguă",
+          "text": "Art. III trimite acum la lit. q) din Legea 69/2000 „precum și prin completările aduse”. Formularea e greoaie și poate viza și litera q) care există deja.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. III",
+          "before": "Prezenta lege intră în vigoare la 30 de zile de la data publicării în Monitorul Oficial al României, Partea I, cu excepția art. 88 lit. q) care intră în vigoare la 90 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+          "after": "cu excepția art.88 lit.q) din Legea educației fizice și sportului nr.69/2000, cu modificările și completările ulterioare, precum și prin completările aduse prin prezenta lege, care intră în vigoare la 90 de zile",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Art. 88 ajunge să aibă două litere q) cu conținut diferit",
+            "major": true,
+            "article": "art. 88"
+          },
+          {
+            "text": "Două litere g) la art. 89: nu e clar ce amendă se aplică",
+            "major": true,
+            "article": "art. 89 alin. (1)"
+          },
+          {
+            "text": "În primă instanță, motivarea se face doar la cerere, fără termen pentru cerere",
+            "major": true,
+            "article": "art. 47¹ alin. (1)"
+          },
+          {
+            "text": "Nu se spune de când curge termenul de atac față de motivare",
+            "major": true,
+            "article": "art. 47¹"
+          },
+          {
+            "text": "„Partea interesată” care poate cere motivarea nu este definită",
+            "major": false,
+            "article": "art. 47¹ alin. (1)"
+          },
+          {
+            "text": "Trimiterea la lit. q) pentru amânare poate viza litera q) existentă",
+            "major": false,
+            "article": "art. III"
+          },
+          {
+            "text": "Lit. f) nouă nu are verb, deci formularea e incompletă",
+            "major": false,
+            "article": "art. 47 lit. f)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Cererile disciplinare se judecă obligatoriu contradictoriu, după citarea părților",
+            "major": true,
+            "article": "art. 47 lit. f)"
+          },
+          {
+            "text": "Hotărârile din calea de atac se motivează din oficiu, în maximum 30 de zile",
+            "major": true,
+            "article": "art. 47¹ alin. (1)-(2)"
+          },
+          {
+            "text": "Hotărârile motivate se publică online, cu datele personale anonimizate",
+            "major": true,
+            "article": "art. 47¹ alin. (3)"
+          },
+          {
+            "text": "Federațiile au 90 de zile de adaptare înainte de aplicarea amenzii",
+            "major": false,
+            "article": "art. III"
+          },
+          {
+            "text": "Dosarele în curs rămân sub regulile de la data introducerii cererii",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 14,
+        "removed": 15,
+        "same": 0.3
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "5bef790421e7ba2b",
+        "b": "4eccf78ffe7765cd",
+        "findings": "9d5a8de1575ba2ae",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-11T09:13:54.185Z"
+    }
+  ]
+}

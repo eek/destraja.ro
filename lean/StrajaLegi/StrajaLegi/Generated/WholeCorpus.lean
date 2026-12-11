@@ -8,13 +8,13 @@ Modul generat automat de `scripts/trimiteri/gen-lean.mjs` din exportul complet
 **OASIS Akoma Ntoso 3.0 XML al întregului corpus activ** (`1039` acte active,
 `40747` articole, `1332` amenzi contravenționale,
 `697` pedepse penale privative de libertate) și din auditul
-exhaustiv pe PDF al tuturor celor **45 conflicte concurente** din Parlament.
+exhaustiv pe PDF al tuturor celor **54 conflicte concurente** din Parlament.
 
 Toate teoremele de mai jos sunt verificate integral de kernelul Lean 4 (0 `sorry`, 0 axiome externe):
 1. **Validitatea tuturor celor 1332 intervale de amendă contravențională** (`0 < minLei ≤ maxLei`).
 2. **Validitatea tuturor celor 697 intervale de pedeapsă penală** (`0 < minMonths ≤ maxMonths`).
-3. **Necomutativitatea dovedită formal pentru toate cele 42 conflicte divergente verificate pe PDF**
-   (18 coliziuni de inserare + 3 conflicte abrogare vs. modificare + 21 rescrieri divergente).
+3. **Necomutativitatea dovedită formal pentru toate cele 51 conflicte divergente verificate pe PDF**
+   (20 coliziuni de inserare + 3 conflicte abrogare vs. modificare + 28 rescrieri divergente).
 4. **Contraexemplul real de sancțiune neexecutabilă (`nulla poena sine lege`)**:
    `Legea nr. 198/2023 art. 148 alin. (1) lit. b)` aplică amendă 1.000–5.000 lei pentru încălcarea
    `art. 108`, dar `art. 108` a fost abrogat la 01.09.2025 prin Legea nr. 141/2025!
@@ -2154,7 +2154,7 @@ theorem whole_corpus_all_697_criminal_penalties_valid :
   unfold allActiveCriminalBounds
   simp only [List.all_append, Bool.and_eq_true, criminal_bounds_chunk_0_valid, criminal_bounds_chunk_1_valid, criminal_bounds_chunk_2_valid, criminal_bounds_chunk_3_valid, criminal_bounds_chunk_4_valid, and_self]
 
-/-! ### 3. Toate cele 45 conflicte concurente verificate manual pe PDF-urile Parlamentului -/
+/-! ### 3. Toate cele 54 conflicte concurente verificate manual pe PDF-urile Parlamentului -/
 
 def verifiedInsertCollisionPairs : List (BillPatch × BillPatch) := [
   ({ billSlug := "plx-637-2026", billId := "Pl-x 637/2026", sourceEid := "art-i/pct-9", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2010/134", dstEid := "art_782__para_1-1" }, { billSlug := "plx-638-2026", billId := "Pl-x 638/2026", sourceEid := "art-i/pct-5", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2010/134", dstEid := "art_782__para_1-1" }),
@@ -2174,7 +2174,9 @@ def verifiedInsertCollisionPairs : List (BillPatch × BillPatch) := [
   ({ billSlug := "b632-2026", billId := "B632/2026", sourceEid := "art-ii", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/1993/82", dstEid := "art_4-6" }, { billSlug := "plx-453-2025", billId := "Pl-x 453/2025", sourceEid := "art-i/pct-5", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/1993/82", dstEid := "art_4-6" }),
   ({ billSlug := "b539-2026", billId := "B539/2026", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2002/195", dstEid := "art_100__para_1__item_15" }, { billSlug := "plx-560-2026", billId := "PL-x 560/2026", sourceEid := "art-i/pct-3", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2002/195", dstEid := "art_100__para_1__item_15" }),
   ({ billSlug := "plx-507-2026", billId := "PL-x 507/2026", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2002/195", dstEid := "art_101__para_3__point_i" }, { billSlug := "plx-658-2026", billId := "Pl-x 658/2026", sourceEid := "art-i/pct-3", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2002/195", dstEid := "art_101__para_3__point_i" }),
-  ({ billSlug := "b632-2026", billId := "B632/2026", sourceEid := "art-ii", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/1993/82", dstEid := "art_4-6" }, { billSlug := "plx-453-2025", billId := "Pl-x 453/2025", sourceEid := "art-i/pct-5", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/1993/82", dstEid := "art_4-6" })
+  ({ billSlug := "b632-2026", billId := "B632/2026", sourceEid := "art-ii", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/1993/82", dstEid := "art_4-6" }, { billSlug := "plx-453-2025", billId := "Pl-x 453/2025", sourceEid := "art-i/pct-5", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/1993/82", dstEid := "art_4-6" }),
+  ({ billSlug := "plx-141-2026", billId := "Pl-x 141/2026", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2009/286", dstEid := "art_108__point_a-1" }, { billSlug := "plx-288-2024", billId := "Pl-x 288/2024", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2009/286", dstEid := "art_108__point_a-1" }),
+  ({ billSlug := "plx-141-2026", billId := "Pl-x 141/2026", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2009/286", dstEid := "art_109-1" }, { billSlug := "plx-288-2024", billId := "Pl-x 288/2024", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2009/286", dstEid := "art_109-1" })
 ]
 
 def verifiedRepealVsModifyPairs : List (BillPatch × BillPatch) := [
@@ -2204,7 +2206,14 @@ def verifiedDivergentModificationPairs : List (BillPatch × BillPatch) := [
   ({ billSlug := "plx-344-2026", billId := "Pl-x 344/2026", sourceEid := "art-i/pct-1", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2023/198", dstEid := "art_207__para_3" }, { billSlug := "plx-593-2026", billId := "Pl-x 593/2026", sourceEid := "art-i/pct-7", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2023/198", dstEid := "art_207__para_3" }),
   ({ billSlug := "plx-362-2026", billId := "Pl-x 362/2026", sourceEid := "art-unic", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/208", dstEid := "art_94" }, { billSlug := "plx-579-2026", billId := "Pl-x 579/2026", sourceEid := "art-unic/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/208", dstEid := "art_94" }),
   ({ billSlug := "b644-2026", billId := "B644/2026", sourceEid := "art-i", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2024/243", dstEid := "art_6" }, { billSlug := "plx-571-2026", billId := "Pl-x 571/2026", sourceEid := "art-i/pct-9", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2024/243", dstEid := "art_6" }),
-  ({ billSlug := "plx-365-2026", billId := "Pl-x 365/2026", sourceEid := "art-i/pct-5", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2023/360", dstEid := "art_133__para_4" }, { billSlug := "plx-553-2024", billId := "PL-x 553/2024", sourceEid := "art-i/pct-5", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2023/360", dstEid := "art_133__para_4" })
+  ({ billSlug := "plx-365-2026", billId := "Pl-x 365/2026", sourceEid := "art-i/pct-5", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2023/360", dstEid := "art_133__para_4" }, { billSlug := "plx-553-2024", billId := "PL-x 553/2024", sourceEid := "art-i/pct-5", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2023/360", dstEid := "art_133__para_4" }),
+  ({ billSlug := "plx-259-2026", billId := "Pl-x 259/2026", sourceEid := "art-i/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_8" }, { billSlug := "plx-282-2024", billId := "Pl-x 282/2024", sourceEid := "art-unic/pct-3", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_8" }),
+  ({ billSlug := "plx-282-2024", billId := "Pl-x 282/2024", sourceEid := "art-unic/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_7" }, { billSlug := "plx-353-2026", billId := "Pl-x 353/2026", sourceEid := "art-unic/pct-6", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_7" }),
+  ({ billSlug := "b641-2026", billId := "B641/2026", sourceEid := "art-i/pct-1", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_1-1__point_j" }, { billSlug := "plx-258-2024", billId := "Pl-x 258/2024", sourceEid := "art-unic/pct-1", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_1-1__point_j" }),
+  ({ billSlug := "b641-2026", billId := "B641/2026", sourceEid := "art-i/pct-11", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_12__para_1__point_g" }, { billSlug := "plx-258-2024", billId := "Pl-x 258/2024", sourceEid := "art-unic/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_12__para_1__point_g" }),
+  ({ billSlug := "b641-2026", billId := "B641/2026", sourceEid := "art-i/pct-41", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_52__para_5__point_a" }, { billSlug := "plx-258-2024", billId := "Pl-x 258/2024", sourceEid := "art-unic/pct-6", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_52__para_5__point_a" }),
+  ({ billSlug := "b637-2026", billId := "B637/2026", sourceEid := "art-unic", op := ModOp.substitution, dstWork := "/akn/ro/act/oug/2019/49", dstEid := "art_13__para_4" }, { billSlug := "b678-2026", billId := "B678/2026", sourceEid := "art-unic", op := ModOp.substitution, dstWork := "/akn/ro/act/oug/2019/49", dstEid := "art_13__para_4" }),
+  ({ billSlug := "b641-2026", billId := "B641/2026", sourceEid := "art-i/pct-21", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_15__para_2__point_b" }, { billSlug := "plx-258-2024", billId := "Pl-x 258/2024", sourceEid := "art-unic/pct-3", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_15__para_2__point_b" })
 ]
 
 def verifiedConvergentModificationPairs : List (BillPatch × BillPatch) := [
@@ -2213,8 +2222,8 @@ def verifiedConvergentModificationPairs : List (BillPatch × BillPatch) := [
   ({ billSlug := "plx-388-2025", billId := "Pl-x 388/2025", sourceEid := "art-i", op := ModOp.substitution, dstWork := "/akn/ro/act/og/2002/19", dstEid := "art_4" }, { billSlug := "plx-412-2025", billId := "PL-x 412/2025", sourceEid := "art-ii", op := ModOp.substitution, dstWork := "/akn/ro/act/og/2002/19", dstEid := "art_4" })
 ]
 
-/-- Toate cele 18 coliziuni de inserare verificate pe PDF satisfac `isConcurrentInsertCollision`. -/
-theorem all_18_insert_collisions_verified :
+/-- Toate cele 20 coliziuni de inserare verificate pe PDF satisfac `isConcurrentInsertCollision`. -/
+theorem all_20_insert_collisions_verified :
     verifiedInsertCollisionPairs.all (fun p => isConcurrentInsertCollision p.1 p.2) = true := by
   decide
 
@@ -2223,7 +2232,7 @@ theorem all_3_repeal_vs_modify_verified :
     verifiedRepealVsModifyPairs.all (fun p => isConcurrentRepealVsModify p.1 p.2) = true := by
   decide
 
-/-- Toate cele 21 modificări concurente divergente vizează exact aceeași țintă AKN cu două proiecte distincte. -/
+/-- Toate cele 28 modificări concurente divergente vizează exact aceeași țintă AKN cu două proiecte distincte. -/
 def isConcurrentModificationPair (p : BillPatch × BillPatch) : Bool :=
   p.1.billSlug != p.2.billSlug &&
   p.1.op == ModOp.substitution &&
@@ -2231,7 +2240,7 @@ def isConcurrentModificationPair (p : BillPatch × BillPatch) : Bool :=
   p.1.dstWork == p.2.dstWork &&
   p.1.dstEid == p.2.dstEid
 
-theorem all_21_divergent_modifications_verified :
+theorem all_28_divergent_modifications_verified :
     verifiedDivergentModificationPairs.all isConcurrentModificationPair = true := by
   decide
 
@@ -2239,7 +2248,7 @@ theorem all_3_convergent_modifications_verified :
     verifiedConvergentModificationPairs.all isConcurrentModificationPair = true := by
   decide
 
-/-- **Metateoremă de necomutativitate aplicată pe TOATE cele 18 coliziuni de inserare reale**:
+/-- **Metateoremă de necomutativitate aplicată pe TOATE cele 20 coliziuni de inserare reale**:
     pentru orice pereche din `verifiedInsertCollisionPairs`, orice stare inițială `s` și orice texte distincte `h1 ≠ h2`,
     ordinea promulgării schimbă inevitabil textul final al legii. -/
 theorem every_verified_insert_collision_is_order_dependent :
@@ -2248,7 +2257,7 @@ theorem every_verified_insert_collision_is_order_dependent :
       applyPatch pair.1 h1 (applyPatch pair.2 h2 s) ≠ applyPatch pair.2 h2 (applyPatch pair.1 h1 s) := by
   intro pair hmem h1 h2 s hdiff
   have hcol : isConcurrentInsertCollision pair.1 pair.2 = true :=
-    (List.all_eq_true.mp all_18_insert_collisions_verified) pair hmem
+    (List.all_eq_true.mp all_20_insert_collisions_verified) pair hmem
   exact insert_collision_non_commutative pair.1 pair.2 h1 h2 s hcol hdiff
 
 /-- **Metateoremă de necomutativitate aplicată pe TOATE cele 3 conflicte abrogare vs. modificare reale**:
@@ -2261,7 +2270,7 @@ theorem every_verified_repeal_vs_modify_is_order_dependent :
     (List.all_eq_true.mp all_3_repeal_vs_modify_verified) pair hmem
   exact repeal_vs_modify_non_commutative pair.1 pair.2 h1 h2 s hconf
 
-/-- **Metateoremă de necomutativitate aplicată pe TOATE cele 21 rescrieri divergente reale**:
+/-- **Metateoremă de necomutativitate aplicată pe TOATE cele 28 rescrieri divergente reale**:
     pentru orice pereche din `verifiedDivergentModificationPairs` cu texte diferite (`h1 ≠ h2`),
     ordinea promulgării determină care versiune suprascrie legea. -/
 theorem every_verified_divergent_modification_is_order_dependent :
@@ -2270,7 +2279,7 @@ theorem every_verified_divergent_modification_is_order_dependent :
       applyPatch pair.1 h1 (applyPatch pair.2 h2 s) ≠ applyPatch pair.2 h2 (applyPatch pair.1 h1 s) := by
   intro pair hmem h1 h2 s hdiff
   have hmod : isConcurrentModificationPair pair = true :=
-    (List.all_eq_true.mp all_21_divergent_modifications_verified) pair hmem
+    (List.all_eq_true.mp all_28_divergent_modifications_verified) pair hmem
   unfold isConcurrentModificationPair at hmod
   simp only [Bool.and_eq_true, bne_iff_ne, beq_iff_eq] at hmod
   rcases hmod with ⟨⟨⟨⟨_, hop1⟩, hop2⟩, hwork⟩, heid⟩

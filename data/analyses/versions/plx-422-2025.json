@@ -1,0 +1,176 @@
+{
+  "slug": "plx-422-2025",
+  "billId": "PL-x 422/2025",
+  "updatedAt": "2026-12-11T09:18:30.016Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L357FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Banii publici pentru sport, dați doar pe cerere și după criterii publice",
+      "summaryTlDr": "Este o lege de bun-simț administrativ, utilă și fără costuri pentru cetățeni. Are însă o greșeală de trimitere: în forma actuală pare să se aplice doar federațiilor naționale, nu și cluburilor finanțate de primării, adică tocmai problemei pe care spune că o rezolvă.",
+      "scores": {
+        "agy": 4,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/400/20/2/se525.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Banii publici pentru sport, doar pe bază de cerere și criterii publice",
+      "summaryTlDr": "Este o lege scurtă de transparență, cu efect pozitiv și fără poveri pentru cetățeni sau firme. Are însă o scăpare de redactare: trimite doar la alin.(1), care privește federațiile sportive naționale, nu și cluburile, deși acolo sunt cele mai multe abuzuri locale.",
+      "scores": {
+        "agy": 4,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Sancțiunile pentru fonduri sportive folosite greșit trimit acum la lege; controlul vizează doar federațiile",
+      "summary": "Acum sancțiunile pentru banii publici folosiți altfel decât era prevăzut sunt cele „prevăzute de lege”, nu unele nedefinite, deci e mai previzibil. În schimb, obligația de a urmări cheltuirea banilor se aplică doar finanțărilor către federațiile naționale.",
+      "changes": [
+        {
+          "title": "Sancțiuni doar cele deja prevăzute de lege",
+          "text": "La alin.(7), inițial erau „sancțiunile corespunzătoare”, nedefinite. Acum sunt „sancțiunile prevăzute de lege”: nu se creează sancțiuni noi și e mai previzibil pentru beneficiari.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. unic, alin.(7)",
+          "before": "se va solicita restituirea acestora și se vor aplica sancțiunile corespunzătoare",
+          "after": "se va solicita restituirea acestora și se vor aplica sancțiunile prevăzute de lege",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Controlul cheltuirii banilor se aplică mai restrâns",
+          "text": "La alin.(7), inițial obligația privea orice finanțator din fonduri publice. Acum privește doar finanțările de la alin.(5), adică doar cele către federațiile naționale.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. unic, alin.(7)",
+          "before": "(7) Entitățile care acordă finanțarea din fonduri publice au obligația de a urmări modul de utilizare a sumelor alocate",
+          "after": "(7) Entitățile care acordă finanțări potrivit prevederilor alin. (5) au obligația de a urmări modul de utilizare a sumelor alocate",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Regulamentul descrie procedura de acordare a banilor",
+          "text": "La alin.(6) lit. a), „procedura de aplicare” a devenit „procedura de acordare” a finanțării, o formulare mai clară.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. unic, alin.(6) lit. a)",
+          "before": "a) Procedura de aplicare a finanțării;",
+          "after": "a) procedura de acordare a finanțării;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Se precizează comisia la care se aplică regulile de etică",
+          "text": "La alin.(6) lit. f), regulile de etică privesc acum expres membrii comisiei de selecție și evaluare a cererilor de finanțare.",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. unic, alin.(6) lit. f)",
+          "before": "f) Referințe la etica membrilor comisiei;",
+          "after": "f) referințe la etica membrilor comisiei de selecție și evaluare a cererilor de finanțare;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Regulile acoperă doar federațiile naționale, nu și cluburile sportive finanțate local",
+            "major": true,
+            "article": "art. unic, alin.(5)"
+          },
+          {
+            "text": "Urmărirea și restituirea banilor privesc doar finanțările către federații",
+            "major": true,
+            "article": "art. unic, alin.(7)"
+          },
+          {
+            "text": "Criteriile nu trebuie publicate din oficiu înainte de apel, doar la cerere",
+            "major": true,
+            "article": "art. unic, alin.(6)"
+          },
+          {
+            "text": "Lit. e) despre salarii nu e un criteriu de selecție și e neclară",
+            "major": false,
+            "article": "art. unic, alin.(6) lit. e)"
+          },
+          {
+            "text": "Nu există termen pentru adoptarea regulamentelor și nici reguli pentru finanțările în curs",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Obligația de control repetă în mare reguli financiare deja existente",
+            "major": false,
+            "article": "art. unic, alin.(7)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Banii publici se acordă doar pe bază de cerere și criterii de selecție",
+            "major": true,
+            "article": "art. unic, alin.(5)"
+          },
+          {
+            "text": "Criteriile de selecție și evaluare devin informații publice",
+            "major": true,
+            "article": "art. unic, alin.(6)"
+          },
+          {
+            "text": "Finanțatorul trebuie să urmărească cheltuirea și să ceară restituirea banilor folosiți greșit",
+            "major": true,
+            "article": "art. unic, alin.(7)"
+          },
+          {
+            "text": "Sancțiunile sunt doar cele deja prevăzute de lege, deci previzibile",
+            "major": true,
+            "article": "art. unic, alin.(7)"
+          },
+          {
+            "text": "Regulamentul trebuie să includă procedura, algoritmul de calcul și regulile de etică",
+            "major": false,
+            "article": "art. unic, alin.(6)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 8,
+        "removed": 8,
+        "same": 0.38
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "5c5e01f59376aec9",
+        "b": "c9c009ff835c612e",
+        "findings": "3afd6c734e747895",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-11T09:18:30.016Z"
+    }
+  ]
+}

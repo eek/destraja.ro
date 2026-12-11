@@ -2,70 +2,75 @@
   "slug": "plx-43-2026",
   "billId": "PL-x 43/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T14:46:12.043Z",
-  "inputHash": "e794312739e4",
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-11T09:54:58.671Z",
+  "inputHash": "b6eedc9f18f2",
   "riskScore": 5.7,
   "input": {
     "textChars": 779,
     "memoChars": 9598,
     "baseline": {
       "file": "data/baseline/plx-43-2026.json",
-      "key": "2a65d8cbe7fc97b5",
+      "key": "ce4ea85a9527684f",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O regulă utilă pentru elevii clasei a VIII-a, compromisă de modificarea articolului greșit și de lipsa măsurilor pentru aplicare.",
+  "summary": "Un scop bun pentru elevii de clasa a VIII-a, stricat de modificarea unui articol greșit și de lipsa măsurilor de aplicare.",
   "good": [
     {
-      "text": "Impune cursuri dimineața pentru toți elevii clasei a VIII-a, oferindu-le după-amiaza pentru odihnă și pregătire și o regulă comună indiferent de școală.",
-      "article": "art. unic, alin. (3) propus",
-      "quote": "Învățământul gimnazial pentru clasa a VIII-a se organizează și funcționează cu program de dimineață.",
+      "text": "Obligă școlile să organizeze orele clasei a VIII-a dimineața, sprijinind odihna, concentrarea și egalitatea de șanse pentru elevii care pregătesc Evaluarea Națională.",
+      "article": "art. unic",
+      "quote": "„(3) Învățământul gimnazial pentru clasa a VIII-a se organizează și funcționează cu program de dimineață.”",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Înlocuiește definiția școlilor de aplicație și lista beneficiarilor practicii pedagogice cu regula despre clasa a VIII-a. Elimină astfel o parte din cadrul formării profesorilor, fără să coreleze regula invocată pentru 2030.",
-      "article": "art. unic, modificarea art. 24 alin. (3)",
+      "text": "Modifică greșit art. 24 alin. (3), ștergând din lege definiția școlilor de aplicație unde fac practică pedagogică elevii și studenții, fără nicio justificare, deși restul articolului face trimitere la ele.",
+      "article": "art. unic",
       "quote": "La articolul 24 din Legea învățământului preuniversitar nr.198/2023, alineatul (3) se modifică și va avea următorul cuprins:",
-      "lawQuote": "în care se desfășoară activitățile practice pedagogice, pentru elevii de la liceele cu profil pedagogic sau pentru studenții/cursanții înscriși la programe de formare psihopedagogică, la programe universitare pentru cariera didactică, inclusiv masterat didactic",
+      "lawQuote": "(3) Unitățile de învățământ preuniversitar cu statut de unități de aplicație sunt unități de învățământ preuniversitar din rețeaua unităților de învățământ preuniversitar, în care se desfășoară activitățile practice pedagogice",
       "weight": 3
     },
     {
-      "text": "Obligația nu admite excepții și nu prevede măsuri sau finanțare pentru școlile fără spațiu. Acestea pot muta alte clase după-amiaza ori pot avea nevoie de cheltuieli suplimentare pentru săli.",
-      "article": "art. unic, alin. (3) propus",
-      "quote": "Învățământul gimnazial pentru clasa a VIII-a se organizează și funcționează cu program de dimineață.",
+      "text": "Nu modifică articolul care conține regula actuală („de regulă”, din 2030), lăsând în aceeași lege două norme contradictorii despre programul clasei a VIII-a, ceea ce afectează claritatea și previzibilitatea legii.",
+      "article": "art. unic",
+      "quote": "„(3) Învățământul gimnazial pentru clasa a VIII-a se organizează și funcționează cu program de dimineață.”",
+      "weight": 3
+    },
+    {
+      "text": "Nu prevede termen de tranziție corelat cu anul școlar și nici excepții pentru școlile aglomerate; aplicarea imediată riscă să mute brusc elevii mai mici în schimburile de după-amiază sau seară.",
+      "article": "art. unic",
+      "quote": "„(3) Învățământul gimnazial pentru clasa a VIII-a se organizează și funcționează cu program de dimineață.”",
       "weight": 2
     },
     {
-      "text": "Nu stabilește o perioadă de pregătire sau aplicarea de la începutul unui an școlar. Intrarea în vigoare la trei zile după publicare poate obliga școlile să reorganizeze orarul și transportul în timpul anului.",
-      "article": "art. unic, lipsa dispozițiilor tranzitorii",
+      "text": "Impune o obligație absolută fără sursă de finanțare și fără măsuri pentru spații noi, transport sau programul profesorilor, lăsând costurile neacoperite în sarcina școlilor și autorităților locale.",
+      "article": "art. unic",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Anunță că legea «se modifică și se completează», deși operează numai înlocuirea unui alineat. Formula descrie inexact intervenția legislativă.",
-      "article": "art. unic, partea introductivă",
-      "quote": "se modifică și se completează după cum urmează:",
+      "text": "Formula introductivă spune eronat „se modifică și se completează” deși operează o singură modificare, iar adoptarea tacită de Senat fără dezbatere a lăsat erorile necorectate.",
+      "article": "art. unic",
+      "quote": "Articol unic.- Legea învățământului preuniversitar nr.198/2023, publicată în Monitorul Oficial al României, Partea I, nr. 613 din 5 iulie 2023, se modifică și se completează după cum urmează:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Înlocuiți norma reală despre orar, păstrați definiția școlilor de aplicație și aplicați obligația de la un nou an școlar, cu măsuri finanțate pentru spații; rămâne riscul întârzierilor în școlile aglomerate.",
+    "text": "Corectarea articolului modificat, astfel încât proiectul să vizeze norma actuală privind programul clasei a VIII-a și nu art. 24 alin. (3) despre școlile de aplicație.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
     "levelAfter": "yellow",
-    "scoreAfter": 2.5
+    "scoreAfter": 3.5
   },
   "quotes": {
-    "checked": 4,
-    "verified": 4,
+    "checked": 5,
+    "verified": 5,
     "lawChecked": 1,
     "lawVerified": 1
   }

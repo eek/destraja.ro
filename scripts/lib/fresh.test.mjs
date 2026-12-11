@@ -6,6 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { BASELINE_METHOD, baselinePrompt, textHashOf } from './baseline.mjs';
 import {
+  BALANCE_REVISION,
   BALANCE_SCHEMA,
   COMPARE_SCHEMA,
   COUNCIL_METHOD,
@@ -157,6 +158,27 @@ test('„ce e bine și ce strică”: schema 1 fără legea în vigoare, schema 
   assert.deepEqual(staleForSlug(r.inp(), slug).balance, []);
   r.put(`data/baseline/${slug}.json`, baselineOf(slug, 'initiator', TEXT));
   assert.deepEqual(staleForSlug(r.inp(), slug).balance, ['legea-în-vigoare']);
+});
+
+test('„ce e bine și ce strică”: o listă la zi din revizia veche a promptului nu e învechită, dar intră la coadă după cele învechite', () => {
+  const r = repo();
+  const mk = (slug, score) => {
+    r.put(`data/texts/${slug}/forma_initiatorului.txt`, TEXT);
+    r.put(`data/analyses/${slug}.json`, analysis({ slug, form: 'initiator', version: undefined, key: 'no-acts', score }));
+  };
+  mk('b601-2026', 4);
+  mk('b602-2026', 8);
+  mk('b603-2026', 5);
+  const fresh = (slug, extra = {}) => r.put(`data/analyses/balance/${slug}.json`, { slug, schema: 2, basis: balanceBasis(balanceInputs(r.inp(), slug)), ...extra });
+  fresh('b601-2026'); // revizia 1 (fără câmp)
+  fresh('b602-2026'); // revizia 1, mai riscant
+  fresh('b603-2026', { revision: BALANCE_REVISION });
+  assert.deepEqual(staleForSlug(r.inp(), 'b601-2026').balance, []);
+  assert.deepEqual(freshness('balance', r.inp()).older.map((x) => x.slug), ['b602-2026', 'b601-2026']);
+  // O listă învechită (alt scor) trece înaintea celor din revizia veche.
+  r.put('data/analyses/b603-2026.json', analysis({ slug: 'b603-2026', form: 'initiator', version: undefined, key: 'no-acts', score: 2 }));
+  assert.deepEqual(queue('balance', Infinity, r.inp()), ['b603-2026', 'b602-2026', 'b601-2026']);
+  assert.deepEqual(queue('balance', 2, r.inp()), ['b603-2026', 'b602-2026']);
 });
 
 test('amendamentele: legate de schimbările Camerei din comparație', () => {

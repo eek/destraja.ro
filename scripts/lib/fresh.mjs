@@ -29,6 +29,12 @@ export const ANALYSIS_PROMPT = `${COUNCIL_METHOD}+${BASELINE_METHOD}`;
 export const COMPARE_SCHEMA = 4;
 /** „Ce e bine și ce strică” (straja-balance): 2 = cu legea în vigoare (26 noiembrie 2026). */
 export const BALANCE_SCHEMA = 2;
+/**
+ * Revizia promptului listei, separată de schemă: 2 = oamenii loviți direct întâi, retroactivitatea ca risc (11 decembrie
+ * 2026). O listă dintr-o revizie mai veche nu e învechită (pagina n-are notă, cardurile o arată), dar intră în coada
+ * rulării zilnice după cele învechite și cele lipsă, cele mai riscante întâi, ca listele să se refacă treptat.
+ */
+export const BALANCE_REVISION = 2;
 /** Amendamentele din rapoartele comisiilor (straja-amendments). */
 export const AMENDMENTS_SCHEMA = 3;
 /** Memoriul .docx pentru Senat (straja-docx). */
@@ -354,6 +360,8 @@ function slugsFor(inp, type) {
 export function freshness(type, inp = new Inputs()) {
   const stale = [];
   const missing = [];
+  // La „ce e bine și ce strică”: listele la zi, dar dintr-o revizie mai veche a promptului (BALANCE_REVISION).
+  const older = [];
   // La forme: câte au mai puțin de trei modele (o rulare pe etape, înainte de completarea modelului lipsă).
   const incomplete = [];
   let total = 0;
@@ -376,15 +384,19 @@ export function freshness(type, inp = new Inputs()) {
     }
     total++;
     if (r.length) stale.push({ slug, reasons: r, risk: inp.risk(slug) });
+    else if (type === 'balance' && (inp.json('data', 'analyses', 'balance', `${slug}.json`)?.revision ?? 1) < BALANCE_REVISION) older.push({ slug, risk: inp.risk(slug) });
   }
   const byRisk = (a, b) => b.risk - a.risk || a.slug.localeCompare(b.slug, 'ro', { numeric: true });
-  return { type, total, stale: stale.sort(byRisk), missing: missing.sort(byRisk), ...(type === 'forms' && { incomplete }) };
+  return { type, total, stale: stale.sort(byRisk), missing: missing.sort(byRisk), ...(type === 'forms' && { incomplete }), ...(type === 'balance' && { older: older.sort(byRisk) }) };
 }
 
-/** Coada unui pas: întâi rezultatele învechite, apoi cele lipsă, fiecare listă cu cele mai riscante întâi. */
+/**
+ * Coada unui pas: întâi rezultatele învechite, apoi cele lipsă, la liste apoi cele dintr-o revizie mai veche a promptului,
+ * fiecare grup cu cele mai riscante întâi.
+ */
 export function queue(type, max = Infinity, inp = new Inputs()) {
   const r = freshness(type, inp);
-  return [...new Set([...r.stale, ...r.missing].map((x) => x.slug))].slice(0, max);
+  return [...new Set([...r.stale, ...r.missing, ...(r.older ?? [])].map((x) => x.slug))].slice(0, max);
 }
 
 /** Un rând pentru jurnal: „ce e bine și ce strică 799/934 · …”. */

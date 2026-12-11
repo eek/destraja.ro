@@ -215,6 +215,8 @@ REGULI DE RIGOARE:
 1. Nu exagera și nu inventa articole care nu există. Separă clar pretextul din ${og ? 'preambul și din Nota de fundamentare' : 'Expunerea de Motive'} de efectul mecanic real al articolelor.
 2. Verifică: (a) Claritatea/previzibilitatea legii (Art. 1 alin. 5 / Art. 23 alin. 12 Constituție), (b) Impactul asupra concurenței și Directiva (UE) 2018/958 privind testul de proporționalitate, (c) Directiva (UE) 2015/1535 (TRIS) dacă reglementează servicii digitale/AI, (d) Impactul bugetar sau birocratic asupra cetățenilor/IMM-urilor.
 3. Dacă legea este benignă, tehnică sau pozitivă, dă-i scor mic de risc (1-3, "green") și explică onest de ce e utilă sau neutră. Dacă are capcane, monopoluri, taxe sau sancțiuni disproporționate, dă-i scor 4-6 ("yellow") sau 7-10 ("red"). Lungimea textului și numărul micilor scăpări de redactare nu sunt, în sine, un risc: scorul arată cele mai serioase efecte, oriunde ar fi ele în text.
+OAMENII ÎNTÂI: când o prevedere ia cuiva anume un mandat, un loc de muncă, libertatea, bani, o proprietate sau un drept, spune în cuvinte simple pe cine prinde și ce pierde (de exemplu „primarii și consilierii găsiți deja incompatibili își pierd mandatul la 30 de zile după intrarea legii în vigoare”, nu „încetarea de drept a mandatelor pentru constatări definitive anterioare”). Efectele de felul acesta vin primele în verdictShort, în realityCheck și în keyFindings, înaintea celor de procedură sau de transparență.
+RETROACTIVITATEA: o regulă nouă aplicată unor fapte, constatări, sancțiuni, contracte sau situații de dinainte de intrarea ei în vigoare (Constituția, art. 15 alin. (2)) e un risc serios, chiar dacă pare să rezolve o problemă sau să pună în practică o decizie a Curții Constituționale: spune explicit pe cine prinde și de când.
 ${formRule}
    - articleRef: MAXIMUM 50 caractere
    - proposalContent: MAXIMUM 380 caractere
@@ -232,7 +234,7 @@ ${og ? `${og.extraFields}\n` : ''}  "verdictShort": "1-2 fraze percutante cu ver
   "realityCheck": "Ce face legea în realitate și ce chichițe/efecte secundare are (2-3 fraze)",
   "affectedGroups": ["IMM & Antreprenori", "IT & AI", "Contabili & Fiscalitate", "Angajați & HR", "Șoferi & Auto", "Proprietari & Imobiliare", "Justiție & Drepturi Civile", "Sănătate & Educație", "Agricultură & Mediu", "Toți cetățenii"],
   "keyFindings": [
-    "Descoperire concretă 1 (cu articol dacă există)",
+    "Descoperire concretă 1, cea care lovește cel mai direct și mai greu oameni anume (cu articol dacă există)",
     "Descoperire concretă 2",
     "Descoperire concretă 3"
   ],
@@ -825,7 +827,10 @@ numește formele („${labels[a.key].toLowerCase()}”, „${labels[b.key].toLow
 (tehnică legislativă, renumerotări, diacritice, litere citite greșit la scanare, titlul legii de aprobare) nu contează;
 dacă sunt doar de felul ăsta, direcția e "la_fel".
 2. Pentru fiecare schimbare: un titlu scurt și concret, pentru un cetățean; importanța ("major": true dacă schimbă bani,
-drepturi, obligații, sancțiuni sau pe cine se aplică legea; false pentru termene, proceduri și precizări); citatele
+drepturi, obligații, sancțiuni sau pe cine se aplică legea; false pentru termene, proceduri și precizări); efectul: o
+prevedere care aplică o regulă retroactiv (unor fapte, constatări, sancțiuni sau situații de dinainte de lege) ori ia
+cuiva anume un mandat, un loc de muncă, bani sau un drept e "mai_rau" pentru cei prinși de ea, chiar dacă rezolvă o
+problemă sau pune în practică o decizie a Curții Constituționale; spune în text pe cine prinde; citatele
 exacte, copiate literă cu literă din textele de mai sus, de cel mult 300 de caractere, fără „…” în interior: "before" din
 forma A (un rând cu „-” sau un articol scos) și "after" din forma B (un rând cu „+”, un articol nou sau textul formei B).
 La o prevedere nouă "before" e null, la una scoasă "after" e null.

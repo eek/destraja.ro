@@ -507,7 +507,7 @@ async function mainStale(args) {
 }
 
 // ─── Camera Deputaților ─────────────────────────────────────────────────────────────────────────────────────────
-// node scripts/straja-council.mjs --camera [slug] [--due] [--max=10]
+// node scripts/straja-council.mjs --camera [slug] [--due] [--max=10] [--la-camera]
 // Fără slug, --due alege proiectele fără analiză și neurmărite de la Senat: întâi cele de pe ordinea de zi, apoi cele
 // înregistrate anul acesta, apoi cele aflate acum la Cameră (cele cu raport, apoi celelalte), apoi restul (trimise la
 // Senat, la promulgare, legi, respinse), de la cele mai noi. Fiecare rulare face cel mult --max, ca analizele să se strângă treptat. Proiectele din anii trecuți încă
@@ -623,6 +623,9 @@ async function mainChamber(args) {
     ? [read(slug)].filter(Boolean)
     : index
         .filter((p) => !p.senat && due(p.slug))
+        // --la-camera: doar proiectele încă la Cameră (ordinea de zi, anul acesta, cu raport, la comisii), fără cele
+        // trimise la Senat, promulgate, legi sau respinse (pentru recuperarea proiectelor vechi blocate).
+        .filter((p) => !args.includes('--la-camera') || rank(p) <= 1 + PRIORITY.length)
         .sort((a, b) => rank(a) - rank(b) || b.inregistrat.localeCompare(a.inregistrat))
         .map((p) => read(p.slug))
         .filter((s) => s && !s.senat);

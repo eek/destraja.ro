@@ -128,7 +128,8 @@ export interface AnalysisCorrection {
 
 /** Articole de presă găsite de scripts/straja-news.mjs și verificate pe pagina sursei. */
 export interface BillNews {
-  checkedAt: string;
+  /** Ultima căutare pe web cu cele trei modele; null la proiectele găsite doar din indexul de știri (Camera, legile). */
+  checkedAt: string | null;
   /** Ultima rulare din indexul de știri (straja-news --index), când e mai nouă decât căutarea pe web. */
   indexCheckedAt?: string;
   articles: PressArticle[];

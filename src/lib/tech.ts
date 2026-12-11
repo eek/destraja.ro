@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { getAllBills, getBillExtractedTexts } from './bills';
 import { getCdepSlugs } from './cdep';
+import { getChamberPress } from './camera-press';
 import { countOrganisations } from './positions';
 import { FEATURED_ID } from './site';
 
@@ -68,7 +69,8 @@ export async function getTechFacts() {
     }
   }
 
-  const articles = bills.flatMap((b) => b.news?.articles ?? []);
+  // Presa verificată la ambele camere (la Cameră, din indexul de știri).
+  const articles = [...bills.map((b) => b.news), ...[...(await getChamberPress()).values()].map((p) => p.news)].flatMap((n) => n?.articles ?? []);
   const positions = bills.flatMap((b) => b.positions?.positions ?? []);
 
   let allowlisted: number | null = null;

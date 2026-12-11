@@ -113,7 +113,7 @@ export async function getBillBySlug(slug: string): Promise<EnrichedBill | null> 
   return (await getAllBills()).find((b) => b.slug === slug) ?? null;
 }
 
-function pressSummary(news: BillNews | null): PressSummary {
+export function pressSummary(news: BillNews | null): PressSummary {
   const articles = news?.articles ?? [];
   const dates = articles.flatMap((a) => (a.publishedAt ? [a.publishedAt] : []));
   return { count: articles.length, dates, recent: recentPress(dates), latest: articles[0] ?? null, stances: stanceCounts(articles) };

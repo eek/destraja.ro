@@ -5,7 +5,7 @@ import { ChevronDown, ExternalLink, Newspaper } from 'lucide-react';
 import type { BillNews as News, PressArticle, PressStance, PressSummary } from '@/lib/types';
 import { addDays, countWord, formatDateRo, initialRows } from '@/lib/format';
 import { PRESS_RECENT_DAYS, recentPress } from '@/lib/stats';
-import { SOURCE, STANCE, STANCES, stanceCounts, stanceLine } from '@/lib/press';
+import { SOURCE, STANCE, STANCES, pressCheckedAt, stanceCounts, stanceLine } from '@/lib/press';
 import { trackAttrs } from '@/lib/analytics';
 import { useToday } from '@/lib/useLiveBills';
 import { panel, segCls } from '@/components/ui';
@@ -107,7 +107,7 @@ export default function BillNews({ billId, news, builtOn }: { billId: string; ne
           În presă
           {news.articles.length > 0 && <span className="ml-2.5 text-muted tabular-nums">{news.articles.length}</span>}
         </h2>
-        <p className="text-xs text-muted">Verificat la {formatDateRo([news.checkedAt, news.indexCheckedAt].filter(Boolean).sort().at(-1)!)}</p>
+        <p className="text-xs text-muted">Verificat la {formatDateRo(pressCheckedAt(news))}</p>
       </div>
       {news.articles.length === 0 ? (
         <p className={`${panel} mt-4 flex items-start gap-3 p-5 text-[15px] leading-7 text-body sm:p-6`}>
@@ -160,7 +160,10 @@ export default function BillNews({ billId, news, builtOn }: { billId: string; ne
             )}
           </div>
           <p className="mt-3 text-xs leading-5 text-muted">
-            Articole găsite de Gemini, Claude și ChatGPT și verificate pe site-ul publicației. Poziția față de proiect și tipul sursei le clasifică automat trei
+            {news.checkedAt
+              ? 'Articole găsite de Gemini, Claude și ChatGPT prin căutare pe web și de indexul nostru de știri, apoi verificate pe site-ul publicației.'
+              : 'Articole găsite de indexul nostru de știri, care citește publicațiile pe care le urmărim; ChatGPT confirmă că sunt chiar despre proiect, iar noi verificăm citatul pe site-ul publicației.'}{' '}
+            Poziția față de proiect și tipul sursei le clasifică automat trei
             modele: GLiDE (Fastino) și d1 (Liquid AI), cu greutăți publice, rulate de noi, plus GPT-6 Luna (OpenAI); punem eticheta doar unde cel
             puțin două sunt de acord. Site-urile din afara publicațiilor
             pe care le urmărim apar doar dacă articolul e chiar despre proiect și nu e o simplă preluare. Nu le-am scris noi, iar numărul lor nu

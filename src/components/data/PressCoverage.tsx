@@ -14,7 +14,8 @@ import { useToday } from '@/lib/useLiveBills';
 import { RiskDot, btnSecondary } from '@/components/ui';
 import { PanelTitle } from './PressPanels';
 
-export type CoverageItem = PressArticle & { billId: string; slug: string; plainTitle: string; riskLevel: RiskLevel; checkedAt: string };
+/** `href`: pagina proiectului, la Senat (/legi) sau la Cameră (/camera). */
+export type CoverageItem = PressArticle & { billId: string; href: string; plainTitle: string; riskLevel: RiskLevel; checkedAt: string };
 
 const SHOWN = 8;
 
@@ -29,7 +30,7 @@ function coverageCsv(items: CoverageItem[]) {
       a.billId,
       a.plainTitle,
       RISK[a.riskLevel].label,
-      `${SITE_URL}/legi/${a.slug}`,
+      `${SITE_URL}${a.href}`,
       a.checkedAt.slice(0, 10),
     ]),
   ]);
@@ -42,7 +43,7 @@ export default function PressCoverage({ items, builtOn }: { items: CoverageItem[
   const since = addDays(today, 1 - PRESS_RECENT_DAYS);
   const recent = items.filter((a) => a.publishedAt && a.publishedAt >= since && a.publishedAt <= today).length;
   const outlets = new Set(items.map((a) => a.outlet)).size;
-  const bills = new Set(items.map((a) => a.slug)).size;
+  const bills = new Set(items.map((a) => a.href)).size;
   const first = initialRows(items.length, SHOWN);
   const list = all ? items : items.slice(0, first);
 
@@ -65,7 +66,7 @@ export default function PressCoverage({ items, builtOn }: { items: CoverageItem[
       </div>
       <ol className="mt-4 divide-y divide-line border-y border-line">
         {list.map((a) => (
-          <li key={`${a.slug}|${a.url}`} className="grid gap-x-8 gap-y-2 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
+          <li key={`${a.href}|${a.url}`} className="grid gap-x-8 gap-y-2 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
             <a
               href={a.url}
               target="_blank"
@@ -83,7 +84,7 @@ export default function PressCoverage({ items, builtOn }: { items: CoverageItem[
               <span className="sr-only">(se deschide într-o filă nouă)</span>
             </a>
             <Link
-              href={`/legi/${a.slug}#presa`}
+              href={`${a.href}#presa`}
               {...trackAttrs('bill_open', { bill_id: a.billId, source: 'presa_coverage' })}
               className="group/bill flex min-w-0 items-start gap-2 text-sm text-body"
             >

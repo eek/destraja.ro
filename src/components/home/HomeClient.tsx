@@ -42,7 +42,8 @@ export type HomeCamItem = {
   consult: string | null;
 };
 
-export type HomePress = { url: string; title: string; outlet: string; date: string | null; billId: string; slug: string; plainTitle: string };
+/** `href`: pagina proiectului, la Senat (/legi) sau la Cameră (/camera). */
+export type HomePress = { url: string; title: string; outlet: string; date: string | null; billId: string; href: string; plainTitle: string };
 
 type Cam = {
   total: number;
@@ -498,7 +499,7 @@ export default function HomeClient({
                   </p>
                   <p className="mt-1 text-sm text-muted">
                     Despre{' '}
-                    <Link href={`/legi/${a.slug}`} className={linkCls}>
+                    <Link href={a.href} className={linkCls}>
                       {a.billId}
                     </Link>
                     : {a.plainTitle}

@@ -24,6 +24,7 @@ import { articleText, fetchPage, mapLimit, pageTitle, quoteFound, urlKey } from 
 import { DECISION_MODELS, available, decide, extractArticles } from './lib/decide.mjs';
 import { runModel } from './lib/ai-cli.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
+import { chamberBills } from './lib/news-bills.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NEWS = path.join(ROOT, 'data', 'news');
@@ -125,7 +126,9 @@ async function main() {
     .readdirSync(NEWS)
     .filter((f) => f.endsWith('.json') && (!only || f.includes(only.toLowerCase())))
     .map((f) => path.join(NEWS, f));
-  const bills = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'senat-bills.json'), 'utf8')).map((b) => [b.slug, b]));
+  // Proiectele Senatului și ale Camerei (presa din index le are pe amândouă), pentru numărul și titlul oficial.
+  const senate = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'senat-bills.json'), 'utf8'));
+  const bills = Object.fromEntries([...senate, ...chamberBills(path.join(ROOT, 'data'))].map((b) => [b.slug, b]));
   const docs = new Map();
   const todo = [];
   for (const file of files) {

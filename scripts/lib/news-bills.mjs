@@ -1,0 +1,62 @@
+// Proiectele pentru care citim presa din indexul de știri (scripts/straja-news.mjs --index): pe lângă cele ale Senatului
+// (data/senat-bills.json), proiectele Camerei care au pagina lor cu analiză, inclusiv cele devenite lege. Cele trecute
+// întâi pe la Senat rămân pe pagina lor de la Senat, ca peste tot pe site.
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const readJson = (file, fallback) => {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return fallback;
+  }
+};
+
+/** Un proiect al Camerei în forma folosită la presă: număr, slug, titlu, data înregistrării, numărul de la Senat. */
+export function chamberPressBill(sheet) {
+  return {
+    id: sheet.numar,
+    slug: sheet.slug,
+    officialTitle: sheet.titlu,
+    registered: sheet.inregistrat ?? null,
+    senat: sheet.fisa?.numarSenat ?? null,
+    chamber: true,
+  };
+}
+
+/** Proiectele Camerei cu analiză (data/analyses/<slug>.json), fără cele care au pagina la Senat. */
+export function chamberBills(dataDir) {
+  const dir = path.join(dataDir, 'cdep', 'proiecte');
+  let files;
+  try {
+    files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
+  } catch {
+    return [];
+  }
+  // Lista anului curent și listele anilor trecuți, ca în src/lib/cdep.ts (getCdepIndex).
+  const years = fs.existsSync(path.join(dataDir, 'cdep', 'ani')) ? fs.readdirSync(path.join(dataDir, 'cdep', 'ani')).filter((f) => /^\d{4}\.json$/.test(f)) : [];
+  const rows = [path.join(dataDir, 'cdep', 'index.json'), ...years.map((f) => path.join(dataDir, 'cdep', 'ani', f))].flatMap((p) => readJson(p, { proiecte: [] }).proiecte ?? []);
+  const viaSenate = new Set(rows.filter((r) => r.senat).map((r) => r.slug));
+  const bills = [];
+  for (const f of files) {
+    const slug = f.slice(0, -5);
+    if (viaSenate.has(slug) || !fs.existsSync(path.join(dataDir, 'analyses', f))) continue;
+    const sheet = readJson(path.join(dir, f), null);
+    if (!sheet?.numar || sheet.senat) continue;
+    bills.push(chamberPressBill(sheet));
+  }
+  return bills;
+}
+
+/** Legile publicate, după slugul proiectului (data/mo/legi.json): „plx-530-2026” → „180/2026”. */
+export function lawNumbers(dataDir) {
+  const bills = readJson(path.join(dataDir, 'mo', 'legi.json'), { bills: {} }).bills ?? {};
+  return Object.fromEntries(Object.entries(bills).flatMap(([slug, b]) => (b?.law ? [[slug, b.law]] : [])));
+}
+
+/** Rândul „Număr” din întrebarea pentru model: camera, numărul de la cealaltă cameră și legea, dacă a devenit lege. */
+export function numberLine(bill, law = null) {
+  const where = bill.chamber ? `${bill.id} la Camera Deputaților${bill.senat ? ` (${bill.senat} la Senat)` : ''}` : `${bill.id} (cod Senat ${bill.cod})`;
+  return law ? `${where}; adoptat, a devenit Legea nr. ${law}` : where;
+}

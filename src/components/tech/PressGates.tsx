@@ -36,7 +36,7 @@ function gates(f: TechFacts): Gate[] {
     },
     {
       title: 'E din perioada proiectului?',
-      text: 'Nu mai vechi cu un an decât înregistrarea proiectului la Senat.',
+      text: 'Nu mai vechi cu un an decât înregistrarea proiectului în Parlament.',
       stop: 'articole mai vechi cu peste un an',
     },
     {

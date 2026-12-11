@@ -153,12 +153,15 @@ export function quoteFound(quote, text) {
 /** Regex pentru numărul proiectului scris în text, de exemplu „B563/2026”, „B 563/2026” sau „b563 / 2026”. */
 export function billIdRegex(billId) {
   const [num, year] = billId.split('/');
-  return new RegExp(`\\b${num.replace(/^B/i, 'B\\s?')}\\s?\\/\\s?${year}\\b`, 'i');
+  // Camera: „Pl-x 530/2026” apare și ca „PL-x nr. 530/2026”, „PLx 530/2026” sau „PL x 530/2026”.
+  const head = /^pl-?x\s*/i.test(num) ? num.replace(/^pl-?x\s*/i, 'PL[\\s-]?x\\.?\\s*(?:nr\\.?\\s*)?') : num.replace(/^B/i, 'B\\s?');
+  return new RegExp(`\\b${head}\\s?\\/\\s?${year}\\b`, 'i');
 }
 
 // Numărul proiectului scris în pagină, cu propoziția în care apare.
 export function billSentence(bill, text) {
-  const hit = billIdRegex(bill.id).exec(text);
+  // La proiectele Camerei trecute pe la Senat, presa scrie uneori numărul de la Senat („L464/2026”).
+  const hit = [bill.id, bill.senat].filter(Boolean).map((id) => billIdRegex(id).exec(text)).find(Boolean);
   if (!hit) return null;
   const start = Math.max(text.lastIndexOf('\n', hit.index), text.lastIndexOf('. ', hit.index) + 1, 0);
   const endDot = text.indexOf('. ', hit.index);

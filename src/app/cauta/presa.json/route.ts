@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { PressIndex } from '@/lib/search';
+import { billHref } from '@/lib/pairwise';
 
 // Pentru grupul „Presă” de pe /cauta (src/lib/search.ts): numele publicațiilor și articolele pe care le-am verificat la
 // fiecare proiect (data/news). La un articol găsit de căutare arătăm proiectul despre care e; la o căutare după numărul
@@ -17,9 +18,10 @@ export async function GET() {
       billId: string;
       articles?: { url: string; title: string; domain: string; publishedAt?: string | null }[];
     };
-    if (!news.articles?.length) continue;
-    // Presa se caută doar la proiectele în consultare la Senat.
-    bills[news.slug] = { id: news.billId, href: `/legi/${news.slug}`, articles: news.articles.map((a) => [a.url, a.title, a.domain, a.publishedAt ?? null]) };
+    const href = billHref(news.slug);
+    if (!news.articles?.length || !href) continue;
+    // Senatul (căutare pe web și indexul de știri) și Camera (indexul de știri, la proiectele cu analiză).
+    bills[news.slug] = { id: news.billId, href, articles: news.articles.map((a) => [a.url, a.title, a.domain, a.publishedAt ?? null]) };
   }
   return Response.json({ outlets, bills } satisfies PressIndex);
 }

@@ -50,6 +50,16 @@ export const CHANGELOG: ChangeDay[] = [
           alt: 'Caseta „Ce poți face” de la Pl-x 30/2023: „Blocat la comisii de 3 ani și 10 luni”, mesajul către cele trei comisii care cere raportul și butonul „Cere raportul comisiilor”.',
         },
       },
+      {
+        kind: 'nou',
+        title: '„În presă” și la proiectele de la Cameră',
+        text: 'Până acum, articolele de presă apăreau doar la proiectele Senatului. De azi le găsești și pe paginile proiectelor de la Cameră, inclusiv la cele devenite lege. Indexul nostru de știri citește publicațiile pe care le urmărim, ChatGPT confirmă că articolul e chiar despre proiect, iar noi verificăm citatul pe site-ul publicației. La Pl-x 530/2026, devenit Legea 180/2026 a integrității, sunt articolele despre „amendamentul Fritz”, de la validarea Comisiei Europene în PNRR până la decizia așteptată a Comisiei de la Veneția. Articolele despre proiectele Camerei apar și pe prima pagină, pe pagina de presă și în căutare.',
+        link: { href: '/camera/plx-530-2026#presa', label: 'Vezi la Pl-x 530/2026' },
+        shot: {
+          id: '2026-12-11-presa-camera',
+          alt: 'Secțiunea „În presă” de pe pagina Pl-x 530/2026: cinci articole despre Legea integrității și „amendamentul Fritz”, de la BZI, Evenimentul Zilei, România TV și Știri pe surse.',
+        },
+      },
     ],
   },
   {

@@ -7,6 +7,7 @@ import type { RiskLevel } from '@/lib/types';
 import type { Metadata } from 'next';
 import HomeClient, { type HomeCamItem, type HomePress } from '@/components/home/HomeClient';
 import { getTodayItems } from '@/lib/azi-data';
+import { getChamberPress } from '@/lib/camera-press';
 import { forPage } from '@/lib/azi';
 
 // Titlul și descrierea vin din layout; adresa canonică o punem aici, nu în layout, unde ar moșteni-o toate paginile.
@@ -45,7 +46,12 @@ export default async function HomePage() {
   for (const p of rated) counts[p.level] += 1;
   const worse = rated.filter((p) => p.change === 'mai_riscant').sort(byScore);
 
-  const press: HomePress[] = full
+  // Presa de la ambele camere: la Cameră, proiectele cu analiză, inclusiv legile ieșite din ele (src/lib/camera-press.ts).
+  const pressSources = [
+    ...full.map((b) => ({ id: b.id, href: `/legi/${b.slug}`, plainTitle: b.analysis.consensus.plainTitle, news: b.news })),
+    ...(await getChamberPress()).values(),
+  ];
+  const press: HomePress[] = pressSources
     .flatMap((b) =>
       (b.news?.articles ?? []).map((a) => ({
         url: a.url,
@@ -53,8 +59,8 @@ export default async function HomePage() {
         outlet: a.outlet,
         date: a.publishedAt,
         billId: b.id,
-        slug: b.slug,
-        plainTitle: b.analysis.consensus.plainTitle,
+        href: b.href,
+        plainTitle: b.plainTitle,
       })),
     )
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));

@@ -4,6 +4,7 @@
 // Monitorul Oficial (data/mo/legi.json). Doar proiectele cu analiză: fiecare rând are riscul lui.
 import type { BillAnalysis, EnrichedBill } from './types';
 import { getAllBills } from './bills';
+import { getChamberPress } from './camera-press';
 import { getCdepAnalysis, getCdepBill, getCdepIndex, type CdepBill, type CdepRow } from './cdep';
 import { STAGES } from './cdep-text';
 import { resolveStatus } from './bill-status';
@@ -161,7 +162,7 @@ function senateItem(b: EnrichedBill, law: MoLaw | undefined, since: string, rece
   };
 }
 
-function chamberItem(row: CdepRow, bill: CdepBill, a: BillAnalysis, law: MoLaw | undefined, since: string, today: string): AziItem {
+function chamberItem(row: CdepRow, bill: CdepBill, a: BillAnalysis, law: MoLaw | undefined, since: string, recentSince: string, today: string, pressDates: string[]): AziItem {
   const c = a.consensus;
   const rows = bill.fisa.timeline.map((t) => ({ date: iso(t.data), action: t.actiune }));
   const stage = resolveStatus({ ...bill, stadiu: row.stadiu }, today).stage;
@@ -183,9 +184,10 @@ function chamberItem(row: CdepRow, bill: CdepBill, a: BillAnalysis, law: MoLaw |
       ...analysisEvents(a, row.inregistrat, since, `Înregistrat la Cameră pe ${longDay(row.inregistrat)}`),
       ...steps(rows, chamberStep, since),
       ...moEvent(law, since),
+      ...pressEvent(pressDates, recentSince),
     ],
     deadlines,
-    attention: { press: 0, positions: 0, opinions: 0 },
+    attention: { press: pressDates.filter((d) => d >= recentSince).length, positions: 0, opinions: 0 },
   };
 }
 
@@ -198,13 +200,14 @@ const shift = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + 
 export async function getTodayItems(today = todayISO()): Promise<AziItem[]> {
   const since = shift(today, -KEEP_DAYS);
   const recentSince = shift(today, -RECENT_DAYS);
-  const [senate, index, mo] = await Promise.all([getAllBills(), getCdepIndex(), getMoLaws()]);
+  const [senate, index, mo, chamberPress] = await Promise.all([getAllBills(), getCdepIndex(), getMoLaws(), getChamberPress()]);
   const items = senate.map((b) => senateItem(b, mo?.bills[b.slug], since, recentSince));
   for (const row of index?.proiecte ?? []) {
     if (row.senat) continue;
     const [bill, a] = await Promise.all([getCdepBill(row.slug), getCdepAnalysis(row.slug)]);
     if (!bill || bill.senat || !a) continue;
-    items.push(chamberItem(row, bill, a, mo?.bills[row.slug], since, today));
+    const pressDates = (chamberPress.get(row.slug)?.news.articles ?? []).flatMap((x) => (x.publishedAt ? [x.publishedAt.slice(0, 10)] : []));
+    items.push(chamberItem(row, bill, a, mo?.bills[row.slug], since, recentSince, today, pressDates));
   }
   // Fără nimic recent și fără un termen deschis, proiectul nu are ce căuta în listă.
   return items.filter((i) => i.events.length > 0 || i.deadlines.some((d) => d.date >= today));

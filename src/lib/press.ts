@@ -91,3 +91,7 @@ export function stanceLine(counts: Record<PressStance, number>): string {
     .map((s) => `${counts[s]} ${counts[s] === 1 ? STANCE[s].one : STANCE[s].many}`)
     .join(', ');
 }
+
+/** Ultima verificare a presei unui proiect: căutarea pe web sau, mai nouă, rularea indexului de știri. */
+export const pressCheckedAt = (news: { checkedAt: string | null; indexCheckedAt?: string }): string =>
+  [news.checkedAt, news.indexCheckedAt].filter((d): d is string => Boolean(d)).sort().at(-1) ?? '';

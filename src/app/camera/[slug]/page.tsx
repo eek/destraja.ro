@@ -68,6 +68,8 @@ import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
 import { getVerifiedBillNotices, pdfHref, plainNote } from '@/lib/trimiteri';
 import BillLintNotice from '@/components/trimiteri/BillLintNotice';
+import BillNews, { PressLink } from '@/components/bills/BillNews';
+import { getBillNews, pressSummary } from '@/lib/bills';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -112,6 +114,8 @@ export default async function CameraBillPage({ params }: PageProps) {
     getCommitteeAvize(slug),
     getVerifiedBillNotices(`/camera/${slug}`),
   ]);
+  // Presa din indexul de știri (scripts/straja-news.mjs --index), la proiectele cu analiză, ca la Senat.
+  const news = analysis ? await getBillNews(slug) : null;
   const mpPages = amendments || votes ? await getMpPageSlugs() : new Set<string>();
   const otherChamber = await nonCanonicalPair(`/camera/${slug}`);
   // Copiile noastre ale PDF-urilor de pe cdep.ro (data/documente/manifest.jsonl, servite din R2 la /documente/…).
@@ -288,9 +292,10 @@ export default async function CameraBillPage({ params }: PageProps) {
               </p>
             )}
             {c && <p className="mt-4 text-sm leading-6 text-muted">Titlul oficial: {bill.titlu}</p>}
-            {related.length > 0 && (
-              <div className="mt-2">
-                <RelatedActsLink count={relatedCount(related)} acts={related.length} />
+            {(related.length > 0 || news) && (
+              <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                {news && <PressLink press={pressSummary(news)} builtOn={builtOn} />}
+                {related.length > 0 && <RelatedActsLink count={relatedCount(related)} acts={related.length} />}
               </div>
             )}
             {f.obiect && (
@@ -464,6 +469,12 @@ export default async function CameraBillPage({ params }: PageProps) {
               </p>
             )}
           </section>
+        )}
+
+        {news && (
+          <div className="mt-12">
+            <BillNews billId={bill.numar} news={news} builtOn={builtOn} />
+          </div>
         )}
 
         <RelatedActs acts={related} />

@@ -164,7 +164,7 @@ async function readPage(slug, pdfPath, page, boxes, rows, open, all) {
   fs.writeFileSync(image, png);
   calls++;
   try {
-    const res = await runModel('agy', promptFor(image, rows, open, all), { mode: 'vision', agyModel: VISION_MODEL, timeoutMs: 180_000, label: `semnaturi-${slug}-p${page}` });
+    const res = await runModel('agy', promptFor(image, rows, open, all), { mode: 'vision', agyModel: VISION_MODEL, label: `semnaturi-${slug}-p${page}` });
     if (res.status !== 'ok') {
       console.log(`  ⚠️ ${slug} p. ${page}: ${res.error}`);
       return null;

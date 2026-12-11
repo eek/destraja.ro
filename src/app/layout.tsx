@@ -4,7 +4,6 @@ import SiteHeader from '@/components/site/SiteHeader';
 import SiteFooter from '@/components/site/SiteFooter';
 import CookieNotice from '@/components/site/CookieNotice';
 import AnalyticsBoot from '@/components/site/AnalyticsBoot';
-import { getDataSyncedAt } from '@/lib/bills';
 import { CONTENT_LICENSE, SITE_URL } from '@/lib/site';
 import { THEME_BOOT_SCRIPT } from '@/lib/theme';
 import './globals.css';
@@ -51,7 +50,6 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const syncedAt = await getDataSyncedAt();
   return (
     <html lang="ro" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
@@ -70,7 +68,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <main id="continut" className="flex-1">
           {children}
         </main>
-        <SiteFooter syncedAt={syncedAt} />
+        <SiteFooter />
         <CookieNotice />
         <AnalyticsBoot />
       </body>

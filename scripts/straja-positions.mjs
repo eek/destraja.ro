@@ -154,7 +154,7 @@ Care dintre ele e lista organizațiilor sau persoanelor care au SEMNAT documentu
 <<<DOCUMENT
 ${shown.slice(0, 6000)}
 DOCUMENT>>>`;
-  const res = await runModel('claude', prompt, { timeoutMs: 120000 });
+  const res = await runModel('claude', prompt, {});
   const n = res.status === 'ok' ? Number(res.data?.list) : NaN;
   const run = Number.isInteger(n) ? runs[n - 1] : null;
   if (!run) return null;
@@ -472,7 +472,7 @@ async function checkBill(bill, { manual = null } = {}) {
   else {
     const prompt = buildPrompt(bill, previous?.positions ?? []);
     // Gemini caută încet (până la ~7 minute pe proiect), de aceea limita e generoasă.
-    const results = await Promise.all(MODELS.map((m) => runModel(m, prompt, { mode: 'web', timeoutMs: 600000 })));
+    const results = await Promise.all(MODELS.map((m) => runModel(m, prompt, { mode: 'web'})));
     durations = Object.fromEntries(results.map((r) => [r.model, Math.round(r.durationMs / 1000)]));
     ({ candidates, models } = candidatesFrom(results));
   }

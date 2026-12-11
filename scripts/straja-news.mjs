@@ -229,7 +229,7 @@ async function indexResults(bill, cands) {
     .filter(({ page }) => !page.error)
     .map(({ c, page }) => ({ key: urlKey(c.url), url: page.finalUrl, title: pageTitle(page.html) || c.title, outlet: c.outlet || c.domain, text: pageText(page.html).slice(0, INDEX_TEXT) }));
   if (!items.length) return [{ model: 'index', status: 'ok', data: { articles: [] }, durationMs: 0, fate }];
-  const r = await runModel('codex', indexPrompt(bill, items), { mode: 'offline', timeoutMs: 600000, label: `presa-index ${bill.id}` });
+  const r = await runModel('codex', indexPrompt(bill, items), { mode: 'offline', label: `presa-index ${bill.id}` });
   if (r.status !== 'ok') return [{ ...r, model: 'index' }];
   const answers = Array.isArray(r.data?.articles) ? r.data.articles : [];
   const articles = [];
@@ -248,7 +248,7 @@ async function indexResults(bill, cands) {
 
 async function checkBill(bill, cands = null) {
   // Gemini caută încet (până la ~7 minute pe proiect), de aceea limita e generoasă.
-  const results = cands ? await indexResults(bill, cands) : await Promise.all(MODELS.map((m) => runModel(m, buildPrompt(bill), { mode: 'web', timeoutMs: 600000 })));
+  const results = cands ? await indexResults(bill, cands) : await Promise.all(MODELS.map((m) => runModel(m, buildPrompt(bill), { mode: 'web'})));
   const durations = Object.fromEntries(results.map((r) => [r.model, Math.round(r.durationMs / 1000)]));
 
   const models = {};

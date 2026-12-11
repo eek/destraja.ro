@@ -1,4 +1,4 @@
-import { ImageResponse } from 'next/og';
+import { ogImage } from '@/og/cache';
 import { getAllBillsLite } from '@/lib/bills';
 import { getCdepSigned } from '@/lib/cdep';
 import { computeMpStats, type MpStat } from '@/lib/stats';
@@ -58,7 +58,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const [list, signed, fonts, logo] = await Promise.all([getMps(), getSignedByMp(), ogFonts(), logoSrc()]);
   const mp = list.find((m) => m.slug === slug);
-  if (!mp) return new ImageResponse(<div style={{ width: '100%', height: '100%', background: OG.bg }} />, { ...size, fonts });
+  if (!mp) return ogImage(<div style={{ width: '100%', height: '100%', background: OG.bg }} />, { ...size, fonts });
 
   const role = ROLE[mp.role] ?? mp.role;
   // Ca pe pagină: cifrele din cap numără proiectele analizate; lista „Toate proiectele semnate” le are pe toate.
@@ -71,7 +71,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const nameSize = oneLine >= 50 ? Math.min(64, oneLine) : 54;
   const word = (n: number, one: string, more: string) => countWord(n, one, more).replace(/^\d+ (de )?/, '');
 
-  return new ImageResponse(
+  return ogImage(
     (
       <Frame logo={logo} kicker={[role, mp.party].filter(Boolean).join(' · ')} url={`destraja.ro/parlamentari/${mp.slug}`}>
         <div style={{ display: 'flex', width: '100%', gap: 48, marginTop: 30, marginBottom: 26 }}>

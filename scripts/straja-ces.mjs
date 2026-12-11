@@ -115,7 +115,7 @@ for (const bill of bills) {
   let reasons = [];
   let model = null;
   for (const m of MODELS) {
-    const res = await runModel(m, prompt(text), { timeoutMs: 240000 });
+    const res = await runModel(m, prompt(text), {});
     if (res.status !== 'ok') {
       console.warn(`${bill.id}: ${m} a eșuat (${res.error})`);
       continue;

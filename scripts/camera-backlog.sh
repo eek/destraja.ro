@@ -7,6 +7,8 @@
 # .cache/claims/camera împiedică dublurile, între ele și cu rularea zilnică.
 #   - în zilele lucrătoare 07:45–09:15 nu pornește loturi (Mac-ul e offline pe drum, 08:10–09:10);
 #   - cât rulează zilnicul (ops/daily.lock cu un proces viu) merge un singur proces, ca să nu-i ia ritmul cdep.ro;
+#   - cât construiește și publică zilnicul (ops/build.lock cu un proces viu) nu pornește niciun lot: OCR-ul încetinea
+#     build-ul (437 s pe 11 decembrie 2026, față de ~250 s); loturile începute își termină treaba;
 #   - la limita ChatGPT așteaptă o oră și reia; după 3 loturi la rând cu erori, 30 de minute; nu iese la erori;
 #   - un proces se oprește când nu mai găsește nimic de analizat.
 # Pornire: nohup zsh scripts/camera-backlog.sh < /dev/null > /dev/null 2>&1 &     Jurnal: ops/logs/camera-backlog.log
@@ -26,11 +28,15 @@ commute() {
 daily_running() {
   [ -f ops/daily.lock ] && kill -0 $(cat ops/daily.lock 2>/dev/null) 2>/dev/null
 }
+building() {
+  [ -f ops/build.lock ] && kill -0 $(cat ops/build.lock 2>/dev/null) 2>/dev/null
+}
 
 worker() {
   local id=$1 fails=0 out code
   while true; do
     if commute; then sleep 300; continue; fi
+    if building; then sleep 60; continue; fi
     if [ $id -gt 1 ] && daily_running; then sleep 300; continue; fi
     out=$(COUNCIL_MODELS=codex node scripts/straja-council.mjs --camera --due --la-camera --max=$LOT < /dev/null 2>&1)
     code=$?

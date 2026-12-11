@@ -1,4 +1,4 @@
-import { ImageResponse } from 'next/og';
+import { ogImage } from '@/og/cache';
 import { getBillVersions, getCdepAnalysis, getCdepBill, getCdepSlugs } from '@/lib/cdep';
 import { dayDiff, shortCommittee } from '@/lib/cdep-text';
 import { resolveStatus } from '@/lib/bill-status';
@@ -19,7 +19,7 @@ export async function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const [bill, analysis, versions, fonts, logo] = await Promise.all([getCdepBill(slug), getCdepAnalysis(slug), getBillVersions(slug), ogFonts(), logoSrc()]);
-  if (!bill) return new ImageResponse(<div style={{ width: '100%', height: '100%', background: OG.bg }} />, { ...size, fonts });
+  if (!bill) return ogImage(<div style={{ width: '100%', height: '100%', background: OG.bg }} />, { ...size, fonts });
 
   const c = analysis?.consensus;
   const tone = c ? OG.risk[c.riskLevel] : null;
@@ -31,7 +31,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const open = deadline && dayDiff(deadline, todayISO()) >= 0;
   const committee = bill.fisa.comisii?.raport[0]?.nume;
 
-  return new ImageResponse(
+  return ogImage(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: OG.bg, fontFamily: 'Sans' }}>
         <div style={{ height: 14, background: tone?.bar ?? OG.brand }} />

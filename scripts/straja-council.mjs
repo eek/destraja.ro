@@ -255,17 +255,15 @@ const NO_TOOLS_RETRY = `
 NOTĂ: în această sesiune nu ai unelte, internet sau fișiere. Nu anunța ce urmează să verifici: răspunde acum, direct, cu obiectul JSON complet, pe baza textului de mai sus și a ce știi deja.`;
 
 // Același apel izolat ca în restul scripturilor (scripts/lib/ai-cli.mjs): fără unelte, într-un director gol,
-// fără variabilele din .env. Proiectele lungi pot cere câteva minute. Limita prinde doar procesele blocate: un model
-// oprit la jumătatea răspunsului pierde ce a consumat din cotă, iar o limită strânsă (7 minute până pe 4 noiembrie)
-// tăia și răspunsuri lente, dar bune. Un răspuns fără scor sau un JSON stricat se mai încearcă o dată; un timeout nu.
-const MODEL_TIMEOUT_MS = 30 * 60_000;
+// fără variabilele din .env. Proiectele lungi pot cere câteva minute; apelul nu are limită de timp (un model oprit la
+// jumătatea răspunsului pierde ce a consumat din cotă). Un răspuns fără scor sau un JSON stricat se mai încearcă o dată.
 // Limita de utilizare a unui cont, cum o spune runModel (scripts/lib/ai-cli.mjs): a doua încercare ar primi același răspuns.
 const QUOTA = /limită de utilizare|usage limit|weekly limit|session limit|hour limit|rate limit|quota/i;
 // Codul de ieșire al unui pas oprit de limita de utilizare, ca rularea zilnică să spună asta, nu „a eșuat”.
 const QUOTA_EXIT = 3;
 
 async function runSingleAi(modelKey, prompt, label, retry = true, marker = null) {
-  const res = await runModel(modelKey, prompt, { mode: 'offline', timeoutMs: MODEL_TIMEOUT_MS, label });
+  const res = await runModel(modelKey, prompt, { mode: 'offline', label });
   const scored = res.status === 'ok' && Number.isFinite(res.data?.riskScore);
   // reachedEnd: modelul a copiat codul de la finalul textului, deci finalul a ajuns la el.
   const reachedEnd = marker ? String(res.data?.sourceEndMarker ?? '').includes(marker) : undefined;
@@ -856,7 +854,7 @@ Returnează EXCLUSIV un obiect JSON valid:
   }
 }
 În "changes" pune 2-6 schimbări, cele mai importante întâi; o listă goală doar dacă nu s-a schimbat nimic de fond.`;
-  const res = await runModel('claude', prompt, { mode: 'offline', timeoutMs: MODEL_TIMEOUT_MS, label: `${bill.id} ${a.key}→${b.key}` });
+  const res = await runModel('claude', prompt, { mode: 'offline', label: `${bill.id} ${a.key}→${b.key}` });
   if (res.status !== 'ok') throw new Error(`comparația ${a.key}→${b.key}: ${res.error}`);
   const d = res.data;
   const direction = ['mai_riscant', 'mai_putin_riscant', 'la_fel'].includes(d.direction) ? d.direction : 'la_fel';

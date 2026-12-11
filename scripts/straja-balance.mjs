@@ -4,7 +4,7 @@
 // primele trei din fiecare și restul la cerere.
 //
 //   node scripts/straja-balance.mjs [slug…] [--risc=red|yellow|green|toate] [--model=agy|codex|claude] [--paralel=4]
-//                                   [--paralel-zilnic=2] [--limita=SECUNDE] [--max=N] [--asteapta-limita] [--force] [--iesire=DOSAR]
+//                                   [--paralel-zilnic=2] [--max=N] [--asteapta-limita] [--force] [--iesire=DOSAR]
 //
 // Fără slug-uri: proiectele de la Senat și de la Cameră cu nivelul cerut (implicit risc ridicat), fără rezultat la zi,
 // cele cu risc ridicat întâi. Rezultatul: data/analyses/balance/<slug>.json. Se refac doar cele al căror text, scor sau
@@ -51,8 +51,6 @@ const level = opt('risc', 'red');
 const model = opt('model', 'agy');
 const parallel = Number(opt('paralel', 4));
 const dailyParallel = opt('paralel-zilnic') ? Number(opt('paralel-zilnic')) : null;
-// Fără limită de timp, implicit: proiectele lungi au liste lungi și ar fi păcat să tăiem un răspuns aproape gata.
-const limit = Number(opt('limita', 24 * 3600)) * 1000;
 const force = args.includes('--force');
 const waitOnQuota = args.includes('--asteapta-limita');
 // Cel mult atâtea proiecte într-o rulare (rularea zilnică); restul rămân pentru data viitoare.
@@ -253,7 +251,7 @@ class QuotaError extends Error {}
 let agyOut = false;
 
 async function ask(b) {
-  const run = (m) => runModel(m, prompt(b), { mode: 'offline', timeoutMs: limit, label: `bine-rau ${b.id}` });
+  const run = (m) => runModel(m, prompt(b), { mode: 'offline', label: `bine-rau ${b.id}` });
   let used = model === 'agy' && agyOut ? 'codex' : model;
   let res = await run(used);
   if (res.status !== 'ok' && used === 'agy' && QUOTA.test(res.error)) {

@@ -320,7 +320,7 @@ async function main() {
     stats.checked++;
     let res;
     try {
-      res = (await runModel('agy', prompt, { mode: 'vision', timeoutMs: 300_000, label: `trimiteri-proiect-${f.id}` })).data;
+      res = (await runModel('agy', prompt, { mode: 'vision', label: `trimiteri-proiect-${f.id}` })).data;
     } catch (err) {
       console.log(`  ${q.natural_key}: ${err.message}`);
       stats.errors++;

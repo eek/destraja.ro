@@ -65,7 +65,7 @@ if (dryRun) process.exit(0);
 
 for (let i = 0; i < todo.length; i += BATCH) {
   const batch = todo.slice(i, i + BATCH);
-  const res = await runModel('agy', prompt(batch), { mode: 'offline', timeoutMs: 15 * 60_000, label: `jurnal ${batch[0].date}` });
+  const res = await runModel('agy', prompt(batch), { mode: 'offline', label: `jurnal ${batch[0].date}` });
   if (res.status !== 'ok') {
     console.log(`   ⚠️ ${batch[0].date}…${batch.at(-1).date}: ${res.error}; rămân pentru rularea următoare`);
     continue;

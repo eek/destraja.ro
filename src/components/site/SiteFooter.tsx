@@ -2,12 +2,12 @@ import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { ALERTS_LIVE, CONTENT_LICENSE, MODELS, SENAT_URL, SOURCE_URL } from '@/lib/site';
-import { formatDateRo } from '@/lib/format';
 import { ThemeSelect } from './ThemeControls';
+import SyncedAt from './SyncedAt';
 
 const linkCls = 'text-body transition-colors hover:text-ink hover:underline';
 
-export default function SiteFooter({ syncedAt }: { syncedAt: string | null }) {
+export default function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-line bg-surface">
       <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-4 py-12 sm:px-8 lg:grid-cols-12 lg:px-10">
@@ -31,7 +31,7 @@ export default function SiteFooter({ syncedAt }: { syncedAt: string | null }) {
             </a>
             .
           </p>
-          {syncedAt && <p className="mt-3 text-xs text-muted">Date preluate de pe senat.ro și cdep.ro la {formatDateRo(syncedAt)}.</p>}
+          <SyncedAt />
           {/* Alt proiect open source al autorului. Fără noreferrer, ca acolo să se vadă că vizitatorii vin de aici. */}
           <p className="mt-6 max-w-sm text-sm leading-6 text-muted">
             Alt proiect open source al autorului:{' '}

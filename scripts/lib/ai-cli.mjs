@@ -230,7 +230,7 @@ function looksComplete(answer) {
   }
 }
 
-function run(cmd, argv, stdin, timeoutMs, { parse, live, model, vm } = {}) {
+function run(cmd, argv, stdin, { parse, live, model, vm } = {}) {
   fs.mkdirSync(SANDBOX_DIR, { recursive: true });
   const out = live ? fs.createWriteStream(live, { flags: 'a' }) : null;
   let pending = '';
@@ -251,8 +251,9 @@ function run(cmd, argv, stdin, timeoutMs, { parse, live, model, vm } = {}) {
     if (r.final != null) final = r.final;
   };
   return new Promise((resolve, reject) => {
-    // Grup de procese propriu: la expirare oprim și procesele pornite de CLI, nu doar CLI-ul. Pe VM, procesul local e
-    // ssh-ul; ai-run.mjs oprește CLI-ul de acolo la limita lui de timp sau când ssh-ul se închide.
+    // Grup de procese propriu: când îl oprim (răspuns întreg, dar CLI-ul nu se închide), oprim și procesele pornite de
+    // CLI, nu doar CLI-ul. Pe VM, procesul local e ssh-ul; ai-run.mjs oprește CLI-ul de acolo când ssh-ul se închide.
+    // Apelul nu are limită de timp: un model lent se așteaptă (instrucțiunile proiectului), nu se taie.
     const child = vm
       ? spawn('ssh', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', '-o', 'ServerAliveInterval=30', '-J', vm, VM_HOST, 'node destraja-ai/ai-run.mjs'], {
           cwd: SANDBOX_DIR,
@@ -272,7 +273,7 @@ function run(cmd, argv, stdin, timeoutMs, { parse, live, model, vm } = {}) {
     let stderr = '';
     let done = false;
     // agy scrie uneori tot răspunsul și apoi nu se mai închide (nici evenimentul final nu vine). Dacă răspunsul e întreg și
-    // nu mai vine nimic un minut, îl luăm și oprim procesul; altfel limita de timp ar arunca un răspuns bun.
+    // nu mai vine nimic un minut, îl luăm și oprim procesul; altfel am aștepta un proces care nu se mai termină.
     let idle = null;
     const settleIfComplete = () => {
       clearTimeout(idle);
@@ -281,7 +282,6 @@ function run(cmd, argv, stdin, timeoutMs, { parse, live, model, vm } = {}) {
         const answer = final ?? text;
         if (done || !looksComplete(answer)) return;
         done = true;
-        clearTimeout(timer);
         out?.write('\n[răspuns întreg, procesul nu s-a închis singur: îl opresc]\n');
         out?.end();
         killGroup('SIGTERM');
@@ -290,14 +290,6 @@ function run(cmd, argv, stdin, timeoutMs, { parse, live, model, vm } = {}) {
       }, IDLE_MS);
       idle.unref();
     };
-    // agy ignoră SIGTERM și rămânea viu ore întregi după expirare, ocupând modelul: după 5 secunde îl oprim forțat.
-    const timer = setTimeout(() => {
-      if (done) return;
-      done = true;
-      killGroup('SIGTERM');
-      setTimeout(() => killGroup('SIGKILL'), 5000).unref();
-      reject(new Error(`timeout după ${Math.round(timeoutMs / 1000)}s`));
-    }, timeoutMs);
     child.stdout.on('data', (c) => {
       stdout += c;
       if (!parse) return;
@@ -314,14 +306,12 @@ function run(cmd, argv, stdin, timeoutMs, { parse, live, model, vm } = {}) {
       out?.write(c);
     });
     child.on('error', (err) => {
-      clearTimeout(timer);
       clearTimeout(idle);
       if (done) return;
       done = true;
       reject(err);
     });
     child.on('close', (code) => {
-      clearTimeout(timer);
       clearTimeout(idle);
       if (done) return;
       done = true;
@@ -337,7 +327,7 @@ function run(cmd, argv, stdin, timeoutMs, { parse, live, model, vm } = {}) {
       } else resolve({ stdout: answer, raw: stdout, stderr, code });
     });
     child.stdin.on('error', () => {});
-    if (vm) child.stdin.write(`${JSON.stringify({ model, argv, timeoutMs, codexConfig: model === 'codex' ? CODEX_CONFIG : undefined })}\n`);
+    if (vm) child.stdin.write(`${JSON.stringify({ model, argv, timeoutMs: 0, codexConfig: model === 'codex' ? CODEX_CONFIG : undefined })}\n`);
     if (stdin) child.stdin.write(stdin);
     child.stdin.end();
   });
@@ -409,12 +399,12 @@ export function agyParts(prompt) {
 // text: true întoarce răspunsul ca text (de exemplu o pagină HTML), fără să caute JSON în el.
 // mode: 'vision' (doar agy) lasă modelul să deschidă imaginile din SANDBOX_DIR și rulează mereu aici, unde sunt imaginile.
 // agyModel: alt model Gemini pentru apelul acesta (de exemplu gemini-4-hydrogen-low), ca codexModel pentru GPT.
-export async function runModel(model, prompt, { mode = 'offline', timeoutMs = 300000, codexModel, agyModel, label, text = false } = {}) {
+export async function runModel(model, prompt, { mode = 'offline', codexModel, agyModel, label, text = false } = {}) {
   // Gemini oprit de mână: cu .cache/agy-paused, agy se poartă ca la limita de cotă, fără niciun apel.
   if (model === 'agy' && fs.existsSync(path.join(ROOT_DIR, '.cache', 'agy-paused'))) throw new Error('agy: quota oprită de mână (.cache/agy-paused)');
   const start = Date.now();
   const live = liveFile(model, label);
-  fs.writeFileSync(live, `# ${model} · ${label ?? path.basename(process.argv[1] ?? '', '.mjs')} · ${new Date(start).toLocaleTimeString('ro-RO')} · limită ${Math.round(timeoutMs / 1000)}s · prompt ${prompt.length} caractere\n`);
+  fs.writeFileSync(live, `# ${model} · ${label ?? path.basename(process.argv[1] ?? '', '.mjs')} · ${new Date(start).toLocaleTimeString('ro-RO')} · fără limită de timp · prompt ${prompt.length} caractere\n`);
   const finish = (status) => fs.appendFileSync(live, `\n# gata: ${status} în ${Math.round((Date.now() - start) / 1000)}s\n`);
   try {
     const argv = args(model, mode, codexModel, agyModel);
@@ -424,12 +414,12 @@ export async function runModel(model, prompt, { mode = 'offline', timeoutMs = 30
     if (parts) fs.appendFileSync(live, `# agy: promptul pleacă în ${parts.length} părți\n`);
     const call = (vm) => {
       const stream = { parse: STREAM[model], live, model, vm };
-      const agyArgs = [...argv, ...(vm ? [] : ['--log-file', live.replace(/\.log$/, '.agy.txt')]), '--print-timeout', `${Math.round(timeoutMs / 1000)}s`];
+      const agyArgs = [...argv, ...(vm ? [] : ['--log-file', live.replace(/\.log$/, '.agy.txt')]), '--print-timeout', '0'];
       return model === 'agy'
         ? parts
-          ? run(BINS.agy, [...agyArgs, '--input-format', 'stream-json', '-p', ''], `${parts.join('\n')}\n`, timeoutMs + 15000, stream)
-          : run(BINS.agy, [...agyArgs, '-p', prompt], null, timeoutMs + 15000, stream)
-        : run(BINS[model], argv, prompt, timeoutMs, stream);
+          ? run(BINS.agy, [...agyArgs, '--input-format', 'stream-json', '-p', ''], `${parts.join('\n')}\n`, stream)
+          : run(BINS.agy, [...agyArgs, '-p', prompt], null, stream)
+        : run(BINS[model], argv, prompt, stream);
     };
     const vm = mode === 'vision' ? null : vmJump();
     let res;

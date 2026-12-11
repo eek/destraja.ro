@@ -68,7 +68,9 @@ function start(req) {
     killGroup('SIGTERM');
     setTimeout(() => killGroup('SIGKILL'), 5000).unref();
   };
-  const timer = setTimeout(stop, Number(req.timeoutMs || 600_000) + 30_000);
+  // Fără limită de timp când Mac-ul nu cere una (timeoutMs 0, de la 11 decembrie 2026): un model lent se așteaptă.
+  // CLI-ul se oprește când ssh-ul se închide (semnul de viață de mai jos).
+  const timer = Number(req.timeoutMs) > 0 ? setTimeout(stop, Number(req.timeoutMs) + 30_000) : null;
   // Semn de viață: un rând gol pe stderr la 20 de secunde. Când ssh-ul s-a închis, scrierea eșuează și oprim CLI-ul.
   const beat = setInterval(() => {
     try {

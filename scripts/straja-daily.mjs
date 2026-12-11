@@ -436,6 +436,11 @@ async function main() {
     if (!(await waitForNetwork())) fail('rețeaua n-a răspuns la pornire');
     await announceStart();
 
+    // Modelele analizelor: o retragere anunțată sau un model dispărut ajunge în rezumat și ca notificare pe Mac
+    // (scripts/check-models.mjs), ca înlocuitorul să fie re-testat înainte. Câteva secunde; nu oprește rularea.
+    const models = await step('Modele', 'node', ['scripts/check-models.mjs', '--notify'], { timeoutMs: 300_000 });
+    for (const m of models.tail.matchAll(/⚠️\s+(.+)/g)) summary.push(`modele: ${m[1].trim()}`);
+
     // Datele rămase necomise la o rulare trecută (1Password blocat) se comit întâi, cu ziua lor, ca să nu se amestece
     // cu cele de azi. Dacă nici acum nu merge, intră în commit-ul de la sfârșit.
     const left = fs.existsSync(COMMIT_PENDING) ? fs.readFileSync(COMMIT_PENDING, 'utf8').trim() : '';

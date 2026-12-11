@@ -33,7 +33,8 @@ import { Container, PartyTag, RiskChip, btnPrimary, linkCls, panel } from '@/com
 import OtherChamberPage from '@/components/bills/OtherChamberPage';
 import { canonicalPath, nonCanonicalPair } from '@/lib/cross-chamber';
 import { RouteSteps, type RouteStep } from '@/components/bills/BillRoute';
-import WriteCommittee from '@/components/camera/WriteCommittee';
+import WhatYouCanDo from '@/components/camera/WhatYouCanDo';
+import { cameraAction } from '@/lib/camera-action';
 import BillVersions from '@/components/camera/BillVersions';
 import { ChangedDocs, CopyLink } from '@/components/bills/DocumentCopies';
 import { getDocumentCopies } from '@/lib/documente';
@@ -65,7 +66,7 @@ import Cited from '@/components/cite/Cited';
 import ShareBill, { ShareBillButtons } from '@/components/bills/ShareBill';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
-import { getVerifiedBillNotices } from '@/lib/trimiteri';
+import { getVerifiedBillNotices, pdfHref, plainNote } from '@/lib/trimiteri';
 import BillLintNotice from '@/components/trimiteri/BillLintNotice';
 
 interface PageProps {
@@ -192,19 +193,32 @@ export default async function CameraBillPage({ params }: PageProps) {
   const partyEntries = Object.entries(byParty).sort((a, b) => b[1] - a[1]);
 
   const report = f.comisii?.raport ?? [];
-  const to = report.map((r) => committees[r.idc]?.email).filter((e): e is string => Boolean(e));
   const deadline = f.comisii?.termenAmendamente ?? null;
   const daysLeft = deadline ? dayDiff(deadline, builtOn) : null;
   const form = c?.senatForm;
-  const body = [
-    'Stimate doamne și domni membri ai comisiei,',
-    `Vă scriu în legătură cu ${bill.numar}, „${bill.titlu}”.`,
-    form?.proposalContent
-      ? `Vă propun următoarea modificare:\nArticolul: ${form.articleRef}\nTextul propus: ${form.proposalContent}\nMotivarea: ${form.argumentation}`
-      : 'Vă propun următoarea modificare:\nArticolul: …\nTextul propus: …\nMotivarea: …',
-    'Vă rog să o luați în considerare la întocmirea raportului.',
-    'Cu stimă,\n[Numele și prenumele]\n[Localitatea]',
-  ].join('\n\n');
+  // „Ce poți face” după starea proiectului (src/lib/camera-action.ts), cu greșelile verificate pe PDF în mesaj.
+  const reportIdc = new Set(report.map((r) => r.idc));
+  const sentForReport = f.timeline.find((t) => /^trimis pentru raport/i.test(t.actiune) && /^\d{2}\.\d{2}\.\d{4}$/.test(t.data));
+  const action = cameraAction({
+    numar: bill.numar,
+    titlu: bill.titlu,
+    stage,
+    hasReport: status.hasReport,
+    termenAmendamente: deadline,
+    termenRaport: f.comisii?.termenRaport ?? null,
+    sentForReport: sentForReport ? iso(sentForReport.data) : null,
+    stillSince: still?.last.date ?? null,
+    meetings: agenda
+      .filter((a) => a.chamber === 'camera' && !a.plen && reportIdc.has(Number(a.comisieId)))
+      .map((a) => ({ zi: a.zi, ora: a.ora, idc: Number(a.comisieId), comisie: a.comisie })),
+    proposal: form?.proposalContent ? form : null,
+    findings: (trimiteriNotices?.findings ?? []).map((r) => ({ note: plainNote(r.vn), pdf: pdfHref(r.pu, r.pg) })),
+    conflicts: (trimiteriNotices?.conflicts ?? []).map((x) => ({
+      note: plainNote(x.note),
+      others: x.bills.filter((b) => b.bill_path !== `/camera/${slug}`).map((b) => b.bill_id),
+    })),
+    today: builtOn,
+  });
   // Mesajul pentru „Trimite” (src/lib/share.ts): fără analiză, titlul oficial și stadiul.
   const share: ShareInput = {
     title: c?.plainTitle ?? bill.titlu,
@@ -378,47 +392,16 @@ export default async function CameraBillPage({ params }: PageProps) {
         )}
 
         {atChamber && report.length > 0 && (
-          <section aria-labelledby="actiune" className={`${panel} mt-6 border-brand/40 p-6 sm:p-8`}>
-            <h2 id="actiune" className="text-lg font-semibold text-ink">
-              Ce poți face
-            </h2>
-            <p className="mt-2 text-[15px] leading-7 text-body">
-              {stage === 'comisii' && daysLeft !== null && daysLeft >= 0 ? (
-                <>
-                  Proiectul e la comisii. <strong className="font-semibold text-ink">Amendamentele se depun până pe {formatDateRo(deadline!)}</strong>
-                  {daysLeft <= 3 && ` (${daysLeft === 0 ? 'azi' : daysLeft === 1 ? 'mâine' : `peste ${daysLeft} zile`})`}, iar raportul e gata până pe{' '}
-                  {formatDateRo(f.comisii!.termenRaport ?? deadline!)}.
-                </>
-              ) : stage === 'comisii' ? (
-                <>
-                  Termenul pentru amendamente a trecut{deadline && ` pe ${formatDateRo(deadline)}`}, dar comisia lucrează încă la raport
-                  {f.comisii?.termenRaport && ` (termen: ${formatDateRo(f.comisii.termenRaport)})`}. O propunere motivată poate fi preluată și acum.
-                </>
-              ) : (
-                <>Comisia a terminat raportul, iar proiectul urmează la votul plenului. Poți scrie totuși comisiei și deputaților din județul tău.</>
-              )}
-            </p>
-            <p className="mt-2 text-sm leading-6 text-muted">
-              Amendamentele oficiale le depun deputații. Tu poți trimite comisiei care face raportul o propunere motivată, iar un deputat o poate prelua.
-              {form?.proposalContent ? ' Textul de mai jos e propunerea modelelor AI; schimbă-l cum crezi.' : ' Completează articolul, textul propus și motivarea.'}
-            </p>
-            <p className="mt-4 text-sm text-body">
-              {report.length > 1 ? 'Raportul îl fac' : 'Raportul îl face'}:{' '}
-              {report.map((r, i) => (
-                <span key={r.idc}>
-                  {i > 0 && ', '}
-                  <a href={committees[r.idc]?.url} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                    {shortCommittee(r.nume)}
-                  </a>
-                </span>
-              ))}
-            </p>
-            {to.length > 0 && (
-              <div className="mt-4">
-                <WriteCommittee billId={bill.numar} to={to} subject={`Propunere de modificare: ${bill.numar}`} body={body} />
-              </div>
-            )}
-          </section>
+          <WhatYouCanDo
+            action={action}
+            billId={bill.numar}
+            committees={report.map((r) => ({ idc: r.idc, nume: r.nume, url: committees[r.idc]?.url, email: committees[r.idc]?.email }))}
+            deadline={deadline}
+            daysLeft={daysLeft}
+            termenRaport={f.comisii?.termenRaport ?? null}
+            hasProposal={Boolean(form?.proposalContent)}
+            lint={{ findings: trimiteriNotices?.findings.length ?? 0, conflicts: trimiteriNotices?.conflicts.length ?? 0 }}
+          />
         )}
 
         {c && (

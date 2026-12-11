@@ -104,7 +104,9 @@ const REPORTS_LOCK = path.join(ROOT, 'ops', 'reports.lock');
 const DIGEST_PENDING = path.join(DATA, 'digests', 'pending.json');
 // Ce intră în commit-ul zilei, și ziua datelor rămase necomise la o rulare trecută.
 // lean/…/Generated: faptele Lean pe care motorul de trimiteri le regenerează din arhiva actelor.
-const COMMIT_PATHS = ["data", "public/docs", "public/email", "lean/StrajaLegi/StrajaLegi/Generated"];
+// scripts/trimiteri/audits: registrele în care verificările zilnice pe PDF (verify-bill-findings.mjs și conflictele)
+// scriu ce au confirmat sau infirmat; fără ele în commit, rezultatele rămâneau doar pe Mac.
+const COMMIT_PATHS = ["data", "public/docs", "public/email", "lean/StrajaLegi/StrajaLegi/Generated", "scripts/trimiteri/audits"];
 const COMMIT_PENDING = path.join(ROOT, '.cache', 'commit-pending');
 const COMMIT_TRIES = 4;
 const COMMIT_WAIT_MS = 10 * 60_000;

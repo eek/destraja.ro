@@ -5,8 +5,8 @@
   "pre_fix_tp": 45,
   "pre_fix_fp": 1,
   "pre_fix_precision": 0.9783,
-  "total_audited": 54,
-  "tp": 54,
+  "total_audited": 56,
+  "tp": 56,
   "fp": 0,
   "precision": 1,
   "fixed_false_positives": [
@@ -1752,6 +1752,83 @@
       "checked_on": "2026-12-10",
       "method": "gemini_vision_pdf_pages",
       "note_edited_by": "review"
+    },
+    {
+      "id": "BC-0055",
+      "natural_key": "concurrent_insert_collision|oug-195-2002|art-70/alin-2^1|b687-2026,plx-267-2026,plx-672-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "oug-195-2002",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 195/2002",
+      "target_unit_id": "art-70/alin-2^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b687-2026",
+          "bill_id": "B687/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-5",
+          "pdf_file": "forma_initiatorului_26b687FG.PDF",
+          "pdf_page": "2",
+          "summary": "Condiționează conducerea bicicletelor și a trotinetelor electrice pe drumurile publice de absolvirea unui curs de legislație rutieră, cu excepția deținătorilor de permis de conducere."
+        },
+        {
+          "slug": "plx-267-2026",
+          "bill_id": "Pl-x 267/2026",
+          "op": "introduce",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl285.pdf",
+          "pdf_page": "1",
+          "summary": "Interzice minorilor sub 14 ani să folosească trotinete electrice pe drumurile publice și obligă părinții sau supraveghetorii să asigure respectarea interdicției."
+        },
+        {
+          "slug": "plx-672-2026",
+          "bill_id": "PL-x 672/2026",
+          "op": "introduce",
+          "unit_id": "art-i",
+          "pdf_file": "forma_senat_se767.pdf",
+          "pdf_page": "1",
+          "summary": "Condiționează conducerea trotinetelor electrice pe drumurile publice de promovarea unui curs de legislație rutieră și conduită preventivă, cu excepția deținătorilor de permis de conducere."
+        }
+      ],
+      "note": "Același alineat nou cere curs rutier pentru biciclete și trotinete electrice (B687/2026), doar pentru trotinete electrice (PL-x 672/2026), ori interzice trotinetele electrice minorilor sub 14 ani (Pl-x 267/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-11",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0056",
+      "natural_key": "concurrent_insert_collision|oug-195-2002|art-36/alin-4|b656-2026,b687-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "oug-195-2002",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 195/2002",
+      "target_unit_id": "art-36/alin-4",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b656-2026",
+          "bill_id": "B656/2026",
+          "op": "introduce",
+          "unit_id": "art-ii/pct-1",
+          "pdf_file": "forma_initiatorului_26b656FG.PDF",
+          "pdf_page": "2",
+          "summary": "Interzice conducătorilor auto și pasagerilor să fumeze în autovehicule atunci când în interior se află persoane sub 18 ani sau femei însărcinate."
+        },
+        {
+          "slug": "b687-2026",
+          "bill_id": "B687/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_26b687FG.PDF",
+          "pdf_page": "2",
+          "summary": "Interzice conducătorilor de biciclete și trotinete electrice să folosească cu mâinile dispozitive mobile, cu excepția celor medicale necesare, la traversarea carosabilului, intersecțiilor sau liniilor de cale ferată."
+        }
+      ],
+      "note": "Sub același număr nou, un proiect vizează fumatul în mașină lângă minori și gravide (B656/2026), iar celălalt vizează folosirea dispozitivelor mobile pe biciclete și trotinete electrice la traversare (B687/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-11",
+      "method": "gemini_vision_pdf_pages"
     }
   ]
 }

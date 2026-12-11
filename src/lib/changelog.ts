@@ -40,6 +40,16 @@ export const CHANGELOG: ChangeDay[] = [
           alt: 'Pagina de căutare pentru „Legea 101/2006”: în dreapta, Legea nr. 101/2006 a serviciului de salubrizare, cu legătura spre text; în stânga, proiectele care o modifică, fiecare cu eticheta „Se referă la Legea 101/2006”.',
         },
       },
+      {
+        kind: 'schimbat',
+        title: '„Ce poți face” arată ce are sens acum',
+        text: 'Pe paginile proiectelor de la Cameră, caseta „Ce poți face” se schimbă după locul în care a ajuns proiectul. Când raportul comisiei întârzie de luni sau ani, ca la Pl-x 30/2023 despre business angels, blocat la comisii din februarie 2023, găsești un mesaj gata scris prin care le ceri comisiilor să pună proiectul pe ordinea de zi și să dea raportul, oricare ar fi propunerea lor. Când o comisie îl are pe ordinea de zi în următoarele două săptămâni, îi scrii ei, înainte de ședință. Iar dacă am găsit în proiect greșeli de trimitere verificate pe PDF, ele intră în mesaj, cu pagina din PDF, ca să poată fi corectate.',
+        link: { href: '/camera/plx-30-2023#actiune', label: 'Vezi la Pl-x 30/2023' },
+        shot: {
+          id: '2026-12-11-ce-poti-face',
+          alt: 'Caseta „Ce poți face” de la Pl-x 30/2023: „Blocat la comisii de 3 ani și 10 luni”, mesajul către cele trei comisii care cere raportul și butonul „Cere raportul comisiilor”.',
+        },
+      },
     ],
   },
   {

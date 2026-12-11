@@ -60,6 +60,16 @@ export const CHANGELOG: ChangeDay[] = [
           alt: 'Secțiunea „În presă” de pe pagina Pl-x 530/2026: cinci articole despre Legea integrității și „amendamentul Fritz”, de la BZI, Evenimentul Zilei, România TV și Știri pe surse.',
         },
       },
+      {
+        kind: 'nou',
+        title: 'Legile și proiectele pomenite duc la pagina lor',
+        text: 'Oriunde scrie pe site o lege, o ordonanță, un decret, un cod sau o decizie a Curții Constituționale pe care o avem în biblioteca de acte („Legea nr. 180/2026”, „OUG 57/2019”, „Codul penal”), numele ei duce acum la textul ei la zi. La fel numerele de proiect („Pl-x 530/2026”, „B563/2026”) duc la pagina proiectului: în stadiul „Unde e acum”, în derularea procedurii, în analize, avize, amendamente, forme și în pasajele găsite de căutare. Actele pe care nu le avem încă rămân text simplu, ca nicio legătură să nu ducă la o pagină goală.',
+        link: { href: '/camera/plx-530-2026#unde-e-acum', label: 'Vezi la Pl-x 530/2026' },
+        shot: {
+          id: '2026-12-11-legaturi-acte',
+          alt: 'Caseta „Unde e acum” de la Pl-x 530/2026: titlul „Legea nr. 180/2026” e o legătură spre textul legii, iar „Decretul nr. 733/2026”, pe care biblioteca nu îl are încă, rămâne text simplu. Dedesubt, în „Publicat în Monitorul Oficial”, aceeași lege e tot o legătură.',
+        },
+      },
     ],
   },
   {

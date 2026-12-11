@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CHANGELOG, type ChangeKind } from '@/lib/changelog';
+import Linked from '@/components/links/Linked';
 import { formatDateRo } from '@/lib/format';
 import { Container } from '@/components/ui';
 import ChangelogShot from '@/components/site/ChangelogShot';
@@ -57,7 +58,9 @@ export default async function ChangelogPage() {
                       <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${KIND[c.kind].cls}`}>{KIND[c.kind].label}</span>
                       <span className="font-display text-[1.3rem] leading-snug text-ink">{c.title}</span>
                     </h3>
-                    <p className="mt-2 max-w-[65ch] text-[15.5px] leading-7 text-body">{c.text}</p>
+                    <p className="mt-2 max-w-[65ch] text-[15.5px] leading-7 text-body">
+                      <Linked text={c.text} />
+                    </p>
                     {c.link && (
                       <Link
                         href={c.link.href}

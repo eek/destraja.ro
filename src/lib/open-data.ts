@@ -582,13 +582,20 @@ export interface IdIndex {
   ambiguous: Record<string, string[]>;
 }
 
+let idIndex: Promise<IdIndex> | null = null;
+/** O dată pe proces: îl folosesc /date/index-id.json și legăturile spre proiecte din texte (src/lib/link-maps.ts). */
+export function getIdIndex(): Promise<IdIndex> {
+  idIndex ??= buildIdIndex();
+  return idIndex;
+}
+
 /**
  * Orice număr cunoscut → dosarul proiectului; un proiect cu numere la ambele camere are un singur dosar. Numerele scrise
  * de camera care le-a dat (B/L de pe senat.ro, PL-x de pe cdep.ro, slug-ul, idp, cod) câștigă în fața celor copiate pe
  * fișa celeilalte camere (numărul Senatului de pe fișa Camerei are uneori anul greșit); două numere de același fel care
  * duc la proiecte diferite rămân ambigue: nu ghicim.
  */
-export async function getIdIndex(): Promise<IdIndex> {
+async function buildIdIndex(): Promise<IdIndex> {
   const primary = new Map<string, Set<string>>();
   const secondary = new Map<string, Set<string>>();
   const add = (map: Map<string, Set<string>>, key: string, slug: string) => {

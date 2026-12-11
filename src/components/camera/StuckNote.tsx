@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, ExternalLink, Hourglass } from 'lucide-react';
 import type { Stillness, WaitKey } from '@/lib/uitate';
 import { formatDateRo } from '@/lib/format';
+import Linked from '@/components/links/Linked';
 
 // Un proiect care stă pe loc: fișa e la zi, Parlamentul nu l-a mișcat. Prunul paginii /uitate (--viz-nemiscat), nu roșul:
 // roșul înseamnă risc. Calculul e în src/lib/uitate.ts (stillness), același ca pe /uitate.
@@ -43,7 +44,7 @@ export function StuckLine({ still, href }: { still: Stillness; href: string }) {
  * Banda din cardul „Unde e acum”: de când n-a mai avut un pas procedural, ce a mai apărut în fișă fără să-l miște,
  * termenul trecut (`overdue`, din resolveStatus), când am verificat fișa pe cdep.ro și legătura spre /uitate.
  */
-export function StuckBand({ still, overdue }: { still: Stillness; overdue?: string | null }) {
+export function StuckBand({ still, overdue, slug = null }: { still: Stillness; overdue?: string | null; slug?: string | null }) {
   const quiet = still.quiet;
   return (
     <div className="mt-5 rounded-xl bg-[color-mix(in_srgb,var(--viz-nemiscat)_7%,var(--surface))] px-4 py-4 sm:px-5">
@@ -64,7 +65,11 @@ export function StuckBand({ still, overdue }: { still: Stillness; overdue?: stri
             'De atunci, fișa nu arată niciun rând nou.'
           )}
         </p>
-        {overdue && <p className="max-w-[68ch]">{overdue}</p>}
+        {overdue && (
+          <p className="max-w-[68ch]">
+            <Linked text={overdue} slug={slug} />
+          </p>
+        )}
         <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
           <a href={still.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline decoration-line-strong underline-offset-4 hover:decoration-current sm:min-h-0">
             <span>

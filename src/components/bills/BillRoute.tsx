@@ -5,6 +5,7 @@ import { trackAttrs } from '@/lib/analytics';
 import { panel } from '@/components/ui';
 import type { Stillness } from '@/lib/uitate';
 import { StuckBand } from '@/components/camera/StuckNote';
+import Linked from '@/components/links/Linked';
 
 type State = 'done' | 'now' | 'next';
 export type RouteStep = { label: string; detail: string };
@@ -53,9 +54,11 @@ export default function BillRoute({ bill, still = null }: { bill: EnrichedBill; 
         <h2 id="traseu" className="text-lg font-semibold text-ink">
           Unde este proiectul
         </h2>
-        <p className="text-sm text-muted">Stadiul oficial la Senat: {bill.stage}</p>
+        <p className="text-sm text-muted">
+          Stadiul oficial la Senat: <Linked text={bill.stage} slug={bill.slug} />
+        </p>
       </div>
-      <RouteSteps steps={steps} now={now} />
+      <RouteSteps steps={steps} now={now} slug={bill.slug} />
       {still && <StuckBand still={still} />}
       <p className="mt-6 border-t border-line pt-4 text-sm leading-6 text-body">
         Senatul votează primul, iar {decisional} decide la final.
@@ -82,8 +85,11 @@ export default function BillRoute({ bill, still = null }: { bill: EnrichedBill; 
   );
 }
 
-/** Pașii drumului: cei de dinainte de `now` sunt trecuți, `now` e etapa de acum, restul urmează. */
-export function RouteSteps({ steps, now }: { steps: RouteStep[]; now: number }) {
+/**
+ * Pașii drumului: cei de dinainte de `now` sunt trecuți, `now` e etapa de acum, restul urmează. Numerele de proiect și
+ * actele din detalii („PL-x 530/2026: Lege nr. 180/2026”) duc la pagina lor, afară de proiectul `slug`.
+ */
+export function RouteSteps({ steps, now, slug = null }: { steps: RouteStep[]; now: number; slug?: string | null }) {
   const state = (i: number): State => (i < now ? 'done' : i === now ? 'now' : 'next');
   return (
     <ol className={`mt-5 grid gap-0 md:gap-3 ${steps.length === 5 ? 'md:grid-cols-5' : 'md:grid-cols-6'}`}>
@@ -110,7 +116,9 @@ export function RouteSteps({ steps, now }: { steps: RouteStep[]; now: number }) 
               {state(i) === 'now' && <span className="ml-2 rounded-md bg-brand px-1.5 py-0.5 text-[11px] font-semibold text-on-brand">Acum</span>}
               <span className="sr-only">{state(i) === 'done' ? ' (trecut)' : state(i) === 'now' ? ' (etapa de acum)' : ' (urmează)'}</span>
             </p>
-            <p className="mt-0.5 text-[13px] leading-5 text-muted">{s.detail}</p>
+            <p className="mt-0.5 text-[13px] leading-5 text-muted">
+              <Linked text={s.detail} slug={slug} />
+            </p>
           </div>
         </li>
       ))}

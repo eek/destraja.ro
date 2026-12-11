@@ -6,6 +6,7 @@ import LiveDayCount from './LiveDayCount';
 import { panel } from '@/components/ui';
 import type { Stillness } from '@/lib/uitate';
 import { StuckBand } from './StuckNote';
+import Linked from '@/components/links/Linked';
 
 const KIND = { procedural: 'termen de procedură', programat: 'programat, se poate schimba' } as const;
 
@@ -14,22 +15,41 @@ const KIND = { procedural: 'termen de procedură', programat: 'programat, se poa
  * Nu promite când va fi adoptat proiectul: pentru asta nu există, de regulă, o dată. Un proiect care stă pe loc de peste
  * șase luni (`still`) primește banda „Niciun pas procedural din …”, cu termenul trecut și data verificării fișei în ea.
  */
-export default function BillStatusCard({ status, readAt, builtOn, still = null }: { status: BillStatus; readAt: string; builtOn: string; still?: Stillness | null }) {
+export default function BillStatusCard({
+  status,
+  readAt,
+  builtOn,
+  still = null,
+  slug = null,
+}: {
+  status: BillStatus;
+  readAt: string;
+  builtOn: string;
+  still?: Stillness | null;
+  /** Proiectul paginii: actele și proiectele pomenite în stadiu devin legături, afară de el însuși. */
+  slug?: string | null;
+}) {
   return (
     <section aria-labelledby="unde-e-acum" className={`${panel} mt-6 p-6 sm:p-8`}>
       <p id="unde-e-acum" className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
         Unde e acum
       </p>
-      <h2 className="mt-2 text-xl font-semibold leading-7 text-ink">{status.title}</h2>
+      <h2 className="mt-2 text-xl font-semibold leading-7 text-ink">
+        <Linked text={status.title} slug={slug} />
+      </h2>
       {status.role && <p className="mt-1 text-sm text-muted">{status.role}</p>}
-      {status.detail && <p className="mt-1.5 text-[15px] leading-7 text-body">{status.detail}</p>}
+      {status.detail && (
+        <p className="mt-1.5 text-[15px] leading-7 text-body">
+          <Linked text={status.detail} slug={slug} />
+        </p>
+      )}
       {status.nextLabel && status.next && (
         <p className="mt-4 text-[15px] leading-7 text-body">
           <span className="font-semibold text-ink">{status.nextLabel}: </span>
-          {status.next}
+          <Linked text={status.next} slug={slug} />
         </p>
       )}
-      {still && <StuckBand still={still} overdue={status.overdue} />}
+      {still && <StuckBand still={still} overdue={status.overdue} slug={slug} />}
       {status.deadlines.length > 0 && (
         <ul className="mt-4 grid gap-2 border-t border-line pt-4">
           {status.deadlines.map((d) => (
@@ -49,13 +69,17 @@ export default function BillStatusCard({ status, readAt, builtOn, still = null }
       {status.overdue && !still && (
         <p className="mt-4 flex gap-2 text-sm leading-6 text-body">
           <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
-          {status.overdue}
+          <span>
+            <Linked text={status.overdue} slug={slug} />
+          </span>
         </p>
       )}
       {status.note && (
         <p className="mt-4 flex gap-2 rounded-xl bg-sunken px-4 py-3 text-sm leading-6 text-body">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
-          {status.note}
+          <span>
+            <Linked text={status.note} slug={slug} />
+          </span>
         </p>
       )}
       <p className="mt-5 text-xs text-muted">

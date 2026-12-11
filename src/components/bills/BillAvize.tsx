@@ -4,6 +4,7 @@ import { formatDateRo } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import { panel } from '@/components/ui';
 import Cited from '@/components/cite/Cited';
+import Linked from '@/components/links/Linked';
 import type { CiteWhere } from '@/lib/citari-data';
 
 const label = 'text-xs font-semibold text-muted';
@@ -94,7 +95,7 @@ function voteText(v: NonNullable<AvizDoc['vote']>) {
 function Quote({ text, slug, where }: { text: string; slug?: string; where?: CiteWhere }) {
   return (
     <blockquote className="mt-1 border-l-2 border-line-strong pl-3 text-sm leading-relaxed text-body">
-      „{slug ? <Cited slug={slug} text={bare(text)} {...where} /> : bare(text)}”
+      „{slug ? <Cited slug={slug} text={bare(text)} {...where} /> : <Linked text={bare(text)} />}”
     </blockquote>
   );
 }

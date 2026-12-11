@@ -9,6 +9,7 @@
 // Jurnalul căutărilor merge la Worker-ul nostru (/api/cauta, worker/search.ts), niciodată la Google Analytics.
 
 import { billsFromLink, isLink, type IdIndex, type LinkMatch } from './bill-ids';
+import { EMPTY_MAPS, type LinkMaps } from './linkify';
 import { normalize } from './format';
 
 export type { LinkMatch };
@@ -96,6 +97,19 @@ export function loadPressIndex(): Promise<PressIndex> {
       return { outlets: {}, bills: {} };
     });
   return pressIndex;
+}
+
+let linkMaps: Promise<LinkMaps> | null = null;
+/** Actele și proiectele cu pagină (/cauta/legaturi.json), ca trimiterile din pasaje să devină legături; o dată pe pagină. */
+export function loadLinkMaps(): Promise<LinkMaps> {
+  linkMaps ??= fetch('/cauta/legaturi.json')
+    .then((r) => (r.ok ? (r.json() as Promise<{ same: string[]; other: Record<string, string>; bills: Record<string, string> }>) : null))
+    .then((d) => (d ? { acts: { ...Object.fromEntries(d.same.map((k) => [k, k])), ...d.other }, bills: d.bills } : EMPTY_MAPS))
+    .catch(() => {
+      linkMaps = null;
+      return EMPTY_MAPS;
+    });
+  return linkMaps;
 }
 
 /** Articol (pressKey) → proiectele la care l-am verificat: [numărul, pagina]. */

@@ -10,6 +10,7 @@ import {
   SearchError,
   actForLabel,
   highlightWords,
+  loadLinkMaps,
   loadPeople,
   loadPressIndex,
   logSearch,
@@ -28,6 +29,8 @@ import {
   type PressIndex,
 } from '@/lib/search';
 import SearchBox from './SearchBox';
+import LinkedText, { refLinkCls } from '@/components/links/LinkedText';
+import { EMPTY_MAPS, findCites, splitLinks, type LinkMaps } from '@/lib/linkify';
 
 const EXAMPLES = ['chirii pentru tineri', 'B598/2026', 'Codul fiscal', 'pensii speciale'];
 const SOURCE = { senat: 'Senat', camera: 'Camera Deputaților' } as const;
@@ -48,24 +51,34 @@ const cleanPassage = (text: string) =>
 const readable = (text: string) => (cleanPassage(text).match(/\p{L}/gu)?.length ?? 0) >= 40;
 
 /** Pasajul cu cuvintele căutate evidențiate: cele pe care API-ul le-a găsit potrivite (`terms`, fără diacritice), ca
- *  „comunism” să nu mai marcheze „comunicările”; la API-ul vechi, cuvintele care încep ca cele căutate. */
-function Passage({ text, q, terms }: { text: string; q: string; terms?: string[] }) {
+ *  „comunism” să nu mai marcheze „comunicările”; la API-ul vechi, cuvintele care încep ca cele căutate. Actele și
+ *  proiectele pomenite care au pagină devin legături (`maps`, din /cauta/legaturi.json). */
+function Passage({ text, q, terms, maps, self }: { text: string; q: string; terms?: string[]; maps: LinkMaps; self: string[] }) {
   const wanted = highlightWords(q);
   const exact = terms ? new Set(terms) : null;
-  const parts = cleanPassage(text).split(/([\p{L}\p{N}]+)/u);
+  const mark = (s: string) =>
+    s.split(/([\p{L}\p{N}]+)/u).map((part, i) => {
+      const n = normalize(part);
+      const hit = exact ? exact.has(n) : n.length >= 3 && wanted.some((w) => n.startsWith(w.slice(0, Math.max(3, w.length - 2))));
+      return hit ? (
+        <mark key={i} className="rounded-sm bg-brand-soft text-ink">
+          {part}
+        </mark>
+      ) : (
+        <Fragment key={i}>{part}</Fragment>
+      );
+    });
   return (
     <>
-      {parts.map((part, i) => {
-        const n = normalize(part);
-        const hit = exact ? exact.has(n) : n.length >= 3 && wanted.some((w) => n.startsWith(w.slice(0, Math.max(3, w.length - 2))));
-        return hit ? (
-          <mark key={i} className="rounded-sm bg-brand-soft text-ink">
-            {part}
-          </mark>
+      {splitLinks(cleanPassage(text), maps, self).map((p, i) =>
+        typeof p === 'string' ? (
+          <Fragment key={i}>{mark(p)}</Fragment>
         ) : (
-          <Fragment key={i}>{part}</Fragment>
-        );
-      })}
+          <a key={i} href={p.href} className={refLinkCls}>
+            {mark(p.text)}
+          </a>
+        ),
+      )}
     </>
   );
 }
@@ -148,7 +161,7 @@ function PressRow({ a, outlets, about: aboutAll, onOpen }: { a: PressHit; outlet
 
 const chip = 'rounded-md bg-brand-soft px-2 py-0.5 text-xs font-semibold text-ink';
 
-function BillRow({ b, q, lawHref, onOpen }: { b: BillHit; q: string; lawHref?: string; onOpen: () => void }) {
+function BillRow({ b, q, lawHref, maps, onOpen }: { b: BillHit; q: string; lawHref?: string; maps: LinkMaps; onOpen: () => void }) {
   return (
     <li className="py-6 first:pt-2">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
@@ -171,12 +184,16 @@ function BillRow({ b, q, lawHref, onOpen }: { b: BillHit; q: string; lawHref?: s
           {b.title}
         </Link>
       </h3>
-      {b.official && b.official !== b.title && <p className="mt-1.5 line-clamp-2 max-w-[68ch] text-sm leading-6 text-muted">{b.official}</p>}
+      {b.official && b.official !== b.title && (
+        <p className="mt-1.5 line-clamp-2 max-w-[68ch] text-sm leading-6 text-muted">
+          <LinkedText text={b.official} maps={maps} self={[b.url]} />
+        </p>
+      )}
       {b.match && !b.exact && readable(b.match.text) && (
         <div className="mt-3.5 max-w-[68ch] rounded-xl bg-sunken px-4 py-3">
           <p className="text-xs font-semibold text-muted">Din {b.match.where.charAt(0).toLowerCase() + b.match.where.slice(1)}</p>
           <p className="mt-1 line-clamp-4 text-[15px] leading-relaxed text-body">
-            <Passage text={b.match.text} q={q} terms={b.match.terms} />
+            <Passage text={b.match.text} q={q} terms={b.match.terms} maps={maps} self={[b.url]} />
           </p>
         </div>
       )}
@@ -194,6 +211,7 @@ export default function SearchResults() {
   const [pressIndex, setPressIndex] = useState<PressIndex | null>(null);
   const [acts, setActs] = useState<{ q: string; hits: ActHit[] }>({ q: '', hits: [] });
   const [lawHrefs, setLawHrefs] = useState<Record<string, string>>({});
+  const [linkMaps, setLinkMaps] = useState<LinkMaps>(EMPTY_MAPS);
   const logged = useRef('');
 
   useEffect(() => {
@@ -240,6 +258,17 @@ export default function SearchResults() {
     };
   }, [labelsKey]);
   const laws = acts.q === q ? acts.hits : [];
+
+  // Legăturile din pasaje și din titlurile oficiale: harta se încarcă doar când unul dintre ele pomenește un act sau un proiect.
+  const cites = bills.state === 'done' && bills.hits.some((h) => findCites(h.official ?? '').length > 0 || (h.match ? findCites(h.match.text).length > 0 : false));
+  useEffect(() => {
+    if (!cites) return;
+    let live = true;
+    loadLinkMaps().then((m) => live && setLinkMaps(m));
+    return () => {
+      live = false;
+    };
+  }, [cites]);
 
   const found = people ? matchPeople(people, q, 8) : [];
   const about = useMemo(() => (pressIndex ? pressAbout(pressIndex) : {}), [pressIndex]);
@@ -363,7 +392,7 @@ export default function SearchResults() {
             {bills.state === 'done' && bills.hits.length > 0 && (
               <ol className="divide-y divide-line">
                 {bills.hits.map((b, i) => (
-                  <BillRow key={b.slug} b={b} q={q} lawHref={b.why?.kind === 'law' ? lawHrefs[b.why.label] : undefined} onOpen={open(b.url, i + 1)} />
+                  <BillRow key={b.slug} b={b} q={q} lawHref={b.why?.kind === 'law' ? lawHrefs[b.why.label] : undefined} maps={linkMaps} onOpen={open(b.url, i + 1)} />
                 ))}
               </ol>
             )}

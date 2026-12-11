@@ -3,6 +3,7 @@ import { ArrowDown, ExternalLink, History } from 'lucide-react';
 import { panel } from '@/components/ui';
 import { trackAttrs } from '@/lib/analytics';
 import type { Happening, Person } from '@/lib/istoric';
+import Linked from '@/components/links/Linked';
 
 const SHOWN = 4;
 
@@ -41,7 +42,7 @@ function Row({ h, year, billId }: { h: Happening; year: string; billId: string }
         {h.kind === 'anunt' ? (
           <>
             <span className="mr-2 inline-flex rounded-md bg-risk-amber-soft px-2 py-0.5 align-[1px] text-xs font-semibold text-ink">Anunțat, încă neoficial</span>
-            <strong className="font-semibold text-ink">{h.who}:</strong> {h.what}
+            <strong className="font-semibold text-ink">{h.who}:</strong> <Linked text={h.what} billId={billId} />
             <span className="mt-0.5 block text-sm text-muted">
               Relatat de{' '}
               {h.sources.slice(0, 3).map((s, i) => (
@@ -69,7 +70,7 @@ function Row({ h, year, billId }: { h: Happening; year: string; billId: string }
           </a>
         ) : (
           <>
-            {h.text}
+            <Linked text={h.text} billId={billId} />
             {h.people && h.people.length > 0 && (
               <>
                 : <People people={h.people} />

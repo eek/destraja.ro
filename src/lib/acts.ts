@@ -46,11 +46,13 @@ export const codeName = (key: string) => CODES.find((c) => actKey(c.kind, c.numb
 
 // Senatul scrie uneori cu sedilă (ţ, ş); titlurile de la Cameră, cu virgulă. Spațiile ne-sparte devin spații.
 const normalise = (s: string) => s.replace(/ţ/g, 'ț').replace(/Ţ/g, 'Ț').replace(/ş/g, 'ș').replace(/Ş/g, 'Ș').replace(/\s+/g, ' ');
+/** Doar sedilele, caracter cu caracter: pozițiile din text rămân aceleași (src/lib/linkify.ts). */
+export const cedillas = (s: string) => s.replace(/ţ/g, 'ț').replace(/Ţ/g, 'Ț').replace(/ş/g, 'ș').replace(/Ş/g, 'Ș');
 
 const MONTH = '(?:ianuarie|februarie|martie|aprilie|mai|iunie|iulie|august|septembrie|octombrie|noiembrie|decembrie)';
 // „nr.51/1995”, „nr. 51 / 1995”, „nr.155 din 12 iulie 2010”, „nr.198 din 2023”; uneori fără „nr.”: „Legea 36/1995”.
-const NUMBER = `(?:nr\\.?\\s*(?<nr>\\d{1,4})\\s*(?:\\/|din\\s+(?:\\d{1,2}\\s+${MONTH}\\s+)?)|(?<bare>\\d{1,4})\\s*\\/)\\s*(?<year>\\d{4})\\b`;
-const HEADS: [string, ActKind][] = [
+export const NUMBER = `(?:nr\\.?\\s*(?<nr>\\d{1,4})\\s*(?:\\/|din\\s+(?:\\d{1,2}\\s+${MONTH}\\s+)?)|(?<bare>\\d{1,4})\\s*\\/)\\s*(?<year>\\d{4})\\b`;
+export const HEADS: [string, ActKind][] = [
   ['Ordonanț(?:ei|a)\\s+de\\s+urgență(?:\\s+a\\s+Guvernului(?:\\s+României)?)?', 'oug'],
   // „Ordonanța nr.2/2001”, fără „Guvernului”: tot o ordonanță simplă.
   ['Ordonanț(?:ei|a)(?:\\s+Guvernului(?:\\s+României)?)?', 'og'],

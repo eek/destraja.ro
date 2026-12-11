@@ -6,6 +6,7 @@ import { fmt } from '@/lib/format';
 import { Glyph } from '@/components/ui';
 import RiskInfo from './RiskInfo';
 import Cited from '@/components/cite/Cited';
+import Linked from '@/components/links/Linked';
 
 type Council = Partial<Record<(typeof MODELS)[number]['key'], Pick<AiVerdict, 'status' | 'riskScore' | 'riskLevel' | 'verdictShort'> | undefined>>;
 
@@ -169,7 +170,7 @@ export default function ModelsVerdict({
 
       {/* Rezumatul comun e de obicei chiar verdictul unuia dintre modele, deja în cardul lui de mai jos: nu-l repetăm. */}
       {summary && !rows.some((r) => r.verdict === summary) && (
-        <p className="mt-5 max-w-[72ch] text-[15.5px] leading-7 text-body">{slug ? <Cited slug={slug} text={summary} /> : summary}</p>
+        <p className="mt-5 max-w-[72ch] text-[15.5px] leading-7 text-body">{slug ? <Cited slug={slug} text={summary} /> : <Linked text={summary} />}</p>
       )}
 
       {/* Pe telefon, trei carduri gri în card se citesc greu: un rând sub altul, despărțite de linii. De la md, cardurile. */}
@@ -184,7 +185,7 @@ export default function ModelsVerdict({
               </p>
             </div>
             <p className="mt-0.5 text-xs text-muted">{r.role}</p>
-            <p className="mt-2.5 text-sm leading-6 text-body">{slug ? <Cited slug={slug} text={r.verdict} /> : r.verdict}</p>
+            <p className="mt-2.5 text-sm leading-6 text-body">{slug ? <Cited slug={slug} text={r.verdict} /> : <Linked text={r.verdict} />}</p>
           </li>
         ))}
       </ul>

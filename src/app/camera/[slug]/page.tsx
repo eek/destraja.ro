@@ -63,6 +63,7 @@ import { getBillAvize, getCommitteeAvize } from '@/lib/avize';
 import ProcedureTimeline from '@/components/camera/ProcedureTimeline';
 import { chamberHappenings, getBillHistory } from '@/lib/istoric';
 import Cited from '@/components/cite/Cited';
+import Linked from '@/components/links/Linked';
 import ShareBill, { ShareBillButtons } from '@/components/bills/ShareBill';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
@@ -291,7 +292,7 @@ export default async function CameraBillPage({ params }: PageProps) {
                 <Cited slug={slug} text={c.summaryTlDr} />
               </p>
             )}
-            {c && <p className="mt-4 text-sm leading-6 text-muted">Titlul oficial: {bill.titlu}</p>}
+            {c && <p className="mt-4 text-sm leading-6 text-muted">Titlul oficial: <Linked text={bill.titlu} slug={slug} /></p>}
             {(related.length > 0 || news) && (
               <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                 {news && <PressLink press={pressSummary(news)} builtOn={builtOn} />}
@@ -301,7 +302,7 @@ export default async function CameraBillPage({ params }: PageProps) {
             {f.obiect && (
               <div className="mt-5 rounded-xl bg-sunken px-4 py-3">
                 <p className="text-xs font-semibold text-muted">Ce scrie pe fișa Camerei</p>
-                <p className="mt-1 text-[15px] leading-7 text-body">{f.obiect}</p>
+                <p className="mt-1 text-[15px] leading-7 text-body"><Linked text={f.obiect} slug={slug} /></p>
               </div>
             )}
             <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 text-sm sm:grid-cols-4">
@@ -336,7 +337,7 @@ export default async function CameraBillPage({ params }: PageProps) {
           </div>
         </header>
 
-        <BillStatusCard status={status} readAt={bill.cititLa} builtOn={builtOn} still={still} />
+        <BillStatusCard status={status} readAt={bill.cititLa} builtOn={builtOn} still={still} slug={slug} />
         {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentPath={`/camera/${slug}`} />}
         {mo && <MoPublication law={mo.law} readOn={mo.readOn} />}
 
@@ -368,7 +369,7 @@ export default async function CameraBillPage({ params }: PageProps) {
             </p>
           </div>
           {now >= 0 ? (
-            <RouteSteps steps={steps} now={now} />
+            <RouteSteps steps={steps} now={now} slug={slug} />
           ) : (
             <p className="mt-4 text-[15px] leading-7 text-body">{[status.title, status.detail].filter(Boolean).join('. ')}</p>
           )}

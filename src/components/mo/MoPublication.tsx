@@ -5,6 +5,7 @@ import { ruleInForce } from '@/lib/mo';
 import { dayDiff } from '@/lib/cdep-text';
 import { countWord } from '@/lib/format';
 import { formatDateRo } from '@/lib/format';
+import Linked from '@/components/links/Linked';
 import { linkCls, panel } from '@/components/ui';
 
 const issue = (n: number, bis: boolean) => `nr. ${n}${bis ? ' bis' : ''}`;
@@ -73,8 +74,15 @@ export default function MoPublication({ law, readOn }: { law: MoLaw; readOn: str
         Publicat în Monitorul Oficial
       </h2>
       <p className="mt-2 text-[15px] leading-7 text-body">
-        <span className="font-semibold text-ink">Legea nr. {law.law}</span>
-        {law.title && <> {law.title}</>}
+        <span className="font-semibold text-ink">
+          <Linked text={`Legea nr. ${law.law}`} />
+        </span>
+        {law.title && (
+          <>
+            {' '}
+            <Linked text={law.title} />
+          </>
+        )}
       </p>
       <dl className="mt-5 divide-y divide-line border-y border-line">
         {rows.map((r) => (

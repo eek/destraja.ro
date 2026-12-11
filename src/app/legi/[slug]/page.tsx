@@ -53,6 +53,7 @@ import StaleNote from '@/components/bills/StaleNote';
 import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
 import { getBillHistory, senateHappenings, withdrawn } from '@/lib/istoric';
 import Cited from '@/components/cite/Cited';
+import Linked from '@/components/links/Linked';
 import ShareBill, { ShareBillButtons } from '@/components/bills/ShareBill';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
@@ -203,8 +204,12 @@ export default async function BillDetailPage({ params }: PageProps) {
             </BillHeaderStatus>
             <ScoreTrajectory analysis={bill.analysis} versions={versions} opinions={senateOpinions(bill.timeline)} />
             <h1 className="font-display mt-5 text-[clamp(1.9rem,4.2vw,3rem)] font-normal leading-[1.1]">{c.plainTitle}</h1>
-            <p className="mt-4 text-[17px] leading-7 text-ink sm:text-xl sm:leading-9">{oneLiner(lite)}</p>
-            <p className="mt-4 text-sm leading-6 text-muted">Titlul oficial: {bill.officialTitle}</p>
+            <p className="mt-4 text-[17px] leading-7 text-ink sm:text-xl sm:leading-9">
+              <Linked text={oneLiner(lite)} slug={slug} />
+            </p>
+            <p className="mt-4 text-sm leading-6 text-muted">
+              Titlul oficial: <Linked text={bill.officialTitle} slug={slug} />
+            </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
               <LiveDeadline deadline={bill.consultationDeadline} days={bill.daysRemaining} />
@@ -485,7 +490,9 @@ export default async function BillDetailPage({ params }: PageProps) {
               {bill.timeline.map((t, i) => (
                 <li key={i} className="flex flex-col gap-1 py-2.5 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-4">
                   <span className="shrink-0 text-xs tabular-nums text-muted">{t.date}</span>
-                  <span className="text-body">{t.action}</span>
+                  <span className="text-body">
+                    <Linked text={t.action} slug={slug} />
+                  </span>
                 </li>
               ))}
             </ol>

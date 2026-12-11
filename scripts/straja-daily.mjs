@@ -799,6 +799,11 @@ async function main() {
     // Ce rămâne învechit la publicare: site-ul le arată cu nota „din analiza anterioară, se actualizează” (src/lib/fresh.ts).
     await freshness('Prospețime la publicare');
 
+    // Actele citate pe site care au pagină în biblioteca /acte (data/acte-links.json): fără el, trimiterile rămân text.
+    // Nu oprește nimic: la o eroare rămâne fișierul de ieri.
+    const links = await step('Legăturile spre acte', 'node', ['scripts/acte-links.mjs'], { timeoutMs: 600_000 });
+    if (!links.ok) log('Legăturile spre acte: pasul a eșuat; rămâne fișierul de ieri');
+
     const counts = checkData();
     log(`Date verificate: ${counts.analysed}/${counts.bills} proiecte cu analiză`);
 

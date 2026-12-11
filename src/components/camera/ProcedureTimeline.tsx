@@ -4,6 +4,7 @@ import type { CommitteeAviz, CommitteeVerdict } from '@/lib/avize';
 import { avizSummary, isAvizRow, rowAvize } from '@/lib/committee-avize';
 import { shortDate } from '@/lib/cdep-text';
 import { trackAttrs } from '@/lib/analytics';
+import Linked from '@/components/links/Linked';
 
 type Row = CdepSheet['timeline'][number];
 
@@ -138,7 +139,9 @@ export default function ProcedureTimeline({ timeline, docs, sheetUrl, billId, ha
                 ))}
               </div>
             ) : (
-              <span className="text-body">{t.actiune}</span>
+              <span className="text-body">
+                <Linked text={t.actiune} billId={billId} />
+              </span>
             )}
           </li>
         ))}

@@ -82,7 +82,8 @@ const SCHEMA = 1;
 // cf 2: o opinie a Consiliului Fiscal tratează adesea mai multe propuneri deodată; modelul o caută doar pe a noastră.
 const PROMPT_VERSION = { guvern: 1, raport: 1, cl: 1, cf: 2 };
 const MODELS = ['codex', 'agy'];
-const MODEL_TIMEOUT = 20 * 60_000;
+// Cât durează de obicei, cel mult, un apel la model: doar pentru bugetul pasului (MARGIN), nu e o limită a apelului.
+const MODEL_TYPICAL_MIN = 20;
 // Cât așteptăm cel mult MinerU la un document (pdf-text.mjs îl oprește și mai devreme, după numărul de pagini): documentele
 // de aici au câteva pagini, iar pasul zilnic are 40 de minute pentru toate proiectele.
 const MINERU_MAX = 10 * 60_000;
@@ -155,7 +156,7 @@ function dailyRunning() {
     return false;
   }
 }
-const MARGIN = { model: Math.ceil(MODEL_TIMEOUT / 60_000) + 2, cdep: 10, senat: 2 };
+const MARGIN = { model: MODEL_TYPICAL_MIN + 2, cdep: 10, senat: 2 };
 let waitNoted = '';
 /** Așteaptă până când avem voie să folosim rețeaua pentru `kind` (model, cdep, senat). */
 async function gate(kind) {
@@ -391,7 +392,7 @@ async function ask(slug, kind, text, hash, ctx) {
   if (!FORCE && cached?.textHash === hash && cached.promptVersion === PROMPT_VERSION[kind] && wellFormed(kind, cached.data)) return cached;
   for (const model of MODELS) {
     await gate('model');
-    const res = await runModel(model, prompt(kind, text, ctx), { mode: 'offline', timeoutMs: MODEL_TIMEOUT, label: `avize ${ctx.billId} ${kind}` });
+    const res = await runModel(model, prompt(kind, text, ctx), { mode: 'offline', label: `avize ${ctx.billId} ${kind}` });
     if (res.status !== 'ok') {
       console.log(`  ⚠️ ${slug}/${kind}: ${model} a eșuat (${String(res.error).slice(0, 160)})`);
       continue;

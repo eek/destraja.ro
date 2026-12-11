@@ -1,4 +1,4 @@
-import { ImageResponse } from 'next/og';
+import { ogImage } from '@/og/cache';
 import { getAllBills, getBillBySlug, toLite } from '@/lib/bills';
 import { oneLiner } from '@/lib/stats';
 import { RISK } from '@/lib/risk';
@@ -18,7 +18,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const bill = await getBillBySlug(slug);
   const [fonts, logo] = await Promise.all([ogFonts(), logoSrc()]);
-  if (!bill) return new ImageResponse(<div style={{ width: '100%', height: '100%', background: OG.bg }} />, { ...size, fonts });
+  if (!bill) return ogImage(<div style={{ width: '100%', height: '100%', background: OG.bg }} />, { ...size, fonts });
 
   const c = bill.analysis.consensus;
   const tone = OG.risk[c.riskLevel];
@@ -28,7 +28,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     Boolean,
   ) as string[];
 
-  return new ImageResponse(
+  return ogImage(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: OG.bg, fontFamily: 'Sans' }}>
         <div style={{ height: 14, background: tone.bar }} />

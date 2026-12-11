@@ -105,7 +105,7 @@ async function askLuna(requests, onProgress) {
     a?.source?.choice in QUESTIONS.source.criteria &&
     [a.stance.confidence, a.source.confidence, a.about?.noul, a.release?.noul].every((x) => typeof x === 'number' && x >= 0 && x <= 1);
   await mapLimit(requests, 4, async (r) => {
-    const res = await runModel('codex', lunaPrompt(r), { codexModel: 'gpt-6-luna', timeoutMs: 240_000 });
+    const res = await runModel('codex', lunaPrompt(r), { codexModel: 'gpt-6-luna'});
     if (res.status === 'ok' && valid(res.data)) answers.set(r.id, res.data);
     if (answers.size > saved) {
       saved = answers.size;

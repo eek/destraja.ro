@@ -196,7 +196,7 @@ ${list}
 
 Răspunde EXCLUSIV cu acest JSON:
 {"grupuri":[{"membri":[1,2],"cine":"...","ce":"..."}]}`;
-  const res = await runModel('codex', prompt, { mode: 'offline', timeoutMs: 3 * 60_000, label: `istoric-unire-${h.slug}` });
+  const res = await runModel('codex', prompt, { mode: 'offline', label: `istoric-unire-${h.slug}` });
   const groups = res.data?.grupuri;
   const n = h.anunturi.length;
   const seen = (groups ?? []).flatMap((g) => g.membri ?? []);
@@ -248,7 +248,7 @@ async function readBatch(slug, h, info, batch) {
   if (h.ratate && !Object.keys(h.ratate).length) delete h.ratate;
   if (!items.length) return { calls: 0, added: 0, missed };
 
-  const res = await runModel('codex', buildPrompt(info, h.anunturi, items), { mode: 'offline', timeoutMs: 6 * 60_000, label: `istoric-${slug}` });
+  const res = await runModel('codex', buildPrompt(info, h.anunturi, items), { mode: 'offline', label: `istoric-${slug}` });
   if (res.status !== 'ok' || !Array.isArray(res.data?.anunturi)) {
     console.log(`  ✗ ${info.id}: ${res.error ?? 'răspuns fără „anunturi”'}`);
     return { calls: 1, added: 0, failed: true };

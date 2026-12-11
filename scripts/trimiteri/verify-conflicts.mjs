@@ -301,7 +301,7 @@ async function main() {
     stats.checked++;
     let res;
     try {
-      res = (await runModel('agy', prompt, { mode: 'vision', timeoutMs: 300_000, label: `trimiteri-${c.id}` })).data;
+      res = (await runModel('agy', prompt, { mode: 'vision', label: `trimiteri-${c.id}` })).data;
     } catch (err) {
       console.log(`  ${c.natural_key}: ${err.message}`);
       stats.errors++;

@@ -21,13 +21,14 @@ const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest
 const logFile = path.join(ROOT, 'ops', 'logs', `rapoarte-${day}.log`);
 let output = '';
 
+// timeoutMs 0: fără limită, pentru pașii care cheamă modele (straja-reports.mjs): un model lent se așteaptă.
 function run(cmd, argv, timeoutMs = 1_800_000) {
   return new Promise((resolve) => {
     const child = spawn(cmd, argv, { cwd: ROOT, env: process.env, stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '';
     child.stdout.on('data', (c) => (out += c));
     child.stderr.on('data', (c) => (out += c));
-    const timer = setTimeout(() => child.kill('SIGTERM'), timeoutMs);
+    const timer = timeoutMs > 0 ? setTimeout(() => child.kill('SIGTERM'), timeoutMs) : null;
     child.on('close', (code) => {
       clearTimeout(timer);
       output += `\n$ ${cmd} ${argv.join(' ')}\n${out.trim()}\n${code === 0 ? '✓' : `✗ cod ${code}`}\n`;
@@ -52,7 +53,7 @@ async function main() {
   fs.writeFileSync(LOCK, String(process.pid));
   try {
     const paused = fs.existsSync(PUBLISH_PAUSE);
-    const triage = await run('node', ['scripts/straja-reports.mjs', '--defer-notify']);
+    const triage = await run('node', ['scripts/straja-reports.mjs', '--defer-notify'], 0);
     const counts = JSON.parse(triage.out.match(/✅ (\{.*?\})/)?.[1] ?? '{}');
     const decided = (counts.fixed ?? 0) + (counts.rejected ?? 0);
     if (decided && !paused) {
@@ -62,10 +63,10 @@ async function main() {
       const build = migrate.ok && (await run('npx', ['next', 'build'], 3_600_000));
       const deploy = build?.ok && (await run('npx', ['wrangler', 'deploy']));
       // E-mailul spune că rezultatul e pe pagină; fără publicare îl lăsăm pentru rularea următoare.
-      if (deploy?.ok) await run('node', ['scripts/straja-reports.mjs', '--notify']);
+      if (deploy?.ok) await run('node', ['scripts/straja-reports.mjs', '--notify'], 0);
     } else if (!paused) {
       // Rezultate decise mai devreme (de rularea zilnică) și încă netrimise, de exemplu după o eroare de trimitere.
-      await run('node', ['scripts/straja-reports.mjs', '--notify']);
+      await run('node', ['scripts/straja-reports.mjs', '--notify'], 0);
     }
     if (decided || !triage.ok || /✗|n-a plecat|eroare/.test(output)) {
       fs.mkdirSync(path.dirname(logFile), { recursive: true });

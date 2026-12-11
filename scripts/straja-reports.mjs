@@ -314,7 +314,7 @@ async function triageReport(report, bills) {
   if (link) return { status: 'review', note: `conține o legătură spre ${link[3]}, pe care modelele n-o pot deschide; de citit de mână` };
 
   const prompt = triagePrompt({ bill, analysis, target: report.target, comment: report.comment, official });
-  const results = await Promise.all(MODEL_KEYS.map((m) => runModel(m, prompt, { mode: 'offline', timeoutMs: 240000 })));
+  const results = await Promise.all(MODEL_KEYS.map((m) => runModel(m, prompt, { mode: 'offline'})));
   const sectionText = sectionFields(analysis, report.target).map((f) => f.value).join('\n');
   const votes = Object.fromEntries(
     results.map((r) => {
@@ -353,15 +353,15 @@ async function triageReport(report, bills) {
   const fields = sectionFields(analysis, report.target).filter((f) => claims.some((c) => contains(f.value, c)));
   if (!fields.length) return { status: 'review', note: 'afirmația nu e într-un câmp de text corectabil (poate fi scorul)', votes, triage };
 
-  const fix = await runModel('claude', fixPrompt({ bill, fields, claims, evidence, official }), { mode: 'offline', timeoutMs: 240000 });
+  const fix = await runModel('claude', fixPrompt({ bill, fields, claims, evidence, official }), { mode: 'offline'});
   const patches = fix.status === 'ok' ? validPatches(fix.data, fields, claims) : null;
   if (!patches) return { status: 'review', note: `corectura propusă nu a trecut verificările (${fix.status === 'ok' ? 'format' : fix.error})`, votes, triage };
 
   // Un verificator care nu răspunde (timeout, limită) mai primește o încercare; tăcerea nu e aprobare.
   const review = async (m) => {
     const prompt = reviewPrompt({ bill, patches, evidence, official });
-    const first = await runModel(m, prompt, { mode: 'offline', timeoutMs: 240000 });
-    return first.status === 'ok' ? first : runModel(m, prompt, { mode: 'offline', timeoutMs: 360000 });
+    const first = await runModel(m, prompt, { mode: 'offline'});
+    return first.status === 'ok' ? first : runModel(m, prompt, { mode: 'offline'});
   };
   const reviews = await Promise.all(['agy', 'codex'].map(review));
   const approved = reviews.every((r) => r.status === 'ok' && r.data?.approve === true);
@@ -451,7 +451,7 @@ Răspunde EXCLUSIV cu JSON: { "explanation": "<textul>" }`;
 async function explain(bill, entry) {
   const official = officialText(bill.slug);
   if (!official || !entry.quote || !(entry.claim || entry.before)) return null;
-  const r = await runModel('claude', explainPrompt({ bill, entry, official }), { mode: 'offline', timeoutMs: 240000 });
+  const r = await runModel('claude', explainPrompt({ bill, entry, official }), { mode: 'offline'});
   const text = r.status === 'ok' && typeof r.data?.explanation === 'string' ? r.data.explanation.trim() : '';
   // Ce pune între ghilimele trebuie să fie chiar în textul oficial.
   const quoted = [...text.matchAll(/„([^”]{8,})”/g)].map((m) => m[1]);

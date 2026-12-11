@@ -300,7 +300,7 @@ async function process1(slug) {
       const rows = rowKey(r.annex);
       for (const part of annexParts(r.annex)) {
         info.parts++;
-        const res = await runModel(model, prompt(sheet?.numar ?? slug, part, changes), { mode: 'offline', timeoutMs: 24 * 3600_000, label: `amendamente ${sheet?.numar ?? slug} ${r.file}` });
+        const res = await runModel(model, prompt(sheet?.numar ?? slug, part, changes), { mode: 'offline', label: `amendamente ${sheet?.numar ?? slug} ${r.file}` });
         if (res.status !== 'ok') throw new Error(res.error);
         const found = parseAmendments(res.data, hay, rows, r.file);
         amendments.push(...found);

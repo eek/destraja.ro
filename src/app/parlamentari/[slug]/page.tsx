@@ -56,6 +56,8 @@ export default async function MpPage({ params }: PageProps) {
   const admitted = ((await getAmendmentsByMp()).get(mp.slug) ?? []).filter((a) => a.status === 'admis');
   const votes = (await getVotesByMp()).get(mp.slug) ?? [];
   const signed = (await getSignedByMp()).byMp.get(mp.slug) ?? [];
+  // Restul celor două liste lungi, încărcat la cerere (src/app/parlamentari/[slug]/liste.json/route.ts).
+  const lists = `/parlamentari/${mp.slug}/liste.json`;
 
   const shared = new Map<string, number>();
   for (const b of [...own, ...ownChamber]) {
@@ -140,7 +142,7 @@ export default async function MpPage({ params }: PageProps) {
             <BillGrid bills={own} />
           </>
         )}
-        <SignedBills rows={signed} analysedCount={mp.billsCount} />
+        <SignedBills rows={signed} analysedCount={mp.billsCount} src={lists} />
         <p className="mt-6 max-w-[70ch] text-xs leading-5 text-muted">
           Lista cuprinde proiectele din consultarea Senatului și fișele Camerei Deputaților pe care le avem: toate proiectele
           înregistrate în 2026 și, din anii trecuți (din 2020), cele încă în dezbatere sau pe care le urmăream deja. Proiectele
@@ -153,7 +155,7 @@ export default async function MpPage({ params }: PageProps) {
         </p>
       </section>
 
-      <MpVotes votes={votes} role={mp.role} />
+      <MpVotes votes={votes} role={mp.role} src={lists} />
 
       {cosigners.length > 0 && (
         <section aria-labelledby="cosemnatari-title" className={`${panel} mt-12 p-5 sm:p-7`}>

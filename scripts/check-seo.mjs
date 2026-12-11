@@ -23,9 +23,9 @@ const LIMIT = Number(arg('limit', 0)) || Infinity;
 // Secțiunile ale căror adrese apar și în datele React din HTML: acolo căutăm șiruri care arată ca adrese și nu există.
 const SECTIONS = ['legi', 'camera', 'ordonante', 'parlamentari', 'agenda', 'presa', 'uitate', 'noutati', 'monitorul-oficial', 'metodologie', 'senat', 'docs', 'date'];
 // Adresele servite de Worker, nu din out/ (run_worker_first în wrangler.jsonc): linkurile spre ele nu se pot verifica aici,
-// iar în sitemap n-au ce căuta (/acte e noindex până la lansare, /documente sunt copiile PDF-urilor, /citari date JSON).
+// iar în sitemap n-au ce căuta (/acte e noindex până la lansare, /documente sunt copiile PDF-urilor, /citari și /voturi date JSON).
 const WORKER_PATHS = /^\/(api|admin|acte|documente)(\/|$)/;
-const NOT_IN_SITEMAP = /^\/(api|admin|acte|acte-indisponibil|acte-shell|documente|citari|date|docs)(\/|$)/;
+const NOT_IN_SITEMAP = /^\/(api|admin|acte|acte-indisponibil|acte-shell|documente|citari|voturi|date|docs)(\/|$)/;
 
 const errors = new Map();
 const warnings = new Map();

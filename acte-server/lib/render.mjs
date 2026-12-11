@@ -339,6 +339,9 @@ export function tableRows(b) {
   );
 }
 
+/** Pentru teste: blocurile unei unități, ca HTML. */
+export const renderBlocksForTest = (blocks) => renderBlocks(blocks);
+
 function renderBlocks(blocks, anchors = []) {
   return (blocks || []).map((b, i) => {
     if (b.t === 'table' && Array.isArray(b.rows)) {
@@ -350,7 +353,14 @@ ${head ? html`<thead>${rows.slice(0, head).map((row) => html`<tr>${row.map((c) =
 <tbody>${rows.slice(head).map((row) => html`<tr>${row.map((c) => cell('td', c, ''))}</tr>`)}</tbody></table></div>`;
     }
     if (b.t === 'note') return html`<p class="mt-2 rounded-lg bg-sunken px-3 py-2 text-sm leading-6 text-muted">${richText(b.text)}</p>`;
-    if (b.t === 'missing') return html`<p class="mt-2 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">Lipsește din copia noastră (${b.what || 'conținut'}): ${b.text || 'vezi Portalul Legislativ'}.</p>`;
+    if (b.t === 'missing') {
+      // v1.8: imaginile din actele portalului vin cu adresele lor (`links`), ca cititorul să le deschidă acolo.
+      const links = (Array.isArray(b.links) ? b.links : []).map(safeUrl).filter(Boolean).slice(0, 40);
+      const open = links.length
+        ? html` Vezi pe Portalul Legislativ: ${links.map((u, j) => html`${j ? ', ' : ''}<a class="underline underline-offset-2" href="${u}" rel="noopener">${links.length > 1 ? `imaginea ${j + 1}` : 'imaginea'}</a>`)}.`
+        : '';
+      return html`<p class="mt-2 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">Lipsește din copia noastră (${b.what || 'conținut'}): ${b.text || 'vezi Portalul Legislativ'}.${open}</p>`;
+    }
     return anchors[i]
       ? html`<p id="${anchors[i]}" class="mt-2 scroll-mt-24 text-[15px] leading-7 text-body">${richText(b.text ?? '')}</p>`
       : html`<p class="mt-2 text-[15px] leading-7 text-body">${richText(b.text ?? '')}</p>`;

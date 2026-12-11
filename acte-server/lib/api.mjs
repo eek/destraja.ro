@@ -232,7 +232,7 @@ function locate(u, id, topId = u.id) {
 
 /** Un bloc ca text simplu: tabelele pe rânduri cu „ | ”, ce lipsește din copie spus ca atare. */
 function blockText(b) {
-  if (b.t === 'missing') return `[Lipsește din copia noastră (${b.what || 'conținut'})${b.text ? `: ${b.text}` : ''}]`;
+  if (b.t === 'missing') return `[Lipsește din copia noastră (${b.what || 'conținut'})${b.text ? `: ${b.text}` : ''}${Array.isArray(b.links) && b.links.length ? `; pe Portalul Legislativ: ${b.links.slice(0, 5).join(' ')}` : ''}]`;
   if (b.t === 'table' && Array.isArray(b.rows)) return tableRows(b).map((r) => r.map((c) => c.text).join(' | ')).join('\n');
   return b.text ?? '';
 }

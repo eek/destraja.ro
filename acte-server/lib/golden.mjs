@@ -3,6 +3,8 @@
 //   node golden.mjs <meta.sqlite> <golden.json>
 
 import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
@@ -10,8 +12,32 @@ import { statusProblems } from './status.mjs';
 
 const INDEX_KINDS = ['lege', 'oug', 'og', 'hg', 'decret-lege', 'cod', 'decizie-ccr', 'decizie-iccj', 'decizie-iccj-ril', 'decizie-iccj-hp', 'ordin'];
 
-/** Întoarce [] dacă toate cazurile trec, altfel [{ case, error }]. */
-export function runGolden(db, golden) {
+/**
+ * Cititorul de blob-uri pentru verificările `text`: din blob_index la fragmentul lui din `blobsDir` (blobs/<seq>.sqlite).
+ * `openShard(seq)` poate da o bază deja deschisă (activarea are fragmentele deschise); altfel le deschidem aici.
+ */
+export function blobReader(db, { blobsDir = null, openShard = null } = {}) {
+  const ix = db.prepare('SELECT shard, n FROM blob_index WHERE hash = ?');
+  const own = new Map();
+  const shard = (seq) => {
+    if (openShard) return openShard(seq);
+    if (!own.has(seq)) own.set(seq, new DatabaseSync(`${pathToFileURL(path.join(blobsDir, `${String(seq).padStart(6, '0')}.sqlite`)).href}?immutable=1`, { readOnly: true }));
+    return own.get(seq);
+  };
+  return (hash) => {
+    const i = ix.get(hash);
+    if (!i) throw new Error(`blob lipsă din index: ${hash}`);
+    const row = shard(i.shard).prepare('SELECT n, z FROM blob WHERE hash = ?').get(hash);
+    if (!row) throw new Error(`blob lipsă din fragmentul ${i.shard}: ${hash}`);
+    return JSON.parse(zlib.inflateSync(row.z, { maxOutputLength: row.n }).toString('utf8'));
+  };
+}
+
+/**
+ * Întoarce [] dacă toate cazurile trec, altfel [{ case, error }]. `readBlob(hash)` (blobReader) e nevoie doar pentru
+ * verificările `text` (v1.8), care citesc documentul și unitățile.
+ */
+export function runGolden(db, golden, readBlob = null) {
   const failures = [];
   const actBySlug = db.prepare('SELECT * FROM acts WHERE slug = ?');
   const actById = db.prepare('SELECT * FROM acts WHERE id = ?');
@@ -102,6 +128,37 @@ export function runGolden(db, golden) {
       if ((n > 0) !== (ch.exists !== false)) throw new Error(`relația ${ch.relation.from} → ${ch.relation.to} (${ch.relation.effect}) ${n ? 'există' : 'lipsește'}`);
       return;
     }
+    if (ch.text) {
+      // v1.8: tabelele din textul publicat al unui act. {"text": slug, "era": 0, "table_blocks": {"min", "max", "unit":
+      // prefixul id-ului unității („anexa” prinde anexa-1, anexa-2/art-3), "min_cols"}}.
+      if (!readBlob) throw new Error(`text ${ch.text}: verificarea cere fragmentele (readBlob)`);
+      const a = resolveSlug(ch.text);
+      if (!a) throw new Error(`actul ${ch.text} lipsește`);
+      const t = db.prepare('SELECT doc FROM texts WHERE act_id = ? AND era = ? ORDER BY id LIMIT 1').get(a.id, ch.era ?? 0);
+      if (!t?.doc) throw new Error(`${ch.text}: n-are text publicat în era ${ch.era ?? 0}`);
+      const tb = ch.table_blocks;
+      if (!tb) throw new Error(`text ${ch.text}: lipsește table_blocks`);
+      const units = [];
+      const walk = (u) => {
+        if (!u || typeof u !== 'object') return;
+        units.push(u);
+        for (const c of u.children || []) walk(c);
+      };
+      for (const it of readBlob(t.doc).items || []) if (it.k === 'u') walk(it.u ?? readBlob(it.h));
+      let n = 0;
+      for (const u of units) {
+        if (tb.unit && !String(u.id ?? '').startsWith(tb.unit)) continue;
+        for (const b of u.blocks || []) {
+          if (b.t !== 'table' || !Array.isArray(b.rows)) continue;
+          const cols = Math.max(0, ...b.rows.map((r) => (Array.isArray(r) ? r.length : 0)));
+          if (!tb.min_cols || cols >= tb.min_cols) n++;
+        }
+      }
+      const what = `${ch.text}: ${n} tabele${tb.unit ? ` în ${tb.unit}*` : ''}${tb.min_cols ? ` cu cel puțin ${tb.min_cols} coloane` : ''}`;
+      if (tb.min != null && n < tb.min) throw new Error(`${what}, aștept cel puțin ${tb.min}`);
+      if (tb.max != null && n > tb.max) throw new Error(`${what}, aștept cel mult ${tb.max}`);
+      return;
+    }
     if (ch.count) {
       if (!/^[a-z_]+$/.test(ch.count.table)) throw new Error('count: tabel invalid');
       const n = db.prepare(`SELECT count(*) AS n FROM ${ch.count.table}`).get().n;
@@ -139,9 +196,10 @@ export function runGolden(db, golden) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const [file, gfile] = process.argv.slice(2);
+  // node golden.mjs <meta.sqlite> <golden.json> [<dosarul blobs>]: fără dosar, verificările `text` pică.
+  const [file, gfile, blobsDir] = process.argv.slice(2);
   const db = new DatabaseSync(`${pathToFileURL(file).href}?immutable=1`, { readOnly: true });
-  const f = runGolden(db, JSON.parse(fs.readFileSync(gfile, 'utf8')));
+  const f = runGolden(db, JSON.parse(fs.readFileSync(gfile, 'utf8')), blobsDir ? blobReader(db, { blobsDir }) : null);
   console.log(JSON.stringify({ ok: !f.length, failures: f }, null, 1));
   process.exit(f.length ? 1 : 0);
 }

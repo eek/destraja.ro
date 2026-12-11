@@ -21,6 +21,7 @@ import * as R from '../lib/render.mjs';
 import { search, actJson, relationsJson, textJson, ApiError } from '../lib/api.mjs';
 import { createActeServer } from '../lib/server.mjs';
 import { buildFixture } from '../tools/build-fixture.mjs';
+import { blobReader, runGolden } from '../lib/golden.mjs';
 import { transformShell } from '../tools/template.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -600,6 +601,7 @@ test('activare: un caz golden picat respinge generația și numește cazul', () 
     { case: 'forma', checks: [{ portal_id: 84137, resolves_to: 'lege-95-2006', not_an_act: true }] },
     { case: 'aprobare', checks: [{ relation: { from: 'lege-3-2026', to: 'oug-109-2024', effect: 'aproba' }, exists: true }] },
     { case: 'indexare', checks: [{ rule: 'indexable_whitelist' }] },
+    { case: 'fara-tabele', checks: [{ text: 'lege-3-2026', table_blocks: { max: 0 } }] },
   ] };
   fs.writeFileSync(path.join(root, 'release', 'rel-g', 'golden.json'), JSON.stringify(golden));
   fs.writeFileSync(path.join(root, 'release', 'rel-g', 'manifest.json'), JSON.stringify({ data_schema: { min: 1, max: 1 } }));
@@ -608,7 +610,7 @@ test('activare: un caz golden picat respinge generația și numește cazul', () 
   upload(root, good);
   const ok = activate(root, 'activate', '1');
   assert.equal(ok.code, 0, JSON.stringify(ok));
-  assert.match(ok.golden, /5 cazuri/);
+  assert.match(ok.golden, /6 cazuri/);
   const bad = buildFixture({ outDir: path.join(tmp, 'g2'), generation: 2, synthetic: false, mutate: (ctx) => { ctx.aliases.length = 0; } });
   upload(root, bad);
   const r = activate(root, 'activate', '2');
@@ -731,4 +733,33 @@ test('cuprinsul: fără capitole are articolele (legea de modificare I–XIII), 
   // multe articole fără capitole: pe rând, scurt
   const many = Array.from({ length: 30 }, (_, i) => ({ k: 'u', id: `art-${i + 1}` }));
   assert.match(String(R.toc(many)), />Art\. 30</);
+});
+
+test('golden `text` (v1.8): tabelele din textul publicat, pe unități și coloane', () => {
+  const real = blobReader(g.db, { blobsDir: path.join(fx.dataDir, 'blobs') });
+  const doc = g.db.prepare("SELECT t.doc FROM texts t JOIN acts a ON a.id = t.act_id WHERE a.slug = 'lege-3-2026' AND t.era = 0").get().doc;
+  const run = (tb, readBlob = real) => runGolden(g.db, { cases: [{ case: 't', checks: [{ text: 'lege-3-2026', table_blocks: tb }] }] }, readBlob);
+  assert.deepEqual(run({ max: 0 }), []);
+  assert.match(run({ min: 1 })[0].error, /0 tabele, aștept cel puțin 1/);
+  // Același document, cu o anexă care are un tabel de 3 coloane și unul de 2.
+  const withTables = (h) => {
+    if (h !== doc) return real(h);
+    const d = real(h);
+    d.items = [...d.items, { k: 'u', id: 'anexa-1', u: { id: 'anexa-1', kind: 'anexa', label: 'Anexa nr. 1', blocks: [
+      { t: 'table', head: 0, rows: [['A', 'B', 'C'], ['1', '2', '3']] },
+      { t: 'table', head: 0, rows: [['x', 'y']] },
+    ] } }];
+    return d;
+  };
+  assert.deepEqual(run({ min: 1, unit: 'anexa', min_cols: 3 }, withTables), []);
+  assert.match(run({ min: 2, unit: 'anexa', min_cols: 3 }, withTables)[0].error, /1 tabele în anexa\* cu cel puțin 3 coloane/);
+  assert.match(run({ max: 0, unit: 'art-' }, withTables).length ? 'x' : 'ok', /ok/);
+  assert.match(runGolden(g.db, { cases: [{ case: 't', checks: [{ text: 'lege-3-2026', table_blocks: { max: 0 } }] }] })[0].error, /cere fragmentele/);
+});
+
+test('blocul „missing” (v1.8): imaginile duc la Portalul Legislativ, doar pe https și pe gazde cunoscute', () => {
+  const out = String(R.renderBlocksForTest([{ t: 'missing', what: 'imagine', text: '2 imagini în Anexa nr. 3', links: ['https://legislatie.just.ro/ImaginiDinActe/1_H1.jpg', 'javascript:alert(1)', 'https://legislatie.just.ro/ImaginiDinActe/1_H2.jpg'] }]));
+  assert.match(out, /2 imagini în Anexa nr\. 3/);
+  assert.match(out, /href="https:\/\/legislatie\.just\.ro\/ImaginiDinActe\/1_H2\.jpg"[^>]*>imaginea 2</);
+  assert.doesNotMatch(out, /javascript/);
 });

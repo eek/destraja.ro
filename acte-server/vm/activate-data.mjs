@@ -13,7 +13,7 @@ import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
 import { schemaProblems, SCHEMA_VERSION } from '../lib/schema.mjs';
-import { runGolden } from '../lib/golden.mjs';
+import { blobReader, runGolden } from '../lib/golden.mjs';
 import { countGate, parseMerges, unresolvedSlugs } from '../lib/gate.mjs';
 import { statusProblems } from '../lib/status.mjs';
 
@@ -312,7 +312,7 @@ function activate(n) {
     const gfile = path.join(ROOT, 'release', 'current', 'golden.json');
     if (fs.existsSync(gfile)) {
       const spec = JSON.parse(fs.readFileSync(gfile, 'utf8'));
-      const failures = runGolden(db, spec);
+      const failures = runGolden(db, spec, blobReader(db, { openShard }));
       if (failures.length) throw new Reject('golden', `${failures[0].case}: ${failures[0].error}${failures.length > 1 ? ` (și încă ${failures.length - 1})` : ''}`, 1, { case: failures[0].case, failures: failures.slice(0, 10) });
       golden = `${(spec.cases || []).length} cazuri trecute`;
     }

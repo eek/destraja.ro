@@ -320,13 +320,34 @@ export function blockAnchors(unitId, blocks) {
   });
 }
 
+/**
+ * Rândurile unui tabel (contract §4.2, v1.8): celulele unite (`span`: [rând, coloană, rânduri, coloane], de la 0, cu
+ * rândurile de cap numărate) apar o dată, cu rowspan/colspan; pozițiile acoperite (scrise "" în grilă) nu se mai
+ * desenează. Fără `span`, fiecare celulă e a ei.
+ */
+export function tableRows(b) {
+  const spans = new Map();
+  const covered = new Set();
+  for (const sp of Array.isArray(b.span) ? b.span : []) {
+    const [r, c, rs, cs] = (Array.isArray(sp) ? sp : []).map((x) => Math.trunc(Number(x)));
+    if (!(r >= 0 && c >= 0 && rs >= 1 && cs >= 1) || (rs === 1 && cs === 1) || covered.has(`${r},${c}`)) continue;
+    spans.set(`${r},${c}`, { rs: Math.min(rs, b.rows.length - r), cs });
+    for (let i = r; i < r + rs; i++) for (let j = c; j < c + cs; j++) if (i !== r || j !== c) covered.add(`${i},${j}`);
+  }
+  return b.rows.map((row, r) =>
+    (Array.isArray(row) ? row : []).flatMap((text, c) => (covered.has(`${r},${c}`) ? [] : [{ text: String(text ?? ''), ...(spans.get(`${r},${c}`) || { rs: 1, cs: 1 }) }])),
+  );
+}
+
 function renderBlocks(blocks, anchors = []) {
   return (blocks || []).map((b, i) => {
     if (b.t === 'table' && Array.isArray(b.rows)) {
       const head = Math.max(0, Math.min(b.head || 0, b.rows.length));
+      const rows = tableRows(b);
+      const cell = (tag, c, extra) => raw(`<${tag}${c.rs > 1 ? ` rowspan="${c.rs}"` : ''}${c.cs > 1 ? ` colspan="${c.cs}"` : ''}${extra} class="${tag === 'th' ? 'border border-line bg-sunken px-2 py-1 text-left align-bottom font-semibold' : 'border border-line px-2 py-1 align-top'}">${richText(c.text)}</${tag}>`);
       return html`<div class="my-3 overflow-x-auto"><table class="min-w-full border-collapse text-sm">
-${head ? html`<thead>${b.rows.slice(0, head).map((row) => html`<tr>${row.map((c) => html`<th scope="col" class="border border-line bg-sunken px-2 py-1 text-left font-semibold">${richText(c)}</th>`)}</tr>`)}</thead>` : ''}
-<tbody>${b.rows.slice(head).map((row) => html`<tr>${row.map((c) => html`<td class="border border-line px-2 py-1 align-top">${richText(c)}</td>`)}</tr>`)}</tbody></table></div>`;
+${head ? html`<thead>${rows.slice(0, head).map((row) => html`<tr>${row.map((c) => cell('th', c, ' scope="col"'))}</tr>`)}</thead>` : ''}
+<tbody>${rows.slice(head).map((row) => html`<tr>${row.map((c) => cell('td', c, ''))}</tr>`)}</tbody></table></div>`;
     }
     if (b.t === 'note') return html`<p class="mt-2 rounded-lg bg-sunken px-3 py-2 text-sm leading-6 text-muted">${richText(b.text)}</p>`;
     if (b.t === 'missing') return html`<p class="mt-2 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">Lipsește din copia noastră (${b.what || 'conținut'}): ${b.text || 'vezi Portalul Legislativ'}.</p>`;
@@ -387,18 +408,30 @@ export function labelFromId(id) {
   return id;
 }
 const isArticle = (it) => it.k === 'u' && (it.u ? it.u.kind === 'articol' : /^art-/.test(it.id || ''));
+/** Eticheta unei unități din cuprins: a unității încărcate, a elementului (v1.8, „Articolul I”), altfel din id. */
+const itemLabel = (it) => it.u?.label || it.label || labelFromId(it.u?.id || it.id);
 
-function toc(items, base = '') {
-  const entries = items.filter((it) => it.k === 'h' || (it.k === 'u' && !isArticle(it)));
+/**
+ * Cuprinsul: cu titluri și capitole, ele și unitățile din afara articolelor (preambul, anexe, formula); fără capitole,
+ * toate unitățile, ca o lege de modificare cu articolele I–XIII să nu aibă un cuprins doar cu preambulul și formula.
+ * Peste 20 de articole fără capitole, articolele stau pe rând, scurt („Art. 12”).
+ */
+export function toc(items, base = '') {
+  const headings = items.some((it) => it.k === 'h');
   const arts = items.filter(isArticle).length;
-  if (!entries.length && arts < 12) return '';
+  if (!headings && arts < 6) return '';
+  const entries = headings ? items.filter((it) => it.k === 'h' || (it.k === 'u' && !isArticle(it))) : items.filter((it) => it.k === 'u');
+  const link = (it, label) => html`<a class="${C.quiet}" href="${base}${unitHref(it.u?.id || it.id)}">${richText(label)}</a>`;
+  const compact = !headings && arts > 20;
   return html`<details class="mt-4 rounded-xl bg-sunken p-4 text-sm">
 <summary class="cursor-pointer font-semibold text-ink">Cuprins (${countWord(arts, 'articol', 'articole')})</summary>
-<ol class="mt-3 space-y-1">${entries.map((it) =>
-    it.k === 'h'
-      ? html`<li class="${(it.level || 1) > 2 ? 'pl-4' : ''} text-body">${richText(it.label)}${it.title ? html` · ${richText(it.title)}` : ''}</li>`
-      : html`<li><a class="${C.quiet}" href="${base}${unitHref(it.u?.id || it.id)}">${richText(it.u?.label || labelFromId(it.id))}</a></li>`,
-  )}</ol>
+${compact
+    ? html`<ol class="mt-3 flex flex-wrap gap-x-3 gap-y-1">${entries.map((it) => html`<li>${link(it, isArticle(it) ? itemLabel(it).replace(/^Articolul\s+/, 'Art. ') : itemLabel(it))}</li>`)}</ol>`
+    : html`<ol class="mt-3 space-y-1">${entries.map((it) =>
+        it.k === 'h'
+          ? html`<li class="${(it.level || 1) > 2 ? 'pl-4' : ''} text-body">${richText(it.label)}${it.title ? html` · ${richText(it.title)}` : ''}</li>`
+          : html`<li>${link(it, itemLabel(it))}</li>`,
+      )}</ol>`}
 </details>`;
 }
 

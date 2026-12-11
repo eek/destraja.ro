@@ -5,7 +5,7 @@
 import { parseCitation, ftsQuery } from './cite.mjs';
 import { numberNorm } from './norm.mjs';
 import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate } from './format.mjs';
-import { actUrl, robotsFor, labelFromId, blockAnchors } from './render.mjs';
+import { actUrl, robotsFor, labelFromId, blockAnchors, tableRows } from './render.mjs';
 
 const KIND_WEIGHT = { cod: 6, lege: 5, oug: 5, og: 4, hg: 4, 'decret-lege': 3, 'decizie-ccr': 3 };
 const KIND_RE = /^[a-z0-9-]{1,40}$/;
@@ -233,7 +233,7 @@ function locate(u, id, topId = u.id) {
 /** Un bloc ca text simplu: tabelele pe rânduri cu „ | ”, ce lipsește din copie spus ca atare. */
 function blockText(b) {
   if (b.t === 'missing') return `[Lipsește din copia noastră (${b.what || 'conținut'})${b.text ? `: ${b.text}` : ''}]`;
-  if (b.t === 'table' && Array.isArray(b.rows)) return b.rows.map((r) => r.join(' | ')).join('\n');
+  if (b.t === 'table' && Array.isArray(b.rows)) return tableRows(b).map((r) => r.map((c) => c.text).join(' | ')).join('\n');
   return b.text ?? '';
 }
 
@@ -434,7 +434,7 @@ function changesAfter(g, act, validFrom) {
   return list;
 }
 
-const unitLabel = (it) => (it.u ? it.u.label || labelFromId(it.u.id) : labelFromId(it.id));
+const unitLabel = (it) => (it.u ? it.u.label || labelFromId(it.u.id) : it.label || labelFromId(it.id));
 const unitText = (u) => [u.title, flatten(u)].filter(Boolean).join('\n');
 
 /** GET /api/acte/<slug>/text?forma=&unitati=&de_la=&max=&cuprins=1. */

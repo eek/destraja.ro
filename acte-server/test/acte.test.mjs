@@ -701,3 +701,34 @@ test('anexa publicată ca act separat (acts.annex_of, v1.7): legături în ambel
     ga.close?.();
   }
 });
+
+test('tabelele (contract §4.2, v1.8): celulele unite apar o dată, cu rowspan/colspan; fără span, grila întreagă', () => {
+  const b = { t: 'table', head: 1, rows: [['Bunuri', '', 'Valoare'], ['Teren', 'intravilan', '100'], ['', 'extravilan', '50']], span: [[0, 0, 1, 2], [1, 0, 2, 1]] };
+  const rows = R.tableRows(b);
+  assert.deepEqual(rows.map((r) => r.map((c) => c.text)), [['Bunuri', 'Valoare'], ['Teren', 'intravilan', '100'], ['extravilan', '50']]);
+  assert.equal(rows[0][0].cs, 2);
+  assert.equal(rows[1][0].rs, 2);
+  // span stricat sau 1×1: ignorat, celula rămâne a ei
+  assert.deepEqual(R.tableRows({ rows: [['a', 'b']], span: [[0, 0, 1, 1], ['x'], [5, 5, 2, 2]] }).map((r) => r.length), [2]);
+  // rowspan care trece de ultimul rând e tăiat la tabel
+  assert.equal(R.tableRows({ rows: [['a'], ['']], span: [[0, 0, 9, 1]] })[0][0].rs, 2);
+});
+
+test('cuprinsul: fără capitole are articolele (legea de modificare I–XIII), cu eticheta elementului din v1.8', () => {
+  const romans = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+  const items = [{ k: 'u', id: 'preambul' }, ...romans.map((r, i) => ({ k: 'u', id: `art-${i + 1}`, label: `Articolul ${r}` })), { k: 'u', id: 'formula' }];
+  const out = String(R.toc(items));
+  assert.match(out, /Cuprins \(7 articole\)/);
+  assert.match(out, /href="#art-3">Articolul III</);
+  assert.match(out, /Preambul/);
+  // puține articole fără capitole: fără cuprins
+  assert.equal(String(R.toc(items.slice(0, 4))), '');
+  // cu capitole: capitolele și unitățile din afara articolelor, ca până acum
+  const withH = [{ k: 'h', level: 1, label: 'Capitolul I', title: 'Dispoziții generale' }, ...items];
+  const outH = String(R.toc(withH));
+  assert.match(outH, /Capitolul I/);
+  assert.doesNotMatch(outH, /Articolul III/);
+  // multe articole fără capitole: pe rând, scurt
+  const many = Array.from({ length: 30 }, (_, i) => ({ k: 'u', id: `art-${i + 1}` }));
+  assert.match(String(R.toc(many)), />Art\. 30</);
+});

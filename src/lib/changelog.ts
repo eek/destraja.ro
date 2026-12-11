@@ -40,6 +40,16 @@ export const CHANGELOG: ChangeDay[] = [
           alt: 'Secțiunea „Cum s-a votat” de pe pagina Pl-x 530/2026: sub parlamentarii care au votat altfel decât grupul, lista „Cum a votat fiecare deputat (270)”, deschisă cu un clic, cu deputații care au votat pentru, pe grupuri.',
         },
       },
+      {
+        kind: 'schimbat',
+        title: '„Ce strică” pune întâi oamenii pe care îi lovește legea',
+        text: 'Analizele spun acum, primele și în cuvinte simple, pe cine lovește direct o prevedere și ce pierde: un mandat, un loc de muncă, bani, o proprietate sau un drept. La „Ce strică”, aceste puncte vin înaintea problemelor de procedură, de transparență sau de redactare, iar o regulă aplicată unor fapte de dinainte de lege (retroactiv) e socotită un risc, chiar dacă rezolvă o problemă. La Legea integrității (Pl-x 530/2026), pierderea mandatului pentru primarii și consilierii găsiți deja incompatibili era punctul 5 din 20, scris în limbaj juridic, iar comparația formelor o numea îmbunătățire; acum e primul punct, iar comparația spune că proiectul a devenit mai riscant. Listele celorlalte proiecte se refac treptat, în săptămânile următoare, întâi la cele mai riscante.',
+        link: { href: '/camera/plx-530-2026#bine-rau', label: 'Vezi la Pl-x 530/2026' },
+        shot: {
+          id: '2026-12-12-ce-strica-oamenii',
+          alt: 'Secțiunea „Ce e bine și ce strică” de pe pagina Pl-x 530/2026: primul punct de la „Ce strică” spune că primarii, consilierii, demnitarii și funcționarii găsiți deja incompatibili își pierd mandatul sau postul în 30 de zile, retroactiv.',
+        },
+      },
     ],
   },
   {

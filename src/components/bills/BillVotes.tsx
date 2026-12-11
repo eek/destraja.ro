@@ -1,51 +1,20 @@
 import Link from 'next/link';
-import { ArrowDown, ChevronDown, ExternalLink } from 'lucide-react';
+import { ArrowDown, ExternalLink } from 'lucide-react';
 import type { BillVotes as Data, CommitteeStatement, PlenaryVote, VoteChoice, VoteMember } from '@/lib/types';
-import {
-  CHAMBER_NAME,
-  CHAMBER_SITE,
-  CHOICES,
-  MEMBER_WORD,
-  resultHeadline,
-  subjectLabel,
-  totalsSentence,
-  voteLabel,
-} from '@/lib/vote-text';
-import { PARTY_ORDER } from '@/lib/site';
+import { CHAMBER_NAME, CHAMBER_SITE, MEMBER_WORD, partyRank, resultHeadline, subjectLabel, totalsSentence, voteLabel } from '@/lib/vote-text';
 import { countWord, formatDateRo } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import { PartyTag, panel } from '@/components/ui';
+import ChoiceMarker from './ChoiceMarker';
+import NominalList from './NominalList';
 
-// Varianta propusă de Gemini (design/voturi), aleasă pe 5 noiembrie 2026. Votul are doar tonuri de bleumarin și ardezie,
-// cu forme diferite (pătrat plin, cerc, linie, punct) și mereu cu etichetă: roșul, galbenul și verdele înseamnă riscul
-// proiectului, iar albastrul și violetul, coalițiile.
+// Votul are doar tonuri de bleumarin și ardezie (ChoiceMarker.tsx): roșul, galbenul și verdele înseamnă riscul proiectului.
 const BAR_TONE: Record<VoteChoice, string> = {
   pentru: 'bg-brand',
   contra: 'bg-brand/40',
   abtinere: 'bg-faint',
   'nu a votat': 'bg-line-strong',
   'fără vot': 'bg-line',
-};
-
-function ChoiceMarker({ choice }: { choice: VoteChoice }) {
-  if (choice === 'pentru') {
-    return <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px] bg-brand" aria-hidden />;
-  }
-  if (choice === 'contra') {
-    return <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-brand/45" aria-hidden />;
-  }
-  if (choice === 'abtinere') {
-    return <span className="inline-block h-1.5 w-3 shrink-0 rounded-full bg-faint" aria-hidden />;
-  }
-  if (choice === 'nu a votat') {
-    return <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-line-strong" aria-hidden />;
-  }
-  return <span className="inline-block h-2 w-2 shrink-0 rounded-[2px] bg-line" aria-hidden />;
-}
-
-const partyRank = (p: string) => {
-  const i = PARTY_ORDER.indexOf(p);
-  return i < 0 ? PARTY_ORDER.length - 1 : i;
 };
 
 interface Dissenter {
@@ -175,82 +144,16 @@ function DissentersBlock({ dissenters, question, pages }: { dissenters: Dissente
   );
 }
 
-function Nominal({ v, pages }: { v: PlenaryVote; pages: Set<string> }) {
-  const [one, many] = MEMBER_WORD[v.chamber];
-  const groups = CHOICES.map((choice) => [choice, v.members.filter((m) => m.vote === choice)] as const).filter(
-    ([, list]) => list.length > 0
-  );
-
-  return (
-    <details className="group mt-4 border-t border-line pt-2">
-      <summary className="inline-flex min-h-11 w-full cursor-pointer list-none items-center justify-between gap-3 rounded-lg py-2 text-sm font-semibold text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus [&::-webkit-details-marker]:hidden">
-        <span>
-          Cum a votat fiecare {one}{' '}
-          <span className="font-normal tabular-nums text-muted">({v.members.length})</span>
-        </span>
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-link">
-          <span className="group-open:hidden">Deschide lista</span>
-          <span className="hidden group-open:inline">Închide lista</span>
-          <ChevronDown className="h-4 w-4 transition-transform duration-200 group-open:rotate-180" aria-hidden />
-        </span>
-      </summary>
-
-      <div className="mt-2 space-y-6 pb-2">
-        {groups.map(([choice, list]) => {
-          const byParty = new Map<string, VoteMember[]>();
-          for (const m of list) {
-            byParty.set(m.party, [...(byParty.get(m.party) ?? []), m]);
-          }
-          const sortedParties = [...byParty.entries()].sort((a, b) => partyRank(a[0]) - partyRank(b[0]));
-
-          return (
-            <div key={choice} className="rounded-xl bg-sunken px-4 py-3.5">
-              <h4 className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5 text-sm font-semibold text-ink">
-                <span className="inline-flex items-center gap-2">
-                  <ChoiceMarker choice={choice} />
-                  {voteLabel(choice, v.question)}
-                </span>
-                <span className="text-xs font-normal tabular-nums text-muted">
-                  {countWord(list.length, one, many)}
-                </span>
-              </h4>
-
-              <div className="mt-3 divide-y divide-line">
-                {sortedParties.map(([party, members]) => {
-                  const sortedMembers = [...members].sort((a, b) => a.name.localeCompare(b.name, 'ro'));
-                  return (
-                    <div key={party} className="py-3 first:pt-0 last:pb-0">
-                      <div className="mb-2 flex items-center justify-between gap-2">
-                        <PartyTag party={party} />
-                        <span className="text-xs tabular-nums text-muted">{sortedMembers.length}</span>
-                      </div>
-                      <ul className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
-                        {sortedMembers.map((m, i) => (
-                          <li key={`${m.mp}-${i}`} className="py-0.5 text-sm leading-6 text-body">
-                            <MemberName m={m} pages={pages} />
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </details>
-  );
-}
-
 function PlenaryBlock({
   v,
+  slug,
   pages,
   billId,
   stepIndex,
   totalSteps,
 }: {
   v: PlenaryVote;
+  slug: string;
   pages: Set<string>;
   billId: string;
   stepIndex: number;
@@ -430,7 +333,16 @@ function PlenaryBlock({
         </p>
       ) : null}
 
-      {v.members.length > 0 && <Nominal v={v} pages={pages} />}
+      {v.members.length > 0 && (
+        <NominalList
+          src={`/voturi/${slug}.json`}
+          vote={`${v.chamber}-${v.id}`}
+          count={v.members.length}
+          chamber={v.chamber}
+          question={v.question}
+          url={v.url}
+        />
+      )}
 
       <div className="mt-2 border-t border-line pt-2">
         <a
@@ -554,6 +466,7 @@ function Committee({ list, billId }: { list: CommitteeStatement[]; billId: strin
 /**
  * Cum s-a votat: voturile nominale din plen (Senat și Cameră, în ordine cronologică), cu totalurile și ponderea
  * fiecărui grup parlamentar, parlamentarii care au votat diferit de grupul lor, lista nominală și raportul comisiei.
+ * Lista nominală nu e în pagină: o aduce NominalList din /voturi/<slug>.json când e deschisă.
  */
 export default function BillVotes({ data, pages, billId }: { data: Data | null; pages: Set<string>; billId: string }) {
   if (!data || (!data.votes.length && !data.committee.length)) return null;
@@ -591,6 +504,7 @@ export default function BillVotes({ data, pages, billId }: { data: Data | null; 
             <li key={`${v.chamber}-${v.id}`} className="py-6 first:pt-5 last:pb-2">
               <PlenaryBlock
                 v={v}
+                slug={data.slug}
                 pages={pages}
                 billId={billId}
                 stepIndex={index + 1}

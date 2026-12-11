@@ -299,6 +299,23 @@ p, li, blockquote, dd {
   contain-intrinsic-size: auto 640px;
 }
 
+/* Butoanele care încarcă listele la cerere (src/lib/liste.ts) nu fac nimic fără JavaScript: atunci nu le arătăm. */
+@media (scripting: none) {
+  .js-only {
+    display: none !important;
+  }
+}
+
+/* „Se încarcă…” apare doar dacă lista întârzie: de obicei fișierul e deja cerut la hover și vine imediat. */
+.list-wait {
+  animation: list-wait 160ms ease-out 250ms both;
+}
+@keyframes list-wait {
+  from {
+    opacity: 0;
+  }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }

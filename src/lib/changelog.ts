@@ -28,6 +28,21 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-12',
+    items: [
+      {
+        kind: 'schimbat',
+        title: 'Paginile proiectelor și ale parlamentarilor se încarcă mai repede',
+        text: 'Listele lungi nu mai vin odată cu pagina, ci abia când le deschizi. Pe pagina unui proiect, la „Cum s-a votat”, rezultatul, cifrele și voturile pe grupuri se văd ca înainte, iar lista cu votul fiecărui deputat sau senator apare când apeși „Deschide lista”. Pe pagina unui parlamentar vezi primele 20 de proiecte semnate și primele 20 de voturi; restul apar la „Arată toate”, iar filtrele caută în toată lista. Paginile parlamentarilor cu sute de voturi au acum cam un sfert din mărimea de dinainte, iar pagina Legii integrității (Pl-x 530/2026) e cu 40% mai mică, așa că se deschid mai repede, mai ales pe telefon.',
+        link: { href: '/camera/plx-530-2026#voturi', label: 'Vezi la Pl-x 530/2026' },
+        shot: {
+          id: '2026-12-12-liste-la-cerere',
+          alt: 'Secțiunea „Cum s-a votat” de pe pagina Pl-x 530/2026: sub parlamentarii care au votat altfel decât grupul, lista „Cum a votat fiecare deputat (270)”, deschisă cu un clic, cu deputații care au votat pentru, pe grupuri.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-11',
     items: [
       {

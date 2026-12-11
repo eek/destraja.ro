@@ -1,6 +1,7 @@
 // Cuvintele pentru voturi, comune paginilor proiectelor și ale parlamentarilor (fără acces la fișiere).
 import type { PlenaryVote, VoteChoice } from './types';
 import { countWord } from './format';
+import { PARTY_ORDER } from './site';
 
 export const CHAMBER_NAME: Record<PlenaryVote['chamber'], string> = { cdep: 'Camera Deputaților', senat: 'Senatul' };
 export const CHAMBER_SITE: Record<PlenaryVote['chamber'], string> = { cdep: 'cdep.ro', senat: 'senat.ro' };
@@ -8,6 +9,12 @@ export const MEMBER_WORD: Record<PlenaryVote['chamber'], [string, string]> = { c
 
 /** Ordinea grupurilor de voturi în listă. */
 export const CHOICES: VoteChoice[] = ['pentru', 'contra', 'abtinere', 'nu a votat', 'fără vot'];
+
+/** Locul grupului în liste (PARTY_ORDER); grupurile necunoscute stau lângă neafiliați. */
+export const partyRank = (p: string) => {
+  const i = PARTY_ORDER.indexOf(p);
+  return i < 0 ? PARTY_ORDER.length - 1 : i;
+};
 
 /** „Pentru”, „Contra respingerii”…: votul citit împreună cu întrebarea pusă la vot. */
 export function voteLabel(vote: VoteChoice, question: PlenaryVote['question']) {

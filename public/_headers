@@ -29,3 +29,10 @@
 # Citările fiecărui proiect (/citari/<slug>.json), citite de pagina lui în browser; nici ele nu sunt de căutat.
 /citari/*
   X-Robots-Tag: noindex
+
+# Listele încărcate la cerere (src/lib/liste.ts): lista nominală a voturilor unui proiect și restul listelor unui
+# parlamentar. Le citește pagina în browser; nu sunt de căutat.
+/voturi/*
+  X-Robots-Tag: noindex
+/parlamentari/:slug/liste.json
+  X-Robots-Tag: noindex

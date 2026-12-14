@@ -11,6 +11,8 @@
 //   node scripts/straja-simulare-raport.mjs                              # în ~/work/destraja-eval/simulare
 //   node scripts/straja-simulare-raport.mjs --seed=7 --sample=60 --out=/cale/dosar
 //   node scripts/straja-simulare-raport.mjs --slug=plx-530-2026           # un proiect, tot, în consolă
+//   node scripts/straja-simulare-raport.mjs --tag=v2                      # REPORT-v2.md, ca să păstrezi rulările
+//   node scripts/straja-simulare-raport.mjs --list=ghilimele --max=40 --passage=400   # instrucțiunile cu un motiv
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

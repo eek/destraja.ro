@@ -101,7 +101,6 @@ export interface SimulareView {
 }
 
 const label = (num: string) => `Art. ${num}`;
-const parLabel = (id: string) => `(${id})`;
 
 // Pe scurt, ce face fiecare instrucțiune; din instrucțiunea citită, nu din textul nou.
 function summaryOf(s: ArticleSim): string {
@@ -127,36 +126,45 @@ function summaryOf(s: ArticleSim): string {
   return [...parts].join(', ');
 }
 
-/** Sub cât text un articol se arată întreg; peste, rândurile neschimbate se strâng. */
-const SHOW_ALL = 1800;
+/** Sub cât text un articol se arată întreg; peste, rândurile neschimbate departe de o modificare se strâng. */
+const SHOW_ALL = 900;
+/** Câte rânduri neschimbate rămân, ca context, înainte și după fiecare modificare. */
+const CONTEXT = 1;
 
-/** Rândurile neschimbate strânse, cu numerele alineatelor („alin. (1)–(3) neschimbate”). */
+/** Marcajul de la începutul rândului: „(3^1)”, „b)”, „12.”. */
+const markOf = (r: DiffRow) => {
+  const t = r.segs[0]?.t === 'eq' ? r.segs[0].b : '';
+  return /^(\(\d+(?:\^\d+)?\)|[a-z]{1,2}(?:\^\d+)?\)|\d+(?:\^\d+)?\.)\s/.exec(t)?.[1] ?? null;
+};
+
+/** Ce scrie în locul unui șir de rânduri neschimbate: „Alineatele (1)–(3), neschimbate”, „Literele a)–f), neschimbate”. */
+function skipLabel(run: DiffRow[]): string {
+  const marks = run.map(markOf);
+  const [first, last] = [marks[0], marks.at(-1)];
+  if (marks.every((m) => m && m.startsWith('('))) return `Alineatele ${first}–${last}, neschimbate`;
+  if (marks.every((m) => m && /^[a-z]/.test(m))) return `Literele ${first}–${last}, neschimbate`;
+  return first && last ? `${run.length} rânduri neschimbate, de la ${first} la ${last}` : `${run.length} rânduri neschimbate`;
+}
+
+/** Rândurile neschimbate departe de orice modificare, strânse într-un rând de text (doar la articolele lungi). */
 export function compactRows(rows: DiffRow[]): ViewRow[] {
   const size = rows.reduce((n, r) => n + r.segs.reduce((m, s) => m + (s.t === 'eq' ? s.b.length : s.s.length), 0), 0);
   if (size <= SHOW_ALL) return rows;
+  const near = rows.map((_, i) => rows.slice(Math.max(0, i - CONTEXT), i + CONTEXT + 1).some((r) => r.kind !== 'same'));
   const out: ViewRow[] = [];
   let run: DiffRow[] = [];
   const flush = () => {
-    if (!run.length) return;
-    const ids = run.map((r) => (r.segs[0]?.t === 'eq' ? /^\((\d+(?:\^\d+)?)\)/.exec(r.segs[0].b)?.[1] : null)).filter(Boolean) as string[];
-    const what =
-      ids.length === run.length && ids.length > 1
-        ? `Alineatele ${parLabel(ids[0])}–${parLabel(ids.at(-1)!)}, neschimbate`
-        : ids.length === run.length
-          ? `Alineatul ${parLabel(ids[0])}, neschimbat`
-          : run.length === 1
-            ? 'Un rând neschimbat'
-            : `${run.length} rânduri neschimbate`;
-    out.push({ kind: 'skip', label: what });
+    if (run.length === 1) out.push(run[0]);
+    else if (run.length) out.push({ kind: 'skip', label: skipLabel(run) });
     run = [];
   };
-  for (const r of rows) {
-    if (r.kind === 'same') run.push(r);
+  rows.forEach((r, i) => {
+    if (r.kind === 'same' && !near[i]) run.push(r);
     else {
       flush();
       out.push(r);
     }
-  }
+  });
   flush();
   return out;
 }

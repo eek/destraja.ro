@@ -57,6 +57,7 @@ import BillVotes from '@/components/bills/BillVotes';
 import { getBillVotes } from '@/lib/votes';
 import { getRelatedActs, relatedCount } from '@/lib/related';
 import RelatedActs, { RelatedActsLink } from '@/components/bills/RelatedActs';
+import BillSimulare from '@/components/bills/BillSimulare';
 import BillHappenings from '@/components/bills/BillHappenings';
 import ScoreTrajectory, { ScoreHistory, avizeOpinions } from '@/components/bills/ScoreTrajectory';
 import { getBillAvize, getCommitteeAvize } from '@/lib/avize';
@@ -433,6 +434,8 @@ export default async function CameraBillPage({ params }: PageProps) {
             <FollowLine billId={bill.numar} className="mt-6" />
           </>
         )}
+
+        <BillSimulare slug={slug} />
 
         {f.comisii && (
           <section aria-labelledby="comisii" className="mt-12">

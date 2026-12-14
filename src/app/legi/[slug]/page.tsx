@@ -42,6 +42,7 @@ import { citation } from '@/lib/export';
 import BillAvize from '@/components/bills/BillAvize';
 import { getRelatedActs, relatedCount } from '@/lib/related';
 import RelatedActs, { RelatedActsLink } from '@/components/bills/RelatedActs';
+import BillSimulare from '@/components/bills/BillSimulare';
 import BillHappenings from '@/components/bills/BillHappenings';
 import ScoreTrajectory, { ScoreHistory, senateOpinions } from '@/components/bills/ScoreTrajectory';
 import BillVersions from '@/components/camera/BillVersions';
@@ -404,6 +405,8 @@ export default async function BillDetailPage({ params }: PageProps) {
             </div>
           </section>
         )}
+
+        <BillSimulare slug={slug} />
 
         <ShareBill share={share} billId={bill.id} builtOn={builtOn} />
         <FollowLine billId={bill.id} className="mt-6" />

@@ -66,6 +66,7 @@ import { chamberHappenings, getBillHistory } from '@/lib/istoric';
 import Cited from '@/components/cite/Cited';
 import Linked from '@/components/links/Linked';
 import ShareBill, { ShareBillButtons } from '@/components/bills/ShareBill';
+import FollowBill from '@/components/bills/FollowBill';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
 import { getVerifiedBillNotices, pdfHref, plainNote } from '@/lib/trimiteri';
@@ -244,7 +245,11 @@ export default async function CameraBillPage({ params }: PageProps) {
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Toate proiectele de la Cameră
         </Link>
-        <ShareBillButtons share={share} billId={bill.numar} builtOn={builtOn} className="flex sm:hidden" />
+        {/* Pe telefon, „Urmărește” și „Trimite” stau pe rândul cu „Toate proiectele”; pe ecran lat, în colțul antetului. */}
+        <div className="ml-auto flex items-center gap-2 sm:hidden">
+          <FollowBill slug={slug} billId={bill.numar} />
+          <ShareBillButtons share={share} billId={bill.numar} builtOn={builtOn} className="flex" />
+        </div>
         <a
           href={bill.url}
           target="_blank"
@@ -277,7 +282,10 @@ export default async function CameraBillPage({ params }: PageProps) {
                 {f.numarSenat && ` · ${f.numarSenat} la Senat`}
                 {older && ` · înregistrat în ${year}`}
               </span>
-              <ShareBillButtons share={share} billId={bill.numar} builtOn={builtOn} className="hidden sm:flex" />
+              <div className="ml-auto hidden items-center gap-2 sm:flex">
+                <FollowBill slug={slug} billId={bill.numar} />
+                <ShareBillButtons share={share} billId={bill.numar} builtOn={builtOn} className="flex" />
+              </div>
             </div>
             {/* Starea proiectului, sub insignă: întâi „niciun pas din …” (StuckLine), apoi prospețimea analizei. */}
             {(still || analysis) && (

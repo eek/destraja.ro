@@ -386,6 +386,11 @@ export async function getCoverage() {
   return { senate_bills: senate.length, ...coverage };
 }
 
+/** Fișa Camerei legată (verificat) de un proiect al Senatului, cu dosar comun; pașii ei intră în /urmarite/stare.json. */
+export async function getLinkedChamberBill(senateSlug: string): Promise<CdepBill | null> {
+  return (await getLinks()).bySenate.get(senateSlug)?.bill ?? null;
+}
+
 /** Numerele BP (propuneri ale deputaților trimise întâi la Senat), din data/camera/<slug>.json. */
 async function bpNumber(slug: string): Promise<string | null> {
   const c = await readJson<{ tip?: string; numar?: string }>(`data/camera/${slug}.json`);

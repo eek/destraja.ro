@@ -17,6 +17,12 @@ export const metadata: Metadata = {
 const STORED = [
   { name: 'lastraja-theme', where: 'Stocare locală (localStorage)', what: 'Tema aleasă de tine: luminoasă sau întunecată. Lipsește dacă tema urmează sistemul.', how: 'Până o ștergi' },
   {
+    name: 'lastraja-urmarite',
+    where: 'Stocare locală (localStorage)',
+    what: 'Proiectele pe care le urmărești (/urmarite) și ce ai văzut ultima dată la fiecare: stadiul, pașii oficiali și termenele. Nu ne trimitem lista; statisticile, dacă le accepți, numără doar că ai urmărit sau ai scos un proiect, cu numărul lui.',
+    how: 'Până scoți proiectele din listă sau ștergi datele site-ului',
+  },
+  {
     name: 'lastraja-consent',
     where: 'Stocare locală (localStorage)',
     what: 'Dacă ai acceptat sau ai refuzat statisticile, ca să nu te întrebăm la fiecare pagină.',

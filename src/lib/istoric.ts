@@ -34,7 +34,7 @@ const commas = (s: string) => s.replace(/ş/g, 'ș').replace(/Ş/g, 'Ș').replac
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Rândul din fișa Senatului pe înțeles: avizul cu verdictul în față, fără eticheta documentului lipită la coadă. */
-function senateRow(action: string, pdfs: BillPdf[]) {
+export function senateRow(action: string, pdfs: BillPdf[]) {
   let text = action.replace(/\s+/g, ' ').trim();
   const pdf = pdfs.find((p) => p.label && text.endsWith(p.label) && text.length > p.label.length);
   if (pdf) text = text.slice(0, -pdf.label.length).trim();
@@ -81,7 +81,7 @@ export function senateHappenings(bill: EnrichedBill, history: BillHistory | null
  * de 23 noiembrie 2026 rândul se termina în „de la:” (comisiile stau pe cdep.ro într-un tabel separat, pe care parserul
  * nu-l lega de rând); acolo le luăm din lista comisiilor sesizate (raport sau aviz).
  */
-function chamberRow(action: string, bill: CdepBill) {
+export function chamberRow(action: string, bill: CdepBill) {
   let text = action.replace(/\s+/g, ' ').replace(/;(?=\S)/g, '; ').trim();
   if (/^primire .*\bde la: \S/i.test(text)) text = text.replace(/^primire\s+/i, '').replace(/\s*\bde la:\s*/i, ' de la ');
   else if (/de la:$/.test(text)) {

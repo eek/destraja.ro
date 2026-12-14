@@ -55,6 +55,7 @@ export default function SiteFooter() {
               <li><Link href="/mcp" className={linkCls}>Conectează-ți AI-ul (MCP)</Link></li>
               <li><Link href="/metodologie" className={linkCls}>Metodologie</Link></li>
               <li><Link href="/noutati" className={linkCls}>Ce e nou</Link></li>
+              <li><Link href="/urmarite" className={linkCls}>Proiecte urmărite</Link></li>
               {ALERTS_LIVE && <li><Link href="/abonare" className={linkCls}>Alerte pe e-mail</Link></li>}
             </ul>
           </div>

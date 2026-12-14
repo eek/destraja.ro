@@ -702,9 +702,14 @@ async function main() {
 
     if (!args.has('--skip-news')) {
       // Poziția articolelor noi față de proiect, cu cele două modele locale; fără ele pasul doar anunță.
-      // Fără limită: pasul salvează fiecare răspuns pe loc și nu are ce pierde, iar o oprire forțată doar l-ar amâna.
-      const stance = await step('Poziția presei', 'node', ['scripts/straja-stance.mjs']);
+      // Fără limită de timp: pasul salvează fiecare răspuns pe loc. Cel mult 60 de articole pe zi (cam o oră), cele mai
+      // noi întâi: pe 14 decembrie 2026 un val de 636 a ținut publicarea pe loc șase ore. Restul vine a doua zi.
+      const stance = await step('Poziția presei', 'node', ['scripts/straja-stance.mjs', '--max=60']);
       if (!stance.ok) fail('clasificarea presei a eșuat');
+      else {
+        const left = Number(stance.tail.match(/✅ clasificare: .*"postponed":(\d+)/)?.[1] ?? 0);
+        if (left) summary.push(`${left} articole de presă de clasificat a doua zi`);
+      }
     }
 
     if (!args.has('--skip-news')) {

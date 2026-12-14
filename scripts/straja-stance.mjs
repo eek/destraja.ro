@@ -14,6 +14,7 @@
 //   node scripts/straja-stance.mjs b563         doar proiectele al căror slug conține „b563”
 //   node scripts/straja-stance.mjs --no-luna    doar modelele locale
 //   node scripts/straja-stance.mjs --prepare    doar citește paginile și scrie cererile în .cache/decide, fără modele
+//   node scripts/straja-stance.mjs --max=60     cel mult 60 de articole, cele mai noi întâi; restul la rularea următoare
 //
 // Fără modelele locale instalate (scripts/local-models/README.md) rulează doar Luna.
 
@@ -36,6 +37,9 @@ const all = args.includes('--all');
 const prepare = args.includes('--prepare');
 const luna = !args.includes('--no-luna');
 const only = args.find((a) => !a.startsWith('--'));
+// Un singur articol durează cam un minut cu trei cititori; în rularea zilnică, un val mare (636 de articole pe 14
+// decembrie 2026, presa nouă pentru proiectele Camerei) ținea publicarea pe loc ore întregi. Restul rămâne pe a doua zi.
+const max = Number(args.find((a) => a.startsWith('--max='))?.slice(6)) || Infinity;
 
 // Modelele au fost antrenate pe scheme în engleză; starea (proiectul și articolul) rămâne în română.
 const QUESTIONS = {
@@ -146,7 +150,11 @@ async function main() {
     console.log('✅ clasificare: nimic nou');
     return;
   }
-  console.log(`📰 ${todo.length} articole de clasificat; le citesc din nou…`);
+  // Cele mai noi întâi: articolele găsite azi primesc eticheta azi, iar valul vechi se termină în zilele următoare.
+  const newest = (t) => t.item.firstSeenAt ?? t.item.publishedAt ?? '';
+  todo.sort((a, b) => newest(b).localeCompare(newest(a)));
+  const postponed = todo.length > max ? todo.splice(max).length : 0;
+  console.log(`📰 ${todo.length} articole de clasificat${postponed ? ` (${postponed} amânate pe data viitoare, cel mult ${max} odată)` : ''}; le citesc din nou…`);
 
   const analyses = {};
   const analysis = (slug) => (analyses[slug] ??= JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'analyses', `${slug}.json`), 'utf8')));
@@ -240,7 +248,7 @@ async function main() {
     });
   }
   const ok = save();
-  console.log(`✅ clasificare: ${JSON.stringify({ complete: ok, total: todo.length, models: wanted, seconds: Math.round((Date.now() - start) / 1000) })}`);
+  console.log(`✅ clasificare: ${JSON.stringify({ complete: ok, total: todo.length, postponed, models: wanted, seconds: Math.round((Date.now() - start) / 1000) })}`);
 }
 
 main().catch((err) => {

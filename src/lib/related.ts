@@ -9,6 +9,7 @@ import { getAllBills } from './bills';
 import { getCdepAnalysis, getCdepBill, getCdepIndex, getCdepSlugs, type CdepRow } from './cdep';
 import { stageLabel, stageOf } from './cdep-text';
 import { actLabel, extractActs, type ActRef } from './acts';
+import { sharedArticles, unitLabel } from './articole';
 
 const CAMERA_DIR = path.join(process.cwd(), 'data', 'camera');
 
@@ -26,6 +27,8 @@ export interface RelatedRow {
   active: boolean;
   /** Data înregistrării (YYYY-MM-DD), pentru ordine. */
   date: string;
+  /** Articolele actului pe care le modifică și proiectul de pe pagină („art. 456”), găsite în textele lor (src/lib/articole.ts). */
+  shared?: string[];
 }
 
 export interface RelatedAct {
@@ -267,7 +270,14 @@ async function build(): Promise<Index> {
 let cache: Promise<Index> | null = null;
 const index = () => (cache ??= build());
 
-const byStage = (a: RelatedRow, b: RelatedRow) => Number(b.active) - Number(a.active) || b.date.localeCompare(a.date) || a.number.localeCompare(b.number, 'ro', { numeric: true });
+const byStage = (a: RelatedRow, b: RelatedRow) =>
+  Number(b.active) - Number(a.active) ||
+  (b.shared?.length ?? 0) - (a.shared?.length ?? 0) ||
+  b.date.localeCompare(a.date) ||
+  a.number.localeCompare(b.number, 'ro', { numeric: true });
+
+/** Slug-ul paginii din nodul indexului („s:b563-2026” → „b563-2026”). */
+const nodeSlug = (node: string) => node.replace(/^[sc]:/, '');
 
 /**
  * Celelalte proiecte care modifică actele proiectului de pe pagină, câte un grup pe act (în ordinea din titlu): întâi cele
@@ -277,10 +287,23 @@ export async function getRelatedActs(page: { senat: string } | { camera: string 
   const { groupOf, byAct, labels } = await index();
   const own = groupOf.get('senat' in page ? `s:${page.senat}` : `c:${page.camera}`);
   if (!own) return [];
+  // Articolele comune, după toate numerele proiectului de pe pagină (Senat și Cameră): act → proiect → articole.
+  const shared = new Map<string, Map<string, Set<string>>>();
+  for (const m of own.members) {
+    for (const [act, bills] of await sharedArticles(nodeSlug(m.node))) {
+      const byBill = shared.get(act) ?? shared.set(act, new Map()).get(act)!;
+      for (const [slug, units] of bills) for (const u of units) (byBill.get(slug) ?? byBill.set(slug, new Set()).get(slug)!).add(u);
+    }
+  }
   return own.acts.flatMap((a) => {
+    const onAct = shared.get(a.key);
     const rows = (byAct.get(a.key) ?? [])
       .filter((g) => g !== own && g.row)
-      .map((g) => g.row!)
+      .map((g) => {
+        const units = new Set(g.members.flatMap((m) => [...(onAct?.get(nodeSlug(m.node)) ?? [])]));
+        const list = [...units].sort((x, y) => x.localeCompare(y, 'ro', { numeric: true })).map(unitLabel);
+        return list.length ? { ...g.row!, shared: list } : g.row!;
+      })
       .sort(byStage);
     if (!rows.length) return [];
     const label = labels.get(a.key) ?? actLabel(a, a.name, a.prefixName);

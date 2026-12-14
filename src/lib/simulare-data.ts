@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { type ActSim, type ArticleSim, type BaselineAct, type DiffRow, diffArticle, simulateBill } from './simulare';
 import { FORM_LABEL, anchorFor, type CiteFile, type CiteForm } from './citari-text';
+import { inlineKeys, keyOf, type SimulareFile } from './simulare-split';
 
 // „Cum s-ar modifica legea”, la build: baza proiectului (data/baseline/<slug>.json, forma cea mai nouă citită de
 // scripts/lib/baseline.mjs), textul acelei forme (data/texts/<slug>/) și numele codurilor din data/citari, apoi
@@ -171,8 +172,40 @@ export function compactRows(rows: DiffRow[]): ViewRow[] {
 
 const dayOf = (iso: string | undefined) => (iso && /^\d{4}-\d{2}-\d{2}/.test(iso) ? iso.slice(0, 10) : null);
 
+// Pagina și fișierul ei (/simulare/<slug>.json) cer aceeași simulare la build: o facem o dată pe proiect.
+const views = new Map<string, Promise<SimulareView | null>>();
+
 /** Ce arată secțiunea „Cum s-ar modifica legea” pe pagina proiectului; null când n-are ce arăta. */
-export async function getSimulare(slug: string): Promise<SimulareView | null> {
+export function getSimulare(slug: string): Promise<SimulareView | null> {
+  let v = views.get(slug);
+  if (!v) views.set(slug, (v = buildSimulare(slug)));
+  return v;
+}
+
+/** Proiectele cu articole care nu încap în pagină (src/lib/simulare-split.ts), pentru /simulare/<slug>.json. */
+export async function getSimulareFileSlugs(): Promise<string[]> {
+  const slugs = (await fs.readdir(BASELINE).catch(() => [] as string[])).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
+  const out: string[] = [];
+  for (const slug of slugs) if (await getSimulareFile(slug)) out.push(slug);
+  return out;
+}
+
+/** Articolele care nu sunt în pagina proiectului, sau null când încap toate. */
+export async function getSimulareFile(slug: string): Promise<SimulareFile | null> {
+  const view = await getSimulare(slug);
+  if (!view) return null;
+  const inline = inlineKeys(view);
+  const a: SimulareFile['a'] = {};
+  view.acts.forEach((act, i) =>
+    act.articles.forEach((art) => {
+      const k = keyOf(i, art.num);
+      if (!inline.has(k)) a[k] = art;
+    }),
+  );
+  return Object.keys(a).length ? { a } : null;
+}
+
+async function buildSimulare(slug: string): Promise<SimulareView | null> {
   const sim = await simulateSlug(slug);
   if (!sim) return null;
   const form = (['initiator', 'senat', 'camera'] as const).find((f) => f === sim.baseline.form) ?? null;

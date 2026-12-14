@@ -8,7 +8,8 @@ import fs from 'node:fs';
 
 register('./ts-resolve.mjs', import.meta.url);
 const { parseInstruction, quotedText, simulateBill, diffWords, diffArticle, fold, prep } = await import('../../src/lib/simulare.ts');
-const { simulateSlug } = await import('../../src/lib/simulare-data.ts');
+const { simulateSlug, getSimulare, getSimulareFile } = await import('../../src/lib/simulare-data.ts');
+const { INLINE_CHARS, articleChars, inlineKeys, keyOf } = await import('../../src/lib/simulare-split.ts');
 
 // ─── Instrucțiunile ──────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -235,4 +236,28 @@ test('pe toate proiectele: fiecare rând nou ajunge întocmai în articolul îmb
     }
   }
   assert.ok(merged > 500, `doar ${merged} articole îmbinate`);
+});
+
+test('pe toate proiectele: pagina ține articolele până la INLINE_CHARS, iar restul e întreg în /simulare/<slug>.json', async () => {
+  const slugs = fs.readdirSync('data/baseline').filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
+  let files = 0;
+  for (const slug of slugs) {
+    const view = await getSimulare(slug);
+    if (!view) continue;
+    const inline = inlineKeys(view);
+    const file = await getSimulareFile(slug);
+    const all = view.acts.flatMap((act, i) => act.articles.map((a) => [keyOf(i, a.num), a]));
+    // Fiecare articol e fie în pagină, fie în fișier, niciodată în amândouă sau în niciunul.
+    for (const [k, a] of all) assert.equal(inline.has(k), !file?.a[k], `${slug} ${k}`);
+    if (file) {
+      files++;
+      for (const [k, a] of all) if (file.a[k]) assert.deepEqual(file.a[k], a, `${slug} ${k}`);
+    }
+    // În pagină: un început continuu al secțiunii, sub prag.
+    const kept = all.filter(([k]) => inline.has(k));
+    assert.deepEqual(kept, all.slice(0, kept.length), `${slug}: articolele din pagină nu sunt primele`);
+    assert.ok(kept.reduce((n, [, a]) => n + articleChars(a), 0) <= INLINE_CHARS, slug);
+  }
+  // Cele mai multe proiecte încap întregi; doar cele cu mult text au fișier.
+  assert.ok(files > 0 && files < slugs.length / 4, `${files} fișiere`);
 });

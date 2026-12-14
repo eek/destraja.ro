@@ -84,6 +84,8 @@ try {
 // 3a. Scriptul formularului de raportare și cheia publică Turnstile a site-ului (src/lib/site.ts).
 fs.mkdirSync(path.join(outDir, 'static'), { recursive: true });
 fs.copyFileSync(path.join(ACTE, 'public', 'acte-report.js'), path.join(outDir, 'static', 'acte-report.js'));
+// Proiectele în curs pe articolele actului („În Parlament”), din /date/articole/<id>.json al site-ului.
+fs.copyFileSync(path.join(ACTE, 'public', 'acte-articole.js'), path.join(outDir, 'static', 'acte-articole.js'));
 const sitekey = /TURNSTILE_SITEKEY\s*=\s*'([^']+)'/.exec(fs.readFileSync(path.join(REPO, 'src', 'lib', 'site.ts'), 'utf8'))?.[1] ?? null;
 
 // 3b. Cazurile golden (monitorul-oficial docs/acte/golden.json) și lista contestată (contract §3.5).

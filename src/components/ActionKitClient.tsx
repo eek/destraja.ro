@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import type { EnrichedBill, InstitutionalEmail } from '@/lib/types';
 import { MODELS, modelFullName } from '@/lib/site';
-import { fmt } from '@/lib/format';
+import { fmt, formatDateRo } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import ReportIssue from '@/components/bills/ReportIssue';
 import { useLiveDays } from '@/lib/useLiveBills';
@@ -31,6 +31,8 @@ export default function ActionKitClient({ bill, press, memoHref = null }: Action
   // Termenul trece între build-uri (și în weekend, fără build): după hidratare îl verificăm cu ziua de azi. Un proiect
   // închis nu mai invită la opinie și nu mai propune o postare despre o consultare deschisă.
   const closed = useLiveDays(bill.consultationDeadline, bill.daysRemaining) < 0;
+  // „13-12-2026” de pe fișa Senatului → „13 decembrie 2026”, ca în restul site-ului.
+  const ended = formatDateRo(bill.consultationDeadline.replace(/^(\d{2})[-.](\d{2})[-.](\d{4})$/, '$3-$2-$1'));
 
   // Active tab in the 60-second action kit
   const [activeTab, setActiveTab] = useState<'senat' | 'email' | 'share'>('senat');
@@ -100,7 +102,7 @@ export default function ActionKitClient({ bill, press, memoHref = null }: Action
   // Postarea vine mereu din șablon: pe 29 octombrie 2026 ajunsese pe site o postare scrisă de mână pentru B563
   // („Bă voi sunteți nebuni…”).
   const defaultSocialPost = closed
-    ? `Proiectul de lege ${bill.id} a fost în consultare publică la Senat până pe ${bill.consultationDeadline}.\n\nCe spun inițiatorii: ${c.initiatorClaim}\n\nCe face legea în realitate (Scor risc AI: ${fmt(c.riskScore)}/10): ${c.realityCheck}\n\nAnaliza și ce urmează pentru proiect: link în primul comentariu.`
+    ? `Proiectul de lege ${bill.id} a fost în consultare publică la Senat până pe ${ended}.\n\nCe spun inițiatorii: ${c.initiatorClaim}\n\nCe face legea în realitate (Scor risc AI: ${fmt(c.riskScore)}/10): ${c.realityCheck}\n\nAnaliza și ce urmează pentru proiect: link în primul comentariu.`
     : `${
       c.riskLevel === 'red'
         ? `Atenție la proiectul de lege ${bill.id} aflat în consultare publică la Senat până pe ${bill.consultationDeadline}!`
@@ -167,7 +169,7 @@ export default function ActionKitClient({ bill, press, memoHref = null }: Action
               </h2>
               <p className="text-sm text-body mt-0.5">
                 {closed
-                  ? `Senatul a primit opinii până pe ${bill.consultationDeadline}. Poți încă scrie comisiilor pe e-mail; textele de mai jos rămân ca model.`
+                  ? `Senatul a primit opinii până pe ${ended}. Poți încă scrie comisiilor pe e-mail; textele de mai jos rămân ca model.`
                   : 'Texte pre-dimensionate la limitele formularului Senat.ro (50 și 400 caractere) + document Word și sesizări oficiale.'}
               </p>
             </div>
@@ -253,7 +255,7 @@ export default function ActionKitClient({ bill, press, memoHref = null }: Action
             {/* Formularul online al Senatului cere cont; mulți se împotmolesc aici (issue #7). */}
             {closed ? (
               <div className="p-4 sm:p-6 text-sm leading-6 text-body">
-                <span className="font-semibold text-ink">Consultarea s-a încheiat pe {bill.consultationDeadline}.</span> Portalul Senatului nu mai primește
+                <span className="font-semibold text-ink">Consultarea s-a încheiat pe {ended}.</span> Portalul Senatului nu mai primește
                 opinii pentru {bill.id}. Textele rămân aici ca model pentru un e-mail către comisii (tabul 2) sau către parlamentarii tăi.
               </div>
             ) : (

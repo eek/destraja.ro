@@ -2,75 +2,58 @@
   "slug": "plx-495-2025",
   "billId": "PL-x 495/2025",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T19:01:55.391Z",
-  "inputHash": "eb678ee31427",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-14T10:00:49.417Z",
+  "inputHash": "df05c5072d81",
   "riskScore": 5,
   "input": {
     "textChars": 1273,
     "memoChars": 7139,
     "baseline": {
       "file": "data/baseline/plx-495-2025.json",
-      "key": "8e4e07efdcea8213",
+      "key": "c1503ae9aacb620a",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "Proiectul păstrează o protecție medicală utilă, deja existentă, dar o restrânge prin singura modificare de fond.",
-  "good": [
-    {
-      "text": "Păstrează exonerarea civilă deja existentă pentru specialiștii care intervin cu bună-credință în urgențe pediatrice, când lipsesc medicii pediatri și transferul este imposibil; aceasta poate încuraja intervenția salvatoare.",
-      "article": "articol unic – art. 654 alin. (3)",
-      "quote": "nu sunt răspunzători pentru eventualele daune și prejudicii produse în exercitarea profesiunii, atunci când aceștia acționează cu bună-credință.",
-      "lawQuote": "nu sunt răspunzători pentru eventualele daune și prejudicii produse în exercitarea profesiunii, atunci când aceștia acționează cu bună-credință.",
-      "weight": 3
-    },
-    {
-      "text": "Păstrează limitele protecției: pericol iminent pentru viață, indisponibilitatea pediatrilor, specialitate corespunzătoare bolii și bună-credință. Exonerarea pentru daune nu instituie imunitate penală sau disciplinară.",
-      "article": "articol unic – art. 654 alin. (3)",
-      "quote": "în situațiile de urgență care pun în pericol iminent viața pacientului cu vârsta de până la 18 ani",
-      "lawQuote": "în situațiile de urgență care pun în pericol iminent viața pacientului cu vârsta de până la 18 ani",
-      "weight": 2
-    }
-  ],
+  "summary": "Un proiect care își ratează complet scopul: în loc să ușureze intervenția medicilor pentru salvarea minorilor, restrânge protecția deja existentă în lege.",
+  "good": [],
   "bad": [
     {
-      "text": "Astăzi, medicul este protejat când transferul nu se poate face la timp. Proiectul șterge «în timp util», păstrând condiția contrar motivării, și poate descuraja intervenția când transferul ar fi tardiv.",
-      "article": "articol unic – art. 654 alin. (3)",
-      "quote": "iar transferul acestuia, potrivit prevederilor art.109, nu poate fi realizat",
-      "lawQuote": "iar transferul acestuia, potrivit prevederilor art. 109, nu poate fi realizat în timp util",
+      "text": "Medicii care intervin de urgență pentru un minor riscă să răspundă pentru daune dacă transferul era posibil, dar prea lent: proiectul șterge „în timp util” din legea actuală, îngustând protecția și descurajând intervenția rapidă.",
+      "article": "art. unic (art. 654 alin. (3))",
+      "quote": "iar transferul acestuia, potrivit prevederilor art.109, nu poate fi realizat, medicii specialiști în specialitățile correspondente specialităților pediatrice",
+      "lawQuote": "iar transferul acestuia, potrivit prevederilor art. 109, nu poate fi realizat în timp util, medicii specialiști în specialitățile corespondente specialităților pediatrice",
       "weight": 3
     },
     {
-      "text": "Păstrează o asimetrie care poate genera dispute: medicii primari sunt enumerați distinct la pediatrie, dar exonerarea menționează doar «medicii specialiști». Includerea expresă a primarilor ar clarifica protecția.",
-      "article": "articol unic – art. 654 alin. (3)",
-      "quote": "medicii specialiști în specialitățile correspondente specialităților pediatrice specifice patologiei pacientului",
-      "lawQuote": "medicii specialiști în specialitățile corespondente specialităților pediatrice specifice patologiei pacientului",
+      "text": "Medicii primari din specialități non-pediatrice și rezidenții rămân în afara protecției scrise: deși rescrie alineatul pentru claritate, proiectul preia din legea actuală doar „medicii specialiști”, lăsând loc de dispute în instanță.",
+      "article": "art. unic (art. 654 alin. (3))",
+      "quote": "medicii specialiști în specialitățile correspondente specialităților pediatrice specifice patologiei pacientului nu sunt răspunzători pentru eventualele daune și prejudicii",
+      "lawQuote": "medicii specialiști în specialitățile corespondente specialităților pediatrice specifice patologiei pacientului nu sunt răspunzători pentru eventualele daune și prejudicii",
       "weight": 2
     },
     {
-      "text": "Introduce greșeala «correspondente» în loc de «corespondente». Este o eroare de redactare care trebuie corectată, fără un efect juridic distinct demonstrabil.",
-      "article": "articol unic – art. 654 alin. (3)",
-      "quote": "medicii specialiști în specialitățile correspondente specialităților pediatrice specifice patologiei pacientului",
-      "lawQuote": "medicii specialiști în specialitățile corespondente specialităților pediatrice specifice patologiei pacientului",
+      "text": "Proiectul își contrazice propria expunere de motive: motivarea cere eliminarea condiției de transfer pentru a nu pierde timp vital, dar articolul păstrează integral trimiterea la transferul din art. 109 și o face chiar mai strictă.",
+      "article": "art. unic (art. 654 alin. (3))",
+      "quote": "iar transferul acestuia, potrivit prevederilor art.109, nu poate fi realizat, medicii specialiști în specialitățile correspondente",
+      "weight": 2
+    },
+    {
+      "text": "Textul rescris introduce o greșeală de ortografie în legea în vigoare („correspondente” în loc de „corespondente”) și omite spațiile uzuale din trimiterile normative („alin.(2) lit.b)”, „art.109”).",
+      "article": "art. unic (art. 654 alin. (3))",
+      "quote": "medicii specialiști în specialitățile correspondente specialităților pediatrice specifice patologiei pacientului nu sunt răspunzători",
+      "lawQuote": "medicii specialiști în specialitățile corespondente specialităților pediatrice specifice patologiei pacientului nu sunt răspunzători",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Restabiliți «în timp util», includeți expres medicii primari între beneficiarii exonerării și corectați «correspondente», corelând motivarea cu regula păstrată; ar rămâne riscul redus al disputelor privind aprecierea urgenței și posibilitatea transferului.",
-    "removes": [
-      0,
-      1,
-      2
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 1
-  },
+  "fix": null,
   "quotes": {
-    "checked": 5,
-    "verified": 5,
-    "lawChecked": 5,
-    "lawVerified": 5
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

@@ -1,0 +1,5 @@
+Expunere de motive
+
+In România, în prezent, există zeci de legi adoptate după anii 90, care reglementează unele zile oficiale în diferite domenii, cum ar fi Ziua matematicii, informaticii și științelor naturii, Ziua națională a bicicletei, Ziua învățătorului, Ziua națională a gastronomiei și a vinului românesc etc. Prin prezenta inițiativă legislativă dorim să culegem toate inițiativele deja adoptate într-o singură lege. Prin această lege vom avea posibilitatea de a urmări zilele respective în mod cronologic, începând cu luna ianuarie până la sfârșitul anului. Instituțiile statului, organizațiile societății civile vor avea astfel la dispoziție un act normativ unitar, ușor de identificat la care să se adapteze. Simplificarea legislativă este una din prerogativele importante ale Parlamentului. În considerarea faptului că aceste elemente vizează interesul public general, a fost elaborată prezenta propunere legislativă privind declararea unor zile oficiale în România, pe care o supunem spre adoptare Parlamentului.
+
+Inițiator, Szabó Ödön -¡deputat UDMR

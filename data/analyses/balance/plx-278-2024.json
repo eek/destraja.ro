@@ -2,101 +2,101 @@
   "slug": "plx-278-2024",
   "billId": "Pl-x 278/2024",
   "schema": 2,
+  "revision": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-12-07T09:29:46.593Z",
-  "inputHash": "3a4444a27f0c",
+  "updatedAt": "2026-12-14T09:58:38.989Z",
+  "inputHash": "d8c593efbc27",
   "riskScore": 5.3,
   "input": {
     "textChars": 3588,
     "memoChars": 10174,
     "baseline": {
       "file": "data/baseline/plx-278-2024.json",
-      "key": "b5dfec009fc1ea50",
+      "key": "a64bc6d5201b0bfa",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "Un scop bun de digitalizare a rețetelor, dar scris în grabă și afectat grav de puteri necontrolate date farmaciștilor și accesul la date doar cu CNP.",
+  "summary": "Scop bun de digitalizare a rețetelor, dar proiectul pare o ciornă neterminată, cu riscuri serioase pentru siguranța pacienților, confidențialitate și aplicare.",
   "good": [
     {
-      "text": "Pacienții pot vedea rețeta online printr-un link securizat, dar păstrează dreptul de a cere varianta tipărită pe hârtie de la medic, protejând persoanele fără acces digital.",
-      "article": "art. I, art. 241 alin. (9)",
+      "text": "Pacienții își pot vedea rețetele online, printr-un link securizat, pe platforma e-Rețeta, păstrând totodată dreptul de a cere medicului imprimarea pe hârtie.",
+      "article": "art. I, art. 241 alin. (6) și (9)",
       "quote": "Pacienții pot vizualiza prescripțiile medicale emise de medicii prescriptori prin intermediul Platformei unice pentru prescripții prin intermediul unei conexiuni securizate, denumită „link” sau pot solicita imprimarea acestora pe suport hârtie de către medicii prescriptori.",
-      "weight": 3
+      "weight": 2
     },
     {
-      "text": "Fiecare rețetă electronică include obligatoriu doza și modul de administrare (posologia), ceea ce reduce confuziile legate de scrisul de mână și ajută pacienții să ia tratamentul corect.",
+      "text": "Fiecare rețetă electronică include obligatoriu medicamentele și modul de administrare (posologia), reducând erorile cauzate de scrisul de mână ilizibil.",
       "article": "art. I, art. 241 alin. (10)",
       "quote": "Fiecare prescripție electronică conține, în mod obligatoriu medicamentul sau lista de medicamente prescrise, precum și posologia aferentă.",
       "weight": 2
     },
     {
-      "text": "Conectarea medicilor, unităților medicale și farmaciilor la platformă se face doar cu certificat digital calificat, asigurând identificarea clară a profesioniștilor care emit sau eliberează rețete.",
-      "article": "art. I, art. 241 alin. (7)",
-      "quote": "Pentru conectarea la Platforma unică pentru prescripții, medicii prescriptori, unitățile medicale și furnizorii de medicamente trebuie să utilizeze un certificat digital calificat.",
-      "weight": 2
-    },
-    {
-      "text": "Platforma ar urma să afișeze lista, harta farmaciilor și stocurile disponibile, ajutând pacienții să găsească mai ușor medicamentele necesare fără drumuri inutile, dacă farmaciile actualizează datele.",
+      "text": "Platforma oferă pacienților o listă, o hartă și stocurile disponibile ale farmaciilor, ajutându-i să găsească mai ușor medicamentele prescrise.",
       "article": "art. I, art. 241 alin. (13)",
       "quote": "Ministerul Sănătății pune la dispoziția pacienților, prin intermediul Platformei unice pentru prescripții, lista și harta tuturor furnizorilor de medicamente și unităților medicale precum și stocurile de medicamente disponibile în cadrul acestora.",
       "weight": 2
+    },
+    {
+      "text": "Conectarea medicilor, unităților medicale și farmaciilor se face cu certificat digital calificat, iar modificările din rețetă sunt înregistrate în platformă.",
+      "article": "art. I, art. 241 alin. (7) și (11)",
+      "quote": "Pentru conectarea la Platforma unică pentru prescripții, medicii prescriptori, unitățile medicale și furnizorii de medicamente trebuie să utilizeze un certificat digital calificat.",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Farmaciștii pot înlocui rețeta cu orice medicament compensat, nu doar cu un echivalent pe aceeași substanță activă, fără acordul medicului sau al pacientului, contrar legii actuale care lasă tratamentul în răspunderea medicului.",
+      "text": "Pacienții pot primi alt tratament fără acordul lor sau al medicului: farmaciștii pot schimba rețeta cu orice medicament din lista art. 242, nu doar cu generice, contrar răspunderii medicale din art. 241 alin. (2) și (4).",
       "article": "art. I, art. 241 alin. (11)",
       "quote": "Aceștia pot modifica prescripția utilizând medicamente cuprinse în lista de medicamente prevăzută la art. 242.",
-      "lawQuote": "prescrierea se face cu respectarea indicațiilor, dozelor și contraindicațiilor din rezumatul caracteristicilor produsului în limita competenței medicului prescriptor.",
+      "lawQuote": "În situația în care prescripția medicală se emite ca urmare a unei scrisori medicale, fără modificarea de către medicul prescriptor a schemei terapeutice prevăzute în scrisoarea medicală, responsabilitatea schemei terapeutice revine medicului care a emis scrisoarea medicală.",
       "weight": 3
     },
     {
-      "text": "Farmaciștii pot vedea rețeta doar cu CNP-ul, fără card, acordul pacientului sau jurnal de acces, expunând date medicale sensibile; în plus, accesul doar la ultima rețetă îi blochează pe pacienții cu mai multe rețete active.",
+      "text": "Datele medicale ale oricărui cetățean pot fi văzute fără acord: farmaciștii pot accesa rețeta doar cu CNP-ul, fără prezența pacientului, cod unic sau jurnalizare, iar trimiterea generică la GDPR nu stabilește garanții concrete.",
       "article": "art. I, art. 241 alin. (11) și (14)",
       "quote": "Farmaciștii pot accesa ultima prescripție a pacientului prin intermediul Platformei cu ajutorul cardului de sănătate al pacientului sau cu ajutorul CNP-ului pacientului",
       "weight": 3
     },
     {
-      "text": "Obligă toți medicii să treacă pe platformă în 90 de zile fără soluție offline când pică sistemul, lasă neclare rețetele necompensate și suprapune normele Ministerului peste regulile actuale din contractul-cadru CNAS.",
-      "article": "art. I, art. 241 alin. (8) și art. II",
-      "quote": "Tranziția de la prescripția pe suport hârtie la prescripția electronică se realizează în termen de 90 de zile de la punerea în funcțiune a platformei, urmând a fi eliberate medicamentele din lista prevăzută la art. 242.",
-      "lawQuote": "Modalitățile de prescriere și eliberare a medicamentelor se prevăd în contractul-cadru și în normele sale de aplicare, precum și în hotărârea Guvernului privind aprobarea programelor naționale de sănătate",
+      "text": "Pacienții cronici sau cu mai mulți specialiști nu își pot ridica toate tratamentele: farmaciștii pot vedea doar „ultima prescripție” din platformă, blocând celelalte rețete active ale aceluiași pacient.",
+      "article": "art. I, art. 241 alin. (11)",
+      "quote": "Farmaciștii pot accesa ultima prescripție a pacientului prin intermediul Platformei",
       "weight": 2
     },
     {
-      "text": "Actualizarea stocurilor este doar opțională pentru farmacii și unități medicale, dar Ministerul trebuie să le afișeze pe toate, inclusiv pe ale spitalelor care nu vând publicului, făcând informația nesigură.",
+      "text": "Pacienții și medicii riscă blocaje când platforma pică: folosirea ei devine obligatorie în 90 de zile fără procedură offline, iar textul nu clarifică regimul rețetelor necompensate sau al medicamentelor cu acces timpuriu din alin. (1).",
+      "article": "art. I, art. 241 alin. (8)",
+      "quote": "Tranziția de la prescripția pe suport hârtie la prescripția electronică se realizează în termen de 90 de zile de la punerea în funcțiune a platformei, urmând a fi eliberate medicamentele din lista prevăzută la art. 242.",
+      "lawQuote": "Asigurații beneficiază de medicamente cu sau fără contribuție personală, pe bază de prescripție medicală pentru medicamentele cuprinse în lista de medicamente prevăzută la art. 242, precum și pentru medicamentele care fac obiectul protocoalelor de acces timpuriu în rambursare",
+      "weight": 2
+    },
+    {
+      "text": "Harta stocurilor riscă să inducă pacienții în eroare: actualizarea în timp real e opțională („pot”), dar Ministerul Sănătății e obligat să afișeze stocurile tuturor, inclusiv ale spitalelor care nu vând publicului.",
       "article": "art. I, art. 241 alin. (12) și (13)",
       "quote": "Furnizorii de medicamente și toate unitățile medicale care dețin stocuri de medicamente dintre cele prevăzute la art. 242. pot să actualizeze în timp real cantitățile acestor stocuri.",
       "weight": 2
     },
     {
-      "text": "Obligă Ministerul Sănătății să facă platforma „până la 1 ianuarie 2025”, un termen deja expirat, imposibil de respectat la adoptare fără înlocuirea cu un termen calculat de la intrarea în vigoare.",
-      "article": "art. I, art. 241 alin. (6)",
-      "quote": "Pana la 1 ianuarie 2025, Ministerul Sanatatii înființează o platformă informatică online dedicată eliberării prescripțiilor de medicamente, denumită în continuare Platforma unică pentru prescripții sau „e-Rețeta”",
+      "text": "Ministerul Sănătății primește un termen deja expirat („1 ianuarie 2025”) pentru noua platformă conectată la SIPE și doar 30 de zile pentru norme, fără a clarifica atribuțiile față de CNAS ori sursa de finanțare.",
+      "article": "art. I, art. 241 alin. (6) și art. II",
+      "quote": "Pana la 1 ianuarie 2025, Ministerul Sanatatii înființează o platformă informatică online dedicată eliberării prescripțiilor de medicamente, denumită în continuare Platforma unică pentru prescripții sau „e-Rețeta”, conectată la Sistemul informatic pentru prescripția electronică (SIPE)",
+      "lawQuote": "Modalitățile de prescriere și eliberare a medicamentelor se prevăd în contractul-cadru și în normele sale de aplicare, precum și în hotărârea Guvernului privind aprobarea programelor naționale de sănătate și în normele tehnice de realizare ale acesteia.",
       "weight": 2
     },
     {
-      "text": "Textul conține o notă de lucru rămasă între acolade, numără greșit alineatele introduse (8 în loc de 9) și are greșeli gramaticale și de punctuație, arătând o redactare nefinisată.",
-      "article": "art. I și art. 241 alin. (6), (7), (10)-(12)",
+      "text": "Textul conține erori evidente de redactare: o notă de lucru între acolade cu greșeli gramaticale la alin. (7), număr greșit de alineate („8 noi alineate, alin. (6)-(14)”, în realitate 9), lipsă de diacritice și punctuație greșită.",
+      "article": "art. I, partea introductivă și art. 241 alin. (6), (7), (11), (12)",
       "quote": "{Acesta poate fi același pe care-l folosesc în acest moment pentru a se conectat la SIPE}",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Rescrierea art. 241 alin. (11) pentru a limita modificarea rețetei la substituția generică pe aceeași substanță activă, a cere acordul pacientului sau un cod securizat cu jurnalizarea accesărilor și a permite accesul la toate rețetele active.",
-    "removes": [
-      0,
-      1
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 10,
-    "lawChecked": 2,
-    "lawVerified": 2
+    "checked": 11,
+    "verified": 11,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

@@ -1,0 +1,11 @@
+EXPUNERE DE MOTIVE
+
+Propunerea legislativă are în vedere punerea în acord a dispozițiilor legii nr. 364/2004 privind organizarea și funcționarea poliției judiciare cu Decizia Curții Constituționale nr.317 din 9 mai 2017, publicată în Monitorul Oficial al României, Partea I, nr.644 din 7 august 2017. Astfel, au fost identificate sursele de proveniență ale polițiștilor de poliție judiciară și a fost reevaluată procedura de acordare a avizului de desemnare în poliția judiciară, în acord cu dispozițiile Legii nr. 135/2010 Activitatea de urmărire penală desfășurată de către organele de cercetare penală ale poliției judiciare din cadrul Ministerului Afacerilor Interne este un element esențial de care depinde capacitatea de instrumentare a cauzelor penale, pornind de la statutul socioprofesional specific, conferit de atribuțiile, răspunderile și incompatibilitățile ce revin personalului Ministerului Afacerilor Interne în activitatea de urmărire penală, Actualul cadru normativ ce reglementează nașterea, modificarea, suspendarea și încetarea raportului de serviciu ale polițiștilor, reprezentat de Legea nr. 360/2002 privind Statutul polițistului, cu modificările și completările ulterioare, precum și Decizia Curții Constituționale nr. 317 din 21 mai 2019, prin care a fost admisă excepția de neconstituționalitate a prevederilor art. 6 alin. (1) din Legea nr. 364/2004 privind organizarea și funcționarea poliției judiciare au efecte evidente asupra textului legal în vigoare. Considerăm absolut necesară existența unei reglementări legale unitare, uniforme, care să instituie norme clare, previzibile și accesibile referitoare la organele de cercetare penală ale poliției judiciare,
+
+Initiato
+
+Ion MOCIOALCA | Rodeanu Bordan Deputat Pro Europa DOBRE VI COR PAUL
+
+Lista susținătorilor propunerii legislative pentru modificarea și completarea Legii nr. 364/2004 privind organizarea și funcționarea poliției judiciare Nr | Nume si prenume | Grup | Semnătură ert | parlamentar LuPEFOn DUsSTRu | USR 2 Redeanu Bogolar | USR
+
+Lista initiatorilor propunerii legislative pentru pentru modificarea și completarea Legii nr.364/2004 privind organizarea și funcționarea poliției judiciare Nr | Nume si prenume | Grup | Semnătură crt | parlamentar OLTEANU DANIEL | ALDE

@@ -1,0 +1,7 @@
+EXPUNERE DE MOTIVE
+
+Apreciind că agricultura reprezintă unul din domeniile prioritare pentru realizarea obiectivelor prevăzute în Programul de guvernare și ținând cont că sectorul agricol și al industriei alimentare s-au confruntat cu dificultăți legate de asigurarea forței de muncă specializată și de stabilitatea acesteia, este necesară adoptarea de măsuri legislative în vederea asigurării unei renumerații adecvate în aceste domenii. Ca urmare, un salariu minim în agricultură și în industria alimentară ar aduce avantaje pentru angajat acesta obținând dreptul la asigurări sociale și un loc de muncă mai stabil. O mare parte a populației rurale trăiește în preajma pragului sărăciei, în pofida faptului că oamenii dețin în proprietate suprafețe de teren care le-ar permite obținerea de producții agricole peste limita de subzistență, dacă ar avea mecanisme viabile de introducere a acestei producții în circuitul economic și dacă ar avea locuri de muncă stabile și corect remunerate. Prin prezenta propunere legislativă se introduc reglementări privind acordarea salariului minim în domeniul agriculturii și al industrie alimentare. Prin asigurarea unui nivel al salariului de bază minim brut pe țara garantat în plată în domeniul agriculturii și al industrie alimentare în cuantum de 3.000 lei lunar vor fi stabilite condițiile minimale de salarizare aplicabile întregului sector, fapt ce va genera o creștere a gradului de ocupare și stabilitate a forței de muncă.
+
+Inițiator:
+
+Senator George Sgarlat

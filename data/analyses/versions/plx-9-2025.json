@@ -1,0 +1,169 @@
+{
+  "slug": "plx-9-2025",
+  "billId": "PL-x 9/2025",
+  "updatedAt": "2026-12-14T09:11:43.629Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L607FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Ordonanța „omnibus” din noiembrie 2024: accize la alcool pe calendar, amnistie fiscală prelungită, prime pentru inspectorii ANAF și derogări bugetare",
+      "summaryTlDr": "Partea fiscală anunțată (accize la alcool pe calendar fix, termen mai lung la amnistia fiscală, cod fiscal pentru nerezidenți la notar) este utilă sau favorabilă contribuabililor. Riscul stă în articolele neanunțate în titlu: inspectorii ANAF pot primi până la trei salarii de bază când sumele „stabilite și încasate” trec de 10 milioane de euro (art. VIII), iar Guvernul își acordă derogări de la plafoanele de deficit și de la regulile Fondului de rezervă.",
+      "scores": {
+        "agy": 7,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/00/9/se776.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Avocați în procedura fiscală, premii ANAF și derogări bugetare",
+      "summaryTlDr": "Pentru contribuabilii controlați, premierea echipelor ANAF în funcție de sumele încasate creează un risc de presiune suplimentară, fără să introducă însă obligații fiscale sau sancțiuni noi. Legea aprobă și derogări bugetare importante, deja introduse prin ordonanță; extinderea procedurii de înregistrare fiscală la solicitarea avocaților este, în sine, utilă.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Avocații pot cere și ei ANAF înregistrarea fiscală a nerezidenților, nu doar notarii",
+      "summary": "Senatul a aprobat ordonanța cu o singură modificare de fond: pe lângă notari, și avocații pot cere fiscului să înregistreze un nerezident fără cod fiscal. Fiscul este obligat să o facă. Restul ordonanței rămâne la fel, inclusiv primele inspectorilor ANAF.",
+      "changes": [
+        {
+          "title": "Și avocații pot cere înregistrarea fiscală a străinilor",
+          "text": "La art. II alin. (4¹), fiscul trebuie să înregistreze un nerezident fără cod fiscal la cererea unui avocat sau notar. Inițial putea cere doar notarul. Clienții străini ai avocaților sunt mai ușor de servit.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. II alin. (4¹)",
+          "before": "Se aprobă Ordonanța de urgență a Guvernului nr. 132 /2024 pentru modificarea și completarea Legii nr. 227/2015 privind Codul fiscal",
+          "after": "Organul fiscal central trebuie să înregistreze fiscal la solicitarea unui avocat sau notar public, în scopul îndeplinirii atribuțiilor prevăzute de lege, o persoană nerezidentă care nu deține cod de identificare fiscală în sensul dispozițiilor art.82.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Procedura ANAF se face consultând și barourile",
+          "text": "Ordinul ANAF privind procedura de înregistrare a nerezidenților se aprobă după consultarea UNBR sau, după caz, a UNNPR. Inițial era consultată doar UNNPR.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. II alin. (4¹)",
+          "before": null,
+          "after": "pe baza consultării Uniunii Naționale a Barourilor din România sau, dup caz, Uniunii Naționale a Notarilor Publici din România",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Inspectorii ANAF pot primi prime legate de sumele încasate peste 10 milioane euro",
+            "major": true,
+            "article": "art. VIII"
+          },
+          {
+            "text": "Prima nu depinde de rămânerea definitivă a impunerii, nici de anularea ei ulterioară",
+            "major": true,
+            "article": "art. VIII"
+          },
+          {
+            "text": "Primele sunt finanțate din sume încasate, reținute ca venituri proprii ANAF",
+            "major": true,
+            "article": "art. VIII alin. (3)"
+          },
+          {
+            "text": "Cine a ratat notificarea pentru amnistie nu primește un nou termen",
+            "major": true,
+            "article": "art. IV"
+          },
+          {
+            "text": "Acciza la alcool etilic și băuturi fermentate crește cu circa 4–5% pe an",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Criteriile individuale de acordare și împărțire a primelor sunt neclare",
+            "major": false,
+            "article": "art. VIII"
+          },
+          {
+            "text": "Neclar dacă pragul se calculează pe dosar sau cumulat",
+            "major": false,
+            "article": "art. VIII"
+          },
+          {
+            "text": "Guvernul poate finanța din Fondul de rezervă cheltuieli diverse pe 2024",
+            "major": false,
+            "article": "art. VI pct. 1"
+          },
+          {
+            "text": "Valoarea accizei pe 2026 la poz. 3.1 trebuie verificată în Monitorul Oficial",
+            "major": false,
+            "article": "art. I"
+          }
+        ],
+        "good": [
+          {
+            "text": "Fiscul anulează din oficiu accesoriile celor care îndeplinesc condițiile amnistiei",
+            "major": true,
+            "article": "art. IV"
+          },
+          {
+            "text": "Acciza la alcool crește după un calendar fix, predictibil pentru producători",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Vinurile liniștite, cidrul și hidromelul rămân cu acciza zero",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Avocații și notarii pot obține înregistrarea fiscală a nerezidenților fără cod fiscal",
+            "major": true,
+            "article": "art. II alin. (4¹)"
+          },
+          {
+            "text": "Contestațiile și controlul judecătoresc rămân disponibile împotriva impunerilor",
+            "major": false,
+            "article": "art. VIII"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 5,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "26af0fbad70a6c42",
+        "b": "500545434585c19b",
+        "findings": "8320797dd355902e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-14T09:11:43.629Z"
+    }
+  ]
+}

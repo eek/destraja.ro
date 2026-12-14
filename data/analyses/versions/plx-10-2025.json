@@ -1,0 +1,136 @@
+{
+  "slug": "plx-10-2025",
+  "billId": "PL-x 10/2025",
+  "updatedAt": "2026-12-14T09:13:41.341Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L617FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Primăriile pot lua de la stat împrumuturi ieftine, de până la 1 miliard lei în total, ca să termine proiectele europene blocate și să plătească termoficarea",
+      "summaryTlDr": "Măsura e în mare utilă. Primăriile mici primesc bani cu dobândă mai mică decât la bănci ca să termine proiecte europene din 2014-2020 și să nu fie obligate să dea înapoi fondurile UE. Riscurile reale sunt trei: datoria locală crește peste limitele legale, comunele și orașele n-au plafon pe împrumut, iar banii pot merge și la găurile termoficării, un scop pe care fișa Camerei nici nu-l menționează.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/10/0/se777.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Împrumuturi pentru proiectele locale și încălzirea orașelor",
+      "summaryTlDr": "Locuitorii pot beneficia de proiecte finalizate și de continuarea încălzirii centralizate, dar bugetele locale vor suporta rate și dobânzi, iar întârzierile pot bloca unele transferuri de la stat. Mecanismul este util și nu introduce taxe pentru cetățeni; riscul principal este îndatorarea unor localități deja fragile financiar.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat ordonanța fără modificări; diferențele față de forma inițială sunt doar de redactare",
+      "summary": "Acum legea are antetul Senatului, formula de adoptare și data și numărul Monitorului Oficial în care a apărut ordonanța. Regulile ordonanței nu s-au schimbat: împrumuturile, plafoanele, dobânda și sancțiunile sunt la fel ca inițial.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Restanța la rate oprește cotele din impozitul pe venit și sumele de echilibrare",
+            "major": true,
+            "article": "art. 1 alin. (10) din OUG 133/2024"
+          },
+          {
+            "text": "Împrumuturile pot depăși limitele legale de îndatorare și plafoanele anuale",
+            "major": true,
+            "article": "art. 1 alin. (2) lit. c)-e) din OUG 133/2024"
+          },
+          {
+            "text": "Comunele și orașele nu au plafon individual de împrumut",
+            "major": true,
+            "article": "art. 1 alin. (2) lit. e) din OUG 133/2024"
+          },
+          {
+            "text": "Scop extins: orice cofinanțare UE, plus facturi restante și pierderi la termoficare",
+            "major": true,
+            "article": "art. 1 alin. (1) lit. c)-d) din OUG 133/2024"
+          },
+          {
+            "text": "Serviciile esențiale nu sunt protejate expres la sistarea sumelor",
+            "major": true,
+            "article": "art. 1 alin. (10) din OUG 133/2024"
+          },
+          {
+            "text": "Nu există priorități sau cote între destinații în plafonul de 1 miliard",
+            "major": false,
+            "article": "art. 1 din OUG 133/2024"
+          },
+          {
+            "text": "Rambursarea începe din trimestrul următor și poate presa rapid bugetele locale",
+            "major": false,
+            "article": "art. 1 alin. (6) din OUG 133/2024"
+          }
+        ],
+        "good": [
+          {
+            "text": "Salariile, drepturile persoanelor cu handicap și protecția copilului rămân protejate la sistare",
+            "major": true,
+            "article": "art. 1 alin. (10) din OUG 133/2024"
+          },
+          {
+            "text": "Plafon total de 1 miliard lei, cu limite de 20-35 milioane pentru municipii și județe",
+            "major": true,
+            "article": "art. 1 alin. (2) din OUG 133/2024"
+          },
+          {
+            "text": "Primăriile pot plăti lucrările la proiectele UE blocate și pot evita penalitățile",
+            "major": true,
+            "article": "art. 1 alin. (1) din OUG 133/2024"
+          },
+          {
+            "text": "Împrumuturile se acordă doar cu avizul Comisiei",
+            "major": false,
+            "article": "art. 1 din OUG 133/2024"
+          },
+          {
+            "text": "Dobânda este fixă (ROBOR la 3 luni plus marjă), deci previzibilă",
+            "major": false,
+            "article": "art. 1 alin. (2) din OUG 133/2024"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "9c26429129940c64",
+        "b": "c537c12a6a38079a",
+        "findings": "33ff3a6e1e7feea1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-14T09:13:41.341Z"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+GUVERNUL ROMÂNIEI ORDONANȚĂ DE URGENȚĂ pentru rectificarea bugetului asigurărilor sociale de stat pe anul 2020
+
+Având în vedere: evoluția situației epidemiologice de pe teritoriul României care indică o creștere a numărului de persoane infectate cu coronavirusul SARS-CoV-2, necesitatea luării unor măsuri urgente, cu caracter excepțional pentru diminuarea efectelor negative asupra economiei cauzate de măsurile adoptate pentru limitarea infectării cu coronavirusul SARS-CoV-2 în rândul populației, necesitatea asigurării sumelor pentru plata indemnizației pentru șomaj și a măsurilor active de sprijin destinate angajaților și angajatorilor în contextul situației epidemiologice determinate de răspândirea coronavirusului SARS-CoV-2 care se suportă, potrivit legii, din bugetul asigurărilor pentru șomaj, necesitatea menținerii locurilor de muncă pentru salariații din domeniile de activitate afectate de epidemie și evitarea concedierilor colective precum și prevenirea creșterii șomajului, analiza execuției bugetare pe primele 6 luni ale anului, respectiv a gradului de utilizare a fondurilor bugetare alocate, necesitatea corelării planificării bugetare cu gradul de colectare a veniturilor și de execuție a cheltuielilor bugetului asigurărilor sociale de stat și bugetului asigurărilor pentru șomaj pe primele 6 luni ale anului;
+
+OULU VIN
+
+și ținând seama de faptul că nepromovarea în regim de urgență a prezentului act normativ ar avea drept consecințe negative următoarele: lipsa sumelor pentru plata măsurilor adoptate pentru limitarea infectării populației cu coronavirusul SARS-CoV-2, riscul unui impact negativ asupra ocupării forței de muncă ceea ce ar putea conduce în perioada următoare la creșterea numărului de șomeri în căutarea unui loc de muncă, riscul neasigurării fondurilor aferente măsurilor active de stimulare a ocupării forței de muncă cu impact negativ asupra locurilor de muncă pentru salariații din domeniile de activitate afectate în actualul context epidemiologic, riscul necorelării planificării bugetare cu evoluția prognozată a indicatorilor macroeconomici și execuția bugetară pe primele 6 luni ale anului; În considerarea faptului că elementele sus-menționate vizează interesul general public și definesc un context excepțional care nu putea fi previzionat, și a căror reglementare nu poate fi amânată, în temeiul art. 115 alin. (4) din Constituția României, republicată,
+
+Guvernul României adoptă prezenta ordonanță de urgență.
+
+Art.1. - Bugetul asigurărilor sociale de stat și bugetul asigurărilor pentru șomaj pe anul 2020, aprobate prin Legea bugetului asigurărilor sociale de stat pe anul 2020, nr.6/2020, publicată în Monitorul Oficial al României, Partea I, nr.3 din 6 ianuarie 2020, se modifică și se completează potrivit prevederilor prezentei ordonanțe de urgență.
+
+Art.2. - Influențele asupra veniturilor și cheltuielilor bugetului asigurărilor sociale de stat pe anul 2020, detaliate pe capitole și subcapitole, iar la cheltuieli pe capitole și titluri, pe credite de angajament și credite bugetare sunt prevăzute în anexa nr. 1.
+
+Art.3. - (1) Bugetul asigurărilor sociale de stat aferent sistemului public de pensii pe anul 2020 se diminuează la venituri cu suma de 6.823.015 mit | diminuarea
+
+veniturilor curente cu suma de 427.076 mii lei și a subvenției acordate de la bugetul de stat cu suma de 6.395.939 mii lei, iar la cheltuieli se diminuează atât la credite de angajament cât și la credite bugetare cu suma de 6.823.015 mii lei. (2) Sistemul de asigurări pentru accidente de muncă și boli profesionale pe anul 2020 se diminuează la cheltuieli cu suma de 3.000 mii lei atât la credite de angajament cât și la credite bugetare, excedentul majorându-se cu acecași sumă.
+
+Art.4. - Influențele asupra veniturilor și cheltuielilor bugetului asigurărilor pentru șomaj pe anul 2020, detaliate la venituri pe capitole și subcapitole, iar la cheltuieli pe capitole și titluri, pe credite de angajament și credite bugetare, sunt prevăzute în anexa nr.2.
+
+Art.5. - (1) Bugetul asigurărilor pentru șomaj pe anul 2020 aferent sistemului asigurărilor pentru șomaj se majorează la venituri cu suma de 2.951.000 mii lei, iar la cheltuieli se majorează cu aceeași sumă atât la credite de angajament cât și la credite bugetare. (2) Fondul de garantare pentru plata creanțelor salariale instituit prin Legea nr.200/2006 privind constituirea și utilizarea Fondului de garantare pentru plata creanțelor salariale, cu modificările ulterioare, se majorează la venituri cu suma de 107.833 mii lei, iar la cheltuieli se diminuează cu suma de 1.300.000 mii lei atât la credite de angajament cât și la credite bugetare. (3) Sistemul asigurărilor pentru șomaj se stabilește cu un deficit de 2.488.300 mii lei, iar Fondul de garantare pentru plata creanțelor salariale cu un excedent de 1.151.702 mii lei.
+
+Art.6. - Deficitul sistemului asigurărilor pentru șomaj se acoperă din disponibilitățile înregistrate de acest sistem în anii precedenți.
+
+Art.7. - Se autorizează ordonatorul principal de credite să detalieze influențele aprobate și să introducă modificările prevăzute prin prezenta ordónanță, de urgență în bugetul asigurărilor sociale de stat și bugetul asigurărilor pentru șomaj-si in anexele l
+
+PINY
+
+acestea pe anul 2020 și să comunice Ministerului Finanțelor Publice, în termen de 10 zile lucrătoare de la data intrării în vigoare a prezentei ordonanțe de urgență, detalierea influențelor aprobate.
+
+Art.8. - Începând cu data intrării în vigoare a prezentei ordonanțe de urgență, se repartizează sumele reținute în proporție de 10% conform art.21 alin.(5) din Legea nr.500/2002 privind finarițele publice, cu modificările și completările ulterioare.
+
+Art.9. - Prin derogare de la prevederile art. 12 alin.(1) lit. b) și c), art. 24 și 26 alin. (5) din Legea responsabilității fiscal-bugetare nr.69/2010 republicată, și ale art.3 alin.(5) și (6) din Legea nr.238/2019 pentru aprobarea plafoanelor unor indicatori specificați în cadrul fiscal-bugetar pe anul 2020:
+
+a) pentru anul 2020, plafonul nominal al cheltuielilor exclusiv asistența financiară din partea Uniunii Europene și a altor donatori pentru bugetul asigurărilor sociale de stat este de 80.639 milioane lei, din care 362 milioane lei cheltuieli de personal.
+
+b) pentru anul 2020, plafonul nominal al cheltuielilor exclusiv asistența financiară din partea Uniunii Europene și a altor donatori pentru bugetul asigurărilor pentru șomaj este de 6.828 milioane lei;
+
+c) plafonul nominal al soldului bugetului asigurărilor pentru șomaj pe anul 2020 este de 1.151,7 milioane lei;
+
+d) plafonul nominal al soldului bugetului asigurărilor sociale de stat pe anul 2020 este de 13,9 milioane lei.
+
+VE
+
+Art.10. - Anexele nr. 1 și 2 fac parte integrantă din prezenta ordonanță de urgență.
+
+ANIA •PRIM-MINISTRU
+
+OPONICORBAN
+
+Contrasempează: Ministrul finanțelor pubfice Vasile-Florin Cițu
+
+Ministrul muncii și protecției sociale Victoria Vioteta Alexandru
+
+Nr. 136 București, 14 auqust 2020
+
+MINISTERUL MUNCII SI PROTECTIEI SOCIALE Influente asupra veniturilor si cheltuielilor Bugetului Asigurarilor Sociale de Stat pe anul 2020
+
+Asess nr. 1 / Pag. 1 - mil lei - Ca\~ 1 Sub-1 Pa- Gru-lAr- AB | Denumire indicator | Influente capi-i ra- paf LoT | graf Titku cal
+
+B 0001 03 | VENITURI - TOTAL | -6.823.015 0002 03 | I. VENITURI CURENTE | 427.076 2000 03 | .CONTRIBUTII DE ASIGURARI | -385.221 2003 | CONTRIBUTIILE ANGAJATORILOR | -9.085 Contributii de asigurari sociale de stal datorate de angajatori | -5.874 09 | Venituri din contributia asiguratorie pentru munca pentru accidente de munca | -3.211 si boli profesionale 2103 | CONTRIBUTIILE ASIGURATILOR | -376.136 OL | Contributii de asigurari sociale de stal datorate de asigurati | -1.050.577 07 | Contributia la fondul de pensii, administral privat (se scade) | 205.565 Contributii de asigurari socialo do stal datorate de persoane care realizeaza | 17.810 venituri din activitati independente, activitati agricole si asocieri fara personalitate juridica 14 | Contributia individuala de asigurari sociale datorata de persoancle care | 253 calizeaza venituri din activitati desfasurate in baza contractelor/conventidor civile inchciate potrivit Codului civil, precum si a contractelor de agent 47 | Contributia de asigurari sociale datorata de persoanole care realizeaza venituri | 600.813 din salarii din domeniul constructiilor 48 | Contributii de asigurari aferente declaratici unice | -150.000 2900 03 | C.VENITURI NEFISCALE | 41.855 3000 03 | C1. VENITURI DIN PROPRIETATE | 3.228 3103 | VENITURI DIN DOBANZI | 3.228 05 | Venituri dip dobanzi ale bugetului asigurarilor sociale de stat | 17 \* 06 | Venituri din dobanzi ale sisternului de asigurari de accidente de munca si boli | 3.211 profesionale 3300 03 | C2. VANZARI DE BUNURI S1 SERVICII | 45.083 3303 | VENITURI DIN PRESTARI DE SERVICII SI ALTE ACTIVITATI | -50.375 Dă | Venituri din prestari de servicii | -38 Contributia pentru bilete de tratament si odihna | \~50.337 3603 | DIVERSE VENITURI | 5.292 OI | Venituri din aplicarea prescriptici extinctive | 1.885 50 | Alté venituri | 3.402 4100 03 | IV.SUBVENTI | -6.395.939 4200 03 | SUBVENTII DE LA ALTE NIVELE ALE ADMINISTRATIEI PUBLICT | -6.395.939 4203 | SUBVENTII DE LA BUGETUL DE STAT | -6.395.939 24 | Subventü primite de bugelul asigurarilor sociale de stat | -6.395.939 4903 01 | Venituri sistem public de pensii | -6.823.015 5000 | TOTAL GENERAL 1. Credite de angajamenl | -6.826.015 II. Credite bugetare | -6.826.015 01 | CHELTUIELI CURENTE 1. Credite de angajameni | -6.826.015 11.Credite bugetare | -6.826.015 10 | TITLUL | CHELTUIELI DE PERSONAL 1. Credite de angajament | -8.000 I1. Credite bugetare | \~8.000 20 | TITLUL II BUNURI SI SERVICII I. Credile de angajamenl | -30.000 Il. Credite bugetare | -30.000 30 | TITLUL III DOBANZI 1. Credite de angajamen1 | 11.985 11. Credite bugetare | 11.985 57 | TITLUL IX ASISTENTA SOCIALA 1. Credite de angajameni | -6.800.000
+
+Anexa nr. 1/ Pag: 2 - mii lei - C• Sub- P#- Gra- Ar- Ali- | Denumire indicator | Influente pr capi- ra- pa/ - ti i ne-to) tol graf Tulu cat : •t
+
+[I1. Credite bugetare | -6.800.000 5003 | BUGETUL ASIGURARILOR SOCIALE DE STAT 1. Credite de angajament | -6.826.015 LI. Credite bugetare | -6.826.015 OT | CHELTULELI CURENTE 1. Credite de angajament | •6.826.015 I1. Credite bugetar: | -6.526.015 10 | TITLUL I CHELTUIELI DE PERSONAL 1.Credite de angajameni | -8.000 II. Credite bugetare | -8.000 20 | TITLUL II BUNURI SI SERVICII I. Credite de angajamen1 | -30.000 II. Credite bugetare | -30.000 30 | TITLUL III DOBANZI 1. Credite de angajament | 11.985 11. Credite bugetare | 11.985 57 | TITLUL IX ASISTENTA SOCIALA 1. Credite de angajamem | -6.800.000 III. Credite bugetare | \~6.800.000 6800 03 | Pares a lIl-a CHELTUIELI SOCIAL-CUI,TURALE 1. Credite de angajament | •6.826.015 II. Credite bugetare | -6.826.015 01 | CHELTUIELI CURENTE J. Credite de angajament | -6.826.015 I. Credite bugetare | -6.826.015 10 | TITLUL I CHELTUIELI DE PERSONAL 1. Credite de angajamen1 | -8.000 IL Credite bugetare | -8,000 20 | TITLUL II BUNURI SI SERVICH h. Credite de angajament | -30.000 I1. Credite bugetare | -30.000 30 | TITLUL III DOBANZI 1. Credite de angajanent | 11.985 11. Credite bugetare | 11.985 57 | TITLUL IX ASISTENTA SOCIALA 1. Cicdite de angajament | -6.800.000 11. Credite bugelare | -6.800.000 6803 | ASIGURARI SI ASISTENTA SOCIALA 1. Crudite de angajament | -6.823.015 11. Credite bugelare | -6.823.015 01 | CHELTUIELI CURENTE 1. Credite de angajament | -6.823.015 II. Credite bugeiare | -6.823.013 10 | TITLUL I CHELTUIELI DE PERSONAL 1. Credite de angajament | -6.000 II. Credite bugetare | -6.000 20 | TITLUL II BUNURI SI SERVICII I. Credite de angajament | -29,000 I1. Credite bugetare | -29.000 30 | TITLUL III DOBANZI 1. Credite de angajament | 11.985 II. Credite bugetare | 11.985 57 | TITLUL IX ASISTENTA SOCIALA 1. Credite de angajament | -6.800.000 MI.Credite bugetare | -6.800.000 6903 | ASIGURARI SI ASISTENTA SOCIALA PENTRU ACCIDENTE DE MUNCA SI BOLI PROFESIONALE 1. Credile de angajament | -3.000
+
+Anexa ur. 1 / Pag- 3 - mii lei - Ca Sub Pa- Gru- Ar- At- | Deapraire indicestor | Influente pL copL ra- pa | ne tol (a) Fratiu col at
+
+li. Credite bugetare | -3.000 01 | CHELTUIELI CURENTE J. Credite de angajament | -3.000 11. Credite bugetare | -3.000 10 | TITLUL 1 CHELTUIELI DE PERSONAL I. Credite de angajament | -2.000 II. Credite bugetare | -2.000 20 | TITLUL. II BUNURI SI SERVICII I. Credite de angajament | -1.000 11. Crodite bugetare | -1.000 1 9903 | EXCEDENT/DEFICIT | 3.000
+
+9903 11 | Excedent/Deficit sistem accidente de munce si boli profesionale | 3.000
+
+MINISTERUL MUNCII SI PROTECTIEI SOCIALE Influente asupra veniturilor si cheltuielilar Bugetului Asigurarilor pentru Soma] pe anul 2020
+
+Anexa ar.2/ Pag. 1 - mii lei-Cz Sab- Pa- Gro- Ar al | Depumtre Indicator | Influente capi- ra tal tol graf Titlu] cal at
+
+0001 04 | VENITURI - TOTAL 0002 | 1. VENITURI CURENTE 2000 04 | B.CONTRIBUTII DE ASIGURARI 2004 | CONTRIBUTIILE ANGAJATORILOR 10 | Venituri din contributia asiguratoric pentru munca pentru somaj 11 | Venituri din contributia asiguratorie pentru munca pentru fondul de garantare pentru plata creantelor salarialo 2900 04 | C. VENITURI NEFISCALE | -305 3000 04 | CI. VENITURI DIN PROPRIETATI | -$22 3104 | VENITURI DIN DOBANZI | -822 03 | Alte venituri din dobanzi | -822 3600 04 | C2. VANZARI DE BUNURI SI SERVICII | 517 3604 | DIVERSE VENITURI | 517 50 | Alte veiuturi | 517 4100 04 | IV. SUBVENTII 9200 04 | SUBVENTII DE LA ALTE NIVELE ALE ADMINISTRATIEI PUBLICE 4204 | SUBVENTII DE LA BUGETUL DE STAT 25 | Subventii primite de bugetul asigurarilor pentru somaj 4904 01 | Venituri sistem asigurari pentru somaj 4904 02 | Venituri fond garantare pentru plata creantelor salariale | 107.833 5000 | TOTAL GENERAL 1. Credite de angajament | 1.651.000 II. Credite bugetare | 1.651.000 01 | CHELTUIELI CURENTE 1. Credile de angajamenl | 1.651.000 H. Credite bugetare | 1,651.000 30 | TITLUL III DOBANZI 1. Credite de angajament 11. Credite bugetare 51 | TITLUL VI TRANSFERURI INTRE UNITATI ALE ADMINISTRATIE PUBLICE 1. Credite de angajament II. Credite bugetare 57 | TITLUL IX ASISTENTA SOCIALA 1. Credite de angajament 11. Credite bugctarc 59 | TITLUL XI ALTE CHELTUIELI 1. Credite de angajament II. Credite bugetare 5004 | BUGETUL ASIGURARJLOR PENTRU SOMAJ 1. Credite de angajament n. Credite bugetare OL | CHELTUIELI CURENTE 1. Credite de angejameut I1. Credite bugetare 30 | [TITLUL DOBANZ) 11. Credite de angajament Il. Credite bugetare 38 | TITLUL VI TRANSFERURI INTRE UNITATI ALE ADMINISTRATIEI PUBLICE 1. Credite de angajament | -50.000 II. Credite bugetarc | -50.000 57 | TITLUL IX ASISTENTA SOCIALA
+
+Ancxa or. 2/ Pag. 2 - mii Ici - Sab-, Pa- Gru- Ar- Ali | Denumire indicstor | Influente pL capk | paf t01 tal graf Tithu col
+
+B I.Credite de angajament | 3.000.000 II. Credte bugetare | 3.000.000 59 | TITLUL XI ALTE CHELTUIELI 1. Creditc de angajament | -1.300.000 I. Credite migetnre | -1.300.000 16400 04 | Panca a CHELTUELI SOCIAL-CULTURALE [.Creditc de angajament | 1.451.000 11. Credite bugetare | 1.451.000 01 | CHELTUIELI CURENTE I. Creditc de angajamen! | 1.451.000 II. Credite bugetare | 1.451.000 30 | TITLUL III DOBANZI 1. Credite de angajament | 1.000 11. Credile bugetare | 1.000 S1 | TITLUL VI TRANSFERURI INTRE UNITATI ALE ADMINISTRATIEI PUBLICE I. Credite de angajamenl | -50.000 I1. Credite bugetare | -50.000 57 | TITLUL IX ASISTENTA SOCIALA I. Credite de angajament | 2.800.000 II. Credite bugetarc | 2.800.000 59 | TITLUL XI ALTE CHELTUIELI I. Credite de angajament | -1.300.000 I1. Credite bugetare | -1.300.000 6404 | CHELTUIELILE FONDULUI DE GARANTARE PENTRU PLATA CREANTELOR SALARIALE L. Credite de angajament | -1.300.000 II. Credtle bugclare | -1.300.000 01 | CHELTUIELI CURENTE 1. Credite de angajamcat | -1.300.000 1l. Credite bugetare | -1.300.000 59 | TITLUL XI ALTE CHELTUIELI I.Credite de angajament | -1.300.000 11. Credite bugetare | -1.300.000 6804 | ASIGURARI SI ASISTENTA SOCIALA I. Credite de angajament | 2.751.000 II.Crediie bugetare | 2.751.000 01 | CHELTUIELI CURENTE I. Credite de angajament | 2.751.000 I1. Credite bugetare | 2.751.000 30 | [TITLUL III DOBANZI 1. Credile de angajament | 1.000 I. Credilc bugetare | 1.000 51 | TITLUL VI TRANSFERURI INTRE UNITATI ALE ADMINISTRATIEI PUBLICE 1. Credite de angajamcat | -50.000 II. Credile bugetare | -50.000 57 | TITLUL IX ASISTENTA SOCIALA 1. Credite de angajamen1 | 2.800.000 111. Credite bugetare | 2.800.000 8000 04 | Parico a V-a ACTIUNI ECONOMICE I. Credite de angajament | 200.000 ll. Credite bugetare | 200.000 8004 | ACTIUNI GENERALE ECONOMICE, COMERCIALE SI DE MUNCA I. Credite de angajament | 200.000 lI. Credite bugetare | 200.000 01 | CHELTUIELI CURENTE I. Credite de angajament | 200.000 III. Credite bugetare
+
+Anexa ur. 2 / Pag. 3 - mii lci - C=- Sub- Pa- Gru- Ar-fAlf! | Denumire indicator | Influente capi- | pal tol tol /graf Tislo coi at
+
+200.000 57 | TITLUL IX ASISTENTA SOCIALA I.Credite de angajantenl | 200.000 II.Credite bugetare | 200.000 8904 01 | Cheltuieli sistem asigurari pentru somaj 1. Credite de angajament | 2.951.000 II. Credite bugetare | 2.951.000 8904 02 | Cheltuieli fond garantare pentru plata creantelor salariale 1. Credite de angajamenl | -1.300.000 II. Credite bugetare | -1.300.000 9904 | EXCEDENT/DEFICIT | 1.407.833
+
+9904 11 | Excedent/Deficit fond garantare pentru plata creantelor salariale | 1.407.833

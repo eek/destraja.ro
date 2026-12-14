@@ -1,0 +1,81 @@
+EXPUNERE DE MOTIVE
+
+Secțiunea 1 Titlul proiectului de act normativ
+
+LEGE pentru aprobarea ORDONANȚEI DE URGENȚĂ privind unele măsuri pentru raportarea arieratelor de către instituțiile publice
+
+Secțiunea a 2-a Motivul emiterii actului normativ
+
+2.1. Sursa proiectului de act | Proiectul de act normativ este promovat din inițiativa MF normativ | ca urmare a analizei efectuate asupra execuției bugetare a anului 2023 și a plaților restante și arieratelor raportate de instituțiile publice . 2.2. Descrierea situației | În prezent, în conformitate cu prevederile art. 284 din actuale | Legea nr.500/2002 privind finanțele publice, cu modificările și completările ulterioare, în situația în care instituțiile publice finanțate de la bugetul de stat, de la bugetul asigurărilor sociale de stat și bugetele fondurilor speciale, după caz, înregistrează arierate la sfârșitul lunii anterioare lunii pentru care solicită efectuarea de plăți, unitățile teritoriale ale Trezoreriei Statului au obligația să nu opereze plăți din conturile acestora, cu excepția plăților pentru achitarea drepturilor salariale și a contribuțiilor aferente acestora, respectiv pentru stingerea arieratelor, precum și pentru plata ratelor de capital, dobânzilor, comisioanelor și altor costuri aferente datoriei publice. Măsura încetează la data la care instituțiile publice respective nu mai înregistrează arierate în contabilitate. De asemenea, la art. 49 din Legea nr.273/2006 privind finanțele publice locale, cu modificările și completările ulterioare, se prevede că: (13') Ordonatorii principali de credite ai bugetelor locale au obligația raportării, până cel târziu la data de 6 a fiecărei luni, către direcțiile generale ale finanțelor publice. județene, respectiv Direcția Generală Finanțelor Publice a Municipiului Bucureștila situației plăților restante înregistrate la nivelul bugetului gene al unităților/subdiviziunilor administrativ-teritoriale,
+
+finele lunii precedente. In situația plăților restante se evidențiază distinct plățile restante provenite din activitatea instituțiilor publice finanțate integral din venituri proprii, din neacordarea sumelor cuvenite la care s-au angajat instituțiile publice din administrația publică centrală prin semnarea contractelor de finanțare a proiectelor derulate prin programe naționale și cele determinate de implementarea proiectelor ce beneficiază de fonduri externe nerambursabile care nu se iau în considerare la aplicarea prevederilor alin. (132) - (137). La situația plăților restante înregistrate la nivelul bugetului general al unităților/subdiviziunilor administrativ-teritoriale se anexează situația plăților restante pe fiecare instituție publică de subordonare locală, finanțată integral din venituri proprii. Metodologia privind raportarea plăților restante se aprobă prin ordin al ministrului finanțelor publice. (13⅔) Ordonatorii de credite ai bugetelor locale ale unităților/subdiviziunilor administrativ-teritoriale care înregistrează arierate au obligația să diminueze lunar volumul acestora cu cel puțin 5%, calculat la soldul lunii anterioare. (13⅔) In cazul nerespectării prevederilor alin. (13') și (13⅔), directorii direcțiilor generale ale finanțelor publice județene, respectiv Direcției Generale a Finanțelor Publice a Municipiului București sistează alimentarea atât cu cote defalcate din impozitul pe venit, cât și cu sume defalcate din unele venituri ale bugetului de stat pentru echilibrarea bugetelor locale. (134) La cererea ordonatorilor principali de credite prin care se angajează să achite arierate și în care se menționează beneficiarii sumelor și detaliile privind plata, directorii direcțiilor generale ale finanțelor publice județene, respectiv Direcției Generale a Finanțelor Publice a Municipiului București alimentează conturile acestora atât cu cote defalcate din impozitul pe venit, cât și cu sume defalcate din unele venituri ale bugetului de stat pentru echilibrarea bugetelor locale până la nivelul sumelor solicitate pentru plata arieratelor. (135) În termen de două zile lucrătoare de la data alocării sumelor, ordonatorii principali de credite prezintă unităților teritoriale ale Trezorerieia Statului documentele de plată prin care achită arieratéle, potrivit celor menționate în cerere. (13°) În cazul în care ordonatorii dě-credite nu ATITN Sola} 2
+
+prezintă documentele de plată în termenul prevăzut la alin. (135) sau în cazul în care acestea nu sunt întocmite potrivit destinației prevăzute la alin. (131), unitățile teritoriale ale Trezoreriei Statului au obligația să retragă din conturile bugetelor locale sumele aferente cotelor defalcate din impozitul pe venit, precum și sumele defalcate din unele venituri ale bugetului de stat pentru echilibrarea bugetelor locale, care au fost alocate pe baza cererii, corespunzătoare documentelor de plată neprezentate sau întocmite eronat. Unitățile teritoriale ale Trezoreriei Statului au obligația să comunice de îndată ordonatorilor principali de credite sumele care au fost retrase și motivele pentru care au fost retrase. (137) Alimentarea cu cote defalcate din impozitul pe venit și sume defalcate din unele venituri ale bugetului de stat pentru echilibrarea bugetelor locale, prevăzută la alin. (13⅔), se reia la data respectării prevederilor alin. (13') și (13½). (138) Ordonatorii de credite ai instituțiilor publice de subordonare locală, finanțate integral din venituri proprii, care înregistrează arierate au obligația să diminueze lunar volumul acestora cu cel puțin 3%, calculat la soldul lunii anterioare, potrivit situațiilor prezentate conform alin. (13^1) pentru fiecare instituție în parte. (13°) În cazul nerespectării prevederilor alin. (13') și (138), unitățile teritoriale ale Trezoreriei Statului au obligația să nu opereze plăți din conturile instituțiilor publice de subordonare locală, fiar fate in aral dea drepturilor salariale și a contribuțiilor aferente acestora, respectiv pentru stingerea arieratelor, precum și a plăților efectuate pentru implementarea programelor naționale de sănătate. In prezent, există o categorie de drepturi salariale pentru personalul din autoritățile/instituțiile publice care au fost stabilite prin acte administrative emise de ordonatorii de credite, fără a exista un cadru legal stabilit în mod expres prin acte normative la nivel de lege sau ordonanță de urgență, sumele respective fiind raportate ca arierate, context in care acestor institutii publice aplicându-li-se prevederile legale menționate mausus nu mai pot etectua plăți, inclusiv de la titlul de cheltuieliz - Bunuri și servici și de la titlul de cheltuieli 70 Cheltuieli de capital.
+
+2.3. Schimbări preconizate | In scopul deblocării situației de fapt la data prezentei, respectiv pentru crearea posibilității ca o serie de instituții publice a căror activitate este perturbata ca urmare a imposibilității efectuării de plăți, altele decât cele explicit menționate ca excepții in Legea nr.500/2002, cu modificările si completările ulterioare si Legea nr.273/2006, cu modificările și completările ulterioare, prin prezenta ordonanță de urgenta a fost reglementat faptul ca instituțiile publice, indiferent de modalitatea de organizare și finanțare, nu raportează în categoria arierate astfel cum sunt acestea definite la art.2 alin.(1) pct. 31 din Legea nr.500/2002 privind finanțele publice, cu modificările și completările ulterioare și art.2 alin.(1) pct. 41 din Legea nr. 273/2006 privind finanțele publice locale, cu modificările și completările ulterioare, eventualele drepturi de natură salarială, stabilite prin acte administrative emise de către conducătorii acestora, suplimentare față de cele stabilite prin legislația specifică în vigoare precum și contribuțiile aferente acestora, sumele respective raportându-se în categoria plăți restante. Totodată, s-a prevăzut si faptul ca începând cu data intrării în vigoare a ordonanței de urgență, conducătorii autorităților/instituțiilor publice care au calitatea de ordonator de credite nu mai pot emite acte administrative prin care să stabilească drepturi de natură salarială suplimentare față de cele stabilite prin legislația specifică în vigoare. Actele administrative aflate in circuitul civil la data intrării în vigoare a prezentei OUG rămân în vigoare si produc efectele legale. In ceea ce privește provizioanele înregistrate in contabilitate de instituțiile publice, indiferent de modalitatea de organizare și finanțare a acestora, pentru categoriile de datorii față de personal, reprezentând drepturi de natură salarială, stabilite prin acte administrative emise de către conducătorii acestora, suplimentare față de cele stabilite prin legislația specifică în vigoare precum și contribuțiile aferente acestora, s-a prevăzut ca la data intrării în vigoare a ordonanței de urgență, se anulează. 2.4. Alte informații | Proiectul de ordonanță de urgență are ca obiect de reglementare doar instituirea unor. norme ‚carervizea exclusiv modalitatea de înregistrare contabilă ' drepturilor stabilite prin acte administrative? SInU. . lě afecțează.
+
+Secțiunea a 3-a Impactul socioeconomic
+
+3.1. Descrierea generală a | Prin intrarea în vigoare a proiectului de act normativ se va beneficiilor și costurilor | debloca situația existentă în prezent în cazul unor instituiți estimate ca urmare a intrării publice astfel încât acestea să-și poată desfășura si in în vigoare a actului normativ continuare activitatea pentru care au fost create 3.2. Impactul social | Proiectul de act normativ nu se referă la acest subiect. 3.3 Impactul asupra | Proiectu! de act normativ nu se referă la acest subiect. drepturilor și libertăților fundamentale ale omului 3.4. Impactul | Proiectul de act normativ nu se referă la acest subiect. macroeconomic 3.4.1. Impactul asupra | Proiectul de act normativ nu se referă la acest subiect. economiei și asupra principalilor indicatori macroeconomici 3.4.2. Impactul asupra | Proiectul de act normativ nu se referă la acest subiect. mediului concurențial și domeniului ajutoarelor de stat 3.5. Impactul asupra | Proiectul de act normativ nu se referă la acest subiect. mediului de afaceri 3.6. Impactul asupra | Proiectul de act normativ nu se referă la acest subiect. mediului înconjurător 3.7. Evaluarea costurilor și | Proiectul de act normativ nu se referă la acest subiect. beneficiilor din perspectiva inovării și digitalizării 3.8. Evaluarea costurilor și | Proiectul de act normativ nu se referă la acest subiect. beneficiilor din perspectiva dezvoltării durabile 3.9. Alte informații | Nu au fost identificate.
+
+Secțiunea a 4-a Impactul financiar asupra bugetului general consolidat, atât pe termen scurt, pentru anul curent, cât și pe termen lung (pe 5 ani), inclusiv la informații cu privire la cheltuieli și venituri - în mi lei (RON) -
+
+Anul | TENERAT ¡Media≤ Indicatori | curent | Următorii 4 ani pe 5 anf.
+
+2023 | 2024 | 2025 | 2026 | 2027 2 | 3 | 4 | 6 4.1. Modificări ale veniturilor bugetare, plus/minus, din care: a) bugetul de stat, din acesta: i. impozit pe profit ii. impozit pe venit b) bugete locale: i. impozit pe profit c) bugetul asigurărilor sociale de stat i. contribuții de asigurări d) alte tipuri de venituri (se va menționa natura acestora) 4.2. Modificări ale cheltuielilor bugetare, plus / minus, din care: a) bugetul de stat, din acesta: i. cheltuieli de personal ii. bunuri și servicii b)bugete locale: i. cheltuieli de personal ii. bunuri și servicii c) bugetul asigurărilor sociale de stat i. cheltuieli de personal ii. bunuri și servicii d) alte tipuri de cheltuieli (se va menționa natura acestora) 4.3. Impact financiar, plus/minus, din care: a) buget de stat b) bugete locale 4.4. Propuneri pentru acoperirea creșterii cheltuielilor bugetare 4.5. Propuneri pentru a compensa reducerea veniturilor bugetare 4.6. Calcule detaliate privind fundamentarea modificărilor veniturilor și/sau cheltuielilor bugetare
+
+4.7. Prezentarea, în cazul proiectelor de acte normative a căror adoptare atrage majorarea cheltuielilor bugetare, a următoarelor documente : a) fișa financiară prevăzută la art. 15 din Legea nr. 500/2002 privind finanțele publice, cu modificările și completările ulterioare, însoțită de ipotezele și metodologia de calcul utilizată; b) declarație conform căreia majorarea de cheltuială respectivă este compatibilă cu obiectivele și prioritățile strategice specificate în strategie fiscal-bugetară, cu legea bugetară anuală și cu platformele de cheltuieli prezentate în strategia fiscal-bugetară; 4.8. Alte informații | Nu au fost identificate.
+
+Secțiunea a 5-a Efectele proiectului de act normativ asupra legislației în vigoare
+
+5.1. Măsuri normative necesare pentru-aplicarea prevederilor proiectului de act normativ: a) acte normative în vigoare ce vor fi modificate sau abrogate, ca urmare a a) Proiectul de act normativ nu se referă la intrării în vigoare a proiectului de act acest subiect. normativ;
+
+b) acte normative ce urmează a fi elaborate în vederea implementării noilor | b) Proiectul de act normativ nu se referă la dispoziții | acest subiect.
+
+5.2. Impactul asupra legislației în | Proiectul de act normativ nu se referă la domeniul achizițiilor publice | acest subiect. con 5.3. Conformitatea proiectului de act | Proiectul de act normativ nutse referă la normativ cu legislația UE (în cazul | acest subiect.
+
+proiectelor ce transpun sau asigură aplicarea unor prevederi de drept UE)
+
+5.3.1. Măsuri normative necesare | Proiectul de act normativ nu se referă la transpunerii directivelor UE | acest subiect.
+
+5.3.2. Măsuri normative necesare aplicării | Proiectul de act normativ nu se referă la actelor legislative UE | acest subiect.
+
+5.4. Hotărâri ale Curții de Justiție a | Proiectul de act normativ nu se referă la Uniunii Europene | acest subiect.
+
+5.5. Alte acte normative și/sau documente | Proiectul de act normativ nu se referă la internaționale din care decurg | acest subiect. angajamente asumate
+
+5.6. Alte informații | Nu au fost identificate.
+
+Secțiunea a 6-a Consultările efectuate în vederea elaborării proiectului de act normativ
+
+6.1. Informații privind neaplicarea | Proiectul de act normativ nu se referă la procedurii de participare la elaborarea | acest subiect. actelor normative
+
+6.2. Informații privind procesul de | Proiectul de act normativ nu se referă la consultare cu organizații | acest subiect. neguvernamentale, instituite de cercetare și alte organisme implicate
+
+6.3. Informații despre consultările | Proiectul de act normativ nu se referă la organizate cu autoritățile administrației | acest subiect. publice locale
+
+6.4. Informații privind puncte de | Proiectul de act normativ nu se referă la vedere/opinii emise de organisme | acest subiect. consultative constituite prin acte normative
+
+6.5. Informații privind avizarea de către: | Proiectul actului normativ a fost avizat de a) Consiliul Legislativ | Consiliul | Legislativ | prin guavizol b) Consiliul Suprem de Apărare a Țării | nr.1082/2023. | juridic c) Consiliul Economic și Social PAVL Bipar
+
+d) Consiliul Concurenței e) Curtea de Conturi
+
+6.6. Alte informații
+
+Secțiunea a 7-a Activități de informare publică privind elaborarea și implementarea proiectului de act normativ
+
+7.1. Informarea | Au fost îndeplinite procedurile prevăzute de Legea nr. 52/2003 societății civile cu | privind transparența decizională în administrația publică. privire la elaborarea Astfel, proiectul de act normativ a fost afișata pe pagina de web in proiectului de act | data 16.11.2023 normativ
+
+7.2. | Informarea Proiectul de act normativ nu se referă la acest subiect. societății civile cu privire la eventualul impact | asupra mediului în urma implementării proiectului de act normativ, precum și efectele | asupra: sănătății securității cetățeanului | sau diversității biologice
+
+Secțiunea a 8-a Măsuri privind implementarea, monitorizarea și evaluarea proiectului de act normativ
+
+8.1.Măsuri de punere în aplicare a proiectului de act normativ
+
+8.2. Alte informații | Nu au fost identificate.
+
+Față de cele prezentate, a fost elaborat proiectul de Lege pentru aprobarea Ordonanței de urgență a Guvernului privind unele măsuri pentru raportarea arieratelor de către instituțiile publice, pe care îl supunem Parlamentului spre adoptare.
+
+PRIM | MINISTRU
+
+TON MARGEL CIOLACU CERNUL

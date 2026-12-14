@@ -1,0 +1,33 @@
+ROMÂNIA
+
+EXPUNERE DE MOTIVE
+
+La data de 1 ianuarie 2024, cota unică de impozitare impusă de către forțele politice liberale din România a împlinit 20 de ani de aplicare. Efectele pozitive/benefice în plan macroeconomic, fiscal, bugetar și social ale cotei unice de impozitare sunt incontestabile și se pot cuantifica succint, astfel: - Macroeconomic: o Produsul Intern Brut al României a înregistrat rate de creștere. economică superioare mediei statelor Uniunii Europene, determinând o accelerare a recupării decalajelor economice (PIB/locuitor); o A fost stimulat puternic fluxul de investiții străine directe/de portofoliu, cu impact pozitiv asupra creșterii de competitivitate a producției interne; o A stimulat apariția capitalurilor românești, a contribuit la consolidarea IMM-urilor autohtone și a stimulat cooperarea industrială transnațională; o A stimulat întreprinderile românești să obțină profitabilități mai mari, cifre de afaceri superioare, să utilizeze fonduri externe nerambursabile pentru dezvoltare. Fiscal: o A contribuit consistent la creșterea gradului de conformare fiscală voluntară; o A determinat o scădere puternică a costurilor de administrare a politicii fiscale; o A redus tendințele unor companii de a recurge la instrumente de optimizare fiscală;
+
+ROMANIA
+
+o A generat predictibilitate pentru toate categoriile de investiții private și a stimulat planurile de afaceri pe termen lung; Bugetar: o A determinat o creștere a veniturilor bugetare din surse fiscale încă din partea a II-a a anului 2005; o Și-a demonstrat eficacitatea anti-ciclică în perioadele de instabilitate economică internă și internațională: 2007-2011, 2020-2021; • A asigurat o componentă stabilă/structurală certă de venituri pentru finanțarea politicilor guvernamentale; Social: o A determinat apariția unui număr consistent de locuri noi de muncă, precum și oficializarea (trecerea din economia subterană în economia oficială) a altor sute de mii de locuri de muncă în sectorul privat; o A stimulat creditarea internă și sectorul construcțiilor civile, ca efect pozitiv al faptului că angajații cu venituri oficiale și contracte de muncă înregistrate deveneau eligibili pentru credite de tip imobiliar; o A diminuat puternic 'la negru", cu impact pozitiv asupra: drepturilor viitoare la pensie ale angajaților, precum și asupra calității de asigurați în sistemul public de sănătate; o A stimulat munca și obținerea de venituri din mai multe surse, în condițiile în care cota unică nu sancționează obținerea de venituri mai mari. Așadar, date fiind: - efectele pozitive majore pentru români și România pe care le-a adus cota unică de impozitare (asupra veniturilor și profiturilor);
+
+ROMANIA
+
+necesitatea asigurării unor rate de creștere economică superioare mediei UE, în scopul recuperării decalajelor și asigurării unui standard de viață apropriat de media UE pentru cetățenii români; necesitatea stimulării planurilor de investiții publice și private și asigurării unei rate mari de utilizare a fondurilor europene; imperativul menținerii ritmului de creștere a veniturilor nete ale populației (salarii, pensii, indemnizații) și al profitabilității antreprenorilor români (microîntreprinderi și IMM-uri). și având în vedere efectele economice și fiscale negative pe care le-ar produce o cotă progresivă de impozitare (România a experimentat acest sistem și efectele negative sunt demonstrate): - scade conformarea fiscală voluntară și scade interesul pentru a munci mai mult, a câștiga mai mult, a investi mai mult; - scad veniturile fiscale ale statului, pentru că nimeni nu va mai fi stimulat să declare venituri mari, ci mai mici; - scad investițiile private, străine și românești; - scade numărul de locuri de muncă din economie și crește numărul de locuri de muncă "la negru"; cresc cheltuielile statului, dar și ale antreprenorilor, pentru aplicarea unei cote de impozitare profund birocratice.
+
+Propunem ca în perioada cuprinsă între intrarea în vigoare a prezentei legi și până la data de 31 decembrie 2033, SĂ NU SE ADOPTE acte normative prin care să se modifice, completeze sau elimine COTA UNICĂ DE IMPOZITARE asupra veniturilor de orice natură și asupra profiturilor.
+
+ROMANIA
+
+Prin adoptarea prezentei propuneri legislative, care se circumscrie în integralitate principiului fiscal prevăzut la art.3 lit.e) din lege, respectiv "predictibilitatea impunerii asigură stabilitatea impozitelor, taxelor și contribuțiilor obligatorii, pentru o perioadă de timp", anticipăm că economia și societatea din România vor obține următoarele beneficii deosebit de importante: - veniturile populației (salarii, pensii, venituri din activități independente, veniturile antreprenorilor) și ale antreprenorilor vor continua să crească puternic, neinflaționst, pentru că fiecare va avea certitudinea că, cu cât muncește și investește mai mult, cu atât va câștiga mai mult; investițiile publice și, mai ales cele private, se vor intensifica, pentru că orice antreprenor va ști că, în următorii 10 ani, cota unică de impozitare nu se modifică; bugetul de stat are de câștigat atât pe componenta de venituri, cât și pe cea de cheltuieli: românii se vor conforma fiscal voluntar, iar veniturile fiscale vor continua să crească, în timp ce cheltuielile statului nu vor crește (ca în cazul cotei progresive), ci se vor reduce; Economia României va reuși să genereze un PIB/locuitor peste media europeană, până la 31 decembrie 2033, cu beneficii importante asupra standardului de viață al fiecărui cetățean român.
+
+Având în vedere argumentele prezentate mai sus, înaintăm Parlamentului României, spre dezbatere și adoptare, prezenta propunere legislativă. Procedura de urgență este necesară pentru a asigura aplicarea legii într-un termen cât mai scurt.
+
+ALEXANDAU I NAZARE 6
+
+OMANIA
+
+INIȚIATORI
+
+Nr. | NUME ȘI PRENUME | SEMNĂTURA Crt. 1. ALEXANDRU NAZARE PNL 2. | CRISTARA 10HW Muntean Lucica Dina PNL 4. | SIGHiARTAU ROBERT PNL 5. | ROMAN FLORIM POLL 6. | TRĂMĂ CRIVTONA SCARLAT GEORBE 8. | PNL MOS ARIMA 9. | Bonu Claudie Duhoele - PNL 10. VESTEA. MIHAiL - \_ 11. CRISTIAM CHiRTES PML 12. (OX IORIACHE | PAL 13. Achitel Vorole Ouistion PNlL 14. COZMA ADRIAN PNL 15. | STRIAN MARIA | PNL 16. toroton Stencen | POL 17. | Vecerdi cristina | FNL 18. | 9NL ALEXE FLORiN
+
+ROMÂNIA
+
+19\. BOTA CALK IOAN 20. Bunnitru Flation Emil 21. | SORIN DAN MOLLOV AN 22. Bavias Mircea 23. BILEIA SERGU 24. | Ban Jaleha tin 25. | ANDREI ALEXANDEU - COAN C 26. Stirbu Giyel 27. TOSCA MIRCEO 28. | ACOHOTAR MINIÎTI 29. ROBERTA ANASTASE 30. saurceam deertent 31. | OIN RALUCA I GABRIELA 32. | Bratesc dinule 33. | sarlon tatis 34. GUPAM VIRGIK 35. adia Pondm 36. Sorin Gampranu. 37. | TOtÙ VLAA 38. | Pandea Ciprian 39.

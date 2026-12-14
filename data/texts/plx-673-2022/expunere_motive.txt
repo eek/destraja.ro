@@ -1,0 +1,19 @@
+EXPUNEREA DE MOTIVE
+
+În România politicile profamilie și destinate stimulării natalității s-au dovedit, cu rare excepții, insuficiente. Începând cu 1990, deși s-au implementat anumite măsuri de încurajare a natalității, acestea nu au avut un impact semnificativ din cauza caracterului lor punctual și, în general, exclusiv fiscal, dar și a lipsei de stabilitate. Inexistența unei infrastructuri în mod efectiv accesibile părinților a constituit și rămâne o problemă de importanță majoră pentru dezvoltarea socială pe termen mediu și lung și pentru stabilitatea societății. O politică stabilă, ferm direcționată în favoarea nașterii și creșterii copiilor, ușor adaptabilă, care să includă acordarea de facilități financiare, reprezintă o condiție sine qua non pentru a proteja și dezvolta instituția familiei. Pentru crearea condițiilor unei situații financiare favorabile este imperios necesară corelarea cu nevoile reale existente într-o familie cu copii. În România, în perioada 2006-2010, prin Legea nr. 482/2006 a fost reglementat dreptul părinților de a beneficia de un ajutor financiar la nașterea fiecărui copil. Din motive de „restabilire a echilibrului bugetar", actul normativ menționat a fost abrogat prin Legea nr. 118/2010, iar asemenea politici au fost implementate ulterior, exclusiv la nivel local. În ultimii ani, în București și în alte orașe din țară, părinții au putut beneficia de un ajutor financiar care să-i sprijine în procesul de creștere a copilului prin hotărâri adoptate la nivel local, ajutoare a căror sistare poate avea loc în orice moment din orice motiv, creând o instabilitate de nedorit în rândul viitorilor părinți. Prin prezenta propunere legislativă, susținem acordarea de tichete în cuantum de 1000 lei, o singură dată, la nașterea fiecărui copil al unei familii, indiferent de venituri sau de alte criterii. Măsura va avea în vedere sprijinirea proaspeților părinți în achiziționarea lucrurilor necesare pentru nou-născut, printre care: hrană pentru bebeluși, articole vestimentare, de lenjerie și de produse dermato-cosmetice. Din punct de vedere al aplicării prevederilor legislative, considerăm oportun ca ministerul de resort, Ministerul Familiei, Tineretului și Egalității de Șanse, să fie instituția adecvată care să gestioneze această măsură cu caracter social.
+
+În accepțiunea noastră, adoptarea unei asemenea legi noi va determina ameliorarea situației financiare a noilor părinți și, în mod direct, va reprezenta o măsură prin care va fi stimulată natalitatea.
+
+Considerăm că o astfel de măsură poate fi implementată printr-o nouă propunere legislativă, care să prevadă condițiile generale privind acordarea unui tichet social pentru îngrijirea nou-născuților.
+
+În numele inițiatorilor, Claudiu-Richard Tarziu Senator AUR ,
+
+.......
+
+Tabel cu susținătorii Inițiativei legislative privind acordarea unui tichet social pentru îngrijirea nou-născuților
+
+Nr. | Nume, prenume | Semnătura | Grup crt. | parlamentar TÅRZIU CLAUDIU | AUR 2 | SIMION GEORGE | AUR CĂTAMĂ ADRIAN | AUR COSMA DORINEL | AUR IONUT NEACU | AUR MATEECCU SORINA | AUR AFUMRi BUDOCHIA | RODiCA BOANAA | AUR Andrei Haugsu | AUR 10 | Bascios Audre: | HUR CIORAMZLA VALATIN - RICA Daneada Hiroca | AUR 13 | STOICA CIPRiAN-TITI | A.U.R. 14. | NAGY VASILE | AUR 15 | BALA BASCILC CĂLIM | AUR 16 | Volopetti Boriš | AUS 17 | Grădinaue Radu | AUR 18. | ViDUS PALNPECU | AUR. ANDRASCETE AUTONTO | AUR. 20 | | AUR.
+
+Nr. | Nume, prenume | Semnătura | Grupul crt. | parlamentar
+
+21 | MITREA SUMITRiNA | tUR 22 | SORiN MUNCACiN | ANR 23 | FoCSA Jumitu Viord - | AUR 24 | SCRißNIE LILIAN | BUR 25 DAMUREANU RINGO | AUR 26 | SERBAMY GIAMIMA | AUR 27 TATPASĂ DAN | sUR 28 COLEÇA ILE- ALiN | AUR 29 Kreian F/orin Turașu | AUR 30 | ¡VĂ XIUȚĂ CRIFTAN | AUR 31. | CHELARU MiR CIA | A UR 32 | BADIU GÜORGEL | AUR 33. DUMiTRU FLUCUS | Aur

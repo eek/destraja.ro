@@ -1,0 +1,136 @@
+{
+  "slug": "plx-15-2025",
+  "billId": "PL-x 15/2025",
+  "updatedAt": "2026-12-14T09:18:09.263Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L615FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Plafonul pentru pensiile private (Pilonul III) și abonamentele medicale crește de la 400 la 1.200 euro pe an fără taxe",
+      "summaryTlDr": "Proiectul este în esență favorabil contribuabililor: triplează suma anuală, scutită de impozit și de contribuții, pe care angajații, angajatorii și PFA-urile o pot plăti pentru pensii facultative și asigurări private de sănătate. Are însă o capcană de redactare. Textul nou nu mai menționează furnizorii autorizați în statele OCDE din afara UE/SEE. Cine plătește azi către astfel de scheme poate pierde complet deducerea de 400 de euro, în loc să primească 1.200. În plus, costul bugetar nu este estimat deloc.",
+      "scores": {
+        "agy": 4,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/10/5/se782.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Plafoane fiscale mai mari pentru pensii facultative și sănătate privată",
+      "summaryTlDr": "Salariații și contribuabilii eligibili pot beneficia de facilități fiscale mai mari pentru pensii facultative și sănătate privată, fără contribuții obligatorii sau sancțiuni noi. Proiectul este favorabil acestora, dar economia efectivă este mai mică decât plafonul deductibil, iar costul bugetar nu este demonstrat.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a păstrat fondul: plafon de 1.200 euro/an pentru Pilonul III și asigurări medicale",
+      "summary": "Acum textul diferă doar ca redactare: formulări, numerotare, o trimitere corectată la art. 142 și mențiunea „Partea I”. Plafoanele de 1.200 euro pe an și limitarea la scheme din UE/SEE au rămas la fel ca inițial.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Pensiile facultative din state OCDE din afara UE/SEE pierd deducerea",
+            "major": true,
+            "article": "art. I pct. 1-4"
+          },
+          {
+            "text": "Avantajul crește cu venitul; câștigă mai mult salariații bine plătiți",
+            "major": true,
+            "article": "art. I pct. 1-4"
+          },
+          {
+            "text": "Statul renunță la impozit și CAS, fără sumă estimată",
+            "major": true,
+            "article": "art. I pct. 2 și 4"
+          },
+          {
+            "text": "Fără fișă financiară și sursă de finanțare pentru pierderea de venituri",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Pensii ocupaționale, PEPP și ETF rămân la 400 euro, fără justificare",
+            "major": false,
+            "article": "art. I"
+          },
+          {
+            "text": "Publicarea la final de decembrie lasă foarte puțin timp până la aplicare",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "good": [
+          {
+            "text": "Deducere până la 1.200 euro pe an pentru contribuțiile la Pilonul III",
+            "major": true,
+            "article": "art. I pct. 1 și 3"
+          },
+          {
+            "text": "Deducere până la 1.200 euro pe an pentru asigurare sau abonament medical",
+            "major": true,
+            "article": "art. I pct. 1 și 3"
+          },
+          {
+            "text": "Beneficiile plătite de angajator, scutite de impozit și CAS până la 1.200 euro",
+            "major": true,
+            "article": "art. I pct. 2 și 4"
+          },
+          {
+            "text": "Același plafon de 1.200 euro în toate cele opt prevederi modificate",
+            "major": false,
+            "article": "art. I"
+          },
+          {
+            "text": "Angajatorii nu sunt obligați să ofere beneficiile; plafonul de 33% rămâne",
+            "major": false,
+            "article": "art. I pct. 2 și 4"
+          },
+          {
+            "text": "Se aplică din anul următor publicării, nu pentru cheltuieli din anii trecuți",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 10,
+        "removed": 8,
+        "same": 0.52
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "e0945e42d9229dda",
+        "b": "7053e3e802e9ae25",
+        "findings": "ce1501f700fe3905",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-14T09:18:09.263Z"
+    }
+  ]
+}

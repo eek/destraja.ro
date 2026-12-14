@@ -1,0 +1,25 @@
+ROMANIA EXPUNERE DE MOTIVE
+
+Bunicii reprezintă, la nivelul familiei, un puternic element de coeziune și stabilitate. Ei sunt liantul dintre prezent și trecutul apropiat, legătura cu moștenirea spirituală și culturală din cadrul unei familii. În actuala societate, în care tot mai mulți părinți decid, din diferite motive, să își lase copiii în grija bunicilor, în care timpul alocat de părinți carierei profesionale este din ce în ce mai mare, bunicii ajung să aibă un rol esențial în creșterea și educarea nepoților, contribuția lor la dezvoltarea psihologică, spirituală, socială și educațională a copiilor fiind deosebit de importantă. De peste ani și ani, bunicii și-au asumat rolul generos de a asigura dezvoltarea sentimentului de apartenență la familie, acționând ca repere spirituale și morale pentru nepoți. În Biblie, la Proverbele 16:31, este deosebit de sugestiv sintetizat acest portret al bunicilor: „Perii albi sunt o cunună de slavă, dacă se găsesc pe calea dreptății". Bunicii devin, pe rând, prietenul, învățătorul, aducătorul de cadouri, fiind o sursă inepuizabilă de dragoste, mângâiere, bucurie și înțelepciune. Bunicii trebuie să se bucure nu doar de o recunoaștere la nivelul familiei, ci și de una la nivelul societății, fiind timpul de a ne arăta public prețuirea și respectul pe care le datorăm bunicilor. In lumina acestui preambul, instituirea și sărbătorirea și în țara noastră a unei Zile naționale a bunicilor în data de 9 septembrie este nu doar binevenită, ci și necesară (în calendarul ortodox, la data de 9 septembrie sunt sărbătoriți Sfinții Ioachim și Ana, părinții Fecioarei Maria și bunicii după trup ai Domnului nostru lisus Hristos).
+
+ROMANIA Ziua bunicilor va oferi nu doar posibilitatea afirmării publice a importanței acestora, a rolului esențial pe care îl au în familie, ci și a dovedirii respectului și a dragostei pentru ei. In Europa, o serie de tări (Spania, Belgia, Franța, Estonia, Portugalia, Polonia, Țările de Jos, Italia, Marea Britanie) își cinstesc bunicii în cadrul unei zile dedicate acestora. Data diferă de la o țară la alta, fiind alese lunile iulie, septembrie sau octombrie. In anul 2021, Papa Francisc a anunțat instituirea unei Zile Mondiale a Bunicilor și a Vârstnicilor, având ca dată de sărbătorire cea de-a patra duminică din luna iulie, în preajma zilei în care Biserica Catolică îi cinstește pe Sfinții Ioachim și Ana, părinții Fecioarei Maria și bunicii după trup ai Domnului nostru Iisus Hristos. Obiectivele sărbătoririi Zilei naționale a bunicilor sunt: • recunoașterea oficială a rolului bunicilor în menținerea unității familiei, în păstrarea și transmiterea către nepoți a moștenirii culturale și spirituale din interiorul familiei; • exprimarea aprecierii față de „misiunea" pe care bunicii și-au asumat-o în familie, de liant între generații, factor de păstrare a unității familiei și de educare a copiilor; • creșterea gradului de sensibilizare a opiniei publice în legătură cu greutățile și lipsurile cu care se confruntă mulți bunici în actuala societate românească; • conștientizarea, la nivelul societății și al factorilor de decizie, a problemelor pe care le întâmpină mulți bunici care își cresc singuri nepoții; • atragerea în sărbătorirea Zilei naționale a bunicilor a comunității române din diaspora.
+
+ROMANIA Ziua Bunicilor poate fi sărbătorită atât la nivelul familiei, cât și al societății. Din această ultimă perspectivă, pot fi avute în vedere organizarea de evenimente sociale sau culturale dedicate bunicilor (expoziții, concerte, piese de teatru, serbări școlare), emisiuni radio și TV, articole de presă, etc. In organizarea unor astfel de manifestări dedicate Zilei naționale a bunicilor, implicarea atât a autorităților de stat și a instituțiilor de învățământ, cât și a societății civile este binevenită, fiind un semn de apreciere față de bunici, în special, și față de persoanele vârstnice, în general. Având în vedere argumentele prezentate mai sus, înaintăm Parlamentului României, spre dezbatere și adoptare, prezenta propunere legislativă. INIȚIATORI
+
+1\. | Valentin-Ilie FAGARAȘIAN - Deputat PNL Gabiöl Auchomache - deputat PiL 3. ROMAN FLORIN - PNL 4. Barcari Rodica Luminita - PAL 5. ALÈXE FLORIN PNL 6. VECERAi CRiSTiNA PNL 7. | coçar Diama PNL TRAILA ORISISHA PLIL 5
+
+ROMANIA 9. | Cupre toau 10.
+
+11\. Marculesau Dustru PAL 12. Cioh Cătălina PML 13. Horitou Stenar | PNL 14. GIUGEA NICOLAE PHL 15. | PHL Boto Golr Jou 16. Launtru Poriau Eeul PNL 17. KiSS JA'XON pHL 18. Ingur SOS/MANCHEC | PHL 19. | Naudia Benchescu Fecinsiră 20. Mara Mares PNL 21. | MARA CALiStA ENL 22. George Siscu PNL 23. | GUDU MICHAEL PXL 24. GHEOR fHE ANiEL PNL 25. AZAXI LAURESITIA BAL 26. CAUS V. AURE | PAC 27. Pourciu Gristirc | TXLL
+
+ROMANIA 28. | STOIAX MARIA PNL 29. NĂCUYĂ SORIN ANL 30. ROSCA MIRCEA PAL 31. LeORCANY LAURENJiL DAN PNL 32. Paladi Geor ge Adrian PAL 33. SIGHARTEU ROBERT PNL 34. | ERVIN MOLHAR | PNL 35. Thelluune Christine PNL 36. SEBASTADA BIRDUJA PAL 37. Crușoveonu Marian | PNL 38. IGNUA ALiN | PNL 39. NEAGU NiCOLAE | Senotor PNL 40. Slirku Gigel Sorinel PNL 41.
+
+42\.
+
+43\.
+
+44\.
+
+45\.
+
+46\.

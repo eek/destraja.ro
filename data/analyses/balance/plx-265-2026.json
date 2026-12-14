@@ -2,94 +2,82 @@
   "slug": "plx-265-2026",
   "billId": "Pl-x 265/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T16:00:59.691Z",
-  "inputHash": "c9dcc2934126",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-14T09:55:44.969Z",
+  "inputHash": "1d2f44229d60",
   "riskScore": 6,
   "input": {
     "textChars": 2367,
     "memoChars": 8836,
     "baseline": {
       "file": "data/baseline/plx-265-2026.json",
-      "key": "5146680195669b77",
+      "key": "1b0134865cd1c499",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O lege cu beneficii pentru persoanele care au cotizat în sisteme diferite, dar cu probleme de finanțare, calcul și aplicare în mai multe prevederi.",
+  "summary": "Un scop legitim de echitate la pensie, dar redactat defectuos în fiecare alineat, cu risc bugetar major și contradicții directe în lege.",
   "good": [
     {
-      "text": "În loc să valorifice doar anii din sistemul public, pensia publică ar include și anii cotizați în alte sisteme. Aceasta poate crește pensiile persoanelor care au cotizat la case diferite.",
-      "article": "art. I pct. 1, art. 162 alin. (1)",
+      "text": "Oamenii care au lucrat peste 25 de ani împărțiți între sistemul public și unul neintegrat (avocați, preoți, militari) primesc în principiu recunoașterea stagiului cumulat pentru punctele de stabilitate.",
+      "article": "art. I pct. 2 – art. 162 alin. (1¹)",
+      "quote": "în cazul în care au realizat în cele două sisteme cumulat stagiu de cotizare contributiv pentru o perioadă mai mare de 25 de ani punctele de stabilitate se acordă proporțional",
+      "weight": 2
+    },
+    {
+      "text": "Angajații cu stagiu complet adunat din sistemul public și unul neintegrat primesc în principiu dreptul la reducerea vârstei de pensionare pentru condiții grele sau alte situații prevăzute de art. 48.",
+      "article": "art. I pct. 2 – art. 162 alin. (1²)",
+      "quote": "Persoanele care au realizat cumulat în cele două sisteme numărul de ani necesar stagiului complet de cotizare contributive, au dreptul la pensie pentru limită de vârstă, cu reducerea vârstelor standard de pensionare",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Azi pensia publică acoperă doar anii din sistemul public; proiectul o extinde la oricare sistem, obligând bugetul de stat să plătească și ani din sisteme neintegrate, fără sursă de finanțare și cu risc de dublă plată.",
+      "article": "art. I pct. 1 – art. 162 alin. (1)",
       "quote": "În aceste situații, pensia din sistemul public de pensii se stabilește pentru perioadele de stagiu de cotizare realizate în oricare dintre sisteme.",
       "lawQuote": "În aceste situații, pensia din sistemul public de pensii se stabilește numai pentru perioadele de stagiu de cotizare realizate în acest sistem.",
       "weight": 3
     },
     {
-      "text": "Permite folosirea anilor cumulați din cele două sisteme pentru îndeplinirea stagiului complet cerut la pensionarea cu vârstă redusă pentru condiții deosebite sau speciale.",
-      "article": "art. I pct. 2, art. 162 alin. (1²)",
-      "quote": "Persoanele care au realizat cumulat în cele două sisteme numărul de ani necesar stagiului complet de cotizare contributive",
-      "weight": 3
-    },
-    {
-      "text": "Permite depășirea pragului de 25 de ani prin cumularea anilor cotizați în sisteme diferite, ceea ce poate aduce puncte de stabilitate și persoanelor care nu ating acest prag în sistemul public.",
-      "article": "art. I pct. 2, art. 162 alin. (1¹)",
-      "quote": "în cele două sisteme cumulat stagiu de cotizare contributiv pentru o perioadă mai mare de 25 de ani",
+      "text": "Consumatorii vulnerabili cu venituri mici riscă dispute sau reduceri neclare ale ajutorului pentru energie (OUG 35/2025), legat inexplicabil și „proporțional” de contribuțiile la pensie, fără nicio motivare și formulă.",
+      "article": "art. I pct. 2 – art. 162 alin. (1³)",
+      "quote": "Persoanele, care au contribuit în sistemul public de pensii și/sau în sistemele proprii de asigurări sociale neintegrate acestuia beneficiază proporțional de drepturi sociale prevăzute la Ordonanță de urgență 35/2025",
       "weight": 2
     },
     {
-      "text": "Obligă Guvernul să adapteze normele de aplicare în maximum 60 de zile, stabilind cine trebuie să pregătească aplicarea administrativă a noilor reguli și în ce termen.",
-      "article": "art. II",
-      "quote": "În termen de 60 zile de la data intrării în vigoare a prezentei legi, Guvernul va modifica în mod corespunzător Normele metodologice de aplicare",
+      "text": "Pensionarii cu cariere mixte riscă refuzuri și procese la reducerea vârstei de pensionare: proiectul nu schimbă art. 48 alin. (2), care limitează expres reducerea la sistemul public, și nu echivalează condițiile de muncă.",
+      "article": "art. I pct. 2 – art. 162 alin. (1²)",
+      "quote": "Persoanele care au realizat cumulat în cele două sisteme numărul de ani necesar stagiului complet de cotizare contributive, au dreptul la pensie pentru limită de vârstă, cu reducerea vârstelor standard de pensionare",
+      "weight": 2
+    },
+    {
+      "text": "Pensionarii cu peste 25 de ani cumulați primesc puncte de stabilitate „proporțional”, dar legea nu are formulă de calcul, nu reglementează anii suprapuși și nu spune cine plătește partea sistemului neintegrat.",
+      "article": "art. I pct. 2 – art. 162 alin. (1¹)",
+      "quote": "în cazul în care au realizat în cele două sisteme cumulat stagiu de cotizare contributiv pentru o perioadă mai mare de 25 de ani punctele de stabilitate se acordă proporțional cu stagiul de cotizare din fiecare sistem.",
+      "weight": 2
+    },
+    {
+      "text": "Azi stagiile se recunosc reciproc doar „în vederea deschiderii drepturilor de pensie”; ștergerea precizării lasă neclar scopul recunoașterii, iar alin. (2) și (3) rămân pe vechea regulă a unui singur sistem.",
+      "article": "art. I pct. 1 – art. 162 alin. (1)",
+      "quote": "Între sistemul public de pensii și sistemele proprii de asigurări sociale neintegrate acestuia se recunosc reciproc stagile de cotizare, respectiv vechimea în muncă sau vechimea în serviciu efectiv realizată.",
+      "lawQuote": "Între sistemul public de pensii și sistemele proprii de asigurări sociale neintegrate acestuia se recunosc reciproc stagiile de cotizare, respectiv vechimea în muncă sau vechimea în serviciu efectiv realizată, în vederea deschiderii drepturilor de pensie.",
       "weight": 1
-    }
-  ],
-  "bad": [
-    {
-      "text": "Extinde pensia publică de la anii din sistemul public la cei din orice sistem, fără reguli specifice de calcul, transferuri sau finanțare. Cresc obligațiile bugetare și apare riscul plății acelorași ani în două sisteme.",
-      "article": "art. I pct. 1, art. 162 alin. (1)",
-      "quote": "pensia din sistemul public de pensii se stabilește pentru perioadele de stagiu de cotizare realizate în oricare dintre sisteme.",
-      "lawQuote": "pensia din sistemul public de pensii se stabilește numai pentru perioadele de stagiu de cotizare realizate în acest sistem.",
-      "weight": 3
     },
     {
-      "text": "Nu stabilește formula repartizării punctelor de stabilitate, cine acordă partea aferentă fiecărui sistem sau cum se tratează anii suprapuși. Calculul pensiei poate varia între case și poate genera litigii.",
-      "article": "art. I pct. 2, art. 162 alin. (1¹)",
-      "quote": "punctele de stabilitate se acordă proporțional cu stagiul de cotizare din fiecare sistem.",
-      "weight": 2
-    },
-    {
-      "text": "Cumulul ajută la îndeplinirea stagiului complet, dar nu elimină expres limita din art. 48 alin. (2). Anii în condiții deosebite sau speciale din alte sisteme nu sunt clar recunoscuți pentru calcularea reducerii vârstei.",
-      "article": "art. I pct. 2, art. 162 alin. (1²), raportat la art. 48 alin. (2)",
-      "quote": "au dreptul la pensie pentru limită de vârstă, cu reducerea vârstelor standard de pensionare, în condițiile prevăzute la art. 48 alin. (1) lit. a) și b).",
-      "weight": 2
-    },
-    {
-      "text": "Leagă ajutorul pentru energie de cotizarea la pensie și îl declară proporțional, fără formulă sau corelare cu eligibilitatea din OUG nr. 35/2025. Lasă neclar cine primește ajutorul și în ce cuantum.",
-      "article": "art. I pct. 2, art. 162 alin. (1³)",
-      "quote": "beneficiază proporțional de drepturi sociale prevăzute la Ordonanță de urgență 35/2025 privind introducerea unui mecanism de sprijin",
-      "weight": 2
-    },
-    {
-      "text": "Elimină limitarea recunoașterii reciproce la deschiderea drepturilor de pensie, fără să delimiteze efectele noi pentru pensia anticipată și sistemele neintegrate. Permite interpretări diferite asupra drepturilor recunoscute.",
-      "article": "art. I pct. 1, art. 162 alin. (1)",
-      "quote": "se recunosc reciproc stagile de cotizare, respectiv vechimea în muncă sau vechimea în serviciu efectiv realizată.",
-      "lawQuote": "se recunosc reciproc stagiile de cotizare, respectiv vechimea în muncă sau vechimea în serviciu efectiv realizată, în vederea deschiderii drepturilor de pensie.",
-      "weight": 2
-    },
-    {
-      "text": "Nu precizează tratamentul cererilor în curs și al pensiilor deja stabilite. Normele pot fi actualizate abia după intrarea în vigoare, în termen de 60 de zile, ceea ce poate îngreuna aplicarea inițială.",
-      "article": "art. I–II",
-      "quote": "În termen de 60 zile de la data intrării în vigoare a prezentei legi",
+      "text": "Proiectul are erori repetate de redactare (titlu necorelat, „stagile”, „se introduce trei”, punctuație greșită) și trimite la norme ale Guvernului probleme de fond care nu pot fi rezolvate decât prin lege.",
+      "article": "titlu, art. I, art. II",
+      "quote": "La articolul 162 după alin. (1) se introduce trei noi alineate cu următorul cuprins:",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 10,
-    "lawChecked": 3,
-    "lawVerified": 3
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

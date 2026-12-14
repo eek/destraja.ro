@@ -1,0 +1,23 @@
+EXPUNERE DE MOTIVE
+
+Prezenta propunere legislativă are ca obiect completarea art. 456 din Legea nr. 227/2015 privind Codul fiscal, în sensul instituirii unei scutiri de la plata impozitului pe clădiri pentru spațiile din imobilul Palatul Parlamentului, aflate în administrarea Camerei Deputaților și a Senatului, utilizate potrivit destinației aprobate de Biroul permanent al fiecărei Camere.
+
+Necesitatea reglementării derivă din situația juridică și funcțională particulară a acestor spații, care fac parte din patrimoniul public al statului și se află în administrarea Camerei Deputaților și Senatului, conform dispozițiilor Legii nr. 90/2016, cu modificările și completările ulterioare, precum și în temeiul Hotărârii Camerei Deputaților nr. 18/1994, cu modificările și completările ulterioare, prin care Centrul Internațional de Conferințe a fost organizat ca structură de specialitate a serviciilor Camerei Deputaților. În mod similar, Senatul României gestionează Centrul de Organizare și Promovare Evenimente organizat prin Hotărârea de Guvern nr. 1014/2010, cu modificările și completările ulterioare, care s-a înființat pe lângă Senatul României pentru asigurarea unor activități finanțate integral din venituri proprii cum ar fi: asigurarea serviciilor de alimentație publică și alte prestări de servicii pentru parlamentari, angajați ai Senatului și Camerei Deputaților și/sau participanți la acțiunile organizate în cadrul Senatului; organizarea de manifestări culturale, sportive, artistice, efectuarea de studii, proiecte, prestări servicii și altele asemenea.
+
+Prestarea serviciilor se face pe bază de tarife stabilite de Biroul Permanent al Senatului, iar veniturile obținute din activitățile prevăzute mai sus rămân la dispoziția Senatului României și se utilizează pentru acoperirea cheltuielilor aferente activităților finanțate integral din venituri proprii, cu excepția veniturilor obținute din închirierea unor suprafețe, situație în care 50% din aceste venituri se încasează și se virează la bugetul statului.
+
+Pentru Camera Deputaților, anual, prin aprobarea bugetului Camerei Deputaților, este prevăzut următorul articol: - "Veniturile realizate de Camera
+
+Deputaților vor fi reținute integral de către aceasta pentru acoperirea unor cheltuieli curente și de capital aferente activităților finanțate din venituri proprii, organizate cu aprobarea Biroului permanent al Camerei Deputaților. Disponibilitățile înregistrate la sfârșitul anului se vor reporta în anul următor pentru a fi cheltuite cu aceleași destinații."
+
+Activitățile desfășurate de aceste structuri au caracter administrativ, logistic și protocolar, fiind realizate în interes public, în scopul asigurării cadrului necesar pentru organizarea de conferințe, reuniuni, simpozioane și alte manifestări de nivel național și internațional. Veniturile obținute din astfel de activități, cum arătam mai sus, se constituie venituri proprii ale fiecărei Camere, destinate acoperirii cheltuielilor curente și de capital aferente activităților finanțate din surse extrabugetare, în conformitate cu prevederile bugetare aprobate anual.
+
+Regimul juridic actual al impozitării clădirilor, astfel cum este prevăzut de Codul fiscal, conduce la aplicarea unor sarcini fiscale disproporționate asupra acestor spații, dat fiind că valoarea de inventar a Palatului Parlamentului reprezintă una dintre cele mai ridicate din România. În practică, autoritățile fiscale locale au calculat obligații de plată privind impozitul pe clădire care depășesc de până la zece ori valoarea redevențelor obținute din contractele de utilizare temporară a spațiilor respective, ceea ce afectează echilibrul financiar al activităților extrabugetare ale Camerelor Parlamentului.
+
+In lipsa unei intervenții legislative, aceste obligații fiscale vor genera o presiune suplimentară asupra bugetului de stat, întrucât diminuarea veniturilor proprii ar determina necesitatea suplimentării alocațiilor bugetare acordate celor două Camere pentru acoperirea cheltuielilor de funcționare.
+
+Prin urmare, completarea propusă are ca scop stabilirea unui regim fiscal adecvat naturii juridice și destinației bunului imobil „Palatul Parlamentului", asigurând un tratament fiscal unitar, proporțional și conform principiilor de drept public.
+
+Măsura propusă este de natură să contribuie la eficientizarea utilizării fondurilor publice și la consolidarea autonomiei financiare a Camerelor Parlamentului, fără a afecta echilibrul bugetului general consolidat al statului.
+
+Inițiatori, Gabrel Andronache, deputat-PHL-Stefau Oridíu Popa, deputat PSD SILVIA MIHALCEA depurar PS1 Rodanu Bogdan deputat

@@ -1,0 +1,35 @@
+Biroui permanent al Senatului Bp. 63 1. 14 fel 2024
+
+Biroul permanent al Senatului EXPUNERE DE MOTIVE 161 / 25.03.2024. Loraò In conformitate cu legislația actuală, OUG nr. 44/2008 care reglementeaza desfășurarea activităților economice de către persoanele fizice autorizate (PFA), întreprinderile individuale (II) și întreprinderile familiale (IF), nu există prevederi care să permită transformarea acestor persoane fizice înregistrate fiscal în persoane juridice. Cu toate acestea, aceste entități funcționează pe baza unor reguli fiscale similare, fiind înregistrate la Registrul Comerțului, având cod unic de înregistrare și, în unele cazuri, fiind înregistrate în scopuri de TVA. Multe PFA-uri, II-uri și IF-uri au ajuns la un nivel de dezvoltare, măsurat prin cifra de afaceri, care impune necesitatea trecerii de la contabilitate în partidă simplă la contabilitate în partidă dublă și diversificarea codurilor CAEN. Întrucât legislația actuală impune restricții asupra acestor forme de organizare, fără a oferi posibilitatea de transformare, singura soluție rămasă este desființarea acestora. Aceasta conduce la pierderea întregului istoric fiscal, bancar și a relațiilor comerciale construite de-a lungul timpului. O soluție legislativă care să ofere un cadru juridic pentru transformarea acestor entități în persoane juridice, precum societățile cu răspundere limitată (SRL), ar reduce sarcina administrativă a statului și ar facilita accesul la procedurile prevăzute de legislație pentru persoanele fizice și juridice. Aceasta ar contribui, de asemenea, la efortul de debirocratizare și simplificare a proceselor administrative. Un alt beneficiu major al acestei modificări legislative ar fi faptul că persoanele care au accesat fonduri nerambursabile pentru proiectele lor și aleg să se transforme din PFA/II/IF în SRL nu vor mai fi obligate să returneze întreaga sumă primită, plus penalitățile aferente, în cazul în care alegeau să desființeze entitatea în perioada de monitorizare a proiectului. Prin transformarea în persoane juridice, acestea pot menține viabilitatea economică a companiilor lor, asigurându-se că obiectivele proiectelor finanțate sunt îndeplinite în mod eficient. Conform datelor prezentate de către Registrul Comerțului, la 31.01.2023, totalul profesioniștilor activi era de 1.610.588, dintre care 431.164 erau persoane fizice și 1.179.424 persoane juridice. Comparativ cu 31.01.2022, când numărul total de 2
+
+profesioniști activi era de 1.528.070, cu 416.785 persoane fizice și 1.111.285 persoane juridice, se observă o creștere procentuală de 5.40%. În general, majoritatea județelor au înregistrat o creștere a numărului de profesioniști activi între cele două date. Județul Ilfov a avut cea mai mare creștere, cu 10.39%, urmat de județul lași cu 7.13% și Cluj cu 6.89%. În schimb, numărul de profesioniști activi a scăzut în județele Tulcea (-2.19%) și Vrancea (-3.38%). În București se înregistrează cea mai mare pondere de profesioniști activi în comparație cu celelalte județe, cu un total de 294.656 profesioniști activi la 31.01.2023, dintre care 34.225 sunt persoane fizice și 260.431 persoane juridice. Acest număr reprezintă o creștere de 6.48% față de 31.01.2022. În concluzie, datele statistice arată o creștere generală a numărului de profesioniști activi în România între 31.01.2022 și 31.01.2023, cu unele variații între județe. Tot în conformitate cu datele prezentate de Registrul Comerțului, numărul total de persoane fizice active din punct de vedere juridic la 28.02.2023 era de 433.165. Acestea erau distribuite astfel între cele trei categorii: 31.466 întreprinderi familiale, 120.615 întreprinderi individuale și 281.084 persoane fizice autorizate. Municipiul București deține cel mai mare număr de profesioniști activi în calitate de persoane fizice, cu un total de 34.790, dintre care 745 sunt întreprinderi familiale, 1.595 întreprinderi individuale și 32.450 persoane fizice autorizate. Județele cu cel mai mic număr de profesioniști activi în calitate de persoane fizice sunt Giurgiu, cu un total de 3.460 (188 întreprinderi familiale, 849 întreprinderi individuale și 2.423 persoane fizice autorizate), și lalomița, cu un total de 4.598 (316 întreprinderi familiale, 2.148 întreprinderi individuale și 2.134 persoane fizice autorizate). In general, se observă că numărul de persoane fizice autorizate este cel mai mare în comparație cu celelalte două categorii în majoritatea județelor. Având în vedere creșterea constantă a numărului de profesioniști persoane fizice, considerăm necesară și oportună completarea și modificarea OUG nr. 44/2008 privind desfășurarea activităților economice de către persoanele fizice autorizate, întreprinderile individuale și întreprinderile familiale.
+
+desfășurarea activităților economice de către persoanele fizice autorizate, întreprinderile individuale si întreprinderile familiale. Având în vedere argumentele prezentate mai sus, înaintăm Parlamentului României, spre dezbatere si adoptare, prezența propunere legislativă.
+
+Pentru inițiatori;
+
+Horian-Emil DUMITRU - deputat PNL Ciprian PANDEA - senator PNL
+
+TABEL CU INIȚIATORII Propunerii legislative pentru completarea și modificarea OUG nr. 44/2008 privind desfășurarea activităților economice de către persoanele fizice autorizate, întreprinderile individuale și întreprinderile familiale
+
+Nr. | Nume | Grup | Semnătura crt. | parlamentar Dumitru Horiau Emil | PNL - Nerbu | Giyel | PAL 3 | Inelemann curistine | PNL ALEXE FLORIN | PNL RUTAN DAMiTZO | PNL ERVIN MOLNAR | PAL ₴ | D7men Dome - Chacione P XIL VECERA CHISTINA | PNL SORiN bAN MOLDOvAN | PNL 10. | Kiss Jalos | PHL CAUS U. AURE | PAL 12 | DENCHESCY PECINGINA | PNL CLAU BA PNL PNL 15 | Bote Colin Loa | PRAL 16. | Vugur COZ/ANCUC | PIL 1· | STOLAX MARIA | PN C 18. | MECLEA ALiNA | PNL 19. | SISCU GEORGE | PNL 20 | GUDU, MICHAEL | PAL 21 | PNL bogdon
+
+22 | Topa, Alexandru | P.N. L 23 | ANDREi ALEXANDRU | PNL 24 | PNL 25 | PNL 26 | ROMAN FLORIN | PAL 27 | Marlo cou mario | POOL 28 | PML 29 | CHUGEA NICOLAE | PHL 30 | GEORGE TUTA | DAL | PAIL 32 | PNL 33 | Burciu Cristiva 34 | NICUTĂ SORIM 35 Bogdan Chearahi 36 | SOSCA MIDCER | PNL BARCARI LUMINITH | PAL 38 | STANESCU VETUTA | PNL 39 GABRIEL ANDRONICHE | PAL 40 | Danse loan | PNL SANDRIS COSMIN | PAL
+
+SENAT
+
+1 | Dam el FEMECHIV | PML PAUL Bratesen aumu | BNL PNC Munistean Incica Dina | PINK FNIL PAL 8 Vadive Nicoleta | PHL 10 SCARLAT GERLGE | PHIL 12 | Bonu Claudio Polnaler, PML 13 PAL
+
+pacur zapa Data | 2024
+
+PARLAMENTUL ROMÂNIEI SENATUL ROMÂNIEI
+
+Către, BIROUL PERMANENT AL SENATULUI
+
+Prin prezenta vă rog a aproba ca subsemnatul ANTAL ISTVĂN-LORÂNT, senator în circumscripția 21 Harghita, să devin co-inițiator al Propunerii legislative pentru completarea și modificarea OUG nr.44/2008 privind desfășurarea activităților economice de către persoanele fizice autorizate, întreprinderile individuale și întreprinderile familiale, aflată în dezbaterea Senatului cu nr. L161/2024.
+
+Vă mulțumesc.
+
+Senator ANTAL ISTVĂN-LORÂNT Grup Parlamentar UDMR
+
+Istvan- | Digitally signed by Istvan-Lorant Lorant | Antal Date: 2024.04.23 Antal | 12:25:19 +03'00'

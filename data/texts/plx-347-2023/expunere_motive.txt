@@ -1,0 +1,21 @@
+ROMANIA
+
+EXPUNERE DE MOTIVE
+
+Comunismul este o ideologie socială, politică și economică al cărei principal scop este construirea unei societăți comuniste, a unei ordini sociale fără clase și fără proprietate privată, în care mijloacele de producție sunt deținute în comun și bunurile sunt împărțite în funcție de nevoi. Din cauza acestei doctrine odioase, oricine îndrăznea să se opună sau să aibă o viziune diferită față de cea oficială era aruncat în închisoare și supus unor chinuri greu de imaginat. De-a lungul anilor, peste 200.000 de deținuți politici au pierit in inchisorile comuniste sau in lagăre. In anii 1990, mai trăiau 65.000 de fose delați modice. intre timp, 0.00 ane fosi tie anugi polit cia patea statului În anul 2020, Parlamentul României a votat o lege în virtutea căreia au fost despăgubiți urmașii de gradul întâi ai celor care au decedat în închisorile comuniste, act normativ care s-a dorit o reparație atât morală, cât și financiară, pentru copiii lor. Prin modificarea Decretului-lege nr. 118/1990, Parlamentul a dispus o compensare discriminatorie, potrivit căreia dacă copilul s-a născut în timpul executării pedepsei de către părinte, va beneficia 100% din indemnizația ce i se cuvine părintelui, iar dacă s-a născut după ieșirea din închisoare a părintelui, va primi 50% din indemnizația cuvenită părintelui. Această discriminare nu poate avea o explicație justă. Potrivit expunerii de motive a legii prin care a fost modificat Decretul-lege nr. 118/1990: ạDatorită criterillor aberante stabilite de regimul comunist, copiii persoanelor persecutate din motive politice au fost considerați ca având "origine nesănătoasă", suferind multiple discriminări, nedreptăți, umilințe, care l-au transformat atât în "copii fără copilărie" cât și în oameni cărora le-a fost furat viitorul. În mod fundamental, este necesar și corect ca și copili celor care au fost victime ale persecuțiilor regimului comunist să beneficieze de reparațiile acordate prin Decretul-lege nr. 118/1990." Nu putem să nu ne întrebăm - desigur, retoric - următoarele: care este diferența între calitatea vieții copilului născut în perioada de detenție a părintelui și calitatea vieții copilului născut (în aceeași familie) la o zi după eliberarea părintelui? Nu a fost la rândul lui persecutat de regimul comunist? Nu a avut aceleași origini nesănătoase? De ce s-a făcut această discriminare cruntă? Astfel, în baza celor expuse mai sus, considerăm absolut necesară modificarea art. 5 alin. (7) din Decretul-lege nr. 118/1990 privind acordarea unor drepturi persoanelor persecutate din motive politice de dictatura instaurată cu incepere de la 6 martie 1945, precum și celor deportate în străinătate ori constituite în prizonieri, astfel încât copili născuți după eliberarea părintelui din închisoare să beneficieze de aceleași drepturi precum fratele/frații născut/ți Înainte de eliberarea părintelui din închisoare. CLAUdiU-RICHRA TARZiU SORİN LAYRÎC GEORGE-NiCOLAE fiMiON -
+
+LISTA Susținătorilor propunerii legislative pentru modificarea Decretului-Lege nr.118/1990 privind acordarea unor drepturi persoanelor persecutate din motive politice de dictatura instaurată cu începere de la 6 martie 1945, precum și celor deportate în străinătate ori constituite în prizonieri
+
+Nr. | Numele și prenumele | Grupul | Semnătura parlamentar TARZIU CLAdI Diu -RiCHARD | AUR 2 | LAVRIC SORIN | AUR
+
+3 | Busnixe Andrei CATANĂ ADRiAN | AUR 5 | COSMA- DORINEL. | AGOR. 6 | Hangan Andrei | AUR CIOROMELLA VALEOFTIM - RÍCĂ | AUR
+
+BOANCĂ RODICA | AUR 9 DENESSĂ MiRCER | AURE 10 | Mateescu forin Stistian | AUR
+
+LISTA Susținătorilor propunerii legislative pentru modificarea Decretului-Lege nr.118/1990 privind acordarea unor drepturi persoanelor persecutate din motive politice de dictatura instaurată cu începere de la 6 martie 1945, precum și celor deportate în străinătate ori constituite în prizonieri
+
+Nr. | Numele și prenumele | Grupul | Semnătura parlamentar
+
+AXiNPA ASHAN GEORGE | ACO2 12 | SORIN MINCACIV | ANR 13 | ANDAESCETE ANTONTO #V.2
+
+MITREA DUMITRINA | AUR 15 | TAMASĂ DAN | AUR CHELARU MIRCHA | AUR: 17 Lucian Floriù Tușcașu | HUR AUR Badiu Georgel Buachi Reise | AUR 20 | Sucin Sobesten | AUR 21 | SiMiON GEORGE NICOLAE | AUR.

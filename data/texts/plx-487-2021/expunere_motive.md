@@ -1,0 +1,21 @@
+Expunere de motive
+
+Legea cadru nr. 153/2017 privind salarizarea personalului plătit din fonduri publice, publicată în monitorul oficial, Partea I, nr. 492 din 28 iunie 2017, cu modificările și completările ulterioare, are ca obiect de reglementare stabilirea unui sistem unitar de salarizare pentru personalului din sectorul bugetar plătit din bugetul general consolidat al statului.
+
+Prin actul normativ menționat s-a avut în vedere înlăturarea inechității în ceea ce privește salariile și indemnizațiile personalului din sectorul bugetar, în schimb nu s-a ținut cont în toate cazurile de inechitățile salariale între instituții de rang diferit ce fac parte din aceeași familie ocupațională.
+
+La Anexa III a Legii-cadru nr. 153/2017, privind salarizarea familiei ocupaționale de funcții bugetare „Cultură" familie ocupațională „Culturală" a fost împărțită în doar două categorii, respectiv instituții culturale de interes național și alte instituții.
+
+Legea nu a făcut o distincție clară între funcțiile de nivelul instituțiilor culturale aflate în subordinea directă a consiliilor județene și cele de nivelul altor unități administrativ-teritoriale de interes local, existând doar cele două categorii menționate anterior, deși acestea sunt de rang diferit. Importanța, răspunderea și complexitatea activităților desfășurate de instituțiile de cultură de nivel județean au un impact mult mai mare decât cele de la nivelul altor unități administrativ-teritoriale de interes local.
+
+Analizând aceste aspecte, de poate observa o inechitate între salarizarea funcțiilor din familia ocupațională „Cultura", ce se află în subordinea directă a consiliilor județene și cele aflate în subordinea celorlalte unități administrativ-teritoriale, respectiv, un manager al unei instituții culturale subordonate consiliului județean fiind remunerat în aceeași măsură ca un manager al unei instituții culturale aflată în subordinea unui consiliu local ( managerul unui Centru Cultural de nivel județean ajungând la același nivel de salarizare ca managerul unui Cămin Cultural din mediul rural), aspect ce se răsfrânge și asupra celorlalte funcții de conducere prevăzute în Anexa III a Legii cadru 153/2017 privind salarizarea personalului plătit din fonduri publice, cu modificările și completările
+
+Din motivele prezentate anterior, considerăm oportună modificarea Anexei III a Legii cadru 153/1017 privind salarizarea personalului plătit din fonduri publice, cu modificările și completările ulterioare, prin includerea categoriei „Centre culturale aflate în subordinea consiliilor județene", astfel funcțiile în cadrul acestor instituții să fie remunerate corespunzător sarcinilor și activităților desfășurate, precum și menționarea la „Alte instituții culturale" a sintagmei „aflate în subordinea unităților administrativ-teritoriale de interes local".
+
+Având în vedere aspectele anterior menționate, a fost elaborată o propunere de modificare a Legii cadru 153/2017 privind salarizarea personalului plătit din fonduri publice, cu modificările și completările ulterioare, în privința completării Anexei III, privind salarizarea familiei ocupaționale de funcții bugetare „Cultură"
+
+Conchizând, importanța, răspunderea și complexitatea activităților destășurate de instituțiile de cultură de nivel județean au un impact mult mai mare decât cele de la nivelul altor unități administrativ-teritoriale de interes local și respectiv, legea nu a făcut o distincție clară între funcțiile de la nivelul instituțiilor culturale aflate în subordinea directă a consiliilor județene și cele de la nivelul altor unități administrativ-teritoriale de interes local, astfel se impune modificarea Anexei III din Legea cadru 153/2017 privind salarizarea personalului plătit din fonduri publice, cu modificările și completările ulterioare.
+
+INIȚIATOR Cozma Adrian Felician - Deputat PNL
+
+Nr. crt. | Nume / prenume | Grup | Semnătura parlamentar 1- | MIRCEA-ROȘCA | -PNL-2: | DuMiTRU FLUCuS PML 3. | VALENTIN FAGARASIAN | PAL VARGA GLA) AURE | PNL 5. | BARBU COSTEL | PalL ANTET VAROL MINO 7 . | Barcari Luminița | PNL KUMAH DIMiTRY | PML MARSALIC | PNL 10 | ALEXE FLORiN | PHL BOTA CALH4 -1001Y | DNL FRVIN MOLNAR | PNL ROBERT SIEViARTĂU | PNL

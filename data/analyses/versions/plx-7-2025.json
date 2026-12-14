@@ -1,0 +1,111 @@
+{
+  "slug": "plx-7-2025",
+  "billId": "PL-x 7/2025",
+  "updatedAt": "2026-12-14T09:09:06.246Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L594FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Pachet social: bani în plus pentru pensionarii cu handicap, concediu nelimitat pentru arșii la muncă, dar și câțiva perdanți",
+      "summaryTlDr": "În mare, ordonanța e favorabilă: pensionarii cu handicap grav sau accentuat care n-au câștigat la recalcularea pensiilor primesc o indemnizație lunară, iar accidentații cu arsuri grave sunt plătiți 100% până la vindecare. Are însă perdanți reali. Salariatul cu mai multe contracte, accidentat la unul dintre ele, rămâne fără venitul de la ceilalți angajatori. Centrele mari pentru adulți cu dizabilități, nerestructurate până la sfârșitul lui 2025, cad din 2026 integral în sarcina județelor.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/00/7/se773.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Sprijin pentru pensionarii cu dizabilități și protecție pentru salariați",
+      "summaryTlDr": "Pentru salariații cu mai multe slujbe, ordonanța exclude expres salariile de la ceilalți angajatori din calculul unor indemnizații pentru accidente de muncă. Pachetul este predominant util, dar regulile neclare privind calculul și plata sprijinului pentru pensionarii cu dizabilități justifică amendamente înaintea aprobării.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit ordonanța fără modificări; problemele din forma inițiatorului rămân",
+      "summary": "Acum textul doar precizează data și publicarea ordonanței și arată că Senatul a adoptat-o tacit. Fondul nu s-a schimbat: rămân pierderea venitului de la al doilea angajator și excluderile de la indemnizația de solidaritate.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Indemnizația de accident ignoră veniturile de la ceilalți angajatori ai salariatului",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Indemnizația de solidaritate exclude handicapul mediu sau ușor și pensionarii de invaliditate",
+            "major": true,
+            "article": "art. VI, art. 58^1 alin. (7)"
+          },
+          {
+            "text": "Indemnizația de solidaritate rămâne fixă, fără actualizări, după atingerea pragului",
+            "major": true,
+            "article": "art. VI, art. 58^1 alin. (8)"
+          },
+          {
+            "text": "Centrele rezidențiale nerestructurate sunt finanțate din 2026 doar din bugete locale",
+            "major": true,
+            "article": "art. III"
+          },
+          {
+            "text": "Neclar când se transmit primele date pentru plata indemnizației din 2025",
+            "major": false,
+            "article": "art. VI, art. 58^1 alin. (6)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Arsuri grave: indemnizație 100% până la vindecare, fără limita de 273 zile",
+            "major": true,
+            "article": "art. I pct. 3"
+          },
+          {
+            "text": "Indemnizație lunară pentru pensionarii cu handicap grav sau accentuat, actualizată anual",
+            "major": true,
+            "article": "art. VI, art. 58^1"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "70412c112da900ed",
+        "b": "28d49464f0cfaf51",
+        "findings": "7f582f57458e83fb",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-14T09:09:06.246Z"
+    }
+  ]
+}

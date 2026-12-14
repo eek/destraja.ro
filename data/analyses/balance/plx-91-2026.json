@@ -2,96 +2,85 @@
   "slug": "plx-91-2026",
   "billId": "Pl-x 91/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T15:00:38.276Z",
-  "inputHash": "e6c226550d95",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-14T09:55:15.411Z",
+  "inputHash": "7a1c00999c12",
   "riskScore": 6,
   "input": {
     "textChars": 2399,
     "memoChars": 4839,
     "baseline": {
       "file": "data/baseline/plx-91-2026.json",
-      "key": "996f54ee707ab320",
+      "key": "f449379e58573ebb",
       "articlesShown": 0,
       "truncated": false
     }
   },
-  "summary": "Protecții utile pentru clienți, dar probleme în mai multe reguli centrale privind blocarea banilor, raportarea suspiciunilor și aplicarea sancțiunilor.",
+  "summary": "Scop util pentru clienții blocați brusc de bănci, dar textul blochează intervențiile antifraudă, încalcă regulile UE împotriva spălării banilor și încurcă competențele DIICOT și ASF.",
   "good": [
     {
-      "text": "Notificarea prin două mijloace, termenul de minimum 30 de zile și explicațiile despre documentele necesare ajută clientul să își actualizeze datele înainte de suspendare.",
-      "article": "art. 11¹ alin. (1)–(2)",
-      "quote": "Notificarea trebuie să includă termenul de conformare, care nu poate fi mai mic de 30 de zile de la data comunicării, precum și informații clare privind documentele necesare și procedura de actualizare.",
+      "text": "Clienții nu mai pot avea conturile suspendate brusc pentru date neactualizate: băncile trebuie să îi anunțe în scris, pe cel puțin două canale, cu minimum 30 de zile înainte și instrucțiuni clare.",
+      "article": "art. 11¹ alin. (1)-(2)",
+      "quote": "Instituțiile de credit și cele financiare pot suspenda temporar derularea operațiunilor unui client pentru neactualizarea datelor de identificare, numai după notificarea scrisă prealabilă a acestuia, transmisă prin cel puțin două mijloace distincte de comunicare",
       "weight": 3
     },
     {
-      "text": "Accesul lunar la bani pentru cheltuielile de bază protejează persoanele fizice chiar din prima zi a suspendării. Suma provine din soldul clientului, fără obligația băncii sau statului de a-l completa.",
+      "text": "Clienții cu contul suspendat administrativ pentru date neactualizate pot accesa lunar, din propriii bani, echivalentul salariului minim net, ca să își poată acoperi cheltuielile zilnice.",
       "article": "art. 11¹ alin. (3)",
-      "quote": "la o sumă minimă necesară traiului zilnic echivalentă cu salariul minim net pe economie, din fondurile proprii existente în cont",
-      "weight": 3
-    },
-    {
-      "text": "Cerința unor indicii de infracțiuni pentru blocarea totală protejează clientul împotriva pierderii automate a întregului acces la bani pentru simpla neactualizare a datelor.",
-      "article": "art. 11¹ alin. (4)",
-      "quote": "Blocarea totală a conturilor și interzicerea oricărui acces la fondurile proprii pot fi dispuse numai în baza unor indicii temeinice",
+      "quote": "Pe durata suspendării, instituția de credit este obligată să asigure accesul lunar al clientului la o sumă minimă necesară traiului zilnic echivalentă cu salariul minim net pe economie, din fondurile proprii existente în cont",
       "weight": 2
     },
     {
-      "text": "Amenzile de 50.000–500.000 lei oferă un instrument concret pentru impunerea noilor obligații de notificare și protejare a accesului la bani.",
+      "text": "Băncile care încalcă regulile de notificare și protecție a clienților riscă amenzi de la 50.000 la 500.000 de lei, ceea ce descurajează blocările arbitrare ale conturilor.",
       "article": "art. 11¹ alin. (7)",
-      "quote": "Nerespectarea obligațiilor prevăzute la alin. (1)-(6) constituie contravenție și se sancționează cu amendă de la 50.000 lei la 500.000 lei",
+      "quote": "Nerespectarea obligațiilor prevăzute la alin. (1)-(6) constituie contravenție și se sancționează cu amendă de la 50.000 lei la 500.000 lei, aplicată de Banca Națională a României.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Art. 11 alin. (9) existent cere refuzarea operațiunilor și necontinuarea relației când identificarea obligatorie este imposibilă. Termenul de 30 de zile, accesul lunar și pragul penal nu sunt corelate cu această obligație.",
-      "article": "art. 11¹ alin. (1)–(4)",
-      "quote": "Pe durata suspendării, instituția de credit este obligată să asigure accesul lunar al clientului la o sumă minimă necesară traiului zilnic",
-      "weight": 3
-    },
-    {
-      "text": "Limitarea blocării totale la indicii privind spălarea banilor sau terorismul creează conflicte de interpretare cu înghețările UE/ONU, popririle și sechestrele; poate împiedica și protecția urgentă împotriva fraudelor.",
+      "text": "Clienții loviți de fraude bancare riscă să piardă banii: blocarea totală e permisă «numai» pentru spălare de bani sau terorism, fără excepții pentru antifraudă, sancțiuni UE, sechestre ori popriri.",
       "article": "art. 11¹ alin. (4)",
-      "quote": "pot fi dispuse numai în baza unor indicii temeinice de săvârșire a unor infracțiuni prevăzute de Legea nr. 129/2019",
+      "quote": "Blocarea totală a conturilor și interzicerea oricărui acces la fondurile proprii pot fi dispuse numai în baza unor indicii temeinice de săvârșire a unor infracțiuni prevăzute de Legea nr. 129/2019",
       "weight": 3
     },
     {
-      "text": "Sesizarea DIICOT nu înlocuiește raportarea obligatorie la ONPCSB, iar DIICOT nu are competență pentru orice spălare de bani. Nulitatea pentru simpla nesesizare poate desființa o blocare justificată.",
-      "article": "art. 11¹ alin. (5)–(6)",
-      "quote": "Blocarea totală a conturilor fără sesizarea DIICOT în termenul. prevăzut la alin. (5) este nulă de drept",
+      "text": "Clienții riscă sesizări grăbite la DIICOT: banca trebuie să evalueze indicii penale și să sesizeze DIICOT în 24 de ore, altfel blocarea e nulă, ocolind ONPCSB și limitele de competență ale DIICOT.",
+      "article": "art. 11¹ alin. (4)-(6)",
+      "quote": "instituția de credit are obligația de a sesiza de îndată, dar nu mai târziu de 24 de ore, Direcția de Investigare a Infracțiunilor de Criminalitate Organizată și Terorism (DIICOT)",
       "weight": 3
     },
     {
-      "text": "Banca trebuie să aprecieze «indicii temeinice», fără criterii specifice. Articolul nu stabilește durata ori reevaluarea blocării și raportul cu suspendările legale existente; sesizarea DIICOT nu validează singură măsura.",
-      "article": "art. 11¹ alin. (4)–(6)",
-      "quote": "comunicând toate datele și documentele care au determinat măsura blocării",
-      "weight": 2
+      "text": "Proiectul încalcă regulile UE împotriva spălării banilor: obligă banca să elibereze lunar salariul minim net pe termen nelimitat și fără identificarea clientului, deși legea impune oprirea operațiunilor în lipsa datelor.",
+      "article": "art. 11¹ alin. (3)-(4)",
+      "quote": "Pe durata suspendării, instituția de credit este obligată să asigure accesul lunar al clientului la o sumă minimă necesară traiului zilnic echivalentă cu salariul minim net pe economie",
+      "weight": 3
     },
     {
-      "text": "Instituțiile financiare sunt incluse inițial, dar accesul minim și unele obligații privesc doar băncile. Sancționarea revine exclusiv BNR, fără corelare cu competențele ASF asupra unor instituții financiare.",
-      "article": "art. 11¹ alin. (1), (3), (5)–(7)",
-      "quote": "se sancționează cu amendă de la 50.000 lei la 500.000 lei, aplicată de Banca Națională a României",
-      "weight": 2
-    },
-    {
-      "text": "Minimul lunar se acordă și firmelor, iar «salariul minim net» nu are o formulă unică precizată. Lipsesc regulile pentru prima lună, conturi comune și cumulul la mai multe bănci, permițând aplicări inegale.",
+      "text": "Accesul la «salariul minim net» e neclar în practică: se aplică și firmelor, unde «traiul zilnic» nu are sens, suma netă diferă după situația fiscală și nu se reglementează conturile multiple ori la mai multe bănci.",
       "article": "art. 11¹ alin. (3)",
-      "quote": "accesul lunar al clientului la o sumă minimă necesară traiului zilnic echivalentă cu salariul minim net pe economie",
+      "quote": "accesul lunar al clientului la o sumă minimă necesară traiului zilnic echivalentă cu salariul minim net pe economie, din fondurile proprii existente în cont, începând cu prima zi a aplicării blocării contului.",
       "weight": 2
     },
     {
-      "text": "Nu se precizează când începe termenul de 30 de zile dacă notificările ajung la date diferite și cum se dovedește comunicarea; clientul și banca pot calcula diferit momentul suspendării.",
-      "article": "art. 11¹ alin. (1)–(2)",
-      "quote": "termenul de conformare, care nu poate fi mai mic de 30 de zile de la data comunicării",
+      "text": "Clienții instituțiilor financiare nebancare rămân neprotejați: alin. (1) include toate instituțiile financiare, dar restul regulilor vizează doar băncile, iar amenzile sunt date exclusiv de BNR, ignorând competența ASF.",
+      "article": "art. 11¹ alin. (1), (3), (5)-(7)",
+      "quote": "Nerespectarea obligațiilor prevăzute la alin. (1)-(6) constituie contravenție și se sancționează cu amendă de la 50.000 lei la 500.000 lei, aplicată de Banca Națională a României.",
+      "weight": 2
+    },
+    {
+      "text": "Regula notificării are lacune practice: nu se spune de când curg cele 30 de zile dacă cele două mesaje ajung la date diferite sau ce face banca dacă datele de contact ale clientului sunt deja expirate.",
+      "article": "art. 11¹ alin. (1)-(2)",
+      "quote": "Notificarea trebuie să includă termenul de conformare, care nu poate fi mai mic de 30 de zile de la data comunicării, precum și informații clare privind documentele necesare și procedura de actualizare.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 11,
-    "verified": 11,
+    "checked": 9,
+    "verified": 9,
     "lawChecked": 0,
     "lawVerified": 0
   }

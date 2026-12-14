@@ -1,7 +1,7 @@
 {
   "slug": "plx-530-2026",
   "billId": "Pl-x 530/2026",
-  "updatedAt": "2026-11-27T10:23:54.147Z",
+  "updatedAt": "2026-12-11T18:16:02.774Z",
   "plan": [
     "initiator",
     "camera",
@@ -13,13 +13,13 @@
       "label": "Forma inițiatorului",
       "url": "https://www.cdep.ro/proiecte/2026/500/30/0/pl530bun.pdf",
       "source": "cdep.ro",
-      "riskScore": 6.7,
+      "riskScore": 6.3,
       "riskLevel": "yellow",
-      "plainTitle": "Declarațiile de avere nu mai sunt publice: doar un rezumat pe tranșe, pentru o parte din funcții",
-      "summaryTlDr": "Un pachet în mare parte tehnic, util pe digitalizare și pe urmarea Deciziei CCR nr. 297/2025. Strecoară însă două slăbiri serioase: soțul/soția dispare din declarații, iar aleșii locali nu mai pot fi în conflict de interese când adoptă acte normative precum bugetul sau taxele locale.",
+      "plainTitle": "Noile reguli ANI: declarații de avere ascunse publicului, pierderea oricărei funcții la incompatibilitate și scutiri pentru aleșii locali",
+      "summaryTlDr": "Cine e găsit definitiv incompatibil sau în conflict de interese pierde nu doar funcția în care a greșit, ci și orice altă funcție publică sau eligibilă pe care o ocupă atunci, plus o interdicție de până la 3 ani calculată după o formulă neclară. În schimb, aleșii locali primesc scutiri largi de conflict de interese pentru hotărârile normative, iar publicul nu mai vede declarațiile de avere, ci doar intervale de valori generate automat.",
       "scores": {
         "agy": 7,
-        "claude": 6,
+        "claude": 5,
         "codex": 7
       },
       "method": "whole-text-v1",
@@ -30,13 +30,13 @@
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl530_finala.pdf",
       "source": "cdep.ro",
-      "riskScore": 7.3,
+      "riskScore": 7.7,
       "riskLevel": "red",
-      "plainTitle": "Declarațiile de avere devin confidențiale; publicul vede doar un rezumat pe tranșe",
-      "summaryTlDr": "Face ce cerea CCR (declarații confidențiale, rezumat public pe tranșe) și reduce hârtiile inutile, dar slăbește și regimul de integritate. Aleșii locali nu mai pot fi în conflict de interese când votează acte normative, iar averea soțului dispare din declarațiile majorității celor obligați. Încetarea de drept a mandatelor pentru constatări mai vechi are risc de retroactivitate.",
+      "plainTitle": "Reforma ANI: declarațiile de avere nu mai sunt publice, cei găsiți incompatibili își pierd automat funcția, iar aleșii locali primesc excepții la conflictul de interese",
+      "summaryTlDr": "Persoanele găsite deja, definitiv, incompatibile sau în conflict de interese își pierd mandatul sau postul la 30 de zile de la intrarea legii în vigoare, pe baza unor constatări vechi. Aceasta este o aplicare retroactivă cu risc constituțional serios. În rest, legea face pași reali (digitalizare, punere în acord cu Decizia CCR 297/2025, jalonul PNRR 431), dar slăbește conflictul de interese la nivel local și expune public soții demnitarilor.",
       "scores": {
         "agy": 8,
-        "claude": 6,
+        "claude": 7,
         "codex": 8
       },
       "method": "whole-text-v1",
@@ -47,13 +47,13 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.senat.ro/legis/PDF/2026/26L464FS.PDF",
       "source": "senat.ro",
-      "riskScore": 7.3,
+      "riskScore": 7.7,
       "riskLevel": "red",
-      "plainTitle": "Reforma ANI: declarații de avere nepublice, fișe publice pe intervale de valori, interdicții de până la 3 ani și excepții noi pentru aleșii locali",
-      "summaryTlDr": "Este în mare parte o lege tehnică și utilă, care digitalizează procedurile ANI și răspunde Deciziei CCR nr. 297/2025. Totuși, conține trei puncte sensibile: încetarea de drept a mandatelor pentru constatări definitive anterioare legii (art.X), o scutire largă de conflict de interese pentru actele normative ale aleșilor locali (art.V) și publicarea fișelor soților demnitarilor.",
+      "plainTitle": "Noua lege a integrității: averi publicate pe intervale, mandate pierdute retroactiv și scutiri pentru aleșii locali",
+      "summaryTlDr": "Legea scoate oficialii găsiți deja incompatibili sau în conflict de interese din funcțiile actuale, la 30 de zile de la intrarea în vigoare, dacă nu trecuseră 3 ani de la constatare. Este o sancțiune nouă aplicată unor constatări vechi (art. X alin. 1). În paralel, legea îi scutește pe aleșii locali de conflict de interese pentru orice act normativ pe care îl votează. Partea despre declarațiile de avere, care pune în aplicare decizia CCR 297/2025, este în mare utilă și echilibrată.",
       "scores": {
         "agy": 8,
-        "claude": 6,
+        "claude": 7,
         "codex": 8
       },
       "method": "whole-text-v1",
@@ -64,73 +64,62 @@
     {
       "from": "initiator",
       "to": "camera",
-      "direction": "mai_putin_riscant",
-      "headline": "Soții parlamentarilor și miniștrilor depun propria declarație de avere, publicată pe tranșe",
-      "summary": "Acum soții demnitarilor centrali declară averea și cei cu interdicție ANI în curs își pierd funcția, dar aleșii locali pot lucra la asociațiile intercomunitare. Rămân secretul declarațiilor complete și scutirea aleșilor de conflict de interese la actele normative.",
+      "direction": "mai_riscant",
+      "headline": "Cei găsiți incompatibili înainte de lege își pierd mandatul sau postul la 30 de zile de la intrarea în vigoare",
+      "summary": "Inițial, legea se aplica doar faptelor de după intrarea ei în vigoare. Acum, cei constatați definitiv incompatibili sau în conflict de interese în ultimii 3 ani își pierd funcția sau mandatul, inclusiv cei realeși între timp.",
       "changes": [
         {
-          "title": "Soții demnitarilor centrali depun propria declarație de avere",
-          "text": "Acum soțul sau partenerul Președintelui, parlamentarilor, miniștrilor și secretarilor de stat depune declarații de avere și interese, iar varianta pe tranșe se publică. Inițial nu apăreau deloc.",
-          "effect": "mai_bine",
-          "major": true,
-          "article": "art. II pct. 2 și 5 (art. 2 alin. (7) pct. 43, art. 4 alin. (9))",
-          "before": null,
-          "after": "43. soțul, soția sau persoana care are relații asemănătoare acelora dintre soți cu Președintele României, cu deputații, cu senatorii, cu primministrul, cu membrii Guvernului prevăzuți la art. 18 din Ordonanța de urgență a Guvernului nr. 57/2019",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Cei cu interdicție ANI în curs își pierd funcția",
-          "text": "Articol nou: cine are deja o incompatibilitate sau un conflict de interese constatat definitiv și nu a ieșit din cei 3 ani de interdicție își pierde funcția la 30 de zile după intrarea legii în vigoare.",
-          "effect": "mai_bine",
+          "title": "Pierderea mandatului pentru constatări de dinainte de lege",
+          "text": "Art. X alin. (1), nou: cei constatați definitiv înainte de lege, aflați încă în cei 3 ani de interdicție, își pierd funcția sau mandatul la 30 de zile. Prinde aleși, funcționari și manageri de stat.",
+          "effect": "mai_rau",
           "major": true,
           "article": "art. X alin. (1)",
           "before": null,
-          "after": "pentru care nu s-a împlinit termenul de 3 ani aferent interdicției prevăzute de lege, calculat de la data rămânerii definitive a raportului de evaluare, respectiv a hotărârii judecătorești, le încetează de drept funcția, demnitatea publică ori mandatul",
+          "after": "Pesoanelor față de care, până la data intrării în vigoare a prezentei legi, s-a constatat în mod definitiv starea de incompatibilitate sau de conflict de interese și pentru care nu s-a împlinit termenul de 3 ani aferent interdicției prevăzute de lege",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Aleșii locali pot lucra la asociațiile intercomunitare",
-          "text": "Inițial, alesul local angajat la asociația de dezvoltare intercomunitară a propriei localități era incompatibil. Acum e incompatibil doar dacă lucrează la agenția de dezvoltare regională.",
+          "title": "Dispare garanția că legea se aplică doar pentru viitor",
+          "text": "Art. XI din forma inițiatorului limita legea la incidentele de după intrarea în vigoare. Faptele vechi rămâneau sub regulile vechi. Prevederea a fost scoasă.",
           "effect": "mai_rau",
           "major": true,
-          "article": "art. III pct. 13 (art. 88 alin. (1) lit. k))",
+          "article": "art. XI (forma inițiatorului)",
+          "before": "Dispozițiile prezentei legi se aplică exclusiv incidentelor de integritate săvârșite ulterior intrării în vigoare prezentei legi.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Angajații ADI nu mai sunt incompatibili cu mandatul de consilier",
+          "text": "Art. 88 alin. (1) lit. k) din L. 161/2003: rămâne incompatibilitatea doar pentru angajații ADR. Consilierii angajați la asociații de dezvoltare intercomunitară își pot păstra ambele calități.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. III pct. 13 (art. 88 lit. k) L. 161/2003)",
           "before": "k) calitatea de angajat cu contract individual de muncă în cadrul asociației de dezvoltare intercomunitară sau al agenției pentru dezvoltare regională al cărei membru este unitatea administrativ-teritorială în care alesul local își exercită mandatul.",
           "after": "k) calitatea de angajat cu contract individual de muncă în cadrul agenției pentru dezvoltare regională al cărei membru este unitatea administrativ-teritorială în care alesul local își exercită mandatul.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Dispare regula „legea nouă doar pentru fapte viitoare”",
-          "text": "Inițial, legea nouă se aplica doar faptelor de după intrarea ei în vigoare. Acum nu mai spune ce reguli se aplică faptelor vechi; scutirile noi pentru aleși ar putea acoperi și cazuri în curs.",
-          "effect": "mai_rau",
-          "major": true,
-          "article": "fostul art. XI",
-          "before": "(1) Dispozițiile prezentei legi se aplică exclusiv incidentelor de integritate săvârșite ulterior intrării în vigoare prezentei legi.",
-          "after": null,
-          "beforeAbsent": false,
-          "afterAbsent": true
-        },
-        {
-          "title": "Europarlamentarii și comisarii europeni, obligați explicit să declare",
-          "text": "Acum membrii din România ai Parlamentului European și ai Comisiei Europene sunt pe lista celor obligați să declare averea. Inițial apăreau doar la publicare și la depunerea la AEP.",
+          "title": "Soții marilor demnitari depun declarații de avere și interese",
+          "text": "Art. 4 alin. (9) și art. 2 alin. (7) pct. 43 din L. 176/2010, noi: soții sau partenerii Președintelui, parlamentarilor, miniștrilor și asimilaților depun declarații. Declarația lor de interese financiare devine publică.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. II pct. 1 (art. 1 alin. (1) pct. 47)",
+          "article": "art. II pct. 5 (art. 4 alin. 9 L. 176/2010)",
           "before": null,
-          "after": "47. membrii din România în Parlamentul European și membrii în Comisia Europeană din partea României.",
+          "after": "(9) Soțul, soția sau persoana care are relații asemănătoare acelora dintre soți cu Președintele României, cu deputații, cu senatorii, cu primministrul",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Sesizările nesemnate se clasează prin decizie motivată, comunicată",
-          "text": "Plângerea fără semnătură, fără datele autorului sau fără dovada reprezentării se clasează acum prin rezoluție motivată, comunicată autorului și persoanei vizate. Inițial textul spunea doar că se clasează.",
+          "title": "Clasarea sesizărilor se motivează și se comunică",
+          "text": "Art. 12 alin. (3¹) din L. 176/2010: sesizarea fără semnătură sau date de identificare se clasează prin rezoluție motivată. Rezoluția se comunică autorului și persoanei vizate.",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. II pct. 12 (art. 12 alin. (3¹))",
-          "before": "(3¹) Sesizarea care nu este semnată olograf sau electronic, nu are atașată dovada calității de reprezentant ori nu conține datele de identificare ale autorului se clasează.",
-          "after": "(3¹) Sesizarea care nu este semnată olograf sau electronic, nu are atașată dovada calității de reprezentant ori nu conține datele de identificare ale autorului se clasează prin rezoluție motivată, comunicată autorului sesizării și persoanei vizate, după caz.",
+          "article": "art. II pct. 12 (art. 12 alin. 3¹ L. 176/2010)",
+          "before": "Sesizarea care nu este semnată olograf sau electronic, nu are atașată dovada calității de reprezentant ori nu conține datele de identificare ale autorului se clasează.",
+          "after": "se clasează prin rezoluție motivată, comunicată autorului sesizării și persoanei vizate, după caz.",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -138,116 +127,101 @@
       "remaining": {
         "problems": [
           {
-            "text": "Declarațiile complete devin secrete 7 ani; publicul vede doar valori pe tranșe",
-            "major": true,
-            "article": "art. II pct. 2 (art. 2 alin. (4)-(6))"
-          },
-          {
-            "text": "Judecătorii și procurorii din afara CSM și funcționarii de conducere nu au declarații publice",
-            "major": true,
-            "article": "art. II pct. 2 (art. 2 alin. (7))"
-          },
-          {
-            "text": "Averea soțului și a copiilor majori nu se declară, cu excepția soților demnitarilor centrali",
-            "major": true,
-            "article": "art. II pct. 4 (art. 3 alin. (2))"
-          },
-          {
-            "text": "Aleșii locali nu sunt în conflict de interese la niciun act normativ, inclusiv PUZ",
-            "major": true,
-            "article": "art. V (art. 228 alin. (1²) din Codul administrativ)"
-          },
-          {
-            "text": "Interdicția scade automat cu procente fixe, fără regulă de cumul, ignorând gravitatea faptei",
-            "major": true,
-            "article": "art. II pct. 18 (art. 25 alin. (2¹))"
-          },
-          {
-            "text": "Alesul local poate fi angajat la asociația intercomunitară din care face parte localitatea",
-            "major": true,
-            "article": "art. III pct. 13 (art. 88 alin. (1) lit. k))"
-          },
-          {
-            "text": "Mandate pierdute pentru constatări vechi: aplicare retroactivă, fără reducerile noi ale interdicției",
+            "text": "Pierderea retroactivă a mandatului pentru constatări definitive de dinainte de lege",
             "major": true,
             "article": "art. X alin. (1)"
           },
           {
-            "text": "Nicio regulă despre legea aplicabilă faptelor vechi aflate în verificare la ANI",
+            "text": "Interdicția retroactivă se calculează rigid la 3 ani, fără reducerile noi",
             "major": true,
-            "article": null
+            "article": "art. X alin. (1)"
           },
           {
-            "text": "Declarațiile publice dispar după 5 ani, la candidați după un an",
+            "text": "Funcția încetează automat la rămânerea definitivă a raportului, pentru orice persoană vizată",
+            "major": true,
+            "article": "art. II pct. 17 (art. 25 alin. 2 L. 176/2010); art. X alin. (2)"
+          },
+          {
+            "text": "Durata interdicției, fixată de inspector prin reduceri mecanice, fără criterii de gravitate",
+            "major": true,
+            "article": "art. 25 alin. (2¹) L. 176/2010"
+          },
+          {
+            "text": "Aleșii locali nu mai sunt în conflict de interese la adoptarea actelor normative",
+            "major": true,
+            "article": "art. V (art. 228 alin. 1¹ Cod administrativ)"
+          },
+          {
+            "text": "Nici competența exclusivă care aduce rudelor foloase legale nu mai e conflict de interese",
+            "major": true,
+            "article": "art. V (art. 228 alin. 1² Cod administrativ)"
+          },
+          {
+            "text": "Neclar dacă reducerile de 10%, 20%, 20% se cumulează sau se aplică succesiv",
             "major": false,
-            "article": "art. II pct. 2 (art. 2 alin. (9)-(10))"
+            "article": "art. 25 alin. (2¹) L. 176/2010"
+          },
+          {
+            "text": "Reducerea pentru durată scurtă vizează doar incompatibilitatea, nu și conflictul de interese",
+            "major": false,
+            "article": "art. 25 alin. (2¹) lit. c) L. 176/2010"
+          },
+          {
+            "text": "Angajații asociațiilor de dezvoltare intercomunitară scapă de incompatibilitatea cu mandatul local",
+            "major": false,
+            "article": "art. III pct. 13 (art. 88 lit. k) L. 161/2003)"
           }
         ],
         "good": [
           {
-            "text": "Soții demnitarilor centrali depun declarații proprii, publicate pe tranșe",
+            "text": "Consilierii devin incompatibili cu funcțiile de consilier personal sau administrator public",
             "major": true,
-            "article": "art. II pct. 2 și 5 (art. 2 alin. (7) pct. 43, art. 4 alin. (9))"
+            "article": "art. III pct. 13 (art. 88 L. 161/2003)"
           },
           {
-            "text": "Incompatibilitatea definitivă duce la pierderea funcției, inclusiv pentru interdicțiile deja în curs",
+            "text": "Asistenții personali ai persoanelor cu handicap grav sunt exceptați de la incompatibilitate",
             "major": true,
-            "article": "art. X"
+            "article": "art. III (art. 88 L. 161/2003)"
           },
           {
-            "text": "Europarlamentarii și comisarii europeni din România sunt obligați să declare averea",
+            "text": "Soții marilor demnitari depun declarații de avere și interese",
             "major": true,
-            "article": "art. II pct. 1 (art. 1 alin. (1) pct. 47)"
+            "article": "art. II pct. 5 (art. 4 alin. 9 L. 176/2010)"
           },
           {
-            "text": "Alesul local nu poate fi administrator public sau angajat la agenția de dezvoltare regională",
+            "text": "Declarațiile de interese financiare ale demnitarilor se publică pe site-ul ANI",
             "major": true,
-            "article": "art. III pct. 13 (art. 88 alin. (1) lit. j)-k))"
+            "article": "art. II pct. 1-2 (art. 2 alin. 6-7 L. 176/2010)"
           },
           {
-            "text": "Actele încheiate în perioada de interdicție sunt nule; amendă 5.000–50.000 lei",
+            "text": "Europarlamentarii și comisarii europeni români sunt incluși explicit printre declaranți",
             "major": true,
-            "article": "art. II pct. 21 (art. 29 alin. (5)-(6))"
+            "article": "art. 1 alin. (1) pct. 47 L. 176/2010"
           },
           {
-            "text": "Parlamentarii avocați nu pot apăra în dosare de securitate națională sau genocid",
-            "major": true,
-            "article": "art. III pct. 5 (art. 82¹)"
-          },
-          {
-            "text": "Declarațiile publice nu arată CNP, adrese, conturi sau numele altor persoane",
+            "text": "Datele personale sensibile sunt excluse de la publicare",
             "major": false,
-            "article": "art. II pct. 2 (art. 2 alin. (8))"
+            "article": "art. 2 alin. (8) L. 176/2010"
           },
           {
-            "text": "Sesizările nesemnate se clasează motivat, iar inspectorul poate porni verificarea din oficiu",
+            "text": "Raportul de evaluare făcut fără informarea persoanei este lovit de nulitate absolută",
             "major": false,
-            "article": "art. II pct. 12 (art. 12 alin. (3¹)-(3³))"
+            "article": "art. 13 alin. (2) L. 176/2010"
           },
           {
-            "text": "Refuzul de a sesiza din oficiu ajunge la președintele ANI, care decide",
+            "text": "Clasarea sesizărilor se face prin rezoluție motivată, comunicată părților",
             "major": false,
-            "article": "art. II pct. 11 (art. 12 alin. (2) lit. b))"
+            "article": "art. 12 alin. (3¹) L. 176/2010"
           },
           {
-            "text": "Raportul ANI fără invitarea persoanei evaluate e lovit de nulitate absolută",
+            "text": "Secretarul general interimar al ANI nu poate redistribui dosare ori influența evaluări",
             "major": false,
-            "article": "art. II pct. 14 (art. 13 alin. (2))"
+            "article": "art. 13 alin. (5) lit. b) L. 144/2007"
           },
           {
-            "text": "Secretarul general interimar nu poate muta dosare în afara repartizării aleatorii",
+            "text": "Pentru constatările viitoare, încetarea funcției și interdicția pornesc de la aceeași dată",
             "major": false,
-            "article": "art. I pct. 1 (art. 13 alin. (5) lit. b) din L. 144/2007)"
-          },
-          {
-            "text": "Instituțiile comunică ANI în 30 de zile sancțiunile aplicate după raport",
-            "major": false,
-            "article": "art. II pct. 19 (art. 26 alin. (4))"
-          },
-          {
-            "text": "Membrii Consiliului Național de Integritate pot fi revocați pentru absențe nemotivate repetate",
-            "major": false,
-            "article": "art. I pct. 4 (art. 37 alin. (3))"
+            "article": "art. 25 alin. (2) L. 176/2010"
           }
         ],
         "partial": true
@@ -262,22 +236,22 @@
       "basis": {
         "a": "c4968077a68c8077",
         "b": "ae9545a09cf02571",
-        "findings": "45d404d8c86d03f8",
+        "findings": "e2fa0854766d9346",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T12:59:22.696Z"
+      "updatedAt": "2026-12-11T18:14:54.592Z"
     },
     {
       "from": "camera",
       "to": "senat",
-      "direction": "mai_putin_riscant",
-      "headline": "Interdicția de până la 3 ani lovește orice conflict de interese sau incompatibilitate constatată definitiv",
-      "summary": "Acum oricine e găsit definitiv în conflict de interese sau incompatibil primește interdicția de până la 3 ani și își pierde mandatul de drept; soții șefilor de CJ își declară averea. Dar funcțiile de conducere în firme fără activitate comercială „sistematică și efectivă” nu mai sunt incompatibile.",
+      "direction": "mai_riscant",
+      "headline": "Senatul extinde interdicția de până la 3 ani și încetarea de drept a mandatului la orice incompatibil",
+      "summary": "Acum, oricine e găsit definitiv incompatibil sau în conflict de interese își pierde de drept mandatul și primește interdicție. Inițial, textul viza doar pe cei de la alin. (1). Incompatibilitatea cu funcții în firme e în schimb restrânsă.",
       "changes": [
         {
-          "title": "Interdicție pentru oricine e găsit în conflict sau incompatibil",
-          "text": "Interdicția de până la 3 ani nu mai cere un act sau o decizie luată cu încălcarea legii; se aplică oricui e constatat definitiv în conflict de interese sau incompatibil, iar mandatul încetează de drept.",
-          "effect": "mai_bine",
+          "title": "Interdicție și pierderea mandatului pentru orice incompatibil",
+          "text": "Art. 25 alin. (2) din Legea 176/2010 se aplică acum oricui e constatat definitiv incompatibil sau în conflict de interese. Funcția sau mandatul încetează de drept la data rămânerii definitive.",
+          "effect": "mai_rau",
           "major": true,
           "article": "art. II pct. 17 (art. 25 alin. (2) din Legea 176/2010)",
           "before": "(2) Persoana prevăzută la alin. (1) are interdicția de a mai ocupa o funcție sau demnitate publică ori eligibilă, dintre cele prevăzute de prezenta lege, pe o perioadă de pănă la 3 ani",
@@ -286,30 +260,30 @@
           "afterAbsent": false
         },
         {
-          "title": "Incompatibilitate doar pentru firmele cu activitate comercială reală",
-          "text": "Funcțiile de conducere în societăți rămân incompatibile doar dacă firma „desfășoară sistematic și efectiv activități comerciale”, un criteriu vag care îngustează incompatibilitatea.",
-          "effect": "mai_rau",
+          "title": "Incompatibilitate doar la firme cu activitate comercială efectivă",
+          "text": "Incompatibilitatea cu funcții de conducere în societăți comerciale se restrânge la cele care desfășoară „sistematic și efectiv” activități comerciale. Noțiunea e vagă și slăbește regimul incompatibilităților.",
+          "effect": "mai_bine",
           "major": true,
           "article": "art. III pct. 4 (art. 82 alin. (1) lit. a))",
           "before": "cenzor la societățile reglementate de Legea societăților nr. 31/1990, republicată, cu modificările și completările ulterioare, inclusiv băncile sau alte instituții de credit",
-          "after": "cenzor la societățile reglementate de Legea societăților nr.31/1990, republicată, cu modificările și completările ulterioare, care desfășoară sistematic și efectiv activități comerciale, inclusiv bâncile sau alte instituții de credit",
+          "after": "cenzor la societățile reglementate de Legea societăților nr.31/1990, republicată, cu modificările și completările ulterioare, care desfășoară sistematic și efectiv activități comerciale",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Soții președinților de CJ își declară și ei averea",
-          "text": "Soții sau partenerii președinților de consilii județene depun declarații proprii, iar fișa lor de interese financiare se publică, ca la soții parlamentarilor și ai membrilor Guvernului.",
-          "effect": "mai_bine",
+          "title": "Soții președinților de consilii județene trebuie să declare averea",
+          "text": "Soțul, soția sau partenerul președinților de consilii județene sunt adăugați printre cei obligați să depună declarații. Fișa lor financiară se publică online.",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. II pct. 2 și pct. 5 (art. 2 alin. (6) pct. 43 și art. 4 alin. (9) din Legea",
+          "article": "art. II pct. 2 și 5 (art. 2 alin. (6) pct. 43, art. 4 alin. (9) din Legea 176/20",
           "before": "cu consilierii de stat din cadrul Cancelariei Prim-ministrului, are obligația de a completa și depune declarațiile de avere și declarațiile de interese",
           "after": "cu consilierii de stat din cadrul Cancelariei Prim-ministrului, cu președinții consiliilor județene, are obligația de a completa și depune declarațiile de avere și declarațiile de interese",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "45 de zile pentru a renunța la funcția incompatibilă",
-          "text": "Cine devine incompatibil prin noua lege are 45 de zile de la intrarea în vigoare să renunțe la una dintre funcții sau calități (art. X alin. (3)).",
+          "title": "45 de zile pentru renunțarea la funcții devenite incompatibile",
+          "text": "Cine devine incompatibil prin efectul noii legi are 45 de zile de la intrarea ei în vigoare să renunțe la una dintre funcții.",
           "effect": "mai_bine",
           "major": false,
           "article": "art. X alin. (3)",
@@ -319,24 +293,24 @@
           "afterAbsent": false
         },
         {
-          "title": "Candidații nu mai depun obligatoriu prin e-DAI",
-          "text": "Declarațiile candidaților nu mai ajung exclusiv prin e-DAI, ci se transmit „în condițiile art.3 alin.(4)-(7)”; dispare și obligația de înrolare într-o secțiune separată a platformei.",
+          "title": "Candidații nu mai depun exclusiv prin e-DAI",
+          "text": "Pentru candidați dispare depunerea exclusivă prin e-DAI, într-o secțiune distinctă. Transmiterea se face „în condițiile art. 3 alin. (4)-(7)”, iar începutul alineatului e incomplet în text.",
           "effect": "neutru",
           "major": false,
           "article": "art. II pct. 2 (art. 2 alin. (2) din Legea 176/2010)",
-          "before": "sau cu semnătură olografă și se transmit Agenției exclusiv prin intermediul e-DAI.",
-          "after": "ori cu semnătură olografă și se transmit în condițiile art.3 alin.(4)-(7).",
+          "before": "(2) Persoanele prevăzute la art. 1 alin. (1) pct. 39 depun declarațiile de avere și de interese semnate cu semnătură electronică calificată sau semnătură avansată, încorporată în cartea electronică de identitate, sau cu semnătură olografă și se transmit Agenției exclusiv prin intermediul e-DAI.",
+          "after": "și de interese semnate cu semnătură electronică, după caz, calificată sau semnătură avansată, încorporată în cartea electronica de identitate, ori cu semnătură olografă și se transmit în condițiile art.3 alin.(4)-(7).",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
           "title": "Transferul inspectorilor ANI, permis doar 6 luni",
-          "text": "Numirea inspectorilor de integritate prin transfer, când posturile nu se ocupă prin concurs, e permisă 6 luni de la intrarea în vigoare, nu 36.",
+          "text": "Perioada în care inspectorii de integritate pot fi numiți prin transfer scade de la 36 la 6 luni.",
           "effect": "neutru",
           "major": false,
           "article": "art. XII",
-          "before": "Art. XII. - Pe o perioadă de 36 de luni de la data intrării în vigoare a prezentei legi, în situația neocupării posturilor vacante prin concurs",
-          "after": "Art.XII.- Pe o perioadă de 6 de luni de la data intrării în vigoare a prezentei legi, în situația neocupării posturilor vacante prin concurs",
+          "before": "Art. XII. - Pe o perioadă de 36 de luni de la data intrării în vigoare a prezentei legi",
+          "after": "Art.XII.- Pe o perioadă de 6 de luni de la data intrării în vigoare a prezentei legi",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -344,86 +318,96 @@
       "remaining": {
         "problems": [
           {
-            "text": "Aleșii locali nu sunt în conflict de interese la acte normative care avantajează rude",
-            "major": true,
-            "article": "art. V (art. 228 alin. (1²) din Codul administrativ)"
-          },
-          {
-            "text": "Averea soțului nu mai apare în declarație, cu excepția soților unor demnitari",
-            "major": true,
-            "article": "art. II pct. 4 (art. 3 alin. (2) din Legea 176/2010) și anexa nr. 1"
-          },
-          {
-            "text": "Reducerile interdicției de 10%, 20%, 20%: bază și cumul neclare, gravitatea ignorată",
-            "major": true,
-            "article": "art. II pct. 18 (art. 25 alin. (2¹) din Legea 176/2010)"
-          },
-          {
-            "text": "Constatările anterioare legii duc automat la încetarea mandatului în 30 de zile, fără individualizare",
+            "text": "Pierderea retroactivă a mandatului pentru constatări definitive anterioare legii",
             "major": true,
             "article": "art. X alin. (1)"
           },
           {
-            "text": "Incompatibilitatea cu conducerea firmelor depinde de criteriul vag „activitate sistematică și efectivă”",
+            "text": "Încetare de drept a funcției și interdicție pentru orice incompatibil sau conflict",
+            "major": true,
+            "article": "art. II pct. 17 (art. 25 alin. (2))"
+          },
+          {
+            "text": "Durata interdicției stabilită de inspector prin reduceri mecanice, fără criterii de gravitate",
+            "major": true,
+            "article": "art. II pct. 18 (art. 25 alin. (2¹))"
+          },
+          {
+            "text": "Cei sancționați anterior nu beneficiază de reducerile interdicției",
+            "major": true,
+            "article": "art. X alin. (1)"
+          },
+          {
+            "text": "Aleșii locali scapă de conflict de interese la acte normative",
+            "major": true,
+            "article": "art. V (art. 228 alin. (1²) Cod administrativ)"
+          },
+          {
+            "text": "Incompatibilitate restrânsă prin noțiunea vagă de activitate comercială „sistematică și efectivă”",
             "major": true,
             "article": "art. III pct. 4 (art. 82 alin. (1) lit. a))"
           },
           {
-            "text": "Declarațiile de avere nu mai sunt publice; se publică doar o fișă pe tranșe",
+            "text": "Noțiunea vagă de partener, obligat să declare și publicat online",
             "major": true,
-            "article": "art. II pct. 2 (art. 2 alin. (3)-(5) din Legea 176/2010)"
+            "article": "art. II pct. 2 și 5"
           },
           {
-            "text": "Nu e clar dacă soții obligați să declare pot fi sancționați",
-            "major": true,
-            "article": "art. II pct. 5 (art. 4 alin. (9) din Legea 176/2010)"
+            "text": "Pentru soți și parteneri nu e reglementat canalul de depunere e-DAI",
+            "major": false,
+            "article": "art. II pct. 5 (art. 4 alin. (9))"
+          },
+          {
+            "text": "Regula de depunere pentru candidați e incompletă și neclară",
+            "major": false,
+            "article": "art. II pct. 2 (art. 2 alin. (2))"
           }
         ],
         "good": [
           {
-            "text": "Orice conflict de interese sau incompatibilitate definitivă aduce interdicție și încetarea mandatului",
+            "text": "Raportul ANI fără informarea și invitarea persoanei este nul absolut",
             "major": true,
-            "article": "art. II pct. 17 (art. 25 alin. (2) din Legea 176/2010)"
+            "article": "art. II pct. 14 (art. 13 alin. (2))"
           },
           {
-            "text": "Soții președintelui, parlamentarilor, membrilor Guvernului și șefilor de CJ declară separat",
+            "text": "Mai multă transparență: soții demnitarilor de top declară averea",
             "major": true,
-            "article": "art. II pct. 5 (art. 4 alin. (9) din Legea 176/2010)"
+            "article": "art. II pct. 2 și 5"
           },
           {
-            "text": "Fișa de interese financiare se generează automat și rămâne online 5 ani",
-            "major": true,
-            "article": "art. II pct. 2 (art. 2 alin. (5)-(8) din Legea 176/2010)"
-          },
-          {
-            "text": "Raportul de evaluare e nul dacă persoana n-a fost informată și invitată",
-            "major": true,
-            "article": "art. II pct. 14 (art. 13 alin. (2) din Legea 176/2010)"
-          },
-          {
-            "text": "CNP-ul, adresele, conturile și numele altor persoane nu se publică",
+            "text": "Persoana evaluată poate depune puncte de vedere pe toată procedura",
             "major": false,
-            "article": "art. II pct. 2 (art. 2 alin. (7) din Legea 176/2010)"
+            "article": "art. II pct. 14 (art. 13 alin. (1) lit. b))"
           },
           {
-            "text": "Cei deveniți incompatibili prin noua lege au 45 de zile să renunțe",
+            "text": "Termen de 45 de zile pentru incompatibilitățile apărute prin noua lege",
             "major": false,
             "article": "art. X alin. (3)"
           },
           {
-            "text": "Folosul al cărui cuantum e stabilit strict de lege nu e conflict de interese",
+            "text": "Rectificarea declarațiilor în 40 de zile, timp în care ANI nu poate evalua",
             "major": false,
-            "article": "art. V (art. 228 alin. (1¹) din Codul administrativ)"
+            "article": "art. II pct. 9 (art. 7)"
           },
           {
-            "text": "Declarantul își poate rectifica declarația în 40 de zile, înainte de orice evaluare",
+            "text": "Excepția pentru competență exclusivă cu folos cuantificat legal e rezonabilă",
             "major": false,
-            "article": "art. II pct. 9 (art. 7 din Legea 176/2010)"
+            "article": "art. V (art. 228 alin. (1¹) Cod administrativ)"
           },
           {
-            "text": "Secretarul general interimar al ANI nu poate redistribui dosare sau schimba conducerea",
+            "text": "Sesizările nesemnate sau neidentificate se clasează motivat",
             "major": false,
-            "article": "art. I pct. 1 (art. 13 alin. (5) lit. b) din Legea 144/2007)"
+            "article": "art. II pct. 12 (art. 12 alin. (3¹))"
+          },
+          {
+            "text": "Secretarul general interimar nu poate redistribui lucrări în afara sistemului aleatoriu",
+            "major": false,
+            "article": "art. I pct. 1 (art. 13 alin. (5) lit. b))"
+          },
+          {
+            "text": "Persoanele pot opta pentru comunicarea prin poștă cu ANI",
+            "major": false,
+            "article": "art. II pct. 3 (art. 2¹ alin. (6))"
           }
         ],
         "partial": true
@@ -438,10 +422,10 @@
       "basis": {
         "a": "ae9545a09cf02571",
         "b": "bc20ebd71eb5d760",
-        "findings": "0a6da9ef730531b2",
+        "findings": "09732c861d05d608",
         "prompt": 4
       },
-      "updatedAt": "2026-11-26T13:03:29.602Z"
+      "updatedAt": "2026-12-11T18:16:02.774Z"
     }
   ]
 }

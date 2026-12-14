@@ -1,0 +1,131 @@
+{
+  "slug": "plx-12-2025",
+  "billId": "PL-x 12/2025",
+  "updatedAt": "2026-12-14T09:15:50.116Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L634FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Ordonanța „omnibus” de la final de 2024: corecturi la e-Factura și e-TVA, reguli noi la chirii și la imobile, scutire de impozitul minim pentru bănci și petroliști, plus măsuri bugetare și la accize",
+      "summaryTlDr": "Partea citită este în mare tehnică și chiar relaxează câteva obligații: e-Factura doar pentru operațiunile cu loc în România și amânarea sancțiunilor e-TVA. Totuși, persoanele care încasează bani din dezmembrăminte transferate prin instanță sau după o moștenire plătesc o cotă fixă de 3%, proprietarii plătiți în natură trebuie să-și declare singuri impozitul, iar băncile și companiile petroliere scapă de impozitul minim pe cifra de afaceri. Am citit doar 12 din cele 33 de pagini, iar capitolele cu greutate (accize, plafonul datoriei publice, Legea contabilității) nu au putut fi verificate.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/10/2/se779.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Reguli pentru facturi electronice, chirii și impozite imobiliare",
+      "summaryTlDr": "Proprietarii plătiți cu chirie în natură sau din garanție trebuie să își declare și să își plătească singuri impozitul, iar firmele transmit și facturile simplificate prin e-Factura. Măsurile sunt în mare parte tehnice și unele sunt utile, dar formula impozitării dezmembrămintelor necesită clarificare; evaluarea rămâne parțială deoarece lipsesc ultimele 21 de pagini ale ordonanței.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat ordonanța fiscală fără modificări de fond; s-au schimbat doar titlul și formula de adoptare",
+      "summary": "Senatul a aprobat ordonanța așa cum a dat-o Guvernul. Diferențele față de forma inițiatorului sunt doar formale: titlul legii, data și Monitorul Oficial al ordonanței și formula de adoptare. Pentru cetățeni și firme regulile rămân aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Proprietarii plătiți în natură sau din garanție declară și plătesc singuri impozitul pe chirie",
+            "major": true,
+            "article": "art. VI pct. 5 (CF art. 84^1 alin. 8-9)"
+          },
+          {
+            "text": "Bazele de referință de 20% și 80% pentru dezmembrăminte sunt redactate ambiguu",
+            "major": true,
+            "article": "art. VI pct. 8"
+          },
+          {
+            "text": "Facturile simplificate intră în e-Factura, deci IMM-urile și PFA-urile au raportare nouă",
+            "major": true,
+            "article": "art. I pct. 2-3"
+          },
+          {
+            "text": "Băncile și firmele de petrol și gaze scapă de impozitul minim, fără estimarea costului bugetar",
+            "major": true,
+            "article": "art. VI pct. 2 (CF art. 45 alin. 21-22)"
+          },
+          {
+            "text": "Cine încasează sume din dezmembrăminte sub condiție suspensivă își calculează și declară singur impozitul",
+            "major": true,
+            "article": "art. VI pct. 9 (CF art. 111 alin. 6^2-6^3)"
+          }
+        ],
+        "good": [
+          {
+            "text": "e-Factura B2B se limitează la operațiunile cu loc în România",
+            "major": true,
+            "article": "art. I pct. 2-3"
+          },
+          {
+            "text": "Anumite livrări intracomunitare cu cod TVA din alt stat sunt exceptate de la e-Factura",
+            "major": true,
+            "article": "art. I pct. 2-3"
+          },
+          {
+            "text": "Consumatorul poate primi factură fără CNP, cu un cod de 13 zerouri",
+            "major": true,
+            "article": "art. I pct. 3"
+          },
+          {
+            "text": "Deducerea forfetară de 20% rămâne, iar aceeași chirie nu se impozitează de două ori",
+            "major": true,
+            "article": "art. VI pct. 5 (CF art. 84^1 alin. 8-9)"
+          },
+          {
+            "text": "Bonurile fiscale care îndeplinesc condițiile facturii simplificate rămân exceptate de la e-Factura",
+            "major": false,
+            "article": "art. I pct. 2-3"
+          },
+          {
+            "text": "Proprietarul poate cere firmei un document care atestă impozitul reținut",
+            "major": false,
+            "article": "art. VI pct. 4"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "a807b80939bb5689",
+        "b": "cae5925504f7a25c",
+        "findings": "8f1db74d6c55f825",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-14T09:15:50.116Z"
+    }
+  ]
+}

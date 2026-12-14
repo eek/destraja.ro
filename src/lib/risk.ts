@@ -52,3 +52,10 @@ export function levelFromScore(s: number): RiskLevel {
   if (s >= 3.8) return 'yellow';
   return 'green';
 }
+
+/** Nivelul estimat după reparare: din scorul estimat când există (datele vechi aveau nivelul și scorul luate separat de la
+ *  model, de aici „Risc moderat 2,0”), altfel nivelul dat de model. */
+export function fixLevel(fix: { levelAfter: RiskLevel | null; scoreAfter: number | null } | null | undefined): RiskLevel | null {
+  if (!fix) return null;
+  return fix.scoreAfter !== null ? levelFromScore(fix.scoreAfter) : fix.levelAfter;
+}

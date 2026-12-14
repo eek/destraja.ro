@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import type { BalanceSummary, RiskLevel } from '@/lib/types';
-import { RISK } from '@/lib/risk';
+import { RISK, fixLevel } from '@/lib/risk';
 import { countWord, fmt } from '@/lib/format';
 import { Glyph } from '@/components/ui';
 
@@ -54,13 +54,13 @@ export function BalanceBar({ b }: { b: Summary }) {
 export default function BalanceBlock({
   balance,
   level,
-  score,
   href,
   className = '',
 }: {
   balance: BalanceSummary;
   level: RiskLevel;
-  score: number;
+  /** Scorul de azi; cardul îl arată deja în antet, aici nu mai e nevoie de el (estimarea nu mai pornește de la el). */
+  score?: number;
   href: string;
   className?: string;
 }) {
@@ -68,7 +68,7 @@ export default function BalanceBlock({
   const b = balance;
   const g = b.good.length;
   const n = b.bad.length;
-  const after = b.fix?.levelAfter ?? null;
+  const after = fixLevel(b.fix);
   return (
     <section aria-label="Ce e bine și ce strică" className={className}>
       <div className="flex min-h-6 items-center justify-between gap-3">
@@ -94,19 +94,13 @@ export default function BalanceBlock({
       )}
       {b.fix ? (
         <div className="mt-3.5 border-t border-dashed border-line-strong pt-3">
+          {/* O estimare, nu istoric: fără săgeată de la scorul de azi (ar arăta ca o îmbunătățire care s-a întâmplat). */}
           {after && b.fix.scoreAfter !== null && (
-            <p
-              className="flex items-center justify-end gap-1.5 text-[13px] font-semibold tabular-nums"
-              aria-label={`Riscul ar scădea de la ${fmt(score)} la ${fmt(b.fix.scoreAfter)}, ${RISK[after].label.toLowerCase()} (estimare)`}
-            >
-              <span className={`inline-flex items-center gap-1 ${RISK[level].text}`}>
-                <Glyph level={level} className="h-2.5 w-2.5" />
-                {fmt(score)}
-              </span>
-              <ArrowRight className="h-3.5 w-3.5 text-muted" aria-hidden />
-              <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 ${RISK[after].chip}`}>
+            <p className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-[13px] tabular-nums">
+              <span className="text-muted">Dacă s-ar repara, riscul estimat:</span>
+              <span className={`inline-flex items-center gap-1.5 rounded-full border border-dashed px-2.5 py-0.5 font-semibold ${RISK[after].text}`}>
                 <Glyph level={after} className="h-2.5 w-2.5" />
-                {RISK[after].label} {fmt(b.fix.scoreAfter)}
+                {RISK[after].label.toLowerCase()}, ~{fmt(b.fix.scoreAfter)}
               </span>
             </p>
           )}

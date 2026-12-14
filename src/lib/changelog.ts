@@ -28,6 +28,51 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-15',
+    items: [
+      {
+        kind: 'nou',
+        title: 'Cum s-ar modifica legea: textul de acum lângă cel propus',
+        text: 'Pe pagina unui proiect vezi acum, pentru fiecare articol dintr-o lege în vigoare pe care proiectul îl schimbă, textul de azi și textul propus, unul lângă altul: ce adaugă proiectul e subliniat, ce scoate e tăiat. La B644/2026, de exemplu, vezi că plafonul de 1% pe zi rămâne, dar se aplică după valoarea creditului, nu după ce poate plăti consumatorul. Punem modificarea în text doar când instrucțiunea din proiect se aplică exact, cam la jumătate din articole; la celelalte arătăm pasajul din proiect, întocmai, lângă textul în vigoare, și spunem de ce nu l-am îmbinat. Fiecare articol are legătura spre textul lui din biblioteca de acte și spre PDF-ul proiectului, ca să poți verifica. E o simulare: textul oficial rămâne cel publicat în Monitorul Oficial.',
+        link: { href: '/legi/b644-2026#simulare', label: 'Vezi la B644/2026' },
+        shot: {
+          id: '2026-12-15-cum-s-ar-modifica',
+          alt: 'Secțiunea „Cum s-ar modifica legea” de pe pagina B644/2026: articolul 6 din Legea nr. 243/2024, cu textul în vigoare în stânga (pasajele scoase, tăiate) și textul propus în dreapta (pasajele noi, subliniate), sub eticheta „Simulare — nu este textul oficial”.',
+        },
+      },
+      {
+        kind: 'nou',
+        title: 'Urmărește un proiect, fără cont',
+        text: 'Pe pagina oricărui proiect, de la Senat sau de la Cameră, butonul „Urmărește” îl adaugă în lista ta, pe pagina Proiecte urmărite. Acolo vezi, la fiecare, ce s-a schimbat de la ultima ta verificare: stadiul, pașii oficiali noi și termenele, pe care le poți pune și în calendar. Nu-ți facem cont și nu ne dai nicio adresă: lista rămâne doar în browserul tău. Ca s-o ai și pe telefon sau pe alt calculator, copiezi linkul listei și îl deschizi acolo.',
+        link: { href: '/urmarite', label: 'Proiectele urmărite' },
+        shot: {
+          id: '2026-12-15-urmareste',
+          alt: 'Pagina Pl-x 530/2026 după apăsarea butonului „Urmărește”: butonul a devenit „Urmărit”, iar fereastra „Proiect urmărit” spune că proiectul e salvat doar în acest browser, fără cont, cu butonul „Vezi lista ta”; în meniul de sus a apărut „Urmărite”.',
+        },
+      },
+      {
+        kind: 'schimbat',
+        title: 'Alte proiecte care modifică aceeași lege: și ce articole au în comun',
+        text: 'La fiecare proiect care schimbă aceeași lege vezi acum ce articole modifică și el din cele atinse de proiectul de pe pagină: „Modifică și el art. 469”. Proiectele încă în dezbatere care ating aceleași articole stau primele, așa că vezi repede unde două proiecte schimbă același text și unde votul pe unul îl poate face pe celălalt inutil. Articolele le găsim automat în textele proiectelor; că două proiecte ating același articol nu înseamnă că se contrazic.',
+        link: { href: '/legi/b583-2026', label: 'Vezi la B583/2026' },
+        shot: {
+          id: '2026-12-15-modifica-si-el',
+          alt: 'Secțiunea „Alte proiecte care modifică aceeași lege” de pe pagina B583/2026: la Codul fiscal, cinci proiecte în dezbatere, fiecare cu rândul „Modifică și el art. 469”, apoi „și încă 192”.',
+        },
+      },
+      {
+        kind: 'corectat',
+        title: 'Termenul consultării, la zi peste tot',
+        text: 'Un proiect al cărui termen de consultare la Senat a trecut nu mai apare „în consultare” în căutare, iar pe pagina lui „Acționează în 60 de secunde” devine „Consultarea s-a încheiat”, cu legătura spre fișa de pe senat.ro și textele păstrate ca model pentru un e-mail către comisii. Termenul îl verificăm în browser, cu ziua de azi, așa că e corect și în weekend, între actualizări. Tot acum: în sala de presă, titlul numără doar consultările încă deschise; la „Ce e bine și ce strică”, riscul de după o eventuală reparare apare ca estimare, nu ca o scădere care s-a și petrecut; iar pe telefon butonul de partajare se numește „Distribuie”.',
+        link: { href: '/legi/b641-2026', label: 'Vezi la B641/2026' },
+        shot: {
+          id: '2026-12-15-consultare-incheiata',
+          alt: 'Pagina B641/2026: caseta „Consultarea s-a încheiat (B641/2026)”, cu butonul „Vezi fișa pe senat.ro” și explicația că portalul Senatului nu mai primește opinii, iar textele rămân ca model pentru un e-mail către comisii.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-12',
     items: [
       {

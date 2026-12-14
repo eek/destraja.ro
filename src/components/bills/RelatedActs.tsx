@@ -20,7 +20,7 @@ export default function RelatedActs({ acts, className = 'mt-12' }: { acts: Relat
       </h2>
       <p className="mt-2 max-w-[64ch] text-[15px] leading-7 text-muted">
         Luate separat, schimbările aceleiași legi trec ușor neobservate. Le găsim după titlul oficial, la Senat și la Cameră; întâi cele încă în
-        dezbatere.
+        dezbatere și cele care schimbă aceleași articole ca acest proiect (găsite automat în texte; nu înseamnă că se contrazic).
       </p>
       <div className="mt-5 space-y-4">
         {acts.map((a) => {
@@ -76,7 +76,14 @@ function Row({ row }: { row: RelatedRow }) {
         className="flex min-h-11 flex-col gap-1.5 px-5 py-3.5 transition-colors hover:bg-sunken/60 sm:flex-row sm:items-baseline sm:gap-4"
       >
         <span className="shrink-0 text-sm tabular-nums text-muted sm:w-32">{row.number}</span>
-        <span className="min-w-0 flex-1 text-[15px] leading-6 text-ink">{row.title}</span>
+        <span className="min-w-0 flex-1 text-[15px] leading-6 text-ink">
+          {row.title}
+          {row.shared && (
+            <span className="mt-1 block text-sm leading-6 text-body">
+              Modifică și el {listRo(row.shared, 6)}
+            </span>
+          )}
+        </span>
         <span className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end">
           {row.risk && <RiskChip level={row.risk.level} score={row.risk.score} />}
           <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${row.active ? 'bg-sunken text-body' : 'text-muted'}`}>{row.stage}</span>
@@ -84,6 +91,15 @@ function Row({ row }: { row: RelatedRow }) {
       </Link>
     </li>
   );
+}
+
+/** [„art. 3”, „art. 4”, „art. 7”] → „art. 3, 4 și 7”; peste `max`, „art. 3, 4, … și încă N”. */
+function listRo(items: string[], max: number) {
+  const nums = items.map((x) => x.replace(/^art\. /, ''));
+  const shown = nums.slice(0, max);
+  const rest = nums.length - shown.length;
+  const body = rest > 0 ? `${shown.join(', ')} și încă ${rest}` : shown.length > 1 ? `${shown.slice(0, -1).join(', ')} și ${shown[shown.length - 1]}` : shown[0];
+  return `art. ${body}`;
 }
 
 /** Rândul mic din antetul proiectului: „Încă 10 proiecte modifică aceeași lege”, cu trimitere la bloc. */

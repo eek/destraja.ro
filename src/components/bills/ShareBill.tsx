@@ -10,7 +10,7 @@ import { useAnchoredPopover } from '@/components/useAnchoredPopover';
 import { PopoverSheet } from '@/components/PopoverSheet';
 
 // Trimite pagina unui proiect (/legi/[slug], /camera/[slug]): sus, lângă „Toate proiectele”, și la finalul analizei.
-// Pe telefon un singur buton, „Trimite”, care deschide foaia de partajare a telefonului (navigator.share); fără ea, o foaie
+// Pe telefon un singur buton, „Distribuie” (nu „Trimite”, ca să nu pară trimiterea opiniei la Senat), care deschide foaia de partajare a telefonului (navigator.share); fără ea, o foaie
 // cu WhatsApp și „Copiază linkul”. Pe ecran lat, direct WhatsApp și „Copiază linkul”. Mesajul vine din src/lib/share.ts.
 // Nimic nu se încarcă de la alții: WhatsApp e un link obișnuit, deschis doar la apăsare.
 
@@ -102,9 +102,9 @@ function Controls({ share, billId, builtOn, place }: { share: ShareInput; billId
           className={`${base} ${rest} gap-1.5 px-2.5`}
         >
           <Share2 className="h-4 w-4 text-muted" aria-hidden />
-          Trimite
+          Distribuie
         </button>
-        <PopoverSheet id={id} pop={pop} title="Trimite proiectul" icon={<Share2 className="h-4 w-4 text-muted" aria-hidden />}>
+        <PopoverSheet id={id} pop={pop} title="Distribuie proiectul" icon={<Share2 className="h-4 w-4 text-muted" aria-hidden />}>
           <p className="rounded-xl bg-sunken px-4 py-3 text-[15px] leading-6 text-body">
             {s.msg.text} <span className="text-link [overflow-wrap:anywhere]">{s.msg.url.replace(/^https:\/\//, '')}</span>
           </p>
@@ -127,7 +127,7 @@ function Controls({ share, billId, builtOn, place }: { share: ShareInput; billId
  */
 export function ShareBillButtons({ share, billId, builtOn, className = '' }: { share: ShareInput; billId: string; builtOn: string; className?: string }) {
   return (
-    <div role="group" aria-label="Trimite proiectul" className={`ml-auto items-center gap-2 ${className}`}>
+    <div role="group" aria-label="Distribuie proiectul" className={`ml-auto items-center gap-2 ${className}`}>
       <Controls share={share} billId={billId} builtOn={builtOn} place="header" />
     </div>
   );

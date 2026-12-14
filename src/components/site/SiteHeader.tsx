@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Bell,
+  BookmarkCheck,
   BookOpen,
   Building2,
   CalendarDays,
@@ -26,6 +27,8 @@ import {
 } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { ALERTS_LIVE } from '@/lib/site';
+import { countWord } from '@/lib/format';
+import { useFollowed } from '@/lib/useFollowed';
 import { ThemeToggle } from './ThemeControls';
 
 type NavItem = { href: string; label: string; desc: string; icon: LucideIcon; match: (p: string) => boolean };
@@ -79,6 +82,7 @@ const GROUPS: NavGroup[] = [
 
 const ALERTS = { href: '/abonare', match: starts('/abonare') };
 const SEARCH = { href: '/cauta', match: starts('/cauta') };
+const FOLLOWED = { href: '/urmarite', match: starts('/urmarite') };
 
 const HOVER_OPEN_MS = 90;
 const HOVER_CLOSE_MS = 220;
@@ -100,6 +104,8 @@ export default function SiteHeader() {
   const openedBy = useRef<'hover' | 'click' | null>(null);
   const hoverTimer = useRef<number | undefined>(undefined);
   const focusSearchAfterNav = useRef(false);
+  // Proiectele urmărite (lista din acest browser): intrarea apare doar când lista nu e goală; altfel rămâne cea din subsol.
+  const followed = useFollowed().list.items.length;
 
   const close = useCallback(() => {
     window.clearTimeout(hoverTimer.current);
@@ -400,6 +406,24 @@ export default function SiteHeader() {
           >
             <Search className="h-5 w-5" aria-hidden />
           </Link>
+
+          {followed > 0 && (
+            <Link
+              href={FOLLOWED.href}
+              aria-current={FOLLOWED.match(pathname) ? 'page' : undefined}
+              title={`Proiecte urmărite: ${countWord(followed, 'proiect', 'proiecte')}`}
+              className={`inline-flex h-10 min-w-10 items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors hover:bg-sunken lg:px-3 ${
+                FOLLOWED.match(pathname) ? 'bg-sunken text-ink' : 'text-ink lg:text-muted lg:hover:text-ink'
+              }`}
+            >
+              <BookmarkCheck className="h-5 w-5 shrink-0 lg:h-4 lg:w-4" aria-hidden />
+              <span className="sr-only lg:not-sr-only">Urmărite</span>
+              <span className="sr-only">
+                {' '}
+                ({countWord(followed, 'proiect', 'proiecte')})
+              </span>
+            </Link>
+          )}
 
           {ALERTS_LIVE && (
             <Link

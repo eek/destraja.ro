@@ -61,6 +61,16 @@ export class SearchError extends Error {
 const words = (s: string) => normalize(s).split(/[^a-z0-9]+/).filter(Boolean);
 
 /** Parlamentarii al căror nume conține fiecare cuvânt căutat (ca început de cuvânt), cu sau fără diacritice. */
+/** Etapa unui proiect din căutare, la zi: indexul (cauta.destraja.ro) scrie „în consultare la Senat până pe 27.11.2026”
+ *  și nu mai schimbă textul după termen, așa că pe 13 decembrie un proiect închis părea încă deschis. Dacă termenul a
+ *  trecut (după ora României), spunem că s-a încheiat; altfel textul rămâne cum e. `today` e „YYYY-MM-DD”. */
+export function currentStage(stage: string | null, today: string): string | null {
+  const m = stage?.match(/^în consultare la Senat până pe (\d{2})[.-](\d{2})[.-](\d{4})$/i);
+  if (!m) return stage;
+  const [, d, mo, y] = m;
+  return `${y}-${mo}-${d}` < today ? `consultarea publică la Senat s-a încheiat pe ${d}.${mo}.${y}` : stage;
+}
+
 export function matchPeople(people: Person[], q: string, limit = 6): Person[] {
   const qw = words(q);
   if (!qw.length || q.trim().length < 2) return [];

@@ -555,6 +555,18 @@ function wrapperLinks(g, act) {
 }
 
 /** Pagina principală a actului (starea curentă). */
+/**
+ * „În Parlament” și „Acest articol ar putea fi modificat”: proiectele aflate încă în Parlament care modifică articolele
+ * actului vin din datele deschise ale site-ului (/date/articole/<id>.json); le pune în pagină /_static/acte-articole.js,
+ * după toate id-urile actului pe Portalul Legislativ (publicarea, republicările). `forma`: forma consolidată de azi.
+ */
+function articlesScript(g, act, forma = null) {
+  const ids = [...new Set([act.portal_id, ...g.portalIds(act.id)].filter((x) => Number.isInteger(x) && x > 0))];
+  if (!ids.length) return '';
+  return html`<script src="${BASE}/_static/acte-articole.js?v=${RELEASE}" data-portal-ids="${ids.join(',')}"${forma ? html` data-forma="${forma}"` : ''} defer></script>`;
+}
+
+
 export function actPage(tpl, g, act) {
   const st = g.confirmedStats(act.id);
   const counts = g.relationCounts(act.id);
@@ -587,6 +599,7 @@ ${actHeader(g, act)}
   ${latest ? html`<p class="mt-3 text-[15px] leading-7 text-body">Ultima formă consolidată pe Portalul Legislativ: de la ${dateRo(latest.valid_from)} (informativă)${latest.doc ? html`. <a class="${C.quiet}" href="${actPath(act, `/forma/${latest.valid_from}`)}">Vezi forma</a>` : ''}.</p>` : ''}
   ${incC.length ? html`<ul class="mt-4">${incC.map((r) => relationRow(g, r, 'in'))}</ul>` : ''}
 </section>
+<section id="in-parlament" data-articole-rezumat aria-labelledby="in-parlament-titlu" class="mt-10 scroll-mt-20" hidden></section>
 ${code ? html`<p class="mt-6 text-[15px] text-body">${act.kind === 'cod' ? 'Adoptat prin' : 'Aprobă'} ${refLink(g, code.id)}.</p>` : ''}
 ${outC.length ? html`<section aria-labelledby="modifica" class="mt-10"><h2 id="modifica" class="${C.h2}">Ce schimbă acest act</h2>
   <ul class="mt-4">${outC.map((r) => relationRow(g, r, 'out'))}</ul></section>` : ''}
@@ -596,6 +609,7 @@ ${pubs.length ? html`<section class="mt-10"><h2 class="${C.h2}">Republicări și
 ${mentions.length ? html`<section class="mt-10"><h2 class="${C.h2}">Menționat în</h2><ul class="mt-4 space-y-1 text-[15px]">${mentions.map((m) => html`<li>${refLink(g, m.from_id)}</li>`)}</ul></section>` : ''}
 ${textSection}
 ${reportForm(g, act)}
+${articlesScript(g, act, latest?.doc ? actPath(act, `/forma/${latest.valid_from}`) : null)}
 ${footerNote(g, flags.includes('suspect_consolidation') ? html`<p class="mt-2">Rândul acesta poate fi o formă consolidată listată ca act; nu e verificat încă.</p>` : '')}
 </article>
 </div>`;
@@ -648,6 +662,7 @@ ${breadcrumb([['Acte', BASE], [act.cite, actPath(act)], ['Textul', null]])}
 ${actHeader(g, act, { sub: 'Textul publicat' })}
 ${renderTextSection(g, act, { base: actPath(act, '/text'), page })}
 ${footerNote(g)}
+${articlesScript(g, act)}
 </div>`;
   return layout(tpl, {
     title: `${act.cite}: textul publicat${page > 1 ? `, pagina ${page}` : ''} | destrajă.ro`,
@@ -722,6 +737,7 @@ ${inc.length ? html`<ul class="mt-2 space-y-1 text-sm text-body">${inc.slice(0, 
 ${doc ? html`<p class="mt-3 ${C.muted}">${textLabel(act, 'consolidated', form)}</p>${completenessNotes(doc)}${toc(doc.items)}<div class="mt-6">${renderItems(doc.items || [])}</div>` : html`<p class="mt-3 text-muted">Textul acestei forme nu e preluat încă de pe Portalul Legislativ.</p>`}
 </section>
 ${footerNote(g)}
+${doc && form.form_id === act.latest_form_id ? articlesScript(g, act) : ''}
 </div>`;
   return layout(tpl, {
     title: `${act.cite}, forma din ${dateRo(form.valid_from)} | destrajă.ro`,

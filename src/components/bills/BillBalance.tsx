@@ -2,7 +2,7 @@ import { Check, X } from 'lucide-react';
 import type { BalanceItem, BillBalance as Balance, RiskLevel } from '@/lib/types';
 import { summarize } from '@/lib/balance-summary';
 import { BalanceBar, balanceVerdict } from './BalanceBlock';
-import { RISK } from '@/lib/risk';
+import { RISK, fixLevel } from '@/lib/risk';
 import { fmt } from '@/lib/format';
 import { modelFullName } from '@/lib/site';
 import Cited from '@/components/cite/Cited';
@@ -92,7 +92,7 @@ function Column({ items, kind, slug }: { items: BalanceItem[]; kind: 'good' | 'b
 // Ce e bine și ce strică tot: toate prevederile, primele trei la vedere, plus schimbarea care ar face proiectul acceptabil.
 // stale: făcută din altă analiză, alt text sau fără legea în vigoare (src/lib/fresh.ts); rămâne vizibilă, cu notă.
 export default function BillBalance({ data, level, stale = false, docOf = 'proiectului' }: { data: Balance; level: RiskLevel; stale?: boolean; docOf?: string }) {
-  const after = data.fix?.levelAfter;
+  const after = fixLevel(data.fix);
   const sum = summarize(data);
   return (
     <section aria-labelledby="bine-rau" className="mt-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">

@@ -742,7 +742,7 @@ const HEAD_END = /(?:cuprins|con[țţ]inut|urmeaz[ăa])\s*:|:\s*(?=[„“«"])/
 const AFTER_ACT = /,?\s*(?:după\s+(?:alin|lit|art)|dupa\s+(?:alin|lit|art)|alineat(?:ul|ele)\s*\(|alin\.\s*\(|liter(?:a|ele)\s+[a-z]{1,2}\)|lit\.\s*[a-z]{1,2}\)|se\s+(?:modific|complet|abrog|introduc)|(?:va|vor)\s+avea\s+urm)/i;
 const LINKING = /\s*(?:\b(?:din|al|ale|a|în|in)\s*)?$/i;
 // Formula de final a unei legi și semnăturile, după ultimul punct.
-const SIGNATURES = /\n\s*(?:Această lege a fost adoptată|Acest proiect de lege a fost adoptat|Această ordonanță|PREȘEDINTELE|PRIM-MINISTRU|Președintele (?:Camerei|Senatului))/;
+const SIGNATURES = /\n\s*(?:Această lege a fost adoptată|Acest proiect de lege a fost adoptat|Această ordonanță|PREȘEDINTELE|PRIM-MINISTRU|Președinte(?:le)?(?: al)? (?:Camerei|Senatului))/;
 
 /** Instrucțiunea fără actul numit în ea: „Articolul 11 din Legea nr. 123/2008 …, se modifică” → „Articolul 11 se modifică”. */
 function withoutAct(head: string, acts: ActLike[]): string {

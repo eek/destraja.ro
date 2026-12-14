@@ -960,7 +960,9 @@ async function tesseractPages(pdfPath, hash, { cacheDir, fresh, tool }) {
     try {
       // ocrmypdf pornește din oficiu câte un Tesseract pe nucleu: cu mai multe loturi în paralel, Mac-ul ajungea la o
       // încărcare de 60–80. Două procese pe document, fiecare pe un singur fir, ajung pentru câteva pagini.
-      const args = ['-q', '--jobs', '2', '--force-ocr', '-l', 'ron', '--output-type', 'none', '--sidecar', sidecar, pdfPath, '-'];
+      // PDF-urile semnate digital (unele forme ale inițiatorului) sunt refuzate fără --invalidate-digital-signatures; păstrăm
+      // doar textul (--output-type none), iar fișierul nostru rămâne neatins, deci semnătura lui nu se pierde.
+      const args = ['-q', '--jobs', '2', '--force-ocr', '--invalidate-digital-signatures', '-l', 'ron', '--output-type', 'none', '--sidecar', sidecar, pdfPath, '-'];
       await runTool('ocrmypdf', args, { env: { ...tool.env, OMP_THREAD_LIMIT: '1' }, timeoutMs: 20 * 60_000 });
     } catch (err) {
       if (/language|traineddata|tessdata/i.test(err.stderr ?? err.message)) loud(`ocrmypdf -l ron a eșuat (limba română lipsește?): ${err.message}. Rulează sh scripts/install-ocr.sh.`);

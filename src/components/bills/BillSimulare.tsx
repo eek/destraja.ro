@@ -407,7 +407,7 @@ export default async function BillSimulare({ slug, className = 'mt-14' }: { slug
           return (
             <div key={act.reference}>
               <h3 className="text-base font-semibold text-ink">
-                {act.reference}
+                {act.reference.replace(/\bnr\.\s*(?=\d)/g, 'nr. ')}
                 <span className="font-normal text-muted"> · {countWord(act.articles.length, 'articol', 'articole')}</span>
               </h3>
               <div className={`${panel} mt-3 divide-y divide-line overflow-hidden`}>

@@ -48,6 +48,7 @@ import ReportIssue from '@/components/bills/ReportIssue';
 import RiskInfo from '@/components/bills/RiskInfo';
 import BillAvize from '@/components/bills/BillAvize';
 import LiveDeadline from '@/components/bills/LiveDeadline';
+import OpenUntil from '@/components/camera/OpenUntil';
 import { getBalance } from '@/lib/balance';
 import { getBillAgenda } from '@/lib/agenda';
 import BillAgenda from '@/components/bills/BillAgenda';
@@ -538,14 +539,15 @@ export default async function CameraBillPage({ params }: PageProps) {
 function Consultation({ c, builtOn, billId }: { c: NonNullable<CdepSheet['consultare']>; builtOn: string; billId: string }) {
   const days = dayDiff(c.termen, builtOn);
   const sent = c.propuneri === 0 ? 'Nu s-a trimis încă nicio propunere' : `S-au trimis până acum ${c.propuneri === 1 ? 'o propunere' : `${c.propuneri} propuneri`}`;
-  if (days < 0)
-    return (
-      <p className="mt-6 flex items-start gap-2 rounded-2xl border border-line bg-surface px-5 py-4 text-[15px] leading-7 text-body">
-        <Megaphone className="mt-1 h-4 w-4 shrink-0 text-muted" aria-hidden />
-        Consultarea publică de la Cameră s-a încheiat pe {formatDateRo(c.termen)}, cu {c.propuneri === 1 ? 'o propunere trimisă' : `${c.propuneri} propuneri trimise`}.
-      </p>
-    );
-  return (
+  const closed = (
+    <p className="mt-6 flex items-start gap-2 rounded-2xl border border-line bg-surface px-5 py-4 text-[15px] leading-7 text-body">
+      <Megaphone className="mt-1 h-4 w-4 shrink-0 text-muted" aria-hidden />
+      Consultarea publică de la Cameră s-a încheiat pe {formatDateRo(c.termen)}, cu {c.propuneri === 1 ? 'o propunere trimisă' : `${c.propuneri} propuneri trimise`}.
+    </p>
+  );
+  if (days < 0) return closed;
+  // Deschisă la build: dacă termenul trece până la build-ul următor, browserul trece la nota de încheiere.
+  const open = (
     <section id="consultare" aria-labelledby="consultare-titlu" className="mt-6 scroll-mt-20 rounded-2xl bg-band p-6 text-on-band sm:p-8">
       <p className="inline-flex items-center gap-2 text-sm font-semibold text-on-band-muted">
         <Megaphone className="h-4 w-4" aria-hidden />
@@ -578,4 +580,5 @@ function Consultation({ c, builtOn, billId }: { c: NonNullable<CdepSheet['consul
       <p className="mt-4 text-xs leading-5 text-on-band-muted">Formularul e pe site-ul Camerei Deputaților; ce scrii acolo ajunge la Cameră, nu la noi.</p>
     </section>
   );
+  return <OpenUntil deadline={c.termen.split('-').reverse().join('-')} days={days} open={open} closed={closed} />;
 }

@@ -310,11 +310,32 @@ export default function CameraExplorer({
       </Container>
 
       <Section id="risc" first>
-        <SectionHeading id="risc-titlu" title={pct === 1 ? '1 din 100 are risc ridicat' : `${pct} din 100 au risc ridicat`}>
-          Din cele <strong className="font-semibold text-ink">{universe.length}</strong>
-          {countWord(universe.length, 'proiect', 'proiecte').replace(/^\d+/, '')} {where}, <strong className="font-semibold text-ink">{counts.red}</strong> au scor
-          de risc de la 6,8 în sus. {shareWords(counts.yellow, rated)} au risc moderat, iar restul, risc redus.
-          {rated < universe.length && ` Încă fără analiză: ${universe.length - rated}.`}
+        {/* Procentul e din proiectele analizate, nu din toate: titlul spune asta, iar textul dă întâi câte sunt analizate
+            (pe 13 decembrie, „13 din 100” era din 978 analizate, din 2.336). */}
+        <SectionHeading
+          id="risc-titlu"
+          title={
+            rated < universe.length
+              ? `${pct} din 100 de proiecte analizate ${pct === 1 ? 'are' : 'au'} risc ridicat`
+              : pct === 1
+                ? '1 din 100 are risc ridicat'
+                : `${pct} din 100 au risc ridicat`
+          }
+        >
+          {rated < universe.length ? (
+            <>
+              Am analizat <strong className="font-semibold text-ink">{rated}</strong> din cele {universe.length}
+              {countWord(universe.length, 'proiect', 'proiecte').replace(/^\d+/, '')} {where} ({Math.round((rated / universe.length) * 100)}%); încă fără analiză:{' '}
+              {universe.length - rated}. Dintre cele analizate, <strong className="font-semibold text-ink">{counts.red}</strong> au scor de risc de la 6,8 în sus.{' '}
+              {shareWords(counts.yellow, rated)} au risc moderat, iar restul, risc redus.
+            </>
+          ) : (
+            <>
+              Din cele <strong className="font-semibold text-ink">{universe.length}</strong>
+              {countWord(universe.length, 'proiect', 'proiecte').replace(/^\d+/, '')} {where}, <strong className="font-semibold text-ink">{counts.red}</strong> au
+              scor de risc de la 6,8 în sus. {shareWords(counts.yellow, rated)} au risc moderat, iar restul, risc redus.
+            </>
+          )}
         </SectionHeading>
         <RiskWaffle
           counts={counts}

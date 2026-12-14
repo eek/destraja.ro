@@ -5,10 +5,11 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ExternalLink, Scale, UserRound } from 'lucide-react';
 import { PartyTag, RiskChip, linkCls } from '@/components/ui';
-import { formatDateRo, normalize } from '@/lib/format';
+import { formatDateRo, normalize, todayISO } from '@/lib/format';
 import {
   SearchError,
   actForLabel,
+  currentStage,
   highlightWords,
   loadLinkMaps,
   loadPeople,
@@ -162,6 +163,8 @@ function PressRow({ a, outlets, about: aboutAll, onOpen }: { a: PressHit; outlet
 const chip = 'rounded-md bg-brand-soft px-2 py-0.5 text-xs font-semibold text-ink';
 
 function BillRow({ b, q, lawHref, maps, onOpen }: { b: BillHit; q: string; lawHref?: string; maps: LinkMaps; onOpen: () => void }) {
+  // Rezultatele vin după încărcare, în browser: data de azi e a cititorului, nu a build-ului.
+  const stage = currentStage(b.stage, todayISO());
   return (
     <li className="py-6 first:pt-2">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
@@ -197,7 +200,7 @@ function BillRow({ b, q, lawHref, maps, onOpen }: { b: BillHit; q: string; lawHr
           </p>
         </div>
       )}
-      {b.stage && <p className="mt-3 text-sm text-muted">{b.stage.charAt(0).toUpperCase() + b.stage.slice(1)}</p>}
+      {stage && <p className="mt-3 text-sm text-muted">{stage.charAt(0).toUpperCase() + stage.slice(1)}</p>}
     </li>
   );
 }

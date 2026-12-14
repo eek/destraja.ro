@@ -47,12 +47,18 @@ export function buildHeadlines(stats: Stats, counts: RiskCounts) {
   if (counts.bridge > 0) {
     out.push({ key: 'bridge', icon: Layers, text: `${countWord(counts.bridge, 'proiect poartă', 'proiecte poartă')} semnături atât de la putere, cât și de la opoziție.` });
   }
+  // Lista CES are și proiectele cu consultarea încheiată: „aflate în consultare” numără doar ce e încă deschis (pe
+  // 13 decembrie titlul spunea 26 „în consultare”, deși erau și închise printre ele).
   const ces = stats.cesNegativeBills.length;
+  const cesOpen = stats.cesNegativeBills.filter((b) => b.daysRemaining >= 0).length;
   if (ces > 0) {
     out.push({
       key: 'ces',
       icon: AlertTriangle,
-      text: `${countWord(ces, 'proiect aflat', 'proiecte aflate')} în consultare ${ces === 1 ? 'are' : 'au'} aviz negativ de la Consiliul Economic și Social.`,
+      text:
+        cesOpen > 0
+          ? `${countWord(cesOpen, 'proiect aflat', 'proiecte aflate')} încă în consultare ${cesOpen === 1 ? 'are' : 'au'} aviz negativ de la Consiliul Economic și Social${ces > cesOpen ? `; cu cele încheiate, ${ces} dintre proiectele urmărite la Senat` : ''}.`
+          : `${countWord(ces, 'proiect urmărit', 'proiecte urmărite')} la Senat ${ces === 1 ? 'are' : 'au'} aviz negativ de la Consiliul Economic și Social; niciunul nu mai e în consultare.`,
     });
   }
   // Fără titlul despre parlamentarul cu cele mai multe proiecte riscante: arăta ca o țintă, nu ca o informație.
@@ -217,7 +223,7 @@ export function CesList({ bills, wide = false, source = 'presa' }: { bills: Bill
     <div className="flex h-full flex-col">
       <PanelTitle title="Aviz negativ de la CES" sub="Consiliul Economic și Social a dat aviz negativ, dar proiectele merg mai departe la Senat." />
       {bills.length === 0 ? (
-        <p className="mt-5 text-sm text-muted">Niciun proiect din consultare nu are aviz negativ CES.</p>
+        <p className="mt-5 text-sm text-muted">Niciun proiect urmărit la Senat nu are aviz negativ CES.</p>
       ) : (
         <ol className={`mt-4 ${wide ? 'grid gap-x-6 gap-y-1 md:grid-cols-2' : 'space-y-1'}`}>
           {bills.map((b) => (

@@ -15,6 +15,7 @@ import { MODELS, modelFullName } from '@/lib/site';
 import { fmt } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import ReportIssue from '@/components/bills/ReportIssue';
+import { useLiveDays } from '@/lib/useLiveBills';
 
 interface ActionKitClientProps {
   bill: EnrichedBill;
@@ -27,6 +28,9 @@ interface ActionKitClientProps {
 
 export default function ActionKitClient({ bill, press, memoHref = null }: ActionKitClientProps) {
   const c = bill.analysis.consensus;
+  // Termenul trece între build-uri (și în weekend, fără build): după hidratare îl verificăm cu ziua de azi. Un proiect
+  // închis nu mai invită la opinie și nu mai propune o postare despre o consultare deschisă.
+  const closed = useLiveDays(bill.consultationDeadline, bill.daysRemaining) < 0;
 
   // Active tab in the 60-second action kit
   const [activeTab, setActiveTab] = useState<'senat' | 'email' | 'share'>('senat');
@@ -95,8 +99,9 @@ export default function ActionKitClient({ bill, press, memoHref = null }: Action
 
   // Postarea vine mereu din șablon: pe 29 octombrie 2026 ajunsese pe site o postare scrisă de mână pentru B563
   // („Bă voi sunteți nebuni…”).
-  const defaultSocialPost =
-    `${
+  const defaultSocialPost = closed
+    ? `Proiectul de lege ${bill.id} a fost în consultare publică la Senat până pe ${bill.consultationDeadline}.\n\nCe spun inițiatorii: ${c.initiatorClaim}\n\nCe face legea în realitate (Scor risc AI: ${fmt(c.riskScore)}/10): ${c.realityCheck}\n\nAnaliza și ce urmează pentru proiect: link în primul comentariu.`
+    : `${
       c.riskLevel === 'red'
         ? `Atenție la proiectul de lege ${bill.id} aflat în consultare publică la Senat până pe ${bill.consultationDeadline}!`
         : `Proiectul de lege ${bill.id} e în consultare publică la Senat până pe ${bill.consultationDeadline}.`
@@ -158,13 +163,26 @@ export default function ActionKitClient({ bill, press, memoHref = null }: Action
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-normal">
-                Acționează în 60 de secunde ({bill.id})
+                {closed ? `Consultarea s-a încheiat (${bill.id})` : `Acționează în 60 de secunde (${bill.id})`}
               </h2>
               <p className="text-sm text-body mt-0.5">
-                Texte pre-dimensionate la limitele formularului Senat.ro (50 și 400 caractere) + document Word și sesizări oficiale.
+                {closed
+                  ? `Senatul a primit opinii până pe ${bill.consultationDeadline}. Poți încă scrie comisiilor pe e-mail; textele de mai jos rămân ca model.`
+                  : 'Texte pre-dimensionate la limitele formularului Senat.ro (50 și 400 caractere) + document Word și sesizări oficiale.'}
               </p>
             </div>
 
+            {closed ? (
+              <a
+                href={bill.sheetUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="touch-target inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-line-strong text-ink font-semibold text-sm shrink-0 transition-colors hover:bg-sunken"
+              >
+                <span>Vezi fișa pe senat.ro</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            ) : (
             <a
               href="https://www.senat.ro/LegiProiect.aspx"
               target="_blank"
@@ -175,6 +193,7 @@ export default function ActionKitClient({ bill, press, memoHref = null }: Action
               <span>Deschide Formularul Senat.ro</span>
               <ExternalLink className="w-4 h-4" />
             </a>
+            )}
           </div>
 
           {/* 3-Tab Switcher */}
@@ -195,7 +214,7 @@ export default function ActionKitClient({ bill, press, memoHref = null }: Action
                   : 'text-muted hover:text-ink'
               }`}
             >
-              1. Formular Senat
+              {closed ? '1. Textul opiniei' : '1. Formular Senat'}
             </button>
             <button
               type="button"
@@ -232,6 +251,12 @@ export default function ActionKitClient({ bill, press, memoHref = null }: Action
         {activeTab === 'senat' && (
           <div className="divide-y divide-line">
             {/* Formularul online al Senatului cere cont; mulți se împotmolesc aici (issue #7). */}
+            {closed ? (
+              <div className="p-4 sm:p-6 text-sm leading-6 text-body">
+                <span className="font-semibold text-ink">Consultarea s-a încheiat pe {bill.consultationDeadline}.</span> Portalul Senatului nu mai primește
+                opinii pentru {bill.id}. Textele rămân aici ca model pentru un e-mail către comisii (tabul 2) sau către parlamentarii tăi.
+              </div>
+            ) : (
             <div className="p-4 sm:p-6 text-sm leading-6 text-body">
               <span className="font-semibold text-ink">Ai nevoie de cont pe online.senat.ro.</span> Alegi „Înregistrare”, te autentifici,
               apoi deschizi{' '}
@@ -251,6 +276,7 @@ export default function ActionKitClient({ bill, press, memoHref = null }: Action
               </a>
               .
             </div>
+            )}
             {/* DOCX Row */}
             <div className="p-4 sm:p-6 bg-sunken/50 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

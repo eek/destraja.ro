@@ -281,8 +281,14 @@ async function balance(b) {
       ? {
           text: fixText,
           removes,
-          levelAfter: ['green', 'yellow', 'red'].includes(f.levelAfter) ? f.levelAfter : null,
-          scoreAfter: Number.isFinite(scoreAfter) && scoreAfter >= 0 && scoreAfter <= 10 ? Math.round(scoreAfter * 10) / 10 : null,
+          // Nivelul vine din scor (pragurile din src/lib/risk.ts), nu separat de la model: altfel un card spunea „Risc
+          // moderat 2,0”, sub pragul de 3,8. Fără scor păstrăm nivelul dat de model.
+          levelAfter: validAfter(scoreAfter)
+            ? levelOf(round1(scoreAfter))
+            : ['green', 'yellow', 'red'].includes(f.levelAfter)
+              ? f.levelAfter
+              : null,
+          scoreAfter: validAfter(scoreAfter) ? round1(scoreAfter) : null,
         }
       : null;
   const meta = b.baseline?.meta;
@@ -324,6 +330,9 @@ const dailyRunning = () => {
 };
 
 fs.mkdirSync(OUT, { recursive: true });
+const validAfter = (x) => Number.isFinite(x) && x >= 0 && x <= 10;
+const round1 = (x) => Math.round(x * 10) / 10;
+const levelOf = (x) => (x >= 6.8 ? 'red' : x >= 3.8 ? 'yellow' : 'green');
 const rank = (b) => LEVELS.indexOf(b.analysis.consensus.riskLevel) + 1 || LEVELS.length + 1;
 const queue = targets()
   .map(load)

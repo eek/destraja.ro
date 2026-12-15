@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowDown, ArrowUp, ChevronDown, ChevronsUpDown, Mail, Search, X } from 'lucide-react';
 import type { RiskLevel } from '@/lib/types';
@@ -26,9 +26,28 @@ const PAGE = 40;
 
 const roleLabel = (role: string) => (role === 'senator' ? 'Senator' : role === 'deputat' ? 'Deputat' : role);
 
+/**
+ * Locul fiecărui parlamentar în funcție, de pe fișa lui de la cdep.ro sau senat.ro (data/mp-contacts.json), după slugul
+ * numelui: circumscripția (județul, Bucureștiul sau Diaspora) ori, la deputații minorităților naționale, organizația lor.
+ */
+export type Seat = { county: string | null; national: string | null };
+/** Valoarea filtrului pentru deputații minorităților: nu reprezintă un județ, ci o minoritate din toată țara. */
+const NATIONAL = 'minoritati';
+const countyLabel = (c: string) => (c === 'Diaspora' ? 'Diaspora (românii din străinătate)' : c);
+
 // Statisticile vin calculate de pe server (Senat + Cameră), ca semnăturile tuturor proiectelor să nu ajungă în browser.
 // levels: nivelul de risc al fiecărui proiect, după id. withEmail: parlamentarii cu e-mail pe fișa oficială.
-export default function MpDirectory({ mpStats, levels, withEmail = [] }: { mpStats: MpStat[]; levels: Record<string, RiskLevel>; withEmail?: string[] }) {
+export default function MpDirectory({
+  mpStats,
+  levels,
+  withEmail = [],
+  seats = {},
+}: {
+  mpStats: MpStat[];
+  levels: Record<string, RiskLevel>;
+  withEmail?: string[];
+  seats?: Record<string, Seat>;
+}) {
   // După slug: Senatul scrie „Ştefăniţă” cu sedilă, Camera „Ștefăniță” cu virgulă; e același om.
   const emailSet = useMemo(() => new Set(withEmail.map(slugify)), [withEmail]);
 
@@ -38,6 +57,34 @@ export default function MpDirectory({ mpStats, levels, withEmail = [] }: { mpSta
     const known = PARTY_ORDER.filter((p) => n.has(p));
     return [...known, ...[...n.keys()].filter((p) => !known.includes(p)).sort()].map((p) => ({ party: p, count: n.get(p)! }));
   }, [mpStats]);
+
+  // Județele, în ordine alfabetică (București și Diaspora la locul lor în alfabet), apoi minoritățile naționale.
+  const counties = useMemo(
+    () => [...new Set(Object.values(seats).flatMap((x) => (x.county ? [x.county] : [])))].sort((a, b) => a.localeCompare(b, 'ro')),
+    [seats],
+  );
+  const hasNational = useMemo(() => Object.values(seats).some((x) => x.national), [seats]);
+  const seatOf = (m: MpStat) => seats[slugify(m.name)];
+
+  const [county, setCounty] = useState('');
+  // ?judet=Cluj (sau ?judet=minoritati) deschide direct județul; alegerea se ține în adresă, ca să poată fi trimisă.
+  useEffect(() => {
+    const j = new URLSearchParams(location.search).get('judet');
+    if (j && (counties.includes(j) || (j === NATIONAL && hasNational))) setCounty(j);
+  }, [counties, hasNational]);
+  const chooseCounty = (c: string) => {
+    setCounty(c);
+    setVisible(PAGE);
+    const url = new URL(location.href);
+    if (c) url.searchParams.set('judet', c);
+    else url.searchParams.delete('judet');
+    history.replaceState(null, '', url);
+  };
+  const inCounty = (m: MpStat) => {
+    if (!county) return true;
+    const seat = seatOf(m);
+    return county === NATIONAL ? Boolean(seat?.national) : seat?.county === county;
+  };
 
   const [query, setQuery] = useState('');
   const [party, setParty] = useState('all');
@@ -54,7 +101,7 @@ export default function MpDirectory({ mpStats, levels, withEmail = [] }: { mpSta
       sort.key === 'ridicat' || sort.key === 'moderat' || sort.key === 'redus' ? COUNT[sort.key](m) : sort.key === 'proiecte' ? m.billsCount : m.avgRiskScore;
     const sign = sort.dir === 'asc' ? 1 : -1;
     return mpStats
-      .filter((m) => (party === 'all' || m.party === party) && (role === 'all' || m.role === role))
+      .filter((m) => (party === 'all' || m.party === party) && (role === 'all' || m.role === role) && inCounty(m))
       .filter((m) => {
         const text = normalize(m.name);
         return terms.every((t) => text.includes(t));
@@ -64,18 +111,52 @@ export default function MpDirectory({ mpStats, levels, withEmail = [] }: { mpSta
           ? sign * a.name.localeCompare(b.name, 'ro')
           : sign * (val(a) - val(b)) || b.billsCount - a.billsCount || a.name.localeCompare(b.name, 'ro'),
       );
-  }, [mpStats, query, party, role, sort]);
+    // inCounty depinde doar de county și seats.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mpStats, query, party, role, sort, county, seats]);
+
+  // Câți parlamentari în funcție are județul ales, după fișele oficiale, și câți dintre ei apar în listă (au semnat
+  // cel puțin un proiect analizat): fără al doilea număr, un județ cu puțini inițiatori ar părea cu puțini aleși.
+  const seated = useMemo(() => {
+    if (!county) return null;
+    const here = Object.entries(seats).filter(([, x]) => (county === NATIONAL ? x.national : x.county === county));
+    const listed = new Set(mpStats.filter(inCounty).map((m) => slugify(m.name)));
+    return { total: here.length, listed: here.filter(([slug]) => listed.has(slug)).length };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [county, seats, mpStats]);
 
   const set = <T,>(fn: (v: T) => void) => (v: T) => {
     fn(v);
     setVisible(PAGE);
   };
   const shown = initialRows(list.length, visible);
-  const hasFilters = query.trim() !== '' || party !== 'all' || role !== 'all';
+  const hasFilters = query.trim() !== '' || party !== 'all' || role !== 'all' || county !== '';
 
   return (
     <div>
       <div className="space-y-3 border-b border-line pb-5">
+        {counties.length > 0 && (
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <label htmlFor="judet" className="font-display text-[1.3rem] leading-snug text-ink">
+              Cine te reprezintă?
+            </label>
+            <select
+              id="judet"
+              value={county}
+              onChange={(e) => chooseCounty(e.target.value)}
+              {...trackAttrs('mp_filter', { filter: 'county' })}
+              className={`${inputCls} cursor-pointer px-4 sm:w-[22rem]`}
+            >
+              <option value="">Alege județul (toată țara)</option>
+              {counties.map((c) => (
+                <option key={c} value={c}>
+                  {countyLabel(c)}
+                </option>
+              ))}
+              {hasNational && <option value={NATIONAL}>Minoritățile naționale</option>}
+            </select>
+          </div>
+        )}
         <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto]">
           <label className="relative block">
             <span className="sr-only">Caută un parlamentar după nume</span>
@@ -121,9 +202,26 @@ export default function MpDirectory({ mpStats, levels, withEmail = [] }: { mpSta
         </div>
       </div>
 
-      <p role="status" aria-live="polite" className="py-4 text-sm text-muted">
-        <strong className="font-semibold text-ink">{countWord(list.length, 'parlamentar', 'parlamentari')}</strong>
-        {hasFilters ? ' corespund căutării' : ' au semnat proiectele urmărite'}
+      <p role="status" aria-live="polite" className="py-4 text-sm leading-6 text-muted">
+        {seated && query.trim() === '' && party === 'all' && role === 'all' ? (
+          // Doar județul ales: fraza spune câți aleși are, după fișele oficiale, și câți lipsesc din listă.
+          <>
+            <strong className="font-semibold text-ink">
+              {county === NATIONAL
+                ? `Minoritățile naționale: ${countWord(seated.total, 'deputat', 'deputați')} în funcție`
+                : `${countyLabel(county)}: ${countWord(seated.total, 'parlamentar', 'parlamentari')} în funcție`}
+            </strong>
+            {county === NATIONAL
+              ? ', câte unul pentru fiecare organizație a minorităților; nu reprezintă un județ, ci minoritatea lor din toată țara.'
+              : ', după fișele lor de pe cdep.ro și senat.ro.'}
+            {seated.listed < seated.total && ` ${seated.total - seated.listed} ${seated.total - seated.listed === 1 ? 'nu a' : 'nu au'} semnat încă niciun proiect analizat de noi, deci nu apar mai jos.`}
+          </>
+        ) : (
+          <>
+            <strong className="font-semibold text-ink">{countWord(list.length, 'parlamentar', 'parlamentari')}</strong>
+            {hasFilters ? ' corespund căutării' : ' au semnat proiectele urmărite'}
+          </>
+        )}
       </p>
 
       {list.length === 0 ? (
@@ -138,6 +236,7 @@ export default function MpDirectory({ mpStats, levels, withEmail = [] }: { mpSta
                   setQuery('');
                   setParty('all');
                   setRole('all');
+                  chooseCounty('');
                 }}
                 className={`${btnSecondary} min-h-11 px-5 text-sm`}
               >
@@ -172,7 +271,11 @@ export default function MpDirectory({ mpStats, levels, withEmail = [] }: { mpSta
                           {m.name}
                         </Link>
                         <PartyTag party={m.party} />
-                        <span className="text-xs text-muted">{roleLabel(m.role)}</span>
+                        <span className="text-xs text-muted">
+                          {roleLabel(m.role)}
+                          {seatOf(m)?.county && ` · ${seatOf(m)!.county}`}
+                          {seatOf(m)?.national && ` · ${seatOf(m)!.national}`}
+                        </span>
                         {emailSet.has(slugify(m.name)) && (
                           <span title="Are un e-mail oficial publicat" className="inline-flex items-center text-muted">
                             <Mail className="h-3.5 w-3.5" aria-hidden />

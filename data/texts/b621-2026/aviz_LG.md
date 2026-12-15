@@ -1,8 +1,10 @@
-# AVIZ
+## AVIZ
 
-## referitor la propunerea legislativă pentru completarea art. 1 din Legea 81/2022 privind practicile comerciale neloiale dintre întreprinderi în cadrul lanțului de aprovizionare agricol și alimentar
+referitor la propunerea legislativă pentru completarea art. 1 din Legea 81/2022 privind practicile comerciale neloiale dintre întreprinderi în cadrul lanțului de aprovizionare agricol și alimentar Biroul permanent al Senatului
 
-Analizând propunerea legislativă pentru completarea art. 1 din Legea 81/2022 privind practicile comerciale neloiale dintre întreprinderi în cadrul lanțului de aprovizionare agricol și alimentar (b621/04.11.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5473/09.11.2026 și înregistrată la Consiliul Legislativ cu nr. D943/10.11.2026,
+Biroul permanent al Senatului 702 14.12.2026
+
+Analizând propunerea legislativă pentru completarea-art. 1 din Legea 81/2022 privind practicile comerciale neloiale dintre întreprinderi în cadrul lanțului de aprovizionare agricol și alimentar (b621/04.11.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5473/09.11.2026 și înregistrată la Consiliul Legislativ cu nr. D943/10.11.2026,
 
 ## CONSILIUL LEGISLATIV
 
@@ -22,13 +24,13 @@ Totodată, potrivit instrumentului de prezentare și motivare, „Legea 81/2022 
 
 4\. Referitor la Expunerea de motive, subliniem că aceasta este redactată succint, este insuficient argumentată și nu respectă structura instrumentului de prezentare și motivare, prevăzută la art. 31 din Legea nr. 24/2000, republicată, cu modificările și completările ulterioare, documentul putând constitui cel mult „un început de instrument de motivare”¹.
 
-Potrivit normelor de tehnică legislativă indicate supra, instrumentul de prezentare și motivare trebuie să prezinte cerințele care reclamă intervenția normativă – cu referire specială la insuficientțele și neconcordanțele reglementărilor în vigoare, principiile de bază și finalitatea reglementării propuse, cu evidențierea elementelor noi – și să cuprindă secțiuni distincte privind impactul financiar asupra bugetului general consolidat, impactul asupra sistemului juridic, subliniind implicațiile asupra legislației în vigoare, consultările derulate în vederea elaborării prezentei propuneri, precum și măsurile de implementare, respectiv modificările instituționale pe care le presupune aplicarea noului act normativ.
+Potrivit normelor de tehnică legislativă indicate supra, instrumentul de prezentare și motivare trebuie să prezinte cerințele care reclamă intervenția normativă – cu referire specială la insuficiențele și neconcordanțele reglementărilor în vigoare, principiile de bază și finalitatea reglementării propuse, cu evidențierea elementelor noi – și să cuprindă secțiuni distincte privind impactul financiar asupra bugetului general consolidat, impactul asupra sistemului juridic, subliniind implicațiile asupra legislației în vigoare, consultările derulate în vederea elaborării prezentei propuneri, precum și măsurile de implementare, respectiv modificările instituționale pe care le presupune aplicarea noului act normativ.
 
 Cu privire la lipsa de fundamentare a instrumentului de prezentare și motivare, Curtea Constituțională a reținut în Decizia nr. 139/2019 că „În lipsa motivării, în sensul arătat, a legii adoptate, nu se poate cunoaște rațiunea legiuiitorului, esențială pentru înțelegerea, interpretarea și aplicarea acesteia. (...) Caracterul sumar al instrumentului de prezentare și motivare, precum și lipsa de fundamentare temeinică a actelor normative au fost sancționate de Curtea Constituțională în jurisprudența sa, în raport cu aceleași exigențe de claritate, predictibilitate a legii și securitate a raporturilor juridice impuse de art. 1 alin. (5) din Constituție, cu invocarea deopotrivă a normelor de tehnică legislativă pentru elaborarea actelor normative".
 
 ¹ A se vedea paragraful 84 din Decizia Curții Constituționale nr. 153/2020.
 
-De asemenea, prin aceeași decizie, Curtea Constituțională a statuat că „Fundamentarea temeinică a inițiativelor legislative reprezintă o exigență impusă de dispozițiile constituționale menționate, întrucât previne arbitrarul în activitatea de legiferare, asigurând că legile propuse și adoptate răspund unor nevoi sociale reale și dreptății sociale. Accesibilitatea și previzibilitatea legii sunt cerințe ale principiului securității raporturilor juridice, constituind garanții împotriva arbitrarului (...)".
+De asemenea, prin aceeași decizie, Curtea Constituțională a statuat că „Fundamentarea temeinică a inițiativelor legislative reprezintă o exigență impusă de dispozițiile constituționale menționate, întrucât previne arbitrarul în activitatea de legiferare, asigurând că legile propuse și adoptate răspund unor nevoi sociale reale și dreptății sociale. Accesibilitatea și previzibilitatea legii sunt cerințe ale principiului securității raporturilor juridice, constituind garanții împotriva arbitrarului (...)”.
 
 Totodată, din conținutul sumar al Expunerii de motive nu rezultă în ce constau particularitățile relațiilor comerciale aferente suplimentelor alimentare care ar justifica exceptarea acestora de la aplicarea normelor privind practicile comerciale neloiale.
 
@@ -56,11 +58,13 @@ Totodată, având în vedere definiția produselor agricole și alimentare prev�
 
 Pe aceleași coordonate, soluția legislativă propusă nu este predictibilă tocmai pentru că instituie o excludere generală², fără să facă distincția între suplimentele alimentare care, prin compoziția și procesarea lor, se încadrează în definiția produselor agricole și alimentare prevăzută de art. 2 pct. 1 din directivă³ și între suplimentele alimentare care nu îndeplinesc aceste condiții, dar beneficiază în prezent de protecția suplimentară instituită de legislația națională.
 
+## \* \*
+
 Ca urmare a aspectelor semnalate supra, este necesar ca propunerea legislativă să fie reconsiderată în totalitate, atât sub aspectul fundamentării și al configurării sale, prin raportare la cadrul normativ național și european incident, cât și sub aspectul delimitării sferei de aplicare a excepției propuse, astfel încât aceasta să nu genereze un tratament juridic nejustificat și să nu conducă la înlăturarea unor garanții de protecție instituite prin reglementările în vigoare.
 
-PRESEDINTE¹N
+PRESEDINTEANI
 
-Florin/ORDACHE
+Florin IORDACHE
 
 București Nr. 1011/07.12.2026
 

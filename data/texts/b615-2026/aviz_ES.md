@@ -1,22 +1,14 @@
-Cod fiscal: 10464660
-
-E-mail: ces@ces.ro
-
-www.ces.ro
-
-Membru fondator al Asociației Internaționale a Consiliilor Economice și Sociale și Instituților Similare (AICESIS) Membru al Uniunii Consiliilor Economice și Sociale și Instituților Similare Francofone (UCESIF)
+Membru fondator al Asociației Internaționale a Consiliilor Economice și Sociale și Instituțiilor Similare (AICESIS) Membru al Uniunii Consiliilor Economice și Sociale și Instituțiilor Similare Francofone (UCESIF)
 
 „Consiliul Economic și Social este organ consultativ al Parlamentului și al Guvernului în domeniile de specialitate stabilite prin legea sa organică de înființare, organizare și funcționare.” (Art. 141 din Constituția României revizuită)
 
 Nr. 7592/18.11.2026
 
-Biroul permanent al Senatului
+Biroul permanent al Senatului Bp....615\_123°mojewb2ce 2025
 
 AVIZ
 
-Bp 615 123 m5iem620e 2025
-
-## referitor la propunerea legislativă privind modificarea Legii nr.227/2015 privind Codul fiscal (b615/03.11.2026)
+referitor la propunerea legislativă privind modificarea Legii nr.227/2015 privind Codul fiscal (b615/03.11.2026) Bircul permanent al Senatului 697 14.12.2026.
 
 În temeiul art. 2 alin. (1) din Legea nr. 248/2013 privind organizarea și funcționarea Consiliului Economic și Social, republicată, cu modificările și completările ulterioare, și art. 11 lit. a) din Regulamentul de organizare și funcționare, Consiliul Economic și Social a fost sesizat cu privire la avizarea propunerii legislative privind modificarea Legii nr.227/2015 privind Codul fiscal (b615/03.11.2026).
 

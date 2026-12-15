@@ -2,9 +2,13 @@ Biroul permanent al Camerei Deputaților Inițiative legislative
 
 Nr. 821 din 02.11.2026
 
+Către BIROUL PERMANENT AL CAMEREI DEPUTATHOR Birou permanent al Senatului Bp.621/4.11.2026.
+
 În conformitate cu prevederile art. 95 și 118 din Regulamentul Camerei Deputaților, republicat, vă înaintăm alăturat spre dezbatere și adoptare, în procedură de urgență, propunerea legislativă pentru completarea art. 1 din Legea 81/2022 privind practicile comerciale neloiale dintre întreprinderi în cadrul lanțului de aprovizionare agricol și alimentar
 
-## INIȚIATORI
+INIȚIATORI
+
+Biroul permanent al Senatului 702 154.12.2026.
 
 <table>
 <tbody>

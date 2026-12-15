@@ -2,83 +2,77 @@
   "slug": "b627-2026",
   "billId": "B627/2026",
   "schema": 2,
+  "revision": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-12-01T09:15:44.794Z",
-  "inputHash": "ec7c8d4be2c5",
+  "updatedAt": "2026-12-15T10:16:58.634Z",
+  "inputHash": "39ee7e9c36b7",
   "riskScore": 5.7,
   "input": {
     "textChars": 3413,
     "memoChars": 13769,
     "baseline": {
       "file": "data/baseline/b627-2026.json",
-      "key": "85b45c88ef2cdedd",
+      "key": "ed7405c31e0ce82a",
       "articlesShown": 3,
       "truncated": false
     }
   },
-  "summary": "O intenție justificată de a reduce taxarea suplimentară la sănătate, dar redactată atât de defectuos încât modifică un articol abrogat, creează portițe de eludare și strică formula de calcul.",
+  "summary": "Un scop legitim, dar toate prevederile de fond sunt scrise defectuos și produc efecte periculoase sau inaplicabile.",
   "good": [
     {
-      "text": "Reduce povara fiscală pentru salariații care au venituri suplimentare (PFA, chirii, dividende, drepturi de autor), scutindu-i de plata unei noi contribuții la sănătate până la 120.000 lei pe an.",
-      "article": "art. I pct. 1",
-      "quote": "nu datorează contribuția de asigurări sociale de sănătate pentru veniturile prevăzute la alin. (1) lit. b)-h), cu excepția părții din baza anuală cumulată aferentă acestor venituri care depășește suma de 120.000 lei.",
+      "text": "Salariații care au și venituri mici sau medii din PFA, chirii, dividende ori investiții nu mai plătesc din nou contribuția la sănătate până la 120.000 lei pe an, evitând dubla taxare.",
+      "article": "Art. I pct. 1",
+      "quote": "persoanele fizice care, în anul fiscal, realizează venituri din salarii sau asimilate salariilor pentru care contribuția de asigurări sociale de sănătate se reține la sursă potrivit art. 168 nu datorează contribuția de asigurări sociale de sănătate",
       "weight": 2
     },
     {
-      "text": "Respectă predictibilitatea fiscală: legea se aplică abia din 1 ianuarie anul următor, nu afectează retroactiv veniturile anterioare și dă Guvernului și ANAF 60 de zile pentru norme și formular.",
-      "article": "art. II–V",
+      "text": "Noile reguli se aplică abia de la 1 ianuarie al anului următor și nu afectează veniturile vechi, oferind contribuabililor predictibilitate și autorităților 60 de zile să adapteze normele și Declarația unică.",
+      "article": "Art. II–V",
       "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului fiscal următor celui în care a fost publicată în Monitorul Oficial al României, Partea I.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Formula de calcul e necorelată: derogă doar de la regula PFA (72 salarii), nu și de la plafoanele de 6–24 salarii la chirii și dividende, riscând scutirea totală a dividendelor mari ori taxarea salariaților peste nesalariați.",
-      "article": "art. I pct. 2",
+      "text": "Salariații cu PFA, chirii sau dividende mari riscă fie să plătească CASS fără plafon și mai mult decât nesalariații, fie să nu plătească nimic pe dividende oricât de mari, deoarece formula nu se corelează cu plafoanele actuale.",
+      "article": "Art. I pct. 2",
       "quote": "Baza anuală cumulată prevăzută la alin. (1^1) se determină prin însumarea bazelor de calcul stabilite, potrivit legii, pentru veniturile prevăzute la art. 155 alin. (1) lit. b)-h), din una sau mai multe surse și/sau categorii de venituri.",
-      "lawQuote": "nivelul de 24 de salarii minime brute pe țară, în cazul veniturilor realizate cel puțin egale cu 24 de salarii minime brute pe țară",
+      "lawQuote": "c) nivelul de 24 de salarii minime brute pe țară, în cazul veniturilor realizate cel puțin egale cu 24 de salarii minime brute pe țară",
       "weight": 3
     },
     {
-      "text": "Modifică un articol care nu mai există: introduce alin. (5^1) la art. 175 din Codul fiscal, deși art. 175 a fost abrogat integral în 2018, lăsând fără temei legal regula despre Declarația unică.",
-      "article": "art. I pct. 3",
-      "quote": "La articolul 175, după alineatul (5) se introduce un nou alineat, alin. (5^1), cu următorul cuprins:",
-      "lawQuote": "Articolul 175 din Sectiunea a 6-a, Capitolul III, Titlul V a fost abrogat de Punctul 84, Articolul I din ORDONANȚA DE URGENȚĂ nr. 79 din 8 noiembrie 2017",
+      "text": "Oricine are PFA, chirii ori dividende poate ocoli plata CASS cu un contract de muncă simbolic de câteva zile, deoarece legea nu cere un salariu minim sau o durată minimă, păgubind bugetul sănătății și contribuabilii fără salariu.",
+      "article": "Art. I pct. 1",
+      "quote": "Prin excepție de la alin. (1) lit. b)-h), persoanele fizice care, în anul fiscal, realizează venituri din salarii sau asimilate salariilor pentru care contribuția de asigurări sociale de sănătate se reține la sursă potrivit art. 168",
       "weight": 3
     },
     {
-      "text": "Creează o portiță de evitare a taxelor: orice salariu mic sau un contract pe câteva zile declanșează scutirea de 120.000 lei, neexistând o durată minimă sau un prag minim de contribuție plătită.",
-      "article": "art. I pct. 1",
-      "quote": "persoanele fizice care, în anul fiscal, realizează venituri din salarii sau asimilate salariilor pentru care contribuția de asigurări sociale de sănătate se reține la sursă potrivit art. 168",
-      "weight": 3
-    },
-    {
-      "text": "Nu estimează câți bani pierde sistemul de sănătate și nu indică sursa de acoperire: proiectul reduce veniturile FNUASS, invocând doar vag un „impact dinamic” fără nicio cifră.",
-      "article": "întregul proiect",
+      "text": "Toți asigurații din sistemul public de sănătate pot fi afectați de scăderea finanțării, deoarece proiectul reduce încasările la fondul de sănătate fără nicio estimare în bani și fără să indice de unde acoperă gaura bugetară.",
+      "article": "Art. I pct. 1–2",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Discriminează între oamenii deja asigurați la sănătate: scutirea de 120.000 lei vizează doar salariații, excluzând PFA-urile, pensionarii sau părinții în concediu de creștere a copilului care plătesc deja CASS.",
-      "article": "art. I pct. 1",
-      "quote": "Prin excepție de la alin. (1) lit. b)-h), persoanele fizice care, în anul fiscal, realizează venituri din salarii sau asimilate salariilor pentru care contribuția de asigurări sociale de sănătate se reține la sursă",
-      "lawQuote": "au realizat venituri din cele prevăzute la art. 155 alin. (1) lit. b), din una sau mai multe surse, datorează contribuția de asigurări sociale de sănătate la o bază anuală de calcul",
+      "text": "Contribuabilii și ANAF rămân fără o regulă legală valabilă pentru Declarația unică, deoarece proiectul adaugă un alineat nou la articolul 175 din Codul fiscal, articol abrogat complet încă din 1 ianuarie 2018.",
+      "article": "Art. I pct. 3",
+      "quote": "La articolul 175, după alineatul (5) se introduce un nou alineat, alin. (5^1), cu următorul cuprins:",
+      "lawQuote": "Articolul 175 din Sectiunea a 6-a, Capitolul III, Titlul V a fost abrogat de Punctul 84, Articolul I din ORDONANȚA DE URGENȚĂ nr. 79 din 8 noiembrie 2017",
       "weight": 2
     },
     {
-      "text": "Pragul de 120.000 lei este o sumă fixă, ruptă de plafoanele în salarii minime din art. 170 (6, 12, 24 și 72 salarii), așa că se erodează prin inflație și produce efecte imprevizibile când crește salariul minim.",
-      "article": "art. I pct. 1–2",
-      "quote": "baza anuală de calcul al contribuției de asigurări sociale de sănătate o reprezintă numai partea din baza anuală cumulată aferentă veniturilor prevăzute la art. 155 alin. (1) lit. b)-h) care depășește suma de 120.000 lei.",
+      "text": "Pragul de scutire este stabilit ca sumă fixă de 120.000 lei, nu în salarii minime ca celelalte plafoane din Codul fiscal, astfel încât inflația îi va eroda treptat valoarea reală.",
+      "article": "Art. I pct. 1–2",
+      "quote": "cu excepția părții din baza anuală cumulată aferentă acestor venituri care depășește suma de 120.000 lei.",
       "lawQuote": "care nu poate fi mai mare decât cea corespunzătoare unei baze anuale de calcul egale cu nivelul de 72 de salarii minime brute pe țară.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 7,
-    "verified": 7,
-    "lawChecked": 4,
-    "lawVerified": 4
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
   }
 }

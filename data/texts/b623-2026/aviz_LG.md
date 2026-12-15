@@ -1,6 +1,10 @@
 ## AVIZ
 
-# referitor la propunerea legislativă pentru modificarea și completarea Legii nr. 331/2024 privind Codul silvic, precum și pentru modificarea art. 12 din Legea energiei electrice și a gazelor naturale nr. 123/2012
+# referitor la propunerea legislativă pentru modificarea și completarea Legii nr. 331/2024 privind Codul silvic,
+
+Biroul permanent al Senatului precum și pentru modificarea art. 12 din Legea energiei electrice și a gazelor naturale nr. 123/2012
+
+703.14.12.2026
 
 Analizând propunerea legislativă pentru modificarea și completarea Legii nr. 331/2024 privind Codul silvic, precum și pentru modificarea art. 12 din Legea energiei electrice și a gazelor naturale nr. 123/2012 (b623/05.11.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5473/09.11.2026 și înregistrată la Consiliul Legislativ cu nr. D944/10.11.2026,
 
@@ -40,7 +44,7 @@ Totodată, pentru claritatea și predictibilitatea normei, este necesară detali
 
 De asemenea, pentru precizia normei, dat fiind faptul că, potrivit alin. (3) se intenționează reglementarea ipotezei realizării lucrărilor de exploatare a vegetației forestiere din zonele de siguranță și protecție a rețelelor electrice de către persoane „fără atestare, fără autorizație de exploatare și fără marcarea prealabilă a arborilor”, recomandăm detalierea categoriilor de lucrări vizate.
 
-¹ „Modificarea sau completarea unui act normativ este admisă numai dacă nu se afectează concepția generală ori caracterul unitar al acelui act”.
+¹ „Modificarea sau completarea unui act normativ este admisă numai dacă nu se afectează conceptția generală ori caracterul unitar al acelui act”.
 
 În plus, pentru clarificarea intenției de reglementare, în cazul în care sunt vizate atât „zona de protecție” cât și „zona de siguranță”, reamintim că, potrivit art. 3 pct. 126 din Legea energiei electrice și a gazelor naturale nr. 123/2012, cu modificările și completările ulterioare, „zonă de siguranță - zona adiacentă capacităților energetice, extinsă în spațiu, în care se instituie restricții și interdicții în scopul asigurării funcționării normale și pentru evitarea punerii în pericol a persoanelor, bunurilor și mediului; zona de siguranță cuprinde și zona de protecție”.
 

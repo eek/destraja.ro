@@ -1,10 +1,11 @@
 {
   "slug": "plx-646-2026",
-  "billId": "PL 646/2026",
-  "updatedAt": "2026-11-30T22:49:15.175Z",
+  "billId": "PL-x 646/2026",
+  "updatedAt": "2026-12-15T09:27:58.829Z",
   "plan": [
     "initiator",
-    "senat"
+    "senat",
+    "camera"
   ],
   "versions": [
     {
@@ -35,6 +36,23 @@
       "summaryTlDr": "Este o lege mică, utilă și favorabilă consumatorilor, cu un cost redus de implementare. Problema principală e de redactare: operatorii independenți de ATM-uri, cei mai expuși criticii, ar putea scăpa de obligație și de amendă.",
       "scores": {
         "agy": 3,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "camera",
+      "label": "Forma adoptată de Cameră",
+      "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl646_cd646_26.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2.3,
+      "riskLevel": "green",
+      "plainTitle": "La orice bancomat poți scrie exact suma pe care vrei s-o scoți, chiar dacă nu e al băncii tale",
+      "summaryTlDr": "Lege mică și utilă pentru oricine scoate bani de la bancomat: nu mai ești forțat să alegi doar din sumele afișate de ATM-ul altei bănci. Problema e de redactare: operatorii independenți de ATM, adică exact cei la care problema apare cel mai des, pot scăpa de obligație și de amendă.",
+      "scores": {
+        "agy": 2,
         "claude": 2,
         "codex": 3
       },
@@ -187,6 +205,129 @@
         "prompt": 4
       },
       "updatedAt": "2026-11-26T19:46:42.998Z"
+    },
+    {
+      "from": "senat",
+      "to": "camera",
+      "direction": "mai_putin_riscant",
+      "headline": "Camera adaugă „fără alte comisioane” la suma personalizată scoasă de la ATM, dar formularea e ambiguă",
+      "summary": "Acum legea spune că opțiunea de a introduce suma exactă la ATM vine „fără alte comisioane”, ceea ce pare să oprească taxe în plus pentru ea, deși textul e neclar. În rest sunt mai ales precizări: limitele tehnice privesc doar alin. (1), iar intrarea în vigoare e fixată la 120 de zile.",
+      "changes": [
+        {
+          "title": "Fără alte comisioane pentru suma personalizată",
+          "text": "La art. 221¹ alin. (2) s-a adăugat „și fără alte comisioane”. Pare să interzică un comision în plus pentru suma aleasă liber, dar nu e clar dacă interzice taxe noi sau doar le păstrează pe cele existente.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 221¹ alin. (2)",
+          "before": "fără a aduce atingere comisioanelor, operațiunilor de conversie valutară și limitelor contractuale aplicabile potrivit contractului-cadru.",
+          "after": "fără a aduce atingere comisioanelor, operațiunilor de conversie valutară și limitelor contractuale aplicabile potrivit contractului-cadru și fără alte comisioane.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Limitele tehnice privesc doar obligația de bază",
+          "text": "La art. 221¹ alin. (4), limitele de disponibil, bancnote, tehnice și de securitate se aplică acum doar dispozițiilor alin. (1), nu întregului articol. Este o precizare de redactare.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 221¹ alin. (4)",
+          "before": "(4) Dispozițiile prezentului articol se aplică în limitele disponibilului existent în automatul bancar",
+          "after": "(4) Dispozițiile prevăzute la alin. (1) se aplică în limitele disponibilului existent în automatul bancar",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Data intrării în vigoare, formulată clar",
+          "text": "La art. II, „în termen de 120 de zile” a devenit „la 120 de zile”. Data de la care se aplică legea este acum fixă, nu un interval.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. II",
+          "before": "Prezenta lege intră în vigoare în termen de 120 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+          "after": "Prezenta lege intră în vigoare la 120 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Operatorii independenți de ATM, excluși prin art. 4, pot scăpa de amendă",
+            "major": true,
+            "article": "art. 230"
+          },
+          {
+            "text": "Textul amestecă operatorul ATM cu emitentul cardului; nu e clar cine e obligat",
+            "major": true,
+            "article": "art. 221¹ alin. (1)"
+          },
+          {
+            "text": "„Fără alte comisioane” e ambiguu și va fi disputat la constatarea contravenției",
+            "major": true,
+            "article": "art. 221¹ alin. (2)"
+          },
+          {
+            "text": "Cardurile emise de bănci străine fără activitate în România par neprotejate",
+            "major": true,
+            "article": "art. 221¹ alin. (2)"
+          },
+          {
+            "text": "Amenda se aplică doar dacă sunt afectate interesele consumatorilor",
+            "major": true,
+            "article": "art. 230"
+          },
+          {
+            "text": "Nu se spune cine verifică limitele tehnice și nici obligația de a le justifica",
+            "major": false,
+            "article": "art. 221¹ alin. (4)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Utilizatorii pot introduce la ATM suma exactă dorită, nu doar valori prestabilite",
+            "major": true,
+            "article": "art. 221¹ alin. (1)"
+          },
+          {
+            "text": "Retragerea rapidă rămâne, dar nu poate înlocui opțiunea de sumă personalizată",
+            "major": true,
+            "article": "art. 221¹ alin. (3)"
+          },
+          {
+            "text": "Dreptul se aplică indiferent de schema de card sau moneda retragerii",
+            "major": true,
+            "article": "art. 221¹ alin. (2)"
+          },
+          {
+            "text": "Încălcarea obligației se sancționează cu amendă de 50.000–100.000 lei",
+            "major": true,
+            "article": "art. 230"
+          },
+          {
+            "text": "Limitele tehnice trebuie să fie obiective, proporționale și nediscriminatorii",
+            "major": false,
+            "article": "art. 221¹ alin. (4)"
+          },
+          {
+            "text": "Intrarea în vigoare la o dată clară: 120 de zile de la publicare",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 7,
+        "removed": 7,
+        "same": 0.5
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "03de7cf6b090e060",
+        "b": "acf8761e2f26109e",
+        "findings": "91fcb98c7463917b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-15T09:27:58.828Z"
     }
   ]
 }

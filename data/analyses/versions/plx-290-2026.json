@@ -1,10 +1,11 @@
 {
   "slug": "plx-290-2026",
   "billId": "PL-x 290/2026",
-  "updatedAt": "2026-11-30T23:09:26.175Z",
+  "updatedAt": "2026-12-15T09:24:39.467Z",
   "plan": [
     "initiator",
-    "senat"
+    "senat",
+    "camera"
   ],
   "versions": [
     {
@@ -37,6 +38,23 @@
         "agy": 2,
         "claude": 2,
         "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "camera",
+      "label": "Forma adoptată de Cameră",
+      "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl290_cd290_26_(1).pdf",
+      "source": "cdep.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Bursa și firmele de brokeraj se aliniază la noile reguli UE: date publicate centralizat (ESAP) și ajustări tehnice MiFID",
+      "summaryTlDr": "Lege tehnică de transpunere, în mare parte benignă și deja întârziată: nu ia nimănui bani, drepturi sau locuri de muncă și nu creează taxe noi. Singurele puncte care merită atenție sunt relaxarea controlată a interdicției opțiunilor binare pentru investitorii de retail și câteva trimiteri interne neclare între A.S.F. și B.N.R.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 4
       },
       "method": "whole-text-v1",
       "agyModel": "gemini-4-neon-high"
@@ -136,6 +154,110 @@
         "prompt": 4
       },
       "updatedAt": "2026-11-26T19:59:18.035Z"
+    },
+    {
+      "from": "senat",
+      "to": "camera",
+      "direction": "la_fel",
+      "headline": "Camera a adus doar corecturi de redactare și tipografice, fără nicio schimbare de fond",
+      "summary": "Față de forma adoptată de Senat, Camera a corectat doar greșeli de scriere, diacritice, spațieri și formulări. Regulile despre opțiunile binare, rapoartele de execuție, licențe și ESAP au rămas exact aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Opțiunile binare pot fi vândute din nou investitorilor de retail, cu excepții",
+            "major": true,
+            "article": "art. 104 alin. (1¹)"
+          },
+          {
+            "text": "Se abrogă rapoartele publice anuale privind calitatea execuției ordinelor",
+            "major": true,
+            "article": "art. 92 alin. (2)-(3)"
+          },
+          {
+            "text": "S.S.I.F. nu mai publică clasamentul top-5 al locurilor de executare",
+            "major": true,
+            "article": "art. 94 alin. (1)"
+          },
+          {
+            "text": "Firmele și emitenții trebuie să trimită date la A.S.F., cu metadate și LEI",
+            "major": true,
+            "article": "art. 243¹"
+          },
+          {
+            "text": "Au rămas greșeli de scriere: „tranzaționare”, „metadata”, „definitiei”, „va următorul cuprins”",
+            "major": false,
+            "article": "art. 140 alin. (1¹), art. 161 alin. (1), art. 243⁴"
+          }
+        ],
+        "good": [
+          {
+            "text": "Accesul electronic direct nu mai obligă, singur, la autorizare ca firmă de investiții",
+            "major": true,
+            "article": "art. 6 alin. (1) lit. d) pct. 2"
+          },
+          {
+            "text": "Entitățile nefinanciare sunt exceptate și pentru tranzacțiile de gestiune a lichidităților",
+            "major": true,
+            "article": "art. 6 alin. (1) lit. d) pct. 2"
+          },
+          {
+            "text": "O piață reglementată trebuie să aibă cel puțin 3 membri activi reali",
+            "major": true,
+            "article": "art. 137 alin. (1) lit. f²)"
+          },
+          {
+            "text": "Încălcarea obligațiilor MiFIR, inclusiv art. 39a, este sancționată contravențional",
+            "major": true,
+            "article": "art. 261 alin. (1) lit. b)"
+          },
+          {
+            "text": "Clientul este informat unde i s-a executat ordinul",
+            "major": false,
+            "article": "art. 92 alin. (1)"
+          },
+          {
+            "text": "A.S.F. poate interveni dacă bursa nu oprește tranzacționarea la variații bruște",
+            "major": false,
+            "article": "art. 140 alin. (1²)"
+          },
+          {
+            "text": "Bursele publică regulile de întrerupere a tranzacționării pe site",
+            "major": false,
+            "article": "art. 140 alin. (1¹)"
+          },
+          {
+            "text": "Locurile de tranzacționare trebuie să respecte standarde de calitate a datelor",
+            "major": false,
+            "article": "art. 105 alin. (2¹), art. 137 alin. (1) lit. f¹)"
+          },
+          {
+            "text": "A.S.F. păstrează informațiile publicate pe site cel puțin 5 ani",
+            "major": false,
+            "article": "art. 253 alin. (7¹)"
+          },
+          {
+            "text": "Obligațiile ESAP intră în vigoare abia în 2030, cu timp de pregătire",
+            "major": false,
+            "article": "art. II lit. a)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 16,
+        "removed": 15,
+        "same": 0.89
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "32f1ab76ca51465f",
+        "b": "70a7f2d8a62a5ea9",
+        "findings": "fdeed1fce6b061b9",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-15T09:24:39.467Z"
     }
   ]
 }

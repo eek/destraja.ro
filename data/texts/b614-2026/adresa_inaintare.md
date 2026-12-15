@@ -1,3 +1,5 @@
+Biroul permanent al Senatului 696....14.12.2026.
+
 # Parlamentul României Camera Deputaților .
 
 ## Grupul Parlamentar al Partidului Național Liberal
@@ -10,7 +12,7 @@ E-mail: pnl@cdep.ro
 
 Către,
 
-Biroul permanent al Camerei-Deputaților Inițiative legislative
+Biroul permanent al Camerei Deputaților Inițiative legislative
 
 Nr. 812 din 28.10.2026
 

@@ -1,0 +1,243 @@
+{
+  "slug": "plx-793-2026",
+  "billId": "PL-x 793/2026",
+  "updatedAt": "2026-12-15T09:34:34.802Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L594FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "15 euro pe familia de albine pentru apicultori, într-o lege care expiră înainte să poată fi aplicată",
+      "summaryTlDr": "Ideea e benignă și utilă: apicultorii ar primi 15 euro pentru fiecare familie de albine. Însă condiția de a dovedi vânzarea a minimum 6 kg miere/familie/an îi poate exclude pe micii apicultori și pe cei loviți de secetă. Termenul-limită de 31.12.2026 face schema practic moartă la naștere, iar textul e plin de trimiteri greșite și contradicții.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/90/3/se911.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Apicultorii primesc 15 euro pentru fiecare familie de albine, o singură dată",
+      "summaryTlDr": "Este o lege de sprijin favorabilă apicultorilor: aproximativ 2,2 milioane de familii de albine pot primi câte 15 euro, adică în total circa 33,4 milioane euro. Riscurile țin de redactare și de calendar: ajutorul e numit „pentru anul 2026”, dar se plătește din bugetul pe 2027, unele documente cerute pot bloca firmele, iar textul abrogă fără explicații Legea nr. 101/2026 privind ajutorul de stat pentru apicultori.",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_riscant",
+      "headline": "Dispare condiția de 6 kg miere vândută, dar ajutorul se dă o singură dată și se abrogă Legea 101/2026",
+      "summary": "Acum nu mai trebuie dovedită vânzarea de miere, iar termenul de cerere crește la 20 de zile lucrătoare. În schimb, ajutorul se dă o singură dată, nu 3 ani, bugetul e plafonat cu reducere pentru toți, apar restituiri cu penalități, iar Legea 101/2026 se abrogă fără tranziție.",
+      "changes": [
+        {
+          "title": "Nu mai trebuie dovedită vânzarea a 6 kg miere",
+          "text": "Inițial, cine nu dovedea livrarea spre comercializare a 6 kg miere/familie/an pierdea ajutorul. Condiția a fost scoasă din art. 4, deci micii apicultori și cei loviți de secetă nu mai sunt excluși.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 4",
+          "before": "e) să facă dovada livrării spre comercializare a minimum 6 kg miere/familie/an.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Ajutorul se dă o singură dată, nu 3 ani",
+          "text": "Inițial, art. 6 prevedea acordarea pe 3 ani, o dată pe an. Acum ajutorul se dă o singură dată, pentru 2026. Toți apicultorii pierd plățile din anii următori.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 6",
+          "before": "Ajutorul de stat instituit prin prezenta Schemă se acordă pe o perioadă de 3 ani, pentru familiile de albine și o singură dată pe an",
+          "after": "Art.6.- Ajutorul de minimis instituit prin prezenta lege se acordă o singură dată pentru anul 2026.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Se abrogă Legea 101/2026 pentru apicultori",
+          "text": "Art. 13 abrogă Legea nr. 101/2026 la publicare, fără normă tranzitorie. Pot fi afectați apicultorii cu cereri depuse sau sume datorate în baza ei.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 13",
+          "before": null,
+          "after": "La data publicării prezentei legi în Monitorul Oficial al României, Partea I, Legea nr.101/2026 privind instituirea unei scheme de ajutor de stat pentru apicultori se abrogă.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Buget plafonat, cu reducere pentru toți",
+          "text": "Schema are acum un plafon de 33.362.535 euro, din bugetul pe 2027. Dacă cererile îl depășesc, MADR aplică un coeficient de reducere (art. 11 alin. 4), iar fiecare apicultor poate primi mai puțin de 15 euro/familie.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 8",
+          "before": "Art. 8. Fondurile necesare schemei instituită prin prezenta lege se asigură de la bugetul de stat, prin bugetul Ministerului Agriculturii și Dezvoltării Rurale.",
+          "after": "Valoarea totală maximă a schemei de ajutor de minimis pentru apicultori este echivalentul sumei de 33.362.535 euro și se asigură din bugetul pe anul 2027",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Restituire cu dobânzi și penalități",
+          "text": "Art. 12 este nou. La orice nerespectare a legii, beneficiarii returnează ajutorul, cu dobânzi și penalități de la data încasării. Recuperarea se face prin titlu executoriu, cu ajutorul ANAF.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 12",
+          "before": null,
+          "after": "beneficiarii schemei de ajutor de minimis sunt obligați la restituirea contravalorii sprijinului financiar, la care se adaugă dobânzi și penalități de întârziere de la data încasării acestuia",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Permis de producător cerut la dosar",
+          "text": "Art. 10 alin. (4) cere tuturor beneficiarilor o copie a permisului de producător. Firmele și unele PFA nu îl pot obține și pot fi respinse, deși sunt eligibile.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 10 alin. (4)",
+          "before": null,
+          "after": "c) copie a permisului de producător, în cazul beneficiarilor prevăzuți la art.3 lit.e);",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Cine a pornit stupina în 2026 nu primește nimic",
+            "major": true,
+            "article": "art. 3 lit. e), art. 4 lit. a)"
+          },
+          {
+            "text": "Permisul de producător e cerut tuturor, inclusiv firmelor care nu îl pot obține",
+            "major": true,
+            "article": "art. 10 alin. (4) lit. c)"
+          },
+          {
+            "text": "Abrogarea Legii 101/2026 nu are nicio normă tranzitorie",
+            "major": true,
+            "article": "art. 13"
+          },
+          {
+            "text": "Ajutorul e pentru 2026, dar banii vin din bugetul 2027, încă neadoptat",
+            "major": true,
+            "article": "art. 2, art. 8"
+          },
+          {
+            "text": "Coeficientul de reducere poate micșora ajutorul tuturor beneficiarilor",
+            "major": true,
+            "article": "art. 11 alin. (4)"
+          },
+          {
+            "text": "Orice nerespectare a legii duce la restituire cu dobânzi și penalități",
+            "major": true,
+            "article": "art. 12"
+          },
+          {
+            "text": "Cererea se depune la DAJ, dar și la APIA: neclar unde",
+            "major": false,
+            "article": "art. 10 alin. (1)-(2)"
+          },
+          {
+            "text": "Termenul de 20 zile lucrătoare va depăși probabil 31.12.2026",
+            "major": false,
+            "article": "art. 10 alin. (1)"
+          },
+          {
+            "text": "Art. 8 alin. (1) este trunchiat la capitolul bugetar 83.10",
+            "major": false,
+            "article": "art. 8 alin. (1)"
+          },
+          {
+            "text": "Trimiteri greșite: art. 9 alin. (14), alin. (3) în art. 11, art. 5 în cerere",
+            "major": false,
+            "article": "art. 3 lit. f), art. 11 alin. (5)"
+          },
+          {
+            "text": "Certificatul ONRC e cerut fără precizarea „după caz”",
+            "major": false,
+            "article": "art. 10 alin. (4) lit. d)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Nu mai trebuie dovedită vânzarea a 6 kg miere/familie",
+            "major": true,
+            "article": "art. 4"
+          },
+          {
+            "text": "Eligibili explicit: persoane fizice, PFA, II, IF și persoane juridice",
+            "major": true,
+            "article": "art. 3 lit. e)"
+          },
+          {
+            "text": "Sumele primite nu pot fi poprite în executare silită",
+            "major": true,
+            "article": "art. 5 alin. (1)"
+          },
+          {
+            "text": "Termen de cerere mărit de la 10 zile la 20 zile lucrătoare",
+            "major": false,
+            "article": "art. 10 alin. (1)"
+          },
+          {
+            "text": "Cererea se poate trimite electronic, prin poștă sau prin curier",
+            "major": false,
+            "article": "art. 10 alin. (6)"
+          },
+          {
+            "text": "O singură cerere pentru stupinele aflate în mai multe județe",
+            "major": false,
+            "article": "art. 10 alin. (5)"
+          },
+          {
+            "text": "Lista documentelor cerute este fixată clar în lege",
+            "major": false,
+            "article": "art. 10 alin. (4)"
+          },
+          {
+            "text": "Cursul de schimb BNR este fixat la intrarea în vigoare",
+            "major": false,
+            "article": "art. 8 alin. (2)"
+          },
+          {
+            "text": "Actele DAJ pot fi contestate, cu procedură prealabilă de 30 de zile",
+            "major": false,
+            "article": "art. 12 alin. (4)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 95,
+        "removed": 58,
+        "same": 0.35
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "c1c4c17f46a382b6",
+        "b": "2c534de3671159c7",
+        "findings": "dddf9aa27a893122",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-15T09:34:34.802Z"
+    }
+  ]
+}

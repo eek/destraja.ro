@@ -46,10 +46,6 @@ Acest propuneri legislative se supun spre dezbatere și adoptare Senatului ca pr
 
 Cu considerație,
 
-PREȘEDINTELE SENATULUI
-
-MIRCEAABRUDEAN
-
 # PARLAMENTUL ROMÂNIEI
 
 # SENAT
@@ -94,7 +90,7 @@ Cu considerație,
 
 SECRETAR GENERAL
 
-## MARIO-OVIDIU OPREA
+MARIO-OVIDIU OPREA
 
 # PARLAMENTUL ROMÂNIEI
 
@@ -140,7 +136,7 @@ Cu considerație,
 
 SECRETAR GENERAL
 
-## MARIO-OVIDIU OPREA
+MARIO-OVIDIU OPREA
 
 # PARLAMENTUL ROMÂNIEI
 
@@ -184,6 +180,8 @@ Cu considerație,
 
 SECRETAR GENERAL
 
+d###
+
 MARIO-OVIDIU OPREA
 
 # PARLAMENTUL ROMÂNIEI
@@ -200,7 +198,7 @@ Secretar General
 
 În temeiul prevederilor art.401 alin.(1) lit.(c) și (f) din Ordonanța de urgență a Guvernului nr.57/2019 privind Codul administrativ, cu modificările și completările ulterioare, și ca urmare a hotărârii Biroului permanent al Senatului din ședința din data de 2 noiembrie 2026, vă transmitem, alăturat, următoarea propunere legislativă:
 
-\- Propunere legislativă pentru modificarea unor dispoziții din Legea nr.161/2003 privind unele măsuri pentru asigurarea transparenței în exercitarea demnităților publice, a funcțiilor publice și în mediul de afaceri, prevenirea și sancționarea corruptiei (b604/28.10.2026)
+\- Propunere legislativă pentru modificarea unor dispoziții din Legea nr.161/2003 privind unele măsuri pentru asigurarea transparenței în exercitarea demnităților publice, a funcțiilor publice și în mediul de afaceri, prevenirea și sancționarea corupției (b604/28.10.2026)
 
 În ședința din data de 2 noiembrie 2026, Biroul permanent al Senatului a hotărât transmiterea punctului de vedere al Agenției Naționale a Funcționarilor Publici în termen de 30 zile de la data solicitării.
 
@@ -210,4 +208,4 @@ Cu considerație,
 
 SECRETAR GENERAL
 
-## MARIO-OVIDIU OPREA
+MARIO-OVIDIU OPREA

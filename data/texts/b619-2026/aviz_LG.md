@@ -6,13 +6,15 @@ Analizând propunerea legislativă pentru completarea Legii nr. 196/2018 privind
 
 ## CONSILIUL LEGISLATIV
 
+Biroul permanent al Senatului 700....14.12.2026
+
 În temeiul art. 2 alin. (1) lit. a) din Legea nr. 73/1993, republicată, și al art. 29 alin. (3) din Regulamentul de organizare și funcționare a Consiliului Legislativ,
 
 Avizează favorabil propunerea legislativă, cu următoarele observații și propuneri:
 
 1\. Propunerea legislativă are ca obiect de reglementare completarea Legii nr. 196/2018 privind înființarea, organizarea și funcționarea asociațiilor de proprietari și administrarea condominiilor, cu modificările și completările ulterioare, precum și modificarea art. 299 din Legea nr. 169/2026 privind Codul amenajării teritoriului, urbanismului și construcțiilor.
 
-Potrivit Expunerii de motive, „Cadrul juridic existent permite asociațiilor de proprietari să adopte hotărâri privind modernizarea, repararea, reabilitarea și creșterea eficienței energetice a condominiului. (...) Cu toate acestea, cadrul general privind modernizarea condominiului nu reglementează distinct toate aspectele specifice instalării și exploatații unor sisteme fotovoltaice pe părțile comune. Sunt necesare reguli explicite cu privire la conținutul hotărârii adunării generale, identificarea suprafeței ocupate, stabilirea surselor de finanțare, repartizarea costurilor, întreținerea instalației, valorificarea energiei excedentare și evidențierea transparentă a beneficiilor economice obținute".
+Potrivit Expunerii de motive, „Cadrul juridic existent permite asociațiilor de proprietari să adopte hotărâri privind modernizarea, repararea, reabilitarea și creșterea eficienței energetice a condominiului. (...) Cu toate acestea, cadrul general privind modernizarea condominiului nu reglementează distinct toate aspectele specifice instalării și exploatării unor sisteme fotovoltaice pe părțile comune. Sunt necesare reguli explicite cu privire la conținutul hotărârii adunării generale, identificarea suprafeței ocupate, stabilirea surselor de finanțare, repartizarea costurilor, întreținerea instalației, valorificarea energiei excedentare și evidențierea transparentă a beneficiilor economice obținute".
 
 2\. Propunerea legislativă face parte din categoria legilor ordinare, prima Cameră sesizată fiind Senatul, în conformitate cu dispozițiile art.75 alin. (1) din Constituția României, republicată.
 
@@ -38,9 +40,9 @@ Totodată, la alin. (4) textul este imprecis, deoarece preconizează restituirea
 
 6\. La art. II, în acord cu uzanțele de redactare a actelor normative, sintagma „alineatul (2) litera a), punctul 13” va figura ulterior sintagmei „10 august 2026”.
 
-PRESEFINING (\*)
+PRESEDIN\*
 
-Florin/ORDACHE
+Florin/KORDACHE
 
 București
 

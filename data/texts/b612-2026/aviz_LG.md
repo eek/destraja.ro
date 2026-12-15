@@ -1,6 +1,4 @@
-# AVIZ
-
-referitor la propunerea legislativă pentru modificarea art. 82¹ din Legea nr. 161/2003 privind unele măsuri pentru asigurarea transparenței în exercitarea demnităților publice, a funcțiilor publice și în mediul de afaceri, prevenirea și sancționarea corupției
+referitor la propunerea legislativă pentru modificarea art. 82¹ din Legea nr. 161/2003 privind unele măsuri pentru asigurarea transparenței în exercitarea demnităților publice, a funcțiilor publice și în mediul de afaceri, prevenirea și sancționarea corruptiei
 
 Analizând propunerea legislativă pentru modificarea art. 82¹ din Legea nr. 161/2003 privind unele măsuri pentru asigurarea transparenței în exercitarea demnităților publice, a funcțiilor publice și în mediul de afaceri, prevenirea și sancționarea corupției (b612/02.11.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5473/09.11.2026 și înregistrată la Consiliul Legislativ cu nr. D934/10.11.2026,
 
@@ -10,7 +8,7 @@ Analizând propunerea legislativă pentru modificarea art. 82¹ din Legea nr. 16
 
 Avizează negativ propunerea legislativă, pentru următoarele considerente:
 
-1\. Prezenta propunere legislativă are ca obiect de reglementare modificarea art. 82¹ din Legea nr. 161/2003 privind unele măsuri pentru asigurarea transparenței în exercitarea demnităților publice, a funcțiilor publice și în mediul de afaceri, prevenirea și sancționarea corupției, cu modificările și completările ulterioare.
+1\. Prezenta propunere legislativă are ca obiect de reglementare modificarea art. 82¹ din Legea nr. 161/2003 privind unele măsuri pentru asigurarea transparente în exercitarea demnităților publice, a funcțiilor publice și în mediul de afaceri, prevenirea și sancționarea corupției, cu modificările și completările ulterioare.
 
 Potrivit Expunerii de motive, obiectivele proiectului sunt: reintroducerea limitărilor aplicabile parlamentarilor-avocați anterior adoptării Legii nr. 180/2026; protejarea independenței și prestigiului mandatului de parlamentar; delimitarea clară între exercitarea demnității publice și promovarea intereselor private ale unor clienți; reglementarea expresă a interdicției de a acorda consultanță, asistență sau reprezentare împotriva statului și a entităților publice.
 
@@ -36,12 +34,16 @@ Față de acest aspect, relevăm că, prin modificarea actului normativ de bază
 
 De asemenea, și literatura de specialitate² s-a pronunțat, arătând că: „Fără a contesta sub nicio formă posibilitatea și utilitatea modificării actelor normative, atunci când noile realități social-politice și economice o cer, trebuie subliniat însă că spiritul de prudență în adoptarea unor astfel de intervenții legislative impune ca acestea să fie mai puțin numeroase, astfel încât norma de drept să fie cât mai constantă și pe cale de consecință mai bine cunoscută de cetățeni, fiind și mai ușor de aplicat în practică. (...) Din păcate, de multe ori modificările sau chiar abrogările intervin la foarte scurt timp după adoptarea actelor normative inițiale, chiar în cursul aceluiași an și, uneori, în cursul aceleiași luni”.
 
+## \\[|\*\\ast\\ast|\\]
+
 Față de cele de mai sus, propunerea legislativă nu poate fi adoptată.
 
-PRESEDINTE
+PREȘEDINTE
 
 Florin/ORDAGE
 
-București Nr. 1005/07.12.2026
+București
+
+Nr. 1005/07.12.2026
 
 ² S. Popescu ș.a. – „Aspecte practice de tehnică și evidență legislativă”, Editura „Monitorul Oficial”, București, 2008, p.12.

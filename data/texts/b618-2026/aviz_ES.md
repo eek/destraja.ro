@@ -2,21 +2,25 @@ Cod fiscal: 10464660
 
 E-mail: ces@ces.ro
 
-www.ces.ro
-
 Membru fondator al Asociației Internaționale a Consiliilor Economice și Sociale și Instituțiilor Similare (AICESIS) Membru al Uniunii Consiliilor Economice și Sociale și Instituțiilor Similare Francofone (UCESIF)
 
-„Consiliul Economic și Social este organ consultativ al Parlamentului și al Guvernului în domeniile de specialitate stabilite prin legea sa organică de înfiunțare, organizare și funcționare.” (Art. 141 din Constituția României revizuită)
+„Consiliul Economic și Social este organ consultativ al Parlamentului și al Guvernului în domeniile de specialitate stabilite prin legea sa organică de înființare, organizare și funcționare.” (Art. 141 din Constituția României revizuită)
 
 Nr. 7595/18.11.2026
 
-Biroul permanent al Senatului
-
 ## AVIZ
 
-## referitor la propunerea legislativă pentru completarea unor acte normative privind sistemele fotovoltaice de balcon (b618/04.11.2026)
+Biroui permanent al Senatului
 
-În temeiul art. 2 alin. (1) din Legea nr. 248/2013 privind organizarea și funcționarea Consiliului Economic și Social, republicată, cu modificările și completările ulterioare, și art. 11 lit. a) din Regulamentul de organizare și funcționare, Consiliul Economic și Social a fost sesizat cu privire la avizarea propunerii legislative pentru completarea unor acte normative privind sistemele fotovoltaice de balcon (b618/04.11.2026).
+Ep 6k9 23 mosiebrese 2026
+
+unor acte normative privind sistemele fotovoltaice de balcon.
+
+(b618/04.11.2026)
+
+Biroul permanent al Senatului 1699....14.12.2026
+
+În temeiul art. 2 alin. (1) din Legea nr. 248/2013 privind organizarea și funcționarea-Consiliului Economic și Social, republicată, cu modificările și completările ulterioare, și art. 11 lit. a) din Regulamentul de organizare și funcționare, Consiliul Economic și Social a fost sesizat cu privire la avizarea propunerii legislative pentru completarea unor acte normative privind sistemele fotovoltaice de balcon (b618/04.11.2026).
 
 ## CONSILIUL ECONOMIC ȘI SOCIAL
 
@@ -28,17 +32,17 @@ Propunerea legislativă introduce, prin art. I pct. 2, montarea sistemelor fotov
 
 Propunerea legislativă permite montarea sistemelor fotovoltaice de balcon în condițiile unui regim simplificat, prin introducerea unei noi categorii de lucrări la art. 299 alin. (2) lit. a) din Legea nr. 169/2026. În același timp, art. 34¹ alin. (2), propus pentru completarea Legii nr. 196/2018, menține obligația respectării art. 32 alin. (2), potrivit căruia modificarea aspectului fațadei condominiilor colective multietajate se realizează în mod unitar, în baza unei documentații tehnice elaborate de arhitecți cu drept de semnătură și cu respectarea legislației privind autorizarea lucrărilor de construcții. Proiectul nu clarifică în ce condiții montarea unor panouri fotovoltaice pe fațada exteriorară constituie o modificare a aspectului fațadei și nici dacă obligația elaborării documentației tehnice subzistă pentru toate instalațiile vizate. Această necorelare poate determina interpretări divergente privind obligațiile proprietarilor și poate transforma procedura pretins simplificată într-un mecanism administrativ și financiar dificil de aplicat.
 
-## 2. Drepturile coproprietarilor, condițiile de atribuire în folosință exclusivă și protecția proprietarilor direct afectați
+## 2. Drepturile coproprietarilor, condițiile de atribuire în folosință exclusivă și protectția proprietarilor direct afectați
 
 Proiectul nu soluționează suficient raportul dintre hotărârea asociației și drepturile individuale ale coproprietarilor afectați. Art. 650 alin. (1) Cod civil permite atribuirea părților comune în folosință exclusivă numai dacă prin aceasta nu sunt lezate drepturile celorlalți coproprietari, iar alin. (2) stabilește majoritatea de două treimi. Propunerea legislativă trimite numai la majoritatea de la alin. (2), deși premisa esențială rămâne cea de la alin. (1). Pentru evitarea impresiei că majoritatea de două treimi este suficientă indiferent de impactul asupra proprietarilor direct afectați, norma ar trebui să trimită la art. 650 în ansamblu sau să reitereze explicit condiția nelezării drepturilor celorlalți coproprietari;
 
-Prin art. III pct. 1, propunerea legislativă introduce art. 34¹ alin. (2) în Legea nr. 196/2018, stabilind că montarea sistemelor fotovoltaice pe fața exterioară a parapetului balconului sau pe alte elemente de fațadă aflate în proprietate comună se realizează în baza unei hotărâri a adunării generale privind atribuirea în folosință exclusivă a părții comune, adoptată cu majoritatea prevăzută la art. 650 alin. (2) din Codul civil. Deși această dispoziție stabilește o majoritate de două treimi din numărul coproprietarilor și al cotelor-părți, art. 43 alin. (2) din Legea nr. 196/2018 impune acordul tuturor proprietarilor din condominiu pentru atribuirea în folosință exclusivă a părților comune. Propunerea nu modifică art. 43 și nu instituie expres o derogare de la regimul special aplicabil asociațiilor de proprietari, ceea ce determină existența unor condiții legale diferite pentru aceeași operațiune juridică. În aceste condiții, aplicarea noii reglementări poate genera litigii privind legalitatea hotărârilor adunării generale și drepturile coproprietarilor care nu și-au exprimat acordul;
+Prin art. III pct. 1, propunerea legislativă introduce art. 34¹ alin. (2) în Legea nr. 196/2018, stabilind că montarea sistemelor fotovoltaice pe fața exterioară a parapetului balconului sau pe alte elemente de fațadă aflate în proprietate comună se realizează în baza unei hotărâri a adunării generale privind atribuirea în folosință exclusivă a părții comune, adoptată cu majoritatea prevăzută la art. 650 alin. (2) din Codul civil. Deși această dispoziție stabilește o majoritate de două treimi din numărul coproprietarilor și al cotelor-părți, art. 43 alin. (2) din Legea nr. 196/2018 impune acordul tuturor proprietarilor din condominiu pentru atribuirea în folosință exclusivă a părților comune. Propunerea nu modifică art. 43 și nu instituie expres o derogare de la regimul special aplicabil asociațiilor de proprietari, ceea ce determină existența unor condiții legale diferite pentru aceeași operațiune juridică. În aceste condiții, aplicarea, noii reglementări poate genera litigii privind legalitatea hotărârilor adunării generale și drepturile coproprietarilor care nu și-au exprimat acordul;
 
 Art. 34¹ alin. (2), propus pentru completarea Legii nr. 196/2018, condiționează montarea sistemelor fotovoltaice pe elementele de fațadă aflate în proprietate comună de adoptarea unei hotărâri a adunării generale, fără instituirea expresă a acordului proprietarilor direct afectați de vecinătatea instalației. În condițiile în care amplasarea panourilor pe exteriorul parapetelor sau pe alte elemente de fațadă poate influența iluminarea naturală, accesul pentru întreținere, vizibilitatea, evacuarea în situații de urgență și utilizarea normală a unor proprietăți individuale, simpla întrunire a majorității necesare adoptării hotărârii nu garantează protecția drepturilor proprietarilor afectați. Reglementarea necesită corelare cu art. 39 din Legea nr. 196/2018, care prevede, pentru anumite intervenții asupra elementelor de construcție ale condominiului, acordul proprietarilor direct afectați. În lipsa unor garanții corespunzătoare, exercitarea dreptului de folosință exclusivă poate produce ingerințe disproporționate în drepturile celorlalți coproprietari și poate genera litigii privind folosirea și administrarea proprietății comune.
 
 3\. Durata folosinței exclusive și condițiile de exercitare a dreptului asupra proprietății comune
 
-Propunerea legislativă permite atribuirea în folosință exclusivă a unor elemente de fațadă pentru montarea sistemelor fotovoltaice de balcon, fără stabilirea duratei acestui drept de folosință și a condițiilor contractuale în care poate fi exercitat. Potrivit art. 43 alin. (3) și (4) din Legea nr. 196/2018, atribuirea în folosință exclusivă a proprietății comune se realizează în baza unui contract încheiat între asociația de proprietari și proprietarul beneficiar, pentru o perioadă de maximum 12 luni, cu posibilitatea reînnoirii. Întrucât sistemele fotovoltaice sunt destinate unei utilizări de lungă durată, aplicarea mecanismului contractual existent poate genera obligații repetate de reînnoire, incertitudine asupra continuității exploatații instalației și riscul retragerii dreptului de folosință înainte de amortizarea investiției. Proiectul nu precizează dacă intenționează menținerea regimului contractual existent sau instituirea unui regim special, adaptat duratei de exploatare a echipamentelor. Lipsa acestei delimitări afectează previzibilitatea raporturilor juridice dintre proprietar și asociația de proprietari și poate genera conflicte privind menținerea, demontarea sau relocarea instalațiilor;
+Propunerea legislativă permite atribuirea în folosință exclusivă a unor elemente de fațadă pentru montarea sistemelor fotovoltaice de balcon, fără stabilirea duratei acestui drept de folosință și a condițiilor contractuale în care poate fi exercitat. Potrivit art. 43 alin. (3) și (4) din Legea nr. 196/2018, atribuirea în folosință exclusivă a proprietății comune se realizează în baza unui contract încheiat între asociația de proprietari și proprietarul beneficiar, pentru o perioadă de maximum 12 luni, cu posibilitatea reînnoirii. Întrucât sistemele fotovoltaice sunt destinate unei utilizări de lungă durată. aplicarea mecanismului contractual existent poate genera obligații repetate de reînnoire, incertitudine asupra continuității exploatații instalației și riscul retragerii dreptului de folosință înainte de amortizarea investiției. Proiectul nu precizează dacă intenționează menținerea regimului contractual existent sau instituirea unui regim special, adaptat duratei de exploatare a echipamentelor. Lipsa acestei delimitări afectează previzibilitatea raporturilor juridice dintre proprietar și asociația de proprietari și poate genera conflicte privind menținerea, demontarea sau relocarea instalațiilor;
 
 4\. Siguranța tehnică a sistemelor fotovoltaice, condițiile de instalare și prevenirea riscurilor
 
@@ -46,7 +50,7 @@ Pentru aplicarea clară și unitară a noilor prevederi, cu respectarea cerințe
 
 a) Clarificarea cerințelor privind protecția antiinsularizare și conformitatea invertoarelor - Prevedere vizată: art. II pct. 2 – art. 73² alin. (3).
 
-Obligația ca invertorul să asigure deconectarea automată la pierderea tensiunii rețelei răspunde, în principiu, necesității protecției împotriva funcționării insularizate. Această protecție împiedică sistemul să continue alimentarea unei porțiuni de rețea după întreruperea alimentării acesteia din rețeaua de distribuție.
+Obligația ca invertorul să asigure deconectarea automată la pierderea tensiunii rețelei răspunde, în principiu, necesității protecției împotriva funcționării insularizate. Această protecție împiedică sistemul să continue alimentarea unei portțiuni de rețea după întreruperea alimentării acesteia din rețeaua de distribuție.
 
 Pentru aplicarea unitară a cerinței, este necesară precizarea expresă a obligației de respectare a cerințelor tehnice aplicabile protecției antiinsularizare, inclusiv a condițiilor de deconectare și reconectare automată, precum și demonstrarea conformității invertoarelor prin documentele tehnice corespunzătoare.
 
@@ -74,11 +78,11 @@ Această informație este necesară furnizorului pentru prognoza consumului, ach
 
 Apreciem că este necesară completarea art. 73² alin. (1) cu o prevedere potrivit căreia procedura aprobată de ANRE stabilește inclusiv modalitatea și termenul în care furnizorul clientului casnic este informat cu privire la locurile de consum la care se utilizează un sistem fotovoltaic de balcon.
 
-Prin art. 73² alin. (1) și (4), propunerea legislativă permite utilizarea sistemelor fotovoltaice de balcon în baza unei notificări prealabile adresate operatorului de distribuție, fără aplicarea procedurii de racordare a prosumatorilor prevăzute la art. 73¹ alin. (6) și fără posibilitatea condiționării notificării de obținerea unui aviz tehnic individual, efectuarea unui studiu de soluție sau executarea unor lucrări de întărire a rețelei. Reglementarea nu diferențiază între situațiile în care instalația interioară a consumatorului îndeplinește condițiile tehnice necesare conectării în siguranță și cele în care caracteristicile instalației electrice existente pot genera riscuri de suprasarcină, defectare a echipamentelor ori afectare a calității alimentării cu energie electrică. Deși puterea redusă a instalațiilor justifică simplificarea procedurilor, eliminarea generală a posibilității efectuării unor verificări tehnice individuale nu este însoțită de o fundamentare privind siguranța utilizării acestora în instalațiile electrice existente.
+Prin art. 73² alin. (1) și (4), propunerea legislativă permite utilizarea sistemelor fotovoltaice de balcon în baza unei notificări prealabile adresate operatorului de distribuție, fără aplicarea procedurii de racordare a prosumatorilor prevăzute la art. 73¹ alin. (6) și fără posibilitatea condiționării notificării de obținerea unui aviz tehnic individual, efectuarea unui studiu de soluție sau executarea unor lucrări de întârire a rețelei. Reglementarea nu diferențiază între situațiile în care instalația interioară a consumatorului îndeplinește condițiile tehnice necesare conectării în siguranță și cele în care caracteristicile instalației electrice existente pot genera riscuri de suprasarcină, defectare a echipamentelor ori afectare a calității alimentării cu energie electrică. Deși puterea redusă a instalațiilor justifică simplificarea procedurilor, eliminarea generală a posibilității efectuării unor verificări tehnice individuale nu este însoțită de o fundamentare privind siguranța, utilizării acestora în instalațiile electrice existente.
 
 6\. Răspunderea pentru exploatarea, întreținerea și prejudiciile cauzate de instalații
 
-Art.34¹alin. (5), propus pentru completarea Legii nr. 196/2018, stabilește răspunderea proprietarului pentru prejudiciile cauzate proprietății comune sau altor proprietăți individuale prin montarea ori exploatarea sistemului fotovoltaic, prin trimitere la art. 30 alin. (5) din aceeași lege. Cu toate acestea, norma nu reglementează obligațiile privind verificarea periodică, întreținerea, remedierea defecțiunilor și demontarea instalațiilor care prezintă riscuri pentru siguranța persoanelor sau a construcției. De asemenea, răspunderea reglementată prin trimiterea la art. 30 alin. (5) privește repararea prejudiciilor produse proprietății comune ori individuale, fără clarificarea mecanismelor de prevenire a riscurilor și a responsabilităților privind eventualele prejudicii suferite de terți. În cazul instalațiilor montate pe exteriorul fațadelor, consecințele defectării sau desprinderii echipamentelor pot depăși sfera raporturilor patrimoniale dintre proprietarii condominiului. Este necesară completarea reglementării cu obligații preventive privind întreținerea și siguranța instalațiilor, precum și cu delimitarea responsabilităților persoanelor implicate în montarea și exploatarea acestora;
+Art.34'alin. (5), propus pentru completarea Legii nr. 196/2018, stabilește răspunderea proprietarului pentru prejudiciile cauzate proprietății comune sau altor proprietăți individuale prin montarea ori exploatarea sistemului fotovoltaic, prin trimitere la art. 30 alin. (5) din aceeași lege. Cu toate acestea, norma nu reglementează obligațiile privind verificarea periodică, întreținerea, remedierea defecțiunilor și demontarea instalațiilor care prezintă riscuri pentru siguranța persoanelor sau a construcției. De asemenea, răspunderea reglementată prin trimiterea la art. 30 alin. (5) privește repararea prejudiciilor produse proprietății comune ori individuale, fără clarificarea mecanismelor de prevenire a riscurilor și a responsabilităților privind eventualele prejudicii suferite de terți. În cazul instalațiilor montate pe exteriorul fațadelor, consecințele defectării sau desprinderii echipamentelor pot depăși sfera raporturilor patrimoniale dintre proprietarii condominiului. Este necesară completarea reglementării cu obligații preventive privind întreținerea și siguranța instalațiilor, precum și cu delimitarea responsabilităților persoanelor implicate în montarea și exploatarea acestora;
 
 7\. Competențele asociației de proprietari și ale autorităților administrației publice locale privind amplasarea sistemelor și protejarea aspectului clădirilor
 
@@ -94,14 +98,4 @@ Președinte,
 
 Sterică FUDULEA
 
-Digitally signed
-
-by Fudulea
-
-Sterica
-
-2026.11.20
-
-13:37:12 EET
-
-Date:
+Digitally signed by Fudulea Sterica Date: 2026.11.20 13:37:12 EET

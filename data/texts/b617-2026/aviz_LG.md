@@ -1,6 +1,6 @@
 ## AVIZ
 
-## referitor la propunerea legislativă pentru completarea Legii nr. 95/2006 privind reforma în domeniul sănătății
+Biroul permanent al Senatului 698....14 12 2026
 
 Analizând propunerea legislativă pentru completarea Legii nr. 95/2006 privind reforma în domeniul sănătății (b617/04.11.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5473/09.11.2026 și înregistrată la Consiliul Legislativ cu nr. D939/10.11.2026,
 
@@ -12,9 +12,9 @@ Avizează negativ propunerea legislativă, pentru următoarele considerente:
 
 1\. Prezenta propunere legislativă are ca obiect de reglementare completarea Legii nr. 95/2006 privind reforma în domeniul sănătății, republicată, cu modificările și completările ulterioare, cu un nou articol, respectiv art. 229¹.
 
-Intervenția legislativă vizează, potrivit Expunerii de motive, să introducă „în Legea nr. 95/2006 Pachetul anual pentru sănătatea femeii, destinat femeilor asigurate, o dată la 12 luni. Pachetul cuprinde consultație de specialitate obstretică - ginecologie, anamneză, evaluarea antecedentelor și a riscurilor, examen clinic atunci când este indicat, examinarea clinică a sănilor potrivit riscului, consiliere și recomandări pentru investigații și tratament”.
+Intervenția legislativă vizează, potrivit Expunerii de motive, să introducă „în Legea nr. 95/2006 Pachetul anual pentru sănătatea femeii, destinat femeilor asigurate, o dată la 12 luni. Pachetul cuprinde consultație de specialitate obstretică - ginecologie, anamneză, evaluarea antecedentelor și a riscurilor, examen clinic atunci când este indicat, examinarea clinică a sânilor potrivit riscului, consiliere și recomandări pentru investigații și tratament”.
 
-De asemenea, se precizează că „Noutatea juridică principală constă în: stabilirea expresă a dreptului la consultația preventivă anuală; acces direct la specialist fără bilet de trimitere pentru această consultație; definirea unui set unitar de servicii preventive; reguli clare pentru gratuitatea serviciilor incluse; monitorizarea accesului; corelarea cu screeningul deja existenț”.
+De asemenea, se precizează că „Noutatea juridică principală constă în: stabilirea expresă a dreptului la consultația preventivă anuală; acces direct la specialist fără bilet de trimitere pentru această consultație; definirea unui set unitar de servicii preventive; reguli clare pentru gratuitatea serviciilor incluse; monitorizarea accesului; corelarea cu screeningul deja existent”.
 
 Calea 13 Septembrie nr. 1-3, Palatul Parlamentului, Corp B1, Sector 5, București Tel.: 021 313 6608 / Fax: 021 414 2061 / E-mail: relatii.publice@clr.ro / www.clr.ro
 
@@ -44,7 +44,7 @@ Astfel cum prevede reglementarea-cadru în domeniu, asigurații au dreptul la un
 
 Totodată, precizăm că, la art. 230 alin. (2) din actul normativ de bază, sunt enumerate, printre altele, următoarele drepturi ale asiguraților: „să efectueze controale profilactice, în condițiile stabilite prin contractul-cadru” [lit. f)] și „să beneficieze de servicii de asistență medicală preventivă și de promovare a sănătății, inclusiv pentru depistarea precoce a bolilor” [lit. g)], iar la art. 231 lit. c), printre obligațiile acestora, este stabilită și aceea „să se prezinte la controalele profilactice și periodice stabilite prin contractul-cadru”.
 
-Ca urmare, apreciem că serviciile medicale preventive vizate să fie cuprinse în „Pachetul anual pentru sănătatea femeii”, respectiv „consultația medicală de specialitate obstetrică-ginecologie; anamneza și evaluarea antecedentelor medicale personale și familiale; identificarea existenței și evaluarea manifestării factorilor de risc pentru afecțiunile ginecologice și mamare; examenul clinic ginecologic, atunci când este indicat medical, cu respectarea vârstei, a particularităților clinice și a consimțământului pacientei; examinarea clinică a sânilor, în funcție de vârstă, antecedente și indicația medicală; informarea și consilierea pacientei cu privire la prevenirea, depistarea precoce și monitorizarea afecțiunilor ginecologice și mamare; stabilirea recomandărilor medicale privind investigațiile suplimentare și, după caz, orientarea pacientei către serviciile de diagnostic și tratament corespunzătoare”, precum și condițiile de acordare a acestora, ar trebui incluse în pachetele de servicii medicale, cu atât mai mult cu cât, prin norma preconizată pentru alin. (2) al art. 229¹, se stabilește că „Pachetul anual pentru sănătatea femeii face parte din pachetul de servicii de bază prevăzut de prezenta lege”.
+Ca urmare, apreciem că serviciile medicale preventive vizate să fie cuprinse în „Pachetul anual pentru sănătatea femeii”, respectiv „consultația medicală de specialitate obstetrică-ginecologie; anamneza și evaluarea antecedentelor medicale personale și familiale; identificarea existenței și evaluarea manifestării factorilor de risc pentru afecțiunile ginecologice și mamare; examenul clinic ginecologic, atunci când este indicat medical, cu respectarea vârstei, a particularităților clinice și a consimțământului pacientei; examinarea clinică a sănilor, în funcție de vârstă, antecedente și indicația medicală; informarea și consilierea pacientei cu privire la prevenirea, depistarea precoce și monitorizarea afecțiunilor ginecologice și mamare; stabilirea recomandărilor medicale privind investigațiile suplimentare și, după caz, orientarea pacientei către serviciile de diagnostic și tratament corespunzătoare”, precum și condițiile de acordare a acestora, ar trebui incluse în pachetele de servicii medicale, cu atât mai mult cu cât, prin norma preconizată pentru alin. (2) al art. 229¹, se stabilește că „Pachetul anual pentru sănătatea femeii face parte din pachetul de servicii de bază prevăzut de prezenta lege”.
 
 Menționăm că, de lege lata, pachetele de servicii și contractul-cadru care reglementează condițiile acordării asistenței medicale, a medicamentelor și a dispozitivelor medicale în cadrul sistemului de asigurări sociale de sănătate sunt aprobate prin Hotărârea Guvernului nr. 521/2023, cu modificările și completările ulterioare, fiind detaliate prin Normele metodologice de aplicare a Hotărârii Guvernului nr. 521/2023 pentru aprobarea pachetelor de servicii și a Contractului-cadru care reglementează condițiile acordării asistenței medicale, a medicamentelor și a dispozitivelor medicale, în cadrul sistemului de asigurări sociale de sănătate, aprobate prin Ordinul ministrului sănătății și al președintelui Casei Naționale de Asigurări de Sănătate nr. 1857/441/2023, cu modificările și completările ulterioare.
 
@@ -56,7 +56,7 @@ Legii nr. 95/2006 privind reforma în domeniul sănătății, republicată, cu m
 
 ¹ Anexa nr. 1 lit. B pct. 1.2. din Ordinul ministrului sănătății și al președintelui Casei Naționale de Asigurări de Sănătate nr. 1857/441/2023, cu modificările și completările ulterioare,:
 
-„1.2.1. Consultații preventive periodice active oferite persoanelor cu vârsta între 0 - 18 ani: ...
+„1.2.1. Consultații preventive periodice active oferite persoanelor cu vârsta între 0 - 18 ani:
 
 c. Vârsta cuprinsă între 10 ani și 17 ani inclusiv;
 
@@ -68,7 +68,7 @@ c. Vârsta cuprinsă între 10 ani și 17 ani inclusiv;
 
 1.2.3.1. Toate persoanele asimptomatice cu vârsta între 18 și 39 ani - o dată pe an, pentru care medicul de familie evaluează expunerea la factorii de risc finalizată prin completarea riscogramei pentru grupa de vârstă și sex corespunzătoare conform anexei nr. 2 B la ordin. Se decontează maxim două consultații/asigurat, anual. Cea de-a doua consultație, în care medicul realizează intervenția individuală privind riscurile modificabile, se acordă în maximum 90 de zile de la prima consultație.
 
-1.2.3.2. Toate persoanele asimptomatice cu vârsta de 40 ani și peste, 1 - 3 consultații/asigurat/pachet preventie ce se decontează anual. Pachetul de prevenție cuprinde maxim 3 consultații: consultație de evaluare inițială, consultație pentru intervenție individuală privind riscurile modificabile și consultație pentru monitorizare/control ce pot fi acordate într-un interval de maxim 6 luni consecutive. Pachetul de prevenție se decontează anual - pentru care medicul de familie evaluează expunerea la factorii de risc finalizată prin completarea riscogramei pentru grupa de vârstă și sex corespunzătoare conform anexei nr. 2 B la ordin. ...
+1.2.3.2. Toate persoanele asimptomatice cu vârsta de 40 ani și peste, 1 - 3 consultații/asigurat/pachet preventie ce se decontează anual. Pachetul de prevenție cuprinde maxim 3 consultații: consultație de evaluare inițială, consultație pentru intervenție individuală privind riscurile modificabile și consultație pentru monitorizare/control ce pot fi acordate într-un interval de maxim 6 luni consecutive. Pachetul de prevenție se decontează anual - pentru care medicul de familie evaluază expunerea la factorii de risc finalizată prin completarea riscogramei pentru grupa de vârstă și sex corespunzătoare conform anexei nr. 2 B la ordin. ...
 
 NOTA 1: În cadrul consultațiilor preventive asigurații asimptomatici cu vârsta peste 18 ani, cu factori de risc modificabili, beneficiază anual de investigații paraclinice - analize de laborator, pe baza biletului de trimitere eliberat de medicul de familie, dacă în anul în care se acordă consultații preventive de evaluare a riscului individual, nu au efectuat aceste investigații. Biletul de trimitere se întocmește cu completarea câmpului corespunzător prevenției, doar pentru investigațiile paraclinice apreciate a fi necesare de către medicul de familie urmare a acordării consultației, din listele de mai jos corespunzătoare grupelor de vârstă și sexului.
 
@@ -94,7 +94,7 @@ b. pentru adultul asimptomatic cu vârsta de 40 de ani și peste:
 
 \- pentru femei la risc înalt, cu vârsta cuprinsă între 40 și 49 de ani inclusiv, ecografie de sân și mamografie 2D, anual, conform metodologiei de screening pentru cancerul de sân, aprobată prin ordin al ministrului sănătății;
 
-\- pentru femei, începând cu vârsta de 50 de ani până la vârsta de 69 de ani inclusiv, mamografie 2D, o dată la 2 ani, conform metodologiei de screening pentru cancerul de sân, aprobată prin ordin al ministrului sănătății".
+– pentru femei, începând cu vârsta de 50 de ani până la vârsta de 69 de ani inclusiv, mamografie 2D, o dată la 2 ani, conform metodologiei de screening pentru cancerul de sân, aprobată prin ordin al ministrului sănătății”.
 
 În acest sens, precizăm că simpla dispoziție dată Guvernului să modifice și să completeze în mod corespunzător contractul-cadru, fără a reglementa clar, la nivel primar, întreaga problematică a raporturilor sociale ce fac obiectul soluțiilor preconizate, este un procedeu impropriu stilului normativ, care ar putea genera aplicarea neunitară a prevederilor legii.
 

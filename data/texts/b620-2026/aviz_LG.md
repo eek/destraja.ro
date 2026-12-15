@@ -1,6 +1,4 @@
-## AVIZ
-
-## referitor la propunerea legislativă privind acordarea sprijinului financiar sezonier
+# AVIZ
 
 Analizând propunerea legislativă privind acordarea sprijinului financiar sezonier (b620/04.11.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5473/09.11.2026 și înregistrată la Consiliul Legislativ cu nr. D942/10.11.2026,
 
@@ -186,7 +184,7 @@ Totodată, având în vedere că Legea nr. 554/2004 este pentru prima dată men�
 
 PRESEINTE
 
-Florin IORDACHE
+Florin/ORDACHE
 
 București
 

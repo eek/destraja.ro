@@ -1,6 +1,6 @@
 # AVIZ
 
-# referitor la propunerea legislativă privind modificarea Legii nr.227/2015 privind Codul fiscal
+referitor la propunerea legislativă privind modificarea Legii nr.227/2015 privind Codul fiscal
 
 Analizând propunerea legislativă privind modificarea Legii nr.227/2015 privind Codul fiscal (b615/03.11.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5473/09.11.2026 și înregistrată la Consiliul Legislativ cu nr. D937/10.11.2026,
 
@@ -40,10 +40,10 @@ nr. 227/2015 privind Codul fiscal".
 
 La textul propus pentru art. 500¹ alin. (1) lit. b), pentru asigurarea unității terminologice, este necesară înlocuirea termenului „autovehiculele” cu termenul „autoturismele”, astfel cum este menționat în prima teză.
 
-PRESEDINPEAÑNIA
+PRESEDINPE
 
-Florin IORDACHE
+Florin IORDACHE IV
 
-București
+București,
 
 Nr. 996/03.12.2026

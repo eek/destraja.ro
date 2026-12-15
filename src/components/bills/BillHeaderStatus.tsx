@@ -3,8 +3,8 @@ import { CircleCheck, RefreshCw } from 'lucide-react';
 import { formatDateRo } from '@/lib/format';
 import { isStale, type Staleness } from '@/lib/fresh';
 
-// Rândurile de stare din antetul unui proiect (/legi/[slug] și /camera/[slug]), sub insigna de risc, deasupra
-// titlului: se văd pe un telefon de 390 px fără derulare. Fiecare rând e un copil: prospețimea analizei
+// Rândurile de stare din antetul unui proiect (/legi/[slug] și /camera/[slug]), sub rândul cu riscul estimat, după
+// titlu, fraza „ce schimbă” și butoane. Fiecare rând e un copil: prospețimea analizei
 // (FreshnessStatus) și, alături, alte semnale despre proiect (StuckLine, „niciun pas din …”, src/components/camera/StuckNote.tsx, care vine primul).
 export function BillHeaderStatus({ children }: { children: ReactNode }) {
   // [&>*]:mt-0: rândurile își aduc marginea lor (StuckLine are mt-3); aici distanța o dă gap.

@@ -55,8 +55,9 @@ import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeader
 import { getBillHistory, senateHappenings, withdrawn } from '@/lib/istoric';
 import Cited from '@/components/cite/Cited';
 import Linked from '@/components/links/Linked';
-import ShareBill, { ShareBillButtons } from '@/components/bills/ShareBill';
-import FollowBill from '@/components/bills/FollowBill';
+import ShareBill from '@/components/bills/ShareBill';
+import BillActions, { PrimaryAction } from '@/components/bills/BillActions';
+import OpenUntil from '@/components/camera/OpenUntil';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
 import { getVerifiedBillNotices } from '@/lib/trimiteri';
@@ -162,11 +163,6 @@ export default async function BillDetailPage({ params }: PageProps) {
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Toate proiectele
         </Link>
-        {/* Pe telefon, „Urmărește” și „Trimite” stau pe rândul cu „Toate proiectele”; pe ecran lat, în colțul antetului. */}
-        <div className="ml-auto flex items-center gap-2 sm:hidden">
-          <FollowBill slug={slug} billId={bill.id} />
-          <ShareBillButtons share={share} billId={bill.id} builtOn={builtOn} className="flex" />
-        </div>
         <div className="flex w-full flex-wrap items-center gap-x-4 text-muted sm:w-auto">
           <a
             href={bill.sheetUrl}
@@ -190,43 +186,21 @@ export default async function BillDetailPage({ params }: PageProps) {
       {otherChamber && <OtherChamberPage pair={otherChamber} here="senat" />}
 
       <article className="mt-4">
+        {/* Capul paginii, în ordinea în care decide cititorul: mai e timp?, ce e, ce schimbă, ce pot face. Apoi, sub o linie,
+            de unde știm: riscul estimat, cât de proaspătă e analiza, semnalele, titlul oficial și cine l-a semnat. */}
         <header className={`${panel} overflow-hidden shadow-[var(--shadow-card)]`}>
           <div className={`h-1.5 ${RISK[c.riskLevel].fill}`} aria-hidden />
           <div className="p-6 sm:p-9">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              <span className="inline-flex items-center gap-0.5">
-                <RiskChip level={c.riskLevel} score={c.riskScore} size="md" />
-                <RiskInfo />
-              </span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+              <LiveDeadline deadline={bill.consultationDeadline} days={bill.daysRemaining} />
               <span className="tabular-nums text-muted">
                 {bill.id} · cod Senat {bill.cod}
               </span>
-              <div className="ml-auto hidden items-center gap-2 sm:flex">
-                <FollowBill slug={slug} billId={bill.id} />
-                <ShareBillButtons share={share} billId={bill.id} builtOn={builtOn} className="flex" />
-              </div>
             </div>
-            {/* Starea proiectului, sub insignă: întâi „niciun pas din …” (StuckLine), apoi prospețimea analizei. */}
-            <BillHeaderStatus>
-              {still && <StuckLine still={still} href="#traseu" />}
-              <FreshnessStatus analysis={bill.analysis} fresh={fresh} has={{ versions: Boolean(versions), balance: Boolean(balance) }} />
-            </BillHeaderStatus>
-            <ScoreTrajectory analysis={bill.analysis} versions={versions} opinions={senateOpinions(bill.timeline)} />
-            <h1 className="font-display mt-5 text-[clamp(1.9rem,4.2vw,3rem)] font-normal leading-[1.1]">{c.plainTitle}</h1>
+            <h1 className="font-display mt-4 text-[clamp(1.9rem,4.2vw,3rem)] font-normal leading-[1.1]">{c.plainTitle}</h1>
             <p className="mt-4 text-[17px] leading-7 text-ink sm:text-xl sm:leading-9">
               <Linked text={oneLiner(lite)} slug={slug} />
             </p>
-            <p className="mt-4 text-sm leading-6 text-muted">
-              Titlul oficial: <Linked text={bill.officialTitle} slug={slug} />
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-              <LiveDeadline deadline={bill.consultationDeadline} days={bill.daysRemaining} />
-              <Flags bill={lite} />
-              {news && <PressLink press={lite.press} builtOn={builtOn} />}
-              <PositionsLink summary={lite.positions} />
-              <RelatedActsLink count={relatedCount(related)} acts={related.length} />
-            </div>
             {bill.announcedDeadline && bill.leftListAt && (
               <p className="mt-3 text-sm leading-6 text-body">
                 Senatul a scos proiectul din consultarea publică pe {formatDateRo(bill.leftListAt)}, înainte de termenul anunțat (
@@ -234,6 +208,50 @@ export default async function BillDetailPage({ params }: PageProps) {
                 comisii.
               </p>
             )}
+            <BillActions
+              primary={
+                <OpenUntil
+                  deadline={bill.consultationDeadline}
+                  days={bill.daysRemaining}
+                  open={
+                    <PrimaryAction href="#kit-actiune" billId={bill.id} target="kit">
+                      Pregătește o opinie
+                    </PrimaryAction>
+                  }
+                  closed={null}
+                />
+              }
+              slug={slug}
+              billId={bill.id}
+              share={share}
+              builtOn={builtOn}
+            />
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-5 text-sm">
+              <span className="text-muted">Risc estimat de AI:</span>
+              <span className="inline-flex items-center gap-0.5">
+                <RiskChip level={c.riskLevel} score={c.riskScore} />
+                <RiskInfo />
+              </span>
+              <a href="#modele" className="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:decoration-2">
+                Ce spun cele trei modele
+              </a>
+            </div>
+            {/* Starea proiectului: întâi „niciun pas din …” (StuckLine), apoi prospețimea analizei. */}
+            <BillHeaderStatus>
+              {still && <StuckLine still={still} href="#traseu" />}
+              <FreshnessStatus analysis={bill.analysis} fresh={fresh} has={{ versions: Boolean(versions), balance: Boolean(balance) }} />
+            </BillHeaderStatus>
+
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm empty:hidden">
+              <Flags bill={lite} />
+              {news && <PressLink press={lite.press} builtOn={builtOn} />}
+              <PositionsLink summary={lite.positions} />
+              <RelatedActsLink count={relatedCount(related)} acts={related.length} />
+            </div>
+            <p className="mt-4 text-sm leading-6 text-muted">
+              Titlul oficial: <Linked text={bill.officialTitle} slug={slug} />
+            </p>
 
             {partyEntries.length > 0 && (
               <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm">
@@ -253,6 +271,7 @@ export default async function BillDetailPage({ params }: PageProps) {
         <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.id} />
 
         <ModelsVerdict score={c.riskScore} level={c.riskLevel} summary={c.summaryTlDr} council={bill.analysis.council} slug={slug}>
+          <ScoreTrajectory analysis={bill.analysis} versions={versions} opinions={senateOpinions(bill.timeline)} />
           {pairwise && <PairwiseComparison view={pairwise} level={c.riskLevel} />}
           {corrected && (
             <a href="#greseli" className="mt-4 block rounded-lg bg-brand-soft px-3 py-2 text-sm leading-6 text-ink">

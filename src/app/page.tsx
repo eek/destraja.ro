@@ -9,6 +9,7 @@ import HomeClient, { type HomeCamItem, type HomePress } from '@/components/home/
 import { getTodayItems } from '@/lib/azi-data';
 import { getChamberPress } from '@/lib/camera-press';
 import { forPage } from '@/lib/azi';
+import { openDeadlines } from '@/lib/termene';
 
 // Titlul și descrierea vin din layout; adresa canonică o punem aici, nu în layout, unde ar moșteni-o toate paginile.
 export const metadata: Metadata = { alternates: { canonical: '/' } };
@@ -66,11 +67,15 @@ export default async function HomePage() {
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 
   // Ce e nou azi: pașii din ultimele două săptămâni și termenele deschise, la ambele camere; ordinea o face pagina.
-  const azi = forPage(await getTodayItems(builtOn), builtOn);
+  const all = await getTodayItems(builtOn);
+  const azi = forPage(all, builtOn);
+  // Toate termenele deschise (ziua fiecăruia): pagina arată primele, cu legătura spre lista întreagă de pe /termene.
+  const deadlineDates = openDeadlines(all, builtOn).map((d) => d.date);
 
   return (
     <HomeClient
       azi={azi}
+      deadlineDates={deadlineDates}
       bills={bills}
       builtOn={builtOn}
       syncedLabel={syncedAt ? formatDateRo(syncedAt) : null}

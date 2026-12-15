@@ -7,6 +7,7 @@ import { RISK } from '@/lib/risk';
 import { countWord, fmt } from '@/lib/format';
 import { shortDate } from '@/lib/cdep-text';
 import { attentionText, daysBetween, whenText, DEADLINE_TEXT, type RankedItem } from '@/lib/azi';
+import type { OpenDeadline } from '@/lib/termene';
 import { trackAttrs } from '@/lib/analytics';
 import { Glyph, segCls } from '@/components/ui';
 
@@ -162,45 +163,84 @@ export function NewsList({ ranked, today }: { ranked: RankedItem[]; today: strin
   );
 }
 
-/** Termenele deschise, de la cel mai important acum (nu de la cel mai apropiat): un proiect nou cu risc ridicat stă primul. */
-export function DeadlineList({ ranked, today }: { ranked: RankedItem[]; today: string }) {
-  const [all, setAll] = useState(false);
-  const shown = all || ranked.length <= 10 + 3 ? ranked : ranked.slice(0, 10);
+const MONTH = new Intl.DateTimeFormat('ro-RO', { month: 'short', timeZone: 'UTC' });
+
+/** Ziua și luna termenului, în coloana din stânga; ultima zi și ziua dinainte ies în bleumarin, ca să le vezi primele. */
+function DateBadge({ date, days }: { date: string; days: number }) {
+  const soon = days <= 1;
+  return (
+    <span
+      className={`flex h-[52px] w-[52px] flex-col items-center justify-center rounded-lg tabular-nums sm:h-14 sm:w-14 ${soon ? 'bg-brand text-on-brand' : 'bg-sunken text-ink'}`}
+      aria-hidden
+    >
+      <span className="text-[19px] font-semibold leading-none sm:text-xl">{Number(date.slice(8, 10))}</span>
+      <span className={`mt-1 text-[11.5px] font-medium leading-none ${soon ? 'text-on-brand' : 'text-muted'}`}>{MONTH.format(new Date(`${date}T12:00:00Z`))}</span>
+    </span>
+  );
+}
+
+const left = (days: number) => (days === 0 ? 'azi e ultima zi' : days === 1 ? 'se închide mâine' : `încă ${countWord(days, 'zi', 'zile')}`);
+
+/**
+ * Un termen deschis: data, ce fel de termen, numărul și cât mai e, titlul pe înțeles și riscul estimat (cu eticheta, nu
+ * doar culoarea). Același rând pe prima pagină și pe /termene.
+ */
+export function DeadlineRow({ d, from }: { d: OpenDeadline; from: string }) {
+  const it = d.item;
+  return (
+    <li className="border-t border-line first:border-t-0">
+      <Link
+        href={d.href}
+        {...trackAttrs('home_azi_open', { bill_id: it.numar, from })}
+        className="group grid grid-cols-[52px_minmax(0,1fr)] items-start gap-x-4 py-4 sm:grid-cols-[56px_minmax(0,1fr)] sm:gap-x-5"
+      >
+        <DateBadge date={d.date} days={d.days} />
+        <span className="min-w-0">
+          <span className="block text-[13.5px] leading-[1.45] text-muted">
+            <span className="font-semibold text-ink">{DEADLINE_TEXT[d.kind]}</span>
+            {' · '}
+            <span className="whitespace-nowrap tabular-nums">{it.numar}</span>
+            {' · '}
+            <span className="whitespace-nowrap">
+              <span className="sr-only">termen {longDate(d.date)}, </span>
+              {left(d.days)}
+            </span>
+          </span>
+          <span className="mt-1 block font-display text-[1.1rem] leading-snug text-ink decoration-1 underline-offset-[3px] group-hover:underline sm:text-[1.2rem]">
+            {it.title}
+          </span>
+          <span className={`mt-1.5 flex items-center gap-1.5 text-[12.5px] font-semibold ${RISK[it.level].text}`}>
+            <Glyph level={it.level} className="h-2 w-2" />
+            {RISK[it.level].label} <span className="font-normal text-muted">·</span> <span className="tabular-nums">{fmt(it.score)}</span>
+          </span>
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+const LONG = new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const longDate = (iso: string) => LONG.format(new Date(`${iso}T12:00:00Z`));
+
+/** Pe prima pagină: termenele care se închid primele, apoi legătura spre lista întreagă de pe /termene. */
+export function DeadlineList({ deadlines, total, shown = 8 }: { deadlines: OpenDeadline[]; total: number; shown?: number }) {
+  // Dacă ar rămâne ascunse doar două-trei, le arătăm pe toate.
+  const rows = deadlines.length <= shown + 3 ? deadlines : deadlines.slice(0, shown);
   return (
     <>
       <ol className="border-y border-line">
-        {shown.map((p) => {
-          const d = p.next!;
-          return (
-            <li key={p.key} className="border-t border-line first:border-t-0">
-              <Link href={d.href} {...trackAttrs('home_azi_open', { bill_id: p.numar, from: 'termene', tier: String(p.tier) })} className="group grid grid-cols-[52px_minmax(0,1fr)] gap-x-3 py-4 sm:grid-cols-[64px_minmax(0,1fr)_auto] sm:gap-x-4">
-                <Score p={p} />
-                <span className="min-w-0">
-                  <span className="block font-display text-[1.1rem] leading-snug text-ink decoration-1 underline-offset-[3px] group-hover:underline sm:text-[1.2rem]">{p.title}</span>
-                  <span className="mt-1 block text-[13.5px] leading-[1.45] text-muted">
-                    <span className="font-semibold text-ink">{DEADLINE_TEXT[d.kind]}</span>
-                    {' · '}
-                    <span className="whitespace-nowrap tabular-nums">{p.numar}</span>
-                    {p.fresh && ' · nou'}
-                    {attentionText(p.attention) && ` · ${attentionText(p.attention)}`}
-                  </span>
-                </span>
-                <span className="col-start-2 mt-2 sm:col-start-3 sm:row-start-1 sm:mt-0 sm:text-right">
-                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-[13px] font-semibold tabular-nums ${d.days <= 1 ? 'bg-brand text-on-brand' : 'bg-sunken text-ink'}`}>
-                    {d.days === 0 ? 'ultima zi azi' : d.days === 1 ? 'până mâine' : `încă ${countWord(d.days, 'zi', 'zile')}`}
-                  </span>
-                  <span className="mt-1 hidden text-[12.5px] text-muted sm:block">{when(d.date, today) === 'azi' ? 'azi' : shortDate(d.date)}</span>
-                </span>
-              </Link>
-            </li>
-          );
-        })}
+        {rows.map((d) => (
+          <DeadlineRow key={d.key} d={d} from="termene" />
+        ))}
       </ol>
-      {shown.length < ranked.length && (
-        <button type="button" onClick={() => setAll(true)} className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2">
-          Arată toate cele {countWord(ranked.length, 'termen deschis', 'termene deschise')}
+      {total > rows.length && (
+        <Link
+          href="/termene"
+          className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2"
+        >
+          Toate cele {countWord(total, 'termen deschis', 'termene deschise')}
           <ArrowRight className="h-4 w-4" aria-hidden />
-        </button>
+        </Link>
       )}
     </>
   );

@@ -32,6 +32,36 @@ export const CHANGELOG: ChangeDay[] = [
     items: [
       {
         kind: 'nou',
+        title: 'Unde poți interveni acum: toate termenele, de la primul care se închide',
+        text: 'Pe prima pagină, imediat sub căutare, vezi acum toate termenele încă deschise, la Senat și la Cameră: consultările publice și termenele pentru amendamente, de la cel care se închide primul. Fiecare rând are în stânga ziua și luna, pe fond închis când termenul e azi sau mâine, apoi felul termenului, titlul proiectului și riscul estimat. Lista întreagă, cu filtru după felul termenului, e pe pagina nouă „Unde poți interveni”, din meniul Parlament.',
+        link: { href: '/termene', label: 'Unde poți interveni' },
+        shot: {
+          id: '2026-12-15-termene',
+          alt: 'Prima pagină, la „Unde poți interveni acum”: termenele deschise, fiecare cu ziua și luna în stânga, felul termenului, numărul proiectului, cât a mai rămas, titlul și riscul; primele trei se închid azi.',
+        },
+      },
+      {
+        kind: 'nou',
+        title: 'Cine te reprezintă: parlamentarii din județul tău',
+        text: 'Pe pagina Parlamentari alegi județul și vezi senatorii și deputații în funcție aleși acolo, după fișele lor de pe cdep.ro și senat.ro, cu proiectele semnate de fiecare și riscul lor. Sunt și București, diaspora și minoritățile naționale, ai căror deputați reprezintă minoritatea lor din toată țara, nu un județ. Cine n-a semnat încă niciun proiect analizat de noi nu apare în listă, dar fraza de deasupra îl numără. Același filtru e în lista cu votul fiecărui parlamentar de pe pagina unui proiect, așa că vezi cum au votat aleșii din județul tău.',
+        link: { href: '/parlamentari?judet=Cluj', label: 'Vezi pentru Cluj' },
+        shot: {
+          id: '2026-12-15-cine-te-reprezinta',
+          alt: 'Pagina Parlamentari cu județul Cluj ales la „Cine te reprezintă?”: fraza „Cluj: 14 parlamentari în funcție” și lista lor, fiecare cu partidul, „Senator · Cluj” sau „Deputat · Cluj”, numărul de proiecte și scorul mediu.',
+        },
+      },
+      {
+        kind: 'schimbat',
+        title: 'Pagina proiectului începe cu ce poți face',
+        text: 'Sus pe pagina unui proiect găsești acum, în ordine: termenul, titlul pe înțeles, ce schimbă proiectul și butonul pentru ce poți face chiar acum: „Pregătește o opinie” cât e deschisă consultarea la Senat, „Trimite o propunere” la consultarea Camerei sau „Scrie comisiei” când proiectul așteaptă raportul ei. Lângă el sunt „Urmărește” și butoanele de distribuire. Riscul estimat de AI urmează pe un singur rând, cu legătura spre ce spun cele trei modele, iar istoricul scorului s-a mutat la ele.',
+        link: { href: '/legi/b659-2026', label: 'Vezi la B659/2026' },
+        shot: {
+          id: '2026-12-15-capul-paginii',
+          alt: 'Capul paginii B659/2026: „Mai ai 8 zile · termen 23 decembrie 2026”, titlul „24 decembrie devine zi liberă legală pentru toți salariații”, ce schimbă proiectul, butonul „Pregătește o opinie” lângă „Urmărește” și butoanele de distribuire, apoi rândul „Risc estimat de AI: Risc redus 2,3”.',
+        },
+      },
+      {
+        kind: 'nou',
         title: 'Cum s-ar modifica legea: textul de acum lângă cel propus',
         text: 'Pe pagina unui proiect vezi acum, pentru fiecare articol dintr-o lege în vigoare pe care proiectul îl schimbă, textul de azi și textul propus, unul lângă altul: ce adaugă proiectul e subliniat, ce scoate e tăiat. La B644/2026, de exemplu, vezi că limita de 1% pe zi rămâne, iar plafonul pentru tot ce plătești scade de la dublul creditului la 150% din el, dar doar la IFN-uri. Punem modificarea în text doar când instrucțiunea din proiect se aplică exact, cam la jumătate din articole; la celelalte arătăm pasajul din proiect, întocmai, lângă textul în vigoare, și spunem de ce nu l-am îmbinat. Fiecare articol are legătura spre textul lui din biblioteca de acte și spre PDF-ul proiectului, ca să poți verifica. E o simulare: textul oficial rămâne cel publicat în Monitorul Oficial.',
         link: { href: '/legi/b644-2026#simulare', label: 'Vezi la B644/2026' },

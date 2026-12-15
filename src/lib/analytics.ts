@@ -19,10 +19,12 @@
 // codul de pe GitHub: link = repo, ai_cli, contributing, security, license_data), bill_share (butonul „Trimite” al unui
 // proiect: bill_id, channel = native, menu, whatsapp, copy; place = header, end; niciodată mesajul sau destinatarul),
 // home_azi_open (un rând din „Ce e nou azi” de pe prima pagină: bill_id, from = strip, lista sau termene, tier = treapta
-// din ordine), subscribe_sent are și from (abonare, acasa), mcp_copy (adresa sau o comandă
+// din ordine; și un rând din lista întreagă de pe /termene, from = pagina-termene), subscribe_sent are și from (abonare, acasa), mcp_copy (adresa sau o comandă
 // copiată de pe /mcp: item), mcp_open (legătura spre /mcp, „Conectează-ți AI-ul”: from), bill_follow și bill_unfollow
 // („Urmărește” pe pagina unui proiect și „Nu mai urmări” pe /urmarite: doar bill_id, trimise cu track() după ce lista
 // chiar s-a salvat; niciodată lista urmărită și nici linkul ei).
+// bill_action_jump (butonul principal din capul unui proiect, care duce la acțiunea de pe pagină: bill_id, target =
+// kit, consultare, comisie).
 // Niciodată adresa de e-mail.
 
 export const GA_ID = 'G-237KQ8L2FE';

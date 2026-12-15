@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import type { PlenaryVote } from '@/lib/types';
@@ -56,10 +56,23 @@ export default function NominalList({
   const list = useLazyList<NominalFile>(src);
   const button = useRef<HTMLButtonElement>(null);
   const id = useId();
-  const rows = list.data?.v[vote];
+  const allRows = list.data?.v[vote];
+  // „Județul”: doar parlamentarii aleși acolo (după fișele oficiale, /parlamentari/judete.json, citit odată cu lista).
+  // Cine nu are pagină pe site nu poate fi pus într-un județ, deci iese din lista filtrată; rezultatul votului, deasupra,
+  // rămâne al întregii camere.
+  const seats = useLazyList<Record<string, string>>('/parlamentari/judete.json');
+  const [county, setCounty] = useState('');
+  const counties = useMemo(
+    () => (seats.data ? [...new Set(Object.values(seats.data))].filter((c) => c !== 'minoritati').sort((a, b) => a.localeCompare(b, 'ro')) : []),
+    [seats.data],
+  );
+  const rows = county && allRows && seats.data ? allRows.filter((r) => r[3] && seats.data![r[3]] === county) : allRows;
 
   const toggle = () => {
-    if (!open) list.load();
+    if (!open) {
+      list.load();
+      seats.load();
+    }
     setOpen(!open);
   };
   const retry = () => {
@@ -105,6 +118,34 @@ export default function NominalList({
       </p>
 
       <div id={id} hidden={!open} className="mt-2 pb-2">
+        {allRows && list.data && counties.length > 0 && (
+          <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+            <label htmlFor={`${id}-judet`} className="font-semibold text-ink">
+              Județul
+            </label>
+            <select
+              id={`${id}-judet`}
+              value={county}
+              onChange={(e) => setCounty(e.target.value)}
+              className="min-h-11 cursor-pointer rounded-lg border border-line-strong bg-surface px-3 text-[15px] text-ink sm:text-sm"
+            >
+              <option value="">Toată țara</option>
+              {counties.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+              <option value="minoritati">Minoritățile naționale</option>
+            </select>
+            {county && rows && (
+              <span className="text-muted" aria-live="polite">
+                {rows.length === 0
+                  ? `Niciun ${one} din ${county === 'minoritati' ? 'minoritățile naționale' : county} în această listă.`
+                  : `${countWord(rows.length, one, many)} din ${county === 'minoritati' ? 'minoritățile naționale' : county}, din ${count}.`}
+              </span>
+            )}
+          </div>
+        )}
         {rows && list.data ? (
           <div className="space-y-6">
             {group(rows, list.data.p).map(({ choice, n, parties }) => (

@@ -45,7 +45,7 @@ export default function WhatYouCanDo({
 
   return (
     <section aria-labelledby="actiune" className={`${panel} mt-6 border-brand/40 p-6 sm:p-8`}>
-      <h2 id="actiune" className="text-lg font-semibold text-ink">
+      <h2 id="actiune" className="scroll-mt-24 text-lg font-semibold text-ink">
         Ce poți face
       </h2>
       <p className="mt-2 text-[15px] leading-7 text-body">

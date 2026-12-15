@@ -69,7 +69,7 @@ export default function InfraMap() {
         'Scripturile lanțului, în Node.js',
         'Gemini, Claude și ChatGPT, prin CLI-urile lor, închise, pe serverul nostru virtual, mereu pornit',
         `OCR: ${OCR_ENGINE.name}, verificat cu ${OCR_ENGINE.check}`,
-        `${LOCAL_MODELS.map((m) => m.name).join(' și ')}, modelele de decizie locale`,
+        `${LOCAL_MODELS.map((m) => m.name).join(' și ')}, ${LOCAL_MODELS.length > 1 ? 'modelele de decizie locale' : 'modelul de decizie local'}`,
         'Build-ul site-ului static',
       ],
       flows: [{ text: 'site-ul, la fiecare publicare' }, { text: 'ediția alertelor, fără adrese' }, { back: true, text: 'rapoartele cititorilor' }],

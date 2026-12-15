@@ -10,11 +10,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { client as systemOne, EndpointDown, MODEL } from './systemone.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const MODEL = 'vllm-sr/d3-ultra';
+export { MODEL };
 export const COUNCIL = ['agy', 'claude', 'codex'];
-const URL = 'https://app.vllm-sr.ai/v1/systemone';
 
 /** Întrebarea, identică cu cea din rularea mare (destraja-eval/pairwise/pilot/glide.json). */
 export const QUESTIONS = {
@@ -192,74 +192,19 @@ export function levelBands(data, levelOf, q = 0.05) {
   return data;
 }
 
-// --- System One (vllm-sr) ---
+// --- System One (vllm-sr): clientul comun e în systemone.mjs ---
 
-function keys(root) {
-  let file = {};
-  try {
-    file = Object.fromEntries(
-      fs.readFileSync(path.join(root, '.env'), 'utf8').split('\n').map((l) => l.replace(/\r$/, '').match(/^([A-Z0-9_]+)=(.*)$/)).filter(Boolean).map((m) => [m[1], m[2].replace(/^["']|["']$/g, '')]),
-    );
-  } catch {
-    // fără .env: doar din mediu
-  }
-  const env = { ...file, ...process.env };
-  // VLLM_API_KEY_2 trece în rularea mare printr-un releu de pe VM (altă adresă, alt buget de tokeni); aici, pentru
-  // câteva sute de cereri pe zi, ajunge cheia principală.
-  return env.VLLM_API_KEY ? [env.VLLM_API_KEY] : [];
-}
+export { EndpointDown };
 
-export class EndpointDown extends Error {}
-
-/**
- * Un client cu cel mult `concurrency` cereri deodată și cel mult `rpm` pe minut: planul gratuit limitează tokenii pe
- * minut pe adresă (450.000 la d3-ultra, adică vreo 125 de fișe pe minut), deci 90 pe minut lasă loc și altor procese.
- * Reîncearcă de 3 ori la 408/5xx și la conexiuni căzute (2, 4, 8 s) și la 429 (15, 30, 60 s); dacă nici atunci nu merge,
- * aruncă EndpointDown, iar apelantul se oprește liniștit cu datele de ieri.
- */
-export function client({ root = ROOT, concurrency = 8, rpm = 90, fetchImpl = fetch } = {}) {
-  const [key] = keys(root);
-  let nextStart = 0;
-  const pace = async () => {
-    const now = Date.now();
-    const at = Math.max(now, nextStart);
-    nextStart = at + 60_000 / rpm;
-    if (at > now) await new Promise((r) => setTimeout(r, at - now));
-  };
-  let inFlight = 0;
-  const waiting = [];
-  const acquire = () => (inFlight < concurrency ? (inFlight++, Promise.resolve()) : new Promise((r) => waiting.push(r)));
-  const release = () => (waiting.length ? waiting.shift()() : inFlight--);
-  async function ask(st) {
-    if (!key) throw new EndpointDown('lipsește VLLM_API_KEY');
-    await acquire();
-    try {
-      for (let i = 0; ; i++) {
-        let res, body, err;
-        await pace();
-        try {
-          res = await fetchImpl(URL, {
-            method: 'POST',
-            signal: AbortSignal.timeout(90_000),
-            headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ model: MODEL, state: st, questions: QUESTIONS }),
-          });
-          if (res.ok) body = await res.json();
-        } catch (e) {
-          err = e;
-        }
-        const p = body?.answers?.risk?.probabilities;
-        if (p && ['A', 'B', 'equal'].every((o) => Number.isFinite(p[o]))) return p;
-        const retry = err || !res || [408, 429, 500, 502, 503, 504].includes(res.status);
-        if (!retry) throw new Error(`HTTP ${res.status}`);
-        if (i >= 3) throw new EndpointDown(err ? String(err.message ?? err) : `HTTP ${res.status}`);
-        await new Promise((r) => setTimeout(r, (res?.status === 429 ? 15_000 : 2000) * 2 ** i));
-      }
-    } finally {
-      release();
-    }
-  }
-  return { ask, hasKey: Boolean(key) };
+/** Clientul System One cu întrebarea despre risc: `ask(state)` dă probabilitățile pentru A, B și „la fel”. */
+export function client({ root = ROOT, ...opts } = {}) {
+  const api = systemOne({ root, ...opts });
+  const ask = (st) =>
+    api.request(st, QUESTIONS, (answers) => {
+      const p = answers.risk?.probabilities;
+      return p && ['A', 'B', 'equal'].every((o) => Number.isFinite(p[o])) ? p : null;
+    });
+  return { ask, hasKey: api.hasKey };
 }
 
 /** Un proiect față de toate reperele, în ambele ordini (24 de cereri): θ, eroarea și răspunsurile brute. */

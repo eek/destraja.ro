@@ -1,28 +1,35 @@
 #!/usr/bin/env node
-// Clasifică articolele din data/news/<slug>.json cu trei cititori: două modele de decizie rulate local
-// (scripts/local-models), GLiDE (Fastino) și d1-3B (Liquid AI), plus GPT-6 Luna prin Codex, în același mediu izolat
-// ca restul modelelor (scripts/lib/ai-cli.mjs). Pentru fiecare link verificat, din `articles` și din `pending`, fiecare
+// Clasifică articolele din data/news/<slug>.json cu trei cititori: GLiDE (Fastino), model de decizie rulat local
+// (scripts/local-models), d3-ultra (vLLM), model deschis întrebat prin System One (scripts/lib/systemone.mjs), și
+// GPT-6 Luna prin Codex, în același mediu izolat ca restul modelelor (scripts/lib/ai-cli.mjs). Pentru fiecare link verificat, din `articles` și din `pending`, fiecare
 // răspunde la patru întrebări cu variante fixe: poziția față de proiect, tipul sursei, dacă articolul chiar e despre
 // proiect și dacă e de fapt comunicatul unui partid sau politician. Niciunul nu are unelte; articolul e doar „starea”
 // pe care o citesc. Site-ul pune eticheta doar unde cel puțin doi sunt de acord (src/lib/press.ts).
 //
 // Fiecare articol primește doar răspunsurile care îi lipsesc: dacă Luna nu răspunde azi, îl întrebăm mâine, fără să
-// rulăm din nou modelele locale.
+// rulăm din nou ceilalți cititori.
+//
+// d3-ultra a luat locul lui d1-3B (Liquid AI, local) pe 15 decembrie 2026, după un test pe 514 articole față de
+// etichetele pe care Gemini 4 Neon și GPT 6.1 Sol le-au dat la fel (~/work/destraja-eval/stance-d3-prompts/REPORT.md):
+// cu GLiDE și Luna, poziția corectă apare la ~81% din articole în loc de ~77%, cu jumătate din etichetele greșite, iar
+// tipul sursei corect la ~84% în loc de ~70%.
 //
 //   node scripts/straja-stance.mjs              articolele cărora le lipsește un răspuns
 //   node scripts/straja-stance.mjs --all        reclasifică tot (de exemplu după ce schimbi întrebările)
 //   node scripts/straja-stance.mjs b563         doar proiectele al căror slug conține „b563”
-//   node scripts/straja-stance.mjs --no-luna    doar modelele locale
+//   node scripts/straja-stance.mjs --no-luna    fără Luna
+//   node scripts/straja-stance.mjs --readers=d3 doar cititorii numiți (glide, d3, luna), de exemplu ca să completezi d3
 //   node scripts/straja-stance.mjs --prepare    doar citește paginile și scrie cererile în .cache/decide, fără modele
 //   node scripts/straja-stance.mjs --max=60     cel mult 60 de articole, cele mai noi întâi; restul la rularea următoare
 //
-// Fără modelele locale instalate (scripts/local-models/README.md) rulează doar Luna.
+// Fără GLiDE instalat (scripts/local-models/README.md) sau fără VLLM_API_KEY, rulează cititorii care au rămas.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { articleText, fetchPage, mapLimit, pageTitle, quoteFound, urlKey } from './lib/web.mjs';
 import { DECISION_MODELS, available, decide, extractArticles } from './lib/decide.mjs';
+import { client as systemOne, EndpointDown } from './lib/systemone.mjs';
 import { runModel } from './lib/ai-cli.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { chamberBills } from './lib/news-bills.mjs';
@@ -35,7 +42,9 @@ const VERSION = 2;
 const args = process.argv.slice(2);
 const all = args.includes('--all');
 const prepare = args.includes('--prepare');
-const luna = !args.includes('--no-luna');
+const readers = args.find((a) => a.startsWith('--readers='))?.slice(10).split(',');
+const use = (key) => !readers || readers.includes(key);
+const luna = !args.includes('--no-luna') && use('luna');
 const only = args.find((a) => !a.startsWith('--'));
 // Un singur articol durează cam un minut cu trei cititori; în rularea zilnică, un val mare (636 de articole pe 14
 // decembrie 2026, presa nouă pentru proiectele Camerei) ținea publicarea pe loc ore întregi. Restul rămâne pe a doua zi.
@@ -79,6 +88,31 @@ const QUESTIONS = {
   },
 };
 
+// d3-ultra primește două cereri: poziția, „despre” și „comunicat” cu întrebările de mai sus, iar tipul sursei singur, cu
+// criterii mai clare. Testul din 15 decembrie: d3 citea presa economică și juridică drept presă națională; cu întrebarea
+// asta, pusă singură, tipul sursei e corect la 89% din articole în loc de 75%. GLiDE și Luna rămân la întrebarea de sus
+// (cu formularea nouă, Luna a ieșit mai slabă).
+const D3_SOURCE = {
+  type: 'choice',
+  instructions:
+    'What kind of publication is this? Classify the outlet itself, judging mainly by its name and web address and then by the text. The topic of the bill does not decide it: a general news site writing about an energy bill is still general news.',
+  criteria: {
+    national_news: 'A general-interest national news outlet with its own newsroom: a national daily, TV or radio station, news agency, or a news site covering all topics.',
+    local_news: 'A local or regional news outlet: a city or county newspaper, news site, TV or radio station, often named after its city, county or region, even when it covers national politics.',
+    trade_press:
+      'Specialist or trade press: business, finance and economic news (for example Profit.ro, Ziarul Financiar, Economica.net, Economedia, DCBusiness, Bursa, Wall-Street.ro), legal news (for example Juridice.ro, Avocatnet.ro), and sector press (construction, energy, IT, agriculture, health, transport).',
+    party_or_politician: QUESTIONS.source.criteria.party_or_politician,
+    aggregator:
+      "A site that mostly republishes other outlets' stories or press releases, rewritten or verbatim, with little or no own reporting; it often credits another source or reads like an automatic news feed.",
+    opinion_blog: 'A blog, a personal site or an opinion site.',
+    ngo_or_institution: QUESTIONS.source.criteria.ngo_or_institution,
+  },
+};
+const D3_GROUPS = [
+  { stance: QUESTIONS.stance, about: QUESTIONS.about, release: QUESTIONS.release },
+  { source: D3_SOURCE },
+];
+
 // Cel mult 6.000 de caractere, în jurul pasajului cu citatul verificat la găsire.
 function window(text, quote) {
   const at = quote ? text.indexOf(quote.slice(0, 60)) : -1;
@@ -119,13 +153,36 @@ async function askLuna(requests, onProgress) {
   return answers;
 }
 
+// d3-ultra: cele două cereri ale unui articol (D3_GROUPS), unite într-un răspuns cu forma celorlalți cititori. Dacă
+// serviciul cade, ne oprim cu ce avem; restul se cere la rularea următoare.
+async function askD3(api, requests, onProgress) {
+  const answers = new Map();
+  const read = (questions) => (a) => (Object.keys(questions).every((q) => a[q]) ? a : null);
+  let down = null;
+  await mapLimit(requests, 8, async (r) => {
+    if (down) return;
+    try {
+      const parts = await Promise.all(D3_GROUPS.map((questions) => api.request(r.state, questions, read(questions))));
+      answers.set(r.id, Object.assign({}, ...parts));
+      onProgress?.(answers);
+    } catch (err) {
+      if (err instanceof EndpointDown) down = err;
+      else console.log(`  d3-ultra, articolul ${r.id}: ${err.message}`);
+    }
+  });
+  if (down) console.log(`  d3-ultra nu răspunde (${down.message}); ${answers.size} din ${requests.length} articole, restul data viitoare`);
+  return answers;
+}
+
 async function main() {
-  const models = DECISION_MODELS.filter(available);
-  if (!models.length && !luna && !prepare) {
-    console.log('Modelele locale nu sunt instalate (scripts/local-models/README.md); sar peste clasificare.');
+  const models = DECISION_MODELS.filter((m) => use(m.key) && available(m));
+  const d3 = use('d3') ? systemOne({ root: ROOT }) : null;
+  const remote = [...(d3?.hasKey ? ['d3'] : []), ...(luna ? ['luna'] : [])];
+  if (!models.length && !remote.length && !prepare) {
+    console.log('Niciun cititor disponibil (GLiDE nu e instalat, lipsește VLLM_API_KEY, fără Luna); sar peste clasificare.');
     return;
   }
-  const wanted = [...models.map((m) => m.key), ...(luna ? ['luna'] : [])];
+  const wanted = [...models.map((m) => m.key), ...remote];
   const files = fs
     .readdirSync(NEWS)
     .filter((f) => f.endsWith('.json') && (!only || f.includes(only.toLowerCase())))
@@ -219,8 +276,10 @@ async function main() {
       }
       // Ce lipsește încă (de exemplu Luna, fără răspuns azi) se cere la rularea următoare.
       if (!Object.keys(answers).length) return;
-      // GLiDE a luat locul lui Clef: cu amândoi ar fi patru cititori și „doi din trei” n-ar mai fi o majoritate.
+      // GLiDE a luat locul lui Clef, iar d3-ultra pe al lui d1-3B: cu amândoi ar fi patru cititori și „doi din trei”
+      // n-ar mai fi o majoritate.
       if (answers.glide) delete answers.clef;
+      if (answers.d3) delete answers.d1;
       item.decision = { v: VERSION, checkedAt: today, text: sources[i], models: answers };
       delete item.clef;
       touched.add(file);
@@ -230,6 +289,13 @@ async function main() {
     for (const file of touched) writeFileAtomic(file, JSON.stringify(docs.get(file), null, 2) + '\n');
     return ok;
   };
+  // d3-ultra răspunde de câteva ori pe secundă: pe parcurs salvăm cel mult o dată la 10 secunde, ca la modelele locale.
+  let lastSave = 0;
+  const throttledSave = () => {
+    if (Date.now() - lastSave < 10_000) return;
+    lastSave = Date.now();
+    save();
+  };
 
   for (const model of models) {
     if (!asked(model.key).length) continue;
@@ -238,6 +304,13 @@ async function main() {
         byModel[model.key] = answers;
         save();
       },
+    });
+    save();
+  }
+  if (remote.includes('d3') && asked('d3').length) {
+    byModel.d3 = await askD3(d3, asked('d3'), (answers) => {
+      byModel.d3 = answers;
+      throttledSave();
     });
     save();
   }

@@ -7,17 +7,25 @@ de lege sau un articol și câteva întrebări cu variante fixe, și dau o proba
 |---|---|---|---|---|
 | [GLiDE v1.2](https://huggingface.co/fastino/GLiDE) (conversia noastră la MLX) | Fastino | 27B, 8 biți | Fastino Community License | MLX |
 | [Clef](https://huggingface.co/Cloudflare/clef) ([conversia MLX](https://huggingface.co/mlx-community/clef-8bit)), până pe 6 noiembrie 2026 | Cloudflare | 27B, 8 biți | Apache-2.0 | MLX |
-| [d1-3B](https://huggingface.co/LiquidAI/d1-3B) | Liquid AI | 3B | LFM Open License v1.0 | PyTorch, MPS |
+| [d1-3B](https://huggingface.co/LiquidAI/d1-3B), până pe 15 decembrie 2026 | Liquid AI | 3B | LFM Open License v1.0 | PyTorch, MPS |
 
-La presă citesc GLiDE și d1 (`scripts/straja-stance.mjs`): poziția fiecărui articol față de proiect (critic, favorabil,
-neutru, mixt), tipul sursei, dacă e chiar despre proiect și dacă e comunicatul unui partid. Al treilea cititor e GPT-6
-Luna, prin Codex, în mediul izolat din `scripts/lib/ai-cli.mjs`. Pe site punem eticheta doar unde cel puțin doi din trei
+La presă citește GLiDE (`scripts/straja-stance.mjs`): poziția fiecărui articol față de proiect (critic, favorabil,
+neutru, mixt), tipul sursei, dacă e chiar despre proiect și dacă e comunicatul unui partid. Ceilalți doi cititori nu
+sunt locali: d3-ultra (vLLM, Apache-2.0), prin System One (`scripts/lib/systemone.mjs`), în locul lui d1-3B din 15
+decembrie 2026 (testul: `~/work/destraja-eval/stance-d3-prompts/REPORT.md`), și GPT-6 Luna, prin Codex, în mediul
+izolat din `scripts/lib/ai-cli.mjs`. Pe site punem eticheta doar unde cel puțin doi din trei
 aleg aceeași variantă, fiecare cu cel puțin 60% siguranță.
 
 Pe un set de 46 de articole etichetate de mână, la poziție, Clef a nimerit 78%, d1 85% și Luna 88%. Cu regula „doi din
 trei”, 36 din 40 de articole primesc etichetă și 89% dintre ele sunt corecte; articolele critice: 7 din 8. Le-am încercat și pentru riscul proiectelor, de la 1 la
 10, dar pe textele lungi ale legilor nu țin pasul cu Gemini, Claude și ChatGPT (B563, cu 9,8 la cele trei, primea 4,5),
 așa că acolo nu le folosim.
+
+d3-ultra a luat locul lui d1 după testul din 15 decembrie 2026, pe aceleași 514 articole, față de etichetele pe care
+Gemini 4 Neon și GPT 6.1 Sol le-au dat la fel: singur, la poziție, d1 nimerea 52% și d3 87%; în trio, cu GLiDE și
+Luna, poziția corectă apare la ~81% din articole în loc de ~77%, cu jumătate din etichetele greșite (4 în loc de 8), iar
+tipul sursei corect la ~84% în loc de ~70%. Qwen 4 (35B-A3B, local) și Clef 2 n-au adus nimic peste d3, nici ca al
+treilea cititor, nici ca arbitru la articolele fără etichetă.
 
 GLiDE a luat locul lui Clef după testul din `~/work/destraja-glide/REPORT.md`: pe 514 articole e de acord cu ceilalți
 doi cititori în 93,8% din cazuri, față de 90,1% la Clef, găsește articolele favorabile pe care Clef le dădea neutre și

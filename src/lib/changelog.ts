@@ -70,6 +70,16 @@ export const CHANGELOG: ChangeDay[] = [
           alt: 'Pagina B641/2026: caseta „Consultarea s-a încheiat (B641/2026)”, cu butonul „Vezi fișa pe senat.ro” și explicația că portalul Senatului nu mai primește opinii, iar textele rămân ca model pentru un e-mail către comisii.',
         },
       },
+      {
+        kind: 'schimbat',
+        title: 'Poziția articolelor de presă, mai des corectă',
+        text: 'Unul dintre cele trei modele care spun dacă un articol susține sau critică proiectul e acum d3-ultra (vLLM), un model deschis, în locul lui d1-3B. L-am încercat pe 514 articole, față de răspunsurile pe care Gemini și GPT, întrebate separat, le-au dat la fel: poziția corectă apare acum la 81% din articole, nu la 77%, cu jumătate din etichetele greșite, iar tipul sursei, de exemplu presă de specialitate sau site de partid, e corect la 84%, nu la 70%. Eticheta apare tot doar unde cel puțin două modele sunt de acord.',
+        link: { href: '/metodologie#verificare', label: 'Cine citește presa' },
+        shot: {
+          id: '2026-12-15-presa-d3',
+          alt: 'Metodologia, la „Ce fel de articol e?”: cele trei modele care citesc articolele, GLiDE (Fastino), d3-ultra (vLLM) și GPT-6 Luna, și întrebările la care răspund.',
+        },
+      },
     ],
   },
   {

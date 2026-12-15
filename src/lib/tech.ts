@@ -16,8 +16,9 @@ import { FEATURED_ID } from './site';
 export const OCR_ENGINE = { name: 'MinerU', maker: 'OpenDataLab', check: 'Tesseract', via: 'ocrmypdf', language: 'română' } as const;
 
 /**
- * Modelele de decizie care rulează local, pe Mac-ul întreținătorului (scripts/local-models). Răspund la întrebările
- * fixe din PRESS_QUESTIONS, cu o probabilitate pentru fiecare variantă.
+ * Modelul de decizie care rulează local, pe Mac-ul întreținătorului (scripts/local-models). Răspunde la întrebările
+ * fixe din PRESS_QUESTIONS, cu o probabilitate pentru fiecare variantă. (Până pe 15 decembrie 2026, și d1-3B, de la
+ * Liquid AI; acum d3-ultra, prin System One, ține locul lui.)
  */
 export const LOCAL_MODELS = [
   {
@@ -29,8 +30,10 @@ export const LOCAL_MODELS = [
     engine: 'MLX',
     weights: 'fastino/GLiDE v1.2, convertit de noi',
   },
-  { name: 'd1-3B', maker: 'Liquid AI', license: 'LFM Open License v1.0', params: '3 miliarde', runtime: 'PyTorch, pe GPU-ul Mac-ului', engine: 'PyTorch', weights: 'LiquidAI/d1-3B' },
 ] as const;
+
+/** Al doilea cititor al presei: model de decizie deschis, întrebat prin System One, același serviciu ca la comparația pe perechi. */
+export const OPEN_READER = { name: 'd3-ultra', maker: 'vLLM', license: 'Apache-2.0', params: '27 de miliarde', runtime: 'prin System One, serviciul gratuit al vLLM' } as const;
 
 /** Al treilea cititor al presei: nu e local, rulează prin Codex, în același mediu izolat ca Gemini, Claude și ChatGPT. */
 export const REMOTE_READER = { name: 'GPT-6 Luna', maker: 'OpenAI', runtime: 'prin Codex CLI, fără unelte' } as const;

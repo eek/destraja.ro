@@ -164,7 +164,7 @@ export default function BillNews({ billId, news, builtOn }: { billId: string; ne
               ? 'Articole găsite de Gemini, Claude și ChatGPT prin căutare pe web și de indexul nostru de știri, apoi verificate pe site-ul publicației.'
               : 'Articole găsite de indexul nostru de știri, care citește publicațiile pe care le urmărim; ChatGPT confirmă că sunt chiar despre proiect, iar noi verificăm citatul pe site-ul publicației.'}{' '}
             Poziția față de proiect și tipul sursei le clasifică automat trei
-            modele: GLiDE (Fastino) și d1 (Liquid AI), cu greutăți publice, rulate de noi, plus GPT-6 Luna (OpenAI); punem eticheta doar unde cel
+            modele: GLiDE (Fastino), rulat de noi, d3-ultra (vLLM), model deschis, și GPT-6 Luna (OpenAI); punem eticheta doar unde cel
             puțin două sunt de acord. Site-urile din afara publicațiilor
             pe care le urmărim apar doar dacă articolul e chiar despre proiect și nu e o simplă preluare. Nu le-am scris noi, iar numărul lor nu
             influențează scorul de risc.

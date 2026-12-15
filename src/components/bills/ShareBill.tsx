@@ -127,7 +127,7 @@ function Controls({ share, billId, builtOn, place }: { share: ShareInput; billId
  */
 export function ShareBillButtons({ share, billId, builtOn, className = '' }: { share: ShareInput; billId: string; builtOn: string; className?: string }) {
   return (
-    <div role="group" aria-label="Distribuie proiectul" className={`ml-auto items-center gap-2 ${className}`}>
+    <div role="group" aria-label="Distribuie proiectul" className={`items-center gap-2 ${className}`}>
       <Controls share={share} billId={billId} builtOn={builtOn} place="header" />
     </div>
   );

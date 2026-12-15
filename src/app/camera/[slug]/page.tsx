@@ -66,8 +66,8 @@ import ProcedureTimeline from '@/components/camera/ProcedureTimeline';
 import { chamberHappenings, getBillHistory } from '@/lib/istoric';
 import Cited from '@/components/cite/Cited';
 import Linked from '@/components/links/Linked';
-import ShareBill, { ShareBillButtons } from '@/components/bills/ShareBill';
-import FollowBill from '@/components/bills/FollowBill';
+import ShareBill from '@/components/bills/ShareBill';
+import BillActions, { PrimaryAction } from '@/components/bills/BillActions';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
 import { getVerifiedBillNotices, pdfHref, plainNote } from '@/lib/trimiteri';
@@ -227,6 +227,32 @@ export default async function CameraBillPage({ params }: PageProps) {
     })),
     today: builtOn,
   });
+  // Acțiunea principală din capul paginii: consultarea publică a Camerei cât e deschisă (butonul duce la banda ei), altfel
+  // scrisoarea către comisie din „Ce poți face”, cu aceeași etichetă ca butonul de acolo.
+  const consultDays = f.consultare ? dayDiff(f.consultare.termen, builtOn) : -1;
+  const consultDeadline = f.consultare ? f.consultare.termen.split('-').reverse().join('-') : null;
+  const plural = (action.meeting ? 1 : report.length) > 1;
+  const committeeAction =
+    atChamber && report.length > 0 ? (
+      <PrimaryAction href="#actiune" billId={bill.numar} target="comisie">
+        {action.kind === 'blocat' ? `Cere raportul ${plural ? 'comisiilor' : 'comisiei'}` : 'Scrie comisiei'}
+      </PrimaryAction>
+    ) : null;
+  const primaryAction =
+    f.consultare && consultDays >= 0 ? (
+      <OpenUntil
+        deadline={consultDeadline!}
+        days={consultDays}
+        open={
+          <PrimaryAction href="#consultare" billId={bill.numar} target="consultare">
+            Trimite o propunere
+          </PrimaryAction>
+        }
+        closed={committeeAction}
+      />
+    ) : (
+      committeeAction
+    );
   // Mesajul pentru „Trimite” (src/lib/share.ts): fără analiză, titlul oficial și stadiul.
   const share: ShareInput = {
     title: c?.plainTitle ?? bill.titlu,
@@ -246,11 +272,6 @@ export default async function CameraBillPage({ params }: PageProps) {
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Toate proiectele de la Cameră
         </Link>
-        {/* Pe telefon, „Urmărește” și „Trimite” stau pe rândul cu „Toate proiectele”; pe ecran lat, în colțul antetului. */}
-        <div className="ml-auto flex items-center gap-2 sm:hidden">
-          <FollowBill slug={slug} billId={bill.numar} />
-          <ShareBillButtons share={share} billId={bill.numar} builtOn={builtOn} className="flex" />
-        </div>
         <a
           href={bill.url}
           target="_blank"
@@ -265,16 +286,12 @@ export default async function CameraBillPage({ params }: PageProps) {
       {otherChamber && <OtherChamberPage pair={otherChamber} here="camera" />}
 
       <article className="mt-4">
+        {/* Capul paginii, în ordinea în care decide cititorul: unde e proiectul, ce e, ce schimbă, ce pot face. Apoi, sub o
+            linie, de unde știm: riscul estimat, cât de proaspătă e analiza, fișa Camerei și cine l-a semnat. */}
         <header className={`${panel} overflow-hidden shadow-[var(--shadow-card)]`}>
           {c && <div className={`h-1.5 ${RISK[c.riskLevel].fill}`} aria-hidden />}
           <div className="p-6 sm:p-9">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              {c && (
-                <span className="inline-flex items-center gap-0.5">
-                  <RiskChip level={c.riskLevel} score={c.riskScore} size="md" />
-                  <RiskInfo />
-                </span>
-              )}
               <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${stage === 'plen' ? 'bg-brand text-on-brand' : 'bg-sunken text-body'}`}>
                 {status.chip}
               </span>
@@ -283,32 +300,55 @@ export default async function CameraBillPage({ params }: PageProps) {
                 {f.numarSenat && ` · ${f.numarSenat} la Senat`}
                 {older && ` · înregistrat în ${year}`}
               </span>
-              <div className="ml-auto hidden items-center gap-2 sm:flex">
-                <FollowBill slug={slug} billId={bill.numar} />
-                <ShareBillButtons share={share} billId={bill.numar} builtOn={builtOn} className="flex" />
-              </div>
             </div>
-            {/* Starea proiectului, sub insignă: întâi „niciun pas din …” (StuckLine), apoi prospețimea analizei. */}
+            {/* Pe rândul lui, ca să nu se rupă în coloane înguste pe telefon. */}
+            {f.consultare && consultDays >= 0 && (
+              <OpenUntil
+                deadline={consultDeadline!}
+                days={consultDays}
+                open={
+                  <p className="mt-2 text-sm leading-6">
+                    <span className="mr-1.5 text-muted">Consultare publică:</span>
+                    <LiveDeadline deadline={consultDeadline!} days={consultDays} />
+                  </p>
+                }
+                closed={null}
+              />
+            )}
+            <h1 className="font-display mt-4 text-[clamp(1.7rem,3.6vw,2.6rem)] font-normal leading-[1.15]">{c?.plainTitle ?? bill.titlu}</h1>
+            {c && (
+              <p className="mt-4 text-[17px] leading-7 text-ink sm:text-lg sm:leading-8">
+                <Cited slug={slug} text={c.summaryTlDr} />
+              </p>
+            )}
+            <BillActions primary={primaryAction} slug={slug} billId={bill.numar} share={share} builtOn={builtOn} />
+
+            {c && (
+              <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-5 text-sm">
+                <span className="text-muted">Risc estimat de AI:</span>
+                <span className="inline-flex items-center gap-0.5">
+                  <RiskChip level={c.riskLevel} score={c.riskScore} />
+                  <RiskInfo />
+                </span>
+                <a href="#modele" className="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:decoration-2">
+                  Ce spun cele trei modele
+                </a>
+              </div>
+            )}
+            {/* Starea proiectului: întâi „niciun pas din …” (StuckLine), apoi prospețimea analizei. */}
             {(still || analysis) && (
               <BillHeaderStatus>
                 {still && <StuckLine still={still} href="#unde-e-acum" />}
                 {analysis && <FreshnessStatus analysis={analysis} fresh={fresh} has={{ versions: Boolean(versions), balance: Boolean(balance) }} />}
               </BillHeaderStatus>
             )}
-            {analysis && <ScoreTrajectory analysis={analysis} versions={versions} opinions={avizeOpinions(avize?.documents ?? [])} />}
-            <h1 className="font-display mt-5 text-[clamp(1.7rem,3.6vw,2.6rem)] font-normal leading-[1.15]">{c?.plainTitle ?? bill.titlu}</h1>
-            {c && (
-              <p className="mt-4 text-[17px] leading-7 text-ink sm:text-lg sm:leading-8">
-                <Cited slug={slug} text={c.summaryTlDr} />
-              </p>
-            )}
-            {c && <p className="mt-4 text-sm leading-6 text-muted">Titlul oficial: <Linked text={bill.titlu} slug={slug} /></p>}
             {(related.length > 0 || news) && (
-              <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                 {news && <PressLink press={pressSummary(news)} builtOn={builtOn} />}
                 {related.length > 0 && <RelatedActsLink count={relatedCount(related)} acts={related.length} />}
               </div>
             )}
+            {c && <p className="mt-4 text-sm leading-6 text-muted">Titlul oficial: <Linked text={bill.titlu} slug={slug} /></p>}
             {f.obiect && (
               <div className="mt-5 rounded-xl bg-sunken px-4 py-3">
                 <p className="text-xs font-semibold text-muted">Ce scrie pe fișa Camerei</p>
@@ -359,6 +399,7 @@ export default async function CameraBillPage({ params }: PageProps) {
 
         {c && analysis && (
           <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council} slug={slug}>
+            <ScoreTrajectory analysis={analysis} versions={versions} opinions={avizeOpinions(avize?.documents ?? [])} />
             {pairwise && <PairwiseComparison view={pairwise} level={c.riskLevel} />}
             <ScoreHistory analysis={analysis} versions={versions} />
             {isStale(fresh.analysis) && <StaleNote text="Legea modificată sau textul proiectului s-a schimbat de la această analiză; se actualizează." />}

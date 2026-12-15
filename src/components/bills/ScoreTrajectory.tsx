@@ -157,7 +157,7 @@ const shortDay = (iso: string) => new Intl.DateTimeFormat('ro-RO', { day: 'numer
 const linkCls = 'font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2';
 
 /**
- * Traiectoria scorului, în antetul paginii: de la cât la cât, când și de ce. Nu apare dacă scorul nu s-a mișcat peste
+ * Traiectoria scorului, în secțiunea „Ce spun cele trei modele”: de la cât la cât, când și de ce. Nu apare dacă scorul nu s-a mișcat peste
  * prag (un punct, sau o jumătate de punct peste o graniță de risc) și nici forma nu s-a schimbat.
  */
 export default function ScoreTrajectory({ analysis, versions = null, opinions: given = [] }: { analysis: BillAnalysis; versions?: BillVersions | null; opinions?: Opinion[] }) {

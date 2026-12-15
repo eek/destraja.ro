@@ -20,9 +20,12 @@ const CHIP: Record<PressStance, string> = {
   mixed: 'bg-sunken text-body',
 };
 
-// Tipul sursei îl spunem doar unde nu e evident: publicațiile din afara listei și comunicatele de partid.
+// Comunicatul preluat ca știre: fără poziție, cu o etichetă a lui, ca să nu treacă drept „favorabil” sau „neutru”.
+const RELEASE_CHIP = 'border border-dashed border-line-strong text-muted';
+const RELEASE_TITLE = 'Preia comunicatul sau declarațiile unui partid ori ale unui politician, fără alte voci și fără opinie proprie';
+
+// Tipul sursei îl spunem doar unde nu e evident: publicațiile din afara listei.
 function sourceNote(a: PressArticle) {
-  if (a.release) return 'comunicat de partid sau de politician';
   if (!a.listed && a.source) return SOURCE[a.source];
   return null;
 }
@@ -40,6 +43,11 @@ function ArticleLink({ billId, a, recent }: { billId: string; a: PressArticle; r
         <span className="block font-semibold leading-snug text-ink group-hover/article:underline group-hover/article:underline-offset-4">{a.title}</span>
         <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
           {a.stance && <span className={`rounded-md px-1.5 py-px text-xs font-semibold ${CHIP[a.stance]}`}>{STANCE[a.stance].label}</span>}
+          {a.release && (
+            <span title={RELEASE_TITLE} className={`rounded-md px-1.5 py-px text-xs font-semibold ${RELEASE_CHIP}`}>
+              Doar comunicat
+            </span>
+          )}
           <span>
             {a.outlet} · {a.publishedAt ? formatDateRo(a.publishedAt) : 'dată neprecizată'}
             {sourceNote(a) && ` · ${sourceNote(a)}`}
@@ -84,14 +92,15 @@ const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default function BillNews({ billId, news, builtOn }: { billId: string; news: News; builtOn: string }) {
   const today = useToday(builtOn);
-  const [filter, setFilter] = useState<PressStance | null>(null);
+  const [filter, setFilter] = useState<PressStance | 'release' | null>(null);
   const since = addDays(today, 1 - PRESS_RECENT_DAYS);
   const isRecent = (a: PressArticle) => !!a.publishedAt && a.publishedAt >= since && a.publishedAt <= today;
   const recent = news.articles.filter(isRecent).length;
   const counts = stanceCounts(news.articles);
-  const classified = STANCES.some((s) => counts[s] > 0);
+  const releases = news.articles.filter((a) => a.release).length;
+  const classified = STANCES.some((s) => counts[s] > 0) || releases > 0;
   // Cu un filtru ales le arătăm pe toate cele potrivite; fără, primele trei și restul la cerere.
-  const shown = filter ? news.articles.filter((a) => a.stance === filter) : news.articles;
+  const shown = filter ? news.articles.filter((a) => (filter === 'release' ? a.release : a.stance === filter)) : news.articles;
   const first = filter ? shown.length : initialRows(shown.length, SHOWN);
   const rest = shown.slice(first);
   const row = (a: PressArticle) => (
@@ -140,6 +149,18 @@ export default function BillNews({ billId, news, builtOn }: { billId: string; ne
                     {capitalize(STANCE[s].many)} <span className="tabular-nums opacity-70">{counts[s]}</span>
                   </button>
                 ))}
+                {releases > 0 && (
+                  <button
+                    type="button"
+                    aria-pressed={filter === 'release'}
+                    title={RELEASE_TITLE}
+                    onClick={() => setFilter(filter === 'release' ? null : 'release')}
+                    {...trackAttrs('news_filter', { bill_id: billId, stance: 'release' })}
+                    className={segCls(filter === 'release')}
+                  >
+                    Doar comunicate <span className="tabular-nums opacity-70">{releases}</span>
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -164,8 +185,9 @@ export default function BillNews({ billId, news, builtOn }: { billId: string; ne
               ? 'Articole găsite de Gemini, Claude și ChatGPT prin căutare pe web și de indexul nostru de știri, apoi verificate pe site-ul publicației.'
               : 'Articole găsite de indexul nostru de știri, care citește publicațiile pe care le urmărim; ChatGPT confirmă că sunt chiar despre proiect, iar noi verificăm citatul pe site-ul publicației.'}{' '}
             Poziția față de proiect și tipul sursei le clasifică automat trei
-            modele: GLiDE (Fastino) și d1 (Liquid AI), cu greutăți publice, rulate de noi, plus GPT-6 Luna (OpenAI); punem eticheta doar unde cel
-            puțin două sunt de acord. Site-urile din afara publicațiilor
+            modele: GLiDE (Fastino), rulat de noi, d3-ultra (vLLM), model deschis, și GPT-6 Luna (OpenAI); punem eticheta doar unde cel
+            puțin două sunt de acord. Un articol care doar preia comunicatul unui partid sau politician, fără alte voci, e „doar comunicat”,
+            fără poziție. Site-urile din afara publicațiilor
             pe care le urmărim apar doar dacă articolul e chiar despre proiect și nu e o simplă preluare. Nu le-am scris noi, iar numărul lor nu
             influențează scorul de risc.
           </p>

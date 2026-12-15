@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Check, CornerDownRight, Search } from 'lucide-react';
 import { countWord } from '@/lib/format';
-import { LABEL_MIN_CONFIDENCE, LOCAL_MODELS, PRESS_QUESTIONS, REMOTE_READER, type TechFacts } from '@/lib/tech';
+import { LABEL_MIN_CONFIDENCE, LOCAL_MODELS, OPEN_READER, PRESS_QUESTIONS, REMOTE_READER, type TechFacts } from '@/lib/tech';
 
 // Porțile prin care trece un link de presă (scripts/straja-news.mjs, scripts/lib/web.mjs), în ordinea din cod.
 // Fiecare poartă spune ce lasă să treacă și ce oprește.
@@ -106,7 +106,7 @@ export function PressGates({ facts }: { facts: TechFacts }) {
   );
 }
 
-/** Modelele locale și ce întreabă: patru întrebări fixe, o probabilitate pe variantă, eticheta doar unde sunt de acord. */
+/** Cei trei cititori ai presei și ce întreabă: patru întrebări fixe, o probabilitate pe variantă, eticheta doar unde sunt de acord. */
 export function LocalModels() {
   const threshold = Math.round(LABEL_MIN_CONFIDENCE * 100);
   return (
@@ -114,7 +114,8 @@ export function LocalModels() {
       <div>
         <h3 className="font-display text-2xl leading-tight text-ink sm:text-3xl">Ce fel de articol e?</h3>
         <p className="mt-3 text-[15px] leading-7 text-body">
-          Fiecare articol verificat e citit apoi de trei cititori: două modele de decizie care rulează local, pe Mac, și {REMOTE_READER.name}.
+          Fiecare articol verificat e citit apoi de trei cititori: un model de decizie care rulează local, pe Mac, unul deschis, întrebat prin
+          serviciul vLLM, și {REMOTE_READER.name}.
           Răspund la patru întrebări fixe, cu o probabilitate pentru fiecare variantă. Textul articolului îl curățăm întâi de meniuri și reclame,
           cu trafilatura.
         </p>
@@ -131,6 +132,16 @@ export function LocalModels() {
           ))}
           <li className="py-4">
             <p className="font-semibold text-ink">
+              {OPEN_READER.name} <span className="font-normal text-muted">· {OPEN_READER.maker}</span>
+            </p>
+            <p className="mt-1 text-sm leading-6 text-body">
+              Model de decizie deschis ({OPEN_READER.license}), cu {OPEN_READER.params} de parametri. Nu rulează local: îl întrebăm {OPEN_READER.runtime},
+              ca la comparația pe perechi. Tipul sursei îl întrebăm separat, cu criterii mai precise. vLLM păstrează cererile; trimitem doar
+              articolul publicat și fișa proiectului.
+            </p>
+          </li>
+          <li className="py-4">
+            <p className="font-semibold text-ink">
               {REMOTE_READER.name} <span className="font-normal text-muted">· {REMOTE_READER.maker}</span>
             </p>
             <p className="mt-1 text-sm leading-6 text-body">
@@ -139,7 +150,8 @@ export function LocalModels() {
           </li>
         </ul>
         <p className="mt-4 text-sm leading-6 text-muted">
-          Pe 46 de articole etichetate de mână, acolo unde cel puțin doi au fost de acord, poziția a fost corectă în 89% din cazuri.
+          Pe un test cu 514 articole, cei trei pun o poziție la circa 80% dintre ele. Acolo unde Gemini și GPT, întrebate separat, au dat aceeași
+          poziție, eticheta pusă de cei trei a fost aceeași în 96% din cazuri.
         </p>
       </div>
 
@@ -190,6 +202,11 @@ export function LocalModels() {
           <p className="mt-3 text-sm leading-6 text-body">
             Eticheta apare doar dacă cel puțin doi din trei aleg aceeași variantă, fiecare cu cel puțin {threshold}% încredere. Altfel,
             articolul rămâne fără etichetă.
+          </p>
+          <p className="mt-3 text-sm leading-6 text-body">
+            Dacă, în medie, cei trei spun că articolul e comunicatul unui partid sau al unui politician, nu-i dăm o poziție: scriem „Doar
+            comunicat”. Preia cazul cuiva fără alte voci și fără opinie proprie, iar „favorabil” sau „neutru” ar spune despre publicație ceva
+            ce nu a spus.
           </p>
         </div>
       </div>

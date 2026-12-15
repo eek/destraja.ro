@@ -154,10 +154,10 @@ export interface PressArticle {
   publishedAt: string | null;
   /** Publicație din lista noastră (data/news-outlets.json); celelalte apar doar după clasificare. */
   listed: boolean;
-  /** Null dacă nu e clasificat sau dacă modelul nu e destul de sigur. */
+  /** Null dacă nu e clasificat, dacă modelele nu sunt destul de sigure sau dacă e doar un comunicat (`release`). */
   stance: PressStance | null;
   source: PressSource | null;
-  /** Comunicatul unui partid sau politician, publicat ca știre. */
+  /** Comunicatul unui partid sau politician, publicat ca știre: pe site, „Doar comunicat”, fără poziție. */
   release: boolean;
 }
 

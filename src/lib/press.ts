@@ -1,7 +1,8 @@
 import type { PressArticle, PressSource, PressStance } from './types';
 
-// Pragurile pentru clasificarea făcută de cei trei cititori (scripts/straja-stance.mjs): GLiDE, d1-3B și GPT-6 Luna
-// (până pe 6 noiembrie 2026, Clef în locul lui GLiDE; articolele încă neclasificate de GLiDE îl păstrează pe Clef).
+// Pragurile pentru clasificarea făcută de cei trei cititori (scripts/straja-stance.mjs): GLiDE, d3-ultra și GPT-6 Luna
+// (până pe 6 noiembrie 2026, Clef în locul lui GLiDE; până pe 15 decembrie 2026, d1-3B în locul lui d3-ultra; un
+// articol încă necitit de cel nou îl păstrează pe cel vechi).
 // Punem o etichetă doar unde cel puțin doi aleg aceeași variantă, fiecare cu cel puțin 60% siguranță (cu un singur
 // răspuns, doar el): „neclar” e mai cinstit decât o ghicire.
 const AGREE_MIN = 0.6;
@@ -59,12 +60,17 @@ function agreed<T>(answers: ModelAnswer[], pick: (a: ModelAnswer) => T, confiden
 /**
  * Un link verificat, așa cum îl afișăm. Publicațiile din listă apar mereu; celelalte doar dacă cititorii spun, în medie,
  * că articolul e chiar despre proiect, și nu cad de acord că e o simplă preluare.
+ *
+ * Un articol care e de fapt comunicatul unui partid sau politician nu primește o poziție, ci „Doar comunicat”: preia
+ * cazul cuiva fără alte voci și fără opinie proprie, așa că „favorabil” sau „neutru” ar spune despre publicație ceva ce
+ * nu a spus (decizia din 15 decembrie 2026; în test, la astfel de articole, Gemini și GPT se împărțeau între cele două).
  */
 export function pressArticle(raw: RawPressItem, listed: boolean, title: string): PressArticle | null {
   const answers = Object.values(raw.decision?.models ?? {});
   const about = answers.length > 0 && mean(answers.map((a) => a.about)) >= ABOUT_MIN;
   const source = answers.length ? agreed(answers, (a) => a.source, (a) => a.sourceP) : null;
   if (!listed && (!about || source === 'aggregator')) return null;
+  const release = answers.length > 0 && mean(answers.map((a) => a.release)) >= RELEASE_MIN;
   return {
     url: raw.url,
     title,
@@ -72,9 +78,9 @@ export function pressArticle(raw: RawPressItem, listed: boolean, title: string):
     domain: raw.domain,
     publishedAt: raw.publishedAt ?? null,
     listed,
-    stance: about ? agreed(answers, (a) => a.stance, (a) => a.stanceP) : null,
+    stance: about && !release ? agreed(answers, (a) => a.stance, (a) => a.stanceP) : null,
     source,
-    release: answers.length > 0 && mean(answers.map((a) => a.release)) >= RELEASE_MIN,
+    release,
   };
 }
 

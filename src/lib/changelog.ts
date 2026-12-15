@@ -80,6 +80,15 @@ export const CHANGELOG: ChangeDay[] = [
           alt: 'Metodologia, la „Ce fel de articol e?”: cele trei modele care citesc articolele, GLiDE (Fastino), d3-ultra (vLLM) și GPT-6 Luna, și întrebările la care răspund.',
         },
       },
+      {
+        kind: 'schimbat',
+        title: 'Comunicatele preluate ca știri: „Doar comunicat”, fără poziție',
+        text: 'Un articol care doar preia comunicatul sau declarațiile unui partid ori ale unui politician, fără alte voci și fără opinie proprie, nu mai primește o poziție, ci eticheta „Doar comunicat”, și nu mai intră la „favorabile” sau „neutre”. Până acum, astfel de articole ieșeau când „favorabil”, când „neutru”, iar la aproape un sfert dintre ele nici Gemini și GPT, întrebate separat, nu cădeau de acord. Pe un test cu 514 articole, cam unul din șase e așa. Le poți filtra separat în lista „În presă” a fiecărui proiect.',
+        shot: {
+          id: '2026-12-15-doar-comunicat',
+          alt: 'Lista „În presă” a unui proiect, cu filtrul „Doar comunicate” și articole etichetate „Doar comunicat” în locul poziției.',
+        },
+      },
     ],
   },
   {

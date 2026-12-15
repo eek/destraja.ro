@@ -203,6 +203,11 @@ export function LocalModels() {
             Eticheta apare doar dacă cel puțin doi din trei aleg aceeași variantă, fiecare cu cel puțin {threshold}% încredere. Altfel,
             articolul rămâne fără etichetă.
           </p>
+          <p className="mt-3 text-sm leading-6 text-body">
+            Dacă, în medie, cei trei spun că articolul e comunicatul unui partid sau al unui politician, nu-i dăm o poziție: scriem „Doar
+            comunicat”. Preia cazul cuiva fără alte voci și fără opinie proprie, iar „favorabil” sau „neutru” ar spune despre publicație ceva
+            ce nu a spus.
+          </p>
         </div>
       </div>
     </div>

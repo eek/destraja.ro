@@ -200,7 +200,8 @@ function collect(bills, state) {
       const key = `${a.domain.replace(/^(www|m|amp)\./, '')}|${title.toLowerCase()}`;
       if (seenKeys.has(key)) continue;
       seenKeys.add(key);
-      press.push({ ...a, title, bill: b, stance: pressArticle(a, true, title)?.stance ?? null });
+      const shown = pressArticle(a, true, title);
+      press.push({ ...a, title, bill: b, stance: shown?.stance ?? null, release: shown?.release ?? false });
     }
   }
   press.sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '') || b.bill.score - a.bill.score);
@@ -252,7 +253,8 @@ function billRow(b, press = []) {
 }
 
 // Poziția față de proiect, unde cititorii presei sunt de acord; neutrele nu le marcăm, ca pe cardul de pe site.
-const stanceLabel = (a) => (a.stance && a.stance !== 'neutral' ? STANCE[a.stance].label : null);
+// Un comunicat preluat ca știre e „Doar comunicat”, ca pe site (src/lib/press.ts), nu o poziție.
+const stanceLabel = (a) => (a.release ? 'Doar comunicat' : a.stance && a.stance !== 'neutral' ? STANCE[a.stance].label : null);
 
 const stanceTag = (a) => (stanceLabel(a) ? ` · <strong class="lt-ink" style="color:${C.ink};font-weight:600">${stanceLabel(a)}</strong>` : '');
 

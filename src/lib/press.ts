@@ -60,12 +60,17 @@ function agreed<T>(answers: ModelAnswer[], pick: (a: ModelAnswer) => T, confiden
 /**
  * Un link verificat, așa cum îl afișăm. Publicațiile din listă apar mereu; celelalte doar dacă cititorii spun, în medie,
  * că articolul e chiar despre proiect, și nu cad de acord că e o simplă preluare.
+ *
+ * Un articol care e de fapt comunicatul unui partid sau politician nu primește o poziție, ci „Doar comunicat”: preia
+ * cazul cuiva fără alte voci și fără opinie proprie, așa că „favorabil” sau „neutru” ar spune despre publicație ceva ce
+ * nu a spus (decizia din 15 decembrie 2026; în test, la astfel de articole, Gemini și GPT se împărțeau între cele două).
  */
 export function pressArticle(raw: RawPressItem, listed: boolean, title: string): PressArticle | null {
   const answers = Object.values(raw.decision?.models ?? {});
   const about = answers.length > 0 && mean(answers.map((a) => a.about)) >= ABOUT_MIN;
   const source = answers.length ? agreed(answers, (a) => a.source, (a) => a.sourceP) : null;
   if (!listed && (!about || source === 'aggregator')) return null;
+  const release = answers.length > 0 && mean(answers.map((a) => a.release)) >= RELEASE_MIN;
   return {
     url: raw.url,
     title,
@@ -73,9 +78,9 @@ export function pressArticle(raw: RawPressItem, listed: boolean, title: string):
     domain: raw.domain,
     publishedAt: raw.publishedAt ?? null,
     listed,
-    stance: about ? agreed(answers, (a) => a.stance, (a) => a.stanceP) : null,
+    stance: about && !release ? agreed(answers, (a) => a.stance, (a) => a.stanceP) : null,
     source,
-    release: answers.length > 0 && mean(answers.map((a) => a.release)) >= RELEASE_MIN,
+    release,
   };
 }
 

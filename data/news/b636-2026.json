@@ -2,7 +2,7 @@
   "slug": "b636-2026",
   "billId": "B636/2026",
   "checkedAt": "2026-11-23T11:24:53.066Z",
-  "indexCheckedAt": "2026-12-14T10:07:27.379Z",
+  "indexCheckedAt": "2026-12-15T15:03:58.617Z",
   "models": {
     "agy": "error: cod 3: error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 14m27s. AGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 14m27s.\",\"status\":\"RESOURCE_EXHAUSTED\",",
     "claude": "ok",
@@ -35,14 +35,6 @@
             "about": 0.994,
             "release": 0.031
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.723,
-            "source": "national_news",
-            "sourceP": 0.399,
-            "about": 0.818,
-            "release": 0.133
-          },
           "luna": {
             "stance": "supportive",
             "stanceP": 0.84,
@@ -50,6 +42,14 @@
             "sourceP": 0.91,
             "about": 0.99,
             "release": 0.01
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.552,
+            "source": "trade_press",
+            "sourceP": 1,
+            "about": 1,
+            "release": 0.008
           }
         }
       }
@@ -68,7 +68,7 @@
       "firstSeenAt": "2026-12-11",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-11",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -79,14 +79,6 @@
             "about": 0.991,
             "release": 0.012
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.867,
-            "source": "national_news",
-            "sourceP": 0.673,
-            "about": 0.706,
-            "release": 0.107
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.88,
@@ -94,6 +86,14 @@
             "sourceP": 0.99,
             "about": 0.99,
             "release": 0.01
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.626,
+            "source": "national_news",
+            "sourceP": 0.993,
+            "about": 1,
+            "release": 0.004
           }
         }
       }
@@ -112,7 +112,7 @@
       "firstSeenAt": "2026-12-11",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-11",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -123,14 +123,6 @@
             "about": 0.958,
             "release": 0.042
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.82,
-            "source": "national_news",
-            "sourceP": 0.754,
-            "about": 0.867,
-            "release": 0.223
-          },
           "luna": {
             "stance": "supportive",
             "stanceP": 0.83,
@@ -138,6 +130,14 @@
             "sourceP": 0.99,
             "about": 0.99,
             "release": 0.02
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.896,
+            "source": "national_news",
+            "sourceP": 0.998,
+            "about": 0.999,
+            "release": 0.003
           }
         }
       }
@@ -156,7 +156,7 @@
       "firstSeenAt": "2026-12-10",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-10",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -167,14 +167,6 @@
             "about": 0.998,
             "release": 0.06
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.682,
-            "source": "local_news",
-            "sourceP": 0.366,
-            "about": 0.835,
-            "release": 0.202
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.94,
@@ -182,6 +174,42 @@
             "sourceP": 0.99,
             "about": 0.99,
             "release": 0.02
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.869,
+            "source": "local_news",
+            "sourceP": 0.989,
+            "about": 1,
+            "release": 0.013
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.antena3.ro/economic/scad-impozitele-pentru-contractele-part-time-parlamentul-a-votat-masura-muncesti-2-ore-platesti-taxe-pentru-2-ore-nu-pentru-8-814260.html",
+      "title": "Scad impozitele pentru contractele part-time. Parlamentul a votat măsura: „Muncești 2 ore, plătești taxe pentru 2 ore, nu pentru 8”",
+      "outlet": "Antena 3 CNN",
+      "domain": "antena3.ro",
+      "publishedAt": "2026-12-09",
+      "foundBy": [
+        "index"
+      ],
+      "quote": "Potrivit deputatei, modificarea elimină obligația angajatorilor de a plăti contribuții raportate la salariul minim pentru angajații care lucrează cu timp parțial, chiar dacă aceștia prestează activitate doar câteva ore pe zi.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-15",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-15",
+        "text": "trafilatura",
+        "models": {
+          "d3": {
+            "stance": "supportive",
+            "stanceP": 0.591,
+            "source": "national_news",
+            "sourceP": 0.984,
+            "about": 1,
+            "release": 0.933
           }
         }
       }
@@ -200,7 +228,7 @@
       "firstSeenAt": "2026-12-10",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-10",
+        "checkedAt": "2026-12-15",
         "text": "pagina",
         "models": {
           "glide": {
@@ -211,14 +239,6 @@
             "about": 0.993,
             "release": 0.14
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.746,
-            "source": "national_news",
-            "sourceP": 0.467,
-            "about": 0.706,
-            "release": 0.245
-          },
           "luna": {
             "stance": "supportive",
             "stanceP": 0.83,
@@ -226,6 +246,14 @@
             "sourceP": 0.87,
             "about": 0.99,
             "release": 0.02
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.541,
+            "source": "trade_press",
+            "sourceP": 0.952,
+            "about": 1,
+            "release": 0.057
           }
         }
       }
@@ -244,7 +272,7 @@
       "firstSeenAt": "2026-12-11",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-11",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -255,14 +283,6 @@
             "about": 0.994,
             "release": 0.349
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.833,
-            "source": "trade_press",
-            "sourceP": 0.519,
-            "about": 0.651,
-            "release": 0.223
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.84,
@@ -270,6 +290,14 @@
             "sourceP": 0.88,
             "about": 0.99,
             "release": 0.02
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.833,
+            "source": "trade_press",
+            "sourceP": 0.998,
+            "about": 1,
+            "release": 0.173
           }
         }
       }
@@ -288,7 +316,7 @@
       "firstSeenAt": "2026-12-10",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-10",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -299,14 +327,6 @@
             "about": 0.993,
             "release": 0.022
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.857,
-            "source": "aggregator",
-            "sourceP": 0.286,
-            "about": 0.777,
-            "release": 0.095
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.94,
@@ -314,6 +334,42 @@
             "sourceP": 0.97,
             "about": 0.99,
             "release": 0.01
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.961,
+            "source": "local_news",
+            "sourceP": 0.947,
+            "about": 1,
+            "release": 0.001
+          }
+        }
+      }
+    },
+    {
+      "url": "https://evz.ro/camera-deputatilor-a-votat-eliminarea-supraimpozitarii-contractelor-part-time-angajatorii-vor-plati-contributii-raportate-la-orele-lucrate.html",
+      "title": "Camera a eliminat supraimpozitarea contractelor part-time",
+      "outlet": "Evenimentul Zilei",
+      "domain": "evz.ro",
+      "publishedAt": "2026-12-09",
+      "foundBy": [
+        "index"
+      ],
+      "quote": "Contractele cu timp parțial nu vor mai fi supraimpozitate, după ce Camera Deputaților a adoptat miercuri proiectul de lege care elimină obligația angajatorilor de a plăti contribuții sociale calculate la nivelul salariului minim brut pentru angajații care lucrează mai puține ore.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-15",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-15",
+        "text": "trafilatura",
+        "models": {
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.675,
+            "source": "national_news",
+            "sourceP": 0.992,
+            "about": 1,
+            "release": 0.014
           }
         }
       }
@@ -332,7 +388,7 @@
       "firstSeenAt": "2026-12-10",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-10",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -343,14 +399,6 @@
             "about": 0.992,
             "release": 0.165
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.616,
-            "source": "national_news",
-            "sourceP": 0.577,
-            "about": 0.731,
-            "release": 0.245
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.87,
@@ -358,6 +406,14 @@
             "sourceP": 0.99,
             "about": 0.99,
             "release": 0.01
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.632,
+            "source": "national_news",
+            "sourceP": 0.999,
+            "about": 1,
+            "release": 0.083
           }
         }
       }
@@ -376,7 +432,7 @@
       "firstSeenAt": "2026-12-11",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-11",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -387,14 +443,6 @@
             "about": 0.995,
             "release": 0.156
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.812,
-            "source": "national_news",
-            "sourceP": 0.425,
-            "about": 0.835,
-            "release": 0.245
-          },
           "luna": {
             "stance": "supportive",
             "stanceP": 0.91,
@@ -402,6 +450,14 @@
             "sourceP": 0.96,
             "about": 0.99,
             "release": 0.02
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.749,
+            "source": "national_news",
+            "sourceP": 0.9,
+            "about": 1,
+            "release": 0.042
           }
         }
       }
@@ -420,7 +476,7 @@
       "firstSeenAt": "2026-12-10",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-10",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -431,14 +487,6 @@
             "about": 0.996,
             "release": 0.012
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.743,
-            "source": "trade_press",
-            "sourceP": 0.58,
-            "about": 0.798,
-            "release": 0.107
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.91,
@@ -446,6 +494,14 @@
             "sourceP": 0.86,
             "about": 0.99,
             "release": 0.01
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.948,
+            "source": "national_news",
+            "sourceP": 0.709,
+            "about": 1,
+            "release": 0.001
           }
         }
       }
@@ -464,7 +520,7 @@
       "firstSeenAt": "2026-12-11",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-11",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -475,14 +531,6 @@
             "about": 0.991,
             "release": 0.015
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.597,
-            "source": "national_news",
-            "sourceP": 0.483,
-            "about": 0.706,
-            "release": 0.148
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.83,
@@ -490,6 +538,14 @@
             "sourceP": 0.99,
             "about": 0.99,
             "release": 0.01
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.826,
+            "source": "national_news",
+            "sourceP": 1,
+            "about": 1,
+            "release": 0
           }
         }
       }
@@ -508,7 +564,7 @@
       "firstSeenAt": "2026-12-10",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-10",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -519,14 +575,6 @@
             "about": 0.994,
             "release": 0.085
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.696,
-            "source": "trade_press",
-            "sourceP": 0.756,
-            "about": 0.777,
-            "release": 0.119
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.87,
@@ -534,6 +582,42 @@
             "sourceP": 0.98,
             "about": 0.99,
             "release": 0.02
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.883,
+            "source": "trade_press",
+            "sourceP": 0.983,
+            "about": 1,
+            "release": 0.026
+          }
+        }
+      }
+    },
+    {
+      "url": "https://ziare.com/contracte-part-time/camera-deputatilor-eliminat-supraimpozitare-angajati-angajatori-2052513",
+      "title": "Camera Deputaților a eliminat supraimpozitarea contractelor part-time. Angajații și angajatorii vor plăti contribuții raportate la veniturile obținute, nu la salariul minim",
+      "outlet": "Ziare.com",
+      "domain": "ziare.com",
+      "publishedAt": "2026-12-09",
+      "foundBy": [
+        "index"
+      ],
+      "quote": "Camera Deputaților a adoptat proiectul de lege care elimină supraimpozitarea contractelor de muncă part-time, astfel încât angajații și angajatorii vor plăti contribuții raportate la veniturile obținute, nu la salariul minim pe economie.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-15",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-15",
+        "text": "trafilatura",
+        "models": {
+          "d3": {
+            "stance": "supportive",
+            "stanceP": 0.625,
+            "source": "aggregator",
+            "sourceP": 0.601,
+            "about": 1,
+            "release": 0.687
           }
         }
       }
@@ -552,7 +636,7 @@
       "firstSeenAt": "2026-12-10",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-10",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -563,14 +647,6 @@
             "about": 0.994,
             "release": 0.182
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.578,
-            "source": "national_news",
-            "sourceP": 0.399,
-            "about": 0.777,
-            "release": 0.133
-          },
           "luna": {
             "stance": "supportive",
             "stanceP": 0.97,
@@ -578,6 +654,14 @@
             "sourceP": 0.83,
             "about": 0.99,
             "release": 0.01
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.52,
+            "source": "aggregator",
+            "sourceP": 0.715,
+            "about": 1,
+            "release": 0.093
           }
         }
       }
@@ -596,7 +680,7 @@
       "firstSeenAt": "2026-12-07",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -607,14 +691,6 @@
             "about": 0.095,
             "release": 0.085
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.847,
-            "source": "local_news",
-            "sourceP": 0.882,
-            "about": 0.223,
-            "release": 0.165
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.91,
@@ -622,6 +698,14 @@
             "sourceP": 0.98,
             "about": 0.28,
             "release": 0.02
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.966,
+            "source": "local_news",
+            "sourceP": 0.99,
+            "about": 0.004,
+            "release": 0.029
           }
         }
       }
@@ -640,7 +724,7 @@
       "firstSeenAt": "2026-11-23",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -651,14 +735,6 @@
             "about": 0.997,
             "release": 0.035
           },
-          "d1": {
-            "stance": "mixed",
-            "stanceP": 0.493,
-            "source": "trade_press",
-            "sourceP": 0.302,
-            "about": 0.905,
-            "release": 0.119
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.91,
@@ -666,6 +742,14 @@
             "sourceP": 0.98,
             "about": 0.99,
             "release": 0.02
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.96,
+            "source": "local_news",
+            "sourceP": 0.619,
+            "about": 1,
+            "release": 0.006
           }
         }
       }
@@ -684,7 +768,7 @@
       "firstSeenAt": "2026-11-23",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-11-23",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -695,14 +779,6 @@
             "about": 0.997,
             "release": 0.035
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.807,
-            "source": "national_news",
-            "sourceP": 0.387,
-            "about": 0.798,
-            "release": 0.133
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.78,
@@ -710,6 +786,14 @@
             "sourceP": 0.82,
             "about": 0.99,
             "release": 0.01
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.929,
+            "source": "aggregator",
+            "sourceP": 0.581,
+            "about": 1,
+            "release": 0.029
           }
         }
       }
@@ -729,7 +813,7 @@
       "firstSeenAt": "2026-11-13",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-11-13",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -740,14 +824,6 @@
             "about": 0.998,
             "release": 0.028
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.861,
-            "source": "national_news",
-            "sourceP": 0.361,
-            "about": 0.905,
-            "release": 0.202
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.98,
@@ -755,6 +831,14 @@
             "sourceP": 0.99,
             "about": 0.99,
             "release": 0.01
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.97,
+            "source": "local_news",
+            "sourceP": 0.965,
+            "about": 1,
+            "release": 0.009
           }
         }
       }
@@ -784,14 +868,6 @@
             "about": 0.996,
             "release": 0.192
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.402,
-            "source": "trade_press",
-            "sourceP": 0.805,
-            "about": 0.798,
-            "release": 0.223
-          },
           "luna": {
             "stance": "supportive",
             "stanceP": 0.86,
@@ -799,6 +875,14 @@
             "sourceP": 0.77,
             "about": 0.99,
             "release": 0.18
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.748,
+            "source": "trade_press",
+            "sourceP": 0.99,
+            "about": 1,
+            "release": 0.16
           }
         }
       }
@@ -817,7 +901,7 @@
       "firstSeenAt": "2026-11-16",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-11-17",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -828,14 +912,6 @@
             "about": 0.998,
             "release": 0.031
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.816,
-            "source": "national_news",
-            "sourceP": 0.411,
-            "about": 0.893,
-            "release": 0.165
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.91,
@@ -843,6 +919,14 @@
             "sourceP": 0.99,
             "about": 0.99,
             "release": 0.01
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.954,
+            "source": "national_news",
+            "sourceP": 0.998,
+            "about": 1,
+            "release": 0.019
           }
         }
       }
@@ -861,7 +945,7 @@
       "firstSeenAt": "2026-12-07",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-12-07",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -872,14 +956,6 @@
             "about": 0.113,
             "release": 0.119
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.841,
-            "source": "national_news",
-            "sourceP": 0.463,
-            "about": 0.349,
-            "release": 0.202
-          },
           "luna": {
             "stance": "neutral",
             "stanceP": 0.92,
@@ -887,6 +963,14 @@
             "sourceP": 0.98,
             "about": 0.78,
             "release": 0.03
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.978,
+            "source": "local_news",
+            "sourceP": 0.994,
+            "about": 0.009,
+            "release": 0.026
           }
         }
       }
@@ -907,7 +991,7 @@
       "firstSeenAt": "2026-11-23",
       "decision": {
         "v": 2,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-12-15",
         "text": "trafilatura",
         "models": {
           "glide": {
@@ -918,14 +1002,6 @@
             "about": 0.998,
             "release": 0.05
           },
-          "d1": {
-            "stance": "neutral",
-            "stanceP": 0.532,
-            "source": "aggregator",
-            "sourceP": 0.333,
-            "about": 0.867,
-            "release": 0.095
-          },
           "luna": {
             "stance": "supportive",
             "stanceP": 0.84,
@@ -933,6 +1009,14 @@
             "sourceP": 0.92,
             "about": 0.99,
             "release": 0.02
+          },
+          "d3": {
+            "stance": "supportive",
+            "stanceP": 0.521,
+            "source": "local_news",
+            "sourceP": 0.97,
+            "about": 1,
+            "release": 0.043
           }
         }
       }

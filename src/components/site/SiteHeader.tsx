@@ -8,6 +8,7 @@ import {
   BookmarkCheck,
   BookOpen,
   Building2,
+  CalendarClock,
   CalendarDays,
   ChartColumn,
   ChevronDown,
@@ -43,6 +44,7 @@ const GROUPS: NavGroup[] = [
     key: 'parlament',
     label: 'Parlament',
     items: [
+      { href: '/termene', label: 'Unde poți interveni', desc: 'Termenele deschise la ambele camere, de la primul care se închide', icon: CalendarClock, match: starts('/termene') },
       { href: '/senat', label: 'Senat', desc: 'Proiecte în consultare publică', icon: Landmark, match: starts('/senat', '/legi') },
       { href: '/camera', label: 'Camera', desc: 'Unde au ajuns proiectele la deputați', icon: Building2, match: starts('/camera') },
       { href: '/ordonante', label: 'Ordonanțe de urgență', desc: 'Ce decide Guvernul, în vigoare din prima zi', icon: ScrollText, match: starts('/ordonante') },

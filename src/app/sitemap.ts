@@ -15,6 +15,7 @@ const STATIC = [
   '/',
   '/senat',
   '/camera',
+  '/termene',
   '/ordonante',
   '/agenda',
   '/uitate',

@@ -1,5 +1,6 @@
 import type { RiskLevel } from './types';
 import { countWord } from './format';
+import { openDeadlines } from './termene';
 
 /**
  * „Ce e nou azi” de pe prima pagină: ce s-a întâmplat în ultimele zile la proiectele din ambele camere, câte un rând pe
@@ -167,17 +168,16 @@ export function attentionText(a: AziItem['attention']) {
 }
 
 /**
- * Ce trimitem în pagină: primele `n` proiecte din listă și primele `n` cu termen deschis, pentru ziua build-ului, cu cel
+ * Ce trimitem în pagină: primele `n` proiecte din listă și primele `n` termene care se închid, pentru ziua build-ului, cu cel
  * mult trei pași fiecare. Restul (sute de rânduri de la Cameră) ar îngreuna pagina degeaba; în browser, ordinea se reface
  * pentru ziua de azi doar între acestea.
  */
 export function forPage(items: AziItem[], today: string, n = 40): AziItem[] {
   const keep = new Set([
     ...rankToday(items, today).slice(0, n).map((i) => i.key),
-    ...rankToday(items.filter((i) => i.deadlines.length), today, { deadlineDays: Infinity })
-      .filter((i) => i.next)
+    ...openDeadlines(items, today)
       .slice(0, n)
-      .map((i) => i.key),
+      .map((d) => d.item.key),
   ]);
   return items
     .filter((i) => keep.has(i.key))

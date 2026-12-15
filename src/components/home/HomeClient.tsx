@@ -8,6 +8,7 @@ import { RISK, RISK_LEVELS } from '@/lib/risk';
 import { countWord, fmt } from '@/lib/format';
 import { dayDiff } from '@/lib/cdep-text';
 import { rankToday, type AziItem } from '@/lib/azi';
+import { openDeadlines } from '@/lib/termene';
 import { riskCounts } from '@/lib/stats';
 import { useLiveBills, useToday } from '@/lib/useLiveBills';
 import { trackAttrs } from '@/lib/analytics';
@@ -20,6 +21,7 @@ import VillageHero from './sat/VillageHero';
 import SearchBox from '@/components/search/SearchBox';
 import SubscribeForm from '@/components/alerts/SubscribeForm';
 import { DeadlineList, NewsList, TodayStrip } from './Azi';
+import HowToAct from './HowToAct';
 
 // Exemplele de sub căutarea din prima pagină: un subiect, un număr de proiect, o lege.
 const HERO_EXAMPLES = ['chirii pentru tineri', 'B598/2026', 'Codul fiscal'];
@@ -206,6 +208,7 @@ export default function HomeClient({
   cam,
   press,
   azi,
+  deadlineDates,
 }: {
   bills: BillLite[];
   builtOn: string;
@@ -215,6 +218,8 @@ export default function HomeClient({
   press: { total: number; latest: HomePress[] };
   /** Proiectele pentru „Ce e nou azi” și pentru termene (src/lib/azi-data.ts, tăiate cu forPage). */
   azi: AziItem[];
+  /** Ziua fiecărui termen deschis la build, la ambele camere: câte mai sunt azi, pentru legătura spre /termene. */
+  deadlineDates: string[];
 }) {
   const bills = useLiveBills(initial);
   const today = useToday(builtOn);
@@ -254,7 +259,8 @@ export default function HomeClient({
 
   // Ce e nou azi și termenele deschise, în ordinea importanței de acum (src/lib/azi.ts), refăcute pentru ziua de azi.
   const ranked = useMemo(() => rankToday(azi, today), [azi, today]);
-  const deadlines = useMemo(() => rankToday(azi.filter((i) => i.deadlines.length), today, { deadlineDays: Infinity }).filter((p) => p.next), [azi, today]);
+  const deadlines = useMemo(() => openDeadlines(azi, today), [azi, today]);
+  const deadlineTotal = deadlineDates.filter((d) => d >= today).length;
 
   // Ce merită urmărit: cele mai mari scoruri din ambele camere.
   const both = [...cam.riskiest.map((c) => camItem(c, c.stage)), ...senOpen.map((s) => senItem(s.b, `consultare deschisă până pe ${longDate(s.date)}`))].sort(byScore);
@@ -307,6 +313,20 @@ export default function HomeClient({
         </Container>
       </section>
 
+      <section id="interveni" aria-labelledby="interveni-title" className="scroll-mt-20 border-t border-line py-14 lg:py-20">
+        <Container>
+          <SectionHead id="interveni-title" title="Unde poți interveni acum">
+            Toate termenele încă deschise, la Senat și la Cameră, de la cel care se închide primul. Pe pagina proiectului găsești ce poți trimite și unde.
+          </SectionHead>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-start lg:gap-14">
+            <div className="min-w-0">
+              <DeadlineList deadlines={deadlines} total={Math.max(deadlineTotal, deadlines.length)} />
+            </div>
+            <HowToAct className="lg:sticky lg:top-24" level={3} />
+          </div>
+        </Container>
+      </section>
+
       <section id="noutati" aria-labelledby="noutati-title" className="scroll-mt-20 border-t border-line py-14 lg:py-20">
         <Container>
           <SectionHead id="noutati-title" title="Ce s-a schimbat în ultima săptămână">
@@ -315,51 +335,6 @@ export default function HomeClient({
             organizații, opinii depuse), apoi restul.
           </SectionHead>
           <NewsList ranked={ranked} today={today} />
-        </Container>
-      </section>
-
-      <section id="interveni" aria-labelledby="interveni-title" className="scroll-mt-20 border-t border-line py-14 lg:py-20">
-        <Container>
-          <SectionHead id="interveni-title" title="Unde poți interveni acum">
-            Toate termenele încă deschise, la Senat și la Cameră, după aceeași regulă: un proiect nou cu risc ridicat și cele riscante care se închid în
-            3 zile stau primele, chiar dacă termenul celui nou e peste o lună.
-          </SectionHead>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-start lg:gap-14">
-            <div>
-              <DeadlineList ranked={deadlines} today={today} />
-            </div>
-            <aside aria-labelledby="cum-intervii" className="grid gap-5 rounded-[18px] bg-sunken p-6 lg:sticky lg:top-24">
-              <h3 id="cum-intervii" className="font-display text-[1.35rem] font-semibold text-ink">
-                Cum intervii
-              </h3>
-              <div>
-                <h4 className="text-[15.5px] font-bold text-ink">La Senat: consultarea publică</h4>
-                <p className="mt-1 text-[15px] leading-relaxed text-body">
-                  Oricine poate trimite o opinie cât timp consultarea e deschisă. Pe pagina proiectului găsești textul gata făcut pentru formularul Senatului și un memoriu .docx.
-                </p>
-              </div>
-              <div>
-                <h4 className="text-[15.5px] font-bold text-ink">La Cameră: consultarea publică</h4>
-                <p className="mt-1 text-[15px] leading-relaxed text-body">
-                  Când Camera e prima care dezbate un proiect, oricine poate trimite o propunere până la termen, printr-un formular de pe cdep.ro. Butonul e pe pagina proiectului.
-                </p>
-              </div>
-              <div>
-                <h4 className="text-[15.5px] font-bold text-ink">La Cameră: amendamentele</h4>
-                <p className="mt-1 text-[15px] leading-relaxed text-body">
-                  Amendamentele le depun deputații, în comisia care face raportul. Pe pagina proiectului vezi comisia și le poți scrie deputaților din ea.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2.5">
-                <Link href="/senat#legi" className={`${btnSecondary} min-h-11 px-4 text-[15px]`}>
-                  Consultările Senatului
-                </Link>
-                <Link href="/camera?termen=deschis" className={`${btnSecondary} min-h-11 px-4 text-[15px]`}>
-                  Termenele Camerei
-                </Link>
-              </div>
-            </aside>
-          </div>
         </Container>
       </section>
 

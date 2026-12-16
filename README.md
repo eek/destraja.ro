@@ -58,6 +58,19 @@ E un proiect civic independent, pe care îl fac și îl întrețin în timpul me
   <img src=".github/readme/bill-light.webp" alt="Pagina unui proiect pe destrajă.ro">
 </picture>
 
+### Punctul de vedere scris cu Claude Code
+
+Skill-ul [`punct-de-vedere`](.claude/skills/punct-de-vedere/SKILL.md) scrie cu tine punctul de vedere: citește analiza
+proiectului, te întreabă cine ești și cum te atinge legea, apoi pune e-mailul ca ciornă, cu memoriul .docx atașat, ca
+să-l trimiți tu. Dă și textele pentru formularul Senatului, numărate la limitele lui. Pornește `claude` în clona
+repo-ului și scrie `/punct-de-vedere https://destraja.ro/legi/b563-2026`. Ca să-l folosești din orice folder, copiază
+`.claude/skills/punct-de-vedere/` în `~/.claude/skills/`.
+
+Întrebările vin din skill-ul [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) al lui Matt Pocock: câte o rundă, cu un
+răspuns propus la fiecare întrebare. Un punct de vedere cântărește când arată un caz real, pe care inițiatorii nu l-au
+văzut, iar întrebările scot acel caz la iveală. Instalează-l cu `claude plugins install mattpocock-skills`; fără el,
+skill-ul folosește o copie (licență MIT) din `references/`.
+
 ## Cum funcționează
 
 În fiecare zi lucrătoare la 09:30 rulează pe Mac-ul meu lanțul zilnic (`npm run straja:daily`), ajutat de două mașini virtuale pe NAS-ul meu: una citește listele și agendele Parlamentului pe parcursul zilei, cealaltă servește paginile de la `/acte` și căutarea.

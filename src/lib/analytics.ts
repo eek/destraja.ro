@@ -25,6 +25,8 @@
 // chiar s-a salvat; niciodată lista urmărită și nici linkul ei).
 // bill_action_jump (butonul principal din capul unui proiect, care duce la acțiunea de pe pagină: bill_id, target =
 // kit, consultare, comisie).
+// act_search (căutarea actelor trimisă spre /acte/cauta: from = mo, acasa; niciodată textul căutat) și act_search_open
+// (o sugestie deschisă: act_id, adică id-ul public al actului, rank, from).
 // Niciodată adresa de e-mail.
 
 export const GA_ID = 'G-237KQ8L2FE';

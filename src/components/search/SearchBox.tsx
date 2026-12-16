@@ -87,7 +87,7 @@ export default function SearchBox({ variant = 'hero', initial = '', onSearch }: 
       >
         <Search className={`${hero ? 'h-5 w-5 sm:h-[22px] sm:w-[22px]' : 'h-5 w-5'} shrink-0 text-muted`} aria-hidden />
         <label htmlFor={`${id}-q`} className="sr-only">
-          Caută un proiect de lege, un parlamentar sau un subiect
+          Caută un proiect, o lege, un parlamentar sau un subiect
         </label>
         <input
           id={`${id}-q`}
@@ -101,7 +101,7 @@ export default function SearchBox({ variant = 'hero', initial = '', onSearch }: 
           aria-autocomplete="list"
           aria-activedescendant={expanded && active >= 0 ? `${id}-o${active}` : undefined}
           value={q}
-          placeholder="Proiect, parlamentar sau subiect"
+          placeholder="Proiect, lege, parlamentar sau subiect"
           onFocus={() => {
             warm();
             setOpen(true);

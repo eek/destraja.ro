@@ -174,6 +174,9 @@ export async function searchSite(q: string, signal?: AbortSignal): Promise<{ bil
   return { bills, press: bodies[0]?.presa ?? [], link };
 }
 
+// Starea unei legi, doar când arhiva o dă confirmată; „necunoscut” nu se arată (nu afirmăm nici că e în vigoare).
+export const ACT_STATUS: Record<string, string> = { abrogat: 'Nu mai e în vigoare', suspendat: 'Aplicarea e suspendată', respins: 'Respinsă de Parlament' };
+
 /** O lege găsită în arhiva actelor (destrajă.ro/acte/api/cauta, același API ca uneltele MCP): `exact` când căutarea e
  *  chiar citarea ei („Legea 101/2006”, „OUG 57/2019”, „Codul muncii”), altfel s-a potrivit doar titlul. */
 export type ActHit = { slug: string; cite: string; title: string | null; status: string; path: string; exact: boolean };
@@ -229,6 +232,8 @@ export const actForLabel = (label: string): Promise<ActHit | null> => searchActs
 export const highlightWords = (q: string) => words(q).filter((w) => w.length >= 3);
 
 export const searchHref = (q: string) => `/cauta?q=${encodeURIComponent(q.trim())}`;
+/** Toate actele găsite pentru un text, pe pagina de căutare a arhivei actelor (destrajă.ro/acte/cauta). */
+export const actSearchHref = (q: string) => `/acte/cauta?${new URLSearchParams({ q: q.trim() })}`;
 
 // La un articol de presă deschis, ținta e doar publicația („presa:hotnews.ro”), nu adresa articolului.
 type LogBody = { kind: 'search'; q: string; people: number; bills: number; press: number; exact: boolean } | { kind: 'open'; q: string; target: string; rank: number };

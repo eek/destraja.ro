@@ -51,6 +51,7 @@ export default function SiteFooter() {
               <li><Link href="/uitate" className={linkCls}>Proiecte uitate</Link></li>
               <li><Link href="/parlamentari" className={linkCls}>Parlamentari</Link></li>
               <li><Link href="/presa" className={linkCls}>Presă și date</Link></li>
+              <li><a href="/acte" className={linkCls}>Caută o lege</a></li>
               <li><Link href="/monitorul-oficial" className={linkCls}>Monitorul Oficial, în cifre</Link></li>
               <li><Link href="/mcp" className={linkCls}>Conectează-ți AI-ul (MCP)</Link></li>
               <li><Link href="/metodologie" className={linkCls}>Metodologie</Link></li>

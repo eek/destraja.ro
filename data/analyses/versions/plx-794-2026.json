@@ -1,0 +1,176 @@
+{
+  "slug": "plx-794-2026",
+  "billId": "PL-x 794/2026",
+  "updatedAt": "2026-12-16T09:19:07.982Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L605FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Contribuții la pensie mai mici pentru part-time: părinți cu 2+ copii, tineri până la 29 de ani și tot sectorul de educație și sănătate",
+      "summaryTlDr": "Scutirea pentru părinții cu doi sau mai mulți copii are un scop legitim. Proiectul adaugă însă, fără nicio explicație în expunerea de motive, scutirea pentru toate firmele din educație și sănătate (CAEN 85 și 86) și pentru orice tânăr sub 29 de ani, școlarizat sau nu. Rezultatul este o breșă mare în regula care combate part-time-ul fictiv, fără calcul bugetar și cu risc de ajutor de stat selectiv.",
+      "scores": {
+        "agy": 4,
+        "claude": 5,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/90/4/se912.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Part-time mai ieftin pentru angajatori: tineri sub 29 de ani, părinți cu 2+ copii și tot HoReCa, școlile și sănătatea scapă de contribuția minimă la pensie",
+      "summaryTlDr": "Scopul declarat e bun (părinți și tineri pe piața muncii), dar Senatul a adăugat fără nicio motivare scutiri pe sectoare întregi (HoReCa, învățământ, sănătate), care seamănă cu un ajutor de stat. Măsura reduce chiar contribuțiile la pensie ale oamenilor pe care spune că îi protejează și nu are fișă de impact bugetar.",
+      "scores": {
+        "agy": 5,
+        "claude": 5,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_riscant",
+      "headline": "Senatul extinde scutirea de CAS minim la contractele part-time din hoteluri și restaurante",
+      "summary": "Acum și angajații part-time din hoteluri și restaurante pot plăti CAS doar pe salariul real, deci vor avea pensii mai mici. Excepția pentru părinți a fost restrânsă la părinte sau tutore, iar legea intră în vigoare la 6 luni de la publicare.",
+      "changes": [
+        {
+          "title": "Hotelurile și restaurantele scapă de CAS minim la part-time",
+          "text": "Art. I pct. 2 adaugă lit. h): contractele part-time din CAEN 55 și 56 sunt scutite de contribuția minimă. Angajații din HoReCa vor avea stagiu și puncte de pensie mai mici.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. I pct. 2",
+          "before": null,
+          "after": "h) activează în domeniile prevăzute în diviziunile CAEN: 55 - Hoteluri și alte facilități de cazare și 56 - Restaurante și alte activități de servicii de alimentație.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Excepția pentru părinți nu mai include „susținătorul legal”",
+          "text": "La lit. f) a dispărut noțiunea nedefinită de „susținător legal”, iar excepția se aplică doar părintelui sau tutorelui. Mai puține persoane pierd protecția CAS minim.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. I pct. 2",
+          "before": "f) părintele, tutorele sau susținătorul legal care are în întreținere 2 sau mai mulți copii minori, în vârstă de până la 18 ani;",
+          "after": "f) părinte sau tutore care are în întreținere 2 sau mai mulți copii minori, în vârstă de până la 18 ani;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Legea intră în vigoare la 6 luni de la publicare",
+          "text": "Art. II: inițial legea se aplica începând cu anul următor publicării. Acum intră în vigoare la 6 luni de la publicarea în Monitorul Oficial.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. II",
+          "before": "Art. II – Prevederile prezentei legi intră în vigoare începând cu anul următor publicării legii în Monitorul Oficial al României, Partea I.",
+          "after": "Art. II - Prevederile prezentei legi intră în vigoare la 6 luni de la publicarea în Monitorul Oficial al României, Partea I.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Documente justificative cerute și pentru noua categorie HoReCa",
+          "text": "Alin. (5⁸) obligă angajatorul să ceară documente justificative și pentru situațiile de la lit. h).",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. I pct. 3",
+          "before": "angajatorul solicită documente justificative persoanelor fizice aflate în situațiile prevăzute la alin. (5⁷) lit. a), c), d), f) și g)",
+          "after": "angajatorul solicită documente justificative persoanelor fizice aflate în situațiile prevăzute la alin. (5⁷) lit. a), c), d) și f) - h)",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Part-time din noile categorii: CAS pe salariul real, deci pensii mai mici",
+            "major": true,
+            "article": "art. I pct. 1-2"
+          },
+          {
+            "text": "Scutiri pe sectoare (învățământ, sănătate, HoReCa), nejustificate, posibil ajutor de stat",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Lit. a) elimină condiția școlarizării și urcă vârsta la 29 de ani",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Ambii părinți pot beneficia, deși expunerea spune „unul dintre părinți”",
+            "major": true,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Neclar dacă limita de 29 de ani se aplică elevilor și studenților",
+            "major": false,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "„Activează în domeniile” nu spune dacă se referă la angajator sau salariat",
+            "major": false,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Noțiunea „în întreținere” nu este definită pentru această excepție",
+            "major": false,
+            "article": "art. I pct. 2"
+          }
+        ],
+        "good": [
+          {
+            "text": "Costuri mai mici pentru angajatorii care angajează part-time tineri și părinți",
+            "major": true,
+            "article": "art. I pct. 1-2"
+          },
+          {
+            "text": "Lit. f) nu mai folosește noțiunea nedefinită de „susținător legal”",
+            "major": false,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Angajatorul trebuie să ceară documente justificative pentru aplicarea excepțiilor",
+            "major": false,
+            "article": "art. I pct. 3"
+          },
+          {
+            "text": "Termen de 6 luni pentru adaptare înainte de intrarea în vigoare",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 10,
+        "removed": 9,
+        "same": 0.38
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "17d0a205f3edbb6d",
+        "b": "053282c1bb01ed81",
+        "findings": "5ebeacd9749827d2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-16T09:19:07.982Z"
+    }
+  ]
+}

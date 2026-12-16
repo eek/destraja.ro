@@ -1,0 +1,161 @@
+{
+  "slug": "plx-17-2025",
+  "billId": "PL-x 17/2025",
+  "updatedAt": "2026-12-16T09:29:36.907Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L558FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Teren gratuit de la primărie pentru preoți și călugări care vor să trăiască izolați: chilie de 50 m² și bisericuță de 200 m²",
+      "summaryTlDr": "Primăriile ar pierde bani: preoții și călugării care construiesc pe teren primit gratuit sunt scutiți de toate impozitele și taxele locale, fără limită de timp sau de bunuri, iar terenul poate fi apoi vândut direct, fără licitație. Scopul declarat e legitim, dar textul este copiat din legea pentru tineri (Legea 15/2003) și este plin de goluri: nu spune ce este o „zonă izolată” și nu exclude ariile protejate.",
+      "scores": {
+        "agy": 7,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/10/7/se801.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Terenuri în folosință gratuită și scutiri de taxe pentru clerici",
+      "summaryTlDr": "Clericii eligibili primesc avantaje patrimoniale, iar comunitățile locale suportă costurile urbanistice prevăzute și pierd venituri fiscale. Sprijinirea vieții religioase este legitimă, dar scutirea fiscală formulată pentru persoane și protecțiile insuficiente împotriva folosirii ajutorului în scop personal creează riscuri serioase.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Doar modificări de formă; scutirea fiscală nelimitată și vânzarea terenurilor fără licitație rămân",
+      "summary": "Textul articolelor a rămas același. S-au schimbat doar antetul, o greșeală de scriere și formula finală: proiectul a fost adoptat tacit de Senat, fără dezbatere. Riscurile din forma inițiatorului rămân toate.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Scutire de toate impozitele și taxele locale, fără limită de bunuri sau durată",
+            "major": true,
+            "article": "art. 10"
+          },
+          {
+            "text": "Terenul public poate fi vândut direct clericului, fără licitație publică",
+            "major": true,
+            "article": "art. 8"
+          },
+          {
+            "text": "Folosința gratuită continuă chiar dacă beneficiarul nu mai e cleric",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Nu există garanții la schimbarea destinației sau înstrăinarea chiliei",
+            "major": true,
+            "article": "art. 8"
+          },
+          {
+            "text": "Primăriile plătesc PUZ/PUD din bugetul propriu, fără sursă de finanțare",
+            "major": true,
+            "article": "art. 6"
+          },
+          {
+            "text": "Efectul asupra bugetelor locale nu este cuantificat",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Cererea nu impune dovada apartenenței la clerul unui cult recunoscut",
+            "major": true,
+            "article": "art. 4"
+          },
+          {
+            "text": "Termen de începere a lucrărilor doar pentru locuință, nu și pentru lăcaș",
+            "major": false,
+            "article": "art. 6"
+          },
+          {
+            "text": "Nu este stabilit un termen special de soluționare a cererii",
+            "major": false,
+            "article": "art. 5"
+          },
+          {
+            "text": "Proiectul a trecut tacit de Senat, fără dezbatere",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Suprafețele sunt plafonate: 50 m² pentru chilie, 200 m² pentru lăcaș",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "O persoană beneficiază o singură dată, excepțional de două ori",
+            "major": true,
+            "article": "art. 3"
+          },
+          {
+            "text": "Folosința se retrage dacă locuința nu începe în termen de un an",
+            "major": true,
+            "article": "art. 6"
+          },
+          {
+            "text": "Vânzarea nu este gratuită: prețul îl stabilește un evaluator autorizat",
+            "major": true,
+            "article": "art. 8"
+          },
+          {
+            "text": "Se atribuie doar teren din domeniul privat, prin hotărâre a consiliului local",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Consiliile locale pot stabili criterii suplimentare de atribuire",
+            "major": false,
+            "article": "art. 3"
+          },
+          {
+            "text": "Construcțiile trebuie să respecte legea privind autorizarea lucrărilor de construcții",
+            "major": false,
+            "article": "art. 6"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 4,
+        "same": 0.82
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "8ddc20c8620214ed",
+        "b": "89ab880d6285d4d7",
+        "findings": "c169ce2fc13945ed",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-16T09:29:36.907Z"
+    }
+  ]
+}

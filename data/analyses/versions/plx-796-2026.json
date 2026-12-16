@@ -1,0 +1,156 @@
+{
+  "slug": "plx-796-2026",
+  "billId": "PL-x 796/2026",
+  "updatedAt": "2026-12-16T09:24:44.362Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L600FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Sportivii neplătiți 60 de zile pot pleca de la club fără penalități",
+      "summaryTlDr": "Lege în principal pozitivă: sportivii cu contract de activitate sportivă care nu și-au primit banii mai mult de 60 de zile pot rezilia contractul după o somație de 15 zile, fără să plătească clauze de reziliere și fără să fie blocați la transfer. Riscurile țin de formulare: nu există un prag minim al restanței, iar legea se aplică și contractelor deja semnate, inclusiv pentru datorii mai vechi.",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/700/90/6/se910.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Sportivul neplătit peste 60 de zile poate pleca de la club fără să plătească despăgubiri",
+      "summaryTlDr": "Lege în favoarea sportivilor cu contract de activitate sportivă: dacă nu sunt plătiți peste 60 de zile, pot rupe contractul după o somație de 15 zile, fără penalități, iar federațiile nu îi pot bloca la transfer. Problemele reale sunt aplicarea și la contractele deja în curs, inclusiv pentru restanțe mai vechi, lipsa unui prag minim al restanței și o formulare la alin. (7) care poate goli garanția de conținut.",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără schimbări de fond",
+      "summary": "Proiectul a trecut tacit de Senat, iar textul e practic același cu cel inițial: s-au corectat doar trimiteri la acte normative, antetul și erori de scanare. Riscurile și protecțiile pentru sportivi și cluburi rămân neschimbate.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Se aplică și contractelor în curs, inclusiv restanțelor de dinainte de lege",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Clauzele de reziliere și penalitățile negociate anterior devin nule de drept",
+            "major": true,
+            "article": "art. 14³ alin. (6)"
+          },
+          {
+            "text": "Lipsește un prag minim: orice sumă neplătită, chiar mică sau contestată, permite rezilierea",
+            "major": true,
+            "article": "art. 14³ alin. (1)"
+          },
+          {
+            "text": "Regula diferă de standardul FIFA de două salarii restante, cu risc de conflicte",
+            "major": true,
+            "article": "art. 14³ alin. (1)"
+          },
+          {
+            "text": "Rezilierea poate fi folosită abuziv pentru plecări negociate cu alte cluburi",
+            "major": true,
+            "article": "art. 14³ alin. (1), (4)"
+          },
+          {
+            "text": "Formula „condițiile generale” lasă federațiilor loc să blocheze transferul",
+            "major": true,
+            "article": "art. 14³ alin. (7)"
+          },
+          {
+            "text": "Regulamentele federațiilor sunt înlăturate direct, înainte de a fi modificate",
+            "major": false,
+            "article": "art. V"
+          },
+          {
+            "text": "Adoptat tacit de Senat, fără dezbatere și fără amendamente",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Sportivul neplătit peste 60 de zile poate rezilia contractul",
+            "major": true,
+            "article": "art. 14³ alin. (1)"
+          },
+          {
+            "text": "Sportivul nu plătește despăgubiri, penalități sau clauze de reziliere",
+            "major": true,
+            "article": "art. 14³ alin. (4)"
+          },
+          {
+            "text": "Clubul rămâne dator cu restanțele, dobânda legală și prejudiciul dovedit",
+            "major": true,
+            "article": "art. 14³ alin. (5)"
+          },
+          {
+            "text": "Federațiile nu pot sancționa sportivul și nu pot cere acordul clubului debitor",
+            "major": true,
+            "article": "art. 14³ alin. (7)-(8)"
+          },
+          {
+            "text": "Clubul primește o notificare și 15 zile pentru a plăti",
+            "major": false,
+            "article": "art. 14³ alin. (2)-(3)"
+          },
+          {
+            "text": "Contractele de muncă sunt excluse explicit, deci domeniul de aplicare e clar",
+            "major": false,
+            "article": "art. 14³ alin. (9)"
+          },
+          {
+            "text": "Federațiile și ligile au 90 de zile să-și adapteze regulamentele",
+            "major": false,
+            "article": "art. III"
+          },
+          {
+            "text": "Legea intră în vigoare la 30 de zile de la publicare",
+            "major": false,
+            "article": "art. IV"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 6,
+        "removed": 4,
+        "same": 0.73
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "1d835c2453cda7cd",
+        "b": "0dfec6f39e3ee811",
+        "findings": "087da50368195ad8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-16T09:24:44.362Z"
+    }
+  ]
+}

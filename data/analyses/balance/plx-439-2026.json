@@ -2,33 +2,34 @@
   "slug": "plx-439-2026",
   "billId": "PL-x 439/2026",
   "schema": 2,
+  "revision": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-12-02T09:10:03.274Z",
-  "inputHash": "258baca6a6bb",
+  "updatedAt": "2026-12-16T10:20:53.107Z",
+  "inputHash": "a6eca529de5e",
   "riskScore": 5,
   "input": {
     "textChars": 3750,
     "memoChars": 7007,
     "baseline": {
       "file": "data/baseline/plx-439-2026.json",
-      "key": "941bf4bd1d090767",
+      "key": "f42049a595fccd2c",
       "articlesShown": 3,
       "truncated": false
     }
   },
-  "summary": "O relaxare utilă pentru firmele mici, stricată de o contradicție juridică și o portiță fiscală fără termen.",
+  "summary": "O relaxare utilă pentru firmele mici, stricată de legarea începerii TVA de comunicarea codului de către ANAF și de contradicții interne.",
   "good": [
     {
-      "text": "Legea actuală cere înregistrarea la TVA chiar în ziua depășirii plafonului de 395.000 lei. Proiectul dă un răgaz realist de 3 zile lucrătoare, timp în care firmele mici pot verifica cifrele și depune cererea.",
-      "article": "art. unic pct. 1 și 4",
+      "text": "Micii antreprenori care depășesc plafonul de 395.000 lei primesc 3 zile lucrătoare să ceară înregistrarea în scopuri de TVA, față de regula actuală care îi obligă chiar în ziua depășirii.",
+      "article": "art. unic pct. 1 și 4 (art. 310 alin. (6), art. 316 alin. (1) lit. b))",
       "quote": "trebuie să solicite înregistrarea în scopuri de TVA, conform art.316, în termen de cel mult 3 zile lucrătoare de la data depășirii plafonului.",
       "lawQuote": "trebuie să solicite înregistrarea în scopuri de TVA, conform art. 316, cel târziu la data depășirii plafonului.",
-      "weight": 3
+      "weight": 2
     },
     {
-      "text": "Amână trecerea la taxarea cu TVA până după primirea codului de la ANAF, evitând situația actuală în care firma trebuie să taxeze pe loc, fără cod valid și fără timp să actualizeze casa de marcat.",
-      "article": "art. unic pct. 1",
+      "text": "Firmele mici care se înregistrează la timp nu mai sunt forțate să colecteze TVA chiar în ziua depășirii, înainte de a primi codul de TVA și de a putea reconfigura casa de marcat.",
+      "article": "art. unic pct. 1 (art. 310 alin. (6))",
       "quote": "Regimul normal de taxare se aplică începând cu ziua următoare comunicării codului de înregistrare în scopuri de TVA.",
       "lawQuote": "Regimul normal de taxare se aplică din data depășirii plafonului prevăzut la alin. (1), începând cu tranzacția care conduce la depășirea plafonului.",
       "weight": 2
@@ -36,35 +37,41 @@
   ],
   "bad": [
     {
-      "text": "Contradicție directă: art. 310 fixează înregistrarea tardivă sau din oficiu după 3 zile, dar art. 316 o face valabilă abia după comunicarea codului. Firmele prinse târziu de ANAF ar putea scăpa de TVA din urmă.",
-      "article": "art. unic pct. 2, 3 și 5",
-      "quote": "data de la care se aplică regimul normal de taxare, respectiv ziua următoare comunicării codului de înregistrare în scopuri de TVA, în cazul înregistrării din oficiu de către organele fiscale competente, conform alin.(10)",
+      "text": "Pentru firmele care nu se înregistrează sau întârzie, legea fixează două date contrare (după 3 zile vs. după comunicarea codului), față de regula unitară actuală; la control, ANAF riscă să nu mai poată recupera TVA trecut.",
+      "article": "art. unic pct. 2, 3 și 5 (art. 310 alin. (6¹), (6²), art. 316 alin. (1¹) lit. b)",
+      "quote": "data de la care se aplică regimul normal de taxare, respectiv ziua următoare comunicării codului de înregistrare în scopuri de TVA, în cazul înregistrării din oficiu de către organele fiscale competente",
       "lawQuote": "data depășirii plafonului de scutire prevăzut la art. 310 alin. (1), în cazul înregistrării din oficiu, de către organele fiscale competente, conform alin. (10), dacă persoana impozabilă nu a solicitat înregistrarea conform alin. (1) lit. b);",
       "weight": 3
     },
     {
-      "text": "Până comunică ANAF codul de TVA, fără vreun termen-limită în proiect, firma poate vinde sume nelimitate fără TVA. Față de legea actuală, apar pierderi la buget, risc de abuz și tratament inegal după viteza ANAF.",
-      "article": "art. unic pct. 1 și 5",
+      "text": "Între depășirea plafonului și primirea codului de la ANAF (fără termen-limită în lege), firmele pot factura fără TVA sume nelimitate, creând pierderi bugetare și tratament inegal după viteza fiecărui birou ANAF.",
+      "article": "art. unic pct. 1 și 5 (art. 310 alin. (6), art. 316 alin. (1¹) lit. b))",
       "quote": "Regimul normal de taxare se aplică începând cu ziua următoare comunicării codului de înregistrare în scopuri de TVA.",
       "lawQuote": "Regimul normal de taxare se aplică din data depășirii plafonului prevăzut la alin. (1), începând cu tranzacția care conduce la depășirea plafonului.",
       "weight": 3
     },
     {
-      "text": "Păstrează regula veche care permite taxarea operațiunilor din ziua depășirii plafonului, deși nici tranzacția care depășește pragul nu mai e taxată. Apar reguli neclare și greu de aplicat pentru facturile de corecție.",
-      "article": "art. unic pct. 1 și 6",
+      "text": "Firmele și contabilii rămân cu reguli necorelate: textul încă permite taxarea și corectarea facturilor din ziua depășirii plafonului, deși mută începerea TVA abia după comunicarea codului și lasă neclare zilele dintre ele.",
+      "article": "art. unic pct. 1 și 6 (art. 310 alin. (6), art. 330 alin. (3¹))",
       "quote": "Persoana impozabilă poate aplica regimul normal de taxare și pentru operațiunile anterioare tranzacției care a condus la depășirea plafonului de scutire, realizate în data în care plafonul de scutire este depășit.",
       "lawQuote": "după modificarea datei înregistrării la data depășirii plafonului, pentru operațiunile efectuate în perioada în care ar fi avut obligația să aplice regimul normal de taxare.",
       "weight": 2
     },
     {
-      "text": "Expunerea de motive susține fără calcule un impact bugetar pozitiv, deși statul pierde sigur TVA pe tranzacția care depășește plafonul de 395.000 lei și pe toate vânzările făcute până la comunicarea codului.",
-      "article": "Expunerea de motive",
+      "text": "Inițiatorii susțin fără calcule un impact bugetar pozitiv, ignorând pierderea certă de TVA pe tranzacția care depășește plafonul și pe vânzările efectuate până la comunicarea codului de către ANAF.",
+      "article": "expunerea de motive",
       "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Proiectul nu prevede norme tranzitorii pentru firmele care depășesc plafonul chiar înainte de intrarea în vigoare a legii și scapă punctuația finală la art. 310 alin. (6²) lit. a).",
+      "article": "art. unic pct. 3 (art. 310 alin. (6²) lit. a))",
+      "quote": "astfel încât data înregistrării în scopuri de TVA să fie data expirării termenului prevăzut la alin.(6)",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Stabilirea unei date unice de începere a TVA (expirarea celor 3 zile lucrătoare, inclusiv pentru înregistrările tardive sau din oficiu) și corelarea tezelor din art. 310 alin. (6) și art. 330 alin. (3¹).",
+    "text": "Stabilirea unei date unice și ferme de începere a regimului normal de TVA (de exemplu expirarea celor 3 zile lucrătoare) în art. 310 și art. 316, inclusiv la înregistrarea din oficiu sau tardivă, și eliminarea tezelor necorelate privind data depășirii.",
     "removes": [
       0,
       1,
@@ -74,8 +81,8 @@
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 5,
-    "verified": 5,
+    "checked": 6,
+    "verified": 6,
     "lawChecked": 5,
     "lawVerified": 5
   }

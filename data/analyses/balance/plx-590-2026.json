@@ -2,104 +2,86 @@
   "slug": "plx-590-2026",
   "billId": "Pl-x 590/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T17:51:59.598Z",
-  "inputHash": "099afe32a9e0",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-16T10:26:14.280Z",
+  "inputHash": "4170004af98b",
   "riskScore": 4.7,
   "input": {
     "textChars": 4533,
-    "memoChars": 5299,
+    "memoChars": 5366,
     "baseline": {
       "file": "data/baseline/plx-590-2026.json",
-      "key": "2fa5e32ec5698f7b",
+      "key": "7a3497974ac3c076",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "Un pontaj electronic util pentru spitalele publice, dar cu lacune importante privind protecția datelor, sancțiunile și implementarea.",
+  "summary": "Un scop util, dar redactat slab în toate părțile esențiale: fără protecție GDPR, fără finanțare, cu termene neclare și sancțiuni disproporționate.",
   "good": [
     {
-      "text": "Pontajul automat, rapoartele verificabile și păstrarea jurnalelor cel puțin un an ajută la depistarea absențelor și la verificarea folosirii banilor publici pentru salarii.",
-      "article": "Art. I, art. 180¹ alin. (1)–(3)",
-      "quote": "un ansamblu de echipamente și aplicații informatice care permit identificarea unică a persoanei și înregistrarea automată a momentelor de intrare și ieșire.",
-      "weight": 3
-    },
-    {
-      "text": "Auditul anual și verificarea recomandărilor de către minister permit depistarea deficiențelor; controlul DSP și sesizarea autorității care a numit managerul întăresc supravegherea.",
-      "article": "Art. I, art. 180¹ alin. (4) și art. 180³ alin. (3)–(4)",
-      "quote": "Raportul de audit se transmite Ministerului Sănătății care verifică îndeplinirea de către spitalul public a recomandărilor din raport și dispune măsuri în consecință.",
+      "text": "Introduce pontajul electronic obligatoriu pentru personalul medico-sanitar din spitalele publice, cu rapoarte verificabile ale timpului lucrat, ceea ce ajută pacienții și reduce plata absențelor din bani publici.",
+      "article": "art. I (art. 180¹ alin. (1)–(3))",
+      "quote": "Evidența orelor de muncă prestate zilnic de personalul medico-sanitar al spitalelor publice în spațiile destinate desfășurării activității medico-sanitare se realizează prin intermediul unor sisteme electronice de evidență a prezenței personalului",
       "weight": 2
     },
     {
-      "text": "Managerul aprobă deja programul de lucru; proiectul îi adaugă explicit răspunderea pentru funcționarea și mentenanța pontajului electronic, stabilind cine trebuie să asigure continuitatea sistemului.",
-      "article": "Art. I, art. 180² alin. (2); art. 180 alin. (1) lit. c) în vigoare",
-      "quote": "Managerul spitalului public răspunde de funcționarea și mentenanță sistemului electronic de evidență a prezenței personalului.",
-      "lawQuote": "c) aprobă programul de lucru, pe locuri de muncă și categorii de personal;",
-      "weight": 2
-    },
-    {
-      "text": "Prima constatare atrage avertisment; urmează două termene de conformare de câte 30 de zile, înaintea amenzii obișnuite, respectiv suplimentare. Regimul contravențional începe după șase luni.",
-      "article": "Art. I, art. 180³ alin. (3); art. IV",
+      "text": "La prima abatere, spitalul și managerul primesc doar avertisment și 30 de zile pentru remediere, amenzile aplicându-se abia dacă problema nu este rezolvată, iar la recidivă este sesizată autoritatea care a numit managerul.",
+      "article": "art. I (art. 180³ alin. (3))",
       "quote": "La prima constatare a faptelor prevăzute la alin.(1) se aplică sancțiunea avertismentului, cu stabilirea unui termen de conformare de 30 de zile.",
       "weight": 2
+    },
+    {
+      "text": "Amânarea aplicării contravențiilor cu 6 luni de la intrarea în vigoare oferă spitalelor publice un răgaz minim de tranziție înainte să poată fi sancționate.",
+      "article": "art. IV",
+      "quote": "referitoare la constatarea și aplicarea contravențiilor, se face după 6 luni de la data intrării în vigoare a prezentei legi.",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Identificarea nu exclude biometria, accesul la date este insuficient delimitat, iar păstrarea are doar un minim de 12 luni. Lipsesc garanții specifice împotriva monitorizării excesive, deși GDPR rămâne obligatoriu.",
-      "article": "Art. I, art. 180¹ alin. (1) lit. d), alin. (2)–(4)",
-      "quote": "Sistemele electronice trebuie să asigure păstrarea jurnalelor de acces pentru o perioadă de minimum 12 luni.",
+      "text": "Angajații din spitalele publice pot fi obligați să folosească date biometrice și să aibă jurnalele de acces stocate nelimitat, fără reguli GDPR, termen maxim, consultarea sindicatelor ori limite clare pentru accesul terților.",
+      "article": "art. I (art. 180¹ alin. (1) lit. d), alin. (2) și (3))",
+      "quote": "un ansamblu de echipamente și aplicații informatice care permit identificarea unică a persoanei și înregistrarea automată a momentelor de intrare și ieșire.",
       "weight": 3
     },
     {
-      "text": "Nu există un termen expres de instalare, iar „utilizarea formală” nu este definită. Amânarea controalelor cu șase luni nu clarifică integral când și pentru ce se aplică amenzile.",
-      "article": "Art. I, art. 180³ alin. (1) lit. a)–c); art. IV",
-      "quote": "a) neinstalarea sistemelor electronice în termenul legal de către spitalele publice;",
+      "text": "Managerii de spitale publice riscă amenzi personale de 20.000–40.000 lei pentru noțiunea vagă de „utilizare formală”, plus 10.000–20.000 lei suplimentar, chiar când abaterea vine de la angajați sau din blocaje ale spitalului.",
+      "article": "art. I (art. 180³ alin. (1) lit. c), alin. (2) lit. b) și alin. (3))",
+      "quote": "sancțiuni aplicate managerului spitalului public: de la 20.000 la 40.000 lei pentru faptele de la lit.c), respectiv de la 10.000 la 20.000 lei pentru faptele de la lit.d).",
       "weight": 3
     },
     {
-      "text": "Amenzile personale ajung la 40.000 lei, iar etapa suplimentară sancționează ambii subiecți fără delimitarea răspunderii fiecăruia. Există risc de sancțiuni disproporționate și de reducere a banilor pentru îngrijire.",
-      "article": "Art. I, art. 180² alin. (2) și art. 180³ alin. (1)–(3)",
+      "text": "Spitalele publice pot fi amendate cu 30.000–60.000 lei și apoi cu încă 50.000–100.000 lei din bugetul pentru pacienți, inclusiv pentru fapte ale managerului sau întârzieri la achiziții publice.",
+      "article": "art. I (art. 180³ alin. (2) lit. a) și alin. (3))",
       "quote": "se aplică o amendă suplimentară de la 50.000 la 100.000 lei pentru spitalul public și de la 10.000 la 20.000 lei pentru managerul spitalului public.",
-      "weight": 3
-    },
-    {
-      "text": "Obligația devine aplicabilă înaintea termenului pentru normele tehnice. Dacă ordinul apare la finalul celor 60 de zile, rămân aproximativ patru luni până la controalele contravenționale, cu risc de achiziții întârziate.",
-      "article": "Art. I, art. 180² alin. (1); art. II–IV",
-      "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, se aprobă ordinul ministrului sănătății",
       "weight": 2
     },
     {
-      "text": "Achiziția, mentenanța și auditul anual produc cheltuieli obligatorii, fără finanțare dedicată sau sprijin pentru spitalele cu resurse insuficiente; conformarea poate diminua bugetul altor servicii.",
-      "article": "Art. I, art. 180¹ alin. (4) și art. 180²",
+      "text": "Obligă spitalele publice să cumpere sisteme și un audit anual fără sursă de finanțare, fără criterii de acreditare ori tarife pentru „organismul independent” și fără a defini măsurile pe care le poate dispune Ministerul Sănătății.",
+      "article": "art. I (art. 180¹ alin. (4) și art. 180² alin. (1))",
       "quote": "Sistemele electronice sunt supuse anual unui audit tehnic și funcțional realizat de un organism independent sau de o altă autoritate competentă.",
       "weight": 2
     },
     {
-      "text": "Nu sunt stabilite criterii pentru competența și independența auditorilor sau limite clare ale măsurilor ministerului; spitalele pot primi evaluări și cerințe neuniforme, greu de anticipat.",
-      "article": "Art. I, art. 180¹ alin. (4)",
-      "quote": "Ministerului Sănătății care verifică îndeplinirea de către spitalul public a recomandărilor din raport și dispune măsuri în consecință.",
+      "text": "Sancționează neinstalarea „în termenul legal” fără ca legea să fixeze un termen, iar ordinul de ministru poate apărea la 60 de zile după intrarea în vigoare, lăsând doar 4 luni reale pentru achiziții publice și instalare.",
+      "article": "art. I (art. 180³ alin. (1) lit. a)), art. II–IV",
+      "quote": "În termen de 60 de zile de la data intrării în vigoare a prezentei legi, se aprobă ordinul ministrului sănătății prevăzut la art.180² alin.(1)",
       "weight": 2
     },
     {
-      "text": "Intrările și ieșirile nu dovedesc singure munca efectivă. Lipsesc reguli pentru corectarea erorilor, avarii și activități în afara spațiilor monitorizate, ceea ce poate produce pontaje inexacte.",
-      "article": "Art. I, art. 180¹ alin. (1)–(2) și art. 180²",
-      "quote": "echipamente și aplicații informatice care permit identificarea unică a persoanei și înregistrarea automată a momentelor de intrare și ieșire.",
-      "weight": 2
-    },
-    {
-      "text": "Ghilimelele închid completarea înaintea alin. (3)–(4), făcând neclară includerea avertismentului și a competenței DSP. Formula „în termen de 30 de zile” este imprecisă pentru stabilirea intrării în vigoare.",
-      "article": "Art. I, finalul art. 180³ alin. (2) și alin. (3)–(4); art. II",
-      "quote": "respectiv de la 10.000 la 20.000 lei pentru faptele de la lit.d).”\n\n(3) La prima constatare",
+      "text": "Textul are greșeli de redactare („orei finalizare”, „mentenanță”, „noul termenul”, „județene”), iar ghilimelele de închidere sunt puse greșit după art. 180³ alin. (2), lăsând alin. (3) și (4) în afara textului introdus.",
+      "article": "art. I (art. 180¹–180³)",
+      "quote": "În cazul în care se constată neîndeplinirea obligațiilor în noul termenul acordat, se aplică o amendă suplimentară de la 50.000 la 100.000 lei",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 12,
-    "verified": 12,
-    "lawChecked": 1,
-    "lawVerified": 1
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

@@ -1,0 +1,141 @@
+{
+  "slug": "plx-16-2025",
+  "billId": "PL-x 16/2025",
+  "updatedAt": "2026-12-16T09:27:11.012Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L548FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 7.3,
+      "riskLevel": "red",
+      "plainTitle": "Magazinele ar fi obligate să listeze orice aliment „fără aditivi” și să aplice adaosuri egale pe categorie",
+      "summaryTlDr": "Proiectul pornește de la o problemă reală, accesul producătorilor mici la raft, dar o rezolvă cu reguli vagi. Retailerii și distribuitorii primesc obligații de listare și limite la adaosul comercial, aplicabile permanent, fără criterii obiective, iar aceeași faptă ar putea fi sancționată de mai multe ori.",
+      "scores": {
+        "agy": 8,
+        "claude": 7,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/10/6/se798.pdf",
+      "source": "cdep.ro",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Magazine obligate să accepte alimente fără aditivi și reguli noi pentru furnizori",
+      "summaryTlDr": "Magazinele, inclusiv cele mici care intră în domeniul legii, riscă să fie obligate să accepte produse fără aditivi chiar când au motive comerciale legitime să le refuze. Protejarea furnizorilor este utilă, dar interdicțiile prea largi privind listarea, adaosurile și relațiile contractuale pot restrânge concurența și pot genera costuri și litigii.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără nicio modificare de fond",
+      "summary": "Senatul a adoptat proiectul tacit, prin depășirea termenului, cu textul inițial. Diferențele sunt doar de formă (antet, formula finală, greșeli de scanare), așa că riscurile pentru magazine și firme au rămas aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Magazinele nu pot refuza sau limita alimentele fără aditivi, fără nicio excepție",
+            "major": true,
+            "article": "art. III pct. 3"
+          },
+          {
+            "text": "Adaosurile mai mari pentru produsele unui partener sunt interzise, fără criterii de comparabilitate",
+            "major": true,
+            "article": "art. I pct. 6"
+          },
+          {
+            "text": "Nerespectarea clauzelor de plată sau livrare devine concurență neloială sancționabilă",
+            "major": true,
+            "article": "art. I pct. 6"
+          },
+          {
+            "text": "Interdicțiile devin permanente și privesc orice firmă cu un partener contractual",
+            "major": true,
+            "article": "art. I pct. 6"
+          },
+          {
+            "text": "Dispar condițiile prejudiciului semnificativ și ale afectării concurenței",
+            "major": true,
+            "article": "art. I pct. 7"
+          },
+          {
+            "text": "Criteriul subiectiv „calitate mai bună și prețuri mai mici” nu are metodă de evaluare",
+            "major": true,
+            "article": "art. I pct. 7"
+          },
+          {
+            "text": "Același criteriu vag apare și ca înțelegere anticoncurențială interzisă",
+            "major": true,
+            "article": "art. II pct. 3"
+          },
+          {
+            "text": "Definiția aditivilor trimite vag la EFSA, nu la o normă precisă",
+            "major": false,
+            "article": "art. III pct. 2"
+          }
+        ],
+        "good": [
+          {
+            "text": "Exploatarea poziției superioare cere în continuare dezechilibru de forțe și lipsa alternativelor",
+            "major": true,
+            "article": "art. I pct. 7"
+          },
+          {
+            "text": "Furnizorii au dreptul la informații despre stocurile și vânzările produselor lor",
+            "major": true,
+            "article": "art. I pct. 6"
+          },
+          {
+            "text": "Faptele rămân legate de încălcarea uzanțelor cinstite și a bunei-credințe",
+            "major": false,
+            "article": "art. I pct. 6"
+          },
+          {
+            "text": "Limitarea vânzărilor și refuzul de cumpărare sunt interzise doar dacă sunt nejustificate",
+            "major": false,
+            "article": "art. I pct. 6, pct. 7"
+          },
+          {
+            "text": "Contractul comercial trebuie să cuprindă în scris toate condițiile negociate",
+            "major": false,
+            "article": "art. III pct. 1"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 9,
+        "removed": 9,
+        "same": 0.84
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "10683c70dd67549e",
+        "b": "9ba26fe473c9fb2e",
+        "findings": "d4524d5e38f39bb2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-16T09:27:11.011Z"
+    }
+  ]
+}

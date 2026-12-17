@@ -3,12 +3,14 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ExternalLink, Scale, UserRound } from 'lucide-react';
+import { ArrowRight, ExternalLink, Scale, UserRound } from 'lucide-react';
 import { PartyTag, RiskChip, linkCls } from '@/components/ui';
 import { formatDateRo, normalize, todayISO } from '@/lib/format';
 import {
   SearchError,
+  ACT_STATUS,
   actForLabel,
+  actSearchHref,
   currentStage,
   highlightWords,
   loadLinkMaps,
@@ -105,9 +107,6 @@ function PersonRow({ p, onOpen }: { p: Person; onOpen: () => void }) {
     </li>
   );
 }
-
-// Starea unei legi, doar când arhiva o dă confirmată; „necunoscut” nu se arată (nu afirmăm nici că e în vigoare).
-const ACT_STATUS: Record<string, string> = { abrogat: 'Nu mai e în vigoare', suspendat: 'Aplicarea e suspendată', respins: 'Respinsă de Parlament' };
 
 /** O lege din arhivă: citarea, titlul și, dacă e cazul, că nu mai e în vigoare; duce la textul ei pe destrajă.ro. */
 function ActRow({ a, onOpen }: { a: ActHit; onOpen: () => void }) {
@@ -333,6 +332,11 @@ export default function SearchResults() {
                 ))}
               </ul>
               <p className="mt-2 text-xs leading-5 text-muted">Textul la zi și istoricul modificărilor, după Portalul Legislativ.</p>
+              {/* Aici apar cel mult trei; toate actele găsite, pe pagina de căutare a arhivei (o navigare întreagă: nu e în build). */}
+              <a href={actSearchHref(q)} className={`${linkCls} mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm`}>
+                Toate actele pentru „{q}”
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </a>
             </section>
           )}
           {found.length > 0 && (

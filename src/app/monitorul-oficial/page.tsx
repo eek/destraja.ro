@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ExternalLink } from 'lucide-react';
@@ -9,14 +10,22 @@ import Wall from '@/components/mo/Wall';
 import { DAY_BINS, WEEK_BINS, binLabels } from '@/components/mo/wall-geometry';
 import { HundredActs, Swatch, VoteStrip, YearColumns, ro, type YearState } from '@/components/mo/charts';
 import { DecadeStrip } from '@/components/mo/pre1990';
+import ActSearch from '@/components/acte/ActSearch';
+import { actSearchHref } from '@/lib/search';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/monitorul-oficial' },
-  title: 'Monitorul Oficial, în cifre',
+  title: 'Monitorul Oficial: caută o lege, plus cifrele',
   description:
-    'Câte acte apar în Monitorul Oficial, Partea I, în fiecare zi din 1990 încoace, câte legi aprobă ordonanțe ale Guvernului și cât durează de la votul final la publicare. Din indexul Portalului Legislativ, cu golurile la vedere.',
-  openGraph: { title: 'Monitorul Oficial, în cifre · destrajă.ro', description: 'Câte acte apar în Monitorul Oficial în fiecare zi din 1990 încoace, cine le dă și cât durează de la vot la publicare.' },
+    'Caută orice lege, ordonanță sau hotărâre din Monitorul Oficial după număr sau titlu, cu textul publicat și cine a modificat-o. Și câte acte apar în fiecare zi din 1990 încoace, câte legi aprobă ordonanțe ale Guvernului și cât durează de la votul final la publicare.',
+  openGraph: {
+    title: 'Monitorul Oficial: caută o lege, plus cifrele · destrajă.ro',
+    description: 'Orice lege din Monitorul Oficial, cu textul și modificările ei, și câte acte apar în fiecare zi din 1990 încoace.',
+  },
 };
+
+// Exemplele de sub căutare: o citare exactă, un cod, o ordonanță și un subiect, ca să se vadă ce înțelege căutarea.
+const ACT_EXAMPLES = ['Codul muncii', 'Legea 101/2006', 'OUG 57/2019', 'salubrizare'];
 
 const CAT_LABEL: Record<MoCategory, string> = {
   lege: 'legi',
@@ -199,14 +208,46 @@ export default async function MonitorulOficialPage() {
 
   return (
     <>
+      {/* Întâi căutarea: cine vine pe pagina Monitorului caută de cele mai multe ori o lege anume. Cifrele vin imediat după. */}
+      <section aria-labelledby="mo-cauta" className="border-b border-line">
+        <Container className="pt-10 pb-12 sm:pt-16 sm:pb-16">
+          <h1 id="mo-cauta" className="font-display max-w-4xl text-[clamp(2.4rem,5vw,4.1rem)] font-normal leading-[1.04] tracking-[-0.025em]">
+            <span className="block text-muted">Monitorul Oficial.</span>
+            <span className="block font-medium text-ink">Caută orice lege.</span>
+          </h1>
+          <p className="mt-4 max-w-[58ch] text-lg leading-8 text-body sm:mt-5">
+            Legi, ordonanțe, hotărâri, coduri și decizii ale Curții Constituționale, după număr sau titlu, cu textul publicat și <span className="whitespace-nowrap">cine le-a</span> modificat de atunci.
+          </p>
+          <div className="mt-6 max-w-[50rem] sm:mt-8">
+            <ActSearch from="mo" />
+          </div>
+          <p className="mt-3 max-w-[50rem] text-sm leading-6 text-muted">
+            Încearcă{' '}
+            {ACT_EXAMPLES.map((e, i) => (
+              <Fragment key={e}>
+                <a href={actSearchHref(e)} className="font-medium text-link underline decoration-1 underline-offset-4 hover:decoration-2">
+                  {e}
+                </a>
+                {i < ACT_EXAMPLES.length - 2 ? ', ' : i === ACT_EXAMPLES.length - 2 ? ' sau ' : '. '}
+              </Fragment>
+            ))}
+            Circa 258.000 de acte, după Portalul Legislativ al Ministerului Justiției; textul oficial rămâne cel din Monitorul Oficial.{' '}
+            <a href="/acte" className="font-medium text-link underline decoration-1 underline-offset-4 hover:decoration-2">
+              Toate actele, codurile și cele publicate recent
+            </a>
+            .
+          </p>
+        </Container>
+      </section>
+
       <section aria-labelledby="mo-title" className="border-b border-line">
         <Container className="py-12 sm:py-16">
-          <h1 id="mo-title" className="font-display max-w-4xl text-[clamp(2.4rem,5vw,4.1rem)] font-normal leading-[1.04] tracking-[-0.025em]">
+          <h2 id="mo-title" className="font-display max-w-4xl text-[clamp(2rem,4vw,3.25rem)] font-normal leading-[1.06] tracking-[-0.022em]">
             <span className="block text-muted">Monitorul Oficial, în cifre.</span>
             <span className="block font-medium text-ink">
               {de(median, 'acte', 'act')} <span className="whitespace-nowrap">într-o zi</span> obișnuită.
             </span>
-          </h1>
+          </h2>
           <p className="mt-5 max-w-[60ch] text-lg leading-8 text-body">
             Legile, ordonanțele, hotărârile și deciziile publicate în Partea I, zi de zi, din {years[0]} încoace. Le-am numărat din indexul Portalului
             Legislativ și arătăm deschis unde indexul e incomplet.

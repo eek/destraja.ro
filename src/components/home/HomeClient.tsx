@@ -13,18 +13,20 @@ import { riskCounts } from '@/lib/stats';
 import { useLiveBills, useToday } from '@/lib/useLiveBills';
 import { trackAttrs } from '@/lib/analytics';
 import { ALERTS_LIVE } from '@/lib/site';
-import { searchHref } from '@/lib/search';
+import { actSearchHref, searchHref } from '@/lib/search';
 import { TowerIcon } from '@/components/Logo';
 import { Container, btnSecondary, linkCls } from '@/components/ui';
 import { WorstLine } from '@/components/bills/BalanceBlock';
 import VillageHero from './sat/VillageHero';
 import SearchBox from '@/components/search/SearchBox';
+import ActSearch from '@/components/acte/ActSearch';
 import SubscribeForm from '@/components/alerts/SubscribeForm';
 import { DeadlineList, NewsList, TodayStrip } from './Azi';
 import HowToAct from './HowToAct';
 
 // Exemplele de sub căutarea din prima pagină: un subiect, un număr de proiect, o lege.
 const HERO_EXAMPLES = ['chirii pentru tineri', 'B598/2026', 'Codul fiscal'];
+const LAW_EXAMPLES = ['Codul muncii', 'Legea 101/2006', 'OUG 57/2019'];
 
 /** Un proiect aflat acum la Cameră, cu ce arată pagina principală despre el. */
 export type HomeCamItem = {
@@ -489,6 +491,35 @@ export default function HomeClient({
           </Container>
         </section>
       )}
+
+      {/* Legile: arhiva actelor (destrajă.ro/acte), chiar lângă asistentul AI, care le citește din aceeași arhivă. */}
+      <section aria-labelledby="legi-title" className="border-t border-line py-14 lg:py-18">
+        <Container className="grid gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-18">
+          <div>
+            <h2 id="legi-title" className="font-display text-[clamp(1.95rem,4.2vw,3rem)] leading-[1.06] font-medium tracking-[-0.022em] text-ink">
+              <span className="block font-normal text-muted">Orice lege din Monitorul Oficial,</span>
+              cu textul și cine a modificat-o.
+            </h2>
+            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-body">
+              Cauți după număr sau titlu: textul publicat, modificările de atunci și proiectele din Parlament care vor <span className="whitespace-nowrap">s-o schimbe</span>.
+            </p>
+          </div>
+          <div>
+            <ActSearch from="acasa" />
+            <p className="mt-3 text-sm leading-6 text-muted">
+              Încearcă{' '}
+              {LAW_EXAMPLES.map((e, i) => (
+                <Fragment key={e}>
+                  <a href={actSearchHref(e)} className="font-medium text-link underline decoration-1 underline-offset-4 hover:decoration-2">
+                    {e}
+                  </a>
+                  {i < LAW_EXAMPLES.length - 2 ? ', ' : i === LAW_EXAMPLES.length - 2 ? ' sau ' : '.'}
+                </Fragment>
+              ))}
+            </p>
+          </div>
+        </Container>
+      </section>
 
       <section aria-labelledby="ai-title" className="border-t border-line bg-sunken/60 py-14 lg:py-18">
         <Container className="grid gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-18">

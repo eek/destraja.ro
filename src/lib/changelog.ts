@@ -28,6 +28,21 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-16',
+    items: [
+      {
+        kind: 'nou',
+        title: 'Caută orice lege din Monitorul Oficial',
+        text: 'Biblioteca de acte, circa 258.000 de legi, ordonanțe, hotărâri, coduri și decizii ale Curții Constituționale, are acum o intrare la vedere: „Caută o lege” în meniul Monitorul Oficial, o căutare mare chiar în capul paginii Monitorului Oficial și una pe prima pagină. Scrii un număr („Legea 101/2006”, „OUG 57/2019”), un cod („Codul muncii”) sau un subiect („salubrizare”) și primele acte găsite apar dedesubt cât scrii, cu numărul și data Monitorului și, când e sigur, că actul nu mai e în vigoare. Fiecare duce la textul publicat, la cine a modificat actul și la proiectele din Parlament care vor să-l schimbe. Căutarea din antet și de pe pagina Caută găsește și ea legile, iar de acolo ajungi la toate actele găsite. De azi, și motoarele de căutare pot indexa paginile actelor.',
+        link: { href: '/monitorul-oficial', label: 'Caută o lege' },
+        shot: {
+          id: '2026-12-16-cauta-o-lege',
+          alt: 'Capul paginii Monitorul Oficial: titlul „Monitorul Oficial. Caută orice lege.”, o frază despre ce acte găsești, caseta mare de căutare cu butonul „Caută” și exemplele Codul muncii, Legea 101/2006, OUG 57/2019 și salubrizare; dedesubt începe „Monitorul Oficial, în cifre”.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-15',
     items: [
       {

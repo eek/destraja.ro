@@ -19,7 +19,7 @@ OWN-WORLD: Paper and navy only: a sequential navy ramp on the paper sheet (periw
 
 STORY: The state speaks every working day, about 28 acts a day; the Government speaks far more than Parliament, and half of Parliament's laws approve the Government's ordinances; we can show where every figure comes from and what we have not read yet.
 
-FIRST VIEWPORT: Two-line serif headline with the median day in it, a one-line lead, the coverage strip of years (read / partial / not yet), then the wall begins immediately below, on phones as weeks.
+FIRST VIEWPORT (since 2026-12-16): the law search comes first, a two-line serif h1 „Monitorul Oficial. / Caută orice lege.”, one lead line, a 64–76px search with live suggestions and four examples, all above the fold on a 390px phone. Then the statistics, whose two-line headline (now an h2) carries the median day. Before that date: two-line serif headline with the median day in it, a one-line lead, the coverage strip of years (read / partial / not yet), then the wall begins immediately below, on phones as weeks.
 
 FORM: ledger rows (year | strip of days | figures) as the spine; sections below as small multiples and ranked bars in the same row grammar.
 

@@ -20,6 +20,7 @@ import {
   Menu,
   Newspaper,
   Plug,
+  Scale,
   ScrollText,
   Search,
   UsersRound,
@@ -57,10 +58,10 @@ const GROUPS: NavGroup[] = [
     key: 'mo',
     label: 'Monitorul Oficial',
     items: [
+      // Paginile actelor vin de la serverul lor (acte-server), cu antetul din acte-shell: același meniu, același grup activ.
+      { href: '/acte', label: 'Caută o lege', desc: 'Legile și ordonanțele, cu textul și modificările', icon: Scale, match: starts('/acte') },
       { href: '/monitorul-oficial', label: 'Monitorul Oficial, în cifre', desc: 'Actele publicate zi de zi, din 1990', icon: ChartColumn, match: starts('/monitorul-oficial') },
       { href: '/trimiteri', label: 'Trimiteri rupte', desc: 'Trimiteri spre legi abrogate, auto-referințe și proiecte cu erori', icon: Link2Off, match: starts('/trimiteri') },
-      // „Actele” (destraja.ro/acte) vine aici când se lansează:
-      // { href: '/acte', label: 'Actele', desc: '…', icon: ScrollText, match: starts('/acte') },
     ],
   },
   {
@@ -384,13 +385,13 @@ export default function SiteHeader() {
             aria-current={searchActive ? 'page' : undefined}
             aria-keyshortcuts="/ Control+K Meta+K"
             title="Caută (tasta /)"
-            className={`group hidden h-10 w-[8.75rem] items-center gap-2 rounded-lg border bg-surface pl-3 pr-1.5 text-sm transition-colors lg:inline-flex xl:w-[17rem] ${
+            className={`group hidden h-10 w-[8.75rem] items-center gap-2 rounded-lg border bg-surface pl-3 pr-1.5 text-sm transition-colors lg:inline-flex xl:w-[19.5rem] ${
               searchActive ? 'border-brand text-ink' : 'border-line-strong text-muted hover:border-muted hover:text-ink'
             }`}
           >
             <Search className="h-4 w-4 shrink-0" aria-hidden />
             <span className="truncate">
-              Caută<span className="hidden xl:inline"> proiect, parlamentar…</span>
+              Caută<span className="hidden xl:inline"> proiect, lege, parlamentar…</span>
             </span>
             <kbd
               aria-hidden
@@ -466,7 +467,7 @@ export default function SiteHeader() {
             className="flex h-12 items-center gap-3 rounded-xl border border-line-strong bg-surface px-4 text-base text-muted"
           >
             <Search className="h-5 w-5 shrink-0" aria-hidden />
-            Proiect, parlamentar sau subiect
+            Proiect, lege, parlamentar sau subiect
           </Link>
 
           {/* Pe telefon secțiunile vin una sub alta; de la 640 px, Parlamentul în stânga și restul în dreapta. */}

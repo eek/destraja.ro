@@ -230,10 +230,12 @@ export interface Source {
 /** `a`: doar ce trebuie pentru propoziție și legături, ca să meargă și înainte de încărcarea articolului. */
 export function Provenance({ a, src }: { a: Pick<ArticleView, 'outcome' | 'unchanged' | 'acteUrl'>; src: Source }) {
   const form = `${src.form}${src.date ? ` din ${src.date}` : ''}`;
-  const read = src.readOn ? `textul în vigoare citit pe ${src.readOn}` : 'textul în vigoare din Portalul Legislativ';
+  const read = src.readOn ? `textul în vigoare de pe Portalul Legislativ, citit pe ${src.readOn}` : 'textul în vigoare din Portalul Legislativ';
   return (
     <p className="text-sm leading-6 text-muted">
-      {a.outcome === 'merged' && !a.unchanged ? `Simulare după ${form} și ${read}.` : `Pasajul din ${form}; ${read}.`}{' '}
+      {a.outcome === 'merged' && !a.unchanged
+        ? `Cuvintele din dreapta sunt cele din ${form}, exact cum sunt scrise acolo; le-am pus în ${read}.`
+        : `Pasajul din ${form}; ${read}.`}{' '}
       {a.acteUrl && (
         <a href={a.acteUrl} className={linkCls}>
           Articolul în biblioteca de acte
@@ -255,7 +257,7 @@ export function ArticleBody({ a, src }: { a: ArticleView; src: Source }) {
   if (a.outcome === 'merged' && a.rows && !a.unchanged)
     return (
       <>
-        <p className="inline-block rounded-md bg-sunken px-2 py-0.5 text-xs font-semibold text-body">Simulare — nu este textul oficial</p>
+        <p className="inline-block rounded-md bg-sunken px-2 py-0.5 text-xs font-semibold text-body">Legea, cu modificările din proiect puse la locul lor</p>
         <ul className="space-y-1 text-sm leading-6 text-muted">
           {a.steps.map((st, i) => (
             <li key={i}>

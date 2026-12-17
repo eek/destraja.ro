@@ -44,6 +44,7 @@ import { getRelatedActs, relatedCount } from '@/lib/related';
 import RelatedActs, { RelatedActsLink } from '@/components/bills/RelatedActs';
 import BillSimulare from '@/components/bills/BillSimulare';
 import BillHappenings from '@/components/bills/BillHappenings';
+import OpenOnHash from '@/components/bills/OpenOnHash';
 import ScoreTrajectory, { ScoreHistory, senateOpinions } from '@/components/bills/ScoreTrajectory';
 import BillVersions from '@/components/camera/BillVersions';
 import { ChangedDocs, CopyLink } from '@/components/bills/DocumentCopies';
@@ -225,6 +226,7 @@ export default async function BillDetailPage({ params }: PageProps) {
               billId={bill.id}
               share={share}
               builtOn={builtOn}
+              filed={bill.pdfs.find((p) => p.type === 'forma_initiatorului')?.url ?? null}
             />
 
             <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-5 text-sm">
@@ -267,8 +269,20 @@ export default async function BillDetailPage({ params }: PageProps) {
           </div>
         </header>
 
+        <OpenOnHash />
+        {/* După cap, în ordinea în care cititorul hotărăște: ce e bine și ce strică, unde e proiectul și ce s-a mai
+            întâmplat (alături, de la lg), apoi cum s-ar schimba legea și ce alt proiect schimbă același text. Analiza
+            modelelor și restul dovezilor vin după. */}
+        {balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} />}
+
+        <div className={`mt-6 grid gap-6 ${happenings.length > 0 ? 'lg:grid-cols-2' : ''}`}>
+          <BillRoute bill={bill} still={still} />
+          <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.id} shown={3} />
+        </div>
+        {mo && <MoPublication law={mo.law} readOn={mo.readOn} />}
+
+        <BillSimulare slug={slug} />
         {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentPath={`/legi/${slug}`} />}
-        <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.id} />
 
         <ModelsVerdict score={c.riskScore} level={c.riskLevel} summary={c.summaryTlDr} council={bill.analysis.council} slug={slug}>
           <ScoreTrajectory analysis={bill.analysis} versions={versions} opinions={senateOpinions(bill.timeline)} />
@@ -289,10 +303,6 @@ export default async function BillDetailPage({ params }: PageProps) {
         <BillReports reports={reports} manual={manual} />
         {versions && <BillVersions data={versions} />}
         <BillAvize slug={slug} />
-        {balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} />}
-
-        <BillRoute bill={bill} still={still} />
-        {mo && <MoPublication law={mo.law} readOn={mo.readOn} />}
         <BillAgenda items={agenda} billId={bill.id} />
         <BillVotes data={votes} pages={mpPages} billId={bill.id} />
 
@@ -433,14 +443,13 @@ export default async function BillDetailPage({ params }: PageProps) {
           </section>
         )}
 
-        <BillSimulare slug={slug} />
 
         <ShareBill share={share} billId={bill.id} builtOn={builtOn} />
         <FollowLine billId={bill.id} className="mt-6" />
 
         <RelatedActs acts={related} className="mt-14" />
 
-        <div className="deferred mt-14 space-y-3">
+        <div className="mt-14 space-y-3">
           {/* Închisă implicit: la proiectele discutate sunt sute de opinii, unele de pagini întregi. */}
           <details className={`${panel} overflow-hidden`}>
             <summary className={summaryCls}>

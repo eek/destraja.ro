@@ -1,4 +1,5 @@
-import { CalendarClock, CircleAlert, Info } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { CalendarClock, ChevronDown, CircleAlert, Info } from 'lucide-react';
 import type { BillStatus } from '@/lib/bill-status';
 import { dayDiff } from '@/lib/cdep-text';
 import { formatDateRo } from '@/lib/format';
@@ -14,6 +15,8 @@ const KIND = { procedural: 'termen de procedură', programat: 'programat, se poa
  * „Unde e acum”: stadiul dovedit de fișa Camerei, ultimul pas cu data, ce urmează și termenele, fiecare cu felul lui.
  * Nu promite când va fi adoptat proiectul: pentru asta nu există, de regulă, o dată. Un proiect care stă pe loc de peste
  * șase luni (`still`) primește banda „Niciun pas procedural din …”, cu termenul trecut și data verificării fișei în ea.
+ * `route` (pașii de la depunere la Monitorul Oficial) stă strâns sub „Tot drumul proiectului” (#traseu): cardul ține locul
+ * fostei secțiuni „Unde este proiectul” și stă alături de „Ce s-a mai întâmplat”, deci nu-și pune singur marginea de sus.
  */
 export default function BillStatusCard({
   status,
@@ -21,6 +24,8 @@ export default function BillStatusCard({
   builtOn,
   still = null,
   slug = null,
+  route = null,
+  className = '',
 }: {
   status: BillStatus;
   readAt: string;
@@ -28,9 +33,11 @@ export default function BillStatusCard({
   still?: Stillness | null;
   /** Proiectul paginii: actele și proiectele pomenite în stadiu devin legături, afară de el însuși. */
   slug?: string | null;
+  route?: ReactNode;
+  className?: string;
 }) {
   return (
-    <section aria-labelledby="unde-e-acum" className={`${panel} mt-6 p-6 sm:p-8`}>
+    <section aria-labelledby="unde-e-acum" className={`${panel} p-6 ${className}`}>
       <p id="unde-e-acum" className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
         Unde e acum
       </p>
@@ -82,7 +89,16 @@ export default function BillStatusCard({
           </span>
         </p>
       )}
-      <p className="mt-5 text-xs text-muted">
+      {route && (
+        <details id="traseu" className="group mt-4 scroll-mt-20 border-t border-line pt-1">
+          <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-link [&::-webkit-details-marker]:hidden">
+            Tot drumul proiectului
+            <ChevronDown className="chevron h-4 w-4 shrink-0 text-muted" aria-hidden />
+          </summary>
+          <div className="pb-2">{route}</div>
+        </details>
+      )}
+      <p className="mt-4 text-xs leading-5 text-muted">
         {!still && `Din fișa Camerei Deputaților, citită pe ${formatDateRo(readAt.slice(0, 10))}. `}Pașii care nu apar încă în fișă nu
         înseamnă că nu s-au întâmplat.
       </p>

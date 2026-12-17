@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { ChevronDown, ExternalLink } from 'lucide-react';
 import type { EnrichedBill } from '@/lib/types';
 import { formatDateRo, formatDeadline } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
@@ -14,12 +14,13 @@ export type RouteStep = { label: string; detail: string };
 const isoFromSenat = (d?: string) => (d ? d.split('-').reverse().join('-') : null);
 
 /**
- * Unde e proiectul pe drumul lui prin Parlament. Toate proiectele din consultarea Senatului au Senatul ca primă cameră,
- * deci Camera Deputaților decide la final. Etapa curentă vine din termenul consultării și din stadiul oficial al Senatului;
- * nu inventăm date viitoare. Ajuns la Cameră și fără niciun pas acolo de peste șase luni (`still`, din fișa Camerei),
- * primește aceeași bandă ca pagina proiectului de la Cameră.
+ * „Unde e acum” la un proiect de la Senat: etapa de acum, ce urmează și, strâns sub „Tot drumul proiectului” (#traseu), pașii
+ * de la depunere la Monitorul Oficial. Toate proiectele din consultarea Senatului au Senatul ca primă cameră, deci Camera
+ * Deputaților decide la final. Etapa vine din termenul consultării și din stadiul oficial al Senatului; nu inventăm date
+ * viitoare. Ajuns la Cameră și fără niciun pas acolo de peste șase luni (`still`, din fișa Camerei), primește aceeași bandă
+ * ca pagina proiectului de la Cameră. Stă alături de „Ce s-a mai întâmplat”, deci marginea de sus o pune pagina.
  */
-export default function BillRoute({ bill, still = null }: { bill: EnrichedBill; still?: Stillness | null }) {
+export default function BillRoute({ bill, still = null, className = '' }: { bill: EnrichedBill; still?: Stillness | null; className?: string }) {
   const open = bill.daysRemaining >= 0;
   const registered = isoFromSenat(bill.timeline.find((t) => /Înregistrat la Senat/i.test(t.action))?.date);
   const senateDone = /adoptat|respins|trimis la camer/i.test(bill.stage);
@@ -47,39 +48,64 @@ export default function BillRoute({ bill, still = null }: { bill: EnrichedBill; 
     { label: decisional, detail: bill.camera && !fromDeputies ? `${bill.camera.numar}: ${bill.camera.stadiu}` : 'decide la final' },
     { label: 'Promulgare', detail: 'și Monitorul Oficial' },
   ];
+  const here =
+    now === 1
+      ? { title: 'În consultare publică', detail: `Oricine poate trimite o opinie ${consultation}.`, next: 'Avizele și raportul comisiilor, apoi votul Senatului.' }
+      : now === 2
+        ? { title: 'La comisiile Senatului', detail: `Consultarea publică s-a ${consultation.replace(/^(închisă|încheiată)/, (w) => (w === 'închisă' ? 'închis' : 'încheiat'))}.`, next: 'Raportul comisiei, apoi votul Senatului.' }
+        : {
+            title: `La ${decisional}`,
+            detail: bill.camera && !fromDeputies ? `${bill.camera.numar}: ${bill.camera.stadiu}` : `Senatul a votat primul; ${decisional} decide la final.`,
+            next: null,
+          };
 
   return (
-    <section aria-labelledby="traseu" className={`${panel} mt-6 p-6 sm:p-8`}>
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="traseu" className="text-lg font-semibold text-ink">
-          Unde este proiectul
-        </h2>
-        <p className="text-sm text-muted">
-          Stadiul oficial la Senat: <Linked text={bill.stage} slug={bill.slug} />
+    <section aria-labelledby="unde-e-acum" className={`${panel} p-6 ${className}`}>
+      <p id="unde-e-acum" className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+        Unde e acum
+      </p>
+      <h2 className="mt-2 text-xl font-semibold leading-7 text-ink">{here.title}</h2>
+      <p className="mt-1 text-sm text-muted">{decisional} decide la final.</p>
+      <p className="mt-1.5 text-[15px] leading-7 text-body">
+        <Linked text={here.detail} slug={bill.slug} />
+      </p>
+      {here.next && (
+        <p className="mt-4 text-[15px] leading-7 text-body">
+          <span className="font-semibold text-ink">Urmează: </span>
+          {here.next}
         </p>
-      </div>
-      <RouteSteps steps={steps} now={now} slug={bill.slug} />
+      )}
       {still && <StuckBand still={still} />}
-      <p className="mt-6 border-t border-line pt-4 text-sm leading-6 text-body">
-        Senatul votează primul, iar {decisional} decide la final.
-        {fromDeputies && ' Propunerea vine de la deputați, care au depus-o la Cameră și au trimis-o întâi la Senat.'}
-        {bill.camera && (
-          <>
-            {' '}
-            <a
-              href={bill.camera.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              {...trackAttrs('official_source_open', { bill_id: bill.id, source: 'cdep_sheet' })}
-              className="font-semibold text-link underline underline-offset-4"
-            >
-              Fișa de la Camera Deputaților ({bill.camera.numar})
-              {/* Inline, nu flex: pe telefon linkul se rupe pe două rânduri, iar iconița rămâne lângă ultimul cuvânt. */}
-              <ExternalLink className="ml-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden />
-              <span className="sr-only">(se deschide într-o filă nouă)</span>
-            </a>
-          </>
-        )}
+      <details id="traseu" className="group mt-4 scroll-mt-20 border-t border-line pt-1">
+        <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-link [&::-webkit-details-marker]:hidden">
+          Tot drumul proiectului
+          <ChevronDown className="chevron h-4 w-4 shrink-0 text-muted" aria-hidden />
+        </summary>
+        <RouteSteps steps={steps} now={now} slug={bill.slug} />
+        <p className="mt-4 text-sm leading-6 text-body">
+          Senatul votează primul, iar {decisional} decide la final.
+          {fromDeputies && ' Propunerea vine de la deputați, care au depus-o la Cameră și au trimis-o întâi la Senat.'}
+          {bill.camera && (
+            <>
+              {' '}
+              <a
+                href={bill.camera.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                {...trackAttrs('official_source_open', { bill_id: bill.id, source: 'cdep_sheet' })}
+                className="font-semibold text-link underline underline-offset-4"
+              >
+                Fișa de la Camera Deputaților ({bill.camera.numar})
+                {/* Inline, nu flex: pe telefon linkul se rupe pe două rânduri, iar iconița rămâne lângă ultimul cuvânt. */}
+                <ExternalLink className="ml-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden />
+                <span className="sr-only">(se deschide într-o filă nouă)</span>
+              </a>
+            </>
+          )}
+        </p>
+      </details>
+      <p className="mt-4 text-xs leading-5 text-muted">
+        Stadiul oficial la Senat: <Linked text={bill.stage} slug={bill.slug} />
       </p>
     </section>
   );
@@ -92,14 +118,17 @@ export default function BillRoute({ bill, still = null }: { bill: EnrichedBill; 
 export function RouteSteps({ steps, now, slug = null }: { steps: RouteStep[]; now: number; slug?: string | null }) {
   const state = (i: number): State => (i < now ? 'done' : i === now ? 'now' : 'next');
   return (
-    <ol className={`mt-5 grid gap-0 md:gap-3 ${steps.length === 5 ? 'md:grid-cols-5' : 'md:grid-cols-6'}`}>
+    // Orizontal doar când containerul are cel puțin 48rem: în cardul „Unde e acum”, pe jumătate de rând, pașii stau unul
+    // sub altul, ca pe telefon.
+    <div className="@container">
+    <ol className={`mt-5 grid gap-0 @3xl:gap-3 ${steps.length === 5 ? '@3xl:grid-cols-5' : '@3xl:grid-cols-6'}`}>
       {steps.map((s, i) => (
-        <li key={s.label} className="relative flex gap-3 pb-5 last:pb-0 md:flex-col md:gap-2 md:pb-0">
-          {/* Linia dintre pași: verticală pe telefon, orizontală pe ecran lat. */}
+        <li key={s.label} className="relative flex gap-3 pb-5 last:pb-0 @3xl:flex-col @3xl:gap-2 @3xl:pb-0">
+          {/* Linia dintre pași: verticală într-un container îngust, orizontală într-unul lat. */}
           {i < steps.length - 1 && (
             <span
               aria-hidden
-              className={`absolute left-[7px] top-5 h-[calc(100%-1.25rem)] w-0.5 md:left-5 md:top-[7px] md:h-0.5 md:w-[calc(100%-0.5rem)] ${
+              className={`absolute left-[7px] top-5 h-[calc(100%-1.25rem)] w-0.5 @3xl:left-5 @3xl:top-[7px] @3xl:h-0.5 @3xl:w-[calc(100%-0.5rem)] ${
                 state(i) === 'done' ? 'bg-ink' : 'bg-line'
               }`}
             />
@@ -123,5 +152,6 @@ export function RouteSteps({ steps, now, slug = null }: { steps: RouteStep[]; no
         </li>
       ))}
     </ol>
+    </div>
   );
 }

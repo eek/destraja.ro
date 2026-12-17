@@ -60,6 +60,8 @@ import { getRelatedActs, relatedCount } from '@/lib/related';
 import RelatedActs, { RelatedActsLink } from '@/components/bills/RelatedActs';
 import BillSimulare from '@/components/bills/BillSimulare';
 import BillHappenings from '@/components/bills/BillHappenings';
+import OpenOnHash from '@/components/bills/OpenOnHash';
+import { filedTextPdf } from '@/lib/bill-pdf';
 import ScoreTrajectory, { ScoreHistory, avizeOpinions } from '@/components/bills/ScoreTrajectory';
 import { getBillAvize, getCommitteeAvize } from '@/lib/avize';
 import ProcedureTimeline from '@/components/camera/ProcedureTimeline';
@@ -124,6 +126,8 @@ export default async function CameraBillPage({ params }: PageProps) {
   const otherChamber = await nonCanonicalPair(`/camera/${slug}`);
   // Copiile noastre ale PDF-urilor de pe cdep.ro (data/documente/manifest.jsonl, servite din R2 la /documente/…).
   const copies = await getDocumentCopies(slug);
+  // „Textul depus” din capul paginii: PDF-ul inițiatorului (de pe senat.ro când Senatul a votat primul).
+  const filed = await filedTextPdf(slug);
   const comparing = !versions && versionsStatus?.pending.includes(slug);
   if (!bill) notFound();
 
@@ -265,6 +269,19 @@ export default async function CameraBillPage({ params }: PageProps) {
     canAct: atChamber && report.length > 0,
   };
 
+  // Pașii de la depunere la Monitorul Oficial, strânși în cardul „Unde e acum” sub „Tot drumul proiectului” (#traseu).
+  const route =
+    now >= 0 ? (
+      <>
+        <RouteSteps steps={steps} now={now} slug={slug} />
+        <p className="mt-4 text-sm leading-6 text-body">
+          {senateFirst ? 'Senatul a votat primul, iar Camera Deputaților decide la final.' : 'Camera Deputaților votează prima, iar Senatul decide la final.'}
+          {older && ` A fost înregistrat la Cameră pe ${formatDateRo(bill.inregistrat)}${atChamber ? ' și e încă în dezbatere.' : '.'}`}
+        </p>
+        <p className="mt-2 text-xs leading-5 text-muted">Pe fișa Camerei: {status.sheetStage || bill.stadiu}</p>
+      </>
+    ) : null;
+
   return (
     <Container className="max-w-[920px] py-8 sm:py-12">
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
@@ -321,7 +338,7 @@ export default async function CameraBillPage({ params }: PageProps) {
                 <Cited slug={slug} text={c.summaryTlDr} />
               </p>
             )}
-            <BillActions primary={primaryAction} slug={slug} billId={bill.numar} share={share} builtOn={builtOn} />
+            <BillActions primary={primaryAction} slug={slug} billId={bill.numar} share={share} builtOn={builtOn} filed={filed} />
 
             {c && (
               <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-5 text-sm">
@@ -387,15 +404,24 @@ export default async function CameraBillPage({ params }: PageProps) {
           </div>
         </header>
 
-        <BillStatusCard status={status} readAt={bill.cititLa} builtOn={builtOn} still={still} slug={slug} />
-        {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentPath={`/camera/${slug}`} />}
+        <OpenOnHash />
+        {/* După cap, în ordinea în care cititorul hotărăște: ce e bine și ce strică, unde e proiectul și ce s-a mai
+            întâmplat (alături, de la lg), apoi cum s-ar schimba legea și ce alt proiect schimbă același text. Analiza
+            modelelor și restul dovezilor vin după. */}
+        {c && balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} />}
+
+        <div className={`mt-6 grid gap-6 ${happenings.length > 0 ? 'lg:grid-cols-2' : ''}`}>
+          <BillStatusCard status={status} readAt={bill.cititLa} builtOn={builtOn} still={still} slug={slug} route={route} />
+          <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.numar} shown={3} />
+        </div>
         {mo && <MoPublication law={mo.law} readOn={mo.readOn} />}
 
         {f.consultare && (
           <Consultation c={f.consultare} builtOn={builtOn} billId={bill.numar} />
         )}
 
-        <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.numar} />
+        <BillSimulare slug={slug} />
+        {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentPath={`/camera/${slug}`} />}
 
         {c && analysis && (
           <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council} slug={slug}>
@@ -408,29 +434,6 @@ export default async function CameraBillPage({ params }: PageProps) {
         )}
         <BillReports reports={reports} manual={manualCorrections(analysis?.corrections, reports)} />
         <BillAvize slug={slug} />
-        {c && balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} />}
-
-        <section aria-labelledby="traseu" className={`${panel} mt-6 p-6 sm:p-8`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="traseu" className="text-lg font-semibold text-ink">
-              Unde este proiectul
-            </h2>
-            <p className="text-sm text-muted">
-              Pe fișa Camerei: {status.sheetStage || bill.stadiu}
-            </p>
-          </div>
-          {now >= 0 ? (
-            <RouteSteps steps={steps} now={now} slug={slug} />
-          ) : (
-            <p className="mt-4 text-[15px] leading-7 text-body">{[status.title, status.detail].filter(Boolean).join('. ')}</p>
-          )}
-          <p className="mt-6 border-t border-line pt-4 text-sm leading-6 text-body">
-            {senateFirst
-              ? 'Senatul a votat primul, iar Camera Deputaților decide la final.'
-              : 'Camera Deputaților votează prima, iar Senatul decide la final.'}
-              {older && ` A fost înregistrat la Cameră pe ${formatDateRo(bill.inregistrat)}${atChamber ? ' și e încă în dezbatere.' : '.'}`}
-          </p>
-        </section>
         <BillAgenda items={agenda} billId={bill.numar} />
         <BillVotes data={votes} pages={mpPages} billId={bill.numar} />
 
@@ -485,7 +488,6 @@ export default async function CameraBillPage({ params }: PageProps) {
           </>
         )}
 
-        <BillSimulare slug={slug} />
 
         {f.comisii && (
           <section aria-labelledby="comisii" className="mt-12">
@@ -520,6 +522,13 @@ export default async function CameraBillPage({ params }: PageProps) {
               <p className="mt-3 text-sm text-muted">
                 {deadline && `Termen pentru amendamente: ${formatDateRo(deadline)}. `}
                 {f.comisii.termenRaport && `Termen pentru raport: ${formatDateRo(f.comisii.termenRaport)}.`}
+              </p>
+            )}
+            {(f.comisii.suspecte?.length ?? 0) > 0 && (
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Pe fișa Camerei, {f.comisii.suspecte!.map((x) => `termenul pentru ${x.label} e ${formatDateRo(x.date)}`).join(', iar ')}, înainte ca
+                proiectul să ajungă la Cameră: probabil o greșeală de tipar pe cdep.ro, așa că {f.comisii.suspecte!.length > 1 ? 'nu le luăm' : 'nu-l luăm'}{' '}
+                drept termen.
               </p>
             )}
           </section>

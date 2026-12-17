@@ -36,7 +36,14 @@ export interface CdepSheet {
   /** idv: votul din plen (lista nominală de pe cdep.ro), pe fișele citite din noiembrie 2026; vezi data/votes. */
   timeline: { camera: string | null; data: string; actiune: string; idv?: number }[];
   documente?: { url: string; eticheta: string }[];
-  comisii?: { raport: CdepCommittee[]; aviz: CdepCommittee[]; termenAmendamente: string | null; termenRaport: string | null } | null;
+  comisii?: {
+    raport: CdepCommittee[];
+    aviz: CdepCommittee[];
+    termenAmendamente: string | null;
+    termenRaport: string | null;
+    /** Termenele scoase de getCdepBill fiindcă sunt dinaintea primului pas al proiectului (greșeli de tipar pe cdep.ro). */
+    suspecte?: { label: string; date: string }[];
+  } | null;
   /** Consultarea publică de la Cameră (când e prima sesizată): termenul, câte propuneri s-au trimis și formularul de pe cdep.ro. */
   consultare?: { termen: string; propuneri: number; formular: string | null } | null;
   /** Rapoartele comisiilor (PDF pe cdep.ro), cu anexele de amendamente; lipsește pe fișele citite înainte să le păstrăm. */
@@ -126,7 +133,35 @@ export async function getCdepIndex(): Promise<CdepIndex | null> {
 }
 
 export async function getCdepBill(slug: string): Promise<CdepBill | null> {
-  return readJson(path.join(DIR, 'proiecte', `${slug}.json`));
+  const bill = await readJson<CdepBill>(path.join(DIR, 'proiecte', `${slug}.json`));
+  return bill && saneDeadlines(bill);
+}
+
+/**
+ * Fișa Camerei are uneori greșeli de tipar la termene: PL-x 738/2026 are „termen depunere amendamente: 18.11.2016”, la un
+ * proiect ajuns la Cameră în 2026. Un termen dinaintea primului pas din fișă nu poate fi adevărat, așa că nu-l folosim ca
+ * termen (nici în pagină, nici în liste); îl păstrăm în `comisii.suspecte`, ca pagina să-l arate ca notă, cu data din fișă.
+ */
+export function saneDeadlines(bill: CdepBill): CdepBill {
+  const c = bill.fisa.comisii;
+  const first = bill.fisa.timeline
+    .map((t) => t.data.replace(/^(\d{2})\.(\d{2})\.(\d{4})$/, '$3-$2-$1'))
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
+    .sort()[0];
+  if (!c || !first) return bill;
+  const bad = (d: string | null) => Boolean(d && d < first);
+  if (!bad(c.termenAmendamente) && !bad(c.termenRaport)) return bill;
+  const suspecte = [
+    ...(bad(c.termenAmendamente) ? [{ label: 'amendamente', date: c.termenAmendamente! }] : []),
+    ...(bad(c.termenRaport) ? [{ label: 'raport', date: c.termenRaport! }] : []),
+  ];
+  const comisii = {
+    ...c,
+    termenAmendamente: bad(c.termenAmendamente) ? null : c.termenAmendamente,
+    termenRaport: bad(c.termenRaport) ? null : c.termenRaport,
+    suspecte,
+  };
+  return { ...bill, fisa: { ...bill.fisa, comisii } };
 }
 
 export async function getCdepAnalysis(slug: string): Promise<BillAnalysis | null> {

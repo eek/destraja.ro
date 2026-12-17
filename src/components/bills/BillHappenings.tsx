@@ -36,8 +36,8 @@ function People({ people }: { people: Person[] }) {
 
 function Row({ h, year, billId }: { h: Happening; year: string; billId: string }) {
   return (
-    <li className="grid gap-1 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-5">
-      <span className="text-xs tabular-nums leading-6 text-muted sm:text-sm">{day(h.date, year)}</span>
+    <li className="grid gap-1 py-3.5 first:pt-0 last:pb-0 @lg:grid-cols-[8.5rem_minmax(0,1fr)] @lg:gap-5">
+      <span className="text-xs tabular-nums leading-6 text-muted @lg:text-sm">{day(h.date, year)}</span>
       <div className="min-w-0 text-[15px] leading-7 text-body">
         {h.kind === 'anunt' ? (
           <>
@@ -97,17 +97,33 @@ function Row({ h, year, billId }: { h: Happening; year: string; billId: string }
 /**
  * „Ce s-a mai întâmplat”: pașii oficiali de după analiză și schimbările anunțate în presă, cele mai noi întâi.
  * `note` spune pe ce formă e analiza și dacă textul oficial s-a schimbat de atunci. Fără nimic de arătat, nu apare.
+ * Stă alături de „Unde e acum”: data trece deasupra rândului când coloana e îngustă (sub 32rem), iar marginea de sus o
+ * pune pagina (`className`).
  */
-export default function BillHappenings({ items, note, builtOn, billId }: { items: Happening[]; note: string; builtOn: string; billId: string }) {
+export default function BillHappenings({
+  items,
+  note,
+  builtOn,
+  billId,
+  shown = SHOWN,
+  className = '',
+}: {
+  items: Happening[];
+  note: string;
+  builtOn: string;
+  billId: string;
+  shown?: number;
+  className?: string;
+}) {
   if (!items.length) return null;
   const year = builtOn.slice(0, 4);
   // Două articole din aceeași publicație: o singură mențiune, cu primul link.
   const rows = items.map((h) => (h.kind === 'anunt' ? { ...h, sources: [...new Map(h.sources.map((s) => [s.outlet, s])).values()] } : h));
-  const first = rows.slice(0, SHOWN);
-  const rest = rows.slice(SHOWN);
+  const first = rows.slice(0, shown);
+  const rest = rows.slice(shown);
   const announced = rows.some((h) => h.kind === 'anunt');
   return (
-    <section aria-labelledby="intamplat" className={`${panel} mt-6 p-6 sm:p-8`}>
+    <section aria-labelledby="intamplat" className={`${panel} @container p-6 ${className}`}>
       <h2 id="intamplat" className="inline-flex items-center gap-2 text-lg font-semibold text-ink">
         <History className="h-5 w-5 text-link" aria-hidden />
         Ce s-a mai întâmplat

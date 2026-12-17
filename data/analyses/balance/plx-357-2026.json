@@ -2,113 +2,87 @@
   "slug": "plx-357-2026",
   "billId": "Pl-x 357/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T16:29:28.253Z",
-  "inputHash": "cb351a550cf0",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-17T15:36:10.451Z",
+  "inputHash": "71024cb88a87",
   "riskScore": 4.3,
   "input": {
     "textChars": 2930,
     "memoChars": 2055,
     "baseline": {
       "file": "data/baseline/plx-357-2026.json",
-      "key": "47bcdffa37bbd141",
+      "key": "e131532c1c09c5ec",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O lege utilă pentru informarea debitorilor, dar cu reguli necorelate despre invocarea prescripției și răspunderea creditorului, care trebuie corectate.",
+  "summary": "O intenție bună de protecție a debitorilor, dar prost scrisă pe toate cele trei direcții, cu riscuri pentru creditori și blocaje în executare.",
   "good": [
     {
-      "text": "Obligă creditorul să comunice înainte de executare un document semnat cu termenul, începutul și împlinirea prescripției și dreptul de a o invoca; debitorul își poate verifica apărarea.",
-      "article": "art. unic pct. 1, art. 664¹ alin. (1)–(4)",
-      "quote": "Creditorul care solicită executarea silită are obligația de a comunica debitorului, anterior formulării cererii de executare silită, un document distinct privind situația prescripției dreptului de a obține executarea silită.",
-      "weight": 3
-    },
-    {
-      "text": "Introduce o excepție expresă de la suportarea cheltuielilor de către debitor când creditorul cunoștea sau trebuia să cunoască prescripția și prevede răspunderea creditorului pentru prejudicii.",
-      "article": "art. unic pct. 3, completarea art. 670",
+      "text": "Debitorii executați pentru datorii vechi nu mai suportă cheltuielile de executare și pot cere despăgubiri dacă creditorul știa sau trebuia să știe că datoria era prescrisă; acum regula pune cheltuielile pe debitor.",
+      "article": "art. unic pct. 3 (art. 670 alin. (4) propus)",
       "quote": "cheltuielile de executare efectuate în aceste condiții nu pot fi puse în sarcina debitorului, iar creditorul răspunde pentru prejudiciile cauzate.",
-      "lawQuote": "Cheltuielile ocazionate de efectuarea executării silite sunt în sarcina debitorului urmărit",
-      "weight": 3
-    },
-    {
-      "text": "Prevede invocarea prescripției în orice etapă a executării, ajutând debitorii care descoperă târziu această apărare; întinderea protecției rămâne însă neclară din cauza trimiterii la regulile existente.",
-      "article": "art. unic pct. 2, art. 706¹ alin. (1)–(2)",
-      "quote": "Prescripția dreptului de a obține executarea silită poate fi invocată de debitor în orice stare a procedurii de executare, inclusiv după efectuarea unuia sau mai multor acte de executare.",
+      "lawQuote": "Cheltuielile ocazionate de efectuarea executării silite sunt în sarcina debitorului urmărit, în afară de cazul când creditorul a renunțat la executare, situație în care vor fi suportate de acesta, sau dacă prin lege se prevede altfel.",
       "weight": 2
     },
     {
-      "text": "Aplică noile reguli numai cererilor viitoare, păstrând previzibilitatea executărilor deja începute, și acordă 30 de zile pentru pregătirea aplicării.",
+      "text": "Oamenii vizați de executare silită primesc în scris informații despre termenul de prescripție și dreptul de a-l invoca, ceea ce îi ajută pe debitorii neștiutori să nu plătească datorii expirate.",
+      "article": "art. unic pct. 1 (art. 664¹ alin. (1)-(2))",
+      "quote": "Creditorul care solicită executarea silită are obligația de a comunica debitorului, anterior formulării cererii de executare silită, un document distinct privind situația prescripției dreptului de a obține executarea silită.",
+      "weight": 2
+    },
+    {
+      "text": "Noile reguli se aplică doar cererilor de executare depuse după intrarea în vigoare, cu un termen de 30 de zile pentru pregătire, respectând regula constituțională a neretroactivității.",
       "article": "art. II și art. III",
       "quote": "Dispozițiile prezentei legi se aplică cererilor de executare silită formulate după intrarea sa în vigoare.",
-      "weight": 2
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Nu clarifică dacă invocarea „în orice stare” înlătură termenul de 15 zile din art. 715 și limitele contestațiilor repetate din art. 713; devine incertă stabilitatea actelor făcute și a vânzărilor către terți.",
-      "article": "art. unic pct. 2, art. 706¹ alin. (1)–(2); pct. 1, art. 664¹ alin. (2) lit. d)",
-      "quote": "Invocarea prescripției se face potrivit prezentului cod, fără a aduce atingere regimului juridic al prescripției prevăzut de legea civilă.",
+      "text": "Creditorii obișnuiți riscă să nu-și mai recupereze banii: notificarea prealabilă le dă rău-platnicilor timp să-și golească conturile, iar calculul prescripției „cu asumarea răspunderii” îi expune la răspundere dacă greșesc.",
+      "article": "art. unic pct. 1 (art. 664¹ alin. (1) și (3))",
+      "quote": "Documentul se semnează de creditor sau de reprezentantul său legal, cu asumarea răspunderii pentru exactitatea informațiilor furnizate.",
       "weight": 3
     },
     {
-      "text": "Leagă cheltuielile și despăgubirile de cunoașterea prescripției, fără să ceară invocarea ei de debitor; poate sancționa demersuri permise de lege, deoarece prescripția nu operează automat.",
-      "article": "art. unic pct. 3, completarea art. 670",
+      "text": "Debitorii și cumpărătorii de bunuri la licitație sunt prinși într-o contradicție: legea promite invocarea prescripției „în orice stare”, dar trimite la regulile actuale cu termen de 15 zile, creând capcane sau anulări de acte vechi.",
+      "article": "art. unic pct. 2 (art. 706¹ alin. (1)-(2))",
+      "quote": "Prescripția dreptului de a obține executarea silită poate fi invocată de debitor în orice stare a procedurii de executare, inclusiv după efectuarea unuia sau mai multor acte de executare.",
+      "weight": 3
+    },
+    {
+      "text": "Creditorii care cer executarea unei datorii prescrise pot plăti daune și cheltuieli dacă „trebuia să cunoască” prescripția, deși datoria rămâne legală până o invocă debitorul, iar textul nu clarifică situațiile disputate.",
+      "article": "art. unic pct. 3 (art. 670 alin. (4) propus)",
       "quote": "În cazul în care creditorul a inițiat sau a continuat executarea silită deși cunoaște sau trebuia să cunoască faptul că termenul de prescripție este împlinit",
-      "weight": 3
-    },
-    {
-      "text": "Adaugă încă un alin. (4) la art. 670, care are deja alin. (4)–(6) despre stabilirea, contestarea și recuperarea cheltuielilor; dublează numerotarea și încurcă trimiterile, fără să abroge regulile existente.",
-      "article": "art. unic pct. 3",
-      "quote": "La articolul 670, după alineatul (3) se introduce un nou alineat, alineatul (4), cu următorul cuprins:",
-      "lawQuote": "(4) Sumele datorate ce urmează să fie plătite se stabilesc de către executorul judecătoresc, prin încheiere, pe baza dovezilor prezentate de partea interesată, în condițiile legii.",
       "weight": 2
     },
     {
-      "text": "Cere dovada informării fără să clarifice folosirea regulilor generale de comunicare, situația adreselor necunoscute ori consecințele și remedierea lipsei dovezii; pot apărea blocaje și soluții diferite.",
-      "article": "art. unic pct. 1, art. 664¹ alin. (1) și (4)",
+      "text": "Procedura de notificare prealabilă e neterminată: legea nu spune cum se trimite documentul, ce se face pentru debitorii cu domiciliu necunoscut, cu cât timp înainte se comunică sau ce sancțiune se aplică dacă dovada lipsește.",
+      "article": "art. unic pct. 1 (art. 664¹ alin. (1) și (4))",
       "quote": "La cererea de executare silită, creditorul va anexa dovada comunicării documentului prevăzut la alin. (1) către debitor.",
       "weight": 2
     },
     {
-      "text": "Cere inclusiv creditorilor fără pregătire juridică să își asume exactitatea calculului prescripției, fără să precizeze răspunderea pentru erori scuzabile; verificările pot genera costuri și litigii.",
-      "article": "art. unic pct. 1, art. 664¹ alin. (2)–(3)",
-      "quote": "Documentul se semnează de creditor sau de reprezentantul său legal, cu asumarea răspunderii pentru exactitatea informațiilor furnizate.",
+      "text": "Proiectul introduce un nou alin. (4) la art. 670, deși legea are deja alin. (4)–(6) pentru stabilirea și contestarea cheltuielilor fără cauțiune; dublarea numerotării strică trimiterile interne din alin. (5) și (6).",
+      "article": "art. unic pct. 3 (art. 670)",
+      "quote": "La articolul 670, după alineatul (3) se introduce un nou alineat, alineatul (4), cu următorul cuprins:",
+      "lawQuote": "Sumele datorate ce urmează să fie plătite se stabilesc de către executorul judecătoresc, prin încheiere, pe baza dovezilor prezentate de partea interesată, în condițiile legii.",
       "weight": 2
     },
     {
-      "text": "Avertizarea obligatorie înainte de sesizarea executorului, inclusiv pentru creanțe neprescrise, poate permite debitorilor de rea-credință să mute bani sau bunuri înaintea urmăririi, îngreunând recuperarea.",
-      "article": "art. unic pct. 1, art. 664¹ alin. (1)",
-      "quote": "are obligația de a comunica debitorului, anterior formulării cererii de executare silită, un document distinct privind situația prescripției",
-      "weight": 2
-    },
-    {
-      "text": "Informarea poate fi urmată imediat de cererea de executare, fără un interval garantat pentru verificarea calculului sau consultarea unui avocat; utilitatea practică a informării poate fi redusă.",
-      "article": "art. unic pct. 1, art. 664¹ alin. (1)",
-      "quote": "are obligația de a comunica debitorului, anterior formulării cererii de executare silită, un document distinct privind situația prescripției",
-      "weight": 1
-    },
-    {
-      "text": "Art. 706¹ conține fragmentul fără sens „Re- atulatii” și repetă numerotarea alineatului; folosirea „Articol unic” alături de art. II și III trebuie, de asemenea, corectată.",
-      "article": "art. unic și pct. 2, începutul art. 706¹; art. II–III",
-      "quote": "Invocarea prescripției în executarea silită (1) Re- atulatii (1) Prescripția dreptului de a obține executarea silită",
+      "text": "Textul are scăpări vizibile de redactare: art. 706¹ alin. (1) conține fragmentul corupt „(1) Re- atulatii (1)”, iar primul articol este numit „Articol unic” deși proiectul continuă cu „Art. II” și „Art. III”.",
+      "article": "art. unic, art. unic pct. 2, art. II și art. III",
+      "quote": "Art. 706¹ – Invocarea prescripției în executarea silită (1) Re- atulatii (1) Prescripția dreptului de a obține executarea silită poate fi invocată",
       "weight": 1
     }
   ],
-  "fix": {
-    "text": "Corelați art. 706¹ cu termenele contestației și efectele asupra actelor făcute; renumerotați completarea art. 670 și condiționați sancțiunea de invocarea admisă a prescripției și de abuzul creditorului; rămân lacunele informării.",
-    "removes": [
-      0,
-      1,
-      2
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 3
-  },
+  "fix": null,
   "quotes": {
-    "checked": 12,
-    "verified": 12,
+    "checked": 9,
+    "verified": 9,
     "lawChecked": 2,
     "lawVerified": 2
   }

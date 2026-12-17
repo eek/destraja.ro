@@ -1,10 +1,11 @@
 {
   "slug": "plx-792-2026",
   "billId": "PL-x 792/2026",
-  "updatedAt": "2026-12-15T09:30:52.302Z",
+  "updatedAt": "2026-12-17T14:27:32.183Z",
   "plan": [
     "initiator",
-    "senat"
+    "senat",
+    "camera"
   ],
   "versions": [
     {
@@ -37,6 +38,23 @@
         "agy": 6,
         "claude": 5,
         "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "camera",
+      "label": "Forma adoptată de Cameră",
+      "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl792_cd792_26.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Guvernul primește voie să facă legi singur în ianuarie 2027, pe impozite, sănătate, muncă, trafic și altele",
+      "summaryTlDr": "Este legea de abilitare obișnuită pentru vacanța parlamentară, dar e foarte largă. Contribuabilii, bolnavii în concediu medical, șoferii, angajații din instituțiile ce vor fi comasate și beneficiarii de ajutoare sociale pot fi afectați prin ordonanțe care produc efecte imediat, fără nicio dezbatere în Parlament.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 3
       },
       "method": "whole-text-v1",
       "agyModel": "gemini-4-neon-high"
@@ -151,6 +169,160 @@
         "prompt": 4
       },
       "updatedAt": "2026-12-15T09:30:52.302Z"
+    },
+    {
+      "from": "senat",
+      "to": "camera",
+      "direction": "mai_riscant",
+      "headline": "Guvernul poate modifica acum toată legea cooperării judiciare penale, nu doar art. 355",
+      "summary": "Inițial, Guvernul putea doar completa art. 355 din Legea 302/2004 (cooperare judiciară penală). Acum poate completa întreaga lege. Restul schimbărilor sunt mai ales de formulare. Riscurile mari din forma adoptată de senat rămân toate.",
+      "changes": [
+        {
+          "title": "Abilitare pe toată legea cooperării judiciare penale",
+          "text": "La pct. X, abilitarea se extinde de la completarea art. 355 la completarea întregii Legi 302/2004. Prinde persoanele vizate de extrădare, mandate europene sau alte cereri de cooperare penală.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 1 pct. X",
+          "before": "JUSTIȚIE: - completarea art. 355 din Legea nr. 302/2004 privind cooperarea judiciară internațională în materie penală, republicată, cu modificările și completările ulterioare.",
+          "after": "JUSTIȚIE: - completarea Legii nr. 302/2004 privind cooperarea judiciară internațională în materie penală, republicată, cu modificările și completările ulterioare.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Modificări generale în sănătate devin punct separat",
+          "text": "Mențiunea despre modificarea unor acte normative din sănătate, legată inițial de pct. 7 (regulamentul UE), devine pct. 11 de sine stătător. Nu are limite și nu indică ce acte vizează.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 1 pct. IV.11",
+          "before": "reorganizarea cadrului instituțional în domeniul transplantului și transfuziei sanguine, precum și pentru modificarea și completarea unor acte normative în domeniul sănătății;",
+          "after": "11. modificarea și completarea unor acte normative în domeniul sănătății.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Reorganizarea transplantului și transfuziei, punct separat",
+          "text": "Reorganizarea instituțiilor din domeniul transplantului și transfuziei sanguine trece din pct. 7 în pct. 10 separat. Conținutul rămâne același.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 1 pct. IV.10",
+          "before": "reorganizarea cadrului instituțional în domeniul transplantului și transfuziei sanguine, precum și pentru modificarea și completarea unor acte normative în domeniul sănătății;",
+          "after": "10. reorganizarea cadrului instituțional în domeniul transplantului și transfuziei sanguine;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Ajutor de stat: criza din Orientul Mijlociu",
+          "text": "Schema de ajutor de stat pentru motorină, energie și îngrășăminte se raportează acum la criza din Orientul Mijlociu, nu doar la cea din Iran.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 1 pct. VI.3",
+          "before": "3. reglementări privind instituirea unei scheme de ajutor de stat în baza Cadrului temporar privind ajutoarele de stat în contextul crizei din Iran, pentru motorină, energie și îngrășăminte;",
+          "after": "3. reglementări privind instituirea unei scheme de ajutor de stat în baza Cadrului temporar privind ajutoarele de stat în contextul crizei din Orientul Mijlociu, pentru motorină, energie și îngrășăminte;",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Codul fiscal și Codul de procedură fiscală pot fi schimbate în vacanța parlamentară",
+            "major": true,
+            "article": "art. 1 pct. I.3, I.4"
+          },
+          {
+            "text": "„Măsuri fiscal-bugetare” nedefinite: taxe sau obligații noi fără limite",
+            "major": true,
+            "article": "art. 1 pct. I.6"
+          },
+          {
+            "text": "Concediile și indemnizațiile medicale pot fi reduse sau condiționate mai strict",
+            "major": true,
+            "article": "art. 1 pct. IV.4"
+          },
+          {
+            "text": "Măsuri pe posturi și cheltuieli de personal bugetar: risc de concedieri",
+            "major": true,
+            "article": "art. 1 pct. I.2"
+          },
+          {
+            "text": "Instituții de mediu pot fi comasate sau desființate, cu pierderea posturilor",
+            "major": true,
+            "article": "art. 1 pct. XII.1"
+          },
+          {
+            "text": "Instituțiile de transplant și transfuzie pot fi reorganizate fără limite",
+            "major": true,
+            "article": "art. 1 pct. IV.10"
+          },
+          {
+            "text": "Muncă, protecție socială, familie: formulă vagă, posibil materie de lege organică",
+            "major": true,
+            "article": "art. 1 pct. V"
+          },
+          {
+            "text": "Profesie nouă de terapii complementare, cu bariere de acces netestate",
+            "major": true,
+            "article": "art. 1 pct. IV.9"
+          },
+          {
+            "text": "Toată legea cooperării judiciare penale poate fi completată prin ordonanță",
+            "major": true,
+            "article": "art. 1 pct. X"
+          },
+          {
+            "text": "Taxele consulare pot fi modificate prin ordonanță",
+            "major": true,
+            "article": "art. 1 pct. IX.2"
+          },
+          {
+            "text": "Modificarea unor acte din sănătate, fără precizarea actelor sau limitelor",
+            "major": false,
+            "article": "art. 1 pct. IV.11"
+          },
+          {
+            "text": "Prorogarea sau modificarea oricăror termene din acte cu putere de lege",
+            "major": false,
+            "article": "art. 1 pct. XIII"
+          }
+        ],
+        "good": [
+          {
+            "text": "Ajutoare de stat pentru motorină, energie, îngrășăminte și secetă pentru agricultori",
+            "major": true,
+            "article": "art. 1 pct. VI.3-5"
+          },
+          {
+            "text": "Abilitarea exclude explicit domeniile care fac obiectul legilor organice",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Ordonanțele încetează dacă nu ajung la Parlament până la reluarea lucrărilor",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Cadru pentru fonduri europene, PNRR și Fondul social pentru climă",
+            "major": false,
+            "article": "art. 1 pct. VIII"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 12,
+        "removed": 10,
+        "same": 0.86
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "45ff07b33e59e77d",
+        "b": "8b5c158f0b894249",
+        "findings": "c7b24a1c49cd012e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-17T14:27:32.183Z"
     }
   ]
 }

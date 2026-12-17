@@ -2,43 +2,45 @@
   "slug": "plx-672-2026",
   "billId": "PL-x 672/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T18:13:14.033Z",
-  "inputHash": "3c62f69bd00f",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-17T15:34:14.631Z",
+  "inputHash": "cbc618b67e0b",
   "riskScore": 4.7,
   "input": {
     "textChars": 2883,
     "memoChars": 7859,
     "baseline": {
       "file": "data/baseline/plx-672-2026.json",
-      "key": "81c9e22783aee155",
+      "key": "519f6af70b415bd6",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O lege de educație rutieră cu beneficii plauzibile, dar cu o tranziție nesigură și cu accesul la cursuri insuficient garantat.",
+  "summary": "O idee utilă de siguranță rutieră, dar aplicată grăbit, fără tranziție și cu costuri pasate cetățenilor fără alternativă gratuită.",
   "good": [
     {
-      "text": "Pentru conducerea trotinetelor pe drumurile publice, impune promovarea unui curs de reguli rutiere și conduită preventivă, cu programă și evaluare; pregătirea poate reduce comportamentele periculoase.",
-      "article": "art. I, art. 70 alin. (2¹) teza întâi; art. II alin. (2) lit. a)–b)",
+      "text": "Tinerii și adulții fără permis care conduc trotinete electrice vor trebui să parcurgă un curs de reguli rutiere și conduită preventivă, față de legea actuală care cere doar vârsta de 14 ani, fără nicio pregătire.",
+      "article": "art. I (art. 70 alin. (2¹))",
       "quote": "Conducerea unei trotinete electrice pe drumurile publice este permisă persoanelor care au promovat un curs de legislație rutieră privind regulile de circulație și conduită preventivă aplicabile bicicletelor și trotinetelor electrice.",
-      "weight": 3
+      "lawQuote": "Pentru a conduce o bicicletă sau o trotinetă electrică pe drumurile publice, conducătorul acesteia trebuie să aibă vârsta de cel puțin 14 ani.",
+      "weight": 2
     },
     {
-      "text": "Scutește titularii unui permis valabil de repetarea pregătirii rutiere, reducând timpul și eventualele cheltuieli pentru persoane care au trecut deja prin autorizarea conducerii.",
-      "article": "art. I, art. 70 alin. (2¹) teza a doua",
+      "text": "Șoferii care au deja un permis de conducere valabil pentru orice categorie sunt scutiți de curs, evitând un drum și o cheltuială inutile, iar obligația nu este extinsă la biciclete.",
+      "article": "art. I (art. 70 alin. (2¹))",
       "quote": "Persoanele care dețin un permis de conducere valabil pentru cel puțin una dintre categoriile prevăzute de lege sunt exceptate de la obligația prevăzută în teza întâi.",
       "weight": 2
     },
     {
-      "text": "Înregistrarea promovării la ARR și verificarea electronică pot simplifica controalele și verificarea autenticității dovezii de absolvire.",
-      "article": "art. I, art. 70 alin. (2¹) teza a treia; art. II alin. (2) lit. d)–f)",
+      "text": "Promovarea cursului se înregistrează electronic în registrul Autorității Rutiere Române, ceea ce permite verificarea digitală rapidă și reduce birocrația bazată pe hârtii.",
+      "article": "art. I (art. 70 alin. (2¹))",
       "quote": "Informația privind promovarea cursului se înscrie în Registrul național al cursanților gestionat de către Autoritatea Rutieră Română, iar verificarea promovării cursului se poate face prin interogarea acestei evidențe electronice.",
-      "weight": 2
+      "weight": 1
     },
     {
-      "text": "Cere acordul părintelui sau reprezentantului legal pentru înscrierea minorului, implicând familia în decizia privind pregătirea rutieră.",
+      "text": "Părinții sau reprezentanții legali trebuie să își dea acordul pentru înscrierea la curs a minorilor între 14 și 18 ani, păstrându-se vârsta minimă de 14 ani deja prevăzută de lege.",
       "article": "art. II alin. (3)",
       "quote": "În cazul persoanelor care nu au împlinit vârsta de 18 ani, înscrierea la curs se realizează cu acordul părintelui sau, după caz, al reprezentantului legal.",
       "weight": 1
@@ -46,39 +48,56 @@
   ],
   "bad": [
     {
-      "text": "Normele și legea au același termen de 90 de zile; dacă ordinul apare târziu, utilizatorii existenți fără permis pot pierde dreptul de a circula înainte să aibă posibilitatea efectivă să promoveze cursul.",
-      "article": "art. II alin. (1); art. III",
+      "text": "Utilizatorii actuali de trotinete fără permis (elevi și adulți) riscă blocarea sau amenda în ziua 90: normele cursului pot apărea abia în ziua 90, exact când legea intră în vigoare, fără perioadă de tranziție.",
+      "article": "art. II alin. (1) și art. III",
       "quote": "Prezenta lege intră în vigoare la 90 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "lawQuote": "Pentru a conduce o bicicletă sau o trotinetă electrică pe drumurile publice, conducătorul acesteia trebuie să aibă vârsta de cel puțin 14 ani.",
       "weight": 3
     },
     {
-      "text": "Pe lângă pragul actual de 14 ani, cursul adaugă timp și posibile costuri tuturor celor fără permis, inclusiv adulților și turiștilor; lipsesc garanții de acces accesibil și recunoașterea instruirii echivalente.",
-      "article": "art. I, art. 70 alin. (2¹); art. II alin. (2) lit. a)–c) și alin. (3)",
+      "text": "Familiile și adulții fără permis riscă o taxă obligatorie neplafonată: legea trimite cursul spre școlile de șoferi, fără alternativă gratuită online sau în școli și fără a clarifica dacă alți furnizori îl pot oferi.",
+      "article": "art. II alin. (2) lit. c)",
       "quote": "condițiile în care unitățile autorizate pentru pregătirea conducătorilor de vehicule pot organiza cursul;",
-      "lawQuote": "Pentru a conduce o bicicletă sau o trotinetă electrică pe drumurile publice, conducătorul acesteia trebuie să aibă vârsta de cel puțin 14 ani.",
       "weight": 2
     },
     {
-      "text": "Înscrierea absolvenților și verificările electronice adaugă sarcini administrative fără evaluarea costurilor și capacității necesare; necesarul de bani publici și fezabilitatea implementării rămân nefundamentate.",
-      "article": "art. I, art. 70 alin. (2¹) teza a treia; art. II alin. (2) lit. e)–f)",
-      "quote": "modalitatea și termenul de înscriere în Registrul național al cursanților a informațiilor privind promovarea cursului;",
+      "text": "Turiștii străini și platformele de închiriere rămân în incertitudine: legea nu clarifică recunoașterea permiselor din alte state și nu prevede cum pot închiria trotinete turiștii fără permis.",
+      "article": "art. I (art. 70 alin. (2¹))",
+      "quote": "Persoanele care dețin un permis de conducere valabil pentru cel puțin una dintre categoriile prevăzute de lege sunt exceptate de la obligația prevăzută în teza întâi.",
       "weight": 2
+    },
+    {
+      "text": "Datele personale ale cursanților (inclusiv minori de 14-18 ani) și accesul Poliției la registrul ARR sunt lăsate la un ordin unilateral al ministrului transporturilor, fără co-emitere cu MAI și fără garanții în lege.",
+      "article": "art. II alin. (1) și alin. (2) lit. a)-f)",
+      "quote": "condițiile tehnice și procedurale de verificare electronică a îndeplinirii obligației prevăzute la art.70 alin.(2¹), cu respectarea legislației privind protecția datelor cu caracter personal.",
+      "weight": 2
+    },
+    {
+      "text": "Utilizatorii și polițiștii nu au o regulă clară de sancționare: legea nu stabilește expres amenda pentru lipsa cursului (mizează implicit pe o normă generală) și nu spune dacă dovada cursului trebuie purtată fizic în trafic.",
+      "article": "art. I (art. 70 alin. (2¹)) și art. II alin. (2) lit. d)",
+      "quote": "verificarea promovării cursului se poate face prin interogarea acestei evidențe electronice.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul nu are evaluare de impact ori consultare publică, ignoră costurile IT pentru registrul ARR și lasă reguli permanente (acordul părinților) în afara Codului rutier, în art. II.",
+      "article": "art. II alin. (2)-(3) și expunerea de motive",
+      "quote": "modalitatea și termenul de înscriere în Registrul național al cursanților a informațiilor privind promovarea cursului;",
+      "weight": 1
     }
   ],
   "fix": {
-    "text": "Modificați art. III pentru o tranziție după operaționalizarea cursurilor și art. II pentru acces accesibil, echivalări și resurse fundamentate; rămâne riscul ca instruirea să aibă un efect redus asupra accidentelor.",
+    "text": "Ar trebui adăugată o perioadă de tranziție de cel puțin 6 luni după publicarea normelor și garantată o variantă gratuită de curs (online sau în școli), cu plafonarea tarifelor la furnizorii privați.",
     "removes": [
       0,
-      1,
-      2
+      1
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.5
+    "levelAfter": "green",
+    "scoreAfter": 3
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7,
-    "lawChecked": 1,
-    "lawVerified": 1
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 2,
+    "lawVerified": 2
   }
 }

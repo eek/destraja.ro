@@ -5,10 +5,10 @@
   "pre_fix_tp": 45,
   "pre_fix_fp": 1,
   "pre_fix_precision": 0.9783,
-  "total_audited": 86,
-  "tp": 86,
-  "fp": 0,
-  "precision": 1,
+  "total_audited": 94,
+  "tp": 93,
+  "fp": 1,
+  "precision": 0.9894,
   "fixed_false_positives": [
     {
       "conflict_kind": "concurrent_unit_modification",
@@ -2929,6 +2929,298 @@
       "note": "Ambele proiecte (Pl-x 119/2022 și PL-x 242/2021) propun exact același text pentru noul alin. (4) al art. 53, fără diferențe de fond sau de formulare.",
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-16",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0087",
+      "natural_key": "concurrent_insert_collision|lege-45-2009|art-54/alin-1^12|plx-194-2023,plx-311-2026,plx-398-2022,plx-443-2023",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-45-2009",
+      "target_cite": "Legea nr. 45/2009",
+      "target_unit_id": "art-54/alin-1^12",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-194-2023",
+          "bill_id": "PL-x 194/2023",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_senat_se220.pdf",
+          "pdf_page": "1",
+          "summary": "Reorganizează Stațiunea de Cercetare-Dezvoltare pentru Creșterea Bovinelor Dancu ca instituție de drept public în subordinea ASAS, prin fuziune cu Stațiunea de Cercetare-Dezvoltare Agricolă Podu Iloaiei, care se desființează."
+        },
+        {
+          "slug": "plx-311-2026",
+          "bill_id": "PL-x 311/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_senat_se342.pdf",
+          "pdf_page": "1",
+          "summary": "Trece Stațiunea de Cercetare-Dezvoltare Agricolă Oradea din subordinea ASAS în subordinea municipiului Oradea, cu tot patrimoniul, drepturile, obligațiile și litigiile aflate pe rol."
+        },
+        {
+          "slug": "plx-398-2022",
+          "bill_id": "Pl-x 398/2022",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_camera_cd39822.pdf",
+          "pdf_page": "2",
+          "summary": "Reorganizează Stațiunea de Cercetare și Producție Pomicolă Geoagiu sub denumirea de Stațiunea de Cercetare-Dezvoltare pentru Pomicultură Geoagiu și o preia prin absorbție la Liceul Tehnologic Agricol „Alexandru Borza” din Geoagiu."
+        },
+        {
+          "slug": "plx-443-2023",
+          "bill_id": "PL-x 443/2023",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_senat_se498.pdf",
+          "pdf_page": "1",
+          "summary": "Înființează Institutul de Cercetare-Dezvoltare pentru Biotehnologii în Agricultură Lovrin în subordinea ASAS, prin reorganizarea Stațiunii Lovrin care fuzionează cu stațiunile Oradea și Timișoara, care se desființează."
+        }
+      ],
+      "note": "Proiectele introduc la același alineat reorganizări diferite de stațiuni: Dancu cu Podu Iloaiei (PL-x 194/2023), Geoagiu (Pl-x 398/2022), trecerea stațiunii Oradea la municipiu (PL-x 311/2026) ori fuziunea acesteia la Lovrin (PL-x 443/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-17",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0088",
+      "natural_key": "concurrent_insert_collision|cod-fiscal-2015|art-291/alin-2^1|b718-2026,plx-715-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-291/alin-2^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b718-2026",
+          "bill_id": "B718/2026",
+          "op": "introduce",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_26b718FG.PDF",
+          "pdf_page": "1",
+          "summary": "Introduce la art. 291 alin. (2^1) aplicarea cotei reduse de TVA de 5% pentru livrarea anumitor alimente de bază, medicamente de uz uman, manuale școlare și cărți."
+        },
+        {
+          "slug": "plx-715-2026",
+          "bill_id": "Pl-x 715/2026",
+          "op": "introduce",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl810.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce la art. 291 alin. (2^1) aplicarea cotei reduse de TVA de 9% pentru prima livrare către persoane fizice a locuințelor de cel mult 120 mp și 750.000 lei fără TVA."
+        }
+      ],
+      "note": "La același alineat nou, un proiect prevede TVA de 5% pentru alimente de bază, medicamente, manuale și cărți (B718/2026), iar celălalt TVA de 9% pentru prima livrare de locuințe (Pl-x 715/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-17",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0089",
+      "natural_key": "concurrent_insert_collision|lege-196-2018|art-30/alin-2^1|b730-2026,plx-346-2024",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-196-2018",
+      "target_cite": "Legea nr. 196/2018",
+      "target_unit_id": "art-30/alin-2^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b730-2026",
+          "bill_id": "B730/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_26b730FG.PDF",
+          "pdf_page": "1",
+          "summary": "Permite proprietarilor să comunice în scris președintelui adresa de e-mail sau numărul de telefon pentru convocările electronice, cu obligația de a anunța modificările și posibilitatea de a renunța."
+        },
+        {
+          "slug": "plx-346-2024",
+          "bill_id": "PL-x 346/2024",
+          "op": "introduce",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_senat_se390.pdf",
+          "pdf_page": "1",
+          "summary": "Obligă proprietarii să comunice în scris președintelui datele de contact pentru convocarea la adunările generale prin orice mijloc legal acceptat care constituie mijloc de probă, inclusiv electronic."
+        }
+      ],
+      "note": "Un proiect face comunicarea datelor de contact opțională și revocabilă (B730/2026), iar celălalt o face obligatorie pentru orice mijloc de comunicare admis ca probă (PL-x 346/2024).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-17",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0090",
+      "natural_key": "concurrent_insert_collision|lege-198-2023|art-108^1/alin-3/lit-c|b552-2026,plx-809-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-198-2023",
+      "target_cite": "Legea nr. 198/2023",
+      "target_unit_id": "art-108^1/alin-3/lit-c",
+      "verdict": "TP",
+      "divergent_texts": false,
+      "bills": [
+        {
+          "slug": "b552-2026",
+          "bill_id": "B552/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_initiatorului_26b552FG.PDF",
+          "pdf_page": "1",
+          "summary": "Introduce la art. 108^1 alin. (3) lit. c) bursele de excelență olimpică I și II, acordate în condițiile art. 108^2."
+        },
+        {
+          "slug": "plx-809-2026",
+          "bill_id": "Pl-x 809/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_initiatorului_pl934.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce la art. 108^1 alin. (3) lit. c) bursele de excelență olimpică I și II, acordate în condițiile art. 108^2."
+        }
+      ],
+      "note": "Ambele proiecte (B552/2026 și Pl-x 809/2026) propun exact același text pentru noua literă c) a art. 108^1 alin. (3), fără diferențe între ele.",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-17",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0091",
+      "natural_key": "concurrent_insert_collision|oug-195-2002|art-63/alin-2/lit-c|plx-119-2022,plx-242-2021",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "oug-195-2002",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 195/2002",
+      "target_unit_id": "art-63/alin-2/lit-c",
+      "verdict": "TP",
+      "divergent_texts": false,
+      "bills": [
+        {
+          "slug": "plx-119-2022",
+          "bill_id": "Pl-x 119/2022",
+          "op": "introduce",
+          "unit_id": "art-ii/pct-1",
+          "pdf_file": "forma_initiatorului_pl130.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce la art. 63 alin. (2) lit. c) prevederea privind imobilizarea vehiculului cel mult 20 de minute pentru îmbarcarea sau debarcarea preșcolarilor și școlarilor în spații special amenajate și semnalizate."
+        },
+        {
+          "slug": "plx-242-2021",
+          "bill_id": "PL-x 242/2021",
+          "op": "introduce",
+          "unit_id": "art-ii/pct-1",
+          "pdf_file": "forma_senat_se285.pdf",
+          "pdf_page": "2",
+          "summary": "Introduce la art. 63 alin. (2) lit. c) prevederea privind imobilizarea vehiculului cel mult 20 de minute pentru îmbarcarea sau debarcarea preșcolarilor și școlarilor în spații special amenajate și semnalizate."
+        }
+      ],
+      "note": "Ambele proiecte propun un text identic pentru noua literă c) a art. 63 alin. (2), fără diferențe de conținut (Pl-x 119/2022 și PL-x 242/2021).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-17",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0092",
+      "natural_key": "concurrent_repeal_vs_modify|lege-349-2002|art-3/alin-1^2|b656-2026,plx-547-2026,plx-706-2023",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "lege-349-2002",
+      "target_cite": "Legea nr. 349/2002",
+      "target_unit_id": "art-3/alin-1^2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b656-2026",
+          "bill_id": "B656/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_initiatorului_26b656FG.PDF",
+          "pdf_page": "2",
+          "summary": "Modifică art. 3 alin. (1^2) pentru a interzice utilizarea țigaretei electronice și în autovehicule (art. 2 lit. n^4)), pe lângă spațiile de la art. 2 lit. n^1)."
+        },
+        {
+          "slug": "plx-547-2026",
+          "bill_id": "Pl-x 547/2026",
+          "op": "abroga",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl594.pdf",
+          "pdf_page": "1",
+          "summary": "Abrogă art. 3 alin. (1^2), în contextul extinderii definiției fumatului la aerosolii din produse încălzite sau vaporizate."
+        },
+        {
+          "slug": "plx-706-2023",
+          "bill_id": "Pl-x 706/2023",
+          "op": "abroga",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_initiatorului_pl810.pdf",
+          "pdf_page": "1",
+          "summary": "Abrogă art. 3 alin. (1^2), în contextul includerii produselor similare, precum țigaretele electronice, în definiția fumatului."
+        }
+      ],
+      "note": "Un proiect păstrează și extinde interdicția separată pentru țigareta electronică la art. 3 alin. (1^2) (B656/2026), iar celelalte două elimină acest alineat (Pl-x 547/2026, Pl-x 706/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-17",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0093",
+      "natural_key": "concurrent_repeal_vs_modify|lege-70-2015|art-4^2|plx-154-2024,plx-41-2024,plx-663-2026",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "lege-70-2015",
+      "target_cite": "Legea nr. 70/2015",
+      "target_unit_id": "art-4^2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-154-2024",
+          "bill_id": "Pl-x 154/2024",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-6",
+          "pdf_file": "forma_initiatorului_pl202.pdf",
+          "pdf_page": "3",
+          "summary": "Modifică art. 4^2 stabilind un plafon zilnic de casierie de 50.000 lei, cu excepții pentru PFA, întreprinderile individuale și familiale, liberii profesioniști și persoanele fizice care desfășoară activități independente."
+        },
+        {
+          "slug": "plx-41-2024",
+          "bill_id": "Pl-x 41/2024",
+          "op": "abroga",
+          "unit_id": "art-unic/pct-3",
+          "pdf_file": "forma_initiatorului_pl824.pdf",
+          "pdf_page": "3",
+          "summary": "Abrogă art. 4^2, eliminând plafonul zilnic al numerarului păstrat în casierie."
+        },
+        {
+          "slug": "plx-663-2026",
+          "bill_id": "Pl-x 663/2026",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_pl755.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 4^2 alin. (1), stabilind un plafon zilnic de casierie de 200.000 lei în general și de 500.000 lei pentru magazinele cash and carry, supermagazine și hipermagazine."
+        }
+      ],
+      "note": "Plafonul de casierie este eliminat (Pl-x 41/2024), stabilit la 50.000 lei cu excepții pentru activități independente (Pl-x 154/2024) ori fixat la 200.000 lei și 500.000 lei pentru marile magazine (Pl-x 663/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-17",
+      "method": "gemini_vision_pdf_pages"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "BC-0094",
+      "natural_key": "concurrent_repeal_vs_modify|cod-fiscal-2015|art-142|plx-377-2025,plx-441-2025",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "cod-fiscal-2015",
+      "target_unit_id": "art-142",
+      "bills": [
+        "plx-377-2025",
+        "plx-441-2025"
+      ],
+      "verdict": "FP",
+      "reason": "Proiectele vizează puncte diferite din art. 142 lit. aa^1) al Legii nr. 227/2015: Pl-x 377/2025 modifică pct. 8, iar Pl-x 441/2025 abrogă pct. 9, fără ca vreunul să abroge întregul art. 142.",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-17",
       "method": "gemini_vision_pdf_pages"
     }
   ]

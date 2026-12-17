@@ -1,0 +1,126 @@
+{
+  "slug": "plx-813-2026",
+  "billId": "PL-x 813/2026",
+  "updatedAt": "2026-12-17T14:29:52.369Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L640FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Salariile restante de la Liberty Galați plătite din Fondul de garantare 12 luni în loc de 6, plus transferuri mai ușoare pentru înalții funcționari și concursuri pentru lectori",
+      "summaryTlDr": "Angajații firmelor declarate „de interes strategic” aflate în concordat preventiv, în primul rând cei aproximativ 2.200 de la Liberty Galați, pot primi din Fondul de garantare salariile restante pe până la 12 luni, nu doar 6. Prețul este că, dacă firma intră apoi în insolvență, cele 12 luni se scad din garanția de insolvență. Ordonanța mai strecoară, fără o motivare reală a urgenței, transferuri fără concurs pentru înalții funcționari publici.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/800/10/3/se939.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Salariații de la combinate strategice în concordat (ex. Liberty Galați) primesc din Fondul de garantare până la 12 luni de salarii restante, nu 6. În plus, transferuri mai ușoare pentru înalții funcționari și concursuri pentru lectori",
+      "summaryTlDr": "Pentru cei circa 2.200 de salariați Liberty Galați și pentru alții în situația lor, legea dublează plasa de siguranță: 12 luni de salarii restante în loc de 6. Are însă două chichițe. Cine își epuizează cele 12 luni în concordat nu mai primește nimic din Fond dacă firma intră apoi în insolvență și îi concediază. Iar până la 1 ianuarie 2027, înalții funcționari pot fi mutați în interesul serviciului fără verificarea condițiilor de ocupare a postului.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit legea fără modificări de fond; se corectează doar numărul ordonanței",
+      "summary": "Conținutul ordonanței aprobate nu s-a schimbat. Acum titlul indică numărul corect al ordonanței (44, nu 141) și data publicării. Se mai menționează că legea a fost adoptată tacit de Senat, fără dezbatere.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "După 12 luni plătite în concordat, salariații nu mai primesc nimic în insolvență",
+            "major": true,
+            "article": "art. 14 alin. (1^6) și art. 15 alin. (4) din Legea 200/2006"
+          },
+          {
+            "text": "Plata din Fond este plafonată la 12 salarii medii brute de persoană",
+            "major": true,
+            "article": "art. 14 alin. (1^2) din Legea 200/2006"
+          },
+          {
+            "text": "Firmele strategice primesc 12 luni, celelalte 5; lista o stabilește Guvernul",
+            "major": true,
+            "article": "art. 15 alin. (1) și art. 14 alin. (1^3)–(1^5) din Legea 200/2006"
+          },
+          {
+            "text": "Înalții funcționari pot fi transferați fără concurs și fără verificarea competențelor",
+            "major": true,
+            "article": "art. 506 alin. (10) și (12) Cod administrativ"
+          },
+          {
+            "text": "Transferul în interesul serviciului nu mai menționează acordul scris al funcționarului",
+            "major": true,
+            "article": "art. 506 alin. (12) Cod administrativ"
+          },
+          {
+            "text": "Cererea pentru lunile rămase o formulează operatorii economici; neclar pentru salariați",
+            "major": false,
+            "article": "art. II alin. (2)"
+          },
+          {
+            "text": "Legea a fost adoptată tacit de Senat, fără dezbatere",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "good": [
+          {
+            "text": "Salariații firmelor strategice în concordat primesc restanțe pe 12 luni, nu 6",
+            "major": true,
+            "article": "art. I pct. 5 și 7; art. 14 alin. (1^2), art. 15 alin. (2)"
+          },
+          {
+            "text": "Cei care au încasat deja 6 luni pot cere restul până la 12",
+            "major": true,
+            "article": "art. II alin. (2)"
+          },
+          {
+            "text": "Legea fixează criterii pentru desemnarea operatorilor de interes strategic",
+            "major": false,
+            "article": "art. 14 alin. (1^3)–(1^5) din Legea 200/2006"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "a543e5a779b1334f",
+        "b": "2973703c734b0fba",
+        "findings": "f4436f2141de240b",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-17T14:29:52.369Z"
+    }
+  ]
+}

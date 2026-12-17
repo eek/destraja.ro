@@ -2,54 +2,52 @@
   "slug": "plx-521-2025",
   "billId": "Pl-x 521/2025",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T19:04:28.666Z",
-  "inputHash": "c3da971dc5cf",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-17T15:33:33.353Z",
+  "inputHash": "1e9eeac84fe4",
   "riskScore": 4.7,
   "input": {
     "textChars": 895,
     "memoChars": 4260,
     "baseline": {
       "file": "data/baseline/plx-521-2025.json",
-      "key": "f9ec9b32994dafc3",
+      "key": "d695fa2f1d60daba",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "Proiectul nu aduce avantajul promis pentru categoria BE și introduce o definiție incompatibilă cu regulile UE, prin modificarea unei litere inexistente.",
+  "summary": "Un proiect inutil, bazat pe o confuzie, care modifică un articol inexistent și încalcă regulile UE pentru remorci.",
   "good": [],
   "bad": [
     {
-      "text": "Definiția propusă ar permite remorci de peste 3.500 kg cu BE, deși dreptul UE cere C1E pentru aceste ansambluri. Apare riscul conducerii fără categoria necesară în alte state UE; limitele tehnice de tractare rămân obligatorii.",
+      "text": "Șoferii cu permis BE riscă dosare penale sau amenzi în UE și accidente, deoarece noua definiție scoate limita de 3.500 kg pentru remorcă, încălcând Directiva 2006/126/CE și permițând remorci mai grele decât mașina.",
       "article": "art. unic pct. 1",
-      "quote": "și o remorcă sau semiremorcă a cărei masă totală maximă autorizată depășește 750 kg, cu condiția ca ansamblul să nu depășească 7.000 kg.",
+      "quote": "o remorcă sau semiremorcă a cărei masă totală maximă autorizată depășește 750 kg, cu condiția ca ansamblul să nu depășească 7.000 kg.",
       "weight": 3
     },
     {
-      "text": "Art. 24 alin. (2) reglementează forma permisului și nu are litere. Modificarea unei litere inexistente lasă definiția BE din anexă nemodificată și creează incertitudine asupra dreptului de a conduce, cu posibile consecințe penale.",
+      "text": "Șoferii și polițiștii ajung la reguli contradictorii, cu risc de dosare penale: textul vizează un inexistent art. 24 alin. (2) lit. b), deși art. 24 alin. (2) privește doar forma permisului, lăsând definiția BE neschimbată.",
       "article": "art. unic pct. 1",
       "quote": "La art. 24 alin. (2) lit. b), definiția categoriei BE se modifică și va avea următorul cuprins:",
       "lawQuote": "Forma și conținutul permisului de conducere se stabilesc prin ordin al ministrului afacerilor interne, care se publică în Monitorul Oficial al României, Partea I.",
-      "weight": 3
+      "weight": 2
     },
     {
-      "text": "Avantajul principal promis există deja: BE permite un autovehicul de maximum 3.500 kg și o remorcă de maximum 3.500 kg. Motivarea confundă plafonul de 4.250 kg pentru anumite ansambluri B cu limita categoriei BE.",
+      "text": "Proiectul pornește de la o confuzie și nu aduce beneficiul promis: motivarea susține că BE e limitat la 4.250 kg (plafon valabil pentru categoria B cu curs), deși BE permite deja ansambluri de până la 7.000 kg.",
       "article": "art. unic pct. 1",
-      "quote": "cu condiția ca ansamblul să nu depășească 7.000 kg.",
+      "quote": null,
       "weight": 2
+    },
+    {
+      "text": "Redactare neglijentă: titlul și partea introductivă anunță modificarea și completarea OUG nr. 195/2002, deși proiectul conține doar o singură modificare și nicio completare.",
+      "article": "art. unic",
+      "quote": "cu modificările și completările ulterioare, se modifică și se completează după cum urmează:",
+      "weight": 1
     }
   ],
-  "fix": {
-    "text": "Rescrieți pct. 1 ca simplă clarificare a anexei nr. 1 lit. h), păstrând condițiile actuale ale categoriei BE, inclusiv plafonul remorcii de 3.500 kg, și corectați motivarea; ar rămâne doar o precizare redundantă privind totalul de 7.000 kg.",
-    "removes": [
-      0,
-      1,
-      2
-    ],
-    "levelAfter": "green",
-    "scoreAfter": 0.5
-  },
+  "fix": null,
   "quotes": {
     "checked": 3,
     "verified": 3,

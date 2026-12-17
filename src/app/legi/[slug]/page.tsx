@@ -45,6 +45,7 @@ import RelatedActs, { RelatedActsLink } from '@/components/bills/RelatedActs';
 import BillSimulare from '@/components/bills/BillSimulare';
 import BillHappenings from '@/components/bills/BillHappenings';
 import OpenOnHash from '@/components/bills/OpenOnHash';
+import HeaderDetails from '@/components/bills/HeaderDetails';
 import ScoreTrajectory, { ScoreHistory, senateOpinions } from '@/components/bills/ScoreTrajectory';
 import BillVersions from '@/components/camera/BillVersions';
 import { ChangedDocs, CopyLink } from '@/components/bills/DocumentCopies';
@@ -251,21 +252,23 @@ export default async function BillDetailPage({ params }: PageProps) {
               <PositionsLink summary={lite.positions} />
               <RelatedActsLink count={relatedCount(related)} acts={related.length} />
             </div>
-            <p className="mt-4 text-sm leading-6 text-muted">
-              Titlul oficial: <Linked text={bill.officialTitle} slug={slug} />
-            </p>
+            <HeaderDetails label="Titlul oficial și inițiatorii">
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Titlul oficial: <Linked text={bill.officialTitle} slug={slug} />
+              </p>
 
-            {partyEntries.length > 0 && (
-              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm">
-                <span className="text-muted">Semnat de {bill.initiators.length} parlamentari:</span>
-                {partyEntries.map(([party, members]) => (
-                  <span key={party} className="inline-flex items-center gap-1">
-                    <PartyTag party={party} />
-                    <span className="text-xs tabular-nums text-muted">{members.length}</span>
-                  </span>
-                ))}
-              </div>
-            )}
+              {partyEntries.length > 0 && (
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm">
+                  <span className="text-muted">Semnat de {bill.initiators.length} parlamentari:</span>
+                  {partyEntries.map(([party, members]) => (
+                    <span key={party} className="inline-flex items-center gap-1">
+                      <PartyTag party={party} />
+                      <span className="text-xs tabular-nums text-muted">{members.length}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </HeaderDetails>
           </div>
         </header>
 
@@ -274,6 +277,26 @@ export default async function BillDetailPage({ params }: PageProps) {
             întâmplat (alături, de la lg), apoi cum s-ar schimba legea și ce alt proiect schimbă același text. Analiza
             modelelor și restul dovezilor vin după. */}
         {balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} />}
+        <details id="realitate" className={`${panel} group mt-4 scroll-mt-20 overflow-hidden`}>
+          <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-6 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-sunken/60 [&::-webkit-details-marker]:hidden">
+            Ce promit inițiatorii și ce face legea în realitate
+            <ChevronDown className="chevron h-5 w-5 shrink-0 text-muted" aria-hidden />
+          </summary>
+          <div className="grid gap-4 border-t border-line p-4 sm:p-6 md:grid-cols-2">
+            <div className="rounded-2xl bg-sunken p-6">
+              <h3 className="text-sm font-semibold text-ink">Ce promit inițiatorii</h3>
+              <p className="mt-2 text-[15px] leading-7 text-body">
+                <Cited slug={slug} text={c.initiatorClaim} />
+              </p>
+            </div>
+            <div className={`rounded-2xl p-6 ${c.riskLevel === 'red' ? 'bg-risk-red-soft' : c.riskLevel === 'yellow' ? 'bg-risk-amber-soft' : 'bg-risk-green-soft'}`}>
+              <h3 className={`text-sm font-semibold ${RISK[c.riskLevel].text}`}>Ce face legea în realitate</h3>
+              <p className="mt-2 text-[15px] leading-7 text-ink">
+                <Cited slug={slug} text={c.realityCheck} />
+              </p>
+            </div>
+          </div>
+        </details>
 
         <div className={`mt-6 grid gap-6 ${happenings.length > 0 ? 'lg:grid-cols-2' : ''}`}>
           <BillRoute bill={bill} still={still} />
@@ -306,23 +329,6 @@ export default async function BillDetailPage({ params }: PageProps) {
         <BillAgenda items={agenda} billId={bill.id} />
         <BillVotes data={votes} pages={mpPages} billId={bill.id} />
 
-        <section aria-labelledby="realitate" className="mt-6 grid gap-4 md:grid-cols-2">
-          <h2 id="realitate" className="sr-only">
-            Ce promit inițiatorii și ce face legea
-          </h2>
-          <div className="rounded-2xl bg-sunken p-6">
-            <h3 className="text-sm font-semibold text-ink">Ce promit inițiatorii</h3>
-            <p className="mt-2 text-[15px] leading-7 text-body">
-              <Cited slug={slug} text={c.initiatorClaim} />
-            </p>
-          </div>
-          <div className={`rounded-2xl p-6 ${c.riskLevel === 'red' ? 'bg-risk-red-soft' : c.riskLevel === 'yellow' ? 'bg-risk-amber-soft' : 'bg-risk-green-soft'}`}>
-            <h3 className={`text-sm font-semibold ${RISK[c.riskLevel].text}`}>Ce face legea în realitate</h3>
-            <p className="mt-2 text-[15px] leading-7 text-ink">
-              <Cited slug={slug} text={c.realityCheck} />
-            </p>
-          </div>
-        </section>
 
 
 

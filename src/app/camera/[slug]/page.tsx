@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import FollowLine from '@/components/alerts/FollowLine';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, ExternalLink, FileText, Megaphone } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ExternalLink, FileText, Megaphone } from 'lucide-react';
 import {
   type CdepSheet,
   cdepParty,
@@ -61,6 +61,7 @@ import RelatedActs, { RelatedActsLink } from '@/components/bills/RelatedActs';
 import BillSimulare from '@/components/bills/BillSimulare';
 import BillHappenings from '@/components/bills/BillHappenings';
 import OpenOnHash from '@/components/bills/OpenOnHash';
+import HeaderDetails from '@/components/bills/HeaderDetails';
 import { filedTextPdf } from '@/lib/bill-pdf';
 import ScoreTrajectory, { ScoreHistory, avizeOpinions } from '@/components/bills/ScoreTrajectory';
 import { getBillAvize, getCommitteeAvize } from '@/lib/avize';
@@ -365,42 +366,44 @@ export default async function CameraBillPage({ params }: PageProps) {
                 {related.length > 0 && <RelatedActsLink count={relatedCount(related)} acts={related.length} />}
               </div>
             )}
-            {c && <p className="mt-4 text-sm leading-6 text-muted">Titlul oficial: <Linked text={bill.titlu} slug={slug} /></p>}
-            {f.obiect && (
-              <div className="mt-5 rounded-xl bg-sunken px-4 py-3">
-                <p className="text-xs font-semibold text-muted">Ce scrie pe fișa Camerei</p>
-                <p className="mt-1 text-[15px] leading-7 text-body"><Linked text={f.obiect} slug={slug} /></p>
-              </div>
-            )}
-            <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 text-sm sm:grid-cols-4">
-              <div>
-                <dt className="text-muted">Inițiator</dt>
-                <dd className="font-semibold text-ink">{initiator ?? '–'}</dd>
-              </div>
-              <div>
-                <dt className="text-muted">Decide la final</dt>
-                <dd className="font-semibold text-ink">{f.cameraDecizionala ?? '–'}</dd>
-              </div>
-              <div>
-                <dt className="text-muted">Tipul legii</dt>
-                <dd className="font-semibold text-ink">{f.caracter ? (LAW_TYPE[f.caracter] ?? f.caracter) : '–'}</dd>
-              </div>
-              <div>
-                <dt className="text-muted">Procedură de urgență</dt>
-                <dd className="font-semibold text-ink">{/^da/i.test(f.urgenta ?? '') ? 'Da' : 'Nu'}</dd>
-              </div>
-            </dl>
-            {partyEntries.length > 0 && (
-              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm">
-                <span className="text-muted">Semnat de {f.initiatori.length} parlamentari:</span>
-                {partyEntries.map(([party, n]) => (
-                  <span key={party} className="inline-flex items-center gap-1">
-                    <PartyTag party={party} />
-                    <span className="text-xs tabular-nums text-muted">{n}</span>
-                  </span>
-                ))}
-              </div>
-            )}
+            <HeaderDetails label={c ? 'Titlul oficial și inițiatorii' : 'Inițiatorii și fișa Camerei'}>
+              {c && <p className="mt-2 text-sm leading-6 text-muted">Titlul oficial: <Linked text={bill.titlu} slug={slug} /></p>}
+              {f.obiect && (
+                <div className="mt-5 rounded-xl bg-sunken px-4 py-3">
+                  <p className="text-xs font-semibold text-muted">Ce scrie pe fișa Camerei</p>
+                  <p className="mt-1 text-[15px] leading-7 text-body"><Linked text={f.obiect} slug={slug} /></p>
+                </div>
+              )}
+              <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 text-sm sm:grid-cols-4">
+                <div>
+                  <dt className="text-muted">Inițiator</dt>
+                  <dd className="font-semibold text-ink">{initiator ?? '–'}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted">Decide la final</dt>
+                  <dd className="font-semibold text-ink">{f.cameraDecizionala ?? '–'}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted">Tipul legii</dt>
+                  <dd className="font-semibold text-ink">{f.caracter ? (LAW_TYPE[f.caracter] ?? f.caracter) : '–'}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted">Procedură de urgență</dt>
+                  <dd className="font-semibold text-ink">{/^da/i.test(f.urgenta ?? '') ? 'Da' : 'Nu'}</dd>
+                </div>
+              </dl>
+              {partyEntries.length > 0 && (
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm">
+                  <span className="text-muted">Semnat de {f.initiatori.length} parlamentari:</span>
+                  {partyEntries.map(([party, n]) => (
+                    <span key={party} className="inline-flex items-center gap-1">
+                      <PartyTag party={party} />
+                      <span className="text-xs tabular-nums text-muted">{n}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </HeaderDetails>
           </div>
         </header>
 
@@ -409,6 +412,28 @@ export default async function CameraBillPage({ params }: PageProps) {
             întâmplat (alături, de la lg), apoi cum s-ar schimba legea și ce alt proiect schimbă același text. Analiza
             modelelor și restul dovezilor vin după. */}
         {c && balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} />}
+        {c && (
+        <details id="realitate" className={`${panel} group mt-4 scroll-mt-20 overflow-hidden`}>
+          <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-6 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-sunken/60 [&::-webkit-details-marker]:hidden">
+            Ce promit inițiatorii și ce face legea în realitate
+            <ChevronDown className="chevron h-5 w-5 shrink-0 text-muted" aria-hidden />
+          </summary>
+          <div className="grid gap-4 border-t border-line p-4 sm:p-6 md:grid-cols-2">
+            <div className="rounded-2xl bg-sunken p-6">
+              <h3 className="text-sm font-semibold text-ink">Ce promit inițiatorii</h3>
+              <p className="mt-2 text-[15px] leading-7 text-body">
+                <Cited slug={slug} text={c.initiatorClaim} />
+              </p>
+            </div>
+            <div className={`rounded-2xl p-6 ${c.riskLevel === 'red' ? 'bg-risk-red-soft' : c.riskLevel === 'yellow' ? 'bg-risk-amber-soft' : 'bg-risk-green-soft'}`}>
+              <h3 className={`text-sm font-semibold ${RISK[c.riskLevel].text}`}>Ce face legea în realitate</h3>
+              <p className="mt-2 text-[15px] leading-7 text-ink">
+                <Cited slug={slug} text={c.realityCheck} />
+              </p>
+            </div>
+          </div>
+        </details>
+        )}
 
         <div className={`mt-6 grid gap-6 ${happenings.length > 0 ? 'lg:grid-cols-2' : ''}`}>
           <BillStatusCard status={status} readAt={bill.cititLa} builtOn={builtOn} still={still} slug={slug} route={route} />
@@ -466,23 +491,6 @@ export default async function CameraBillPage({ params }: PageProps) {
 
         {c && (
           <>
-            <section aria-labelledby="realitate" className="mt-6 grid gap-4 md:grid-cols-2">
-              <h2 id="realitate" className="sr-only">
-                Ce promit inițiatorii și ce face legea
-              </h2>
-              <div className="rounded-2xl bg-sunken p-6">
-                <h3 className="text-sm font-semibold text-ink">Ce promit inițiatorii</h3>
-                <p className="mt-2 text-[15px] leading-7 text-body">
-                  <Cited slug={slug} text={c.initiatorClaim} />
-                </p>
-              </div>
-              <div className={`rounded-2xl p-6 ${c.riskLevel === 'red' ? 'bg-risk-red-soft' : c.riskLevel === 'yellow' ? 'bg-risk-amber-soft' : 'bg-risk-green-soft'}`}>
-                <h3 className={`text-sm font-semibold ${RISK[c.riskLevel].text}`}>Ce face legea în realitate</h3>
-                <p className="mt-2 text-[15px] leading-7 text-ink">
-                  <Cited slug={slug} text={c.realityCheck} />
-                </p>
-              </div>
-            </section>
             <ShareBill share={share} billId={bill.numar} builtOn={builtOn} className="mt-10" />
             <FollowLine billId={bill.numar} className="mt-6" />
           </>

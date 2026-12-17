@@ -5,6 +5,8 @@ import { avizSummary, isAvizRow, rowAvize } from '@/lib/committee-avize';
 import { shortDate } from '@/lib/cdep-text';
 import { trackAttrs } from '@/lib/analytics';
 import Linked from '@/components/links/Linked';
+import { panel } from '@/components/ui';
+import { countWord } from '@/lib/format';
 
 type Row = CdepSheet['timeline'][number];
 
@@ -113,39 +115,42 @@ function Summary({ timeline, docs, hasReport }: { timeline: Row[]; docs: Committ
 export default function ProcedureTimeline({ timeline, docs, sheetUrl, billId, hasReport }: { timeline: Row[]; docs: CommitteeAviz[]; sheetUrl: string; billId: string; hasReport: boolean }) {
   const hasAvize = timeline.some((t) => isAvizRow(t) || (t.camera === 'Camera Deputaților' && /^trimis pentru aviz la:/i.test(t.actiune)));
   return (
-    <section aria-labelledby="procedura" className="mt-12">
-      <h2 id="procedura" className="font-display text-2xl font-normal sm:text-3xl">
-        Derularea procedurii
-      </h2>
-      {hasAvize && (
-        <div className="mt-3 max-w-[68ch] space-y-1">
-          <Summary timeline={timeline} docs={docs} hasReport={hasReport} />
-          <p className="text-sm leading-6 text-muted">
-            Avizele comisiilor sunt consultative: comisia care face raportul ține cont de ele și decide ce propune, iar plenul votează.
-          </p>
-        </div>
-      )}
-      <ol className="mt-4 divide-y divide-line rounded-2xl border border-line bg-surface">
-        {timeline.map((t, i) => (
-          <li key={`${t.data}-${i}`} className="grid gap-1 px-5 py-3 text-sm sm:grid-cols-[7rem_9rem_minmax(0,1fr)] sm:gap-4">
-            <span className="tabular-nums text-muted">
-              {shortDate(iso(t.data))} {t.data.slice(-4)}
-            </span>
-            <span className="text-muted">{t.camera ?? ''}</span>
-            {isAvizRow(t) ? (
-              <div className="min-w-0 space-y-2.5">
-                {rowAvize(t, docs).map(({ committee, doc }) => (
-                  <Aviz key={committee} committee={committee} doc={doc} sheetUrl={sheetUrl} billId={billId} />
-                ))}
-              </div>
-            ) : (
-              <span className="text-body">
-                <Linked text={t.actiune} billId={billId} />
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </section>
+    <details id="procedura" className={`${panel} group mt-3 scroll-mt-20 overflow-hidden`}>
+      <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-5 py-4 text-base font-semibold text-ink transition-colors hover:bg-sunken/60 [&::-webkit-details-marker]:hidden">
+        Derularea procedurii ({countWord(timeline.length, 'pas', 'pași')})
+        <ChevronDown className="chevron h-5 w-5 shrink-0 text-muted" aria-hidden />
+      </summary>
+      <div className="border-t border-line px-5 pb-5 pt-4">
+        {hasAvize && (
+          <div className="max-w-[68ch] space-y-1">
+            <Summary timeline={timeline} docs={docs} hasReport={hasReport} />
+            <p className="text-sm leading-6 text-muted">
+              Avizele comisiilor sunt consultative: comisia care face raportul ține cont de ele și decide ce propune, iar plenul votează.
+            </p>
+          </div>
+        )}
+        <ol className={`${hasAvize ? 'mt-4' : ''} divide-y divide-line rounded-xl border border-line`}>
+            {timeline.map((t, i) => (
+              <li key={`${t.data}-${i}`} className="grid gap-1 px-5 py-3 text-sm sm:grid-cols-[7rem_9rem_minmax(0,1fr)] sm:gap-4">
+                <span className="tabular-nums text-muted">
+                  {shortDate(iso(t.data))} {t.data.slice(-4)}
+                </span>
+                <span className="text-muted">{t.camera ?? ''}</span>
+                {isAvizRow(t) ? (
+                  <div className="min-w-0 space-y-2.5">
+                    {rowAvize(t, docs).map(({ committee, doc }) => (
+                      <Aviz key={committee} committee={committee} doc={doc} sheetUrl={sheetUrl} billId={billId} />
+                    ))}
+                  </div>
+                ) : (
+                  <span className="text-body">
+                    <Linked text={t.actiune} billId={billId} />
+                  </span>
+                )}
+              </li>
+            ))}
+        </ol>
+      </div>
+    </details>
   );
 }

@@ -166,7 +166,7 @@ export function NewsList({ ranked, today }: { ranked: RankedItem[]; today: strin
 const MONTH = new Intl.DateTimeFormat('ro-RO', { month: 'short', timeZone: 'UTC' });
 
 /** Ziua și luna termenului, în coloana din stânga; ultima zi și ziua dinainte ies în bleumarin, ca să le vezi primele. */
-function DateBadge({ date, days }: { date: string; days: number }) {
+export function DateBadge({ date, days }: { date: string; days: number }) {
   const soon = days <= 1;
   return (
     <span
@@ -179,7 +179,7 @@ function DateBadge({ date, days }: { date: string; days: number }) {
   );
 }
 
-const left = (days: number) => (days === 0 ? 'azi e ultima zi' : days === 1 ? 'se închide mâine' : `încă ${countWord(days, 'zi', 'zile')}`);
+export const left = (days: number) => (days === 0 ? 'azi e ultima zi' : days === 1 ? 'se închide mâine' : `încă ${countWord(days, 'zi', 'zile')}`);
 
 /**
  * Un termen deschis: data, ce fel de termen, numărul și cât mai e, titlul pe înțeles și riscul estimat (cu eticheta, nu

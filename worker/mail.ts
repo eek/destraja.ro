@@ -25,13 +25,14 @@ export type Mail = {
 
 /** De ce n-a plecat un e-mail: `code` e numele erorii Resend („network” fără răspuns), `status` codul HTTP (0 fără răspuns). */
 export class MailError extends Error {
-  constructor(
-    readonly code: string,
-    readonly status: number,
-    message: string,
-  ) {
+  // Câmpuri scrise de mână, nu „readonly” în constructor: Node le rulează direct în teste (fără build) doar așa.
+  readonly code: string;
+  readonly status: number;
+  constructor(code: string, status: number, message: string) {
     super(message);
     this.name = 'MailError';
+    this.code = code;
+    this.status = status;
   }
   /**
    * Resend a refuzat mesajul în sine (400, 422): adresa sau conținutul. Orice altceva ține de cont, de cheie, de limite

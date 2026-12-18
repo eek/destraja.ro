@@ -23,6 +23,8 @@
 //   --tot                                    trimite ediția și când evidența e veche (vezi mai jos)
 //   --de-azi                                 fără e-mail: notează ce există acum, ca următoarea ediție să cuprindă doar
 //                                            ce apare de aici înainte (termenele care se închid se anunță în continuare)
+//   --stare=<fișier>                         previzualizare față de altă evidență decât data/digests/state.json (de exemplu
+//                                            git show <commit>:data/digests/state.json), ca să refaci o ediție trecută
 //   --images                                 imaginile anunțului merg în public/email/anunt, ca să fie publicate
 //                                            (straja-daily, înainte de build); fără el, previzualizarea le ține
 //                                            în ops/digest/anunt. La trimitere trebuie să fie deja pe site.
@@ -43,18 +45,32 @@
 // ziua ei, înaintea ediției de azi, care așteaptă până pleacă cea veche. Pauza de mai sus se uită la ziua în care
 // trimitem, nu la ziua ediției, deci o ediție veche poate pleca după ce pauza s-a terminat.
 //
-// Lungimea: Gmail taie mesajele de peste ~102 KB. O ediție care ar trece de 90 KB păstrează cardurile întregi pentru
-// termenele apropiate și pentru riscul cel mai mare, iar restul proiectelor apar pe câte un rând.
+// Cardurile (email/alert-bill.mjs): întregi doar pentru proiectele care contează cel mai mult azi, adică termenele care se
+// închid și cele mai riscante proiecte noi; restul apar pe câte un rând. Gmail taie mesajele de peste ~102 KB: o ediție care
+// ar trece de HTML_BUDGET mai trece carduri pe rânduri, începând cu riscul cel mai mic.
+//
+// Un proiect care revine (termenul se închide) spune când a fost în alerte prima dată, din câmpul `sent` al evidenței
+// (pentru proiectele de dinainte de el, din stările salvate în git); unul care a trecut întâi prin Camera Deputaților o spune.
 
 import fs from 'node:fs';
+import { register } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { C, LEVELS, RISK, SANS, SERIF, SITE, button, emailLayout, esc, footerHtml, riskChip } from '../email/layout.mjs';
+import { ALERT_CSS, alertCard, alertCardText, alertRow, alertRowText, countWord, fmtScore, riskStrip, rowsTable } from '../email/alert-bill.mjs';
 // Aceeași regulă ca pe site pentru poziția unui articol (Node rulează TypeScript-ul fără compilare: press.ts importă doar tipuri).
 import { pressArticle, STANCE } from '../src/lib/press.ts';
+// Fraza de pe site pentru o greșeală confirmată în text (fișierul nu importă nimic).
+import { billHeadline } from '../src/lib/trimiteri-shared.ts';
+import { agreementOf, balanceOf, modelsOf, negativeOpinions, routeOf, senateRegistered, sentFromHistory, summaryLine, trimiteriOf } from './lib/alert-facts.mjs';
+import { Inputs, checkBalance } from './lib/fresh.mjs';
 import { cameraStats } from './lib/camera-stats.mjs';
 import { squaresPng } from './lib/squares-png.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
+
+// „Cum s-ar modifica legea” vine din același cod ca pe pagina proiectului (src/lib/simulare-data.ts), care citește datele
+// din directorul curent și importă fără extensii: ts-resolve le găsește.
+register('./lib/ts-resolve.mjs', import.meta.url);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -67,7 +83,10 @@ const args = new Set(argv);
 const SEND = args.has('--send');
 const LOCAL = args.has('--local');
 const API = LOCAL ? 'http://127.0.0.1:8787' : SITE;
-const stateFile = LOCAL ? LOCAL_STATE_FILE : STATE_FILE;
+// Previzualizare din altă evidență (de exemplu cea din git, de dinaintea unei ediții trecute); niciodată la trimitere.
+const STATE_OVERRIDE = argv.find((a) => a.startsWith('--stare='))?.slice(8) ?? null;
+if (STATE_OVERRIDE && SEND) throw new Error('--stare= e doar pentru previzualizare, fără --send');
+const stateFile = STATE_OVERRIDE ? path.resolve(STATE_OVERRIDE) : LOCAL ? LOCAL_STATE_FILE : STATE_FILE;
 // Ediția începută și neterminată: { day, state, levels }.
 const pendingFile = LOCAL ? path.join(ROOT, '.cache', 'digest-pending-local.json') : path.join(DATA, 'digests', 'pending.json');
 const DAY = argv.find((a) => a.startsWith('--day='))?.slice(6) ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(new Date());
@@ -80,8 +99,13 @@ const ANUNT_DIR = path.join(ROOT, 'email', 'anunturi');
 // De la câte zile fără ediție nu mai trimitem de la sine ce s-a strâns: un weekend lung încape, o pauză nu.
 const MAX_GAP_DAYS = 7;
 // Gmail taie HTML-ul de peste ~102 KB, cu tot cu linkurile de dezabonare din subsol; linkurile personale îl mai lungesc puțin.
-const HTML_BUDGET = 90_000;
+const HTML_BUDGET = 80_000;
 const CLOSING_DAYS = 3;
+// Câte carduri întregi: proiectele cu risc moderat sau ridicat, întâi termenele care se închid (până la 3), apoi cele mai
+// riscante proiecte noi (până la 5). Riscul redus stă pe rânduri; o ediție cu cel mult 4 proiecte le are pe toate întregi.
+const CLOSING_CARDS = 3;
+const NEW_CARDS = 5;
+const SMALL_EDITION = 4;
 // Lângă un proiect apar doar articolele din ultimele zile.
 const PRESS_MAX_AGE_DAYS = 7;
 // Sub cardul unui proiect scos în față, doar primele articole despre el; restul sunt pe pagina lui.
@@ -104,12 +128,6 @@ function loadDotEnv() {
   return env;
 }
 
-function countWord(n, one, many) {
-  if (n === 1) return `1 ${one}`;
-  const rest = Math.abs(n) % 100;
-  return `${n}${(rest === 0 && n !== 0) || rest >= 20 ? ' de' : ''} ${many}`;
-}
-
 const parseDeadline = (s) => {
   const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(s);
   return m ? Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : NaN;
@@ -123,7 +141,6 @@ const deadlineText = (b) => {
   if (b.days === 1) return `ultima zi: mâine, ${when}`;
   return `mai ai ${countWord(b.days, 'zi', 'zile')}, până pe ${when}`;
 };
-const fmtScore = (n) => n.toFixed(1).replace('.', ',');
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function cleanTitle(title, outlet, domain) {
@@ -139,47 +156,94 @@ const track = (url) => {
   const [base, hash] = url.split('#');
   return `${base}${base.includes('?') ? '&' : '?'}utm_source=alerte&utm_medium=email&utm_campaign=${DAY}${hash ? `#${hash}` : ''}`;
 };
-const billUrl = (b) => track(`${SITE}/legi/${b.slug}`);
+const billUrl = (b, hash = '') => track(`${SITE}/legi/${b.slug}${hash ? `#${hash}` : ''}`);
 
 // --- datele ----------------------------------------------------------------------------------------
 
-function loadBills() {
+/** Câte articole are proiectul pe pagina lui: aceleași reguli ca getBillNews din src/lib/bills.ts. */
+function pressCount(news) {
+  const seen = new Set();
+  const items = [...(news.articles ?? []).map((it) => [it, true]), ...(news.pending ?? []).map((it) => [it, false])];
+  for (const [item, listed] of items) {
+    const title = cleanTitle(item.title, item.outlet, item.domain);
+    const key = `${item.domain.replace(/^(www|m|amp)\./, '')}|${title.toLowerCase()}`;
+    if (!seen.has(key) && pressArticle(item, listed, title)) seen.add(key);
+  }
+  return seen.size;
+}
+
+async function loadBills() {
   const oneLiners = readJson(path.join(DATA, 'citizen-one-liners.json'), {});
+  const trimiteri = readJson(path.join(DATA, 'trimiteri.json'), null);
+  const inputs = new Inputs(ROOT);
+  // Codul paginii citește datele din directorul curent (process.cwd()).
+  process.chdir(ROOT);
+  const { getSimulare } = await import('../src/lib/simulare-data.ts');
   const bills = [];
   for (const raw of readJson(path.join(DATA, 'senat-bills.json'), [])) {
     const analysis = readJson(path.join(DATA, 'analyses', `${raw.slug}.json`), null);
     if (!analysis) continue; // pe site apare abia după analiză; la fel și în e-mail
     const c = analysis.consensus;
     const news = readJson(path.join(DATA, 'news', `${raw.slug}.json`), { articles: [] });
-    bills.push({
+    const days = daysUntil(raw.consultationDeadline);
+    const models = modelsOf(analysis.council);
+    const bill = {
       id: raw.id,
       slug: raw.slug,
       consultationDeadline: raw.consultationDeadline,
-      days: daysUntil(raw.consultationDeadline),
+      days,
       level: c.riskLevel,
       score: c.riskScore,
       title: c.plainTitle,
-      // Frazele scrise de mână la lansare sunt ale analizelor de atunci; ca pe site (src/lib/bills.ts), nu le punem lângă
-      // o analiză refăcută cu tot textul (are coverage).
-      oneLiner: c.citizenOneLiner ?? (analysis.coverage ? null : oneLiners[raw.slug]) ?? c.summaryTlDr,
+      // O frază scurtă sub titlu (summaryLine); explicația întreagă e pe pagina proiectului. Frazele scrise de mână la
+      // lansare sunt ale analizelor de atunci: ca pe site (src/lib/bills.ts), nu le punem lângă o analiză refăcută cu tot
+      // textul (are coverage).
+      oneLiner: summaryLine({ ...c, citizenOneLiner: c.citizenOneLiner ?? (analysis.coverage ? null : oneLiners[raw.slug]) }),
       corrections: analysis.corrections ?? [],
       articles: news.articles ?? [],
-    });
+    };
+    // Restul îl arată doar cardurile proiectelor încă deschise.
+    if (days >= 0) {
+      const balance = readJson(path.join(DATA, 'analyses', 'balance', `${raw.slug}.json`), null);
+      const stale = checkBalance(inputs, raw.slug);
+      const simulare = await getSimulare(raw.slug).catch(() => null);
+      Object.assign(bill, {
+        models,
+        agreement: agreementOf(models),
+        groups: c.affectedGroups ?? [],
+        balance: balanceOf(balance, c.riskLevel, Array.isArray(stale) && stale.length > 0),
+        opinions: negativeOpinions(raw.timeline),
+        ...trimiteriOf(trimiteri, `/legi/${raw.slug}`, billHeadline),
+        urgency: raw.emergencyApproved ? 'approved' : raw.emergencyRequested ? 'requested' : null,
+        route: routeOf(readJson(path.join(DATA, 'camera', `${raw.slug}.json`), null), senateRegistered(raw.timeline)),
+        pressCount: pressCount(news),
+        simulare: simulare ? simulare.acts.reduce((n, a) => n + a.articles.length, 0) : 0,
+      });
+    }
+    bills.push(bill);
   }
   return bills;
 }
 
-// Ce știu abonații după ediția de azi; la prima rulare, tot ce există deja. `featured` sunt proiectele scoase în față
-// azi: doar articolele lor se notează ca arătate, ca presa despre celelalte să poată apărea când le vine termenul.
-function snapshot(bills, state, closing, featured = bills) {
+/**
+ * Ce știu abonații după ediția de azi; la prima rulare, tot ce există deja. `featured` sunt proiectele scoase în față
+ * azi: doar articolele lor se notează ca arătate, ca presa despre celelalte să poată apărea când le vine termenul.
+ * `sent`: ziua și nivelul de risc cu care a plecat fiecare proiect deschis prima dată, ca proiect nou (`sentNow` sunt cele
+ * de azi); ediția în care revine (termenul se închide) spune de când știi de el.
+ */
+function snapshot(bills, state, { closing = [], featured = bills, sentBefore = state.sent ?? {}, sentNow = [] } = {}) {
   const open = bills.filter((b) => b.days >= 0);
+  const isOpen = (id) => open.some((b) => b.id === id);
+  const sent = { ...sentBefore };
+  for (const b of sentNow) sent[b.id] ??= { day: DAY, level: b.level };
   return {
     day: DAY,
     bills: Object.fromEntries(bills.map((b) => [b.id, b.level])),
     articles: [...new Set([...state.articles, ...featured.flatMap((b) => b.articles.map((a) => a.url))])],
     corrections: [...new Set([...state.corrections, ...bills.flatMap((b) => b.corrections.map((c) => c.reportId))])],
     // Ținem minte doar proiectele încă deschise, ca fișierul să nu crească la nesfârșit.
-    reminded: [...new Set([...state.reminded, ...closing.map((b) => b.id)])].filter((id) => open.some((b) => b.id === id)),
+    reminded: [...new Set([...state.reminded, ...closing.map((b) => b.id)])].filter(isOpen),
+    sent: Object.fromEntries(Object.entries(sent).filter(([id]) => isOpen(id))),
   };
 }
 
@@ -212,8 +276,10 @@ function collect(bills, state) {
     bill,
     targets: [...new Set(corrections.filter((c) => c.bill === bill).map((c) => c.target))],
   }));
+  // Evidențele de dinainte de câmpul `sent` îl capătă din stările salvate în git.
+  const sent = state.sent ?? sentFromHistory(ROOT, DAY, state);
 
-  return { open, newBills, closing, press, corrections: correctionsByBill, nextState: snapshot(bills, state, closing, featured) };
+  return { open, newBills, closing, press, corrections: correctionsByBill, sent };
 }
 
 // --- HTML ----------------------------------------------------------------------------------------
@@ -222,50 +288,80 @@ const P = (html, extra = '') => `<p class="lt-body" style="margin:0 0 14px;font-
 const H2 = (text) =>
   `<h2 class="lt-ink lt-line" style="margin:30px 0 14px;padding-top:26px;border-top:1px solid ${C.line};font-family:${SERIF};font-size:22px;font-weight:400;line-height:28px;color:${C.ink}">${esc(text)}</h2>`;
 const linkStyle = `color:${C.link};text-decoration:underline`;
-const ctaLabel = (b) => (b.level === 'red' ? 'Obiectează în 60 de secunde' : 'Vezi detalii și spune-ți părerea');
-
-function billCard(b, { cta = true, press = [] } = {}) {
-  const r = RISK[b.level];
-  const shownPress = press.slice(0, OWN_PRESS_SHOWN);
-  const pressHtml = shownPress.length
-    ? `<p class="lt-muted" style="margin:14px 0 2px;font-family:${SANS};font-size:12px;line-height:18px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:${C.muted}">În presă despre ${esc(b.id)}</p>${table(shownPress.map((a) => pressRow(a, { bill: false })).join(''))}${
-        press.length > shownPress.length
-          ? `<p class="lt-muted" style="margin:6px 0 0;font-family:${SANS};font-size:13px;line-height:19px;color:${C.muted}">Încă ${countWord(press.length - shownPress.length, 'articol', 'articole')} pe <a href="${esc(billUrl(b))}#presa" class="lt-link" style="${linkStyle}">pagina proiectului</a>.</p>`
-          : ''
-      }`
-    : '';
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="lt-surface" style="margin:0 0 14px;border:1px solid ${C.line};border-left:4px solid ${r.fill};border-radius:12px;background:${C.surface}">
-<tr><td style="padding:16px 18px 18px">
-<p style="margin:0 0 10px;font-family:${SANS};font-size:13px;line-height:20px">${riskChip(b.level, b.score)} <span class="lt-muted" style="color:${C.muted}">&nbsp;<span style="white-space:nowrap">${esc(b.id)}</span> · ${esc(deadlineText(b))}</span></p>
-<a href="${esc(billUrl(b))}" class="lt-ink" style="font-family:${SERIF};font-size:19px;line-height:25px;color:${C.ink};text-decoration:none">${esc(b.title)}</a>
-${b.oneLiner ? `<p class="lt-body" style="margin:8px 0 0;font-family:${SANS};font-size:15px;line-height:23px;color:${C.body}">${esc(b.oneLiner)}</p>` : ''}
-${pressHtml}
-${cta ? `<p style="margin:12px 0 0;font-family:${SANS};font-size:14px;line-height:20px;font-weight:600"><a href="${esc(billUrl(b))}" class="lt-link" style="${linkStyle}">${esc(ctaLabel(b))}</a></p>` : ''}
-</td></tr></table>`;
-}
-
-/** Un proiect pe un rând, în edițiile lungi: riscul, numărul, termenul și titlul, fără explicație și fără articole. */
-function billRow(b, press = []) {
-  return `<tr><td class="lt-line" style="padding:11px 0;border-top:1px solid ${C.line}">
-<p style="margin:0 0 4px;font-family:${SANS};font-size:13px;line-height:20px">${riskChip(b.level, b.score)} <span class="lt-muted" style="color:${C.muted}">&nbsp;<span style="white-space:nowrap">${esc(b.id)}</span> · ${esc(deadlineText(b))}${press.length ? ` · ${countWord(press.length, 'articol', 'articole')} în presă` : ''}</span></p>
-<a href="${esc(billUrl(b))}" class="lt-ink" style="font-family:${SERIF};font-size:16px;line-height:22px;color:${C.ink};text-decoration:none">${esc(b.title)}</a>
-</td></tr>`;
-}
-
 // Poziția față de proiect, unde cititorii presei sunt de acord; neutrele nu le marcăm, ca pe cardul de pe site.
 // Un comunicat preluat ca știre e „Doar comunicat”, ca pe site (src/lib/press.ts), nu o poziție.
 const stanceLabel = (a) => (a.release ? 'Doar comunicat' : a.stance && a.stance !== 'neutral' ? STANCE[a.stance].label : null);
 
-const stanceTag = (a) => (stanceLabel(a) ? ` · <strong class="lt-ink" style="color:${C.ink};font-weight:600">${stanceLabel(a)}</strong>` : '');
+const SHORT_LEVEL = { red: 'ridicat', yellow: 'moderat', green: 'redus' };
+const dayLong = (iso) => formatDay(dayUtc(iso), { day: 'numeric', month: 'long' });
 
-/** Un articol, pe un rând. */
-function pressRow(a, { bill = true, risk = true } = {}) {
-  const r = RISK[a.bill.level];
-  const date = a.publishedAt ? formatDay(dayUtc(a.publishedAt), { day: 'numeric', month: 'long' }) : null;
-  return `<tr><td class="lt-line" style="padding:12px 0;border-top:1px solid ${C.line}">
-<a href="${esc(a.url)}" class="lt-ink" style="font-family:${SERIF};font-size:16px;line-height:22px;color:${C.ink};text-decoration:none">${esc(a.title)}</a>
-<p class="lt-muted" style="margin:4px 0 0;font-family:${SANS};font-size:13px;line-height:19px;color:${C.muted}">${esc(a.outlet)}${date ? ` · ${date}` : ''}${stanceTag(a)}${bill ? ` · despre <a href="${esc(billUrl(a.bill))}#presa" class="lt-link" style="${linkStyle}">${esc(a.bill.id)}</a>${risk ? ` <span class="lt-text-${a.bill.level}" style="color:${r.text};font-weight:600">(${r.label.toLowerCase()})</span>` : ''}` : ''}</p>
-</td></tr>`;
+/**
+ * Fraza de deasupra titlului, pentru un proiect care nu e chiar nou pentru cititor: termenul i se închide și a mai fost în
+ * alerte (din ce zi), sau a crescut riscul de atunci și abia acum intră pe nivelul lui; ori a trecut deja prin Camera
+ * Deputaților. `short` e varianta pentru rândul scurt.
+ */
+function noteOf(b, level, sent) {
+  const first = sent[b.id];
+  if (b.days <= CLOSING_DAYS && first && first.day < DAY) {
+    if (MATCHES[level](first.level)) return { note: `A fost în alerta din ${dayLong(first.day)}; acum se închide consultarea.`, short: `în alerta din ${dayLong(first.day)}` };
+    return { note: `Nou pe nivelul tău: riscul a crescut de la ${SHORT_LEVEL[first.level]} la ${SHORT_LEVEL[b.level]}.`, short: `riscul a crescut de la ${SHORT_LEVEL[first.level]}` };
+  }
+  if (b.route) {
+    const how = b.route.vote === 'adoptat' ? `A trecut de Camera Deputaților pe ${dayLong(b.route.date)}` : `Camera Deputaților l-a respins pe ${dayLong(b.route.date)}`;
+    return { note: `${how}; ${b.route.decides === 'senat' ? 'acum decide Senatul' : 'acum e la Senat'}.`, short: b.route.vote === 'adoptat' ? 'trecut de Cameră' : 'respins de Cameră' };
+  }
+  return { note: null, short: null };
+}
+
+/** Tot ce arată cardul sau rândul unui proiect (email/alert-bill.mjs), cu linkurile etichetate pentru ediția de azi. */
+function billView(b, level, { press = [], sent = {} } = {}) {
+  const when = formatDay(parseDeadline(b.consultationDeadline), { day: 'numeric', month: 'long' });
+  const { note, short } = noteOf(b, level, sent);
+  const shown = press.slice(0, OWN_PRESS_SHOWN);
+  return {
+    id: b.id,
+    title: b.title,
+    oneLiner: b.oneLiner,
+    level: b.level,
+    score: b.score,
+    days: b.days,
+    until: `consultare până pe ${when}`,
+    deadline: deadlineText(b),
+    daysShort: b.days === 0 ? 'ultima zi: azi' : b.days === 1 ? 'ultima zi: mâine' : `mai ai ${countWord(b.days, 'zi', 'zile')}`,
+    urls: { bill: billUrl(b), kit: billUrl(b, 'kit-actiune'), sim: billUrl(b, 'simulare'), press: billUrl(b, 'presa'), balance: billUrl(b, 'bine-rau') },
+    models: b.models ?? [],
+    agreement: b.agreement ?? null,
+    groups: b.groups ?? [],
+    balance: b.balance ?? null,
+    opinions: b.opinions ?? [],
+    errors: b.errors ?? [],
+    overlaps: (b.overlaps ?? []).map((o) => ({ label: o.label, url: track(`${SITE}${o.path}`) })),
+    urgency: b.urgency ?? null,
+    press: shown.map((a) => ({
+      title: a.title,
+      url: a.url,
+      outlet: a.outlet,
+      date: a.publishedAt ? formatDay(dayUtc(a.publishedAt), { day: 'numeric', month: 'long' }) : null,
+      stance: stanceLabel(a),
+    })),
+    pressCount: Math.max(b.pressCount ?? 0, press.length),
+    simulare: b.simulare ?? 0,
+    note,
+    noteShort: short,
+  };
+}
+
+/**
+ * Care proiecte primesc cardul întreg: cele cu risc moderat sau ridicat, întâi termenele care se închid (cele mai apropiate,
+ * până la CLOSING_CARDS), apoi proiectele noi (riscul cel mai mare întâi, până la NEW_CARDS). O ediție mică le are pe toate
+ * întregi. Listele vin deja ordonate. Întoarce proiectele de pe rânduri.
+ */
+function rowsFor(closing, newBills) {
+  const all = [...closing, ...newBills];
+  if (all.length <= SMALL_EDITION) return new Set();
+  const risky = (list) => list.filter((b) => b.level !== 'green');
+  const cards = new Set([...risky(closing).slice(0, CLOSING_CARDS), ...risky(newBills).slice(0, NEW_CARDS)].map((b) => b.id));
+  return new Set(all.filter((b) => !cards.has(b.id)).map((b) => b.id));
 }
 
 const table = (rows) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows}</table>`;
@@ -573,8 +669,11 @@ async function checkImages(images) {
 
 // --- o ediție pentru un nivel --------------------------------------------------------------------
 
-/** `short`: proiectele care apar pe un rând în loc de card, ca ediția să încapă în HTML_BUDGET (le alege singură). */
-function edition(level, data, anunt = null, short = new Set()) {
+/**
+ * `short`: proiectele care apar pe un rând în loc de card. Prima dată le alege rowsFor; peste HTML_BUDGET, ediția se reface
+ * singură cu mai multe rânduri.
+ */
+function edition(level, data, anunt = null, short = null) {
   const match = (b) => MATCHES[level](b.level);
   const newBills = data.newBills.filter(match).sort((a, b) => b.score - a.score);
   const closing = data.closing.filter(match).sort((a, b) => a.days - b.days || b.score - a.score);
@@ -585,13 +684,18 @@ function edition(level, data, anunt = null, short = new Set()) {
   // e-mailuri); termenele merg doar împreună cu ceva nou.
   if (!anunt && newBills.length + corrections.length === 0) return null;
   const featured = [...newBills, ...closing];
+  short ??= rowsFor(closing, newBills);
   const pressOf = (b) => press.filter((a) => a.bill.id === b.id);
+  const view = (b) => billView(b, level, { press: pressOf(b), sent: data.sent });
   const cards = (bills) => {
     const full = bills.filter((b) => !short.has(b.id));
     const rows = bills.filter((b) => short.has(b.id));
-    const more = full.length && rows.length ? P(`Și încă ${countWord(rows.length, 'proiect', 'proiecte')}, pe scurt:`, 'margin:20px 0 6px;font-size:14px;line-height:22px') : '';
-    return full.map((b) => billCard(b, { press: pressOf(b) })).join('') + more + (rows.length ? table(rows.map((b) => billRow(b, pressOf(b))).join('')) : '');
+    const more = full.length && rows.length ? P(`Și încă ${countWord(rows.length, 'proiect', 'proiecte')}, pe scurt:`, 'margin:22px 0 4px;font-size:14px;line-height:22px') : '';
+    return full.map((b) => alertCard(view(b))).join('') + more + (rows.length ? rowsTable(rows.map((b) => alertRow(view(b)))) : '');
   };
+  // Textul simplu nu are limită de lungime: rândurile lui sunt cele alese de rowsFor, nu cele scurtate pentru HTML_BUDGET.
+  const textRows = rowsFor(closing, newBills);
+  const cardsText = (bills) => bills.map((b) => `\n${textRows.has(b.id) ? alertRowText(view(b)) : alertCardText(view(b))}`).join('\n');
 
   const levelName = LEVELS[level].label;
   const dateLong = capitalize(formatDay(dayUtc(DAY), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
@@ -628,21 +732,22 @@ function edition(level, data, anunt = null, short = new Set()) {
       text += `\n${heading.toUpperCase()}\n${today}\n`;
     }
   }
-  const textBill = (b) =>
-    `\n- ${b.title}\n  ${RISK[b.level].label} ${fmtScore(b.score)} · ${b.id} · ${deadlineText(b)}\n  ${billUrl(b)}` +
-    pressOf(b)
-      .slice(0, OWN_PRESS_SHOWN)
-      .map((a) => `\n  În presă: ${a.title} (${a.outlet}${stanceLabel(a) ? `, ${stanceLabel(a).toLowerCase()}` : ''}) ${a.url}`)
-      .join('');
+  // Cât din ce e nou azi e riscant, dintr-o privire.
+  const strip = anunt ? '' : riskStrip(senateCounts(newBills), `Cele ${countWord(newBills.length, 'proiect nou', 'proiecte noi')}, după risc`);
+  if (strip) {
+    const counts = senateCounts(newBills);
+    body += strip;
+    text += `\nDupă risc: ${['red', 'yellow', 'green'].filter((l) => counts[l]).map((l) => `${counts[l]} ${SHORT_LEVEL[l]}`).join(', ')}.\n`;
+  }
 
   // Întâi termenele: sunt puține și nu așteaptă, iar proiectele noi pot fi multe după o pauză.
   if (closing.length) {
     body += H2('Ultimele zile pentru obiecții') + cards(closing);
-    text += `\nULTIMELE ZILE PENTRU OBIECȚII\n${closing.map(textBill).join('\n')}\n`;
+    text += `\nULTIMELE ZILE PENTRU OBIECȚII\n${cardsText(closing)}\n`;
   }
   if (newBills.length) {
     body += H2(newBills.length === 1 ? 'Proiect nou în consultare' : 'Proiecte noi în consultare') + cards(newBills);
-    text += `\nPROIECTE NOI ÎN CONSULTARE\n${newBills.map(textBill).join('\n')}\n`;
+    text += `\nPROIECTE NOI ÎN CONSULTARE\n${cardsText(newBills)}\n`;
   }
   if (corrections.length) {
     body +=
@@ -680,21 +785,21 @@ function edition(level, data, anunt = null, short = new Set()) {
   });
   text += `\n—\nPrimești acest e-mail pentru că te-ai abonat la alertele destrajă, nivelul „${levelName}”.\nSchimbă nivelul: {{prefs_url}}\nDezabonează-te: {{unsubscribe_url}}\n\nAnalizele sunt făcute cu AI și pot conține erori; verifică textul oficial pe senat.ro.\n`;
 
-  const html = emailLayout({ title: subject, preheader, eyebrow: `${esc(dateLong)} · Alerte: ${esc(levelName.toLowerCase())}`, body, footer });
+  const html = emailLayout({ title: subject, preheader, eyebrow: `${esc(dateLong)} · Alerte: ${esc(levelName.toLowerCase())}`, body, footer, css: ALERT_CSS });
   // Prea lungă: trecem pe câte un rând întâi proiectele noi cu riscul cel mai mic, apoi termenele cele mai îndepărtate,
-  // și o refacem. Textul simplu le păstrează pe toate întregi: pe el nu-l taie nimeni.
+  // și o refacem. Textul simplu rămâne cum l-a ales rowsFor: pe el nu-l taie nimeni.
   let over = Buffer.byteLength(html) - HTML_BUDGET;
   const rest = [...[...newBills].reverse(), ...[...closing].reverse()].filter((b) => !short.has(b.id));
   if (over > 0 && rest.length) {
     const shorter = new Set(short);
     for (const b of rest) {
       if (over <= 0) break;
-      over -= Buffer.byteLength(billCard(b, { press: pressOf(b) })) - Buffer.byteLength(billRow(b, pressOf(b)));
+      over -= Buffer.byteLength(alertCard(view(b))) - Buffer.byteLength(alertRow(view(b)));
       shorter.add(b.id);
     }
     return edition(level, data, anunt, shorter);
   }
-  return { subject, html, text, featured: featured.map((b) => b.id), stats: { newBills: newBills.length, closing: closing.length, press: press.length, corrections: corrections.length, ...(short.size && { short: short.size }), ...(anunt && { anunt: ANUNT }) } };
+  return { subject, html, text, featured: featured.map((b) => b.id), stats: { newBills: newBills.length, closing: closing.length, press: press.length, corrections: corrections.length, cards: featured.length - short.size, ...(short.size && { short: short.size }), ...(anunt && { anunt: ANUNT }) } };
 }
 
 // --- trimiterea ----------------------------------------------------------------------------------
@@ -742,20 +847,20 @@ function writeState(next) {
 }
 
 async function main() {
-  const bills = loadBills();
+  const bills = await loadBills();
   const state = readJson(stateFile, null);
   if (!state) {
     if (!SEND) {
       console.log(`Nu există ${path.relative(ROOT, stateFile)}; cu --send notăm doar ce există acum, fără e-mail.`);
       return;
     }
-    writeState(snapshot(bills, { articles: [], corrections: [], reminded: [] }, []));
+    writeState(snapshot(bills, { articles: [], corrections: [], reminded: [] }));
     console.log('Prima rulare: am notat ce există acum; de la următoarea ediție trimitem doar noutăți.');
     return;
   }
   if (args.has('--de-azi')) {
     if (SEND || ANUNT) throw new Error('--de-azi nu trimite nimic: se folosește singur, fără --send și fără --anunt');
-    const next = snapshot(bills, state, []);
+    const next = snapshot(bills, state, { sentBefore: state.sent ?? sentFromHistory(ROOT, DAY, state) });
     writeState(next);
     fs.rmSync(pendingFile, { force: true });
     console.log(`Evidența e la zi (${Object.keys(next.bills).length} proiecte, ${next.articles.length} articole): următoarea ediție cuprinde doar ce apare de acum înainte.`);
@@ -766,7 +871,8 @@ async function main() {
   data.camera = cameraStats(DATA, senateBills, DAY);
   // O ediție începută în ziua aceasta și neterminată se reia; alegerea de mai jos s-a făcut când a plecat prima dată.
   // Reluată fără --anunt, ediția cu anunț rămâne cu anunțul ei.
-  const pending = readJson(pendingFile, null);
+  // Cu --stare= refacem o ediție din altă evidență: o ediție începută azi nu are ce căuta acolo.
+  const pending = STATE_OVERRIDE ? null : readJson(pendingFile, null);
   const resume = pending?.day === DAY;
   const anuntName = ANUNT ?? (resume ? pending.anunt : null) ?? null;
   const anunt =
@@ -804,7 +910,12 @@ async function main() {
 
   // Un termen care n-a intrat în nicio ediție nu se notează ca amintit: poate însoți o ediție de mâine, cât e deschis.
   const shown = new Set(Object.values(editions).flatMap((e) => e.featured));
-  data.nextState = snapshot(bills, state, data.closing.filter((b) => shown.has(b.id)), [...data.newBills, ...data.closing].filter((b) => shown.has(b.id)));
+  data.nextState = snapshot(bills, state, {
+    closing: data.closing.filter((b) => shown.has(b.id)),
+    featured: [...data.newBills, ...data.closing].filter((b) => shown.has(b.id)),
+    sentBefore: data.sent,
+    sentNow: data.newBills.filter((b) => shown.has(b.id)),
+  });
 
   if (!SEND) {
     if (stale) console.log(`⚠ ${stale}`);

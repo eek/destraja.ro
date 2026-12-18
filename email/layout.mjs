@@ -95,10 +95,11 @@ const DARK_CSS = `
 }`;
 
 /**
- * Pagina întreagă: banda navy cu sigla, conținutul și subsolul.
- * @param {{ title: string, preheader: string, eyebrow: string, body: string, footer: string }} p
+ * Pagina întreagă: banda navy cu sigla, conținutul și subsolul. `css`: reguli în plus pentru un singur fel de e-mail
+ * (de exemplu tema întunecată a barei zilei din email/run-report.mjs), puse după cele comune.
+ * @param {{ title: string, preheader: string, eyebrow: string, body: string, footer: string, css?: string }} p
  */
-export function emailLayout({ title, preheader, eyebrow, body, footer }) {
+export function emailLayout({ title, preheader, eyebrow, body, footer, css = '' }) {
   // Spațiile invizibile țin previzualizarea din inbox la textul nostru, nu la primele linkuri.
   const spacer = '&#8199;&#65279;&#847;'.repeat(60);
   return `<!doctype html>
@@ -110,7 +111,7 @@ export function emailLayout({ title, preheader, eyebrow, body, footer }) {
 <meta name="supported-color-schemes" content="light dark">
 <meta name="x-apple-disable-message-reformatting">
 <title>${esc(title)}</title>
-<style>${DARK_CSS}</style>
+<style>${DARK_CSS}${css}</style>
 </head>
 <body class="lt-paper" style="margin:0;padding:0;background:${C.paper};-webkit-text-size-adjust:100%">
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${esc(preheader)}${spacer}</div>

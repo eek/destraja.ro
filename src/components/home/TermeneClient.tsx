@@ -8,6 +8,8 @@ import { useToday } from '@/lib/useLiveBills';
 import { segCls } from '@/components/ui';
 import { DeadlineRow } from './Azi';
 import HowToAct from './HowToAct';
+import GuvernDeadlines from '@/components/guvern/GuvernDeadlines';
+import type { GuvernRow } from '@/lib/guvern-shared';
 
 type Filter = 'toate' | AziDeadlineKind;
 
@@ -20,7 +22,7 @@ const FILTERS: { key: Filter; label: string }[] = [
 const isFilter = (v: string | null): v is Filter => FILTERS.some((f) => f.key === v);
 
 /** /termene: lista întreagă, cu un filtru după felul termenului (ținut în adresă, `?fel=`, ca să poată fi trimis). */
-export default function TermeneClient({ items, builtOn }: { items: AziItem[]; builtOn: string }) {
+export default function TermeneClient({ items, guvern, builtOn }: { items: AziItem[]; guvern: GuvernRow[]; builtOn: string }) {
   const today = useToday(builtOn);
   const all = useMemo(() => openDeadlines(items, today), [items, today]);
   const [filter, setFilter] = useState<Filter>('toate');
@@ -69,6 +71,7 @@ export default function TermeneClient({ items, builtOn }: { items: AziItem[]; bu
             Niciun termen deschis acum. Lista se actualizează în fiecare zi lucrătoare.
           </p>
         )}
+        <GuvernDeadlines rows={guvern} builtOn={builtOn} shown={Infinity} heading="h2" />
       </div>
       <HowToAct className="lg:sticky lg:top-24" />
     </div>

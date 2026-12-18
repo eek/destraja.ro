@@ -28,6 +28,21 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-18',
+    items: [
+      {
+        kind: 'nou',
+        title: 'Proiectele ministerelor, cât încă poți trimite propuneri',
+        text: 'Înainte să ajungă la Guvern, ordonanțele și hotărârile sunt puse în consultare publică de ministere, de obicei 10 zile. Pagina nouă „Proiecte la ministere”, din meniul Parlament, arată ce e deschis acum la ministerele Finanțelor, Educației, Sănătății și Mediului, de la termenul cel mai apropiat. La fiecare proiect vezi până când și unde trimiți propuneri, ce spun modelele despre el și documentele ministerului. De exemplu, ordonanța pusă în consultare de Ministerul Finanțelor pe 15 decembrie, până pe 25 decembrie: printre altele, firmele care nu trimit nicio factură prin RO e-Factura trei luni la rând pot fi declarate inactive. Termenele cele mai apropiate apar și pe prima pagină.',
+        link: { href: '/guvern', label: 'Proiecte la ministere' },
+        shot: {
+          id: '2026-12-18-guvern',
+          alt: 'Pagina „Proiecte în consultare la ministere”: titlul, două rânduri despre consultarea publică de la ministere și lista proiectelor deschise, fiecare cu ministerul, tipul actului, riscul estimat, titlul pe înțeles și câte zile mai sunt până la termen.',
+        },
+      },
+    ],
+  },
+  {
     date: '2026-12-16',
     items: [
       {

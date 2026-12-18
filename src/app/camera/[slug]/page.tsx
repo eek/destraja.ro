@@ -29,7 +29,7 @@ import { getMoLaw } from '@/lib/mo';
 import { RISK } from '@/lib/risk';
 import { formatDateRo, todayISO } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
-import { Container, PartyTag, RiskChip, btnPrimary, linkCls, panel } from '@/components/ui';
+import { Container, PartyTag, RiskChip, linkCls, panel } from '@/components/ui';
 import OtherChamberPage from '@/components/bills/OtherChamberPage';
 import { canonicalPath, nonCanonicalPair } from '@/lib/cross-chamber';
 import { RouteSteps, type RouteStep } from '@/components/bills/BillRoute';
@@ -618,7 +618,9 @@ function Consultation({ c, builtOn, billId }: { c: NonNullable<CdepSheet['consul
             target="_blank"
             rel="noopener noreferrer"
             {...trackAttrs('official_source_open', { bill_id: billId, source: 'cdep_consultation_form' })}
-            className={`${btnPrimary} min-h-12 bg-on-band px-5 text-[15px] text-band hover:bg-on-band`}
+            // Fără btnPrimary: culoarea lui de text (text-on-brand) vine în CSS după text-band și câștigă, deci textul ieșea alb
+            // pe fondul deschis al butonului, adică invizibil în modul luminos (până pe 18 decembrie 2026).
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-on-band px-5 text-[15px] font-semibold text-band transition-opacity hover:opacity-90"
           >
             Trimite o propunere pe cdep.ro
             <ExternalLink className="h-4 w-4" aria-hidden />

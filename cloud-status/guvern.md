@@ -24,7 +24,7 @@ Actualizat: 2026-11-02 23:10 UTC
   www.cultura.ro, www.mcid.gov.ro, www.madr.ro: `Connection reset by peer` după ~14,5 s (de două ori fiecare).
 
 ## Ce urmează
-- (d) paginile /guvern: nefăcute, decide Radu după buget.
+- (d) paginile /guvern: făcute pe 2026-12-18 (ramura guvern): lista, pagina fiecărui proiect cu e-mailul ministerului, blocul de pe prima pagină și de pe /termene; cititorul și analizele (cel mult 5 pe zi) rulează în straja-daily.
 - De pe un IP din România: de încercat e-consultare.gov.ro și ministerele de mai sus; e-consultare trebuie adăugată în
   script după ce îi vedem structura.
 - Gemini și ChatGPT pot completa aceleași analize local: `COUNCIL_MODELS=agy,codex node scripts/straja-council.mjs --guvern`

@@ -23,6 +23,8 @@ import ActSearch from '@/components/acte/ActSearch';
 import SubscribeForm from '@/components/alerts/SubscribeForm';
 import { DeadlineList, NewsList, TodayStrip } from './Azi';
 import HowToAct from './HowToAct';
+import GuvernDeadlines from '@/components/guvern/GuvernDeadlines';
+import type { GuvernRow } from '@/lib/guvern-shared';
 
 // Exemplele de sub căutarea din prima pagină: un subiect, un număr de proiect, o lege.
 const HERO_EXAMPLES = ['chirii pentru tineri', 'B598/2026', 'Codul fiscal'];
@@ -211,6 +213,7 @@ export default function HomeClient({
   press,
   azi,
   deadlineDates,
+  guvern,
 }: {
   bills: BillLite[];
   builtOn: string;
@@ -222,6 +225,8 @@ export default function HomeClient({
   azi: AziItem[];
   /** Ziua fiecărui termen deschis la build, la ambele camere: câte mai sunt azi, pentru legătura spre /termene. */
   deadlineDates: string[];
+  /** Proiectele în consultare la ministere la build; cele trecute de termen ies în browser. */
+  guvern: GuvernRow[];
 }) {
   const bills = useLiveBills(initial);
   const today = useToday(builtOn);
@@ -318,11 +323,12 @@ export default function HomeClient({
       <section id="interveni" aria-labelledby="interveni-title" className="scroll-mt-20 border-t border-line py-14 lg:py-20">
         <Container>
           <SectionHead id="interveni-title" title="Unde poți interveni acum">
-            Toate termenele încă deschise, la Senat și la Cameră, de la cel care se închide primul. Pe pagina proiectului găsești ce poți trimite și unde.
+            Toate termenele încă deschise, la Senat și la Cameră, de la cel care se închide primul, apoi proiectele în consultare la ministere. Pe pagina proiectului găsești ce poți trimite și unde.
           </SectionHead>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-start lg:gap-14">
             <div className="min-w-0">
               <DeadlineList deadlines={deadlines} total={Math.max(deadlineTotal, deadlines.length)} />
+              <GuvernDeadlines rows={guvern} builtOn={builtOn} />
             </div>
             <HowToAct className="lg:sticky lg:top-24" level={3} />
           </div>

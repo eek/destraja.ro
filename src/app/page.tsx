@@ -10,6 +10,7 @@ import { getTodayItems } from '@/lib/azi-data';
 import { getChamberPress } from '@/lib/camera-press';
 import { forPage } from '@/lib/azi';
 import { openDeadlines } from '@/lib/termene';
+import { getGuvernRows } from '@/lib/guvern';
 
 // Titlul și descrierea vin din layout; adresa canonică o punem aici, nu în layout, unde ar moșteni-o toate paginile.
 export const metadata: Metadata = { alternates: { canonical: '/' } };
@@ -71,11 +72,14 @@ export default async function HomePage() {
   const azi = forPage(all, builtOn);
   // Toate termenele deschise (ziua fiecăruia): pagina arată primele, cu legătura spre lista întreagă de pe /termene.
   const deadlineDates = openDeadlines(all, builtOn).map((d) => d.date);
+  // Proiectele în consultare la ministere, sub termenele Parlamentului (src/components/guvern/GuvernDeadlines.tsx).
+  const guvern = (await getGuvernRows(builtOn)).filter((r) => r.deschis);
 
   return (
     <HomeClient
       azi={azi}
       deadlineDates={deadlineDates}
+      guvern={guvern}
       bills={bills}
       builtOn={builtOn}
       syncedLabel={syncedAt ? formatDateRo(syncedAt) : null}

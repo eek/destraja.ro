@@ -591,6 +591,25 @@ async function main() {
     const ougCouncil = await step('Ordonanțe: analize noi', 'node', ['scripts/straja-council.mjs', '--oug', '--new']);
     if (!ougCouncil.ok) fail('analizele ordonanțelor noi au eșuat');
 
+    // Proiectele puse în consultare de ministere (MF, MEC, MS, MMAP; scripts/straja-guvern.mjs → data/guvern/index.json),
+    // cât încă se pot trimite propuneri: paginile de transparență, o cerere la 3 secunde pe site, documentele o singură
+    // dată (.cache/guvern). Apoi analiza celor deschise și neanalizate, de la termenul cel mai apropiat, cel mult 5 pe zi.
+    // Nu oprește nimic: la o eroare rămân proiectele și analizele de ieri, iar ce n-a fost analizat vine mâine.
+    const guvernFile = path.join(DATA, 'guvern', 'index.json');
+    const guvernSlugs = () => readJsonOr(guvernFile)?.proiecte ?? [];
+    const guvernBefore = new Set(guvernSlugs().map((p) => p.slug));
+    const guvernStart = new Date().toISOString();
+    const guvern = await step('Ministere: proiecte în consultare', 'node', ['scripts/straja-guvern.mjs'], { timeoutMs: 1_800_000 });
+    if (!guvern.ok) summary.push('proiectele de la ministere: eroare, rămân cele de ieri');
+    else {
+      const fresh = guvernSlugs().filter((p) => p.deschis && !guvernBefore.has(p.slug)).length;
+      if (fresh) summary.push(fresh === 1 ? 'un proiect nou în consultare la ministere' : `${fresh} proiecte noi în consultare la ministere`);
+      const down = Object.values(readJsonOr(guvernFile)?.surse ?? {}).filter((s) => s.stare === 'eroare' && s.verificat >= guvernStart);
+      if (down.length) summary.push(`ministere necitite azi: ${down.map((s) => s.institutie.replace(/^Ministerul /, '')).join(', ')}`);
+      const guvernCouncil = await step('Ministere: analize', 'node', ['scripts/straja-council.mjs', '--guvern', '--max=5']);
+      if (!guvernCouncil.ok) summary.push('analizele proiectelor de la ministere: eroare, rămân pentru mâine');
+    }
+
     // La o cerere pe minut (cdep.ro, 5 noiembrie), legătura cu Camera are nevoie de 20–40 de minute: listele și fișele
     // proiectelor de la Senat ajunse acolo. Cu 15 minute era oprită înainte să termine (5 și 6 noiembrie).
     // Întâi, fără nicio fișă cerută de aici: copiile citite de VM de ieri încoace intră în date, iar recitirile

@@ -11,8 +11,12 @@ import {
   pathLabel,
   routeOf,
   senateRegistered,
+  rewordsTitle,
   sentFromHistory,
   sentFromStates,
+  sentences,
+  shorten,
+  summaryLine,
   trimiteriOf,
 } from './alert-facts.mjs';
 
@@ -151,4 +155,47 @@ test('sentFromHistory: stările din git, de la cea mai veche, plus starea citit�
   assert.equal(calls[0], 'log');
   // Fără git: nimic, fără eroare.
   assert.deepEqual(sentFromHistory('/repo', '2026-11-21', null, { run: () => null }), {});
+});
+
+test('sentences: punctul din „art. 5”, „alin. (2)” sau „lei/an).” nu încheie fraza decât dacă urmează una nouă', () => {
+  assert.deepEqual(sentences('Modifică art. 310 Cod fiscal și alin. (5). Totuși, H.G. Nr. 5 rămâne. Plătești 1.200 lei (100 lei/lună).'), [
+    'Modifică art. 310 Cod fiscal și alin. (5).',
+    'Totuși, H.G. Nr. 5 rămâne.',
+    'Plătești 1.200 lei (100 lei/lună).',
+  ]);
+  assert.deepEqual(sentences('„Prima.” Apoi a doua'), ['„Prima.”', 'Apoi a doua']);
+  assert.deepEqual(sentences(''), []);
+});
+
+test('shorten: la o propoziție nouă dacă rămâne destul, altfel la un cuvânt; nimic atârnat la coadă', () => {
+  assert.equal(shorten('scurt', 20), 'scurt');
+  const iar = 'Cine urmărește pe cineva prin telefon riscă de la 3 luni la un an de închisoare sau amendă, iar dacă victima e minor, până la un an și 4 luni.';
+  assert.equal(shorten(iar, 130), 'Cine urmărește pe cineva prin telefon riscă de la 3 luni la un an de închisoare sau amendă…');
+  // O virgulă oarecare nu e o propoziție nouă: „cere ca, în locuințe, …” se taie la un cuvânt.
+  assert.equal(shorten('Impune detectoare ieftine acolo unde riscul e cel mai mare și cere ca, în locuințe, controlorii să dea întâi un termen.', 100), 'Impune detectoare ieftine acolo unde riscul e cel mai mare și cere ca, în locuințe, controlorii…');
+  // Fără „și”, „de”, „nr.” sau un număr înainte de „…”.
+  assert.equal(shorten('Trimiterea a fost înlocuită prin Rectificarea publicată în MO nr. 169 din 2026', 66), 'Trimiterea a fost înlocuită prin Rectificarea publicată în MO…');
+  assert.equal(shorten('Riscă de la 3 luni la un an și 4 luni de închisoare', 34), 'Riscă de la 3 luni la un an…');
+});
+
+test('rewordsTitle: fraza care repetă titlul cu alte cuvinte', () => {
+  const title = 'Plafonul la adaosul pentru alimentele de bază ține până în iunie 2027, iar licențele pentru importurile agricole din Ucraina până la sfârșitul lui 2027';
+  assert.equal(rewordsTitle('Menține plafonarea adaosului comercial la alimentele de bază până la 30 iunie 2027 și licențierea importurilor agricole din Ucraina până la 31 decembrie 2027.', title), true);
+  assert.equal(rewordsTitle('Solicitanții care au depus cererea după 15 martie 2025 au acum timp până la 15 martie 2027 să depună certificatul.', 'Un an în plus pentru certificatul de limba română'), false);
+});
+
+test('summaryLine: o frază scurtă, cu ce e de reproșat când prima e doar verdictul', () => {
+  const title = 'Fără camere și microfoane ascunse în casa oamenilor';
+  const tldr =
+    'Propunerea întărește real protecția locuinței. Totuși, este redactată prea larg: interzice filmarea și înregistrarea ambientală în casă și în anchetele pentru terorism, trafic de persoane și de minori. Scopul e legitim.';
+  const line = summaryLine({ plainTitle: title, summaryTlDr: tldr });
+  assert.ok(line.length <= 180, `${line.length}`);
+  assert.match(line, /^Propunerea întărește real protecția locuinței\. Totuși, este redactată prea larg: interzice filmarea .*…$/);
+  // O primă frază lungă rămâne singură.
+  const long = 'Salariații cercetați disciplinar câștigă garanții reale: dosarul complet și o contestație rapidă la tribunal înainte de sancțiune. Prețul e plătit de angajatori.';
+  assert.equal(summaryLine({ plainTitle: 'x', summaryTlDr: long }), 'Salariații cercetați disciplinar câștigă garanții reale: dosarul complet și o contestație rapidă la tribunal înainte de sancțiune.');
+  // citizenOneLiner are întâietate, dacă spune mai mult decât titlul.
+  assert.equal(summaryLine({ plainTitle: 'Un an în plus pentru certificatul de limba română', citizenOneLiner: 'Cine a cerut cetățenia după 15 martie 2025 are timp până în 2027.', summaryTlDr: long }), 'Cine a cerut cetățenia după 15 martie 2025 are timp până în 2027.');
+  assert.match(summaryLine({ plainTitle: 'Plafonul la adaos ține până în iunie 2027', citizenOneLiner: 'Plafonul la adaos se menține până în iunie 2027.', summaryTlDr: long }), /^Salariații/);
+  assert.equal(summaryLine({ plainTitle: 'x', summaryTlDr: '' }), null);
 });

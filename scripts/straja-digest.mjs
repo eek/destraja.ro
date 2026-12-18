@@ -62,7 +62,7 @@ import { ALERT_CSS, alertCard, alertCardText, alertRow, alertRowText, countWord,
 import { pressArticle, STANCE } from '../src/lib/press.ts';
 // Fraza de pe site pentru o greșeală confirmată în text (fișierul nu importă nimic).
 import { billHeadline } from '../src/lib/trimiteri-shared.ts';
-import { agreementOf, balanceOf, modelsOf, negativeOpinions, routeOf, senateRegistered, sentFromHistory, trimiteriOf } from './lib/alert-facts.mjs';
+import { agreementOf, balanceOf, modelsOf, negativeOpinions, routeOf, senateRegistered, sentFromHistory, summaryLine, trimiteriOf } from './lib/alert-facts.mjs';
 import { Inputs, checkBalance } from './lib/fresh.mjs';
 import { cameraStats } from './lib/camera-stats.mjs';
 import { squaresPng } from './lib/squares-png.mjs';
@@ -195,9 +195,10 @@ async function loadBills() {
       level: c.riskLevel,
       score: c.riskScore,
       title: c.plainTitle,
-      // Frazele scrise de mână la lansare sunt ale analizelor de atunci; ca pe site (src/lib/bills.ts), nu le punem lângă
-      // o analiză refăcută cu tot textul (are coverage).
-      oneLiner: c.citizenOneLiner ?? (analysis.coverage ? null : oneLiners[raw.slug]) ?? c.summaryTlDr,
+      // O frază scurtă sub titlu (summaryLine); explicația întreagă e pe pagina proiectului. Frazele scrise de mână la
+      // lansare sunt ale analizelor de atunci: ca pe site (src/lib/bills.ts), nu le punem lângă o analiză refăcută cu tot
+      // textul (are coverage).
+      oneLiner: summaryLine({ ...c, citizenOneLiner: c.citizenOneLiner ?? (analysis.coverage ? null : oneLiners[raw.slug]) }),
       corrections: analysis.corrections ?? [],
       articles: news.articles ?? [],
     };

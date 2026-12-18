@@ -120,6 +120,92 @@ export function routeOf(camera, senateOn) {
 /** Ziua înregistrării la Senat, din cronologie (AAAA-LL-ZZ). */
 export const senateRegistered = (timeline = []) => isoFromRo((timeline.find((t) => /înregistrat la senat/i.test(t.action)) ?? timeline[0])?.date);
 
+// --- fraza de sub titlu ----------------------------------------------------------------------------
+
+/** Cât de lungă e fraza de sub titlul cardului: un rând și ceva pe desktop, trei-patru pe telefon. */
+export const SUMMARY_MAX = 180;
+
+const stems = (s) =>
+  new Set(
+    (s ?? '')
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .match(/[a-z0-9]+/g)
+      ?.filter((w) => w.length >= 4)
+      .map((w) => w.slice(0, 5)) ?? [],
+  );
+
+/** Fraza spune aproape doar ce spune titlul: cel puțin 70% din cuvintele ei (rădăcinile) sunt și în titlu. */
+export function rewordsTitle(text, title) {
+  const words = [...stems(text)];
+  const inTitle = stems(title);
+  return words.length > 0 && words.filter((w) => inTitle.has(w)).length / words.length >= 0.7;
+}
+
+// Abrevieri după care punctul nu încheie fraza („art. 5”, „lit. A”, „H.G. Nr.”).
+const ABBREV = /(?:(?:^|[\s(])(?:art|alin|lit|pct|nr|ex|etc|cca|aprox|mil|mld|dl|dna|prof|ord|cf|vs)|(?:^|[\s(.])[A-ZĂÂÎȘȚ])$/i;
+
+/** Frazele unui text: se încheie la punct, semn de întrebare sau exclamare urmat de o frază nouă. */
+export function sentences(text) {
+  const s = (text ?? '').trim();
+  const out = [];
+  let start = 0;
+  const re = /[.!?]["”»)]*(?=\s+["„«(]?[A-ZĂÂÎȘȚŞŢ0-9])/g;
+  for (let m; (m = re.exec(s)); ) {
+    if (s[m.index] === '.' && ABBREV.test(s.slice(0, m.index))) continue;
+    out.push(s.slice(start, m.index + m[0].length).trim());
+    start = m.index + m[0].length;
+  }
+  if (s.slice(start).trim()) out.push(s.slice(start).trim());
+  return out;
+}
+
+// O primă frază mai scurtă de atât e de obicei doar verdictul („Este o lege utilă.”, „Propunerea întărește protecția
+// locuinței.”), iar ce e de reproșat vine în a doua („Totuși, …”): o luăm și pe ea, tăiată la nevoie.
+const VERDICT_ONLY = 80;
+
+/** Începutul unui text: prima frază, plus următoarea când prima e doar un verdict scurt. */
+export function lead(text) {
+  const [first = '', second] = sentences(text);
+  return first.length < VERDICT_ONLY && second ? `${first} ${second}` : first;
+}
+
+// Cuvinte cu care o frază tăiată n-ar trebui să se termine: „…și…”, „…de…”.
+const DANGLING = /\s+(?:și|sau|iar|dar|însă|ci|de|la|în|pe|cu|din|prin|pentru|fără|spre|după|până|despre|către|a|al|ale|ai|o|un|una|unei|unui|că|ca|care|ce|cel|cea|nu|mai|să|se|își|le|li|lui|plus|(?:art|alin|lit|pct|nr)\.?|\d+)$/i;
+// Unde se poate tăia o frază fără să rupi o idee: la „;”, „:”, o liniuță sau o virgulă urmată de o propoziție nouă
+// („, iar …”, „, dar …”). Nu la orice virgulă: „cere ca, în locuințe, …” s-ar rupe la mijloc.
+const CLAUSE = /[;:]\s|\s[–-]\s|,\s(?=(?:iar|dar|însă|ci|deși|fiindcă|deoarece|pentru că|ceea ce|astfel|inclusiv|fără|nu|ori|sau)\s)/g;
+
+/**
+ * Taie un text la `max` caractere, cu „…”: la sfârșitul unei propoziții dacă rămâne cel puțin 60% din el, altfel la un
+ * cuvânt, fără să lase la coadă „și”, „de” sau un număr.
+ */
+export function shorten(text, max = SUMMARY_MAX) {
+  if (!text || text.length <= max) return text;
+  const head = text.slice(0, max);
+  let clause = -1;
+  for (const m of head.matchAll(CLAUSE)) if (m.index >= max * 0.6) clause = m.index;
+  let cut = clause > 0 ? head.slice(0, clause) : head.replace(/\s+\S*$/, '');
+  for (let prev; prev !== cut; ) {
+    prev = cut;
+    cut = cut.replace(/[\s,;:–-]+$/, '').replace(DANGLING, '');
+  }
+  return `${cut}…`;
+}
+
+/**
+ * O frază scurtă sub titlul cardului: rezumatul pe înțeles al consensului (citizenOneLiner) dacă există și spune mai mult
+ * decât titlul, altfel prima frază din summaryTlDr (cu următoarea, dacă prima e doar un verdict scurt); cel mult
+ * SUMMARY_MAX caractere. Restul e pe pagina proiectului.
+ * @param {{ plainTitle?: string, citizenOneLiner?: string | null, summaryTlDr?: string }} c
+ */
+export function summaryLine(c) {
+  const own = c.citizenOneLiner?.trim();
+  const text = own && !rewordsTitle(own, c.plainTitle) ? own : lead(c.summaryTlDr);
+  return shorten(text) || null;
+}
+
 // --- edițiile de până acum ----------------------------------------------------------------------
 
 const STATE_PATH = 'data/digests/state.json';

@@ -120,8 +120,8 @@ export default async function GuvernProjectPage({ params }: PageProps) {
             {c && <p className="mt-5 text-sm leading-6 text-muted">Titlul oficial: {title}</p>}
             <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 text-sm sm:grid-cols-4">
               <div>
-                <dt className="text-muted">Ministerul</dt>
-                <dd className="font-semibold text-ink">{p.institutie.replace(/^Ministerul /, '')}</dd>
+                <dt className="text-muted">Inițiator</dt>
+                <dd className="font-semibold text-ink">{p.institutie}</dd>
               </div>
               <div>
                 <dt className="text-muted">Tipul actului</dt>

@@ -46,7 +46,7 @@ export default function GuvernDeadlines({ rows, builtOn, shown = 4, heading: H =
                     {' · '}
                     <span className="whitespace-nowrap">{left(days)}</span>
                   </span>
-                  <span className="mt-1 block font-display text-[1.1rem] leading-snug text-ink decoration-1 underline-offset-[3px] group-hover:underline sm:text-[1.2rem]">
+                  <span className={`mt-1 block font-display text-[1.1rem] leading-snug text-ink decoration-1 underline-offset-[3px] group-hover:underline sm:text-[1.2rem] ${r.risk ? '' : 'line-clamp-3'}`}>
                     {r.risk?.plainTitle ?? r.titlu}
                   </span>
                   {r.risk ? (

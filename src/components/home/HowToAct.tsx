@@ -46,6 +46,9 @@ export default function HowToAct({ className = '', links = true, level = 2 }: { 
           <Link href="/camera?termen=deschis" className={`${btnSecondary} min-h-11 px-4 text-[15px]`}>
             Termenele Camerei
           </Link>
+          <Link href="/guvern" className={`${btnSecondary} min-h-11 px-4 text-[15px]`}>
+            Proiectele de la ministere
+          </Link>
         </div>
       )}
     </aside>

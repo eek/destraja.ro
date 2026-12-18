@@ -5,12 +5,15 @@ import { roDeadline } from '@/lib/guvern-shared';
 import { formatDateRo } from '@/lib/format';
 import { dayDiff } from '@/lib/cdep-text';
 import { trackAttrs } from '@/lib/analytics';
-import { btnPrimary } from '@/components/ui';
 import OpenUntil from '@/components/camera/OpenUntil';
 import LiveDeadline from '@/components/bills/LiveDeadline';
 
 const mailto = (to: string, subject: string, body: string) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 const host = (url: string) => new URL(url).host.replace(/^www\./, '');
+// Butonul deschis pe banda închisă. Nu pornim de la btnPrimary: culoarea textului lui (text-on-brand) vine în CSS după
+// text-band și ar câștiga, deci textul ar ieși deschis pe fond deschis.
+const bandBtn =
+  'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-on-band px-5 text-[15px] font-semibold text-band transition-opacity hover:opacity-90 sm:w-auto';
 
 /**
  * Consultarea publică de la minister: până când și unde trimiți propuneri (e-mailul ministerului, cu titlul proiectului
@@ -36,7 +39,7 @@ export default function GuvernConsultation({ p, proposal, builtOn }: { p: Guvern
   const closed = (
     <p className="mt-6 flex items-start gap-2 rounded-2xl border border-line bg-surface px-5 py-4 text-[15px] leading-7 text-body">
       <Megaphone className="mt-1 h-4 w-4 shrink-0 text-muted" aria-hidden />
-      Consultarea publică de la {p.institutie} s-a încheiat pe {formatDateRo(p.termen)}. Proiectul poate merge acum la Guvern.
+      Consultarea publică de la {p.institutie} s-a încheiat pe {formatDateRo(p.termen)}.
     </p>
   );
   if (days < 0) return closed;
@@ -58,10 +61,10 @@ export default function GuvernConsultation({ p, proposal, builtOn }: { p: Guvern
           <a
             href={mailto(p.email, subject, `${intro}1. ${outro}`)}
             {...trackAttrs('bill_action_email', { bill_id: p.slug, target: 'minister' })}
-            className={`${btnPrimary} min-h-12 bg-on-band px-5 text-[15px] text-band hover:bg-on-band`}
+            className={bandBtn}
           >
             <Mail className="h-4 w-4" aria-hidden />
-            Scrie la {p.email}
+            Scrie ministerului
           </a>
         ) : (
           <a
@@ -69,7 +72,7 @@ export default function GuvernConsultation({ p, proposal, builtOn }: { p: Guvern
             target="_blank"
             rel="noopener noreferrer"
             {...trackAttrs('official_source_open', { bill_id: p.slug, source: 'minister_page' })}
-            className={`${btnPrimary} min-h-12 bg-on-band px-5 text-[15px] text-band hover:bg-on-band`}
+            className={bandBtn}
           >
             Pagina proiectului pe {host(p.pagina)}
             <ExternalLink className="h-4 w-4" aria-hidden />
@@ -82,7 +85,7 @@ export default function GuvernConsultation({ p, proposal, builtOn }: { p: Guvern
       </div>
       {p.email && (
         <p className="mt-4 text-sm leading-6 text-on-band-muted">
-          Proiectul și documentele, pe{' '}
+          Adresa: <span className="select-all font-semibold break-all text-on-band">{p.email}</span>. Proiectul și documentele, pe{' '}
           <a
             href={p.pagina}
             target="_blank"

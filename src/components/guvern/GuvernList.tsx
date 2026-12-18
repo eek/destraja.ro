@@ -34,7 +34,7 @@ function OpenRow({ r, builtOn }: { r: GuvernRow; builtOn: string }) {
           <span className="inline-flex min-h-6 items-center rounded-full bg-sunken px-2.5 font-semibold text-muted">Neanalizat încă</span>
         )}
       </div>
-      <h3 className="mt-2 font-display text-[1.08rem] font-normal leading-snug text-ink sm:text-[1.15rem]">
+      <h3 className={`mt-2 font-display text-[1.08rem] font-normal leading-snug text-ink sm:text-[1.15rem] ${r.risk ? '' : 'line-clamp-3'}`}>
         <Link href={`/guvern/${r.slug}`} {...trackAttrs('bill_open', { bill_id: r.slug, source: 'guvern_list' })} className="decoration-line-strong decoration-1 underline-offset-4 hover:underline">
           {r.risk?.plainTitle ?? r.titlu}
         </Link>

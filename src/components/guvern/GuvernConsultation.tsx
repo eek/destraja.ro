@@ -1,7 +1,7 @@
 import { ExternalLink, Mail, Megaphone } from 'lucide-react';
 import type { GuvernProject } from '@/lib/guvern';
 import type { SenatFormKit } from '@/lib/types';
-import { roDeadline } from '@/lib/guvern-shared';
+import { officialTitle, roDeadline } from '@/lib/guvern-shared';
 import { formatDateRo } from '@/lib/format';
 import { dayDiff } from '@/lib/cdep-text';
 import { trackAttrs } from '@/lib/analytics';
@@ -23,7 +23,7 @@ const bandBtn =
 export default function GuvernConsultation({ p, proposal, builtOn }: { p: GuvernProject; proposal: SenatFormKit | null; builtOn: string }) {
   const days = dayDiff(p.termen, builtOn);
   const subject = `Propuneri: ${p.titlu}`;
-  const intro = `Bună ziua,\n\nVă transmit următoarele propuneri privind proiectul „${p.titlu}”, publicat pe site-ul ministerului pe ${formatDateRo(p.publicat)}:\n\n`;
+  const intro = `Bună ziua,\n\nVă transmit următoarele propuneri privind proiectul „${officialTitle(p.titlu)}”, publicat pe site-ul ministerului pe ${formatDateRo(p.publicat)}:\n\n`;
   const outro = '\n\nCu stimă,\n';
   const draft =
     proposal?.proposalContent &&
@@ -103,7 +103,7 @@ export default function GuvernConsultation({ p, proposal, builtOn }: { p: Guvern
         <details className="group mt-5 rounded-xl bg-on-band/10 px-4 py-3">
           <summary className="cursor-pointer text-[15px] font-semibold text-on-band">O propunere de la care poți porni</summary>
           <p className="mt-2 text-sm leading-6 text-on-band-muted">Scrisă de modelele care au citit proiectul. Citește-o și schimb-o cum crezi: pleacă în numele tău.</p>
-          <p className="mt-3 whitespace-pre-line text-[14.5px] leading-6 text-on-band">{draft}</p>
+          <p className="mt-3 max-w-[78ch] whitespace-pre-line text-[14.5px] leading-6 text-on-band">{draft}</p>
           <a
             href={mailto(p.email, subject, `${intro}${draft}${outro}`)}
             {...trackAttrs('bill_action_email', { bill_id: p.slug, target: 'minister_draft' })}

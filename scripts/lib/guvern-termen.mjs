@@ -39,7 +39,10 @@ export function addWorkdays(iso, n) {
 
 const KEYWORD = /(?<!\p{L})(propuner|sugesti|observa[țţt]ii|opinii|termen|cet[ăa][țţ]enii|persoanele\s+interesate)/giu;
 const DATE = /p[âa]n[ăa]\s+(?:la\s+data\s+de|[îi]n\s+data\s+de|pe|la)\s+(\d{1,2}[./]\d{1,2}[./]\d{4}|\d{1,2}\s+[a-zăâîșț]+\s+\d{4})/gi;
-const DAYS = [/(\d{1,2})\s+zile(\s+lucr[ăa]toare)?/gi, /a\s+(\d{1,2})-a\s+zi(\s+lucr[ăa]toare)?/gi];
+// „Cea de a 10-a zi de la data introducerii pe site” (MS): ziua publicării e prima, deci termenul e publicarea + 9 zile.
+// Dacă textul s-ar citi altfel (publicarea + 10), arătăm ziua mai devreme: cine trimite atunci nu trimite prea târziu.
+const ORDINAL = /a\s+(\d{1,2})-a\s+zi(\s+lucr[ăa]toare)?/gi;
+const DAYS = [/(\d{1,2})\s+zile(\s+lucr[ăa]toare)?/gi, ORDINAL];
 // Cât de departe în urmă căutăm începutul propoziției despre propuneri, de la numărul de zile sau de la dată.
 const BACK = 400;
 
@@ -72,7 +75,7 @@ export function deadlineRule(text) {
     for (const re of DAYS) {
       for (const m of s.matchAll(re)) {
         const start = ruleStart(s, m.index);
-        if (start !== -1) return { days: Number(m[1]), workdays: Boolean(m[2]), text: s.slice(start).trim().slice(0, 300) };
+        if (start !== -1) return { days: Number(m[1]), workdays: Boolean(m[2]), ...(re === ORDINAL && { ordinal: true }), text: s.slice(start).trim().slice(0, 300) };
       }
     }
   }
@@ -82,6 +85,9 @@ export function deadlineRule(text) {
 /** Ziua în care se închide consultarea, din data publicării și regula găsită (fără regulă: minimul legal de 10 zile). */
 export function deadline(published, rule) {
   if (rule?.date) return { termen: rule.date, termenRegula: rule.text };
-  if (rule?.days) return { termen: rule.workdays ? addWorkdays(published, rule.days) : addDays(published, rule.days), termenRegula: rule.text };
+  if (rule?.days) {
+    const n = rule.ordinal ? rule.days - 1 : rule.days;
+    return { termen: rule.workdays ? addWorkdays(published, n) : addDays(published, n), termenRegula: rule.text };
+  }
   return { termen: addDays(published, 10), termenRegula: 'nespecificat pe pagină; minimul legal de 10 zile (Legea nr. 52/2003, art. 7)', termenEstimat: true };
 }

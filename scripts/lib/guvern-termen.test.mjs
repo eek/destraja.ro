@@ -30,7 +30,11 @@ test('zile lucrătoare, a 10-a zi și o dată anume', () => {
 
   const ms = deadlineRule('Persoana de contact: X. Termenul limita pana la care se pot face propuneri este cea de a 10-a zi de la data introducerii pe site a textului proiectului.');
   assert.equal(ms.days, 10);
+  assert.equal(ms.ordinal, true);
   assert.match(ms.text, /^Termenul limita/);
+  // A 10-a zi, cu ziua publicării ca prima: publicat pe 16 decembrie, ultima zi e 25 decembrie.
+  assert.equal(deadline('2026-12-16', ms).termen, '2026-12-25');
+  assert.equal(deadline('2026-12-15', mmap2).termen, '2026-12-25');
 
   const dated = deadlineRule('Dezbatere publică. Propunerile se pot trimite până la data de 11 noiembrie 2026, la adresa de e-mail.');
   assert.equal(dated.date, '2026-11-11');

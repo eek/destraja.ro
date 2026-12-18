@@ -32,7 +32,7 @@ import { trackAttrs } from '@/lib/analytics';
 import { Container, PartyTag, RiskChip, btnPrimary, linkCls, panel } from '@/components/ui';
 import OtherChamberPage from '@/components/bills/OtherChamberPage';
 import { canonicalPath, nonCanonicalPair } from '@/lib/cross-chamber';
-import { RouteSteps, type RouteStep } from '@/components/bills/BillRoute';
+import { RouteBar, RouteSteps, type RouteStep } from '@/components/bills/BillRoute';
 import WhatYouCanDo from '@/components/camera/WhatYouCanDo';
 import { cameraAction } from '@/lib/camera-action';
 import BillVersions from '@/components/camera/BillVersions';
@@ -436,7 +436,15 @@ export default async function CameraBillPage({ params }: PageProps) {
         )}
 
         <div className={`mt-6 grid gap-6 ${happenings.length > 0 ? 'lg:grid-cols-2' : ''}`}>
-          <BillStatusCard status={status} readAt={bill.cititLa} builtOn={builtOn} still={still} slug={slug} route={route} />
+          <BillStatusCard
+            status={status}
+            readAt={bill.cititLa}
+            builtOn={builtOn}
+            still={still}
+            slug={slug}
+            bar={now >= 0 ? <RouteBar steps={steps} now={now} /> : null}
+            route={route}
+          />
           <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.numar} shown={3} />
         </div>
         {mo && <MoPublication law={mo.law} readOn={mo.readOn} />}

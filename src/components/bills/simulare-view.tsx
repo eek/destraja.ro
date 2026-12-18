@@ -257,7 +257,9 @@ export function ArticleBody({ a, src }: { a: ArticleView; src: Source }) {
   if (a.outcome === 'merged' && a.rows && !a.unchanged)
     return (
       <>
-        <p className="inline-block rounded-md bg-sunken px-2 py-0.5 text-xs font-semibold text-body">Legea, cu modificările din proiect puse la locul lor</p>
+        <p className="text-sm text-muted">
+          <span className={insCls}>Subliniat</span> = adăugat de proiect · <span className={delCls}>tăiat</span> = scos din legea în vigoare
+        </p>
         <ul className="space-y-1 text-sm leading-6 text-muted">
           {a.steps.map((st, i) => (
             <li key={i}>

@@ -6,7 +6,7 @@ import { getCdepBill } from '@/lib/cdep';
 import { countWord } from '@/lib/format';
 import { senatPdf } from '@/lib/bill-pdf';
 import { panel } from '@/components/ui';
-import { Article, delCls, insCls, kindOf, type Source } from './simulare-view';
+import { Article, kindOf, type Source } from './simulare-view';
 import SimArticleLazy from './SimArticleLazy';
 
 /**
@@ -88,14 +88,7 @@ export default async function BillSimulare({ slug, className = 'mt-12' }: { slug
       <h2 id="simulare-titlu" className="font-display text-2xl font-normal sm:text-3xl">
         Cum s-ar modifica legea
       </h2>
-      <p className="mt-2 max-w-[64ch] text-[15px] leading-7 text-muted">
-        În stânga, legea așa cum e în vigoare. În dreapta, aceeași lege cu modificările din proiect puse acolo unde spune proiectul,
-        cu cuvintele lui exacte. Legea se schimbă abia după ce proiectul e adoptat și publicat în Monitorul Oficial.
-      </p>
-      <p className="mt-3 text-sm text-muted">
-        <span className={insCls}>Subliniat</span> = adăugat de proiect · <span className={delCls}>tăiat</span> = scos din textul în vigoare
-      </p>
-      <div className="mt-5 space-y-6">
+      <div className="mt-4 space-y-6">
         {view.acts.map((act, i) => {
           const src: Source = { form: view.formLabel, pdf, date, readOn: dotted(act.readOn) };
           const head = act.articles.slice(0, LISTED);

@@ -13,5 +13,5 @@ export const SANS: string;
 export function esc(value: unknown): string;
 export function button(href: string, label: string): string;
 export function riskChip(level: RiskLevel, score?: number): string;
-export function emailLayout(p: { title: string; preheader: string; eyebrow: string; body: string; footer: string }): string;
+export function emailLayout(p: { title: string; preheader: string; eyebrow: string; body: string; footer: string; css?: string }): string;
 export function footerHtml(p: { reason: string; links?: [string, string][] }): string;

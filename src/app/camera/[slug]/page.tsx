@@ -173,18 +173,19 @@ export default async function CameraBillPage({ params }: PageProps) {
         { label: 'Depus', detail: [initiator, f.numarSenat ? `la Senat, cu nr. ${f.numarSenat}` : 'la Senat'].filter(Boolean).join(', ') },
         {
           label: 'Senatul',
+          short: 'Senat',
           detail: senateVote ? `prima cameră; l-a ${/respins/i.test(senateVote.actiune) ? 'respins' : 'adoptat'} pe ${formatDateRo(iso(senateVote.data))}` : 'prima cameră',
         },
-        { label: 'Comisiile Camerei', detail: committeeDetail },
-        { label: 'Plenul Camerei', detail: 'decide la final' },
-        { label: 'Promulgare', detail: 'și Monitorul Oficial' },
+        { label: 'Comisiile Camerei', short: 'Comisii', detail: committeeDetail },
+        { label: 'Plenul Camerei', short: 'Plen', detail: 'decide la final' },
+        { label: 'Promulgare', short: 'Promul\u00adgare', detail: 'și Monitorul Oficial' },
       ]
     : [
         { label: 'Depus', detail: [initiator, firstDate && `pe ${formatDateRo(iso(firstDate))}`].filter(Boolean).join(', ') || 'la Cameră' },
-        { label: 'Comisiile Camerei', detail: committeeDetail },
-        { label: 'Plenul Camerei', detail: 'prima cameră' },
-        { label: 'Senatul', detail: 'decide la final' },
-        { label: 'Promulgare', detail: 'și Monitorul Oficial' },
+        { label: 'Comisiile Camerei', short: 'Comisii', detail: committeeDetail },
+        { label: 'Plenul Camerei', short: 'Plen', detail: 'prima cameră' },
+        { label: 'Senatul', short: 'Senat', detail: 'decide la final' },
+        { label: 'Promulgare', short: 'Promul\u00adgare', detail: 'și Monitorul Oficial' },
       ];
   const committeesStep = senateFirst ? 2 : 1;
   const now = {

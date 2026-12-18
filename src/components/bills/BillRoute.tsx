@@ -8,7 +8,9 @@ import { StuckBand } from '@/components/camera/StuckNote';
 import Linked from '@/components/links/Linked';
 
 type State = 'done' | 'now' | 'next';
-export type RouteStep = { label: string; detail: string };
+// `short`: numele din bara de drum când cardul e îngust (pe telefon, șase pași au cam 50 px fiecare). Cratima moale
+// (\u00ad) lasă cuvântul lung să se rupă pe două rânduri, cu cratimă, doar dacă nu încape.
+export type RouteStep = { label: string; detail: string; short?: string };
 
 // „07-10-2026” (istoricul Senatului) → „2026-10-07”.
 const isoFromSenat = (d?: string) => (d ? d.split('-').reverse().join('-') : null);
@@ -42,11 +44,15 @@ export default function BillRoute({ bill, still = null, className = '' }: { bill
           ? `la Senat, pe ${formatDateRo(registered)}`
           : 'la Senat',
     },
-    { label: 'Consultare publică', detail: consultation },
-    { label: 'Comisiile Senatului', detail: 'avize și raport' },
-    { label: 'Votul Senatului', detail: 'prima cameră' },
-    { label: decisional, detail: bill.camera && !fromDeputies ? `${bill.camera.numar}: ${bill.camera.stadiu}` : 'decide la final' },
-    { label: 'Promulgare', detail: 'și Monitorul Oficial' },
+    { label: 'Consultare publică', short: 'Consul\u00adtare', detail: consultation },
+    { label: 'Comisiile Senatului', short: 'Comisii', detail: 'avize și raport' },
+    { label: 'Votul Senatului', short: 'Vot Senat', detail: 'prima cameră' },
+    {
+      label: decisional,
+      short: /camer/i.test(decisional) ? 'Camera' : 'Senat',
+      detail: bill.camera && !fromDeputies ? `${bill.camera.numar}: ${bill.camera.stadiu}` : 'decide la final',
+    },
+    { label: 'Promulgare', short: 'Promul\u00adgare', detail: 'și Monitorul Oficial' },
   ];
   const here =
     now === 1
@@ -163,22 +169,25 @@ export function RouteSteps({ steps, now, slug = null }: { steps: RouteStep[]; no
 export function RouteBar({ steps, now }: { steps: RouteStep[]; now: number }) {
   const state = (i: number): State => (i < now ? 'done' : i === now ? 'now' : 'next');
   return (
-    <ol className="mt-4 grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} aria-label="Drumul proiectului">
-      {steps.map((s, i) => (
-        <li key={s.label} className="relative flex flex-col items-center text-center" aria-current={state(i) === 'now' ? 'step' : undefined}>
-          {i > 0 && <span aria-hidden className={`absolute right-1/2 top-[7px] h-0.5 w-full ${i <= now ? 'bg-ink' : 'bg-line'}`} />}
-          <span
-            aria-hidden
-            className={`relative z-[1] h-4 w-4 rounded-full border-2 ${
-              state(i) === 'done' ? 'border-ink bg-ink' : state(i) === 'now' ? 'border-brand bg-surface ring-4 ring-brand/20' : 'border-line-strong bg-surface'
-            }`}
-          />
-          <span className={`mt-2 px-0.5 text-xs leading-4 ${state(i) === 'now' ? 'font-semibold text-ink' : state(i) === 'done' ? 'text-body' : 'text-muted'}`}>
-            {s.label}
-            <span className="sr-only">{state(i) === 'done' ? ' (trecut)' : state(i) === 'now' ? ' (etapa de acum)' : ' (urmează)'}</span>
-          </span>
-        </li>
-      ))}
-    </ol>
+    <div className="@container">
+      <ol className="mt-4 grid" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} aria-label="Drumul proiectului">
+        {steps.map((s, i) => (
+          <li key={s.label} className="relative flex flex-col items-center text-center" aria-current={state(i) === 'now' ? 'step' : undefined}>
+            {i > 0 && <span aria-hidden className={`absolute right-1/2 top-[7px] h-0.5 w-full ${i <= now ? 'bg-ink' : 'bg-line'}`} />}
+            <span
+              aria-hidden
+              className={`relative z-[1] h-4 w-4 rounded-full border-2 ${
+                state(i) === 'done' ? 'border-ink bg-ink' : state(i) === 'now' ? 'border-brand bg-surface ring-4 ring-brand/20' : 'border-line-strong bg-surface'
+              }`}
+            />
+            <span className={`mt-2 px-0.5 text-xs leading-4 ${state(i) === 'now' ? 'font-semibold text-ink' : state(i) === 'done' ? 'text-body' : 'text-muted'}`}>
+              <span className="@md:hidden">{s.short ?? s.label}</span>
+              <span className="hidden @md:inline">{s.label}</span>
+              <span className="sr-only">{state(i) === 'done' ? ' (trecut)' : state(i) === 'now' ? ' (etapa de acum)' : ' (urmează)'}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

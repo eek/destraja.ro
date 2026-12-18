@@ -63,8 +63,8 @@ export default function BillStatusCard({
       {status.deadlines.length > 0 && (
         <ul className="mt-3 grid gap-1.5 border-t border-line pt-3">
           {status.deadlines.map((d) => (
-            <li key={d.label} className="flex flex-wrap items-baseline gap-x-2 text-[15px] leading-6">
-              <CalendarClock className="h-4 w-4 shrink-0 translate-y-0.5 text-muted" aria-hidden />
+            <li key={d.label} className="flex flex-wrap items-baseline gap-x-1 text-[15px] leading-6">
+              <CalendarClock className="mr-1 h-4 w-4 shrink-0 translate-y-0.5 text-muted" aria-hidden />
               <span className="text-body">
                 {d.label.replace(/^Termen pentru /, '').replace(/^./, (c) => c.toUpperCase())}:{' '}
                 <span className="font-semibold text-ink">{shortDateRo(d.date)}</span>
@@ -107,7 +107,7 @@ export default function BillStatusCard({
       )}
       <p className="mt-2 text-xs leading-5 text-muted">
         {status.deadlines.some((d) => d.kind === 'procedural') && 'Termene de procedură. '}
-        {!still && `Din fișa Camerei, citită pe ${shortDateRo(readAt)}.`}
+        {!still && `Din fișa Camerei, citită pe ${shortDateRo(readAt).replace(/\.?$/, '.')}`}
       </p>
     </section>
   );

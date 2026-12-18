@@ -87,6 +87,10 @@ Vizitatorii aleg un nivel (`all`, `yellow`, `red`) și confirmă adresa din e-ma
 
 `npm run straja:digest` scrie previzualizarea în `ops/digest/`. Cu `--send` o trimite prin Worker (`POST /api/digest`, cu `DIGEST_TOKEN`) și actualizează `data/digests/state.json`. Adresele nu ajung pe calculatorul care rulează scriptul.
 
+Fiecare proiect apare într-un card (`email/alert-bill.mjs`, datele din `scripts/lib/alert-facts.mjs`): scorul și bara cu cele trei modele, pe cine atinge, „ce e bine și ce strică” (doar dacă lista e la zi), avizele negative din cronologia Senatului, greșelile din text confirmate pe PDF (`data/trimiteri.json`), urgența, presa, legătura spre „Cum s-ar modifica legea”, zilele rămase și butoanele „Trimite o obiecție” / „Vezi proiectul”. Card întreg primesc doar proiectele cu risc moderat sau ridicat (întâi termenele care se închid, până la 3, apoi cele mai riscante proiecte noi, până la 5); restul stau pe câte un rând. Un termen care se închide spune din ce ediție știi de proiect (câmpul `sent` din `state.json`; pentru evidențele mai vechi, din stările salvate în git).
+
+- `--stare=<fișier>` reface o ediție trecută, doar ca previzualizare: `git show <commit>:data/digests/state.json > stare.json`, apoi `node scripts/straja-digest.mjs --day=<ziua> --stare=stare.json`.
+
 - `.cache/email-paused-until` cu o dată `AAAA-LL-ZZ` oprește trimiterea până în ziua aceea inclusiv.
 - După mai mult de 7 zile fără nicio ediție, `--send` cere `--anunt=<nume>` (anunț în `email/anunturi/<nume>.md`), `--tot` sau `--de-azi`. În rularea zilnică anunțul se alege scriind numele lui în `.cache/digest-anunt`.
 - O ediție oprită pe drum rămâne în `data/digests/pending.json` și se reia la rularea următoare, doar către abonații care n-au primit-o.

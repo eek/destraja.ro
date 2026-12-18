@@ -5,10 +5,10 @@
   "pre_fix_tp": 45,
   "pre_fix_fp": 1,
   "pre_fix_precision": 0.9783,
-  "total_audited": 94,
-  "tp": 93,
-  "fp": 1,
-  "precision": 0.9894,
+  "total_audited": 102,
+  "tp": 100,
+  "fp": 2,
+  "precision": 0.9804,
   "fixed_false_positives": [
     {
       "conflict_kind": "concurrent_unit_modification",
@@ -3204,6 +3204,244 @@
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-17",
       "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0095",
+      "natural_key": "concurrent_insert_collision|lege-217-2003|art-38/alin-7|b522-2026,b736-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-217-2003",
+      "target_cite": "Legea nr. 217/2003",
+      "target_unit_id": "art-38/alin-7",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b522-2026",
+          "bill_id": "B522/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-8",
+          "pdf_file": "forma_initiatorului_26L621FG.PDF",
+          "pdf_page": "2",
+          "summary": "Obligă instanța ca, la dispunerea măsurilor de la alin. (1) lit. e) sau f), să aducă la cunoștința persoanelor protejate avantajele monitorizării electronice și necesitatea purtării dispozitivului, consemnând poziția lor expresă."
+        },
+        {
+          "slug": "b736-2026",
+          "bill_id": "B736/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_initiatorului_26b736FG.PDF",
+          "pdf_page": "2",
+          "summary": "Prevede că, în cazul agresorului multiplu, instanța dispune prin aceeași hotărâre informarea victimei, prin poliție, cu privire la istoricul de violență al acestuia."
+        }
+      ],
+      "note": "Sub același număr nou, un proiect reglementează informarea asupra monitorizării electronice (B522/2026), iar celălalt informarea victimei despre istoricul de violență al agresorului multiplu (B736/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-18",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0096",
+      "natural_key": "concurrent_repeal_vs_modify|cod-fiscal-2015|art-155/alin-1/lit-e|plx-351-2024,plx-358-2023",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-155/alin-1/lit-e",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-351-2024",
+          "bill_id": "Pl-x 351/2024",
+          "op": "modifica",
+          "unit_id": "art-i/pct-5",
+          "pdf_file": "forma_initiatorului_pl398.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 155 alin. (1) lit. e) pentru a excepta bunurile pentru care proprietarii persoane fizice plătesc impozit de 5% conform art. 64 alin. (3)."
+        },
+        {
+          "slug": "plx-358-2023",
+          "bill_id": "Pl-x 358/2023",
+          "op": "abroga",
+          "unit_id": "art-i/pct-34",
+          "pdf_file": "forma_initiatorului_pl400.pdf",
+          "pdf_page": "7",
+          "summary": "Abrogă art. 155 alin. (1) lit. e), împreună cu lit. g), eliminând aceste venituri din lista celor supuse contribuției de sănătate."
+        }
+      ],
+      "note": "Un proiect păstrează litera e) cu o excepție pentru bunurile impozitate cu 5% (Pl-x 351/2024), în timp ce celălalt o abrogă integral (Pl-x 358/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-18",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0097",
+      "natural_key": "concurrent_repeal_vs_modify|cod-fiscal-2015|art-22|plx-282-2026,plx-34-2025",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-22",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-282-2026",
+          "bill_id": "Pl-x 282/2026",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_pl301.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică și completează art. 22 pentru a extinde categoriile de active eligibile, a aplica automat scutirea pe profitul reinvestit și a introduce reguli adaptate pentru IMM-uri."
+        },
+        {
+          "slug": "plx-34-2025",
+          "bill_id": "Pl-x 34/2025",
+          "op": "abroga",
+          "unit_id": "art-i/pct-6",
+          "pdf_file": "forma_initiatorului_pl793.pdf",
+          "pdf_page": "1",
+          "summary": "Abrogă art. 22 (alături de art. 23-24, 31 și 43) în cadrul trecerii la impozitarea profitului distribuit."
+        }
+      ],
+      "note": "Un proiect extinde și detaliază scutirea de impozit pentru profitul reinvestit de la art. 22 (Pl-x 282/2026), iar celălalt abrogă complet acest articol (Pl-x 34/2025).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-18",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0098",
+      "natural_key": "concurrent_repeal_vs_modify|cod-fiscal-2015|art-28|plx-178-2024,plx-421-2026",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-28",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-178-2024",
+          "bill_id": "Pl-x 178/2024",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl188.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 28 alin. (14) din Codul fiscal pentru a stabili un plafon de deductibilitate a amortizării de 2.500 lei/lună pentru vehiculele de persoane acționate electric."
+        },
+        {
+          "slug": "plx-421-2026",
+          "bill_id": "Pl-x 421/2026",
+          "op": "abroga",
+          "unit_id": "art-i/pct-5",
+          "pdf_file": "forma_initiatorului_pl461.pdf",
+          "pdf_page": "1",
+          "summary": "Abrogă integral art. 28 din Codul fiscal privind amortizarea fiscală, în favoarea deducerii integrale a investițiilor în mijloace fixe."
+        }
+      ],
+      "note": "Un proiect păstrează art. 28 și ridică plafonul de amortizare pentru vehiculele electrice (Pl-x 178/2024), în timp ce celălalt elimină complet articolul (Pl-x 421/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-18",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0100",
+      "natural_key": "concurrent_repeal_vs_modify|cod-fiscal-2015|art-68/alin-5/lit-h|plx-260-2024,plx-381-2022",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-68/alin-5/lit-h",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-260-2024",
+          "bill_id": "Pl-x 260/2024",
+          "op": "abroga",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl300.pdf",
+          "pdf_page": "1",
+          "summary": "Abrogă art. 68 alin. (5) lit. h) din Codul fiscal."
+        },
+        {
+          "slug": "plx-381-2022",
+          "bill_id": "PL-x 381/2022",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_senat_se458.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 68 alin. (5) lit. h) din Codul fiscal pentru a include, pe lângă asigurările voluntare de sănătate și abonamentele medicale, și pachetele mixte de servicii medicale și sportive, în limita a 400 euro anual pe persoană."
+        }
+      ],
+      "note": "Primul proiect elimină complet această prevedere (Pl-x 260/2024), pe când al doilea o menține și o extinde la abonamentele mixte de servicii medicale și sportive (PL-x 381/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-18",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0101",
+      "natural_key": "concurrent_repeal_vs_modify|cod-fiscal-2015|art-77/alin-3|plx-289-2023,plx-401-2022",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-77/alin-3",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-289-2023",
+          "bill_id": "Pl-x 289/2023",
+          "op": "abroga",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl315.pdf",
+          "pdf_page": "1",
+          "summary": "Abrogă art. 77 alin. (3) din Codul fiscal."
+        },
+        {
+          "slug": "plx-401-2022",
+          "bill_id": "PL-x 401/2022",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_senat_se485.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 77 alin. (3) din Codul fiscal, stabilind că venitul lunar al persoanei în întreținere nu poate depăși salariul de bază minim brut garantat în plată."
+        }
+      ],
+      "note": "Un proiect abrogă acest alineat (Pl-x 289/2023), iar celălalt îl menține cu plafonul de venit legat de salariul minim brut (PL-x 401/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-18",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0102",
+      "natural_key": "concurrent_repeal_vs_modify|lege-208-2015|anexa-1|b686-2026,plx-771-2022",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "lege-208-2015",
+      "target_cite": "Legea nr. 208/2015",
+      "target_unit_id": "anexa-1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b686-2026",
+          "bill_id": "B686/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_26b686FG.PDF",
+          "pdf_page": "2",
+          "summary": "Modifică anexa nr. 1 și introduce un nou tabel cu denumirea, numerotarea și numărul de mandate de senatori și deputați pentru cele 43 de circumscripții electorale."
+        },
+        {
+          "slug": "plx-771-2022",
+          "bill_id": "Pl-x 771/2022",
+          "op": "abroga",
+          "unit_id": "art-unic/pct-4",
+          "pdf_file": "forma_initiatorului_pl946.pdf",
+          "pdf_page": "1",
+          "summary": "Abrogă integral anexa nr. 1 din Legea nr. 208/2015, stabilirea și actualizarea mandatelor pe circumscripții urmând să revină Autorității Electorale Permanente."
+        }
+      ],
+      "note": "Un proiect actualizează tabelul mandatelor pe circumscripții din anexa nr. 1 (B686/2026), în timp ce celălalt elimină complet această anexă din lege (Pl-x 771/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-18",
+      "method": "gemini_vision_pdf_pages"
     }
   ],
   "rejected": [
@@ -3221,6 +3459,22 @@
       "reason": "Proiectele vizează puncte diferite din art. 142 lit. aa^1) al Legii nr. 227/2015: Pl-x 377/2025 modifică pct. 8, iar Pl-x 441/2025 abrogă pct. 9, fără ca vreunul să abroge întregul art. 142.",
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-17",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0099",
+      "natural_key": "concurrent_repeal_vs_modify|cod-fiscal-2015|art-456/alin-2|plx-380-2023,plx-456-2021",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "cod-fiscal-2015",
+      "target_unit_id": "art-456/alin-2",
+      "bills": [
+        "plx-380-2023",
+        "plx-456-2021"
+      ],
+      "verdict": "FP",
+      "reason": "Pl-x 380/2023 nu abrogă întregul art. 456 alin. (2), ci doar litera h^1), în timp ce Pl-x 456/2021 completează același alineat prin introducerea unei alte litere, litera t); proiectele vizează subdiviziuni diferite.",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-18",
       "method": "gemini_vision_pdf_pages"
     }
   ]

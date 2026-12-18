@@ -2,90 +2,79 @@
   "slug": "plx-589-2025",
   "billId": "Pl-x 589/2025",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-12-02T16:21:38.949Z",
-  "inputHash": "dadd38abd8ff",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-18T09:08:50.383Z",
+  "inputHash": "3f3810875de4",
   "riskScore": 3.7,
   "input": {
     "textChars": 2505,
     "memoChars": 8935,
     "baseline": {
       "file": "data/baseline/plx-589-2025.json",
-      "key": "42aa6cbb762d2d88",
+      "key": "eb0c3b05a11a078d",
       "articlesShown": 0,
       "truncated": false
     }
   },
-  "summary": "Proiectul oferă acces gratuit și informare, dar are probleme de finanțare, prioritizare și aplicare care cer corectarea mai multor prevederi.",
+  "summary": "Un scop preventiv bun, dar redactat confuz, fără sursă reală de finanțare și cu suprapuneri între Ministerul Sănătății și CNAS.",
   "good": [
     {
-      "text": "Consacră expres accesul anual gratuit al tuturor asiguraților la analiza vitaminei D, în cadrul controalelor preventive, reducând bariera costului pentru pacient.",
-      "article": "art. unic pct. 1, art. 25¹ alin. (1); pct. 2, art. 224¹",
-      "quote": "fiind disponibilă anual, gratuit, pentru toate persoanele asigurate în sistemul public de sănătate, indiferent de vârstă",
-      "weight": 3
-    },
-    {
-      "text": "Obligă Ministerul Sănătății și DSP-urile să organizeze anual informarea populației despre prevenirea deficitului de vitamina D, oferind educației medicale continuitate și un responsabil clar.",
-      "article": "art. unic pct. 1, art. 25¹ alin. (2)",
-      "quote": "organizează anual campanii de informare și educație medicală privind importanța menținerii unui nivel optim de vitamina D și modalitățile de prevenire a deficitului",
+      "text": "Toți asigurații, indiferent de vârstă, primesc anual și gratuit analiza de vitamina D prin medicul de familie și unitățile în contract cu CNAS, ceea ce ajută la depistarea timpurie a deficitului fără costuri pentru pacienți.",
+      "article": "art. unic pct. 1 (art. 25¹ alin. 1) și pct. 2 (art. 224¹)",
+      "quote": "Determinarea nivelului vitaminei D se include în pachetul paraclinic uzual de analize medicale, fiind disponibilă anual, gratuit, pentru toate persoanele asigurate în sistemul public de sănătate, indiferent de vârstă",
       "weight": 2
     },
     {
-      "text": "Derulează programul prin medicii de familie și furnizorii contractați, oferind asiguraților un traseu de acces prin rețeaua medicală existentă.",
-      "article": "art. unic pct. 1, art. 25¹ alin. (1); pct. 2, art. 224¹",
-      "quote": "derulat prin medicii de familie și unitățile sanitare aflate în relație contractuală cu Casa Națională de Asigurări de Sănătate",
-      "weight": 2
+      "text": "Ministerul Sănătății, prin direcțiile de sănătate publică, trebuie să organizeze anual campanii de informare și educație medicală pentru prevenirea deficitului de vitamina D.",
+      "article": "art. unic pct. 1 (art. 25¹ alin. 2)",
+      "quote": "Ministerul Sănătății, prin direcțiile de sănătate publică, organizează anual campanii de informare și educație medicală privind importanța menținerii unui nivel optim de vitamina D și modalitățile de prevenire a deficitului.",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Finanțarea „din bugetul Ministerului Sănătății, prin” FNUASS nu explică transferurile sau împărțirea cheltuielilor. Programul și decontarea aceleiași analize pot genera blocaje și responsabilități neclare.",
-      "article": "art. unic pct. 1, art. 25¹ alin. (1) și (3); pct. 2, art. 224¹",
-      "quote": "Finanțarea programului prevăzut la alin. (1) se asigură din bugetul Ministerului Sănătății, prin Fondul Național Unic de Asigurări Sociale de Sănătate",
-      "weight": 3
-    },
-    {
-      "text": "Estimarea de 100 milioane lei acoperă inițial doar 2 milioane de persoane, nu întregul drept anual și campaniile. Fără bani suplimentari identificați, aplicarea poate restrânge finanțarea altor servicii.",
-      "article": "art. unic pct. 1, art. 25¹ alin. (2) și (3); pct. 2, art. 224¹",
-      "quote": "precum și din alte surse legal constituite, inclusiv fonduri externe nerambursabile.",
-      "weight": 3
-    },
-    {
-      "text": "Dreptul anual nu are criterii medicale sau priorități explicite. Fondurile și locurile disponibile pot fi consumate de testări fără utilitate clară înainte să ajungă la persoanele cu risc ridicat.",
-      "article": "art. unic pct. 1, art. 25¹ alin. (1); pct. 2, art. 224¹",
-      "quote": "pentru toate persoanele asigurate în sistemul public de sănătate, indiferent de vârstă, în cadrul controalelor preventive",
-      "weight": 3
-    },
-    {
-      "text": "Dispozițiile finale sunt plasate în articolul de completare, iar citatul art. 224¹ nu este închis înaintea lor; devine neclar ce se introduce în Legea nr. 95/2006 și ce privește doar noua lege.",
-      "article": "art. unic pct. 2 și 3",
-      "quote": "3. Dispoziții finale\n\n(1) Prezenta lege intră în vigoare la 30 de zile de la publicarea în Monitorul Oficial.",
+      "text": "Pacienții riscă tăieri la alte analize decontate, fiindcă analiza devine gratuită anual pentru toți asigurații fără recomandare medicală ori criterii de risc, iar inițiatorii nu alocă bani noi și subestimează costul real.",
+      "article": "art. unic pct. 1 (art. 25¹ alin. 3) și pct. 2 (art. 224¹)",
+      "quote": "Determinarea nivelului vitaminei D se include în pachetul paraclinic uzual de analize medicale, fiind disponibilă anual, gratuit, pentru toate persoanele asigurate în sistemul public de sănătate, indiferent de vârstă",
       "weight": 2
     },
     {
-      "text": "Legea intră în vigoare înaintea termenului pentru aprobarea normelor, lăsând până la 90 de zile în care dreptul există, dar procedura specială de aplicare poate lipsi.",
+      "text": "Banii și responsabilitatea sunt încurcate între două instituții: legea face simultan un program al Ministerului Sănătății și o analiză CNAS, finanțate confuz «din bugetul Ministerului Sănătății, prin FNUASS», bugete distincte.",
+      "article": "art. unic pct. 1 (art. 25¹ alin. 1 și 3) și pct. 2 (art. 224¹)",
+      "quote": "Finanțarea programului prevăzut la alin. (1) se asigură din bugetul Ministerului Sănătății, prin Fondul Național Unic de Asigurări Sociale de Sănătate, precum și din alte surse legal constituite",
+      "weight": 2
+    },
+    {
+      "text": "Persoanele neasigurate rămân fără acces la analiză, iar grupurile vulnerabile (copii, gravide, vârstnici, bolnavi cronici) și tipul exact de test (25(OH)D) lipsesc din lege, deși sunt promise în expunerea de motive.",
+      "article": "art. unic pct. 1 (art. 25¹ alin. 1) și pct. 2 (art. 224¹)",
+      "quote": "Se instituie Programul național de dozare anuală gratuită a vitaminei D, coordonat de Ministerul Sănătății, derulat prin medicii de familie și unitățile sanitare aflate în relație contractuală cu Casa Națională de Asigurări de Sănătate, destinat tuturor persoanelor asigurate",
+      "weight": 2
+    },
+    {
+      "text": "Legea introduce noțiunea neclară «pachetul paraclinic uzual de analize medicale» și fixează rigid o singură analiză în legea de bază, în loc să o lase în mecanismul obișnuit al contractului-cadru aprobat de Guvern.",
+      "article": "art. unic pct. 2 (art. 224¹)",
+      "quote": "Determinarea nivelului vitaminei D se include în pachetul paraclinic uzual de analize medicale, fiind disponibilă anual, gratuit, pentru toate persoanele asigurate",
+      "weight": 1
+    },
+    {
+      "text": "Asigurații nu vor putea folosi dreptul timp de până la 3 luni după intrarea în vigoare: legea se aplică la 30 de zile, dar Guvernul are 90 de zile după aceea pentru a aproba normele de aplicare.",
       "article": "art. unic pct. 3 alin. (1) și (2)",
-      "quote": "în termen de 90 de zile de la intrarea în vigoare a prezentei legi.",
-      "weight": 2
+      "quote": "elaborează normele metodologice de aplicare a prezentului program, care se aprobă prin hotărâre a Guvernului, în termen de 90 de zile de la intrarea în vigoare a prezentei legi.",
+      "weight": 1
     },
     {
-      "text": "Programul nu include persoanele neasigurate, deși motivarea promite acces în limita fondurilor. Acestea nu primesc prin proiect o cale de testare gratuită, inclusiv când sunt vulnerabile.",
-      "article": "art. unic pct. 1, art. 25¹ alin. (1); pct. 2, art. 224¹",
-      "quote": "destinat tuturor persoanelor asigurate în sistemul public de sănătate.",
-      "weight": 2
-    },
-    {
-      "text": "Nu precizează parametrul de laborator, precum 25(OH)D, și nu explică legătura „pachetului paraclinic uzual” cu pachetul de bază; serviciul concret decontat rămâne insuficient delimitat.",
-      "article": "art. unic pct. 2, art. 224¹",
-      "quote": "Determinarea nivelului vitaminei D se include în pachetul paraclinic uzual de analize medicale",
-      "weight": 2
+      "text": "Redactare defectuoasă: «Dispoziții finale» apare greșit ca pct. 3 al Articolului unic în loc de un Art. II separat, iar ghilimelele art. 224¹ nu sunt închise, încorporând dispozițiile finale în corpul Legii nr. 95/2006.",
+      "article": "art. unic pct. 2 și pct. 3",
+      "quote": "Prezenta lege intră în vigoare la 30 de zile de la publicarea în Monitorul Oficial.",
+      "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 10,
-    "verified": 10,
+    "checked": 8,
+    "verified": 8,
     "lawChecked": 0,
     "lawVerified": 0
   }

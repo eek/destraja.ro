@@ -1,0 +1,141 @@
+{
+  "slug": "plx-24-2025",
+  "billId": "PL-x 24/2025",
+  "updatedAt": "2026-12-18T08:21:43.798Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L646FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Părinții cu doi sau mai mulți copii la școală, care lucrează part-time, plătesc contribuția la pensie doar pe salariul real",
+      "summaryTlDr": "Măsură favorabilă: părinții cu cel puțin doi copii școlari, angajați part-time, nu mai sunt taxați la pensie ca și cum ar câștiga salariul minim întreg. Riscurile sunt mici: termeni vagi, copiii sub vârsta școlară lăsați pe dinafară, nicio estimare a costului pentru buget și o pensie viitoare mai mică pentru cei care folosesc excepția.",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": null
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/20/4/se785.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Contribuții reduse pentru angajarea părinților cu cel puțin doi copii",
+      "summaryTlDr": "Proiectul reduce costul angajării părinților și tutorilor eligibili, fără să le garanteze un salariu net mai mare: diferența de contribuție eliminată este suportată acum de angajator. Măsura este favorabilă, dar condiția înscrierii copiilor în învățământ exclude unele familii cu copii foarte mici, iar calendarul aplicării trebuie corectat.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a păstrat neschimbat fondul: scutirea de CAS minim pentru părinții cu cel puțin doi copii școlari",
+      "summary": "Acum, față de inițial, s-au schimbat doar antetul, formula de adoptare, scrierea alineatului (5⁸) și mențiunea „Partea I” a Monitorului Oficial. Regulile pentru părinți, angajatori și ordinul ministrului au rămas aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "CAS pe salariul real reduce contribuția la pensie și, în timp, pensia",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Părinții cu copii foarte mici, neînscriși la creșă sau grădiniță, sunt excluși",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Părinții cu un singur copil nu beneficiază de facilitate",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Părinții ai căror copii sub 18 ani au abandonat școala sunt excluși",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Sintagma „aflați în întreținere” nu este definită (separare, custodie, venituri proprii)",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Salariatul nu primește automat în salariul net economia făcută de angajator",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Excepția nu este limitată expres la contractele cu timp parțial",
+            "major": false,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Ordinul ministrului finanțelor nu are termen de emitere; aplicarea poate fi blocată",
+            "major": false,
+            "article": "art. I pct. 2"
+          },
+          {
+            "text": "Lipsesc reguli clare privind dovada întreținerii, înscrierii și actualizarea situației",
+            "major": false,
+            "article": "art. I pct. 2"
+          }
+        ],
+        "good": [
+          {
+            "text": "Părinții part-time cu cel puțin doi copii școlari plătesc CAS pe salariul real",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Angajatorii nu mai suportă diferența de CAS până la salariul minim",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Facilitatea acoperă și părinții adoptivi și tutorii legali",
+            "major": true,
+            "article": "art. I pct. 1"
+          },
+          {
+            "text": "Intrare în vigoare clară: luna următoare publicării în Monitorul Oficial",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 6,
+        "removed": 3,
+        "same": 0.45
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "5a0eeaffed2b24c2",
+        "b": "29efbdd29c3fe321",
+        "findings": "07bf1d9b142357d5",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-18T08:21:43.798Z"
+    }
+  ]
+}

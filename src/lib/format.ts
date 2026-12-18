@@ -35,9 +35,13 @@ export function addDays(iso: string, n: number) {
   return new Date(Date.UTC(y, m - 1, d) + n * DAY_MS).toISOString().slice(0, 10);
 }
 
-function parseDeadline(ddmmyyyy: string) {
-  const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(ddmmyyyy);
-  return m ? Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : NaN;
+// Termenele vin în două forme: „21-12-2026” (Senatul) și „2026-12-21” (fișa Camerei). Până pe 18 decembrie 2026 a doua
+// nu se citea și dădea 0 zile, deci „azi” la toate termenele Camerei după încărcarea paginii.
+function parseDeadline(date: string) {
+  const ro = /^(\d{2})-(\d{2})-(\d{4})$/.exec(date);
+  if (ro) return Date.UTC(Number(ro[3]), Number(ro[2]) - 1, Number(ro[1]));
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  return iso ? Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])) : NaN;
 }
 
 /** Zile calendaristice până la termen: 0 = azi e ultima zi, negativ = consultare încheiată. */

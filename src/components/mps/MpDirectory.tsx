@@ -6,7 +6,7 @@ import { ArrowDown, ArrowUp, ChevronDown, ChevronsUpDown, Mail, Search, X } from
 import type { RiskLevel } from '@/lib/types';
 import { PARTY_ORDER, partyFullName } from '@/lib/site';
 import { RISK, levelFromScore } from '@/lib/risk';
-import { countWord, fmt, initialRows, normalize, slugify } from '@/lib/format';
+import { countWord, fmt, initialRows, normalize } from '@/lib/format';
 import type { MpStat } from '@/lib/stats';
 import { EmptyState, PartyTag, RiskDot, btnSecondary, inputCls, segCls } from '@/components/ui';
 import type { ReactNode } from 'react';
@@ -28,7 +28,7 @@ const roleLabel = (role: string) => (role === 'senator' ? 'Senator' : role === '
 
 /**
  * Locul fiecărui parlamentar în funcție, de pe fișa lui de la cdep.ro sau senat.ro (data/mp-contacts.json), după slugul
- * numelui: circumscripția (județul, Bucureștiul sau Diaspora) ori, la deputații minorităților naționale, organizația lor.
+ * paginii: circumscripția (județul, Bucureștiul sau Diaspora) ori, la deputații minorităților naționale, organizația lor.
  */
 export type Seat = { county: string | null; national: string | null };
 /** Valoarea filtrului pentru deputații minorităților: nu reprezintă un județ, ci o minoritate din toată țara. */
@@ -36,7 +36,7 @@ const NATIONAL = 'minoritati';
 const countyLabel = (c: string) => (c === 'Diaspora' ? 'Diaspora (românii din străinătate)' : c);
 
 // Statisticile vin calculate de pe server (Senat + Cameră), ca semnăturile tuturor proiectelor să nu ajungă în browser.
-// levels: nivelul de risc al fiecărui proiect, după id. withEmail: parlamentarii cu e-mail pe fișa oficială.
+// levels: nivelul de risc al fiecărui proiect, după id. withEmail: parlamentarii (slugul) cu e-mail pe fișa oficială.
 export default function MpDirectory({
   mpStats,
   levels,
@@ -48,8 +48,7 @@ export default function MpDirectory({
   withEmail?: string[];
   seats?: Record<string, Seat>;
 }) {
-  // După slug: Senatul scrie „Ştefăniţă” cu sedilă, Camera „Ștefăniță” cu virgulă; e același om.
-  const emailSet = useMemo(() => new Set(withEmail.map(slugify)), [withEmail]);
+  const emailSet = useMemo(() => new Set(withEmail), [withEmail]);
 
   const parties = useMemo(() => {
     const n = new Map<string, number>();
@@ -64,7 +63,7 @@ export default function MpDirectory({
     [seats],
   );
   const hasNational = useMemo(() => Object.values(seats).some((x) => x.national), [seats]);
-  const seatOf = (m: MpStat) => seats[slugify(m.name)];
+  const seatOf = (m: MpStat) => seats[m.slug];
 
   const [county, setCounty] = useState('');
   // ?judet=Cluj (sau ?judet=minoritati) deschide direct județul; alegerea se ține în adresă, ca să poată fi trimisă.
@@ -120,7 +119,7 @@ export default function MpDirectory({
   const seated = useMemo(() => {
     if (!county) return null;
     const here = Object.entries(seats).filter(([, x]) => (county === NATIONAL ? x.national : x.county === county));
-    const listed = new Set(mpStats.filter(inCounty).map((m) => slugify(m.name)));
+    const listed = new Set(mpStats.filter(inCounty).map((m) => m.slug));
     return { total: here.length, listed: here.filter(([slug]) => listed.has(slug)).length };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [county, seats, mpStats]);
@@ -276,7 +275,7 @@ export default function MpDirectory({
                           {seatOf(m)?.county && ` · ${seatOf(m)!.county}`}
                           {seatOf(m)?.national && ` · ${seatOf(m)!.national}`}
                         </span>
-                        {emailSet.has(slugify(m.name)) && (
+                        {emailSet.has(m.slug) && (
                           <span title="Are un e-mail oficial publicat" className="inline-flex items-center text-muted">
                             <Mail className="h-3.5 w-3.5" aria-hidden />
                             <span className="sr-only">are un e-mail oficial publicat</span>

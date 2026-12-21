@@ -1,7 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { getAllBillsLite } from '@/lib/bills';
-import { getCdepSigned } from '@/lib/cdep';
-import { computeMpStats } from '@/lib/stats';
+import { getMpStats } from '@/lib/mp-pages';
 import { Frame, OG, OG_SIZE, logoSrc, ogFonts } from '@/og/og';
 
 export const dynamic = 'force-static';
@@ -11,7 +9,7 @@ export const contentType = 'image/png';
 
 export default async function Image() {
   const [mps, fonts, logo] = await Promise.all([
-    Promise.all([getAllBillsLite(), getCdepSigned()]).then(([bills, chamber]) => computeMpStats([...bills, ...chamber])),
+    getMpStats(),
     ogFonts(),
     logoSrc(),
   ]);

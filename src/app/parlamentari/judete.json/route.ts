@@ -1,5 +1,4 @@
-import { getMpContacts } from '@/lib/mp-contacts';
-import { slugify } from '@/lib/format';
+import { getMpSeats } from '@/lib/mp-contacts';
 
 // Circumscripția fiecărui parlamentar în funcție, după slugul paginii lui: județul (sau București, Diaspora) ori
 // „minoritati” la deputații minorităților naționale. Citit în browser de filtrul „Județul” din listele nominale ale
@@ -7,12 +6,6 @@ import { slugify } from '@/lib/format';
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const contacts = await getMpContacts();
-  const seats: Record<string, string> = {};
-  for (const [name, c] of Object.entries(contacts)) {
-    if (!c.matched) continue;
-    const seat = c.constituency?.name ?? (c.constituency?.national ? 'minoritati' : null);
-    if (seat) seats[slugify(name)] = seat;
-  }
-  return Response.json(seats);
+  const seats = Object.entries(await getMpSeats()).map(([slug, s]) => [slug, s.county ?? 'minoritati']);
+  return Response.json(Object.fromEntries(seats));
 }

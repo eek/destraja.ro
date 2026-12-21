@@ -1,7 +1,5 @@
 import { ogImage } from '@/og/cache';
-import { getAllBillsLite } from '@/lib/bills';
-import { getCdepSigned } from '@/lib/cdep';
-import { computeMpStats, type MpStat } from '@/lib/stats';
+import { getMpStats } from '@/lib/mp-pages';
 import { getSignedByMp } from '@/lib/signed';
 import { levelFromScore } from '@/lib/risk';
 import { partyFullName } from '@/lib/site';
@@ -13,12 +11,8 @@ export const size = OG_SIZE;
 export const contentType = 'image/png';
 export const alt = 'Pagina parlamentarului pe destrajă.ro: ce proiecte de lege a semnat și cât de riscante sunt cele analizate';
 
-// O singură listă pe build pentru toate cele ~470 de imagini (la fel ca paginile).
-let mps: Promise<MpStat[]> | null = null;
-const getMps = () => (mps ??= Promise.all([getAllBillsLite(), getCdepSigned()]).then(([bills, chamber]) => computeMpStats([...bills, ...chamber])));
-
 export async function generateStaticParams() {
-  return (await getMps()).map((m) => ({ slug: m.slug }));
+  return (await getMpStats()).map((m) => ({ slug: m.slug }));
 }
 
 const ROLE: Record<string, string> = { senator: 'Senator', deputat: 'Deputat' };
@@ -56,7 +50,7 @@ function Signed({ counts, rest }: { counts: Counts; rest: number }) {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [list, signed, fonts, logo] = await Promise.all([getMps(), getSignedByMp(), ogFonts(), logoSrc()]);
+  const [list, signed, fonts, logo] = await Promise.all([getMpStats(), getSignedByMp(), ogFonts(), logoSrc()]);
   const mp = list.find((m) => m.slug === slug);
   if (!mp) return ogImage(<div style={{ width: '100%', height: '100%', background: OG.bg }} />, { ...size, fonts });
 

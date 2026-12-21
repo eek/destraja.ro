@@ -12,6 +12,7 @@ import { resolveStatus } from './bill-status';
 import { isoDate } from './bill-ids';
 import { plausibleLink } from './open-data-stage';
 import { todayISO } from './format';
+import { mpKey } from './stats';
 import type { RiskLevel } from './types';
 
 export type SignedOutcome = 'dezbatere' | 'adoptat' | 'oprit';
@@ -78,6 +79,7 @@ interface Entry {
   cam: number | null;
   leg: number | null;
   idm: number | null;
+  /** Cheia paginii (mpKey): același om scris în două feluri are aceeași cheie. */
   name: string;
   party: string | null;
   row: string;
@@ -135,7 +137,7 @@ async function load() {
       textChange: null,
       leg: CURRENT_LEG,
     });
-    for (const i of b.initiators) entries.push({ cam: camOf(i.role), leg: CURRENT_LEG, idm: null, name: i.name, party: i.party, row: b.slug });
+    for (const i of b.initiators) entries.push({ cam: camOf(i.role), leg: CURRENT_LEG, idm: null, name: mpKey(i.name), party: i.party, row: b.slug });
   }
 
   // Cele mai noi întâi: partidul de acum al fiecăruia e primul găsit (linkSigners).
@@ -168,7 +170,7 @@ async function load() {
           }
         }
       }
-      entries.push({ cam, leg, idm: i.idm, name: i.nume, party: i.partid, row: merged ?? r.slug });
+      entries.push({ cam, leg, idm: i.idm, name: mpKey(i.nume), party: i.partid, row: merged ?? r.slug });
     }
   }
 

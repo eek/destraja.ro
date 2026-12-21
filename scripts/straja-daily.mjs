@@ -734,6 +734,8 @@ async function main() {
     if (freshAtStart) {
       const stale = Object.entries(freshAtStart).filter(([, c]) => c.stale > 0);
       if (stale.length) note(`învechite: ${stale.map(([t, c]) => `${t} ${c.stale}`).join(', ')}`, staleLine(freshAtStart));
+      if (freshAtStart.balance?.open) note(`${freshAtStart.balance.open} proiecte în consultare fără „ce e bine și ce strică”`);
+      if (freshAtStart.analysis?.noLaw) note(`${freshAtStart.analysis.noLaw} analize fără legea pe care o modifică proiectul, deși titlul o numește`);
     }
 
     const missing = readBills().filter((b) => !fs.existsSync(analysisPath(b.slug)));
@@ -817,9 +819,7 @@ async function main() {
       if (!forms.ok) fail(forms.code === 3 && !forms.timedOut ? 'comparațiile formelor așteaptă: Claude e la limita de utilizare' : 'comparațiile formelor au eșuat');
       // Formele și comparațiile învechite (altă analiză principală, alt text, altă lege în vigoare, altă metodă): cel mult
       // 3 proiecte pe zi, cele mai riscante întâi; o formă refăcută se publică doar cu toate trei modelele.
-      // .cache/versions-refresh-paused: o refacere pe etape rulează pe altă ramură (de exemplu fresh-versions, 26–30
-      // noiembrie 2026); până se unește, pasul ar reface aceleași proiecte și ar da conflicte la unire.
-      if (freshQueue('versions', 1).length && !fs.existsSync(path.join(ROOT, '.cache', 'versions-refresh-paused'))) {
+      if (freshQueue('versions', 1).length) {
         const refresh = await step('Camera: forme învechite', 'node', ['scripts/straja-council.mjs', '--versions', '--refresh', '--max=3']);
         if (!refresh.ok) fail(refresh.code === 3 && !refresh.timedOut ? 'formele învechite așteaptă: un model e la limita de utilizare' : 'formele învechite au eșuat');
       }
@@ -887,18 +887,6 @@ async function main() {
         const { bills, added, pending } = JSON.parse(found[1]);
         if (added) note(`${added} ${added === 1 ? 'poziție nouă' : 'poziții noi'} ale organizațiilor`);
         log(`Poziții: ${bills} proiecte verificate, ${added} poziții noi, ${pending} neverificate de văzut`);
-      }
-    }
-
-    if (!args.has('--skip-news')) {
-      // Poziția articolelor noi față de proiect, cu cele două modele locale; fără ele pasul doar anunță.
-      // Fără limită de timp: pasul salvează fiecare răspuns pe loc. Cel mult 60 de articole pe zi (cam o oră), cele mai
-      // noi întâi: pe 14 decembrie 2026 un val de 636 a ținut publicarea pe loc șase ore. Restul vine a doua zi.
-      const stance = await step('Poziția presei', 'node', ['scripts/straja-stance.mjs', '--max=60']);
-      if (!stance.ok) fail('clasificarea presei a eșuat');
-      else {
-        const left = Number(stance.tail.match(/✅ clasificare: .*"postponed":(\d+)/)?.[1] ?? 0);
-        if (left) note(`${left} articole de presă de clasificat a doua zi`);
       }
     }
 
@@ -1116,6 +1104,19 @@ async function main() {
       if (!ougTexts.ok) fail('textele ordonanțelor de recuperat n-au venit');
       const ougBackfill = await step('Ordonanțe: recuperare', 'node', ['scripts/straja-council.mjs', '--oug', '--backfill']);
       if (!ougBackfill.ok) fail(ougBackfill.code === 3 && !ougBackfill.timedOut ? 'recuperarea ordonanțelor așteaptă: un model e la limita de utilizare' : 'recuperarea ordonanțelor a eșuat');
+    }
+
+    if (!args.has('--skip-news')) {
+      // Poziția articolelor noi față de proiect, cu cele două modele locale; fără ele pasul doar anunță.
+      // După publicare: între 16 și 21 decembrie 2026 a ținut site-ul pe loc între 46 de minute și 2 ore și 47. Poziția
+      // articolelor de azi apare mâine; articolele apar oricum. Fără limită de timp: pasul salvează fiecare răspuns pe loc. Cel mult 60 de articole pe zi (cam o oră), cele mai
+      // noi întâi: pe 14 decembrie 2026 un val de 636 a ținut publicarea pe loc șase ore. Restul vine a doua zi.
+      const stance = await step('Poziția presei', 'node', ['scripts/straja-stance.mjs', '--max=60']);
+      if (!stance.ok) fail('clasificarea presei a eșuat');
+      else {
+        const left = Number(stance.tail.match(/✅ clasificare: .*"postponed":(\d+)/)?.[1] ?? 0);
+        if (left) note(`${left} articole de presă de clasificat a doua zi`);
+      }
     }
 
     // Căutarea pe web cu cele trei modele, lunea, după publicare: ține cât îi trebuie fără să întârzie site-ul, iar ce

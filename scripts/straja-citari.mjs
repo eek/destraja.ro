@@ -19,6 +19,7 @@ import crypto from 'node:crypto';
 import { register } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { aliasesOf, bucharestDay, cap, citeOf, cleanUnit, stable, strings } from './lib/citari.mjs';
+import { writeFileAtomic } from './lib/atomic.mjs';
 
 register('./lib/ts-resolve.mjs', import.meta.url);
 const { findRefs, findMentions, billSections, refIds, topId, resolve, locate, actAt } = await import('../src/lib/citari.ts');
@@ -381,7 +382,7 @@ for (const [n, slug] of slugs.entries()) {
   const json = `${JSON.stringify(stable(data), null, 1)}\n`;
   if (readText(file) === json) same++;
   else {
-    fs.writeFileSync(file, json);
+    writeFileAtomic(file, json);
     written++;
   }
   if ((n + 1) % 50 === 0) console.log(`${n + 1}/${slugs.length} · ${calls} cereri · ${Math.round((Date.now() - t0) / 1000)} s`);

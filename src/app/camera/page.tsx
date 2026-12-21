@@ -20,7 +20,9 @@ export default async function CameraPage() {
   const builtOn = todayISO();
   const read = items.filter((p) => p.page).length;
   const unrated = items.filter((p) => p.page && !p.risk).length;
-  const year = index?.an ?? Number(builtOn.slice(0, 4));
+  // La început de an lista anului nou e aproape goală: „Toate din …” rămâne pe anul trecut până se strâng 50 de proiecte.
+  const current = index?.an ?? Number(builtOn.slice(0, 4));
+  const year = items.filter((p) => p.an === current).length >= 50 ? current : current - 1;
   // Cel mai vechi an din care avem proiecte încă în dezbatere (scripts/straja-cdep-vechi.mjs), pentru nota despre surse.
   const oldest = Math.min(year, ...items.map((p) => p.an));
 

@@ -283,14 +283,6 @@ async function senateRecipients(b: EnrichedBill, reportCommittees: string[]): Pr
     const hit = list.comisii.find((c) => fold(c.nume.replace(/ş/g, 'ș').replace(/ţ/g, 'ț')) === want) ?? list.comisii.find((c) => want.startsWith(fold(c.nume)));
     if (hit) add(hit, joint ? 'Comisie sesizată în fond la Senat (face raportul comun)' : 'Comisia sesizată în fond la Senat (face raportul)');
   }
-  // Adresele propuse de modele trec doar dacă sunt chiar adresele comisiilor de pe senat.ro (bills.ts le-a curățat deja de
-  // greșelile cunoscute); orice altă adresă, de pe alt domeniu sau inventată, nu ajunge în date.
-  for (const e of b.analysis?.consensus?.institutionalEmails ?? []) {
-    for (const to of e.to) {
-      const c = byEmail.get(to.trim().toLowerCase());
-      if (c) add(c, 'Comisie a Senatului propusă de analiză');
-    }
-  }
   out.set('infopub@senat.ro', { name: 'Registratura Senatului (informații publice)', email: 'infopub@senat.ro', role: 'Adresă generală a Senatului; primește și formularul de consultare completat', kind: 'general', source_url: list.sursa, checked_on: list.preluat });
   return [...out.values()];
 }

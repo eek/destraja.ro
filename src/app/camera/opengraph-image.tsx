@@ -17,7 +17,7 @@ export default async function Image() {
 
   return new ImageResponse(
     (
-      <Frame logo={logo} kicker="Camera Deputaților · 2026" url="destraja.ro/camera">
+      <Frame logo={logo} kicker="Camera Deputaților" url="destraja.ro/camera">
         <div style={{ display: 'flex', width: '100%', gap: 44, alignItems: 'center', marginBottom: 12 }}>
           <div style={{ display: 'flex', flexDirection: 'column', width: 470 }}>
             <span style={{ fontFamily: 'Serif', fontSize: 66, lineHeight: 1.02, color: OG.ink, fontWeight: 600, letterSpacing: -1.5 }}>{share} din 100 au risc ridicat</span>

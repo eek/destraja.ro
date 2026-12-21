@@ -164,7 +164,7 @@ export default async function MpPage({ params }: PageProps) {
         <SignedBills rows={signed} analysedCount={mp.billsCount} src={lists} />
         <p className="mt-6 max-w-[70ch] text-xs leading-5 text-muted">
           Lista cuprinde proiectele din consultarea Senatului și fișele Camerei Deputaților pe care le avem: toate proiectele
-          înregistrate în 2026 și, din anii trecuți (din 2020), cele încă în dezbatere sau pe care le urmăream deja. Proiectele
+          înregistrate din 2026 încoace și, din anii dinainte (de la 2020), cele încă în dezbatere sau pe care le urmăream deja. Proiectele
           mai vechi deja votate nu sunt încă aici. O semnătură dintr-o legislatură trecută intră pe pagină doar când suntem siguri
           că e același om; cum verificăm, pe{' '}
           <Link href="/metodologie#parlamentari" className="font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2">

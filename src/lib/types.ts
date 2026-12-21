@@ -50,17 +50,6 @@ export interface AiVerdict {
   senatForm?: SenatFormKit;
 }
 
-export interface InstitutionalEmail {
-  id: string;
-  targetName: string;
-  badge: string;
-  to: string[];
-  cc?: string[];
-  subject: string;
-  body: string;
-  whyItMatters: string;
-}
-
 export interface BillAnalysis {
   billId: string;
   slug: string;
@@ -75,8 +64,6 @@ export interface BillAnalysis {
     realityCheck: string;
     affectedGroups: string[];
     senatForm: SenatFormKit;
-    /** Gol în toate analizele; îl mai citește doar src/lib/open-data.ts. */
-    institutionalEmails?: InstitutionalEmail[];
   };
   council: {
     agy: AiVerdict;

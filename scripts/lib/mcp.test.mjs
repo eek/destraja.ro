@@ -231,8 +231,8 @@ test('date reale: la raport comun, get_submission_context are toate comisiile se
     assert.deepEqual(fond.map((r) => r.email), emails, slug);
     assert.ok(fond.every((r) => /raportul comun/.test(r.role)), slug);
     if (d.phase === 'committees') assert.match(d.submission.how, /raport comun/, slug);
-    // Doar comisiile din fișă (sau propuse de analiză, cu adresa de pe senat.ro) și registratura: nimic adăugat din oficiu.
-    const allowed = new Set([...emails, 'infopub@senat.ro', ...(b.analysis.consensus.institutionalEmails ?? []).flatMap((e) => e.to.map((x) => x.trim().toLowerCase()))]);
+    // Doar comisiile din fișă și registratura: nimic adăugat din oficiu.
+    const allowed = new Set([...emails, 'infopub@senat.ro']);
     for (const r of d.submission.recipients) assert.ok(allowed.has(r.email), `${slug}: ${r.email}`);
   }
 });

@@ -157,6 +157,24 @@ export async function getBillVersions(slug: string): Promise<BillVersions | null
   return { ...v, versions, stale: isStale(staleness(slug).versions) };
 }
 
+/** Primul an pe care îl avem întreg de la Cameră; de aici încep statisticile parlamentarilor și ale partidelor. */
+export const COUNTED_SINCE = 2026;
+
+/**
+ * Direcția ultimei schimbări de text, pentru carduri, filtre și liste; o comparație învechită nu spune nimic. null și când
+ * comparația spune una, iar scorurile celor două forme spun invers cu cel puțin 0,5 puncte (17 comparații pe 22 decembrie
+ * 2026): pagina proiectului explică nepotrivirea, dar pe un card „mai riscant” lângă un scor care a scăzut doar încurcă.
+ */
+export function listChange(v: BillVersions | null | undefined): { direction: 'mai_riscant' | 'mai_putin_riscant'; after: 'senat' | 'camera' } | null {
+  const last = v?.changes.at(-1);
+  if (!v || v.stale || !last || last.direction === 'la_fel' || last.to === 'initiator' || last.to === 'actualizata') return null;
+  const score = (key: string) => v.versions.find((x) => x.key === key)?.riskScore;
+  const before = score(last.from);
+  const after = score(last.to);
+  if (before != null && after != null && (last.direction === 'mai_riscant' ? before - after : after - before) >= 0.5) return null;
+  return { direction: last.direction, after: last.to };
+}
+
 /** Amendamentele din rapoartele comisiilor, cu autorii lor (data/cdep/amendamente, scris de straja-amendments.mjs). */
 export async function getBillAmendments(slug: string): Promise<BillAmendments | null> {
   return readJson<BillAmendments>(path.join(DIR, 'amendamente', `${slug}.json`));
@@ -220,8 +238,6 @@ export async function getCdepList(): Promise<CdepListItem[]> {
       const page = row.senat ?? row.slug;
       const [analysis, versions] = await Promise.all([getCdepAnalysis(page), getBillVersions(page)]);
       const c = analysis?.consensus;
-      // Direcția schimbării doar dintr-o comparație la zi; una din analiza anterioară nu intră pe card și în statistici.
-      const last = versions?.stale ? undefined : versions?.changes.at(-1);
       const { tip: _tip, stadiu: _stadiu, stadiuData: _data, ...rest } = row;
       return {
         ...rest,
@@ -233,8 +249,7 @@ export async function getCdepList(): Promise<CdepListItem[]> {
         raport: bill?.fisa.comisii?.raport.map((c) => c.nume) ?? [],
         termenAmendamente: bill?.fisa.comisii?.termenAmendamente ?? null,
         risk: c ? { level: c.riskLevel, score: c.riskScore, plainTitle: c.plainTitle, oneLiner: clip(c.citizenOneLiner || c.summaryTlDr, 260), move: listMove(analysis, todayISO()), models: modelsAnswered(analysis?.council) } : null,
-        textChange:
-          last && last.direction !== 'la_fel' && last.to !== 'initiator' && last.to !== 'actualizata' ? { direction: last.direction, after: last.to } : null,
+        textChange: listChange(versions),
         balance: await getBalanceSummary(page),
         consultare: bill?.fisa.consultare ? { termen: bill.fisa.consultare.termen, propuneri: bill.fisa.consultare.propuneri } : null,
       };
@@ -267,23 +282,21 @@ async function loadSigned(): Promise<CdepSigned[]> {
       .filter(([, c]) => c.matched || c.endedOn)
       .map(([name, c]) => [slugify(name), c.chamber === 'senat' ? 'senator' : 'deputat']),
   );
-  // Doar proiectele anului curent, ca până acum: cele din anii trecuți (multe din legislatura 2020–2024) ar aduce în
-  // statistici foști deputați; /metodologie și /parlamentari spun „proiectele din 2026”.
-  const rows = [...index.proiecte].filter((r) => !r.senat && registeredYear(r) === index.an).sort((a, b) => b.inregistrat.localeCompare(a.inregistrat));
+  // Proiectele înregistrate de la COUNTED_SINCE încoace: cele mai vechi (multe din legislatura 2020–2024) ar aduce în
+  // statistici foști deputați. Nu „anul curent”: pe 1 ianuarie ar fi rămas 4.056 din 23.080 de semnături numărate.
+  const rows = [...index.proiecte].filter((r) => !r.senat && registeredYear(r) >= COUNTED_SINCE).sort((a, b) => b.inregistrat.localeCompare(a.inregistrat));
   const out = await Promise.all(
     rows.map(async (row): Promise<CdepSigned | null> => {
       const [bill, analysis, versions] = await Promise.all([getCdepBill(row.slug), getCdepAnalysis(row.slug), getBillVersions(row.slug)]);
       if (!bill || !analysis || !bill.fisa.initiatori.length) return null;
       const c = analysis.consensus;
-      // Direcția schimbării doar dintr-o comparație la zi; una din analiza anterioară nu intră pe card și în statistici.
-      const last = versions?.stale ? undefined : versions?.changes.at(-1);
       return {
         id: row.numar,
         slug: row.slug,
         officialTitle: row.titlu,
         stadiu: row.stadiu,
         passed: ['lege', 'promulgare'].includes(resolveStatus({ ...bill, stadiu: row.stadiu }, todayISO()).stage),
-        textChange: last && last.direction !== 'la_fel' && last.to !== 'initiator' && last.to !== 'actualizata' ? { direction: last.direction, after: last.to } : null,
+        textChange: listChange(versions),
         initiators: bill.fisa.initiatori.map((i) => ({
           name: i.nume,
           role: i.rol ?? chamberOf.get(slugify(i.nume)) ?? '',

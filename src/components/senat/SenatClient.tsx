@@ -208,7 +208,7 @@ export default function SenatClient({ bills: initial, syncedLabel, mpCount }: { 
                 {
                   icon: CheckCircle2,
                   title: 'Tu decizi și îți spui părerea.',
-                  text: 'Pe pagina proiectului găsești textele gata făcute pentru formularul Senatului și un memoriu .docx. Trimiți obiecția în 60 de secunde, cât timp consultarea e deschisă.',
+                  text: 'Pe pagina proiectului găsești textele gata făcute pentru formularul Senatului și un memoriu .docx. Trimiți opinia pe formularul Senatului, cât timp consultarea e deschisă; îți trebuie un cont pe online.senat.ro.',
                 },
               ].map((s) => (
                 <li key={s.title} className="flex gap-4 py-6">

@@ -7,7 +7,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { CURRENT_LEG, linkSigners } from '../../scripts/lib/semnaturi.mjs';
 import { getAllBills } from './bills';
-import { getBillVersions, getCdepAnalysis, getCdepBill, getCdepIndex, getCdepSlugs, type CdepRow } from './cdep';
+import { getBillVersions, getCdepAnalysis, getCdepBill, getCdepIndex, getCdepSlugs, listChange, type CdepRow } from './cdep';
 import { resolveStatus } from './bill-status';
 import { isoDate } from './bill-ids';
 import { plausibleLink } from './open-data-stage';
@@ -154,8 +154,7 @@ async function load() {
       rows.set(merged, { ...row, stage: status.chip, stageDate: isoDay(r.stadiuData) ?? row.stageDate, outcome });
     } else {
       const c = (await getCdepAnalysis(r.slug))?.consensus;
-      const last = c ? (await getBillVersions(r.slug))?.changes.at(-1) : undefined;
-      const textChange = last && last.direction !== 'la_fel' && last.to !== 'initiator' && last.to !== 'actualizata' ? { direction: last.direction, after: last.to } : null;
+      const textChange = c ? listChange(await getBillVersions(r.slug)) : null;
       rows.set(r.slug, { ...rowOf(r, pages.has(r.slug), status.chip, outcome, c ? { title: c.plainTitle, level: c.riskLevel, score: c.riskScore } : null), textChange });
     }
     const s = side.legislaturi[r.slug];

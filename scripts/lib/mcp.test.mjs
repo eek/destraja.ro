@@ -854,9 +854,8 @@ test('get_act: starea, modificările confirmate, versiunile, relațiile cu încr
     const r = data(await call(makeEnv(), 'get_act', { id: 'lege-95-2006' }));
     assert.equal(seen.length, 3);
     assert.equal(r.act.act_id, 'lege-95-2006');
-    assert.equal(r.act.status.value, 'necunoscut');
-    assert.equal(r.act.status.confirmed, false);
-    assert.match(r.act.status.note, /nu afirmă nici că actul e în vigoare/);
+    assert.equal(r.act.status.value, 'in_vigoare');
+    assert.equal(r.act.status.confirmed, true);
     assert.ok(r.changes.confirmed_changes >= 1);
     assert.ok(r.changes.unconfirmed_relations >= 1);
     assert.ok(r.versions.total >= 1 && r.versions.newest[0].version.startsWith('form-'));

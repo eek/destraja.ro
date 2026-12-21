@@ -1076,7 +1076,7 @@ async function main() {
         const contested = await step('Acte: rapoarte contestate', 'node', ['scripts/acte-contested.mjs'], { timeoutMs: 300_000 });
         if (!contested.ok) fail('acte: lista contestată n-a fost reînnoită (rămâne cea de ieri)');
         const opts = fs.readFileSync(ACTE_RELEASE, 'utf8').split(/\s+/).filter((o) => /^--[a-z-]+$/.test(o));
-        const release = await step('Acte: versiunea serverului', 'node', ['acte-server/tools/release.mjs', '--if-changed', ...opts], { timeoutMs: 1_200_000 });
+        const release = await step('Acte: versiunea serverului', 'node', ['acte-server/tools/release.mjs', '--publish', '--if-changed', ...opts], { timeoutMs: 1_200_000 });
         if (!release.ok) fail('acte: versiunea nouă a serverului n-a trecut (rămâne cea veche)');
       }
       // Linkurile din e-mail duc la paginile abia publicate; fără publicare nu trimitem nimic.

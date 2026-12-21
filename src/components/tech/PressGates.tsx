@@ -41,7 +41,7 @@ function gates(f: TechFacts): Gate[] {
     },
     {
       title: 'E o publicație urmărită?',
-      text: `${f.allowlisted ? `Publicațiile din lista noastră, de ${countWord(f.allowlisted, 'redacție', 'redacții')}, apar direct.` : 'Publicațiile din lista noastră apar direct.'} Celelalte apar doar dacă cei trei cititori spun că articolul e chiar despre proiect.`,
+      text: `Publicațiile din lista noastră, de ${countWord(f.allowlisted, 'redacție', 'redacții')}, apar direct. Celelalte apar doar dacă cei trei cititori spun că articolul e chiar despre proiect.`,
       stop: 'preluări și articole care doar pomenesc proiectul',
     },
   ];
@@ -60,8 +60,9 @@ export function PressGates({ facts }: { facts: TechFacts }) {
           <Search className="h-4 w-4" strokeWidth={2.5} />
         </span>
         <p className="text-[15px] leading-7 text-body">
-          <strong className="font-semibold text-ink">Modelele caută.</strong> Gemini, Claude și ChatGPT dau, fiecare, adrese de articole și câte o
-          propoziție copiată din ele. De aici înainte decide codul.
+          <strong className="font-semibold text-ink">Întâi găsim articolele.</strong> În fiecare zi lucrătoare, indexul nostru propune, iar ChatGPT citește și
+          spune care sunt chiar despre proiect, cu o propoziție copiată din ele. Lunea caută pe web și Gemini, Claude și ChatGPT. De aici înainte decide
+          codul.
         </p>
       </div>
 

@@ -21,7 +21,12 @@ export default function AnalyticsBoot() {
     return () => document.removeEventListener('click', onClick, { capture: true });
   }, []);
 
-  useEffect(() => trackPage(), [pathname]);
+  // Titlul paginii noi se schimbă puțin după adresă; fără pauză, unele pagini plecau fără titlu. Prima pagină o numără
+  // startAnalytics.
+  useEffect(() => {
+    const t = setTimeout(trackPage, 300);
+    return () => clearTimeout(t);
+  }, [pathname]);
 
   return null;
 }

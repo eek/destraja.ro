@@ -9,10 +9,10 @@ import type { Metadata } from 'next';
 import HomeClient, { type HomePress } from '@/components/home/HomeClient';
 import { byRiskThenLast, type HomeCamItem, type HomeSenItem } from '@/components/home/types';
 import { getTodayItems } from '@/lib/azi-data';
-import { getChamberPress } from '@/lib/camera-press';
 import { forPage } from '@/lib/azi';
 import { openDeadlines } from '@/lib/termene';
 import { getGuvernRows } from '@/lib/guvern';
+import { getPressCoverage, oncePerArticle } from '@/lib/press-coverage';
 
 // Titlul și descrierea vin din layout; adresa canonică o punem aici, nu în layout, unde ar moșteni-o toate paginile.
 export const metadata: Metadata = { alternates: { canonical: '/' } };
@@ -78,27 +78,8 @@ export default async function HomePage() {
   for (const p of rated) counts[p.level] += 1;
   const worse = rated.filter((p) => p.change === 'mai_riscant');
 
-  // Presa de la ambele camere: la Cameră, proiectele cu analiză, inclusiv legile ieșite din ele (src/lib/camera-press.ts).
-  const pressSources = [
-    ...full.map((b) => ({ id: b.id, href: `/legi/${b.slug}`, plainTitle: b.analysis.consensus.plainTitle, news: b.news })),
-    ...(await getChamberPress()).values(),
-  ];
-  // Un articol despre două proiecte e tot un articol: 2.344 de perechi erau 2.149 de articole (22 decembrie 2026).
-  const seen = new Set<string>();
-  const press: HomePress[] = pressSources
-    .flatMap((b) =>
-      (b.news?.articles ?? []).map((a) => ({
-        url: a.url,
-        title: a.title,
-        outlet: a.outlet,
-        date: a.publishedAt,
-        billId: b.id,
-        href: b.href,
-        plainTitle: b.plainTitle,
-      })),
-    )
-    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
-    .filter((a) => !seen.has(a.url) && seen.add(a.url));
+  // Presa de la ambele camere, aceeași listă ca pe /presa; un articol despre două proiecte e tot un articol.
+  const press: HomePress[] = oncePerArticle(await getPressCoverage()).map((a) => ({ url: a.url, title: a.title, outlet: a.outlet, date: a.publishedAt, billId: a.billId, href: a.href, plainTitle: a.plainTitle }));
 
   // Ce e nou și termenele deschise, la ambele camere; ordinea o face pagina.
   const all = await getTodayItems(builtOn);

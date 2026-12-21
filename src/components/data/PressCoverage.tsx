@@ -137,7 +137,7 @@ export default function PressCoverage({ coverage, builtOn }: { coverage: Coverag
           {...(open ? {} : trackAttrs('news_more', { bill_id: 'all' }))}
           className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-link"
         >
-          {open ? 'Arată mai puține' : state === 'loading' ? 'Se încarcă…' : `Vezi toate cele ${countWord(coverage.total, 'articol', 'articole')}`}
+          {open ? 'Arată mai puține' : state === 'loading' ? 'Se încarcă…' : 'Vezi toate articolele'}
           <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
         </button>
       )}

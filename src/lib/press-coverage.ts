@@ -30,3 +30,9 @@ export function getPressCoverage(): Promise<CoverageItem[]> {
   })();
   return cache;
 }
+
+/** Fiecare articol o singură dată: 2.344 de perechi articol–proiect erau 2.149 de articole (22 decembrie 2026). */
+export function oncePerArticle<T extends { url: string }>(items: T[]): T[] {
+  const seen = new Set<string>();
+  return items.filter((a) => !seen.has(a.url) && seen.add(a.url));
+}

@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { BASELINE_METHOD, baselinePrompt, textHashOf } from './baseline.mjs';
 import {
+  analysedText,
   BALANCE_REVISION,
   BALANCE_SCHEMA,
   COMPARE_SCHEMA,
@@ -247,6 +248,26 @@ test('o analiză făcută fără lege are alt motiv decât una cu legea schimbat
   // Textul nu modifică niciun act: reanaliza ar primi același prompt.
   r.put(`data/baseline/${slug}.json`, { ...baselineOf(slug, 'camera', TEXT), acts: [] });
   assert.deepEqual(staleForSlug(r.inp(), slug).analysis, []);
+});
+
+test('un raport al unui cititor se judecă după forma analizată, cu legea în vigoare, nu după forma inițiatorului', () => {
+  const r = repo();
+  const slug = 'plx-12-2026';
+  r.put(`data/texts/${slug}/forma_initiatorului.txt`, 'Forma veche a inițiatorului.');
+  r.put(`data/texts/${slug}/expunere_motive.txt`, 'Inițiatorii vor un termen mai lung.');
+  // Mai lung decât vechea limită de 45.000 de caractere.
+  const long = `${TEXT}\n${'Art. 7 rămâne în vigoare.\n'.repeat(3000)}FINALUL`;
+  r.put(`data/texts/${slug}/forma_camera.txt`, long);
+  r.put(`data/baseline/${slug}.json`, baselineOf(slug, 'camera', long));
+  r.put(`data/analyses/${slug}.json`, { ...analysis({ slug }), coverage: { method: COUNCIL_METHOD, form: 'camera', marker: markerOf(long) } });
+  const text = analysedText(r.inp(), slug);
+  assert.match(text, /^\[TEXTUL ANALIZAT: forma adoptată de Camera Deputaților\]/);
+  assert.match(text, /FINALUL\n\n\[EXPUNEREA DE MOTIVE\]\nInițiatorii vor un termen mai lung\./);
+  assert.match(text, /Articolul 5, în vigoare:\nSe aplică până la data de 31 decembrie 2026\./);
+  assert.doesNotMatch(text, /Forma veche a inițiatorului/);
+  // Textul s-a schimbat de la analiză: raportul merge la un om.
+  r.put(`data/texts/${slug}/forma_camera.txt`, TEXT);
+  assert.equal(analysedText(r.inp(), slug), null);
 });
 
 test('la Senat, forma inițială din dosarul formelor e textul inițial, nu cel actualizat', () => {

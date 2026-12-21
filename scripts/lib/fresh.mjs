@@ -152,22 +152,27 @@ export class Inputs {
     return main?.trim() ? withOrdinance(main, t.forma_ordonanta ?? '') : null;
   }
   /**
-   * Cheia textului în vigoare pe care l-ar primi acum promptul pentru un text: ca baselineForAnalysis, întâi baza
-   * principală, apoi cea a formei (versionFallback). „no-acts” când textul nu modifică un act, „missing” fără bază salvată.
+   * Secțiunea cu legea în vigoare pe care ar primi-o acum promptul pentru un text (baselinePrompt), sau null fără bază
+   * salvată: ca baselineForAnalysis, întâi baza principală, apoi cea a formei (versionFallback).
    */
-  baselineKey(slug, textName, { versionFallback = true } = {}) {
+  law(slug, textName, { versionFallback = true } = {}) {
     const form = baselineFormOf(textName);
     const text = this.formText(slug, textName);
-    if (!form || !text) return 'missing';
+    if (!form || !text) return null;
     return this.memo(`bl:${slug}:${textName}:${versionFallback}`, () => {
       const th = textHashOf(text);
       const files = [this.file('data', 'baseline', `${slug}.json`), ...(versionFallback ? [this.file('data', 'baseline', 'versions', slug, `${form}.json`)] : [])];
       for (const file of files) {
         const b = readJson(file);
-        if (b && b.method === BASELINE_METHOD && b.form === form && b.textHash === th) return baselinePrompt(b, file).meta.key ?? 'no-acts';
+        if (b && b.method === BASELINE_METHOD && b.form === form && b.textHash === th) return baselinePrompt(b, file);
       }
-      return 'missing';
+      return null;
     });
+  }
+  /** Cheia ei: „no-acts” când textul nu modifică un act, „missing” fără bază salvată. */
+  baselineKey(slug, textName, opts) {
+    const law = this.law(slug, textName, opts);
+    return law ? (law.meta.key ?? 'no-acts') : 'missing';
   }
   risk(slug) {
     return this.analysis(slug)?.consensus?.riskScore ?? 0;
@@ -220,6 +225,22 @@ function inputReasons(inp, slug, an, textName) {
 export function checkAnalysis(inp, slug) {
   const a = inp.analysis(slug);
   return a?.consensus ? inputReasons(inp, slug, a, textNameOf(slug, a.coverage?.form ?? a.version ?? 'initiator')) : null;
+}
+
+const FORM_NAME = { initiator: 'forma inițiatorului', actualizata: 'forma actualizată a inițiatorului', senat: 'forma adoptată de Senat', camera: 'forma adoptată de Camera Deputaților' };
+/**
+ * Ce a citit consiliul la analiza principală a unui proiect: textul formei analizate (cu ordonanța, la o lege de aprobare),
+ * expunerea de motive și articolele în vigoare. După el se judecă rapoartele cititorilor; până pe 22 decembrie 2026 li se dădea
+ * mereu forma inițiatorului, iar la 80 de proiecte forma analizată nu era deloc acolo. Null când textul s-a schimbat de la analiză.
+ */
+export function analysedText(inp, slug) {
+  const a = inp.analysis(slug);
+  const form = a?.coverage?.form ?? a?.version ?? 'initiator';
+  const name = textNameOf(slug, form);
+  const text = a?.consensus && inp.formText(slug, name);
+  if (!text || (a.coverage?.marker && markerOf(text) !== a.coverage.marker)) return null;
+  const memo = inp.texts(slug).expunere_motive?.trim();
+  return [`[TEXTUL ANALIZAT: ${FORM_NAME[form]}]\n${text.trim()}`, memo && `[EXPUNEREA DE MOTIVE]\n${memo.slice(0, 60_000)}`, inp.law(slug, name)?.text].filter(Boolean).join('\n\n');
 }
 
 /** Forma analizei principale din dosarul formelor: la Cameră cea analizată acum, la Senat cea actualizată. */

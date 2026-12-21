@@ -27,7 +27,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { MODEL_KEYS, runModel } from './lib/ai-cli.mjs';
+import { MODEL_KEYS, runModel, silentModels } from './lib/ai-cli.mjs';
 import { readUntrustedPdf } from './lib/pdf-untrusted.mjs';
 import { claimHolds, claimedTotals, numberedRuns, parseSignatories, plainName } from './lib/signatories.mjs';
 import {
@@ -471,8 +471,7 @@ async function checkBill(bill, { manual = null } = {}) {
   else if (RECHECK) candidates = [...(previous?.positions ?? []), ...(previous?.pending ?? [])].map((p) => ({ ...p, documentUrl: p.documentUrl ?? null }));
   else {
     const prompt = buildPrompt(bill, previous?.positions ?? []);
-    // Gemini caută încet (până la ~7 minute pe proiect), de aceea limita e generoasă.
-    const results = await Promise.all(MODELS.map((m) => runModel(m, prompt, { mode: 'web'})));
+    const results = await Promise.all(MODELS.map((m) => runModel(m, prompt, { mode: 'web', label: `pozitii ${bill.id}` })));
     durations = Object.fromEntries(results.map((r) => [r.model, Math.round(r.durationMs / 1000)]));
     ({ candidates, models } = candidatesFrom(results));
   }
@@ -620,8 +619,12 @@ async function main() {
   console.log(`Gata în ${Math.round((Date.now() - start) / 1000)}s. Detalii: .cache/positions-last-run.json`);
   console.log(`✅ poziții: ${JSON.stringify(totals)}`);
 
-  // Eșec doar dacă niciun model n-a mers pentru niciun proiect.
+  // Eșec dacă niciun model n-a mers pentru niciun proiect sau dacă unul a dat eroare la toate. O listă goală e aici un
+  // răspuns bun: pozițiile sunt rare.
   if (!RECHECK && summary.every((s) => Object.values(s.models).every((v) => v !== 'ok'))) process.exit(1);
+  const silent = RECHECK ? [] : silentModels(summary.map((s) => Object.fromEntries(MODELS.map((m) => [m, s.models[m] === 'ok' ? {} : { error: s.models[m] }]))));
+  for (const s of silent) console.log(`⚠️ poziții, ${s.model}: ${s.why}`);
+  if (silent.some((s) => !s.quota)) process.exitCode = 1;
 }
 
 main().catch((err) => {

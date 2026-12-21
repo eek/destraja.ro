@@ -2,7 +2,7 @@
 // Fără rețea: node --test scripts/lib/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { amendedArticles, baselinePrompt, BASELINE_METHOD, cutArticle, lastChange, shortTitle, touchedParagraphs } from './baseline.mjs';
+import { amendedArticles, baselinePrompt, BASELINE_METHOD, cutArticle, isEnded, lastChange, lawFromStage, shortTitle, titleAct, touchedParagraphs } from './baseline.mjs';
 import { parseConsolidatedArticles } from './legislatie.mjs';
 
 // Actul, articolele modificate, cele noi și motivele instrucțiunilor fără articol, pe scurt.
@@ -374,4 +374,57 @@ test('baza unei ordonanțe: articolele schimbate din ziua Monitorului încoace s
   assert.match(bill.text, /--- Articolul 2, în vigoare:/);
   assert.equal(lastChange(['Notă: fără dată', '(la 01-02-2014, …)', '(la 30-05-2022, …)']), '2022-05-30');
   assert.equal(lastChange([]), null);
+});
+
+const LAW = 'Parlamentul României adoptă prezenta lege';
+test('„se aduc următoarele modificări” și actul numit doar în titlu', () => {
+  const nums = (text) => amendedArticles(text).map((a) => `${a.numar}/${a.an}: ${a.articles.map((x) => x.num).join(', ')}`);
+  // B714/2026
+  assert.deepEqual(
+    nums(`${LAW}:\nArticol unic. — La articolul 8 din Ordonanța de urgență a Guvernului nr. 57/2007 privind regimul ariilor naturale protejate, aprobată cu modificări și completări prin Legea nr. 49/2011, cu modificările și completările ulterioare, se aduc următoarele modificări și completări:\n1. La alineatul (1), litera b) se modifică și va avea următorul cuprins:\n„b) prin hotărâre a Guvernului;”.`),
+    ['57/2007: 8'],
+  );
+  // Pl-x 829/2023: niciun rând din corp nu numește legea.
+  assert.deepEqual(
+    nums(`Propunere legislativă Pentru modificarea și completarea Legii nr.143/2000 priviind prevenirea și combaterea traficului și consumului ilicit de droguri.\n${LAW}:\nArt. 2 se modifică și va avea următorul conținut:\n(1) Cultivarea se pedepsește.\nArt. 3 se modifică și va avea următorul conținut:\n(1) Introducerea se pedepsește.`),
+    ['143/2000: 2, 3'],
+  );
+  // Pl-x 453/2023: al doilea articol e doar în titlu.
+  assert.deepEqual(nums(`LEGE pentru modificarea și completarea art. 182 și 281 din Legea 207/2015 privind Codul de procedură fiscală\n${LAW}\nArticolul I\nArticolul 182 se modifică după cum urmează:\n" Art. 182. Dobânzi`), ['207/2015: 182, 281']);
+  // B621/2026: numărul articolului e scris după „din”.
+  assert.deepEqual(
+    nums(`LEGE pentru completarea art. 1 din Legea 81/2022 privind practicile comerciale neloiale\n${LAW}:\nArticol unic.- La articolul din 1 Legea 81/2022 privind practicile comerciale neloiale, publicată în Monitorul Oficial, după alineatul (5) se introduce un nou alineat, alin. (6), cu următorul cuprins:\n„(6) Prevederile nu se aplică.”`),
+    ['81/2022: 1'],
+  );
+});
+
+test('titlul unei legi de aprobare, al unei legi noi sau cu mai multe acte nu dă un act', () => {
+  assert.equal(titleAct(`LEGE pentru aprobarea Ordonanței de urgență a Guvernului nr. 5/2020 pentru modificarea și completarea Legii nr. 227/2015\n${LAW}`), null);
+  assert.equal(titleAct(`LEGE privind sprijinirea elevilor\n${LAW}`), null);
+  assert.equal(titleAct(`LEGE pentru modificarea Legii nr. 1/2011 și a Legii nr. 2/2012\n${LAW}`), null);
+});
+
+test('cheia legii: aceeași după o recitire, alta doar când articolele atinse spun altceva', () => {
+  const base = ({ text = 'Taxarea inversă se aplică până la data de 31 decembrie 2026 inclusiv.', notes = [], day = '2026-12-01', title = 'CODUL FISCAL' } = {}) => ({
+    method: 'baseline-v2', form: 'initiator', textHash: 'x', fetchedAt: day,
+    acts: [{ reference: 'Legea nr. 227/2015', tipAct: 'LEGE', numar: '227', an: '2015', status: 'found', url: 'https://legislatie.just.ro/x', title, hash: day, fetchedAt: day, articles: [{ num: '331', label: 'Articolul 331', status: 'found', text, notes, instructions: ['La articolul 331 …'] }] }],
+  });
+  const key = (o) => baselinePrompt(base(o), '/x.json').meta.key;
+  // 427 din 496 de analize „învechite” pe 21 decembrie 2026: Codul fiscal recitit, articolul neschimbat.
+  assert.equal(key({ day: '2026-12-15' }), key());
+  // Pl-x 475/2026: o sesizare respinsă și istoria articolului nu schimbă legea.
+  assert.equal(key({ notes: ['Notă: Decizie de respingere: HP nr. 117/2026, publicată în Monitorul Oficial nr. 1026 din 15 decembrie 2026.', '(la 01-07-2022, Alineatul (6) a fost modificat de Punctul 1)'] }), key());
+  assert.equal(key({ text: 'Taxarea inversă se  aplică până la data de\n31 decembrie 2026 inclusiv.' }), key());
+  // Pl-x 268/2026: termenul mutat din 2026 în 2030.
+  assert.notEqual(key({ text: 'Taxarea inversă se aplică până la data de 31 decembrie 2030 inclusiv.' }), key());
+  // Pl-x 39/2026: textul e același, dar o ordonanță îl schimbă de anul viitor.
+  assert.notEqual(key({ notes: ['Notă: Începând cu data de 01-01-2027, conform punctului 1, articolul III din ORDONANȚA DE URGENTA nr. 52 din 11 decembrie 2026, …'] }), key());
+});
+
+test('stadiul: legile, respingerile definitive și retragerile sunt încheiate; „respinsa de Senat” nu', () => {
+  for (const s of ['Lege 224/2026', 'A devenit Legea nr.224/11.12.2026 publicatã în M.O. nr.1018/11.12.2026', 'respinsa', 'retrasa', 'Retras de către iniţiator', 'procedura legislativa încetata']) assert.equal(isEnded(s), true, s);
+  for (const s of ['la comisii', '-', 'raport', 'la promulgare', 'adoptat', 'respinsa de catre Senat', undefined]) assert.equal(isEnded(s), false, String(s));
+  assert.equal(lawFromStage('A devenit Legea nr.224/11.12.2026 publicatã în M.O. nr.1018/11.12.2026'), '224/2026');
+  assert.equal(lawFromStage('Lege 224/2026'), '224/2026');
+  assert.equal(lawFromStage('la comisii'), null);
 });

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, ChevronDown, ExternalLink, FileText } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, ExternalLink, FileText } from 'lucide-react';
 import { getAllBills, getBillBySlug, getBillExtractedTexts, toLite } from '@/lib/bills';
 import { mpSlugs, oneLiner } from '@/lib/stats';
 import { RISK } from '@/lib/risk';
@@ -37,7 +37,6 @@ import RiskInfo from '@/components/bills/RiskInfo';
 import { Flags } from '@/components/bills/Flags';
 import CiteBill from '@/components/bills/CiteBill';
 import FollowLine from '@/components/alerts/FollowLine';
-import DocumentText from '@/components/bills/DocumentText';
 import { citation } from '@/lib/export';
 import BillAvize from '@/components/bills/BillAvize';
 import { getRelatedActs, relatedCount } from '@/lib/related';
@@ -98,7 +97,7 @@ export default async function BillDetailPage({ params }: PageProps) {
 
   const all = await getAllBills();
   const slugs = mpSlugs(all.map(toLite));
-  const extractedTexts = await getBillExtractedTexts(bill);
+  const texts = (await getBillExtractedTexts(bill)).length;
   const balance = await getBalance(slug);
   const agenda = await getBillAgenda(`/legi/${slug}`);
   const reports = await getBillReports(slug);
@@ -532,42 +531,13 @@ export default async function BillDetailPage({ params }: PageProps) {
             </ol>
           </details>
 
-          {extractedTexts.length > 0 && (
-            <details className={`${panel} overflow-hidden`}>
-              <summary className={summaryCls}>
-                Textul integral din PDF-urile oficiale ({extractedTexts.length})
-                <ChevronDown className="chevron h-5 w-5 shrink-0 text-muted" aria-hidden />
-              </summary>
-              <div className="space-y-4 border-t border-line px-5 pb-5 pt-3">
-                {extractedTexts.map((doc) => (
-                  <div key={doc.url}>
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <h3 className="text-sm font-semibold text-ink first-letter:uppercase">{doc.label}</h3>
-                      <a
-                        href={doc.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        {...trackAttrs('official_source_open', { bill_id: bill.id, source: 'pdf_text', doc: doc.label })}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-link underline-offset-4 hover:underline"
-                      >
-                        PDF oficial
-                        <ExternalLink className="h-3 w-3" aria-hidden />
-                      </a>
-                    </div>
-                    {doc.ocr && <p className="mt-1 text-xs text-muted">Text recunoscut automat din documentul scanat; pot exista mici greșeli. Sursa e PDF-ul oficial.</p>}
-                    {doc.markdown ? (
-                      <div className="mt-2 max-h-96 overflow-y-auto break-words rounded-xl bg-sunken p-4 text-[13px] leading-relaxed text-body">
-                        <DocumentText markdown={doc.markdown} names={bill.initiators} signatures={doc.signatures} />
-                      </div>
-                    ) : (
-                      <div className="mt-2 max-h-96 overflow-y-auto whitespace-pre-line break-words rounded-xl bg-sunken p-4 text-[13px] leading-relaxed text-body">
-                        {doc.content}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </details>
+          {/* Textele au pagina lor: aici erau până la 70% din HTML, trimise de două ori, într-o secțiune închisă. Fără
+              prefetch, altfel s-ar descărca tot la fiecare vizită. */}
+          {texts > 0 && (
+            <Link href={`/legi/${slug}/text`} prefetch={false} className={`${panel} ${summaryCls}`}>
+              Textul integral din PDF-urile oficiale ({texts})
+              <ArrowRight className="h-5 w-5 shrink-0 text-muted" aria-hidden />
+            </Link>
           )}
         </div>
       </article>

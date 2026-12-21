@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addWorkdays, deadline, deadlineRule, isoDate } from './guvern-termen.mjs';
+import { addWorkdays, consultationFacts, contactEmail, deadline, deadlineRule, isoDate } from './guvern-termen.mjs';
 
 // Pagina MF: meniul, firimiturile și fraza despre propuneri, fără niciun punct între ele.
 const MF =
@@ -53,4 +53,31 @@ test('zilele lucrătoare sar peste weekend și sărbători', () => {
   assert.equal(addWorkdays('2026-12-18', 5), '2026-12-28');
   assert.equal(isoDate('2 Noiembrie 2026'), '2026-11-02');
   assert.equal(isoDate('29.10.2026'), '2026-10-29');
+});
+
+test('„a 10-a zi”: arătăm ziua mai apropiată și spunem că regula se poate citi și altfel', () => {
+  const ms = deadlineRule('Termenul limita pana la care se pot face propuneri este cea de a 10-a zi de la data introducerii pe site a textului proiectului de act normativ.');
+  const d = deadline('2026-12-18', ms);
+  assert.equal(d.termen, '2026-12-27');
+  assert.equal(d.termenPrudent, true);
+  assert.equal('termenPrudent' in deadline('2026-12-15', deadlineRule(MF)), false);
+});
+
+test('promptul primește fraza ministerului și interdicția de a comenta durata (guv-ms-20261218-563bb9)', () => {
+  const rule = 'Termenul limita pana la care se pot face propuneri este cea de a 10-a zi de la data introducerii pe site a textului proiectului de act normativ.';
+  const facts = consultationFacts({ publicat: '2026-12-18', termen: '2026-12-27', termenRegula: rule, termenPrudent: true });
+  assert.match(facts, /2026-12-27, după regula de pe pagina ministerului: „Termenul limita/);
+  assert.match(facts, /ministerul nu spune dacă numără și ziua publicării/);
+  assert.match(facts, /Nu scrie nicăieri câte zile ține consultarea/);
+  assert.match(consultationFacts({ publicat: '2026-10-26', termen: '2026-11-05', termenRegula: 'nespecificat', termenEstimat: true }), /pagina ministerului nu-l spune; am socotit 2026-11-05/);
+});
+
+test('adresa pentru propuneri: și când vine după numele direcției și al persoanei de contact (guv-mmap-20261207-b5c378)', () => {
+  const text =
+    'Cetățenii și instituțiile interesate pot transmite opinii/propuneri/sugestii, în termen de 10 zile lucrătoare de la data publicării, la Ministerul Mediului, Apelor și Pădurilor, ' +
+    'Direcția Generală Management Financiar, Investiții și Logistică.\nPersoana de contact este dna. Cristina Păun, consilier, Direcția Generală Management Financiar, Investiții și Logistică, ' +
+    'telefon: 021/4089567, e-mail: cristina.paun@mmediu.ro .\nAtașamente';
+  assert.equal(contactEmail(text), 'cristina.paun@mmediu.ro');
+  assert.equal(contactEmail('Contact: secretariat@ms.ro. Propunerile pot fi transmise pe adresa:propuneri@ms.ro, Termenul limita'), 'propuneri@ms.ro');
+  assert.equal(contactEmail('Fără adresă despre propuneri.'), null);
 });

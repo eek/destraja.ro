@@ -1,5 +1,6 @@
 // Termenul pentru propuneri la proiectele puse în consultare de ministere (scripts/straja-guvern.mjs): datele de pe
-// pagini, regula termenului și ziua în care se închide consultarea. Funcții pure, ca să le putem testa.
+// pagini, regula termenului, ziua în care se închide consultarea și adresa la care se trimit propunerile. Funcții pure, ca
+// să le putem testa.
 
 const MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
 const pad = (n) => String(n).padStart(2, '0');
@@ -39,8 +40,9 @@ export function addWorkdays(iso, n) {
 
 const KEYWORD = /(?<!\p{L})(propuner|sugesti|observa[țţt]ii|opinii|termen|cet[ăa][țţ]enii|persoanele\s+interesate)/giu;
 const DATE = /p[âa]n[ăa]\s+(?:la\s+data\s+de|[îi]n\s+data\s+de|pe|la)\s+(\d{1,2}[./]\d{1,2}[./]\d{4}|\d{1,2}\s+[a-zăâîșț]+\s+\d{4})/gi;
-// „Cea de a 10-a zi de la data introducerii pe site” (MS): ziua publicării e prima, deci termenul e publicarea + 9 zile.
-// Dacă textul s-ar citi altfel (publicarea + 10), arătăm ziua mai devreme: cine trimite atunci nu trimite prea târziu.
+// „Cea de a 10-a zi de la data introducerii pe site” (MS): ministerul nu spune dacă numără și ziua publicării. Arătăm ziua
+// mai apropiată (publicarea + 9), ca nimeni să nu trimită prea târziu, și spunem asta lângă termen. Oricum ar fi, sunt cele
+// 10 zile cerute de Legea nr. 52/2003, art. 7: o consultare de „9 zile” e doar citirea noastră, nu o greșeală a ministerului.
 const ORDINAL = /a\s+(\d{1,2})-a\s+zi(\s+lucr[ăa]toare)?/gi;
 const DAYS = [/(\d{1,2})\s+zile(\s+lucr[ăa]toare)?/gi, ORDINAL];
 // Cât de departe în urmă căutăm începutul propoziției despre propuneri, de la numărul de zile sau de la dată.
@@ -82,12 +84,33 @@ export function deadlineRule(text) {
   return null;
 }
 
-/** Ziua în care se închide consultarea, din data publicării și regula găsită (fără regulă: minimul legal de 10 zile). */
+/**
+ * Ziua în care se închide consultarea, din data publicării și regula găsită (fără regulă: minimul legal de 10 zile).
+ * `termenPrudent`: regula se poate citi și cu o zi mai târziu („a 10-a zi”), iar noi arătăm ziua mai apropiată.
+ */
 export function deadline(published, rule) {
   if (rule?.date) return { termen: rule.date, termenRegula: rule.text };
   if (rule?.days) {
     const n = rule.ordinal ? rule.days - 1 : rule.days;
-    return { termen: rule.workdays ? addWorkdays(published, n) : addDays(published, n), termenRegula: rule.text };
+    return { termen: rule.workdays ? addWorkdays(published, n) : addDays(published, n), termenRegula: rule.text, ...(rule.ordinal && { termenPrudent: true }) };
   }
   return { termen: addDays(published, 10), termenRegula: 'nespecificat pe pagină; minimul legal de 10 zile (Legea nr. 52/2003, art. 7)', termenEstimat: true };
+}
+
+/** Adresa pentru propuneri: prima de după fraza despre ele. La Mediu, numele direcției și persoana de contact vin înainte. */
+export const contactEmail = (text) => /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/.exec(/(propuner|sugesti|observa)[\s\S]{0,600}/i.exec(text)?.[0] ?? '')?.[0] ?? null;
+
+/**
+ * Rândurile despre consultare din promptul consiliului: fraza ministerului, cu aceeași zi ca pe pagină, și regula că
+ * durata nu se comentează. Pe 18 decembrie 2026 modelele au primit doar data socotită de noi și au scris, în e-mailurile
+ * propuse la patru proiecte ale Ministerului Sănătății, că „9 zile” sunt „sub minimul de 10 zile din Legea 52/2003”.
+ */
+export function consultationFacts({ publicat, termen, termenRegula, termenEstimat, termenPrudent }) {
+  return [
+    `- Publicat pentru consultare: ${publicat}`,
+    termenEstimat
+      ? `- Termen pentru propuneri: pagina ministerului nu-l spune; am socotit ${termen}, minimul legal de 10 zile`
+      : `- Termen pentru propuneri: ${termen}, după regula de pe pagina ministerului: „${termenRegula}”${termenPrudent ? ' (ministerul nu spune dacă numără și ziua publicării; am ales ziua mai apropiată)' : ''}`,
+    '- Data de mai sus e socotită de noi. Nu scrie nicăieri câte zile ține consultarea, că ar fi prea scurtă sau că ar încălca Legea nr. 52/2003.',
+  ].join('\n');
 }

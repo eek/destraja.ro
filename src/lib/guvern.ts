@@ -4,7 +4,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { BillAnalysis } from './types';
-import { officialTitle, type GuvernRow } from './guvern-shared';
+import { groupRows, officialTitle, type GuvernRow, type PublishedAct } from './guvern-shared';
 
 export * from './guvern-shared';
 
@@ -35,7 +35,11 @@ export interface GuvernProject {
   termenRegula: string;
   /** Pagina nu spune termenul: am socotit minimul legal de 10 zile. */
   termenEstimat?: boolean;
+  /** Regula („a 10-a zi”) se poate citi și cu o zi mai târziu; `termen` e ziua mai apropiată. */
+  termenPrudent?: boolean;
+  /** Se mai pot trimite propuneri: termenul n-a trecut și actul n-a apărut. */
   deschis: boolean;
+  publicatCa?: PublishedAct;
   pagina: string;
   email?: string;
   documente: GuvernDoc[];
@@ -77,10 +81,7 @@ export async function getGuvernAnalysis(slug: string): Promise<GuvernAnalysis | 
   return a?.consensus ? a : null;
 }
 
-/**
- * Toate proiectele, cu analiza lor: întâi cele deschise la `today`, de la termenul cel mai apropiat; apoi cele închise, de
- * la cel încheiat cel mai recent.
- */
+/** Toate proiectele, cu analiza lor: cele deschise la `today`, apoi cele publicate, apoi celelalte (groupRows). */
 export async function getGuvernRows(today: string): Promise<GuvernRow[]> {
   const { proiecte } = await getGuvernIndex();
   const rows = await Promise.all(
@@ -93,12 +94,12 @@ export async function getGuvernRows(today: string): Promise<GuvernRow[]> {
         titlu: officialTitle(p.titlu),
         publicat: p.publicat,
         termen: p.termen,
-        deschis: p.termen >= today,
+        deschis: !p.publicatCa && p.termen >= today,
+        act: p.publicatCa ?? null,
         risk: c ? { level: c.riskLevel, score: c.riskScore, plainTitle: c.plainTitle } : null,
       };
     }),
   );
-  return rows.sort((a, b) =>
-    a.deschis !== b.deschis ? Number(b.deschis) - Number(a.deschis) : a.deschis ? a.termen.localeCompare(b.termen) || a.slug.localeCompare(b.slug) : b.termen.localeCompare(a.termen) || a.slug.localeCompare(b.slug),
-  );
+  const { open, published, closed } = groupRows(rows, today);
+  return [...open, ...published, ...closed];
 }

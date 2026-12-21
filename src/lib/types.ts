@@ -132,32 +132,27 @@ export interface BillNews {
   checkedAt: string | null;
   /** Ultima rulare din indexul de știri (straja-news --index), când e mai nouă decât căutarea pe web. */
   indexCheckedAt?: string;
+  /** Articolele chiar despre proiect: pe ele le numărăm peste tot. */
   articles: PressArticle[];
+  /** Articolele care doar pomenesc proiectul, pe pagina lui, separat. */
+  mentions: PressMention[];
 }
 
-/** Poziția articolului față de proiect, clasificată de cei trei cititori (scripts/straja-stance.mjs). */
+/** Ce predomină în articol față de proiect, clasificat de cei trei cititori (scripts/straja-stance.mjs). */
 export type PressStance = 'critical' | 'supportive' | 'neutral' | 'mixed';
-export type PressSource =
-  | 'national_news'
-  | 'local_news'
-  | 'trade_press'
-  | 'party_or_politician'
-  | 'aggregator'
-  | 'opinion_blog'
-  | 'ngo_or_institution';
 
-export interface PressArticle {
+export interface PressMention {
   url: string;
   title: string;
   outlet: string;
   domain: string;
   publishedAt: string | null;
-  /** Publicație din lista noastră (data/news-outlets.json); celelalte apar doar după clasificare. */
-  listed: boolean;
-  /** Null dacă nu e clasificat, dacă modelele nu sunt destul de sigure sau dacă e doar un comunicat (`release`). */
+}
+
+export interface PressArticle extends PressMention {
+  /** Null dacă nu l-au clasificat la fel cel puțin doi cititori sau dacă e doar un comunicat (`release`). */
   stance: PressStance | null;
-  source: PressSource | null;
-  /** Comunicatul unui partid sau politician, publicat ca știre: pe site, „Doar comunicat”, fără poziție. */
+  /** Comunicatul sau declarațiile cuiva, publicate ca știre: pe site, „Doar comunicat”, fără poziție. */
   release: boolean;
 }
 

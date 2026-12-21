@@ -6,7 +6,7 @@ import { listMove } from './score-history';
 import { getBalanceSummary } from './balance';
 import { recentPress } from './stats';
 import { positionsSummary } from './positions';
-import { pressArticle, stanceCounts, type RawPressItem } from './press';
+import { pressArticle, pressMention, stanceCounts, type RawPressItem } from './press';
 import type { SignatureInfo } from './tidy-tables';
 import { ourCopyFor } from './documente';
 
@@ -195,6 +195,7 @@ export async function getBillNews(slug: string): Promise<BillNews | null> {
     const raw = JSON.parse(await fs.readFile(path.join(NEWS_DIR, `${slug}.json`), 'utf8'));
     const seen = new Set<string>();
     const articles: BillNews['articles'] = [];
+    const mentions: BillNews['mentions'] = [];
     // Întâi publicațiile din listă, apoi celelalte linkuri verificate, dacă cititorii le-au clasificat ca fiind despre proiect.
     const items: [RawPressItem, boolean][] = [
       ...(raw.articles ?? []).map((it: RawPressItem) => [it, true] as [RawPressItem, boolean]),
@@ -206,15 +207,17 @@ export async function getBillNews(slug: string): Promise<BillNews | null> {
       const key = `${item.domain.replace(/^(www|m|amp)\./, '')}|${clean.toLowerCase()}`;
       if (seen.has(key)) continue;
       const article = pressArticle(item, listed, clean);
-      if (!article) continue;
+      const mention = !article && listed ? pressMention(item, clean) : null;
+      if (article) articles.push(article);
+      else if (mention) mentions.push(mention);
+      else continue;
       seen.add(key);
-      articles.push(article);
     }
-    articles.sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
+    for (const list of [articles, mentions]) list.sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
     // Indexul de știri trece zilnic prin toate proiectele Senatului, chiar și când nu găsește nimic nou pentru unul anume.
     const run = await fs.readFile(path.join(ROOT, 'data', 'news-index-run.json'), 'utf8').then((s) => JSON.parse(s).lastRun as string, () => undefined);
     const indexCheckedAt = [raw.indexCheckedAt, run].filter(Boolean).sort().at(-1);
-    return { checkedAt: raw.checkedAt, ...(indexCheckedAt && { indexCheckedAt }), articles };
+    return { checkedAt: raw.checkedAt, ...(indexCheckedAt && { indexCheckedAt }), articles, mentions };
   } catch {
     return null;
   }

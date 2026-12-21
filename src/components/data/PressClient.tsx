@@ -15,7 +15,7 @@ import { trackAttrs } from '@/lib/analytics';
 import CoalitionMatrix from './CoalitionMatrix';
 import Dossier from './Dossier';
 import { CesList, CrossPartyList, Headlines, PanelTitle, PartyDetail, buildHeadlines } from './PressPanels';
-import PressCoverage, { type CoverageItem } from './PressCoverage';
+import PressCoverage, { type Coverage } from './PressCoverage';
 import CiteTerms from './CiteTerms';
 import PositionsRanking, { rankByPositions } from './PositionsRanking';
 
@@ -56,7 +56,7 @@ function pressSummary(ranked: BillLite[], stats: Stats, counts: RiskCounts, date
   return lines.join('\n');
 }
 
-export default function PressClient({ bills: initial, coverage, builtOn }: { bills: BillLite[]; coverage: CoverageItem[]; builtOn: string }) {
+export default function PressClient({ bills: initial, coverage, builtOn }: { bills: BillLite[]; coverage: Coverage; builtOn: string }) {
   const bills = useLiveBills(initial);
   const stats = useMemo(() => computeStats(bills), [bills]);
   const counts = useMemo(() => riskCounts(bills), [bills]);
@@ -164,9 +164,9 @@ export default function PressClient({ bills: initial, coverage, builtOn }: { bil
           </div>
         </div>
 
-        {coverage.length > 0 && (
+        {coverage.total > 0 && (
           <section id="articole" aria-label="Ce scrie presa despre proiecte" className={`${panel} scroll-mt-24 p-5 sm:p-7`}>
-            <PressCoverage items={coverage} builtOn={builtOn} />
+            <PressCoverage coverage={coverage} builtOn={builtOn} />
           </section>
         )}
 

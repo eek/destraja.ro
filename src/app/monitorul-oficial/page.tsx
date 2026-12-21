@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { getMoLaws, getMoPre1990, getMoStats, type MoCategory, type MoStats } from '@/lib/mo';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, CalendarClock, Clock, ExternalLink, Landmark, Megaphone } from 'lucide-react';
 import type { CdepListItem } from '@/lib/cdep';
 import { dayDiff, shortCommittee, stageLabel } from '@/lib/cdep-text';

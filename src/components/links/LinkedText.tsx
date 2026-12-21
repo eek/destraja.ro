@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { type LinkMaps, splitLinks } from '@/lib/linkify';
 
 /** Cum arată o trimitere în text: subliniată discret, în culoarea textului din jur (ca legăturile din benzile de stadiu). */
@@ -19,7 +19,7 @@ export default function LinkedText({ text, maps, self = [] }: { text: string | n
         typeof p === 'string' ? (
           p
         ) : p.type === 'bill' ? (
-          <Link key={i} href={p.href} prefetch={false} className={refLinkCls}>
+          <Link key={i} href={p.href} className={refLinkCls}>
             {p.text}
           </Link>
         ) : (

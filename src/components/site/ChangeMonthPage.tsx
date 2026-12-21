@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowRight } from 'lucide-react';
 import type { Change, ChangeKind } from '@/lib/changelog';
 import { changeMonths, splitLead } from '@/lib/changelog-months';

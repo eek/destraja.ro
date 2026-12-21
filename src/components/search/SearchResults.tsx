@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowRight, ExternalLink, ScrollText, Scale, UserRound } from 'lucide-react';
 import { PartyTag, RiskChip, btnSecondary, linkCls, segCls } from '@/components/ui';
@@ -97,7 +97,7 @@ function Passage({ text, q, terms, maps, self }: { text: string; q: string; term
 function PersonRow({ p, onOpen }: { p: Person; onOpen: () => void }) {
   return (
     <li>
-      <Link href={`/parlamentari/${p.s}`} prefetch={false} onClick={onOpen} className="group flex min-h-14 items-center gap-3.5 py-3">
+      <Link href={`/parlamentari/${p.s}`} onClick={onOpen} className="group flex min-h-14 items-center gap-3.5 py-3">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sunken text-muted">
           <UserRound className="h-5 w-5" aria-hidden />
         </span>
@@ -140,7 +140,7 @@ function ActRow({ a, onOpen }: { a: ActHit; onOpen: () => void }) {
 function OrdinanceRow({ o, onOpen }: { o: Ordinance; onOpen: () => void }) {
   return (
     <li>
-      <Link href={o.url} prefetch={false} onClick={onOpen} className="group flex min-h-14 items-start gap-3.5 py-3">
+      <Link href={o.url} onClick={onOpen} className="group flex min-h-14 items-start gap-3.5 py-3">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sunken text-muted">
           <ScrollText className="h-5 w-5" aria-hidden />
         </span>
@@ -178,7 +178,7 @@ function PressRow({ a, outlets, about: aboutAll, onOpen }: { a: PressHit; outlet
           {about.map(([id, href], i) => (
             <Fragment key={href}>
               {i > 0 && ', '}
-              <Link href={href} prefetch={false} className={linkCls}>
+              <Link href={href} className={linkCls}>
                 {id}
               </Link>
             </Fragment>
@@ -211,7 +211,7 @@ function BillRow({ b, q, stage, lawHref, maps, onOpen }: { b: BillHit; q: string
         )}
       </div>
       <h3 className="mt-2.5 font-display text-[1.3rem] leading-[1.25] text-ink">
-        <Link href={b.url} prefetch={false} onClick={onOpen} className="hover:underline hover:decoration-1 hover:underline-offset-4">
+        <Link href={b.url} onClick={onOpen} className="hover:underline hover:decoration-1 hover:underline-offset-4">
           {b.title}
         </Link>
       </h3>
@@ -468,11 +468,11 @@ export default function SearchResults() {
             {bills.state === 'error' && (
               <p className="py-6 text-[15px] leading-7 text-body">
                 Căutarea nu răspunde acum. Încearcă din nou în câteva minute. Între timp găsești proiectele pe{' '}
-                <Link href="/senat" prefetch={false} className={linkCls}>
+                <Link href="/senat" className={linkCls}>
                   Senat
                 </Link>{' '}
                 și pe{' '}
-                <Link href="/camera" prefetch={false} className={linkCls}>
+                <Link href="/camera" className={linkCls}>
                   Camera
                 </Link>
                 .
@@ -527,7 +527,7 @@ export default function SearchResults() {
               </button>
             )}
             {bills.state === 'done' && bills.number === 'found' && hits.length === 1 && (
-              <Link href={searchHref(hits[0].title)} prefetch={false} className={`${linkCls} inline-flex min-h-11 items-center gap-1.5 text-sm`}>
+              <Link href={searchHref(hits[0].title)} className={`${linkCls} inline-flex min-h-11 items-center gap-1.5 text-sm`}>
                 Vezi și proiecte asemănătoare
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>

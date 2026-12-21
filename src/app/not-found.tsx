@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { TowerIcon } from '@/components/Logo';
 import { Container, linkCls } from '@/components/ui';
 import SearchBox from '@/components/search/SearchBox';

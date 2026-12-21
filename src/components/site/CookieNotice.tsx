@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { usePathname } from 'next/navigation';
 import { TowerIcon } from '@/components/Logo';
 import { CONSENT_EVENT, readConsent, saveConsent } from '@/lib/analytics';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import type { BillLite } from '@/lib/types';
 import { byRiskDesc } from '@/lib/stats';
 import { trackAttrs } from '@/lib/analytics';

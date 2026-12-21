@@ -6,7 +6,7 @@
 //   3. Inspector Akoma Ntoso 3.0 XML ↔ Lean 4: 5 studii de caz side-by-side din XML real și teoreme compilate
 
 import { useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowRight, Check, Code2, Copy, GitCompareArrows, Network } from 'lucide-react';
 import {
   BROKEN_CHECK_LABEL,

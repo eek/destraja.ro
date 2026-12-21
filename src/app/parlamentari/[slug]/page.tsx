@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import type { Metadata } from 'next';
 import { ArrowDown, ArrowLeft } from 'lucide-react';
 import { getAllBillsLite } from '@/lib/bills';

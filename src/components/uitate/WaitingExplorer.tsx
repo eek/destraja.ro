@@ -5,7 +5,7 @@
 // adresă (#proiecte?etapa=comisii&an=2021…), ca o vedere filtrată să poată fi trimisă; barele de mai sus (vechime,
 // stadii, comisii) sunt linkuri către astfel de adrese.
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowUpRight, SlidersHorizontal, X } from 'lucide-react';
 import { EMPTY, LIST_ID, SORTS, TACIT_TEXT, applyFilters, fromHash, isFiltered, toHash, unpackRows, type ListFile, type ListFilters, type ListRow } from '@/lib/uitate-list';
 

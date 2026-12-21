@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowRight, ExternalLink, Hourglass } from 'lucide-react';
 import type { Stillness, WaitKey } from '@/lib/uitate';
 import { formatDateRo } from '@/lib/format';

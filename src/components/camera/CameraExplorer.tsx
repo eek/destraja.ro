@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowDownRight, ArrowUp, ArrowUpRight, CalendarClock, ChevronDown, Clock, Info, Landmark, Megaphone, Search, Wrench, X } from 'lucide-react';
 import type { CdepListItem } from '@/lib/cdep';
 import type { RiskLevel } from '@/lib/types';

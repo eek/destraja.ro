@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowLeft } from 'lucide-react';
 import { lastFilters } from '@/lib/useListAddress';
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useId } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import type { VoteChoice } from '@/lib/types';
 import type { MpListsFile, MpVoteItem } from '@/lib/liste';
 import { useMoreRows } from '@/lib/useLazyList';
@@ -27,7 +27,6 @@ function Row({ v, firstNew }: { v: MpVoteItem; firstNew: boolean }) {
       {/* Fără preîncărcare: sute de rânduri ar cere fiecare pagina proiectului lor când ajung pe ecran. */}
       <Link
         href={v.href}
-        prefetch={false}
         className="group grid gap-x-4 gap-y-1 px-4 py-3.5 transition-colors hover:bg-sunken/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus sm:grid-cols-[5.5rem_minmax(0,1fr)_11rem] sm:items-baseline sm:px-6"
       >
         <span className="text-xs tabular-nums text-muted">

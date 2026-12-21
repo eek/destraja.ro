@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { AlertTriangle, ChevronDown, Download, ExternalLink, Flame, Layers, Search, X } from 'lucide-react';
 import type { BillLite } from '@/lib/types';
 import { MODELS } from '@/lib/site';

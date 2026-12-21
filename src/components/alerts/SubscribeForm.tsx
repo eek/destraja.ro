@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { MailCheck } from 'lucide-react';
 import type { AlertLevel } from '@/lib/alerts';
 import { suggestEmail } from '@/lib/email-typos';

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { Container, btnSecondary, linkCls, panel } from '@/components/ui';
 import CopyLine from '@/components/mcp/CopyLine';

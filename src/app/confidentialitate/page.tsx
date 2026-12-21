@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { Check, X } from 'lucide-react';
 import { ANALYTICS_RETENTION, CONTACT_EMAIL, OPERATOR_NAME, POLICY_UPDATED } from '@/lib/site';
 import { GA_COOKIES } from '@/lib/analytics';

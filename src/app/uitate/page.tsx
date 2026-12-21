@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { BANDS, OUTCOMES, WAITS, getUitate, type OutcomeKey } from '@/lib/uitate';
 import { todayISO } from '@/lib/format';
 import { Container, linkCls, panel } from '@/components/ui';

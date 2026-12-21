@@ -1,5 +1,5 @@
 import { memo, type CSSProperties, type ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowRight, Check, ExternalLink, Undo2 } from 'lucide-react';
 import type { CdepListItem } from '@/lib/cdep';
 import type { RiskLevel } from '@/lib/types';

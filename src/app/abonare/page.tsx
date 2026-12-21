@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { CalendarClock, FilePlus2, Newspaper, PenLine } from 'lucide-react';
 import { Container, linkCls, panel } from '@/components/ui';
 import SubscribeForm from '@/components/alerts/SubscribeForm';

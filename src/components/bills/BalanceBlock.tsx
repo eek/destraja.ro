@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ChevronRight } from 'lucide-react';
 import type { BalanceSummary, RiskLevel } from '@/lib/types';
 import { RISK, fixLevel } from '@/lib/risk';

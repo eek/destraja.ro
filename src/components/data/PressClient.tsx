@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { Check, Copy, Download } from 'lucide-react';
 import type { BillLite } from '@/lib/types';
 import { CONTENT_LICENSE, SITE_URL } from '@/lib/site';

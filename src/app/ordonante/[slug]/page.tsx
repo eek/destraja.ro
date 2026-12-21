@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, FileText } from 'lucide-react';
 import { getOugAnalysis, getOugApprovals, getOugItems, getOugPageSlugs, getOugStates, ougLabel } from '@/lib/ordonante';

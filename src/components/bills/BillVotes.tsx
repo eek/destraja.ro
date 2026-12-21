@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowDown, ExternalLink } from 'lucide-react';
 import type { CommitteeStatement, PlenaryVote, VoteChoice, VoteMember } from '@/lib/types';
 import type { BillVotesPage } from '@/lib/votes';

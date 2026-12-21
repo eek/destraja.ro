@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import type { CdepSheet } from '@/lib/cdep';
 import { cdepParty } from '@/lib/cdep';
 import { countWord, slugify } from '@/lib/format';

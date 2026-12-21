@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { Shuffle } from 'lucide-react';
 import type { OugRow } from '@/lib/ordonante';
 import { ougLabel, shortCite, stateLabel } from '@/lib/ordonante';

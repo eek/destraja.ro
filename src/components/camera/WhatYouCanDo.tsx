@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { actionLabel, type CameraAction } from '@/lib/camera-action';
 import { shortCommittee } from '@/lib/cdep-text';
 import { formatDateRo } from '@/lib/format';

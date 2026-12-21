@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { FileText } from 'lucide-react';
 import type { EnrichedBill } from '@/lib/types';
 import { MODELS } from '@/lib/site';

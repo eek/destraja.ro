@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import type { Metadata } from 'next';
 import { ArrowRight, ChevronDown, ExternalLink, FileText } from 'lucide-react';
 import { getAllBills, getBillBySlug, getBillExtractedTexts, toLite } from '@/lib/bills';
@@ -482,7 +482,7 @@ export default async function BillDetailPage({ params }: PageProps) {
           {/* Textele au pagina lor: aici erau până la 70% din HTML, trimise de două ori, într-o secțiune închisă. Fără
               prefetch, altfel s-ar descărca tot la fiecare vizită. */}
           {texts > 0 && (
-            <Link href={`/legi/${slug}/text`} prefetch={false} className={`${panel} ${summaryCls}`}>
+            <Link href={`/legi/${slug}/text`} className={`${panel} ${summaryCls}`}>
               Textul integral din PDF-urile oficiale ({texts})
               <ArrowRight className="h-5 w-5 shrink-0 text-muted" aria-hidden />
             </Link>

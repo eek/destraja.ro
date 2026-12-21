@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import ChangeJournal from '@/components/site/ChangeJournal';
 import { Container, linkCls } from '@/components/ui';
 import { getJournal } from '@/lib/jurnal';

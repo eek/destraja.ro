@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowRight, ArrowUpRight, BellRing, CheckCircle2, Clock, FileText, Layers, ShieldAlert } from 'lucide-react';
 import type { BillLite } from '@/lib/types';
 import { countWord } from '@/lib/format';

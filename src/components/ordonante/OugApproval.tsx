@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import type { OugApproval, OugApprovalRoute, OugApprovalSenat } from '@/lib/ordonante';
 import { todayISO } from '@/lib/format';
 import OugAgenda from './OugAgenda';

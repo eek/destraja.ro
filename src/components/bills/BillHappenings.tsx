@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowDown, ExternalLink, History } from 'lucide-react';
 import { panel } from '@/components/ui';
 import { trackAttrs } from '@/lib/analytics';

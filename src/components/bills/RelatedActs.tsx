@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ChevronDown, Layers } from 'lucide-react';
 import type { RelatedAct, RelatedRow } from '@/lib/related';
 import { countWord } from '@/lib/format';

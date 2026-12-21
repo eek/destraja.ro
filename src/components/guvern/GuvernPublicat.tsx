@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import type { GuvernProject } from '@/lib/guvern';
 import { actName, gazette } from '@/lib/guvern-shared';
 import { formatDateRo } from '@/lib/format';

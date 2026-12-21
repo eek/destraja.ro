@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import type { Amendment, AmendmentAuthor, BillAmendments as Data } from '@/lib/types';
 import { mpKey } from '@/lib/stats';

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { CircleHelp } from 'lucide-react';
 import { RISK_MEANING, RISK_MEANING_MORE } from '@/lib/risk';
 import { trackAttrs } from '@/lib/analytics';

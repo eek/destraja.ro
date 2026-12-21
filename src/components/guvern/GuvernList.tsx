@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import type { GuvernRow } from '@/lib/guvern-shared';
 import { actName, gazette, groupRows, roDeadline, shortInstitution, tipLabel } from '@/lib/guvern-shared';
 import { RISK } from '@/lib/risk';

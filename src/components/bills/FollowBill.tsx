@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { Bookmark, BookmarkCheck, CircleAlert } from 'lucide-react';
 import { addFollow, markSeen, removeFollow, snapshotOf } from '@/lib/follow';
 import { loadFollowState, updateList, useFollowed } from '@/lib/useFollowed';

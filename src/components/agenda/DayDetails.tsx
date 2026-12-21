@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactNode, type RefObject, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ChevronDown, ExternalLink, Search } from 'lucide-react';
 import type { AgendaChamber } from '@/lib/agenda';
 import type { CalItem, CalSession } from '@/lib/agenda-calendar';

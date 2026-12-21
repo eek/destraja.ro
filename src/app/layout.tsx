@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: '%s · destrajă.ro',
   },
   description:
-    'Proiectele de lege din consultarea publică a Senatului și din dezbaterea Camerei Deputaților, explicate într-o propoziție, evaluate de Gemini, Claude și ChatGPT, cu obiecția oficială pregătită în 60 de secunde.',
+    'Proiectele de lege din consultarea publică a Senatului și din dezbaterea Camerei Deputaților, explicate într-o propoziție și evaluate de modele AI, cu obiecția oficială pregătită în 60 de secunde.',
   openGraph: {
     type: 'website',
     locale: 'ro_RO',

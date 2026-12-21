@@ -1,7 +1,8 @@
-// Datele pentru „Ce e nou azi” (src/lib/azi.ts), adunate la build din aceleași fișiere ca restul site-ului: fișele Senatului
+// Datele pentru „Ce e nou” (src/lib/azi.ts) și pentru termene, adunate la build din aceleași fișiere ca restul site-ului: fișele Senatului
 // (data/senat-bills.json), ale Camerei (data/cdep), analizele (data/analyses: prima analiză, refacerile, corecturile),
-// presa verificată (data/news), pozițiile organizațiilor (data/positions), opiniile depuse pe senat.ro și publicarea în
-// Monitorul Oficial (data/mo/legi.json). Doar proiectele cu analiză: fiecare rând are riscul lui.
+// presa verificată (data/news), pozițiile organizațiilor (data/positions), opiniile depuse pe senat.ro, publicarea în
+// Monitorul Oficial (data/mo/legi.json) și ordonanțele de urgență (data/ordonante). Fără analiză intră doar un proiect al
+// Camerei cu un termen deschis: lista termenelor le promite pe toate.
 import type { BillAnalysis, EnrichedBill } from './types';
 import { getAllBills } from './bills';
 import { getChamberPress } from './camera-press';
@@ -9,6 +10,7 @@ import { getCdepAnalysis, getCdepBill, getCdepIndex, type CdepBill, type CdepRow
 import { STAGES } from './cdep-text';
 import { resolveStatus } from './bill-status';
 import { getMoLaws, type MoLaw } from './mo';
+import { getOugRows, ougLabel, type OugRow } from './ordonante';
 import { REASON_LABEL, bucharestDay, scoreMove } from './score-history';
 import { countWord, fmt, todayISO } from './format';
 import { daysBetween, type AziDeadline, type AziEvent, type AziItem } from './azi';
@@ -75,7 +77,7 @@ export function chamberStep(action: string): { text: string; weight: number } | 
   const decree = /promulgat[aă]? prin decret nr\. ?(\d+\/\d{4})/i.exec(a);
   if (decree) return { text: `Promulgat prin decretul nr. ${decree[1]}`, weight: 95 };
   if (/trimitere la presedintele romaniei pentru promulgare/.test(p)) return { text: 'Trimis președintelui la promulgare', weight: 85 };
-  if (/^primit de la senat/.test(p)) return { text: 'A ajuns la Cameră, după votul Senatului', weight: 80 };
+  if (/^primit de la senat/.test(p)) return { text: 'A ajuns la Cameră, de la Senat', weight: 80 };
   if (/retras/.test(p) && /initiator/.test(p)) return { text: 'Retras de inițiator', weight: 75 };
   const report = /^primire raport (suplimentar )?(favorabil|de respingere)[^:]*de la: ([^;—]+)/i.exec(a);
   if (report) return { text: `Raport ${plain(report[2]) === 'favorabil' ? 'favorabil' : 'de respingere'} de la ${committee(report[3])}`, weight: 45 };
@@ -132,62 +134,99 @@ function pressEvent(dates: string[], since: string): AziEvent[] {
   return [{ kind: 'presa', date: recent.at(-1)!, text: recent.length === 1 ? 'Un articol nou în presă' : `${countWord(recent.length, 'articol nou', 'articole noi')} în presă`, weight: 10 }];
 }
 
-function senateItem(b: EnrichedBill, law: MoLaw | undefined, since: string, recentSince: string): AziItem {
+/** Un proiect din lista Camerei, cu fișa lui. */
+type ChamberSheet = { row: CdepRow; bill: CdepBill };
+
+const atChamber = ({ row, bill }: ChamberSheet, today: string) => AT_CHAMBER.has(resolveStatus({ ...bill, stadiu: row.stadiu }, today).stage);
+
+/** Termenele de pe fișa Camerei; contează doar cât proiectul e acolo (atChamber). */
+function chamberDeadlines({ bill }: ChamberSheet, consultationHref: string, href: string): AziDeadline[] {
+  const out: AziDeadline[] = [];
+  if (bill.fisa.consultare?.termen) out.push({ kind: 'consultare-camera', date: bill.fisa.consultare.termen, href: consultationHref });
+  if (bill.fisa.comisii?.termenAmendamente) out.push({ kind: 'amendamente', date: bill.fisa.comisii.termenAmendamente, href });
+  return out;
+}
+
+/**
+ * Un proiect din lista Senatului. `sheet`: fișa Camerei, dacă a ajuns și acolo; termenele și pașii ei intră în același
+ * rând, spre pagina de la Senat, singura pe care o are.
+ */
+export function senateItem(b: EnrichedBill, law: MoLaw | undefined, since: string, recentSince: string, today: string, sheet?: ChamberSheet): AziItem {
   const c = b.analysis.consensus;
   const rows = b.timeline.map((t) => ({ date: iso(t.date), action: t.action }));
   const registered = rows.find((r) => /^înregistrat la senat/i.test(r.action))?.date ?? null;
   const pressDates = (b.news?.articles ?? []).flatMap((a) => (a.publishedAt ? [a.publishedAt.slice(0, 10)] : []));
   const deadline = iso(b.consultationDeadline);
-  const deadlines: AziDeadline[] = b.leftListAt ? [] : [{ kind: 'consultare-senat', date: deadline, href: `/legi/${b.slug}` }];
+  const href = `/legi/${b.slug}`;
+  const deadlines: AziDeadline[] = b.leftListAt ? [] : [{ kind: 'consultare-senat', date: deadline, href }];
+  // O fișă înregistrată la Cameră înaintea proiectului de la Senat e a altui proiect: Pl-x 182/2026, din martie, era legat
+  // de B549/2026, din octombrie, fiindcă fișa scria greșit anul numărului de la Senat.
+  const chamber = sheet && !(registered && sheet.row.inregistrat < registered) ? sheet : null;
+  const there = chamber !== null && atChamber(chamber, today);
+  // Fișa Camerei scrie și pașii de la Senat, pe care îi avem deja din fișa Senatului.
+  const chamberRows = (chamber?.bill.fisa.timeline ?? []).filter((t) => !/senat/i.test(t.camera ?? '')).map((t) => ({ date: iso(t.data), action: t.actiune }));
+  if (there) deadlines.push(...chamberDeadlines(chamber, href, href));
   return {
     key: b.slug,
-    chamber: 'senat',
-    href: `/legi/${b.slug}`,
-    numar: b.id,
+    chamber: there ? 'camera' : 'senat',
+    href,
+    numar: chamber ? `${b.id} (${chamber.row.numar})` : b.id,
     title: c.plainTitle,
     level: c.riskLevel,
     score: c.riskScore,
     events: [
       ...analysisEvents(b.analysis, registered, since, `În consultare la Senat până pe ${longDay(deadline)}`),
       ...steps(rows, senateStep, since),
+      ...steps(chamberRows, chamberStep, since),
       ...moEvent(law, since),
       ...pressEvent(pressDates, recentSince),
     ],
     deadlines,
     attention: {
       press: pressDates.filter((d) => d >= recentSince).length,
-      positions: (b.positions?.positions ?? []).filter((p) => p.date && daysBetween(p.date.slice(0, 10), todayISO()) <= POSITION_DAYS).length,
+      positions: (b.positions?.positions ?? []).filter((p) => p.date && daysBetween(p.date.slice(0, 10), today) <= POSITION_DAYS).length,
       opinions: b.publicOpinions.filter((o) => iso(o.date) >= recentSince).length,
     },
   };
 }
 
-function chamberItem(row: CdepRow, bill: CdepBill, a: BillAnalysis, law: MoLaw | undefined, since: string, recentSince: string, today: string, pressDates: string[]): AziItem {
-  const c = a.consensus;
+export function chamberItem(sheet: ChamberSheet, a: BillAnalysis | null, law: MoLaw | undefined, since: string, recentSince: string, today: string, pressDates: string[]): AziItem {
+  const { row, bill } = sheet;
   const rows = bill.fisa.timeline.map((t) => ({ date: iso(t.data), action: t.actiune }));
-  const stage = resolveStatus({ ...bill, stadiu: row.stadiu }, today).stage;
   const href = `/camera/${row.slug}`;
-  const deadlines: AziDeadline[] = [];
-  if (AT_CHAMBER.has(stage)) {
-    if (bill.fisa.consultare?.termen) deadlines.push({ kind: 'consultare-camera', date: bill.fisa.consultare.termen, href: `${href}#consultare` });
-    if (bill.fisa.comisii?.termenAmendamente) deadlines.push({ kind: 'amendamente', date: bill.fisa.comisii.termenAmendamente, href });
-  }
   return {
     key: row.slug,
     chamber: 'camera',
     href,
     numar: row.numar,
-    title: c.plainTitle,
-    level: c.riskLevel,
-    score: c.riskScore,
+    title: a?.consensus.plainTitle ?? row.titlu,
+    level: a?.consensus.riskLevel ?? null,
+    score: a?.consensus.riskScore ?? null,
     events: [
-      ...analysisEvents(a, row.inregistrat, since, `Înregistrat la Cameră pe ${longDay(row.inregistrat)}`),
+      ...(a ? analysisEvents(a, row.inregistrat, since, `Înregistrat la Cameră pe ${longDay(row.inregistrat)}`) : []),
       ...steps(rows, chamberStep, since),
       ...moEvent(law, since),
       ...pressEvent(pressDates, recentSince),
     ],
-    deadlines,
+    deadlines: atChamber(sheet, today) ? chamberDeadlines(sheet, `${href}#consultare`, href) : [],
     attention: { press: pressDates.filter((d) => d >= recentSince).length, positions: 0, opinions: 0 },
+  };
+}
+
+/** O ordonanță de urgență analizată, în ziua publicării: e deja lege, deci n-are termen, doar pasul. */
+function ougItem(x: OugRow & { mo: NonNullable<OugRow['mo']>; risk: NonNullable<OugRow['risk']> }): AziItem {
+  const force = x.inForce === x.mo.date ? ', în vigoare de la publicare' : x.inForce ? `, în vigoare din ${longDay(x.inForce)}` : ' publicată în Monitorul Oficial';
+  return {
+    key: x.slug,
+    chamber: 'guvern',
+    href: `/ordonante/${x.slug}`,
+    numar: ougLabel(x),
+    title: x.risk.plainTitle,
+    level: x.risk.level,
+    score: x.risk.score,
+    events: [{ kind: 'etapa', date: x.mo.date, text: `Ordonanță de urgență${force}`, weight: 100 }],
+    deadlines: [],
+    attention: { press: 0, positions: 0, opinions: 0 },
   };
 }
 
@@ -195,20 +234,29 @@ const shift = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + 
 
 /**
  * Toate proiectele cu ceva de spus în ultimele două săptămâni sau cu un termen încă deschis. Ordinea o face rankToday,
- * în pagină. Proiectele de la Senat ajunse la Cameră rămân pe pagina lor de la Senat (/legi), ca peste tot pe site.
+ * în pagină. Proiectele de la Senat ajunse la Cameră rămân pe pagina lor de la Senat (/legi), ca peste tot pe site, cu
+ * termenele și pașii de la Cameră (B522/2026, PL-x 815/2026: amendamente până pe 28 decembrie, după votul Senatului).
  */
 export async function getTodayItems(today = todayISO()): Promise<AziItem[]> {
   const since = shift(today, -KEEP_DAYS);
   const recentSince = shift(today, -RECENT_DAYS);
-  const [senate, index, mo, chamberPress] = await Promise.all([getAllBills(), getCdepIndex(), getMoLaws(), getChamberPress()]);
-  const items = senate.map((b) => senateItem(b, mo?.bills[b.slug], since, recentSince));
-  for (const row of index?.proiecte ?? []) {
-    if (row.senat) continue;
-    const [bill, a] = await Promise.all([getCdepBill(row.slug), getCdepAnalysis(row.slug)]);
-    if (!bill || bill.senat || !a) continue;
+  const [senate, index, mo, chamberPress, ordinances] = await Promise.all([getAllBills(), getCdepIndex(), getMoLaws(), getChamberPress(), getOugRows()]);
+  const sheets = await Promise.all((index?.proiecte ?? []).map(async (row) => ({ row, bill: await getCdepBill(row.slug), analysis: await getCdepAnalysis(row.slug) })));
+  const items: AziItem[] = [];
+  const linked = new Map<string, ChamberSheet>();
+  for (const { row, bill, analysis } of sheets) {
+    if (!bill) continue;
+    const senat = row.senat ?? bill.senat;
+    if (senat) {
+      // Două fișe legate de același proiect: cea înregistrată mai târziu la Cameră.
+      if (row.inregistrat >= (linked.get(senat)?.row.inregistrat ?? '')) linked.set(senat, { row, bill });
+      continue;
+    }
     const pressDates = (chamberPress.get(row.slug)?.news.articles ?? []).flatMap((x) => (x.publishedAt ? [x.publishedAt.slice(0, 10)] : []));
-    items.push(chamberItem(row, bill, a, mo?.bills[row.slug], since, recentSince, today, pressDates));
+    items.push(chamberItem({ row, bill }, analysis, mo?.bills[row.slug], since, recentSince, today, pressDates));
   }
+  items.push(...senate.map((b) => senateItem(b, mo?.bills[b.slug], since, recentSince, today, linked.get(b.slug))));
+  for (const x of ordinances) if (x.mo && x.risk && x.mo.date >= since) items.push(ougItem({ ...x, mo: x.mo, risk: x.risk }));
   // Fără nimic recent și fără un termen deschis, proiectul nu are ce căuta în listă.
   return items.filter((i) => i.events.length > 0 || i.deadlines.some((d) => d.date >= today));
 }

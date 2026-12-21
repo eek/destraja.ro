@@ -157,7 +157,7 @@ const STAGE_NOTE: Partial<Record<StageKey, string>> = {
   comisii: 'Comisia de specialitate pregătește raportul.',
   raport: 'Raportul e gata; proiectul așteaptă votul.',
   plen: 'Pus pe ordinea de zi a plenului; votul nu apare încă pe fișă.',
-  altele: 'Întors la Parlament sau în altă procedură.',
+  altele: 'Așteaptă avizele sau a fost întors la Parlament.',
 };
 
 /** Pătrățelele unei etape, pe rânduri, roșul întâi. */

@@ -432,7 +432,7 @@ export default function CameraExplorer({
           {rated < universe.length ? (
             <>
               Am analizat <strong className="font-semibold text-ink">{nr(rated)}</strong> din cele {nr(universe.length)}
-              {countWord(universe.length, 'proiect', 'proiecte').replace(/^\d+/, '')} {where} ({Math.round((rated / universe.length) * 100)}%); încă fără analiză:{' '}
+              {countWord(universe.length, 'proiect', 'proiecte').replace(/^\d+/, '')} {where} ({Math.floor((rated / universe.length) * 100)}%); încă fără analiză:{' '}
               {universe.length - rated}. Dintre cele analizate, <strong className="font-semibold text-ink">{counts.red}</strong> au scor de risc de la 6,8 în sus.{' '}
               {shareWords(counts.yellow, rated)} au risc moderat, iar restul, risc redus.
             </>

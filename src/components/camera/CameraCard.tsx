@@ -75,7 +75,7 @@ export default function CameraCard({ p, today, year }: { p: CdepListItem; today:
           ) : (
             <span className="inline-flex min-h-8 items-center rounded-full bg-sunken px-2.5 text-xs font-semibold text-muted">Fără analiză</span>
           )}
-          <span className="text-xs font-medium tabular-nums text-muted">{p.numar}</span>
+          <span className="shrink-0 whitespace-nowrap text-xs font-medium tabular-nums text-muted">{p.numar}</span>
         </div>
 
         <h3 id={`t-${p.slug}`} className={cardTitleCls}>

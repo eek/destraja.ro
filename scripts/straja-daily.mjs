@@ -839,10 +839,11 @@ async function main() {
     const ces = await step('Avize CES', 'node', ['scripts/straja-ces.mjs']);
     if (!ces.ok) fail('rezumatul avizelor CES a eșuat');
     // Ce spun instituțiile (Guvernul, comisia, Consiliul Legislativ, Consiliul Fiscal) la proiectele de pe ordinea de zi
-    // și cu raport: documentele deja citite stau în .cache/avize, deci la model ajung doar cele noi. Cererile la cdep.ro
+    // și cu raport, și la cele urmărite la Senat (--senat: avizul Consiliului Legislativ, lipsă la aproape toate până pe 22
+    // decembrie 2026): documentele deja citite stau în .cache/avize, deci la model ajung doar cele noi. Cererile la cdep.ro
     // au pauza comună. Proiectele neverificate și cele schimbate sunt luate primele; după 40 de minute nu mai începe
     // altele, iar ce rămâne e în față mâine.
-    const avize = await step('Avize', 'node', ['scripts/straja-avize.mjs', '--max=40', '--minute=40', '--yield-to=nimic']);
+    const avize = await step('Avize', 'node', ['scripts/straja-avize.mjs', '--senat', '--max=40', '--minute=40', '--yield-to=nimic']);
     if (!avize.ok) fail('avizele instituțiilor au eșuat');
     // Avizele comisiilor Camerei (rândurile „primire aviz de la:”): PDF-urile din HTML-ul fișelor citite mai sus, cel mult
     // 25 noi pe zi, în pauza comună a cdep.ro (o cerere pe minut), întâi la proiectele în dezbatere; verdictul îl citește

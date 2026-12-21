@@ -16,7 +16,7 @@ export function splitFirst<T>(rows: T[]): [T[], T[]] {
 }
 
 /** Un rând din „Cum a votat”: doar ce arată rândul. */
-export type MpVoteItem = Pick<MpVote, 'href' | 'date' | 'billNumber' | 'title' | 'risk' | 'vote' | 'question'>;
+export type MpVoteItem = Pick<MpVote, 'href' | 'date' | 'billNumber' | 'title' | 'risk' | 'vote' | 'question' | 'outcome'>;
 /** Un rând din „Toate proiectele semnate” (cheia React e adresa). */
 export type SignedItem = Omit<SignedRow, 'key'>;
 
@@ -37,5 +37,5 @@ export interface NominalFile {
 }
 export type NominalRow = [name: string, party: number, vote: number, mp?: string];
 
-export const toMpVoteItem = ({ href, date, billNumber, title, risk, vote, question }: MpVote): MpVoteItem => ({ href, date, billNumber, title, risk, vote, question });
+export const toMpVoteItem = ({ href, date, billNumber, title, risk, vote, question, outcome }: MpVote): MpVoteItem => ({ href, date, billNumber, title, risk, vote, question, outcome });
 export const toSignedItem = ({ key: _key, ...row }: SignedRow): SignedItem => row;

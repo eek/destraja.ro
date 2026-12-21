@@ -6,7 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { VoteMember } from './types';
 import { CHOICES, partyRank } from './vote-text';
-import { getBillVotes, getVotesByMp } from './votes';
+import { getVotesByMp, readVotes } from './votes';
 import { getMpPageSlugs } from './mp-pages';
 import { getSignedByMp } from './signed';
 import { type MpListsFile, type NominalFile, type NominalRow, splitFirst, toMpVoteItem, toSignedItem } from './liste';
@@ -19,14 +19,14 @@ export async function getNominalSlugs() {
   const out: string[] = [];
   for (const f of files) {
     const slug = f.slice(0, -'.json'.length);
-    if ((await getBillVotes(slug))?.votes.some((v) => v.members.length)) out.push(slug);
+    if ((await readVotes(slug))?.votes.some((v) => v.members.length)) out.push(slug);
   }
   return out;
 }
 
 /** Lista nominală a fiecărui vot, în ordinea în care o arăta pagina: pe vot, pe grup (PARTY_ORDER), după nume. */
 export async function getNominalFile(slug: string): Promise<NominalFile | null> {
-  const data = await getBillVotes(slug);
+  const data = await readVotes(slug);
   if (!data?.votes.some((v) => v.members.length)) return null;
   const pages = await getMpPageSlugs();
   const parties: string[] = [];

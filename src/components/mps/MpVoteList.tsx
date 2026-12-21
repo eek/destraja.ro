@@ -40,9 +40,12 @@ function Row({ v, firstNew }: { v: MpVoteItem; firstNew: boolean }) {
           </span>
           <span className="mt-1 line-clamp-2 block text-[15px] font-semibold leading-6 text-ink group-hover:underline group-hover:underline-offset-4">{v.title}</span>
         </span>
-        <span className="flex items-center gap-2 text-sm font-semibold text-ink sm:justify-end">
-          <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${DOT[v.vote]}`} aria-hidden />
-          {voteLabel(v.vote, v.question)}
+        <span className="flex flex-wrap items-center gap-x-3 text-sm sm:flex-col sm:items-end">
+          <span className="flex items-center gap-2 font-semibold text-ink">
+            <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${DOT[v.vote]}`} aria-hidden />
+            {voteLabel(v.vote, v.question)}
+          </span>
+          <span className="text-xs text-muted">{v.outcome}</span>
         </span>
       </Link>
     </li>

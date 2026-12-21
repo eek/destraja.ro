@@ -36,7 +36,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CdepBlocked, fetchCdep, parseSheet, parseVote, voteUrl } from './lib/cdep.mjs';
-import { fetchSenat, parseSenatSheetVotes, parseSenatVote, senatNumber, senatRereadDays, senatSheetUrl } from './lib/senat-votes.mjs';
+import { readCdepIndex } from './lib/cdep-index.mjs';
+import { fetchSenat, parseSenatSheetVotes, parseSenatVote, senatNumber, senatRereadDays, senatSheetTitle, senatSheetUrl } from './lib/senat-votes.mjs';
+import { mpAliases, nameKey } from './lib/semnaturi.mjs';
+import { sameBillTitle } from './lib/senat-link.mjs';
+import { voteBills, voteMeaning, voteProblems, votesProblems } from './lib/votes.mjs';
 import { todayBucharest } from './lib/web.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 
@@ -77,13 +81,6 @@ const mtime = (file) => {
     return 0;
   }
 };
-const slugify = (s) =>
-  s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
 const isoFromDots = (d) => d.split('.').reverse().join('-');
 /** O pagină din cache, întreagă (o rulare oprită în timpul scrierii lasă un fișier tăiat, pe care îl cerem din nou). */
 const cachedPage = (file) => {
@@ -136,20 +133,22 @@ const contacts = readJson(path.join(DATA, 'mp-contacts.json'), {});
 const state = readJson(STATE_FILE, { cdep: {}, senat: {} });
 const saveState = () => writeFileAtomic(STATE_FILE, JSON.stringify(state, null, 1));
 
-// Parlamentarii după fișa oficială: idm la Cameră, ParlamentarID la Senat → numele de pe site → slug-ul paginii.
-// Două nume pot duce la aceeași fișă (ordinea inversă, un prenume în minus): rămâne cel potrivit cel mai sigur.
-const RULES = ['exact', 'ordine', 'prenume', 'aproximativ'];
-const sure = (c) => RULES.indexOf(c.matchedBy) + 1 || RULES.length + 1;
+// Parlamentarii după fișa oficială: idm la Cameră, ParlamentarID la Senat → numele de pe site → slug-ul paginii. Două nume
+// pot duce la aceeași fișă; mpAliases le dă aceeași pagină.
 const byIdm = new Map();
 const bySenatorId = new Map();
-for (const [name, c] of Object.entries(contacts).sort(([, a], [, b]) => sure(b) - sure(a))) {
+for (const [name, c] of Object.entries(contacts)) {
   if (!c.matched) continue;
   const idm = c.source?.match(/structura2015\.mp\?idm=(\d+)/)?.[1];
   if (idm && c.chamber === 'cdep') byIdm.set(Number(idm), name);
   const guid = c.source?.match(/ParlamentarID=([0-9a-f-]{36})/i)?.[1];
   if (guid) bySenatorId.set(guid.toLowerCase(), name);
 }
-const mpKey = (m) => slugify((m.idm && byIdm.get(m.idm)) || (m.senatorId && bySenatorId.get(m.senatorId)) || m.nume);
+const aliases = mpAliases(contacts);
+const mpKey = (m) => {
+  const slug = nameKey((m.idm && byIdm.get(m.idm)) || (m.senatorId && bySenatorId.get(m.senatorId)) || m.nume);
+  return aliases[slug] ?? slug;
+};
 
 // O decizie a Senatului pe fișa Camerei; cea tacită (după termenul constituțional) n-are vot.
 const TACIT = /dep[aă][sș]irii termenului|tacit/i;
@@ -182,21 +181,18 @@ for (const row of index.proiecte) {
   }
 }
 /**
- * Fișa Senatului e a proiectului nostru: trimite la același număr de la Cameră. Când nu trimite la niciunul (câmpul e gol
- * pe unele fișe), un vot de pe ea trebuie să fie din ziua în care fișa Camerei spune că a decis Senatul, sau titlul ei
- * trebuie să conțină cel puțin 70% din cuvintele lungi ale titlului de la Cameră.
+ * Fișa Senatului e a proiectului nostru: trimite la același număr de la Cameră. Când trimite la mai multe (L588/2025 are
+ * și PL-x 34, și PL-x 35/2026, deși e doar legea pentru OUG 74/2025), titlul alege. Când nu trimite la niciunul (câmpul e
+ * gol pe unele fișe), un vot de pe ea trebuie să fie din ziua în care fișa Camerei spune că a decis Senatul, sau titlul să
+ * fie același.
  */
-const longWords = (s) => new Set(slugify(s).split('-').filter((w) => w.length >= 5));
 function senatSheetFits(html, page) {
   if (!page.senat.cdep) return true;
-  const links = [...html.matchAll(/upl_pck2015\.proiect\?nr=(\d+)&(?:amp;)?an=(\d{4})/g)].map((m) => `${m[1]}/${m[2]}`);
-  if (links.length) return links.includes(page.senat.cdep);
-  if (parseSenatSheetVotes(html).some((v) => page.senat.decidedOn?.includes(v.date))) return true;
-  const text = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
-  const at = text.search(/Titlu\s+Stadiu/);
-  const theirs = longWords(at >= 0 ? text.slice(at, at + 2000) : '');
-  const ours = [...longWords(page.senat.title ?? '')];
-  return ours.length > 0 && ours.filter((w) => theirs.has(w)).length / ours.length >= 0.7;
+  const links = new Set([...html.matchAll(/upl_pck2015\.proiect\?nr=(\d+)&(?:amp;)?an=(\d{4})/g)].map((m) => `${m[1]}/${m[2]}`));
+  if (links.size && !links.has(page.senat.cdep)) return false;
+  if (links.size === 1) return true;
+  if (!links.size && parseSenatSheetVotes(html).some((v) => page.senat.decidedOn?.includes(v.date))) return true;
+  return sameBillTitle(page.senat.title, senatSheetTitle(html));
 }
 /** HTML-ul fișei Senatului din cache, doar dacă e a proiectului nostru. */
 function cachedSenatSheet(page) {
@@ -386,8 +382,6 @@ async function senatPhase() {
 }
 
 // ── Fișierele data/votes ───────────────────────────────────────────────────────────────────────────────────────────
-// „adoptat”/„respins” pe rândul din fișă; „respingere”/„adoptare” singure (o moțiune care n-a trecut) nu se potrivesc.
-const outcome = (t = '') => (/\brespins/i.test(t) ? 'respins' : /\badoptat/i.test(t) ? 'adoptat' : /majoritat/i.test(t) ? 'fara-majoritate' : null);
 const official = (t = '') =>
   t
     .replace(/\s*consultati stenograma[\s\S]*$/i, '')
@@ -407,14 +401,15 @@ function cdepVote(ref, html, sheet) {
   if (v.proiect && v.proiect.idp !== sheet.idp) log(`  ⚠ votul ${ref.idv} e pe fișa ${sheet.numar}, dar pagina lui arată ${v.proiect.numar}`);
   return {
     chamber: 'cdep',
+    // Ședință comună a celor două camere (bugetul): votul e pe cdep.ro, dar nu e al Camerei.
+    ...(v.joint && { joint: true }),
     id: String(ref.idv),
     url: voteUrl(ref.idv),
     date: v.date ?? isoFromDots(ref.data),
     time: v.time,
     subject: cdepSubject(v),
     // Ce înseamnă „pentru”: pentru adoptare sau pentru respingere.
-    question: /respingere/i.test(`${v.detaliu ?? ''} ${ref.actiune}`) ? 'respingere' : 'adoptare',
-    result: outcome(ref.actiune),
+    ...voteMeaning(`${v.detaliu ?? ''} ${ref.actiune}`, ref.actiune),
     official: official(ref.actiune),
     billNumber: v.proiect?.numar ?? sheet.numar,
     totals: v.totals,
@@ -433,8 +428,7 @@ function senatVote(ref, html) {
     date: v.date ?? ref.date,
     time: null,
     subject: v.subiect ?? '',
-    question: /respingere/i.test(v.subiect ?? '') ? 'respingere' : 'adoptare',
-    result: outcome(ref.actiune),
+    ...voteMeaning(v.subiect, ref.actiune),
     official: official(ref.actiune),
     billNumber: v.numar,
     totals: { ...v.totals, ...(listed && { faraVot: listed }) },
@@ -483,59 +477,85 @@ function stringify(data) {
   );
 }
 
+/**
+ * După o cerere de reexaminare, fișa Camerei spune la votul Senatului „ca urmare a cererii de reexaminare”, iar a Senatului
+ * nu: fără asta, pagina arăta „l-a adoptat” de două ori, fără motiv.
+ */
+function withReexamination(v, sheets) {
+  if (v.chamber !== 'senat' || /reexamin/i.test(v.official)) return v;
+  const again = sheets.some((s) => s.fisa.timeline.some((t) => t.camera === 'Senat' && isoFromDots(t.data) === v.date && /^(adoptat|respins).*reexamin/i.test(t.actiune)));
+  return again ? { ...v, official: `${v.official} (ca urmare a cererii de reexaminare)` } : v;
+}
+
 const pending = { cdepSheets: 0, cdepVotes: 0, senatVotes: 0 };
 function rebuild() {
   pending.cdepSheets = pending.cdepVotes = pending.senatVotes = 0;
-  const counts = { pages: 0, cdep: 0, senat: 0 };
+  // Întâi ce spun fișele de acum, pentru toate proiectele: un vot citit de pe fișa unui proiect e al lui, chiar dacă ieri
+  // stătea în fișierul altuia (votul lui L646/2025 a stat la B549/2026).
+  const read = new Map();
+  const owner = new Map();
   for (const page of pages.values()) {
     const votes = new Map();
     const committee = [];
+    const add = (v) => {
+      votes.set(`${v.chamber}:${v.id}`, v);
+      owner.set(`${v.chamber}:${v.id}`, page.slug);
+    };
     for (const sheet of page.cdep) {
       const { refs, needsSheet } = cdepRefs(sheet);
       if (needsSheet) pending.cdepSheets++;
       for (const r of refs) {
         const html = cachedPage(path.join(CDEP_VOTES, `${r.idv}.html`));
-        if (!html) {
-          pending.cdepVotes++;
-          continue;
-        }
-        const v = cdepVote(r, html, sheet);
-        votes.set(`cdep:${v.id}`, v);
+        if (html) add(cdepVote(r, html, sheet));
+        else pending.cdepVotes++;
       }
       committee.push(...committeeStatements(sheet).map((c) => ({ ...c, billNumber: sheet.numar })));
     }
-    if (page.senat) {
-      const cached = cachedSenatSheet(page);
-      const refs = cached ? parseSenatSheetVotes(cached.html) : [];
-      for (const r of refs) {
-        const html = cachedPage(path.join(SENAT_VOTES, `${r.appId}.html`));
-        if (!html) {
-          pending.senatVotes++;
-          continue;
-        }
-        const v = senatVote(r, html);
-        votes.set(`senat:${v.id}`, v);
-      }
+    const cached = page.senat && cachedSenatSheet(page);
+    for (const r of cached ? parseSenatSheetVotes(cached.html) : []) {
+      const html = cachedPage(path.join(SENAT_VOTES, `${r.appId}.html`));
+      if (html) add(withReexamination(senatVote(r, html), page.cdep));
+      else pending.senatVotes++;
     }
+    read.set(page.slug, { votes, committee });
+  }
+
+  const counts = { pages: 0, cdep: 0, senat: 0 };
+  for (const page of pages.values()) {
+    const { votes, committee } = read.get(page.slug);
     const outFile = path.join(OUT, `${page.slug}.json`);
     const before = readJson(outFile);
-    // Un vot nu dispare: ce era deja în fișier rămâne, chiar dacă pagina lui nu mai e în cache (alt calculator, cache șters).
-    for (const v of before?.votes ?? []) if (!votes.has(`${v.chamber}:${v.id}`)) votes.set(`${v.chamber}:${v.id}`, v);
-    if (!votes.size && !committee.length) continue;
-    const list = [...votes.values()].sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? '').localeCompare(b.time ?? '') || a.id.localeCompare(b.id));
-    const data = {
-      slug: page.slug,
-      page: `/${page.kind}/${page.slug}`,
-      updatedAt: before?.updatedAt ?? null,
-      committee: committee.length ? committee : (before?.committee ?? []),
-      votes: list,
-    };
+    // Un vot nu dispare: ce era deja în fișier rămâne, chiar dacă pagina lui nu mai e în cache (alt calculator, cache
+    // șters), în afară de unul care e al altui proiect.
+    for (const v of before?.votes ?? []) {
+      const key = `${v.chamber}:${v.id}`;
+      if (!votes.has(key) && !owner.has(key)) votes.set(key, v);
+    }
+    const list = [...votes.values()]
+      .filter((v) => {
+        const problems = voteProblems(v);
+        if (problems.length) log(`  ✗ ${page.slug}, votul ${v.chamber} ${v.id} din ${v.date}: ${problems.join('; ')}; nu-l scriu`);
+        return !problems.length;
+      })
+      .sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? '').localeCompare(b.time ?? '') || a.id.localeCompare(b.id));
+    const statements = committee.length ? committee : (before?.committee ?? []);
+    if (!list.length && !statements.length) {
+      if (before) fs.rmSync(outFile);
+      continue;
+    }
+    const data = { slug: page.slug, page: `/${page.kind}/${page.slug}`, updatedAt: before?.updatedAt ?? null, committee: statements, votes: list };
     const body = (x) => stringify({ ...x, updatedAt: null });
     if (!before || body(before) !== body(data)) writeFileAtomic(outFile, stringify({ ...data, updatedAt: new Date().toISOString() }));
     counts.pages += list.length ? 1 : 0;
     for (const v of list) counts[v.chamber]++;
   }
-  return counts;
+
+  // Un proiect legat între timp de cel de la Senat nu mai are pagină la Cameră: voturile lui sunt în fișierul paginii.
+  const files = fs.readdirSync(OUT).filter((f) => f.endsWith('.json')).map((f) => readJson(path.join(OUT, f)));
+  const placed = new Set(files.filter((f) => pages.has(f.slug)).flatMap((f) => f.votes.map((v) => `${v.chamber}:${v.id}`)));
+  const moved = files.filter((f) => !pages.has(f.slug) && f.votes.every((v) => placed.has(`${v.chamber}:${v.id}`)));
+  for (const f of moved) fs.rmSync(path.join(OUT, `${f.slug}.json`));
+  return { ...counts, files: files.filter((f) => !moved.includes(f)) };
 }
 
 // ── Rularea ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -565,3 +585,9 @@ log(
     (left.length ? `; rămase: ${left.join(', ')}` : '; nimic rămas') +
     (notes.length ? ` (${notes.join('; ')})` : ''),
 );
+// Aceeași verificare ca în scripts/lib/votes.test.mjs, pe toate fișierele.
+const problems = votesProblems(counts.files, voteBills(readCdepIndex(DATA).proiecte, senatBills));
+if (problems.length) {
+  log(`⚠️ Voturi de verificat (${problems.length}):\n  ${problems.join('\n  ')}`);
+  process.exitCode = 1;
+}

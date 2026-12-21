@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { ArrowDown, ExternalLink } from 'lucide-react';
-import type { BillVotes as Data, CommitteeStatement, PlenaryVote, VoteChoice, VoteMember } from '@/lib/types';
-import { CHAMBER_NAME, CHAMBER_SITE, MEMBER_WORD, partyRank, resultHeadline, subjectLabel, totalsSentence, voteLabel } from '@/lib/vote-text';
+import type { CommitteeStatement, PlenaryVote, VoteChoice, VoteMember } from '@/lib/types';
+import type { BillVotesPage } from '@/lib/votes';
+import type { Dissenter } from '@/lib/votes-groups';
+import { CHAMBER_SITE, bodyName, isReexamination, majorityNote, memberWord, partyRank, resultHeadline, subjectLabel, totalsSentence, voteLabel } from '@/lib/vote-text';
 import { countWord, formatDateRo } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import { PartyTag, panel } from '@/components/ui';
@@ -16,56 +18,6 @@ const BAR_TONE: Record<VoteChoice, string> = {
   'nu a votat': 'bg-line-strong',
   'fără vot': 'bg-line',
 };
-
-interface Dissenter {
-  member: VoteMember;
-  majorityVote: VoteChoice;
-}
-
-/**
- * Calculează din lista nominală parlamentarii care au votat diferit de majoritatea propriului grup,
- * ignorând parlamentarii neafiliați și pe cei figurați fără vot înregistrat.
- */
-function computeDissenters(v: PlenaryVote): Dissenter[] {
-  const byParty = new Map<string, VoteMember[]>();
-  const seen = new Set<string>();
-
-  for (const m of v.members) {
-    if (!m.party || m.party === 'Neafiliați' || m.vote === 'fără vot') continue;
-    const key = m.mp || `${m.name}|${m.party}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const list = byParty.get(m.party) ?? [];
-    list.push(m);
-    byParty.set(m.party, list);
-  }
-
-  const out: Dissenter[] = [];
-  const entries = [...byParty.entries()].sort((a, b) => partyRank(a[0]) - partyRank(b[0]));
-
-  for (const [, members] of entries) {
-    if (members.length < 2) continue;
-    const counts = new Map<VoteChoice, number>();
-    for (const m of members) {
-      counts.set(m.vote, (counts.get(m.vote) ?? 0) + 1);
-    }
-    const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-    if (ranked.length < 2) continue;
-    const [majorityVote, topCount] = ranked[0];
-    const [, secondCount] = ranked[1];
-    if (topCount <= secondCount) continue;
-
-    for (const m of members) {
-      if (m.vote !== majorityVote) {
-        out.push({ member: m, majorityVote });
-      }
-    }
-  }
-
-  return out.sort(
-    (a, b) => partyRank(a.member.party) - partyRank(b.member.party) || a.member.name.localeCompare(b.member.name, 'ro')
-  );
-}
 
 /**
  * Bară proporțională pentru plen sau grup parlamentar.
@@ -151,6 +103,8 @@ function PlenaryBlock({
   billId,
   stepIndex,
   totalSteps,
+  organic,
+  dissenters,
 }: {
   v: PlenaryVote;
   slug: string;
@@ -158,9 +112,12 @@ function PlenaryBlock({
   billId: string;
   stepIndex: number;
   totalSteps: number;
+  organic: boolean | null;
+  dissenters: Dissenter[];
 }) {
   const t = v.totals;
-  const [one, many] = MEMBER_WORD[v.chamber];
+  const [one, many] = memberWord(v);
+  const why = majorityNote(v, organic);
   const showNv = t.nuAuVotat > 0 || v.parties.some((p) => p.nuAuVotat > 0);
   const showFaraVot = (t.faraVot ?? 0) > 0;
 
@@ -183,7 +140,6 @@ function PlenaryBlock({
     (a, b) => b.prezenti - a.prezenti || partyRank(a.party) - partyRank(b.party)
   );
   const maxPartyPrezenti = Math.max(...sortedParties.map((p) => p.prezenti), 1);
-  const dissenters = computeDissenters(v);
 
   return (
     <div id={voteAnchor(v)} className="scroll-mt-20">
@@ -211,6 +167,12 @@ function PlenaryBlock({
         {` · ${countWord(t.prezenti, `${one} prezent`, `${many} prezenți`)}`}
       </p>
 
+      {isReexamination(v) && (
+        <p className="mt-2 max-w-[68ch] text-[15px] leading-7 text-body">
+          Președintele a cerut Parlamentului să reexamineze legea, așa că votul s-a reluat.
+        </p>
+      )}
+
       {v.question === 'respingere' && (
         <div className="mt-3 rounded-xl bg-brand-soft px-4 py-3 text-sm leading-6 text-ink">
           <p className="font-semibold">La vot a fost pusă respingerea proiectului</p>
@@ -223,6 +185,7 @@ function PlenaryBlock({
 
       <div className="mt-4 rounded-xl bg-sunken p-4">
         <p className="text-[15px] leading-7 text-body">{totalsSentence(v)}</p>
+        {why && <p className="mt-1.5 text-[15px] leading-7 text-ink">{why}</p>}
 
         <ProportionalBar
           className="mt-3 h-3 bg-surface"
@@ -253,7 +216,7 @@ function PlenaryBlock({
         <div className="mt-5 overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <caption className="sr-only">
-              Voturile pe grupuri parlamentare în {CHAMBER_NAME[v.chamber]}, ordonate după numărul de parlamentari prezenți
+              Voturile pe grupuri parlamentare, {v.joint ? 'în ședința comună' : v.chamber === 'senat' ? 'la Senat' : 'la Camera Deputaților'}, ordonate după numărul de parlamentari prezenți
             </caption>
             <thead>
               <tr className="border-b border-line text-xs text-muted">
@@ -269,8 +232,11 @@ function PlenaryBlock({
                     scope="col"
                     className="pb-2.5 pl-1.5 text-right text-[11px] font-semibold leading-tight sm:pl-2 sm:text-xs"
                   >
+                    {/* Pe telefon fără semn: cu patru coloane, ultima ieșea din pagină. Legenda e deasupra, la totaluri. */}
                     <span className="inline-flex items-center justify-end gap-1">
-                      <ChoiceMarker choice={choice} />
+                      <span className="hidden sm:inline-flex">
+                        <ChoiceMarker choice={choice} />
+                      </span>
                       <span>{voteLabel(choice, v.question)}</span>
                     </span>
                   </th>
@@ -324,7 +290,7 @@ function PlenaryBlock({
 
       {v.chamber === 'cdep' ? (
         <p className="mt-3 text-xs leading-5 text-muted">
-          Lista Camerei arată doar deputații prezenți la vot; cei absenți nu apar.
+          Lista de pe cdep.ro arată doar {v.joint ? 'parlamentarii prezenți' : 'deputații prezenți'} la vot; cei absenți nu apar.
         </p>
       ) : t.faraVot ? (
         <p className="mt-3 text-xs leading-5 text-muted">
@@ -339,6 +305,7 @@ function PlenaryBlock({
           vote={`${v.chamber}-${v.id}`}
           count={v.members.length}
           chamber={v.chamber}
+          joint={v.joint}
           question={v.question}
           url={v.url}
         />
@@ -363,9 +330,9 @@ function PlenaryBlock({
 
 const voteAnchor = (v: PlenaryVote) => `vot-${v.chamber}-${v.id.slice(0, 8)}`;
 
-/** „Respins: 192 pentru respingere, 69 contra”, pentru rezumatul de sus. */
+/** „Respins”, „Adoptat la reexaminare”, pentru rezumatul de sus. */
 function shortResult(v: PlenaryVote) {
-  const word = v.result === 'adoptat' ? 'Adoptat' : v.result === 'respins' ? 'Respins' : v.result === 'fara-majoritate' ? 'Fără majoritate' : 'Vot în plen';
+  const word = v.result === 'adoptat' ? (isReexamination(v) ? 'Adoptat la reexaminare' : 'Adoptat') : v.result === 'respins' ? 'Respins' : v.result === 'fara-majoritate' ? 'Fără majoritate' : 'Vot în plen';
   return word;
 }
 
@@ -389,7 +356,7 @@ function Overview({ votes }: { votes: PlenaryVote[] }) {
                 <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] tabular-nums text-on-brand" aria-hidden>
                   {i + 1}
                 </span>
-                {CHAMBER_NAME[v.chamber]}
+                {bodyName(v)}
                 <span className="ml-auto text-xs font-normal tabular-nums text-muted">{formatDateRo(v.date)}</span>
               </span>
               <span className="mt-2 font-display text-[1.6rem] leading-tight text-ink">{shortResult(v)}</span>
@@ -468,7 +435,7 @@ function Committee({ list, billId }: { list: CommitteeStatement[]; billId: strin
  * fiecărui grup parlamentar, parlamentarii care au votat diferit de grupul lor, lista nominală și raportul comisiei.
  * Lista nominală nu e în pagină: o aduce NominalList din /voturi/<slug>.json când e deschisă.
  */
-export default function BillVotes({ data, pages, billId }: { data: Data | null; pages: Set<string>; billId: string }) {
+export default function BillVotes({ data, pages, billId }: { data: BillVotesPage | null; pages: Set<string>; billId: string }) {
   if (!data || (!data.votes.length && !data.committee.length)) return null;
 
   const sortedVotes = [...data.votes].sort((a, b) => {
@@ -477,7 +444,8 @@ export default function BillVotes({ data, pages, billId }: { data: Data | null; 
     return keyA.localeCompare(keyB);
   });
 
-  const chambers = new Set(sortedVotes.map((v) => v.chamber));
+  // „la Senat și la Camera Deputaților”, „în ședința comună a celor două camere”, în ordinea voturilor.
+  const places = [...new Set(sortedVotes.map((v) => (v.joint ? 'în ședința comună a celor două camere' : v.chamber === 'senat' ? 'la Senat' : 'la Camera Deputaților')))];
 
   return (
     <section id="voturi" aria-labelledby="voturi-titlu" className={`${panel} mt-6 scroll-mt-20 p-5 sm:p-8`}>
@@ -486,13 +454,7 @@ export default function BillVotes({ data, pages, billId }: { data: Data | null; 
       </h2>
       <p className="mt-1.5 max-w-[68ch] text-[15px] leading-7 text-body">
         {sortedVotes.length
-          ? `Voturile nominale din plen, în ordinea în care au avut loc la ${
-              chambers.size === 2
-                ? 'Senat și Camera Deputaților'
-                : chambers.has('senat')
-                  ? 'Senat'
-                  : 'Camera Deputaților'
-            }. Lungimea barelor arată mărimea fiecărui grup prezent la vot.`
+          ? `Voturile nominale din plen, în ordinea în care au avut loc, ${places.join(' și ')}. Lungimea barelor arată mărimea fiecărui grup prezent la vot.`
           : 'Nu avem încă un vot nominal din plen pentru proiectul acesta.'}
       </p>
 
@@ -509,6 +471,8 @@ export default function BillVotes({ data, pages, billId }: { data: Data | null; 
                 billId={billId}
                 stepIndex={index + 1}
                 totalSteps={sortedVotes.length}
+                organic={data.organic}
+                dissenters={data.dissenters[v.id] ?? []}
               />
             </li>
           ))}

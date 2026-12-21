@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { slugify } from './format';
+import { mpKey } from './stats';
 
 /** Date de contact copiate de pe fișa oficială a parlamentarului (scripts/straja-mps.mjs). */
 export interface MpOffice {
@@ -24,6 +24,8 @@ export interface MpContact {
   // Data încetării mandatului (YYYY-MM-DD), pentru parlamentarii care nu mai sunt în funcție.
   endedOn?: string;
   matchedBy?: string;
+  /** Grupul de pe lista oficială a camerei (la un mandat încetat, ultimul), cu numele de pe site. */
+  group?: string;
   officialName?: string;
   note?: string;
   chamber: Chamber;
@@ -62,12 +64,27 @@ export function getMpContacts(): Promise<Record<string, MpContact>> {
   return cache;
 }
 
-/** După numele exact; altfel după numele fără diacritice și cratime, cum îl scrie cealaltă cameră. */
+/** După numele exact; altfel după pagina lui (mpKey), oricum i-ar scrie numele cealaltă cameră. */
 export async function getMpContact(name: string): Promise<MpContact | null> {
   const all = await getMpContacts();
   if (all[name]) return all[name];
-  const key = slugify(name);
-  return Object.entries(all).find(([n]) => slugify(n) === key)?.[1] ?? null;
+  const key = mpKey(name);
+  return Object.entries(all).find(([n]) => mpKey(n) === key)?.[1] ?? null;
+}
+
+/** Grupul de acum al fiecărui parlamentar, după slug-ul paginii lui. */
+export async function getOfficialGroups() {
+  return new Map(Object.entries(await getMpContacts()).flatMap(([name, c]) => (c.group ? [[mpKey(name), c.group] as const] : [])));
+}
+
+/** Locul fiecărui parlamentar în funcție, după slug-ul paginii lui: circumscripția sau organizația minorității. */
+export async function getMpSeats() {
+  const seats: Record<string, { county: string | null; national: string | null }> = {};
+  for (const [name, c] of Object.entries(await getMpContacts())) {
+    const [county, national] = [c.constituency?.name ?? null, c.constituency?.national ?? null];
+    if (c.matched && (county || national)) seats[mpKey(name)] = { county, national };
+  }
+  return seats;
 }
 
 /** „021 316 0300” → „+40213160300”, pentru linkurile tel:. */

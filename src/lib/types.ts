@@ -468,6 +468,8 @@ export interface VoteMember {
 /** Un vot nominal din plen (scripts/straja-votes.mjs → data/votes/<slug>.json). */
 export interface PlenaryVote {
   chamber: 'cdep' | 'senat';
+  /** Ședință comună a celor două camere (bugetul): votul e pe cdep.ro, dar e al Parlamentului. */
+  joint?: true;
   id: string;
   /** Pagina oficială a votului. */
   url: string;

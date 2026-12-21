@@ -101,7 +101,7 @@ export default function WeekList({
                       </span>
                     </>
                   ) : (
-                    <span className="text-muted">{pending ? 'Ordinea de zi nu e încă publicată sau citită' : CHAMBERS.every((c) => s.by[c].coverage === 'none') ? 'Fără date' : 'Niciun proiect urmărit'}</span>
+                    <span className="text-muted">{s.loading ? 'Se încarcă…' : pending ? 'Ordinea de zi nu e încă publicată sau citită' : CHAMBERS.every((c) => s.by[c].coverage === 'none') ? 'Fără date' : 'Niciun proiect urmărit'}</span>
                   )}
                 </span>
               </button>

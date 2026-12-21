@@ -9,7 +9,8 @@
 //   node scripts/straja-cdep.mjs [--an=2026] [--max=50]     (--max=0: doar ce a citit VM-ul, fără nicio fișă cerută de aici)
 //
 // PL-x și Pl-x au aceeași numerotare, deci slug-ul e plx-<nr>-<an> pentru amândouă. Un proiect venit de la Senat pe care
-// îl urmărim deja (B…/L…) rămâne pe pagina lui; aici îl marcăm doar cu `senat`, ca să nu apară de două ori pe site.
+// îl urmărim deja (B…/L…) rămâne pe pagina lui; aici îl marcăm doar cu `senat`, ca să nu apară de două ori pe site, când
+// și numărul, și titlul sunt ale lui (lib/senat-link.mjs).
 // Fișele se citesc întâi pentru proiectele aflate acum la Cameră (comisii, raport, ordinea de zi), apoi celelalte, cel
 // mult --max pe rulare. O fișă se recitește când lista îi arată alt stadiu și, fiindcă lista nu arată un aviz primit,
 // un raport depus sau un termen mutat, și după ședințele de comisie, la termene și la intervale care țin de vârsta
@@ -22,6 +23,7 @@ import { CdepBlocked, committeeUrl, fetchCdep, fromMirror, listUrl, parseCommitt
 import { AT_CHAMBER, currentYears, oldYearsDir } from './lib/cdep-index.mjs';
 import { mirrorFetchedAt, peerEnabled, syncMirror, vmCall } from './lib/cdep-peer.mjs';
 import { byUrgency, dayOf, readHere, readMeetings, rereadDue, rereadSummary } from './lib/cdep-reread.mjs';
+import { chamberSheetProblem, linkSheet, senatIndex } from './lib/senat-link.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { todayBucharest } from './lib/web.mjs';
 import { guardArgs } from './lib/args.mjs';
@@ -48,30 +50,8 @@ const rowsIn = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file,
 // încă în index.json.
 const before = new Map([...rowsIn(indexFile), ...rowsIn(lastFile)].map((p) => [p.slug, p]));
 
-// Proiectele noastre de la Senat, după numărul L sau B, ca să le recunoaștem când ajung la Cameră.
-const ours = new Map();
-// Data înregistrării la Senat, ca să nu legăm după număr singur: fișa Camerei poate avea anul greșit (Pl-x 182/2026 scrie
-// L646/2026, deși era la Senat din noiembrie 2025; L646/2026 e B549/2026, înregistrat pe 7 octombrie 2026).
-const senatRegistered = new Map();
-for (const b of JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'senat-bills.json'), 'utf8'))) {
-  if (b.senatNr) ours.set(b.senatNr, b.slug);
-  ours.set(b.id, b.slug);
-  const reg = (b.timeline ?? []).find((t) => /Înregistrat la Senat/i.test(t.action))?.date?.match(/^(\d{2})-(\d{2})-(\d{4})$/);
-  if (reg) senatRegistered.set(b.slug, `${reg[3]}-${reg[2]}-${reg[1]}`);
-}
-const isoRo = (d) => d?.replace(/^(\d{2})\.(\d{2})\.(\d{4})$/, '$3-$2-$1');
-/** Proiectul nostru de la Senat pentru fișa asta, doar dacă fusese înregistrat la Senat înainte de primul pas de la Senat din fișă. */
-function senatFor(fisa) {
-  const slug = (fisa.numarSenat && ours.get(fisa.numarSenat)) || null;
-  if (!slug) return null;
-  const reg = senatRegistered.get(slug);
-  const firstSenate = fisa.timeline.filter((r) => r.camera === 'Senat').map((r) => isoRo(r.data)).sort()[0];
-  if (reg && firstSenate && reg > firstSenate) {
-    console.log(`  ⚠ ${fisa.numarSenat}: fișa are pași la Senat din ${firstSenate}, dar ${slug} a fost înregistrat pe ${reg}; nu le leg`);
-    return null;
-  }
-  return slug;
-}
+// Proiectele noastre de la Senat, ca să le recunoaștem când ajung la Cameră (lib/senat-link.mjs: numărul și titlul).
+const ours = senatIndex(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'senat-bills.json'), 'utf8')));
 
 // Listele celor doi ani. Fără amândouă nu scriem și nu trimitem nimic: coada trimisă VM-ului o înlocuiește pe cea de
 // ieri, deci una făcută dintr-un singur an le-ar scoate din ea pe ale celuilalt.
@@ -94,11 +74,8 @@ for (const y of [YEAR, LAST]) {
   if (lists[y].length < had * 0.9) throw new Error(`Lista Camerei pe ${y} are ${lists[y].length} rânduri, iar noi știam ${had}; formatul s-a schimbat?`);
 }
 
-const rowOf = (r) => {
-  const slug = slugOf(r);
-  const old = before.get(slug);
-  return { slug, idp: r.idp, numar: r.numar, tip: r.tip, inregistrat: r.data, titlu: r.titlu, stadiu: r.stadiu, stadiuData: r.stadiuData, url: sheetUrl(r.idp), ...(old?.senat && { senat: old.senat }) };
-};
+// `senat` nu vine din indexul de ieri: se pune mai jos, din fișa păstrată (linkSheet).
+const rowOf = (r) => ({ slug: slugOf(r), idp: r.idp, numar: r.numar, tip: r.tip, inregistrat: r.data, titlu: r.titlu, stadiu: r.stadiu, stadiuData: r.stadiuData, url: sheetUrl(r.idp) });
 // Anul în curs: toate rândurile listei. Anul trecut, ca la anii dinainte (straja-cdep-vechi.mjs): proiectele aflate acum
 // la Cameră și cele urmărite deja sau cu fișa citită. La 1 ianuarie sunt toate cele din index.json de până atunci, deci
 // niciun proiect nu-și pierde pagina.
@@ -155,16 +132,19 @@ const rereads = new Map();
 }
 const queue = [...todo, ...all.filter((p) => rereads.has(p.slug)).sort((a, b) => byUrgency(rereads.get(a.slug), rereads.get(b.slug)))];
 
-// Fișele deja citite primesc datele noi din listă (titlul, stadiul) fără o cerere în plus.
+// Fișele deja citite primesc datele noi din listă (titlul, stadiul) fără o cerere în plus, iar legătura cu Senatul se
+// reface din fiecare fișă, și din cele care așteaptă o recitire: una greșită nu trece de azi pe mâine.
 const ROW_KEYS = ['numar', 'tip', 'inregistrat', 'titlu', 'stadiu', 'stadiuData', 'url'];
 const todoSlugs = new Set(todo.map((p) => p.slug));
 for (const p of all) {
-  const file = path.join(SHEETS, `${p.slug}.json`);
-  if (todoSlugs.has(p.slug) || !fs.existsSync(file)) continue;
-  const sheet = JSON.parse(fs.readFileSync(file, 'utf8'));
-  if (sheet.senat) p.senat = sheet.senat;
-  if (ROW_KEYS.every((k) => sheet[k] === p[k])) continue;
-  writeFileAtomic(file, JSON.stringify({ ...sheet, ...Object.fromEntries(ROW_KEYS.map((k) => [k, p[k]])) }, null, 1) + '\n');
+  const sheet = sheetOf(p.slug);
+  if (!sheet?.fisa) continue;
+  const { senat, cititLa, fisa: stored, ...row } = sheet;
+  const fisa = linkSheet(p, stored, ours);
+  // O fișă de recitit își păstrează stadiul vechi, ca să rămână în coadă până o citim.
+  const news = todoSlugs.has(p.slug) ? {} : Object.fromEntries(ROW_KEYS.map((k) => [k, p[k]]));
+  if (senat === p.senat && fisa === stored && Object.keys(news).every((k) => row[k] === news[k])) continue;
+  writeFileAtomic(path.join(SHEETS, `${p.slug}.json`), JSON.stringify({ ...row, ...news, ...(p.senat && { senat: p.senat }), cititLa, fisa }, null, 1) + '\n');
 }
 
 const committeesFile = path.join(DIR, 'comisii.json');
@@ -204,13 +184,18 @@ async function take(p) {
   if (cached == null && !here.has(p.slug)) return;
   // Copia VM-ului a fost deja căutată, pentru stadiul din listă: cererea de aici nu se mulțumește cu una mai veche.
   const html = cached ?? (await fetchCdep(p.url, { fresh: true }));
+  const parsed = parseSheet(html);
+  // O pagină de eroare sau tăiată nu ia locul fișei bune: rămâne cea de dinainte, iar proiectul rămâne în coadă.
+  const problem = chamberSheetProblem(parsed, sheetOf(p.slug)?.fisa);
+  if (problem) {
+    console.log(`  ✗ ${p.numar}: ${problem}; păstrez fișa de dinainte`);
+    return;
+  }
   if (cached == null) read++;
   else fromVm++;
   // Păstrăm și HTML-ul o săptămână: straja-amendments îl refolosește în loc să ceară fișa a doua oară.
   writeFileAtomic(path.join(HTML_CACHE, `${p.slug}.html`), html);
-  const fisa = parseSheet(html);
-  const senat = senatFor(fisa);
-  if (senat) p.senat = senat;
+  const fisa = linkSheet(p, parsed, ours);
   // `cititLa` e momentul în care pagina a fost cerută de la cdep.ro, și când a cerut-o VM-ul.
   const cititLa = (cached != null && mirrorFetchedAt(p.url)) || new Date().toISOString();
   writeFileAtomic(path.join(SHEETS, `${p.slug}.json`), JSON.stringify({ ...p, cititLa, fisa }, null, 1) + '\n');

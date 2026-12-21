@@ -24,6 +24,12 @@ test('analiză completă: titlul, numărul, nivelul și scorul, după trei model
   assert.match(y.text, /: risc moderat, 5,3\/10, după analiza a trei modele AI\. Vezi ce schimbă:$/);
 });
 
+test('PL-x 9/2022, evaluat doar de ChatGPT: mesajul nu spune trei modele', () => {
+  assert.match(shareMessage({ ...full, risk: { level: 'red', score: 8, models: 1 } }, TODAY).text, /8\/10, după analiza unui singur model AI\./);
+  assert.match(shareMessage({ ...full, risk: { level: 'red', score: 8, models: 2 } }, TODAY).text, /după analiza a două modele AI\./);
+  assert.match(shareMessage({ ...full, risk: { level: 'red', score: 8, models: 1 }, stale: true }, TODAY).text, /\. Analiza AI se reface după/);
+});
+
 test('fără analiză: titlul, numărul și stadiul, fără niciun scor', () => {
   const m = shareMessage(
     {

@@ -16,6 +16,8 @@ type Mode = 'waiting' | 'live' | 'poster';
 
 /** Cât de aproape de ecran trebuie să fie scena ca să începem s-o încărcăm. */
 const NEAR_VIEWPORT = '300px';
+/** Tabla e o singură oprire cu Tab (pe afișul ales); de acolo, săgețile. Cu fiecare afiș pe rând erau 68 de apăsări. */
+const BOARD_LABEL = 'Afișele de pe avizier. Alege un afiș cu săgețile ca să vezi proiectul.';
 const IDLE_TIMEOUT_MS = 1500;
 /** Ținem minte că vizitatorul a rotit deja satul, ca să nu-i mai arătăm îndemnul. */
 const ROTATED_KEY = 'lastraja-sat-rotit';
@@ -323,7 +325,7 @@ export default function VillageHero({ bills }: { bills: BillLite[]; counts: Risk
           <div
             className={`absolute inset-0 ${closeUpFirst ? '[&_button[aria-pressed]]:pointer-events-none' : ''}`}
             role="group"
-            aria-label="Afișele de pe avizier. Alege un afiș ca să vezi proiectul."
+            aria-label={BOARD_LABEL}
           >
             {/* Pe telefon, o atingere pe tablă apropie camera; afișele se aleg apoi de aproape. */}
             <button
@@ -341,6 +343,7 @@ export default function VillageHero({ bills }: { bills: BillLite[]; counts: Risk
                   liveRefs.current[i] = el;
                 }}
                 type="button"
+                tabIndex={b.id === active?.id ? 0 : -1}
                 aria-pressed={b.id === active?.id}
                 aria-label={label(b)}
                 className="absolute left-0 top-0 h-0 w-0 cursor-pointer rounded-[3px] bg-transparent"
@@ -446,7 +449,7 @@ function PosterNotices({
       {/* Aceeași așezare ca în scenă: marginea tablei, apoi câte o celulă pe afiș. */}
       <div
         role="group"
-        aria-label="Afișele de pe avizier. Alege un afiș ca să vezi proiectul."
+        aria-label={BOARD_LABEL}
         className="absolute inset-x-[2.9%] inset-y-[6.5%] grid"
         style={{
           gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
@@ -462,6 +465,7 @@ function PosterNotices({
                 refs.current[i] = el;
               }}
               type="button"
+              tabIndex={on ? 0 : -1}
               aria-pressed={on}
               aria-label={label(b)}
               className={`h-[84%] w-[82%] place-self-center rounded-[1px] ${RISK[b.analysis.consensus.riskLevel].fill} ${on ? 'relative z-10 scale-125 ring-2 ring-surface' : ''} transition-transform`}

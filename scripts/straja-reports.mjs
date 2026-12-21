@@ -124,9 +124,6 @@ function sectionFields(analysis, target) {
   const fields = [];
   if (target === 'consensus') {
     for (const k of CONSENSUS_FIELDS) if (typeof analysis.consensus[k] === 'string') fields.push({ path: ['consensus', k], value: analysis.consensus[k] });
-    (analysis.consensus.articlesBreakdown ?? []).forEach((a, i) => {
-      for (const k of ['title', 'whatChanges', 'realWorldImpact']) if (typeof a[k] === 'string') fields.push({ path: ['consensus', 'articlesBreakdown', i, k], value: a[k] });
-    });
   } else {
     const v = analysis.council[target] ?? {};
     for (const k of MODEL_FIELDS) if (typeof v[k] === 'string') fields.push({ path: ['council', target, k], value: v[k] });
@@ -163,10 +160,7 @@ function changedFragment(oldText, newText) {
 const SENAT_FIELD_MAX = 395;
 function propagate(analysis, patches) {
   const c = analysis.consensus;
-  const paths = [
-    ...Object.keys(c.senatForm ?? {}).map((k) => ['consensus', 'senatForm', k]),
-    ...(c.docxSections ?? []).flatMap((s, i) => (s.paragraphs ?? []).map((_, j) => ['consensus', 'docxSections', i, 'paragraphs', j])),
-  ];
+  const paths = Object.keys(c.senatForm ?? {}).map((k) => ['consensus', 'senatForm', k]);
   for (const p of patches) {
     const [from, to] = changedFragment(p.old, p.new);
     for (const path of paths) {

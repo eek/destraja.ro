@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { textName, writeBillTexts } from './lib/pdf-text.mjs';
 import { MODEL_IDS, QUOTA, runModel } from './lib/ai-cli.mjs';
+import { shortArticleRef } from './lib/articol-scurt.mjs';
 import { CdepBlocked, fetchCdepFile } from './lib/cdep.mjs';
 import { AT_CHAMBER, readCdepIndex } from './lib/cdep-index.mjs';
 import { articleDiff } from './lib/article-diff.mjs';
@@ -457,7 +458,7 @@ async function analyzeBillWithCouncil(bill, force = false, { texts: given, versi
       realityCheck: primary.realityCheck,
       affectedGroups: commonGroups(valid),
       senatForm: {
-        articleRef: (primary.senatForm?.articleRef || 'În ansamblu').slice(0, 50),
+        articleRef: shortArticleRef(primary.senatForm?.articleRef || 'În ansamblu'),
         proposalContent: (primary.senatForm?.proposalContent || '').slice(0, 395),
         argumentation: (primary.senatForm?.argumentation || '').slice(0, 395),
         otherComments: (primary.senatForm?.otherComments || '').slice(0, 395),

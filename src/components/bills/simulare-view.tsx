@@ -186,7 +186,7 @@ function Plain({ text, className = '' }: { text: string; className?: string }) {
 function Passages({ steps, title }: { steps: ArticleView['steps']; title: string }) {
   return (
     <div>
-      <h5 className="text-sm font-semibold text-ink">{title}</h5>
+      <h4 className="text-sm font-semibold text-ink">{title}</h4>
       <div className="mt-2 space-y-3">
         {steps.map((st, i) => (
           <blockquote key={i} className="border-l-2 border-line-strong pl-4">
@@ -203,7 +203,7 @@ function Current({ text, title }: { text: string; title: string }) {
   if (text.length <= LONG)
     return (
       <div>
-        <h5 className="text-sm font-semibold text-ink">{title}</h5>
+        <h4 className="text-sm font-semibold text-ink">{title}</h4>
         <Plain text={text} className="mt-2" />
       </div>
     );

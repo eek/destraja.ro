@@ -3,11 +3,11 @@ import path from 'node:path';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, ChevronDown, ExternalLink, FileDown, FileText } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, ExternalLink, FileText } from 'lucide-react';
 import { getAllBills, getBillBySlug, getBillExtractedTexts, toLite } from '@/lib/bills';
 import { mpSlugs, oneLiner } from '@/lib/stats';
 import { RISK } from '@/lib/risk';
-import { formatDateRo, formatDeadline, todayISO } from '@/lib/format';
+import { countWord, formatDateRo, formatDeadline, todayISO } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import ActionKitClient from '@/components/ActionKitClient';
 import BillBalance from '@/components/bills/BillBalance';
@@ -37,7 +37,6 @@ import RiskInfo from '@/components/bills/RiskInfo';
 import { Flags } from '@/components/bills/Flags';
 import CiteBill from '@/components/bills/CiteBill';
 import FollowLine from '@/components/alerts/FollowLine';
-import DocumentText from '@/components/bills/DocumentText';
 import { citation } from '@/lib/export';
 import BillAvize from '@/components/bills/BillAvize';
 import { getRelatedActs, relatedCount } from '@/lib/related';
@@ -50,6 +49,7 @@ import { ChangedDocs, CopyLink } from '@/components/bills/DocumentCopies';
 import { getDocumentCopies } from '@/lib/documente';
 import { getBillVersions } from '@/lib/cdep';
 import { isStale, staleness } from '@/lib/fresh';
+import { outdatedWhy } from '@/lib/law-change';
 import StaleNote from '@/components/bills/StaleNote';
 import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
 import { getBillHistory, senateHappenings, withdrawn } from '@/lib/istoric';
@@ -60,6 +60,8 @@ import BillActions, { PrimaryAction } from '@/components/bills/BillActions';
 import OpenUntil from '@/components/camera/OpenUntil';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
+import { getBillDossier } from '@/lib/open-data';
+import { kitBill, type KitTarget } from '@/lib/opinie';
 import { getVerifiedBillNotices } from '@/lib/trimiteri';
 import BillLintNotice from '@/components/trimiteri/BillLintNotice';
 
@@ -96,7 +98,7 @@ export default async function BillDetailPage({ params }: PageProps) {
 
   const all = await getAllBills();
   const slugs = mpSlugs(all.map(toLite));
-  const extractedTexts = await getBillExtractedTexts(bill);
+  const texts = (await getBillExtractedTexts(bill)).length;
   const balance = await getBalance(slug);
   const agenda = await getBillAgenda(`/legi/${slug}`);
   const reports = await getBillReports(slug);
@@ -121,10 +123,23 @@ export default async function BillDetailPage({ params }: PageProps) {
   const c = bill.analysis.consensus;
   // Ce e din analiza anterioară (src/lib/fresh.ts): apare cu notă sau, memoriul static, deloc până se reface.
   const fresh = staleness(slug);
+  const changed = outdatedWhy(bill.analysis, fresh);
   // Memoriile din public/docs se scriu separat (straja-docx.mjs): un proiect nou poate să nu-l aibă încă, iar unul învechit
   // nu se arată până se reface. Fără el, butonul din kit face memoriul în browser.
   const memoFile = `Punct_de_vedere_${slug.toUpperCase()}.docx`;
-  const memoHref = !isStale(fresh.docx) && existsSync(path.join(process.cwd(), 'public', 'docs', memoFile)) ? `/docs/${memoFile}` : null;
+  // Unde e proiectul acum și cui i se scrie, din același dosar ca /date și MCP-ul: comisiile sesizate în fond, nu mereu cea juridică.
+  const { in_debate, current_chamber, status, submission, links } = (await getBillDossier(slug))!;
+  const target: KitTarget = {
+    chamber: in_debate ? current_chamber : null,
+    status,
+    to: submission.recipients.map((r) => ({ name: r.name, email: r.email, committee: r.kind === 'committee' })),
+    outdated: submission.form_fields_basis?.note ?? null,
+    chamberSheet: bill.camera?.url ?? links.chamber,
+    chamberNumber: bill.camera?.numar ?? null,
+  };
+  // Memoriul gata făcut e adresat Senatului; pentru un proiect ajuns la Cameră îl face browserul, cu destinatarul potrivit.
+  const memoHref =
+    target.chamber === 'senat' && !isStale(fresh.docx) && existsSync(path.join(process.cwd(), 'public', 'docs', memoFile)) ? `/docs/${memoFile}` : null;
   const pairwise = getPairwise(slug, c.riskLevel);
   const history = await getBillHistory(slug);
   // Ce s-a întâmplat de la analiză încoace; analiza e pe forma inițiatorului.
@@ -144,7 +159,7 @@ export default async function BillDetailPage({ params }: PageProps) {
     number: bill.id,
     url: `${SITE_URL}/legi/${slug}`,
     risk: { level: c.riskLevel, score: c.riskScore },
-    stale: isStale(fresh.analysis),
+    stale: Boolean(changed),
     consultationEnd: bill.leftListAt ? null : bill.consultationDeadline.split('-').reverse().join('-'),
     canAct: true,
   };
@@ -255,7 +270,7 @@ export default async function BillDetailPage({ params }: PageProps) {
 
             {partyEntries.length > 0 && (
               <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm">
-                <span className="text-muted">Semnat de {bill.initiators.length} parlamentari:</span>
+                <span className="text-muted">Semnat de {countWord(bill.initiators.length, 'parlamentar', 'parlamentari')}:</span>
                 {partyEntries.map(([party, members]) => (
                   <span key={party} className="inline-flex items-center gap-1">
                     <PartyTag party={party} />
@@ -284,7 +299,7 @@ export default async function BillDetailPage({ params }: PageProps) {
             <ChevronDown className="h-4 w-4" aria-hidden />
           </a>
           <ScoreHistory analysis={bill.analysis} versions={versions} />
-          {isStale(fresh.analysis) && <StaleNote text="Legea modificată sau textul proiectului s-a schimbat de la această analiză; se actualizează." />}
+          {changed && <StaleNote text={changed} />}
         </ModelsVerdict>
         <BillReports reports={reports} manual={manual} />
         {versions && <BillVersions data={versions} />}
@@ -344,22 +359,12 @@ export default async function BillDetailPage({ params }: PageProps) {
               billId={bill.id}
             />
           </div>
-          {memoHref && (
-            <a
-              href={memoHref}
-              download
-              {...trackAttrs('docx_download', { bill_id: bill.id, personalized: 'no', source: 'header' })}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-3 text-xs font-semibold text-ink hover:bg-sunken"
-            >
-              <FileDown className="h-3.5 w-3.5" aria-hidden />
-              Memoriu complet (.docx)
-            </a>
-          )}
         </div>
 
         <div className="mt-12">
           <ActionKitClient
-            bill={bill}
+            bill={kitBill(bill)}
+            target={target}
             memoHref={memoHref}
             press={
               <>
@@ -369,69 +374,6 @@ export default async function BillDetailPage({ params }: PageProps) {
             }
           />
         </div>
-
-        {c.articlesBreakdown && c.articlesBreakdown.length > 0 && (
-          <section aria-labelledby="articole" className="mt-14">
-            <h2 id="articole" className="font-display text-3xl font-normal">
-              Articol cu articol: ce modifică
-            </h2>
-            <div className={`${panel} mt-5 divide-y divide-line`}>
-              {c.articlesBreakdown.map((item, idx) => (
-                <div key={idx} className="p-5 sm:p-6">
-                  {/* Întâi ce schimbă, pe înțeles; referința juridică dedesubt (o sugestie a unui cititor). */}
-                  <h3 className="text-base font-semibold text-ink sm:text-lg">{item.title}</h3>
-                  <p className={`mt-1 text-sm tabular-nums ${RISK[item.severity]?.text ?? 'text-muted'}`}>
-                    <Cited slug={slug} text={item.article} />
-                  </p>
-                  <div className="mt-3 grid gap-4 text-[15px] leading-7 md:grid-cols-2">
-                    <div>
-                      <p className="mb-1 text-xs font-semibold text-muted">Ce scrie în lege</p>
-                      <p className="text-body">
-                        <Cited slug={slug} text={item.whatChanges} />
-                      </p>
-                    </div>
-                    <div>
-                      <p className={`mb-1 text-xs font-semibold ${RISK[item.severity]?.text ?? 'text-muted'}`}>Ce înseamnă în viața reală</p>
-                      <p className="text-ink">
-                        <Cited slug={slug} text={item.realWorldImpact} />
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {c.mythsAndFacts && c.mythsAndFacts.length > 0 && (
-          <section aria-labelledby="fapte" className="mt-14">
-            <h2 id="fapte" className="font-display text-3xl font-normal">
-              Ce spun inițiatorii, verificat
-            </h2>
-            <div className={`${panel} mt-5 divide-y divide-line`}>
-              {c.mythsAndFacts.map((mf, i) => {
-                const tone =
-                  mf.verdict === 'confirmat'
-                    ? 'bg-risk-red-soft text-risk-red-text'
-                    : mf.verdict === 'nuantat'
-                      ? 'bg-risk-amber-soft text-risk-amber-text'
-                      : 'bg-sunken text-body';
-                const label = mf.verdict === 'confirmat' ? 'Riscul se confirmă' : mf.verdict === 'nuantat' ? 'Nuanțat' : 'Nu se confirmă';
-                return (
-                  <div key={i} className="p-5 sm:p-6">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${tone}`}>{label}</span>
-                      <h3 className="text-base font-semibold text-ink">{mf.claim}</h3>
-                    </div>
-                    <p className="mt-2 text-[15px] leading-7 text-body prose-measure">
-                      <Cited slug={slug} text={mf.explanation} />
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        )}
 
         <BillSimulare slug={slug} />
 
@@ -528,42 +470,13 @@ export default async function BillDetailPage({ params }: PageProps) {
             </ol>
           </details>
 
-          {extractedTexts.length > 0 && (
-            <details className={`${panel} overflow-hidden`}>
-              <summary className={summaryCls}>
-                Textul integral din PDF-urile oficiale ({extractedTexts.length})
-                <ChevronDown className="chevron h-5 w-5 shrink-0 text-muted" aria-hidden />
-              </summary>
-              <div className="space-y-4 border-t border-line px-5 pb-5 pt-3">
-                {extractedTexts.map((doc) => (
-                  <div key={doc.url}>
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <h3 className="text-sm font-semibold text-ink first-letter:uppercase">{doc.label}</h3>
-                      <a
-                        href={doc.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        {...trackAttrs('official_source_open', { bill_id: bill.id, source: 'pdf_text', doc: doc.label })}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-link underline-offset-4 hover:underline"
-                      >
-                        PDF oficial
-                        <ExternalLink className="h-3 w-3" aria-hidden />
-                      </a>
-                    </div>
-                    {doc.ocr && <p className="mt-1 text-xs text-muted">Text recunoscut automat din documentul scanat; pot exista mici greșeli. Sursa e PDF-ul oficial.</p>}
-                    {doc.markdown ? (
-                      <div className="mt-2 max-h-96 overflow-y-auto break-words rounded-xl bg-sunken p-4 text-[13px] leading-relaxed text-body">
-                        <DocumentText markdown={doc.markdown} names={bill.initiators} signatures={doc.signatures} />
-                      </div>
-                    ) : (
-                      <div className="mt-2 max-h-96 overflow-y-auto whitespace-pre-line break-words rounded-xl bg-sunken p-4 text-[13px] leading-relaxed text-body">
-                        {doc.content}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </details>
+          {/* Textele au pagina lor: aici erau până la 70% din HTML, trimise de două ori, într-o secțiune închisă. Fără
+              prefetch, altfel s-ar descărca tot la fiecare vizită. */}
+          {texts > 0 && (
+            <Link href={`/legi/${slug}/text`} prefetch={false} className={`${panel} ${summaryCls}`}>
+              Textul integral din PDF-urile oficiale ({texts})
+              <ArrowRight className="h-5 w-5 shrink-0 text-muted" aria-hidden />
+            </Link>
           )}
         </div>
       </article>

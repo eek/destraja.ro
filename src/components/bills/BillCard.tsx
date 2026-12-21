@@ -18,7 +18,7 @@ const AGREE_TONE = { strong: 'text-muted', partial: 'text-muted', split: 'text-i
 // Îndemnul la obiecție apare doar la proiectele cu risc ridicat; la celelalte cerem doar părerea.
 export function ctaLabel(bill: BillLite, short = false) {
   if (bill.daysRemaining < 0) return short ? 'Vezi analiza' : 'Citește analiza';
-  if (bill.analysis.consensus.riskLevel === 'red') return short ? 'Vezi și obiectează' : 'Obiectează în 60 de secunde';
+  if (bill.analysis.consensus.riskLevel === 'red') return short ? 'Vezi și obiectează' : 'Vezi detalii și obiectează';
   return short ? 'Vezi și spune-ți părerea' : 'Vezi detalii și spune-ți părerea';
 }
 

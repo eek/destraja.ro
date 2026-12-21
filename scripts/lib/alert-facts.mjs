@@ -1,7 +1,8 @@
 // Ce știm despre un proiect, pentru cardul lui din ediția de alerte (scripts/straja-digest.mjs, email/alert-bill.mjs):
 // scorurile celor trei modele și cât sunt de acord, „ce e bine și ce strică”, avizele negative din cronologia Senatului,
 // greșelile din text confirmate pe PDF (data/trimiteri.json), drumul prin Camera Deputaților și când a mai fost proiectul
-// într-o ediție. Funcțiile primesc datele deja citite; doar sentFromHistory citește istoria din git.
+// într-o ediție; apoi ce alege ediția din ele: ordinea, cardurile, termenele amintite pe fiecare nivel, corecturile.
+// Funcțiile primesc datele deja citite; doar sentFromHistory citește istoria din git.
 //
 // Regulile sunt cele de pe site, ca e-mailul să spună același lucru ca pagina proiectului: pragurile de risc din
 // src/lib/risk.ts, acordul modelelor din src/lib/stats.ts, verdictul balanței din src/components/bills/BalanceBlock.tsx.
@@ -46,7 +47,7 @@ export function balanceOf(balance, level, stale = false) {
   if (!bad.length) verdict = 'N-am găsit probleme';
   else if (fix) verdict = good.length && fix.removes.length <= 2 ? 'Bună, stricată de o parte' : 'Reparabilă';
   else if (level !== 'red') verdict = sum(good) >= sum(bad) ? 'Mai mult bună' : 'Cu probleme';
-  else verdict = good.length ? 'Rea în ansamblu' : 'Rea în întregime';
+  else verdict = good.length ? 'Probleme serioase, dar și părți bune' : 'Doar probleme găsite';
   return { good, bad, removes: fix?.removes ?? [], verdict, worst: balance.bad[0]?.text ?? null };
 }
 
@@ -204,6 +205,71 @@ export function summaryLine(c) {
   const own = c.citizenOneLiner?.trim();
   const text = own && !rewordsTitle(own, c.plainTitle) ? own : lead(c.summaryTlDr);
   return shorten(text) || null;
+}
+
+// --- ce intră în ediție și în ce ordine --------------------------------------------------------------
+
+const RISK_RANK = { red: 0, yellow: 1, green: 2 };
+
+/** Riscul cel mai mare întâi, apoi termenul cel mai apropiat, apoi scorul. */
+export const byRiskThenDays = (a, b) => RISK_RANK[a.level] - RISK_RANK[b.level] || a.days - b.days || b.score - a.score;
+/** Proiectele noi: riscul cel mai mare întâi, apoi scorul. */
+export const byRiskThenScore = (a, b) => RISK_RANK[a.level] - RISK_RANK[b.level] || b.score - a.score;
+
+// Câte carduri întregi, pe lângă cele cu risc ridicat; o ediție cu cel mult SMALL_EDITION proiecte le are pe toate întregi.
+const CLOSING_CARDS = 3;
+const NEW_CARDS = 5;
+const SMALL_EDITION = 4;
+
+/**
+ * Proiectele care stau pe un rând, nu pe card: riscul redus și, de la al patrulea termen sau al șaselea proiect nou,
+ * riscul moderat. Riscul ridicat are mereu card. Listele vin ordonate (byRiskThenDays, byRiskThenScore).
+ */
+export function rowsFor(closing, newBills) {
+  if (closing.length + newBills.length <= SMALL_EDITION) return new Set();
+  const rows = (list, cards) => list.filter((b, i) => b.level === 'green' || (b.level === 'yellow' && i >= cards));
+  return new Set([...rows(closing, CLOSING_CARDS), ...rows(newBills, NEW_CARDS)].map((b) => b.id));
+}
+
+/**
+ * Proiectele al căror termen a fost amintit deja pe un nivel. `reminded` e lista nivelului „tot”, care cuprinde orice
+ * ediție; celelalte două o au pe a lor, ca un proiect arătat doar în ediția „tot” să poată însoți mai târziu una de la ele
+ * (21 decembrie 2026: B654 și B660, risc ridicat, erau notate ca amintite tuturor, dar plecase doar ediția „tot”).
+ */
+export const remindedOn = (state, level) => (level === 'all' ? state.reminded : state.remindedLevels?.[level]) ?? [];
+
+/** Listele de mai sus după o ediție: `shown` spune ce termene a arătat fiecare nivel. Rămân doar proiectele deschise. */
+export function remindedAfter(state, shown, isOpen) {
+  const on = (level) => [...new Set([...remindedOn(state, level), ...(shown[level] ?? [])])].filter(isOpen);
+  return { reminded: on('all'), remindedLevels: { yellow: on('yellow'), red: on('red') } };
+}
+
+/** Ziua articolului: cea citită de pe pagină sau, dacă lipsește, cea din adresă (agerpres.ro/comunicate/2026/11/27/…). */
+export const articleDay = (a) => a.publishedAt ?? /\/(20\d\d)\/(\d\d)\/(\d\d)\//.exec(a.url)?.slice(1).join('-') ?? null;
+
+/** Corecturile noi ale unui proiect, într-o singură notă. */
+export function correctionOf(bill, corrections) {
+  return {
+    bill,
+    ids: corrections.map((c) => c.reportId),
+    // Notele scrise de mână spun singure ce s-a schimbat. Fără notă, corectura vine din straja-reports.mjs, care o scrie
+    // doar când toate cele trei modele au confirmat greșeala cu citate găsite în textul oficial.
+    notes: corrections.filter((c) => c.note).map((c) => c.note),
+    confirmed: [...new Set(corrections.filter((c) => !c.note).map((c) => c.target))],
+    // Pornește singură o ediție doar dacă s-a corectat concluzia comună și încă se poate trimite o opinie.
+    news: bill.days >= 0 && corrections.some((c) => c.target === 'consensus'),
+  };
+}
+
+const SECTIONS = { consensus: 'concluzia comună', agy: 'analiza Gemini', claude: 'analiza Claude', codex: 'analiza ChatGPT' };
+
+/** Frazele despre o corectură, după numărul proiectului. */
+export function correctionLines({ notes, confirmed }) {
+  const sections = confirmed.map((t) => SECTIONS[t]).join(', ').replace(/, ([^,]*)$/, ' și $1');
+  return [
+    ...notes,
+    ...(sections ? [`Am corectat ${sections}, după o semnalare confirmată de toate cele trei modele cu citate din textul oficial.`] : []),
+  ].map((t) => t.charAt(0).toUpperCase() + t.slice(1));
 }
 
 // --- edițiile de până acum ----------------------------------------------------------------------

@@ -4,12 +4,19 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   agreementOf,
+  articleDay,
   balanceOf,
+  byRiskThenDays,
+  correctionLines,
+  correctionOf,
   levelFromScore,
   modelsOf,
   negativeOpinions,
   pathLabel,
+  remindedAfter,
+  remindedOn,
   routeOf,
+  rowsFor,
   senateRegistered,
   rewordsTitle,
   sentFromHistory,
@@ -50,8 +57,8 @@ test('balanceOf: verdictul de pe cardurile site-ului și nimic pentru o listă �
   assert.equal(balanceOf(b([3], [3, 2, 1], { removes: [0, 1, 2], text: '', levelAfter: null, scoreAfter: null }), 'red').verdict, 'Reparabilă');
   assert.equal(balanceOf(b([3, 3], [2, 2]), 'yellow').verdict, 'Mai mult bună');
   assert.equal(balanceOf(b([1], [3, 2]), 'yellow').verdict, 'Cu probleme');
-  assert.equal(balanceOf(b([1], [3]), 'red').verdict, 'Rea în ansamblu');
-  assert.equal(balanceOf(b([], [3]), 'red').verdict, 'Rea în întregime');
+  assert.equal(balanceOf(b([1], [3]), 'red').verdict, 'Probleme serioase, dar și părți bune');
+  assert.equal(balanceOf(b([], [3]), 'red').verdict, 'Doar probleme găsite');
   const ok = balanceOf(b([3, 2], [3, 1]), 'yellow');
   assert.deepEqual([ok.good, ok.bad, ok.worst], [[3, 2], [3, 1], 'rău 0']);
   assert.equal(balanceOf(b([3], [3]), 'yellow', true), null);
@@ -198,4 +205,57 @@ test('summaryLine: o frază scurtă, cu ce e de reproșat când prima e doar ver
   assert.equal(summaryLine({ plainTitle: 'Un an în plus pentru certificatul de limba română', citizenOneLiner: 'Cine a cerut cetățenia după 15 martie 2025 are timp până în 2027.', summaryTlDr: long }), 'Cine a cerut cetățenia după 15 martie 2025 are timp până în 2027.');
   assert.match(summaryLine({ plainTitle: 'Plafonul la adaos ține până în iunie 2027', citizenOneLiner: 'Plafonul la adaos se menține până în iunie 2027.', summaryTlDr: long }), /^Salariații/);
   assert.equal(summaryLine({ plainTitle: 'x', summaryTlDr: '' }), null);
+});
+
+test('termenele amintite se țin pe niveluri: un proiect arătat doar în ediția „tot” rămâne de amintit la celelalte', () => {
+  // Evidența din 21 decembrie 2026, cu forma veche: o singură listă, scrisă după o zi în care a plecat doar ediția „tot”.
+  const old = { reminded: ['B654/2026', 'B660/2026'] };
+  assert.deepEqual(remindedOn(old, 'all'), ['B654/2026', 'B660/2026']);
+  assert.deepEqual(remindedOn(old, 'yellow'), []);
+  assert.deepEqual(remindedOn(old, 'red'), []);
+
+  const open = (id) => id !== 'B653/2026';
+  const friday = { reminded: ['B653/2026'], remindedLevels: { yellow: ['B653/2026'], red: [] } };
+  const monday = remindedAfter(friday, { all: ['B654/2026', 'B655/2026', 'B660/2026'] }, open);
+  assert.deepEqual(monday, { reminded: ['B654/2026', 'B655/2026', 'B660/2026'], remindedLevels: { yellow: [], red: [] } });
+  // A doua zi pleacă și edițiile „moderat și ridicat” și „ridicat”: acum le-au primit și ele.
+  const tuesday = remindedAfter(monday, { all: [], yellow: ['B654/2026', 'B655/2026', 'B660/2026'], red: ['B654/2026', 'B660/2026'] }, open);
+  assert.deepEqual(tuesday.reminded, ['B654/2026', 'B655/2026', 'B660/2026']);
+  assert.deepEqual(tuesday.remindedLevels, { yellow: ['B654/2026', 'B655/2026', 'B660/2026'], red: ['B654/2026', 'B660/2026'] });
+});
+
+test('riscul ridicat e primul și are mereu card (ediția din 21 decembrie 2026: B660 era ultimul rând)', () => {
+  const bill = (id, level, score, days) => ({ id, level, score, days });
+  const closing = [bill('B655', 'yellow', 6.3, 2), bill('B656', 'yellow', 5, 2), bill('B657', 'yellow', 4.5, 2), bill('B654', 'red', 7.3, 2), bill('B659', 'green', 2, 3), bill('B660', 'red', 7.7, 3)].sort(byRiskThenDays);
+  assert.deepEqual(closing.map((b) => b.id), ['B654', 'B660', 'B655', 'B656', 'B657', 'B659']);
+  const rows = rowsFor(closing, [bill('B739', 'green', 2.3, 29)]);
+  assert.deepEqual([...rows], ['B656', 'B657', 'B659', 'B739']);
+  // Oricâte ar fi, cele cu risc ridicat rămân carduri.
+  assert.equal(rowsFor(Array.from({ length: 7 }, (_, i) => bill(`R${i}`, 'red', 8, i)), []).size, 0);
+  // O ediție mică are doar carduri.
+  assert.equal(rowsFor([bill('B1', 'green', 1, 1)], [bill('B2', 'green', 1, 29)]).size, 0);
+});
+
+test('articleDay: ziua din adresă când pagina n-are dată', () => {
+  assert.equal(articleDay({ publishedAt: null, url: 'https://agerpres.ro/comunicate/2026/11/27/comunicat-de-presa---alianta-pentru-unirea-romanilor--1617453' }), '2026-11-27');
+  assert.equal(articleDay({ publishedAt: '2026-12-18', url: 'https://x.ro/2026/11/27/a' }), '2026-12-18');
+  assert.equal(articleDay({ publishedAt: null, url: 'https://www.ct100.ro/category/investigatii' }), null);
+});
+
+test('corecturile: „confirmată de toate cele trei modele” doar când chiar a fost așa', () => {
+  // B563/2026, 20 noiembrie 2026: o notă corectată de noi, după închiderea consultării, a plecat la 283 de abonați drept
+  // semnalare confirmată de cele trei modele.
+  const manual = correctionOf({ id: 'B563/2026', days: -7 }, [{ reportId: 'manual-2026-11-19-b563-k1', target: 'consensus', note: 'am corectat o notă greșită pusă de noi.' }]);
+  assert.equal(manual.news, false);
+  assert.deepEqual(correctionLines(manual), ['Am corectat o notă greșită pusă de noi.']);
+
+  const reported = correctionOf({ id: 'B584/2026', days: 5 }, [
+    { reportId: 'a', target: 'consensus' },
+    { reportId: 'b', target: 'claude' },
+  ]);
+  assert.equal(reported.news, true);
+  assert.deepEqual(reported.ids, ['a', 'b']);
+  assert.deepEqual(correctionLines(reported), ['Am corectat concluzia comună și analiza Claude, după o semnalare confirmată de toate cele trei modele cu citate din textul oficial.']);
+  // Doar analiza unui model: însoțește o ediție, nu pornește una.
+  assert.equal(correctionOf({ id: 'B1/2026', days: 5 }, [{ reportId: 'c', target: 'claude' }]).news, false);
 });

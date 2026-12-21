@@ -197,12 +197,19 @@ function otherEnd(g, r, dir) {
   return a ? html`<a class="${C.quiet}" href="${actPath(a)}">${a.cite}</a>` : html`<span>${r.to_cite || 'un act necunoscut'}</span>`;
 }
 
+// Unitatea cum o scriu sursele („ART. 270”, „ANEXA 2”, „PCT. 3.2”, „CAP 3”), cu litere mici ca în text: „art. 270”, „pct. 3.2”.
+export const unitLabel = (u) =>
+  u
+    .replace(/^ART\./i, 'art.')
+    .replace(/^ANEXA/i, 'anexa')
+    .replace(/^(PCT|ALIN|LIT|CAP)(?:\.\s*|\s+)/i, (_, w) => `${w.toLowerCase()}. `);
+
 // Unitățile, dacă nu sunt deja în citarea brută afișată ca text („LEGE (R) 215 23/04/2001 ART. 90”).
 const unitsText = (r) => {
   if (!r.units_raw) return '';
   const shownAsText = r.target_ambiguous || r.to_id == null;
   if (shownAsText && r.to_cite && r.to_cite.toUpperCase().includes(r.units_raw.toUpperCase())) return '';
-  return ` ${r.units_raw.replace(/^ART\./i, 'art.').replace(/^ANEXA/i, 'anexa')}`;
+  return ` ${unitLabel(r.units_raw)}`;
 };
 const capFirst = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t);
 const dateCell = (r) => html`<span class="w-28 shrink-0 text-sm tabular-nums text-muted">${r.published_on ? dateRo(r.published_on) : 'dată necunoscută'}</span>`;
@@ -211,7 +218,7 @@ const dateCell = (r) => html`<span class="w-28 shrink-0 text-sm tabular-nums tex
 function reportButton(g, r, dir) {
   if (!SITEKEY) return '';
   const other = dir === 'in' ? g.byId(r.from_id)?.cite : r.target_ambiguous || r.to_id == null ? r.to_cite : g.byId(r.to_id)?.cite;
-  const label = `${(EFFECT[r.effect] || EFFECT.alta).noun}${other ? `, ${dir === 'in' ? 'de la' : 'spre'} ${other}` : ''}${r.units_raw ? `, ${r.units_raw}` : ''}`;
+  const label = `${(EFFECT[r.effect] || EFFECT.alta).noun}${other ? `, ${dir === 'in' ? 'de la' : 'spre'} ${other}` : ''}${r.units_raw ? `, ${unitLabel(r.units_raw)}` : ''}`;
   return html`<button type="button" hidden data-report-rel="${r.id}" data-report-label="${label}" class="ml-2 text-xs text-muted underline underline-offset-4 hover:text-ink">semnalează</button>`;
 }
 

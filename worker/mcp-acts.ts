@@ -251,7 +251,14 @@ const CONFIDENCE_NOTE: Record<string, string> = {
 const ref = (a: ActRef | null | undefined) => (a ? { act_id: a.act_id, cite: a.cite, title: a.title, url: a.url } : null);
 /** Referința scurtă, în listele de relații (titlul ar repeta același text la fiecare rând). */
 const shortRef = (a: ActRef | null | undefined) => (a ? { act_id: a.act_id, cite: a.cite, url: a.url } : null);
-const unitsText = (u: string | null) => (u ? u.replace(/^ART\./i, 'art.').replace(/^ANEXA/i, 'anexa') : null);
+// Ca unitLabel din acte-server/lib/render.mjs: „ART. 270” → „art. 270”, „PCT. 3.2” → „pct. 3.2”, „CAP 3” → „cap. 3”.
+const unitsText = (u: string | null) =>
+  u
+    ? u
+        .replace(/^ART\./i, 'art.')
+        .replace(/^ANEXA/i, 'anexa')
+        .replace(/^(PCT|ALIN|LIT|CAP)(?:\.\s*|\s+)/i, (_, w: string) => `${w.toLowerCase()}. `)
+    : null;
 
 /** O relație, cu regulile paginilor: confirmată doar dacă serverul spune confirmed; ținta ambiguă rămâne text. */
 export function relationView(r: Relation, dir: 'in' | 'out') {

@@ -3,7 +3,7 @@ import { Shuffle } from 'lucide-react';
 import type { OugRow } from '@/lib/ordonante';
 import { ougLabel, shortCite, stateLabel } from '@/lib/ordonante';
 import { RISK } from '@/lib/risk';
-import { fmt, formatDateRo } from '@/lib/format';
+import { countWord, fmt, formatDateRo } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import { RiskChipFace, riskChipCls } from '@/components/bills/card-parts';
 import RiskInfo from '@/components/bills/RiskInfo';
@@ -116,29 +116,43 @@ export default function OugList({ rows, labelledBy }: { rows: OugRow[]; labelled
   );
 }
 
-/** Anii, ca legături: anul curent la /ordonante, ceilalți la /ordonante/an/<an>. */
+const RECENT_YEARS = 10;
+
+/** Anii, ca legături: anul curent la /ordonante, ceilalți la /ordonante/an/<an>. Cei mai vechi stau strânși, ca lista să înceapă sus. */
 export function YearNav({ years, current, latest }: { years: { year: number; count: number }[]; current: number; latest: number }) {
+  const older = years.slice(RECENT_YEARS);
+  const links = (list: typeof years) => (
+    <ul className="flex flex-wrap gap-1.5">
+      {list.map((y) => {
+        const on = y.year === current;
+        return (
+          <li key={y.year}>
+            <Link
+              href={y.year === latest ? '/ordonante' : `/ordonante/an/${y.year}`}
+              aria-current={on ? 'page' : undefined}
+              title={countWord(y.count, 'ordonanță', 'ordonanțe')}
+              className={`inline-flex min-h-9 items-center rounded-lg border px-2.5 text-[13px] font-semibold tabular-nums transition-colors ${
+                on ? 'border-brand bg-brand text-on-brand' : 'border-line bg-surface text-body hover:border-line-strong hover:text-ink'
+              }`}
+            >
+              {y.year}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
   return (
     <nav aria-label="Anul" className="mt-6">
-      <ul className="flex flex-wrap gap-1.5">
-        {years.map((y) => {
-          const on = y.year === current;
-          return (
-            <li key={y.year}>
-              <Link
-                href={y.year === latest ? '/ordonante' : `/ordonante/an/${y.year}`}
-                aria-current={on ? 'page' : undefined}
-                title={`${y.count} ordonanțe`}
-                className={`inline-flex min-h-9 items-center rounded-lg border px-2.5 text-[13px] font-semibold tabular-nums transition-colors ${
-                  on ? 'border-brand bg-brand text-on-brand' : 'border-line bg-surface text-body hover:border-line-strong hover:text-ink'
-                }`}
-              >
-                {y.year}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      {links(years.slice(0, RECENT_YEARS))}
+      {older.length > 0 && (
+        <details open={older.some((y) => y.year === current)} className="mt-1.5">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2">
+            Mai vechi: {older.at(-1)!.year}–{older[0].year}
+          </summary>
+          {links(older)}
+        </details>
+      )}
     </nav>
   );
 }

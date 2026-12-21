@@ -390,7 +390,7 @@ function SessionSheet({
   const visible = showAll ? items.length : initialRows(items.length, ROWS);
   const bodyId = `sedinta-${zi}-${sess.key}`;
   const when = sess.ora ? `ora ${sess.ora}${sess.oraFinal ? `–${sess.oraFinal}` : ''}` : 'ora nu e anunțată';
-  const meta = [chamberOf(sess), when, sess.loc].filter(Boolean).join(' · ');
+  const meta = [chamberOf(sess), when, sess.loc ?? (sess.plen ? null : 'sala nu e anunțată')].filter(Boolean).join(' · ');
   const head = (
     <>
       <span className="min-w-0 flex-1">

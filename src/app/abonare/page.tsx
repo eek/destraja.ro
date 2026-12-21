@@ -12,11 +12,31 @@ export const metadata: Metadata = {
 };
 
 const TRIGGERS = [
-  { icon: FilePlus2, title: 'Un proiect nou intră în consultare', text: 'Cu explicația pe înțeles, scorul de risc și termenul până la care poți trimite un punct de vedere.' },
-  { icon: CalendarClock, title: 'Mai sunt 3 zile până la termen', text: 'În același e-mail, o singură dată pe proiect, cât mai e timp să obiectezi. Doar pentru termene nu-ți scriem.' },
-  { icon: Newspaper, title: 'Presa scrie despre un proiect', text: 'Doar articole verificate, din publicațiile pe care le urmărim.' },
-  { icon: PenLine, title: 'Corectăm o analiză', text: 'Când o semnalare se confirmă în textul oficial.' },
+  { icon: FilePlus2, title: 'Un proiect nou intră în consultare la Senat', text: 'Cu explicația pe înțeles, scorul de risc și termenul până la care poți trimite un punct de vedere.' },
+  { icon: PenLine, title: 'Corectăm concluzia unui proiect încă în consultare', text: 'Ce era greșit și ce am schimbat scrie pe pagina proiectului.' },
 ];
+
+// Însoțesc un e-mail care pleacă oricum; singure nu pornesc unul (scripts/straja-digest.mjs).
+const EXTRAS = [
+  { icon: CalendarClock, title: 'Consultările care se închid în cel mult 3 zile', text: 'O singură dată pe proiect, cât mai e timp să trimiți o obiecție.' },
+  { icon: Newspaper, title: 'Ce scrie presa despre proiectele din e-mail', text: 'Doar articole verificate, din publicațiile pe care le urmărim.' },
+];
+
+function Reasons({ items }: { items: typeof TRIGGERS }) {
+  return (
+    <ul className="mt-4 divide-y divide-line border-y border-line">
+      {items.map(({ icon: Icon, title, text }) => (
+        <li key={title} className="flex items-start gap-4 py-4">
+          <Icon className="mt-1 h-5 w-5 shrink-0 text-link" aria-hidden />
+          <span>
+            <span className="block font-semibold text-ink">{title}</span>
+            <span className="mt-0.5 block text-[15px] leading-7 text-body">{text}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function AlertsPage() {
   return (
@@ -25,7 +45,7 @@ export default function AlertsPage() {
         <div className="lg:col-span-6">
           <h1 className="font-display text-[clamp(2.4rem,5vw,4rem)] font-normal leading-[1.05]">Alerte pe e-mail</h1>
           <p className="mt-4 max-w-[44ch] text-lg leading-8 text-muted">
-            Un e-mail scurt, dimineața, doar în zilele lucrătoare în care se întâmplă ceva pe nivelul ales. În celelalte zile, nimic.
+            Un e-mail în zilele lucrătoare în care apare ceva nou la Senat pe nivelul ales, de obicei după-amiaza. În celelalte zile, nimic.
           </p>
         </div>
         {/* Pe telefon formularul vine imediat după titlu; pe ecran lat stă în dreapta, lângă listă. */}
@@ -43,19 +63,19 @@ export default function AlertsPage() {
         </div>
         <div className="lg:col-span-6 lg:col-start-1">
           <h2 className="text-lg font-semibold text-ink lg:mt-10">Îți scriem când</h2>
-          <ul className="mt-4 divide-y divide-line border-y border-line">
-            {TRIGGERS.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex items-start gap-4 py-4">
-                <Icon className="mt-1 h-5 w-5 shrink-0 text-link" aria-hidden />
-                <span>
-                  <span className="block font-semibold text-ink">{title}</span>
-                  <span className="mt-0.5 block text-[15px] leading-7 text-body">{text}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <Reasons items={TRIGGERS} />
+          <h2 className="mt-8 text-lg font-semibold text-ink">În același e-mail găsești și</h2>
+          <Reasons items={EXTRAS} />
+          <p className="mt-6 max-w-[60ch] text-[15px] leading-7 text-body">
+            Alertele cuprind doar consultările de la Senat. Un proiect de la Camera Deputaților îl urmărești cu butonul „Urmărește” de pe pagina
+            lui: vezi ce s-a schimbat în{' '}
+            <Link href="/urmarite" className={linkCls}>
+              lista ta
+            </Link>
+            .
+          </p>
           <p className="mt-6 max-w-[60ch] text-sm leading-6 text-muted">
-            Fără reclame și fără pixeli de urmărire în e-mail. Nu dăm adresa nimănui. Analizele sunt făcute de trei modele AI și pot greși;{' '}
+            Fără reclame și fără pixeli de urmărire în e-mail. Adresa o primește doar serviciul care trimite e-mailurile. Analizele sunt făcute de trei modele AI și pot greși;{' '}
             <Link href="/metodologie" className={linkCls}>
               cum lucrăm
             </Link>

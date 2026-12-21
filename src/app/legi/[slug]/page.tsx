@@ -49,6 +49,7 @@ import { ChangedDocs, CopyLink } from '@/components/bills/DocumentCopies';
 import { getDocumentCopies } from '@/lib/documente';
 import { getBillVersions } from '@/lib/cdep';
 import { isStale, staleness } from '@/lib/fresh';
+import { outdatedWhy } from '@/lib/law-change';
 import StaleNote from '@/components/bills/StaleNote';
 import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
 import { getBillHistory, senateHappenings, withdrawn } from '@/lib/istoric';
@@ -122,6 +123,7 @@ export default async function BillDetailPage({ params }: PageProps) {
   const c = bill.analysis.consensus;
   // Ce e din analiza anterioară (src/lib/fresh.ts): apare cu notă sau, memoriul static, deloc până se reface.
   const fresh = staleness(slug);
+  const changed = outdatedWhy(bill.analysis, fresh);
   // Memoriile din public/docs se scriu separat (straja-docx.mjs): un proiect nou poate să nu-l aibă încă, iar unul învechit
   // nu se arată până se reface. Fără el, butonul din kit face memoriul în browser.
   const memoFile = `Punct_de_vedere_${slug.toUpperCase()}.docx`;
@@ -157,7 +159,7 @@ export default async function BillDetailPage({ params }: PageProps) {
     number: bill.id,
     url: `${SITE_URL}/legi/${slug}`,
     risk: { level: c.riskLevel, score: c.riskScore },
-    stale: isStale(fresh.analysis),
+    stale: Boolean(changed),
     consultationEnd: bill.leftListAt ? null : bill.consultationDeadline.split('-').reverse().join('-'),
     canAct: true,
   };
@@ -297,7 +299,7 @@ export default async function BillDetailPage({ params }: PageProps) {
             <ChevronDown className="h-4 w-4" aria-hidden />
           </a>
           <ScoreHistory analysis={bill.analysis} versions={versions} />
-          {isStale(fresh.analysis) && <StaleNote text="Legea modificată sau textul proiectului s-a schimbat de la această analiză; se actualizează." />}
+          {changed && <StaleNote text={changed} />}
         </ModelsVerdict>
         <BillReports reports={reports} manual={manual} />
         {versions && <BillVersions data={versions} />}

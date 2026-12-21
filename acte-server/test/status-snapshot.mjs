@@ -1,6 +1,6 @@
-// Ce spune fiecare act din datele de test despre starea lui: antetul paginii (eticheta și rândul de stare), starea din
-// API și faptele imaginii de previzualizare. Instantaneul din snapshots/status-gen34.json e făcut înainte de stările din
-// contractul v1.6 (incorporat, ratificat, expirat, legile de aprobare): o generație fără ele trebuie să arate la fel.
+// Ce spune fiecare act din datele de test despre starea lui: antetul paginii (eticheta și fraza de stare), starea din
+// API și faptele imaginii de previzualizare. Instantaneul din snapshots/status-gen34.json prinde orice schimbare nevoită
+// la o generație fără stările din contractul v1.6 (incorporat, ratificat, expirat, legile de aprobare).
 //   node acte-server/test/status-snapshot.mjs --write    rescrie instantaneul (doar la o schimbare voită)
 
 import fs from 'node:fs';
@@ -21,7 +21,7 @@ export function statusSnapshot(g) {
   const out = {};
   for (const { slug } of g.db.prepare('SELECT slug FROM acts ORDER BY slug').all()) {
     const a = g.bySlug(slug);
-    const page = String(R.actPage(R.FALLBACK_TEMPLATE, g, a));
+    const page = String(R.actPage(R.FALLBACK_TEMPLATE, g, a, { today: '2026-12-22' }));
     const header = page.slice(page.indexOf('<header'), page.indexOf('</header>') + 9);
     out[slug] = {
       header: crypto.createHash('sha256').update(header).digest('hex').slice(0, 16),

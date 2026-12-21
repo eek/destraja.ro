@@ -93,3 +93,16 @@ test('antetul: meniul de pe telefon se închide la Esc', () => {
   assert.equal(h.document.getElementById('meniu-mobil').hidden, true);
   assert.equal(h.document.activeElement, h.button('mobil'));
 });
+
+test('proiectele de sub articole: din 211 id-uri ale Legii nr. 95/2006, se cer doar lista și fișierele care există', async () => {
+  const asked = [];
+  const ids = Array.from({ length: 211 }, (_, i) => 71139 + i);
+  const me = new El('script', { 'data-act': '/acte/lege-95-2006', 'data-portal-ids': ids.join(','), 'data-proiecte': '' });
+  const document = { currentScript: me, getElementById: () => null, querySelector: () => null, addEventListener() {} };
+  const window = { addEventListener() {}, fetch: true };
+  const answers = { '/date/articole.json': { acts: [{ portal_id: 71139 }, { portal_id: 5 }] }, '/date/articole/71139.json': { units: {} } };
+  const fetch = async (url) => (asked.push(url), { ok: url in answers, json: async () => answers[url] });
+  new Function('document', 'window', 'location', 'fetch', fs.readFileSync(new URL('../public/acte-articole.js', import.meta.url), 'utf8'))(document, window, { hash: '' }, fetch);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(asked, ['/date/articole.json', '/date/articole/71139.json']);
+});

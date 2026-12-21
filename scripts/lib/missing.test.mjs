@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 register('./ts-resolve.mjs', import.meta.url);
-const { redirectMissing } = await import('../../worker/missing.ts');
+const { candidates, redirectMissing } = await import('../../worker/missing.ts');
 
 const INDEX = { ids: { plx7472026: 'b518-2026', plx222026: 'plx-22-2026', plx92026: 'b999-2026' }, ambiguous: { plx1442026: ['plx-144-2026', 'plx-763-2026'] } };
 const FILES = new Set(['/legi/b518-2026', '/camera/plx-122-2026']);
@@ -35,4 +35,16 @@ test('fără o țintă sigură rămâne 404: număr necunoscut, ambiguu, fără 
 test('adresele greșite știute merg mai departe', async () => {
   assert.deepEqual(await go('/camera/plx-122-2026-0'), [301, 'https://destraja.ro/camera/plx-122-2026']);
   assert.deepEqual(await go('/legi/B518-2026'), [301, 'https://destraja.ro/legi/b518-2026']);
+});
+
+test('candidates: cheile React lipite de adresă și majusculele', () => {
+  assert.deepEqual(candidates('/camera/plx-122-2026-0'), ['/camera/plx-122-2026']);
+  assert.deepEqual(candidates('/legi/b636-2026-1'), ['/legi/b636-2026']);
+  assert.deepEqual(candidates('/legi/B517-2026'), ['/legi/b517-2026']);
+  assert.deepEqual(candidates('/camera/PLX-1-2026-2'), ['/camera/plx-1-2026-2', '/camera/plx-1-2026']);
+  assert.deepEqual(candidates('/metodologie'), []);
+  assert.deepEqual(candidates('/Agenda'), []);
+  // /acte și /documente le servește Worker-ul înaintea fallback-ului; oricum nu le atinge.
+  assert.deepEqual(candidates('/acte/lege-1-2026-2'), []);
+  assert.deepEqual(candidates('/Documente/x-1'), []);
 });

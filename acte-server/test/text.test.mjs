@@ -3,6 +3,7 @@
 // (Legea nr. 31/1990, Codul fiscal, Legea nr. 84/1998, HG nr. 1.275/2000, Constituția), scurtate.
 //   node --test acte-server/test/text.test.mjs
 
+import { register } from 'node:module';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,12 +13,15 @@ import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { Generation } from '../lib/data.mjs';
 import * as R from '../lib/render.mjs';
-import { actJson, search, textJson } from '../lib/api.mjs';
+import { actJson, relationsJson, search, textJson } from '../lib/api.mjs';
 import { statusProblems } from '../lib/status.mjs';
 import { actFacts } from '../lib/og.mjs';
 import { askedUnit, courtOutcome, tidyBlocks, withHeadings } from '../lib/textul.mjs';
 import { buildFixture } from '../tools/build-fixture.mjs';
 import { addRel, synthAct } from './new-statuses.mjs';
+
+register('../../scripts/lib/ts-resolve.mjs', import.meta.url);
+const { ACT_HANDLERS } = await import('../../worker/mcp-acts.ts');
 
 const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
@@ -247,4 +251,30 @@ test('ce a hotărât Curtea Constituțională, din dispozitiv', () => {
   const items = (text) => [{ k: 'u', u: { blocks: p('Curtea respinge des excepția de neconstituționalitate.', text) } }];
   assert.equal(courtOutcome(items('DECIDE: 1. Admite excepția de neconstituționalitate ridicată de X. 2. Respinge, ca inadmisibilă, excepţia de neconstituţionalitate a art. 5.')), 'admite excepția de neconstituționalitate; respinge, ca inadmisibilă, excepția de neconstituționalitate');
   assert.equal(courtOutcome(items('Fără dispozitiv.')), null);
+});
+
+// Uneltele MCP (worker/mcp-acts.ts), pe aceleași acte, cu API-ul chemat direct.
+const ctx = {
+  today: TODAY,
+  acts: async (p, query = {}) => {
+    const q = Object.fromEntries(Object.entries(query).filter(([, v]) => v !== undefined));
+    if (p === '/api/cauta') return JSON.parse(JSON.stringify(search(g, q)));
+    const [, slug, what] = /^\/api\/acte\/([^/]+)(?:\/(\w+))?$/.exec(p);
+    const a = g.bySlug(slug);
+    return JSON.parse(JSON.stringify(what === 'text' ? textJson(g, a, q, TODAY) : what === 'relatii' ? relationsJson(g, a, q) : actJson(g, a, q)));
+  },
+};
+const tool = (name, args) => ACT_HANDLERS.get(name)(ctx, args);
+
+test('MCP get_act_text: un articol lipit nu e „inexistent”, articolele romane se găsesc, starea și modificările de după sunt spuse', async () => {
+  const glued = await tool('get_act_text', { id: 'lege-923-2009', unit: 'art. 1357' });
+  assert.deepEqual(glued.missing, ['art-1357']);
+  assert.match(glued.missing_hint, /nu înseamnă că nu există: în copia noastră unele articole sunt lipite în Articolul 999 \(art-999\)/);
+  assert.match((await tool('get_act_text', { id: 'lege-911-1990', unit: 'art. 230' })).missing_hint, /nu există în această formă/);
+  for (const unit of ['art-iii', 'art. III', 'Articolul III']) assert.equal((await tool('get_act_text', { id: 'lege-911-1990', unit })).units?.[0]?.id, 'art-3', unit);
+  const now = await tool('get_act_text', { id: 'lege-911-1990', unit: 'art. 15' });
+  assert.match(JSON.stringify(now.warnings), /pot lipsi din text: Legea nr\. 921\/2026 \(2026-12-10\)/);
+  assert.match(JSON.stringify((await tool('get_act_text', { id: 'lege-913-2000' })).warnings), /Nu e textul de azi: după publicare l-au modificat Legea nr\. 921\/2026/);
+  assert.match(JSON.stringify((await tool('get_act', { id: 'lege-911-1990' })).text_warning ?? null), /pot lipsi din text/);
+  assert.equal((await tool('get_act', { id: 'oug-916-2017' })).act.status.value, 'respins');
 });

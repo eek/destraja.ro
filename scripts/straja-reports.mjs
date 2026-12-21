@@ -36,6 +36,9 @@ import { readCdepIndex } from './lib/cdep-index.mjs';
 import { SITE } from '../email/layout.mjs';
 import { reportResultEmail } from '../email/report-result.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url, ['--local', '--dry-run', '--explain', '--defer-notify', '--notify']);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');

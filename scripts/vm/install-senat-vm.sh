@@ -16,6 +16,8 @@
 # Revocare: pe VM, scoate rândul care se termină cu „destraja-senat-pull” din ~/.ssh/authorized_keys și
 # `sudo systemctl disable --now destraja-senat.timer`; pe Mac, șterge ~/.ssh/destraja_senat_vm* (pasul citește iar singur).
 set -euo pipefail
+# Fără opțiuni: orice altceva (și --help) arată doar comentariul de sus.
+[ $# -eq 0 ] || { grep '^#' "$0"; exit 2; }
 cd "$(dirname "$0")/../.."
 SEED_DIR=${SEED_DIR:-$PWD}
 JUMP=$(cat .cache/agenda-vm 2>/dev/null || cat "$SEED_DIR/.cache/agenda-vm")
@@ -27,7 +29,7 @@ mkdir -p .cache
 DAY=$(date +%F)
 
 COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata -czf - scripts/straja-sync.mjs scripts/lib/senat-sync.mjs scripts/lib/senat-vm.mjs \
-  scripts/lib/pdf-text.mjs scripts/lib/web.mjs scripts/lib/atomic.mjs scripts/lib/senat-votes.mjs scripts/lib/awake-clock.mjs \
+  scripts/lib/args.mjs scripts/lib/pdf-text.mjs scripts/lib/web.mjs scripts/lib/atomic.mjs scripts/lib/senat-votes.mjs scripts/lib/awake-clock.mjs \
   scripts/vm/senat-vm-ssh.sh scripts/vm/destraja-senat.service scripts/vm/destraja-senat.timer |
   "${SSH[@]}" "set -e
     mkdir -p ~/senat-vm/data/pdfs ~/senat-vm/inbox ~/senat-vm/.cache

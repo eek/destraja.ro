@@ -12,6 +12,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DAILY_LOCK = path.join(ROOT, 'ops', 'daily.lock');

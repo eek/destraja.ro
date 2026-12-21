@@ -12,6 +12,8 @@
 # Tokenul din la-straja-legi/.env (Cloudflare Tunnel: Edit, DNS: Edit). Nu afișează secrete. Se poate rula din nou fără
 # grijă. cloudflared de pe VM ia singur configurația nouă (config_src = cloudflare), fără repornire.
 set -euo pipefail
+# Altă opțiune decât --drop-old-host (și --help) arată doar comentariul de sus.
+case "$*" in ''|--drop-old-host) ;; *) grep '^#' "$0"; exit 2 ;; esac
 set -a; . "$HOME/work/la-straja-legi/.env"; set +a
 API=https://api.cloudflare.com/client/v4
 ACC=$CLOUDFLARE_ACCOUNT_ID

@@ -67,6 +67,9 @@ import { Inputs, checkBalance } from './lib/fresh.mjs';
 import { cameraStats } from './lib/camera-stats.mjs';
 import { squaresPng } from './lib/squares-png.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url, ['--send', '--local', '--images', '--tot', '--de-azi', '--day=', '--stare=', '--anunt=']);
 
 // „Cum s-ar modifica legea” vine din același cod ca pe pagina proiectului (src/lib/simulare-data.ts), care citește datele
 // din directorul curent și importă fără extensii: ts-resolve le găsește.

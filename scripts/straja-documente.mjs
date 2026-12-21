@@ -49,6 +49,9 @@ import {
   urlsToTry,
   verdict,
 } from './lib/documente.mjs';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url, ['--arhiva', '--verifica', '--fara-r2', '--fara-nas', '--esantion=', '--minute=', '--cdep-max=']);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PDF_DIR = path.join(ROOT, 'data', 'pdfs');

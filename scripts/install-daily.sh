@@ -4,6 +4,8 @@
 #   scripts/install-daily.sh            instalează
 #   scripts/install-daily.sh --remove   dezinstalează
 set -eu
+# Altă opțiune (și --help) arată doar comentariul de sus.
+case "$*" in ''|--remove) ;; *) grep '^#' "$0"; exit 2 ;; esac
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 NODE=$(command -v node)
 PLIST="$HOME/Library/LaunchAgents/ro.lastraja.daily.plist"

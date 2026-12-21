@@ -11,6 +11,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url, ['--apply', '--no-acte-host']);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TARGET = 'https://destraja.ro';

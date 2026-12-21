@@ -87,6 +87,9 @@ import { awakeClock, formatSleep } from './lib/awake-clock.mjs';
 import { runStep, signalAll, tree } from './lib/step-runner.mjs';
 import { sourceLine } from './lib/senat-vm.mjs';
 import { GIT_ISSUE, handTodo, missingAnalysisIssue, reportsTodo, runRecorder, sourceTodos, staleLine } from './lib/run-facts.mjs';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url, ['--no-deploy', '--test-alert', '--skip-news', '--skip-positions', '--skip-mps', '--skip-pairwise', '--skip-oug-backfill', '--skip-trimiteri']);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');

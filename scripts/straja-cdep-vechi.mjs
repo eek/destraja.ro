@@ -33,6 +33,9 @@ import { mirrorEntries, mirrorHtml, peerEnabled, peerHello, syncMirror, vmCall }
 import { byUrgency, dayOf, readHere, readMeetings, rereadDue, rereadSummary } from './lib/cdep-reread.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { todayBucharest } from './lib/web.mjs';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url, ['--liste', '--asteapta', '--doar-vm', '--ani=', '--intai=', '--max=']);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');

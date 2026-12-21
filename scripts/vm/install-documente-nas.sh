@@ -9,6 +9,8 @@
 #   `restrict` (fără shell, tuneluri sau agent); copia de siguranță a fișierului: ~/.ssh/authorized_keys.bak-<zi>
 # Revocare: scoate rândul care se termină cu „destraja-archive” din ~/.ssh/authorized_keys de pe NAS.
 set -euo pipefail
+# Fără opțiuni: orice altceva (și --help) arată doar comentariul de sus.
+[ $# -eq 0 ] || { grep '^#' "$0"; exit 2; }
 cd "$(dirname "$0")/../.."
 KEY=~/.ssh/destraja_archive
 [ -f "$KEY" ] || ssh-keygen -q -t ed25519 -N '' -C destraja-archive -f "$KEY"

@@ -1,5 +1,5 @@
 // Stările din contractul v1.6 (urmeaza_ordonanta pentru legile de aprobare, incorporat, ratificat, expirat): paginile, API-ul, imaginea,
-// verificarea de la activare și regula golden; plus dovada că o generație fără ele (gen 34) arată exact ca înainte.
+// verificarea de la activare și regula golden; plus instantaneul unei generații fără ele (gen 34).
 //   node --test acte-server/test/statuses.test.mjs
 
 import test from 'node:test';
@@ -26,21 +26,22 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-stari-'));
 const fx = buildFixture({ outDir: path.join(tmp, 'fx'), generation: 35, synthetic: false, mutate: withNewStatuses });
 const g = new Generation(fx.genDir, path.join(fx.dataDir, 'blobs')).open();
 const tpl = R.FALLBACK_TEMPLATE;
+const UNKNOWN = /^Nu am găsit o abrogare, dar nici o confirmare că e în vigoare\. Verifică \[pe Portalul Legislativ\]/;
 test.after(() => {
   g.close();
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
-/** Antetul paginii: eticheta de stare (text și clase) și rândurile de sub titlu, cu legăturile ca [text](href). */
+/** Antetul paginii: eticheta de stare (text și clase) și fraza de stare, cu legăturile ca [text](href). */
 function header(act) {
   const page = String(R.actPage(tpl, g, act));
   const h = page.slice(page.indexOf('<header'), page.indexOf('</header>') + 9);
   const chip = /<span class="inline-flex items-center gap-1\.5 rounded-full [^"]*?(bg-[^"]+)">([^<]*)<\/span>/.exec(h);
-  const rows = [...h.matchAll(/<dd class="text-body">(.*?)<\/dd>/g)].map((m) => m[1].replace(/<a class="[^"]*" href="([^"]*)">([^<]*)<\/a>/g, '[$2]($1)'));
-  return { page, chip: chip ? { text: chip[2], cls: chip[1] } : null, rows, line: rows.find((r) => !/^(Publicat|Intrat)/.test(r)) ?? null };
+  const line = /<p data-stare [^>]*>(.*?)<\/p>/.exec(h)?.[1].replace(/<a class="[^"]*" href="([^"]*)"[^>]*>([^<]*)<\/a>/g, '[$2]($1)') ?? null;
+  return { page, chip: chip ? { text: chip[2], cls: chip[1] } : null, line };
 }
 
-test('gen 34 (fără stările noi) arată exact ca înainte: antetul, starea din API și imaginea, la fiecare act', () => {
+test('gen 34 (fără stările noi) arată ca în instantaneu: antetul, starea din API și imaginea, la fiecare act', () => {
   const tmp34 = fs.mkdtempSync(path.join(tmp, 'g34-'));
   const f = buildFixture({ outDir: tmp34, generation: 34, synthetic: false });
   const g34 = new Generation(f.genDir, path.join(f.dataDir, 'blobs')).open();
@@ -64,7 +65,6 @@ test('lege de aprobare (urmeaza_ordonanta): urmează ordonanța, cu starea ei ș
   const h = header(law);
   assert.deepEqual(h.chip, { text: 'Abrogată', cls: 'bg-risk-red-soft text-risk-red-text' });
   assert.equal(h.line, 'Urmează [OUG nr. 109/2024](/acte/oug-109-2024): abrogată de la 13 iunie 2026 prin [Legea nr. 900/2026](/acte/lege-900-2026)');
-  assert.ok(!h.rows.some((r) => r.startsWith('Abrogată de la')), 'nu spune că legea însăși a fost abrogată');
   assert.ok(h.page.includes('"legislationLegalForce":"https://schema.org/NotInForce"'));
   const st = actJson(g, law).act.status;
   assert.equal(st.value, 'urmeaza_ordonanta');
@@ -109,8 +109,8 @@ test('lege de aprobare, fail-closed: starea ordonanței doar după regulile ei; 
     g.setContested(null);
   }
   // status_by care nu e o OUG/OG, sau lipsă: nimic.
-  assert.equal(header({ ...law, status_by: g.bySlug('lege-48-2026').id }).line, null);
-  assert.equal(header({ ...law, status_by: null }).line, null);
+  assert.match(header({ ...law, status_by: g.bySlug('lege-48-2026').id }).line, UNKNOWN);
+  assert.match(header({ ...law, status_by: null }).line, UNKNOWN);
   assert.equal(actJson(g, { ...law, status_by: null }).act.status.value, 'necunoscut');
 });
 
@@ -165,7 +165,7 @@ test('ratificat: eticheta „Ratificare” și formularea după titlu', () => {
   assert.equal(r.status, 'ratificat');
 });
 
-test('expirat: bugetul unui an trecut, stins dar nu roșu; bugetul anului curent rămâne fără etichetă', () => {
+test('expirat: bugetul unui an trecut, stins dar nu roșu; bugetul anului curent, în vigoare', () => {
   const a = g.bySlug('lege-902-2023');
   const h = header(a);
   assert.deepEqual(h.chip, { text: 'Expirată', cls: 'bg-sunken text-muted ring-1 ring-inset ring-line-strong' });
@@ -177,8 +177,8 @@ test('expirat: bugetul unui an trecut, stins dar nu roșu; bugetul anului curent
   assert.equal(header({ ...a, kind: 'oug', kind_label: 'Ordonanța de urgență a Guvernului', title: 'privind unele măsuri bugetare' }).line, 'Expirată la 31 decembrie 2024 (rectificare a bugetului pe un an)');
   assert.equal(header({ ...a, status_from: '2024-06-30' }).chip, null, 'expirat doar la 31 decembrie');
   const now = header(g.bySlug('lege-903-2025'));
-  assert.equal(now.chip, null);
-  assert.equal(now.line, null);
+  assert.equal(now.chip.text, 'În vigoare');
+  assert.equal(now.line, 'În vigoare.');
 });
 
 test('citarea scurtă: OUG, OG, HG; altfel citarea întreagă', () => {

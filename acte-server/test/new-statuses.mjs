@@ -15,9 +15,9 @@ import { norm } from '../lib/norm.mjs';
 
 export const IDS = { ord: 288278, approval: 306261, repealer: 9900900, amending: null, ratification: 9900901, budgetOld: 9900902, budgetNow: 9900903 };
 
-const bySlug = (ctx, slug) => [...ctx.acts.values()].find((a) => a.slug === slug);
+export const bySlug = (ctx, slug) => [...ctx.acts.values()].find((a) => a.slug === slug);
 
-function synthAct(ctx, base, { id, number, year, title, mo_date, ...rest }) {
+export function synthAct(ctx, base, { id, number, year, title, mo_date, ...rest }) {
   const row = {
     ...base,
     id, slug: `lege-${number}-${year}`, number_raw: String(number), number_norm: String(number), year, act_date: mo_date,
@@ -33,13 +33,13 @@ function synthAct(ctx, base, { id, number, year, title, mo_date, ...rest }) {
   return row;
 }
 
-function addRel(ctx, from, to, effect, scope, published_on) {
+export function addRel(ctx, from, to, effect, scope, published_on, more = {}) {
   const tpl = ctx.rels.values().next().value;
-  const id = crypto.createHash('sha256').update(`test|${from}|${to}|${effect}`).digest('hex').slice(0, 32);
+  const id = crypto.createHash('sha256').update(`test|${from}|${to}|${effect}|${more.units_raw ?? ''}`).digest('hex').slice(0, 32);
   ctx.rels.set(id, {
     ...tpl, id, from_id: from, to_id: to, to_cite: null, effect, scope, units: null, units_raw: null, era: 0, published_on,
     effective_on: null, effective_source: 'unknown', via_id: null, evidence: new Map([['portal', `${effect} (test)`], ['scriptogre', `${effect} (test)`]]),
-    evidence_sources: JSON.stringify(['portal', 'scriptogre']), confidence: 'confirmed', target_ambiguous: 0,
+    evidence_sources: JSON.stringify(['portal', 'scriptogre']), confidence: 'confirmed', target_ambiguous: 0, ...more,
   });
 }
 

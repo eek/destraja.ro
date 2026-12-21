@@ -123,6 +123,9 @@ function statusFact(g, act) {
   const st = STATUS[v.value];
   if (v.value === 'incorporat') return `${agree(act, 'Încorporat', 'Încorporată')} în ${v.into ? shortCite(v.into) : 'actele modificate'}`;
   if (v.value === 'ratificat') return ratificationPhrase(act.title);
+  // status_from e, la aceste două, data ultimei dovezi, respectiv a legii care a respins ordonanța.
+  if (v.value === 'in_vigoare') return st.label;
+  if (v.value === 'respins') return `${agree(act, st.label, st.labelF)} de Parlament`;
   if (v.value === 'expirat') return `${agree(act, 'Expirat', 'Expirată')} la ${dateRo(act.status_from)}`;
   return `${agree(act, st.label, st.labelF || st.label)}${act.status_from ? ` din ${dateRo(act.status_from)}` : ''}`;
 }

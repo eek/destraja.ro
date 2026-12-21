@@ -16,6 +16,7 @@ import { schemaProblems, SCHEMA_VERSION } from '../lib/schema.mjs';
 import { blobReader, runGolden } from '../lib/golden.mjs';
 import { countGate, parseMerges, unresolvedSlugs } from '../lib/gate.mjs';
 import { statusProblems } from '../lib/status.mjs';
+import { isValidSlug } from '../lib/norm.mjs';
 
 const ROOT = process.env.ACTE_ROOT || '/srv/acte';
 const INCOMING = path.join(ROOT, 'incoming');
@@ -37,8 +38,6 @@ const LIMITS = {
 const COUNT_TABLES = ['acts', 'relations', 'texts', 'versions', 'blob_index'];
 const NAME_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 const HASH_RE = /^[0-9a-f]{64}$/;
-const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const RESERVED = new Set(['api', 'date', 'p', 'cauta', '_static', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'urmaresc', 'despre', 'metodologie']);
 
 class Reject extends Error {
   constructor(step, msg, code = 1, extra = {}) {
@@ -295,8 +294,7 @@ function activate(n) {
 
     // 5. Verificări ieftine de conținut.
     for (const r of db.prepare('SELECT slug FROM acts').iterate()) {
-      if (r.slug.length > 120 || !SLUG_RE.test(r.slug) || RESERVED.has(r.slug) || r.slug.startsWith('sitemap-') || !(/\d/.test(r.slug) || r.slug.startsWith('cod-')))
-        throw new Reject('content', `slug invalid: ${r.slug}`);
+      if (!isValidSlug(r.slug)) throw new Reject('content', `slug invalid: ${r.slug}`);
     }
     const badAlias = db.prepare('SELECT alias FROM act_aliases a WHERE alias IN (SELECT slug FROM acts) LIMIT 1').get();
     if (badAlias) throw new Reject('content', `alias egal cu un slug: ${badAlias.alias}`);

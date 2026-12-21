@@ -1,0 +1,141 @@
+{
+  "slug": "plx-42-2025",
+  "billId": "PL-x 42/2025",
+  "updatedAt": "2026-12-21T08:58:25.345Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L638FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Orice firmă de autocare poate primi licență pe orice cursă între județe, dar cu autobuze de cel mult 9 ani și cu un an de interdicție dacă renunță",
+      "summaryTlDr": "Este o liberalizare reală, care răspunde Deciziei CCR din 5.11.2024 și deschide piața interjudețeană. Are însă capcane: transportatorii mici cu autobuze mai vechi de 9 ani rămân pe dinafară, cine renunță la o cursă, chiar legal și cu preaviz, e blocat un an pe acel traseu, iar satele și orașele mici pot pierde legăturile nerentabile cu doar 30 de zile de avertizare.",
+      "scores": {
+        "agy": 4,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/40/2/se18.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Mai multă concurență între autocare, dar interdicții prea largi pentru operatori",
+      "summaryTlDr": "Operatorii care renunță la o cursă nu mai pot cere o nouă licență pe același traseu timp de un an, chiar dacă anunță corect retragerea. Liberalizarea este utilă, dar această interdicție și regulile insuficient precizate privind accesul la infrastructură justifică amendarea textului.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Fără schimbări de fond: Senatul a adoptat tacit proiectul în forma inițiatorului",
+      "summary": "Acum titlul are numărul și data ordonanței și publicarea în Monitorul Oficial, iar textul notează că proiectul s-a considerat adoptat tacit de Senat. Regulile pentru transportatori și călători au rămas cele din forma inițiatorului.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Un an fără licență pe traseu și după renunțare legală, cu preaviz",
+            "major": true,
+            "article": "art. 37^1"
+          },
+          {
+            "text": "Autobuze de cel mult 9 ani: costuri mari, mai ales pentru firmele mici",
+            "major": true,
+            "article": "art. 42^1 alin. (2)"
+          },
+          {
+            "text": "Licența se scurtează după vechimea autobuzului, iar corelarea e neclară",
+            "major": true,
+            "article": "art. 36 alin. (6), art. 42^1 alin. (4)"
+          },
+          {
+            "text": "Cursele abandonate nu primesc garantat un operator înlocuitor",
+            "major": true,
+            "article": "art. 36^3"
+          },
+          {
+            "text": "Programul cu capacitate minimă garantată rămâne doar până la implementarea rețelei",
+            "major": true,
+            "article": "art. 3 pct. 33"
+          },
+          {
+            "text": "Licența se dă pe cursă, dar interdicția vizează traseul; începutul ei e neclar",
+            "major": false,
+            "article": "art. 37^1"
+          },
+          {
+            "text": "Fără criterii pentru lipsa capacității autogărilor și fără termen pentru stații publice",
+            "major": false,
+            "article": "art. 36 alin. (2)"
+          },
+          {
+            "text": "Proporționalitatea pragului de vechime nu e demonstrată în fundamentare",
+            "major": false,
+            "article": "art. 42^1 alin. (2)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Acces nediscriminatoriu la autogări, fără condiționare de servicii suplimentare",
+            "major": true,
+            "article": "art. 36^1"
+          },
+          {
+            "text": "Stații publice drept capete de traseu acolo unde lipsesc autogările",
+            "major": true,
+            "article": "art. 36 alin. (2)"
+          },
+          {
+            "text": "Călătorii și autoritatea sunt informați cu 30 de zile înainte de renunțare",
+            "major": false,
+            "article": "art. 36^3"
+          },
+          {
+            "text": "Autobuze clasificate, cu aer condiționat, pentru un serviciu de calitate",
+            "major": false,
+            "article": "art. 42^1 alin. (2)"
+          },
+          {
+            "text": "Liberalizarea poate crește oferta de curse pe rutele atractive",
+            "major": false,
+            "article": null
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "5608d96abb04476b",
+        "b": "29ed4aadd9c87fc0",
+        "findings": "5a4225dbf8e1817f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-21T08:58:25.345Z"
+    }
+  ]
+}

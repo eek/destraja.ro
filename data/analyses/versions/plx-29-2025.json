@@ -1,0 +1,121 @@
+{
+  "slug": "plx-29-2025",
+  "billId": "PL-x 29/2025",
+  "updatedAt": "2026-12-21T08:53:29.881Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L554FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Statul plătește fix 90% din banii pentru asistenții personali și indemnizațiile persoanelor cu handicap grav",
+      "summaryTlDr": "Lege scurtă și favorabilă: persoanele cu handicap grav, asistenții lor personali și primăriile primesc garanția că statul acoperă 90% din costuri, nu „cel mult 90%”, cât a decis Guvernul. Riscul real ține de bani: lipsesc sursa de finanțare și data de la care se aplică.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/20/9/se800.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Statul trebuie să acopere 90% din finanțarea asistenților personali și a indemnizațiilor alternative",
+      "summaryTlDr": "Persoanele cu handicap grav și asistenții lor personali pot beneficia de o finanțare mai previzibilă: contribuția statului devine obligatoriu 90% din necesarul stabilit. Proiectul este util și cu risc redus, dar nu stabilește termene de transfer și nu garantează singur plata la timp.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Fără schimbări de fond: Senatul a adoptat tacit textul inițial, cu finanțarea de 90% de la stat",
+      "summary": "Textul articolului unic a rămas identic. Senatul nu l-a votat explicit; proiectul se consideră adoptat în forma inițială, fiindcă termenul de dezbatere a expirat. Statul acoperă tot 90% din banii pentru asistenții personali și indemnizațiile persoanelor cu handicap grav.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Lipsește fișa financiară și sursa de acoperire a cheltuielii suplimentare de la buget",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Costul suplimentar pentru bugetul de stat nu este cuantificat",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu are dată de aplicare; în cursul anului bugetar poate rămâne neaplicat",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Adoptat tacit de Senat, fără dezbatere și vot explicit",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Statul acoperă fix 90% pentru asistenți personali și indemnizațiile persoanelor cu handicap grav",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Plățile nu mai depind de cât de bogată e primăria",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Primăriile au o contribuție previzibilă de 10% din necesarul calculat",
+            "major": true,
+            "article": "art. unic"
+          },
+          {
+            "text": "Nu reduce drepturi și nu adaugă condiții de eligibilitate",
+            "major": false,
+            "article": "art. unic"
+          },
+          {
+            "text": "Fără taxe noi, sancțiuni sau birocrație pentru cetățeni și firme",
+            "major": false,
+            "article": "art. unic"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "ca12cd11f59705b6",
+        "b": "a01a7e6b9f7af7a0",
+        "findings": "6983af6de723ea3e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-21T08:53:29.881Z"
+    }
+  ]
+}

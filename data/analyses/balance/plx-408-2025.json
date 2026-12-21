@@ -2,66 +2,79 @@
   "slug": "plx-408-2025",
   "billId": "Pl-x 408/2025",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-12-02T16:26:23.756Z",
-  "inputHash": "51e0a6b78c92",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-21T09:35:21.204Z",
+  "inputHash": "3b337708cbad",
   "riskScore": 3.3,
   "input": {
     "textChars": 868,
     "memoChars": 11332,
     "baseline": {
       "file": "data/baseline/plx-408-2025.json",
-      "key": "fade8fe4dc76a624",
+      "key": "9cdb9ea37ab90478",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O protecție utilă pentru debitori, care necesită limite mai clare pentru contestarea tardivă, precizarea aplicării în timp și corectarea fundamentării.",
+  "summary": "Un scop util pentru debitorii executați pe datorii vechi, dar redactat prea larg și fără protecție pentru cumpărătorii de la licitații.",
   "good": [
     {
-      "text": "Permite contestarea executării pentru prescripție și după termenul obișnuit de 15 zile, până la încheierea executării, protejând debitorii care au pierdut termenul scurt.",
-      "article": "art. unic pct. 1 – art. 715 alin. (6)",
+      "text": "Oamenii executați silit pentru datorii vechi, deja prescrise, nu mai pierd dreptul de a se apăra doar pentru că au ratat termenul scurt de 15 zile, putând cere oprirea executării oricând până la finalul ei.",
+      "article": "art. unic pct. 1 (art. 715 alin. (6))",
       "quote": "Contestația privind prescripția dreptului de a obține executarea silită poate fi\n\nintrodusă în tot cursul executării silite.",
-      "lawQuote": "Dacă prin lege nu se prevede altfel, contestația privitoare la executarea silită propriu-zisă se poate face în termen de 15 zile",
+      "lawQuote": "contestația privitoare la executarea silită propriu-zisă se poate face în termen de 15 zile",
       "weight": 3
     }
   ],
   "bad": [
     {
-      "text": "Permite păstrarea apărării pentru un moment avansat al executării, inclusiv înaintea licitației, sporind incertitudinea, costurile și posibilitatea cererilor tactice de suspendare; suspendarea nu este automată.",
-      "article": "art. unic pct. 1 – art. 715 alin. (6)",
+      "text": "Cumpărătorii de la licitațiile silite își pot pierde bunurile achiziționate legal: legea nu pune o limită de timp după vânzare și nu le protejează drepturile, spre deosebire de regulile actuale de la alin. (4)–(5).",
+      "article": "art. unic pct. 1 (art. 715 alin. (6))",
       "quote": "Contestația privind prescripția dreptului de a obține executarea silită poate fi\n\nintrodusă în tot cursul executării silite.",
-      "lawQuote": "Dacă prin lege nu se prevede altfel, contestația privitoare la executarea silită propriu-zisă se poate face în termen de 15 zile",
+      "lawQuote": "sub rezerva drepturilor definitiv dobândite de către terții adjudecatari în cadrul vânzării silite a bunurilor urmărite.",
+      "weight": 3
+    },
+    {
+      "text": "Creditorii care au de recuperat bani legitim pot fi blocați chiar înainte de licitații: textul nu interzice contestațiile repetate și nu se corelează cu art. 713 alin. (3) sau cu renunțarea tacită la prescripție.",
+      "article": "art. unic pct. 1 (art. 715 alin. (6))",
+      "quote": "Contestația privind prescripția dreptului de a obține executarea silită poate fi\n\nintrodusă în tot cursul executării silite.",
       "weight": 2
     },
     {
-      "text": "Nu prevede aplicarea la executările deja începute. Potrivit regulilor generale privind aplicarea legii în timp, acestea rămân sub legea veche, fără protecția suplimentară urmărită.",
-      "article": "art. unic – lipsa dispozițiilor tranzitorii",
+      "text": "Oamenii aflați deja în executare silită riscă să nu beneficieze de lege: proiectul nu are norme tranzitorii, astfel că regula generală din Codul de procedură civilă limitează aplicarea la executările începute ulterior.",
+      "article": "art. unic",
       "quote": null,
       "weight": 2
     },
     {
-      "text": "Fundamentarea prezintă contradictoriu Decizia ÎCCJ nr. 9/2022 ca RIL și hotărâre prealabilă și descrie termenul actual ca aplicat prin analogie, deși legea reglementează expres contestarea executării însăși.",
-      "article": "Expunerea de motive, secțiunile II, III, VI și Concluzii",
+      "text": "Expunerea de motive citează contradictoriu o decizie ÎCCJ (nr. 9/2022) ba ca recurs în interesul legii, ba ca hotărâre prealabilă, ignoră decizia recentă HP nr. 416/2025 și omite din lege condiția să nu fi fost deja judecată.",
+      "article": "Expunerea de motive (secț. III, VI, X)",
       "quote": null,
-      "lawQuote": "debitorul care contestă executarea însăși a primit încheierea de încuviințare a executării sau somația",
-      "weight": 2
+      "lawQuote": "Notă: Decizie de respingere: HP nr. 416/2025, publicată în Monitorul Oficial nr. 95 din 5 februarie 2026.",
+      "weight": 1
+    },
+    {
+      "text": "Textul are scăpări de redactare: anunță o „modificare și completare” deși adaugă doar un alineat, scrie greșit „Parlmentul României” și folosește ghilimele și formulări neîngrijite.",
+      "article": "titlu, art. unic, formula de atestare",
+      "quote": "Această lege a fost adoptată de Parlmentul României, cu respectarea art. 75 și ale art.76 alin.(1) din Constituția României, republicată.",
+      "weight": 1
     }
   ],
   "fix": {
-    "text": "Rescrieți alin. (6) cu un termen suplimentar rezonabil pentru prescripția existentă la începutul executării, păstrând posibilitatea invocării celei intervenite ulterior, precizați aplicarea în timp și corectați fundamentarea; rămâne riscul obișnuit al contestațiilor neîntemeiate, fără eliminarea garanțiilor terților sau a interdicției rejudecării.",
+    "text": "Noul art. 715 alin. (6) ar trebui completat cu protecția cumpărătorilor de la licitații (ca la alin. (4)–(5)), interdicția contestațiilor repetate corelată cu art. 713 alin. (3) și o regulă tranzitorie clară pentru executările deja în curs.",
     "removes": [
       0,
       1,
       2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.5
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 2,
-    "verified": 2,
+    "checked": 4,
+    "verified": 4,
     "lawChecked": 3,
     "lawVerified": 3
   }

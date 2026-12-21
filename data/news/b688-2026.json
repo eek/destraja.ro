@@ -1,15 +1,71 @@
 {
   "slug": "b688-2026",
   "billId": "B688/2026",
-  "checkedAt": "2026-12-14T21:29:42.163Z",
-  "indexCheckedAt": "2026-12-18T09:10:41.656Z",
+  "checkedAt": "2026-12-21T15:09:47.503Z",
+  "indexCheckedAt": "2026-12-21T09:45:54.977Z",
   "models": {
     "agy": "ok",
     "claude": "ok",
-    "codex": "ok",
-    "index": "error: cod 1: {\"type\":\"error\",\"message\":\"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 19th, 2026 6:37 AM.\"} {\"type\":\"turn.failed\",\"error\":{\"message\":\"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits"
+    "codex": "ok"
   },
   "articles": [
+    {
+      "url": "https://alba24.ro/facturile-la-energie-electrica-in-2027-anre-reduce-una-dintre-contributiile-platite-de-consumatori-de-la-1-ianuarie-1173645.html",
+      "title": "Facturile la energie electrică în 2027. ANRE reduce una dintre contribuțiile plătite de consumatori, de la 1 ianuarie",
+      "outlet": "Alba24",
+      "domain": "alba24.ro",
+      "publishedAt": "2026-12-19",
+      "foundBy": [
+        "index"
+      ],
+      "quote": "Facturile la curent ar putea scădea cu peste 13% în 2027. Propunere pentru reducerea TVA la energie electrică, la Senat",
+      "match": "quote",
+      "firstSeenAt": "2026-12-21",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-21",
+        "text": "pagina",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.862,
+            "source": "local_news",
+            "sourceP": 0.918,
+            "about": 0.013,
+            "release": 0.011
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.94,
+            "source": "local_news",
+            "sourceP": 0.996,
+            "about": 0.004,
+            "release": 0.004
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.97,
+            "source": "local_news",
+            "sourceP": 0.99,
+            "about": 0.02,
+            "release": 0.01
+          }
+        }
+      }
+    },
+    {
+      "url": "https://ziare.com/energie-electrica/noi-scumpiri-facturi-curent-masuri-urgente-2054065",
+      "title": "Două noi scumpiri la curent: „Românii plătesc deja printre cele mai scumpe facturi la energie din Europa”",
+      "outlet": "Ziare.com",
+      "domain": "ziare.com",
+      "publishedAt": "2026-12-16",
+      "foundBy": [
+        "agy"
+      ],
+      "quote": "Senatorul a amintit și de proiectul depus la Senat pentru reducerea TVA la energie la 5%, invocând exemplele Maltei, Belgiei și Greciei, unde cota aplicată energiei electrice este, potrivit acestuia, între 5% și 6%.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-21"
+    },
     {
       "url": "https://alba24.ro/facturile-la-curent-ar-putea-scadea-cu-peste-13-in-2027-propunere-pentru-reducerea-tva-la-energie-electrica-la-senat-1172436.html",
       "title": "Facturile la curent ar putea scădea cu peste 13% în 2027. Propunere pentru reducerea TVA la energie electrică, la Senat",
@@ -58,7 +114,7 @@
         "index",
         "claude"
       ],
-      "quote": "Totodată, deputata USR Cristina Prună a inițiat un proiect legislativ care prevede aplicarea unei cote de TVA de 5% la energia electrică pe întreaga durată a anului 2027.",
+      "quote": "a inițiat un proiect legislativ care prevede aplicarea unei cote de TVA de 5% la energia electrică pe întreaga durată a anului 2027.",
       "match": "quote",
       "firstSeenAt": "2026-12-14",
       "decision": {
@@ -96,7 +152,7 @@
         "agy",
         "claude"
       ],
-      "quote": "TVA la energia electrică ar putea scădea de la 21% la 5% pe parcursul anului 2027, potrivit unei propuneri legislative depuse la Senat.",
+      "quote": "A fost depusă la Senat o propunere legislativă privind aplicarea în anul 2027 a cotei reduse de taxă pe valoarea adăugată",
       "match": "quote",
       "firstSeenAt": "2026-12-14",
       "decision": {
@@ -284,9 +340,10 @@
       "domain": "financialintelligence.ro",
       "publishedAt": "2026-12-08",
       "foundBy": [
-        "claude"
+        "claude",
+        "agy"
       ],
-      "quote": "Am pregătit și un proiect de lege separat, cu același scop: TVA 5% la energie în 2027.",
+      "quote": "a pregătit și o inițiativă legislativă separată cu același obiectiv",
       "match": "quote",
       "firstSeenAt": "2026-12-14",
       "decision": {
@@ -312,6 +369,19 @@
           }
         }
       }
+    },
+    {
+      "url": "https://www.investenergy.ro/reducerea-tva-la-energie-electrica-la-5-in-2027-blocata-temporar-in-parlament",
+      "title": "Reducerea TVA la energie electrică la 5% în 2027, blocată temporar în Parlament • InvesTenergy",
+      "outlet": "InvesTenergy",
+      "domain": "investenergy.ro",
+      "publishedAt": "2026-12-08",
+      "foundBy": [
+        "agy"
+      ],
+      "quote": "În paralel cu amendamentul depus în Parlament, Cristina Prună a anunțat că a pregătit și un proiect de lege separat, cu același obiectiv: aplicarea unei cote TVA de 5% la energia electrică pe tot parcursul anului 2027.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-21"
     }
   ]
 }

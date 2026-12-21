@@ -1,13 +1,12 @@
 {
   "slug": "b660-2026",
   "billId": "B660/2026",
-  "checkedAt": "2026-12-14T21:10:25.015Z",
-  "indexCheckedAt": "2026-12-18T09:10:37.654Z",
+  "checkedAt": "2026-12-21T14:50:44.228Z",
+  "indexCheckedAt": "2026-12-21T09:45:33.662Z",
   "models": {
     "agy": "ok",
     "claude": "ok",
-    "codex": "ok",
-    "index": "error: cod 1: {\"type\":\"error\",\"message\":\"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 19th, 2026 6:37 AM.\"} {\"type\":\"turn.failed\",\"error\":{\"message\":\"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits"
+    "codex": "ok"
   },
   "articles": [
     {
@@ -326,9 +325,10 @@
       "publishedAt": "2026-11-29",
       "foundBy": [
         "index",
-        "claude"
+        "claude",
+        "agy"
       ],
-      "quote": "Un proiect legislativ inițiat de parlamentari PSD propune modificarea Legii 544/2001",
+      "quote": "Un proiect legislativ inițiat de parlamentari PSD propune modificarea Legii 544/2001 astfel încât instituțiile să poată percepe taxe inclusiv pentru căutarea, anonimizarea și scanarea documentelor, dar și să refuze solicitările care presupun un efort administrativ considerat disproporționat.",
       "match": "quote",
       "firstSeenAt": "2026-11-30",
       "decision": {
@@ -1254,7 +1254,7 @@
       "foundBy": [
         "agy"
       ],
-      "quote": "Parlamentari ai PSD au depus la Senat un proiect de lege care prevede că oamenii ar putea plăti, în anumite situații, pentru obținerea unor informații de interes public, iar instituțiile ar putea refuza solicitările considerate «vădit disproporționate».",
+      "quote": "Parlamentari ai PSD au depus la Senat un proiect de lege care prevede că oamenii ar putea plăti, în anumite situații, pentru obținerea unor informații de interes public, iar instituțiile ar putea refuza solicitările considerate „vădit disproporționate”.",
       "match": "quote",
       "firstSeenAt": "2026-12-14",
       "decision": {
@@ -1288,6 +1288,19 @@
           }
         }
       }
+    },
+    {
+      "url": "https://www.edupedu.ro/psd-vrea-sa-ceara-bani-pe-informatiile-de-interes-public-se-incearca-schimbarea-legii-544-prin-care-cetatenii-pot-chestiona-autoritatile-se-cere-identificarea-solicitantilor-si-respingerea-cereril",
+      "title": "PSD vrea să ceară bani pe informațiile de interes public: Se încearcă schimbarea Legii 544, prin care cetățenii pot chestiona autoritățile / Se cere identificarea solicitanților și respingerea cererilor dacă sunt „vădit ",
+      "outlet": "Edupedu",
+      "domain": "edupedu.ro",
+      "publishedAt": "2026-11-26",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "În noua formă legea ar urma să aibă două articole noi, privind „cererile vădit disproporționate” și „clasarea” cererilor:",
+      "match": "quote",
+      "firstSeenAt": "2026-12-21"
     },
     {
       "url": "https://epitesti.ro/stiri/psd-vrea-ca-jurnalistii-si-oamenii-sa-plateasca-pentru-a-afla-ce-fac-institutiile-statului",
@@ -1757,7 +1770,7 @@
       "foundBy": [
         "agy"
       ],
-      "quote": "Accesul la informațiile de interes public ar putea deveni mai dificil dacă proiectul de lege va fi adoptat.",
+      "quote": "Inițiativa legislativă ce vizează modificarea legii privind liberul acces la informații de interes public, 544/2001, a fost depusă la Senat pe 24 noiembrie.",
       "match": "quote",
       "firstSeenAt": "2026-12-07",
       "decision": {
@@ -1835,6 +1848,19 @@
           }
         }
       }
+    },
+    {
+      "url": "https://alephnews.ro/guvern/psd-vrea-sa-puna-taxa-pe-informatiile-publice-jurnalistii-si-cetatenii-in-fata-unor-noi-restrictii",
+      "title": "PSD vrea să pună taxă pe informațiile publice",
+      "outlet": "Aleph News",
+      "domain": "alephnews.ro",
+      "publishedAt": "2026-11-26",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "32 de parlamentari PSD propun modificarea Legii 544/2001, care garantează accesul la informațiile de interes public.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-21"
     },
     {
       "url": "https://culturaladuba.ro/psd-vrea-sa-restrictioneze-accesul-la-informatii-de-interes-public-modificand-legea-544",
@@ -1926,50 +1952,6 @@
       }
     },
     {
-      "url": "https://www.europafm.ro/parlamentarii-psd-vor-sa-schimbe-regulile-privind-accesul-la-informatiile-publice",
-      "title": "Parlamentarii PSD vor să schimbe regulile privind accesul la informațiile publice | AUDIO",
-      "outlet": "Europa FM",
-      "domain": "europafm.ro",
-      "publishedAt": "2026-11-26",
-      "foundBy": [
-        "claude"
-      ],
-      "quote": "au depus la Senat un proiect care prevede că autoritățile pot refuza total sau parțial soluționarea unei astfel de cereri.",
-      "match": "quote",
-      "firstSeenAt": "2026-11-30",
-      "decision": {
-        "v": 2,
-        "checkedAt": "2026-12-15",
-        "text": "trafilatura",
-        "models": {
-          "glide": {
-            "stance": "neutral",
-            "stanceP": 0.512,
-            "source": "national_news",
-            "sourceP": 0.942,
-            "about": 0.996,
-            "release": 0.02
-          },
-          "luna": {
-            "stance": "critical",
-            "stanceP": 0.84,
-            "source": "national_news",
-            "sourceP": 0.99,
-            "about": 0.99,
-            "release": 0.01
-          },
-          "d3": {
-            "stance": "neutral",
-            "stanceP": 0.536,
-            "source": "national_news",
-            "sourceP": 0.996,
-            "about": 1,
-            "release": 0
-          }
-        }
-      }
-    },
-    {
       "url": "https://www.europafm.ro/psd-vrea-sa-limiteze-solicitarile-de-informatii-publice-si-sa-introduca-taxe-pentru-documente",
       "title": "PSD vrea să limiteze solicitările de informații publice și să introducă taxe pentru documente | AUDIO",
       "outlet": "Europa FM",
@@ -2009,6 +1991,51 @@
             "sourceP": 0.995,
             "about": 1,
             "release": 0.054
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.europafm.ro/parlamentarii-psd-vor-sa-schimbe-regulile-privind-accesul-la-informatiile-publice",
+      "title": "Parlamentarii PSD vor să schimbe regulile privind accesul la informațiile publice | AUDIO",
+      "outlet": "Europa FM",
+      "domain": "europafm.ro",
+      "publishedAt": "2026-11-26",
+      "foundBy": [
+        "claude",
+        "agy"
+      ],
+      "quote": "Proiectul este inițiat de parlamentari PSD care încearcă să schimbe Legea 544 privind liberul acces la informații de interes public.",
+      "match": "quote",
+      "firstSeenAt": "2026-11-30",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-15",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.512,
+            "source": "national_news",
+            "sourceP": 0.942,
+            "about": 0.996,
+            "release": 0.02
+          },
+          "luna": {
+            "stance": "critical",
+            "stanceP": 0.84,
+            "source": "national_news",
+            "sourceP": 0.99,
+            "about": 0.99,
+            "release": 0.01
+          },
+          "d3": {
+            "stance": "neutral",
+            "stanceP": 0.536,
+            "source": "national_news",
+            "sourceP": 0.996,
+            "about": 1,
+            "release": 0
           }
         }
       }

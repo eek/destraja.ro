@@ -5,10 +5,10 @@
   "pre_fix_tp": 45,
   "pre_fix_fp": 1,
   "pre_fix_precision": 0.9783,
-  "total_audited": 102,
-  "tp": 100,
+  "total_audited": 110,
+  "tp": 108,
   "fp": 2,
-  "precision": 0.9804,
+  "precision": 0.9818,
   "fixed_false_positives": [
     {
       "conflict_kind": "concurrent_unit_modification",
@@ -3441,6 +3441,305 @@
       "note": "Un proiect actualizează tabelul mandatelor pe circumscripții din anexa nr. 1 (B686/2026), în timp ce celălalt elimină complet această anexă din lege (Pl-x 771/2022).",
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-18",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0103",
+      "natural_key": "concurrent_repeal_vs_modify|lege-248-2005|art-34/alin-6|plx-274-2021,plx-355-2023",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "lege-248-2005",
+      "target_cite": "Legea nr. 248/2005",
+      "target_unit_id": "art-34/alin-6",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-274-2021",
+          "bill_id": "PL-x 274/2021",
+          "op": "abroga",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_senat_se328.pdf",
+          "pdf_page": "1",
+          "summary": "Abrogă art. 34 alin. (6) din Legea nr. 248/2005."
+        },
+        {
+          "slug": "plx-355-2023",
+          "bill_id": "Pl-x 355/2023",
+          "op": "modifica",
+          "unit_id": "art-i/pct-7",
+          "pdf_file": "forma_initiatorului_pl395.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 34 alin. (6) din Legea nr. 248/2005, prevăzând obligația predării actului de identitate românesc la înmânarea pașaportului cu menționarea adresei din țara de domiciliu."
+        }
+      ],
+      "note": "Un proiect elimină complet alineatul (PL-x 274/2021), în timp ce celălalt îl păstrează și îl rescrie pentru pașapoartele care includ adresa din străinătate (Pl-x 355/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-21",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0104",
+      "natural_key": "concurrent_repeal_vs_modify|lege-38-2003|art-15/alin-6|b641-2026,plx-543-2022",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "lege-38-2003",
+      "target_cite": "Legea nr. 38/2003",
+      "target_unit_id": "art-15/alin-6",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b641-2026",
+          "bill_id": "B641/2026",
+          "op": "abroga",
+          "unit_id": "art-i/pct-23",
+          "pdf_file": "forma_initiatorului_26b641FG.PDF",
+          "pdf_page": "6",
+          "summary": "Abrogă art. 15 alin. (6) privind obligativitatea serviciilor de dispecerat pentru taxiuri."
+        },
+        {
+          "slug": "plx-543-2022",
+          "bill_id": "Pl-x 543/2022",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-5",
+          "pdf_file": "forma_initiatorului_pl642.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 15 alin. (6), prevăzând că serviciile de dispecerat sunt obligatorii pentru taxiuri, dar opționale în localitățile cu mai puțin de 200 de autorizații taxi."
+        }
+      ],
+      "note": "Un proiect elimină complet alineatul privind dispeceratul obligatoriu (B641/2026), iar celălalt îl păstrează, cu excepție pentru localitățile sub 200 de autorizații taxi (Pl-x 543/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-21",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0105",
+      "natural_key": "concurrent_repeal_vs_modify|lege-51-2006|art-42|plx-15-2023,plx-571-2026",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "lege-51-2006",
+      "target_cite": "Legea nr. 51/2006",
+      "target_unit_id": "art-42",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-15-2023",
+          "bill_id": "Pl-x 15/2023",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl1008.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 42 alin. (6¹) din Legea nr. 51/2006 pentru a stabili că factura emisă pentru serviciile de utilități publice nu constituie titlu executoriu."
+        },
+        {
+          "slug": "plx-571-2026",
+          "bill_id": "Pl-x 571/2026",
+          "op": "abroga",
+          "unit_id": "art-viii",
+          "pdf_file": "forma_initiatorului_pl651.pdf",
+          "pdf_page": "5",
+          "summary": "Abrogă art. 42 alin. (6¹) din Legea nr. 51/2006."
+        }
+      ],
+      "note": "Un proiect rescrie alineatul pentru a exclude caracterul de titlu executoriu al facturii de utilități (Pl-x 15/2023), pe când celălalt elimină complet alineatul din lege (Pl-x 571/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-21",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0106",
+      "natural_key": "concurrent_repeal_vs_modify|oug-155-2001|art-7/alin-2|plx-28-2025,plx-376-2025",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "oug-155-2001",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 155/2001",
+      "target_unit_id": "art-7/alin-2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-28-2025",
+          "bill_id": "PL-x 28/2025",
+          "op": "abroga",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_senat_se799.pdf",
+          "pdf_page": "2",
+          "summary": "Abrogă alineatul (2) al articolului 7, alături de alineatele (3) și (4)."
+        },
+        {
+          "slug": "plx-376-2025",
+          "bill_id": "Pl-x 376/2025",
+          "op": "modifica",
+          "unit_id": "art-ii/pct-2",
+          "pdf_file": "forma_initiatorului_pl469.pdf",
+          "pdf_page": "3",
+          "summary": "Modifică alineatul (2) al articolului 7 pentru a interzice eutanasierea câinilor nerevendicați sau neadoptați, cu excepția celor prevăzuți la articolul 5."
+        }
+      ],
+      "note": "Un proiect elimină prevederea (PL-x 28/2025), iar celălalt o păstrează cu o interdicție expresă privind eutanasierea câinilor nerevendicați sau neadoptați, cu excepția celor de la art. 5 (Pl-x 376/2025).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-21",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0107",
+      "natural_key": "concurrent_repeal_vs_modify|oug-8-2009|art-1/alin-2|plx-250-2021,plx-404-2023",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "oug-8-2009",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 8/2009",
+      "target_unit_id": "art-1/alin-2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-250-2021",
+          "bill_id": "Pl-x 250/2021",
+          "op": "modifica",
+          "unit_id": "art-ii/pct-1",
+          "pdf_file": "forma_initiatorului_pl305.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 1 alin. (2) astfel încât instituțiile publice și operatorii economici de stat să acorde, din 1 ianuarie 2022, vouchere de vacanță în cuantumul unui salariu de bază minim brut pe țară."
+        },
+        {
+          "slug": "plx-404-2023",
+          "bill_id": "PL-x 404/2023",
+          "op": "abroga",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_senat_se454.pdf",
+          "pdf_page": "1",
+          "summary": "Abrogă art. 1 alin. (2) din OUG nr. 8/2009."
+        }
+      ],
+      "note": "Un proiect rescrie alineatul pentru a stabili vouchere la nivelul salariului minim brut (Pl-x 250/2021), pe când celălalt îl elimină complet (PL-x 404/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-21",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0108",
+      "natural_key": "concurrent_repeal_vs_modify|oug-8-2009|art-1/alin-2^4|plx-250-2021,plx-404-2023",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "oug-8-2009",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 8/2009",
+      "target_unit_id": "art-1/alin-2^4",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-250-2021",
+          "bill_id": "Pl-x 250/2021",
+          "op": "modifica",
+          "unit_id": "art-ii/pct-1",
+          "pdf_file": "forma_initiatorului_pl305.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 1 alin. (2^4), prevăzând că angajatorul stabilește când acordă voucherele de vacanță, în condițiile alin. (2), de comun acord cu sindicatele sau reprezentanții salariaților."
+        },
+        {
+          "slug": "plx-404-2023",
+          "bill_id": "PL-x 404/2023",
+          "op": "abroga",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_senat_se454.pdf",
+          "pdf_page": "1",
+          "summary": "Abrogă art. 1 alin. (2^4) din Ordonanța de urgență a Guvernului nr. 8/2009."
+        }
+      ],
+      "note": "Un proiect păstrează și reformulează regula privind stabilirea momentului acordării voucherelor de vacanță (Pl-x 250/2021), în timp ce celălalt elimină complet acest alineat (PL-x 404/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-21",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0109",
+      "natural_key": "concurrent_repeal_vs_modify|oug-8-2009|art-1/alin-4|plx-250-2021,plx-404-2023",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "oug-8-2009",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 8/2009",
+      "target_unit_id": "art-1/alin-4",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-250-2021",
+          "bill_id": "Pl-x 250/2021",
+          "op": "modifica",
+          "unit_id": "art-ii/pct-1",
+          "pdf_file": "forma_initiatorului_pl305.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 1 alin. (4) pentru a stabili că voucherele de vacanță acordate de alți angajatori decât cei de la alin. (2) pot ajunge cel mult la contravaloarea unui salariu de bază minim brut pe țară pe an fiscal pentru un salariat."
+        },
+        {
+          "slug": "plx-404-2023",
+          "bill_id": "PL-x 404/2023",
+          "op": "abroga",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_senat_se454.pdf",
+          "pdf_page": "2",
+          "summary": "Abrogă art. 1 alin. (4), împreună cu alin. (5), din Ordonanța de urgență a Guvernului nr. 8/2009."
+        }
+      ],
+      "note": "Un proiect păstrează și modifică limita anuală a voucherelor la un salariu minim brut (Pl-x 250/2021), în timp ce celălalt abrogă alineatul (PL-x 404/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-21",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0110",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-97/alin-7|b665-2026,plx-259-2023,plx-335-2023,plx-362-2025,plx-497-2025",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-97/alin-7",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b665-2026",
+          "bill_id": "B665/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_26b665FG.PDF",
+          "pdf_page": "1",
+          "summary": "Stabilește scăderea treptată a cotei de impozit pe dividende la 14% în 2028, 12% în 2029 și 10% începând din 2030."
+        },
+        {
+          "slug": "plx-259-2023",
+          "bill_id": "Pl-x 259/2023",
+          "op": "modifica",
+          "unit_id": "art-i/pct-12",
+          "pdf_file": "forma_initiatorului_pl278.pdf",
+          "pdf_page": "3",
+          "summary": "Stabilește o cotă de impozit pe dividende de 5% și o cotă redusă de 3% pentru dividendele plătite de microîntreprinderile reglementate la art. 47."
+        },
+        {
+          "slug": "plx-335-2023",
+          "bill_id": "Pl-x 335/2023",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl373.pdf",
+          "pdf_page": "1",
+          "summary": "Stabilește o cotă unică de impozit de 5% pentru veniturile sub formă de dividende."
+        },
+        {
+          "slug": "plx-362-2025",
+          "bill_id": "Pl-x 362/2025",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl467.pdf",
+          "pdf_page": "1",
+          "summary": "Stabilește o cotă unică de impozit de 5% pentru veniturile sub formă de dividende."
+        },
+        {
+          "slug": "plx-497-2025",
+          "bill_id": "Pl-x 497/2025",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl631.pdf",
+          "pdf_page": "1",
+          "summary": "Stabilește o cotă unică de impozit de 10% pentru veniturile sub formă de dividende."
+        }
+      ],
+      "note": "Proiectele propun cote diferite de impozit pe dividende: 14%, 12% și 10% treptat (B665/2026), 10% (Pl-x 497/2025), 5% (Pl-x 335/2023, Pl-x 362/2025), respectiv 5% și 3% pentru microîntreprinderi (Pl-x 259/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-21",
       "method": "gemini_vision_pdf_pages"
     }
   ],

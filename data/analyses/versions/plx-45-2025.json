@@ -1,0 +1,141 @@
+{
+  "slug": "plx-45-2025",
+  "billId": "PL-x 45/2025",
+  "updatedAt": "2026-12-21T09:03:00.627Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L659FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Barajul de la Vârfu Câmpului poate fi terminat chiar dacă taie dintr-o pădure protejată",
+      "summaryTlDr": "Proiectul are o utilitate publică reală: apă pentru Dorohoi și zona Jijiei, irigații și apărare la inundații. Totuși, Guvernul a scos prin ordonanță de urgență o lucrare anume de sub regulile ariilor protejate, iar formula „se va face scoaterea” din circuitul agricol și silvic pare să hotărască rezultatul înainte de evaluarea de mediu.",
+      "scores": {
+        "agy": 7,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/40/5/se21.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Barajul Vârfu Câmpului primește derogare pentru lucrări în arii protejate",
+      "summaryTlDr": "Pentru comunitățile din zonă, proiectul promite apă și protecție împotriva inundațiilor, dar permite ocuparea unor terenuri protejate și slăbește protecția rezervației. Riscul principal este derogarea insuficient delimitată; evaluarea de mediu rămâne obligatorie.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit legea fără modificări de fond; derogările de mediu din OUG rămân neschimbate",
+      "summary": "Senatul a aprobat tacit ordonanța, fără să schimbe ceva de fond. S-au corectat doar numărul ordonanței în titlu și s-au adăugat data și publicarea în Monitorul Oficial. Defrișările și derogările de la protecția mediului rămân la fel.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Permite defrișări și scoaterea terenurilor din circuitul silvic în pădurea protejată Zamostea-Lunca",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Derogă de la două restricții de conservare, cu risc pentru habitate și peisaj protejat",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Nu cere reîmpădurire echivalentă pentru suprafețele de pădure defrișate",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Nu precizează suprafețele afectate, durata ocupărilor temporare sau limitele extinderilor",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Formula „se va face scoaterea” sugerează un rezultat obligatoriu, înaintea evaluării de mediu",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Nu spune explicit că autoritatea de mediu poate refuza sau condiționa proiectul",
+            "major": false,
+            "article": "art. 3"
+          },
+          {
+            "text": "Urgența ordonanței este discutabilă: blocajul lucrării era cunoscut de ani de zile",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Adoptată tacit de Senat, fără dezbatere și vot efectiv asupra derogărilor",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Apă potabilă și industrială pentru Dorohoi și localitățile de pe Jijia",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Permite irigații pe circa 32.000 de hectare",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Atenuează viiturile pe Siret și oferă alternativă la lacul Bucecea colmatat",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Proprietarii nu își pierd terenurile prin ordonanță; exproprierea cere procedură și despăgubiri",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Menține evaluarea de mediu conform Legii nr. 292/2018",
+            "major": false,
+            "article": "art. 3"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "f2a9a7e207b9f9ab",
+        "b": "b899b5867b90ae78",
+        "findings": "0a410731c4e97aa6",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-21T09:03:00.627Z"
+    }
+  ]
+}

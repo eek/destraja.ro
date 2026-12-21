@@ -3,7 +3,6 @@ import FollowLine from '@/components/alerts/FollowLine';
 import type { Metadata } from 'next';
 import { ExternalLink, FileText } from 'lucide-react';
 import {
-  cdepParty,
   getBillAmendments,
   getBillVersions,
   getCdepAnalysis,
@@ -28,7 +27,7 @@ import { getMoLaw } from '@/lib/mo';
 import { RISK } from '@/lib/risk';
 import { formatDateRo, todayISO } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
-import { Container, PartyTag, RiskChip, panel } from '@/components/ui';
+import { Container, RiskChip, panel } from '@/components/ui';
 import OtherChamberPage from '@/components/bills/OtherChamberPage';
 import { canonicalPath, nonCanonicalPair } from '@/lib/cross-chamber';
 import { RouteSteps } from '@/components/bills/BillRoute';
@@ -45,6 +44,7 @@ import { getDocumentCopies } from '@/lib/documente';
 import BillAmendments from '@/components/camera/BillAmendments';
 import { getMpPageSlugs } from '@/lib/mp-pages';
 import BillBalance from '@/components/bills/BillBalance';
+import ModelFindings from '@/components/bills/ModelFindings';
 import ModelsVerdict from '@/components/bills/ModelsVerdict';
 import PairwiseComparison from '@/components/bills/PairwiseComparison';
 import { getPairwise } from '@/lib/pairwise';
@@ -74,6 +74,8 @@ import ShareBill from '@/components/bills/ShareBill';
 import BackToList from '@/components/bills/BackToList';
 import BillActions from '@/components/bills/BillActions';
 import ChamberPrimary from '@/components/camera/ChamberPrimary';
+import FormText, { latestForm } from '@/components/camera/FormText';
+import Signers from '@/components/camera/Signers';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
 import { getVerifiedBillNotices } from '@/lib/trimiteri';
@@ -126,7 +128,7 @@ export default async function CameraBillPage({ params }: PageProps) {
   ]);
   // Presa din indexul de știri (scripts/straja-news.mjs --index), la proiectele cu analiză, ca la Senat.
   const news = analysis ? await getBillNews(slug) : null;
-  const mpPages = amendments || votes ? await getMpPageSlugs() : new Set<string>();
+  const mpPages = await getMpPageSlugs();
   const otherChamber = await nonCanonicalPair(`/camera/${slug}`);
   // Copiile noastre ale PDF-urilor de pe cdep.ro (data/documente/manifest.jsonl, servite din R2 la /documente/…).
   const copies = await getDocumentCopies(slug);
@@ -134,6 +136,7 @@ export default async function CameraBillPage({ params }: PageProps) {
   if (!bill) notFound();
 
   const f = bill.fisa;
+  const form = await latestForm(slug, f.documente);
   const c = analysis?.consensus;
   // Ce e din analiza anterioară (src/lib/fresh.ts): apare cu notă; legăturile amendamentelor cu schimbările, deloc.
   const fresh = staleness(slug);
@@ -178,13 +181,6 @@ export default async function CameraBillPage({ params }: PageProps) {
     returned: status.returned,
     law: where.phase === 'law' ? status.title : null,
   });
-
-  const byParty: Record<string, number> = {};
-  for (const i of f.initiatori) {
-    const party = cdepParty(i.partid) || 'Neafiliați';
-    byParty[party] = (byParty[party] ?? 0) + 1;
-  }
-  const partyEntries = Object.entries(byParty).sort((a, b) => b[1] - a[1]);
 
   const deadline = f.comisii?.termenAmendamente ?? null;
   // „Ce poți face” după starea proiectului (src/lib/camera-now.ts), cu greșelile verificate pe PDF în mesaj.
@@ -309,17 +305,7 @@ export default async function CameraBillPage({ params }: PageProps) {
                 <dd className="font-semibold text-ink">{/^da/i.test(f.urgenta ?? '') ? 'Da' : 'Nu'}</dd>
               </div>
             </dl>
-            {partyEntries.length > 0 && (
-              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm">
-                <span className="text-muted">Semnat de {f.initiatori.length} parlamentari:</span>
-                {partyEntries.map(([party, n]) => (
-                  <span key={party} className="inline-flex items-center gap-1">
-                    <PartyTag party={party} />
-                    <span className="text-xs tabular-nums text-muted">{n}</span>
-                  </span>
-                ))}
-              </div>
-            )}
+            <Signers signers={f.initiatori} pages={mpPages} />
           </div>
         </header>
 
@@ -335,6 +321,7 @@ export default async function CameraBillPage({ params }: PageProps) {
 
         {c && analysis && (
           <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council} slug={slug}>
+            <ModelFindings council={analysis.council} slug={slug} />
             <ScoreTrajectory analysis={analysis} versions={versions} opinions={avizeOpinions(avize?.documents ?? [])} />
             {pairwise && <PairwiseComparison view={pairwise} level={c.riskLevel} />}
             <ScoreHistory analysis={analysis} versions={versions} />
@@ -460,6 +447,8 @@ export default async function CameraBillPage({ params }: PageProps) {
 
         <RelatedActs acts={related} />
 
+        {form && <FormText form={form} billId={bill.numar} />}
+
         {(f.documente?.length ?? 0) > 0 && (
           <section aria-labelledby="documente" className="mt-12">
             <h2 id="documente" className="font-display text-2xl font-normal sm:text-3xl">
@@ -504,7 +493,12 @@ export default async function CameraBillPage({ params }: PageProps) {
             fișa proiectului de pe cdep.ro
           </a>
           , citite pe {formatDateRo(bill.cititLa.slice(0, 10))}.
-          {!c && ' Analiza modelelor AI vine pentru proiectele noi și pentru cele programate la vot.'}
+          {!c &&
+            (!f.documente?.some((d) => /^Forma /i.test(d.eticheta))
+              ? ' N-are analiză: textul proiectului nu e pe fișa Camerei.'
+              : form
+                ? ' Analiza modelelor AI apare în următoarele zile lucrătoare.'
+                : ' N-are analiză: PDF-ul proiectului de pe cdep.ro nu s-a putut citi.')}
         </p>
       </article>
     </Container>

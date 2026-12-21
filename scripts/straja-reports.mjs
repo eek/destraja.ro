@@ -32,11 +32,11 @@ import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { MODEL_KEYS, runModel } from './lib/ai-cli.mjs';
+import { guardArgs } from './lib/args.mjs';
 import { readCdepIndex } from './lib/cdep-index.mjs';
 import { SITE } from '../email/layout.mjs';
 import { reportResultEmail } from '../email/report-result.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
-import { guardArgs } from './lib/args.mjs';
 
 guardArgs(import.meta.url, ['--local', '--dry-run', '--explain', '--defer-notify', '--notify']);
 

@@ -41,6 +41,23 @@ test('o respingere votată „pentru respingere” spune asta în cifre', () => 
   assert.equal(o.detail, '217 pentru respingere, 34 contra, 10 abțineri');
 });
 
+test('Senatul care adoptă legea de respingere a ordonanței a respins proiectul (PL-x 518/2024, 2 noiembrie 2026)', () => {
+  const src = {
+    ...none,
+    senat: { url: 'https://www.senat.ro/fisa', timeline: [{ date: '02-11-2026', action: 'legea pentru respingerea ordonantei adoptata de Senat' }] },
+  };
+  const out = outcomesFor(app({ chamber: 'senat', comisie: 'Plenul Senatului', zi: '2026-11-02' }), src, TODAY);
+  assert.deepEqual(out.map((o) => [o.kind, o.text]), [['respins', 'Respins de Senat']]);
+});
+
+test('votul bugetului, din ședința comună, nu e al plenului Camerei', () => {
+  const vote = { chamber: 'cdep', joint: true, url: 'https://www.cdep.ro/vot', date: '2026-11-18', question: 'adoptare', result: 'adoptat', totals: { pentru: 295, contra: 126, abtineri: 4 }, subject: 'Vot final' };
+  const src = { ...none, votes: [vote] };
+  assert.deepEqual(outcomesFor(app(), src, TODAY), []);
+  const [o] = outcomesFor(app({ comisie: 'Ședința comună a Camerei Deputaților și Senatului' }), src, TODAY);
+  assert.equal(o.text, 'Adoptat de Parlament');
+});
+
 test('fără niciun rând potrivit nu inventăm nimic, nici „amânat”', () => {
   const src = camera([{ camera: 'Camera Deputaților', data: '16.11.2026', actiune: 'înscris pe ordinea de zi a plenului Camerei Deputatilor pentru ședințele din 16 și 18 noiembrie 2026' }]);
   assert.deepEqual(outcomesFor(app(), src, TODAY), []);

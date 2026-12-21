@@ -668,7 +668,8 @@ async function main() {
     const ougNew = ougDetect.tail.match(/🆕 Ordonanțe noi: ([^·]+)·/)?.[1]?.trim();
     if (!ougDetect.ok) fail('ordonanțele noi n-au fost căutate (legislatie.just.ro)');
     else if (/⚠️\s+portal:/.test(ougDetect.tail)) fail('ordonanțele noi n-au fost căutate pe Portalul Legislativ, care n-a răspuns');
-    else if (ougNew && ougNew !== 'niciuna') note(`ordonanțe noi: ${ougNew}`);
+    // Și când portalul n-a răspuns: ordonanțele se găsesc și în știrile Guvernului.
+    if (ougNew && ougNew !== 'niciuna') note(`ordonanțe noi: ${ougNew}`);
     // Legea de aprobare a fiecărei ordonanțe cât e la Senat (straja-oug --senat): căutarea Senatului după proiectele de
     // aprobare înregistrate anul acesta (două cereri) și fișele celor care s-au mișcat, cel mult 10. Înainte de build, ca
     // pagina să spună azi unde e legea; ordinile de zi le aduce VM-ul.
@@ -1037,6 +1038,14 @@ async function main() {
     const mo = await step('Monitorul Oficial', 'node', ['scripts/straja-mo.mjs'], { timeoutMs: 600_000 });
     if (!mo.ok) fail('cifrele din Monitorul Oficial sunt în urmă', { why: mo.tail.match(/⚠️ mo: (.*)/)?.[1] ?? 'Pasul a eșuat; detaliile sunt în jurnal.', next: 'Se reiau mâine, din exportul bibliotecii de acte.' });
 
+    // Tot din export, fără cereri: ce proiecte ale ministerelor au apărut în Monitor (pagina nu mai cere propuneri la ele) și
+    // starea ordonanțelor (respinse, abrogate), ca pagina de azi să o spună, nu cea de mâine.
+    const drafts = await step('Ministere: proiectele publicate', 'node', ['scripts/straja-guvern.mjs', '--publicate'], { timeoutMs: 600_000 });
+    if (!drafts.ok) fail('proiectele ministerelor apărute în Monitor n-au fost căutate');
+    const ougList = await step('Ordonanțe: lista din bibliotecă', 'node', ['scripts/straja-oug.mjs', '--catalog'], { timeoutMs: 600_000 });
+    const ougState = await step('Ordonanțe: starea din bibliotecă', 'node', ['scripts/straja-oug.mjs', '--status', '--max=0'], { timeoutMs: 600_000 });
+    if (!ougList.ok || !ougState.ok) fail('lista sau starea ordonanțelor a rămas de ieri');
+
     repair('înainte de build');
 
     const paused = fs.existsSync(PUBLISH_PAUSE);
@@ -1090,16 +1099,13 @@ async function main() {
       }
     }
 
-    // Ordonanțele vechi, de la cea mai nouă spre cea mai veche, după publicare, ca să nu întârzie site-ul: întâi lista
-    // anilor încă necitiți (un an pe zi, câte o cerere pe lună la portal, până ajunge la 1990), starea din biblioteca
-    // actelor (doar când s-a schimbat generația ei), apoi textul și nota pentru următoarele BACKFILL_PER_DAY
+    // Ordonanțele vechi, de la cea mai nouă spre cea mai veche, după publicare, ca să nu întârzie site-ul: întâi legile în
+    // care s-au încorporat (câte o cerere la biblioteca noastră, cel mult 600), apoi textul și nota pentru următoarele BACKFILL_PER_DAY
     // (scripts/lib/oug.mjs) și analiza lor. Ce se termină azi apare mâine. La limita unui model recuperarea se oprește
     // (cod 3), ca să nu consume cota celorlalte pe analize cu un model lipsă; analizele noi de mâine dimineață au loc.
     if (!args.has('--skip-oug-backfill')) {
-      const ougCatalog = await step('Ordonanțe: anii vechi', 'node', ['scripts/straja-oug.mjs', '--catalog'], { timeoutMs: 900_000 });
-      if (!ougCatalog.ok) fail('lista ordonanțelor din anii vechi n-a venit');
-      const ougStatus = await step('Ordonanțe: starea din biblioteca actelor', 'node', ['scripts/straja-oug.mjs', '--status', '--max=600'], { timeoutMs: 1_200_000 });
-      if (!ougStatus.ok) fail('starea ordonanțelor a rămas de ieri');
+      const ougStatus = await step('Ordonanțe: legile în care s-au încorporat', 'node', ['scripts/straja-oug.mjs', '--status', '--max=600'], { timeoutMs: 1_200_000 });
+      if (!ougStatus.ok) fail('starea ordonanțelor încorporate a rămas de ieri');
       const ougTexts = await step('Ordonanțe: textele de recuperat', 'node', ['scripts/straja-oug.mjs', '--texts'], { timeoutMs: 900_000 });
       if (!ougTexts.ok) fail('textele ordonanțelor de recuperat n-au venit');
       const ougBackfill = await step('Ordonanțe: recuperare', 'node', ['scripts/straja-council.mjs', '--oug', '--backfill']);

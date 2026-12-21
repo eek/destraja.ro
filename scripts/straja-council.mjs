@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { textName, writeBillTexts } from './lib/pdf-text.mjs';
 import { MODEL_IDS, QUOTA, runModel } from './lib/ai-cli.mjs';
 import { shortArticleRef } from './lib/articol-scurt.mjs';
+import { consultationFacts } from './lib/guvern-termen.mjs';
+import { analysisOrder } from './lib/guvern-tip.mjs';
 import { CdepBlocked, fetchCdepFile } from './lib/cdep.mjs';
 import { AT_CHAMBER, readCdepIndex } from './lib/cdep-index.mjs';
 import { articleDiff } from './lib/article-diff.mjs';
@@ -172,8 +174,7 @@ function buildCouncilPrompt(bill, texts, version, baselineText = null, correctio
 - Instituția inițiatoare: ${gov.institutie}
 - Tipul actului: ${gov.tip}
 - Titlu oficial: ${bill.officialTitle}
-- Publicat pentru consultare: ${gov.publicat}
-- Termen pentru propuneri: ${gov.termen}${gov.termenEstimat ? ' (estimat: pagina nu spune termenul)' : ''}
+${consultationFacts(gov)}
 - Propunerile se trimit la: ${gov.email || 'vezi pagina instituției'}
 - Documentele publicate pe pagina instituției:
 ${docs.list.replace(/^/gm, '  ')}
@@ -1409,7 +1410,7 @@ function guvernBill(p) {
     id: p.slug,
     slug: p.slug,
     officialTitle: p.titlu,
-    guvern: { documente: p.documente, institutie: p.institutie, tip: p.tip, publicat: p.publicat, termen: p.termen, termenEstimat: p.termenEstimat, email: p.email, pagina: p.pagina },
+    guvern: { documente: p.documente, institutie: p.institutie, tip: p.tip, publicat: p.publicat, termen: p.termen, termenEstimat: p.termenEstimat, termenRegula: p.termenRegula, termenPrudent: p.termenPrudent, email: p.email, pagina: p.pagina },
   };
 }
 
@@ -1424,7 +1425,7 @@ async function mainGuvern(args) {
   };
   const targets = slug
     ? proiecte.filter((p) => p.slug === slug)
-    : proiecte.filter((p) => p.deschis && todo(p.slug) && (!types || types.includes(p.tip))).sort((a, b) => a.termen.localeCompare(b.termen));
+    : proiecte.filter((p) => p.deschis && todo(p.slug) && (!types || types.includes(p.tip))).sort(analysisOrder);
 
   const claim = claimer('guvern');
   let done = 0;

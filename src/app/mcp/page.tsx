@@ -285,8 +285,8 @@ export default function McpPage() {
                 fiecare zi lucrătoare.
               </li>
               <li>
-                Rezumatul și scorul de risc vin de la trei modele AI (Gemini, Claude și ChatGPT). Pot greși și nu sunt consultanță juridică; fiecare
-                răspuns are legătura la textul oficial.
+                Rezumatul și scorul de risc vin de la modelele AI care au citit proiectul: Gemini, Claude și ChatGPT sau, la multe proiecte mai vechi
+                de la Cameră, deocamdată doar ChatGPT. Pot greși și nu sunt consultanță juridică; fiecare răspuns are legătura la textul oficial.
               </li>
               <li>
                 Termenele spun pentru cine sunt: consultarea publică e separată de pașii Parlamentului. Un termen lipsă înseamnă că nu-l știm, nu că e

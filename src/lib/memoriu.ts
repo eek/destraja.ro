@@ -17,12 +17,11 @@ export interface MemoInput {
   chamber?: OpinionChamber;
 }
 
-// Câte o perspectivă, după rolul fiecărui model, fără numele lui: documentul e al cetățeanului care îl semnează.
-const PERSPECTIVES: [keyof KitCouncil, string][] = [
-  ['agy', 'Tehnică legislativă și impactul asupra cetățenilor'],
-  ['claude', 'Constituționalitate și drept european'],
-  ['codex', 'Impact economic și fiscal'],
-];
+// Câte o evaluare de fiecare model care a răspuns, fără numele lui: documentul e al cetățeanului care îl semnează. Până pe
+// 22 decembrie 2026 aveau titluri de specialitate („Constituționalitate și drept european”), deși toate trei primesc
+// aceeași cerere, deci titlul nu se potrivea cu textul de sub el.
+const MODEL_KEYS: (keyof KitCouncil)[] = ['agy', 'claude', 'codex'];
+const ORDINAL = ['Prima evaluare', 'A doua evaluare', 'A treia evaluare'];
 const MODELS_WORD = ['', 'unui model AI', 'a două modele AI', 'a trei modele AI'];
 
 /** Un model care n-a răspuns (limită, eroare) n-are verdict: B731/2026 avea în memoriu „undefined — undefined undefined”. */
@@ -42,10 +41,9 @@ export function buildMemo({ bill, analysis, form, signer, chamber = 'senat' }: M
   const c = analysis.consensus;
   const name = signer?.name.trim();
   const role = signer?.role.trim();
-  const views = PERSPECTIVES.flatMap(([key, label]) => {
-    const v = analysis.council[key];
-    return answered(v) ? [perspective(label, v)] : [];
-  });
+  const views = MODEL_KEYS.map((key) => analysis.council[key])
+    .filter(answered)
+    .map((v, i, all) => perspective(all.length === 1 ? 'Evaluare' : ORDINAL[i], v));
   const lines = opinionLines(form);
 
   const children = [
@@ -62,7 +60,7 @@ export function buildMemo({ bill, analysis, form, signer, chamber = 'senat' }: M
     par([run('Ce susțin inițiatorii: ', { bold: true }), run(c.initiatorClaim)]),
     par([run('Efectul real în practică: ', { bold: true }), run(c.realityCheck)], { spacing: { after: 240 } }),
 
-    heading('II. Analiza tehnică, constituțională și de drept european'),
+    heading('II. Analiza textului'),
     ...views.map((t) => par(t)),
 
     heading('III. Propunerea și argumentarea'),

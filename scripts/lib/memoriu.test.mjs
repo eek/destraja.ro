@@ -56,7 +56,7 @@ const BILL = {
 test('B731/2026: un model fără răspuns lipsește din memoriu, iar nota de la final numără două', async () => {
   const m = await memo({ bill: BILL, analysis: BILL.analysis, form: FORM });
   assert.deepEqual(broken(m), []);
-  assert.ok(!m.some((p) => p.text.startsWith('Impact economic și fiscal')));
+  assert.ok(!m.some((p) => p.text.startsWith('A treia evaluare')));
   assert.match(m.at(-1).text, /pe baza analizei a două modele AI/);
 });
 
@@ -68,7 +68,7 @@ test('același memoriu din datele trimise în pagină (kitBill) ca din analiza �
 test('o notă lipsă nu devine „null” (ChatGPT, B576/2026) și nu lasă liniuța singură', async () => {
   const council = { ...BILL.analysis.council, claude: { ...verdict('Verdictul doi.'), constitutionalityNote: null, euLawNote: '' } };
   const m = await memo({ bill: BILL, analysis: { ...BILL.analysis, council }, form: FORM });
-  assert.ok(m.some((p) => p.text === 'Constituționalitate și drept european: Verdictul doi.'));
+  assert.ok(m.some((p) => p.text === 'A doua evaluare: Verdictul doi.'));
 });
 
 test('textul schimbat de cititor ajunge în memoriu și în e-mail, cu aceeași cerere în amândouă', async () => {

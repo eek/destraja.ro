@@ -1,16 +1,15 @@
 'use client';
 
 import { Fragment, useEffect, useMemo } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import type { BillLite, RiskLevel } from '@/lib/types';
+import type { RiskLevel } from '@/lib/types';
 import { RISK, RISK_LEVELS } from '@/lib/risk';
-import { countWord, fmt } from '@/lib/format';
-import { dayDiff } from '@/lib/cdep-text';
-import { rankToday, type AziItem } from '@/lib/azi';
-import { openDeadlines } from '@/lib/termene';
-import { riskCounts } from '@/lib/stats';
-import { useLiveBills, useToday } from '@/lib/useLiveBills';
+import { countWord, fmt, formatDateRo, formatDeadline } from '@/lib/format';
+import { dayDiff, shortDate } from '@/lib/cdep-text';
+import { CLOSING_DAYS, ministryItem, rankToday, type AziDeadline, type AziItem } from '@/lib/azi';
+import { closingSoon, openDeadlines } from '@/lib/termene';
+import { useToday } from '@/lib/useLiveBills';
 import { trackAttrs } from '@/lib/analytics';
 import { ALERTS_LIVE } from '@/lib/site';
 import { actSearchHref, searchHref } from '@/lib/search';
@@ -25,39 +24,21 @@ import { DeadlineList, NewsList, TodayStrip } from './Azi';
 import HowToAct from './HowToAct';
 import GuvernDeadlines from '@/components/guvern/GuvernDeadlines';
 import type { GuvernRow } from '@/lib/guvern-shared';
+import { byRiskThenLast, type HomeCamItem, type HomeSenItem } from './types';
 
 // Exemplele de sub căutarea din prima pagină: un subiect, un număr de proiect, o lege.
 const HERO_EXAMPLES = ['chirii pentru tineri', 'B598/2026', 'Codul fiscal'];
 const LAW_EXAMPLES = ['Codul muncii', 'Legea 101/2006', 'OUG 57/2019'];
 
-/** Un proiect aflat acum la Cameră, cu ce arată pagina principală despre el. */
-export type HomeCamItem = {
-  slug: string;
-  numar: string;
-  title: string;
-  level: RiskLevel;
-  score: number;
-  stage: string;
-  /** Termenul pentru amendamente (YYYY-MM-DD). */
-  deadline: string | null;
-  change: 'mai_riscant' | 'mai_putin_riscant' | null;
-  after: 'senat' | 'camera' | null;
-  /** Problema principală din text (scripts/straja-balance.mjs), dacă e analizată. */
-  bad: string | null;
-  /** Termenul consultării publice de la Cameră (YYYY-MM-DD), când Camera e prima sesizată. */
-  consult: string | null;
-};
-
 /** `href`: pagina proiectului, la Senat (/legi) sau la Cameră (/camera). */
 export type HomePress = { url: string; title: string; outlet: string; date: string | null; billId: string; href: string; plainTitle: string };
 
 type Cam = {
+  /** Toate proiectele aflate acum la Cameră, și cele fără analiză. */
   total: number;
-  registered: number;
   counts: Record<RiskLevel, number>;
-  amend: HomeCamItem[];
-  /** Proiectele în consultare publică la Cameră, după termen. */
-  consult: HomeCamItem[];
+  /** Câte au doar analiza ChatGPT. */
+  onlyChatGpt: number;
   riskiest: HomeCamItem[];
   worse: HomeCamItem[];
   worseCount: number;
@@ -65,15 +46,12 @@ type Cam = {
 };
 
 /** Un rând din listele paginii: un proiect de la Senat sau de la Cameră. */
-type Item = { ch: 'sen' | 'cam'; href: string; numar: string; title: string; level: RiskLevel; score: number; note: string; bad?: string | null; cam?: HomeCamItem };
+type Item = Pick<HomeCamItem, 'href' | 'numar' | 'title' | 'level' | 'score' | 'last' | 'bad'> & { ch: 'sen' | 'cam'; note: string; cam?: HomeCamItem };
 
 // Ancorele fostei pagini principale (linkuri din e-mailuri și de pe Facebook) duc acum pe /senat.
 const OLD_ANCHORS = ['#legi', '#cine-propune', '#aviz-ces'];
 
 const longDate = (iso: string) => new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
-/** senat.ro scrie termenele ZZ-LL-AAAA. */
-const isoFromRo = (d: string) => d.replace(/^(\d{2})-(\d{2})-(\d{4})$/, '$3-$2-$1');
-const byScore = (a: { score: number }, b: { score: number }) => b.score - a.score;
 /** „proiecte”, „de proiecte” sau „proiect”, fără număr: numărul stă mare, separat. */
 const unit = (n: number) => countWord(n, 'proiect', 'proiecte').replace(/^\d+ /, '');
 
@@ -106,7 +84,16 @@ function RiskLine({ counts }: { counts: Record<RiskLevel, number> }) {
   );
 }
 
-function Door({ href, title, state, n, what, counts, next, cta, track }: { href: string; title: string; state: string; n: number; what: string; counts: Record<RiskLevel, number>; next: string; cta: string; track: string }) {
+/** „se închide azi, 22 decembrie” / „pe 24 decembrie”: ziua unui termen, cu „azi” și „mâine”. */
+const onDay = (iso: string, today: string) => `${dayDiff(iso, today) === 0 ? 'azi,' : dayDiff(iso, today) === 1 ? 'mâine,' : 'pe'} ${longDate(iso)}`;
+
+/** „16 proiecte se mai pot amenda: primul termen e pe 24 decembrie, ultimul, pe 28 decembrie.” */
+function untilLine(dates: string[], one: string, many: string, today: string) {
+  const [first, last] = [dates[0], dates.at(-1)!];
+  return `${countWord(dates.length, one, many)}${first === last ? `, până ${onDay(first, today)}` : `: primul termen e ${onDay(first, today)}; ultimul, pe ${longDate(last)}`}.`;
+}
+
+function Door({ href, title, state, n, what, counts, note, next, cta, track }: { href: string; title: string; state: string; n: number; what: string; counts: Record<RiskLevel, number>; note?: string; next: string[]; cta: string; track: string }) {
   return (
     <Link
       href={href}
@@ -123,7 +110,12 @@ function Door({ href, title, state, n, what, counts, next, cta, track }: { href:
       </p>
       <RiskLine counts={counts} />
       <RiskMix counts={counts} />
-      <p className="text-[15px] font-semibold text-ink">{next}</p>
+      {note && <p className="-mt-1.5 text-sm leading-relaxed text-muted">{note}</p>}
+      {next.map((line) => (
+        <p key={line} className="text-[15px] font-semibold text-ink">
+          {line}
+        </p>
+      ))}
       <span className="mt-1 inline-flex min-h-11 items-center gap-2 justify-self-start rounded-[10px] bg-brand px-4 text-[15px] font-semibold text-on-brand transition-colors group-hover:bg-brand-hover">
         {cta}
         <ArrowRight className="h-4 w-4" aria-hidden />
@@ -162,7 +154,7 @@ function Meter({ p }: { p: Item }) {
   );
 }
 
-function Where({ p }: { p: Item }) {
+function Where({ p, today }: { p: Item; today: string }) {
   const c = p.cam;
   return (
     <p className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1 text-sm text-muted">
@@ -175,11 +167,12 @@ function Where({ p }: { p: Item }) {
       <span className="font-semibold text-ink">{p.ch === 'sen' ? 'Senat' : 'Cameră'}</span>
       <span className="tabular-nums">{p.numar}</span>
       <span>{p.note}</span>
+      {p.last && <span>ultimul pas: {p.last.slice(0, 4) === today.slice(0, 4) ? shortDate(p.last) : formatDeadline(p.last, 'short')}</span>}
     </p>
   );
 }
 
-function WatchItem({ p }: { p: Item }) {
+function WatchItem({ p, today }: { p: Item; today: string }) {
   return (
     <li className="grid grid-cols-[74px_minmax(0,1fr)] gap-3.5 border-b border-line py-4">
       <div>
@@ -195,19 +188,20 @@ function WatchItem({ p }: { p: Item }) {
             {p.title}
           </Link>
         </h4>
-        <Where p={p} />
+        <Where p={p} today={today} />
         <WorstLine text={p.bad} className="mt-2" />
       </div>
     </li>
   );
 }
 
-const camItem = (c: HomeCamItem, note: string): Item => ({ ch: 'cam', href: `/camera/${c.slug}`, numar: c.numar, title: c.title, level: c.level, score: c.score, note, bad: c.bad, cam: c });
+const camItem = (c: HomeCamItem): Item => ({ ...c, ch: 'cam', note: c.stage, cam: c });
+const senItem = (b: HomeSenItem): Item => ({ ...b, ch: 'sen', href: `/legi/${b.slug}`, note: `consultare deschisă până pe ${longDate(b.deadline)}` });
 
 export default function HomeClient({
-  bills: initial,
+  senat,
   builtOn,
-  syncedLabel,
+  updatedOn,
   mpCount,
   cam,
   press,
@@ -215,69 +209,51 @@ export default function HomeClient({
   deadlineDates,
   guvern,
 }: {
-  bills: BillLite[];
+  /** Consultările deschise la Senat la build. */
+  senat: HomeSenItem[];
   builtOn: string;
-  syncedLabel: string | null;
+  /** Ziua în care am preluat datele de pe senat.ro și cdep.ro. */
+  updatedOn: string;
   mpCount: number;
   cam: Cam;
   press: { total: number; latest: HomePress[] };
-  /** Proiectele pentru „Ce e nou azi” și pentru termene (src/lib/azi-data.ts, tăiate cu forPage). */
+  /** Proiectele pentru „Ce e nou” și pentru termene (src/lib/azi-data.ts, tăiate cu forPage). */
   azi: AziItem[];
-  /** Ziua fiecărui termen deschis la build, la ambele camere: câte mai sunt azi, pentru legătura spre /termene. */
-  deadlineDates: string[];
+  /** Toate termenele deschise la build, la ambele camere, după zi: câte mai sunt azi, din fiecare fel. */
+  deadlineDates: Pick<AziDeadline, 'kind' | 'date'>[];
   /** Proiectele în consultare la ministere la build; cele trecute de termen ies în browser. */
   guvern: GuvernRow[];
 }) {
-  const bills = useLiveBills(initial);
   const today = useToday(builtOn);
-  const counts = useMemo(() => riskCounts(bills), [bills]);
 
   useEffect(() => {
     if (OLD_ANCHORS.includes(location.hash)) location.replace(`/senat${location.hash}`);
   }, []);
 
   // Senatul: consultările încă deschise azi, de la cea care se închide prima.
-  const senOpen = useMemo(
-    () =>
-      bills
-        .filter((b) => b.daysRemaining >= 0)
-        .map((b) => ({ b, date: isoFromRo(b.consultationDeadline) }))
-        .sort((x, y) => x.date.localeCompare(y.date) || y.b.analysis.consensus.riskScore - x.b.analysis.consensus.riskScore),
-    [bills],
-  );
-  const senItem = (b: BillLite, note: string): Item => ({
-    ch: 'sen',
-    href: `/legi/${b.slug}`,
-    numar: b.id,
-    title: b.analysis.consensus.plainTitle,
-    level: b.analysis.consensus.riskLevel,
-    score: b.analysis.consensus.riskScore,
-    note,
-    bad: b.balance?.worst ?? null,
-  });
-  const senCounts = useMemo(() => {
-    const c: Record<RiskLevel, number> = { red: 0, yellow: 0, green: 0 };
-    for (const { b } of senOpen) c[b.analysis.consensus.riskLevel] += 1;
-    return c;
-  }, [senOpen]);
-  const amend = cam.amend.filter((p) => dayDiff(p.deadline!, today) >= 0);
-  const consult = cam.consult.filter((p) => dayDiff(p.consult!, today) >= 0);
-  const lastCam = [amend.at(-1)?.deadline, consult.at(-1)?.consult].filter(Boolean).sort().at(-1) ?? null;
+  const senOpen = useMemo(() => senat.filter((b) => b.deadline >= today).sort((a, b) => a.deadline.localeCompare(b.deadline) || b.score - a.score), [senat, today]);
+  const senCounts: Record<RiskLevel, number> = { red: 0, yellow: 0, green: 0 };
+  for (const b of senOpen) senCounts[b.level] += 1;
 
-  // Ce e nou azi și termenele deschise, în ordinea importanței de acum (src/lib/azi.ts), refăcute pentru ziua de azi.
-  const ranked = useMemo(() => rankToday(azi, today), [azi, today]);
+  // Termenele și noutățile, refăcute pentru ziua de azi (src/lib/termene.ts, src/lib/azi.ts).
+  const openDates = deadlineDates.filter((d) => d.date >= today);
+  const datesOf = (kind: AziDeadline['kind']) => openDates.filter((d) => d.kind === kind).map((d) => d.date);
+  const amend = datesOf('amendamente');
+  const consult = datesOf('consultare-camera');
   const deadlines = useMemo(() => openDeadlines(azi, today), [azi, today]);
-  const deadlineTotal = deadlineDates.filter((d) => d >= today).length;
+  const closing = useMemo(() => closingSoon([...deadlines, ...openDeadlines(guvern.map(ministryItem), today)], CLOSING_DAYS), [deadlines, guvern, today]);
+  const ranked = useMemo(() => rankToday(azi, today, updatedOn), [azi, today, updatedOn]);
 
   // Ce merită urmărit: cele mai mari scoruri din ambele camere.
-  const both = [...cam.riskiest.map((c) => camItem(c, c.stage)), ...senOpen.map((s) => senItem(s.b, `consultare deschisă până pe ${longDate(s.date)}`))].sort(byScore);
+  const both = [...cam.riskiest.map(camItem), ...senOpen.map(senItem)].sort(byRiskThenLast).filter((p, i, all) => all.findIndex((x) => x.href === p.href) === i);
   const lead = both[0];
-  const worse = cam.worse.map((c) => camItem(c, c.stage));
+  const worse = cam.worse.map(camItem);
+  const unread = cam.total - cam.counts.red - cam.counts.yellow - cam.counts.green;
 
   return (
     <>
       <section aria-labelledby="hero-title">
-        {/* Pe telefon: căutarea, banda „Ce e nou azi”, abonarea. De la 1024px: căutarea și abonarea în stânga, banda în dreapta. */}
+        {/* Pe telefon: căutarea, caseta cu termene și noutăți, abonarea. De la 1024px: căutarea și abonarea în stânga, caseta în dreapta. */}
         <Container className="grid gap-4 pt-5 pb-10 sm:gap-6 sm:pt-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-14 lg:gap-y-8 lg:pt-14 lg:pb-16">
           <div className="lg:col-start-1 lg:row-start-1">
             <h1 id="hero-title" className="font-display text-[clamp(1.85rem,5.4vw,3.5rem)] lg:text-[clamp(2.4rem,3.6vw,3.3rem)] font-normal leading-[1.04] tracking-[-0.025em]">
@@ -301,7 +277,7 @@ export default function HomeClient({
             </div>
           </div>
           <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <TodayStrip ranked={ranked} today={today} syncedLabel={syncedLabel} />
+            <TodayStrip closing={closing} ranked={ranked} today={today} updatedOn={updatedOn} />
           </div>
           {ALERTS_LIVE && (
             <section id="abonare" aria-labelledby="abonare-title" className="scroll-mt-24 rounded-2xl border border-line bg-surface p-3.5 sm:p-5 lg:col-start-1 lg:row-start-2 lg:p-6">
@@ -323,11 +299,11 @@ export default function HomeClient({
       <section id="interveni" aria-labelledby="interveni-title" className="scroll-mt-20 border-t border-line py-14 lg:py-20">
         <Container>
           <SectionHead id="interveni-title" title="Unde poți interveni acum">
-            Toate termenele încă deschise, la Senat și la Cameră, de la cel care se închide primul, apoi proiectele în consultare la ministere. Pe pagina proiectului găsești ce poți trimite și unde.
+            Termenele încă deschise la Senat și la Cameră, de la cel care se închide primul, apoi proiectele în consultare la ministere. Pe pagina proiectului găsești ce poți trimite și unde.
           </SectionHead>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-start lg:gap-14">
             <div className="min-w-0">
-              <DeadlineList deadlines={deadlines} total={Math.max(deadlineTotal, deadlines.length)} />
+              <DeadlineList deadlines={deadlines} total={openDates.length} />
               <GuvernDeadlines rows={guvern} builtOn={builtOn} />
             </div>
             <HowToAct className="lg:sticky lg:top-24" level={3} />
@@ -338,9 +314,9 @@ export default function HomeClient({
       <section id="noutati" aria-labelledby="noutati-title" className="scroll-mt-20 border-t border-line py-14 lg:py-20">
         <Container>
           <SectionHead id="noutati-title" title="Ce s-a schimbat în ultima săptămână">
-            La Senat și la Cameră, câte un rând pe proiect. Întâi proiectele cu risc ridicat noi de la ultima actualizare și cele cu risc ridicat sau moderat
-            al căror termen se închide în cel mult 3 zile, cât încă poți trimite o opinie; apoi proiectele despre care se scrie și se vorbește (presă,
-            organizații, opinii depuse), apoi restul.
+            La Senat, la Cameră și la Guvern (ordonanțele de urgență), câte un rând pe proiect. Întâi proiectele cu risc ridicat noi la ultima actualizare și cele
+            cu risc ridicat sau moderat al căror termen se închide în cel mult 3 zile; apoi proiectele despre care se scrie și se vorbește (presă, organizații,
+            opinii depuse), apoi restul.
           </SectionHead>
           <NewsList ranked={ranked} today={today} />
         </Container>
@@ -362,11 +338,7 @@ export default function HomeClient({
                 n={senOpen.length}
                 what={`${unit(senOpen.length)} în consultare, unde oricine poate trimite o opinie.`}
                 counts={senCounts}
-                next={
-                  senOpen[0]
-                    ? `Prima consultare se închide ${dayDiff(senOpen[0].date, today) === 0 ? 'azi,' : dayDiff(senOpen[0].date, today) === 1 ? 'mâine,' : 'pe'} ${longDate(senOpen[0].date)}.`
-                    : 'Nicio consultare deschisă acum.'
-                }
+                next={[senOpen[0] ? `Prima consultare se închide ${onDay(senOpen[0].deadline, today)}.` : 'Nicio consultare deschisă acum.']}
                 cta="Vezi consultările"
               />
               <Door
@@ -377,15 +349,20 @@ export default function HomeClient({
                 n={cam.total}
                 what={`${unit(cam.total)} în dezbatere. Camera are ultimul cuvânt pentru majoritatea legilor.`}
                 counts={cam.counts}
-                next={
-                  amend.length
-                    ? `${countWord(amend.length, 'proiect se mai poate', 'proiecte se mai pot')} amenda în următoarele ${countWord(dayDiff(lastCam!, today), 'zi', 'zile')}.`
-                    : 'Niciun termen de amendamente deschis acum.'
-                }
+                note={[
+                  cam.onlyChatGpt > 0 && `${countWord(cam.onlyChatGpt, 'proiect are', 'proiecte au')} deocamdată doar analiza ChatGPT.`,
+                  unread > 0 && `Fără analiză încă: ${unread}.`,
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                next={[
+                  amend.length ? untilLine(amend, 'proiect se mai poate amenda', 'proiecte se mai pot amenda', today) : 'Niciun termen de amendamente deschis acum.',
+                  ...(consult.length ? [untilLine(consult, 'proiect e în consultare publică', 'proiecte sunt în consultare publică', today)] : []),
+                ]}
                 cta="Vezi ce se dezbate"
               />
             </div>
-            <VillageHero bills={bills} counts={counts} />
+            <VillageHero bills={senOpen} today={today} />
           </div>
         </Container>
       </section>
@@ -416,12 +393,12 @@ export default function HomeClient({
                       {lead.title}
                     </Link>
                   </h4>
-                  <Where p={lead} />
+                  <Where p={lead} today={today} />
                   <WorstLine text={lead.bad} className="mt-3 max-w-[60ch] text-[15px]" />
                 </article>
                 <ol className="mt-6 border-t border-line">
                   {both.slice(1, 5).map((p) => (
-                    <WatchItem key={p.href} p={p} />
+                    <WatchItem key={p.href} p={p} today={today} />
                   ))}
                 </ol>
                 <p className="mt-4 grid justify-items-start">
@@ -441,12 +418,12 @@ export default function HomeClient({
                 <div>
                   <h3 className="mb-5 border-b-2 border-ink pb-3.5 font-display text-2xl font-semibold text-ink">S-au înrăutățit pe drum</h3>
                   <p className="-mt-2 mb-4 text-sm leading-relaxed text-muted">
-                    La {countWord(cam.worseCount, 'proiect', 'proiecte')} de la Cameră, forma nouă a textului e mai riscantă decât cea dinainte. Am comparat până acum{' '}
-                    {countWord(cam.compared, 'proiect', 'proiecte')}.
+                    La {countWord(cam.worseCount, 'proiect aflat', 'proiecte aflate')} acum la Cameră, forma nouă a textului e mai riscantă decât cea dinainte. Am comparat până acum{' '}
+                    {countWord(cam.compared, 'proiect', 'proiecte')}, inclusiv dintre cele plecate de la Cameră.
                   </p>
                   <ol className="border-t border-line">
                     {worse.map((p) => (
-                      <WatchItem key={p.href} p={p} />
+                      <WatchItem key={p.href} p={p} today={today} />
                     ))}
                   </ol>
                   <p className="mt-4">
@@ -563,8 +540,10 @@ export default function HomeClient({
                   text: 'Citim fișele de pe senat.ro și cdep.ro: proiectele aflate în consultare la Senat și pe cele aflate în dezbatere la Cameră. Fiecare analiză duce la sursa oficială, ca să poți verifica.',
                 },
                 {
-                  title: 'Gemini, Claude și ChatGPT citesc fiecare proiect.',
-                  text: 'Primești o propoziție pe înțeles și un scor de risc de la 0 la 10, cu nota fiecărui model și locurile unde nu sunt de acord.',
+                  title: 'Modelele AI citesc proiectele.',
+                  text: `Primești o propoziție pe înțeles și un scor de risc de la 0 la 10. Pe pagina proiectului vezi nota fiecărui model care l-a citit (Gemini, Claude, ChatGPT) și unde nu sunt de acord.${
+                    cam.onlyChatGpt > 0 ? ` La ${countWord(cam.onlyChatGpt, 'proiect', 'proiecte')} de la Cameră avem deocamdată doar analiza ChatGPT.` : ''
+                  }`,
                   legend: true,
                 },
                 {
@@ -605,7 +584,7 @@ export default function HomeClient({
             <p className="mt-3 text-[15px] leading-relaxed text-body">
               Cauți un senator sau un deputat?{' '}
               <Link href="/parlamentari" className={linkCls}>
-                Caută printre cei {mpCount} de inițiatori
+                Caută printre cei {countWord(mpCount, 'inițiator', 'inițiatori')}
               </Link>
             </p>
           </div>
@@ -614,13 +593,13 @@ export default function HomeClient({
               Urmărim proiectele de lege din Senat și din Camera Deputaților și le explicăm pe înțelesul tuturor.
             </p>
             <p className="text-[15.5px] leading-relaxed text-body">
-              Fiecare primește un scor de risc, ca să vezi repede ce merită atenția ta și unde mai poți interveni.
+              Scorul de risc arată repede ce merită atenția ta, iar termenele, unde mai poți interveni.
             </p>
             <div className="flex items-start gap-3 border-t border-line-strong pt-4">
               <TowerIcon className="mt-0.5 h-7 w-auto shrink-0 text-ink" />
               <p className="text-sm leading-6 text-muted">
-                Fiecare proiect e citit de <strong className="font-semibold text-ink">Gemini, Claude și ChatGPT</strong>, cu scorul fiecăruia la vedere.
-                {syncedLabel && ` Date de pe senat.ro și cdep.ro, preluate la ${syncedLabel}.`}
+                Modelele sunt <strong className="font-semibold text-ink">Gemini, Claude și ChatGPT</strong>: pe pagina fiecărui proiect vezi care l-au citit și ce scor a dat
+                fiecare. Date de pe senat.ro și cdep.ro, preluate la {formatDateRo(updatedOn)}.
               </p>
             </div>
             {ALERTS_LIVE && (

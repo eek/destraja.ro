@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Rotate3d } from 'lucide-react';
-import type { BillLite, RiskLevel } from '@/lib/types';
+import type { RiskLevel } from '@/lib/types';
 import { RISK, RISK_LEVELS } from '@/lib/risk';
 import { countWord, fmt } from '@/lib/format';
-import { byRiskDesc, type RiskCounts } from '@/lib/stats';
+import { recentPress } from '@/lib/stats';
 import { RiskDot } from '@/components/ui';
 import { track, trackAttrs } from '@/lib/analytics';
 import BillPeek from '../BillPeek';
+import type { HomeSenItem } from '../types';
 import { boardGrid, POSTER_BOARD, type Notice, type VillageScene } from './types';
 
 /** waiting: posterul, până se încarcă scena; live: scena 3D; poster: rămâne posterul (fără WebGL sau cu economisirea datelor). */
@@ -16,16 +17,15 @@ type Mode = 'waiting' | 'live' | 'poster';
 
 /** Cât de aproape de ecran trebuie să fie scena ca să începem s-o încărcăm. */
 const NEAR_VIEWPORT = '300px';
+/** Tabla e o singură oprire cu Tab (pe afișul ales); de acolo, săgețile. Cu fiecare afiș pe rând erau 68 de apăsări. */
+const BOARD_LABEL = 'Afișele de pe avizier. Alege un afiș cu săgețile ca să vezi proiectul.';
 const IDLE_TIMEOUT_MS = 1500;
 /** Ținem minte că vizitatorul a rotit deja satul, ca să nu-i mai arătăm îndemnul. */
 const ROTATED_KEY = 'lastraja-sat-rotit';
 
 type NetworkHints = Navigator & { connection?: { saveData?: boolean } };
 
-function label(b: BillLite) {
-  const c = b.analysis.consensus;
-  return `${b.id}: ${c.plainTitle}. ${RISK[c.riskLevel].label}, scor ${fmt(c.riskScore)} din 10`;
-}
+const label = (b: HomeSenItem) => `${b.numar}: ${b.title}. ${RISK[b.level].label}, scor ${fmt(b.score)} din 10`;
 
 function whenIdle(fn: () => void) {
   if (typeof window.requestIdleCallback === 'function') {
@@ -44,20 +44,20 @@ function rotatedBefore() {
   }
 }
 
-export default function VillageHero({ bills }: { bills: BillLite[]; counts: RiskCounts }) {
-  const open = useMemo(() => bills.filter((b) => b.daysRemaining >= 0).sort(byRiskDesc), [bills]);
-  const ranked = useMemo(() => [...bills].sort(byRiskDesc), [bills]);
+/** `bills`: consultările deschise la Senat în ziua `today`. */
+export default function VillageHero({ bills, today }: { bills: HomeSenItem[]; today: string }) {
+  const open = useMemo(() => [...bills].sort((a, b) => b.score - a.score || a.numar.localeCompare(b.numar, 'ro', { numeric: true })), [bills]);
   const openCounts = useMemo(() => {
     const c: Record<RiskLevel, number> = { red: 0, yellow: 0, green: 0 };
-    for (const b of open) c[b.analysis.consensus.riskLevel] += 1;
+    for (const b of open) c[b.level] += 1;
     return c;
   }, [open]);
-  const notices: Notice[] = useMemo(() => open.map((b) => ({ id: b.id, level: b.analysis.consensus.riskLevel })), [open]);
-  const newspaper = open.some((b) => b.press.recent > 0);
+  const notices: Notice[] = useMemo(() => open.map((b) => ({ id: b.numar, level: b.level })), [open]);
+  const newspaper = open.some((b) => recentPress(b.press, today) > 0);
 
   const [activeId, setActiveId] = useState<string | null>(null);
-  const active = (activeId ? bills.find((b) => b.id === activeId) : undefined) ?? open[0] ?? ranked[0];
-  const activeIndex = open.findIndex((b) => b.id === active?.id);
+  const active = open.find((b) => b.numar === activeId) ?? open[0];
+  const activeIndex = open.findIndex((b) => b.numar === active?.numar);
 
   const [mode, setMode] = useState<Mode>('waiting');
   const [ready, setReady] = useState(false);
@@ -71,8 +71,8 @@ export default function VillageHero({ bills }: { bills: BillLite[]; counts: Risk
   const liveRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const posterRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const fromUser = useRef(false);
-  const latest = useRef({ notices, newspaper, activeId: active?.id ?? null });
-  latest.current = { notices, newspaper, activeId: active?.id ?? null };
+  const latest = useRef({ notices, newspaper, activeId: active?.numar ?? null });
+  latest.current = { notices, newspaper, activeId: active?.numar ?? null };
 
   const pick = useCallback((id: string, user: boolean) => {
     fromUser.current = user;
@@ -224,9 +224,9 @@ export default function VillageHero({ bills }: { bills: BillLite[]; counts: Risk
   }, [notices, newspaper, mode]);
 
   useEffect(() => {
-    sceneRef.current?.setActive(active?.id ?? null, fromUser.current);
+    sceneRef.current?.setActive(active?.numar ?? null, fromUser.current);
     fromUser.current = false;
-  }, [active?.id, mode]);
+  }, [active?.numar, mode]);
 
   // Esc închide prim-planul avizierului.
   useEffect(() => {
@@ -241,7 +241,7 @@ export default function VillageHero({ bills }: { bills: BillLite[]; counts: Risk
   const go = (delta: number) => {
     if (!open.length) return;
     const i = activeIndex < 0 ? 0 : (activeIndex + delta + open.length) % open.length;
-    pick(open[i].id, true);
+    pick(open[i].numar, true);
   };
 
   const live = mode === 'live' && ready;
@@ -267,8 +267,8 @@ export default function VillageHero({ bills }: { bills: BillLite[]; counts: Risk
     e.preventDefault();
     const j = Math.min(open.length - 1, Math.max(0, i + delta));
     refs.current[j]?.focus();
-    pick(open[j].id, true);
-    track('village_select', { bill_id: open[j].id });
+    pick(open[j].numar, true);
+    track('village_select', { bill_id: open[j].numar });
   };
 
   const choose = (id: string) => {
@@ -306,7 +306,7 @@ export default function VillageHero({ bills }: { bills: BillLite[]; counts: Risk
         {!live && (
           <PosterNotices
             open={open}
-            activeId={active?.id}
+            activeId={active?.numar}
             onPick={pick}
             refs={posterRefs}
             onKey={onNoticeKey}
@@ -323,7 +323,7 @@ export default function VillageHero({ bills }: { bills: BillLite[]; counts: Risk
           <div
             className={`absolute inset-0 ${closeUpFirst ? '[&_button[aria-pressed]]:pointer-events-none' : ''}`}
             role="group"
-            aria-label="Afișele de pe avizier. Alege un afiș ca să vezi proiectul."
+            aria-label={BOARD_LABEL}
           >
             {/* Pe telefon, o atingere pe tablă apropie camera; afișele se aleg apoi de aproape. */}
             <button
@@ -336,19 +336,20 @@ export default function VillageHero({ bills }: { bills: BillLite[]; counts: Risk
             />
             {open.map((b, i) => (
               <button
-                key={b.id}
+                key={b.numar}
                 ref={(el) => {
                   liveRefs.current[i] = el;
                 }}
                 type="button"
-                aria-pressed={b.id === active?.id}
+                tabIndex={b.numar === active?.numar ? 0 : -1}
+                aria-pressed={b.numar === active?.numar}
                 aria-label={label(b)}
                 className="absolute left-0 top-0 h-0 w-0 cursor-pointer rounded-[3px] bg-transparent"
-                onMouseEnter={() => pick(b.id, false)}
-                onFocus={() => pick(b.id, true)}
-                onClick={() => choose(b.id)}
+                onMouseEnter={() => pick(b.numar, false)}
+                onFocus={() => pick(b.numar, true)}
+                onClick={() => choose(b.numar)}
                 onKeyDown={(e) => onNoticeKey(e, i)}
-                {...trackAttrs('village_select', { bill_id: b.id })}
+                {...trackAttrs('village_select', { bill_id: b.numar })}
               />
             ))}
           </div>
@@ -381,9 +382,9 @@ export default function VillageHero({ bills }: { bills: BillLite[]; counts: Risk
           type="button"
           onClick={() => go(-1)}
           disabled={open.length < 2}
-          aria-label={prev ? `Afișul anterior: ${prev.id}` : 'Afișul anterior'}
+          aria-label={prev ? `Afișul anterior: ${prev.numar}` : 'Afișul anterior'}
           className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-sunken hover:text-ink disabled:opacity-40"
-          {...(prev ? trackAttrs('village_select', { bill_id: prev.id }) : {})}
+          {...(prev ? trackAttrs('village_select', { bill_id: prev.numar }) : {})}
         >
           <ChevronLeft className="h-5 w-5" aria-hidden />
         </button>
@@ -400,15 +401,15 @@ export default function VillageHero({ bills }: { bills: BillLite[]; counts: Risk
           type="button"
           onClick={() => go(1)}
           disabled={open.length < 2}
-          aria-label={next ? `Afișul următor: ${next.id}` : 'Afișul următor'}
+          aria-label={next ? `Afișul următor: ${next.numar}` : 'Afișul următor'}
           className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-sunken hover:text-ink disabled:opacity-40"
-          {...(next ? trackAttrs('village_select', { bill_id: next.id }) : {})}
+          {...(next ? trackAttrs('village_select', { bill_id: next.numar }) : {})}
         >
           <ChevronRight className="h-5 w-5" aria-hidden />
         </button>
       </div>
 
-      {active && <BillPeek bill={active} source="sat" />}
+      {active && <BillPeek bill={active} today={today} />}
     </figure>
   );
 }
@@ -423,7 +424,7 @@ function PosterNotices({
   onChoose,
   onFocusAt,
 }: {
-  open: BillLite[];
+  open: HomeSenItem[];
   activeId: string | undefined;
   onPick: (id: string, user: boolean) => void;
   refs: RefObject<(HTMLButtonElement | null)[]>;
@@ -446,7 +447,7 @@ function PosterNotices({
       {/* Aceeași așezare ca în scenă: marginea tablei, apoi câte o celulă pe afiș. */}
       <div
         role="group"
-        aria-label="Afișele de pe avizier. Alege un afiș ca să vezi proiectul."
+        aria-label={BOARD_LABEL}
         className="absolute inset-x-[2.9%] inset-y-[6.5%] grid"
         style={{
           gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
@@ -454,26 +455,27 @@ function PosterNotices({
         }}
       >
         {open.map((b, i) => {
-          const on = b.id === activeId;
+          const on = b.numar === activeId;
           return (
             <button
-              key={b.id}
+              key={b.numar}
               ref={(el) => {
                 refs.current[i] = el;
               }}
               type="button"
+              tabIndex={on ? 0 : -1}
               aria-pressed={on}
               aria-label={label(b)}
-              className={`h-[84%] w-[82%] place-self-center rounded-[1px] ${RISK[b.analysis.consensus.riskLevel].fill} ${on ? 'relative z-10 scale-125 ring-2 ring-surface' : ''} transition-transform`}
-              onMouseEnter={() => onPick(b.id, false)}
+              className={`h-[84%] w-[82%] place-self-center rounded-[1px] ${RISK[b.level].fill} ${on ? 'relative z-10 scale-125 ring-2 ring-surface' : ''} transition-transform`}
+              onMouseEnter={() => onPick(b.numar, false)}
               onFocus={() => {
-                onPick(b.id, true);
+                onPick(b.numar, true);
                 onFocusAt(i);
               }}
               onBlur={(e) => e.relatedTarget && onFocusAt(-1)}
-              onClick={() => onChoose(b.id)}
+              onClick={() => onChoose(b.numar)}
               onKeyDown={(e) => onKey(e, i)}
-              {...trackAttrs('village_select', { bill_id: b.id })}
+              {...trackAttrs('village_select', { bill_id: b.numar })}
             />
           );
         })}

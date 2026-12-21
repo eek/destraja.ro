@@ -260,7 +260,7 @@ export default function McpPage() {
             <h3 className="mt-6 text-base font-semibold text-ink">Legile și celelalte acte</h3>
             <ul className="mt-2 list-disc space-y-2 pl-5 text-[15px] leading-7 text-body marker:text-muted">
               <li>
-                Circa 258.000 de acte publicate în Monitorul Oficial: legi, ordonanțe, hotărâri ale Guvernului, coduri, decrete (și cele de dinainte de
+                Aproape 250.000 de acte publicate în Monitorul Oficial: legi, ordonanțe, hotărâri ale Guvernului, coduri, decrete (și cele de dinainte de
                 1990), decizii ale Curții Constituționale, ordine. Textele și formele consolidate vin de la Portalul Legislativ al Ministerului
                 Justiției.
               </li>

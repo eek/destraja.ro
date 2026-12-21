@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
-import { getMoPre1990, portalUrl, type MoOldAct, type MoPre1990 } from '@/lib/mo';
+import { ArrowLeft } from 'lucide-react';
+import { actUrl, getMoPre1990, type MoOldAct, type MoPre1990 } from '@/lib/mo';
 import { countWord, formatDateRo } from '@/lib/format';
 import { Container, linkCls } from '@/components/ui';
 import { ro, Swatch } from '@/components/mo/charts';
@@ -56,7 +56,7 @@ export default async function InainteDe1990Page() {
             tot ce s-a publicat atunci, ci ce a ajuns în portal, mai ales actele care au contat și după.
           </p>
           <p className="mt-3 max-w-[72ch] text-sm leading-6 text-muted">
-            {ro(totals.withText)} dintre ele au și textul în portal. Fiecare act de pe pagină duce la pagina lui de pe legislatie.just.ro.{' '}
+            {ro(totals.withText)} dintre ele au și textul în portal. Fiecare act de pe pagină duce la pagina lui din biblioteca noastră.{' '}
             <a href="#acoperire" className="underline underline-offset-4 hover:text-ink">
               Ce acoperă datele
             </a>
@@ -343,17 +343,9 @@ function Subject({ act }: { act: MoOldAct }) {
 }
 
 function ActLink({ act }: { act: MoOldAct }) {
-  // TODO: pagina actului pe destraja.ro/acte (/acte/p/<id>), la lansare; până atunci, pagina din Portalul Legislativ.
   return (
-    <a
-      href={portalUrl(act.id)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-baseline gap-1.5 text-[15px] font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2"
-    >
+    <a href={actUrl(act.id)} className="text-[15px] font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2">
       {act.designation}
-      <ExternalLink className="h-3.5 w-3.5 shrink-0 self-center" aria-hidden />
-      <span className="sr-only">(pe legislatie.just.ro, se deschide într-o filă nouă)</span>
     </a>
   );
 }
@@ -417,7 +409,7 @@ function CodeTimeline({ codes }: { codes: MoPre1990['longLived'] }) {
           {codes.map((c) => (
             <li key={c.id} className="grid gap-x-6 gap-y-2 py-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-center">
               <div>
-                <a href={portalUrl(c.id)} target="_blank" rel="noopener noreferrer" className="font-display text-[1.3rem] leading-tight text-ink underline decoration-line-strong decoration-1 underline-offset-4 hover:decoration-ink">
+                <a href={actUrl(c.id)} className="font-display text-[1.3rem] leading-tight text-ink underline decoration-line-strong decoration-1 underline-offset-4 hover:decoration-ink">
                   {c.name}
                 </a>
                 <p className="mt-0.5 text-sm tabular-nums text-muted">

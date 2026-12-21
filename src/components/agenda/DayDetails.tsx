@@ -77,8 +77,8 @@ export default function DayDetails({
   const searched = zi < ix.data.builtFor;
   const bills = ix.data.bills;
 
-  const nextDay = ix.daysWith.find((d) => d > zi) ?? null;
-  const prevDay = ix.daysWith.findLast((d) => d < zi) ?? null;
+  const nextDay = ix.data.daysWith.find((d) => d > zi) ?? null;
+  const prevDay = ix.data.daysWith.findLast((d) => d < zi) ?? null;
 
   const q = normalize(filters.q.trim());
   const match = (sess: CalSession, it: CalItem) => {

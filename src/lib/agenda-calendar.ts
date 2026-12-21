@@ -44,6 +44,10 @@ export interface CalendarData {
   bills: CalBill[];
   /** Zilele cu proiecte urmărite pe ordinea de zi, după YYYY-MM-DD. */
   days: Record<string, CalSession[]>;
+  /** Prima zi din `days` a paginii; ședințele dinaintea ei vin la cerere (recentDays din cal.ts). null: sunt toate. */
+  from: string | null;
+  /** Toate zilele cu proiecte urmărite, și cele ale căror ședințe vin la cerere. */
+  daysWith: string[];
   /** Zilele cu ordini de zi citite, pe cameră (cu sau fără proiecte urmărite). */
   read: Record<AgendaChamber, string[]>;
 }
@@ -121,5 +125,5 @@ export async function getCalendarData(today: string): Promise<CalendarData> {
   readBy.senat.sort();
   readBy.camera.sort();
 
-  return { builtFor: today, cititLa, bills, days, read: readBy };
+  return { builtFor: today, cititLa, bills, days, from: null, daysWith: Object.keys(days).sort(), read: readBy };
 }

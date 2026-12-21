@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CalendarData } from '@/lib/agenda-calendar';
+import { useLazyList } from '@/lib/useLazyList';
 import { Glyph, segCls } from '@/components/ui';
-import { dayAriaLabel, indexCalendar, isDay, isMonth, shift, summarize } from './cal';
+import { dayAriaLabel, indexCalendar, isDay, isMonth, longDay, mondayOf, shift, summarize } from './cal';
 import MonthGrid from './MonthGrid';
 import { PlenMark } from './marks';
 import WeekList from './WeekList';
@@ -37,13 +38,22 @@ function toUrl(n: Nav) {
  * Calendarul agendei: luna (sau săptămâna) în stânga, ziua aleasă în dreapta; pe telefon, una sub alta. Starea (ziua,
  * luna afișată, vederea) stă în adresă, cu istoricul browserului; filtrele zilei rămân locale.
  */
-export default function AgendaCalendar({ data }: { data: CalendarData }) {
+export default function AgendaCalendar({ data: recent }: { data: CalendarData }) {
+  const { status, data: whole, load } = useLazyList<CalendarData>('/agenda/trecut.json');
+  const data = whole ?? recent;
   const ix = useMemo(() => indexCalendar(data), [data]);
   // La build, „azi” e ziua build-ului; în browser, ziua reală (site-ul se reface doar în zilele lucrătoare).
   const [today, setToday] = useState(data.builtFor);
   const [nav, setNav] = useState<Nav>({ zi: data.builtFor, luna: data.builtFor.slice(0, 7), vedere: 'luna' });
   const [announce, setAnnounce] = useState('');
   const details = useRef<HTMLHeadingElement>(null);
+
+  // Prima zi de pe ecran (ziua aleasă sau începutul lunii ori al săptămânii afișate) e dinaintea celor din pagină.
+  const shownFrom = [mondayOf(nav.zi), nav.vedere === 'luna' ? mondayOf(`${nav.luna}-01`) : nav.zi].sort()[0];
+  const waiting = data.from !== null && shownFrom < data.from;
+  useEffect(() => {
+    if (waiting) load();
+  }, [waiting, load]);
 
   useEffect(() => {
     const t = bucharestToday() > data.builtFor ? bucharestToday() : data.builtFor;
@@ -99,7 +109,7 @@ export default function AgendaCalendar({ data }: { data: CalendarData }) {
         <a href="#zi-detalii" className="sr-only focus:not-sr-only focus:ml-3 focus:inline-block focus:text-sm focus:font-semibold focus:text-link focus:underline">
           Sari la detaliile zilei
         </a>
-        <div className="mt-4">
+        <div className="mt-4" aria-busy={waiting}>
           {nav.vedere === 'luna' ? (
             <MonthGrid
               ix={ix}
@@ -126,20 +136,38 @@ export default function AgendaCalendar({ data }: { data: CalendarData }) {
           )}
         </div>
 
+        {waiting && status === 'error' && (
+          <p role="alert" className="mt-3 text-sm leading-6 text-body">
+            Ședințele din lunile trecute nu s-au încărcat.{' '}
+            <button type="button" onClick={load} className="min-h-11 cursor-pointer font-semibold text-link underline underline-offset-4 hover:decoration-2">
+              Încearcă din nou
+            </button>
+          </p>
+        )}
+
         <Legend start={ix.start} />
         <p aria-live="polite" className="sr-only">
           {announce}
         </p>
       </div>
 
-      <DayDetails
-        key={nav.zi}
-        ix={ix}
-        zi={nav.zi}
-        today={today}
-        headingRef={details}
-        onSelect={(zi) => select(zi, 'link')}
-      />
+      {summarize(ix, nav.zi).loading ? (
+        <section aria-labelledby="zi-detalii" className="min-w-0">
+          <h2 id="zi-detalii" ref={details} tabIndex={-1} className="font-display scroll-mt-24 border-b border-line pb-4 text-[2rem] font-normal leading-tight text-ink focus:outline-none sm:text-4xl">
+            {longDay(nav.zi)}
+          </h2>
+          {status !== 'error' && <p className="list-wait mt-5 text-sm text-muted">Se încarcă ședințele…</p>}
+        </section>
+      ) : (
+        <DayDetails
+          key={nav.zi}
+          ix={ix}
+          zi={nav.zi}
+          today={today}
+          headingRef={details}
+          onSelect={(zi) => select(zi, 'link')}
+        />
+      )}
     </div>
   );
 }

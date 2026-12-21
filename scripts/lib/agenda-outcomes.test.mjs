@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { register } from 'node:module';
 import { nextAtSameBody, outcomesFor, senateResolution, stenoNote, totalsText } from '../../src/lib/agenda-outcomes.ts';
+
+register('./ts-resolve.mjs', import.meta.url);
+const { dayAriaLabel, indexCalendar, recentDays, summarize } = await import('../../src/components/agenda/cal.ts');
 
 const bill = { chamber: 'camera', slug: 'plx-1-2026', href: '/camera/plx-1-2026', id: 'PL-x 1/2026', title: 'Un proiect', risk: null };
 const app = (over = {}) => ({
@@ -337,4 +341,25 @@ test('avizul din fișă se leagă de cel mult un document al comisiei, primit î
   const o = outcomesFor(com, camera(rows), '2026-11-24', null, rec);
   assert.equal(o.length, 2, 'primit pe 19 noiembrie: avizul din 12 e același, cel din 20 e altul');
   assert.deepEqual(o.map((x) => [x.date, x.sources.length]), [['2026-11-19', 2], ['2026-11-20', 1]]);
+});
+
+test('/agenda: pagina are luna de acum, iar o zi mai veche spune că se încarcă, nu că n-are proiecte', () => {
+  const session = (b) => [{ key: 'senat-1', chamber: 'senat', comisie: 'Comisia', plen: false, items: [{ b, outcomes: [] }] }];
+  const whole = {
+    builtFor: '2026-12-22',
+    bills: ['B1/2026', 'B2/2026', 'B3/2026'].map((id) => ({ id, risk: null })),
+    days: { '2026-11-10': session(0), '2026-11-30': session(2), '2026-12-08': session(1) },
+    daysWith: ['2026-11-10', '2026-11-30', '2026-12-08'],
+    from: null,
+    read: { senat: ['2026-11-10', '2026-11-11', '2026-11-30', '2026-12-08'], camera: [] },
+  };
+  const page = recentDays(whole);
+  // Luni, 30 noiembrie, e în grila lui decembrie.
+  assert.deepEqual(Object.keys(page.days), ['2026-11-30', '2026-12-08']);
+  assert.equal(page.bills[page.days['2026-12-08'][0].items[0].b].id, 'B2/2026');
+  const ix = indexCalendar(page);
+  assert.equal(ix.first, '2026-11-10');
+  assert.match(dayAriaLabel(summarize(ix, '2026-11-10'), '2026-12-22'), /se încarcă/);
+  assert.match(dayAriaLabel(summarize(ix, '2026-11-11'), '2026-12-22'), /Niciun proiect urmărit/);
+  assert.equal(summarize(indexCalendar(whole), '2026-11-10').bills, 1);
 });

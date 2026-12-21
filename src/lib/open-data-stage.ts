@@ -96,13 +96,27 @@ export interface ReportCommittees {
 /** Numele comisiilor, despărțite prin „;” (numele lor au virgule: „Comisia juridică, de numiri, …”). */
 const committeesText = (rc: ReportCommittees) => rc.names.join('; ');
 
+/**
+ * Legea și numărul Monitorului Oficial din stadiul scris de Senat: „A devenit Legea nr.224/11.12.2026 publicatã în M.O.
+ * nr.1018/11.12.2026” (B604/2026). Fișa Senatului le are uneori înaintea indexului nostru (data/mo/legi.json).
+ */
+export function publishedLaw(stage: string): { law: string; mo: { number: string; date: string } | null } | null {
+  const s = fold(stage);
+  const law = s.match(/\blege(?:a)? nr\.?\s*(\d+)\/(?:\d{1,2}\.\d{1,2}\.)?(\d{4})/);
+  if (!law) return null;
+  const mo = s.match(/\bm\.\s?o\.\s*nr\.?\s*(\d+)\/(\d{1,2}\.\d{1,2}\.\d{4})/);
+  const date = mo && isoDate(mo[2]);
+  return { law: `${law[1]}/${law[2]}`, mo: mo && date ? { number: mo[1], date } : null };
+}
+
 /** Stadiul unui proiect din consultarea Senatului care n-a ajuns (verificat) la Cameră. */
 export function senateStage(b: SenateInput, today: string): Stage {
   const s = fold(b.stage);
   const base = { stage_source: 'senat.ro' as const, deadlines: [] as Deadline[], window: CLOSED };
   if (/retras/.test(s)) return { ...base, current_chamber: null, phase: 'withdrawn', status: 'Retras de inițiator', in_debate: false, guidance: 'Proiectul a fost retras; nu mai e nimic de trimis.' };
   if (/clasat|incetat/.test(s)) return { ...base, current_chamber: null, phase: 'closed', status: 'Procedură încheiată la Senat', in_debate: false, guidance: 'Procedura s-a încheiat; nu mai e nimic de trimis.' };
-  if (/promulgat|\blege(a)? nr/.test(s)) return { ...base, current_chamber: null, phase: 'law', status: 'Lege', in_debate: false, guidance: 'Proiectul a devenit lege.' };
+  const law = publishedLaw(b.stage);
+  if (law || /promulgat/.test(s)) return { ...base, current_chamber: null, phase: 'law', status: law ? `Legea nr. ${law.law}` : 'Lege', in_debate: false, guidance: 'Proiectul a devenit lege.' };
   if (/promulgare|secretarul general|curtea constitutional/.test(s))
     return { ...base, current_chamber: null, phase: 'after_final_vote', status: 'Adoptat de Parlament, înainte de promulgare', in_debate: false, guidance: 'Parlamentul a terminat votul; cetățenii nu mai au un canal în procedură.' };
   if (/respins(a)? definitiv/.test(s)) return { ...base, current_chamber: null, phase: 'rejected', status: 'Respins definitiv', in_debate: false, guidance: 'Proiectul a fost respins definitiv; nu mai e nimic de trimis.' };
@@ -195,10 +209,9 @@ export interface ChamberInput {
 export function chamberStage({ status: st, consultation }: ChamberInput, today: string): Stage {
   const key = st.key;
   const inDebate = BEFORE_VOTE.includes(key);
-  // resolveStatus pune stage = 'senat' când proiectul e acum la Senat (la comisii, cu raport, în plen) și, după votul
-  // primei camere, stage = 'senat' dacă a votat Camera (urmează Senatul), 'comisii' dacă a votat Senatul (urmează Camera).
-  const atSenate =
-    key === 'reexaminare' ? /senat/i.test(st.title) : ['comisii', 'raport', 'plen', 'adoptat_prima', 'respins_prima'].includes(key) ? st.stage === 'senat' : false;
+  // resolveStatus pune stage = 'senat' când proiectul e acum la Senat (la comisii, cu raport, în plen, în reexaminare) și,
+  // după votul primei camere, stage = 'senat' dacă a votat Camera (urmează Senatul), 'comisii' dacă a votat Senatul.
+  const atSenate = st.stage === 'senat';
   const current: Chamber | null = inDebate ? (atSenate ? 'senat' : 'camera') : null;
   const deadlines: Deadline[] = (inDebate ? st.deadlines : []).map((d) =>
     d.kind === 'programat'
@@ -285,8 +298,9 @@ export function plausibleLink(link: {
 }): boolean {
   if (!/^pl-?x/i.test(link.chamberNumber.trim())) return false;
   if (!link.senateRegistered || !link.chamberRegistered || link.chamberRegistered < link.senateRegistered) return false;
-  // Dovada că a plecat de la Senat: stadiul Senatului o spune, sau fișa Camerei are votul Senatului de după înregistrare.
-  if (/trimis la camer|adoptat|respins/.test(fold(link.senateStage))) return true;
+  // Dovada că a plecat de la Senat: stadiul Senatului o spune (și „pt. informare”: Camera îl dezbate prima, ca Pl-x
+  // 747/2026 → B518/2026), sau fișa Camerei are votul Senatului de după înregistrare.
+  if (/trimis la camer|adoptat|respins|informare/.test(fold(link.senateStage))) return true;
   return link.chamberTimeline.some((t) => {
     const d = t.data.split('.').reverse().join('-');
     return /senat/i.test(t.camera ?? '') && /(adoptat|respins)[a]? de (catre )?senat/.test(fold(t.actiune)) && d >= link.senateRegistered!;

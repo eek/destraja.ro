@@ -2,9 +2,8 @@ import { notFound } from 'next/navigation';
 import FollowLine from '@/components/alerts/FollowLine';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, ExternalLink, FileText, Megaphone } from 'lucide-react';
+import { ArrowLeft, ExternalLink, FileText } from 'lucide-react';
 import {
-  type CdepSheet,
   cdepParty,
   getBillAmendments,
   getBillVersions,
@@ -19,7 +18,7 @@ import {
 import { isStale, staleness } from '@/lib/fresh';
 import StaleNote from '@/components/bills/StaleNote';
 import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
-import { dayDiff, shortCommittee, shortDate } from '@/lib/cdep-text';
+import { dayDiff } from '@/lib/cdep-text';
 import { resolveStatus } from '@/lib/bill-status';
 import BillStatusCard from '@/components/camera/BillStatusCard';
 import { StuckLine } from '@/components/camera/StuckNote';
@@ -32,9 +31,14 @@ import { trackAttrs } from '@/lib/analytics';
 import { Container, PartyTag, RiskChip, linkCls, panel } from '@/components/ui';
 import OtherChamberPage from '@/components/bills/OtherChamberPage';
 import { canonicalPath, nonCanonicalPair } from '@/lib/cross-chamber';
-import { RouteSteps, type RouteStep } from '@/components/bills/BillRoute';
+import { RouteSteps } from '@/components/bills/BillRoute';
+import { billRoute, chamberVotes } from '@/lib/bill-route';
+import { chamberStage } from '@/lib/open-data-stage';
+import { chamberConsultation, senateNumber } from '@/lib/open-data';
 import WhatYouCanDo from '@/components/camera/WhatYouCanDo';
-import { cameraAction } from '@/lib/camera-action';
+import Consultation from '@/components/camera/Consultation';
+import { chamberAction } from '@/lib/camera-now';
+import { modelsAnswered, modelsNote } from '@/lib/models-answered';
 import BillVersions from '@/components/camera/BillVersions';
 import { ChangedDocs, CopyLink } from '@/components/bills/DocumentCopies';
 import { getDocumentCopies } from '@/lib/documente';
@@ -67,10 +71,11 @@ import { chamberHappenings, getBillHistory } from '@/lib/istoric';
 import Cited from '@/components/cite/Cited';
 import Linked from '@/components/links/Linked';
 import ShareBill from '@/components/bills/ShareBill';
-import BillActions, { PrimaryAction } from '@/components/bills/BillActions';
+import BillActions from '@/components/bills/BillActions';
+import ChamberPrimary from '@/components/camera/ChamberPrimary';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
-import { getVerifiedBillNotices, pdfHref, plainNote } from '@/lib/trimiteri';
+import { getVerifiedBillNotices } from '@/lib/trimiteri';
 import BillLintNotice from '@/components/trimiteri/BillLintNotice';
 import BillNews, { PressLink } from '@/components/bills/BillNews';
 import { getBillNews, pressSummary } from '@/lib/bills';
@@ -131,6 +136,8 @@ export default async function CameraBillPage({ params }: PageProps) {
   const c = analysis?.consensus;
   // Ce e din analiza anterioară (src/lib/fresh.ts): apare cu notă; legăturile amendamentelor cu schimbările, deloc.
   const fresh = staleness(slug);
+  const answered = modelsAnswered(analysis?.council);
+  const note = c ? modelsNote(answered) : null;
   const pairwise = c ? getPairwise(slug, c.riskLevel) : null;
   const builtOn = todayISO();
   // Ce s-a întâmplat de la analiză încoace (pașii din fișă, forma nouă comparată, anunțurile din presă); la proiectele încă
@@ -147,51 +154,29 @@ export default async function CameraBillPage({ params }: PageProps) {
   const stage = status.stage;
   // Fără niciun pas procedural de peste șase luni, cu aceeași socoteală ca /uitate: rândul din cap și banda din card.
   const still = stillness(bill, builtOn, resolved);
-  const atChamber = ['comisii', 'raport', 'plen', 'altele'].includes(stage);
+  // Unde e acum, hotărât ca în datele deschise: un proiect întors la Senat pentru reexaminare nu mai e la Cameră.
+  const where = chamberStage({ status: resolved, consultation: chamberConsultation(bill) }, builtOn);
+  const atChamber = where.in_debate && where.current_chamber === 'camera';
   // Proiectele din anii trecuți încă în dezbatere (scripts/straja-cdep-vechi.mjs): anul înregistrării se vede lângă număr.
   const year = registeredYear(bill);
   const older = year < Number(builtOn.slice(0, 4));
   // Camera decizională votează a doua: dacă decide Camera, Senatul a votat deja.
   const senateFirst = /camera/i.test(f.cameraDecizionala ?? '');
-  const senateVote = f.timeline.find((t) => t.camera === 'Senat' && /adoptat|respins/i.test(t.actiune));
   const firstDate = f.timeline[0]?.data;
   const initiator = initiatorLabel(f);
-
-  // Termenul pentru raport doar cât proiectul e la comisii; după, ar fi o dată veche.
-  const committeeDetail = status.hasReport
-    ? 'raport depus'
-    : f.comisii?.termenRaport
-      ? `raport până pe ${formatDateRo(f.comisii.termenRaport)}`
-      : 'avize și raport';
-  const steps: RouteStep[] = senateFirst
-    ? [
-        { label: 'Depus', detail: [initiator, f.numarSenat ? `la Senat, cu nr. ${f.numarSenat}` : 'la Senat'].filter(Boolean).join(', ') },
-        {
-          label: 'Senatul',
-          detail: senateVote ? `prima cameră; l-a ${/respins/i.test(senateVote.actiune) ? 'respins' : 'adoptat'} pe ${formatDateRo(iso(senateVote.data))}` : 'prima cameră',
-        },
-        { label: 'Comisiile Camerei', detail: committeeDetail },
-        { label: 'Plenul Camerei', detail: 'decide la final' },
-        { label: 'Promulgare', detail: 'și Monitorul Oficial' },
-      ]
-    : [
-        { label: 'Depus', detail: [initiator, firstDate && `pe ${formatDateRo(iso(firstDate))}`].filter(Boolean).join(', ') || 'la Cameră' },
-        { label: 'Comisiile Camerei', detail: committeeDetail },
-        { label: 'Plenul Camerei', detail: 'prima cameră' },
-        { label: 'Senatul', detail: 'decide la final' },
-        { label: 'Promulgare', detail: 'și Monitorul Oficial' },
-      ];
-  const committeesStep = senateFirst ? 2 : 1;
-  const now = {
-    comisii: committeesStep,
-    raport: committeesStep + 1,
-    plen: committeesStep + 1,
-    altele: committeesStep + 1,
-    senat: senateFirst ? 1 : 3,
-    promulgare: 4,
-    lege: 5,
-    incheiat: -1,
-  }[stage];
+  const route = billRoute({
+    stage: where,
+    first: senateFirst ? 'senat' : 'camera',
+    open: 'camera',
+    filed: senateFirst
+      ? [initiator, f.numarSenat ? `la Senat, cu nr. ${senateNumber(f.numarSenat) ?? f.numarSenat}` : 'la Senat'].filter(Boolean).join(', ')
+      : [initiator, firstDate && `pe ${formatDateRo(iso(firstDate))}`].filter(Boolean).join(', ') || 'la Cameră',
+    // Termenul pentru raport doar cât proiectul e la comisii; după, ar fi o dată veche.
+    committees: status.hasReport ? 'raport depus' : f.comisii?.termenRaport ? `raport până pe ${formatDateRo(f.comisii.termenRaport)}` : 'avize și raport',
+    votes: chamberVotes(f.timeline.map((t) => ({ date: t.data, action: t.actiune }))),
+    returned: status.returned,
+    law: where.phase === 'law' ? status.title : null,
+  });
 
   const byParty: Record<string, number> = {};
   for (const i of f.initiatori) {
@@ -200,59 +185,11 @@ export default async function CameraBillPage({ params }: PageProps) {
   }
   const partyEntries = Object.entries(byParty).sort((a, b) => b[1] - a[1]);
 
-  const report = f.comisii?.raport ?? [];
   const deadline = f.comisii?.termenAmendamente ?? null;
-  const daysLeft = deadline ? dayDiff(deadline, builtOn) : null;
-  const form = c?.senatForm;
-  // „Ce poți face” după starea proiectului (src/lib/camera-action.ts), cu greșelile verificate pe PDF în mesaj.
-  const reportIdc = new Set(report.map((r) => r.idc));
-  const sentForReport = f.timeline.find((t) => /^trimis pentru raport/i.test(t.actiune) && /^\d{2}\.\d{2}\.\d{4}$/.test(t.data));
-  const action = cameraAction({
-    numar: bill.numar,
-    titlu: bill.titlu,
-    stage,
-    hasReport: status.hasReport,
-    termenAmendamente: deadline,
-    termenRaport: f.comisii?.termenRaport ?? null,
-    sentForReport: sentForReport ? iso(sentForReport.data) : null,
-    stillSince: still?.last.date ?? null,
-    meetings: agenda
-      .filter((a) => a.chamber === 'camera' && !a.plen && reportIdc.has(Number(a.comisieId)))
-      .map((a) => ({ zi: a.zi, ora: a.ora, idc: Number(a.comisieId), comisie: a.comisie })),
-    proposal: form?.proposalContent ? form : null,
-    findings: (trimiteriNotices?.findings ?? []).map((r) => ({ note: plainNote(r.vn), pdf: pdfHref(r.pu, r.pg) })),
-    conflicts: (trimiteriNotices?.conflicts ?? []).map((x) => ({
-      note: plainNote(x.note),
-      others: x.bills.filter((b) => b.bill_path !== `/camera/${slug}`).map((b) => b.bill_id),
-    })),
-    today: builtOn,
-  });
-  // Acțiunea principală din capul paginii: consultarea publică a Camerei cât e deschisă (butonul duce la banda ei), altfel
-  // scrisoarea către comisie din „Ce poți face”, cu aceeași etichetă ca butonul de acolo.
+  // „Ce poți face” după starea proiectului (src/lib/camera-now.ts), cu greșelile verificate pe PDF în mesaj.
+  const action = await chamberAction({ bill, status: resolved, stage: where, still, agenda, notices: trimiteriNotices, proposal: c?.senatForm, path: `/camera/${slug}`, today: builtOn });
   const consultDays = f.consultare ? dayDiff(f.consultare.termen, builtOn) : -1;
   const consultDeadline = f.consultare ? f.consultare.termen.split('-').reverse().join('-') : null;
-  const plural = (action.meeting ? 1 : report.length) > 1;
-  const committeeAction =
-    atChamber && report.length > 0 ? (
-      <PrimaryAction href="#actiune" billId={bill.numar} target="comisie">
-        {action.kind === 'blocat' ? `Cere raportul ${plural ? 'comisiilor' : 'comisiei'}` : 'Scrie comisiei'}
-      </PrimaryAction>
-    ) : null;
-  const primaryAction =
-    f.consultare && consultDays >= 0 ? (
-      <OpenUntil
-        deadline={consultDeadline!}
-        days={consultDays}
-        open={
-          <PrimaryAction href="#consultare" billId={bill.numar} target="consultare">
-            Trimite o propunere
-          </PrimaryAction>
-        }
-        closed={committeeAction}
-      />
-    ) : (
-      committeeAction
-    );
   // Mesajul pentru „Trimite” (src/lib/share.ts): fără analiză, titlul oficial și stadiul.
   const share: ShareInput = {
     title: c?.plainTitle ?? bill.titlu,
@@ -262,7 +199,7 @@ export default async function CameraBillPage({ params }: PageProps) {
     stale: isStale(fresh.analysis),
     stage: status.title,
     consultationEnd: f.consultare?.termen ?? null,
-    canAct: atChamber && report.length > 0,
+    canAct: Boolean(action),
   };
 
   return (
@@ -297,7 +234,7 @@ export default async function CameraBillPage({ params }: PageProps) {
               </span>
               <span className="tabular-nums text-muted">
                 {bill.numar}
-                {f.numarSenat && ` · ${f.numarSenat} la Senat`}
+                {f.numarSenat && ` · ${senateNumber(f.numarSenat) ?? f.numarSenat} la Senat`}
                 {older && ` · înregistrat în ${year}`}
               </span>
             </div>
@@ -321,7 +258,7 @@ export default async function CameraBillPage({ params }: PageProps) {
                 <Cited slug={slug} text={c.summaryTlDr} />
               </p>
             )}
-            <BillActions primary={primaryAction} slug={slug} billId={bill.numar} share={share} builtOn={builtOn} />
+            <BillActions primary={<ChamberPrimary sheet={bill} action={action} billId={bill.numar} builtOn={builtOn} />} slug={slug} billId={bill.numar} share={share} builtOn={builtOn} />
 
             {c && (
               <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-5 text-sm">
@@ -330,8 +267,9 @@ export default async function CameraBillPage({ params }: PageProps) {
                   <RiskChip level={c.riskLevel} score={c.riskScore} />
                   <RiskInfo />
                 </span>
+                {note && <span className="font-semibold text-body">{note}</span>}
                 <a href="#modele" className="inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:decoration-2">
-                  Ce spun cele trei modele
+                  {answered === 1 ? 'Ce spune modelul care a răspuns' : note ? 'Ce spun modelele' : 'Ce spun cele trei modele'}
                 </a>
               </div>
             )}
@@ -419,15 +357,17 @@ export default async function CameraBillPage({ params }: PageProps) {
               Pe fișa Camerei: {status.sheetStage || bill.stadiu}
             </p>
           </div>
-          {now >= 0 ? (
-            <RouteSteps steps={steps} now={now} slug={slug} />
+          {route ? (
+            <RouteSteps steps={route.steps} now={route.now} slug={slug} />
           ) : (
             <p className="mt-4 text-[15px] leading-7 text-body">{[status.title, status.detail].filter(Boolean).join('. ')}</p>
           )}
           <p className="mt-6 border-t border-line pt-4 text-sm leading-6 text-body">
-            {senateFirst
-              ? 'Senatul a votat primul, iar Camera Deputaților decide la final.'
-              : 'Camera Deputaților votează prima, iar Senatul decide la final.'}
+            {where.phase === 'reexamination'
+              ? 'Parlamentul votează legea din nou; o poate adopta, modifica sau respinge.'
+              : senateFirst
+                ? 'Senatul a votat primul, iar Camera Deputaților decide la final.'
+                : 'Camera Deputaților votează prima, iar Senatul decide la final.'}
               {older && ` A fost înregistrat la Cameră pe ${formatDateRo(bill.inregistrat)}${atChamber ? ' și e încă în dezbatere.' : '.'}`}
           </p>
         </section>
@@ -448,18 +388,7 @@ export default async function CameraBillPage({ params }: PageProps) {
           </section>
         )}
 
-        {atChamber && report.length > 0 && (
-          <WhatYouCanDo
-            action={action}
-            billId={bill.numar}
-            committees={report.map((r) => ({ idc: r.idc, nume: r.nume, url: committees[r.idc]?.url, email: committees[r.idc]?.email }))}
-            deadline={deadline}
-            daysLeft={daysLeft}
-            termenRaport={f.comisii?.termenRaport ?? null}
-            hasProposal={Boolean(form?.proposalContent)}
-            lint={{ findings: trimiteriNotices?.findings.length ?? 0, conflicts: trimiteriNotices?.conflicts.length ?? 0 }}
-          />
-        )}
+        {action && <WhatYouCanDo {...action.props} />}
 
         {c && (
           <>
@@ -582,57 +511,4 @@ export default async function CameraBillPage({ params }: PageProps) {
       </article>
     </Container>
   );
-}
-
-/**
- * Consultarea publică de la Cameră: când Camera e prima sesizată, oricine poate trimite o propunere până la termen, printr-un
- * formular de pe cdep.ro. Deschisă, stă sus, cu butonul; încheiată, rămâne doar o notă cu câte propuneri s-au trimis.
- */
-function Consultation({ c, builtOn, billId }: { c: NonNullable<CdepSheet['consultare']>; builtOn: string; billId: string }) {
-  const days = dayDiff(c.termen, builtOn);
-  const sent = c.propuneri === 0 ? 'Nu s-a trimis încă nicio propunere' : `S-au trimis până acum ${c.propuneri === 1 ? 'o propunere' : `${c.propuneri} propuneri`}`;
-  const closed = (
-    <p className="mt-6 flex items-start gap-2 rounded-2xl border border-line bg-surface px-5 py-4 text-[15px] leading-7 text-body">
-      <Megaphone className="mt-1 h-4 w-4 shrink-0 text-muted" aria-hidden />
-      Consultarea publică de la Cameră s-a încheiat pe {formatDateRo(c.termen)}, cu {c.propuneri === 1 ? 'o propunere trimisă' : `${c.propuneri} propuneri trimise`}.
-    </p>
-  );
-  if (days < 0) return closed;
-  // Deschisă la build: dacă termenul trece până la build-ul următor, browserul trece la nota de încheiere.
-  const open = (
-    <section id="consultare" aria-labelledby="consultare-titlu" className="mt-6 scroll-mt-20 rounded-2xl bg-band p-6 text-on-band sm:p-8">
-      <p className="inline-flex items-center gap-2 text-sm font-semibold text-on-band-muted">
-        <Megaphone className="h-4 w-4" aria-hidden />
-        Consultare publică la Camera Deputaților
-      </p>
-      <h2 id="consultare-titlu" className="font-display mt-2 text-2xl font-semibold text-on-band sm:text-[1.75rem]">
-        Poți trimite o propunere până pe {formatDateRo(c.termen)}
-      </h2>
-      <p className="mt-3 max-w-[64ch] text-[15.5px] leading-7 text-on-band-muted">
-        Camera e prima care dezbate proiectul, așa că oricine poate trimite o propunere sau o sugestie la text. {sent}.
-      </p>
-      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-        {c.formular && (
-          <a
-            href={c.formular}
-            target="_blank"
-            rel="noopener noreferrer"
-            {...trackAttrs('official_source_open', { bill_id: billId, source: 'cdep_consultation_form' })}
-            // Fără btnPrimary: culoarea lui de text (text-on-brand) vine în CSS după text-band și câștigă, deci textul ieșea alb
-            // pe fondul deschis al butonului, adică invizibil în modul luminos (până pe 18 decembrie 2026).
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-on-band px-5 text-[15px] font-semibold text-band transition-opacity hover:opacity-90"
-          >
-            Trimite o propunere pe cdep.ro
-            <ExternalLink className="h-4 w-4" aria-hidden />
-            <span className="sr-only">(se deschide într-o filă nouă)</span>
-          </a>
-        )}
-        <span className="text-sm text-on-band [&_*]:text-on-band">
-          <LiveDeadline deadline={c.termen.split('-').reverse().join('-')} days={days} withDate={false} />
-        </span>
-      </div>
-      <p className="mt-4 text-xs leading-5 text-on-band-muted">Formularul e pe site-ul Camerei Deputaților; ce scrii acolo ajunge la Cameră, nu la noi.</p>
-    </section>
-  );
-  return <OpenUntil deadline={c.termen.split('-').reverse().join('-')} days={days} open={open} closed={closed} />;
 }

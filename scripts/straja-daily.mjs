@@ -27,10 +27,9 @@
 //    conflicte legislative + Akoma Ntoso + Lean 4 (straja-trimiteri-daily → .cache/trimiteri + data/trimiteri.json),
 //    apoi rapoartele cititorilor din D1 (straja-reports)
 // 7. memoriile .docx pentru proiectele noi sau corectate (straja-docx <slug>…)
-// 8. Monitorul Oficial: publicarea legilor proiectelor noastre și cifrele de pe /monitorul-oficial, din setul de date
-//    ~/work/monitorul-oficial (straja-mo, fără rețea; fără setul de date pasul lipsește); apoi copiile documentelor
-//    (straja-documente: sursele verificate săptămânal, câte o cincime pe zi, apoi arhiva în R2 și pe NAS), verificări,
-//    migrațiile D1, build și publicare pe Cloudflare
+// 8. copiile documentelor (straja-documente: sursele verificate săptămânal, câte o cincime pe zi, apoi arhiva în R2 și pe
+//    NAS); exportul bibliotecii de acte (acte-links) și, din el, publicarea legilor proiectelor noastre și cifrele de pe
+//    /monitorul-oficial (straja-mo); verificările, migrațiile D1, build și publicare pe Cloudflare
 // 9. ediția zilnică a alertelor pe e-mail, doar după o publicare reușită și doar dacă lista Senatului a fost citită
 //    azi (straja-digest --send); o ediție rămasă neterminată dintr-o zi trecută pleacă întâi, iar cea de azi așteaptă
 //    până pleacă aceea toată
@@ -122,8 +121,6 @@ function pruneOgCache() {
 }
 // Comparația pe perechi (scripts/straja-pairwise.mjs) rulează doar cât există .cache/pairwise-on; fără fișier pasul lipsește.
 const PAIRWISE_ON = path.join(ROOT, '.cache', 'pairwise-on');
-// Setul de date despre Monitorul Oficial (indexul Portalului Legislativ), citit de scripts/straja-mo.mjs.
-const MO_SAMPLES = path.join(process.env.MO_DIR || path.join(process.env.HOME ?? '', 'work', 'monitorul-oficial'), 'samples');
 // Jobul de la 10 minute care verifică rapoartele cititorilor (scripts/straja-reports-job.mjs); așteptăm să termine.
 const REPORTS_LOCK = path.join(ROOT, 'ops', 'reports.lock');
 // Ediția de e-mail oprită pe drum (straja-digest.mjs): ziua ei și ce cuprindea.
@@ -920,12 +917,6 @@ async function main() {
       if (!vmSheets.ok && vmNow.ok) fail('fișele Camerei de pe VM au rămas acolo');
     }
 
-    // După fișele Camerei, ca legile noi să-și găsească numărul de Monitor în aceeași zi.
-    if (fs.existsSync(MO_SAMPLES)) {
-      const mo = await step('Monitorul Oficial', 'node', ['scripts/straja-mo.mjs'], { timeoutMs: 600_000 });
-      if (!mo.ok) fail('cifrele din Monitorul Oficial au rămas de ieri');
-    }
-
     // Copiile documentelor parlamentare (scripts/straja-documente.mjs), după toți pașii care descarcă PDF-uri și după cei ai
     // Camerei, ca cererile la cdep.ro să nu se calce cu ale lor. Întâi sursele: o cincime pe zi din documentele proiectelor
     // în dezbatere (fiecare o dată pe săptămână), cel mult 30 de cereri la cdep.ro; un document schimbat își păstrează
@@ -955,6 +946,10 @@ async function main() {
     // Nu oprește nimic: la o eroare rămâne fișierul de ieri.
     const links = await step('Legăturile spre acte', 'node', ['scripts/acte-links.mjs'], { timeoutMs: 600_000 });
     if (!links.ok) log('Legăturile spre acte: pasul a eșuat; rămâne fișierul de ieri');
+    // Din exportul bibliotecii, adus chiar acum de pasul dinainte: publicarea legilor în care s-au transformat proiectele
+    // noastre și cifrele de pe /monitorul-oficial. Codul 1 și când biblioteca are Monitorul mai vechi de 3 zile lucrătoare.
+    const mo = await step('Monitorul Oficial', 'node', ['scripts/straja-mo.mjs'], { timeoutMs: 600_000 });
+    if (!mo.ok) fail('cifrele din Monitorul Oficial sunt în urmă', { why: mo.tail.match(/⚠️ mo: (.*)/)?.[1] ?? 'Pasul a eșuat; detaliile sunt în jurnal.', next: 'Se reiau mâine, din exportul bibliotecii de acte.' });
 
     const counts = checkData();
     log(`Date verificate: ${counts.analysed}/${counts.bills} proiecte cu analiză`);

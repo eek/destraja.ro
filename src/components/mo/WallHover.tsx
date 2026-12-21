@@ -10,14 +10,14 @@ const acts = (n: number) => (n === 1 ? '1 act' : `${fmt(n)}${n % 100 === 0 || n 
 
 function dateOf(year: number, i: number) {
   const d = new Date(Date.UTC(year, 0, 1 + i));
-  return { iso: d.toISOString().slice(0, 10), text: `${WEEKDAYS[d.getUTCDay()]}, ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${year}` };
+  return { text: `${WEEKDAYS[d.getUTCDay()]}, ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${year}` };
 }
 
 /**
  * Indicatorul zidului: din poziția mouse-ului (sau a degetului) găsim anul și ziua (săptămâna), apoi spunem data și
  * câte acte are. Desenul rămâne cel de pe server; aici e doar eticheta.
  */
-export default function WallHover({ data, to, pending, children }: { data: string; to: string; pending: string[]; children: ReactNode }) {
+export default function WallHover({ data, children }: { data: string; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const [tip, setTip] = useState<{ x: number; y: number; text: string; sub: string } | null>(null);
   const calendar = useMemo(
@@ -49,19 +49,17 @@ export default function WallHover({ data, to, pending, children }: { data: strin
     let text: string;
     let sub: string;
     if (mode === 'day') {
-      if (col >= c.values.length) return setTip(null);
-      const d = dateOf(c.year, col);
-      if (d.iso > to) return setTip(null);
-      const v = c.values[col];
-      text = d.text;
-      sub = v === null ? (pending.includes(d.iso) ? 'încă neindexată de portal' : 'necitită încă') : v === 0 ? 'niciun act în index' : acts(v);
+      const v = c.values[col] ?? null;
+      if (v === null) return setTip(null);
+      text = dateOf(c.year, col).text;
+      sub = v === 0 ? 'niciun act în index' : acts(v);
     } else {
       const w = weeks(c.values)[col];
+      if (!w.known) return setTip(null);
       const a = dateOf(c.year, w.from);
-      const b = dateOf(c.year, Math.min(c.values.length - 1, w.from + 6));
-      if (a.iso > to) return setTip(null);
+      const b = dateOf(c.year, w.from + w.known - 1);
       text = `${a.text.split(', ')[1].replace(` ${c.year}`, '')} – ${b.text.split(', ')[1]}`;
-      sub = w.known === 0 ? 'necitită încă' : `${acts(w.sum)}${w.unknown && b.iso <= to ? `, ${w.unknown} ${w.unknown === 1 ? 'zi necitită sau neindexată' : 'zile necitite sau neindexate'}` : ''}`;
+      sub = acts(w.sum);
     }
     setTip({ x: e.clientX - outer.left, y: e.clientY - outer.top, text, sub });
   };

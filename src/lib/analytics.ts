@@ -7,6 +7,10 @@
 // texte scrise de vizitator: numele din .docx sau textele editate rămân în browser. Căutările de pe /cauta nu ajung la
 // Google: le păstrează Worker-ul nostru, fără date care să identifice pe cineva (worker/search.ts, /confidentialitate#cautari).
 //
+// Adresa paginii poate cuprinde ce ai căutat (/cauta?q=…, /camera?q=…, /acte/cauta?q=… ca pagină anterioară), un token sau
+// lista urmărită (după #). De aceea vizualizările de pagini le trimitem noi, cu adresa curățată (publicAddress), iar
+// evenimentele pe care Google le-ar culege singur (AUTO_EVENTS) nu pornesc: ele citesc adresa direct din browser.
+//
 // Evenimente: senat_form_open, senat_portal_open, docx_download, text_copy, email_open, kit_tab, ai_model_view,
 // official_source_open, bill_open, village_select, list_shortcut, bill_filter, party_select,
 // party_chart_metric, coalition_select, press_copy, csv_download, mp_filter, theme_change, faq_open,
@@ -39,6 +43,23 @@ export const CONSENT_DAYS = 395;
 export type Consent = 'granted' | 'denied';
 type Param = string | number | boolean;
 
+// „Măsurarea îmbunătățită” din Google Analytics și detectarea automată a adreselor de e-mail, după numele lor din gtag.js:
+// căutarea pe site (search_term), schimbarea adresei fără reîncărcare, legăturile spre alte site-uri (și wa.me/?text=…),
+// formularele, derularea, clipurile, descărcările. Rămân oprite de aici, orice setare ar avea contul.
+const AUTO_EVENTS = [
+  'ccd_em_site_search',
+  'ccd_em_page_view',
+  'ccd_em_outbound_click',
+  'ccd_em_form',
+  'ccd_em_scroll',
+  'ccd_em_video',
+  'ccd_em_download',
+  'ogt_auto_events',
+  'ogt_1p_data_v2',
+];
+// Etichetele puse de noi în linkurile din e-mailuri și de la „Trimite” (utm_source=alerte, share, raport).
+const LINK_TAGS = ['utm_source', 'utm_medium', 'utm_campaign'];
+
 declare global {
   interface Window {
     dataLayer?: unknown[];
@@ -48,6 +69,8 @@ declare global {
 
 let loaded = false;
 let active = false;
+// Adresa curățată a paginii numărate ultima dată.
+let page: string | null = null;
 
 // Alegerea din pagina curentă, pentru browserele care blochează stocarea locală: fără ea, fereastra de acord (care
 // blochează site-ul până alegi) nu s-ar mai închide. Ține până la reîncărcarea paginii.
@@ -88,15 +111,33 @@ export function clearConsent() {
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT));
 }
 
+/** O adresă așa cum poate ajunge la Google: fără ce e după ? și #, în afară de etichetele linkurilor noastre. */
+export function publicAddress(href: string) {
+  if (!href) return '';
+  const url = new URL(href);
+  const tags = String(new URLSearchParams([...url.searchParams].filter(([k, v]) => LINK_TAGS.includes(k) && /^[\w-]{1,40}$/.test(v))));
+  return url.origin + url.pathname + (tags && `?${tags}`);
+}
+
+/** Numără pagina deschisă, o singură dată; evenimentele de după ea merg cu aceeași adresă curățată. */
+export function trackPage() {
+  const address = publicAddress(location.href);
+  if (!active || address === page) return;
+  window.gtag?.('set', { page_location: address, page_referrer: page ?? publicAddress(document.referrer) });
+  window.gtag?.('event', 'page_view');
+  page = address;
+}
+
 export function startAnalytics() {
   active = true;
   setDisabled(false);
   if (loaded) {
     window.gtag?.('consent', 'update', { analytics_storage: 'granted' });
+    trackPage();
     return;
   }
   loaded = true;
-  window.dataLayer = window.dataLayer || [];
+  window.dataLayer = [{ 'gtm.blocklist': AUTO_EVENTS }];
   window.gtag = function gtag() {
     // gtag.js cere obiectul arguments, nu un array.
     // eslint-disable-next-line prefer-rest-params
@@ -111,11 +152,13 @@ export function startAnalytics() {
   });
   window.gtag('js', new Date());
   window.gtag('config', GA_ID, {
+    send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     cookie_expires: CONSENT_DAYS * 86400,
     cookie_flags: 'SameSite=Lax;Secure',
   });
+  trackPage();
   const s = document.createElement('script');
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;

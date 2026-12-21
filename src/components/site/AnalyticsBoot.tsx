@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect } from 'react';
-import { paramsFromDataset, readConsent, startAnalytics, track } from '@/lib/analytics';
+import { usePathname } from 'next/navigation';
+import { paramsFromDataset, readConsent, startAnalytics, track, trackPage } from '@/lib/analytics';
 
-/** Pornește statisticile dacă vizitatorul le-a acceptat deja și trimite clicurile marcate cu trackAttrs(). */
+/** Pornește statisticile dacă vizitatorul le-a acceptat deja; trimite paginile deschise și clicurile marcate cu trackAttrs(). */
 export default function AnalyticsBoot() {
+  const pathname = usePathname();
   useEffect(() => {
     if (readConsent() === 'granted') startAnalytics();
 
@@ -18,6 +20,8 @@ export default function AnalyticsBoot() {
     document.addEventListener('click', onClick, { capture: true });
     return () => document.removeEventListener('click', onClick, { capture: true });
   }, []);
+
+  useEffect(() => trackPage(), [pathname]);
 
   return null;
 }

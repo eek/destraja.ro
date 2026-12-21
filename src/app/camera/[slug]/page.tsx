@@ -15,6 +15,7 @@ import {
   registeredYear,
 } from '@/lib/cdep';
 import { isStale, staleness } from '@/lib/fresh';
+import { outdatedWhy } from '@/lib/law-change';
 import StaleNote from '@/components/bills/StaleNote';
 import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
 import { dayDiff } from '@/lib/cdep-text';
@@ -140,6 +141,7 @@ export default async function CameraBillPage({ params }: PageProps) {
   const c = analysis?.consensus;
   // Ce e din analiza anterioară (src/lib/fresh.ts): apare cu notă; legăturile amendamentelor cu schimbările, deloc.
   const fresh = staleness(slug);
+  const changed = analysis ? outdatedWhy(analysis, fresh) : null;
   const answered = modelsAnswered(analysis?.council);
   const note = c ? modelsNote(answered) : null;
   const pairwise = c ? getPairwise(slug, c.riskLevel) : null;
@@ -325,7 +327,7 @@ export default async function CameraBillPage({ params }: PageProps) {
             <ScoreTrajectory analysis={analysis} versions={versions} opinions={avizeOpinions(avize?.documents ?? [])} />
             {pairwise && <PairwiseComparison view={pairwise} level={c.riskLevel} />}
             <ScoreHistory analysis={analysis} versions={versions} />
-            {isStale(fresh.analysis) && <StaleNote text="Legea modificată sau textul proiectului s-a schimbat de la această analiză; se actualizează." />}
+            {changed && <StaleNote text={changed} />}
             <ReportIssue billId={bill.numar} target="consensus" />
           </ModelsVerdict>
         )}

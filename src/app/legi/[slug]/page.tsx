@@ -55,6 +55,7 @@ import { getBillVersions } from '@/lib/cdep';
 import { isStale, staleness } from '@/lib/fresh';
 import { outdatedWhy } from '@/lib/law-change';
 import StaleNote from '@/components/bills/StaleNote';
+import { modelsAnswered } from '@/lib/models-answered';
 import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
 import { getBillHistory, senateHappenings, withdrawn } from '@/lib/istoric';
 import Cited from '@/components/cite/Cited';
@@ -164,7 +165,7 @@ export default async function BillDetailPage({ params }: PageProps) {
     title: c.plainTitle,
     number: bill.id,
     url: `${SITE_URL}/legi/${slug}`,
-    risk: { level: c.riskLevel, score: c.riskScore },
+    risk: { level: c.riskLevel, score: c.riskScore, models: modelsAnswered(bill.analysis?.council) },
     stale: Boolean(changed),
     consultationEnd: bill.leftListAt ? null : bill.consultationDeadline.split('-').reverse().join('-'),
     canAct: true,

@@ -138,7 +138,7 @@ export default function ModelsVerdict({
   return (
     <section id="modele" aria-labelledby="modele-titlu" className="mt-6 scroll-mt-20 rounded-2xl border border-line bg-surface p-5 sm:p-8">
       <h2 id="modele-titlu" className="font-display text-2xl font-semibold text-ink sm:text-[1.75rem]">
-        Ce spun cele trei modele
+        {rows.length === 1 ? 'Ce spune modelul care a răspuns' : missing.length ? 'Ce spun modelele' : 'Ce spun cele trei modele'}
       </h2>
       {rows.length > 0 && (
         <p className="mt-1.5 max-w-[60ch] text-[15px] leading-relaxed text-body sm:text-base">

@@ -51,6 +51,8 @@ export function outdatedWhy(analysis: Pick<BillAnalysis, 'slug' | 'updatedAt' | 
   const reasons = fresh.analysis ?? [];
   const day = formatDateRo(analysis.updatedAt);
   if (reasons.includes('text')) return `Textul proiectului s-a schimbat după analiza noastră din ${day}.`;
+  // Analizată fără articolele legii pe care o modifică, pentru că portalul n-a răspuns atunci; de când le avem, se reface.
+  if (reasons.includes('fără-lege')) return `Analiza din ${day} s-a făcut fără articolele în vigoare ale legii modificate; le avem acum și o refacem.`;
   if (!reasons.includes('legea-în-vigoare')) return null;
   const c = latestChange(baselineActs(analysis.slug, analysis.coverage?.form), analysis.updatedAt.slice(0, 10));
   return c && `${c.act} (${c.article}) s-a schimbat pe ${formatDateRo(c.date)}, după analiza noastră din ${day}.`;

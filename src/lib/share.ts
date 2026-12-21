@@ -65,7 +65,7 @@ export function shareMessage(input: ShareInput, today: string) {
   const tail: string[] = [];
   let lead: string;
   if (input.risk && !input.stale) lead = `: ${LEVEL[input.risk.level]}, ${score(input.risk.score)}/10, după ${BY_MODELS[input.risk.models ?? 3]}.`;
-  else if (input.risk) lead = `. ${(input.risk.models ?? 3) === 3 ? 'Analiza celor trei modele AI' : 'Analiza AI'} se reface după schimbări recente.`;
+  else if (input.risk) lead = `. ${(input.risk.models ?? 3) === 3 ? 'Analiza celor trei modele AI' : 'Analiza AI'} e de dinaintea ultimelor schimbări.`;
   else lead = input.stage ? `. Stadiul: ${lowerFirst(clean(input.stage))}.` : '.';
   if (open) tail.push(`Consultarea publică e deschisă până pe ${day(input.consultationEnd!, today)}.`);
   tail.push(!input.risk ? 'Vezi unde a ajuns:' : input.canAct || open ? 'Vezi ce schimbă și cum trimiți o opinie:' : 'Vezi ce schimbă:');

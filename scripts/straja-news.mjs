@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { MODEL_KEYS, runModel, silentModels } from './lib/ai-cli.mjs';
 import { billSentence, decode, domainOf, fetchPage, isoFromRo, mapLimit, matchDomain, meta, normalizeUrl, pageText, pageTitle, publishedAt, quoteFound, todayBucharest, urlKey } from './lib/web.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
+import { isPressArticle } from '../src/lib/press.ts';
 import { chamberBills, lawNumbers, numberLine } from './lib/news-bills.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -289,6 +290,10 @@ async function checkBill(bill, cands = null) {
       dropped.push({ url: c.url, finalUrl: v.finalUrl, foundBy: c.foundBy, reason: v.reason });
       continue;
     }
+    if (!isPressArticle(v.article)) {
+      dropped.push({ url: c.url, finalUrl: v.article.url, foundBy: c.foundBy, reason: 'reclamă sau pagină cu mai multe articole' });
+      continue;
+    }
     const kind = v.allowed ? 'articles' : 'pending';
     const k = urlKey(v.article.url);
     const old = lists.articles.get(k) ?? lists.pending.get(k);
@@ -372,8 +377,6 @@ async function main() {
       return;
     }
     fromIndex = new Map();
-    // O rulare completă a citit potrivirile tuturor proiectelor: data ei e „Verificat la” pe site și pentru cele fără noutăți.
-    if (!TARGET && !CAMERA_ONLY && !DRY) fs.writeFileSync(path.join(DATA, 'news-index-run.json'), `${JSON.stringify({ lastRun: now })}\n`);
     for (const b of targets) {
       // Cele rămase de la rulările trecute revin și după ce au ieșit din fereastra de zile a indexului.
       const waiting = [...seen].filter(([k, v]) => !v.done && v.cand && k.startsWith(`${b.slug}|`)).map(([, v]) => v.cand);
@@ -395,7 +398,13 @@ async function main() {
       return;
     }
   }
+  // O rulare completă a citit potrivirile tuturor proiectelor: data ei e „Verificat la” pe site și pentru cele fără noutăți.
+  // Se scrie la sfârșit și doar dacă modelul a răspuns: altfel pagina ar spune „verificat azi” fără să fi citit nimic.
+  const markRun = () => {
+    if (INDEX && !TARGET && !CAMERA_ONLY && !DRY) writeFileAtomic(path.join(DATA, 'news-index-run.json'), `${JSON.stringify({ lastRun: now })}\n`);
+  };
   if (!targets.length) {
+    markRun();
     console.log('Niciun proiect de verificat.');
     return;
   }
@@ -447,6 +456,7 @@ async function main() {
 
   // Eșec dacă niciun model n-a mers pentru niciun proiect sau, la căutarea pe web, dacă unul n-a adus nimic toată rularea.
   if (summary.every((s) => readers.every((m) => s.models[m] !== 'ok'))) process.exit(1);
+  markRun();
   const silent = INDEX ? [] : silentModels(summary.map((s) => s.answers));
   for (const s of silent) console.log(`⚠️ presa de pe web, ${s.model}: ${s.why}`);
   if (silent.some((s) => !s.quota)) process.exitCode = 1;

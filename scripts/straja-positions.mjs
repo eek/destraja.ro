@@ -35,6 +35,7 @@ import {
   todayBucharest, urlKey,
 } from './lib/web.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
+import { hasUnnamed, sameIssuer } from '../src/lib/issuers.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -264,12 +265,6 @@ function dropSiteName(title, domain) {
   return tail && site && (tail.includes(site) || site.includes(tail)) ? title.slice(0, m.index).trim() : title;
 }
 
-const sameIssuer = (a, b) => {
-  const x = norm(a.replace(/\([^)]*\)/g, ' '));
-  const y = norm(b.replace(/\([^)]*\)/g, ' '));
-  return x === y || (Math.min(x.length, y.length) >= 8 && (x.includes(y) || y.includes(x)));
-};
-
 const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n - 1))}…`);
 const ro = (s) => String(s ?? '').replace(/ş/g, 'ș').replace(/Ş/g, 'Ș').replace(/ţ/g, 'ț').replace(/Ţ/g, 'Ț').replace(/\s+/g, ' ').trim();
 
@@ -356,6 +351,12 @@ async function verify(bill, cand) {
       names: list.organizations,
     };
   }
+  // Fără listă, o scrisoare semnată de mulți spune singură câți sunt: „peste 1.100 de organizații” (B616/2026). O numărăm
+  // așa cum scrie, cu „după document” pe pagină; altfel ar conta drept una.
+  const claim =
+    !signatories && (hasUnnamed(issuer) || cand.issuerType === 'coalitie')
+      ? [doc, html].flatMap((src) => (src ? claimedTotals(src.text) : [])).filter((c) => c.of === 'organizatii').sort((a, b) => b.value - a.value)[0]
+      : null;
 
   const domain = domainOf(html?.finalUrl ?? doc.finalUrl);
   const found = [cand.title, doc?.title, html?.title].map((t) => ro(t ?? '')).find((t) => t.length >= 8 && texts.some((x) => norm(x).includes(norm(t))));
@@ -380,6 +381,7 @@ async function verify(bill, cand) {
       ownSite: ownSite(issuer, domain),
       billMatch: mention,
       signatories,
+      ...(claim && { claimed: { organizations: claim.value, relation: claim.relation } }),
       ...(doc?.sha256 && { documentSha256: doc.sha256 }),
       foundBy: cand.foundBy,
       // La reverificare (--recheck) păstrăm ziua în care am găsit-o și celelalte surse.
@@ -393,7 +395,7 @@ async function verify(bill, cand) {
 // ---------- îmbinare ----------
 
 const posKey = (p) => urlKey(p.documentUrl ?? p.pageUrl);
-const orgCount = (p) => (p.signatories ? Math.max(p.signatories.organizations, 1) : 1);
+const orgCount = (p) => Math.max(p.signatories?.organizations ?? 0, p.claimed?.organizations ?? 0, 1);
 // Ce poziție păstrăm când două spun același lucru: documentul emitentului bate articolul, citatul din document bate pagina.
 const strength = (p) => (p.ownSite ? 4 : 0) + (p.documentUrl ? 2 : 0) + (p.quoteIn === 'document' ? 1 : 0) + (p.signatories ? 1 : 0);
 

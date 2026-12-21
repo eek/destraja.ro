@@ -32,7 +32,6 @@ export const REASON_LABEL: Record<ScoreReason, string> = {
   reluare: 'Reanaliză',
 };
 
-export const FIRST_CHARS = 14_000;
 const r1 = (n: number) => Math.round(n * 10) / 10;
 /** Ziua din București a unui moment ISO (o analiză de la 23:30 UTC e deja a doua zi în România). */
 export const bucharestDay = (iso: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(new Date(iso));
@@ -53,8 +52,8 @@ export interface ScoreMove {
   kind: 'text' | 'recalc';
   /** Peste prag: cel puțin un punct, sau o jumătate de punct care trece scorul în altă zonă de risc. */
   notable: boolean;
-  /** Cât din text citea analiza de dinainte, dacă era tăiat (caractere citite din total). */
-  readBefore: { read: number; total: number } | null;
+  /** Scorul fiecărui model înainte și acum; null dacă n-a răspuns. */
+  scores: { before: Record<ModelKey, number | null>; after: Record<ModelKey, number | null> };
   /** Modelul Gemini de dinainte și de acum, când s-a schimbat. */
   models: { before: string; after: string } | null;
 }
@@ -69,20 +68,21 @@ const scoresOf = (an: BillAnalysis): Record<ModelKey, number | null> => ({
 });
 
 /**
- * „Alt model” îl arătăm doar când explică schimbarea: e singurul motiv cunoscut, sau doar Gemini (modelul schimbat) s-a
- * mișcat mult (cel puțin 2,5 puncte), iar Claude și ChatGPT sub un punct. Când toate trei reacționează la textul citit
- * acum întreg, schimbarea e a citirii; modelul rămâne în istoricul detaliat. Regula: Carbon (destraja-eval/istoric-scor).
+ * „Alt model” îl arătăm doar când explică schimbarea: doar Gemini (modelul schimbat) s-a mișcat mult (cel puțin 2,5
+ * puncte), iar Claude și ChatGPT sub un punct. Când toate trei reacționează la textul citit acum întreg, schimbarea e a
+ * citirii; modelul rămâne în istoricul detaliat. Regula: Carbon (destraja-eval/istoric-scor). Fără alt motiv cunoscut,
+ * analiza a fost pur și simplu refăcută: la B571/2026 Gemini s-a mișcat cu 0,4, Claude cu 3,2 și ChatGPT cu 2, iar pagina
+ * dădea vina pe Gemini.
  */
 function shownReasons(all: ScoreReason[], before: Record<ModelKey, number | null>, after: Record<ModelKey, number | null>) {
   if (!all.includes('model')) return all;
   const others = all.filter((r) => r !== 'model' && r !== 'reluare');
-  if (!others.length) return ['model' as const];
   // În zecimi, ca 2,5 sau 1,0 să nu cadă pe partea greșită din cauza virgulei mobile; Claude și ChatGPT trebuie să fi
   // răspuns amândoi de fiecare dată, altfel nu știm dacă doar Gemini s-a mișcat.
   const moved = (k: ModelKey) => (before[k] != null && after[k] != null ? Math.abs(Math.round(after[k]! * 10) - Math.round(before[k]! * 10)) : null);
   const g = moved('agy');
   const rest = (['claude', 'codex'] as const).map(moved);
-  return g !== null && g >= 25 && rest.every((x) => x !== null && x < 10) ? all : others;
+  return g !== null && g >= 25 && rest.every((x) => x !== null && x < 10) ? all : others.length ? others : ['reluare' as const];
 }
 
 /** Ultima mișcare a scorului unei analize, din `history[0]`; null fără istorie. */
@@ -92,8 +92,8 @@ export function scoreMove(an: BillAnalysis | null | undefined): ScoreMove | null
   const to = an.consensus.riskScore;
   const delta = r1(to - prev.riskScore);
   const crossed = prev.riskLevel !== an.consensus.riskLevel;
-  const total = an.coverage ? (an.coverage.billChars ?? 0) + (an.coverage.ordinanceChars ?? 0) : null;
   const after = agyOf(an);
+  const scores = { before: prev.scores, after: scoresOf(an) };
   return {
     from: prev.riskScore,
     fromLevel: prev.riskLevel,
@@ -102,11 +102,11 @@ export function scoreMove(an: BillAnalysis | null | undefined): ScoreMove | null
     delta,
     date: bucharestDay(prev.replacedAt ?? an.updatedAt),
     fromDate: bucharestDay(prev.analyzedAt),
-    reasons: shownReasons(prev.reasons, prev.scores, scoresOf(an)),
+    reasons: shownReasons(prev.reasons, scores.before, scores.after),
     all: prev.reasons,
     kind: prev.reasons.includes('text') ? 'text' : 'recalc',
     notable: Math.abs(delta) >= 1 || (crossed && Math.abs(delta) >= 0.5),
-    readBefore: prev.reasons.includes('metoda') && total && total > FIRST_CHARS ? { read: FIRST_CHARS, total } : null,
+    scores,
     models: prev.agyModel && after && prev.agyModel !== after ? { before: prev.agyModel, after } : null,
   };
 }

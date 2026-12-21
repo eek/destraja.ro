@@ -1,6 +1,10 @@
+import { register } from 'node:module';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { changeReasons, nextHistory, snapshot } from './score-history.mjs';
+
+register('./ts-resolve.mjs', import.meta.url);
+const { scoreMove } = await import('../../src/lib/score-history.ts');
 
 const an = ({ score = 5, method, chars, form = 'initiator', agy = 'gemini-4-hydrogen-high', at = '2026-11-15T10:00:00Z', corrections = 0, scores } = {}) => ({
   updatedAt: at,
@@ -39,4 +43,24 @@ test('nextHistory: cel mai nou primul, cel mult șase', () => {
   assert.equal(prev.history.length, 6);
   assert.equal(prev.history[0].riskScore, 8);
   assert.equal(nextHistory(null, prev), null);
+});
+
+/** Mișcarea arătată pe pagină: aceeași formă și metodă, alt Gemini, cu scorurile fiecărui model înainte și acum. */
+function moveOf(before, after) {
+  const mean = (s) => Math.round(((s.agy + s.claude + s.codex) / 3) * 10) / 10;
+  const old = an({ score: mean(before), scores: before, method: 'whole-text-v1', chars: 20_000, agy: 'gemini-4-hydrogen-high' });
+  const next = an({ score: mean(after), scores: after, method: 'whole-text-v1', chars: 20_000, agy: 'gemini-4-neon-high', at: '2026-12-01T10:00:00Z' });
+  next.history = nextHistory(old, next);
+  return scoreMove(next);
+}
+
+test('B571/2026: Gemini e alt model, dar s-au mișcat Claude și ChatGPT: analiză refăcută, nu „alt model”', () => {
+  const m = moveOf({ agy: 6, claude: 8.6, codex: 7 }, { agy: 5.6, claude: 5.4, codex: 5 });
+  assert.deepEqual(m.all, ['model']);
+  assert.deepEqual(m.reasons, ['reluare']);
+  assert.deepEqual([m.scores.before.claude, m.scores.after.claude], [8.6, 5.4]);
+});
+
+test('Pl-x 157/2026: s-a mișcat doar Gemini, cu trei puncte: „alt model”', () => {
+  assert.deepEqual(moveOf({ agy: 2, claude: 3, codex: 3 }, { agy: 5, claude: 3, codex: 3 }).reasons, ['model']);
 });

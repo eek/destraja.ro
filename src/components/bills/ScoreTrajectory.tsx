@@ -13,7 +13,6 @@ import { fmt } from '@/lib/format';
 // ține de text.
 
 const day = (iso: string) => new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', timeZone: 'Europe/Bucharest' }).format(new Date(`${iso.slice(0, 10)}T12:00:00Z`));
-const chars = (n: number) => n.toLocaleString('ro-RO');
 const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} și ${xs.at(-1)}` : (xs[0] ?? ''));
 
 const FORM_NAME: Record<string, string> = {
@@ -43,6 +42,14 @@ function causes(m: ScoreMove, an: BillAnalysis, versions: BillVersions | null) {
   return out;
 }
 
+/** „Claude de la 7,2 la 4,0”, câte unul pentru fiecare model care a răspuns de ambele dăți. */
+const moves = (m: ScoreMove) =>
+  MODELS.flatMap(({ key, name }) => {
+    const a = m.scores.before[key];
+    const b = m.scores.after[key];
+    return a == null || b == null ? [] : [a === b ? `${name} tot ${fmt(b)}` : `${name} de la ${fmt(a)} la ${fmt(b)}`];
+  });
+
 const verb = (d: number) => (d < 0 ? 'a scăzut' : d > 0 ? 'a crescut' : 'a rămas');
 
 /** Propoziția principală, după felul schimbării. */
@@ -62,6 +69,8 @@ function sentence(m: ScoreMove, an: BillAnalysis, versions: BillVersions | null)
   }
   if (m.reasons.includes('model') && m.models)
     return `${head} Textul și metoda sunt aceleași; s-a schimbat modelul Gemini (${modelFullName('agy', m.models.after)} în loc de ${modelFullName('agy', m.models.before)}).`;
+  if (m.all.includes('model') && m.reasons.includes('reluare') && m.models)
+    return `${head} Textul și metoda sunt aceleași; analiza a fost refăcută: ${list(moves(m))}. Între timp s-a schimbat și modelul Gemini (${modelFullName('agy', m.models.after)} în loc de ${modelFullName('agy', m.models.before)}).`;
   if (m.reasons.includes('corectura')) return `${head} Am corectat o greșeală semnalată de un cititor; textul oficial nu s-a schimbat.`;
   return `${head} Textul, metoda și modelele sunt aceleași: analiza a fost refăcută. De obicei, două analize ale aceluiași text diferă cu cel mult un punct${Math.abs(m.delta) > 1 ? '; aici diferența e mai mare' : ''}.`;
 }
@@ -140,16 +149,6 @@ function Point({ score, when, note, now = false }: { score: number; when: string
   );
 }
 
-/**
- * Cum a fost citit un rezultat. Înainte de whole-text-v1, modelele primeau primele 14.000 de caractere: un text mai scurt
- * era citit tot. Lungimea textului vechi o știm doar din analiza următoare pe aceeași formă (`chars`); altfel ne luăm după
- * motivul schimbării (`readMore`: analiza următoare a văzut mai mult), iar fără niciunul spunem doar limita.
- */
-// Nu mai arătăm cât din text citea metoda veche (19 noiembrie 2026, la cererea editorului): rândurile spun doar forma.
-function readNote(_method: string, _chars: number | null, _readMore: boolean): string | null {
-  return null;
-}
-const textChars = (an: BillAnalysis) => (an.coverage?.billChars != null ? an.coverage.billChars + (an.coverage.ordinanceChars ?? 0) : null);
 const SHORT_FORM: Record<string, string> = { initiator: 'forma inițiatorului', actualizata: 'forma actualizată', senat: 'forma Senatului', camera: 'forma Camerei', proiect: 'proiectul' };
 const shortForm = (key: string | null | undefined, updated: boolean) => (key ? (updated && key === 'initiator' ? 'forma inițială' : (SHORT_FORM[key] ?? key)) : null);
 const shortDay = (iso: string) => new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'short', timeZone: 'Europe/Bucharest' }).format(new Date(`${iso.slice(0, 10)}T12:00:00Z`));
@@ -171,9 +170,8 @@ export default function ScoreTrajectory({ analysis, versions = null, opinions: g
   const effects = m.kind === 'text' ? formEffects(versions, prev.form, nowForm) : null;
   const pair = m.kind === 'text' && m.all.some((r) => r === 'metoda' || r === 'model') ? sameMethodPair(versions, prev.form, nowForm) : null;
   const opinions = newOpinions(given, m.fromDate);
-  const prevChars = prev.textChars ?? (prev.form && prev.form === nowForm ? textChars(analysis) : null);
-  const noteBefore = [m.kind === 'text' ? shortForm(prev.form, updated) : null, readNote(prev.method, prevChars, m.all.includes('metoda'))].filter(Boolean).join(', ');
-  const noteNow = [m.kind === 'text' ? shortForm(nowForm, updated) : null, readNote(analysis.coverage?.method ?? 'first-14k', textChars(analysis), false)].filter(Boolean).join(', ');
+  const noteBefore = m.kind === 'text' ? shortForm(prev.form, updated) : null;
+  const noteNow = m.kind === 'text' ? shortForm(nowForm, updated) : null;
   const title = m.kind === 'text' ? 'Cum s-a schimbat scorul' : 'Scor recalculat';
   const history = (
     <a href="#istoric-scor" className={`inline-flex min-h-8 items-center text-sm ${linkCls}`}>
@@ -284,8 +282,6 @@ export function ScoreHistory({ analysis, versions = null }: { analysis: BillAnal
     riskLevel: analysis.consensus.riskLevel,
     date: analysis.updatedAt,
     form: analysis.coverage?.form ?? analysis.version ?? null,
-    method: analysis.coverage?.method ?? 'first-14k',
-    chars: textChars(analysis),
     agy: agyOf(analysis),
     scores: Object.fromEntries(MODEL_ORDER.map((k) => [k, analysis.council[k]?.status === 'ok' ? analysis.council[k].riskScore : null])),
   };
@@ -294,21 +290,12 @@ export function ScoreHistory({ analysis, versions = null }: { analysis: BillAnal
     riskLevel: h.riskLevel,
     date: h.analyzedAt,
     form: h.form,
-    method: h.method,
-    chars: h.textChars,
     agy: h.agyModel,
     scores: h.scores,
   }));
   const all = [current, ...past];
-  // Rândul k: cum a fost citit (lungimea textului o știm și din rândul de deasupra, dacă e aceeași formă) și ce s-a
-  // schimbat față de rândul de dedesubt (history[k].reasons privesc trecerea de la history[k] la rândul k).
-  const rows = all.map((r, k) => {
-    const newer = all[k - 1];
-    const len = r.chars ?? (newer && newer.form && newer.form === r.form ? newer.chars : null);
-    const read = readNote(r.method, len, Boolean(history[k - 1]?.reasons.includes('metoda')));
-    const shown = read;
-    return { ...r, read: shown, reasons: history[k]?.reasons ?? null };
-  });
+  // history[k].reasons privesc trecerea de la history[k] la rândul k.
+  const rows = all.map((r, k) => ({ ...r, reasons: history[k]?.reasons ?? null }));
   return (
     <div id="istoric-scor" className="mt-6 scroll-mt-20 border-t border-line pt-5">
       <h3 className="text-sm font-semibold text-ink">Istoricul scorului</h3>
@@ -327,7 +314,7 @@ export function ScoreHistory({ analysis, versions = null }: { analysis: BillAnal
             </p>
             <div className="min-w-0 text-sm leading-6 text-body">
               <p>
-                {[formName(r.form, updated), r.read, r.agy ? modelFullName('agy', r.agy) : null].filter(Boolean).join(' · ')}
+                {[formName(r.form, updated), r.agy ? modelFullName('agy', r.agy) : null].filter(Boolean).join(' · ')}
               </p>
               <p className="text-xs tabular-nums text-muted">{scores(r.scores)}</p>
               {r.reasons && (

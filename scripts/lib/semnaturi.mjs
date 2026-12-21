@@ -25,6 +25,24 @@ export const nameKey = (name) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
+/**
+ * Parlamentarii scriși în două feluri de cele două camere („Brian Cristian” și „Cristian Brian”, „Bolojan Ilie” și „Bolojan
+ * Ilie-Gavril”), după fișa oficială la care duc amândouă numele în data/mp-contacts.json: { slug: slug-ul paginii lui }.
+ * Pagina e a numelui de pe lista oficială. straja-mps.mjs îi scrie în data/mp-aliases.json, citit de src/lib/stats.ts.
+ */
+export function mpAliases(contacts) {
+  const bySource = new Map();
+  for (const [name, c] of Object.entries(contacts)) {
+    if (c.matched) bySource.set(c.source, [...(bySource.get(c.source) ?? []), { slug: nameKey(name), official: nameKey(c.officialName ?? '') }]);
+  }
+  const out = {};
+  for (const names of bySource.values()) {
+    const page = (names.find((n) => n.slug === n.official) ?? names[0]).slug;
+    for (const n of names) if (n.slug !== page) out[n.slug] = page;
+  }
+  return out;
+}
+
 /** Partidul, comparabil între fișe: „neafiliati” și „Neafiliați”, „SOS RO” și „SOS”. */
 export function partyKey(raw) {
   const p = nameKey(raw ?? '');

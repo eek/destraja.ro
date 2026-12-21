@@ -1,14 +1,9 @@
 #!/usr/bin/env node
 // Versiunea serverului actelor (design §2.3, pașii 0.6–0.7): construiește pachetul (server.mjs într-un singur fișier,
-// template.html și CSS-ul/fonturile din build-ul site-ului, datele de test, smoke.json, manifest.json), îl urcă pe
-// VM în contul acte-release prin destraja-jump și cere activarea (probă pe datele de test și pe cele active, apoi
-// comutarea). Rulat după `next build` (out/acte-shell.html trebuie să existe).
-//
-//   node acte-server/tools/release.mjs                # construiește, urcă, activează
-//   node acte-server/tools/release.mjs --no-push      # doar construiește (acte-server/.build/rel-<id>)
-//   node acte-server/tools/release.mjs --site-out out --id <id>
-//   node acte-server/tools/release.mjs --rollback | --status
-//   node acte-server/tools/release.mjs --no-og        # fără imaginile de previzualizare (fără bin/resvg)
+// template.html și CSS-ul/fonturile din build-ul site-ului, datele de test, smoke.json, manifest.json) și, doar cu
+// --publish, îl urcă pe VM în contul acte-release prin destraja-jump și cere activarea (probă pe datele de test și pe
+// cele active, apoi comutarea). Rulat după `next build` (out/acte-shell.html trebuie să existe). Opțiunile sunt în
+// tools/release-options.mjs; una necunoscută oprește scriptul înainte de orice efect.
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -16,6 +11,9 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { bundleServer } from './bundle.mjs';
+import { readOptions, USAGE } from './release-options.mjs';
+import { smokeChecks } from './smoke.mjs';
 import { buildTemplate } from './template.mjs';
 import { buildFixture } from './build-fixture.mjs';
 import { SCHEMA_SUPPORTED } from '../lib/data.mjs';
@@ -26,11 +24,18 @@ const REPO = path.resolve(ACTE, '..');
 const VM = 'acte-release@192.168.154.10';
 const SSH = ['-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes', '-o', 'IdentityAgent=none', '-o', 'ConnectTimeout=30', '-i', path.join(os.homedir(), '.ssh', 'acte_release'), '-J', 'destraja-jump'];
 
-const args = process.argv.slice(2);
-const opt = (k, d = null) => {
-  const i = args.indexOf(k);
-  return i >= 0 ? args[i + 1] : d;
-};
+const opts = (() => {
+  try {
+    return readOptions(process.argv.slice(2));
+  } catch (e) {
+    console.error(`${e.message}\n\n${USAGE}`);
+    process.exit(64);
+  }
+})();
+if (opts.help) {
+  console.log(USAGE);
+  process.exit(0);
+}
 
 function ssh(command) {
   const r = spawnSync('ssh', [...SSH, VM, command], { encoding: 'utf8', timeout: 15 * 60 * 1000 });
@@ -42,35 +47,24 @@ function ssh(command) {
   return { code: r.status, json, stdout: r.stdout, stderr: r.stderr };
 }
 
-if (args.includes('--status') || args.includes('--rollback')) {
-  const r = ssh(args.includes('--status') ? 'status' : 'rollback');
+if (opts.status || opts.rollback) {
+  const r = ssh(opts.status ? 'status' : 'rollback');
   console.log(JSON.stringify(r.json ?? { stdout: r.stdout, stderr: r.stderr }, null, 1));
   process.exit(r.code ?? 1);
 }
 
 const git = (...a) => execFileSync('git', ['-C', REPO, ...a], { encoding: 'utf8' }).trim();
 const commit = git('rev-parse', '--short=10', 'HEAD');
-const dirty = git('status', '--porcelain', '--', 'acte-server', 'src/app/acte-shell').length > 0;
+const dirty = git('status', '--porcelain', '--', 'acte-server', 'src/app/acte-shell', 'scripts/trimiteri/resolver.mjs', 'src/lib/citari.ts', 'src/lib/citari-text.ts').length > 0;
 const stamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 13).toLowerCase();
-const id = opt('--id', `${stamp}-${commit}${dirty ? '-dirty' : ''}`);
-const siteOut = path.resolve(opt('--site-out', path.join(REPO, 'out')));
+const id = opts.id ?? `${stamp}-${commit}${dirty ? '-dirty' : ''}`;
+const siteOut = path.resolve(opts['site-out'] ?? path.join(REPO, 'out'));
 const outDir = path.join(ACTE, '.build', `rel-${id}`);
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
 // 1. Codul, într-un singur fișier (fără dependențe npm la rulare).
-const esbuild = await import('esbuild');
-await esbuild.build({
-  entryPoints: [path.join(ACTE, 'server.mjs')],
-  bundle: true,
-  platform: 'node',
-  format: 'esm',
-  target: 'node24',
-  outfile: path.join(outDir, 'server.mjs'),
-  legalComments: 'none',
-  banner: { js: `// acte-server ${id} (${commit}), construit de acte-server/tools/release.mjs` },
-  logLevel: 'warning',
-});
+await bundleServer(path.join(outDir, 'server.mjs'));
 
 // 2. Șablonul și fișierele statice.
 const tpl = buildTemplate(siteOut, outDir);
@@ -131,7 +125,7 @@ async function resvgBinary() {
   }
   return bin;
 }
-const resvg = args.includes('--no-og') ? null : await resvgBinary();
+const resvg = opts['no-og'] ? null : await resvgBinary();
 if (resvg) {
   fs.mkdirSync(path.join(outDir, 'bin'), { recursive: true });
   fs.copyFileSync(resvg, path.join(outDir, 'bin', 'resvg'));
@@ -143,31 +137,7 @@ if (resvg) {
 }
 
 // 4. Ce cere proba: adrese pe datele de test (cu text așteptat) și pe datele active (doar starea).
-const smoke = {
-  fixture: [
-    { path: '/', contains: ['Actele din Monitorul Oficial', '/acte/_static/'] },
-    // Cu prefixul, cum cere Worker-ul site-ului (destraja.ro/acte): adresa canonică și legăturile poartă /acte.
-    { path: '/acte/lege-95-2006', contains: ['<link rel="canonical" href="https://destraja.ro/acte/lege-95-2006">'] },
-    { path: '/acte/', status: [301] },
-    { path: '/lege-95-2006', contains: ['Legea nr. 95/2006', 'application/ld+json', 'Copie informativă'] },
-    { path: '/lege-1-2011', contains: ['Abrogat'] },
-    { path: '/codul-fiscal', status: [301] },
-    { path: '/cauta?q=oug+109%2F2024', contains: ['oug-109-2024'] },
-    { path: '/api/acte/lege-95-2006', contains: ['"act_id":"lege-95-2006"'] },
-    { path: '/nu-exista-1', status: [404] },
-    // Cu resvg în versiune, imaginea trebuie să se deseneze pe VM (altfel ar trimite spre imaginea de rezervă, 302).
-    ...(resvg ? [{ path: '/lege-95-2006/imagine.png', status: [200], contains: ['PNG'] }, { path: '/lege-95-2006', contains: ['/lege-95-2006/imagine.png?v='] }] : []),
-  ],
-  live: [
-    { path: '/', status: [200] },
-    { path: '/api/sanatate', contains: ['"ok":true'] },
-    { path: '/acte/api/sanatate', contains: ['"ok":true'] },
-    { path: '/lege-95-2006', status: [200] },
-    { path: '/codul-fiscal', status: [200, 301] },
-    { path: '/cauta?q=legea+95%2F2006', status: [200] },
-    { path: '/api/cauta?q=codul+fiscal', status: [200] },
-  ],
-};
+const smoke = smokeChecks({ og: !!resvg });
 fs.writeFileSync(path.join(outDir, 'smoke.json'), `${JSON.stringify(smoke, null, 1)}\n`);
 
 // 5. Manifestul: fiecare fișier cu dimensiune și sha256.
@@ -191,14 +161,14 @@ const manifest = {
   dirty,
   built_at: new Date().toISOString(),
   // --data-schema 2-2: doar pentru repetiția unei versiuni incompatibile (activarea trebuie s-o refuze).
-  data_schema: opt('--data-schema') ? { min: Number(opt('--data-schema').split('-')[0]), max: Number(opt('--data-schema').split('-')[1]) } : SCHEMA_SUPPORTED,
+  data_schema: opts['data-schema'] ? { min: Number(opts['data-schema'].split('-')[0]), max: Number(opts['data-schema'].split('-')[1]) } : SCHEMA_SUPPORTED,
   node: '24',
-  sitemap_kinds: ['lege', 'oug', 'og', 'cod', 'decret-lege'],
-  // Până la porțile de lansare (0.9): noindex peste tot, sitemap gol. --launch îl pornește.
-  launched: args.includes('--launch'),
+  sitemap_kinds: ['lege', 'oug', 'og', 'cod', 'decret-lege', 'constitutie'],
+  // Fără --launch: noindex peste tot, sitemap gol. La --publish trebuie spus unul dintre --launch și --unlaunch.
+  launched: opts.launch,
   // Formularele de raportare apar doar cu cheia reală (cea de test, 1x0000…, e doar pentru dezvoltare).
   // --reports: doar după ce /api/report/act (worker/act-report.ts) și migrația 0008 sunt publicate pe destraja.ro.
-  turnstile_sitekey: args.includes('--reports') && sitekey && !sitekey.startsWith('1x0000') ? sitekey : null,
+  turnstile_sitekey: opts.reports && sitekey && !sitekey.startsWith('1x0000') ? sitekey : null,
   files,
 };
 fs.writeFileSync(path.join(outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 1)}\n`);
@@ -213,13 +183,13 @@ const last = (() => {
     return null;
   }
 })();
-if (args.includes('--if-changed') && last?.digest === digest) {
+if (opts['if-changed'] && last?.digest === digest) {
   console.log(`[release] nimic nou față de ${last.id}; nu urc`);
   fs.rmSync(outDir, { recursive: true, force: true });
   process.exit(0);
 }
 console.log(`[release] ${id}: ${Object.keys(files).length} fișiere, ${(total / 1024).toFixed(0)} KB (șablon ${tpl.bytes} B, ${tpl.assets.length} fișiere statice) în ${path.relative(REPO, outDir)}`);
-if (args.includes('--no-push')) process.exit(0);
+if (!opts.publish) process.exit(0);
 
 // 6. Urcarea și activarea.
 const rs = spawnSync('rsync', ['-rt', '--partial', '--chmod=F444,D755', '-e', `ssh ${SSH.map((a) => (a.includes(' ') ? `'${a}'` : a)).join(' ')}`, `${outDir}/`, `${VM}:rel-${id}/`], { stdio: 'inherit', timeout: 10 * 60 * 1000 });

@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { BASELINE_METHOD, baselinePrompt, textHashOf } from './baseline.mjs';
 import {
   BALANCE_REVISION,
@@ -23,7 +22,6 @@ import {
   queue,
   staleForSlug,
   textNameOf,
-  withOrdinance,
 } from './fresh.mjs';
 
 // Un depozit mic, într-un dosar temporar: textele, baza, analizele și rezultatele derivate ale câtorva proiecte.
@@ -38,9 +36,9 @@ function repo() {
 }
 
 const TEXT = 'Art. I. — Legea nr. 1/2020 se modifică după cum urmează: '.repeat(10);
-const baselineOf = (slug, form, text, reason = 'nu e pe portal') => ({
-  billId: slug, slug, form, textFile: 'x', textHash: textHashOf(text), method: BASELINE_METHOD, fetchedAt: '2026-11-20T00:00:00Z',
-  acts: [{ reference: 'Legea nr. 1/2020', status: 'missing', reason, articles: [] }],
+const baselineOf = (slug, form, text, article = 'Se aplică până la data de 31 decembrie 2026.', notes = [], fetchedAt = '2026-11-20T00:00:00Z') => ({
+  billId: slug, slug, form, textFile: 'x', textHash: textHashOf(text), method: BASELINE_METHOD, fetchedAt,
+  acts: [{ reference: 'Legea nr. 1/2020', tipAct: 'LEGE', numar: '1', an: '2020', status: 'found', url: 'https://x', fetchedAt, articles: [{ num: '5', label: 'Articolul 5', status: 'found', text: article, notes, instructions: ['Articolul 5 se modifică'] }] }],
 });
 const keyOf = (b) => baselinePrompt(b, '/x.json').meta.key;
 const council = (score, findings = ['ceva']) =>
@@ -61,8 +59,8 @@ test('analiza principală: la zi, apoi text schimbat, apoi legea în vigoare sch
   r.put('data/analyses/plx-1-2026.json', analysis({ slug: 'plx-1-2026', key: keyOf(bl) }));
   assert.deepEqual(staleForSlug(r.inp(), 'plx-1-2026').analysis, []);
 
-  // Legea modificată s-a schimbat pe portal: alt conținut al bazei, altă cheie.
-  r.put('data/baseline/plx-1-2026.json', baselineOf('plx-1-2026', 'camera', TEXT, 'alt motiv'));
+  // Legea modificată s-a schimbat pe portal: alt text al articolului atins, altă cheie.
+  r.put('data/baseline/plx-1-2026.json', baselineOf('plx-1-2026', 'camera', TEXT, 'Se aplică până la data de 31 decembrie 2030.'));
   assert.deepEqual(staleForSlug(r.inp(), 'plx-1-2026').analysis, ['legea-în-vigoare']);
 
   // Textul recitit (altă amprentă): baza veche nu mai e a lui, deci doar textul e motivul.
@@ -134,30 +132,21 @@ test('comparația: la zi cu aceleași texte și constatări; învechită când s
   assert.deepEqual(staleForSlug(r.inp(), slug).versions.sort(), ['metoda', 'scoruri']);
 });
 
-test('„ce e bine și ce strică”: schema 1 fără legea în vigoare, schema 2 după inputHash, basis câmp cu câmp', () => {
+test('„ce e bine și ce strică”: se compară cu basis câmp cu câmp; fără el, e învechită', () => {
   const r = repo();
   const slug = 'b600-2026';
   r.put(`data/texts/${slug}/forma_initiatorului.txt`, TEXT);
   r.put(`data/analyses/${slug}.json`, analysis({ slug, form: 'initiator', version: undefined, key: 'no-acts', score: 4 }));
-  r.put(`data/analyses/balance/${slug}.json`, { slug, schema: 1, riskScore: 4, inputHash: 'x' });
-  assert.deepEqual(staleForSlug(r.inp(), slug).balance, ['metoda']);
-
-  // Ca straja-balance (schema 2): sha256(text, scor, cheia bazei sau „no-acts”/„missing”, schema).
-  const b = balanceInputs(r.inp(), slug);
-  assert.equal(b.baseline, 'missing');
-  const hash = crypto.createHash('sha256').update(`${withOrdinance(TEXT, '')}\n4\nmissing\n${BALANCE_SCHEMA}`).digest('hex').slice(0, 12);
-  r.put(`data/analyses/balance/${slug}.json`, { slug, schema: 2, riskScore: 4, inputHash: hash, baseline: 'missing' });
-  assert.deepEqual(staleForSlug(r.inp(), slug).balance, []);
-
-  // Scorul analizei s-a schimbat după reanaliză.
-  r.put(`data/analyses/${slug}.json`, analysis({ slug, form: 'initiator', version: undefined, key: 'no-acts', score: 6 }));
-  assert.deepEqual(staleForSlug(r.inp(), slug).balance, ['scor']);
-
-  // Cu basis (cum ar trebui să scrie de acum straja-balance): la zi, apoi legea în vigoare apare.
+  r.put(`data/analyses/balance/${slug}.json`, { slug, schema: 1, riskScore: 4 });
+  assert.deepEqual(staleForSlug(r.inp(), slug).balance, ['fără-amprentă']);
   r.put(`data/analyses/balance/${slug}.json`, { slug, schema: 2, basis: balanceBasis(balanceInputs(r.inp(), slug)) });
   assert.deepEqual(staleForSlug(r.inp(), slug).balance, []);
+
+  // Legea în vigoare apare, apoi se schimbă și scorul analizei.
   r.put(`data/baseline/${slug}.json`, baselineOf(slug, 'initiator', TEXT));
   assert.deepEqual(staleForSlug(r.inp(), slug).balance, ['legea-în-vigoare']);
+  r.put(`data/analyses/${slug}.json`, analysis({ slug, form: 'initiator', version: undefined, key: 'no-acts', score: 6 }));
+  assert.deepEqual(staleForSlug(r.inp(), slug).balance, ['legea-în-vigoare', 'scor']);
 });
 
 test('„ce e bine și ce strică”: o listă la zi din revizia veche a promptului nu e învechită, dar intră la coadă după cele învechite', () => {
@@ -210,17 +199,54 @@ test('memoriul .docx: fără amprentă e învechit; cu amprenta analizei de acum
   assert.deepEqual(staleForSlug(r.inp(), slug).docx, ['analiza']);
 });
 
-test('coada: întâi cele învechite, apoi cele lipsă, fiecare cu cele mai riscante întâi', () => {
+test('coada: întâi ce lipsește la proiectele în consultare, după termen; apoi ce lipsește și ce e învechit, după risc', () => {
+  // 21 decembrie 2026: 47 din 68 de proiecte în consultare la Senat (B731/2026, risc 7,5) nu aveau listă, fiindcă toate
+  // locurile zilei mergeau la liste socotite învechite.
   const r = repo();
-  for (const [slug, score, balance] of [['plx-6-2026', 2, true], ['plx-7-2026', 8, true], ['plx-8-2026', 9, false], ['plx-9-2026', 5, true]]) {
-    r.put(`data/texts/${slug}/forma_camera.txt`, TEXT);
-    r.put(`data/analyses/${slug}.json`, analysis({ slug, key: 'no-acts', score }));
-    if (balance) r.put(`data/analyses/balance/${slug}.json`, { slug, schema: 1 });
-  }
-  const report = freshness('balance', r.inp());
-  assert.deepEqual(report.stale.map((s) => s.slug), ['plx-7-2026', 'plx-9-2026', 'plx-6-2026']);
-  assert.deepEqual(report.missing.map((s) => s.slug), ['plx-8-2026']);
-  assert.deepEqual(queue('balance', 3, r.inp()), ['plx-7-2026', 'plx-9-2026', 'plx-6-2026']);
+  const day = (n) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+  const mk = (slug, form, score, { until, list } = {}) => {
+    r.put(`data/texts/${slug}/forma_${form === 'camera' ? 'camera' : 'initiatorului'}.txt`, TEXT);
+    r.put(`data/analyses/${slug}.json`, analysis({ slug, form, version: form === 'camera' ? form : undefined, key: 'no-acts', score }));
+    if (list) r.put(`data/analyses/balance/${slug}.json`, { slug, schema: 1 });
+    return { slug, stage: 'în lucru, la comisiile permanente ale Senatului', consultationDeadline: (until ?? '2026-01-01').split('-').reverse().join('-') };
+  };
+  const bills = [mk('b711-2026', 'initiator', 6.7, { until: day(9) }), mk('b731-2026', 'initiator', 7.5, { until: day(20) }), mk('b500-2026', 'initiator', 3)];
+  r.put('data/senat-bills.json', bills);
+  mk('plx-6-2026', 'camera', 2, { list: true });
+  mk('plx-7-2026', 'camera', 8, { list: true });
+  mk('plx-8-2026', 'camera', 9);
+  r.put('data/cdep/proiecte/plx-6-2026.json', { fisa: { comisii: { termenAmendamente: day(3) } } });
+  // Un proiect devenit lege nu mai cere o listă nouă.
+  mk('plx-9-2026', 'camera', 9.5);
+  r.put('data/cdep/index.json', { proiecte: [{ slug: 'plx-9-2026', stadiu: 'Lege 48/2026' }, { slug: 'plx-8-2026', stadiu: 'la comisii' }] });
+  assert.deepEqual(queue('balance', Infinity, r.inp()), ['b711-2026', 'b731-2026', 'plx-8-2026', 'b500-2026', 'plx-6-2026', 'plx-7-2026']);
+  assert.deepEqual(freshness('balance', r.inp()).missing.filter((x) => x.until).map((x) => x.slug), ['b711-2026', 'b731-2026']);
+});
+
+test('un proiect devenit lege nu e învechit când legea de pe portal îl cuprinde deja (B604/2026, Legea nr. 224/2026)', () => {
+  const r = repo();
+  const slug = 'b604-2026';
+  const before = baselineOf(slug, 'initiator', TEXT, 'Administratorului public îi sunt aplicabile dispozițiile art. 76.');
+  r.put(`data/texts/${slug}/forma_initiatorului.txt`, TEXT);
+  r.put(`data/analyses/${slug}.json`, analysis({ slug, form: 'initiator', version: undefined, key: keyOf(before), score: 7.7 }));
+  r.put(`data/baseline/${slug}.json`, baselineOf(slug, 'initiator', TEXT, 'Articolul 93^1 Abrogat.'));
+  r.put('data/senat-bills.json', [{ slug, stage: 'trimis la promulgare' }]);
+  assert.deepEqual(staleForSlug(r.inp(), slug).analysis, ['legea-în-vigoare']);
+  r.put('data/senat-bills.json', [{ slug, stage: 'A devenit Legea nr.224/11.12.2026 publicatã în M.O. nr.1018/11.12.2026' }]);
+  assert.deepEqual(staleForSlug(r.inp(), slug).analysis, []);
+  assert.deepEqual(freshness('analysis', r.inp()).stale, []);
+});
+
+test('o analiză făcută fără lege are alt motiv decât una cu legea schimbată', () => {
+  const r = repo();
+  const slug = 'plx-10-2026';
+  r.put(`data/texts/${slug}/forma_camera.txt`, TEXT);
+  r.put(`data/baseline/${slug}.json`, baselineOf(slug, 'camera', TEXT));
+  r.put(`data/analyses/${slug}.json`, { ...analysis({ slug }), baseline: { included: false, reason: 'legislatie.just.ro nu a răspuns: fetch failed' } });
+  assert.deepEqual(staleForSlug(r.inp(), slug).analysis, ['fără-lege']);
+  // Textul nu modifică niciun act: reanaliza ar primi același prompt.
+  r.put(`data/baseline/${slug}.json`, { ...baselineOf(slug, 'camera', TEXT), acts: [] });
+  assert.deepEqual(staleForSlug(r.inp(), slug).analysis, []);
 });
 
 test('la Senat, forma inițială din dosarul formelor e textul inițial, nu cel actualizat', () => {

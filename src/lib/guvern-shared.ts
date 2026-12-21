@@ -1,6 +1,20 @@
 // Ce folosesc și paginile, și componentele din browser (/guvern, prima pagină, /termene): tipurile rândurilor și
 // formatul titlurilor, fără citiri de pe disc (acelea stau în src/lib/guvern.ts).
+import { formatDateRo } from './format';
 import type { RiskLevel } from './types';
+
+/** Actul care a ieșit din proiect și a apărut în Monitorul Oficial (scripts/lib/guvern-publicat.mjs). */
+export interface PublishedAct {
+  /** Pagina din biblioteca actelor: /acte/<slug>. */
+  slug: string;
+  /** Cum îl scrie Monitorul: „54”, „1.068”. */
+  numar: string;
+  an: number;
+  /** Ziua adoptării sau a semnării (YYYY-MM-DD). */
+  data: string;
+  emitent: string;
+  mo: { numar: number; bis: boolean; data: string };
+}
 
 /** Un rând din liste: proiectul, cu titlul pe înțeles și riscul, dacă are analiză. */
 export interface GuvernRow {
@@ -11,6 +25,7 @@ export interface GuvernRow {
   publicat: string;
   termen: string;
   deschis: boolean;
+  act: PublishedAct | null;
   risk: { level: RiskLevel; score: number; plainTitle: string } | null;
 }
 
@@ -23,6 +38,28 @@ const TIP: Record<string, string> = {
 };
 /** Tipul actului, pe înțeles: „Ordonanță de urgență”, „Hotărâre a Guvernului”… */
 export const tipLabel = (tip: string) => TIP[tip] ?? 'Act normativ';
+
+/** „OUG nr. 54/2026”, „HG nr. 1.068/2026”, „Ordinul nr. 700/2026 al Ministerului Sănătății”. */
+export function actName(a: PublishedAct) {
+  const kind = a.slug.split('-')[0];
+  const label = { oug: 'OUG', og: 'OG', hg: 'HG', lege: 'Legea' }[kind] ?? 'Ordinul';
+  return `${label} nr. ${a.numar}/${a.an}${label === 'Ordinul' ? ` al ${a.emitent.replace(/^Ministerul/, 'Ministerului')}` : ''}`;
+}
+/** „Monitorul Oficial nr. 1030 din 16 decembrie 2026” */
+export const gazette = (a: PublishedAct) => `Monitorul Oficial nr. ${a.mo.numar}${a.mo.bis ? ' bis' : ''} din ${formatDateRo(a.mo.data)}`;
+
+/**
+ * Proiectele pe grupuri, la ziua `today`: în consultare (de la termenul cel mai apropiat), publicate în Monitorul Oficial
+ * (cele mai noi întâi, oricare le-ar fi fost termenul) și cu consultarea încheiată. Aceeași împărțire la build și în browser.
+ */
+export function groupRows(rows: GuvernRow[], today: string) {
+  const waiting = rows.filter((r) => !r.act);
+  return {
+    open: waiting.filter((r) => r.termen >= today).sort((a, b) => a.termen.localeCompare(b.termen) || a.slug.localeCompare(b.slug)),
+    published: rows.filter((r) => r.act).sort((a, b) => b.act!.mo.data.localeCompare(a.act!.mo.data) || a.slug.localeCompare(b.slug)),
+    closed: waiting.filter((r) => r.termen < today).sort((a, b) => b.termen.localeCompare(a.termen) || a.slug.localeCompare(b.slug)),
+  };
+}
 
 /**
  * Titlul oficial, curățat pentru afișare: fără „Proiect” în față (MF: „Proiect OUG privind…”, „Proiect Hotărâre…”) și

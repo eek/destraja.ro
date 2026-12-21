@@ -7,6 +7,7 @@ import { dayDiff } from '@/lib/cdep-text';
 import { trackAttrs } from '@/lib/analytics';
 import OpenUntil from '@/components/camera/OpenUntil';
 import LiveDeadline from '@/components/bills/LiveDeadline';
+import CopyOnBand from './CopyOnBand';
 
 const mailto = (to: string, subject: string, body: string) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 const host = (url: string) => new URL(url).host.replace(/^www\./, '');
@@ -18,7 +19,7 @@ const bandBtn =
 /**
  * Consultarea publică de la minister: până când și unde trimiți propuneri (e-mailul ministerului, cu titlul proiectului
  * ca subiect), pagina proiectului și, dacă există analiza, o propunere a modelelor de la care poți porni. După termen,
- * o notă scurtă; între build-uri, browserul trece singur la ea (OpenUntil).
+ * o notă scurtă; între build-uri, browserul trece singur la ea (OpenUntil). Un proiect publicat nu ajunge aici (GuvernPublicat).
  */
 export default function GuvernConsultation({ p, proposal, builtOn }: { p: GuvernProject; proposal: SenatFormKit | null; builtOn: string }) {
   const days = dayDiff(p.termen, builtOn);
@@ -79,6 +80,7 @@ export default function GuvernConsultation({ p, proposal, builtOn }: { p: Guvern
             <span className="sr-only">(se deschide într-o filă nouă)</span>
           </a>
         )}
+        {p.email && <CopyOnBand text={p.email} label="Copiază adresa" billId={p.slug} target="minister" />}
         <span className="text-sm text-on-band [&_*]:text-on-band">
           <LiveDeadline deadline={roDeadline(p.termen)} days={days} withDate={false} />
         </span>
@@ -104,19 +106,23 @@ export default function GuvernConsultation({ p, proposal, builtOn }: { p: Guvern
           <summary className="cursor-pointer text-[15px] font-semibold text-on-band">O propunere de la care poți porni</summary>
           <p className="mt-2 text-sm leading-6 text-on-band-muted">Scrisă de modelele care au citit proiectul. Citește-o și schimb-o cum crezi: pleacă în numele tău.</p>
           <p className="mt-3 max-w-[78ch] whitespace-pre-line text-[14.5px] leading-6 text-on-band">{draft}</p>
-          <a
-            href={mailto(p.email, subject, `${intro}${draft}${outro}`)}
-            {...trackAttrs('bill_action_email', { bill_id: p.slug, target: 'minister_draft' })}
-            className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-on-band underline underline-offset-4 hover:decoration-2"
-          >
-            <Mail className="h-4 w-4" aria-hidden />
-            Scrie e-mailul pornind de la ea
-          </a>
+          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a
+              href={mailto(p.email, subject, `${intro}${draft}${outro}`)}
+              {...trackAttrs('bill_action_email', { bill_id: p.slug, target: 'minister_draft' })}
+              className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-on-band underline underline-offset-4 hover:decoration-2"
+            >
+              <Mail className="h-4 w-4" aria-hidden />
+              Scrie e-mailul pornind de la ea
+            </a>
+            <CopyOnBand text={`${subject}\n\n${intro}${draft}${outro}`} label="Copiază textul" billId={p.slug} target="minister_draft" />
+          </div>
         </details>
       )}
       <p className="mt-4 text-xs leading-5 text-on-band-muted">
-        {p.termenEstimat ? 'Pagina ministerului nu spune termenul; am socotit minimul legal de 10 zile de la publicare.' : `Termenul, de pe pagina ministerului: „${p.termenRegula}”`} Ce
-        trimiți ajunge la minister, nu la noi.
+        {p.termenEstimat ? 'Pagina ministerului nu spune termenul; am socotit minimul legal de 10 zile de la publicare.' : `Termenul, de pe pagina ministerului: „${p.termenRegula}”`}
+        {p.termenPrudent && ' Nu spune dacă numără și ziua publicării, așa că am luat ziua mai apropiată, ca propunerea ta să nu ajungă prea târziu.'} Ce trimiți ajunge la
+        minister, nu la noi.
       </p>
     </section>
   );

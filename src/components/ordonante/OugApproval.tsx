@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import type { OugApproval, OugApprovalRoute, OugApprovalSenat } from '@/lib/ordonante';
-import { agendaLine } from '@/lib/ordonante';
+import { todayISO } from '@/lib/format';
+import OugAgenda from './OugAgenda';
 
-// Unde e legea de aprobare a unei ordonanțe: la Cameră (număr PL-x, ca până acum), la Senat (stadiul de pe senat.ro și
-// ședințele în care e programată), pe traseu (votul primei camere, apoi stadiul de la cealaltă) sau negăsită încă.
-// Același text pe rândul din listă, în rândul cu datele de pe pagina ordonanței și în „Textul și documentele”.
+// Unde e legea de aprobare a unei ordonanțe: la Cameră (număr PL-x), la Senat (stadiul de pe senat.ro și ședințele în care
+// e programată), pe traseu (votul primei camere, apoi stadiul de la cealaltă), respinsă printr-o lege sau negăsită încă.
+// Pe rândul din listă (ApprovalInline) și în rândul cu datele de pe pagina ordonanței (ApprovalBlock).
 
 const linkInline = 'font-semibold text-body underline decoration-line-strong underline-offset-2 hover:text-ink';
 const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -60,6 +61,22 @@ function RouteText({ r, cls = linkInline }: { r: OugApprovalRoute; cls?: string 
 /** Pe rândul din listă: „Legea de aprobare: L640/2026, la comisiile Senatului · termenul… · pe ordinea de zi…”. */
 export function ApprovalInline({ a }: { a: OugApproval | null }) {
   if (!a) return <>Legea de aprobare: nu am găsit-o încă la Senat sau la Cameră</>;
+  if (a.where === 'respinsa') {
+    return (
+      <>
+        {approvalHeading(a)}:{' '}
+        <a href={`/acte/${a.law.slug}`} className={linkInline}>
+          {a.law.cite}
+        </a>
+        {a.bill && (
+          <>
+            {' '}
+            (proiectul <Bill {...a.bill} />)
+          </>
+        )}
+      </>
+    );
+  }
   if (a.where === 'camera') {
     return (
       <>
@@ -72,7 +89,7 @@ export function ApprovalInline({ a }: { a: OugApproval | null }) {
       <>
         {approvalHeading(a)}: <RouteText r={a} />
         {a.now.note && <> · {a.now.note}</>}
-        {a.now.agenda.length > 0 && <> · pe ordinea de zi {agendaLine(a.now.agenda)}</>}
+        <OugAgenda hits={a.now.agenda} builtOn={todayISO()} />
       </>
     );
   }
@@ -80,7 +97,7 @@ export function ApprovalInline({ a }: { a: OugApproval | null }) {
     <>
       {approvalHeading(a)}: <Bill numar={a.numar} href={null} url={a.url} />, <SenatLabel a={a} lower />
       {a.note && <> · {a.note}</>}
-      {a.agenda.length > 0 && <> · pe ordinea de zi {agendaLine(a.agenda)}</>}
+      <OugAgenda hits={a.agenda} builtOn={todayISO()} />
     </>
   );
 }
@@ -90,6 +107,20 @@ export function ApprovalBlock({ a }: { a: OugApproval | null }) {
   const lawCls = 'underline decoration-line-strong underline-offset-4 hover:text-link';
   const small = 'underline decoration-line-strong underline-offset-2 hover:text-ink';
   if (!a) return <>Nu am găsit-o încă la Senat sau la Cameră</>;
+  if (a.where === 'respinsa') {
+    return (
+      <>
+        <a href={`/acte/${a.law.slug}`} className={lawCls}>
+          {a.law.cite}
+        </a>
+        {a.bill && (
+          <span className="mt-0.5 block text-xs font-normal text-muted">
+            proiectul <Bill {...a.bill} className={small} />
+          </span>
+        )}
+      </>
+    );
+  }
   if (a.where === 'camera') {
     return (
       <>
@@ -111,7 +142,7 @@ export function ApprovalBlock({ a }: { a: OugApproval | null }) {
         <span className="mt-0.5 block text-xs font-normal text-muted">
           Înainte: {lcFirst(a.before.text)} (<Bill {...a.before} className={small} />)
         </span>
-        {a.now.agenda.length > 0 && <span className="mt-1 block text-xs font-normal leading-5 text-body">Pe ordinea de zi {agendaLine(a.now.agenda)}</span>}
+        <OugAgenda hits={a.now.agenda} builtOn={todayISO()} block />
       </>
     );
   }
@@ -122,45 +153,7 @@ export function ApprovalBlock({ a }: { a: OugApproval | null }) {
         <Bill numar={a.numar} href={null} url={a.url} className={small} /> pe senat.ro
         {a.note && <>; {a.note}</>}
       </span>
-      {a.agenda.length > 0 && <span className="mt-1 block text-xs font-normal leading-5 text-body">Pe ordinea de zi {agendaLine(a.agenda)}</span>}
-    </>
-  );
-}
-
-/** În „Textul și documentele”: o frază întreagă despre legea de aprobare. */
-export function ApprovalSentence({ a }: { a: OugApproval | null }) {
-  const cls = 'font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2';
-  const tail = ' Parlamentul poate aproba ordonanța așa cum e, o poate modifica sau o poate respinge.';
-  if (!a) return <>Legea de aprobare: nu am găsit-o încă la Senat sau la Cameră. O căutăm în fiecare zi în listele lor.</>;
-  if (a.where === 'camera') {
-    return (
-      <>
-        {approvalHeading(a)},{' '}
-        <Bill numar={a.numar} href={a.href} url={a.url} className={cls}>
-          {a.href ? a.numar : `${a.numar} pe cdep.ro`}
-        </Bill>
-        : {a.stadiu}.{tail}
-      </>
-    );
-  }
-  if (a.where === 'traseu') {
-    return (
-      <>
-        {approvalHeading(a)}: <RouteText r={a} cls={cls} />
-        {a.now.note && <>; {a.now.note}</>}.{a.now.agenda.length > 0 && <> Pe ordinea de zi {agendaLine(a.now.agenda)}.</>}
-        {tail}
-      </>
-    );
-  }
-  return (
-    <>
-      {approvalHeading(a)},{' '}
-      <Bill numar={a.numar} href={null} url={a.url} className={cls}>
-        {a.numar} pe senat.ro
-      </Bill>
-      : <SenatLabel a={a} lower lawCls={cls} />
-      {a.note && <>; {a.note}</>}.{a.agenda.length > 0 && <> Pe ordinea de zi {agendaLine(a.agenda)}.</>}
-      {tail}
+      <OugAgenda hits={a.agenda} builtOn={todayISO()} block />
     </>
   );
 }

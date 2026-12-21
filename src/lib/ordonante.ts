@@ -11,6 +11,8 @@ import type { BillAnalysis, RiskLevel } from './types';
 import { getCdepIndex, getCdepSlugs } from './cdep';
 import { isStale, staleness } from './fresh';
 import { agendaToday, billKey } from './agenda';
+import { todayISO } from './format';
+import type { SenateAgendaHit } from './ordonante-shared';
 
 const DIR = path.join(process.cwd(), 'data', 'ordonante');
 const ANALYSES_DIR = path.join(process.cwd(), 'data', 'analyses');
@@ -25,6 +27,8 @@ export interface OugItem {
   mo: { number: number; bis: boolean; date: string } | null;
   inForce: string | null;
   portalId: number | null;
+  /** Slug-ul din biblioteca actelor, când nu e cel de aici („oug-7-2024-278935”). */
+  acte?: string;
   /** Văzută doar pe prima pagină a Monitorului Oficial, încă neindexată de portal. */
   provisional?: string;
   nf?: string;
@@ -76,15 +80,6 @@ export interface OugApprovalCamera {
   url: string;
 }
 
-/** O ședință viitoare (sau de azi) a Senatului în care e programată legea de aprobare. */
-export interface SenateAgendaHit {
-  zi: string;
-  ora: string | null;
-  /** Numele comisiei sau „Plenul Senatului”. */
-  comisie: string;
-  url: string | null;
-}
-
 /** Legea de aprobare cât e (sau a fost) la Senat și n-are încă număr la Cameră. */
 export interface OugApprovalSenat {
   where: 'senat';
@@ -124,7 +119,15 @@ export interface OugApprovalRoute {
   };
 }
 
-export type OugApproval = OugApprovalCamera | OugApprovalSenat | OugApprovalRoute;
+/** Ordonanța a fost respinsă printr-o lege: legea și, dacă îl știm, proiectul ei. */
+export interface OugApprovalRespinsa {
+  where: 'respinsa';
+  kind: 'respingere';
+  law: { slug: string; cite: string };
+  bill: { numar: string; href: string | null; url: string | null } | null;
+}
+
+export type OugApproval = OugApprovalCamera | OugApprovalSenat | OugApprovalRoute | OugApprovalRespinsa;
 
 export interface OugRow extends OugItem {
   state: OugState | null;
@@ -201,17 +204,26 @@ const senatSheet = (numar: string) => {
   return m ? `https://www.senat.ro/legis/lista.aspx?nr_cls=${m[1]}&an_cls=${m[2]}` : 'https://www.senat.ro/Legis/Lista.aspx';
 };
 
+/** Până când știm că lista e întreagă și dacă ultima verificare la portal a eșuat (data/ordonante/detectare.json). */
+export async function getOugCheck(): Promise<{ failed: boolean; until: string | null }> {
+  const [d, states] = await Promise.all([readJson<{ lastCheck: string | null; checks: { portalError?: string }[] }>(path.join(DIR, 'detectare.json')), getOugStates()]);
+  const portal = d?.lastCheck ? todayISO(new Date(d.lastCheck)) : null;
+  // Când portalul nu răspunde, lista vine din biblioteca actelor, cu datele până în ziua ei.
+  const until = [portal, states.dataDate].filter((x): x is string => Boolean(x)).sort().at(-1) ?? null;
+  return { failed: Boolean(d?.checks.at(-1)?.portalError), until };
+}
+
 let approvalsCache: Promise<Map<string, OugApproval>> | null = null;
 /**
  * Legea de aprobare (sau de respingere) a fiecărei ordonanțe, acolo unde e acum (scripts/lib/oug-senat.mjs,
  * approvalRoute): la Cameră, dacă are număr PL-x și Camera n-a terminat cu ea; la Senat, cu stadiul lui și ședințele în
  * care e programată; sau pe traseu, cu votul primei camere înainte. Fără niciuna, ordonanța lipsește din hartă: pagina
- * spune că n-am găsit-o încă.
+ * spune că n-am găsit-o încă. La o ordonanță respinsă, legea care o respinge, oricum s-ar fi numit proiectul.
  */
 export function getOugApprovals(): Promise<Map<string, OugApproval>> {
   approvalsCache ??= (async () => {
     const today = agendaToday();
-    const [index, pages, senat, agenda] = await Promise.all([getCdepIndex(), getCdepSlugs(), readJson<SenatFile>(path.join(DIR, 'senat.json')), senateAgenda(today)]);
+    const [index, pages, senat, agenda, states] = await Promise.all([getCdepIndex(), getCdepSlugs(), readJson<SenatFile>(path.join(DIR, 'senat.json')), senateAgenda(today), getOugStates()]);
     const withPage = new Set(pages);
     const chamber = new Map<string, OugApprovalCamera & { stadiuData?: string }>();
     for (const row of index?.proiecte ?? []) {
@@ -268,27 +280,16 @@ export function getOugApprovals(): Promise<Map<string, OugApproval>> {
         });
       }
     }
+    for (const [slug, s] of Object.entries(states.items)) {
+      if (s.value !== 'respins' || !s.by) continue;
+      const c = chamber.get(slug);
+      const it = senat?.items[slug];
+      const bill = c ? { numar: c.numar, href: c.href, url: c.url } : it ? { numar: it.numar, href: null, url: senatSheet(it.numar) } : null;
+      out.set(slug, { where: 'respinsa', kind: 'respingere', law: s.by, bill });
+    }
     return out;
   })();
   return approvalsCache;
-}
-
-const WEEKDAY = new Intl.DateTimeFormat('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-/** „marți 8 decembrie” */
-const dayShort = (iso: string) => WEEKDAY.format(new Date(`${iso}T12:00:00Z`)).replace(',', '');
-
-/**
- * Ședințele, pe zile: „marți 8 decembrie: Comisia pentru administrație publică, 10:00; Comisia pentru buget, finanțe…,
- * 13:30”. Ziua de azi e „azi”.
- */
-export function agendaLine(hits: SenateAgendaHit[], today = agendaToday()): string {
-  const days = [...new Set(hits.map((h) => h.zi))];
-  return days
-    .map((zi) => {
-      const items = hits.filter((h) => h.zi === zi).map((h) => (h.ora ? `${h.comisie}, ${h.ora}` : h.comisie));
-      return `${zi === today ? 'azi' : dayShort(zi)}: ${items.join('; ')}`;
-    })
-    .join(' · ');
 }
 
 const clip = (s: string, max: number) => (s.length <= max ? s : `${s.slice(0, max).replace(/[\s,;:]+\S*$/, '')}…`);
@@ -345,7 +346,7 @@ export function stateLabel(s: OugState | null): { label: string; tone: 'green' |
     case 'abrogat':
       return { label: 'Abrogată', tone: 'red' };
     case 'respins':
-      return { label: 'Respinsă', tone: 'red' };
+      return { label: s.by ? `Respinsă de Parlament prin ${s.by.cite}` : 'Respinsă', tone: 'red' };
     case 'suspendat':
       return { label: 'Suspendată', tone: 'red' };
     case 'incorporat':

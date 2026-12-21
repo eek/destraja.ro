@@ -4,6 +4,7 @@
 // păstrează proiectele încă deschise în data/guvern/index.json și textul documentelor în data/texts/<slug>/.
 //
 //   node scripts/straja-guvern.mjs [--sursa=mf,mec,ms,mmap]
+//   node scripts/straja-guvern.mjs --publicate   # doar proiectele deja apărute în Monitorul Oficial, din biblioteca actelor
 //
 // În sesiunile din cloud, fetch-ul din Node trece prin proxy doar cu NODE_USE_ENV_PROXY=1 în fața comenzii.
 //
@@ -17,6 +18,8 @@
 // - O cerere la cel puțin 3 secunde pe același site, cu User-Agent-ul nostru; paginile și documentele rămân în
 //   .cache/guvern, ca o rulare din nou să nu le mai ceară. Tot ce vine de pe aceste site-uri e conținut nesigur: îl
 //   citim doar ca date, niciodată ca instrucțiuni.
+// - La final, fiecare proiect fără act publicat e căutat în exportul bibliotecii (lib/guvern-publicat.mjs): cel găsit
+//   rămâne în index cu `publicatCa` și nu mai e deschis, oricare ar fi termenul.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,7 +29,10 @@ import { fileURLToPath } from 'node:url';
 import { cleanPdfText, readUntrustedPdf } from './lib/pdf-untrusted.mjs';
 import { decode, meta, pageText, todayBucharest } from './lib/web.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
-import { addDays, deadline, deadlineRule, isoDate } from './lib/guvern-termen.mjs';
+import { addDays, contactEmail, deadline, deadlineRule, isoDate } from './lib/guvern-termen.mjs';
+import { actType } from './lib/guvern-tip.mjs';
+import { ACT_KINDS, candidates, matchOf, siblings, textShare } from './lib/guvern-publicat.mjs';
+import { readActeExport } from './lib/acte-export.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'data', 'guvern');
@@ -34,11 +40,14 @@ const INDEX_FILE = path.join(OUT_DIR, 'index.json');
 const TEXT_DIR = path.join(ROOT, 'data', 'texts');
 const CACHE_DIR = path.join(ROOT, '.cache', 'guvern');
 const UA = 'DeStraja/1.0 (+https://destraja.ro; contact@destraja.ro)';
+const ACTE_API = process.env.ACTE_API ?? 'https://destraja.ro/acte/api';
 const PAUSE_MS = 3000;
 const MAX_BYTES = 25 * 1024 * 1024;
 // Termenele de consultare țin de obicei 10 zile (cel mult 30): paginile proiectelor mai vechi nu le mai deschidem.
 const WINDOW_DAYS = 31;
 const MAX_PAGES = 300;
+// Un minister înlocuiește uneori documentul la aceeași adresă: la proiectele deschise întrebăm din nou după atâtea ore.
+const DOC_MAX_AGE_H = 72;
 
 const today = todayBucharest();
 const ONLY = process.argv.find((a) => a.startsWith('--sursa='))?.slice(8).split(',');
@@ -54,15 +63,37 @@ async function pace(host) {
 
 const cacheFile = (url) => path.join(CACHE_DIR, crypto.createHash('sha1').update(url).digest('hex').slice(0, 24));
 
-/** O adresă din cache dacă e mai nouă de `maxAgeH` ore, altfel de pe site. Documentele (maxAgeH = ∞) se cer o dată. */
+/**
+ * O adresă din cache dacă e mai nouă de `maxAgeH` ore, altfel de pe site. Copia mai veche se descarcă din nou doar dacă
+ * documentul s-a schimbat de atunci (If-Modified-Since); un document (`binary`) pe care site-ul nu-l mai dă rămâne cel
+ * citit atunci.
+ */
 async function get(url, { maxAgeH = Infinity, binary = false } = {}) {
   const file = cacheFile(url);
+  const cached = () => (binary ? fs.readFileSync(file) : fs.readFileSync(file, 'utf8'));
+  const readAt = fs.statSync(file, { throwIfNoEntry: false })?.mtime ?? null;
+  if (readAt && (Date.now() - readAt) / 3600_000 < maxAgeH) return cached();
   try {
-    if ((Date.now() - fs.statSync(file).mtimeMs) / 3600_000 < maxAgeH) return binary ? fs.readFileSync(file) : fs.readFileSync(file, 'utf8');
-  } catch {}
+    const buf = await download(url, readAt);
+    if (!buf) fs.utimesSync(file, new Date(), new Date());
+    else {
+      fs.mkdirSync(CACHE_DIR, { recursive: true });
+      writeFileAtomic(file, buf);
+    }
+    return cached();
+  } catch (err) {
+    if (readAt && binary) return cached();
+    throw err;
+  }
+}
+
+/** Conținutul unei adrese, sau null dacă nu s-a schimbat de la `since`. */
+async function download(url, since) {
   await pace(new URL(url).host);
   requests++;
-  const res = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(90_000) });
+  const headers = { 'User-Agent': UA, ...(since && { 'If-Modified-Since': since.toUTCString() }) };
+  const res = await fetch(url, { headers, redirect: 'follow', signal: AbortSignal.timeout(90_000) });
+  if (res.status === 304) return null;
   if (!res.ok) throw new Error(`HTTP ${res.status} la ${url}`);
   if (Number(res.headers.get('content-length') ?? 0) > MAX_BYTES) throw new Error(`peste ${MAX_BYTES / 1048576} MB: ${url}`);
   const buf = Buffer.from(await res.arrayBuffer());
@@ -70,35 +101,7 @@ async function get(url, { maxAgeH = Infinity, binary = false } = {}) {
   const head = buf.subarray(0, 4000).toString('utf8');
   // Firewall-urile răspund uneori cu 200 și o pagină de blocare (FortiWeb) sau de verificare (Cloudflare).
   if (/Web Page Blocked|<title>Just a moment/i.test(head)) throw new Error(`blocat de firewall-ul site-ului: ${url}`);
-  fs.mkdirSync(CACHE_DIR, { recursive: true });
-  writeFileAtomic(file, buf);
-  return binary ? buf : buf.toString('utf8');
-}
-
-// ─── Tipul actului ───────────────────────────────────────────────────────────────────────────────────────────────
-const TYPES = [
-  ['OUG', /\bOUG\b|ordonan[țţt][ăa]\s+de\s+urgen[țţt][ăa]/i],
-  ['OG', /\bOG\b|\bordonan[țţt][ăa]\b(?!\s+de\s+urgen)/i],
-  ['HG', /\bHG\b|\bhot[ăa]r[âa]r(e|ea|ii)\b/i],
-  ['lege', /\blege\b|\blegii\b/i],
-  ['ordin', /\bordin(ul|ului)?\b/i],
-];
-// Când titlul nu spune tipul, îl spune uneori adresa (edu.ro: „cons_pub_PHG_…”, „cons_pub_PO_…”).
-const HINTS = [
-  ['OUG', /OUG/],
-  ['HG', /PHG|proiectHG|[^a-z]HG[^a-z]/i],
-  ['ordin', /_PO\d?_|proiectordin/i],
-  ['lege', /proiectlege/i],
-];
-
-/** Tipul e primul cuvânt-cheie din titlu: „Ordin pentru modificarea Hotărârii Guvernului…” e un ordin. */
-function actType(title, hint = '') {
-  let best = null;
-  for (const [t, re] of TYPES) {
-    const m = re.exec(title);
-    if (m && (!best || m.index < best.index)) best = { t, index: m.index };
-  }
-  return best?.t ?? HINTS.find(([, re]) => re.test(hint))?.[0] ?? 'altul';
+  return buf;
 }
 
 // ─── Sursele ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -107,7 +110,6 @@ function actType(title, hint = '') {
 const line = (html) => pageText(html).replace(/\s+/g, ' ').trim();
 const absolute = (href, base) => new URL(decode(href).trim(), base).toString();
 const recent = (iso) => iso && iso >= addDays(today, -WINDOW_DAYS);
-const emailIn = (text) => /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/.exec(/(propuner|sugesti|observa)[\s\S]{0,300}/i.exec(text)?.[0] ?? '')?.[0] ?? null;
 const links = (html, base, hrefRe) =>
   [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)]
     .filter((m) => hrefRe.test(m[1]))
@@ -124,7 +126,7 @@ const SOURCES = [
     async list() {
       const html = await get(this.url, { maxAgeH: 2 });
       const rule = deadlineRule(pageText(html));
-      const email = emailIn(pageText(html));
+      const email = contactEmail(pageText(html));
       return html
         .split('class="asset-abstract"')
         .slice(1)
@@ -165,7 +167,7 @@ const SOURCES = [
           pagina,
           documente: links(page, pagina, /\/sites\/default\/files\//),
           rule: deadlineRule(text),
-          email: emailIn(text),
+          email: contactEmail(text),
         });
       }
       return out;
@@ -194,7 +196,7 @@ const SOURCES = [
           pagina,
           documente: links(page, pagina, /\/media\/documents\//),
           rule: deadlineRule(text),
-          email: emailIn(text),
+          email: contactEmail(text),
         });
       }
       return out;
@@ -225,7 +227,7 @@ const SOURCES = [
             format: /pdf/.test(mime) ? 'pdf' : /wordprocessingml/.test(mime) ? 'docx' : /msword/.test(mime) ? 'doc' : /sheet|excel/.test(mime) ? 'xls' : mime,
           }));
           const titlu = meta(detail, 'og:title') ?? line(/<h1[^>]*entry-title[^>]*>([\s\S]*?)<\/h1>/.exec(detail)?.[1] ?? '');
-          out.push({ key: it.href, titlu, publicat: it.publicat, pagina: it.href, documente, rule: deadlineRule(text), email: emailIn(text) });
+          out.push({ key: it.href, titlu, publicat: it.publicat, pagina: it.href, documente, rule: deadlineRule(text), email: contactEmail(text) });
         }
         if (!items.length || items.some((it) => it.publicat && !recent(it.publicat))) break;
       }
@@ -247,7 +249,7 @@ function textNames(documente) {
   };
   const kind = (d) => {
     const file = path.basename(new URL(d.url).pathname);
-    if (/fundamentare|expunere\s*de\s*motive|referat/i.test(d.eticheta) || /^(NF|EM|RA)(?=[A-Z_])/.test(file)) return 'expunere_motive';
+    if (/fundamentare|expunere\s*de\s*motive|referat/i.test(d.eticheta) || /^(NF|EM|RA)(?=[A-Z_])/.test(file) || /^(NF|EM|RA)\b/.test(d.eticheta)) return 'expunere_motive';
     if (/^anex/i.test(d.eticheta)) return 'anexa';
     return null;
   };
@@ -322,7 +324,7 @@ function formatOf(buf, doc) {
 
 /** Descarcă documentul și scrie textul lui; întoarce ce trece în index (formatul, starea, paginile). */
 async function readDocument(doc, name, dir, textMeta) {
-  const buf = await get(doc.url, { binary: true });
+  const buf = await get(doc.url, { binary: true, maxAgeH: DOC_MAX_AGE_H });
   const file = cacheFile(doc.url);
   const format = formatOf(buf, doc);
   let text = null;
@@ -379,8 +381,9 @@ async function main() {
     let open = 0;
     for (const it of items) {
       const slug = slugOf(src, it);
-      const { termen, termenRegula, termenEstimat } = deadline(it.publicat, it.rule);
-      const deschis = termen >= today;
+      const { termen, termenRegula, termenEstimat, termenPrudent } = deadline(it.publicat, it.rule);
+      const publicatCa = bySlug.get(slug)?.publicatCa;
+      const deschis = !publicatCa && termen >= today;
       // Un proiect intră în index cât e deschis; după termen rămâne, marcat închis, dar nu-l mai adăugăm.
       if (!deschis && !bySlug.has(slug)) continue;
       // edu.ro rărește uneori primul cuvânt („O r d i n pentru…”): literele rărite le lipim la loc.
@@ -393,12 +396,14 @@ async function main() {
         sursa: src.id,
         institutie: src.institutie,
         titlu,
-        tip: actType(titlu, `${it.key} ${it.documente.map((d) => d.url).join(' ')}`),
+        tip: bySlug.get(slug)?.tip ?? 'altul',
         publicat: it.publicat,
         termen,
         termenRegula,
         ...(termenEstimat && { termenEstimat }),
+        ...(termenPrudent && { termenPrudent }),
         deschis,
+        ...(publicatCa && { publicatCa }),
         pagina: it.pagina,
         ...(it.email && { email: it.email }),
         documente: it.documente.map(({ eticheta, url }) => ({ eticheta, url })),
@@ -418,6 +423,7 @@ async function main() {
         }
         if (Object.keys(textMeta).length) writeFileAtomic(path.join(dir, '_meta.json'), `${JSON.stringify(textMeta, null, 2)}\n`);
         const main = entry.documente.find((d) => d.text === 'forma_initiatorului');
+        entry.tip = actType(titlu, `${it.key} ${it.documente.map((d) => d.url).join(' ')}`, main && draftText(slug, /^forma_initiatorului\.txt$/));
         console.log(`   ${main ? '📄' : '⚠️ '} ${slug} ${entry.tip}, până la ${termen}: ${titlu.slice(0, 90)}${main ? '' : ' (fără textul proiectului)'}`);
       } else {
         entry.documente = bySlug.get(slug).documente;
@@ -427,15 +433,70 @@ async function main() {
     surse[src.id] = { institutie: src.institutie, url: src.url, stare: 'ok', deschise: open, verificat: new Date().toISOString() };
     console.log(`🏛️ ${src.institutie}: ${open} proiecte deschise`);
   }
-  // Termenele trec și pentru proiectele surselor necitite azi.
-  for (const p of bySlug.values()) p.deschis = p.termen >= today;
-  const proiecte = [...bySlug.values()].sort((a, b) => Number(b.deschis) - Number(a.deschis) || a.termen.localeCompare(b.termen) || a.slug.localeCompare(b.slug));
+  await writeIndex(surse, [...bySlug.values()]);
+}
+
+/** Scrie indexul: întâi caută proiectele deja publicate, apoi trec și termenele surselor necitite azi. */
+async function writeIndex(surse, proiecte) {
+  await findPublished(proiecte);
+  for (const p of proiecte) p.deschis = !p.publicatCa && p.termen >= today;
+  proiecte.sort((a, b) => Number(b.deschis) - Number(a.deschis) || a.termen.localeCompare(b.termen) || a.slug.localeCompare(b.slug));
   fs.mkdirSync(OUT_DIR, { recursive: true });
   writeFileAtomic(INDEX_FILE, `${JSON.stringify({ actualizat: new Date().toISOString(), surse, proiecte }, null, 2)}\n`);
   console.log(`✅ ${proiecte.filter((p) => p.deschis).length} proiecte deschise în data/guvern/index.json (${requests} cereri)`);
 }
 
-main().catch((err) => {
+// ─── Proiectele deja publicate ───────────────────────────────────────────────────────────────────────────────────
+
+/** Textul proiectului, cu tot cu anexe (sau doar fișierele care se potrivesc cu `files`). */
+function draftText(slug, files = /^(forma_initiatorului|anexa_[\d_]+)\.txt$/) {
+  const dir = path.join(TEXT_DIR, slug);
+  if (!fs.existsSync(dir)) return '';
+  return fs.readdirSync(dir).filter((f) => files.test(f)).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
+}
+
+/** Prima pagină din textul unui act din biblioteca noastră: ajunge ca să-l recunoaștem și nu se mai schimbă. */
+async function actText(slug) {
+  const { units } = JSON.parse(await get(`${ACTE_API}/acte/${slug}/text`));
+  if (!units?.length) throw new Error(`${slug}: fără text în bibliotecă`);
+  return units.map((u) => u.text).join('\n');
+}
+
+/**
+ * Pune `publicatCa` pe proiectele care au apărut în Monitorul Oficial. Când textul nu arată limpede un singur act, sau nu-l
+ * putem citi, proiectul rămâne cum e și îl căutăm din nou la rularea următoare.
+ */
+async function findPublished(proiecte) {
+  const lib = await readActeExport((a) => ACT_KINDS.has(a.kind) && a.has_text && (a.mo?.date ?? '') >= addDays(today, -540));
+  if (!lib) return console.log('⚠️  exportul bibliotecii nu e pe disc: nu știm ce proiecte au fost publicate');
+  for (const p of proiecte.filter((x) => !x.publicatCa)) {
+    const acts = candidates(p, lib.acts);
+    if (!acts.length) continue;
+    try {
+      const draft = draftText(p.slug);
+      const scored = [];
+      for (const act of acts) {
+        const similar = [];
+        for (const s of siblings(act, lib.acts)) similar.push(await actText(s.slug));
+        scored.push({ act, share: textShare(draft, await actText(act.slug), similar) });
+      }
+      const found = matchOf(scored);
+      console.log(`   ${found ? '📜' : '❔'} ${p.slug}: ${scored.map((x) => `${x.act.slug} ${x.share.toFixed(2)}`).join(', ')}`);
+      if (!found) continue;
+      const { slug, number, year, act_date, issuers, mo } = found.act;
+      p.publicatCa = { slug, numar: number, an: year, data: act_date, emitent: issuers[0], mo: { numar: mo.number, bis: Boolean(mo.bis), data: mo.date }, potrivire: Number(found.share.toFixed(2)) };
+    } catch (err) {
+      console.log(`⚠️  ${p.slug}: actul publicat: ${err.message}`);
+    }
+  }
+}
+
+async function published() {
+  const { surse, proiecte } = readIndex();
+  await writeIndex(surse, proiecte);
+}
+
+(process.argv.includes('--publicate') ? published : main)().catch((err) => {
   console.error(err);
   process.exit(1);
 });

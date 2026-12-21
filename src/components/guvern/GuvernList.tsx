@@ -1,9 +1,12 @@
+'use client';
+
 import Link from 'next/link';
 import type { GuvernRow } from '@/lib/guvern-shared';
-import { roDeadline, shortInstitution, tipLabel } from '@/lib/guvern-shared';
+import { actName, gazette, groupRows, roDeadline, shortInstitution, tipLabel } from '@/lib/guvern-shared';
 import { RISK } from '@/lib/risk';
-import { fmt, formatDateRo, todayISO } from '@/lib/format';
+import { countWord, fmt, formatDateRo } from '@/lib/format';
 import { dayDiff } from '@/lib/cdep-text';
+import { useToday } from '@/lib/useLiveBills';
 import { trackAttrs } from '@/lib/analytics';
 import { RiskChipFace, riskChipCls } from '@/components/bills/card-parts';
 import RiskInfo from '@/components/bills/RiskInfo';
@@ -46,16 +49,30 @@ function OpenRow({ r, builtOn }: { r: GuvernRow; builtOn: string }) {
   );
 }
 
-/** Un proiect cu consultarea încheiată: un singur rând, mai mic. */
-function ClosedRow({ r }: { r: GuvernRow }) {
+/** Un proiect la care nu se mai pot trimite propuneri: un singur rând, mai mic, cu ce s-a întâmplat cu el. */
+function DoneRow({ r }: { r: GuvernRow }) {
   return (
     <li className="border-t border-line py-3 first:border-t-0">
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-        <span>încheiată pe {formatDateRo(r.termen)}</span>
-        <span aria-hidden>·</span>
-        <span>{shortInstitution(r.institutie)}</span>
-        <span aria-hidden>·</span>
-        <span>{tipLabel(r.tip)}</span>
+        {r.act ? (
+          <>
+            <span className="basis-full">
+              <a href={`/acte/${r.act.slug}`} className="font-semibold text-body underline decoration-line-strong underline-offset-2 hover:text-ink">
+                {actName(r.act)}
+              </a>
+              , {gazette(r.act)}
+            </span>
+            <span>{shortInstitution(r.institutie)}</span>
+          </>
+        ) : (
+          <>
+            <span>încheiată pe {formatDateRo(r.termen)}</span>
+            <span aria-hidden>·</span>
+            <span>{shortInstitution(r.institutie)}</span>
+            <span aria-hidden>·</span>
+            <span>{tipLabel(r.tip)}</span>
+          </>
+        )}
         {r.risk && (
           <span className={`inline-flex items-center gap-1 font-semibold ${RISK[r.risk.level].text}`}>
             <Glyph level={r.risk.level} className="h-2 w-2" />
@@ -72,23 +89,54 @@ function ClosedRow({ r }: { r: GuvernRow }) {
   );
 }
 
-export function GuvernOpenList({ rows, builtOn = todayISO(), labelledBy }: { rows: GuvernRow[]; builtOn?: string; labelledBy?: string }) {
-  if (!rows.length) return <p className="mt-4 text-[15px] leading-7 text-body">Niciun proiect în consultare acum la ministerele pe care le citim.</p>;
+/**
+ * Lista de la /guvern, în trei grupuri: în consultare, publicate în Monitorul Oficial, încheiate. Pagina e statică, deci
+ * grupurile și numărul se refac în browser pentru ziua de azi: un termen trecut peste noapte nu mai rămâne „acum”.
+ */
+export default function GuvernList({ rows, builtOn }: { rows: GuvernRow[]; builtOn: string }) {
+  const { open, published, closed } = groupRows(rows, useToday(builtOn));
   return (
-    <ol aria-labelledby={labelledBy} className="mt-2">
-      {rows.map((r) => (
-        <OpenRow key={r.slug} r={r} builtOn={builtOn} />
-      ))}
-    </ol>
-  );
-}
+    <>
+      <h2 id="deschise" className="text-sm font-semibold text-ink">
+        {countWord(open.length, 'proiect în consultare acum', 'proiecte în consultare acum')}
+        <span className="font-normal text-muted"> · de la termenul cel mai apropiat</span>
+      </h2>
+      {open.length ? (
+        <ol aria-labelledby="deschise" className="mt-2">
+          {open.map((r) => (
+            <OpenRow key={r.slug} r={r} builtOn={builtOn} />
+          ))}
+        </ol>
+      ) : (
+        <p className="mt-4 text-[15px] leading-7 text-body">Niciun proiect în consultare acum la ministerele pe care le citim.</p>
+      )}
 
-export function GuvernClosedList({ rows, labelledBy }: { rows: GuvernRow[]; labelledBy?: string }) {
-  return (
-    <ol aria-labelledby={labelledBy} className="mt-2">
-      {rows.map((r) => (
-        <ClosedRow key={r.slug} r={r} />
-      ))}
-    </ol>
+      {published.length > 0 && (
+        <section aria-labelledby="publicate" className="mt-12">
+          <h2 id="publicate" className="text-sm font-semibold text-ink">
+            Publicate deja în Monitorul Oficial
+            <span className="font-normal text-muted"> · nu se mai pot trimite propuneri</span>
+          </h2>
+          <ol aria-labelledby="publicate" className="mt-2">
+            {published.map((r) => (
+              <DoneRow key={r.slug} r={r} />
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {closed.length > 0 && (
+        <section aria-labelledby="incheiate" className="mt-12">
+          <h2 id="incheiate" className="text-sm font-semibold text-ink">
+            Consultări încheiate
+          </h2>
+          <ol aria-labelledby="incheiate" className="mt-2">
+            {closed.map((r) => (
+              <DoneRow key={r.slug} r={r} />
+            ))}
+          </ol>
+        </section>
+      )}
+    </>
   );
 }

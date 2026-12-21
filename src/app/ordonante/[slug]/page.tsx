@@ -17,7 +17,7 @@ import BillBalance from '@/components/bills/BillBalance';
 import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
 import { OugStateChip, UnrelatedFlag } from '@/components/ordonante/OugList';
 import UnrelatedChanges from '@/components/ordonante/UnrelatedChanges';
-import { ApprovalBlock, ApprovalSentence, approvalHeading } from '@/components/ordonante/OugApproval';
+import { ApprovalBlock, approvalHeading } from '@/components/ordonante/OugApproval';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -159,7 +159,7 @@ export default async function OugPage({ params }: PageProps) {
             <li className="flex items-start gap-2">
               <FileText className="mt-1.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
               <span>
-                <a href={`/acte/${slug}`} className={linkCls}>
+                <a href={`/acte/${item.acte ?? slug}`} className={linkCls}>
                   Textul ordonanței
                 </a>{' '}
                 în biblioteca actelor, cu forma publicată în Monitorul Oficial și legăturile spre actele pe care le modifică.
@@ -176,12 +176,6 @@ export default async function OugPage({ params }: PageProps) {
                 </span>
               </li>
             )}
-            <li className="flex items-start gap-2">
-              <FileText className="mt-1.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
-              <span>
-                <ApprovalSentence a={approval} />
-              </span>
-            </li>
           </ul>
           <p className="mt-6 text-xs leading-5 text-muted">
             Analiza a citit textul publicat în Monitorul Oficial, de pe Portalul Legislativ{item.nf ? ', nota de fundamentare de pe gov.ro' : ''} și, unde s-a putut,

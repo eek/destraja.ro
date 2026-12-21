@@ -4,9 +4,9 @@
 // când a apărut fiecare ordonanță nouă în fiecare sursă (data/ordonante/detectare.json). Analiza: straja-council --oug.
 //
 //   node scripts/straja-oug.mjs --detect              # rularea zilnică: ordonanțele publicate de la ultima verificare
-//   node scripts/straja-oug.mjs --catalog [--years=1] [--from=1990] [--to=AN]   # anii încă necitiți, lună cu lună
+//   node scripts/straja-oug.mjs --catalog             # lista întreagă, din exportul bibliotecii actelor (fără cereri)
 //   node scripts/straja-oug.mjs --texts [slug…] [--max=5]   # textul și nota pentru ordonanțele date sau următoarele de analizat
-//   node scripts/straja-oug.mjs --status [--max=600]  # starea din biblioteca actelor (în vigoare, abrogată, încorporată…)
+//   node scripts/straja-oug.mjs --status [--max=600]  # starea din același export și legile care resping ordonanțe
 //   node scripts/straja-oug.mjs --report              # cât au întârziat sursele la ordonanțele noi
 //   node scripts/straja-oug.mjs --senat [--seed] [--max-sheets=10]   # legea de aprobare la Senat (data/ordonante/senat.json)
 //
@@ -16,8 +16,9 @@
 // - monitoruloficial.ro: doar prima pagină (robots.txt interzice /ramo_customs/, /docs/, /search/; prima pagină e
 //   permisă): o cerere pe zi. Arată ultimele 12 acte din Partea I, cu numărul ordonanței, înaintea portalului.
 // - gov.ro: fără robots.txt; prima pagină a listei notelor de fundamentare și pagina notei fiecărei ordonanțe noi.
-// - destraja.ro/acte/api: biblioteca noastră de acte, pentru stare (60 de cereri pe minut; mergem la una pe secundă și
-//   jumătate și doar când s-a schimbat generația datelor).
+// - biblioteca noastră de acte: exportul ei (lib/acte-export.mjs), descărcat o dată pe zi de scripts/acte-links.mjs, dă
+//   lista, titlurile, Monitorul și starea, cu o întârziere de 1–5 zile. Doar legea în care a fost încorporată o ordonanță
+//   nu e în export: o cerem la destraja.ro/acte/api, la o secundă și jumătate una de alta, numai când starea s-a schimbat.
 // - senat.ro: fără robots.txt; căutarea proiectelor de aprobare a ordonanțelor de urgență (legis/lista.aspx, două cereri
 //   pe zi) și fișa celor care s-au mișcat (cel mult SENAT_SHEETS_PER_RUN), la o secundă și jumătate una de alta
 //   (lib/senat-votes.mjs, User-Agent-ul scripturilor). Vezi lib/oug-senat.mjs.
@@ -36,6 +37,8 @@ import {
   approvedOugs,
   GOV_NF_LIST,
   docxXmlText,
+  libraryOug,
+  mergeLibrary,
   newestFirst,
   parseActPage,
   parseGovNfList,
@@ -45,7 +48,9 @@ import {
   parsePortalList,
   portalListUrl,
   portalTextUrl,
+  rejectedOugs,
 } from './lib/oug.mjs';
+import { readActeExport } from './lib/acte-export.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -53,11 +58,6 @@ const DIR = path.join(DATA, 'ordonante');
 const INDEX = path.join(DIR, 'index.json');
 const STATES = path.join(DIR, 'stari.json');
 const SEEN = path.join(DIR, 'detectare.json');
-const CATALOG = path.join(DIR, 'catalog.json');
-// Câți ani vechi citește catalogul la o rulare (pasul zilnic): 12 cereri pe an, câte una pe lună, la 20 de secunde una
-// de alta. Portalul a răspuns cu HTTP 500 după vreo 10–15 cereri la câteva secunde una de alta (5 decembrie 2026).
-const CATALOG_YEARS_PER_RUN = 1;
-const CATALOG_PAUSE_MS = 20_000;
 const TEXT_DIR = path.join(DATA, 'texts');
 const ANALYSES = path.join(DATA, 'analyses');
 const ACTE_API = process.env.ACTE_API ?? 'https://destraja.ro/acte/api';
@@ -87,8 +87,8 @@ function readIndex() {
   return readJson(INDEX, { updatedAt: null, items: [] });
 }
 function writeIndex(index) {
-  // Peste ce e acum pe disc: două rulări în paralel (catalogul și starea, care completează numerele lipsă) nu-și șterg
-  // una alteia rândurile adăugate. Rândurile nu se scot niciodată din listă.
+  // Peste ce e acum pe disc: două rulări în paralel nu-și șterg una alteia rândurile adăugate. Rândurile nu se scot
+  // niciodată din listă.
   const merged = new Map(readIndex().items.map((x) => [x.slug, x]));
   for (const x of index.items) merged.set(x.slug, x);
   const items = [...merged.values()].sort(newestFirst);
@@ -137,33 +137,16 @@ async function getText(url, opts) {
 
 // ─── Portalul: lista pe un interval ─────────────────────────────────────────────────────────────────────────────
 
-/**
- * Toate ordonanțele publicate între două zile, pagină cu pagină (50 pe pagină). Portalul dă HTTP 500 la pagina a patra a
- * unei liste lungi (2022: 192 de rezultate, paginile 1–3 merg, a 4-a nu; 5 decembrie 2026): atunci intervalul se
- * împarte în două, până la o lună, și fiecare jumătate se citește separat.
- */
+/** Toate ordonanțele publicate între două zile, pagină cu pagină (50 pe pagină). */
 async function portalWindow(from, to) {
   const items = [];
-  let total = null;
   for (let page = 1; page <= 20; page++) {
-    let html;
-    try {
-      html = await getText(portalListUrl(from, to, page));
-    } catch (err) {
-      const days = (Date.parse(to) - Date.parse(from)) / 864e5;
-      if (page === 1 || !/HTTP 500/.test(err.message) || days <= 31) throw err;
-      const mid = addDays(from, Math.floor(days / 2));
-      const a = await portalWindow(from, mid);
-      const b = await portalWindow(addDays(mid, 1), to);
-      return { total, items: [...a.items, ...b.items] };
-    }
-    const r = parsePortalList(html);
+    const r = parsePortalList(await getText(portalListUrl(from, to, page)));
     if (r.total === null) throw new Error(`portalul n-a dat o listă pentru ${from}…${to} (pagina ${page})`);
-    total = r.total;
     items.push(...r.items);
-    if (r.items.length + r.skipped === 0 || page * 50 >= total) break;
+    if (r.items.length + r.skipped === 0 || page * 50 >= r.total) break;
   }
-  return { total, items };
+  return items;
 }
 
 // ─── Textul și nota ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -241,9 +224,9 @@ async function detect() {
 
   // 1. Portalul: tot ce s-a publicat în fereastră (aici e și textul).
   try {
-    const r = await portalWindow(from, addDays(today, 1));
-    check.portal = r.items.map((x) => x.n);
-    for (const it of r.items) {
+    const items = await portalWindow(from, addDays(today, 1));
+    check.portal = items.map((x) => x.n);
+    for (const it of items) {
       if (upsert(index, it, 'portal')) fresh.push(it.slug);
       mark(it.slug, 'portal');
     }
@@ -266,7 +249,15 @@ async function detect() {
     console.log(`⚠️  monitoruloficial.ro: ${err.message}`);
   }
 
-  // 3. gov.ro: notele de fundamentare apărute (prima pagină a listei).
+  // 3. Biblioteca noastră (exportul de pe disc, fără cereri): ce a publicat Guvernul în fereastră și n-a dat niciuna dintre
+  // sursele de mai sus. Pe 21 decembrie 2026 portalul a răspuns cu HTTP 500, iar OUG nr. 54–59/2026 erau în ea de o zi.
+  const lib = await readActeExport((a) => a.kind === 'oug' && a.act_date >= from);
+  if (lib) {
+    check.library = lib.acts.map((a) => libraryOug(a).n);
+    fresh.push(...mergeLibrary(index.items, lib.acts).added);
+  }
+
+  // 4. gov.ro: notele de fundamentare apărute (prima pagină a listei).
   let nfList = [];
   try {
     nfList = parseGovNfList(await getText(GOV_NF_LIST));
@@ -277,7 +268,7 @@ async function detect() {
     console.log(`⚠️  gov.ro: ${err.message}`);
   }
 
-  // 4. Textul ordonanțelor noi (și al celor recente care n-aveau încă text) și nota lor.
+  // 5. Textul ordonanțelor noi (și al celor recente care n-aveau încă text) și nota lor.
   const recent = index.items.filter((x) => x.date >= addDays(today, -NF_DAYS));
   for (const it of recent) {
     if (hasText(it.slug) || !it.portalId) continue;
@@ -311,81 +302,29 @@ async function detect() {
   writeIndex(index);
   writeFileAtomic(SEEN, `${JSON.stringify(seen, null, 2)}\n`);
   console.log(`🆕 Ordonanțe noi: ${fresh.length ? fresh.join(', ') : 'niciuna'} · fereastra ${from}…${today} · ${requestStats.count} cereri la portal`);
+  // Portalul necitit e un pas eșuat, deși restul s-a scris: rularea zilnică îl trece în rezumat.
+  if (check.portalError) process.exitCode = 1;
 }
 
 // ─── --catalog ──────────────────────────────────────────────────────────────────────────────────────────────────
 
-const lastDay = (y, m) => new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
-
-/**
- * Un an întreg, lună cu lună: o cerere pe lună (o lună are rar peste 50 de ordonanțe, iar atunci urmează pagina a doua).
- * Lista portalului dă HTTP 500 la unele intervale, oricât de rar am cere (2021, 2022, 1990–1996, pe 5 decembrie 2026), deși
- * alte luni ale acelorași ani merg: o lună eșuată se sare și se ține minte, iar numerele ei le completează din biblioteca
- * actelor pasul --status (numerele lipsă și coada anului). Doar dacă nu merge nicio lună socotim portalul căzut.
- */
-async function catalogYear(y) {
-  const items = [];
-  const failedMonths = [];
-  let total = 0;
-  let tried = 0;
-  for (let m = 1; m <= 12; m++) {
-    const from = `${y}-${String(m).padStart(2, '0')}-01`;
-    if (from > new Date().toISOString().slice(0, 10)) break;
-    if (m > 1) await sleep(CATALOG_PAUSE_MS);
-    tried++;
-    try {
-      const r = await portalWindow(from, lastDay(y, m));
-      items.push(...r.items);
-      total += r.total ?? 0;
-    } catch (err) {
-      if (!/HTTP 5\d\d/.test(err.message)) throw err;
-      failedMonths.push(m);
-    }
-  }
-  if (tried && failedMonths.length === tried) throw new Error(`nicio lună din ${y} n-a mers (HTTP 500)`);
-  return { items, total, failedMonths };
+/** Actele de care au nevoie lista și starea: ordonanțele de urgență și legile care resping ordonanțe. */
+async function library() {
+  const lib = await readActeExport((a) => a.kind === 'oug' || (a.kind === 'lege' && /respingerea/i.test(a.title ?? '')));
+  if (!lib) throw new Error('exportul bibliotecii actelor nu e în .cache (îl descarcă scripts/acte-links.mjs)');
+  return { ...lib, ougs: lib.acts.filter((a) => a.kind === 'oug'), laws: lib.acts.filter((a) => a.kind === 'lege') };
 }
 
 /**
- * Catalogul: anii încă necitiți (data/ordonante/catalog.json), de la cel mai nou spre --from, cel mult --years la o
- * rulare. Anul curent nu se trece ca citit: ordonanțele lui vin din verificarea zilnică. Un an eșuat se reia o dată
- * după un minut; dacă eșuează iar, ne oprim, iar rularea următoare îl reia.
+ * Lista întreagă, din exportul bibliotecii: ordonanțele care ne lipsesc și titlul sau Monitorul celor care nu le au. Până pe
+ * 21 decembrie 2026 lista venea lună cu lună de la portal, un an pe zi, iar 448 de ordonanțe rămăseseră fără titlu.
  */
 async function catalog() {
+  const { ougs, dataDate } = await library();
   const index = readIndex();
-  const done = readJson(CATALOG, { years: {} });
-  const thisYear = new Date().getFullYear();
-  const first = Number(arg('from', 1990));
-  const last = Number(arg('to', thisYear));
-  const max = Number(arg('years', CATALOG_YEARS_PER_RUN));
-  const todo = [];
-  // Anul curent doar cu --to: altfel îl ține la zi verificarea zilnică.
-  for (let y = last; y >= first && todo.length < max; y--) if (arg('to') || (y < thisYear && !done.years[y])) todo.push(y);
-  let added = 0;
-  for (const y of todo) {
-    let ok = false;
-    for (let attempt = 1; attempt <= 2 && !ok; attempt++) {
-      try {
-        const r = await catalogYear(y);
-        for (const it of r.items) if (upsert(index, it, 'portal')) added++;
-        writeIndex(index);
-        if (y < thisYear) done.years[y] = { ordonante: r.items.length, portal: r.total, ...(r.failedMonths.length && { failedMonths: r.failedMonths }), at: new Date().toISOString() };
-        writeFileAtomic(CATALOG, `${JSON.stringify(done, null, 2)}\n`);
-        console.log(`📚 ${y}: ${r.items.length} ordonanțe (portalul: ${r.total} documente)${r.failedMonths.length ? `; lunile ${r.failedMonths.join(', ')} au dat HTTP 500 (le completează --status din biblioteca actelor)` : ''}`);
-        ok = true;
-      } catch (err) {
-        console.log(`⚠️  ${y}: ${err.message}${attempt === 1 ? '; reiau peste un minut' : ''}`);
-        if (attempt === 1) await sleep(120_000);
-      }
-    }
-    if (!ok) {
-      console.log(`⏸️  portalul nu răspunde; anul ${y} se reia la rularea următoare`);
-      break;
-    }
-    await sleep(6_000);
-  }
-  const left = Array.from({ length: thisYear - first }, (_, i) => thisYear - 1 - i).filter((y) => !done.years[y]).length;
-  console.log(`📚 Catalog: ${index.items.length} ordonanțe, ${added} adăugate acum, ${requestStats.count} cereri${left ? `; mai sunt ${left} ani de citit` : '; toți anii citiți'}`);
+  const { added, filled } = mergeLibrary(index.items, ougs);
+  if (added.length || filled) writeIndex(index);
+  console.log(`📚 Catalog: ${index.items.length} ordonanțe, ${added.length} adăugate și ${filled} completate acum (datele bibliotecii din ${dataDate})`);
 }
 
 // ─── --texts ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -421,95 +360,45 @@ async function texts() {
 
 // ─── --status ───────────────────────────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Starea fiecărei ordonanțe din listă, din exportul bibliotecii. O lege cu titlul „privind respingerea Ordonanței de
+ * urgență…” trece înaintea stării din bibliotecă, care nu știe de respingere. Legea în care a fost încorporată se cere la
+ * /acte/api, cel mult --max pe rulare, când starea e nouă sau s-a schimbat; `g` e generația în care am întrebat.
+ */
 async function status() {
-  const index = readIndex();
-  const states = readJson(STATES, { generation: null, dataDate: null, items: {} });
-  const max = Number(arg('max', 600));
-  // Numerele lipsă din lista portalului (căutarea după tip nu le întoarce pe toate: OUG 24/2026, 50/2025): le căutăm în
-  // biblioteca actelor, o singură dată pe număr.
-  const known = new Set(index.items.map((x) => x.slug));
-  const probed = new Set(states.probed ?? []);
-  const gaps = [];
-  for (const y of new Set(index.items.map((x) => x.year))) {
-    const top = Math.max(...index.items.filter((x) => x.year === y).map((x) => x.n));
-    for (let n = 1; n < top; n++) if (!known.has(`oug-${n}-${y}`) && !probed.has(`oug-${n}-${y}`)) gaps.push(`oug-${n}-${y}`);
+  const { ougs, laws, generation, dataDate } = await library();
+  const old = readJson(STATES, { items: {} }).items;
+  const rejected = rejectedOugs(laws);
+  const acts = new Map(ougs.map((a) => [libraryOug(a).slug, a]));
+  const items = {};
+  for (const it of [...readIndex().items].sort(newestFirst)) {
+    const no = rejected.get(it.slug);
+    const value = no ? 'respins' : (acts.get(it.slug)?.status ?? null);
+    if (no) items[it.slug] = { value, by: { slug: no.slug, cite: no.cite }, ...(no.from && { from: no.from }) };
+    else items[it.slug] = old[it.slug]?.value === value ? old[it.slug] : { value };
   }
-  let filled = 0;
-  let asked = 0;
-  let limited = false;
-  /** Caută o ordonanță în biblioteca actelor și o adaugă în listă; true dacă există. */
-  const probe = async (slug) => {
-    const res = await gentleFetch(`${ACTE_API}/acte/${slug}`, { pauseMs: 1500 });
-    asked++;
-    if (res.status === 429) {
-      limited = true;
-      return false;
-    }
-    const act = (await res.json().catch(() => null))?.act;
-    probed.add(slug);
-    if (!act || act.kind !== 'oug' || !act.act_date) return false;
-    const { n, year } = parseOugSlug(slug);
-    upsert(index, { slug, n, year, date: act.act_date, title: act.title ?? '', mo: act.mo?.number ? { number: act.mo.number, bis: Boolean(act.mo.bis), date: act.mo.date } : null, inForce: act.in_force_from ?? null, portalId: act.portal_ids?.[0] ?? null }, 'portal');
-    filled++;
-    return true;
-  };
-  for (const slug of gaps.slice(0, max)) {
-    await probe(slug);
-    if (limited) break;
-  }
-  // Coada unui an trecut cu luni pe care portalul nu le-a dat (catalog.json, failedMonths): numerele de după cel mai mare
-  // cunoscut, până la primul pe care biblioteca nu-l are.
-  const thisYear = new Date().getFullYear();
-  for (const [year, info] of Object.entries(readJson(CATALOG, { years: {} }).years)) {
-    if (!info.failedMonths?.length || Number(year) >= thisYear) continue;
-    let n = Math.max(0, ...index.items.filter((x) => x.year === Number(year)).map((x) => x.n)) + 1;
-    while (!limited && asked < max && !probed.has(`oug-${n}-${year}`) && (await probe(`oug-${n}-${year}`))) n++;
-  }
-  states.probed = [...probed].sort();
-  if (asked) {
-    writeIndex(index);
-    console.log(`🔎 Numere lipsă din lista portalului: ${gaps.length}, găsite în biblioteca actelor: ${filled}`);
-  }
-  // Întâi cele fără stare, apoi cele citite la o generație mai veche, cele mai noi întâi.
-  const todo = [...index.items]
-    .sort(newestFirst)
-    .filter((x) => !states.items[x.slug] || states.items[x.slug].g !== states.generation || process.argv.includes('--force'))
-    .sort((a, b) => Number(Boolean(states.items[a.slug])) - Number(Boolean(states.items[b.slug])));
+  const write = () => writeFileAtomic(STATES, `${JSON.stringify({ generation, dataDate, items, checkedAt: new Date().toISOString() })}\n`);
+  const todo = Object.keys(items).filter((slug) => items[slug].value === 'incorporat' && !items[slug].g);
   let done = 0;
-  let missing = 0;
-  for (const it of todo) {
-    if (done >= max) break;
-    const res = await gentleFetch(`${ACTE_API}/acte/${it.slug}`, { pauseMs: 1500 });
+  for (const slug of todo.slice(0, Number(arg('max', 600)))) {
+    const res = await gentleFetch(`${ACTE_API}/acte/${acts.get(slug).slug}`, { pauseMs: 1500 });
     if (res.status === 429) {
       console.log('⏸️  biblioteca actelor: prea multe cereri; mă opresc aici');
       break;
     }
-    const body = await res.json().catch(() => null);
-    if (!body) continue;
-    if (body.generation && body.generation !== states.generation) {
-      // O generație nouă: toate stările de dinainte se recitesc, în bugetul zilelor următoare.
-      states.generation = body.generation;
-      states.dataDate = body.data_date;
-    }
-    done++;
-    if (!body.act) {
-      missing++;
-      states.items[it.slug] = { g: body.generation, value: null };
-      continue;
-    }
-    const s = body.act.status ?? {};
-    states.items[it.slug] = {
-      g: body.generation,
-      value: s.value ?? 'necunoscut',
+    const s = (await res.json().catch(() => null))?.act?.status;
+    if (!s) continue;
+    items[slug] = {
+      g: generation,
+      value: 'incorporat',
       ...(s.from && { from: s.from }),
       ...(s.by?.act_id && { by: { slug: s.by.act_id, cite: s.by.cite } }),
       ...(s.confirmed === false && { unconfirmed: true }),
     };
-    if (done % 100 === 0) writeFileAtomic(STATES, `${JSON.stringify({ ...states, checkedAt: new Date().toISOString() })}\n`);
+    if (++done % 100 === 0) write();
   }
-  writeFileAtomic(STATES, `${JSON.stringify({ ...states, checkedAt: new Date().toISOString() })}\n`);
-  const left = index.items.filter((x) => states.items[x.slug]?.g !== states.generation).length;
-  console.log(`📗 Stări: ${done} citite${missing ? ` (${missing} lipsă din bibliotecă)` : ''}, încă ${left} de citit (generația ${states.generation}, datele din ${states.dataDate})`);
+  write();
+  console.log(`📗 Stări: ${Object.keys(items).length} ordonanțe, ${rejected.size} respinse de Parlament, ${done} legi de încorporare citite, încă ${todo.length - done} de citit (generația ${generation}, datele din ${dataDate})`);
 }
 
 // ─── --report ───────────────────────────────────────────────────────────────────────────────────────────────────

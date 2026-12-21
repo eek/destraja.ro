@@ -5,6 +5,7 @@ import {
   approvedOugs,
   cleanUnrelated,
   docxXmlText,
+  mergeLibrary,
   mergeUnrelated,
   newestFirst,
   ougBefore,
@@ -19,6 +20,7 @@ import {
   parsePortalList,
   portalListUrl,
   prose,
+  rejectedOugs,
   words,
   roDate,
 } from './oug.mjs';
@@ -281,4 +283,60 @@ test('textele modelelor se scurtează la sfârșitul unei fraze sau al unui cuv�
 test('nota de fundamentare din .docx: cuvintele tăiate de Word se lipesc la loc', () => {
   const xml = '<w:p><w:r><w:t>Titlul act</w:t></w:r><w:r><w:t>ului normativ</w:t></w:r></w:p><w:p><w:r><w:t>Ordonan&#539;a</w:t></w:r></w:p>';
   assert.equal(docxXmlText(xml), 'Titlul actului normativ\nOrdonanța');
+});
+
+// Rânduri din exportul bibliotecii actelor (generația 47, 21 decembrie 2026), scurtate la câmpurile folosite.
+const libOug = (number, act_date, title, mo, more = {}) => ({ slug: `oug-${number}-${act_date.slice(0, 4)}`, kind: 'oug', number, year: Number(act_date.slice(0, 4)), act_date, title, mo, in_force_from: mo?.date ?? null, status: 'necunoscut', portal_ids: [1], ...more });
+
+test('biblioteca actelor: OUG nr. 54 și 59/2026, pe care portalul nu le-a dat pe 21 decembrie, intră în listă', () => {
+  const known = { slug: 'oug-53-2026', n: 53, year: 2026, date: '2026-12-14', title: 'pentru modificarea și completarea unor acte normative în domeniul agricol', mo: { number: 1026, bis: false, date: '2026-12-15' }, inForce: '2026-12-15', portalId: 317238, nf: 'https://gov.ro/x' };
+  const items = [{ ...known }];
+  const r = mergeLibrary(items, [
+    libOug('53', '2026-12-14', 'alt titlu', { number: 1, bis: false, date: '2026-12-15' }),
+    libOug('54', '2026-12-18', 'privind unele măsuri fiscal-bugetare, prorogarea unor termene și modificarea și completarea unor acte normative', { number: 1038, bis: false, date: '2026-12-19' }, { portal_ids: [317336] }),
+    libOug('59', '2026-12-18', 'privind unele măsuri în domeniul pensiilor', { number: 1040, bis: false, date: '2026-12-19' }, { portal_ids: [317344] }),
+  ]);
+  assert.deepEqual(r, { added: ['oug-54-2026', 'oug-59-2026'], filled: 0 });
+  assert.deepEqual(items[0], known, 'ce a venit de la portal rămâne');
+  assert.deepEqual(items[1], {
+    slug: 'oug-54-2026', n: 54, year: 2026, date: '2026-12-18',
+    title: 'privind unele măsuri fiscal-bugetare, prorogarea unor termene și modificarea și completarea unor acte normative',
+    mo: { number: 1038, bis: false, date: '2026-12-19' }, inForce: '2026-12-19', portalId: 317336,
+  });
+});
+
+test('biblioteca actelor: completează rândurile goale, fără Monitorul altui act și fără preambul în loc de titlu', () => {
+  const items = [{ slug: 'oug-20-2017', n: 20, year: 2017, date: '2017-03-08', title: '', mo: null, inForce: '2017-03-10', portalId: 186976 }];
+  const r = mergeLibrary(items, [
+    libOug('20', '2017-03-08', 'pentru completarea art. 44 din Ordonanța de urgență a Guvernului nr. 105/2001 privind frontiera de stat a României', { number: 173, bis: false, date: '2017-03-10' }),
+    // OUG nr. 8/2013 are în export Monitorul din 9 aprilie 2015, al legii care a aprobat-o.
+    libOug('8', '2013-02-19', 'privind examinarea medicală și psihologică a personalului cu atribuții în siguranța transporturilor', { number: 242, bis: false, date: '2015-04-09' }, { in_force_from: '2013-02-28' }),
+    libOug('46', '1997-08-12', 'În baza prevederilor art. 114 alin. (4) din Constituția României', { number: 189, bis: false, date: '1997-08-12' }),
+    // Numărul e luat de alt document în bibliotecă, deci pagina actului are alt slug.
+    libOug('7', '2024-02-08', 'Întrucât sprijinirea domeniului agriculturii', { number: 118, bis: false, date: '2024-02-09' }, { slug: 'oug-7-2024-278935' }),
+  ]);
+  assert.equal(r.filled, 1);
+  assert.match(items[0].title, /^pentru completarea art\. 44/);
+  assert.equal(items[0].mo.number, 173);
+  const by = Object.fromEntries(items.map((x) => [x.slug, x]));
+  assert.equal(by['oug-8-2013'].mo, null);
+  assert.equal(by['oug-8-2013'].inForce, '2013-02-28');
+  assert.equal(by['oug-46-1997'].title, '');
+  assert.equal(by['oug-7-2024'].acte, 'oug-7-2024-278935');
+  assert.equal('acte' in by['oug-8-2013'], false);
+});
+
+test('legile care resping ordonanțe: OUG nr. 13/2017 și 159/2022, nu și cele care doar pomenesc o respingere', () => {
+  const law = (number, year, title, from) => ({ slug: `lege-${number}-${year}`, kind: 'lege', number, year, title, in_force_from: from });
+  const r = rejectedOugs([
+    law('8', 2017, 'privind respingerea Ordonanței de urgență a Guvernului nr. 13/2017 pentru modificarea și completarea Legii nr. 286/2009 privind Codul penal', '2017-02-27'),
+    law('326', 2024, 'privind respingerea Ordonanței de urgență a Guvernului nr. 159/2022 pentru modificarea și completarea art. 84 din Legea educației naționale nr. 1/2011', '2024-12-26'),
+    law('61', 2017, 'pentru respingerea Ordonanței de urgență a Guvernului nr. 46/2014 pentru modificarea și completarea Legii nr. 571/2003 privind Codul fiscal', '2017-04-17'),
+    // Titlul ordonanței respinse numește o lege care a aprobat alta: OUG nr. 38/2005 n-a fost respinsă.
+    law('311', 2006, 'privind respingerea Ordonanței de urgență a Guvernului nr. 160/2005 pentru prorogarea termenului de intrare în vigoare a Legii nr. 327/2005 privind aprobarea Ordonanței de urgență a Guvernului nr. 38/2005', '2006-07-20'),
+    law('179', 2010, 'privind respingerea Ordonanței Guvernului nr. 25/2008 pentru modificarea și completarea Ordonanței de urgență a Guvernului nr. 196/2005 privind Fondul pentru mediu', '2010-10-15'),
+    law('67', 2015, 'pentru aprobarea Ordonanței de urgență a Guvernului nr. 8/2013 privind examinarea medicală', '2015-04-12'),
+  ]);
+  assert.deepEqual([...r.keys()].sort(), ['oug-13-2017', 'oug-159-2022', 'oug-160-2005', 'oug-46-2014']);
+  assert.deepEqual(r.get('oug-159-2022'), { slug: 'lege-326-2024', cite: 'Legea nr. 326/2024', from: '2024-12-26' });
 });

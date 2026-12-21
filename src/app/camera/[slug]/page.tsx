@@ -1,8 +1,7 @@
 import { notFound } from 'next/navigation';
 import FollowLine from '@/components/alerts/FollowLine';
-import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, ExternalLink, FileText } from 'lucide-react';
+import { ExternalLink, FileText } from 'lucide-react';
 import {
   cdepParty,
   getBillAmendments,
@@ -13,6 +12,7 @@ import {
   getCommittees,
   getVersionsStatus,
   initiatorLabel,
+  senateNumber,
   registeredYear,
 } from '@/lib/cdep';
 import { isStale, staleness } from '@/lib/fresh';
@@ -28,13 +28,13 @@ import { getMoLaw } from '@/lib/mo';
 import { RISK } from '@/lib/risk';
 import { formatDateRo, todayISO } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
-import { Container, PartyTag, RiskChip, linkCls, panel } from '@/components/ui';
+import { Container, PartyTag, RiskChip, panel } from '@/components/ui';
 import OtherChamberPage from '@/components/bills/OtherChamberPage';
 import { canonicalPath, nonCanonicalPair } from '@/lib/cross-chamber';
 import { RouteSteps } from '@/components/bills/BillRoute';
 import { billRoute, chamberVotes } from '@/lib/bill-route';
 import { chamberStage } from '@/lib/open-data-stage';
-import { chamberConsultation, senateNumber } from '@/lib/open-data';
+import { chamberConsultation } from '@/lib/open-data';
 import WhatYouCanDo from '@/components/camera/WhatYouCanDo';
 import Consultation from '@/components/camera/Consultation';
 import { chamberAction } from '@/lib/camera-now';
@@ -71,6 +71,7 @@ import { chamberHappenings, getBillHistory } from '@/lib/istoric';
 import Cited from '@/components/cite/Cited';
 import Linked from '@/components/links/Linked';
 import ShareBill from '@/components/bills/ShareBill';
+import BackToList from '@/components/bills/BackToList';
 import BillActions from '@/components/bills/BillActions';
 import ChamberPrimary from '@/components/camera/ChamberPrimary';
 import type { ShareInput } from '@/lib/share';
@@ -195,7 +196,7 @@ export default async function CameraBillPage({ params }: PageProps) {
     title: c?.plainTitle ?? bill.titlu,
     number: bill.numar,
     url: `${SITE_URL}/camera/${slug}`,
-    risk: c ? { level: c.riskLevel, score: c.riskScore } : null,
+    risk: c ? { level: c.riskLevel, score: c.riskScore, models: answered } : null,
     stale: isStale(fresh.analysis),
     stage: status.title,
     consultationEnd: f.consultare?.termen ?? null,
@@ -205,10 +206,7 @@ export default async function CameraBillPage({ params }: PageProps) {
   return (
     <Container className="max-w-[920px] py-8 sm:py-12">
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-        <Link href="/camera" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-body hover:text-ink">
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-          Toate proiectele de la Cameră
-        </Link>
+        <BackToList path="/camera">Toate proiectele de la Cameră</BackToList>
         <a
           href={bill.url}
           target="_blank"

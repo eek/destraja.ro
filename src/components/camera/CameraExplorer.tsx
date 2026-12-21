@@ -2,227 +2,122 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ArrowDownRight, ArrowUpRight, CalendarClock, ChevronDown, Clock, Info, Landmark, Megaphone, Search, Wrench, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUp, ArrowUpRight, CalendarClock, ChevronDown, Clock, Info, Landmark, Megaphone, Search, Wrench, X } from 'lucide-react';
 import type { CdepListItem } from '@/lib/cdep';
 import type { RiskLevel } from '@/lib/types';
+import { EMPTY, FIRST, SORTS, STEP, applyFilters, canAmend, fromQuery, hasCard, isAtChamber, isConsulting, join, toQuery, type CameraFilters, type LightRow, type Sort } from '@/lib/camera-list';
 import { RISK } from '@/lib/risk';
 import { STAGES, dayDiff, shortDate, stageLabel, type StageKey } from '@/lib/cdep-text';
-import { countWord, initialRows, normalize, todayISO } from '@/lib/format';
+import { countWord, initialRows, todayISO } from '@/lib/format';
+import { useListAddress } from '@/lib/useListAddress';
 import { trackAttrs } from '@/lib/analytics';
 import { Container, EmptyState, SectionHead, btnSecondary, inputCls, linkCls } from '@/components/ui';
 import { CHAMBER, LEVELS, OutsideLine, RiskWaffle, SectionHeading, StagePath, byLevel, monthLabel, shareWords } from './CameraOverview';
 import { Timeline } from './CameraTimeline';
 import RiskFilter, { chipCls } from '@/components/bills/RiskFilter';
+import { many, nr } from '@/components/uitate/parts';
 import CameraCard from './CameraCard';
 
-const PAGE = 40;
-const ALL: StageKey[] = STAGES.map((s) => s.key);
+const LIST = 'proiecte';
+// Cardurile aduse o dată rămân cât e deschis site-ul: la Înapoi de pe un proiect, lista e întreagă de la început.
+let loaded: CdepListItem[] | null = null;
 
-// Filtrele stau și în adresă (/camera?risc=ridicat&etapa=plen), ca o listă să poată fi trimisă cuiva.
-type Scope = 'acum' | 'toate';
-type Drum = 'mai_riscant' | 'mai_putin_riscant';
-type Sort = 'risc' | 'risc_mic' | 'noi' | 'termen';
-const RISK_PARAM: Record<RiskLevel, string> = { red: 'ridicat', yellow: 'moderat', green: 'redus' };
-const DRUM_PARAM: Record<Drum, string> = { mai_riscant: 'mai-riscant', mai_putin_riscant: 'mai-putin-riscant' };
-const SORTS: { key: Sort; label: string; title: string }[] = [
-  { key: 'risc', label: 'Cele mai riscante', title: 'de la cel mai riscant' },
-  { key: 'risc_mic', label: 'Cele mai puțin riscante', title: 'de la cel mai puțin riscant' },
-  { key: 'noi', label: 'Cele mai noi', title: 'de la cel mai nou' },
-  { key: 'termen', label: 'Termen apropiat', title: 'după termenul de amendamente' },
-];
-const find = <T extends string>(map: Record<T, string>, v: string | null) => (Object.keys(map) as T[]).find((k) => map[k] === v) ?? null;
-
-function Section({ id, children, first = false }: { id: string; children: ReactNode; first?: boolean }) {
+function Section({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-titlu`} className={`scroll-mt-20 py-14 lg:py-[88px] ${first ? 'pt-10 lg:pt-14' : 'border-t border-line'}`}>
+    <section id={id} aria-labelledby={`${id}-titlu`} className="deferred scroll-mt-20 border-t border-line py-14 lg:py-[88px]">
       <Container>{children}</Container>
     </section>
   );
 }
 
+/** Lista cu filtre și cifrele de sub ea. `rows` + `cards`: ce vine în pagină (src/lib/camera-list.ts); restul, la nevoie. */
 export default function CameraExplorer({
-  items,
-  pages,
+  rows,
+  cards,
   builtOn,
   year,
-  compared,
 }: {
-  items: CdepListItem[];
-  pages: string[];
+  rows: LightRow[];
+  cards: CdepListItem[];
   builtOn: string;
   /** Anul listei de pe cdep.ro; proiectele cu `an` mai mic vin din anii trecuți și sunt încă în dezbatere. */
   year: number;
-  compared: number;
 }) {
   const [today, setToday] = useState(builtOn);
   useEffect(() => setToday(todayISO()), []);
-  const withPage = useMemo(() => new Set(pages), [pages]);
+  const { filters, visible, update, more } = useListAddress({ id: LIST, empty: EMPTY, from: fromQuery, to: toQuery, first: FIRST, step: STEP });
+  const { scope, stage, risk, drum, month, deadline, fixable: fixOnly, consulting: consultOnly, older: oldOnly, sort, q: query } = filters;
+  const day = deadline === 'deschis' ? null : deadline;
 
-  const [query, setQuery] = useState('');
-  const [scope, setScope] = useState<Scope>('acum');
-  const [stage, setStage] = useState<StageKey | null>(null);
-  const [risk, setRisk] = useState<RiskLevel | null>(null);
-  const [drum, setDrum] = useState<Drum | null>(null);
-  const [month, setMonth] = useState<string | null>(null);
-  const [day, setDay] = useState<string | null>(null);
-  const [openOnly, setOpenOnly] = useState(false);
-  // Doar proiectele la care o schimbare punctuală ar face legea acceptabilă (scripts/straja-balance.mjs).
-  const [fixOnly, setFixOnly] = useState(false);
-  // Doar proiectele în consultare publică la Cameră (când e prima sesizată), cu termenul încă deschis.
-  const [consultOnly, setConsultOnly] = useState(false);
-  // Doar proiectele înregistrate în anii trecuți și încă în dezbatere (scripts/straja-cdep-vechi.mjs).
-  const [oldOnly, setOldOnly] = useState(false);
-  const [sort, setSort] = useState<Sort>('risc');
-  const [visible, setVisible] = useState(PAGE);
-  const [ready, setReady] = useState(false);
-
-  // Starea din adresă, o dată la încărcare; apoi adresa urmează filtrele.
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
-    const etapa = q.get('etapa');
-    if (etapa === 'toate' || q.get('domeniu') === 'toate') setScope('toate');
-    if (etapa && ALL.includes(etapa as StageKey)) {
-      setStage(etapa as StageKey);
-      if (!CHAMBER.includes(etapa as StageKey)) setScope('toate');
-    }
-    setRisk(find(RISK_PARAM, q.get('risc')));
-    setDrum(find(DRUM_PARAM, q.get('drum')));
-    if (/^\d{4}-\d{2}$/.test(q.get('luna') ?? '')) setMonth(q.get('luna'));
-    if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('termen') ?? '')) setDay(q.get('termen'));
-    setOpenOnly(q.get('termen') === 'deschis');
-    setFixOnly(q.get('reparabile') === 'da');
-    setConsultOnly(q.get('consultare') === 'deschisa');
-    setOldOnly(q.get('an') === 'vechi');
-    const ordine = q.get('ordine') as Sort | null;
-    if (ordine && SORTS.some((s) => s.key === ordine)) setSort(ordine);
-    setQuery(q.get('q') ?? '');
-    setReady(true);
+  const [full, setFull] = useState(loaded);
+  const [failed, setFailed] = useState(false);
+  const loading = useRef(false);
+  const load = useCallback(() => {
+    if (loaded || loading.current) return;
+    loading.current = true;
+    setFailed(false);
+    fetch('/camera/proiecte.json')
+      .then((r) => (r.ok ? (r.json() as Promise<CdepListItem[]>) : Promise.reject(new Error(String(r.status)))))
+      .then((list) => setFull((loaded = list)))
+      .catch(() => setFailed(true))
+      .finally(() => (loading.current = false));
   }, []);
-  useEffect(() => {
-    if (!ready) return;
-    const q = new URLSearchParams();
-    if (scope === 'toate') q.set('domeniu', 'toate');
-    if (stage) q.set('etapa', stage);
-    if (risk) q.set('risc', RISK_PARAM[risk]);
-    if (drum) q.set('drum', DRUM_PARAM[drum]);
-    if (month) q.set('luna', month);
-    if (day) q.set('termen', day);
-    else if (openOnly) q.set('termen', 'deschis');
-    if (fixOnly) q.set('reparabile', 'da');
-    if (consultOnly) q.set('consultare', 'deschisa');
-    if (oldOnly) q.set('an', 'vechi');
-    if (sort !== 'risc') q.set('ordine', sort);
-    if (query.trim()) q.set('q', query.trim());
-    const url = `${window.location.pathname}${q.size ? `?${q}` : ''}${window.location.hash}`;
-    if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(null, '', url);
-  }, [ready, scope, stage, risk, drum, month, day, openOnly, fixOnly, consultOnly, oldOnly, sort, query]);
+  const items = useMemo(() => full ?? join(rows, cards), [full, rows, cards]);
 
   // „Acum” = proiectele aflate la Cameră, inclusiv cele înregistrate în anii trecuți; „toate” = tot ce s-a înregistrat în
   // anul listei. Distribuția, vitrina și cronologia descriu universul ales.
-  const here = useMemo(() => items.filter((p) => CHAMBER.includes(p.stage)), [items]);
+  const here = useMemo(() => items.filter(isAtChamber), [items]);
   const thisYear = useMemo(() => items.filter((p) => p.an === year), [items, year]);
   const universe = scope === 'acum' ? here : thisYear;
   const olderCount = useMemo(() => universe.filter((p) => p.an < year).length, [universe, year]);
   const counts = useMemo(() => byLevel(universe), [universe]);
   const rated = LEVELS.reduce((s, l) => s + counts[l], 0);
-  const open = (p: CdepListItem) => p.termenAmendamente !== null && p.termenAmendamente >= today;
   const fixable = useMemo(() => universe.filter((p) => p.balance?.fix).length, [universe]);
-  const consulting = useCallback((p: CdepListItem) => p.consultare !== null && p.consultare.termen >= today, [today]);
-  const inConsultation = useMemo(() => universe.filter(consulting).length, [universe, consulting]);
+  const inConsultation = useMemo(() => universe.filter((p) => isConsulting(p, today)).length, [universe, today]);
+  const openCount = useMemo(() => universe.filter((p) => canAmend(p, today)).length, [universe, today]);
+  const drums = useMemo(() => ({ mai_riscant: universe.filter((p) => p.textChange?.direction === 'mai_riscant').length, mai_putin_riscant: universe.filter((p) => p.textChange?.direction === 'mai_putin_riscant').length }), [universe]);
+  const byModels = useMemo(() => ({ three: universe.filter((p) => p.risk?.models === 3).length, one: universe.filter((p) => p.risk?.models === 1).length }), [universe]);
 
-  const list = useMemo(() => {
-    const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
-    const deadline = (p: CdepListItem) => (p.termenAmendamente && p.termenAmendamente >= today ? p.termenAmendamente : '9999');
-    // Fără analiză = la coada listei, în ambele ordini după risc.
-    const score = (p: CdepListItem, low: boolean) => (p.risk ? (low ? -p.risk.score : p.risk.score) : -99);
-    return universe
-      .filter((p) => !stage || p.stage === stage)
-      .filter((p) => !risk || p.risk?.level === risk)
-      .filter((p) => !drum || p.textChange?.direction === drum)
-      .filter((p) => !month || p.inregistrat.startsWith(month))
-      .filter((p) => !fixOnly || Boolean(p.balance?.fix))
-      .filter((p) => !consultOnly || consulting(p))
-      .filter((p) => !oldOnly || p.an < year)
-      .filter((p) => (day ? p.termenAmendamente === day : !openOnly || (p.termenAmendamente !== null && p.termenAmendamente >= today)))
-      .filter((p) => {
-        const text = normalize(`${p.numar} ${p.titlu} ${p.risk?.plainTitle ?? ''} ${p.raport.join(' ')}`);
-        return terms.every((t) => text.includes(t));
-      })
-      .sort(
-        (a, b) =>
-          (sort === 'termen'
-            ? deadline(a).localeCompare(deadline(b))
-            : sort === 'risc' || sort === 'risc_mic'
-              ? score(b, sort === 'risc_mic') - score(a, sort === 'risc_mic')
-              : 0) ||
-          b.inregistrat.localeCompare(a.inregistrat) ||
-          b.idp - a.idp,
-      );
-  }, [universe, stage, risk, drum, month, day, openOnly, fixOnly, consultOnly, oldOnly, year, query, sort, today]);
+  const list = useMemo(() => applyFilters(items, filters, { today, year }), [items, filters, today, year]);
+  const shown = initialRows(list.length, visible);
+  const page = list.slice(0, shown);
+  // Cardurile care nu sunt în pagină și căutarea în titluri au nevoie de fișierul întreg.
+  const missing = !full && (query.trim() !== '' || !page.every(hasCard));
+  useEffect(() => {
+    if (missing) load();
+  }, [missing, load]);
 
-  const touched = () => setVisible(PAGE);
-  const reset = () => {
-    setQuery('');
-    setStage(null);
-    setRisk(null);
-    setDrum(null);
-    setMonth(null);
-    setDay(null);
-    setOpenOnly(false);
-    setFixOnly(false);
-    setConsultOnly(false);
-    setOldOnly(false);
-    setVisible(PAGE);
-  };
-  const pickScope = (s: Scope) => {
-    setScope(s);
-    if (s === 'acum' && stage && !CHAMBER.includes(stage)) setStage(null);
-    touched();
-  };
+  const reset = () => update({ ...EMPTY, scope, sort });
+  const pickScope = (s: CameraFilters['scope']) => update(s === 'acum' && stage && !CHAMBER.includes(stage) ? { scope: s, stage: null } : { scope: s });
   // Callback-uri stabile, ca graficele (memo) să nu se redeseneze la fiecare literă din căutare.
-  const pickStage = useCallback((s: StageKey | null) => {
-    if (s && !CHAMBER.includes(s)) setScope('toate');
-    setStage(s);
-    setVisible(PAGE);
-  }, []);
-  const pickRisk = useCallback((l: RiskLevel | null) => {
-    setRisk(l);
-    setVisible(PAGE);
-  }, []);
-  const pickMonth = useCallback((m: string | null) => {
-    setMonth(m);
-    setVisible(PAGE);
-  }, []);
-  const pickDay = useCallback((d: string | null) => {
-    setDay(d);
-    if (d) {
-      setSort('termen');
-      document.getElementById('proiecte')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    setVisible(PAGE);
-  }, []);
+  const pickStage = useCallback((s: StageKey | null) => update(s && !CHAMBER.includes(s) ? { scope: 'toate', stage: s } : { stage: s }), [update]);
+  const pickRisk = useCallback((l: RiskLevel | null) => update({ risk: l }), [update]);
+  const pickMonth = useCallback((m: string | null) => update({ month: m }), [update]);
+  const pickDay = useCallback(
+    (d: string | null) => {
+      update(d ? { deadline: d, sort: 'termen' } : { deadline: null });
+      if (d) document.getElementById(LIST)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    [update],
+  );
 
-  // Vitrina: câte șase proiecte pe temă; „vezi toate” aplică același filtru listei.
-  const worse = universe.filter((p) => p.textChange?.direction === 'mai_riscant');
-  const better = universe.filter((p) => p.textChange?.direction === 'mai_putin_riscant');
-  const openList = universe.filter(open);
   const where = scope === 'acum' ? 'aflate acum la Cameră' : `înregistrate la Cameră în ${year}`;
-  const n = (k: number) => countWord(k, 'proiect', 'proiecte');
+  const n = (k: number) => many(k, 'proiect', 'proiecte');
 
   // Filtrele active, ca etichete care se pot scoate una câte una.
-  const active: { key: string; label: string; level?: RiskLevel; clear: () => void }[] = [
+  const active = [
     scope === 'toate' && { key: 'domeniu', label: `Toate din ${year}`, clear: () => pickScope('acum') },
-    stage && { key: 'etapa', label: stageLabel(stage), clear: () => setStage(null) },
-    risk && { key: 'risc', label: RISK[risk].label, level: risk, clear: () => setRisk(null) },
-    drum && { key: 'drum', label: drum === 'mai_riscant' ? 'Mai riscante pe drum' : 'Îmblânzite pe drum', clear: () => setDrum(null) },
-    month && { key: 'luna', label: `Înregistrate în ${monthLabel(month)}`, clear: () => setMonth(null) },
-    day && { key: 'zi', label: `Amendamente până pe ${shortDate(day)}`, clear: () => setDay(null) },
-    !day && openOnly && { key: 'termen', label: 'Termen de amendamente deschis', clear: () => setOpenOnly(false) },
-    fixOnly && { key: 'reparabile', label: 'Se pot repara', clear: () => setFixOnly(false) },
-    consultOnly && { key: 'consultare', label: 'În consultare publică', clear: () => setConsultOnly(false) },
-    oldOnly && { key: 'an', label: 'Din anii trecuți', clear: () => setOldOnly(false) },
-    query.trim() && { key: 'q', label: `„${query.trim()}”`, clear: () => setQuery('') },
-  ].filter(Boolean) as { key: string; label: string; level?: RiskLevel; clear: () => void }[];
+    stage && { key: 'etapa', label: stageLabel(stage), clear: () => update({ stage: null }) },
+    risk && { key: 'risc', label: RISK[risk].label, clear: () => update({ risk: null }) },
+    drum && { key: 'drum', label: drum === 'mai_riscant' ? 'Mai riscante pe drum' : 'Îmblânzite pe drum', clear: () => update({ drum: null }) },
+    month && { key: 'luna', label: `Înregistrate în ${monthLabel(month)}`, clear: () => update({ month: null }) },
+    day && { key: 'zi', label: `Amendamente până pe ${shortDate(day)}`, clear: () => update({ deadline: null }) },
+    deadline === 'deschis' && { key: 'termen', label: 'Termen de amendamente deschis', clear: () => update({ deadline: null }) },
+    fixOnly && { key: 'reparabile', label: 'Se pot repara', clear: () => update({ fixable: false }) },
+    consultOnly && { key: 'consultare', label: 'În consultare publică', clear: () => update({ consulting: false }) },
+    oldOnly && { key: 'an', label: 'Din anii trecuți', clear: () => update({ older: false }) },
+    query.trim() && { key: 'q', label: `„${query.trim()}”`, clear: () => update({ q: '' }) },
+  ].filter(Boolean) as { key: string; label: string; clear: () => void }[];
   const narrowed = active.some((f) => f.key !== 'domeniu' && f.key !== 'q');
 
   // Bara de jos: apare când ai ales un filtru mai sus și lista nu e pe ecran.
@@ -239,11 +134,10 @@ export default function CameraExplorer({
 
   // Deschiderea: cifrele care contează întâi, calculate în browser pentru ziua de azi.
   const hereCounts = byLevel(here);
-  const hereOpen = here.filter(open);
+  const hereOpen = here.filter((p) => canAmend(p, today));
   const lastDays = hereOpen.length ? Math.max(...hereOpen.map((p) => dayDiff(p.termenAmendamente!, today))) : null;
   const pct = rated ? Math.round((counts.red / rated) * 100) : 0;
   const atCommittee = here.filter((p) => p.stage === 'comisii').length;
-  const shown = initialRows(list.length, visible);
 
   const scopeKey = (e: KeyboardEvent) => {
     if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
@@ -309,66 +203,19 @@ export default function CameraExplorer({
         </div>
       </Container>
 
-      <Section id="risc" first>
-        {/* Procentul e din proiectele analizate, nu din toate: titlul spune asta, iar textul dă întâi câte sunt analizate
-            (pe 13 decembrie, „13 din 100” era din 978 analizate, din 2.336). */}
-        <SectionHeading
-          id="risc-titlu"
-          title={
-            rated < universe.length
-              ? `${pct} din 100 de proiecte analizate ${pct === 1 ? 'are' : 'au'} risc ridicat`
-              : pct === 1
-                ? '1 din 100 are risc ridicat'
-                : `${pct} din 100 au risc ridicat`
-          }
-        >
-          {rated < universe.length ? (
-            <>
-              Am analizat <strong className="font-semibold text-ink">{rated}</strong> din cele {universe.length}
-              {countWord(universe.length, 'proiect', 'proiecte').replace(/^\d+/, '')} {where} ({Math.round((rated / universe.length) * 100)}%); încă fără analiză:{' '}
-              {universe.length - rated}. Dintre cele analizate, <strong className="font-semibold text-ink">{counts.red}</strong> au scor de risc de la 6,8 în sus.{' '}
-              {shareWords(counts.yellow, rated)} au risc moderat, iar restul, risc redus.
-            </>
-          ) : (
-            <>
-              Din cele <strong className="font-semibold text-ink">{universe.length}</strong>
-              {countWord(universe.length, 'proiect', 'proiecte').replace(/^\d+/, '')} {where}, <strong className="font-semibold text-ink">{counts.red}</strong> au
-              scor de risc de la 6,8 în sus. {shareWords(counts.yellow, rated)} au risc moderat, iar restul, risc redus.
-            </>
-          )}
-        </SectionHeading>
-        <RiskWaffle
-          counts={counts}
-          risk={risk}
-          onRisk={pickRisk}
-        />
-        <p className="mt-6 flex max-w-[70ch] items-start gap-2.5 text-sm leading-relaxed text-muted">
-          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-          <span>
-            Fiecare pătrățel e un proiect. Scorul, de la 0 la 10, vine din evaluările date de Gemini, Claude și ChatGPT. Nu e un verdict juridic: verde
-            înseamnă risc redus, nu „lege bună”.{' '}
-            <Link href="/metodologie" className={linkCls}>
-              Cum dăm scorul
-            </Link>
-          </span>
-        </p>
-      </Section>
-
-      <section id="proiecte" ref={listRef} aria-labelledby="proiecte-titlu" className="scroll-mt-20 border-t border-line py-14 lg:py-[88px]">
+      <section id={LIST} ref={listRef} aria-labelledby="proiecte-titlu" className="scroll-mt-16 pt-8 pb-14 lg:pt-12 lg:pb-[88px]">
         <Container>
           <SectionHead id="proiecte-titlu" title="Ce se schimbă pentru tine?" lead="Alege ce te privește. Citește explicația. Propune un amendament cât timp termenul e deschis." />
           <div className="mt-8 space-y-3 border-b border-line pb-5">
             <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(220px,320px)]">
               <label className="relative block">
-                <span className="sr-only">Caută după număr, titlu sau comisie</span>
+                <span className="sr-only">Caută după număr (PL-x, B sau L), titlu sau comisie</span>
                 <Search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted" aria-hidden />
                 <input
                   type="search"
                   value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    touched();
-                  }}
+                  onFocus={load}
+                  onChange={(e) => update({ q: e.target.value })}
                   placeholder="Caută: Codul penal, pensii, PL-x 353…"
                   className={`${inputCls} pl-11 pr-4`}
                   autoComplete="off"
@@ -389,42 +236,36 @@ export default function CameraExplorer({
               </label>
             </div>
 
-            <RiskFilter counts={counts} value={risk} onChange={pickRisk} />
+            <RiskFilter counts={counts} total={universe.length} value={risk} onChange={pickRisk} />
 
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-wrap gap-2">
+              {/* Pe telefon, pe un singur rând care se derulează: șase butoane unul sub altul împingeau primul proiect cu un ecran mai jos. */}
+              <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-0.5 [&>button]:shrink-0 sm:mx-0 sm:flex-wrap sm:px-0">
                 {inConsultation > 0 && (
                   <button
                     type="button"
                     aria-pressed={consultOnly}
                     title="Proiecte la care Camera e prima sesizată și oricine poate trimite o propunere, până la termen"
-                    onClick={() => {
-                      setConsultOnly(!consultOnly);
-                      touched();
-                    }}
+                    onClick={() => update({ consulting: !consultOnly })}
                     {...trackAttrs('camera_filter', { filter: 'consultation', value: consultOnly ? 'off' : 'on' })}
                     className={chipCls(consultOnly)}
                   >
                     <Megaphone className="h-4 w-4" aria-hidden />
                     În consultare publică
-                    <span className="font-normal tabular-nums opacity-80">{inConsultation}</span>
+                    <span className="font-normal tabular-nums opacity-80">{nr(inConsultation)}</span>
                   </button>
                 )}
-                {openList.length > 0 && (
+                {openCount > 0 && (
                   <button
                     type="button"
-                    aria-pressed={openOnly || Boolean(day)}
-                    onClick={() => {
-                      setDay(null);
-                      setOpenOnly(!(openOnly || day));
-                      touched();
-                    }}
-                    {...trackAttrs('camera_filter', { filter: 'open_deadline', value: openOnly ? 'off' : 'on' })}
-                    className={chipCls(openOnly || Boolean(day))}
+                    aria-pressed={Boolean(deadline)}
+                    onClick={() => update({ deadline: deadline ? null : 'deschis' })}
+                    {...trackAttrs('camera_filter', { filter: 'open_deadline', value: deadline ? 'off' : 'on' })}
+                    className={chipCls(Boolean(deadline))}
                   >
                     <Clock className="h-4 w-4" aria-hidden />
                     Se pot amenda acum
-                    <span className="font-normal tabular-nums opacity-80">{openList.length}</span>
+                    <span className="font-normal tabular-nums opacity-80">{openCount}</span>
                   </button>
                 )}
                 {fixable > 0 && (
@@ -432,16 +273,13 @@ export default function CameraExplorer({
                     type="button"
                     aria-pressed={fixOnly}
                     title="Proiecte la care o schimbare punctuală, de exemplu un amendament, ar face legea acceptabilă"
-                    onClick={() => {
-                      setFixOnly(!fixOnly);
-                      touched();
-                    }}
+                    onClick={() => update({ fixable: !fixOnly })}
                     {...trackAttrs('camera_filter', { filter: 'fixable', value: fixOnly ? 'off' : 'on' })}
                     className={chipCls(fixOnly)}
                   >
                     <Wrench className="h-4 w-4" aria-hidden />
                     Se pot repara
-                    <span className="font-normal tabular-nums opacity-80">{fixable}</span>
+                    <span className="font-normal tabular-nums opacity-80">{nr(fixable)}</span>
                   </button>
                 )}
                 {olderCount > 0 && (
@@ -449,22 +287,19 @@ export default function CameraExplorer({
                     type="button"
                     aria-pressed={oldOnly}
                     title="Proiecte înregistrate la Cameră înainte de acest an și aflate încă în dezbatere"
-                    onClick={() => {
-                      setOldOnly(!oldOnly);
-                      touched();
-                    }}
+                    onClick={() => update({ older: !oldOnly })}
                     {...trackAttrs('camera_filter', { filter: 'older_years', value: oldOnly ? 'off' : 'on' })}
                     className={chipCls(oldOnly)}
                   >
                     <CalendarClock className="h-4 w-4" aria-hidden />
                     Din anii trecuți
-                    <span className="font-normal tabular-nums opacity-80">{olderCount}</span>
+                    <span className="font-normal tabular-nums opacity-80">{nr(olderCount)}</span>
                   </button>
                 )}
                 {(
                   [
-                    ['mai_riscant', 'Mai riscante pe drum', worse.length, ArrowUpRight],
-                    ['mai_putin_riscant', 'Îmblânzite pe drum', better.length, ArrowDownRight],
+                    ['mai_riscant', 'Mai riscante pe drum', drums.mai_riscant, ArrowUpRight],
+                    ['mai_putin_riscant', 'Îmblânzite pe drum', drums.mai_putin_riscant, ArrowDownRight],
                   ] as const
                 ).map(
                   ([k, label, total, Icon]) =>
@@ -473,16 +308,13 @@ export default function CameraExplorer({
                         key={k}
                         type="button"
                         aria-pressed={drum === k}
-                        onClick={() => {
-                          setDrum(drum === k ? null : k);
-                          touched();
-                        }}
+                        onClick={() => update({ drum: drum === k ? null : k })}
                         {...trackAttrs('camera_filter', { filter: 'text_change', value: k })}
                         className={chipCls(drum === k)}
                       >
                         <Icon className="h-4 w-4" aria-hidden />
                         {label}
-                        <span className="font-normal tabular-nums opacity-80">{total}</span>
+                        <span className="font-normal tabular-nums opacity-80">{nr(total)}</span>
                       </button>
                     ),
                 )}
@@ -492,7 +324,7 @@ export default function CameraExplorer({
                 <span className="relative">
                   <select
                     value={sort}
-                    onChange={(e) => setSort(e.target.value as Sort)}
+                    onChange={(e) => update({ sort: e.target.value as Sort })}
                     className="h-10 appearance-none rounded-lg border border-line bg-surface pl-3 pr-9 text-sm font-semibold text-ink focus:border-brand focus:outline-none"
                   >
                     {SORTS.map((st) => (
@@ -509,7 +341,13 @@ export default function CameraExplorer({
 
           <div className="flex min-h-14 flex-wrap items-center justify-between gap-3 py-3">
             <p role="status" aria-live="polite" className="text-sm text-muted">
-              <strong className="font-semibold text-ink">{n(list.length)}</strong> {narrowed || query.trim() ? 'corespund alegerilor tale' : where}
+              {missing ? (
+                'Se încarcă lista…'
+              ) : (
+                <>
+                  <strong className="font-semibold text-ink">{n(list.length)}</strong> {narrowed || query.trim() ? `${list.length === 1 ? 'corespunde' : 'corespund'} alegerilor tale` : where}
+                </>
+              )}
             </p>
             <div className="flex flex-wrap items-center gap-2">
               {active
@@ -518,10 +356,7 @@ export default function CameraExplorer({
                   <button
                     key={f.key}
                     type="button"
-                    onClick={() => {
-                      f.clear();
-                      touched();
-                    }}
+                    onClick={f.clear}
                     className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-brand-soft px-3 text-xs font-semibold text-ink"
                   >
                     {f.label}
@@ -537,10 +372,20 @@ export default function CameraExplorer({
             </div>
           </div>
 
-          {list.length === 0 ? (
+          {missing && failed ? (
+            <EmptyState
+              title="Lista nu s-a putut încărca"
+              text="Verifică legătura la internet și încearcă din nou."
+              action={
+                <button type="button" onClick={load} className={`${btnSecondary} min-h-11 px-5 text-sm`}>
+                  Încearcă din nou
+                </button>
+              }
+            />
+          ) : list.length === 0 && !missing ? (
             <EmptyState
               title="Niciun proiect nu se potrivește"
-              text="Încearcă un singur cuvânt din titlu, numărul fără „PL-x” sau toate proiectele din an."
+              text="Încearcă un singur cuvânt din titlu, doar numărul (353) sau toate proiectele din an."
               action={
                 <button type="button" onClick={reset} className={`${btnSecondary} min-h-11 px-5 text-sm`}>
                   <X className="h-4 w-4" aria-hidden />
@@ -551,17 +396,17 @@ export default function CameraExplorer({
           ) : (
             <>
               <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {list.slice(0, shown).map((p) => (
-                  <CameraCard key={p.slug} p={p} today={today} year={year} withPage={withPage} />
+                {page.filter(hasCard).map((p) => (
+                  <CameraCard key={p.slug} p={p} today={today} year={year} />
                 ))}
               </div>
               <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
                 <p className="text-sm tabular-nums text-muted">
-                  Afișate {shown} din {list.length}
+                  Afișate {nr(shown)} din {nr(list.length)}
                 </p>
                 {shown < list.length && (
-                  <button type="button" onClick={() => setVisible((v) => v + PAGE)} className={`${btnSecondary} min-h-12 px-5 text-sm`}>
-                    Arată încă {initialRows(list.length, visible + PAGE) - shown} proiecte
+                  <button type="button" onFocus={load} onPointerEnter={load} onClick={more} className={`${btnSecondary} min-h-12 px-5 text-sm`}>
+                    Arată încă {initialRows(list.length, visible + STEP) - shown} proiecte
                     <ChevronDown className="h-4 w-4" aria-hidden />
                   </button>
                 )}
@@ -570,6 +415,53 @@ export default function CameraExplorer({
           )}
         </Container>
       </section>
+
+      <Section id="risc">
+        {/* Procentul e din proiectele analizate, nu din toate: titlul spune asta, iar textul dă întâi câte sunt analizate
+            (pe 13 decembrie, „13 din 100” era din 978 analizate, din 2.336). */}
+        <SectionHeading
+          id="risc-titlu"
+          title={
+            rated < universe.length
+              ? `${pct} din 100 de proiecte analizate ${pct === 1 ? 'are' : 'au'} risc ridicat`
+              : pct === 1
+                ? '1 din 100 are risc ridicat'
+                : `${pct} din 100 au risc ridicat`
+          }
+        >
+          {rated < universe.length ? (
+            <>
+              Am analizat <strong className="font-semibold text-ink">{nr(rated)}</strong> din cele {nr(universe.length)}
+              {countWord(universe.length, 'proiect', 'proiecte').replace(/^\d+/, '')} {where} ({Math.round((rated / universe.length) * 100)}%); încă fără analiză:{' '}
+              {universe.length - rated}. Dintre cele analizate, <strong className="font-semibold text-ink">{counts.red}</strong> au scor de risc de la 6,8 în sus.{' '}
+              {shareWords(counts.yellow, rated)} au risc moderat, iar restul, risc redus.
+            </>
+          ) : (
+            <>
+              Din cele <strong className="font-semibold text-ink">{nr(universe.length)}</strong>
+              {countWord(universe.length, 'proiect', 'proiecte').replace(/^\d+/, '')} {where}, <strong className="font-semibold text-ink">{counts.red}</strong> au
+              scor de risc de la 6,8 în sus. {shareWords(counts.yellow, rated)} au risc moderat, iar restul, risc redus.
+            </>
+          )}
+        </SectionHeading>
+        <RiskWaffle
+          counts={counts}
+          risk={risk}
+          onRisk={pickRisk}
+        />
+        <p className="mt-6 flex max-w-[70ch] items-start gap-2.5 text-sm leading-relaxed text-muted">
+          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <span>
+            Fiecare pătrățel e un proiect. Scorul, de la 0 la 10, e dat de modele AI: la {n(byModels.three)} au răspuns toate trei (Gemini, Claude și
+            ChatGPT)
+            {byModels.one > 0 && `, la ${n(byModels.one)} doar unul, iar atunci lângă scor scrie „1 din 3 modele”`}. Nu e un verdict juridic: verde înseamnă risc
+            redus, nu „lege bună”.{' '}
+            <Link href="/metodologie" className={linkCls}>
+              Cum dăm scorul
+            </Link>
+          </span>
+        </p>
+      </Section>
 
       <Section id="etape">
         <SectionHeading id="etape-titlu" title={`${shareWords(atCommittee, here.length)} stau încă la comisii`}>
@@ -588,7 +480,6 @@ export default function CameraExplorer({
           list={universe}
           year={year}
           today={today}
-          withPage={withPage}
           month={month}
           day={day}
           onMonth={pickMonth}
@@ -613,7 +504,7 @@ export default function CameraExplorer({
             className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-[10px] bg-on-band px-3.5 text-[14.5px] font-bold text-band"
           >
             Vezi lista
-            <ArrowDown className="h-4 w-4" aria-hidden />
+            <ArrowUp className="h-4 w-4" aria-hidden />
           </a>
         </div>
       </div>

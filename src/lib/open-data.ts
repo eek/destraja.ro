@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { BillAnalysis, EnrichedBill, RiskLevel } from './types';
 import { getPairwise, PAIRWISE_MODEL } from './pairwise';
 import { getAllBills, getBillBySlug, getDataSyncedAt } from './bills';
-import { getCdepAnalysis, getCdepBill, getCdepIndex, getCommittees, type CdepBill, type CdepRow } from './cdep';
+import { getCdepAnalysis, getCdepBill, getCdepIndex, getCommittees, senateNumber, type CdepBill, type CdepRow } from './cdep';
 import { resolveStatus, type BillStatus } from './bill-status';
 import { AT_CHAMBER_STAGES, daysBetween, lastProceduralStep } from './uitate';
 import { CONTENT_LICENSE, SITE_URL } from './site';
@@ -159,11 +159,6 @@ const FORM_LABEL: Record<string, string> = {
 };
 /** Forma citită: coverage.form la analizele cu tot textul (whole-text-v1), altfel version (analizele mai vechi ale Camerei). */
 const formKey = (a: BillAnalysis | null) => a?.coverage?.form ?? a?.version ?? null;
-// „L630/22.12.2025” (numărul de la Senat, cu data înregistrării) → „L630/2025”.
-export const senateNumber = (s: string | null | undefined) => {
-  const m = s?.match(/^([A-Za-z]+)\s*(\d+)\/(?:\d{1,2}\.\d{1,2}\.)?(\d{4})/);
-  return m ? `${m[1].toUpperCase()}${m[2]}/${m[3]}` : null;
-};
 const unique = (list: (string | null | undefined)[]) => [...new Set(list.filter((n): n is string => Boolean(n)))];
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 export const BUILT_AT = new Date().toISOString();
@@ -310,13 +305,8 @@ async function chamberRecipients(bill: CdepBill): Promise<Recipient[]> {
 
 // ─── Legăturile Senat → Cameră ─────────────────────────────────────────────────────────────────────────────────────
 
-const senateRegistered = (b: EnrichedBill) => {
-  const t = b.timeline.find((x) => /înregistrat la senat/i.test(x.action)) ?? b.timeline[0];
-  return isoDate(t?.date);
-};
-
 interface Links {
-  /** Proiectul Senatului → proiectul Camerei, când legătura e plauzibilă și unică. */
+  /** Proiectul Senatului → proiectul Camerei, după câmpul `senat` din data/cdep. */
   bySenate: Map<string, { row: CdepRow; bill: CdepBill }>;
   /** Proiectele Camerei care primesc dosar propriu, cu fișa lor. */
   chamber: { row: CdepRow; bill: CdepBill }[];

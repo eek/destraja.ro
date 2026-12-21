@@ -317,7 +317,7 @@ export function computeUitate(input: UitateInput): UitateData {
       const band = bandOf(last?.date ?? null, today);
       if (band !== 'pana1' && band !== 'necunoscut') out = 'nemiscat';
       if (band === 'necunoscut') out = 'necunoscut';
-      const senat = row.senat ?? bill?.senat;
+      const senat = row.senat;
       const href = senat ? `/legi/${senat}` : pages.has(row.slug) ? `/camera/${row.slug}` : row.url;
       const dec = bill?.fisa.cameraDecizionala ? plain(bill.fisa.cameraDecizionala) : '';
       waiting.push({
@@ -571,12 +571,4 @@ export function stillness(bill: CdepBill, today: string, status: ReturnType<type
     checkedLongAgo: daysBetween(checkedOn, today) > CHECK_OLD_DAYS,
     url: bill.url,
   };
-}
-
-/** Același calcul pentru fișa Camerei legată de un proiect al Senatului („PL-x 755/2026” → plx-755-2026). */
-export async function stillnessOfNumber(numar: string | null | undefined, today: string): Promise<Stillness | null> {
-  const m = numar?.match(/^\s*pl-?x\s*(\d+)\/(\d{4})/i);
-  if (!m) return null;
-  const bill = await getCdepBill(`plx-${m[1]}-${m[2]}`);
-  return bill ? stillness(bill, today) : null;
 }

@@ -3,7 +3,7 @@ import { getCdepBill } from './cdep';
 import { addDays, todayISO } from './format';
 import { isoDate } from './bill-ids';
 import { chamberRow, senateRow } from './istoric';
-import { BUILT_AT, getBillSummaries, getLinkedChamberBill, type BillSummary } from './open-data';
+import { BUILT_AT, getBillSummaries, getLinkedChamberBill, getMovedSlugs, type BillSummary } from './open-data';
 import { SITE_URL } from './site';
 import { EVENTS_DAYS, EVENTS_KEPT, FOLLOW_VERSION, stepIds, type FollowDeadlineType, type FollowEntry, type FollowEvent, type FollowManifest } from './follow';
 
@@ -76,6 +76,8 @@ export function getFollowManifest(): Promise<FollowManifest> {
     const today = todayISO();
     const bills: FollowManifest['bills'] = {};
     for (const s of (await getBillSummaries()).filter(withPage)) bills[s.slug] = await entryOf(s, today);
+    // Cine urmărea proiectul cu numărul de la Cameră îl găsește pe pagina de la Senat, unde s-a mutat.
+    for (const [from, to] of await getMovedSlugs()) if (bills[to]) bills[from] = bills[to];
     return { v: FOLLOW_VERSION, built_at: BUILT_AT, bills };
   })();
   return manifest;

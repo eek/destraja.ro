@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { register } from 'node:module';
 
 register('./ts-resolve.mjs', import.meta.url);
-const { cameraAction } = await import('../../src/lib/camera-action.ts');
+const { actionLabel, cameraAction } = await import('../../src/lib/camera-action.ts');
 
 // Pl-x 30/2023 (business angels), cum era pe 11 decembrie 2026: trimis pentru raport pe 1 februarie 2023, termen 20 februarie.
 const base = {
@@ -94,4 +94,15 @@ test('cu raportul depus: rugămintea despre propunere stă lângă ea, iar greș
   });
   assert.match(a.body, /Motivarea: …\n\nVă rog să o aveți în vedere până la votul din plen\.\n\nAm observat și o greșeală/);
   assert.match(a.body, /Vă rog să o corectați înainte de vot\./);
+});
+
+test('Pl-x 782/2026, la avize: se scrie comisiei despre raport, nu despre votul din plen', () => {
+  const a = cameraAction({ ...base, stage: 'altele', termenRaport: null, stillSince: null });
+  assert.equal(a.kind, 'raport');
+});
+
+test('PL-x 815/2026: comisia fără e-mail pe cdep.ro nu primește butonul „Scrie comisiei”', () => {
+  assert.equal(actionLabel('raport', 0), 'Vezi ce poți face');
+  assert.equal(actionLabel('raport', 1), 'Scrie comisiei');
+  assert.equal(actionLabel('blocat', 2), 'Cere raportul comisiilor');
 });

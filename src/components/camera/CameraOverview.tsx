@@ -5,7 +5,8 @@ import type { CdepListItem } from '@/lib/cdep';
 import type { RiskLevel } from '@/lib/types';
 import { RISK } from '@/lib/risk';
 import { STAGES, stageLabel, type StageKey } from '@/lib/cdep-text';
-import { countWord, fmt } from '@/lib/format';
+import { many, nr } from '@/components/uitate/parts';
+import { countWord } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import { Glyph } from '@/components/ui';
 
@@ -61,37 +62,14 @@ export function SectionHeading({ id, title, children }: { id: string; title: Rea
 }
 
 /** Legătura spre proiect: pagina noastră dacă am citit fișa, altfel fișa de pe cdep.ro. */
-export function BillLink({ p, withPage, className, children }: { p: CdepListItem; withPage: Set<string>; className?: string; children: ReactNode }) {
-  if (p.senat) return <Link href={`/legi/${p.senat}`} className={className}>{children}</Link>;
-  if (withPage.has(p.slug)) return <Link href={`/camera/${p.slug}`} className={className}>{children}</Link>;
+export function BillLink({ p, className, children }: { p: CdepListItem; className?: string; children: ReactNode }) {
+  if (p.page) return <Link href={p.page} className={className}>{children}</Link>;
   return (
     <a href={p.url} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
       <ExternalLink className="ml-1.5 inline h-3.5 w-3.5 align-[-1px] text-muted" aria-hidden />
       <span className="sr-only">(fișa de pe cdep.ro, se deschide într-o filă nouă)</span>
     </a>
-  );
-}
-
-/** Scorul pe scala 0–10, cu pragurile 3,8 și 6,8. */
-export function ScoreMeter({ level, score }: { level: RiskLevel; score: number }) {
-  return (
-    <div role="img" aria-label={`Scor ${fmt(score)} din 10, ${RISK[level].label.toLowerCase()}`} className="mt-4 max-w-[420px]">
-      <div className="relative h-2.5 rounded-full bg-[linear-gradient(90deg,var(--risk-green-soft)_0_38%,var(--risk-amber-soft)_38%_68%,var(--risk-red-soft)_68%_100%)] shadow-[inset_0_0_0_1px_var(--line)]">
-        <i className="absolute -top-[3px] -bottom-[3px] left-[38%] w-px bg-line-strong" />
-        <i className="absolute -top-[3px] -bottom-[3px] left-[68%] w-px bg-line-strong" />
-        <span
-          className={`absolute top-1/2 -mt-[9px] -ml-[9px] h-[18px] w-[18px] rounded-full border-[3px] border-surface shadow-[0_0_0_1.5px_var(--ink)] ${RISK[level].fill}`}
-          style={{ left: `${Math.min(10, Math.max(0, score)) * 10}%` }}
-        />
-      </div>
-      <div aria-hidden className="relative mt-1.5 h-[18px] text-xs tabular-nums text-muted">
-        <span className="absolute left-0">0</span>
-        <span className="absolute left-[38%] -translate-x-1/2">3,8</span>
-        <span className="absolute left-[68%] -translate-x-1/2">6,8</span>
-        <span className="absolute right-0">10</span>
-      </div>
-    </div>
   );
 }
 
@@ -121,7 +99,7 @@ export const RiskWaffle = memo(function RiskWaffle({
                   onClick={() => onRisk(risk === l ? null : l)}
                   className={`cursor-pointer transition-opacity duration-200 ${risk && risk !== l ? 'opacity-20' : ''}`}
                 >
-                  <p className="font-display text-[22px] font-semibold leading-none tabular-nums text-ink">{counts[l]}</p>
+                  <p className="font-display text-[22px] font-semibold leading-none tabular-nums text-ink">{nr(counts[l])}</p>
                   <div className="mt-2.5 grid grid-flow-col grid-rows-[repeat(var(--rows),var(--u))] auto-cols-[var(--u)]">
                     {Array.from({ length: counts[l] }, (_, i) => (
                       <span key={i} className={`m-[calc(var(--u)*0.1)] rounded-[2px] ${RISK[l].fill}`} />
@@ -148,7 +126,7 @@ export const RiskWaffle = memo(function RiskWaffle({
             >
               <span className="flex items-center gap-3">
                 <Glyph level={l} className="h-4 w-4" />
-                <span className="font-display text-[30px] font-semibold leading-none tabular-nums text-ink">{counts[l]}</span>
+                <span className="font-display text-[30px] font-semibold leading-none tabular-nums text-ink">{nr(counts[l])}</span>
                 <span className="min-w-0">
                   <span className="block text-[15.5px] font-semibold leading-tight text-ink">{RISK[l].label.toLowerCase()}</span>
                   <span className="block text-[13.5px] leading-snug text-muted">{THRESHOLD[l]}</span>
@@ -178,8 +156,8 @@ export const RiskWaffle = memo(function RiskWaffle({
 const STAGE_NOTE: Partial<Record<StageKey, string>> = {
   comisii: 'Comisia de specialitate pregătește raportul.',
   raport: 'Raportul e gata; proiectul așteaptă votul.',
-  plen: 'Programat la dezbatere și vot în plen.',
-  altele: 'În reexaminare sau în altă procedură.',
+  plen: 'Pus pe ordinea de zi a plenului; votul nu apare încă pe fișă.',
+  altele: 'Așteaptă avizele sau a fost întors la Parlament.',
 };
 
 /** Pătrățelele unei etape, pe rânduri, roșul întâi. */
@@ -237,7 +215,7 @@ export const StagePath = memo(function StagePath({
             <div>
               <h3 className={`pt-0.5 font-display text-[1.45rem] font-semibold leading-tight ${on ? 'underline decoration-[3px] underline-offset-[6px]' : ''}`}>
                 {stageLabel(r.key)}
-                <span className="ml-2 font-medium tabular-nums text-muted">{r.items.length}</span>
+                <span className="ml-2 font-medium tabular-nums text-muted">{nr(r.items.length)}</span>
               </h3>
               <p className="mt-1 text-[15px] text-muted">{STAGE_NOTE[r.key]}</p>
               <p className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[14.5px] tabular-nums text-body">
@@ -263,7 +241,7 @@ export const StagePath = memo(function StagePath({
                     Filtru activ
                   </>
                 ) : (
-                  `Arată ${r.items.length === 1 ? 'proiectul' : `cele ${countWord(r.items.length, 'proiect', 'proiecte')}`}`
+                  `Arată ${r.items.length === 1 ? 'proiectul' : `cele ${many(r.items.length, 'proiect', 'proiecte')}`}`
                 )}
               </button>
             </div>

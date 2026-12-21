@@ -1,6 +1,6 @@
 // Mesajul gata scris când cineva trimite pagina unui proiect (ShareBill, pe /legi/[slug] și /camera/[slug]): din datele
-// proiectului, fără nimic inventat. Cu analiză: titlul pe înțeles, numărul, nivelul și scorul „după analiza a trei modele
-// AI”; fără analiză: titlul, numărul și stadiul; cu analiza principală de refăcut (src/lib/fresh.ts): fără nivel și scor,
+// proiectului, fără nimic inventat. Cu analiză: titlul pe înțeles, numărul, nivelul și scorul, cu câte modele
+// AI l-au dat; fără analiză: titlul, numărul și stadiul; cu analiza principală de refăcut (src/lib/fresh.ts): fără nivel și scor,
 // ca un verdict vechi să nu circule mai departe. Consultarea deschisă se socotește în ziua trimiterii, nu a build-ului.
 // Fără importuri, ca testul (scripts/lib/share.test.mjs) să-l poată încărca direct în node.
 
@@ -14,7 +14,7 @@ export interface ShareInput {
   /** Adresa paginii, fără parametri. */
   url: string;
   /** null: proiectul nu are încă analiza noastră. */
-  risk: { level: ShareRisk; score: number } | null;
+  risk: { level: ShareRisk; score: number; /** Câte modele au răspuns (src/lib/models-answered.ts); lipsă = toate trei. */ models?: number } | null;
   /** Analiza principală se reface (FreshnessStatus): fără nivel și scor. */
   stale?: boolean;
   /** Stadiul, pentru proiectele fără analiză („Raportul comisiei e gata”). */
@@ -43,6 +43,8 @@ function day(iso: string, today: string) {
   return `${d} ${MONTHS[m - 1]}${String(y) === today.slice(0, 4) ? '' : ` ${y}`}`;
 }
 
+const BY_MODELS: Record<number, string> = { 1: 'analiza unui singur model AI', 2: 'analiza a două modele AI', 3: 'analiza a trei modele AI' };
+
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim().replace(/[.;:,]+$/, '');
 
@@ -62,8 +64,8 @@ export function shareMessage(input: ShareInput, today: string) {
   const open = Boolean(input.consultationEnd && input.consultationEnd >= today);
   const tail: string[] = [];
   let lead: string;
-  if (input.risk && !input.stale) lead = `: ${LEVEL[input.risk.level]}, ${score(input.risk.score)}/10, după analiza a trei modele AI.`;
-  else if (input.risk) lead = '. Analiza celor trei modele AI se reface după schimbări recente.';
+  if (input.risk && !input.stale) lead = `: ${LEVEL[input.risk.level]}, ${score(input.risk.score)}/10, după ${BY_MODELS[input.risk.models ?? 3]}.`;
+  else if (input.risk) lead = `. ${(input.risk.models ?? 3) === 3 ? 'Analiza celor trei modele AI' : 'Analiza AI'} se reface după schimbări recente.`;
   else lead = input.stage ? `. Stadiul: ${lowerFirst(clean(input.stage))}.` : '.';
   if (open) tail.push(`Consultarea publică e deschisă până pe ${day(input.consultationEnd!, today)}.`);
   tail.push(!input.risk ? 'Vezi unde a ajuns:' : input.canAct || open ? 'Vezi ce schimbă și cum trimiți o opinie:' : 'Vezi ce schimbă:');

@@ -1,15 +1,17 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, BellRing, CheckCircle2, Clock, FileText, Layers, ShieldAlert } from 'lucide-react';
 import type { BillLite } from '@/lib/types';
 import { countWord } from '@/lib/format';
 import { computeStats, riskCounts } from '@/lib/stats';
+import { EMPTY, fromQuery, toQuery } from '@/lib/senat-list';
+import { useListAddress } from '@/lib/useListAddress';
 import { useLiveBills } from '@/lib/useLiveBills';
 import { TowerIcon } from '@/components/Logo';
 import { Container, SectionHead, btnPrimary, btnSecondary, linkCls, panel } from '@/components/ui';
-import BillExplorer from '@/components/bills/BillExplorer';
+import BillExplorer, { PAGE } from '@/components/bills/BillExplorer';
 import PartyChart from '@/components/data/PartyChart';
 import CoalitionMatrix from '@/components/data/CoalitionMatrix';
 import { CesList } from '@/components/data/PressPanels';
@@ -26,13 +28,13 @@ export default function SenatClient({ bills: initial, syncedLabel, mpCount }: { 
   const bills = useLiveBills(initial);
   const counts = useMemo(() => riskCounts(bills), [bills]);
   const stats = useMemo(() => computeStats(bills), [bills]);
-  const [parties, setParties] = useState<string[]>([]);
-  const [listRequest, setListRequest] = useState<{ n: number; risk: 'red' | 'all'; soon: boolean }>({ n: 0, risk: 'all', soon: false });
+  const { filters, visible, update, more } = useListAddress({ id: 'legi', empty: EMPTY, from: fromQuery, to: toQuery, first: PAGE, step: PAGE });
+  const { parties } = filters;
 
   const open = bills.filter((b) => b.daysRemaining >= 0);
 
   const pickParties = (list: string[]) => {
-    setParties(list);
+    update({ parties: list });
     scrollToList();
   };
 
@@ -85,7 +87,7 @@ export default function SenatClient({ bills: initial, syncedLabel, mpCount }: { 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <a
               href="#legi"
-              onClick={() => setListRequest((r) => ({ n: r.n + 1, risk: 'red', soon: false }))}
+              onClick={() => update({ ...EMPTY, risk: 'red' })}
               {...trackAttrs('list_shortcut', { shortcut: 'high_risk' })}
               className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold underline decoration-on-band-muted underline-offset-4"
             >
@@ -95,7 +97,7 @@ export default function SenatClient({ bills: initial, syncedLabel, mpCount }: { 
             {counts.closingSoon > 0 && (
               <a
                 href="#legi"
-                onClick={() => setListRequest((r) => ({ n: r.n + 1, risk: 'all', soon: true }))}
+                onClick={() => update({ ...EMPTY, soon: true })}
                 {...trackAttrs('list_shortcut', { shortcut: 'closing_soon' })}
                 className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold underline decoration-on-band-muted underline-offset-4"
               >
@@ -111,15 +113,7 @@ export default function SenatClient({ bills: initial, syncedLabel, mpCount }: { 
       <section id="legi" aria-labelledby="legi-title" className="scroll-mt-20 pt-14 pb-6 sm:pt-20">
         <Container>
           <SectionHead id="legi-title" title="Ce se schimbă pentru tine?" lead="Alege ce te privește. Citește explicația. Fă-ți vocea auzită." />
-          <BillExplorer
-            key={listRequest.n}
-            bills={bills}
-            counts={counts}
-            parties={parties}
-            onPartiesChange={setParties}
-            initialRisk={listRequest.risk}
-            initialSoon={listRequest.soon}
-          />
+          <BillExplorer bills={bills} counts={counts} filters={filters} visible={visible} onChange={update} onMore={more} />
           <p className="mt-8 flex items-start gap-2 text-xs leading-5 text-muted">
             <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             Nivelurile de risc sunt evaluări AI. Citește analiza și documentele oficiale înainte să iei o decizie.

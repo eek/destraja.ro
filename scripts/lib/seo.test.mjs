@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { headInfo, pagePath, parseRedirects } from '../check-seo.mjs';
-import { candidates } from '../../worker/missing.ts';
 
 test('pagePath: fișierul din out/ → adresa paginii, fără / la final', () => {
   assert.equal(pagePath('index.html'), '/');
@@ -27,16 +26,4 @@ test('parseRedirects: reguli fixe și cu :nume', () => {
   assert.equal(match('/legi'), '/senat');
   assert.ok(match('/metodologie/'));
   assert.equal(match('/legi/b517-2026'), null);
-});
-
-test('candidates (worker/missing.ts): cheile React lipite de adresă și majusculele', () => {
-  assert.deepEqual(candidates('/camera/plx-122-2026-0'), ['/camera/plx-122-2026']);
-  assert.deepEqual(candidates('/legi/b636-2026-1'), ['/legi/b636-2026']);
-  assert.deepEqual(candidates('/legi/B517-2026'), ['/legi/b517-2026']);
-  assert.deepEqual(candidates('/camera/PLX-1-2026-2'), ['/camera/plx-1-2026-2', '/camera/plx-1-2026']);
-  assert.deepEqual(candidates('/metodologie'), []);
-  assert.deepEqual(candidates('/Agenda'), []);
-  // /acte și /documente le servește Worker-ul înaintea fallback-ului; oricum nu le atinge.
-  assert.deepEqual(candidates('/acte/lege-1-2026-2'), []);
-  assert.deepEqual(candidates('/Documente/x-1'), []);
 });

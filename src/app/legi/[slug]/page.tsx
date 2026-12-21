@@ -3,7 +3,7 @@ import path from 'node:path';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, ArrowRight, ChevronDown, ExternalLink, FileText } from 'lucide-react';
+import { ArrowRight, ChevronDown, ExternalLink, FileText } from 'lucide-react';
 import { getAllBills, getBillBySlug, getBillExtractedTexts, toLite } from '@/lib/bills';
 import { mpSlugs, oneLiner } from '@/lib/stats';
 import { RISK } from '@/lib/risk';
@@ -18,7 +18,11 @@ import { getBalance } from '@/lib/balance';
 import LiveDeadline from '@/components/bills/LiveDeadline';
 import BillRoute from '@/components/bills/BillRoute';
 import { StuckLine } from '@/components/camera/StuckNote';
-import { stillnessOfNumber } from '@/lib/uitate';
+import { stillness } from '@/lib/uitate';
+import { getSenateBillStage } from '@/lib/open-data';
+import BackToList from '@/components/bills/BackToList';
+import { senateBillAction } from '@/components/camera/ChamberNow';
+import ChamberPrimary from '@/components/camera/ChamberPrimary';
 import MoPublication from '@/components/mo/MoPublication';
 import { getMoLaw } from '@/lib/mo';
 import BillAgenda from '@/components/bills/BillAgenda';
@@ -117,8 +121,10 @@ export default async function BillDetailPage({ params }: PageProps) {
   const builtOn = todayISO();
   // Legea publicată, prin fișa de la Cameră a proiectului (data/mo/legi.json).
   const mo = await getMoLaw(slug);
-  // Ajuns la Cameră și fără niciun pas acolo de peste șase luni (aceeași socoteală ca /uitate).
-  const still = await stillnessOfNumber(bill.camera?.numar, builtOn);
+  // Unde e acum și, ajuns la Cameră, ce se mai poate face acolo; fără niciun pas de peste șase luni, ca pe /uitate.
+  const where = await getSenateBillStage(bill, builtOn);
+  const still = where.chamber && stillness(where.chamber.bill, builtOn, where.chamber.status);
+  const chamberAct = await senateBillAction(bill, where, still, builtOn);
   const lite = toLite(bill);
   const c = bill.analysis.consensus;
   // Ce e din analiza anterioară (src/lib/fresh.ts): apare cu notă sau, memoriul static, deloc până se reface.
@@ -174,10 +180,7 @@ export default async function BillDetailPage({ params }: PageProps) {
   return (
     <Container className="max-w-[920px] py-8 sm:py-12">
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-        <Link href="/senat#legi" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-body hover:text-ink">
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-          Toate proiectele
-        </Link>
+        <BackToList path="/senat" hash="#legi">Toate proiectele</BackToList>
         <div className="flex w-full flex-wrap items-center gap-x-4 text-muted sm:w-auto">
           <a
             href={bill.sheetUrl}
@@ -207,9 +210,14 @@ export default async function BillDetailPage({ params }: PageProps) {
           <div className={`h-1.5 ${RISK[c.riskLevel].fill}`} aria-hidden />
           <div className="p-6 sm:p-9">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-              <LiveDeadline deadline={bill.consultationDeadline} days={bill.daysRemaining} />
+              {where.stage.current_chamber === 'senat' ? (
+                <LiveDeadline deadline={bill.consultationDeadline} days={bill.daysRemaining} />
+              ) : (
+                <span className="rounded-md bg-sunken px-2 py-0.5 text-xs font-semibold text-body">{where.stage.status}</span>
+              )}
               <span className="tabular-nums text-muted">
-                {bill.id} · cod Senat {bill.cod}
+                {bill.id}
+                {where.chamber && ` · ${where.chamber.row.numar} la Cameră`} · cod Senat {bill.cod}
               </span>
             </div>
             <h1 className="font-display mt-4 text-[clamp(1.9rem,4.2vw,3rem)] font-normal leading-[1.1]">{c.plainTitle}</h1>
@@ -233,7 +241,7 @@ export default async function BillDetailPage({ params }: PageProps) {
                       Pregătește o opinie
                     </PrimaryAction>
                   }
-                  closed={null}
+                  closed={where.chamber && <ChamberPrimary sheet={where.chamber.bill} action={chamberAct} billId={bill.id} builtOn={builtOn} />}
                 />
               }
               slug={slug}
@@ -306,7 +314,7 @@ export default async function BillDetailPage({ params }: PageProps) {
         <BillAvize slug={slug} />
         {balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} />}
 
-        <BillRoute bill={bill} still={still} />
+        <BillRoute bill={bill} />
         {mo && <MoPublication law={mo.law} readOn={mo.readOn} />}
         <BillAgenda items={agenda} billId={bill.id} />
         <BillVotes data={votes} pages={mpPages} billId={bill.id} />

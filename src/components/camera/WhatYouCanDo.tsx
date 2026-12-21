@@ -1,4 +1,5 @@
-import type { CameraAction } from '@/lib/camera-action';
+import Link from 'next/link';
+import { actionLabel, type CameraAction } from '@/lib/camera-action';
 import { shortCommittee } from '@/lib/cdep-text';
 import { formatDateRo } from '@/lib/format';
 import { linkCls, panel } from '@/components/ui';
@@ -23,6 +24,7 @@ export default function WhatYouCanDo({
   daysLeft,
   termenRaport,
   hasProposal,
+  proposalForm = null,
   lint,
 }: {
   action: CameraAction;
@@ -33,6 +35,8 @@ export default function WhatYouCanDo({
   daysLeft: number | null;
   termenRaport: string | null;
   hasProposal: boolean;
+  /** Forma pe care e scrisă propunerea, când Senatul a votat între timp („forma inițiatorului”). */
+  proposalForm?: string | null;
   /** Câte greșeli și suprapuneri verificate sunt în mesaj. */
   lint: { findings: number; conflicts: number };
 }) {
@@ -93,6 +97,7 @@ export default function WhatYouCanDo({
           <>
             Amendamentele oficiale le depun deputații. Tu poți trimite comisiei care face raportul o propunere motivată, iar un deputat o poate prelua.
             {hasProposal ? ' Textul de mai jos e propunerea modelelor AI; schimbă-l cum crezi.' : ' Completează articolul, textul propus și motivarea.'}
+            {hasProposal && proposalForm && ` E scris pe ${proposalForm}, dinainte de votul Senatului: verifică articolul pe textul de pe cdep.ro.`}
           </>
         )}
         {nLint > 0 && (
@@ -125,18 +130,18 @@ export default function WhatYouCanDo({
           </span>
         ))}
       </p>
-      {to.length > 0 && (
-        <div className="mt-4">
-          <WriteCommittee
-            billId={billId}
-            to={to}
-            subject={action.subject}
-            body={action.body}
-            label={kind === 'blocat' ? `Cere raportul ${plural ? 'comisiilor' : 'comisiei'}` : 'Scrie comisiei'}
-            kind={kind}
-          />
-        </div>
+      {to.length === 0 && (
+        <p className="mt-2 text-sm leading-6 text-body">
+          Pe cdep.ro, {plural ? 'comisiile acestea nu au' : 'comisia aceasta nu are'} o adresă de e-mail. Copiază textul și trimite-l unui deputat din județul tău:{' '}
+          <Link href="/parlamentari" className={linkCls}>
+            caută-l la Parlamentari
+          </Link>
+          .
+        </p>
       )}
+      <div className="mt-4">
+        <WriteCommittee billId={billId} to={to} subject={action.subject} body={action.body} label={actionLabel(kind, to.length)} kind={kind} />
+      </div>
     </section>
   );
 }

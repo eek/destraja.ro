@@ -35,7 +35,6 @@ export const Timeline = memo(function Timeline({
   list,
   year,
   today,
-  withPage,
   month,
   day,
   onMonth,
@@ -45,7 +44,6 @@ export const Timeline = memo(function Timeline({
   /** Lunile sunt doar ale acestui an; proiectele din anii trecuți (încă la Cameră) apar într-o notă, nu în coloane. */
   year: number;
   today: string;
-  withPage: Set<string>;
   month: string | null;
   day: string | null;
   onMonth: (m: string | null) => void;
@@ -248,7 +246,7 @@ export const Timeline = memo(function Timeline({
                               )}
                             </span>
                             <span className="min-w-0">
-                              <BillLink p={p} withPage={withPage} className="text-[15.5px] leading-snug text-ink no-underline hover:underline">
+                              <BillLink p={p} className="text-[15.5px] leading-snug text-ink no-underline hover:underline">
                                 {p.risk?.plainTitle ?? p.titlu}
                               </BillLink>
                               <span className="mt-0.5 block text-[13px] text-muted">

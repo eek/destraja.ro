@@ -100,7 +100,8 @@ export default async function UitatePage() {
               </p>
               <p className="mt-3 max-w-[60ch] text-[14.5px] leading-6 text-body">
                 Pentru {nr(d.decisional.decizionala)} dintre ele Camera are ultimul cuvânt și nu are termen, iar proiectele nu expiră la alegeri. Numărăm
-                proiectele înregistrate din {firstYear}, după fișele de pe cdep.ro ({dateRo(today)}).{' '}
+                proiectele înregistrate din {firstYear}, după fișele de pe cdep.ro, recitite după fiecare schimbare din
+                lista Camerei{d.cititLa ? ` (ultima, din ${dateRo(d.cititLa.slice(0, 10))})` : ''}.{' '}
                 <a href="#cum-calculam" className={linkCls}>
                   Cum calculăm
                 </a>

@@ -3,14 +3,14 @@ import path from 'node:path';
 import type { BillAnalysis, EnrichedBill, RiskLevel } from './types';
 import { getPairwise, PAIRWISE_MODEL } from './pairwise';
 import { getAllBills, getBillBySlug, getDataSyncedAt } from './bills';
-import { getCdepAnalysis, getCdepBill, getCdepIndex, getCommittees, type CdepBill, type CdepRow } from './cdep';
-import { resolveStatus } from './bill-status';
+import { getCdepAnalysis, getCdepBill, getCdepIndex, getCommittees, senateNumber, type CdepBill, type CdepRow } from './cdep';
+import { resolveStatus, type BillStatus } from './bill-status';
 import { AT_CHAMBER_STAGES, daysBetween, lastProceduralStep } from './uitate';
 import { CONTENT_LICENSE, SITE_URL } from './site';
 import { todayISO } from './format';
 import { isStale, staleness } from './fresh';
 import { isoDate, normalizeId } from './bill-ids';
-import { chamberStage, plausibleLink, senateReportCommittees, senateStage, type ReportCommittees, type Chamber, type Deadline, type Phase, type Stage, type SubmissionWindow } from './open-data-stage';
+import { chamberStage, senateReportCommittees, senateStage, type ReportCommittees, type Chamber, type Deadline, type Phase, type Stage, type SubmissionWindow } from './open-data-stage';
 
 /**
  * Datele deschise de la /date (fișiere JSON scrise la build) și sursa MCP-ului public (worker/mcp.ts): pentru fiecare
@@ -159,11 +159,6 @@ const FORM_LABEL: Record<string, string> = {
 };
 /** Forma citită: coverage.form la analizele cu tot textul (whole-text-v1), altfel version (analizele mai vechi ale Camerei). */
 const formKey = (a: BillAnalysis | null) => a?.coverage?.form ?? a?.version ?? null;
-// „L630/22.12.2025” (numărul de la Senat, cu data înregistrării) → „L630/2025”.
-const senateNumber = (s: string | null | undefined) => {
-  const m = s?.match(/^([A-Za-z]+)\s*(\d+)\/(?:\d{1,2}\.\d{1,2}\.)?(\d{4})/);
-  return m ? `${m[1].toUpperCase()}${m[2]}/${m[3]}` : null;
-};
 const unique = (list: (string | null | undefined)[]) => [...new Set(list.filter((n): n is string => Boolean(n)))];
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 export const BUILT_AT = new Date().toISOString();
@@ -310,16 +305,11 @@ async function chamberRecipients(bill: CdepBill): Promise<Recipient[]> {
 
 // ─── Legăturile Senat → Cameră ─────────────────────────────────────────────────────────────────────────────────────
 
-const senateRegistered = (b: EnrichedBill) => {
-  const t = b.timeline.find((x) => /înregistrat la senat/i.test(x.action)) ?? b.timeline[0];
-  return isoDate(t?.date);
-};
-
 interface Links {
-  /** Proiectul Senatului → proiectul Camerei, când legătura e plauzibilă și unică. */
+  /** Proiectul Senatului → proiectul Camerei, după câmpul `senat` din data/cdep. */
   bySenate: Map<string, { row: CdepRow; bill: CdepBill }>;
-  /** Slug-urile Camerei care primesc dosar propriu (inclusiv cele cu o legătură greșită spre Senat). */
-  chamber: CdepRow[];
+  /** Proiectele Camerei care primesc dosar propriu, cu fișa lor. */
+  chamber: { row: CdepRow; bill: CdepBill }[];
   /** Slug-urile Camerei care au pagină pe destrajă.ro. */
   pages: Set<string>;
   /** Proiectele Camerei a căror legătură spre Senat n-a trecut verificarea: numărul Senatului de pe fișa lor nu e de încredere. */
@@ -334,34 +324,30 @@ function getLinks(): Promise<Links> {
     const index = await getCdepIndex();
     if (!index) console.warn('[open-data] data/cdep/index.json lipsește: datele deschise nu au proiectele Camerei (coverage.chamber_index = false)');
     const candidates = new Map<string, { row: CdepRow; bill: CdepBill }[]>();
-    const chamber: CdepRow[] = [];
+    const chamber: Links['chamber'] = [];
     const pages = new Set<string>();
     const untrustedSenateNumber = new Set<string>();
+    // Numerele proiectelor noastre de la Senat. O fișă a Camerei care scrie numărul unuia, dar nu e legată de el, are
+    // numărul greșit: Pl-x 182/2026 scrie „L646/2026” în loc de L646/2025, iar L646/2026 e B549/2026.
+    const senateNumbers = new Set((await getAllBills()).flatMap((b) => [b.id, b.senatNr].flatMap((n) => (n ? [normalizeId(n)] : []))));
     let unread = 0;
-    for (const row of index?.proiecte ?? []) {
-      const bill = await getCdepBill(row.slug);
+    const rows = index?.proiecte ?? [];
+    const sheets = await Promise.all(rows.map((r) => getCdepBill(r.slug)));
+    for (const [i, row] of rows.entries()) {
+      const bill = sheets[i];
       if (!bill) {
         unread++;
         continue;
       }
-      if (!row.senat) {
-        chamber.push(row);
-        pages.add(row.slug);
+      // Legătura o hotărăște un singur loc, scripts/straja-cdep.mjs, care o verifică și o scrie în `senat`; aici doar o citim.
+      const senate = row.senat ? await getBillBySlug(row.senat) : null;
+      if (senate) {
+        candidates.set(senate.slug, [...(candidates.get(senate.slug) ?? []), { row, bill }]);
         continue;
       }
-      const senate = await getBillBySlug(row.senat);
-      // straja-cdep.mjs leagă după numărul Senatului de pe fișa Camerei, iar fișa scrie uneori anul greșit („L646/2026”
-      // pentru L646/2025): Pl-x 182/2026, înregistrat în martie, ajunsese legat de B549/2026, înregistrat în octombrie și
-      // încă la comisiile Senatului. Legătura trece doar cu dovada că proiectul a plecat de la Senat după înregistrare.
-      const ok =
-        senate &&
-        plausibleLink({ senateRegistered: senateRegistered(senate), senateStage: senate.stage, chamberRegistered: isoDate(row.inregistrat), chamberNumber: row.numar, chamberTimeline: bill.fisa.timeline });
-      if (ok) candidates.set(senate.slug, [...(candidates.get(senate.slug) ?? []), { row, bill }]);
-      else {
-        console.warn(`[open-data] legătura ${row.numar} → ${row.senat} nu se potrivește (înregistrat la Cameră pe ${row.inregistrat}); dosar separat`);
-        chamber.push(row);
-        untrustedSenateNumber.add(row.slug);
-      }
+      chamber.push({ row, bill });
+      if (!row.senat) pages.add(row.slug);
+      if (senateNumbers.has(normalizeId(bill.fisa.numarSenat ?? ''))) untrustedSenateNumber.add(row.slug);
     }
     // Două proiecte ale Camerei legate de același proiect al Senatului: nu alegem; fiecare rămâne cu dosarul lui.
     const bySenate = new Map<string, { row: CdepRow; bill: CdepBill }>();
@@ -370,7 +356,7 @@ function getLinks(): Promise<Links> {
       else {
         console.warn(`[open-data] ${list.map((x) => x.row.numar).join(', ')} sunt toate legate de ${slug}; dosare separate`);
         for (const x of list) {
-          chamber.push(x.row);
+          chamber.push(x);
           untrustedSenateNumber.add(x.row.slug);
         }
       }
@@ -391,6 +377,11 @@ export async function getLinkedChamberBill(senateSlug: string): Promise<CdepBill
   return (await getLinks()).bySenate.get(senateSlug)?.bill ?? null;
 }
 
+/** Proiectele Camerei care stau pe pagina de la Senat: slug-ul de la Cameră → cel de la Senat. */
+export async function getMovedSlugs(): Promise<[string, string][]> {
+  return [...(await getLinks()).bySenate].map(([senat, { row }]) => [row.slug, senat]);
+}
+
 /** Numerele BP (propuneri ale deputaților trimise întâi la Senat), din data/camera/<slug>.json. */
 async function bpNumber(slug: string): Promise<string | null> {
   const c = await readJson<{ tip?: string; numar?: string }>(`data/camera/${slug}.json`);
@@ -399,21 +390,36 @@ async function bpNumber(slug: string): Promise<string | null> {
 
 // ─── Senat ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-interface SenateView {
-  summary: BillSummary;
+export interface SenateBillStage {
   stage: Stage;
-  chamber: { row: CdepRow; bill: CdepBill } | null;
+  /** Fișa Camerei, când proiectul a ajuns acolo; stadiul vine atunci din ea. */
+  chamber: { row: CdepRow; bill: CdepBill; status: BillStatus } | null;
   reportCommittees: ReportCommittees | null;
 }
 
-async function senateView(b: EnrichedBill, today: string): Promise<SenateView> {
+/**
+ * Unde e acum un proiect din consultarea Senatului: singurul loc care hotărăște, pentru pagina lui (BillRoute), datele
+ * deschise, /urmarite și MCP. Din fișa Camerei când a ajuns acolo, altfel din stadiul scris de Senat.
+ */
+export async function getSenateBillStage(b: EnrichedBill, today: string): Promise<SenateBillStage> {
   const linked = (await getLinks()).bySenate.get(b.slug) ?? null;
   const reportCommittees = senateReportCommittees(b.timeline);
-  const stage = linked
-    ? chamberStage({ status: resolveStatus(linked.bill, today), consultation: null }, today)
-    : senateStage({ stage: b.stage, consultationDeadline: isoDate(b.consultationDeadline), reportCommittees }, today);
-  // Consultarea Senatului s-a încheiat când proiectul a ajuns la Cameră: fereastra rămâne „închisă”, cu data ei.
-  if (linked) stage.window = { status: 'closed', kind: 'senate_public_consultation', closes_on: isoDate(b.consultationDeadline), channel: null, channel_url: null };
+  if (!linked) return { stage: senateStage({ stage: b.stage, consultationDeadline: isoDate(b.consultationDeadline), reportCommittees }, today), chamber: null, reportCommittees };
+  const status = resolveStatus(linked.bill, today);
+  const consultation = chamberConsultation(linked.bill);
+  const stage = chamberStage({ status, consultation }, today);
+  // Consultarea Senatului s-a încheiat când proiectul a ajuns la Cameră: fereastra rămâne „închisă”, cu data ei, afară de
+  // proiectele la care Camera votează prima și are consultarea ei.
+  if (!consultation) stage.window = { status: 'closed', kind: 'senate_public_consultation', closes_on: isoDate(b.consultationDeadline), channel: null, channel_url: null };
+  return { stage, chamber: { ...linked, status }, reportCommittees };
+}
+
+interface SenateView extends SenateBillStage {
+  summary: BillSummary;
+}
+
+async function senateView(b: EnrichedBill, today: string): Promise<SenateView> {
+  const { stage, chamber: linked, reportCommittees } = await getSenateBillStage(b, today);
   const c = b.analysis?.consensus;
   return {
     stage,
@@ -449,7 +455,7 @@ async function senateDossier(b: EnrichedBill, today: string): Promise<BillDossie
     chamber && stage.current_chamber === 'camera' && analysis && (!form || form === 'initiator' || form === 'actualizata')
       ? `Câmpurile pornesc de la ${analysis.analysis_form}, analizată înainte de votul Senatului; proiectul e acum la Camera Deputaților. Verifică articolele pe textul de pe cdep.ro înainte de trimitere.`
       : null;
-  const st = chamber ? resolveStatus(chamber.bill, today) : null;
+  const st = chamber?.status ?? null;
   const recipients = !stage.in_debate
     ? []
     : stage.current_chamber === 'camera'
@@ -492,10 +498,13 @@ function chamberStillness(bill: CdepBill, st: ReturnType<typeof resolveStatus>, 
 
 // ─── Camera Deputaților ──────────────────────────────────────────────────────────────────────────────────────────
 
+/** Consultarea publică de pe fișa Camerei (când e prima sesizată), pentru chamberStage. */
+export const chamberConsultation = ({ fisa }: Pick<CdepBill, 'fisa'>) => (fisa.consultare ? { deadline: isoDate(fisa.consultare.termen), form: fisa.consultare.formular } : null);
+
 function chamberView(bill: CdepBill, a: BillAnalysis | null, today: string, hasPage: boolean, trustSenateNumber = true) {
   const st = resolveStatus(bill, today);
   const f = bill.fisa;
-  const stage = chamberStage({ status: st, consultation: f.consultare ? { deadline: isoDate(f.consultare.termen), form: f.consultare.formular } : null }, today);
+  const stage = chamberStage({ status: st, consultation: chamberConsultation(bill) }, today);
   const c = a?.consensus;
   const page = hasPage ? `${SITE_URL}/camera/${bill.slug}` : null;
   const summary: BillSummary = {
@@ -548,7 +557,7 @@ export { normalizeId };
 
 export async function getOpenDataSlugs(): Promise<string[]> {
   const [senate, { chamber }] = await Promise.all([getAllBills(), getLinks()]);
-  return [...senate.map((b) => b.slug), ...chamber.map((r) => r.slug)];
+  return [...senate.map((b) => b.slug), ...chamber.map((x) => x.row.slug)];
 }
 
 let summaries: Promise<BillSummary[]> | null = null;
@@ -559,9 +568,8 @@ export function getBillSummaries(): Promise<BillSummary[]> {
     const out: BillSummary[] = [];
     for (const b of await getAllBills()) out.push((await senateView(b, today)).summary);
     const { chamber, pages, untrustedSenateNumber } = await getLinks();
-    for (const row of chamber) {
-      const bill = await getCdepBill(row.slug);
-      if (bill) out.push(chamberView(bill, await getCdepAnalysis(row.slug), today, pages.has(row.slug), !untrustedSenateNumber.has(row.slug)).summary);
+    for (const { row, bill } of chamber) {
+      out.push(chamberView(bill, await getCdepAnalysis(row.slug), today, pages.has(row.slug), !untrustedSenateNumber.has(row.slug)).summary);
     }
     return out;
   })();
@@ -573,8 +581,7 @@ export async function getBillDossier(slug: string): Promise<BillDossier | null> 
   const senate = await getBillBySlug(slug);
   if (senate) return senateDossier(senate, today);
   const { chamber, pages, untrustedSenateNumber } = await getLinks();
-  if (!chamber.some((r) => r.slug === slug)) return null;
-  const bill = await getCdepBill(slug);
+  const bill = chamber.find((x) => x.row.slug === slug)?.bill;
   return bill ? chamberDossier(bill, await getCdepAnalysis(slug), today, pages.has(slug), !untrustedSenateNumber.has(slug)) : null;
 }
 
@@ -627,13 +634,12 @@ async function buildIdIndex(): Promise<IdIndex> {
     const l = senateNumber(bill.fisa.numarSenat);
     if (l) add(secondary, normalizeId(l), slug);
   }
-  for (const row of chamber) {
+  for (const { row, bill } of chamber) {
     add(primary, normalizeId(row.numar), row.slug);
     add(primary, normalizeId(row.slug), row.slug);
     add(primary, `idp:${row.idp}`, row.slug);
     if (untrustedSenateNumber.has(row.slug)) continue;
-    const bill = await getCdepBill(row.slug);
-    const l = senateNumber(bill?.fisa.numarSenat);
+    const l = senateNumber(bill.fisa.numarSenat);
     if (l) add(secondary, normalizeId(l), row.slug);
   }
   const ids: Record<string, string> = {};

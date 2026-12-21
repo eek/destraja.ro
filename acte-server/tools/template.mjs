@@ -20,7 +20,11 @@ const SUN = svg(
 const MOON = svg('lucide lucide-moon h-[18px] w-[18px]', '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>');
 const XICON = svg('lucide lucide-x h-5 w-5', '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>');
 
-/** Scriptul antetului: tema (buton și alegerea din subsol) și meniul de pe mobil. Fără dependențe, ~2 KB. */
+/**
+ * Scriptul antetului: tema (buton și alegerea din subsol), meniul de pe mobil, meniurile de pe desktop și tasta „/”, cu
+ * același comportament ca în src/components/site/SiteHeader.tsx (acolo le pornește React, pe care aici nu îl avem):
+ * click sau trecerea mouse-ului deschide, Esc, Tab sau un click în afară închide, săgețile umblă prin meniu.
+ */
 export function headerScript(menuIcon) {
   const on = 'bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)]';
   const off = 'text-muted hover:text-ink';
@@ -33,6 +37,26 @@ function sync(){var dk=res()==='dark',p=pref();[].forEach.call(document.querySel
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-acte-theme],[data-acte-pref],[aria-controls="meniu-mobil"]');if(!t)return;
 if(t.hasAttribute('data-acte-theme'))set(res()==='dark'?'light':'dark');else if(t.hasAttribute('data-acte-pref'))set(t.getAttribute('data-acte-pref'));
 else{var n=document.getElementById('meniu-mobil'),o=n.hidden;n.hidden=!o;t.setAttribute('aria-expanded',o?'true':'false');t.setAttribute('aria-label',o?'Închide meniul':'Deschide meniul');t.innerHTML=o?X:B}});
+var BTN='[data-top][aria-controls]',IN='main form[role="search"] input',how=null,timer;
+function each(l,f){[].forEach.call(l,f)}
+function cur(){return document.querySelector('[data-top][aria-expanded="true"]')}
+function pan(b){return document.getElementById(b.getAttribute('aria-controls'))}
+function menu(b,o){var p=pan(b);each(['visible','translate-y-0','opacity-100','transition-[opacity,transform]'],function(c){p.classList.toggle(c,o)});each(['invisible','-translate-y-1','opacity-0','transition-[opacity,transform,visibility]'],function(c){p.classList.toggle(c,!o)});
+b.classList.toggle('bg-sunken',o);each(b.querySelectorAll('svg'),function(i){i.classList.toggle('rotate-180',o)});b.setAttribute('aria-expanded',o?'true':'false')}
+function shut(f){clearTimeout(timer);how=null;var b=cur();if(b){menu(b,false);if(f)b.focus()}}
+function open(b,by){var c=cur();clearTimeout(timer);if(c&&c!==b)menu(c,false);how=by;if(c!==b)menu(b,true)}
+function mob(){return document.querySelector('[aria-controls="meniu-mobil"][aria-expanded="true"]')}
+each(document.querySelectorAll(BTN),function(b){var li=b.parentNode;
+b.addEventListener('click',function(){if(cur()!==b)open(b,'click');else if(how==='hover')how='click';else shut()});
+li.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;clearTimeout(timer);var c=cur();if(c===b||(c&&how==='click'))return;if(c)open(b,'hover');else timer=setTimeout(function(){open(b,'hover')},90)});
+li.addEventListener('pointerleave',function(e){if(e.pointerType!=='mouse')return;clearTimeout(timer);if(how==='hover')timer=setTimeout(shut,220)});
+li.addEventListener('focusout',function(e){if(cur()===b&&how!=='hover'&&!li.contains(e.relatedTarget))shut()});
+li.addEventListener('keydown',function(e){var l=[].slice.call(pan(b).querySelectorAll('a')),i=l.indexOf(document.activeElement),n=l.length,k=e.key,t=k==='ArrowDown'?i+1:k==='ArrowUp'?(i<0?n-1:i-1):i>=0&&k==='Home'?0:i>=0&&k==='End'?n-1:null;
+if(t===null)return;e.preventDefault();open(b,'click');l[(t+n)%n].focus()})});
+document.addEventListener('pointerdown',function(e){var b=cur(),m=mob();if(b&&!b.parentNode.contains(e.target))shut();if(m&&!m.closest('header').contains(e.target))m.click()});
+document.addEventListener('keydown',function(e){var b=cur(),m=mob(),t=e.target,k=e.key;
+if(k==='Escape'){if(b)shut(pan(b).contains(document.activeElement));if(m){m.click();m.focus()}return}
+if((k==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))||((e.metaKey||e.ctrlKey)&&!e.altKey&&(k||'').toLowerCase()==='k')){e.preventDefault();shut();var q=document.querySelector(IN);if(q){q.focus();q.select()}else location.href='${SITE}/cauta'}});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);sync()})();`;
 }
 
@@ -68,6 +92,8 @@ export function transformShell(src) {
   const menu = /<button[^>]*aria-controls="meniu-mobil"[^>]*>([\s\S]*?)<\/button>/.exec(h);
   if (!menu) throw new Error('șablon: butonul meniului (aria-controls="meniu-mobil") lipsește');
   h = h.replace('</body>', `<script>${headerScript(menu[1])}</script></body>`);
+  // La tipărire rămâne doar actul.
+  h = h.replace(/<(header|footer) class="/g, '<$1 class="print:hidden ');
 
   // Verificări.
   const count = (re) => (h.match(re) || []).length;
@@ -80,6 +106,9 @@ export function transformShell(src) {
   const inline = scripts.reduce((n, s) => n + s.length, 0);
   if (inline > 8192) throw new Error(`șablon: scripturile inline au ${inline} octeți`);
   if (!h.includes('data-acte-theme')) throw new Error('șablon: butonul temei lipsește');
+  // Meniurile de pe desktop: scriptul antetului le recunoaște după data-top și aria-controls.
+  const menus = [...h.matchAll(/<button[^>]*\bdata-top[^>]*\baria-controls="([^"]+)"/g)].map((m) => m[1]);
+  if (!menus.length || menus.some((id) => !h.includes(`id="${id}"`))) throw new Error('șablon: meniurile antetului (data-top, aria-controls) lipsesc sau nu au panou');
   return { html: h, assets: [...assets] };
 }
 

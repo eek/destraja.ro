@@ -641,7 +641,7 @@ test('activare: un blob stricat în fragment e prins', () => {
 });
 
 test('șablonul: scripturile Next ies, rămân tema și antetul, legăturile duc pe destraja.ro', () => {
-  const shell = `<!DOCTYPE html><html lang="ro"><head><meta charSet="utf-8"/><link rel="stylesheet" href="/_next/static/css/a1.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-1.js"/><title>ACTE_SHELL</title><meta name="description" content="x"/><meta name="robots" content="noindex, nofollow"/><meta property="og:title" content="y"/><script>(function(){try{var t=localStorage.getItem('lastraja-theme')}catch(e){}})();</script><script src="/_next/static/chunks/main.js" async=""></script></head><body><header><a href="/">x</a><a href="/senat">Senat</a><button type="button" aria-label="Treci la tema întunecată" class="c"><span></span></button><button type="button" aria-expanded="false" aria-controls="meniu-mobil" aria-label="Deschide meniul"><svg class="lucide-menu"></svg></button></header><nav id="meniu-mobil" hidden=""></nav><main><div id="act-root"><!--ACT:MAIN--></div></main><div role="radiogroup" aria-label="Tema site-ului"><button type="button" role="radio" aria-checked="true" class="x">Automată</button></div><script>self.__next_f.push([1,"x"])</script></body></html>`;
+  const shell = `<!DOCTYPE html><html lang="ro"><head><meta charSet="utf-8"/><link rel="stylesheet" href="/_next/static/css/a1.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-1.js"/><title>ACTE_SHELL</title><meta name="description" content="x"/><meta name="robots" content="noindex, nofollow"/><meta property="og:title" content="y"/><script>(function(){try{var t=localStorage.getItem('lastraja-theme')}catch(e){}})();</script><script src="/_next/static/chunks/main.js" async=""></script></head><body><header class="sticky"><a href="/">x</a><a href="/senat">Senat</a><button type="button" data-top="true" aria-expanded="false" aria-controls="meniu-date">Date</button><div id="meniu-date"></div><button type="button" aria-label="Treci la tema întunecată" class="c"><span></span></button><button type="button" aria-expanded="false" aria-controls="meniu-mobil" aria-label="Deschide meniul"><svg class="lucide-menu"></svg></button></header><nav id="meniu-mobil" hidden=""></nav><main><div id="act-root"><!--ACT:MAIN--></div></main><div role="radiogroup" aria-label="Tema site-ului"><button type="button" role="radio" aria-checked="true" class="x">Automată</button></div><script>self.__next_f.push([1,"x"])</script></body></html>`;
   const { html: out, assets } = transformShell(shell);
   assert.deepEqual(assets, ['css/a1.css']);
   assert.ok(out.includes('href="/acte/_static/css/a1.css"'));
@@ -650,7 +650,11 @@ test('șablonul: scripturile Next ies, rămân tema și antetul, legăturile duc
   assert.ok(!out.includes('ACTE_SHELL') && !out.includes('og:title') && !out.includes('__next_f') && !out.includes('main.js'));
   assert.ok(out.includes('data-acte-theme') && out.includes('data-acte-pref="system"'));
   assert.equal((out.match(/<script/g) || []).length, 2);
+  assert.ok(out.includes('<header class="print:hidden sticky">'), 'la tipărire rămâne doar actul');
   assert.throws(() => transformShell(shell.replace('<!--ACT:MAIN-->', '')), /ACT:MAIN/);
+  // Meniurile de pe desktop le deschide scriptul antetului, după data-top și panoul din aria-controls.
+  assert.throws(() => transformShell(shell.replace('data-top="true"', '')), /meniurile antetului/);
+  assert.throws(() => transformShell(shell.replace('id="meniu-date"', '')), /meniurile antetului/);
 });
 
 test('legea care doar adoptă un cod: actul arată corpul codului, iar textul cerut vine din cod, cu notă', () => {

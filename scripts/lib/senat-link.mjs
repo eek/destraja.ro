@@ -39,13 +39,27 @@ export function senatIndex(senatBills) {
 }
 
 /**
- * Proiectul Senatului scris pe o fișă a Camerei: { senat, an }. `senat` e slug-ul lui, doar când numărul și titlul sunt
- * ale aceluiași proiect, altfel null. `an` e anul adevărat al numărului: când Senatul a hotărât înainte să fie înregistrat
- * un proiect cu număr mai mic din același an, numărul e din anul de dinainte (L639/30.12.2026, votat pe 2 februarie 2026).
+ * Spre sfârșitul anului Senatul dă deja numerele anului următor, iar fișa Camerei scrie lângă ele ziua: „L48/07.12.2021” e
+ * L48/2022, nu L48/2021. Le recunoaștem după numărul mic, de început de an, la un proiect ajuns la Cameră (`anCamera`) în
+ * anul următor. Fișa PL-x 210/2022 a copiat ziua lui L90/2021 (06.04.2021), dar Senatul l-a adoptat tacit, ceea ce se
+ * întâmplă în cel mult 60 de zile, abia în aprilie 2022.
  */
-export function senatLink(titlu, fisa, bills) {
+function ofNextYear(n, fisa, anCamera) {
+  if (n.nr[0] !== 'L' || Number(n.nr.slice(1)) >= 200 || n.an !== anCamera - 1) return false;
+  const month = Number(fisa.numarSenat.match(/\.(\d{1,2})\.\d{4}/)?.[1]);
+  return month >= 11 || fisa.timeline.some((t) => t.camera === 'Senat' && /depasirii termenului/i.test(t.actiune) && t.data.endsWith(`.${anCamera}`));
+}
+
+/**
+ * Proiectul Senatului scris pe o fișă a Camerei: { senat, an }. `senat` e slug-ul lui, doar când numărul și titlul sunt
+ * ale aceluiași proiect, altfel null. `an` e anul adevărat al numărului: anul Camerei pentru numerele date în decembrie
+ * (ofNextYear), iar când Senatul a hotărât înainte să fie înregistrat un proiect cu număr mai mic din același an, anul de
+ * dinainte (L639/30.12.2026, votat pe 2 februarie 2026).
+ */
+export function senatLink(titlu, fisa, bills, anCamera) {
   const n = senatNumber(fisa.numarSenat);
   if (!n) return { senat: null, an: null };
+  if (ofNextYear(n, fisa, anCamera)) n.an = anCamera;
   const bill = bills.get(`${n.nr}/${n.an}`);
   if (bill && sameBillTitle(titlu, bill.title)) return { senat: bill.slug, an: n.an };
   const decided = fisa.timeline
@@ -64,11 +78,11 @@ export function senatLink(titlu, fisa, bills) {
  * numărul Senatului; ce scrie cdep.ro rămâne în `numarSenatFisa`.
  */
 export function linkSheet(row, fisa, bills) {
-  const { senat, an } = senatLink(row.titlu, fisa, bills);
+  const { senat, an } = senatLink(row.titlu, fisa, bills, Number(row.slug.slice(-4)));
   if (senat) row.senat = senat;
   else delete row.senat;
-  if (!an || an === senatNumber(fisa.numarSenat).an) return fisa;
-  return { ...fisa, numarSenat: fisa.numarSenat.replace(/\d{4}$/, String(an)), numarSenatFisa: fisa.numarSenat };
+  const n = senatNumber(fisa.numarSenat);
+  return !n || an === n.an ? fisa : { ...fisa, numarSenat: `${n.nr}/${an}`, numarSenatFisa: fisa.numarSenat };
 }
 
 /**

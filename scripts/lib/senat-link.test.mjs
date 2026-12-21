@@ -1,6 +1,7 @@
 // Legătura Senat–Cameră (senat-link.mjs), pe cazurile care au ajuns greșit pe site în toamna lui 2026.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { senatNumber } from './senat-votes.mjs';
 import { chamberSheetProblem, linkSheet, otherSenatBill, sameBillTitle, senatIndex } from './senat-link.mjs';
 
 const bill = (id, senatNr, registered, officialTitle) => ({ id, slug: id.toLowerCase().replace('/', '-'), senatNr, officialTitle, timeline: [{ date: registered, action: `Înregistrat la Senat pentru dezbatere cu nr.${id.split('/')[0].toLowerCase()}` }] });
@@ -15,8 +16,8 @@ const BILLS = senatIndex([
   bill('B635/2026', 'B635/2026', '16-11-2026', 'Propunere legislativă pentru completarea Legii nr.227/2015 privind Codul fiscal'),
 ]);
 const sheet = (numarSenat, ...steps) => ({ numarSenat, timeline: steps.map(([data, actiune]) => ({ camera: 'Senat', data, actiune })) });
-const link = (titlu, fisa, old) => {
-  const row = { titlu, ...(old && { senat: old }) };
+const link = (titlu, fisa, old, slug = 'plx-1-2026') => {
+  const row = { slug, titlu, ...(old && { senat: old }) };
   return { fisa: linkSheet(row, fisa, BILLS), senat: row.senat };
 };
 
@@ -33,8 +34,27 @@ test('Pl-x 182/2026: numărul e al lui B549/2026, dar legea e alta; legătura ve
 
 test('PL-x 50/2026: L639/30.12.2026, votat de Senat în februarie, e din 2025', () => {
   const r = link('Proiect de Lege privind reglementarea datoriei publice aferente împrumutului acordat de Guvernul SUA', sheet('L639/30.12.2026', ['02.02.2026', 'adoptat de Senat']));
-  assert.equal(r.fisa.numarSenat, 'L639/30.12.2025');
+  assert.equal(r.fisa.numarSenat, 'L639/2025');
   assert.equal(r.senat, undefined);
+});
+
+test('un număr mic dat în decembrie e al anului următor (L48/07.12.2021 la Pl-x 103/2022 e L48/2022)', () => {
+  const year = (slug, numarSenat, ...steps) => senatNumber(link('Propunere legislativă', sheet(numarSenat, ...steps), null, slug).fisa.numarSenat).an;
+  const decembrie = { 58: 'L13/31.12', 81: 'L8/30.12', 103: 'L48/07.12', 116: 'L49/07.12', 119: 'L65/15.12', 136: 'L79/20.12', 137: 'L81/21.12', 144: 'L66/15.12', 166: 'L82/21.12' };
+  Object.assign(decembrie, { 176: 'L91/22.12', 177: 'L54/09.12', 179: 'L50/07.12', 201: 'L88/22.12', 207: 'L47/02.12', 209: 'L87/21.12', 222: 'L92/23.12', 227: 'L84/21.12' });
+  for (const [nr, senat] of Object.entries(decembrie)) assert.equal(year(`plx-${nr}-2022`, `${senat}.2021`), 2022, senat);
+  // Aceeași zi, dar număr mare: chiar al anului vechi. Același an cu al Camerei sau doi ani diferență: nu știm altceva.
+  assert.equal(year('plx-36-2022', 'L511/19.12.2021'), 2021);
+  assert.equal(year('plx-9-2021', 'L48/07.12.2021'), 2021);
+  assert.equal(year('plx-9-2023', 'L48/07.12.2021'), 2021);
+  assert.equal(year('plx-724-2022', 'L198/2023'), 2023);
+  // PL-x 210/2022 scrie ziua lui L90/2021 (Pl-x 252/2021), dar adoptarea tacită din aprilie 2022 nu putea fi a unui proiect din 2021.
+  assert.equal(year('plx-210-2022', 'L90/06.04.2021', ['11.04.2022', 'adoptat de Senat ca urmare a depasirii termenului de adoptare']), 2022);
+  assert.equal(year('plx-252-2021', 'L90/06.04.2021', ['02.06.2021', 'respinsa de catre Senat']), 2021);
+  // O fișă deja corectată rămâne la fel la recitirea din fișierul nostru.
+  const once = link('Propunere legislativă', sheet('L48/07.12.2021'), null, 'plx-103-2022').fisa;
+  assert.deepEqual([once.numarSenat, once.numarSenatFisa], ['L48/2022', 'L48/07.12.2021']);
+  assert.equal(link('Propunere legislativă', once, null, 'plx-103-2022').fisa, once);
 });
 
 test('un număr mic cu data greșită rămâne al anului scris (L22/03.12.2026, votat în martie)', () => {

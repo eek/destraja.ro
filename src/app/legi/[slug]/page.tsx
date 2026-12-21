@@ -3,7 +3,7 @@ import path from 'node:path';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, ChevronDown, ExternalLink, FileDown, FileText } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ExternalLink, FileText } from 'lucide-react';
 import { getAllBills, getBillBySlug, getBillExtractedTexts, toLite } from '@/lib/bills';
 import { mpSlugs, oneLiner } from '@/lib/stats';
 import { RISK } from '@/lib/risk';
@@ -60,6 +60,8 @@ import BillActions, { PrimaryAction } from '@/components/bills/BillActions';
 import OpenUntil from '@/components/camera/OpenUntil';
 import type { ShareInput } from '@/lib/share';
 import { SITE_URL } from '@/lib/site';
+import { getBillDossier } from '@/lib/open-data';
+import { kitBill, type KitTarget } from '@/lib/opinie';
 import { getVerifiedBillNotices } from '@/lib/trimiteri';
 import BillLintNotice from '@/components/trimiteri/BillLintNotice';
 
@@ -124,7 +126,19 @@ export default async function BillDetailPage({ params }: PageProps) {
   // Memoriile din public/docs se scriu separat (straja-docx.mjs): un proiect nou poate să nu-l aibă încă, iar unul învechit
   // nu se arată până se reface. Fără el, butonul din kit face memoriul în browser.
   const memoFile = `Punct_de_vedere_${slug.toUpperCase()}.docx`;
-  const memoHref = !isStale(fresh.docx) && existsSync(path.join(process.cwd(), 'public', 'docs', memoFile)) ? `/docs/${memoFile}` : null;
+  // Unde e proiectul acum și cui i se scrie, din același dosar ca /date și MCP-ul: comisiile sesizate în fond, nu mereu cea juridică.
+  const { in_debate, current_chamber, status, submission, links } = (await getBillDossier(slug))!;
+  const target: KitTarget = {
+    chamber: in_debate ? current_chamber : null,
+    status,
+    to: submission.recipients.map((r) => ({ name: r.name, email: r.email, committee: r.kind === 'committee' })),
+    outdated: submission.form_fields_basis?.note ?? null,
+    chamberSheet: bill.camera?.url ?? links.chamber,
+    chamberNumber: bill.camera?.numar ?? null,
+  };
+  // Memoriul gata făcut e adresat Senatului; pentru un proiect ajuns la Cameră îl face browserul, cu destinatarul potrivit.
+  const memoHref =
+    target.chamber === 'senat' && !isStale(fresh.docx) && existsSync(path.join(process.cwd(), 'public', 'docs', memoFile)) ? `/docs/${memoFile}` : null;
   const pairwise = getPairwise(slug, c.riskLevel);
   const history = await getBillHistory(slug);
   // Ce s-a întâmplat de la analiză încoace; analiza e pe forma inițiatorului.
@@ -344,22 +358,12 @@ export default async function BillDetailPage({ params }: PageProps) {
               billId={bill.id}
             />
           </div>
-          {memoHref && (
-            <a
-              href={memoHref}
-              download
-              {...trackAttrs('docx_download', { bill_id: bill.id, personalized: 'no', source: 'header' })}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-line-strong bg-surface px-3 text-xs font-semibold text-ink hover:bg-sunken"
-            >
-              <FileDown className="h-3.5 w-3.5" aria-hidden />
-              Memoriu complet (.docx)
-            </a>
-          )}
         </div>
 
         <div className="mt-12">
           <ActionKitClient
-            bill={bill}
+            bill={kitBill(bill)}
+            target={target}
             memoHref={memoHref}
             press={
               <>

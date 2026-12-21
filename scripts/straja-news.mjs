@@ -18,7 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { MODEL_KEYS, runModel } from './lib/ai-cli.mjs';
+import { MODEL_KEYS, runModel, silentModels } from './lib/ai-cli.mjs';
 import { billSentence, decode, domainOf, fetchPage, isoFromRo, mapLimit, matchDomain, meta, normalizeUrl, pageText, pageTitle, publishedAt, quoteFound, todayBucharest, urlKey } from './lib/web.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { chamberBills, lawNumbers, numberLine } from './lib/news-bills.mjs';
@@ -247,15 +247,17 @@ async function indexResults(bill, cands) {
 }
 
 async function checkBill(bill, cands = null) {
-  // Gemini caută încet (până la ~7 minute pe proiect), de aceea limita e generoasă.
-  const results = cands ? await indexResults(bill, cands) : await Promise.all(MODELS.map((m) => runModel(m, buildPrompt(bill), { mode: 'web'})));
+  const results = cands ? await indexResults(bill, cands) : await Promise.all(MODELS.map((m) => runModel(m, buildPrompt(bill), { mode: 'web', label: `presa ${bill.id}` })));
   const durations = Object.fromEntries(results.map((r) => [r.model, Math.round(r.durationMs / 1000)]));
 
   const models = {};
+  // Câte linkuri a dat fiecare model, pentru verificarea întregii rulări (silentModels).
+  const answers = {};
   const byUrl = new Map();
   for (const r of results) {
     const list = r.status === 'ok' && Array.isArray(r.data?.articles) ? r.data.articles : null;
     models[r.model] = r.status === 'ok' ? (list ? 'ok' : 'error: JSON fără „articles”') : `error: ${r.error}`;
+    answers[r.model] = list ? { found: list.length } : { error: models[r.model].slice(7) };
     // Limita e pentru căutarea pe web; din index vin cel mult INDEX_PER_BILL, iar ce am tăia aici s-ar pierde.
     for (const a of (list ?? []).slice(0, cands ? INDEX_PER_BILL : MAX_ARTICLES)) {
       const url = normalizeUrl(a?.url);
@@ -329,7 +331,7 @@ async function checkBill(bill, cands = null) {
       fate.set(key, !v ? { retry: true, why: 'n-a ajuns la verificare' } : v.ok || FINAL_REASON.test(v.reason) ? { retry: false } : { retry: true, why: v.reason });
     }
   }
-  return { out, dropped, candidates: byUrl.size, durations, fate };
+  return { out, dropped, candidates: byUrl.size, durations, fate, answers };
 }
 
 // ---------- main ----------
@@ -408,7 +410,7 @@ async function main() {
   const summary = [];
   await mapLimit(targets, CONCURRENCY, async (bill) => {
     const t = Date.now();
-    const { out, dropped, candidates, durations, fate } = await checkBill(bill, fromIndex?.get(bill.slug) ?? null);
+    const { out, dropped, candidates, durations, fate, answers } = await checkBill(bill, fromIndex?.get(bill.slug) ?? null);
     const again = [];
     for (const m of fromIndex?.get(bill.slug) ?? []) {
       const key = `${bill.slug}|${urlKey(m.url)}`;
@@ -435,7 +437,7 @@ async function main() {
     );
     for (const d of dropped) console.log(`      ✗ ${d.url} [${d.foundBy.join(',')}] ${d.reason}`);
     for (const line of again) console.log(line);
-    summary.push({ slug: bill.slug, billId: bill.id, models: out.models, durations, articles: out.articles.length, pending: out.pending.length, dropped });
+    summary.push({ slug: bill.slug, billId: bill.id, models: out.models, answers, durations, articles: out.articles.length, pending: out.pending.length, dropped });
   });
 
   fs.mkdirSync(path.dirname(LAST_RUN), { recursive: true });
@@ -443,8 +445,11 @@ async function main() {
   writeFileAtomic(INDEX ? LAST_RUN.replace('.json', '-index.json') : LAST_RUN, JSON.stringify({ ranAt: new Date().toISOString(), models: readers, durationMs: Date.now() - start, bills: summary }, null, 2));
   console.log(`✅ Gata în ${Math.round((Date.now() - start) / 1000)}s. Detalii: .cache/news-last-run.json`);
 
-  // Eșec doar dacă niciun model n-a mers pentru niciun proiect.
+  // Eșec dacă niciun model n-a mers pentru niciun proiect sau, la căutarea pe web, dacă unul n-a adus nimic toată rularea.
   if (summary.every((s) => readers.every((m) => s.models[m] !== 'ok'))) process.exit(1);
+  const silent = INDEX ? [] : silentModels(summary.map((s) => s.answers));
+  for (const s of silent) console.log(`⚠️ presa de pe web, ${s.model}: ${s.why}`);
+  if (silent.some((s) => !s.quota)) process.exitCode = 1;
 }
 
 main().catch((err) => {

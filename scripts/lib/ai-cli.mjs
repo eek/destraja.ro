@@ -7,9 +7,9 @@
 // - claude: `--tools` restrânge setul la WebSearch,WebFetch (web) sau la nimic (offline); `--strict-mcp-config`
 //   fără `--mcp-config` înseamnă fără servere MCP. Verificat: fără shell, fără citire de fișiere.
 // - codex: sandbox read-only, iar shell_tool, browserul, computer use, apps, plugins și hooks sunt dezactivate;
-//   `--search` (flag de nivel superior, înainte de `exec`) doar în modul web. `-c mcp_servers={}` NU oprește serverele
-//   din ~/.codex/config.toml (pe 29 octombrie 2026 fiecare apel pornea MCP-ul nugbit și node_repl), așa că codex
-//   rulează cu un CODEX_HOME al nostru (.cache/codex-home): un config.toml fără servere MCP, plugin-uri, memorii sau
+//   `--search` (flag de nivel superior, înainte de `exec`) și code_mode_host doar în modul web (vezi CODEX_OFF).
+//   `-c mcp_servers={}` NU oprește serverele din ~/.codex/config.toml (pe 29 octombrie 2026 fiecare apel pornea MCP-ul
+//   nugbit și node_repl), așa că codex rulează cu un CODEX_HOME al nostru (.cache/codex-home): un config.toml fără servere MCP, plugin-uri, memorii sau
 //   AGENTS.md, plus autentificarea, legată simbolic de cea din ~/.codex.
 // - agy: în modul print, agentul implicit rulează comenzi și scrie fișiere fără să ceară voie, iar `--sandbox`
 //   oprește doar terminalul, nu și write_file; `--mode plan` nu schimbă nimic. De aceea folosim agenții din
@@ -65,12 +65,15 @@ skill_mcp_dependency_install = false
 `;
 
 export const MODEL_KEYS = ['agy', 'claude', 'codex'];
+export const CLAUDE_MODEL = 'claude-opus-5-5';
 // Modelul Gemini al analizelor: Neon High din 19 noiembrie 2026 (înainte Hydrogen High, din 13 noiembrie; înainte Argon High).
 // Pe 10 proiecte, cu tot textul, judecat orb de Claude și GPT 6.2 Sol: găsește mai mult decât Hydrogen (13 din 20 de
 // judecăți) și Argon (14 din 20), cu scoruri apropiate de ale celorlalte modele. Carbon găsește și mai mult, dar umflă
 // scorurile, greșește cel mai des și e de 4,5 ori mai lent (~/work/destraja-eval/models-2026-11/REPORT.md).
 // AGY_MODEL alege altul (`agy models`), pentru comparații între modele.
 export const AGY_MODEL = process.env.AGY_MODEL || 'gemini-4-neon-high';
+/** Versiunea exactă a fiecărui model, cum o ține minte fiecare răspuns. */
+export const MODEL_IDS = { agy: AGY_MODEL, claude: CLAUDE_MODEL, codex: CODEX_MODEL };
 
 const AI_VM_FILE = path.join(ROOT_DIR, '.cache', 'ai-vm');
 const VM_HOST = 'destraja@192.168.153.10';
@@ -130,6 +133,7 @@ const STREAM = {
     const item = ev.item;
     if (ev.type === 'item.completed' && item?.type === 'agent_message') return { final: item.text, live: `\n[răspunde]\n${item.text}\n` };
     if (ev.type === 'item.completed' && item?.type === 'reasoning') return { live: `\n[gândește]\n${item.text ?? ''}\n` };
+    if (ev.type === 'item.completed' && item?.type === 'web_search') return { live: `\n[caută] ${item.query ?? ''}\n` };
     if (ev.type === 'turn.failed' || ev.type === 'error') return { live: `\n[eroare] ${ev.error?.message ?? ev.message ?? ''}\n` };
     return {};
   },
@@ -148,7 +152,12 @@ function liveFile(model, label) {
   return path.join(LIVE_DIR, `${stamp}-${model}-${safe}-${process.pid}.log`);
 }
 
-const CODEX_OFF = ['shell_tool', 'unified_exec', 'code_mode_host', 'multi_agent', 'goals', 'apps', 'browser_use', 'browser_use_external', 'computer_use', 'in_app_browser', 'plugins', 'hooks', 'skill_mcp_dependency_install'];
+// code_mode_host rămâne pornit la căutarea pe web. Modelele gpt-6 își cheamă toate uneltele, și căutarea, dintr-un script
+// rulat de codex-code-mode-host („tool_mode: code_mode_only” în .cache/codex-home/models_cache.json). Din 29 octombrie 2026,
+// cu el oprit, fiecare căutare murea cu „code-mode host is disabled”, iar modelul răspundea cu o listă goală: 64 din 64 de
+// proiecte la presă pe 21 decembrie, toate „ok”. Scriptul rulează fără fișiere, rețea sau procese, iar shell_tool și
+// unified_exec oprite înseamnă că nu are ce comenzi să cheme: îi rămâne căutarea.
+const CODEX_OFF = ['shell_tool', 'unified_exec', 'multi_agent', 'goals', 'apps', 'browser_use', 'browser_use_external', 'computer_use', 'in_app_browser', 'plugins', 'hooks', 'skill_mcp_dependency_install'];
 
 function args(model, mode, codexModel, agyModel) {
   const web = mode === 'web';
@@ -156,7 +165,7 @@ function args(model, mode, codexModel, agyModel) {
     return [
       '-p',
       '--model',
-      'claude-opus-5-5',
+      CLAUDE_MODEL,
       '--tools',
       web ? 'WebSearch,WebFetch' : '',
       ...(web ? ['--allowedTools', 'WebSearch,WebFetch'] : []),
@@ -177,6 +186,7 @@ function args(model, mode, codexModel, agyModel) {
       '-s',
       'read-only',
       ...CODEX_OFF.flatMap((f) => ['--disable', f]),
+      ...[web ? '--enable' : '--disable', 'code_mode_host'],
       '-c',
       'mcp_servers={}',
       '--color',
@@ -217,6 +227,8 @@ function minimalEnv(cmd) {
 }
 
 const IDLE_MS = 60_000;
+/** Limita de utilizare a unui cont, în mesajul unei erori: o a doua încercare ar primi același răspuns. */
+export const QUOTA = /limită de utilizare|usage limit|weekly limit|session limit|hour limit|rate limit|quota/i;
 
 /** Un răspuns care s-a terminat: un JSON întreg sau o pagină HTML închisă. */
 function looksComplete(answer) {
@@ -392,6 +404,25 @@ export function agyParts(prompt) {
   );
 }
 
+/** Codex n-a putut porni nicio căutare: răspunsul lui, de obicei o listă goală, nu spune că nu există nimic. */
+export const searchFailed = ({ raw = '', stderr = '' }) => /code[- ]mode[- ]host/i.test(stderr) && !/"type":\s*"web_search"/.test(raw);
+
+/**
+ * Modelele care n-au dat nimic într-o rulare întreagă de căutări, cu motivul; [] când toate au mers. `runs`: pentru fiecare
+ * proiect, { model: { error } | { found } }, unde `found` e numărul de linkuri. Zece proiecte fără niciun link înseamnă o
+ * căutare stricată, nu lipsă de presă; fără `found` (la poziții, unde aproape toate listele sunt goale pe drept) se judecă
+ * doar erorile, de la trei proiecte în sus. `quota`: modelul a fost la limita de utilizare, deci nu e nimic de reparat.
+ */
+export function silentModels(runs) {
+  return MODEL_KEYS.flatMap((model) => {
+    const rows = runs.map((r) => r[model]).filter(Boolean);
+    const errors = rows.map((r) => r.error).filter(Boolean);
+    if (rows.length >= 3 && errors.length === rows.length) return [{ model, why: `a dat eroare la toate proiectele (${rows.length}): ${errors[0].slice(0, 160)}`, quota: errors.every((e) => QUOTA.test(e)) }];
+    if (rows.length >= 10 && rows.every((r) => r.error || r.found === 0)) return [{ model, why: `nu a găsit niciun link (proiecte verificate: ${rows.length})`, quota: false }];
+    return [];
+  });
+}
+
 /**
  * Rulează un model și întoarce JSON-ul din răspuns.
  * @returns {Promise<{ model: string, status: 'ok', data: any, durationMs: number } | { model: string, status: 'error', error: string, durationMs: number }>}
@@ -401,7 +432,8 @@ export function agyParts(prompt) {
 // agyModel: alt model Gemini pentru apelul acesta (de exemplu gemini-4-hydrogen-low), ca codexModel pentru GPT.
 export async function runModel(model, prompt, { mode = 'offline', codexModel, agyModel, label, text = false } = {}) {
   // Gemini oprit de mână: cu .cache/agy-paused, agy se poartă ca la limita de cotă, fără niciun apel.
-  if (model === 'agy' && fs.existsSync(path.join(ROOT_DIR, '.cache', 'agy-paused'))) throw new Error('agy: quota oprită de mână (.cache/agy-paused)');
+  // Ca la limită, întoarce o eroare: o excepție ar fi aruncat și răspunsurile celorlalte modele, cerute în același timp.
+  if (model === 'agy' && fs.existsSync(path.join(ROOT_DIR, '.cache', 'agy-paused'))) return { model, status: 'error', error: 'agy: quota oprită de mână (.cache/agy-paused)', durationMs: 0 };
   const start = Date.now();
   const live = liveFile(model, label);
   fs.writeFileSync(live, `# ${model} · ${label ?? path.basename(process.argv[1] ?? '', '.mjs')} · ${new Date(start).toLocaleTimeString('ro-RO')} · fără limită de timp · prompt ${prompt.length} caractere\n`);
@@ -441,6 +473,7 @@ export async function runModel(model, prompt, { mode = 'offline', codexModel, ag
       if (results.length && (results.length < parts.length - 1 || results.some((r) => r.status && r.status !== 'SUCCESS')))
         throw new Error(`agy: ${results.filter((r) => r.status === 'SUCCESS').length} din ${parts.length} părți primite (${results.find((r) => r.status !== 'SUCCESS')?.error ?? 'conversație întreruptă'})`);
     }
+    if (mode === 'web' && model === 'codex' && searchFailed(res)) throw new Error('codex: căutarea pe web nu a pornit (code_mode_host)');
     if (!res.stdout.trim()) throw new Error(`răspuns gol după ${Math.round((Date.now() - start) / 1000)}s (probabil timp depășit)`);
     let data;
     try {

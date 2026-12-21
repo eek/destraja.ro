@@ -3,7 +3,7 @@ import path from 'node:path';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, ChevronDown, ExternalLink, FileDown, FileText } from 'lucide-react';
+import { ChevronDown, ExternalLink, FileDown, FileText } from 'lucide-react';
 import { getAllBills, getBillBySlug, getBillExtractedTexts, toLite } from '@/lib/bills';
 import { mpSlugs, oneLiner } from '@/lib/stats';
 import { RISK } from '@/lib/risk';
@@ -20,6 +20,7 @@ import BillRoute from '@/components/bills/BillRoute';
 import { StuckLine } from '@/components/camera/StuckNote';
 import { stillness } from '@/lib/uitate';
 import { getSenateBillStage } from '@/lib/open-data';
+import BackToList from '@/components/bills/BackToList';
 import { senateBillAction } from '@/components/camera/ChamberNow';
 import ChamberPrimary from '@/components/camera/ChamberPrimary';
 import MoPublication from '@/components/mo/MoPublication';
@@ -164,10 +165,7 @@ export default async function BillDetailPage({ params }: PageProps) {
   return (
     <Container className="max-w-[920px] py-8 sm:py-12">
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-        <Link href="/senat#legi" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-body hover:text-ink">
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-          Toate proiectele
-        </Link>
+        <BackToList path="/senat" hash="#legi">Toate proiectele</BackToList>
         <div className="flex w-full flex-wrap items-center gap-x-4 text-muted sm:w-auto">
           <a
             href={bill.sheetUrl}

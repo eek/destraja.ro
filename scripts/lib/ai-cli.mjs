@@ -24,7 +24,7 @@
 // Pe VM. Cu .cache/ai-vm (gazda prin care ajungem la VM-ul destraja, ca .cache/agenda-vm), apelurile rulează pe VM, prin
 // ssh, cu scripts/vm/ai-run.mjs: aceleași argumente, același dosar gol și același mediu minim, cu autentificările
 // făcute acolo. Mac-ul doar trimite promptul și citește fluxul de evenimente. Dacă VM-ul nu răspunde (ssh eșuat) sau nu
-// poate rula cererea, apelul se face aici, ca înainte. AI_LOCAL=1 rulează totul aici.
+// poate rula cererea, apelul se face aici, ca înainte. AI_LOCAL=1 rulează totul aici. Imaginile și căutarea ChatGPT, mereu aici.
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -453,7 +453,9 @@ export async function runModel(model, prompt, { mode = 'offline', codexModel, ag
           : run(BINS.agy, [...agyArgs, '-p', prompt], null, stream)
         : run(BINS[model], argv, prompt, stream);
     };
-    const vm = mode === 'vision' ? null : vmJump();
+    // Căutarea pe web cu ChatGPT merge doar pe Mac: codex 0.167 de pe VM nu are lângă el codex-code-mode-host (probă pe 22
+    // decembrie 2026; pe Mac, 0.177, găsește articole). Când codex de pe VM se actualizează, condiția iese.
+    const vm = mode === 'vision' || (mode === 'web' && model === 'codex') ? null : vmJump();
     let res;
     try {
       res = await call(vm);

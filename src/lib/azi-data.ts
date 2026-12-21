@@ -140,9 +140,9 @@ type ChamberSheet = { row: CdepRow; bill: CdepBill };
 const atChamber = ({ row, bill }: ChamberSheet, today: string) => AT_CHAMBER.has(resolveStatus({ ...bill, stadiu: row.stadiu }, today).stage);
 
 /** Termenele de pe fișa Camerei; contează doar cât proiectul e acolo (atChamber). */
-function chamberDeadlines({ bill }: ChamberSheet, consultationHref: string, href: string): AziDeadline[] {
+function chamberDeadlines({ bill }: ChamberSheet, href: string): AziDeadline[] {
   const out: AziDeadline[] = [];
-  if (bill.fisa.consultare?.termen) out.push({ kind: 'consultare-camera', date: bill.fisa.consultare.termen, href: consultationHref });
+  if (bill.fisa.consultare?.termen) out.push({ kind: 'consultare-camera', date: bill.fisa.consultare.termen, href: `${href}#consultare` });
   if (bill.fisa.comisii?.termenAmendamente) out.push({ kind: 'amendamente', date: bill.fisa.comisii.termenAmendamente, href });
   return out;
 }
@@ -165,7 +165,7 @@ export function senateItem(b: EnrichedBill, law: MoLaw | undefined, since: strin
   const there = chamber !== null && atChamber(chamber, today);
   // Fișa Camerei scrie și pașii de la Senat, pe care îi avem deja din fișa Senatului.
   const chamberRows = (chamber?.bill.fisa.timeline ?? []).filter((t) => !/senat/i.test(t.camera ?? '')).map((t) => ({ date: iso(t.data), action: t.actiune }));
-  if (there) deadlines.push(...chamberDeadlines(chamber, href, href));
+  if (there) deadlines.push(...chamberDeadlines(chamber, href));
   return {
     key: b.slug,
     chamber: there ? 'camera' : 'senat',
@@ -208,7 +208,7 @@ export function chamberItem(sheet: ChamberSheet, a: BillAnalysis | null, law: Mo
       ...moEvent(law, since),
       ...pressEvent(pressDates, recentSince),
     ],
-    deadlines: atChamber(sheet, today) ? chamberDeadlines(sheet, `${href}#consultare`, href) : [],
+    deadlines: atChamber(sheet, today) ? chamberDeadlines(sheet, href) : [],
     attention: { press: pressDates.filter((d) => d >= recentSince).length, positions: 0, opinions: 0 },
   };
 }

@@ -752,6 +752,10 @@ async function fetchSenatPdf(url) {
   return buf.subarray(0, 5).toString() === '%PDF-' ? buf : null;
 }
 
+// Un PDF de pe senat.ro care s-a dovedit al altui proiect (foreignForm) rămâne pe disc cu numele ăsta: nu mai e citit și nici
+// descărcat din nou, până când fișa primește alt număr de la Senat.
+const OTHER_BILL = '.alt-proiect';
+
 /** Descarcă formele care lipsesc; întoarce planul fără formele care nu există (încă). */
 async function downloadVersions(sheet, plan) {
   const dir = path.join(PDF_DIR, sheet.slug);
@@ -766,7 +770,7 @@ async function downloadVersions(sheet, plan) {
     const u = new URL(v.url);
     const name = `${type}_${path.basename(u.pathname.toLowerCase().endsWith('.pdf') ? u.pathname : u.search.slice(1)).replace(/_/g, '')}`;
     const file = path.join(dir, name.toLowerCase().endsWith('.pdf') ? name : `${name}.pdf`);
-    const existing = fs.readdirSync(dir).find((f) => f.startsWith(`${type}_`));
+    const existing = fs.readdirSync(dir).find((f) => f.startsWith(`${type}_`) && (!f.endsWith(OTHER_BILL) || f === `${path.basename(file)}${OTHER_BILL}`));
     if (!existing) {
       const buf = v.source === 'senat.ro' ? await fetchSenatPdf(v.url) : await fetchCdepFile(v.url);
       if (!buf) {
@@ -891,7 +895,8 @@ Returnează EXCLUSIV un obiect JSON valid:
   const res = await runModel('claude', prompt, { mode: 'offline', label: `${bill.id} ${a.key}→${b.key}` });
   if (res.status !== 'ok') throw new Error(`comparația ${a.key}→${b.key}: ${res.error}`);
   const d = res.data;
-  const direction = ['mai_riscant', 'mai_putin_riscant', 'la_fel'].includes(d.direction) ? d.direction : 'la_fel';
+  const { direction } = d;
+  if (!['mai_riscant', 'mai_putin_riscant', 'la_fel'].includes(direction)) throw new Error(`comparația ${a.key}→${b.key}: răspuns fără direcție („${String(direction).slice(0, 40)}”)`);
   const [hayA, hayB] = [quoteKey(ta), quoteKey(tb)];
   let rejected = 0;
   const changes = (Array.isArray(d.changes) ? d.changes : [])
@@ -949,19 +954,38 @@ function compareStale(old, ta, tb, A, B) {
 
 /** Modelele cerute de COUNCIL_MODELS care n-au încă un răspuns bun în analiza unei forme (fără COUNCIL_MODELS: niciunul). */
 const missingModels = (an) => Boolean(ONLY_MODELS) && ONLY_MODELS.some((m) => an?.council?.[m]?.status !== 'ok');
+/** La o comparație, fără COUNCIL_MODELS se cer toate trei: scorul dat doar de ChatGPT unei forme vechi nu se compară cu media. */
+const incompleteForm = (an) => (ONLY_MODELS ? missingModels(an) : okCount(an) < 3);
+
+/** Scoate de peste tot forma inițiatorului luată de la alt proiect: textul, analiza ei și PDF-ul (OTHER_BILL). */
+function dropForeignForm(slug) {
+  fs.rmSync(path.join(VERSIONS_DIR, slug, 'initiator.json'), { force: true });
+  for (const ext of ['txt', 'md']) fs.rmSync(path.join(TEXT_DIR, slug, `forma_initiatorului.${ext}`), { force: true });
+  const dir = path.join(PDF_DIR, slug);
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) if (f.startsWith('forma_initiatorului_') && !f.endsWith(OTHER_BILL)) fs.renameSync(path.join(dir, f), path.join(dir, `${f}${OTHER_BILL}`));
+}
 
 async function versionsForBill(sheet, force, recompare = false) {
   const bill = chamberBill(sheet);
   const plan = await downloadVersions(sheet, versionPlan(sheet));
   if (plan.length < 2) return false;
   const texts = await extractPdfTextsForBill(bill);
+  const dir = path.join(VERSIONS_DIR, sheet.slug);
+  const summaryFile = path.join(VERSIONS_DIR, `${sheet.slug}.json`);
+  const init = plan.find((v) => v.key === 'initiator' && v.source === 'senat.ro');
+  const foreign = Boolean(init) && foreignForm(sheet.titlu, texts.forma_initiatorului, sameBillTitle);
+  if (foreign) {
+    console.log(`🚫 ${bill.id}: „forma inițiatorului” de la ${init.url} e a altui proiect; nu o comparăm`);
+    dropForeignForm(sheet.slug);
+    delete texts.forma_initiatorului;
+  }
   const withText = plan.filter((v) => (texts[FORMS[v.key].text] ?? '').trim().length > 200);
   if (withText.length < 2) {
+    if (foreign) fs.rmSync(summaryFile, { force: true });
     console.log(`⏭️  ${bill.id}: mai puțin de două forme cu text`);
     return false;
   }
 
-  const dir = path.join(VERSIONS_DIR, sheet.slug);
   fs.mkdirSync(dir, { recursive: true });
   const mainFile = path.join(ANALYSES_DIR, `${sheet.slug}.json`);
   const main = readJsonFile(mainFile);
@@ -975,25 +999,25 @@ async function versionsForBill(sheet, force, recompare = false) {
     const saved = !force && fs.existsSync(file) ? readJsonFile(file) : null;
     // Forma analizei principale e o copie a ei: o luăm de acolo de fiecare dată când analiza s-a schimbat. Până pe 26
     // noiembrie 2026 copia rămânea cea veche (365 de forme după reanaliza din 24 noiembrie), cu alt scor decât pagina.
-    const isMain = Boolean(main) && mainVersion === v.key && !missingModels(main);
+    const isMain = Boolean(main) && mainVersion === v.key && !incompleteForm(main);
     const stale = saved && !isMain && (checkForm(inp, sheet.slug, v.key) ?? []).length > 0;
     if (isMain && !force) {
       analyses[v.key] = { ...main, version: v.key };
       if (saved?.updatedAt !== main.updatedAt) writeFileAtomic(file, JSON.stringify(analyses[v.key], null, 2));
-    } else if (saved && !stale && !missingModels(saved)) analyses[v.key] = saved;
+    } else if (saved && !stale && !incompleteForm(saved)) analyses[v.key] = saved;
     else {
-      if (!force && main && mainVersion === v.key && (!saved || !missingModels(main))) {
+      if (!force && main && mainVersion === v.key && (!saved || !incompleteForm(main))) {
         analyses[v.key] = { ...main, version: v.key };
         writeFileAtomic(file, JSON.stringify(analyses[v.key], null, 2));
       }
-      // Cu COUNCIL_MODELS, și analiza principală poate fi fără modelul cerut: îl completăm în fișierul formei, nu o
-      // luăm așa (pe 11 noiembrie 2026 forma Senatului rămânea fără Claude, iar comparația se făcea fără constatările lui).
-      if (!analyses[v.key] || missingModels(analyses[v.key])) {
+      // Și analiza principală poate fi fără un model: îl completăm în fișierul formei, nu o luăm așa (pe 11 noiembrie
+      // 2026 forma Senatului rămânea fără Claude, iar comparația se făcea fără constatările lui).
+      if (!analyses[v.key] || incompleteForm(analyses[v.key])) {
         // O formă învechită se reface de la capăt; una doar incompletă își primește doar modelele lipsă. În rularea
-        // zilnică (fără COUNCIL_MODELS) forma refăcută se scrie doar cu toate trei modelele (refresh); într-o rulare pe
+        // zilnică (fără COUNCIL_MODELS) amândouă se scriu doar cu toate trei modelele (refresh); într-o rulare pe
         // etape (COUNCIL_MODELS=claude,codex, apoi agy) se scrie cu modelele cerute, pe o ramură care se unește doar completă.
         if (stale) console.log(`   ♻️ ${bill.id}: ${VERSION_LABEL[v.key]} e învechită (${checkForm(inp, sheet.slug, v.key).join(', ')}); o refac`);
-        analyses[v.key] = await analyzeBillWithCouncil(bill, force || stale, { texts, version: v.key, outFile: file, partial: stale || Boolean(ONLY_MODELS), refresh: stale && !ONLY_MODELS });
+        analyses[v.key] = await analyzeBillWithCouncil(bill, force || stale, { texts, version: v.key, outFile: file, partial: stale || Boolean(ONLY_MODELS), refresh: !ONLY_MODELS && (stale || Boolean(saved ?? analyses[v.key])) });
       }
     }
   }
@@ -1003,7 +1027,6 @@ async function versionsForBill(sheet, force, recompare = false) {
     writeFileAtomic(mainFile, JSON.stringify(analyses[latest], null, 2));
   }
 
-  const summaryFile = path.join(VERSIONS_DIR, `${sheet.slug}.json`);
   const previous = readJsonFile(summaryFile);
   const changes = [];
   for (let i = 1; i < withText.length; i++) {
@@ -1206,12 +1229,12 @@ async function refreshVersions(args) {
     const dir = path.join(VERSIONS_DIR, s);
     return fs.existsSync(dir) && fs.readdirSync(dir).some((f) => missingModels(readJsonFile(path.join(dir, f))));
   };
+  // Ordinea verificării (lib/fresh.mjs): proiectele în dezbatere cu termen întâi, apoi cele mai riscante.
   const all = slug ? [slug] : fs.readdirSync(VERSIONS_DIR).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
-  const todo = all
-    .filter((s) => slug || (checkVersions(inp, s) ?? []).length > 0 || incomplete(s))
-    .sort((a, b) => inp.risk(b) - inp.risk(a) || a.localeCompare(b, 'ro', { numeric: true }))
-    .slice(0, max);
-  console.log(`📜 De refăcut: ${todo.length} proiecte cu forme (din ${all.length}), ${parallel} în paralel${ONLY_MODELS ? `, modelele ${ONLY_MODELS.join(', ')}` : ''}`);
+  const stale = slug ? [slug] : freshness('versions', inp).stale.map((x) => x.slug);
+  const due = [...new Set([...stale, ...all.filter(incomplete)])];
+  const todo = due.slice(0, max);
+  console.log(`📜 De refăcut: ${todo.length} proiecte cu forme (din ${due.length} învechite sau incomplete), ${parallel} în paralel${ONLY_MODELS ? `, modelele ${ONLY_MODELS.join(', ')}` : ''}`);
 
   if (args.includes('--prepare')) {
     let built = 0;
@@ -1304,10 +1327,13 @@ async function mainVersions(args) {
   // Proiectele cu analiză principală și cel puțin două forme posibile; întâi cele cu o formă nouă, apoi cele aflate acum
   // la Cameră.
   const compared = (s) => fs.existsSync(path.join(VERSIONS_DIR, `${s.slug}.json`));
-  const targets =(slug ? [{ slug }] : index.filter((p) => !p.senat && fs.existsSync(path.join(ANALYSES_DIR, `${p.slug}.json`))))
+  // Un proiect vechi analizat doar de ChatGPT nu intră la comparații: ar cere trei modele pentru fiecare formă. Când îi apare
+  // o formă nouă, versionsForBill completează și forma veche.
+  const whole = (s) => okCount(readJsonFile(path.join(ANALYSES_DIR, `${s.slug}.json`))) === 3;
+  const targets = (slug ? [{ slug }] : index.filter((p) => !p.senat && fs.existsSync(path.join(ANALYSES_DIR, `${p.slug}.json`))))
     .map((p) => read(p.slug))
     .filter((s) => s && versionPlan(s).length >= 2)
-    .filter((s) => slug || force || (canRun('claude') ? (recompare ? compared(s) : !compared(s) || newForm(s)) : incomplete(s.slug)))
+    .filter((s) => slug || force || (canRun('claude') ? (recompare ? compared(s) : newForm(s) || (!compared(s) && whole(s))) : incomplete(s.slug)))
     .map((s) => ({ s, first: newForm(s) ? 0 : AT_CHAMBER.test(s.stadiu ?? '') ? 1 : 2 }))
     .sort((a, b) => a.first - b.first)
     .map(({ s }) => s);

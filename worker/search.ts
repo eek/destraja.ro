@@ -6,7 +6,7 @@
 import { json, readSiteJson } from './http';
 
 const MAX_BODY_BYTES = 1024;
-const TARGET = /^(\/(legi|camera|parlamentari)\/[a-z0-9-]+\/?|presa:[a-z0-9.-]{3,80})$/;
+export const TARGET = /^(\/(legi|camera|parlamentari|acte|ordonante)\/[a-z0-9-]+\/?|presa:[a-z0-9.-]{3,80})$/;
 
 const count = (v: unknown) => (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 1000 ? v : null);
 const bucharestDay = (d: Date) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' });

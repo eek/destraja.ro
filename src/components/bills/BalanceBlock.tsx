@@ -20,7 +20,7 @@ export function balanceVerdict(b: Summary, level: RiskLevel) {
   if (!b.bad.length) return 'N-am găsit probleme';
   if (b.fix) return b.good.length && b.fix.removes.length <= 2 ? 'Bună, stricată de o parte' : 'Reparabilă';
   if (level !== 'red') return sum(b.good) >= sum(b.bad) ? 'Mai mult bună' : 'Cu probleme';
-  return b.good.length ? 'Rea în ansamblu' : 'Rea în întregime';
+  return b.good.length ? 'Probleme serioase, dar și părți bune' : 'Doar probleme găsite';
 }
 
 /** Fiecare prevedere e o bucată, lată cât importanța ei: binele din stânga, răul din dreapta, ce ar scoate reparația la capăt. */

@@ -383,8 +383,7 @@ function ReportDetail({
   const [status, setStatus] = useState<Status>('new');
   const [note, setNote] = useState('');
   const [answer, setAnswer] = useState('');
-  /** null: bifa e cum rezultă din status (pusă când decizia se ia acum). */
-  const [notifyChoice, setNotifyChoice] = useState<boolean | null>(null);
+  const [notifyChoice, setNotifyChoice] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -395,7 +394,7 @@ function ReportDetail({
     setReport(r);
     setStatus(r.status);
     setNote(r.note ?? '');
-    setNotifyChoice(null);
+    setNotifyChoice(false);
   };
 
   useEffect(() => {
@@ -410,9 +409,9 @@ function ReportDetail({
       });
   }, [id]);
 
-  // Cititorul care și-a lăsat adresa așteaptă rezultatul: la o decizie luată aici i-l trimitem, dacă nu scoți bifa.
+  // Cititorul care și-a lăsat adresa așteaptă rezultatul, dar un e-mail pleacă doar dacă pui bifa.
   const canNotify = !!report?.hasEmail && (status === 'fixed' || status === 'rejected');
-  const notify = canNotify && (notifyChoice ?? status !== report?.status);
+  const notify = canNotify && notifyChoice;
 
   const save = async (e: FormEvent) => {
     e.preventDefault();

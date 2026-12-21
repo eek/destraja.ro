@@ -15,7 +15,7 @@ web
 
 destrajă.ro (domain destraja.ro; called lastraja.ro until 28 October 2026, renamed because people confused it with the Straja ski resort) is an independent civic watch over Romanian legislation, from proposal to law in force:
 
-- bills in public consultation at the Senate (`/senat`), with a 60-second action kit (pre-sized Senate form texts, a .docx memo, institutional emails);
+- bills in public consultation at the Senate (`/senat`), with an action kit (pre-sized Senate form texts, a .docx memo, institutional emails);
 - every 2026 bill of the Chamber of Deputies and the 2020–2025 ones still in debate (`/camera`);
 - Government emergency ordinances since 2012 (`/ordonante`);
 - drafts the ministries put up for consultation before they reach the Government (`/guvern`);

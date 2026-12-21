@@ -20,6 +20,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { MODEL_KEYS, runModel, silentModels } from './lib/ai-cli.mjs';
 import { billSentence, decode, domainOf, fetchPage, isoFromRo, mapLimit, matchDomain, meta, normalizeUrl, pageText, pageTitle, publishedAt, quoteFound, todayBucharest, urlKey } from './lib/web.mjs';
+import { articleDay } from './lib/alert-facts.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { isPressArticle } from '../src/lib/press.ts';
 import { chamberBills, lawNumbers, numberLine } from './lib/news-bills.mjs';
@@ -129,7 +130,8 @@ async function verify(bill, cand) {
   const sentence = quote ? null : billSentence(bill, text);
   if (!quote && !sentence) return { ok: false, reason: 'citatul nu apare în pagină, nici numărul proiectului', finalUrl: page.finalUrl };
 
-  const date = publishedAt(page.html);
+  // Fără dată pe pagină, ziua din adresă (agerpres.ro/comunicate/2026/11/27/…).
+  const date = articleDay({ publishedAt: publishedAt(page.html), url: page.finalUrl });
   const reg = registrationDate(bill);
   if (date && reg && Date.parse(date) < Date.parse(reg) - 365 * 864e5) return { ok: false, reason: `prea vechi (${date})`, finalUrl: page.finalUrl };
 

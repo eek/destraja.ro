@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { register } from 'node:module';
 import { publicAddress } from '../../src/lib/analytics.ts';
+
+register('./ts-resolve.mjs', import.meta.url);
+const { TARGET } = await import('../../worker/search.ts');
 
 test('adresa trimisă la Google nu cuprinde căutarea, tokenul sau lista urmărită', () => {
   // 21 decembrie 2026: /cauta?q=… ajungea întreagă în page_location, deși /confidentialitate promite altceva.
@@ -19,4 +23,9 @@ test('rămân doar etichetele puse de noi în linkuri', () => {
     'https://destraja.ro/legi/b563-2026?utm_source=alerte&utm_medium=email&utm_campaign=2026-12-21',
   );
   assert.equal(publicAddress('https://destraja.ro/?utm_source=ion@exemplu.ro'), 'https://destraja.ro/');
+});
+
+test('jurnalul căutărilor primește și paginile actelor și ale ordonanțelor, dar nu altă căutare', () => {
+  for (const t of ['/legi/b616-2026', '/camera/plx-105-2026', '/acte/lege-95-2006', '/ordonante/oug-53-2026', 'presa:hotnews.ro']) assert.ok(TARGET.test(t), t);
+  for (const t of ['/acte/cauta?q=divorț', '/admin/rapoarte', 'https://exemplu.ro/legi/b616-2026']) assert.ok(!TARGET.test(t), t);
 });

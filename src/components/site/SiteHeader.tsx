@@ -341,7 +341,10 @@ export default function SiteHeader() {
                     className={`${topCls} gap-1 ${open ? 'bg-sunken text-ink' : active ? 'text-ink hover:bg-sunken' : 'text-muted hover:bg-sunken hover:text-ink'}`}
                   >
                     <span className={active ? activeUnderline : undefined}>{g.label}</span>
-                    {active && <span className="sr-only">(aici e pagina curentă)</span>}
+                    {/* Mereu în pagină, ascuns: pe 404 serverul nu știe adresa, iar un element în plus în browser strica hidratarea. */}
+                    <span className="sr-only" hidden={!active}>
+                      (aici e pagina curentă)
+                    </span>
                     <ChevronDown
                       aria-hidden
                       className={`h-3.5 w-3.5 opacity-70 transition-transform duration-200 ease-out motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}

@@ -64,8 +64,7 @@
 // Pauză: cât există .cache/publish-paused, rularea adună datele (pașii 1–7), dar nu aplică migrațiile, nu publică, nu
 // trimite e-mailuri și nu face commit sau push. Scoți fișierul când vrei să publici din nou.
 // Ediție specială: un nume în .cache/digest-anunt (de exemplu „camera”) face din ediția zilei anunțul acela
-// (straja-digest --anunt=…). Imaginile lui se fac înainte de build, ca să fie pe site când pleacă e-mailul; fișierul
-// se șterge după ce anunțul a plecat.
+// (straja-digest --anunt=…); fișierul se șterge după ce anunțul a plecat.
 // Agendele: ordinile de zi ale Senatului le citește VM-ul destraja din 2 în 2 ore (scripts/straja-agenda.mjs); le aducem
 // în data/agenda/senat înainte de build. Gazda prin care ajungem la VM („utilizator@nas”) stă în .cache/agenda-vm, care
 // nu intră în git; fără fișier pasul lipsește, iar dacă VM-ul nu răspunde rămân cele de ieri. Ordinile de zi ale
@@ -1057,7 +1056,6 @@ async function main() {
     } else if (!args.has('--no-deploy')) {
       const stopped = unfinishedCode(ROOT);
       const anunt = fs.existsSync(ANUNT_FILE) ? fs.readFileSync(ANUNT_FILE, 'utf8').trim() : '';
-      if (anunt && !stopped) await step('Imaginile anunțului', 'node', ['scripts/straja-digest.mjs', `--anunt=${anunt}`, '--images']);
       const migrate = stopped ? { ok: false } : await step('Migrații D1', 'npx', ['wrangler', 'd1', 'migrations', 'apply', 'lastraja', '--remote']);
       fs.writeFileSync(BUILD_LOCK, String(process.pid));
       let built, deploy;

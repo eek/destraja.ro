@@ -58,7 +58,7 @@ const followed = (f: TechFacts) => [
   },
   {
     t: 'Camera Deputaților',
-    d: 'Toate proiectele înregistrate la Cameră în 2026 și cele din 2020–2025 aflate încă în dezbatere: stadiul, comisiile, termenul pentru amendamente și documentele.',
+    d: 'Toate proiectele înregistrate la Cameră din 2026 încoace și cele din 2020–2025 aflate încă în dezbatere: stadiul, comisiile, termenul pentru amendamente și documentele.',
   },
   {
     t: 'Ordonanțele de urgență',
@@ -142,12 +142,12 @@ const FAQ = [
   },
   {
     q: 'Cum e calculat scorul unui parlamentar?',
-    a: 'E media scorurilor proiectelor pe care le-a semnat ca inițiator, dintre cele analizate din 2026: cele din consultarea publică a Senatului și cele de la Camera Deputaților. Tot doar pe ele sunt numărate proiectele cu risc ridicat, moderat și redus din capul paginii lui. Semnătura arată cine a propus proiectul, nu cum votează. Proiectele Guvernului nu intră, pentru că nu au semnături de parlamentari.',
+    a: 'E media scorurilor proiectelor pe care le-a semnat ca inițiator, dintre cele analizate din 2026 încoace: cele din consultarea publică a Senatului și cele de la Camera Deputaților. Tot doar pe ele sunt numărate proiectele cu risc ridicat, moderat și redus din capul paginii lui. Semnătura arată cine a propus proiectul, nu cum votează. Proiectele Guvernului nu intră, pentru că nu au semnături de parlamentari.',
   },
   {
     id: 'parlamentari',
     q: 'Ce proiecte apar în lista unui parlamentar?',
-    a: 'Toate proiectele pe care le-a semnat ca inițiator și pe care le avem, nu doar cele analizate: cele din consultarea Senatului și fișele Camerei Deputaților, adică toate proiectele înregistrate la Cameră în 2026 și, din anii trecuți (din 2020), cele încă în dezbatere sau pe care le urmăream deja. Proiectele mai vechi deja votate nu sunt încă în listă. Riscul apare doar lângă cele analizate; celelalte sunt marcate „fără analiză”. Pe fișa Camerei, fiecare inițiator are numărul lui din legislatura în care a semnat, așa că o semnătură dintr-o legislatură trecută intră pe pagina unui parlamentar de acum doar când fișa lui de pe cdep.ro listează mandatul acela sau, pentru cei fără o asemenea fișă (senatorii, de exemplu), când numele e identic, nu mai e altcineva cu același nume în acea legislatură și numele are cel puțin trei părți sau partidul e același. Altfel semnătura rămâne nelegată: preferăm să lipsească decât să apară pe pagina altcuiva.',
+    a: 'Toate proiectele pe care le-a semnat ca inițiator și pe care le avem, nu doar cele analizate: cele din consultarea Senatului și fișele Camerei Deputaților, adică toate proiectele înregistrate la Cameră din 2026 încoace și, din anii dinainte (de la 2020), cele încă în dezbatere sau pe care le urmăream deja. Proiectele mai vechi deja votate nu sunt încă în listă. Riscul apare doar lângă cele analizate; celelalte sunt marcate „fără analiză”. Pe fișa Camerei, fiecare inițiator are numărul lui din legislatura în care a semnat, așa că o semnătură dintr-o legislatură trecută intră pe pagina unui parlamentar de acum doar când fișa lui de pe cdep.ro listează mandatul acela sau, pentru cei fără o asemenea fișă (senatorii, de exemplu), când numele e identic, nu mai e altcineva cu același nume în acea legislatură și numele are cel puțin trei părți sau partidul e același. Altfel semnătura rămâne nelegată: preferăm să lipsească decât să apară pe pagina altcuiva.',
   },
   {
     q: 'De unde știți cum a votat fiecare parlamentar?',

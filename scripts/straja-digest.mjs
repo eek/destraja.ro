@@ -188,7 +188,6 @@ function pressCount(news) {
 }
 
 async function loadBills() {
-  const oneLiners = readJson(path.join(DATA, 'citizen-one-liners.json'), {});
   const trimiteri = readJson(path.join(DATA, 'trimiteri.json'), null);
   const inputs = new Inputs(ROOT);
   // Codul paginii citește datele din directorul curent (process.cwd()).
@@ -210,10 +209,8 @@ async function loadBills() {
       level: c.riskLevel,
       score: c.riskScore,
       title: c.plainTitle,
-      // O frază scurtă sub titlu (summaryLine); explicația întreagă e pe pagina proiectului. Frazele scrise de mână la
-      // lansare sunt ale analizelor de atunci: ca pe site (src/lib/bills.ts), nu le punem lângă o analiză refăcută cu tot
-      // textul (are coverage).
-      oneLiner: summaryLine({ ...c, citizenOneLiner: c.citizenOneLiner ?? (analysis.coverage ? null : oneLiners[raw.slug]) }),
+      // O frază scurtă sub titlu; explicația întreagă e pe pagina proiectului.
+      oneLiner: summaryLine(c),
       corrections: analysis.corrections ?? [],
       articles: news.articles ?? [],
     };
@@ -285,7 +282,8 @@ function collect(bills, state) {
       if (seenKeys.has(key)) continue;
       seenKeys.add(key);
       const shown = pressArticle(a, true, title);
-      press.push({ ...a, publishedAt: day, title, bill: b, stance: shown?.stance ?? null, release: shown?.release ?? false });
+      if (!shown) continue;
+      press.push({ ...a, publishedAt: day, title, bill: b, stance: shown.stance ?? null, release: shown.release ?? false });
     }
   }
   press.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.bill.score - a.bill.score);

@@ -582,7 +582,7 @@ async function main() {
 
   if (!DRY && contact && !DEFER_NOTIFY) await notify(bills);
   if (!DRY) {
-    await d1(`DELETE FROM reports WHERE status != 'new' AND reviewed_at < strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-${RETENTION_DAYS} days')`);
+    await d1(`DELETE FROM reports WHERE status IN ('fixed', 'rejected', 'spam') AND reviewed_at < strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-${RETENTION_DAYS} days')`);
     if (contact) await d1(`UPDATE reports SET email = NULL WHERE email IS NOT NULL AND created_at < strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-${EMAIL_DAYS} days')`);
   }
 

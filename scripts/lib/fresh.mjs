@@ -37,8 +37,8 @@ export const BALANCE_SCHEMA = 2;
 export const BALANCE_REVISION = 2;
 /** Amendamentele din rapoartele comisiilor (straja-amendments). */
 export const AMENDMENTS_SCHEMA = 3;
-/** Memoriul .docx pentru Senat (straja-docx). */
-export const DOCX_VERSION = 1;
+/** Memoriul .docx pentru Senat (straja-docx): 2 = trimiterile la articole și textele din 22 decembrie 2026. */
+export const DOCX_VERSION = 2;
 
 export const TYPES = ['analysis', 'forms', 'versions', 'balance', 'amendments', 'docx'];
 /** Numele pe înțeles, pentru jurnal și /admin. */

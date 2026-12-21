@@ -518,7 +518,7 @@ export default function ActionKitClient({ bill, target, press, memoHref = null }
                   {modelFullName(activeAi, currentModel?.modelId)}
                 </div>
                 <div className="text-xs text-muted">
-                  {MODELS.find((x) => x.key === activeAi)!.role}
+                  {MODELS.find((x) => x.key === activeAi)!.vendor}
                 </div>
               </div>
               {answered && (

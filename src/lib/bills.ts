@@ -12,7 +12,6 @@ import { ourCopyFor } from './documente';
 
 const ROOT = process.cwd();
 const SENAT_BILLS_PATH = path.join(ROOT, 'data', 'senat-bills.json');
-const ONE_LINERS_PATH = path.join(ROOT, 'data', 'citizen-one-liners.json');
 const ANALYSES_DIR = path.join(ROOT, 'data', 'analyses');
 const TEXTS_DIR = path.join(ROOT, 'data', 'texts');
 const NEWS_DIR = path.join(ROOT, 'data', 'news');
@@ -27,7 +26,6 @@ let cache: Promise<{ bills: EnrichedBill[]; syncedAt: string | null }> | null = 
 async function load() {
   const raw = JSON.parse(await fs.readFile(SENAT_BILLS_PATH, 'utf8'));
   const list: RawBill[] = Array.isArray(raw) ? raw : raw.bills;
-  const oneLiners: Record<string, string> = JSON.parse(await fs.readFile(ONE_LINERS_PATH, 'utf8'));
 
   let syncedAt: string | null = null;
   const bills: EnrichedBill[] = [];
@@ -40,9 +38,6 @@ async function load() {
       console.warn(`[bills] ${bill.id} nu are analiză; nu îl afișăm încă`);
       continue;
     }
-    // Frazele din citizen-one-liners.json au fost scrise de mână la lansare, pentru analizele de atunci. Pentru o analiză
-    // refăcută cu tot textul (are coverage) pot spune altceva decât ea: B563 promitea încă contractele, scoase din formă.
-    if (!analysis.coverage) analysis.consensus.citizenOneLiner ??= oneLiners[bill.slug];
     if (synced && (!syncedAt || synced > syncedAt)) syncedAt = synced;
     bills.push({
       ...bill,

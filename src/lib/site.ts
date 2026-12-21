@@ -7,16 +7,15 @@ export const ATTRIBUTION = `Sursa: destrajă.ro, ${CONTENT_LICENSE.name}`;
 // Repo-ul cu codul (AGPL-3.0). Rămâne null cât timp repo-ul e privat, ca linkul „Cod sursă” să nu ducă la 404.
 export const SOURCE_URL: string | null = 'https://github.com/eek/destraja.ro';
 
-// Proiectul pus în față pe prima pagină cât timp consultarea lui e deschisă.
+// Proiectul dat ca exemplu pe /metodologie (src/lib/tech.ts).
 export const FEATURED_ID = 'B563/2026';
 
 // Modelele cu care rulează analizele acum (scripts/lib/ai-cli.mjs); scripts/lib/site.test.mjs verifică să fie aceleași.
-// Toate primesc aceeași cerere: niciunul nu are o specialitate. `role`, afișat lângă nume pe pagina unui proiect, e doar
-// firma care face modelul.
+// Toate primesc aceeași cerere: niciunul nu are o specialitate.
 export const MODELS = [
-  { key: 'agy', name: 'Gemini', fullName: 'Gemini 4 Neon', vendor: 'Google DeepMind', role: 'Google DeepMind' },
-  { key: 'claude', name: 'Claude', fullName: 'Claude Opus 5.5', vendor: 'Anthropic', role: 'Anthropic' },
-  { key: 'codex', name: 'ChatGPT', fullName: 'ChatGPT (GPT-6.1 Sol)', vendor: 'OpenAI', role: 'OpenAI' },
+  { key: 'agy', name: 'Gemini', fullName: 'Gemini 4 Neon', vendor: 'Google DeepMind' },
+  { key: 'claude', name: 'Claude', fullName: 'Claude Opus 5.5', vendor: 'Anthropic' },
+  { key: 'codex', name: 'ChatGPT', fullName: 'ChatGPT (GPT-6.1 Sol)', vendor: 'OpenAI' },
 ] as const;
 
 export type ModelKey = (typeof MODELS)[number]['key'];

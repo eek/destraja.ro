@@ -3,25 +3,45 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Download, ExternalLink } from 'lucide-react';
-import type { PressArticle, RiskLevel } from '@/lib/types';
+import type { CoverageItem } from '@/lib/press-coverage';
+import { STANCE } from '@/lib/press';
 import { SITE_URL } from '@/lib/site';
 import { RISK } from '@/lib/risk';
-import { addDays, countWord, formatDateRo, initialRows } from '@/lib/format';
-import { PRESS_RECENT_DAYS } from '@/lib/stats';
+import { countWord, formatDateRo } from '@/lib/format';
+import { recentPress } from '@/lib/stats';
 import { downloadFile, isoToday, toCsv } from '@/lib/export';
 import { trackAttrs } from '@/lib/analytics';
 import { useToday } from '@/lib/useLiveBills';
 import { RiskDot, btnSecondary } from '@/components/ui';
 import { PanelTitle } from './PressPanels';
 
-/** `href`: pagina proiectului, la Senat (/legi) sau la Cameră (/camera). */
-export type CoverageItem = PressArticle & { billId: string; href: string; plainTitle: string; riskLevel: RiskLevel; checkedAt: string };
+/** Primele articole și cifrele, în pagină; lista întreagă vine din /presa/articole.json când o cere cineva. */
+export type Coverage = {
+  first: CoverageItem[];
+  total: number;
+  bills: number;
+  outlets: number;
+  /** Zilele articolelor din ultima săptămână, ca browserul să le numere din nou pentru ziua de azi. */
+  recent: string[];
+};
 
-const SHOWN = 8;
+let request: Promise<CoverageItem[]> | null = null;
+function loadAll(): Promise<CoverageItem[]> {
+  request ??= fetch('/presa/articole.json')
+    .then((r) => {
+      if (!r.ok) throw new Error(`articole.json ${r.status}`);
+      return r.json() as Promise<CoverageItem[]>;
+    })
+    .catch((err) => {
+      request = null;
+      throw err;
+    });
+  return request;
+}
 
 function coverageCsv(items: CoverageItem[]) {
   return toCsv([
-    ['Data publicării', 'Publicație', 'Titlul articolului', 'Link', 'Proiect', 'Pe înțeles', 'Nivel de risc', 'Analiza destrajă.ro', 'Verificat la'],
+    ['Data publicării', 'Publicație', 'Titlul articolului', 'Link', 'Proiect', 'Pe înțeles', 'Nivel de risc', 'Ce relatează (clasificat automat)', 'Analiza destrajă.ro', 'Verificat la'],
     ...items.map((a) => [
       a.publishedAt ?? '',
       a.outlet,
@@ -30,6 +50,7 @@ function coverageCsv(items: CoverageItem[]) {
       a.billId,
       a.plainTitle,
       RISK[a.riskLevel].label,
+      a.release ? 'Doar comunicat' : a.stance ? STANCE[a.stance].label : '',
       `${SITE_URL}${a.href}`,
       a.checkedAt.slice(0, 10),
     ]),
@@ -37,26 +58,34 @@ function coverageCsv(items: CoverageItem[]) {
 }
 
 /** Toate articolele verificate, de la toate proiectele, în ordinea publicării. */
-export default function PressCoverage({ items, builtOn }: { items: CoverageItem[]; builtOn: string }) {
-  const [all, setAll] = useState(false);
-  const today = useToday(builtOn);
-  const since = addDays(today, 1 - PRESS_RECENT_DAYS);
-  const recent = items.filter((a) => a.publishedAt && a.publishedAt >= since && a.publishedAt <= today).length;
-  const outlets = new Set(items.map((a) => a.outlet)).size;
-  const bills = new Set(items.map((a) => a.href)).size;
-  const first = initialRows(items.length, SHOWN);
-  const list = all ? items : items.slice(0, first);
+export default function PressCoverage({ coverage, builtOn }: { coverage: Coverage; builtOn: string }) {
+  const [items, setItems] = useState<CoverageItem[] | null>(null);
+  const [open, setOpen] = useState(false);
+  const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
+  const recent = recentPress(coverage.recent, useToday(builtOn));
+  const list = open && items ? items : coverage.first;
+  const withAll = async (then: (all: CoverageItem[]) => void) => {
+    setState('loading');
+    try {
+      const all = await loadAll();
+      setItems(all);
+      setState('idle');
+      then(all);
+    } catch {
+      setState('error');
+    }
+  };
 
   return (
     <>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <PanelTitle
           title="Ce scrie presa despre proiecte"
-          sub={`${countWord(items.length, 'articol', 'articole')} despre ${countWord(bills, 'proiect', 'proiecte')}, din ${countWord(outlets, 'publicație', 'publicații')}; ${recent} în ultima săptămână. Cele mai noi sunt primele.`}
+          sub={`${countWord(coverage.total, 'articol', 'articole')} despre ${countWord(coverage.bills, 'proiect', 'proiecte')}, din ${countWord(coverage.outlets, 'publicație', 'publicații')}; ${recent} în ultima săptămână. Cele mai noi sunt primele.`}
         />
         <button
           type="button"
-          onClick={() => downloadFile(`destraja-presa-${isoToday()}.csv`, coverageCsv(items))}
+          onClick={() => withAll((all) => downloadFile(`destraja-presa-${isoToday()}.csv`, coverageCsv(all)))}
           {...trackAttrs('csv_download', { scope: 'press' })}
           className={`${btnSecondary} min-h-11 shrink-0 px-4 text-sm`}
         >
@@ -100,20 +129,25 @@ export default function PressCoverage({ items, builtOn }: { items: CoverageItem[
           </li>
         ))}
       </ol>
-      {items.length > first && (
+      {coverage.total > coverage.first.length && (
         <button
           type="button"
-          onClick={() => setAll((v) => !v)}
-          {...(all ? {} : trackAttrs('news_more', { bill_id: 'all' }))}
+          aria-expanded={open}
+          onClick={() => (open ? setOpen(false) : withAll(() => setOpen(true)))}
+          {...(open ? {} : trackAttrs('news_more', { bill_id: 'all' }))}
           className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-link"
         >
-          {all ? 'Arată mai puține' : `Vezi toate cele ${countWord(items.length, 'articol', 'articole')}`}
-          <ChevronDown className={`h-4 w-4 transition-transform ${all ? 'rotate-180' : ''}`} aria-hidden />
+          {open ? 'Arată mai puține' : state === 'loading' ? 'Se încarcă…' : `Vezi toate cele ${countWord(coverage.total, 'articol', 'articole')}`}
+          <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
         </button>
       )}
+      <p role="status" className="text-sm text-body">
+        {state === 'error' && 'Lista întreagă nu s-a putut încărca. Încearcă din nou.'}
+      </p>
       <p className="mt-3 text-xs leading-5 text-muted">
-        Doar articole găsite de Gemini, Claude și ChatGPT și verificate pe site-ul publicațiilor pe care le urmărim; lista nu e toată acoperirea media. Numărul
-        articolelor nu influențează scorul de risc.
+        Articolele le găsesc indexul nostru de știri și, la proiectele de la Senat, Gemini, Claude și ChatGPT prin căutare pe web; la fiecare am
+        verificat pe site-ul publicației că vorbește despre proiect. Publicațiile pe care nu le urmărim apar doar când articolul e chiar despre
+        proiect. Lista nu e toată acoperirea media, iar numărul articolelor nu influențează scorul de risc.
       </p>
     </>
   );

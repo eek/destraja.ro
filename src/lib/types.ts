@@ -108,32 +108,27 @@ export interface BillNews {
   checkedAt: string | null;
   /** Ultima rulare din indexul de știri (straja-news --index), când e mai nouă decât căutarea pe web. */
   indexCheckedAt?: string;
+  /** Articolele chiar despre proiect: pe ele le numărăm peste tot. */
   articles: PressArticle[];
+  /** Articolele care doar pomenesc proiectul, pe pagina lui, separat. */
+  mentions: PressMention[];
 }
 
-/** Poziția articolului față de proiect, clasificată de cei trei cititori (scripts/straja-stance.mjs). */
+/** Ce predomină în articol față de proiect, clasificat de cei trei cititori (scripts/straja-stance.mjs). */
 export type PressStance = 'critical' | 'supportive' | 'neutral' | 'mixed';
-export type PressSource =
-  | 'national_news'
-  | 'local_news'
-  | 'trade_press'
-  | 'party_or_politician'
-  | 'aggregator'
-  | 'opinion_blog'
-  | 'ngo_or_institution';
 
-export interface PressArticle {
+export interface PressMention {
   url: string;
   title: string;
   outlet: string;
   domain: string;
   publishedAt: string | null;
-  /** Publicație din lista noastră (data/news-outlets.json); celelalte apar doar după clasificare. */
-  listed: boolean;
-  /** Null dacă nu e clasificat, dacă modelele nu sunt destul de sigure sau dacă e doar un comunicat (`release`). */
+}
+
+export interface PressArticle extends PressMention {
+  /** Null dacă nu l-au clasificat la fel cel puțin doi cititori sau dacă e doar un comunicat (`release`). */
   stance: PressStance | null;
-  source: PressSource | null;
-  /** Comunicatul unui partid sau politician, publicat ca știre: pe site, „Doar comunicat”, fără poziție. */
+  /** Comunicatul sau declarațiile cuiva, publicate ca știre: pe site, „Doar comunicat”, fără poziție. */
   release: boolean;
 }
 
@@ -182,6 +177,8 @@ export interface CivicPosition {
   ownSite: boolean;
   /** Din lista numerotată a documentului: doar organizațiile cu nume, persoanele fizice doar numărate. */
   signatories: { organizations: number; individuals: number; names: string[] } | null;
+  /** Câte organizații au semnat după document („peste 1.100 de organizații”), când n-are o listă pe care s-o numărăm noi. */
+  claimed: { organizations: number; relation: 'peste' | 'cel-putin' | 'aproape' | 'circa' | 'exact' } | null;
   verifiedAt: string;
 }
 
@@ -195,11 +192,10 @@ export interface PositionsSummary {
   count: number;
   /** Cer retragerea, respingerea sau modificarea, fiecare organizație o singură dată. */
   against: number;
-  /** Cer retragerea sau respingerea. */
-  oppose: number;
-  /** Cer modificări sau eliminarea unor prevederi. */
-  amend: number;
-  support: number;
+  /** `against`, ca text: „376”, „peste 1.100” (`claimed`) sau null când a semnat și cine nu știm câți sunt. */
+  againstLabel: string | null;
+  /** Numărul e cel scris în document, nu numărat de noi dintr-o listă. */
+  claimed: boolean;
   line: string | null;
 }
 

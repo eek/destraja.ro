@@ -2,17 +2,17 @@
 
 import { useState } from 'react';
 import { ChevronDown, ExternalLink, Newspaper } from 'lucide-react';
-import type { BillNews as News, PressArticle, PressStance, PressSummary } from '@/lib/types';
+import type { BillNews as News, PressArticle, PressMention, PressStance, PressSummary } from '@/lib/types';
 import { addDays, countWord, formatDateRo, initialRows } from '@/lib/format';
 import { PRESS_RECENT_DAYS, recentPress } from '@/lib/stats';
-import { SOURCE, STANCE, STANCES, pressCheckedAt, stanceCounts, stanceLine } from '@/lib/press';
+import { STANCE, STANCES, pressCheckedAt, stanceCounts, stanceLine } from '@/lib/press';
 import { trackAttrs } from '@/lib/analytics';
 import { useToday } from '@/lib/useLiveBills';
 import { panel, segCls } from '@/components/ui';
 
 const SHOWN = 3;
 
-// Ca la pozițiile organizațiilor: roșu, galben și verde înseamnă doar risc, așa că poziția se vede din etichetă.
+// Ca la pozițiile organizațiilor: roșu, galben și verde înseamnă doar risc, așa că ce relatează articolul se vede din etichetă.
 const CHIP: Record<PressStance, string> = {
   critical: 'bg-brand text-on-brand',
   supportive: 'border border-line-strong bg-surface text-ink',
@@ -20,17 +20,12 @@ const CHIP: Record<PressStance, string> = {
   mixed: 'bg-sunken text-body',
 };
 
-// Comunicatul preluat ca știre: fără poziție, cu o etichetă a lui, ca să nu treacă drept „favorabil” sau „neutru”.
+// Comunicatul preluat ca știre: fără poziție, cu o etichetă a lui, ca să nu treacă drept „susținere” sau „neutru”.
 const RELEASE_CHIP = 'border border-dashed border-line-strong text-muted';
-const RELEASE_TITLE = 'Preia comunicatul sau declarațiile unui partid ori ale unui politician, fără alte voci și fără opinie proprie';
+const RELEASE_TITLE = 'Preia un comunicat sau declarațiile cuiva (un partid, un politician, o organizație), fără alte voci și fără opinia publicației';
 
-// Tipul sursei îl spunem doar unde nu e evident: publicațiile din afara listei.
-function sourceNote(a: PressArticle) {
-  if (!a.listed && a.source) return SOURCE[a.source];
-  return null;
-}
-
-function ArticleLink({ billId, a, recent }: { billId: string; a: PressArticle; recent: boolean }) {
+function ArticleLink({ billId, a, recent = false }: { billId: string; a: PressArticle | PressMention; recent?: boolean }) {
+  const label = 'stance' in a ? a : null;
   return (
     <a
       href={a.url}
@@ -42,15 +37,14 @@ function ArticleLink({ billId, a, recent }: { billId: string; a: PressArticle; r
       <span className="min-w-0">
         <span className="block font-semibold leading-snug text-ink group-hover/article:underline group-hover/article:underline-offset-4">{a.title}</span>
         <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-          {a.stance && <span className={`rounded-md px-1.5 py-px text-xs font-semibold ${CHIP[a.stance]}`}>{STANCE[a.stance].label}</span>}
-          {a.release && (
+          {label?.stance && <span className={`rounded-md px-1.5 py-px text-xs font-semibold ${CHIP[label.stance]}`}>{STANCE[label.stance].label}</span>}
+          {label?.release && (
             <span title={RELEASE_TITLE} className={`rounded-md px-1.5 py-px text-xs font-semibold ${RELEASE_CHIP}`}>
               Doar comunicat
             </span>
           )}
           <span>
             {a.outlet} · {a.publishedAt ? formatDateRo(a.publishedAt) : 'dată neprecizată'}
-            {sourceNote(a) && ` · ${sourceNote(a)}`}
           </span>
           {recent && <span className="rounded-md bg-brand-soft px-1.5 py-px text-xs font-semibold text-ink">Recent</span>}
         </span>
@@ -69,7 +63,7 @@ export function PressLink({ press, builtOn }: { press: PressSummary; builtOn: st
     return (
       <a href="#presa" className="inline-flex items-center gap-1.5 text-muted hover:text-ink">
         <Newspaper className="h-4 w-4" aria-hidden />
-        Presă: niciun articol găsit încă
+        Presă: niciun articol despre proiect încă
       </a>
     );
   }
@@ -121,7 +115,7 @@ export default function BillNews({ billId, news, builtOn }: { billId: string; ne
       {news.articles.length === 0 ? (
         <p className={`${panel} mt-4 flex items-start gap-3 p-5 text-[15px] leading-7 text-body sm:p-6`}>
           <Newspaper className="mt-1.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
-          Nu am găsit încă articole despre acest proiect în publicațiile pe care le urmărim. Căutăm din nou în fiecare zi lucrătoare.
+          Nu am găsit încă articole chiar despre acest proiect. Căutăm din nou în fiecare zi lucrătoare.
         </p>
       ) : (
         <>
@@ -132,7 +126,7 @@ export default function BillNews({ billId, news, builtOn }: { billId: string; ne
               : 'Niciun articol nou în ultima săptămână. Cele mai noi sunt primele.'}
           </p>
           {classified && (
-            <div role="group" aria-label="Poziția față de proiect" className="-mx-4 mt-4 flex overflow-x-auto px-4 no-scrollbar sm:mx-0 sm:px-0">
+            <div role="group" aria-label="Ce relatează articolele" className="-mx-4 mt-4 flex overflow-x-auto px-4 no-scrollbar sm:mx-0 sm:px-0">
               <div className="flex rounded-lg bg-sunken p-1">
                 <button type="button" aria-pressed={filter === null} onClick={() => setFilter(null)} className={segCls(filter === null)}>
                   Toate <span className="tabular-nums">{news.articles.length}</span>
@@ -180,18 +174,34 @@ export default function BillNews({ billId, news, builtOn }: { billId: string; ne
               </details>
             )}
           </div>
-          <p className="mt-3 text-xs leading-5 text-muted">
-            {news.checkedAt
-              ? 'Articole găsite de Gemini, Claude și ChatGPT prin căutare pe web și de indexul nostru de știri, apoi verificate pe site-ul publicației.'
-              : 'Articole găsite de indexul nostru de știri, care citește publicațiile pe care le urmărim; ChatGPT confirmă că sunt chiar despre proiect, iar noi verificăm citatul pe site-ul publicației.'}{' '}
-            Poziția față de proiect și tipul sursei le clasifică automat trei
-            modele: GLiDE (Fastino), rulat de noi, d3-ultra (vLLM), model deschis, și GPT-6 Luna (OpenAI); punem eticheta doar unde cel
-            puțin două sunt de acord. Un articol care doar preia comunicatul unui partid sau politician, fără alte voci, e „doar comunicat”,
-            fără poziție. Site-urile din afara publicațiilor
-            pe care le urmărim apar doar dacă articolul e chiar despre proiect și nu e o simplă preluare. Nu le-am scris noi, iar numărul lor nu
-            influențează scorul de risc.
-          </p>
         </>
+      )}
+      {news.mentions.length > 0 && (
+        <details className={`${panel} group/mentions mt-3 overflow-hidden`}>
+          <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-5 text-sm font-semibold text-link transition-colors hover:bg-sunken/60 sm:px-6">
+            Pomenit și în {countWord(news.mentions.length, 'articol despre altceva', 'articole despre altceva')}
+            <ChevronDown className="chevron h-4 w-4 shrink-0" aria-hidden />
+          </summary>
+          <ul className="divide-y divide-line border-t border-line">
+            {news.mentions.map((a) => (
+              <li key={a.url}>
+                <ArticleLink billId={billId} a={a} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {news.articles.length > 0 && (
+        <p className="mt-3 text-xs leading-5 text-muted">
+          Eticheta spune ce predomină în articol, nu ce crede publicația. O pun automat trei modele: GLiDE (Fastino), rulat de noi, d3-ultra
+          (vLLM), model deschis, și GPT-6 Luna (OpenAI); apare doar unde cel puțin două sunt de acord. „Doar comunicat” înseamnă că articolul
+          preia un comunicat sau declarațiile cuiva, fără alte voci.{' '}
+          {news.checkedAt
+            ? 'Articolele le găsesc Gemini, Claude și ChatGPT prin căutare pe web și indexul nostru de știri, iar noi verificăm citatul pe site-ul publicației.'
+            : 'Articolele le găsește indexul nostru de știri; ChatGPT confirmă că vorbesc despre proiect, iar noi verificăm citatul pe site-ul publicației.'}{' '}
+          Publicațiile pe care nu le urmărim apar doar dacă articolul e chiar despre proiect și nu e o simplă preluare. Numărul articolelor nu
+          influențează scorul de risc.
+        </p>
       )}
     </section>
   );

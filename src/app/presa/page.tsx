@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import { getAllBills, toLite } from '@/lib/bills';
-import { getChamberPress } from '@/lib/camera-press';
-import { pressCheckedAt } from '@/lib/press';
-import { todayISO } from '@/lib/format';
+import { getPressCoverage } from '@/lib/press-coverage';
+import { addDays, todayISO } from '@/lib/format';
+import { PRESS_RECENT_DAYS } from '@/lib/stats';
 import PressClient from '@/components/data/PressClient';
-import type { CoverageItem } from '@/components/data/PressCoverage';
+import type { Coverage } from '@/components/data/PressCoverage';
+
+// Câte articole sunt în pagină; restul vin din /presa/articole.json.
+const SHOWN = 8;
 
 export const metadata: Metadata = {
   alternates: { canonical: '/presa' },
@@ -13,23 +16,15 @@ export const metadata: Metadata = {
 };
 
 export default async function PressPage() {
-  const bills = await getAllBills();
-  // Presa de la Senat și de la Cameră (proiectele cu analiză, inclusiv legile ieșite din ele).
-  const sources = [
-    ...bills.map((b) => ({ id: b.id, href: `/legi/${b.slug}`, plainTitle: b.analysis.consensus.plainTitle, riskLevel: b.analysis.consensus.riskLevel, news: b.news })),
-    ...(await getChamberPress()).values(),
-  ];
-  const coverage: CoverageItem[] = sources
-    .flatMap((b) =>
-      (b.news?.articles ?? []).map((a) => ({
-        ...a,
-        billId: b.id,
-        href: b.href,
-        plainTitle: b.plainTitle,
-        riskLevel: b.riskLevel,
-        checkedAt: pressCheckedAt(b.news!),
-      })),
-    )
-    .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '') || a.billId.localeCompare(b.billId, 'ro', { numeric: true }));
-  return <PressClient bills={bills.map(toLite)} coverage={coverage} builtOn={todayISO()} />;
+  const [bills, articles] = await Promise.all([getAllBills(), getPressCoverage()]);
+  const today = todayISO();
+  const since = addDays(today, 1 - PRESS_RECENT_DAYS);
+  const coverage: Coverage = {
+    first: articles.slice(0, SHOWN),
+    total: articles.length,
+    bills: new Set(articles.map((a) => a.href)).size,
+    outlets: new Set(articles.map((a) => a.outlet)).size,
+    recent: articles.flatMap((a) => (a.publishedAt && a.publishedAt >= since ? [a.publishedAt] : [])),
+  };
+  return <PressClient bills={bills.map(toLite)} coverage={coverage} builtOn={today} />;
 }

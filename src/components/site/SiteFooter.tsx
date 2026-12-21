@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ExternalLink } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { ALERTS_LIVE, CONTENT_LICENSE, MODELS, SENAT_URL, SOURCE_URL } from '@/lib/site';

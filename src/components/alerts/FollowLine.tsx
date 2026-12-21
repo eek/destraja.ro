@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { BellRing } from 'lucide-react';
 import { ALERTS_LIVE } from '@/lib/site';
 import { trackAttrs } from '@/lib/analytics';

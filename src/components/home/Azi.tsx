@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { RISK } from '@/lib/risk';
 import { countWord, fmt } from '@/lib/format';

@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useMemo } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { BillLite, RiskLevel } from '@/lib/types';
 import { RISK, RISK_LEVELS } from '@/lib/risk';

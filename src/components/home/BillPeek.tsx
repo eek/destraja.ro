@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowRight, Clock } from 'lucide-react';
 import type { BillLite } from '@/lib/types';
 import { deadlineInfo, DEADLINE_TONE } from '@/lib/format';

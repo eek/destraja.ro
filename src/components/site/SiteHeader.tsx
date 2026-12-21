@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Bell,

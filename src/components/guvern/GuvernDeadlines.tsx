@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowRight } from 'lucide-react';
 import { RISK } from '@/lib/risk';
 import { countWord, fmt } from '@/lib/format';

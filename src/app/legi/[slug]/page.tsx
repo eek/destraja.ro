@@ -375,69 +375,6 @@ export default async function BillDetailPage({ params }: PageProps) {
           />
         </div>
 
-        {c.articlesBreakdown && c.articlesBreakdown.length > 0 && (
-          <section aria-labelledby="articole" className="mt-14">
-            <h2 id="articole" className="font-display text-3xl font-normal">
-              Articol cu articol: ce modifică
-            </h2>
-            <div className={`${panel} mt-5 divide-y divide-line`}>
-              {c.articlesBreakdown.map((item, idx) => (
-                <div key={idx} className="p-5 sm:p-6">
-                  {/* Întâi ce schimbă, pe înțeles; referința juridică dedesubt (o sugestie a unui cititor). */}
-                  <h3 className="text-base font-semibold text-ink sm:text-lg">{item.title}</h3>
-                  <p className={`mt-1 text-sm tabular-nums ${RISK[item.severity]?.text ?? 'text-muted'}`}>
-                    <Cited slug={slug} text={item.article} />
-                  </p>
-                  <div className="mt-3 grid gap-4 text-[15px] leading-7 md:grid-cols-2">
-                    <div>
-                      <p className="mb-1 text-xs font-semibold text-muted">Ce scrie în lege</p>
-                      <p className="text-body">
-                        <Cited slug={slug} text={item.whatChanges} />
-                      </p>
-                    </div>
-                    <div>
-                      <p className={`mb-1 text-xs font-semibold ${RISK[item.severity]?.text ?? 'text-muted'}`}>Ce înseamnă în viața reală</p>
-                      <p className="text-ink">
-                        <Cited slug={slug} text={item.realWorldImpact} />
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {c.mythsAndFacts && c.mythsAndFacts.length > 0 && (
-          <section aria-labelledby="fapte" className="mt-14">
-            <h2 id="fapte" className="font-display text-3xl font-normal">
-              Ce spun inițiatorii, verificat
-            </h2>
-            <div className={`${panel} mt-5 divide-y divide-line`}>
-              {c.mythsAndFacts.map((mf, i) => {
-                const tone =
-                  mf.verdict === 'confirmat'
-                    ? 'bg-risk-red-soft text-risk-red-text'
-                    : mf.verdict === 'nuantat'
-                      ? 'bg-risk-amber-soft text-risk-amber-text'
-                      : 'bg-sunken text-body';
-                const label = mf.verdict === 'confirmat' ? 'Riscul se confirmă' : mf.verdict === 'nuantat' ? 'Nuanțat' : 'Nu se confirmă';
-                return (
-                  <div key={i} className="p-5 sm:p-6">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${tone}`}>{label}</span>
-                      <h3 className="text-base font-semibold text-ink">{mf.claim}</h3>
-                    </div>
-                    <p className="mt-2 text-[15px] leading-7 text-body prose-measure">
-                      <Cited slug={slug} text={mf.explanation} />
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
         <BillSimulare slug={slug} />
 
         <ShareBill share={share} billId={bill.id} builtOn={builtOn} />

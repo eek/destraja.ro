@@ -50,20 +50,6 @@ export interface AiVerdict {
   senatForm?: SenatFormKit;
 }
 
-export interface ArticleChange {
-  article: string;
-  title: string;
-  whatChanges: string;
-  realWorldImpact: string;
-  severity: RiskLevel;
-}
-
-export interface MythVsFact {
-  claim: string;
-  verdict: 'confirmat' | 'fals' | 'nuantat';
-  explanation: string;
-}
-
 export interface InstitutionalEmail {
   id: string;
   targetName: string;
@@ -73,11 +59,6 @@ export interface InstitutionalEmail {
   subject: string;
   body: string;
   whyItMatters: string;
-}
-
-export interface DocxSection {
-  heading: string;
-  paragraphs: string[];
 }
 
 export interface BillAnalysis {
@@ -94,13 +75,8 @@ export interface BillAnalysis {
     realityCheck: string;
     affectedGroups: string[];
     senatForm: SenatFormKit;
-    articlesBreakdown?: ArticleChange[];
-    mythsAndFacts?: MythVsFact[];
+    /** Gol în toate analizele; îl mai citește doar src/lib/open-data.ts. */
     institutionalEmails?: InstitutionalEmail[];
-    docxTitle?: string;
-    docxIntro?: string;
-    docxSections?: DocxSection[];
-    docxRequests?: string[];
   };
   council: {
     agy: AiVerdict;

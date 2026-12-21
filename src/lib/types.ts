@@ -206,6 +206,8 @@ export interface CivicPosition {
   ownSite: boolean;
   /** Din lista numerotată a documentului: doar organizațiile cu nume, persoanele fizice doar numărate. */
   signatories: { organizations: number; individuals: number; names: string[] } | null;
+  /** Câte organizații au semnat după document („peste 1.100 de organizații”), când n-are o listă pe care s-o numărăm noi. */
+  claimed: { organizations: number; relation: 'peste' | 'cel-putin' | 'aproape' | 'circa' | 'exact' } | null;
   verifiedAt: string;
 }
 
@@ -219,11 +221,10 @@ export interface PositionsSummary {
   count: number;
   /** Cer retragerea, respingerea sau modificarea, fiecare organizație o singură dată. */
   against: number;
-  /** Cer retragerea sau respingerea. */
-  oppose: number;
-  /** Cer modificări sau eliminarea unor prevederi. */
-  amend: number;
-  support: number;
+  /** `against`, ca text: „376”, „peste 1.100” (`claimed`) sau null când a semnat și cine nu știm câți sunt. */
+  againstLabel: string | null;
+  /** Numărul e cel scris în document, nu numărat de noi dintr-o listă. */
+  claimed: boolean;
   line: string | null;
 }
 

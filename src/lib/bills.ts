@@ -255,6 +255,7 @@ export async function getBillPositions(slug: string): Promise<BillPositions | nu
     signatories: p.signatories
       ? { organizations: p.signatories.organizations, individuals: p.signatories.individuals, names: p.signatories.names ?? [] }
       : null,
+    claimed: p.claimed ?? null,
     verifiedAt: p.verifiedAt,
   }));
   return { checkedAt: raw.checkedAt ?? null, positions };

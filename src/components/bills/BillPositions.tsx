@@ -1,7 +1,7 @@
 import { ChevronDown, ExternalLink, Users } from 'lucide-react';
 import type { BillPositions as Positions, CivicPosition, PositionStance, PositionsSummary } from '@/lib/types';
 import { countWord, formatDateRo, initialRows } from '@/lib/format';
-import { stanceLabel } from '@/lib/positions';
+import { claimedLabel, stanceLabel } from '@/lib/positions';
 import { trackAttrs } from '@/lib/analytics';
 import { panel } from '@/components/ui';
 
@@ -27,8 +27,19 @@ export function PositionsLink({ summary }: { summary: PositionsSummary }) {
   );
 }
 
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 function Signatories({ billId, p }: { billId: string; p: CivicPosition }) {
   const s = p.signatories;
+  if (p.claimed) {
+    return (
+      <p className="mt-4 text-sm font-semibold text-ink">
+        {capitalize(claimedLabel(p.claimed))}
+        {countWord(p.claimed.organizations, 'organizație semnatară', 'organizații semnatare').slice(String(p.claimed.organizations).length)}
+        <span className="font-normal text-muted">, după document (nu are o listă pe care s-o putem număra)</span>
+      </p>
+    );
+  }
   if (!s || (s.organizations === 0 && s.individuals === 0)) return null;
   const people = s.individuals > 0 && (
     <p className="mt-2 text-xs leading-5 text-muted">
@@ -136,7 +147,8 @@ export default function BillPositions({ billId, data, summary }: { billId: strin
       {list.length === 0 ? (
         <p className={`${panel} mt-4 flex items-start gap-3 p-5 text-[15px] leading-7 text-body sm:p-6`}>
           <Users className="mt-1.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
-          Nu am găsit încă scrisori, petiții sau puncte de vedere publice ale organizațiilor despre acest proiect. Căutăm din nou de câteva ori pe săptămână.
+          Nu am găsit scrisori, petiții sau puncte de vedere publice ale organizațiilor despre acest proiect. Le căutăm doar cât timp proiectul e în
+          consultare publică la Senat.
         </p>
       ) : (
         <>
@@ -160,9 +172,10 @@ export default function BillPositions({ billId, data, summary }: { billId: strin
             )}
           </div>
           <p className="mt-3 text-xs leading-5 text-muted">
-            Le căutăm cu Gemini, Claude și ChatGPT și le verificăm automat: pagina sau documentul se deschide, pomenește proiectul și conține citatul.
+            Le căutăm cu Gemini, Claude și ChatGPT, cât timp proiectul e în consultare publică la Senat, și le verificăm automat: pagina sau documentul
+            se deschide, pomenește proiectul și conține citatul.
             „Relatat de” înseamnă că sursa e un articol despre poziție, nu pagina organizației. Semnatarii sunt numărați din lista documentului;
-            persoanele fizice apar doar ca număr. Pozițiile nu influențează scorul de risc.
+            unde nu e o listă, numărul e cel scris în document. Persoanele fizice apar doar ca număr. Pozițiile nu influențează scorul de risc.
           </p>
         </>
       )}

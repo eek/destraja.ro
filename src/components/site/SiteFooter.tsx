@@ -1,7 +1,8 @@
 import Link from '@/components/site/Link';
 import { ExternalLink } from 'lucide-react';
 import { Logo } from '@/components/Logo';
-import { ALERTS_LIVE, CONTENT_LICENSE, MODELS, SENAT_URL, SOURCE_URL } from '@/lib/site';
+import { ALERTS_LIVE, CONTACT_EMAIL, CONTENT_LICENSE, MODELS, SENAT_URL, SOURCE_URL } from '@/lib/site';
+import { todayISO } from '@/lib/format';
 import { ThemeSelect } from './ThemeControls';
 import SyncedAt from './SyncedAt';
 
@@ -25,7 +26,11 @@ export default function SiteFooter() {
             <Link href="/contributori" className="font-semibold text-body underline underline-offset-4 hover:text-ink">
               celor care au contribuit
             </Link>
-            . Pentru un mesaj, îi poți scrie{' '}
+            . Pentru un mesaj, îi poți scrie la{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-body underline underline-offset-4 hover:text-ink">
+              {CONTACT_EMAIL}
+            </a>{' '}
+            sau{' '}
             <a href="https://www.facebook.com/raduamarie" target="_blank" rel="noopener" className="font-semibold text-body underline underline-offset-4 hover:text-ink">
               pe Facebook
             </a>
@@ -46,13 +51,18 @@ export default function SiteFooter() {
           <div>
             <h2 className="text-sm font-semibold text-ink">Site</h2>
             <ul className="mt-3 space-y-2">
-              <li><Link href="/senat#legi" className={linkCls}>Legi în consultare</Link></li>
+              <li><Link href="/termene" className={linkCls}>Unde poți interveni</Link></li>
+              <li><Link href="/senat" className={linkCls}>Senat</Link></li>
+              <li><Link href="/camera" className={linkCls}>Camera Deputaților</Link></li>
+              <li><Link href="/guvern" className={linkCls}>Proiecte la ministere</Link></li>
+              <li><Link href="/ordonante" className={linkCls}>Ordonanțe de urgență</Link></li>
               <li><Link href="/agenda" className={linkCls}>Agenda Parlamentului</Link></li>
-              <li><Link href="/uitate" className={linkCls}>Proiecte uitate</Link></li>
               <li><Link href="/parlamentari" className={linkCls}>Parlamentari</Link></li>
-              <li><Link href="/presa" className={linkCls}>Presă și date</Link></li>
+              <li><Link href="/uitate" className={linkCls}>Proiecte uitate</Link></li>
               <li><a href="/acte" className={linkCls}>Caută o lege</a></li>
               <li><Link href="/monitorul-oficial" className={linkCls}>Monitorul Oficial, în cifre</Link></li>
+              <li><Link href="/trimiteri" className={linkCls}>Trimiteri rupte</Link></li>
+              <li><Link href="/presa" className={linkCls}>Presă și date</Link></li>
               <li><Link href="/mcp" className={linkCls}>Conectează-ți AI-ul (MCP)</Link></li>
               <li><Link href="/metodologie" className={linkCls}>Metodologie</Link></li>
               <li><Link href="/noutati" className={linkCls}>Ce e nou</Link></li>
@@ -69,7 +79,7 @@ export default function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href="https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.lista?cam=2&anp=2026" target="_blank" rel="noopener noreferrer" className={`${linkCls} inline-flex items-center gap-1`}>
+                <a href={`https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.lista?cam=2&anp=${todayISO().slice(0, 4)}`} target="_blank" rel="noopener noreferrer" className={`${linkCls} inline-flex items-center gap-1`}>
                   Proiecte pe cdep.ro <ExternalLink className="h-3 w-3" aria-hidden />
                 </a>
               </li>

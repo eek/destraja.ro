@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, ChevronDown, ExternalLink, FileText } from 'luci
 import { getAllBills, getBillBySlug, getBillExtractedTexts, toLite } from '@/lib/bills';
 import { mpSlugs, oneLiner } from '@/lib/stats';
 import { RISK } from '@/lib/risk';
-import { formatDateRo, formatDeadline, todayISO } from '@/lib/format';
+import { countWord, formatDateRo, formatDeadline, todayISO } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import ActionKitClient from '@/components/ActionKitClient';
 import BillBalance from '@/components/bills/BillBalance';
@@ -270,7 +270,7 @@ export default async function BillDetailPage({ params }: PageProps) {
 
             {partyEntries.length > 0 && (
               <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm">
-                <span className="text-muted">Semnat de {bill.initiators.length} parlamentari:</span>
+                <span className="text-muted">Semnat de {countWord(bill.initiators.length, 'parlamentar', 'parlamentari')}:</span>
                 {partyEntries.map(([party, members]) => (
                   <span key={party} className="inline-flex items-center gap-1">
                     <PartyTag party={party} />

@@ -135,7 +135,7 @@ export default function BillNews({ billId, news, builtOn }: { billId: string; ne
             <div role="group" aria-label="Poziția față de proiect" className="-mx-4 mt-4 flex overflow-x-auto px-4 no-scrollbar sm:mx-0 sm:px-0">
               <div className="flex rounded-lg bg-sunken p-1">
                 <button type="button" aria-pressed={filter === null} onClick={() => setFilter(null)} className={segCls(filter === null)}>
-                  Toate <span className="tabular-nums opacity-70">{news.articles.length}</span>
+                  Toate <span className="tabular-nums">{news.articles.length}</span>
                 </button>
                 {STANCES.filter((s) => counts[s] > 0).map((s) => (
                   <button
@@ -146,7 +146,7 @@ export default function BillNews({ billId, news, builtOn }: { billId: string; ne
                     {...trackAttrs('news_filter', { bill_id: billId, stance: s })}
                     className={segCls(filter === s)}
                   >
-                    {capitalize(STANCE[s].many)} <span className="tabular-nums opacity-70">{counts[s]}</span>
+                    {capitalize(STANCE[s].many)} <span className="tabular-nums">{counts[s]}</span>
                   </button>
                 ))}
                 {releases > 0 && (
@@ -158,7 +158,7 @@ export default function BillNews({ billId, news, builtOn }: { billId: string; ne
                     {...trackAttrs('news_filter', { bill_id: billId, stance: 'release' })}
                     className={segCls(filter === 'release')}
                   >
-                    Doar comunicate <span className="tabular-nums opacity-70">{releases}</span>
+                    Doar comunicate <span className="tabular-nums">{releases}</span>
                   </button>
                 )}
               </div>

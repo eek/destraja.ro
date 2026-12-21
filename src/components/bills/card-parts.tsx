@@ -24,7 +24,7 @@ export function RiskChipFace({ level, score }: { level: RiskLevel; score: number
     <>
       <Glyph level={level} className="h-2.5 w-2.5" />
       {RISK[level].label}
-      <span className="tabular-nums opacity-85">{fmt(score)}</span>
+      <span className="tabular-nums">{fmt(score)}</span>
       <span className="ml-0.5 border-l border-current/30 pl-1.5 underline underline-offset-2">De ce?</span>
     </>
   );

@@ -15,8 +15,9 @@ const choiceCls =
   'inline-flex min-h-12 w-full items-center justify-center rounded-lg px-5 text-base font-semibold text-white transition-colors';
 
 // Pe pagina de confidențialitate alegerea se face din secțiunea „Alegerea ta”, după ce citești detaliile; panoul de
-// administrare nu are statistici.
-const hiddenOn = (path: string) => path === '/confidentialitate' || path === '/admin' || path.startsWith('/admin/');
+// administrare nu are statistici. Pe paginile deschise din e-mail (confirmarea, preferințele, dezabonarea) ce ai venit să
+// faci nu așteaptă după întrebarea despre statistici; ea apare la următoarea pagină.
+const hiddenOn = (path: string) => path === '/confidentialitate' || path === '/admin' || path.startsWith('/admin/') || path.startsWith('/abonare/');
 
 export default function CookieNotice() {
   const pathname = usePathname();

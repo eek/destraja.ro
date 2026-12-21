@@ -63,17 +63,24 @@ const FILTERS: { value: Filter; label: string }[] = [
 ];
 const TARGET: Record<string, string> = { consensus: 'concluzia comună', agy: 'Gemini', claude: 'Claude', codex: 'ChatGPT' };
 const VERDICT: Record<string, string> = {
+  error_confirmed: 'greșeala e confirmată',
   analysis_correct: 'analiza e corectă',
-  analysis_wrong: 'analiza e greșită',
+  unclear: 'neclar',
   spam_or_abuse: 'spam sau abuz',
+  invalid: 'răspuns nefolosibil',
   error: 'eroare',
 };
 const MAX_NOTE = 500;
+const MAX_ANSWER = 1000;
+// După atâtea zile adresa se șterge, cu sau fără răspuns (EMAIL_DAYS în scripts/straja-reports.mjs).
+const EMAIL_DAYS = 30;
 
 const when = (iso: string | null) =>
   iso
     ? new Date(iso).toLocaleString('ro-RO', { timeZone: 'Europe/Bucharest', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
     : '';
+const emailUntil = (createdAt: string) =>
+  new Date(Date.parse(createdAt) + EMAIL_DAYS * 864e5).toLocaleDateString('ro-RO', { timeZone: 'Europe/Bucharest', day: 'numeric', month: 'long' });
 
 class AuthError extends Error {}
 class ApiError extends Error {
@@ -375,6 +382,9 @@ function ReportDetail({
   const [failed, setFailed] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>('new');
   const [note, setNote] = useState('');
+  const [answer, setAnswer] = useState('');
+  /** null: bifa e cum rezultă din status (pusă când decizia se ia acum). */
+  const [notifyChoice, setNotifyChoice] = useState<boolean | null>(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -385,6 +395,7 @@ function ReportDetail({
     setReport(r);
     setStatus(r.status);
     setNote(r.note ?? '');
+    setNotifyChoice(null);
   };
 
   useEffect(() => {
@@ -399,20 +410,28 @@ function ReportDetail({
       });
   }, [id]);
 
+  // Cititorul care și-a lăsat adresa așteaptă rezultatul: la o decizie luată aici i-l trimitem, dacă nu scoți bifa.
+  const canNotify = !!report?.hasEmail && (status === 'fixed' || status === 'rejected');
+  const notify = canNotify && (notifyChoice ?? status !== report?.status);
+
   const save = async (e: FormEvent) => {
     e.preventDefault();
     if (!report) return;
     setSaving(true);
     setMessage(null);
     try {
-      const { report: r } = await api<{ report: Detail }>(`/api/admin/reports/${id}`, {
+      const { report: r, mail } = await api<{ report: Detail; mail?: 'sent' | 'none' | 'failed' }>(`/api/admin/reports/${id}`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ status, note, from: report.status }),
+        body: JSON.stringify({ status, note, from: report.status, ...(notify ? { notify, answer } : {}) }),
       });
       fill(r);
       onSaved(r);
-      setMessage({ tone: 'ok', text: `Salvat: ${STATUS[r.status].label}.` });
+      const saved = `Salvat: ${STATUS[r.status].label}.`;
+      if (mail === 'failed') {
+        setNotifyChoice(true);
+        setMessage({ tone: 'error', text: `${saved} E-mailul n-a plecat; salvează din nou ca să-l reîncerci.` });
+      } else setMessage({ tone: 'ok', text: mail === 'sent' ? `${saved} Cititorul a primit rezultatul.` : mail === 'none' ? `${saved} E-mailul n-a avut unde pleca: adresa nu mai e sau a fost refuzată.` : saved });
     } catch (err) {
       if (err instanceof AuthError) return onAuth();
       if (err instanceof ApiError && err.status === 409) {
@@ -453,7 +472,7 @@ function ReportDetail({
   const votes = report.triage
     ? (Object.entries(report.triage).filter(([k, v]) => TARGET[k] && k !== 'consensus' && v && typeof v === 'object') as [string, Vote][])
     : [];
-  const changed = status !== report.status || note.trim() !== (report.note ?? '');
+  const changed = status !== report.status || note.trim() !== (report.note ?? '') || notify;
 
   return (
     <article className={`${panel} p-5 sm:p-6 lg:sticky lg:top-24`}>
@@ -483,7 +502,7 @@ function ReportDetail({
         <span>{report.name ? `Semnat: ${report.name}` : 'Fără nume'}</span>
         <span className="inline-flex items-center gap-1">
           <Mail className="h-3.5 w-3.5" aria-hidden />
-          {report.notifiedAt ? `rezultat trimis ${when(report.notifiedAt)}` : report.hasEmail ? 'așteaptă rezultatul pe e-mail' : 'fără e-mail'}
+          {report.notifiedAt ? `rezultat trimis ${when(report.notifiedAt)}` : report.hasEmail ? `așteaptă rezultatul pe e-mail; adresa se șterge pe ${emailUntil(report.createdAt)}` : 'fără e-mail'}
         </span>
       </p>
 
@@ -532,9 +551,23 @@ function ReportDetail({
           <p className="mt-2 text-sm text-muted">{STATUS[status].hint}</p>
           {report.status === 'spam' && <p className="mt-1 text-sm text-muted">Acum e spam; alege un status nou doar dacă vrei să-l schimbi.</p>}
           {(status === 'fixed' || status === 'rejected') && (
-            <p className="mt-1 text-sm text-muted">Din panou nu se publică nimic pe pagina proiectului și nu pleacă niciun e-mail.</p>
+            <p className="mt-1 text-sm text-muted">Din panou nu se publică nimic pe pagina proiectului.</p>
           )}
         </fieldset>
+        {canNotify && (
+          <div className="mt-4 rounded-xl bg-sunken p-4">
+            <label className="flex min-h-11 items-center gap-3 text-sm font-semibold text-ink">
+              <input type="checkbox" checked={notify} onChange={(e) => setNotifyChoice(e.target.checked)} className="h-5 w-5 accent-[var(--brand)]" />
+              Trimite-i cititorului rezultatul pe e-mail
+            </label>
+            {notify && (
+              <label className="mt-2 block text-sm font-semibold text-ink">
+                {status === 'fixed' ? 'Ce ai corectat' : 'De ce rămâne așa'} <span className="font-normal text-muted">(opțional, apare în e-mail)</span>
+                <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} maxLength={MAX_ANSWER} rows={3} className={`${inputCls} mt-1 h-auto px-3 py-2 font-normal leading-6`} />
+              </label>
+            )}
+          </div>
+        )}
         <label className="mt-4 block text-sm font-semibold text-ink">
           Notă <span className="font-normal text-muted">(doar pentru tine)</span>
           <textarea

@@ -5,8 +5,11 @@ import path from 'node:path';
 import { getAllBills, getBillExtractedTexts } from './bills';
 import { getCdepSlugs } from './cdep';
 import { getChamberPress } from './camera-press';
+import { getGuvernIndex } from './guvern';
+import { getOugItems } from './ordonante';
 import { countOrganisations } from './positions';
-import { FEATURED_ID } from './site';
+import { FEATURED_ID, MODELS, type ModelKey } from './site';
+import type { BillAnalysis } from './types';
 
 /**
  * Cum citește scripts/lib/pdf-text.mjs PDF-urile Senatului: MinerU (OpenDataLab) pe tot documentul, cu titluri și
@@ -60,8 +63,36 @@ async function installed(pkg: string) {
   }
 }
 
+const readJson = async <T,>(...file: string[]): Promise<T> => JSON.parse(await fs.readFile(path.join(ROOT, 'data', ...file), 'utf8')) as T;
+
+/** Câte analize publicate a făcut fiecare model și câte au trei, două sau o singură lectură. */
+async function readings() {
+  const files = (await fs.readdir(path.join(ROOT, 'data', 'analyses'))).filter((f) => f.endsWith('.json'));
+  const byModel: Record<ModelKey, number> = { agy: 0, claude: 0, codex: 0 };
+  const byCount = { 1: 0, 2: 0, 3: 0 };
+  const alone = new Set<ModelKey>();
+  for (const f of files) {
+    const { council } = await readJson<BillAnalysis>('analyses', f);
+    const read = MODELS.map((m) => m.key).filter((k) => council[k]?.status === 'ok');
+    for (const k of read) byModel[k] += 1;
+    byCount[read.length as 1 | 2 | 3] += 1;
+    if (read.length === 1) alone.add(read[0]);
+  }
+  return { total: files.length, byModel, byCount, alone: MODELS.filter((m) => alone.has(m.key)).map((m) => m.name) };
+}
+
+/** Greșelile semnalate de cititori și corectate după ce le-au confirmat toate cele trei modele (scripts/straja-reports.mjs). */
+async function fixedReports() {
+  const files = (await fs.readdir(path.join(ROOT, 'data', 'reports'))).filter((f) => f.endsWith('.json'));
+  const items = (await Promise.all(files.map((f) => readJson<{ items: { status: string }[] }>('reports', f)))).flatMap((r) => r.items);
+  return items.filter((i) => i.status === 'fixed').length;
+}
+
 export async function getTechFacts() {
   const bills = await getAllBills();
+  const feeds = Object.values((await readJson<{ outlets: Record<string, unknown[]> }>('news-feeds.json')).outlets).filter((f) => f.length);
+  const guvern = await getGuvernIndex();
+  const ordinances = await getOugItems();
 
   let documents = 0;
   let ocr = 0;
@@ -75,13 +106,6 @@ export async function getTechFacts() {
   // Presa verificată la ambele camere (la Cameră, din indexul de știri).
   const articles = [...bills.map((b) => b.news), ...[...(await getChamberPress()).values()].map((p) => p.news)].flatMap((n) => n?.articles ?? []);
   const positions = bills.flatMap((b) => b.positions?.positions ?? []);
-
-  let allowlisted: number | null = null;
-  try {
-    allowlisted = Object.keys(JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'news-outlets.json'), 'utf8'))).length;
-  } catch {
-    allowlisted = null;
-  }
 
   const example = bills.find((b) => b.id === FEATURED_ID) ?? bills[0] ?? null;
 
@@ -100,10 +124,15 @@ export async function getTechFacts() {
     ocr,
     articles: articles.length,
     outlets: new Set(articles.map((a) => a.outlet)).size,
-    allowlisted,
+    allowlisted: Object.keys(await readJson<Record<string, unknown>>('news-outlets.json')).length,
+    /** Feed-urile citite de indexul de știri și publicațiile lor (data/news-feeds.json). */
+    feeds: { count: feeds.reduce((n, f) => n + f.length, 0), outlets: feeds.length },
+    ordinances: { count: ordinances.length, since: Math.min(...ordinances.map((o) => o.year)) },
+    ministries: { open: guvern.proiecte.filter((p) => p.deschis).length, names: Object.values(guvern.surse).map((s) => s.institutie) },
+    readings: await readings(),
     positions: positions.length,
     organisations: countOrganisations(positions),
-    corrected: bills.filter((b) => (b.analysis.corrections?.length ?? 0) > 0).length,
+    corrected: await fixedReports(),
     example,
     versions,
   };

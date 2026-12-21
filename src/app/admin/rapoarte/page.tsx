@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Container } from '@/components/ui';
 import AdminReports from '@/components/admin/AdminReports';
 import AdminActReports from '@/components/admin/AdminActReports';
+import AdminSearches from '@/components/admin/AdminSearches';
 import AdminFreshness from '@/components/admin/AdminFreshness';
 import AdminSenatSource from '@/components/admin/AdminSenatSource';
 
@@ -19,6 +20,7 @@ export default function AdminReportsPage() {
       <h1 className="mt-2 font-display text-[clamp(2rem,4vw,2.8rem)] font-normal leading-[1.08]">Rapoartele cititorilor</h1>
       <AdminReports />
       <AdminActReports />
+      <AdminSearches />
       <AdminFreshness />
       <AdminSenatSource />
     </Container>

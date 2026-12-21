@@ -57,8 +57,13 @@ export default function InfraMap() {
     {
       id: 'senat',
       title: 'senat.ro',
-      sub: 'și cdep.ro, sursa',
-      items: ['Proiectele în consultare, cu PDF-urile și cronologia', 'Fișele parlamentarilor, o cerere pe secundă'],
+      sub: 'cdep.ro și celelalte surse',
+      items: [
+        'Proiectele, cu PDF-urile, cronologia și voturile',
+        'De la cdep.ro, cel mult o pagină pe minut',
+        'Legea în vigoare, de pe legislatie.just.ro',
+        'Ordonanțele și proiectele ministerelor',
+      ],
       flows: [{ text: 'proiecte, documente, fișe' }],
     },
     {
@@ -67,7 +72,7 @@ export default function InfraMap() {
       sub: 'Apple Silicon · luni–vineri, 09:30, prin launchd',
       items: [
         'Scripturile lanțului, în Node.js',
-        'Gemini, Claude și ChatGPT, prin CLI-urile lor, închise, pe serverul nostru virtual, mereu pornit',
+        'Gemini, Claude și ChatGPT, prin CLI-urile lor, închise, pe un server virtual al nostru, mereu pornit',
         `OCR: ${OCR_ENGINE.name}, verificat cu ${OCR_ENGINE.check}`,
         `${LOCAL_MODELS.map((m) => m.name).join(' și ')}, ${LOCAL_MODELS.length > 1 ? 'modelele de decizie locale' : 'modelul de decizie local'}`,
         'Build-ul site-ului static',
@@ -80,18 +85,24 @@ export default function InfraMap() {
       sub: 'destraja.ro',
       items: [
         'Site-ul static, din exportul Next.js',
-        'Un Worker pentru /api: rapoarte, abonări, alerte',
-        'D1: rapoartele și abonații',
+        'Un Worker pentru formulare, alerte, actele de la /acte și asistenții AI (MCP)',
+        'D1: rapoartele, abonații, jurnalul căutărilor și cel al rulărilor',
+        'R2: copiile documentelor parlamentare',
         'Turnstile, împotriva roboților',
         'E-mailurile pleacă prin Resend, de la alerte@destraja.ro',
         'Cel mult 5 rapoarte sau abonări pe minut de la o adresă',
       ],
       flows: [{ text: 'pagini și e-mailuri' }, { back: true, text: 'rapoarte și abonări' }],
       extra: (
-        <p className="mt-4 text-sm leading-6 text-body">
-          <strong className="font-semibold text-ink">Lista abonaților stă doar aici, în D1.</strong> Pe Mac nu ajunge nicio adresă: scriptul trimite ediția
-          zilei, iar Worker-ul o expediază prin Resend, care primește adresa fiecărui mesaj ca să-l livreze.
-        </p>
+        <>
+          <p className="mt-4 text-sm leading-6 text-body">
+            <strong className="font-semibold text-ink">Lista abonaților stă doar aici, în D1.</strong> Pe Mac nu ajunge nicio adresă: scriptul trimite ediția
+            zilei, iar Worker-ul o expediază prin Resend, care primește adresa fiecărui mesaj ca să-l livreze.
+          </p>
+          <p className="mt-3 text-sm leading-6 text-body">
+            <strong className="font-semibold text-ink">Căutarea și paginile actelor</strong> vin de la al doilea server virtual al nostru, prin Cloudflare.
+          </p>
+        </>
       ),
     },
     { id: 'tu', title: 'Tu', sub: 'în browser', items: ['Pagini gata făcute, fără cont', 'Memoriul .docx, completat la tine în browser', 'Statistici doar dacă accepți'], end: true },
@@ -100,7 +111,7 @@ export default function InfraMap() {
   return (
     <figure aria-labelledby="harta-caption">
       <figcaption id="harta-caption" className="sr-only">
-        Harta infrastructurii, pe o singură linie: datele vin de pe senat.ro și cdep.ro pe Mac-ul întreținătorului; Mac-ul publică site-ul pe Cloudflare, trimite
+        Harta infrastructurii, pe o singură linie: datele vin de pe senat.ro, cdep.ro și celelalte surse pe Mac-ul întreținătorului; Mac-ul publică site-ul pe Cloudflare, trimite
         ediția alertelor și pune datele pe GitHub, pe o ramură separată; tu citești paginile de pe Cloudflare și trimiți acolo rapoarte și abonări.
       </figcaption>
       <ol className="lg:grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)_minmax(0,1.15fr)_minmax(0,0.85fr)]">

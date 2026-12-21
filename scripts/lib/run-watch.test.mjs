@@ -1,5 +1,5 @@
 // Supravegherea rulării zilnice (worker/watch.ts) cap-coadă: semnalele start, step și end, cronul de 15 minute și
-// e-mailurile lui. D1 e o bază SQLite în memorie (node:sqlite) cu migrațiile tabelelor runs și reports; e-mailul nu
+// e-mailurile lui. D1 e o bază SQLite în memorie (node:sqlite) cu migrațiile adevărate (fake-d1.mjs); e-mailul nu
 // pleacă nicăieri: cu RESEND_API_KEY=local, worker/mail.ts doar îl scrie în consolă, de unde îl citim.
 import { register } from 'node:module';
 import { test, beforeEach } from 'node:test';
@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DatabaseSync } from 'node:sqlite';
+import { fakeD1, openDb } from './fake-d1.mjs';
 import { factsFromLog, parseRunLog } from './run-facts.mjs';
 
 register('./ts-resolve.mjs', import.meta.url);
@@ -23,27 +23,12 @@ const at = (hhmm) => new Date(`${DAY}T${hhmm}:00+02:00`);
 // Cloudflare are timingSafeEqual în crypto.subtle; Node nu.
 crypto.subtle.timingSafeEqual ??= (a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)) === 0;
 
-/** Un D1 cât îi trebuie lui watch.ts, peste SQLite. */
-function fakeD1(db) {
-  const stmt = (sql, args = []) => ({
-    bind: (...a) => stmt(sql, a),
-    run: async () => (db.prepare(sql).run(...args), { success: true }),
-    first: async (col) => {
-      const row = db.prepare(sql).get(...args);
-      return col ? (row?.[col] ?? null) : (row ? { ...row } : null);
-    },
-    all: async () => ({ results: db.prepare(sql).all(...args).map((r) => ({ ...r })) }),
-  });
-  return { prepare: (sql) => stmt(sql), batch: async (list) => Promise.all(list.map((s) => s.run())) };
-}
-
 let db;
 let env;
 let mails;
 const realLog = console.log;
 beforeEach(() => {
-  db = new DatabaseSync(':memory:');
-  for (const m of ['0001_reports.sql', '0006_runs.sql', '0009_run_facts.sql']) db.exec(fs.readFileSync(path.join(ROOT, 'migrations', m), 'utf8'));
+  db = openDb();
   env = { DB: fakeD1(db), DIGEST_TOKEN: 'secret', RESEND_API_KEY: 'local' };
   mails = [];
   console.log = (line) => {

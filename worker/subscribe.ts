@@ -125,7 +125,6 @@ export async function handleSubscribe(request: Request, env: Env, url: URL) {
 
   const now = new Date();
   const nowIso = now.toISOString();
-  await env.DB.prepare("DELETE FROM subscribers WHERE status = 'pending' AND confirm_expires < ?").bind(nowIso).run();
   const row = await env.DB.prepare('SELECT id, status, level, confirm_sent_at FROM subscribers WHERE email = ?').bind(email).first<Row>();
   if (row?.confirm_sent_at && now.getTime() - Date.parse(row.confirm_sent_at) < REPEAT_MINUTES * 60_000) return json({ ok: true });
 

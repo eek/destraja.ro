@@ -6,10 +6,10 @@ Note tehnice pentru rularea zilnică, structura repo-ului, date, alerte, rapoart
 
 | Folder | Ce e |
 |---|---|
-| `src/app/` | paginile site-ului (Next.js, export static): `/senat`, `/camera`, `/ordonante`, `/cauta`, `/parlamentari`, `/agenda`, `/presa`, `/noutati`, `/metodologie`, `/abonare`, `/contributori`, `/mcp`, `/monitorul-oficial`, `/uitate`, `/date`, `/documente`, `/legi` |
+| `src/app/` | paginile site-ului (Next.js, export static): `/senat`, `/camera`, `/legi`, `/guvern`, `/ordonante`, `/termene`, `/agenda`, `/urmarite`, `/cauta`, `/parlamentari`, `/uitate`, `/trimiteri`, `/monitorul-oficial`, `/presa`, `/noutati` (luna curentă; celelalte la `/noutati/AAAA-LL`, jurnalul la `/noutati/jurnal`), `/metodologie`, `/confidentialitate`, `/abonare`, `/contributori`, `/mcp`, `/admin` |
 | `src/components/` | componentele UI; satul 3D (three.js) e în `home/sat/` |
 | `src/lib/` | citirea datelor, calculele pentru grafice, exportul, prospețimea analizelor, Google Analytics |
-| `worker/` | Worker-ul Cloudflare: proxy cu cache pentru `/acte*`, copii PDF din R2 la `/documente/*`, `/api/mcp`, rapoarte (`/api/report`, `/api/report/act`), abonări și alerte (`/api/subscribe`, `/api/digest`, `/api/mail/events`), jurnal de căutări (`/api/cauta`), supraveghere (`/api/run`), `/admin*` (după Cloudflare Access) |
+| `worker/` | Worker-ul Cloudflare: proxy cu cache pentru `/acte*`, copii PDF din R2 la `/documente/*`, `/api/mcp`, rapoarte (`/api/report`, `/api/report/act`), abonări și alerte (`/api/subscribe`, `/api/digest`, `/api/mail/events`), jurnal de căutări (`/api/cauta`), supraveghere (`/api/run`), `/admin*` (după Cloudflare Access); cronul de 15 minute trimite confirmările rămase la coadă și șterge la termen cererile neconfirmate, rapoartele închise despre acte și căutările vechi (`worker/cleanup.ts`) |
 | `acte-server/` | serverul pentru `/acte` de pe VM-ul `destraja-search` și uneltele lui de release |
 | `migrations/` | schema bazei D1 |
 | `scripts/` | lanțul zilnic: Senat, Cameră, ordonanțe, OCR, modele, presă, poziții, parlamentari, voturi, avize, citări, Monitorul Oficial, documente, alerte |
@@ -65,6 +65,7 @@ Comenzi individuale și flag-uri utile:
 - `data/senat-bills.json` și `data/senat-sursa.json`: proiectele de pe `senat.ro` și sursa ultimei citiri (VM sau Mac).
 - `data/cdep/`: lista Camerei din anul curent (`index.json`), proiectele din 2020–2025 (`ani/`), fișele, comisiile, amendamentele, stenogramele și starea comparațiilor de forme.
 - `data/ordonante/`: catalogul și indexul ordonanțelor de urgență (`index.json`, `catalog.json`), legile de aprobare de la Senat (`senat.json`), starea din biblioteca actelor (`stari.json`) și jurnalul de detectare (`detectare.json`).
+- `data/guvern/index.json`: proiectele puse în consultare de ministere (`straja-guvern.mjs`), cu termenul și documentele lor; cele închise rămân în listă.
 - `data/analyses/*.json`: analizele celor trei modele (Senat, Cameră, OUG, proiecte de la Guvern), cu consensul și istoricul scorului.
 - `data/texts/<slug>/`: textul fiecărui PDF în Markdown (`.md`, pentru site) și text simplu (`.txt`, pentru modele și verificarea citatelor). `_meta.json` spune metoda: `mineru`, `mineru+ocr`, `ocr` sau `text`.
 - `data/baseline/<slug>.json`: textul în vigoare al articolelor modificate de proiect, din forma consolidată de pe `legislatie.just.ro` (`scripts/straja-baseline.mjs`, `scripts/lib/baseline.mjs`), cu linkul oficial și momentul preluării. Ce nu se găsește apare ca `not-found`, articolele noi ca `new`, instrucțiunile fără articol în `unresolved`, iar un act abrogat integral are `repealed: true`. `data/baseline/_acts.json` ține actele citite și amprenta textului; actele întregi stau o zi în `.cache/legislatie`. Intră implicit în promptul consiliului din 19 noiembrie 2026 (`COUNCIL_BASELINE=0` îl oprește).
@@ -82,7 +83,7 @@ Comenzi individuale și flag-uri utile:
 
 `worker/index.ts` primește rapoartele de pe paginile proiectelor la `POST /api/report`, le verifică cu Turnstile (`TURNSTILE_SECRET`) și le salvează în D1, fără IP. Rapoartele despre paginile `/acte` vin pe `/api/report/act`.
 
-`npm run straja:reports` (rulat și din 10 în 10 minute prin `scripts/straja-reports-job.mjs`, și în lanțul zilnic) le verifică cu cele trei modele, fără unelte, față de textul oficial. Analiza se corectează automat doar dacă toate trei confirmă greșeala cu citate găsite literal în analiză și în textul oficial, iar corectura propusă de Claude e aprobată de celelalte două. Textul raportului nu ajunge la modelul care scrie corectura. Restul ajunge în `ops/digest/AAAA-LL-ZZ.md` și în panoul `/admin` (protejat prin Cloudflare Access; detalii în [ADMIN-SETUP.md](../ADMIN-SETUP.md)).
+`npm run straja:reports` (rulat și din 10 în 10 minute prin `scripts/straja-reports-job.mjs`, și în lanțul zilnic) le verifică cu cele trei modele, fără unelte, față de textul oficial. Analiza se corectează automat doar dacă toate trei confirmă greșeala cu citate găsite literal în analiză și în textul oficial, iar corectura propusă de Claude e aprobată de celelalte două. Textul raportului nu ajunge la modelul care scrie corectura. Restul ajunge în `ops/digest/AAAA-LL-ZZ.md` și în panoul `/admin/rapoarte` (protejat prin Cloudflare Access; detalii în [ADMIN-SETUP.md](../ADMIN-SETUP.md)). Decizia luată acolo pleacă pe e-mail la cititorul care și-a lăsat adresa (`worker/admin.ts`, `decisionEmail` din `email/report-result.mjs`); pe pagina proiectului nu se publică nimic.
 
 ## Alerte pe e-mail
 
@@ -90,7 +91,7 @@ Vizitatorii aleg un nivel (`all`, `yellow`, `red`) și confirmă adresa din e-ma
 
 `npm run straja:digest` scrie previzualizarea în `ops/digest/`. Cu `--send` o trimite prin Worker (`POST /api/digest`, cu `DIGEST_TOKEN`) și actualizează `data/digests/state.json`. Adresele nu ajung pe calculatorul care rulează scriptul.
 
-Fiecare proiect apare într-un card (`email/alert-bill.mjs`, datele din `scripts/lib/alert-facts.mjs`): scorul și bara cu cele trei modele, pe cine atinge, „ce e bine și ce strică” (doar dacă lista e la zi), avizele negative din cronologia Senatului, greșelile din text confirmate pe PDF (`data/trimiteri.json`), urgența, presa, legătura spre „Cum s-ar modifica legea”, zilele rămase și butoanele „Trimite o obiecție” / „Vezi proiectul”. Card întreg primesc doar proiectele cu risc moderat sau ridicat (întâi termenele care se închid, până la 3, apoi cele mai riscante proiecte noi, până la 5); restul stau pe câte un rând. Un termen care se închide spune din ce ediție știi de proiect (câmpul `sent` din `state.json`; pentru evidențele mai vechi, din stările salvate în git).
+Fiecare proiect apare într-un card (`email/alert-bill.mjs`, datele din `scripts/lib/alert-facts.mjs`): scorul și bara cu cele trei modele, pe cine atinge, „ce e bine și ce strică” (doar dacă lista e la zi), avizele negative din cronologia Senatului, greșelile din text confirmate pe PDF (`data/trimiteri.json`), urgența, presa, legătura spre „Cum s-ar modifica legea”, zilele rămase și butoanele „Trimite o obiecție” / „Vezi proiectul”. Card întreg primește orice proiect cu risc ridicat; dintre cele cu risc moderat, termenele care se închid și primele proiecte noi. Restul stau pe câte un rând (`rowsFor`). O ediție pornește doar dintr-un proiect nou sau din concluzia comună corectată a unui proiect încă deschis; un termen care se închide însoțește o ediție, nu pornește una. Ce termene au fost amintite se ține pe fiecare nivel: `reminded` în `state.json` pentru „tot”, `remindedLevels` pentru celelalte două. Un termen care se închide spune din ce ediție știi de proiect (câmpul `sent` din `state.json`; pentru evidențele mai vechi, din stările salvate în git).
 
 - `--stare=<fișier>` reface o ediție trecută, doar ca previzualizare: `git show <commit>:data/digests/state.json > stare.json`, apoi `node scripts/straja-digest.mjs --day=<ziua> --stare=stare.json`.
 
@@ -100,7 +101,9 @@ Fiecare proiect apare într-un card (`email/alert-bill.mjs`, datele din `scripts
 
 ## Statistici
 
-Google Analytics pornește doar după acordul vizitatorului. Evenimentele noi se măsoară cu `{...trackAttrs('nume_eveniment', { bill_id })}` (lista e în `src/lib/analytics.ts`); nu trimitem niciodată texte scrise de vizitator. Căutările de pe `/cauta` merg anonim în `/api/cauta`, fără date de identificare.
+Google Analytics pornește doar după acordul vizitatorului și primește doar evenimentele noastre: `src/lib/analytics.ts` blochează măsurătorile automate (căutarea din site, derularea, clicurile în afară, formularele) și trimite adresa paginii fără ce e după „?”. O pagină deschisă din site se numără din `trackPage()`. Evenimentele noi se măsoară cu `{...trackAttrs('nume_eveniment', { bill_id })}` (lista e în `src/lib/analytics.ts`); nu trimitem niciodată texte scrise de vizitator. Căutările de pe `/cauta` merg anonim în `/api/cauta`, fără date de identificare; cele fără niciun rezultat se văd în `/admin/rapoarte`.
+
+Jurnalul fiecărei cereri (invocation logs) e oprit în `wrangler.jsonc`: ar ține adresa cu ce s-a căutat, IP-ul și browserul. Rămân erorile scrise de Worker.
 
 ## Local, cu Worker
 

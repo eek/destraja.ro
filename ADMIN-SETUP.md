@@ -8,7 +8,8 @@ has two unrelated apps (Fir, Nea Bâțu atelier); leave them alone. The steps be
 
 
 The `/admin/rapoarte` panel (branch `admin`) lists reader reports from D1. It lets you filter them, open one, and set its
-status and a private note. Nothing below has been run against the live account. Each step needs your yes.
+status and a private note. On „rezolvat” or „respins”, a reader who left an e-mail gets the result, with your explanation
+(untick the box to skip it); the address is then deleted. The page also lists searches that found nothing in the last 30 days. Nothing below has been run against the live account. Each step needs your yes.
 
 How it is protected (two layers, both required):
 

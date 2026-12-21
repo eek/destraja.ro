@@ -9,14 +9,14 @@ export const ALERT_LEVELS: { value: AlertLevel; label: string; short: string; te
     value: 'all',
     label: 'Tot',
     short: 'Toate',
-    text: 'Fiecare proiect nou, presa și corecturile, cu rezumatul zilei.',
+    text: 'Fiecare proiect nou în consultare la Senat, cu rezumatul zilei.',
     risks: ['red', 'yellow', 'green'],
   },
   {
     value: 'yellow',
     label: 'Risc moderat și ridicat',
     short: 'Moderat și ridicat',
-    text: 'Doar proiectele cu risc moderat sau ridicat și ce scrie presa despre ele.',
+    text: 'Doar proiectele cu risc moderat sau ridicat.',
     risks: ['red', 'yellow'],
   },
   {

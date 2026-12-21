@@ -48,8 +48,8 @@ export default function ConfirmSubscription() {
         <p className="flex items-start gap-3 text-lg leading-8 text-ink">
           <Check className="mt-1.5 h-5 w-5 shrink-0" aria-hidden />
           <span>
-            Gata, abonarea e confirmată. Primești <strong className="font-semibold">„{levelLabel(state.level)}”</strong>, dimineața, în zilele
-            lucrătoare în care apare ceva nou.
+            Gata, abonarea e confirmată. Primești <strong className="font-semibold">„{levelLabel(state.level)}”</strong> în zilele lucrătoare
+            în care apare ceva nou la Senat, de obicei după-amiaza.
           </span>
         </p>
         <div className="mt-8 flex flex-wrap gap-3">

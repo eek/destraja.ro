@@ -55,8 +55,9 @@ export function UnrelatedFlag({ acts, className = '' }: { acts: string[]; classN
 }
 
 function Row({ r }: { r: OugRow }) {
-  const href = r.hasPage ? `/ordonante/${r.slug}` : `/acte/${r.slug}`;
-  const title = r.risk?.plainTitle ?? titleCase(r.title);
+  const href = r.hasPage ? `/ordonante/${r.slug}` : `/acte/${r.acte ?? r.slug}`;
+  // La câteva zeci de ordonanțe vechi nici biblioteca actelor nu are titlul.
+  const title = r.risk?.plainTitle ?? (titleCase(r.title) || `Ordonanța de urgență a Guvernului nr. ${r.n}/${r.year}`);
   return (
     <li className="border-t border-line py-4 first:border-t-0 sm:py-5">
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-muted">
@@ -147,11 +148,12 @@ export function OugSources({ dataDate, className = '' }: { dataDate: string | nu
   return (
     <p className={`max-w-2xl text-xs leading-5 text-muted ${className}`}>
       Lista vine de pe Portalul Legislativ al Ministerului Justiției (legislatie.just.ro), verificată zilnic, împreună cu prima pagină a Monitorului Oficial;
-      nota de fundamentare, de pe gov.ro. Starea fiecărei ordonanțe (în vigoare, abrogată, încorporată în legea pe care o modifică) e din{' '}
+      nota de fundamentare, de pe gov.ro. Ordonanțele vechi și starea fiecăreia sunt din{' '}
       <a href="/acte" className={linkCls}>
         biblioteca actelor
       </a>
-      {dataDate ? `, cu datele din ${formatDateRo(dataDate)}` : ''}. Legea de aprobare o găsim după titlu, în listele Senatului și ale Camerei Deputaților, iar ședințele în care e programată, în ordinile de zi ale Senatului.
+      {dataDate ? `, cu datele din ${formatDateRo(dataDate)}` : ''}. „Încorporată” înseamnă că modificările ei au intrat deja în textul legii pe care a schimbat-o; unde nu
+      scrie nicio stare, n-am putut stabili dacă mai e în vigoare. Legea de aprobare o găsim după titlu, în listele Senatului și ale Camerei Deputaților, iar ședințele în care e programată, în ordinile de zi ale Senatului.
     </p>
   );
 }

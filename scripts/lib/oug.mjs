@@ -292,6 +292,80 @@ export function approvedOugs(title) {
   return out;
 }
 
+// ─── Biblioteca actelor: lista întreagă și ordonanțele respinse ─────────────────────────────────────────────────
+
+/** Titlul din bibliotecă, dacă e titlu: la câteva zeci de acte vechi, câmpul are începutul preambulului („În baza…”). */
+function libraryTitle(title) {
+  const t = String(title ?? '')
+    .replace(/^\([^)]*\)\s*/, '')
+    .replace(/^ORDONAN[TȚ][AĂ]\b[\s\S]*?\s(?=(?:privind|pentru|cu privire)\s)/i, '');
+  return /^(?:pentru|privind|cu privire|referitoare|prin)\s/i.test(t) ? t : '';
+}
+
+/**
+ * Rândul unei ordonanțe din exportul bibliotecii (lib/acte-export.mjs). Monitorul Oficial intră doar dacă e din cel mult
+ * 60 de zile de după adoptare: la 85 de ordonanțe exportul are Monitorul altui act sau al unei republicări (OUG nr. 8/2013,
+ * cu un Monitor din 2015). `acte` e slug-ul din bibliotecă, când nu e cel obișnuit („oug-7-2024-278935”).
+ */
+export function libraryOug(act) {
+  const n = Number(String(act.number).replace(/\./g, ''));
+  const year = act.year;
+  const slug = ougSlug(n, year);
+  const days = act.mo?.date ? (Date.parse(act.mo.date) - Date.parse(act.act_date)) / 864e5 : NaN;
+  return {
+    slug,
+    n,
+    year,
+    date: act.act_date,
+    title: libraryTitle(act.title),
+    mo: act.mo?.number && days >= 0 && days <= 60 ? { number: act.mo.number, bis: Boolean(act.mo.bis), date: act.mo.date } : null,
+    inForce: act.in_force_from ?? null,
+    portalId: act.portal_ids?.[0] ?? null,
+    ...(act.slug !== slug && { acte: act.slug }),
+  };
+}
+
+/**
+ * Lista completată din bibliotecă: ordonanțele care ne lipsesc și, la cele pe care le avem, doar câmpurile goale (ce a
+ * venit de la portal rămâne). Lucrează pe `items`.
+ * @returns {{ added: string[], filled: number }}
+ */
+export function mergeLibrary(items, acts) {
+  const bySlug = new Map(items.map((x) => [x.slug, x]));
+  const added = [];
+  let filled = 0;
+  for (const act of acts) {
+    const row = libraryOug(act);
+    const old = bySlug.get(row.slug);
+    if (!old) {
+      items.push(row);
+      added.push(row.slug);
+      continue;
+    }
+    const empty = Object.keys(row).filter((k) => !old[k] && row[k]);
+    for (const k of empty) old[k] = row[k];
+    if (empty.length) filled++;
+  }
+  return { added, filled };
+}
+
+/**
+ * Ordonanțele respinse de Parlament, după titlul legilor din bibliotecă („privind respingerea Ordonanței de urgență a
+ * Guvernului nr. 159/2022…”) → legea care le respinge. Senatul păstrează titlul proiectului, „pentru aprobarea…”, și când
+ * legea adoptată respinge ordonanța, iar starea din bibliotecă nu are respingerea (21 decembrie 2026).
+ * @returns {Map<string, { slug: string, cite: string, from: string|null }>}
+ */
+export function rejectedOugs(laws) {
+  const out = new Map();
+  for (const l of laws) {
+    if (!/^(?:privind |pentru )?respingerea /.test(foldRo(l.title).trim())) continue;
+    // Doar prima: titlul ordonanței respinse poate numi, la rândul lui, alte ordonanțe.
+    const [oug] = approvedOugs(l.title);
+    if (oug?.kind === 'respingere') out.set(oug.slug, { slug: l.slug, cite: `Legea nr. ${l.number}/${l.year}`, from: l.in_force_from ?? null });
+  }
+  return out;
+}
+
 // ─── Actele numite într-un text ─────────────────────────────────────────────────────────────────────────────────
 
 const ACT_KINDS = [

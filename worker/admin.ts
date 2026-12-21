@@ -1,12 +1,15 @@
 // Panoul rapoartelor (/admin/rapoarte): rutele /api/admin/*, după requireAdmin din access.ts.
 //
+// GET  /api/admin/searches             căutările fără niciun rezultat din ultima lună (search.ts)
 // GET  /api/admin/act-reports          rapoartele despre acte (act-report.ts); POST /api/admin/act-reports/<id> le schimbă statusul
 // GET  /api/admin/reports              lista, cele mai noi primele; filtre: status, bill, from, to (zile AAAA-LL-ZZ, ora UTC),
 //                                      cursor (din răspunsul anterior); plus numărul de rapoarte pe fiecare status
 // GET  /api/admin/reports/<id>         un raport, cu textul întreg, verificarea automată și nota
-// POST /api/admin/reports/<id>         { status, note, from }: schimbă statusul și nota; `from` e statusul văzut în pagină,
-//                                      ca o schimbare făcută între timp (de exemplu de scripts/straja-reports.mjs) să nu fie
-//                                      suprascrisă pe nevăzute (409)
+// POST /api/admin/reports/<id>         { status, note, from, notify, answer }: schimbă statusul și nota; `from` e statusul
+//                                      văzut în pagină, ca o schimbare făcută între timp (de exemplu de
+//                                      scripts/straja-reports.mjs) să nu fie suprascrisă pe nevăzute (409). Cu `notify`, un
+//                                      raport închis îi trimite cititorului rezultatul, cu explicația din `answer`; `mail`
+//                                      din răspuns spune dacă a plecat (sent, none, failed)
 //
 // Statusurile din D1 rămân cele folosite de scripts/straja-reports.mjs; panoul le arată în română:
 // new = nou (îl ia verificarea automată la următoarea rulare), review = în lucru (așteaptă un om), fixed = rezolvat,
@@ -14,8 +17,11 @@
 // Adresa de e-mail a cititorului nu iese din Worker: panoul vede doar dacă există.
 
 import { json, readSiteJson } from './http';
+import { decisionEmail } from '../email/report-result.mjs';
 import type { AdminUser } from './access';
 import { listActReports, updateActReport } from './act-report';
+import { sendResult } from './report';
+import { listEmptySearches } from './search';
 
 const STATUSES = ['new', 'review', 'fixed', 'rejected', 'spam'] as const;
 type Status = (typeof STATUSES)[number];
@@ -30,6 +36,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const PAGE = 50;
 const MAX_NOTE = 500;
+const MAX_ANSWER = 1000;
 const EXCERPT = 220;
 
 interface ReportRow {
@@ -159,19 +166,22 @@ function cleanNote(raw: string) {
 }
 
 async function update(request: Request, env: Env, url: URL, id: string, user: AdminUser) {
-  const data = await readSiteJson(request, url, 4000);
+  const data = await readSiteJson(request, url, 8000);
   if (data instanceof Response) return data;
-  const { status, from, note } = data;
+  const { status, from, note, answer } = data;
   if (typeof status !== 'string' || !SETTABLE.has(status as Status)) return json({ error: 'status' }, 400);
   if (typeof from !== 'string' || !STATUSES.includes(from as Status)) return json({ error: 'from' }, 400);
   if (note !== undefined && note !== null && typeof note !== 'string') return json({ error: 'note' }, 400);
   const text = typeof note === 'string' ? cleanNote(note) : '';
   if (text.length > MAX_NOTE) return json({ error: 'note_length' }, 400);
+  if (answer !== undefined && typeof answer !== 'string') return json({ error: 'answer' }, 400);
+  const why = cleanNote(answer ?? '');
+  if (why.length > MAX_ANSWER) return json({ error: 'answer_length' }, 400);
 
   const now = new Date().toISOString();
-  // Înapoi la „nou”, raportul intră din nou în verificarea automată; reviewed_at gol îl ține și departe de ștergerea
-  // rapoartelor verificate de peste 90 de zile (scripts/straja-reports.mjs).
-  const reviewed = status === 'new' ? null : now;
+  // reviewed_at e ziua deciziei, de la care curg cele 90 de zile până la ștergere (scripts/straja-reports.mjs). Un raport
+  // deschis, nou sau „în lucru”, nu are încă una, deci nu se șterge nedecis.
+  const reviewed = status === 'new' || status === 'review' ? null : now;
   const res = await env.DB.prepare(
     'UPDATE reports SET status = ?, reviewed_at = CASE WHEN ? IS NULL THEN NULL WHEN status = ? THEN reviewed_at ELSE ? END, admin_note = ?, admin_at = ?, admin_by = ? WHERE id = ? AND status = ?',
   )
@@ -181,7 +191,13 @@ async function update(request: Request, env: Env, url: URL, id: string, user: Ad
     const exists = await env.DB.prepare('SELECT status FROM reports WHERE id = ?').bind(id).first<{ status: Status }>();
     return exists ? json({ error: 'conflict', status: exists.status }, 409) : json({ error: 'not_found' }, 404);
   }
-  return get(env, id);
+  const row = await env.DB.prepare(`SELECT ${COLUMNS} FROM reports WHERE id = ?`).bind(id).first<ReportRow>();
+  if (!row) return json({ error: 'not_found' }, 404);
+  if (data.notify !== true || (row.status !== 'fixed' && row.status !== 'rejected')) return json({ report: detail(row) });
+  const mail = await sendResult(env, id, decisionEmail(row.bill_id, { status: row.status, name: row.name ?? '', why }));
+  // Adresa s-a șters și notified_at s-a scris: raportul din răspuns e cel de după trimitere.
+  const after = await env.DB.prepare(`SELECT ${COLUMNS} FROM reports WHERE id = ?`).bind(id).first<ReportRow>();
+  return json({ report: detail(after ?? row), mail });
 }
 
 export async function handleAdmin(request: Request, env: Env, url: URL, user: AdminUser): Promise<Response> {
@@ -196,6 +212,7 @@ export async function handleAdmin(request: Request, env: Env, url: URL, user: Ad
     if (request.method === 'POST') return update(request, env, url, m[1], user);
     return new Response(null, { status: 405, headers: { allow: 'GET, POST' } });
   }
+  if (path === '/api/admin/searches' && request.method === 'GET') return listEmptySearches(env);
   if (path === '/api/admin/act-reports' && request.method === 'GET') return listActReports(env, url);
   const am = path.match(/^\/api\/admin\/act-reports\/([0-9a-f-]{36})$/);
   if (am && request.method === 'POST') return updateActReport(request, env, url, am[1], user.email);

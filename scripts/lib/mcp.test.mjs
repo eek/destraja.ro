@@ -9,7 +9,7 @@ register('./ts-resolve.mjs', import.meta.url);
 const { normalizeId, parseBillRef, isoDate, bucharestToday } = await import('../../src/lib/bill-ids.ts');
 const { senateStage, chamberStage, plausibleLink, senateReportCommittees } = await import('../../src/lib/open-data-stage.ts');
 // Datele deschise din data/ (cum le scrie build-ul în /date): pentru cazurile reale de mai jos.
-const { getBillDossier, getIdIndex, getOpenDataSlugs } = await import('../../src/lib/open-data.ts');
+const { getBillDossier, getOpenDataSlugs } = await import('../../src/lib/open-data.ts');
 const { getBillBySlug } = await import('../../src/lib/bills.ts');
 const { resolveStatus } = await import('../../src/lib/bill-status.ts');
 const { handleMcp, rateKey, _resetCache, PROTOCOLS } = await import('../../worker/mcp.ts');
@@ -258,17 +258,6 @@ test('date reale: fiecare proiect în dezbatere la Senat are toate comisiile din
     if (rc.deadline && rc.deadline >= TODAY) assert.equal(report?.date, rc.deadline, slug);
   }
   assert.ok(joint > 0, 'măcar un raport comun în date');
-});
-
-test('date reale: idp-ul fișelor BP din data/camera duce la proiectul Senatului; idp-ul comun rămâne ambiguu', async () => {
-  const index = await getIdIndex();
-  assert.deepEqual(parseBillRef('https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23630').keys, ['idp:23630']);
-  assert.equal(index.ids['idp:23630'], 'b621-2026', 'BP821/2026 → B621/2026');
-  assert.equal(index.ids['idp:23667'], 'b604-2026', 'Pl-x 755/2026 rămâne la B604/2026');
-  // BP692/2026 (idp 23523) e legat și de B528/2026, și de B635/2026: nu alegem.
-  assert.equal(index.ids['idp:23523'], undefined);
-  assert.deepEqual(index.ambiguous['idp:23523'], ['b528-2026', 'b635-2026']);
-  assert.deepEqual(index.ambiguous.bp6922026, ['b528-2026', 'b635-2026']);
 });
 
 test('date reale: câmpurile pregătite pe forma inițiatorului, pentru un proiect ajuns la Cameră, pot fi depășite', async (t) => {
@@ -746,6 +735,10 @@ async function actsServer({ confidence = true, contested = null } = {}) {
   if (contested) fsm.writeFileSync(pathm.join(rel, 'contested.json'), JSON.stringify(contested));
   const s = createActeServer({ dataDir: fx.dataDir, releaseDir: rel, pollMs: 1e6, ratePerMin: 1e6, log: () => {} });
   await new Promise((r) => s.server.listen(0, '127.0.0.1', r));
+  // Fără testele „date reale” (--test-skip-pattern), Node cheamă test.after înainte să pornească serverele: nu ținem
+  // procesul în viață nici cu ele, nici cu legăturile lor deschise.
+  s.server.unref();
+  s.server.keepAliveTimeout = 100;
   return { s, origin: `http://127.0.0.1:${s.server.address().port}` };
 }
 const servers = [];

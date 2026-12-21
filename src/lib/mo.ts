@@ -105,7 +105,8 @@ export interface MoStats {
   /** „tabel”: tabelul întreg al actelor (din 1990); „zile”: listele pe zile (din 2003). */
   mode?: 'tabel' | 'zile';
   table?: {
-    generatedAt: string | null;
+    /** Ultima zi de Monitor din biblioteca /acte. */
+    dataDate: string | null;
     rows: number;
     buletinOficial: number;
     before1990: number;
@@ -114,7 +115,6 @@ export interface MoStats {
     partNull: number;
     undatedWithYear: number;
     undatedNoYear: number;
-    fromDayListsOnly: number;
   } | null;
   from: string;
   to: string;
@@ -182,6 +182,5 @@ export async function getMoPre1990(): Promise<MoPre1990 | null> {
   return readJson<MoPre1990>('pre1990.json');
 }
 
-/** Pagina actului în Portalul Legislativ. */
-// TODO: când paginile de acte de pe destraja.ro/acte se lansează, legăturile spre actele vechi trec acolo (/acte/p/<id>).
-export const portalUrl = (id: number) => `https://legislatie.just.ro/Public/DetaliiDocument/${id}`;
+/** Pagina actului în biblioteca noastră, după id-ul din Portalul Legislativ (serverul de acte duce la adresa lui). */
+export const actUrl = (id: number) => `/acte/p/${id}`;

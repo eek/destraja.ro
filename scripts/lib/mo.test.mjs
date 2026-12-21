@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { actKey, aggregate, categoryOf, dayStatus, decreeIndex, lawIndex, lawOfSheet, matchBills, ordinanceAction } from './mo.mjs';
+import { actKey, actOfExport, aggregate, categoryOf, dayStatus, decreeIndex, lawIndex, lawOfSheet, matchBills, ordinanceAction } from './mo.mjs';
 
 const act = (over = {}) => ({
   portalId: 1,
@@ -200,4 +200,21 @@ test('republicările: același număr de lege, publicat din nou, nu se mai numă
   assert.equal(s.laws.find((l) => l.year === 2024).enteredInForce, 1);
   // Fără original în index, republicarea nu e luată drept publicarea legii.
   assert.equal(lawIndex([republished]).size, 0);
+});
+
+test('rândurile exportului bibliotecii /acte: numărul cu punct, decretul de promulgare din adresă, felul lămurit de bibliotecă', () => {
+  // Legea nr. 230/2026: proiectul PL-x 506/2026 spunea „Data publicării nu apare încă la noi”, deși biblioteca o avea.
+  const row = {
+    id: 1, slug: 'lege-230-2026', kind: 'lege', type: 'LEGE', type_label: 'LEGE', number: '230', year: 2026, act_date: '2026-12-16', title: 'privind ceva',
+    issuers: ['Parlamentul'], mo: { part: 'I', number: 1032, bis: false, date: '2026-12-17' }, in_force_from: '2026-12-20', has_text: true, promulgation_decree: 'decret-1010-2026',
+  };
+  const a = actOfExport(row);
+  assert.equal(a.number, 230);
+  assert.equal(a.links.promulgationDecree, '1010/2026');
+  const { matched } = matchBills([{ slug: 'plx-506-2026', chamber: 'camera', law: { law: '230/2026', decree: '1010/2026' } }], lawIndex([a]));
+  assert.equal(matched['plx-506-2026'].mo.date, '2026-12-17');
+  assert.equal(matched['plx-506-2026'].verifiedBy, 'decret');
+  assert.equal(actOfExport({ ...row, kind: 'ordin', number: '1.391', promulgation_decree: null }).number, 1391);
+  // „ORDONANTA” fără „de urgență” în tip: biblioteca știe din desemnare că e OUG.
+  assert.equal(categoryOf(actOfExport({ ...row, kind: 'oug', type: 'ORDONANTA' })), 'oug');
 });

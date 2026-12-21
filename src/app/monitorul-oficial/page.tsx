@@ -50,7 +50,7 @@ const PANEL_TITLE: Record<MoCategory, string> = {
   altele: 'Alte acte',
 };
 const CATS: MoCategory[] = ['ordin', 'decret', 'decizie', 'hg', 'altele', 'lege', 'oug', 'og', 'ord'];
-/** Partea legilor cu titlu în index de la care calculăm procentul celor despre ordonanțe (titlurile vin din listele pe zile). */
+/** Partea legilor cu titlu în index de la care calculăm procentul celor despre ordonanțe. */
 const TITLED_MIN = 0.8;
 /** Partea minimă din seria ordonanțelor de urgență a anului găsită în index ca s-o arătăm (sub ea, indexul le
  * amestecă cu cele simple sub „ordonanță” și bara ar spune prea puțin). */
@@ -231,7 +231,7 @@ export default async function MonitorulOficialPage() {
                 {i < ACT_EXAMPLES.length - 2 ? ', ' : i === ACT_EXAMPLES.length - 2 ? ' sau ' : '. '}
               </Fragment>
             ))}
-            Circa 258.000 de acte, după Portalul Legislativ al Ministerului Justiției; textul oficial rămâne cel din Monitorul Oficial.{' '}
+            {stats.table ? `${ro(stats.table.rows)} de acte` : 'Actele din Monitorul Oficial'}, după Portalul Legislativ al Ministerului Justiției; textul oficial rămâne cel din Monitorul Oficial.{' '}
             <a href="/acte" className="font-medium text-link underline decoration-1 underline-offset-4 hover:decoration-2">
               Toate actele, codurile și cele publicate recent
             </a>
@@ -608,10 +608,13 @@ export default async function MonitorulOficialPage() {
           <ul className="mt-6 grid max-w-[72ch] gap-3 text-[15px] leading-7 text-body">
             {table && info && (
               <li>
-                <strong className="font-semibold text-ink">De unde avem actele.</strong> Din tabelul tuturor actelor din portal, cerute după numărul lor
-                din portal și completate cu setul public romanian-law-data ({ro(info.rows)} de rânduri, la {formatDateRo(info.generatedAt ?? stats.to)}), plus
-                listele pe zile ale portalului, de unde vin titlurile și decretele de promulgare. Actele fără numele publicației ({ro(info.partNull)}, aproape
-                toate din romanian-law-data) le numărăm în Partea I. Nu intră: {ro(info.unpublished)} de acte marcate „nepublicat” și{' '}
+                <strong className="font-semibold text-ink">De unde avem actele.</strong> Din{' '}
+                <a href="/acte" className={linkCls}>
+                  biblioteca noastră de acte
+                </a>
+                , aceeași pe care o deschid paginile lor: {ro(info.rows)} de acte din portal, completate cu setul public romanian-law-data, cu date până pe{' '}
+                {formatDateRo(info.dataDate ?? stats.to)}. Actele fără numele publicației ({ro(info.partNull)}, aproape toate din romanian-law-data) le
+                numărăm în Partea I. Nu intră: {ro(info.unpublished)} de acte marcate „nepublicat” și{' '}
                 {ro(pre1990?.totals.acts ?? info.buletinOficial + info.before1990)} de acte de dinainte de 1990 (Buletinul Oficial și altele), care nu sunt pe zid
                 {pre1990 ? (
                   <>
@@ -656,9 +659,8 @@ export default async function MonitorulOficialPage() {
             )}
             <li>
               <strong className="font-semibold text-ink">Legile și ordonanțele.</strong> „Aprobă” sau „respinge” o ordonanță se citește din titlul legii.
-              Titlurile vin doar din listele pe zile, așa că procentul se calculează pe legile cu titlu, în anii în care acestea sunt cel puțin 80% din
-              legi. Actele din romanian-law-data spun doar „ordonanță”, fără „de urgență”: ordonanțele de urgență ale unui an apar separat doar când
-              indexul are cel puțin trei sferturi din seria lor; în ceilalți ani sunt hașurate. Numerotarea: cel mai mare număr din an; găsite: câte numere diferite din acel an apar în index.
+              Procentul se calculează pe legile cu titlu, în anii în care acestea sunt cel puțin 80% din legi. Ordonanțele de urgență ale unui an apar
+              separat doar când indexul are cel puțin trei sferturi din seria lor; în ceilalți ani sunt hașurate. Numerotarea: cel mai mare număr din an; găsite: câte numere diferite din acel an apar în index.
             </li>
             <li>
               <strong className="font-semibold text-ink">Intrarea în vigoare.</strong> Data din index („Data intrării în vigoare”), nu citită din textul

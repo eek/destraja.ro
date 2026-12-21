@@ -1,5 +1,5 @@
-// Monitorul Oficial, Partea I, din indexul Portalului Legislativ (legislatie.just.ro), citit de ~/work/monitorul-oficial
-// (samples/<zi>/partea-i.json și summary.json). Funcții pure pentru scripts/straja-mo.mjs: tipul fiecărui act, numărarea
+// Monitorul Oficial, Partea I, din indexul Portalului Legislativ (legislatie.just.ro), prin exportul bibliotecii
+// destraja.ro/acte (scripts/lib/acte-export.mjs). Funcții pure pentru scripts/straja-mo.mjs: tipul fiecărui act, numărarea
 // fără dubluri, acoperirea pe ani, agregatele pentru /monitorul-oficial și legătura dintre proiectele noastre și legi.
 //
 // Ce numărăm: actele din indexul portalului publicate în Partea I, fără notele de presă ale ÎCCJ trecute la „nr. 0” (nu
@@ -21,6 +21,31 @@ export const CATEGORIES = [
   ['altele', 'Altele (norme, regulamente, rectificări…)'],
 ];
 
+/** Un rând din exportul bibliotecii /acte, în forma folosită aici. */
+export function actOfExport(r) {
+  const raw = r.number == null ? null : String(r.number);
+  const n = raw?.replace(/\./g, '');
+  const decree = String(r.promulgation_decree ?? '').match(/^decret-(\d+)-(\d{4})$/);
+  return {
+    portalId: r.id,
+    slug: r.slug,
+    kind: r.kind,
+    type: r.type,
+    typeLabel: r.type_label,
+    title: r.title,
+    number: n && /^\d+$/.test(n) ? Number(n) : null,
+    numberRaw: raw,
+    year: r.year,
+    actDate: r.act_date,
+    mo: r.mo,
+    notInGazette: r.mo?.number === 0,
+    issuers: r.issuers ?? [],
+    inForceFrom: r.in_force_from,
+    hasText: r.has_text,
+    links: decree ? { promulgationDecree: `${decree[1]}/${decree[2]}` } : {},
+  };
+}
+
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /**
@@ -29,6 +54,8 @@ const plain = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').to
  */
 export const IMPORTED = 'scriptogre-2026-11-23';
 export function categoryOf(act) {
+  // Actele din exportul bibliotecii au felul deja lămurit (OUG sau OG după desemnare, HG după emitent).
+  if (act.kind) return { lege: 'lege', oug: 'oug', og: 'og', hg: 'hg', decret: 'decret', ordin: 'ordin' }[act.kind] ?? (/^decizie/.test(act.kind) ? 'decizie' : 'altele');
   const t = String(act.type ?? '').toUpperCase();
   if (t === 'LEGE') return 'lege';
   if (t === 'OUG' || t === 'ORD DE URGENTA') return 'oug';

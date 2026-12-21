@@ -27,7 +27,7 @@ test('analiză completă: titlul, numărul, nivelul și scorul, după trei model
 test('PL-x 9/2022, evaluat doar de ChatGPT: mesajul nu spune trei modele', () => {
   assert.match(shareMessage({ ...full, risk: { level: 'red', score: 8, models: 1 } }, TODAY).text, /8\/10, după analiza unui singur model AI\./);
   assert.match(shareMessage({ ...full, risk: { level: 'red', score: 8, models: 2 } }, TODAY).text, /după analiza a două modele AI\./);
-  assert.match(shareMessage({ ...full, risk: { level: 'red', score: 8, models: 1 }, stale: true }, TODAY).text, /\. Analiza AI se reface după/);
+  assert.match(shareMessage({ ...full, risk: { level: 'red', score: 8, models: 1 }, stale: true }, TODAY).text, /\. Analiza AI e de dinaintea ultimelor schimbări/);
 });
 
 test('fără analiză: titlul, numărul și stadiul, fără niciun scor', () => {
@@ -59,11 +59,11 @@ test('consultare deschisă: data de final, socotită în ziua trimiterii', () =>
   assert.match(shareMessage({ ...input, consultationEnd: '2027-01-08' }, TODAY).text, /până pe 8 ianuarie 2027\./);
 });
 
-test('analiză de refăcut: fără nivel și fără scor, cu nota că se reface', () => {
+test('analiză depășită: fără nivel și fără scor, cu nota că e de dinaintea schimbărilor', () => {
   const m = shareMessage({ ...full, stale: true }, TODAY);
   assert.equal(
     m.text,
-    'Vânătoare tot anul la ciori și grauri (PL-x 17/2026). Analiza celor trei modele AI se reface după schimbări recente. Vezi ce schimbă și cum trimiți o opinie:',
+    'Vânătoare tot anul la ciori și grauri (PL-x 17/2026). Analiza celor trei modele AI e de dinaintea ultimelor schimbări. Vezi ce schimbă și cum trimiți o opinie:',
   );
   assert.doesNotMatch(m.text, /risc|7\/10/);
 });

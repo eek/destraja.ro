@@ -10,7 +10,7 @@ type Option = { kind: 'person'; person: Person } | { kind: 'search' };
 
 /**
  * Câmpul de căutare, pe prima pagină (`hero`) și pe /cauta (`page`). Cât scrii, apar parlamentarii al căror nume se
- * potrivește (lista vine o singură dată, la primul focus); Enter caută în proiecte, pe /cauta. Tiparul e combobox-ul
+ * potrivește (lista vine o singură dată, la primul focus); Enter caută în toate, pe /cauta. Tiparul e combobox-ul
  * ARIA: săgețile aleg, Enter deschide, Esc închide lista.
  */
 export default function SearchBox({ variant = 'hero', initial = '', onSearch }: { variant?: 'hero' | 'page'; initial?: string; onSearch?: (q: string) => void }) {
@@ -163,7 +163,7 @@ export default function SearchBox({ variant = 'hero', initial = '', onSearch }: 
               <>
                 <Search className="h-[18px] w-[18px] shrink-0 text-muted" aria-hidden />
                 <span className="min-w-0 flex-1 truncate text-ink">
-                  Caută <span className="font-semibold">„{text}”</span> în proiecte
+                  Caută <span className="font-semibold">„{text}”</span> în proiecte, legi și presă
                 </span>
                 <CornerDownLeft className="hidden h-4 w-4 shrink-0 text-faint sm:block" aria-hidden />
               </>

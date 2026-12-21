@@ -260,15 +260,16 @@ test('date reale: fiecare proiect în dezbatere la Senat are toate comisiile din
   assert.ok(joint > 0, 'măcar un raport comun în date');
 });
 
-test('date reale: idp-ul fișelor BP din data/camera duce la proiectul Senatului; idp-ul comun rămâne ambiguu', async () => {
+test('date reale: idp-ul fișelor BP din data/camera duce la proiectul Senatului; numărul comun rămâne ambiguu', async () => {
   const index = await getIdIndex();
   assert.deepEqual(parseBillRef('https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23630').keys, ['idp:23630']);
   assert.equal(index.ids['idp:23630'], 'b621-2026', 'BP821/2026 → B621/2026');
   assert.equal(index.ids['idp:23667'], 'b604-2026', 'Pl-x 755/2026 rămâne la B604/2026');
-  // BP692/2026 (idp 23523) e legat și de B528/2026, și de B635/2026: nu alegem.
-  assert.equal(index.ids['idp:23523'], undefined);
-  assert.deepEqual(index.ambiguous['idp:23523'], ['b528-2026', 'b635-2026']);
-  assert.deepEqual(index.ambiguous.bp6922026, ['b528-2026', 'b635-2026']);
+  // B635/2026 a fost o vreme legat greșit de fișa lui B528/2026 (BP692/2026): acum fișa e a unuia singur.
+  assert.equal(index.ids['idp:23523'], 'b528-2026');
+  // Fișele de pe cdep.ro ale lui PL-x 34 și PL-x 35/2026 scriu același număr de la Senat: nu alegem.
+  assert.equal(index.ids.l5882025, undefined);
+  assert.deepEqual(index.ambiguous.l5882025, ['plx-34-2026', 'plx-35-2026']);
 });
 
 test('date reale: câmpurile pregătite pe forma inițiatorului, pentru un proiect ajuns la Cameră, pot fi depășite', async (t) => {

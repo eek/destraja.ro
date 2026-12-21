@@ -150,12 +150,8 @@ fs.mkdirSync(DIR, { recursive: true });
 fs.mkdirSync(SHEETS, { recursive: true });
 fs.mkdirSync(HTML_CACHE, { recursive: true });
 
-// Proiectele noastre de la Senat, după numărul L sau B: au deja pagina lor, aici le marcăm doar cu `senat`.
-const ours = new Map();
-for (const b of JSON.parse(fs.readFileSync(path.join(DATA, 'senat-bills.json'), 'utf8'))) {
-  if (b.senatNr) ours.set(b.senatNr, b.slug);
-  ours.set(b.id, b.slug);
-}
+// Proiectele noastre de la Senat au deja pagina lor; aici le marcăm doar cu `senat` (lib/senat-link.mjs).
+const ours = senatIndex(JSON.parse(fs.readFileSync(path.join(DATA, 'senat-bills.json'), 'utf8')));
 
 const yearFile = (y) => path.join(DIR, `${y}.json`);
 const sheetFile = (slug) => path.join(SHEETS, `${slug}.json`);
@@ -174,11 +170,7 @@ try {
     if (!rows.length) throw new Error(`lista Camerei pe ${year} n-are niciun rând; formatul s-a schimbat?`);
     const before = new Map((previous?.proiecte ?? []).map((p) => [p.slug, p]));
     const proiecte = rows
-      .map((r) => {
-        const slug = slugOf(r);
-        const old = before.get(slug);
-        return { slug, idp: r.idp, numar: r.numar, tip: r.tip, inregistrat: r.data, titlu: r.titlu, stadiu: r.stadiu, stadiuData: r.stadiuData, url: sheetUrl(r.idp), ...(old?.senat && { senat: old.senat }) };
-      })
+      .map((r) => ({ slug: slugOf(r), idp: r.idp, numar: r.numar, tip: r.tip, inregistrat: r.data, titlu: r.titlu, stadiu: r.stadiu, stadiuData: r.stadiuData, url: sheetUrl(r.idp) }))
       // Și cele cu fișa deja citită: la schimbarea anului, proiectele anului trecut își păstrează paginile.
       .filter((p) => AT_CHAMBER.test(p.stadiu) || before.has(p.slug) || fs.existsSync(sheetFile(p.slug)));
     writeJson(yearFile(year), { an: year, cititLa: new Date().toISOString(), randuri: rows.length, proiecte });
@@ -199,10 +191,12 @@ const ROW_KEYS = ['numar', 'tip', 'inregistrat', 'titlu', 'url'];
 const changed = (p, sheet) => sheet.stadiu !== p.stadiu || sheet.stadiuData !== p.stadiuData;
 for (const p of all) {
   const sheet = readJson(sheetFile(p.slug));
-  if (!sheet) continue;
-  if (sheet.senat) p.senat = sheet.senat;
-  if (changed(p, sheet) || ROW_KEYS.every((k) => sheet[k] === p[k])) continue;
-  writeJson(sheetFile(p.slug), { ...sheet, ...Object.fromEntries(ROW_KEYS.map((k) => [k, p[k]])) });
+  if (!sheet?.fisa) continue;
+  const { senat, cititLa, fisa: stored, ...row } = sheet;
+  const fisa = linkSheet(p, stored, ours);
+  const news = changed(p, sheet) ? {} : Object.fromEntries(ROW_KEYS.map((k) => [k, p[k]]));
+  if (senat === p.senat && fisa === stored && Object.keys(news).every((k) => row[k] === news[k])) continue;
+  writeJson(sheetFile(p.slug), { ...row, ...news, ...(p.senat && { senat: p.senat }), cititLa, fisa });
 }
 
 // Ordinea: cele cerute cu --intai, apoi cele pe ordinea de zi, cu raport, celelalte aflate la Cameră și abia apoi cele
@@ -242,15 +236,20 @@ const committees = readJson(committeesFile) ?? {};
 let read = 0;
 let fromVm = 0;
 
-/** O fișă citită (de noi sau de VM): HTML-ul în .cache, fișa în data/cdep/proiecte, ca la anul curent. */
+/** O fișă citită (de noi sau de VM), dacă e întreagă: HTML-ul în .cache, fișa în data/cdep/proiecte, ca la anul curent. */
 function save(p, html, cititLa) {
+  left.delete(p.slug);
+  const parsed = parseSheet(html);
+  // O pagină de eroare sau tăiată nu ia locul fișei bune; o cerem din nou la rularea următoare.
+  const problem = chamberSheetProblem(parsed, readJson(sheetFile(p.slug))?.fisa);
+  if (problem) {
+    log(`✗ ${p.numar}: ${problem}; păstrez fișa de dinainte`);
+    return parsed;
+  }
   // Ca la anul curent: HTML-ul rămâne o vreme în .cache, ca straja-amendments să nu ceară fișa a doua oară.
   writeFileAtomic(path.join(HTML_CACHE, `${p.slug}.html`), html);
-  const fisa = parseSheet(html);
-  const senat = (fisa.numarSenat && ours.get(fisa.numarSenat)) || null;
-  if (senat) p.senat = senat;
+  const fisa = linkSheet(p, parsed, ours);
   writeJson(sheetFile(p.slug), { ...p, cititLa, fisa });
-  left.delete(p.slug);
   return fisa;
 }
 
@@ -351,10 +350,10 @@ if (!note) {
 }
 if (keepalive) clearInterval(keepalive);
 
-// `senat` aflat din fișe ajunge și în fișierele anilor, ca proiectul să nu apară de două ori pe site.
+// `senat` aflat (sau scos) după fișe ajunge și în fișierele anilor, ca proiectul să nu apară de două ori pe site.
 for (const y of years) {
   const saved = new Map(readJson(yearFile(y.an)).proiecte.map((p) => [p.slug, p]));
-  if (y.proiecte.some((p) => p.senat && !saved.get(p.slug)?.senat)) writeJson(yearFile(y.an), y);
+  if (y.proiecte.some((p) => p.senat !== saved.get(p.slug)?.senat)) writeJson(yearFile(y.an), y);
 }
 
 const missing = all.filter((p) => !fs.existsSync(sheetFile(p.slug))).length;

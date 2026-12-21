@@ -1,0 +1,80 @@
+// Legătura Senat–Cameră (senat-link.mjs), pe cazurile care au ajuns greșit pe site în toamna lui 2026.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chamberSheetProblem, linkSheet, otherSenatBill, sameBillTitle, senatIndex } from './senat-link.mjs';
+
+const bill = (id, senatNr, registered, officialTitle) => ({ id, slug: id.toLowerCase().replace('/', '-'), senatNr, officialTitle, timeline: [{ date: registered, action: `Înregistrat la Senat pentru dezbatere cu nr.${id.split('/')[0].toLowerCase()}` }] });
+const BILLS = senatIndex([
+  bill('B517/2026', 'L617/2026', '21-09-2026', 'Propunere legislativă pentru prorogarea unor termene prevăzute de Legea nr.226/2023 privind aplicarea unor tarife rutiere'),
+  bill('B527/2026', 'L626/2026', '23-09-2026', 'Propunere legislativă privind instituirea zilei de 26 septembrie ca Ziua Munților Carpați'),
+  bill('B528/2026', 'L627/2026', '23-09-2026', 'Propunere legislativă pentru completarea Legii nr.227/2015 privind Codul fiscal'),
+  bill('B542/2026', 'L637/2026', '30-09-2026', 'Propunere legislativă pentru modificarea și completarea Ordonanței de urgență a Guvernului nr.60/2019 privind reglementarea unor măsuri'),
+  bill('B549/2026', 'L646/2026', '07-10-2026', 'Propunere legislativă pentru modificarea și completarea Legii nr.360/2023 privind sistemul public de pensii'),
+  bill('B552/2026', 'B552/2026', '07-10-2026', 'Propunere legislativă pentru modificarea și completarea Legii învățământului preuniversitar nr.198/2023, în vederea acordării burselor'),
+  bill('B604/2026', 'L639/2026', '28-10-2026', 'Propunere legislativă pentru modificarea unor dispoziții din Legea nr.161/2003 privind unele măsuri pentru asigurarea transparenței'),
+  bill('B635/2026', 'B635/2026', '16-11-2026', 'Propunere legislativă pentru completarea Legii nr.227/2015 privind Codul fiscal'),
+]);
+const sheet = (numarSenat, ...steps) => ({ numarSenat, timeline: steps.map(([data, actiune]) => ({ camera: 'Senat', data, actiune })) });
+const link = (titlu, fisa, old) => {
+  const row = { titlu, ...(old && { senat: old }) };
+  return { fisa: linkSheet(row, fisa, BILLS), senat: row.senat };
+};
+
+test('Pl-x 182/2026: numărul e al lui B549/2026, dar legea e alta; legătura veche cade, iar anul numărului se corectează', () => {
+  const r = link(
+    'Propunere legislativă pentru modificarea și completarea Legii nr.26/2024 privind ordinul de protecție, cu modificările și completările ulterioare',
+    sheet('L646/2026', ['17.11.2025', 'înaintat la Senat'], ['09.03.2026', 'respinsa de catre Senat']),
+    'b549-2026',
+  );
+  assert.equal(r.senat, undefined);
+  assert.equal(r.fisa.numarSenat, 'L646/2025');
+  assert.equal(r.fisa.numarSenatFisa, 'L646/2026');
+});
+
+test('PL-x 50/2026: L639/30.12.2026, votat de Senat în februarie, e din 2025', () => {
+  const r = link('Proiect de Lege privind reglementarea datoriei publice aferente împrumutului acordat de Guvernul SUA', sheet('L639/30.12.2026', ['02.02.2026', 'adoptat de Senat']));
+  assert.equal(r.fisa.numarSenat, 'L639/30.12.2025');
+  assert.equal(r.senat, undefined);
+});
+
+test('un număr mic cu data greșită rămâne al anului scris (L22/03.12.2026, votat în martie)', () => {
+  const fisa = sheet('L22/03.12.2026', ['18.03.2026', 'adoptat de Senat']);
+  assert.equal(link('Proiect de Lege pentru altceva', fisa).fisa, fisa);
+});
+
+test('numărul și titlul potrivite leagă proiectul, oricum ar fi scrise', () => {
+  // Fișa Pl-x 804/2026 scrie 07.09.2026 în loc de 07.12.2026: votul pare dinaintea înregistrării la Senat.
+  const a = link('Propunere legislativă pentru modificarea și completarea Ordonanței de urgență a Guvernului nr.60/2019 privind reglementarea unor măsuri', sheet('L637/2026', ['07.09.2026', 'respinsa de catre Senat']));
+  assert.equal(a.senat, 'b542-2026');
+  assert.equal(a.fisa.numarSenat, 'L637/2026');
+  // Numărul B, cu data înregistrării.
+  assert.equal(link('Propunere legislativă pentru modificarea și completarea Legii învățământului preuniversitar nr.198/2023, în vederea acordării burselor', sheet('B552/07.10.2026')).senat, 'b552-2026');
+  // Un titlu fără niciun act citat.
+  assert.equal(link('Proiect de Lege privind instituirea zilei de 26 septembrie ca ,,Ziua Munților Carpați"', sheet('L626/2026', ['23.11.2026', 'adoptat de Senat'])).senat, 'b527-2026');
+});
+
+test('două titluri: același prim act într-unul dintre ele; altă ordonanță înseamnă alt proiect', () => {
+  const oug = (n) => `Proiect de Lege privind aprobarea Ordonanței de urgență a Guvernului nr.${n}/2025 pentru prorogarea unor termene`;
+  assert.equal(sameBillTitle(oug(74), oug(76)), false);
+  assert.equal(sameBillTitle(oug(74), oug(74)), true);
+  assert.equal(
+    sameBillTitle('pentru abrogarea art.LIX din Legea nr.141/2025 și modificarea art.208 din Legea nr.198/2023', 'pentru modificarea art.208 din Legea învățământului preuniversitar nr.198/2023'),
+    true,
+  );
+  assert.equal(sameBillTitle('', ''), false);
+});
+
+test('B635/2026 nu ia fișa Pl-x 819/2026, care scrie numărul lui B528/2026', () => {
+  const fisa = sheet('L627/2026');
+  assert.equal(otherSenatBill(fisa, 'b635-2026', BILLS), 'b528-2026');
+  assert.equal(otherSenatBill(fisa, 'b528-2026', BILLS), null);
+  assert.equal(otherSenatBill(sheet(null), 'b635-2026', BILLS), null);
+});
+
+test('o pagină de eroare sau tăiată nu trece drept fișă', () => {
+  const steps = (n) => ({ timeline: Array.from({ length: n }, () => ({})) });
+  assert.match(chamberSheetProblem(steps(0), steps(12)), /niciun pas/);
+  assert.match(chamberSheetProblem(steps(3), steps(12)), /3 pași, față de 12/);
+  assert.equal(chamberSheetProblem(steps(11), steps(12)), null);
+  assert.equal(chamberSheetProblem(steps(2), undefined), null);
+});

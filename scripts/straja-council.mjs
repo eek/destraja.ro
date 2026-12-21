@@ -17,6 +17,9 @@ import { FIRST_CHARS_METHOD, agyModelOf, nextHistory } from './lib/score-history
 import { GROUPS, commonGroups, correctionFacts, foreignForm, publishedDocuments, readAnswer } from './lib/council.mjs';
 import { sameBillTitle } from './lib/senat-link.mjs';
 import { BACKFILL_PER_DAY, OUG_FORM, OUG_MEMO, OUG_TEXT, newestFirst, ougBefore, ougBill, ougConsensus, ougPromptParts } from './lib/oug.mjs';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url, ['--camera', '--guvern', '--oug', '--versions', '--stale', '--senat', '--due', '--la-camera', '--new', '--backfill', '--force', '--recompare', '--refresh', '--prepare', '--status', '--extract-texts', '--wait-on-limit', '--max=', '--parallel=', '--tip='], 'un proiect (b660-2026, plx-585-2026, oug-53-2026)');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');

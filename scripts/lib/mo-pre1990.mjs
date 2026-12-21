@@ -1,4 +1,4 @@
-// Actele de dinainte de 1990 din tabelul Portalului Legislativ (nas-exports/acts.ndjson) → data/mo/pre1990.json, pentru
+// Actele de dinainte de 1990 din biblioteca de acte (exportul citit de straja-mo.mjs) → data/mo/pre1990.json, pentru
 // /monitorul-oficial/inainte-de-1990. Funcții pure, chemate de scripts/straja-mo.mjs; fără model, fără rețea.
 //
 // Ce intră: actele a căror dată (a Monitorului sau a Buletinului Oficial, altfel a actului) e dinainte de 1 ianuarie 1990.
@@ -195,12 +195,12 @@ function clip(s, n) {
 /**
  * Coduri de dinainte de 1990 aplicate până de curând, verificate de mână: data de sfârșit vine din legea care le-a
  * înlocuit, citită în textul ei din setul de date (Legea nr. 71/2011, Legea nr. 76/2012, Legea nr. 187/2012). Intră pe
- * pagină doar cele găsite în tabel.
+ * pagină doar cele găsite în bibliotecă, după id-ul din portal.
  */
 export const LONG_LIVED = [
   { id: 1, name: 'Codul civil', until: '2011-10-01', by: 'noul Cod civil, pus în aplicare prin Legea nr. 71/2011' },
   { id: 2, name: 'Codul de procedură civilă', until: '2013-02-15', by: 'noul Cod de procedură civilă (Legea nr. 76/2012)' },
-  { id: 38123, name: 'Codul comercial', until: '2011-10-01', by: 'abrogat prin Legea nr. 71/2011' },
+  { id: 29763, name: 'Codul comercial', until: '2011-10-01', by: 'abrogat prin Legea nr. 71/2011' },
   { id: 38070, name: 'Codul penal', until: '2014-02-01', by: 'noul Cod penal (Legea nr. 187/2012)' },
 ];
 
@@ -230,7 +230,7 @@ export function pre1990(acts, citari = null, { tableGeneratedAt = null } = {}) {
     const fromCitations = !fromTitle && subjects[a.portalId] ? clip(subjects[a.portalId], 170) : null;
     const iss = a.issuers?.[0] ? issuerName(a.issuers[0], a._date) : null;
     return {
-      id: a.portalId,
+      slug: a.slug,
       date: a.actDate || a._date,
       designation: designation(a),
       subject: fromTitle ?? fromCitations,
@@ -302,7 +302,7 @@ export function pre1990(acts, citari = null, { tableGeneratedAt = null } = {}) {
       : null,
     longLived: LONG_LIVED.filter((l) => byId.has(l.id)).map((l) => {
       const a = byId.get(l.id);
-      return { id: l.id, name: l.name, date: a.actDate || a._date, until: l.until, by: l.by, issuer: issuerOf(a).name };
+      return { slug: a.slug, name: l.name, date: a.actDate || a._date, until: l.until, by: l.by, issuer: issuerOf(a).name };
     }),
   };
 }

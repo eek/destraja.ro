@@ -1,28 +1,33 @@
 #!/usr/bin/env node
-// Monitorul Oficial, Partea I → data/mo/stats.json (agregatele pentru /monitorul-oficial), data/mo/legi.json (publicarea
-// legilor în care s-au transformat proiectele noastre) și data/mo/pre1990.json. Sursa e exportul public al bibliotecii
-// destraja.ro/acte (scripts/lib/acte-export.mjs), aceleași acte pe care le deschid paginile /acte. Până pe 22 decembrie 2026
-// citea o copie făcută de mână pe 25 noiembrie, iar cifrele au stat pe loc o lună.
+// Monitorul Oficial, Partea I → data/mo/stats.json (agregatele pentru /monitorul-oficial), data/mo/pre1990.json (actele
+// de dinainte de 1990) și data/mo/legi.json (publicarea legilor în care s-au transformat proiectele noastre).
 //
-//   node scripts/straja-mo.mjs            # aduce exportul dacă s-a schimbat, scrie fișierele
-//   node scripts/straja-mo.mjs --offline  # doar cu exportul din .cache
+// Citește doar exportul bibliotecii de acte pe care îl aduce scripts/acte-links.mjs înaintea lui, în
+// .cache/acte-site-export.ndjson.gz; nu cere nimic din rețea. Exportul spune până în ce zi are Monitorul întreg
+// (data_date). Mai vechi de 3 zile lucrătoare: cifrele se scriu, dar pasul iese cu eroare, ca rularea să anunțe că
+// biblioteca a rămas în urmă (între 25 noiembrie și 21 decembrie 2026 pasul citea un tabel vechi și ieșea cu bine).
 //
-// Rulat zilnic de straja-daily.mjs. Fără export iese cu eroare și rămân fișierele de ieri; cu un export mai vechi de
-// STALE_DAYS scrie fișierele, dar iese tot cu eroare, ca raportul zilei să spună că biblioteca n-a mai fost actualizată.
+//   node scripts/straja-mo.mjs
+//
+// Rulat zilnic de straja-daily.mjs.
 
 import fs from 'node:fs';
 import path from 'node:path';
+import readline from 'node:readline';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { exportFile, readExport, refreshExport } from './lib/acte-export.mjs';
+import { guardArgs } from './lib/args.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
-import { actOfExport, addDays, aggregate, daysBetween, decreeIndex, lawIndex, lawOfSheet, matchBills } from './lib/mo.mjs';
+import { actOfExport, aggregate, decreeIndex, lawIndex, lawOfSheet, matchBills, workdaysSince } from './lib/mo.mjs';
 import { pre1990, pre1990Date } from './lib/mo-pre1990.mjs';
+
+guardArgs(import.meta.url);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'data', 'mo');
+const EXPORT_FILE = path.join(ROOT, '.cache', 'acte-site-export.ndjson.gz');
 const FROM = '1990-01-01';
-const STALE_DAYS = 10;
-const today = new Date().toISOString().slice(0, 10);
+const MAX_WORKDAYS_OLD = 3;
 
 const readJson = (f) => {
   try {
@@ -32,96 +37,82 @@ const readJson = (f) => {
   }
 };
 
-const fetched = await refreshExport(ROOT, { offline: process.argv.includes('--offline') });
-if (!fs.existsSync(exportFile(ROOT))) {
-  console.error(`[mo] exportul bibliotecii lipsește (${fetched}). Rămân fișierele de ieri.`);
+if (!fs.existsSync(EXPORT_FILE)) {
+  console.error('⚠️ mo: lipsește exportul bibliotecii de acte (.cache/acte-site-export.ndjson.gz); rămân cifrele de ieri');
   process.exit(1);
 }
 
-const table = { generation: null, dataDate: null, rows: 0, buletinOficial: 0, before1990: 0, parteaV: 0, unpublished: 0, partNull: 0, undatedWithYear: 0, undatedNoYear: 0, future: 0, consolidations: 0 };
-const byDate = new Map();
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' });
+let library = null;
+const dated = [];
 const undated = [];
-const preRows = [];
-for await (const row of readExport(ROOT)) {
-  if (row.kind === 'acte-site-export') {
-    table.generation = row.generation;
-    table.dataDate = row.data_date;
+const old = [];
+for await (const line of readline.createInterface({ input: fs.createReadStream(EXPORT_FILE).pipe(zlib.createGunzip()), crlfDelay: Infinity })) {
+  if (!line) continue;
+  const row = JSON.parse(line);
+  if (!library) {
+    if (row.kind !== 'acte-site-export' || !row.data_date) throw new Error('exportul bibliotecii nu are antetul așteptat');
+    library = { generation: row.generation, dataDate: row.data_date, acts: row.count, partNull: 0, unpublished: 0, undatedWithYear: 0, undatedNoYear: 0 };
     continue;
   }
-  table.rows++;
-  // O formă consolidată luată drept act, încă neverificată pe pagina ei: nu e o publicare.
-  if (row.flags?.includes('suspect_consolidation')) {
-    table.consolidations++;
-    continue;
-  }
-  const a = actOfExport(row);
+  // Forme consolidate încă neverificate, nu publicări.
+  if (row.flags.includes('suspect_consolidation')) continue;
+  const act = actOfExport(row);
   // Și actele semnate înainte de 1990, dar publicate după: pagina le numără separat.
-  if (pre1990Date(a) || (a.actDate && a.actDate < FROM)) preRows.push(a);
-  const part = a.mo?.part ?? null;
-  // Buletinul Oficial (înainte de 1990) și broșurile: în afara zidului, doar numărate în notă.
-  if (part === 'BO' || part === 'Broșură') table.buletinOficial++;
-  else if (part && part !== 'I') table.parteaV++;
+  if (pre1990Date(act) || (act.actDate && act.actDate < FROM)) old.push(act);
+  // Buletinul Oficial, broșurile și Partea a V-a nu intră în cifrele Părții I.
+  if (row.mo?.part && row.mo.part !== 'I') continue;
   // „GUVERNUL NEPUBLICAT”, „CONSILIUL DE STAT NEPUBLICAT”: acte care n-au apărut în Monitor.
-  else if (a.issuers.some((i) => /nepublicat/i.test(i))) table.unpublished++;
-  else {
-    if (a.mo && !part) table.partNull++;
-    const d = a.mo?.date;
-    if (d && d > today) table.future++;
-    else if (d && d < FROM) table.before1990++;
-    else if (d) byDate.set(d, [...(byDate.get(d) ?? []), a]);
-    else if (a.year) {
-      table.undatedWithYear++;
-      undated.push(a);
-    } else table.undatedNoYear++;
+  if (act.issuers.some((i) => /nepublicat/i.test(i))) {
+    library.unpublished++;
+    continue;
   }
+  const date = act.mo?.date;
+  if (date) {
+    if (date < FROM || date > today) continue;
+    if (!row.mo.part) library.partNull++;
+    dated.push(act);
+  } else if (act.year) {
+    if (act.year >= 1990) library.undatedWithYear++;
+    undated.push(act);
+  } else library.undatedNoYear++;
 }
-const to = [...byDate.keys()].sort().at(-1);
-if (!to) {
-  console.error('[mo] exportul bibliotecii nu are niciun act datat. Rămân fișierele de ieri.');
-  process.exit(1);
-}
-const days = [];
-for (let d = FROM; d <= to; d = addDays(d, 1)) days.push({ date: d, status: 'ok', acts: byDate.get(d) ?? [] });
-console.log(`[mo] biblioteca (${fetched}), ultima zi ${to}: ${JSON.stringify(table)}`);
+// După data_date, zilele pot fi pe jumătate în index: nu le numărăm.
+const to = library.dataDate;
+const stats = aggregate(dated, { from: FROM, to, undated });
 
 const generatedAt = new Date().toISOString();
 const source = {
   name: 'Portalul Legislativ (legislatie.just.ro), Ministerul Justiției',
   note: 'Indexul portalului, nu Monitorul Oficial însuși: actele apar cu întârziere și nu orice element al unui număr e indexat. Doar Monitorul Oficial tipărit e autentic.',
 };
-const stats = aggregate(days, { from: FROM, to, undated, quality: true });
-const statsText = JSON.stringify({ generatedAt, source, mode: 'tabel', table, ...stats }) + '\n';
-
-// Titlurile și citările vin din data/mo/pre1990-citari.json (scripts/mo-pre1990-citari.py, rulat de mână); fără el, pagina
-// are doar cifrele din tabel.
+// Cine citează actele vechi: data/mo/pre1990-citari.json (scripts/mo-pre1990-citari.py, rulat de mână).
 const citari = readJson(path.join(OUT, 'pre1990-citari.json'));
-const pre = pre1990(preRows, citari, { tableGeneratedAt: table.dataDate });
-const preText = JSON.stringify({ generatedAt, source: source.name, ...pre }) + '\n';
-console.log(`[mo] înainte de 1990: ${pre.totals.acts} acte (${pre.totals.withText} cu text), ${pre.cited?.top.length ?? 0} citate${citari ? '' : ' (lipsește pre1990-citari.json)'}`);
+const pre = { generatedAt, source: source.name, ...pre1990(old, citari, { tableGeneratedAt: library.dataDate }) };
 
 // Legăturile cu proiectele: fișele Camerei și, pentru Senat, fișa Camerei a proiectului legat.
 const bills = [];
-for (const [dir, chamber] of [[path.join('cdep', 'proiecte'), 'camera'], ['camera', 'senat']]) {
-  const abs = path.join(ROOT, 'data', dir);
-  for (const f of fs.existsSync(abs) ? fs.readdirSync(abs).filter((x) => x.endsWith('.json')) : []) {
-    const b = readJson(path.join(abs, f));
+for (const [dir, chamber] of [['cdep/proiecte', 'camera'], ['camera', 'senat']]) {
+  const from = path.join(ROOT, 'data', dir);
+  for (const f of fs.readdirSync(from).filter((x) => x.endsWith('.json'))) {
+    const b = readJson(path.join(from, f));
     if (b?.fisa) bills.push({ slug: b.slug, chamber, law: lawOfSheet(b.fisa, b.stadiu) });
   }
 }
-// Legile fără dată de publicare n-au Monitor de arătat: indexul legilor folosește doar actele datate.
-const allActs = days.flatMap((d) => d.acts);
-const covered = new Set(stats.coverage.filter((c) => (c.acts ?? 0) > 0).map((c) => c.year));
-const { matched, misses } = matchBills(bills, lawIndex(allActs), { coveredYear: (y) => covered.has(y), decrees: decreeIndex(allActs) });
+const { matched, misses } = matchBills(bills, lawIndex(dated), { decrees: decreeIndex(dated) });
 const withLaw = bills.filter((b) => b.law).length;
-const legiText = JSON.stringify({ generatedAt, source, samplesTo: to, billsWithLaw: withLaw, matchedCount: Object.keys(matched).length, bills: matched, misses }, null, 1) + '\n';
-// Fișierele din aceeași rulare, scrise abia după ce s-au calculat toate.
-writeFileAtomic(path.join(OUT, 'stats.json'), statsText);
-writeFileAtomic(path.join(OUT, 'legi.json'), legiText);
-writeFileAtomic(path.join(OUT, 'pre1990.json'), preText);
-console.log(`[mo] proiecte devenite lege: ${withLaw}; găsite în Monitor: ${Object.keys(matched).length}; nepotriviri: ${misses.length}`);
+const laws = { generatedAt, source, samplesTo: to, billsWithLaw: withLaw, matchedCount: Object.keys(matched).length, bills: matched, misses };
+
+// Fișierele aceleiași rulări, scrise abia după ce s-au calculat toate.
+writeFileAtomic(path.join(OUT, 'stats.json'), JSON.stringify({ generatedAt, source, library, ...stats }) + '\n');
+writeFileAtomic(path.join(OUT, 'legi.json'), JSON.stringify(laws, null, 1) + '\n');
+writeFileAtomic(path.join(OUT, 'pre1990.json'), JSON.stringify(pre) + '\n');
+
+console.log(`[mo] biblioteca, generația ${library.generation}, Monitorul întreg până pe ${library.dataDate}: ${JSON.stringify(library)}`);
+console.log(`[mo] ${stats.totals.acts} acte din Partea I, ${FROM} … ${to}; înainte de 1990: ${pre.totals.acts} (${pre.totals.withText} cu text)`);
+console.log(`[mo] proiecte devenite lege: ${withLaw}; găsite în Monitor: ${laws.matchedCount}; nepotriviri: ${misses.length}`);
 for (const m of misses) console.log(`[mo]   ${m.slug} ${m.law}: ${m.reason}`);
-const age = table.dataDate ? daysBetween(table.dataDate, today) : null;
-if (age == null || age > STALE_DAYS) {
-  console.error(`[mo] biblioteca de acte are date până pe ${table.dataDate ?? 'o zi necunoscută'} (${age ?? '?'} zile): trebuie o generație nouă.`);
-  process.exit(1);
+if (workdaysSince(library.dataDate, today) > MAX_WORKDAYS_OLD) {
+  console.error(`⚠️ mo: biblioteca de acte are Monitorul Oficial doar până pe ${library.dataDate}; cifrele și datele de publicare se opresc acolo`);
+  process.exitCode = 1;
 }

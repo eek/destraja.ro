@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Rapoartele cititorilor, la 10 minute (scripts/straja-reports-job.mjs). Instalare: scripts/install-daily.sh -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ro.destraja.reports</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__NODE__</string>
+    <string>__ROOT__/scripts/straja-reports-job.mjs</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__ROOT__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>__NODE_DIR__:__HOME__/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>LANG</key>
+    <string>ro_RO.UTF-8</string>
+  </dict>
+  <key>StartInterval</key>
+  <integer>600</integer>
+  <key>StandardOutPath</key>
+  <string>__ROOT__/ops/logs/launchd-reports.log</string>
+  <key>StandardErrorPath</key>
+  <string>__ROOT__/ops/logs/launchd-reports.log</string>
+</dict>
+</plist>

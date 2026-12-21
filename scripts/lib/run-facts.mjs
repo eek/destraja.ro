@@ -13,6 +13,7 @@
 //     numbers: { newBills?, emails? },
 //     todo: [{ key?, title, detail?, href?, cta?, lines?: [{ label, href?, text, note? }] }],   href doar spre destraja.ro
 //     issues: [{ title, why?, next? }],
+//     queues?: [{ step, done, left }],       pașii cu o coadă: cât au făcut azi și cât a rămas
 //     timeline: { lanes: [eticheta…], segs: [[culoar, de la, până la]…], sleeps: [[de la, până la]…],
 //                 waits: [[de la, până la]…], longest: [{ name, s, slept }] },
 //     minor: [text…] }
@@ -62,6 +63,7 @@ export function runRecorder({ start = Date.now() } = {}) {
   const todo = [];
   const issues = [];
   const minor = [];
+  const queues = [];
   const numbers = {};
   const state = { published: undefined, publishedAt: undefined, paused: false };
 
@@ -96,6 +98,10 @@ export function runRecorder({ start = Date.now() } = {}) {
     minor(text) {
       minor.push(text);
     },
+    /** Coada unui pas, după el (stepQueue). */
+    queue(step, { done, left }) {
+      queues.push({ step, done, left });
+    },
     published(ok, at = Date.now()) {
       state.published = ok;
       if (ok) state.publishedAt = at;
@@ -118,7 +124,8 @@ export function runRecorder({ start = Date.now() } = {}) {
           sleeps: sleeps.map(([a, b]) => [sec(a), sec(b)]),
           waits: waits.map(([a, b]) => [sec(a), sec(b)]),
         }),
-        minor,
+        minor: end && queueLine(queues) ? [...minor, queueLine(queues)] : minor,
+        ...(queues.length && { queues }),
       };
       if (end) {
         facts.end = new Date(end).toISOString();
@@ -166,6 +173,65 @@ function mergeSpans(spans, gap = 120) {
     else out.push([a, b]);
   }
   return out;
+}
+
+// --- cozile pașilor -------------------------------------------------------------------------------
+
+const lastJson = (out, mark) => {
+  const line = out.split('\n').findLast((l) => l.startsWith(`${mark} {`));
+  try {
+    return line ? JSON.parse(line.slice(mark.length)) : null;
+  } catch {
+    return null;
+  }
+};
+/** Rândul JSON al unui pas („✅ texte: {…}”), trecut prin `count`; null când lipsește. */
+const fromJson = (mark, count) => (out) => {
+  const q = lastJson(out, mark);
+  return q && count(q);
+};
+/** Primul număr prins de `re`; undefined când rândul lipsește, ca pasul să rămână fără coadă, nu cu una greșită. */
+const num = (out, re) => (re.test(out) ? Number(re.exec(out)[1]) : undefined);
+const lines = (out, re) => out.match(re)?.length ?? 0;
+
+// Cum spune fiecare pas cât a făcut și cât i-a rămas. Un script nou scrie „📊 coadă: {"done":N,"left":N}” și nu are nevoie
+// de un rând aici. `waiting`: câte așteptau la pornire, pentru pașii a căror coadă o știe rularea (verificarea prospețimii).
+const QUEUES = [
+  [/^Senat: documentele noi$/, fromJson('✅ texte:', (q) => ({ done: q.done - q.failed, left: q.left + q.failed }))],
+  [/^Textul în vigoare/, fromJson('✅ baseline:', (q) => ({ done: q.written + q.unchanged + q.actsRefreshed, left: q.due - q.written - q.unchanged }))],
+  [/^Conflicte noi verificate/, fromJson('✅ conflicte verificate:', (q) => ({ done: q.checked - q.errors, left: q.left + q.errors }))],
+  [/^Semnalări noi/, fromJson('✅ semnalări verificate:', (q) => ({ done: q.checked - q.errors, left: q.left + q.errors }))],
+  [/^Poziția presei$/, fromJson('✅ clasificare:', (q) => ({ done: q.complete, left: q.total - q.complete + q.postponed }))],
+  [/^Documente: surse$/, fromJson('📄', (q) => ({ done: q.checked - q.unknown, left: q.due - q.checked + q.unknown }))],
+  [/^Avize comisii$/, (out) => { const read = num(out, /cereri: cdep\.ro (\d+)/); return { done: read, left: num(out, /PDF-uri: \d+ citite, (\d+) necitite/) - read }; }],
+  [/^Parlamentari$/, (out) => ({ done: num(out, /\((\d+) fișe de pe cdep\.ro\)/), left: num(out, /(\d+) fără copie în cache rămân pe mâine/) ?? 0 })],
+  [/^Ordonanțe: legea de aprobare/, (out) => ({ done: num(out, /(\d+) fișe citite/), left: num(out, /(\d+) rămase pe mâine/) })],
+  [/^Ordonanțe: anii vechi$/, (out) => ({ done: lines(out, /^📚 \d{4}: /gm), left: num(out, /mai sunt (\d+) ani de citit/) ?? 0 })],
+  [/^Ordonanțe: textele de recuperat$/, (out) => ({ done: lines(out, /^📄 /gm), left: lines(out, /^⚠️/gm) })],
+  [/^Ordonanțe: recuperare$/, (out) => ({ done: num(out, /Ordonanțe: (\d+) analizate/), left: num(out, /(\d+) încă fără text/) ?? 0 })],
+  [/^Analize învechite$/, (out, waiting) => { const done = num(out, /Gata: (\d+) reanalizate/); return { done, left: waiting - done }; }],
+  [/^Ce e bine și ce strică$/, (out, waiting) => { const done = num(out, /Gata: (\d+) analizate/); return { done, left: waiting - done }; }],
+];
+
+/** Cât a făcut un pas și cât i-a rămas în coadă, din ieșirea lui: { done, left }; null când n-are coadă sau n-a spus. */
+export function stepQueue(name, out, waiting) {
+  const q = lastJson(out, '📊 coadă:') ?? QUEUES.find(([re]) => re.test(name))?.[1](out, waiting);
+  return Number.isFinite(q?.done) && Number.isFinite(q?.left) ? { done: q.done, left: Math.max(0, q.left) } : null;
+}
+
+const thousands = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+
+/** Un pas care avea ce face și n-a făcut nimic: nu e un pas reușit, chiar dacă a ieșit cu bine. */
+export const idleIssue = (name, { left }) => ({
+  title: `${name}: nimic făcut azi, ${thousands(left)} în așteptare`,
+  why: 'Pasul a ieșit fără eroare, dar coada lui n-a scăzut; detaliile sunt în jurnal.',
+  next: 'Se reia mâine.',
+});
+
+/** Cozile care au rămas după rulare, cea mai lungă întâi: „în așteptare: Documente: surse 5.571 (468 făcute azi)”. */
+export function queueLine(queues) {
+  const left = queues.filter((q) => q.left > 0 && q.done > 0).sort((a, b) => b.left - a.left);
+  return left.length ? `în așteptare: ${left.map((q) => `${q.step} ${thousands(q.left)} (${thousands(q.done)} azi)`).join('; ')}` : '';
 }
 
 // --- ce e de făcut și ce n-a mers -----------------------------------------------------------------
@@ -315,6 +381,22 @@ export const GIT_ISSUE = {
   auth: { why: '1Password n-a dat cheia pentru GitHub, nici după 4 încercări, la 10 minute una de alta.', next: 'Commit-ul e pe Mac și pleacă la rularea de mâine; sau acum, cu git push.' },
 };
 
+const dayText = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long' });
+/**
+ * Datele puse la loc (repairData din publish-gate.mjs), la pornire sau înaintea publicării: câte un rând pe proiect sau
+ * fișier, cu ce variantă a rămas și de ce; peste `max`, restul se numără. `day` e null când n-a existat o variantă bună.
+ */
+export function repairIssues(replaced, keptIn, max = 6) {
+  const name = (r) => (billLabel(r.slug) !== r.slug ? billLabel(r.slug) : r.file);
+  const issues = replaced.slice(0, max).map((r) => ({
+    title: r.day ? `${name(r)}: date stricate, înlocuite cu cele din ${dayText(r.day)}` : `${name(r)}: date stricate, lipsește azi de pe site`,
+    why: `data/${r.file}: ${r.why}.`,
+    next: `Varianta respinsă e în ${keptIn}; rularea de mâine o face din nou.`,
+  }));
+  if (replaced.length > max) issues.push({ title: `încă ${replaced.length - max} cu date stricate`, why: 'Lista întreagă e în jurnal.', next: `Variantele respinse sunt în ${keptIn}.` });
+  return issues;
+}
+
 /** Rândul „învechite” din verificarea prospețimii ({ tip: { stale } }), pe înțeles. */
 export function staleLine(counts) {
   const parts = Object.entries(counts ?? {})
@@ -326,7 +408,7 @@ export function staleLine(counts) {
 // --- jurnalul -------------------------------------------------------------------------------------
 
 const STAMP = /^\[(\d{2}):(\d{2}):(\d{2})\] /;
-const STEP_END = /^([✓✗]) (.+) \((\d+)s(?:, [^;)]*)?(?:; Mac-ul a dormit ([^)]+))?\)$/;
+const STEP_END = /^([✓✗⚠]) (.+) \((\d+)s(?:, [^;)]*)?(?:; Mac-ul a dormit ([^)]+))?\)$/;
 const OUT_TAIL = 4000;
 
 /**
@@ -376,7 +458,7 @@ export function parseRunLog(text, day, { offsetMinutes = bucharestOffset(day) } 
       // Ora rândului „▶”, dacă e a acestui pas; altfel cea socotită din durată.
       const from = begun !== null && Math.abs(ms - seconds * 1000 - begun) <= 2000 ? begun : ms - seconds * 1000;
       begun = null;
-      run.steps.push({ name: m[2], from, to: ms, ok: m[1] === '✓', slept, out: out.join('\n').slice(-OUT_TAIL) });
+      run.steps.push({ name: m[2], from, to: ms, ok: m[1] !== '✗', slept, out: out.join('\n').slice(-OUT_TAIL) });
       if (slept && !explicitSleep) run.sleeps.push([from + 5000, Math.min(ms, from + 5000 + slept * 1000)]);
       out = [];
     } else if ((m = /^💤 Mac-ul a dormit (\d{2}):(\d{2})–(\d{2}):(\d{2})/.exec(body))) {

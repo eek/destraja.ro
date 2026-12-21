@@ -8,6 +8,8 @@
 #   jurnalul:       ssh … 'journalctl -u destraja-cdep-agenda.service -n 30 --no-pager'
 #   oprire:         ssh … 'sudo systemctl disable --now destraja-cdep-agenda.timer'
 set -euo pipefail
+# Fără opțiuni: orice altceva (și --help) arată doar comentariul de sus.
+[ $# -eq 0 ] || { grep '^#' "$0"; exit 2; }
 cd "$(dirname "$0")/../.."
 JUMP=$(cat .cache/agenda-vm)
 SSH=(ssh -o BatchMode=yes -o ConnectTimeout=20 -i ~/.ssh/destraja_vm -J "$JUMP" destraja@192.168.153.10)

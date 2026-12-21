@@ -29,6 +29,9 @@ import { awakeClock } from './lib/awake-clock.mjs';
 import { bucharestTime, mergeBills, neededPdfs, senatStep, shortError, sourceLine } from './lib/senat-vm.mjs';
 import os from 'node:os';
 import { execFile } from 'node:child_process';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url, ['--texte', '--restore', '--vm', '--fara-vm', '--minute=', '--recitiri-minute='], 'un proiect (b660) sau, cu --restore, B517/2026=27956 …');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');

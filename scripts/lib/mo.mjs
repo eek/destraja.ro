@@ -1,12 +1,51 @@
-// Monitorul Oficial, Partea I, din indexul Portalului Legislativ (legislatie.just.ro), prin exportul bibliotecii
-// destraja.ro/acte (scripts/lib/acte-export.mjs). Funcții pure pentru scripts/straja-mo.mjs: tipul fiecărui act, numărarea
+// Monitorul Oficial, Partea I, din exportul bibliotecii de acte (destraja.ro/acte/date/site-export.ndjson.gz; forma lui:
+// monitorul-oficial/docs/acte/contract.md, §12). Funcții pure pentru scripts/straja-mo.mjs: tipul fiecărui act, numărarea
 // fără dubluri, acoperirea pe ani, agregatele pentru /monitorul-oficial și legătura dintre proiectele noastre și legi.
 //
-// Ce numărăm: actele din indexul portalului publicate în Partea I, fără notele de presă ale ÎCCJ trecute la „nr. 0” (nu
-// apar în Monitor). Un act care apare de două ori în index (același act sub două id-uri, din liste diferite, sau un
-// ordin comun, câte o intrare pe emitent) se numără o dată: același număr de Monitor, aceeași familie de tip și același
-// număr (pentru actele fără număr, același titlu). Portalul e un index, nu Monitorul: adaugă actele cu întârziere și nu
-// indexează orice element al unui număr; doar Monitorul tipărit e autentic.
+// Ce numărăm: actele din bibliotecă publicate în Partea I, fără notele de presă ale ÎCCJ trecute la „nr. 0” (nu apar în
+// Monitor). Biblioteca vine din indexul Portalului Legislativ. Un act care apare de două ori în index (același act sub două
+// id-uri) se numără o dată: același număr de Monitor, aceeași familie de tip și același număr (pentru actele fără număr,
+// același titlu). Portalul e un index, nu Monitorul: adaugă actele cu întârziere și nu indexează orice element al unui
+// număr; doar Monitorul tipărit e autentic.
+
+const MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
+/** „LEGE nr. 57 din 29 octombrie 1974 (*republicată*)” → 1974-10-29: la formele republicate, biblioteca are data doar aici. */
+function dateInDesignation(designation) {
+  const m = /\bdin (\d{1,2}) ([a-z]+) (\d{4})/.exec(designation ?? '');
+  const month = m ? MONTHS.indexOf(m[2]) + 1 : 0;
+  return month ? `${m[3]}-${String(month).padStart(2, '0')}-${m[1].padStart(2, '0')}` : null;
+}
+
+/** Un rând din exportul bibliotecii, în forma folosită mai jos. */
+export function actOfExport(row) {
+  const digits = String(row.number ?? '').replace(/\./g, '');
+  const decree = /^decret-(\d+)-(\d{4})$/.exec(row.promulgation_decree ?? '');
+  return {
+    portalId: row.id,
+    slug: row.slug,
+    kind: row.kind,
+    type: row.type,
+    typeLabel: row.type_label,
+    designation: row.designation,
+    title: row.title,
+    number: /^\d+$/.test(digits) ? Number(digits) : null,
+    numberRaw: row.number,
+    year: row.year,
+    actDate: row.act_date ?? dateInDesignation(row.designation),
+    issuers: row.issuers,
+    mo: row.mo?.date ? row.mo : null,
+    inForceFrom: row.in_force_from,
+    hasText: row.has_text,
+    promulgationDecree: decree ? `${Number(decree[1])}/${decree[2]}` : null,
+  };
+}
+
+/** Câte zile lucrătoare au trecut de la `date` până la `today`: sâmbetele și duminicile nu se numără. */
+export function workdaysSince(date, today) {
+  let n = 0;
+  for (let d = addDays(date, 1); d <= today; d = addDays(d, 1)) if (isWorkday(d)) n++;
+  return n;
+}
 
 /** Categoriile din grafice, în ordinea stivei (de jos în sus). */
 export const CATEGORIES = [
@@ -21,46 +60,20 @@ export const CATEGORIES = [
   ['altele', 'Altele (norme, regulamente, rectificări…)'],
 ];
 
-/** Un rând din exportul bibliotecii /acte, în forma folosită aici. */
-export function actOfExport(r) {
-  const raw = r.number == null ? null : String(r.number);
-  const n = raw?.replace(/\./g, '');
-  const decree = String(r.promulgation_decree ?? '').match(/^decret-(\d+)-(\d{4})$/);
-  return {
-    portalId: r.id,
-    slug: r.slug,
-    kind: r.kind,
-    type: r.type,
-    typeLabel: r.type_label,
-    title: r.title,
-    number: n && /^\d+$/.test(n) ? Number(n) : null,
-    numberRaw: raw,
-    year: r.year,
-    actDate: r.act_date,
-    mo: r.mo,
-    notInGazette: r.mo?.number === 0,
-    issuers: r.issuers ?? [],
-    inForceFrom: r.in_force_from,
-    hasText: r.has_text,
-    links: decree ? { promulgationDecree: `${decree[1]}/${decree[2]}` } : {},
-  };
-}
-
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /**
  * Categoria unui act. Portalul a schimbat etichetele în timp: până în 2011 „OUG”, „OG”, „HG”; din 2021 „ORD DE
  * URGENTA”, „ORDONANTA”, „HOTARARE” cu emitentul Guvernul (hotărârile Parlamentului, CSM, BNR rămân „altele”).
  */
-export const IMPORTED = 'scriptogre-2026-11-23';
 export function categoryOf(act) {
-  // Actele din exportul bibliotecii au felul deja lămurit (OUG sau OG după desemnare, HG după emitent).
-  if (act.kind) return { lege: 'lege', oug: 'oug', og: 'og', hg: 'hg', decret: 'decret', ordin: 'ordin' }[act.kind] ?? (/^decizie/.test(act.kind) ? 'decizie' : 'altele');
   const t = String(act.type ?? '').toUpperCase();
   if (t === 'LEGE') return 'lege';
-  if (t === 'OUG' || t === 'ORD DE URGENTA') return 'oug';
-  // Actele importate din romanian-law-data (scriptogre) au doar „ORDONANȚĂ”, fără „de urgență”: nu le putem împărți.
-  if (t === 'ORDONANTA' && String(act.source ?? '').startsWith('scriptogre') && !/urgen/i.test(act.typeLabel ?? '')) return 'ord';
+  // Felul din bibliotecă deosebește și ordonanțele pe care portalul le trece doar „ORDONANTA”.
+  if (act.kind === 'oug') return 'oug';
+  // Rândurile din setul public romanian-law-data („Ordonanța 98/1999”, „OG 98/1999”) spun doar „ordonanță”: biblioteca le
+  // trece la cele simple, dar printre ele sunt și de urgență (numerele lor trec de seria anului).
+  if (t === 'ORDONANTA' && !/^ORDONAN/.test(act.designation ?? '')) return 'ord';
   if (t === 'OG' || t === 'ORDONANTA') return 'og';
   if (t === 'HG') return 'hg';
   // „Guvernul”, „GUVERNUL ROMÂNIEI”, „GUVERN”: emitentul scris în feluri diferite în surse diferite.
@@ -90,21 +103,6 @@ export function actKey(act) {
   return [...issue, t || '?'].join('|');
 }
 
-/** Dintre două copii ale aceluiași act, cea mai bogată: cu titlu, din listele pe zile, nu din import. */
-const richness = (a) => (a.title ? 2 : 0) + (String(a.source ?? '').startsWith('scriptogre') ? 0 : 1);
-
-/**
- * Ziua din samples, după Partea I: „refuzată” (portalul n-a dat prima pagină: nu știm nimic), „parțială” (pagini lipsă)
- * sau „ok”; fără Partea I în rezumat, „lipsă”.
- */
-export function dayStatus(summary) {
-  const p = summary?.parts?.['partea-i'];
-  if (!p) return 'lipsă';
-  if (p.gaps?.includes(1)) return 'refuzată';
-  if (p.gaps?.length) return 'parțială';
-  return 'ok';
-}
-
 const pad = (n) => String(n).padStart(2, '0');
 export const isoDay = (d) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
 export function addDays(iso, n) {
@@ -113,6 +111,7 @@ export function addDays(iso, n) {
   return isoDay(d);
 }
 export const daysBetween = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
+const isWorkday = (iso) => ![0, 6].includes(new Date(`${iso}T00:00:00Z`).getUTCDay());
 const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 const dayOfYear = (iso) => daysBetween(`${iso.slice(0, 4)}-01-01`, iso);
 
@@ -127,7 +126,6 @@ export function ordinanceAction(title) {
   if (/\baprobarea\s+ordonantei\b/.test(t)) return 'aprobă';
   return null;
 }
-export const approvesOrdinance = (title) => ordinanceAction(title) !== null;
 
 /**
  * O lege republicată apare în index tot ca „LEGE nr. X/AAAA”, într-un Monitor de mai târziu. O publicare la mai mult de
@@ -142,24 +140,21 @@ const median = (xs) => {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
 
-/**
- * Agregatele pentru /monitorul-oficial.
- * days: [{ date, status: 'ok'|'parțială'|'refuzată', acts: [...] }] pentru fiecare zi din samples (actele zilei, toate
- * Părțile I). from/to: intervalul afișat (zilele fără folder în el sunt „lipsă”).
- */
-/** Pragurile pentru un an „complet” când actele vin din tabelul întreg (vezi `quality` în aggregate). */
+/** Pragurile pentru un an „complet”: partea numerelor de lege și de hotărâre găsite și partea actelor cu dată. */
 export const QUALITY = { laws: 0.95, hg: 0.9, dated: 0.95 };
 
-export function aggregate(days, { from, to, lagDays = 30, undated = [], quality = false }) {
-  const byDate = new Map(days.map((d) => [d.date, d]));
+/**
+ * Agregatele pentru /monitorul-oficial. `dated`: actele din Partea I cu data Monitorului; `undated`: cele doar cu anul.
+ * from/to: intervalul afișat; până la `to` indexul are fiecare zi întreagă, deci o zi fără acte e o zi fără Monitor.
+ */
+export function aggregate(dated, { from, to, undated = [] }) {
   const seen = new Map(); // key -> act
-  for (const d of days) {
-    for (const a of d.acts) {
-      if (a.notInGazette) continue;
-      const k = actKey(a);
-      const prev = seen.get(k);
-      if (!prev || richness(a) > richness(prev)) seen.set(k, { ...a, _day: a.mo?.date ?? d.date });
-    }
+  for (const a of dated) {
+    // „Monitorul Oficial nr. 0”: note de presă, nu apar în Monitor.
+    if (a.mo.number === 0) continue;
+    const k = actKey(a);
+    // Dintre două copii ale aceluiași act rămâne cea cu titlu.
+    if (!seen.has(k) || (a.title && !seen.get(k).title)) seen.set(k, { ...a, _day: a.mo.date });
   }
   // Un rând fără număr și fără titlu nu se numără dacă același număr de Monitor are deja un act din aceeași familie
   // (de obicei e chiar acela, sub alt id); altfel rămâne unul singur. Cifrele pot scădea cu puțin: o limită de jos.
@@ -207,64 +202,41 @@ export function aggregate(days, { from, to, lagDays = 30, undated = [], quality 
   const undatedByYear = new Map();
   for (const a of undatedActs) undatedByYear.set(String(a.year), (undatedByYear.get(String(a.year)) ?? 0) + 1);
 
-  // Acoperirea, pe zile și pe ani.
+  // Acoperirea pe ani: un an e complet când indexul are cel puțin 95% din numerele lui de lege, 90% din cele de hotărâri ale
+  // Guvernului (indexul are mai puține) și data Monitorului pentru cel puțin 95% din acte.
   const coverage = years.map((y) => {
-    const start = y === firstYear ? from : `${y}-01-01`;
-    const end = y === lastYear ? to : `${y}-12-31`;
-    // Ultimul an din date e mereu în curs: chiar după 31 decembrie, ultimele săptămâni se mai completează în index.
-    const c = { year: y, days: 0, ok: 0, partial: 0, refused: 0, missing: 0, inProgress: y === lastYear };
-    for (let d = start; d <= end; d = addDays(d, 1)) {
-      c.days++;
-      const st = byDate.get(d)?.status ?? 'lipsă';
-      if (st === 'ok') c.ok++;
-      else if (st === 'parțială') c.partial++;
-      else if (st === 'refuzată') c.refused++;
-      else c.missing++;
-    }
-    // „Completă”: fiecare zi citită; câteva zile cu o pagină refuzată (cel mult 10 acte fiecare) nu schimbă tabloul anului.
-    // „Citit”: cel puțin 99 din 100 de zile citite fără lipsuri (zilele refuzate, lipsă sau cu o pagină refuzată sunt cel
-    // mult una la sută, hașurate pe zid și numărate în tabel). Ultimul an din date nu e niciodată „citit”.
-    c.complete = !c.inProgress && c.refused + c.missing + c.partial <= Math.ceil(c.days / 100);
-    if (quality) {
-      // Fără „zile citite” (actele vin din tabelul întreg al portalului, după id), anul e complet când indexul are cel
-      // puțin 95% din numerele de lege ale anului și cel puțin 95% din actele anului au dată de publicare.
-      const ls = lawSeries.get(y);
-      c.acts = datedByYear.get(String(y)) ?? 0;
-      c.undated = undatedByYear.get(String(y)) ?? 0;
-      c.lawFound = ls?.found ?? 0;
-      c.lawMax = ls?.maxNumber ?? 0;
-      const lawShare = c.lawMax ? c.lawFound / c.lawMax : 0;
-      const datedShare = c.acts + c.undated ? c.acts / (c.acts + c.undated) : 0;
-      // A doua probă, pentru actele Guvernului: hotărârile au și ele o serie pe an (90%: indexul are mai puține).
-      const hs = hgSeries.get(y);
-      c.hgFound = hs?.found ?? 0;
-      c.hgMax = hs?.maxNumber ?? 0;
-      const hgShare = c.hgMax ? c.hgFound / c.hgMax : 0;
-      c.complete = !c.inProgress && lawShare >= QUALITY.laws && hgShare >= QUALITY.hg && datedShare >= QUALITY.dated;
-    }
+    const ls = lawSeries.get(y);
+    const hs = hgSeries.get(y);
+    const c = {
+      year: y,
+      // Ultimul an din date e mereu în curs: chiar după 31 decembrie, ultimele săptămâni se mai completează în index.
+      inProgress: y === lastYear,
+      acts: datedByYear.get(String(y)) ?? 0,
+      undated: undatedByYear.get(String(y)) ?? 0,
+      lawFound: ls?.found ?? 0,
+      lawMax: ls?.maxNumber ?? 0,
+      hgFound: hs?.found ?? 0,
+      hgMax: hs?.maxNumber ?? 0,
+    };
+    const share = (a, b) => (b ? a / b : 0);
+    c.complete =
+      !c.inProgress &&
+      share(c.lawFound, c.lawMax) >= QUALITY.laws &&
+      share(c.hgFound, c.hgMax) >= QUALITY.hg &&
+      share(c.acts, c.acts + c.undated) >= QUALITY.dated;
     return c;
   });
   const complete = new Set(coverage.filter((c) => c.complete).map((c) => c.year));
 
-  // Fiecare zi: numărul de acte; null când nu avem ziua (refuzată sau lipsă). Portalul adaugă actele cu întârziere: o zi
-  // lucrătoare fără niciun act în ultimele `lagDays` zile e „încă neindexată”, nu o zi fără Monitor.
+  // Fiecare zi: numărul de acte; null după `to`.
   const perDay = new Map();
   for (const a of acts) perDay.set(a._day, (perDay.get(a._day) ?? 0) + 1);
-  const lagFrom = addDays(to, -lagDays);
-  const weekday = (d) => ![0, 6].includes(new Date(`${d}T00:00:00Z`).getUTCDay());
-  const pending = (d) => d > lagFrom && weekday(d) && !perDay.get(d);
-  const pendingDays = [];
-  for (let d = addDays(lagFrom, 1); d <= to; d = addDays(d, 1)) if (pending(d) && byDate.has(d)) pendingDays.push(d);
   const calendar = years.map((y) => {
     const n = isLeap(y) ? 366 : 365;
     const values = [];
     for (let i = 0; i < n; i++) {
       const d = addDays(`${y}-01-01`, i);
-      if (d < from || d > to) values.push(null);
-      else {
-        const st = byDate.get(d)?.status;
-        values.push((st === 'ok' || st === 'parțială') && !pending(d) ? (perDay.get(d) ?? 0) : null);
-      }
+      values.push(d < from || d > to ? null : (perDay.get(d) ?? 0));
     }
     return { year: y, values };
   });
@@ -311,14 +283,13 @@ export function aggregate(days, { from, to, lagDays = 30, undated = [], quality 
   // Legile: pe luni, aprobarea ordonanțelor, intrarea în vigoare, numerotarea (cât din seria anului e în index).
   const lawsByMonth = {};
   const lawYear = new Map();
-  const emptyLawYear = (y) => ({ year: y, laws: 0, titled: 0, approveOrdinance: 0, rejectOrdinance: 0, inForce3: 0, inForceSooner: 0, inForceLater: 0, inForceUnknown: 0, enteredInForce: 0 });
+  const emptyLawYear = (y) => ({ year: y, laws: 0, approveOrdinance: 0, rejectOrdinance: 0, inForce3: 0, inForceSooner: 0, inForceLater: 0, inForceUnknown: 0, enteredInForce: 0 });
   for (const l of laws) {
     const m = l._day.slice(0, 7);
     lawsByMonth[m] = (lawsByMonth[m] ?? 0) + 1;
     const y = Number(l._day.slice(0, 4));
     const e = lawYear.get(y) ?? emptyLawYear(y);
     e.laws++;
-    if (l.title) e.titled++;
     const act = ordinanceAction(l.title);
     if (act) e.approveOrdinance++;
     if (act === 'respinge') e.rejectOrdinance++;
@@ -390,8 +361,6 @@ export function aggregate(days, { from, to, lagDays = 30, undated = [], quality 
     totals: {
       acts: acts.length,
       laws: laws.length,
-      daysWithData: coverage.reduce((s, c) => s + c.ok + c.partial, 0),
-      days: coverage.reduce((s, c) => s + c.days, 0),
       completeYears: [...complete],
     },
     coverage,
@@ -405,7 +374,6 @@ export function aggregate(days, { from, to, lagDays = 30, undated = [], quality 
     hgNumbering: series('hg'),
     ougNumbering: series('oug'),
     ogNumbering: series('og'),
-    pendingDays,
     busiest,
     yearEnd,
     issuers: [...issuers.values()].sort((a, b) => b.total - a.total).slice(0, 25),
@@ -459,7 +427,7 @@ export function lawOfSheet(fisa, stadiu = '') {
 export function lawIndex(acts) {
   const out = new Map();
   for (const a of acts) {
-    if (String(a.type).toUpperCase() !== 'LEGE' || !a.number || !a.year || !a.mo || a.notInGazette || likelyRepublication(a)) continue;
+    if (String(a.type).toUpperCase() !== 'LEGE' || !a.number || !a.year || !a.mo?.number || likelyRepublication(a)) continue;
     const k = `${a.number}/${a.year}`;
     const prev = out.get(k);
     if (prev && prev.mo.date <= a.mo.date) continue;
@@ -472,7 +440,7 @@ export function lawIndex(acts) {
 export function decreeIndex(acts) {
   const out = new Map();
   for (const a of acts) {
-    if (String(a.type).toUpperCase() !== 'DECRET' || !a.number || !a.year || !a.mo || !/promulgarea/i.test(a.title ?? '')) continue;
+    if (String(a.type).toUpperCase() !== 'DECRET' || !a.number || !a.year || !a.mo?.number || !/promulgarea/i.test(a.title ?? '')) continue;
     const k = `${a.number}/${a.year}`;
     const prev = out.get(k);
     if (prev && prev.mo.date <= a.mo.date) continue;
@@ -485,7 +453,7 @@ export function decreeIndex(acts) {
  * Proiectele care au devenit lege, cu publicarea lor. bills: [{ slug, chamber: 'camera'|'senat', law: lawOfSheet(...) }].
  * O lege găsită, dar cu alt decret de promulgare decât fișa, nu se afișează: intră la nepotriviri.
  */
-export function matchBills(bills, index, { coveredYear = () => true, decrees = new Map() } = {}) {
+export function matchBills(bills, index, { decrees = new Map() } = {}) {
   const matched = {};
   const misses = [];
   for (const b of bills) {
@@ -516,11 +484,10 @@ export function matchBills(bills, index, { coveredYear = () => true, decrees = n
       continue;
     }
     if (!a) {
-      const year = Number(b.law.law.split('/')[1]);
-      misses.push({ slug: b.slug, chamber: b.chamber, law: b.law.law, reason: coveredYear(year) ? 'nu e în indexul portalului (încă)' : 'anul nu e acoperit încă' });
+      misses.push({ slug: b.slug, chamber: b.chamber, law: b.law.law, reason: 'nu e în indexul portalului (încă)' });
       continue;
     }
-    const decree = a.links?.promulgationDecree ?? null;
+    const decree = a.promulgationDecree;
     if (decree && b.law.decree && decree !== b.law.decree) {
       misses.push({ slug: b.slug, chamber: b.chamber, law: b.law.law, reason: `decret diferit: fișa ${b.law.decree}, Monitorul ${decree}` });
       continue;

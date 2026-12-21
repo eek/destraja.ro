@@ -10,9 +10,10 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
+import readline from 'node:readline';
 import { register } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { EXPORT_URL, exportFile, readExport, refreshExport } from './lib/acte-export.mjs';
 
 register('./lib/ts-resolve.mjs', import.meta.url);
 const { findCites, CONSTITUTION_KEY } = await import('../src/lib/linkify.ts');
@@ -20,7 +21,10 @@ const { findCites, CONSTITUTION_KEY } = await import('../src/lib/linkify.ts');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
 const OUT = path.join(DATA, 'acte-links.json');
-const EXPORT_FILE = exportFile(ROOT);
+const CACHE = path.join(ROOT, '.cache');
+const EXPORT_FILE = path.join(CACHE, 'acte-site-export.ndjson.gz');
+const ETAG_FILE = path.join(CACHE, 'acte-site-export.etag');
+const EXPORT_URL = process.env.ACTE_EXPORT_URL || 'https://destraja.ro/acte/date/site-export.ndjson.gz';
 const OFFLINE = process.argv.includes('--offline');
 // Textele legilor în vigoare (baseline) și trimiterile la articole (citari) nu se afișează ca text liber; textele
 // proiectelor (texts) da, în pasajele căutării și în citatele din forme: din ele luăm doar .txt (.md e aceeași copie).
@@ -88,7 +92,34 @@ log(`${mentions.size} acte distincte citate în ${files} fișiere (${((Date.now(
 
 // ─── 2. Exportul bibliotecii ───────────────────────────────────────────────────────────────────────────────────────
 
-const fetched = await refreshExport(ROOT, { offline: OFFLINE });
+async function refreshExport() {
+  if (OFFLINE) return 'offline';
+  fs.mkdirSync(CACHE, { recursive: true });
+  const etag = fs.existsSync(EXPORT_FILE) && fs.existsSync(ETAG_FILE) ? fs.readFileSync(ETAG_FILE, 'utf8').trim() : null;
+  const headers = { 'User-Agent': 'destraja-acte-links/1 (+https://destraja.ro)', ...(etag ? { 'If-None-Match': etag } : {}) };
+  try {
+    // Serverul nu răspunde cu 304 la acest fișier: întâi HEAD, iar cele 20 MB doar când s-a schimbat ETag-ul.
+    if (etag) {
+      const head = await fetch(EXPORT_URL, { method: 'HEAD', headers, signal: AbortSignal.timeout(60_000) });
+      if (head.status === 304 || (head.ok && head.headers.get('etag') === etag)) return 'neschimbat';
+    }
+    const res = await fetch(EXPORT_URL, { headers, signal: AbortSignal.timeout(180_000) });
+    if (res.status === 304) return 'neschimbat';
+    if (!res.ok) return `HTTP ${res.status}`;
+    const buf = Buffer.from(await res.arrayBuffer());
+    zlib.gunzipSync(buf.subarray(0, Math.min(buf.length, 1 << 20)), { finishFlush: zlib.constants.Z_SYNC_FLUSH });
+    fs.writeFileSync(`${EXPORT_FILE}.part`, buf);
+    fs.renameSync(`${EXPORT_FILE}.part`, EXPORT_FILE);
+    const tag = res.headers.get('etag');
+    if (tag) fs.writeFileSync(ETAG_FILE, tag);
+    else fs.rmSync(ETAG_FILE, { force: true });
+    return `descărcat (${(buf.length / 1e6).toFixed(1)} MB)`;
+  } catch (e) {
+    return `eroare: ${e.message}`;
+  }
+}
+
+const fetched = await refreshExport();
 if (!fs.existsSync(EXPORT_FILE)) {
   log(`exportul bibliotecii lipsește (${fetched}); data/acte-links.json rămâne cum e`);
   process.exit(0);
@@ -117,11 +148,18 @@ let generation = null;
 let dataDate = null;
 let constitution = [];
 try {
-  for await (const a of readExport(ROOT)) {
-    if (a.kind === 'acte-site-export') {
-      generation = a.generation ?? null;
-      dataDate = a.data_date ?? null;
-      continue;
+  const rl = readline.createInterface({ input: fs.createReadStream(EXPORT_FILE).pipe(zlib.createGunzip()), crlfDelay: Infinity });
+  let first = true;
+  for await (const line of rl) {
+    if (!line) continue;
+    const a = JSON.parse(line);
+    if (first) {
+      first = false;
+      if (a.kind === 'acte-site-export') {
+        generation = a.generation ?? null;
+        dataDate = a.data_date ?? null;
+        continue;
+      }
     }
     if (!a.slug) continue;
     if (/^constituti[ae]$/.test(a.kind) && a.year === 1991) constitution.push(a.slug);

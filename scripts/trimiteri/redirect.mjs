@@ -4,24 +4,27 @@
 
 import { register } from 'node:module';
 import { parseDocument, checkUnitPath } from './doc.mjs';
-import { findActMentions, sentenceBounds } from './resolver.mjs';
+import { REDIRECT_EFFECT, findActMentions, sentenceBounds } from './resolver.mjs';
 
 register('../lib/ts-resolve.mjs', import.meta.url);
 const { findRefs, refIds } = await import('../../src/lib/citari.ts');
 
 // Verbe și formule românești folosite în clauzele de redirecționare legislativă.
 const REDIRECT_TRIGGER_RE = /(?:trimiter(?:e|i|ile|ea|ilor)|referir(?:e|i|ile|ea|ilor)|ori\s+de\s+c[âa]te\s+ori)/iu;
-const REDIRECT_EFFECT_RE =
-  /(?:se\s+(?:v(?:a|or)\s+)?consider[aă]\s+(?:a\s+fi\s+)?(?:f[ăa]cut[ăe]|efectuat[ăe]|referiri|trimiteri)|se\s+(?:v(?:a|or)\s+)?[îi]n[țţ]eleg(?:e)?\s+ca\s+fiind\s+(?:f[ăa]cut[ăe]|efectuat[ăe])|se\s+(?:v(?:a|or)\s+)?socot(?:i|esc|e[șş]te)\s+(?:a\s+fi\s+)?f[ăa]cut[ăe]|se\s+(?:v(?:a|or)\s+)?interpret(?:a|eaz[ăa])\s+ca\s+(?:fiind\s+)?(?:trimiteri|referiri|o\s+trimitere|o\s+referire)|v(?:a|or)\s+fi\s+considerat[ăe]\s+(?:trimiteri|referiri|o\s+trimitere|o\s+referire)|se\s+(?:v(?:a|or)\s+)?[îi]nlocui(?:esc|e[șş]te)?\s+cu\s+(?:trimiteri|referiri|prevederi|dispozi)|se\s+(?:v(?:a|or)\s+)?substitui(?:e)?\s+cu|se\s+face\s+la\s+art\.)/iu;
-const BLANKET_REPEALED_RE =
-  /(?:actel(?:e|or)\s+normative\s+abrogate|actul(?:ui)?\s+normativ\s+abrogat|legil(?:e|or)\s+abrogate|ordonan[țţ]el(?:e|or)\s+abrogate|prevederil(?:e|or)\s+abrogate|dispozi[țţ]iil(?:e|or)\s+abrogate|actel(?:e|or)\s+normative\s+prev[ăa]zute\s+la\s+art)/iu;
+const REDIRECT_EFFECT_RE = new RegExp(REDIRECT_EFFECT, 'iu');
+// Clauza generală pentru actele abrogate de același act („ordonanțele Guvernului abrogate prin alin. (1)”)…
+const BLANKET_ACTS_RE =
+  /(?:actel(?:e|or)\s+normative\s+abrogate|actul(?:ui)?\s+normativ\s+abrogat|legil(?:e|or)\s+abrogate|ordonan[țţ]el(?:e|or)(?:\s+Guvernului)?\s+abrogate|prevederil(?:e|or)\s+abrogate|dispozi[țţ]ii(?:le|lor)?\s+abrogate|actel(?:e|or)\s+normative\s+prev[ăa]zute\s+la\s+art)/iu;
+// … și cea pentru prevederi („fac trimitere la dispoziții abrogate sau modificate prin prezentul cod”).
+const BLANKET_UNITS_RE = /(?:prevederi(?:le|lor)?|dispozi[țţ]ii(?:le|lor)?)\s+abrogate/iu;
 
 /**
- * Caută clauze de redirecționare în actul/actele care au abrogat un act țintă (`status = 'abrogat'`).
- * Întoarce un obiect cu `findRedirect(targetAct)` (cu cache pe `targetAct.id`).
+ * Caută clauze de redirecționare în actul care a abrogat ținta: `findRedirect(act, unitate?)` pentru un act abrogat în
+ * întregime, `findUnitRedirect(act, unitate, idAbrogator)` pentru o prevedere abrogată dintr-un act în vigoare.
  */
 export function createRedirectFinder(store, actIndex, getParsedDoc) {
   const cache = new Map();
+  const scanCache = new Map();
   const qTotalRepealers = store.meta.prepare(
     `SELECT DISTINCT from_id FROM relations
      WHERE to_id = ? AND effect = 'abroga' AND scope = 'total'`,
@@ -55,11 +58,18 @@ export function createRedirectFinder(store, actIndex, getParsedDoc) {
   }
 
   function scanRepealerForTarget(repealerAct, targetAct) {
+    const key = `${repealerAct.id}|${targetAct.id}`;
+    if (!scanCache.has(key)) scanCache.set(key, scanUncached(repealerAct, targetAct));
+    return scanCache.get(key);
+  }
+
+  function scanUncached(repealerAct, targetAct) {
     const parsed = getParsedDoc(repealerAct.id);
-    if (!parsed) return { whole: null, scoped: [] };
+    if (!parsed) return { explicit: null, blanketActs: null, blanketUnits: null, scoped: [] };
 
     let wholeExplicit = null;
-    let blanketHit = null;
+    let blanketActs = null;
+    let blanketUnits = null;
     const scoped = [];
     const unitsToScan = [...parsed.mainUnits, ...parsed.annexes.flatMap((ax) => ax.units)];
 
@@ -78,8 +88,14 @@ export function createRedirectFinder(store, actIndex, getParsedDoc) {
         const mentionsBefore = findActMentions(beforeEff, actIndex);
         const targetMention = mentionsBefore.find((m) => m.status === 'resolved' && actIndex.isSameAct(m.act, targetAct));
 
+        // „Trimiterile la Legea nr. 31/1990 privind societățile comerciale … se consideră făcute la Legea societăților nr.
+        // 31/1990” schimbă doar numele: nu spune nimic despre prevederile ei abrogate.
+        const renamesTarget =
+          targetMention &&
+          findActMentions(sent.slice(mSentEff.index), actIndex).some((m) => m.status === 'resolved' && actIndex.isSameAct(m.act, targetAct));
+
         // Pattern A: propoziția numește explicit actul abrogat ÎNAINTE de verbul de redirecționare
-        if (targetMention) {
+        if (targetMention && !renamesTarget) {
           // Verificăm dacă redirecționarea e limitată doar la anumite articole („Orice trimitere la art. 36-42 din Legea nr. 46/2008...”)
           const preTarget = beforeEff.slice(0, targetMention.start);
           const preRefs = findRefs(preTarget);
@@ -101,7 +117,8 @@ export function createRedirectFinder(store, actIndex, getParsedDoc) {
               }
             }
           }
-          const isUnitScoped = attachedUnitIds.length > 0 && /trimitere\s+la\s+art\./iu.test(preTarget);
+          const isUnitScoped =
+            attachedUnitIds.length > 0 && /(?:trimiter|referir)\p{L}*(?:\s+\p{L}+){0,6}?\s+la\s+(?:prevederile\s+|dispozi[țţ]iile\s+)?art\./iu.test(preTarget);
           const hitObj = {
             found: true,
             kind: isUnitScoped ? 'unit_scoped' : 'explicit',
@@ -121,53 +138,55 @@ export function createRedirectFinder(store, actIndex, getParsedDoc) {
           continue;
         }
 
-        // Pattern B: clauză generală pentru actele abrogate de același act („actele normative abrogate potrivit art. X...”)
-        if (!blanketHit && !/se\s+face\s+la\s+art\./iu.test(mSentEff[0]) && BLANKET_REPEALED_RE.test(beforeEff)) {
-          blanketHit = {
-            found: true,
-            kind: 'blanket',
-            act_id: repealerAct.id,
-            act_slug: repealerAct.slug,
-            act_cite: actIndex.adoptingActOf(repealerAct)?.cite ?? repealerAct.cite,
-            unit_id: u.id,
-            unit_label: u.label,
-            quote: sent.slice(0, 600),
-          };
-        }
+        // Pattern B: clauză generală pentru ce a abrogat același act
+        if (targetMention || /se\s+face\s+la\s+art\./iu.test(mSentEff[0])) continue;
+        const blanket = {
+          found: true,
+          kind: 'blanket',
+          act_id: repealerAct.id,
+          act_slug: repealerAct.slug,
+          act_cite: actIndex.adoptingActOf(repealerAct)?.cite ?? repealerAct.cite,
+          unit_id: u.id,
+          unit_label: u.label,
+          quote: sent.slice(0, 600),
+        };
+        if (!blanketActs && BLANKET_ACTS_RE.test(beforeEff)) blanketActs = blanket;
+        if (!blanketUnits && BLANKET_UNITS_RE.test(beforeEff)) blanketUnits = blanket;
       }
     }
-    return { whole: wholeExplicit ?? blanketHit, scoped };
+    return { explicit: wholeExplicit, blanketActs, blanketUnits, scoped };
   }
+
+  const scopedTo = (scoped, unitId) =>
+    unitId ? (scoped.find((s) => s.scoped_units.includes(unitId) || s.scoped_units.includes(unitId.split('/')[0])) ?? null) : null;
 
   function findRedirect(targetAct, unitId = null) {
     if (!targetAct) return null;
     let rec = cache.get(targetAct.id);
     if (rec === undefined) {
-      const candidates = candidateRepealers(targetAct);
-      let whole = null;
-      const scoped = [];
-      for (const rep of candidates) {
-        const res = scanRepealerForTarget(rep, targetAct);
-        if (res.scoped.length) scoped.push(...res.scoped);
-        if (res.whole?.kind === 'explicit' && whole?.kind !== 'explicit') {
-          whole = res.whole;
-        } else if (res.whole && !whole) {
-          whole = res.whole;
-        }
-      }
-      rec = { whole, scoped };
+      const found = candidateRepealers(targetAct).map((rep) => scanRepealerForTarget(rep, targetAct));
+      rec = {
+        whole: found.find((r) => r.explicit)?.explicit ?? found.find((r) => r.blanketActs)?.blanketActs ?? null,
+        scoped: found.flatMap((r) => r.scoped),
+      };
       cache.set(targetAct.id, rec);
     }
-    if (rec.whole) return rec.whole;
-    if (unitId && rec.scoped.length) {
-      const topUnit = unitId.split('/')[0];
-      const match = rec.scoped.find((s) => s.scoped_units.includes(unitId) || s.scoped_units.includes(topUnit));
-      if (match) return match;
+    return rec.whole ?? scopedTo(rec.scoped, unitId);
+  }
+
+  /** Clauza care acoperă o prevedere abrogată dintr-un act rămas în vigoare: doar în actul care a abrogat-o. */
+  function findUnitRedirect(targetAct, unitId, repealerId) {
+    const repealer = actIndex.getAct(repealerId);
+    if (!targetAct || !repealer) return null;
+    for (const act of new Set([actIndex.textTargetOf(repealer), repealer])) {
+      const r = scanRepealerForTarget(act, targetAct);
+      const hit = r.explicit ?? r.blanketUnits ?? scopedTo(r.scoped, unitId);
+      if (hit) return hit;
     }
     return null;
   }
 
-  return { findRedirect };
+  return { findRedirect, findUnitRedirect };
 }
 
 // ─── Blame tracing & Inserted-after-break ────────────────────────────────────────────────────────────────────────
@@ -324,6 +343,24 @@ export function createBlameTracer(store, actIndex) {
     };
     actBreakCache.set(cacheKey, result);
     return result;
+  }
+
+  /**
+   * Ziua primei forme consolidate în care unitatea există (null dacă e deja în cea mai veche formă din arhivă): un proiect
+   * depus înainte de ziua asta a ales un număr care era liber.
+   */
+  function traceUnitAdded(targetAct, unitPath) {
+    const versions = qVersionsAsc.all(actIndex.textTargetOf(targetAct).id);
+    const has = (v) => checkUnitPath(parseBlobCached(v.doc), unitPath).status === 'ok';
+    if (!versions.length || has(versions[0])) return null;
+    let lo = 0;
+    let hi = versions.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (has(versions[mid])) hi = mid;
+      else lo = mid;
+    }
+    return versions[hi].valid_from;
   }
 
   /** Urmărește actul și data care au abrogat sau șters o unitate din `targetAct` (cu cache pe textAct.id + unitPath). */
@@ -611,5 +648,5 @@ export function createBlameTracer(store, actIndex) {
     };
   }
 
-  return { traceActBreak, traceUnitBreak, checkInsertedAfterBreak };
+  return { traceActBreak, traceUnitBreak, traceUnitAdded, checkInsertedAfterBreak };
 }

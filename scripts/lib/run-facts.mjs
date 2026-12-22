@@ -9,7 +9,8 @@
 //   { v: 1, start: ISO, end?: ISO,
 //     now?: { step, lane, at },              cât rulează: pasul în lucru, culoarul lui și când a pornit
 //     published?: true | false | null,       null: azi nu se publică (pauză, --no-deploy); lipsește cât rulează
-//     publishedAt?, paused?,
+//     publishedAt?, republishedAt?,          prima publicare reușită și, când sunt două, ultima
+//     paused?,
 //     numbers: { newBills?, emails? },
 //     todo: [{ key?, title, detail?, href?, cta?, lines?: [{ label, href?, text, note? }] }],   href doar spre destraja.ro
 //     issues: [{ title, why?, next? }],
@@ -65,7 +66,8 @@ export function runRecorder({ start = Date.now() } = {}) {
   const minor = [];
   const queues = [];
   const numbers = {};
-  const state = { published: undefined, publishedAt: undefined, paused: false };
+  const publications = [];
+  const state = { failed: false, paused: false };
 
   const sec = (ms) => Math.max(0, Math.round((ms - start) / 1000));
 
@@ -102,13 +104,13 @@ export function runRecorder({ start = Date.now() } = {}) {
     queue(step, { done, left }) {
       queues.push({ step, done, left });
     },
+    /** O publicare reușită, la ora ei, sau (false) ziua rămasă nepublicată. */
     published(ok, at = Date.now()) {
-      state.published = ok;
-      if (ok) state.publishedAt = at;
+      if (ok) publications.push(at);
+      else state.failed = true;
     },
     paused() {
       state.paused = true;
-      state.published = null;
     },
     /** Faptele de până acum; cu `end` (ms) ale rulării încheiate, fără el cu pasul în lucru. */
     facts({ end } = {}) {
@@ -129,11 +131,14 @@ export function runRecorder({ start = Date.now() } = {}) {
       };
       if (end) {
         facts.end = new Date(end).toISOString();
-        facts.published = state.published === undefined ? null : state.published;
+        facts.published = publications.length ? true : state.failed ? false : null;
       } else if (open) {
         facts.now = { step: open.name, lane: open.lane, at: sec(open.from) };
       }
-      if (state.publishedAt) facts.publishedAt = sec(state.publishedAt);
+      // Fără sec(): după o repornire de mână, publicarea poate fi dinaintea pornirii.
+      const [first, last] = [publications[0], publications.at(-1)].map((at) => Math.round((at - start) / 1000));
+      if (publications.length) facts.publishedAt = first;
+      if (publications.length > 1) facts.republishedAt = last;
       if (state.paused) facts.paused = true;
       return facts;
     },
@@ -546,7 +551,7 @@ export function factsFromLog(run, { day, handState = null, upTo = null } = {}) {
     let m;
     if ((m = /^(\d+) proiecte noi$/.exec(item))) rec.numbers.newBills = Number(m[1]);
     else if (/^\d+ e-mailuri$/.test(item)) rec.numbers.emails = Number(item.split(' ')[0]);
-    else if (item === 'publicat') rec.published(true, outOf('Publicare')?.to);
+    else if (item === 'publicat') stepOut(/^Publicare$/).filter((s) => s.ok).forEach((s) => rec.published(true, s.to));
     else if (item === 'publicare oprită') rec.paused();
     else if (/rapoarte de decis de tine$/.test(item)) rec.todo(reportsTodo(Number(item.split(' ')[0])));
     else if (/la sursă \(/.test(item)) {

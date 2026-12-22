@@ -327,6 +327,12 @@ function longestSteps(list) {
   return `<p class="lt-muted" style="margin:18px 0 8px;font-family:${SANS};font-size:12px;line-height:16px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:${C.muted}">Cei mai lungi pași</p>${table(rows)}`;
 }
 
+/** „ · publicat la 11:42 și la 15:50”, din orele celor două publicări; gol când nu s-a publicat nimic. */
+function publishedText(f) {
+  const hours = [f.publishedAt, f.republishedAt].filter((s) => num(s) !== null).map((s) => hhmm(Date.parse(f.start) + s * 1000));
+  return hours.length ? ` · publicat la ${hours.join(' și la ')}` : '';
+}
+
 // --- e-mailurile ---------------------------------------------------------------------------------
 
 /** Faptele unei rulări, dacă se pot citi (versiunea 1); altfel null și e-mailul se scrie din rezumat. */
@@ -408,8 +414,7 @@ function endEmail(day, f, problems, note, live) {
       : `${cap(status)}${nIssues ? `, cu ${plural(nIssues, 'o problemă', 'probleme')}` : ''}`;
   const parts = [status, todo.length ? `${todo.length} de făcut` : '', nIssues ? plural(nIssues, 'o problemă', 'probleme') : ''].filter(Boolean);
   const subject = `${shortDay(day)}: ${parts.join(' · ')}`;
-  const publishedAt = num(f.publishedAt);
-  const sub = `${hhmm(Date.parse(f.start))} → ${hhmm(endMs)}${publishedAt !== null && f.published ? ` · publicat la ${hhmm(Date.parse(f.start) + publishedAt * 1000)}` : ''}`;
+  const sub = `${hhmm(Date.parse(f.start))} → ${hhmm(endMs)}${publishedText(f)}`;
 
   const nums = f.numbers ?? {};
   const tileItems = [
@@ -441,7 +446,7 @@ function unfinishedEmail(day, f, note, now, live) {
   const stepAt = num(f.now?.at) !== null ? Date.parse(f.start) + f.now.at * 1000 : null;
   const subject = `${shortDay(day)}: nu s-a terminat${step ? ` · ${step}` : ''}`;
   const title = 'Nu s-a terminat până la 18:00';
-  const sub = `Pornită la ${hhmm(Date.parse(f.start))}`;
+  const sub = `Pornită la ${hhmm(Date.parse(f.start))}${publishedText(f) || ' · încă nepublicat azi'}`;
   const where = step
     ? `Ultimul pas început: <strong class="lt-ink" style="color:${C.ink}">${esc(step)}</strong>, la ${hhmm(stepAt)} (acum ${esc(duration((nowMs - stepAt) / 1000))}). Fie lucrează încă, fie Mac-ul doarme, fie rularea s-a oprit.`
     : 'Rularea n-a spus încă la ce pas e.';

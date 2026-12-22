@@ -34,9 +34,9 @@
     "riskScore": 8.3,
     "riskLevel": "red",
     "plainTitle": "Castrare chimică impusă de instanță pentru infracțiuni sexuale contra minorilor, plătită de condamnat",
-    "summaryTlDr": "Scopul de protecție a copiilor este legitim, dar textul introduce o intervenție medicală forțată asupra corpului, fără expertiză medicală, fără durată, fără reevaluare și fără consimțământ. Persoana suportă singură costul, iar refuzul duce la internare. În forma actuală, proiectul are un risc ridicat de neconstituționalitate și de condamnare la CEDO.",
+    "summaryTlDr": "Scopul de protecție a copiilor este legitim, dar textul introduce o intervenție medicală forțată asupra corpului, fără expertiză medicală, fără durată, fără reevaluare și fără consimțământ. Persoana suportă singură costul, iar refuzul poate duce la internare. În forma actuală, proiectul are un risc ridicat de neconstituționalitate și de condamnare la CEDO.",
     "initiatorClaim": "Inițiatorii spun că pedepsele actuale nu descurajează abuzurile sexuale asupra minorilor și nu reduc recidiva. Propun castrarea chimică drept măsură de siguranță preventivă, cu costuri suportate de făptuitor, invocând exemplul altor state.",
-    "realityCheck": "Proiectul adaugă castrarea chimică la lista măsurilor de siguranță (art. 108 lit. a¹ CP). Instanța o poate dispune facultativ pentru art. 218¹, 219¹ și 222, fără alte criterii. Dacă persoana nu urmează tratamentul, poate fi internată medical, deși internarea medicală (art. 110 CP) este gândită pentru bolnavi psihic sau dependenți. Costul este pus în sarcina persoanei (art. 77 alin. 2 din Legea 253/2013), deci un condamnat fără bani ajunge automat la internare. Măsura poate fi luată și provizoriu, în timpul urmăririi penale, adică înainte de orice condamnare (art. 572 CPP modificat).",
+    "realityCheck": "Proiectul adaugă castrarea chimică la lista măsurilor de siguranță (art. 108 lit. a¹ CP). Instanța o poate dispune facultativ pentru art. 218¹, 219¹ și 222, fără alte criterii. Dacă persoana nu urmează tratamentul, poate fi internată medical, deși internarea medicală (art. 110 CP) este gândită pentru bolnavi psihic sau dependenți. Costul este pus în sarcina persoanei (art. 77 alin. 2 din Legea 253/2013), deci un condamnat fără bani poate ajunge la internare. Măsura poate fi luată și provizoriu, în timpul urmăririi penale, adică înainte de orice condamnare (art. 572 CPP modificat).",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Sănătate & Educație"
@@ -153,5 +153,85 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-09T10:20:34.358Z",
+    "checkedAt": "2026-12-22T18:25:30.261Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Scopul de protecție a copiilor este legitim, dar textul introduce o intervenție medicală forțată asupra corpului, fără expertiză medicală, fără durată, fără reevaluare și fără consimțământ. Persoana suportă singură costul, iar refuzul duce la internare. În forma actuală, proiectul are un risc ridicat de neconstituționalitate și de condamnare la CEDO.",
+        "proofs": [
+          {
+            "wrong": "refuzul duce la internare",
+            "why": "Internarea nu urmează automat refuzului: textul spune doar că instanța o poate dispune.",
+            "quote": "Când persoana față de care s-a luat această măsură nu urmează tratamentul de castrare chimică, se poate dispune internarea medicală.",
+            "article": "art. 109¹ alin. (2) din Codul penal (art. I pct. 2)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Proiectul adaugă castrarea chimică la lista măsurilor de siguranță (art. 108 lit. a¹ CP). Instanța o poate dispune facultativ pentru art. 218¹, 219¹ și 222, fără alte criterii. Dacă persoana nu urmează tratamentul, poate fi internată medical, deși internarea medicală (art. 110 CP) este gândită pentru bolnavi psihic sau dependenți. Costul este pus în sarcina persoanei (art. 77 alin. 2 din Legea 253/2013), deci un condamnat fără bani ajunge automat la internare. Măsura poate fi luată și provizoriu, în timpul urmăririi penale, adică înainte de orice condamnare (art. 572 CPP modificat).",
+        "proofs": [
+          {
+            "wrong": "ajunge automat la internare",
+            "why": "Internarea pentru neurmarea tratamentului e doar o posibilitate lăsată instanței, nu o urmare automată.",
+            "quote": "Când persoana față de care s-a luat această măsură nu urmează tratamentul de castrare chimică, se poate dispune internarea medicală.",
+            "article": "art. 109¹ alin. (2) din Codul penal (art. I pct. 2)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Ajunge automat la internare cine nu face tratamentul?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Cine nu are bani pentru tratament ajunge automat la internare medicală.",
+            "said": "deci un condamnat fără bani ajunge automat la internare"
+          },
+          {
+            "model": "agy",
+            "says": "Neurmarea tratamentului, inclusiv din lipsă de bani, poate duce la internare medicală.",
+            "said": "neurmarea tratamentului poate duce la internare medicală"
+          },
+          {
+            "model": "codex",
+            "says": "Internarea e doar posibilă, nu automată, iar textul nu deosebește refuzul de lipsa banilor.",
+            "said": "Textul nu distinge între refuz, contraindicații și imposibilitatea de plată și nu clarifică raportul cu cerințele generale ale internării medicale din art. 110 Cod penal; internarea nu trebuie prezentată ca automată"
+          }
+        ],
+        "text": "Dacă persoana nu urmează tratamentul, internarea „se poate dispune”: instanța poate s-o hotărască, nu urmează automat. Au dreptate Gemini și ChatGPT.",
+        "article": "art. 109¹ alin. (2) din Codul penal (art. I pct. 2)",
+        "quote": "Când persoana față de care s-a luat această măsură nu urmează tratamentul de castrare chimică, se poate dispune internarea medicală."
+      },
+      {
+        "topic": "Cine plătește castrarea chimică în penitenciar",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Proiectul nu spune cine plătește tratamentul cât timp persoana e în penitenciar.",
+            "said": "Nu se precizează cine plătește tratamentul în penitenciar (art. 109¹ alin. 3)."
+          },
+          {
+            "model": "agy",
+            "says": "Persoana plătește castrarea chimică și cât timp e în penitenciar.",
+            "said": "costurile castrării chimice sunt suportate de persoana vizată (inclusiv în penitenciar)"
+          },
+          {
+            "model": "codex",
+            "says": "Obligația persoanei de a plăti nu are nicio excepție pentru cei încarcerați.",
+            "said": "obligația personală de plată nu are o excepție expresă pentru persoanele încarcerate"
+          }
+        ],
+        "text": "Costul castrării chimice e pus în sarcina persoanei, fără excepții, iar tratamentul continuă și în timpul pedepsei cu închisoarea. Au dreptate Gemini și ChatGPT.",
+        "article": "art. 77 alin. (2) din Legea nr. 253/2013 (art. II)",
+        "quote": "Costurile tratamentului medical sunt acoperite de la bugetul de stat, iar cele ale castrării chimice sunt suportate de către persoana față de care a fost luată acestă măsură"
+      }
+    ]
   }
 }

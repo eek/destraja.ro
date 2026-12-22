@@ -35,7 +35,7 @@
     "plainTitle": "Parcurile naționale noi nu mai pot include terenuri private fără acordul scris al proprietarilor",
     "summaryTlDr": "Proprietarii privați primesc drept de veto asupra includerii terenului lor într-un viitor parc național, iar parcurile naționale vor fi înființate doar prin lege, nu prin hotărâre de Guvern. Proprietarii câștigă o garanție reală, ariile Natura 2000 sunt protejate corect, dar textul lasă goluri care pot bloca sau fragmenta orice parc național nou.",
     "initiatorClaim": "Inițiatorii vor să protejeze proprietatea privată (art. 44 din Constituție). Pentru asta, includerea terenurilor private într-un parc național ar depinde de acordul scris al proprietarilor, iar parcul ar fi declarat prin lege dezbătută în Parlament, nu prin hotărâre a Guvernului.",
-    "realityCheck": "Orice proprietar privat, persoană sau composesorat, poate refuza includerea terenului său într-un parc național propus. Practic, fiecare proprietar poate bloca includerea propriului teren, iar perimetrul parcului poate ajunge plin de goluri sau imposibil de justificat științific. Textul nu spune ce se întâmplă cu proprietarii negăsiți, cu moștenirile nedezbătute, cu tăcerea proprietarului, cu retragerea acordului ori cu terenurile din domeniul privat al statului și al comunelor. Nu are efect retroactiv asupra parcurilor existente și nu afectează desemnările Natura 2000.",
+    "realityCheck": "Orice proprietar privat, persoană sau composesorat, poate refuza includerea terenului său într-un parc național propus. Practic, fiecare proprietar poate bloca includerea propriului teren, iar perimetrul parcului poate ajunge plin de goluri sau imposibil de justificat științific. Textul nu spune ce se întâmplă cu proprietarii negăsiți, cu moștenirile nedezbătute, cu tăcerea proprietarului, cu retragerea acordului ori cu terenurile din domeniul privat al statului și al comunelor. Nu are efect retroactiv asupra parcurilor existente și nu afectează desemnările Natura 2000. Pentru că parcul național se declară prin lege, nu prin hotărâre de Guvern, proprietarii și organizațiile de mediu nu mai pot cere anularea declarării în contencios administrativ.",
     "affectedGroups": [
       "Proprietari & Imobiliare",
       "Agricultură & Mediu",
@@ -154,5 +154,51 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:19:38.112Z",
+    "checkedAt": "2026-12-22T18:25:38.795Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Orice proprietar privat, persoană sau composesorat, poate refuza includerea terenului său într-un parc național propus. Practic, fiecare proprietar poate bloca includerea propriului teren, iar perimetrul parcului poate ajunge plin de goluri sau imposibil de justificat științific. Textul nu spune ce se întâmplă cu proprietarii negăsiți, cu moștenirile nedezbătute, cu tăcerea proprietarului, cu retragerea acordului ori cu terenurile din domeniul privat al statului și al comunelor. Nu are efect retroactiv asupra parcurilor existente și nu afectează desemnările Natura 2000.",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Lipsea un efect: parcul se declară acum prin lege, iar o lege nu se poate ataca în contencios administrativ, cum se poate o hotărâre de Guvern.",
+            "quote": "prin lege, pentru parcuri naționale, cu avizul Academiei Române",
+            "article": "art. unic pct. 2 (art. 8 alin. (1) lit. b¹))",
+            "found": "agy"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "E constituțional acordul obligatoriu al proprietarilor?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Acordul obligatoriu e neconstituțional: Constituția cere echilibru între proprietate și protecția mediului, nu un veto fără compensare.",
+            "said": "Constituția cere echilibru între proprietate și sarcinile de protecție a mediului, nu un veto absolut fără alternativă de compensare/expropriere"
+          },
+          {
+            "model": "claude",
+            "says": "Legiuitorul poate da proprietarilor o garanție în plus, deci acordul obligatoriu nu e în sine neconstituțional.",
+            "said": "Legiuitorul poate totuși alege să ofere o garanție suplimentară, deci soluția nu este în sine neconstituțională."
+          },
+          {
+            "model": "codex",
+            "says": "Neconstituționalitatea nu rezultă automat din text. Depinde de justificarea și de efectele concrete ale acordului.",
+            "said": "riscul de neconstituționalitate depinde de justificarea și efectele concrete ale mecanismului, fără a rezulta automat din text."
+          }
+        ],
+        "text": "Proiectul face acordul scris obligatoriu pentru terenurile private și nu prevede compensații. Din text nu se poate lămuri dacă asta încalcă Constituția. Asta ar hotărî Curtea Constituțională.",
+        "article": "art. unic pct. 2 (art. 8 alin. (1) lit. b¹))",
+        "quote": "Includerea în perimetrul propus al parcului național a terenurilor aflate în proprietate privată este condiționată de acordul prealabil, exprimat în scris, al proprietarilor acestor terenuri."
+      }
+    ]
   }
 }

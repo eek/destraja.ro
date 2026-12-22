@@ -466,6 +466,26 @@ test('HTTP: prefixul /acte (destraja.ro/acte, prin Worker) și cheia originii', 
   }
 });
 
+test('HTTP: hotărârile Guvernului intră în sitemap doar din 2015 încoace', async () => {
+  const fx2 = buildFixture({ outDir: path.join(tmp, 'hg'), generation: 1, synthetic: false });
+  const db = new DatabaseSync(path.join(fx2.genDir, 'meta.sqlite'));
+  db.exec("UPDATE acts SET kind = 'hg', act_date = '2014-12-30' WHERE slug = 'lege-203-1999'; UPDATE acts SET kind = 'hg', act_date = '2015-01-07' WHERE slug = 'lege-95-2006'");
+  db.close();
+  const rel = path.join(tmp, 'rel-hg');
+  fs.mkdirSync(rel, { recursive: true });
+  fs.writeFileSync(path.join(rel, 'manifest.json'), JSON.stringify({ id: 'test', launched: true }));
+  const s = createActeServer({ dataDir: fx2.dataDir, releaseDir: rel, pollMs: 100000, ratePerMin: 30, log: () => {} });
+  await new Promise((r) => s.server.listen(0, '127.0.0.1', r));
+  try {
+    const map = (await get(s.server.address().port, '/sitemap-1.xml')).body.toString();
+    assert.ok(map.includes('/acte/lege-95-2006<'));
+    assert.ok(!map.includes('/acte/lege-203-1999<'));
+  } finally {
+    s.close?.();
+    s.server.close();
+  }
+});
+
 test('HTTP: înainte de lansare, noindex peste tot și sitemap gol', async () => {
   const s = createActeServer({ dataDir: fx.dataDir, releaseDir: path.join(tmp, 'norel'), pollMs: 100000, log: () => {} });
   await new Promise((r) => s.server.listen(0, '127.0.0.1', r));

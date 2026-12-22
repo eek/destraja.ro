@@ -163,7 +163,6 @@ const manifest = {
   // --data-schema 2-2: doar pentru repetiția unei versiuni incompatibile (activarea trebuie s-o refuze).
   data_schema: opts['data-schema'] ? { min: Number(opts['data-schema'].split('-')[0]), max: Number(opts['data-schema'].split('-')[1]) } : SCHEMA_SUPPORTED,
   node: '24',
-  sitemap_kinds: ['lege', 'oug', 'og', 'cod', 'decret-lege', 'constitutie'],
   // Fără --launch: noindex peste tot, sitemap gol. La --publish trebuie spus unul dintre --launch și --unlaunch.
   launched: opts.launch,
   // Formularele de raportare apar doar cu cheia reală (cea de test, 1x0000…, e doar pentru dezvoltare).

@@ -24,7 +24,10 @@ const IMG_CC = 'public, max-age=604800, stale-while-revalidate=86400';
 const TYPES = { '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.svg': 'image/svg+xml', '.png': 'image/png', '.js': 'text/javascript; charset=utf-8', '.ico': 'image/x-icon', '.webp': 'image/webp' };
 const LOOPBACK = new Set(['127.0.0.1', 'localhost', '[::1]', '::1']);
 const SITEMAP_SIZE = 45000;
-const DEFAULT_SITEMAP_KINDS = ['lege', 'oug', 'og', 'cod', 'decret-lege', 'constitutie'];
+// Ce intră în sitemap. Hotărârile Guvernului din 22 decembrie 2026, întâi cele din 2015 încoace (vreo 14.000 din 46.000);
+// urmează cele mai vechi, ordinele și, la urmă, deciziile CCR, după ce se vede cum le primesc Google și mașina de căutare.
+const SITEMAP_KINDS = ['lege', 'oug', 'og', 'cod', 'decret-lege', 'constitutie'];
+const SITEMAP_HG_FROM = '2015-01-01';
 
 export function createActeServer(opts) {
   const o = {
@@ -358,10 +361,10 @@ export function createActeServer(opts) {
   const sitemapStmts = new WeakMap();
   function sitemapQuery(g) {
     if (sitemapStmts.has(g)) return sitemapStmts.get(g);
-    const kinds = release.sitemapKinds;
+    const kinds = SITEMAP_KINDS;
     // Legile al căror text e un cod au pagina canonică a codului, deci în sitemap stă doar ea.
     const laws = g.db.prepare("SELECT id FROM acts WHERE kind = 'cod' AND code_of IS NOT NULL").all().map(({ id }) => g.codePair(g.byId(id))?.law.id).filter(Boolean);
-    const where = `id NOT IN (${laws.join(',')}) AND indexable = 1 AND text_policy = 'show' AND (flags IS NULL OR flags = '[]') AND kind IN (${kinds.map(() => '?').join(',')})`;
+    const where = `id NOT IN (${laws.join(',')}) AND indexable = 1 AND text_policy = 'show' AND (flags IS NULL OR flags = '[]') AND (kind IN (${kinds.map(() => '?').join(',')}) OR (kind = 'hg' AND act_date >= '${SITEMAP_HG_FROM}'))`;
     const s = {
       count: () => g.db.prepare(`SELECT count(*) AS n FROM acts WHERE ${where}`).get(...kinds).n,
       page: (n) => g.db.prepare(`SELECT slug, updated_at FROM acts WHERE ${where} ORDER BY id LIMIT ? OFFSET ?`).all(...kinds, SITEMAP_SIZE, (n - 1) * SITEMAP_SIZE),
@@ -650,7 +653,6 @@ export function loadRelease(dir) {
     launched: manifest.launched === true,
     template,
     csp,
-    sitemapKinds: manifest.sitemap_kinds || DEFAULT_SITEMAP_KINDS,
   };
 }
 

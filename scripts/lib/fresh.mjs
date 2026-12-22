@@ -17,6 +17,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { BASELINE_METHOD, baselinePrompt, billStages, bucharestDay, isEnded, textHashOf, titleAct } from './baseline.mjs';
+import { publishedDocuments } from './council.mjs';
 
 export const DEFAULT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -227,20 +228,36 @@ export function checkAnalysis(inp, slug) {
   return a?.consensus ? inputReasons(inp, slug, a, textNameOf(slug, a.coverage?.form ?? a.version ?? 'initiator')) : null;
 }
 
-const FORM_NAME = { initiator: 'forma inițiatorului', actualizata: 'forma actualizată a inițiatorului', senat: 'forma adoptată de Senat', camera: 'forma adoptată de Camera Deputaților' };
+const FORM_NAME = { initiator: 'forma inițiatorului', actualizata: 'forma actualizată a inițiatorului', senat: 'forma adoptată de Senat', camera: 'forma adoptată de Camera Deputaților', ordonanta: 'ordonanța publicată', proiect: 'proiectul publicat de minister' };
 /**
- * Ce a citit consiliul la analiza principală a unui proiect: textul formei analizate (cu ordonanța, la o lege de aprobare),
- * expunerea de motive și articolele în vigoare. După el se judecă rapoartele cititorilor; până pe 22 decembrie 2026 li se dădea
- * mereu forma inițiatorului, iar la 80 de proiecte forma analizată nu era deloc acolo. Null când textul s-a schimbat de la analiză.
+ * Ce a citit consiliul la analiza principală a unui proiect, pe bucăți: textul formei analizate (cu ordonanța, la o lege de
+ * aprobare, și cu anexele, la un proiect de la ministere), expunerea de motive și articolele în vigoare. Null când textul
+ * s-a schimbat de la analiză.
  */
-export function analysedText(inp, slug) {
+export function analysedParts(inp, slug) {
   const a = inp.analysis(slug);
   const form = a?.coverage?.form ?? a?.version ?? 'initiator';
   const name = textNameOf(slug, form);
   const text = a?.consensus && inp.formText(slug, name);
   if (!text || (a.coverage?.marker && markerOf(text) !== a.coverage.marker)) return null;
-  const memo = inp.texts(slug).expunere_motive?.trim();
-  return [`[TEXTUL ANALIZAT: ${FORM_NAME[form]}]\n${text.trim()}`, memo && `[EXPUNEREA DE MOTIVE]\n${memo.slice(0, 60_000)}`, inp.law(slug, name)?.text].filter(Boolean).join('\n\n');
+  const t = inp.texts(slug);
+  const oug = ordinance(slug);
+  const memo = t[oug ? 'nota_fundamentare' : 'expunere_motive']?.trim();
+  const annexes = slug.startsWith('guv-') && publishedDocuments(inp.json('data', 'guvern', 'index.json')?.proiecte.find((p) => p.slug === slug)?.documente, t).text;
+  return {
+    oug,
+    text: `[TEXTUL ANALIZAT: ${FORM_NAME[form]}]\n${text.trim()}${annexes ? `\n\n${annexes}` : ''}`,
+    memo: memo ? `[${oug ? 'NOTA DE FUNDAMENTARE' : 'EXPUNEREA DE MOTIVE'}]\n${memo.slice(0, 60_000)}` : null,
+    law: inp.law(slug, name)?.text ?? null,
+  };
+}
+/**
+ * Aceleași bucăți, ca un singur text: după el se judecă rapoartele cititorilor. Până pe 22 decembrie 2026 li se dădea mereu
+ * forma inițiatorului, iar la 80 de proiecte forma analizată nu era deloc acolo.
+ */
+export function analysedText(inp, slug) {
+  const p = analysedParts(inp, slug);
+  return p && [p.text, p.memo, p.law].filter(Boolean).join('\n\n');
 }
 
 /** Forma analizei principale din dosarul formelor: la Cameră cea analizată acum, la Senat cea actualizată. */

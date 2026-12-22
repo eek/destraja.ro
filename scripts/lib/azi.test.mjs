@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { register } from 'node:module';
 
 register('./ts-resolve.mjs', import.meta.url);
-const { ATTENTION_MIN, attentionPoints, forPage, previousWorkday, rankToday } = await import('../../src/lib/azi.ts');
-const { chamberItem, chamberStep, senateItem, senateStep } = await import('../../src/lib/azi-data.ts');
+const { ATTENTION_MIN, attentionPoints, forPage, ministryItem, newsOrder, previousWorkday, rankToday } = await import('../../src/lib/azi.ts');
+const { chamberItem, chamberStep, ougItem, senateItem, senateStep } = await import('../../src/lib/azi-data.ts');
 const { closingSoon, openDeadlines } = await import('../../src/lib/termene.ts');
 
 // Joi, 26 noiembrie 2026; ultima actualizare de dinainte: miercuri, 25.
@@ -160,16 +160,14 @@ test('rândul afișat: pasul cel mai important; termenul apropiat stă separat',
   assert.equal(c.main.text, 'Intrat în consultare');
 });
 
-test('forPage păstrează toate noutățile săptămânii și primele termene; pașii vechi rămân pe dinafară', () => {
-  // Cu primele 40 de proiecte, pagina număra 51 de „noutăți ale săptămânii” din 144.
-  const many = Array.from({ length: 60 }, (_, i) => item(`p${i}`, { score: i / 6, events: [ev('etapa', '2026-11-25', 45)] }));
+test('forPage păstrează noutățile săptămânii și toate termenele deschise; pașii vechi rămân pe dinafară', () => {
   const far = item('termen-departe', { level: 'red', score: 9, deadlines: [dl('2026-12-30')] });
   const quiet = item('vechi', { events: [ev('etapa', '2026-11-15', 90)] });
   const mixed = item('pasi', { events: [ev('etapa', '2026-11-15', 90), ev('nou', '2026-11-24')] });
-  const kept = forPage([...many, far, quiet, mixed], TODAY, 5);
-  assert.equal(kept.length, 62);
-  assert.ok(kept.some((i) => i.key === 'termen-departe'), 'termenul intră prin lista termenelor');
-  assert.deepEqual(kept.find((i) => i.key === 'pasi').events.map((e) => e.date), ['2026-11-24']);
+  const unread = item('fara-analiza', { level: null, score: null, events: [ev('etapa', '2026-11-25', 45)] });
+  const kept = forPage([far, quiet, mixed, unread], TODAY);
+  assert.deepEqual(kept.map((i) => i.key), ['termen-departe', 'pasi']);
+  assert.deepEqual(kept[1].events.map((e) => e.date), ['2026-11-24']);
 });
 
 // ─── Un proiect al Senatului ajuns la Cameră (22 decembrie 2026) ─────────────────────────────────────────────────
@@ -254,7 +252,45 @@ test('„Se închide curând”: riscul cel mai mare întâi, din orice institu�
     'b654 consultare-senat',
     'plx-1 amendamente',
     'plx-2 consultare-camera',
+    // Celelalte vin după, ca lista să nu rămână goală de sărbători.
+    'departe consultare-senat',
   ]);
+});
+
+test('„Se închide curând” într-o zi fără termene apropiate: cele care se închid primele, oricare ar fi riscul', () => {
+  const open = openDeadlines([item('b1', { level: 'red', score: 9, deadlines: [dl('2027-01-15')] }), item('b2', { level: 'green', score: 2, deadlines: [dl('2027-01-08')] })], '2027-01-02');
+  assert.deepEqual(closingSoon(open, 3).map((d) => d.item.key), ['b2', 'b1']);
+});
+
+test('proiectul unui minister intră între termene cu felul actului și ministerul', () => {
+  // Proiectul de OUG despre Banca de dezvoltare (BID), în consultare până pe 26 decembrie 2026.
+  const row = { slug: 'guv-mf-20261216-adb298', institutie: 'Ministerul Finanțelor', tip: 'OUG', titlu: 'Ordonanță', publicat: '2026-12-16', termen: '2026-12-26', deschis: true, act: null, risk: { level: 'yellow', score: 6.5, plainTitle: 'Banca de dezvoltare a statului' } };
+  const [d] = openDeadlines([ministryItem(row)], NOW);
+  assert.deepEqual([d.kind, d.days, d.href, d.item.numar], ['consultare-minister', 4, '/guvern/guv-mf-20261216-adb298', 'Ordonanță de urgență, Ministerul Finanțelor']);
+});
+
+test('o ordonanță de urgență e nouă în ziua analizei, nu în cea a publicării', () => {
+  // OUG 51/2026: publicată vineri, 11 decembrie, analizată luni, 14.
+  const oug51 = { slug: 'oug-51-2026', n: 51, year: 2026, inForce: '2026-12-11', mo: { number: 1012, bis: false, date: '2026-12-11' } };
+  const a = { updatedAt: '2026-12-14T08:24:52.707Z', consensus: { plainTitle: 'Titlu', riskLevel: 'green', riskScore: 2.7 } };
+  const [r] = rankToday([ougItem(oug51, a, '2026-12-01')], '2026-12-15', '2026-12-15');
+  assert.deepEqual([r.numar, r.main.text, r.main.date, r.main.fresh], ['OUG nr. 51/2026', 'Ordonanță de urgență în vigoare din 11 decembrie', '2026-12-14', true]);
+});
+
+test('ordinea noutăților: risc ridicat și ordonanțe, restul noutăților, analizele proiectelor vechi, restul săptămânii, presa', () => {
+  const press = { attention: { press: 3, positions: 0, opinions: 0 } };
+  const ranked = rankToday(
+    [
+      item('presa', { ...press, events: [ev('presa', '2026-12-21', 10)] }),
+      item('saptamana', { ...press, events: [ev('etapa', '2026-12-17', 90)] }),
+      item('plx-179-2022', { level: 'red', score: 7.7, events: [ev('analiza', NOW, 55)] }),
+      item('b739', { ...press, level: 'green', score: 2.3, events: [ev('nou', '2026-12-21')] }),
+      item('oug-52-2026', { chamber: 'guvern', score: 6, events: [ev('nou', '2026-12-21')] }),
+      item('b731', { level: 'red', score: 7.5, events: [ev('nou', '2026-12-21')] }),
+    ],
+    NOW,
+  );
+  assert.deepEqual(newsOrder(ranked).map((p) => p.key), ['b731', 'oug-52-2026', 'b739', 'plx-179-2022', 'saptamana', 'presa']);
 });
 
 test('fișa Senatului: adoptat, trimis la Cameră, rapoarte; restul nu e o etapă', () => {

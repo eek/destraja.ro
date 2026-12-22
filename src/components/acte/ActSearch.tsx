@@ -37,7 +37,7 @@ function moLine(mo: Hit['mo']) {
  * Enter fără o sugestie aleasă deschide toate rezultatele. Tiparul e combobox-ul ARIA, ca la căutarea proiectelor.
  * Paginile actelor vin de la serverul actelor, nu din build-ul site-ului, deci le deschidem cu o navigare întreagă.
  */
-export default function ActSearch({ from }: { from: 'mo' | 'acasa' }) {
+export default function ActSearch() {
   const id = useId();
   const listId = `${id}-lista`;
   const form = useRef<HTMLFormElement>(null);
@@ -91,12 +91,12 @@ export default function ActSearch({ from }: { from: 'mo' | 'acasa' }) {
     setOpen(false);
     setActive(-1);
     if (o.kind === 'act') {
-      track('act_search_open', { act_id: o.hit.act_id, from, rank: hits.indexOf(o.hit) + 1 });
+      track('act_search_open', { act_id: o.hit.act_id, rank: hits.indexOf(o.hit) + 1 });
       window.location.assign(pathOf(o.hit.url));
     } else if (o.kind === 'bills') {
       window.location.assign(searchHref(text));
     } else {
-      track('act_search', { from });
+      track('act_search');
       window.location.assign(actSearchHref(text));
     }
   };

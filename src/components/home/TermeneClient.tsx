@@ -61,7 +61,7 @@ export default function TermeneClient({ items, guvern, builtOn }: { items: AziIt
           {filter === 'toate' ? countWord(shown.length, 'termen deschis', 'termene deschise') : `${DEADLINE_TEXT[filter]}: ${countWord(shown.length, 'termen deschis', 'termene deschise')}`}
         </p>
         {shown.length > 0 ? (
-          <ol className="mt-2 border-y border-line">
+          <ol className="mt-2 border-b border-line">
             {shown.map((d) => (
               <DeadlineRow key={d.key} d={d} from="pagina-termene" />
             ))}
@@ -71,7 +71,7 @@ export default function TermeneClient({ items, guvern, builtOn }: { items: AziIt
             Niciun termen deschis acum. Lista se actualizează în fiecare zi lucrătoare.
           </p>
         )}
-        <GuvernDeadlines rows={guvern} builtOn={builtOn} shown={Infinity} heading="h2" />
+        <GuvernDeadlines rows={guvern} builtOn={builtOn} />
       </div>
       <HowToAct className="lg:sticky lg:top-24" />
     </div>

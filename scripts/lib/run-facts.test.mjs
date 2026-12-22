@@ -122,6 +122,27 @@ test('runRecorder: faptele de pe drum și de la sfârșit', () => {
   assert.equal(runRecorder({ start: t0 }).facts({ end: t0 + 1000 }).published, null);
 });
 
+test('două publicări: orele amândurora, și în e-mailul de la 18:00', () => {
+  const t0 = at('09:30');
+  const rec = runRecorder({ start: t0 });
+  rec.issue({ title: 'a doua publicare n-a mers', why: 'Build-ul a eșuat.', next: 'Site-ul are datele de la 11:42.' });
+  const send = (kind, facts) => runEmail({ kind, day: DAY, facts, problems: ['x'], now: new Date(at('18:00')) });
+  assert.match(send('unfinished', rec.facts()).text, /Pornită la 09:30 · încă nepublicat azi/);
+  rec.published(true, at('11:42'));
+  assert.match(send('unfinished', rec.facts()).text, /Pornită la 09:30 · publicat la 11:42\./);
+  // A doua căzută: site-ul are datele de la prânz, deci nu e „nepublicat”.
+  const failed = send('failed', rec.facts({ end: at('16:10') }));
+  assert.equal(failed.subject, '17 dec.: publicat · o problemă');
+  assert.match(failed.text, /09:30 → 16:10 · publicat la 11:42\./);
+
+  rec.published(true, at('15:50'));
+  assert.match(send('failed', rec.facts({ end: at('16:10') })).html, /publicat la 11:42 și la 15:50/);
+  // Jurnalul spune la fel, pentru previzualizare (scripts/straja-run-mail.mjs).
+  const log = ['[09:30:00] === Actualizarea din 2026-12-17 ===', '[11:39:00] ▶ Publicare: …', '[11:42:00] ✓ Publicare (180s)', '[15:47:00] ▶ Publicare: …', '[15:50:00] ✓ Publicare (180s)', '[16:10:00] === Gata: publicat ==='].join('\n');
+  const facts = factsFromLog(parseRunLog(log, DAY), { day: DAY });
+  assert.deepEqual([facts.publishedAt, facts.republishedAt], [132 * 60, 380 * 60]);
+});
+
 test('timeline: bucățile apropiate de pe același culoar se unesc; pașii scurți nu sunt „lungi”', () => {
   const tl = timeline([
     { name: 'A', lane: 0, from: 0, to: 600 },

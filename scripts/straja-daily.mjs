@@ -2,44 +2,59 @@
 // Actualizarea de dimineață: luni–vineri la 09:30 prin launchd (scripts/launchd/; între 08:10 și 09:10 Mac-ul e pe drum, fără rețea), sau manual cu
 // `npm run straja:daily`.
 //
+// Rularea merge în linie dreaptă și publică de două ori: o dată după surse, analizele noi și listele lor, cu alertele
+// cititorilor (pe la prânz), și încă o dată după întreținerea care ține ore, dacă s-a schimbat ceva. Până pe 22 decembrie 2026
+// publica o singură dată, la capăt: mediana ultimelor 14 rulări era 16:06, iar cea mai târzie 23:55.
+//
+// Partea întâi (sources):
 // 1. senat.ro → data/senat-bills.json (citit de VM-ul destraja la 07:30 și 12:30, ca proiectele noi să vină și cu Mac-ul
 //    adormit; Mac-ul citește singur doar când lista VM-ului nu e de azi, lib/senat-vm.mjs), cu PDF-urile noi și textul
-//    lor: scanările citite cu MinerU și verificate pagină cu pagină cu Tesseract (straja-sync, scripts/lib/pdf-text.mjs); documentele noi ale proiectelor ieșite din consultare
-//    se citesc într-un pas separat, cu bugetul lui (straja-sync --texte); apoi textul în vigoare al articolelor modificate, de pe
-//    legislatie.just.ro, pentru proiectele noi sau schimbate și pentru legile cu textul schimbat (straja-baseline). Portalul
-//    care nu răspunde se încearcă iar înaintea analizelor Camerei și înaintea publicării, iar analizele făcute între timp
-//    fără lege se refac primele (lib/redo.mjs)
-//    Apoi prospețimea (scripts/check-fresh.mjs, lib/fresh.mjs): câte rezultate derivate sunt făcute din altă analiză,
-//    alt text, altă lege în vigoare sau altă versiune a instrucțiunilor (rândul „Prospețime” din jurnal); pașii care le
-//    fac își iau coada de acolo, cele mai riscante întâi, în bugetul lor zilnic: analizele învechite (--stale, 3 cu tot cu
-//    cele refăcute pentru că le lipsea legea, doar cu toate trei modelele), formele și comparațiile (--versions --refresh, 3), amendamentele (10), „ce e bine și ce
-//    strică” (30), memoriile .docx (toate). Se verifică din nou înainte de build; site-ul arată ce a rămas învechit cu nota
-//    „din analiza anterioară, se actualizează”.
-// 2. analiza celor trei modele pentru proiectele noi (straja-council <slug>), apoi motivele avizelor negative CES (straja-ces);
-//    la Cameră, și amendamentele din rapoartele comisiilor, cu autorii lor (straja-amendments), apoi voturile nominale din
-//    plen ale fișelor noi sau schimbate, la Cameră și la Senat (straja-votes), apoi avizele comisiilor Camerei, cu
-//    verdictul citit din PDF (straja-avize --comisii)
-// 3. presa pentru proiectele aflate în consultare (straja-news), apoi poziția articolelor noi față de proiect, cu
-//    GLiDE (local), d3-ultra (System One) și GPT-6 Luna (straja-stance)
-// 4. pozițiile organizațiilor (straja-positions --due): proiectele cu risc ridicat sau cu cel mult 3 zile până la
-//    termen zilnic, cele cu risc moderat la 3 zile, restul o dată pe săptămână; cel mult 16 proiecte pe zi
-// 5. datele de contact oficiale ale parlamentarilor (straja-mps): în fiecare zi inițiatorii noi, apoi cel mult 15 fișe
-//    de deputați mai vechi de 3 săptămâni, în pauza comună a cdep.ro
-// 6. textul articolelor pomenite pe paginile proiectelor (straja-citari → data/citari), motorul zilnic de trimiteri și
-//    conflicte legislative + Akoma Ntoso + Lean 4 (straja-trimiteri-daily → .cache/trimiteri + data/trimiteri.json),
-//    apoi rapoartele cititorilor din D1 (straja-reports)
-// 7. memoriile .docx pentru proiectele noi sau corectate (straja-docx <slug>…)
-// 8. copiile documentelor (straja-documente: sursele verificate săptămânal, câte o cincime pe zi, apoi arhiva în R2 și pe
-//    NAS); exportul bibliotecii de acte (acte-links) și, din el, publicarea legilor proiectelor noastre și cifrele de pe
-//    /monitorul-oficial (straja-mo); verificările, migrațiile D1, build și publicare pe Cloudflare
-// 9. ediția zilnică a alertelor pe e-mail, doar după o publicare reușită și doar dacă lista Senatului a fost citită
-//    azi (straja-digest --send); o ediție rămasă neterminată dintr-o zi trecută pleacă întâi, iar cea de azi așteaptă
-//    până pleacă aceea toată
-// 10. commit cu datele zilei (doar data, public/docs și public/email, și doar de pe main), apoi push pe GitHub, după ce
-//    preia ce s-a aprobat între timp prin PR. Commit-urile și legătura cu GitHub trec prin 1Password: când e blocat
-//    apare o notificare și mai încercăm de trei ori, la zece minute. Ce rămâne necomis îl comite rularea următoare,
-//    înaintea datelor ei, cu ziua lui (.cache/commit-pending). Cu cheia ~/.ssh/destraja_github (doar a rulării, doar
-//    pentru depozitul ăsta) legătura cu GitHub nu mai trece prin 1Password
+//    lor: scanările citite cu MinerU și verificate pagină cu pagină cu Tesseract (straja-sync, scripts/lib/pdf-text.mjs);
+//    ordonanțele noi (straja-oug); apoi textul în vigoare al articolelor modificate, de pe legislatie.just.ro, pentru
+//    proiectele noi sau schimbate și pentru legile cu textul schimbat (straja-baseline). Portalul care nu răspunde se
+//    încearcă iar înaintea analizelor Camerei, înaintea primei publicări și după ea, iar analizele făcute între timp fără
+//    lege se refac primele (lib/redo.mjs)
+// 2. analiza celor trei modele pentru proiectele noi (straja-council): Senat, ordonanțe, ministere (straja-guvern), apoi
+//    Camera, după listele, ordinile de zi și fișele ei (straja-camera, straja-cdep-agenda, straja-cdep-plen, straja-cdep-vechi,
+//    straja-cdep) și voturile din plen (straja-votes)
+// 3. rapoartele cititorilor din D1 (straja-reports); „ce e bine și ce strică” (straja-balance) și textul articolelor pomenite
+//    (straja-citari) pentru proiectele în consultare și cele analizate azi; memoriile .docx care lipsesc (straja-docx)
+// 4. agendele Senatului, copiile PDF-urilor (straja-documente --arhiva), exportul bibliotecii de acte (acte-links) și, din el,
+//    legile proiectelor noastre și cifrele de pe /monitorul-oficial (straja-mo)
+//
+// Prima publicare: datele verificate, codul terminat, migrațiile D1, build, verificarea SEO, Cloudflare, serverul actelor.
+// Apoi rezultatele rapoartelor și ediția de alerte (straja-digest --send), doar dacă lista Senatului a fost citită azi; o
+// ediție rămasă neterminată dintr-o zi trecută pleacă întâi, iar cea de azi așteaptă până pleacă aceea toată. Cel mult o
+// ediție pe zi. Alertele au pozițiile presei de ieri: cele de azi se fac după. Apoi commit cu datele, ca HEAD să fie ce e
+// pe site.
+//
+// Partea a doua (upkeep), cu bugetele ei zilnice:
+// 5. textele documentelor noi ale proiectelor ieșite din consultare (straja-sync --texte) și legea lor; prospețimea
+//    (scripts/check-fresh.mjs, lib/fresh.mjs): câte rezultate derivate sunt făcute din altă analiză, alt text, altă lege în
+//    vigoare sau altă versiune a instrucțiunilor. Pașii care le fac își iau coada de acolo, cele mai riscante întâi:
+//    analizele învechite (--stale, 3 cu tot cu cele refăcute pentru că le lipsea legea, doar cu toate trei modelele), formele
+//    și comparațiile (--versions --refresh, 3), amendamentele din rapoartele comisiilor (straja-amendments, 10), „ce e bine
+//    și ce strică” (30 cu tot cu cele din partea întâi)
+// 6. avizele: CES (straja-ces), instituțiile și comisiile Camerei, cu verdictul citit din PDF (straja-avize)
+// 7. presa (straja-news; lunea și căutarea pe web), poziția articolelor față de proiect, cu GLiDE (local), d3-ultra (System
+//    One) și GPT-6 Luna (straja-stance), pozițiile organizațiilor (straja-positions --due: proiectele cu risc ridicat sau cu
+//    cel mult 3 zile până la termen zilnic, cele cu risc moderat la 3 zile, restul o dată pe săptămână; cel mult 16 pe zi),
+//    ce s-a mai întâmplat (straja-istoric)
+// 8. datele de contact ale parlamentarilor (straja-mps): inițiatorii noi, apoi cel mult 15 fișe de deputați mai vechi de 3
+//    săptămâni, în pauza comună a cdep.ro; ordonanțele vechi (straja-council --oug --backfill)
+// 9. textul articolelor pomenite pe toate paginile (straja-citari → data/citari), motorul de trimiteri și conflicte + Akoma
+//    Ntoso + Lean 4 (straja-trimiteri-daily → .cache/trimiteri + data/trimiteri.json), jurnalul complet, memoriile învechite
+// 10. documentele verificate la sursă (straja-documente --verifica: o cincime pe zi), apoi arhiva lor, în R2 și pe NAS
+//
+// A doua publicare trece prin aceleași porți și se face doar dacă s-a schimbat ceva din ce intră în build. E și plasa primei:
+// dacă aceea n-a mers, publică tot și trimite alertele. La sfârșit, commit cu datele zilei (doar data, public/docs și
+// public/email, și doar de pe main), apoi push pe GitHub, după ce preia ce s-a aprobat între timp prin PR. Commit-urile și
+// legătura cu GitHub trec prin 1Password: când e blocat apare o notificare și mai încercăm de trei ori, la zece minute. Ce
+// rămâne necomis îl comite rularea următoare, înaintea datelor ei, cu ziua lui (.cache/commit-pending). Cu cheia
+// ~/.ssh/destraja_github (doar a rulării, doar pentru depozitul ăsta) legătura cu GitHub nu mai trece prin 1Password
+//
+// Oprită și repornită de mână, rularea o ia de la capăt: pașii se reiau de unde au rămas cozile lor, prima publicare se face
+// dacă s-a schimbat ceva de la ultima, iar alertele plecate deja nu mai pleacă o dată.
 //
 // Un pas care eșuează nu oprește restul. Nici datele stricate nu opresc publicarea (lib/publish-gate.mjs, la pornire și
 // înainte de build): un fișier sau un rând care nu se poate folosi ia varianta lui publicată ultima oară, iar unul care n-a
@@ -61,7 +76,7 @@
 //   --no-deploy   rulează tot, fără build, publicare și e-mailuri
 //   --test-alert  cere doar un e-mail de probă de la supraveghere și iese
 //
-// Pauză: cât există .cache/publish-paused, rularea adună datele (pașii 1–7), dar nu aplică migrațiile, nu publică, nu
+// Pauză: cât există .cache/publish-paused, rularea adună datele, dar nu aplică migrațiile, nu publică, nu
 // trimite e-mailuri și nu face commit sau push. Scoți fișierul când vrei să publici din nou.
 // Ediție specială: un nume în .cache/digest-anunt (de exemplu „camera”) face din ediția zilei anunțul acela
 // (straja-digest --anunt=…); fișierul se șterge după ce anunțul a plecat.
@@ -91,8 +106,9 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { guardArgs } from './lib/args.mjs';
 import { awakeClock, formatSleep } from './lib/awake-clock.mjs';
-import { failedPageSlug, repairData, restoreSlug, unfinishedCode } from './lib/publish-gate.mjs';
+import { failedPageSlug, lockHeld, repairData, restoreSlug, siteFingerprint, takeLock, unfinishedCode } from './lib/publish-gate.mjs';
 import { analysesWithoutLaw } from './lib/redo.mjs';
+import { writeFileAtomic } from './lib/atomic.mjs';
 import { runStep, signalAll, tree } from './lib/step-runner.mjs';
 import { sourceLine } from './lib/senat-vm.mjs';
 import { GIT_ISSUE, billLabel, handTodo, idleIssue, missingAnalysisIssue, repairIssues, reportsTodo, runRecorder, sourceTodos, staleLine, stepQueue } from './lib/run-facts.mjs';
@@ -108,10 +124,12 @@ const ANUNT_FILE = path.join(ROOT, '.cache', 'digest-anunt');
 const AGENDA_VM = path.join(ROOT, '.cache', 'agenda-vm');
 // Pornește pasul paginilor de acte (acte-server/tools/release.mjs); conține opțiunile lui, de exemplu „--reports”.
 const ACTE_RELEASE = path.join(ROOT, '.cache', 'acte-release');
-// Cât construim și publicăm, recuperarea proiectelor vechi de la Cameră (scripts/camera-backlog.sh) nu pornește loturi
-// noi: OCR-ul ei lua din procesoare build-ului (11 decembrie 2026: 437 s, față de ~250 s fără ea). Fișierul ține PID-ul
-// rulării, ca un fișier rămas după o oprire bruscă să nu țină recuperarea pe loc.
+// Lacătul publicării, cu PID-ul cui publică: o singură publicare odată (takeBuildLock). Cât e luat, nici recuperarea
+// proiectelor vechi de la Cameră (scripts/camera-backlog.sh) nu pornește loturi noi: OCR-ul ei lua din procesoare
+// build-ului (11 decembrie 2026: 437 s, față de ~250 s fără ea).
 const BUILD_LOCK = path.join(ROOT, 'ops', 'build.lock');
+// Ultima publicare reușită a rulării: { day, at, site }, cu amprenta a ce a intrat în build (lib/publish-gate.mjs).
+const LAST_PUBLISHED = path.join(ROOT, '.cache', 'ultima-publicare.json');
 // Imaginile de previzualizare desenate deja (src/og/cache.ts); cele nefolosite de 30 de zile se șterg înainte de build.
 const OG_CACHE = path.join(ROOT, '.cache', 'og');
 
@@ -136,6 +154,8 @@ const REPORTS_LOCK = path.join(ROOT, 'ops', 'reports.lock');
 const REPORTS_UNPUBLISHED = path.join(ROOT, '.cache', 'rapoarte-nepublicate');
 // Ediția de e-mail oprită pe drum (straja-digest.mjs): ziua ei și ce cuprindea.
 const DIGEST_PENDING = path.join(DATA, 'digests', 'pending.json');
+// Ce au primit deja abonații; `day` e ziua ultimei ediții plecate întregi (sau fără nimic nou de trimis).
+const DIGEST_STATE = path.join(DATA, 'digests', 'state.json');
 // Ce intră în commit-ul zilei, și ziua datelor rămase necomise la o rulare trecută.
 // lean/…/Generated: faptele Lean pe care motorul de trimiteri le regenerează din arhiva actelor.
 // scripts/trimiteri/audits: registrele în care verificările zilnice pe PDF (verify-bill-findings.mjs și conflictele)
@@ -160,6 +180,8 @@ const SLEEP_GAP_MS = 90_000;
 const args = new Set(process.argv.slice(2));
 // Câte analize se refac într-o zi: întâi cele făcute fără legea în vigoare, apoi cele învechite.
 const REDO_PER_DAY = 3;
+// Câte liste „ce e bine și ce strică” se fac într-o zi: întâi ale proiectelor noi, înaintea primei publicări, apoi restul cozii.
+const LISTS_PER_DAY = 30;
 // Din ieșirea unui pas se citesc rezumatele lui (rânduri JSON). Cu 2.000 de caractere, cel al documentelor se tăia de la vreo
 // 20 de documente schimbate, iar rularea nu mai spunea nimic despre ele.
 const TAIL_CHARS = 200_000;
@@ -185,6 +207,8 @@ const summary = [];
 // pentru e-mail (de ce și ce urmează) sau `issues`, când un rând din rezumat înseamnă mai multe rânduri acolo.
 const problems = [];
 const fail = (text, { issues, ...more } = {}) => {
+  // Aceeași problemă la amândouă publicările (de exemplu verificarea SEO) se spune o dată.
+  if (problems.includes(text)) return;
   summary.push(text);
   problems.push(text);
   for (const issue of issues ?? [{ title: text, ...more }]) rec.issue(issue);
@@ -478,20 +502,30 @@ const sentOf = (tail) => {
   const found = tail.match(/✅ trimise: (\{.*\})/);
   return found ? JSON.parse(found[1]) : null;
 };
+const NO_SENATE_LIST = 'alertele n-au plecat: lista Senatului n-a fost citită azi';
 const pausedUntil = (tail) => tail.match(/⏸ Trimiterea e oprită până pe (\d{4}-\d{2}-\d{2})/)?.[1];
 
-/** Ediția de e-mail a zilei; înaintea ei, cea rămasă neterminată dintr-o zi trecută. */
-async function sendDigest(anunt) {
+/**
+ * Ediția de e-mail a zilei; înaintea ei, cea rămasă neterminată dintr-o zi trecută. Cel mult una pe zi: când cea de azi a
+ * plecat toată (de la prima publicare sau înainte de o repornire de mână), nu mai pornește alta, iar ce apare după ea
+ * intră în cea de mâine. Întoarce null, sau de ce n-a plecat.
+ */
+async function sendDigest() {
   const left = readJson(DIGEST_PENDING);
+  if (!left && readJson(DIGEST_STATE)?.day === day) return null;
+  // Fără lista Senatului de azi ediția ar pleca cu datele de ieri (10 noiembrie: rețeaua a lipsit la pornire și pasul de
+  // e-mail a rulat oricum). Evidența nu se mută, deci noutățile pleacă la rularea următoare.
+  if (!run.senateList) return NO_SENATE_LIST;
+  const anunt = fs.existsSync(ANUNT_FILE) ? fs.readFileSync(ANUNT_FILE, 'utf8').trim() : '';
   if (left?.day && left.day < day) {
     // Oprită pe drum de serviciul de e-mail: cei rămași o primesc acum și evidența se mută la ea. Până nu pleacă toată,
     // ediția de azi așteaptă: pornită peste ea, le-ar repeta noutățile celor care au primit-o deja.
     const again = await step(`Alerte e-mail: ediția din ${left.day}`, 'node', ['scripts/straja-digest.mjs', '--send', `--day=${left.day}`], { timeoutMs: 1_800_000 });
     const sent = sentOf(again.tail);
     const pause = pausedUntil(again.tail);
-    if (pause) return void note(`alerte pe pauză până pe ${pause}`);
+    if (pause) return note(`alerte pe pauză până pe ${pause}`), null;
     if (!again.ok || fs.existsSync(DIGEST_PENDING)) {
-      return void fail(`ediția de e-mail din ${left.day} e tot neterminată${sent ? ` (${sent.sent} trimise acum, ${sent.remaining} rămase)` : ''}; cea de azi așteaptă`);
+      return `ediția de e-mail din ${left.day} e tot neterminată${sent ? ` (${sent.sent} trimise acum, ${sent.remaining} rămase)` : ''}; cea de azi așteaptă`;
     }
     if (sent?.sent) note(`${sent.sent} e-mailuri rămase din ${left.day}`);
   }
@@ -500,15 +534,28 @@ async function sendDigest(anunt) {
   // Ce n-a plecat azi se reia mâine, din ediția păstrată de site; anunțul nu se repetă.
   if (anunt && sent?.sent > 0) fs.rmSync(ANUNT_FILE, { force: true });
   const pause = pausedUntil(digest.tail);
+  if (sent) rec.numbers.emails = (rec.numbers.emails ?? 0) + sent.sent;
   if (pause) note(`alerte pe pauză până pe ${pause}`);
-  else if (/Lista Senatului n-a fost citită azi/.test(digest.tail)) fail('alertele n-au plecat: lista Senatului n-a fost citită azi');
-  else if (/Evidența e din/.test(digest.tail)) fail('alertele n-au plecat: evidența e-mailurilor e veche și cere o alegere (--anunt=<nume>, --tot sau --de-azi; vezi jurnalul)');
-  else if (!digest.ok && sent) fail(`alerte oprite de serviciul de e-mail (${sent.stopped}): ${sent.sent} trimise, ${sent.remaining} rămase; se reiau la rularea următoare`);
-  else if (!digest.ok) fail('alertele NU au plecat');
-  else if (sent) {
-    note(`${sent.sent} e-mailuri`, null);
-    rec.numbers.emails = sent.sent;
+  else if (/Lista Senatului n-a fost citită azi/.test(digest.tail)) return NO_SENATE_LIST;
+  else if (/Evidența e din/.test(digest.tail)) return 'alertele n-au plecat: evidența e-mailurilor e veche și cere o alegere (--anunt=<nume>, --tot sau --de-azi; vezi jurnalul)';
+  else if (!digest.ok && sent) return `alerte oprite de serviciul de e-mail (${sent.stopped}): ${sent.sent} trimise, ${sent.remaining} rămase; se reiau la rularea următoare`;
+  else if (!digest.ok) return 'alertele NU au plecat';
+  else if (sent) note(`${rec.numbers.emails} e-mailuri`, null);
+  return null;
+}
+
+// Ce pleacă pe e-mail după o publicare: linkurile duc la pagini abia publicate, deci fără publicare nu pleacă nimic. Ce n-a
+// plecat după prima se reia după a doua. `problem` rămâne null când totul a plecat.
+const mail = {
+  results: { problem: 'rezultatele rapoartelor n-au plecat' },
+  alerts: { problem: 'alertele NU au plecat' },
+};
+async function sendMails() {
+  if (mail.results.problem) {
+    const results = await step('Rezultatele rapoartelor', 'node', ['scripts/straja-reports.mjs', '--notify']);
+    if (results.ok) mail.results.problem = null;
   }
+  if (mail.alerts.problem) mail.alerts.problem = await sendDigest();
 }
 
 // Coada unui pas din verificarea prospețimii (scripts/check-fresh.mjs, lib/fresh.mjs): rezultatele învechite, apoi cele
@@ -541,7 +588,49 @@ const readJsonOr = (file, fallback = null) => {
   }
 };
 const analysisPath = (slug) => path.join(DATA, 'analyses', `${slug}.json`);
-const mtimes = () => Object.fromEntries(fs.readdirSync(path.join(DATA, 'analyses')).map((f) => [f, fs.statSync(path.join(DATA, 'analyses', f)).mtimeMs]));
+
+/**
+ * Proiectele care intră azi pe site fără „ce e bine și ce strică” sau cu ea învechită: cele în consultare și cele analizate
+ * azi (check-fresh.mjs le dă deja în ordine, cu termenul cel mai apropiat întâi). Restul cozii e întreținere.
+ */
+function newWithoutLists() {
+  const r = spawnSync('node', ['scripts/check-fresh.mjs', '--list=balance', '--json'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (r.status !== 0) {
+    fail('proiectele fără „ce e bine și ce strică” n-au putut fi căutate înaintea primei publicări');
+    return [];
+  }
+  const today = (slug) => new Date(readJson(analysisPath(slug))?.updatedAt ?? 0).toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' }) === day;
+  const [{ missing, stale }] = JSON.parse(r.stdout);
+  return [...missing, ...stale].filter((x) => x.until || today(x.slug)).map((x) => x.slug);
+}
+
+// Memoriile .docx care lipsesc sau sunt făcute din altă analiză (lib/fresh.mjs): se fac din date, fără modele. Proiectele de
+// la Cameră n-au memoriu.
+async function memos() {
+  const file = (slug) => path.join(ROOT, 'public', 'docs', `Punct_de_vedere_${slug.toUpperCase()}.docx`);
+  const without = readBills().map((b) => b.slug).filter((slug) => fs.existsSync(analysisPath(slug)) && !fs.existsSync(file(slug)));
+  const docs = [...new Set([...without, ...freshQueue('docx', 500)])];
+  if (docs.length) await step('Memorii .docx', 'node', ['scripts/straja-docx.mjs', ...docs]);
+}
+
+// Actele citate pe site care au pagină în biblioteca /acte (data/acte-links.json): fără el, trimiterile rămân text.
+// Nu oprește nimic: la o eroare rămâne fișierul de dinainte.
+async function acteLinks() {
+  const links = await step('Legăturile spre acte', 'node', ['scripts/acte-links.mjs'], { timeoutMs: 600_000 });
+  if (!links.ok) log('Legăturile spre acte: pasul a eșuat; rămâne fișierul de dinainte');
+  return links.ok;
+}
+
+// Arhiva documentelor (scripts/straja-documente.mjs --arhiva): manifestul, R2 (destraja.ro/documente/…, înainte de build, ca
+// linkurile din pagini să meargă) și NAS-ul. Nu oprește publicarea. Întoarce de ce n-a mers, sau null.
+let docsAdded = 0;
+async function archiveDocuments() {
+  const r = await step('Documente: arhivă', 'node', ['scripts/straja-documente.mjs', '--arhiva'], { timeoutMs: 3_600_000 });
+  const archived = lastJson(r.tail);
+  docsAdded += archived?.added ?? 0;
+  if (r.ok) return null;
+  return archived?.nasError ? 'NAS-ul nu răspunde' : archived?.r2Error ? 'R2 nu primește fișierele' : archived?.nasBad?.length ? `${archived.nasBad.length} fișiere diferite pe NAS` : 'a eșuat';
+}
 
 /** Datele stricate, puse la loc din git (lib/publish-gate.mjs), cu un rând în e-mail pentru fiecare. */
 function repair(when) {
@@ -553,17 +642,650 @@ function repair(when) {
 }
 
 // Un build poate cădea și pe o înregistrare care trece de verificare. Pagina care l-a oprit spune al cui proiect e:
-// fișierele lui se întorc la ce era publicat și build-ul se reia, de cel mult două ori.
+// fișierele lui se întorc la ce era publicat și build-ul se reia, de cel mult două ori. `site`: amprenta a ce a intrat în el.
 async function build() {
   const keptIn = `.cache/date-respinse/${day}`;
   for (let tries = 0; ; tries++) {
+    const site = siteFingerprint(ROOT);
     const r = await step('Build', 'npx', ['next', 'build'], { env: { SKIP_BUILD_CHECKS: '1' } });
     const slug = r.ok ? null : failedPageSlug(r.tail);
     const files = slug && tries < 2 ? restoreSlug(ROOT, slug, { keepIn: path.join(ROOT, keptIn) }) : [];
-    if (!files.length) return r;
+    if (!files.length) return { ok: r.ok, site };
     log(`Build-ul a căzut pe pagina ${slug}; ${files.join(', ')} se întorc la varianta publicată și build-ul se reia`);
-    fail(`${billLabel(slug)}: publicat cu datele de ieri`, { why: 'Pagina lui cu datele de azi a oprit build-ul; eroarea e în jurnal.', next: `Fișierele de azi sunt în ${keptIn}.` });
+    fail(`${billLabel(slug)}: publicat cu datele dinainte`, { why: 'Pagina lui cu datele de azi a oprit build-ul; eroarea e în jurnal.', next: `Fișierele de azi sunt în ${keptIn}.` });
   }
+}
+
+// O singură publicare odată: jobul rapoartelor (ops/reports.lock) sau una pornită de mână (npm run deploy ia același lacăt)
+// scriu în același out/. Le lăsăm să termine, cel mult 30 de minute.
+async function takeBuildLock() {
+  for (let i = 0; i < 60; i++) {
+    if (!lockHeld(REPORTS_LOCK) && takeLock(BUILD_LOCK)) return true;
+    if (!i) log('Altă publicare e în lucru; aștept să termine');
+    await sleep(30_000);
+  }
+  return false;
+}
+
+// Ora ultimei publicări reușite de azi, și a uneia dinaintea unei reporniri de mână, dacă de atunci nu s-a schimbat nimic.
+let publishedAt = null;
+
+/**
+ * O publicare, cu aceleași porți de fiecare dată: nimeni altcineva nu publică, datele se citesc, codul e terminat, apoi
+ * migrațiile, build-ul, verificarea SEO și Cloudflare. Întoarce null când site-ul e publicat, sau de ce nu e.
+ */
+async function publish(which) {
+  if (!(await takeBuildLock())) return 'Altă publicare n-a terminat în 30 de minute.';
+  try {
+    repair(`înaintea publicării (${which})`);
+    const last = readJson(LAST_PUBLISHED);
+    if (last?.day === day && last.site === siteFingerprint(ROOT)) {
+      log(`Publicarea (${which}): nimic schimbat de la cea dinainte`);
+      if (!publishedAt) rec.published(true, (publishedAt = Date.parse(last.at)));
+      return null;
+    }
+    const unfinished = unfinishedCode(ROOT);
+    if (unfinished) return `Site-ul nu se publică cu lucru neterminat: ${unfinished}.`;
+    if (!(await step('Migrații D1', 'npx', ['wrangler', 'd1', 'migrations', 'apply', 'lastraja', '--remote'])).ok) return 'Migrațiile D1 au eșuat; detaliile sunt în jurnal.';
+    pruneOgCache();
+    // Tipurile se verifică la commit; rularea zilnică nu schimbă codul (SKIP_BUILD_CHECKS, next.config.mjs).
+    const built = await build();
+    if (!built.ok) return 'Build-ul a eșuat; detaliile sunt în jurnal.';
+    // Canonical, sitemap, linkuri moarte (scripts/check-seo.mjs): doar semnalează, nu oprește publicarea.
+    if (!(await step('Verificare SEO', 'node', ['scripts/check-seo.mjs'], { timeoutMs: 300_000 })).ok) fail('verificarea SEO a găsit erori (node scripts/check-seo.mjs)');
+    const deploy = await step('Publicare', 'npx', ['wrangler', 'deploy']);
+    if (deploy.ok) {
+      rec.published(true, (publishedAt = Date.now()));
+      writeFileAtomic(LAST_PUBLISHED, JSON.stringify({ day, at: new Date(publishedAt), site: built.site }) + '\n');
+      fs.rmSync(REPORTS_UNPUBLISHED, { force: true });
+    }
+    await releaseActe();
+    return deploy.ok ? null : 'Publicarea pe Cloudflare (wrangler deploy) a eșuat; detaliile sunt în jurnal.';
+  } catch (err) {
+    return `${err.message}.`;
+  } finally {
+    fs.rmSync(BUILD_LOCK, { force: true });
+  }
+}
+
+// Rândul din e-mail despre prima publicare, când n-a mers; a doua îi scrie urmarea.
+let firstFailed = null;
+/**
+ * O publicare a zilei cu ce ține de ea. După prima pleacă alertele, iar datele se comit, ca HEAD să fie ce e pe site: dacă
+ * pagina unui proiect oprește a doua, fișierele lui se întorc la ele (build). A doua e și plasa primei: publică tot și
+ * trimite ce n-a plecat.
+ */
+async function publishAndTell(which) {
+  if (args.has('--no-deploy')) return;
+  if (fs.existsSync(PUBLISH_PAUSE)) {
+    log(`⏸ Publicarea (${which}) e oprită (${path.relative(ROOT, PUBLISH_PAUSE)}): fără migrații, build, publicare, e-mailuri, commit și push`);
+    if (!summary.includes('publicare oprită')) summary.push('publicare oprită');
+    rec.paused();
+    return;
+  }
+  const why = await publish(which);
+  const first = which === 'prima';
+  if (!why) {
+    log(`Publicarea (${which}): site-ul are datele de la ${clock(publishedAt)}`);
+    if (!summary.includes('publicat')) summary.push('publicat');
+    if (firstFailed) firstFailed.next = `A doua publicare a dus totul pe site, la ${clock(publishedAt)}.`;
+  } else if (first) {
+    firstFailed = { title: 'prima publicare n-a mers', why, next: 'A doua, după restul pașilor, publică tot și trimite alertele.' };
+    fail(firstFailed.title, { issues: [firstFailed] });
+    notify(`Prima publicare n-a mers: ${why}`);
+  } else if (publishedAt) {
+    fail('a doua publicare n-a mers', { why, next: `Site-ul are datele de la ${clock(publishedAt)}; ce s-a făcut după ele apare mâine.` });
+  } else {
+    if (firstFailed) firstFailed.next = 'Nici a doua n-a mers.';
+    fail('NEPUBLICAT', { why, next: 'Site-ul rămâne cu datele de ieri, fără e-mailuri azi; rularea de mâine publică din nou.' });
+    rec.published(false);
+  }
+  if (!publishedAt) return;
+  await sendMails();
+  if (first) return saveData({ push: false });
+  for (const { problem } of Object.values(mail)) if (problem) fail(problem);
+}
+
+/** Datele zilei în git: după prima publicare doar commit, la sfârșit și push, cu amândouă. */
+async function saveData({ push }) {
+  if (fs.existsSync(PUBLISH_PAUSE)) return;
+  // Datele zilei merg doar pe main: de pe altă ramură, pull-ul ar muta-o peste main și push-ul n-ar duce nimic.
+  const branch = git('rev-parse', '--abbrev-ref', 'HEAD');
+  if (branch === 'main' && push) return commitAndPush();
+  if (branch === 'main' ? (await commitData(`${day}, prima publicare`)) === 'ok' : !dirty()) return;
+  if (!fs.existsSync(COMMIT_PENDING)) fs.writeFileSync(COMMIT_PENDING, day);
+  if (push) fail(`datele au rămas necomise: depozitul e pe ramura „${branch}”, nu pe main`);
+}
+
+// Paginile actelor (destraja.ro/acte, serverul de pe VM-ul NAS-ului), după fiecare build: lista contestată din rapoartele
+// cititorilor și versiunea serverului din build-ul acela, doar dacă s-a schimbat ceva. Pornit de .cache/acte-release
+// (opțiunile lui release.mjs, de exemplu „--reports”); fără fișier pasul lipsește. Un eșec lasă pe VM versiunea veche.
+async function releaseActe() {
+  if (!fs.existsSync(ACTE_RELEASE)) return;
+  const contested = await step('Acte: rapoarte contestate', 'node', ['scripts/acte-contested.mjs'], { timeoutMs: 300_000 });
+  if (!contested.ok) fail('acte: lista contestată n-a fost reînnoită (rămâne cea de ieri)');
+  const opts = fs.readFileSync(ACTE_RELEASE, 'utf8').split(/\s+/).filter((o) => /^--[a-z-]+$/.test(o));
+  const release = await step('Acte: versiunea serverului', 'node', ['acte-server/tools/release.mjs', '--publish', '--if-changed', ...opts], { timeoutMs: 1_200_000 });
+  if (!release.ok) fail('acte: versiunea nouă a serverului n-a trecut (rămâne cea veche)');
+}
+
+/** Înainte de orice sursă: modelele, datele rămase necomise, codul neterminat. */
+async function prepare() {
+  // Modelele analizelor: o retragere anunțată sau un model dispărut ajunge în rezumat și ca notificare pe Mac
+  // (scripts/check-models.mjs), ca înlocuitorul să fie re-testat înainte. Câteva secunde; nu oprește rularea.
+  const models = await step('Modele', 'node', ['scripts/check-models.mjs', '--notify'], { timeoutMs: 300_000 });
+  for (const m of models.tail.matchAll(/⚠️\s+(.+)/g)) {
+    summary.push(`modele: ${m[1].trim()}`);
+    rec.todo({ title: 'Modelele analizelor', detail: m[1].trim() });
+  }
+
+  // Datele rămase necomise la o rulare trecută (1Password blocat) se comit întâi, cu ziua lor, ca să nu se amestece
+  // cu cele de azi. Dacă nici acum nu merge, intră în commit-ul de la sfârșit.
+  const left = fs.existsSync(COMMIT_PENDING) ? fs.readFileSync(COMMIT_PENDING, 'utf8').trim() : '';
+  if (left && !fs.existsSync(PUBLISH_PAUSE) && git('rev-parse', '--abbrev-ref', 'HEAD') === 'main') {
+    if ((await commitData(/^\d{4}-\d{2}-\d{2}$/.test(left) ? left : day)) === 'ok') {
+      fs.rmSync(COMMIT_PENDING, { force: true });
+      note(`datele din ${left} comise`);
+    }
+  }
+
+  // Codul neterminat ar opri prima publicare, peste două ore: o spunem de acum, cât mai e timp de comis.
+  const unfinished = args.has('--no-deploy') ? null : unfinishedCode(ROOT);
+  if (unfinished) {
+    log(`Publicarea de azi va fi oprită, dacă nu se schimbă nimic: ${unfinished}`);
+    notify(`Azi nu se publică: ${unfinished}`);
+  }
+}
+
+// ─── Partea întâi: sursele, analizele noi și listele lor ───────────────────────────────────────────────────────────
+
+// Ce află partea întâi și folosesc publicarea și partea a doua.
+const run = {
+  // Lista Senatului a fost citită azi: fără ea nu pleacă alertele.
+  senateList: false,
+  chamberList: false,
+  lawsRead: false,
+  // Câte analize s-au refăcut azi (REDO_PER_DAY) și câte liste s-au făcut pentru proiectele noi (LISTS_PER_DAY).
+  redone: 0,
+  lists: 0,
+};
+
+async function readLaws(name) {
+  const baseline = await step(name, 'node', ['scripts/straja-baseline.mjs', `--acts=${run.lawsRead ? 0 : 60}`, '--minutes=25'], { timeoutMs: 2_100_000 });
+  const based = baseline.tail.match(/✅ baseline: (\{.*\})/);
+  run.lawsRead ||= baseline.ok;
+  if (baseline.ok && based) {
+    const b = JSON.parse(based[1]);
+    log(`Textul în vigoare: ${b.written} proiecte refăcute din ${b.due} de văzut, ${b.actsChanged} legi schimbate din ${b.actsRefreshed} recitite, ${b.requests} cereri`);
+  }
+}
+
+async function redoWithoutLaw() {
+  for (const slug of analysesWithoutLaw(DATA).slice(0, REDO_PER_DAY - run.redone)) {
+    run.redone++;
+    const r = await step(`Analiză refăcută cu legea în vigoare: ${billLabel(slug)}`, 'node', ['scripts/straja-council.mjs', '--stale', slug]);
+    if (r.ok) continue;
+    fail(`${billLabel(slug)}: analiza n-a fost refăcută cu legea în vigoare`, { why: r.code === 3 ? 'Un model e la limita de utilizare.' : 'Pasul a eșuat; detaliile sunt în jurnal.', next: 'Se reia mâine, prima.' });
+    break;
+  }
+}
+
+async function readLawsAgain(when) {
+  if (run.lawsRead) return;
+  await readLaws(`Textul în vigoare, din nou ${when}`);
+  if (run.lawsRead) await redoWithoutLaw();
+}
+
+async function sources() {
+  // Un fișier rămas stricat de ieri (un merge, o oprire bruscă) i-ar opri pe pașii care îl citesc.
+  repair('la pornire');
+  const before = readBills().length;
+
+  // MinerU citește ~7 s pe pagină: o zi cu multe proiecte noi poate trece de o oră.
+  // Pasul ia întâi lista de pe VM-ul destraja (citită acolo la 07:30 și la 12:30, lib/senat-vm.mjs); doar dacă nu e de
+  // azi citește Mac-ul Senatul singur. De unde au venit datele scrie în data/senat-sursa.json.
+  const syncStart = new Date().toISOString();
+  let sync = await step('Senat', 'node', ['scripts/straja-sync.mjs'], { timeoutMs: 3 * 3_600_000 });
+  // Căzut în primele minute pentru că rețeaua a dispărut chiar atunci: încă o dată, după ce revine.
+  if (!sync.ok && sync.awakeSeconds < 300 && NET_DOWN.test(sync.tail) && (await waitForNetwork(10))) {
+    sync = await step('Senat', 'node', ['scripts/straja-sync.mjs'], { timeoutMs: 3 * 3_600_000 });
+  }
+  run.senateList = sync.ok;
+  // straja-sync.mjs salvează după fiecare proiect și lista în consultare înainte de recitiri: și oprit la limită lasă
+  // proiectele noi în fișier, iar analizele și publicarea de mai jos le iau (25 noiembrie 2026: B660/2026 citit
+  // dimineața și pierdut, pentru că fișierul se scria doar la sfârșit).
+  const added = Math.max(0, readBills().length - before);
+  rec.numbers.newBills = added;
+  if (sync.ok) note(`${added} proiecte noi`, null);
+  else fail(`sincronizarea a eșuat${added ? ` (${added} proiecte noi salvate înainte de oprire)` : ''}`);
+  const source = readJsonOr(path.join(DATA, 'senat-sursa.json'));
+  if (source && source.at >= syncStart) {
+    log(sourceLine(source));
+    note(sourceLine(source));
+    // VM-ul trebuia să aducă lista de azi și n-a adus-o: o notificare separată, ca să nu treacă neobservat.
+    if (source.from === 'mac' && source.vmConfigured) notify(`Senatul de pe VM n-a venit azi (${source.why}); l-a citit Mac-ul.`);
+    // Lista de azi e bună, dar rularea VM-ului s-a oprit după ea (de obicei la recitiri): ce n-a recitit vine la 12:30.
+    if (source.from === 'vm' && source.vm?.ok === false) {
+      log(`VM-ul s-a oprit după listă: ${source.vm.error}`);
+      notify(`Senatul pe VM: lista de azi e bună, dar rularea s-a oprit (${source.vm.error}).`);
+    }
+  }
+
+  // Ordonanțele de urgență publicate de la ultima verificare (scripts/straja-oug.mjs): lista portalului pe ultimele
+  // zile, prima pagină a Monitorului Oficial și notele de fundamentare de pe gov.ro, cu textul fiecărei ordonanțe noi.
+  // Câteva cereri; analiza lor vine după analizele Senatului, în aceeași zi.
+  const ougDetect = await step('Ordonanțe: cele noi', 'node', ['scripts/straja-oug.mjs', '--detect'], { timeoutMs: 900_000 });
+  const ougNew = ougDetect.tail.match(/🆕 Ordonanțe noi: ([^·]+)·/)?.[1]?.trim();
+  if (!ougDetect.ok) fail('ordonanțele noi n-au fost căutate (legislatie.just.ro)');
+  else if (/⚠️\s+portal:/.test(ougDetect.tail)) fail('ordonanțele noi n-au fost căutate pe Portalul Legislativ, care n-a răspuns');
+  // Și când portalul n-a răspuns: ordonanțele se găsesc și în știrile Guvernului.
+  if (ougNew && ougNew !== 'niciuna') note(`ordonanțe noi: ${ougNew}`);
+  // Legea de aprobare a fiecărei ordonanțe cât e la Senat (straja-oug --senat): căutarea Senatului după proiectele de
+  // aprobare înregistrate anul acesta (două cereri) și fișele celor care s-au mișcat, cel mult 10. Înainte de build, ca
+  // pagina să spună azi unde e legea; ordinile de zi le aduce VM-ul.
+  const ougSenat = await step('Ordonanțe: legea de aprobare la Senat', 'node', ['scripts/straja-oug.mjs', '--senat'], { timeoutMs: 600_000 });
+  if (!ougSenat.ok) fail('legea de aprobare a ordonanțelor n-a fost căutată la Senat');
+
+  // Tabelele de semnături din expunerile noi sau recitite: pagina fiecărui tabel în PDF și rândurile scrise de mână pe
+  // care textul recunoscut nu le lămurește, citite de Gemini pe imagine (un apel pe pagină, din cota comună Mac + VM;
+  // cel mult 20 pe zi, restul a doua zi, ca și cele din documentele citite abia după prima publicare). Fără model sau fără
+  // cotă, rândurile rămân în cursiv, ca până acum.
+  const signed = await step('Tabelele de semnături', 'node', ['scripts/straja-tabel-semnaturi.mjs', '--due', '--max=20']);
+  if (!signed.ok) note('tabelele de semnături: eroare');
+
+  // Textul în vigoare al articolelor pe care le modifică proiectele (straja-baseline → data/baseline), înaintea
+  // analizelor: proiectele noi de la Senat, cele de la Cameră cu textul sau forma schimbată de ieri încoace, și cele cu
+  // o lege recitită care s-a schimbat (cel mult 60 de acte pe zi, fiecare o dată pe săptămână). Un act se cere o dată
+  // pe zi, cu pauza portalului; după 25 de minute nu mai începe altele, iar ce rămâne vine mâine. Analizele îl
+  // folosesc din 19 noiembrie 2026 (COUNCIL_BASELINE=0 le-ar opri).
+  // Când portalul nu răspunde (18 și 21 decembrie 2026: HTTP 500 dimineața, pasul oprit după 11 secunde), pasul se
+  // reia înaintea analizelor Camerei, înaintea primei publicări și după ea, iar analizele făcute fără lege se refac.
+  await readLaws('Textul în vigoare');
+
+  const missing = readBills().filter((b) => !fs.existsSync(analysisPath(b.slug)));
+  // Cele trei modele rulează în paralel, fiecare cu limita lui de 30 de minute (straja-council.mjs).
+  const analysed = new Map();
+  for (const b of missing) analysed.set(b.slug, await step(`Analiză ${b.id}`, 'node', ['scripts/straja-council.mjs', b.slug]));
+  const stillMissing = readBills().filter((b) => !fs.existsSync(analysisPath(b.slug)));
+  if (stillMissing.length) {
+    const res = (b) => analysed.get(b.slug) && { tail: analysed.get(b.slug).tail, slept: analysed.get(b.slug).sleptSeconds };
+    fail(`${stillMissing.length} fără analiză`, { issues: stillMissing.map((b) => missingAnalysisIssue(b.id, res(b))) });
+  }
+  // Întâi analizele făcute fără legea în vigoare, doar când portalul merge azi. Cele învechite vin după prima publicare; cu
+  // totul, cel mult REDO_PER_DAY pe zi.
+  if (run.lawsRead) await redoWithoutLaw();
+  // Ordonanțele publicate în ultimele două săptămâni și încă neanalizate: toate, azi, înaintea recuperării celor vechi
+  // (care vine după prima publicare). Ca la Cameră, un model la limită nu oprește analiza: pleacă cu celelalte două.
+  const ougCouncil = await step('Ordonanțe: analize noi', 'node', ['scripts/straja-council.mjs', '--oug', '--new']);
+  if (!ougCouncil.ok) fail('analizele ordonanțelor noi au eșuat');
+
+  // Proiectele puse în consultare de ministere (MF, MEC, MS, MMAP; scripts/straja-guvern.mjs → data/guvern/index.json),
+  // cât încă se pot trimite propuneri: paginile de transparență, o cerere la 3 secunde pe site, documentele o singură
+  // dată (.cache/guvern). Apoi analiza celor deschise și neanalizate, de la termenul cel mai apropiat, cel mult 5 pe zi.
+  // Nu oprește nimic: la o eroare rămân proiectele și analizele de ieri, iar ce n-a fost analizat vine mâine.
+  const guvernFile = path.join(DATA, 'guvern', 'index.json');
+  const guvernSlugs = () => readJsonOr(guvernFile)?.proiecte ?? [];
+  const guvernBefore = new Set(guvernSlugs().map((p) => p.slug));
+  const guvernStart = new Date().toISOString();
+  const guvern = await step('Ministere: proiecte în consultare', 'node', ['scripts/straja-guvern.mjs'], { timeoutMs: 1_800_000 });
+  if (!guvern.ok) summary.push('proiectele de la ministere: eroare, rămân cele de ieri');
+  else {
+    const fresh = guvernSlugs().filter((p) => p.deschis && !guvernBefore.has(p.slug)).length;
+    if (fresh) summary.push(fresh === 1 ? 'un proiect nou în consultare la ministere' : `${fresh} proiecte noi în consultare la ministere`);
+    const down = Object.values(readJsonOr(guvernFile)?.surse ?? {}).filter((s) => s.stare === 'eroare' && s.verificat >= guvernStart);
+    if (down.length) summary.push(`ministere necitite azi: ${down.map((s) => s.institutie.replace(/^Ministerul /, '')).join(', ')}`);
+    const guvernCouncil = await step('Ministere: analize', 'node', ['scripts/straja-council.mjs', '--guvern', '--max=5']);
+    if (!guvernCouncil.ok) summary.push('analizele proiectelor de la ministere: eroare, rămân pentru mâine');
+  }
+
+  // La o cerere pe minut (cdep.ro, 5 noiembrie), legătura cu Camera are nevoie de 20–40 de minute: listele și fișele
+  // proiectelor de la Senat ajunse acolo. Cu 15 minute era oprită înainte să termine (5 și 6 noiembrie).
+  // Întâi, fără nicio fișă cerută de aici: copiile citite de VM de ieri încoace intră în date, iar recitirile
+  // scadente azi (după ordinile de zi de ieri, termene și vârstă) pleacă spre el, ca să citească în timp ce pașii de
+  // mai jos lucrează. Ce aduc ordinile de zi de azi pleacă la „Camera: proiecte”.
+  if (fs.existsSync(AGENDA_VM)) await step('Camera: recitiri către VM', 'node', ['scripts/straja-cdep.mjs', '--max=0'], { timeoutMs: 600_000 });
+  const camera = await step('Camera Deputaților', 'node', ['scripts/straja-camera.mjs'], { timeoutMs: 3_600_000 });
+  if (!camera.ok) fail('legătura cu Camera Deputaților a eșuat');
+  // Ordinile de zi ale comisiilor Camerei: două pagini cu ședințele, apoi PDF-urile noi și cele ale ședințelor de azi
+  // (completările de ultim moment), cel mult 25, câte unul pe minut. Înaintea fișelor, care se recitesc după ele.
+  const cdepAgenda = await step('Camera: ordinile de zi', 'node', ['scripts/straja-cdep-agenda.mjs', '--max=25', '--minute=30'], { timeoutMs: 2_700_000 });
+  if (!cdepAgenda.ok) fail('ordinile de zi ale Camerei au rămas de ieri');
+  // Ce s-a întâmplat în ședințele de până ieri: stenograma plenului (o cerere pentru calendarul stenogramelor, cel mult
+  // o dată la 20 de ore, și una pentru fiecare zi nouă din el), voturile zilelor de plen fără stenogramă (o dată pe
+  // zi) și paginile de documente ale comisiilor cu proiecte încă fără aviz sau raport (cel mult 8, fiecare cel mult o
+  // dată la două zile). Fără nimic nou de căutat nu cere nimic.
+  const cdepPlen = await step('Camera: ce s-a întâmplat în ședințe', 'node', ['scripts/straja-cdep-plen.mjs', '--max=12', '--minute=15'], { timeoutMs: 1_200_000 });
+  if (!cdepPlen.ok) fail('rezultatele ședințelor Camerei au rămas de ieri');
+  // Proiectele din anii trecuți încă în dezbatere (straja-cdep-vechi): listele anilor 2020–2025 cel mult o dată pe
+  // săptămână, fișele doar când lipsesc sau când rândul lor din listă s-a schimbat, cel mult 10 pe zi. În celelalte
+  // zile nu cere nimic de la cdep.ro. Analizele lor vin mai jos („Camera: analize”), în aceeași ordine ca anul curent.
+  const cdepOld = await step('Camera: anii trecuți', 'node', ['scripts/straja-cdep-vechi.mjs', '--max=10'], { timeoutMs: 2_400_000 });
+  if (!cdepOld.ok) fail('proiectele Camerei din anii trecuți au eșuat');
+  // Lista Camerei și fișele noi sau schimbate (cel mult 40, câte una pe minut), apoi analiza câtorva proiecte: întâi
+  // cele pe ordinea de zi, apoi cele cu raport, apoi cele mai noi. Fișele citite se scriu pe loc, deci o rulare oprită
+  // nu pierde nimic; restul vine mâine.
+  const cdep = await step('Camera: proiecte', 'node', ['scripts/straja-cdep.mjs', '--max=40'], { timeoutMs: 3_000_000 });
+  await readLawsAgain('înaintea analizelor Camerei');
+  run.chamberList = cdep.ok;
+  if (!cdep.ok) fail('lista Camerei a eșuat');
+  else {
+    const cdepCouncil = await step('Camera: analize', 'node', ['scripts/straja-council.mjs', '--camera', '--due', '--max=8']);
+    if (!cdepCouncil.ok) fail('analizele Camerei au eșuat');
+  }
+  // Voturile nominale din plen (Camera și Senat) pentru fișele noi sau schimbate: cel mult 15 cereri la cdep.ro, cu
+  // pauza comună, și 30 de minute de cereri; ce rămâne se cere mâine.
+  const votes = await step('Voturi', 'node', ['scripts/straja-votes.mjs', '--max=15', '--minutes=30'], { timeoutMs: 2_700_000 });
+  if (!votes.ok) fail('voturile din plen au eșuat');
+
+  const reports = await step('Rapoarte', 'node', ['scripts/straja-reports.mjs', '--defer-notify']);
+  const triaged = reports.tail.match(/✅ (\{.*\}) · în așteptare: (\{.*\})/);
+  if (!reports.ok) fail('rapoartele au eșuat');
+  else if (triaged) {
+    const done = JSON.parse(triaged[1]);
+    const waiting = JSON.parse(triaged[2]);
+    if (done.fixed) note(`${done.fixed} analize corectate`);
+    // Până la publicare, rezultatul nu pleacă pe e-mail nici de la jobul rapoartelor, dacă rularea se oprește aici.
+    if (done.fixed || done.rejected) fs.writeFileSync(REPORTS_UNPUBLISHED, day);
+    if (waiting.review) {
+      summary.push(`${waiting.review} rapoarte de decis de tine`);
+      rec.todo(reportsTodo(waiting.review));
+    }
+  }
+
+  await readLawsAgain('înaintea primei publicări');
+
+  // Listele proiectelor noi și textul articolelor pomenite în ele, după tot ce le poate schimba analiza; restul cozii vine
+  // după prima publicare.
+  const newLists = newWithoutLists().slice(0, LISTS_PER_DAY);
+  if (newLists.length) {
+    const balance = await step('Ce e bine și ce strică: proiectele noi', 'node', ['scripts/straja-balance.mjs', '--force', `--max=${LISTS_PER_DAY}`, ...newLists]);
+    if (!balance.ok) fail('„ce e bine și ce strică” a eșuat la proiectele noi');
+    run.lists = newLists.length;
+    const cited = await step('Textul articolelor pomenite: proiectele noi', 'node', ['scripts/straja-citari.mjs', ...newLists], { timeoutMs: 1_200_000 });
+    if (!cited.ok) log('Textul articolelor pomenite: proiectele noi îl primesc la a doua publicare');
+  }
+  await memos();
+
+  if (fs.existsSync(AGENDA_VM)) {
+    // Dosarul se înlocuiește doar după ce arhiva a venit întreagă și s-a dezarhivat.
+    const jump = fs.readFileSync(AGENDA_VM, 'utf8').trim();
+    const fetchAgenda = [
+      `ssh -o BatchMode=yes -o ConnectTimeout=20 -i ~/.ssh/destraja_vm -J ${jump} destraja@192.168.153.10 'tar -czf - -C agenda-data senat' > .cache/agenda.tgz`,
+      'rm -rf .cache/agenda-new && mkdir .cache/agenda-new && tar -xzf .cache/agenda.tgz -C .cache/agenda-new',
+      'rm -rf data/agenda/senat && mv .cache/agenda-new/senat data/agenda/senat',
+    ].join(' && ');
+    const agenda = await step('Agendele Senatului', 'sh', ['-c', fetchAgenda], { timeoutMs: 120_000 });
+    if (!agenda.ok) fail('agendele Senatului au rămas de ieri');
+  }
+
+  // PDF-urile aduse azi, ca paginile proiectelor noi să aibă și copia noastră. Dacă nu merge, se reia înaintea celei de-a
+  // doua publicări.
+  await archiveDocuments();
+  await acteLinks();
+
+  // Din exportul bibliotecii, adus chiar acum de acteLinks(): publicarea legilor în care s-au transformat proiectele
+  // noastre și cifrele de pe /monitorul-oficial. Codul 1 și când biblioteca are Monitorul mai vechi de 3 zile lucrătoare.
+  const mo = await step('Monitorul Oficial', 'node', ['scripts/straja-mo.mjs'], { timeoutMs: 600_000 });
+  if (!mo.ok) fail('cifrele din Monitorul Oficial sunt în urmă', { why: mo.tail.match(/⚠️ mo: (.*)/)?.[1] ?? 'Pasul a eșuat; detaliile sunt în jurnal.', next: 'Se reiau mâine, din exportul bibliotecii de acte.' });
+
+  // Tot din export, fără cereri: ce proiecte ale ministerelor au apărut în Monitor (pagina nu mai cere propuneri la ele) și
+  // starea ordonanțelor (respinse, abrogate), ca pagina de azi să o spună, nu cea de mâine.
+  const drafts = await step('Ministere: proiectele publicate', 'node', ['scripts/straja-guvern.mjs', '--publicate'], { timeoutMs: 600_000 });
+  if (!drafts.ok) fail('proiectele ministerelor apărute în Monitor n-au fost căutate');
+  const ougList = await step('Ordonanțe: lista din bibliotecă', 'node', ['scripts/straja-oug.mjs', '--catalog'], { timeoutMs: 600_000 });
+  const ougState = await step('Ordonanțe: starea din bibliotecă', 'node', ['scripts/straja-oug.mjs', '--status', '--max=0'], { timeoutMs: 600_000 });
+  if (!ougList.ok || !ougState.ok) fail('lista sau starea ordonanțelor a rămas de ieri');
+}
+
+// ─── Partea a doua: întreținerea, care ține ore ────────────────────────────────────────────────────────────────────
+
+async function upkeep() {
+  // Textele documentelor noi ale proiectelor recitite, ieșite din consultare (straja-sync --texte): pasul „Senat” le aduce
+  // fișele și PDF-urile, iar MinerU (~7 s pe pagină) le citește aici, cu bugetul lui: după 45 de minute de lucru nu mai
+  // începe alt proiect, iar ce rămâne vine mâine, primul. Pe 9 decembrie 2026 a ținut 57 de minute. Textele proiectelor în
+  // consultare se citesc chiar în pasul „Senat”.
+  const senatTexts = await step('Senat: documentele noi', 'node', ['scripts/straja-sync.mjs', '--texte', '--minute=45'], { timeoutMs: 75 * 60_000 });
+  const textStats = senatTexts.tail.match(/✅ texte: (\{.*\})/);
+  if (textStats) {
+    const t = JSON.parse(textStats[1]);
+    if (t.due) log(`Senat, documentele noi: ${t.done - t.failed} proiecte citite din ${t.due}${t.left ? `, ${t.left} rămase pentru mâine` : ''}`);
+    if (t.left) note(`documentele noi de la Senat: ${t.left} proiecte rămase pentru mâine`);
+  }
+  if (!senatTexts.ok) note('documentele noi de la Senat: eroare, rămân pentru mâine');
+
+  // Legea textelor abia citite și a formelor noi de la Cameră, ca analizele și listele de mai jos s-o aibă. Dacă portalul
+  // n-a răspuns dimineață, e ultima încercare de azi, cu analizele care o așteptau.
+  await readLaws('Textul în vigoare: textele noi');
+  if (run.lawsRead) await redoWithoutLaw();
+  else fail('textul în vigoare (legislatie.just.ro) n-a fost actualizat, după toate încercările de azi', { next: 'Se reia mâine; analizele făcute azi fără legea în vigoare se refac primele.' });
+
+  // Ce e învechit față de textele și legile de azi, înaintea pașilor care fac rezultatele: fiecare își ia coada de aici.
+  // Pe 24 noiembrie 2026 analizele au fost refăcute, iar „ce e bine și ce strică” și scorurile pe forme au rămas vechi.
+  const fresh = await freshness('Prospețime');
+  if (fresh) {
+    const stale = Object.entries(fresh).filter(([, c]) => c.stale > 0);
+    if (stale.length) note(`învechite: ${stale.map(([t, c]) => `${t} ${c.stale}`).join(', ')}`, staleLine(fresh));
+    if (fresh.balance?.open) note(`${fresh.balance.open} proiecte în consultare publicate fără „ce e bine și ce strică”`);
+    if (fresh.analysis?.noLaw) note(`${fresh.analysis.noLaw} analize fără legea pe care o modifică proiectul, deși titlul o numește`);
+  }
+
+  // Analizele al căror text sau text în vigoare s-a schimbat de atunci (o lege modificată între timp), cele mai riscante
+  // întâi: ce a rămas din REDO_PER_DAY, publicate doar cu toate trei modelele; până atunci pagina spune că se actualizează.
+  const staleAnalyses =
+    run.redone < REDO_PER_DAY
+      ? await step('Analize învechite', 'node', ['scripts/straja-council.mjs', '--stale', `--max=${REDO_PER_DAY - run.redone}`], { waiting: fresh?.analysis?.stale })
+      : { ok: true };
+  if (!staleAnalyses.ok) fail(staleAnalyses.code === 3 && !staleAnalyses.timedOut ? 'reanalizele așteaptă: un model e la limita de utilizare' : 'reanalizele analizelor învechite au eșuat');
+
+  if (run.chamberList) {
+    // O formă nouă pe fișă (de exemplu cea adoptată de Senat): analiza ei, comparația cu forma dinainte și analiza
+    // principală mutată pe ea; apoi câte unul din proiectele încă necomparate.
+    const forms = await step('Camera: forme noi', 'node', ['scripts/straja-council.mjs', '--versions', '--max=5']);
+    // Codul 3: Claude, care face comparația, e la limita de utilizare (QUOTA_EXIT în straja-council.mjs).
+    if (!forms.ok) fail(forms.code === 3 && !forms.timedOut ? 'comparațiile formelor așteaptă: Claude e la limita de utilizare' : 'comparațiile formelor au eșuat');
+    // Formele și comparațiile învechite (altă analiză principală, alt text, altă lege în vigoare, altă metodă): cel mult
+    // 3 proiecte pe zi, cele mai riscante întâi; o formă refăcută se publică doar cu toate trei modelele.
+    if (freshQueue('versions', 1).length) {
+      const refresh = await step('Camera: forme învechite', 'node', ['scripts/straja-council.mjs', '--versions', '--refresh', '--max=3']);
+      if (!refresh.ok) fail(refresh.code === 3 && !refresh.timedOut ? 'formele învechite așteaptă: un model e la limita de utilizare' : 'formele învechite au eșuat');
+    }
+    // Amendamentele legate de schimbări care s-au refăcut între timp: întâi ele (cel mult 10), apoi coada obișnuită.
+    const staleAmendments = freshQueue('amendments', 10);
+    if (staleAmendments.length) await step('Camera: amendamente învechite', 'node', ['scripts/straja-amendments.mjs', ...staleAmendments]);
+    // Amendamentele din rapoartele comisiilor, cu autorii lor; doar proiectele cu raport sau comparație nouă ajung la model.
+    const amendments = await step('Camera: amendamente', 'node', ['scripts/straja-amendments.mjs', '--max=30']);
+    if (!amendments.ok) fail('amendamentele Camerei au eșuat');
+  }
+
+  const ces = await step('Avize CES', 'node', ['scripts/straja-ces.mjs']);
+  if (!ces.ok) fail('rezumatul avizelor CES a eșuat');
+  // Ce spun instituțiile (Guvernul, comisia, Consiliul Legislativ, Consiliul Fiscal) la proiectele de pe ordinea de zi
+  // și cu raport, și la cele urmărite la Senat (--senat: avizul Consiliului Legislativ, lipsă la aproape toate până pe 22
+  // decembrie 2026): documentele deja citite stau în .cache/avize, deci la model ajung doar cele noi. Cererile la cdep.ro
+  // au pauza comună. Proiectele neverificate și cele schimbate sunt luate primele; după 40 de minute nu mai începe
+  // altele, iar ce rămâne e în față mâine.
+  const avize = await step('Avize', 'node', ['scripts/straja-avize.mjs', '--senat', '--max=40', '--minute=40', '--yield-to=nimic']);
+  if (!avize.ok) fail('avizele instituțiilor au eșuat');
+  // Avizele comisiilor Camerei (rândurile „primire aviz de la:”): PDF-urile din HTML-ul fișelor citite mai sus, cel mult
+  // 25 noi pe zi, în pauza comună a cdep.ro (o cerere pe minut), întâi la proiectele în dezbatere; verdictul îl citește
+  // codul, fără model. Ce rămâne vine a doua zi; cele deja citite doar se rescriu, fără cereri.
+  const committeeAvize = await step('Avize comisii', 'node', ['scripts/straja-avize.mjs', '--comisii', '--max=25', '--minute=30', '--yield-to=nimic']);
+  if (!committeeAvize.ok) fail('avizele comisiilor au eșuat');
+
+  // Ce e bine și ce strică, restul cozii din verificarea prospețimii, după analizele și formele refăcute mai sus: proiectele
+  // fără listă, apoi listele învechite (alt text, alt scor, altă lege în vigoare, altă schemă), cele mai riscante întâi;
+  // --force, ca pasul să refacă exact coada.
+  const balanceQueue = freshQueue('balance', LISTS_PER_DAY - run.lists);
+  if (balanceQueue.length) {
+    const balance = await step('Ce e bine și ce strică', 'node', ['scripts/straja-balance.mjs', '--force', `--max=${LISTS_PER_DAY}`, ...balanceQueue], {
+      waiting: fresh?.balance && fresh.balance.stale + fresh.balance.missing,
+    });
+    if (!balance.ok) fail('„ce e bine și ce strică” a eșuat');
+  }
+
+  if (fs.existsSync(PAIRWISE_ON) && !args.has('--skip-pairwise')) {
+    // Comparația pe perechi: proiectele noi și cele reanalizate, fiecare față de cele 12 repere (24 de cereri la d3-ultra, prin
+    // System One). Dacă serviciul nu răspunde, pasul iese liniștit cu pozițiile de ieri, deci nu oprește nimic.
+    const pairwise = await step('Comparația pe perechi', 'node', ['scripts/straja-pairwise.mjs', '--max=40'], { timeoutMs: 1_200_000 });
+    const placed = pairwise.tail.match(/✅ pairwise: (\{.*\})/);
+    if (placed) {
+      const r = JSON.parse(placed[1]);
+      log(`Comparația pe perechi: ${r.placed ?? 0} plasate, ${r.left ?? 0} rămase${r.down ? ', serviciul n-a răspuns' : ''}`);
+    } else if (!pairwise.ok) log('Comparația pe perechi: pasul n-a mers; rămân pozițiile de ieri');
+  }
+
+  if (!args.has('--skip-news')) {
+    // În fiecare zi, articolele din indexul de știri (VM-ul de căutare, cele 103 feed-uri ale celor 72 de publicații,
+    // la 30 de minute), citite de ChatGPT: un minut în loc de o oră și jumătate. Căutarea pe web cu cele trei modele,
+    // pentru publicațiile fără feed, rulează lunea (mai jos).
+    const newsIndex = await step('Presă din index', 'node', ['scripts/straja-news.mjs', '--index']);
+    if (!newsIndex.ok) fail('presa din index a eșuat');
+  }
+
+  // Căutarea pe web cu cele trei modele, lunea: ține cât îi trebuie (pe 9 noiembrie a trecut de 90 de minute). Fiecare
+  // proiect se salvează pe loc, deci o oprire nu pierde ce s-a terminat.
+  if (monday && !args.has('--skip-news')) {
+    const news = await step('Presă de pe web', 'node', ['scripts/straja-news.mjs', '--max-age=20']);
+    if (!news.ok) fail('presa de pe web a eșuat');
+  }
+
+  if (!args.has('--skip-news')) {
+    // Poziția articolelor noi față de proiect, cu cele două modele locale; fără ele pasul doar anunță. Fără limită de timp:
+    // pasul salvează fiecare răspuns pe loc. Cel mult 60 de articole pe zi (cam o oră), cele mai noi întâi: pe 14
+    // decembrie 2026 un val de 636 a ținut publicarea pe loc șase ore. Restul vine a doua zi. Alertele de azi au plecat
+    // deja, cu pozițiile de ieri.
+    const stance = await step('Poziția presei', 'node', ['scripts/straja-stance.mjs', '--max=60']);
+    if (!stance.ok) fail('clasificarea presei a eșuat');
+    else {
+      const left = Number(stance.tail.match(/✅ clasificare: .*"postponed":(\d+)/)?.[1] ?? 0);
+      if (left) note(`${left} articole de presă de clasificat a doua zi`);
+    }
+  }
+
+  if (!args.has('--skip-positions')) {
+    // Trei modele cu căutare web pe proiect, ca la presă; --due sare peste proiectele verificate de curând.
+    const positions = await step('Poziții', 'node', ['scripts/straja-positions.mjs', '--due']);
+    const found = positions.tail.match(/✅ poziții: (\{.*\})/);
+    if (!positions.ok) fail('pozițiile organizațiilor au eșuat');
+    else if (found) {
+      const { bills, added, pending } = JSON.parse(found[1]);
+      if (added) note(`${added} ${added === 1 ? 'poziție nouă' : 'poziții noi'} ale organizațiilor`);
+      log(`Poziții: ${bills} proiecte verificate, ${added} poziții noi, ${pending} neverificate de văzut`);
+    }
+  }
+
+  if (!args.has('--skip-news')) {
+    // Ce s-a mai întâmplat: inițiatorii intrați sau ieșiți (din fișele Senatului) și schimbările anunțate în articolele
+    // noi, citite de GPT; cel mult 20 de apeluri pe zi, restul a doua zi.
+    const istoric = await step('Ce s-a mai întâmplat', 'node', ['scripts/straja-istoric.mjs', '--max=20']);
+    if (!istoric.ok && istoric.code === 3 && !istoric.timedOut) note('„ce s-a mai întâmplat” amânat pe mâine (fără rețea)');
+    else if (!istoric.ok) fail('„ce s-a mai întâmplat” a eșuat');
+  }
+
+  if (!args.has('--skip-mps')) {
+    // Fișele deputaților trec prin pauza de un minut a cdep.ro: în fiecare zi cei noi și cel mult 15 fișe mai vechi de
+    // 3 săptămâni, nu toate lunea (991 de inițiatori nu mai încap în 30 de minute; pe 2 și 9 noiembrie, oprit la 51 și 65).
+    const mps = await step('Parlamentari', 'node', ['scripts/straja-mps.mjs', '--max-age=21', '--cdep-max=15'], { timeoutMs: 1_800_000 });
+    if (!mps.ok) fail('contactele parlamentarilor au eșuat');
+  }
+
+  // Ordonanțele vechi, de la cea mai nouă spre cea mai veche: întâi legile în care s-au încorporat (câte o cerere la
+  // biblioteca noastră, cel mult 600), apoi textul și nota pentru următoarele BACKFILL_PER_DAY (scripts/lib/oug.mjs) și
+  // analiza lor. La limita unui model recuperarea se oprește (cod 3), ca să nu consume cota celorlalte pe analize cu un
+  // model lipsă; analizele noi de mâine dimineață au loc.
+  if (!args.has('--skip-oug-backfill')) {
+    const ougStatus = await step('Ordonanțe: legile în care s-au încorporat', 'node', ['scripts/straja-oug.mjs', '--status', '--max=600'], { timeoutMs: 1_200_000 });
+    if (!ougStatus.ok) fail('starea ordonanțelor încorporate a rămas de ieri');
+    const ougTexts = await step('Ordonanțe: textele de recuperat', 'node', ['scripts/straja-oug.mjs', '--texts'], { timeoutMs: 900_000 });
+    if (!ougTexts.ok) fail('textele ordonanțelor de recuperat n-au venit');
+    const ougBackfill = await step('Ordonanțe: recuperare', 'node', ['scripts/straja-council.mjs', '--oug', '--backfill']);
+    if (!ougBackfill.ok) fail(ougBackfill.code === 3 && !ougBackfill.timedOut ? 'recuperarea ordonanțelor așteaptă: un model e la limita de utilizare' : 'recuperarea ordonanțelor a eșuat');
+  }
+
+  // Textul articolelor pomenite pe paginile proiectelor (data/citari): după analize, avize, amendamente și „Ce e bine și
+  // ce strică”, din care vin trimiterile. Răspunsurile de la destraja.ro/acte stau 7 zile în cache.
+  const citari = await step('Textul articolelor pomenite', 'node', ['scripts/straja-citari.mjs'], { timeoutMs: 2_700_000 });
+  if (!citari.ok) fail('textul articolelor pomenite a eșuat');
+
+  if (!args.has('--skip-trimiteri')) {
+    // Verificare deterministă zilnică (0 tokene LLM): linter proiecte, conflicte concurente, Akoma Ntoso 3.0 XML,
+    // verificare formală Lean 4, coadă de triaj PDF (.cache/trimiteri/trimiteri-daily-queue.md) și data/trimiteri.json.
+    const trimiteri = await step('Trimiteri și conflicte legislative', 'node', ['scripts/straja-trimiteri-daily.mjs'], { timeoutMs: 2_400_000 });
+    const tr = trimiteri.tail.match(/✅ trimiteri: (\{.*\})/);
+    if (!trimiteri.ok) fail('verificarea trimiterilor legislative a eșuat');
+    else if (/⚠️ trimiteri: (.*)/.test(trimiteri.tail)) fail(`trimiteri: ${trimiteri.tail.match(/⚠️ trimiteri: (.*)/)[1]}`);
+    else if (tr) {
+      const t = JSON.parse(tr[1]);
+      if (t.new_conflicts) note(`${t.new_conflicts} conflicte noi de verificat pe PDF`);
+      if (t.new_bills) note(`${t.new_bills} semnalări noi în proiecte`);
+      log(
+        `Trimiteri: ${t.bills} semnalări proiecte (${t.unverified_bills} de triat, ${t.new_bills} noi azi), ${t.conflicts} conflicte (${t.unverified_conflicts} de triat, ${t.new_conflicts} noi azi), Lean ${t.lean_ok ? 'OK' : 'omis'}`,
+      );
+    }
+  }
+
+  if (!args.has('--skip-trimiteri')) {
+    // Conflictele noi dintre proiecte, verificate de Gemini pe paginile PDF-urilor oficiale (cel mult 10 pe zi, ca să nu
+    // ia din cota consiliului); cele confirmate apar pe /trimiteri. Un eșec nu oprește ziua: cazurile rămân în coadă.
+    const ver = await step('Conflicte noi verificate pe PDF', 'node', ['scripts/trimiteri/verify-conflicts.mjs', '--max=10']);
+    const v = ver.tail.match(/✅ conflicte verificate: (\{.*\})/);
+    if (v) {
+      const r = JSON.parse(v[1]);
+      if (r.tp) note(`${r.tp} conflicte noi confirmate pe PDF`);
+      log(`Conflicte verificate pe PDF: ${r.checked} (${r.tp} confirmate, ${r.fp} infirmate, ${r.unclear} nesigure, ${r.errors} erori, ${r.left} rămase)`);
+    } else if (!ver.ok) log('Conflicte verificate pe PDF: pasul a eșuat; cazurile rămân în coadă');
+
+    // La fel, semnalările noi din proiecte (lege abrogată modificată, număr nou deja folosit, prevedere care nu există).
+    const bv = await step('Semnalări noi din proiecte verificate pe PDF', 'node', ['scripts/trimiteri/verify-bill-findings.mjs', '--max=10']);
+    const bm = bv.tail.match(/✅ semnalări verificate: (\{.*\})/);
+    if (bm) {
+      const r = JSON.parse(bm[1]);
+      if (r.tp) note(`${r.tp} greșeli noi din proiecte confirmate pe PDF`);
+      if (r.human) {
+        summary.push(`${r.human} semnalări din proiecte de verificat de mână (în ${HAND_STATE})`);
+        rec.todo(handTodo(readJsonOr(path.join(ROOT, HAND_STATE), {}), day, HAND_STATE));
+      }
+      log(`Semnalări din proiecte verificate pe PDF: ${r.checked} (${r.tp} confirmate, ${r.fp} infirmate, ${r.unclear} nesigure, ${r.human} de verificat de mână, ${r.errors} erori, ${r.left} rămase)`);
+    } else if (!bv.ok) log('Semnalări din proiecte verificate pe PDF: pasul a eșuat; cazurile rămân în coadă');
+  }
+
+  // Jurnalul complet de pe /noutati: câte un rând în română pentru fiecare schimbare nouă din cod (Gemini).
+  const journal = await step('Jurnalul complet', 'node', ['scripts/straja-jurnal.mjs']);
+  if (!journal.ok) fail('jurnalul complet de pe /noutati a rămas de ieri');
+
+  await memos();
+
+  // Fișele Camerei citite între timp de VM (scripts/vm/cdep-vm.mjs), din anul curent și din anii trecuți: HTML-ul vine
+  // prin ssh și tar, ca agendele, și îl citim aici cu același parser; nicio fișă cerută de la cdep.ro. Dacă VM-ul nu
+  // răspunde, vin mâine.
+  if (fs.existsSync(AGENDA_VM)) {
+    const vmNow = await step('Camera: fișele de pe VM, anul curent', 'node', ['scripts/straja-cdep.mjs', '--max=0'], { timeoutMs: 600_000 });
+    if (!vmNow.ok) fail('fișele Camerei de pe VM au rămas acolo');
+    const vmSheets = await step('Camera: fișele de pe VM, anii trecuți', 'node', ['scripts/straja-cdep-vechi.mjs', '--doar-vm'], { timeoutMs: 600_000 });
+    if (!vmSheets.ok && vmNow.ok) fail('fișele Camerei de pe VM au rămas acolo');
+  }
+
+  // Copiile documentelor parlamentare (scripts/straja-documente.mjs), încă o dată, după toți pașii care descarcă PDF-uri și după cei ai
+  // Camerei, ca cererile la cdep.ro să nu se calce cu ale lor. Întâi sursele: o cincime pe zi din documentele proiectelor
+  // în dezbatere (fiecare o dată pe săptămână), cel mult 30 de cereri la cdep.ro; un document schimbat își păstrează
+  // originalul la adresa lui, iar textul nou face analiza învechită (rândul de prospețime de mai jos îl numără). Apoi
+  // arhiva. Niciunul nu oprește publicarea.
+  const docCheck = await step('Documente: surse', 'node', ['scripts/straja-documente.mjs', '--verifica', '--cdep-max=30', '--minute=40'], { timeoutMs: 50 * 60_000 });
+  const checked = lastJson(docCheck.tail);
+  if (checked?.changed?.length) {
+    const names = checked.changed.map((c) => c.path.replace(/\/.*_/, ' ')).join(', ');
+    summary.push(`${checked.changed.length === 1 ? 'un document schimbat' : `${checked.changed.length} documente schimbate`} la sursă (${names})`);
+    for (const item of sourceTodos(checked.changed)) rec.todo(item);
+  }
+  if (!docCheck.ok) fail('verificarea documentelor la sursă a eșuat');
+  const notArchived = await archiveDocuments();
+  if (docsAdded) note(`${docsAdded} documente noi în arhivă`);
+  if (notArchived) fail(`arhiva documentelor: ${notArchived}`);
+
+  // Ce rămâne învechit la a doua publicare: site-ul le arată cu nota „din analiza anterioară, se actualizează” (src/lib/fresh.ts).
+  await freshness('Prospețime la publicare');
+
+  await acteLinks();
 }
 
 async function main() {
@@ -573,577 +1295,26 @@ async function main() {
     process.exitCode = answer?.ok ? 0 : 1;
     return;
   }
-  if (fs.existsSync(LOCK)) {
-    const pid = Number(fs.readFileSync(LOCK, 'utf8'));
-    try {
-      process.kill(pid, 0);
-      log(`Altă actualizare rulează deja (pid ${pid}); ies.`);
-      return;
-    } catch {
-      // Lacăt rămas de la o rulare oprită brusc.
-    }
+  if (!takeLock(LOCK)) {
+    log(`Altă actualizare rulează deja (pid ${fs.readFileSync(LOCK, 'utf8')}); ies.`);
+    return;
   }
-  fs.writeFileSync(LOCK, String(process.pid));
   locked = true;
   keepAwake();
   watchSleep();
-  // Jobul rapoartelor poate fi la jumătatea unei publicări; îl lăsăm să termine (cel mult 30 de minute).
-  for (let i = 0; i < 60 && fs.existsSync(REPORTS_LOCK); i++) {
-    try {
-      process.kill(Number(fs.readFileSync(REPORTS_LOCK, 'utf8')), 0);
-    } catch {
-      break;
-    }
-    await sleep(30_000);
-  }
+  // Jobul rapoartelor scrie și el în data/ și poate fi la jumătatea unei publicări; îl lăsăm să termine (cel mult 30 de minute).
+  for (let i = 0; i < 60 && lockHeld(REPORTS_LOCK); i++) await sleep(30_000);
   try {
     log(`=== Actualizarea din ${day} ===`);
     if (!(await waitForNetwork())) fail('rețeaua n-a răspuns la pornire');
     await announceStart();
-
-    // Modelele analizelor: o retragere anunțată sau un model dispărut ajunge în rezumat și ca notificare pe Mac
-    // (scripts/check-models.mjs), ca înlocuitorul să fie re-testat înainte. Câteva secunde; nu oprește rularea.
-    const models = await step('Modele', 'node', ['scripts/check-models.mjs', '--notify'], { timeoutMs: 300_000 });
-    for (const m of models.tail.matchAll(/⚠️\s+(.+)/g)) {
-      summary.push(`modele: ${m[1].trim()}`);
-      rec.todo({ title: 'Modelele analizelor', detail: m[1].trim() });
-    }
-
-    // Datele rămase necomise la o rulare trecută (1Password blocat) se comit întâi, cu ziua lor, ca să nu se amestece
-    // cu cele de azi. Dacă nici acum nu merge, intră în commit-ul de la sfârșit.
-    const left = fs.existsSync(COMMIT_PENDING) ? fs.readFileSync(COMMIT_PENDING, 'utf8').trim() : '';
-    if (left && !fs.existsSync(PUBLISH_PAUSE) && git('rev-parse', '--abbrev-ref', 'HEAD') === 'main') {
-      if ((await commitData(/^\d{4}-\d{2}-\d{2}$/.test(left) ? left : day)) === 'ok') {
-        fs.rmSync(COMMIT_PENDING, { force: true });
-        note(`datele din ${left} comise`);
-      }
-    }
-
-    // Codul neterminat ar opri publicarea peste câteva ore: o spunem de acum, cât mai e timp de comis.
-    const unfinished = args.has('--no-deploy') ? null : unfinishedCode(ROOT);
-    if (unfinished) {
-      log(`Publicarea de azi va fi oprită, dacă nu se schimbă nimic: ${unfinished}`);
-      notify(`Azi nu se publică: ${unfinished}`);
-    }
-
-    // Un fișier rămas stricat de ieri (un merge, o oprire bruscă) i-ar opri pe pașii care îl citesc.
-    repair('la pornire');
-    const before = readBills().length;
-    const analysesBefore = mtimes();
-
-    // MinerU citește ~7 s pe pagină: o zi cu multe proiecte noi poate trece de o oră.
-    // Pasul ia întâi lista de pe VM-ul destraja (citită acolo la 07:30 și la 12:30, lib/senat-vm.mjs); doar dacă nu e de
-    // azi citește Mac-ul Senatul singur. De unde au venit datele scrie în data/senat-sursa.json.
-    const syncStart = new Date().toISOString();
-    let sync = await step('Senat', 'node', ['scripts/straja-sync.mjs'], { timeoutMs: 3 * 3_600_000 });
-    // Căzut în primele minute pentru că rețeaua a dispărut chiar atunci: încă o dată, după ce revine.
-    if (!sync.ok && sync.awakeSeconds < 300 && NET_DOWN.test(sync.tail) && (await waitForNetwork(10))) {
-      sync = await step('Senat', 'node', ['scripts/straja-sync.mjs'], { timeoutMs: 3 * 3_600_000 });
-    }
-    // straja-sync.mjs salvează după fiecare proiect și lista în consultare înainte de recitiri: și oprit la limită lasă
-    // proiectele noi în fișier, iar analizele și publicarea de mai jos le iau (25 noiembrie 2026: B660/2026 citit
-    // dimineața și pierdut, pentru că fișierul se scria doar la sfârșit).
-    const added = Math.max(0, readBills().length - before);
-    rec.numbers.newBills = added;
-    if (sync.ok) note(`${added} proiecte noi`, null);
-    else fail(`sincronizarea a eșuat${added ? ` (${added} proiecte noi salvate înainte de oprire)` : ''}`);
-    const source = readJsonOr(path.join(DATA, 'senat-sursa.json'));
-    if (source && source.at >= syncStart) {
-      log(sourceLine(source));
-      note(sourceLine(source));
-      // VM-ul trebuia să aducă lista de azi și n-a adus-o: o notificare separată, ca să nu treacă neobservat.
-      if (source.from === 'mac' && source.vmConfigured) notify(`Senatul de pe VM n-a venit azi (${source.why}); l-a citit Mac-ul.`);
-      // Lista de azi e bună, dar rularea VM-ului s-a oprit după ea (de obicei la recitiri): ce n-a recitit vine la 12:30.
-      if (source.from === 'vm' && source.vm?.ok === false) {
-        log(`VM-ul s-a oprit după listă: ${source.vm.error}`);
-        notify(`Senatul pe VM: lista de azi e bună, dar rularea s-a oprit (${source.vm.error}).`);
-      }
-    }
-
-    // Ordonanțele de urgență publicate de la ultima verificare (scripts/straja-oug.mjs): lista portalului pe ultimele
-    // zile, prima pagină a Monitorului Oficial și notele de fundamentare de pe gov.ro, cu textul fiecărei ordonanțe noi.
-    // Câteva cereri; analiza lor vine după analizele Senatului, în aceeași zi.
-    const ougDetect = await step('Ordonanțe: cele noi', 'node', ['scripts/straja-oug.mjs', '--detect'], { timeoutMs: 900_000 });
-    const ougNew = ougDetect.tail.match(/🆕 Ordonanțe noi: ([^·]+)·/)?.[1]?.trim();
-    if (!ougDetect.ok) fail('ordonanțele noi n-au fost căutate (legislatie.just.ro)');
-    else if (/⚠️\s+portal:/.test(ougDetect.tail)) fail('ordonanțele noi n-au fost căutate pe Portalul Legislativ, care n-a răspuns');
-    // Și când portalul n-a răspuns: ordonanțele se găsesc și în știrile Guvernului.
-    if (ougNew && ougNew !== 'niciuna') note(`ordonanțe noi: ${ougNew}`);
-    // Legea de aprobare a fiecărei ordonanțe cât e la Senat (straja-oug --senat): căutarea Senatului după proiectele de
-    // aprobare înregistrate anul acesta (două cereri) și fișele celor care s-au mișcat, cel mult 10. Înainte de build, ca
-    // pagina să spună azi unde e legea; ordinile de zi le aduce VM-ul.
-    const ougSenat = await step('Ordonanțe: legea de aprobare la Senat', 'node', ['scripts/straja-oug.mjs', '--senat'], { timeoutMs: 600_000 });
-    if (!ougSenat.ok) fail('legea de aprobare a ordonanțelor n-a fost căutată la Senat');
-
-    // Textele documentelor noi ale proiectelor recitite (straja-sync --texte): recitirile de mai sus aduc doar fișele și
-    // PDF-urile, iar MinerU (~7 s pe pagină) le citește aici, cu bugetul lui: după 45 de minute de lucru nu mai începe alt
-    // proiect, iar ce rămâne vine mâine, primul. Pe 26 noiembrie MinerU a ținut 31 din cele 45 de minute ale pasului
-    // Senatului. Înaintea tabelelor de semnături, care citesc expunerile recitite.
-    const senatTexts = await step('Senat: documentele noi', 'node', ['scripts/straja-sync.mjs', '--texte', '--minute=45'], { timeoutMs: 75 * 60_000 });
-    const textStats = senatTexts.tail.match(/✅ texte: (\{.*\})/);
-    if (textStats) {
-      const t = JSON.parse(textStats[1]);
-      if (t.due) log(`Senat, documentele noi: ${t.done - t.failed} proiecte citite din ${t.due}${t.left ? `, ${t.left} rămase pentru mâine` : ''}`);
-      if (t.left) note(`documentele noi de la Senat: ${t.left} proiecte rămase pentru mâine`);
-    }
-    if (!senatTexts.ok) note('documentele noi de la Senat: eroare, rămân pentru mâine');
-
-    // Tabelele de semnături din expunerile noi sau recitite: pagina fiecărui tabel în PDF și rândurile scrise de mână pe
-    // care textul recunoscut nu le lămurește, citite de Gemini pe imagine (un apel pe pagină, din cota comună Mac + VM;
-    // cel mult 20 pe zi, restul a doua zi). Fără model sau fără cotă, rândurile rămân în cursiv, ca până acum.
-    const signed = await step('Tabelele de semnături', 'node', ['scripts/straja-tabel-semnaturi.mjs', '--due', '--max=20']);
-    if (!signed.ok) note('tabelele de semnături: eroare');
-
-    // Textul în vigoare al articolelor pe care le modifică proiectele (straja-baseline → data/baseline), înaintea
-    // analizelor: proiectele noi de la Senat, cele de la Cameră cu textul sau forma schimbată de ieri încoace, și cele cu
-    // o lege recitită care s-a schimbat (cel mult 60 de acte pe zi, fiecare o dată pe săptămână). Un act se cere o dată
-    // pe zi, cu pauza portalului; după 25 de minute nu mai începe altele, iar ce rămâne vine mâine. Analizele îl
-    // folosesc din 19 noiembrie 2026 (COUNCIL_BASELINE=0 le-ar opri).
-    // Când portalul nu răspunde (18 și 21 decembrie 2026: HTTP 500 dimineața, pasul oprit după 11 secunde), pasul se
-    // reia înaintea analizelor Camerei și înaintea publicării, iar analizele făcute fără lege se refac.
-    let lawsRead = false;
-    const readLaws = async (name) => {
-      const baseline = await step(name, 'node', ['scripts/straja-baseline.mjs', '--acts=60', '--minutes=25'], { timeoutMs: 2_100_000 });
-      const based = baseline.tail.match(/✅ baseline: (\{.*\})/);
-      lawsRead = baseline.ok;
-      if (baseline.ok && based) {
-        const b = JSON.parse(based[1]);
-        log(`Textul în vigoare: ${b.written} proiecte refăcute din ${b.due} de văzut, ${b.actsChanged} legi schimbate din ${b.actsRefreshed} recitite, ${b.requests} cereri`);
-      }
-    };
-    let redone = 0;
-    const redoWithoutLaw = async () => {
-      for (const slug of analysesWithoutLaw(DATA).slice(0, REDO_PER_DAY - redone)) {
-        redone++;
-        const r = await step(`Analiză refăcută cu legea în vigoare: ${billLabel(slug)}`, 'node', ['scripts/straja-council.mjs', '--stale', slug]);
-        if (r.ok) continue;
-        fail(`${billLabel(slug)}: analiza n-a fost refăcută cu legea în vigoare`, { why: r.code === 3 ? 'Un model e la limita de utilizare.' : 'Pasul a eșuat; detaliile sunt în jurnal.', next: 'Se reia mâine, prima.' });
-        break;
-      }
-    };
-    const readLawsAgain = async (when) => {
-      if (lawsRead) return;
-      await readLaws(`Textul în vigoare, din nou ${when}`);
-      if (lawsRead) await redoWithoutLaw();
-    };
-    await readLaws('Textul în vigoare');
-
-    // Ce e învechit față de textele și legile de azi, înaintea pașilor care fac rezultatele: fiecare își ia coada de aici.
-    // Pe 24 noiembrie 2026 analizele au fost refăcute, iar „ce e bine și ce strică” și scorurile pe forme au rămas vechi.
-    const freshAtStart = await freshness('Prospețime');
-    if (freshAtStart) {
-      const stale = Object.entries(freshAtStart).filter(([, c]) => c.stale > 0);
-      if (stale.length) note(`învechite: ${stale.map(([t, c]) => `${t} ${c.stale}`).join(', ')}`, staleLine(freshAtStart));
-      if (freshAtStart.balance?.open) note(`${freshAtStart.balance.open} proiecte în consultare fără „ce e bine și ce strică”`);
-      if (freshAtStart.analysis?.noLaw) note(`${freshAtStart.analysis.noLaw} analize fără legea pe care o modifică proiectul, deși titlul o numește`);
-    }
-
-    const missing = readBills().filter((b) => !fs.existsSync(analysisPath(b.slug)));
-    // Cele trei modele rulează în paralel, fiecare cu limita lui de 30 de minute (straja-council.mjs).
-    const analysed = new Map();
-    for (const b of missing) analysed.set(b.slug, await step(`Analiză ${b.id}`, 'node', ['scripts/straja-council.mjs', b.slug]));
-    const stillMissing = readBills().filter((b) => !fs.existsSync(analysisPath(b.slug)));
-    if (stillMissing.length) {
-      const res = (b) => analysed.get(b.slug) && { tail: analysed.get(b.slug).tail, slept: analysed.get(b.slug).sleptSeconds };
-      fail(`${stillMissing.length} fără analiză`, { issues: stillMissing.map((b) => missingAnalysisIssue(b.id, res(b))) });
-    }
-    // Întâi analizele făcute fără legea în vigoare (doar când portalul merge azi), apoi cele al căror text sau text în
-    // vigoare s-a schimbat de la analiză (o lege modificată între timp), cele mai riscante întâi: cu totul cel mult
-    // REDO_PER_DAY, publicate doar cu toate trei modelele; până atunci pagina spune că se actualizează.
-    if (lawsRead) await redoWithoutLaw();
-    const staleAnalyses =
-      redone < REDO_PER_DAY
-        ? await step('Analize învechite', 'node', ['scripts/straja-council.mjs', '--stale', `--max=${REDO_PER_DAY - redone}`], { waiting: freshAtStart?.analysis?.stale })
-        : { ok: true };
-    if (!staleAnalyses.ok) fail(staleAnalyses.code === 3 && !staleAnalyses.timedOut ? 'reanalizele așteaptă: un model e la limita de utilizare' : 'reanalizele analizelor învechite au eșuat');
-    // Ordonanțele publicate în ultimele două săptămâni și încă neanalizate: toate, azi, înaintea recuperării celor vechi
-    // (care vine după publicare). Ca la Cameră, un model la limită nu oprește analiza: pleacă cu celelalte două.
-    const ougCouncil = await step('Ordonanțe: analize noi', 'node', ['scripts/straja-council.mjs', '--oug', '--new']);
-    if (!ougCouncil.ok) fail('analizele ordonanțelor noi au eșuat');
-
-    // Proiectele puse în consultare de ministere (MF, MEC, MS, MMAP; scripts/straja-guvern.mjs → data/guvern/index.json),
-    // cât încă se pot trimite propuneri: paginile de transparență, o cerere la 3 secunde pe site, documentele o singură
-    // dată (.cache/guvern). Apoi analiza celor deschise și neanalizate, de la termenul cel mai apropiat, cel mult 5 pe zi.
-    // Nu oprește nimic: la o eroare rămân proiectele și analizele de ieri, iar ce n-a fost analizat vine mâine.
-    const guvernFile = path.join(DATA, 'guvern', 'index.json');
-    const guvernSlugs = () => readJsonOr(guvernFile)?.proiecte ?? [];
-    const guvernBefore = new Set(guvernSlugs().map((p) => p.slug));
-    const guvernStart = new Date().toISOString();
-    const guvern = await step('Ministere: proiecte în consultare', 'node', ['scripts/straja-guvern.mjs'], { timeoutMs: 1_800_000 });
-    if (!guvern.ok) summary.push('proiectele de la ministere: eroare, rămân cele de ieri');
-    else {
-      const fresh = guvernSlugs().filter((p) => p.deschis && !guvernBefore.has(p.slug)).length;
-      if (fresh) summary.push(fresh === 1 ? 'un proiect nou în consultare la ministere' : `${fresh} proiecte noi în consultare la ministere`);
-      const down = Object.values(readJsonOr(guvernFile)?.surse ?? {}).filter((s) => s.stare === 'eroare' && s.verificat >= guvernStart);
-      if (down.length) summary.push(`ministere necitite azi: ${down.map((s) => s.institutie.replace(/^Ministerul /, '')).join(', ')}`);
-      const guvernCouncil = await step('Ministere: analize', 'node', ['scripts/straja-council.mjs', '--guvern', '--max=5']);
-      if (!guvernCouncil.ok) summary.push('analizele proiectelor de la ministere: eroare, rămân pentru mâine');
-    }
-
-    // La o cerere pe minut (cdep.ro, 5 noiembrie), legătura cu Camera are nevoie de 20–40 de minute: listele și fișele
-    // proiectelor de la Senat ajunse acolo. Cu 15 minute era oprită înainte să termine (5 și 6 noiembrie).
-    // Întâi, fără nicio fișă cerută de aici: copiile citite de VM de ieri încoace intră în date, iar recitirile
-    // scadente azi (după ordinile de zi de ieri, termene și vârstă) pleacă spre el, ca să citească în timp ce pașii de
-    // mai jos lucrează. Ce aduc ordinile de zi de azi pleacă la „Camera: proiecte”.
-    if (fs.existsSync(AGENDA_VM)) await step('Camera: recitiri către VM', 'node', ['scripts/straja-cdep.mjs', '--max=0'], { timeoutMs: 600_000 });
-    const camera = await step('Camera Deputaților', 'node', ['scripts/straja-camera.mjs'], { timeoutMs: 3_600_000 });
-    if (!camera.ok) fail('legătura cu Camera Deputaților a eșuat');
-    // Ordinile de zi ale comisiilor Camerei: două pagini cu ședințele, apoi PDF-urile noi și cele ale ședințelor de azi
-    // (completările de ultim moment), cel mult 25, câte unul pe minut. Înaintea fișelor, care se recitesc după ele.
-    const cdepAgenda = await step('Camera: ordinile de zi', 'node', ['scripts/straja-cdep-agenda.mjs', '--max=25', '--minute=30'], { timeoutMs: 2_700_000 });
-    if (!cdepAgenda.ok) fail('ordinile de zi ale Camerei au rămas de ieri');
-    // Ce s-a întâmplat în ședințele de până ieri: stenograma plenului (o cerere pentru calendarul stenogramelor, cel mult
-    // o dată la 20 de ore, și una pentru fiecare zi nouă din el), voturile zilelor de plen fără stenogramă (o dată pe
-    // zi) și paginile de documente ale comisiilor cu proiecte încă fără aviz sau raport (cel mult 8, fiecare cel mult o
-    // dată la două zile). Fără nimic nou de căutat nu cere nimic.
-    const cdepPlen = await step('Camera: ce s-a întâmplat în ședințe', 'node', ['scripts/straja-cdep-plen.mjs', '--max=12', '--minute=15'], { timeoutMs: 1_200_000 });
-    if (!cdepPlen.ok) fail('rezultatele ședințelor Camerei au rămas de ieri');
-    // Proiectele din anii trecuți încă în dezbatere (straja-cdep-vechi): listele anilor 2020–2025 cel mult o dată pe
-    // săptămână, fișele doar când lipsesc sau când rândul lor din listă s-a schimbat, cel mult 10 pe zi. În celelalte
-    // zile nu cere nimic de la cdep.ro. Analizele lor vin mai jos („Camera: analize”), în aceeași ordine ca anul curent.
-    const cdepOld = await step('Camera: anii trecuți', 'node', ['scripts/straja-cdep-vechi.mjs', '--max=10'], { timeoutMs: 2_400_000 });
-    if (!cdepOld.ok) fail('proiectele Camerei din anii trecuți au eșuat');
-    // Lista Camerei și fișele noi sau schimbate (cel mult 40, câte una pe minut), apoi analiza câtorva proiecte: întâi
-    // cele pe ordinea de zi, apoi cele cu raport, apoi cele mai noi. Fișele citite se scriu pe loc, deci o rulare oprită
-    // nu pierde nimic; restul vine mâine.
-    const cdep = await step('Camera: proiecte', 'node', ['scripts/straja-cdep.mjs', '--max=40'], { timeoutMs: 3_000_000 });
-    await readLawsAgain('înaintea analizelor Camerei');
-    if (!cdep.ok) fail('lista Camerei a eșuat');
-    else {
-      const cdepCouncil = await step('Camera: analize', 'node', ['scripts/straja-council.mjs', '--camera', '--due', '--max=8']);
-      if (!cdepCouncil.ok) fail('analizele Camerei au eșuat');
-      // O formă nouă pe fișă (de exemplu cea adoptată de Senat): analiza ei, comparația cu forma dinainte și analiza
-      // principală mutată pe ea; apoi câte unul din proiectele încă necomparate.
-      const forms = await step('Camera: forme noi', 'node', ['scripts/straja-council.mjs', '--versions', '--max=5']);
-      // Codul 3: Claude, care face comparația, e la limita de utilizare (QUOTA_EXIT în straja-council.mjs).
-      if (!forms.ok) fail(forms.code === 3 && !forms.timedOut ? 'comparațiile formelor așteaptă: Claude e la limita de utilizare' : 'comparațiile formelor au eșuat');
-      // Formele și comparațiile învechite (altă analiză principală, alt text, altă lege în vigoare, altă metodă): cel mult
-      // 3 proiecte pe zi, cele mai riscante întâi; o formă refăcută se publică doar cu toate trei modelele.
-      if (freshQueue('versions', 1).length) {
-        const refresh = await step('Camera: forme învechite', 'node', ['scripts/straja-council.mjs', '--versions', '--refresh', '--max=3']);
-        if (!refresh.ok) fail(refresh.code === 3 && !refresh.timedOut ? 'formele învechite așteaptă: un model e la limita de utilizare' : 'formele învechite au eșuat');
-      }
-      // Amendamentele legate de schimbări care s-au refăcut între timp: întâi ele (cel mult 10), apoi coada obișnuită.
-      const staleAmendments = freshQueue('amendments', 10);
-      if (staleAmendments.length) await step('Camera: amendamente învechite', 'node', ['scripts/straja-amendments.mjs', ...staleAmendments]);
-      // Amendamentele din rapoartele comisiilor, cu autorii lor; doar proiectele cu raport sau comparație nouă ajung la model.
-      const amendments = await step('Camera: amendamente', 'node', ['scripts/straja-amendments.mjs', '--max=30']);
-      if (!amendments.ok) fail('amendamentele Camerei au eșuat');
-    }
-    // Voturile nominale din plen (Camera și Senat) pentru fișele noi sau schimbate: cel mult 15 cereri la cdep.ro, cu
-    // pauza comună, și 30 de minute de cereri; ce rămâne se cere mâine.
-    const votes = await step('Voturi', 'node', ['scripts/straja-votes.mjs', '--max=15', '--minutes=30'], { timeoutMs: 2_700_000 });
-    if (!votes.ok) fail('voturile din plen au eșuat');
-
-    const ces = await step('Avize CES', 'node', ['scripts/straja-ces.mjs']);
-    if (!ces.ok) fail('rezumatul avizelor CES a eșuat');
-    // Ce spun instituțiile (Guvernul, comisia, Consiliul Legislativ, Consiliul Fiscal) la proiectele de pe ordinea de zi
-    // și cu raport, și la cele urmărite la Senat (--senat: avizul Consiliului Legislativ, lipsă la aproape toate până pe 22
-    // decembrie 2026): documentele deja citite stau în .cache/avize, deci la model ajung doar cele noi. Cererile la cdep.ro
-    // au pauza comună. Proiectele neverificate și cele schimbate sunt luate primele; după 40 de minute nu mai începe
-    // altele, iar ce rămâne e în față mâine.
-    const avize = await step('Avize', 'node', ['scripts/straja-avize.mjs', '--senat', '--max=40', '--minute=40', '--yield-to=nimic']);
-    if (!avize.ok) fail('avizele instituțiilor au eșuat');
-    // Avizele comisiilor Camerei (rândurile „primire aviz de la:”): PDF-urile din HTML-ul fișelor citite mai sus, cel mult
-    // 25 noi pe zi, în pauza comună a cdep.ro (o cerere pe minut), întâi la proiectele în dezbatere; verdictul îl citește
-    // codul, fără model. Ce rămâne vine a doua zi; cele deja citite doar se rescriu, fără cereri.
-    const committeeAvize = await step('Avize comisii', 'node', ['scripts/straja-avize.mjs', '--comisii', '--max=25', '--minute=30', '--yield-to=nimic']);
-    if (!committeeAvize.ok) fail('avizele comisiilor au eșuat');
-    // Ce e bine și ce strică, pentru proiectele noi și cele cu textul sau scorul schimbat.
-    // Coada vine din verificarea prospețimii: întâi listele învechite (alt text, alt scor, altă lege în vigoare, altă
-    // schemă), apoi proiectele fără listă, cele mai riscante întâi; --force, ca pasul să refacă exact coada.
-    const balanceQueue = freshQueue('balance', 30);
-    if (balanceQueue.length) {
-      const balance = await step('Ce e bine și ce strică', 'node', ['scripts/straja-balance.mjs', '--force', '--max=30', ...balanceQueue], {
-        waiting: freshAtStart?.balance && freshAtStart.balance.stale + freshAtStart.balance.missing,
+    // O eroare neașteptată într-o parte nu le oprește pe celelalte: ce s-a strâns până la ea se publică și se comite.
+    for (const part of [prepare, sources, () => publishAndTell('prima'), upkeep, () => publishAndTell('a doua'), () => saveData({ push: true })]) {
+      await part().catch((err) => {
+        log(`✗ Oprit: ${err.stack}`);
+        fail(`oprit: ${err.message}`);
       });
-      if (!balance.ok) fail('„ce e bine și ce strică” a eșuat');
     }
-
-    if (fs.existsSync(PAIRWISE_ON) && !args.has('--skip-pairwise')) {
-      // Comparația pe perechi: proiectele noi și cele reanalizate, fiecare față de cele 12 repere (24 de cereri la d3-ultra, prin
-      // System One). Dacă serviciul nu răspunde, pasul iese liniștit cu pozițiile de ieri, deci nu oprește nimic.
-      const pairwise = await step('Comparația pe perechi', 'node', ['scripts/straja-pairwise.mjs', '--max=40'], { timeoutMs: 1_200_000 });
-      const placed = pairwise.tail.match(/✅ pairwise: (\{.*\})/);
-      if (placed) {
-        const r = JSON.parse(placed[1]);
-        log(`Comparația pe perechi: ${r.placed ?? 0} plasate, ${r.left ?? 0} rămase${r.down ? ', serviciul n-a răspuns' : ''}`);
-      } else if (!pairwise.ok) log('Comparația pe perechi: pasul n-a mers; rămân pozițiile de ieri');
-    }
-
-    if (!args.has('--skip-news')) {
-      // În fiecare zi, articolele din indexul de știri (VM-ul de căutare, cele 103 feed-uri ale celor 72 de publicații,
-      // la 30 de minute), citite de ChatGPT: un minut în loc de o oră și jumătate. Căutarea pe web cu cele trei modele,
-      // pentru publicațiile fără feed, rulează lunea după publicare (mai jos).
-      const newsIndex = await step('Presă din index', 'node', ['scripts/straja-news.mjs', '--index']);
-      if (!newsIndex.ok) fail('presa din index a eșuat');
-    }
-
-    if (!args.has('--skip-positions')) {
-      // Trei modele cu căutare web pe proiect, ca la presă; --due sare peste proiectele verificate de curând.
-      const positions = await step('Poziții', 'node', ['scripts/straja-positions.mjs', '--due']);
-      const found = positions.tail.match(/✅ poziții: (\{.*\})/);
-      if (!positions.ok) fail('pozițiile organizațiilor au eșuat');
-      else if (found) {
-        const { bills, added, pending } = JSON.parse(found[1]);
-        if (added) note(`${added} ${added === 1 ? 'poziție nouă' : 'poziții noi'} ale organizațiilor`);
-        log(`Poziții: ${bills} proiecte verificate, ${added} poziții noi, ${pending} neverificate de văzut`);
-      }
-    }
-
-    if (!args.has('--skip-news')) {
-      // Ce s-a mai întâmplat: inițiatorii intrați sau ieșiți (din fișele Senatului) și schimbările anunțate în articolele
-      // noi, citite de GPT; cel mult 20 de apeluri pe zi, restul a doua zi.
-      const istoric = await step('Ce s-a mai întâmplat', 'node', ['scripts/straja-istoric.mjs', '--max=20']);
-      if (!istoric.ok && istoric.code === 3 && !istoric.timedOut) note('„ce s-a mai întâmplat” amânat pe mâine (fără rețea)');
-      else if (!istoric.ok) fail('„ce s-a mai întâmplat” a eșuat');
-    }
-
-    if (!args.has('--skip-mps')) {
-      // Fișele deputaților trec prin pauza de un minut a cdep.ro: în fiecare zi cei noi și cel mult 15 fișe mai vechi de
-      // 3 săptămâni, nu toate lunea (991 de inițiatori nu mai încap în 30 de minute; pe 2 și 9 noiembrie, oprit la 51 și 65).
-      const mps = await step('Parlamentari', 'node', ['scripts/straja-mps.mjs', '--max-age=21', '--cdep-max=15'], { timeoutMs: 1_800_000 });
-      if (!mps.ok) fail('contactele parlamentarilor au eșuat');
-    }
-
-    // Textul articolelor pomenite pe paginile proiectelor (data/citari): după analize, avize, amendamente și „Ce e bine și
-    // ce strică”, din care vin trimiterile. Răspunsurile de la destraja.ro/acte stau 7 zile în cache.
-    const citari = await step('Textul articolelor pomenite', 'node', ['scripts/straja-citari.mjs'], { timeoutMs: 2_700_000 });
-    if (!citari.ok) fail('textul articolelor pomenite a eșuat');
-
-    if (!args.has('--skip-trimiteri')) {
-      // Verificare deterministă zilnică (0 tokene LLM): linter proiecte, conflicte concurente, Akoma Ntoso 3.0 XML,
-      // verificare formală Lean 4, coadă de triaj PDF (.cache/trimiteri/trimiteri-daily-queue.md) și data/trimiteri.json.
-      const trimiteri = await step('Trimiteri și conflicte legislative', 'node', ['scripts/straja-trimiteri-daily.mjs'], { timeoutMs: 2_400_000 });
-      const tr = trimiteri.tail.match(/✅ trimiteri: (\{.*\})/);
-      if (!trimiteri.ok) fail('verificarea trimiterilor legislative a eșuat');
-      else if (/⚠️ trimiteri: (.*)/.test(trimiteri.tail)) fail(`trimiteri: ${trimiteri.tail.match(/⚠️ trimiteri: (.*)/)[1]}`);
-      else if (tr) {
-        const t = JSON.parse(tr[1]);
-        if (t.new_conflicts) note(`${t.new_conflicts} conflicte noi de verificat pe PDF`);
-        if (t.new_bills) note(`${t.new_bills} semnalări noi în proiecte`);
-        log(
-          `Trimiteri: ${t.bills} semnalări proiecte (${t.unverified_bills} de triat, ${t.new_bills} noi azi), ${t.conflicts} conflicte (${t.unverified_conflicts} de triat, ${t.new_conflicts} noi azi), Lean ${t.lean_ok ? 'OK' : 'omis'}`,
-        );
-      }
-    }
-
-    if (!args.has('--skip-trimiteri')) {
-      // Conflictele noi dintre proiecte, verificate de Gemini pe paginile PDF-urilor oficiale (cel mult 10 pe zi, ca să nu
-      // ia din cota consiliului); cele confirmate apar pe /trimiteri. Un eșec nu oprește ziua: cazurile rămân în coadă.
-      const ver = await step('Conflicte noi verificate pe PDF', 'node', ['scripts/trimiteri/verify-conflicts.mjs', '--max=10']);
-      const v = ver.tail.match(/✅ conflicte verificate: (\{.*\})/);
-      if (v) {
-        const r = JSON.parse(v[1]);
-        if (r.tp) note(`${r.tp} conflicte noi confirmate pe PDF`);
-        log(`Conflicte verificate pe PDF: ${r.checked} (${r.tp} confirmate, ${r.fp} infirmate, ${r.unclear} nesigure, ${r.errors} erori, ${r.left} rămase)`);
-      } else if (!ver.ok) log('Conflicte verificate pe PDF: pasul a eșuat; cazurile rămân în coadă');
-
-      // La fel, semnalările noi din proiecte (lege abrogată modificată, număr nou deja folosit, prevedere care nu există).
-      const bv = await step('Semnalări noi din proiecte verificate pe PDF', 'node', ['scripts/trimiteri/verify-bill-findings.mjs', '--max=10']);
-      const bm = bv.tail.match(/✅ semnalări verificate: (\{.*\})/);
-      if (bm) {
-        const r = JSON.parse(bm[1]);
-        if (r.tp) note(`${r.tp} greșeli noi din proiecte confirmate pe PDF`);
-        if (r.human) {
-          summary.push(`${r.human} semnalări din proiecte de verificat de mână (în ${HAND_STATE})`);
-          rec.todo(handTodo(readJsonOr(path.join(ROOT, HAND_STATE), {}), day, HAND_STATE));
-        }
-        log(`Semnalări din proiecte verificate pe PDF: ${r.checked} (${r.tp} confirmate, ${r.fp} infirmate, ${r.unclear} nesigure, ${r.human} de verificat de mână, ${r.errors} erori, ${r.left} rămase)`);
-      } else if (!bv.ok) log('Semnalări din proiecte verificate pe PDF: pasul a eșuat; cazurile rămân în coadă');
-    }
-
-    // Rezultatele pe e-mail pleacă după publicare, ca pagina să le arate deja.
-    // Jurnalul complet de pe /noutati: câte un rând în română pentru fiecare schimbare nouă din cod (Gemini).
-    const journal = await step('Jurnalul complet', 'node', ['scripts/straja-jurnal.mjs']);
-    if (!journal.ok) fail('jurnalul complet de pe /noutati a rămas de ieri');
-    const reports = await step('Rapoarte', 'node', ['scripts/straja-reports.mjs', '--defer-notify']);
-    const triaged = reports.tail.match(/✅ (\{.*\}) · în așteptare: (\{.*\})/);
-    if (!reports.ok) fail('rapoartele au eșuat');
-    else if (triaged) {
-      const done = JSON.parse(triaged[1]);
-      const waiting = JSON.parse(triaged[2]);
-      if (done.fixed) note(`${done.fixed} analize corectate`);
-      if (waiting.review) {
-        summary.push(`${waiting.review} rapoarte de decis de tine`);
-        rec.todo(reportsTodo(waiting.review));
-      }
-    }
-
-    const changed = Object.entries(mtimes())
-      .filter(([f, t]) => analysesBefore[f] !== t)
-      .map(([f]) => f.replace(/\.json$/, ''))
-      // Proiectele de la Cameră n-au memoriu pentru formularul Senatului.
-      .filter((slug) => !slug.startsWith('plx-') && !slug.startsWith('oug-'));
-    // Și memoriile învechite (altă analiză decât cea din care sunt făcute, lib/fresh.mjs): se fac din date, fără modele.
-    const docs = [...new Set([...changed, ...freshQueue('docx', 500)])];
-    if (docs.length) await step('Memorii .docx', 'node', ['scripts/straja-docx.mjs', ...docs]);
-
-    if (fs.existsSync(AGENDA_VM)) {
-      // Dosarul se înlocuiește doar după ce arhiva a venit întreagă și s-a dezarhivat.
-      const jump = fs.readFileSync(AGENDA_VM, 'utf8').trim();
-      const fetchAgenda = [
-        `ssh -o BatchMode=yes -o ConnectTimeout=20 -i ~/.ssh/destraja_vm -J ${jump} destraja@192.168.153.10 'tar -czf - -C agenda-data senat' > .cache/agenda.tgz`,
-        'rm -rf .cache/agenda-new && mkdir .cache/agenda-new && tar -xzf .cache/agenda.tgz -C .cache/agenda-new',
-        'rm -rf data/agenda/senat && mv .cache/agenda-new/senat data/agenda/senat',
-      ].join(' && ');
-      const agenda = await step('Agendele Senatului', 'sh', ['-c', fetchAgenda], { timeoutMs: 120_000 });
-      if (!agenda.ok) fail('agendele Senatului au rămas de ieri');
-    }
-    // Fișele Camerei citite între timp de VM (scripts/vm/cdep-vm.mjs), din anul curent și din anii trecuți: HTML-ul vine
-    // prin ssh și tar, ca agendele, și îl citim aici cu același parser; nicio fișă cerută de la cdep.ro. Dacă VM-ul nu
-    // răspunde, vin mâine.
-    if (fs.existsSync(AGENDA_VM)) {
-      const vmNow = await step('Camera: fișele de pe VM, anul curent', 'node', ['scripts/straja-cdep.mjs', '--max=0'], { timeoutMs: 600_000 });
-      if (!vmNow.ok) fail('fișele Camerei de pe VM au rămas acolo');
-      const vmSheets = await step('Camera: fișele de pe VM, anii trecuți', 'node', ['scripts/straja-cdep-vechi.mjs', '--doar-vm'], { timeoutMs: 600_000 });
-      if (!vmSheets.ok && vmNow.ok) fail('fișele Camerei de pe VM au rămas acolo');
-    }
-
-    // Copiile documentelor parlamentare (scripts/straja-documente.mjs), după toți pașii care descarcă PDF-uri și după cei ai
-    // Camerei, ca cererile la cdep.ro să nu se calce cu ale lor. Întâi sursele: o cincime pe zi din documentele proiectelor
-    // în dezbatere (fiecare o dată pe săptămână), cel mult 30 de cereri la cdep.ro; un document schimbat își păstrează
-    // originalul la adresa lui, iar textul nou face analiza învechită (rândul de prospețime de mai jos îl numără). Apoi
-    // arhiva: manifestul, R2 (destraja.ro/documente/…, înainte de build, ca linkurile din pagini să meargă) și NAS-ul.
-    // Niciunul nu oprește publicarea.
-    const docCheck = await step('Documente: surse', 'node', ['scripts/straja-documente.mjs', '--verifica', '--cdep-max=30', '--minute=40'], { timeoutMs: 50 * 60_000 });
-    const checked = lastJson(docCheck.tail);
-    if (checked?.changed?.length) {
-      const names = checked.changed.map((c) => c.path.replace(/\/.*_/, ' ')).join(', ');
-      summary.push(`${checked.changed.length === 1 ? 'un document schimbat' : `${checked.changed.length} documente schimbate`} la sursă (${names})`);
-      for (const item of sourceTodos(checked.changed)) rec.todo(item);
-    }
-    if (!docCheck.ok) fail('verificarea documentelor la sursă a eșuat');
-    const docArchive = await step('Documente: arhivă', 'node', ['scripts/straja-documente.mjs', '--arhiva'], { timeoutMs: 3_600_000 });
-    const archived = lastJson(docArchive.tail);
-    if (archived?.added) note(`${archived.added} documente noi în arhivă`);
-    if (!docArchive.ok) {
-      const why = archived?.nasError ? 'NAS-ul nu răspunde' : archived?.r2Error ? 'R2 nu primește fișierele' : archived?.nasBad?.length ? `${archived.nasBad.length} fișiere diferite pe NAS` : 'a eșuat';
-      fail(`arhiva documentelor: ${why}`);
-    }
-
-    // A treia și ultima încercare de azi la legea în vigoare, cu analizele care o așteptau.
-    await readLawsAgain('înaintea publicării');
-    if (!lawsRead) fail('textul în vigoare (legislatie.just.ro) n-a fost actualizat, după trei încercări', { next: 'Se reia mâine; analizele făcute azi fără legea în vigoare se refac primele.' });
-
-    // Ce rămâne învechit la publicare: site-ul le arată cu nota „din analiza anterioară, se actualizează” (src/lib/fresh.ts).
-    await freshness('Prospețime la publicare');
-
-    // Actele citate pe site care au pagină în biblioteca /acte (data/acte-links.json): fără el, trimiterile rămân text.
-    // Nu oprește nimic: la o eroare rămâne fișierul de ieri.
-    const links = await step('Legăturile spre acte', 'node', ['scripts/acte-links.mjs'], { timeoutMs: 600_000 });
-    if (!links.ok) log('Legăturile spre acte: pasul a eșuat; rămâne fișierul de ieri');
-    // Din exportul bibliotecii, adus chiar acum de pasul dinainte: publicarea legilor în care s-au transformat proiectele
-    // noastre și cifrele de pe /monitorul-oficial. Codul 1 și când biblioteca are Monitorul mai vechi de 3 zile lucrătoare.
-    const mo = await step('Monitorul Oficial', 'node', ['scripts/straja-mo.mjs'], { timeoutMs: 600_000 });
-    if (!mo.ok) fail('cifrele din Monitorul Oficial sunt în urmă', { why: mo.tail.match(/⚠️ mo: (.*)/)?.[1] ?? 'Pasul a eșuat; detaliile sunt în jurnal.', next: 'Se reiau mâine, din exportul bibliotecii de acte.' });
-
-    // Tot din export, fără cereri: ce proiecte ale ministerelor au apărut în Monitor (pagina nu mai cere propuneri la ele) și
-    // starea ordonanțelor (respinse, abrogate), ca pagina de azi să o spună, nu cea de mâine.
-    const drafts = await step('Ministere: proiectele publicate', 'node', ['scripts/straja-guvern.mjs', '--publicate'], { timeoutMs: 600_000 });
-    if (!drafts.ok) fail('proiectele ministerelor apărute în Monitor n-au fost căutate');
-    const ougList = await step('Ordonanțe: lista din bibliotecă', 'node', ['scripts/straja-oug.mjs', '--catalog'], { timeoutMs: 600_000 });
-    const ougState = await step('Ordonanțe: starea din bibliotecă', 'node', ['scripts/straja-oug.mjs', '--status', '--max=0'], { timeoutMs: 600_000 });
-    if (!ougList.ok || !ougState.ok) fail('lista sau starea ordonanțelor a rămas de ieri');
-
-    repair('înainte de build');
-
-    const paused = fs.existsSync(PUBLISH_PAUSE);
-    if (paused) {
-      log(`⏸ Publicarea e oprită (${path.relative(ROOT, PUBLISH_PAUSE)}): fără migrații, build, publicare, e-mailuri, commit și push`);
-      summary.push('publicare oprită');
-      rec.paused();
-    } else if (!args.has('--no-deploy')) {
-      const stopped = unfinishedCode(ROOT);
-      const anunt = fs.existsSync(ANUNT_FILE) ? fs.readFileSync(ANUNT_FILE, 'utf8').trim() : '';
-      const migrate = stopped ? { ok: false } : await step('Migrații D1', 'npx', ['wrangler', 'd1', 'migrations', 'apply', 'lastraja', '--remote']);
-      fs.writeFileSync(BUILD_LOCK, String(process.pid));
-      let built, deploy;
-      try {
-        pruneOgCache();
-        // Tipurile se verifică la commit; rularea zilnică nu schimbă codul (SKIP_BUILD_CHECKS, next.config.mjs).
-        built = migrate.ok ? await build() : { ok: false };
-        // Canonical, sitemap, linkuri moarte (scripts/check-seo.mjs): doar semnalează, nu oprește publicarea.
-        if (built.ok && !(await step('Verificare SEO', 'node', ['scripts/check-seo.mjs'], { timeoutMs: 300_000 })).ok) fail('verificarea SEO a găsit erori (node scripts/check-seo.mjs)');
-        deploy = built.ok ? await step('Publicare', 'npx', ['wrangler', 'deploy']) : { ok: false };
-      } finally {
-        fs.rmSync(BUILD_LOCK, { force: true });
-      }
-      rec.published(deploy.ok);
-      if (deploy.ok) {
-        summary.push('publicat');
-        fs.rmSync(REPORTS_UNPUBLISHED, { force: true });
-      } else {
-        const why = !migrate.ok ? 'Migrațiile D1 au eșuat' : !built.ok ? 'Build-ul a eșuat' : 'Publicarea pe Cloudflare (wrangler deploy) a eșuat';
-        fail('NEPUBLICAT', { why: stopped ? `Site-ul nu se publică cu lucru neterminat: ${stopped}.` : `${why}; detaliile sunt în jurnal.`, next: 'Site-ul rămâne cu datele de ieri, fără e-mailuri azi; rularea de mâine publică din nou.' });
-      }
-      // Paginile actelor (destraja.ro/acte, serverul de pe VM-ul NAS-ului): lista contestată din rapoartele cititorilor
-      // și versiunea serverului din build-ul de azi, doar dacă s-a schimbat ceva. Pornit de .cache/acte-release (opțiunile
-      // lui release.mjs, de exemplu „--reports”); fără fișier pasul lipsește. Un eșec lasă versiunea de ieri pe VM.
-      if (built.ok && fs.existsSync(ACTE_RELEASE)) {
-        const contested = await step('Acte: rapoarte contestate', 'node', ['scripts/acte-contested.mjs'], { timeoutMs: 300_000 });
-        if (!contested.ok) fail('acte: lista contestată n-a fost reînnoită (rămâne cea de ieri)');
-        const opts = fs.readFileSync(ACTE_RELEASE, 'utf8').split(/\s+/).filter((o) => /^--[a-z-]+$/.test(o));
-        const release = await step('Acte: versiunea serverului', 'node', ['acte-server/tools/release.mjs', '--publish', '--if-changed', ...opts], { timeoutMs: 1_200_000 });
-        if (!release.ok) fail('acte: versiunea nouă a serverului n-a trecut (rămâne cea veche)');
-      }
-      // Linkurile din e-mail duc la paginile abia publicate; fără publicare nu trimitem nimic.
-      if (deploy.ok) {
-        const results = await step('Rezultatele rapoartelor', 'node', ['scripts/straja-reports.mjs', '--notify']);
-        if (!results.ok) fail('rezultatele rapoartelor n-au plecat');
-        // Fără lista Senatului de azi ediția ar pleca cu datele de ieri (10 noiembrie: rețeaua a lipsit la pornire și
-        // pasul de e-mail a rulat oricum). Evidența nu se mută, deci noutățile pleacă la rularea următoare.
-        if (sync.ok) await sendDigest(anunt);
-        else fail('alertele n-au plecat: lista Senatului n-a fost citită azi');
-      }
-    }
-
-    // Ordonanțele vechi, de la cea mai nouă spre cea mai veche, după publicare, ca să nu întârzie site-ul: întâi legile în
-    // care s-au încorporat (câte o cerere la biblioteca noastră, cel mult 600), apoi textul și nota pentru următoarele BACKFILL_PER_DAY
-    // (scripts/lib/oug.mjs) și analiza lor. Ce se termină azi apare mâine. La limita unui model recuperarea se oprește
-    // (cod 3), ca să nu consume cota celorlalte pe analize cu un model lipsă; analizele noi de mâine dimineață au loc.
-    if (!args.has('--skip-oug-backfill')) {
-      const ougStatus = await step('Ordonanțe: legile în care s-au încorporat', 'node', ['scripts/straja-oug.mjs', '--status', '--max=600'], { timeoutMs: 1_200_000 });
-      if (!ougStatus.ok) fail('starea ordonanțelor încorporate a rămas de ieri');
-      const ougTexts = await step('Ordonanțe: textele de recuperat', 'node', ['scripts/straja-oug.mjs', '--texts'], { timeoutMs: 900_000 });
-      if (!ougTexts.ok) fail('textele ordonanțelor de recuperat n-au venit');
-      const ougBackfill = await step('Ordonanțe: recuperare', 'node', ['scripts/straja-council.mjs', '--oug', '--backfill']);
-      if (!ougBackfill.ok) fail(ougBackfill.code === 3 && !ougBackfill.timedOut ? 'recuperarea ordonanțelor așteaptă: un model e la limita de utilizare' : 'recuperarea ordonanțelor a eșuat');
-    }
-
-    if (!args.has('--skip-news')) {
-      // Poziția articolelor noi față de proiect, cu cele două modele locale; fără ele pasul doar anunță.
-      // După publicare: între 16 și 21 decembrie 2026 a ținut site-ul pe loc între 46 de minute și 2 ore și 47. Poziția
-      // articolelor de azi apare mâine; articolele apar oricum. Fără limită de timp: pasul salvează fiecare răspuns pe loc. Cel mult 60 de articole pe zi (cam o oră), cele mai
-      // noi întâi: pe 14 decembrie 2026 un val de 636 a ținut publicarea pe loc șase ore. Restul vine a doua zi.
-      const stance = await step('Poziția presei', 'node', ['scripts/straja-stance.mjs', '--max=60']);
-      if (!stance.ok) fail('clasificarea presei a eșuat');
-      else {
-        const left = Number(stance.tail.match(/✅ clasificare: .*"postponed":(\d+)/)?.[1] ?? 0);
-        if (left) note(`${left} articole de presă de clasificat a doua zi`);
-      }
-    }
-
-    // Căutarea pe web cu cele trei modele, lunea, după publicare: ține cât îi trebuie fără să întârzie site-ul, iar ce
-    // găsește apare mâine (pe 9 noiembrie a trecut de 90 de minute). Fiecare proiect se salvează pe loc, deci o oprire la
-    // limită nu pierde ce s-a terminat.
-    if (monday && !args.has('--skip-news')) {
-      const news = await step('Presă de pe web', 'node', ['scripts/straja-news.mjs', '--max-age=20']);
-      if (!news.ok) fail('presa de pe web a eșuat');
-    }
-
-    if (!paused) {
-      // Datele zilei merg doar pe main: de pe altă ramură, pull-ul ar muta-o peste main și push-ul n-ar duce nimic.
-      const branch = git('rev-parse', '--abbrev-ref', 'HEAD');
-      if (branch === 'main') await commitAndPush();
-      else if (dirty()) {
-        if (!fs.existsSync(COMMIT_PENDING)) fs.writeFileSync(COMMIT_PENDING, day);
-        fail(`datele au rămas necomise: depozitul e pe ramura „${branch}”, nu pe main`);
-      }
-    }
-  } catch (err) {
-    log(`✗ Oprit: ${err.message}`);
-    fail(`oprit: ${err.message}`);
   } finally {
     fs.rmSync(LOCK, { force: true });
     locked = false;

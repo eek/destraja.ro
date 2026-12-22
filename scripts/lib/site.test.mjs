@@ -34,5 +34,5 @@ test('limitele scrise pe /metodologie sunt cele din scripturi', () => {
   assert.equal(num(/CDEP_PAUSE_MS\) \|\| ([\d_]+)/.exec(read('lib/cdep.mjs'))[1]), ANALYSIS_LIMITS.cdepPauseSeconds * 1000);
   const daily = read('straja-daily.mjs');
   assert.equal(num(/'--camera', '--due', '--max=(\d+)'/.exec(daily)[1]), ANALYSIS_LIMITS.chamberPerDay);
-  assert.equal(num(/straja-balance\.mjs', '--force', '--max=(\d+)'/.exec(daily)[1]), ANALYSIS_LIMITS.balancePerDay);
+  assert.equal(num(/const LISTS_PER_DAY = (\d+)/.exec(daily)[1]), ANALYSIS_LIMITS.balancePerDay);
 });

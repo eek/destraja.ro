@@ -40,9 +40,9 @@ export const CHANGELOG: ChangeDay[] = [
       {
         kind: 'corectat',
         title: '18 proiecte din 2022 aveau documentele altor legi',
-        text: 'Senatul dă numerele din decembrie pentru anul următor: L48 din 7 decembrie 2021 e L48/2022. Noi îl citeam ca L48/2021, așa că la 18 proiecte ale Camerei analiza era făcută din documentele altei legi. O propunere despre alimentația din școli avea expunerea de motive a unei legi despre autostrada A7. Am retras analizele și documentele greșite și le refacem din textul lor.',
+        text: 'Senatul dă numerele din decembrie pentru anul următor: L48 din 7 decembrie 2021 e L48/2022. Noi îl citeam ca L48/2021, așa că la 18 proiecte ale Camerei analiza era făcută din documentele altei legi. O propunere despre alimentația din școli avea expunerea de motive a unei legi despre autostrada A7. Am scos documentele greșite și am refăcut toate cele 18 analize din textul lor.',
         link: { href: '/camera/plx-103-2022', label: 'Unul dintre ele, Pl-x 103/2022' },
-        shot: { id: '2026-12-22-documente', alt: 'Pagina Pl-x 103/2022, despre alimentația sănătoasă în școli: numărul de la Senat, L48/2022, titlul oficial, butoanele și ce scrie pe fișa Camerei, fără analiza greșită.' },
+        shot: { id: '2026-12-22-documente', alt: 'Pagina Pl-x 103/2022, despre alimentația sănătoasă în școli: numărul de la Senat, L48/2022, titlul pe înțeles despre amenzile pentru mâncarea nesănătoasă din școli și grădinițe, rezumatul, riscul estimat și butoanele.' },
       },
       {
         kind: 'schimbat',

@@ -1,7 +1,7 @@
 {
   "slug": "plx-286-2026",
   "billId": "PL-x 286/2026",
-  "updatedAt": "2026-12-02T12:16:35.399Z",
+  "updatedAt": "2026-12-22T10:00:32.664Z",
   "plan": [
     "initiator",
     "senat"
@@ -29,12 +29,12 @@
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/200/80/6/se306.pdf",
       "source": "cdep.ro",
-      "riskScore": 8,
+      "riskScore": 8.3,
       "riskLevel": "red",
-      "plainTitle": "„Ordonanța-trenuleț” pentru primării: posturi tăiate, taxe colectate mai dur, poprire pe ajutoare sociale și suspendarea permisului pentru amenzi neplătite",
-      "summaryTlDr": "Unele măsuri sunt utile: descentralizarea fără etape inutile, închirierea directă între instituții, interzicerea taxei pe certificatul fiscal. Altele sunt grave și disproporționate: poprirea indemnizației persoanelor cu handicap grav și a venitului minim de incluziune, nulitatea vânzărilor din cauza datoriilor cumpărătorului și suspendarea automată a permisului de către fisc. Unele dintre ele sunt greu de apărat constituțional într-o ordonanță de urgență.",
+      "plainTitle": "Ordonanța «austerității locale»: posturi tăiate, bani reținuți din ajutoare sociale, permise suspendate pentru amenzi neplătite",
+      "summaryTlDr": "OUG 7/2026 este un pachet uriaș care schimbă peste 30 de legi. Câteva simplificări sunt utile, dar ordonanța lovește direct oameni concreți: primăria poate reține bani din indemnizația persoanelor cu handicap grav și din venitul minim de incluziune pentru taxe locale, șoferii își pierd dreptul de a conduce pentru amenzi neplătite, iar cine are datorii la primărie nu mai poate cumpăra valabil o casă sau o mașină. Toate acestea sunt adoptate prin ordonanță de urgență, deși Constituția nu permite ca ordonanțele să afecteze drepturi fundamentale (art. 115 alin. 6).",
       "scores": {
-        "agy": 8,
+        "agy": 9,
         "claude": 8,
         "codex": 8
       },
@@ -47,72 +47,82 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit ordonanța fără nicio modificare de fond; toate problemele inițiale rămân",
-      "summary": "Senatul nu a schimbat conținutul ordonanței: a considerat proiectul adoptat tacit, în forma inițială, și a adăugat doar data și Monitorul Oficial. Interdicția de a conduce pentru amenzi neplătite și poprirea ajutoarelor sociale rămân.",
+      "headline": "Adoptat tacit de Senat, fără modificări: rămân poprirea ajutoarelor sociale și suspendarea permisului",
+      "summary": "Senatul nu a schimbat nimic de fond. Proiectul a fost adoptat tacit, adică considerat aprobat în forma inițiatorului pentru că a expirat termenul de dezbatere. Ordonanța e aprobată întocmai, cu toate prevederile ei.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Interdicție de a conduce pentru amenzi neplătite în 90 zile, fără plafon",
-            "major": true,
-            "article": "art. XVII"
-          },
-          {
-            "text": "Interdicția nu exceptează procesele-verbale contestate în instanță",
-            "major": true,
-            "article": "art. XVII"
-          },
-          {
-            "text": "Durata interdicției o stabilește organul fiscal local, nu o instanță",
-            "major": true,
-            "article": "art. XVII"
-          },
-          {
-            "text": "Reducerea suspendării permisului cere plata tuturor amenzilor rutiere la bugetul local",
-            "major": true,
-            "article": "art. VIII pct. 2"
-          },
-          {
-            "text": "Indemnizația persoanelor cu handicap grav poate fi poprită pentru taxe locale",
+            "text": "Indemnizația persoanelor cu handicap grav poate fi poprită pentru impozite și taxe locale",
             "major": true,
             "article": "art. XII"
           },
           {
-            "text": "Primăria care plătește indemnizația pentru handicap face chiar ea reținerea",
-            "major": true,
-            "article": "art. XII"
-          },
-          {
-            "text": "Venitul minim de incluziune devine popribil pentru impozite și taxe locale",
+            "text": "Venitul minim de incluziune poate fi executat silit pentru taxe locale restante",
             "major": true,
             "article": "art. XIII"
           },
           {
-            "text": "Cumpărătorul cu datorii locale pierde actul: contract nul de drept",
+            "text": "Rețineri lunare și pentru datorii locale mai vechi decât ordonanța",
             "major": true,
-            "article": "art. VI pct. 4-5"
+            "article": "art. XII–XIII"
+          },
+          {
+            "text": "Amendă rutieră neplătită în 90 zile: o zi fără permis la 50 lei, fără plafon",
+            "major": true,
+            "article": "art. XVII"
+          },
+          {
+            "text": "Suspendarea o stabilește primăria, fără cale de contestare prevăzută expres",
+            "major": true,
+            "article": "art. XVII"
+          },
+          {
+            "text": "Nu se spune ce se întâmplă când procesul-verbal e contestat în instanță",
+            "major": true,
+            "article": "art. XVII"
+          },
+          {
+            "text": "Reducerea suspendării permisului cere plata tuturor amenzilor la bugetul local",
+            "major": true,
+            "article": "art. VIII pct. 2"
+          },
+          {
+            "text": "Cumpărătorul cu datorii locale nu poate cumpăra casă, teren, mașină: act nul",
+            "major": true,
+            "article": "art. VI pct. 4–5"
+          },
+          {
+            "text": "Lista debitorilor persoane fizice, cu nume și domiciliu, devine publică",
+            "major": true,
+            "article": "art. VI pct. 6–8"
+          },
+          {
+            "text": "Secretul fiscal nu mai acoperă expres datele de identificare, veniturile și bunurile",
+            "major": true,
+            "article": "art. VI pct. 1"
+          },
+          {
+            "text": "Lege adoptată tacit de Senat, fără dezbatere și fără amendamente",
+            "major": false,
+            "article": "articol unic"
           }
         ],
         "good": [
           {
-            "text": "Interdicția de a conduce se aplică doar amenzilor date după intrarea în vigoare",
+            "text": "Suspendarea permisului se aplică doar amenzilor date după intrarea în vigoare",
             "major": true,
             "article": "art. XLIV"
           },
           {
-            "text": "La poprirea ajutoarelor se păstrează limitele din art. 729 alin. (1)-(6) C.proc.civ.",
-            "major": true,
-            "article": "art. XII-XIII"
-          },
-          {
-            "text": "Interdicția de a conduce intră în vigoare abia după 6 luni",
-            "major": false,
-            "article": "art. LX lit. b"
-          },
-          {
-            "text": "Interdicția depinde de HG și interconectarea PatrimVen cu DGPCI",
+            "text": "Mecanismul de suspendare pornește abia după 6 luni de la publicare",
             "major": false,
             "article": "art. XVII"
+          },
+          {
+            "text": "Poprirea ajutoarelor păstrează limitele din art. 729 alin. (1)–(6) CPC",
+            "major": false,
+            "article": "art. XII–XIII"
           }
         ],
         "partial": false
@@ -127,10 +137,10 @@
       "basis": {
         "a": "11651cdb54388d0d",
         "b": "3a4ff0f7c48644c1",
-        "findings": "0bb6fbea51e63b57",
+        "findings": "f3a0e43e65a0060f",
         "prompt": 4
       },
-      "updatedAt": "2026-12-02T12:16:35.399Z"
+      "updatedAt": "2026-12-22T10:00:32.664Z"
     }
   ]
 }

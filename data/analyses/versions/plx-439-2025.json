@@ -1,0 +1,111 @@
+{
+  "slug": "plx-439-2025",
+  "billId": "PL-x 439/2025",
+  "updatedAt": "2026-12-22T09:57:59.720Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L358FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Federațiile sportive finanțate de stat își publică online salariile, bugetele și averile",
+      "summaryTlDr": "Este o lege utilă de transparență pentru banii publici din sport. Are însă două probleme. Publică online, fără limite clare, venituri și declarații de avere ale unor persoane private, inclusiv ale sportivilor. Și poate tăia finanțarea unei federații întregi pentru o scăpare minoră de publicare, iar paguba o suportă sportivii.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/400/30/9/se546.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Federațiile sportive cu bani publici trebuie să-și publice bugetele, salariile și declarațiile de avere, altfel pierd finanțarea",
+      "summaryTlDr": "Este o lege de transparență utilă și proporționată în principiu: cine ia bani de la stat își arată conturile. Problema principală este redactarea obligației privind declarațiile de avere și veniturile persoanelor. Textul nu spune ale cui sunt declarațiile și după ce model se fac, ceea ce creează risc de neclaritate și de conflict cu GDPR.",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a păstrat neschimbate regulile de transparență și condiționarea finanțării federațiilor sportive",
+      "summary": "Între forma inițiatorului și forma adoptată de Senat s-au schimbat doar detalii de redactare: titlul, numerotarea articolului și formula de adoptare. Obligațiile federațiilor și sancțiunea pierderii finanțării publice au rămas aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Veniturile sportivilor, inclusiv ale minorilor, pot fi publicate nominal, fără excepții",
+            "major": true,
+            "article": "art. 37 alin. (3) lit. d)"
+          },
+          {
+            "text": "Declarații de avere cerute fără titulari, model legal sau reguli de anonimizare",
+            "major": true,
+            "article": "art. 37 alin. (3) lit. d)"
+          },
+          {
+            "text": "Orice întârziere minoră blochează toată finanțarea publică, fără remediere sau gradare",
+            "major": true,
+            "article": "art. 71 alin. (4)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Buget, bilanț și execuție bugetară publicate în cel mult 150 de zile",
+            "major": true,
+            "article": "art. 37 alin. (3) lit. c)"
+          },
+          {
+            "text": "Finanțarea publică este condiționată de publicarea informațiilor obligatorii",
+            "major": true,
+            "article": "art. 71 alin. (4)"
+          },
+          {
+            "text": "Informațiile publicate trebuie actualizate în 5 zile de la modificare",
+            "major": false,
+            "article": "art. 37 alin. (3) lit. d)"
+          },
+          {
+            "text": "Autoritatea finanțatoare corect indicată: Agenția Națională pentru Sport",
+            "major": false,
+            "article": "art. 37 alin. (3)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 5,
+        "removed": 5,
+        "same": 0.62
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "276dbec27999fbbe",
+        "b": "766d0becb5c0172b",
+        "findings": "923343a181f1468a",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-22T09:57:59.719Z"
+    }
+  ]
+}

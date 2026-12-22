@@ -1,7 +1,6 @@
 import type { RiskLevel } from './types';
 import { countWord } from './format';
-import { shortInstitution, type GuvernRow } from './guvern-shared';
-import { openDeadlines } from './termene';
+import { shortInstitution, tipLabel, type GuvernRow } from './guvern-shared';
 
 /**
  * „Ce e nou” de pe prima pagină: ce s-a întâmplat în ultimele zile la proiectele din ambele camere și la ordonanțele de
@@ -49,7 +48,7 @@ export interface AziItem {
   /** Unde e acum: la una dintre camere sau, pentru ordonanțe și proiectele ministerelor, la Guvern. */
   chamber: 'senat' | 'camera' | 'guvern';
   href: string;
-  /** „B522/2026”, „B522/2026 (PL-x 815/2026)”, „OUG nr. 52/2026”, iar la ministere, numele ministerului. */
+  /** „B522/2026”, „B522/2026 (PL-x 815/2026)”, „OUG nr. 52/2026”, iar la ministere, felul actului și ministerul. */
   numar: string;
   title: string;
   /** null: fără analiză încă; proiectul apare doar între termene. */
@@ -110,10 +109,6 @@ export const DEADLINE_TEXT: Record<AziDeadlineKind, string> = {
   'consultare-minister': 'Consultarea publică la minister',
 };
 
-export function whenText(days: number) {
-  return days === 0 ? 'azi' : days === 1 ? 'mâine' : `în ${days} zile`;
-}
-
 /**
  * Lista ordonată pentru `today`: proiectele cu un pas din ultimele WINDOW_DAYS zile. „Nou” se socotește față de ziua în care
  * am preluat datele (`updatedOn`), nu față de ziua cititorului: marți dimineața, datele sunt tot cele de luni.
@@ -156,6 +151,20 @@ export function rankToday(items: AziItem[], today: string, updatedOn = today): R
   });
 }
 
+/**
+ * Ordinea de pe pagină, peste cea din rankToday:
+ *   0. ce a adus ultima actualizare cu risc ridicat, plus ordonanțele de urgență noi cu risc moderat: sunt deja în vigoare,
+ *      iar după presă cădeau sub rândul 10 (OUG 52/2026, impozitele locale pe 2027, era al 20-lea pe 14 decembrie);
+ *   1. restul pașilor aduși de ultima actualizare;
+ *   2. analizele noi ale unor proiecte mai vechi (pe 22 decembrie 2026, primele rânduri erau proiecte din 2022);
+ *   3. restul săptămânii; 4. proiectele despre care doar s-a scris.
+ */
+export function newsOrder(ranked: RankedItem[]): RankedItem[] {
+  const group = ({ main, level, chamber }: RankedItem) =>
+    main.kind === 'presa' ? 4 : !main.fresh ? 3 : main.kind === 'analiza' ? 2 : level === 'red' || (level === 'yellow' && chamber === 'guvern') ? 0 : 1;
+  return [...ranked].sort((a, b) => group(a) - group(b));
+}
+
 /** O frază scurtă despre atenție, pentru rândul proiectului: „3 articole în presă, 2 opinii noi”. */
 export function attentionText(a: AziItem['attention']) {
   const parts: string[] = [];
@@ -165,14 +174,14 @@ export function attentionText(a: AziItem['attention']) {
   return parts.join(', ');
 }
 
-/** Un proiect pus în consultare de un minister, ca termen: doar pentru „Se închide curând” (lista lui e GuvernDeadlines). */
+/** Un proiect pus în consultare de un minister, ca termen în „Se închide curând”. */
 export function ministryItem(r: GuvernRow): AziItem {
   const href = `/guvern/${r.slug}`;
   return {
     key: r.slug,
     chamber: 'guvern',
     href,
-    numar: shortInstitution(r.institutie),
+    numar: `${tipLabel(r.tip)}, ${shortInstitution(r.institutie)}`,
     title: r.risk?.plainTitle ?? r.titlu,
     level: r.risk?.level ?? null,
     score: r.risk?.score ?? null,
@@ -183,17 +192,11 @@ export function ministryItem(r: GuvernRow): AziItem {
 }
 
 /**
- * Ce trimitem în pagină: toate proiectele cu un pas din ultima săptămână, ca numerele din filtre să fie cele adevărate, și
- * primele `n` termene care se închid, pentru ziua build-ului. Pașii mai vechi de o săptămână nu mai pot apărea nici mâine.
+ * Ce trimitem în pagină: proiectele cu un pas din ultima săptămână sau cu un termen deschis, fără pașii mai vechi de atât,
+ * care nu mai pot apărea nici mâine.
  */
-export function forPage(items: AziItem[], today: string, n = 40): AziItem[] {
-  const keep = new Set([
-    ...rankToday(items, today).map((i) => i.key),
-    ...openDeadlines(items, today)
-      .slice(0, n)
-      .map((d) => d.item.key),
-  ]);
+export function forPage(items: AziItem[], today: string): AziItem[] {
   return items
-    .filter((i) => keep.has(i.key))
-    .map((i) => ({ ...i, events: i.events.filter((e) => daysBetween(e.date, today) <= WINDOW_DAYS) }));
+    .map((i) => ({ ...i, events: i.events.filter((e) => daysBetween(e.date, today) <= WINDOW_DAYS) }))
+    .filter((i) => (i.events.length > 0 && i.level !== null) || i.deadlines.some((d) => d.date >= today));
 }

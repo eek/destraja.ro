@@ -7,7 +7,7 @@ const DAY = 86_400_000;
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY);
 const LEVEL_RANK: Record<RiskLevel, number> = { red: 2, yellow: 1, green: 0 };
 
-/** Un termen deschis, cu proiectul lui: un rând din „Unde poți interveni acum” (prima pagină) și din /termene. */
+/** Un termen deschis, cu proiectul lui: un rând din „Se închide curând” (prima pagină) și din /termene. */
 export interface OpenDeadline extends AziDeadline {
   key: string;
   /** Câte zile mai sunt, cu ultima zi inclusă: 0 înseamnă „azi e ultima zi”. */
@@ -38,14 +38,16 @@ export function openDeadlines(items: AziItem[], today: string): OpenDeadline[] {
 }
 
 /**
- * „Se închide curând”: proiectele analizate cu un termen în cel mult `days` zile, câte un rând, de la riscul cel mai mare.
- * La același nivel trec întâi cele la care oricine poate trimite o opinie (amendamentele le depun deputații).
+ * „Se închide curând”: proiectele analizate, câte un rând. Întâi cele cu un termen în cel mult `days` zile, de la riscul cel
+ * mai mare; la același nivel, întâi cele la care oricine poate trimite o opinie (amendamentele le depun deputații). Apoi
+ * celelalte, după zi, ca prima pagină să aibă ce arăta și când nu se închide nimic în zilele astea.
  */
 export function closingSoon(deadlines: OpenDeadline[], days: number): OpenDeadline[] {
   const seen = new Set<string>();
+  const soon = (d: OpenDeadline) => d.days <= days;
   const level = (d: OpenDeadline) => LEVEL_RANK[d.item.level!];
   return deadlines
-    .filter((d) => d.days <= days && d.item.level !== null)
-    .sort((a, b) => level(b) - level(a) || Number(a.kind === 'amendamente') - Number(b.kind === 'amendamente') || b.item.score! - a.item.score! || a.days - b.days)
+    .filter((d) => d.item.level !== null)
+    .sort((a, b) => Number(soon(b)) - Number(soon(a)) || (soon(a) ? 0 : a.days - b.days) || level(b) - level(a) || Number(a.kind === 'amendamente') - Number(b.kind === 'amendamente') || b.item.score! - a.item.score! || a.days - b.days)
     .filter((d) => !seen.has(d.item.key) && seen.add(d.item.key));
 }

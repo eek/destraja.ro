@@ -61,7 +61,7 @@ export default function TermeneClient({ items, guvern, builtOn }: { items: AziIt
           {filter === 'toate' ? countWord(shown.length, 'termen deschis', 'termene deschise') : `${DEADLINE_TEXT[filter]}: ${countWord(shown.length, 'termen deschis', 'termene deschise')}`}
         </p>
         {shown.length > 0 ? (
-          <ol className="mt-2 border-y border-line">
+          <ol className="mt-2 border-b border-line">
             {shown.map((d) => (
               <DeadlineRow key={d.key} d={d} from="pagina-termene" />
             ))}

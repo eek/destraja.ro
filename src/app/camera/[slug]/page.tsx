@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import FollowLine from '@/components/alerts/FollowLine';
 import type { Metadata } from 'next';
-import { ExternalLink, FileText } from 'lucide-react';
+import { ChevronDown, ExternalLink, FileText } from 'lucide-react';
 import {
   getBillAmendments,
   getBillVersions,
@@ -31,7 +31,7 @@ import { trackAttrs } from '@/lib/analytics';
 import { Container, RiskChip, panel } from '@/components/ui';
 import OtherChamberPage from '@/components/bills/OtherChamberPage';
 import { canonicalPath, nonCanonicalPair } from '@/lib/cross-chamber';
-import { RouteSteps } from '@/components/bills/BillRoute';
+import { RouteBar, RouteSteps } from '@/components/bills/BillRoute';
 import { billRoute, chamberVotes } from '@/lib/bill-route';
 import { chamberStage } from '@/lib/open-data-stage';
 import { chamberConsultation } from '@/lib/open-data';
@@ -65,6 +65,9 @@ import { getRelatedActs, relatedCount } from '@/lib/related';
 import RelatedActs, { RelatedActsLink } from '@/components/bills/RelatedActs';
 import BillSimulare from '@/components/bills/BillSimulare';
 import BillHappenings from '@/components/bills/BillHappenings';
+import OpenOnHash from '@/components/bills/OpenOnHash';
+import HeaderDetails from '@/components/bills/HeaderDetails';
+import { filedTextPdf } from '@/lib/bill-pdf';
 import ScoreTrajectory, { ScoreHistory, avizeOpinions } from '@/components/bills/ScoreTrajectory';
 import { getBillAvize, getCommitteeAvize } from '@/lib/avize';
 import ProcedureTimeline from '@/components/camera/ProcedureTimeline';
@@ -133,6 +136,8 @@ export default async function CameraBillPage({ params }: PageProps) {
   const otherChamber = await nonCanonicalPair(`/camera/${slug}`);
   // Copiile noastre ale PDF-urilor de pe cdep.ro (data/documente/manifest.jsonl, servite din R2 la /documente/…).
   const copies = await getDocumentCopies(slug);
+  // „Textul depus” din capul paginii: PDF-ul inițiatorului (de pe senat.ro când Senatul a votat primul).
+  const filed = await filedTextPdf(slug);
   const comparing = !versions && versionsStatus?.pending.includes(slug);
   if (!bill) notFound();
 
@@ -254,7 +259,7 @@ export default async function CameraBillPage({ params }: PageProps) {
                 <Cited slug={slug} text={c.summaryTlDr} />
               </p>
             )}
-            <BillActions primary={<ChamberPrimary sheet={bill} action={action} billId={bill.numar} builtOn={builtOn} />} slug={slug} billId={bill.numar} share={share} builtOn={builtOn} />
+            <BillActions primary={<ChamberPrimary sheet={bill} action={action} billId={bill.numar} builtOn={builtOn} />} slug={slug} billId={bill.numar} share={share} builtOn={builtOn} filed={filed} />
 
             {c && (
               <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-5 text-sm">
@@ -282,44 +287,101 @@ export default async function CameraBillPage({ params }: PageProps) {
                 {related.length > 0 && <RelatedActsLink count={relatedCount(related)} acts={related.length} />}
               </div>
             )}
-            {c && <p className="mt-4 text-sm leading-6 text-muted">Titlul oficial: <Linked text={bill.titlu} slug={slug} /></p>}
-            {f.obiect && (
-              <div className="mt-5 rounded-xl bg-sunken px-4 py-3">
-                <p className="text-xs font-semibold text-muted">Ce scrie pe fișa Camerei</p>
-                <p className="mt-1 text-[15px] leading-7 text-body"><Linked text={f.obiect} slug={slug} /></p>
-              </div>
-            )}
-            <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 text-sm sm:grid-cols-4">
-              <div>
-                <dt className="text-muted">Inițiator</dt>
-                <dd className="font-semibold text-ink">{initiator ?? '–'}</dd>
-              </div>
-              <div>
-                <dt className="text-muted">Decide la final</dt>
-                <dd className="font-semibold text-ink">{f.cameraDecizionala ?? '–'}</dd>
-              </div>
-              <div>
-                <dt className="text-muted">Tipul legii</dt>
-                <dd className="font-semibold text-ink">{f.caracter ? (LAW_TYPE[f.caracter] ?? f.caracter) : '–'}</dd>
-              </div>
-              <div>
-                <dt className="text-muted">Procedură de urgență</dt>
-                <dd className="font-semibold text-ink">{/^da/i.test(f.urgenta ?? '') ? 'Da' : 'Nu'}</dd>
-              </div>
-            </dl>
-            <Signers signers={f.initiatori} pages={mpPages} />
+            <HeaderDetails label={c ? 'Titlul oficial și inițiatorii' : 'Inițiatorii și fișa Camerei'}>
+              {c && <p className="mt-2 text-sm leading-6 text-muted">Titlul oficial: <Linked text={bill.titlu} slug={slug} /></p>}
+              {f.obiect && (
+                <div className="mt-5 rounded-xl bg-sunken px-4 py-3">
+                  <p className="text-xs font-semibold text-muted">Ce scrie pe fișa Camerei</p>
+                  <p className="mt-1 text-[15px] leading-7 text-body"><Linked text={f.obiect} slug={slug} /></p>
+                </div>
+              )}
+              <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 text-sm sm:grid-cols-4">
+                <div>
+                  <dt className="text-muted">Inițiator</dt>
+                  <dd className="font-semibold text-ink">{initiator ?? '–'}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted">Decide la final</dt>
+                  <dd className="font-semibold text-ink">{f.cameraDecizionala ?? '–'}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted">Tipul legii</dt>
+                  <dd className="font-semibold text-ink">{f.caracter ? (LAW_TYPE[f.caracter] ?? f.caracter) : '–'}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted">Procedură de urgență</dt>
+                  <dd className="font-semibold text-ink">{/^da/i.test(f.urgenta ?? '') ? 'Da' : 'Nu'}</dd>
+                </div>
+              </dl>
+              <Signers signers={f.initiatori} pages={mpPages} />
+            </HeaderDetails>
           </div>
         </header>
 
-        <BillStatusCard status={status} readAt={bill.cititLa} builtOn={builtOn} still={still} slug={slug} />
-        {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentPath={`/camera/${slug}`} />}
+        <OpenOnHash />
+        {/* După cap, în ordinea în care cititorul hotărăște: ce e bine și ce strică, unde e proiectul și ce s-a mai
+            întâmplat (alături, de la lg), apoi cum s-ar schimba legea și ce alt proiect schimbă același text. Analiza
+            modelelor și restul dovezilor vin după. */}
+        {c && balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} />}
+        {c && (
+        <details id="realitate" className={`${panel} group mt-4 scroll-mt-20 overflow-hidden`}>
+          <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-6 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-sunken/60 [&::-webkit-details-marker]:hidden">
+            Ce promit inițiatorii și ce face legea în realitate
+            <ChevronDown className="chevron h-5 w-5 shrink-0 text-muted" aria-hidden />
+          </summary>
+          <div className="grid gap-4 border-t border-line p-4 sm:p-6 md:grid-cols-2">
+            <div className="rounded-2xl bg-sunken p-6">
+              <h3 className="text-sm font-semibold text-ink">Ce promit inițiatorii</h3>
+              <p className="mt-2 text-[15px] leading-7 text-body">
+                <Cited slug={slug} text={c.initiatorClaim} />
+              </p>
+            </div>
+            <div className={`rounded-2xl p-6 ${c.riskLevel === 'red' ? 'bg-risk-red-soft' : c.riskLevel === 'yellow' ? 'bg-risk-amber-soft' : 'bg-risk-green-soft'}`}>
+              <h3 className={`text-sm font-semibold ${RISK[c.riskLevel].text}`}>Ce face legea în realitate</h3>
+              <p className="mt-2 text-[15px] leading-7 text-ink">
+                <Cited slug={slug} text={c.realityCheck} />
+              </p>
+            </div>
+          </div>
+        </details>
+        )}
+
+        <div className={`mt-6 grid gap-6 ${happenings.length > 0 ? 'lg:grid-cols-2' : ''}`}>
+          <BillStatusCard
+            status={status}
+            readAt={bill.cititLa}
+            builtOn={builtOn}
+            still={still}
+            slug={slug}
+            agenda={agenda}
+            bar={route && <RouteBar steps={route.steps} now={route.now} />}
+            route={
+              route && (
+                <>
+                  <RouteSteps steps={route.steps} now={route.now} slug={slug} />
+                  <p className="mt-4 text-sm leading-6 text-body">
+                    {where.phase === 'reexamination'
+                      ? 'Parlamentul votează legea din nou; o poate adopta, modifica sau respinge.'
+                      : senateFirst
+                        ? 'Senatul a votat primul, iar Camera Deputaților decide la final.'
+                        : 'Camera Deputaților votează prima, iar Senatul decide la final.'}
+                    {older && ` A fost înregistrat la Cameră pe ${formatDateRo(bill.inregistrat)}${atChamber ? ' și e încă în dezbatere.' : '.'}`}
+                  </p>
+                  <p className="mt-2 text-xs leading-5 text-muted">Pe fișa Camerei: {status.sheetStage || bill.stadiu}</p>
+                </>
+              )
+            }
+          />
+          <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.numar} shown={3} />
+        </div>
         {mo && <MoPublication law={mo.law} readOn={mo.readOn} />}
 
         {f.consultare && (
           <Consultation c={f.consultare} builtOn={builtOn} billId={bill.numar} />
         )}
 
-        <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.numar} />
+        <BillSimulare slug={slug} />
+        {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentPath={`/camera/${slug}`} />}
 
         {c && analysis && (
           <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council} slug={slug}>
@@ -333,31 +395,6 @@ export default async function CameraBillPage({ params }: PageProps) {
         )}
         <BillReports reports={reports} manual={manualCorrections(analysis?.corrections, reports)} />
         <BillAvize slug={slug} />
-        {c && balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} />}
-
-        <section aria-labelledby="traseu" className={`${panel} mt-6 p-6 sm:p-8`}>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="traseu" className="text-lg font-semibold text-ink">
-              Unde este proiectul
-            </h2>
-            <p className="text-sm text-muted">
-              Pe fișa Camerei: {status.sheetStage || bill.stadiu}
-            </p>
-          </div>
-          {route ? (
-            <RouteSteps steps={route.steps} now={route.now} slug={slug} />
-          ) : (
-            <p className="mt-4 text-[15px] leading-7 text-body">{[status.title, status.detail].filter(Boolean).join('. ')}</p>
-          )}
-          <p className="mt-6 border-t border-line pt-4 text-sm leading-6 text-body">
-            {where.phase === 'reexamination'
-              ? 'Parlamentul votează legea din nou; o poate adopta, modifica sau respinge.'
-              : senateFirst
-                ? 'Senatul a votat primul, iar Camera Deputaților decide la final.'
-                : 'Camera Deputaților votează prima, iar Senatul decide la final.'}
-              {older && ` A fost înregistrat la Cameră pe ${formatDateRo(bill.inregistrat)}${atChamber ? ' și e încă în dezbatere.' : '.'}`}
-          </p>
-        </section>
         <BillAgenda items={agenda} billId={bill.numar} />
         <BillVotes data={votes} pages={mpPages} billId={bill.numar} />
 
@@ -379,29 +416,10 @@ export default async function CameraBillPage({ params }: PageProps) {
 
         {c && (
           <>
-            <section aria-labelledby="realitate" className="mt-6 grid gap-4 md:grid-cols-2">
-              <h2 id="realitate" className="sr-only">
-                Ce promit inițiatorii și ce face legea
-              </h2>
-              <div className="rounded-2xl bg-sunken p-6">
-                <h3 className="text-sm font-semibold text-ink">Ce promit inițiatorii</h3>
-                <p className="mt-2 text-[15px] leading-7 text-body">
-                  <Cited slug={slug} text={c.initiatorClaim} />
-                </p>
-              </div>
-              <div className={`rounded-2xl p-6 ${c.riskLevel === 'red' ? 'bg-risk-red-soft' : c.riskLevel === 'yellow' ? 'bg-risk-amber-soft' : 'bg-risk-green-soft'}`}>
-                <h3 className={`text-sm font-semibold ${RISK[c.riskLevel].text}`}>Ce face legea în realitate</h3>
-                <p className="mt-2 text-[15px] leading-7 text-ink">
-                  <Cited slug={slug} text={c.realityCheck} />
-                </p>
-              </div>
-            </section>
             <ShareBill share={share} billId={bill.numar} builtOn={builtOn} className="mt-10" />
             <FollowLine billId={bill.numar} className="mt-6" />
           </>
         )}
-
-        <BillSimulare slug={slug} />
 
         {f.comisii && (
           <section aria-labelledby="comisii" className="mt-12">
@@ -436,6 +454,13 @@ export default async function CameraBillPage({ params }: PageProps) {
               <p className="mt-3 text-sm text-muted">
                 {deadline && `Termen pentru amendamente: ${formatDateRo(deadline)}. `}
                 {f.comisii.termenRaport && `Termen pentru raport: ${formatDateRo(f.comisii.termenRaport)}.`}
+              </p>
+            )}
+            {(f.comisii.suspecte?.length ?? 0) > 0 && (
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Pe fișa Camerei, {f.comisii.suspecte!.map((x) => `termenul pentru ${x.label} e ${formatDateRo(x.date)}`).join(', iar ')}, înainte ca
+                proiectul să ajungă la Cameră: probabil o greșeală de tipar pe cdep.ro, așa că {f.comisii.suspecte!.length > 1 ? 'nu le luăm' : 'nu-l luăm'}{' '}
+                drept termen.
               </p>
             )}
           </section>

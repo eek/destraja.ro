@@ -4,8 +4,9 @@ import { inlineKeys, keyOf } from '@/lib/simulare-split';
 import { getBillBySlug } from '@/lib/bills';
 import { getCdepBill } from '@/lib/cdep';
 import { countWord } from '@/lib/format';
+import { senatPdf } from '@/lib/bill-pdf';
 import { panel } from '@/components/ui';
-import { Article, delCls, insCls, kindOf, type Source } from './simulare-view';
+import { Article, kindOf, type Source } from './simulare-view';
 import SimArticleLazy from './SimArticleLazy';
 
 /**
@@ -16,10 +17,11 @@ import SimArticleLazy from './SimArticleLazy';
  */
 
 /**
- * Câte articole se văd deschise; restul stau închise, iar peste LISTED stau sub „Încă N articole”. La proiectele cu mult
+ * Câte articole se văd deschise: niciunul, fiindcă secțiunea stă sus, imediat după starea proiectului, și lista articolelor
+ * (cu felul schimbării) spune destul până deschizi unul. Peste LISTED stau sub „Încă N articole”. La proiectele cu mult
  * text, articolele de după primele INLINE_CHARS caractere vin la cerere (src/lib/simulare-split.ts).
  */
-const OPEN = 3;
+const OPEN = 0;
 const LISTED = 12;
 
 /** „2026-11-24” sau „24-11-2026” / „24.11.2026” → „24.11.2026”. */
@@ -29,12 +31,6 @@ function dotted(d: string | null | undefined): string | null {
   if (m) return `${m[3]}.${m[2]}.${m[1]}`;
   m = /^(\d{2})[-.](\d{2})[-.](\d{4})$/.exec(d.trim());
   return m ? `${m[1]}.${m[2]}.${m[3]}` : null;
-}
-
-/** Forma de pe senat.ro după numărul de la Senat („L123/2026”): FG = a inițiatorului, FS = adoptată de Senat. */
-function senatPdf(numarSenat: string | null | undefined, code: 'FG' | 'FS') {
-  const m = numarSenat?.match(/\bL(\d+)\/(?:\d{1,2}\.\d{1,2}\.)?(\d{4})/);
-  return m ? `https://www.senat.ro/legis/PDF/${m[2]}/${m[2].slice(2)}L${m[1].padStart(3, '0')}${code}.PDF` : null;
 }
 
 /** PDF-ul oficial al formei simulate și ziua ei; ziua lipsește când fișa nu o arată fără echivoc. */
@@ -66,7 +62,7 @@ async function formSource(slug: string, form: string | null): Promise<{ pdf: str
 
 // ─── Secțiunea ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
-export default async function BillSimulare({ slug, className = 'mt-14' }: { slug: string; className?: string }) {
+export default async function BillSimulare({ slug, className = 'mt-12' }: { slug: string; className?: string }) {
   const view = await getSimulare(slug);
   if (!view) return null;
   const { pdf, date } = await formSource(slug, view.form);
@@ -92,15 +88,7 @@ export default async function BillSimulare({ slug, className = 'mt-14' }: { slug
       <h2 id="simulare-titlu" className="font-display text-2xl font-normal sm:text-3xl">
         Cum s-ar modifica legea
       </h2>
-      <p className="mt-2 max-w-[64ch] text-[15px] leading-7 text-muted">
-        Pentru fiecare articol din legile în vigoare pe care proiectul le schimbă: textul de acum și cel propus. Punem modificarea în text doar când
-        instrucțiunea proiectului se aplică exact; altfel arătăm pasajul din proiect așa cum e scris. Textul oficial rămâne cel publicat în Monitorul
-        Oficial.
-      </p>
-      <p className="mt-3 text-sm text-muted">
-        <span className={insCls}>Subliniat</span> = adăugat de proiect · <span className={delCls}>tăiat</span> = scos din textul în vigoare
-      </p>
-      <div className="mt-5 space-y-6">
+      <div className="mt-4 space-y-6">
         {view.acts.map((act, i) => {
           const src: Source = { form: view.formLabel, pdf, date, readOn: dotted(act.readOn) };
           const head = act.articles.slice(0, LISTED);

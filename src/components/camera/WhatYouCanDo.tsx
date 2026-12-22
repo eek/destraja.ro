@@ -106,14 +106,14 @@ export default function WhatYouCanDo({
             Mesajul cuprinde și{' '}
             <a href="#verificare-trimiteri" className={linkCls}>
               {lint.findings && lint.conflicts
-                ? 'greșelile și suprapunerile verificate de mai sus'
+                ? 'greșelile și suprapunerile verificate'
                 : lint.findings
                   ? lint.findings === 1
-                    ? 'greșeala de trimitere verificată mai sus'
-                    : 'greșelile de trimitere verificate mai sus'
+                    ? 'greșeala de trimitere verificată'
+                    : 'greșelile de trimitere verificate'
                   : lint.conflicts === 1
-                    ? 'suprapunerea cu alt proiect, verificată mai sus'
-                    : 'suprapunerile cu alte proiecte, verificate mai sus'}
+                    ? 'suprapunerea verificată cu alt proiect'
+                    : 'suprapunerile verificate cu alte proiecte'}
             </a>
             {`, ca ${plural ? 'comisiile' : 'comisia'} să țină cont de ${nLint === 1 ? 'ea' : 'ele'} ${kind === 'plen' ? 'înainte de vot' : 'în raport'}.`}
           </>

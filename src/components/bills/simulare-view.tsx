@@ -234,7 +234,7 @@ export function Provenance({ a, src }: { a: Pick<ArticleView, 'outcome' | 'uncha
   return (
     <p className="text-sm leading-6 text-muted">
       {a.outcome === 'merged' && !a.unchanged
-        ? `Cuvintele din dreapta sunt cele din ${form}, exact cum sunt scrise acolo; le-am pus în ${read}.`
+        ? `Schimbările sunt cele din ${form}, exact cum sunt scrise acolo; le-am pus în ${read}.`
         : `Pasajul din ${form}; ${read}.`}{' '}
       {a.acteUrl && (
         <a href={a.acteUrl} className={linkCls}>
@@ -257,7 +257,8 @@ export function ArticleBody({ a, src }: { a: ArticleView; src: Source }) {
   if (a.outcome === 'merged' && a.rows && !a.unchanged)
     return (
       <>
-        <p className="text-sm text-muted">
+        <p className="text-sm leading-6 text-muted">
+          <span className="mr-2 inline-block rounded-md bg-sunken px-2 text-xs font-semibold leading-6 text-body">Simulare, nu este textul oficial</span>
           <span className={insCls}>Subliniat</span> = adăugat de proiect · <span className={delCls}>tăiat</span> = scos din legea în vigoare
         </p>
         <ul className="space-y-1 text-sm leading-6 text-muted">
@@ -316,9 +317,15 @@ export function ArticleBody({ a, src }: { a: ArticleView; src: Source }) {
   );
 }
 
-/** Ce face proiectul cu articolul, pe rândul lui: „alineat modificat”, „abrogat”, „fără simulare”. */
-export const kindOf = (a: Pick<ArticleView, 'outcome' | 'unchanged' | 'summary' | 'reason'>) =>
-  a.outcome === 'merged' ? (a.unchanged ? 'deja în vigoare' : a.summary) : a.outcome === 'repeal' ? 'abrogat' : a.reason === 'articol_nou' ? 'articol nou' : 'fără simulare';
+/**
+ * Ce face proiectul cu articolul, pe rândul lui: „alineat modificat”, „abrogat”. Unde n-am putut pune schimbarea în text,
+ * trimitem la pasaj, fără „modificat”: la B606/2026, lângă art. 96^1 intră de fapt un articol nou, 96^2.
+ */
+export const kindOf = (a: Pick<ArticleView, 'outcome' | 'unchanged' | 'summary' | 'reason'>) => {
+  if (a.outcome === 'merged') return a.unchanged ? 'deja în vigoare' : a.summary;
+  if (a.outcome === 'repeal') return 'abrogat';
+  return a.reason === 'articol_nou' || a.reason === 'articol_nou_exista' ? 'articol nou' : 'vezi ce scrie în proiect';
+};
 
 export const summaryCls =
   'flex min-h-14 cursor-pointer items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-sunken/60 [&::-webkit-details-marker]:hidden';

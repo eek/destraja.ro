@@ -42,6 +42,9 @@ test('un ordin al altui minister, altă lege citată sau alt fel de act nu sunt 
   assert.equal(candidates(p, [{ ...good, title: good.title.replace('1.462/5.761/2026', '1.463/5.761/2026') }]).length, 0);
   assert.equal(candidates(p, [{ ...good, kind: 'hg' }]).length, 0);
   assert.equal(candidates({ ...p, tip: 'altul' }, [good]).length, 0);
+  // La Energie, un ordin ANRE nu e al ministerului.
+  const energie = (issuer) => candidates({ ...p, sursa: 'me' }, [{ ...good, issuers: [issuer] }]).length;
+  assert.deepEqual([energie('Ministerul Energiei'), energie('Autoritatea Națională de Reglementare în Domeniul Energiei')], [1, 0]);
 });
 
 test('doi candidați buni sau un text prea scurt: nu spunem nimic', () => {

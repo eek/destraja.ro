@@ -1,5 +1,5 @@
-// Porțile dinaintea publicării, pentru rularea zilnică și pentru jobul rapoartelor: ce cod se publică (unfinishedCode) și cu
-// ce date (repairData).
+// Porțile dinaintea publicării, pentru rularea zilnică și pentru jobul rapoartelor: ce cod se publică (unfinishedCode), cu
+// ce date (repairData), dacă e ceva nou de publicat (siteFingerprint) și cine publică acum (takeLock).
 //
 // Datele: fiecare fișier citit de site e verificat, iar unul stricat e înlocuit pentru rularea asta cu ultima variantă bună
 // din git (de obicei HEAD: datele publicate ieri). O înregistrare stricată costă o pagină cu datele de ieri, nu tot site-ul.
@@ -17,6 +17,7 @@
 // Varianta respinsă se păstrează în .cache/date-respinse/<zi>/, ca să se vadă ce era în ea.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { writeFileAtomic } from './atomic.mjs';
 
@@ -98,8 +99,9 @@ function parse(rel, text) {
 }
 const rowsOf = (rule, value) => (rule.rows ? value?.[rule.rows] : value);
 
-const git = (root, ...argv) => {
-  const r = spawnSync('git', ['-C', root, ...argv], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+const git = (root, ...argv) => gitWith(process.env, root, ...argv);
+const gitWith = (env, root, ...argv) => {
+  const r = spawnSync('git', ['-C', root, ...argv], { env, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
   return r.status === 0 ? r.stdout : null;
 };
 
@@ -119,6 +121,50 @@ export function unfinishedCode(root) {
     .filter((l) => l && !/^\?\? (scripts|migrations)\//.test(l))
     .map((l) => l.slice(3));
   return files.length ? `cod necomis: ${files.slice(0, 5).join(', ')}${files.length > 5 ? ` și încă ${files.length - 5}` : ''}` : null;
+}
+
+/**
+ * Amprenta a ceea ce intră în build: codul și datele de pe disc, comise sau nu. Două publicări cu aceeași amprentă ar da
+ * același site. Se face pe o copie a indexului git, ca amprentele fișierelor neatinse să nu se recalculeze și ca indexul
+ * adevărat, pe care îl poate ține altă comandă, să rămână cum e. Aruncă dacă git nu răspunde.
+ */
+export function siteFingerprint(root) {
+  const index = path.join(root, '.cache', 'index-publicare');
+  fs.mkdirSync(path.dirname(index), { recursive: true });
+  // Rămas de la o oprire bruscă, lacătul copiei ar opri toate publicările de după ea.
+  fs.rmSync(`${index}.lock`, { force: true });
+  fs.copyFileSync(path.resolve(root, git(root, 'rev-parse', '--git-path', 'index').trim()), index);
+  const env = { ...process.env, GIT_INDEX_FILE: index };
+  // data/digests e evidența alertelor: se scrie după prima publicare și nu ajunge pe site.
+  const paths = [...CODE.filter((p) => !p.startsWith(':!public')), 'data', ':!data/digests'].filter((p) => p.startsWith(':') || fs.existsSync(path.join(root, p)));
+  if (gitWith(env, root, 'add', '-A', '--', ...paths) === null) throw new Error('git n-a putut citi ce e de publicat');
+  const files = gitWith(env, root, 'ls-files', '-s', '--', ...paths);
+  fs.rmSync(index, { force: true });
+  return createHash('sha256').update(files).digest('hex');
+}
+
+/** Mai trăiește procesul al cărui PID e scris în `file`? Un lacăt rămas după o oprire bruscă nu mai ține pe nimeni. */
+export function lockHeld(file) {
+  try {
+    const pid = Number(fs.readFileSync(file, 'utf8'));
+    return pid > 0 && process.kill(pid, 0);
+  } catch {
+    return false;
+  }
+}
+
+/** Ia lacătul `file` pentru procesul acesta; false cât îl ține alt proces viu. Doi care îl cer deodată nu-l iau amândoi. */
+export function takeLock(file) {
+  if (lockHeld(file)) return false;
+  fs.rmSync(file, { force: true });
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, String(process.pid), { flag: 'wx' });
+    return true;
+  } catch (err) {
+    if (err.code === 'EEXIST') return false;
+    throw err;
+  }
 }
 
 /** Variantele din git ale unui fișier din data/, de la cea mai nouă: { value, text, day }. Doar cele care trec verificarea. */

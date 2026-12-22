@@ -183,6 +183,8 @@ export default async function BillDetailPage({ params }: PageProps) {
   }
   const partyEntries = Object.entries(byParty).sort((a, b) => b[1].length - a[1].length);
 
+  // Trusa stă imediat după „Unde e acum” cât consultarea e deschisă, altfel după dovezi. `press` e ce pune ActionKitClient
+  // între ea și „Auditul AI”.
   const kit = (between: ReactNode) => <ActionKitClient bill={kitBill(bill)} target={target} memoHref={memoHref} press={between} />;
   const voices = (
     <>
@@ -371,7 +373,7 @@ export default async function BillDetailPage({ params }: PageProps) {
 
         <OpenOnHash />
         {/* După cap, în ordinea în care cititorul hotărăște: ce e bine și ce strică, unde e proiectul și ce s-a mai
-            întâmplat (alături, de la lg), apoi cum s-ar schimba legea și ce alt proiect
+            întâmplat (alături, de la lg), trusa cât consultarea e deschisă, apoi cum s-ar schimba legea și ce alt proiect
             schimbă același text. Analiza modelelor și restul dovezilor vin după. */}
         {balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} />}
         <details id="realitate" className={`${panel} group mt-4 scroll-mt-20 overflow-hidden`}>
@@ -403,8 +405,21 @@ export default async function BillDetailPage({ params }: PageProps) {
 
         <ChamberNow billId={bill.id} view={where} action={chamberAct} builtOn={builtOn} />
 
-        {evidence}
-        <div className="mt-12">{kit(voices)}</div>
+        {open ? (
+          <div className="mt-6">
+            {kit(
+              <div>
+                {evidence}
+                <div className="mt-12 space-y-12">{voices}</div>
+              </div>,
+            )}
+          </div>
+        ) : (
+          <>
+            {evidence}
+            <div className="mt-12">{kit(voices)}</div>
+          </>
+        )}
 
         <ShareBill share={share} billId={bill.id} builtOn={builtOn} />
         <FollowLine billId={bill.id} className="mt-6" />

@@ -84,11 +84,14 @@ const SUPERSCRIPT: Record<string, string> = { '⁰': '0', '¹': '1', '²': '2', 
 export const supNorm = (s: string) =>
   s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `^${[...m].map((c) => SUPERSCRIPT[c]).join('')}`).replace(/\s*\^\s*/g, '^');
 
-/** Un segment de id: litere mici, cifre și „^” (contract §4.3). */
-export const idPart = (s: string) => supNorm(s).toLowerCase().replace(/[^a-z0-9^]+/g, '');
+/** Literele din enumerările legilor („s), ș), t), ț)”), pentru expresii regulate; ş și ţ cu sedilă sunt tot ș și ț. */
+export const LETTER = '[a-zăâîșțşţ]';
+/** Un segment de id: litere mici, cifre și „^” (contract §4.3); „lit. ț)” și „lit. t)” sunt unități diferite. */
+export const idPart = (s: string) =>
+  supNorm(s).toLowerCase().replace(/ş/g, 'ș').replace(/ţ/g, 'ț').replace(/[^a-zăâîșț0-9^]+/g, '');
 
 const ALIN_LINE = /^\((\d+(?:\^\d+)?)\)\s?/;
-const LIT_LINE = /^([a-z](?:\^\d+)?)\)\s/;
+const LIT_LINE = new RegExp(`^(${LETTER}(?:\\^\\d+)?)\\)\\s`);
 const PCT_LINE = /^(\d+(?:\^\d+)?)\.\s/;
 
 interface Node {
@@ -116,7 +119,7 @@ function structure(text: string): Node {
       root.children.push(alin);
       lit = pct = null;
     } else if ((m = LIT_LINE.exec(l))) {
-      lit = { id: `lit-${m[1]}`, lines: [l], children: [] };
+      lit = { id: `lit-${idPart(m[1])}`, lines: [l], children: [] };
       (alin ?? root).children.push(lit);
       pct = null;
     } else if ((m = PCT_LINE.exec(l)) && (lit || alin)) {
@@ -186,9 +189,12 @@ export function idLabel(id: string): string {
     .join(' ');
 }
 
-/** Ancora de pe destraja.ro/acte: doar articolul, dacă serverul n-are încă ancore pentru alineate. */
+/**
+ * Ancora de pe destraja.ro/acte: doar articolul, dacă serverul n-are încă ancore pentru alineate. Literele cu diacritice
+ * n-au ancoră pe server (blockAnchors din acte-server/lib/render.mjs citește a–z): legătura duce la alineatul lor.
+ */
 export function anchorFor(id: string, deep: boolean) {
-  const target = deep ? id : id.split('/')[0];
+  const target = deep ? id.replace(/\/lit-[ăâîșț].*$/, '') : id.split('/')[0];
   return `#${encodeURIComponent(target).replace(/%2F/g, '/').replace(/%5E/g, '^')}`;
 }
 

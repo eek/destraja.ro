@@ -6,7 +6,11 @@
 // Legăturile duc la forma consolidată (/acte/<act>/forma/<zi>#<unitate>), singura pagină cu tot textul și ancore pe
 // alineate și litere: la forma de azi pentru textul în vigoare, la forma din ziua dinaintea abrogării pentru cel abrogat.
 
+import { register } from 'node:module';
 import { parseDocument, checkUnitPath } from './doc.mjs';
+
+register('../lib/ts-resolve.mjs', import.meta.url);
+const { LETTER, anchorFor, idPart } = await import('../../src/lib/citari-text.ts');
 
 const MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
 export const dayRo = (iso) => {
@@ -39,7 +43,7 @@ const NUM = '\\d+(?:\\^\\d+)?';
 const UNIT_SRC =
   `(?<!\\p{L})(?:art\\.|Art\\.|articolul|Articolul|articolului)\\s*(${NUM}|[IVXLC]+)(?![\\p{L}\\d])` +
   `((?:\\s*alin\\.\\s*\\(${NUM}\\)(?:\\s*[–-]\\s*\\(${NUM}\\))?)?` +
-  `(?:\\s*lit\\.\\s*[a-z](?:\\^\\d+)?\\)(?:\\s*[–-]\\s*[a-z](?:\\^\\d+)?\\))?)?` +
+  `(?:\\s*lit\\.\\s*${LETTER}(?:\\^\\d+)?\\)(?:\\s*[–-]\\s*${LETTER}(?:\\^\\d+)?\\))?)?` +
   `(?:\\s*pct\\.\\s*${NUM})?)`;
 const BIND_RE = /^\s*,?\s*(?:din|al|a|ale|la)\s+/u;
 const SAME_RE = /^(?:același cod|aceeași lege|aceeași ordonanță|aceeași hotărâre|același act)(?!\p{L})/u;
@@ -71,10 +75,10 @@ const upperFirst = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 export function unitIdOf(art, tail) {
   const parts = [`art-${/^[IVXLC]+$/.test(art) ? art.toLowerCase() : art}`];
   const alin = tail.match(/alin\.\s*\((\d+(?:\^\d+)?)\)/);
-  const lit = tail.match(/lit\.\s*([a-z](?:\^\d+)?)\)/);
+  const lit = tail.match(new RegExp(`lit\\.\\s*(${LETTER}(?:\\^\\d+)?)\\)`));
   const pct = tail.match(/pct\.\s*(\d+(?:\^\d+)?)/);
   if (alin) parts.push(`alin-${alin[1]}`);
-  if (lit) parts.push(`lit-${lit[1]}`);
+  if (lit) parts.push(`lit-${idPart(lit[1])}`);
   if (pct) parts.push(`pct-${pct[1]}`);
   return parts.join('/');
 }
@@ -157,7 +161,7 @@ const anchor = (uid) => {
   const [top, ...rest] = uid.split('/');
   const m = top.match(/^art-([ivxlc]+)$/);
   const id = [m ? `art-${romanToInt(m[1])}` : top, ...rest].join('/');
-  return `#${encodeURIComponent(id).replace(/%2F/g, '/').replace(/%5E/g, '^')}`;
+  return anchorFor(id, true);
 };
 const feminine = (act) => /^(Legea|Ordonanța|Hotărârea|Decizia|Hotararea)/.test(act.kind_label ?? act.cite ?? '');
 const unitFeminine = (uid) => /(^|\/)lit-[^/]+$/.test(uid ?? '');

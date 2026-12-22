@@ -14,7 +14,8 @@ export default async function Image() {
   const [fonts, logo, data] = await Promise.all([ogFonts(), logoSrc(), getTrimiteriData()]);
   // Doar cele rupte efectiv; cele acoperite de o clauză de redirecționare (cl = 'r') nu sunt rupte.
   const laws = data?.verified_rows.broken.filter((r) => r.cl === 'b').length ?? 0;
-  const bills = data?.verified_rows.bills.length ?? 0;
+  // Fără proiectele depășite de o lege nouă: acelea erau corecte când au fost depuse.
+  const bills = data?.verified_rows.bills.filter((r) => !r.dp).length ?? 0;
 
   return new ImageResponse(
     (

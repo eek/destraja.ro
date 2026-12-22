@@ -170,10 +170,11 @@ def patchPlx353Lege143Art20 : BillPatch := {
   dstEid := "art_20"
 }
 
-/-! ### 5. Sancțiuni contravenționale extrase direct din `cod-muncii-2003.akn.xml` (22 intervale de amendă) -/
+/-! ### 5. Sancțiuni contravenționale extrase direct din `cod-muncii-2003.akn.xml` (23 intervale de amendă) -/
 
 def codMunciiSanctions : List SanctionRule := [
   { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_a", minLei := 3000, maxLei := 5000, obligationRef := none },
+  { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_a-1", minLei := 3000, maxLei := 5000, obligationRef := some "art_278__para_3" },
   { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_b", minLei := 300, maxLei := 1000, obligationRef := some "art_34__para_5" },
   { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_c", minLei := 1500, maxLei := 3000, obligationRef := none },
   { workUri := "/akn/ro/act/lege/2003/53", unitEid := "art_260__para_1__point_d", minLei := 2000, maxLei := 5000, obligationRef := none },
@@ -243,7 +244,7 @@ theorem b544_vs_plx353_lege143_art20_conflict :
     isConcurrentRepealVsModify patchB544Lege143Art20 patchPlx353Lege143Art20 = true := by
   decide
 
-/-- Toate cele 22 intervale de amendă extrase din Codul muncii (cod-muncii-2003.akn.xml) satisfac `0 < minLei ≤ maxLei`. -/
+/-- Toate cele 23 intervale de amendă extrase din Codul muncii (cod-muncii-2003.akn.xml) satisfac `0 < minLei ≤ maxLei`. -/
 theorem cod_muncii_all_sanctions_valid :
     codMunciiSanctions.all sanctionRangeValid = true := by
   decide

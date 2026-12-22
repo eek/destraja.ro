@@ -6,9 +6,9 @@
   "pre_fix_fp": 1,
   "pre_fix_precision": 0.9783,
   "total_audited": 110,
-  "tp": 108,
-  "fp": 2,
-  "precision": 0.9818,
+  "tp": 105,
+  "fp": 5,
+  "precision": 0.9545,
   "fixed_false_positives": [
     {
       "conflict_kind": "concurrent_unit_modification",
@@ -2898,40 +2898,6 @@
       "method": "gemini_vision_pdf_pages"
     },
     {
-      "id": "BC-0086",
-      "natural_key": "concurrent_insert_collision|lege-272-2004|art-53/alin-4|plx-119-2022,plx-242-2021",
-      "conflict_kind": "concurrent_insert_collision",
-      "target_slug": "lege-272-2004",
-      "target_cite": "Legea nr. 272/2004",
-      "target_unit_id": "art-53/alin-4",
-      "verdict": "TP",
-      "divergent_texts": false,
-      "bills": [
-        {
-          "slug": "plx-119-2022",
-          "bill_id": "Pl-x 119/2022",
-          "op": "introduce",
-          "unit_id": "art-i",
-          "pdf_file": "forma_initiatorului_pl130.pdf",
-          "pdf_page": "1",
-          "summary": "Obligă la adaptarea, rezervarea și semnalizarea a cel puțin 5% din locurile de parcare de lângă clădirile de utilitate publică, minimum două locuri, pentru parcarea gratuită a femeilor gravide și a vehiculelor cu copii de până la 2 ani."
-        },
-        {
-          "slug": "plx-242-2021",
-          "bill_id": "PL-x 242/2021",
-          "op": "introduce",
-          "unit_id": "art-i",
-          "pdf_file": "forma_senat_se285.pdf",
-          "pdf_page": "1",
-          "summary": "Obligă la adaptarea, rezervarea și semnalizarea a cel puțin 5% din locurile de parcare de lângă clădirile de utilitate publică, minimum două locuri, pentru parcarea gratuită a femeilor gravide și a vehiculelor cu copii de până la 2 ani."
-        }
-      ],
-      "note": "Ambele proiecte (Pl-x 119/2022 și PL-x 242/2021) propun exact același text pentru noul alin. (4) al art. 53, fără diferențe de fond sau de formulare.",
-      "checked_by": "gemini-4-neon-high",
-      "checked_on": "2026-12-16",
-      "method": "gemini_vision_pdf_pages"
-    },
-    {
       "id": "BC-0087",
       "natural_key": "concurrent_insert_collision|lege-45-2009|art-54/alin-1^12|plx-194-2023,plx-311-2026,plx-398-2022,plx-443-2023",
       "conflict_kind": "concurrent_insert_collision",
@@ -3047,74 +3013,6 @@
         }
       ],
       "note": "Un proiect face comunicarea datelor de contact opțională și revocabilă (B730/2026), iar celălalt o face obligatorie pentru orice mijloc de comunicare admis ca probă (PL-x 346/2024).",
-      "checked_by": "gemini-4-neon-high",
-      "checked_on": "2026-12-17",
-      "method": "gemini_vision_pdf_pages"
-    },
-    {
-      "id": "BC-0090",
-      "natural_key": "concurrent_insert_collision|lege-198-2023|art-108^1/alin-3/lit-c|b552-2026,plx-809-2026",
-      "conflict_kind": "concurrent_insert_collision",
-      "target_slug": "lege-198-2023",
-      "target_cite": "Legea nr. 198/2023",
-      "target_unit_id": "art-108^1/alin-3/lit-c",
-      "verdict": "TP",
-      "divergent_texts": false,
-      "bills": [
-        {
-          "slug": "b552-2026",
-          "bill_id": "B552/2026",
-          "op": "introduce",
-          "unit_id": "art-i/pct-3",
-          "pdf_file": "forma_initiatorului_26b552FG.PDF",
-          "pdf_page": "1",
-          "summary": "Introduce la art. 108^1 alin. (3) lit. c) bursele de excelență olimpică I și II, acordate în condițiile art. 108^2."
-        },
-        {
-          "slug": "plx-809-2026",
-          "bill_id": "Pl-x 809/2026",
-          "op": "introduce",
-          "unit_id": "art-i/pct-3",
-          "pdf_file": "forma_initiatorului_pl934.pdf",
-          "pdf_page": "1",
-          "summary": "Introduce la art. 108^1 alin. (3) lit. c) bursele de excelență olimpică I și II, acordate în condițiile art. 108^2."
-        }
-      ],
-      "note": "Ambele proiecte (B552/2026 și Pl-x 809/2026) propun exact același text pentru noua literă c) a art. 108^1 alin. (3), fără diferențe între ele.",
-      "checked_by": "gemini-4-neon-high",
-      "checked_on": "2026-12-17",
-      "method": "gemini_vision_pdf_pages"
-    },
-    {
-      "id": "BC-0091",
-      "natural_key": "concurrent_insert_collision|oug-195-2002|art-63/alin-2/lit-c|plx-119-2022,plx-242-2021",
-      "conflict_kind": "concurrent_insert_collision",
-      "target_slug": "oug-195-2002",
-      "target_cite": "Ordonanța de urgență a Guvernului nr. 195/2002",
-      "target_unit_id": "art-63/alin-2/lit-c",
-      "verdict": "TP",
-      "divergent_texts": false,
-      "bills": [
-        {
-          "slug": "plx-119-2022",
-          "bill_id": "Pl-x 119/2022",
-          "op": "introduce",
-          "unit_id": "art-ii/pct-1",
-          "pdf_file": "forma_initiatorului_pl130.pdf",
-          "pdf_page": "1",
-          "summary": "Introduce la art. 63 alin. (2) lit. c) prevederea privind imobilizarea vehiculului cel mult 20 de minute pentru îmbarcarea sau debarcarea preșcolarilor și școlarilor în spații special amenajate și semnalizate."
-        },
-        {
-          "slug": "plx-242-2021",
-          "bill_id": "PL-x 242/2021",
-          "op": "introduce",
-          "unit_id": "art-ii/pct-1",
-          "pdf_file": "forma_senat_se285.pdf",
-          "pdf_page": "2",
-          "summary": "Introduce la art. 63 alin. (2) lit. c) prevederea privind imobilizarea vehiculului cel mult 20 de minute pentru îmbarcarea sau debarcarea preșcolarilor și școlarilor în spații special amenajate și semnalizate."
-        }
-      ],
-      "note": "Ambele proiecte propun un text identic pentru noua literă c) a art. 63 alin. (2), fără diferențe de conținut (Pl-x 119/2022 și PL-x 242/2021).",
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-17",
       "method": "gemini_vision_pdf_pages"
@@ -3744,6 +3642,54 @@
     }
   ],
   "rejected": [
+    {
+      "id": "BC-0086",
+      "natural_key": "concurrent_insert_collision|lege-272-2004|art-53/alin-4|plx-119-2022,plx-242-2021",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-272-2004",
+      "target_unit_id": "art-53/alin-4",
+      "bills": [
+        "plx-119-2022",
+        "plx-242-2021"
+      ],
+      "verdict": "FP",
+      "reason": "Același text de două ori, nu două proiecte: Pl-x 119/2022 completează Legea nr. 102/1992 (stema țării), iar textul păstrat la el e cel al PL-x 242/2021, luat după același număr de la Senat.",
+      "checked_by": "titlul oficial comparat cu textul păstrat",
+      "checked_on": "2026-12-22",
+      "method": "title_vs_text"
+    },
+    {
+      "id": "BC-0090",
+      "natural_key": "concurrent_insert_collision|lege-198-2023|art-108^1/alin-3/lit-c|b552-2026,plx-809-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-198-2023",
+      "target_unit_id": "art-108^1/alin-3/lit-c",
+      "bills": [
+        "b552-2026",
+        "plx-809-2026"
+      ],
+      "verdict": "FP",
+      "reason": "E același proiect: Pl-x 809/2026 e B552/2026, trecut de la Senat la Cameră (fișa Camerei dă numărul Senatului B552/07.10.2026).",
+      "checked_by": "fișa proiectului pe cdep.ro",
+      "checked_on": "2026-12-22",
+      "method": "same_initiative"
+    },
+    {
+      "id": "BC-0091",
+      "natural_key": "concurrent_insert_collision|oug-195-2002|art-63/alin-2/lit-c|plx-119-2022,plx-242-2021",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "oug-195-2002",
+      "target_unit_id": "art-63/alin-2/lit-c",
+      "bills": [
+        "plx-119-2022",
+        "plx-242-2021"
+      ],
+      "verdict": "FP",
+      "reason": "Același text de două ori, nu două proiecte: Pl-x 119/2022 completează Legea nr. 102/1992 (stema țării), iar textul păstrat la el e cel al PL-x 242/2021, luat după același număr de la Senat.",
+      "checked_by": "titlul oficial comparat cu textul păstrat",
+      "checked_on": "2026-12-22",
+      "method": "title_vs_text"
+    },
     {
       "id": "BC-0094",
       "natural_key": "concurrent_repeal_vs_modify|cod-fiscal-2015|art-142|plx-377-2025,plx-441-2025",

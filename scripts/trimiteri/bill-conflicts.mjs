@@ -5,7 +5,7 @@
 //   2. `concurrent_repeal_vs_modify`  — un proiect abrogă o unitate pe care alt proiect o modifică/completează
 //   3. `concurrent_unit_modification` — două sau mai multe proiecte rescriu aceeași unitate precisă din aceeași lege
 //
-// Deduplică strict perechile Senat↔Cameră ale aceluiași proiect (folosind `data/camera/*.json` și `data/senat-bills.json`)
+// Unește perechile Senat↔Cameră ale aceluiași proiect (câmpul `senat` din data/cdep/index.json),
 // astfel încât un proiect să nu intre niciodată în conflict cu propria sa versiune din cealaltă cameră.
 
 import fs from 'node:fs';
@@ -20,6 +20,8 @@ import {
   parseAmendingHeader,
   extractInsertedUnitIds,
   RENUMBER_CLAUSE_RE,
+  hasForeignText,
+  readBillFormText,
 } from './lint-bills.mjs';
 
 import {
@@ -33,107 +35,14 @@ const { findRefs, refIds } = await import('../../src/lib/citari.ts');
 
 const BASE_URL = 'https://destraja.ro';
 
-const normBillNum = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9/]+/g, '').trim();
-
 /**
- * Construiește o mapă `slug -> canonicalGroupKey` care unește perechile Senat (`b*`) ↔ Cameră (`plx-*`)
- * ale aceluiași proiect de lege, pentru a evita auto-conflictele între camere.
+ * Un proiect trecut de la Senat la Cameră are două numere (B552/2026 și Pl-x 809/2026), dar e același proiect, deci nu se
+ * suprapune cu el însuși. Perechea o dă câmpul `senat` din data/cdep/index.json, același după care site-ul face pagina.
  */
 export function buildInitiativeGroups(dataDir = DEFAULT_DATA_DIR) {
   const billMeta = loadBillMetadata(dataDir);
-  const cdepSlugByNum = new Map();
-  for (const [slug, bm] of billMeta.entries()) {
-    if (bm.chamber === 'camera' && bm.billId) {
-      cdepSlugByNum.set(normBillNum(bm.billId), slug);
-    }
-  }
-
-  // Union-Find simplu pe slug-uri
-  const parent = new Map();
-  const find = (x) => {
-    if (!parent.has(x)) parent.set(x, x);
-    let r = x;
-    while (parent.get(r) !== r) r = parent.get(r);
-    let cur = x;
-    while (cur !== r) {
-      const nxt = parent.get(cur);
-      parent.set(cur, r);
-      cur = nxt;
-    }
-    return r;
-  };
-  const union = (a, b) => {
-    if (!a || !b || a === b) return;
-    const ra = find(a);
-    const rb = find(b);
-    if (ra === rb) return;
-    // Preferăm slug-ul de Cameră (`plx-`) drept reprezentant canonic când ambele există
-    if (rb.startsWith('plx-') && !ra.startsWith('plx-')) parent.set(ra, rb);
-    else parent.set(rb, ra);
-  };
-
-  // 1. `data/camera/<senat-slug>.json` (legături directe Senat -> Cameră)
-  const camLinkDir = path.join(dataDir, 'camera');
-  if (fs.existsSync(camLinkDir)) {
-    for (const fn of fs.readdirSync(camLinkDir).filter((x) => x.endsWith('.json'))) {
-      try {
-        const c = JSON.parse(fs.readFileSync(path.join(camLinkDir, fn), 'utf8'));
-        const senSlug = c.slug || fn.replace(/\.json$/, '');
-        const camSlug = c.numar ? cdepSlugByNum.get(normBillNum(c.numar)) : null;
-        if (senSlug && camSlug) union(senSlug, camSlug);
-      } catch {
-        // ignorăm fișiere malformate
-      }
-    }
-  }
-
-  // 2. `data/senat-bills.json` (`b.camera.numar`)
-  const senatPath = path.join(dataDir, 'senat-bills.json');
-  if (fs.existsSync(senatPath)) {
-    try {
-      const raw = JSON.parse(fs.readFileSync(senatPath, 'utf8'));
-      const list = Array.isArray(raw) ? raw : raw.bills ?? [];
-      for (const b of list) {
-        const camSlug = b?.camera?.numar ? cdepSlugByNum.get(normBillNum(b.camera.numar)) : null;
-        if (b?.slug && camSlug) union(b.slug, camSlug);
-      }
-    } catch {
-      // ignore
-    }
-  }
-
-  // 3. Fișele individuale ale Camerei (`data/cdep/fise/*.json` -> `fisa.numarSenat`)
-  const senatSlugByNum = new Map();
-  for (const [slug, bm] of billMeta.entries()) {
-    if (bm.chamber === 'senat' && bm.billId) {
-      senatSlugByNum.set(normBillNum(bm.billId), slug);
-    }
-  }
-  const fiseDir = path.join(dataDir, 'cdep', 'fise');
-  if (fs.existsSync(fiseDir)) {
-    for (const fn of fs.readdirSync(fiseDir).filter((x) => x.endsWith('.json'))) {
-      try {
-        const f = JSON.parse(fs.readFileSync(path.join(fiseDir, fn), 'utf8'));
-        const camSlug = fn.replace(/\.json$/, '');
-        const senNum = f?.fisa?.numarSenat;
-        if (senNum) {
-          const senSlug = senatSlugByNum.get(normBillNum(senNum));
-          if (senSlug) union(senSlug, camSlug);
-        }
-      } catch {
-        // ignore
-      }
-    }
-  }
-
-  return {
-    canonicalOf(slug) {
-      return find(slug);
-    },
-    sameInitiative(a, b) {
-      return find(a) === find(b);
-    },
-  };
+  const canonicalOf = (slug) => billMeta.get(slug)?.senat ?? slug;
+  return { canonicalOf, sameInitiative: (a, b) => canonicalOf(a) === canonicalOf(b) };
 }
 
 /** Normalizează textul propus al unei modificări pentru a detecta texte identice vs divergente. */
@@ -250,7 +159,7 @@ export function runBillConflicts({
       if (cit.approval) continue;
       const own = cit.own ?? {};
       const pickedForm = ['camera', 'senat', 'initiator'].find((k) => own[k] && Object.keys(own[k]).length) ?? Object.keys(own)[0];
-      if (!pickedForm) continue;
+      if (!pickedForm || hasForeignText(bm.title, readBillFormText(slug, pickedForm, dataDir))) continue;
 
       pendingBills++;
       const canon = groups.canonicalOf(slug);

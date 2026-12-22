@@ -716,9 +716,12 @@ export function runScan({
                 brokenOn: blame.broken_on,
               });
 
+              const redirect =
+                checkType === 'repealed_unit' ? redirectFinder.findUnitRedirect(targetTextAct, uid, blame.broken_by_id) : null;
+
               addFinding(`${checkType}:${item.id}:${targetTextAct.id}:${uid}`, {
                 check: checkType,
-                classification: 'broken',
+                classification: redirect ? 'stale_redirected' : 'broken',
                 section: item.section,
                 source: sourceBlock(srcAct, srcEntry, item.id, item.label),
                 target: targetBlock(targetTextAct, targetEntry, uid, res.text ?? null),
@@ -729,7 +732,7 @@ export function runScan({
                   by_code_name: ref.byCodeName,
                   occurrences: 1,
                 },
-                redirect: null,
+                redirect,
                 blame: {
                   ...blame,
                   ...(blame.broken_by_slug ? { broken_by_url: `${BASE_URL}${blame.broken_by_slug}` } : {}),

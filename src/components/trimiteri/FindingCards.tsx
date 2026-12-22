@@ -9,6 +9,7 @@ import { ExternalLink } from 'lucide-react';
 import {
   BILL_CHECK_LABEL,
   BROKEN_CHECK_LABEL,
+  OVERTAKEN_LABEL,
   conflictLabel,
   actHref,
   billHeadlineParts,
@@ -116,8 +117,8 @@ export function BrokenFindingCard({ r, framed = false }: { r: VerifiedBrokenRow;
       )}
       {r.cl === 'r' && (
         <p className="mt-2 text-sm leading-6 text-muted">
-          Regula încă se aplică: {r.rd ? shortCite(r.rd) : 'legea nouă'} spune că trimiterile la vechea lege se citesc ca
-          trimiteri la ea. Doar textul a rămas neactualizat.
+          Regula încă se aplică: {r.rd ? shortCite(r.rd) : 'legea nouă'} spune unde duc acum trimiterile la textul vechi. Doar
+          textul de aici a rămas neactualizat.
         </p>
       )}
       {(r.bb || (r.ab === 1 && r.ib)) && (
@@ -159,7 +160,7 @@ export function BillFindingCard({
   return (
     <Frame framed={framed}>
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs">
-        <span className={chip}>{BILL_CHECK_LABEL[r.ch]}</span>
+        <span className={chip}>{r.dp ? OVERTAKEN_LABEL : BILL_CHECK_LABEL[r.ch]}</span>
         {showBill && (
           <span className="text-muted">
             <Link href={r.bp} className="font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2">
@@ -186,6 +187,12 @@ export function BillFindingCard({
       {r.vn && (
         <p className="mt-3 text-[14.5px] leading-6 text-body">
           <RefParts parts={spanParts(r.vn, r.vnr)} note />
+        </p>
+      )}
+      {r.dp && (
+        <p className="mt-2 text-sm leading-6 text-muted">
+          Proiectul a fost depus la {dateLong(r.rg)}, când se potrivea cu legea; legea s-a schimbat la {dateLong(r.dp)}. Textul
+          lui trebuie doar adus la zi.
         </p>
       )}
       {r.bb && (

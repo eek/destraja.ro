@@ -3,6 +3,7 @@
 // Clasifică cele ~47.486 de acte cu status `necunoscut` (fără abrogare totală cunoscută),
 // detectează lacune de consolidare (anexe parțiale, salturi de alineate, duplicate, modificări neintegrate,
 // republicări învechite citate de proiecte active) și scrie `out/corpus-health.json`.
+// Se rulează de mână: din 22 decembrie 2026 nu mai e în lanțul zilnic, fiindcă pagina nu-i mai arată cifrele.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

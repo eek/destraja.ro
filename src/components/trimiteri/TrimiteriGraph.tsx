@@ -1,13 +1,12 @@
 'use client';
 
 // Studio vizual interactiv pentru /trimiteri (fără dependențe grele, 100% SVG geometric + CSS vars light/dark):
-//   1. Harta coliziunilor din Parlament: graf tripartit Proiecte ↔ Unități contestate ↔ Coduri/Legi + inspector Lean 4
+//   1. Harta coliziunilor din Parlament: graf tripartit Proiecte ↔ Unități contestate ↔ Coduri/Legi
 //   2. Graful trimiterilor rupte & cronologia „după abrogare”: rețea sursă → țintă moartă + timeline abrogare → inserare
-//   3. Inspector Akoma Ntoso 3.0 XML ↔ Lean 4: 5 studii de caz side-by-side din XML real și teoreme compilate
 
 import { useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import Link from '@/components/site/Link';
-import { ArrowRight, Check, Code2, Copy, GitCompareArrows, Network } from 'lucide-react';
+import { ArrowRight, GitCompareArrows, Network } from 'lucide-react';
 import {
   BROKEN_CHECK_LABEL,
   CONFLICT_KIND_LABEL,
@@ -16,14 +15,13 @@ import {
   shortCite,
   spanParts,
   type ConflictKindKey,
-  type InspectorCase,
   type VerifiedBrokenRow,
   type VerifiedConflictRow,
 } from '@/lib/trimiteri-shared';
 import { linkCls, panel } from '@/components/ui';
 import TrimRef, { RefParts } from '@/components/trimiteri/TrimRef';
 
-type StudioTab = 'conflicts' | 'broken' | 'inspector';
+type StudioTab = 'conflicts' | 'broken';
 
 const MONTHS_SHORT = ['ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.', 'iul.', 'aug.', 'sept.', 'oct.', 'nov.', 'dec.'];
 
@@ -86,24 +84,16 @@ const pillCls = (on: boolean) =>
 interface Props {
   conflicts: VerifiedConflictRow[];
   brokenRows: VerifiedBrokenRow[];
-  inspectorCases: InspectorCase[];
-  leanTheoremsCount: number;
 }
 
 // Câte cazuri arată lista de pe telefon înainte de „Arată toate”.
 const PHONE_LIST_LIMIT = 12;
 
-export default function TrimiteriGraph({
-  conflicts,
-  brokenRows,
-  inspectorCases,
-  leanTheoremsCount,
-}: Props) {
+export default function TrimiteriGraph({ conflicts, brokenRows }: Props) {
   const [activeTab, setActiveTab] = useState<StudioTab>('conflicts');
   const tabRefs = useRef<Record<StudioTab, HTMLButtonElement | null>>({
     conflicts: null,
     broken: null,
-    inspector: null,
   });
 
   // ── State Tab 1: Harta coliziunilor din Parlament ─────────────────────────────────
@@ -126,12 +116,8 @@ export default function TrimiteriGraph({
   const [brokenView, setBrokenView] = useState<'network' | 'timeline'>('network');
   const [selectedBrokenId, setSelectedBrokenId] = useState<string>(brokenRows[0]?.id ?? '');
 
-  // ── State Tab 3: Inspector Akoma Ntoso 3.0 XML ↔ Lean 4 ───────────────────────────
-  const [selectedCaseId, setSelectedCaseId] = useState<string>(inspectorCases[0]?.id ?? '');
-  const [copiedPane, setCopiedPane] = useState<'xml' | 'lean' | null>(null);
-
   const onTabKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>, current: StudioTab) => {
-    const order: StudioTab[] = ['conflicts', 'broken', 'inspector'];
+    const order: StudioTab[] = ['conflicts', 'broken'];
     const idx = order.indexOf(current);
     let nextIdx = -1;
     if (e.key === 'ArrowRight') nextIdx = (idx + 1) % order.length;
@@ -303,21 +289,6 @@ export default function TrimiteriGraph({
       .sort((a, b) => b.gapMonths - a.gapMonths);
   }, [verifiedBrokenOnly]);
 
-  const activeInspector = useMemo(
-    () => inspectorCases.find((c) => c.id === selectedCaseId) ?? inspectorCases[0] ?? null,
-    [inspectorCases, selectedCaseId],
-  );
-
-  const handleCopy = async (text: string, pane: 'xml' | 'lean') => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedPane(pane);
-      setTimeout(() => setCopiedPane((cur) => (cur === pane ? null : cur)), 1600);
-    } catch {
-      // ignore clipboard denial
-    }
-  };
-
   const countByKind = useMemo(() => {
     const c = { insert: 0, repeal: 0, mod: 0 };
     for (const x of conflicts) {
@@ -373,26 +344,6 @@ export default function TrimiteriGraph({
           <span>Trimiteri rupte în timp</span>
           <span className="rounded-full bg-sunken px-2 py-0.5 text-[11px] tabular-nums text-muted">
             {verifiedBrokenOnly.length}
-          </span>
-        </button>
-
-        <button
-          ref={(el) => {
-            tabRefs.current.inspector = el;
-          }}
-          type="button"
-          id="viz-tab-inspector"
-          role="tab"
-          aria-selected={activeTab === 'inspector'}
-          tabIndex={activeTab === 'inspector' ? 0 : -1}
-          onClick={() => setActiveTab('inspector')}
-          onKeyDown={(e) => onTabKeyDown(e, 'inspector')}
-          className={tabCls}
-        >
-          <Code2 aria-hidden className="h-4 w-4 shrink-0" />
-          <span>Inspector Akoma Ntoso ↔ Lean 4</span>
-          <span className="rounded-full bg-sunken px-2 py-0.5 text-[11px] tabular-nums text-muted">
-            {leanTheoremsCount}
           </span>
         </button>
       </div>
@@ -796,8 +747,7 @@ export default function TrimiteriGraph({
                     <p className="text-body">
                       <strong className="font-semibold text-ink">Același număr nou, texte diferite: </strong>
                       proiectele nu se contrazic neapărat pe fond, dar folosesc același număr nou. Dacă trec amândouă
-                      fără renumerotare, textul final depinde de ordinea în care sunt adoptate (
-                      <code className="font-mono text-[11px]">PatchAlgebra.lean</code>).
+                      fără renumerotare, textul final depinde de ordinea în care sunt adoptate.
                     </p>
                   ) : activeConflict.conflict_kind === 'concurrent_repeal_vs_modify' ? (
                     <p className="text-body">
@@ -816,9 +766,6 @@ export default function TrimiteriGraph({
                       <strong className="font-semibold text-ink">Aceeași schimbare: </strong>
                       proiectele propun același text pentru această prevedere.
                     </p>
-                  )}
-                  {activeConflict.target_akn && (
-                    <p className="truncate font-mono text-[11px] text-muted">{activeConflict.target_akn}</p>
                   )}
                 </div>
               )}
@@ -1063,104 +1010,6 @@ export default function TrimiteriGraph({
                   );
                 })
               )}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* ─── PANEL 3: Inspector Akoma Ntoso 3.0 XML ↔ Lean 4 ─── */}
-      <div role="tabpanel" aria-labelledby="viz-tab-inspector" hidden={activeTab !== 'inspector'}>
-        <div className="p-4 sm:p-6">
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Selectează studiul de caz formal">
-            {inspectorCases.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                aria-pressed={activeInspector?.id === c.id}
-                onClick={() => setSelectedCaseId(c.id)}
-                className={pillCls(activeInspector?.id === c.id)}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
-
-          {activeInspector && (
-            <div className="mt-4" aria-live="polite">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-[14px] leading-6 text-body max-w-[75ch]">{activeInspector.summary}</p>
-                <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                    activeInspector.tier === 'mechanical'
-                      ? 'bg-brand-soft text-ink'
-                      : 'bg-sunken text-muted'
-                  }`}
-                >
-                  {activeInspector.tier === 'mechanical'
-                    ? 'Verificare mecanică AKN'
-                    : 'Model formal (pe lectura textului)'}
-                </span>
-              </div>
-              {activeInspector.caveat && (
-                <p className="mt-2.5 rounded-lg border border-line bg-sunken/45 px-3 py-2 text-xs leading-5 text-muted">
-                  <strong className="font-semibold text-ink">Limita formalizării: </strong>
-                  {activeInspector.caveat}
-                </p>
-              )}
-
-              <div className="mt-4 grid gap-4 lg:grid-cols-2">
-                {/* Coloana stângă: Akoma Ntoso 3.0 XML */}
-                <div className="flex flex-col overflow-hidden rounded-xl border border-line bg-sunken/35">
-                  <div className="flex items-center justify-between gap-2 border-b border-line bg-surface px-3.5 py-2 text-xs">
-                    <span className="truncate font-mono font-semibold text-ink">{activeInspector.akn_file}</span>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(activeInspector.akn_xml_snippet, 'xml')}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-line px-2 py-1 text-[11px] font-semibold text-muted hover:border-line-strong hover:text-ink"
-                    >
-                      {copiedPane === 'xml' ? (
-                        <>
-                          <Check aria-hidden className="h-3.5 w-3.5 text-risk-green-text" /> Copiat
-                        </>
-                      ) : (
-                        <>
-                          <Copy aria-hidden className="h-3.5 w-3.5" /> XML
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <pre className="max-h-[340px] overflow-auto p-3.5 font-mono text-[11.5px] leading-5 text-body">
-                    <code>{activeInspector.akn_xml_snippet}</code>
-                  </pre>
-                </div>
-
-                {/* Coloana dreaptă: Teoremă Lean 4 compilată */}
-                <div className="flex flex-col overflow-hidden rounded-xl border border-line bg-sunken/35">
-                  <div className="flex items-center justify-between gap-2 border-b border-line bg-surface px-3.5 py-2 text-xs">
-                    <span className="truncate font-mono font-semibold text-ink">
-                      {activeInspector.lean_module}.{activeInspector.lean_theorem}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(activeInspector.lean_code_snippet, 'lean')}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-line px-2 py-1 text-[11px] font-semibold text-muted hover:border-line-strong hover:text-ink"
-                    >
-                      {copiedPane === 'lean' ? (
-                        <>
-                          <Check aria-hidden className="h-3.5 w-3.5 text-risk-green-text" /> Copiat
-                        </>
-                      ) : (
-                        <>
-                          <Copy aria-hidden className="h-3.5 w-3.5" /> Lean 4
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <pre className="max-h-[340px] overflow-auto p-3.5 font-mono text-[11.5px] leading-5 text-ink">
-                    <code>{activeInspector.lean_code_snippet}</code>
-                  </pre>
-                </div>
-              </div>
             </div>
           )}
         </div>

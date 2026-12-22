@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { Container, panel } from '@/components/ui';
-import { Bar, BarRow, More, PAINT, SectionTitle, nr } from '@/components/uitate/parts';
+import Link from '@/components/site/Link';
+import { Container, linkCls } from '@/components/ui';
+import { Bar, BarRow, PAINT, SectionTitle, nr } from '@/components/uitate/parts';
 import TrimiteriExplorer from '@/components/trimiteri/TrimiteriExplorer';
 import TrimiteriGraph from '@/components/trimiteri/TrimiteriGraph';
 import {
@@ -9,7 +10,9 @@ import {
   ConflictCard,
   SelfReferenceCard,
 } from '@/components/trimiteri/FindingCards';
-import { BILL_CHECK_LABEL, OVERTAKEN_LABEL, dateLong, getTrimiteriData, type SampleRow, type VerifiedConflictRow } from '@/lib/trimiteri';
+import { countWord } from '@/lib/format';
+import { SOURCE_URL } from '@/lib/site';
+import { BILL_CHECK_LABEL, OVERTAKEN_LABEL, dateLong, getTrimiteriData, type VerifiedConflictRow } from '@/lib/trimiteri';
 
 const DESCRIPTION =
   'Legi în vigoare și proiecte din Parlament care trimit la articole abrogate sau care nu există. Fiecare caz publicat e verificat, cu textul exact și linkul spre lege sau spre PDF-ul oficial.';
@@ -35,49 +38,9 @@ const BREAKDOWN_LABEL: Record<string, string> = {
   stale_redirected: 'Trimit la o lege înlocuită, dar legea nouă le acoperă',
 };
 
+const countRo = (n: number, one: string, many: string) => countWord(n, one, many).replace(/^\d+/, (d) => nr(Number(d)));
 const pctRo = (v: number) => `${Math.round(v * 100)}%`;
 const sampleRo = (s: string) => s.replace(/^(\d+)\/(\d+)$/, '$1 din $2');
-
-/** Un tabel al verificării la întâmplare: câte semnalări sunt, câte au fost citite și câte s-au confirmat. */
-function SampleTable({ id, caption, rows, label }: { id: string; caption: string; rows: SampleRow[]; label: (key: string) => string }) {
-  return (
-    <div className={`${panel} overflow-hidden`}>
-      <div tabIndex={0} role="region" aria-labelledby={id} className="overflow-auto">
-        <table className="w-full border-separate border-spacing-0 text-left text-xs sm:text-[13px]">
-          <caption id={id} className="border-b border-line bg-surface px-4 py-3 text-left text-sm font-semibold text-ink">
-            {caption}
-          </caption>
-          <thead className="bg-sunken text-[11.5px] font-semibold text-muted">
-            <tr>
-              <th scope="col" className="border-b border-line px-4 py-2.5">
-                Ce semnalează
-              </th>
-              <th scope="col" className="border-b border-line px-3 py-2.5 text-right">
-                Semnalări
-              </th>
-              <th scope="col" className="border-b border-line px-4 py-2.5 text-right">
-                Confirmate
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
-            {rows.map((r) => (
-              <tr key={r.check} className="hover:bg-sunken/30">
-                <th scope="row" className="px-4 py-2.5 font-medium text-ink">
-                  {label(r.check)}
-                </th>
-                <td className="px-3 py-2.5 text-right tabular-nums text-body">{nr(r.pool_size)}</td>
-                <td className="whitespace-nowrap px-4 py-2.5 text-right font-semibold tabular-nums text-ink">
-                  {r.tp} din {r.n}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
 
 /** Câteva conflicte de tipuri diferite pentru vitrină (id-urile se renumerotează la fiecare rulare, tipurile nu). */
 function pickConflicts(all: VerifiedConflictRow[]): VerifiedConflictRow[] {
@@ -100,14 +63,14 @@ export default async function TrimiteriPage() {
     );
   }
 
-  const { kpis, breakdown, sample, featured, verified_rows, formal_pipeline, meta } = data;
+  const { kpis, breakdown, sample, featured, verified_rows, meta } = data;
   const ag = kpis.active_group;
+  const unknown = kpis.unknown_not_repealed;
+  const missing = ag.noisy_internal_missing;
   const breakMax = Math.max(...breakdown.map((b) => b.count), 1);
   const totalSec = Math.round((meta.scan_runtime_ms + meta.bill_lint_runtime_ms + meta.cycles_runtime_ms) / 1000);
   const totalMin = Math.max(1, Math.round(totalSec / 60));
   const verifiedConflicts = verified_rows.conflicts ?? [];
-  const redirectedCount = breakdown.find((b) => b.key === 'stale_redirected')?.count ?? 0;
-  const policyCount = verifiedConflicts.filter((c) => c.conflict_kind === 'concurrent_unit_modification' && c.divergent_texts).length;
   const overtakenCount = kpis.bills.verified_overtaken;
   // Cazurile publicate, pe tipuri; cele depășite de o lege nouă au tipul lor, oricare ar fi verificarea care le-a găsit.
   const billKinds = Object.entries(
@@ -369,12 +332,12 @@ export default async function TrimiteriPage() {
         </Container>
       </section>
 
-      {/* ─── Pentru specialiști: harta proiectelor, cele două verificări la întâmplare, datele formale ─── */}
+      {/* ─── Pentru specialiști: harta proiectelor și ce intră în cifre ─── */}
       <section aria-labelledby="detalii" className={sunkenBand}>
         <Container className={section}>
           <SectionTitle
             id="detalii"
-            lead="Pentru juriști, jurnaliști și programatori: harta proiectelor care se suprapun, tabelele celor două verificări la întâmplare și felul în care transformăm legile în date verificabile."
+            lead="Pentru juriști, jurnaliști și programatori: harta proiectelor care se suprapun și ce intră în cifrele de mai sus."
           >
             Detalii
           </SectionTitle>
@@ -383,193 +346,35 @@ export default async function TrimiteriPage() {
             <div className="mt-8">
               <h3 id="graf" className="scroll-mt-24 text-[1.05rem] font-semibold text-ink">Harta proiectelor care schimbă același text</h3>
               <div className="mt-4">
-                <TrimiteriGraph
-                  conflicts={verifiedConflicts}
-                  brokenRows={verified_rows.broken}
-                  inspectorCases={formal_pipeline?.inspector_cases ?? []}
-                  leanTheoremsCount={formal_pipeline?.lean4.theorems_count ?? 89}
-                />
+                <TrimiteriGraph conflicts={verifiedConflicts} brokenRows={verified_rows.broken} />
               </div>
             </div>
           )}
 
-          <h3 className="mt-12 text-[1.05rem] font-semibold text-ink">Verificarea la întâmplare, pe tipuri</h3>
+          {/* Adresa veche a secțiunii despre XML și Lean, scoasă pe 22 decembrie 2026. */}
+          <span id="formal" className="block scroll-mt-24" aria-hidden />
+          <h3 className="mt-12 text-[1.05rem] font-semibold text-ink">Cum am numărat</h3>
           <p className="mt-2 max-w-[68ch] text-[14.5px] leading-6 text-body">
-            Semnalările au fost trase cu un generator cu punct de pornire fix ({sample.seed}), deci alegerea se poate reface.
-            Confirmat înseamnă că trimiterea e folosită și azi, iar textul la care duce chiar lipsește sau e abrogat (la
-            rândul „înlocuită”: că legea nouă chiar spune ce se citește în loc). Verdictul și motivul fiecărui rând sunt în{' '}
-            <code className="rounded bg-sunken px-1 py-0.5 text-xs">scripts/trimiteri/audits/esantion.json</code>.
+            La legi, cifrele de mai sus sunt doar din cele {countRo(ag.acts_total, 'act', 'acte')} despre care știm că sunt în
+            vigoare. Am lăsat deoparte alte {countRo(unknown.acts_total, 'act', 'acte')} la care arhiva noastră nu spune asta:
+            pe 10 decembrie 2026 s-au confirmat doar {unknown.sample_tp} din cele {unknown.sample_n} de semnalări verificate
+            acolo. Nu am numărat nici {countRo(missing.count, 'trimitere', 'trimiteri')} la prevederi care par să lipsească din
+            aceeași lege: s-au confirmat {missing.sample_tp} din {missing.sample_n}. Verdictul și motivul fiecărei semnalări
+            trase la întâmplare sunt publice, în{' '}
+            <a
+              href={`${SOURCE_URL}/blob/main/scripts/trimiteri/audits/esantion.json`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkCls}
+            >
+              fișierul cu verificarea
+            </a>
+            . De unde luăm textele și cum folosim modelele AI scrie în{' '}
+            <Link href="/metodologie" className={linkCls}>
+              metodologie
+            </Link>
+            .
           </p>
-          <div className="mt-6 grid gap-5 lg:grid-cols-2">
-            <div className="space-y-5">
-              <SampleTable
-                id="proba-legi"
-                caption={`Legi, ordonanțe și hotărâri în vigoare, ${dateLong(sample.drawn_on)}`}
-                rows={sample.laws}
-                label={(k) => BREAKDOWN_LABEL[k] ?? k}
-              />
-              <SampleTable
-                id="proba-proiecte"
-                caption={`Proiecte aflate în Parlament, ${dateLong(sample.drawn_on)}`}
-                rows={sample.bills}
-                label={(k) => (BILL_CHECK_LABEL as Record<string, string>)[k] ?? k}
-              />
-            </div>
-            <div>
-              <div className={`${panel} p-5`}>
-                <h3 className="text-[15px] font-semibold text-ink">Regula de stare a actelor și grupul separat</h3>
-                <p className="mt-2 text-[13.5px] leading-6 text-body">
-                  Grupul principal reunește <strong className="font-semibold text-ink">{nr(ag.acts_total)}</strong> de
-                  acte neabrogate cu marcajul intern <code className="rounded bg-sunken px-1 py-0.5 text-xs">in_vigoare</code>{' '}
-                  ({nr(ag.status_source.portal_form)} din forme ale portalului și {nr(ag.status_source.amendments)}{' '}
-                  deduse din modificări recente). Pe <code className="rounded bg-sunken px-1 py-0.5 text-xs">/acte</code>,
-                  destraja.ro nu afișează eticheta „în vigoare” (starea apare doar pentru acte abrogate, suspendate,
-                  respinse, încorporate, ratificate sau expirate, iar API-ul returnează{' '}
-                  <code className="rounded bg-sunken px-1 py-0.5 text-xs">necunoscut</code> pentru restul).
-                </p>
-                <p className="mt-2 text-[13.5px] leading-6 text-body">
-                  Separat am scanat toate celelalte{' '}
-                  <strong className="font-semibold text-ink">{nr(kpis.unknown_not_repealed.acts_total)}</strong> de
-                  acte fără istoric de consolidare și fără abrogare totală cunoscută — inclusiv{' '}
-                  {nr(kpis.cod_inventory.unknown_not_repealed)} de coduri din cele {nr(kpis.cod_inventory.total)} din
-                  baza de date ({kpis.cod_inventory.active_index} în grupul principal, {kpis.cod_inventory.repealed}{' '}
-                  abrogate). Acest grup produce {nr(kpis.unknown_not_repealed.findings_total)} de semnalări brute, dar la
-                  verificarea din 10 decembrie 2026 s-au confirmat doar{' '}
-                  <strong className="font-semibold text-ink">
-                    {kpis.unknown_not_repealed.sample_tp} din {kpis.unknown_not_repealed.sample_n}
-                  </strong>
-                  , așa că nu le numărăm nicăieri mai sus.
-                </p>
-                <More summary="Ce am exclus deliberat" className="mt-3">
-                  Am exclus clauzele de abrogare, modificările în ghilimele, titlurile altor legi, notele portalului,
-                  preambulurile, actele europene, deciziile CCR și actele marcate greșit ca abrogate (de exemplu Legea nr.
-                  94/1992). Nu numărăm nici cele {nr(ag.noisy_internal_missing.count)} de trimiteri la prevederi care par să
-                  lipsească din aceeași lege: din {ag.noisy_internal_missing.sample_n} verificate s-au confirmat{' '}
-                  {ag.noisy_internal_missing.sample_tp}.
-                </More>
-              </div>
-            </div>
-          </div>
-
-          {formal_pipeline && (
-            <>
-              <h3 id="formal" className="mt-12 scroll-mt-24 text-[1.05rem] font-semibold text-ink">Legile ca date: Akoma Ntoso și Lean 4</h3>
-              <p className="mt-2 max-w-[68ch] text-[14.5px] leading-6 text-body">
-                Transformăm actele și proiectele, fără AI, în XML după standardul internațional Akoma Ntoso 3.0, apoi
-                generăm din XML fapte și reguli pentru Lean 4, un program care verifică pas cu pas că o concluzie decurge din
-                faptele și regulile date. Lean nu verifică dacă faptele au fost extrase corect din text și nici dacă un model
-                scris de noi redă fidel legea.
-              </p>
-              <div className="mt-6 grid gap-4 md:grid-cols-3">
-                <div className={`${panel} p-5`}>
-                  <h3 className="text-sm font-semibold text-ink">Diagnostic structural al corpusului</h3>
-                  <p className="mt-2 font-display text-2xl tabular-nums text-ink">
-                    {nr(formal_pipeline.corpus_health.audited_articles)} articole
-                  </p>
-                  <p className="mt-2 text-[13.5px] leading-5 text-body">
-                    Auditate structural în {nr(formal_pipeline.corpus_health.audited_acts)} acte. Din cele{' '}
-                    {nr(formal_pipeline.corpus_health.necunoscut_core_total)} de acte-nucleu cu stare{' '}
-                    <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">necunoscut</code>,{' '}
-                    {nr(formal_pipeline.corpus_health.likely_one_off_hg)} sunt HG-uri punctuale fără modificări,{' '}
-                    {nr(formal_pipeline.corpus_health.cod_necunoscut)} sunt coduri și{' '}
-                    {nr(formal_pipeline.corpus_health.stale_republications)} au republicări învechite.
-                  </p>
-                </div>
-  
-                <div className={`${panel} p-5`}>
-                  <h3 className="text-sm font-semibold text-ink">Export complet OASIS Akoma Ntoso 3.0 XML</h3>
-                  <p className="mt-2 font-display text-2xl tabular-nums text-ink">
-                    {nr(formal_pipeline.akn_xml.whole_corpus_valid ?? formal_pipeline.akn_xml.validated_ok)}/
-                    {nr(formal_pipeline.akn_xml.whole_corpus_acts ?? formal_pipeline.akn_xml.exported_acts)} acte valide
-                  </p>
-                  <p className="mt-2 text-[13.5px] leading-5 text-body">
-                    Întregul corpus activ ({nr(formal_pipeline.akn_xml.whole_corpus_articles ?? formal_pipeline.akn_xml.total_articles_xml)} articole) serializat determinist în XML standard (0 erori), extrăgând{' '}
-                    {nr(formal_pipeline.akn_xml.whole_corpus_sanctions ?? 0)} amenzi,{' '}
-                    {nr(formal_pipeline.akn_xml.whole_corpus_criminal_penalties ?? 0)} pedepse cu închisoarea,{' '}
-                    {nr(formal_pipeline.akn_xml.whole_corpus_deadlines ?? 0)} termene și{' '}
-                    {nr(formal_pipeline.akn_xml.whole_corpus_mandates ?? 0)} mandate de norme metodologice.
-                  </p>
-                </div>
-  
-                <div className={`${panel} p-5`}>
-                  <h3 className="text-sm font-semibold text-ink">Verificare formală în Lean 4</h3>
-                  <p className="mt-2 font-display text-2xl tabular-nums text-ink">
-                    {formal_pipeline.lean4.theorems_count} teoreme · {formal_pipeline.lean4.sorry_count} sorry
-                  </p>
-                  <p className="mt-2 text-[13.5px] leading-5 text-body">
-                    Compilat fără avertismente cu{' '}
-                    <code className="rounded bg-sunken px-1 py-0.5 text-[11px]">{formal_pipeline.lean4.toolchain}</code>:{' '}
-                    <strong className="font-semibold text-ink">
-                      {formal_pipeline.lean4.mechanical_theorems_count ?? 52} verificări mecanice
-                    </strong>
-                    , pe fapte extrase automat din XML, și{' '}
-                    <strong className="font-semibold text-ink">
-                      {formal_pipeline.lean4.model_theorems_count ?? 37} teoreme pe modele scrise de noi
-                    </strong>{' '}
-                    pentru câteva reguli numerice și de procedură.
-                  </p>
-                </div>
-              </div>
-  
-              {/* Ce verifică Lean și ce nu: răspunsul la cele trei obiecții obișnuite ale juriștilor */}
-              <div className={`${panel} mt-5 p-5`}>
-                <h3 className="text-sm font-semibold text-ink">Ce verifică Lean și ce nu</h3>
-                <div className="mt-3 grid gap-4 text-[13px] leading-5 text-body md:grid-cols-3">
-                  <div>
-                    <p className="font-semibold text-ink">1. Nu formalizăm standarde deschise</p>
-                    <p className="mt-1">
-                      Ambiguitatea din termeni precum „bună-credință”, „termen rezonabil” sau „interes public” este adesea
-                      intenționată și aparține instanțelor. Verificăm doar lucruri care se pot număra: trimiteri la acte sau
-                      prevederi abrogate, articole care trimit la ele însele, numere noi deja ocupate și intervale de amendă.
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-ink">2. Nu orice suprapunere e o greșeală</p>
-                    <p className="mt-1">
-                      Ținem separat trimiterile acoperite de o clauză de înlocuire ({nr(redirectedCount)}) și proiectele care
-                      propun variante diferite pentru același text ({nr(policyCount)}), între care Parlamentul alege la vot,
-                      de greșelile pe care nicio regulă nu le repară singură: același număr nou cu texte diferite sau o
-                      amendă care trimite la un articol abrogat.
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-ink">3. Fapte extrase și modele scrise de noi</p>
-                    <p className="mt-1">
-                      La verificările mecanice, faptele sunt extrase automat din XML, la fel pentru toate actele; dacă
-                      extragerea greșește, Lean nu are cum să vadă. La modelele scrise de noi (Codul fiscal, Constituția,
-                      opțiunile opuse din proiecte), Lean garantează doar că rezultatul decurge din model, nu că modelul
-                      cuprinde toate excepțiile și interpretările instanțelor.
-                    </p>
-                  </div>
-                </div>
-              </div>
-  
-              <div className="mt-5 grid gap-3 md:grid-cols-2">
-                {formal_pipeline.lean4.highlights.map((h) => (
-                  <div key={h.theorem} className={`${panel} p-4 text-xs`}>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <code className="min-w-0 font-mono font-semibold text-ink [overflow-wrap:anywhere]">{h.theorem}</code>
-                      <div className="flex items-center gap-1.5">
-                        <span
-                          className={`rounded px-1.5 py-0.5 text-[10.5px] font-semibold ${
-                            h.tier === 'mechanical'
-                              ? 'bg-brand-soft text-ink'
-                              : 'bg-sunken text-muted'
-                          }`}
-                        >
-                          {h.tier === 'mechanical' ? 'Mecanic AKN' : 'Model formal'}
-                        </span>
-                        <span className="rounded bg-sunken px-1.5 py-0.5 font-mono text-[11px] text-muted">
-                          {h.module}
-                        </span>
-                      </div>
-                    </div>
-                    <p className="mt-1.5 text-[13px] leading-5 text-body">{h.statement}</p>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
         </Container>
       </section>
     </>

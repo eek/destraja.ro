@@ -41,67 +41,11 @@ export interface VerifiedConflictRow {
   target_slug: string;
   target_cite: string;
   target_unit: string;
-  target_akn: string | null;
   note: string;
   bills: VerifiedConflictBill[];
   /** Trimiterile din notă și fișa prevederii schimbate. */
   nr?: RefSpan[];
   kt?: string;
-}
-
-export type EpistemicTier = 'mechanical' | 'model';
-
-export interface InspectorCase {
-  id: string;
-  label: string;
-  tier: EpistemicTier;
-  category: string;
-  summary: string;
-  caveat?: string;
-  akn_file: string;
-  akn_xml_snippet: string;
-  lean_module: string;
-  lean_theorem: string;
-  lean_code_snippet: string;
-}
-
-export interface FormalPipelineSummary {
-  corpus_health: {
-    necunoscut_core_total: number;
-    likely_one_off_hg: number;
-    cod_necunoscut: number;
-    unconsolidated_with_amendments: number;
-    stale_republications: number;
-    audited_acts: number;
-    audited_articles: number;
-  };
-  akn_xml: {
-    schema: string;
-    exported_acts: number;
-    exported_bills: number;
-    validated_ok: number;
-    total_articles_xml: number;
-    total_inline_refs_xml: number;
-    whole_corpus_acts?: number;
-    whole_corpus_valid?: number;
-    whole_corpus_articles?: number;
-    whole_corpus_sanctions?: number;
-    whole_corpus_criminal_penalties?: number;
-    whole_corpus_deadlines?: number;
-    whole_corpus_mandates?: number;
-    sample_files: { slug: string; kind: 'act' | 'bill'; work_uri: string; articles: number; refs: number; bytes: number }[];
-  };
-  lean4: {
-    toolchain: string;
-    modules: string[];
-    theorems_count: number;
-    mechanical_theorems_count?: number;
-    model_theorems_count?: number;
-    sorry_count: number;
-    compiled_ok: boolean;
-    highlights: { module: string; theorem: string; tier?: EpistemicTier; statement: string }[];
-  };
-  inspector_cases?: InspectorCase[];
 }
 
 export interface VerifiedBrokenRow {
@@ -114,11 +58,9 @@ export interface VerifiedBrokenRow {
   sc: string;
   sk: string;
   su: string;
-  sa?: string;
   ts: string;
   tc: string;
   tu?: string;
-  ta?: string;
   rw: string;
   q: string;
   bb?: string;
@@ -152,7 +94,6 @@ export interface VerifiedBillRow {
   ts: string;
   tc: string;
   tu: string;
-  ta: string;
   q: string;
   ex: string;
   bb: string;
@@ -183,7 +124,7 @@ export interface VerifiedCycleRow {
   ln: number;
   mo: string;
   vn: string;
-  ns: { s: string; c: string; u: string; a: string; t: string; tx: string; k?: string }[];
+  ns: { s: string; c: string; u: string; t: string; tx: string; k?: string }[];
   es: { f: string; t: string; r: string; s: string }[];
   vnr?: RefSpan[];
 }
@@ -194,11 +135,9 @@ export interface FeaturedBroken {
   source_slug: string;
   source_cite: string;
   source_unit: string;
-  source_akn: string | null;
   target_slug: string;
   target_cite: string;
   target_unit: string | null;
-  target_akn: string | null;
   ref_raw: string;
   quote: string;
   broken_by: string | null;
@@ -222,7 +161,6 @@ export interface FeaturedCycle {
     slug: string;
     cite: string;
     unit_id: string;
-    akn: string | null;
     defined_term: string | null;
     text: string;
   }[];
@@ -245,20 +183,10 @@ export interface FeaturedBill {
   target_slug: string;
   target_cite: string;
   target_unit: string | null;
-  target_akn: string | null;
   quote: string;
   existing: string | null;
   broken_by: string | null;
   broken_on: string | null;
-}
-
-/** Un tip de semnalare: câte sunt, câte au fost trase la întâmplare și câte s-au confirmat. */
-export interface SampleRow {
-  check: string;
-  pool_size: number;
-  n: number;
-  tp: number;
-  precision: number;
 }
 
 export interface TrimiteriData {
@@ -275,7 +203,6 @@ export interface TrimiteriData {
     active_group: {
       acts_total: number;
       acts_with_text: number;
-      status_source: { portal_form: number; amendments: number; other: number };
       units_scanned: number;
       refs_resolved: number;
       broken_high_precision: number;
@@ -300,13 +227,6 @@ export interface TrimiteriData {
       stale_redirected: number;
       sample_n: number;
       sample_tp: number;
-    };
-    cod_inventory: {
-      total: number;
-      active_index: number;
-      unknown_status: number;
-      unknown_not_repealed: number;
-      repealed: number;
     };
     bills: {
       pending_linted: number;
@@ -341,7 +261,7 @@ export interface TrimiteriData {
     };
   };
   breakdown: { key: string; count: number; sample: string }[];
-  sample: { seed: number; drawn_on: string; judged_by: string; laws: SampleRow[]; bills: SampleRow[] };
+  sample: { drawn_on: string; judged_by: string };
   featured: {
     broken: FeaturedBroken[];
     cycles: FeaturedCycle[];
@@ -353,7 +273,6 @@ export interface TrimiteriData {
     cycles: VerifiedCycleRow[];
     conflicts?: VerifiedConflictRow[];
   };
-  formal_pipeline?: FormalPipelineSummary;
 }
 
 export const BROKEN_CHECK_LABEL: Record<BrokenCheckKey, string> = {

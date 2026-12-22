@@ -5,11 +5,14 @@
 // simplă. Rândurile scrise rămân în data/jurnal.json, legate de commit; la o rulare nouă se scriu doar commit-urile
 // noi. Rulează: node scripts/straja-jurnal.mjs [--dry-run] [--max=60]
 
-import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { runModel } from './lib/ai-cli.mjs';
+import { readJsonWhole, writeFileAtomic } from './lib/atomic.mjs';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url, ['--dry-run', '--max=']);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'data', 'jurnal.json');
@@ -48,16 +51,8 @@ Răspunde EXCLUSIV cu JSON: {"items": [{"hash": "<primele 8 caractere ale hash-u
 COMMIT-URI:
 ${batch.map((c) => `- ${c.hash.slice(0, 8)} (${c.date}): ${c.subject}${c.body ? `\n  ${c.body.replace(/\s+/g, ' ').slice(0, 600)}` : ''}`).join('\n')}`;
 
-const readOut = () => {
-  try {
-    return JSON.parse(fs.readFileSync(OUT, 'utf8'));
-  } catch {
-    return { items: [] };
-  }
-};
-
 const all = commits();
-const data = readOut();
+const data = readJsonWhole(OUT, { items: [] });
 const done = new Set(data.items.map((i) => i.hash));
 const todo = all.filter((c) => !done.has(c.hash)).slice(0, max);
 console.log(`📓 Jurnal: ${all.length} schimbări în istoric, ${todo.length} de scris`);
@@ -82,6 +77,6 @@ for (let i = 0; i < todo.length; i += BATCH) {
   // Cel mai nou întâi, ca pe pagină; scris după fiecare grup, ca o întrerupere să nu piardă ce s-a făcut.
   data.items.sort((a, b) => b.date.localeCompare(a.date) || all.findIndex((c) => c.hash === a.hash) - all.findIndex((c) => c.hash === b.hash));
   data.updatedAt = new Date().toISOString();
-  fs.writeFileSync(OUT, `${JSON.stringify(data, null, 2)}\n`);
+  writeFileAtomic(OUT, `${JSON.stringify(data, null, 2)}\n`);
   console.log(`   ✓ ${batch.at(-1).date}…${batch[0].date}: ${n} din ${batch.length}`);
 }

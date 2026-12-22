@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Construiește dataset-ul static `data/trimiteri.json` pentru pagina `destraja.ro/trimiteri`.
 // Regulă editorială strictă: pe pagina publică apar DOAR
-//   1. totalurile agregate + precizia măsurată prin audit manual (92 constatări legislație + 35 proiecte pe PDF);
+//   1. totalurile agregate + cât se confirmă din ele, după un eșantion tras la întâmplare (audits/esantion.json);
 //   2. constatările VERIFICATE MANUAL (TP strict-live din audit + exemplele-vitrină verificate pe text/PDF/MO).
 // Nicio constatare neverificată nu este publicată individual în `data/trimiteri.json`.
 
@@ -42,6 +42,9 @@ const conflictRowsRaw = fs.existsSync(conflictNdjsonPath) ? readNdjson(conflictN
 const corpusHealth = fs.existsSync(corpusHealthPath) ? readJson(corpusHealthPath) : null;
 const aknManifest = fs.existsSync(aknManifestPath) ? readJson(aknManifestPath) : null;
 const wholeCorpus = fs.existsSync(wholeCorpusPath) ? readJson(wholeCorpusPath) : null;
+
+const leanStatusPath = path.join(OUT_DIR, 'lean-status.json');
+const leanStatus = fs.existsSync(leanStatusPath) ? readJson(leanStatusPath) : null;
 
 const allFindings = readNdjson(path.join(OUT_DIR, 'findings.ndjson'));
 const billFindings = readNdjson(path.join(OUT_DIR, 'bill-lint.ndjson'));
@@ -216,8 +219,8 @@ const BILL_HEADLINE = new Map([
   ['BL-0006', 'Vrea să schimbe Codul de procedură penală, dar scrie alt număr de lege: 135/2020 în loc de 135/2010.'],
   ['BL-0031', 'Vrea să schimbe Legea audiovizualului (nr. 504/2002), dar în text scrie „nr. 54/2002”.'],
   ['BL-0060', 'Modifică „art. 665 alin. (4)” din Codul de procedură civilă, dar din 2015 textul acela e la art. 666.'],
-  ['BL-0018', 'Modifică vechiul Cod silvic, abrogat din ianuarie 2025.'],
-  ['BL-0004', 'Adaugă la art. 68 din Codul fiscal un alin. (4^3), dar numărul acesta e deja folosit.'],
+  ['BL-0018', 'Modifică vechiul Cod silvic, abrogat în ianuarie 2025, după ce proiectul a fost depus.'],
+  ['BL-0004', 'Adaugă la art. 68 din Codul fiscal un alin. (4^3), dar numărul acesta a fost folosit între timp, în octombrie 2026.'],
   ['BL-0061', 'Adaugă un alin. (5) la art. 663 din Codul de procedură civilă, dar alin. (5) există deja.'],
   ['BL-0015', 'Modifică art. 456 alin. (2) lit. i) din Codul fiscal, abrogată în ianuarie 2026.'],
   ['BL-0009', 'Trimite la legea semnăturii electronice din 2001, abrogată în iulie 2024.'],
@@ -317,11 +320,6 @@ const FEATURED_BROKEN_SPECS = [
     note: 'Codul amenajării (adoptat în august 2026) trimite activ la Legea nr. 95/2016 privind ANANP, abrogată cu doi ani înainte prin OUG nr. 103/2024.',
   },
   {
-    id: 'F-000739',
-    natural_key: 'repealed_unit|lege-296-2023|art-lviii|oug-130-2021|art-xxviii',
-    note: 'Legea nr. 296/2023 a fost adoptată cu trimitere directă la art. XXVIII din OUG nr. 130/2021, abrogat cu 18 luni mai devreme prin OUG nr. 41/2022.',
-  },
-  {
     id: 'F-000571',
     natural_key: 'missing_unit|lege-100-2016|art-79|lege-78-2000|art-181',
     note: 'Art. 79 alin. (1) lit. c) din Legea nr. 100/2016 tipărește „art. 181 - 185 din Legea nr. 78/2000” (indice pierdut pentru art. 18^1–18^5); Legea nr. 78/2000 are doar 33 de articole.',
@@ -335,8 +333,13 @@ const FEATURED_BROKEN_SPECS = [
 
 const featuredBrokenNoteByKey = new Map(FEATURED_BROKEN_SPECS.map((s) => [s.natural_key, s.note]));
 
+// Un caz infirmat la verificare nu se publică, orice listă scrisă de mână l-ar cere (F-000773, 21 decembrie 2026: Legea
+// nr. 296/2023 doar cita titlul OUG nr. 41/2022, iar auditul spunea deja FP).
+const rejectedKeys = new Set(audit.items.filter((it) => it.verdict === 'FP').map(findingKeyOf));
+const featuredFinding = (spec) => (rejectedKeys.has(spec.natural_key) ? null : lookupFinding(spec));
+
 const featuredBroken = FEATURED_BROKEN_SPECS.flatMap((spec) => {
-  const f = lookupFinding(spec);
+  const f = featuredFinding(spec);
   if (!f) {
     dropped.push(`vitrină legislație ${spec.id} (${spec.natural_key})`);
     return [];
@@ -533,7 +536,7 @@ const toVerifiedBrokenRow = (f, verificationSource, verificationNote) => {
     if (f.blame.inserted_by_cite) row.ib = f.blame.inserted_by_cite;
     if (f.blame.inserted_on) row.io = f.blame.inserted_on;
   }
-  if (f.redirect?.redirect_act_cite) row.rd = f.redirect.redirect_act_cite;
+  if (f.redirect) row.rd = f.redirect.act_cite;
   return row;
 };
 
@@ -544,13 +547,14 @@ for (const item of audit.items) {
   const f = lookupFinding(item);
   if (!f) continue;
   const nk = findingKeyOf(f);
-  const note = featuredBrokenNoteByKey.get(nk) ?? NOTE_RO.get(nk) ?? item.note;
+  // Notele din audit sunt de lucru, în engleză: pe pagină apar doar cele scrise în română.
+  const note = featuredBrokenNoteByKey.get(nk) ?? NOTE_RO.get(nk) ?? '';
   verifiedBrokenMap.set(nk, toVerifiedBrokenRow(f, 'audit_esantion', note));
 }
 
 for (const spec of FEATURED_BROKEN_SPECS) {
   if (verifiedBrokenMap.has(spec.natural_key)) continue;
-  const f = lookupFinding(spec);
+  const f = featuredFinding(spec);
   if (!f) continue;
   verifiedBrokenMap.set(spec.natural_key, toVerifiedBrokenRow(f, 'verificat_vitrina', spec.note));
 }
@@ -564,6 +568,13 @@ const verifiedBrokenRows = [...verifiedBrokenMap.values()].sort((a, b) => {
   if (ka !== kb) return ka - kb;
   return a.sc.localeCompare(b.sc, 'ro');
 });
+
+// Ziua în care legea s-a schimbat, dacă e după depunerea proiectului (prevederea abrogată, sau numărul ocupat de o lege
+// nouă): proiectul se potrivea cu legea când a fost scris, deci e „depășit”, nu greșit.
+const overtakenOn = (b) => {
+  const changed = b.target.taken_on ?? b.blame?.effective_broken_on ?? b.blame?.broken_on ?? null;
+  return b.bill.registered && changed && changed > b.bill.registered ? changed : null;
+};
 
 // 4b. Proiecte parlamentare: STRICT cele TP verificate pe PDF care apar și azi în semnalări (aceeași cheie naturală);
 // un proiect închis, corectat sau renumerotat iese de pe pagină în loc să rămână cu o notă veche.
@@ -596,6 +607,7 @@ const verifiedBillRows = [...billAuditById.values()]
       ex: cutAtWord(b.target.existing_text ?? b.target.unit_text ?? ''),
       bb: b.blame?.broken_by_cite ?? '',
       bo: b.blame?.effective_broken_on ?? b.blame?.broken_on ?? '',
+      ...(overtakenOn(b) ? { dp: overtakenOn(b) } : {}),
       ...(BILL_HEADLINE.has(v.id) ? { hl: BILL_HEADLINE.get(v.id) } : {}),
       ...(BILL_WRONG_LAW.has(v.id) ? { wl: 1 } : {}),
       ...wrongNumberQuote(v.id, b.bill.slug, b.quote),
@@ -650,7 +662,8 @@ const verifiedConflictRows = (conflictAudit?.items ?? [])
     const rawBillBySlug = new Map((raw?.bills ?? []).map((b) => [b.slug, b]));
     const shown = conflictTextByKey.get(it.natural_key ?? conflictKeyOf(it));
     return [{
-      id: raw?.id ?? it.id,
+      // Numărul din registru, nu cel din rularea de azi: al doilea se schimbă zilnic și ar ajunge la alt caz.
+      id: it.id,
       conflict_kind: it.conflict_kind,
       // Ce s-a văzut pe PDF bate ce a dedus detectorul din textul recunoscut automat.
       divergent_texts: typeof it.divergent_texts === 'boolean' ? it.divergent_texts : Boolean(raw?.divergent_texts),
@@ -716,7 +729,8 @@ function inspectLeanPackage() {
     mechanical_theorems_count: mechanicalTheoremsCount,
     model_theorems_count: modelTheoremsCount,
     sorry_count: sorryCount,
-    compiled_ok: true,
+    // Spus de ultimul `lake build` din straja-trimiteri-daily.mjs (leanStep), nu presupus.
+    compiled_ok: leanStatus?.ok !== false,
     highlights: [
       {
         module: 'StrajaLegi.PatchAlgebra',
@@ -915,42 +929,36 @@ const formalPipeline =
       }
     : undefined;
 
-// Calculăm scorul v2 pe benchmark-ul celor 35 de cazuri auditate pe PDF
-let v2BenchTp = 0;
-let v2BenchFp = 0;
-for (const it of billAudit.items) {
-  const present = billByKey.has(billKeyOf(it));
-  if (present && it.verdict === 'TP') v2BenchTp++;
-  if (present && it.verdict !== 'TP') v2BenchFp++;
-}
-
-// Tabele transparente de audit (legislație 92 cazuri + proiecte parlamentare 35 PDF-uri)
-const auditRows = Object.entries(audit.per_bucket).map(([key, v]) => {
-  const [group, checkClass] = key.split('|');
-  return {
-    group,
-    check_class: checkClass,
-    n: v.n,
-    tp: v.tp,
-    fp: v.fp,
-    pool_size: v.pool_size,
-    precision: v.precision,
-  };
+// Cât de des greșește programul: din eșantionul tras la întâmplare și judecat rând cu rând (sample-audit.mjs scrie ce e de
+// citit, verdictele stau în audits/esantion.json). Ponderat: fiecare tip contează cât semnalările lui, nu cât eșantionul.
+const esantion = readJson(resolveAuditFile('esantion.json', OUT_DIR));
+const sampleRows = Object.entries(esantion.pools).map(([check, pool]) => {
+  const judged = esantion.items.filter((it) => it.type === check);
+  const tp = judged.filter((it) => it.verdict === 'TP').length;
+  return { check, pool_size: pool, n: judged.length, tp, precision: tp / judged.length };
 });
-
-const billAuditRows = Object.entries(billAudit.per_check).map(([check, v]) => ({
-  check,
-  pool_size: v.pool_size,
-  n: v.n,
-  tp: v.tp,
-  fp: v.fp,
-  precision: v.precision,
-}));
+const sampleTotal = (rows) => ({
+  sample_n: rows.reduce((a, r) => a + r.n, 0),
+  sample_tp: rows.reduce((a, r) => a + r.tp, 0),
+  precision: rows.reduce((a, r) => a + r.precision * r.pool_size, 0) / rows.reduce((a, r) => a + r.pool_size, 0),
+});
+const billSample = sampleRows.filter((r) => r.check.startsWith('bill_'));
+const lawSample = sampleRows.filter((r) => !r.check.startsWith('bill_'));
+const sampleOf = (check) => {
+  const r = lawSample.find((x) => x.check === check);
+  return `${r.tp}/${r.n}`;
+};
+// Actele fără istoric și trimiterile interne „inexistente” nu se publică; ultima lor verificare e din 10 decembrie 2026.
+const oldBucket = (test) => {
+  const rows = Object.entries(audit.per_bucket).filter(([k]) => test(k)).map(([, v]) => v);
+  return { sample_n: rows.reduce((a, r) => a + r.n, 0), sample_tp: rows.reduce((a, r) => a + r.tp, 0) };
+};
 
 const cfTotals = summary.groups.confirmed_in_force.totals;
 const cfBy = summary.groups.confirmed_in_force.by_check_and_classification;
 const unkTotals = summary.groups.unknown_not_repealed.totals;
 const unkBy = summary.groups.unknown_not_repealed.by_check_and_classification;
+const unkRedirected = Object.entries(unkBy).reduce((n, [k, v]) => n + (k.endsWith(':stale_redirected') ? v : 0), 0);
 const codInForce = summary.cod_inventory.byStatus.find((x) => x.status === 'in_vigoare')?.total ?? 0;
 const codUnknown = summary.cod_inventory.byStatus.find((x) => x.status === 'necunoscut')?.total ?? 0;
 const codRepealed = summary.cod_inventory.byStatus.find((x) => x.status === 'abrogat')?.total ?? 0;
@@ -1031,11 +1039,9 @@ const payload = {
       inserted_after_break: insertedBroken.length,
       enacted_after_break: enactedAfterBreak,
       amended_after_break: amendedAfterBreak,
-      noisy_internal_missing: cfBy['internal_missing_unit:broken'] ?? 0,
-      audit_precision_unweighted: 0.9,
-      audit_precision_weighted: 0.917,
-      audit_sample_n: 40,
-      audit_sample_tp: 36,
+      noisy_internal_missing: { count: cfBy['internal_missing_unit:broken'] ?? 0, ...oldBucket((k) => k === 'confirmed_in_force|internal_missing_unit:broken') },
+      // Ultimul rând din tabel (acoperite de o lege nouă) nu e printre cele numărate ca rupte.
+      ...sampleTotal(lawSample.filter((r) => r.check !== 'stale_redirected')),
       verified_public_broken: verifiedBrokenCount,
       verified_public_redirected: verifiedRedirectedCount,
     },
@@ -1043,11 +1049,9 @@ const payload = {
       acts_total: unkTotals.corpus_acts,
       acts_with_text: unkTotals.corpus_with_text,
       findings_total: summary.groups.unknown_not_repealed.findings_total,
-      broken_raw: summary.groups.unknown_not_repealed.findings_total - (unkBy['repealed_act:stale_redirected'] ?? 0),
-      stale_redirected: unkBy['repealed_act:stale_redirected'] ?? 0,
-      audit_precision_unweighted: 0.5,
-      audit_sample_n: 36,
-      audit_sample_tp: 18,
+      broken_raw: summary.groups.unknown_not_repealed.findings_total - unkRedirected,
+      stale_redirected: unkRedirected,
+      ...oldBucket((k) => k.startsWith('unknown_not_repealed|')),
     },
     cod_inventory: {
       total: codInForce + codUnknown + codRepealed,
@@ -1062,21 +1066,12 @@ const payload = {
       senat: billSummary.stats.by_chamber.senat,
       camera: billSummary.stats.by_chamber.camera,
       points_scanned: billSummary.stats.points_scanned,
-      // Semnalările de azi (se schimbă zilnic); eșantionul auditat pe PDF a fost tras din `audit_pool` (8 decembrie).
       findings_total: billSummary.findings_total,
-      audit_pool: billAudit.total_pool,
       distinct_bills: billSummary.distinct_bills_flagged,
       by_check: billSummary.stats.findings_by_check,
-      audit_sample_n: billAudit.total_audited,
-      audit_sample_tp: billAudit.unweighted.tp,
-      audit_precision_unweighted: billAudit.unweighted.precision,
-      audit_precision_weighted: billAudit.weighted.precision,
-      audit_estimated_tp: billAudit.weighted.estimated_tp,
-      audit_ocr_fps: billAudit.ocr_caused_fps,
+      ...sampleTotal(billSample),
       verified_public_count: verifiedBillRows.length,
-      v2_findings_total: billSummary.findings_total,
-      v2_benchmark_tp: v2BenchTp,
-      v2_benchmark_fp: v2BenchFp,
+      verified_overtaken: verifiedBillRows.filter((r) => r.dp).length,
     },
     ...(conflictSummary
       ? {
@@ -1094,50 +1089,15 @@ const payload = {
       acts_scanned: cycleSummary.corpus.acts_with_text,
       sub_unit_nodes: cycleSummary.corpus.sub_unit_nodes,
       edges: cycleSummary.corpus.total_unit_edges,
-      structural_findings_total: cycleSummary.findings_total,
       by_check: cycleSummary.findings_by_check,
       verified_self_refs_count: verifiedCycleRows.length,
     },
   },
   breakdown: [
-    {
-      key: 'repealed_act',
-      label: 'Trimitere la act abrogat',
-      count: cfBy['repealed_act:broken'] ?? 0,
-      precision: audit.per_bucket['confirmed_in_force|repealed_act:broken']?.precision ?? null,
-      sample: `${audit.per_bucket['confirmed_in_force|repealed_act:broken']?.tp}/${audit.per_bucket['confirmed_in_force|repealed_act:broken']?.n}`,
-    },
-    {
-      key: 'repealed_unit',
-      label: 'Trimitere externă la unitate abrogată',
-      count: cfBy['repealed_unit:broken'] ?? 0,
-      precision: audit.per_bucket['confirmed_in_force|repealed_unit:broken']?.precision ?? null,
-      sample: `${audit.per_bucket['confirmed_in_force|repealed_unit:broken']?.tp}/${audit.per_bucket['confirmed_in_force|repealed_unit:broken']?.n}`,
-    },
-    {
-      key: 'internal_repealed_unit',
-      label: 'Trimitere internă la unitate abrogată',
-      count: cfBy['internal_repealed_unit:broken'] ?? 0,
-      precision: audit.per_bucket['confirmed_in_force|internal_repealed_unit:broken']?.precision ?? null,
-      sample: `${audit.per_bucket['confirmed_in_force|internal_repealed_unit:broken']?.tp}/${audit.per_bucket['confirmed_in_force|internal_repealed_unit:broken']?.n}`,
-    },
-    {
-      key: 'missing_unit',
-      label: 'Trimitere externă la unitate inexistentă',
-      count: cfBy['missing_unit:broken'] ?? 0,
-      precision: audit.per_bucket['confirmed_in_force|missing_unit:broken']?.precision ?? null,
-      sample: `${audit.per_bucket['confirmed_in_force|missing_unit:broken']?.tp}/${audit.per_bucket['confirmed_in_force|missing_unit:broken']?.n}`,
-    },
-    {
-      key: 'stale_redirected',
-      label: 'Acoperite de clauză de redirecționare',
-      count: activeRedirected.length,
-      precision: audit.per_bucket['confirmed_in_force|repealed_act:stale_redirected']?.precision ?? null,
-      sample: `${audit.per_bucket['confirmed_in_force|repealed_act:stale_redirected']?.tp}/${audit.per_bucket['confirmed_in_force|repealed_act:stale_redirected']?.n}`,
-    },
+    ...['repealed_act', 'repealed_unit', 'internal_repealed_unit', 'missing_unit'].map((key) => ({ key, count: cfBy[`${key}:broken`] ?? 0, sample: sampleOf(key) })),
+    { key: 'stale_redirected', count: activeRedirected.length, sample: sampleOf('stale_redirected') },
   ],
-  audit_rows: auditRows,
-  bill_audit_rows: billAuditRows,
+  sample: { seed: esantion.seed, drawn_on: esantion.drawn_on, judged_by: esantion.judged_by, laws: lawSample, bills: billSample },
   featured: {
     broken: featuredBroken,
     cycles: featuredCycles,

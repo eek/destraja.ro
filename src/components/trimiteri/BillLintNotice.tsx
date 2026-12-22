@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { FileSearch } from 'lucide-react';
 import type { BillTrimiteriNotices } from '@/lib/trimiteri';
 import { panel } from '@/components/ui';
@@ -7,8 +7,8 @@ import { BillFindingCard, ConflictCard } from '@/components/trimiteri/FindingCar
 const many = (n: number, one: string, more: string) => (n === 1 ? one : `${n} ${more}`);
 
 /**
- * Pe pagina unui proiect (`/camera/[slug]` sau `/legi/[slug]`): doar greșelile de trimitere și suprapunerile cu alte
- * proiecte VERIFICATE pe PDF-ul oficial, cu linkul spre PDF deschis la pagina cu greșeala.
+ * Pe pagina unui proiect (`/camera/[slug]` sau `/legi/[slug]`): greșelile de trimitere, locurile în care o lege nouă a
+ * depășit proiectul și suprapunerile cu alte proiecte, toate VERIFICATE pe PDF-ul oficial.
  */
 export default function BillLintNotice({
   notices,
@@ -18,14 +18,22 @@ export default function BillLintNotice({
   currentPath: string;
 }) {
   const nf = notices.findings.length;
+  const no = notices.overtaken.length;
   const nc = notices.conflicts.length;
-  if (!nf && !nc) return null;
+  if (!nf && !no && !nc) return null;
+  // Greșelile întâi; „depășit” nu e o greșeală a autorilor, deci are propoziția ei.
+  const parts = [
+    nf && many(nf, 'o greșeală de trimitere', 'greșeli de trimitere'),
+    no && many(no, 'un text schimbat de o lege nouă după depunere', 'texte schimbate de legi noi după depunere'),
+    nc && many(nc, 'un text schimbat și de alt proiect', 'texte schimbate și de alte proiecte'),
+  ].filter((p): p is string => Boolean(p));
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} și ${parts[parts.length - 1]}` : `${parts[0]} în acest proiect`;
   const heading =
-    nf && nc
-      ? `${many(nf, 'O greșeală de trimitere', 'greșeli de trimitere')} și ${many(nc, 'un text schimbat și de alt proiect', 'texte schimbate și de alte proiecte')}`
-      : nf
-        ? many(nf, 'O greșeală de trimitere în acest proiect', 'greșeli de trimitere în acest proiect')
-        : many(nc, 'Alt proiect schimbă același text', 'texte pe care le schimbă și alte proiecte');
+    nf + nc === 0
+      ? 'Legea s-a schimbat după ce proiectul a fost depus'
+      : nf + no === 0
+        ? many(nc, 'Alt proiect schimbă același text', 'texte pe care le schimbă și alte proiecte')
+        : list[0].toUpperCase() + list.slice(1);
 
   return (
     <section aria-labelledby="verificare-trimiteri" className={`${panel} mt-6 p-5 sm:p-6`}>
@@ -38,8 +46,9 @@ export default function BillLintNotice({
           Cum am verificat
         </Link>
       </div>
+      {no > 0 && <p className="mt-1 text-sm leading-6 text-body">Unde legea s-a schimbat după depunere, proiectul era corect când a fost scris.</p>}
       <ul className="-mx-5 mt-3 divide-y divide-line border-t border-line sm:-mx-6">
-        {notices.findings.map((f) => (
+        {[...notices.findings, ...notices.overtaken].map((f) => (
           <li key={f.id}>
             <BillFindingCard r={f} showBill={false} />
           </li>

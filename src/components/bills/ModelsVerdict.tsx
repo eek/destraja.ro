@@ -128,7 +128,7 @@ export default function ModelsVerdict({
 }) {
   const rows = MODELS.flatMap((m) => {
     const v = council[m.key];
-    return v?.status === 'ok' ? [{ key: m.key, name: m.name, role: m.role, level: v.riskLevel ?? levelFromScore(v.riskScore), score: v.riskScore, verdict: v.verdictShort }] : [];
+    return v?.status === 'ok' ? [{ key: m.key, name: m.name, vendor: m.vendor, level: v.riskLevel ?? levelFromScore(v.riskScore), score: v.riskScore, verdict: v.verdictShort }] : [];
   });
   const spread = rows.length ? Math.max(...rows.map((r) => r.score)) - Math.min(...rows.map((r) => r.score)) : 0;
   const agree = rows.length === 1 ? 'Un singur model' : spread <= 1.5 ? 'Modelele sunt de acord' : spread <= 3 ? 'Acord parțial' : 'Modelele nu sunt de acord';
@@ -138,7 +138,7 @@ export default function ModelsVerdict({
   return (
     <section id="modele" aria-labelledby="modele-titlu" className="mt-6 scroll-mt-20 rounded-2xl border border-line bg-surface p-5 sm:p-8">
       <h2 id="modele-titlu" className="font-display text-2xl font-semibold text-ink sm:text-[1.75rem]">
-        Ce spun cele trei modele
+        {rows.length === 1 ? 'Ce spune modelul care a răspuns' : missing.length ? 'Ce spun modelele' : 'Ce spun cele trei modele'}
       </h2>
       {rows.length > 0 && (
         <p className="mt-1.5 max-w-[60ch] text-[15px] leading-relaxed text-body sm:text-base">
@@ -184,7 +184,7 @@ export default function ModelsVerdict({
                 {fmt(r.score)} din 10
               </p>
             </div>
-            <p className="mt-0.5 text-xs text-muted">{r.role}</p>
+            <p className="mt-0.5 text-xs text-muted">{r.vendor}</p>
             <p className="mt-2.5 text-sm leading-6 text-body">{slug ? <Cited slug={slug} text={r.verdict} /> : <Linked text={r.verdict} />}</p>
           </li>
         ))}

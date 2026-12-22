@@ -7,7 +7,7 @@
 // proiectului care modifică acel act, sau proiectul modifică un singur act și textul nu a pomenit între timp alt act
 // (Constituția, o directivă, altă lege). Orice altceva rămâne text simplu.
 
-import { type CiteFile, type CiteForm, idPart, supNorm } from './citari-text';
+import { type CiteFile, type CiteForm, LETTER, idPart, supNorm } from './citari-text';
 
 const SUPC = String.raw`(?:\s*\^\s*\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)`;
 const LSEP = String.raw`\s*(?:,|și|şi|sau|ori|respectiv)\s*`;
@@ -26,7 +26,7 @@ const LIT_KW = /\s*,?\s*lit(?:er(?:elor|ele|ei|a))?\.?\s*/iuy;
 const PCT_KW = /\s*,?\s*(?:pct\.?|punct(?:ului|ul|elor|ele))\s*/iuy;
 const PAR = new RegExp(String.raw`\(\s*(\d{1,3}${SUPC}?)\s*\)`, 'uy');
 const PAR_BARE = new RegExp(String.raw`(\d{1,3}${SUPC}?)(?![\d/%]|[.,]\d)`, 'uy');
-const LET = new RegExp(String.raw`([a-z]${SUPC}?)\)`, 'uy');
+const LET = new RegExp(String.raw`(${LETTER}${SUPC}?)\)`, 'uy');
 const PT = new RegExp(String.raw`(\d{1,3}${SUPC}?)(?![\d/%]|[.,]\d)`, 'uy');
 const SEP = new RegExp(`(${LSEP}|${RANGE})`, 'uy');
 // Un număr gol după listă e alt articol („art. 47, 52 și 54”) doar dacă nu e o sumă, o durată sau un an.
@@ -59,6 +59,9 @@ export interface RawRef {
   paths: string[][];
 }
 
+/** Locul unei litere în enumerare: ă, â, î, ș, ț vin după litera lor de bază. */
+const letterCode = (l: string) => l.normalize('NFD').charCodeAt(0) + (/[a-z]/.test(l) ? 0 : 0.5);
+
 /** O listă „(3) și (4)”, „f)-i)”, „1, 2 și 3”; intervalele se desfac. */
 function list(s: string, at: number, item: RegExp, first: RegExp = item): { values: string[]; end: number } | null {
   const m = sticky(first, s, at);
@@ -73,11 +76,13 @@ function list(s: string, at: number, item: RegExp, first: RegExp = item): { valu
     const v = supNorm(n[1]);
     if (/[-–]/.test(sep[1])) {
       const from = values[values.length - 1];
-      const a = /^\d+$/.test(from) ? Number(from) : from.length === 1 ? from.charCodeAt(0) : NaN;
-      const b = /^\d+$/.test(v) ? Number(v) : v.length === 1 ? v.charCodeAt(0) : NaN;
+      const a = /^\d+$/.test(from) ? Number(from) : from.length === 1 ? letterCode(from) : NaN;
+      const b = /^\d+$/.test(v) ? Number(v) : v.length === 1 ? letterCode(v) : NaN;
       if (!Number.isFinite(a) || !Number.isFinite(b) || b <= a || b - a > 30) break;
       const letters = !/^\d+$/.test(from);
-      for (let x = a + 1; x <= b; x++) values.push(letters ? String.fromCharCode(x) : String(x));
+      for (let x = Math.floor(a) + 1; x <= b; x++) values.push(letters ? String.fromCharCode(x) : String(x));
+      // „p)–ț)”: capătul cu diacritice se adaugă ca atare, după t).
+      if (!Number.isInteger(b)) values.push(v);
     } else values.push(v);
     end = n.index + n[0].length;
   }
@@ -129,7 +134,7 @@ function subChain(s: string, at: number): { groups: Group[]; end: number } {
 }
 
 // Unitățile scrise înaintea articolului: „litera c) a alineatului (1) al articolului 47”, „alin. (3) din art. 54”.
-const PRE_LIT = String.raw`lit(?:er(?:elor|ele|ei|a))?\.?\s*([a-z]${SUPC}?\)(?:(?:${LSEP}|${RANGE})[a-z]${SUPC}?\))*)`;
+const PRE_LIT = String.raw`lit(?:er(?:elor|ele|ei|a))?\.?\s*(${LETTER}${SUPC}?\)(?:(?:${LSEP}|${RANGE})${LETTER}${SUPC}?\))*)`;
 const PRE_ALIN = String.raw`alin(?:eat(?:ului|ul|elor|ele)?)?\.?\s*(\(\s*\d{1,3}${SUPC}?\s*\)(?:(?:${LSEP}|${RANGE})\(\s*\d{1,3}${SUPC}?\s*\))*)`;
 const PRE_PCT = String.raw`(?:pct\.?|punct(?:ului|ul|elor|ele))\s*(\d{1,3}${SUPC}?(?:${LSEP}\d{1,3}${SUPC}?)*)`;
 const LINKW = String.raw`(?:al|a|ale|din|de\s+la)`;

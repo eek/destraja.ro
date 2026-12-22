@@ -1,0 +1,131 @@
+{
+  "slug": "plx-28-2025",
+  "billId": "PL-x 28/2025",
+  "updatedAt": "2026-12-18T08:32:45.835Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L553FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Câinii fără stăpân sănătoși nu mai pot fi eutanasiați. Adăposturile îi țin până la adopție, fără limită de timp",
+      "summaryTlDr": "Proiectul interzice eutanasierea câinilor sănătoși și obligă primăriile să-i țină în adăpost pe termen nelimitat, până la adopție sau revendicare. Nu aduce niciun ban, nicio obligație de sterilizare și nicio regulă pentru adăposturile pline. Factura ajunge la bugetele locale, iar riscul ajunge la oamenii de pe stradă, dacă primăriile nu mai pot captura câini.",
+      "scores": {
+        "agy": 5,
+        "claude": 5,
+        "codex": null
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/20/8/se799.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Câinii sănătoși rămân în adăpost până la revendicare sau adopție",
+      "summaryTlDr": "Primăriile vor trebui să întrețină câinii sănătoși până la revendicare sau adopție, ceea ce poate crește cheltuielile locale și presiunea asupra adăposturilor. Interdicția eutanasierii lor are un scop legitim de protecție a animalelor, dar proiectul lasă necorelate regulile adopției și nu stabilește măsuri pentru capacitatea suplimentară necesară.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițiatorului, fără nicio schimbare de fond",
+      "summary": "Textul articolelor a rămas același. Senatul l-a adoptat tacit, în forma inițială. Diferențele sunt doar de formă: antetul, formula de adoptare și o literă citită greșit. Riscurile au rămas aceleași: costuri nelimitate pentru primării și reguli necorelate pentru adopție.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Primăriile întrețin câinii nelimitat, fără estimare de cost sau extindere a adăposturilor",
+            "major": true,
+            "article": "art. I pct. 1 (art. 4 alin. 1)"
+          },
+          {
+            "text": "Câinii sănătoși neadoptați nu mai pot fi eutanasiați, deci adăposturile se pot umple",
+            "major": true,
+            "article": "art. I pct. 2, pct. 3"
+          },
+          {
+            "text": "Nicio regulă pentru câinii agresivi sau care au mușcat oameni",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Adopția rămâne limitată la 14 zile lucrătoare, deși cazarea devine nelimitată",
+            "major": false,
+            "article": "art. 7 alin. (1) lit. b)"
+          },
+          {
+            "text": "Sterilizarea promisă în expunerea de motive nu apare ca obligație în text",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Prezența ONG la examen devine obligatorie, fără reguli pentru absență sau urgențe",
+            "major": false,
+            "article": "art. I pct. 2 (art. 5 alin. 1)"
+          },
+          {
+            "text": "Nu e clar regimul câinilor grav răniți care nu sunt bolnavi incurabil",
+            "major": false,
+            "article": "art. I pct. 2 (art. 5 alin. 3)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Eutanasia câinilor sănătoși este interzisă expres",
+            "major": true,
+            "article": "art. I pct. 2 (art. 5 alin. 2)"
+          },
+          {
+            "text": "Eutanasia este permisă doar pentru câini bolnavi incurabil, după examen veterinar",
+            "major": true,
+            "article": "art. I pct. 2 (art. 5 alin. 1)"
+          },
+          {
+            "text": "Populația trebuie informată despre adăpost, vizite, adopție și revendicare",
+            "major": false,
+            "article": "art. I pct. 1 (art. 4 alin. 1)"
+          },
+          {
+            "text": "ONG-urile pentru protecția animalelor asistă la examenul medical dinaintea eutanasiei",
+            "major": false,
+            "article": "art. I pct. 2 (art. 5 alin. 1)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 7,
+        "removed": 5,
+        "same": 0.67
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "c9e56e7936dd2597",
+        "b": "edb42b9b9a5b5e49",
+        "findings": "e44aa86eae08c44d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-18T08:32:45.834Z"
+    }
+  ]
+}

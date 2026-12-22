@@ -1,0 +1,176 @@
+{
+  "slug": "plx-25-2025",
+  "billId": "PL-x 25/2025",
+  "updatedAt": "2026-12-18T08:27:57.354Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L528FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5.5,
+      "riskLevel": "yellow",
+      "plainTitle": "Reguli noi pentru molozul și deșeurile din construcții și demolări",
+      "summaryTlDr": "Scopul e util: mai puțin moloz aruncat la marginea drumului și mai mult reciclat. Textul are însă erori de trimitere care îl fac greu de aplicat. Pune pe constructorii mici și pe transportatori costuri disproporționate, de exemplu cântar și GPS pe fiecare vehicul. Impune primăriilor și consiliilor județene obligații și scutiri de taxe fără nicio sursă de finanțare.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": null
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/20/5/se795.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Reguli pentru moloz și reciclare, cu cheltuieli și amenzi neclare",
+      "summaryTlDr": "Proprietarii care demolează și firmele care transportă deșeuri vor suporta costuri suplimentare pentru audituri și echipamente, fără suficiente reguli de aplicare și tranziție. Scopul ecologic este util, dar forma Senatului are un mecanism de sancționare defectuos și obligații financiare insuficient fundamentate.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Proiectul a trecut tacit de Senat în forma inițiatorului, fără nicio modificare de fond",
+      "summary": "Textul adoptat de Senat are aceleași reguli ca forma inițiatorului. Diferențele sunt doar de redactare, diacritice, erori de scanare și formula de adoptare tacită. Problemele rămân: transport cu GPS obligatoriu, audit la orice demolare, amenzi pentru obligații vagi și costuri nefinanțate.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Transportul molozului este permis exclusiv cu vehicule GPS, cântar și identificare electronică",
+            "major": true,
+            "article": "art. 11 alin. (6)"
+          },
+          {
+            "text": "Cerința vehiculelor dedicate contrazice anexa care admite autoturismul personal",
+            "major": true,
+            "article": "art. 11 alin. (6), Anexa nr. 2"
+          },
+          {
+            "text": "Orice demolare cere un audit plătit, fără prag sau excepții pentru construcții mici",
+            "major": true,
+            "article": "art. 13 alin. (1)"
+          },
+          {
+            "text": "Acreditarea experților de audit nu are criterii, procedură sau termene; autorizațiile se pot bloca",
+            "major": true,
+            "article": "art. 13 alin. (3)"
+          },
+          {
+            "text": "Amenzi de până la 10.000 lei pentru obligații vagi, ca reducerea deșeurilor",
+            "major": true,
+            "article": "art. 16 alin. (1) lit. a)"
+          },
+          {
+            "text": "Unele fapte sunt declarate contravenții fără să aibă o amendă stabilită",
+            "major": true,
+            "article": "art. 16 alin. (1) lit. d)"
+          },
+          {
+            "text": "Se sancționează lipsa centrului județean fără un responsabil clar identificat",
+            "major": true,
+            "article": "art. 16 alin. (1) lit. c)"
+          },
+          {
+            "text": "Constatarea contravențiilor trimite la un art. 12 alin. (1) inexistent",
+            "major": true,
+            "article": "art. 17 alin. (1)"
+          },
+          {
+            "text": "Sancțiuni pentru obiective din anexă, deși anexa nu conține ținte numerice",
+            "major": true,
+            "article": "art. 17 alin. (2)"
+          },
+          {
+            "text": "Puncte de colectare, gratuitate și curățarea molozului vechi, fără sursă de finanțare",
+            "major": true,
+            "article": "art. 10"
+          },
+          {
+            "text": "Termenul de 12 luni nu acoperă clar cerințele GPS și de cântărire",
+            "major": false,
+            "article": "art. 11 alin. (7)"
+          },
+          {
+            "text": "Cerința de rază maximă de 35 km de la locul generării este ambiguă",
+            "major": false,
+            "article": "art. 10 alin. (1) lit. c)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Cetățenii predau gratuit până la 10 metri cubi de moloz pe lună",
+            "major": true,
+            "article": "art. 10 alin. (2) lit. b)"
+          },
+          {
+            "text": "Scutire de impozite locale minimum 3 ani pentru clădiri cu 30% materiale reciclate",
+            "major": true,
+            "article": "art. 10 alin. (4)"
+          },
+          {
+            "text": "Planul de gestionare este obligatoriu doar pentru lucrări cu peste 15 metri cubi de deșeuri",
+            "major": true,
+            "article": "art. 14 alin. (1)"
+          },
+          {
+            "text": "Se interzice depozitarea finală a deșeurilor care pot fi reutilizate sau reciclate",
+            "major": true,
+            "article": "art. 8"
+          },
+          {
+            "text": "Deșeurile cu azbest se colectează separat, cu echipament special de protecție",
+            "major": true,
+            "article": "art. 11 alin. (3)"
+          },
+          {
+            "text": "Este interzisă abandonarea molozului pe domeniul public sau pe alte terenuri",
+            "major": true,
+            "article": "art. 9 lit. b)"
+          },
+          {
+            "text": "Ghidul european de audit urmează să fie aprobat prin ordin în 180 de zile",
+            "major": false,
+            "article": "art. 13 alin. (7)"
+          },
+          {
+            "text": "Contravențiilor li se aplică regimul general din Ordonanța Guvernului nr. 2/2001",
+            "major": false,
+            "article": "art. 16 alin. (2)"
+          }
+        ],
+        "partial": true
+      },
+      "diff": {
+        "added": 39,
+        "removed": 35,
+        "same": 0.79
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "76a10f18bcdc20f8",
+        "b": "1133295dbdc20803",
+        "findings": "9b5faeeeda60b4da",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-18T08:27:57.354Z"
+    }
+  ]
+}

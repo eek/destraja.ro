@@ -1,35 +1,9 @@
-# PARLAMENTUL ROMÂNIEI
-
-Camera Deputaților
-
-Senat
-
 ## LEGE
 
-pentru modificarea unor dispoziții din Legea nr. 161/2003 privind unele măsuri pentru asigurarea transparenței în exercitarea demnităților publice, a funcțiilor publice și în mediul de afaceri, prevenirea și sancționarea corupției
+# privind reglementarea datoriei publice aferente împrumutului acordat de Guvernul SUA, prin Departamentul Agriculturii și Commodity Credit Corporation (CCC), în baza programului CCC - Legea publică nr. 480/1992, pentru cumpărarea de bumbac fibră din SUA
 
-Parlamentul României adoptă prezenta lege
+Parlamentul României adoptă prezenta lege.
 
-Art.I.- Legea nr.161/2003 privind unele măsuri pentru asigurarea transparente în exercitarea demnităților publice, a funcțiilor publice și în mediul de afaceri, prevenirea și sancționarea corupției, publicată în Monitorul Oficial al României, Partea I, nr.279 din 21 aprilie 2003, cu modificările și completările ulterioare, se modifică după cum urmează:
+Art. 1. - Datoria publică aferentă împrumutului acordat de Guvernul SUA, prin Departamentul Agriculturii și Commodity Credit Corporation (CCC), în baza programului CCC - Legea publică nr. 480/1992, pentru cumpărarea de bumbac fibră din SUA, în cuantum de 6.793.115,54 USD înregistrată la data de 30.06.2025, reprezentând rate de capital 4.890.152,09 USD, dobânzi 821.066,45 USD și penalități de întârziere 1.081.897,00 USD, se rambursează din fondurile aprobate în condițiile legii cu această destinație în bugetul Ministerului Economiei, Digitalizării, Antreprenoriatului și Turismului în anul 2026, de la o poziție bugetară distinctă.
 
-1\. La articolul 88 alineatul (1), literele i) – k) se abrogă.
-
-2\. Articolul 93¹ se abrogă.
-
-3\. La articolul 94, alineatul (2⁴) va avea următorul cuprins: „(2⁴) Prevederile alin. (2) lit.a), c) și d) se aplică și în situația în care raportul de serviciu al funcționarului public este suspendat conform legii.”
-
-Art.II.- Situațiile intervenite în perioada cuprinsă între data intrării în vigoare a Legii nr. 180/2026 pentru modificarea și completarea unor acte normative în domeniul integrității și data intrării în vigoare a prezentei legi, care, potrivit art.88 alin.(1) lit.i)-k) și art.94 alin.(2) lit.e) din Legea nr.161/2003 privind unele măsuri pentru asigurarea transparente în exercitarea demnităților publice, a funcțiilor publice și în mediul de afaceri, prevenirea și sancționarea corupției, cu modificările și completările ulterioare, astfel cum a fost modificată și completată prin Legea nr.180/2026, ar fi fost de natură să genereze o stare de incompatibilitate sau un conflict de interese, după caz, nu constituie incompatibilități sau conflicte de interese și nu atrag răspunderea juridică aferentă acestora.
-
-Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art.75 și ale art.76 alin.(2) din Constituția României, republicată.
-
-## PREȘEDINTELE
-
-CAMEREI DEPUTAȚILOR
-
-PREȘEDINTELE
-
-SENATULUI
-
-SORIN-MIHAI GRINDEANU
-
-MIRCEA ABRUDEAN
+Art. 2. – Fondurile prevăzute în bugetul Ministerului Economiei, Digitalizării, Antreprenoriatului și Turismului includ penalitățile de întârziere datorate până la data plății effective, în raport de dobânda zilnică de întârziere comunicată de Departamentul Agriculturii al SUA, precum și alte costuri asociate de transfer bancar.

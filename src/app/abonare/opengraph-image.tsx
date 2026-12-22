@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { Frame, Glyph, OG, OG_SIZE, logoSrc, ogFonts, type Level } from '@/og/og';
 
 export const dynamic = 'force-static';
-export const alt = 'Alerte pe e-mail de la destrajă.ro: un e-mail dimineața, doar când apare ceva nou, pe nivelul de risc ales';
+export const alt = 'Alerte pe e-mail de la destrajă.ro: un e-mail doar când apare ceva nou la Senat, pe nivelul de risc ales';
 export const size = OG_SIZE;
 export const contentType = 'image/png';
 
@@ -22,7 +22,7 @@ export default async function Image() {
           <div style={{ display: 'flex', flexDirection: 'column', width: 520 }}>
             <span style={{ fontFamily: 'Serif', fontSize: 58, lineHeight: 1.05, color: OG.ink, fontWeight: 600, letterSpacing: -1.2 }}>Nu vrei să verifici în fiecare zi? Îți scriem noi.</span>
             <span style={{ fontSize: 23, lineHeight: 1.45, color: OG.body, marginTop: 20 }}>
-              Un e-mail dimineața, doar când un proiect nou intră în consultare.
+              Un e-mail doar când un proiect nou intră în consultare la Senat.
             </span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, gap: 12, padding: 26, borderRadius: 22, background: OG.brand }}>

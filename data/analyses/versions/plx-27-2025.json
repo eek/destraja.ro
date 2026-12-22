@@ -1,0 +1,141 @@
+{
+  "slug": "plx-27-2025",
+  "billId": "PL-x 27/2025",
+  "updatedAt": "2026-12-18T08:31:02.518Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L547FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Cine pierde un proces cu o firmă sau cu statul va plăti și munca juriștilor angajați ai acestora",
+      "summaryTlDr": "Cine pierde un proces cu o instituție publică (ANAF, primărie, casă de sănătate) sau cu o firmă reprezentată de consilier juridic va putea fi obligat să plătească și costul acestui reprezentant. Ideea are o logică de echitate, dar textul e redactat larg și vag: include „reprezentanții legali” și „mandatarii”, nu dă nicio metodă de calcul și nu extinde explicit puterea judecătorului de a reduce sumele.",
+      "scores": {
+        "agy": 7,
+        "claude": 5,
+        "codex": null
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/20/7/se797.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Costurile cu juriștii angajați ar putea fi cerute celui care pierde procesul",
+      "summaryTlDr": "Cetățenii și firmele care pierd procese ar putea plăti și costurile cu juriștii angajați sau reprezentanții legali ai adversarului. Recuperarea cheltuielilor reale este justificabilă, dar proiectul nu delimitează salariile obișnuite de costurile procesului și nu extinde explicit mecanismul de reducere a sumelor disproporționate.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițială; textul despre cheltuieli de judecată rămâne neschimbat",
+      "summary": "Senatul nu a schimbat nimic de fond: proiectul a fost considerat adoptat tacit, în forma inițială. Cine pierde un proces poate plăti în continuare și costul consilierului juridic al celeilalte părți, iar sporul pentru consilieri rămâne la fel de vag.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Cine pierde contra statului poate plăti și consilierul juridic al instituției",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Lista se extinde la reprezentanți legali și mandatari, peste scopul declarat",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Judecătorul nu primește expres puterea de a reduce noile costuri disproporționate",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Nu se spune cum se calculează munca salariatului pentru un anumit dosar",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Onorariile avocaților nu mai sunt menționate expres, ceea ce creează ambiguitate",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Nu se previne recuperarea aceluiași salariu în mai multe procese",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Sporul consilierului e doar posibil, fără procent, bază de calcul sau legătură cu dosarul",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "La instituțiile publice sporul poate intra în conflict cu Legea 153/2017",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Consilierii numiți în funcție, fără contract de muncă, nu au un drept clar",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Lipsesc fișa financiară și sursa de finanțare pentru spor",
+            "major": false,
+            "article": "art. 2"
+          }
+        ],
+        "good": [
+          {
+            "text": "Partea care câștigă își poate recupera și costul consilierului juridic propriu",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Instanța verifică în continuare dovada și caracterul necesar al cheltuielilor",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Sporul nu este automat, ci se negociază prin contractul de muncă",
+            "major": false,
+            "article": "art. 2"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 5,
+        "same": 0.6
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "485dd46b9a1a5193",
+        "b": "559bfa832462e666",
+        "findings": "f052296b6baf5586",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-18T08:31:02.518Z"
+    }
+  ]
+}

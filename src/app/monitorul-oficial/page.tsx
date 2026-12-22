@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { getMoLaws, getMoPre1990, getMoStats, type MoCategory, type MoStats } from '@/lib/mo';
+import { getCdepIndex } from '@/lib/cdep';
 import { countWord, formatDateRo } from '@/lib/format';
 import { Container, linkCls, panel } from '@/components/ui';
 import Wall from '@/components/mo/Wall';
@@ -50,14 +51,14 @@ const PANEL_TITLE: Record<MoCategory, string> = {
   altele: 'Alte acte',
 };
 const CATS: MoCategory[] = ['ordin', 'decret', 'decizie', 'hg', 'altele', 'lege', 'oug', 'og', 'ord'];
-/** Partea legilor cu titlu în index de la care calculăm procentul celor despre ordonanțe (titlurile vin din listele pe zile). */
-const TITLED_MIN = 0.8;
 /** Partea minimă din seria ordonanțelor de urgență a anului găsită în index ca s-o arătăm (sub ea, indexul le
- * amestecă cu cele simple sub „ordonanță” și bara ar spune prea puțin). */
+ * amestecă cu cele simple sub „ordonanță” și bara ar spune prea puțin). Într-un an incomplet nici numărul cel mai mare
+ * nu spune nimic: 1993 are o singură ordonanță de urgență în index, nr. 1. */
 const OUG_MIN = 0.75;
 const ougShownFor = (stats: MoStats, y: number) => {
+  const c = stats.coverage.find((x) => x.year === y)!;
   const s = stats.ougNumbering.find((x) => x.year === y);
-  return stats.mode !== 'tabel' || (!!s && s.found / s.maxNumber >= OUG_MIN);
+  return (c.complete || c.inProgress) && !!s && s.found / s.maxNumber >= OUG_MIN;
 };
 
 const pct = (a: number, b: number) => (b ? (a / b) * 100 : 0);
@@ -79,7 +80,8 @@ const de = (n: number, many: string, one = many) => countWord(n, one, many).repl
 
 /** Titlul secțiunii despre ordonanțe, după procent (nu „aproape jumătate” fix: cifra se reface zilnic). */
 function ordinanceHeadline(p: number) {
-  if (p >= 50) return 'Mai mult de jumătate din legi sunt despre ordonanțele Guvernului';
+  if (Math.round(p) > 50) return 'Mai mult de jumătate din legi sunt despre ordonanțele Guvernului';
+  if (Math.round(p) === 50) return 'Jumătate din legi sunt despre ordonanțele Guvernului';
   if (p >= 45) return 'Aproape jumătate din legi sunt despre ordonanțele Guvernului';
   if (p >= 30) return `${ro(p)}% din legi sunt despre ordonanțele Guvernului`;
   return 'Legile despre ordonanțele Guvernului';
@@ -100,17 +102,8 @@ function dayDriver(title: string | null, count: number): string | null {
 }
 
 function yearStates(stats: MoStats): Record<number, YearState> {
-  const out: Record<number, YearState> = {};
-  if (stats.mode === 'tabel') {
-    // Tabelul întreg: fiecare an are acte; „parțial” înseamnă sub pragurile din metodă (legi, hotărâri, date).
-    for (const c of stats.coverage) out[c.year] = c.complete ? 'complet' : c.inProgress ? 'in-curs' : (c.acts ?? 0) > 0 ? 'partial' : 'necitit';
-    return out;
-  }
-  for (const c of stats.coverage) {
-    // Un an cu câteva zile citite (2015 avea una) nu e „parțial” în grafice: o bară din câteva zile ar părea un an slab.
-    out[c.year] = c.complete ? 'complet' : c.inProgress && c.refused + c.missing === 0 ? 'in-curs' : c.ok + c.partial >= 30 ? 'partial' : 'necitit';
-  }
-  return out;
+  // „Parțial”: sub pragurile din metodă (legi, hotărâri, date).
+  return Object.fromEntries(stats.coverage.map((c) => [c.year, c.complete ? 'complet' : c.inProgress ? 'in-curs' : 'partial']));
 }
 
 export default async function MonitorulOficialPage() {
@@ -121,7 +114,6 @@ export default async function MonitorulOficialPage() {
   const states = yearStates(stats);
   const years = stats.coverage.map((c) => c.year);
   const complete = years.filter((y) => states[y] === 'complet');
-  const unread = years.filter((y) => states[y] === 'necitit');
   const partial = years.filter((y) => states[y] === 'partial');
   const current = years.at(-1)!;
   const recent = complete.slice(-3);
@@ -142,15 +134,8 @@ export default async function MonitorulOficialPage() {
   const biggest = floors.reduce((a, b) => (b.share > a.share ? b : a));
   biggest.cells += 100 - sum(floors.map((f) => f.cells));
   const lawShare = shares.find((s) => s.key === 'lege')!.share;
-  // Procentul legilor despre ordonanțe: din titluri, deci doar pe legile cu titlu și doar în anii în care cel puțin 80%
-  // din legi au titlu în index.
-  const titledOf = (l: MoStats['laws'][number]) => l.titled ?? l.laws;
-  const titledOk = (l: MoStats['laws'][number]) => l.laws > 0 && titledOf(l) / l.laws >= TITLED_MIN;
-  const lawRows = stats.laws.filter((l) => complete.includes(l.year) && titledOk(l));
-  const ordYears = lawRows.map((l) => l.year);
-  const ordShare = pct(sum(lawRows.map((l) => l.approveOrdinance)), sum(lawRows.map(titledOf)));
-  const table = stats.mode === 'tabel';
-  const info = stats.table;
+  const lawRows = stats.laws.filter((l) => complete.includes(l.year));
+  const ordShare = pct(sum(lawRows.map((l) => l.approveOrdinance)), sum(lawRows.map((l) => l.laws)));
   const lawRecent = stats.laws.filter((l) => recent.includes(l.year));
   const rule3 = pct(sum(lawRecent.map((l) => l.inForce3)), sum(lawRecent.map((l) => l.laws)));
   // Înainte de revizuirea Constituției (octombrie 2003), legile intrau în vigoare la publicare.
@@ -178,12 +163,14 @@ export default async function MonitorulOficialPage() {
     if (!prev || (prev.chamber !== 'camera' && l.chamber === 'camera')) byLaw.set(l.law, { slug, ...l });
   }
   const tracked = [...byLaw.values()];
+  // Un proiect venit de la Senat are pagina acolo, nu la Cameră.
+  const senatePage = new Map((await getCdepIndex())?.proiecte.flatMap((r) => (r.senat ? [[r.slug, r.senat] as const] : [])));
   const dd = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
   const voteItems = tracked
     .filter((t) => t.finalVoteOn)
     .map((t) => ({
       days: dd(t.finalVoteOn!, t.mo.date),
-      href: t.chamber === 'camera' ? `/camera/${t.slug}` : `/legi/${t.slug}`,
+      href: t.chamber === 'camera' && !senatePage.has(t.slug) ? `/camera/${t.slug}` : `/legi/${senatePage.get(t.slug) ?? t.slug}`,
       label: `Legea nr. ${t.law}: ${dd(t.finalVoteOn!, t.mo.date)} zile de la votul final la publicare`,
     }))
     .filter((v) => v.days >= 0);
@@ -199,10 +186,8 @@ export default async function MonitorulOficialPage() {
   const inForceStates: Record<number, YearState> = Object.fromEntries(
     years.map((y) => [y, states[y] === 'complet' && states[y - 1] !== 'complet' ? 'partial' : states[y]]),
   );
-  const coveredDays = sum(stats.coverage.map((c) => c.ok + c.partial));
-  const allDays = sum(stats.coverage.map((c) => c.days));
-  const datedActs = sum(stats.coverage.map((c) => c.acts ?? 0));
-  const undatedActs = sum(stats.coverage.map((c) => c.undated ?? 0));
+  const datedActs = sum(stats.coverage.map((c) => c.acts));
+  const undatedActs = sum(stats.coverage.map((c) => c.undated));
   // Ordonanțele de urgență se pot arăta doar în anii în care indexul le deosebește de cele simple.
   const ougStates: Record<number, YearState> = Object.fromEntries(years.map((y) => [y, ougShownFor(stats, y) ? states[y] : 'necitit']));
 
@@ -231,7 +216,7 @@ export default async function MonitorulOficialPage() {
                 {i < ACT_EXAMPLES.length - 2 ? ', ' : i === ACT_EXAMPLES.length - 2 ? ' sau ' : '. '}
               </Fragment>
             ))}
-            Circa 258.000 de acte, după Portalul Legislativ al Ministerului Justiției; textul oficial rămâne cel din Monitorul Oficial.{' '}
+            Circa {ro(Math.round(stats.library.acts / 1000) * 1000)} de acte, după Portalul Legislativ al Ministerului Justiției; textul oficial rămâne cel din Monitorul Oficial.{' '}
             <a href="/acte" className="font-medium text-link underline decoration-1 underline-offset-4 hover:decoration-2">
               Toate actele, codurile și cele publicate recent
             </a>
@@ -253,24 +238,15 @@ export default async function MonitorulOficialPage() {
             Legislativ și arătăm deschis unde indexul e incomplet.
           </p>
           <Coverage stats={stats} states={states} />
-          {table ? (
-            <p className="mt-3 max-w-[72ch] text-sm leading-6 text-muted">
-              {ro(datedActs)} de acte cu data Monitorului, din {years[0]} până pe {toText}, și încă {ro(undatedActs)} doar cu anul.{' '}
-              {partial.length > 0 && (
-                <>
-                  Incomplete în index: {spans(partial)}, unde lipsesc mai mult de 5% din numerele de lege sau peste 10% din hotărârile Guvernului.{' '}
-                </>
-              )}
-              {current} e în curs, iar ultimele săptămâni se mai completează în index.
-            </p>
-          ) : (
-            <p className="mt-3 max-w-[72ch] text-sm leading-6 text-muted">
-              Am citit {ro(coveredDays)} din {ro(allDays)} de zile, până pe {toText}.{' '}
-              {unread.length > 0 && <>Anii {spans(unread)} nu sunt citiți încă din portal; pagina se reface pe măsură ce apar. </>}
-              {partial.length > 0 && <>{partial.length === 1 ? 'Anul' : 'Anii'} {spans(partial)}: doar o parte din zile. </>}
-              {current} e în curs, iar ultimele săptămâni se mai completează în index.
-            </p>
-          )}
+          <p className="mt-3 max-w-[72ch] text-sm leading-6 text-muted">
+            {ro(datedActs)} de acte cu data Monitorului, din {years[0]} până pe {toText}, și încă {ro(undatedActs)} doar cu anul.{' '}
+            {partial.length > 0 && (
+              <>
+                Incomplete în index: {spans(partial)}, unde lipsesc mai mult de 5% din numerele de lege sau peste 10% din hotărârile Guvernului.{' '}
+              </>
+            )}
+            {current} e în curs, iar ultimele săptămâni se mai completează în index.
+          </p>
         </Container>
       </section>
 
@@ -285,7 +261,7 @@ export default async function MonitorulOficialPage() {
           <Fact
             value={`${ro(ordShare)}%`}
             text="dintre legi aprobă sau resping o ordonanță"
-            note={`Legile cu titlu în index, în ${spans(ordYears)}: anii compleți în care titlurile acoperă cel puțin 80% din legi.`}
+            note={`În anii compleți, ${spans(complete)}, după titlul legii.`}
           />
         </Container>
       </section>
@@ -299,8 +275,8 @@ export default async function MonitorulOficialPage() {
           <div className="mt-8">
             <Wall stats={stats} peaks={wallPeaks} />
           </div>
-          <Legend table={table} />
-          <MonthTable stats={stats} states={states} />
+          <Legend />
+          <MonthTable stats={stats} />
           {pre1990 && pre1990.totals.acts > 0 && (
             <Link
               href="/monitorul-oficial/inainte-de-1990"
@@ -352,7 +328,7 @@ export default async function MonitorulOficialPage() {
         <Container className="py-14 sm:py-20">
           <SectionHead id="ordonante" title={ordinanceHeadline(ordShare)}>
             Guvernul poate legifera prin ordonanțe, care intră în vigoare înainte ca Parlamentul să le voteze; Parlamentul le aprobă sau le respinge apoi
-            prin lege. În anii cu titlurile legilor în index ({spans(ordYears)}), {ro(ordShare)}% dintre legile publicate au exact acest rol.
+            prin lege. În anii compleți ({spans(complete)}), {ro(ordShare)}% dintre legile publicate au exact acest rol.
           </SectionHead>
           <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <figure className={`${panel} p-5 sm:p-6`}>
@@ -363,9 +339,7 @@ export default async function MonitorulOficialPage() {
                   respinge o ordonanță
                 </Swatch>
                 <Swatch fill="var(--mo-other)">alte legi</Swatch>
-                {table && <Swatch hatch="unread">fără titlu în index</Swatch>}
                 <Swatch outline>an incomplet</Swatch>
-                {!table && <Swatch hatch="unread">necitit încă</Swatch>}
               </div>
               <div className="mt-5">
                 <YearColumns
@@ -381,19 +355,20 @@ export default async function MonitorulOficialPage() {
                       segments: [
                         { value: l.approveOrdinance - l.rejectOrdinance, fill: 'var(--mo-5)' },
                         { value: l.rejectOrdinance, fill: 'var(--mo-5)', hatch: true },
-                        { value: titledOf(l) - l.approveOrdinance, fill: 'var(--mo-other)' },
-                        { value: l.laws - titledOf(l), fill: 'var(--mo-0)', hatch: true },
+                        { value: l.laws - l.approveOrdinance, fill: 'var(--mo-other)' },
                       ],
                     };
                   })}
-                  valueLabels={ordYears
-                    .filter((y) => y === ordYears[0] || y === ordYears.at(-1) || pct(lawsByYear.get(y)!.approveOrdinance, titledOf(lawsByYear.get(y)!)) >= 60)
-                    .map((y) => ({ year: y, text: `${ro(pct(lawsByYear.get(y)!.approveOrdinance, titledOf(lawsByYear.get(y)!)))}%` }))}
+                  valueLabels={complete
+                    .map((y) => ({ year: y, share: pct(lawsByYear.get(y)!.approveOrdinance, lawsByYear.get(y)!.laws) }))
+                    // Primul și ultimul an, plus vârfurile: doi ani vecini și-ar scrie procentele unul peste altul.
+                    .filter(({ year, share }, i, all) => year === complete[0] || year === lastComplete || (share >= 60 && share > all[i - 1].share && share > all[i + 1].share))
+                    .map(({ year, share }) => ({ year, text: `${ro(share)}%` }))}
                 />
               </div>
               <p className="mt-4 text-xs leading-5 text-muted">
-                Procentul de deasupra: partea legilor cu titlu care aprobă sau resping o ordonanță, doar în anii în care cel puțin 80% din legi au titlu în
-                index. Din titlul legii; aprobarea poate veni cu modificări, iar ordonanța poate fi dintr-un an anterior.
+                Procentul de deasupra: partea legilor care aprobă sau resping o ordonanță, după titlul legii. Aprobarea poate veni cu modificări, iar
+                ordonanța poate fi dintr-un an anterior.
               </p>
             </figure>
             <figure className={`${panel} p-5 sm:p-6`}>
@@ -401,7 +376,7 @@ export default async function MonitorulOficialPage() {
               <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs text-body">
                 <Swatch fill="var(--mo-4)">găsite în index</Swatch>
                 <Swatch outline="ref">cel mai mare număr din an</Swatch>
-                {table && <Swatch hatch="unread">amestecate în index cu cele simple</Swatch>}
+                <Swatch hatch="unread">amestecate în index cu cele simple</Swatch>
               </div>
               <div className="mt-5">
                 <YearColumns
@@ -411,8 +386,8 @@ export default async function MonitorulOficialPage() {
                   height={70}
                   max={Math.max(...stats.ougNumbering.filter((s) => ougStates[s.year] === 'complet' || ougStates[s.year] === 'in-curs').map((s) => s.maxNumber), 1)}
                   bars={years.map((y) => {
-                    const s = ougStates[y] === 'complet' || ougStates[y] === 'in-curs' ? ougSeries.get(y) : undefined;
-                    return { year: y, segments: [{ value: s?.found ?? byYear.get(y)!.oug, fill: 'var(--mo-4)' }], ref: s?.maxNumber };
+                    const s = ougSeries.get(y);
+                    return { year: y, segments: [{ value: s?.found ?? 0, fill: 'var(--mo-4)' }], ref: s?.maxNumber };
                   })}
                 />
               </div>
@@ -492,7 +467,7 @@ export default async function MonitorulOficialPage() {
                     În {lastComplete} au intrat în vigoare {de(lawsByYear.get(lastComplete)!.enteredInForce, 'legi', 'lege')}, după datele din index.{' '}
                   </>
                 )}
-                Doar legile găsite în index; un an e plin doar dacă și cel dinainte e {table ? 'complet' : 'citit'}. {ro(rule3)}% dintre legile publicate în {spans(recent)} au intrat în vigoare la 3 zile după publicare, regula din Constituție (art. 78) pentru
+                Doar legile găsite în index; un an e plin doar dacă și cel dinainte e complet. {ro(rule3)}% dintre legile publicate în {spans(recent)} au intrat în vigoare la 3 zile după publicare, regula din Constituție (art. 78) pentru
                 legile care nu stabilesc altă dată.
                 {pre && (
                   <>
@@ -606,28 +581,26 @@ export default async function MonitorulOficialPage() {
             indexează orice element al unui număr, iar doar Monitorul Oficial tipărit e autentic.
           </SectionHead>
           <ul className="mt-6 grid max-w-[72ch] gap-3 text-[15px] leading-7 text-body">
-            {table && info && (
-              <li>
-                <strong className="font-semibold text-ink">De unde avem actele.</strong> Din tabelul tuturor actelor din portal, cerute după numărul lor
-                din portal și completate cu setul public romanian-law-data ({ro(info.rows)} de rânduri, la {formatDateRo(info.generatedAt ?? stats.to)}), plus
-                listele pe zile ale portalului, de unde vin titlurile și decretele de promulgare. Actele fără numele publicației ({ro(info.partNull)}, aproape
-                toate din romanian-law-data) le numărăm în Partea I. Nu intră: {ro(info.unpublished)} de acte marcate „nepublicat” și{' '}
-                {ro(pre1990?.totals.acts ?? info.buletinOficial + info.before1990)} de acte de dinainte de 1990 (Buletinul Oficial și altele), care nu sunt pe zid
-                {pre1990 ? (
-                  <>
-                    {' '}
-                    (le găsiți pe{' '}
-                    <Link href="/monitorul-oficial/inainte-de-1990" className={linkCls}>
-                      pagina lor
-                    </Link>
-                    )
-                  </>
-                ) : null}
-                . Actele fără data
-                Monitorului, dar cu anul actului ({ro(info.undatedWithYear)}), intră în totalurile anului, nu în zid; {ro(info.undatedNoYear)} fără niciun an
-                rămân deoparte.
-              </li>
-            )}
+            <li>
+              <strong className="font-semibold text-ink">De unde avem actele.</strong> Din{' '}
+              <a href="/acte" className={linkCls}>
+                biblioteca de acte
+              </a>{' '}
+              a site-ului: indexul portalului, completat cu setul public romanian-law-data. Are {ro(stats.library.acts)} de acte și Monitorul întreg până pe{' '}
+              {formatDateRo(stats.library.dataDate)}. Actele fără numele publicației ({ro(stats.library.partNull)}, aproape toate din romanian-law-data) le
+              numărăm în Partea I. Nu intră: {ro(stats.library.unpublished)} de acte marcate „nepublicat”
+              {pre1990 && (
+                <>
+                  {' '}
+                  și {ro(pre1990.totals.acts)} de acte de dinainte de 1990, care au{' '}
+                  <Link href="/monitorul-oficial/inainte-de-1990" className={linkCls}>
+                    pagina lor
+                  </Link>
+                </>
+              )}
+              . Actele fără data Monitorului, dar cu anul actului ({ro(stats.library.undatedWithYear)}), intră în totalurile anului, nu în zid;{' '}
+              {ro(stats.library.undatedNoYear)} fără niciun an rămân deoparte.
+            </li>
             <li>
               <strong className="font-semibold text-ink">Ce numărăm.</strong> Fiecare act din index publicat în Partea I, după data Monitorului în care a
               apărut. Un act listat de două ori (același act sub două numere de portal, din surse diferite, sau un ordin comun, câte o intrare pentru fiecare
@@ -637,27 +610,18 @@ export default async function MonitorulOficialPage() {
             </li>
             <li>
               <strong className="font-semibold text-ink">Ziua obișnuită.</strong> Mediana actelor pe zi, în zilele cu cel puțin un act din anii
-              {table ? ' compleți' : ' citiți'} ({spans(complete)}). Zilele fără niciun act (weekenduri, sărbători) nu intră în mediană.
+              compleți ({spans(complete)}). Zilele fără niciun act (weekenduri, sărbători) nu intră în mediană.
             </li>
-            {table ? (
-              <li>
-                <strong className="font-semibold text-ink">Ani compleți.</strong> Legile și hotărârile Guvernului sunt numerotate de la 1 în fiecare an, deci
-                se vede cât din serie lipsește. Un an e „complet” când indexul are cel puțin 95% din numerele de lege ale anului, cel puțin 90% din cele de
-                hotărâri ale Guvernului și data Monitorului pentru cel puțin 95% din acte. Pragurile lasă loc numerelor care nu sunt pe portal deloc (Legea
-                nr. 48/2026, de pildă); anii sub ele sunt marcați incompleți, iar cifrele lor sunt o limită de jos. Ultimul an din date nu e niciodată
-                complet: ultimele săptămâni se mai completează în index.
-              </li>
-            ) : (
-              <li>
-                <strong className="font-semibold text-ink">Ani citiți.</strong> Un an e „citit” când cel puțin 99 din 100 de zile au fost citite fără
-                lipsuri. Zilele pe care portalul nu ni le-a dat (sau din care a refuzat o pagină de rezultate) sunt hașurate pe zid și numărate în tabel;
-                cifrele anului sunt o limită de jos. Ultimul an din date nu e niciodată „citit”: ultimele săptămâni se mai completează în index.
-              </li>
-            )}
+            <li>
+              <strong className="font-semibold text-ink">Ani compleți.</strong> Legile și hotărârile Guvernului sunt numerotate de la 1 în fiecare an, deci
+              se vede cât din serie lipsește. Un an e „complet” când indexul are cel puțin 95% din numerele de lege ale anului, cel puțin 90% din cele de
+              hotărâri ale Guvernului și data Monitorului pentru cel puțin 95% din acte. Pragurile lasă loc numerelor care nu sunt pe portal deloc (Legea
+              nr. 48/2026, de pildă); anii sub ele sunt marcați incompleți, iar cifrele lor sunt o limită de jos. Ultimul an din date nu e niciodată
+              complet: ultimele săptămâni se mai completează în index.
+            </li>
             <li>
               <strong className="font-semibold text-ink">Legile și ordonanțele.</strong> „Aprobă” sau „respinge” o ordonanță se citește din titlul legii.
-              Titlurile vin doar din listele pe zile, așa că procentul se calculează pe legile cu titlu, în anii în care acestea sunt cel puțin 80% din
-              legi. Actele din romanian-law-data spun doar „ordonanță”, fără „de urgență”: ordonanțele de urgență ale unui an apar separat doar când
+              Unele acte din romanian-law-data spun doar „ordonanță”, fără „de urgență”: ordonanțele de urgență ale unui an apar separat doar când
               indexul are cel puțin trei sferturi din seria lor; în ceilalți ani sunt hașurate. Numerotarea: cel mai mare număr din an; găsite: câte numere diferite din acel an apar în index.
             </li>
             <li>
@@ -709,10 +673,7 @@ function Fact({ value, text, note }: { value: string; text: string; note: string
   );
 }
 
-const STATE_TEXT: Record<YearState, string> = { complet: 'citit', partial: 'citit parțial', 'in-curs': 'în curs', necitit: 'necitit încă' };
-const STATE_TEXT_TABLE: Record<YearState, string> = { complet: 'complet', partial: 'incomplet în index', 'in-curs': 'în curs', necitit: 'fără acte' };
-const stateText = (stats: MoStats, st: YearState) => (stats.mode === 'tabel' ? STATE_TEXT_TABLE : STATE_TEXT)[st];
-const lawShareOf = (c: MoStats['coverage'][number]) => (c.lawMax ? (c.lawFound ?? 0) / c.lawMax : 0);
+const STATE_TEXT: Record<YearState, string> = { complet: 'complet', partial: 'incomplet în index', 'in-curs': 'în curs', necitit: 'fără acte' };
 
 function Coverage({ stats, states }: { stats: MoStats; states: Record<number, YearState> }) {
   return (
@@ -724,42 +685,31 @@ function Coverage({ stats, states }: { stats: MoStats; states: Record<number, Ye
       >
         {stats.coverage.map((c) => {
           const st = states[c.year];
-          const table = stats.mode === 'tabel';
-          // Umplerea unui an incomplet: partea zilelor citite sau, din tabelul întreg, partea numerelor de lege găsite.
-          const filled = table ? lawShareOf(c) : (c.ok + c.partial) / c.days;
-          const detail = table ? `${c.lawFound ?? 0} din ${c.lawMax ?? 0} numere de lege în index` : `${c.ok + c.partial} din ${c.days} zile`;
+          // Umplerea unui an incomplet: partea numerelor de lege găsite.
+          const filled = c.lawMax ? c.lawFound / c.lawMax : 0;
+          const detail = `${c.lawFound} din ${c.lawMax} numere de lege în index`;
           return (
-            <li key={c.year} title={`${c.year}: ${stateText(stats, st)} (${detail})`}>
+            <li key={c.year} title={`${c.year}: ${STATE_TEXT[st]} (${detail})`}>
               <span
-                className={`block h-3 rounded-[3px] ${st === 'necitit' ? 'mo-hatch border border-line' : st === 'complet' ? 'bg-[var(--mo-5)]' : 'border border-[var(--mo-4)] bg-surface'}`}
+                className={`block h-3 rounded-[3px] ${st === 'complet' ? 'bg-[var(--mo-5)]' : 'border border-[var(--mo-4)] bg-surface'}`}
                 style={st === 'partial' ? { background: `linear-gradient(90deg, var(--mo-4) ${filled * 100}%, var(--surface) 0)` } : undefined}
                 aria-hidden
               />
               <span className="mt-1 block text-center text-[11px] tabular-nums text-muted">{String(c.year).slice(2)}</span>
-              <span className="sr-only">{`${c.year}: ${stateText(stats, st)}, ${detail}`}</span>
+              <span className="sr-only">{`${c.year}: ${STATE_TEXT[st]}, ${detail}`}</span>
             </li>
           );
         })}
       </ol>
       <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-body">
-        {stats.mode === 'tabel' ? (
-          <>
-            <Swatch fill="var(--mo-5)">complet în index</Swatch>
-            <Swatch outline>incomplet (umplut cât din legi e în index) sau în curs</Swatch>
-          </>
-        ) : (
-          <>
-            <Swatch fill="var(--mo-5)">citit (cel puțin 99% din zile)</Swatch>
-            <Swatch outline>parțial sau în curs</Swatch>
-            <Swatch hatch="unread">necitit încă</Swatch>
-          </>
-        )}
+        <Swatch fill="var(--mo-5)">complet în index</Swatch>
+        <Swatch outline>incomplet (umplut cât din legi e în index) sau în curs</Swatch>
       </div>
     </div>
   );
 }
 
-function Legend({ table = false }: { table?: boolean }) {
+function Legend() {
   const day = binLabels(DAY_BINS);
   const week = binLabels(WEEK_BINS);
   const row = (labels: string[], unit: string, cls: string) => (
@@ -771,7 +721,7 @@ function Legend({ table = false }: { table?: boolean }) {
           {l}
         </Swatch>
       ))}
-      <Swatch hatch="unread">{table ? 'încă neindexat; în fața anului: an incomplet în index' : 'necitit sau încă neindexat'}</Swatch>
+      <Swatch hatch="unread">în fața anului: an incomplet în index</Swatch>
     </div>
   );
   return (
@@ -788,68 +738,11 @@ function YearTable({ stats, states }: { stats: MoStats; states: Record<number, Y
   const ougSeries = new Map(stats.ougNumbering.map((s) => [s.year, s]));
   const hgSeries = new Map((stats.hgNumbering ?? []).map((s) => [s.year, s]));
   const issues = new Map(stats.issues.map((i) => [i.year, i]));
-  const table = stats.mode === 'tabel';
-  if (table) {
-    const dash = <span className="text-faint">–</span>;
-    const pair = (s?: { found: number; maxNumber: number }) => (s ? `${ro(s.found)} / ${ro(s.maxNumber)}` : dash);
-    return (
-      <div id="tabel-ani" className="mt-10 overflow-x-auto rounded-2xl border border-line bg-surface">
-        <table className="w-full min-w-[920px] text-left text-sm tabular-nums">
-          <caption className="px-4 pt-4 text-left text-[15px] font-semibold text-ink sm:px-5">
-            Anii, unul câte unul <span className="font-normal text-muted">(din indexul Portalului Legislativ, până pe {formatDateRo(stats.to)})</span>
-          </caption>
-          <thead className="text-xs text-muted">
-            <tr className="border-b border-line">
-              <th scope="col" className="px-4 py-3 font-semibold sm:px-5">An</th>
-              <th scope="col" className="px-3 py-3 font-semibold">Stare</th>
-              <th scope="col" className="px-3 py-3 text-right font-semibold">Acte cu dată</th>
-              <th scope="col" className="px-3 py-3 text-right font-semibold">Doar cu anul</th>
-              <th scope="col" className="px-3 py-3 text-right font-semibold">Numere de Monitor</th>
-              <th scope="col" className="px-3 py-3 text-right font-semibold">Legi publicate</th>
-              <th scope="col" className="px-3 py-3 text-right font-semibold">Legi: găsite / numerotare</th>
-              <th scope="col" className="px-3 py-3 text-right font-semibold">HG: găsite / numerotare</th>
-              <th scope="col" className="px-3 py-3 text-right font-semibold">OUG: găsite / numerotare</th>
-              <th scope="col" className="px-4 py-3 text-right font-semibold sm:px-5">Legi intrate în vigoare</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line whitespace-nowrap">
-            {stats.coverage.map((c) => {
-              const st = states[c.year];
-              const row = stats.byYear.find((r) => r.year === c.year)!;
-              const l = lawsByYear.get(c.year)!;
-              const ougShown = ougShownFor(stats, c.year);
-              return (
-                <tr key={c.year} className={st === 'complet' || st === 'in-curs' ? 'text-body' : 'text-muted'}>
-                  <th scope="row" className="px-4 py-2.5 font-semibold text-ink sm:px-5">{c.year}</th>
-                  <td className="px-3 py-2.5">{stateText(stats, st)}</td>
-                  <td className="px-3 py-2.5 text-right">{ro(c.acts ?? 0)}</td>
-                  <td className="px-3 py-2.5 text-right">{c.undated ? ro(c.undated) : dash}</td>
-                  <td className="px-3 py-2.5 text-right">{ro(issues.get(c.year)?.issues ?? 0)}</td>
-                  <td className="px-3 py-2.5 text-right">{ro(l.laws)}</td>
-                  <td className="px-3 py-2.5 text-right">{pair(lawSeries.get(c.year))}</td>
-                  <td className="px-3 py-2.5 text-right">{pair(hgSeries.get(c.year))}</td>
-                  <td className="px-3 py-2.5 text-right">{ougShown ? pair(ougSeries.get(c.year)) : <span className="text-faint">amestecate</span>}</td>
-                  <td className="px-4 py-2.5 text-right sm:px-5">{ro(l.enteredInForce)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-        <p className="border-t border-line px-4 py-3 text-xs leading-5 text-muted sm:px-5">
-          „Găsite / numerotare”: câte numere diferite din seria anului sunt în index, față de cel mai mare număr văzut; de aici vine starea anului.
-          „Doar cu anul”: acte fără data Monitorului, numărate în totalurile anului, nu în zid. Actele din anii incompleți sunt o limită de jos.{' '}
-          <ExternalLink className="inline h-3 w-3" aria-hidden /> Sursa:{' '}
-          <a href="https://legislatie.just.ro" className="underline underline-offset-4 hover:text-ink" target="_blank" rel="noopener noreferrer">
-            legislatie.just.ro
-          </a>
-          .
-        </p>
-      </div>
-    );
-  }
+  const dash = <span className="text-faint">–</span>;
+  const pair = (s?: { found: number; maxNumber: number }) => (s ? `${ro(s.found)} / ${ro(s.maxNumber)}` : dash);
   return (
     <div id="tabel-ani" className="mt-10 overflow-x-auto rounded-2xl border border-line bg-surface">
-      <table className="w-full min-w-[860px] text-left text-sm tabular-nums">
+      <table className="w-full min-w-[920px] text-left text-sm tabular-nums">
         <caption className="px-4 pt-4 text-left text-[15px] font-semibold text-ink sm:px-5">
           Anii, unul câte unul <span className="font-normal text-muted">(din indexul Portalului Legislativ, până pe {formatDateRo(stats.to)})</span>
         </caption>
@@ -857,12 +750,12 @@ function YearTable({ stats, states }: { stats: MoStats; states: Record<number, Y
           <tr className="border-b border-line">
             <th scope="col" className="px-4 py-3 font-semibold sm:px-5">An</th>
             <th scope="col" className="px-3 py-3 font-semibold">Stare</th>
-            <th scope="col" className="px-3 py-3 text-right font-semibold">Zile citite</th>
-            <th scope="col" className="px-3 py-3 text-right font-semibold">Zile cu lipsuri</th>
-            <th scope="col" className="px-3 py-3 text-right font-semibold">Acte</th>
+            <th scope="col" className="px-3 py-3 text-right font-semibold">Acte cu dată</th>
+            <th scope="col" className="px-3 py-3 text-right font-semibold">Doar cu anul</th>
             <th scope="col" className="px-3 py-3 text-right font-semibold">Numere de Monitor</th>
             <th scope="col" className="px-3 py-3 text-right font-semibold">Legi publicate</th>
             <th scope="col" className="px-3 py-3 text-right font-semibold">Legi: găsite / numerotare</th>
+            <th scope="col" className="px-3 py-3 text-right font-semibold">HG: găsite / numerotare</th>
             <th scope="col" className="px-3 py-3 text-right font-semibold">OUG: găsite / numerotare</th>
             <th scope="col" className="px-4 py-3 text-right font-semibold sm:px-5">Legi intrate în vigoare</th>
           </tr>
@@ -870,35 +763,30 @@ function YearTable({ stats, states }: { stats: MoStats; states: Record<number, Y
         <tbody className="divide-y divide-line whitespace-nowrap">
           {stats.coverage.map((c) => {
             const st = states[c.year];
-            const read = c.ok + c.partial;
             const row = stats.byYear.find((r) => r.year === c.year)!;
             const l = lawsByYear.get(c.year)!;
-            const ls = lawSeries.get(c.year);
-            const os = ougSeries.get(c.year);
-            const trust = st === 'complet' || st === 'in-curs';
-            const dash = <span className="text-faint">–</span>;
+            const ougShown = ougShownFor(stats, c.year);
             return (
-              <tr key={c.year} className={st === 'necitit' ? 'text-muted' : 'text-body'}>
+              <tr key={c.year} className={st === 'complet' || st === 'in-curs' ? 'text-body' : 'text-muted'}>
                 <th scope="row" className="px-4 py-2.5 font-semibold text-ink sm:px-5">{c.year}</th>
-                <td className="px-3 py-2.5">{stateText(stats, st)}</td>
-                <td className="px-3 py-2.5 text-right">
-                  {ro(c.ok)} / {ro(c.days)}
-                </td>
-                <td className="px-3 py-2.5 text-right">{c.partial + c.refused + c.missing || dash}</td>
-                <td className="px-3 py-2.5 text-right">{read ? ro(row.total) : dash}</td>
-                <td className="px-3 py-2.5 text-right">{read ? ro(issues.get(c.year)?.issues ?? 0) : dash}</td>
-                <td className="px-3 py-2.5 text-right">{read ? ro(l.laws) : dash}</td>
-                <td className="px-3 py-2.5 text-right">{trust && ls ? `${ro(ls.found)} / ${ro(ls.maxNumber)}` : dash}</td>
-                <td className="px-3 py-2.5 text-right">{trust && os ? `${ro(os.found)} / ${ro(os.maxNumber)}` : dash}</td>
-                <td className="px-4 py-2.5 text-right sm:px-5">{read ? ro(l.enteredInForce) : dash}</td>
+                <td className="px-3 py-2.5">{STATE_TEXT[st]}</td>
+                <td className="px-3 py-2.5 text-right">{ro(c.acts)}</td>
+                <td className="px-3 py-2.5 text-right">{c.undated ? ro(c.undated) : dash}</td>
+                <td className="px-3 py-2.5 text-right">{ro(issues.get(c.year)?.issues ?? 0)}</td>
+                <td className="px-3 py-2.5 text-right">{ro(l.laws)}</td>
+                <td className="px-3 py-2.5 text-right">{pair(lawSeries.get(c.year))}</td>
+                <td className="px-3 py-2.5 text-right">{pair(hgSeries.get(c.year))}</td>
+                <td className="px-3 py-2.5 text-right">{ougShown ? pair(ougSeries.get(c.year)) : <span className="text-faint">amestecate</span>}</td>
+                <td className="px-4 py-2.5 text-right sm:px-5">{ro(l.enteredInForce)}</td>
               </tr>
             );
           })}
         </tbody>
       </table>
       <p className="border-t border-line px-4 py-3 text-xs leading-5 text-muted sm:px-5">
-        Numerotarea legilor și a ordonanțelor doar pentru anii citiți și pentru anul în curs; în anii parțiali, cel mai mare număr văzut nu spune
-        nimic. Actele din anii parțiali sunt o limită de jos. <ExternalLink className="inline h-3 w-3" aria-hidden /> Sursa:{' '}
+        „Găsite / numerotare”: câte numere diferite din seria anului sunt în index, față de cel mai mare număr văzut; de aici vine starea anului.
+        „Doar cu anul”: acte fără data Monitorului, numărate în totalurile anului, nu în zid. Actele din anii incompleți sunt o limită de jos.{' '}
+        <ExternalLink className="inline h-3 w-3" aria-hidden /> Sursa:{' '}
         <a href="https://legislatie.just.ro" className="underline underline-offset-4 hover:text-ink" target="_blank" rel="noopener noreferrer">
           legislatie.just.ro
         </a>
@@ -910,12 +798,11 @@ function YearTable({ stats, states }: { stats: MoStats; states: Record<number, Y
 
 const MONTHS_SHORT = ['ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.', 'iul.', 'aug.', 'sept.', 'oct.', 'nov.', 'dec.'];
 
-/** Textul zidului: actele pe luni, an de an (o lună cu zile necitite e marcată, nu estimată). */
-function MonthTable({ stats, states }: { stats: MoStats; states: Record<number, YearState> }) {
-  const rows = stats.calendar.filter((c) => states[c.year] !== 'necitit');
+/** Textul zidului: actele pe luni, an de an (luna în curs e marcată, nu estimată). */
+function MonthTable({ stats }: { stats: MoStats }) {
   return (
     <details className="mt-6 rounded-xl bg-sunken px-4 py-3 text-sm">
-      <summary className="min-h-11 cursor-pointer py-2 font-semibold text-ink">Zidul în cifre: actele pe luni, {stats.mode === 'tabel' ? 'an de an' : 'pentru anii citiți'}</summary>
+      <summary className="min-h-11 cursor-pointer py-2 font-semibold text-ink">Zidul în cifre: actele pe luni, an de an</summary>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-[720px] text-right tabular-nums">
           <thead className="text-xs text-muted">
@@ -929,7 +816,7 @@ function MonthTable({ stats, states }: { stats: MoStats; states: Record<number, 
             </tr>
           </thead>
           <tbody className="divide-y divide-line text-body">
-            {rows.map((c) => (
+            {stats.calendar.map((c) => (
               <tr key={c.year}>
                 <th scope="row" className="py-1.5 pr-3 text-left font-semibold text-ink">
                   {c.year}
@@ -939,13 +826,10 @@ function MonthTable({ stats, states }: { stats: MoStats; states: Record<number, 
                   const end = Math.round((Date.UTC(c.year, i + 1, 1) - Date.UTC(c.year, 0, 1)) / 86_400_000);
                   const vals = c.values.slice(start, end);
                   const known = vals.filter((v): v is number => v !== null);
-                  const future = `${c.year}-${String(i + 1).padStart(2, '0')}-01` > stats.to;
                   return (
                     <td key={m} className="px-2 py-1.5">
-                      {future || !known.length ? <span className="text-faint">–</span> : ro(sum(known))}
-                      {!future && known.length > 0 && known.length < vals.length && c.year * 100 + i + 1 <= Number(stats.to.slice(0, 7).replace('-', '')) && (
-                        <span className="text-faint" title="lună cu zile necitite sau încă neindexate">*</span>
-                      )}
+                      {!known.length ? <span className="text-faint">–</span> : ro(sum(known))}
+                      {known.length > 0 && known.length < vals.length && <span className="text-faint">*</span>}
                     </td>
                   );
                 })}
@@ -953,7 +837,7 @@ function MonthTable({ stats, states }: { stats: MoStats; states: Record<number, 
             ))}
           </tbody>
         </table>
-        <p className="mt-2 text-xs text-muted">* lună cu zile necitite sau încă neindexate: cifra e o limită de jos.</p>
+        <p className="mt-2 text-xs text-muted">* până pe {formatDateRo(stats.to)}.</p>
       </div>
     </details>
   );

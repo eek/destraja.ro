@@ -75,20 +75,15 @@ export type MoCategory = 'lege' | 'oug' | 'og' | 'ord' | 'hg' | 'decret' | 'deci
 
 export interface MoCoverageYear {
   year: number;
-  days: number;
-  ok: number;
-  partial: number;
-  refused: number;
-  missing: number;
   inProgress: boolean;
   complete: boolean;
-  /** Doar din tabelul întreg: acte cu dată și fără, legi și hotărâri ale Guvernului găsite față de cel mai mare număr. */
-  acts?: number;
-  undated?: number;
-  lawFound?: number;
-  lawMax?: number;
-  hgFound?: number;
-  hgMax?: number;
+  /** Acte cu data Monitorului și fără ea, legi și hotărâri ale Guvernului găsite față de cel mai mare număr din an. */
+  acts: number;
+  undated: number;
+  lawFound: number;
+  lawMax: number;
+  hgFound: number;
+  hgMax: number;
 }
 
 export type MoYearRow = { year: number; total: number; undated?: number } & Record<MoCategory, number>;
@@ -102,35 +97,30 @@ export interface MoSeries {
 export interface MoStats {
   generatedAt: string;
   source: { name: string; note: string };
-  /** „tabel”: tabelul întreg al actelor (din 1990); „zile”: listele pe zile (din 2003). */
-  mode?: 'tabel' | 'zile';
-  table?: {
-    generatedAt: string | null;
-    rows: number;
-    buletinOficial: number;
-    before1990: number;
-    parteaV: number;
+  /** Biblioteca de acte din care vin cifrele: câte acte are și până în ce zi are Monitorul întreg (`dataDate`). */
+  library: {
+    generation: number;
+    dataDate: string;
+    acts: number;
     unpublished: number;
     partNull: number;
     undatedWithYear: number;
     undatedNoYear: number;
-    fromDayListsOnly: number;
-  } | null;
+  };
   from: string;
   to: string;
-  totals: { acts: number; laws: number; daysWithData: number; days: number; completeYears: number[] };
+  totals: { acts: number; laws: number; completeYears: number[] };
   coverage: MoCoverageYear[];
   calendar: { year: number; values: (number | null)[] }[];
   byYear: MoYearRow[];
   issues: { year: number; issues: number; bis: number; maxNumber: number }[];
-  laws: { year: number; laws: number; titled?: number; approveOrdinance: number; rejectOrdinance: number; inForce3: number; inForceSooner: number; inForceLater: number; inForceUnknown: number; enteredInForce: number }[];
+  laws: { year: number; laws: number; approveOrdinance: number; rejectOrdinance: number; inForce3: number; inForceSooner: number; inForceLater: number; inForceUnknown: number; enteredInForce: number }[];
   ytd?: { through: string; years: { year: number; total: number; lege: number; oug: number }[] };
   lawsByMonth: Record<string, number>;
   lawNumbering: MoSeries[];
   ougNumbering: MoSeries[];
   hgNumbering?: MoSeries[];
   ogNumbering: MoSeries[];
-  pendingDays: string[];
   busiest: ({ date: string; count: number; topTitle: string | null; topCount: number } & Record<MoCategory, number>)[];
   yearEnd: { year: number; avgPublishingDay: number; publishingDays: number; lastDays: number }[];
   issuers: { name: string; total: number; byYear: Record<string, number> }[];
@@ -151,8 +141,8 @@ export function ruleInForce(moDate: string): string {
 // ---------- Înainte de 1990 (data/mo/pre1990.json, scris de scripts/straja-mo.mjs cu scripts/lib/mo-pre1990.mjs)
 
 export interface MoOldAct {
-  /** Id-ul din Portalul Legislativ (legislatie.just.ro/Public/DetaliiDocument/<id>). */
-  id: number;
+  /** Pagina actului: /acte/<slug>. */
+  slug: string;
   date: string;
   /** „Decretul nr. 167/1958” */
   designation: string;
@@ -175,13 +165,9 @@ export interface MoPre1990 {
   unpublishedBy: [string, number][];
   oldest: MoOldAct[];
   cited: { docsScanned: number | null; citedAtLeastOnce: number | null; method: string | null; top: MoOldAct[] } | null;
-  longLived: { id: number; name: string; date: string; until: string; by: string; issuer: string }[];
+  longLived: { slug: string; name: string; date: string; until: string; by: string; issuer: string }[];
 }
 
 export async function getMoPre1990(): Promise<MoPre1990 | null> {
   return readJson<MoPre1990>('pre1990.json');
 }
-
-/** Pagina actului în Portalul Legislativ. */
-// TODO: când paginile de acte de pe destraja.ro/acte se lansează, legăturile spre actele vechi trec acolo (/acte/p/<id>).
-export const portalUrl = (id: number) => `https://legislatie.just.ro/Public/DetaliiDocument/${id}`;

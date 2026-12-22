@@ -37,6 +37,8 @@ export default function AdminActReports() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [counts, setCounts] = useState<Partial<Record<Status, number>>>({});
   const [error, setError] = useState<string | null>(null);
+  /** Ultima schimbare, ca să poată fi anulată: butoanele sunt lângă ele, iar un raport închis dispare din listă. */
+  const [last, setLast] = useState<{ row: Row; to: Status } | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
@@ -54,15 +56,18 @@ export default function AdminActReports() {
     void load();
   }, [load]);
 
-  async function setStatus(row: Row, status: Status) {
+  async function setStatus(row: Row, status: Status, undo = false) {
+    setError(null);
     const r = await fetch(`/api/admin/act-reports/${row.id}`, {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ status, from: row.status }),
     });
-    if (!r.ok) setError(r.status === 409 ? 'Raportul s-a schimbat între timp; reîncarc.' : `Nu s-a salvat (${r.status}).`);
-    void load();
+    const failed = r.ok ? null : r.status === 409 ? 'Raportul s-a schimbat între timp; am reîncărcat lista.' : `Nu s-a salvat (${r.status}).`;
+    setLast(r.ok && !undo ? { row, to: status } : null);
+    await load();
+    if (failed) setError(failed);
   }
 
   return (
@@ -87,7 +92,17 @@ export default function AdminActReports() {
           .map(([s, n]) => `${LABEL[s as Status] ?? s}: ${n}`)
           .join(' · ') || 'Niciun raport.'}
       </p>
-      {error && <p className="mt-3 text-sm text-risk-red-text">{error}</p>}
+      {error && <p role="alert" className="mt-3 text-sm text-risk-red-text">{error}</p>}
+      <p role="status" className="mt-3 text-sm text-body empty:hidden">
+        {last && (
+          <>
+            {last.row.act_slug}: {LABEL[last.row.status]} → {LABEL[last.to]}.{' '}
+            <button type="button" onClick={() => void setStatus({ ...last.row, status: last.to }, last.row.status, true)} className={`${linkCls} min-h-8`}>
+              Anulează
+            </button>
+          </>
+        )}
+      </p>
       <ul className="mt-4 space-y-3">
         {(rows ?? []).map((r) => (
           <li key={r.id} className={`${panel} p-4`}>

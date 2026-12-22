@@ -11,6 +11,8 @@
 # Prima rulare pune ACTE_OPEN_HOSTS=acte.destraja.ro: adresa veche merge mai departe până la redirecționarea ei.
 # Tokenul Cloudflare din la-straja-legi/.env (wrangler secret put pe Worker-ul lastraja). Rulează din rădăcina repo-ului.
 set -euo pipefail
+# Altă opțiune decât --close-old-host (și --help) arată doar comentariul de sus.
+case "$*" in ''|--close-old-host) ;; *) grep '^#' "$0"; exit 2 ;; esac
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
 VM=search@192.168.154.10

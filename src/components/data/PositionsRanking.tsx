@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import type { BillLite } from '@/lib/types';
 import { byRiskDesc } from '@/lib/stats';
 import { trackAttrs } from '@/lib/analytics';
@@ -37,8 +37,15 @@ export default function PositionsRanking({ bills }: { bills: BillLite[] }) {
                 <span className="mt-1 block text-sm leading-6 text-body">{b.positions.line}</span>
               </span>
               <span className="shrink-0 text-right">
-                <span className="block text-2xl font-semibold tabular-nums text-ink">{b.positions.against}</span>
-                <span className="block text-xs text-muted">{b.positions.against === 1 ? 'organizație' : 'organizații'}</span>
+                {b.positions.againstLabel && (
+                  <>
+                    <span className="block text-2xl font-semibold tabular-nums text-ink">{b.positions.againstLabel}</span>
+                    <span className="block text-xs text-muted">
+                      {b.positions.against === 1 ? 'organizație' : 'organizații'}
+                      {b.positions.claimed && ', după document'}
+                    </span>
+                  </>
+                )}
               </span>
             </Link>
           </li>

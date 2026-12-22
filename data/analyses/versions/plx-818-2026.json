@@ -1,0 +1,243 @@
+{
+  "slug": "plx-818-2026",
+  "billId": "PL-x 818/2026",
+  "updatedAt": "2026-12-17T14:37:15.727Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L635FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Statul te anunță pe e-mail sau SMS înainte să-ți expire autorizația sau avizul",
+      "summaryTlDr": "Este o lege utilă pentru cetățeni și firme: autoritatea care ți-a emis o autorizație cu termen te anunță din timp, iar dacă nu o face, nu pierzi nimic în plus față de azi. Problemele sunt de redactare și de cost public. Amenzile se aplică instituțiilor, deci le plătesc tot contribuabilii. Unele obligații sunt sancționabile înainte de termenul de adaptare. Avizul CTE poate deveni un blocaj pentru achizițiile IT mici.",
+      "scores": {
+        "agy": 3,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/800/10/8/se944.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Statul trebuie să te anunțe pe e-mail/SMS înainte să-ți expire autorizația, avizul sau licența",
+      "summaryTlDr": "Lege utilă și în principiu benignă pentru cetățeni și firme: primesc gratuit un memento înainte să le expire actele emise de stat, fără ca lipsa lui să le schimbe drepturile. Cei care suportă costul sunt instituțiile publice, mai ales primăriile mici. Ele trebuie să digitizeze arhive de hârtie fără o sursă de finanțare prevăzută și riscă amenzi de 8.000–20.000 lei, plătite tot din bani publici.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Notificarea de expirare se extinde la toate actele, inclusiv cele pe hârtie, dar rămâne doar informativă",
+      "summary": "Acum notificarea privește toate actele cu termen, nu doar cele din evidențe electronice, și vine și înaintea termenului de cerere de prelungire. Rămâne un simplu memento: actul expiră oricum. Instituțiile au amenzi mai mari și obligația de a-și digitiza arhivele.",
+      "changes": [
+        {
+          "title": "Notificarea se aplică tuturor actelor cu termen",
+          "text": "Inițial, obligația privea doar actele aflate în evidență electronică. Acum privește toate actele cu termen, iar instituțiile trebuie să-și digitizeze evidențele de pe hârtie (art. 2 alin. 2-3).",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 2",
+          "before": "(2) Obligația de notificare prevăzută de prezenta lege se aplică exclusiv pentru categoriile de acte administrative individuale pentru care autoritatea sau instituția emitentă deține, în evidență electronică, datele de identificare a actului",
+          "after": "se aplică tuturor actelor administrative individuale cu termen de valabilitate determinat emise de autoritățile și instituțiile prevăzute la alin.(1), indiferent de modul de organizare, stocare sau evidență a datelor necesare transmiterii notificării electronice.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Aviz cu 60 de zile înainte de termenul de cerere",
+          "text": "Nou: când legea specială cere depunerea cererii de prelungire înainte de expirare, notificarea vine cu cel puțin 60 de zile înaintea acelui termen (art. 4 alin. 3).",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 4 alin. (3)",
+          "before": null,
+          "after": "În cazul în care legislația specială stabilește un termen anterior datei expirării pentru depunerea cererii de prelungire sau reînnoire",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Amendă minimă dublată pentru instituții",
+          "text": "Pentru netrimiterea notificărilor amenda minimă crește de la 4.000 la 8.000 lei. Pentru notificări incomplete maximul scade la 10.000 lei (art. 13). Amenzile prind instituțiile, inclusiv comunele mici.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 13",
+          "before": "(3) Contravențiile prevăzute la alin. (1) și (2) se sancționează cu amendă de la 4.000 lei la 20.000 lei.",
+          "after": "(3) Contravenția prevăzută la alin.(1) se sancționează cu amendă de la 8.000 lei la 20.000 lei.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Fără notificare pe hârtie timp de 24 de luni",
+          "text": "Nou: pentru actele existente, notificarea se trimite doar dacă instituția are datele de contact și acordul beneficiarului. Pentru evidențele pe hârtie obligația începe după digitizare, cel târziu în 24 de luni (art. 15).",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 15",
+          "before": null,
+          "after": "(2) Pentru actele administrative individuale aflate în evidență la data intrării în vigoare a prezentei legi și care nu sunt gestionate prin sisteme informatice, obligația de notificare devine aplicabilă după digitizarea evidențelor, dar nu mai târziu de 24 de luni de la intrarea în vigoare a prezentei legi.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Amenzile pentru netrimitere amânate șase luni",
+          "text": "Acum și sancțiunile pentru netransmiterea notificării se aplică abia după termenul de adaptare de 6 luni, nu doar obligația (art. 16 alin. 2).",
+          "effect": "mai_bine",
+          "major": false,
+          "article": "art. 16 alin. (2)",
+          "before": "(2) Obligațiile prevăzute la art. 4 alin. (1) devin aplicabile la data împlinirii termenului de 6 luni prevăzut la art. 13 alin. (1).",
+          "after": "(2) Obligația de transmitere a notificărilor electronice prevăzută la art.4 alin.(1) precum și regimul sancționator aferent nerespectării acesteia devin aplicabile la data împlinirii termenului prevăzut la art.14 alin.(1).",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Control prin ADR, cu termen de remediere",
+          "text": "Controlul trece la persoane împuternicite de ADR, care dau un termen de conformare de 30-90 de zile. Dispare răspunderea expresă a conducătorului instituției (art. 12).",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 12",
+          "before": "(3) Neîndeplinirea măsurilor dispuse în termenul stabilit atrage răspunderea conducătorului autorității sau instituției publice, în condițiile legii.",
+          "after": "(2) În cazul constatării unor deficiențe privind aplicarea dispozițiilor prezentei legi, persoanele prevăzute la alin.(1) dispun măsuri de remediere și stabilesc un termen de conformare cuprins între 30 și 90 de zile.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Actul expiră oricum, fără notificare; notificarea nu poate fi invocată ca apărare",
+            "major": true,
+            "article": "art. 1 alin. (2), art. 6"
+          },
+          {
+            "text": "Amenzi mari plătite din bani publici, grele pentru comunele mici",
+            "major": true,
+            "article": "art. 13"
+          },
+          {
+            "text": "Neclar dacă amenda se dă pe constatare sau pe fiecare notificare",
+            "major": true,
+            "article": "art. 13"
+          },
+          {
+            "text": "Digitizarea arhivelor pe hârtie e obligatorie, fără finanțare sau fișă financiară",
+            "major": true,
+            "article": "art. 2 alin. (3), art. 14 alin. (1)"
+          },
+          {
+            "text": "Avizul negativ CTE-SI blochează achiziții IT, inclusiv la autoritățile locale",
+            "major": true,
+            "article": "art. 14 alin. (3)-(5)"
+          },
+          {
+            "text": "Funcționarii răspund disciplinar pentru notificări netrimise sau date necerute",
+            "major": true,
+            "article": "art. 11"
+          },
+          {
+            "text": "Termenul de 6 luni contrazice termenul de 24 de luni pentru evidențe",
+            "major": false,
+            "article": "art. 14 alin. (1), art. 15 alin. (2)"
+          },
+          {
+            "text": "Neclar de când se sancționează obligațiile de la art. 7 și art. 8",
+            "major": false,
+            "article": "art. 16 alin. (2)"
+          },
+          {
+            "text": "Pentru actele existente e nevoie de acordul beneficiarului, deci acoperire limitată",
+            "major": false,
+            "article": "art. 15 alin. (1)"
+          },
+          {
+            "text": "Dovada transmiterii se păstrează doar 30 de zile",
+            "major": false,
+            "article": "art. 10"
+          },
+          {
+            "text": "Lista elementelor obligatorii ale notificării e redactată greșit („obiect” mutat)",
+            "major": false,
+            "article": "art. 5"
+          }
+        ],
+        "good": [
+          {
+            "text": "Memento electronic gratuit cu cel puțin 60 de zile înainte de expirare",
+            "major": true,
+            "article": "art. 4"
+          },
+          {
+            "text": "Se aplică tuturor actelor cu termen, indiferent cum sunt ținute evidențele",
+            "major": true,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Notificare și înaintea termenului de depunere a cererii de prelungire",
+            "major": true,
+            "article": "art. 4 alin. (3)"
+          },
+          {
+            "text": "Datele de contact sunt opționale și nu condiționează emiterea actului",
+            "major": true,
+            "article": "art. 7 alin. (2)"
+          },
+          {
+            "text": "Beneficiarul își poate actualiza, modifica sau retrage datele, cu protecție GDPR",
+            "major": true,
+            "article": "art. 7 alin. (3)-(4)"
+          },
+          {
+            "text": "Amendă mai mică pentru notificările incomplete decât pentru cele netrimise",
+            "major": true,
+            "article": "art. 13 alin. (4)"
+          },
+          {
+            "text": "Termen de remediere de 30-90 de zile înainte de individualizarea sancțiunii",
+            "major": false,
+            "article": "art. 12"
+          },
+          {
+            "text": "Nu se impune un sistem informatic unic",
+            "major": false,
+            "article": "art. 8 alin. (1)"
+          },
+          {
+            "text": "Sancțiunile pentru notificare se aplică abia după 6 luni de adaptare",
+            "major": false,
+            "article": "art. 16 alin. (2)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 46,
+        "removed": 33,
+        "same": 0.34
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "bbf484a7e2e95471",
+        "b": "8e0fa1f5d5e0f7c2",
+        "findings": "b06e4530e9819a7c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-17T14:37:15.727Z"
+    }
+  ]
+}

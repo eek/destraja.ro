@@ -1,0 +1,166 @@
+{
+  "slug": "plx-23-2025",
+  "billId": "PL-x 23/2025",
+  "updatedAt": "2026-12-17T14:39:20.583Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L643FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Statul plătește 80% (max. 200.000 €) dintr-o seră nouă pentru legumicultori",
+      "summaryTlDr": "Intenția e bună și nimeni nu pierde direct bani: fermierii care își fac o seră nouă de minimum 1.200 m² pot primi până la 200.000 €. Textul e însă scris neglijent. Cere dovada că sera e deja construită, permite cumul nelimitat și fixează o intensitate de 80%. Așa cum e redactat, riscă să fie respins de Comisia Europeană sau rescris de ea.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/20/3/se784.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Ajutor pentru sere noi: 80% din investiție, maximum 200.000 de euro",
+      "summaryTlDr": "Furnizorii și ceilalți creditori ai beneficiarilor nu vor putea popri banii acestui ajutor, inclusiv în executări deja începute. Programul poate sprijini investițiile agricole, dar condițiile finanțării și mecanismul de modificare a legii necesită corecturi înainte de aplicare.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat proiectul fără schimbări de fond: ajutor de 80% pentru sere noi, până la 200.000 €",
+      "summary": "Textul adoptat de Senat e identic ca fond cu forma inițiatorului. S-au schimbat doar antetul, formula finală de adoptare, semnăturile și o greșeală de scriere. Problemele de compatibilitate cu regulile UE și protecția sumelor față de creditori au rămas.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Subvenția nu poate fi poprită de niciun creditor, inclusiv salariați, furnizori, ANAF",
+            "major": true,
+            "article": "art. 6"
+          },
+          {
+            "text": "Se cere seră deja înființată, deci lipsește efectul stimulativ cerut de UE",
+            "major": true,
+            "article": "art. 5"
+          },
+          {
+            "text": "Se depune doar cerere de plată, nu cerere înainte de începerea lucrărilor",
+            "major": true,
+            "article": "art. 12"
+          },
+          {
+            "text": "Intensitatea fixă de 80% depășește pragurile de bază din Orientările UE",
+            "major": true,
+            "article": "art. 8"
+          },
+          {
+            "text": "Nu sunt definite cheltuielile eligibile din care se calculează cei 80%",
+            "major": true,
+            "article": "art. 8"
+          },
+          {
+            "text": "Cumulul cu alte ajutoare nu are limită, deci se pot depăși plafoanele UE",
+            "major": true,
+            "article": "art. 11"
+          },
+          {
+            "text": "Cultivatorii cu sub 1.200 m² și serele mai mici sunt excluși",
+            "major": true,
+            "article": "art. 5"
+          },
+          {
+            "text": "Nu se precizează cât durează protecția la poprire și cum se identifică sumele",
+            "major": false,
+            "article": "art. 6"
+          },
+          {
+            "text": "Plafonul de 200.000 € e repetat identic pentru ambele categorii, probabil o eroare",
+            "major": false,
+            "article": "art. 8"
+          },
+          {
+            "text": "Deși se numește „prima seră”, nu se cere ca solicitantul să nu aibă sere",
+            "major": false,
+            "article": "art. 7"
+          },
+          {
+            "text": "Condiția privind lichidarea sau falimentul este formulată confuz",
+            "major": false,
+            "article": "art. 5"
+          }
+        ],
+        "good": [
+          {
+            "text": "Schema se aplică doar după autorizarea ajutorului de stat de Comisia Europeană",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Ajutorul are un plafon de 200.000 € și se acordă o singură dată per beneficiar",
+            "major": true,
+            "article": "art. 8"
+          },
+          {
+            "text": "Pot beneficia persoane juridice, PFA, cooperative și grupuri de producători",
+            "major": true,
+            "article": "art. 5"
+          },
+          {
+            "text": "Schema se notifică Comisiei și se adaptează la decizia acesteia",
+            "major": false,
+            "article": "art. 13"
+          },
+          {
+            "text": "Schema se aplică pe întreg teritoriul României",
+            "major": false,
+            "article": "art. 3"
+          },
+          {
+            "text": "Fondurile provin de la bugetul de stat, prin Ministerul Agriculturii",
+            "major": false,
+            "article": "art. 9"
+          },
+          {
+            "text": "Normele de aplicare se adoptă în 30 de zile de la decizia Comisiei",
+            "major": false,
+            "article": "art. 14"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 9,
+        "removed": 14,
+        "same": 0.65
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "ea40688d3b3dcd3f",
+        "b": "cd075fb6d19b99fd",
+        "findings": "30fdb79a8eecc9a9",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-17T14:39:20.583Z"
+    }
+  ]
+}

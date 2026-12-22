@@ -21,7 +21,6 @@ const MAX_BATCH = 10;
 const SEARCH_TIMEOUT_MS = 4000;
 const ACTS_API = 'https://destraja.ro/acte/api';
 const ACTS_MAX_BYTES = 2 * 1024 * 1024;
-// Datele actelor se schimbă o dată pe zi (o generație nouă dimineața): o oră în cache-ul Cloudflare e ieftin și sigur.
 
 const CORS: Record<string, string> = {
   'access-control-allow-origin': '*',

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { MailCheck } from 'lucide-react';
 import type { AlertLevel } from '@/lib/alerts';
 import { suggestEmail } from '@/lib/email-typos';
@@ -22,11 +22,11 @@ const ERRORS: Record<string, string> = {
 };
 
 /**
- * Formularul de abonare: pe /abonare (`full`, nivelurile ca butoane mari) și pe prima pagină (`compact`: adresa și
- * butonul pe un rând, nivelurile ca un control segmentat). Aceeași cerere (POST /api/subscribe), aceeași confirmare prin
- * e-mail (double opt-in) și același Turnstile, încărcat abia când cineva începe să completeze.
+ * Formularul de abonare: adresa și butonul pe un rând, apoi nivelurile: butoane mari pe /abonare (`full`), un control
+ * segmentat pe prima pagină (`compact`). Aceeași cerere (POST /api/subscribe), aceeași confirmare prin e-mail (double
+ * opt-in) și același Turnstile, încărcat abia când cineva începe să completeze.
  */
-export default function SubscribeForm({ initialLevel = 'yellow', variant = 'full', from = 'abonare' }: { initialLevel?: AlertLevel; variant?: 'full' | 'compact'; from?: string }) {
+export default function SubscribeForm({ initialLevel = 'all', variant = 'full', from = 'abonare' }: { initialLevel?: AlertLevel; variant?: 'full' | 'compact'; from?: string }) {
   const turnstileReady = useTurnstileEnabled();
   // Local, cu wrangler dev, formularul merge și înainte de lansare, ca să-l putem testa.
   const [local, setLocal] = useState(false);
@@ -48,10 +48,8 @@ export default function SubscribeForm({ initialLevel = 'yellow', variant = 'full
 
   const valid = EMAIL.test(email.trim());
   const suggestion = valid ? suggestEmail(email) : null;
-  const canSend = valid && !!token && status !== 'sending';
 
   const send = async () => {
-    if (!canSend) return;
     setStatus('sending');
     setError('');
     try {
@@ -100,38 +98,51 @@ export default function SubscribeForm({ initialLevel = 'yellow', variant = 'full
     );
   }
 
-  const errorLine = error && (
-    <p role="alert" className="text-sm font-semibold text-ink">
-      {error}
-    </p>
-  );
+  // Butonul nu stă gri cât se încarcă verificarea: la apăsare spunem ce lipsește.
+  const submit = () => {
+    setTouched(true);
+    if (!valid) {
+      setStatus('error');
+      setError(email.trim() ? ERRORS.email : 'Scrie adresa de e-mail la care vrei să primești noutățile.');
+    } else if (!token) {
+      setStatus('error');
+      setError('Mai e un pas: verificarea anti-roboți de mai jos. Apoi apasă din nou „Abonează-mă”.');
+    } else void send();
+  };
 
-  if (variant === 'compact') {
-    // Butonul nu stă gri cât se încarcă verificarea: la apăsare spunem ce lipsește.
-    const submit = () => {
-      setTouched(true);
-      if (!valid) {
-        setStatus('error');
-        setError(email.trim() ? ERRORS.email : 'Scrie adresa de e-mail la care vrei să primești noutățile.');
-      } else if (!token) {
-        setStatus('error');
-        setError('Mai e un pas: verificarea anti-roboți de mai jos. Apoi apasă din nou „Abonează-mă”.');
-      } else void send();
-    };
-    return (
-      <form
-        className="grid gap-3"
-        noValidate
-        onFocus={() => setTouched(true)}
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit();
-        }}
-      >
+  const full = variant === 'full';
+  const levels = full ? (
+    <LevelPicker value={level} onChange={setLevel} legend="Ce vrei să primești?" />
+  ) : (
+    <LevelSegments value={level} onChange={setLevel} />
+  );
+  const check = enabled ? (
+    <>
+      {error && (
+        <p role="alert" className="text-sm font-semibold text-ink">
+          {error}
+        </p>
+      )}
+      {touched && <div ref={el} className="min-h-[65px]" />}
+    </>
+  ) : (
+    <p className="text-sm font-semibold text-ink">Alertele pornesc în câteva zile. Revino curând.</p>
+  );
+  return (
+    <form
+      className={`grid ${full ? 'gap-5' : 'gap-3'}`}
+      noValidate
+      onFocus={() => setTouched(true)}
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit();
+      }}
+    >
+      <div className="grid gap-2">
+        <label htmlFor={`${ids}-email`} className={full ? 'text-sm font-semibold text-ink' : 'sr-only'}>
+          Adresa ta de e-mail
+        </label>
         <div className="flex gap-2">
-          <label htmlFor={`${ids}-email`} className="sr-only">
-            Adresa ta de e-mail
-          </label>
           <input
             id={`${ids}-email`}
             type="email"
@@ -142,7 +153,7 @@ export default function SubscribeForm({ initialLevel = 'yellow', variant = 'full
             maxLength={254}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="adresa ta de e-mail"
+            placeholder={full ? 'nume@exemplu.ro' : 'adresa ta de e-mail'}
             className={`${inputCls} min-w-0 flex-1 px-3.5`}
             aria-describedby={suggestion ? `${ids}-typo` : undefined}
           />
@@ -150,84 +161,27 @@ export default function SubscribeForm({ initialLevel = 'yellow', variant = 'full
             {status === 'sending' ? 'Se trimite…' : 'Abonează-mă'}
           </button>
         </div>
-        {suggestion && (
-          <p id={`${ids}-typo`} className="text-sm text-body">
-            Ai vrut să scrii{' '}
-            <button type="button" onClick={() => setEmail(suggestion)} className={`${linkCls} font-semibold`}>
-              {suggestion}
-            </button>
-            ?
-          </p>
-        )}
-        <LevelSegments value={level} onChange={setLevel} />
-        {enabled ? (
-          <>
-            {touched && <div ref={el} className="min-h-[65px]" />}
-            {errorLine}
-          </>
-        ) : (
-          <p className="text-sm font-semibold text-ink">Alertele pornesc în câteva zile. Revino curând.</p>
-        )}
-      </form>
-    );
-  }
-
-  return (
-    <form
-      className="grid gap-5"
-      onFocus={() => setTouched(true)}
-      onSubmit={(e) => {
-        e.preventDefault();
-        void send();
-      }}
-    >
-      <LevelPicker value={level} onChange={setLevel} legend="Ce vrei să primești?" />
-      <div className="grid gap-1.5">
-        <label htmlFor={`${ids}-email`} className="text-sm font-semibold text-ink">
-          Adresa ta de e-mail
-        </label>
-        <input
-          id={`${ids}-email`}
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          spellCheck={false}
-          required
-          maxLength={254}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="nume@exemplu.ro"
-          className={`${inputCls} px-4`}
-          aria-describedby={suggestion ? `${ids}-typo` : undefined}
-        />
-        {suggestion && (
-          <p id={`${ids}-typo`} className="text-sm text-body">
-            Ai vrut să scrii{' '}
-            <button type="button" onClick={() => setEmail(suggestion)} className={`${linkCls} font-semibold`}>
-              {suggestion}
-            </button>
-            ?
-          </p>
-        )}
       </div>
-      {enabled ? (
-        <>
-          {touched && <div ref={el} className="min-h-[65px]" />}
-          {errorLine}
-          <div className="grid gap-3 sm:flex sm:items-center sm:justify-between">
-            <button type="submit" disabled={!canSend} className={`${btnPrimary} min-h-12 shrink-0 whitespace-nowrap px-6 text-[15px]`}>
-              {status === 'sending' ? 'Se trimite…' : 'Abonează-mă'}
-            </button>
-            <p className="text-xs leading-5 text-muted sm:max-w-[22rem] sm:text-right">
-              Păstrăm doar adresa și nivelul ales. Te dezabonezi dintr-un click, din orice e-mail.{' '}
-              <Link href="/confidentialitate#alerte" className={linkCls}>
-                Politica de confidențialitate
-              </Link>
-            </p>
-          </div>
-        </>
-      ) : (
-        <p className="text-sm font-semibold text-ink">Alertele pornesc în câteva zile. Revino curând.</p>
+      {suggestion && (
+        <p id={`${ids}-typo`} className="text-sm text-body">
+          Ai vrut să scrii{' '}
+          <button type="button" onClick={() => setEmail(suggestion)} className={`${linkCls} font-semibold`}>
+            {suggestion}
+          </button>
+          ?
+        </p>
+      )}
+      {/* Pe /abonare nivelurile sunt înalte: ce lipsește și verificarea stau lângă buton, deasupra lor. */}
+      {full && check}
+      {levels}
+      {!full && check}
+      {full && (
+        <p className="text-xs leading-5 text-muted">
+          Păstrăm doar adresa și nivelul ales. Te dezabonezi dintr-un click, din orice e-mail.{' '}
+          <Link href="/confidentialitate#alerte" className={linkCls}>
+            Politica de confidențialitate
+          </Link>
+        </p>
       )}
     </form>
   );

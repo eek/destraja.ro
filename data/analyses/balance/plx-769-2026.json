@@ -2,80 +2,77 @@
   "slug": "plx-769-2026",
   "billId": "Pl-x 769/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-12-02T16:30:54.668Z",
-  "inputHash": "ff4b9215050f",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-21T09:38:46.619Z",
+  "basis": {
+    "text": "SF-489DC42C",
+    "baseline": "78661edf991d9d9f",
+    "analysis": 3.3,
+    "prompt": 2
+  },
   "riskScore": 3.3,
   "input": {
     "textChars": 1957,
     "memoChars": 2327,
     "baseline": {
       "file": "data/baseline/plx-769-2026.json",
-      "key": "4fbef79f7a4ab49b",
+      "key": "78661edf991d9d9f",
       "articlesShown": 2,
       "truncated": false
     }
   },
-  "summary": "O măsură utilă pentru salarizarea profesorilor pensionari, dar insuficient corelată cu regulile de reîncadrare și cu finanțarea necesară.",
+  "summary": "Un scop bun pentru profesorii pensionari și școlile cu deficit, dar redactat necorelat cu regulile despre pensie, durata contractului și finanțare.",
   "good": [
     {
-      "text": "În locul plății cu ora, pensionarii cu cel puțin jumătate de normă primesc salariu după funcție și fracțiunea de normă; aceasta poate face continuarea predării mai atractivă.",
-      "article": "art. I pct. 1 și 2",
+      "text": "Profesorii pensionari cu cel puțin jumătate de normă primesc contract obișnuit și salariu proporțional cu norma, în locul plății cu ora reduse, ajutând școlile cu deficit de cadre să păstreze profesori calificați.",
+      "article": "art. I pct. 1 și pct. 2 (art. 183 alin. (5), art. 229 alin. (9))",
       "quote": "acesta încheie un contract individual de muncă, similar unei persoane aflate în activitate, salarizarea fiind corespunzător funcției și fracțiunii de normă ocupate.",
-      "lawQuote": "încheie contract individual de muncă în regim de plata cu ora cu directorul unității de învățământ.",
-      "weight": 3
-    },
-    {
-      "text": "Pentru încadrarea reglementată la art. 183, păstrează concursul pentru ocuparea posturilor vacante sau rezervate; schimbarea salarizării nu introduce angajarea automată a pensionarilor.",
-      "article": "art. I pct. 1",
-      "quote": "prin concursul prevăzut la art. 181 alin. (5), încheie contract individual de muncă",
-      "lawQuote": "prin concursul prevăzut la art. 181 alin. (5), încheie contract individual de muncă",
+      "lawQuote": "Cadrele didactice pensionate pot desfășura activități didactice, salarizate prin plata cu ora, după împlinirea vârstei standard de pensionare.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Noul regim nu este delimitat de reîncadrarea anuală, permisă acum până la cinci ani peste vârsta standard și cu pensia suspendată; rămâne neclar când se aplică aceste condiții.",
-      "article": "art. I pct. 1 și 2, în raport cu art. 229 alin. (12)",
-      "quote": "acesta încheie un contract individual de muncă, similar unei persoane aflate în activitate, salarizarea fiind corespunzător funcției și fracțiunii de normă ocupate.",
+      "text": "Profesorii pensionari riscă suspendarea pensiei sau refuzul angajării, deoarece proiectul nu se corelează cu art. 229 alin. (12), care impune suspendarea pensiei și limita de 5 ani peste vârsta standard la reîncadrare.",
+      "article": "art. I pct. 1 și pct. 2 (art. 183 alin. (5), art. 229 alin. (9), raportat la art",
+      "quote": "corespunzător funcției și fracțiunii de normă ocupate, dacă însumează jumătate sau mai mult de jumătate din numărul de ore care constituie norma didactică prevăzută de lege pentru funcția respectivă, după împlinirea vârstei standard de pensionare.",
       "lawQuote": "cu acordul consiliului de administrație și potrivit metodologiei-cadru aprobate prin ordin al ministrului educației, sub condiția suspendării pensiei pe durata reîncadrării.",
-      "weight": 3
-    },
-    {
-      "text": "Salariul pe fracțiune de normă poate costa mai mult decât plata cu ora calculată după formula actuală; impactul suplimentar nu este cuantificat și nu este indicată finanțarea diferenței.",
-      "article": "art. I pct. 1 și 2, în raport cu art. 183 alin. (5^1)",
-      "quote": "salarizarea fiind corespunzător funcției și fracțiunii de normă ocupate.",
-      "lawQuote": "raportat la numărul mediu lunar de ore lucrătoare, stabilit anual prin hotărâre a Guvernului inițiată de Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale.",
-      "weight": 3
-    },
-    {
-      "text": "Contractul „similar” celui al unui profesor activ nu este corelat cu regulile existente privind durata angajării pe posturi vacante sau rezervate; pot apărea litigii privind durata și încetarea lui.",
-      "article": "art. I pct. 1",
-      "quote": "acesta încheie un contract individual de muncă, similar unei persoane aflate în activitate",
-      "lawQuote": "contract individual de muncă pe o perioadă determinată, până la revenirea titularului pe post/catedră, dar nu mai mult de sfârșitul anului școlar.",
       "weight": 2
     },
     {
-      "text": "Pragul poate produce un salt mare de venit pentru o diferență mică de ore. Pensionarii sub prag și asociații nepensionați rămân la plata cu ora, după formula actuală, fără o îmbunătățire a remunerării.",
-      "article": "art. I pct. 1 și 2",
-      "quote": "În situația în care activitatea cadrului didactic pensionat însumează jumătate sau mai mult de jumătate din numărul de ore",
+      "text": "Profesorii pensionari și școlile nu au reguli clare: formula «similar unei persoane aflate în activitate» nu precizează durata contractului, drepturile la concediu sau sporuri și nici dacă se pot cumula ore din mai multe școli.",
+      "article": "art. I pct. 1 (art. 183 alin. (5))",
+      "quote": "acesta încheie un contract individual de muncă, similar unei persoane aflate în activitate, salarizarea fiind corespunzător funcției și fracțiunii de normă ocupate.",
+      "weight": 2
+    },
+    {
+      "text": "Profesorii asociați ne-pensionați cu cel puțin jumătate de normă rămân pe tariful redus la plata cu ora, deși ocupă aceleași posturi ca pensionarii; și pensionarii rămași puțin sub prag pierd brusc salarizarea pe normă.",
+      "article": "art. I pct. 1 și pct. 2 (art. 183 alin. (5), art. 229 alin. (9))",
+      "quote": "În situația în care activitatea cadrului didactic pensionat însumează jumătate sau mai mult de jumătate din numărul de ore care constituie norma didactică prevăzută de lege pentru funcția respectivă",
       "lawQuote": "Cadrele didactice asociate și pensionate care au ocupat un post didactic/o catedră vacant(ă)/rezervat(ă), indiferent de numărul de ore din care este constituită",
       "weight": 2
     },
     {
-      "text": "Nu precizează dacă jumătatea de normă se calculează separat la fiecare școală sau prin cumularea orelor; profesorii care predau în mai multe școli pot primi tratamente diferite.",
-      "article": "art. I pct. 1 și 2",
-      "quote": "În situația în care activitatea cadrului didactic pensionat însumează jumătate sau mai mult de jumătate din numărul de ore",
+      "text": "Bugetul educației va suporta cheltuieli salariale suplimentare prin trecerea profesorilor pensionari de la tariful redus la salariul pe normă, dar proiectul nu calculează impactul financiar și nu indică o sursă de finanțare.",
+      "article": "art. I pct. 1 și pct. 2 (art. 183 alin. (5), art. 229 alin. (9))",
+      "quote": "salarizarea fiind corespunzător funcției și fracțiunii de normă ocupate.",
+      "lawQuote": "raportat la numărul mediu lunar de ore lucrătoare, stabilit anual prin hotărâre a Guvernului inițiată de Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale.",
       "weight": 2
+    },
+    {
+      "text": "Redactarea e contradictorie și greoaie: prima frază a art. 183 alin. (5) menține plata cu ora «indiferent de numărul de ore», contrazisă imediat de fraza următoare, iar art. 229 alin. (9) are o construcție ambiguă și erori formale.",
+      "article": "art. I pct. 1 și pct. 2 (art. 183 alin. (5), art. 229 alin. (9))",
+      "quote": "Cadrele didactice pensionate pot desfășura activități didactice, salarizate prin plata cu ora, dacă însumează mai puțin de jumătate din numărul de ore care constituie norma didactică prevăzută de lege pentru funcția respectivă",
+      "weight": 1
     }
   ],
   "fix": {
-    "text": "Rescrieți cele două alineate cu reguli explicite despre pensie, durata contractului și cumulul orelor, justificați sau corectați diferențele de salarizare și cuantificați costul suplimentar, indicând finanțarea.",
+    "text": "Clarificarea în text a duratei determinate a contractului, a drepturilor aferente, a raportului cu suspendarea pensiei din art. 229 alin. (12) și a sursei de finanțare, împreună cu eliminarea contradicției din art. 183 alin. (5).",
     "removes": [
       0,
       1,
-      2,
       3,
       4
     ],
@@ -83,9 +80,9 @@
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7,
-    "lawChecked": 6,
-    "lawVerified": 6
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

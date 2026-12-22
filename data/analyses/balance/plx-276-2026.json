@@ -2,62 +2,68 @@
   "slug": "plx-276-2026",
   "billId": "Pl-x 276/2026",
   "schema": 2,
+  "revision": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-12-02T14:20:35.155Z",
-  "inputHash": "9ea718109f20",
+  "updatedAt": "2026-12-21T09:34:34.228Z",
+  "basis": {
+    "text": "SF-CA6A79B6",
+    "baseline": "9d8c27bb7a38cc30",
+    "analysis": 3.3,
+    "prompt": 2
+  },
   "riskScore": 3.3,
   "input": {
     "textChars": 2767,
     "memoChars": 3702,
     "baseline": {
       "file": "data/baseline/plx-276-2026.json",
-      "key": "5f2d67c99f15be65",
+      "key": "9d8c27bb7a38cc30",
       "articlesShown": 3,
       "truncated": false
     }
   },
-  "summary": "Un scop legitim, dar scris greșit pe texte deja abrogate și fără să rezolve compensarea bugetară urmărită.",
+  "summary": "Un scop bun, dar redactat greșit pe texte abrogate: dublează reduceri fiscale deja în vigoare și nu rezolvă compensarea bugetelor locale.",
   "good": [
     {
-      "text": "Teoretic, ar da consiliilor locale din Munții Apuseni și Delta Dunării libertatea să acorde reduceri mai mari de 50% sau chiar scutire totală de impozit pentru locuință, terenul aferent și un vehicul, peste reducerea legală actuală.",
+      "text": "Consiliile locale din Munții Apuseni și Delta Dunării ar putea acorda scutiri totale sau reduceri suplimentare la casă, teren și un vehicul, peste reducerea obligatorie de 50% deja în vigoare.",
       "article": "art. I pct. 1–3",
-      "quote": "terenul aferent clădirii folosite ca domiciliu aflate în proprietatea persoanelor care locuiesc efectiv în localitățile prevăzute în Hotărârea Guvernului nr. 323/1996",
-      "lawQuote": "Consiliile locale/Consiliul General al Municipiului București pot/poate hotărî să acorde scutirea sau reducerea impozitului/taxei pe teren datorat/datorate pentru:",
+      "quote": "clădirea folosită ca domiciliu aflată în proprietatea persoanelor care locuiesc efectiv în localitățile prevăzute în Hotărârea Guvernului nr. 323/1996",
+      "lawQuote": "Consiliile locale/Consiliul General al Municipiului București pot/poate hotărî să acorde scutirea sau reducerea impozitului/taxei pe clădiri datorat/datorate pentru:",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Proiectul modifică trei litere deja abrogate și lasă neatinsă reducerea obligatorie de 50% aflată în vigoare, creând două reguli paralele și neclare (una obligatorie, alta la decizia primăriei) pentru aceleași impozite.",
+      "text": "Locuitorii din Apuseni și Delta Dunării ajung sub două reguli paralele: reducerea obligatorie de 50% rămâne, dar apare și o scutire la decizia primăriei, legată de plata la termen pe anul anterior și cu alte criterii de domiciliu.",
       "article": "art. I pct. 1–3",
-      "quote": "1. La articolul 456, alineatul (2), litera i) se modifică și va avea următorul cuprins:",
-      "lawQuote": "persoanelor care domiciliază și locuiesc efectiv în localitățile prevăzute în Hotărârea Guvernului nr. 323/1996, cu modificările și completările ulterioare, și în Hotărârea Guvernului nr. 395/1996, cu modificările ulterioare, impozitul se reduce cu 50%.",
-      "weight": 3
+      "quote": "un mijloc de transport în cazul celor aflate în proprietatea persoanelor care locuiesc efectiv în localitățile prevăzute",
+      "lawQuote": "și în Hotărârea Guvernului nr. 395/1996, cu modificările ulterioare, impozitul se reduce cu 50% pentru un singur mijloc de transport, la alegerea contribuabilului.",
+      "weight": 2
     },
     {
-      "text": "Trimiterea vagă la OG nr. 27/1996 nu creează un mecanism clar de compensare pentru primării, nu acoperă reducerile de 50% în vigoare și nu indică sursa de finanțare pentru eventuale cheltuieli de la bugetul de stat.",
+      "text": "Primăriile din Apuseni și Delta Dunării nu primesc compensarea promisă: simpla trimitere la OG nr. 27/1996 nu instituie un mecanism de plată de la bugetul de stat și nici nu indică sursa de finanțare pentru eventuale cheltuieli.",
       "article": "art. I pct. 1–3",
       "quote": "în conformitate cu Ordonanța Guvernului nr. 27/1996 privind acordarea unor facilități persoanelor care domiciliază sau lucrează în unele localități din Munții Apuseni și în Rezervația Biosferei \"Delta Dunării\", republicată, cu modificările ulterioare;",
-      "weight": 3
+      "weight": 2
     },
     {
-      "text": "La impozitul pe clădiri, proiectul omite excepția din legea în vigoare pentru încăperile folosite la activități economice, permițând consiliilor locale să scutească total și spații comerciale sau de afaceri aflate în locuințe.",
+      "text": "Consiliile locale ar putea scuti total de impozit chiar și spațiile folosite pentru afaceri din locuințe, deoarece proiectul omite excepția pentru activități economice prevăzută acum la reducerea obligatorie de 50%.",
       "article": "art. I pct. 1",
-      "quote": "clădirea folosită ca domiciliu aflată în proprietatea persoanelor care locuiesc efectiv în localitățile prevăzute în Hotărârea Guvernului nr. 323/1996",
+      "quote": "clădirea folosită ca domiciliu aflată în proprietatea persoanelor care locuiesc efectiv în localitățile prevăzute în Hotărârea Guvernului nr. 323/1996 privind aprobarea Programului special pentru sprijinirea dezvoltării economico-sociale a unor localități din Munții Apuseni",
       "lawQuote": "impozitul se reduce cu 50%, cu excepția încăperilor care sunt folosite pentru activități economice.",
       "weight": 2
     },
     {
-      "text": "Pentru teren și mașină, proiectul cere doar locuirea efectivă, nu și domiciliul ca legea actuală, omite regula alegerii vehiculului de către contribuabil și supune facilitatea condiției plății la termen pe anul anterior.",
-      "article": "art. I pct. 2–3",
-      "quote": "un mijloc de transport în cazul celor aflate în proprietatea persoanelor care locuiesc efectiv în localitățile prevăzute în Hotărârea 59 Guvernului nr. 323/1996",
-      "lawQuote": "impozitul se reduce cu 50% pentru un singur mijloc de transport, la alegerea contribuabilului.",
+      "text": "Proiectul pretinde că modifică trei litere care sunt deja abrogate în Codul fiscal în vigoare, ceea ce contravine tehnicii legislative și poate bloca sau face contestabilă aplicarea legii.",
+      "article": "art. I pct. 1–3",
+      "quote": "La articolul 456, alineatul (2), litera i) se modifică și va avea următorul cuprins:",
+      "lawQuote": "Litera e), Alineatul (2), Articolul 469, Capitolul IV, Titlul IX a fost abrogată de Punctul 6., Articolul IV din ORDONANȚA nr. 6 din 30 ianuarie 2026",
       "weight": 2
     },
     {
-      "text": "Proiectul invocă greșit votul de lege organică pentru o modificare fiscală ordinară, nu stabilește o dată de intrare în vigoare pentru impozite și are greșeli grosolane de redactare («Legea nr. nr. 227/2015», «Hotărârea 59 Guvernului»).",
-      "article": "art. I și formula finală",
+      "text": "Proiectul invocă greșit procedura legii organice pentru o modificare fiscală ordinară, nu corelează intrarea în vigoare cu regulile Codului fiscal și conține erori materiale de redactare.",
+      "article": "art. I și formula de atestare",
       "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) din Constituția României, republicată.",
       "weight": 1
     }

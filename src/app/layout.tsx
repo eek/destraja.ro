@@ -5,7 +5,7 @@ import SiteFooter from '@/components/site/SiteFooter';
 import CookieNotice from '@/components/site/CookieNotice';
 import AnalyticsBoot from '@/components/site/AnalyticsBoot';
 import { CONTENT_LICENSE, SITE_URL } from '@/lib/site';
-import { THEME_BOOT_SCRIPT } from '@/lib/theme';
+import { THEME_BOOT_SCRIPT, THEME_COLOR } from '@/lib/theme';
 import './globals.css';
 
 const serif = Source_Serif_4({
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: '%s · destrajă.ro',
   },
   description:
-    'Proiectele de lege din consultarea publică a Senatului și din dezbaterea Camerei Deputaților, explicate într-o propoziție, evaluate de Gemini, Claude și ChatGPT, cu obiecția oficială pregătită în 60 de secunde.',
+    'Proiectele de lege din consultarea publică a Senatului și din dezbaterea Camerei Deputaților, explicate într-o propoziție și evaluate de modele AI, cu textele gata pregătite pentru cine vrea să trimită o opinie.',
   openGraph: {
     type: 'website',
     locale: 'ro_RO',
@@ -44,8 +44,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f4ee' },
-    { media: '(prefers-color-scheme: dark)', color: '#1b2230' },
+    { media: '(prefers-color-scheme: light)', color: THEME_COLOR.light },
+    { media: '(prefers-color-scheme: dark)', color: THEME_COLOR.dark },
   ],
 };
 

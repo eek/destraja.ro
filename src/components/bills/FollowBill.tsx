@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { Bookmark, BookmarkCheck, CircleAlert } from 'lucide-react';
 import { addFollow, markSeen, removeFollow, snapshotOf } from '@/lib/follow';
 import { loadFollowState, updateList, useFollowed } from '@/lib/useFollowed';
@@ -90,7 +90,8 @@ export default function FollowBill({ slug, billId, className = '' }: { slug: str
           <>
             <p className="text-[15px] leading-6 text-ink">Proiect salvat în lista ta. Lista rămâne doar în acest browser, fără cont.</p>
             <p className="mt-2 leading-6 text-body">
-              Pe pagina „Proiecte urmărite” vezi ce s-a schimbat de la ultima ta verificare: stadiul, pașii oficiali noi și termenele.
+              Nu primești notificări: intră pe pagina „Proiecte urmărite” ca să vezi ce s-a schimbat de la ultima ta verificare: stadiul, pașii oficiali noi și
+              termenele.
             </p>
             <Link href="/urmarite" className={`${btnSecondary} mt-4 min-h-11 w-full px-4 text-sm`}>
               Vezi lista ta

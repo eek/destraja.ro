@@ -7,11 +7,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { CURRENT_LEG, linkSigners } from '../../scripts/lib/semnaturi.mjs';
 import { getAllBills } from './bills';
-import { getBillVersions, getCdepAnalysis, getCdepBill, getCdepIndex, getCdepSlugs, type CdepRow } from './cdep';
+import { getBillVersions, getCdepAnalysis, getCdepBill, getCdepIndex, getCdepSlugs, listChange, type CdepRow } from './cdep';
 import { resolveStatus } from './bill-status';
 import { isoDate } from './bill-ids';
 import { plausibleLink } from './open-data-stage';
 import { todayISO } from './format';
+import { mpKey } from './stats';
 import type { RiskLevel } from './types';
 
 export type SignedOutcome = 'dezbatere' | 'adoptat' | 'oprit';
@@ -78,6 +79,7 @@ interface Entry {
   cam: number | null;
   leg: number | null;
   idm: number | null;
+  /** Cheia paginii (mpKey): același om scris în două feluri are aceeași cheie. */
   name: string;
   party: string | null;
   row: string;
@@ -135,7 +137,7 @@ async function load() {
       textChange: null,
       leg: CURRENT_LEG,
     });
-    for (const i of b.initiators) entries.push({ cam: camOf(i.role), leg: CURRENT_LEG, idm: null, name: i.name, party: i.party, row: b.slug });
+    for (const i of b.initiators) entries.push({ cam: camOf(i.role), leg: CURRENT_LEG, idm: null, name: mpKey(i.name), party: i.party, row: b.slug });
   }
 
   // Cele mai noi întâi: partidul de acum al fiecăruia e primul găsit (linkSigners).
@@ -152,8 +154,7 @@ async function load() {
       rows.set(merged, { ...row, stage: status.chip, stageDate: isoDay(r.stadiuData) ?? row.stageDate, outcome });
     } else {
       const c = (await getCdepAnalysis(r.slug))?.consensus;
-      const last = c ? (await getBillVersions(r.slug))?.changes.at(-1) : undefined;
-      const textChange = last && last.direction !== 'la_fel' && last.to !== 'initiator' && last.to !== 'actualizata' ? { direction: last.direction, after: last.to } : null;
+      const textChange = c ? listChange(await getBillVersions(r.slug)) : null;
       rows.set(r.slug, { ...rowOf(r, pages.has(r.slug), status.chip, outcome, c ? { title: c.plainTitle, level: c.riskLevel, score: c.riskScore } : null), textChange });
     }
     const s = side.legislaturi[r.slug];
@@ -168,7 +169,7 @@ async function load() {
           }
         }
       }
-      entries.push({ cam, leg, idm: i.idm, name: i.nume, party: i.partid, row: merged ?? r.slug });
+      entries.push({ cam, leg, idm: i.idm, name: mpKey(i.nume), party: i.partid, row: merged ?? r.slug });
     }
   }
 

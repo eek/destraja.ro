@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { AlertTriangle, ArrowRight, BarChart3, ChevronDown, ChevronRight, Flame, Layers, Scale, ShieldAlert, Sparkles } from 'lucide-react';
 import type { BillLite } from '@/lib/types';
 import { ARC_DATE, OPOZITIE, PUTERE, SPRIJIN } from '@/lib/site';

@@ -20,11 +20,11 @@ export const numberNorm = (s) => (s == null ? null : norm(s).replace(/ /g, '') |
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** Primele segmente de cale care nu pot fi sluguri (contract §2.4). */
+/** Primele segmente de cale care nu pot fi sluguri (contract §2.4). Un slug are o cifră, începe cu „cod-” sau e al Constituției. */
 export const RESERVED = new Set(['api', 'date', 'p', 'cauta', '_static', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'urmaresc', 'despre', 'metodologie']);
 
 export function isValidSlug(s) {
   if (typeof s !== 'string' || s.length > 120 || !SLUG_RE.test(s)) return false;
   if (RESERVED.has(s) || s.startsWith('sitemap-')) return false;
-  return /\d/.test(s) || s.startsWith('cod-');
+  return /\d/.test(s) || s.startsWith('cod-') || s === 'constitutia-romaniei';
 }

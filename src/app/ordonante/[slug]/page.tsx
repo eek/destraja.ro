@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, FileText } from 'lucide-react';
 import { getOugAnalysis, getOugApprovals, getOugItems, getOugPageSlugs, getOugStates, ougLabel } from '@/lib/ordonante';
 import { isStale, staleness } from '@/lib/fresh';
+import { outdatedWhy } from '@/lib/law-change';
 import { getBalance } from '@/lib/balance';
 import { RISK } from '@/lib/risk';
 import { formatDateRo } from '@/lib/format';
@@ -17,7 +18,7 @@ import BillBalance from '@/components/bills/BillBalance';
 import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
 import { OugStateChip, UnrelatedFlag } from '@/components/ordonante/OugList';
 import UnrelatedChanges from '@/components/ordonante/UnrelatedChanges';
-import { ApprovalBlock, ApprovalSentence, approvalHeading } from '@/components/ordonante/OugApproval';
+import { ApprovalBlock, approvalHeading } from '@/components/ordonante/OugApproval';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -46,6 +47,7 @@ export default async function OugPage({ params }: PageProps) {
   if (!item || !analysis) notFound();
   const c = analysis.consensus;
   const fresh = staleness(slug);
+  const changed = analysis ? outdatedWhy(analysis, fresh) : null;
   const state = states.items[slug] ?? null;
   const approval = approvals.get(slug) ?? null;
   const label = ougLabel(item);
@@ -133,7 +135,7 @@ export default async function OugPage({ params }: PageProps) {
 
         <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council} slug={slug}>
           <ScoreHistory analysis={analysis} />
-          {isStale(fresh.analysis) && <StaleNote text="Textul ordonanței sau al legilor pe care le modifică s-a schimbat de la această analiză; se actualizează." />}
+          {changed && <StaleNote text={changed} />}
         </ModelsVerdict>
         {balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} docOf="ordonanței" />}
 
@@ -159,7 +161,7 @@ export default async function OugPage({ params }: PageProps) {
             <li className="flex items-start gap-2">
               <FileText className="mt-1.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
               <span>
-                <a href={`/acte/${slug}`} className={linkCls}>
+                <a href={`/acte/${item.acte ?? slug}`} className={linkCls}>
                   Textul ordonanței
                 </a>{' '}
                 în biblioteca actelor, cu forma publicată în Monitorul Oficial și legăturile spre actele pe care le modifică.
@@ -176,12 +178,6 @@ export default async function OugPage({ params }: PageProps) {
                 </span>
               </li>
             )}
-            <li className="flex items-start gap-2">
-              <FileText className="mt-1.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
-              <span>
-                <ApprovalSentence a={approval} />
-              </span>
-            </li>
           </ul>
           <p className="mt-6 text-xs leading-5 text-muted">
             Analiza a citit textul publicat în Monitorul Oficial, de pe Portalul Legislativ{item.nf ? ', nota de fundamentare de pe gov.ro' : ''} și, unde s-a putut,

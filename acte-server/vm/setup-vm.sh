@@ -4,6 +4,8 @@
 # Cheia NAS-ului pentru acte-sync: acte-server/vm/keys/acte-sync.pub (publică, în git).
 # Cheia Mac-ului pentru acte-release: ~/.ssh/acte_release.pub (creată o dată cu ssh-keygen, privata nu iese de pe Mac).
 set -euo pipefail
+# Fără opțiuni: orice altceva (și --help) arată doar comentariul de sus.
+[ $# -eq 0 ] || { grep '^#' "$0"; exit 2; }
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 VM=search@192.168.154.10

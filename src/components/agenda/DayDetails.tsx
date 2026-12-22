@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactNode, type RefObject, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ChevronDown, ExternalLink, Search } from 'lucide-react';
 import type { AgendaChamber } from '@/lib/agenda';
 import type { CalItem, CalSession } from '@/lib/agenda-calendar';
@@ -77,8 +77,8 @@ export default function DayDetails({
   const searched = zi < ix.data.builtFor;
   const bills = ix.data.bills;
 
-  const nextDay = ix.daysWith.find((d) => d > zi) ?? null;
-  const prevDay = ix.daysWith.findLast((d) => d < zi) ?? null;
+  const nextDay = ix.data.daysWith.find((d) => d > zi) ?? null;
+  const prevDay = ix.data.daysWith.findLast((d) => d < zi) ?? null;
 
   const q = normalize(filters.q.trim());
   const match = (sess: CalSession, it: CalItem) => {
@@ -390,7 +390,7 @@ function SessionSheet({
   const visible = showAll ? items.length : initialRows(items.length, ROWS);
   const bodyId = `sedinta-${zi}-${sess.key}`;
   const when = sess.ora ? `ora ${sess.ora}${sess.oraFinal ? `–${sess.oraFinal}` : ''}` : 'ora nu e anunțată';
-  const meta = [chamberOf(sess), when, sess.loc].filter(Boolean).join(' · ');
+  const meta = [chamberOf(sess), when, sess.loc ?? (sess.plen ? null : 'sala nu e anunțată')].filter(Boolean).join(' · ');
   const head = (
     <>
       <span className="min-w-0 flex-1">

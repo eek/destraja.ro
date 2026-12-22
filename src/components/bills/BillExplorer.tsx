@@ -1,8 +1,9 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { ChevronDown, Clock, Newspaper, Search, Users, Wrench, X } from 'lucide-react';
-import type { BillLite, RiskLevel } from '@/lib/types';
+import type { BillLite } from '@/lib/types';
+import { EMPTY, SENAT_SORTS, type SenatFilters, type SenatSort } from '@/lib/senat-list';
 import { countWord, initialRows, normalize } from '@/lib/format';
 import { byDeadline, byNewest, byRiskDesc, oneLiner, type RiskCounts } from '@/lib/stats';
 import { EmptyState, btnPrimary, btnSecondary, inputCls } from '@/components/ui';
@@ -10,38 +11,26 @@ import BillCard from './BillCard';
 import RiskFilter, { chipCls } from './RiskFilter';
 import { track, trackAttrs } from '@/lib/analytics';
 
-type SortKey = 'risc' | 'termen' | 'noi';
-const SORTS: { key: SortKey; label: string }[] = [
-  { key: 'risc', label: 'Riscul cel mai mare' },
-  { key: 'termen', label: 'Termenul cel mai apropiat' },
-  { key: 'noi', label: 'Cele mai noi proiecte' },
-];
-const PAGE = 9;
+/** Câte carduri arată lista întâi și câte adaugă „Arată încă”. */
+export const PAGE = 9;
 
+/** Lista cu filtre de pe /senat; filtrele și câte carduri sunt deschise stau în adresă și în istoric (useListAddress, în SenatClient). */
 export default function BillExplorer({
   bills,
   counts,
-  parties,
-  onPartiesChange,
-  initialRisk = 'all',
-  initialSoon = false,
+  filters,
+  visible,
+  onChange,
+  onMore,
 }: {
   bills: BillLite[];
   counts: RiskCounts;
-  parties: string[];
-  onPartiesChange: (parties: string[]) => void;
-  initialRisk?: RiskLevel | 'all';
-  initialSoon?: boolean;
+  filters: SenatFilters;
+  visible: number;
+  onChange: (patch: Partial<SenatFilters>) => void;
+  onMore: () => void;
 }) {
-  const [query, setQuery] = useState('');
-  const [risk, setRisk] = useState<RiskLevel | 'all'>(initialRisk);
-  const [group, setGroup] = useState('all');
-  const [soonOnly, setSoonOnly] = useState(initialSoon);
-  const [pressOnly, setPressOnly] = useState(false);
-  // Doar proiectele la care o schimbare punctuală ar face legea acceptabilă (scripts/straja-balance.mjs).
-  const [fixOnly, setFixOnly] = useState(false);
-  const [sort, setSort] = useState<SortKey>('risc');
-  const [visible, setVisible] = useState(PAGE);
+  const { q: query, risk, group, soon, press, fixable: fixOnly, parties, sort } = filters;
 
   const haystack = useMemo(
     () =>
@@ -65,36 +54,22 @@ export default function BillExplorer({
   const filtered = useMemo(() => {
     const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
     const list = bills.filter((b) => {
-      if (risk !== 'all' && b.analysis.consensus.riskLevel !== risk) return false;
-      if (group !== 'all' && !b.analysis.consensus.affectedGroups.includes(group)) return false;
-      if (soonOnly && !(b.daysRemaining >= 0 && b.daysRemaining <= 7)) return false;
-      if (pressOnly && b.press.recent === 0) return false;
+      if (risk && b.analysis.consensus.riskLevel !== risk) return false;
+      if (group && !b.analysis.consensus.affectedGroups.includes(group)) return false;
+      if (soon && !(b.daysRemaining >= 0 && b.daysRemaining <= 7)) return false;
+      if (press && b.press.recent === 0) return false;
       if (fixOnly && !b.balance?.fix) return false;
       if (parties.length && !parties.every((p) => b.parties.includes(p))) return false;
       const text = haystack.get(b.id) ?? '';
       return terms.every((t) => text.includes(t));
     });
     return list.sort(sort === 'termen' ? byDeadline : sort === 'noi' ? byNewest : byRiskDesc);
-  }, [bills, haystack, query, risk, group, soonOnly, pressOnly, fixOnly, parties, sort]);
+  }, [bills, haystack, query, risk, group, soon, press, fixOnly, parties, sort]);
   const fixable = useMemo(() => bills.filter((b) => b.balance?.fix).length, [bills]);
 
   const shown = initialRows(filtered.length, visible);
-  const hasFilters = query.trim() !== '' || risk !== 'all' || group !== 'all' || soonOnly || pressOnly || fixOnly || parties.length > 0;
-  const reset = () => {
-    setQuery('');
-    setRisk('all');
-    setGroup('all');
-    setSoonOnly(false);
-    setPressOnly(false);
-    setFixOnly(false);
-    onPartiesChange([]);
-    setVisible(PAGE);
-  };
-  const touch = <T,>(set: (v: T) => void) => (v: T) => {
-    set(v);
-    setVisible(PAGE);
-  };
-
+  const hasFilters = query.trim() !== '' || risk !== null || group !== null || soon || press || fixOnly || parties.length > 0;
+  const reset = () => onChange({ ...EMPTY, sort });
 
   return (
     <div>
@@ -106,7 +81,7 @@ export default function BillExplorer({
             <input
               type="search"
               value={query}
-              onChange={(e) => touch(setQuery)(e.target.value)}
+              onChange={(e) => onChange({ q: e.target.value })}
               placeholder="Caută: avocați, impozit, pensii, B563…"
               className={`${inputCls} pl-11 pr-4`}
             />
@@ -115,9 +90,9 @@ export default function BillExplorer({
             <span className="sr-only">Pe cine afectează</span>
             <Users className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted" aria-hidden />
             <select
-              value={group}
+              value={group ?? 'all'}
               onChange={(e) => {
-                touch(setGroup)(e.target.value);
+                onChange({ group: e.target.value === 'all' ? null : e.target.value });
                 track('bill_filter', { filter: 'affected_group', value: e.target.value });
               }}
               className={`${inputCls} appearance-none pl-11 pr-10`}>
@@ -134,9 +109,9 @@ export default function BillExplorer({
 
         <RiskFilter
           counts={counts}
-          value={risk === 'all' ? null : risk}
+          value={risk}
           onChange={(l) => {
-            touch(setRisk)(l ?? 'all');
+            onChange({ risk: l });
             track('bill_filter', { filter: 'risk', value: l ?? 'all' });
           }}
         />
@@ -146,10 +121,10 @@ export default function BillExplorer({
             {counts.closingSoon > 0 && (
               <button
                 type="button"
-                aria-pressed={soonOnly}
-                onClick={() => touch(setSoonOnly)(!soonOnly)}
-                {...trackAttrs('bill_filter', { filter: 'closing_soon', value: soonOnly ? 'off' : 'on' })}
-                className={chipCls(soonOnly)}
+                aria-pressed={soon}
+                onClick={() => onChange({ soon: !soon })}
+                {...trackAttrs('bill_filter', { filter: 'closing_soon', value: soon ? 'off' : 'on' })}
+                className={chipCls(soon)}
               >
                 <Clock className="h-4 w-4" aria-hidden />
                 Se închid în 7 zile
@@ -159,11 +134,11 @@ export default function BillExplorer({
             {counts.pressRecent > 0 && (
               <button
                 type="button"
-                aria-pressed={pressOnly}
-                onClick={() => touch(setPressOnly)(!pressOnly)}
-                {...trackAttrs('bill_filter', { filter: 'press_recent', value: pressOnly ? 'off' : 'on' })}
+                aria-pressed={press}
+                onClick={() => onChange({ press: !press })}
+                {...trackAttrs('bill_filter', { filter: 'press_recent', value: press ? 'off' : 'on' })}
                 title="Proiecte despre care a apărut cel puțin un articol în ultimele 7 zile"
-                className={chipCls(pressOnly)}
+                className={chipCls(press)}
               >
                 <Newspaper className="h-4 w-4" aria-hidden />
                 În presă în ultima săptămână
@@ -174,7 +149,7 @@ export default function BillExplorer({
               <button
                 type="button"
                 aria-pressed={fixOnly}
-                onClick={() => touch(setFixOnly)(!fixOnly)}
+                onClick={() => onChange({ fixable: !fixOnly })}
                 {...trackAttrs('bill_filter', { filter: 'fixable', value: fixOnly ? 'off' : 'on' })}
                 title="Proiecte la care o schimbare punctuală ar face legea acceptabilă"
                 className={chipCls(fixOnly)}
@@ -192,12 +167,12 @@ export default function BillExplorer({
               <select
                 value={sort}
                 onChange={(e) => {
-                  setSort(e.target.value as SortKey);
+                  onChange({ sort: e.target.value as SenatSort });
                   track('bill_filter', { filter: 'sort', value: e.target.value });
                 }}
                 className="h-10 appearance-none rounded-lg border border-line bg-surface pl-3 pr-9 text-sm font-semibold text-ink focus:border-brand focus:outline-none"
               >
-                {SORTS.map((s) => (
+                {SENAT_SORTS.map((s) => (
                   <option key={s.key} value={s.key}>
                     {s.label}
                   </option>
@@ -212,13 +187,13 @@ export default function BillExplorer({
       <div className="flex min-h-14 flex-wrap items-center justify-between gap-3 py-3">
         <p role="status" aria-live="polite" className="text-sm text-muted">
           <strong className="font-semibold text-ink">{countWord(filtered.length, 'proiect', 'proiecte')}</strong>
-          {hasFilters ? ' corespund alegerilor tale' : ' urmărite'}
+          {hasFilters ? ` ${filtered.length === 1 ? 'corespunde' : 'corespund'} alegerilor tale` : ' urmărite'}
         </p>
         <div className="flex flex-wrap items-center gap-2">
           {parties.length > 0 && (
             <button
               type="button"
-              onClick={() => onPartiesChange([])}
+              onClick={() => onChange({ parties: [] })}
               className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-brand-soft px-3 text-xs font-semibold text-ink"
             >
               Inițiatori: {parties.join(' + ')}
@@ -248,7 +223,7 @@ export default function BillExplorer({
         <>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {filtered.slice(0, shown).map((b) => (
-              <BillCard key={b.id} bill={b} onParty={(p) => onPartiesChange([p])} />
+              <BillCard key={b.id} bill={b} onParty={(p) => onChange({ parties: [p] })} />
             ))}
           </div>
           <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
@@ -256,7 +231,7 @@ export default function BillExplorer({
               Afișate {shown} din {filtered.length}
             </p>
             {shown < filtered.length && (
-              <button type="button" onClick={() => setVisible((v) => v + PAGE)} className={`${btnSecondary} min-h-12 px-5 text-sm`}>
+              <button type="button" onClick={onMore} className={`${btnSecondary} min-h-12 px-5 text-sm`}>
                 Arată încă {initialRows(filtered.length, visible + PAGE) - shown} proiecte
                 <ChevronDown className="h-4 w-4" aria-hidden />
               </button>

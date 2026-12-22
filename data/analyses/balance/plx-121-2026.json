@@ -2,84 +2,92 @@
   "slug": "plx-121-2026",
   "billId": "PL-x 121/2026",
   "schema": 2,
+  "revision": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-12-02T13:48:29.257Z",
-  "inputHash": "ad0f4357760c",
+  "updatedAt": "2026-12-18T09:06:41.990Z",
+  "basis": {
+    "text": "SF-1F458505",
+    "baseline": "fa6798ccacca90a7",
+    "analysis": 3.7,
+    "prompt": 2
+  },
   "riskScore": 3.7,
   "input": {
     "textChars": 2566,
     "memoChars": 8899,
     "baseline": {
       "file": "data/baseline/plx-121-2026.json",
-      "key": "cf4ec53fdd70ddf6",
+      "key": "fa6798ccacca90a7",
       "articlesShown": 2,
       "truncated": false
     }
   },
-  "summary": "Scop bun și impact redus, dar redactare defectuoasă: un articol este inaplicabil, iar jumătate din facilitate există deja în Codul fiscal.",
+  "summary": "O intenție bună de a ajuta lucrătorii independenți, stricată de o decontare imposibil de aplicat și de suprapuneri în Codul fiscal.",
   "good": [
     {
-      "text": "Introduce o deducere fiscală nouă, de până la 500 lei/an/persoană, pentru ochelari sau lentile de vedere la activități independente în sistem real, reducând impozitul pe venit cu cel mult 50 lei pe an.",
-      "article": "art. I pct. 1 (art. 68 alin. (4³) și (4⁵) Cod fiscal)",
-      "quote": "Deducerea cheltuielilor prevăzute la alineatul (4³) se aplică în limita a 500 lei/an/persoană pentru ochelarii sau lentilele de vedere",
+      "text": "Lucrătorii independenți impozitați în sistem real pot deduce până la 500 lei pe an pentru ochelari sau lentile de vedere, economisind până la 50 lei anual la impozitul pe venit.",
+      "article": "Art. I pct. 1 (art. 68 alin. (4³) și (4⁵))",
+      "quote": "Sunt cheltuieli deductibile la determinarea venitului net anual din activități independente cheltuielile pentru ochelari de vedere sau lentile de vedere",
       "weight": 2
     },
     {
-      "text": "Intrarea în vigoare este fixată la începutul anului fiscal (1 ianuarie 2027), oferind predictibilitate contribuabililor și evitând schimbări fiscale în mijlocul anului.",
-      "article": "art. III",
-      "quote": "Art.III.- Prezenta lege intră în vigoare la data de 01.01.2027.",
+      "text": "Legea intră în vigoare de la începutul anului fiscal următor, 1 ianuarie 2027, oferind contribuabililor și fiscului timp să se pregătească fără schimbări bruște în cursul anului.",
+      "article": "Art. III",
+      "quote": "Prezenta lege intră în vigoare la data de 01.01.2027.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Extinde la independenți decontarea ochelarilor prevăzută pentru bugetari, dar ei nu au angajator public; legea nu spune cine plătește, din ce buget și prin ce procedură, făcând articolul inaplicabil.",
-      "article": "art. II pct. 4 (art. V alin. (2¹) OUG nr. 53/2024)",
-      "quote": "Decontarea cheltuielilor aferente achiziției de dispositive medicale de corecție speciale se aplică și persoanelor care desfășoară activități independente, în aceleași condiții prevăzute pentru lucrătorii din cadrul autorităților și instituțiilor publice, prevăzute la alin. (1) și (2)",
+      "text": "Lucrătorii independenți primesc pe hârtie „decontarea” ochelarilor ca bugetarii, dar nu au angajator, iar legea nu spune ce instituție plătește, din ce buget și prin ce procedură, făcând măsura inaplicabilă sau fără finanțare.",
+      "article": "Art. II pct. 4 (art. V alin. (2¹))",
+      "quote": "Decontarea cheltuielilor aferente achiziției de dispositive medicale de corecție speciale se aplică și persoanelor care desfășoară activități independente, în aceleași condiții prevăzute pentru lucrătorii din cadrul autorităților și instituțiilor publice",
       "lawQuote": "vor deconta lucrătorilor care folosesc în mod obișnuit un echipament cu ecran de vizualizare pe o durată semnificativă a timpului normal de lucru achiziția de dispozitive de corecție speciale, în limita sumei de 500 lei/persoană.",
-      "weight": 3
-    },
-    {
-      "text": "Dublează o regulă deja existentă: deducerea de 400 euro/an pentru asigurări voluntare și abonamente medicale există deja la art. 68 alin. (5) lit. h) din Codul fiscal, iar repetarea fără corelare creează confuzie.",
-      "article": "art. I pct. 1 (art. 68 alin. (4³) și (4⁵) Cod fiscal)",
-      "quote": "și de 400 euro/an/persoană pentru primele de asigurare voluntară de sănătate, precum și serviciile medicale furnizate sub formă de abonament.",
-      "weight": 3
-    },
-    {
-      "text": "Reguli contradictorii pentru ochelari: Codul fiscal ar permite anual orice ochelari de vedere (500 lei/an), dar OUG 53/2024 cere examen oftalmologic, lucru la ecran și dispozitive speciale fără periodicitate anuală.",
-      "article": "art. I pct. 1 și art. II pct. 4",
-      "quote": "se aplică în limita a 500 lei/an/persoană pentru ochelarii sau lentilele de vedere",
-      "lawQuote": "beneficiază de dreptul prevăzut la alin. (1) în baza rezultatelor examenului oftalmologic care atestă faptul că pentru desfășurarea activității este necesară folosirea de dispozitive de corecție speciale",
       "weight": 2
     },
     {
-      "text": "Lista beneficiarilor (PFA, II și „alte forme juridice echivalente”) e vagă și poate exclude profesiile liberale și asocierile; în plus, facilitatea nu acoperă independenții impuși la normă de venit.",
-      "article": "art. I pct. 1 (art. 68 alin. (4⁴) Cod fiscal)",
+      "text": "Contribuabilii au deja în Codul fiscal (art. 68 alin. (5) lit. h)) deducerea de 400 euro/an pentru asigurări și abonamente medicale; dublarea ei fără corelare lasă neclar dacă plafonul se dublează și nu stabilește cursul de schimb.",
+      "article": "Art. I pct. 1 (art. 68 alin. (4³) și (4⁵))",
+      "quote": "în limita a 500 lei/an/persoană pentru ochelarii sau lentilele de vedere și de 400 euro/an/persoană pentru primele de asigurare voluntară de sănătate, precum și serviciile medicale furnizate sub formă de abonament.",
+      "weight": 2
+    },
+    {
+      "text": "Liber-profesioniștii (medici, avocați, contabili) și asocierile riscă respingerea deducerii din cauza formulei vagi „alte forme juridice echivalente”, iar independenții impozitați la normă de venit nu beneficiază deloc de facilitate.",
+      "article": "Art. I pct. 1 (art. 68 alin. (4⁴))",
       "quote": "Beneficiarii deducerilor prevăzute la alineatul (4³) sunt persoanele fizice autorizate, întreprinderile individuale și alte forme juridice echivalente, conform reglementărilor fiscale în vigoare.",
       "lawQuote": "Venitul net anual din activități independente se determină în sistem real, pe baza datelor din contabilitate, ca diferență între venitul brut și cheltuielile deductibile efectuate în scopul realizării de venituri",
       "weight": 2
     },
     {
-      "text": "Introduce cheltuieli „în scopul personal” fără derogare clară de la regula generală a art. 68, nu stabilește cursul de schimb pentru cei 400 euro și nu lămurește dacă „persoană” include și familia.",
-      "article": "art. I pct. 1 (art. 68 alin. (4³) și (4⁵) Cod fiscal)",
-      "quote": "cheltuielile pentru ochelari de vedere sau lentile de vedere, și primele de asigurare voluntară de sănătate, precum și serviciile medicale furnizate sub formă de abonament, plătite în scopul personal al contribuabilului.",
-      "lawQuote": "să fie efectuate în cadrul activităților independente, justificate prin documente;",
+      "text": "Cele două articole se contrazic privind ochelarii: Art. I permite deducerea oricăror ochelari sau lentile în limita a 500 lei/an, dar Art. II cere lucru la ecran, examen oftalmologic și dispozitive speciale, fără limită anuală.",
+      "article": "Art. I pct. 1 și Art. II pct. 4",
+      "quote": "Sunt cheltuieli deductibile la determinarea venitului net anual din activități independente cheltuielile pentru ochelari de vedere sau lentile de vedere",
+      "lawQuote": "în baza rezultatelor examenului oftalmologic care atestă faptul că pentru desfășurarea activității este necesară folosirea de dispozitive de corecție speciale sau, după caz, este necesară modificarea celor utilizate la momentul examinării.",
       "weight": 2
     },
     {
-      "text": "Greșeli de redactare și tehnică legislativă: art. II are punctul numerotat „4.” în loc de „1.”, titlul anunță o „modificare” inexistentă a OUG 53/2024, iar textul conține „dispositive” și o virgulă greșită.",
-      "article": "titlu, art. I pct. 1 și art. II pct. 4",
+      "text": "Codul fiscal cere ca o cheltuială deductibilă să fie făcută pentru obținerea veniturilor; proiectul acceptă cheltuieli „în scopul personal” fără derogare expresă și nu clarifică dacă plafonul pe „persoană” include și membrii familiei.",
+      "article": "Art. I pct. 1 (art. 68 alin. (4³) și (4⁵))",
+      "quote": "cheltuielile pentru ochelari de vedere sau lentile de vedere, și primele de asigurare voluntară de sănătate, precum și serviciile medicale furnizate sub formă de abonament, plătite în scopul personal al contribuabilului.",
+      "lawQuote": "Condițiile generale pe care trebuie să le îndeplinească cheltuielile efectuate în scopul desfășurării activității independente, pentru a putea fi deduse, în funcție de natura acestora, sunt:",
+      "weight": 1
+    },
+    {
+      "text": "Titlul anunță „modificarea și completarea” OUG 53/2024, deși legea doar o completează; Art. II începe greșit cu punctul „4.”, conține greșeala „dispositive” și nu extinde obligația de norme de aplicare la noul alineat.",
+      "article": "Titlu și Art. II pct. 4",
       "quote": "4. La articolul V, după alin.(2) se introduce un nou alineat, alin.(2¹), cu următorul cuprins:",
+      "lawQuote": "Normele de aplicare a prevederilor alin. (1) și (2) se aprobă prin hotărâre a Guvernului, la propunerea Ministerului Muncii și Solidarității Sociale și a Ministerului Finanțelor.",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Eliminarea art. II (inaplicabil) și scoaterea din art. I a dublurii de 400 euro deja existente în Codul fiscal ar lăsa o deducere simplă și aplicabilă pentru ochelari.",
+    "text": "Eliminarea Art. II (decontarea inaplicabilă) și scoaterea din Art. I a asigurărilor deja reglementate în Codul fiscal ar face legea coerentă și aplicabilă, rămânând de clarificat doar sfera exactă a beneficiarilor.",
     "removes": [
       0,
       1,
-      2
+      3,
+      5
     ],
     "levelAfter": "green",
     "scoreAfter": 1.5
@@ -87,7 +95,7 @@
   "quotes": {
     "checked": 8,
     "verified": 8,
-    "lawChecked": 4,
-    "lawVerified": 4
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

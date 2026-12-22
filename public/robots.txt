@@ -2,15 +2,13 @@
 # /api/ e pentru formulare, alerte și MCP, nu pentru căutare; /admin e panoul intern. /cauta și /acte-shell nu sunt blocate
 # aici: au noindex în pagină, iar Google trebuie să le poată citi ca să-l vadă.
 # /acte vine de la serverul actelor; regulile lui (acte-server/lib/server.mjs, robots.txt-ul lui) stau aici, singurul
-# robots.txt pe care îl citesc motoarele: API-ul, căutarea, formele consolidate datate și textele recunoscute automat nu se
-# indexează. Paginile actelor și sitemap-ul lor sunt deschise de la lansare (release.mjs --launch).
+# robots.txt pe care îl citesc motoarele: API-ul, căutarea și formele consolidate datate nu se indexează. Paginile actelor și sitemap-ul lor sunt deschise de la lansare (release.mjs --launch).
 User-agent: *
 Disallow: /api/
 Disallow: /admin
 Disallow: /acte/api/
 Disallow: /acte/cauta
 Disallow: /acte/*/forma
-Disallow: /acte/*/automat/
 Allow: /
 
 Sitemap: https://destraja.ro/sitemap.xml

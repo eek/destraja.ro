@@ -1,5 +1,27 @@
-Expunere de motive
+EXPUNERE DE MOTIVE
 
-Pentru a putea implementa o serie de proiecte de modernizare a infrastructurii, Primăria Municipiului Câmpina are nevoie de transferul terenurilor aferente liniei de cale ferată inoperabilă Câmpina-Câmpinița-Telega", care traversează localitatea de la est la vest, identificate prin nr. cadastrale 27543, 27544, 27558, din domeniul public al statului aflat în administrarea Ministerului Transporturilor și concesiunea CN CF CFR S.A., în domeniul public al Municipiului Câmpina. În conformitate cu Strategia Locală de Dezvoltare Durabilă a Municipiului Câmpina 2021-2027, aceste proiecte de modernizare a infrastructurii propun construirea unei noi căi de comunicație rutieră, care va asigura inclusiv accesul și legătura între Municipiul Câmpina și localitățile limitrofe, respective Telega, Brebu și Poiana Câmpina. În proiectul privind Strategia Locală de Dezvoltare Durabilă a Municipiului Câmpina 2021-2027 au fost identificată ca principală oportunitate de dezvoltare ,creșterea mobilității cu un grad mai mare de afectare a populației prin propunerea unei artere de circulație rutieră. În condițiile în care pe tronsonul de cale ferată menționat există porțiuni unde șina de cale ferată nu mai există, este acoperită în totalitate de vegetație necontrolată iar zona aferentă fiind afectată din cauza neexploatării și neîntreținerii acestui obiectiv, devenind o zonă insalubră cu urmări asupra siguranței cetățenilor, consider ca există justificarea acestui transfer întrucât obiectivul nu mai este funcțional, linia de cale ferată fiind închisă circulației trenurilor din anul 2013 și se află într-o stare de degradare continua, împreună cu podurile de cale ferată.
+LEGE pentru completarea art. 98, alin. (2) al Ordonanței de Urgență a Guvernului nr. 195/2005 privind protecția mediului.
 
-Senator PSD Laura Mihaela FULGEANU-MOAGHER
+Situația actuală: Din 2019 până în prezent Inspectoratul pentru Situații de Urgență a raportat la nivelul București-Ilfov peste 130 de intervenții în teren pentru incendiere de deșeuri, altele decât cele vegetale. În total, conform datelor ISU București-llfov, au fost arse peste 870 de tone de deșeuri, numai în București și localitățile ilfovene, iar acestea sunt numai accidentele reclamate sau sesizate. Poliția Județeană llfov raportează 186 de intervenții privind arderile de deșeuri, de la începutul lui 2020 până în septembrie 2021 și numai 6 sancțiuni aplicate și 2 dosare penale. Aceste cifre se referă numai la arderile de deșeuri și cauciucuri și anvelope.
+
+Fenomenul arderilor de deșeuri este unul de amploare, fiind practicat în gospodării și spații publice pe tot cuprinsul țării, cu impact asupra mediului și sănătății publice. Cauciucuri, resturi provenite din dezmembrări auto, cabluri și alte materiale compozite din aparatură electrică și electronică, deșeuri medicale și alte deșeuri periculoase sunt arse săptămânal pe domeniul public sau terenuri abandonate din apropierea unor comune și orașe. Cel mai recent studiu' realizat la nivel european și care a analizat în cinci localități din România nivelurile compușilor din atmosferă, ce se asociază cu arderile de deșeuri, arată că particulele poluante ce rezultă sunt de până la 40 de ori mai nocive decât cele rezultate în urma arderii lemnului, iar factorul de emisii a compușilor poliaromatici este de până la 1.000 de ori mai mare decât cel rezultat în urma arderii lemnului. Toxicitatea cea mai mare o are plasticul tip ABS din electrocasnice și electronice, ce eliberează compuși cu o toxicitate de 4.050 de ori mai mare decât a lemnului.
+
+In condițiile în care la nivelul orașelor ne confruntăm cu niveluri din ce în ce mai mari de poluare, iar autoritățile raportează efecte negative asupra cetățenilor, stoparea acestor arderi se impune. La nivelul României peste 29.000 de oameni mor prematur, anual, din cauze asociate poluării, iar costurile sociale sunt cele mai mari din Uniunea Europeană: peste 1.800 euro/cap de locuitor/an la nivelul României și 3.002 euro/cap de locuitor/an la nivelul Municipiului București, acesta fiind cel mai mare cost calculat la nivelul Uniunii. Garda Națională de Mediu a sesizat și comunicat în numeroase situații despre aceste arderi, documentând fenomenul, dar nu are pârghii legale suficiente pentru stoparea lor. Prin inițiativa noastră propunem transformarea în infracțiune a acțiunii de îngropare, ardere sau
+
+'"Analiza efectului arderilor rezidențiale de deșeuri solide asupra calității aerului în Europa Centrala și de Est" (finanțat de Comisia Europeană -Direcția Generală-Mediu, prin contractul de servicii: No 7.027737/2018/788206/SER/ENV.C.3) a fost realizat de partenerii: Universitatea Panonia (coordonatorul proiectului, Ungaria), Institutul Național de Cercetare - Dezvoltare pentru Optoelectronică INOE 2000 (România, Remote Sensing Inoc2000, Institutul de Cercetări pentru Instrumentație Analitică), Hungarian Meteorological Service (Ungaria), Institut Für Energie- Und Umwelttechnik E.V. (Germania), Flemish Institute For Technological Research (Belgia).
+
+incendiere a deșeurilor. Măsura se impune pentru oprirea acestor practici, extrem de nocive pentru mediu și sănătatea publică.
+
+1\. Impact bugetar: Nu este cazul
+
+2\. Impactul asupra sistemului juridic Politica la nivelul Uniunii Europene, dar și la nivel național este de interzicere a arderilor de deșeuri în afara facilităților autorizate în acest scop.
+
+4\. Consultări:
+
+Au existat discuții în cadrul Ministerului Mediului Apelor și Pădurilor și în cadrul Gărzii Naționale de Mediu, în urma cărora a rezultat necesitatea unei prevederi care să transformăm în infracțiuni acțiunile de îngropare, ardere și incendiere a deșeurilor.
+
+Față de cele expuse mai sus vă înaintez următoarea propunere legislativă.
+
+Initiator,
+
+lon-Dragoș Popescu Senator USR

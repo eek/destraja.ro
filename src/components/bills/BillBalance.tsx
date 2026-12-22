@@ -3,7 +3,7 @@ import type { BalanceItem, BillBalance as Balance, RiskLevel } from '@/lib/types
 import { summarize } from '@/lib/balance-summary';
 import { BalanceBar, balanceVerdict } from './BalanceBlock';
 import { RISK, fixLevel } from '@/lib/risk';
-import { fmt } from '@/lib/format';
+import { countWord, fmt } from '@/lib/format';
 import { modelFullName } from '@/lib/site';
 import Cited from '@/components/cite/Cited';
 import StaleNote from './StaleNote';
@@ -101,9 +101,9 @@ export default function BillBalance({ data, level, stale = false, docOf = 'proie
           Ce e bine și ce strică
         </h2>
         <p className="text-sm font-semibold tabular-nums">
-          <span className={data.good.length ? 'text-risk-green-text' : 'text-muted'}>{data.good.length === 1 ? '1 lucru bun' : `${data.good.length} lucruri bune`}</span>
+          <span className={data.good.length ? 'text-risk-green-text' : 'text-muted'}>{countWord(data.good.length, 'lucru bun', 'lucruri bune')}</span>
           <span className="text-muted"> · </span>
-          <span className="text-risk-red-text">{data.bad.length === 1 ? '1 problemă' : `${data.bad.length} probleme`}</span>
+          <span className="text-risk-red-text">{countWord(data.bad.length, 'problemă', 'probleme')}</span>
         </p>
       </div>
       {stale && <StaleNote className="mt-1" />}

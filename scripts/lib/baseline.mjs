@@ -17,6 +17,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { fetchAct, PortalError } from './legislatie.mjs';
 import { writeFileAtomic } from './atomic.mjs';
+import { readCdepIndex } from './cdep-index.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const BASELINE_DIR = path.join(ROOT, 'data', 'baseline');
@@ -35,6 +36,27 @@ export const NOTE =
 // forma aflată acum în dezbatere, la Senat forma inițiatorului.
 export const FORMS = { camera: 'forma_camera', senat: 'forma_senat', initiator: 'forma_initiatorului' };
 
+// ─── Stadiul ─────────────────────────────────────────────────────────────────────────────────────────────────────
+// Un proiect devenit lege, respins definitiv sau retras. După ce devine lege, forma consolidată de pe portal cuprinde chiar
+// modificările lui: B604/2026 (Legea nr. 224/2026) a fost reanalizat pe 21 decembrie 2026 față de Legea nr. 161/2003 deja
+// schimbată de el, iar pagina spunea că „abrogă un articol deja abrogat”. Baza lui rămâne cea de dinainte, iar analiza nu
+// se mai reface. „respinsa” e scris doar la cele respinse de ambele camere; „respinsa de Senat” merge mai departe.
+const ENDED = /^(?:lege \d|a devenit legea|respins[ăa]?(?:\s+definitiv.*)?$|respingere definitiv|retras|procedura legislativ[ăa] [îi]ncetat)/i;
+export const isEnded = (stage) => ENDED.test(stage ?? '');
+/** Numărul legii în care s-a transformat proiectul („224/2026”), din stadiu, sau null. */
+export function lawFromStage(stage) {
+  const m = /^(?:lege|a devenit legea nr\.?)\s*(\d+)\/(?:\d{1,2}\.\d{1,2}\.)?(\d{4})/i.exec(stage ?? '');
+  return m ? `${m[1]}/${m[2]}` : null;
+}
+/** Stadiul de pe fișă al proiectelor de la Senat și de la Cameră, după slug. */
+export function billStages(dataDir) {
+  return new Map([
+    ...readCdepIndex(dataDir).proiecte.map((p) => [p.slug, p.stadiu]),
+    ...(readJson(path.join(dataDir, 'senat-bills.json')) ?? []).map((b) => [b.slug, b.stage]),
+  ]);
+}
+let stages = null;
+
 // ─── Citirea proiectului ────────────────────────────────────────────────────────────────────────────────────────
 
 // Numărul unui articol, ca pe portal: „7^1”, „1270” (scris „1.270”).
@@ -42,12 +64,13 @@ const NUM = String.raw`(\d{1,3}(?:\.\d{3})+|\d+)(?:\s*\^\s*(\d+))?`;
 // „art 183” fără punct (Pl-x 150/2026) e tot un articol, dacă urmează cifre.
 const ART_REF = new RegExp(String.raw`\b(?:articol(?:ul|ului|ele|elor)?|art\.?)\s*${NUM}`, 'gi');
 // „se aprobă … cu următoarele modificări” e legea de aprobare a unei ordonanțe: punctele ei modifică ordonanța.
-const AMENDS = /\bse\s+(?:modific[ăa]|completeaz[ăa]|abrog[ăa]|introduc|aprob[ăa])|va\s+avea\s+urm[ăa]torul\s+cuprins/i;
+// „se aduc următoarele modificări și completări” (B714/2026).
+const AMENDS = /\bse\s+(?:modific[ăa]|completeaz[ăa]|abrog[ăa]|introduc|aprob[ăa]|aduc)|va\s+avea\s+urm[ăa]torul\s+cuprins/i;
 // Un rând care deschide modificările unui act se termină ca o instrucțiune; „se completează cu prevederile Legii …”
 // (trimitere, nu modificare) nu se termină așa. „cum urmează” fără „după” și „ćum” sunt din texte reale (PL-x 104/2026,
 // Pl-x 96/2026); „se completează cu următorul alineat” din Pl-x 456/2026.
 const INSTRUCTION =
-  /(?:dup[ăa]\s+)?[cć]\u0301?um\s+urmeaz[ăa]|urm[ăa]torul\s+(?:cuprins|con[țţ]inut)|se\s+abrog[ăa]|cu\s+urm[ăa]to(?:rul|arele|area)\s+(?:modific|alineat|articol|liter|punct)/i;
+  /(?:dup[ăa]\s+)?[cć]\u0301?um\s+urmeaz[ăa]|urm[ăa]torul\s+(?:cuprins|con[țţ]inut)|se\s+abrog[ăa]|(?:cu|se\s+aduc)\s+urm[ăa]to(?:rul|arele|area)\s+(?:modific|complet|alineat|articol|liter|punct)/i;
 // „se completează după articolul 47, cu un nou articol, articolul 47^1” (Pl-x 54/2026) e tot un articol nou.
 const NEW_ARTICLE = /\b(?:se\s+introduc\w*|cu)\s+\S+\s+no(?:u|i)\s+articol/i;
 // „După articolul 7 se introduce articolul 7^1” (fără „nou”): articolul numit după verb e cel nou.
@@ -246,6 +269,27 @@ function headerAct(line) {
 
 const short = (line) => (line.length > 300 ? `${line.slice(0, 300)}…` : line).trim();
 
+// Titlul proiectului: tot ce stă înaintea formulei de adoptare („Parlamentul României adoptă prezenta lege”).
+const ADOPTS = /\b(?:Parlamentul|Guvernul)\s+Rom[âa]niei\s+adopt[ăa]/i;
+/**
+ * Actul pe care titlul spune că îl modifică proiectul și articolele lui numite acolo („pentru modificarea și completarea
+ * art. 182 și 281 din Legea 207/2015”, Pl-x 453/2023), sau null: fără formula de adoptare, la legile de aprobare sau de
+ * respingere (titlul e al ordonanței) și când titlul numește mai multe acte, ca să nu ghicim al cui e un articol.
+ * @returns {{ act: object, nums: string[], title: string } | null}
+ */
+export function titleAct(text) {
+  const head = normalize(text.slice(0, 6000));
+  const end = head.search(ADOPTS);
+  if (end < 0) return null;
+  const title = head.slice(0, end).replace(/\s+/g, ' ').trim();
+  const verb = /\b(?:modificarea|completarea|abrogarea)\b/i.exec(title);
+  if (!verb || /\b(?:aprobarea|respingerea)\b/i.test(title.slice(0, verb.index))) return null;
+  const rest = title.slice(verb.index);
+  const found = [...rest.matchAll(ACT_G)].filter((m) => !approvalAt(rest, m));
+  if (!found.length || new Set(found.map((m) => actKey(actOf(m)))).size !== 1) return null;
+  return { act: actOf(found[0]), nums: articleNums(rest.slice(0, found[0].index), { last: true }), title };
+}
+
 /**
  * Rândurile proiectului fără textul nou citat. Textul introdus („„Art. 13. – (1) …”) are propriile puncte numerotate
  * („1. modifica structura…”) și propriile „se modifică”; le sărim de la rândul care începe cu ghilimele până la cel care
@@ -345,6 +389,11 @@ export function amendedArticles(text) {
     } else if (closes) current = null;
     else current?.body.push(line);
   }
+  // Niciun rând din corp nu numește actul („Art. 2 se modifică și va avea următorul conținut:”, Pl-x 829/2023): e cel din
+  // titlu, dacă titlul numește unul singur.
+  const titled = titleAct(text);
+  const byTitle = !sections.length && titled && lines.some(isStep);
+  if (byTitle) sections.push({ header: '', act: { ...titled.act, index: 0 }, body: lines });
 
   const acts = new Map();
   const entryOf = (act) => {
@@ -409,6 +458,9 @@ export function amendedArticles(text) {
       else unresolved(point, /\btitl|\bcapitol|\bsec[țţ]iun|\bpartea\b|\bcartea\b|\bmen[țţ]iun|\bnota\b/i.test(head) ? NOT_ARTICLE : 'punctul nu numește un articol');
     }
   }
+  // Actul e recunoscut, dar niciun articol al lui („La articolul din 1 Legea 81/2022…”, B621/2026): cele numite în titlu.
+  const entry = titled && acts.get(actKey(titled.act));
+  if (entry && !entry.repealed && (byTitle || !entry.articles.size)) for (const num of titled.nums) if (!entry.articles.has(num)) addTo(entry, num, 'amended', titled.title);
   // „Legea nr. … se modifică după cum urmează:” urmat de „Articol unic” și abia apoi de „La articolul 24 din Legea nr. …”
   // (Pl-x 43/2026): rândul de început fără articol nu e o instrucțiune pierdută dacă actul are articole din alt rând.
   return [...acts.values()].map(({ articles, unresolved, repealed, ...act }) => ({
@@ -616,8 +668,11 @@ const content = (acts) => JSON.stringify(acts.map(({ fetchedAt, ...a }) => a));
  */
 export async function buildBaseline({ billId, slug, form, textFile, text, before }, store, file = baselineFile(slug, form)) {
   const textHash = textHashOf(text);
-  const acts = await baselineForText(text, store);
   const prev = readJson(file);
+  if (prev && prev.method === BASELINE_METHOD && prev.textHash === textHash && prev.form === form && isEnded((stages ??= billStages(path.join(ROOT, 'data'))).get(slug))) {
+    return { baseline: prev, written: false };
+  }
+  const acts = await baselineForText(text, store);
   if (prev && prev.method === BASELINE_METHOD && prev.textHash === textHash && prev.form === form && (prev.before ?? null) === (before ?? null) && content(prev.acts) === content(acts)) {
     return { baseline: prev, written: false };
   }
@@ -793,6 +848,33 @@ function articleBlock(a, cap, oug = false) {
   return `--- ${a.label || label(a.num)}, ${oug ? 'înainte de ordonanță' : 'în vigoare'}:\n${body}${notes}`;
 }
 
+// Notele de sub un articol care spun doar ce s-a întâmplat cu textul de deasupra lor („(la 31-08-2026, Articolul 2 … a fost
+// modificat de …)”) sau că o sesizare a fost respinsă nu schimbă legea. Celelalte contează: o modificare care intră în
+// vigoare mai târziu, o decizie a Curții Constituționale, o dispoziție tranzitorie.
+const HISTORY_NOTE = /^\(la \d{2}-\d{2}-\d{4},|^(?:notă:\s*)?decizie de respingere/i;
+const plainText = (s) => normalize(s ?? '').replace(/ş/g, 'ș').replace(/ţ/g, 'ț').replace(/Ş/g, 'Ș').replace(/Ţ/g, 'Ț').replace(/\s+/g, ' ').trim();
+/**
+ * Cheia legii în vigoare: aceeași cât timp articolele atinse de proiect spun același lucru. Fără ziua în care a fost citit
+ * actul, adresa, titlul și istoria articolelor: până pe 22 decembrie 2026 cheia era a întregii secțiuni din prompt, cu
+ * „preluată pe 11.12.2026” cu tot, iar 427 din 496 de analize păreau învechite după orice schimbare a Codului fiscal.
+ */
+export function lawKey(baseline) {
+  const { before } = baseline;
+  const article = (a) => {
+    if (a.status !== 'found') return [a.num, a.status, Boolean(a.exists)];
+    // La o ordonanță, un articol schimbat de la publicarea ei e doar numit în prompt.
+    if (before && (lastChange(a.notes) ?? '') >= before) return [a.num, 'changed'];
+    return [a.num, plainText(a.text), (a.notes ?? []).map(plainText).filter((n) => n && !HISTORY_NOTE.test(n))];
+  };
+  const acts = baseline.acts.map((act) => [
+    actKey(act),
+    act.status,
+    ...(act.repealed ? [act.actText?.map((x) => plainText(x.text)) ?? act.actChars ?? null] : []),
+    act.articles.map(article),
+  ]);
+  return crypto.createHash('sha256').update(JSON.stringify(acts)).digest('hex').slice(0, 16);
+}
+
 /**
  * Secțiunea din prompt și ce se înregistrează în analiză. `text` e null când proiectul nu modifică un act găsit în text.
  * @returns {{ text: string|null, meta: object }}
@@ -841,7 +923,7 @@ export function baselinePrompt(baseline, file, { max: total = PROMPT_MAX } = {})
         pieces.push({ kind: 'other', act, text: () => `--- ${a.label || label(a.num)}: forma de pe portal e modificată din ${dayIso(changed)} (de ordonanță sau de un act de după ea); forma de dinainte nu e aici.` });
       } else if (a.status === 'found') pieces.push({ kind: 'article', act, a, text: (cap) => articleBlock(a, cap, Boolean(before)) });
       else if (a.status === 'new' && before) pieces.push({ kind: 'other', act, text: () => `--- ${label(a.num)}: articol nou, introdus de ordonanță; nu exista înainte în lege.` });
-      else if (a.status === 'new') pieces.push({ kind: 'other', act, text: () => `--- ${label(a.num)}: articol nou, introdus de proiect; nu există încă în lege.` });
+      else if (a.status === 'new') pieces.push({ kind: 'other', act, text: () => `--- ${label(a.num)}: articol nou, introdus de proiect; ${a.exists ? 'în lege există deja un articol cu acest număr.' : 'nu există încă în lege.'}` });
       else pieces.push({ kind: 'other', act, text: () => `--- ${label(a.num)}: nu apare în forma consolidată de pe portal.` });
     }
   }
@@ -896,7 +978,7 @@ export function baselinePrompt(baseline, file, { max: total = PROMPT_MAX } = {})
   const text = `${intro}\n${parts.join('\n')}`;
   meta.chars = text.length;
   meta.included = true;
-  meta.key = crypto.createHash('sha256').update(text).digest('hex').slice(0, 16);
+  meta.key = lawKey(baseline);
   return { text, meta };
 }
 

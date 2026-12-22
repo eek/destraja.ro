@@ -12,6 +12,8 @@
 // Senatul e mai îngăduitor decât Camera, dar cerem politicos: o cerere la cel puțin o secundă și jumătate, cu un
 // User-Agent care spune cine suntem.
 
+import { addsUp, partiesOf } from './votes.mjs';
+
 export const SENAT = 'https://www.senat.ro';
 const UA = 'DeStraja/1.0 (+https://destraja.ro; contact@destraja.ro)';
 const PAUSE_MS = 1500;
@@ -99,14 +101,33 @@ export function senatNumber(raw) {
   return m ? { nr: `${m[1].toUpperCase()}${m[2]}`, an: +m[3] } : null;
 }
 
-/** Grupurile cum le scrie Senatul („Senatori neafiliați”, „UUR (minorități)”) → numele de pe site. */
+/**
+ * Grupurile cum le scrie Senatul („Senatori neafiliați”, „UUR (minorități)”) → numele de pe site. PIR e grupul „PACE -
+ * Întâi România” (până în octombrie 2026), căruia și Camera, și fișele proiectelor îi spun PACE.
+ */
 export function senatParty(raw = '') {
   const p = clean(raw);
   if (!p || /neafilia|f[aă]r[aă] apartenen/i.test(p)) return 'Neafiliați';
   if (/minorit/i.test(p)) return 'Minorități';
   if (/^SOS\b/i.test(p)) return 'SOS';
+  if (/^PIR$/i.test(p)) return 'PACE';
   return p.toUpperCase();
 }
+
+// Numele întregi din lista senatorilor (FisaSenatori.aspx): „Grupul parlamentar al Partidului Social Democrat”.
+const GROUP_NAMES = [
+  [/neafilia/i, 'Neafiliați'],
+  [/social democrat/i, 'PSD'],
+  [/unirea rom[âa]nilor/i, 'AUR'],
+  [/na[țt]ional liberal/i, 'PNL'],
+  [/salva[țt]i rom[âa]nia/i, 'USR'],
+  [/democrate? maghiar/i, 'UDMR'],
+  [/[îi]nt[âa]i rom[âa]nia/i, 'PACE'],
+  [/s\.?\s?o\.?\s?s\.? rom[âa]nia/i, 'SOS'],
+  [/minorit/i, 'Minorități'],
+];
+/** Grupul din lista oficială a senatorilor, cu numele de pe site; null pentru un grup pe care nu-l știm încă. */
+export const senatGroup = (raw = '') => GROUP_NAMES.find(([re]) => re.test(clean(raw)))?.[1] ?? null;
 
 /** Voturile din plen legate din fișa Senatului: data, ce scrie pe rând și pagina votului. */
 export function parseSenatSheetVotes(html) {
@@ -120,6 +141,9 @@ export function parseSenatSheetVotes(html) {
   }
   return out;
 }
+
+/** Titlul proiectului de pe fișa lui de la Senat. */
+export const senatSheetTitle = (html) => clean(html.match(/lista-legis-table-title-container">\s*<p[^>]*>\s*<b>([\s\S]*?)<\/b>/i)?.[1] ?? '');
 
 const COLS = ['pentru', 'contra', 'abtinere', 'nu a votat'];
 // Senatul scrie numele de familie cu majuscule („ȘIPOȘ Eugen-Cristian”); pe site le scriem ca la Cameră.
@@ -145,7 +169,7 @@ export function parseSenatVote(html) {
   const groupTable = tables.find((t) => /<th>Grup<\/th>\s*<th>Pentru/i.test(t)) ?? '';
   const memberTable = tables.find((t) => /<th>Nume<\/th>/i.test(t)) ?? '';
   const n = (s) => Number(clean(s)) || 0;
-  const parties = [];
+  let parties = [];
   for (const [, row] of groupTable.matchAll(/<tr>([\s\S]*?)<\/tr>/gi)) {
     const c = cellsOf(row);
     if (c.length < 5) continue;
@@ -170,5 +194,8 @@ export function parseSenatVote(html) {
       ...(c[7] && clean(c[7]) && !/electronic/i.test(clean(c[7])) && { tip: clean(c[7]) }),
     });
   }
+  // Pe 29 iunie și pe 14 septembrie 2026 tabelul grupurilor era dublat sau triplat (PSD 54 la 89 de prezenți): când nu se
+  // adună la totaluri, grupurile se numără din lista nominală, care se adună.
+  if (!addsUp(parties, totals)) parties = partiesOf(members);
   return { date, numar, titlu, subiect, totals, parties, members };
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { BookmarkPlus, CalendarPlus, Check, Link2 } from 'lucide-react';
 import {
   type Changes,

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { getAllBillsLite } from '@/lib/bills';
-import { computeMpStats } from '@/lib/stats';
+import { mpKey } from '@/lib/stats';
 import { getCdepSigned } from '@/lib/cdep';
-import { countWord, slugify } from '@/lib/format';
+import { countWord } from '@/lib/format';
 import { Container } from '@/components/ui';
 import MpDirectory from '@/components/mps/MpDirectory';
-import { getMpContacts } from '@/lib/mp-contacts';
+import { getMpContacts, getMpSeats } from '@/lib/mp-contacts';
+import { getMpStats } from '@/lib/mp-pages';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/parlamentari' },
@@ -16,18 +17,13 @@ export const metadata: Metadata = {
 export default async function MpsPage() {
   const bills = await getAllBillsLite();
   const chamber = await getCdepSigned();
-  const mpStats = computeMpStats([...bills, ...chamber]);
+  const mpStats = await getMpStats();
   const levels = Object.fromEntries([...bills, ...chamber].map((b) => [b.id, b.analysis.consensus.riskLevel]));
-  const contacts = await getMpContacts();
   // Circumscripția fiecărui parlamentar în funcție (sau organizația minorității), pentru „Cine te reprezintă?”.
-  const seats = Object.fromEntries(
-    Object.entries(contacts)
-      .filter(([, c]) => c.matched && (c.constituency?.name || c.constituency?.national))
-      .map(([name, c]) => [slugify(name), { county: c.constituency?.name ?? null, national: c.constituency?.national ?? null }]),
-  );
-  const withEmail = Object.entries(contacts)
+  const seats = await getMpSeats();
+  const withEmail = Object.entries(await getMpContacts())
     .filter(([, c]) => c.matched && c.emails.length > 0)
-    .map(([name]) => name);
+    .map(([name]) => mpKey(name));
   return (
     <Container className="py-12 sm:py-16">
       <div className="max-w-2xl">
@@ -41,7 +37,7 @@ export default async function MpsPage() {
         <MpDirectory mpStats={mpStats} levels={levels} withEmail={withEmail} seats={seats} />
       </div>
       <p className="mt-8 max-w-2xl text-xs leading-5 text-muted">
-        Semnătura pe un proiect arată doar cine l-a inițiat, nu cum va vota. Lista cuprinde inițiatorii proiectelor din consultarea publică a Senatului și ai proiectelor din 2026 de la Camera Deputaților pe care le-am analizat; proiectele Guvernului nu au semnături de parlamentari. Pe pagina fiecăruia găsești și restul proiectelor pe care le-a semnat, inclusiv cele neanalizate și cele din mandatul de dinainte.
+        Semnătura pe un proiect arată doar cine l-a inițiat, nu cum va vota. Lista cuprinde inițiatorii proiectelor din consultarea publică a Senatului și ai proiectelor înregistrate din 2026 încoace la Camera Deputaților pe care le-am analizat; proiectele Guvernului nu au semnături de parlamentari. Pe pagina fiecăruia găsești și restul proiectelor pe care le-a semnat, inclusiv cele neanalizate și cele din mandatul de dinainte.
       </p>
     </Container>
   );

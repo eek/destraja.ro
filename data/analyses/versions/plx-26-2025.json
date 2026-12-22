@@ -1,0 +1,136 @@
+{
+  "slug": "plx-26-2025",
+  "billId": "PL-x 26/2025",
+  "updatedAt": "2026-12-18T08:29:19.225Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L546FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Certificatul de integritate comportamentală (cazierul pentru infracțiuni sexuale) se va putea obține online, gratuit",
+      "summaryTlDr": "Lege benignă și utilă: oricine are nevoie de certificat, de exemplu angajații din educație, sănătate sau cei care lucrează cu copii, îl poate obține gratuit și online, fără drum la ghișeu, la fel ca în cazul cazierului judiciar. Proiectul nu ia nimănui vreun drept. Problemele sunt doar de redactare: articolele tranzitorii sunt puse în locul greșit, iar textul nu spune cum sunt protejate datele sensibile la accesul online.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": null
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/20/6/se796.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Certificatul de integritate comportamentală, disponibil și electronic",
+      "summaryTlDr": "Proiectul permite oamenilor să obțină gratuit certificatul și în format electronic, reducând drumurile la poliție. Nu introduce taxe, sancțiuni sau restrângeri de drepturi; principala problemă este redactarea termenului pentru procedurile de aplicare.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Adoptat tacit de Senat fără modificări de fond: certificat de integritate gratuit și online",
+      "summary": "Senatul a adoptat tacit proiectul în forma inițiatorului. S-au schimbat doar antetul, formula de adoptare și semnătura. Regulile rămân aceleași: certificatul de integritate comportamentală poate fi cerut gratuit și în formă electronică.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Fără autentificare puternică, jurnalizarea accesărilor sau verificare online a autenticității certificatului",
+            "major": true,
+            "article": "art. 1 (art. 16 alin. (5))"
+          },
+          {
+            "text": "Art. 29 inserat în legea de bază: „prezenta lege” face termenul incert",
+            "major": false,
+            "article": "art. 2 (art. 29)"
+          },
+          {
+            "text": "Dreptul nu e amânat expres până la ordin, deci exercitarea poate întârzia",
+            "major": false,
+            "article": "art. 2 (art. 29)"
+          },
+          {
+            "text": "Procedurile sunt delegate integral unui ordin comun MAI și al ministrului digitalizării",
+            "major": false,
+            "article": "art. 2 (art. 29)"
+          },
+          {
+            "text": "Denumirea ministrului digitalizării poate deveni depășită și bloca emiterea ordinului",
+            "major": false,
+            "article": "art. 2 (art. 29)"
+          },
+          {
+            "text": "Art. 30, privind republicarea, rămâne inutil în corpul legii republicate",
+            "major": false,
+            "article": "art. 2 (art. 30)"
+          },
+          {
+            "text": "Titlul spune „modificarea”, dar proiectul doar completează legea",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Art. 2 nu numește actul normativ în care se fac inserările",
+            "major": false,
+            "article": "art. 2"
+          }
+        ],
+        "good": [
+          {
+            "text": "Certificatul de integritate comportamentală se eliberează gratuit și în formă electronică",
+            "major": true,
+            "article": "art. 1 (art. 16 alin. (5))"
+          },
+          {
+            "text": "Certificatul electronic are semnătură calificată și e asimilat înscrisurilor autentice",
+            "major": true,
+            "article": "art. 1 (art. 16 alin. (5))"
+          },
+          {
+            "text": "Solicitantul nu trebuie să cumpere o semnătură electronică proprie",
+            "major": true,
+            "article": "art. 1 (art. 16 alin. (5))"
+          },
+          {
+            "text": "Modalitățile existente rămân, fără schimbări în Registru, sancțiuni sau efecte retroactive",
+            "major": false,
+            "article": null
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 3,
+        "same": 0.63
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "4b10359cf62ac3ab",
+        "b": "c13f5a1cbda97344",
+        "findings": "3469a258d32f665e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-18T08:29:19.225Z"
+    }
+  ]
+}

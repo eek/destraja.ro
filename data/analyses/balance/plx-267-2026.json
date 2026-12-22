@@ -2,75 +2,80 @@
   "slug": "plx-267-2026",
   "billId": "Pl-x 267/2026",
   "schema": 2,
+  "revision": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-12-02T13:53:09.445Z",
-  "inputHash": "c650a93ebaf5",
+  "updatedAt": "2026-12-18T09:07:35.825Z",
+  "basis": {
+    "text": "SF-CFD8AF2E",
+    "baseline": "d2b4127df6118ad6",
+    "analysis": 3.7,
+    "prompt": 2
+  },
   "riskScore": 3.7,
   "input": {
     "textChars": 2303,
     "memoChars": 14324,
     "baseline": {
       "file": "data/baseline/plx-267-2026.json",
-      "key": "24fe432d66b7f52b",
+      "key": "d2b4127df6118ad6",
       "articlesShown": 2,
       "truncated": false
     }
   },
-  "summary": "Un scop bun pentru siguranța rutieră, dar redactat grăbit, cu formulări vagi privind vina și identitatea adultului amendat.",
+  "summary": "Scop util pentru siguranța copiilor în trafic, dar slăbit de formulări vagi privind vinovăția adulților și de un alineat redundant.",
   "good": [
     {
-      "text": "Introduce în sfârșit o amendă pentru adulții care lasă copii sub 14 ani pe trotinete electrice pe drumurile publice; legea interzice deja asta, dar minorii nu pot fi amendați, așa că regula era greu de aplicat.",
-      "article": "art. unic pct. 1 și 2",
+      "text": "Acoperă un gol din legea rutieră: introduce obligația adulților de a preveni folosirea trotinetelor electrice de către copii sub 14 ani și o amendă din clasa a III-a (6–8 puncte-amendă), chiar și fără accident.",
+      "article": "art. unic pct. 1–2 (art. 70 alin. (2¹), art. 101 alin. (1) pct. 8¹)",
       "quote": "Părinții, tutorii, precum și persoanele cărora minorul le este încredințat ori se află în supravegherea acestora sunt obligați să ia măsurile necesare pentru respectarea acestei interdicții",
       "lawQuote": "Pentru a conduce o bicicletă sau o trotinetă electrică pe drumurile publice, conducătorul acesteia trebuie să aibă vârsta de cel puțin 14 ani.",
-      "weight": 3
+      "weight": 2
     },
     {
-      "text": "Responsabilizează adultul, nu copilul, și limitează sancțiunea la amendă din clasa a III-a (6–8 puncte-amendă), fără a introduce suspendarea permisului de conducere sau puncte de penalizare.",
-      "article": "art. unic pct. 2",
+      "text": "Nu sancționează copilul și nu atinge permisul auto al adultului: amenda din clasa a III-a vizează doar conduita adultului responsabil, fără puncte de penalizare și fără suspendarea dreptului de a conduce.",
+      "article": "art. unic pct. 2 (art. 101 alin. (1) pct. 8¹)",
       "quote": "La articolul 101 alineatul (1), după punctul 8 se introduce un nou punct, pct. 8¹, cu următorul cuprins:",
       "lawQuote": "Constituie contravenții și se sancționează cu amenda prevăzută în clasa a III-a de sancțiuni următoarele fapte săvârșite de persoane fizice:",
-      "weight": 2
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Sancționează și simpla «nesupraveghere», fără a cere ca adultul să fi știut sau să fi putut împiedica fapta (de ex. copilul ia trotineta unui coleg), cu aceeași amendă mare ca pentru condusul sub influența alcoolului.",
-      "article": "art. unic pct. 2",
-      "quote": "nerespectarea obligației prevăzute la art. 70 alin. (2¹), constând în permiterea, tolerarea sau nesupravegherea de către părinți, tutori ori persoanele cărora minorul le era încredințat sau sub a căror supraveghere se afla la momentul faptei",
-      "lawQuote": "nerespectarea de către conducătorul unei biciclete sau trotinete electrice a interdicției privind circulația sub influența alcoolului, a substanțelor psihoactive",
+      "text": "Părinții, bunicii sau bonele pot primi amenzi din clasa a III-a chiar fără să fi știut de faptă, fiindcă «nesupravegherea» nu are prag clar de vinovăție și lasă loc sancționării automate.",
+      "article": "art. unic pct. 2 (art. 101 alin. (1) pct. 8¹)",
+      "quote": "nerespectarea obligației prevăzute la art. 70 alin. (2¹), constând în permiterea, tolerarea sau nesupravegherea de către părinți, tutori ori persoanele cărora minorul le era încredințat",
       "weight": 3
     },
     {
-      "text": "Nu clarifică cine primește amenda când sunt mai mulți responsabili (ambii părinți sau doar bunicul ori profesorul de față) și omite situația când minorul e în grija unei instituții, art. 101 vizând doar persoane fizice.",
-      "article": "art. unic pct. 1 și 2",
-      "quote": "Părinții, tutorii, precum și persoanele cărora minorul le este încredințat ori se află în supravegherea acestora sunt obligați să ia măsurile necesare",
+      "text": "Părinții și supraveghetorii de moment nu știu cine plătește când sunt mai mulți responsabili; legea nu stabilește prioritatea între ei și lasă neacoperite instituțiile, art. 101 vizând doar persoane fizice.",
+      "article": "art. unic pct. 1–2 (art. 70 alin. (2¹), art. 101 alin. (1) pct. 8¹)",
+      "quote": "de către părinți, tutori ori persoanele cărora minorul le era încredințat sau sub a căror supraveghere se afla la momentul faptei",
       "lawQuote": "Constituie contravenții și se sancționează cu amenda prevăzută în clasa a III-a de sancțiuni următoarele fapte săvârșite de persoane fizice:",
-      "weight": 3
+      "weight": 2
     },
     {
-      "text": "Alin. (2¹) al art. 101 e inutil și creează falsa impresie de protecție: repetă că adultul primește procesul-verbal și trimite la Codul civil, unde răspunderea părinților există deja, fără să grăbească recuperarea pagubelor.",
-      "article": "art. unic pct. 3",
+      "text": "Păgubiții din accidente nu primesc niciun mecanism rapid de despăgubire: alin. (2¹) doar repetă că procesul-verbal se face pe numele adultului și trimite declarativ la Codul civil, fără a evita procesele lungi.",
+      "article": "art. unic pct. 3 (art. 101 alin. (2¹))",
       "quote": "se întocmește pe numele părintelui, tutorelui ori al persoanei căreia minorul îi era încredințat sau sub a cărei supraveghere se afla la momentul faptei. Acesta răspunde civil pentru prejudiciile cauzate, potrivit dispozițiilor Codului civil.",
       "weight": 2
     },
     {
-      "text": "Dublează interdicția de 14 ani deja existentă la art. 70 alin. (2), dar înlocuiește termenul «conducerea» cu mai vagul «folosirea» și ignoră bicicletele, deși legea impune aceeași limită de 14 ani pentru ambele.",
-      "article": "art. unic pct. 1 și 2",
+      "text": "Dublează interdicția de 14 ani deja existentă la art. 70 alin. (2), lasă bicicletele fără sancțiune și folosește termenul neclar «folosirea» în loc de «conducerea», putând prinde și fapte fără risc.",
+      "article": "art. unic pct. 1 (art. 70 alin. (2¹))",
       "quote": "Este interzisă folosirea trotinetelor electrice pe drumurile publice de către minori care nu au împlinit vârsta de 14 ani.",
       "lawQuote": "Pentru a conduce o bicicletă sau o trotinetă electrică pe drumurile publice, conducătorul acesteia trebuie să aibă vârsta de cel puțin 14 ani.",
       "weight": 2
     },
     {
-      "text": "Redactare neglijentă: titlul repetă «și completarea și completarea», lipsesc paranteze și semne de punctuație la textele noi, iar formula finală trimite la lege organică (art. 76 alin. (1)), deși reglementează contravenții.",
-      "article": "titlu, art. unic pct. 1–3 și formula de atestare",
+      "text": "Redactarea conține erori vizibile: titlul repetă «și completarea și completarea», lipsesc semnele de punctuație la finalul noilor texte, iar formularea privind supraveghetorii are dezacorduri gramaticale.",
+      "article": "titlu, art. unic pct. 1–2",
       "quote": "pentru modificarea și completarea și completarea Ordonanței de Urgență a Guvernului nr. 195/2002 privind circulația pe drumurile publice",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Clarificarea art. 101 alin. (1) pct. 8¹ astfel încât să ceară culpa clară și să desemneze strict adultul care supraveghea efectiv copilul la momentul faptei, împreună cu eliminarea art. 101 alin. (2¹) redundant.",
+    "text": "Definirea clară a vinovăției și a supraveghetorului responsabil la art. 101 alin. (1) pct. 8¹ și eliminarea alin. (2¹) redundant ar rezolva riscurile majore de aplicare arbitrară.",
     "removes": [
       0,
       1,
@@ -82,7 +87,7 @@
   "quotes": {
     "checked": 7,
     "verified": 7,
-    "lawChecked": 5,
-    "lawVerified": 5
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

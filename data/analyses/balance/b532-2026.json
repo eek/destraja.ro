@@ -2,79 +2,74 @@
   "slug": "b532-2026",
   "billId": "B532/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T14:31:07.338Z",
-  "inputHash": "5e35b7f5b99a",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-17T15:25:47.772Z",
+  "basis": {
+    "text": "SF-B048D2BF",
+    "baseline": "f3dd0c710464ba8d",
+    "analysis": 6.7,
+    "prompt": 2
+  },
   "riskScore": 6.7,
   "input": {
     "textChars": 1437,
     "memoChars": 2469,
     "baseline": {
       "file": "data/baseline/b532-2026.json",
-      "key": "8ea6c989baf0463b",
+      "key": "f3dd0c710464ba8d",
       "articlesShown": 2,
       "truncated": false
     }
   },
-  "summary": "O înăsprire care poate ajuta siguranța rutieră, dar care elimină protecția specială la calea ferată și introduce sancțiuni contradictorii.",
+  "summary": "Un scop legitim pentru siguranța rutieră, dar scris atât de defectuos încât șterge sancțiunea pentru trecerea pe roșu la calea ferată, se contrazice singur și permite anularea permisului fără judecător.",
   "good": [
     {
-      "text": "Anularea permisului și interdicția de examen pentru trei ani pot reduce expunerea celorlalți participanți la șoferii care circulă pe contrasens pe autostradă sau drum expres, față de suspendarea actuală de 120 de zile.",
+      "text": "Prevede o sancțiune mult mai dură pentru mersul pe contrasens pe autostradă sau drum expres — anularea permisului și 3 ani interdicție de examen, față de 120 de zile suspendare acum — vizând reducerea accidentelor frontale mortale.",
       "article": "art. unic pct. 1",
-      "quote": "sancțiunea contravențională complementară a anulării permisului de conducere, cu interdicția de a se prezenta la un nou examen pentru obținerea dreptului de a conduce pentru o perioadă de 3 ani",
-      "lawQuote": "suspendării exercitării dreptului de a conduce pentru o perioadă de 120 de zile",
-      "weight": 3
+      "quote": "circulația pe contrasens pe autostradă sau pe drumurile expres, caz în care se aplică amenda prevăzută în clasa a IV-a de sancțiuni și sancțiunea contravențională complementară a anulării permisului de conducere",
+      "lawQuote": "sancțiunii complementare a suspendării exercitării dreptului de a conduce pentru o perioadă de 120 de zile",
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Înlocuirea lit. b) elimină încadrarea care sancționează neoprirea la bariere coborâte sau semnale feroviare active cu amendă și suspendare de 120 de zile. Nu înseamnă automat dispariția oricărei sancțiuni pentru faptă.",
+      "text": "Șoferii cu permis românesc riscă anularea permisului și 3 ani interdicție de examen printr-un simplu proces-verbal al poliției, fără decizia unui judecător, deși acum toate cazurile de anulare cer hotărâre judecătorească.",
+      "article": "art. unic pct. 1 și 2",
+      "quote": "sancțiunea contravențională complementară a anulării permisului de conducere, cu interdicția de a se prezenta la un nou examen pentru obținerea dreptului de a conduce pentru o perioadă de 3 ani",
+      "lawQuote": "titularul permisului de conducere a fost condamnat printr-o hotărâre judecătorească rămasă definitivă pentru o infracțiune care a avut ca rezultat uciderea sau vătămarea corporala a unei persoane",
+      "weight": 3
+    },
+    {
+      "text": "Șoferii sancționați pot avea permisul anulat imediat după procesul-verbal, înainte ca instanța să judece contestația: noua lit. g) nu cere ca sancțiunea să fie definitivă, deși lit. b) leagă interdicția de 3 ani de definitivare.",
+      "article": "art. unic pct. 2",
+      "quote": "titularul permisului de conducere a fost sancționat contravențional pentru fapta prevăzută la art. 102 alin. (4) lit. b).",
+      "weight": 3
+    },
+    {
+      "text": "Proiectul șterge accidental din art. 102 alin. (4) lit. b) sancțiunea pentru neoprirea la calea ferată cu barierele coborâte sau semnalele active, eliminând temeiul amenzii maxime și al suspendării de 120 de zile pentru o faptă letală.",
       "article": "art. unic pct. 1",
       "quote": "La articolul 102 alineatul (4), litera b) se modifică și va avea următorul cuprins:",
-      "lawQuote": "b) neoprirea la trecerea la nivel cu calea ferată când barierele sau semibarierele sunt coborâte ori în curs de coborâre sau când semnalele cu lumini roșii și/sau sonore sunt în funcțiune;",
+      "lawQuote": "neoprirea la trecerea la nivel cu calea ferată când barierele sau semibarierele sunt coborâte ori în curs de coborâre sau când semnalele cu lumini roșii și/sau sonore sunt în funcțiune;",
       "weight": 3
     },
     {
-      "text": "Contrasensul rămâne sancționat și la lit. c), iar începutul alineatului impune suspendarea de 120 de zile. Noua lit. b) prevede anularea și trei ani fără examen, fără să clarifice ce sancțiune se aplică sau dacă se cumulează.",
-      "article": "art. unic pct. 1; art. 102 alin. (4), partea introductivă și lit. c), nemodifica",
-      "quote": "și sancțiunea contravențională complementară a anulării permisului de conducere",
-      "lawQuote": "c) efectuarea, de către conducătorul de autovehicul, pe autostradă sau pe drumul expres, a manevrei de întoarcere sau de mers înapoi, a circulației în sens contrar sensului de circulație,",
+      "text": "Mersul pe contrasens pe autostradă rămâne sancționat cu 120 de zile suspendare la lit. c) și în partea introductivă a art. 102 alin. (4), contrazicând anularea din noua lit. b); polițistul poate alege arbitrar sancțiunea.",
+      "article": "art. unic pct. 1",
+      "quote": "circulația pe contrasens pe autostradă sau pe drumurile expres, caz în care se aplică amenda prevăzută în clasa a IV-a de sancțiuni și sancțiunea contravențională complementară a anulării permisului de conducere",
+      "lawQuote": "efectuarea, de către conducătorul de autovehicul, pe autostradă sau pe drumul expres, a manevrei de întoarcere sau de mers înapoi, a circulației în sens contrar sensului de circulație",
       "weight": 3
     },
     {
-      "text": "Noul caz de anulare nu cere o hotărâre judecătorească prealabilă, iar lit. g) nu cere nici definitivarea sancțiunii, deși de ea depind cei trei ani. Există risc de aplicare prematură; contestarea în instanță rămâne posibilă.",
-      "article": "art. unic pct. 1 și 2",
-      "quote": "g) titularul permisului de conducere a fost sancționat contravențional pentru fapta prevăzută la art. 102 alin. (4) lit. b).",
-      "lawQuote": "titularul permisului de conducere a fost condamnat printr-o hotărâre judecătorească rămasă definitivă",
-      "weight": 3
-    },
-    {
-      "text": "Anularea și durata fixă de trei ani nu disting între prima abatere și repetarea faptei ori între împrejurări. Rigiditatea poate produce sancțiuni disproporționate, mai ales când conducerea este mijlocul de trai.",
-      "article": "art. unic pct. 1 și 2",
-      "quote": "cu interdicția de a se prezenta la un nou examen pentru obținerea dreptului de a conduce pentru o perioadă de 3 ani",
-      "weight": 2
-    },
-    {
-      "text": "Art. 114 permite anularea numai a permiselor românești. Proiectul nu stabilește expres o interdicție echivalentă de trei ani de a conduce în România cu permis străin, lăsând un regim neclar și potențial inegal.",
-      "article": "art. unic pct. 1 și 2; art. 114 alin. (1), partea introductivă nemodificată",
-      "quote": "g) titularul permisului de conducere a fost sancționat contravențional pentru fapta prevăzută la art. 102 alin. (4) lit. b).",
+      "text": "Șoferii cu permis străin care merg pe contrasens în România scapă de anulare și interdicția de 3 ani: art. 114 alin. (1) vizează doar permisele românești, iar proiectul nu introduce o interdicție echivalentă pe teritoriul țării.",
+      "article": "art. unic pct. 2",
+      "quote": "La articolul 114 alineatul (1), după litera f) se introduce o nouă literă, lit. g), cu următorul cuprins:",
       "lawQuote": "Anularea permisului de conducere eliberat de autoritatea română se dispune în următoarele cazuri:",
       "weight": 2
     }
   ],
-  "fix": {
-    "text": "Păstrați lit. b) feroviară, reglementați numai la lit. c) o suspendare proporțională și individualizabilă, cu derogare expresă de la cele 120 de zile, și eliminați noua lit. g) de la art. 114.",
-    "removes": [
-      0,
-      1,
-      2,
-      3,
-      4
-    ],
-    "levelAfter": "yellow",
-    "scoreAfter": 2.5
-  },
+  "fix": null,
   "quotes": {
     "checked": 6,
     "verified": 6,

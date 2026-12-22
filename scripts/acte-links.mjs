@@ -14,6 +14,7 @@ import zlib from 'node:zlib';
 import readline from 'node:readline';
 import { register } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { writeFileAtomic } from './lib/atomic.mjs';
 
 register('./lib/ts-resolve.mjs', import.meta.url);
 const { findCites, CONSTITUTION_KEY } = await import('../src/lib/linkify.ts');
@@ -162,7 +163,7 @@ try {
       }
     }
     if (!a.slug) continue;
-    if (a.kind === 'constitutia' && a.year === 1991) constitution.push(a.slug);
+    if (/^constituti[ae]$/.test(a.kind) && a.year === 1991) constitution.push(a.slug);
     // „1.391”: numerele mari au punct de mii.
     const raw = String(a.number ?? '').replace(/\./g, '');
     const n = /^\d+$/.test(raw) ? String(Number(raw)) : null;
@@ -224,7 +225,7 @@ const out = {
 };
 const json = `${JSON.stringify(out, null, 1)}\n`;
 const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : null;
-if (old !== json) fs.writeFileSync(OUT, json);
+if (old !== json) writeFileAtomic(OUT, json);
 log(
   `${out.counts.linked} legate, ${out.counts.missing} lipsă din bibliotecă, ${out.counts.ambiguous} ambigue (generația ${generation}, date din ${dataDate}); ${old === json ? 'fișier neschimbat' : 'fișier scris'} în ${((Date.now() - t0) / 1000).toFixed(1)} s`,
 );

@@ -1,121 +1,139 @@
-import { ChevronDown, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import type { EnrichedBill } from '@/lib/types';
-import { formatDateRo, formatDeadline } from '@/lib/format';
-import { trackAttrs } from '@/lib/analytics';
-import { panel } from '@/components/ui';
+import type { AgendaAppearance } from '@/lib/agenda';
+import { isoDate } from '@/lib/bill-ids';
+import { billRoute, chamberVotes, type RouteStep } from '@/lib/bill-route';
+import { addDays, formatDateRo, formatDeadline } from '@/lib/format';
+import { getSenateBillStage, type SenateBillStage } from '@/lib/open-data';
+import { senateNow } from '@/lib/unde-e-acum';
 import type { Stillness } from '@/lib/uitate';
-import { StuckBand } from '@/components/camera/StuckNote';
+import { trackAttrs } from '@/lib/analytics';
+import BillStatusCard from '@/components/camera/BillStatusCard';
+import OpenUntil from '@/components/camera/OpenUntil';
 import Linked from '@/components/links/Linked';
 
 type State = 'done' | 'now' | 'next';
-// `short`: numele din bara de drum când cardul e îngust (pe telefon, șase pași au cam 50 px fiecare). Cratima moale
-// (\u00ad) lasă cuvântul lung să se rupă pe două rânduri, cu cratimă, doar dacă nu încape.
-export type RouteStep = { label: string; detail: string; short?: string };
-
-// „07-10-2026” (istoricul Senatului) → „2026-10-07”.
-const isoFromSenat = (d?: string) => (d ? d.split('-').reverse().join('-') : null);
 
 /**
- * „Unde e acum” la un proiect de la Senat: drumul pe un rând (`RouteBar`), etapa de acum, ce urmează și, strâns sub „Tot
- * drumul proiectului” (#traseu), pașii cu detalii de la depunere la Monitorul Oficial. Toate proiectele din consultarea Senatului au Senatul ca primă cameră, deci Camera
- * Deputaților decide la final. Etapa vine din termenul consultării și din stadiul oficial al Senatului; nu inventăm date
- * viitoare. Ajuns la Cameră și fără niciun pas acolo de peste șase luni (`still`, din fișa Camerei), primește aceeași bandă
- * ca pagina proiectului de la Cameră. Stă alături de „Ce s-a mai întâmplat”, deci marginea de sus o pune pagina.
+ * „Unde e acum” pe pagina de la Senat: cardul de pe paginile Camerei (BillStatusCard), cu drumul pe un rând sus și pașii cu
+ * detalii sub „Tot drumul proiectului” (#traseu). Stadiul (`view`) vine de la getSenateBillStage, același ca în datele
+ * deschise: din fișa Camerei când proiectul a ajuns acolo, altfel din stadiul scris de Senat; pașii, din billRoute. Pagina e
+ * construită o dată pe zi: cât consultarea e deschisă, are și cardul de după termen, iar browserul îl alege pe cel de azi.
  */
-export default function BillRoute({ bill, still = null, className = '' }: { bill: EnrichedBill; still?: Stillness | null; className?: string }) {
-  const open = bill.daysRemaining >= 0;
-  const registered = isoFromSenat(bill.timeline.find((t) => /Înregistrat la Senat/i.test(t.action))?.date);
-  const senateDone = /adoptat|respins|trimis la camer/i.test(bill.stage);
-  const now = open ? 1 : senateDone ? 4 : 2;
-  const decisional = bill.camera?.cameraDecizionala ?? 'Camera Deputaților';
-  const fromDeputies = bill.camera?.tip === 'BP';
+export default async function BillRoute(props: { bill: EnrichedBill; view: SenateBillStage; still: Stillness | null; agenda: AgendaAppearance[]; builtOn: string }) {
+  const { bill, view } = props;
+  const deadline = isoDate(bill.consultationDeadline);
+  if (view.stage.window.status !== 'open' || view.stage.current_chamber !== 'senat' || !deadline) return <RouteCard {...props} />;
+  return (
+    <OpenUntil
+      deadline={bill.consultationDeadline}
+      days={bill.daysRemaining}
+      open={<RouteCard {...props} />}
+      closed={<RouteCard {...props} view={await getSenateBillStage(bill, addDays(deadline, 1))} />}
+    />
+  );
+}
 
-  const consultation = open
-    ? `până pe ${formatDeadline(bill.consultationDeadline)}`
-    : bill.leftListAt && bill.announcedDeadline
-      ? `închisă pe ${formatDateRo(bill.leftListAt)}, înainte de termen`
-      : `încheiată pe ${formatDeadline(bill.consultationDeadline)}`;
-  const steps: RouteStep[] = [
-    {
-      label: 'Depus',
-      detail: fromDeputies
-        ? `de deputați, la Cameră pe ${formatDateRo(bill.camera!.inregistrat)}, apoi la Senat${registered ? ` pe ${formatDateRo(registered)}` : ''}`
-        : registered
-          ? `la Senat, pe ${formatDateRo(registered)}`
-          : 'la Senat',
-    },
-    { label: 'Consultare publică', short: 'Consul\u00adtare', detail: consultation },
-    { label: 'Comisiile Senatului', short: 'Comisii', detail: 'avize și raport' },
-    { label: 'Votul Senatului', short: 'Vot Senat', detail: 'prima cameră' },
-    {
-      label: decisional,
-      short: /camer/i.test(decisional) ? 'Camera' : 'Senat',
-      detail: bill.camera && !fromDeputies ? `${bill.camera.numar}: ${bill.camera.stadiu}` : 'decide la final',
-    },
-    { label: 'Promulgare', short: 'Promul\u00adgare', detail: 'și Monitorul Oficial' },
-  ];
-  const here =
-    now === 1
-      ? { title: 'În consultare publică', detail: `Oricine poate trimite o opinie ${consultation}.`, next: 'Avizele și raportul comisiilor, apoi votul Senatului.' }
-      : now === 2
-        ? { title: 'La comisiile Senatului', detail: `Consultarea publică s-a ${consultation.replace(/^(închisă|încheiată)/, (w) => (w === 'închisă' ? 'închis' : 'încheiat'))}.`, next: 'Raportul comisiei, apoi votul Senatului.' }
-        : {
-            title: `La ${decisional}`,
-            detail: bill.camera && !fromDeputies ? `${bill.camera.numar}: ${bill.camera.stadiu}` : `Senatul a votat primul; ${decisional} decide la final.`,
-            next: null,
-          };
+function RouteCard({ bill, view, still, agenda, builtOn }: { bill: EnrichedBill; view: SenateBillStage; still: Stillness | null; agenda: AgendaAppearance[]; builtOn: string }) {
+  const { stage, chamber } = view;
+  const registered = isoDate(bill.timeline.find((t) => /Înregistrat la Senat/i.test(t.action))?.date);
+  // Propunerea unui deputat trimisă întâi la Senat (BP…): fișa ei de la Cameră e de dinaintea votului Senatului.
+  const bp = bill.camera?.tip === 'BP' ? bill.camera : null;
+  const first = /camer/i.test(bill.firstChamber ?? '') ? 'camera' : 'senat';
+  const report = stage.deadlines.find((d) => d.type === 'committee_report')?.date;
+  const consultation =
+    stage.phase === 'public_consultation'
+      ? `până pe ${formatDeadline(bill.consultationDeadline)}`
+      : bill.leftListAt && bill.announcedDeadline
+        ? `închisă pe ${formatDateRo(bill.leftListAt)}, înainte de termen`
+        : `încheiată pe ${formatDeadline(bill.consultationDeadline)}`;
+  const route = billRoute({
+    stage,
+    first,
+    // Pașii pe rând sunt ai camerei unde se lucrează: Senatul, apoi, odată ajuns acolo, Camera.
+    open: chamber || first === 'camera' ? 'camera' : 'senat',
+    filed: bp
+      ? `de deputați, la Cameră pe ${formatDateRo(bp.inregistrat)}, apoi la Senat${registered ? ` pe ${formatDateRo(registered)}` : ''}`
+      : `la Senat${registered ? `, pe ${formatDateRo(registered)}` : ''}`,
+    consultation,
+    committees: (chamber ? chamber.status.hasReport : ['report', 'plenary', 'sent_to_other_chamber'].includes(stage.phase))
+      ? 'raport depus'
+      : report
+        ? `raport până pe ${formatDateRo(report)}`
+        : 'avize și raport',
+    votes: { ...chamberVotes(bill.timeline), ...(chamber && chamberVotes(chamber.bill.fisa.timeline.map((t) => ({ date: t.data, action: t.actiune })))) },
+    returned: chamber?.status.returned,
+    law: stage.phase === 'law' ? stage.status : null,
+  });
+  const sheet = chamber ? { numar: chamber.row.numar, url: chamber.row.url } : bp;
+  // La Cameră, stadiul și termenele sunt cele din fișa ei. Devenit lege, spunem doar legea și Monitorul Oficial.
+  const atChamber = stage.phase === 'law' ? null : chamber;
 
   return (
-    <section aria-labelledby="unde-e-acum" className={`${panel} p-6 ${className}`}>
-      <p id="unde-e-acum" className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
-        Unde e acum
-      </p>
-      <RouteBar steps={steps} now={now} />
-      <h2 className="mt-5 text-lg font-semibold leading-7 text-ink">{here.title}</h2>
-      <p className="mt-0.5 text-sm leading-6 text-muted">
-        <Linked text={here.detail} slug={bill.slug} />
-      </p>
-      {here.next && (
-        <p className="mt-3 text-[15px] leading-6 text-body">
-          <span className="font-semibold text-ink">Urmează: </span>
-          {here.next}
-        </p>
-      )}
-      {still && <StuckBand still={still} />}
-      <details id="traseu" className="group mt-3 scroll-mt-20 border-t border-line pt-1">
-        <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-link [&::-webkit-details-marker]:hidden">
-          Tot drumul proiectului
-          <ChevronDown className="chevron h-4 w-4 shrink-0 text-muted" aria-hidden />
-        </summary>
-        <RouteSteps steps={steps} now={now} slug={bill.slug} />
-        <p className="mt-4 text-sm leading-6 text-body">
-          Senatul votează primul, iar {decisional} decide la final.
-          {fromDeputies && ' Propunerea vine de la deputați, care au depus-o la Cameră și au trimis-o întâi la Senat.'}
-          {bill.camera && (
+    <BillStatusCard
+      status={atChamber?.status ?? senateNow(bill, stage, chamber?.status.detail)}
+      readAt={atChamber?.bill.cititLa}
+      builtOn={builtOn}
+      still={still}
+      slug={bill.slug}
+      agenda={agenda}
+      bar={route && <RouteBar steps={route.steps} now={route.now} />}
+      route={
+        route && (
+          <>
+            <RouteSteps steps={route.steps} now={route.now} slug={bill.slug} />
+            {(stage.in_debate || bp) && (
+              <p className="mt-4 text-sm leading-6 text-body">
+                {stage.in_debate &&
+                  (first === 'camera'
+                    ? 'Camera Deputaților votează prima, iar Senatul decide la final.'
+                    : `Senatul ${stage.current_chamber === 'camera' ? 'a votat' : 'votează'} primul, iar Camera Deputaților decide la final.`)}
+                {bp && ' Propunerea vine de la deputați, care au depus-o la Cameră și au trimis-o întâi la Senat.'}
+              </p>
+            )}
+          </>
+        )
+      }
+      source={
+        <>
+          Stadiul oficial la Senat: <Linked text={bill.stage} slug={bill.slug} />
+          {sheet && (
             <>
-              {' '}
+              {' · '}
               <a
-                href={bill.camera.url}
+                href={sheet.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 {...trackAttrs('official_source_open', { bill_id: bill.id, source: 'cdep_sheet' })}
                 className="font-semibold text-link underline underline-offset-4"
               >
-                Fișa de la Camera Deputaților ({bill.camera.numar})
+                Fișa de la Camera Deputaților ({sheet.numar})
                 {/* Inline, nu flex: pe telefon linkul se rupe pe două rânduri, iar iconița rămâne lângă ultimul cuvânt. */}
-                <ExternalLink className="ml-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden />
+                <ExternalLink className="ml-1 inline h-3 w-3 align-[-1px]" aria-hidden />
                 <span className="sr-only">(se deschide într-o filă nouă)</span>
               </a>
             </>
           )}
-        </p>
-      </details>
-      <p className="mt-2 text-xs leading-5 text-muted">
-        Stadiul oficial la Senat: <Linked text={bill.stage} slug={bill.slug} />
-      </p>
-    </section>
+        </>
+      }
+    />
   );
 }
+
+// Numele pașilor când cardul e îngust (pe telefon, șase pași au cam 50 px fiecare). Cratima moale (\u00ad) lasă cuvântul
+// lung să se rupă pe două rânduri, cu cratimă, doar dacă nu încape.
+const SHORT: Record<string, string> = {
+  'Consultare publică': 'Consul\u00adtare',
+  'Comisiile Senatului': 'Comisii',
+  'Votul Senatului': 'Vot Senat',
+  'Comisiile Camerei': 'Comisii',
+  'Plenul Camerei': 'Plen',
+  Senatul: 'Senat',
+  'Camera Deputaților': 'Camera',
+  'Votat de Parlament': 'Votat',
+  'Întors la Parlament': 'Întors',
+  Promulgare: 'Promul\u00adgare',
+};
 
 /**
  * Pașii drumului: cei de dinainte de `now` sunt trecuți, `now` e etapa de acum, restul urmează. Numerele de proiect și
@@ -181,7 +199,7 @@ export function RouteBar({ steps, now }: { steps: RouteStep[]; now: number }) {
               }`}
             />
             <span className={`mt-2 px-0.5 text-xs leading-4 ${state(i) === 'now' ? 'font-semibold text-ink' : state(i) === 'done' ? 'text-body' : 'text-muted'}`}>
-              <span className="@md:hidden">{s.short ?? s.label}</span>
+              <span className="@md:hidden">{SHORT[s.label] ?? s.label}</span>
               <span className="hidden @md:inline">{s.label}</span>
               <span className="sr-only">{state(i) === 'done' ? ' (trecut)' : state(i) === 'now' ? ' (etapa de acum)' : ' (urmează)'}</span>
             </span>

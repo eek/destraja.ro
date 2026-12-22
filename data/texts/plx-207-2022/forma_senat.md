@@ -1,29 +1,37 @@
-# PARLAMENTUL ROMÂNIEI
+# PARLAMENTUL ROMÂNIEI SENAT
 
-SENAT
+## LEGE
 
-LEGE
-
-privind transmiterea unui teren aflat în administrarea Ministerului Transporturilor, Infrastructurii și Comunicațiilor și în concesiunea Companiei Naționale de Căi Ferate C.F.R. - S.A., din domeniul public al statului în domeniul public al Municipiului Câmpina
+pentru completarea art.98 alin.(2) al Ordonanței de urgență a Guvernului nr.195/2005 privind protecția mediului
 
 Senatul adoptă prezentul proiect de lege
 
-Art.1.- (1) Se aprobă transmiterea unui bun imobil-teren, aflat în administrarea Ministerului Transporturilor, Infrastructurii și Comunicațiilor și în concesiunea Companiei Naționale de Căi Ferate „C.F.R.” - S.A., având ca date de identificare nr.cadastrale 27543, 27544, 27558, din domeniul public al statului în domeniul public al Municipiului Câmpina.
+## Articol unic
 
-(2) Contractul de concesiune încheiat între Ministerul Transporturilor, Infrastructurii și Comunicațiilor și Compania Națională de Căi Ferate „C.F.R.” - S.A. se modifică în mod corespunzător, în condițiile legii.
+Articolul 98 alineatul (2) din Ordonanța de urgență a Guvernului nr.195/2005 privind protecția mediului, publicată în Monitorul Oficial al României, Partea I, nr.1196 din 30 decembrie 2005, aprobată cu modificări și completări prin Legea nr.265/2006, cu modificările și completările ulterioare, se completează cu litera i), care va avea următorul cuprins:
 
-Art.2.- (1) Predarea-preluarea bunului imobil prevăzut la art.1 se realizează în baza unui protocol de predare-primire în termen de cel mult 30 de zile de la data intrării în vigoare a prezentei legi.
+(2) Constituie infracțiuni și se pedepsesc cu închisoare de la 6 luni la 3 ani sau cu amendă următoarele fapte, dacă au fost de natură să pună în pericol viața ori sănătatea umană, animală sau vegetală:
 
-(2) După preluare, bunul imobil prevăzut la art. 1 este utilizat în vederea realizării programului de investiții constând în infrastructură rutieră și dezvoltare urbană aferentă.
+a) poluarea prin evacuarea, în atmosferă sau pe sol, a unor deșeuri ori substanțe periculoase;
 
-(3) În situația în care bunul imobil transmis nu este folosit în conformitate cu destinația prevăzută la alin.(2) în termen de 5 ani, acesta revine în domeniul public al statului, în administrarea Ministerului Transporturilor, Infrastructurii și Comunicațiilor și concesiunea Companiei Naționale de Căi Ferate „C.F.R.” - S.A., în condițiile legii.
+b) producerea de zgomote peste limitele admise, dacă prin aceasta se pune în pericol grav sănătatea umană;
 
-(4) Ministerul Transporturilor, Infrastructurii și Comunicațiilor urmărește respectarea destinației bunului transferat.
+c) continuarea activității după suspendarea acordului de mediu sau a autorizației, respectiv a autorizației integrate de mediu;
 
-Art.3.- În termen de 90 de zile de la data intrării în vigoare a prezentei legi, Ministerul Transporturilor Infrastructurii și Comunicațiilor va elabora un proiect de hotărâre de Guvern privind-modificarea anexei nr.16 la Hotărârea Guvernului nr.1705/2006 pentru aprobarea inventarului centralizat al bunurilor din domeniul public al statului, cu modificările și completările ulterioare, pe care îl va supune Guvernului spre adoptare.
+d) importul și exportul unor substanțe și preparate periculoase interzise sau restricționate;
+
+e) omisiunea de a raporta imediat despre orice accident major de către persoane ce au în atribuții această obligație;
+
+f) producerea, livrarea sau utilizarea îngrășămintelor chimice, precum și a oricăror produse de protecție a plantelor neautorizate, pentru culturi destinate comercializării;
+
+g) nerespectarea interdicțiilor privind utilizarea pe terenuri agricole de produse de protecție a plantelor sau îngrășăminte chimice;
+
+h) producția, importul, exportul, introducerea pe piață sau folosirea de substanțe care diminuează stratul de ozon, cu încălcarea dispozițiilor legale în domeniu;
+
+i) îngroparea, arderea sau incendierea deșeurilor, cu excepția efectuării acestor operațiuni de către operatorii economici autorizați din punctul de vedere al protecției mediului pentru activitatea de valorificare și eliminare a deșeurilor.
 
 Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 75 alineatul (2) teza a III-a din Constituția României, republicată.
 
-PREȘEDINTELE SENATULUI
+p. PREȘEDINTELE SENATULUI
 
-Anca Dana Dragu
+Alina-Ștefania Gorghiu

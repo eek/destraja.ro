@@ -2,90 +2,102 @@
   "slug": "plx-218-2024",
   "billId": "PL-x 218/2024",
   "schema": 2,
+  "revision": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-12-10T09:42:33.259Z",
-  "inputHash": "af9bdb9134f4",
+  "updatedAt": "2026-12-17T15:26:48.919Z",
+  "basis": {
+    "text": "SF-40D73447",
+    "baseline": "3e2c9086c5c79551",
+    "analysis": 7.7,
+    "prompt": 2
+  },
   "riskScore": 7.7,
   "input": {
     "textChars": 9705,
     "memoChars": 4195,
     "baseline": {
       "file": "data/baseline/plx-218-2024.json",
-      "key": "b8f711fc82105f4d",
+      "key": "3e2c9086c5c79551",
       "articlesShown": 5,
       "truncated": false
     }
   },
-  "summary": "Un scop legitim, dar redactat complet defectuos: încalcă secretul medical, introduce amenzi neconstituționale și abrogă accidental reforme recente.",
+  "summary": "Un scop legitim de siguranță rutieră, compromis în ansamblu de o breșă gravă în secretul medical, amenzi neconstituționale și abrogări accidentale ale unor reforme recente.",
   "good": [
     {
-      "text": "Clarifică expres că deținerea unui permis incompatibil cu handicapul atestat poate declanșa reevaluarea certificatului permanent, ajutând la depistarea fraudelor (reevaluarea pentru suspiciuni exista deja).",
-      "article": "art. I pct. 1 (art. 59 alin. (2) lit. b) din Legea nr. 448/2006)",
-      "quote": "existenței unor suspiciuni justificate privind încălcarea prevederilor legale referitoare la încadrarea în grad și tip de handicap, cum ar fi cazul existenței un permis auto de conducere incompatibil cu gradul de handicap atestat prin certificat.",
+      "text": "Completează regula existentă de reevaluare a certificatelor permanente, precizând expres că un permis auto incompatibil cu handicapul atestat constituie suspiciune justificată pentru verificarea abuzurilor.",
+      "article": "art. I pct. 1 (art. 59 alin. (2) lit. b) din Legea 448/2006)",
+      "quote": "suspiciuni justificate privind încălcarea prevederilor legale referitoare la încadrarea în grad și tip de handicap, cum ar fi cazul existenței un permis auto de conducere incompatibil cu gradul de handicap atestat prin certificat.",
       "lawQuote": "sunt convocate de către structurile competente în cazul existenței unor suspiciuni justificate privind încălcarea prevederilor legale referitoare la încadrarea în grad și tip de handicap.",
       "weight": 2
     },
     {
-      "text": "Introduce consultarea Direcției Rutiere de către Ministerul Sănătății la stabilirea listei afecțiunilor medicale incompatibile cu condusul, sprijinind cooperarea între autoritățile medicale și poliție.",
-      "article": "art. III pct. 1 (art. 22 alin. (2) din OUG nr. 195/2002)",
-      "quote": "se stabilesc de către Ministerul Sănătății Publice, după consultarea Inspectoratului General",
+      "text": "Introduce consultarea Direcției Rutiere de către Ministerul Sănătății la stabilirea listei afecțiunilor medicale incompatibile cu șofatul, corelând regulile medicale cu cele de siguranță rutieră.",
+      "article": "art. III pct. 1 (art. 22 alin. (2) din OUG 195/2002)",
+      "quote": "se stabilesc de către Ministerul Sănătății Publice, după consultarea Inspectoratului General al Poliției Române - Direcția Rutieră și se aprobă prin ordin al ministrului",
       "lawQuote": "Afecțiunile medicale incompatibile cu calitatea de conducător de autovehicule, tractoare agricole sau forestiere ori tramvaie se stabilesc de către Ministerul Sănătății și se aprobă prin ordin al ministrului",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Obligă psihiatrii să raporteze Poliției Rutiere orice tulburare psihică și programul terapeutic, fără a verifica dacă pacientul are permis sau dacă boala împiedică șofatul, încălcând secretul medical și descurajând tratamentul.",
-      "article": "art. II pct. 1 (art. 15 alin. (2) și (3) din Legea nr. 487/2002)",
+      "text": "Pacienții diagnosticați cu orice tulburare psihică își pierd secretul medical: psihiatrul trebuie să anunțe Poliția Rutieră despre tratament, chiar dacă nu au permis și boala nu afectează șofatul, descurajând accesul la îngrijire.",
+      "article": "art. II pct. 1 (art. 15 alin. (2) și (3) din Legea 487/2002)",
       "quote": "medicul psihiatru are obligația să formuleze un program terapeutic care se aduce la cunoștința pacientului, informând, totodată, după caz, reprezentantul legal sau convențional, precum și prin reprezentanții Poliției Române, prin serviciile rutiere județene",
       "weight": 3
     },
     {
-      "text": "Introduce amenzi „progresive” până la 100.000 lei fără trepte, criterii sau agent constatator, plus amenzi fără niciun cuantum și praguri suprapuse pentru comisii, încălcând cerința constituțională de previzibilitate a legii.",
-      "article": "art. I pct. 3, art. II pct. 2 și art. III pct. 2",
-      "quote": "sancțiunea devine amendă contravențională și va crește progresiv pentru fiecare încălcare a prevederilor legale, de la 2.000 lei până la 100.000 lei",
-      "weight": 3
-    },
-    {
-      "text": "Contrazice propriul scop: rescriind un text vechi, șterge din lege „aptitudinile mentale” și „evaluarea psihologică” a șoferilor, introduse în 2024, lăsând doar „calitățile fizice” și starea generală de sănătate.",
-      "article": "art. III pct. 1 (art. 22 alin. (1) din OUG nr. 195/2002)",
-      "quote": "Examinarea medicală se realizează în scopul certificării stării de sănătate și a calităților fizice necesare unui conducător de autovehicul, tractor agricol sau forestier ori tramvai",
-      "lawQuote": "Examinarea medicală se realizează în scopul certificării aptitudinilor fizice și mentale ale unei persoane necesare conducerii unui autovehicul, tractor agricol sau forestier ori tramvai, iar evaluarea psihologică în scopul certificării capacităților psihologice necesare",
-      "weight": 3
-    },
-    {
-      "text": "Abrogă accidental reforme din 2025: elimină obligația comisiei de a identifica beneficiile și de a transmite automat certificatul de handicap către instituții (lit. h-i), precum și amenzile legate de art. 58^3.",
-      "article": "art. I pct. 2–3 (art. 87 alin. (1) și art. 100^1 din Legea nr. 448/2006)",
-      "quote": null,
-      "lawQuote": "transmite în numele și pentru beneficiar certificatul de încadrare în grad de handicap, la solicitarea adultului încadrat în grad de handicap sau al reprezentantului legal al acestuia, după caz, în vederea acordării beneficiilor prevăzute la lit. h)",
-      "weight": 3
-    },
-    {
-      "text": "Tratează permisul auto valid drept motiv de revocare a protecției fără a distinge dizabilitățile compatibile cu șofatul și cere comisiei să propună „anularea” permisului fără criterii, confundând-o cu retragerea medicală.",
-      "article": "art. I pct. 2 (art. 87 alin. (1) lit. d), alin. (1^1) și (1^2) din Legea nr. 448",
+      "text": "Adulții cu dizabilități compatibile cu șofatul (ex. cu vehicul adaptat) riscă revocarea măsurilor de protecție sau propunerea de anulare a permisului doar pentru că dețin permis valid, fără criterii clare de incompatibilitate.",
+      "article": "art. I pct. 2 (art. 87 alin. (1) lit. d), alin. (1^1) și (1^2) din Legea 448/200",
       "quote": "dacă împrejurările care au determinat stabilirea acesteia s-au modificat, cum ar fi cazul în care în funcție de gradul de handicap al adultului, acesta beneficiază de permis auto valid;",
       "lawQuote": "revocă sau înlocuiește măsura de protecție stabilită, în condițiile legii, dacă împrejurările care au determinat stabilirea acesteia s-au modificat;",
       "weight": 3
     },
     {
-      "text": "Sancționează încălcarea „alineatelor (1), (2), (6)-(6^4) și (8)” fără a spune din ce articol sunt; dacă vizează art. 22, alin. (1)-(2) sunt definiții și atribuții ale ministerului pe care un medic sau polițist nu le poate încălca.",
-      "article": "art. III pct. 2 (art. 95^1 din OUG nr. 195/2002)",
-      "quote": "În cazul încălcării dispozițiilor prevederilor alineatelor (1),(2),(6),(6¹),(6²), (6³),(6⁴) și (8) de către personalul medical abilitat sau de către reprezentanții poliției rutiere, se consideră contravenție și se sancționează cu amendă.",
-      "lawQuote": "Afecțiunile medicale incompatibile cu calitatea de conducător de autovehicule, tractoare agricole sau forestiere ori tramvaie se stabilesc de către Ministerul Sănătății și se aprobă prin ordin al ministrului",
+      "text": "Psihiatrii, comisiile de evaluare, medicii și polițiștii rutieri riscă amenzi „progresive” până la 100.000 lei fără reguli de calcul și amenzi fără limite minime sau maxime, încălcând cerința constituțională de previzibilitate.",
+      "article": "art. I pct. 3 (art. 100^1 alin. (2)), art. II pct. 2 (art. 69 alin. (2)-(3)), ar",
+      "quote": "În cazul încălcării alin.(2) și (3) a art.15, de către medicul psihiatru, sancțiunea devine amendă contravențională și va crește progresiv pentru fiecare încălcare a prevederilor legale, de la 2.000 lei până la 100.000 lei",
+      "weight": 3
+    },
+    {
+      "text": "Adulții cu handicap pierd dreptul introdus recent ca comisia să le identifice toate beneficiile și să le transmită certificatul instituțiilor: rescrierea art. 87 alin. (1) după o formă veche șterge accidental lit. h) și i).",
+      "article": "art. I pct. 2 (art. 87 alin. (1) din Legea 448/2006)",
+      "quote": "Alineatele (1), (11) și (12) a articolul 87 se modifică și va avea următorul conținut:",
+      "lawQuote": "h) identifică toate beneficiile care se cuvin adultului încadrat în grad de handicap acordate în baza certificatului de încadrare în grad de handicap;",
       "weight": 2
     },
     {
-      "text": "Redactare defectuoasă care creează confuzii juridice: indici greșiți (art. 903 în loc de 90^3, alin. 11/12 în loc de 1^1/1^2), denumirea expirată „Ministerul Sănătății Publice”, dezacorduri și confundarea contravenției cu sancțiunea.",
-      "article": "art. I pct. 1–3, art. II pct. 1–2 și art. III pct. 1",
-      "quote": "Încălcarea prevederilor art.15 constituie sancțiune contravențională principală și constă în avertisment și amendă contravențională conform prevederilor art.6",
+      "text": "Șterge accidental „aptitudinile mentale” și „evaluarea psihologică” din scopul examinării medicale a șoferilor, deoarece rescrie art. 22 alin. (1) după o formă veche, sabotând chiar obiectivul declarat al legii.",
+      "article": "art. III pct. 1 (art. 22 alin. (1) din OUG 195/2002)",
+      "quote": "Examinarea medicală se realizează în scopul certificării stării de sănătate și a calităților fizice necesare unui conducător de autovehicul, tractor agricol sau forestier ori tramvai",
+      "lawQuote": "Examinarea medicală se realizează în scopul certificării aptitudinilor fizice și mentale ale unei persoane necesare conducerii unui autovehicul, tractor agricol sau forestier ori tramvai, iar evaluarea psihologică în scopul certificării capacităților psihologice necesare pentru a conduce",
+      "weight": 2
+    },
+    {
+      "text": "Contravenția nouă din Codul rutier sancționează încălcarea unor alineate fără să precizeze din ce articol sunt; dacă vizează art. 22, include și norme de definiție pe care medicii sau polițiștii nu le pot încălca.",
+      "article": "art. III pct. 2 (art. 95^1 alin. (1) din OUG 195/2002)",
+      "quote": "În cazul încălcării dispozițiilor prevederilor alineatelor (1),(2),(6),(6¹),(6²), (6³),(6⁴) și (8) de către personalul medical abilitat sau de către reprezentanții poliției rutiere, se consideră contravenție și se sancționează cu amendă.",
+      "weight": 2
+    },
+    {
+      "text": "Elimină accidental amenzile introduse în 2025 pentru DGASPC și comisiile de evaluare care încalcă art. 58^3 din Legea 448/2006 și suprapune, fără delimitare, amenda de 500–2.000 lei cu cea progresivă de până la 100.000 lei.",
+      "article": "art. I pct. 3 (art. 100^1 alin. (1) lit. a)-b) și alin. (2) din Legea 448/2006)",
+      "quote": "b) nerespectarea de către comisiile de evaluare a prevederilor art.87 alin.(1), (11), (12) și art.89 alin.(1) și (4);",
+      "lawQuote": "b) nerespectarea de către comisiile de evaluare a prevederilor art. 58^3 alin. (1)-(4) și art. 89 alin. (1) și (4);",
+      "weight": 2
+    },
+    {
+      "text": "Redactare defectuoasă: art. 69 sancționează simultan încălcarea confidențialității și neraportarea la Poliție, califică fapta drept „sancțiune”, folosește denumirea veche „Ministerul Sănătății Publice” și conține greșeli gramaticale.",
+      "article": "art. I pct. 1–2, art. II pct. 2 (art. 69 alin. (1)-(2)), art. III pct. 1",
+      "quote": "Încălcarea prevederilor art.15 constituie sancțiune contravențională principală și constă în avertisment și amendă contravențională conform prevederilor art.6 din Ordonanța nr.2/2001 privind regimul juridic al contravențiilor.",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 8,
-    "verified": 8,
+    "checked": 10,
+    "verified": 10,
     "lawChecked": 6,
     "lawVerified": 6
   }

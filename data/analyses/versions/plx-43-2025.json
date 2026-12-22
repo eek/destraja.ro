@@ -1,0 +1,141 @@
+{
+  "slug": "plx-43-2025",
+  "billId": "PL-x 43/2025",
+  "updatedAt": "2026-12-21T09:01:05.779Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L647FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Filmele românești primesc granturi de la stat în loc de împrumuturi",
+      "summaryTlDr": "Este o reformă utilă și aliniată la practica europeană: producătorii de film primesc bani nerambursabili în loc de credite de rambursat. Punctul slab este o sancțiune fără plafon: producătorii care nu își respectă obligațiile sunt excluși de la finanțare „cel puțin” 4 sesiuni, fără limită maximă și fără o procedură clară de constatare.",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/000/40/3/se19.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Finanțarea filmelor prin subvenții și reguli noi pentru CNC",
+      "summaryTlDr": "Producătorii beneficiază de finanțare nerambursabilă, dar cei care încalcă obligațiile legale și contractuale riscă excluderea de la finanțare pentru minimum patru sesiuni, fără un plafon expres. Reforma are o finalitate culturală legitimă; riscul moderat privește proporționalitatea excluderii și neclaritățile privind accesul la bani.",
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": null
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit ordonanța privind cinematografia, fără nicio modificare de fond",
+      "summary": "Textul nu s-a schimbat în fond. Senatul nu a votat, iar proiectul a fost considerat adoptat tacit, cu ordonanța aprobată exact cum era. Au apărut doar data și referința din Monitorul Oficial. Riscurile și beneficiile pentru producători și televiziuni rămân aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Excludere din Fondul cinematografic minimum 4 sesiuni, fără limită maximă sau gradare",
+            "major": true,
+            "article": "art. 34 alin. (2)"
+          },
+          {
+            "text": "Pragurile de coproducție se contrazic, deci eligibilitatea unor proiecte rămâne neclară",
+            "major": true,
+            "article": "art. 24 lit. c), art. 3 lit. d)"
+          },
+          {
+            "text": "Sprijinul se pierde dacă termenele stricte de dezvoltare și contractare nu sunt respectate",
+            "major": true,
+            "article": "art. 22 alin. (4), art. 48 alin. (2^1)"
+          },
+          {
+            "text": "Un producător poate obține maximum 3 proiecte de dezvoltare pe an",
+            "major": true,
+            "article": "art. 22 alin. (5)"
+          },
+          {
+            "text": "Televiziunile pot difuza filmele finanțate la ore fără audiență",
+            "major": true,
+            "article": "art. 16 alin. (3^1)-(3^3)"
+          },
+          {
+            "text": "Nu se calculează cât pierde Fondul fără rambursările creditelor",
+            "major": true,
+            "article": "art. 20"
+          },
+          {
+            "text": "Regulile de deducere, justificare și virare nu acoperă expres noile alineate",
+            "major": false,
+            "article": "art. 16 alin. (4)-(7)"
+          },
+          {
+            "text": "Proiectul a fost adoptat tacit de Senat, fără dezbatere și vot",
+            "major": false,
+            "article": "Articol unic"
+          }
+        ],
+        "good": [
+          {
+            "text": "Producătorii primesc subvenție nerambursabilă de 50-80%, în locul creditului rambursabil",
+            "major": true,
+            "article": "art. 20 alin. (3)-(4), art. 23, art. 19"
+          },
+          {
+            "text": "Televiziunile pot direcționa 1% din publicitate către filme și seriale",
+            "major": true,
+            "article": "art. 16 alin. (3^1)-(3^3)"
+          },
+          {
+            "text": "Televiziunile care primesc bani trebuie să dovedească difuzarea filmelor",
+            "major": false,
+            "article": "art. 16"
+          },
+          {
+            "text": "Excluderea din Fond poate fi contestată în instanță, după dreptul comun",
+            "major": false,
+            "article": "art. 34 alin. (2)"
+          },
+          {
+            "text": "Nu apare o taxă nouă pentru cetățeni",
+            "major": false,
+            "article": null
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "b7bec82d2ae12572",
+        "b": "b10b0dc18c6aa7c6",
+        "findings": "c7c4c4da943b834e",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-21T09:01:05.779Z"
+    }
+  ]
+}

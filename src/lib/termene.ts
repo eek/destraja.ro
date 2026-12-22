@@ -15,10 +15,14 @@ export interface OpenDeadline extends AziDeadline {
   item: Pick<AziItem, 'key' | 'chamber' | 'numar' | 'title' | 'level' | 'score'>;
 }
 
+/** Întâi riscul mai mare, apoi scorul; un proiect fără analiză stă după cele cu scor. */
+const byRisk = (a: OpenDeadline, b: OpenDeadline) =>
+  (b.item.level ? LEVEL_RANK[b.item.level] : -1) - (a.item.level ? LEVEL_RANK[a.item.level] : -1) || (b.item.score ?? 0) - (a.item.score ?? 0);
+
 /**
  * Toate termenele încă deschise azi, câte un rând pe termen (un proiect al Camerei poate avea deschise și consultarea, și
  * amendamentele), de la cel care se închide primul; la aceeași zi, întâi riscul mai mare, apoi scorul. Nicio altă regulă:
- * lista răspunde la „până când mai pot face ceva?”, importanța de acum o arată „Ce e nou azi”.
+ * lista răspunde la „până când mai pot face ceva?”, importanța de acum o arată „Se închide curând” și „Ce e nou”.
  */
 export function openDeadlines(items: AziItem[], today: string): OpenDeadline[] {
   return items
@@ -30,5 +34,18 @@ export function openDeadlines(items: AziItem[], today: string): OpenDeadline[] {
           : [];
       }),
     )
-    .sort((a, b) => a.date.localeCompare(b.date) || LEVEL_RANK[b.item.level] - LEVEL_RANK[a.item.level] || b.item.score - a.item.score);
+    .sort((a, b) => a.date.localeCompare(b.date) || byRisk(a, b));
+}
+
+/**
+ * „Se închide curând”: proiectele analizate cu un termen în cel mult `days` zile, câte un rând, de la riscul cel mai mare.
+ * La același nivel trec întâi cele la care oricine poate trimite o opinie (amendamentele le depun deputații).
+ */
+export function closingSoon(deadlines: OpenDeadline[], days: number): OpenDeadline[] {
+  const seen = new Set<string>();
+  const level = (d: OpenDeadline) => LEVEL_RANK[d.item.level!];
+  return deadlines
+    .filter((d) => d.days <= days && d.item.level !== null)
+    .sort((a, b) => level(b) - level(a) || Number(a.kind === 'amendamente') - Number(b.kind === 'amendamente') || b.item.score! - a.item.score! || a.days - b.days)
+    .filter((d) => !seen.has(d.item.key) && seen.add(d.item.key));
 }

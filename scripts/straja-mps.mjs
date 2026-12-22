@@ -16,21 +16,24 @@
 //            --cdep-max=15  cel mult atâtea fișe de deputat cerute de la cdep.ro în rulare (o cerere pe minut, din pauza
 //                           comună); peste limită folosim copia din cache, oricât de veche, iar o fișă fără copie rămâne
 //                           pe mâine. Cei noi vin primii, apoi fișele mai vechi decât --max-age, câte puțin în fiecare zi.
-//                           Listele membrilor se recitesc după 6 zile, orice --max-age.
+//                           Listele membrilor se recitesc în fiecare zi, orice --max-age: din ele vine grupul fiecăruia.
 //
 // Scrie data/mp-contacts.json, cu cheia = numele exact din senat-bills.json (sau de pe fișa Camerei, pentru cei care
-// apar doar acolo). Cererile spre cdep.ro așteaptă pauza comună cu celelalte scripturi (scripts/lib/cdep.mjs).
+// apar doar acolo), și data/mp-aliases.json, cu parlamentarii scriși în două feluri. Cererile spre cdep.ro așteaptă pauza comună cu celelalte scripturi (scripts/lib/cdep.mjs).
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { blocked as cdepBlocked, pace as cdepPace } from './lib/cdep.mjs';
+import { blocked as cdepBlocked, pace as cdepPace, voteParty } from './lib/cdep.mjs';
+import { mpAliases } from './lib/semnaturi.mjs';
+import { senatGroup } from './lib/senat-votes.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BILLS_FILE = path.join(ROOT, 'data', 'senat-bills.json');
 const CDEP_SHEETS = path.join(ROOT, 'data', 'cdep', 'proiecte');
 const OUT_FILE = path.join(ROOT, 'data', 'mp-contacts.json');
+const ALIASES_FILE = path.join(ROOT, 'data', 'mp-aliases.json');
 const CACHE_DIR = path.join(ROOT, '.cache', 'mps');
 
 const CDEP = 'https://www.cdep.ro';
@@ -53,7 +56,7 @@ const OFFLINE = argv.includes('--offline');
 const ONLY_NEW = argv.includes('--only-new');
 const DRY_RUN = argv.includes('--dry-run');
 const MAX_AGE_MS = Number(opt('max-age', 6)) * 864e5;
-const LIST_MAX_AGE_MS = Math.min(MAX_AGE_MS, 6 * 864e5);
+const LIST_MAX_AGE_MS = Math.min(MAX_AGE_MS, 20 * 3_600_000);
 const CDEP_MAX = Number(opt('cdep-max', Infinity));
 
 // ---------- descărcare politicoasă, cu cache ----------
@@ -280,6 +283,7 @@ async function loadDeputies() {
           name,
           tokens: tokens(name),
           constituency: parseConstituencyLabel(cells[2] ?? ''),
+          group: voteParty(cells[3] ?? ''),
           endedOn: ended ? isoFromRo(cells[cells.length - 1]) : null,
         },
       ];
@@ -298,12 +302,17 @@ async function loadSenators() {
     if (!link || byId.has(link[1].toLowerCase())) continue;
     const circ = [...card.matchAll(/<p>([\s\S]*?)<\/p>/gi)].map((p) => text(p[1])).find((p) => /Circumscrip/i.test(p));
     const name = text(link[2]);
+    // Ultimul rând al cardului: „Grupul parlamentar al Partidului Social Democrat” sau „Senatori neafiliați”.
+    const label = [...card.matchAll(/<p>([\s\S]*?)<\/p>/gi)].map((p) => text(p[1])).at(-1) ?? '';
+    const group = senatGroup(label);
+    if (!group) console.warn(`  ⚠️ ${name}: grup necunoscut, „${label}”`);
     byId.set(link[1].toLowerCase(), {
       chamber: 'senat',
       id: link[1].toLowerCase(),
       name,
       tokens: tokens(name),
       constituency: circ ? parseConstituencyLabel(circ) : null,
+      group,
       endedOn: null,
     });
   }
@@ -389,7 +398,7 @@ function parseCdepProfile(html) {
   office.phones.forEach((p) => phones.add(p));
   const details = text(/<div class="mp-profile-details2025">([\s\S]*?)<div class="mp-contact-info2025">/i.exec(html)?.[1] ?? '');
   const circ = /circumscrip[tţț]ia electoral[aă] nr\.?\s*(\d{1,2})\s+([\p{L}][\p{L}\s.-]*?)(?=\s+data valid|$)/iu.exec(details);
-  const national = /ales[aă]? la nivel na[tţț]ional/i.test(details);
+  const national = /ale(?:s|as[aă]) la nivel na[tţț]ional/i.test(details);
   const minority = national ? text(/<h4>\s*Organiza[tţț]ia minorit[aă][tţț]ilor na[tţț]ionale:?\s*<\/h4>([\s\S]*?)<\/div>/i.exec(html)?.[1] ?? '') : '';
   return {
     emails: [...emails],
@@ -595,7 +604,16 @@ async function main() {
       throw new Error(`doar ${after} parlamentari cu ${key} față de ${before} înainte; formatul fișelor s-a schimbat? Nu scriu nimic.`);
     }
   }
+  // Grupul de acum, din listele oficiale, și la cei a căror fișă n-a fost recitită azi; la un mandat încetat, ultimul.
+  const groups = new Map(
+    [...lists.cdep.former, ...lists.cdep.current, ...lists.senat.current].map((m) => [m.chamber === 'senat' ? senatProfile(m.id) : cdepProfile(m.id), m.group]),
+  );
+  for (const c of Object.values(out)) {
+    const group = groups.get(c.source);
+    if (group) c.group = group;
+  }
   writeFileAtomic(OUT_FILE, JSON.stringify(sortKeys(out), null, 2) + '\n');
+  writeFileAtomic(ALIASES_FILE, JSON.stringify(sortKeys(mpAliases(out)), null, 2) + '\n');
 
   console.log(`\n🎉 ${stats.matched} potriviți, ${stats.unmatched} nepotriviți, ${requests} cereri trimise (${cdepProfiles} fișe de pe cdep.ro).`);
   if (stats.later) console.log(`   ${stats.later} fără copie în cache rămân pe mâine (--cdep-max=${CDEP_MAX}).`);

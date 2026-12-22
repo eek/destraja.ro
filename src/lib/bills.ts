@@ -1,56 +1,23 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import type { BillAnalysis, BillLite, BillNews, BillPdf, BillPositions, CameraLink, CesOpinion, EnrichedBill, InstitutionalEmail, PressSummary } from './types';
+import type { BillAnalysis, BillLite, BillNews, BillPdf, BillPositions, CameraLink, CesOpinion, EnrichedBill, PressSummary } from './types';
 import { daysUntil, todayISO } from './format';
 import { listMove } from './score-history';
 import { getBalanceSummary } from './balance';
 import { recentPress } from './stats';
 import { positionsSummary } from './positions';
-import { pressArticle, stanceCounts, type RawPressItem } from './press';
+import { pressArticle, pressMention, stanceCounts, type RawPressItem } from './press';
 import type { SignatureInfo } from './tidy-tables';
 import { ourCopyFor } from './documente';
 
 const ROOT = process.cwd();
 const SENAT_BILLS_PATH = path.join(ROOT, 'data', 'senat-bills.json');
-const ONE_LINERS_PATH = path.join(ROOT, 'data', 'citizen-one-liners.json');
 const ANALYSES_DIR = path.join(ROOT, 'data', 'analyses');
 const TEXTS_DIR = path.join(ROOT, 'data', 'texts');
 const NEWS_DIR = path.join(ROOT, 'data', 'news');
 const CES_DIR = path.join(ROOT, 'data', 'ces');
 const POSITIONS_DIR = path.join(ROOT, 'data', 'positions');
 const CAMERA_DIR = path.join(ROOT, 'data', 'camera');
-const SENAT_COMMITTEES_PATH = path.join(ROOT, 'data', 'senat', 'comisii.json');
-
-// Adresele @senat.ro scrise de modele din memorie întorc des 550 RecipientNotFound (issue #2). Păstrăm doar adresele
-// de pe paginile comisiilor (scripts/straja-senat-comisii.mjs); greșelile văzute deja le corectăm, restul le scoatem.
-const SENAT_ALIASES: Record<string, string> = {
-  'juridica@senat.ro': 'com.juridica@senat.ro',
-  'comisia.juridica@senat.ro': 'com.juridica@senat.ro',
-  'comisia.it@senat.ro': 'comunicatii@senat.ro',
-};
-
-async function senatEmails() {
-  const raw = JSON.parse(await fs.readFile(SENAT_COMMITTEES_PATH, 'utf8')) as { generale: string[]; comisii: { email: string | null }[] };
-  return new Set([...raw.generale, ...raw.comisii.map((c) => c.email).filter((e): e is string => !!e)]);
-}
-
-function checkSenatEmails(emails: InstitutionalEmail[] | undefined, valid: Set<string>, billId: string) {
-  const fix = (list: string[] = []) =>
-    [
-      ...new Set(
-        list.flatMap((raw) => {
-          const e = raw.trim().toLowerCase();
-          if (!e.endsWith('@senat.ro') || valid.has(e)) return [e];
-          if (SENAT_ALIASES[e]) return [SENAT_ALIASES[e]];
-          console.warn(`[bills] ${billId}: scot adresa necunoscută ${e}`);
-          return [];
-        }),
-      ),
-    ];
-  return emails
-    ?.map((m) => ({ ...m, to: fix(m.to), cc: m.cc && fix(m.cc) }))
-    .filter((m) => m.to.length > 0);
-}
 
 type RawBill = Omit<EnrichedBill, 'daysRemaining' | 'analysis' | 'cesNegative' | 'ces' | 'news' | 'positions'> & { syncedAt?: string };
 
@@ -59,9 +26,6 @@ let cache: Promise<{ bills: EnrichedBill[]; syncedAt: string | null }> | null = 
 async function load() {
   const raw = JSON.parse(await fs.readFile(SENAT_BILLS_PATH, 'utf8'));
   const list: RawBill[] = Array.isArray(raw) ? raw : raw.bills;
-  const oneLiners: Record<string, string> = JSON.parse(await fs.readFile(ONE_LINERS_PATH, 'utf8'));
-
-  const validSenat = await senatEmails();
 
   let syncedAt: string | null = null;
   const bills: EnrichedBill[] = [];
@@ -74,10 +38,6 @@ async function load() {
       console.warn(`[bills] ${bill.id} nu are analiză; nu îl afișăm încă`);
       continue;
     }
-    // Frazele din citizen-one-liners.json au fost scrise de mână la lansare, pentru analizele de atunci. Pentru o analiză
-    // refăcută cu tot textul (are coverage) pot spune altceva decât ea: B563 promitea încă contractele, scoase din formă.
-    if (!analysis.coverage) analysis.consensus.citizenOneLiner ??= oneLiners[bill.slug];
-    analysis.consensus.institutionalEmails = checkSenatEmails(analysis.consensus.institutionalEmails, validSenat, bill.id);
     if (synced && (!syncedAt || synced > syncedAt)) syncedAt = synced;
     bills.push({
       ...bill,
@@ -195,6 +155,7 @@ export async function getBillNews(slug: string): Promise<BillNews | null> {
     const raw = JSON.parse(await fs.readFile(path.join(NEWS_DIR, `${slug}.json`), 'utf8'));
     const seen = new Set<string>();
     const articles: BillNews['articles'] = [];
+    const mentions: BillNews['mentions'] = [];
     // Întâi publicațiile din listă, apoi celelalte linkuri verificate, dacă cititorii le-au clasificat ca fiind despre proiect.
     const items: [RawPressItem, boolean][] = [
       ...(raw.articles ?? []).map((it: RawPressItem) => [it, true] as [RawPressItem, boolean]),
@@ -206,15 +167,17 @@ export async function getBillNews(slug: string): Promise<BillNews | null> {
       const key = `${item.domain.replace(/^(www|m|amp)\./, '')}|${clean.toLowerCase()}`;
       if (seen.has(key)) continue;
       const article = pressArticle(item, listed, clean);
-      if (!article) continue;
+      const mention = !article && listed ? pressMention(item, clean) : null;
+      if (article) articles.push(article);
+      else if (mention) mentions.push(mention);
+      else continue;
       seen.add(key);
-      articles.push(article);
     }
-    articles.sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
+    for (const list of [articles, mentions]) list.sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
     // Indexul de știri trece zilnic prin toate proiectele Senatului, chiar și când nu găsește nimic nou pentru unul anume.
     const run = await fs.readFile(path.join(ROOT, 'data', 'news-index-run.json'), 'utf8').then((s) => JSON.parse(s).lastRun as string, () => undefined);
     const indexCheckedAt = [raw.indexCheckedAt, run].filter(Boolean).sort().at(-1);
-    return { checkedAt: raw.checkedAt, ...(indexCheckedAt && { indexCheckedAt }), articles };
+    return { checkedAt: raw.checkedAt, ...(indexCheckedAt && { indexCheckedAt }), articles, mentions };
   } catch {
     return null;
   }
@@ -255,6 +218,7 @@ export async function getBillPositions(slug: string): Promise<BillPositions | nu
     signatories: p.signatories
       ? { organizations: p.signatories.organizations, individuals: p.signatories.individuals, names: p.signatories.names ?? [] }
       : null,
+    claimed: p.claimed ?? null,
     verifiedAt: p.verifiedAt,
   }));
   return { checkedAt: raw.checkedAt ?? null, positions };

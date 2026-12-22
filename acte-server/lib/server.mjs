@@ -11,7 +11,7 @@ import { promisify } from 'node:util';
 import { Generation } from './data.mjs';
 import * as R from './render.mjs';
 import { search, actJson, relationsJson, textJson, ApiError } from './api.mjs';
-import { isIsoDate } from './format.mjs';
+import { isIsoDate, todayRo, dateRo } from './format.mjs';
 import { OgRenderer, loadOgAssets, actCard, landingCard, OG_VERSION } from './og.mjs';
 
 const gzip = promisify(zlib.gzip);
@@ -24,7 +24,7 @@ const IMG_CC = 'public, max-age=604800, stale-while-revalidate=86400';
 const TYPES = { '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.woff': 'font/woff', '.svg': 'image/svg+xml', '.png': 'image/png', '.js': 'text/javascript; charset=utf-8', '.ico': 'image/x-icon', '.webp': 'image/webp' };
 const LOOPBACK = new Set(['127.0.0.1', 'localhost', '[::1]', '::1']);
 const SITEMAP_SIZE = 45000;
-const DEFAULT_SITEMAP_KINDS = ['lege', 'oug', 'og', 'cod', 'decret-lege'];
+const DEFAULT_SITEMAP_KINDS = ['lege', 'oug', 'og', 'cod', 'decret-lege', 'constitutie'];
 
 export function createActeServer(opts) {
   const o = {
@@ -35,6 +35,9 @@ export function createActeServer(opts) {
     pollMs: opts.pollMs ?? 5000,
     cacheBytes: opts.cacheBytes ?? 128 * 1024 * 1024,
     ratePerMin: opts.ratePerMin ?? 60,
+    // API-ul: uneltele MCP vin de la adresele comune ale lui Claude și ChatGPT, iar una singură face până la 3 cereri.
+    // Worker-ul le limitează el, la 180 de mesaje pe minut.
+    apiPerMin: opts.apiPerMin ?? opts.ratePerMin ?? 600,
     queueMax: opts.queueMax ?? 64,
     queueWaitMs: opts.queueWaitMs ?? 2000,
     log: opts.log || ((...a) => console.error(...a)),
@@ -102,16 +105,17 @@ export function createActeServer(opts) {
 
   // ---- limită pe IP (doar randările care nu vin din cache)
   const buckets = new Map();
-  function allow(ip) {
+  function allow(ip, api = false) {
     const now = Date.now();
-    let b = buckets.get(ip);
+    const who = `${api ? 'api' : 'pagini'} ${ip}`;
+    let b = buckets.get(who);
     if (!b || now - b.start > 60000) {
       b = { start: now, n: 0 };
-      buckets.set(ip, b);
+      buckets.set(who, b);
     }
     b.n++;
     if (buckets.size > 50000) buckets.clear();
-    return b.n <= o.ratePerMin;
+    return b.n <= (api ? o.apiPerMin : o.ratePerMin);
   }
 
   // ---- coada de randare: randarea e sincronă, deci o luăm pe rând, cu timp maxim de așteptare
@@ -174,7 +178,7 @@ export function createActeServer(opts) {
     const headers = { ...baseHeaders, ...r.headers };
     if (r.etag) headers.ETag = r.etag;
     // Comparație slabă: Cloudflare poate trimite ETag-ul înapoi cu W/ în față.
-    if (r.etag && String(req.headers['if-none-match'] || '').replace(/^W\//, '') === r.etag) {
+    if (r.etag && String(req.headers['if-none-match'] || '').split(',').some((t) => t.trim().replace(/^W\//, '') === r.etag)) {
       res.writeHead(304, pick(headers, ['ETag', 'Cache-Control', 'Vary']));
       return res.end();
     }
@@ -192,12 +196,13 @@ export function createActeServer(opts) {
 
   async function finish(r) {
     if (!Buffer.isBuffer(r.body)) r.body = Buffer.from(String(r.body));
+    // Amprenta conținutului: o pagină care nu s-a schimbat de la o generație sau versiune la alta rămâne 304.
+    if (r.status === 200) r.etag ??= `"${crypto.createHash('sha256').update(r.body).digest('base64url').slice(0, 22)}"`;
     if (r.compress !== false && r.body.length > 1024 && r.status < 500) r.gz = await gzip(r.body, { level: 6 });
     else r.gz = null;
     return r;
   }
 
-  const etagFor = (g, key) => `"g${g?.generation ?? 0}-${release.id.slice(0, 12)}-${crypto.createHash('sha1').update(key).digest('hex').slice(0, 12)}"`;
   const htmlR = (status, body, extra = {}) => ({ status, body, headers: { ...(release.launched ? {} : { 'X-Robots-Tag': 'noindex, follow' }), 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': status === 200 ? PAGE_CC : status >= 500 ? 'no-store' : SHORT_CC, ...extra } });
   const jsonR = (status, obj, extra = {}) => ({ status, body: JSON.stringify(obj), headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': status === 200 ? API_CC : status >= 500 ? 'no-store' : SHORT_CC, ...extra } });
   const redirect = (to, status = 301) => ({ status, body: '', headers: { Location: to, 'Cache-Control': status === 301 ? 'public, max-age=86400' : 'no-store' }, compress: false });
@@ -252,40 +257,51 @@ export function createActeServer(opts) {
     return notFound(g);
   }
 
+  /** `?articol=15`: trimite la pagina și ancora articolului, sau spune că nu l-am găsit. */
+  const toArticle = (g, found, asked, back) =>
+    found.href ? redirect(found.href, 302) : noindex(htmlR(404, R.messagePage(tpl, g, { status: 404, title: 'Nu am găsit articolul', text: R.articleMissing(asked, found.oversized[0], back) })));
+
+  // Textul de azi stă la adresa actului, iar de la pagina a doua, la /text?pagina=N; textele vechi (/publicat,
+  // /republicat-<n>, /forma/…) au adresele lor, neindexate.
   function actRoute(g, act, rest, qp) {
-    if (rest === '') return htmlR(200, R.actPage(tpl, g, act), robotsHeader(act));
-    if (rest === '/modificari') {
-      const page = pageParam(qp.pagina);
-      if (page == null) return notFound(g);
-      return htmlR(200, R.changesPage(tpl, g, act, page), robotsHeader(act));
-    }
+    const today = todayRo();
+    const page = pageParam(qp.pagina);
+    if (page == null) return notFound(g);
+    const home = `${R.BASE}/${act.slug}`;
+    const law = g.codePair(act)?.law.id === act.id;
+    const show = (body, wrap = (r) => r) => (body ? wrap(htmlR(200, body, robotsHeader(act))) : notFound(g, 'Pagina cerută nu există: lista sau textul are mai puține pagini.'));
+    if (rest === '') return show(R.actPage(tpl, g, act, { today }));
+    if (rest === '/modificari') return show(R.changesPage(tpl, g, act, page));
     if (rest === '/text') {
-      const page = pageParam(qp.pagina);
-      if (page == null) return notFound(g);
-      return htmlR(200, R.textPage(tpl, g, act, page), robotsHeader(act));
-    }
-    if (rest === '/forma') {
-      if (qp.la && isIsoDate(qp.la)) return redirect(`${R.BASE}/${act.slug}/forma/${qp.la}`, 302);
-      return notFound(g);
+      // Legea care adoptă un cod: textul e pe pagina codului.
+      if (law) return redirect(`${R.BASE}/${g.codePair(act).code.slug}${qp.articol ? `/text?${new URLSearchParams({ articol: qp.articol })}` : ''}`, qp.articol ? 302 : 301);
+      if (page === 1 && !qp.articol) return redirect(home);
+      const cur = act.text_policy === 'show' ? g.currentText(act, today) : null;
+      if (!cur) return notFound(g, 'Nu avem textul acestui act.');
+      return qp.articol ? toArticle(g, R.findInCurrent(g, act, cur, qp.articol), qp.articol, home) : show(R.textPage(tpl, g, act, cur, page, { today }));
     }
     let m;
-    if ((m = /^\/forma\/(\d{4}-\d{2}-\d{2})$/.exec(rest))) {
-      if (!isIsoDate(m[1])) return notFound(g);
-      const v = g.versionAt(act.id, m[1]) || g.versions(act.id).filter((x) => x.valid_from && x.valid_from <= m[1])[0];
-      if (!v) return noindex(htmlR(404, R.messagePage(tpl, g, { status: 404, title: 'Nicio formă la această dată', text: `Nu avem o formă consolidată a actului ${act.cite} pentru ${m[1]}.` })));
-      return noindex(htmlR(200, R.formPage(tpl, g, act, v, { asked: m[1] })));
+    if ((m = /^\/(?:publicat|republicat-(\d{1,2}))$/.exec(rest))) {
+      const texts = act.text_policy === 'show' ? g.texts(act.id) : [];
+      const text = m[1] ? texts.find((t) => t.era === Number(m[1])) : texts[0];
+      if (!text) return notFound(g, 'Nu avem textul acestei publicări.');
+      if (qp.articol) return toArticle(g, R.findInText(g, act, text.doc, rest, qp.articol), qp.articol, `${home}${rest}`);
+      // Textul publicat poate fi chiar cel de pe pagina actului, până apare o formă consolidată.
+      if (!law && g.currentText(act, today)?.text?.id === text.id) return redirect(page > 1 ? `${home}/text?pagina=${page}` : home, 302);
+      return show(R.publishedPage(tpl, g, act, text, rest, page), noindex);
     }
-    if ((m = /^\/forma\/v(\d{1,9})$/.exec(rest))) {
-      const v = g.version(Number(m[1]));
-      if (!v || v.act_id !== act.id) return notFound(g);
-      return noindex(htmlR(200, R.formPage(tpl, g, act, v)));
-    }
-    if (/^\/forma\/v\d{1,9}\/diferente$/.test(rest)) return notFound(g, 'Comparațiile dintre forme vin într-o etapă următoare.');
-    if ((m = /^\/automat\/([a-z0-9-]{1,64})$/.exec(rest))) {
-      const a = release.automat(m[1]);
-      if (a?.status === 'retras')
-        return noindex(htmlR(410, R.messagePage(tpl, g, { status: 410, title: 'Versiune retrasă', text: 'Această versiune aplicată automat a fost retrasă după verificări.' }), { 'Cache-Control': 'no-store' }));
+    if (rest === '/forma') {
+      if (qp.la && isIsoDate(qp.la)) return redirect(`${home}/forma/${qp.la}`, 302);
       return notFound(g);
+    }
+    if ((m = /^\/forma\/(?:(\d{4}-\d{2}-\d{2})|v(\d{1,9}))$/.exec(rest))) {
+      const [, date, id] = m;
+      if (date && !isIsoDate(date)) return notFound(g);
+      const v = date ? g.versionAt(act.id, date) || g.versions(act.id).find((x) => x.valid_from && x.valid_from <= date) : g.version(Number(id));
+      if (date && !v) return noindex(htmlR(404, R.messagePage(tpl, g, { status: 404, title: 'Nicio formă la această dată', text: `Nu avem o formă consolidată a actului ${act.cite} pentru ${dateRo(date)}.` })));
+      if (!v || v.act_id !== act.id) return notFound(g);
+      if (qp.articol && v.doc) return toArticle(g, R.findInText(g, act, v.doc, rest, qp.articol), qp.articol, `${home}${rest}`);
+      return show(R.formPage(tpl, g, act, v, { asked: date ?? null, sub: rest, page, today }), noindex);
     }
     return notFound(g);
   }
@@ -336,14 +352,16 @@ export function createActeServer(opts) {
     // Doar informativ: roboții citesc /robots.txt de la rădăcina lui destraja.ro, nu pe acesta. La lansare, regulile și
     // sitemap-ul trec acolo (sau în Search Console).
     const b = R.BASE;
-    return ['User-agent: *', `Disallow: ${b}/api/`, `Disallow: ${b}/cauta`, `Disallow: ${b}/*/forma`, `Disallow: ${b}/*/automat/`, `Allow: ${b}/`, '', `Sitemap: ${R.ORIGIN}/sitemap.xml`, ''].join('\n');
+    return ['User-agent: *', `Disallow: ${b}/api/`, `Disallow: ${b}/cauta`, `Disallow: ${b}/*/forma`, `Allow: ${b}/`, '', `Sitemap: ${R.ORIGIN}/sitemap.xml`, ''].join('\n');
   }
 
   const sitemapStmts = new WeakMap();
   function sitemapQuery(g) {
     if (sitemapStmts.has(g)) return sitemapStmts.get(g);
     const kinds = release.sitemapKinds;
-    const where = `indexable = 1 AND text_policy = 'show' AND (flags IS NULL OR flags = '[]') AND kind IN (${kinds.map(() => '?').join(',')})`;
+    // Legile al căror text e un cod au pagina canonică a codului, deci în sitemap stă doar ea.
+    const laws = g.db.prepare("SELECT id FROM acts WHERE kind = 'cod' AND code_of IS NOT NULL").all().map(({ id }) => g.codePair(g.byId(id))?.law.id).filter(Boolean);
+    const where = `id NOT IN (${laws.join(',')}) AND indexable = 1 AND text_policy = 'show' AND (flags IS NULL OR flags = '[]') AND kind IN (${kinds.map(() => '?').join(',')})`;
     const s = {
       count: () => g.db.prepare(`SELECT count(*) AS n FROM acts WHERE ${where}`).get(...kinds).n,
       page: (n) => g.db.prepare(`SELECT slug, updated_at FROM acts WHERE ${where} ORDER BY id LIMIT ? OFFSET ?`).all(...kinds, SITEMAP_SIZE, (n - 1) * SITEMAP_SIZE),
@@ -437,20 +455,20 @@ export function createActeServer(opts) {
     }
     const img = p === '/imagine.png' ? '' : /^\/([a-z0-9-]{1,120})\/imagine\.png$/.exec(p)?.[1];
     if (img !== undefined) return sendImage(req, res, g, img, url);
-    if (p === '/date/site-export.ndjson.gz') return sendFile(req, res, path.join(g.dir, 'site-export.ndjson.gz'), 'application/gzip', etagFor(g, p));
+    if (p === '/date/site-export.ndjson.gz') return sendFile(req, res, path.join(g.dir, 'site-export.ndjson.gz'), 'application/gzip', `"g${g.generation}"`);
 
-    // Doar parametrii documentați intră în cheia cache-ului.
+    // Doar parametrii documentați intră în cheia cache-ului. Forma de azi și „intră în vigoare pe” depind și de zi.
     const key = cacheKey(url);
-    const etag = etagFor(g, key);
+    const day = todayRo();
     if (p !== '/api/sanatate') {
       const hit = cache.get(key);
-      if (hit && hit.gen === g.generation) {
+      if (hit?.gen === g.generation && hit.day === day) {
         stats.hits++;
         return send(req, res, hit.r);
       }
     }
     const ip = clientIp(req);
-    if (!allow(ip)) {
+    if (!allow(ip, p.startsWith('/api/'))) {
       stats.limited++;
       const body = p.startsWith('/api/') ? JSON.stringify(err(g, 'rate_limited', 'Prea multe cereri; încearcă peste un minut.')) : 'Prea multe cereri; încearcă peste un minut.\n';
       return send(req, res, await finish({ status: 429, body, headers: { 'Content-Type': p.startsWith('/api/') ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8', 'Retry-After': '60', 'Cache-Control': 'no-store' }, compress: false }));
@@ -476,8 +494,7 @@ export function createActeServer(opts) {
       return send(req, res, await finish({ status: 500, body, headers: { 'Content-Type': p.startsWith('/api/') ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }));
     }
     const r = await finish(out.value);
-    if (r.status === 200 || r.status === 404 || r.status === 301) r.etag = r.status === 200 ? etag : undefined;
-    if (r.status < 500 && r.status !== 429 && p !== '/api/sanatate') cache.set(key, { gen: g.generation, r }, r.body.length + (r.gz?.length || 0) + key.length + 200);
+    if (r.status < 500 && r.status !== 429 && p !== '/api/sanatate') cache.set(key, { gen: g.generation, day, r }, r.body.length + (r.gz?.length || 0) + key.length + 200);
     return send(req, res, r);
   }
 
@@ -626,7 +643,6 @@ export function loadRelease(dir) {
     "frame-ancestors 'none'",
     "object-src 'none'",
   ].join('; ');
-  const automatDir = path.join(dir, 'automat');
   return {
     id: manifest.id || 'dev',
     manifest,
@@ -635,20 +651,14 @@ export function loadRelease(dir) {
     template,
     csp,
     sitemapKinds: manifest.sitemap_kinds || DEFAULT_SITEMAP_KINDS,
-    automat(id) {
-      try {
-        return JSON.parse(fs.readFileSync(path.join(automatDir, `${id}.json`), 'utf8'));
-      } catch {
-        return null;
-      }
-    },
   };
 }
 
+/** Parametrii care schimbă un răspuns; aceeași listă o are și Worker-ul (KNOWN_PARAMS din worker/acte.ts). */
+export const CACHE_PARAMS = ['q', 'toate', 'pagina', 'articol', 'la', 'unitati', 'dir', 'efect', 'din', 'cursor', 'limit', 'tip', 'de_la', 'pana_la', 'forma', 'max', 'cuprins', 'incredere'];
 function cacheKey(url) {
-  const allowed = ['q', 'toate', 'pagina', 'la', 'unitati', 'dir', 'efect', 'din', 'cursor', 'limit', 'tip', 'de_la', 'pana_la', 'forma', 'max', 'cuprins', 'incredere'];
   const parts = [];
-  for (const k of allowed) {
+  for (const k of CACHE_PARAMS) {
     const v = url.searchParams.get(k);
     if (v != null) parts.push(`${k}=${v}`);
   }

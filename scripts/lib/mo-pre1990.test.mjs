@@ -4,6 +4,7 @@ import { designation, eraOf, issuerName, pre1990, pre1990Date, subjectOf, typeGr
 
 const act = (over = {}) => ({
   portalId: 1,
+  slug: 'decret-31-1954',
   type: 'DECRET',
   number: 31,
   year: 1954,
@@ -68,7 +69,7 @@ test('obiectul din titlu: fără notele portalului; primul rând al textului nu 
 
 test('agregatele: decenii cu golurile lor, perioade, citate doar dintre actele vechi, obiect din citări când titlul nu are', () => {
   const acts = [
-    act({ portalId: 1, type: 'LEGE', number: null, actDate: '1864-11-26', mo: { date: '1864-12-04' }, issuers: ['Parlamentul'] }),
+    act({ portalId: 1, slug: 'cod-civil-1864', type: 'LEGE', number: null, actDate: '1864-11-26', mo: { date: '1864-12-04' }, issuers: ['Parlamentul'] }),
     act({ portalId: 2 }),
     act({ portalId: 3, issuers: ['CONSILIUL DE STAT NEPUBLICAT'], actDate: '1970-03-01', mo: null, hasText: false }),
     act({ portalId: 4, actDate: '1989-12-28', mo: { date: '1990-01-05' } }),
@@ -88,7 +89,8 @@ test('agregatele: decenii cu golurile lor, perioade, citate doar dintre actele v
   assert.equal(p.cited.top.length, 1);
   assert.equal(p.cited.top[0].citedBy, 83);
   assert.equal(p.cited.top[0].subject, 'privitor la persoanele fizice');
-  assert.equal(p.oldest[0].id, 1);
+  assert.equal(p.oldest[0].slug, 'cod-civil-1864');
+  assert.equal(p.longLived[0].slug, 'cod-civil-1864');
   assert.equal(p.longLived.length, 2);
   assert.equal(pre1990(acts, null).cited, null);
 });

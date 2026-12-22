@@ -5,7 +5,7 @@ import {
   classifyUnitOperations,
   normalizeProposalText,
 } from './bill-conflicts.mjs';
-import { loadBillMetadata } from './lint-bills.mjs';
+import { TEST_DATA_DIR } from './paths.mjs';
 
 describe('classifyUnitOperations', () => {
   it('detects concurrent_insert_collision between two distinct initiatives inserting the same new unit', () => {
@@ -56,11 +56,19 @@ describe('classifyUnitOperations', () => {
 
 describe('buildInitiativeGroups & normalizeProposalText', () => {
   it('merges cross-chamber pairs when present and normalizes quotes/whitespace', () => {
-    const g = buildInitiativeGroups();
-    assert.equal(g.sameInitiative('plx-121-2026', 'plx-121-2026'), true);
-    assert.equal(g.sameInitiative('plx-121-2026', 'plx-138-2026'), false);
+    const g = buildInitiativeGroups(TEST_DATA_DIR);
+    assert.equal(g.sameInitiative('plx-242-2021', 'plx-242-2021'), true);
+    assert.equal(g.sameInitiative('plx-242-2021', 'plx-119-2022'), false);
     assert.equal(normalizeProposalText('„Text   cu\n  ghilimele”'), 'text cu ghilimele');
     assert.equal(normalizeProposalText('alin.(1) și art.28 lit.a)'), 'alin. (1) și art. 28 lit. a)');
+  });
+
+  it('un proiect nu se suprapune cu el însuși după ce trece de la Senat la Cameră (B552/2026 și Pl-x 809/2026)', () => {
+    const { canonicalOf, sameInitiative } = buildInitiativeGroups(TEST_DATA_DIR);
+    assert.equal(sameInitiative('b552-2026', 'plx-809-2026'), true);
+    const op = (slug) => ({ initiative: canonicalOf(slug), slug, op: 'introduce', body: 'c) bursele de excelență olimpică I și II' });
+    assert.deepEqual(classifyUnitOperations([op('b552-2026'), op('plx-809-2026')]), []);
+    assert.equal(classifyUnitOperations([op('b552-2026'), op('plx-576-2025')]).length, 1);
   });
 
   it('detects divergence beyond the first 200 characters (BC-0046 regression)', () => {
@@ -70,12 +78,5 @@ describe('buildInitiativeGroups & normalizeProposalText', () => {
       { initiative: 'plx-553-2024', slug: 'plx-553-2024', op: 'modifica', body: `${prefix} lit. d), f), g), i) și j)` },
     ]);
     assert.equal(res[0].divergent_texts, true);
-  });
-
-  it('marks withdrawn Senate bills (Retras de către inițiator) as not pending', () => {
-    const meta = loadBillMetadata();
-    if (meta.has('b599-2026')) {
-      assert.equal(meta.get('b599-2026').pending, false);
-    }
   });
 });

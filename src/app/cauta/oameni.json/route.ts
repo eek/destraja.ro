@@ -1,7 +1,5 @@
-import { getAllBillsLite } from '@/lib/bills';
-import { getCdepSigned } from '@/lib/cdep';
+import { getMpStats } from '@/lib/mp-pages';
 import type { Person } from '@/lib/search';
-import { computeMpStats } from '@/lib/stats';
 import { getSignedByMp } from '@/lib/signed';
 
 // Lista parlamentarilor pentru căutare (src/lib/search.ts): aceiași inițiatori ca pe /parlamentari, scrisă la build ca
@@ -10,8 +8,8 @@ import { getSignedByMp } from '@/lib/signed';
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const [bills, chamber, signed] = await Promise.all([getAllBillsLite(), getCdepSigned(), getSignedByMp()]);
-  const people: Person[] = computeMpStats([...bills, ...chamber]).map((m) => ({
+  const [stats, signed] = await Promise.all([getMpStats(), getSignedByMp()]);
+  const people: Person[] = stats.map((m) => ({
     n: m.name,
     s: m.slug,
     p: m.party,

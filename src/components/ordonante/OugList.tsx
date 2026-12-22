@@ -1,9 +1,9 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { Shuffle } from 'lucide-react';
 import type { OugRow } from '@/lib/ordonante';
 import { ougLabel, shortCite, stateLabel } from '@/lib/ordonante';
 import { RISK } from '@/lib/risk';
-import { fmt, formatDateRo } from '@/lib/format';
+import { countWord, fmt, formatDateRo } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import { RiskChipFace, riskChipCls } from '@/components/bills/card-parts';
 import RiskInfo from '@/components/bills/RiskInfo';
@@ -55,8 +55,9 @@ export function UnrelatedFlag({ acts, className = '' }: { acts: string[]; classN
 }
 
 function Row({ r }: { r: OugRow }) {
-  const href = r.hasPage ? `/ordonante/${r.slug}` : `/acte/${r.slug}`;
-  const title = r.risk?.plainTitle ?? titleCase(r.title);
+  const href = r.hasPage ? `/ordonante/${r.slug}` : `/acte/${r.acte ?? r.slug}`;
+  // La câteva zeci de ordonanțe vechi nici biblioteca actelor nu are titlul.
+  const title = r.risk?.plainTitle ?? (titleCase(r.title) || `Ordonanța de urgență a Guvernului nr. ${r.n}/${r.year}`);
   return (
     <li className="border-t border-line py-4 first:border-t-0 sm:py-5">
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-muted">
@@ -115,29 +116,43 @@ export default function OugList({ rows, labelledBy }: { rows: OugRow[]; labelled
   );
 }
 
-/** Anii, ca legături: anul curent la /ordonante, ceilalți la /ordonante/an/<an>. */
+const RECENT_YEARS = 10;
+
+/** Anii, ca legături: anul curent la /ordonante, ceilalți la /ordonante/an/<an>. Cei mai vechi stau strânși, ca lista să înceapă sus. */
 export function YearNav({ years, current, latest }: { years: { year: number; count: number }[]; current: number; latest: number }) {
+  const older = years.slice(RECENT_YEARS);
+  const links = (list: typeof years) => (
+    <ul className="flex flex-wrap gap-1.5">
+      {list.map((y) => {
+        const on = y.year === current;
+        return (
+          <li key={y.year}>
+            <Link
+              href={y.year === latest ? '/ordonante' : `/ordonante/an/${y.year}`}
+              aria-current={on ? 'page' : undefined}
+              title={countWord(y.count, 'ordonanță', 'ordonanțe')}
+              className={`inline-flex min-h-9 items-center rounded-lg border px-2.5 text-[13px] font-semibold tabular-nums transition-colors ${
+                on ? 'border-brand bg-brand text-on-brand' : 'border-line bg-surface text-body hover:border-line-strong hover:text-ink'
+              }`}
+            >
+              {y.year}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
   return (
     <nav aria-label="Anul" className="mt-6">
-      <ul className="flex flex-wrap gap-1.5">
-        {years.map((y) => {
-          const on = y.year === current;
-          return (
-            <li key={y.year}>
-              <Link
-                href={y.year === latest ? '/ordonante' : `/ordonante/an/${y.year}`}
-                aria-current={on ? 'page' : undefined}
-                title={`${y.count} ordonanțe`}
-                className={`inline-flex min-h-9 items-center rounded-lg border px-2.5 text-[13px] font-semibold tabular-nums transition-colors ${
-                  on ? 'border-brand bg-brand text-on-brand' : 'border-line bg-surface text-body hover:border-line-strong hover:text-ink'
-                }`}
-              >
-                {y.year}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      {links(years.slice(0, RECENT_YEARS))}
+      {older.length > 0 && (
+        <details open={older.some((y) => y.year === current)} className="mt-1.5">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2">
+            Mai vechi: {older.at(-1)!.year}–{older[0].year}
+          </summary>
+          {links(older)}
+        </details>
+      )}
     </nav>
   );
 }
@@ -147,11 +162,12 @@ export function OugSources({ dataDate, className = '' }: { dataDate: string | nu
   return (
     <p className={`max-w-2xl text-xs leading-5 text-muted ${className}`}>
       Lista vine de pe Portalul Legislativ al Ministerului Justiției (legislatie.just.ro), verificată zilnic, împreună cu prima pagină a Monitorului Oficial;
-      nota de fundamentare, de pe gov.ro. Starea fiecărei ordonanțe (în vigoare, abrogată, încorporată în legea pe care o modifică) e din{' '}
+      nota de fundamentare, de pe gov.ro. Ordonanțele vechi și starea fiecăreia sunt din{' '}
       <a href="/acte" className={linkCls}>
         biblioteca actelor
       </a>
-      {dataDate ? `, cu datele din ${formatDateRo(dataDate)}` : ''}. Legea de aprobare o găsim după titlu, în listele Senatului și ale Camerei Deputaților, iar ședințele în care e programată, în ordinile de zi ale Senatului.
+      {dataDate ? `, cu datele din ${formatDateRo(dataDate)}` : ''}. „Încorporată” înseamnă că modificările ei au intrat deja în textul legii pe care a schimbat-o; unde nu
+      scrie nicio stare, n-am putut stabili dacă mai e în vigoare. Legea de aprobare o găsim după titlu, în listele Senatului și ale Camerei Deputaților, iar ședințele în care e programată, în ordinile de zi ale Senatului.
     </p>
   );
 }

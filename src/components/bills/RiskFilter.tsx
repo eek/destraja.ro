@@ -30,14 +30,17 @@ const ACTIVE: Record<RiskLevel, string> = {
  */
 export default function RiskFilter({
   counts,
+  total: all,
   value,
   onChange,
 }: {
   counts: Record<RiskLevel, number>;
+  /** Câte sunt cu totul, când unele n-au scor; altfel, suma nivelurilor. */
+  total?: number;
   value: RiskLevel | null;
   onChange: (level: RiskLevel | null) => void;
 }) {
-  const total = RISK_LEVELS.reduce((s, l) => s + counts[l], 0);
+  const total = all ?? RISK_LEVELS.reduce((s, l) => s + counts[l], 0);
   return (
     <div role="group" aria-label="Filtrează după nivelul de risc">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -50,7 +53,7 @@ export default function RiskFilter({
           }`}
         >
           Toate
-          <span className="tabular-nums opacity-80">{total}</span>
+          <span className="tabular-nums opacity-80">{total.toLocaleString('ro-RO')}</span>
         </button>
         {RISK_LEVELS.map((l) => (
           <button
@@ -69,7 +72,7 @@ export default function RiskFilter({
               <span className="capitalize sm:hidden">{RISK[l].short}</span>
               <span className="hidden sm:inline">{RISK[l].label}</span>
             </span>
-            <span className="tabular-nums opacity-80">{counts[l]}</span>
+            <span className="tabular-nums opacity-80">{counts[l].toLocaleString('ro-RO')}</span>
           </button>
         ))}
       </div>

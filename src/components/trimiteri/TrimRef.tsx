@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, type ReactNode, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ExternalLink, X } from 'lucide-react';
 import { useAnchoredPopover } from '@/components/useAnchoredPopover';
 import { LawText } from '@/components/cite/CiteRef';

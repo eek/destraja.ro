@@ -2,86 +2,104 @@
   "slug": "b656-2026",
   "billId": "B656/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T14:13:03.252Z",
-  "inputHash": "9735a886a09e",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-18T09:01:48.587Z",
+  "basis": {
+    "text": "SF-1F4AD3E4",
+    "baseline": "60a4670fe9e7c1d6",
+    "analysis": 4,
+    "prompt": 2
+  },
   "riskScore": 4,
   "input": {
     "textChars": 3452,
     "memoChars": 17906,
     "baseline": {
       "file": "data/baseline/b656-2026.json",
-      "key": "6a3298aa2560dfb6",
+      "key": "60a4670fe9e7c1d6",
       "articlesShown": 4,
       "truncated": false
     }
   },
-  "summary": "O lege utilă pentru protecția minorilor și a gravidelor, afectată de interdicția excesivă a vapatului și de sancțiuni necorelate.",
+  "summary": "Un scop bun pentru protecția copiilor și gravidelor, stricat de erori de redactare care interzic vapatul și adulților singuri în mașină și creează sancțiuni contradictorii.",
   "good": [
     {
-      "text": "Extinde protecția existentă la mașinile personale cu minori sau gravide, inclusiv când sunt oprite ori staționate; interdicția privește atât șoferul, cât și pasagerul care fumează.",
-      "article": "Art. I pct. 1 și 3; Art. II pct. 1",
+      "text": "Copiii și femeile însărcinate sunt protejați de fumatul pasiv în mașini, unde fumul toxic se concentrează puternic; legea actuală nu acoperă autovehiculele private, ci doar transportul în comun și spațiile publice.",
+      "article": "Art. I pct. 1 și pct. 3, Art. II pct. 1",
       "quote": "precum și în autovehiculele aflate în circulație, oprite sau staționate în situația în care în interiorul acestora se află persoane cu vârsta sub 18 ani sau femei însărcinate.",
       "lawQuote": "Se interzice fumatul în toate spațiile publice închise, spațiile închise de la locul de muncă, mijloacele de transport în comun, locurile de joacă pentru copii.",
       "weight": 3
     },
     {
-      "text": "Pentru fumatul clasic în mașinile personale, noua interdicție depinde de prezența minorilor sau a gravidelor, limitând intervenția în viața privată la situațiile protejate.",
-      "article": "Art. I pct. 3; Art. II pct. 1",
-      "quote": "în situația în care în interiorul acestora se află persoane cu vârsta sub 18 ani sau femei însărcinate.",
+      "text": "Poliția rutieră primește temei direct în Codul rutier să verifice și să sancționeze fumatul în mașină în prezența copiilor sau gravidelor, făcând interdicția aplicabilă în trafic, nu doar pe hârtie.",
+      "article": "Art. II pct. 1–2",
+      "quote": "Conducătorilor autovehiculelor și pasagerilor li se interzice fumatul în autovehiculele aflate în circulație, oprite sau staționate, în situația în care în interiorul acestora se află persoane cu vârsta sub 18 ani sau femei însărcinate.",
       "weight": 2
+    },
+    {
+      "text": "Legea antifumat primește o definiție clară a „autovehiculului”, aliniată la legislația rutieră; până acum, legea definea doar mijloacele de transport în comun contra cost.",
+      "article": "Art. I pct. 2",
+      "quote": "prin autovehicul se înțelege orice vehicul echipat cu motor de propulsie, utilizat în mod obișnuit pentru transportul persoanelor sau mărfurilor pe drum ori pentru tractarea, pe drum, a vehiculelor utilizate pentru transportul persoanelor sau mărfurilor.",
+      "lawQuote": "mijloc de transport în comun se înțelege orice vehicul utilizat pentru transportul contra cost al persoanelor;",
+      "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Extinde interdicția vapatului din transportul în comun la orice autovehicul, inclusiv mașina personală cu un singur adult, fără condiția prezenței minorilor ori gravidelor și fără limitarea la circulație, oprire sau staționare.",
-      "article": "Art. I pct. 2 și 4",
+      "text": "Adulții care vapează singuri în propria mașină riscă amendă, deși fumatul clasic rămâne permis: proiectul interzice țigara electronică în orice autovehicul (lit. n⁴), omițând condiția prezenței minorilor sau gravidelor.",
+      "article": "Art. I pct. 2 și pct. 4",
       "quote": "În spațiile prevăzute la art. 2 lit. n¹) și n⁴) este interzisă inclusiv utilizarea țigarettei electronice.",
       "lawQuote": "În spațiile prevăzute la art. 2 lit. n^1) este interzisă inclusiv utilizarea țigaretei electronice.",
       "weight": 3
     },
     {
-      "text": "Încadrează fapta la amenda de clasa I, dar și la trei puncte de penalizare, care atrag clasa a II-a pentru conducători. Șoferul nu poate anticipa clar amenda; punctele nu se transferă automat asupra sa pentru fapta pasagerului.",
-      "article": "Art. II pct. 2 și 3; art. 99 alin. (1), art. 100 alin. (2) și art. 108 alin. (1)",
-      "quote": "La articolul 99 alin. (1), după punctul 18 se adaugă un nou punct, pct. 19, cu următorul cuprins:",
+      "text": "Șoferii riscă puncte de penalizare și amenzi contradictorii, inclusiv când fumează un pasager: fapta e pusă simultan la clasa I de amendă (art. 99) și la 3 puncte de penalizare (art. 108, clasa a II-a), fără a separa vina.",
+      "article": "Art. II pct. 1–3",
+      "quote": "La articolul 108 alin. (1) lit. (b), după punctul 11 se adaugă un nou punct, pct. 12, cu următorul cuprins:",
       "weight": 3
     },
     {
-      "text": "Aceeași faptă intră sub regimurile contravenționale ale ambelor legi, fără delimitare. Apar riscuri de amenzi suprapuse și practici diferite; existența celor două norme nu autorizează automat dubla sancționare.",
-      "article": "Art. I pct. 3; Art. II pct. 1–3",
-      "quote": "Conducătorilor autovehiculelor și pasagerilor li se interzice fumatul în autovehiculele aflate în circulație, oprite sau staționate,",
+      "text": "Șoferii și pasagerii pot fi sancționați diferit sau dublu pentru aceeași faptă: fumatul în mașină devine contravenție simultan în Legea 349/2002 și în Codul rutier, fără o regulă care să stabilească ce lege prevalează.",
+      "article": "Art. I pct. 3 și Art. II pct. 1–3",
+      "quote": "La articolul 99 alin. (1), după punctul 18 se adaugă un nou punct, pct. 19, cu următorul cuprins:",
       "weight": 2
     },
     {
-      "text": "Noile interdicții nu acoperă explicit tutunul încălzit și alte produse inhalate fără ardere: definiția păstrată a fumatului cere arderea tutunului, iar interdicția separată privește numai țigareta electronică.",
-      "article": "Art. I pct. 3 și 4; Art. II pct. 1",
-      "quote": "În spațiile prevăzute la art. 2 lit. n¹) și n⁴) este interzisă inclusiv utilizarea țigarettei electronice.",
+      "text": "Femeile riscă întrebări intruzive la control, iar șoferii pot fi amendați fără să știe că o pasageră e însărcinată: proiectul nu cere ca sarcina să fie vizibilă sau cunoscută și nu clarifică cum se dovedește.",
+      "article": "Art. I pct. 3 și Art. II pct. 1",
+      "quote": "în situația în care în interiorul acestora se află persoane cu vârsta sub 18 ani sau femei însărcinate.",
+      "weight": 2
+    },
+    {
+      "text": "Copiii și gravidele rămân expuși în mașină la tutunul încălzit: legea definește „fumatul” doar prin ardere, iar proiectul omite aceste dispozitive, rezultând paradoxul că vapatul e interzis mereu, iar tutunul încălzit deloc.",
+      "article": "Art. I pct. 1, pct. 3–4 și Art. II pct. 1",
+      "quote": "prin interzicerea completă a fumatului în toate spațiile publice închise, în autovehicule în situația în care în interiorul acestora se află persoane cu vârsta sub 18 ani sau femei însărcinate",
       "lawQuote": "fumat se înțelege inhalarea voluntară a fumului rezultat în urma arderii tutunului conținut în țigarete, țigări de foi, cigarillos și pipe;",
       "weight": 2
     },
     {
-      "text": "Sarcina poate fi necunoscută fumătorului, iar textul nu oferă un criteriu de constatare. Pot apărea dispute privind dovada și datele medicale; regulile generale privind vinovăția și viața privată continuă să se aplice.",
-      "article": "Art. I pct. 3; Art. II pct. 1",
-      "quote": "în situația în care în interiorul acestora se află persoane cu vârsta sub 18 ani sau femei însărcinate.",
-      "weight": 2
+      "text": "Textul are scăpări de redactare: „țigarettei” scris greșit (art. I pct. 4), lipsa lui „cu” la pct. 2 și invocarea greșită a art. 77 alin. (2) din Constituție (reexaminare) în formula finală.",
+      "article": "Art. I pct. 2, pct. 4 și formula finală",
+      "quote": "Această lege a fost adoptată de Parlamentul României, în condițiile art. 77 alin. (2), cu respectarea prevederilor art.75 și ale art.76 alin. (2) din Constituția României, republicată.",
+      "weight": 1
     }
   ],
   "fix": {
-    "text": "Rescrieți Art. I pct. 4 pentru a acoperi vapatul și produsele inhalate fără ardere în mașini în prezența minorilor ori gravidelor, păstrând interdicția existentă pentru țigareta electronică în transportul în comun, și refaceți Art. II pentru un regim de sancționare delimitat de Legea nr. 349/2002, cu o clasă de amendă coerentă și puncte numai pentru conducătorul care fumează; ar rămâne dificultate",
+    "text": "La art. I pct. 4 ar trebui condiționată interdicția țigaretei electronice de prezența minorilor sau gravidelor, iar la art. II pct. 2–3 trebuie păstrată o singură clasă de sancțiune, cu răspundere clară pentru șofer vs. pasager și fără dublare cu Legea 349/2002.",
     "removes": [
       0,
       1,
-      2,
-      3
+      2
     ],
-    "levelAfter": "yellow",
-    "scoreAfter": 1.5
+    "levelAfter": "green",
+    "scoreAfter": 2
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7,
-    "lawChecked": 3,
-    "lawVerified": 3
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

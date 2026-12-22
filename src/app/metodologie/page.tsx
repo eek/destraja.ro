@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { AlertTriangle, ChevronDown, ExternalLink } from 'lucide-react';
 import { getDataSyncedAt } from '@/lib/bills';
-import { getTechFacts, LOCAL_MODELS, OCR_ENGINE } from '@/lib/tech';
+import { getTechFacts, LOCAL_MODELS, OCR_ENGINE, type TechFacts } from '@/lib/tech';
+import { ANALYSIS_LIMITS } from '@/lib/tech-limits';
 import { ARC_DATE, MODELS, OPOZITIE, PUTERE, SENAT_URL, SOURCE_URL, SPRIJIN } from '@/lib/site';
 import { RISK, RISK_LEVELS, RISK_MEANING, RISK_MEANING_MORE } from '@/lib/risk';
 import { countWord, formatDateRo } from '@/lib/format';
 import { pairwiseFacts } from '@/lib/pairwise';
+import { shortInstitution } from '@/lib/guvern-shared';
 
 const fmtInt = (n: number) => n.toLocaleString('ro-RO');
 const countRo = (n: number, one: string, many: string) => countWord(n, one, many).replace(/^\d+/, (d) => fmtInt(Number(d)));
@@ -23,7 +25,7 @@ import InfraMap from '@/components/tech/InfraMap';
 // (public/_redirects). Ancorele vechi ale ambelor pagini rămân: #modele, #niveluri, #verificare, #infrastructura etc.
 
 const DESCRIPTION =
-  'Ce urmărim pe senat.ro și cdep.ro, cum citesc Gemini, Claude și ChatGPT fiecare proiect, ce înseamnă culorile, ce verifică codul înainte să publicăm, unde rulează totul și ce limite au analizele.';
+  'Ce urmărim la Senat, la Cameră și la Guvern, cum citesc Gemini, Claude și ChatGPT proiectele, ce înseamnă culorile, ce verifică codul înainte să publicăm, unde rulează totul și ce limite au analizele.';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/metodologie' },
@@ -46,14 +48,29 @@ const TOC = [
   { href: '#cod', label: 'Codul' },
 ];
 
-const FOLLOWED = [
+/** „a, b și c”. */
+const listRo = (items: string[]) => items.join(', ').replace(/, ([^,]*)$/, ' și $1');
+
+const followed = (f: TechFacts) => [
   {
     t: 'Senatul',
     d: 'Fiecare proiect pus în consultare publică pe senat.ro: textul, expunerea de motive, avizele, inițiatorii și termenul până la care poți trimite o opinie.',
   },
   {
     t: 'Camera Deputaților',
-    d: 'Toate proiectele înregistrate la Cameră în 2026 și cele din 2020–2025 aflate încă în dezbatere: stadiul, comisiile, termenul pentru amendamente și documentele.',
+    d: 'Toate proiectele înregistrate la Cameră din 2026 încoace și cele din 2020–2025 aflate încă în dezbatere: stadiul, comisiile, termenul pentru amendamente și documentele.',
+  },
+  {
+    t: 'Ordonanțele de urgență',
+    d: `${countRo(f.ordinances.count, 'ordonanță', 'ordonanțe')}, din ${f.ordinances.since} încoace, cu textul din Monitorul Oficial, nota de fundamentare, starea și legea de aprobare. Pe cele noi le analizăm în ziua în care le găsim, pe cele vechi câteva pe zi.`,
+  },
+  {
+    t: 'Proiectele ministerelor',
+    d: `Proiectele puse în consultare de ${listRo(f.ministries.names.map(shortInstitution))}, înainte să ajungă la Guvern sau în Parlament, cu termenul până la care poți trimite propuneri${f.ministries.open > 0 ? `. Acum sunt ${countRo(f.ministries.open, 'proiect deschis', 'proiecte deschise')}` : ''}.`,
+  },
+  {
+    t: 'Biblioteca de acte',
+    d: 'Circa 258.000 de acte publicate în Monitorul Oficial, după Portalul Legislativ, cu modificările confirmate și cu proiectele din Parlament care le vizează.',
   },
   {
     t: 'Documentele',
@@ -96,7 +113,7 @@ const FAQ = [
   },
   {
     q: 'Cum sunt calculate scorurile de risc?',
-    a: 'Gemini, Claude și ChatGPT citesc fiecare proiect și dau fiecare un scor de la 1 la 10. Scorul comun e media celor trei: de la 6,8 în sus e risc ridicat (roșu), de la 3,8 la 6,7 risc moderat (galben), sub 3,8 risc redus (verde). Publicăm și scorul fiecărui model, ca să vezi unde nu sunt de acord.',
+    a: 'Fiecare model care citește un proiect îi dă un scor de la 1 la 10. Scorul comun e media lor; unde a citit un singur model, e scorul lui. De la 6,8 în sus e risc ridicat (roșu), de la 3,8 la 6,7 risc moderat (galben), sub 3,8 risc redus (verde). Publicăm și scorul fiecărui model, ca să vezi unde nu sunt de acord și unde lipsește unul.',
   },
   {
     q: 'Cum urmăriți schimbările din text?',
@@ -112,7 +129,7 @@ const FAQ = [
   },
   {
     q: 'Ce e „Ce e bine și ce strică”?',
-    a: 'Pentru fiecare proiect, Gemini scoate prevederile bune și problemele din text, fiecare cu articolul și cu un citat verificat cuvânt cu cuvânt, plus schimbarea care l-ar face acceptabil. Lista se reface când se schimbă textul proiectului sau scorul lui.',
+    a: `Gemini (sau ChatGPT, când Gemini e la limita de utilizare) scoate prevederile bune și problemele din text, fiecare cu articolul și cu un citat verificat cuvânt cu cuvânt, plus schimbarea care ar face proiectul acceptabil, dacă există una. Lista se reface când se schimbă textul proiectului, scorul lui sau legea pe care o modifică. Facem cel mult ${ANALYSIS_LIMITS.balancePerDay} pe zi, de la proiectele cele mai riscante, așa că unele nu o au încă.`,
   },
   {
     id: 'citari',
@@ -125,12 +142,12 @@ const FAQ = [
   },
   {
     q: 'Cum e calculat scorul unui parlamentar?',
-    a: 'E media scorurilor proiectelor pe care le-a semnat ca inițiator, dintre cele analizate din 2026: cele din consultarea publică a Senatului și cele de la Camera Deputaților. Tot doar pe ele sunt numărate proiectele cu risc ridicat, moderat și redus din capul paginii lui. Semnătura arată cine a propus proiectul, nu cum votează. Proiectele Guvernului nu intră, pentru că nu au semnături de parlamentari.',
+    a: 'E media scorurilor proiectelor pe care le-a semnat ca inițiator, dintre cele analizate din 2026 încoace: cele din consultarea publică a Senatului și cele de la Camera Deputaților. Tot doar pe ele sunt numărate proiectele cu risc ridicat, moderat și redus din capul paginii lui. Semnătura arată cine a propus proiectul, nu cum votează. Proiectele Guvernului nu intră, pentru că nu au semnături de parlamentari.',
   },
   {
     id: 'parlamentari',
     q: 'Ce proiecte apar în lista unui parlamentar?',
-    a: 'Toate proiectele pe care le-a semnat ca inițiator și pe care le avem, nu doar cele analizate: cele din consultarea Senatului și fișele Camerei Deputaților, adică toate proiectele înregistrate la Cameră în 2026 și, din anii trecuți (din 2020), cele încă în dezbatere sau pe care le urmăream deja. Proiectele mai vechi deja votate nu sunt încă în listă. Riscul apare doar lângă cele analizate; celelalte sunt marcate „fără analiză”. Pe fișa Camerei, fiecare inițiator are numărul lui din legislatura în care a semnat, așa că o semnătură dintr-o legislatură trecută intră pe pagina unui parlamentar de acum doar când fișa lui de pe cdep.ro listează mandatul acela sau, pentru cei fără o asemenea fișă (senatorii, de exemplu), când numele e identic, nu mai e altcineva cu același nume în acea legislatură și numele are cel puțin trei părți sau partidul e același. Altfel semnătura rămâne nelegată: preferăm să lipsească decât să apară pe pagina altcuiva.',
+    a: 'Toate proiectele pe care le-a semnat ca inițiator și pe care le avem, nu doar cele analizate: cele din consultarea Senatului și fișele Camerei Deputaților, adică toate proiectele înregistrate la Cameră din 2026 încoace și, din anii dinainte (de la 2020), cele încă în dezbatere sau pe care le urmăream deja. Proiectele mai vechi deja votate nu sunt încă în listă. Riscul apare doar lângă cele analizate; celelalte sunt marcate „fără analiză”. Pe fișa Camerei, fiecare inițiator are numărul lui din legislatura în care a semnat, așa că o semnătură dintr-o legislatură trecută intră pe pagina unui parlamentar de acum doar când fișa lui de pe cdep.ro listează mandatul acela sau, pentru cei fără o asemenea fișă (senatorii, de exemplu), când numele e identic, nu mai e altcineva cu același nume în acea legislatură și numele are cel puțin trei părți sau partidul e același. Altfel semnătura rămâne nelegată: preferăm să lipsească decât să apară pe pagina altcuiva.',
   },
   {
     q: 'De unde știți cum a votat fiecare parlamentar?',
@@ -142,7 +159,7 @@ const FAQ = [
   },
   {
     q: 'Am găsit o greșeală într-o analiză. Ce fac?',
-    a: 'Folosește „Semnalează o greșeală” de sub auditul AI, pe pagina proiectului. În fiecare zi lucrătoare, Gemini, Claude și ChatGPT reverifică raportul față de textul oficial. Dacă toate trei confirmă greșeala, corectăm analiza și scriem pe pagină data corecturii; altfel raportul ajunge la un om.',
+    a: 'Folosește „Semnalează o greșeală” de sub auditul AI, pe pagina proiectului. Verificăm la fiecare 10 minute dacă a venit ceva, cât timp calculatorul întreținătorului e pornit; atunci Gemini, Claude și ChatGPT compară raportul cu textul oficial. Dacă toate trei confirmă greșeala, corectăm analiza și scriem pe pagină data corecturii; altfel raportul ajunge la un om.',
   },
   {
     q: 'Pot folosi datele într-un articol sau într-o cercetare?',
@@ -159,6 +176,14 @@ const FAQ = [
     a: 'Până pe 28 octombrie 2026, site-ul s-a numit lastraja.ro. Mulți l-au confundat cu stațiunea Straja, așa că i-am schimbat numele după ce facem: stăm de strajă. Linkurile vechi duc în continuare la pagina potrivită de aici.',
   },
 ];
+
+/** „Din 2.851 de analize, 1.289 sunt făcute de toate trei modelele, 33 de două și 1.529 deocamdată doar de ChatGPT.” */
+function readingsText({ readings: r }: TechFacts) {
+  const parts = [`${fmtInt(r.byCount[3])} sunt făcute de toate trei modelele`];
+  if (r.byCount[2]) parts.push(`${fmtInt(r.byCount[2])} de două`);
+  if (r.byCount[1]) parts.push(`${fmtInt(r.byCount[1])} deocamdată de unul singur (${listRo(r.alone)})`);
+  return `Din ${countRo(r.total, 'analiză', 'analize')}, ${listRo(parts)}.`;
+}
 
 /** Titlu de secțiune în două rânduri: întrebarea, estompată, și răspunsul, în cerneală. */
 function QHead({ id, q, a, lead }: { id: string; q: string; a: string; lead?: ReactNode }) {
@@ -210,8 +235,9 @@ export default async function MethodPage() {
     { name: 'Google Analytics 4', role: 'doar după ce accepți' },
   ];
   const cloud: Tool[] = [
-    { name: 'Workers', role: 'site-ul static și cele câteva adrese /api' },
-    { name: 'D1', role: 'rapoartele cititorilor și abonații' },
+    { name: 'Workers', role: 'site-ul static, formularele, /acte, copiile documentelor și MCP-ul' },
+    { name: 'D1', role: 'rapoartele cititorilor, abonații, jurnalul căutărilor și cel al rulărilor' },
+    { name: 'R2', role: 'copiile documentelor parlamentare' },
     { name: 'Turnstile', role: 'verificarea anti-roboți din formulare' },
     { name: 'Resend', role: 'în afara Cloudflare: expediază confirmările și alertele zilnice' },
     { name: 'Wrangler', version: v.wrangler, role: 'migrațiile bazei și publicarea' },
@@ -230,29 +256,23 @@ export default async function MethodPage() {
     { name: 'agy, claude, codex', role: 'CLI-urile pentru Gemini, Claude și ChatGPT, fără unelte' },
     { name: 'Cititorul cdep.ro', role: 'fișele Camerei, o cerere pe minut, mereu pornit' },
     { name: 'Agendele Senatului', role: 'ședințele comisiilor și ale plenului' },
-    { name: 'Ubuntu și systemd', role: 'o mașină virtuală mică, pe un server al nostru' },
+    { name: 'Căutarea și /acte', role: 'pe al doilea server: căutarea, indexul de știri și paginile actelor' },
+    { name: 'Ubuntu și systemd', role: 'două mașini virtuale, pe un server al nostru' },
   ];
 
   return (
     <>
       <section aria-labelledby="metoda-title" className="border-b border-line">
         <Container className="pt-10 pb-14 sm:pt-14 sm:pb-20">
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start lg:gap-14">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-start lg:gap-x-14">
             <h1 id="metoda-title" className="font-display text-[clamp(2.4rem,4.6vw,3.75rem)] font-normal leading-[1.05] tracking-[-0.025em]">
               <span className="block text-muted">Cum funcționează?</span>
-              <span className="block text-ink">Trei modele citesc fiecare lege. Codul verifică ce spun.</span>
+              <span className="block text-ink">Modelele AI citesc proiectele. Codul verifică citatele și linkurile.</span>
             </h1>
-            <div>
+            <div className="lg:row-span-2">
               <p className="max-w-[62ch] text-lg leading-8 text-body">
-                Nu-ți cerem să ai încredere într-un singur model. Fiecare proiect e citit separat de trei, iar tu vezi și unde se contrazic. Mai jos: ce
-                urmărim, ce rulează în fiecare dimineață, ce verifică codul înainte să publicăm și unde greșim.
-                {facts.articles > 0 && facts.documents > 0 && (
-                  <>
-                    {' '}
-                    Acum urmărim {countRo(facts.bills + facts.chamber, 'proiect', 'proiecte')} ({fmtInt(facts.bills)} în consultare la Senat,{' '}
-                    {fmtInt(facts.chamber)} la Cameră) și am verificat {countRo(facts.articles, 'articol de presă', 'articole de presă')}.
-                  </>
-                )}
+                Un proiect e citit de cel mult trei modele, fiecare separat, iar tu vezi unde se contrazic și unde a citit doar unul. Mai jos: ce urmărim, ce
+                rulează în fiecare zi lucrătoare, ce verifică codul înainte să publicăm și unde greșim.
                 {syncedAt && ` Datele de pe senat.ro și cdep.ro au fost preluate ultima dată la ${formatDateRo(syncedAt)}.`}
               </p>
               <nav aria-label="Pe pagina asta" className="mt-5">
@@ -267,6 +287,21 @@ export default async function MethodPage() {
                 </ul>
               </nav>
             </div>
+            <dl className="divide-y divide-line self-start border-y border-line text-[15px] leading-7 lg:col-start-1 lg:row-start-2">
+              {[
+                {
+                  t: 'Acum pe site',
+                  d: `${countRo(facts.open, 'consultare deschisă', 'consultări deschise')} la Senat (din ${countRo(facts.bills, 'proiect urmărit', 'proiecte urmărite')} acolo), ${countRo(facts.chamber, 'proiect', 'proiecte')} de la Cameră, ${countRo(facts.ordinances.count, 'ordonanță de urgență', 'ordonanțe de urgență')} și ${countRo(facts.ministries.open, 'proiect deschis', 'proiecte deschise')} la ministere.`,
+                },
+                { t: 'Câte modele au citit', d: readingsText(facts) },
+                { t: 'Modelele de acum', d: `${listRo(MODELS.map((m) => m.fullName))}.` },
+              ].map((r) => (
+                <div key={r.t} className="py-2.5 sm:grid sm:grid-cols-[10.5rem_minmax(0,1fr)] sm:gap-4">
+                  <dt className="font-semibold text-ink">{r.t}</dt>
+                  <dd className="text-body">{r.d}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Container>
       </section>
@@ -278,11 +313,11 @@ export default async function MethodPage() {
               id="urmarim-title"
               q="Ce urmărim?"
               a="Fiecare proiect, de la depunere până la vot."
-              lead="Totul vine din sursele oficiale, senat.ro și cdep.ro, și se actualizează în fiecare zi lucrătoare. Dacă nu ești de acord cu un proiect, pe pagina lui găsești opinia gata de trimis Senatului sau mesajul pentru comisia Camerei."
+              lead="Proiectele vin din surse oficiale (senat.ro, cdep.ro, paginile ministerelor, Portalul Legislativ) și se actualizează în fiecare zi lucrătoare. Dacă nu ești de acord cu un proiect, pe pagina lui găsești opinia gata de trimis Senatului sau mesajul pentru comisia Camerei."
             />
           </div>
           <dl className="grid gap-x-10 border-t border-line sm:grid-cols-2 lg:mt-2">
-            {FOLLOWED.map((n) => (
+            {followed(facts).map((n) => (
               <div key={n.t} className="border-b border-line py-4">
                 <dt className="font-semibold text-ink">{n.t}</dt>
                 <dd className="mt-1 text-[15px] leading-7 text-body">{n.d}</dd>
@@ -296,9 +331,9 @@ export default async function MethodPage() {
         <Container>
           <QHead
             id="lant-title"
-            q="Ce se întâmplă în fiecare dimineață?"
+            q="Ce se întâmplă în fiecare zi lucrătoare?"
             a="La 9:30, un Mac pornește lanțul."
-            lead="De la PDF-ul de pe senat.ro sau cdep.ro până la pagina pe care o citești. Fiecare pas merge și separat: unul care eșuează nu le oprește pe celelalte, cu o excepție. Dacă verificarea datelor pică, nu publicăm nimic în ziua aceea."
+            lead="De la PDF-ul de pe senat.ro sau cdep.ro până la pagina pe care o citești. Fiecare pas merge și separat: unul care eșuează nu le oprește pe celelalte, cu o excepție. Dacă verificarea datelor pică, nu publicăm nimic în ziua aceea. Totul ține câteva ore, așa că site-ul se actualizează de obicei după-amiaza."
           />
           <div className="mt-12">
             <MorningLine facts={facts} />
@@ -323,15 +358,25 @@ export default async function MethodPage() {
             <QHead
               id="modele-title"
               q="Cine citește legile?"
-              a="Trei modele, fiecare separat."
-              lead="Gemini, Claude și ChatGPT primesc același text și aceeași cerere. Niciunul nu vede ce au răspuns celelalte. Fiecare dă un scor de la 1 la 10, iar scorul comun e media lor."
+              a="Cel mult trei modele, fiecare separat."
+              lead="Gemini, Claude și ChatGPT primesc același text și aceeași cerere. Niciunul nu vede ce au răspuns celelalte. Niciunul nu are o specialitate. Fiecare dă un scor de la 1 la 10, iar scorul comun e media lor."
             />
             <dl className="mt-8 divide-y divide-line border-y border-line">
               {[
-                { t: 'Același text', d: 'Fișa proiectului, tot textul formei analizate și expunerea de motive (până la 10.000 de caractere).' },
+                {
+                  t: 'Același text',
+                  d: `Fișa proiectului, tot textul formei analizate, expunerea de motive (până la ${fmtInt(ANALYSIS_LIMITS.memoChars)} de caractere) și textul în vigoare al articolelor pe care proiectul le modifică, de pe legislatie.just.ro.`,
+                },
                 { t: 'Fără unelte', d: 'Primesc textul în cerere și răspund cu JSON. Nu pot naviga, rula comenzi sau scrie fișiere.' },
-                { t: 'Cel mult 30 de minute', d: 'Dacă un model nu răspunde, mai încercăm o dată; dacă nici atunci, scorul comun se face din celelalte.' },
-                { t: 'Scorurile rămân la vedere', d: 'Pe pagina fiecărui proiect vezi scorul fiecărui model și unde nu sunt de acord.' },
+                {
+                  t: 'Când un model nu răspunde',
+                  d: `Scorul comun se face din celelalte. O analiză nouă la care a răspuns un singur model mai așteaptă ${countWord(ANALYSIS_LIMITS.holdDays, 'zi', 'zile')} înainte să apară.`,
+                },
+                {
+                  t: 'Titlul și rezumatul',
+                  d: 'Doar scorul e o medie. Titlul pe înțeles și rezumatul comun sunt cele scrise de Claude sau, unde Claude n-a citit proiectul, de primul model care a răspuns.',
+                },
+                { t: 'Scorurile rămân la vedere', d: 'Pe pagina fiecărui proiect vezi scorul fiecărui model, unde nu sunt de acord și care lipsește.' },
               ].map((n) => (
                 <div key={n.t} className="py-4">
                   <dt className="font-semibold text-ink">{n.t}</dt>
@@ -349,14 +394,15 @@ export default async function MethodPage() {
                   <span className="font-semibold text-ink">
                     {m.fullName} <span className="font-normal text-muted">· {m.vendor}</span>
                   </span>
-                  <span className="text-[15px] text-body sm:text-right">{m.role}</span>
+                  <span className="text-[15px] tabular-nums text-body sm:text-right">
+                    a citit {countRo(facts.readings.byModel[m.key], 'text', 'texte')}
+                  </span>
                 </li>
               ))}
             </ul>
             <p className="mt-4 text-sm leading-6 text-muted">
-              Gemini e Hydrogen din 13 noiembrie 2026. Analizele de dinainte sunt făcute cu Gemini 4 Argon; pe 12 proiecte,
-              cu aceleași instrucțiuni, Hydrogen a făcut mai puține greșeli și exagerări. Fiecare analiză arată modelul care
-              a scris-o.
+              {readingsText(facts)} Un scor dat de un singur model e mai puțin sigur; pagina proiectului spune ce modele lipsesc. Gemini 4 Neon a
+              înlocuit versiunile Hydrogen și Argon pe 19 noiembrie 2026, iar fiecare analiză arată modelul care a scris-o.
             </p>
           </div>
         </Container>
@@ -474,7 +520,7 @@ export default async function MethodPage() {
             id="verificare-title"
             q="Cum alegem presa?"
             a="Un link ajunge pe site doar dacă trece de cod."
-            lead="Articolele vin din indexul nostru de știri, care citește feed-urile a peste 100 de publicații la fiecare 30 de minute, și, o dată pe săptămână, din căutarea pe web a celor trei modele. Un model poate inventa o adresă sau un citat, așa că nu-l credem pe cuvânt: fiecare link trece prin cinci verificări făcute de noi, în cod."
+            lead={`Articolele vin din indexul nostru de știri, care citește ${facts.feeds.count} de feed-uri de la ${countWord(facts.feeds.outlets, 'publicație', 'publicații')}, fiecare la 30 de minute până la 3 ore, și, o dată pe săptămână, din căutarea pe web a celor trei modele. Un model poate inventa o adresă sau un citat, așa că nu-l credem pe cuvânt: fiecare link trece prin cinci verificări făcute de noi, în cod.`}
           />
           <div className="mt-12">
             <PressGates facts={facts} />
@@ -499,7 +545,7 @@ export default async function MethodPage() {
             />
             {facts.corrected > 0 && (
               <p className="mt-5 text-[15px] leading-7 text-body">
-                Până azi: <strong className="font-semibold text-ink">{countWord(facts.corrected, 'analiză corectată', 'analize corectate')}</strong> așa.
+                Până azi: <strong className="font-semibold text-ink">{countWord(facts.corrected, 'greșeală corectată', 'greșeli corectate')}</strong> așa.
               </p>
             )}
           </div>
@@ -528,8 +574,8 @@ export default async function MethodPage() {
           <QHead
             id="infra-title"
             q="Unde rulează?"
-            a="Pe un Mac, pe un server virtual, pe Cloudflare și pe GitHub."
-            lead="Lanțul rulează pe calculatorul întreținătorului, iar Gemini, Claude și ChatGPT pe un server virtual al nostru, mereu pornit. Site-ul e static: pagini gata făcute, servite de Cloudflare. Un singur Worker răspunde la formulare și trimite e-mailurile."
+            a="Pe un Mac, pe două servere virtuale, pe Cloudflare și pe GitHub."
+            lead="Lanțul rulează pe calculatorul întreținătorului, iar Gemini, Claude și ChatGPT pe un server virtual al nostru, mereu pornit. Al doilea server ține căutarea, indexul de știri și paginile actelor. Site-ul e static: pagini gata făcute, servite de Cloudflare. Un singur Worker răspunde la formulare, trimite e-mailurile și aduce actele, copiile documentelor și răspunsurile pentru asistenții AI."
           />
           <div className="mt-12">
             <InfraMap />
@@ -549,7 +595,7 @@ export default async function MethodPage() {
             <ToolList title="Pe site" tools={site} />
             <ToolList title="Pe Cloudflare" tools={cloud} />
             <ToolList title="Pe Mac" tools={mac} />
-            <ToolList title="Pe serverul virtual" tools={server} />
+            <ToolList title="Pe serverele virtuale" tools={server} />
           </div>
         </Container>
       </section>

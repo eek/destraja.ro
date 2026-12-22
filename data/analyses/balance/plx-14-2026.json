@@ -2,106 +2,96 @@
   "slug": "plx-14-2026",
   "billId": "Pl-x 14/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T14:40:48.558Z",
-  "inputHash": "4125c683ff08",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-17T15:30:05.340Z",
+  "basis": {
+    "text": "SF-29B8C182",
+    "baseline": "bc4c3f6a5a489ab6",
+    "analysis": 6.3,
+    "prompt": 2
+  },
   "riskScore": 6.3,
   "input": {
     "textChars": 5347,
     "memoChars": 8276,
     "baseline": {
       "file": "data/baseline/plx-14-2026.json",
-      "key": "3ce9e969cd2a88f0",
+      "key": "bc4c3f6a5a489ab6",
       "articlesShown": 6,
       "truncated": false
     }
   },
-  "summary": "Un proiect cu beneficii de pregătire rutieră, dar cu obligații costisitoare și mai multe necorelări care necesită corecții de fond.",
+  "summary": "Un scop legitim de siguranță rutieră, dar un proiect defectuos în ansamblu: impune școală de șoferi pentru biciclete electrice obișnuite, deschide o portiță spre mopede la 14 ani, creează risc penal și un termen imposibil de 90 de zile.",
   "good": [
     {
-      "text": "Introduce verificarea cunoștințelor și a manevrării pentru utilizatori care acum nu dau examen; extinderea probei în poligon la AM1 permite examinarea practică fără expunerea candidaților la traficul public.",
-      "article": "art. I pct. 2, 5 și 6",
+      "text": "Utilizatorii de trotinete electrice fără alt permis ar trebui să cunoască regulile rutiere și să treacă o probă practică în poligon, de la 14 ani, reducând riscul de accidente fără a fi testați periculos în trafic.",
+      "article": "art. I pct. 2, 4 și 6 (art. 20 alin. (1), (4) lit. a¹) și art. 23 alin. (9))",
       "quote": "Proba practică pentru categoriile AM1 și AM constă numai în verificarea aptitudinilor în poligoane special amenajate.",
-      "lawQuote": "Proba practică pentru categoria AM constă numai în verificarea aptitudinilor în poligoane special amenajate.",
-      "weight": 3
-    },
-    {
-      "text": "Recunoaște permisele valabile din celelalte categorii și pentru AM1, evitând școlarizarea și examinarea suplimentare pentru persoanele deja autorizate să conducă.",
-      "article": "art. I pct. 9 (art. 24¹ alin. (2) lit. d))",
-      "quote": "permisele de conducere eliberate pentru orice categorie sunt valabile pentru vehiculele din categoriile AM1 și AM;",
-      "lawQuote": "permisele de conducere eliberate pentru orice categorie sunt valabile pentru vehiculele din categoria AM;",
+      "lawQuote": "Pentru a conduce pe drumurile publice autovehicule, tramvaie ori tractoare agricole sau forestiere, conducătorii acestora trebuie să posede permis de conducere corespunzător.",
       "weight": 2
     },
     {
-      "text": "AM1 are valabilitate administrativă de 10 ani și beneficiază de regula existentă a reînnoirii fără un nou examen; titularii nu trebuie să repete periodic probele teoretică și practică.",
-      "article": "art. I pct. 8; art. 24 alin. (5³), nemodificat",
+      "text": "Șoferii și motocicliștii care au deja orice alt permis de conducere nu trebuie să dea un nou examen ca să folosească o trotinetă sau o bicicletă electrică, iar permisul AM1 este valabil 10 ani.",
+      "article": "art. I pct. 8 și 9 (art. 24 alin. (5) lit. b) și art. 24¹ alin. (2) lit. d))",
       "quote": "10 ani pentru permisele de conducere eliberate pentru vehiculele din categoriile AM1, AM, A1, A2, A, B, B1, BE și Tr1.",
-      "lawQuote": "eliberarea permiselor de conducere respective se realizează fără susținerea unui nou examen, la cererea persoanelor",
-      "weight": 1
+      "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Permisul devine obligatoriu inclusiv pentru biciclete asistate de cel mult 250 W și atrage școală, evaluare psihologică, control medical și reînnoiri; costurile pot exclude oameni cu venituri mici și descuraja transportul curat.",
-      "article": "art. I pct. 2, 5, 6, 8 și 11; art. 23 alin. (3¹), (4), (4¹) și art. 24 alin. (5²",
+      "text": "Utilizatorii de trotinete și biciclete electrice fără permis riscă dosar penal (1–5 ani închisoare) pentru că art. 8 le încadrează ca „autovehicule”, ori rămân fără amendă, proiectul sancționând doar permisul expirat, nu lipsa lui.",
+      "article": "art. I pct. 1 și 10 (art. 8 și art. 101 alin. (1) pct. 1)",
+      "quote": "conducerea unei trotinete sau biciclete electrice, unui autovehicul și tractor agricol sau forestier cu permis de conducere a cărui valabilitate a expirat;",
+      "lawQuote": "conducerea unui autovehicul și tractor agricol sau forestier cu permis de conducere a cărui valabilitate a expirat;",
+      "weight": 3
+    },
+    {
+      "text": "Bicicliștii cu pedalare asistată (≤250 W, biciclete în UE) și utilizatorii de trotinete fără alt permis vor plăti școală de șoferi, aviz medical, test psihologic și examen, deoarece art. 23 alin. (3¹)–(4¹) rămân nemodificate.",
+      "article": "art. I pct. 2, 5, 6 și 11 (art. 20 alin. (1), art. 23 alin. (1) și (9), Anexa nr",
       "quote": "ori vehiculele cu pedale cu pedalare asistată echipate cu un motor electric auxiliar cu puterea nominală continuă mai mică sau egală cu 250 W",
       "lawQuote": "trebuie să fie apte din punct de vedere medical, potrivit legii, să facă dovada pregătirii practice prin cursuri organizate de unități autorizate",
       "weight": 3
     },
     {
-      "text": "Formula «orice categorie» face AM1 valabil și pentru mopede AM, fără examen AM. Pragul de 16 ani pentru mopede rămâne, dar pregătirea pentru vehicule asistate până la 25 km/h permite accesul la mopede de până la 45 km/h.",
-      "article": "art. I pct. 4, 6 și 9; art. 70 alin. (1), nemodificat",
+      "text": "Utilizatorii de trotinete și biciclete electrice fără alt permis rămân de facto fără drept de circulație în 90 de zile, legea neprevăzând termene pentru norme, acreditarea școlilor de șoferi sau amenajarea poligoanelor.",
+      "article": "art. II",
+      "quote": "Prezenta lege intră în vigoare la 90 de zile de la publicarea în Monitorul Oficial al României.",
+      "weight": 3
+    },
+    {
+      "text": "Toți participanții la trafic sunt expuși: formula „orice categorie” face ca permisul AM1 (luat la 14 ani) să fie valabil și pentru mopede AM (45 km/h), contrazicând pragul actual de 16 ani din art. 20 alin. (4) lit. a).",
+      "article": "art. I pct. 4 și 9 (art. 20 alin. (4) lit. a¹) și art. 24¹ alin. (2) lit. d))",
       "quote": "permisele de conducere eliberate pentru orice categorie sunt valabile pentru vehiculele din categoriile AM1 și AM;",
       "lawQuote": "permisele de conducere eliberate pentru orice categorie sunt valabile pentru vehiculele din categoria AM;",
       "weight": 3
     },
     {
-      "text": "Termenul de 90 de zile nu include termene pentru norme și organizarea pregătirii și examenelor sau o soluție pentru întârzieri; cei fără alt permis riscă să nu mai poată circula legal înainte să poată obține AM1.",
-      "article": "art. II; art. I pct. 6",
-      "quote": "Prezenta lege intră în vigoare la 90 de zile de la publicarea în Monitorul Oficial al României.",
-      "lawQuote": "Procedura de examinare pentru obținerea permisului de conducere se stabilește prin ordin al ministrului afacerilor interne, care se publică în Monitorul Oficial al României, Partea I.",
-      "weight": 3
-    },
-    {
-      "text": "Menționarea AM1 între autovehicule nu este corelată cu definițiile vehiculelor și poate genera încadrări divergente; lipsa unei contravenții distincte pentru lipsa permisului nu dovedește automat impunitate sau infracțiune.",
-      "article": "art. I pct. 1, 2, 5, 10 și 11",
-      "quote": "autovehiculele, cu excepția celor din categoriile AM1, AM, A1, A2 și A, tractoarele agricole sau forestiere și tramvaiele",
-      "lawQuote": "autovehiculele, cu excepția celor din categoriile AM, A1, A2 și A, tractoarele agricole sau forestiere și tramvaiele",
+      "text": "Includerea în AM1 a „bicicletelor cu motor” din Regulamentul UE 168/2013 (vehicule de tip moped de până la 1.000 W) creează o suprapunere neclară cu categoria AM, unde vârsta minimă în legea actuală este 16 ani, nu 14 ani.",
+      "article": "art. I pct. 11 (Anexa nr. 1 lit. a¹))",
+      "quote": "precum și bicicletele cu motor, astfel cum sunt prevăzute în Regulamentul (UE) nr. 168/2013 al Parlamentului European și al Consiliului din 15 ianuarie 2013",
+      "lawQuote": "a) 16 ani împliniți, pentru categoriile de vehicule AM, A1 și B1;",
       "weight": 2
     },
     {
-      "text": "Extinde la AM1 excepția existentă de la înregistrarea audio-video a probei în poligon; candidații și autoritățile vor avea mai puține probe pentru contestarea evaluărilor abuzive sau verificarea fraudelor.",
-      "article": "art. I pct. 7 (art. 23 alin. (9²))",
-      "quote": "nu se înregistrează audio sau video proba practică susținută în poligon pentru categoriile AM1, AM, A1, A2 și A.",
-      "lawQuote": "nu se înregistrează audio sau video proba practică susținută în poligon pentru categoriile AM, A1, A2 și A.",
+      "text": "Proiectul nu are studiu de impact și nicio consultare publică, pretinzând „impact zero” asupra bugetului și societății, deși obligă autoritățile să organizeze noi examene și afectează navetiștii, livratorii și firmele de închiriere.",
+      "article": "Expunerea de motive (secțiunile 3, 4 și 6)",
+      "quote": null,
       "weight": 2
     },
     {
-      "text": "Extinde la trotinete și biciclete electrice amenda din clasa a III-a, aplicată acum autovehiculelor și tractoarelor cu permis expirat; aceeași sancțiune pentru vehicule cu riscuri diferite poate fi disproporționată.",
-      "article": "art. I pct. 10 (art. 101 alin. (1) pct. 1)",
-      "quote": "conducerea unei trotinete sau biciclete electrice, unui autovehicul și tractor agricol sau forestier cu permis de conducere a cărui valabilitate a expirat;",
-      "lawQuote": "conducerea unui autovehicul și tractor agricol sau forestier cu permis de conducere a cărui valabilitate a expirat;",
-      "weight": 2
-    },
-    {
-      "text": "AM1 presupune permise și examinări suplimentare, dar lipsesc estimările costurilor și ale capacității administrative necesare; impactul bugetar zero declarat în motivare nu este susținut de o evaluare.",
-      "article": "art. I pct. 2, 3, 6 și 8; art. II",
-      "quote": "Examenul pentru obținerea permisului de conducere constă în susținerea unei probe teoretice de verificare a cunoștințelor și a unei probe practice de verificare a aptitudinilor și comportamentului, corespunzător categoriei de permis solicitat.",
-      "weight": 2
-    },
-    {
-      "text": "Definiția AM1 introduce explicația punctului de ședere în mijlocul listei de vehicule și o leagă neclar prin «ori»; separarea grupelor de vehicule și corectarea acordurilor ar face obligația de permis mai ușor de înțeles.",
-      "article": "art. I pct. 11 (anexa nr. 1 lit. a¹))",
-      "quote": "punctul de ședere de referință are înțelesul prevăzut în Regulamentul (UE) nr. 168/2013 al Parlamentului European și al Consiliului din 15 ianuarie 2013 ori vehiculele cu pedale cu pedalare asistată",
+      "text": "Redactarea are erori ce creează ambiguități: art. I pct. 4 redă parțial art. 20 alin. (4) fără lit. c)–e), art. 23 alin. (2) omite cursanții AM1, iar textul conține greșeli („se se completează”, „al coror”, „sunt echipat”).",
+      "article": "art. I pct. 2, 4 și 11",
+      "quote": "care sunt echipat cu un loc șezând pentru conducător, al coror punct de ședere de referință se află la o înălțime",
       "weight": 1
     }
   ],
   "fix": null,
   "quotes": {
-    "checked": 11,
-    "verified": 11,
-    "lawChecked": 9,
-    "lawVerified": 9
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 5,
+    "lawVerified": 5
   }
 }

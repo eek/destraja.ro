@@ -1,0 +1,186 @@
+{
+  "slug": "plx-814-2026",
+  "billId": "PL-x 814/2026",
+  "updatedAt": "2026-12-17T14:34:24.727Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L598FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Statul își dă drept de a cumpăra primul firmele și fabricile „strategice” și de a le lua în contul datoriilor la buget",
+      "summaryTlDr": "Acționarii oricărei firme declarate strategice prin HG (inclusiv lanțuri alimentare, farma sau IT cu peste 500 de angajați) nu își mai pot vinde liber acțiunile: trebuie să anunțe statul și să aștepte până la circa 5 luni, altfel vânzarea e nulă. Instrumentul e legitim ca idee și are garanții reale (preț egal, analiză prealabilă, aviz Concurență), dar are trei probleme: e foarte larg ca sferă, nu spune clar dacă transferul activelor în contul datoriilor cere acordul firmei și lasă lacune pentru salariații protejați azi de Legea 200/2006.",
+      "scores": {
+        "agy": 7,
+        "claude": 6,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/800/10/4/se940.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Statul își dă drept de cumpărare prioritară și poate prelua active la firmele mari pe care le declară „strategice”",
+      "summaryTlDr": "Proprietarii și acționarii firmelor declarate strategice prin HG nu mai pot vinde liber: statul are prioritate la cumpărare, iar o vânzare fără notificare e nulă. Ideea, salvarea capacităților industriale în faliment, e legitimă. Însă domeniile sunt foarte largi (inclusiv distribuția de alimente și IT), pragurile sunt joase (500 de angajați), iar transferul de active pentru datorii fiscale nu cere expres acordul firmei.",
+      "scores": {
+        "agy": 8,
+        "claude": 6,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul în forma inițială; diferențele sunt doar de redactare",
+      "summary": "Textul adoptat de Senat (tacit, în forma inițială) are același conținut ca forma inițiatorului. Se schimbă doar greșeli de scriere, scanare, numerotare și formula de adoptare. Riscurile pentru acționari, firme și salariați rămân aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Orice acționar al unei firme necotate trebuie să notifice vânzarea, fără prag minim",
+            "major": true,
+            "article": "art. 12"
+          },
+          {
+            "text": "Vânzarea e blocată cât timp curg termenele de 30 și 90 de zile, plus 30 de prelungire",
+            "major": true,
+            "article": "art. 13"
+          },
+          {
+            "text": "Nulitate absolută, până la 3 ani, inclusiv pentru omiterea notificării informative",
+            "major": true,
+            "article": "art. 16"
+          },
+          {
+            "text": "Activele trec la stat pentru datorii fără acordul expres al firmei",
+            "major": true,
+            "article": "art. 18-19"
+          },
+          {
+            "text": "Diferența peste datorie se plătește doar în cuantumul aprobat prin HG",
+            "major": true,
+            "article": "art. 18 alin. (5)"
+          },
+          {
+            "text": "În insolvență, creanțele statului se sting înaintea salariilor; operațiunea nu poate fi atacată",
+            "major": true,
+            "article": "art. 24"
+          },
+          {
+            "text": "Dispare criteriul impactului local; angajatorii regionali nu mai pot fi declarați strategici",
+            "major": true,
+            "article": "art. 36, art. 5 alin. (2)"
+          },
+          {
+            "text": "Partenerii nu pot rezilia contractele; furnizorii de utilități nu pot opri livrarea 12 luni",
+            "major": true,
+            "article": "art. 28"
+          },
+          {
+            "text": "Orice schimbare de preț în următoarele 12 luni cere o nouă notificare",
+            "major": false,
+            "article": "art. 13 alin. (7)"
+          },
+          {
+            "text": "Bugetul poate plăti curățarea poluării anterioare dacă firma nu o face",
+            "major": false,
+            "article": "art. 22"
+          }
+        ],
+        "good": [
+          {
+            "text": "Statul cumpără doar la același preț și în aceleași condiții ca ofertantul",
+            "major": true,
+            "article": "art. 10"
+          },
+          {
+            "text": "Moștenirile, donațiile în familie, transferurile în grup și garanțiile sunt exceptate",
+            "major": true,
+            "article": "art. 11"
+          },
+          {
+            "text": "Statul preia firme doar în condiții cumulative stricte, inclusiv proporționalitatea costului",
+            "major": true,
+            "article": "art. 17"
+          },
+          {
+            "text": "Bunurile garantate altor creditori se transferă doar cu acordul scris al acestora",
+            "major": true,
+            "article": "art. 21"
+          },
+          {
+            "text": "Legea se aplică doar ofertelor primite după intrarea ei în vigoare",
+            "major": true,
+            "article": "art. 35 alin. (1)"
+          },
+          {
+            "text": "Firmele deja declarate strategice își păstrează statutul",
+            "major": true,
+            "article": "art. 35 alin. (3)"
+          },
+          {
+            "text": "Statul pierde dreptul de preempțiune dacă nu respectă termenele",
+            "major": false,
+            "article": "art. 13 alin. (5)"
+          },
+          {
+            "text": "Valorificarea se face prin procedură competitivă, transparentă, la valoarea de piață",
+            "major": false,
+            "article": "art. 32"
+          },
+          {
+            "text": "Testul investitorului privat și avizul Consiliului Concurenței sunt obligatorii",
+            "major": false,
+            "article": "art. 34"
+          },
+          {
+            "text": "Lista publică a firmelor strategice; statutul se retrage când criteriile nu mai sunt îndeplinite",
+            "major": false,
+            "article": "art. 9"
+          },
+          {
+            "text": "Avizul CSAT este obligatoriu pentru apărare, IT, energie și transport",
+            "major": false,
+            "article": "art. 8 alin. (2)"
+          },
+          {
+            "text": "Finanțarea conservării în insolvență nu schimbă rangul creanțelor statului",
+            "major": false,
+            "article": "art. 26"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 20,
+        "removed": 25,
+        "same": 0.91
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "a79dd4af190dde4d",
+        "b": "a661d5b0991a77e4",
+        "findings": "1cfb34c3cf7caa21",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-17T14:34:24.727Z"
+    }
+  ]
+}

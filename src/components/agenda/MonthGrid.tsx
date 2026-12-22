@@ -212,7 +212,7 @@ function DayCell({
         !noData &&
         !pending && (
           <div aria-hidden className="mt-1 pl-1.5 text-sm font-semibold text-faint">
-            –
+            {s.loading ? '…' : '–'}
           </div>
         )
       )}

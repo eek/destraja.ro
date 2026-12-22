@@ -1,0 +1,25 @@
+# Tipurile și testele care nu au nevoie decât de depozit: fără biblioteca locală de acte (.cache/acte-arhiva) și fără
+# testele pe datele zilei („date reale”, „pe toate proiectele”), pe care rularea zilnică le schimbă în fiecare zi. Doar când se schimbă codul:
+# commit-urile zilnice de date nu îl pornesc.
+name: Verificări
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'scripts/**', 'worker/**', 'email/**', 'package.json', 'package-lock.json', 'tsconfig.json', '.github/workflows/**']
+  pull_request:
+    paths: ['src/**', 'scripts/**', 'worker/**', 'email/**', 'package.json', 'package-lock.json', 'tsconfig.json', '.github/workflows/**']
+permissions:
+  contents: read
+jobs:
+  verificari:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: node --test --test-skip-pattern='date reale|pe toate proiectele' 'scripts/lib/*.test.mjs'
+      - run: node --test 'scripts/trimiteri/*.test.mjs'

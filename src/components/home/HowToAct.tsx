@@ -1,8 +1,8 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { btnSecondary } from '@/components/ui';
 
 /**
- * „Cum intervii”: cele trei feluri de termen din lista „Unde poți interveni acum” (prima pagină și /termene), pe scurt.
+ * „Cum intervii”: cele patru feluri de termen din lista „Unde poți interveni acum” (prima pagină și /termene), pe scurt.
  * Pe /termene stă lângă listă; pe prima pagină, la fel, cu legăturile spre listele fiecărei camere.
  */
 export default function HowToAct({ className = '', links = true, level = 2 }: { className?: string; links?: boolean; level?: 2 | 3 }) {
@@ -32,6 +32,12 @@ export default function HowToAct({ className = '', links = true, level = 2 }: { 
           Amendamentele le depun deputații, în comisia care face raportul. Pe pagina proiectului vezi comisia și le poți scrie deputaților din ea.
         </p>
       </div>
+      <div>
+        <Sub className="text-[15.5px] font-bold text-ink">La ministere: consultarea publică</Sub>
+        <p className="mt-1 text-[15px] leading-relaxed text-body">
+          Înainte să ajungă la Guvern, ministerele pun proiectele în consultare, de obicei 10 zile. Propunerile se trimit pe e-mail, la adresa de pe pagina proiectului.
+        </p>
+      </div>
       {links && (
         <div className="flex flex-wrap gap-2.5">
           <Link href="/senat#legi" className={`${btnSecondary} min-h-11 px-4 text-[15px]`}>
@@ -39,6 +45,9 @@ export default function HowToAct({ className = '', links = true, level = 2 }: { 
           </Link>
           <Link href="/camera?termen=deschis" className={`${btnSecondary} min-h-11 px-4 text-[15px]`}>
             Termenele Camerei
+          </Link>
+          <Link href="/guvern" className={`${btnSecondary} min-h-11 px-4 text-[15px]`}>
+            Proiectele de la ministere
           </Link>
         </div>
       )}

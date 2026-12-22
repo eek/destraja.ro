@@ -2,83 +2,95 @@
   "slug": "plx-636-2026",
   "billId": "Pl-x 636/2026",
   "schema": 2,
+  "revision": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-12-02T14:37:49.011Z",
-  "inputHash": "3ef5123ea192",
+  "updatedAt": "2026-12-21T09:37:23.535Z",
+  "basis": {
+    "text": "SF-84CE6782",
+    "baseline": "e3ffe67843b30cce",
+    "analysis": 3.3,
+    "prompt": 2
+  },
   "riskScore": 3.3,
   "input": {
     "textChars": 2495,
     "memoChars": 16488,
     "baseline": {
       "file": "data/baseline/plx-636-2026.json",
-      "key": "26d0f52ebca10183",
+      "key": "e3ffe67843b30cce",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O intenție utilă de a obliga primăriile să justifice majorările mari de taxe, dar redactată neclar și necorelată cu restul Codului fiscal.",
+  "summary": "O intenție bună de a obliga primăriile să justifice taxele crescute peste inflație, dar redactată neclar și suprapusă greșit peste regulile deja în vigoare din Codul fiscal.",
   "good": [
     {
-      "text": "Obligă consiliile locale să justifice orice majorare de taxe locale peste rata inflației printr-un studiu de impact economic și bugetar, un raport despre efectele asupra cetățenilor și firmelor și o notă de fundamentare.",
-      "article": "art. 1 pct. 1, art. 491 alin. (1²) și (1³)",
-      "quote": "În cazul majorării impozitelor și taxelor locale peste rata anuală a inflației comunicată oficial de Institutul Național de Statistică, autoritatea deliberativă are obligația să fundamenteze măsura",
+      "text": "Consiliile locale trebuie să justifice orice creștere a taxelor peste inflație prin studiu de impact economic, raport privind efectele asupra oamenilor și firmelor și notă de fundamentare, descurajând majorările arbitrare.",
+      "article": "art. 1 pct. 1 (art. 491 alin. (1²) și (1³))",
+      "quote": "În cazul majorării impozitelor și taxelor locale peste rata anuală a inflației comunicată oficial de Institutul Național de Statistică, autoritatea deliberativă are obligația să fundamenteze măsura prin documente justificative",
       "weight": 2
     },
     {
-      "text": "Impune organizarea unei consultări publice atunci când autoritățile locale propun creșteri de taxe peste inflație, dând contribuabililor un temei explicit în Codul fiscal pentru a cere dezbatere.",
-      "article": "art. 1 pct. 2, art. 491¹ alin. (2)",
+      "text": "Pentru majorările de taxe locale peste nivelul inflației, primăriile sunt obligate expres să organizeze o consultare publică, oferind cetățenilor și firmelor ocazia să dezbată și să conteste creșterile înainte de vot.",
+      "article": "art. 1 pct. 2 (art. 491¹ alin. (2))",
       "quote": "În situația majorărilor prevăzute la art. 491 alin. (1²), autoritățile administrației publice locale au obligația organizării unei consultări publice, cu respectarea termenelor și procedurilor prevăzute de lege.",
+      "weight": 1
+    },
+    {
+      "text": "Noile cerințe se aplică doar hotărârilor adoptate după intrarea în vigoare a legii, fără efect retroactiv, astfel încât bugetele locale și taxele deja stabilite legal nu sunt blocate sau anulate.",
+      "article": "art. II",
+      "quote": "Prevederile prezentei legi se aplică actelor administrative adoptate după data intrării în vigoare a acesteia.",
       "weight": 1
     }
   ],
   "bad": [
     {
-      "text": "Leagă pragul de inflația INS, fără a preciza anul, tipul de indice sau calculul pe taxă ori total, deși alin. (1) în vigoare folosește rata pentru anul anterior comunicată de Ministerul Finanțelor și MDLPA.",
-      "article": "art. 1 pct. 1, art. 491 alin. (1²)",
-      "quote": "În cazul majorării impozitelor și taxelor locale peste rata anuală a inflației comunicată oficial de Institutul Național de Statistică",
-      "lawQuote": "ținând cont de rata inflației pentru anul fiscal anterior, comunicată pe siteurile oficiale ale Ministerului Finanțelor și Ministerului Dezvoltării, Lucrărilor Publice și Administrației.",
-      "weight": 3
+      "text": "Art. 491 are deja un alin. (1^1) permanent privind indexarea obligatorie; proiectul introduce un nou alin. (1¹) („pot ajusta anual”) fără să îl coreleze cu regula existentă sau cu limitele Codului fiscal, creând confuzie juridică.",
+      "article": "art. 1 pct. 1 (art. 491 alin. (1¹))",
+      "quote": "La articolul 491, după alineatul (1) se introduc trei noi alineate, alin. (1¹)-(1³), cu următorul cuprins:",
+      "lawQuote": "(1^1) În cazul oricărui impozit sau oricărei taxe locale, care constă într-o anumită sumă în lei sau care este stabilită pe baza unei anumite sume în lei, sumele respective sunt cele corespunzătoare indexării anuale",
+      "weight": 2
     },
     {
-      "text": "Cere trei documente obligatorii fără a stabili conținutul minim, metodologia sau cine le poate întocmi, ceea ce împovărează primăriile mici și lasă loc atât justificărilor de formă, cât și anulărilor neunitare în instanță.",
-      "article": "art. 1 pct. 1, art. 491 alin. (1²)-(1³)",
+      "text": "Primăriile, mai ales cele mici, trebuie să întocmească trei studii și rapoarte fără standarde minime sau metodologie; documentele pot deveni simple formalități ori pot duce la anularea taxelor în instanță.",
+      "article": "art. 1 pct. 1 (art. 491 alin. (1²) și (1³))",
       "quote": "autoritatea deliberativă are obligația să fundamenteze măsura prin documente justificative care să evidențieze necesitatea, oportunitatea și impactul economic și social al acesteia.",
       "weight": 2
     },
     {
-      "text": "Introduce reguli permanente despre ajustarea anuală a taxelor într-un articol care azi reglementează doar indexarea pentru anul 2026 și nu le corelează cu plafoanele și regulile existente de majorare din Codul fiscal.",
-      "article": "art. 1 pct. 1, art. 491 alin. (1¹)",
-      "quote": "Autoritățile deliberative ale administrației publice locale pot ajusta anual nivelul impozitelor și taxelor locale, cu respectarea principiilor legalității, proporționalității, predictibilității fiscale și autonomiei locale.",
-      "lawQuote": "Pentru anul fiscal 2026, în cazul oricărui impozit sau oricărei taxe locale, care constă într-o anumită sumă în lei",
+      "text": "Pragul de inflație de la INS nu precizează anul, tipul indicelui (medie anuală ori decembrie/decembrie) sau calculul pe fiecare taxă și contrazice reperul din art. 491 în vigoare (rata MF/MDLPA pentru anul anterior).",
+      "article": "art. 1 pct. 1 (art. 491 alin. (1²))",
+      "quote": "În cazul majorării impozitelor și taxelor locale peste rata anuală a inflației comunicată oficial de Institutul Național de Statistică, autoritatea deliberativă are obligația să fundamenteze măsura",
+      "lawQuote": "ținând cont de rata inflației pentru anul fiscal anterior, comunicată pe site-urile oficiale ale Ministerului Finanțelor și Ministerului Dezvoltării, Lucrărilor Publice și Administrației.",
       "weight": 2
     },
     {
-      "text": "Repetă obligații deja existente în legile privind transparența decizională și contenciosul administrativ, fără a aduce termene sau garanții noi, și omite menționarea lipsei studiilor de impact la controlul în instanță.",
-      "article": "art. 1 pct. 2, art. 491¹ alin. (1)-(3)",
-      "quote": "Nerespectarea obligațiilor prevăzute la alin. (1) și (2) poate fi supusă controlului instanțelor de contencios administrativ, în condițiile legii.",
+      "text": "Art. 491¹ repetă reguli deja existente despre transparență și atacarea în instanță, fără termene noi ori obligația de a publica studiile de impact înainte de vot, reducând efectul practic al legii.",
+      "article": "art. 1 pct. 2 (art. 491¹)",
+      "quote": "Stabilirea sau majorarea impozitelor și taxelor locale se realizează cu respectarea principiilor transparente decizionale, potrivit legislației în vigoare.",
       "weight": 1
     },
     {
-      "text": "Conține numeroase greșeli de redactare și tehnică legislativă: „Art. 1” urmat de „Art. II”, trimitere neobișnuită la art. 69 din Constituție, „(1')” în loc de „(1¹)” și „principiilor transparente decizionale”.",
-      "article": "preambul, art. 1, art. 491 alin. (1¹), art. 491¹",
-      "quote": "Stabilirea sau majorarea impozitelor și taxelor locale se realizează cu respectarea principiilor transparente decizionale, potrivit legislației în vigoare.",
+      "text": "Textul conține erori de redactare și numerotare care necesită corectare: „Art. 1.” urmat de „Art. II”, alineat scris „(1')” în loc de „(1¹)”, „art, 1” și „principiilor transparente decizionale”.",
+      "article": "formula introductivă, art. 1 și art. II",
+      "quote": "In temeiul art, 1 alin. (3) și (5) și art. 69 din Constituția României, Parlamentul României adoptă prezenta lege:",
       "weight": 1
     }
   ],
   "fix": {
-    "text": "Clarificarea în art. 491 alin. (1¹)-(1³) a indicelui de inflație și a modului de calcul, stabilirea unui conținut minim pentru documentație și corelarea cu regulile de majorare existente din Codul fiscal ar elimina principalele neclarități.",
+    "text": "Rescrierea art. 1 pct. 1 astfel încât noile reguli să nu dubleze alin. (1^1) existent, să folosească exact rata inflației din art. 491 și să stabilească un conținut minim simplu și clar al fundamentării.",
     "removes": [
       0,
       1,
       2
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.2
+    "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 7,
-    "verified": 7,
+    "checked": 8,
+    "verified": 8,
     "lawChecked": 2,
     "lawVerified": 2
   }

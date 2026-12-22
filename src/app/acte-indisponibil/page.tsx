@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { TowerIcon } from '@/components/Logo';
 import { Container, btnPrimary, linkCls } from '@/components/ui';
 
 // Pagina pe care o arată Worker-ul (worker/acte.ts), cu statusul 503, când serverul actelor nu răspunde și pagina
 // cerută nu e nici în cache. Nu e pentru vizitatori direct și nu se indexează.
 export const metadata: Metadata = {
-  title: 'Actele nu se pot afișa acum · destrajă.ro',
+  title: 'Actele nu se pot afișa acum',
   robots: { index: false, follow: false },
 };
 

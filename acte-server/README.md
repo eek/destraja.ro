@@ -8,9 +8,14 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
 
 ## Adrese
 
-- Paginile: `/acte` (start), `/acte/<slug>`, `/acte/<slug>/text|modificari|forma/…`, `/acte/cauta`, `/acte/p/<id portal>`;
-  imaginile `/acte/<slug>/imagine.png`, `/acte/imagine.png`; fișierele versiunii `/acte/_static/…` (nu se ating de `/_next`
+- Paginile: `/acte` (start), `/acte/<slug>`, `/acte/<slug>/modificari`, `/acte/cauta`, `/acte/p/<id portal>`; imaginile `/acte/<slug>/imagine.png`, `/acte/imagine.png`; fișierele versiunii `/acte/_static/…` (nu se ating de `/_next`
   al site-ului); exportul `/acte/date/site-export.ndjson.gz`.
+- Textul unui act (`Generation.currentText()` alege, aceeași alegere în API și în MCP): `/acte/<slug>` arată textul de azi
+  (ultima formă consolidată, dacă o avem întreagă; altfel ultima republicare sau textul publicat, cu ce l-a schimbat
+  între timp). Un text lung continuă la `/acte/<slug>/text?pagina=2…`; `/text` și `?pagina=1` duc la act, iar
+  `/text?articol=15` la articol, pe pagina lui. Textele vechi sunt la `/publicat` și `/republicat-<era>`, formele la
+  `/forma/<data>`: toate `noindex`, ca Google să trimită la textul de azi. O lege al cărei text e un cod are pagina
+  canonică a codului și nu intră în sitemap.
 - API-ul JSON: `/acte/api/cauta`, `/acte/api/acte/<slug>`, `/acte/api/acte/<slug>/relatii`, `/acte/api/sanatate`.
 - Serverul primește aceleași rute și fără `/acte` (pe 127.0.0.1, pentru operator și probele versiunii); toate legăturile,
   adresele canonice, imaginile și sitemap-urile pe care le scrie sunt `https://destraja.ro/acte/…` (`lib/render.mjs`: `BASE`).
@@ -18,9 +23,10 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
   `ACTE_ORIGIN_KEY` (`/etc/acte/origin.env` pe VM, secretul cu același nume în Worker), în afară de gazdele din
   `ACTE_OPEN_HOSTS`. Refuzul e 404 cu `X-Acte-Denied: 1`, pe care Worker-ul îl tratează drept cădere a originii.
 - Cache-ul Worker-ului: cât spune `Cache-Control` (paginile 5 minute, API-ul un minut, 404 un minut, imaginile cu `?v=` o
-  săptămână, `/_static` un an), apoi cerere condiționată (ETag-ul are generația și versiunea, deci o versiune sau o generație
-  nouă înlocuiește pagina); când originea nu răspunde, copia până la 7 zile, altfel `/acte-indisponibil` cu 503.
-  `no-store` (sănătatea, 302, 429, 5xx) și exportul nu intră în cache.
+  săptămână, `/_static` un an), apoi cerere condiționată (ETag-ul e amprenta conținutului, deci o pagină neschimbată nu se
+  mai descarcă); când originea nu răspunde, copia până la 7 zile, altfel `/acte-indisponibil` cu 503.
+  `no-store` (sănătatea, 302, 429, 5xx) și exportul nu intră în cache. Când copia a expirat și originea nu răspunde
+  într-o secundă, vizitatorul primește copia, iar cea nouă intră în cache după aceea.
 
 ## Ce e aici
 
@@ -29,14 +35,17 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
 | `server.mjs`, `lib/server.mjs` | HTTP pe 127.0.0.1:8090; schimbă generația de date din mers, iese la o versiune nouă (systemd îl repornește) |
 | `lib/data.mjs` | o generație: `meta.sqlite` și fragmentele de texte, deschise `readOnly` + `immutable=1` |
 | `lib/render.mjs` | paginile HTML din `template.html` (șablonul site-ului); reguli de afișare fail-closed (contract §3.4) |
+| `lib/textul.mjs` | textul ca pagini: curățarea urmelor portalului, titlurile cu id, împărțirea în pagini, articolul cerut |
+| `lib/legaturi.mjs` | trimiterile din text ca legături, cu recunoașterea din `scripts/trimiteri/resolver.mjs` |
 | `lib/api.mjs`, `lib/cite.mjs`, `lib/norm.mjs` | căutarea și API-ul JSON (contract §10) |
 | `lib/og.mjs`, `lib/og-font.mjs` | imaginile de previzualizare (`/<act>/imagine.png`, `/imagine.png`): SVG cu rândurile rupte după lățimile fonturilor site-ului, desenat de `bin/resvg` (în versiune), cache pe disc în `$STATE_DIRECTORY/og-cache`; fără binar, paginile trimit spre imaginea de rezervă de pe destraja.ro |
 | `lib/golden.mjs` | cazurile golden rulate la activarea datelor (contract §7.1) |
-| `lib/status.mjs` | stările permise (contract §3.3, v1.6: `urmeaza_ordonanta`, `incorporat`, `ratificat`, `expirat`) și verificarea lor la activare și în regula golden `status_values`; ce afișează pagina pentru fiecare: `Generation.statusView()` din `lib/data.mjs` |
+| `lib/status.mjs` | stările permise (contract §3.3, v1.6: `urmeaza_ordonanta`, `incorporat`, `ratificat`, `expirat`; v1.10: `respins`) și verificarea lor la activare și în regula golden `status_values`; ce afișează pagina pentru fiecare: `Generation.statusView()` din `lib/data.mjs` |
 | `tools/build-fixture.mjs` | o generație de test din eșantioanele NAS-ului (`test/samples`) |
 | `tools/template.mjs` | `out/acte-shell.html` (pagina Next `src/app/acte-shell`) → `template.html` + CSS și fonturi |
-| `tools/release.mjs` | pachetul versiunii, urcat și activat pe VM |
+| `tools/release.mjs`, `tools/release-options.mjs`, `tools/bundle.mjs`, `tools/smoke.mjs` | pachetul versiunii; cu `--publish`, urcat și activat pe VM |
 | `vm/` | instalarea pe VM, comenzile forțate `acte-sync` (date de la NAS) și `acte-release` (versiuni de la Mac), activările, unitatea systemd, tunelul |
+| `public/acte-articole.js` | proiectele din Parlament sub articolele textului de azi, săritul la articol, copierea legăturii |
 | `public/acte-report.js` | formularul „Raportează o greșeală” (servit ca `/acte/_static/acte-report.js?v=<versiune>`) |
 
 ## Comenzi
@@ -45,8 +54,8 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
 node --test acte-server/test/*.test.mjs                       # testele
 node acte-server/tools/build-fixture.mjs                      # date de test în acte-server/.fixture
 node acte-server/server.mjs --port 8091                       # local, pe datele de test (șablon de rezervă)
-node acte-server/tools/release.mjs --site-out out --no-push   # doar pachetul (după next build)
-node acte-server/tools/release.mjs                            # pachet + urcare + probă + comutare
+node acte-server/tools/release.mjs                            # doar pachetul (după next build); nu urcă nimic
+node acte-server/tools/release.mjs --publish --launch --reports  # pachet + urcare + probă + comutare
 node acte-server/tools/release.mjs --status | --rollback      # starea versiunii de pe VM / înapoi la cea anterioară
 acte-server/vm/setup-vm.sh                                    # (re)instalează scripturile VM-ului (sudo pe VM, nu pe NAS)
 acte-server/vm/tunnel.sh                                      # acte-origin.destraja.ro în tunel și DNS-ul (tokenul din .env)
@@ -63,9 +72,9 @@ Ordinea, ca nicio clipă să nu rămână fără pagini:
 3. Redirecționarea acte.destraja.ro → destraja.ro/acte: `node scripts/setup-redirects.mjs --apply`, apoi
    `acte-server/vm/tunnel.sh --drop-old-host` și `acte-server/vm/origin-key.sh --close-old-host`.
 
-Opțiuni ale versiunii: `--no-og` (fără imaginile de previzualizare: pachetul iese fără `bin/resvg`), `--launch` (indexare și sitemap; până la porțile de lansare totul e `noindex`), `--reports`
-(formularul de raportare; doar după ce `/api/report/act` și migrația 0008 sunt publicate), `--if-changed` (folosit de
-rularea zilnică). Rularea zilnică (`scripts/straja-daily.mjs`) face pasul doar dacă există `.cache/acte-release`,
+Opțiunile versiunii sunt în `tools/release-options.mjs` (`--help` le arată). `--publish` cere `--launch` (paginile se
+indexează, starea de azi) sau `--unlaunch` (`noindex` pe toate și sitemap gol); o opțiune necunoscută oprește scriptul.
+Rularea zilnică (`scripts/straja-daily.mjs`) face pasul doar dacă există `.cache/acte-release`,
 cu opțiunile din el.
 
 ## Pe VM

@@ -1,10 +1,15 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { ROOT, TRIMITERI_AUDIT_DIR } from './paths.mjs';
 import {
   billNaturalKey,
   conflictNaturalKey,
   buildDailyTriageQueue,
   formatDailyQueueMarkdown,
+  leanStep,
 } from '../straja-trimiteri-daily.mjs';
 
 describe('straja-trimiteri-daily triage queue', () => {
@@ -103,5 +108,49 @@ describe('straja-trimiteri-daily triage queue', () => {
       billNaturalKey({ check: 'bill_insert_collision', bill_slug: 'b1', target_slug: 't1', target_unit_id: 'art-1' }),
       'bill_insert_collision|b1|t1|art-1',
     );
+  });
+});
+
+describe('leanStep', () => {
+  const run = (over) => {
+    const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lean-'));
+    const status = leanStep({ outDir, generate: () => ({ sanctionsCount: 3 }), build: () => ({ ok: true, error: null }), ...over });
+    const file = path.join(outDir, 'lean-status.json');
+    const saved = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+    fs.rmSync(outDir, { recursive: true });
+    return { status, saved };
+  };
+
+  it('un eșec, la generare sau la compilare, se întoarce și se ține minte, nu oprește ziua', () => {
+    const build = run({ build: () => ({ ok: false, error: 'lake build, ieșire 1: type mismatch' }) });
+    assert.deepEqual([build.status.ok, build.saved.ok], [false, false]);
+    assert.match(build.status.error, /type mismatch/);
+    const gen = run({
+      generate: () => {
+        throw new Error('amendă minimă peste maximă');
+      },
+    });
+    assert.deepEqual([gen.status.ok, gen.status.error, gen.saved.ok], [false, 'amendă minimă peste maximă', false]);
+  });
+
+  it('trece, iar unde Lean nu e instalat nu e nici reușită, nici eșec', () => {
+    assert.deepEqual(run({}).status, { ok: true, error: null, sanctions: 3 });
+    assert.deepEqual(run({ build: () => null }), { status: { ok: null, error: null, sanctions: 3 }, saved: null });
+  });
+});
+
+describe('datele publicate', () => {
+  it('nu conțin niciun caz infirmat în registre (BV-0023, F-000773, Pl-x 144/2022)', () => {
+    const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+    const audit = (f) => read(path.join(TRIMITERI_AUDIT_DIR, f));
+    const { broken, bills, conflicts } = read(path.join(ROOT, 'data/trimiteri.json')).verified_rows;
+    const fp = (list) => list.filter((x) => x.verdict !== 'TP');
+    const laws = new Set(fp(audit('audit-results.json').items).map((x) => [x.bucket.split(':')[0], x.source_slug, x.source_unit, x.target_slug, x.target_unit ?? ''].join('|')));
+    assert.deepEqual(broken.filter((r) => laws.has([r.ch, r.ss, r.su, r.ts, r.tu ?? ''].join('|'))).map((r) => r.id), []);
+    const ba = audit('bill-audit-results.json');
+    const rejected = new Set(fp([...ba.items, ...ba.auto_rejected]).map((x) => billNaturalKey(x)));
+    assert.deepEqual(bills.filter((r) => rejected.has([r.ch, r.bs, r.ts, r.tu ?? ''].join('|'))).map((r) => r.id), []);
+    const gone = new Set(audit('bill-conflicts-audit.json').rejected.map((x) => x.id));
+    assert.deepEqual(conflicts.filter((c) => gone.has(c.id)).map((c) => c.id), []);
   });
 });

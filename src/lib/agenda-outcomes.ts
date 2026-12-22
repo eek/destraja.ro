@@ -73,7 +73,7 @@ export interface ChamberSheet {
 export interface OutcomeSources {
   senat: SenateSheet | null;
   camera: ChamberSheet | null;
-  votes: Pick<PlenaryVote, 'chamber' | 'url' | 'date' | 'question' | 'result' | 'totals' | 'subject'>[];
+  votes: Pick<PlenaryVote, 'chamber' | 'joint' | 'url' | 'date' | 'question' | 'result' | 'totals' | 'subject'>[];
 }
 
 /** Un punct din sumarul stenogramei unei zile de plen a Camerei (scripts/lib/cdep-plen.mjs, parseStenoDay). */
@@ -219,6 +219,11 @@ function plenaryRow(action: string, chamber: 'senat' | 'camera'): { kind: Outcom
   const whoText = chamber === 'senat' ? 'Senat' : 'Camera Deputaților';
   const t = rowTotals(a);
   const respingere = /pentru respingere/i.test(a);
+  // „legea pentru respingerea ordonantei adoptata de Senat” (PL-x 518/2024): camera a adoptat o lege care respinge ordonanța,
+  // deci proiectul de aprobare a fost respins. Fișa are în aceeași zi și rândul „respins de Senat”.
+  if (new RegExp(`^(legea|proiectul de lege) pentru respingerea ordonan.*adoptat[ăa]? de ${who}`, 'i').test(a)) {
+    return { kind: 'respins', text: `Respins de ${whoText}`, detail: t ? totalsText(t, 'respingere') : null };
+  }
   if (new RegExp(`^(legea .*?)?adoptat[ăa]? de ${who}`, 'i').test(a) || new RegExp(`^legea .*adoptata de ${who}`, 'i').test(a)) {
     const tacit = /depasirii termenului|depășirii termenului/i.test(a);
     return { kind: 'adoptat', text: tacit ? `Adoptat tacit de ${whoText} (termenul a expirat)` : `Adoptat de ${whoText}`, detail: t ? totalsText(t) : null };
@@ -443,14 +448,16 @@ export function outcomesFor(
   // Votul nominal din plen: aceeași cameră, în fereastra ședinței; cifrele lui au întâietate (sunt cele oficiale ale votului).
   if (a.plen) {
     const chamber = a.chamber === 'senat' ? 'senat' : 'cdep';
+    // Votul unei ședințe comune e pe cdep.ro, dar nu e al plenului Camerei: se potrivește doar cu ședința comună.
+    const joint = /^ședința comună/i.test(a.comisie);
     for (const v of src.votes) {
-      if (v.chamber !== chamber || !inWindow(v.date) || !v.result) continue;
-      const who = a.chamber === 'senat' ? 'Senat' : 'Camera Deputaților';
+      if (Boolean(v.joint) !== joint || (!joint && v.chamber !== chamber) || !inWindow(v.date) || !v.result) continue;
+      const who = joint ? 'Parlament' : a.chamber === 'senat' ? 'Senat' : 'Camera Deputaților';
       // Un vot fără majoritatea cerută nu e o respingere: rămâne „alt rezultat”, cu textul lui.
       const kind: OutcomeKind = v.result === 'adoptat' ? 'adoptat' : v.result === 'respins' ? 'respins' : 'alt';
       const text = v.result === 'adoptat' ? `Adoptat de ${who}` : v.result === 'respins' ? `Respins de ${who}` : `Vot fără majoritatea cerută în ${who}`;
       const detail = totalsText(v.totals, v.question);
-      const site = a.chamber === 'senat' ? 'senat.ro' : 'cdep.ro';
+      const site = v.chamber === 'senat' ? 'senat.ro' : 'cdep.ro';
       const same = kind !== 'alt' && out.find((x) => x.kind === kind && x.date === v.date);
       if (same) same.detail = detail;
       push({ kind, text, detail, date: v.date, sources: [{ label: `Votul pe ${site}`, url: v.url }] });

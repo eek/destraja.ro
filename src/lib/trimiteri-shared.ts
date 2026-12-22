@@ -157,6 +157,8 @@ export interface VerifiedBillRow {
   ex: string;
   bb: string;
   bo: string;
+  /** Ziua în care legea s-a schimbat, doar dacă e după depunerea proiectului: proiectul e depășit, nu greșit. */
+  dp?: string;
   /** Propoziția scrisă de mână pentru cazurile din vitrină (altfel o compune billHeadline). */
   hl?: string;
   /** Ținta din proiect e chiar numărul de lege greșit: fără link spre ea. */
@@ -250,6 +252,15 @@ export interface FeaturedBill {
   broken_on: string | null;
 }
 
+/** Un tip de semnalare: câte sunt, câte au fost trase la întâmplare și câte s-au confirmat. */
+export interface SampleRow {
+  check: string;
+  pool_size: number;
+  n: number;
+  tp: number;
+  precision: number;
+}
+
 export interface TrimiteriData {
   meta: {
     generated_at: string;
@@ -273,11 +284,11 @@ export interface TrimiteriData {
       inserted_after_break: number;
       enacted_after_break: number;
       amended_after_break: number;
-      noisy_internal_missing: number;
-      audit_precision_unweighted: number;
-      audit_precision_weighted: number;
-      audit_sample_n: number;
-      audit_sample_tp: number;
+      noisy_internal_missing: { count: number; sample_n: number; sample_tp: number };
+      sample_n: number;
+      sample_tp: number;
+      /** Cât se confirmă din semnalările numărate, după eșantion, ponderat cu mărimea fiecărui tip. */
+      precision: number;
       verified_public_broken: number;
       verified_public_redirected: number;
     };
@@ -287,9 +298,8 @@ export interface TrimiteriData {
       findings_total: number;
       broken_raw: number;
       stale_redirected: number;
-      audit_precision_unweighted: number;
-      audit_sample_n: number;
-      audit_sample_tp: number;
+      sample_n: number;
+      sample_tp: number;
     };
     cod_inventory: {
       total: number;
@@ -307,17 +317,12 @@ export interface TrimiteriData {
       findings_total: number;
       distinct_bills: number;
       by_check: Record<string, number>;
-      audit_sample_n: number;
-      audit_sample_tp: number;
-      audit_precision_unweighted: number;
-      audit_precision_weighted: number;
-      audit_estimated_tp: number;
-      audit_ocr_fps: number;
+      sample_n: number;
+      sample_tp: number;
+      precision: number;
       verified_public_count: number;
-      audit_pool?: number;
-      v2_findings_total?: number;
-      v2_benchmark_tp?: number;
-      v2_benchmark_fp?: number;
+      /** Câte dintre cazurile publicate sunt proiecte depășite de o lege nouă, nu greșeli. */
+      verified_overtaken: number;
     };
     conflicts?: {
       distinct_initiatives: number;
@@ -331,14 +336,12 @@ export interface TrimiteriData {
       acts_scanned: number;
       sub_unit_nodes: number;
       edges: number;
-      structural_findings_total: number;
       by_check: Record<string, number>;
       verified_self_refs_count: number;
     };
   };
-  breakdown: { key: string; label: string; count: number; precision: number | null; sample: string }[];
-  audit_rows: { group: string; check_class: string; n: number; tp: number; fp: number; pool_size: number; precision: number }[];
-  bill_audit_rows: { check: BillCheckKey; pool_size: number; n: number; tp: number; fp: number; precision: number }[];
+  breakdown: { key: string; count: number; sample: string }[];
+  sample: { seed: number; drawn_on: string; judged_by: string; laws: SampleRow[]; bills: SampleRow[] };
   featured: {
     broken: FeaturedBroken[];
     cycles: FeaturedCycle[];
@@ -368,6 +371,9 @@ export const BILL_CHECK_LABEL: Record<BillCheckKey, string> = {
   bill_amends_repealed_act: 'Modifică o lege abrogată',
 };
 
+/** Eticheta unui proiect scris corect, pe o lege schimbată după depunerea lui (rândurile cu `dp`). */
+export const OVERTAKEN_LABEL = 'Depășit de o lege nouă';
+
 export const CYCLE_CHECK_LABEL: Record<CycleCheckKey, string> = {
   self_reference: 'Trimite la el însuși',
   definition_cycle: 'Definiții în cerc',
@@ -386,12 +392,12 @@ const SUP_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 
 /** „118^1”, „alin. (4^3)” → „118¹”, „alin. (4³)”: indicii articolelor cum apar în Monitorul Oficial. */
 export function supText(text: string): string {
-  return text.replace(/(\d)\^(\d+)/g, (_, d: string, n: string) => d + [...n].map((c) => SUP_DIGITS[Number(c)]).join(''));
+  return text.replace(/([\d\p{L}])\^(\d+)/gu, (_, d: string, n: string) => d + [...n].map((c) => SUP_DIGITS[Number(c)]).join(''));
 }
 
 export function formatUnitId(uid: string | null | undefined): string {
   if (!uid) return 'întreg actul';
-  return uid
+  const label = uid
     .split('/')
     .map((seg) => {
       if (seg.startsWith('art-')) {
@@ -406,8 +412,8 @@ export function formatUnitId(uid: string | null | undefined): string {
       if (seg.startsWith('anexa-')) return `anexa ${seg.slice(6)}`;
       return seg;
     })
-    .join(' ')
-    .replace(/(\d)\^(\d+)/g, (_, d: string, n: string) => d + [...n].map((c) => SUP_DIGITS[Number(c)]).join(''));
+    .join(' ');
+  return supText(label);
 }
 
 // ─── Fraze pe înțelesul oricui (aceleași pe /trimiteri și pe paginile proiectelor) ─────────────────────────
@@ -490,27 +496,28 @@ export function brokenHeadlineParts(
 }
 export const brokenHeadline = (r: Parameters<typeof brokenHeadlineParts>[0]): string => partsText(brokenHeadlineParts(r));
 
-/** Ce e greșit, într-o propoziție, pentru o greșeală dintr-un proiect aflat în Parlament. */
-const isDay = (s?: string): s is string => /^\d{4}-\d{2}-\d{2}/.test(s ?? '');
-
+/** Ce e nepotrivit, într-o propoziție, într-un proiect aflat în Parlament. */
 export function billHeadlineParts(
-  r: Pick<VerifiedBillRow, 'ch' | 'tc' | 'tu'> & { hl?: string; hlr?: RefSpan[]; kt?: string; rg?: string; bo?: string },
+  r: Pick<VerifiedBillRow, 'ch' | 'tc' | 'tu'> & { hl?: string; hlr?: RefSpan[]; kt?: string; dp?: string },
 ): RefPart[] {
   if (r.hl) return spanParts(r.hl, r.hlr);
   const target = ref(unitOf(r.tu, r.tc), r.kt);
-  // Abrogată după ce proiectul a fost depus: nu e o greșeală a autorilor, legea s-a schimbat între timp.
-  const later = isDay(r.rg) && isDay(r.bo) && r.bo > r.rg ? '; legea s-a schimbat după ce proiectul a fost depus.' : '.';
+  const later = r.dp ? '; legea s-a schimbat după ce proiectul a fost depus.' : '.';
   switch (r.ch) {
     case 'bill_targets_missing_unit':
-      return ['Vrea să modifice ', target, ', dar prevederea nu există.'];
+      return ['Vrea să modifice ', target, `, dar prevederea nu ${r.dp ? 'mai există' : 'există'}${later}`];
     case 'bill_targets_repealed_unit':
       return ['Vrea să modifice ', target, `, care nu mai e în vigoare${later}`];
     case 'bill_amends_repealed_act':
       return ['Vrea să modifice ', ref(shortCite(r.tc), r.kt), `, care nu mai e în vigoare${later}`];
     case 'bill_insert_collision':
-      return ['Adaugă ', ref(`${formatUnitId(r.tu)} în ${shortCite(r.tc)}`, r.kt), ', dar numărul acesta e deja folosit.'];
+      return [
+        'Adaugă ',
+        ref(`${formatUnitId(r.tu)} în ${shortCite(r.tc)}`, r.kt),
+        r.dp ? ', dar numărul acesta a fost folosit între timp de o lege nouă.' : ', dar numărul acesta e deja folosit.',
+      ];
     case 'bill_introduces_broken_ref':
-      return ['Introduce o trimitere la ', target, ', care nu mai e în vigoare.'];
+      return ['Introduce o trimitere la ', target, `, care nu mai e în vigoare${later}`];
   }
 }
 export const billHeadline = (r: Parameters<typeof billHeadlineParts>[0]): string => partsText(billHeadlineParts(r));

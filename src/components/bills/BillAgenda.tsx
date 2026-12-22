@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { CalendarDays, ExternalLink } from 'lucide-react';
 import type { AgendaAppearance } from '@/lib/agenda';
 import { trackAttrs } from '@/lib/analytics';

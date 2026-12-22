@@ -23,6 +23,7 @@ import { createActeServer } from '../lib/server.mjs';
 import { buildFixture } from '../tools/build-fixture.mjs';
 import { blobReader, runGolden } from '../lib/golden.mjs';
 import { transformShell } from '../tools/template.mjs';
+import { openText, withHeadings } from '../lib/textul.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-test-'));
@@ -42,7 +43,7 @@ test('norm() urmează contractul §3.2 (norm-cases.json)', () => {
 });
 
 test('sluguri: gramatica și cuvintele rezervate', () => {
-  for (const s of ['lege-198-2023', 'cod-fiscal-2015', 'ordin-anaf-1802-2014', 'act-311910']) assert.ok(isValidSlug(s), s);
+  for (const s of ['lege-198-2023', 'cod-fiscal-2015', 'ordin-anaf-1802-2014', 'act-311910', 'constitutia-romaniei']) assert.ok(isValidSlug(s), s);
   for (const s of ['api', 'cauta', 'sitemap-1', 'Lege-1-2000', 'lege--1', 'codul-fiscal', '-a1', 'a'.repeat(121) + '1']) assert.ok(!isValidSlug(s), s);
 });
 
@@ -80,7 +81,9 @@ test('cazurile grele se randează (fiecare act din datele de test)', () => {
     const a = g.bySlug(slug);
     const page = R.actPage(tpl, g, a);
     assert.match(page, /<title>[^<]+<\/title>/, slug);
-    assert.match(page, new RegExp(`<link rel="canonical" href="https://destraja.ro/acte/${slug}">`), slug);
+    // Legea care adoptă un cod are pagina canonică a codului: textul e acolo.
+    assert.match(page, new RegExp(`<link rel="canonical" href="https://destraja.ro/acte/${g.codePair(a)?.code.slug ?? slug}">`), slug);
+    assert.match(page, /<p data-stare [^>]*>[^<]*\S/, `${slug}: fiecare act are o frază de stare`);
     assert.match(page, /application\/ld\+json/, slug);
     assert.ok(page.includes('Copie informativă, după Portalul Legislativ'), slug);
     assert.ok(!/undefined|\[object Object\]|NaN/.test(page.replace(/<script type="application\/ld\+json">.*?<\/script>/s, '')), `${slug}: undefined/NaN în pagină`);
@@ -104,8 +107,9 @@ test('pagini: abrogare, cod, text prea mare, ordin comun, noindex', () => {
   const law = R.actPage(tpl, g, g.bySlug('lege-95-2006'));
   R.configure({ launched: false });
   assert.match(law, /<meta name="robots" content="index, follow">/);
-  // Starea necunoscută nu se afișează ca etichetă.
+  // Starea necunoscută nu se afișează ca etichetă; fraza spune ce nu știm.
   assert.ok(!law.includes('Stare necunoscută'));
+  assert.match(R.actPage(tpl, g, { ...g.bySlug('lege-95-2006'), status: 'necunoscut', status_source: null }), /Nu am găsit o abrogare, dar nici o confirmare că e în vigoare\. Verifică <a/);
 });
 
 test('fără încrederea pe relații: nicio stare, niciun contor, totul la „neconfirmate”', () => {
@@ -196,14 +200,22 @@ test('ancorele alineatelor și literelor, ca id-urile din contract (§4.3)', () 
 
 test('textul lung se împarte în pagini și se randează repede', () => {
   const a = g.bySlug('cod-fiscal-2015');
+  const cur = g.currentText(a, '2026-12-22');
   const t0 = performance.now();
-  const p1 = R.textPage(tpl, g, a, 1);
+  const p1 = R.actPage(tpl, g, a);
   const ms = performance.now() - t0;
   assert.ok(p1.includes('Articolul 1001'));
   assert.ok(p1.length > 200_000);
-  assert.ok(ms < 1000, `textPage ${ms.toFixed(0)} ms`);
-  const doc = g.doc(g.texts(a.id)[0].doc);
-  assert.ok(R.paginate(doc.items).length >= 4);
+  assert.ok(ms < 1000, `actPage ${ms.toFixed(0)} ms`);
+  const { pages, pageOf } = openText(g, cur.doc);
+  assert.ok(pages.length >= 4);
+  // Butoanele paginilor spun ce articole au, iar cuprinsul duce la pagina fiecărui articol.
+  assert.match(p1, /href="\/acte\/cod-fiscal-2015\/text\?pagina=2"[^>]*>2<span[^>]*> · art\. \d+–\d+</);
+  const later = pages[2].find((it) => it.k === 'u').id;
+  assert.equal(pageOf.get(later), 3);
+  assert.equal(R.findInCurrent(g, a, cur, later.replace('art-', 'art. ')).href, `/acte/cod-fiscal-2015/text?pagina=3#${later}`);
+  assert.match(R.textPage(tpl, g, a, cur, 3), /<link rel="canonical" href="https:\/\/destraja\.ro\/acte\/cod-fiscal-2015\/text\?pagina=3">/);
+  assert.equal(R.textPage(tpl, g, a, cur, pages.length + 1), null, 'o pagină care nu există');
 });
 
 test('API: căutare, act, unități, relații', () => {
@@ -326,7 +338,11 @@ test('codurile de pe pagina de start: nume cu anul, starea doar când o știm, a
   assert.equal(R.codeRow(g, { ...fiscal, id: -3, issuer_key: 'ms', year: 2003, status: 'necunoscut' }).historic, false);
   // Fără act de adoptare, titlu sau Monitor: emitentul și data.
   assert.match(text(R.codeRow(g, { ...fiscal, id: -4, year: 2015, title: null, code_of: null, mo_part: null, mo_number: null, mo_date: null })), /Parlamentul, 8 septembrie 2015$/);
+  // „Abrogat” doar cu abrogarea confirmată, ca pe pagina actului.
+  const orig = g.statusView;
+  g.statusView = (a) => (a.code_name === 'Codul vechi' ? { value: 'abrogat' } : orig.call(g, a));
   const rep = R.codeRow(g, { ...fiscal, id: -2, code_name: 'Codul vechi', year: 1865, status: 'abrogat', status_from: '2012-05-30', status_by: fiscal.id, title: null, code_of: null });
+  g.statusView = orig;
   assert.equal(rep.historic, true);
   assert.match(text(rep), /^Codul vechi \(1865\) abrogat în 2012/);
   assert.ok(String(rep.html).includes(`title="Abrogat de ${fiscal.cite}"`));
@@ -365,13 +381,19 @@ test('HTTP: rute, 301, 404, ETag/304, gzip, cache, limită pe IP', async () => {
     assert.equal((await get(port, '/Lege-95-2006/')).headers.location, '/lege-95-2006');
     assert.equal((await get(port, '/p/306516')).headers.location, '/acte/ordin-anap-12-2026');
     assert.equal((await get(port, '/nu-exista-1')).status, 404);
-    assert.equal((await get(port, '/lege-95-2006/modificari?pagina=0')).status, 404);
+    for (const p of ['/lege-95-2006/modificari?pagina=0', '/lege-95-2006/modificari?pagina=50', '/cod-fiscal-2015/text?pagina=99', '/lege-95-2006/text?articol=99999', '/lege-95-2006/republicat-3']) assert.equal((await get(port, p)).status, 404, p);
+    // Textul de azi e la adresa actului; /text rămâne pentru paginile următoare și pentru „Mergi la articolul”.
+    assert.deepEqual([(await get(port, '/lege-95-2006/text')).status, (await get(port, '/lege-95-2006/text')).headers.location], [301, '/acte/lege-95-2006']);
+    assert.equal((await get(port, '/lege-95-2006/text?articol=2')).headers.location, '/acte/lege-95-2006#art-2');
+    const lawOfCode = JSON.parse((await get(port, '/api/acte/cod-fiscal-2015')).body).act.code_of.act_id;
+    assert.equal((await get(port, `/${lawOfCode}/text?articol=2`)).headers.location, '/acte/cod-fiscal-2015/text?articol=2', 'legea care adoptă codul duce la cod');
     const page = await get(port, '/lege-95-2006');
     assert.equal(page.status, 200);
     assert.ok(page.headers.etag);
     assert.match(page.headers['cache-control'], /stale-if-error/);
     assert.match(page.headers['content-security-policy'], /default-src 'self'/);
     assert.equal((await get(port, '/lege-95-2006', { 'If-None-Match': page.headers.etag })).status, 304);
+    assert.equal((await get(port, '/lege-95-2006', { 'If-None-Match': `"altul", W/${page.headers.etag}` })).status, 304, 'slab și în listă');
     const gz = await get(port, '/lege-95-2006', { 'Accept-Encoding': 'gzip' });
     assert.equal(gz.headers['content-encoding'], 'gzip');
     assert.equal(zlib.gunzipSync(gz.body).toString(), page.body.toString());
@@ -390,6 +412,7 @@ test('HTTP: rute, 301, 404, ETag/304, gzip, cache, limită pe IP', async () => {
     assert.match((await get(port, '/robots.txt')).body.toString(), /Sitemap: https:\/\/destraja.ro\/acte\/sitemap.xml/);
     assert.match((await get(port, '/sitemap-1.xml')).body.toString(), /<loc>https:\/\/destraja.ro\/acte\/lege-95-2006<\/loc>/);
     assert.ok(!(await get(port, '/sitemap-1.xml')).body.toString().includes('act-311910'));
+    assert.ok(!(await get(port, '/sitemap-1.xml')).body.toString().includes(`/${lawOfCode}<`), 'legea cu pagina canonică a codului nu e în sitemap');
     assert.equal((await get(port, '/date/site-export.ndjson.gz')).status, 200);
     assert.equal(page.headers['x-robots-tag'], undefined, 'lansat: fără noindex pe actele indexabile');
     // Limita pe IP privește doar randările noi; paginile din cache trec.
@@ -641,7 +664,7 @@ test('activare: un blob stricat în fragment e prins', () => {
 });
 
 test('șablonul: scripturile Next ies, rămân tema și antetul, legăturile duc pe destraja.ro', () => {
-  const shell = `<!DOCTYPE html><html lang="ro"><head><meta charSet="utf-8"/><link rel="stylesheet" href="/_next/static/css/a1.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-1.js"/><title>ACTE_SHELL</title><meta name="description" content="x"/><meta name="robots" content="noindex, nofollow"/><meta property="og:title" content="y"/><script>(function(){try{var t=localStorage.getItem('lastraja-theme')}catch(e){}})();</script><script src="/_next/static/chunks/main.js" async=""></script></head><body><header><a href="/">x</a><a href="/senat">Senat</a><button type="button" aria-label="Treci la tema întunecată" class="c"><span></span></button><button type="button" aria-expanded="false" aria-controls="meniu-mobil" aria-label="Deschide meniul"><svg class="lucide-menu"></svg></button></header><nav id="meniu-mobil" hidden=""></nav><main><div id="act-root"><!--ACT:MAIN--></div></main><div role="radiogroup" aria-label="Tema site-ului"><button type="button" role="radio" aria-checked="true" class="x">Automată</button></div><script>self.__next_f.push([1,"x"])</script></body></html>`;
+  const shell = `<!DOCTYPE html><html lang="ro"><head><meta charSet="utf-8"/><link rel="stylesheet" href="/_next/static/css/a1.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/chunks/webpack-1.js"/><title>ACTE_SHELL</title><meta name="description" content="x"/><meta name="robots" content="noindex, nofollow"/><meta property="og:title" content="y"/><script>(function(){try{var t=localStorage.getItem('lastraja-theme')}catch(e){}})();</script><script src="/_next/static/chunks/main.js" async=""></script></head><body><header class="sticky"><a href="/">x</a><a href="/senat">Senat</a><button type="button" data-top="true" aria-expanded="false" aria-controls="meniu-date">Date</button><div id="meniu-date"></div><button type="button" aria-label="Treci la tema întunecată" class="c"><span></span></button><button type="button" aria-expanded="false" aria-controls="meniu-mobil" aria-label="Deschide meniul"><svg class="lucide-menu"></svg></button></header><nav id="meniu-mobil" hidden=""></nav><main><div id="act-root"><!--ACT:MAIN--></div></main><div role="radiogroup" aria-label="Tema site-ului"><button type="button" role="radio" aria-checked="true" class="x">Automată</button></div><script>self.__next_f.push([1,"x"])</script></body></html>`;
   const { html: out, assets } = transformShell(shell);
   assert.deepEqual(assets, ['css/a1.css']);
   assert.ok(out.includes('href="/acte/_static/css/a1.css"'));
@@ -650,7 +673,11 @@ test('șablonul: scripturile Next ies, rămân tema și antetul, legăturile duc
   assert.ok(!out.includes('ACTE_SHELL') && !out.includes('og:title') && !out.includes('__next_f') && !out.includes('main.js'));
   assert.ok(out.includes('data-acte-theme') && out.includes('data-acte-pref="system"'));
   assert.equal((out.match(/<script/g) || []).length, 2);
+  assert.ok(out.includes('<header class="print:hidden sticky">'), 'la tipărire rămâne doar actul');
   assert.throws(() => transformShell(shell.replace('<!--ACT:MAIN-->', '')), /ACT:MAIN/);
+  // Meniurile de pe desktop le deschide scriptul antetului, după data-top și panoul din aria-controls.
+  assert.throws(() => transformShell(shell.replace('data-top="true"', '')), /meniurile antetului/);
+  assert.throws(() => transformShell(shell.replace('id="meniu-date"', '')), /meniurile antetului/);
 });
 
 test('legea care doar adoptă un cod: actul arată corpul codului, iar textul cerut vine din cod, cu notă', () => {
@@ -726,9 +753,9 @@ test('cuprinsul: fără capitole are articolele (legea de modificare I–XIII), 
   // puține articole fără capitole: fără cuprins
   assert.equal(String(R.toc(items.slice(0, 4))), '');
   // cu capitole: capitolele și unitățile din afara articolelor, ca până acum
-  const withH = [{ k: 'h', level: 1, label: 'Capitolul I', title: 'Dispoziții generale' }, ...items];
+  const withH = withHeadings([{ k: 'h', level: 1, label: 'Capitolul I', title: 'Dispoziții generale' }, ...items]);
   const outH = String(R.toc(withH));
-  assert.match(outH, /Capitolul I/);
+  assert.match(outH, /href="#capitolul-1">Capitolul I<\/a> · Dispoziții generale <span[^>]*>\(art\. I–VII\)/, 'capitolul duce la el și spune ce articole are');
   assert.doesNotMatch(outH, /Articolul III/);
   // multe articole fără capitole: pe rând, scurt
   const many = Array.from({ length: 30 }, (_, i) => ({ k: 'u', id: `art-${i + 1}` }));
@@ -758,7 +785,7 @@ test('golden `text` (v1.8): tabelele din textul publicat, pe unități și coloa
 });
 
 test('blocul „missing” (v1.8): imaginile duc la Portalul Legislativ, doar pe https și pe gazde cunoscute', () => {
-  const out = String(R.renderBlocksForTest([{ t: 'missing', what: 'imagine', text: '2 imagini în Anexa nr. 3', links: ['https://legislatie.just.ro/ImaginiDinActe/1_H1.jpg', 'javascript:alert(1)', 'https://legislatie.just.ro/ImaginiDinActe/1_H2.jpg'] }]));
+  const out = String(R.renderBlocks([{ t: 'missing', what: 'imagine', text: '2 imagini în Anexa nr. 3', links: ['https://legislatie.just.ro/ImaginiDinActe/1_H1.jpg', 'javascript:alert(1)', 'https://legislatie.just.ro/ImaginiDinActe/1_H2.jpg'] }]));
   assert.match(out, /2 imagini în Anexa nr\. 3/);
   assert.match(out, /href="https:\/\/legislatie\.just\.ro\/ImaginiDinActe\/1_H2\.jpg"[^>]*>imaginea 2</);
   assert.doesNotMatch(out, /javascript/);

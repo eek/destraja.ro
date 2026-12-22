@@ -2,95 +2,89 @@
   "slug": "plx-448-2026",
   "billId": "PL-x 448/2026",
   "schema": 2,
-  "model": "codex",
-  "modelId": "gpt-6.1-sol",
-  "updatedAt": "2026-11-26T17:01:48.197Z",
-  "inputHash": "82afd1f78cb3",
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-17T15:37:19.657Z",
+  "basis": {
+    "text": "SF-AF7F1C64",
+    "baseline": "d23b919d8e62f56d",
+    "analysis": 4.3,
+    "prompt": 2
+  },
   "riskScore": 4.3,
   "input": {
     "textChars": 2726,
     "memoChars": 5961,
     "baseline": {
       "file": "data/baseline/plx-448-2026.json",
-      "key": "d422bf6bf19c3c47",
+      "key": "d23b919d8e62f56d",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "Proiectul deblochează angajările în sănătate și reproduce aproape identic protecția penală existentă, păstrând probleme de proporționalitate și claritate.",
+  "summary": "Un scop legitim (protecția personalului medical și deblocarea angajărilor în spitale), compromis de pedepse penale incoerente, formule vagi și un amendament nemotivat.",
   "good": [
     {
-      "text": "Permite ocuparea posturilor din instituțiile sanitare vizate, în limita bugetului aprobat; poate reduce lipsa de personal și îmbunătăți accesul pacienților la servicii.",
+      "text": "Personalul medical și auxiliar din unități publice și private primește protecție penală unitară și mai severă contra amenințărilor, agresiunilor și omorului comise în timpul serviciului sau pentru fapte din serviciu.",
+      "article": "art. I, art. 652 alin. (1), (2) și (5)",
+      "quote": "Amenințarea săvârșită nemijlocit ori prin mijloace de comunicare directă contra personalului medical, auxiliar sanitar, respectiv personalului nemedical care își desfășoară activitatea în unități publice ori private de asistență medicală",
+      "weight": 3
+    },
+    {
+      "text": "Spitalele publice din subordinea Ministerului Sănătății, a altor ministere sau a autorităților locale pot face din nou angajări pentru a acoperi deficitul de personal, cu condiția încadrării în bugetul aprobat.",
       "article": "art. II",
-      "quote": "precum și unitățile sanitare din subordinea autorităților locale, posturile putând fi ocupate cu încadrarea în bugetul aprobat.",
-      "weight": 3
-    },
-    {
-      "text": "Păstrează protecția penală existentă pentru personalul medical, auxiliar și nemedical din unități publice și private, inclusiv împotriva răzbunărilor pentru activitatea profesională; această protecție nu este nouă.",
-      "article": "art. I, art. 652 alin. (1)–(5)",
-      "quote": "contra personalului medical, auxiliar sanitar, respectiv personalului nemedical care își desfășoară activitatea în unități publice ori private de asistență medicală",
-      "lawQuote": "contra personalului medical, auxiliar sanitar, respectiv personalului nemedical care își desfășoară activitatea în unități publice ori private de asistență medicală",
-      "weight": 3
-    },
-    {
-      "text": "Menține protecția penală a familiei personalului sanitar, care poate descuraja folosirea rudelor pentru presiuni sau răzbunare; beneficiul depinde însă de clarificarea condițiilor de aplicare.",
-      "article": "art. I, art. 652 alin. (6)",
-      "quote": "dacă privesc un membru de familie al persoanelor prevăzute la alin.(1).",
-      "lawQuote": "dacă privesc un membru de familie al persoanelor prevăzute la alin. (1).",
+      "quote": "unitățile sanitare din subordinea ministerelor și instituțiilor cu rețea sanitară proprie, precum și unitățile sanitare din subordinea autorităților locale, posturile putând fi ocupate cu încadrarea în bugetul aprobat.",
       "weight": 2
     }
   ],
   "bad": [
     {
-      "text": "Păstrează neclară aplicarea pedepselor speciale pentru agresarea familiei: nu precizează scopul intimidării sau răzbunării și legătura cu serviciul, lăsând loc unor interpretări penale prea largi.",
-      "article": "art. I, art. 652 alin. (6)",
-      "quote": "Cu aceeași pedeapsă se sancționează faptele comise în condițiile alin. (1) - (5), dacă privesc un membru de familie",
-      "lawQuote": "Cu aceeași pedeapsă se sancționează faptele comise în condițiile alin. (1)-(5), dacă privesc un membru de familie",
+      "text": "Cetățenii implicați într-o altercație minoră (chiar o îmbrânceală fără răni) riscă obligatoriu 1–5 ani de închisoare, fără amendă și fără plângere prealabilă, mult mai dur decât în Codul penal (3 luni–2 ani sau amendă).",
+      "article": "art. I, art. 652 alin. (2)",
+      "quote": "Lovirea sau alte violențe săvârșite împotriva persoanelor prevăzute la alin. (1), aflate în exercițiul funcțiunii ori pentru fapte îndeplinite în exercițiul funcțiunii, se pedepsește cu închisoare de la 1 an la 5 ani.",
       "weight": 3
     },
     {
-      "text": "Menține pentru lovirea simplă minimum un an de închisoare, fără alternativa amenzii, inclusiv când victima este personal nemedical privat; sancțiunea poate fi disproporționată pentru fapte ușoare.",
-      "article": "art. I, art. 652 alin. (1)–(2)",
-      "quote": "se pedepsește cu închisoare de la 1 an la 5 ani.",
-      "lawQuote": "se pedepsesc cu închisoare de la 1 an la 5 ani.",
+      "text": "Oamenii aflați în conflict cu un membru de familie al unui angajat din sănătate pot primi pedepse agravate pe un text vag: lipsește condiția din Codul penal a scopului de intimidare sau răzbunare legată de serviciu.",
+      "article": "art. I, art. 652 alin. (6)",
+      "quote": "Cu aceeași pedeapsă se sancționează faptele comise în condițiile alin. (1) - (5), dacă privesc un membru de familie al persoanelor prevăzute la alin.(1).",
+      "weight": 3
+    },
+    {
+      "text": "Protecția penală agravată acoperă și personalul nemedical din firme sau clinici private (administrativ, recepție), depășind scopul declarat de protejare a actului medical și asimilând conflicte private cu un regim de tip ultraj.",
+      "article": "art. I, art. 652 alin. (1)",
+      "quote": "contra personalului medical, auxiliar sanitar, respectiv personalului nemedical care își desfășoară activitatea în unități publice ori private de asistență medicală, indiferent de forma de exercitare a profesiei",
       "weight": 2
     },
     {
-      "text": "Păstrează necorelarea pedepselor: vătămarea corporală are 2–7 ani ca forma de bază din Codul penal, iar decesul are minimum 5 ani, sub minimul general de 6 ani, deși maximul special este mai mare.",
-      "article": "art. I, art. 652 alin. (3)–(4)",
-      "quote": "se pedepsesc cu închisoare de la 5 la 15 ani.",
-      "lawQuote": "se pedepsesc cu închisoare de la 5 la 15 ani.",
+      "text": "Pedepsele contrazic Codul penal tocmai la faptele grave: la loviri cauzatoare de moarte minimul scade la 5 ani (sub minimul general de 6 ani), iar la vătămarea corporală (2–7 ani) nu există nicio agravare față de dreptul comun.",
+      "article": "art. I, art. 652 alin. (3) și (4)",
+      "quote": "Lovirile sau vătămările cauzatoare de moarte săvârșite împotriva persoanelor prevăzute la alin. (1), aflate în exercițiul funcțiunii ori pentru fapte îndeplinite în exercițiul funcțiunii, se pedepsesc cu închisoare de la 5 la 15 ani.",
       "weight": 2
     },
     {
-      "text": "Exceptarea include toate posturile instituțiilor Ministerului Sănătății, inclusiv administrative, fără priorități explicite. Bugetul aprobat limitează cheltuielile, dar nu garantează orientarea lor spre lipsurile medicale.",
+      "text": "Excepția de la blocarea angajărilor a fost lipită în lege fără nicio justificare în expunerea de motive și acoperă generic toate instituțiile din subordinea Ministerului Sănătății, nu doar posturile medicale din spitale.",
       "article": "art. II",
-      "quote": "unitățile și instituțiile din subordinea Ministerului Sănătății, unitățile sanitare din subordinea ministerelor și instituțiilor cu rețea sanitară proprie",
-      "weight": 2
-    },
-    {
-      "text": "Introduce o derogare de la blocarea angajărilor, distinctă de protecția penală, fără ca expunerea de motive să explice necesitatea, amploarea sau impactul său bugetar; fundamentarea acestei măsuri lipsește.",
-      "article": "art. II",
-      "quote": "fac excepție de la prevederile alin. (1) al articolului XXII din Legea nr. 141/2025 privind unele măsuri fiscal-bugetare",
+      "quote": "cu modificările și completările ulterioare, unitățile și instituțiile din subordinea Ministerului Sănătății, unitățile sanitare din subordinea ministerelor și instituțiilor cu rețea sanitară proprie",
       "weight": 2
     }
   ],
   "fix": {
-    "text": "Revizuiți art. I pentru pedepse proporționale și corelate cu Codul penal și pentru protecția familiei legată explicit de intimidarea ori răzbunarea pentru serviciu, iar la art. II fundamentați costurile și condiționați angajările de necesități documentate.",
+    "text": "Corectarea art. 652 prin aliniere la regimul ultrajului din Codul penal (doar pentru personal medico-sanitar, cu limite corecte și condiția scopului de intimidare sau răzbunare pentru familie) ar elimina riscurile penale majore.",
     "removes": [
       0,
       1,
       2,
-      3,
-      4
+      3
     ],
     "levelAfter": "green",
     "scoreAfter": 1.5
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8,
-    "lawChecked": 5,
-    "lawVerified": 5
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
   }
 }

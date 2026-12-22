@@ -3,7 +3,7 @@
 // contrast, în ambele teme): roz-prună = încă la Cameră (închis = fără pas de peste un an), petrol = legi, gri =
 // încheiate, hașură = plecate la Senat sau la promulgare; vechimea, o singură nuanță de la deschis la închis. Roșul,
 // galbenul și verdele rămân ale riscului; albastrul și violetul, ale hărții coalițiilor.
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 
 export const nr = (n: number) => n.toLocaleString('ro-RO');
 /** „1 proiect”, „5 proiecte”, „20 de proiecte”, „2.326 de proiecte”, cu separatorul de mii. */
@@ -94,8 +94,8 @@ export function Bar({ parts, scale, h = 10, label }: { parts: { value: number; p
 }
 
 /** Pătrățelul din legendă, cu aceeași vopsea ca în bară. */
-export function Swatch({ paint, name }: { paint: Paint; name: string }) {
-  const id = `sw-${name}`;
+export function Swatch({ paint }: { paint: Paint }) {
+  const id = useId();
   return (
     <svg width="12" height="12" aria-hidden className="shrink-0">
       <defs>
@@ -111,7 +111,7 @@ export function Legend({ items }: { items: { key: string; label: string; paint: 
     <ul className="flex flex-wrap gap-x-3.5 gap-y-1 text-xs leading-5 text-body">
       {items.map((it) => (
         <li key={it.key} className="inline-flex items-center gap-1.5">
-          <Swatch paint={it.paint} name={it.key} />
+          <Swatch paint={it.paint} />
           {it.label}
         </li>
       ))}

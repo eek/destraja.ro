@@ -2,6 +2,7 @@ import { ogImage } from '@/og/cache';
 import { getBillVersions, getCdepAnalysis, getCdepBill, getCdepSlugs } from '@/lib/cdep';
 import { dayDiff, shortCommittee } from '@/lib/cdep-text';
 import { resolveStatus } from '@/lib/bill-status';
+import { modelsAnswered, modelsNote } from '@/lib/models-answered';
 import { RISK } from '@/lib/risk';
 import { fmt, formatDateRo, todayISO } from '@/lib/format';
 import { Glyph, OG, OG_SIZE, clip, logoSrc, ogFonts } from '@/og/og';
@@ -22,6 +23,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   if (!bill) return ogImage(<div style={{ width: '100%', height: '100%', background: OG.bg }} />, { ...size, fonts });
 
   const c = analysis?.consensus;
+  const note = c && modelsNote(modelsAnswered(analysis?.council));
   const tone = c ? OG.risk[c.riskLevel] : null;
   const title = clip(c?.plainTitle ?? bill.titlu.replace(/^(Proiect de Lege|Propunere legislativă) /i, ''), 118);
   const line = c ? clip(c.citizenOneLiner || c.summaryTlDr, 190) : null;
@@ -43,6 +45,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 {RISK[c.riskLevel].label} {fmt(c.riskScore)}/10
               </span>
             )}
+            {note && <span style={{ color: OG.muted, fontSize: 22, fontWeight: 600 }}>{note}</span>}
             {change && (
               <span style={{ border: `2px solid ${OG.line}`, color: last?.direction === 'mai_riscant' ? OG.risk.red.text : OG.risk.green.text, borderRadius: 999, padding: '6px 18px', fontSize: 22, fontWeight: 600 }}>
                 {change}
@@ -58,7 +61,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               <span style={{ color: OG.ink, fontWeight: 600 }}>
                 Camera Deputaților · {open ? `amendamente până pe ${formatDateRo(deadline)}` : resolveStatus(bill, todayISO()).chip}
               </span>
-              <span>{committee ? clip(shortCommittee(committee), 60) : c ? 'Evaluat de Gemini, Claude și ChatGPT' : 'Fișa de pe cdep.ro'}</span>
+              <span>{committee ? clip(shortCommittee(committee), 60) : c ? note ? `Evaluat de ${note}` : 'Evaluat de Gemini, Claude și ChatGPT' : 'Fișa de pe cdep.ro'}</span>
             </div>
           </div>
         </div>

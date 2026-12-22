@@ -1,37 +1,171 @@
-EXPUNERE DE MOTIVE Calafatul își leagă trecutul istoric de marele eveniment al poporului român, câștigarea independenței depline a țării noastre, fiind timp de 9 luni teatrul unor încleștate operațiuni militare.
+EXPUNERE DE MOTIVE
 
-Astfel, la începutul lunii aprilie 1871, Guvernul de la acea vreme a adoptat toate măsurile dictate de împrejurări, de a intensifica lucrările de întărire a acestei localități, pentru a zădărnici o eventuală ofensivă a trupelor otomane în această zonă.
+Prin prezenta inițiativă legislativă propunem ca facturile fiscale emise de operatorii de servicii publice către utilizatori să nu mai constituie titluri executorii.
 
-Decizia fermă de a transforma Calafatul într-un puternic bastion, ce avea să joace un rol primordial în timpul ostilităților cu Imperiul Otoman, a avut în vedere și faptul că orașul împreună cu satele din jur aveau posibilități multiple pentru aprovizionarea Armatei române. Fiind port la Dunăre, Calafatul era un centru important de unde aprovizionarea să facea ușor, deoarece pe aici se exporta o parte din produsele românești spre Turcia, Austria și mai departe. Existau de asemenea și căi de comunicație cu împrejurimile și Craiova, fapt ce a facilitat concentrarea cu ușurință a unităților militare române.
+Legea serviciilor comunitare de utilități publice nr. 51/2006 stabilește cadrul juridic și instituțional unitar, obiectivele, competențele, atribuțiile și instrumentele specifice necesare înființării, organizării, gestionării, finanțării, exploatării, monitorizării și controlului furnizării/prestării reglementate a serviciilor comunitare de utilități publice.
 
-Intrucât Calafatul era un punct strategic de prim ordin, datorită poziției sale dominante pe malul drept al fluviului, pe care era situat Vidinul, au fost aduse aici mai multe regimente pentru a apăra acest punct strategic important. In acest sens în vederea unei apărări eficiente a Calafatului și eventual pentru bombardarea cetății Vidinului au fost construite puternice întărituri. Totodată, au fost instalate pe parcursul operațiunilor militare zece baterii de artilerie: "Carol", "Elisabeta", "Mircea", "Ștefan cel Mare", "Mihai Bravu", "Renașterea", "Independența I', "Independența II', "Perseverența" și "Basarabia". Aceste baterii au fost puse sub comanda maiorului (general de marină) Nicolae Dumitrescu Maican.
+Art. 2 al Legii nr. 51/2006 menționate definește serviciile publice ca totalitatea activităților reglementate prin această lege și prin legi speciale, care asigură satisfacerea nevoilor esențiale de utilitate și interes public general cu caracter social ale colectivităților locale, cu privire la alimentarea cu apă, canalizarea și epurarea apelor uzate, colectarea, canalizarea și evacuarea apelor pluviale, alimentarea cu energie termică în sistem centralizat, salubrizarea localităților, iluminatul public, alimentarea cu gaze naturale, administrarea domeniului public și privat al unităților administrativ-teritoriale, transportul public local, transportul public local de călători, precum și altele asemenea.
 
-Debutul operațiunilor militare a survenit pe faleza bătrânului fluviu, odată cu salvele trase la 8 mai 1877 de către bateriile de artilerie amplasate la Calafaț ce aveau șă prefigureze proclamarea Independenței de Stat a României la 9 mai 1877 de către Adunarea Deputaților și Senat.
+Conform art. 42 alin. (1) din Legea nr. 51/2006, utilizatorii beneficiază de furnizarea/prestarca unui serviciu de utilități publice, cu excepția serviciului public de alimentare cu gaze naturale, în baza unui contract de furnizare sau de prestări de servicii încheiat între operator și utilizator. De asemenea, potrivit art. 42 alin. (2) din aceeași lege, contractul de furnizare sau de prestare a serviciului constituie actul juridic prin care se reglementează raporturile dintre operator și utilizator cu privire la furnizarea/prestarea, utilizarea, facturarea și plata unui serviciu de utilități publice.
 
-La 15/27 mai 1877, cu ocazia vizitării bateriilor de artilerie de la Calafat, domnitorul Carol I a ordonat deschiderea focului asupra Vidinului, care a fost executat la ora 19:30 de către bateria "Carol", urmate de bateriile "Mircea" și "Elisabeta". Cu această ocazie, la prima lovitură a bateriei, regele Carol I a pronunțat faimoasa propoziție: „Asta-i muzica ce-mi place!'
+Conform doctrinei de drept civil, contractul de prestări servicii este un act juridic bilateral, cu titlu oneros și sinalagmatic, presupunând pentru încheierea sa valabilă consimțământul expres al ambelor părți, asumat prin semnătură, iar ulterior încheierii sale, drepturile și obligațiile părților sunt clar determinate.
 
-Ulterior sub comanda directă a maiorului (general de marină) Nicolae Dumitrescu Maican, bateria de mortiere "Perseverența ", , a reușit să scufunde la 7 noiembrie 1877 una din navele escadrilei
+Problema care apare este dată de dispozițiile art. 42 alin. (6') din Legea nr. 51/2006, care prevede că factura emisă pentru serviciile de utilități publice constituie titlu executoriu. Subliniem că valoarea juridică a unei facturi este aceea de înscris sub semnătură privată, reprezentând un act unilateral care în prezent nu mai este supus verificării unei instanțe judecătorești sau altei autorități publice înaintea punerii în executare silită.
 
-otomane de pe Dunăre, monitorul cuirasat „Podgorița" ce se ascundea în dreptul insulelor "Chiftele" din apropierea Vidinului. Odată cu monitorul cuirasat „Podgorița" au fost scufundate două șlepuri otomane și un remorcher ce se aflau în imediata proximitate.
+Potrivit art. 622 alin. (1) și (2) din Codul de procedură civilă, obligația stabilită prin hotărârea unei instanțe judecătorești sau printr-un alt titlu executoriu se aduce la îndeplinire de bunăvoie, iar în cazul în care debitorul nu execută de bunăvoie obligația sa, aceasta se aduce la
 
-Această strălucită faptă de arme, a determinat pe domnitorul Carol 1 să viziteze la 7 mai 1878 locul unde au fost scufundate navele otomane, loc în care se află un monument ridicat în memoria marinarilor bateriei "Perseverența", pe care este gravat numele maiorului (generalului de marină) Nicolae Maican - Dumitrescu.'
+îndeplinire prin executare silită, care începe odată cu sesizarca organului de executare. De asemenea, art. 632 din același act normativ prevede că executarea silită se poate efectua numai în temeiul unui titlu executoriu și constituie titluri executorii hotărârile executorii prevăzute la art. 633, hotărârile cu executare provizorie, hotărârile definitive, precum și orice alte hotărâri sau înscrisuri care, potrivit legii, pot fi puse în executare. Titluri executorii care pot fi puse în executare silită sunt următoarele:
 
-Ostilitățile militare începute prin bombardarea Calafatului de către turci la 26 aprilie/8 mai 1877, se vor încheia tot aici în ziua de 22 ianuarie/3 februarie 1878 când bombardarea Vidinului a precedat semnarea armistițiului ruso-otoman la 23 ianuarie/4 februarie 1878:
+• Încheierile și procesele-verbale întocmite de executorii judecătorești care, potrivit legii, constituie titluri executorii; • Înscrisurile autentice, în cazurile prevăzute de lege; • Titlurile executorii notariale emise în condițiile prevăzute de lege; • Titlurile de credit sau alte înscrisuri cărora legea le recunoaște putere executorie.
 
-Tot la Calafat și-a găsit moartea de erou, sergentul Constantin Popescu, acesta fiind primul artilerist căzut în timpul războiului de la 1877-1878 2. Făcând parte din bateria 1 „Ștefan cel Mare", a regimentului 1 artilerie, în memoria acestuia au fost construite două monumente ce sunt situate în Parcul Poporului din Calafat, în zona în care se află amplasată bateria „Elisabeta" și respectiv în incinta fostului Regiment 31 Dorobanți Calafat (azi Colegiul Tehnic Ștefan Milcu)3.
+Din cele enunțate mai sus, rezultă că executarea silită este o procedură de recuperare a creanțelor de către creditor în cazul în care debitorul nu execută de bunăvoie o obligație și că pentru a începe executarea silită este nevoie de un titlu executoriu, care în cele mai multe cazuri este o hotărâre a unei instanțe judecătorești, dar care poate fi și un înscris al executorului judecătoresc, al notarului public, un titlu de credit ori un alt înscris căruia legea să-i confere această valoare.
 
-Alături de aceste monumente, în municipiul Calafat, se'află ridicate încă un număr de cinci lucrări de arhitectură care au amintit și vor aminti generațiilor viitoare de jertfa supremă a ostașilor români pentru câștigarea independenței de stat a României. Este vorba despre monumentulRăzboiul de Independență"\*, monumentul (obelisc) "Bateria Mircea", monumentul "Centenarului Independenței de Stat a României", monumentul (obelisc) "Bateria Perseverența", monumentul "Marița".
+Analizând înscrisurile enumerate mai sus, observăm că acestea sunt fie acte care fie emană de la profesioniști ai dreptului, cum sunt executorii judecătorești și notarii, persoane care au absolvit facultatea de drept și care exercită o profesie juridică reglementată, în care au fost admiși pe baza unui examen de specialitate, fie înscrisul autentic, adică acela făcut de funcționarul public, notarul public sau alt agent instrumentator competent în formele si limitele atribuțiilor prevăzute de lege. Factura fiscală emisă de operator către utilizator se circumscrie în sfera prevăzută de art. 638 pct. 4, teza a doua, anume alte înscrisuri cărora legea le recunoaște putere executorie.
 
-Drept dovadă a rolului jucat de această localitate în Războiul de Independență, evenimentele organizate în perioada 3-7 noiembrie 2017 de Statul Major al Forțelor Armate, dedicate împlinirii a 140
+Procedura executării silite este complexă și de multe ori implică acte de executare de o gravitate însemnată asupra patrimoniului debitorului, precum sechestrul asigurator sau poprirea, urmate de modalități de valorificare a bunurilor prin licitație publică, operațiune care implică transferul dreptului de proprietate cu titlu definitiv asupra bunurilor astfel înstrăinate. Din aceste rațiuni, legiuitorul a limitat sfera actelor care constituie titlu executoriu la actele care prezintă o prezumție de legalitate considerabilă, având în vedere că sunt emise fie de profesioniști ai dreptului, fie au fost redactate de o persoană care acționează ca reprezentant al autoritățiilor sau a instituțiilor publice, de asemenea o persoană care a ocupat funcția în urma unui concurs și care întocmește actul respectând legislația în vigoare și în forma cerută de aceasta. Din această perspectivă, includerea facturii fiscale în sfera titlurilor executorii este greșită, acest fapt având aptitudinea să producă consecințe nefaste asupra debitorului care, din varii motive, nu și-a executat obligația.
 
-' Revista "Marina Română" anul XXVI nr.5 (187) 2017.număr special, pg.4. 2 Cf. Colectiv (General-maior dr. Constantin Olteanu ș.a.) Cronica parțicipării armatei române la războiul pentru independență 1877-1878 - Editura Militară, București, 1977, p. 154 apud col.prof.univ.dr. Adrian Stroea, col. (r) Marin Ghinoiu, col. Gheorghe Băjenaru, Enciclopedia Artileriei Române - București: Editura Centrului Tehnic-Editorial al Armatei, 2013, p.49 33 Col.prof.univ.dr. Adrian Stroea, col. (r) Marin Ghinoiu, col. Gheorghe: Băjenaru, Enciclopedia Artileriei Române-București: Editura Centrului Tehnic-Editorial al Armatei, 2013, p.849-850 4 Monumentul "Războiul de Independență" este amplasat pe locul de unde în 1877 s-a deschis focul asupra cetății Vidin, iar trei obuze turcești trase asupra Calafatului au explodat în apropierea domnitorului Carol I. § Monumentul o prezintă pe Marița, fetița de origine română din zona Timocului care a murit împușcată de turci în localitatea Smârdan (localitatea Ionovo, regiunea Vidin, Bulgaria) în timp ce aducea apă soldaților români care au luptat în Războiul de Independență.
+Intr-o procedură de încuviințare a executării silite, operatorul va depune o cerere la biroul unui executor judecătoresc, la care va anexa ca titlu executoriu factura fiscală pe care a emis-o în mod unilateral. Executorul judecătoresc va primi cererea, va deschide un dosar de executare silită și va solicita încuviințarea către instanța de executare competentă. În faza încuviințării executării silite instanța nu face o analiză asupra fondului cauzei, iar debitorul nu se poate apăra în mod corespunzător. Nu este analizat contractul de prestări servicii/furnizare încheiat între operator și debitor și nici modul în care acest contract ori prevederile din Legea nr. 51/2006 au fost respectate de către operator.
 
-de ani de la Războiul de Independență și cinstirii memoriei generalului Nicolae Dumitrescu - Maican, au avut ca locație importantă municipiul Calafat. Astfel, în data de 7 noiembrie 2017 a avut loc un ceremonial militar și religios la Monumentul Independenței iar tot în aceeași zi simpozionul dedicat aniversării a 140 de ani de la Războiul de Independență a fost găzduit de Muzeul de Artă și Etnografie din Calafat ce se află în incinta Palatului Marincu.®
+Instanța de executare doar analizează dacă sunt îndeplinite condițiile cerute de lege pentru a fi cerută executarea silită, putând respinge cererea de încuviințare a executării silite numai dacă cererea de executare silită este de competența altui organ de executare decât cel sesizat, hotărârea sau, după caz, înscrisul nu constituie, potrivit legii, titlu executoriu, înscrisul, altul decât o hotărâre judecătorească, nu întrunește toate condițiile de formă cerute de lege sau alte cerințe în cazurile anume prevăzute de lege, creanța nu este certă, lichidă și exigibilă, debitorul se bucură de imunitate de executare, titlul cuprinde dispoziții care nu se pot aduce la îndeplinire prin executare silită sau există alte impedimente prevăzute de lege.
 
-De asemenea, în semn de omagiu și respect față de contribuția adusă de Calafat în Războiul de Independență, Statul Major al Forțelor Navale, a încheiat un protocol de colaborare cu administrația municipiului Calafat, prin intermediul căruia în fiecare an, șe vor organiza aici, activități comune dedicate evenimentelor de la 1877-1878.
+Astfel, posibilitatea operatorului de a pune în executare un act unilateral, fără ca debitorul să se poată apăra de aceasta în cadrul aceleiași proceduri, încalcă vădit un principiu de bază al dreptului procesual civil, cel al egalități armelor. Deși nu este consacrat în mod expres de Constituția României, principiul egalității armelor este atât o componentă cât și o condiție de sine stătătoare a dreptului la un proces echitabil, consacrat expres de art. 6 din Convenția Europeană a Drepturilor Omului, tratat internațional la care România este parte.
 
-Luând în considerare toate aspectele menționate anterior, vă supunem spre dezbatere și adoptare prezenta propunere legislativă ce își propune declararea municipiului Calafat ca "Oraș al Independenței". Acest demers reprezintă o reparație morală pentru toți locuitorii municipiului Calafat care consideră pe bună dreptate că municipiul lor merită aceașță țitulatură, așa cum Alba lulia, a fost și va rămâne "Orașul Unirii".
+Având în vedere argumentele de mai sus, propunem ca facturile fiscale emise de operator către utilizator să nu mai constituie titlu executoriu, urmând ca pentru recuperarea creanțelor cuprinse în facturi, în caz de refuz al plății de către utilizator, operatorul să se adreseze instanțelor judecătorești potrivit procedurii de drept comun, prilej cu care să fie analizat întregul raport juridic și modul de executare al obligațiilor ambelor părți.
 
-INIȚIATORI Nicolae GIUGEA - Deputat PNL
+În numele inițiatorilor:
 
-• http://www.radiooltenia.ro/moment-festiv-la-calafat-140-de-ani-de-la-victoria-impotriva-otomanilor/
+Pollyanna-Hanellore Hangan - Deputat USR Denisa-Elena Neagu - Deputat USR Mihai-Alexandru Badea - Deputat JSK
+
+TABEL CENTRALIZATOR
+
+Propunere legislativă - Lege pentru abrogarea alineatului (6') al articolului 42 din Legea serviciilor comunitare de utilități publice nr. 51/2006, precum și pentru abrogarea alineatului (17) al articolului 31 din Legea serviciului de alimentare cu apă și de canalizare nr. 241/2006
+
+Nr. | Legea nr. 51/2006 / Legea nr. 241/2006 | Propunere Legislativă crt. 1. Art. 42. - (6') Factura emisă pentru serviciile de utilități publice Art. I. - La articolul 42 din Legea serviciilor comunitare de utilități constituie titlu executoriu. | publice nr. 51/2006, republicată în Monitorul Oficial al României, Partea 1, nr. 121 din 5 martie 2013, cu modificările și completările ulterioare, alineatul (6') se abrogă.
+
+2\. Art. 31. - (17) Factura individuală pentru serviciul de alimentare cu Art. II. - La articolul 31 din Legea serviciului de alimentare cu apă apă și de canalizare constituie titlu executoriu. | și de canalizare nr. 241/2006, republicată în Monitorul Oficial al României, Partea I, nr. 679 din 7 septembrie 2015, cu modificările și completările ulterioare, alineatul (17) se abrogă.
+
+3\. | Art. III. - Legea serviciilor comunitare de utilități publice nr. 51/2006, republicată în Monitorul Oficial al României, Partea I, nr. 121 din 5 martie 2013, cu modificările și completările ulterioare, precum și cu modificarea adusă prin prezenta lege, se va republica în Monitorul Oficial al României, Partea I, dându-se textelor o nouă numerotare.
+
+4\. | Art. IV. - Legea serviciului de alimentare cu apă și de canalizare nr. 241/2006, republicată în Monitorul Oficial al României, Partea I, nr. 679 din 7 septembrie 2015, cu modificările și completările ulterioare,
+
+precum și cu modificarea adusă prin prezenta lege, se va republica în Monitorul Oficial al României, Partea I, dându-se textelor o nouă numerotare.
+
+Lista susținătorilor Propunerii legislative - Lege pentru abrogarea alineatului (6') al articolului 42 din Legea serviciilor comunitare de utilități publice nr. 51/2006, precum și pentru abrogarea alineatului (17) al articolului 31 din Legea serviciului de alimentare cu apă și de canalizare nr. 241/2006
+
+NR. | PARLAMENTAR | PARTID | SEMNĂTURĂ
+
+1\. PANDiT RADU | USR 2. VODOSÍO BENIAMÍN | USR 3. | LIGR LASAR 1OM MARIAN 4. DiANA BUZOiANU | USR 5. | HAVARNEANU FISiP | USR 6. MOLNAR RADU-iULiAN | USR 7. TEH NĂ DRAGES - CATALIM | USRPLUS 8. RIEA CRISTINA-CAMELIA | USR FLIS 9. CAXIBERA OANA ALEXANDZA | USR 10. POLITEANU MiNAi | USR 11. ICHI'M CRiSTiNN - PAUL | OSn 12. SAS | LORANT | USR 13. Radu derută | USR 14. GIVRGIO ADRIAN | USe 15. | DINICĂ SILVIA -MONICA USR 16.
+
+17\.
+
+18\.
+
+19\.
+
+20\.
+
+21\.
+
+Lista susținătorilor Propunerii legislative - Lege pentru abrogarea alineatului (6') al articolului 42 din Legea serviciilor comunitare de utilități publice nr. 51/2006, precum și pentru abrogarea alineatului (17) al articolului 31 din Legea serviciului de alimentare cu apă și de canalizare nr. 241/2006
+
+NR. | PARLAMENTAR | PARTID | SEMNĂTURĂ 1. POSTiCĂ ANDREi | USM 2. VICOL COSTEZ | USR 3.
+
+4\.
+
+5\.
+
+6\.
+
+9\.
+
+10\.
+
+11\.
+
+12\.
+
+13\.
+
+14\.
+
+15\.
+
+16\.
+
+17\.
+
+18\.
+
+19\.
+
+20\.
+
+21\.
+
+22\.
+
+23\.
+
+24\.
+
+25\.
+
+26\.
+
+27\.
+
+28\.
+
+29\.
+
+30\.
+
+31\.
+
+32\.
+
+33\.
+
+34\.
+
+35\.
+
+36\.
+
+37\.
+
+38\.
+
+39\.
+
+40\.
+
+41\.
+
+42\.
+
+43\.
+
+44\.
+
+45\.
+
+Lista susținătorilor Propunerii legislative - Lege pentru abrogarca alineatului (6) al articolului 42 din Legea serviciilor comunitare de utilități publice nr. 51/2006, precum și pentru abrogarea alineatului (17) al articolului 31 din Legea serviciului de alimentare cu apă și de canalizare nr. 241/2006
+
+NR. | PARLAMENTAR | PARTID | SEMNATURĂ
+
+1\. | USR RAOUL TRiFAN
+
+3\.
+
+15\.
+
+16\.
+
+17\.
+
+19\.
+
+20\.
+
+21\.

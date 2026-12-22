@@ -25,6 +25,9 @@ import { fileURLToPath } from 'node:url';
 import { runModel } from './lib/ai-cli.mjs';
 import { articleText, fetchPage, mapLimit, pageText, quoteFound, todayBucharest } from './lib/web.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url, ['--din-git', '--fara-anunturi', '--doar=', '--max=']);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');

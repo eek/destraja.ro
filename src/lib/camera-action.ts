@@ -64,22 +64,28 @@ const LATE_DAYS = 30;
 
 const SIGNATURE = 'Cu stimă,\n[Numele și prenumele]\n[Localitatea]';
 
+/** Butonul din capul paginii și cel de sub mesaj; o comisie fără adresă de e-mail pe cdep.ro n-are cui să-i scrii. */
+export const actionLabel = (kind: ActionKind, recipients: number) =>
+  recipients === 0 ? 'Vezi ce poți face' : kind === 'blocat' ? `Cere raportul ${recipients > 1 ? 'comisiilor' : 'comisiei'}` : 'Scrie comisiei';
+
 export function cameraAction(i: ActionInput): CameraAction {
   const meeting =
     i.meetings
       .filter((m) => m.zi >= i.today && dayDiff(m.zi, i.today) <= MEETING_DAYS)
       .sort((a, b) => a.zi.localeCompare(b.zi) || (a.ora ?? '').localeCompare(b.ora ?? ''))[0] ?? null;
+  // La avize și în reexaminare lucrează tot comisia; doar cu raportul depus urmează plenul.
+  const atCommittee = i.stage !== 'raport' && i.stage !== 'plen';
   const late = i.termenRaport !== null && dayDiff(i.termenRaport, i.today) < -LATE_DAYS;
   const kind: ActionKind =
-    meeting && i.stage === 'comisii'
-      ? 'agenda'
-      : i.stage === 'comisii' && !i.hasReport && (late || i.stillSince)
-        ? 'blocat'
-        : i.stage === 'comisii' && i.termenAmendamente && dayDiff(i.termenAmendamente, i.today) >= 0
-          ? 'amendamente'
-          : i.stage === 'comisii'
-            ? 'raport'
-            : 'plen';
+    !atCommittee
+      ? 'plen'
+      : meeting
+        ? 'agenda'
+        : !i.hasReport && (late || i.stillSince)
+          ? 'blocat'
+          : i.termenAmendamente && dayDiff(i.termenAmendamente, i.today) >= 0
+            ? 'amendamente'
+            : 'raport';
 
   const overdue =
     kind !== 'blocat'

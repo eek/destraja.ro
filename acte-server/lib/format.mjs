@@ -9,6 +9,10 @@ export function dateRo(iso) {
   return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
 }
 
+/** Ziua de azi la București: după ea se aleg formele aplicabile și timpul verbelor. */
+const BUCHAREST = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest', year: 'numeric', month: '2-digit', day: '2-digit' });
+export const todayRo = () => BUCHAREST.format(new Date());
+
 export const isIsoDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`));
 
 /** „1 modificare”, „5 modificări”, „20 de modificări”. */
@@ -35,6 +39,12 @@ export function moLine(act, mo = act) {
   if (part === 'Broșură') return `${pub} într-o broșură${din ? `, ${din}` : ''}`;
   if (!nr && !din) return null;
   return `${pub} în Monitorul Oficial${PART[part] ? `, ${PART[part]}` : ''}${nr ? `, ${nr}` : ''}${din ? ` ${din}` : ''}`;
+}
+
+/** Monitorul în care a apărut un text, ca loc: „Monitorul Oficial nr. 1066 din 17 noiembrie 2004”. */
+export function gazetteText(p) {
+  if (p.mo_number === 0) return 'fără număr de Monitor Oficial';
+  return `${p.mo_part === 'BO' ? 'Buletinul Oficial' : 'Monitorul Oficial'}${p.mo_number != null ? ` nr. ${p.mo_number}${p.mo_bis ? ' bis' : ''}` : ''}${p.mo_date ? ` din ${dateRo(p.mo_date)}` : ''}`;
 }
 
 export const EFFECT = {

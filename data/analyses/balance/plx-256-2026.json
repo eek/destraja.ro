@@ -2,45 +2,38 @@
   "slug": "plx-256-2026",
   "billId": "PL-x 256/2026",
   "schema": 2,
+  "revision": 2,
   "model": "agy",
   "modelId": "gemini-4-neon-high",
-  "updatedAt": "2026-12-02T14:20:10.639Z",
-  "inputHash": "c3778725696b",
+  "updatedAt": "2026-12-21T09:33:56.298Z",
+  "basis": {
+    "text": "SF-F5603042",
+    "baseline": "6ffaccc36cbcaab6",
+    "analysis": 3.3,
+    "prompt": 2
+  },
   "riskScore": 3.3,
   "input": {
     "textChars": 2027,
     "memoChars": 4600,
     "baseline": {
       "file": "data/baseline/plx-256-2026.json",
-      "key": "803144e241179870",
+      "key": "6ffaccc36cbcaab6",
       "articlesShown": 1,
       "truncated": false
     }
   },
-  "summary": "O măsură utilă împotriva evitării impozitului pe profit, dar redactată neclar, incompletă și cu termen prea scurt de aplicare.",
+  "summary": "O aliniere utilă la regulile OCDE contra evitării impozitării, dar redactată neîngrijit, incomplet și cu termen prea scurt de pregătire.",
   "good": [
     {
-      "text": "Față de legea actuală, care cere autoritate formală de semnare, proiectul prinde și rolul principal în contracte de bunuri sau servicii semnate fără modificări în străinătate, limitând evitarea impozitului pe profit.",
-      "article": "art. I (art. 8 alin. (5) lit. a))",
+      "text": "Față de legea actuală, care cere autoritate formală de a semna contracte, firmele străine vor putea fi impozitate în România și când un intermediar local are rolul principal în contracte semnate fără modificări în străinătate.",
+      "article": "art. I",
       "quote": "are în mod curent rolul principal în procesul de încheiere a contractelor care se semnează în mod obișnuit, fără modificări semnificative din partea societății nerezidente",
       "lawQuote": "persoana este autorizată și exercită în România autoritatea de a încheia contracte în numele nerezidentului",
-      "weight": 3
-    },
-    {
-      "text": "Clarifică expres că negocierea integrală în România a elementelor unui contract creează sediu permanent chiar dacă semnătura finală e pusă în afara țării, blocând artificiile pur formale de mutare a semnării.",
-      "article": "art. I (art. 8 alin. (5) lit. a))",
-      "quote": "O persoană care negociază în România toate elementele și detaliile unui contract care angajează compania nerezidentă se consideră că a încheiat contractul în România, chiar dacă acel contract este semnat de o altă persoană în afara României",
       "weight": 2
     },
     {
-      "text": "Menține și pentru noile situații excepția activităților pregătitoare sau auxiliare (depozitare, expunere, culegere de informații), astfel încât simplul suport logistic nu devine sediu permanent.",
-      "article": "art. I (art. 8 alin. (5) lit. a))",
-      "quote": "cu excepția cazurilor în care activitățile respective sunt limitate la cele prevăzute la alin. (4) lit. a) – f).",
-      "lawQuote": "păstrarea unui loc fix de activitate numai în scopul desfășurării de activități cu caracter pregătitor sau auxiliar de către un nerezident",
-      "weight": 2
-    },
-    {
-      "text": "Aplică noua regulă de la începutul anului fiscal următor (1 ianuarie), evitând schimbarea regulilor de impozitare a profitului în mijlocul anului financiar.",
+      "text": "Noile reguli nu se aplică retroactiv și nici în mijlocul anului fiscal, ci începând cu 1 ianuarie a anului următor intrării în vigoare, păstrând unitatea calculului de impozit pe profit.",
       "article": "art. II",
       "quote": "Prevederile articolului I se aplică de la data de 1 ianuarie a anului următor intrării în vigoare a prezentei legi.",
       "weight": 1
@@ -48,41 +41,41 @@
   ],
   "bad": [
     {
-      "text": "Expresia «încheie contracte» este definită confuz prin situații «fără nicio negociere activă», preluând trunchiat comentariile OCDE; formularea riscă să atragă impozitarea intermediarilor pasivi și litigii cu ANAF.",
-      "article": "art. I (art. 8 alin. (5) lit. a))",
+      "text": "Intermediarii din România și firmele străine riscă impozitări nejustificate și procese cu ANAF: textul spune că „încheie contracte” vizează situațiile fără „nicio negociere activă”, putând prinde chiar și simpli intermediari pasivi.",
+      "article": "art. I",
       "quote": "Expresia „încheie contracte” vizează situațiile în care un contract este încheiat fără nicio negociere activă a termenilor acelui contract sau este încheiat în România, conform legii, chiar dacă acel contract este semnat în afara României.",
-      "weight": 3
-    },
-    {
-      "text": "Punctele (ii)–(iii) vizează contracte de bunuri și servicii care pot fi încheiate în nume propriu, dar introducerea nemodificată a alin. (5) cere încă acțiunea «în numele nerezidentului», generând dispute de aplicare.",
-      "article": "art. I (art. 8 alin. (5) lit. a) pct. (ii)–(iii))",
-      "quote": "pentru a transfera dreptul de proprietate sau pentru a acorda dreptul de utilizare a unor proprietăți deținute de către acea societate sau pe care acea societate are dreptul de a le utiliza",
-      "lawQuote": "dacă persoana acționează în România în numele nerezidentului și dacă este îndeplinită una dintre următoarele condiții",
       "weight": 2
     },
     {
-      "text": "Înlocuiește termenul «nerezident» din restul art. 8 cu termenii nedefiniți «societatea nerezidentă» și «compania nerezidentă», lăsând neclar dacă regula se aplică și persoanelor fizice ori altor entități fără formă de societate.",
-      "article": "art. I (art. 8 alin. (5) lit. a))",
-      "quote": "care se semnează în mod obișnuit, fără modificări semnificative din partea societății nerezidente, iar aceste contracte sunt",
-      "lawQuote": "În înțelesul prezentului cod, sediul permanent al unei persoane fizice se consideră a fi baza fixă.",
-      "weight": 2
-    },
-    {
-      "text": "Nu actualizează și art. 8 alin. (6) după standardul OCDE 2017: un afiliat care lucrează exclusiv pentru firma străină poate rămâne «agent independent» dacă are condiții comerciale de piață, slăbind eficiența măsurii.",
-      "article": "art. I (raportat la art. 8 alin. (6) Cod fiscal)",
-      "quote": null,
-      "lawQuote": "Dacă activitățile unui astfel de agent sunt desfășurate integral sau aproape integral în numele nerezidentului, iar în relațiile comerciale și financiare dintre nerezident și agent există condiții diferite",
-      "weight": 2
-    },
-    {
-      "text": "Fixează aplicarea la 1 ianuarie fără o perioadă minimă de tranziție; adoptarea în toamnă lasă firmelor sub două luni să revizuiască structurile și contractele, sub termenul de 6 luni de predictibilitate din Codul fiscal.",
+      "text": "Firmele străine și partenerii lor locali au prea puțin timp de adaptare: aplicarea de la 1 ianuarie, pentru o lege votată în octombrie, nu lasă un termen minim de pregătire și coboară sub regula de 6 luni din Codul fiscal.",
       "article": "art. II",
       "quote": "Prevederile articolului I se aplică de la data de 1 ianuarie a anului următor intrării în vigoare a prezentei legi.",
       "weight": 2
+    },
+    {
+      "text": "Firmele care intermediază bunuri sau servicii în nume propriu pot ajunge în litigii cu fiscul: introducerea nemodificată a alin. (5) cere acțiunea „în numele nerezidentului”, dar noile pct. (ii)–(iii) ocolesc această condiție.",
+      "article": "art. I",
+      "quote": "pentru a transfera dreptul de proprietate sau pentru a acorda dreptul de utilizare a unor proprietăți deținute de către acea societate sau pe care acea societate are dreptul de a le utiliza",
+      "lawQuote": "în ceea ce privește activitățile pe care o persoană, alta decât un agent cu statut independent, le întreprinde în numele nerezidentului, dacă persoana acționează în România în numele nerezidentului",
+      "weight": 2
+    },
+    {
+      "text": "Bugetul poate rata tocmai veniturile urmărite: proiectul nu actualizează regula agentului independent din art. 8 alin. (6) pentru grupuri de firme afiliate și nici nu poate depăși convențiile de dublă impunere în vigoare.",
+      "article": "art. I",
+      "quote": null,
+      "lawQuote": "Dacă activitățile unui astfel de agent sunt desfășurate integral sau aproape integral în numele nerezidentului, iar în relațiile comerciale și financiare dintre nerezident și agent există condiții diferite de acelea care ar exista între persoane independente",
+      "weight": 1
+    },
+    {
+      "text": "Rămâne neclar dacă noile reguli mai vizează persoanele fizice nerezidente sau alte entități: Codul fiscal folosește „nerezident”, însă textul nou introduce termeni nedefiniți precum „societatea nerezidentă” și „compania nerezidentă”.",
+      "article": "art. I",
+      "quote": "O persoană care negociază în România toate elementele și detaliile unui contract care angajează compania nerezidentă se consideră că a încheiat contractul în România",
+      "lawQuote": "În înțelesul prezentului cod, sediul permanent al unei persoane fizice se consideră a fi baza fixă.",
+      "weight": 1
     }
   ],
   "fix": {
-    "text": "Reformulează art. I pentru a folosi uniform termenul «nerezident», a corela introducerea alin. (5) cu pct. (ii)–(iii) și a preciza că «încheie contracte» include (nu doar vizează) cazurile fără negociere activă, și adaugă la art. II un termen minim de 6 luni până la aplicare.",
+    "text": "Corectarea frazei despre „încheie contracte” și corelarea termenilor din art. I cu introducerea art. 8 alin. (5), alături de un termen minim de 6 luni de la publicare în art. II, ar elimina riscurile de interpretare abuzivă și de aplicare pripită.",
     "removes": [
       0,
       1,
@@ -90,12 +83,12 @@
       4
     ],
     "levelAfter": "green",
-    "scoreAfter": 1.2
+    "scoreAfter": 1
   },
   "quotes": {
-    "checked": 8,
-    "verified": 8,
-    "lawChecked": 5,
-    "lawVerified": 5
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
   }
 }

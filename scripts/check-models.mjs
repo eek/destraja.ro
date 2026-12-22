@@ -11,6 +11,9 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { AGY_MODEL, BINS, CODEX_MODEL } from './lib/ai-cli.mjs';
 import { modelProblems, newModels, parseAgyModels } from './lib/model-watch.mjs';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url, ['--notify']);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SEEN_FILE = path.join(ROOT, '.cache', 'models-seen.json');

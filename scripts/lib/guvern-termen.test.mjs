@@ -41,6 +41,14 @@ test('zile lucrătoare, a 10-a zi și o dată anume', () => {
   assert.equal(deadline('2026-11-02', dated).termen, '2026-11-11');
 });
 
+test('o perioadă: ultima zi e a doua dată, nu publicarea plus numărul de zile', () => {
+  const rule = (s) => deadlineRule(`Propunerile cu privire la acest proiect pot fi transmise ${s}`);
+  assert.equal(rule('în termen de 5 zile calendaristice de la data publicării pe site ( 06.11.2026 – 10.11.2026 )').date, '2026-11-10');
+  assert.equal(rule('în perioada: 17.11 – 26.11.2026').date, '2026-11-26');
+  // Perioada în care stă proiectul pe pagină, fără nimic despre propuneri înaintea ei, nu e un termen.
+  assert.equal(deadlineRule('Publicat în perioada 07.12.2026 – 21.01.2027 Ordin'), null);
+});
+
 test('fără cuvânt-cheie înainte, numărul de zile nu e o regulă; fără regulă, minimul legal', () => {
   assert.equal(deadlineRule('Programul durează 30 zile. Nimic despre consultare.'), null);
   const d = deadline('2026-12-18', null);

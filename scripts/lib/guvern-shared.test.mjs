@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { register } from 'node:module';
 
 register('./ts-resolve.mjs', import.meta.url);
-const { actName, gazette, groupRows } = await import('../../src/lib/guvern-shared.ts');
+const { actName, gazette, groupRows, officialTitle, shortInstitution } = await import('../../src/lib/guvern-shared.ts');
 
 const act = (slug, numar, emitent, mo) => ({ slug, numar, an: 2026, data: '2026-12-14', emitent, mo: { bis: false, ...mo } });
 const ordin = act('ordin-ms-700-2026', '700', 'Ministerul Sănătății', { numar: 1030, data: '2026-12-16' });
@@ -22,4 +22,10 @@ test('un proiect publicat nu e în consultare, deși termenul lui n-a trecut (gu
   assert.deepEqual(slugs(groupRows(rows, '2026-12-22')), { open: ['3760f4', '563bb9'], published: ['301e0b'], closed: ['b5c378'] });
   // Cu o zi înainte, la build, b5c378 era încă în consultare: grupurile se refac în browser.
   assert.deepEqual(slugs(groupRows(rows, '2026-12-21')).open, ['b5c378', '3760f4', '563bb9']);
+});
+
+test('titlurile de la Energie și numele scurt al ministerelor noi', () => {
+  assert.equal(officialTitle('Proiectului de HOTĂRÂRE privind declararea Proiectului „Unitățile 3 și 4 CNE Cernavodă”'), 'HOTĂRÂRE privind declararea Proiectului „Unitățile 3 și 4 CNE Cernavodă”');
+  assert.equal(officialTitle('Proiectul de Ordonanță de urgență pentru modificarea unor acte'), 'Ordonanță de urgență pentru modificarea unor acte');
+  assert.equal(shortInstitution('Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale'), 'Ministerul Muncii');
 });

@@ -40,6 +40,9 @@ export function addWorkdays(iso, n) {
 
 const KEYWORD = /(?<!\p{L})(propuner|sugesti|observa[țţt]ii|opinii|termen|cet[ăa][țţ]enii|persoanele\s+interesate)/giu;
 const DATE = /p[âa]n[ăa]\s+(?:la\s+data\s+de|[îi]n\s+data\s+de|pe|la)\s+(\d{1,2}[./]\d{1,2}[./]\d{4}|\d{1,2}\s+[a-zăâîșț]+\s+\d{4})/gi;
+// „în perioada 18.12.2026 – 27.12.2026”, „(21.12.2026 – 23.12.2026)”, „17.11 – 26.11.2026” (Ministerul Muncii): ultima zi e a
+// doua dată, și când alături scrie „10 zile” (ministerul numără și ziua publicării, deci numărate de noi ar ieși una în plus).
+const PERIOD = /\d{1,2}\.\d{1,2}(?:\.\d{4})?\s*[–—-]\s*(\d{1,2}\.\d{1,2}\.\d{4})/g;
 // „Cea de a 10-a zi de la data introducerii pe site” (MS): ministerul nu spune dacă numără și ziua publicării. Arătăm ziua
 // mai apropiată (publicarea + 9), ca nimeni să nu trimită prea târziu, și spunem asta lângă termen. Oricum ar fi, sunt cele
 // 10 zile cerute de Legea nr. 52/2003, art. 7: o consultare de „9 zile” e doar citirea noastră, nu o greșeală a ministerului.
@@ -62,17 +65,19 @@ function ruleStart(s, at) {
 }
 
 /**
- * Regula termenului, din propoziția despre propuneri: o dată anume („până la data de 12.11.2026”), „în termen de 10
- * zile calendaristice/lucrătoare” sau „cea de a 10-a zi de la data introducerii pe site”. Textul regulii începe la
- * cuvântul-cheie dinaintea datei sau a numărului de zile (vezi ruleStart), nu la primul din „propoziție”: pe unele
- * pagini meniul și textul n-au niciun punct între ele.
+ * Regula termenului, din propoziția despre propuneri: o dată anume („până la data de 12.11.2026”), o perioadă („18.12.2026 –
+ * 27.12.2026”), „în termen de 10 zile calendaristice/lucrătoare” sau „cea de a 10-a zi de la data introducerii pe site”.
+ * Textul regulii începe la cuvântul-cheie dinaintea datei sau a numărului de zile (vezi ruleStart), nu la primul din
+ * „propoziție”: pe unele pagini meniul și textul n-au niciun punct între ele.
  */
 export function deadlineRule(text) {
   const sentences = text.replace(/\s+/g, ' ').split(/(?<=[.;])\s+/);
   for (const s of sentences) {
-    for (const m of s.matchAll(DATE)) {
-      const start = ruleStart(s, m.index);
-      if (start !== -1 && isoDate(m[1])) return { date: isoDate(m[1]), text: s.slice(start).trim().slice(0, 300) };
+    for (const re of [DATE, PERIOD]) {
+      for (const m of s.matchAll(re)) {
+        const start = ruleStart(s, m.index);
+        if (start !== -1 && isoDate(m[1])) return { date: isoDate(m[1]), text: s.slice(start).trim().slice(0, 300) };
+      }
     }
     for (const re of DAYS) {
       for (const m of s.matchAll(re)) {

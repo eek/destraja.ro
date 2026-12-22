@@ -7,6 +7,10 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 // scripts/trimiteri/sync-acte.mjs. Nu e `.cache/acte`: acolo stau fișierele de lansare ale serverului actelor.
 export const ACTE_DIR = process.env.TRIMITERI_ACTE_DIR || path.join(ROOT, '.cache/acte-arhiva');
 export const DATA_DIR = path.join(ROOT, 'data');
+/** Arhiva mică din teste: articole tăiate din documentele reale (scripts/trimiteri/fixtures/build.mjs). */
+export const TEST_ACTE_DIR = path.join(ROOT, 'scripts/trimiteri/fixtures/acte');
+/** Câteva proiecte reale, cu formă ca în data/ (citari, texts, cdep, senat-bills). */
+export const TEST_DATA_DIR = path.join(ROOT, 'scripts/trimiteri/fixtures/data');
 
 /** Există o generație folosibilă (`current/` sau `gen-<n>/` cu meta.sqlite) și shard-urile de blob-uri? */
 export function hasActeArchive(dir = ACTE_DIR) {

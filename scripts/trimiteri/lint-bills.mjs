@@ -17,7 +17,7 @@ import { register } from 'node:module';
 import { openStore } from './store.mjs';
 import { aknRef } from './akn.mjs';
 import { parseDocument, checkUnitPath } from './doc.mjs';
-import { buildActIndex, extractReferences, findActMentions } from './resolver.mjs';
+import { buildActIndex, extractReferences, findActMentions, isInsideActTitle } from './resolver.mjs';
 import { createRedirectFinder, createBlameTracer } from './redirect.mjs';
 import {
   ACTE_DIR as DEFAULT_ACTE_DIR,
@@ -52,7 +52,8 @@ export function loadBillMetadata(dataDir = DEFAULT_DATA_DIR) {
         title: b.officialTitle ?? b.title ?? b.id,
         chamber: 'senat',
         stage,
-        registered: null,
+        // Prima linie din fișa Senatului: „10-12-2026 Înregistrat la Senat pentru dezbatere cu nr.b692”.
+        registered: b.timeline?.[0]?.date?.replace(/^(\d{2})-(\d{2})-(\d{4})$/, '$3-$2-$1') ?? null,
         pending,
         url: `${BASE_URL}/legi/${b.slug}`,
         sourceUrl: b.sheetUrl ?? null,
@@ -187,7 +188,10 @@ export function extractInsertedUnitIds(header, anchorIds = []) {
   const mIntro =
     /(?:(?<![\p{L}\p{N}_])se\s+introduc(?:e)?(?![\p{L}\p{N}_])|(?<![\p{L}\p{N}_])se\s+completeaz[ăa](?![\p{L}\p{N}_])[\s\S]{0,100}?\bcu\s+(?=(?:un\s+nou|o\s+nou[ăa]|(?:dou[ăa]|trei|patru|cinci|\d+)\s+noi)\s+(?:articol|alineat|liter|punct|capitol|sec[țţ]iun)))([\s\S]+?)(?:,?\s*(?:cu\s+urm[ăa]torul\s+(?:cuprins|con[țţ]inut)|av[âa]nd\s+urm[ăa]torul\s+(?:cuprins|con[țţ]inut)|care\s+va\s+avea\s+urm[ăa]torul)\s*:?|$)/iu.exec(h);
   if (!mIntro) return [];
-  const clause = mIntro[1].trim();
+  // „se completează cu un nou articol, după articolul 13” (Pl-x 576/2025): 13 e vecinul, nu numărul nou.
+  const clause = mIntro[1]
+    .replace(/dup[ăa]\s+(?:art|alin|lit|pct|punct)[^,]*?(?=,|\s+(?:un|o|dou[ăa]|trei|patru|cinci)\s|$)/giu, '')
+    .trim();
   const beforeIntro = h.slice(0, mIntro.index);
 
   // Prefix părinte (ex. `art-10` sau `art-15/alin-2`) din partea dinainte de „după ...”
@@ -228,8 +232,12 @@ export function extractInsertedUnitIds(header, anchorIds = []) {
     const mLitList = /(?<![\p{L}\p{N}])lit\.?\s*([a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\)(?:\s*(?:,|și|şi|-|–)\s*(?:lit\.?\s*)?[a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?\))*)/iu.exec(clause);
     if (mLitList) {
       const parent = [ctxArt, ctxAlin, ctxPct].filter(Boolean).join('/');
+      // „după litera t) se introduce o nouă literă, lit. t)” (Pl-x 324/2025, Pl-x 502/2026): în PDF scrie „lit. ț)”, dar
+      // textul recunoscut automat pierde virgula. Nimeni nu adaugă o literă după ea însăși.
+      const after = /dup[ăa]\s+lit(?:era|\.)?\s*([st])\)/iu.exec(beforeIntro)?.[1]?.toLowerCase();
       for (const m of mLitList[1].matchAll(/([a-z\u0103\u00e2\u00ee\u0219\u021b](?:\^\d+)?)\)/giu)) {
-        out.push(`${parent}/lit-${m[1].toLowerCase()}`);
+        const letter = m[1].toLowerCase();
+        out.push(`${parent}/lit-${letter === after ? { s: 'ș', t: 'ț' }[letter] : letter}`);
       }
       if (out.length) return [...new Set(out)];
     }
@@ -328,6 +336,26 @@ export function readBillFormText(slug, preferredForm = null, dataDir = DEFAULT_D
   return '';
 }
 
+/** Actele numite cu număr și an („nr.102/1992”, „nr.123 din 27 mai 2008”) → „102/1992”. */
+const actNumbers = (s) =>
+  new Set(
+    [...String(s ?? '').matchAll(/(?<!\d)(?<!\d\.)(\d{1,3}\.\d{3}|\d{1,4})(?:\s*\/\s*|\s+din\s+(?:\d{1,2}\s+\p{L}+\s+)?)((?:19|20)\d{2})(?!\d)/gu)].map(
+      (m) => `${m[1].replace('.', '')}/${m[2]}`,
+    ),
+  );
+
+/**
+ * Textul păstrat e al altui proiect? Titlul oficial numește legea schimbată, iar textul nu pomenește nicăieri niciuna dintre
+ * legile din titlu. La 18 proiecte din 2022, PDF-urile erau ale proiectului din 2021 cu același număr de la Senat: Pl-x
+ * 119/2022 (Legea nr. 102/1992, stema țării) avea textul PL-x 242/2021. Proiectul revine singur când îi vine textul.
+ */
+export function hasForeignText(title, formText) {
+  const named = actNumbers(title);
+  if (!named.size || !formText) return false;
+  const inText = actNumbers(formText);
+  return ![...named].some((n) => inText.has(n));
+}
+
 /** Rulează linterul de proiecte de lege pe `data/citari/` și `data/texts/` împotriva `gen-40`. */
 export function runBillLint({
   acteDir = DEFAULT_ACTE_DIR,
@@ -392,6 +420,7 @@ export function runBillLint({
       skipped_stale_republication_target: 0,
       skipped_historical_ref: 0,
       skipped_suspect_abrogat: 0,
+      skipped_foreign_text: [],
       findings_by_check: {},
     };
 
@@ -434,6 +463,11 @@ export function runBillLint({
       const formOrder = ['camera', 'senat', 'initiator'];
       const pickedForm = formOrder.find((k) => own[k] && Object.keys(own[k]).length) ?? Object.keys(own)[0];
       if (!pickedForm) continue;
+      const billFormText = readBillFormText(slug, pickedForm, dataDir);
+      if (hasForeignText(bm.title, billFormText)) {
+        stats.skipped_foreign_text.push(slug);
+        continue;
+      }
 
       stats.pending_bills_linted++;
       stats.by_chamber[bm.chamber] = (stats.by_chamber[bm.chamber] ?? 0) + 1;
@@ -448,7 +482,6 @@ export function runBillLint({
 
       // Extragem anii de republicare din antetul proiectului (ex. „Legea nr. 35/1994, republicată în MO nr. 507 din 7 iulie 2008”)
       // pentru a nu emite fals pozitive când snapshot-ul gen-40 e anterior republicării.
-      const billFormText = readBillFormText(slug, pickedForm, dataDir);
       const billRepubYears = billFormText ? extractBillRepublicationYears(billFormText.slice(0, 8000), actIndex) : new Map();
 
       function isStaleRepublicationTarget(entry) {
@@ -564,8 +597,11 @@ export function runBillLint({
         }
         const uniqueTargetIds = [...new Set(targetRefIds)];
 
+        // „La anexa nr. 6 articolul 8” (Pl-x 160/2025): articolele unei anexe nu sunt cele din corpul legii.
+        const isAnnexScoped = /^(?:La|[ÎI]n)\s+anex[aă](?![\p{L}\p{N}])/iu.test(headerTargetText);
+
         // Check B3: Coliziune la inserare (`se introduce art. 12^1 / alin. (3^1) / lit. d^1)`)
-        if (op === 'introduce' && targetEntry && targetEff?.status !== 'abrogat') {
+        if (op === 'introduce' && !isAnnexScoped && targetEntry && targetEff?.status !== 'abrogat') {
           if (isStaleRepublicationTarget(targetEntry)) {
             stats.skipped_stale_republication_target++;
           } else {
@@ -597,6 +633,7 @@ export function runBillLint({
                     integrated: targetEntry.integrated,
                     valid_from: targetEntry.validFrom,
                     existing_text: chk.text?.slice(0, 320) ?? null,
+                    taken_on: blameTracer.traceUnitAdded(targetTextAct, insId),
                   },
                   quote: header.slice(0, 420),
                 });
@@ -619,14 +656,13 @@ export function runBillLint({
           }
           // Extragem unitățile vizate strict din `headerTargetText` (fără „Art. II -”, fără „În tot cuprinsul...”, fără anexe și fără ținta nouă de după „devine” / „se renumerotează ca”)
           const isWholeActPhraseReplace = /\b[îi]n\s+tot\s+cuprinsul\b/iu.test(headerTargetText);
-          const isAnnexScoped = /^(?:La|[ÎI]n)\s+anex[aă](?![\p{L}\p{N}])/iu.test(headerTargetText);
           const isActLevelHeader =
             isWholeActPhraseReplace ||
             isAnnexScoped ||
             /^(?:Legea|Ordonan[țţ]a|Hot[ăa]r[âa]rea|Codul)\b[^:]{0,220}se\s+(?:modific|completeaz)/iu.test(headerTargetText);
           const mRenCut = RENUMBER_CLAUSE_RE.exec(headerTargetText);
           const targetClause = mRenCut ? headerTargetText.slice(0, mRenCut.index) : headerTargetText;
-          const headerRefs = isActLevelHeader ? [] : findRefs(targetClause).flatMap((r) => refIds(r));
+          const headerRefs = isActLevelHeader ? [] : findRefs(targetClause).flatMap((r) => (isInsideActTitle(targetClause.slice(0, r.start)) ? [] : refIds(r)));
           // Ignorăm articolele romane dacă actul țintă are numerotare arabă (ex. `art. I` din proiect)
           const idsToCheck = [...new Set(headerRefs)].filter((uid) => {
             if (uid === 'art-unic' && targetEntry.parsed.mainUnits.length > 2) return false;
@@ -684,10 +720,6 @@ export function runBillLint({
           const { refs } = extractReferences(cleanedNew, actIndex, fakeSource, { allowBareInternal: false });
           for (const ref of refs) {
             if (ref.kind !== 'external' || ref.context !== 'active') continue;
-            // Sărim mențiunile incluse în titlul oficial al altui act („OUG nr. 163/2020 pentru completarea art. 159 din Legea nr. 263/2010” / „pentru abrogarea...”)
-            const beforeInSent = ref.sentence.slice(0, Math.max(0, ref.sentence.indexOf(ref.raw)));
-            if (/(?:pentru|privind)\s+(?:modificarea|completarea|abrogarea|aplicarea|aprobarea|respingerea)\s+(?:[șs]i\s+(?:completarea|modificarea)\s+)?(?:(?:art|alin|pct|lit|anex)[\w\s.,()^/-]{0,40}\s+(?:din|la)\s+)?$/iu.test(beforeInSent)) continue;
-            if (/abrogar(?:e|ea|ii)\s+(?:a\s+)?(?:art|leg|ordon|hot)/iu.test(ref.sentence)) continue;
             if (isHistoricalOrRetrospectiveRef(ref.sentence, cleanedNew)) {
               stats.skipped_historical_ref++;
               continue;
@@ -731,6 +763,7 @@ export function runBillLint({
               const rChk = checkUnitPath(rEntry.parsed, uid);
               if (rChk.status !== 'repealed') continue;
               const blame = blameTracer.traceUnitBreak(rEntry.textAct, uid, rChk);
+              if (redirectFinder.findUnitRedirect(rEntry.textAct, uid, blame.broken_by_id)) continue;
               const adopting = actIndex.adoptingActOf(rEntry.textAct);
               pushFinding(`B4_unit:${slug}:${rEntry.textAct.id}:${uid}`, {
                 check: 'bill_introduces_broken_ref',

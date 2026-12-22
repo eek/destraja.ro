@@ -20,6 +20,8 @@ import {
   parseAmendingHeader,
   extractInsertedUnitIds,
   RENUMBER_CLAUSE_RE,
+  hasForeignText,
+  readBillFormText,
 } from './lint-bills.mjs';
 
 import {
@@ -157,7 +159,7 @@ export function runBillConflicts({
       if (cit.approval) continue;
       const own = cit.own ?? {};
       const pickedForm = ['camera', 'senat', 'initiator'].find((k) => own[k] && Object.keys(own[k]).length) ?? Object.keys(own)[0];
-      if (!pickedForm) continue;
+      if (!pickedForm || hasForeignText(bm.title, readBillFormText(slug, pickedForm, dataDir))) continue;
 
       pendingBills++;
       const canon = groups.canonicalOf(slug);

@@ -17,7 +17,7 @@ export const citeOf = (act) => `${CITE[act.tipAct] ?? act.tipAct} nr. ${act.numa
 export const aliasesOf = (name) => (name && /^Cod(ul)?\s/i.test(name) ? [name.replace(/^Cod\s/i, 'Codul ')] : []);
 
 const NOTE_START = /^\(la \d{2}-\d{2}-\d{4},?/;
-const MARK = /^(?:\(\d+(?:\^\d+)?\)|[a-z](?:\^\d+)?\)|\d+(?:\^\d+)?\.)\s/;
+const MARK = /^(?:\(\d+(?:\^\d+)?\)|[a-zșțşţ](?:\^\d+)?\)|\d+(?:\^\d+)?\.)\s/;
 
 /**
  * Textul unui articol fără notele portalului: blocurile „(la 25-02-2026, … a fost modificat de …)”, „Notă …” cu

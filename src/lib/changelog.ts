@@ -66,6 +66,13 @@ export const CHANGELOG: ChangeDay[] = [
         shot: { id: '2026-12-22-cauta', alt: 'Căutarea după „L180/2026”: un singur rezultat, Pl-x 333/2026, cu marcajul „Numărul se potrivește”.' },
       },
       {
+        kind: 'corectat',
+        title: 'Proiectele depășite de o lege nouă nu mai apar ca greșite',
+        text: 'Un proiect scris corect rămâne în urmă când legea pe care o modifică se schimbă între timp. Pagina „Legi care trimit la articole care nu există” le arată acum separat: 69 de cazuri depășite de o lege nouă, nu greșeli ale autorilor. Am verificat din nou tot ce era publicat și am retras 11 cazuri; au rămas 241.',
+        link: { href: '/trimiteri', label: 'Cazurile verificate' },
+        shot: { id: '2026-12-22-trimiteri', alt: 'Secțiunea „Proiecte de corectat, aflate acum în Parlament”: explicația, câte cazuri sunt de fiecare fel, 69 depășite de o lege nouă, și primele proiecte, fiecare cu citatul din text.' },
+      },
+      {
         kind: 'nou',
         title: 'Ordonanțele din 1993 încoace, cu cele respinse de Parlament',
         text: 'Lista ordonanțelor de urgență are acum 4.189 de acte, cu titluri. La cele 372 respinse de Parlament scrie prin ce lege au fost respinse; până acum multe apăreau fără asta.',

@@ -8,7 +8,7 @@ import { buildActIndex } from './resolver.mjs';
 import { createRedirectFinder, createBlameTracer } from './redirect.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-import { ACTE_DIR } from './paths.mjs';
+import { TEST_ACTE_DIR as ACTE_DIR } from './paths.mjs';
 
 test('createRedirectFinder classifies top repealed acts with vs without redirect clauses', () => {
   const store = openStore(ACTE_DIR);
@@ -100,6 +100,51 @@ test('createBlameTracer traces act repeals and unit-level repeals with exact dat
     const b277 = tracer.traceActBreak(idx.bySlug.get('lege-277-2010'));
     assert.equal(b277.repeal_suspect, false);
     assert.ok(b277.effective_broken_on >= '2023-03-16');
+  } finally {
+    store.close();
+  }
+});
+
+test('clauzele de înlocuire, în toate formulările găsite, și pentru o singură prevedere abrogată', () => {
+  const store = openStore(ACTE_DIR);
+  try {
+    const idx = buildActIndex(store.meta);
+    const parsed = (id) => {
+      const d = store.latestDoc(id);
+      return d ? parseDocument(d.doc, store.units(d.doc)) : null;
+    };
+    const { findRedirect, findUnitRedirect } = createRedirectFinder(store, idx, parsed);
+    const act = (slug) => idx.bySlug.get(slug);
+    // Legea abrogată toată → legea și articolul cu clauza
+    for (const [old, now, unit] of [
+      ['lege-455-2001', 'lege-214-2024', 'art-35'], // „sunt interpretate ca făcând trimitere”
+      ['hg-780-2006', 'hg-907-2025', 'art-63'], // „se înlocuiește cu trimiterea”
+      ['lege-85-2006', 'oug-91-2013', 'art-345'],
+      ['og-79-2003', 'oug-66-2011', 'art-65'],
+      ['lege-105-1992', 'lege-76-2012', 'art-2'], // „la dispoziții abrogate prin prezenta lege”
+      ['og-130-2000', 'oug-34-2014', 'art-32'],
+    ]) {
+      const r = findRedirect(act(old));
+      assert.deepEqual([r?.act_slug, r?.unit_id], [now, unit], old);
+    }
+    // Doar o prevedere abrogată (sau o lege abrogată pe bucăți): clauza actului care a abrogat-o
+    assert.equal(findUnitRedirect(act('lege-211-2011'), 'art-2', act('oug-92-2021').id)?.unit_id, 'art-71');
+    assert.equal(findUnitRedirect(act('oug-40-1999'), 'art-14/alin-2/lit-a', act('lege-71-2011').id)?.act_slug, 'lege-71-2011');
+    assert.equal(findUnitRedirect(act('lege-10-1995'), 'art-17', act('cod-amenajarii-2026').id)?.act_slug, 'cod-amenajarii-2026');
+    // Legea nr. 312/2015 înlocuiește trimiterile numai la articolele pe care le numește, nu la toată OUG nr. 99/2006.
+    assert.equal(findUnitRedirect(act('oug-99-2006'), 'art-23', act('lege-312-2015').id) ?? null, null);
+  } finally {
+    store.close();
+  }
+});
+
+test('ziua în care un număr a fost ocupat (Legea nr. 69/2000, art. 88 lit. q)', () => {
+  const store = openStore(ACTE_DIR);
+  try {
+    const idx = buildActIndex(store.meta);
+    const { traceUnitAdded } = createBlameTracer(store, idx);
+    assert.equal(traceUnitAdded(idx.bySlug.get('lege-69-2000'), 'art-88/lit-q'), '2026-01-15');
+    assert.equal(traceUnitAdded(idx.bySlug.get('lege-69-2000'), 'art-88/lit-a'), null, 'era acolo de la prima formă');
   } finally {
     store.close();
   }

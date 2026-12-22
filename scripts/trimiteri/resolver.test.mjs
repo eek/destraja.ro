@@ -6,7 +6,7 @@ import { openStore } from './store.mjs';
 import { buildActIndex, findActMentions, extractReferences } from './resolver.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-import { ACTE_DIR } from './paths.mjs';
+import { TEST_ACTE_DIR as ACTE_DIR } from './paths.mjs';
 
 test('buildActIndex resolves numbers (including thousands dots), detects ambiguity, and links code wrappers', () => {
   const store = openStore(ACTE_DIR);
@@ -208,6 +208,38 @@ test('extractReferences handles external, internal, same-act backref, no-guessin
       src,
     );
     assert.equal(e21.refs[0].context, 'historical_ack');
+  } finally {
+    store.close();
+  }
+});
+
+test('trimiterile care doar citează (titluri de legi, notele portalului, ce a fost) nu sunt trimiteri rupte', () => {
+  const store = openStore(ACTE_DIR);
+  try {
+    const idx = buildActIndex(store.meta);
+    const src = idx.bySlug.get('lege-95-2006');
+    const contexts = (t) => extractReferences(t, idx, src).refs.map((r) => r.context);
+    const contextOf = (t, raw) => extractReferences(t, idx, src).refs.find((r) => r.raw.startsWith(raw)).context;
+    // Legea nr. 296/2023 era acuzată pentru titlul OUG nr. 41/2022, care pomenește art. XXVIII din OUG nr. 130/2021.
+    assert.equal(
+      contextOf(
+        'Prevederile Ordonanței de urgență a Guvernului nr. 41/2022 pentru instituirea Sistemului național RO e-Transport și abrogarea art. XXVIII din Ordonanța de urgență a Guvernului nr. 130/2021 se aplică în mod corespunzător.',
+        'art. XXVIII',
+      ),
+      'title_mention',
+    );
+    assert.equal(
+      contextOf('Ordonanța de urgență nr. 80/2016 pentru prorogarea termenului prevăzut la art. 47 din Legea nr. 227/2015 se aplică.', 'art. 47'),
+      'title_mention',
+    );
+    // O trimitere adevărată de lângă un titlu rămâne trimitere.
+    assert.equal(contexts('Sumele se plătesc potrivit art. 47 din Legea nr. 227/2015 privind Codul fiscal.')[0], 'active');
+    // Texte despre trecut
+    for (const t of [
+      'Pentru fiecare an util realizat până la data intrării în vigoare a Legii nr. 80/1992 se acordă puncte.',
+      'Dispozițiile art. 28 și art. 29 intră în vigoare la data aderării României la Uniunea Europeană.',
+      '(1) Art. 175 și art. 179 din Legea nr. 227/2015, așa cum au fost modificate și completate prin prezenta ordonanță de urgență, se aplică.',
+    ]) assert.ok(contexts(t).length && contexts(t).every((c) => c === 'historical_ack'), t);
   } finally {
     store.close();
   }

@@ -33,7 +33,7 @@ const CLOSING_SIGNATURE =
 // Notă: textul legislativ scrie „Monitorul Oficial”; doar notele redacționale ale portalului scriu „MONITORUL OFICIAL” cu majuscule.
 const OLD_NOTE_DASH = /^-{4,}\s*$/;
 const OLD_AMEND_NOTE =
-  /(?:\b(?:a|au)\s+fost\s+(?:modificat|completat|introdus|reintrodus|abrogat|înlocuit|eliminat|rectificat|suspendat|prorogat|renumerotat)[ăaei]?\s+(?:[îi]n\s+aceast[ăa]\s+form[ăa]\s+)?(?:de|prin)\b|\ba\s+revenit\s+la\s+forma\s+ini[țţ]ial[ăa]\s+prin\b|\bdevine\s+(?:Sec[țţ]iunea|Capitolul|Titlul|Articolul|Alineatul|Punctul|Litera)\b).*MONITORUL\s+OFICIAL/u;
+  /(?:\b(?:a|au)\s+fost\s+(?:modificat|completat|introdus|reintrodus|abrogat|înlocuit|eliminat|rectificat|suspendat|prorogat|renumerotat)[ăaei]?\s+(?:[îi]n\s+aceast[ăa]\s+form[ăa]\s+)?(?:de|prin|ca\s+urmare\s+a)\b|\ba\s+revenit\s+la\s+forma\s+ini[țţ]ial[ăa]\s+prin\b|\bdevine\s+(?:Sec[țţ]iunea|Capitolul|Titlul|Articolul|Alineatul|Punctul|Litera)\b).*MONITORUL\s+OFICIAL/u;
 
 // Antet de articol pe un rând propriu: „Articolul 54”, „Articolul 1.270”, „Articolul 12^1”, „Articolul I”, „Articolul unic”,
 // inclusiv „Art. 3. - Text...” și (în texte publicate pe un singur rând) „Articolul 3 Definiții În sensul...”.
@@ -76,6 +76,19 @@ const parseSup = (s) => {
   const m = /\^(\d+)/.exec(supNorm(s));
   return m ? Number(m[1]) : 0;
 };
+
+// Rangul unui marcaj în enumerarea lui: n = numărul sau litera, sup = indicele („f^8” → f, 8). ă, â, î, ș, ț stau imediat
+// după litera lor de bază, ca în enumerările din legi („s), ș), t), ț), u)”).
+const LETTER_BASE = { ă: ['a', 0.3], â: ['a', 0.6], î: ['i', 0.5], ș: ['s', 0.5], ț: ['t', 0.5] };
+const NO_MARK = { n: 0, sup: 0 };
+const markRank = (mark) => {
+  if (/^\d/.test(mark)) return { n: Number(mark.split('^')[0]), sup: parseSup(mark) };
+  const [base, plus] = LETTER_BASE[mark[0]] ?? [mark[0], 0];
+  return { n: base.charCodeAt(0) + plus, sup: parseSup(mark) };
+};
+/** `m` vine după `start`: același număr cu indice mai mare („f^4)” → „f^5)”) sau unul dintre următoarele `step` numere. */
+const comesAfter = (m, start, step) =>
+  start.n > 0 && (m.n === start.n ? m.sup > start.sup : m.n > start.n && m.n <= start.n + step);
 
 /** Curăță spațiile/punctele de suspensie puse de portal la începutul sau sfârșitul unui rând. */
 function normalizeLine(raw) {
@@ -350,7 +363,7 @@ export function lookupSubPath(parsedArt, path) {
       if (i > idx && cur.every((n) => n !== root && isRepealedText(flattenNode(n).join('\n'), false))) {
         return { status: 'repealed', text: flattenNode(cur[0]).join('\n'), parentRepealed: true };
       }
-      return { status: 'missing' };
+      return { status: parsedArt.noteMarks?.has(seg) ? 'ambiguous' : 'missing' };
     }
     if (found.length > 1 && i === path.length - 1) {
       if (found.every((n) => isRepealedText(flattenNode(n).join('\n'), false))) {
@@ -481,9 +494,9 @@ export function parseDocument(doc, docUnits) {
   let lastMainSup = 0;
   let lastMainRoman = 0;
   let lastMainRomanSup = 0;
-  let lastAlinNum = 0;
-  let lastLitCode = 0;
-  let lastPctNum = 0;
+  let lastAlin = NO_MARK;
+  let lastLit = NO_MARK;
+  let lastPct = NO_MARK;
   let prevNonEmptyLine = '';
 
   let inAmend = false;
@@ -492,9 +505,7 @@ export function parseDocument(doc, docUnits) {
   let notaQuoting = false;
   let notaQuotedArt = false;
   let notaIsCourtDecision = false;
-  let notaStartAlin = 0;
-  let notaStartLit = 0;
-  let notaStartPct = 0;
+  let notaStart = { alin: NO_MARK, lit: NO_MARK, pct: NO_MARK };
   let notaLastQuotedAlin = 0;
   let notaLastQuotedLit = 0;
   let notaLastQuotedPct = 0;
@@ -521,6 +532,10 @@ export function parseDocument(doc, docUnits) {
     if (curUnit) curUnit.notes.push(parsed);
     else if (curAnnex) curAnnex.notes.push(parsed);
   };
+
+  // Marcajele sărite ca text citat într-o notă: dacă o prevedere „lipsește” din articol, dar marcajul ei e aici, nu putem
+  // spune că nu există (lookupSubPath întoarce 'ambiguous').
+  const noteMark = (id) => curUnit?.noteMarks.add(id);
 
   function flushAmend() {
     if (!amendBuf.length) return;
@@ -572,9 +587,7 @@ export function parseDocument(doc, docUnits) {
     quotedAmendInRoman = false;
     if (!ah.roman) advanceArabic(ah);
     else advanceRoman(ah);
-    lastAlinNum = 0;
-    lastLitCode = 0;
-    lastPctNum = 0;
+    lastAlin = lastLit = lastPct = NO_MARK;
     const u = {
       id: ah.id,
       label: rawLabel,
@@ -584,6 +597,7 @@ export function parseDocument(doc, docUnits) {
       sup: ah.sup,
       lines: ah.inlineText ? [ah.inlineText] : [],
       notes: [],
+      noteMarks: new Set(),
       sourceItemId: itemId,
       section: 'body',
     };
@@ -607,15 +621,11 @@ export function parseDocument(doc, docUnits) {
     annexes.push(ax);
     curAnnex = ax;
     curUnit = null;
-    lastAlinNum = 0;
-    lastLitCode = 0;
-    lastPctNum = 0;
+    lastAlin = lastLit = lastPct = NO_MARK;
   }
 
   function startAnnexArticle(ah, rawLabel, itemId) {
-    lastAlinNum = 0;
-    lastLitCode = 0;
-    lastPctNum = 0;
+    lastAlin = lastLit = lastPct = NO_MARK;
     const u = {
       id: `${curAnnex.id}/${ah.id}`,
       localId: ah.id,
@@ -626,6 +636,7 @@ export function parseDocument(doc, docUnits) {
       sup: ah.sup,
       lines: ah.inlineText ? [ah.inlineText] : [],
       notes: [],
+      noteMarks: new Set(),
       sourceItemId: itemId,
       section: 'annex',
       annexId: curAnnex.id,
@@ -698,6 +709,9 @@ export function parseDocument(doc, docUnits) {
           mode === 'body' &&
           ahTop &&
           ((ahTop.id === 'art-unic' && (lastMainArabic >= 1 || lastMainRoman >= 1)) ||
+            // „Reproducem mai jos prevederile art. I-VII din OUG nr. 87/2025” (OUG nr. 95/2021 art. 7): un articol roman
+            // dintr-o notă, într-un act numerotat cu cifre arabe, nu e al actului.
+            (notaQuoting && prefersArabic && ahTop.roman) ||
             (notaQuoting &&
               /:\s*$/.test(prevNonEmptyLine) &&
               !(lastMainArabic > 0 && isStrictlyAheadArabic(ahTop)) &&
@@ -718,9 +732,7 @@ export function parseDocument(doc, docUnits) {
     if (NOTA_HEAD.test(line)) {
       resetNota();
       inNota = true;
-      notaStartAlin = lastAlinNum;
-      notaStartLit = lastLitCode;
-      notaStartPct = lastPctNum;
+      notaStart = { alin: lastAlin, lit: lastLit, pct: lastPct };
       notaLines = 0;
       notaItemId = ev.itemId;
       continue;
@@ -788,56 +800,52 @@ export function parseDocument(doc, docUnits) {
             const mLit = !mAl ? LIT_LINE.exec(line) : null;
             const mPct = !mAl && !mLit ? PCT_LINE.exec(line) : null;
             if (mAl) {
-              const alNum = Number(mAl[1].split('^')[0]);
-              const alSup = parseSup(mAl[1]);
-              const resumesSup = notaStartAlin > 0 && alNum === notaStartAlin && alSup > 0;
-              const resumesAfterCycle = notaStartAlin > 0 && alNum === notaStartAlin + 1 && alSup === 0 && notaLastQuotedAlin >= alNum;
+              const al = markRank(mAl[1]);
+              const host = notaStart.alin;
+              const resumesSup = host.n > 0 && al.n === host.n && al.sup > host.sup;
+              const isNext = host.n > 0 && al.n === host.n + 1 && al.sup === 0;
+              const resumesAfterCycle = isNext && notaLastQuotedAlin >= al.n;
               const resumesAfterGap =
-                notaStartAlin > 0 &&
-                alNum === notaStartAlin + 1 &&
-                alSup === 0 &&
-                ((notaLastQuotedAlin > 0 && alNum > notaLastQuotedAlin + 1) ||
-                  (notaLastQuotedAlin === 0 && notaQuotedBodyLines > 0 && alNum >= 2));
+                isNext &&
+                ((notaLastQuotedAlin > 0 && al.n > notaLastQuotedAlin + 1) ||
+                  (notaLastQuotedAlin === 0 && notaQuotedBodyLines > 0 && al.n >= 2));
               if (resumesSup || resumesAfterCycle || resumesAfterGap) {
                 resetNota();
               } else {
-                if (alNum > notaLastQuotedAlin) notaLastQuotedAlin = alNum;
+                noteMark(`alin-${idPart(mAl[1])}`);
+                if (al.n > notaLastQuotedAlin) notaLastQuotedAlin = al.n;
                 notaLastQuotedLit = 0;
                 notaLastQuotedPct = 0;
                 notaQuotedBodyLines++;
                 continue;
               }
             } else if (mLit) {
-              const litCode = mLit[1].charCodeAt(0);
-              const litSup = parseSup(mLit[1]);
-              const resumesLitSup = notaStartLit > 0 && litCode === notaStartLit && litSup > 0 && notaLastQuotedLit < litCode;
-              const resumesLitSeq =
-                notaStartLit > 0 &&
-                litSup === 0 &&
-                litCode > notaStartLit &&
-                litCode <= notaStartLit + 2 &&
-                (notaLastQuotedLit >= litCode || litCode > notaLastQuotedLit + 1);
-              if (resumesLitSup || resumesLitSeq) {
+              const li = markRank(mLit[1]);
+              const resumesLit =
+                comesAfter(li, notaStart.lit, 2) &&
+                (li.n === notaStart.lit.n
+                  ? notaLastQuotedLit < li.n
+                  : li.sup === 0 && (notaLastQuotedLit >= li.n || li.n > notaLastQuotedLit + 1));
+              if (resumesLit) {
                 resetNota();
               } else {
-                if (litCode > notaLastQuotedLit) notaLastQuotedLit = litCode;
+                noteMark(`lit-${mLit[1]}`);
+                if (li.n > notaLastQuotedLit) notaLastQuotedLit = li.n;
                 notaQuotedBodyLines++;
                 continue;
               }
             } else if (mPct) {
-              const pctNum = Number(mPct[1].split('^')[0]);
-              const pctSup = parseSup(mPct[1]);
-              const resumesPctSup = notaStartPct > 0 && pctNum === notaStartPct && pctSup > 0 && notaLastQuotedPct < pctNum;
-              const resumesPctSeq =
-                notaStartPct > 0 &&
-                pctSup === 0 &&
-                pctNum > notaStartPct &&
-                pctNum <= notaStartPct + 2 &&
-                (notaLastQuotedPct >= pctNum || pctNum > notaLastQuotedPct + 1);
-              if (resumesPctSup || resumesPctSeq) {
+              const pc = markRank(mPct[1]);
+              const resumesPct =
+                comesAfter(pc, notaStart.pct, 2) &&
+                (pc.n === notaStart.pct.n
+                  ? notaLastQuotedPct < pc.n
+                  : pc.sup === 0 && (notaLastQuotedPct >= pc.n || pc.n > notaLastQuotedPct + 1));
+              if (resumesPct) {
                 resetNota();
               } else {
-                if (pctNum > notaLastQuotedPct) notaLastQuotedPct = pctNum;
+                noteMark(`pct-${idPart(mPct[1])}`);
+                if (pc.n > notaLastQuotedPct) notaLastQuotedPct = pc.n;
                 notaQuotedBodyLines++;
                 continue;
               }
@@ -849,36 +857,17 @@ export function parseDocument(doc, docUnits) {
             const mLit = !mAl ? LIT_LINE.exec(line) : null;
             const mPct = !mAl && !mLit ? PCT_LINE.exec(line) : null;
 
-            if (mAl) {
-              const alNum = Number(mAl[1].split('^')[0]);
-              const alSup = parseSup(mAl[1]);
-              if (
-                !notaQuoting ||
-                notaIsCourtDecision ||
-                (notaStartAlin > 0 && ((alNum > notaStartAlin && alNum <= notaStartAlin + 2) || (alNum === notaStartAlin && alSup > 0)))
-              ) {
+            const mark = mAl ?? mLit ?? mPct;
+            if (mark) {
+              // Nota se termină când articolul gazdă își reia numerotarea, inclusiv cu un indice („f^4)”, Notă, „f^5)” în
+              // Codul fiscal art. 153: fără indici, lit. f^5) și f^8) dispăreau din articol).
+              const [host, step] = mAl ? [notaStart.alin, 2] : mLit ? [notaStart.lit, 2] : [notaStart.pct, 3];
+              if (!notaQuoting || notaIsCourtDecision || comesAfter(markRank(mark[1]), host, step)) {
                 inNota = false;
                 notaQuoting = false;
                 notaIsCourtDecision = false;
               } else {
-                continue;
-              }
-            } else if (mLit) {
-              const litCode = mLit[1].charCodeAt(0);
-              if (!notaQuoting || notaIsCourtDecision || (notaStartLit > 0 && litCode > notaStartLit && litCode <= notaStartLit + 2)) {
-                inNota = false;
-                notaQuoting = false;
-                notaIsCourtDecision = false;
-              } else {
-                continue;
-              }
-            } else if (mPct) {
-              const pctNum = Number(mPct[1].split('^')[0]);
-              if (!notaQuoting || notaIsCourtDecision || (notaStartPct > 0 && pctNum > notaStartPct && pctNum <= notaStartPct + 3)) {
-                inNota = false;
-                notaQuoting = false;
-                notaIsCourtDecision = false;
-              } else {
+                noteMark(`${mAl ? 'alin' : mLit ? 'lit' : 'pct'}-${mark[1]}`);
                 continue;
               }
             } else {
@@ -1014,24 +1003,25 @@ export function parseDocument(doc, docUnits) {
         const mAl = ALIN_LINE.exec(line);
         const mLit = !mAl ? LIT_LINE.exec(line) : null;
         const mPct = !mAl && !mLit ? PCT_LINE.exec(line) : null;
+        const FIRST = { n: 1, sup: 0 };
         if (mAl) {
-          lastAlinNum = Number(mAl[1].split('^')[0]);
-          lastLitCode = 0;
-          lastPctNum = /(?:^|:\s*)1(?:\^\d+)?\.\s+/.test(line) ? 1 : 0;
+          lastAlin = markRank(mAl[1]);
+          lastLit = NO_MARK;
+          lastPct = /(?:^|:\s*)1(?:\^\d+)?\.\s+/.test(line) ? FIRST : NO_MARK;
         } else if (mLit) {
-          lastLitCode = mLit[1].charCodeAt(0);
-          if (/(?:^|:\s*)1(?:\^\d+)?\.\s+/.test(line)) lastPctNum = 1;
+          lastLit = markRank(mLit[1]);
+          if (/(?:^|:\s*)1(?:\^\d+)?\.\s+/.test(line)) lastPct = FIRST;
         } else if (mPct) {
-          lastPctNum = Number(mPct[1].split('^')[0]);
+          lastPct = markRank(mPct[1]);
         } else if (/:\s*1(?:\^\d+)?\.\s+/.test(line)) {
-          lastPctNum = 1;
+          lastPct = FIRST;
         }
       }
       curUnit.lines.push(line);
     } else if (mode === 'annex' && curAnnex) {
       if (curUnit) {
         const mAl = ALIN_LINE.exec(line);
-        if (mAl) lastAlinNum = Number(mAl[1].split('^')[0]);
+        if (mAl) lastAlin = markRank(mAl[1]);
         curUnit.lines.push(line);
       } else {
         curAnnex.lines.push(line);
@@ -1046,7 +1036,7 @@ export function parseDocument(doc, docUnits) {
   const mainById = new Map();
   const mainAllById = new Map();
   for (const u of mainUnits) {
-    u.parsed = parseArticleBody(u.lines);
+    u.parsed = { ...parseArticleBody(u.lines), noteMarks: u.noteMarks };
     if (!mainById.has(u.id)) mainById.set(u.id, u);
     if (!mainAllById.has(u.id)) mainAllById.set(u.id, []);
     mainAllById.get(u.id).push(u);
@@ -1059,7 +1049,7 @@ export function parseDocument(doc, docUnits) {
     ax.repealed = ax.units.length === 0 && isRepealedText(ax.text, true);
     ax.unitsById = new Map();
     for (const u of ax.units) {
-      u.parsed = parseArticleBody(u.lines);
+      u.parsed = { ...parseArticleBody(u.lines), noteMarks: u.noteMarks };
       if (!ax.unitsById.has(u.localId)) ax.unitsById.set(u.localId, u);
     }
     if (!annexById.has(ax.id)) annexById.set(ax.id, ax);

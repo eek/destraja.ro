@@ -1,8 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import { register } from 'node:module';
 import { billKey, dayRo, findMentions, unitIdOf, unitLabel } from './text-refs.mjs';
-import { ACTE_DIR } from './paths.mjs';
+import { TEST_ACTE_DIR as ACTE_DIR } from './paths.mjs';
+
+register('../lib/ts-resolve.mjs', import.meta.url);
+const { findRefs, refIds } = await import('../../src/lib/citari.ts');
+const { anchorFor, extract } = await import('../../src/lib/citari-text.ts');
+const { billHeadline, formatUnitId } = await import('../../src/lib/trimiteri-shared.ts');
 
 const pick = (text) => findMentions(text).map((m) => [text.slice(m.s, m.e), m.type, m.unit ?? m.name ?? m.num ?? m.id]);
 
@@ -50,9 +55,8 @@ test('proiectele pomenite în text', () => {
   assert.deepEqual(pick('Pl-x 141/2026 și B641/2026 schimbă același text.').map((g) => g[2]), ['plx141/2026', 'b641/2026']);
 });
 
-// Pe arhiva actelor (doar unde există): fișele din exemplul pe care l-a cerut cititorul.
-const hasArchive = fs.existsSync(ACTE_DIR);
-test('fișele pentru Codul silvic: textul vechi și prevederea care l-a abrogat', { skip: !hasArchive && 'fără arhiva actelor' }, async () => {
+// Pe arhiva din teste: fișele din exemplul pe care l-a cerut cititorul.
+test('fișele pentru Codul silvic: textul vechi și prevederea care l-a abrogat', async () => {
   const { openStore } = await import('./store.mjs');
   const { createTextRefs } = await import('./text-refs.mjs');
   const store = openStore(ACTE_DIR);
@@ -73,4 +77,23 @@ test('fișele pentru Codul silvic: textul vechi și prevederea care l-a abrogat'
   } finally {
     store.close();
   }
+});
+
+test('literele ș) și ț) rămân ele însele: în text, în listă, în adresă și pe etichetă', () => {
+  assert.deepEqual(findRefs('art. 11 alin. (1) lit. ț)').map(refIds), [['art-11/alin-1/lit-ț']]);
+  assert.deepEqual(findRefs('art. 11 lit. s)-ț)').map(refIds), [['art-11/lit-s', 'art-11/lit-t', 'art-11/lit-ț']]);
+  assert.deepEqual(findRefs('art. 11 lit. ş) și ţ)').map(refIds), [['art-11/lit-ș', 'art-11/lit-ț']]);
+  const text = '(2) Se pedepsește:\ns) unu;\nș) doi;\nt) trei;\nț) patru;';
+  assert.equal(extract({ text }, ['alin-2', 'lit-ț']).text, 'ț) patru;');
+  assert.equal(extract({ text }, ['alin-2', 'lit-t']).text, 't) trei;');
+  // Serverul actelor n-are ancoră pentru literele cu diacritice: legătura duce la alineat, nu la altă literă.
+  assert.equal(anchorFor('art-11/alin-1/lit-ț', true), '#art-11/alin-1');
+  assert.equal(formatUnitId('art-153/alin-1/lit-f^8'), 'art. 153 alin. (1) lit. f⁸)');
+});
+
+test('un proiect depășit de o lege nouă nu e scris ca greșeală', () => {
+  const row = { ch: 'bill_introduces_broken_ref', tc: 'Legea nr. 263/2010', tu: null };
+  assert.match(billHeadline(row), /care nu mai e în vigoare\.$/);
+  assert.match(billHeadline({ ...row, dp: '2023-12-04' }), /legea s-a schimbat după ce proiectul a fost depus\.$/);
+  assert.match(billHeadline({ ch: 'bill_insert_collision', tc: 'Legea nr. 69/2000', tu: 'art-88/lit-q', dp: '2026-01-15' }), /folosit între timp de o lege nouă/);
 });

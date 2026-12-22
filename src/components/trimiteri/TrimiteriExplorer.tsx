@@ -14,6 +14,7 @@ import { BillFindingCard, BrokenFindingCard, ConflictCard, SelfReferenceCard } f
 import {
   BILL_CHECK_LABEL,
   BROKEN_CHECK_LABEL,
+  OVERTAKEN_LABEL,
   type BillCheckKey,
   type BrokenCheckKey,
   type VerifiedBillRow,
@@ -68,7 +69,7 @@ export default function TrimiteriExplorer({
   const [brokenClass, setBrokenClass] = useState<'b' | 'r' | 'all'>('b');
   const [onlyAfterBreak, setOnlyAfterBreak] = useState(false);
 
-  const [billCheck, setBillCheck] = useState<'all' | BillCheckKey>('all');
+  const [billCheck, setBillCheck] = useState<'all' | 'overtaken' | BillCheckKey>('all');
   const [billChamber, setBillChamber] = useState<'all' | 'camera' | 'senat'>('all');
 
   const [page, setPage] = useState(1);
@@ -120,7 +121,8 @@ export default function TrimiteriExplorer({
 
   const filteredBills = useMemo(() => {
     return verifiedBills.filter((r) => {
-      if (billCheck !== 'all' && r.ch !== billCheck) return false;
+      // Un proiect depășit de o lege nouă nu e o greșeală de tipul lui: are filtrul lui.
+      if (billCheck !== 'all' && (r.dp ? 'overtaken' : r.ch) !== billCheck) return false;
       if (billChamber !== 'all' && r.cm !== billChamber) return false;
       if (qNorm) {
         const hay = norm(`${r.bi} ${r.bt} ${r.tc} ${r.tu} ${r.st} ${r.bb} ${r.q} ${r.vn} ${r.pdf}`);
@@ -390,6 +392,7 @@ export default function TrimiteriExplorer({
                     'bill_targets_missing_unit',
                     'bill_introduces_broken_ref',
                     'bill_amends_repealed_act',
+                    'overtaken',
                   ] as const
                 ).map((k) => (
                   <button
@@ -401,7 +404,7 @@ export default function TrimiteriExplorer({
                     }}
                     className={pillCls(billCheck === k)}
                   >
-                    {k === 'all' ? 'Toate erorile' : BILL_CHECK_LABEL[k]}
+                    {k === 'all' ? 'Toate cazurile' : k === 'overtaken' ? OVERTAKEN_LABEL : BILL_CHECK_LABEL[k]}
                   </button>
                 ))}
                 <span aria-hidden className="mx-1 h-4 w-px bg-line" />

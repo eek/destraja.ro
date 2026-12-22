@@ -18,20 +18,25 @@ export async function getTrimiteriData(): Promise<TrimiteriData | null> {
 }
 
 export interface BillTrimiteriNotices {
+  /** Greșeli: legea era deja așa când proiectul a fost depus. */
   findings: VerifiedBillRow[];
+  /** Proiectul era corect la depunere; o lege de după a schimbat textul la care se referă. */
+  overtaken: VerifiedBillRow[];
   conflicts: VerifiedConflictRow[];
 }
 
 /**
- * Întoarce exclusiv erorile și conflictele VERIFICATE PE PDF pentru pagina unui proiect (`/camera/<slug>` sau `/legi/<slug>`).
+ * Întoarce exclusiv greșelile, depășirile și conflictele VERIFICATE PE PDF pentru pagina unui proiect (`/camera/<slug>` sau `/legi/<slug>`).
  * Nu expune niciodată semnalări neverificate individual.
  */
 export async function getVerifiedBillNotices(pagePath: string): Promise<BillTrimiteriNotices | null> {
   const data = await getTrimiteriData();
   if (!data) return null;
   // După pagină, nu după slug: un proiect al Camerei cu pereche la Senat apare pe pagina Senatului (bp / bill_path).
-  const findings = (data.verified_rows?.bills ?? []).filter((r) => r.bp === pagePath);
+  const rows = (data.verified_rows?.bills ?? []).filter((r) => r.bp === pagePath);
+  const findings = rows.filter((r) => !r.dp);
+  const overtaken = rows.filter((r) => r.dp);
   const conflicts = (data.verified_rows?.conflicts ?? []).filter((c) => c.bills.some((b) => b.bill_path === pagePath));
-  if (!findings.length && !conflicts.length) return null;
-  return { findings, conflicts };
+  if (!rows.length && !conflicts.length) return null;
+  return { findings, overtaken, conflicts };
 }

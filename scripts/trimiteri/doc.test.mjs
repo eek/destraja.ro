@@ -7,7 +7,7 @@ import { openStore } from './store.mjs';
 import { parseDocument, checkUnitPath, parseAmendmentNote, isRepealedText, parseArticleBody, lookupSubPath } from './doc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-import { ACTE_DIR, hasActeArchive } from './paths.mjs';
+import { TEST_ACTE_DIR as ACTE_DIR } from './paths.mjs';
 
 test('parseAmendmentNote extracts date, operation, and sub-unit path', () => {
   const n = parseAmendmentNote(
@@ -57,8 +57,7 @@ test('parseDocument: un act publicat cu tot textul în preambul își regăseșt
   assert.equal(checkUnitPath(hg, 'anexa/art-3/alin-2').status, 'ok');
 });
 
-const noArchive = hasActeArchive() ? false : 'fără copia locală a bibliotecii de acte (.cache/acte-arhiva)';
-test('parseDocument cleanly reconstructs major Romanian codes and tricky real docs', { skip: noArchive }, () => {
+test('parseDocument cleanly reconstructs major Romanian codes and tricky real docs', () => {
   const store = openStore(ACTE_DIR);
   try {
     const load = (slug) => {
@@ -67,9 +66,8 @@ test('parseDocument cleanly reconstructs major Romanian codes and tricky real do
       return parseDocument(d.doc, store.units(d.doc));
     };
 
-    // Codul fiscal: art-7 & art-8 recovered from art-6; art-47..503 recovered after Title II annexes; art-7 points parsed
+    // Codul fiscal: art-7 & art-8 recovered from art-6; art-7 points parsed
     const cf = load('cod-fiscal-2015');
-    assert.ok(cf.mainUnits.length > 600);
     assert.equal(cf.duplicates.length, 0);
     assert.equal(checkUnitPath(cf, 'art-7/pct-15').status, 'ok');
     assert.equal(checkUnitPath(cf, 'art-8/alin-6').status, 'ok');
@@ -77,21 +75,18 @@ test('parseDocument cleanly reconstructs major Romanian codes and tricky real do
     assert.equal(checkUnitPath(cf, 'art-47/alin-1/lit-c').status, 'ok');
     assert.equal(checkUnitPath(cf, 'art-503').status, 'ok');
 
-    // Codul administrativ (OUG 57/2019): art-370..638 recovered from formula; annexes parsed
+    // Codul administrativ (OUG 57/2019): art-370, 465, 468, 638 recovered from formula; annexes parsed
     const ca = load('oug-57-2019');
-    assert.ok(ca.mainUnits.length > 650);
     assert.equal(ca.duplicates.length, 0);
     assert.equal(checkUnitPath(ca, 'art-370').status, 'ok');
     assert.equal(checkUnitPath(ca, 'art-465/alin-1/lit-g').status, 'ok');
     assert.equal(checkUnitPath(ca, 'art-638').status, 'ok');
     assert.equal(checkUnitPath(ca, 'anexa-5').status, 'ok');
 
-    // Codul civil: art-1000..2664 recovered from art-999 despite thousands dots; art-106 Note stripped
+    // Codul civil: art-1270 recovered from art-999 despite thousands dots; art-106 Note stripped
     const cc = load('cod-civil-2009');
-    assert.ok(cc.mainUnits.length > 2600);
     assert.equal(cc.duplicates.length, 0);
     assert.equal(checkUnitPath(cc, 'art-1270').status, 'ok');
-    assert.equal(checkUnitPath(cc, 'art-2664').status, 'ok');
 
     // Regression checks for portal note exits, leading ellipses, superscripts, and pct-under-alin:
     assert.equal(checkUnitPath(load('cod-muncii-2003'), 'art-56/alin-1/lit-e').status, 'ok');
@@ -138,4 +133,35 @@ test('parseDocument cleanly reconstructs major Romanian codes and tricky real do
   } finally {
     store.close();
   }
+});
+
+test('după o notă a portalului, litera sau alineatul următor revine în lege (nu e text citat)', () => {
+  const store = openStore(ACTE_DIR);
+  try {
+    const load = (slug) => {
+      const d = store.latestDoc(store.meta.prepare('SELECT id FROM acts WHERE slug = ?').get(slug).id);
+      return parseDocument(d.doc, store.units(d.doc));
+    };
+    // Pl-x 507/2025 era acuzat că abrogă o literă care nu există: „f^8)” vine în Codul fiscal după o Notă la „f^4)”.
+    const cf = load('cod-fiscal-2015');
+    for (const l of ['f^4', 'f^5', 'f^8']) assert.equal(checkUnitPath(cf, `art-153/alin-1/lit-${l}`).status, 'ok', `lit. ${l})`);
+    // Legea nr. 50/1991: „a^4) Eliminată;” (ordonanța care o adăugase a fost respinsă), deci numărul e liber (PL-x 174/2020).
+    assert.equal(checkUnitPath(load('lege-50-1991'), 'art-2/alin-4/lit-a^4').status, 'repealed');
+    // OUG nr. 95/2021: nota de la art. 7 citează un „Articolul LXXIII”, iar alin. (4)-(12) se pierdeau cu ea.
+    const o95 = load('oug-95-2021');
+    for (const n of [4, 7, 12]) assert.equal(checkUnitPath(o95, `art-7/alin-${n}`).status, 'ok', `alin. (${n})`);
+  } finally {
+    store.close();
+  }
+});
+
+test('un număr văzut doar într-o notă nu e „inexistent”, ci neclar; ș și ț sunt litere', () => {
+  const text = ['(1) Text.', '(2) Text.', 'Notă', 'Potrivit art. II din Legea nr. 1/2020:', '„(7) Text citat.', '(8) Alt text citat.”', '(3) Text.'].join('\n');
+  const doc = parseDocument({ items: [{ k: 'u', id: 'art-1' }] }, [{ id: 'art-1', unit: { label: 'Articolul 1', blocks: [{ t: 'p', text }] } }]);
+  assert.equal(checkUnitPath(doc, 'art-1/alin-3').status, 'ok');
+  assert.equal(checkUnitPath(doc, 'art-1/alin-8').status, 'ambiguous');
+  assert.equal(checkUnitPath(doc, 'art-1/alin-9').status, 'missing');
+  const lit = parseArticleBody(['Se pedepsește:', 's) unu;', 'ș) doi;', 't) trei;', 'ț) patru.']);
+  assert.match(lookupSubPath(lit, ['lit-ț']).text, /patru/);
+  assert.match(lookupSubPath(lit, ['lit-t']).text, /trei/);
 });

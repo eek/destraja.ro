@@ -3,9 +3,10 @@
 // Rulează automat în `scripts/straja-daily.mjs` imediat după `straja-citari.mjs` (0 tokene LLM, ~15–20 secunde):
 //   1. Re-rulează linterul de proiecte (`lint-bills.mjs`) și detectorul de conflicte concurente (`bill-conflicts.mjs`)
 //      pe toate proiectele active actualizate zilnic din Senat și Camera Deputaților.
-//   2. Dacă generația arhivei `.cache/acte` s-a schimbat (sau la `--full-corpus`), re-exportă întreg corpusul activ
+//   2. Dacă s-a schimbat arhiva actelor sau codul care o citește (sau la `--full-corpus`), rescanează legile și re-exportă întreg corpusul activ
 //      în OASIS Akoma Ntoso 3.0 XML (`akn-xml.mjs --all-active`).
 //   3. Regenerează faptele Lean 4 (`gen-lean.mjs`) și compilează suita `lean/StrajaLegi` cu `lake build` (dacă `lake` există).
+//      Un eșec aici se raportează („⚠️ trimiteri: Lean …”, pas eșuat în jurnalul zilei), dar nu oprește pașii 4 și 5.
 //   4. Compară semnalările live cu registrele auditate manual (`scripts/trimiteri/audits/`)
 //      prin cheie naturală și scrie coada zilnică de triaj (`.cache/trimiteri/trimiteri-daily-queue.json` + `.md`) DOAR cu cazurile noi
 //      neverificate încă pe PDF — fără a publica vreodată un rând neverificat pe site!
@@ -13,6 +14,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
@@ -49,6 +51,14 @@ export function conflictNaturalKey(c) {
     c.target?.unit_id ?? c.target_unit_id ?? '',
     slugs,
   ].join('|');
+}
+
+/** Amprenta codului care găsește trimiterile: o corectură a lui cere o rescanare, chiar dacă legile sunt aceleași. */
+function engineHash() {
+  const files = ['scripts/trimiteri/doc.mjs', 'scripts/trimiteri/resolver.mjs', 'scripts/trimiteri/redirect.mjs', 'scripts/trimiteri/scan.mjs', 'scripts/trimiteri/cycles.mjs', 'src/lib/citari.ts', 'src/lib/citari-text.ts']; // prettier-ignore
+  const hash = createHash('sha256');
+  for (const f of files) hash.update(fs.readFileSync(path.join(ROOT, f)));
+  return hash.digest('hex').slice(0, 16);
 }
 
 function readJsonOr(p, fallback = null) {
@@ -183,6 +193,39 @@ export function formatDailyQueueMarkdown(queue) {
   return lines.join('\n');
 }
 
+/** `lake build` pe lean/StrajaLegi: null dacă `lake` nu e instalat, altfel { ok, error }. */
+function lakeBuild() {
+  const lakeBin = findLakeBinary();
+  if (!lakeBin) return null;
+  const build = spawnSync(lakeBin, ['build'], {
+    cwd: path.join(ROOT, 'lean', 'StrajaLegi'),
+    encoding: 'utf8',
+    env: { ...process.env, PATH: `${path.dirname(lakeBin)}:${process.env.PATH ?? ''}` },
+    timeout: 180_000,
+  });
+  if (build.status === 0) return { ok: true, error: null };
+  return { ok: false, error: `lake build, ieșire ${build.status}: ${(build.stderr || build.stdout || build.error?.message || '').trim().slice(-400)}` };
+}
+
+/**
+ * Faptele Lean și compilarea lor. Lean reverifică ce a găsit deja programul, deci un eșec (o lege cu amenda minimă peste
+ * cea maximă, o bibliotecă lipsă) nu are voie să oprească datele paginii: se întoarce ca { ok: false, error } și rămâne în
+ * lean-status.json, din care build-site-data.mjs știe dacă poate spune că suita a compilat.
+ */
+export function leanStep({ outDir, skipLean = false, generate = generateLeanFacts, build = lakeBuild }) {
+  const status = { ok: null, error: null, sanctions: 0 };
+  try {
+    const gen = generate({ outDir });
+    status.sanctions = gen.whole?.sanctionsCount ?? gen.sanctionsCount;
+    const res = skipLean ? null : build();
+    if (res) Object.assign(status, res);
+  } catch (err) {
+    Object.assign(status, { ok: false, error: err.message });
+  }
+  if (status.ok !== null) fs.writeFileSync(path.join(outDir, 'lean-status.json'), `${JSON.stringify(status, null, 2)}\n`, 'utf8');
+  return status;
+}
+
 function findLakeBinary() {
   const homeLake = path.join(process.env.HOME ?? '', '.elan', 'bin', 'lake');
   if (fs.existsSync(homeLake)) return homeLake;
@@ -211,12 +254,13 @@ export function runDailyEngine({
   const { summary: billSummary, findings: billFindings } = runBillLint({ acteDir, dataDir, outDir, log: () => {} });
   const { summary: conflictSummary, conflicts } = runBillConflicts({ acteDir, dataDir, outDir, log: () => {} });
 
-  // 2. Dacă generația arhivei `.cache/acte` s-a schimbat, lipsește cache-ul sau s-a cerut `--full-corpus`,
+  // 2. Dacă s-a schimbat generația arhivei sau codul scanării, lipsește cache-ul sau s-a cerut `--full-corpus`,
   //    re-rulăm scanarea completă de legislație + cicluri + sănătatea corpusului + exportul AKN pe întreg corpusul activ.
   const stateFile = path.join(outDir, 'trimiteri-daily-state.json');
   const aknDir = path.join(outDir, 'akn');
   const prevState = readJsonOr(stateFile, {});
-  const genChanged = Boolean(prevState?.data_generation) && prevState.data_generation !== billSummary.data_generation;
+  const engine = engineHash();
+  const genChanged = Boolean(prevState?.data_generation) && (prevState.data_generation !== billSummary.data_generation || prevState.engine !== engine);
   const missingScan =
     !fs.existsSync(path.join(outDir, 'summary.json')) ||
     !fs.existsSync(path.join(outDir, 'findings.ndjson')) ||
@@ -234,27 +278,8 @@ export function runDailyEngine({
     wholeStats = runWholeCorpusAknExport({ acteDir, outDir: aknDir });
   }
 
-  // 3. Regenerăm faptele Lean 4 și compilăm cu `lake build` dacă toolchain-ul este instalat
-  const leanGen = generateLeanFacts({ outDir });
-  let leanStatus = { attempted: false, ok: null, binary: null };
-  if (!skipLean) {
-    const lakeBin = findLakeBinary();
-    if (lakeBin) {
-      leanStatus.attempted = true;
-      leanStatus.binary = lakeBin;
-      const env = { ...process.env, PATH: `${path.dirname(lakeBin)}:${process.env.PATH ?? ''}` };
-      const build = spawnSync(lakeBin, ['build'], {
-        cwd: path.join(ROOT, 'lean', 'StrajaLegi'),
-        encoding: 'utf8',
-        env,
-        timeout: 180_000,
-      });
-      leanStatus.ok = build.status === 0;
-      if (!leanStatus.ok) {
-        throw new Error(`Lean 4 build failed (exit ${build.status}): ${(build.stderr || build.stdout).slice(-600)}`);
-      }
-    }
-  }
+  // 3. Faptele Lean 4 și `lake build`, dacă toolchain-ul este instalat; un eșec se spune la final
+  const lean = leanStep({ outDir, skipLean });
 
   // 4. Construim coada zilnică de triaj PDF (doar cazuri noi neverificate!)
   const billAudit = readJsonOr(resolveAuditFile('bill-audit-results.json', outDir));
@@ -288,6 +313,7 @@ export function runDailyEngine({
     last_run_day: day,
     last_run_at: new Date().toISOString(),
     data_generation: billSummary.data_generation,
+    engine,
     data_date: billSummary.data_date,
     runtime_ms: Date.now() - t0,
     bills_linted: billSummary.stats.pending_bills_linted,
@@ -301,9 +327,8 @@ export function runDailyEngine({
     seen_bill_keys: billFindings.map(billNaturalKey).sort(),
     akn_flagship_ok: aknManifest.totals.validated_ok,
     akn_whole_corpus_acts: wholeStats?.acts_scanned ?? 0,
-    lean_attempted: leanStatus.attempted,
-    lean_ok: leanStatus.ok,
-    lean_sanctions: leanGen.whole?.sanctionsCount ?? leanGen.sanctionsCount,
+    lean_ok: lean.ok,
+    lean_sanctions: lean.sanctions,
   };
   fs.writeFileSync(stateFile, JSON.stringify(state, null, 2) + '\n', 'utf8');
 
@@ -318,6 +343,8 @@ export function runDailyEngine({
     sec: Math.round(state.runtime_ms / 1000),
   };
   log(`✅ trimiteri: ${JSON.stringify(compact)}`);
+  // Datele paginii sunt scrise; straja-daily.mjs trece linia asta la pași eșuați.
+  if (lean.ok === false) log(`⚠️ trimiteri: Lean n-a trecut (datele paginii sunt la zi): ${lean.error.replace(/\s+/g, ' ')}`);
   return state;
 }
 

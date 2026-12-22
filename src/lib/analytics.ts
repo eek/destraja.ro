@@ -72,8 +72,8 @@ let active = false;
 // Adresa curățată a paginii numărate ultima dată.
 let page: string | null = null;
 
-// Alegerea din pagina curentă, pentru browserele care blochează stocarea locală: fără ea, fereastra de acord (care
-// blochează site-ul până alegi) nu s-ar mai închide. Ține până la reîncărcarea paginii.
+// Alegerea din pagina curentă, pentru browserele care blochează stocarea locală: fără ea, banda cu întrebarea nu s-ar
+// mai închide. Ține până la reîncărcarea paginii.
 let pageChoice: Consent | null = null;
 
 export function readConsent(): Consent | null {

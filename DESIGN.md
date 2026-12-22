@@ -270,7 +270,7 @@ Mostly flat, with tonal layering doing the depth work: paper ground, white sheet
 
 ### Shadow Vocabulary
 - **Card** (`box-shadow: 0 1px 2px rgb(var(--shadow-color) / 0.05), 0 12px 32px -18px rgb(var(--shadow-color) / 0.28)`): Bill cards and the radar figure at rest.
-- **Lift** (`box-shadow: 0 2px 4px rgb(var(--shadow-color) / 0.06), 0 22px 44px -22px rgb(var(--shadow-color) / 0.4)`): Bill card on hover (with a 2px rise) and the floating cookie notice.
+- **Lift** (`box-shadow: 0 2px 4px rgb(var(--shadow-color) / 0.06), 0 22px 44px -22px rgb(var(--shadow-color) / 0.4)`): Bill card on hover (with a 2px rise) and popovers.
 - **Segment** (`box-shadow: 0 1px 2px rgb(0 0 0 / 0.08)`): The selected pill in a segmented control.
 
 ### Named Rules
@@ -280,7 +280,7 @@ Mostly flat, with tonal layering doing the depth work: paper ground, white sheet
 
 ## Shapes
 
-Soft, consistent rounding that scales with the object: 6px for small controls (segments, party tags, coalition cells), 8px for buttons, inputs and filter chips, 12px for insets inside cards, 16px for cards, panels and the cookie notice, fully round for risk chips, dots and meters. The radar figure alone uses a larger 28px corner. Borders are 1px hairlines; the only thick line is the risk stripe, a full-width bar on top of each bill card (4px) and bill page (6px). Charts use 3–4px corners on bars and legend swatches.
+Soft, consistent rounding that scales with the object: 6px for small controls (segments, party tags, coalition cells), 8px for buttons, inputs and filter chips, 12px for insets inside cards, 16px for cards and panels, fully round for risk chips, dots and meters. The radar figure alone uses a larger 28px corner. Borders are 1px hairlines; the only thick line is the risk stripe, a full-width bar on top of each bill card (4px) and bill page (6px). Charts use 3–4px corners on bars and legend swatches.
 
 ## Components
 
@@ -319,6 +319,9 @@ Sticky header on paper at 90% with background blur and a bottom hairline, one ro
 
 ### Status band
 A full-bleed navy strip under the hero: one bold sentence of live counts in on-band, a muted follow-up, and underlined action links with icons that pre-filter the bill list.
+
+### Statistics question
+A full-width navy band stuck to the bottom of the screen (`src/components/site/CookieNotice.tsx`): one short paragraph and two identical light buttons, „Refuz” and „Accept”. It is navy because the earlier paper-coloured card went unnoticed. It never blocks the page, sits under the footer at the end, and publishes its height as `--banda-jos` for other bars stuck to the bottom.
 
 ### Risk radar (signature)
 A white figure with 28px corners and the card shadow. Concentric rings tinted with faint risk washes (red centre, amber middle, green outer), strong-hairline ring strokes and tick marks, a slow sweep, and every bill plotted as a risk-coloured dot (closer to centre is riskier; closed bills faded). Hovering or tapping a dot swaps the bill summary below a hairline. Uppercase tracked ring labels live only here as chart annotations. Sweep and ping animations are hidden under reduced motion.

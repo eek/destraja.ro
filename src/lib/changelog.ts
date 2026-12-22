@@ -61,7 +61,7 @@ export const CHANGELOG: ChangeDay[] = [
       {
         kind: 'schimbat',
         title: 'Căutarea înțelege și numerele L ale Senatului',
-        text: 'Scrii „L180/2026” și ajungi direct la proiect. Ordonanțele analizate apar și ele în rezultate, iar când nu găsim nimic pagina o spune, în loc să arate proiecte fără legătură. Dacă serverul de căutare nu răspunde, numerele și numele parlamentarilor merg în continuare.',
+        text: 'Scrii „L180/2026” și ajungi direct la proiect. Ordonanțele analizate apar și ele în rezultate. Dacă serverul de căutare nu răspunde, numerele și numele parlamentarilor merg în continuare.',
         link: { href: '/cauta', label: 'Caută' },
         shot: { id: '2026-12-22-cauta', alt: 'Căutarea după „L180/2026”: un singur rezultat, Pl-x 333/2026, cu marcajul „Numărul se potrivește”.' },
       },

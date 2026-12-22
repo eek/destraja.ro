@@ -183,9 +183,9 @@ export default async function BillDetailPage({ params }: PageProps) {
   }
   const partyEntries = Object.entries(byParty).sort((a, b) => b[1].length - a[1].length);
 
-  // Trusa stă imediat după „Unde e acum” cât consultarea e deschisă, altfel după dovezi. `press` e ce pune ActionKitClient
+  // Trusa stă imediat după „Unde e acum” cât consultarea e deschisă, altfel după dovezi. `between` e ce pune ActionKitClient
   // între ea și „Auditul AI”.
-  const kit = (between: ReactNode) => <ActionKitClient bill={kitBill(bill)} target={target} memoHref={memoHref} press={between} />;
+  const kit = (between: ReactNode) => <ActionKitClient bill={kitBill(bill)} target={target} memoHref={memoHref} between={between} />;
   const voices = (
     <>
       {bill.positions && <BillPositions billId={bill.id} data={bill.positions} summary={lite.positions} />}

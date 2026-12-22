@@ -23,7 +23,7 @@ interface ActionKitClientProps {
   bill: KitBill;
   target: KitTarget;
   // Secțiunea „În presă”, randată pe server: stă între kit și auditul AI.
-  press?: React.ReactNode;
+  between?: React.ReactNode;
   // Memoriul gata făcut din public/docs, dacă există și e la zi (src/lib/fresh.ts); altfel îl facem în browser, ca linkul să
   // nu ducă la un 404 sau la memoriul altei analize.
   memoHref?: string | null;
@@ -68,7 +68,7 @@ function CopyFailed({ show }: { show: boolean }) {
   ) : null;
 }
 
-export default function ActionKitClient({ bill, target, press, memoHref = null }: ActionKitClientProps) {
+export default function ActionKitClient({ bill, target, between, memoHref = null }: ActionKitClientProps) {
   const c = bill.analysis.consensus;
   // Termenul trece între build-uri (și în weekend, fără build): după hidratare îl verificăm cu ziua de azi. Un proiect
   // închis nu mai invită la opinie și nu mai propune o postare despre o consultare deschisă.
@@ -453,7 +453,7 @@ export default function ActionKitClient({ bill, target, press, memoHref = null }
         </section>
       )}
 
-      {press}
+      {between}
 
       {/* 2. 3-AI COUNCIL AUDIT (Clean Segmented Switcher — No 3-screen mobile stack) */}
       <section id="audit-ai" className="scroll-mt-24 space-y-4">

@@ -23,7 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { AGY_MODEL, CODEX_MODEL, runModel } from './lib/ai-cli.mjs';
+import { MODEL_IDS, runModel } from './lib/ai-cli.mjs';
 import { readCdepIndex } from './lib/cdep-index.mjs';
 import { clean, quoteKey, verifiedQuote } from './lib/quotes.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
@@ -290,8 +290,7 @@ async function balance(b) {
     // Revizia promptului (scripts/lib/fresh.mjs): listele mai vechi se refac treptat, fără notă pe pagină.
     revision: BALANCE_REVISION,
     model: used,
-    ...(used === 'agy' && { modelId: AGY_MODEL }),
-    ...(used === 'codex' && { modelId: CODEX_MODEL }),
+    modelId: MODEL_IDS[used],
     updatedAt: new Date().toISOString(),
     basis: basisOf(b),
     riskScore: b.analysis.consensus.riskScore,

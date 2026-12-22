@@ -77,7 +77,7 @@ export const CLAUDE_EFFORT = 'medium';
 // AGY_MODEL alege altul (`agy models`), pentru comparații între modele.
 export const AGY_MODEL = process.env.AGY_MODEL || 'gemini-4-neon-high';
 /** Versiunea exactă a fiecărui model, cum o ține minte fiecare răspuns. */
-export const MODEL_IDS = { agy: AGY_MODEL, claude: CLAUDE_MODEL, codex: CODEX_MODEL };
+export const MODEL_IDS = { agy: AGY_MODEL, claude: CLAUDE_MODEL.split('@')[0], codex: CODEX_MODEL };
 
 const AI_VM_FILE = path.join(ROOT_DIR, '.cache', 'ai-vm');
 const VM_HOST = 'destraja@192.168.153.10';

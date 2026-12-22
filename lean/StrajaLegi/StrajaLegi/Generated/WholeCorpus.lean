@@ -6,15 +6,15 @@ import StrajaLegi.PatchAlgebra
 
 Modul generat automat de `scripts/trimiteri/gen-lean.mjs` din exportul complet
 **OASIS Akoma Ntoso 3.0 XML al întregului corpus activ** (`1037` acte active,
-`40721` articole, `1326` amenzi contravenționale,
-`694` pedepse penale privative de libertate) și din auditul
-exhaustiv pe PDF al tuturor celor **100 conflicte concurente** din Parlament.
+`40684` articole, `1325` amenzi contravenționale,
+`693` pedepse penale privative de libertate) și din auditul
+exhaustiv pe PDF al tuturor celor **105 conflicte concurente** din Parlament.
 
 Toate teoremele de mai jos sunt verificate integral de kernelul Lean 4 (0 `sorry`, 0 axiome externe):
-1. **Validitatea tuturor celor 1326 intervale de amendă contravențională** (`0 < minLei ≤ maxLei`).
-2. **Validitatea tuturor celor 694 intervale de pedeapsă penală** (`0 < minMonths ≤ maxMonths`).
-3. **Necomutativitatea dovedită formal pentru toate cele 97 conflicte divergente verificate pe PDF**
-   (61 coliziuni de inserare + 14 conflicte abrogare vs. modificare + 22 rescrieri divergente).
+1. **Validitatea tuturor celor 1325 intervale de amendă contravențională** (`0 < minLei ≤ maxLei`).
+2. **Validitatea tuturor celor 693 intervale de pedeapsă penală** (`0 < minMonths ≤ maxMonths`).
+3. **Necomutativitatea dovedită formal pentru toate cele 102 conflicte divergente verificate pe PDF**
+   (58 coliziuni de inserare + 21 conflicte abrogare vs. modificare + 23 rescrieri divergente).
 4. **Contraexemplul real de sancțiune neexecutabilă (`nulla poena sine lege`)**:
    `Legea nr. 198/2023 art. 148 alin. (1) lit. b)` aplică amendă 1.000–5.000 lei pentru încălcarea
    `art. 108`, dar `art. 108` a fost abrogat la 01.09.2025 prin Legea nr. 141/2025!
@@ -29,7 +29,7 @@ open StrajaLegi.PatchAlgebra
 def boundsValid (p : Nat × Nat) : Bool :=
   decide (0 < p.1 ∧ p.1 ≤ p.2)
 
-/-! ### 1. Toate cele 1326 amenzi contravenționale din cele 1037 acte active (AKN 3.0) -/
+/-! ### 1. Toate cele 1325 amenzi contravenționale din cele 1037 acte active (AKN 3.0) -/
 
 def sanctionBoundsChunk_0 : List (Nat × Nat) := [
   (10000, 200000),
@@ -147,6 +147,7 @@ def sanctionBoundsChunk_0 : List (Nat × Nat) := [
   (50000000, 100000000),
   (25000000, 50000000),
   (3000, 5000),
+  (3000, 5000),
   (300, 1000),
   (1500, 3000),
   (2000, 5000),
@@ -180,13 +181,13 @@ def sanctionBoundsChunk_0 : List (Nat × Nat) := [
   (200, 500),
   (10000, 20000),
   (7000, 10000),
-  (5000, 8000),
-  (10000000, 30000000)
+  (5000, 8000)
 ]
 
 theorem sanction_bounds_chunk_0_valid : sanctionBoundsChunk_0.all boundsValid = true := by decide
 
 def sanctionBoundsChunk_1 : List (Nat × Nat) := [
+  (10000000, 30000000),
   (3000, 5000),
   (2000, 3000),
   (1000, 2000),
@@ -335,13 +336,13 @@ def sanctionBoundsChunk_1 : List (Nat × Nat) := [
   (5000, 10000),
   (500, 1000),
   (20000, 50000),
-  (10000, 20000),
-  (10000, 100000)
+  (10000, 20000)
 ]
 
 theorem sanction_bounds_chunk_1_valid : sanctionBoundsChunk_1.all boundsValid = true := by decide
 
 def sanctionBoundsChunk_2 : List (Nat × Nat) := [
+  (10000, 100000),
   (30000, 50000),
   (5000, 10000),
   (250, 750),
@@ -490,13 +491,13 @@ def sanctionBoundsChunk_2 : List (Nat × Nat) := [
   (1000, 5000),
   (5000, 10000),
   (10000, 15000),
-  (15000, 30000),
-  (30000, 50000)
+  (15000, 30000)
 ]
 
 theorem sanction_bounds_chunk_2_valid : sanctionBoundsChunk_2.all boundsValid = true := by decide
 
 def sanctionBoundsChunk_3 : List (Nat × Nat) := [
+  (30000, 50000),
   (8000, 12000),
   (20000, 30000),
   (2000, 5000),
@@ -645,13 +646,13 @@ def sanctionBoundsChunk_3 : List (Nat × Nat) := [
   (500, 1000),
   (2000, 5000),
   (1000, 3000),
-  (4000, 8000),
-  (4000, 6000)
+  (4000, 8000)
 ]
 
 theorem sanction_bounds_chunk_3_valid : sanctionBoundsChunk_3.all boundsValid = true := by decide
 
 def sanctionBoundsChunk_4 : List (Nat × Nat) := [
+  (4000, 6000),
   (1000, 3000),
   (5000, 10000),
   (800, 1600),
@@ -767,8 +768,6 @@ def sanctionBoundsChunk_4 : List (Nat × Nat) := [
   (100000, 200000),
   (600, 2000),
   (1000, 5000),
-  (2000, 3500),
-  (6000, 10000),
   (4000, 6000),
   (7000, 35000),
   (7000, 35000),
@@ -801,13 +800,13 @@ def sanctionBoundsChunk_4 : List (Nat × Nat) := [
   (5000, 15000),
   (5000, 15000),
   (5000, 15000),
-  (5000, 200000)
+  (5000, 200000),
+  (10000, 30000)
 ]
 
 theorem sanction_bounds_chunk_4_valid : sanctionBoundsChunk_4.all boundsValid = true := by decide
 
 def sanctionBoundsChunk_5 : List (Nat × Nat) := [
-  (10000, 30000),
   (10000, 50000),
   (10000, 20000),
   (1000, 2000),
@@ -956,13 +955,13 @@ def sanctionBoundsChunk_5 : List (Nat × Nat) := [
   (30000, 100000),
   (80000, 100000),
   (10000, 80000),
-  (10000, 80000)
+  (10000, 80000),
+  (2500, 10000)
 ]
 
 theorem sanction_bounds_chunk_5_valid : sanctionBoundsChunk_5.all boundsValid = true := by decide
 
 def sanctionBoundsChunk_6 : List (Nat × Nat) := [
-  (2500, 10000),
   (10500, 50000),
   (5000, 20000),
   (5500, 30000),
@@ -1111,13 +1110,13 @@ def sanctionBoundsChunk_6 : List (Nat × Nat) := [
   (100, 500),
   (10000, 20000),
   (5000, 10000),
-  (5000, 10000)
+  (5000, 10000),
+  (8000, 10000)
 ]
 
 theorem sanction_bounds_chunk_6_valid : sanctionBoundsChunk_6.all boundsValid = true := by decide
 
 def sanctionBoundsChunk_7 : List (Nat × Nat) := [
-  (8000, 10000),
   (5000, 10000),
   (5000, 10000),
   (5000, 10000),
@@ -1266,13 +1265,13 @@ def sanctionBoundsChunk_7 : List (Nat × Nat) := [
   (2500, 5000),
   (1000, 2500),
   (5000, 10000),
-  (1000, 5000)
+  (1000, 5000),
+  (5000, 10000)
 ]
 
 theorem sanction_bounds_chunk_7_valid : sanctionBoundsChunk_7.all boundsValid = true := by decide
 
 def sanctionBoundsChunk_8 : List (Nat × Nat) := [
-  (5000, 10000),
   (2500, 5000),
   (1000, 2500),
   (10000, 50000),
@@ -1402,18 +1401,18 @@ def sanctionBoundsChunk_8 : List (Nat × Nat) := [
 
 theorem sanction_bounds_chunk_8_valid : sanctionBoundsChunk_8.all boundsValid = true := by decide
 
-/-- Lista agregată a tuturor celor 1326 intervale contravenționale din corpusul activ. -/
+/-- Lista agregată a tuturor celor 1325 intervale contravenționale din corpusul activ. -/
 def allActiveSanctionBounds : List (Nat × Nat) :=
   sanctionBoundsChunk_0 ++ sanctionBoundsChunk_1 ++ sanctionBoundsChunk_2 ++ sanctionBoundsChunk_3 ++ sanctionBoundsChunk_4 ++ sanctionBoundsChunk_5 ++ sanctionBoundsChunk_6 ++ sanctionBoundsChunk_7 ++ sanctionBoundsChunk_8
 
-/-- **Teoremă pe întreg corpusul**: absolut toate cele 1326 intervale de amendă
+/-- **Teoremă pe întreg corpusul**: absolut toate cele 1325 intervale de amendă
     extrase din cele 1037 acte active satisfac `0 < minLei ≤ maxLei`. -/
-theorem whole_corpus_all_1326_sanctions_valid :
+theorem whole_corpus_all_1325_sanctions_valid :
     allActiveSanctionBounds.all boundsValid = true := by
   unfold allActiveSanctionBounds
   simp only [List.all_append, Bool.and_eq_true, sanction_bounds_chunk_0_valid, sanction_bounds_chunk_1_valid, sanction_bounds_chunk_2_valid, sanction_bounds_chunk_3_valid, sanction_bounds_chunk_4_valid, sanction_bounds_chunk_5_valid, sanction_bounds_chunk_6_valid, sanction_bounds_chunk_7_valid, sanction_bounds_chunk_8_valid, and_self]
 
-/-! ### 2. Toate cele 694 pedepse penale privative de libertate din corpusul activ (luni canonice) -/
+/-! ### 2. Toate cele 693 pedepse penale privative de libertate din corpusul activ (luni canonice) -/
 
 def criminalBoundsChunk_0 : List (Nat × Nat) := [
   (6, 36),
@@ -2021,7 +2020,6 @@ def criminalBoundsChunk_3 : List (Nat × Nat) := [
   (12, 36),
   (6, 36),
   (12, 60),
-  (12, 60),
   (6, 36),
   (12, 60),
   (24, 84),
@@ -2030,13 +2028,13 @@ def criminalBoundsChunk_3 : List (Nat × Nat) := [
   (3, 24),
   (12, 60),
   (60, 144),
-  (6, 60)
+  (6, 60),
+  (12, 60)
 ]
 
 theorem criminal_bounds_chunk_3_valid : criminalBoundsChunk_3.all boundsValid = true := by decide
 
 def criminalBoundsChunk_4 : List (Nat × Nat) := [
-  (12, 60),
   (12, 60),
   (12, 60),
   (12, 60),
@@ -2134,18 +2132,18 @@ def criminalBoundsChunk_4 : List (Nat × Nat) := [
 
 theorem criminal_bounds_chunk_4_valid : criminalBoundsChunk_4.all boundsValid = true := by decide
 
-/-- Lista agregată a tuturor celor 694 pedepse cu închisoarea din corpusul activ. -/
+/-- Lista agregată a tuturor celor 693 pedepse cu închisoarea din corpusul activ. -/
 def allActiveCriminalBounds : List (Nat × Nat) :=
   criminalBoundsChunk_0 ++ criminalBoundsChunk_1 ++ criminalBoundsChunk_2 ++ criminalBoundsChunk_3 ++ criminalBoundsChunk_4
 
-/-- **Teoremă pe întreg corpusul**: absolut toate cele 694 pedepse cu închisoarea
+/-- **Teoremă pe întreg corpusul**: absolut toate cele 693 pedepse cu închisoarea
     extrase din cele 1037 acte active satisfac `0 < minMonths ≤ maxMonths`. -/
-theorem whole_corpus_all_694_criminal_penalties_valid :
+theorem whole_corpus_all_693_criminal_penalties_valid :
     allActiveCriminalBounds.all boundsValid = true := by
   unfold allActiveCriminalBounds
   simp only [List.all_append, Bool.and_eq_true, criminal_bounds_chunk_0_valid, criminal_bounds_chunk_1_valid, criminal_bounds_chunk_2_valid, criminal_bounds_chunk_3_valid, criminal_bounds_chunk_4_valid, and_self]
 
-/-! ### 3. Toate cele 100 conflicte concurente verificate manual pe PDF-urile Parlamentului -/
+/-! ### 3. Toate cele 105 conflicte concurente verificate manual pe PDF-urile Parlamentului -/
 
 def verifiedInsertCollisionPairs : List (BillPatch × BillPatch) := [
   ({ billSlug := "plx-637-2026", billId := "Pl-x 637/2026", sourceEid := "art-i/pct-9", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2010/134", dstEid := "art_782__para_1-1" }, { billSlug := "plx-638-2026", billId := "Pl-x 638/2026", sourceEid := "art-i/pct-5", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2010/134", dstEid := "art_782__para_1-1" }),
@@ -2167,13 +2165,13 @@ def verifiedInsertCollisionPairs : List (BillPatch × BillPatch) := [
   ({ billSlug := "plx-507-2026", billId := "PL-x 507/2026", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2002/195", dstEid := "art_101__para_3__point_i" }, { billSlug := "plx-658-2026", billId := "Pl-x 658/2026", sourceEid := "art-i/pct-3", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2002/195", dstEid := "art_101__para_3__point_i" }),
   ({ billSlug := "plx-135-2023", billId := "PL-x 135/2023", sourceEid := "art-ii/pct-3", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2000/148", dstEid := "art_23__para_1__point_c" }, { billSlug := "plx-802-2026", billId := "Pl-x 802/2026", sourceEid := "art-i/pct-3", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2000/148", dstEid := "art_23__para_1__point_c" }),
   ({ billSlug := "b667-2026", billId := "B667/2026", sourceEid := "art-unic", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/1991/18", dstEid := "art_27__para_2-4" }, { billSlug := "plx-452-2026", billId := "Pl-x 452/2026", sourceEid := "art-unic", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/1991/18", dstEid := "art_27__para_2-4" }),
-  ({ billSlug := "plx-138-2024", billId := "Pl-x 138/2024", sourceEid := "art-unic", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2001/544", dstEid := "art_5__para_1__point_j" }, { billSlug := "plx-56-2025", billId := "PL-x 56/2025", sourceEid := "art-ii", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2001/544", dstEid := "art_5__para_1__point_j" }),
+  ({ billSlug := "plx-300-2025", billId := "PL-x 300/2025", sourceEid := "art-unic", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/1991/50", dstEid := "art_11__para_1__point" }, { billSlug := "plx-324-2025", billId := "PL-x 324/2025", sourceEid := "art-unic", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/1991/50", dstEid := "art_11__para_1__point" }),
+  ({ billSlug := "plx-137-2026", billId := "Pl-x 137/2026", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/1993/61", dstEid := "art_3-1" }, { billSlug := "plx-679-2026", billId := "Pl-x 679/2026", sourceEid := "art-i", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/1993/61", dstEid := "art_3-1" }),
   ({ billSlug := "plx-179-2024", billId := "Pl-x 179/2024", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2000/69", dstEid := "art_37-1" }, { billSlug := "plx-338-2025", billId := "Pl-x 338/2025", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2000/69", dstEid := "art_37-1" }),
-  ({ billSlug := "plx-183-2024", billId := "Pl-x 183/2024", sourceEid := "art-i", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2000/69", dstEid := "art_67-1__para_4" }, { billSlug := "plx-440-2025", billId := "PL-x 440/2025", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2000/69", dstEid := "art_67-1__para_4" }),
   ({ billSlug := "plx-141-2026", billId := "Pl-x 141/2026", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2009/286", dstEid := "art_108__point_a-1" }, { billSlug := "plx-288-2024", billId := "Pl-x 288/2024", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2009/286", dstEid := "art_108__point_a-1" }),
   ({ billSlug := "plx-141-2026", billId := "Pl-x 141/2026", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2009/286", dstEid := "art_109-1" }, { billSlug := "plx-288-2024", billId := "Pl-x 288/2024", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2009/286", dstEid := "art_109-1" }),
-  ({ billSlug := "plx-101-2025", billId := "Pl-x 101/2025", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2005/97", dstEid := "art_14__para_3-1" }, { billSlug := "plx-257-2024", billId := "Pl-x 257/2024", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2005/97", dstEid := "art_14__para_3-1" }),
-  ({ billSlug := "plx-119-2022", billId := "Pl-x 119/2022", sourceEid := "art-i", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2004/272", dstEid := "art_53__para_4" }, { billSlug := "plx-242-2021", billId := "PL-x 242/2021", sourceEid := "art-i", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2004/272", dstEid := "art_53__para_4" }),
+  ({ billSlug := "plx-116-2026", billId := "PL-x 116/2026", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2000/94", dstEid := "art_1__para_1-2" }, { billSlug := "plx-238-2020", billId := "PL-x 238/2020", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2000/94", dstEid := "art_1__para_1-2" }),
+  ({ billSlug := "plx-204-2024", billId := "Pl-x 204/2024", sourceEid := "art-i/pct-15", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2007/33", dstEid := "art_46__para_3-1" }, { billSlug := "plx-712-2023", billId := "Pl-x 712/2023", sourceEid := "art-i/pct-16", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2007/33", dstEid := "art_46__para_3-1" }),
   ({ billSlug := "b687-2026", billId := "B687/2026", sourceEid := "art-i/pct-5", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2002/195", dstEid := "art_70__para_2-1" }, { billSlug := "plx-267-2026", billId := "Pl-x 267/2026", sourceEid := "art-unic/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2002/195", dstEid := "art_70__para_2-1" }),
   ({ billSlug := "b656-2026", billId := "B656/2026", sourceEid := "art-ii/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2002/195", dstEid := "art_36__para_4" }, { billSlug := "b687-2026", billId := "B687/2026", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2002/195", dstEid := "art_36__para_4" }),
   ({ billSlug := "plx-295-2023", billId := "Pl-x 295/2023", sourceEid := "art-i/pct-3", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2006/334", dstEid := "art_25__para_4" }, { billSlug := "plx-678-2026", billId := "Pl-x 678/2026", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2006/334", dstEid := "art_25__para_4" }),
@@ -2202,22 +2200,19 @@ def verifiedInsertCollisionPairs : List (BillPatch × BillPatch) := [
   ({ billSlug := "plx-587-2026", billId := "Pl-x 587/2026", sourceEid := "art-ii", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2005/158", dstEid := "art_38__para_1-1" }, { billSlug := "plx-702-2022", billId := "PL-x 702/2022", sourceEid := "art-i/pct-5", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2005/158", dstEid := "art_38__para_1-1" }),
   ({ billSlug := "plx-116-2026", billId := "PL-x 116/2026", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2000/94", dstEid := "art_1__para_1-2" }, { billSlug := "plx-238-2020", billId := "PL-x 238/2020", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2000/94", dstEid := "art_1__para_1-2" }),
   ({ billSlug := "plx-101-2025", billId := "Pl-x 101/2025", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2005/97", dstEid := "art_14__para_3-1" }, { billSlug := "plx-257-2024", billId := "Pl-x 257/2024", sourceEid := "art-i/pct-2", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2005/97", dstEid := "art_14__para_3-1" }),
-  ({ billSlug := "plx-119-2022", billId := "Pl-x 119/2022", sourceEid := "art-i", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2004/272", dstEid := "art_53__para_4" }, { billSlug := "plx-242-2021", billId := "PL-x 242/2021", sourceEid := "art-i", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2004/272", dstEid := "art_53__para_4" }),
   ({ billSlug := "plx-194-2023", billId := "PL-x 194/2023", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2009/45", dstEid := "art_54__para_1-12" }, { billSlug := "plx-311-2026", billId := "PL-x 311/2026", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2009/45", dstEid := "art_54__para_1-12" }),
   ({ billSlug := "b718-2026", billId := "B718/2026", sourceEid := "art-i", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_291__para_2-1" }, { billSlug := "plx-715-2026", billId := "Pl-x 715/2026", sourceEid := "art-i", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_291__para_2-1" }),
   ({ billSlug := "b730-2026", billId := "B730/2026", sourceEid := "art-i/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2018/196", dstEid := "art_30__para_2-1" }, { billSlug := "plx-346-2024", billId := "PL-x 346/2024", sourceEid := "art-unic/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2018/196", dstEid := "art_30__para_2-1" }),
-  ({ billSlug := "b552-2026", billId := "B552/2026", sourceEid := "art-i/pct-3", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2023/198", dstEid := "art_108-1__para_3__point_c" }, { billSlug := "plx-809-2026", billId := "Pl-x 809/2026", sourceEid := "art-i/pct-3", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2023/198", dstEid := "art_108-1__para_3__point_c" }),
-  ({ billSlug := "plx-119-2022", billId := "Pl-x 119/2022", sourceEid := "art-ii/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2002/195", dstEid := "art_63__para_2__point_c" }, { billSlug := "plx-242-2021", billId := "PL-x 242/2021", sourceEid := "art-ii/pct-1", op := ModOp.insertion, dstWork := "/akn/ro/act/oug/2002/195", dstEid := "art_63__para_2__point_c" }),
   ({ billSlug := "b522-2026", billId := "B522/2026", sourceEid := "art-i/pct-8", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2003/217", dstEid := "art_38__para_7" }, { billSlug := "b736-2026", billId := "B736/2026", sourceEid := "art-i/pct-3", op := ModOp.insertion, dstWork := "/akn/ro/act/lege/2003/217", dstEid := "art_38__para_7" })
 ]
 
 def verifiedRepealVsModifyPairs : List (BillPatch × BillPatch) := [
   ({ billSlug := "b636-2026", billId := "B636/2026", sourceEid := "art-unic/pct-3", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_168__para_6-1" }, { billSlug := "plx-352-2023", billId := "PL-x 352/2023", sourceEid := "art-unic/pct-3", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_168__para_6-1" }),
   ({ billSlug := "b544-2026", billId := "B544/2026", sourceEid := "art-i/pct-14", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_20" }, { billSlug := "plx-353-2026", billId := "Pl-x 353/2026", sourceEid := "art-unic/pct-18", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_20" }),
-  ({ billSlug := "b656-2026", billId := "B656/2026", sourceEid := "art-i/pct-4", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2002/349", dstEid := "art_3__para_1-2" }, { billSlug := "plx-547-2026", billId := "Pl-x 547/2026", sourceEid := "art-i/pct-2", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2002/349", dstEid := "art_3__para_1-2" }),
-  ({ billSlug := "b636-2026", billId := "B636/2026", sourceEid := "art-unic/pct-3", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_168__para_6-1" }, { billSlug := "plx-352-2023", billId := "PL-x 352/2023", sourceEid := "art-unic/pct-3", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_168__para_6-1" }),
-  ({ billSlug := "plx-282-2026", billId := "Pl-x 282/2026", sourceEid := "art-unic", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_22" }, { billSlug := "plx-34-2025", billId := "Pl-x 34/2025", sourceEid := "art-i/pct-6", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_22" }),
-  ({ billSlug := "b641-2026", billId := "B641/2026", sourceEid := "art-i/pct-23", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_15__para_6" }, { billSlug := "plx-543-2022", billId := "Pl-x 543/2022", sourceEid := "art-unic/pct-5", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_15__para_6" }),
+  ({ billSlug := "plx-377-2025", billId := "Pl-x 377/2025", sourceEid := "art-i/pct-4", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_142" }, { billSlug := "plx-441-2025", billId := "Pl-x 441/2025", sourceEid := "art-i/pct-11", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_142" }),
+  ({ billSlug := "plx-178-2024", billId := "Pl-x 178/2024", sourceEid := "art-i", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_28" }, { billSlug := "plx-421-2026", billId := "Pl-x 421/2026", sourceEid := "art-i/pct-5", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_28" }),
+  ({ billSlug := "plx-380-2023", billId := "Pl-x 380/2023", sourceEid := "art-unic/pct-2", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_456__para_2" }, { billSlug := "plx-456-2021", billId := "Pl-x 456/2021", sourceEid := "art-unic", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_456__para_2" }),
+  ({ billSlug := "plx-28-2025", billId := "PL-x 28/2025", sourceEid := "art-i/pct-3", op := ModOp.repeal, dstWork := "/akn/ro/act/oug/2001/155", dstEid := "art_7__para_2" }, { billSlug := "plx-376-2025", billId := "Pl-x 376/2025", sourceEid := "art-ii/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/oug/2001/155", dstEid := "art_7__para_2" }),
   ({ billSlug := "b656-2026", billId := "B656/2026", sourceEid := "art-i/pct-4", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2002/349", dstEid := "art_3__para_1-2" }, { billSlug := "plx-547-2026", billId := "Pl-x 547/2026", sourceEid := "art-i/pct-2", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2002/349", dstEid := "art_3__para_1-2" }),
   ({ billSlug := "plx-154-2024", billId := "Pl-x 154/2024", sourceEid := "art-unic/pct-6", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/70", dstEid := "art_4-2" }, { billSlug := "plx-41-2024", billId := "Pl-x 41/2024", sourceEid := "art-unic/pct-3", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/70", dstEid := "art_4-2" }),
   ({ billSlug := "plx-351-2024", billId := "Pl-x 351/2024", sourceEid := "art-i/pct-5", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_155__para_1__point_e" }, { billSlug := "plx-358-2023", billId := "Pl-x 358/2023", sourceEid := "art-i/pct-34", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_155__para_1__point_e" }),
@@ -2225,7 +2220,14 @@ def verifiedRepealVsModifyPairs : List (BillPatch × BillPatch) := [
   ({ billSlug := "plx-178-2024", billId := "Pl-x 178/2024", sourceEid := "art-i", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_28" }, { billSlug := "plx-421-2026", billId := "Pl-x 421/2026", sourceEid := "art-i/pct-5", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_28" }),
   ({ billSlug := "plx-260-2024", billId := "Pl-x 260/2024", sourceEid := "art-i/pct-1", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_68__para_5__point_h" }, { billSlug := "plx-381-2022", billId := "PL-x 381/2022", sourceEid := "art-unic/pct-1", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_68__para_5__point_h" }),
   ({ billSlug := "plx-289-2023", billId := "Pl-x 289/2023", sourceEid := "art-unic/pct-1", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_77__para_3" }, { billSlug := "plx-401-2022", billId := "PL-x 401/2022", sourceEid := "art-i", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_77__para_3" }),
-  ({ billSlug := "b686-2026", billId := "B686/2026", sourceEid := "art-i/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/208", dstEid := "annex_1" }, { billSlug := "plx-771-2022", billId := "Pl-x 771/2022", sourceEid := "art-unic/pct-4", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/208", dstEid := "annex_1" })
+  ({ billSlug := "b686-2026", billId := "B686/2026", sourceEid := "art-i/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/208", dstEid := "annex_1" }, { billSlug := "plx-771-2022", billId := "Pl-x 771/2022", sourceEid := "art-unic/pct-4", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2015/208", dstEid := "annex_1" }),
+  ({ billSlug := "plx-274-2021", billId := "PL-x 274/2021", sourceEid := "art-unic", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2005/248", dstEid := "art_34__para_6" }, { billSlug := "plx-355-2023", billId := "Pl-x 355/2023", sourceEid := "art-i/pct-7", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2005/248", dstEid := "art_34__para_6" }),
+  ({ billSlug := "b641-2026", billId := "B641/2026", sourceEid := "art-i/pct-23", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_15__para_6" }, { billSlug := "plx-543-2022", billId := "Pl-x 543/2022", sourceEid := "art-unic/pct-5", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_15__para_6" }),
+  ({ billSlug := "plx-15-2023", billId := "Pl-x 15/2023", sourceEid := "art-i", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2006/51", dstEid := "art_42" }, { billSlug := "plx-571-2026", billId := "Pl-x 571/2026", sourceEid := "art-viii", op := ModOp.repeal, dstWork := "/akn/ro/act/lege/2006/51", dstEid := "art_42" }),
+  ({ billSlug := "plx-28-2025", billId := "PL-x 28/2025", sourceEid := "art-i/pct-3", op := ModOp.repeal, dstWork := "/akn/ro/act/oug/2001/155", dstEid := "art_7__para_2" }, { billSlug := "plx-376-2025", billId := "Pl-x 376/2025", sourceEid := "art-ii/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/oug/2001/155", dstEid := "art_7__para_2" }),
+  ({ billSlug := "plx-250-2021", billId := "Pl-x 250/2021", sourceEid := "art-ii/pct-1", op := ModOp.substitution, dstWork := "/akn/ro/act/oug/2009/8", dstEid := "art_1__para_2" }, { billSlug := "plx-404-2023", billId := "PL-x 404/2023", sourceEid := "art-i/pct-2", op := ModOp.repeal, dstWork := "/akn/ro/act/oug/2009/8", dstEid := "art_1__para_2" }),
+  ({ billSlug := "plx-250-2021", billId := "Pl-x 250/2021", sourceEid := "art-ii/pct-1", op := ModOp.substitution, dstWork := "/akn/ro/act/oug/2009/8", dstEid := "art_1__para_2-4" }, { billSlug := "plx-404-2023", billId := "PL-x 404/2023", sourceEid := "art-i/pct-2", op := ModOp.repeal, dstWork := "/akn/ro/act/oug/2009/8", dstEid := "art_1__para_2-4" }),
+  ({ billSlug := "plx-250-2021", billId := "Pl-x 250/2021", sourceEid := "art-ii/pct-1", op := ModOp.substitution, dstWork := "/akn/ro/act/oug/2009/8", dstEid := "art_1__para_4" }, { billSlug := "plx-404-2023", billId := "PL-x 404/2023", sourceEid := "art-i/pct-4", op := ModOp.repeal, dstWork := "/akn/ro/act/oug/2009/8", dstEid := "art_1__para_4" })
 ]
 
 def verifiedDivergentModificationPairs : List (BillPatch × BillPatch) := [
@@ -2250,7 +2252,8 @@ def verifiedDivergentModificationPairs : List (BillPatch × BillPatch) := [
   ({ billSlug := "plx-282-2024", billId := "Pl-x 282/2024", sourceEid := "art-unic/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_7" }, { billSlug := "plx-353-2026", billId := "Pl-x 353/2026", sourceEid := "art-unic/pct-6", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2000/143", dstEid := "art_7" }),
   ({ billSlug := "b641-2026", billId := "B641/2026", sourceEid := "art-i/pct-11", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_12__para_1__point_g" }, { billSlug := "plx-258-2024", billId := "Pl-x 258/2024", sourceEid := "art-unic/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_12__para_1__point_g" }),
   ({ billSlug := "b641-2026", billId := "B641/2026", sourceEid := "art-i/pct-41", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_52__para_5__point_a" }, { billSlug := "plx-258-2024", billId := "Pl-x 258/2024", sourceEid := "art-unic/pct-6", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2003/38", dstEid := "art_52__para_5__point_a" }),
-  ({ billSlug := "b637-2026", billId := "B637/2026", sourceEid := "art-unic", op := ModOp.substitution, dstWork := "/akn/ro/act/oug/2019/49", dstEid := "art_13__para_4" }, { billSlug := "b678-2026", billId := "B678/2026", sourceEid := "art-unic", op := ModOp.substitution, dstWork := "/akn/ro/act/oug/2019/49", dstEid := "art_13__para_4" })
+  ({ billSlug := "b637-2026", billId := "B637/2026", sourceEid := "art-unic", op := ModOp.substitution, dstWork := "/akn/ro/act/oug/2019/49", dstEid := "art_13__para_4" }, { billSlug := "b678-2026", billId := "B678/2026", sourceEid := "art-unic", op := ModOp.substitution, dstWork := "/akn/ro/act/oug/2019/49", dstEid := "art_13__para_4" }),
+  ({ billSlug := "b665-2026", billId := "B665/2026", sourceEid := "art-i/pct-2", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_97__para_7" }, { billSlug := "plx-259-2023", billId := "Pl-x 259/2023", sourceEid := "art-i/pct-12", op := ModOp.substitution, dstWork := "/akn/ro/act/lege/2015/227", dstEid := "art_97__para_7" })
 ]
 
 def verifiedConvergentModificationPairs : List (BillPatch × BillPatch) := [
@@ -2259,17 +2262,17 @@ def verifiedConvergentModificationPairs : List (BillPatch × BillPatch) := [
   ({ billSlug := "plx-388-2025", billId := "Pl-x 388/2025", sourceEid := "art-i", op := ModOp.substitution, dstWork := "/akn/ro/act/og/2002/19", dstEid := "art_4" }, { billSlug := "plx-412-2025", billId := "PL-x 412/2025", sourceEid := "art-ii", op := ModOp.substitution, dstWork := "/akn/ro/act/og/2002/19", dstEid := "art_4" })
 ]
 
-/-- Toate cele 61 coliziuni de inserare verificate pe PDF satisfac `isConcurrentInsertCollision`. -/
-theorem all_61_insert_collisions_verified :
+/-- Toate cele 58 coliziuni de inserare verificate pe PDF satisfac `isConcurrentInsertCollision`. -/
+theorem all_58_insert_collisions_verified :
     verifiedInsertCollisionPairs.all (fun p => isConcurrentInsertCollision p.1 p.2) = true := by
   decide
 
-/-- Toate cele 14 conflicte abrogare vs. modificare verificate pe PDF satisfac `isConcurrentRepealVsModify`. -/
-theorem all_14_repeal_vs_modify_verified :
+/-- Toate cele 21 conflicte abrogare vs. modificare verificate pe PDF satisfac `isConcurrentRepealVsModify`. -/
+theorem all_21_repeal_vs_modify_verified :
     verifiedRepealVsModifyPairs.all (fun p => isConcurrentRepealVsModify p.1 p.2) = true := by
   decide
 
-/-- Toate cele 22 modificări concurente divergente vizează exact aceeași țintă AKN cu două proiecte distincte. -/
+/-- Toate cele 23 modificări concurente divergente vizează exact aceeași țintă AKN cu două proiecte distincte. -/
 def isConcurrentModificationPair (p : BillPatch × BillPatch) : Bool :=
   p.1.billSlug != p.2.billSlug &&
   p.1.op == ModOp.substitution &&
@@ -2277,7 +2280,7 @@ def isConcurrentModificationPair (p : BillPatch × BillPatch) : Bool :=
   p.1.dstWork == p.2.dstWork &&
   p.1.dstEid == p.2.dstEid
 
-theorem all_22_divergent_modifications_verified :
+theorem all_23_divergent_modifications_verified :
     verifiedDivergentModificationPairs.all isConcurrentModificationPair = true := by
   decide
 
@@ -2285,7 +2288,7 @@ theorem all_3_convergent_modifications_verified :
     verifiedConvergentModificationPairs.all isConcurrentModificationPair = true := by
   decide
 
-/-- **Metateoremă de necomutativitate aplicată pe TOATE cele 61 coliziuni de inserare reale**:
+/-- **Metateoremă de necomutativitate aplicată pe TOATE cele 58 coliziuni de inserare reale**:
     pentru orice pereche din `verifiedInsertCollisionPairs`, orice stare inițială `s` și orice texte distincte `h1 ≠ h2`,
     ordinea promulgării schimbă inevitabil textul final al legii. -/
 theorem every_verified_insert_collision_is_order_dependent :
@@ -2294,20 +2297,20 @@ theorem every_verified_insert_collision_is_order_dependent :
       applyPatch pair.1 h1 (applyPatch pair.2 h2 s) ≠ applyPatch pair.2 h2 (applyPatch pair.1 h1 s) := by
   intro pair hmem h1 h2 s hdiff
   have hcol : isConcurrentInsertCollision pair.1 pair.2 = true :=
-    (List.all_eq_true.mp all_61_insert_collisions_verified) pair hmem
+    (List.all_eq_true.mp all_58_insert_collisions_verified) pair hmem
   exact insert_collision_non_commutative pair.1 pair.2 h1 h2 s hcol hdiff
 
-/-- **Metateoremă de necomutativitate aplicată pe TOATE cele 14 conflicte abrogare vs. modificare reale**:
+/-- **Metateoremă de necomutativitate aplicată pe TOATE cele 21 conflicte abrogare vs. modificare reale**:
     indiferent de textul propus, ordinea promulgării lasă unitatea fie abrogată, fie activă. -/
 theorem every_verified_repeal_vs_modify_is_order_dependent :
     ∀ pair ∈ verifiedRepealVsModifyPairs, ∀ (h1 h2 : Nat) (s : StatuteState),
       applyPatch pair.1 h1 (applyPatch pair.2 h2 s) ≠ applyPatch pair.2 h2 (applyPatch pair.1 h1 s) := by
   intro pair hmem h1 h2 s
   have hconf : isConcurrentRepealVsModify pair.1 pair.2 = true :=
-    (List.all_eq_true.mp all_14_repeal_vs_modify_verified) pair hmem
+    (List.all_eq_true.mp all_21_repeal_vs_modify_verified) pair hmem
   exact repeal_vs_modify_non_commutative pair.1 pair.2 h1 h2 s hconf
 
-/-- **Metateoremă de necomutativitate aplicată pe TOATE cele 22 rescrieri divergente reale**:
+/-- **Metateoremă de necomutativitate aplicată pe TOATE cele 23 rescrieri divergente reale**:
     pentru orice pereche din `verifiedDivergentModificationPairs` cu texte diferite (`h1 ≠ h2`),
     ordinea promulgării determină care versiune suprascrie legea. -/
 theorem every_verified_divergent_modification_is_order_dependent :
@@ -2316,7 +2319,7 @@ theorem every_verified_divergent_modification_is_order_dependent :
       applyPatch pair.1 h1 (applyPatch pair.2 h2 s) ≠ applyPatch pair.2 h2 (applyPatch pair.1 h1 s) := by
   intro pair hmem h1 h2 s hdiff
   have hmod : isConcurrentModificationPair pair = true :=
-    (List.all_eq_true.mp all_22_divergent_modifications_verified) pair hmem
+    (List.all_eq_true.mp all_23_divergent_modifications_verified) pair hmem
   unfold isConcurrentModificationPair at hmod
   simp only [Bool.and_eq_true, bne_iff_ne, beq_iff_eq] at hmod
   rcases hmod with ⟨⟨⟨⟨_, hop1⟩, hop2⟩, hwork⟩, heid⟩

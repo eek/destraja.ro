@@ -143,6 +143,10 @@ export default function PrivacyPage() {
 
         <h3 className={h3}>Ce nu trimitem</h3>
         <Ticks items={NOT_SENT} icon={X} tone="text-muted" />
+        <p className={p}>
+          Până pe 22 decembrie 2026, dacă acceptaseși statisticile, Google primea și textul căutat pe site, pentru că el face parte din adresa
+          paginii de rezultate. A fost greșeala noastră și am reparat-o.
+        </p>
 
         <h3 className={h3}>Cookie-urile Google Analytics</h3>
         <p className={p}>Apar doar după ce accepți și dispar când refuzi.</p>

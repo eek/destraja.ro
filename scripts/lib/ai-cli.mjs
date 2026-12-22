@@ -66,10 +66,18 @@ skill_mcp_dependency_install = false
 
 export const MODEL_KEYS = ['agy', 'claude', 'codex'];
 // CLAUDE_MODEL din mediu alege altul, pentru comparații între modele (ca AGY_MODEL).
-export const CLAUDE_MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
+// Opus 5.6 din 23 decembrie 2026 (înainte 5.5). Pe 15 proiecte, cu cererea și efortul analizelor, judecate orb: GPT-6.1 Sol îl
+// preferă la 13, Gemini 4 Neon la 8. Amândoi îi găsesc mult mai puține greșeli (10 față de 59, 4 față de 34) și ceva mai
+// multe prevederi scăpate (26 față de 22, 32 față de 24). Efortul „high” n-a adus nimic
+// (~/work/destraja-eval/models/runs/2026-12-22-claude-opus-5-6@medium-…).
+export const CLAUDE_MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-6';
 // Cât gândește Claude. Îl spunem mereu: fără el, fiecare mașină îl lua pe al ei („medium” pe VM; pe Mac, din setările
 // personale, „xhigh”, de patru ori mai lent), deci o analiză făcută aici când VM-ul nu răspunde era făcută altfel.
 export const CLAUDE_EFFORT = 'medium';
+// Claude Code 2.1.318, de pe VM, nu cunoaște Opus 5.6 și îi presupune o fereastră mică: 700.000 de caractere veneau înapoi cu
+// „Prompt is too long”, deși 5.5 le citea. `[1m]` cere fereastra de un milion de tokeni; merge și pe Mac. În date rămâne numele simplu.
+const WIDE_WINDOW = new Set(['claude-opus-5-6']);
+export const claudeCliModel = (id) => (WIDE_WINDOW.has(id) ? `${id}[1m]` : id);
 // Modelul Gemini al analizelor: Neon High din 19 noiembrie 2026 (înainte Hydrogen High, din 13 noiembrie; înainte Argon High).
 // Pe 10 proiecte, cu tot textul, judecat orb de Claude și GPT 6.2 Sol: găsește mai mult decât Hydrogen (13 din 20 de
 // judecăți) și Argon (14 din 20), cu scoruri apropiate de ale celorlalte modele. Carbon găsește și mai mult, dar umflă
@@ -170,7 +178,7 @@ function args(model, mode, codexModel, agyModel, claudeModel) {
     return [
       '-p',
       '--model',
-      id,
+      claudeCliModel(id),
       '--effort',
       effort,
       '--tools',

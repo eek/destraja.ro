@@ -24,6 +24,7 @@ test('modelFullName: versiunea Gemini care a scris analiza', () => {
   assert.equal(modelFullName('agy', 'gemini-4-neon-high'), 'Gemini 4 Neon');
   assert.equal(modelFullName('agy'), 'Gemini 4 Argon');
   assert.equal(modelFullName('claude'), 'Claude Opus 5.5');
+  assert.equal(modelFullName('claude', 'claude-opus-5-6'), 'Claude Opus 5.6');
 });
 
 test('limitele scrise pe /metodologie sunt cele din scripturi', () => {

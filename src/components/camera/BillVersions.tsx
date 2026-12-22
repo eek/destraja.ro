@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { Amendment, BillAmendments, BillVersion, BillVersions as Versions, RemainingItem, VersionChange, VersionItem } from '@/lib/types';
 import { MODELS } from '@/lib/site';
 import { RISK } from '@/lib/risk';
+import { readAlike } from '@/lib/score-history';
 import { fmt } from '@/lib/format';
 import { RiskChip, panel } from '@/components/ui';
 import { EFFECT, Mark } from './effect';
@@ -267,8 +268,8 @@ export default function BillVersions({ data, amendments = null, pages = new Set(
   // Cu o comparație din analiza anterioară, scorurile formelor vin din analize diferite: nu le explicăm diferența.
   const mismatch = !data.stale && ((improving && delta >= 0.3) || (worsening && delta <= -0.3));
   const quoted = main.changes.some(hasQuotes);
-  // Formele citite cu aceeași metodă și același Gemini: diferența de scor e a textului. null = comparații mai vechi, fără metodă.
-  const readAlike = versions.every((v) => v.method) ? versions.every((v) => v.method === versions[0].method && (v.agyModel ?? null) === (versions[0].agyModel ?? null)) : null;
+  // Formele citite cu aceeași metodă și aceleași modele: diferența de scor e a textului. null = comparații mai vechi, fără metodă.
+  const alike = versions.every((v) => v.method) ? versions.every((v) => readAlike(v, versions[0])) : null;
 
   return (
     <section aria-labelledby="versiuni" className={`${panel} mt-6 p-6 sm:p-7`}>
@@ -470,11 +471,11 @@ export default function BillVersions({ data, amendments = null, pages = new Set(
           Scorurile celor trei modele, pe fiecare formă
           <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden />
         </summary>
-        {readAlike !== null && (
+        {alike !== null && (
           <p className="mt-3 max-w-[68ch] text-sm leading-6 text-body">
-            {readAlike
+            {alike
               ? 'Formele au fost citite la fel: tot textul fiecăreia, cu aceleași modele. Diferența dintre scoruri vine din text, în marja de până la un punct dintre două analize.'
-              : 'Formele n-au fost citite la fel (altă metodă sau alt model Gemini), așa că diferența dintre scoruri nu vine doar din text.'}
+              : 'Formele n-au fost citite la fel (altă metodă sau alte modele), așa că diferența dintre scoruri nu vine doar din text.'}
           </p>
         )}
         <ul className="mt-3 divide-y divide-line">

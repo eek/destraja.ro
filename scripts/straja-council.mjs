@@ -15,7 +15,7 @@ import { clean, quoteKey, verifiedQuote } from './lib/quotes.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { baselineForAnalysis, lawFromStage } from './lib/baseline.mjs';
 import { COMPARE_SCHEMA, COUNCIL_METHOD, Inputs, baselineFormOf, basisReasons, checkForm, compareBasisFrom, compareFindings, freshness, mainFormKey, withOrdinance } from './lib/fresh.mjs';
-import { FIRST_CHARS_METHOD, agyModelOf, nextHistory } from './lib/score-history.mjs';
+import { FIRST_CHARS_METHOD, agyModelOf, claudeModelOf, nextHistory, sameModels } from './lib/score-history.mjs';
 import { GROUPS, commonGroups, correctionFacts, foreignForm, publishedDocuments, readAnswer } from './lib/council.mjs';
 import { sameBillTitle } from './lib/senat-link.mjs';
 import { BACKFILL_PER_DAY, OUG_FORM, OUG_MEMO, OUG_TEXT, newestFirst, ougBefore, ougBill, ougConsensus, ougPromptParts } from './lib/oug.mjs';
@@ -1072,8 +1072,8 @@ async function versionsForBill(sheet, force, recompare = false) {
   return true;
 }
 
-/** Cum a fost citită o formă: metoda și modelul Gemini, ca pagina să spună dacă scorurile formelor se pot compara direct. */
-const versionMethod = (an) => ({ method: an.coverage?.method ?? FIRST_CHARS_METHOD, agyModel: agyModelOf(an) });
+/** Cum a fost citită o formă: metoda și modelele Gemini și Claude, ca pagina să spună dacă scorurile formelor se pot compara direct. */
+const versionMethod = (an) => ({ method: an.coverage?.method ?? FIRST_CHARS_METHOD, agyModel: agyModelOf(an), claudeModel: claudeModelOf(an) });
 const senateBills = () => readJsonFile(BILLS_FILE) ?? [];
 const textsOnDisk = (slug) => {
   const dir = path.join(TEXT_DIR, slug);
@@ -1137,14 +1137,17 @@ async function senateVersionsForBill(bill, force = false, recompare = false) {
   analyses.actualizata = { ...main, version: 'actualizata' };
   const initFile = path.join(dir, 'initiator.json');
   const init = !force ? readJsonFile(initFile) : null;
-  const sameMethod = init && init.coverage?.method === main.coverage?.method && agyModelOf(init) === agyModelOf(main);
+  const sameMethod = init && init.coverage?.method === main.coverage?.method && sameModels(init, main);
   const initStale = init && (checkForm(new Inputs(ROOT_DIR), bill.slug, 'initiator') ?? []).length > 0;
   // Învechită (alt text, altă bază, altă metodă): se reface de la capăt; incompletă: doar modelele lipsă.
   analyses.initiator =
     sameMethod && !initStale && !missingModels(init)
       ? init
       : await analyzeBillWithCouncil(bill, force || (Boolean(init) && (!sameMethod || initStale)), { texts, version: 'initiator', outFile: initFile, partial: Boolean(initStale), refresh: Boolean(initStale) && !ONLY_MODELS });
-  if (agyModelOf(analyses.initiator) !== agyModelOf(main)) console.log(`   ⚠️ ${bill.id}: Gemini diferă între forme (${agyModelOf(analyses.initiator)} / ${agyModelOf(main)}); rulează cu AGY_MODEL=${agyModelOf(main)}`);
+  if (!sameModels(analyses.initiator, main)) {
+    const of = (an) => [agyModelOf(an), claudeModelOf(an)].join(' și ');
+    console.log(`   ⚠️ ${bill.id}: formele sunt citite cu modele diferite (${of(analyses.initiator)} / ${of(main)}); refă analiza principală`);
+  }
 
   const summaryFile = path.join(VERSIONS_DIR, `${bill.slug}.json`);
   const previous = readJsonFile(summaryFile);

@@ -3,7 +3,7 @@
 // ține propunerea de amendament pentru comisie (aceleași patru câmpuri: articol, text propus, motivare, observații).
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { type ListMove, listMove } from './score-history';
+import { type ListMove, claudeOf, listMove } from './score-history';
 import type { Amendment, BalanceSummary, BillAmendments, BillAnalysis, BillVersion, BillVersions, CdepSigned } from './types';
 import { isStale, staleness } from './fresh';
 import { getBalanceSummary } from './balance';
@@ -187,7 +187,7 @@ export async function getBillVersions(slug: string): Promise<BillVersions | null
   const mainKey = /^b\d/.test(slug) ? 'actualizata' : main?.version;
   const scores = (a: BillAnalysis) => Object.fromEntries((['agy', 'claude', 'codex'] as const).map((k) => [k, a.council[k]?.status === 'ok' ? a.council[k].riskScore : null]));
   const versions = v.versions.map((x) =>
-    main && x.key === mainKey ? { ...x, riskScore: main.consensus.riskScore, riskLevel: main.consensus.riskLevel, scores: scores(main) as BillVersion['scores'], method: main.coverage?.method ?? x.method, agyModel: main.council.agy?.status === 'ok' ? (main.council.agy.modelId ?? x.agyModel) : null } : x,
+    main && x.key === mainKey ? { ...x, riskScore: main.consensus.riskScore, riskLevel: main.consensus.riskLevel, scores: scores(main) as BillVersion['scores'], method: main.coverage?.method ?? x.method, agyModel: main.council.agy?.status === 'ok' ? (main.council.agy.modelId ?? x.agyModel) : null, claudeModel: claudeOf(main) } : x,
   );
   return { ...v, versions, stale: isStale(staleness(slug).versions) };
 }

@@ -319,6 +319,8 @@ export interface BillVersion {
   /** Cum a fost citită: metoda (whole-text-v1 sau first-14k) și modelul Gemini; lipsesc la comparațiile mai vechi. */
   method?: string;
   agyModel?: string | null;
+  /** Din 22 decembrie 2026; mai vechi, e mereu Opus 5.5. */
+  claudeModel?: string | null;
 }
 
 /**

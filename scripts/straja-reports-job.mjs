@@ -16,13 +16,15 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { guardArgs } from './lib/args.mjs';
-import { repairData, unfinishedCode } from './lib/publish-gate.mjs';
+import { lockHeld, repairData, takeLock, unfinishedCode } from './lib/publish-gate.mjs';
 
 guardArgs(import.meta.url);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DAILY_LOCK = path.join(ROOT, 'ops', 'daily.lock');
 const LOCK = path.join(ROOT, 'ops', 'reports.lock');
+// Ținut cât se publică, de oricine: rularea zilnică, jobul acesta sau npm run deploy.
+const BUILD_LOCK = path.join(ROOT, 'ops', 'build.lock');
 const PUBLISH_PAUSE = path.join(ROOT, '.cache', 'publish-paused');
 const UNPUBLISHED = path.join(ROOT, '.cache', 'rapoarte-nepublicate');
 const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' });
@@ -45,25 +47,14 @@ function run(cmd, argv, timeoutMs = 1_800_000) {
   });
 }
 
-const alive = (file) => {
-  if (!fs.existsSync(file)) return false;
-  try {
-    process.kill(Number(fs.readFileSync(file, 'utf8')), 0);
-    return true;
-  } catch {
-    return false;
-  }
-};
-
 async function main() {
-  if (alive(DAILY_LOCK) || alive(LOCK)) return;
+  if (lockHeld(DAILY_LOCK)) return;
   const unfinished = unfinishedCode(ROOT);
   if (unfinished) {
     console.log(`${new Date().toISOString()} rapoartele așteaptă: ${unfinished}`);
     return;
   }
-  fs.mkdirSync(path.dirname(LOCK), { recursive: true });
-  fs.writeFileSync(LOCK, String(process.pid));
+  if (!takeLock(LOCK)) return;
   try {
     const paused = fs.existsSync(PUBLISH_PAUSE);
     const triage = await run('node', ['scripts/straja-reports.mjs', '--defer-notify'], 0);
@@ -71,6 +62,7 @@ async function main() {
     const decided = (counts.fixed ?? 0) + (counts.rejected ?? 0);
     if (decided) fs.writeFileSync(UNPUBLISHED, day);
     if (decided && !paused) {
+      while (!takeLock(BUILD_LOCK)) await new Promise((resolve) => setTimeout(resolve, 30_000));
       const { replaced } = repairData(ROOT, { keepIn: path.join(ROOT, '.cache', 'date-respinse', day) });
       for (const r of replaced) output += `\n⚠️ data/${r.file} (${r.slug}): ${r.why}; ${r.day ? `varianta din ${r.day}` : 'lipsește'}\n`;
       await run('git', ['add', 'data/reports', 'data/analyses']);
@@ -78,6 +70,7 @@ async function main() {
       const migrate = await run('npx', ['wrangler', 'd1', 'migrations', 'apply', 'lastraja', '--remote']);
       const build = migrate.ok && (await run('npx', ['next', 'build'], 3_600_000));
       const deploy = build?.ok && (await run('npx', ['wrangler', 'deploy']));
+      fs.rmSync(BUILD_LOCK, { force: true });
       // E-mailul spune că rezultatul e pe pagină; fără publicare îl lăsăm pentru rularea următoare.
       if (deploy?.ok) {
         fs.rmSync(UNPUBLISHED, { force: true });

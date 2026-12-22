@@ -48,8 +48,8 @@ function steps(f: TechFacts): Step[] {
     { n: 5, name: 'Parlamentarii', text: 'Contactele oficiale de pe cdep.ro și senat.ro, câteva fișe pe zi: la cdep.ro cerem cel mult o pagină pe minut.' },
     { n: 6, name: 'Rapoartele', text: 'Greșelile semnalate de cititori, comparate de cele trei modele cu textul oficial. Nu așteaptă dimineața: ne uităm la fiecare 10 minute.' },
     { n: 7, name: 'Memoriile', text: 'Documentul .docx al proiectelor noi sau corectate. Numele tău îl completezi în browser.' },
-    { n: 8, name: 'Publicarea', text: 'Fără date valide nu publicăm. Apoi site-ul static, construit și urcat pe Cloudflare.' },
-    { n: 9, name: 'Alertele', text: 'Ediția zilei pe e-mail, doar după o publicare reușită și doar cu ce e nou.' },
+    { n: 8, name: 'Publicarea', text: 'Datele se verifică, apoi site-ul static se construiește și urcă pe Cloudflare. De două ori pe zi: întâi cu proiectele noi, apoi cu presa, organizațiile și restul.' },
+    { n: 9, name: 'Alertele', text: 'Ediția zilei pe e-mail, după prima publicare și doar cu ce e nou. Cel mult una pe zi.' },
     { n: 10, name: 'GitHub', text: 'Datele zilei intră într-un commit, lângă tot istoricul lor.' },
   ];
 }

@@ -49,7 +49,7 @@ export default function ConfirmSubscription() {
           <Check className="mt-1.5 h-5 w-5 shrink-0" aria-hidden />
           <span>
             Gata, abonarea e confirmată. Primești <strong className="font-semibold">„{levelLabel(state.level)}”</strong> în zilele lucrătoare
-            în care apare ceva nou la Senat, de obicei după-amiaza.
+            în care apare ceva nou la Senat, de obicei în jurul prânzului.
           </span>
         </p>
         <div className="mt-8 flex flex-wrap gap-3">

@@ -42,8 +42,8 @@
 //    ce s-a mai întâmplat (straja-istoric)
 // 8. datele de contact ale parlamentarilor (straja-mps): inițiatorii noi, apoi cel mult 15 fișe de deputați mai vechi de 3
 //    săptămâni, în pauza comună a cdep.ro; ordonanțele vechi (straja-council --oug --backfill)
-// 9. textul articolelor pomenite pe toate paginile (straja-citari → data/citari), motorul de trimiteri și conflicte + Akoma
-//    Ntoso + Lean 4 (straja-trimiteri-daily → .cache/trimiteri + data/trimiteri.json), jurnalul complet, memoriile învechite
+// 9. textul articolelor pomenite pe toate paginile (straja-citari → data/citari), motorul de trimiteri și conflicte
+//    (straja-trimiteri-daily → .cache/trimiteri + data/trimiteri.json), jurnalul complet, memoriile învechite
 // 10. documentele verificate la sursă (straja-documente --verifica: o cincime pe zi), apoi arhiva lor, în R2 și pe NAS
 //
 // A doua publicare trece prin aceleași porți și se face doar dacă s-a schimbat ceva din ce intră în build. E și plasa primei:
@@ -97,7 +97,7 @@
 //   --skip-mps    fără datele de contact ale parlamentarilor
 //   --skip-pairwise  fără comparația pe perechi, chiar dacă există .cache/pairwise-on
 //   --skip-oug-backfill  fără recuperarea ordonanțelor vechi (cele noi se analizează oricum)
-//   --skip-trimiteri  fără motorul zilnic de trimiteri/conflicte legislative + Lean 4
+//   --skip-trimiteri  fără motorul zilnic de trimiteri/conflicte legislative
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -157,10 +157,9 @@ const DIGEST_PENDING = path.join(DATA, 'digests', 'pending.json');
 // Ce au primit deja abonații; `day` e ziua ultimei ediții plecate întregi (sau fără nimic nou de trimis).
 const DIGEST_STATE = path.join(DATA, 'digests', 'state.json');
 // Ce intră în commit-ul zilei, și ziua datelor rămase necomise la o rulare trecută.
-// lean/…/Generated: faptele Lean pe care motorul de trimiteri le regenerează din arhiva actelor.
 // scripts/trimiteri/audits: registrele în care verificările zilnice pe PDF (verify-bill-findings.mjs și conflictele)
 // scriu ce au confirmat sau infirmat; fără ele în commit, rezultatele rămâneau doar pe Mac.
-const COMMIT_PATHS = ["data", "public/docs", "public/email", "lean/StrajaLegi/StrajaLegi/Generated", "scripts/trimiteri/audits"];
+const COMMIT_PATHS = ["data", "public/docs", "public/email", "scripts/trimiteri/audits"];
 const COMMIT_PENDING = path.join(ROOT, '.cache', 'commit-pending');
 const COMMIT_TRIES = 4;
 const COMMIT_WAIT_MS = 10 * 60_000;
@@ -919,7 +918,7 @@ async function sources() {
   const ougCouncil = await step('Ordonanțe: analize noi', 'node', ['scripts/straja-council.mjs', '--oug', '--new']);
   if (!ougCouncil.ok) fail('analizele ordonanțelor noi au eșuat');
 
-  // Proiectele puse în consultare de ministere (MF, MEC, MS, MMAP; scripts/straja-guvern.mjs → data/guvern/index.json),
+  // Proiectele puse în consultare de ministere (MF, MEC, MS, MMAP, MMFTSS, ME; scripts/straja-guvern.mjs → data/guvern/index.json),
   // cât încă se pot trimite propuneri: paginile de transparență, o cerere la 3 secunde pe site, documentele o singură
   // dată (.cache/guvern). Apoi analiza celor deschise și neanalizate, de la termenul cel mai apropiat, cel mult 5 pe zi.
   // Nu oprește nimic: la o eroare rămân proiectele și analizele de ieri, iar ce n-a fost analizat vine mâine.
@@ -1140,6 +1139,8 @@ async function upkeep() {
     // pentru publicațiile fără feed, rulează lunea (mai jos).
     const newsIndex = await step('Presă din index', 'node', ['scripts/straja-news.mjs', '--index']);
     if (!newsIndex.ok) fail('presa din index a eșuat');
+    const stuck = newsIndex.tail.match(/⚠️ indexul de știri: (.*)/);
+    if (stuck) fail(`indexul de știri: ${stuck[1]}`);
   }
 
   // Căutarea pe web cu cele trei modele, lunea: ține cât îi trebuie (pe 9 noiembrie a trecut de 90 de minute). Fiecare
@@ -1208,8 +1209,8 @@ async function upkeep() {
   if (!citari.ok) fail('textul articolelor pomenite a eșuat');
 
   if (!args.has('--skip-trimiteri')) {
-    // Verificare deterministă zilnică (0 tokene LLM): linter proiecte, conflicte concurente, Akoma Ntoso 3.0 XML,
-    // verificare formală Lean 4, coadă de triaj PDF (.cache/trimiteri/trimiteri-daily-queue.md) și data/trimiteri.json.
+    // Verificare deterministă zilnică (0 tokene LLM): linter proiecte, conflicte concurente,
+    // coadă de triaj PDF (.cache/trimiteri/trimiteri-daily-queue.md) și data/trimiteri.json.
     const trimiteri = await step('Trimiteri și conflicte legislative', 'node', ['scripts/straja-trimiteri-daily.mjs'], { timeoutMs: 2_400_000 });
     const tr = trimiteri.tail.match(/✅ trimiteri: (\{.*\})/);
     if (!trimiteri.ok) fail('verificarea trimiterilor legislative a eșuat');
@@ -1219,7 +1220,7 @@ async function upkeep() {
       if (t.new_conflicts) note(`${t.new_conflicts} conflicte noi de verificat pe PDF`);
       if (t.new_bills) note(`${t.new_bills} semnalări noi în proiecte`);
       log(
-        `Trimiteri: ${t.bills} semnalări proiecte (${t.unverified_bills} de triat, ${t.new_bills} noi azi), ${t.conflicts} conflicte (${t.unverified_conflicts} de triat, ${t.new_conflicts} noi azi), Lean ${t.lean_ok ? 'OK' : 'omis'}`,
+        `Trimiteri: ${t.bills} semnalări proiecte (${t.unverified_bills} de triat, ${t.new_bills} noi azi), ${t.conflicts} conflicte (${t.unverified_conflicts} de triat, ${t.new_conflicts} noi azi)`,
       );
     }
   }

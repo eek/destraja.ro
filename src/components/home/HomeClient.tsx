@@ -101,7 +101,7 @@ const STEPS: { title: string; text: string; legend?: boolean }[] = [
   },
   {
     title: 'Modelele AI le citesc.',
-    text: 'Primești o propoziție pe înțeles și o notă de risc de la 0 la 10. Pe pagina proiectului vezi nota fiecărui model care l-a citit (Gemini, Claude, ChatGPT) și unde nu sunt de acord.',
+    text: 'Primești o propoziție pe înțeles și o notă de risc de la 1 la 10. Pe pagina proiectului vezi nota fiecărui model care l-a citit (Gemini, Claude, ChatGPT) și unde nu sunt de acord.',
     legend: true,
   },
   {
@@ -186,7 +186,7 @@ export default function HomeClient({
               <span className="block font-medium text-ink">Să știi ce se pregătește.</span>
             </h1>
             <p className="mt-3 max-w-[50ch] text-base text-body sm:mt-5 sm:text-lg sm:leading-8">
-              Modelele AI citesc proiectele de lege, spun pe înțeles ce schimbă și dau o notă de risc de la 0&nbsp;la&nbsp;10. Tu îți spui părerea la timp.
+              Modelele AI citesc proiectele de lege, spun pe înțeles ce schimbă și dau o notă de risc de la 1&nbsp;la&nbsp;10. Tu îți spui părerea la timp.
             </p>
           </div>
           <div className="mt-5 max-w-[40rem] sm:mt-7 lg:mt-0">

@@ -4,6 +4,7 @@ import Link from '@/components/site/Link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { getMoLaws, getMoPre1990, getMoStats, type MoCategory, type MoStats } from '@/lib/mo';
+import { getCdepIndex } from '@/lib/cdep';
 import { countWord, formatDateRo } from '@/lib/format';
 import { Container, linkCls, panel } from '@/components/ui';
 import Wall from '@/components/mo/Wall';
@@ -162,12 +163,14 @@ export default async function MonitorulOficialPage() {
     if (!prev || (prev.chamber !== 'camera' && l.chamber === 'camera')) byLaw.set(l.law, { slug, ...l });
   }
   const tracked = [...byLaw.values()];
+  // Un proiect venit de la Senat are pagina acolo, nu la Cameră.
+  const senatePage = new Map((await getCdepIndex())?.proiecte.flatMap((r) => (r.senat ? [[r.slug, r.senat] as const] : [])));
   const dd = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
   const voteItems = tracked
     .filter((t) => t.finalVoteOn)
     .map((t) => ({
       days: dd(t.finalVoteOn!, t.mo.date),
-      href: t.chamber === 'camera' ? `/camera/${t.slug}` : `/legi/${t.slug}`,
+      href: t.chamber === 'camera' && !senatePage.has(t.slug) ? `/camera/${t.slug}` : `/legi/${senatePage.get(t.slug) ?? t.slug}`,
       label: `Legea nr. ${t.law}: ${dd(t.finalVoteOn!, t.mo.date)} zile de la votul final la publicare`,
     }))
     .filter((v) => v.days >= 0);

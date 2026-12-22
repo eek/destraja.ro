@@ -23,7 +23,7 @@ import { billSentence, decode, domainOf, fetchPage, isoFromRo, mapLimit, matchDo
 import { articleDay } from './lib/alert-facts.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { isPressArticle } from '../src/lib/press.ts';
-import { chamberBills, lawNumbers, numberLine } from './lib/news-bills.mjs';
+import { chamberBills, indexProblem, lawNumbers, numberLine } from './lib/news-bills.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -167,12 +167,16 @@ function indexCandidates() {
     return null;
   }
   const since = new Date(Date.now() - INDEX_DAYS * 864e5).toISOString().slice(0, 16);
-  const remote = `cd ~/app/service && PYTHONPATH=$HOME/app DESTRAJA_DATA=$HOME/data/destraja/data ~/venv/bin/python news.py candidati --since ${since} --min ${INDEX_MIN}`;
+  const remote = `cd ~/app/service && PYTHONPATH=$HOME/app DESTRAJA_DATA=$HOME/data/destraja/data ~/venv/bin/python news.py candidati --since ${since} --min ${INDEX_MIN} --cu-stare`;
   const key = path.join(os.homedir(), '.ssh', 'destraja_search_vm');
   const res = spawnSync('ssh', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', '-o', 'IdentitiesOnly=yes', '-o', 'IdentityAgent=none', '-i', key, '-J', jump, SEARCH_VM, remote], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: 120_000 });
   if (res.status !== 0) throw new Error(`indexul de știri nu răspunde: ${(res.stderr || '').trim().split('\n').at(-1)}`);
   const bySlug = {};
-  for (const m of JSON.parse(res.stdout)) (bySlug[m.slug] ??= []).push(m);
+  const { gata, asteapta, candidati } = JSON.parse(res.stdout);
+  const problem = indexProblem(gata, asteapta);
+  // Rândul acesta ajunge în e-mailul rulării (straja-daily.mjs).
+  if (problem) console.log(`⚠️ indexul de știri: ${problem}`);
+  for (const m of candidati) (bySlug[m.slug] ??= []).push(m);
   return bySlug;
 }
 

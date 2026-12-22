@@ -15,7 +15,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'node:module';
 import { openStore } from './store.mjs';
-import { aknRef } from './akn.mjs';
 import { parseDocument, checkUnitPath } from './doc.mjs';
 import { buildActIndex, extractReferences, findActMentions, isInsideActTitle } from './resolver.mjs';
 import { createRedirectFinder, createBlameTracer } from './redirect.mjs';
@@ -541,7 +540,6 @@ export function runBillLint({
               cite: adopting ? `${tgt.code_name ?? tgt.cite} (${adopting.cite})` : tgt.cite,
               status: eff.status,
               unit_id: null,
-              akn: aknRef(tgt, null, adopting),
             },
             quote: (ptObj.text ?? '').split('\n')[0].slice(0, 420),
             redirect,
@@ -629,7 +627,6 @@ export function runBillLint({
                     cite: adopting ? `${targetTextAct.code_name ?? targetTextAct.cite} (${adopting.cite})` : targetTextAct.cite,
                     status: targetEff?.status ?? targetTextAct.status,
                     unit_id: insId,
-                    akn: aknRef(targetTextAct, insId, adopting),
                     integrated: targetEntry.integrated,
                     valid_from: targetEntry.validFrom,
                     existing_text: chk.text?.slice(0, 320) ?? null,
@@ -695,7 +692,6 @@ export function runBillLint({
                 cite: adopting ? `${targetTextAct.code_name ?? targetTextAct.cite} (${adopting.cite})` : targetTextAct.cite,
                 status: targetEff?.status ?? targetTextAct.status,
                 unit_id: uid,
-                akn: aknRef(targetTextAct, uid, adopting),
                 doc_source: targetEntry.docSource,
                 integrated: targetEntry.integrated,
                 valid_from: targetEntry.validFrom,
@@ -747,7 +743,6 @@ export function runBillLint({
                   cite: adopting ? `${rTgt.code_name ?? rTgt.cite} (${adopting.cite})` : rTgt.cite,
                   status: rEff.status,
                   unit_id: uid,
-                  akn: aknRef(rTgt, uid, adopting),
                 },
                 ref_raw: ref.raw,
                 quote: ref.sentence.slice(0, 480),
@@ -777,7 +772,6 @@ export function runBillLint({
                   cite: adopting ? `${rEntry.textAct.code_name ?? rEntry.textAct.cite} (${adopting.cite})` : rEntry.textAct.cite,
                   status: rEff?.status ?? rEntry.textAct.status,
                   unit_id: uid,
-                  akn: aknRef(rEntry.textAct, uid, adopting),
                   unit_text: rChk.text?.slice(0, 260) ?? null,
                 },
                 ref_raw: ref.raw,

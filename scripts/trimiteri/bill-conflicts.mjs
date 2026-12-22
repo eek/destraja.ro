@@ -13,7 +13,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'node:module';
 import { openStore } from './store.mjs';
-import { aknRef } from './akn.mjs';
 import { buildActIndex } from './resolver.mjs';
 import {
   loadBillMetadata,
@@ -288,7 +287,6 @@ export function runBillConflicts({
             url: `${BASE_URL}/acte/${act.slug}`,
             cite: adopting ? `${act.code_name ?? act.cite} (${adopting.cite})` : act.cite,
             unit_id: unitId,
-            akn: aknRef(act, unitId, adopting),
           },
           bills: c.bills
             .map(({ initiative: _init, ...b }) => b)

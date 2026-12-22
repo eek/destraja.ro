@@ -8,17 +8,17 @@
 // Ambele acoperă `kind IN ('lege','oug','og','hg','cod')`.
 //
 // Ieșiri:
-//   - `out/findings.ndjson` (o constatare per linie, etichetată cu `corpus_group`, ID-uri interne + Akoma Ntoso + blame)
-//   - `out/summary.json`    (statistici separate per grup + inventar `cod` + estimare `ordin` + top ținte abrogate + runtime)
+//   - `out/findings.ndjson` (o constatare per linie, etichetată cu `corpus_group`, ID-uri interne + blame)
+//   - `out/summary.json`    (statistici separate per grup + inventar `cod` + estimare `ordin` + top ținte abrogate + amenzi și pedepse cu minimul peste maxim + runtime)
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
-import { aknRef } from './akn.mjs';
 import { parseDocument, checkUnitPath } from './doc.mjs';
 import { buildActIndex, extractReferences } from './resolver.mjs';
 import { createRedirectFinder, createBlameTracer } from './redirect.mjs';
+import { sanctionRanges } from './sanctiuni.mjs';
 import { ACTE_DIR as DEFAULT_ACTE_DIR, TRIMITERI_CACHE_DIR as DEFAULT_OUT_DIR } from './paths.mjs';
 
 // Fraza păstrată în semnalare: cel mult 600 de caractere, în jurul trimiterii (într-o listă lungă, trimiterea poate fi
@@ -387,6 +387,7 @@ export function runScan({
     const ndjsonPath = path.join(outDir, 'findings.ndjson');
     outFd = fs.openSync(ndjsonPath, 'w');
     let nextFindingSeq = 1;
+    const sanctions = { ranges: 0, inverted: [] };
 
     function sourceBlock(srcAct, srcEntry, unitId, unitLabel) {
       const adopting = actIndex.adoptingActOf(srcAct);
@@ -399,7 +400,6 @@ export function runScan({
         status: srcAct.status,
         unit_id: unitId,
         unit_label: unitLabel,
-        akn: aknRef(srcAct, unitId, adopting),
         doc_source: srcEntry.docSource,
         integrated: srcEntry.integrated,
         valid_from: srcEntry.validFrom,
@@ -418,7 +418,6 @@ export function runScan({
         kind: targetAct.kind,
         status: eff?.status ?? targetAct.status,
         unit_id: unitId ?? null,
-        akn: aknRef(targetAct, unitId, adopting),
         doc_source: targetEntry?.docSource ?? null,
         integrated: targetEntry?.integrated ?? null,
         valid_from: targetEntry?.validFrom ?? null,
@@ -565,6 +564,11 @@ export function runScan({
       for (const item of scanItems) {
         gt.units_scanned++;
         ct.units_scanned++;
+        if (group === 'confirmed_in_force') {
+          const ranges = sanctionRanges(item.text);
+          sanctions.ranges += ranges.length;
+          for (const r of ranges) if (r.min > r.max) sanctions.inverted.push({ slug: srcAct.slug, unit_id: item.id, raw: r.raw });
+        }
         const { refs, stats } = extractReferences(item.text, actIndex, srcAct, {
           numbering: pd.numbering ?? 'arabic',
           allowBareInternal: item.section !== 'preamble' && !item.isAmendingUnit && !isAmendingAct,
@@ -858,6 +862,7 @@ export function runScan({
         unknown_not_repealed: finalizeGroupStats(groupStats.unknown_not_repealed),
       },
       combined: finalizeGroupStats(combinedStats),
+      sanctions,
     };
 
     const summaryPath = path.join(outDir, 'summary.json');

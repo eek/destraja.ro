@@ -16,7 +16,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'node:module';
 import { openStore } from './store.mjs';
-import { aknRef } from './akn.mjs';
 import { parseDocument, isRepealedText } from './doc.mjs';
 import { buildActIndex, extractReferences } from './resolver.mjs';
 import { ACTE_DIR as DEFAULT_ACTE_DIR, TRIMITERI_CACHE_DIR as DEFAULT_OUT_DIR } from './paths.mjs';
@@ -498,7 +497,6 @@ export function runCycleScan({
         url: `${BASE_URL}/acte/${act.slug}`,
         cite: adopting ? `${act.code_name ?? act.cite} (${adopting.cite})` : act.cite,
         unit_id: nm.unitPath,
-        akn: aknRef(act, nm.unitPath, adopting),
         is_definition: nm.isDef,
         defined_term: nm.definedTerm,
         article_title: nm.artTitle,

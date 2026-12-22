@@ -541,7 +541,7 @@ export default function HomeClient({
                 },
                 {
                   title: 'Modelele AI citesc proiectele.',
-                  text: `Primești o propoziție pe înțeles și un scor de risc de la 0 la 10. Pe pagina proiectului vezi nota fiecărui model care l-a citit (Gemini, Claude, ChatGPT) și unde nu sunt de acord.${
+                  text: `Primești o propoziție pe înțeles și un scor de risc de la 1 la 10. Pe pagina proiectului vezi nota fiecărui model care l-a citit (Gemini, Claude, ChatGPT) și unde nu sunt de acord.${
                     cam.onlyChatGpt > 0 ? ` La ${countWord(cam.onlyChatGpt, 'proiect', 'proiecte')} de la Cameră avem deocamdată doar analiza ChatGPT.` : ''
                   }`,
                   legend: true,

@@ -452,7 +452,7 @@ export default function CameraExplorer({
         <p className="mt-6 flex max-w-[70ch] items-start gap-2.5 text-sm leading-relaxed text-muted">
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <span>
-            Fiecare pătrățel e un proiect. Scorul, de la 0 la 10, e dat de modele AI: la {n(byModels.three)} au răspuns toate trei (Gemini, Claude și
+            Fiecare pătrățel e un proiect. Scorul, de la 1 la 10, e dat de modele AI: la {n(byModels.three)} au răspuns toate trei (Gemini, Claude și
             ChatGPT)
             {byModels.one > 0 && `, la ${n(byModels.one)} doar unul, iar atunci lângă scor scrie „1 din 3 modele”`}. Nu e un verdict juridic: verde înseamnă risc
             redus, nu „lege bună”.{' '}

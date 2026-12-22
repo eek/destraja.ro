@@ -33,10 +33,10 @@
   "consensus": {
     "riskScore": 4.7,
     "riskLevel": "yellow",
-    "plainTitle": "Pensii mai avantajoase pentru energeticienii și minerii din sectorul cărbunelui, dar și plafon mai mare de reducere a vârstei pentru toți",
-    "summaryTlDr": "Proiectul are un scop social legitim și corectează o problemă reală, adeverințele neunitare din energie. Însă dublează punctele suplimentare, ridică pentru toți asigurații plafonul reducerilor de vârstă și transformă retroactiv perioade din grupa II în condiții speciale, fără fișă de impact bugetar, fără sursă de finanțare și fără dispoziții tranzitorii.",
+    "plainTitle": "Pensii mai avantajoase pentru energeticienii și minerii din sectorul cărbunelui, dar și plafon mai mare de reducere a vârstei pentru toți, fără efect la bărbați",
+    "summaryTlDr": "Proiectul are un scop social legitim și corectează o problemă reală, adeverințele neunitare din energie. Însă dublează punctele suplimentare, ridică pentru toți asigurații plafonul reducerilor de vârstă, fără efect la bărbați, și transformă retroactiv perioade din grupa II în condiții speciale, fără fișă de impact bugetar, fără sursă de finanțare și fără dispoziții tranzitorii.",
     "initiatorClaim": "Inițiatorii spun că angajatorii din energie emit adeverințe eronate sau neunitare, mai ales după reorganizări societare, și că mentenanța nu e menționată expres în lege. Vor să responsabilizeze angajatorii și să readucă măsuri favorabile lucrătorilor din energie care existau în legislația anterioară.",
-    "realityCheck": "Efectul mecanic depășește problema adeverințelor. Art. 88 alin. (4) acordă un punct, în loc de 0,50, pentru fiecare lună lucrată la lit. h). Art. 54 alin. (2) ridică de la 11 la 13 ani plafonul cumulat al reducerilor de vârstă pentru toți asigurații, nu doar pentru energie. Art. 133 alin. (4) asimilează condițiilor speciale perioadele din grupa II de dinainte de 2001, deci perioade care azi dau 0,25 puncte pot ajunge să dea până la un punct pe lună. Partea cu adeverințele nu are termen de răspuns, sancțiune sau cale de atac, iar «activități asimilate» mentenanței e o noțiune nedefinită.",
+    "realityCheck": "Efectul mecanic depășește problema adeverințelor. Art. 88 alin. (4) acordă un punct, în loc de 0,50, pentru fiecare lună lucrată la lit. h). Art. 54 alin. (2) ridică de la 11 la 13 ani plafonul cumulat al reducerilor de vârstă pentru toți asigurații, nu doar pentru energie, dar la bărbați vârsta minimă de 54 de ani îl ține practic la 11. Art. 133 alin. (4) asimilează condițiilor speciale perioadele de la lit. h) din grupa II de dinainte de 2001, deci perioade care azi dau 0,25 puncte pot ajunge să dea până la un punct pe lună. Partea cu adeverințele nu are termen de răspuns, sancțiune sau cale de atac, iar «activități asimilate» mentenanței e o noțiune nedefinită.",
     "affectedGroups": [
       "Angajați & HR",
       "Toți cetățenii",
@@ -178,5 +178,75 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T14:33:07.621Z",
+    "checkedAt": "2026-12-22T18:27:07.901Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Pensii mai avantajoase pentru energeticienii și minerii din sectorul cărbunelui, dar și plafon mai mare de reducere a vârstei pentru toți",
+        "proofs": [
+          {
+            "wrong": "plafon mai mare de reducere a vârstei pentru toți",
+            "why": "La bărbați vârsta redusă nu poate coborî sub 54 de ani, deci față de vârsta standard de 65 de ani reducerea rămâne de cel mult 11 ani, oricât ar crește plafonul.",
+            "quote": "Vârstele de pensionare reduse în condițiile prevăzute la alin. (2) nu pot fi mai mici de 52 de ani pentru femei și de 54 de ani pentru bărbați.",
+            "article": "art. 54 alin. (3) din Legea nr. 360/2023"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Proiectul are un scop social legitim și corectează o problemă reală, adeverințele neunitare din energie. Însă dublează punctele suplimentare, ridică pentru toți asigurații plafonul reducerilor de vârstă și transformă retroactiv perioade din grupa II în condiții speciale, fără fișă de impact bugetar, fără sursă de finanțare și fără dispoziții tranzitorii.",
+        "proofs": [
+          {
+            "wrong": "ridică pentru toți asigurații plafonul reducerilor de vârstă",
+            "why": "La bărbați vârsta redusă nu poate coborî sub 54 de ani, deci față de vârsta standard de 65 de ani reducerea rămâne de cel mult 11 ani, oricât ar crește plafonul.",
+            "quote": "Vârstele de pensionare reduse în condițiile prevăzute la alin. (2) nu pot fi mai mici de 52 de ani pentru femei și de 54 de ani pentru bărbați.",
+            "article": "art. 54 alin. (3) din Legea nr. 360/2023"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Efectul mecanic depășește problema adeverințelor. Art. 88 alin. (4) acordă un punct, în loc de 0,50, pentru fiecare lună lucrată la lit. h). Art. 54 alin. (2) ridică de la 11 la 13 ani plafonul cumulat al reducerilor de vârstă pentru toți asigurații, nu doar pentru energie. Art. 133 alin. (4) asimilează condițiilor speciale perioadele din grupa II de dinainte de 2001, deci perioade care azi dau 0,25 puncte pot ajunge să dea până la un punct pe lună. Partea cu adeverințele nu are termen de răspuns, sancțiune sau cale de atac, iar «activități asimilate» mentenanței e o noțiune nedefinită.",
+        "proofs": [
+          {
+            "wrong": "plafonul cumulat al reducerilor de vârstă pentru toți asigurații, nu doar pentru energie",
+            "why": "La bărbați vârsta redusă nu poate coborî sub 54 de ani, deci față de vârsta standard de 65 de ani reducerea rămâne de cel mult 11 ani, oricât ar crește plafonul.",
+            "quote": "Vârstele de pensionare reduse în condițiile prevăzute la alin. (2) nu pot fi mai mici de 52 de ani pentru femei și de 54 de ani pentru bărbați.",
+            "article": "art. 54 alin. (3) din Legea nr. 360/2023"
+          },
+          {
+            "wrong": "perioadele din grupa II de dinainte de 2001",
+            "why": "Asimilarea privește doar perioadele din grupa II cu activități de la art. 28 alin. (1) lit. h), nu toate perioadele din grupa II.",
+            "quote": "perioada anterioară datei de 1 aprilie 2001 în care aceștia au desfășurat activități dintre cele prevăzute la art. 28 alin. (1) lit. h) în locurile de muncă încadrate conform legislației anterioare în grupa II de muncă",
+            "article": "art. I pct. 5"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Cine câștigă din plafonul de 13 ani",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Creșterea la 13 ani nu ajută bărbații: vârsta minimă de 54 de ani le lasă reducerea la cel mult 11 ani.",
+            "said": "dar modificarea este blocată pentru bărbați de pragul minim de 54 de ani lăsat intact în alin. (3)"
+          },
+          {
+            "model": "claude",
+            "says": "Plafonul urcă la 13 ani pentru toți asigurații, iar efectul bugetar e general, deși vârstele minime rămân.",
+            "said": "Limita minimă de 52/54 ani din alin. (3) rămâne, dar efectul bugetar e general și nu e motivat în expunerea de motive."
+          }
+        ],
+        "text": "Art. 54 alin. (3) rămâne: la bărbați vârsta redusă nu poate coborî sub 54 de ani, iar vârsta lor standard e 65, deci reducerea rămâne de cel mult 11 ani. Are dreptate Gemini.",
+        "article": "art. 54 alin. (3) din Legea nr. 360/2023",
+        "quote": "Vârstele de pensionare reduse în condițiile prevăzute la alin. (2) nu pot fi mai mici de 52 de ani pentru femei și de 54 de ani pentru bărbați."
+      }
+    ]
+  }
 }

@@ -28,6 +28,60 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-23',
+    items: [
+      {
+        kind: 'schimbat',
+        title: 'Proiectele noi și alertele vin în jurul prânzului',
+        text: 'Până acum site-ul se actualiza o singură dată, după-amiaza. Acum proiectele noi, cu analiza și cu „Ce e bine și ce strică”, apar în jurul prânzului, iar e-mailul cu noutăți pleacă atunci. Presa, pozițiile organizațiilor și comparațiile dintre forme vin după-amiaza, la a doua actualizare.',
+        link: { href: '/abonare', label: 'Primește noutățile pe e-mail' },
+        shot: { id: '2026-12-23-pranz', alt: 'Pagina „Alerte pe e-mail”: un e-mail în zilele lucrătoare în care apare ceva nou la Senat, de obicei în jurul prânzului' },
+      },
+      {
+        kind: 'schimbat',
+        title: 'Pagina unui proiect, în ordinea în care ai nevoie de ea',
+        text: 'Începe cu ce e bine și ce strică. Apoi spune unde e proiectul acum, când e următoarea ședință și, cât se mai poate, cum trimiți o opinie.',
+        link: { href: '/legi/b660-2026', label: 'Un exemplu, B660/2026' },
+        shot: { id: '2026-12-23-proiect', alt: 'B660/2026: „Ce e bine și ce strică” imediat sub titlu, cu 4 lucruri bune și 7 probleme, fiecare cu articolul din lege' },
+      },
+      {
+        kind: 'nou',
+        title: 'Rezumatul, comparat încă o dată cu textul',
+        text: 'Titlul și rezumatul fiecărui proiect nou sunt comparate din nou cu textul legii și cu ce au spus toate cele trei modele, iar ce e greșit se corectează. Unde modelele se contrazic, pagina arată ce spune fiecare și ce scrie în text. Proiectele mai vechi urmează pe rând.',
+        link: { href: '/camera/plx-365-2026', label: 'Un exemplu, Pl-x 365/2026' },
+        shot: { id: '2026-12-23-rezumat', alt: 'Pl-x 365/2026: „Pe ce nu sunt de acord modelele”, cu ce spune Gemini, ce spune Claude și ce scrie în art. 54 alin. (3)' },
+      },
+      {
+        kind: 'schimbat',
+        title: 'Prima pagină, mai scurtă',
+        text: 'Căutarea, proiectele la care se închide curând consultarea și ce s-a schimbat azi stau sus. Satul în 3D se încarcă doar dacă îl atingi, iar întrebarea despre statistici e o bară mică, jos, care nu mai acoperă pagina.',
+        link: { href: '/', label: 'Prima pagină' },
+        shot: { id: '2026-12-23-acasa', alt: 'Prima pagină: căutarea sus și „Se închide curând”, cu patru proiecte și termenele lor' },
+      },
+      {
+        kind: 'nou',
+        title: 'Încă două ministere: Munca și Energia',
+        text: 'Urmărim acum și proiectele pe care le pun în consultare Ministerul Muncii și Ministerul Energiei: salariul minim, pensiile, gazul pentru casnici.',
+        link: { href: '/guvern', label: 'Proiectele ministerelor' },
+        shot: { id: '2026-12-23-ministere', alt: 'Lista proiectelor în consultare la ministere; al doilea e o hotărâre a Ministerului Muncii, cu termen 23 decembrie' },
+      },
+      {
+        kind: 'corectat',
+        title: 'Căutarea spune când n-a găsit nimic',
+        text: 'Înainte, un cuvânt fără nicio potrivire aducea proiecte fără legătură. Acum scrie că n-a găsit nimic. Proiectele noi apar înaintea celor vechi, iar un număr de la Senat, ca L48/2022, duce la proiectul lui.',
+        link: { href: '/cauta', label: 'Caută' },
+        shot: { id: '2026-12-23-cautare', alt: 'Căutarea după „xilofon” spune că n-a găsit niciun proiect și propune alte cuvinte' },
+      },
+      {
+        kind: 'corectat',
+        title: 'Codurile, cu toate articolele lor',
+        text: 'Codul civil are acum toate articolele, pe rând; înainte, după articolul 999 textul era lipit într-unul singur. Constituția e un singur act, cu textul în vigoare. La ordonanțele respinse de Parlament scrie că au fost respinse și prin ce lege.',
+        link: { href: '/acte/constitutia-romaniei', label: 'Constituția României' },
+        shot: { id: '2026-12-23-coduri', alt: 'Pagina Constituției României: în vigoare, republicată în 2003, cu cuprinsul celor 156 de articole' },
+      },
+    ],
+  },
+  {
     date: '2026-12-22',
     items: [
       {

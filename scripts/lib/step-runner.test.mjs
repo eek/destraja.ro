@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runStep } from './step-runner.mjs';
+import { retryAfterSleep, runStep } from './step-runner.mjs';
 
 // Un ceas care merge cu ceasul adevărat, plus salturile cerute (somnul Mac-ului, simulat).
 function jumpingClock() {
@@ -43,4 +43,21 @@ test('runStep: o comandă care nu poate porni întoarce eroarea, nu oprește rul
   const res = await runStep('/nu/exista/comanda', [], { timeoutMs: 1000, tickMs: 20 });
   assert.equal(res.code, null);
   assert.match(res.error.message, /ENOENT/);
+});
+
+test('retryAfterSleep: se reia doar ce a căzut cât a dormit Mac-ul și nu trimite nimic', () => {
+  const balance = ['scripts/straja-balance.mjs', '--force'];
+  // 22 decembrie 2026: „Ce e bine și ce strică” (0 din 30), presa din index (cod 1), comparația pe perechi (serviciul mut).
+  assert.equal(retryAfterSleep({ ok: true, idle: true, sleptSeconds: 1920 }, 'node', balance), true);
+  assert.equal(retryAfterSleep({ ok: false, sleptSeconds: 900 }, 'node', ['scripts/straja-news.mjs', '--index']), true);
+  assert.equal(retryAfterSleep({ ok: true, sleptSeconds: 8220, tail: '{"placed":0,"left":44,"down":true}' }, 'node', ['scripts/straja-pairwise.mjs']), true);
+  // Fără somn, un pas căzut rămâne căzut; la fel unul oprit la limita lui.
+  assert.equal(retryAfterSleep({ ok: false, sleptSeconds: 0 }, 'node', balance), false);
+  assert.equal(retryAfterSleep({ ok: false, timedOut: true, sleptSeconds: 900 }, 'node', balance), false);
+  assert.equal(retryAfterSleep({ ok: true, sleptSeconds: 900, tail: 'gata' }, 'node', balance), false);
+  // E-mailurile, anunțurile, versiunile publicate și git nu se reiau singure.
+  assert.equal(retryAfterSleep({ ok: false, sleptSeconds: 900 }, 'node', ['scripts/straja-digest.mjs', '--send']), false);
+  assert.equal(retryAfterSleep({ ok: false, sleptSeconds: 900 }, 'node', ['scripts/straja-reports.mjs', '--notify']), false);
+  assert.equal(retryAfterSleep({ ok: false, sleptSeconds: 900 }, 'node', ['acte-server/tools/release.mjs', '--publish']), false);
+  assert.equal(retryAfterSleep({ ok: false, sleptSeconds: 900 }, 'git', ['push']), false);
 });

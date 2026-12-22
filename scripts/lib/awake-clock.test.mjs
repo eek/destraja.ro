@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { awakeClock, awakeTimeout, formatSleep } from './awake-clock.mjs';
+import { awakeClock, awakeTimeout, formatSleep, steadyClock } from './awake-clock.mjs';
 
 const MIN = 60_000;
 
@@ -112,4 +112,28 @@ test('formatSleep', () => {
   assert.equal(formatSleep(7 * MIN), '7 min');
   assert.equal(formatSleep(198 * MIN), '3 h 18 min');
   assert.equal(formatSleep(120 * MIN), '2 h');
+});
+
+test('steadyClock: trezirile scurte cu capacul închis nu sunt un Mac treaz', () => {
+  let t = 0;
+  const min = 60_000;
+  const clock = steadyClock({ now: () => t });
+  assert.equal(clock.sample(), Infinity, 'până la primul somn nu se așteaptă nimic');
+  for (let i = 0; i < 40; i++) {
+    t += 15_000;
+    assert.equal(clock.sample(), Infinity);
+  }
+  // 22 decembrie 2026: 17 minute de somn, 5 secunde treaz, iar 17 minute de somn.
+  t += 17 * min;
+  assert.equal(clock.sample(), 0);
+  t += 5000;
+  assert.equal(clock.sample(), 5000);
+  t += 17 * min;
+  assert.equal(clock.sample(), 0);
+  // Capacul se deschide: după două minute fără întrerupere, pasul poate porni.
+  for (let i = 0; i < 8; i++) {
+    t += 15_000;
+    clock.sample();
+  }
+  assert.equal(clock.sample(), 2 * min);
 });

@@ -105,11 +105,11 @@ import dns from 'node:dns/promises';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { guardArgs } from './lib/args.mjs';
-import { awakeClock, formatSleep } from './lib/awake-clock.mjs';
-import { failedPageSlug, lockHeld, repairData, restoreSlug, siteFingerprint, takeLock, unfinishedCode } from './lib/publish-gate.mjs';
+import { awakeClock, formatSleep, steadyClock } from './lib/awake-clock.mjs';
+import { dropBrokenWebpackCache, failedPageSlug, lockHeld, repairData, restoreSlug, siteFingerprint, takeLock, unfinishedCode } from './lib/publish-gate.mjs';
 import { analysesWithoutLaw } from './lib/redo.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
-import { runStep, signalAll, tree } from './lib/step-runner.mjs';
+import { retryAfterSleep, runStep, signalAll, tree } from './lib/step-runner.mjs';
 import { sourceLine } from './lib/senat-vm.mjs';
 import { GIT_ISSUE, billLabel, handTodo, idleIssue, missingAnalysisIssue, repairIssues, reportsTodo, runRecorder, sourceTodos, staleLine, stepQueue } from './lib/run-facts.mjs';
 
@@ -176,6 +176,10 @@ const RUN_API = process.env.STRAJA_RUN_API ?? 'https://destraja.ro/api/run';
 const HAND_STATE = '.cache/trimiteri/verify-bill-findings-state.json';
 // Un salt al ceasului mai mare de atât între două bătăi de 15 secunde e somnul Mac-ului (ca în lib/awake-clock.mjs).
 const SLEEP_GAP_MS = 90_000;
+// După un somn, pasul următor așteaptă ca Mac-ul să stea treaz atât, fără întrerupere: trezirile de câteva secunde de sub
+// capacul închis nu ajung pentru niciun pas.
+const STEADY_MS = 2 * 60_000;
+const steady = steadyClock({ maxGapMs: SLEEP_GAP_MS });
 const args = new Set(process.argv.slice(2));
 // Câte analize se refac într-o zi: întâi cele făcute fără legea în vigoare, apoi cele învechite.
 const REDO_PER_DAY = 3;
@@ -249,8 +253,26 @@ const AI_SCRIPTS = new Set([
 // `waiting`: câte așteptau în coada pasului, când doar rularea știe (stepQueue). `env`: variabile în plus.
 async function step(name, cmd, argv, { timeoutMs = AI_SCRIPTS.has(argv[0]) ? 0 : 3_600_000, waiting, env } = {}) {
   await announceStart();
-  log(`▶ ${name}: ${cmd} ${argv.join(' ')}`);
+  await steadyAwake(name);
   const record = rec.stepStart(name);
+  let res = await attempt(name, cmd, argv, { timeoutMs, waiting, env });
+  let slept = res.sleptSeconds;
+  if (retryAfterSleep(res, cmd, argv)) {
+    log(`↻ ${name}: Mac-ul a dormit în timpul pasului; îl reiau o dată, când rămâne treaz`);
+    await steadyAwake(name);
+    res = await attempt(name, cmd, argv, { timeoutMs, waiting, env });
+    slept += res.sleptSeconds;
+  }
+  const { idle, queue, ...result } = res;
+  rec.stepEnd(record, { ok: res.ok, slept });
+  if (queue) rec.queue(name, queue);
+  if (idle) fail(idleIssue(name, queue).title, idleIssue(name, queue));
+  return result;
+}
+
+// O pornire a comenzii, cu jurnalul ei.
+async function attempt(name, cmd, argv, { timeoutMs, waiting, env }) {
+  log(`▶ ${name}: ${cmd} ${argv.join(' ')}`);
   beat();
   const out = fs.createWriteStream(logFile, { flags: 'a' });
   let tail = '';
@@ -279,10 +301,7 @@ async function step(name, cmd, argv, { timeoutMs = AI_SCRIPTS.has(argv[0]) ? 0 :
   const queue = stepQueue(name, tail, waiting);
   const idle = ok && queue && queue.done === 0 && queue.left > 0;
   log(`${idle ? '⚠' : ok ? '✓' : '✗'} ${name} (${res.seconds}s${idle ? `, nimic făcut, ${queue.left} în așteptare` : ok ? '' : why}${slept})`);
-  rec.stepEnd(record, { ok, slept: res.sleptSeconds });
-  if (queue) rec.queue(name, queue);
-  if (idle) fail(idleIssue(name, queue).title, idleIssue(name, queue));
-  return { ok, code: res.code, tail, timedOut: res.timedOut, seconds: res.seconds, awakeSeconds: res.awakeSeconds, sleptSeconds: res.sleptSeconds };
+  return { ok, idle, queue, code: res.code, tail, timedOut: res.timedOut, seconds: res.seconds, awakeSeconds: res.awakeSeconds, sleptSeconds: res.sleptSeconds };
 }
 
 // Oprită de un semnal (kill, închiderea sesiunii), rularea ia cu ea pasul în lucru și lasă lacătul liber.
@@ -312,12 +331,19 @@ function watchSleep() {
   let last = Date.now();
   setInterval(() => {
     const now = Date.now();
+    steady.sample();
     if (now - last > SLEEP_GAP_MS) {
       rec.sleep(last, now);
       log(`💤 Mac-ul a dormit ${clock(last)}–${clock(now)} (${formatSleep(now - last)})`);
     }
     last = now;
   }, 15_000).unref();
+}
+
+async function steadyAwake(name) {
+  if (steady.sample() >= STEADY_MS) return;
+  log(`💤 ${name}: aștept ca Mac-ul să rămână treaz`);
+  while (steady.sample() < STEADY_MS) await sleep(5_000);
 }
 
 function notify(message) {
@@ -652,11 +678,19 @@ function repair(when) {
 
 // Un build poate cădea și pe o înregistrare care trece de verificare. Pagina care l-a oprit spune al cui proiect e:
 // fișierele lui se întorc la ce era publicat și build-ul se reia, de cel mult două ori. `site`: amprenta a ce a intrat în el.
+// Memoria webpack stricată se șterge și build-ul se reia o dată (dropBrokenWebpackCache).
 async function build() {
   const keptIn = `.cache/date-respinse/${day}`;
+  let cleaned = false;
   for (let tries = 0; ; tries++) {
     const site = siteFingerprint(ROOT);
     const r = await step('Build', 'npx', ['next', 'build'], { env: { SKIP_BUILD_CHECKS: '1' } });
+    if (!r.ok && !cleaned && dropBrokenWebpackCache(ROOT, r.tail)) {
+      cleaned = true;
+      tries--;
+      log('Build-ul a căzut pe memoria webpack stricată (.next/cache/webpack); am șters-o și build-ul se reia');
+      continue;
+    }
     const slug = r.ok ? null : failedPageSlug(r.tail);
     const files = slug && tries < 2 ? restoreSlug(ROOT, slug, { keepIn: path.join(ROOT, keptIn) }) : [];
     if (!files.length) return { ok: r.ok, site };
@@ -1218,7 +1252,7 @@ async function upkeep() {
 
   // Textul articolelor pomenite pe paginile proiectelor (data/citari): după analize, avize, amendamente și „Ce e bine și
   // ce strică”, din care vin trimiterile. Răspunsurile de la destraja.ro/acte stau 7 zile în cache.
-  const citari = await step('Textul articolelor pomenite', 'node', ['scripts/straja-citari.mjs'], { timeoutMs: 2_700_000 });
+  const citari = await step('Textul articolelor pomenite', 'node', ['scripts/straja-citari.mjs', '--minute=35'], { timeoutMs: 2_700_000 });
   if (!citari.ok) fail('textul articolelor pomenite a eșuat');
 
   if (!args.has('--skip-trimiteri')) {

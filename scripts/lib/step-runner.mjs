@@ -29,6 +29,21 @@ export function signalAll(pids, signal) {
   }
 }
 
+// Pașii care trimit ceva cititorilor sau publică nu se reiau singuri: ce au apucat să trimită a plecat.
+const SENDS = new Set(['--send', '--notify', '--publish']);
+
+/**
+ * Se reia pasul, o dată? Doar dacă a căzut (sau n-a făcut nimic) în timp ce Mac-ul dormea: pe 22 decembrie 2026 capacul a
+ * stat închis patru ore, iar „Ce e bine și ce strică”, comparația pe perechi și presa au căzut pe rând, fără rețea, în
+ * treziri de câteva secunde. `idle`: pasul s-a încheiat fără eroare, dar coada lui n-a scăzut. `"down":true` în ieșire: serviciul
+ * de care avea nevoie n-a răspuns. Pașii git au reluările lor (saveToGit).
+ */
+export function retryAfterSleep({ ok, idle = false, timedOut = false, sleptSeconds = 0, tail = '' }, cmd, argv = []) {
+  if (cmd === 'git' || argv.some((a) => SENDS.has(a))) return false;
+  if (timedOut || sleptSeconds < 60) return false;
+  return !ok || idle || /"down":true/.test(tail);
+}
+
 /**
  * Pornește `cmd argv` și așteaptă să se termine. `timeoutMs`: limita pe timpul treaz (0 = fără limită). `onOutput(chunk)`
  * primește stdout și stderr; `onSpawn(child)` copilul, ca rularea să-l poată opri la un semnal. Întoarce

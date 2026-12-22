@@ -14,7 +14,7 @@ export const FEATURED_ID = 'B563/2026';
 // Toate primesc aceeași cerere: niciunul nu are o specialitate.
 export const MODELS = [
   { key: 'agy', name: 'Gemini', fullName: 'Gemini 4 Neon', vendor: 'Google DeepMind' },
-  { key: 'claude', name: 'Claude', fullName: 'Claude Opus 5.5', vendor: 'Anthropic' },
+  { key: 'claude', name: 'Claude', fullName: 'Claude Opus 5.6', vendor: 'Anthropic' },
   { key: 'codex', name: 'ChatGPT', fullName: 'ChatGPT (GPT-6.1 Sol)', vendor: 'OpenAI' },
 ] as const;
 

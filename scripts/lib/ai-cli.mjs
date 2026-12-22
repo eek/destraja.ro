@@ -66,7 +66,10 @@ skill_mcp_dependency_install = false
 
 export const MODEL_KEYS = ['agy', 'claude', 'codex'];
 // CLAUDE_MODEL din mediu alege altul, pentru comparații între modele (ca AGY_MODEL).
-export const CLAUDE_MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
+// Opus 5.6 din 23 decembrie 2026 (înainte 5.5). Pe 15 proiecte, cu cererea și efortul analizelor, judecat orb de GPT-6.1 Sol:
+// preferat la 13, cu 10 greșeli semnalate față de 59, cele mai multe exagerări; scapă ceva mai multe prevederi (26 față de
+// 22). Efortul „high” n-a adus nimic (~/work/destraja-eval/models/runs/2026-12-22-claude-opus-5-6@medium-…).
+export const CLAUDE_MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-6';
 // Cât gândește Claude. Îl spunem mereu: fără el, fiecare mașină îl lua pe al ei („medium” pe VM; pe Mac, din setările
 // personale, „xhigh”, de patru ori mai lent), deci o analiză făcută aici când VM-ul nu răspunde era făcută altfel.
 export const CLAUDE_EFFORT = 'medium';

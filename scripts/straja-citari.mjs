@@ -13,6 +13,8 @@
 //   node scripts/straja-citari.mjs                 # toate proiectele
 //   node scripts/straja-citari.mjs plx-714-2026    # unul sau câteva
 //   node scripts/straja-citari.mjs --offline       # doar din cache și baseline
+//   node scripts/straja-citari.mjs --minute=35     # după 35 de minute nu mai recitește nimic: textele vechi rămân bune,
+//                                                  # iar proiectele cu acte necitite își păstrează fișierul de dinainte
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -20,6 +22,7 @@ import { register } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { aliasesOf, bucharestDay, cap, citeOf, cleanUnit, stable, strings } from './lib/citari.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
+import { awakeClock } from './lib/awake-clock.mjs';
 
 register('./lib/ts-resolve.mjs', import.meta.url);
 const { findRefs, findMentions, billSections, refIds, topId, resolve, locate, actAt } = await import('../src/lib/citari.ts');
@@ -32,11 +35,16 @@ const API = process.env.ACTE_API ?? 'https://destraja.ro/acte';
 const FORM_FILES = { initiator: 'forma_initiatorului', senat: 'forma_senat', camera: 'forma_camera' };
 const OWN_MAX = 2400;
 const UNIT_MAX = 60000;
-const MAX_AGE = 7 * 864e5;
+// Un răspuns se recitește după 5–11 zile, altă zi pentru fiecare adresă. Cu șapte zile fixe, cele 1.756 de răspunsuri luate
+// pe 15 decembrie au expirat împreună pe 22, iar pasul a fost oprit la limita de 45 de minute.
+const maxAge = (hash) => (5 + (parseInt(hash.slice(0, 6), 16) / 0xffffff) * 6) * 864e5;
 
 const args = process.argv.slice(2);
 const offline = args.includes('--offline');
 const only = args.filter((a) => !a.startsWith('--'));
+const minutes = Number(args.find((a) => a.startsWith('--minute='))?.split('=')[1]) || Infinity;
+const awake = awakeClock({ maxGapMs: 120_000 });
+let postponed = 0;
 
 const readJson = (f) => {
   try {
@@ -62,10 +70,17 @@ let failedNow = false;
 let failedBills = 0;
 async function api(url, { head = false } = {}) {
   fs.mkdirSync(CACHE, { recursive: true });
-  const file = path.join(CACHE, `${crypto.createHash('sha1').update(`${head ? 'HEAD ' : ''}${url}`).digest('hex')}.json`);
+  const hash = crypto.createHash('sha1').update(`${head ? 'HEAD ' : ''}${url}`).digest('hex');
+  const file = path.join(CACHE, `${hash}.json`);
   const cached = readJson(file);
-  if (cached && (offline || Date.now() - cached.at < MAX_AGE)) return cached.body;
+  if (cached && (offline || Date.now() - cached.at < maxAge(hash))) return cached.body;
   if (offline) return null;
+  if (awake.awakeMs() > minutes * 60_000) {
+    postponed++;
+    if (cached) return cached.body;
+    failedNow = true;
+    return null;
+  }
   for (let attempt = 0; attempt < 6; attempt++) {
     const wait = lastCall + 1000 - Date.now();
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
@@ -387,4 +402,4 @@ for (const [n, slug] of slugs.entries()) {
   }
   if ((n + 1) % 50 === 0) console.log(`${n + 1}/${slugs.length} · ${calls} cereri · ${Math.round((Date.now() - t0) / 1000)} s`);
 }
-console.log(`Gata: ${written} scrise, ${same} neschimbate, ${empty} fără trimiteri, ${failedBills} cu cereri eșuate; ${calls} cereri la ${API}; ancore pe alineate: ${DEEP_ANCHORS ? 'da' : 'nu'}.`);
+console.log(`Gata: ${written} scrise, ${same} neschimbate, ${empty} fără trimiteri, ${failedBills} cu cereri eșuate; ${calls} cereri la ${API}${postponed ? `, ${postponed} lăsate pe data viitoare` : ''}; ancore pe alineate: ${DEEP_ANCHORS ? 'da' : 'nu'}.`);

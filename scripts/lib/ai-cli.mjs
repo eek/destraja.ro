@@ -67,6 +67,9 @@ skill_mcp_dependency_install = false
 export const MODEL_KEYS = ['agy', 'claude', 'codex'];
 // CLAUDE_MODEL din mediu alege altul, pentru comparații între modele (ca AGY_MODEL).
 export const CLAUDE_MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
+// Cât gândește Claude. Îl spunem mereu: fără el, fiecare mașină îl lua pe al ei („medium” pe VM; pe Mac, din setările
+// personale, „xhigh”, de patru ori mai lent), deci o analiză făcută aici când VM-ul nu răspunde era făcută altfel.
+export const CLAUDE_EFFORT = 'medium';
 // Modelul Gemini al analizelor: Neon High din 19 noiembrie 2026 (înainte Hydrogen High, din 13 noiembrie; înainte Argon High).
 // Pe 10 proiecte, cu tot textul, judecat orb de Claude și GPT 6.2 Sol: găsește mai mult decât Hydrogen (13 din 20 de
 // judecăți) și Argon (14 din 20), cu scoruri apropiate de ale celorlalte modele. Carbon găsește și mai mult, dar umflă
@@ -163,10 +166,13 @@ const CODEX_OFF = ['shell_tool', 'unified_exec', 'multi_agent', 'goals', 'apps',
 function args(model, mode, codexModel, agyModel, claudeModel) {
   const web = mode === 'web';
   if (model === 'claude') {
+    const [id, effort = CLAUDE_EFFORT] = (claudeModel || CLAUDE_MODEL).split('@');
     return [
       '-p',
       '--model',
-      claudeModel || CLAUDE_MODEL,
+      id,
+      '--effort',
+      effort,
       '--tools',
       web ? 'WebSearch,WebFetch' : '',
       ...(web ? ['--allowedTools', 'WebSearch,WebFetch'] : []),
@@ -431,7 +437,7 @@ export function silentModels(runs) {
 // text: true întoarce răspunsul ca text (de exemplu o pagină HTML), fără să caute JSON în el.
 // mode: 'vision' (doar agy) lasă modelul să deschidă imaginile din SANDBOX_DIR și rulează mereu aici, unde sunt imaginile.
 // agyModel: alt model Gemini pentru apelul acesta (de exemplu gemini-4-hydrogen-low), ca codexModel pentru GPT;
-// claudeModel: alt model Claude (de exemplu claude-opus-5-6).
+// claudeModel: alt model Claude, cu alt efort după @ (de exemplu claude-opus-5-6@high).
 export async function runModel(model, prompt, { mode = 'offline', codexModel, agyModel, claudeModel, label, text = false } = {}) {
   // Gemini oprit de mână: cu .cache/agy-paused, agy se poartă ca la limita de cotă, fără niciun apel.
   // Ca la limită, întoarce o eroare: o excepție ar fi aruncat și răspunsurile celorlalte modele, cerute în același timp.

@@ -1,18 +1,14 @@
-Către,
-
-PARLAMENTUL ROMÂNIEI - SENAT
-
-Calea 13 Septembrie nr. 1-3, sector 5, Bucuresti, cod poștal: 050711 Tel.: +40 21 414 1111; +40 21 316 0300
+Către, PARLAMENTUL ROMÂNIEI – SENAT Calea 13 Septembrie nr. 1-3, sector 5, Bucuresti, cod poștal: 0507 Tel.: +40 21 414 1111; +40 21 316 0300 CONSIUL NAȚIONAL AL AUDIOVIZUALULUI REGISTRATURA INTRARE Nr. 17h80 RF IEȘIRE 07 Luna 12 Anul 2026
 
 Referitor la: adresa dumneavoastră nr. XXXV 5670/16.11.2026, înregistrată la CNA sub nr. 14480/25.11.2026
 
 În atenția Domnului Mario - Ovidiu OPREA, Secretar General
 
-Biroul permanent al Senatului
-
-Bp.626....1..8..12..2026.
+SC:ATUL, 2019, SECRETAR GENERAL. M.JAXX....
 
 # Stimate Domnule Secretar General,
+
+Biroul permanent al Senatului 626 10 December 2026
 
 Întrunit în ședință publică în data de 7 decembrie 2026, Consiliul Național al Audiovizualului a analizat „Propunerea legislativă pentru instituirea zilei de 10 noiembrie ca «Ziua fără ecrane»” (b626/10.11.2026) și vă comunicăm opinia instituției:
 
@@ -28,12 +24,12 @@ Pe de o parte, subsidiar celor prezentate anterior, indicăm că atât Legea nr.
 
 Așadar, prin raportare la dispozițiile Legii audiovizualului nr. 504/2002, cu modificările și completările ulterioare, ipoteza juridică „pot promova, cu respectarea autonomiei editoriale, obiectivele și activitățile dedicate Zilei de detox digital, inclusiv în perioada premergătoare acesteia” prevăzute la art. 4 din proiect, reprezintă o normă permisivă, care nu obligă, ci doar permite ca subiectele de drept, Societatea Română de Radiodifuziune și Societatea Română de Televiziune, să aibă o anumită conduită, dacă vor și dacă intenționează să dea curs situației prevăzute prin norma respectivă.
 
-Pe de altă parte, menționăm că, potrivit prevederilor Legii audiovizualului nr. 504/2002, cu modificările și completările ulterioare, Consiliul Național al Audiovizualului nu controlează programele înainte de difuzare și nu stabilește politica de programe a serviciilor publice de radio și de televiziune.
+Pe de altă parte, menționăm că, potrivit prevederilor Legii audiovizualului nr. 504/2002, cu modificările și completările ulterioare, Consiliul Național al Audiovizualului nu controlează programele înainte de difuzare și nă stabilește politica de programe a serviciilor publice de radio și de televiziune.
 
 În esență, apreciem că Societatea Română de Radiodifuziune și Societatea Română de Televiziune au competența de a oferi un aviz pe fondul art. 4 din proiectul de Lege, ci nu Consiliul Național al Audiovizualului, întrucât inițiativa nu prevede atribuții în sarcina autorității.
 
 Cu deosebită considerație,
 
-VALENTIN-ALEXANDRUJUCAN
+VALENTIN-ALEXANDRU JUCAN
 
-VICEPRESEINTE
+VICEPRESEDINTE

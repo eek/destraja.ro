@@ -2,11 +2,12 @@
   "slug": "b692-2026",
   "billId": "B692/2026",
   "checkedAt": "2026-12-21T15:14:08.457Z",
-  "indexCheckedAt": "2026-12-15T15:03:49.812Z",
+  "indexCheckedAt": "2026-12-22T15:06:35.857Z",
   "models": {
     "agy": "ok",
     "claude": "ok",
-    "codex": "ok"
+    "codex": "ok",
+    "index": "ok"
   },
   "articles": [
     {
@@ -29,11 +30,56 @@
       "domain": "comunicate.mediafax.ro",
       "publishedAt": "2026-12-18",
       "foundBy": [
-        "claude"
+        "claude",
+        "index"
       ],
-      "quote": "Am introdus un proiect de lege pentru normalitatea pieței financiare.",
+      "quote": "AUR a depus o inițiativă legislativă pentru modificarea Codului fiscal, astfel încât românii care investesc la bursă prin intermediari financiari din alte state membre ale Uniunii Europene sau din Spațiul Economic European să beneficieze de aceleași cote de impozitare ca persoanele care utilizează brokeri din România.",
       "match": "quote",
       "firstSeenAt": "2026-12-21"
+    },
+    {
+      "url": "https://www.gandul.ro/comunicate-de-presa/comunicate-aur/comunicat-de-presa-aur-a-depus-un-proiect-de-lege-pentru-eliminarea-impozitarii-discriminatorii-a-romanilor-care-investesc-la-bursa-prin-brokeri-straini-21094167",
+      "title": "AUR a depus un proiect de lege pentru eliminarea impozitării discriminatorii a românilor care investesc la bursă prin brokeri străini!",
+      "outlet": "Gândul",
+      "domain": "gandul.ro",
+      "publishedAt": "2026-12-18",
+      "foundBy": [
+        "index"
+      ],
+      "quote": "AUR a depus o inițiativă legislativă pentru modificarea Codului fiscal, astfel încât românii care investesc la bursă prin intermediari financiari din alte state membre ale Uniunii Europene sau din Spațiul Economic European să beneficieze de aceleași cote de impozitare ca persoanele care utilizează brokeri din România.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-22",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-22",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "supportive",
+            "stanceP": 0.828,
+            "source": "party_or_politician",
+            "sourceP": 0.796,
+            "about": 0.997,
+            "release": 0.947
+          },
+          "d3": {
+            "stance": "supportive",
+            "stanceP": 0.95,
+            "source": "national_news",
+            "sourceP": 0.889,
+            "about": 1,
+            "release": 0.997
+          },
+          "luna": {
+            "stance": "supportive",
+            "stanceP": 0.99,
+            "source": "party_or_politician",
+            "sourceP": 0.95,
+            "about": 0.99,
+            "release": 0.98
+          }
+        }
+      }
     },
     {
       "url": "https://www.bursa.ro/aur-propune-reducerea-impozitului-pe-castigurile-obtinute-prin-brokeri-straini-din-ue-si-see-23024166",

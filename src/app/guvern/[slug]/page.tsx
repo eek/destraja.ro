@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     analysis?.consensus.summaryTlDr ??
     (p.publicatCa
       ? `${actName(p.publicatCa)}, din ${gazette(p.publicatCa)}: proiectul, așa cum l-a pus în consultare ${p.institutie}.`
-      : `${tipLabel(p.tip)} pus în consultare publică de ${p.institutie}; propunerile se trimit până pe ${formatDateRo(p.termen)}.`);
+      : `${tipLabel(p.tip)} pus în consultare publică de ${p.institutie}; ${p.termen < todayISO() ? 'consultarea s-a încheiat' : 'propunerile se trimit până'} pe ${formatDateRo(p.termen)}.`);
   return { title, description, alternates: { canonical: `/guvern/${slug}` }, openGraph: { title, description } };
 }
 
@@ -181,7 +181,9 @@ export default async function GuvernProjectPage({ params }: PageProps) {
             {act
               ? 'Proiectul n-a fost analizat înainte să apară în Monitorul Oficial.'
               : read
-                ? 'Modelele n-au citit încă proiectul; analiza apare aici în zilele următoare.'
+                ? days < 0
+                  ? 'Consultarea s-a încheiat înainte ca modelele să citească proiectul, așa că nu are analiză.'
+                  : 'Modelele n-au citit încă proiectul; analiza apare aici în zilele următoare.'
                 : 'Documentele proiectului nu au text pe care să-l poată citi modelele (sunt scanate sau tabele), așa că nu are analiză.'}
           </p>
         )}
@@ -204,7 +206,7 @@ export default async function GuvernProjectPage({ params }: PageProps) {
             ))}
           </ul>
           <p className="mt-6 text-xs leading-5 text-muted">
-            Documentele sunt pe site-ul ministerului ({host(p.pagina)}), publicate pe {formatDateRo(p.publicat)}. {c ? `Analiza a citit textul proiectului${memoRead ? ' și nota de fundamentare' : ''}, cât e text în PDF; anexele, tabelele și paginile scanate nu. ` : ''}
+            Documentele sunt pe site-ul ministerului ({host(p.pagina)}), publicate pe {formatDateRo(p.publicat)}. {c ? `Analiza a citit textul proiectului${memoRead ? ' și nota de fundamentare' : ''}, cât au text; tabelele și paginile scanate nu. ` : ''}
             Textul oficial e cel adoptat de Guvern și publicat în Monitorul Oficial.
           </p>
         </section>

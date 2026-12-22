@@ -55,7 +55,7 @@ export default function GuvernConsultation({ p, proposal, builtOn }: { p: Guvern
         Trimite propuneri până pe {formatDateRo(p.termen)}
       </h2>
       <p className="mt-3 max-w-[64ch] text-[15.5px] leading-7 text-on-band-muted">
-        Oricine poate trimite propuneri sau observații la text, pe e-mail{p.email ? '' : ', la adresa de pe pagina ministerului'}.
+        Oricine poate trimite propuneri sau observații la text{p.email ? ', pe e-mail' : '. Pagina proiectului nu dă o adresă pentru ele; întreabă la minister unde le trimiți'}.
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
         {p.email ? (

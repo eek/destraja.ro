@@ -44,8 +44,8 @@ export default async function GuvernPage() {
                 {i < sources.length - 2 ? ', ' : i === sources.length - 2 ? ' și ' : ''}
               </span>
             ))}
-            {checked ? `, ultima dată pe ${formatDateRo(checked)}` : ''}. Celelalte ministere publică pe e-consultare.gov.ro sau pe site-uri pe care nu le putem
-            citi încă automat. Termenul îl socotim din data publicării și regula de pe pagina ministerului. Actul ieșit dintr-un proiect îl recunoaștem după emitent, dată
+            {checked ? `, ultima dată pe ${formatDateRo(checked)}` : ''}. Pe celelalte ministere nu le citim încă; proiectele
+            lor sunt pe site-ul fiecăruia. Termenul e cel de pe pagina ministerului; unde nu scrie, socotim minimul legal de 10 zile. Actul ieșit dintr-un proiect îl recunoaștem după emitent, dată
             și text, în biblioteca noastră de acte, la câteva zile după publicare; unde nu suntem siguri, proiectul rămâne la „Consultări încheiate”.
           </p>
         )}

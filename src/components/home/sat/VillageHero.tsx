@@ -1,40 +1,29 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Rotate3d } from 'lucide-react';
 import type { RiskLevel } from '@/lib/types';
 import { RISK, RISK_LEVELS } from '@/lib/risk';
 import { countWord, fmt } from '@/lib/format';
 import { recentPress } from '@/lib/stats';
-import { RiskDot } from '@/components/ui';
+import { RiskDot, btnSecondary } from '@/components/ui';
 import { track, trackAttrs } from '@/lib/analytics';
 import BillPeek from '../BillPeek';
 import type { HomeSenItem } from '../types';
 import { boardGrid, POSTER_BOARD, type Notice, type VillageScene } from './types';
 
-/** waiting: posterul, până se încarcă scena; live: scena 3D; poster: rămâne posterul (fără WebGL sau cu economisirea datelor). */
-type Mode = 'waiting' | 'live' | 'poster';
+/**
+ * still: poza satului, cu afișele de azi pe avizier; loading: s-a apăsat butonul, scena se încarcă; live: scena 3D;
+ * failed: scena n-a pornit (browser fără WebGL) sau s-a oprit; rămâne poza.
+ */
+type Mode = 'still' | 'loading' | 'live' | 'failed';
 
-/** Cât de aproape de ecran trebuie să fie scena ca să începem s-o încărcăm. */
-const NEAR_VIEWPORT = '300px';
-/** Tabla e o singură oprire cu Tab (pe afișul ales); de acolo, săgețile. Cu fiecare afiș pe rând erau 68 de apăsări. */
+/** Tabla e o singură oprire cu Tab (pe afișul ales); de acolo, săgețile. */
 const BOARD_LABEL = 'Afișele de pe avizier. Alege un afiș cu săgețile ca să vezi proiectul.';
-const IDLE_TIMEOUT_MS = 1500;
 /** Ținem minte că vizitatorul a rotit deja satul, ca să nu-i mai arătăm îndemnul. */
 const ROTATED_KEY = 'lastraja-sat-rotit';
 
-type NetworkHints = Navigator & { connection?: { saveData?: boolean } };
-
 const label = (b: HomeSenItem) => `${b.numar}: ${b.title}. ${RISK[b.level].label}, scor ${fmt(b.score)} din 10`;
-
-function whenIdle(fn: () => void) {
-  if (typeof window.requestIdleCallback === 'function') {
-    const id = window.requestIdleCallback(fn, { timeout: IDLE_TIMEOUT_MS });
-    return () => window.cancelIdleCallback(id);
-  }
-  const id = setTimeout(fn, 200);
-  return () => clearTimeout(id);
-}
 
 function rotatedBefore() {
   try {
@@ -44,7 +33,10 @@ function rotatedBefore() {
   }
 }
 
-/** `bills`: consultările deschise la Senat în ziua `today`. */
+/**
+ * Satul cu avizierul: întâi o poză, fără cod 3D; scena se încarcă și pornește doar la buton (până pe 22 decembrie 2026
+ * pornea singură și bloca 1,6 secunde un telefon mai slab). `bills`: consultările deschise la Senat în ziua `today`.
+ */
 export default function VillageHero({ bills, today }: { bills: HomeSenItem[]; today: string }) {
   const open = useMemo(() => [...bills].sort((a, b) => b.score - a.score || a.numar.localeCompare(b.numar, 'ro', { numeric: true })), [bills]);
   const openCounts = useMemo(() => {
@@ -59,7 +51,7 @@ export default function VillageHero({ bills, today }: { bills: HomeSenItem[]; to
   const active = open.find((b) => b.numar === activeId) ?? open[0];
   const activeIndex = open.findIndex((b) => b.numar === active?.numar);
 
-  const [mode, setMode] = useState<Mode>('waiting');
+  const [mode, setMode] = useState<Mode>('still');
   const [ready, setReady] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const [hint, setHint] = useState(false);
@@ -69,7 +61,9 @@ export default function VillageHero({ bills, today }: { bills: HomeSenItem[]; to
   const boardRef = useRef<HTMLButtonElement>(null);
   const sceneRef = useRef<VillageScene | null>(null);
   const liveRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const posterRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const startRef = useRef<HTMLButtonElement>(null);
+  /** Scena a fost pornită din tastatură: focusul trece de pe buton pe avizier. */
+  const byKeyboard = useRef(false);
   const fromUser = useRef(false);
   const latest = useRef({ notices, newspaper, activeId: active?.numar ?? null });
   latest.current = { notices, newspaper, activeId: active?.numar ?? null };
@@ -81,104 +75,82 @@ export default function VillageHero({ bills, today }: { bills: HomeSenItem[]; to
 
   useEffect(() => setCoarse(window.matchMedia('(pointer: coarse)').matches), []);
 
-  // Încărcăm scena doar când figura e aproape de ecran și browserul are un moment liber.
-  useEffect(() => {
+  const start = async () => {
     const box = boxRef.current;
     const canvas = canvasRef.current;
-    if (!box || !canvas) return;
-    // Cu economisirea datelor activă rămâne posterul: fără three.js, fără WebGL.
-    if ((navigator as NetworkHints).connection?.saveData) {
-      setMode('poster');
-      return;
-    }
-    let cancelIdle: (() => void) | null = null;
-    let dead = false;
+    if (!box || !canvas || mode === 'loading') return;
+    byKeyboard.current = !!startRef.current?.matches(':focus-visible');
+    setMode('loading');
     const poster = window.location.hash.includes('sat-poster');
-
-    const start = () => {
-      cancelIdle = whenIdle(async () => {
-        try {
-          const { createVillageScene } = await import('./scene');
-          if (dead) return;
-          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-          const scene = createVillageScene(canvas, {
-            notices: latest.current.notices,
-            activeId: latest.current.activeId,
-            newspaper: latest.current.newspaper,
-            reducedMotion: reduce.matches,
-            poster,
-            surface: box,
-            onProject: (rects, facing) => {
-              // Cu tabla întoarsă, afișele nu se pot apăsa (rămân accesibile din tastatură și din ‹ ›).
-              const pe = facing ? '' : 'none';
-              liveRefs.current.forEach((el, i) => {
-                if (!el) return;
-                const w = Math.max(rects[i * 4 + 2], 6) + 2;
-                const h = Math.max(rects[i * 4 + 3], 6) + 2;
-                el.style.width = `${w}px`;
-                el.style.height = `${h}px`;
-                el.style.transform = `translate(${rects[i * 4] - w / 2}px, ${rects[i * 4 + 1] - h / 2}px)`;
-                el.style.pointerEvents = pe;
-              });
-              const b = boardRef.current;
-              const n = (rects.length >> 2) - 1;
-              if (b) {
-                const w = rects[n * 4 + 2] + 16;
-                const h = rects[n * 4 + 3] + 16;
-                b.style.width = `${w}px`;
-                b.style.height = `${h}px`;
-                b.style.transform = `translate(${rects[n * 4] - w / 2}px, ${rects[n * 4 + 1] - h / 2}px)`;
-                b.style.pointerEvents = pe;
-              }
-            },
-            onFirstFrame: () => setReady(true),
-            onContextLost: () => {
-              sceneRef.current?.dispose();
-              sceneRef.current = null;
-              setReady(false);
-              setMode('poster');
-            },
-            onRotate: () => {
-              setHint(false);
-              try {
-                localStorage.setItem(ROTATED_KEY, '1');
-              } catch {
-                // Fără stocare locală îndemnul reapare la următoarea vizită, atât.
-              }
-            },
-            onZoom: setZoomed,
+    try {
+      const { createVillageScene } = await import('./scene');
+      if (!canvas.isConnected) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const scene = createVillageScene(canvas, {
+        notices: latest.current.notices,
+        activeId: latest.current.activeId,
+        newspaper: latest.current.newspaper,
+        reducedMotion: reduce.matches,
+        poster,
+        surface: box,
+        onProject: (rects, facing) => {
+          // Cu tabla întoarsă, afișele nu se pot apăsa (rămân accesibile din tastatură și din ‹ ›).
+          const pe = facing ? '' : 'none';
+          liveRefs.current.forEach((el, i) => {
+            if (!el) return;
+            const w = Math.max(rects[i * 4 + 2], 6) + 2;
+            const h = Math.max(rects[i * 4 + 3], 6) + 2;
+            el.style.width = `${w}px`;
+            el.style.height = `${h}px`;
+            el.style.transform = `translate(${rects[i * 4] - w / 2}px, ${rects[i * 4 + 1] - h / 2}px)`;
+            el.style.pointerEvents = pe;
           });
-          sceneRef.current = scene;
-          setMode('live');
-          setHint(!poster && !rotatedBefore());
-          scene.setVisible(true);
-        } catch (err) {
-          // Fără WebGL (sau dacă scena nu pornește) rămâne posterul, cu aceleași afișe alegibile.
-          console.warn('[sat] scena 3D nu a pornit', err);
-          setMode('poster');
-        }
+          const b = boardRef.current;
+          const n = (rects.length >> 2) - 1;
+          if (b) {
+            const w = rects[n * 4 + 2] + 16;
+            const h = rects[n * 4 + 3] + 16;
+            b.style.width = `${w}px`;
+            b.style.height = `${h}px`;
+            b.style.transform = `translate(${rects[n * 4] - w / 2}px, ${rects[n * 4 + 1] - h / 2}px)`;
+            b.style.pointerEvents = pe;
+          }
+        },
+        onFirstFrame: () => setReady(true),
+        onContextLost: () => {
+          sceneRef.current?.dispose();
+          sceneRef.current = null;
+          setReady(false);
+          setZoomed(false);
+          setMode('failed');
+        },
+        onRotate: () => {
+          setHint(false);
+          try {
+            localStorage.setItem(ROTATED_KEY, '1');
+          } catch {
+            // Fără stocare locală îndemnul reapare la următoarea vizită, atât.
+          }
+        },
+        onZoom: setZoomed,
       });
-    };
+      sceneRef.current = scene;
+      setMode('live');
+      setHint(!poster && !rotatedBefore());
+      scene.setVisible(true);
+    } catch (err) {
+      console.warn('[sat] scena 3D nu a pornit', err);
+      setMode('failed');
+    }
+  };
 
-    const near = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          near.disconnect();
-          start();
-        }
-      },
-      { rootMargin: NEAR_VIEWPORT },
-    );
-    near.observe(box);
-
-    return () => {
-      dead = true;
-      near.disconnect();
-      cancelIdle?.();
+  useEffect(
+    () => () => {
       sceneRef.current?.dispose();
       sceneRef.current = null;
-    };
-  }, []);
+    },
+    [],
+  );
 
   // Oprim desenul când scena nu e pe ecran sau tab-ul e ascuns.
   useEffect(() => {
@@ -247,14 +219,13 @@ export default function VillageHero({ bills, today }: { bills: HomeSenItem[]; to
   const live = mode === 'live' && ready;
   const closeUpFirst = coarse && !zoomed;
 
-  // Când scena preia de la poster, focusul de pe un afiș trece pe același afiș din scenă.
-  const focusedPoster = useRef(-1);
+  // La pornirea din tastatură butonul dispare, deci focusul trece pe afișul ales. Doar atunci, nu la fiecare afiș.
   useEffect(() => {
-    if (!live || focusedPoster.current < 0) return;
-    liveRefs.current[focusedPoster.current]?.focus({ preventScroll: true });
-    focusedPoster.current = -1;
+    if (live && byKeyboard.current) liveRefs.current[Math.max(0, activeIndex)]?.focus({ preventScroll: true });
+    byKeyboard.current = false;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [live]);
-  const refs = live ? liveRefs : posterRefs;
+
   const onNoticeKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const { cols } = boardGrid(open.length);
     const delta = {
@@ -266,7 +237,7 @@ export default function VillageHero({ bills, today }: { bills: HomeSenItem[]; to
     if (!delta) return;
     e.preventDefault();
     const j = Math.min(open.length - 1, Math.max(0, i + delta));
-    refs.current[j]?.focus();
+    liveRefs.current[j]?.focus();
     pick(open[j].numar, true);
     track('village_select', { bill_id: open[j].numar });
   };
@@ -296,24 +267,14 @@ export default function VillageHero({ bills, today }: { bills: HomeSenItem[]; to
         }`}
       >
         <p className="sr-only">{altText}</p>
-        {/* Posterul apare imediat, din CSS (după temă); scena 3D îl acoperă când e gata. */}
+        {/* Poza vine din CSS, după temă; scena 3D o acoperă când e gata. */}
         <div
           aria-hidden
           className={`absolute inset-0 bg-[image:var(--sat-poster)] bg-[length:100%_100%] bg-no-repeat transition-opacity motion-reduce:transition-none ${
             live ? 'opacity-0 delay-700 duration-200' : 'opacity-100'
           }`}
         />
-        {!live && (
-          <PosterNotices
-            open={open}
-            activeId={active?.numar}
-            onPick={pick}
-            refs={posterRefs}
-            onKey={onNoticeKey}
-            onChoose={choose}
-            onFocusAt={(i) => (focusedPoster.current = i)}
-          />
-        )}
+        {!live && <PosterNotices open={open} />}
         <canvas
           ref={canvasRef}
           aria-hidden
@@ -377,64 +338,59 @@ export default function VillageHero({ bills, today }: { bills: HomeSenItem[]; to
         )}
       </div>
 
-      <div className="mt-2 flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={() => go(-1)}
-          disabled={open.length < 2}
-          aria-label={prev ? `Afișul anterior: ${prev.numar}` : 'Afișul anterior'}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-sunken hover:text-ink disabled:opacity-40"
-          {...(prev ? trackAttrs('village_select', { bill_id: prev.numar }) : {})}
-        >
-          <ChevronLeft className="h-5 w-5" aria-hidden />
+      {live ? (
+        <>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              disabled={open.length < 2}
+              aria-label={prev ? `Afișul anterior: ${prev.numar}` : 'Afișul anterior'}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-sunken hover:text-ink disabled:opacity-40"
+              {...(prev ? trackAttrs('village_select', { bill_id: prev.numar }) : {})}
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden />
+            </button>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted">
+              {RISK_LEVELS.map((l) => (
+                <span key={l} className="inline-flex items-center gap-1.5">
+                  <RiskDot level={l} />
+                  {RISK[l].label}
+                  <span className="tabular-nums font-semibold text-body">{openCounts[l]}</span>
+                </span>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              disabled={open.length < 2}
+              aria-label={next ? `Afișul următor: ${next.numar}` : 'Afișul următor'}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-sunken hover:text-ink disabled:opacity-40"
+              {...(next ? trackAttrs('village_select', { bill_id: next.numar }) : {})}
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden />
+            </button>
+          </div>
+          {active && <BillPeek bill={active} today={today} />}
+        </>
+      ) : mode === 'failed' ? (
+        <p className="mt-3 text-sm text-muted">Satul 3D nu merge acum în browserul tău.</p>
+      ) : (
+        <button ref={startRef} type="button" onClick={start} aria-disabled={mode === 'loading'} className={`${btnSecondary} mt-3 min-h-11 w-full px-4 text-[15px]`}>
+          <Rotate3d className="h-[18px] w-[18px]" aria-hidden />
+          {mode === 'loading' ? 'Se pornește…' : 'Pornește satul 3D'}
         </button>
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted">
-          {RISK_LEVELS.map((l) => (
-            <span key={l} className="inline-flex items-center gap-1.5">
-              <RiskDot level={l} />
-              {RISK[l].label}
-              <span className="tabular-nums font-semibold text-body">{openCounts[l]}</span>
-            </span>
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => go(1)}
-          disabled={open.length < 2}
-          aria-label={next ? `Afișul următor: ${next.numar}` : 'Afișul următor'}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-sunken hover:text-ink disabled:opacity-40"
-          {...(next ? trackAttrs('village_select', { bill_id: next.numar }) : {})}
-        >
-          <ChevronRight className="h-5 w-5" aria-hidden />
-        </button>
-      </div>
-
-      {active && <BillPeek bill={active} today={today} />}
+      )}
     </figure>
   );
 }
 
-/** Afișele desenate peste tabla goală din poster: merg înainte de scena 3D și fără WebGL. */
-function PosterNotices({
-  open,
-  activeId,
-  onPick,
-  refs,
-  onKey,
-  onChoose,
-  onFocusAt,
-}: {
-  open: HomeSenItem[];
-  activeId: string | undefined;
-  onPick: (id: string, user: boolean) => void;
-  refs: RefObject<(HTMLButtonElement | null)[]>;
-  onKey: (e: KeyboardEvent<HTMLButtonElement>, i: number) => void;
-  onChoose: (id: string) => void;
-  onFocusAt: (i: number) => void;
-}) {
+/** Afișele de azi, desenate peste tabla goală din poză: doar culorile; proiectele sunt pe /senat și în scena 3D. */
+function PosterNotices({ open }: { open: HomeSenItem[] }) {
   const { cols, rows } = boardGrid(open.length);
   return (
     <div
+      aria-hidden
       className="absolute"
       style={{
         left: `${POSTER_BOARD.left}%`,
@@ -446,39 +402,15 @@ function PosterNotices({
     >
       {/* Aceeași așezare ca în scenă: marginea tablei, apoi câte o celulă pe afiș. */}
       <div
-        role="group"
-        aria-label={BOARD_LABEL}
         className="absolute inset-x-[2.9%] inset-y-[6.5%] grid"
         style={{
           gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
           gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
         }}
       >
-        {open.map((b, i) => {
-          const on = b.numar === activeId;
-          return (
-            <button
-              key={b.numar}
-              ref={(el) => {
-                refs.current[i] = el;
-              }}
-              type="button"
-              tabIndex={on ? 0 : -1}
-              aria-pressed={on}
-              aria-label={label(b)}
-              className={`h-[84%] w-[82%] place-self-center rounded-[1px] ${RISK[b.level].fill} ${on ? 'relative z-10 scale-125 ring-2 ring-surface' : ''} transition-transform`}
-              onMouseEnter={() => onPick(b.numar, false)}
-              onFocus={() => {
-                onPick(b.numar, true);
-                onFocusAt(i);
-              }}
-              onBlur={(e) => e.relatedTarget && onFocusAt(-1)}
-              onClick={() => onChoose(b.numar)}
-              onKeyDown={(e) => onKey(e, i)}
-              {...trackAttrs('village_select', { bill_id: b.numar })}
-            />
-          );
-        })}
+        {open.map((b) => (
+          <span key={b.numar} className={`h-[84%] w-[82%] place-self-center rounded-[1px] ${RISK[b.level].fill}`} />
+        ))}
       </div>
     </div>
   );

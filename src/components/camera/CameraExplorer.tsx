@@ -452,7 +452,7 @@ export default function CameraExplorer({
         <p className="mt-6 flex max-w-[70ch] items-start gap-2.5 text-sm leading-relaxed text-muted">
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <span>
-            Fiecare pătrățel e un proiect. Scorul, de la 0 la 10, e dat de modele AI: la {n(byModels.three)} au răspuns toate trei (Gemini, Claude și
+            Fiecare pătrățel e un proiect. Scorul, de la 1 la 10, e dat de modele AI: la {n(byModels.three)} au răspuns toate trei (Gemini, Claude și
             ChatGPT)
             {byModels.one > 0 && `, la ${n(byModels.one)} doar unul, iar atunci lângă scor scrie „1 din 3 modele”`}. Nu e un verdict juridic: verde înseamnă risc
             redus, nu „lege bună”.{' '}
@@ -489,8 +489,8 @@ export default function CameraExplorer({
 
       <div
         aria-hidden={!showBar}
-        className={`fixed inset-x-0 bottom-0 z-30 px-3 pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom))] transition-transform duration-300 ${
-          showBar ? '' : 'pointer-events-none translate-y-[110%]'
+        className={`fixed inset-x-0 bottom-[var(--banda-jos,0px)] z-30 px-3 pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom))] transition-transform duration-300 ${
+          showBar ? '' : 'pointer-events-none translate-y-[110%] opacity-0'
         }`}
       >
         <div className="mx-auto flex max-w-[720px] items-center gap-3 rounded-[14px] bg-band py-2.5 pr-2.5 pl-4 text-on-band shadow-[0_12px_32px_-10px_rgb(0_0_0/0.45)]">

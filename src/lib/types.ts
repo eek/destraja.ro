@@ -79,6 +79,36 @@ export interface BillAnalysis {
   coverage?: { method: string; form?: string; billChars?: number; ordinanceChars?: number; memoChars?: number; memoSupplied?: number; marker?: string | null };
   /** Rezultatele de dinainte, când analiza a fost refăcută (cel mai nou primul; src/lib/score-history.ts). */
   history?: ScoreHistoryEntry[];
+  /** Titlul, rezumatul și „ce face în realitate”, comparate cu textul și cu cele trei răspunsuri; lipsește până la verificare. */
+  check?: AnalysisCheck;
+}
+
+/** Verificarea rezumatului (scripts/straja-rezumat.mjs). Textele corectate sunt deja în `consensus`. */
+export interface AnalysisCheck {
+  /** `updatedAt` al analizei verificate; dacă analiza are altul, verificarea se reface. */
+  analysis: string;
+  checkedAt: string;
+  model: ModelKey;
+  modelId: string;
+  corrected: {
+    field: 'plainTitle' | 'summaryTlDr' | 'realityCheck';
+    /** Textul scris de model, dinainte de corectură. */
+    before: string;
+    /** Pentru fiecare schimbare, citatul din text. La un lucru care lipsea (`wrong` null), `found` e modelul care îl găsise. */
+    proofs: { wrong: string | null; why: string | null; article: string | null; quote: string; found?: ModelKey }[];
+  }[];
+  /** Cel mult trei puncte pe care modelele se contrazic. */
+  disagreements: ModelDisagreement[];
+}
+
+export interface ModelDisagreement {
+  topic: string;
+  /** Ce susține fiecare, pe scurt (`says`), și vorbele din răspunsul lui (`said`), găsite acolo cuvânt cu cuvânt. */
+  positions: { model: ModelKey; says: string; said: string }[];
+  /** Ce spune textul oficial, cu articolul și citatul găsit cuvânt cu cuvânt în proiect sau în legea în vigoare. */
+  text: string;
+  article: string | null;
+  quote: string;
 }
 
 export interface AnalysisCorrection {
@@ -319,6 +349,8 @@ export interface BillVersion {
   /** Cum a fost citită: metoda (whole-text-v1 sau first-14k) și modelul Gemini; lipsesc la comparațiile mai vechi. */
   method?: string;
   agyModel?: string | null;
+  /** Din 22 decembrie 2026; mai vechi, e mereu Opus 5.5. */
+  claudeModel?: string | null;
 }
 
 /**

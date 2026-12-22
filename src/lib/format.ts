@@ -79,6 +79,12 @@ export const DEADLINE_TONE: Record<DeadlineTone, string> = {
   closed: 'text-muted',
 };
 
+/** „21 dec.”: ziua și luna, pentru termene din anul în curs sau din următoarele luni. */
+export function shortDateRo(iso: string) {
+  const t = Date.parse(`${iso.slice(0, 10)}T12:00:00Z`);
+  return Number.isFinite(t) ? new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(t) : iso;
+}
+
 export function formatDateRo(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;

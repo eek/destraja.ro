@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: { title: 'Unde poți interveni acum · destrajă.ro', description: DESCRIPTION },
 };
 
-// Lista întreagă din „Unde poți interveni acum” de pe prima pagină. Ordinea și zilele rămase se refac în browser pentru
+// Toate termenele; prima pagină arată patru, în „Se închide curând”. Ordinea și zilele rămase se refac în browser pentru
 // ziua de azi (src/lib/azi.ts, openDeadlines): între două actualizări, termenele trecute ies din listă.
 export default async function TermenePage() {
   const builtOn = todayISO();

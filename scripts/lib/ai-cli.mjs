@@ -65,7 +65,11 @@ skill_mcp_dependency_install = false
 `;
 
 export const MODEL_KEYS = ['agy', 'claude', 'codex'];
-export const CLAUDE_MODEL = 'claude-opus-5-5';
+// CLAUDE_MODEL din mediu alege altul, pentru comparații între modele (ca AGY_MODEL).
+export const CLAUDE_MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
+// Cât gândește Claude. Îl spunem mereu: fără el, fiecare mașină îl lua pe al ei („medium” pe VM; pe Mac, din setările
+// personale, „xhigh”, de patru ori mai lent), deci o analiză făcută aici când VM-ul nu răspunde era făcută altfel.
+export const CLAUDE_EFFORT = 'medium';
 // Modelul Gemini al analizelor: Neon High din 19 noiembrie 2026 (înainte Hydrogen High, din 13 noiembrie; înainte Argon High).
 // Pe 10 proiecte, cu tot textul, judecat orb de Claude și GPT 6.2 Sol: găsește mai mult decât Hydrogen (13 din 20 de
 // judecăți) și Argon (14 din 20), cu scoruri apropiate de ale celorlalte modele. Carbon găsește și mai mult, dar umflă
@@ -73,7 +77,7 @@ export const CLAUDE_MODEL = 'claude-opus-5-5';
 // AGY_MODEL alege altul (`agy models`), pentru comparații între modele.
 export const AGY_MODEL = process.env.AGY_MODEL || 'gemini-4-neon-high';
 /** Versiunea exactă a fiecărui model, cum o ține minte fiecare răspuns. */
-export const MODEL_IDS = { agy: AGY_MODEL, claude: CLAUDE_MODEL, codex: CODEX_MODEL };
+export const MODEL_IDS = { agy: AGY_MODEL, claude: CLAUDE_MODEL.split('@')[0], codex: CODEX_MODEL };
 
 const AI_VM_FILE = path.join(ROOT_DIR, '.cache', 'ai-vm');
 const VM_HOST = 'destraja@192.168.153.10';
@@ -159,13 +163,16 @@ function liveFile(model, label) {
 // unified_exec oprite înseamnă că nu are ce comenzi să cheme: îi rămâne căutarea.
 const CODEX_OFF = ['shell_tool', 'unified_exec', 'multi_agent', 'goals', 'apps', 'browser_use', 'browser_use_external', 'computer_use', 'in_app_browser', 'plugins', 'hooks', 'skill_mcp_dependency_install'];
 
-function args(model, mode, codexModel, agyModel) {
+function args(model, mode, codexModel, agyModel, claudeModel) {
   const web = mode === 'web';
   if (model === 'claude') {
+    const [id, effort = CLAUDE_EFFORT] = (claudeModel || CLAUDE_MODEL).split('@');
     return [
       '-p',
       '--model',
-      CLAUDE_MODEL,
+      id,
+      '--effort',
+      effort,
       '--tools',
       web ? 'WebSearch,WebFetch' : '',
       ...(web ? ['--allowedTools', 'WebSearch,WebFetch'] : []),
@@ -429,8 +436,9 @@ export function silentModels(runs) {
  */
 // text: true întoarce răspunsul ca text (de exemplu o pagină HTML), fără să caute JSON în el.
 // mode: 'vision' (doar agy) lasă modelul să deschidă imaginile din SANDBOX_DIR și rulează mereu aici, unde sunt imaginile.
-// agyModel: alt model Gemini pentru apelul acesta (de exemplu gemini-4-hydrogen-low), ca codexModel pentru GPT.
-export async function runModel(model, prompt, { mode = 'offline', codexModel, agyModel, label, text = false } = {}) {
+// agyModel: alt model Gemini pentru apelul acesta (de exemplu gemini-4-hydrogen-low), ca codexModel pentru GPT;
+// claudeModel: alt model Claude, cu alt efort după @ (de exemplu claude-opus-5-6@high).
+export async function runModel(model, prompt, { mode = 'offline', codexModel, agyModel, claudeModel, label, text = false } = {}) {
   // Gemini oprit de mână: cu .cache/agy-paused, agy se poartă ca la limita de cotă, fără niciun apel.
   // Ca la limită, întoarce o eroare: o excepție ar fi aruncat și răspunsurile celorlalte modele, cerute în același timp.
   if (model === 'agy' && fs.existsSync(path.join(ROOT_DIR, '.cache', 'agy-paused'))) return { model, status: 'error', error: 'agy: quota oprită de mână (.cache/agy-paused)', durationMs: 0 };
@@ -439,7 +447,7 @@ export async function runModel(model, prompt, { mode = 'offline', codexModel, ag
   fs.writeFileSync(live, `# ${model} · ${label ?? path.basename(process.argv[1] ?? '', '.mjs')} · ${new Date(start).toLocaleTimeString('ro-RO')} · fără limită de timp · prompt ${prompt.length} caractere\n`);
   const finish = (status) => fs.appendFileSync(live, `\n# gata: ${status} în ${Math.round((Date.now() - start) / 1000)}s\n`);
   try {
-    const argv = args(model, mode, codexModel, agyModel);
+    const argv = args(model, mode, codexModel, agyModel, claudeModel);
     // agy primește promptul ca argument; ceilalți îl citesc din stdin. Jurnalul intern al lui agy (cererile HTTP) arată,
     // când un apel durează, dacă modelul încă lucrează sau dacă agy reîncearcă (doar local: pe VM ar rămâne acolo).
     const parts = model === 'agy' ? agyParts(prompt) : null;

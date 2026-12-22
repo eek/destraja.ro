@@ -32,6 +32,7 @@ import { AT_CHAMBER, currentYears, oldYearsDir, pastYears } from './lib/cdep-ind
 import { mirrorEntries, mirrorHtml, peerEnabled, peerHello, syncMirror, vmCall } from './lib/cdep-peer.mjs';
 import { byUrgency, dayOf, readHere, readMeetings, rereadDue, rereadSummary } from './lib/cdep-reread.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
+import { chamberSheetProblem, linkSheet, senatIndex } from './lib/senat-link.mjs';
 import { todayBucharest } from './lib/web.mjs';
 import { guardArgs } from './lib/args.mjs';
 

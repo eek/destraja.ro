@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowRight, ArrowUp } from 'lucide-react';
 import type { BillAnalysis, BillVersions } from '@/lib/types';
 import type { AvizDoc } from '@/lib/avize';
-import { type ScoreHistoryEntry, type ScoreMove, type ScoreReason, REASON_LABEL, agyOf, sameMethodPair, scoreMove, showOnPage } from '@/lib/score-history';
+import { type ScoreHistoryEntry, type ScoreMove, type ScoreReason, REASON_LABEL, agyOf, claudeOf, claudeOfEntry, sameMethodPair, scoreMove, showOnPage } from '@/lib/score-history';
 import { MODELS, type ModelKey, modelFullName } from '@/lib/site';
 import { RISK } from '@/lib/risk';
 import { fmt } from '@/lib/format';
@@ -25,6 +25,11 @@ const FORM_NAME: Record<string, string> = {
 /** Numele formei; lângă forma actualizată, a inițiatorului e „forma inițială”. */
 const formName = (key: string | null | undefined, updated: boolean) => (key ? (updated && key === 'initiator' ? 'forma inițială' : (FORM_NAME[key] ?? key)) : null);
 
+const modelName = (key: ModelKey) => MODELS.find((x) => x.key === key)!.name;
+const swapped = (x: ScoreMove['models'][number]) => `${modelFullName(x.key, x.after)} în loc de ${modelFullName(x.key, x.before)}`;
+/** „modelul Claude (Claude Opus 5.6 în loc de Claude Opus 5.5)”. */
+const swaps = (m: ScoreMove) => list(m.models.map((x) => `modelul ${modelName(x.key)} (${swapped(x)})`));
+
 /** Ce s-a schimbat, ca propoziții scurte, în ordinea motivelor. */
 function causes(m: ScoreMove, an: BillAnalysis, versions: BillVersions | null) {
   const out: string[] = [];
@@ -37,7 +42,7 @@ function causes(m: ScoreMove, an: BillAnalysis, versions: BillVersions | null) {
     out.push(`proiectul are o formă nouă${v?.date ? ` (din ${day(v.date)})` : name ? ` (${name})` : ''}`);
   }
   if (m.reasons.includes('metoda')) out.push('analiza a fost refăcută cu metoda actualizată');
-  if (m.reasons.includes('model') && m.models) out.push(`Gemini e alt model (${modelFullName('agy', m.models.after)} în loc de ${modelFullName('agy', m.models.before)})`);
+  if (m.reasons.includes('model')) out.push(...m.models.map((x) => `${modelName(x.key)} e alt model (${swapped(x)})`));
   if (m.reasons.includes('corectura')) out.push('am corectat o greșeală semnalată de un cititor');
   return out;
 }
@@ -64,13 +69,12 @@ function sentence(m: ScoreMove, an: BillAnalysis, versions: BillVersions | null)
   }
   const head = `Scor recalculat pe ${when}: era ${fmt(m.from)}, acum e ${fmt(m.to)}.`;
   if (m.reasons.includes('metoda')) {
-    const model = m.reasons.includes('model') && m.models ? ` S-a schimbat și Gemini (${modelFullName('agy', m.models.after)} în loc de ${modelFullName('agy', m.models.before)}).` : '';
+    const model = m.reasons.includes('model') ? ` S-a schimbat și ${swaps(m)}.` : '';
     return `${head} Textul proiectului nu s-a schimbat; analiza a fost refăcută cu metoda actualizată.${model}`;
   }
-  if (m.reasons.includes('model') && m.models)
-    return `${head} Textul și metoda sunt aceleași; s-a schimbat modelul Gemini (${modelFullName('agy', m.models.after)} în loc de ${modelFullName('agy', m.models.before)}).`;
-  if (m.all.includes('model') && m.reasons.includes('reluare') && m.models)
-    return `${head} Textul și metoda sunt aceleași; analiza a fost refăcută: ${list(moves(m))}. Între timp s-a schimbat și modelul Gemini (${modelFullName('agy', m.models.after)} în loc de ${modelFullName('agy', m.models.before)}).`;
+  if (m.reasons.includes('model')) return `${head} Textul și metoda sunt aceleași; s-a schimbat ${swaps(m)}.`;
+  if (m.all.includes('model') && m.reasons.includes('reluare'))
+    return `${head} Textul și metoda sunt aceleași; analiza a fost refăcută: ${list(moves(m))}. Între timp s-a schimbat și ${swaps(m)}.`;
   if (m.reasons.includes('corectura')) return `${head} Am corectat o greșeală semnalată de un cititor; textul oficial nu s-a schimbat.`;
   return `${head} Textul, metoda și modelele sunt aceleași: analiza a fost refăcută. De obicei, două analize ale aceluiași text diferă cu cel mult un punct${Math.abs(m.delta) > 1 ? '; aici diferența e mai mare' : ''}.`;
 }
@@ -283,6 +287,7 @@ export function ScoreHistory({ analysis, versions = null }: { analysis: BillAnal
     date: analysis.updatedAt,
     form: analysis.coverage?.form ?? analysis.version ?? null,
     agy: agyOf(analysis),
+    claude: claudeOf(analysis),
     scores: Object.fromEntries(MODEL_ORDER.map((k) => [k, analysis.council[k]?.status === 'ok' ? analysis.council[k].riskScore : null])),
   };
   const past = history.map((h: ScoreHistoryEntry) => ({
@@ -291,6 +296,7 @@ export function ScoreHistory({ analysis, versions = null }: { analysis: BillAnal
     date: h.analyzedAt,
     form: h.form,
     agy: h.agyModel,
+    claude: claudeOfEntry(h),
     scores: h.scores,
   }));
   const all = [current, ...past];
@@ -314,7 +320,7 @@ export function ScoreHistory({ analysis, versions = null }: { analysis: BillAnal
             </p>
             <div className="min-w-0 text-sm leading-6 text-body">
               <p>
-                {[formName(r.form, updated), r.agy ? modelFullName('agy', r.agy) : null].filter(Boolean).join(' · ')}
+                {[formName(r.form, updated), r.agy ? modelFullName('agy', r.agy) : null, r.claude ? modelFullName('claude', r.claude) : null].filter(Boolean).join(' · ')}
               </p>
               <p className="text-xs tabular-nums text-muted">{scores(r.scores)}</p>
               {r.reasons && (

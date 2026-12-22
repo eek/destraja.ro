@@ -53,6 +53,24 @@ export function awakeTimeout(ms, onExpire, { tickMs = 5000, maxGapMs = 30_000, n
   return { clear: () => timers.clearInterval(id), clock };
 }
 
+/**
+ * De câtă vreme e Mac-ul treaz fără întrerupere. Cu capacul închis se trezește singur câteva secunde la un sfert de oră
+ * (Power Nap): destul cât să pornească un pas, nu cât să-l ducă la capăt. `sample()` întoarce milisecundele de la ultimul
+ * salt mai mare de `maxGapMs`; până la primul salt, Infinity.
+ */
+export function steadyClock({ maxGapMs = 90_000, now = () => Date.now() } = {}) {
+  let last = now();
+  let since = -Infinity;
+  return {
+    sample() {
+      const t = now();
+      if (t - last > maxGapMs) since = t;
+      last = t;
+      return t - since;
+    },
+  };
+}
+
 /** „1 h 25 min”, „7 min”: cât a dormit Mac-ul, pentru jurnal. */
 export function formatSleep(ms) {
   const min = Math.round(ms / 60_000);

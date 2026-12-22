@@ -60,3 +60,15 @@ export function numberLine(bill, law = null) {
   const where = bill.chamber ? `${bill.id} la Camera Deputaților${bill.senat ? ` (${bill.senat} la Senat)` : ''}` : `${bill.id} (cod Senat ${bill.cod})`;
   return law ? `${where}; adoptat, a devenit Legea nr. ${law}` : where;
 }
+
+/**
+ * Ce nu merge la indexul de știri de pe VM-ul de căutare, sau null: jobul rulează la 30 de minute, iar ce n-a apucat să
+ * citească așteaptă. Din 15 până pe 22 decembrie 2026 a murit la fiecare rulare, fără ca cineva să afle, iar 11.000 de
+ * bucăți de articole au rămas necitite.
+ */
+export function indexProblem(finishedAt, waiting, now = Date.now()) {
+  const hours = finishedAt ? Math.floor((now - Date.parse(finishedAt)) / 3_600_000) : null;
+  if (hours === null) return 'nicio rulare nu s-a terminat';
+  if (hours >= 6) return `ultima rulare întreagă s-a terminat acum ${hours} ore`;
+  return waiting > 5000 ? `${waiting} de bucăți de articole așteaptă să fie citite` : null;
+}

@@ -204,7 +204,7 @@ export default async function MonitorulOficialPage() {
             Legi, ordonanțe, hotărâri, coduri și decizii ale Curții Constituționale, după număr sau titlu, cu textul publicat și <span className="whitespace-nowrap">cine le-a</span> modificat de atunci.
           </p>
           <div className="mt-6 max-w-[50rem] sm:mt-8">
-            <ActSearch from="mo" />
+            <ActSearch />
           </div>
           <p className="mt-3 max-w-[50rem] text-sm leading-6 text-muted">
             Încearcă{' '}

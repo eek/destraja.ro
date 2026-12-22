@@ -4,7 +4,7 @@ import type { BillNews, RiskLevel } from './types';
 import { getBillNews } from './bills';
 import { getCdepAnalysis, getCdepIndex } from './cdep';
 
-/** Presa unui proiect al Camerei, cu ce trebuie listelor de presă (prima pagină, /presa, „Ce e nou azi”). */
+/** Presa unui proiect al Camerei, cu ce trebuie listelor de presă (/presa și „Ce e nou” de pe prima pagină). */
 export interface ChamberPress {
   id: string;
   slug: string;

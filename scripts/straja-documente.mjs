@@ -262,11 +262,15 @@ function nasPut(command, file) {
   if (r.status !== 0) throw new Error(`${command}: cod ${r.status ?? r.signal}: ${String(r.stderr || '').trim().slice(-300)}`);
 }
 
-/** Amprenta recalculată pe NAS pentru `n` fișiere alese la întâmplare dintre cele ajunse acolo. */
+/**
+ * Amprenta recalculată pe NAS pentru toate fișierele ajunse azi și pentru `n` mai vechi, alese la întâmplare. Cele de azi
+ * se verifică toate: arhiva nu suprascrie, deci un fișier greșit urcat cândva sub același nume rămâne acolo (22 decembrie
+ * 2026: 34 de documente ale celor 18 proiecte din 2022 refăcute, prinse doar pentru că unul a ieșit la sorți).
+ */
 function verifyNas(map, n) {
-  const pool = [...map.values()].filter((r) => r.nas);
-  const sample = [];
-  const want = Math.min(n, pool.length);
+  const sample = [...map.values()].filter((r) => r.nas === today);
+  const pool = [...map.values()].filter((r) => r.nas && r.nas !== today);
+  const want = sample.length + Math.min(n, pool.length);
   while (sample.length < want) sample.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
   const input = sample.map((r) => `pdfs/${r.path}`).join('\0') + '\0';
   const res = spawnSync(sshCmd()[0], [...sshCmd().slice(1), NAS_HOST, 'verify'], { input, encoding: 'utf8', timeout: 600_000 });

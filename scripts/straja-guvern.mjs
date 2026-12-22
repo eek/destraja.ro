@@ -3,7 +3,9 @@
 // adoptate de Guvern sau trimise Parlamentului. Citește paginile „transparență decizională” care se pot citi automat,
 // păstrează proiectele încă deschise în data/guvern/index.json și textul documentelor în data/texts/<slug>/.
 //
-//   node scripts/straja-guvern.mjs [--sursa=mf,mec,ms,mmap]
+//   node scripts/straja-guvern.mjs [--sursa=mf,mec,ms,mmap,mmftss,me]
+//   node scripts/straja-guvern.mjs --sursa=me --inchise=60   # la adăugarea unui minister: și proiectele din ultimele 60
+//                                                            # de zile a căror consultare s-a încheiat deja
 //   node scripts/straja-guvern.mjs --publicate   # doar proiectele deja apărute în Monitorul Oficial, din biblioteca actelor
 //
 // În sesiunile din cloud, fetch-ul din Node trece prin proxy doar cu NODE_USE_ENV_PROXY=1 în fața comenzii.
@@ -28,6 +30,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { cleanPdfText, readUntrustedPdf } from './lib/pdf-untrusted.mjs';
 import { decode, meta, pageText, todayBucharest } from './lib/web.mjs';
+import { absolute, line, links, listsOwners, me, mmftss } from './lib/guvern-surse.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { addDays, contactEmail, deadline, deadlineRule, isoDate } from './lib/guvern-termen.mjs';
 import { actType } from './lib/guvern-tip.mjs';
@@ -44,7 +47,8 @@ const ACTE_API = process.env.ACTE_API ?? 'https://destraja.ro/acte/api';
 const PAUSE_MS = 3000;
 const MAX_BYTES = 25 * 1024 * 1024;
 // Termenele de consultare țin de obicei 10 zile (cel mult 30): paginile proiectelor mai vechi nu le mai deschidem.
-const WINDOW_DAYS = 31;
+const CLOSED_DAYS = Number(process.argv.find((a) => a.startsWith('--inchise='))?.slice(10) ?? 0);
+const WINDOW_DAYS = CLOSED_DAYS || 31;
 const MAX_PAGES = 300;
 // Un minister înlocuiește uneori documentul la aceeași adresă: la proiectele deschise întrebăm din nou după atâtea ore.
 const DOC_MAX_AGE_H = 72;
@@ -107,14 +111,18 @@ async function download(url, since) {
 // ─── Sursele ─────────────────────────────────────────────────────────────────────────────────────────────────────
 // Fiecare sursă întoarce proiectele de pe prima pagină a listei (cele mai noi), cu documentele și regula termenului.
 // Pagina unui proiect se deschide doar dacă proiectul e destul de nou ca să mai fie în consultare.
-const line = (html) => pageText(html).replace(/\s+/g, ' ').trim();
-const absolute = (href, base) => new URL(decode(href).trim(), base).toString();
 const recent = (iso) => iso && iso >= addDays(today, -WINDOW_DAYS);
-const links = (html, base, hrefRe) =>
-  [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)]
-    .filter((m) => hrefRe.test(m[1]))
-    .map((m) => ({ eticheta: line(m[2]), url: absolute(m[1], base) }))
-    .filter((d, i, all) => d.eticheta && all.findIndex((x) => x.url === d.url) === i);
+
+/** Proiectele destul de noi dintre rândurile unei liste, fiecare cu documentele, termenul și adresa de pe pagina lui. */
+async function openRecent(source, items) {
+  if (!items.length) throw new Error('lista nu mai are structura știută');
+  const out = [];
+  for (const { href, titlu, publicat } of items) {
+    if (!recent(publicat) || out.some((p) => p.key === href)) continue;
+    out.push({ key: href, titlu, publicat, pagina: href, ...source.page(await get(href, { maxAgeH: 12 }), href) });
+  }
+  return out;
+}
 
 const SOURCES = [
   {
@@ -234,6 +242,35 @@ const SOURCES = [
       return out;
     },
   },
+  {
+    id: 'mmftss',
+    institutie: 'Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale',
+    url: 'https://mmuncii.gov.ro/transparenta-decizionala/',
+    // WordPress. Lista principală sare unele proiecte (OUG 35/2025, pusă pe 9 decembrie 2026), dar arhiva lunii le are pe
+    // toate; citim prima pagină a listei și lunile din fereastră. Termenul e o perioadă, uneori de două zile, uneori lipsește.
+    async list() {
+      const html = await get(this.url, { maxAgeH: 2 });
+      const items = mmftss.list(html);
+      const from = addDays(today, -WINDOW_DAYS).slice(0, 7);
+      for (const { url } of mmftss.archives(html).filter((a) => a.luna >= from)) items.push(...mmftss.list(await get(url, { maxAgeH: 2 })));
+      return openRecent(mmftss, items);
+    },
+  },
+  {
+    id: 'me',
+    institutie: 'Ministerul Energiei',
+    url: 'https://energie.gov.ro/category/transparenta-institutionala/transparenta-decizionala/',
+    // WordPress, zece pe pagină. Termenul e într-un anunț de pe pagina proiectului („până la data de…”), care uneori lipsește.
+    async list() {
+      const items = [];
+      for (let n = 1; items.every((it) => recent(it.publicat)); n++) {
+        const rows = me.list(await get(n === 1 ? this.url : `${this.url}page/${n}/`, { maxAgeH: 2 }));
+        if (!rows.length) break;
+        items.push(...rows);
+      }
+      return openRecent(me, items);
+    },
+  },
 ];
 
 // ─── Textul documentelor ─────────────────────────────────────────────────────────────────────────────────────────
@@ -347,6 +384,7 @@ async function readDocument(doc, name, dir, textMeta) {
   } else {
     return { format, stare: 'necitit', motiv: format === 'zip' ? 'arhivă, necitită' : 'tabel sau format necitit' };
   }
+  if (listsOwners(text)) return { format, stare: 'necitit', motiv: 'lista proprietarilor expropriați, cu numele lor' };
   fs.mkdirSync(dir, { recursive: true });
   writeFileAtomic(path.join(dir, `${name}.txt`), `${text}\n`);
   textMeta[name] = format === 'pdf' ? 'text' : format;
@@ -384,8 +422,9 @@ async function main() {
       const { termen, termenRegula, termenEstimat, termenPrudent } = deadline(it.publicat, it.rule);
       const publicatCa = bySlug.get(slug)?.publicatCa;
       const deschis = !publicatCa && termen >= today;
-      // Un proiect intră în index cât e deschis; după termen rămâne, marcat închis, dar nu-l mai adăugăm.
-      if (!deschis && !bySlug.has(slug)) continue;
+      // Un proiect intră în index cât e deschis; după termen rămâne, marcat închis, dar nu-l mai adăugăm (decât cu --inchise).
+      const nou = !bySlug.has(slug);
+      if (!deschis && nou && !CLOSED_DAYS) continue;
       // edu.ro rărește uneori primul cuvânt („O r d i n pentru…”): literele rărite le lipim la loc.
       const titlu = it.titlu
         .replace(/\s*-->\s*$/, '')
@@ -408,8 +447,8 @@ async function main() {
         ...(it.email && { email: it.email }),
         documente: it.documente.map(({ eticheta, url }) => ({ eticheta, url })),
       };
-      if (deschis) {
-        open++;
+      if (deschis) open++;
+      if (deschis || nou) {
         const dir = path.join(TEXT_DIR, slug);
         fs.rmSync(dir, { recursive: true, force: true });
         const textMeta = {};

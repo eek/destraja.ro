@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
-import { failedPageSlug, repairData, restoreSlug, unfinishedCode } from './publish-gate.mjs';
+import { execFileSync, spawn } from 'node:child_process';
+import { dropBrokenWebpackCache, failedPageSlug, lockHeld, repairData, restoreSlug, siteFingerprint, takeLock, unfinishedCode } from './publish-gate.mjs';
 
 const bill = (n, over = {}) => ({ id: `B${n}/2026`, slug: `b${n}-2026`, officialTitle: `Propunerea ${n}`, consultationDeadline: '16-01-2027', initiators: [], timeline: [], pdfs: [], ...over });
 const analysis = (title, over = {}) => ({
@@ -117,6 +117,19 @@ test('build-ul căzut pe o pagină: fișierele proiectului, și cele noi, se în
   assert.deepEqual(restoreSlug(r.root, slug, r), [], 'nimic schimbat: build-ul nu are de ce să mai încerce');
 });
 
+test('memoria webpack stricată: se șterge doar pentru eroarea ei și doar dacă există', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'webpack-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const cache = path.join(root, '.next/cache/webpack');
+  const crash = "TypeError: Cannot read properties of undefined (reading 'length')\n    at WasmHash._updateWithBuffer (bundle5.js:29:1434964)";
+  assert.equal(dropBrokenWebpackCache(root, crash), false, 'fără memorie nu e nimic de reluat');
+  fs.mkdirSync(path.join(cache, 'client-production'), { recursive: true });
+  assert.equal(dropBrokenWebpackCache(root, "TypeError: Cannot read properties of undefined (reading 'length')\n    at Page (page.js:1:1)"), false);
+  assert.equal(fs.existsSync(cache), true);
+  assert.equal(dropBrokenWebpackCache(root, crash), true);
+  assert.equal(fs.existsSync(cache), false);
+});
+
 test('codul neterminat nu se publică: altă ramură sau fișiere necomise; ce scrie chiar rularea nu contează', (t) => {
   const r = repo(t, { 'senat-bills.json': [bill(1)] });
   const put = (rel, text) => {
@@ -139,4 +152,47 @@ test('codul neterminat nu se publică: altă ramură sau fișiere necomise; ce s
   r.commit();
   r.git('checkout', '-q', '-b', 'pagina-noua');
   assert.equal(unfinishedCode(r.root), 'depozitul e pe ramura „pagina-noua”, nu pe main');
+});
+
+test('amprenta site-ului: se schimbă cu datele și codul, nu cu commit-ul lor sau cu evidența alertelor', (t) => {
+  const r = repo(t, { 'senat-bills.json': [bill(1)], 'digests/state.json': { day: '2026-12-21' } });
+  const put = (rel, text) => {
+    fs.mkdirSync(path.dirname(path.join(r.root, rel)), { recursive: true });
+    fs.writeFileSync(path.join(r.root, rel), text);
+  };
+  const first = siteFingerprint(r.root);
+  r.write('digests/state.json', { day: '2026-12-22' });
+  put('ops-jurnal.txt', 'nu e pe site');
+  assert.equal(siteFingerprint(r.root), first);
+
+  r.write('news/b1-2026.json', { articles: [] });
+  const withNews = siteFingerprint(r.root);
+  assert.notEqual(withNews, first, 'un fișier nou, încă necomis');
+  assert.match(r.git('status', '--porcelain'), /\?\? data\/news\//, 'indexul adevărat rămâne neatins');
+  r.commit();
+  assert.equal(siteFingerprint(r.root), withNews, 'comise, datele sunt aceleași');
+
+  put('src/app/page.tsx', 'export default null;');
+  put('public/docs/memoriu.docx', 'x');
+  const withCode = siteFingerprint(r.root);
+  assert.notEqual(withCode, withNews);
+  fs.rmSync(path.join(r.root, 'public/docs/memoriu.docx'));
+  fs.rmSync(path.join(r.root, 'src/app/page.tsx'));
+  assert.equal(siteFingerprint(r.root), withNews);
+});
+
+test('lacătul publicării: îl ține doar un proces viu, iar unul rămas după o oprire bruscă se ia', async (t) => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'lacat-')), 'ops', 'build.lock');
+  t.after(() => fs.rmSync(path.dirname(path.dirname(file)), { recursive: true, force: true }));
+  assert.equal(lockHeld(file), false);
+  assert.equal(takeLock(file), true);
+  assert.equal(fs.readFileSync(file, 'utf8'), String(process.pid));
+  assert.equal(takeLock(file), false, 'luat o dată, nu se mai dă');
+
+  const other = spawn('sleep', ['30']);
+  fs.writeFileSync(file, `${other.pid}\n`);
+  assert.equal(takeLock(file), false);
+  other.kill();
+  await new Promise((resolve) => other.on('close', resolve));
+  assert.equal(takeLock(file), true);
 });

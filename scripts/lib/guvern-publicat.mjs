@@ -11,8 +11,8 @@
 //   3. cel puțin 40% din ce rămâne trebuie să fie și în proiect, la un singur candidat. Altfel nu spunem nimic.
 
 const KIND = { OUG: 'oug', OG: 'og', HG: 'hg', lege: 'lege', ordin: 'ordin' };
-/** Emitentul din bibliotecă al ordinelor fiecărei surse (scripts/straja-guvern.mjs, SOURCES). */
-const ISSUER = { mf: /finant/, mec: /educati/, ms: /sanat/, mmap: /mediu/ };
+/** Emitentul din bibliotecă al ordinelor fiecărei surse (scripts/straja-guvern.mjs, SOURCES); ANRE are și ea „Energiei” în nume. */
+const ISSUER = { mf: /finant/, mec: /educati/, ms: /sanat/, mmap: /mediu/, mmftss: /ministerul muncii/, me: /ministerul energiei/ };
 export const ACT_KINDS = new Set(Object.values(KIND));
 
 const MIN_TITLE = 0.6;

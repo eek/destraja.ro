@@ -45,7 +45,7 @@ export default function AlertsPage() {
         <div className="lg:col-span-6">
           <h1 className="font-display text-[clamp(2.4rem,5vw,4rem)] font-normal leading-[1.05]">Alerte pe e-mail</h1>
           <p className="mt-4 max-w-[44ch] text-lg leading-8 text-muted">
-            Un e-mail în zilele lucrătoare în care apare ceva nou la Senat pe nivelul ales, de obicei după-amiaza. În celelalte zile, nimic.
+            Un e-mail în zilele lucrătoare în care apare ceva nou la Senat pe nivelul ales, de obicei în jurul prânzului. În celelalte zile, nimic.
           </p>
         </div>
         {/* Pe telefon formularul vine imediat după titlu; pe ecran lat stă în dreapta, lângă listă. */}

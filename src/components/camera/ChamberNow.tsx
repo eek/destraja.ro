@@ -1,10 +1,9 @@
 import type { EnrichedBill } from '@/lib/types';
 import type { SenateBillStage } from '@/lib/open-data';
-import { stillness, type Stillness } from '@/lib/uitate';
+import type { Stillness } from '@/lib/uitate';
 import { getBillAgenda } from '@/lib/agenda';
 import { chamberAction } from '@/lib/camera-now';
 import { getVerifiedBillNotices } from '@/lib/trimiteri';
-import BillStatusCard from './BillStatusCard';
 import Consultation from './Consultation';
 import WhatYouCanDo from './WhatYouCanDo';
 
@@ -29,19 +28,16 @@ export async function senateBillAction(bill: EnrichedBill, { stage, chamber }: S
 }
 
 /**
- * Un proiect al Senatului ajuns la Cameră, pe pagina lui de la Senat: stadiul din fișa Camerei cu termenele, consultarea
- * publică a Camerei și „Ce poți face”, aceleași ca pe paginile de la Cameră. Devenit lege, drumul de deasupra spune tot.
+ * Un proiect al Senatului ajuns la Cameră, pe pagina lui de la Senat, după „Unde e acum”: consultarea publică a Camerei și
+ * „Ce poți face” (`action`, din senateBillAction), aceleași ca pe paginile de la Cameră. Devenit lege, nimic.
  */
-export default async function ChamberNow({ bill, view, builtOn }: { bill: EnrichedBill; view: SenateBillStage; builtOn: string }) {
+export default function ChamberNow({ billId, view, action, builtOn }: { billId: string; view: SenateBillStage; action: Awaited<ReturnType<typeof senateBillAction>>; builtOn: string }) {
   const { stage, chamber } = view;
   if (!chamber || stage.phase === 'law') return null;
-  const still = stillness(chamber.bill, builtOn, chamber.status);
-  const action = await senateBillAction(bill, view, still, builtOn);
   const { consultare } = chamber.bill.fisa;
   return (
     <>
-      <BillStatusCard status={chamber.status} readAt={chamber.bill.cititLa} builtOn={builtOn} still={still} slug={bill.slug} />
-      {consultare && <Consultation c={consultare} builtOn={builtOn} billId={bill.id} />}
+      {consultare && <Consultation c={consultare} builtOn={builtOn} billId={billId} />}
       {action && <WhatYouCanDo {...action.props} />}
     </>
   );

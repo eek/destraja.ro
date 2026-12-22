@@ -8,7 +8,7 @@ import { modelFullName } from '@/lib/site';
 import Cited from '@/components/cite/Cited';
 import StaleNote from './StaleNote';
 
-const SHOWN = 3;
+const SHOWN = 2;
 
 function Item({ item, kind, slug }: { item: BalanceItem; kind: 'good' | 'bad'; slug: string }) {
   return (
@@ -89,7 +89,7 @@ function Column({ items, kind, slug }: { items: BalanceItem[]; kind: 'good' | 'b
   );
 }
 
-// Ce e bine și ce strică tot: toate prevederile, primele trei la vedere, plus schimbarea care ar face proiectul acceptabil.
+// Ce e bine și ce strică tot: toate prevederile, primele două la vedere, plus schimbarea care ar face proiectul acceptabil.
 // stale: făcută din altă analiză, alt text sau fără legea în vigoare (src/lib/fresh.ts); rămâne vizibilă, cu notă.
 export default function BillBalance({ data, level, stale = false, docOf = 'proiectului' }: { data: Balance; level: RiskLevel; stale?: boolean; docOf?: string }) {
   const after = fixLevel(data.fix);

@@ -123,13 +123,3 @@ export default function BalanceBlock({
     </section>
   );
 }
-
-/** Doar problema cea mai gravă, pentru listele scurte (pagina principală). */
-export function WorstLine({ text, className = '' }: { text: string | null | undefined; className?: string }) {
-  if (!text) return null;
-  return (
-    <p className={`line-clamp-2 text-sm leading-snug text-body ${className}`} title={text}>
-      <b className="font-bold text-risk-red-text">Cel mai grav:</b> {text}
-    </p>
-  );
-}

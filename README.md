@@ -35,7 +35,7 @@ Fiecare proiect nou e citit separat de trei modele AI (Gemini, Claude și ChatGP
 
 Un exemplu concret: la **OUG nr. 47/2026**, despre gazul pentru termoficare (scor 5,7), modelele au semnalat două schimbări strecurate fără legătură cu titlul, anume devansarea bonusurilor de performanță pentru ANAF și vamă pe 1 decembrie 2026 și măriri de salarii la firmele de stat fără memorandum al Guvernului. La **B660/2026**, proiect de la Senat despre accesul la informațiile publice (risc ridicat, 7,7), analiza arată cum criteriile vagi de refuz și tarifele neplafonate pot bloca cererile pe Legea 544.
 
-La 21 decembrie 2026, site-ul urmărește 173 de proiecte de la Senat, dintre care 68 cu consultarea deschisă, 820 de proiecte înregistrate la Camera Deputaților în 2026 (plus 1.773 rămase din 2020–2025), 1.763 de ordonanțe de urgență din 2012 încoace, proiectele puse în consultare de patru ministere și circa 258.000 de acte din Monitorul Oficial pe `/acte`. Are 2.851 de analize, 1.289 dintre ele făcute de toate trei modelele. Cifrele la zi sunt pe [destrajă.ro/metodologie](https://destraja.ro/metodologie).
+La 21 decembrie 2026, site-ul urmărește 173 de proiecte de la Senat, dintre care 68 cu consultarea deschisă, 820 de proiecte înregistrate la Camera Deputaților în 2026 (plus 1.773 rămase din 2020–2025), 1.763 de ordonanțe de urgență din 2012 încoace, proiectele puse în consultare de șase ministere și circa 258.000 de acte din Monitorul Oficial pe `/acte`. Are 2.851 de analize, 1.289 dintre ele făcute de toate trei modelele. Cifrele la zi sunt pe [destrajă.ro/metodologie](https://destraja.ro/metodologie).
 
 E un proiect civic independent, pe care îl fac și îl întrețin în timpul meu. Nu reprezint Parlamentul, Guvernul sau vreun partid.
 

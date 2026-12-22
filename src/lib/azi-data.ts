@@ -10,7 +10,7 @@ import { getCdepAnalysis, getCdepBill, getCdepIndex, type CdepBill, type CdepRow
 import { STAGES } from './cdep-text';
 import { resolveStatus } from './bill-status';
 import { getMoLaws, type MoLaw } from './mo';
-import { getOugRows, ougLabel, type OugRow } from './ordonante';
+import { getOugAnalysis, getOugRows, ougLabel, type OugItem } from './ordonante';
 import { REASON_LABEL, bucharestDay, scoreMove } from './score-history';
 import { countWord, fmt, todayISO } from './format';
 import { daysBetween, type AziDeadline, type AziEvent, type AziItem } from './azi';
@@ -213,18 +213,21 @@ export function chamberItem(sheet: ChamberSheet, a: BillAnalysis | null, law: Mo
   };
 }
 
-/** O ordonanță de urgență analizată, în ziua publicării: e deja lege, deci n-are termen, doar pasul. */
-function ougItem(x: OugRow & { mo: NonNullable<OugRow['mo']>; risk: NonNullable<OugRow['risk']> }): AziItem {
-  const force = x.inForce === x.mo.date ? ', în vigoare de la publicare' : x.inForce ? `, în vigoare din ${longDay(x.inForce)}` : ' publicată în Monitorul Oficial';
+/**
+ * O ordonanță de urgență analizată: e deja lege, deci n-are termen. „Nouă” e în ziua analizei, ca un proiect: OUG 53/2026
+ * a apărut pe 15 decembrie, iar analiza, pe 16; după ziua publicării, ajungea în listă deja veche.
+ */
+export function ougItem(x: Pick<OugItem, 'slug' | 'n' | 'year' | 'inForce'> & { mo: NonNullable<OugItem['mo']> }, a: BillAnalysis, since: string): AziItem {
+  const c = a.consensus;
   return {
     key: x.slug,
     chamber: 'guvern',
     href: `/ordonante/${x.slug}`,
     numar: ougLabel(x),
-    title: x.risk.plainTitle,
-    level: x.risk.level,
-    score: x.risk.score,
-    events: [{ kind: 'etapa', date: x.mo.date, text: `Ordonanță de urgență${force}`, weight: 100 }],
+    title: c.plainTitle,
+    level: c.riskLevel,
+    score: c.riskScore,
+    events: analysisEvents(a, x.mo.date, since, `Ordonanță de urgență ${x.inForce ? `în vigoare din ${longDay(x.inForce)}` : `publicată pe ${longDay(x.mo.date)}`}`),
     deadlines: [],
     attention: { press: 0, positions: 0, opinions: 0 },
   };
@@ -256,7 +259,11 @@ export async function getTodayItems(today = todayISO()): Promise<AziItem[]> {
     items.push(chamberItem({ row, bill }, analysis, mo?.bills[row.slug], since, recentSince, today, pressDates));
   }
   items.push(...senate.map((b) => senateItem(b, mo?.bills[b.slug], since, recentSince, today, linked.get(b.slug))));
-  for (const x of ordinances) if (x.mo && x.risk && x.mo.date >= since) items.push(ougItem({ ...x, mo: x.mo, risk: x.risk }));
+  for (const x of ordinances) {
+    // `risk` lipsește și la o analiză învechită.
+    const a = x.mo && x.risk && x.mo.date >= since ? await getOugAnalysis(x.slug) : null;
+    if (a) items.push(ougItem({ ...x, mo: x.mo! }, a, since));
+  }
   // Fără nimic recent și fără un termen deschis, proiectul nu are ce căuta în listă.
   return items.filter((i) => i.events.length > 0 || i.deadlines.some((d) => d.date >= today));
 }

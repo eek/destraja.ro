@@ -1,10 +1,10 @@
 import { register } from 'node:module';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { changeReasons, nextHistory, snapshot } from './score-history.mjs';
+import { changeReasons, nextHistory, sameModels, snapshot } from './score-history.mjs';
 
 register('./ts-resolve.mjs', import.meta.url);
-const { scoreMove } = await import('../../src/lib/score-history.ts');
+const { readAlike, scoreMove } = await import('../../src/lib/score-history.ts');
 
 const an = ({ score = 5, method, chars, form = 'initiator', agy = 'gemini-4-hydrogen-high', at = '2026-11-15T10:00:00Z', corrections = 0, scores } = {}) => ({
   updatedAt: at,
@@ -63,4 +63,35 @@ test('B571/2026: Gemini e alt model, dar s-au mișcat Claude și ChatGPT: analiz
 
 test('Pl-x 157/2026: s-a mișcat doar Gemini, cu trei puncte: „alt model”', () => {
   assert.deepEqual(moveOf({ agy: 2, claude: 3, codex: 3 }, { agy: 5, claude: 3, codex: 3 }).reasons, ['model']);
+});
+
+/** Aceeași analiză, cu Claude în versiunea dată. */
+const withClaude = (a, modelId) => ({ ...a, council: { ...a.council, claude: { ...a.council.claude, modelId } } });
+
+test('Claude trece de la Opus 5.5 la 5.6: e un motiv, iar răspunsurile fără modelId sunt ale lui 5.5', () => {
+  const base = an({ method: 'whole-text-v1', chars: 20_000 });
+  assert.equal(snapshot(base).claudeModel, 'claude-opus-5-5');
+  assert.deepEqual(changeReasons(snapshot(base), withClaude(base, 'claude-opus-5-5')), ['reluare']);
+  assert.deepEqual(changeReasons(snapshot(base), withClaude(base, 'claude-opus-5-6')), ['model']);
+  // Istoria scrisă până pe 22 decembrie 2026 n-are câmpul claudeModel.
+  const { claudeModel: _, ...old } = snapshot(base);
+  assert.deepEqual(changeReasons(old, withClaude(base, 'claude-opus-5-6')), ['model']);
+  assert.equal(sameModels(base, withClaude(base, 'claude-opus-5-6')), false);
+  assert.equal(sameModels(base, withClaude(base, 'claude-opus-5-5')), true);
+});
+
+test('doar Claude s-a mișcat, cu trei puncte, după ce a fost înlocuit: „alt model”, cu numele lui', () => {
+  const before = { agy: 4, claude: 3, codex: 4 };
+  const old = an({ score: 3.7, scores: before, method: 'whole-text-v1', chars: 20_000 });
+  const next = withClaude(an({ score: 4.7, scores: { ...before, claude: 6 }, method: 'whole-text-v1', chars: 20_000, at: '2026-12-23T10:00:00Z' }), 'claude-opus-5-6');
+  next.history = nextHistory(old, next);
+  const m = scoreMove(next);
+  assert.deepEqual(m.reasons, ['model']);
+  assert.deepEqual(m.models, [{ key: 'claude', before: 'claude-opus-5-5', after: 'claude-opus-5-6' }]);
+});
+
+test('două forme citite de versiuni diferite de Claude nu se compară direct', () => {
+  const form = { method: 'whole-text-v1', agyModel: 'gemini-4-neon-high' };
+  assert.equal(readAlike(form, { ...form, claudeModel: 'claude-opus-5-5' }), true);
+  assert.equal(readAlike(form, { ...form, claudeModel: 'claude-opus-5-6' }), false);
 });

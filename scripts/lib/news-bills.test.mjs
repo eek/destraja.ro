@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { chamberBills, chamberPressBill, lawNumbers, numberLine } from './news-bills.mjs';
+import { chamberBills, chamberPressBill, indexProblem, lawNumbers, numberLine } from './news-bills.mjs';
 import { billIdRegex, billSentence } from './web.mjs';
 
 const write = (root, rel, data) => {
@@ -63,4 +63,12 @@ test('billSentence: numărul de la Senat al unui proiect al Camerei', () => {
   const bill = { id: 'Pl-x 530/2026', senat: 'L464/2026' };
   assert.equal(billSentence(bill, 'Primul paragraf. Senatul a adoptat L464/2026 în iulie. Altceva.'), 'Senatul a adoptat L464/2026 în iulie.');
   assert.equal(billSentence({ id: 'Pl-x 1/2026' }, 'Nimic despre el.'), null);
+});
+
+test('indexul de știri: mort de o săptămână, în urmă sau la zi', () => {
+  const now = Date.parse('2026-12-22T09:40:00+02:00');
+  assert.equal(indexProblem('2026-12-15T09:10:00+02:00', 11_011, now), 'ultima rulare întreagă s-a terminat acum 168 ore');
+  assert.equal(indexProblem('2026-12-22T09:20:00+02:00', 11_011, now), '11011 de bucăți de articole așteaptă să fie citite');
+  assert.equal(indexProblem('2026-12-22T09:20:00+02:00', 340, now), null);
+  assert.equal(indexProblem(null, 0, now), 'nicio rulare nu s-a terminat');
 });

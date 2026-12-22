@@ -37,21 +37,16 @@ export default function BillLintNotice({
 
   return (
     <section aria-labelledby="verificare-trimiteri" className={`${panel} mt-6 p-5 sm:p-6`}>
-      <div className="flex items-start gap-3">
-        <FileSearch className="mt-0.5 h-5 w-5 shrink-0 text-muted" aria-hidden />
-        <div>
-          <h2 id="verificare-trimiteri" className="text-base font-semibold text-ink">
-            {heading}
-          </h2>
-          <p className="mt-1 max-w-[68ch] text-sm leading-6 text-body">
-            Am verificat fiecare caz pe PDF-ul depus la Parlament, față de forma de azi a legii modificate. Linkul deschide
-            PDF-ul la pagina respectivă.{no > 0 && ' Unde legea s-a schimbat după depunere, proiectul era corect când a fost scris.'}{' '}
-            <Link href="/trimiteri" className="font-semibold text-link underline decoration-1 underline-offset-4 hover:decoration-2">
-              Cum am lucrat
-            </Link>
-          </p>
-        </div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <FileSearch className="h-5 w-5 shrink-0 text-muted" aria-hidden />
+        <h2 id="verificare-trimiteri" className="text-base font-semibold text-ink">
+          {heading}
+        </h2>
+        <Link href="/trimiteri" className="text-sm text-link underline decoration-1 underline-offset-4 hover:decoration-2 sm:ml-auto">
+          Cum am verificat
+        </Link>
       </div>
+      {no > 0 && <p className="mt-1 text-sm leading-6 text-body">Unde legea s-a schimbat după depunere, proiectul era corect când a fost scris.</p>}
       <ul className="-mx-5 mt-3 divide-y divide-line border-t border-line sm:-mx-6">
         {[...notices.findings, ...notices.overtaken].map((f) => (
           <li key={f.id}>

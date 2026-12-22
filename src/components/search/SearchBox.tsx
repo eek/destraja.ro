@@ -101,7 +101,7 @@ export default function SearchBox({ variant = 'hero', initial = '', onSearch }: 
           aria-autocomplete="list"
           aria-activedescendant={expanded && active >= 0 ? `${id}-o${active}` : undefined}
           value={q}
-          placeholder="Proiect, lege, parlamentar sau subiect"
+          placeholder="Proiect, lege sau parlamentar"
           onFocus={() => {
             warm();
             setOpen(true);

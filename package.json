@@ -24,7 +24,7 @@
     "straja:positions": "node scripts/straja-positions.mjs",
     "straja:mps": "node scripts/straja-mps.mjs",
     "straja:votes": "node scripts/straja-votes.mjs",
-    "deploy": "wrangler d1 migrations apply lastraja --remote && next build && wrangler deploy",
+    "deploy": "if kill -0 $(cat ops/build.lock 2>/dev/null) 2>/dev/null; then echo 'Altă publicare e în lucru (ops/build.lock)'; exit 1; fi; mkdir -p ops && echo $$ > ops/build.lock && wrangler d1 migrations apply lastraja --remote && next build && wrangler deploy",
     "preview": "next build && wrangler dev",
     "straja:reports": "node scripts/straja-reports.mjs",
     "straja:digest": "node scripts/straja-digest.mjs",

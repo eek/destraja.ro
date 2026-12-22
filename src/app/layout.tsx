@@ -64,12 +64,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         >
           Sari la conținut
         </a>
+        {/* Se vede jos (order-last), dar stă aici ca să fie primul lucru după „Sari la conținut” la tastatură. */}
+        <CookieNotice />
         <SiteHeader />
         <main id="continut" className="flex-1">
           {children}
         </main>
         <SiteFooter />
-        <CookieNotice />
         <AnalyticsBoot />
       </body>
     </html>

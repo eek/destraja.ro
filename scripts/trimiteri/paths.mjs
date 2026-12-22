@@ -26,7 +26,6 @@ export function hasActeArchive(dir = ACTE_DIR) {
 // Toate artefactele generate de motorul `trimiteri` stau în `.cache/trimiteri/` (ignorat în git și neatins de `next build`,
 // care folosește `out/` pentru exportul static Cloudflare).
 export const TRIMITERI_CACHE_DIR = path.join(ROOT, '.cache/trimiteri');
-export const TRIMITERI_AKN_DIR = path.join(TRIMITERI_CACHE_DIR, 'akn');
 
 // Registrele auditate manual (legislație, proiecte pe PDF, conflicte pe PDF) sunt surse de adevăr versionate în git.
 export const TRIMITERI_AUDIT_DIR = path.join(ROOT, 'scripts/trimiteri/audits');

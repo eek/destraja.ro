@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import Link from '@/components/site/Link';
 import type { Metadata } from 'next';
@@ -11,6 +12,7 @@ import { countWord, formatDateRo, formatDeadline, todayISO } from '@/lib/format'
 import { trackAttrs } from '@/lib/analytics';
 import ActionKitClient from '@/components/ActionKitClient';
 import BillBalance from '@/components/bills/BillBalance';
+import ModelsDisagree from '@/components/bills/ModelsDisagree';
 import ModelsVerdict from '@/components/bills/ModelsVerdict';
 import PairwiseComparison from '@/components/bills/PairwiseComparison';
 import { getPairwise } from '@/lib/pairwise';
@@ -21,7 +23,7 @@ import { StuckLine } from '@/components/camera/StuckNote';
 import { stillness } from '@/lib/uitate';
 import { getSenateBillStage } from '@/lib/open-data';
 import BackToList from '@/components/bills/BackToList';
-import { senateBillAction } from '@/components/camera/ChamberNow';
+import ChamberNow, { senateBillAction } from '@/components/camera/ChamberNow';
 import ChamberPrimary from '@/components/camera/ChamberPrimary';
 import MoPublication from '@/components/mo/MoPublication';
 import { getMoLaw } from '@/lib/mo';
@@ -47,6 +49,8 @@ import { getRelatedActs, relatedCount } from '@/lib/related';
 import RelatedActs, { RelatedActsLink } from '@/components/bills/RelatedActs';
 import BillSimulare from '@/components/bills/BillSimulare';
 import BillHappenings from '@/components/bills/BillHappenings';
+import OpenOnHash from '@/components/bills/OpenOnHash';
+import HeaderDetails from '@/components/bills/HeaderDetails';
 import ScoreTrajectory, { ScoreHistory, senateOpinions } from '@/components/bills/ScoreTrajectory';
 import BillVersions from '@/components/camera/BillVersions';
 import { ChangedDocs, CopyLink } from '@/components/bills/DocumentCopies';
@@ -126,6 +130,8 @@ export default async function BillDetailPage({ params }: PageProps) {
   const where = await getSenateBillStage(bill, builtOn);
   const still = where.chamber && stillness(where.chamber.bill, builtOn, where.chamber.status);
   const chamberAct = await senateBillAction(bill, where, still, builtOn);
+  // Consultarea Senatului, la build; ultima zi trece în browser (OpenUntil, ActionKitClient).
+  const open = where.stage.phase === 'public_consultation';
   const lite = toLite(bill);
   const c = bill.analysis.consensus;
   // Ce e din analiza anterioară (src/lib/fresh.ts): apare cu notă sau, memoriul static, deloc până se reface.
@@ -177,6 +183,75 @@ export default async function BillDetailPage({ params }: PageProps) {
     (byParty[p] ??= []).push(init);
   }
   const partyEntries = Object.entries(byParty).sort((a, b) => b[1].length - a[1].length);
+
+  // Trusa stă imediat după „Unde e acum” cât consultarea e deschisă, altfel după dovezi. `between` e ce pune ActionKitClient
+  // între ea și „Auditul AI”.
+  const kit = (between: ReactNode) => <ActionKitClient bill={kitBill(bill)} target={target} memoHref={memoHref} between={between} />;
+  const voices = (
+    <>
+      {bill.positions && <BillPositions billId={bill.id} data={bill.positions} summary={lite.positions} />}
+      {news && <BillNews billId={bill.id} news={news} builtOn={builtOn} />}
+    </>
+  );
+  const evidence = (
+    <>
+      <BillSimulare slug={slug} />
+      {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentPath={`/legi/${slug}`} />}
+
+      <ModelsVerdict score={c.riskScore} level={c.riskLevel} summary={c.summaryTlDr} council={bill.analysis.council} slug={slug}>
+        <ModelsDisagree check={bill.analysis.check} slug={slug} />
+        <ScoreTrajectory analysis={bill.analysis} versions={versions} opinions={senateOpinions(bill.timeline)} />
+        {pairwise && <PairwiseComparison view={pairwise} level={c.riskLevel} />}
+        {corrected && (
+          <a href="#greseli" className="mt-4 block rounded-lg bg-brand-soft px-3 py-2 text-sm leading-6 text-ink">
+            <strong className="font-semibold">Corectat după raportul unui cititor,</strong> confirmat în textul oficial.{' '}
+            <span className="font-semibold text-link underline underline-offset-4">Vezi ce s-a schimbat</span>
+          </a>
+        )}
+        <a href="#audit-ai" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-link underline underline-offset-4">
+          Ce a găsit fiecare model în text
+          <ChevronDown className="h-4 w-4" aria-hidden />
+        </a>
+        <ScoreHistory analysis={bill.analysis} versions={versions} />
+        {changed && <StaleNote text={changed} />}
+      </ModelsVerdict>
+      <BillReports reports={reports} manual={manual} />
+      {versions && <BillVersions data={versions} />}
+      <BillAvize slug={slug} />
+      <BillAgenda items={agenda} billId={bill.id} />
+      <BillVotes data={votes} pages={mpPages} billId={bill.id} />
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-muted">Documente oficiale:</span>
+          {bill.pdfs.map((pdf) => {
+            const copy = copies.get(pdf.url);
+            return (
+              <span key={pdf.url} className="inline-flex flex-wrap items-center gap-x-2">
+                <a
+                  href={pdf.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  {...trackAttrs('official_source_open', { bill_id: bill.id, source: 'pdf', doc: pdf.label })}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-body transition-colors hover:border-line-strong hover:text-ink"
+                >
+                  <FileText className="h-3.5 w-3.5 text-muted" aria-hidden />
+                  {pdf.label}
+                </a>
+                {copy && <CopyLink copy={copy} billId={bill.id} doc={pdf.label} />}
+              </span>
+            );
+          })}
+          <ChangedDocs
+            items={bill.pdfs.flatMap((pdf) => (copies.has(pdf.url) ? [{ label: pdf.label, copy: copies.get(pdf.url)! }] : []))}
+            site="senat.ro"
+            analyzedAt={bill.analysis.updatedAt}
+            billId={bill.id}
+          />
+        </div>
+      </div>
+    </>
+  );
 
   return (
     <Container className="max-w-[920px] py-8 sm:py-12">
@@ -234,21 +309,26 @@ export default async function BillDetailPage({ params }: PageProps) {
             )}
             <BillActions
               primary={
-                <OpenUntil
-                  deadline={bill.consultationDeadline}
-                  days={bill.daysRemaining}
-                  open={
-                    <PrimaryAction href="#kit-actiune" billId={bill.id} target="kit">
-                      Pregătește o opinie
-                    </PrimaryAction>
-                  }
-                  closed={where.chamber && <ChamberPrimary sheet={where.chamber.bill} action={chamberAct} billId={bill.id} builtOn={builtOn} />}
-                />
+                open ? (
+                  <OpenUntil
+                    deadline={bill.consultationDeadline}
+                    days={bill.daysRemaining}
+                    open={
+                      <PrimaryAction href="#kit-actiune" billId={bill.id} target="kit">
+                        Pregătește o opinie
+                      </PrimaryAction>
+                    }
+                    closed={null}
+                  />
+                ) : (
+                  where.chamber && <ChamberPrimary sheet={where.chamber.bill} action={chamberAct} billId={bill.id} builtOn={builtOn} />
+                )
               }
               slug={slug}
               billId={bill.id}
               share={share}
               builtOn={builtOn}
+              filed={bill.pdfs.find((p) => p.type === 'forma_initiatorului')?.url ?? null}
             />
 
             <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-5 text-sm">
@@ -263,7 +343,7 @@ export default async function BillDetailPage({ params }: PageProps) {
             </div>
             {/* Starea proiectului: întâi „niciun pas din …” (StuckLine), apoi prospețimea analizei. */}
             <BillHeaderStatus>
-              {still && <StuckLine still={still} href="#traseu" />}
+              {still && <StuckLine still={still} href="#unde-e-acum" />}
               <FreshnessStatus analysis={bill.analysis} fresh={fresh} has={{ versions: Boolean(versions), balance: Boolean(balance) }} />
             </BillHeaderStatus>
 
@@ -273,125 +353,82 @@ export default async function BillDetailPage({ params }: PageProps) {
               <PositionsLink summary={lite.positions} />
               <RelatedActsLink count={relatedCount(related)} acts={related.length} />
             </div>
-            <p className="mt-4 text-sm leading-6 text-muted">
-              Titlul oficial: <Linked text={bill.officialTitle} slug={slug} />
-            </p>
+            <HeaderDetails label="Titlul oficial și inițiatorii">
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Titlul oficial: <Linked text={bill.officialTitle} slug={slug} />
+              </p>
 
-            {partyEntries.length > 0 && (
-              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm">
-                <span className="text-muted">Semnat de {countWord(bill.initiators.length, 'parlamentar', 'parlamentari')}:</span>
-                {partyEntries.map(([party, members]) => (
-                  <span key={party} className="inline-flex items-center gap-1">
-                    <PartyTag party={party} />
-                    <span className="text-xs tabular-nums text-muted">{members.length}</span>
-                  </span>
-                ))}
-              </div>
-            )}
+              {partyEntries.length > 0 && (
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm">
+                  <span className="text-muted">Semnat de {countWord(bill.initiators.length, 'parlamentar', 'parlamentari')}:</span>
+                  {partyEntries.map(([party, members]) => (
+                    <span key={party} className="inline-flex items-center gap-1">
+                      <PartyTag party={party} />
+                      <span className="text-xs tabular-nums text-muted">{members.length}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </HeaderDetails>
           </div>
         </header>
 
-        {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentPath={`/legi/${slug}`} />}
-        <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.id} />
-
-        <ModelsVerdict score={c.riskScore} level={c.riskLevel} summary={c.summaryTlDr} council={bill.analysis.council} slug={slug}>
-          <ScoreTrajectory analysis={bill.analysis} versions={versions} opinions={senateOpinions(bill.timeline)} />
-          {pairwise && <PairwiseComparison view={pairwise} level={c.riskLevel} />}
-          {corrected && (
-            <a href="#greseli" className="mt-4 block rounded-lg bg-brand-soft px-3 py-2 text-sm leading-6 text-ink">
-              <strong className="font-semibold">Corectat după raportul unui cititor,</strong> confirmat în textul oficial.{' '}
-              <span className="font-semibold text-link underline underline-offset-4">Vezi ce s-a schimbat</span>
-            </a>
-          )}
-          <a href="#audit-ai" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-link underline underline-offset-4">
-            Ce a găsit fiecare model în text
-            <ChevronDown className="h-4 w-4" aria-hidden />
-          </a>
-          <ScoreHistory analysis={bill.analysis} versions={versions} />
-          {changed && <StaleNote text={changed} />}
-        </ModelsVerdict>
-        <BillReports reports={reports} manual={manual} />
-        {versions && <BillVersions data={versions} />}
-        <BillAvize slug={slug} />
+        <OpenOnHash />
+        {/* După cap, în ordinea în care cititorul hotărăște: ce e bine și ce strică, unde e proiectul și ce s-a mai
+            întâmplat (alături, de la lg), trusa cât consultarea e deschisă, apoi cum s-ar schimba legea și ce alt proiect
+            schimbă același text. Analiza modelelor și restul dovezilor vin după. */}
         {balance && <BillBalance data={balance} level={c.riskLevel} stale={isStale(fresh.balance)} />}
+        <details id="realitate" className={`${panel} group mt-4 scroll-mt-20 overflow-hidden`}>
+          <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-6 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-sunken/60 [&::-webkit-details-marker]:hidden">
+            Ce promit inițiatorii și ce face legea în realitate
+            <ChevronDown className="chevron h-5 w-5 shrink-0 text-muted" aria-hidden />
+          </summary>
+          <div className="grid gap-4 border-t border-line p-4 sm:p-6 md:grid-cols-2">
+            <div className="rounded-2xl bg-sunken p-6">
+              <h3 className="text-sm font-semibold text-ink">Ce promit inițiatorii</h3>
+              <p className="mt-2 text-[15px] leading-7 text-body">
+                <Cited slug={slug} text={c.initiatorClaim} />
+              </p>
+            </div>
+            <div className={`rounded-2xl p-6 ${c.riskLevel === 'red' ? 'bg-risk-red-soft' : c.riskLevel === 'yellow' ? 'bg-risk-amber-soft' : 'bg-risk-green-soft'}`}>
+              <h3 className={`text-sm font-semibold ${RISK[c.riskLevel].text}`}>Ce face legea în realitate</h3>
+              <p className="mt-2 text-[15px] leading-7 text-ink">
+                <Cited slug={slug} text={c.realityCheck} />
+              </p>
+            </div>
+          </div>
+        </details>
 
-        <BillRoute bill={bill} />
+        <div className={`mt-6 grid gap-6 ${happenings.length > 0 ? 'lg:grid-cols-2' : ''}`}>
+          <BillRoute bill={bill} view={where} still={still} agenda={agenda} builtOn={builtOn} />
+          <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.id} shown={3} />
+        </div>
         {mo && <MoPublication law={mo.law} readOn={mo.readOn} />}
-        <BillAgenda items={agenda} billId={bill.id} />
-        <BillVotes data={votes} pages={mpPages} billId={bill.id} />
 
-        <section aria-labelledby="realitate" className="mt-6 grid gap-4 md:grid-cols-2">
-          <h2 id="realitate" className="sr-only">
-            Ce promit inițiatorii și ce face legea
-          </h2>
-          <div className="rounded-2xl bg-sunken p-6">
-            <h3 className="text-sm font-semibold text-ink">Ce promit inițiatorii</h3>
-            <p className="mt-2 text-[15px] leading-7 text-body">
-              <Cited slug={slug} text={c.initiatorClaim} />
-            </p>
+        <ChamberNow billId={bill.id} view={where} action={chamberAct} builtOn={builtOn} />
+
+        {open ? (
+          <div className="mt-6">
+            {kit(
+              <div>
+                {evidence}
+                <div className="mt-12 space-y-12">{voices}</div>
+              </div>,
+            )}
           </div>
-          <div className={`rounded-2xl p-6 ${c.riskLevel === 'red' ? 'bg-risk-red-soft' : c.riskLevel === 'yellow' ? 'bg-risk-amber-soft' : 'bg-risk-green-soft'}`}>
-            <h3 className={`text-sm font-semibold ${RISK[c.riskLevel].text}`}>Ce face legea în realitate</h3>
-            <p className="mt-2 text-[15px] leading-7 text-ink">
-              <Cited slug={slug} text={c.realityCheck} />
-            </p>
-          </div>
-        </section>
-
-
-
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-muted">Documente oficiale:</span>
-            {bill.pdfs.map((pdf) => {
-              const copy = copies.get(pdf.url);
-              return (
-                <span key={pdf.url} className="inline-flex flex-wrap items-center gap-x-2">
-                  <a
-                    href={pdf.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    {...trackAttrs('official_source_open', { bill_id: bill.id, source: 'pdf', doc: pdf.label })}
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-body transition-colors hover:border-line-strong hover:text-ink"
-                  >
-                    <FileText className="h-3.5 w-3.5 text-muted" aria-hidden />
-                    {pdf.label}
-                  </a>
-                  {copy && <CopyLink copy={copy} billId={bill.id} doc={pdf.label} />}
-                </span>
-              );
-            })}
-            <ChangedDocs
-              items={bill.pdfs.flatMap((pdf) => (copies.has(pdf.url) ? [{ label: pdf.label, copy: copies.get(pdf.url)! }] : []))}
-              site="senat.ro"
-              analyzedAt={bill.analysis.updatedAt}
-              billId={bill.id}
-            />
-          </div>
-        </div>
-
-        <div className="mt-12">
-          <ActionKitClient
-            bill={kitBill(bill)}
-            target={target}
-            memoHref={memoHref}
-            press={
-              <>
-                {bill.positions && <BillPositions billId={bill.id} data={bill.positions} summary={lite.positions} />}
-                {news && <BillNews billId={bill.id} news={news} builtOn={builtOn} />}
-              </>
-            }
-          />
-        </div>
-
-        <BillSimulare slug={slug} />
+        ) : (
+          <>
+            {evidence}
+            <div className="mt-12">{kit(voices)}</div>
+          </>
+        )}
 
         <ShareBill share={share} billId={bill.id} builtOn={builtOn} />
         <FollowLine billId={bill.id} className="mt-6" />
 
         <RelatedActs acts={related} className="mt-14" />
 
-        <div className="deferred mt-14 space-y-3">
+        <div className="mt-14 space-y-3">
           {/* Închisă implicit: la proiectele discutate sunt sute de opinii, unele de pagini întregi. */}
           <details className={`${panel} overflow-hidden`}>
             <summary className={summaryCls}>

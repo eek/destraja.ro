@@ -62,13 +62,13 @@ export function groupRows(rows: GuvernRow[], today: string) {
 }
 
 /**
- * Titlul oficial, curățat pentru afișare: fără „Proiect” în față (MF: „Proiect OUG privind…”, „Proiect Hotărâre…”) și
- * cu literele rărite lipite („O r d i n pentru…” de pe edu.ro).
+ * Titlul oficial, curățat pentru afișare: fără „Proiect” în față (MF: „Proiect OUG privind…”, „Proiect Hotărâre…”; Energie:
+ * „Proiectului de HOTĂRÂRE…”) și cu literele rărite lipite („O r d i n pentru…” de pe edu.ro).
  */
 export function officialTitle(t: string) {
   const s = t
     .replace(/(?<!\p{L})(?:\p{L} ){2,}\p{L}(?!\p{L})/gu, (m) => m.replace(/ /g, ''))
-    .replace(/^Proiect(ul)?\s+(de\s+)?(?=\p{L})/iu, '')
+    .replace(/^Proiect(ul|ului)?\s+(de\s+)?(?=\p{L})/iu, '')
     .replace(/^OUG\b/, 'Ordonanță de urgență')
     .trim();
   return s ? s[0].toLocaleUpperCase('ro-RO') + s.slice(1) : s;

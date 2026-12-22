@@ -333,7 +333,7 @@ export default async function MethodPage() {
             id="lant-title"
             q="Ce se întâmplă în fiecare zi lucrătoare?"
             a="La 9:30, un Mac pornește lanțul."
-            lead="De la PDF-ul de pe senat.ro sau cdep.ro până la pagina pe care o citești. Fiecare pas merge și separat: unul care eșuează nu le oprește pe celelalte, cu o excepție. Dacă verificarea datelor pică, nu publicăm nimic în ziua aceea. Totul ține câteva ore, așa că site-ul se actualizează de obicei după-amiaza."
+            lead="De la PDF-ul de pe senat.ro sau cdep.ro până la pagina pe care o citești. Fiecare pas merge și separat: unul care eșuează nu le oprește pe celelalte. Site-ul se actualizează de două ori: în jurul prânzului, cu proiectele noi și analizele lor, și după-amiaza, cu presa, avizele și restul."
           />
           <div className="mt-12">
             <MorningLine facts={facts} />
@@ -374,7 +374,7 @@ export default async function MethodPage() {
                 },
                 {
                   t: 'Titlul și rezumatul',
-                  d: 'Doar scorul e o medie. Titlul pe înțeles și rezumatul comun sunt cele scrise de Claude sau, unde Claude n-a citit proiectul, de primul model care a răspuns.',
+                  d: 'Doar scorul e o medie. Titlul pe înțeles și rezumatul comun sunt cele scrise de Claude sau, unde Claude n-a citit proiectul, de primul model care a răspuns. La proiectele noi, Claude le compară apoi încă o dată cu textul și cu ce au spus celelalte modele, corectează ce e greșit și notează unde modelele se contrazic. Cele vechi urmează pe rând.',
                 },
                 { t: 'Scorurile rămân la vedere', d: 'Pe pagina fiecărui proiect vezi scorul fiecărui model, unde nu sunt de acord și care lipsește.' },
               ].map((n) => (

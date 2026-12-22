@@ -22,9 +22,13 @@ export type ModelKey = (typeof MODELS)[number]['key'];
 
 /**
  * Numele modelului care a făcut o analiză. Gemini a fost Argon până pe 13 noiembrie 2026 (analizele de atunci nu au
- * modelId), apoi Hydrogen, iar din 19 noiembrie e Neon.
+ * modelId), apoi Hydrogen, iar din 19 noiembrie e Neon. Claude fără modelId e Opus 5.5.
  */
 export function modelFullName(key: ModelKey | string, modelId?: string): string {
+  if (key === 'claude') {
+    const [, line, major, minor] = (modelId ?? 'claude-opus-5-5').match(/^claude-([a-z]+)-(\d+)-(\d+)$/) ?? [];
+    return line ? `Claude ${line.charAt(0).toUpperCase()}${line.slice(1)} ${major}.${minor}` : 'Claude';
+  }
   if (key !== 'agy') return MODELS.find((m) => m.key === key)?.fullName ?? key;
   const version = (modelId ?? 'gemini-4-argon').replace(/^gemini-4-|-(low|medium|high|xhigh)$/g, '');
   return `Gemini 4 ${version.charAt(0).toUpperCase()}${version.slice(1)}`;

@@ -1,0 +1,121 @@
+{
+  "slug": "plx-50-2026",
+  "billId": "PL-x 50/2026",
+  "updatedAt": "2026-12-22T01:05:29.091Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L639FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Statul plătește SUA o datorie de 6,8 mil. dolari pentru bumbacul importat în 1992",
+      "summaryTlDr": "Este o lege tehnică și necesară: statul achită din bugetul MEDAT o datorie veche față de Guvernul SUA, pe care importatorii privați din anii '90 nu au mai plătit-o. Fiecare zi de amânare costă bugetul aproximativ 34 USD în penalități. Singura capcană reală este legarea plății strict de „anul 2026”, în timp ce proiectul încă stă la comisii.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/000/50/0/se20.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Statul plătește în sfârșit datoria de 6,8 milioane de dolari către SUA pentru bumbacul importat în 1992",
+      "summaryTlDr": "Este o lege tehnică și necesară: autorizează plata unei datorii publice vechi de peste 30 de ani, care crește zilnic prin penalități și afectează relația cu SUA. Riscul real este întârzierea. Proiectul încă stă la Camera la finalul lui 2026, iar textul leagă plata strict de bugetul pe 2026.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat textul fără schimbări de fond: datoria de 6,79 mil. USD rămâne, cu penalități neplafonate",
+      "summary": "Senatul a schimbat doar antetul, formula de adoptare și semnătura. Statul plătește în continuare 6.793.115,54 USD din bani publici, inclusiv peste 1 mil. USD penalități, iar penalitățile curg până la plată, fără plafon.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Contribuabilii plătesc 1.081.897 USD penalități din cauza amânării plății timp de decenii",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Penalitățile curg până la plată, fără plafon, după dobânda comunicată de USDA",
+            "major": true,
+            "article": "art. 2"
+          },
+          {
+            "text": "Bani alocați doar în bugetul 2026; o adoptare târzie poate cere altă lege",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Formula „alte costuri asociate de transfer bancar” este vagă și nelimitată",
+            "major": false,
+            "article": "art. 2"
+          },
+          {
+            "text": "Capitalul diferă cu 347 USD între datele USDA din 2024 și 2025, fără explicație",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Eroare de redactare: „plății effective” în loc de „plății efective”",
+            "major": false,
+            "article": "art. 2"
+          }
+        ],
+        "good": [
+          {
+            "text": "Plata stinge datoria și oprește acumularea altor penalități de întârziere",
+            "major": true,
+            "article": "art. 1"
+          },
+          {
+            "text": "Suma e defalcată pe capital, dobânzi și penalități și e corectă aritmetic",
+            "major": false,
+            "article": "art. 1"
+          },
+          {
+            "text": "Banii se plătesc dintr-o poziție bugetară distinctă, ușor de urmărit",
+            "major": false,
+            "article": "art. 1"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 1,
+        "same": 0.4
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "080591037520b545",
+        "b": "f508c25f17f911c8",
+        "findings": "6ce3fe4d7ad8b4b8",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-22T01:05:29.091Z"
+    }
+  ]
+}

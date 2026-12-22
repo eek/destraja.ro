@@ -28,8 +28,9 @@ export const V16 = {
  *  - o valoare necunoscută în acts.status sau acts.text_policy;
  *  - o stare v1.6 care nu respectă rândul ei din tabel (tipul actului, status_source, status_by, iar expirat datat
  *    31 decembrie al unui an dinaintea celui din data_date);
- *  - o stare v1.6 pe un act cu propria abrogare totală confirmată (abrogarea câștigă, §3.3); la respins, abrogarea poate fi
- *    chiar legea care a respins ordonanța, pe care portalul o trece și așa;
+ *  - o stare v1.6 pe un act cu propria abrogare totală confirmată (abrogarea câștigă, §3.3); la respins câștigă doar o
+ *    abrogare dinaintea legii care a respins ordonanța (§3.3, v1.9): din ziua acelei legi ordonanța nu mai are ce pierde
+ *    (OUG 32/2015, respinsă în 2020 și „abrogată” în 2021), iar portalul trece uneori și legea de respingere ca abrogare;
  *  - o lege de aprobare care poartă direct starea „abrogat” (status_source 'ordinance') fără o ordonanță abrogată în
  *    spate (status_by lipsă, inexistent sau cu altă stare).
  * Restul (o abrogare a ordonanței confirmată, nu contestată) îl aplică paginile, fail-closed.
@@ -69,7 +70,7 @@ export function statusProblems(db, limit = 5) {
     const repealed = db
       .prepare(`SELECT a.id, a.slug, a.status FROM acts a WHERE a.status IN (${list(Object.keys(V16))}) AND EXISTS (SELECT 1 FROM relations r
         WHERE r.to_id = a.id AND r.effect = 'abroga' AND r.scope = 'total' AND r.confidence = 'confirmed'
-        AND NOT (a.status = 'respins' AND r.from_id = a.status_by)) LIMIT ?`)
+        AND NOT (a.status = 'respins' AND (r.from_id = a.status_by OR r.published_on >= a.status_from))) LIMIT ?`)
       .all(limit);
     for (const r of repealed) push(`acts ${r.id} (${r.slug}): starea ${r.status}, dar actul are o abrogare totală confirmată (trebuie abrogat)`);
   }

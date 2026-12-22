@@ -171,6 +171,11 @@ test('ordonanța respinsă de o lege (contract v1.10) trece verificarea; altă s
   assert.deepEqual(statusProblems(db()), [], 'abrogarea prin chiar legea de respingere nu e o problemă');
   assert.match(statusProblems(db(`UPDATE acts SET status_source = 'portal' WHERE id = ${ID.ord}`))[0], /respins: status_source = portal, aștept law/);
   assert.match(statusProblems(db(`UPDATE acts SET status_by = 288278 WHERE id = ${ID.ord}`))[0], /respins: status_by trebuie să fie o lege \(am oug\)/);
+  // O abrogare confirmată prin alt act: contează doar dacă e dinaintea legii care a respins ordonanța (24 februarie 2017).
+  const repealed = (day) => statusProblems(db(`UPDATE relations SET from_id = ${ID.modif}, published_on = '${day}' WHERE to_id = ${ID.ord} AND effect = 'abroga'`));
+  assert.deepEqual(repealed('2018-03-01'), [], 'respinsă întâi: abrogarea de mai târziu nu schimbă starea');
+  assert.deepEqual(repealed('2017-02-24'), [], 'în aceeași zi');
+  assert.match(repealed('2017-02-10')[0], /oug-916-2017\): starea respins, dar actul are o abrogare totală confirmată/);
 });
 
 test('codul și legea lui: aceleași modificări, un rând pe act, o singură pagină canonică', () => {

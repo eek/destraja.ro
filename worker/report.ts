@@ -2,7 +2,8 @@
 // îl verifică cu Turnstile și îl salvează în D1. Nu păstrăm IP-ul; IP-ul merge doar către
 // Turnstile și limitatorul de rată, pentru protecția împotriva abuzului. Numele și e-mailul sunt
 // opționale: numele apare pe pagina proiectului lângă rezultat, e-mailul primește rezultatul o
-// dată (POST /api/report/result, apelat de scripts/straja-reports.mjs) și apoi se șterge.
+// dată și apoi se șterge: după verificarea automată (POST /api/report/result, apelat de scripts/straja-reports.mjs) sau
+// după decizia din panou (admin.ts).
 
 import { json, logError, readSiteJson, secretEquals, verifyTurnstile } from './http';
 import { MailError, sendMail } from './mail';
@@ -89,19 +90,29 @@ export async function handleReportResult(request: Request, env: Env) {
   if (typeof subject !== 'string' || !subject || subject.length > 200) return json({ error: 'subject' }, 400);
   if (typeof html !== 'string' || html.length > MAX_MAIL || typeof text !== 'string' || text.length > MAX_MAIL) return json({ error: 'body' }, 400);
 
+  const result = await sendResult(env, id, { subject, html, text });
+  if (result === 'failed') return json({ error: 'send' }, 503);
+  return json({ sent: result === 'sent' });
+}
+
+/**
+ * Trimite rezultatul unui raport închis celui care și-a lăsat adresa, apoi o șterge. „none”: nu e cui trimite (fără
+ * adresă, trimis deja, raport deschis sau adresă refuzată de Resend). „failed”: adresa rămâne și se poate reîncerca.
+ */
+export async function sendResult(env: Env, id: string, mail: { subject: string; html: string; text: string }): Promise<'sent' | 'none' | 'failed'> {
   const row = await env.DB.prepare("SELECT email FROM reports WHERE id = ? AND email IS NOT NULL AND notified_at IS NULL AND status IN ('fixed', 'rejected')")
     .bind(id)
     .first<{ email: string }>();
-  if (!row) return json({ sent: false });
-  let sent = true;
+  if (!row) return 'none';
+  let result: 'sent' | 'none' = 'sent';
   try {
-    await sendMail(env, { to: row.email, subject, html, text, headers: { 'Auto-Submitted': 'auto-generated' }, key: `report/${id}` });
+    await sendMail(env, { to: row.email, ...mail, headers: { 'Auto-Submitted': 'auto-generated' }, key: `report/${id}` });
   } catch (err) {
     logError('report_result_failed', err);
-    // Adresa refuzată de Resend („Invalid `to` field”) nu mai are rost păstrată; altfel scriptul reîncearcă la următoarea rulare.
-    if (!(err instanceof MailError && err.badAddress)) return json({ error: 'send' }, 503);
-    sent = false;
+    // Adresa refuzată de Resend („Invalid `to` field”) nu mai are rost păstrată; un mesaj plecat deja (duplicate), nici atât.
+    if (err instanceof MailError && err.badAddress) result = 'none';
+    else if (!(err instanceof MailError && err.duplicate)) return 'failed';
   }
   await env.DB.prepare('UPDATE reports SET email = NULL, notified_at = ? WHERE id = ?').bind(new Date().toISOString(), id).run();
-  return json({ sent });
+  return result;
 }

@@ -19,8 +19,9 @@ export default function FollowedPage() {
         Aici vezi schimbările de la ultima verificare: stadiul, pașii oficiali noi și termenele care urmează.
       </p>
       <p className="mt-3 max-w-[68ch] text-sm leading-6 text-body">
-        Proiectele urmărite se păstrează în acest browser; nu trimitem lista către server. Lista nu se sincronizează între dispozitive și se poate pierde
-        dacă ștergi datele browserului.
+        Nu primești notificări: intră pe pagina asta când vrei să vezi ce s-a schimbat. Proiectele urmărite se păstrează în acest browser; nu trimitem lista
+        către server. Lista nu se sincronizează între dispozitive și se poate pierde: dacă ștergi datele browserului sau, pe iPhone, în Safari, după 7 zile
+        fără vizite. Linkul listei, de la finalul paginii, o poate aduce la loc.
       </p>
       <div className="mt-8">
         <FollowedBills />

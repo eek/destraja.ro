@@ -1,10 +1,10 @@
 'use client';
 
 import { useId, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import type { PlenaryVote } from '@/lib/types';
-import { CHAMBER_SITE, CHOICES, MEMBER_WORD, voteLabel } from '@/lib/vote-text';
+import { CHAMBER_SITE, CHOICES, memberWord, voteLabel } from '@/lib/vote-text';
 import { countWord } from '@/lib/format';
 import type { NominalFile, NominalRow } from '@/lib/liste';
 import { useLazyList } from '@/lib/useLazyList';
@@ -40,6 +40,7 @@ export default function NominalList({
   vote,
   count,
   chamber,
+  joint,
   question,
   url,
 }: {
@@ -48,10 +49,11 @@ export default function NominalList({
   vote: string;
   count: number;
   chamber: PlenaryVote['chamber'];
+  joint?: true;
   question: PlenaryVote['question'];
   url: string;
 }) {
-  const [one, many] = MEMBER_WORD[chamber];
+  const [one, many] = memberWord({ chamber, joint });
   const [open, setOpen] = useState(false);
   const list = useLazyList<NominalFile>(src);
   const button = useRef<HTMLButtonElement>(null);
@@ -171,7 +173,6 @@ export default function NominalList({
                               // Fără preîncărcare: deschisă, lista ar cere pe loc paginile tuturor parlamentarilor de pe ecran.
                               <Link
                                 href={`/parlamentari/${mp}`}
-                                prefetch={false}
                                 className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus"
                               >
                                 {name}

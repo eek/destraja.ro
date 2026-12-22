@@ -321,7 +321,10 @@ async function main() {
     });
   }
   const ok = save();
-  console.log(`✅ clasificare: ${JSON.stringify({ complete: ok, total: todo.length, postponed, models: wanted, seconds: Math.round((Date.now() - start) / 1000) })}`);
+  const left = todo.length - ok + postponed;
+  // Pe 18 decembrie 2026 pasul a lucrat 46 de minute și n-a terminat niciun articol din 60, cu bifă în jurnal.
+  console.log(`${ok ? '✅' : '✗'} clasificare: ${JSON.stringify({ complete: ok, total: todo.length, left, postponed, models: wanted, seconds: Math.round((Date.now() - start) / 1000) })}`);
+  if (!ok) process.exitCode = 1;
 }
 
 main().catch((err) => {

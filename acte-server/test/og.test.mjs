@@ -86,7 +86,7 @@ test('ce afirmă imaginea: starea doar confirmată, nimic la un act contestat sa
   const l1 = g.bySlug('lege-1-2011');
   assert.deepEqual(actFacts(g, l1), ['Abrogată din 2 septembrie 2023']);
   assert.ok(actCard(assets, g, l1).svg.includes('Abrogată din 2 septembrie 2023'));
-  assert.deepEqual(actFacts(g, g.bySlug('lege-95-2006')), ['Modificată de 3 ori']);
+  assert.deepEqual(actFacts(g, g.bySlug('lege-95-2006')), ['În vigoare', 'Modificată de 3 ori']);
   try {
     g.setContested({ relations: [], acts: ['lege-1-2011', 'lege-95-2006'] });
     assert.deepEqual(actFacts(g, l1), []);
@@ -133,7 +133,7 @@ test('meta: og:image și twitter:card pe paginile actelor, imaginea de rezervă 
     assert.ok(page.includes(`<meta property="og:image" content="https://destraja.ro/acte/lege-95-2006/imagine.png?v=1-${OG_VERSION}">`));
     assert.ok(page.includes('<meta name="twitter:card" content="summary_large_image">'));
     assert.ok(page.includes('<meta property="og:image:width" content="1200">'));
-    assert.ok(R.textPage(R.FALLBACK_TEMPLATE, g, act, 1).includes('/lege-95-2006/imagine.png?v='));
+    assert.ok(R.publishedPage(R.FALLBACK_TEMPLATE, g, act, g.texts(act.id)[0], '/publicat').includes('/lege-95-2006/imagine.png?v='));
     assert.ok(R.landingPage(R.FALLBACK_TEMPLATE, g).includes('content="https://destraja.ro/acte/imagine.png?v='));
     R.configure({ launched: false, og: null });
     assert.ok(R.actPage(R.FALLBACK_TEMPLATE, g, act).includes('<meta property="og:image" content="https://destraja.ro/monitorul-oficial/opengraph-image">'));

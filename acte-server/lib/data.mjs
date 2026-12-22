@@ -8,9 +8,16 @@ import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
+import { tidyUnit } from './textul.mjs';
 
 export const SCHEMA_SUPPORTED = { min: 1, max: 1 };
 const MAX_DOC = 48 * 1024 * 1024;
+
+// Relațiile care schimbă un act (contorul paginii); abrogarea totală e starea lui, nu o modificare.
+const CHANGES = new Set(['modifica', 'completeaza', 'suspenda', 'proroga', 'deroga', 'aproba_cu_modificari']);
+export const isChange = (r) => CHANGES.has(r.effect) || (r.effect === 'abroga' && r.scope === 'partial');
+// Părțile unui act care nu sunt textul lui propriu-zis: o formă doar cu ele e o copie incompletă.
+const FRAME = /^(?:preambul|formula|nota-)/;
 
 export function openReadOnly(file) {
   const url = `${pathToFileURL(file).href}?immutable=1`;
@@ -77,14 +84,16 @@ export class Generation {
 
   /**
    * Ce poate afirma pagina despre starea actului, sau null (fără etichetă). Contract §3.3–§3.4, v1.6:
-   *  - abrogat / suspendat / respins: doar cu relația care o produce, confirmată (și totală, la abrogare);
+   *  - abrogat / suspendat: doar cu relația care o produce, confirmată (și totală, la abrogare);
+   *  - respins (v1.10, status_source 'law'): ordonanța respinsă de legea din status_by;
+   *  - in_vigoare, din rând: exportul o dă doar cu o dovadă recentă (o modificare confirmată, o formă consolidată);
    *  - lege de aprobare (status_source 'ordinance', status 'urmeaza_ordonanta'): { value: 'urmeaza_ordonanta', follows:
    *    ordonanța, inner: starea ordonanței după regulile ei, sau null }. status_by trebuie să fie o OUG/OG. Primim și
    *    forma în care legea poartă direct starea ordonanței (status abrogat, status_source 'ordinance'): tot ordonanța decide;
    *  - incorporat (status_source 'amended_act'), din rând, cu actul modificat (`into`) când status_by e dat și există;
    *  - ratificat (status_source 'title'), din rând;
    *  - expirat, din rând, doar cu status_from la 31 decembrie (bugetul unui an trecut).
-   * in_vigoare și necunoscut rămân fără etichetă, ca până acum.
+   * necunoscut rămâne null: pagina spune atunci că nu poate confirma (render.mjs, statusSentence).
    */
   statusView(act) {
     if (!act || this.contested.acts.has(act.slug)) return null;
@@ -102,24 +111,27 @@ export class Generation {
     }
     if (act.status === 'ratificat') return act.status_source === 'title' ? { value: 'ratificat' } : null;
     if (act.status === 'expirat') return /^\d{4}-12-31$/.test(act.status_from || '') ? { value: 'expirat' } : null;
-    const effect = { abrogat: 'abroga', suspendat: 'suspenda', respins: 'respinge' }[act.status];
+    if (act.status === 'in_vigoare') return { value: 'in_vigoare' };
+    if (act.status === 'respins') {
+      const contested = this.q.relByPair.all(act.status_by, act.id, 'respinge').some((r) => this.contested.relations.has(r.id));
+      return act.status_source === 'law' && this.byId(act.status_by)?.kind === 'lege' && !contested ? { value: 'respins' } : null;
+    }
+    const effect = { abrogat: 'abroga', suspendat: 'suspenda' }[act.status];
     if (!effect || act.status_by == null) return null;
     const rels = this.q.relByPair.all(act.status_by, act.id, effect);
     return rels.some((r) => this.isConfirmed(r) && (effect !== 'abroga' || r.scope === 'total')) ? { value: act.status } : null;
   }
 
-  /** Contorul modificărilor, doar din relațiile confirmate (contract §3.4, design v2 §6.4). */
+  /** Contorul modificărilor, doar din relațiile confirmate (contract §3.4, design v2 §6.4); codul și legea lui, împreună. */
   confirmedStats(id) {
-    const CHANGE = new Set(['modifica', 'completeaza', 'suspenda', 'proroga', 'deroga', 'aproba_cu_modificari']);
     const changers = new Map();
     let unconfirmed = 0;
-    for (const r of this.q.relInAll.iterate(id)) {
-      const isChange = CHANGE.has(r.effect) || (r.effect === 'abroga' && r.scope === 'partial');
+    for (const r of this.incoming(id)) {
       if (!this.isConfirmed(r)) {
         unconfirmed++;
         continue;
       }
-      if (isChange && (!changers.has(r.from_id) || (r.published_on || '') > (changers.get(r.from_id) || ''))) changers.set(r.from_id, r.published_on);
+      if (isChange(r) && (!changers.has(r.from_id) || (r.published_on || '') > (changers.get(r.from_id) || ''))) changers.set(r.from_id, r.published_on);
     }
     const kinds = { oug: 0, lege: 0, og: 0 };
     let last = null;
@@ -128,12 +140,70 @@ export class Generation {
       if (k in kinds) kinds[k]++;
       if (!last || (date || '') > (last.date || '')) last = { id: from, date };
     }
-    const act = this.q.actById.get(id);
-    const years = last?.date && act?.mo_date ? Math.max(1, (Date.parse(last.date) - Date.parse(act.mo_date)) / 3.156e10) : null;
+    const published = this.family(id).map((x) => this.q.actById.get(x)?.mo_date).filter(Boolean).sort()[0];
+    const years = last?.date && published ? Math.max(1, (Date.parse(last.date) - Date.parse(published)) / 3.156e10) : null;
     return {
       changes: changers.size, changes_oug: kinds.oug, changes_lege: kinds.lege, changes_og: kinds.og, changes_other: changers.size - kinds.oug - kinds.lege - kinds.og,
       last_change: last?.date ?? null, last_change_by: last?.id ?? null, years: years ? Math.round(years * 10) / 10 : null, unconfirmed, verified: this.hasConfidence,
     };
+  }
+
+  /**
+   * Modificările confirmate publicate după `date` (toate, fără dată), câte una pe actul care modifică, cele mai noi întâi:
+   * pot lipsi din textul de la acea dată. Derogările nu: ele spun altă regulă în alt loc, cuvintele actului rămân aceleași.
+   */
+  changesAfter(id, date) {
+    const seen = new Map();
+    for (const r of this.incoming(id)) {
+      if (!isChange(r) || r.effect === 'deroga' || !this.isConfirmed(r) || (date && !(r.published_on > date))) continue;
+      const old = seen.get(r.from_id);
+      if (!old || (r.published_on || '') > (old.published_on || '')) seen.set(r.from_id, r);
+    }
+    return [...seen.values()].sort((a, b) => (b.published_on || '').localeCompare(a.published_on || ''));
+  }
+
+  /**
+   * Textul pe care pagina actului și „ultima” din API îl arată întâi: cel mai nou dintre forma consolidată care se aplică în
+   * ziua `today` și ultima republicare din Monitorul Oficial; altfel textul publicat. O formă din care copia noastră are
+   * doar preambulul nu ține loc de text: rămâne în `partial`. null: niciun text.
+   * → { kind: 'consolidated' | 'republished' | 'published', doc, since, form, text, publication, partial }
+   */
+  currentText(act, today) {
+    const text = this.texts(act.id).at(-1) || null;
+    const publication = text ? this.publicationOf(act, text) : null;
+    const form = this.versionAt(act.id, today);
+    const newer = text?.era > 0 && publication?.mo_date > form?.valid_from;
+    if (form && !newer && (!text || this.isWhole(form, text))) return { kind: 'consolidated', doc: form.doc, since: form.valid_from, form, text: null, publication: null, partial: null };
+    if (!text) return null;
+    return { kind: text.era > 0 ? 'republished' : 'published', doc: text.doc, since: text.era > 0 ? publication?.mo_date ?? null : null, form: null, text, publication, partial: newer ? null : form };
+  }
+
+  isWhole(form, text) {
+    if (form.chars == null || form.chars >= 0.3 * text.chars) return true;
+    return (this.blob(form.doc).items || []).some((it) => it.k === 'u' && !FRAME.test(it.id || it.u?.id || ''));
+  }
+
+  /** Monitorul în care a apărut un text publicat: al publicării lui, nu al altei republicări a actului. */
+  publicationOf(act, text) {
+    const pubs = this.publications(act.id);
+    if (text.era > 0) return pubs.find((p) => p.era === text.era && p.kind === 'republicare') || null;
+    return pubs.find((p) => p.portal_id === text.portal_id && p.mo_date) || act;
+  }
+
+  /** Actul și perechea lui (codul și legea care l-a adoptat): relațiile lor sunt împărțite între cele două rânduri. */
+  family(id) {
+    const pair = this.codePair(this.byId(id));
+    return pair ? [pair.code.id, pair.law.id] : [id];
+  }
+
+  /** Toate relațiile spre act (și spre perechea lui), fără cele dintre cele două. */
+  incoming(id) {
+    const ids = this.family(id);
+    return ids.flatMap((x) => this.q.relInAll.all(x)).filter((r) => !ids.includes(r.from_id));
+  }
+  outgoing(id) {
+    const ids = this.family(id);
+    return ids.flatMap((x) => this.q.relOutAll.all(x)).filter((r) => !ids.includes(r.to_id));
   }
 
   prepare() {
@@ -149,16 +219,14 @@ export class Generation {
       actByPortal: p('SELECT id AS act_id FROM acts WHERE portal_id = ?'),
       numbers: p('SELECT kind, issuer_key, number_norm, number_raw, year FROM act_numbers WHERE act_id = ?'),
       publications: p('SELECT portal_id, kind, era, mo_part, mo_number, mo_bis, mo_date, text_id FROM publications WHERE act_id = ? ORDER BY era, mo_date, portal_id'),
-      stats: p('SELECT * FROM act_stats WHERE act_id = ?'),
       relIn: p(`SELECT * FROM relations WHERE to_id = ? AND (? IS NULL OR effect = ?) AND (? IS NULL OR published_on >= ?)
         AND (? IS NULL OR (COALESCE(published_on, '') || '|' || id) < ?) ORDER BY COALESCE(published_on, '') DESC, id DESC LIMIT ?`),
       relOut: p(`SELECT * FROM relations WHERE from_id = ? AND (? IS NULL OR effect = ?) AND (? IS NULL OR published_on >= ?)
         AND (? IS NULL OR (COALESCE(published_on, '') || '|' || id) < ?) ORDER BY COALESCE(published_on, '') DESC, id DESC LIMIT ?`),
-      relInPage: p('SELECT * FROM relations WHERE to_id = ? ORDER BY COALESCE(published_on, \'\') DESC, id DESC LIMIT ? OFFSET ?'),
-      relOutPage: p('SELECT * FROM relations WHERE from_id = ? ORDER BY COALESCE(published_on, \'\') DESC, id DESC LIMIT ? OFFSET ?'),
       portalIds: p('SELECT portal_id FROM publications WHERE act_id = ? ORDER BY CASE kind WHEN \'original\' THEN 0 WHEN \'republicare\' THEN 1 WHEN \'duplicat\' THEN 2 ELSE 3 END, portal_id'),
       relByPair: p('SELECT * FROM relations WHERE from_id = ? AND to_id = ? AND effect = ?'),
       relInAll: p('SELECT * FROM relations WHERE to_id = ?'),
+      relOutAll: p('SELECT * FROM relations WHERE from_id = ?'),
       actKind: p('SELECT kind FROM acts WHERE id = ?'),
       relCountIn: p('SELECT effect, count(*) AS n FROM relations WHERE to_id = ? GROUP BY effect ORDER BY n DESC'),
       relCountOut: p('SELECT effect, count(*) AS n FROM relations WHERE from_id = ? GROUP BY effect ORDER BY n DESC'),
@@ -176,10 +244,10 @@ export class Generation {
       fts: p(`WITH hits AS (SELECT rowid AS id, bm25(acts_fts, 1.0, 2.0) AS score FROM acts_fts WHERE acts_fts MATCH ? ORDER BY score LIMIT 200)
         SELECT a.id, hits.score, COALESCE(s.incoming, 0) AS incoming FROM hits JOIN acts a ON a.id = hits.id LEFT JOIN act_stats s ON s.act_id = a.id
         WHERE (? = 1 OR a.minor = 0) AND (? IS NULL OR a.year >= ?) AND (? IS NULL OR a.year <= ?)`),
-      sitemapCount: p('SELECT count(*) AS n FROM acts WHERE indexable = 1 AND text_policy = \'show\''),
-      sitemapPage: p('SELECT slug, updated_at FROM acts WHERE indexable = 1 AND text_policy = \'show\' ORDER BY id LIMIT ? OFFSET ?'),
-      codes: p(`SELECT a.id FROM acts a LEFT JOIN act_stats s ON s.act_id = a.id WHERE a.kind = 'cod' AND a.indexable = 1
-        ORDER BY COALESCE(s.incoming, 0) DESC, a.year DESC LIMIT 16`),
+      // Codurile Parlamentului de după 1990 și cele mai vechi, încă mult citate.
+      codes: p(`SELECT a.id FROM acts a LEFT JOIN act_stats s ON s.act_id = a.id WHERE a.kind = 'cod' AND a.has_text = 1
+        AND ((a.issuer_key = 'parlamentul' AND a.year >= 1990) OR (a.issuer_key IN ('parlamentul', 'guvernul', 'man', 'man-2') AND s.incoming >= 50))`),
+      popularCodes: p("SELECT alias, act_id FROM act_aliases WHERE why = 'popular' AND alias LIKE 'codul-%' ORDER BY alias"),
       mostAmended: p(`SELECT a.id FROM act_stats s JOIN acts a ON a.id = s.act_id WHERE a.indexable = 1 AND a.status = 'in_vigoare'
         ORDER BY s.changes DESC LIMIT ?`),
       recent: p(`SELECT id FROM acts WHERE minor = 0 AND kind IN ('lege', 'oug', 'og', 'hg', 'decizie-ccr') AND mo_date IS NOT NULL
@@ -240,6 +308,18 @@ export class Generation {
     return lawId == null ? null : this.byId(this._codeBodies.get(lawId) ?? null);
   }
 
+  /**
+   * Codul și legea care l-a adoptat („Legea nr. 227/2015 privind Codul fiscal” și Codul fiscal): { law, code }, pentru
+   * oricare din cele două, sau null. Legea care aprobă o ordonanță sau acceptă un cod internațional are textul ei și nu e
+   * o pereche.
+   */
+  codePair(act) {
+    const code = act?.kind === 'cod' ? act : this.codeBodyOf(act?.id);
+    const law = act?.kind === 'cod' ? this.byId(act.code_of) : act;
+    if (!code || law?.kind !== 'lege' || !/^(?:(?:privind|cuprinz[âî]nd)\s+)?codul\s/i.test(law.title || '')) return null;
+    return this.codeBodyOf(law.id)?.id === code.id ? { law, code } : null;
+  }
+
   /** Anexele publicate ca acte separate ale unui act (acts.annex_of = actul care le aprobă; Normele metodologice ale
    *  Codului fiscal pentru HG nr. 1/2016, contract §2.5), în ordinea id-urilor. [] când generația nu are coloana. */
   annexesOf(id) {
@@ -274,17 +354,10 @@ export class Generation {
   publications(id) {
     return this.q.publications.all(id);
   }
-  stats(id) {
-    return this.q.stats.get(id) || null;
-  }
 
   relations(id, dir, { effect = null, since = null, cursor = null, limit = 50 } = {}) {
     const st = dir === 'out' ? this.q.relOut : this.q.relIn;
     return st.all(id, effect, effect, since, since, cursor, cursor, limit).map((r) => ({ ...r, units: parseJson(r.units, null) }));
-  }
-
-  relationsPage(id, dir, limit, offset) {
-    return (dir === 'out' ? this.q.relOutPage : this.q.relInPage).all(id, limit, offset).map((r) => ({ ...r, units: parseJson(r.units, null) }));
   }
 
   portalIds(id) {
@@ -346,15 +419,20 @@ export class Generation {
     return d;
   }
 
-  /** Încarcă unitățile referite dintr-o listă de elemente. */
+  /** Unitatea unui element, curățată de urmele paginii portalului (textul.mjs), fie că e în document, fie în blob-ul ei. */
+  unit(it) {
+    return tidyUnit(it.u ?? this.blob(it.h));
+  }
+
+  /** Încarcă unitățile dintr-o listă de elemente. */
   resolveItems(items) {
-    return items.map((it) => (it.k === 'u' && !it.u && it.h ? { ...it, u: this.blob(it.h) } : it));
+    return items.map((it) => (it.k === 'u' && (it.u || it.h) ? { ...it, u: this.unit(it) } : it));
   }
 
   /** Documentul cu toate unitățile, rezolvate (referințele h înlocuite cu unitatea). */
   doc(hash) {
     const d = this.blob(hash);
-    d.items = (d.items || []).map((it) => (it.k === 'u' && !it.u && it.h ? { ...it, u: this.blob(it.h) } : it));
+    d.items = this.resolveItems(d.items || []);
     return d;
   }
 }

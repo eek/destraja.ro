@@ -15,7 +15,7 @@
 // schimbat rândul din listă sau după vreo lună.
 //
 // O legătură găsită rămâne și când căutarea nu mai dă nimic (inițiatori retrași, titlu schimbat, listă goală), cât timp
-// rândul ei e în listele Camerei; o ștergem doar când fișa Camerei scrie alt număr L.
+// rândul ei e în listele Camerei; o ștergem doar când fișa Camerei scrie alt număr L sau numărul altui proiect al nostru.
 //
 //   node scripts/straja-camera.mjs [slug]
 import fs from 'node:fs';
@@ -23,6 +23,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CdepBlocked, fetchCdep, listUrl, parseList, parseSheet, sheetUrl } from './lib/cdep.mjs';
 import { vmCall } from './lib/cdep-peer.mjs';
+import { otherSenatBill, senatIndex } from './lib/senat-link.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -46,7 +47,9 @@ const jaccard = (a, b) => {
 };
 const person = (name) => tokens(name).sort().join(' ');
 
-const bills = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'senat-bills.json'), 'utf8')).filter((b) => !only || b.slug.includes(only));
+const allBills = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'senat-bills.json'), 'utf8'));
+const byNumber = senatIndex(allBills);
+const bills = allBills.filter((b) => !only || b.slug.includes(only));
 fs.mkdirSync(OUT, { recursive: true });
 
 const lists = new Map();
@@ -135,9 +138,18 @@ function verdict(bill, row, sheet) {
   const ours = new Set(bill.initiators.map((i) => person(i.name)));
   const theirs = new Set(sheet.initiatori.map((i) => person(i.nume)));
   const common = [...ours].filter((p) => theirs.has(p)).length;
-  const initiatori = common / Math.max(1, Math.min(ours.size, theirs.size));
+  // Din lista mai lungă: un nume comun din 28 nu înseamnă aceiași inițiatori (B635/2026 și Pl-x 819/2026).
+  const initiatori = common / Math.max(1, ours.size, theirs.size);
   return { titlu: Math.round(titlu * 100) / 100, initiatori: Math.round(initiatori * 100) / 100 };
 }
+
+// O fișă a Camerei e a unui singur proiect al Senatului: căutarea după titlu nu ia o fișă legată deja de altul.
+const owner = new Map(
+  fs
+    .readdirSync(OUT)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => [JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')).idp, f.replace(/\.json$/, '')]),
+);
 
 let linked = 0;
 const notes = [];
@@ -168,7 +180,7 @@ try {
         if (row) {
           const sheet = await sheetFor(row, previous);
           const check = verdict(bill, row, sheet);
-          if (check.titlu >= TITLE_MIN && check.initiatori >= PEOPLE_MIN) found = { row, sheet, cale: 'BPI din istoricul Senatului', check };
+          if (check.titlu >= TITLE_MIN && check.initiatori >= PEOPLE_MIN && !otherSenatBill(sheet, bill.slug, byNumber)) found = { row, sheet, cale: 'BPI din istoricul Senatului', check };
           else notes.push(`${bill.id}: bpi${bpi[1]}/${bpi[2]} nu se potrivește (titlu ${check.titlu}, inițiatori ${check.initiatori}); nu leg`);
         } else notes.push(`${bill.id}: bpi${bpi[1]}/${bpi[2]} nu e în listele Camerei`);
       }
@@ -181,10 +193,10 @@ try {
       // Propunerea depusă la Cameră în decembrie ajunge la Senat după vacanță, cu număr B din anul următor: pentru cele
       // înregistrate la Senat până în martie căutăm și în lista BP a anului dinainte.
       const early = +(bill.timeline[0]?.date?.match(/^\d{2}-(\d{2})-/)?.[1] ?? 12) <= 3;
-      for (const row of [...(await list('anb', year)), ...(early ? await list('anb', year - 1) : [])].filter((r) => jaccard(tokens(bill.officialTitle), tokens(r.titlu)) >= TITLE_MIN)) {
+      for (const row of [...(await list('anb', year)), ...(early ? await list('anb', year - 1) : [])].filter((r) => (owner.get(r.idp) ?? bill.slug) === bill.slug && jaccard(tokens(bill.officialTitle), tokens(r.titlu)) >= TITLE_MIN)) {
         const sheet = await sheetFor(row, previous);
         const check = verdict(bill, row, sheet);
-        if (check.initiatori >= PEOPLE_MIN) {
+        if (check.initiatori >= PEOPLE_MIN && !otherSenatBill(sheet, bill.slug, byNumber)) {
           found = { row, sheet, cale: 'titlul și inițiatorii, în lista BP', check };
           break;
         }
@@ -193,7 +205,7 @@ try {
 
     // Căutarea n-a mai găsit nimic, dar aveam o legătură verificată. De obicei nu legătura e greșită, ci căutarea nu mai
     // e concludentă: s-au retras inițiatori, s-a schimbat titlul sau lista a venit goală. Întâi căutăm rândul cu idp-ul
-    // știut; legătura se șterge doar când fișa Camerei scrie alt număr L decât al nostru.
+    // știut; legătura se șterge doar când fișa Camerei scrie alt număr L decât al nostru sau numărul altui proiect.
     if (!found && previous) {
       const year = +(previous.numar?.match(/(\d{4})\s*$/)?.[1] ?? bill.id.split('/')[1]);
       const row = [...(await list('anb', year)), ...(await listsFrom('anp', year))].find((r) => r.idp === previous.idp);
@@ -204,8 +216,9 @@ try {
       }
       const sheet = await sheetFor(row, previous);
       const isL = (n) => /^L\d+\/\d{4}$/.test(n ?? '');
-      if (isL(sheet.numarSenat) && isL(bill.senatNr) && sheet.numarSenat !== bill.senatNr) {
-        notes.push(`${bill.id}: fișa ${previous.numar} scrie ${sheet.numarSenat}, iar Senatul ${bill.senatNr}; șterg legătura`);
+      const other = otherSenatBill(sheet, bill.slug, byNumber);
+      if (other || (isL(sheet.numarSenat) && isL(bill.senatNr) && sheet.numarSenat !== bill.senatNr)) {
+        notes.push(`${bill.id}: fișa ${previous.numar} scrie ${sheet.numarSenat}${other ? ` (${other})` : ''}, iar Senatul ${bill.senatNr}; șterg legătura`);
         fs.rmSync(file);
         continue;
       }

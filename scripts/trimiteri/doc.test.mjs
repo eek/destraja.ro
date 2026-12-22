@@ -1,12 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
 import { parseDocument, checkUnitPath, parseAmendmentNote, isRepealedText, parseArticleBody, lookupSubPath } from './doc.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-import { ACTE_DIR } from './paths.mjs';
+import { ACTE_DIR, hasActeArchive } from './paths.mjs';
 
 test('parseAmendmentNote extracts date, operation, and sub-unit path', () => {
   const n = parseAmendmentNote(
@@ -46,7 +47,18 @@ test('parseArticleBody handles inline collapsed points and sub-unit lookup', () 
   assert.equal(lookupSubPath(art, ['pct-99']).status, 'missing');
 });
 
-test('parseDocument cleanly reconstructs major Romanian codes and tricky real docs', () => {
+test('parseDocument: un act publicat cu tot textul în preambul își regăsește articolele și anexa (HG 1275/2000, scurtată)', () => {
+  // Forma publicată, păstrată aici: biblioteca are între timp și o formă consolidată, fără anexă, iar testul de mai jos o citea pe aceea.
+  const doc = JSON.parse(fs.readFileSync(new URL('./fixtures/hg-1275-2000-publicat.json', import.meta.url), 'utf8'));
+  const hg = parseDocument(doc, doc.items.map((it) => ({ id: it.id, unit: it.u })));
+  assert.equal(hg.mainUnits.length, 2);
+  assert.equal(checkUnitPath(hg, 'art-1').status, 'ok');
+  assert.equal(checkUnitPath(hg, 'anexa/art-1').status, 'ok');
+  assert.equal(checkUnitPath(hg, 'anexa/art-3/alin-2').status, 'ok');
+});
+
+const noArchive = hasActeArchive() ? false : 'fără copia locală a bibliotecii de acte (.cache/acte-arhiva)';
+test('parseDocument cleanly reconstructs major Romanian codes and tricky real docs', { skip: noArchive }, () => {
   const store = openStore(ACTE_DIR);
   try {
     const load = (slug) => {
@@ -80,12 +92,6 @@ test('parseDocument cleanly reconstructs major Romanian codes and tricky real do
     assert.equal(cc.duplicates.length, 0);
     assert.equal(checkUnitPath(cc, 'art-1270').status, 'ok');
     assert.equal(checkUnitPath(cc, 'art-2664').status, 'ok');
-
-    // HG 1275/2000: published doc with everything in preambul -> art-1, art-2 + annex with 90 articles
-    const hg = load('hg-1275-2000');
-    assert.equal(hg.mainUnits.length, 2);
-    assert.equal(checkUnitPath(hg, 'art-1').status, 'ok');
-    assert.equal(checkUnitPath(hg, 'anexa/art-1').status, 'ok');
 
     // Regression checks for portal note exits, leading ellipses, superscripts, and pct-under-alin:
     assert.equal(checkUnitPath(load('cod-muncii-2003'), 'art-56/alin-1/lit-e').status, 'ok');

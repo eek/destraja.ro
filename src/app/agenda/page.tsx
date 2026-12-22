@@ -3,6 +3,7 @@ import { getCalendarData } from '@/lib/agenda-calendar';
 import { formatDateRo, todayISO } from '@/lib/format';
 import { Container } from '@/components/ui';
 import AgendaCalendar from '@/components/agenda/AgendaCalendar';
+import { recentDays } from '@/components/agenda/cal';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/agenda' },
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 // Datele sunt cele din ziua build-ului (ora României); site-ul se reface în fiecare zi lucrătoare. Ziua aleasă vine din
 // adresă (?zi=AAAA-LL-ZZ), citită în browser: pagina statică arată ziua de azi.
 export default async function AgendaPage() {
-  const data = await getCalendarData(todayISO());
+  const data = recentDays(await getCalendarData(todayISO()));
 
   return (
     <Container className="pt-10 sm:pt-14 lg:pt-[72px]">

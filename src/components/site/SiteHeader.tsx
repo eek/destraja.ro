@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
-import Link from 'next/link';
+import { useCallback, useEffect, useRef, useState, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
+import Link from '@/components/site/Link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Bell,
@@ -39,8 +39,7 @@ type NavGroup = { key: string; label: string; items: NavItem[] };
 
 const starts = (...prefixes: string[]) => (p: string) => prefixes.some((x) => p === x || p.startsWith(`${x}/`) || p.startsWith(`${x}#`));
 
-// Antetul are patru grupuri, ca să încapă pe un rând de la 1024 px. Un grup cu un singur element e legătură directă;
-// cu două sau mai multe, meniu. Pe telefon, aceleași grupuri sunt secțiuni.
+// Antetul are patru grupuri, ca să încapă pe un rând de la 1024 px: meniuri pe desktop, secțiuni pe telefon.
 const GROUPS: NavGroup[] = [
   {
     key: 'parlament',
@@ -258,13 +257,13 @@ export default function SiteHeader() {
     all[(i + delta + all.length) % all.length]?.focus();
   };
 
-  const onTopKey = (e: ReactKeyboardEvent<HTMLElement>, key?: string) => {
+  const onTopKey = (e: ReactKeyboardEvent<HTMLElement>, key: string) => {
     const el = e.currentTarget;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
       close();
       moveTop(el, e.key === 'ArrowRight' ? 1 : -1);
-    } else if (key && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       openedBy.current = 'click';
       setOpenKey(key);
@@ -310,10 +309,16 @@ export default function SiteHeader() {
     }
   };
 
+  // Tab după ultima legătură din meniul de pe telefon: focusul ar trece la pagina acoperită de meniu, deci îl închidem.
+  // Fără relatedTarget (o atingere pe un loc gol, o altă fereastră) focusul n-a plecat nicăieri.
+  const onHeaderBlur = (e: React.FocusEvent<HTMLElement>) => {
+    if (mobileOpen && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setMobileOpen(false);
+  };
+
   const searchActive = SEARCH.match(pathname);
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
+    <header ref={headerRef} onBlur={onHeaderBlur} className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center gap-3 px-4 sm:h-[72px] sm:px-8 lg:px-10">
         <Link href="/" aria-label="destrajă.ro, pagina principală" className="shrink-0 rounded-md text-ink">
           <Logo className="h-9 w-auto sm:h-11" />
@@ -323,22 +328,6 @@ export default function SiteHeader() {
           <ul className="flex items-center gap-0.5">
             {GROUPS.map((g) => {
               const active = g.items.some((it) => it.match(pathname));
-              if (g.items.length === 1) {
-                const it = g.items[0];
-                return (
-                  <li key={g.key}>
-                    <Link
-                      href={it.href}
-                      data-top
-                      aria-current={active ? 'page' : undefined}
-                      onKeyDown={(e) => onTopKey(e)}
-                      className={`${topCls} ${active ? 'text-ink' : 'text-muted hover:bg-sunken hover:text-ink'}`}
-                    >
-                      <span className={active ? activeUnderline : undefined}>{g.label}</span>
-                    </Link>
-                  </li>
-                );
-              }
               const open = openKey === g.key;
               return (
                 <li key={g.key} className="relative" onPointerEnter={(e) => hoverEnter(g.key, e)} onPointerLeave={hoverLeave} onBlur={onGroupBlur}>
@@ -352,7 +341,10 @@ export default function SiteHeader() {
                     className={`${topCls} gap-1 ${open ? 'bg-sunken text-ink' : active ? 'text-ink hover:bg-sunken' : 'text-muted hover:bg-sunken hover:text-ink'}`}
                   >
                     <span className={active ? activeUnderline : undefined}>{g.label}</span>
-                    {active && <span className="sr-only">(aici e pagina curentă)</span>}
+                    {/* Mereu în pagină, ascuns: pe 404 serverul nu știe adresa, iar un element în plus în browser strica hidratarea. */}
+                    <span className="sr-only" hidden={!active}>
+                      (aici e pagina curentă)
+                    </span>
                     <ChevronDown
                       aria-hidden
                       className={`h-3.5 w-3.5 opacity-70 transition-transform duration-200 ease-out motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
@@ -417,12 +409,13 @@ export default function SiteHeader() {
               href={FOLLOWED.href}
               aria-current={FOLLOWED.match(pathname) ? 'page' : undefined}
               title={`Proiecte urmărite: ${countWord(followed, 'proiect', 'proiecte')}`}
-              className={`inline-flex h-10 min-w-10 items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors hover:bg-sunken lg:px-3 ${
+              className={`inline-flex h-10 min-w-10 items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors hover:bg-sunken min-[1100px]:px-3 ${
                 FOLLOWED.match(pathname) ? 'bg-sunken text-ink' : 'text-ink lg:text-muted lg:hover:text-ink'
               }`}
             >
-              <BookmarkCheck className="h-5 w-5 shrink-0 lg:h-4 lg:w-4" aria-hidden />
-              <span className="sr-only lg:not-sr-only">Urmărite</span>
+              {/* Eticheta abia de la 1100 px: la 1024 lățea antetul cu 26 px peste ecran. */}
+              <BookmarkCheck className="h-5 w-5 shrink-0 min-[1100px]:h-4 min-[1100px]:w-4" aria-hidden />
+              <span className="sr-only min-[1100px]:not-sr-only">Urmărite</span>
               <span className="sr-only">
                 {' '}
                 ({countWord(followed, 'proiect', 'proiecte')})
@@ -482,7 +475,7 @@ export default function SiteHeader() {
                       const active = it.match(pathname);
                       return (
                         <li key={it.href}>
-                          <Link
+                          <NavLink
                             href={it.href}
                             aria-current={active ? 'page' : undefined}
                             onClick={() => setMobileOpen(false)}
@@ -492,7 +485,7 @@ export default function SiteHeader() {
                           >
                             <it.icon className="h-[18px] w-[18px] shrink-0 text-muted" aria-hidden />
                             {it.label}
-                          </Link>
+                          </NavLink>
                         </li>
                       );
                     })}
@@ -523,10 +516,15 @@ const topCls =
   'inline-flex h-10 items-center whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors';
 const activeUnderline = 'underline decoration-2 underline-offset-[10px]';
 
+/** Paginile /acte vin de la serverul actelor, nu din Next: o legătură obișnuită (Next cerea întâi /acte.txt, un 404). */
+function NavLink({ href, ...props }: ComponentProps<'a'> & { href: string }) {
+  return href === '/acte' ? <a href={href} {...props} /> : <Link href={href} {...props} />;
+}
+
 function PanelLink({ item, active, onNavigate }: { item: NavItem; active: boolean; onNavigate: () => void }) {
   const Icon = item.icon;
   return (
-    <Link
+    <NavLink
       href={item.href}
       aria-current={active ? 'page' : undefined}
       onClick={onNavigate}
@@ -541,7 +539,7 @@ function PanelLink({ item, active, onNavigate }: { item: NavItem; active: boolea
         {/* Pe spălătura bleumarin din tema întunecată, muted ar ieși sub 4,5:1; rândul curent ia culoarea textului. */}
         <span className={`mt-0.5 block text-[13px] leading-5 ${active ? 'text-body' : 'text-muted'}`}>{item.desc}</span>
       </span>
-    </Link>
+    </NavLink>
   );
 }
 

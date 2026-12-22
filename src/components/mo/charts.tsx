@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-/** Starea unui an în date: citit integral, parțial, în curs (anul curent) sau necitit încă. */
+/** Starea unui an în date: complet, incomplet, în curs (anul curent) sau de nearătat (hașurat). */
 export type YearState = 'complet' | 'partial' | 'in-curs' | 'necitit';
 
 export const ro = (n: number, digits = 0) => n.toLocaleString('ro-RO', { maximumFractionDigits: digits, minimumFractionDigits: digits });

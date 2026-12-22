@@ -1,0 +1,221 @@
+// Textul unui act, pregătit pentru citit: notele portalului strânse într-un rând, semnele lui de pliere scoase, id-uri pe
+// titluri și capitole, paginile, cuprinsul cu articolele fiecărui capitol și articolul cerut („15”, „5 indice 1”).
+// Fără HTML: paginile (render.mjs) și API-ul (api.mjs) citesc același text de aici, prin Generation (data.mjs).
+
+import { norm } from './norm.mjs';
+
+const PAGE_CHARS = 300_000; // peste atât, textul se împarte în pagini
+
+// ---------------------------------------------------------------- unitățile
+
+const NOTE_OPEN = /^\(la \d{2}-\d{2}-\d{4},$/;
+// Butonul de pliere al portalului: un spațiu și exact trei puncte la capătul paragrafului. „Nr. ......” e un loc de completat.
+const FOLD_MARK = /(?<=\S)(?: \.\.\.)+$/;
+// Într-o anexă, „Subsemnatul ...” și „str. ...” pot fi locuri de completat: acolo le scoatem doar după o propoziție încheiată.
+const FOLD_MARK_ANNEX = /(?<=[;:,)”"]|(?:\p{L}{4}|[\d)])\.)(?: \.\.\.)+$/u;
+// Spațiul rămas din legăturile portalului: „prevăzute la lit. f) , semințe”.
+const STRAY_SPACE = / (?=[,;.](?:\s|$))/g;
+
+/**
+ * Blocurile fără urmele paginii portalului: nota „(la 26-11-2022,” / „Litera i) … a fost modificată de …” / „)”, venită ca
+ * trei paragrafe (și cu „...” după ea), devine un singur bloc `note` (cu `amend`); „Notă ...” devine începutul notei de sub
+ * el; „ ...” de la capătul paragrafelor dispare. Tabelele rămân cum sunt.
+ */
+export function tidyBlocks(blocks, { annex = false } = {}) {
+  const out = [];
+  const isP = (b) => b && (!b.t || b.t === 'p');
+  const text = (b) => String(b.text ?? '').trim();
+  const tidy = (b) => {
+    const t = text(b);
+    const cut = t.replace(annex ? FOLD_MARK_ANNEX : FOLD_MARK, '').replace(STRAY_SPACE, '');
+    return cut === t ? b : { ...b, text: cut };
+  };
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (!isP(b)) {
+      out.push(b);
+      continue;
+    }
+    const close = NOTE_OPEN.test(text(b)) && [1, 2].find((k) => isP(blocks[i + k]) && text(blocks[i + k]) === ')');
+    if (close) {
+      // „(la …,” și „)” fără nimic între ele: nota era despre un capitol și a rămas ca titlu (isNoteHeading).
+      if (close === 2) out.push({ t: 'note', amend: true, text: `${text(b)} ${text(blocks[i + 1])})` });
+      i += close;
+      if (isP(blocks[i + 1]) && text(blocks[i + 1]) === '...') i++;
+    } else if (text(b) === 'Notă ...') {
+      if (isP(blocks[i + 1]) && !NOTE_OPEN.test(text(blocks[i + 1]))) out.push({ t: 'note', text: `Notă: ${text(tidy(blocks[++i]))}` });
+    } else out.push(tidy(b));
+  }
+  return out;
+}
+
+export function tidyUnit(u, annex = /^anexa/.test(u?.id ?? '')) {
+  if (!u || typeof u !== 'object') return u;
+  return {
+    ...u,
+    ...(u.blocks ? { blocks: tidyBlocks(u.blocks, { annex }) } : {}),
+    ...(u.children?.length ? { children: u.children.map((c) => tidyUnit(c, annex)) } : {}),
+  };
+}
+
+// ---------------------------------------------------------------- titlurile
+
+/** O notă de modificare citită de convertor ca titlu: „Capitolul I | din Titlul II a fost completat de Punctul 2 …”. */
+export const isNoteHeading = (it) => /(?:^|\s)a(?:u)? fost (?:modificat|completat|introdus|abrogat|eliminat|renumerotat|înlocuit|reintrodus|suspendat)/i.test(it.title || '');
+
+/** Eticheta și denumirea unui titlu; „Capitolul III | ^1 Norme …” e Capitolul III^1. */
+function headingText(it) {
+  const m = /^(\^\d+)\s*(.*)$/s.exec(it.title || '');
+  return m ? { label: `${it.label}${m[1]}`, title: m[2] } : { label: it.label || '', title: it.title || '' };
+}
+
+const ROMAN = { i: 1, v: 5, x: 10, l: 50, c: 100, d: 500, m: 1000 };
+export const romanToInt = (r) => [...r.toLowerCase()].reduce((n, ch, i, a) => (ROMAN[ch] < (ROMAN[a[i + 1]] ?? 0) ? n - ROMAN[ch] : n + ROMAN[ch]), 0);
+
+function headingSegment(label) {
+  const [name, sup] = label.split('^');
+  const m = /^(partea|cartea|titlul|capitolul|sectiunea|subsectiunea|paragraful) (?:a )?([ivxlcdm]+|\d+)\b/.exec(norm(name));
+  if (!m) return null;
+  return `${m[1]}-${/^\d/.test(m[2]) ? m[2] : romanToInt(m[2])}${sup ? `^${parseInt(sup, 10)}` : ''}`;
+}
+
+/** Titlurile primesc id-uri după locul lor („titlul-4/capitolul-3”), ca să se poată lega; notele citite ca titluri, `note`. */
+export function withHeadings(items) {
+  const at = [];
+  const seen = new Set();
+  let n = 0;
+  return items.map((it) => {
+    if (it.k !== 'h') return it;
+    if (isNoteHeading(it)) return { k: 'note', text: `${it.label} ${it.title}`.replace(/\s+,/g, ',') };
+    n++;
+    const { label, title } = headingText(it);
+    const level = Math.max(1, it.level || 1);
+    at.length = level;
+    at[level - 1] = headingSegment(label) ?? `parte-${n}`;
+    let id = at.filter(Boolean).join('/');
+    if (seen.has(id)) id = `${id}-${n}`;
+    seen.add(id);
+    return { k: 'h', level, label, title, id };
+  });
+}
+
+// ---------------------------------------------------------------- paginile
+
+const idOf = (it) => it.u?.id || it.id;
+const sizeOf = (it) => (it.k === 'u' ? (it.u ? JSON.stringify(it.u).length : it.n || 0) : 100);
+
+/** Împarte elementele documentului în pagini de ~PAGE_CHARS, la granița unităților de vârf; titlurile rămân cu ce urmează. */
+export function paginate(items) {
+  const pages = [[]];
+  let size = 0;
+  for (const it of items) {
+    const n = sizeOf(it);
+    const page = pages[pages.length - 1];
+    if (size + n > PAGE_CHARS && page.some((x) => x.k === 'u')) {
+      const next = [];
+      while (page[page.length - 1].k !== 'u') next.unshift(page.pop());
+      pages.push(next);
+      size = 0;
+    }
+    pages[pages.length - 1].push(it);
+    size += n;
+  }
+  return pages;
+}
+
+/** Eticheta unei unități din id, când unitatea nu e încărcată: art-5^1 → Articolul 5^1. */
+export function labelFromId(id) {
+  let m;
+  if (id === 'art-unic') return 'Articol unic';
+  if ((m = /^art-(.+)$/.exec(id))) return `Articolul ${m[1]}`;
+  if (id === 'anexa') return 'Anexa';
+  if ((m = /^anexa-([^/]+)$/.exec(id))) return `Anexa nr. ${m[1]}`;
+  if (id === 'preambul') return 'Preambul';
+  if (id === 'formula') return 'Formula de încheiere';
+  return id;
+}
+/** Eticheta unei unități din cuprins: a unității încărcate, a elementului (v1.8, „Articolul I”), altfel din id. */
+export const itemLabel = (it) => it.u?.label || it.label || labelFromId(idOf(it));
+export const isArticle = (it) => it.k === 'u' && (it.u ? it.u.kind === 'articol' : /^art-/.test(it.id || ''));
+
+/** „art. 7–12”, „art. 7”, sau null, pentru articolele dintr-o listă de elemente. */
+export function articleRange(items) {
+  const arts = items.filter(isArticle).map((it) => itemLabel(it).replace(/^Articolul?\s+/i, ''));
+  if (!arts.length) return null;
+  const [a, b] = [arts[0], arts[arts.length - 1]];
+  return a === b ? `art. ${a}` : `art. ${a}–${b}`;
+}
+
+/**
+ * Un document deschis pentru pagini: elementele cu id-uri pe titluri, paginile și pagina fiecărui id. Unitățile grele
+ * rămân referințe (docShallow); pagina le încarcă doar pe ale ei.
+ */
+export function openText(g, hash) {
+  const doc = g.docShallow(hash);
+  const items = withHeadings(doc.items || []);
+  const pages = paginate(items);
+  const pageOf = new Map();
+  pages.forEach((page, i) => page.forEach((it) => idOf(it) && !pageOf.has(idOf(it)) && pageOf.set(idOf(it), i + 1)));
+  return { doc, items, pages, pageOf, articles: items.filter(isArticle).length };
+}
+
+/** Elementele cuprinsului: titlurile cu articolele lor, și unitățile din afara articolelor; fără titluri, toate unitățile. */
+export function contents(items) {
+  const hasHeadings = items.some((it) => it.k === 'h');
+  const out = [];
+  items.forEach((it, i) => {
+    if (it.k === 'h') {
+      let j = i + 1;
+      while (j < items.length && !(items[j].k === 'h' && items[j].level <= it.level)) j++;
+      out.push({ id: it.id, level: it.level, label: it.label, title: it.title, range: articleRange(items.slice(i + 1, j)) });
+    } else if (it.k === 'u' && (!hasHeadings || !isArticle(it))) out.push({ id: idOf(it), article: isArticle(it), label: itemLabel(it) });
+  });
+  return out;
+}
+
+// ---------------------------------------------------------------- articolul cerut
+
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+/** Ce scrie cititorul în „Mergi la articolul” („15”, „art. 5^1”, „5 indice 1”, „IV”, „anexa 2”) sau un id („art-15/alin-2”) → id. */
+export function askedUnit(q) {
+  const t = String(q ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (s) => `^${[...s].map((c) => SUP.indexOf(c)).join('')}`)
+    .replace(/(\d)\.(?=\d{3}(?!\d))/g, '$1')
+    .replace(/\s*(?:\^|indice)\s*/g, '^')
+    .replace(/\s+/g, ' ');
+  if (!t || t.length > 80) return null;
+  if (/^[a-z]+-[a-z0-9^/-]+$|^(?:anexa|preambul|formula)$/.test(t)) return t;
+  let m;
+  if ((m = /^anexa (?:nr\.? ?)?(\d+(?:\^\d+)?)$/.exec(t))) return `anexa-${m[1]}`;
+  if ((m = /^(?:art(?:icolul|icol)?\.? ?)?(\d+(?:\^\d+)?|unic|[ivxlc]+)(?:,? ?alin(?:eatul)?\.? ?\(?(\d+(?:\^\d+)?)\)?)?$/.exec(t)))
+    return `art-${/^[ivxlc]+$/.test(m[1]) ? romanToInt(m[1]) : m[1]}${m[2] ? `/alin-${m[2]}` : ''}`;
+  return null;
+}
+
+/** Pagina unui id cerut: a lui, dacă e unitate de vârf sau titlu, altfel a unității care îl conține; null dacă nu e în text. */
+export function pageOfUnit(text, id) {
+  const segs = id.split('/');
+  for (let n = segs.length; n > 0; n--) {
+    const page = text.pageOf.get(segs.slice(0, n).join('/'));
+    if (page) return page;
+  }
+  return null;
+}
+
+/** Unitățile atât de mari încât conțin sigur mai mult decât spune numele lor (articole pe care convertorul nu le-a despărțit). */
+const OVERSIZED = 60_000;
+export const oversizedUnits = (items) =>
+  items.filter((it) => it.k === 'u' && !/^anexa/.test(idOf(it)) && sizeOf(it) > OVERSIZED).map((it) => ({ id: idOf(it), label: itemLabel(it), chars: sizeOf(it) }));
+
+// ---------------------------------------------------------------- deciziile Curții Constituționale
+
+/** Ce a hotărât Curtea, din dispozitiv: „admite excepția de neconstituționalitate”; soluțiile diferite, unite; altfel null. */
+export function courtOutcome(items) {
+  const text = items.flatMap((it) => (it.u?.blocks || []).map((b) => b.text || '')).join('\n');
+  const at = text.search(/D\s?E\s?C\s?I\s?D\s?E\s*:?\s/);
+  if (at < 0) return null;
+  const said = text.slice(at).matchAll(/(?<!\p{L})(Admite|Respinge)((?:,? ca (?:fiind )?(?:devenită )?\p{L}+,?)?) (excep[țţ]i(?:a|ile)|obiec[țţ]i(?:a|ile)|sesizar(?:ea|ile)|cerer(?:ea|ile)|contesta[țţ]i(?:a|ile))((?: de neconstitu[țţ]ionalitate)?)/gu);
+  return [...new Set([...said].map(([, verb, as, what, of]) => `${verb.toLowerCase()}${as} ${what}${of}`.replace(/ţ/g, 'ț')))].join('; ') || null;
+}

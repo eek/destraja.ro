@@ -15,13 +15,15 @@
 // /api/run                    actualizarea zilnică anunță că a pornit și că a terminat, doar cu DIGEST_TOKEN (watch.ts)
 // /admin*, /api/admin/*       panoul rapoartelor, doar după Cloudflare Access și verificarea JWT-ului lui (access.ts, admin.ts)
 // orice adresă fără fișier     301 spre pagina bună pentru adresele greșite cunoscute, altfel 404 (missing.ts)
-// cron la 15 minute           confirmările rămase la coadă (subscribe.ts, sendQueued) și supravegherea actualizării
-//                             zilnice: un e-mail când rularea zilei lipsește sau nu se termină (watch.ts, watchRun)
+// cron la 15 minute           confirmările rămase la coadă (subscribe.ts, sendQueued), ștergerile cu termen (cleanup.ts) și
+//                             supravegherea actualizării zilnice: un e-mail când rularea zilei lipsește sau nu se
+//                             termină (watch.ts, watchRun)
 
 import { requireAdmin } from './access';
 import { handleAdmin } from './admin';
 import { handleActReport } from './act-report';
 import { handleActe, isActePath } from './acte';
+import { cleanup } from './cleanup';
 import { handleDigest, handleDigestStats } from './digest';
 import { handleDocumente, isDocumentePath } from './documente';
 import { json, logError } from './http';
@@ -93,10 +95,11 @@ export default {
     const page = await env.ASSETS.fetch(new Request(new URL('/404', url), { method: 'GET' }));
     return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers: page.headers });
   },
-  // La 15 minute: confirmările rămase la coadă când trimiterea n-a mers din motive care nu țin de adresă (subscribe.ts)
-  // și rularea zilei, dacă lipsește sau nu s-a terminat (watch.ts).
+  // La 15 minute: confirmările rămase la coadă când trimiterea n-a mers din motive care nu țin de adresă (subscribe.ts),
+  // datele care și-au atins termenul de păstrare (cleanup.ts) și rularea zilei, dacă lipsește sau nu s-a terminat (watch.ts).
   async scheduled(_controller, env, ctx) {
     ctx.waitUntil(sendQueued(env).catch((err) => logError('queue_failed', err)));
+    ctx.waitUntil(cleanup(env).catch((err) => logError('cleanup_failed', err)));
     ctx.waitUntil(watchRun(env).catch((err) => logError('watch_failed', err)));
   },
 } satisfies ExportedHandler<Env>;

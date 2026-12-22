@@ -23,22 +23,19 @@ export function binOf(v: number, bins: readonly number[]): number {
 export const binLabels = (bins: readonly number[]) =>
   bins.map((lo, i) => (i === bins.length - 1 ? `${lo}+` : lo === bins[i + 1] - 1 ? `${lo}` : `${lo}–${bins[i + 1] - 1}`));
 
-/** Săptămâna: suma zilelor citite și câte zile din ea lipsesc (necitite sau încă neindexate). */
-export function weeks(values: (number | null)[]): { sum: number; known: number; unknown: number; from: number }[] {
+/** Săptămâna: suma zilelor și câte zile din ea sunt în date (zilele de după ultima citită nu sunt). */
+export function weeks(values: (number | null)[]): { sum: number; known: number; from: number }[] {
   const out = [];
   for (let w = 0; w < 53; w++) {
     let sum = 0;
     let known = 0;
-    let unknown = 0;
     for (let d = w * 7; d < Math.min(values.length, w * 7 + 7); d++) {
       const v = values[d];
-      if (v === null) unknown++;
-      else {
-        known++;
-        sum += v;
-      }
+      if (v === null) continue;
+      known++;
+      sum += v;
     }
-    out.push({ sum, known, unknown, from: w * 7 });
+    out.push({ sum, known, from: w * 7 });
   }
   return out;
 }

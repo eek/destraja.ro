@@ -5,15 +5,20 @@
 // Cache (Cache API, pe fiecare locație Cloudflare):
 // - cât spune originea în Cache-Control: paginile 5 minute, API-ul un minut, imaginile o săptămână (adresa lor are
 //   ?v=<generație>), /_static un an (nume cu amprentă sau ?v=<versiune>); 404 un minut;
-// - după aceea, cererea la origine e condiționată (If-None-Match): ETag-ul are generația datelor și versiunea serverului,
-//   deci o versiune sau o generație nouă schimbă pagina, altfel originea răspunde 304 și pagina din cache mai stă;
+// - după aceea, cererea la origine e condiționată (If-None-Match): ETag-ul e amprenta conținutului, deci o pagină
+//   neschimbată primește 304 și copia mai stă. Vizitatorul așteaptă originea cel mult o secundă: dacă întârzie, primește
+//   copia veche, iar cea nouă intră în cache după aceea;
 // - ce n-a expirat de mai mult de 7 zile se servește când originea nu răspunde (stale-if-error, cu antetul
 //   x-acte-cache: STALE); fără copie, o pagină 503 în stilul site-ului (/acte-indisponibil) sau JSON pentru /acte/api/;
 // - nu intră în cache: no-store/private (sănătatea, 302, 429, 5xx), /acte/date/site-export.ndjson.gz și orice altă
 //   metodă în afară de GET/HEAD (rapoartele de greșeli merg la /api/report/act, nu aici).
 
 const ORIGIN_TIMEOUT_MS = 12_000;
+const SLOW_MS = 1_000;
 const STALE_MAX_S = 7 * 86_400;
+// Parametrii pe care îi citește serverul (cacheKey din acte-server/lib/server.mjs) și ?v= de la imagini și scripturi.
+// Restul (fbclid, utm_source) nu schimbă pagina, deci nu fac o copie nouă.
+export const KNOWN_PARAMS = new Set(['q', 'toate', 'pagina', 'articol', 'la', 'unitati', 'dir', 'efect', 'din', 'cursor', 'limit', 'tip', 'de_la', 'pana_la', 'forma', 'max', 'cuprins', 'incredere', 'v']);
 const UNAVAILABLE_PAGE = '/acte-indisponibil';
 const NO_CACHE = new Set(['/acte/api/sanatate', '/acte/date/site-export.ndjson.gz']);
 // Antetele interne ale copiei din cache; nu pleacă la vizitator.
@@ -51,11 +56,11 @@ export function freshSeconds(cc: string | null): number {
   return m ? Number(m[1]) : 0;
 }
 
-/** Cheia din cache: adresa de pe destraja.ro, cu parametrii în ordine. */
+/** Cheia din cache: adresa de pe destraja.ro, cu parametrii cunoscuți, în ordine. */
 export function cacheKeyUrl(url: URL) {
   const k = new URL(url.pathname, 'https://destraja.ro');
   const params = [...url.searchParams].sort(([a, x], [b, y]) => (a === b ? (x < y ? -1 : x > y ? 1 : 0) : a < b ? -1 : 1));
-  for (const [name, value] of params) k.searchParams.append(name, value);
+  for (const [name, value] of params) if (KNOWN_PARAMS.has(name)) k.searchParams.append(name, value);
   return k.toString();
 }
 
@@ -84,8 +89,10 @@ function forVisitor(stored: Response, request: Request, state: string) {
   }
   if (state === 'STALE') headers.set('cache-control', 'no-store');
   headers.set('x-acte-cache', state);
+  // Comparație slabă: Cloudflare trimite browserului W/"…" pentru paginile pe care le recomprimă.
   const etag = headers.get('etag');
-  if (etag && request.headers.get('if-none-match') === etag && stored.status === 200) {
+  const weak = (t: string) => t.trim().replace(/^W\//, '');
+  if (etag && stored.status === 200 && (request.headers.get('if-none-match') ?? '').split(',').some((t) => weak(t) === weak(etag))) {
     return new Response(null, { status: 304, headers: pick(headers, ['etag', 'cache-control', 'vary', 'x-acte-cache']) });
   }
   return new Response(request.method === 'HEAD' ? null : stored.body, { status: stored.status, statusText: stored.statusText, headers });
@@ -138,6 +145,22 @@ export async function handleActe(request: Request, env: Env, ctx: ExecutionConte
   const now = Date.now();
   if (hit && now < Number(hit.headers.get(FRESH_UNTIL) || 0)) return forVisitor(hit, request, 'HIT');
 
+  const refreshed = refresh(env, ctx, url, key, hit, { path, ip, now });
+  let done = hit ? await Promise.race([refreshed, new Promise<null>((resolve) => setTimeout(() => resolve(null), SLOW_MS))]) : await refreshed;
+  if (!done) {
+    // Originea lentă nu ține vizitatorul în loc: are copia veche, iar cererea merge mai departe pentru următorul.
+    const old = await cache.match(key);
+    if (old) {
+      ctx.waitUntil(refreshed);
+      return forVisitor(old, request, 'STALE');
+    }
+    done = await refreshed;
+  }
+  return done.state === 'UNAVAILABLE' ? unavailable(request, env, url) : forVisitor(done.res, request, done.state);
+}
+
+/** Cere pagina de la origine și împrospătează copia din cache; ce primește vizitatorul și de unde vine (x-acte-cache). */
+async function refresh(env: Env, ctx: ExecutionContext, url: URL, key: Request, hit: Response | undefined, { path, ip, now }: { path: string; ip: string | null; now: number }): Promise<{ res: Response; state: string }> {
   let res: Response | null = null;
   try {
     // Mereu GET la origine (și pentru HEAD), ca răspunsul să poată intra în cache.
@@ -145,34 +168,33 @@ export async function handleActe(request: Request, env: Env, ctx: ExecutionConte
   } catch (err) {
     logActe('acte_origin_failed', url, err);
   }
+  const keep = (copy: Response) => ctx.waitUntil(putCopy(key, copy, url));
 
-  if (res && res.status === 304 && hit) {
+  if (res?.status === 304 && hit) {
     // Neschimbată: aceeași copie, cu prospețimea nouă din răspunsul originii.
     const fresh = freshSeconds(res.headers.get('cache-control')) || freshSeconds(hit.headers.get(ORIGIN_CC));
     const headers = new Headers(hit.headers);
     headers.set(FRESH_UNTIL, String(now + fresh * 1000));
     const renewed = new Response(hit.body, { status: hit.status, statusText: hit.statusText, headers });
-    ctx.waitUntil(cache.put(key, renewed.clone()).catch((err) => logActe('acte_cache_put_failed', url, err)));
-    return forVisitor(renewed, request, 'REVALIDATED');
+    keep(renewed.clone());
+    return { res: renewed, state: 'REVALIDATED' };
   }
 
   if (!res || res.status >= 500 || res.status === 304) {
     if (res && res.status !== 304) logActe('acte_origin_5xx', url, new Error(String(res.status)));
-    if (hit) return forVisitor(hit, request, 'STALE');
-    return unavailable(request, env, url);
+    return hit ? { res: hit, state: 'STALE' } : { res: new Response(null, { status: 503 }), state: 'UNAVAILABLE' };
   }
 
   const fresh = freshSeconds(res.headers.get('cache-control'));
-  if (fresh > 0 && [200, 301, 404, 410].includes(res.status)) {
+  if (fresh > 0 && [200, 301, 404].includes(res.status)) {
     const copy = storable(res, fresh, now);
-    ctx.waitUntil(cache.put(key, copy.clone()).catch((err) => logActe('acte_cache_put_failed', url, err)));
-    return forVisitor(copy, request, 'MISS');
+    keep(copy.clone());
+    return { res: copy, state: 'MISS' };
   }
-  const headers = new Headers(res.headers);
-  headers.delete('content-length');
-  headers.set('x-acte-cache', 'BYPASS');
-  return new Response(request.method === 'HEAD' ? null : res.body, { status: res.status, statusText: res.statusText, headers });
+  return { res, state: 'BYPASS' };
 }
+
+const putCopy = (key: Request, copy: Response, url: URL) => caches.default.put(key, copy).catch((err) => logActe('acte_cache_put_failed', url, err));
 
 function logActe(event: string, url: URL, err: unknown) {
   console.error(JSON.stringify({ event, path: url.pathname, message: err instanceof Error ? err.message : String(err) }));

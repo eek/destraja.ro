@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowRight } from 'lucide-react';
 import type { ChamberPair } from '@/lib/cross-chamber';
 import { panel } from '@/components/ui';

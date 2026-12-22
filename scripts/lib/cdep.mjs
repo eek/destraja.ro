@@ -399,9 +399,9 @@ export function parseSheet(html) {
 }
 
 const LUNI = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
-/** Grupurile cum le scrie Camera („Neafil.”, „Mino”, „SOS RO”, „PSD(afiliat)”) → numele de pe site. */
+/** Grupurile cum le scrie Camera („Neafil.”, „Mino”, „SOS RO”, „PSD(afiliat)”, „PSD afiliat”) → numele de pe site. */
 export function voteParty(raw = '') {
-  const p = clean(raw).replace(/\s*\(afiliat\)\s*$/i, '').trim();
+  const p = clean(raw).replace(/[\s(]+afiliat\)?\s*$/i, '').trim();
   if (!p || /^neafil/i.test(p)) return 'Neafiliați';
   if (/^mino/i.test(p)) return 'Minorități';
   if (/^SOS\b/i.test(p)) return 'SOS';
@@ -413,7 +413,7 @@ const TOTAL_ROWS = { prezenti: /^- Prezenti/i, pentru: /^- Pentru/i, contra: /^-
 /**
  * Pagina unui vot din plen (evot2015.Nominal): data și ora, subiectul („Vot final” / „Respingere”, numărul proiectului),
  * totalurile (pe toată Camera și pe grupuri) și lista nominală a celor prezenți, cu `idm`-ul fișei fiecărui deputat
- * (senatorii de la o ședință comună vin cu `senator: true`, fără `idm`).
+ * (senatorii de la o ședință comună vin cu `senator: true`, fără `idm`, iar votul cu `joint: true`).
  * Deputații afiliați unui grup („PSD(afiliat)”) sunt numărați de Cameră la grupul acela; îi păstrăm la fel, cu `afiliat`.
  */
 export function parseVote(html) {
@@ -458,5 +458,5 @@ export function parseVote(html) {
     const senator = cam === '1' || /^senator$/i.test(tip ?? '');
     members.push({ ...(senator ? { senator: true } : { idm: +idm }), nume: clean(nume), partid: voteParty(grup), ...(/\(afiliat\)/i.test(grup) && { afiliat: true }), vot: CDEP_VOTE[vot.trim()] ?? (vot.trim() || 'nu a votat') });
   }
-  return { date, time, subiect, detaliu, proiect: bill ? { idp: +bill[1], numar: clean(bill[2]) } : null, totals, parties, members };
+  return { date, time, subiect, detaliu, proiect: bill ? { idp: +bill[1], numar: clean(bill[2]) } : null, ...(members.some((m) => m.senator) && { joint: true }), totals, parties, members };
 }

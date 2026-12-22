@@ -13,6 +13,8 @@
 #   - un proces se oprește când nu mai găsește nimic de analizat.
 # Pornire: nohup zsh scripts/camera-backlog.sh < /dev/null > /dev/null 2>&1 &     Jurnal: ops/logs/camera-backlog.log
 set -u
+# Fără opțiuni: orice altceva (și --help) arată doar comentariul de sus.
+[ $# -eq 0 ] || { grep '^#' "$0"; exit 2; }
 cd ~/work/la-straja-legi
 export PATH=/Users/eek/.nvm/versions/node/v24.13.0/bin:$PATH LANG=ro_RO.UTF-8
 LOG=ops/logs/camera-backlog.log

@@ -1,4 +1,5 @@
-// Stările actelor (contract §3.3, §3.4; v1.6 adaugă urmeaza_ordonanta, incorporat, ratificat și expirat). Fără efecte:
+// Stările actelor (contract §3.3, §3.4; v1.6 adaugă urmeaza_ordonanta, incorporat, ratificat și expirat; v1.10, respins
+// pentru ordonanțele respinse de Parlament). Fără efecte:
 // valorile permise și verificarea lor pe meta.sqlite, folosită la activare (vm/activate-data.mjs, pasul 5) și de regula
 // golden `status_values` (lib/golden.mjs).
 
@@ -10,7 +11,7 @@ export const TEXT_POLICIES = ['show', 'link_only'];
 
 /**
  * Tabelul din §3.3 (v1.6): pe ce tipuri de acte stă fiecare stare nouă, cu ce status_source și ce status_by.
- * by: 'ordinance' = o OUG/OG care există; 'act' = NULL sau un act care există; 'null' = NULL.
+ * by: 'ordinance' = o OUG/OG care există; 'law' = o lege care există; 'act' = NULL sau un act care există; 'null' = NULL.
  */
 export const V16 = {
   // v1.6.1: legea de aprobare urmează o OUG/OG (source 'ordinance') sau un decret/decret-lege (source 'decree').
@@ -18,6 +19,8 @@ export const V16 = {
   incorporat: { kinds: ['lege', 'oug', 'og'], source: 'amended_act', by: 'act' },
   ratificat: { kinds: ['lege'], source: 'title', by: 'null' },
   expirat: { kinds: ['lege', 'oug', 'og'], source: 'budget_year', by: 'null' },
+  // v1.10: ordonanța respinsă de legea din status_by.
+  respins: { kinds: ['oug', 'og'], source: 'law', by: 'law' },
 };
 
 /**
@@ -25,7 +28,8 @@ export const V16 = {
  *  - o valoare necunoscută în acts.status sau acts.text_policy;
  *  - o stare v1.6 care nu respectă rândul ei din tabel (tipul actului, status_source, status_by, iar expirat datat
  *    31 decembrie al unui an dinaintea celui din data_date);
- *  - o stare v1.6 pe un act cu propria abrogare totală confirmată (abrogarea câștigă, §3.3);
+ *  - o stare v1.6 pe un act cu propria abrogare totală confirmată (abrogarea câștigă, §3.3); la respins, abrogarea poate fi
+ *    chiar legea care a respins ordonanța, pe care portalul o trece și așa;
  *  - o lege de aprobare care poartă direct starea „abrogat” (status_source 'ordinance') fără o ordonanță abrogată în
  *    spate (status_by lipsă, inexistent sau cu altă stare).
  * Restul (o abrogare a ordonanței confirmată, nu contestată) îl aplică paginile, fail-closed.
@@ -52,6 +56,7 @@ export function statusProblems(db, limit = 5) {
     else if (rule.by !== 'null' && r.status_by != null && r.by_id == null) push(`${at}: status_by = ${r.status_by} nu există`);
     else if (rule.by === 'ordinance' && !(r.status_source === 'decree' ? APPROVED_DECREE : APPROVED_ORDINANCE).includes(r.by_kind))
       push(`${at}: status_by trebuie să fie ${r.status_source === 'decree' ? 'un decret sau decret-lege' : 'o OUG sau OG'} (am ${r.by_kind ?? 'NULL'})`);
+    else if (rule.by === 'law' && r.by_kind !== 'lege') push(`${at}: status_by trebuie să fie o lege (am ${r.by_kind ?? 'NULL'})`);
     else if (r.status === 'expirat') {
       const m = /^(\d{4})-12-31$/.exec(r.status_from || '');
       if (!m) push(`${at}: status_from = ${r.status_from ?? 'NULL'}, aștept 31 decembrie (AAAA-12-31)`);
@@ -63,7 +68,8 @@ export function statusProblems(db, limit = 5) {
   if (hasConfidence && out.length < limit) {
     const repealed = db
       .prepare(`SELECT a.id, a.slug, a.status FROM acts a WHERE a.status IN (${list(Object.keys(V16))}) AND EXISTS (SELECT 1 FROM relations r
-        WHERE r.to_id = a.id AND r.effect = 'abroga' AND r.scope = 'total' AND r.confidence = 'confirmed') LIMIT ?`)
+        WHERE r.to_id = a.id AND r.effect = 'abroga' AND r.scope = 'total' AND r.confidence = 'confirmed'
+        AND NOT (a.status = 'respins' AND r.from_id = a.status_by)) LIMIT ?`)
       .all(limit);
     for (const r of repealed) push(`acts ${r.id} (${r.slug}): starea ${r.status}, dar actul are o abrogare totală confirmată (trebuie abrogat)`);
   }

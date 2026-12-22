@@ -18,9 +18,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { MODEL_KEYS, runModel } from './lib/ai-cli.mjs';
+import { MODEL_KEYS, runModel, silentModels } from './lib/ai-cli.mjs';
 import { billSentence, decode, domainOf, fetchPage, isoFromRo, mapLimit, matchDomain, meta, normalizeUrl, pageText, pageTitle, publishedAt, quoteFound, todayBucharest, urlKey } from './lib/web.mjs';
+import { articleDay } from './lib/alert-facts.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
+import { isPressArticle } from '../src/lib/press.ts';
 import { chamberBills, lawNumbers, numberLine } from './lib/news-bills.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -128,7 +130,8 @@ async function verify(bill, cand) {
   const sentence = quote ? null : billSentence(bill, text);
   if (!quote && !sentence) return { ok: false, reason: 'citatul nu apare în pagină, nici numărul proiectului', finalUrl: page.finalUrl };
 
-  const date = publishedAt(page.html);
+  // Fără dată pe pagină, ziua din adresă (agerpres.ro/comunicate/2026/11/27/…).
+  const date = articleDay({ publishedAt: publishedAt(page.html), url: page.finalUrl });
   const reg = registrationDate(bill);
   if (date && reg && Date.parse(date) < Date.parse(reg) - 365 * 864e5) return { ok: false, reason: `prea vechi (${date})`, finalUrl: page.finalUrl };
 
@@ -247,15 +250,17 @@ async function indexResults(bill, cands) {
 }
 
 async function checkBill(bill, cands = null) {
-  // Gemini caută încet (până la ~7 minute pe proiect), de aceea limita e generoasă.
-  const results = cands ? await indexResults(bill, cands) : await Promise.all(MODELS.map((m) => runModel(m, buildPrompt(bill), { mode: 'web'})));
+  const results = cands ? await indexResults(bill, cands) : await Promise.all(MODELS.map((m) => runModel(m, buildPrompt(bill), { mode: 'web', label: `presa ${bill.id}` })));
   const durations = Object.fromEntries(results.map((r) => [r.model, Math.round(r.durationMs / 1000)]));
 
   const models = {};
+  // Câte linkuri a dat fiecare model, pentru verificarea întregii rulări (silentModels).
+  const answers = {};
   const byUrl = new Map();
   for (const r of results) {
     const list = r.status === 'ok' && Array.isArray(r.data?.articles) ? r.data.articles : null;
     models[r.model] = r.status === 'ok' ? (list ? 'ok' : 'error: JSON fără „articles”') : `error: ${r.error}`;
+    answers[r.model] = list ? { found: list.length } : { error: models[r.model].slice(7) };
     // Limita e pentru căutarea pe web; din index vin cel mult INDEX_PER_BILL, iar ce am tăia aici s-ar pierde.
     for (const a of (list ?? []).slice(0, cands ? INDEX_PER_BILL : MAX_ARTICLES)) {
       const url = normalizeUrl(a?.url);
@@ -285,6 +290,10 @@ async function checkBill(bill, cands = null) {
   for (const { c, v } of checked) {
     if (!v.ok) {
       dropped.push({ url: c.url, finalUrl: v.finalUrl, foundBy: c.foundBy, reason: v.reason });
+      continue;
+    }
+    if (!isPressArticle(v.article)) {
+      dropped.push({ url: c.url, finalUrl: v.article.url, foundBy: c.foundBy, reason: 'reclamă sau pagină cu mai multe articole' });
       continue;
     }
     const kind = v.allowed ? 'articles' : 'pending';
@@ -329,7 +338,7 @@ async function checkBill(bill, cands = null) {
       fate.set(key, !v ? { retry: true, why: 'n-a ajuns la verificare' } : v.ok || FINAL_REASON.test(v.reason) ? { retry: false } : { retry: true, why: v.reason });
     }
   }
-  return { out, dropped, candidates: byUrl.size, durations, fate };
+  return { out, dropped, candidates: byUrl.size, durations, fate, answers };
 }
 
 // ---------- main ----------
@@ -370,8 +379,6 @@ async function main() {
       return;
     }
     fromIndex = new Map();
-    // O rulare completă a citit potrivirile tuturor proiectelor: data ei e „Verificat la” pe site și pentru cele fără noutăți.
-    if (!TARGET && !CAMERA_ONLY && !DRY) fs.writeFileSync(path.join(DATA, 'news-index-run.json'), `${JSON.stringify({ lastRun: now })}\n`);
     for (const b of targets) {
       // Cele rămase de la rulările trecute revin și după ce au ieșit din fereastra de zile a indexului.
       const waiting = [...seen].filter(([k, v]) => !v.done && v.cand && k.startsWith(`${b.slug}|`)).map(([, v]) => v.cand);
@@ -393,7 +400,13 @@ async function main() {
       return;
     }
   }
+  // O rulare completă a citit potrivirile tuturor proiectelor: data ei e „Verificat la” pe site și pentru cele fără noutăți.
+  // Se scrie la sfârșit și doar dacă modelul a răspuns: altfel pagina ar spune „verificat azi” fără să fi citit nimic.
+  const markRun = () => {
+    if (INDEX && !TARGET && !CAMERA_ONLY && !DRY) writeFileAtomic(path.join(DATA, 'news-index-run.json'), `${JSON.stringify({ lastRun: now })}\n`);
+  };
   if (!targets.length) {
+    markRun();
     console.log('Niciun proiect de verificat.');
     return;
   }
@@ -408,7 +421,7 @@ async function main() {
   const summary = [];
   await mapLimit(targets, CONCURRENCY, async (bill) => {
     const t = Date.now();
-    const { out, dropped, candidates, durations, fate } = await checkBill(bill, fromIndex?.get(bill.slug) ?? null);
+    const { out, dropped, candidates, durations, fate, answers } = await checkBill(bill, fromIndex?.get(bill.slug) ?? null);
     const again = [];
     for (const m of fromIndex?.get(bill.slug) ?? []) {
       const key = `${bill.slug}|${urlKey(m.url)}`;
@@ -435,7 +448,7 @@ async function main() {
     );
     for (const d of dropped) console.log(`      ✗ ${d.url} [${d.foundBy.join(',')}] ${d.reason}`);
     for (const line of again) console.log(line);
-    summary.push({ slug: bill.slug, billId: bill.id, models: out.models, durations, articles: out.articles.length, pending: out.pending.length, dropped });
+    summary.push({ slug: bill.slug, billId: bill.id, models: out.models, answers, durations, articles: out.articles.length, pending: out.pending.length, dropped });
   });
 
   fs.mkdirSync(path.dirname(LAST_RUN), { recursive: true });
@@ -443,8 +456,12 @@ async function main() {
   writeFileAtomic(INDEX ? LAST_RUN.replace('.json', '-index.json') : LAST_RUN, JSON.stringify({ ranAt: new Date().toISOString(), models: readers, durationMs: Date.now() - start, bills: summary }, null, 2));
   console.log(`✅ Gata în ${Math.round((Date.now() - start) / 1000)}s. Detalii: .cache/news-last-run.json`);
 
-  // Eșec doar dacă niciun model n-a mers pentru niciun proiect.
+  // Eșec dacă niciun model n-a mers pentru niciun proiect sau, la căutarea pe web, dacă unul n-a adus nimic toată rularea.
   if (summary.every((s) => readers.every((m) => s.models[m] !== 'ok'))) process.exit(1);
+  markRun();
+  const silent = INDEX ? [] : silentModels(summary.map((s) => s.answers));
+  for (const s of silent) console.log(`⚠️ presa de pe web, ${s.model}: ${s.why}`);
+  if (silent.some((s) => !s.quota)) process.exitCode = 1;
 }
 
 main().catch((err) => {

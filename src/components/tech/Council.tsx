@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { FileText } from 'lucide-react';
 import type { EnrichedBill } from '@/lib/types';
 import { MODELS } from '@/lib/site';
@@ -45,7 +45,7 @@ export default function Council({ bill }: { bill: EnrichedBill }) {
               {c.plainTitle}
             </Link>
           </p>
-          <p className="mt-1 text-sm text-muted">Forma inițiatorului și expunerea de motive, ca text, plus fișa de pe senat.ro.</p>
+          <p className="mt-1 text-sm text-muted">Forma inițiatorului, expunerea de motive, articolele în vigoare pe care le modifică și fișa de pe senat.ro.</p>
         </div>
       </div>
 

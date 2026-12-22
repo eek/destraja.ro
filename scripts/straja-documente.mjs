@@ -30,7 +30,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { writeFileAtomic } from './lib/atomic.mjs';
+import { readJsonWhole, writeFileAtomic } from './lib/atomic.mjs';
 import {
   chamberInDebate,
   chamberSources,
@@ -49,6 +49,9 @@ import {
   urlsToTry,
   verdict,
 } from './lib/documente.mjs';
+import { guardArgs } from './lib/args.mjs';
+
+guardArgs(import.meta.url, ['--arhiva', '--verifica', '--fara-r2', '--fara-nas', '--esantion=', '--minute=', '--cdep-max=']);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PDF_DIR = path.join(ROOT, 'data', 'pdfs');
@@ -98,7 +101,7 @@ const readJson = (file, def) => {
 function loadProjects() {
   const sources = new Map();
   const debate = new Map();
-  const raw = readJson(path.join(ROOT, 'data', 'senat-bills.json'), []);
+  const raw = readJsonWhole(path.join(ROOT, 'data', 'senat-bills.json'), []);
   for (const b of Array.isArray(raw) ? raw : raw.bills) {
     sources.set(b.slug, senateSources(b));
     debate.set(b.slug, senateInDebate(b.stage));
@@ -285,7 +288,7 @@ async function archive() {
   const { sourceOf } = loadProjects();
   const scanned = scanPdfs();
   const { added, localChanges } = mergeScan(map, scanned, sourceOf, today);
-  const changes = readJson(CHANGES, []);
+  const changes = readJsonWhole(CHANGES, []);
   // Un fișier rescris pe disc cu alt conținut (descărcat din nou după ce fusese scos): îl păstrăm ca versiune.
   for (const { row, scanned: f } of localChanges) {
     const buf = fs.readFileSync(path.join(PDF_DIR, f.path));
@@ -369,7 +372,7 @@ async function reextract(row) {
 async function verify() {
   const { fetchCdepFile, CdepBlocked } = await import('./lib/cdep.mjs');
   const map = readManifest(MANIFEST);
-  const changes = readJson(CHANGES, []);
+  const changes = readJsonWhole(CHANGES, []);
   const { inDebate } = loadProjects();
   const cdepMax = opt('cdep-max', 30);
   const deadline = Date.now() + opt('minute', 40) * 60_000;

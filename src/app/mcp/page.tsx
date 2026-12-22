@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { Container, btnSecondary, linkCls, panel } from '@/components/ui';
 import CopyLine from '@/components/mcp/CopyLine';
@@ -260,7 +260,7 @@ export default function McpPage() {
             <h3 className="mt-6 text-base font-semibold text-ink">Legile și celelalte acte</h3>
             <ul className="mt-2 list-disc space-y-2 pl-5 text-[15px] leading-7 text-body marker:text-muted">
               <li>
-                Circa 258.000 de acte publicate în Monitorul Oficial: legi, ordonanțe, hotărâri ale Guvernului, coduri, decrete (și cele de dinainte de
+                Aproape 250.000 de acte publicate în Monitorul Oficial: legi, ordonanțe, hotărâri ale Guvernului, coduri, decrete (și cele de dinainte de
                 1990), decizii ale Curții Constituționale, ordine. Textele și formele consolidate vin de la Portalul Legislativ al Ministerului
                 Justiției.
               </li>
@@ -285,8 +285,8 @@ export default function McpPage() {
                 fiecare zi lucrătoare.
               </li>
               <li>
-                Rezumatul și scorul de risc vin de la trei modele AI (Gemini, Claude și ChatGPT). Pot greși și nu sunt consultanță juridică; fiecare
-                răspuns are legătura la textul oficial.
+                Rezumatul și scorul de risc vin de la modelele AI care au citit proiectul: Gemini, Claude și ChatGPT sau, la multe proiecte mai vechi
+                de la Cameră, deocamdată doar ChatGPT. Pot greși și nu sunt consultanță juridică; fiecare răspuns are legătura la textul oficial.
               </li>
               <li>
                 Termenele spun pentru cine sunt: consultarea publică e separată de pașii Parlamentului. Un termen lipsă înseamnă că nu-l știm, nu că e

@@ -4,6 +4,8 @@
 # fac o dată, de mână, pe VM; tokenul lui claude stă în ~/.config/destraja/claude-oauth-token.
 #   bash scripts/vm/install-ai-vm.sh
 set -euo pipefail
+# Fără opțiuni: orice altceva (și --help) arată doar comentariul de sus.
+[ $# -eq 0 ] || { grep '^#' "$0"; exit 2; }
 cd "$(dirname "$0")/../.."
 JUMP=$(cat .cache/agenda-vm)
 COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata -czf - scripts/vm/ai-run.mjs .agents/agents |

@@ -1,5 +1,4 @@
-// Cifrele despre Camera Deputaților pentru ediția specială a alertelor (straja-digest --anunt=camera) și pentru imaginea
-// de share (straja-share): aceleași numere în ambele.
+// Cifrele despre Camera Deputaților pentru ediția specială a alertelor (straja-digest --anunt=camera).
 import fs from 'node:fs';
 import path from 'node:path';
 import { AT_CHAMBER, readCdepIndex } from './cdep-index.mjs';

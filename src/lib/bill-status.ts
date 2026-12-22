@@ -57,6 +57,8 @@ export interface BillStatus {
   note: string | null;
   /** A primit un raport de comisie (pentru traseu: „raport depus”). */
   hasReport: boolean;
+  /** Întors la Parlament: de cine și când („la cererea Președintelui, pe 14 decembrie 2026”), cât scrie fișa. */
+  returned: string | null;
   /** Stadiul de pe fișă, fără titlul votat lipit la coadă. */
   sheetStage: string;
 }
@@ -205,6 +207,7 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
   let supplementary = false;
   let resent: 'suplimentar' | 'nou' | 'plen' = 'suplimentar';
   let reexamBy: 'presedinte' | 'ccr' | null = null;
+  let returned: string | null = null;
   // După o reexaminare cerută de Președinte sau după o decizie a Curții care respinge obiecțiile, Președintele are 10
   // zile de la primire, nu 20, și nu mai poate cere încă o reexaminare (art. 77 alin. 3 din Constituție).
   let tenDays = false;
@@ -311,11 +314,8 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
       if (reexamBy === 'presedinte') tenDays = true;
       adoptedBy.clear();
       agenda = [];
-      set(
-        'reexaminare',
-        `Întoarsă ${loc(c)} ${reexamBy === 'presedinte' ? 'la cererea Președintelui' : reexamBy === 'ccr' ? 'după decizia Curții Constituționale' : 'pentru reexaminare'}, pe ${ro(date)}.`,
-        c,
-      );
+      returned = `${reexamBy === 'presedinte' ? 'la cererea Președintelui' : reexamBy === 'ccr' ? 'după decizia Curții Constituționale' : 'pentru reexaminare'}, pe ${ro(date)}`;
+      set('reexaminare', `Întoarsă ${loc(c)} ${returned}.`, c);
     } else if (/promulgat[a]? prin decret/.test(p)) {
       const nr = p.match(/decret(?:ul)? nr\.?\s*([\d/]+)/)?.[1];
       set('promulgat', `Promulgată${nr ? ` prin Decretul nr. ${nr}` : ''}, pe ${ro(date)}.`);
@@ -470,7 +470,8 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
       next = 'Președintele are 10 zile de la primirea deciziei să promulge legea.';
       break;
     case 'reexaminare':
-      stage = 'altele';
+      // Trimisă înapoi, legea o reia întâi prima cameră: „În reexaminare la Senat” (PL-x 488/2026) nu mai e la Cameră.
+      stage = atSenate ? 'senat' : 'altele';
       title = `În reexaminare ${loc(at)}`;
       next =
         reexamBy === 'ccr'
@@ -521,6 +522,7 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
     overdue,
     note,
     hasReport,
+    returned,
     sheetStage,
   };
 }

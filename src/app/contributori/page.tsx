@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ExternalLink } from 'lucide-react';
 import { Container, panel } from '@/components/ui';
 import { CONTRIBUTIONS } from '@/lib/contributors';

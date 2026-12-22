@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { countWord } from '@/lib/format';
 import { OCR_ENGINE, type TechFacts } from '@/lib/tech';
+import { ANALYSIS_LIMITS } from '@/lib/tech-limits';
 
 // Lanțul de dimineață (scripts/straja-daily.mjs) desenat ca o linie de metrou: un cerc numerotat pentru fiecare
 // pas, trei linii paralele unde citesc cele trei modele, o capsulă unde se întâlnesc, un pătrat cu bifă unde
@@ -14,18 +15,18 @@ function steps(f: TechFacts): Step[] {
   return [
     {
       n: 1,
-      name: 'Senatul',
+      name: 'Sursele',
       text: (
         <>
-          Proiectele noi și PDF-urile lor, citite cu {OCR_ENGINE.name}, cu titluri și tabele; {OCR_ENGINE.check} verifică fiecare pagină și o preia
-          unde lipsește text. {f.documents > 0 && fact(`${countWord(f.documents, 'document citit', 'documente citite')}, ${f.ocr} cu OCR.`)}
+          Proiectele noi de la Senat și de la Cameră, ordonanțele de urgență și proiectele ministerelor. PDF-urile scanate le citește {OCR_ENGINE.name}, cu
+          titluri și tabele; {OCR_ENGINE.check} verifică fiecare pagină și o preia unde lipsește text. {f.documents > 0 && fact(`La Senat, ${countWord(f.documents, 'document citit', 'documente citite')}, ${f.ocr} cu OCR.`)}
         </>
       ),
     },
     {
       n: 2,
       name: 'Analiza',
-      text: 'Gemini, Claude și ChatGPT citesc separat fiecare proiect nou și fiecare formă nouă a unui proiect. Apoi ce spun instituțiile și ce e bine și ce strică, cu citate verificate.',
+      text: `Gemini, Claude și ChatGPT citesc separat proiectele noi, cu legea în vigoare alături; la Cameră, cel mult ${ANALYSIS_LIMITS.chamberPerDay} pe zi. Apoi ce spun instituțiile și ce e bine și ce strică, cu citate verificate.`,
     },
     {
       n: 3,
@@ -33,8 +34,8 @@ function steps(f: TechFacts): Step[] {
       web: true,
       text: (
         <>
-          Indexul nostru de știri citește peste 100 de publicații la 30 de minute, iar ChatGPT spune care articole sunt chiar despre proiect; lunea, cele
-          trei modele caută și pe web. Rămân doar linkurile care trec de cod. {f.articles > 0 && fact(`${countWord(f.articles, 'articol', 'articole')}.`)}
+          Indexul nostru de știri citește {f.feeds.count} de feed-uri de la {countWord(f.feeds.outlets, 'publicație', 'publicații')}, iar ChatGPT spune care
+          articole sunt chiar despre proiect; lunea, cele trei modele caută și pe web, pentru proiectele în consultare la Senat. Rămân doar linkurile care trec de cod. {f.articles > 0 && fact(`${countWord(f.articles, 'articol', 'articole')}.`)}
         </>
       ),
     },
@@ -44,8 +45,8 @@ function steps(f: TechFacts): Step[] {
       web: true,
       text: <>Scrisori, petiții și puncte de vedere, verificate pe documentul original. {f.positions > 0 && fact(`${countWord(f.positions, 'poziție', 'poziții')}.`)}</>,
     },
-    { n: 5, name: 'Parlamentarii', text: 'Contactele oficiale de pe cdep.ro și senat.ro, cu o cerere pe secundă.' },
-    { n: 6, name: 'Rapoartele', text: 'Greșelile semnalate de cititori, reverificate de cele trei modele față de textul oficial.' },
+    { n: 5, name: 'Parlamentarii', text: 'Contactele oficiale de pe cdep.ro și senat.ro, câteva fișe pe zi: la cdep.ro cerem cel mult o pagină pe minut.' },
+    { n: 6, name: 'Rapoartele', text: 'Greșelile semnalate de cititori, comparate de cele trei modele cu textul oficial. Nu așteaptă dimineața: ne uităm la fiecare 10 minute.' },
     { n: 7, name: 'Memoriile', text: 'Documentul .docx al proiectelor noi sau corectate. Numele tău îl completezi în browser.' },
     { n: 8, name: 'Publicarea', text: 'Fără date valide nu publicăm. Apoi site-ul static, construit și urcat pe Cloudflare.' },
     { n: 9, name: 'Alertele', text: 'Ediția zilei pe e-mail, doar după o publicare reușită și doar cu ce e nou.' },
@@ -133,7 +134,7 @@ const H_ROUTES: Pt[][] = [
 function WideMap({ facts }: { facts: TechFacts }) {
   // Stațiile 5–7 stau strânse (pregătiri), apoi verificarea și publicarea, cu ramurile lor.
   const below: { n: number; x: number; name: string; note?: string }[] = [
-    { n: 1, x: 100, name: 'Senatul', note: countWord(facts.bills, 'proiect', 'proiecte') },
+    { n: 1, x: 92, name: 'Sursele', note: 'Parlament, Guvern' },
     { n: 3, x: 580, name: 'Presa', note: facts.articles > 0 ? countWord(facts.articles, 'articol', 'articole') : undefined },
     { n: 4, x: 680, name: 'Organizațiile', note: facts.positions > 0 ? countWord(facts.positions, 'poziție', 'poziții') : undefined },
     { n: 5, x: 786, name: 'Parlamentari' },
@@ -202,7 +203,7 @@ function WideMap({ facts }: { facts: TechFacts }) {
         Consens
       </text>
       <text x={436} y={278} textAnchor="middle" className={NOTE}>
-        media celor trei
+        media scorurilor
       </text>
 
       <path d={`M488,${Y - 5} L488,${Y - 22}`} className="stroke-brand" strokeWidth={5} strokeLinecap="round" />
@@ -267,7 +268,7 @@ const V_ROUTES: Pt[][] = [
 
 function TallMap({ facts }: { facts: TechFacts }) {
   const stops: { n: number; y: number; name: string; note?: string }[] = [
-    { n: 1, y: 92, name: 'Senatul', note: countWord(facts.bills, 'proiect', 'proiecte') },
+    { n: 1, y: 92, name: 'Sursele', note: 'Parlament, Guvern' },
     { n: 2, y: 150, name: 'Analiza', note: 'trei lecturi separate' },
     { n: 3, y: 548, name: 'Presa', note: facts.articles > 0 ? countWord(facts.articles, 'articol', 'articole') : undefined },
     { n: 4, y: 614, name: 'Organizațiile', note: facts.positions > 0 ? countWord(facts.positions, 'poziție', 'poziții') : undefined },
@@ -339,7 +340,7 @@ function TallMap({ facts }: { facts: TechFacts }) {
         Consens
       </text>
       <text x={154} y={454} className={NOTE}>
-        media celor trei
+        media scorurilor
       </text>
 
       <path d={`M${X + 5},486 L${X + 22},486`} className="stroke-brand" strokeWidth={5} strokeLinecap="round" />

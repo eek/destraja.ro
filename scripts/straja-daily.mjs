@@ -6,11 +6,13 @@
 //    adormit; Mac-ul citește singur doar când lista VM-ului nu e de azi, lib/senat-vm.mjs), cu PDF-urile noi și textul
 //    lor: scanările citite cu MinerU și verificate pagină cu pagină cu Tesseract (straja-sync, scripts/lib/pdf-text.mjs); documentele noi ale proiectelor ieșite din consultare
 //    se citesc într-un pas separat, cu bugetul lui (straja-sync --texte); apoi textul în vigoare al articolelor modificate, de pe
-//    legislatie.just.ro, pentru proiectele noi sau schimbate și pentru legile cu textul schimbat (straja-baseline)
+//    legislatie.just.ro, pentru proiectele noi sau schimbate și pentru legile cu textul schimbat (straja-baseline). Portalul
+//    care nu răspunde se încearcă iar înaintea analizelor Camerei și înaintea publicării, iar analizele făcute între timp
+//    fără lege se refac primele (lib/redo.mjs)
 //    Apoi prospețimea (scripts/check-fresh.mjs, lib/fresh.mjs): câte rezultate derivate sunt făcute din altă analiză,
 //    alt text, altă lege în vigoare sau altă versiune a instrucțiunilor (rândul „Prospețime” din jurnal); pașii care le
-//    fac își iau coada de acolo, cele mai riscante întâi, în bugetul lor zilnic: analizele învechite (--stale, 3, doar cu
-//    toate trei modelele), formele și comparațiile (--versions --refresh, 3), amendamentele (10), „ce e bine și ce
+//    fac își iau coada de acolo, cele mai riscante întâi, în bugetul lor zilnic: analizele învechite (--stale, 3 cu tot cu
+//    cele refăcute pentru că le lipsea legea, doar cu toate trei modelele), formele și comparațiile (--versions --refresh, 3), amendamentele (10), „ce e bine și ce
 //    strică” (30), memoriile .docx (toate). Se verifică din nou înainte de build; site-ul arată ce a rămas învechit cu nota
 //    „din analiza anterioară, se actualizează”.
 // 2. analiza celor trei modele pentru proiectele noi (straja-council <slug>), apoi motivele avizelor negative CES (straja-ces);
@@ -27,19 +29,24 @@
 //    conflicte legislative + Akoma Ntoso + Lean 4 (straja-trimiteri-daily → .cache/trimiteri + data/trimiteri.json),
 //    apoi rapoartele cititorilor din D1 (straja-reports)
 // 7. memoriile .docx pentru proiectele noi sau corectate (straja-docx <slug>…)
-// 8. Monitorul Oficial: publicarea legilor proiectelor noastre și cifrele de pe /monitorul-oficial, din setul de date
-//    ~/work/monitorul-oficial (straja-mo, fără rețea; fără setul de date pasul lipsește); apoi copiile documentelor
-//    (straja-documente: sursele verificate săptămânal, câte o cincime pe zi, apoi arhiva în R2 și pe NAS), verificări,
-//    migrațiile D1, build și publicare pe Cloudflare
+// 8. copiile documentelor (straja-documente: sursele verificate săptămânal, câte o cincime pe zi, apoi arhiva în R2 și pe
+//    NAS); exportul bibliotecii de acte (acte-links) și, din el, publicarea legilor proiectelor noastre și cifrele de pe
+//    /monitorul-oficial (straja-mo); verificările, migrațiile D1, build și publicare pe Cloudflare
 // 9. ediția zilnică a alertelor pe e-mail, doar după o publicare reușită și doar dacă lista Senatului a fost citită
 //    azi (straja-digest --send); o ediție rămasă neterminată dintr-o zi trecută pleacă întâi, iar cea de azi așteaptă
 //    până pleacă aceea toată
 // 10. commit cu datele zilei (doar data, public/docs și public/email, și doar de pe main), apoi push pe GitHub, după ce
 //    preia ce s-a aprobat între timp prin PR. Commit-urile și legătura cu GitHub trec prin 1Password: când e blocat
 //    apare o notificare și mai încercăm de trei ori, la zece minute. Ce rămâne necomis îl comite rularea următoare,
-//    înaintea datelor ei, cu ziua lui (.cache/commit-pending)
+//    înaintea datelor ei, cu ziua lui (.cache/commit-pending). Cu cheia ~/.ssh/destraja_github (doar a rulării, doar
+//    pentru depozitul ăsta) legătura cu GitHub nu mai trece prin 1Password
 //
-// Un pas care eșuează nu oprește restul, cu excepția verificărilor: fără date valide nu publicăm.
+// Un pas care eșuează nu oprește restul. Nici datele stricate nu opresc publicarea (lib/publish-gate.mjs, la pornire și
+// înainte de build): un fișier sau un rând care nu se poate folosi ia varianta lui publicată ultima oară, iar unul care n-a
+// fost publicat niciodată lipsește azi; e-mailul spune care și de ce. Dacă build-ul cade totuși pe pagina unui proiect,
+// fișierele lui se întorc la ce era publicat și build-ul se reia. Codul neterminat, în schimb, oprește publicarea: altă
+// ramură decât main sau fișiere necomise.
+// Un pas cu coadă care n-a făcut nimic apare cu ⚠ și la „Ce n-a mers”, nu cu ✓ (stepQueue în lib/run-facts.mjs).
 // Limita de timp a unui pas îl oprește cu tot ce a pornit el (modele, MinerU, ssh), nu doar procesul lui.
 // Limita se numără pe timpul treaz al Mac-ului (scripts/lib/awake-clock.mjs): cu capacul închis pasul așteaptă, nu e oprit
 // la trezire. Cât rulează, caffeinate oprește somnul din inactivitate.
@@ -57,8 +64,7 @@
 // Pauză: cât există .cache/publish-paused, rularea adună datele (pașii 1–7), dar nu aplică migrațiile, nu publică, nu
 // trimite e-mailuri și nu face commit sau push. Scoți fișierul când vrei să publici din nou.
 // Ediție specială: un nume în .cache/digest-anunt (de exemplu „camera”) face din ediția zilei anunțul acela
-// (straja-digest --anunt=…). Imaginile lui se fac înainte de build, ca să fie pe site când pleacă e-mailul; fișierul
-// se șterge după ce anunțul a plecat.
+// (straja-digest --anunt=…); fișierul se șterge după ce anunțul a plecat.
 // Agendele: ordinile de zi ale Senatului le citește VM-ul destraja din 2 în 2 ore (scripts/straja-agenda.mjs); le aducem
 // în data/agenda/senat înainte de build. Gazda prin care ajungem la VM („utilizator@nas”) stă în .cache/agenda-vm, care
 // nu intră în git; fără fișier pasul lipsește, iar dacă VM-ul nu răspunde rămân cele de ieri. Ordinile de zi ale
@@ -83,10 +89,15 @@ import path from 'node:path';
 import dns from 'node:dns/promises';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { guardArgs } from './lib/args.mjs';
 import { awakeClock, formatSleep } from './lib/awake-clock.mjs';
+import { failedPageSlug, repairData, restoreSlug, unfinishedCode } from './lib/publish-gate.mjs';
+import { analysesWithoutLaw } from './lib/redo.mjs';
 import { runStep, signalAll, tree } from './lib/step-runner.mjs';
 import { sourceLine } from './lib/senat-vm.mjs';
-import { GIT_ISSUE, handTodo, missingAnalysisIssue, reportsTodo, runRecorder, sourceTodos, staleLine } from './lib/run-facts.mjs';
+import { GIT_ISSUE, billLabel, handTodo, idleIssue, missingAnalysisIssue, repairIssues, reportsTodo, runRecorder, sourceTodos, staleLine, stepQueue } from './lib/run-facts.mjs';
+
+guardArgs(import.meta.url, ['--no-deploy', '--test-alert', '--skip-news', '--skip-positions', '--skip-mps', '--skip-pairwise', '--skip-oug-backfill', '--skip-trimiteri']);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -119,10 +130,10 @@ function pruneOgCache() {
 }
 // Comparația pe perechi (scripts/straja-pairwise.mjs) rulează doar cât există .cache/pairwise-on; fără fișier pasul lipsește.
 const PAIRWISE_ON = path.join(ROOT, '.cache', 'pairwise-on');
-// Setul de date despre Monitorul Oficial (indexul Portalului Legislativ), citit de scripts/straja-mo.mjs.
-const MO_SAMPLES = path.join(process.env.MO_DIR || path.join(process.env.HOME ?? '', 'work', 'monitorul-oficial'), 'samples');
 // Jobul de la 10 minute care verifică rapoartele cititorilor (scripts/straja-reports-job.mjs); așteptăm să termine.
 const REPORTS_LOCK = path.join(ROOT, 'ops', 'reports.lock');
+// Pus de același job când un raport e decis și încă nepublicat: rezultatul nu pleacă pe e-mail până nu e pe pagină.
+const REPORTS_UNPUBLISHED = path.join(ROOT, '.cache', 'rapoarte-nepublicate');
 // Ediția de e-mail oprită pe drum (straja-digest.mjs): ziua ei și ce cuprindea.
 const DIGEST_PENDING = path.join(DATA, 'digests', 'pending.json');
 // Ce intră în commit-ul zilei, și ziua datelor rămase necomise la o rulare trecută.
@@ -133,6 +144,11 @@ const COMMIT_PATHS = ["data", "public/docs", "public/email", "lean/StrajaLegi/St
 const COMMIT_PENDING = path.join(ROOT, '.cache', 'commit-pending');
 const COMMIT_TRIES = 4;
 const COMMIT_WAIT_MS = 10 * 60_000;
+// Cheia de publicare a depozitului (deploy key pe GitHub, fără parolă, ca destraja_vm și destraja_archive): cu ea, pull și
+// push nu mai așteaptă 1Password. Fără fișier, legătura trece prin 1Password, ca înainte.
+const GITHUB_KEY = path.join(process.env.HOME ?? '', '.ssh', 'destraja_github');
+// Altă comandă git ține indexul (10 decembrie 2026: datele au rămas necomise fără nicio reîncercare).
+const INDEX_LOCKED = /index\.lock/;
 // 1Password blocat sau fără răspuns: semnarea commit-ului și cheia pentru GitHub trec amândouă prin agentul lui.
 const AUTH_FAILED = /1Password|agent refused|communication with agent|signing failed|failed to sign|Permission denied \(publickey\)|failed to write commit object/i;
 const NET_DOWN = /ENOTFOUND|EAI_AGAIN|ENETUNREACH|ENETDOWN/;
@@ -142,6 +158,11 @@ const HAND_STATE = '.cache/trimiteri/verify-bill-findings-state.json';
 // Un salt al ceasului mai mare de atât între două bătăi de 15 secunde e somnul Mac-ului (ca în lib/awake-clock.mjs).
 const SLEEP_GAP_MS = 90_000;
 const args = new Set(process.argv.slice(2));
+// Câte analize se refac într-o zi: întâi cele făcute fără legea în vigoare, apoi cele învechite.
+const REDO_PER_DAY = 3;
+// Din ieșirea unui pas se citesc rezumatele lui (rânduri JSON). Cu 2.000 de caractere, cel al documentelor se tăia de la vreo
+// 20 de documente schimbate, iar rularea nu mai spunea nimic despre ele.
+const TAIL_CHARS = 200_000;
 const day = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' });
 const monday = new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Europe/Bucharest' }) === 'Mon';
 
@@ -159,6 +180,20 @@ const clock = (ms) => new Date(ms).toLocaleTimeString('ro-RO', { timeZone: 'Euro
 // Faptele rulării pentru e-mailul de supraveghere (lib/run-facts.mjs, worker/watch.ts): pașii, somnul, ce e de făcut și
 // ce n-a mers, adunate pe drum.
 const rec = runRecorder();
+const summary = [];
+// Ce n-a mers: intră și în rezumat, și în e-mailul trimis de site la sfârșit (worker/watch.ts). `more`: { why, next }
+// pentru e-mail (de ce și ce urmează) sau `issues`, când un rând din rezumat înseamnă mai multe rânduri acolo.
+const problems = [];
+const fail = (text, { issues, ...more } = {}) => {
+  summary.push(text);
+  problems.push(text);
+  for (const issue of issues ?? [{ title: text, ...more }]) rec.issue(issue);
+};
+// Un rând din rezumat; în e-mail ajunge mărunt, la „Restul” (null: doar în rezumat, e-mailul îl arată altfel).
+const note = (text, minor = text) => {
+  summary.push(text);
+  if (minor) rec.minor(minor);
+};
 
 // Pasul în lucru, ca un semnal primit de rulare să-l oprească și pe el.
 let running = null;
@@ -184,7 +219,8 @@ const AI_SCRIPTS = new Set([
   'scripts/trimiteri/verify-conflicts.mjs',
 ]);
 
-async function step(name, cmd, argv, { timeoutMs = AI_SCRIPTS.has(argv[0]) ? 0 : 3_600_000 } = {}) {
+// `waiting`: câte așteptau în coada pasului, când doar rularea știe (stepQueue). `env`: variabile în plus.
+async function step(name, cmd, argv, { timeoutMs = AI_SCRIPTS.has(argv[0]) ? 0 : 3_600_000, waiting, env } = {}) {
   await announceStart();
   log(`▶ ${name}: ${cmd} ${argv.join(' ')}`);
   const record = rec.stepStart(name);
@@ -195,25 +231,30 @@ async function step(name, cmd, argv, { timeoutMs = AI_SCRIPTS.has(argv[0]) ? 0 :
   // timpul treaz (lib/step-runner.mjs): somnul Mac-ului lungește pasul, dar nu-l mai oprește.
   const res = await runStep(cmd, argv, {
     cwd: ROOT,
+    env: { ...process.env, ...env },
     timeoutMs,
     onSpawn: (child) => (running = child),
     onOutput: (c) => {
       out.write(c);
-      tail = (tail + c).slice(-2000);
+      tail = (tail + c).slice(-TAIL_CHARS);
     },
   });
   running = null;
   if (res.error) {
     out.write(`${res.error.message}\n`);
-    tail = (tail + `${res.error.message}\n`).slice(-2000);
+    tail += `${res.error.message}\n`;
   }
   out.end();
   const ok = res.code === 0 && !res.timedOut;
   const why = res.timedOut ? `, oprit la limita de ${Math.round(timeoutMs / 60_000)} min de lucru` : res.error ? ', n-a pornit' : `, cod ${res.code}`;
   // Somnul se vede în jurnal: un pas lung pentru că Mac-ul a dormit nu e un pas lent.
   const slept = res.sleptSeconds >= 60 ? `; Mac-ul a dormit ${formatSleep(res.sleptSeconds * 1000)}` : '';
-  log(`${ok ? '✓' : '✗'} ${name} (${res.seconds}s${ok ? '' : why}${slept})`);
+  const queue = stepQueue(name, tail, waiting);
+  const idle = ok && queue && queue.done === 0 && queue.left > 0;
+  log(`${idle ? '⚠' : ok ? '✓' : '✗'} ${name} (${res.seconds}s${idle ? `, nimic făcut, ${queue.left} în așteptare` : ok ? '' : why}${slept})`);
   rec.stepEnd(record, { ok, slept: res.sleptSeconds });
+  if (queue) rec.queue(name, queue);
+  if (idle) fail(idleIssue(name, queue).title, idleIssue(name, queue));
   return { ok, code: res.code, tail, timedOut: res.timedOut, seconds: res.seconds, awakeSeconds: res.awakeSeconds, sleptSeconds: res.sleptSeconds };
 }
 
@@ -371,25 +412,35 @@ const git = (...argv) => spawnSync('git', argv, { cwd: ROOT, encoding: 'utf8' })
 const dirty = () => git('status', '--porcelain', '--', ...COMMIT_PATHS) !== '';
 const rebasing = () => ['rebase-merge', 'rebase-apply'].some((dir) => fs.existsSync(path.resolve(ROOT, git('rev-parse', '--git-path', dir))));
 
+/** Un pas git; cât altă comandă ține indexul (index.lock), mai încearcă de șase ori, la zece secunde. */
+async function gitStep(name, argv, opts) {
+  for (let tries = 0; ; tries++) {
+    const r = await step(name, 'git', argv, opts);
+    if (r.ok || tries === 6 || !INDEX_LOCKED.test(r.tail)) return r;
+    await sleep(10_000);
+  }
+}
+
 /**
  * Commit doar cu datele: căile se numesc și la commit, ca altceva pregătit în index să nu plece odată cu ele.
  * Întoarce 'ok' (și când nu e nimic de comis), 'auth' (semnarea prin 1Password n-a mers) sau 'failed'.
  */
 async function commitData(label) {
   if (!dirty()) return 'ok';
-  await step('Pregătire commit', 'git', ['add', '--', ...COMMIT_PATHS]);
+  await gitStep('Pregătire commit', ['add', '--', ...COMMIT_PATHS]);
   // Nesemnat: semnătura cere 1Password deblocat, iar pe 1 decembrie commit-ul a stat de patru ori până la limită (datele au
   // rămas necomise). Commit-urile de date ale rulării sunt ale scriptului, nu ale cuiva; cele de cod rămân semnate.
-  const commit = await step('Commit', 'git', ['-c', 'commit.gpgsign=false', 'commit', '-q', '-m', `Date: actualizarea din ${label}`, '--', ...COMMIT_PATHS], { timeoutMs: 60_000 });
+  const commit = await gitStep('Commit', ['-c', 'commit.gpgsign=false', 'commit', '-q', '-m', `Date: actualizarea din ${label}`, '--', ...COMMIT_PATHS], { timeoutMs: 60_000 });
   if (commit.ok || !dirty()) return 'ok';
   return commit.timedOut || AUTH_FAILED.test(commit.tail) ? 'auth' : 'failed';
 }
 
 /** Commit, apoi ce s-a aprobat între timp pe GitHub, apoi push. Cu 1Password blocat anunță și mai încearcă. */
-async function commitAndPush(fail) {
+async function commitAndPush() {
   let committed = false;
   let pushed = false;
   let conflict = false;
+  const remote = { timeoutMs: 120_000, ...(fs.existsSync(GITHUB_KEY) && { env: { GIT_SSH_COMMAND: `ssh -i ${GITHUB_KEY} -o IdentitiesOnly=yes -o IdentityAgent=none -o BatchMode=yes` } }) };
   for (let attempt = 1; ; attempt++) {
     let auth = false;
     if (!committed) {
@@ -401,9 +452,9 @@ async function commitAndPush(fail) {
       // Întâi ce s-a aprobat între timp prin PR pe GitHub, altfel push-ul e respins.
       // --rebase=merges: fără el, commit-urile de unire ale ramurilor (de exemplu „Merge branch 'voturi'”) se refac unul
       // câte unul și dau conflicte chiar când GitHub n-are nimic nou (6 noiembrie).
-      const pull = await step('Sincronizare GitHub', 'git', ['pull', '--rebase=merges', '--autostash', '-q', 'origin', 'main'], { timeoutMs: 120_000 });
+      const pull = await step('Sincronizare GitHub', 'git', ['pull', '--rebase=merges', '--autostash', '-q', 'origin', 'main'], remote);
       if (pull.ok) {
-        const push = await step('Push GitHub', 'git', ['push', '-q', 'origin', 'main'], { timeoutMs: 120_000 });
+        const push = await step('Push GitHub', 'git', ['push', '-q', 'origin', 'main'], remote);
         pushed = push.ok;
         auth = !push.ok && (push.timedOut || AUTH_FAILED.test(push.tail));
       } else {
@@ -429,8 +480,8 @@ const sentOf = (tail) => {
 };
 const pausedUntil = (tail) => tail.match(/⏸ Trimiterea e oprită până pe (\d{4}-\d{2}-\d{2})/)?.[1];
 
-/** Ediția de e-mail a zilei; înaintea ei, cea rămasă neterminată dintr-o zi trecută. `note`: un rând în rezumat. */
-async function sendDigest(anunt, note, fail) {
+/** Ediția de e-mail a zilei; înaintea ei, cea rămasă neterminată dintr-o zi trecută. */
+async function sendDigest(anunt) {
   const left = readJson(DIGEST_PENDING);
   if (left?.day && left.day < day) {
     // Oprită pe drum de serviciul de e-mail: cei rămași o primesc acum și evidența se mută la ea. Până nu pleacă toată,
@@ -461,9 +512,15 @@ async function sendDigest(anunt, note, fail) {
 }
 
 // Coada unui pas din verificarea prospețimii (scripts/check-fresh.mjs, lib/fresh.mjs): rezultatele învechite, apoi cele
-// lipsă, cele mai riscante întâi. Goală dacă verificarea nu merge: pasul rulează atunci cum rula înainte.
-const freshQueue = (type, max) =>
-  (spawnSync('node', ['scripts/check-fresh.mjs', `--queue=${type}`, `--max=${max}`], { cwd: ROOT, encoding: 'utf8' }).stdout ?? '').split('\n').filter(Boolean);
+// lipsă, cele mai riscante întâi. Dacă verificarea nu merge, pasul n-are ce coadă să ia: o spunem, nu trecem drept „nimic
+// de făcut”.
+function freshQueue(type, max) {
+  const r = spawnSync('node', ['scripts/check-fresh.mjs', `--queue=${type}`, `--max=${max}`], { cwd: ROOT, encoding: 'utf8' });
+  if (r.status === 0) return r.stdout.split('\n').filter(Boolean);
+  log(`Coada „${type}” n-a putut fi calculată: ${(r.stderr || r.error?.message || '').trim().slice(-300)}`);
+  fail(`coada „${type}” din verificarea prospețimii n-a putut fi calculată; pasul ei n-a rulat azi`);
+  return [];
+}
 
 /** Rândul „Prospețime” în jurnal: câte rezultate derivate sunt învechite, pe tipuri. */
 async function freshness(name) {
@@ -471,6 +528,7 @@ async function freshness(name) {
   const line = r.tail.match(/Prospețime: ([^\n]*)/)?.[1];
   if (line) log(`Prospețime: ${line}`);
   const counts = r.tail.match(/✅ prospețime: (\{.*\})/);
+  if (!counts) fail(`${name.toLowerCase()}: verificarea a eșuat, nu știm ce e învechit`);
   return counts ? JSON.parse(counts[1]) : null;
 }
 
@@ -485,18 +543,27 @@ const readJsonOr = (file, fallback = null) => {
 const analysisPath = (slug) => path.join(DATA, 'analyses', `${slug}.json`);
 const mtimes = () => Object.fromEntries(fs.readdirSync(path.join(DATA, 'analyses')).map((f) => [f, fs.statSync(path.join(DATA, 'analyses', f)).mtimeMs]));
 
-function checkData() {
-  const bills = readBills();
-  if (!Array.isArray(bills) || bills.length === 0) throw new Error('data/senat-bills.json e gol');
-  let analysed = 0;
-  for (const b of bills) {
-    if (!b.id || !b.slug || !b.consultationDeadline) throw new Error(`proiect incomplet: ${b.id ?? '?'}`);
-    if (!fs.existsSync(analysisPath(b.slug))) continue;
-    const a = JSON.parse(fs.readFileSync(analysisPath(b.slug), 'utf8'));
-    if (typeof a.consensus?.riskScore !== 'number' || !a.consensus?.plainTitle) throw new Error(`analiză invalidă: ${b.slug}`);
-    analysed++;
+/** Datele stricate, puse la loc din git (lib/publish-gate.mjs), cu un rând în e-mail pentru fiecare. */
+function repair(when) {
+  const keptIn = `.cache/date-respinse/${day}`;
+  const { checked, replaced } = repairData(ROOT, { keepIn: path.join(ROOT, keptIn) });
+  log(`Datele verificate ${when}: ${checked} fișiere, ${replaced.length} puse la loc`);
+  for (const r of replaced) log(`  ⚠️ data/${r.file} (${r.slug}): ${r.why}; ${r.day ? `folosim varianta din ${r.day}` : 'lipsește azi'}`);
+  if (replaced.length) fail(`date stricate ${when}, înlocuite cu cele publicate ultima oară: ${replaced.map((r) => r.slug).slice(0, 5).join(', ')}${replaced.length > 5 ? '…' : ''}`, { issues: repairIssues(replaced, keptIn) });
+}
+
+// Un build poate cădea și pe o înregistrare care trece de verificare. Pagina care l-a oprit spune al cui proiect e:
+// fișierele lui se întorc la ce era publicat și build-ul se reia, de cel mult două ori.
+async function build() {
+  const keptIn = `.cache/date-respinse/${day}`;
+  for (let tries = 0; ; tries++) {
+    const r = await step('Build', 'npx', ['next', 'build'], { env: { SKIP_BUILD_CHECKS: '1' } });
+    const slug = r.ok ? null : failedPageSlug(r.tail);
+    const files = slug && tries < 2 ? restoreSlug(ROOT, slug, { keepIn: path.join(ROOT, keptIn) }) : [];
+    if (!files.length) return r;
+    log(`Build-ul a căzut pe pagina ${slug}; ${files.join(', ')} se întorc la varianta publicată și build-ul se reia`);
+    fail(`${billLabel(slug)}: publicat cu datele de ieri`, { why: 'Pagina lui cu datele de azi a oprit build-ul; eroarea e în jurnal.', next: `Fișierele de azi sunt în ${keptIn}.` });
   }
-  return { bills: bills.length, analysed };
 }
 
 async function main() {
@@ -529,20 +596,6 @@ async function main() {
     }
     await sleep(30_000);
   }
-  const summary = [];
-  // Ce n-a mers: intră și în rezumat, și în e-mailul trimis de site la sfârșit (worker/watch.ts). `more`: { why, next }
-  // pentru e-mail (de ce și ce urmează) sau `issues`, când un rând din rezumat înseamnă mai multe rânduri acolo.
-  const problems = [];
-  const fail = (text, { issues, ...more } = {}) => {
-    summary.push(text);
-    problems.push(text);
-    for (const issue of issues ?? [{ title: text, ...more }]) rec.issue(issue);
-  };
-  // Un rând din rezumat; în e-mail ajunge mărunt, la „Restul” (null: doar în rezumat, e-mailul îl arată altfel).
-  const note = (text, minor = text) => {
-    summary.push(text);
-    if (minor) rec.minor(minor);
-  };
   try {
     log(`=== Actualizarea din ${day} ===`);
     if (!(await waitForNetwork())) fail('rețeaua n-a răspuns la pornire');
@@ -566,6 +619,15 @@ async function main() {
       }
     }
 
+    // Codul neterminat ar opri publicarea peste câteva ore: o spunem de acum, cât mai e timp de comis.
+    const unfinished = args.has('--no-deploy') ? null : unfinishedCode(ROOT);
+    if (unfinished) {
+      log(`Publicarea de azi va fi oprită, dacă nu se schimbă nimic: ${unfinished}`);
+      notify(`Azi nu se publică: ${unfinished}`);
+    }
+
+    // Un fișier rămas stricat de ieri (un merge, o oprire bruscă) i-ar opri pe pașii care îl citesc.
+    repair('la pornire');
     const before = readBills().length;
     const analysesBefore = mtimes();
 
@@ -604,7 +666,9 @@ async function main() {
     const ougDetect = await step('Ordonanțe: cele noi', 'node', ['scripts/straja-oug.mjs', '--detect'], { timeoutMs: 900_000 });
     const ougNew = ougDetect.tail.match(/🆕 Ordonanțe noi: ([^·]+)·/)?.[1]?.trim();
     if (!ougDetect.ok) fail('ordonanțele noi n-au fost căutate (legislatie.just.ro)');
-    else if (ougNew && ougNew !== 'niciuna') note(`ordonanțe noi: ${ougNew}`);
+    else if (/⚠️\s+portal:/.test(ougDetect.tail)) fail('ordonanțele noi n-au fost căutate pe Portalul Legislativ, care n-a răspuns');
+    // Și când portalul n-a răspuns: ordonanțele se găsesc și în știrile Guvernului.
+    if (ougNew && ougNew !== 'niciuna') note(`ordonanțe noi: ${ougNew}`);
     // Legea de aprobare a fiecărei ordonanțe cât e la Senat (straja-oug --senat): căutarea Senatului după proiectele de
     // aprobare înregistrate anul acesta (două cereri) și fișele celor care s-au mișcat, cel mult 10. Înainte de build, ca
     // pagina să spună azi unde e legea; ordinile de zi le aduce VM-ul.
@@ -635,13 +699,34 @@ async function main() {
     // o lege recitită care s-a schimbat (cel mult 60 de acte pe zi, fiecare o dată pe săptămână). Un act se cere o dată
     // pe zi, cu pauza portalului; după 25 de minute nu mai începe altele, iar ce rămâne vine mâine. Analizele îl
     // folosesc din 19 noiembrie 2026 (COUNCIL_BASELINE=0 le-ar opri).
-    const baseline = await step('Textul în vigoare', 'node', ['scripts/straja-baseline.mjs', '--acts=60', '--minutes=25'], { timeoutMs: 2_100_000 });
-    const based = baseline.tail.match(/✅ baseline: (\{.*\})/);
-    if (!baseline.ok) fail('textul în vigoare (legislatie.just.ro) n-a fost actualizat');
-    else if (based) {
-      const b = JSON.parse(based[1]);
-      log(`Textul în vigoare: ${b.written} proiecte refăcute din ${b.due} de văzut, ${b.actsChanged} legi schimbate din ${b.actsRefreshed} recitite, ${b.requests} cereri`);
-    }
+    // Când portalul nu răspunde (18 și 21 decembrie 2026: HTTP 500 dimineața, pasul oprit după 11 secunde), pasul se
+    // reia înaintea analizelor Camerei și înaintea publicării, iar analizele făcute fără lege se refac.
+    let lawsRead = false;
+    const readLaws = async (name) => {
+      const baseline = await step(name, 'node', ['scripts/straja-baseline.mjs', '--acts=60', '--minutes=25'], { timeoutMs: 2_100_000 });
+      const based = baseline.tail.match(/✅ baseline: (\{.*\})/);
+      lawsRead = baseline.ok;
+      if (baseline.ok && based) {
+        const b = JSON.parse(based[1]);
+        log(`Textul în vigoare: ${b.written} proiecte refăcute din ${b.due} de văzut, ${b.actsChanged} legi schimbate din ${b.actsRefreshed} recitite, ${b.requests} cereri`);
+      }
+    };
+    let redone = 0;
+    const redoWithoutLaw = async () => {
+      for (const slug of analysesWithoutLaw(DATA).slice(0, REDO_PER_DAY - redone)) {
+        redone++;
+        const r = await step(`Analiză refăcută cu legea în vigoare: ${billLabel(slug)}`, 'node', ['scripts/straja-council.mjs', '--stale', slug]);
+        if (r.ok) continue;
+        fail(`${billLabel(slug)}: analiza n-a fost refăcută cu legea în vigoare`, { why: r.code === 3 ? 'Un model e la limita de utilizare.' : 'Pasul a eșuat; detaliile sunt în jurnal.', next: 'Se reia mâine, prima.' });
+        break;
+      }
+    };
+    const readLawsAgain = async (when) => {
+      if (lawsRead) return;
+      await readLaws(`Textul în vigoare, din nou ${when}`);
+      if (lawsRead) await redoWithoutLaw();
+    };
+    await readLaws('Textul în vigoare');
 
     // Ce e învechit față de textele și legile de azi, înaintea pașilor care fac rezultatele: fiecare își ia coada de aici.
     // Pe 24 noiembrie 2026 analizele au fost refăcute, iar „ce e bine și ce strică” și scorurile pe forme au rămas vechi.
@@ -649,6 +734,8 @@ async function main() {
     if (freshAtStart) {
       const stale = Object.entries(freshAtStart).filter(([, c]) => c.stale > 0);
       if (stale.length) note(`învechite: ${stale.map(([t, c]) => `${t} ${c.stale}`).join(', ')}`, staleLine(freshAtStart));
+      if (freshAtStart.balance?.open) note(`${freshAtStart.balance.open} proiecte în consultare fără „ce e bine și ce strică”`);
+      if (freshAtStart.analysis?.noLaw) note(`${freshAtStart.analysis.noLaw} analize fără legea pe care o modifică proiectul, deși titlul o numește`);
     }
 
     const missing = readBills().filter((b) => !fs.existsSync(analysisPath(b.slug)));
@@ -660,9 +747,14 @@ async function main() {
       const res = (b) => analysed.get(b.slug) && { tail: analysed.get(b.slug).tail, slept: analysed.get(b.slug).sleptSeconds };
       fail(`${stillMissing.length} fără analiză`, { issues: stillMissing.map((b) => missingAnalysisIssue(b.id, res(b))) });
     }
-    // Analizele al căror text sau text în vigoare s-a schimbat de la analiză (o lege modificată între timp): cel mult 3 pe
-    // zi, cele mai riscante întâi, publicate doar cu toate trei modelele; până atunci pagina spune că se actualizează.
-    const staleAnalyses = await step('Analize învechite', 'node', ['scripts/straja-council.mjs', '--stale', '--max=3']);
+    // Întâi analizele făcute fără legea în vigoare (doar când portalul merge azi), apoi cele al căror text sau text în
+    // vigoare s-a schimbat de la analiză (o lege modificată între timp), cele mai riscante întâi: cu totul cel mult
+    // REDO_PER_DAY, publicate doar cu toate trei modelele; până atunci pagina spune că se actualizează.
+    if (lawsRead) await redoWithoutLaw();
+    const staleAnalyses =
+      redone < REDO_PER_DAY
+        ? await step('Analize învechite', 'node', ['scripts/straja-council.mjs', '--stale', `--max=${REDO_PER_DAY - redone}`], { waiting: freshAtStart?.analysis?.stale })
+        : { ok: true };
     if (!staleAnalyses.ok) fail(staleAnalyses.code === 3 && !staleAnalyses.timedOut ? 'reanalizele așteaptă: un model e la limita de utilizare' : 'reanalizele analizelor învechite au eșuat');
     // Ordonanțele publicate în ultimele două săptămâni și încă neanalizate: toate, azi, înaintea recuperării celor vechi
     // (care vine după publicare). Ca la Cameră, un model la limită nu oprește analiza: pleacă cu celelalte două.
@@ -715,6 +807,7 @@ async function main() {
     // cele pe ordinea de zi, apoi cele cu raport, apoi cele mai noi. Fișele citite se scriu pe loc, deci o rulare oprită
     // nu pierde nimic; restul vine mâine.
     const cdep = await step('Camera: proiecte', 'node', ['scripts/straja-cdep.mjs', '--max=40'], { timeoutMs: 3_000_000 });
+    await readLawsAgain('înaintea analizelor Camerei');
     if (!cdep.ok) fail('lista Camerei a eșuat');
     else {
       const cdepCouncil = await step('Camera: analize', 'node', ['scripts/straja-council.mjs', '--camera', '--due', '--max=8']);
@@ -726,9 +819,7 @@ async function main() {
       if (!forms.ok) fail(forms.code === 3 && !forms.timedOut ? 'comparațiile formelor așteaptă: Claude e la limita de utilizare' : 'comparațiile formelor au eșuat');
       // Formele și comparațiile învechite (altă analiză principală, alt text, altă lege în vigoare, altă metodă): cel mult
       // 3 proiecte pe zi, cele mai riscante întâi; o formă refăcută se publică doar cu toate trei modelele.
-      // .cache/versions-refresh-paused: o refacere pe etape rulează pe altă ramură (de exemplu fresh-versions, 26–30
-      // noiembrie 2026); până se unește, pasul ar reface aceleași proiecte și ar da conflicte la unire.
-      if (freshQueue('versions', 1).length && !fs.existsSync(path.join(ROOT, '.cache', 'versions-refresh-paused'))) {
+      if (freshQueue('versions', 1).length) {
         const refresh = await step('Camera: forme învechite', 'node', ['scripts/straja-council.mjs', '--versions', '--refresh', '--max=3']);
         if (!refresh.ok) fail(refresh.code === 3 && !refresh.timedOut ? 'formele învechite așteaptă: un model e la limita de utilizare' : 'formele învechite au eșuat');
       }
@@ -747,10 +838,11 @@ async function main() {
     const ces = await step('Avize CES', 'node', ['scripts/straja-ces.mjs']);
     if (!ces.ok) fail('rezumatul avizelor CES a eșuat');
     // Ce spun instituțiile (Guvernul, comisia, Consiliul Legislativ, Consiliul Fiscal) la proiectele de pe ordinea de zi
-    // și cu raport: documentele deja citite stau în .cache/avize, deci la model ajung doar cele noi. Cererile la cdep.ro
+    // și cu raport, și la cele urmărite la Senat (--senat: avizul Consiliului Legislativ, lipsă la aproape toate până pe 22
+    // decembrie 2026): documentele deja citite stau în .cache/avize, deci la model ajung doar cele noi. Cererile la cdep.ro
     // au pauza comună. Proiectele neverificate și cele schimbate sunt luate primele; după 40 de minute nu mai începe
     // altele, iar ce rămâne e în față mâine.
-    const avize = await step('Avize', 'node', ['scripts/straja-avize.mjs', '--max=40', '--minute=40', '--yield-to=nimic']);
+    const avize = await step('Avize', 'node', ['scripts/straja-avize.mjs', '--senat', '--max=40', '--minute=40', '--yield-to=nimic']);
     if (!avize.ok) fail('avizele instituțiilor au eșuat');
     // Avizele comisiilor Camerei (rândurile „primire aviz de la:”): PDF-urile din HTML-ul fișelor citite mai sus, cel mult
     // 25 noi pe zi, în pauza comună a cdep.ro (o cerere pe minut), întâi la proiectele în dezbatere; verdictul îl citește
@@ -762,7 +854,9 @@ async function main() {
     // schemă), apoi proiectele fără listă, cele mai riscante întâi; --force, ca pasul să refacă exact coada.
     const balanceQueue = freshQueue('balance', 30);
     if (balanceQueue.length) {
-      const balance = await step('Ce e bine și ce strică', 'node', ['scripts/straja-balance.mjs', '--force', '--max=30', ...balanceQueue]);
+      const balance = await step('Ce e bine și ce strică', 'node', ['scripts/straja-balance.mjs', '--force', '--max=30', ...balanceQueue], {
+        waiting: freshAtStart?.balance && freshAtStart.balance.stale + freshAtStart.balance.missing,
+      });
       if (!balance.ok) fail('„ce e bine și ce strică” a eșuat');
     }
 
@@ -794,18 +888,6 @@ async function main() {
         const { bills, added, pending } = JSON.parse(found[1]);
         if (added) note(`${added} ${added === 1 ? 'poziție nouă' : 'poziții noi'} ale organizațiilor`);
         log(`Poziții: ${bills} proiecte verificate, ${added} poziții noi, ${pending} neverificate de văzut`);
-      }
-    }
-
-    if (!args.has('--skip-news')) {
-      // Poziția articolelor noi față de proiect, cu cele două modele locale; fără ele pasul doar anunță.
-      // Fără limită de timp: pasul salvează fiecare răspuns pe loc. Cel mult 60 de articole pe zi (cam o oră), cele mai
-      // noi întâi: pe 14 decembrie 2026 un val de 636 a ținut publicarea pe loc șase ore. Restul vine a doua zi.
-      const stance = await step('Poziția presei', 'node', ['scripts/straja-stance.mjs', '--max=60']);
-      if (!stance.ok) fail('clasificarea presei a eșuat');
-      else {
-        const left = Number(stance.tail.match(/✅ clasificare: .*"postponed":(\d+)/)?.[1] ?? 0);
-        if (left) note(`${left} articole de presă de clasificat a doua zi`);
       }
     }
 
@@ -873,7 +955,8 @@ async function main() {
 
     // Rezultatele pe e-mail pleacă după publicare, ca pagina să le arate deja.
     // Jurnalul complet de pe /noutati: câte un rând în română pentru fiecare schimbare nouă din cod (Gemini).
-    await step('Jurnalul complet', 'node', ['scripts/straja-jurnal.mjs']);
+    const journal = await step('Jurnalul complet', 'node', ['scripts/straja-jurnal.mjs']);
+    if (!journal.ok) fail('jurnalul complet de pe /noutati a rămas de ieri');
     const reports = await step('Rapoarte', 'node', ['scripts/straja-reports.mjs', '--defer-notify']);
     const triaged = reports.tail.match(/✅ (\{.*\}) · în așteptare: (\{.*\})/);
     if (!reports.ok) fail('rapoartele au eșuat');
@@ -917,12 +1000,6 @@ async function main() {
       if (!vmSheets.ok && vmNow.ok) fail('fișele Camerei de pe VM au rămas acolo');
     }
 
-    // După fișele Camerei, ca legile noi să-și găsească numărul de Monitor în aceeași zi.
-    if (fs.existsSync(MO_SAMPLES)) {
-      const mo = await step('Monitorul Oficial', 'node', ['scripts/straja-mo.mjs'], { timeoutMs: 600_000 });
-      if (!mo.ok) fail('cifrele din Monitorul Oficial au rămas de ieri');
-    }
-
     // Copiile documentelor parlamentare (scripts/straja-documente.mjs), după toți pașii care descarcă PDF-uri și după cei ai
     // Camerei, ca cererile la cdep.ro să nu se calce cu ale lor. Întâi sursele: o cincime pe zi din documentele proiectelor
     // în dezbatere (fiecare o dată pe săptămână), cel mult 30 de cereri la cdep.ro; un document schimbat își păstrează
@@ -945,6 +1022,10 @@ async function main() {
       fail(`arhiva documentelor: ${why}`);
     }
 
+    // A treia și ultima încercare de azi la legea în vigoare, cu analizele care o așteptau.
+    await readLawsAgain('înaintea publicării');
+    if (!lawsRead) fail('textul în vigoare (legislatie.just.ro) n-a fost actualizat, după trei încercări', { next: 'Se reia mâine; analizele făcute azi fără legea în vigoare se refac primele.' });
+
     // Ce rămâne învechit la publicare: site-ul le arată cu nota „din analiza anterioară, se actualizează” (src/lib/fresh.ts).
     await freshness('Prospețime la publicare');
 
@@ -952,9 +1033,20 @@ async function main() {
     // Nu oprește nimic: la o eroare rămâne fișierul de ieri.
     const links = await step('Legăturile spre acte', 'node', ['scripts/acte-links.mjs'], { timeoutMs: 600_000 });
     if (!links.ok) log('Legăturile spre acte: pasul a eșuat; rămâne fișierul de ieri');
+    // Din exportul bibliotecii, adus chiar acum de pasul dinainte: publicarea legilor în care s-au transformat proiectele
+    // noastre și cifrele de pe /monitorul-oficial. Codul 1 și când biblioteca are Monitorul mai vechi de 3 zile lucrătoare.
+    const mo = await step('Monitorul Oficial', 'node', ['scripts/straja-mo.mjs'], { timeoutMs: 600_000 });
+    if (!mo.ok) fail('cifrele din Monitorul Oficial sunt în urmă', { why: mo.tail.match(/⚠️ mo: (.*)/)?.[1] ?? 'Pasul a eșuat; detaliile sunt în jurnal.', next: 'Se reiau mâine, din exportul bibliotecii de acte.' });
 
-    const counts = checkData();
-    log(`Date verificate: ${counts.analysed}/${counts.bills} proiecte cu analiză`);
+    // Tot din export, fără cereri: ce proiecte ale ministerelor au apărut în Monitor (pagina nu mai cere propuneri la ele) și
+    // starea ordonanțelor (respinse, abrogate), ca pagina de azi să o spună, nu cea de mâine.
+    const drafts = await step('Ministere: proiectele publicate', 'node', ['scripts/straja-guvern.mjs', '--publicate'], { timeoutMs: 600_000 });
+    if (!drafts.ok) fail('proiectele ministerelor apărute în Monitor n-au fost căutate');
+    const ougList = await step('Ordonanțe: lista din bibliotecă', 'node', ['scripts/straja-oug.mjs', '--catalog'], { timeoutMs: 600_000 });
+    const ougState = await step('Ordonanțe: starea din bibliotecă', 'node', ['scripts/straja-oug.mjs', '--status', '--max=0'], { timeoutMs: 600_000 });
+    if (!ougList.ok || !ougState.ok) fail('lista sau starea ordonanțelor a rămas de ieri');
+
+    repair('înainte de build');
 
     const paused = fs.existsSync(PUBLISH_PAUSE);
     if (paused) {
@@ -962,38 +1054,37 @@ async function main() {
       summary.push('publicare oprită');
       rec.paused();
     } else if (!args.has('--no-deploy')) {
+      const stopped = unfinishedCode(ROOT);
       const anunt = fs.existsSync(ANUNT_FILE) ? fs.readFileSync(ANUNT_FILE, 'utf8').trim() : '';
-      if (anunt) await step('Imaginile anunțului', 'node', ['scripts/straja-digest.mjs', `--anunt=${anunt}`, '--images']);
-      const migrate = await step('Migrații D1', 'npx', ['wrangler', 'd1', 'migrations', 'apply', 'lastraja', '--remote']);
+      const migrate = stopped ? { ok: false } : await step('Migrații D1', 'npx', ['wrangler', 'd1', 'migrations', 'apply', 'lastraja', '--remote']);
       fs.writeFileSync(BUILD_LOCK, String(process.pid));
-      let build, deploy;
+      let built, deploy;
       try {
         pruneOgCache();
-        // Tipurile se verifică la commit; rularea zilnică nu schimbă codul (next.config.mjs).
-        process.env.SKIP_BUILD_CHECKS = '1';
-        build = migrate.ok ? await step('Build', 'npx', ['next', 'build']) : { ok: false };
-        delete process.env.SKIP_BUILD_CHECKS;
+        // Tipurile se verifică la commit; rularea zilnică nu schimbă codul (SKIP_BUILD_CHECKS, next.config.mjs).
+        built = migrate.ok ? await build() : { ok: false };
         // Canonical, sitemap, linkuri moarte (scripts/check-seo.mjs): doar semnalează, nu oprește publicarea.
-        if (build.ok && !(await step('Verificare SEO', 'node', ['scripts/check-seo.mjs'], { timeoutMs: 300_000 })).ok) fail('verificarea SEO a găsit erori (node scripts/check-seo.mjs)');
-        deploy = build.ok ? await step('Publicare', 'npx', ['wrangler', 'deploy']) : { ok: false };
+        if (built.ok && !(await step('Verificare SEO', 'node', ['scripts/check-seo.mjs'], { timeoutMs: 300_000 })).ok) fail('verificarea SEO a găsit erori (node scripts/check-seo.mjs)');
+        deploy = built.ok ? await step('Publicare', 'npx', ['wrangler', 'deploy']) : { ok: false };
       } finally {
-        delete process.env.SKIP_BUILD_CHECKS;
         fs.rmSync(BUILD_LOCK, { force: true });
       }
       rec.published(deploy.ok);
-      if (deploy.ok) summary.push('publicat');
-      else {
-        const why = !migrate.ok ? 'Migrațiile D1 au eșuat' : !build.ok ? 'Build-ul a eșuat' : 'Publicarea pe Cloudflare (wrangler deploy) a eșuat';
-        fail('NEPUBLICAT', { why: `${why}; detaliile sunt în jurnal.`, next: 'Site-ul rămâne cu datele de ieri, fără e-mailuri azi; rularea de mâine publică din nou.' });
+      if (deploy.ok) {
+        summary.push('publicat');
+        fs.rmSync(REPORTS_UNPUBLISHED, { force: true });
+      } else {
+        const why = !migrate.ok ? 'Migrațiile D1 au eșuat' : !built.ok ? 'Build-ul a eșuat' : 'Publicarea pe Cloudflare (wrangler deploy) a eșuat';
+        fail('NEPUBLICAT', { why: stopped ? `Site-ul nu se publică cu lucru neterminat: ${stopped}.` : `${why}; detaliile sunt în jurnal.`, next: 'Site-ul rămâne cu datele de ieri, fără e-mailuri azi; rularea de mâine publică din nou.' });
       }
       // Paginile actelor (destraja.ro/acte, serverul de pe VM-ul NAS-ului): lista contestată din rapoartele cititorilor
       // și versiunea serverului din build-ul de azi, doar dacă s-a schimbat ceva. Pornit de .cache/acte-release (opțiunile
       // lui release.mjs, de exemplu „--reports”); fără fișier pasul lipsește. Un eșec lasă versiunea de ieri pe VM.
-      if (build.ok && fs.existsSync(ACTE_RELEASE)) {
+      if (built.ok && fs.existsSync(ACTE_RELEASE)) {
         const contested = await step('Acte: rapoarte contestate', 'node', ['scripts/acte-contested.mjs'], { timeoutMs: 300_000 });
         if (!contested.ok) fail('acte: lista contestată n-a fost reînnoită (rămâne cea de ieri)');
         const opts = fs.readFileSync(ACTE_RELEASE, 'utf8').split(/\s+/).filter((o) => /^--[a-z-]+$/.test(o));
-        const release = await step('Acte: versiunea serverului', 'node', ['acte-server/tools/release.mjs', '--if-changed', ...opts], { timeoutMs: 1_200_000 });
+        const release = await step('Acte: versiunea serverului', 'node', ['acte-server/tools/release.mjs', '--publish', '--if-changed', ...opts], { timeoutMs: 1_200_000 });
         if (!release.ok) fail('acte: versiunea nouă a serverului n-a trecut (rămâne cea veche)');
       }
       // Linkurile din e-mail duc la paginile abia publicate; fără publicare nu trimitem nimic.
@@ -1002,25 +1093,35 @@ async function main() {
         if (!results.ok) fail('rezultatele rapoartelor n-au plecat');
         // Fără lista Senatului de azi ediția ar pleca cu datele de ieri (10 noiembrie: rețeaua a lipsit la pornire și
         // pasul de e-mail a rulat oricum). Evidența nu se mută, deci noutățile pleacă la rularea următoare.
-        if (sync.ok) await sendDigest(anunt, note, fail);
+        if (sync.ok) await sendDigest(anunt);
         else fail('alertele n-au plecat: lista Senatului n-a fost citită azi');
       }
     }
 
-    // Ordonanțele vechi, de la cea mai nouă spre cea mai veche, după publicare, ca să nu întârzie site-ul: întâi lista
-    // anilor încă necitiți (un an pe zi, câte o cerere pe lună la portal, până ajunge la 1990), starea din biblioteca
-    // actelor (doar când s-a schimbat generația ei), apoi textul și nota pentru următoarele BACKFILL_PER_DAY
+    // Ordonanțele vechi, de la cea mai nouă spre cea mai veche, după publicare, ca să nu întârzie site-ul: întâi legile în
+    // care s-au încorporat (câte o cerere la biblioteca noastră, cel mult 600), apoi textul și nota pentru următoarele BACKFILL_PER_DAY
     // (scripts/lib/oug.mjs) și analiza lor. Ce se termină azi apare mâine. La limita unui model recuperarea se oprește
     // (cod 3), ca să nu consume cota celorlalte pe analize cu un model lipsă; analizele noi de mâine dimineață au loc.
     if (!args.has('--skip-oug-backfill')) {
-      const ougCatalog = await step('Ordonanțe: anii vechi', 'node', ['scripts/straja-oug.mjs', '--catalog'], { timeoutMs: 900_000 });
-      if (!ougCatalog.ok) fail('lista ordonanțelor din anii vechi n-a venit');
-      const ougStatus = await step('Ordonanțe: starea din biblioteca actelor', 'node', ['scripts/straja-oug.mjs', '--status', '--max=600'], { timeoutMs: 1_200_000 });
-      if (!ougStatus.ok) fail('starea ordonanțelor a rămas de ieri');
+      const ougStatus = await step('Ordonanțe: legile în care s-au încorporat', 'node', ['scripts/straja-oug.mjs', '--status', '--max=600'], { timeoutMs: 1_200_000 });
+      if (!ougStatus.ok) fail('starea ordonanțelor încorporate a rămas de ieri');
       const ougTexts = await step('Ordonanțe: textele de recuperat', 'node', ['scripts/straja-oug.mjs', '--texts'], { timeoutMs: 900_000 });
       if (!ougTexts.ok) fail('textele ordonanțelor de recuperat n-au venit');
       const ougBackfill = await step('Ordonanțe: recuperare', 'node', ['scripts/straja-council.mjs', '--oug', '--backfill']);
       if (!ougBackfill.ok) fail(ougBackfill.code === 3 && !ougBackfill.timedOut ? 'recuperarea ordonanțelor așteaptă: un model e la limita de utilizare' : 'recuperarea ordonanțelor a eșuat');
+    }
+
+    if (!args.has('--skip-news')) {
+      // Poziția articolelor noi față de proiect, cu cele două modele locale; fără ele pasul doar anunță.
+      // După publicare: între 16 și 21 decembrie 2026 a ținut site-ul pe loc între 46 de minute și 2 ore și 47. Poziția
+      // articolelor de azi apare mâine; articolele apar oricum. Fără limită de timp: pasul salvează fiecare răspuns pe loc. Cel mult 60 de articole pe zi (cam o oră), cele mai
+      // noi întâi: pe 14 decembrie 2026 un val de 636 a ținut publicarea pe loc șase ore. Restul vine a doua zi.
+      const stance = await step('Poziția presei', 'node', ['scripts/straja-stance.mjs', '--max=60']);
+      if (!stance.ok) fail('clasificarea presei a eșuat');
+      else {
+        const left = Number(stance.tail.match(/✅ clasificare: .*"postponed":(\d+)/)?.[1] ?? 0);
+        if (left) note(`${left} articole de presă de clasificat a doua zi`);
+      }
     }
 
     // Căutarea pe web cu cele trei modele, lunea, după publicare: ține cât îi trebuie fără să întârzie site-ul, iar ce
@@ -1034,7 +1135,7 @@ async function main() {
     if (!paused) {
       // Datele zilei merg doar pe main: de pe altă ramură, pull-ul ar muta-o peste main și push-ul n-ar duce nimic.
       const branch = git('rev-parse', '--abbrev-ref', 'HEAD');
-      if (branch === 'main') await commitAndPush(fail);
+      if (branch === 'main') await commitAndPush();
       else if (dirty()) {
         if (!fs.existsSync(COMMIT_PENDING)) fs.writeFileSync(COMMIT_PENDING, day);
         fail(`datele au rămas necomise: depozitul e pe ramura „${branch}”, nu pe main`);

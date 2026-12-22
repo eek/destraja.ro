@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowRight, Clock, ExternalLink, MessageSquare, Newspaper, Users, X } from 'lucide-react';
 import type { BillLite } from '@/lib/types';
 import { MODELS } from '@/lib/site';
@@ -16,10 +16,10 @@ import BalanceBlock from './BalanceBlock';
 const AGREE_TONE = { strong: 'text-muted', partial: 'text-muted', split: 'text-ink' } as const;
 
 // Îndemnul la obiecție apare doar la proiectele cu risc ridicat; la celelalte cerem doar părerea.
-export function ctaLabel(bill: BillLite, short = false) {
-  if (bill.daysRemaining < 0) return short ? 'Vezi analiza' : 'Citește analiza';
-  if (bill.analysis.consensus.riskLevel === 'red') return short ? 'Vezi și obiectează' : 'Obiectează în 60 de secunde';
-  return short ? 'Vezi și spune-ți părerea' : 'Vezi detalii și spune-ți părerea';
+export function ctaLabel(bill: BillLite) {
+  if (bill.daysRemaining < 0) return 'Citește analiza';
+  if (bill.analysis.consensus.riskLevel === 'red') return 'Vezi detalii și obiectează';
+  return 'Vezi detalii și spune-ți părerea';
 }
 
 export default function BillCard({ bill, onParty }: { bill: BillLite; onParty?: (party: string) => void }) {

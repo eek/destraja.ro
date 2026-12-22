@@ -62,11 +62,30 @@ export const WEEKDAYS = [
   ['Du', 'duminică'],
 ] as const;
 
+/**
+ * Ce intră în pagina /agenda: ședințele din prima săptămână a lunii de acum încoace. Cele dinainte, câteva zeci pe lună,
+ * sunt în /agenda/trecut.json și le cere calendarul doar când cineva deschide o lună sau o zi trecută.
+ */
+export function recentDays(data: CalendarData): CalendarData {
+  const from = mondayOf(`${data.builtFor.slice(0, 7)}-01`);
+  const recent = Object.entries(data.days).filter(([zi]) => zi >= from);
+  const used = [...new Set(recent.flatMap(([, list]) => list.flatMap((s) => s.items.map((it) => it.b))))];
+  const at = new Map(used.map((b, i) => [b, i]));
+  return {
+    ...data,
+    from,
+    bills: used.map((b) => data.bills[b]),
+    days: Object.fromEntries(recent.map(([zi, list]) => [zi, list.map((s) => ({ ...s, items: s.items.map((it) => ({ ...it, b: at.get(it.b)! })) }))])),
+  };
+}
+
 /** Ce știm despre o cameră într-o zi: citită (cu sau fără proiecte), încă nepublicată sau dinainte să citim. */
 export type Coverage = 'read' | 'pending' | 'none';
 
 export interface DaySummary {
   zi: string;
+  /** Are proiecte urmărite, dar ședințele ei încă se încarcă (recentDays). */
+  loading: boolean;
   bills: number;
   by: Record<AgendaChamber, { bills: number; plen: number; com: number; coverage: Coverage }>;
   red: number;
@@ -80,15 +99,13 @@ export interface CalIndex {
   start: Record<AgendaChamber, string | null>;
   first: string | null;
   last: string | null;
-  /** Zilele cu proiecte urmărite, în ordine. */
-  daysWith: string[];
 }
 
 export function indexCalendar(data: CalendarData): CalIndex {
   const readSets = { senat: new Set(data.read.senat), camera: new Set(data.read.camera) };
   const start = { senat: data.read.senat[0] ?? null, camera: data.read.camera[0] ?? null };
-  const all = [...data.read.senat, ...data.read.camera, ...Object.keys(data.days)].sort();
-  return { data, readSets, start, first: all[0] ?? null, last: all.at(-1) ?? null, daysWith: Object.keys(data.days).sort() };
+  const all = [...data.read.senat, ...data.read.camera, ...data.daysWith].sort();
+  return { data, readSets, start, first: all[0] ?? null, last: all.at(-1) ?? null };
 }
 
 /**
@@ -125,7 +142,8 @@ export function summarize(ix: CalIndex, zi: string): DaySummary {
     }
     by[c] = { bills: bills.size, plen: plen.size, com: com.size, coverage: coverage(ix, c, zi) };
   }
-  return { zi, bills: all.size, by, red: red.size, sessions: sessions.length, appearances };
+  const loading = ix.data.from !== null && zi < ix.data.from && ix.data.daysWith.includes(zi);
+  return { zi, loading, bills: all.size, by, red: red.size, sessions: sessions.length, appearances };
 }
 
 const projects = (n: number) => countWord(n, 'proiect urmărit', 'proiecte urmărite');
@@ -133,6 +151,7 @@ const projects = (n: number) => countWord(n, 'proiect urmărit', 'proiecte urmă
 /** Eticheta completă a unei zile din grilă, pentru cititoarele de ecran. */
 export function dayAriaLabel(s: DaySummary, today: string) {
   const parts = [longDay(s.zi) + (s.zi === today ? ', azi' : '')];
+  if (s.loading) return `${parts[0]}. Ședințele se încarcă.`;
   if (CHAMBERS.every((c) => s.by[c].coverage === 'none')) return `${parts[0]}. Nu avem date pentru această zi.`;
   if (!s.bills && CHAMBERS.every((c) => s.by[c].coverage !== 'read')) return `${parts[0]}. Ordinea de zi nu e încă publicată sau citită.`;
   if (!s.bills) return `${parts[0]}. Niciun proiect urmărit pe ordinea de zi.`;

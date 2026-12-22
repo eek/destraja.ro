@@ -1,5 +1,4 @@
 export const SITE_URL = 'https://destraja.ro';
-export const SITE_NAME = 'destrajă.ro';
 export const SENAT_URL = 'https://www.senat.ro/LegiProiect.aspx';
 
 // Analizele și datele se pot prelua cu sursa (CC BY 4.0); /presa#citare explică cum ne citezi.
@@ -8,24 +7,27 @@ export const ATTRIBUTION = `Sursa: destrajă.ro, ${CONTENT_LICENSE.name}`;
 // Repo-ul cu codul (AGPL-3.0). Rămâne null cât timp repo-ul e privat, ca linkul „Cod sursă” să nu ducă la 404.
 export const SOURCE_URL: string | null = 'https://github.com/eek/destraja.ro';
 
-// Proiectul pus în față pe prima pagină cât timp consultarea lui e deschisă.
+// Proiectul dat ca exemplu pe /metodologie (src/lib/tech.ts).
 export const FEATURED_ID = 'B563/2026';
 
+// Modelele cu care rulează analizele acum (scripts/lib/ai-cli.mjs); scripts/lib/site.test.mjs verifică să fie aceleași.
+// Toate primesc aceeași cerere: niciunul nu are o specialitate.
 export const MODELS = [
-  { key: 'agy', name: 'Gemini', fullName: 'Gemini 4 Hydrogen', vendor: 'Google DeepMind', role: 'Tehnică legislativă, sancțiuni și impact cetățenesc' },
-  { key: 'claude', name: 'Claude', fullName: 'Claude Opus 5.5', vendor: 'Anthropic', role: 'Constituționalitate și drept UE' },
-  { key: 'codex', name: 'ChatGPT', fullName: 'ChatGPT (GPT-6.1 Sol)', vendor: 'OpenAI', role: 'Impact economic, IT/AI, IMM și fiscalitate' },
+  { key: 'agy', name: 'Gemini', fullName: 'Gemini 4 Neon', vendor: 'Google DeepMind' },
+  { key: 'claude', name: 'Claude', fullName: 'Claude Opus 5.5', vendor: 'Anthropic' },
+  { key: 'codex', name: 'ChatGPT', fullName: 'ChatGPT (GPT-6.1 Sol)', vendor: 'OpenAI' },
 ] as const;
 
 export type ModelKey = (typeof MODELS)[number]['key'];
 
 /**
- * Numele modelului care a făcut o analiză. Gemini a trecut de la Argon la Hydrogen pe 13 noiembrie 2026; analizele de
- * dinainte nu au modelId, deci rămân ale lui Argon.
+ * Numele modelului care a făcut o analiză. Gemini a fost Argon până pe 13 noiembrie 2026 (analizele de atunci nu au
+ * modelId), apoi Hydrogen, iar din 19 noiembrie e Neon.
  */
 export function modelFullName(key: ModelKey | string, modelId?: string): string {
   if (key !== 'agy') return MODELS.find((m) => m.key === key)?.fullName ?? key;
-  return modelId && !/hydrogen/.test(modelId) ? `Gemini 4 ${modelId.replace(/^gemini-4-|-(low|medium|high|xhigh)$/g, '').replace(/^./, (c) => c.toUpperCase())}` : modelId ? 'Gemini 4 Hydrogen' : 'Gemini 4 Argon';
+  const version = (modelId ?? 'gemini-4-argon').replace(/^gemini-4-|-(low|medium|high|xhigh)$/g, '');
+  return `Gemini 4 ${version.charAt(0).toUpperCase()}${version.slice(1)}`;
 }
 
 export const PARTY_NAMES: Record<string, string> = {
@@ -63,7 +65,7 @@ export function partyFullName(party: string) {
 // Necompletate până le confirmă operatorul; pagina afișează vizibil „de completat”.
 export const OPERATOR_NAME: string | null = 'Radu-Sebastian Amarie (persoană fizică)';
 export const CONTACT_EMAIL: string | null = 'contact@destraja.ro';
-export const POLICY_UPDATED = '25 noiembrie 2026';
+export const POLICY_UPDATED = '22 decembrie 2026';
 // Cât păstrează Google Analytics datele la nivel de vizitator. Trebuie să fie la fel ca în
 // Google Analytics > Admin > Data retention (implicit 2 luni); rapoartele agregate rămân.
 export const ANALYTICS_RETENTION = '2 luni';

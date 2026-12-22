@@ -1,21 +1,28 @@
-import Link from 'next/link';
-import { ArrowRight, CalendarClock, Clock, ExternalLink, Landmark, Megaphone } from 'lucide-react';
+import Link from '@/components/site/Link';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, CalendarClock, Clock, ExternalLink, Landmark, Megaphone } from 'lucide-react';
 import type { CdepListItem } from '@/lib/cdep';
 import { dayDiff, shortCommittee, stageLabel } from '@/lib/cdep-text';
 import { countWord, fmt } from '@/lib/format';
 import { RISK } from '@/lib/risk';
 import { trackAttrs } from '@/lib/analytics';
+import { modelsNote } from '@/lib/models-answered';
 import { btnPrimary, btnSecondary } from '@/components/ui';
 import BalanceBlock from '@/components/bills/BalanceBlock';
 import { CardStrip, RiskChipFace, ScoreMovePill, cardCls, cardLedeCls, cardTitleCls, riskChipCls } from '@/components/bills/card-parts';
 import RiskInfo from '@/components/bills/RiskInfo';
-import { TextChange } from './CameraShowcase';
 import { longDate } from './CameraOverview';
 
-/** Unde se citește proiectul pe site: la Senat, dacă a trecut prin consultare, altfel pe pagina lui de la Cameră. */
-function pageOf(p: CdepListItem, withPage: Set<string>) {
-  if (p.senat) return `/legi/${p.senat}`;
-  return withPage.has(p.slug) ? `/camera/${p.slug}` : null;
+/** „Mai riscant după Senat”, cu săgeată: direcția se citește și fără culoare. */
+function TextChange({ p }: { p: CdepListItem }) {
+  if (!p.textChange) return null;
+  const worse = p.textChange.direction === 'mai_riscant';
+  const Icon = worse ? ArrowUpRight : ArrowDownRight;
+  return (
+    <span className={`inline-flex items-center gap-1 font-semibold ${worse ? 'text-risk-red-text' : 'text-risk-green-text'}`}>
+      <Icon className="h-4 w-4" aria-hidden />
+      {worse ? 'Mai riscant' : 'Mai puțin riscant'} după {p.textChange.after === 'senat' ? 'Senat' : 'Cameră'}
+    </span>
+  );
 }
 
 const left = (d: number) => (d === 0 ? 'ultima zi azi' : d === 1 ? 'ultima zi mâine' : `mai ai ${countWord(d, 'zi', 'zile')}`);
@@ -23,13 +30,14 @@ const left = (d: number) => (d === 0 ? 'ultima zi azi' : d === 1 ? 'ultima zi m�
 // Cardul unui proiect de la Cameră: la fel ca cel de la Senat. Când Camera e prima sesizată și consultarea publică e
 // deschisă, termenul și butonul sunt ale consultării; altfel, ale amendamentelor. Un proiect înregistrat înainte de
 // `year` (anul listei) are și anul înregistrării: e încă în dezbatere, deși numărul lui pare vechi.
-export default function CameraCard({ p, today, year, withPage }: { p: CdepListItem; today: string; year: number; withPage: Set<string> }) {
-  const href = pageOf(p, withPage);
+export default function CameraCard({ p, today, year }: { p: CdepListItem; today: string; year: number }) {
+  const href = p.page;
   const days = p.termenAmendamente ? dayDiff(p.termenAmendamente, today) : null;
   const consultDays = p.consultare ? dayDiff(p.consultare.termen, today) : null;
   const consulting = consultDays !== null && consultDays >= 0;
   const canAmend = days !== null && days >= 0;
   const level = p.risk?.level ?? null;
+  const note = p.risk && modelsNote(p.risk.models);
   const primary = (consulting || canAmend) && level === 'red';
   const title = p.risk?.plainTitle ?? p.titlu;
   const cta = consulting ? 'Trimite o propunere' : canAmend ? 'Propune un amendament' : 'Citește analiza';
@@ -61,12 +69,13 @@ export default function CameraCard({ p, today, year, withPage }: { p: CdepListIt
                 <RiskChipFace level={p.risk.level} score={p.risk.score} />
               </Link>
               <RiskInfo />
+              {note && <span className="mr-1 text-xs font-semibold text-muted">{note}</span>}
               {p.risk.move && <ScoreMovePill move={p.risk.move} now={p.risk.score} />}
             </span>
           ) : (
-            <span className="inline-flex min-h-8 items-center rounded-full bg-sunken px-2.5 text-xs font-semibold text-muted">Fără analiză încă</span>
+            <span className="inline-flex min-h-8 items-center rounded-full bg-sunken px-2.5 text-xs font-semibold text-muted">Fără analiză</span>
           )}
-          <span className="text-xs font-medium tabular-nums text-muted">{p.numar}</span>
+          <span className="shrink-0 whitespace-nowrap text-xs font-medium tabular-nums text-muted">{p.numar}</span>
         </div>
 
         <h3 id={`t-${p.slug}`} className={cardTitleCls}>
@@ -132,7 +141,7 @@ export default function CameraCard({ p, today, year, withPage }: { p: CdepListIt
 
           {href ? (
             <Link
-              href={p.senat ? href : consulting ? `${href}#consultare` : canAmend ? `${href}#actiune` : href}
+              href={consulting ? `${href}#consultare` : canAmend ? `${href}#actiune` : href}
               {...trackAttrs('bill_open', { bill_id: p.numar, source: 'camera_card_cta' })}
               className={`${primary ? btnPrimary : btnSecondary} mt-4 min-h-11 w-full px-4 text-sm`}
               aria-label={`${cta}: ${title}`}

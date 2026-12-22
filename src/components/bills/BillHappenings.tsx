@@ -1,7 +1,8 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ArrowDown, ExternalLink, History } from 'lucide-react';
 import { panel } from '@/components/ui';
 import { trackAttrs } from '@/lib/analytics';
+import { countWord } from '@/lib/format';
 import type { Happening, Person } from '@/lib/istoric';
 import Linked from '@/components/links/Linked';
 
@@ -121,7 +122,7 @@ export default function BillHappenings({ items, note, builtOn, billId }: { items
       {rest.length > 0 && (
         <details className="group mt-3 border-t border-line pt-3">
           <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-link underline underline-offset-4">
-            Încă {rest.length} {rest.length === 1 ? 'pas' : 'pași'}, mai vechi
+            Încă {countWord(rest.length, 'pas', 'pași')}, mai vechi
           </summary>
           <ol className="mt-2 divide-y divide-line">
             {rest.map((h, i) => (

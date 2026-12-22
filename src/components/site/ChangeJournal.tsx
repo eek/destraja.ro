@@ -1,25 +1,22 @@
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import type { JournalDay, JournalKind } from '@/lib/jurnal';
-import { formatDateRo } from '@/lib/format';
+import { countWord, formatDateRo } from '@/lib/format';
 import { SOURCE_URL } from '@/lib/site';
 import { panel } from '@/components/ui';
 
 const KIND: Record<JournalKind, string> = { site: 'pe site', date: 'date și analize', intern: 'în culise' };
 
 /**
- * „Jurnalul complet”: toate schimbările, pe zile, câte un rând, cu legătura la schimbarea din cod. Zilele se deschid
+ * „Jurnalul complet” (/noutati/jurnal): toate schimbările, pe zile, câte un rând, cu legătura la schimbarea din cod. Zilele se deschid
  * la cerere; cea mai nouă e deschisă.
  */
 export default function ChangeJournal({ days }: { days: JournalDay[] }) {
-  if (!days.length) return null;
   const total = days.reduce((n, d) => n + d.items.length, 0);
   return (
-    <section aria-labelledby="jurnal" className="mt-16 max-w-5xl scroll-mt-24" id="jurnal-complet">
-      <h2 id="jurnal" className="font-display text-[2rem] font-normal leading-tight">
-        Jurnalul complet
-      </h2>
-      <p className="mt-3 max-w-[68ch] text-[15.5px] leading-7 text-body">
-        Toate cele {total} de schimbări de la lansare, nu doar cele de mai sus: câte un rând pentru fiecare, inclusiv ce se schimbă în culise, la
+    <section className="max-w-5xl">
+      <h1 className="font-display text-[clamp(2.4rem,5vw,4rem)] font-normal leading-[1.05]">Jurnalul complet</h1>
+      <p className="mt-5 max-w-[68ch] text-[15.5px] leading-7 text-body">
+        {countWord(total, 'schimbare', 'schimbări')} de la lansare: câte un rând pentru fiecare, inclusiv ce se schimbă în culise, la
         felul în care adunăm datele și facem analizele. Rândurile sunt rezumate automat, cu Gemini, din istoricul codului
         {SOURCE_URL && (
           <>
@@ -38,7 +35,7 @@ export default function ChangeJournal({ days }: { days: JournalDay[] }) {
               <time dateTime={d.date} className="min-w-0 flex-1 text-[15px] font-semibold text-ink">
                 {formatDateRo(d.date)}
               </time>
-              <span className="text-sm tabular-nums text-muted">{d.items.length === 1 ? '1 schimbare' : `${d.items.length} schimbări`}</span>
+              <span className="text-sm tabular-nums text-muted">{countWord(d.items.length, 'schimbare', 'schimbări')}</span>
               <ChevronDown className="h-4 w-4 shrink-0 text-muted transition-transform group-open/day:rotate-180" aria-hidden />
             </summary>
             <ul className="grid gap-3 px-4 pt-1 pb-5 sm:px-5">

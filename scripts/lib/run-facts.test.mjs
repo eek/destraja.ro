@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { actLabel, billLabel, factsFromLog, handTodo, laneOf, LANES, missingAnalysisIssue, parseRunLog, runRecorder, sourceTodos, staleLine, timeline, unitLabel } from './run-facts.mjs';
+import { actLabel, billLabel, factsFromLog, handTodo, idleIssue, laneOf, LANES, missingAnalysisIssue, parseRunLog, repairIssues, runRecorder, sourceTodos, staleLine, stepQueue, timeline, unitLabel } from './run-facts.mjs';
 import { dayChart, duration, runEmail } from '../../email/run-report.mjs';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'run-log');
@@ -243,4 +243,61 @@ test('dayChart: fiecare rând al barei are lățimile adunate la 100%', () => {
   }
   // Somnul trece prin toate culoarele.
   assert.equal([...html.matchAll(/class="lt-z"/g)].length >= LANES.length * 2, true);
+});
+
+test('cozile pașilor: cât au făcut și cât a rămas, din rândurile lor de azi (jurnalele din 18 și 21 decembrie 2026)', () => {
+  const cases = [
+    ['Senat: documentele noi', '✅ texte: {"due":2,"done":2,"failed":0,"left":0}', { done: 2, left: 0 }],
+    ['Textul în vigoare', '✅ baseline: {"bills":2743,"due":19,"written":0,"unchanged":0,"actsRefreshed":0,"portalErrors":3,"stopped":"portalul nu răspunde"}', { done: 0, left: 19 }],
+    ['Poziția presei', '60 răspunsuri\n✅ clasificare: {"complete":0,"total":60,"postponed":840,"models":["glide","d3","luna"],"seconds":2769}', { done: 0, left: 900 }],
+    ['Documente: surse', '📄 {"mode":"verifica","inDebate":6941,"due":6039,"checked":468,"same":338,"unknown":130,"missing":0,"cdepRequests":30,"changed":[]}', { done: 338, left: 5701 }],
+    ['Avize comisii', '   2349 proiecte cu avize de comisie, 6300 PDF-uri: 755 citite, 5545 necitite (5283 la proiecte în dezbatere)\n   texte citite acum de pe {"text":25}; cereri: cdep.ro 25, senat.ro 0 (0 lipsă)', { done: 25, left: 5520 }],
+    ['Parlamentari', '🎉 438 potriviți, 528 nepotriviți, 15 cereri trimise (15 fișe de pe cdep.ro).\n   29 fără copie în cache rămân pe mâine (--cdep-max=15).', { done: 15, left: 29 }],
+    ['Conflicte noi verificate pe PDF', '✅ conflicte verificate: {"checked":10,"tp":8,"fp":0,"unclear":2,"errors":0,"left":75}', { done: 10, left: 75 }],
+    ['Ordonanțe: legea de aprobare la Senat', '🏛️  Senat: 4254 proiecte de aprobare · 10 fișe citite, 240 rămase pe mâine · 12 cereri', { done: 10, left: 240 }],
+    ['Ordonanțe: anii vechi', '⚠️  2011: timeout\n⏸️  portalul nu răspunde\n📚 Catalog: 1763 ordonanțe, 0 adăugate acum, 3 cereri; mai sunt 22 ani de citit', { done: 0, left: 22 }],
+    ['Ordonanțe: textele de recuperat', '⚠️  oug-89-2025: legislatie.just.ro: HTTP 502\n⚠️  oug-86-2025: legislatie.just.ro: HTTP 502', { done: 0, left: 2 }],
+    ['Ordonanțe: recuperare', '📜 Ordonanțe: 3 analizate, 1704 încă fără text', { done: 3, left: 1704 }],
+    ['Un pas nou', '📊 coadă: {"done":4,"left":7}', { done: 4, left: 7 }],
+    ['Voturi', '🗳️ Voturi: 636 proiecte', null],
+    ['Poziția presei', 'oprit înainte să spună ceva', null],
+  ];
+  for (const [name, out, want] of cases) assert.deepEqual(stepQueue(name, out), want, name);
+  assert.deepEqual(stepQueue('Analize învechite', '♻️  Gata: 3 reanalizate, 0 așteaptă toate modelele', 499), { done: 3, left: 496 });
+  assert.equal(stepQueue('Analize învechite', '♻️  Gata: 3 reanalizate', undefined), null, 'fără verificarea prospețimii nu știm coada');
+  assert.equal(idleIssue('Poziția presei', { left: 5701 }).title, 'Poziția presei: nimic făcut azi, 5.701 în așteptare');
+});
+
+test('cozile ajung în fapte: rândul „în așteptare” la sfârșit, cea mai lungă întâi, fără cele goale', () => {
+  const rec = runRecorder({ start: at('09:30') });
+  rec.queue('Senat: documentele noi', { done: 2, left: 0 });
+  rec.queue('Parlamentari', { done: 15, left: 29 });
+  rec.queue('Documente: surse', { done: 338, left: 5701 });
+  assert.deepEqual(rec.facts().minor, [], 'cât rulează, doar lista');
+  const facts = rec.facts({ end: at('16:00') });
+  assert.equal(facts.queues.length, 3);
+  assert.deepEqual(facts.minor, ['în așteptare: Documente: surse 5.701 (338 azi); Parlamentari 29 (15 azi)']);
+});
+
+test('datele puse la loc înaintea publicării: cu ce variantă s-a publicat fiecare proiect și de ce', () => {
+  const issues = repairIssues(
+    [
+      { file: 'analyses/plx-585-2026.json', slug: 'plx-585-2026', why: 'lipsește sau e greșit câmpul consensus.riskLevel', day: '2026-11-30' },
+      { file: 'senat-bills.json', slug: 'b740-2026', why: 'lipsește sau e greșit câmpul consultationDeadline', day: null },
+      { file: 'jurnal.json', slug: 'jurnal', why: 'fișierul nu se citește', day: '2026-12-21' },
+    ],
+    '.cache/date-respinse/2026-12-01',
+    2,
+  );
+  assert.equal(issues[0].title, 'PL-x 585/2026: date stricate, înlocuite cu cele din 30 noiembrie');
+  assert.match(issues[0].why, /data\/analyses\/plx-585-2026\.json.*consensus\.riskLevel/);
+  assert.equal(issues[1].title, 'B740/2026: date stricate, lipsește azi de pe site');
+  assert.match(issues[2].title, /^încă 1 /);
+  assert.equal(repairIssues([{ file: 'jurnal.json', slug: 'jurnal', why: 'x', day: '2026-12-21' }], 'x')[0].title, 'jurnal.json: date stricate, înlocuite cu cele din 21 decembrie');
+});
+
+test('parseRunLog: un pas care n-a făcut nimic are semnul lui, dar n-a eșuat', () => {
+  const log = ['[09:30:00] === Actualizarea din 2026-12-22 ===', '[09:30:01] ▶ Poziția presei: …', '[10:16:10] ⚠ Poziția presei (2769s, nimic făcut, 900 în așteptare)', '[10:16:11] === Gata: publicat ==='].join('\n');
+  const [step] = parseRunLog(log, '2026-12-22').steps;
+  assert.deepEqual([step.name, step.ok], ['Poziția presei', true]);
 });

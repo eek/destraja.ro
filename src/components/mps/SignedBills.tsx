@@ -33,7 +33,7 @@ export default function SignedBills({ rows, analysedCount, src }: { rows: Signed
         {older > 0 && <>; {older === 1 ? 'unul e dintr-un mandat de dinainte' : `${older} dintre ele sunt din mandate de dinainte`}</>}. Riscul
         apare doar la {analysed === 1 ? 'cel' : 'cele'} {analysed} pe care {analysed === 1 ? 'l-am' : 'le-am'} analizat; restul sunt marcate „fără
         analiză”. Cifrele de sus numără doar{' '}
-        {analysedCount === 1 ? 'proiectul analizat din 2026' : `cele ${countWord(analysedCount, 'proiect analizat', 'proiecte analizate')} din 2026`}.
+        {analysedCount === 1 ? 'proiectul analizat din 2026 încoace' : `cele ${countWord(analysedCount, 'proiect analizat', 'proiecte analizate')} din 2026 încoace`}.
       </p>
 
       <SignedList first={first.map(toSignedItem)} total={rows.length} years={[...years]} counts={counts} src={rest.length ? src : ''} />

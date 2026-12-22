@@ -25,7 +25,7 @@
     { "name": "SEARCH_LIMIT", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } },
     // MCP-ul public (worker/mcp.ts): 180 de mesaje pe minut de la aceeași adresă (sau prefix IPv6 /64). Claude și ChatGPT
     // cheamă serverele MCP din adrese comune ale lor, iar o conversație trimite 4–10 mesaje; citirile sunt fișiere statice
-    // sau API-ul actelor (acte.destraja.ro, ținut o oră în cache-ul Cloudflare, cu limita lui pe IP).
+    // sau API-ul actelor.
     { "name": "MCP_LIMIT", "namespace_id": "1004", "simple": { "limit": 180, "period": 60 } },
     // Căutarea după sens din MCP (cauta.destraja.ro, care are și limitele lui): 30 pe minut de la aceeași adresă; peste
     // limită, MCP-ul caută în titluri și spune asta în răspuns.
@@ -37,7 +37,9 @@
   // Originea paginilor de acte: tunelul destraja-search spre acte-server (127.0.0.1:8090 pe VM). Răspunde doar cererilor
   // cu secretul ACTE_ORIGIN_KEY în X-Acte-Key (acte-server/vm/origin-key.sh îl pune de ambele părți); altfel 404.
   "vars": { "ACTE_ORIGIN": "https://acte-origin.destraja.ro" },
-  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  // Fără jurnalul fiecărei cereri (invocation_logs): Cloudflare ar păstra 7 zile adresa cu ce s-a căutat, adresa IP și
+  // browserul, iar /confidentialitate spune că nu le păstrăm. Rămân liniile scrise de Worker (erori, cozi, alerte).
+  "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": false } },
   // Confirmările de abonare rămase la coadă când trimiterea n-a mers din motive care nu țin de adresă (worker/subscribe.ts).
   "triggers": { "crons": ["*/15 * * * *"] },
   "routes": [

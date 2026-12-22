@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { FileSearch } from 'lucide-react';
 import type { BillTrimiteriNotices } from '@/lib/trimiteri';
 import { panel } from '@/components/ui';

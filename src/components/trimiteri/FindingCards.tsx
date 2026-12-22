@@ -4,7 +4,7 @@
 // articol pomenit în frază e o legătură: la hover arată ce scria și unde a fost abrogat (TrimRef).
 
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { ExternalLink } from 'lucide-react';
 import {
   BILL_CHECK_LABEL,

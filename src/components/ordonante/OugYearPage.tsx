@@ -1,18 +1,20 @@
-import { getOugRows, getOugStates, getOugYears } from '@/lib/ordonante';
-import { countWord } from '@/lib/format';
+import { getOugCheck, getOugRows, getOugStates, getOugYears } from '@/lib/ordonante';
+import { countWord, formatDateRo } from '@/lib/format';
 import { Container } from '@/components/ui';
 import OugList, { OugSources, YearNav } from './OugList';
 
 // Pagina unui an din /ordonante: anul cel mai nou la /ordonante, ceilalți la /ordonante/an/<an>. Aceeași listă, cu anii
 // deasupra și sursele dedesubt.
 export default async function OugYearPage({ year }: { year: number | null }) {
-  const [rows, years, states] = await Promise.all([getOugRows(), getOugYears(), getOugStates()]);
+  const [rows, years, states, check] = await Promise.all([getOugRows(), getOugYears(), getOugStates(), getOugCheck()]);
   const latest = years[0]?.year ?? new Date().getFullYear();
   const current = year ?? latest;
   const list = rows.filter((r) => r.year === current);
   const analysed = list.filter((r) => r.risk).length;
   const flagged = list.filter((r) => r.unrelated.length).length;
   const isLatest = current === latest;
+  // Cât verificarea zilnică n-a reușit, pot lipsi ordonanțe noi: nu spunem „toate analizate” despre o listă nesigură.
+  const unsure = isLatest && check.failed;
 
   return (
     <>
@@ -36,10 +38,15 @@ export default async function OugYearPage({ year }: { year: number | null }) {
           {countWord(list.length, 'ordonanță de urgență', 'ordonanțe de urgență')} în {current}
           <span className="font-normal text-muted">
             {' '}
-            · {analysed === list.length && analysed > 0 ? 'toate analizate' : `${analysed === 0 ? 'niciuna analizată încă' : `${analysed} analizate`}`}
+            · {analysed === list.length && analysed > 0 && !unsure ? 'toate analizate' : `${analysed === 0 ? 'niciuna analizată încă' : `${analysed} analizate`}`}
             {flagged > 0 && ` · ${flagged} schimbă și ce nu ține de titlu`}
           </span>
         </h2>
+        {unsure && (
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-body">
+            Portalul Legislativ n-a răspuns la ultima verificare{check.until ? `: ordonanțele publicate după ${formatDateRo(check.until)} pot lipsi din listă` : ', așa că pot lipsi ordonanțe noi'}.
+          </p>
+        )}
         <OugList rows={list} labelledBy="lista" />
         <OugSources dataDate={states.dataDate} className="mt-10" />
       </Container>

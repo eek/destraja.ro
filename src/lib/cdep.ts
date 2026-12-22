@@ -8,7 +8,8 @@ import type { Amendment, BalanceSummary, BillAmendments, BillAnalysis, BillVersi
 import { isStale, staleness } from './fresh';
 import { getBalanceSummary } from './balance';
 import { getMpContacts } from './mp-contacts';
-import { slugify, todayISO } from './format';
+import { countWord, slugify, todayISO } from './format';
+import { modelsAnswered } from './models-answered';
 import { stageOf, type StageKey } from './cdep-text';
 import { resolveStatus } from './bill-status';
 
@@ -66,17 +67,19 @@ export interface CdepBill extends CdepRow {
 }
 
 /** Rândul din listă, cu ce afișăm din fișă și din analiză, pentru pagina /camera. */
-export interface CdepListItem extends CdepRow {
+export interface CdepListItem extends Omit<CdepRow, 'tip' | 'stadiu' | 'stadiuData'> {
   /** Anul înregistrării la Cameră; mai mic decât anul listei pentru proiectele din anii trecuți încă în dezbatere. */
   an: number;
   stage: StageKey;
-  cameraDecizionala: string | null;
+  /** Pagina proiectului pe site: a lui de la Cameră sau cea de la Senat; null cât timp fișa nu e citită. */
+  page: string | null;
+  /** Numărul de la Senat de pe fișă („L621/2026”), pentru căutare. */
+  senatNr: string | null;
   initiator: string | null;
   raport: string[];
   termenAmendamente: string | null;
-  termenRaport: string | null;
   /** oneLiner: rezumatul modelelor, tăiat cât încape pe un card. */
-  risk: { level: BillAnalysis['consensus']['riskLevel']; score: number; plainTitle: string; oneLiner: string; move: ListMove | null } | null;
+  risk: { level: BillAnalysis['consensus']['riskLevel']; score: number; plainTitle: string; oneLiner: string; move: ListMove | null; models: number } | null;
   /** Încotro a mers textul la ultima schimbare de fond și după ce cameră (din comparația formelor). */
   textChange: { direction: 'mai_riscant' | 'mai_putin_riscant'; after: 'senat' | 'camera' } | null;
   /** Ce e bine și ce strică în textul proiectului, pe scurt (scripts/straja-balance.mjs). */
@@ -85,12 +88,18 @@ export interface CdepListItem extends CdepRow {
   consultare: { termen: string; propuneri: number } | null;
 }
 
-/** „Guvernul” sau „12 parlamentari”: fișa Camerei scrie „Initiator: Guvern” fără nume, altfel listează parlamentarii. */
+/** „Guvernul”, „12 parlamentari” sau „22 de parlamentari”: fișa Camerei scrie „Initiator: Guvern” fără nume, altfel listează parlamentarii. */
 export function initiatorLabel(fisa: CdepSheet): string | null {
   const n = fisa.initiatori.length;
   if (!n) return fisa.timeline.length ? 'Guvernul' : null;
-  return n === 1 ? '1 parlamentar' : `${n} parlamentari`;
+  return countWord(n, 'parlamentar', 'parlamentari');
 }
+
+/** „L630/22.12.2025” (numărul de la Senat, cu data înregistrării) → „L630/2025”. */
+export const senateNumber = (s: string | null | undefined) => {
+  const m = s?.match(/^([A-Za-z]+)\s*(\d+)\/(?:\d{1,2}\.\d{1,2}\.)?(\d{4})/);
+  return m ? `${m[1].toUpperCase()}${m[2]}/${m[3]}` : null;
+};
 
 async function readJson<T>(file: string): Promise<T | null> {
   try {
@@ -146,6 +155,24 @@ export async function getBillVersions(slug: string): Promise<BillVersions | null
     main && x.key === mainKey ? { ...x, riskScore: main.consensus.riskScore, riskLevel: main.consensus.riskLevel, scores: scores(main) as BillVersion['scores'], method: main.coverage?.method ?? x.method, agyModel: main.council.agy?.status === 'ok' ? (main.council.agy.modelId ?? x.agyModel) : null } : x,
   );
   return { ...v, versions, stale: isStale(staleness(slug).versions) };
+}
+
+/** Primul an pe care îl avem întreg de la Cameră; de aici încep statisticile parlamentarilor și ale partidelor. */
+export const COUNTED_SINCE = 2026;
+
+/**
+ * Direcția ultimei schimbări de text, pentru carduri, filtre și liste; o comparație învechită nu spune nimic. null și când
+ * comparația spune una, iar scorurile celor două forme spun invers cu cel puțin 0,5 puncte (17 comparații pe 22 decembrie
+ * 2026): pagina proiectului explică nepotrivirea, dar pe un card „mai riscant” lângă un scor care a scăzut doar încurcă.
+ */
+export function listChange(v: BillVersions | null | undefined): { direction: 'mai_riscant' | 'mai_putin_riscant'; after: 'senat' | 'camera' } | null {
+  const last = v?.changes.at(-1);
+  if (!v || v.stale || !last || last.direction === 'la_fel' || last.to === 'initiator' || last.to === 'actualizata') return null;
+  const score = (key: string) => v.versions.find((x) => x.key === key)?.riskScore;
+  const before = score(last.from);
+  const after = score(last.to);
+  if (before != null && after != null && (last.direction === 'mai_riscant' ? before - after : after - before) >= 0.5) return null;
+  return { direction: last.direction, after: last.to };
 }
 
 /** Amendamentele din rapoartele comisiilor, cu autorii lor (data/cdep/amendamente, scris de straja-amendments.mjs). */
@@ -207,25 +234,23 @@ export async function getCdepList(): Promise<CdepListItem[]> {
   return Promise.all(
     index.proiecte.map(async (row) => {
       const bill = await getCdepBill(row.slug);
-      const analysis = row.senat ? null : await getCdepAnalysis(row.slug);
-      const versions = row.senat ? null : await getBillVersions(row.slug);
+      // Un proiect al Senatului ajuns la Cameră își păstrează analiza de acolo, ca pe pagina lui (/legi/<proiect>).
+      const page = row.senat ?? row.slug;
+      const [analysis, versions] = await Promise.all([getCdepAnalysis(page), getBillVersions(page)]);
       const c = analysis?.consensus;
-      // Direcția schimbării doar dintr-o comparație la zi; una din analiza anterioară nu intră pe card și în statistici.
-      const last = versions?.stale ? undefined : versions?.changes.at(-1);
+      const { tip: _tip, stadiu: _stadiu, stadiuData: _data, ...rest } = row;
       return {
-        ...row,
+        ...rest,
         an: registeredYear(row),
-        senat: row.senat ?? bill?.senat,
         stage: bill ? resolveStatus({ ...bill, stadiu: row.stadiu }, todayISO()).stage : stageOf(row.stadiu),
-        cameraDecizionala: bill?.fisa.cameraDecizionala ?? null,
+        page: row.senat ? `/legi/${row.senat}` : bill ? `/camera/${row.slug}` : null,
+        senatNr: senateNumber(bill?.fisa.numarSenat),
         initiator: bill ? initiatorLabel(bill.fisa) : null,
         raport: bill?.fisa.comisii?.raport.map((c) => c.nume) ?? [],
         termenAmendamente: bill?.fisa.comisii?.termenAmendamente ?? null,
-        termenRaport: bill?.fisa.comisii?.termenRaport ?? null,
-        risk: c ? { level: c.riskLevel, score: c.riskScore, plainTitle: c.plainTitle, oneLiner: clip(c.citizenOneLiner || c.summaryTlDr, 260), move: listMove(analysis, todayISO()) } : null,
-        textChange:
-          last && last.direction !== 'la_fel' && last.to !== 'initiator' && last.to !== 'actualizata' ? { direction: last.direction, after: last.to } : null,
-        balance: row.senat ? null : await getBalanceSummary(row.slug),
+        risk: c ? { level: c.riskLevel, score: c.riskScore, plainTitle: c.plainTitle, oneLiner: clip(c.citizenOneLiner || c.summaryTlDr, 260), move: listMove(analysis, todayISO()), models: modelsAnswered(analysis?.council) } : null,
+        textChange: listChange(versions),
+        balance: await getBalanceSummary(page),
         consultare: bill?.fisa.consultare ? { termen: bill.fisa.consultare.termen, propuneri: bill.fisa.consultare.propuneri } : null,
       };
     }),
@@ -257,23 +282,21 @@ async function loadSigned(): Promise<CdepSigned[]> {
       .filter(([, c]) => c.matched || c.endedOn)
       .map(([name, c]) => [slugify(name), c.chamber === 'senat' ? 'senator' : 'deputat']),
   );
-  // Doar proiectele anului curent, ca până acum: cele din anii trecuți (multe din legislatura 2020–2024) ar aduce în
-  // statistici foști deputați; /metodologie și /parlamentari spun „proiectele din 2026”.
-  const rows = [...index.proiecte].filter((r) => !r.senat && registeredYear(r) === index.an).sort((a, b) => b.inregistrat.localeCompare(a.inregistrat));
+  // Proiectele înregistrate de la COUNTED_SINCE încoace: cele mai vechi (multe din legislatura 2020–2024) ar aduce în
+  // statistici foști deputați. Nu „anul curent”: pe 1 ianuarie ar fi rămas 4.056 din 23.080 de semnături numărate.
+  const rows = [...index.proiecte].filter((r) => !r.senat && registeredYear(r) >= COUNTED_SINCE).sort((a, b) => b.inregistrat.localeCompare(a.inregistrat));
   const out = await Promise.all(
     rows.map(async (row): Promise<CdepSigned | null> => {
       const [bill, analysis, versions] = await Promise.all([getCdepBill(row.slug), getCdepAnalysis(row.slug), getBillVersions(row.slug)]);
       if (!bill || !analysis || !bill.fisa.initiatori.length) return null;
       const c = analysis.consensus;
-      // Direcția schimbării doar dintr-o comparație la zi; una din analiza anterioară nu intră pe card și în statistici.
-      const last = versions?.stale ? undefined : versions?.changes.at(-1);
       return {
         id: row.numar,
         slug: row.slug,
         officialTitle: row.titlu,
         stadiu: row.stadiu,
         passed: ['lege', 'promulgare'].includes(resolveStatus({ ...bill, stadiu: row.stadiu }, todayISO()).stage),
-        textChange: last && last.direction !== 'la_fel' && last.to !== 'initiator' && last.to !== 'actualizata' ? { direction: last.direction, after: last.to } : null,
+        textChange: listChange(versions),
         initiators: bill.fisa.initiatori.map((i) => ({
           name: i.nume,
           role: i.rol ?? chamberOf.get(slugify(i.nume)) ?? '',

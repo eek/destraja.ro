@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { Check, X } from 'lucide-react';
 import { ANALYTICS_RETENTION, CONTACT_EMAIL, OPERATOR_NAME, POLICY_UPDATED } from '@/lib/site';
 import { GA_COOKIES } from '@/lib/analytics';
@@ -19,7 +19,7 @@ const STORED = [
   {
     name: 'lastraja-urmarite',
     where: 'Stocare locală (localStorage)',
-    what: 'Proiectele pe care le urmărești (/urmarite) și ce ai văzut ultima dată la fiecare: stadiul, pașii oficiali și termenele. Nu ne trimitem lista; statisticile, dacă le accepți, numără doar că ai urmărit sau ai scos un proiect, cu numărul lui.',
+    what: 'Proiectele pe care le urmărești (/urmarite) și ce ai văzut ultima dată la fiecare: stadiul, pașii oficiali și termenele. Lista nu ajunge la noi; statisticile, dacă le accepți, numără doar că ai urmărit sau ai scos un proiect, cu numărul lui.',
     how: 'Până scoți proiectele din listă sau ștergi datele site-ului',
   },
   {
@@ -27,6 +27,18 @@ const STORED = [
     where: 'Stocare locală (localStorage)',
     what: 'Dacă ai acceptat sau ai refuzat statisticile, ca să nu te întrebăm la fiecare pagină.',
     how: '13 luni, apoi te întrebăm din nou',
+  },
+  {
+    name: 'lastraja-sat-rotit',
+    where: 'Stocare locală (localStorage)',
+    what: 'Că ai rotit o dată satul de pe prima pagină, ca să nu-ți mai arătăm îndemnul.',
+    how: 'Până o ștergi',
+  },
+  {
+    name: 'lastraja-link-alerte',
+    where: 'Stocarea filei (sessionStorage)',
+    what: 'Linkul personal din e-mail, când deschizi preferințele alertelor, ca pagina să meargă și după reîncărcare.',
+    how: 'Până închizi fila sau te dezabonezi',
   },
 ];
 
@@ -36,13 +48,14 @@ const ANALYTICS_COOKIES = [
 ];
 
 const MEASURED = [
-  'Paginile deschise și site-ul de pe care ai ajuns aici. Linkurile trimise cu butonul „Trimite” al unui proiect au eticheta „share” (utm_source), care nu spune cine le-a trimis.',
+  'Adresele paginilor deschise, fără ce e după „?” (căutări, filtre), și site-ul de pe care ai ajuns aici. Linkurile trimise cu butonul „Trimite” al unui proiect au eticheta „share” (utm_source), care nu spune cine le-a trimis.',
   'Tipul dispozitivului, sistemul de operare, browserul, limba și, aproximativ, țara și orașul.',
   'Ce funcții folosești, fără conținutul lor: deschiderea formularului Senatului, copierea unui text, descărcarea documentului .docx, trimiterea unui proiect (pe ce cale, nu cui), alegerea unui filtru, a unui partid sau a temei.',
 ];
 
 const NOT_SENT = [
-  'Numele trecut în documentul .docx, textele pe care le editezi și ce cauți pe site.',
+  'Numele trecut în documentul .docx, textele pe care le editezi, ce cauți pe site și linkul personal din e-mailurile noastre.',
+  'Ce măsoară Google de la sine: căutările din site, derularea, clicurile spre alte site-uri și formularele. Le-am oprit.',
   'Adresa IP: Google o folosește doar ca să estimeze localitatea și nu o păstrează.',
   'Nimic pentru reclame: Google Signals, personalizarea reclamelor și legătura cu contul tău Google sunt oprite.',
 ];
@@ -157,7 +170,7 @@ export default function PrivacyPage() {
         </h2>
         <p className={p}>
           Sunt informații strict necesare pentru funcțiile pe care le ceri, deci nu au nevoie de consimțământ (art. 4 alin. 5 din Legea 506/2004).
-          Rămân pe dispozitivul tău și nu ne sunt trimise.
+          Rămân pe dispozitivul tău. Doar linkul alertelor ajunge la noi, când îți vezi sau îți schimbi preferințele.
         </p>
         <StorageList items={STORED.map((s) => ({ ...s, meta: `${s.where} · ${s.how.toLowerCase()}` }))} />
       </section>
@@ -246,7 +259,7 @@ export default function PrivacyPage() {
           tone="text-link"
           items={[
             'Nu păstrăm întrebările primite prin MCP și nu le punem în jurnalul căutărilor de pe site.',
-            'Textul unei căutări ajunge la serverele noastre de căutare și de acte (cauta.destraja.ro și serverul paginilor destraja.ro/acte), prin Cloudflare, doar ca să găsească proiectele și actele potrivite; acolo nu e salvat. Răspunsurile despre acte stau cel mult o oră în memoria Cloudflare, ca aceeași întrebare să nu ajungă din nou la server, fără nimic despre cine a întrebat.',
+            'Textul unei căutări ajunge la serverele noastre de căutare și de acte (cauta.destraja.ro și serverul paginilor destraja.ro/acte), prin Cloudflare, doar ca să găsească proiectele și actele potrivite; acolo nu e salvat.',
             'Adresa IP de la care vine cererea (a firmei care face asistentul sau a ta) trece doar prin limita de cereri pe minut a Cloudflare; noi nu o păstrăm.',
             'Ce scrii în conversația cu asistentul rămâne la firma care îl face, după regulile ei. Te rugăm să nu-i dai date personale de care nu are nevoie.',
           ]}
@@ -268,8 +281,10 @@ export default function PrivacyPage() {
             'Verificarea anti-roboți e făcută de Cloudflare Turnstile și pornește doar când deschizi formularul. Cloudflare primește pentru asta adresa IP și semnale despre browser și le folosește ca să deosebească oamenii de roboți.',
             'Raportul e citit de noi și trimis spre reverificare modelelor Gemini (Google), Claude (Anthropic) și ChatGPT (OpenAI), împreună cu textul oficial al proiectului. De aceea te rugăm să nu scrii date personale în text. Numele și e-mailul nu ajung la modele.',
             'Textul raportului nu îl publicăm. După verificare, pe pagina proiectului, la „Greșeli semnalate”, apar fraza din analiză pe care ai contestat-o, citatul din textul oficial, corectura, dacă a fost nevoie, și numele tău, dacă l-ai scris.',
+            'Dacă modelele nu cad de acord, decide un om.',
             'Dacă îți lași e-mailul, îți trimitem o singură dată rezultatul verificării, prin Resend (mai jos, la alerte), apoi ștergem adresa. Dacă rezultatul nu e gata în 30 de zile, o ștergem oricum. Nu te abonăm la nimic.',
             'Păstrăm rapoartele cel mult 90 de zile după ce le-am verificat, apoi le ștergem.',
+            'Formularul de pe pagina unui act (destraja.ro/acte) ne trimite textul tău, actul și, dacă e cazul, legătura la care te referi. Nu cere nume sau e-mail, nu publicăm textul și nu îl trimitem modelelor. Îl ștergem la 90 de zile după ce am luat o decizie.',
             'Temeiul este interesul nostru legitim de a corecta analizele publicate (art. 6 alin. 1 lit. f din Regulamentul (UE) 2016/679); pentru nume și e-mail, consimțământul tău, dat când le scrii (art. 6 alin. 1 lit. a). Ne poți cere oricând să scoatem numele de pe pagină, la contact@destraja.ro.',
           ]}
         />
@@ -298,7 +313,7 @@ export default function PrivacyPage() {
           icon={Check}
           tone="text-link"
           items={[
-            'Te abonezi în doi pași: după formular primești un e-mail cu un link de confirmare. Fără confirmare nu îți trimitem nimic, iar cererea se șterge după 48 de ore.',
+            'Te abonezi în doi pași: după formular primești un e-mail cu un link de confirmare. Fără confirmare nu îți trimitem nimic, iar cererea se șterge la 48 de ore după ce ți-am trimis linkul. Dacă e-mailul nu poate pleca, o ținem cel mult 72 de ore și mai încercăm.',
             'Formularul folosește aceeași verificare anti-roboți Cloudflare Turnstile ca raportarea greșelilor (mai sus), ca nimeni să nu poată abona adresele altora în masă.',
             'Te dezabonezi dintr-un click, din orice e-mail. Dezabonarea șterge adresa din baza noastră.',
             'Adresele stau în baza de date Cloudflare D1, în Uniunea Europeană. E-mailurile pleacă prin Resend, un serviciu de expediere din Statele Unite: primește adresa ta și mesajul ca să-l livreze și ține o evidență a livrării. Nu dăm adresele nimănui altcuiva și nu le folosim pentru altceva.',
@@ -313,8 +328,12 @@ export default function PrivacyPage() {
           Cum ștergi tot
         </h2>
         <p className={p}>
-          Butonul de mai jos readuce tema la cea a sistemului, oprește statisticile și șterge alegerea ta, ca să te întrebăm din nou. Poți șterge și
-          din setările browserului (datele site-ului destraja.ro).
+          Butonul de mai jos șterge tot ce am salvat în browserul tău: lista proiectelor urmărite, tema, alegerea despre statistici (te întrebăm din
+          nou) și cookie-urile Google Analytics. Lista proiectelor nu se mai poate recupera; dacă vrei s-o păstrezi, copiază întâi linkul ei din{' '}
+          <Link href="/urmarite" className={linkCls}>
+            Proiecte urmărite
+          </Link>
+          . De la alerte te dezabonezi din orice e-mail primit.
         </p>
         <div className="mt-4">
           <ClearPreferences />

@@ -120,7 +120,8 @@ export function buildFixture({ samplesDir = path.join(HERE, '..', 'test', 'sampl
   const issuerRows = new Map();
   const formaOf = new Map();
   const slugs = new Set();
-  const now = new Date().toISOString();
+  // Ora datelor, nu a construirii: aceleași date dau aceleași fișiere, deci --if-changed (tools/release.mjs) le recunoaște.
+  const now = `${dataDate || '2026-11-25'}T00:00:00.000Z`;
 
   const joint = new Map(); // portal id duplicat → act id
   // Ordinele comune: aceeași zi, același Monitor, același titlu, emitenți diferiți → un singur act.

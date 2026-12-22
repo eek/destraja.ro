@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
-import { CircleCheck, RefreshCw } from 'lucide-react';
+import { CircleCheck, History } from 'lucide-react';
 import { formatDateRo } from '@/lib/format';
 import { isStale, type Staleness } from '@/lib/fresh';
+import { outdatedWhy } from '@/lib/law-change';
+import type { BillAnalysis } from '@/lib/types';
 
 // Rândurile de stare din antetul unui proiect (/legi/[slug] și /camera/[slug]), sub rândul cu riscul estimat, după
 // titlu, fraza „ce schimbă” și butoane. Fiecare rând e un copil: prospețimea analizei
@@ -11,9 +13,9 @@ export function BillHeaderStatus({ children }: { children: ReactNode }) {
   return <div className="mt-3 flex flex-col gap-1 text-sm leading-6 [&>*]:mt-0">{children}</div>;
 }
 
-type Analysis = { updatedAt: string; coverage?: { method?: string }; baseline?: { included?: boolean; articlesShown?: number } };
+type Analysis = Pick<BillAnalysis, 'slug' | 'updatedAt' | 'coverage'> & { baseline?: { included?: boolean; articlesShown?: number } };
 
-/** Ce se reface acum, în ordinea paginii, cu ancora secțiunii. */
+/** Ce e încă din analiza anterioară, în ordinea paginii, cu ancora secțiunii. */
 function staleParts(fresh: Staleness, has: { versions: boolean; balance: boolean }) {
   const parts: { label: string; href: string }[] = [];
   if (has.versions && isStale(fresh.versions)) parts.push({ label: 'comparația dintre forme', href: '#versiuni' });
@@ -23,14 +25,14 @@ function staleParts(fresh: Staleness, has: { versions: boolean; balance: boolean
 }
 
 /**
- * Cât de proaspătă e analiza: la zi („Analizat pe …, cu tot textul și legea în vigoare”), cu părți din analiza anterioară
- * („Se actualizează: …”, cu legături la secțiuni) sau cu analiza principală însăși de refăcut.
+ * Cât de proaspătă e analiza: ce s-a schimbat după ea, dacă avem dovada (src/lib/law-change.ts), altfel ce părți ale
+ * paginii sunt din analiza anterioară (cu legături la secțiuni), altfel ziua ei și ce a citit. Nu promitem când se reface.
  */
 export function FreshnessStatus({
   analysis,
   fresh,
   has,
-  law: lawWords = 'legea în vigoare',
+  law: lawWords = 'legea în vigoare la acea dată',
 }: {
   analysis: Analysis;
   fresh: Staleness;
@@ -41,17 +43,12 @@ export function FreshnessStatus({
    */
   law?: string;
 }) {
-  const day = formatDateRo(analysis.updatedAt);
-  if (isStale(fresh.analysis)) {
+  const changed = outdatedWhy(analysis, fresh);
+  if (changed) {
     return (
       <p className="flex items-start gap-2 font-semibold text-ink">
-        <RefreshCw className="mt-1 h-4 w-4 shrink-0 text-risk-amber-text" aria-hidden />
-        <span>
-          Analiza din {day} se reface: legea modificată sau textul proiectului s-au schimbat de atunci.{' '}
-          <a href="#modele" className="font-normal text-link underline underline-offset-4">
-            Analiza de acum
-          </a>
-        </span>
+        <History className="mt-1 h-4 w-4 shrink-0 text-risk-amber-text" aria-hidden />
+        <span>{changed}</span>
       </p>
     );
   }
@@ -59,9 +56,9 @@ export function FreshnessStatus({
   if (parts.length) {
     return (
       <p className="flex items-start gap-2 text-body">
-        <RefreshCw className="mt-1 h-4 w-4 shrink-0 text-muted" aria-hidden />
+        <History className="mt-1 h-4 w-4 shrink-0 text-muted" aria-hidden />
         <span>
-          <span className="font-semibold text-ink">Se actualizează:</span>{' '}
+          <span className="font-semibold text-ink">Din analiza anterioară:</span>{' '}
           {parts.map((p, i) => (
             <span key={p.href}>
               {i > 0 && ' și '}
@@ -69,8 +66,7 @@ export function FreshnessStatus({
                 {p.label}
               </a>
             </span>
-          ))}{' '}
-          <span className="text-muted">(din analiza anterioară)</span>
+          ))}
         </span>
       </p>
     );
@@ -81,7 +77,7 @@ export function FreshnessStatus({
     <p className="flex items-start gap-2 text-muted">
       <CircleCheck className="mt-1 h-4 w-4 shrink-0 text-risk-green-text" aria-hidden />
       <span>
-        Analizat pe {day}
+        Analizat pe {formatDateRo(analysis.updatedAt)}
         {whole ? (law ? `, cu tot textul și ${lawWords}` : ', cu tot textul') : ''}
       </span>
     </p>

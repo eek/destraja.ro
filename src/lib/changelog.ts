@@ -28,6 +28,81 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-22',
+    items: [
+      {
+        kind: 'corectat',
+        title: 'Unde a ajuns fiecare proiect, la fel peste tot',
+        text: 'Pagina proiectului, cardurile din liste și mesajul de distribuit arată acum aceeași etapă, din fișa cea mai nouă. B604/2026, de exemplu, apare ca Legea nr. 224/2026. Proiectele trecute de la Senat la Cameră au termenele, comisiile și pașii de acolo, și în lista cu termene. La fiecare etapă vezi ce mai poți face și unde.',
+        link: { href: '/legi/b604-2026', label: 'B604/2026, devenit lege' },
+        shot: { id: '2026-12-22-etapa', alt: 'Secțiunea „Unde este proiectul” de la B604/2026: Legea nr. 224/2026, publicată în Monitorul Oficial nr. 1018 din 11 decembrie 2026, și cei șase pași, de la depunere la promulgare, fiecare cu data lui.' },
+      },
+      {
+        kind: 'corectat',
+        title: '18 proiecte din 2022 aveau documentele altor legi',
+        text: 'Senatul dă numerele din decembrie pentru anul următor: L48 din 7 decembrie 2021 e L48/2022. Noi îl citeam ca L48/2021, așa că la 18 proiecte ale Camerei analiza era făcută din documentele altei legi. O propunere despre alimentația din școli avea expunerea de motive a unei legi despre autostrada A7. Am retras analizele și documentele greșite și le refacem din textul lor.',
+        link: { href: '/camera/plx-103-2022', label: 'Unul dintre ele, Pl-x 103/2022' },
+        shot: { id: '2026-12-22-documente', alt: 'Pagina Pl-x 103/2022, despre alimentația sănătoasă în școli: numărul de la Senat, L48/2022, titlul oficial, butoanele și ce scrie pe fișa Camerei, fără analiza greșită.' },
+      },
+      {
+        kind: 'schimbat',
+        title: 'Voturile, explicate, și parlamentarii în grupul de acum',
+        text: 'Când un proiect pică deși are mai multe voturi pentru decât contra, pagina spune ce majoritate a lipsit. La ședințele comune și la legile întoarse spre reexaminare scrie ce fel de vot a fost. „Altfel decât grupul” apare doar la cine chiar a votat altfel. Pe paginile parlamentarilor, grupul e cel de pe lista oficială de azi, cu cele dinainte alături. Votul fiecăruia a rămas același: le-am recalculat pe toate și le-am comparat.',
+        link: { href: '/parlamentari', label: 'Parlamentarii' },
+        shot: { id: '2026-12-22-voturi', alt: 'Secțiunea „Cum s-a votat”: Senatul a respins proiectul cu 55 de voturi pentru, 54 contra și o abținere, cu explicația că erau necesare cel puțin 56 de voturi, și voturile fiecărui grup.' },
+      },
+      {
+        kind: 'schimbat',
+        title: 'Presa: ce relatează articolul, nu ce crede ziarul',
+        text: 'Eticheta de lângă un articol spune acum ce găsești în el: critici la adresa proiectului, argumente pentru el sau pe amândouă. Nu mai spune că publicația „e împotrivă”. O etichetă apare doar când două citiri separate ajung la același rezultat. La poziții, dacă o scrisoare e semnată de sute de organizații, numărul e cel din document: la B616/2026, peste 1.100.',
+        link: { href: '/legi/b616-2026', label: 'B616/2026, în presă' },
+        shot: { id: '2026-12-22-presa', alt: 'Secțiunea „În presă” de la B616/2026: 83 de articole, din care 23 cu critici, 2 cu susținere și 4 cu ambele, filtrele și primele articole, unul cu eticheta „Relatează critici”.' },
+      },
+      {
+        kind: 'schimbat',
+        title: 'Căutarea înțelege și numerele L ale Senatului',
+        text: 'Scrii „L180/2026” și ajungi direct la proiect. Ordonanțele analizate apar și ele în rezultate. Dacă serverul de căutare nu răspunde, numerele și numele parlamentarilor merg în continuare.',
+        link: { href: '/cauta', label: 'Caută' },
+        shot: { id: '2026-12-22-cauta', alt: 'Căutarea după „L180/2026”: un singur rezultat, Pl-x 333/2026, cu marcajul „Numărul se potrivește”.' },
+      },
+      {
+        kind: 'nou',
+        title: 'Ordonanțele din 1993 încoace, cu cele respinse de Parlament',
+        text: 'Lista ordonanțelor de urgență are acum 4.189 de acte, cu titluri. La cele 372 respinse de Parlament scrie prin ce lege au fost respinse; până acum multe apăreau fără asta.',
+        link: { href: '/ordonante/an/2017', label: 'Ordonanțele din 2017' },
+        shot: { id: '2026-12-22-ordonante', alt: 'Lista ordonanțelor din 2017: OUG nr. 105/2017 și OUG nr. 104/2017 au marcajul roșu „Respinsă de Parlament”, cu legea de respingere.' },
+      },
+      {
+        kind: 'nou',
+        title: 'Ce au devenit proiectele ministerelor',
+        text: 'Când un proiect pus în consultare de un minister apare în Monitorul Oficial, pagina lui spune ce act a devenit și nu mai cere propuneri. La cele deschise poți copia dintr-o apăsare adresa ministerului și textul propunerii.',
+        link: { href: '/guvern', label: 'Proiecte la ministere' },
+        shot: { id: '2026-12-22-ministere', alt: 'Un proiect al Ministerului Sănătății, cu nota „Publicat în Monitorul Oficial: Ordinul nr. 700/2026” și butonul „Citește actul publicat”.' },
+      },
+      {
+        kind: 'schimbat',
+        title: 'Textul tău ajunge și în documentul Word, și în e-mail',
+        text: 'La „Acționează”, ce schimbi în textul opiniei intră acum și în memoriul .docx, și în e-mailul către comisii. E-mailul merge la comisiile care au proiectul. Butonul „Copiază” încape pe telefon și spune când n-a mers. Dacă legea s-a schimbat după analiza noastră, pagina spune ce lege și când.',
+        link: { href: '/termene', label: 'Unde poți interveni acum' },
+        shot: { id: '2026-12-22-actioneaza', alt: 'Secțiunea „Trimite o opinie despre B660/2026”: formularul Senatului, documentul Word și primele două texte, fiecare cu butoanele „Editează” și „Copiază”.' },
+      },
+      {
+        kind: 'schimbat',
+        title: 'Alertele, mai clare',
+        text: 'Într-un e-mail, proiectele cu risc ridicat vin primele, iar un termen care se închide e amintit pe fiecare nivel, o singură dată. Pagina de abonare spune exact când primești un e-mail: când un proiect nou intră în consultare la Senat sau când corectăm concluzia unuia încă deschis. În rest, nimic.',
+        link: { href: '/abonare', label: 'Alerte pe e-mail' },
+        shot: { id: '2026-12-22-alerte', alt: 'Pagina „Alerte pe e-mail”: când scriem, ce mai găsești în e-mail și formularul cu cele trei niveluri, tot, risc moderat și ridicat, doar risc ridicat.' },
+      },
+      {
+        kind: 'schimbat',
+        title: 'Pagini mult mai ușoare',
+        text: 'Pagina Camerei e de cinci ori mai mică, iar prima pagină de trei ori. Paginile nu mai descarcă singure alte pagini, deci pe telefon consumi mult mai puține date. Textele întregi din PDF-uri au pagina lor, iar Înapoi te duce la același loc din listă.',
+        link: { href: '/camera', label: 'La Camera Deputaților' },
+        shot: { id: '2026-12-22-usoare', alt: 'Capul paginii „La Camera Deputaților”: câte proiecte sunt acum acolo, căutarea, filtrele de risc și de etapă.' },
+      },
+    ],
+  },
+  {
     date: '2026-12-18',
     items: [
       {

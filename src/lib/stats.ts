@@ -1,6 +1,7 @@
 import type { BillLite, RiskLevel, Signed } from './types';
 import { MODELS, OPOZITIE, PUTERE, partyFullName, type ModelKey } from './site';
 import { addDays, slugify, todayISO } from './format';
+import aliases from '../../data/mp-aliases.json' with { type: 'json' };
 
 export function oneLiner(b: BillLite) {
   return b.analysis.consensus.citizenOneLiner || b.analysis.consensus.summaryTlDr;
@@ -89,9 +90,17 @@ const levelCount = (bills: Signed[], level: RiskLevel) => bills.filter((b) => b.
 
 /**
  * Cheia și slug-ul unui parlamentar: numele fără diacritice, cratime și majuscule. Așa „Federovici Doina Elena” de pe
- * fișa Camerei și „Federovici Doina-Elena” de la Senat sunt aceeași persoană, cu aceeași pagină.
+ * fișa Camerei și „Federovici Doina-Elena” de la Senat sunt aceeași persoană, cu aceeași pagină. Când numele diferă
+ * („Brian Cristian” și „Cristian Brian”), îi unește fișa oficială la care duc amândouă (data/mp-aliases.json,
+ * scripts/straja-mps.mjs). Merge și pe un slug.
  */
-export const mpKey = (name: string) => slugify(name) || 'parlamentar';
+export const mpKey = (name: string) => {
+  const slug = slugify(name) || 'parlamentar';
+  return (aliases as Record<string, string>)[slug] ?? slug;
+};
+
+/** Diacriticele cu sedilă de pe senat.ro (Ş, ţ), cu virgulă. */
+const commaBelow = (s: string) => s.replace(/ş/g, 'ș').replace(/Ş/g, 'Ș').replace(/ţ/g, 'ț').replace(/Ţ/g, 'Ț');
 
 /** Numele exact, așa cum apare într-un proiect → slug-ul paginii parlamentarului. */
 export function mpSlugs(bills: Signed[]) {
@@ -103,15 +112,19 @@ export function mpSlugs(bills: Signed[]) {
 /**
  * Statisticile fiecărui parlamentar din proiectele primite: cele de la Senat și, pe paginile parlamentarilor, și cele
  * analizate la Cameră. Numele, partidul și camera vin din primul proiect care le are, deci Senatul (dat primul) are
- * întâietate, apoi proiectele Camerei de la cel mai nou.
+ * întâietate, apoi proiectele Camerei de la cel mai nou. Partidul e deci cel de la semnare; paginile parlamentarilor îl
+ * iau pe cel de acum (getMpStats din mp-pages.ts).
  */
 export function computeMpStats(bills: Signed[]): MpStat[] {
   const mpMap = new Map<string, { name: string; party: string; role: string; bills: Signed[] }>();
   for (const bill of bills) {
     for (const init of bill.initiators) {
       const key = mpKey(init.name);
-      if (!mpMap.has(key)) mpMap.set(key, { name: init.name.trim(), party: '', role: '', bills: [] });
+      const name = commaBelow(init.name.trim());
+      if (!mpMap.has(key)) mpMap.set(key, { name, party: '', role: '', bills: [] });
       const mp = mpMap.get(key)!;
+      // Dintre două nume ale aceluiași om, cel de pe lista oficială: după el e numită pagina.
+      if (slugify(mp.name) !== key && slugify(name) === key) mp.name = name;
       mp.party ||= init.party;
       mp.role ||= init.role;
       if (!mp.bills.some((b) => b.id === bill.id)) mp.bills.push(bill);

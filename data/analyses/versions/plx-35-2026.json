@@ -9,23 +9,6 @@
   ],
   "versions": [
     {
-      "key": "initiator",
-      "label": "Forma inițiatorului",
-      "url": "https://www.senat.ro/legis/PDF/2025/25L588FG.PDF",
-      "source": "senat.ro",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Proiectele UE 2014-2020 neterminate pot scăpa de reziliere, iar tichetele sociale pe 2025 se dau până la 31 martie 2026",
-      "summaryTlDr": "Ordonanță tehnică, în mare utilă. Dă o portiță ca proiectele cu bani europeni rămase în urmă să nu fie reziliate cu restituirea banilor și lasă tichetele sociale pe 2025 să ajungă la oameni până la 31 martie 2026. Punctul slab: autoritatea de management alege fără criterii scrise ce proiect salvează și ce proiect reziliază.",
-      "scores": {
-        "agy": 3,
-        "claude": 3,
-        "codex": 3
-      },
-      "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
-    },
-    {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/30/5/se19.pdf",
@@ -61,85 +44,6 @@
     }
   ],
   "changes": [
-    {
-      "from": "initiator",
-      "to": "senat",
-      "direction": "la_fel",
-      "headline": "Senatul a aprobat ordonanța fără modificări; regulile pentru proiectele 2014-2020 rămân aceleași",
-      "summary": "Senatul a aprobat ordonanța de urgență fără amendamente. Rămân la fel salvarea unor proiecte nefinalizate, lăsată la decizia autorității de management, și rezilierea cu restituirea banilor pentru celelalte.",
-      "changes": [],
-      "remaining": {
-        "problems": [
-          {
-            "text": "Salvarea proiectelor nefinalizate depinde de decizia autorității de management, fără criterii clare",
-            "major": true,
-            "article": "art. I pct. 4 (art. 17 alin. (3^1) din OUG 36/2023)"
-          },
-          {
-            "text": "Proiectele nesalvate: contract reziliat și banii primiți restituiți, inclusiv de primării",
-            "major": true,
-            "article": "art. I pct. 5 (art. 17 alin. (4) din OUG 36/2023)"
-          },
-          {
-            "text": "Text ambiguu: nu e clar căror proiecte nefinalizate li se aplică rezilierea",
-            "major": true,
-            "article": "art. I pct. 5 (art. 17 alin. (4) din OUG 36/2023)"
-          },
-          {
-            "text": "Abrogă o excludere de la declararea ca nefuncțional; efectul exact nu reiese din text",
-            "major": true,
-            "article": "art. I pct. 3 (art. 16 alin. (1) lit. c) din OUG 36/2023)"
-          },
-          {
-            "text": "Fără termen de decizie și fără publicarea listei proiectelor salvate și respinse",
-            "major": false,
-            "article": "art. I pct. 4 (art. 17 alin. (3^1) din OUG 36/2023)"
-          },
-          {
-            "text": "Listele aprobate pot fi reaprobate „dacă e necesar”, condiție vagă",
-            "major": false,
-            "article": "art. I pct. 8 (art. 46 din OUG 36/2023)"
-          }
-        ],
-        "good": [
-          {
-            "text": "Proiectele nefinalizate pot fi salvate de la reziliere prin reîncadrare ca nefuncționale",
-            "major": true,
-            "article": "art. I pct. 4 (art. 17 alin. (3^1) din OUG 36/2023)"
-          },
-          {
-            "text": "Neregulile constatate în etapa I rămân valabile și în etapa a II-a",
-            "major": true,
-            "article": "art. I pct. 1-2 (art. 10^1 din OUG 36/2023)"
-          },
-          {
-            "text": "Regula se extinde la programele naționale 2021-2027, inclusiv Sănătate și Transport",
-            "major": true,
-            "article": "art. I pct. 1-2 (art. 10^1 din OUG 36/2023)"
-          },
-          {
-            "text": "Autoritățile programelor 2021-2027 semnalează înapoi problemele care privesc etapa I",
-            "major": false,
-            "article": "art. I pct. 1-2 (art. 10^1 din OUG 36/2023)"
-          }
-        ],
-        "partial": false
-      },
-      "diff": {
-        "added": 4,
-        "removed": 2,
-        "same": 0
-      },
-      "model": "claude",
-      "schema": 4,
-      "basis": {
-        "a": "2c345ac13aea9ff3",
-        "b": "e132aa1f146e999f",
-        "findings": "193bd86a6fc592a1",
-        "prompt": 4
-      },
-      "updatedAt": "2026-11-26T16:02:14.013Z"
-    },
     {
       "from": "senat",
       "to": "camera",

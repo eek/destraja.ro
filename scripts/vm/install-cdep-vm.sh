@@ -4,6 +4,8 @@
 # citite, registrul cererilor) rămâne. Se rulează din rădăcina repo-ului: scripts/vm/install-cdep-vm.sh
 #   oprire:   ssh … 'sudo systemctl disable --now destraja-cdep'
 set -euo pipefail
+# Fără opțiuni: orice altceva (și --help) arată doar comentariul de sus.
+[ $# -eq 0 ] || { grep '^#' "$0"; exit 2; }
 cd "$(dirname "$0")/../.."
 JUMP=$(cat .cache/agenda-vm)
 SSH=(ssh -o BatchMode=yes -o ConnectTimeout=20 -i ~/.ssh/destraja_vm -J "$JUMP" destraja@192.168.153.10)

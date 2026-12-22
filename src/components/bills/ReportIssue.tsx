@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import { Check, Flag } from 'lucide-react';
 import { MODELS } from '@/lib/site';
 import { TURNSTILE_LOAD_ERROR, useTurnstile, useTurnstileEnabled } from '@/lib/turnstile';

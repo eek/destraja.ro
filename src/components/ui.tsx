@@ -48,7 +48,7 @@ export function RiskChip({ level, score, size = 'sm' }: { level: RiskLevel; scor
     >
       <Glyph level={level} className={size === 'md' ? 'h-2.5 w-2.5' : 'h-2 w-2'} />
       {RISK[level].label}
-      {score !== undefined && <span className="tabular-nums opacity-85">{fmt(score)}</span>}
+      {score !== undefined && <span className="tabular-nums">{fmt(score)}</span>}
     </span>
   );
 }

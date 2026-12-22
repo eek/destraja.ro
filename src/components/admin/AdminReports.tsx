@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, ExternalLink, Mail, MessageSquareText, RefreshCw, ShieldAlert } from 'lucide-react';
 import { btnPrimary, btnSecondary, inputCls, linkCls, panel } from '@/components/ui';
+import { readerMail } from './notify';
 
 // Panoul rapoartelor (/admin/rapoarte). Vorbește doar cu /api/admin/* (worker/admin.ts). Textul rapoartelor e scris de
 // necunoscuți: îl afișăm doar ca text, niciodată ca HTML sau linkuri.
@@ -383,7 +384,8 @@ function ReportDetail({
   const [status, setStatus] = useState<Status>('new');
   const [note, setNote] = useState('');
   const [answer, setAnswer] = useState('');
-  const [notifyChoice, setNotifyChoice] = useState(false);
+  /** null: bifa e cum rezultă din decizie (notify.ts). */
+  const [notifyChoice, setNotifyChoice] = useState<boolean | null>(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -394,7 +396,7 @@ function ReportDetail({
     setReport(r);
     setStatus(r.status);
     setNote(r.note ?? '');
-    setNotifyChoice(false);
+    setNotifyChoice(null);
   };
 
   useEffect(() => {
@@ -409,9 +411,7 @@ function ReportDetail({
       });
   }, [id]);
 
-  // Cititorul care și-a lăsat adresa așteaptă rezultatul, dar un e-mail pleacă doar dacă pui bifa.
-  const canNotify = !!report?.hasEmail && (status === 'fixed' || status === 'rejected');
-  const notify = canNotify && notifyChoice;
+  const { offered: canNotify, ticked: notify } = readerMail(report, status, notifyChoice);
 
   const save = async (e: FormEvent) => {
     e.preventDefault();

@@ -16,7 +16,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { guardArgs } from './lib/args.mjs';
-import { lockHeld, repairData, takeLock, unfinishedCode } from './lib/publish-gate.mjs';
+import { dropBrokenWebpackCache, lockHeld, repairData, takeLock, unfinishedCode } from './lib/publish-gate.mjs';
 
 guardArgs(import.meta.url);
 
@@ -68,7 +68,8 @@ async function main() {
       await run('git', ['add', 'data/reports', 'data/analyses']);
       await run('git', ['-c', 'commit.gpgsign=false', 'commit', '-q', '-m', `Rapoarte: ${decided} verificate (${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(', ')})`, '--', 'data/reports', 'data/analyses']);
       const migrate = await run('npx', ['wrangler', 'd1', 'migrations', 'apply', 'lastraja', '--remote']);
-      const build = migrate.ok && (await run('npx', ['next', 'build'], 3_600_000));
+      let build = migrate.ok && (await run('npx', ['next', 'build'], 3_600_000));
+      if (build && !build.ok && dropBrokenWebpackCache(ROOT, build.out)) build = await run('npx', ['next', 'build'], 3_600_000);
       const deploy = build?.ok && (await run('npx', ['wrangler', 'deploy']));
       fs.rmSync(BUILD_LOCK, { force: true });
       // E-mailul spune că rezultatul e pe pagină; fără publicare îl lăsăm pentru rularea următoare.

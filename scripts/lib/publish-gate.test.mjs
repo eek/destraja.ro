@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
-import { failedPageSlug, lockHeld, repairData, restoreSlug, siteFingerprint, takeLock, unfinishedCode } from './publish-gate.mjs';
+import { dropBrokenWebpackCache, failedPageSlug, lockHeld, repairData, restoreSlug, siteFingerprint, takeLock, unfinishedCode } from './publish-gate.mjs';
 
 const bill = (n, over = {}) => ({ id: `B${n}/2026`, slug: `b${n}-2026`, officialTitle: `Propunerea ${n}`, consultationDeadline: '16-01-2027', initiators: [], timeline: [], pdfs: [], ...over });
 const analysis = (title, over = {}) => ({
@@ -115,6 +115,19 @@ test('build-ul căzut pe o pagină: fișierele proiectului, și cele noi, se în
   assert.equal(r.read('analyses/plx-58-2026.json').consensus.plainTitle, 'Alt proiect, de azi');
   assert.equal(r.has('avize/plx-585-2026.json'), false);
   assert.deepEqual(restoreSlug(r.root, slug, r), [], 'nimic schimbat: build-ul nu are de ce să mai încerce');
+});
+
+test('memoria webpack stricată: se șterge doar pentru eroarea ei și doar dacă există', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'webpack-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const cache = path.join(root, '.next/cache/webpack');
+  const crash = "TypeError: Cannot read properties of undefined (reading 'length')\n    at WasmHash._updateWithBuffer (bundle5.js:29:1434964)";
+  assert.equal(dropBrokenWebpackCache(root, crash), false, 'fără memorie nu e nimic de reluat');
+  fs.mkdirSync(path.join(cache, 'client-production'), { recursive: true });
+  assert.equal(dropBrokenWebpackCache(root, "TypeError: Cannot read properties of undefined (reading 'length')\n    at Page (page.js:1:1)"), false);
+  assert.equal(fs.existsSync(cache), true);
+  assert.equal(dropBrokenWebpackCache(root, crash), true);
+  assert.equal(fs.existsSync(cache), false);
 });
 
 test('codul neterminat nu se publică: altă ramură sau fișiere necomise; ce scrie chiar rularea nu contează', (t) => {

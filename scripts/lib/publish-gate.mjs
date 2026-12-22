@@ -237,6 +237,18 @@ export function repairData(root, { keepIn }) {
 export const failedPageSlug = (output) => /Error occurred prerendering page "\/[a-z]+\/([a-z0-9-]+)/.exec(output)?.[1] ?? null;
 
 /**
+ * Build căzut din cauza memoriei webpack stricate (.next/cache/webpack), nu a codului sau a datelor: „Cannot read
+ * properties of undefined (reading 'length')” în WasmHash. O șterge și întoarce true: același build, reluat, trece.
+ * Pe 22 decembrie 2026 a lăsat ziua nepublicată; se mai întâmplase în decembrie, reparat de mână de fiecare dată.
+ */
+export function dropBrokenWebpackCache(root, output) {
+  const cache = path.join(root, '.next', 'cache', 'webpack');
+  if (!/WasmHash\._updateWithBuffer/.test(output) || !fs.existsSync(cache)) return false;
+  fs.rmSync(cache, { recursive: true, force: true });
+  return true;
+}
+
+/**
  * Fișierele unui proiect schimbate față de HEAD, puse la loc cum au fost publicate; cele noi lipsesc azi. Pentru o
  * înregistrare care trece de repairData(), dar pe care o pagină tot nu o poate desena. Întoarce fișierele puse la loc.
  */

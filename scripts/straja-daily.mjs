@@ -106,7 +106,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { guardArgs } from './lib/args.mjs';
 import { awakeClock, formatSleep } from './lib/awake-clock.mjs';
-import { failedPageSlug, lockHeld, repairData, restoreSlug, siteFingerprint, takeLock, unfinishedCode } from './lib/publish-gate.mjs';
+import { dropBrokenWebpackCache, failedPageSlug, lockHeld, repairData, restoreSlug, siteFingerprint, takeLock, unfinishedCode } from './lib/publish-gate.mjs';
 import { analysesWithoutLaw } from './lib/redo.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { runStep, signalAll, tree } from './lib/step-runner.mjs';
@@ -652,11 +652,19 @@ function repair(when) {
 
 // Un build poate cădea și pe o înregistrare care trece de verificare. Pagina care l-a oprit spune al cui proiect e:
 // fișierele lui se întorc la ce era publicat și build-ul se reia, de cel mult două ori. `site`: amprenta a ce a intrat în el.
+// Memoria webpack stricată se șterge și build-ul se reia o dată (dropBrokenWebpackCache).
 async function build() {
   const keptIn = `.cache/date-respinse/${day}`;
+  let cleaned = false;
   for (let tries = 0; ; tries++) {
     const site = siteFingerprint(ROOT);
     const r = await step('Build', 'npx', ['next', 'build'], { env: { SKIP_BUILD_CHECKS: '1' } });
+    if (!r.ok && !cleaned && dropBrokenWebpackCache(ROOT, r.tail)) {
+      cleaned = true;
+      tries--;
+      log('Build-ul a căzut pe memoria webpack stricată (.next/cache/webpack); am șters-o și build-ul se reia');
+      continue;
+    }
     const slug = r.ok ? null : failedPageSlug(r.tail);
     const files = slug && tries < 2 ? restoreSlug(ROOT, slug, { keepIn: path.join(ROOT, keptIn) }) : [];
     if (!files.length) return { ok: r.ok, site };

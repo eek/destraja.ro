@@ -269,6 +269,18 @@ test('pagina unui proiect oprește al doilea build: fișierele lui se întorc la
   assert.equal(fs.existsSync(r.at('data/analyses/b2-2026.json')), true, 'proiectul nou de la prânz rămâne');
 });
 
+test('memoria webpack stricată oprește build-ul: rularea o șterge, reia build-ul o dată și publică', async (t) => {
+  const r = setup(t, {
+    files: { '.next/cache/webpack/0.pack': 'stricat' },
+    steps: { npx: `case "$*" in "next build") [ -d .next/cache/webpack ] && { echo '    at WasmHash._updateWithBuffer (bundle5.js:29:1434964)'; exit 1; } ;; esac` },
+  });
+  const { commands, end, titles } = await r.run();
+  assert.equal(count(commands, /next build/), 3, 'două pentru prima publicare, unul pentru a doua');
+  assert.equal(count(commands, /wrangler deploy/), 2);
+  assert.deepEqual(titles, []);
+  assert.equal(end.facts.published, true);
+});
+
 test('altă publicare în lucru: rularea nu publică peste ea, iar a doua o prinde din urmă', async (t) => {
   const other = spawn('sleep', ['60']);
   t.after(() => other.kill());

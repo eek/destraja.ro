@@ -9,6 +9,7 @@ import { fakeD1, openDb } from './fake-d1.mjs';
 register('./ts-resolve.mjs', import.meta.url);
 const { handleAdmin } = await import('../../worker/admin.ts');
 const { cleanup } = await import('../../worker/cleanup.ts');
+const { readerMail } = await import('../../src/components/admin/notify.ts');
 const { handleConfirm, handlePreferences, handleSubscribe, handleUnsubscribe } = await import('../../worker/subscribe.ts');
 
 const SITE = 'https://destraja.ro';
@@ -77,6 +78,19 @@ test('decizia din panou îi trimite cititorului rezultatul, o singură dată, ș
 
   assert.equal((await decide({ status: 'fixed', from: 'rejected', notify: true, answer: '' })).mail, 'none');
   assert.equal(mails.length, 1);
+});
+
+test('bifa pentru cititor e pusă din start la o decizie, dacă are adresă; o poți scoate', () => {
+  const waiting = { hasEmail: true, status: 'review' };
+  assert.deepEqual(readerMail(waiting, 'rejected', null), { offered: true, ticked: true });
+  assert.deepEqual(readerMail(waiting, 'fixed', false), { offered: true, ticked: false });
+  // Cât raportul rămâne deschis, sau fără adresă, bifa nu apare.
+  assert.deepEqual(readerMail(waiting, 'review', true), { offered: false, ticked: false });
+  assert.deepEqual(readerMail({ hasEmail: false, status: 'review' }, 'fixed', null), { offered: false, ticked: false });
+  // Decis fără e-mail, apoi doar o notă nouă: nu pleacă nimic dacă nu pui tu bifa.
+  const decided = { hasEmail: true, status: 'rejected' };
+  assert.deepEqual(readerMail(decided, 'rejected', null), { offered: true, ticked: false });
+  assert.deepEqual(readerMail(decided, 'rejected', true), { offered: true, ticked: true });
 });
 
 test('fără bifă, sau cu raportul încă deschis, nu pleacă nimic', async () => {

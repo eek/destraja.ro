@@ -181,6 +181,9 @@ const args = new Set(process.argv.slice(2));
 const REDO_PER_DAY = 3;
 // Câte liste „ce e bine și ce strică” se fac într-o zi: întâi ale proiectelor noi, înaintea primei publicări, apoi restul cozii.
 const LISTS_PER_DAY = 30;
+// Câte rezumate vechi se compară într-o zi cu textul, pe lângă cele noi (scripts/straja-rezumat.mjs). Fiecare e un apel lung la
+// Claude, din aceeași limită săptămânală cu analizele noi: întâi vedem cât consumă.
+const SUMMARIES_PER_DAY = 15;
 // Din ieșirea unui pas se citesc rezumatele lui (rânduri JSON). Cu 2.000 de caractere, cel al documentelor se tăia de la vreo
 // 20 de documente schimbate, iar rularea nu mai spunea nimic despre ele.
 const TAIL_CHARS = 200_000;
@@ -232,6 +235,7 @@ const AI_SCRIPTS = new Set([
   'scripts/straja-ces.mjs',
   'scripts/straja-council.mjs',
   'scripts/straja-istoric.mjs',
+  'scripts/straja-rezumat.mjs',
   'scripts/straja-jurnal.mjs',
   'scripts/straja-news.mjs',
   'scripts/straja-positions.mjs',
@@ -601,6 +605,12 @@ function newWithoutLists() {
   const today = (slug) => new Date(readJson(analysisPath(slug))?.updatedAt ?? 0).toLocaleDateString('sv-SE', { timeZone: 'Europe/Bucharest' }) === day;
   const [{ missing, stale }] = JSON.parse(r.stdout);
   return [...missing, ...stale].filter((x) => x.until || today(x.slug)).map((x) => x.slug);
+}
+
+/** Titlul și rezumatul comune, comparate cu textul și cu ce spun toate modelele. Un eșec lasă textul de dinainte pe pagină. */
+async function checkSummaries(name, option) {
+  const r = await step(name, 'node', ['scripts/straja-rezumat.mjs', option]);
+  if (!r.ok) fail(r.code === 3 ? 'verificarea rezumatelor așteaptă: Claude e la limita de utilizare' : 'verificarea rezumatelor a eșuat');
 }
 
 // Memoriile .docx care lipsesc sau sunt făcute din altă analiză (lib/fresh.mjs): se fac din date, fără modele. Proiectele de
@@ -996,6 +1006,7 @@ async function sources() {
   // Listele proiectelor noi și textul articolelor pomenite în ele, după tot ce le poate schimba analiza; restul cozii vine
   // după prima publicare.
   const newLists = newWithoutLists().slice(0, LISTS_PER_DAY);
+  await checkSummaries('Rezumate verificate: cele noi', '--noi');
   if (newLists.length) {
     const balance = await step('Ce e bine și ce strică: proiectele noi', 'node', ['scripts/straja-balance.mjs', '--force', `--max=${LISTS_PER_DAY}`, ...newLists]);
     if (!balance.ok) fail('„ce e bine și ce strică” a eșuat la proiectele noi');
@@ -1202,6 +1213,8 @@ async function upkeep() {
     const ougBackfill = await step('Ordonanțe: recuperare', 'node', ['scripts/straja-council.mjs', '--oug', '--backfill']);
     if (!ougBackfill.ok) fail(ougBackfill.code === 3 && !ougBackfill.timedOut ? 'recuperarea ordonanțelor așteaptă: un model e la limita de utilizare' : 'recuperarea ordonanțelor a eșuat');
   }
+
+  await checkSummaries('Rezumate verificate', `--max=${SUMMARIES_PER_DAY}`);
 
   // Textul articolelor pomenite pe paginile proiectelor (data/citari): după analize, avize, amendamente și „Ce e bine și
   // ce strică”, din care vin trimiterile. Răspunsurile de la destraja.ro/acte stau 7 zile în cache.

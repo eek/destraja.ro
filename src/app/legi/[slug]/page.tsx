@@ -12,6 +12,7 @@ import { countWord, formatDateRo, formatDeadline, todayISO } from '@/lib/format'
 import { trackAttrs } from '@/lib/analytics';
 import ActionKitClient from '@/components/ActionKitClient';
 import BillBalance from '@/components/bills/BillBalance';
+import ModelsDisagree from '@/components/bills/ModelsDisagree';
 import ModelsVerdict from '@/components/bills/ModelsVerdict';
 import PairwiseComparison from '@/components/bills/PairwiseComparison';
 import { getPairwise } from '@/lib/pairwise';
@@ -198,6 +199,7 @@ export default async function BillDetailPage({ params }: PageProps) {
       {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentPath={`/legi/${slug}`} />}
 
       <ModelsVerdict score={c.riskScore} level={c.riskLevel} summary={c.summaryTlDr} council={bill.analysis.council} slug={slug}>
+        <ModelsDisagree check={bill.analysis.check} slug={slug} />
         <ScoreTrajectory analysis={bill.analysis} versions={versions} opinions={senateOpinions(bill.timeline)} />
         {pairwise && <PairwiseComparison view={pairwise} level={c.riskLevel} />}
         {corrected && (

@@ -46,6 +46,7 @@ import BillAmendments from '@/components/camera/BillAmendments';
 import { getMpPageSlugs } from '@/lib/mp-pages';
 import BillBalance from '@/components/bills/BillBalance';
 import ModelFindings from '@/components/bills/ModelFindings';
+import ModelsDisagree from '@/components/bills/ModelsDisagree';
 import ModelsVerdict from '@/components/bills/ModelsVerdict';
 import PairwiseComparison from '@/components/bills/PairwiseComparison';
 import { getPairwise } from '@/lib/pairwise';
@@ -386,6 +387,7 @@ export default async function CameraBillPage({ params }: PageProps) {
         {c && analysis && (
           <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council} slug={slug}>
             <ModelFindings council={analysis.council} slug={slug} />
+            <ModelsDisagree check={analysis.check} slug={slug} />
             <ScoreTrajectory analysis={analysis} versions={versions} opinions={avizeOpinions(avize?.documents ?? [])} />
             {pairwise && <PairwiseComparison view={pairwise} level={c.riskLevel} />}
             <ScoreHistory analysis={analysis} versions={versions} />

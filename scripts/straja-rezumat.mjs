@@ -20,7 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MODEL_IDS, QUOTA, runModel } from './lib/ai-cli.mjs';
+import { QUOTA, runModel } from './lib/ai-cli.mjs';
 import { guardArgs } from './lib/args.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { billStages, bucharestDay } from './lib/baseline.mjs';
@@ -37,6 +37,10 @@ const opt = (name, def) => args.find((a) => a.startsWith(`--${name}=`))?.split('
 const slugs = args.filter((a) => !a.startsWith('--'));
 const out = opt('iesire') && path.resolve(opt('iesire'));
 const MODEL = 'claude';
+// Versiunea și efortul cu care a fost încercat (cele 39 de proiecte de mai sus), nu cele ale consiliului: la schimbare,
+// întâi proba cu --iesire.
+const MODEL_ID = 'claude-opus-5-5';
+const EFFORT = 'xhigh';
 const PARALLEL = 3;
 // Codul de ieșire al unui pas oprit de limita de utilizare, ca la straja-council.
 const QUOTA_EXIT = 3;
@@ -74,11 +78,11 @@ async function check(slug) {
   }
   const corrections = correctionFacts(readJson(path.join(DATA, 'reports', `${slug}.json`)), analysis.corrections);
   const prompt = checkPrompt({ analysis, title: titleOf(slug, analysis), stage: stages.get(slug), parts, corrections, today: bucharestDay() });
-  const res = await runModel(MODEL, prompt, { label: `rezumat ${analysis.billId}` });
+  const res = await runModel(MODEL, prompt, { claudeModel: `${MODEL_ID}@${EFFORT}`, label: `rezumat ${analysis.billId}` });
   if (res.status !== 'ok') throw new Error(res.error);
   if (!Array.isArray(res.data?.corrections) || !Array.isArray(res.data?.disagreements)) throw new Error('răspuns fără corecturi și dezacorduri');
   const result = readCheck(res.data, { analysis, parts });
-  const checked = applyCheck(analysis, result, { model: MODEL, modelId: MODEL_IDS[MODEL], checkedAt: new Date().toISOString() });
+  const checked = applyCheck(analysis, result, { model: MODEL, modelId: MODEL_ID, checkedAt: new Date().toISOString() });
   if (out) save(path.join(out, `${slug}.json`), { slug, seconds: Math.round(res.durationMs / 1000), promptChars: prompt.length, rejected: result.rejected, consensus: checked.consensus, check: checked.check, raw: res.data });
   // Reanalizată sau corectată cât a lucrat verificatorul: răspunsul e despre textul de dinainte.
   else if (readJson(file)?.updatedAt !== analysis.updatedAt) throw new Error('analiza s-a schimbat între timp');

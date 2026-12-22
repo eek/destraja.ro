@@ -374,7 +374,7 @@ export default async function MethodPage() {
                 },
                 {
                   t: 'Titlul și rezumatul',
-                  d: 'Doar scorul e o medie. Titlul pe înțeles și rezumatul comun sunt cele scrise de Claude sau, unde Claude n-a citit proiectul, de primul model care a răspuns.',
+                  d: 'Doar scorul e o medie. Titlul pe înțeles și rezumatul comun sunt cele scrise de Claude sau, unde Claude n-a citit proiectul, de primul model care a răspuns. La proiectele noi, Claude le compară apoi încă o dată cu textul și cu ce au spus celelalte modele, corectează ce e greșit și notează unde modelele se contrazic. Cele vechi urmează pe rând.',
                 },
                 { t: 'Scorurile rămân la vedere', d: 'Pe pagina fiecărui proiect vezi scorul fiecărui model, unde nu sunt de acord și care lipsește.' },
               ].map((n) => (

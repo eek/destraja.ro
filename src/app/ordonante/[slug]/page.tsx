@@ -11,6 +11,7 @@ import { formatDateRo } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import { Container, RiskChip, linkCls, panel } from '@/components/ui';
 import RiskInfo from '@/components/bills/RiskInfo';
+import ModelsDisagree from '@/components/bills/ModelsDisagree';
 import ModelsVerdict from '@/components/bills/ModelsVerdict';
 import ScoreTrajectory, { ScoreHistory } from '@/components/bills/ScoreTrajectory';
 import StaleNote from '@/components/bills/StaleNote';
@@ -134,6 +135,7 @@ export default async function OugPage({ params }: PageProps) {
         <UnrelatedChanges data={c.unrelated} />
 
         <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council} slug={slug}>
+          <ModelsDisagree check={analysis.check} slug={slug} />
           <ScoreHistory analysis={analysis} />
           {changed && <StaleNote text={changed} />}
         </ModelsVerdict>

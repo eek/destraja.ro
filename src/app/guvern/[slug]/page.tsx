@@ -10,6 +10,7 @@ import { dayDiff } from '@/lib/cdep-text';
 import { trackAttrs } from '@/lib/analytics';
 import { Container, RiskChip, linkCls, panel } from '@/components/ui';
 import RiskInfo from '@/components/bills/RiskInfo';
+import ModelsDisagree from '@/components/bills/ModelsDisagree';
 import ModelsVerdict from '@/components/bills/ModelsVerdict';
 import LiveDeadline from '@/components/bills/LiveDeadline';
 import OpenUntil from '@/components/camera/OpenUntil';
@@ -160,7 +161,9 @@ export default async function GuvernProjectPage({ params }: PageProps) {
 
         {c && analysis ? (
           <>
-            <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council} />
+            <ModelsVerdict score={c.riskScore} level={c.riskLevel} council={analysis.council}>
+              <ModelsDisagree check={analysis.check} slug={slug} />
+            </ModelsVerdict>
 
             <section aria-labelledby="realitate" className="mt-6 grid gap-4 md:grid-cols-2">
               <h2 id="realitate" className="sr-only">

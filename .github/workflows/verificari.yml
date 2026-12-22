@@ -22,5 +22,4 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: node --test --test-skip-pattern='date reale|pe toate proiectele' 'scripts/lib/*.test.mjs'
-      # Cele cinci fișiere scoase aici citesc biblioteca locală de acte.
-      - run: node --test $(ls scripts/trimiteri/*.test.mjs | grep -vE '/(akn-xml|redirect|resolver|store|text-refs)\.test')
+      - run: node --test 'scripts/trimiteri/*.test.mjs'

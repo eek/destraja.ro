@@ -74,7 +74,9 @@ export function loadBillMetadata(dataDir = DEFAULT_DATA_DIR) {
       stageDate: p.stadiuData ?? null,
       registered: p.inregistrat ?? null,
       pending,
-      url: `${BASE_URL}/camera/${p.slug}`,
+      senat: p.senat ?? null,
+      // Un proiect venit de la Senat are o singură pagină, la Senat.
+      url: p.senat ? `${BASE_URL}/legi/${p.senat}` : `${BASE_URL}/camera/${p.slug}`,
       sourceUrl: p.url ?? null,
     });
   };

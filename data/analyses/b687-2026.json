@@ -32,10 +32,10 @@
   "consensus": {
     "riskScore": 6.7,
     "riskLevel": "yellow",
-    "plainTitle": "Reguli noi pentru trotinete, dar și curs obligatoriu pentru bicicliști și amenzi pentru pietonii cu telefonul în mână",
+    "plainTitle": "Reguli noi pentru trotinete, dar și curs obligatoriu pentru bicicliștii fără permis și amenzi pietonilor cu telefonul în mână la traversare",
     "summaryTlDr": "Partea despre operatorii de trotinete închiriate e bine construită, iar protecția datelor este peste media legislativă. În schimb, proiectul extinde măsuri gândite pentru trotinete la toți bicicliștii și la pietoni, cu amenzi de ordinul miilor de lei pentru fapte minore și cu un curs plătit, obligatoriu pentru oricine nu are permis.",
     "initiatorClaim": "Inițiatorii invocă creșterea accidentelor cu trotinete (1.840 în 2025 față de 1.210 în 2024, 48 de decese din 2020). Vor să consolideze pregătirea utilizatorilor, protejarea trotuarelor și răspunderea proprie a operatorilor de închiriere.",
-    "realityCheck": "Pe lângă obligațiile operatorilor (verificare vârstă și instruire, identificator, evidență, date cu termene clare de păstrare), proiectul impune oricărui biciclist fără permis un curs la o școală de șoferi și cască pe carosabil indiferent de vârstă. Mai cere lumini în stare de funcționare și ziua, sancționate în clasa a IV-a. Pietonul care ține telefonul în mână la traversare primește o amendă de clasa a III-a (orientativ ~2.400–3.500 lei la valoarea actuală a punctului-amendă), iar toate trotinetele, inclusiv cele private, trebuie asigurate RCA, deși nu sunt înmatriculate.",
+    "realityCheck": "Pe lângă obligațiile operatorilor (verificare vârstă și instruire, identificator, evidență, date cu termene clare de păstrare), proiectul impune oricărui biciclist fără permis un curs la o școală de șoferi și cască pe carosabil indiferent de vârstă. Mai cere lumini în stare de funcționare și ziua, sancționate în clasa a IV-a. Pietonul care ține telefonul în mână la traversare primește o amendă de clasa a III-a (orientativ ~2.400–3.500 lei la valoarea actuală a punctului-amendă), iar toate trotinetele, inclusiv cele private, trebuie asigurate RCA, deși nu sunt înmatriculate. Vârsta minimă pentru a conduce o trotinetă electrică crește de la 14 la 16 ani.",
     "affectedGroups": [
       "Toți cetățenii",
       "Șoferi & Auto",
@@ -172,5 +172,76 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-10T08:08:48.585Z",
+    "checkedAt": "2026-12-23T17:58:48.348Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Reguli noi pentru trotinete, dar și curs obligatoriu pentru bicicliști și amenzi pentru pietonii cu telefonul în mână",
+        "proofs": [
+          {
+            "wrong": "curs obligatoriu pentru bicicliști",
+            "why": "Cursul nu e cerut tuturor bicicliștilor: cei cu permis de conducere valabil sunt exceptați.",
+            "quote": "Sunt exceptate persoanele care dețin permis de conducere valabil pentru orice categorie de vehicule.",
+            "article": "art. I pct. 5 (art. 70 alin. (2¹))"
+          },
+          {
+            "wrong": "amenzi pentru pietonii cu telefonul în mână",
+            "why": "Interdicția și amenda privesc doar folosirea telefonului în timpul traversării, nu orice pieton cu telefonul în mână.",
+            "quote": "În timpul traversării, pietonilor le este interzisă utilizarea prin ținerea în mână ori folosirea cu mâinile, în orice mod, a telefoanelor mobile",
+            "article": "art. I pct. 11 (art. 72 alin. (3))"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Pe lângă obligațiile operatorilor (verificare vârstă și instruire, identificator, evidență, date cu termene clare de păstrare), proiectul impune oricărui biciclist fără permis un curs la o școală de șoferi și cască pe carosabil indiferent de vârstă. Mai cere lumini în stare de funcționare și ziua, sancționate în clasa a IV-a. Pietonul care ține telefonul în mână la traversare primește o amendă de clasa a III-a (orientativ ~2.400–3.500 lei la valoarea actuală a punctului-amendă), iar toate trotinetele, inclusiv cele private, trebuie asigurate RCA, deși nu sunt înmatriculate.",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Lipsea faptul că tinerii de 14–15 ani pierd dreptul de a conduce trotineta electrică pe drumurile publice.",
+            "quote": "iar pentru a conduce o trotinetă electrică pe drumurile publice, conducătorul acesteia trebuie să aibă vârsta de cel puțin 16 ani",
+            "article": "art. I pct. 4 (art. 70 alin. (2))",
+            "found": "codex"
+          },
+          {
+            "wrong": null,
+            "why": "Legea în vigoare permite conducerea trotinetei electrice de la 14 ani.",
+            "quote": "Pentru a conduce o bicicletă sau o trotinetă electrică pe drumurile publice, conducătorul acesteia trebuie să aibă vârsta de cel puțin 14 ani.",
+            "article": "art. 70 alin. (2) din OUG nr. 195/2002, în vigoare",
+            "found": "codex"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Amendă pentru operatorii care lasă trotinete pe trotuare",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul omite să sancționeze operatorii care nu înlătură în 4 ore trotinetele ce blochează trotuarele și accesul.",
+            "said": "art. 105¹ omite să sancționeze obligațiile operatorilor de la art. 70² alin. (2) lit. h) (asigurarea RCA) și lit. j)"
+          },
+          {
+            "model": "claude",
+            "says": "Obligația operatorilor de a lăsa libere trotuarele rămâne fără sancțiune.",
+            "said": "Obligația pe care expunerea o prezintă drept miez al protecției pietonilor rămâne fără sancțiune."
+          },
+          {
+            "model": "codex",
+            "says": "Lipsa din lista specială de amenzi nu înseamnă impunitate; se aplică sancțiunile generale.",
+            "said": "trebuie corelat cu sancțiunile generale aplicabile, fără a presupune impunitate"
+          }
+        ],
+        "text": "Art. 105¹ dă amenzi doar pentru lit. a)–g) și i) ale art. 70² alin. (2). Pentru lit. j) (trotuare libere) și lit. h) proiectul nu stabilește amendă, iar alte sancțiuni nu apar în texte. Au dreptate Gemini și Claude.",
+        "article": "art. I pct. 19 (art. 105¹ alin. (1) lit. c))",
+        "quote": "c) neîndeplinirea obligațiilor prevăzute la art. 70² alin. (2) lit. d), e), g) și i);"
+      }
+    ]
   }
 }

@@ -2,7 +2,7 @@
   "billId": "PL-x 333/2020",
   "slug": "plx-333-2020",
   "version": "senat",
-  "updatedAt": "2026-12-12T05:30:19.196Z",
+  "updatedAt": "2026-12-23T15:04:03.269Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -12,53 +12,133 @@
     "memoSupplied": 4819,
     "marker": "SF-7B8D4F09"
   },
+  "promptVersion": "22e2cc3b",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/plx-333-2020.json",
     "form": "senat",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: fără răspuns în 45 s"
+    "textHash": "7b8d4f0952ccfa06",
+    "fetchedAt": "2026-12-14T07:57:59.260Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 1,
+    "articlesFound": 0,
+    "articlesShown": 0,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 24797,
+    "truncated": false,
+    "included": true,
+    "key": "ddc977953be1da04"
   },
   "consensus": {
-    "riskScore": 7,
-    "riskLevel": "red",
-    "plainTitle": "Medicina legală: experți privați sub controlul sistemului public",
-    "summaryTlDr": "Medicii legiști pot pierde dreptul de a efectua expertize printr-un regim disciplinar insuficient definit, iar cei condamnați pentru fapte profesionale trebuie să aștepte încă trei ani după reabilitare pentru a solicita reînscrierea. Proiectul aduce garanții utile pentru participarea experților aleși de părți, dar concentrează autorizarea, controlul și sancționarea într-un organism dominat de conducerea sistemului public.",
-    "initiatorClaim": "Inițiatorii promit expertize mai bune, independență profesională și acces la servicii indiferent de venituri. Susțin că liberalizarea va permite experților independenți să producă documente cu valoare probantă egală cu cele ale experților oficiali.",
-    "realityCheck": "Experții riscă suspendarea pentru 3–12 luni sau retragerea calității profesionale, fără ca legea să definească suficient abaterile și procedura disciplinară; persoanele reabilitate primesc o interdicție suplimentară de reînscriere de trei ani. Părțile își plătesc expertul independent, iar accesul acestuia la arhive depinde de acordul scris al conducerii instituției și de plată; lucrările dispuse de organele judiciare beneficiază, în principiu, de avansarea cheltuielilor de către stat. Textul păstrează exclusivitatea instituțiilor asupra lucrărilor oficiale, integrează opiniile independente în raportul acestora și acordă personalului public avantaje salariale cu impact bugetar necuantificat în documentele furnizate.",
+    "riskScore": 6.7,
+    "riskLevel": "yellow",
+    "plainTitle": "Legea medicinei legale: experți privați sub control public și avize fără termen",
+    "summaryTlDr": "Medicii legiști, publici sau privați, își pot pierde dreptul de a face expertize pentru „abateri” pe care legea nu le definește, iar contestația ajunge tot la Consiliul care i-a sancționat. Oamenii aflați în procese pierd termenele maxime de 30 și 40 de zile pentru avizele medico-legale, deși legea aduce și lucruri utile, precum recunoașterea experților independenți.",
+    "initiatorClaim": "Inițiatorii spun că vor să liberalizeze expertiza medico-legală printr-un corp de experți independenți autofinanțați, păstrând și consolidând sistemul public. Promit expertize mai bune, imparțiale și accesibile indiferent de venituri.",
+    "realityCheck": "Experții sunt autorizați, evaluați, sancționați și radiați de Consiliul Național de Medicină Legală, dominat de conducători și profesori din sistemul public, în care experții independenți au un singur loc. Liberalizarea este limitată: raportul oficial rămâne al instituțiilor publice, iar opinia expertului privat este inclusă în el și supusă avizării. Din legea actuală dispar termenele pentru avize și plafonul de 25% pentru indemnizațiile membrilor comisiilor, iar tarifele nu mai sunt stabilite prin hotărâre a Guvernului.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Sănătate & Educație",
       "Angajați & HR",
-      "IMM & Antreprenori"
+      "Toți cetățenii"
     ],
     "senatForm": {
-      "articleRef": "Art. 14 alin. (3) și art. 38 alin. (3)",
-      "proposalContent": "Art. 14 alin. (3) și art. 38 alin. (3) vor avea următorul cuprins: «Expertul radiat ca urmare a unei condamnări poate solicita reînscrierea de la data reabilitării, dacă îndeplinește celelalte condiții legale. Condamnarea reabilitată nu împiedică reînscrierea, prin derogare de la art. 32 alin. (1) lit. e).»",
-      "argumentation": "Așteptarea suplimentară de trei ani după reabilitare prelungește excluderea profesională fără criterii individuale de necesitate. Amendamentul permite examinarea cererii imediat după reabilitare și înlătură contradicția cu interdicția generală din art. 32 alin. (1) lit. e), păstrând celelalte condiții de autorizare.",
-      "otherComments": "Amendamentul nu produce reînscrierea automată. Separat, sunt necesare definirea abaterilor și a procedurii disciplinare, garanții de imparțialitate, criterii pentru accesul la arhive și dispoziții tranzitorii care să asigure continuitatea activității până la adoptarea noilor norme."
+      "articleRef": "Art. 38 alin. (2)",
+      "proposalContent": "(2) Sancțiunea se aplică motivat, după ascultarea expertului. Contestația se depune în 15 zile și se soluționează în 30 de zile de o comisie din care nu fac parte persoanele care au aplicat sancțiunea. Decizia poate fi atacată la instanța de contencios administrativ, potrivit Legii nr. 554/2004.",
+      "argumentation": "Consiliul autorizează, evaluează, sancționează și judecă și contestația. Un expert poate fi suspendat până la un an sau radiat fără garanția unei analize imparțiale. Ascultarea, motivarea, o comisie separată și calea expresă la instanță protejează independența expertului și încrederea în expertize.",
+      "otherComments": "Propun și: definirea abaterilor la art. 38; reintroducerea termenelor de 40 și 30 de zile pentru avize la art. 25 și 26; stabilirea tarifelor prin hotărâre a Guvernului la art. 40; intrarea în vigoare la 60 de zile de la publicare, pentru a evita golul creat de abrogarea HG 774/2000 la art. 41."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 104344,
+      "sourceEndMarker": "SF-7B8D4F09",
+      "riskScore": 8,
+      "riskLevel": "red",
+      "plainTitle": "Medicina legală: dispar termenele avizelor din procese și cresc tarifele și salariile",
+      "verdictShort": "Oamenii aflați în procese penale sau civile riscă amânări fără termen ale avizelor medico-legale, blocarea accesului expertului lor la arhive și tarife stabilite chiar de rețeaua de medicină legală, în timp ce contribuabilii plătesc creșteri salariale de minimum 30% fără sursă de finanțare. Promisa liberalizare a experților independenți este blocată de subordonarea lor totală față de instituțiile publice concurente.",
+      "initiatorClaim": "Inițiatorii susțin că liberalizează medicina legală prin crearea unui corp de experți independenți cu documente de valoare probantă egală celor oficiale, cresc calitatea și independența actelor în cazuri de malpraxis sau asigurări și mențin tarife accesibile tuturor cetățenilor.",
+      "realityCheck": "În realitate, instituțiile publice își păstrează monopolul asupra expertizelor oficiale (Art. 4), iar experții independenți pot doar să asiste și să depună opinii integrate în raportul oficial și avizate de IML, fiind autorizați, reevaluați la 3 ani și sancționați până la radiere de un consiliu (CNML) dominat de directorii IML-urilor publice. În paralel, proiectul elimină termenele legale de 30 și 40 de zile pentru avizele medico-legale, permite directorilor IML să blocheze accesul experților numiți de instanță la arhive, transferă stabilirea tarifelor de la Guvern către CNML cu scumpire anuală automată și introduce majorări salariale și sporuri neplafonate fără sursă de finanțare.",
+      "blindSpotsCaught": "Capcană majoră de aplicare în Art. 39 și Art. 41: spre deosebire de OG 1/2000 (art. 36), proiectul nu amână intrarea în vigoare cu 60 de zile, astfel că legea intră în vigoare la 3 zile de la publicare și abrogă imediat OG 1/2000 și regulamentul HG 774/2000, lăsând sistemul fără regulament și norme procedurale cel puțin 57 de zile (termenul de adoptare din Art. 39 alin. 2–3). Totodată, se desființează Consiliul interministerial de analiză și evaluare (OG 1/2000 art. 29–31), se impune obligativitatea hotărârilor CNML prin simpla afișare pe un site (Art. 12 alin. 6), serviciile județene sunt mutate în structura spitalelor județene dar finanțate prin IML fără norme tranzitorii (Art. 5, Art. 30), iar Art. 5 alin. (3) și Art. 6 alin. (4) impun acreditarea pe standardul „ISO 9002”, retras internațional din anul 2000.",
+      "constitutionalityNote": "Multiple vicii serioase de neconstituționalitate: (1) Art. 138 alin. (5) și Art. 111 alin. (1) teza a II-a — instituirea de creșteri salariale de minimum 30%, derogări de la plafonul sporurilor și indemnizații neplafonate (Art. 5 alin. 4–7, Art. 24) fără indicarea sursei de finanțare; (2) Art. 73 alin. (3) lit. p) și h) — adoptat de Senat ca lege ordinară (Art. 76 alin. 2), deși reglementează încadrarea în condiții deosebite de muncă (protecție socială/pensii), restricții privind încetarea contractelor de muncă și prelungirea incapacităților cu 3 ani după reabilitarea penală; (3) Art. 1 alin. (5) — lipsă de previzibilitate (abateri disciplinare nespecificate în lege, acte obligatorii ale CNML publicate doar pe un site web, referire la standardul retras ISO 9002, gol normativ de 57 de zile); (4) Art. 21 alin. (3) și Art. 24 — eliminarea termenelor de avizare și dreptul discreționar al directorului IML de a bloca accesul la arhive afectează termenul rezonabil și dreptul la apărare.",
+      "euLawNote": "Se aplică Directiva (UE) 2018/958 privind testul de proporționalitate înainte de reglementarea profesiilor (proiectul impune autorizare, reevaluare obligatorie la 3 ani, condiție de cetățenie și restricții de practică pentru experții independenți fără o analiză prealabilă de proporționalitate). De asemenea, atribuirea către un consiliu dominat de prestatorii publici (CNML) a puterii de a autoriza, reglementa, tarifa și radia concurenții privați încalcă principiile concurenței din Art. 102 și Art. 106 TFUE (jurisprudența CJUE privind conflictul de interese dintre rolul de operator și cel de autoritate de reglementare).",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație",
+        "Angajați & HR",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Părțile din procesele penale și civile (victime, inculpați, pacienți în litigii de malpraxis) pierd termenele maxime de 30 și 40 de zile în care comisiile medico-legale erau obligate să emită avizele (existente în OG 1/2000 art. 24–25, eliminate în Art. 25–26), iar expertul independent numit de judecător la cererea părții nu poate accesa arhivele instituțiilor medico-legale decât cu acordul scris al directorului IML și contra cost (Art. 35 alin. 5).",
+        "Cetățenii și bugetele judiciare vor plăti tarife stabilite nu prin hotărâre de Guvern (ca în OG 1/2000 art. 35), ci prin decizia Consiliului Național de Medicină Legală aprobată prin ordin al ministrului sănătății, cu indexare automată anuală cu inflația (Art. 40), sumele rămânând exclusiv la instituțiile de medicină legală (Art. 30 alin. 4).",
+        "Medicii legiști independenți nu primesc dreptul promis de a emite expertize proprii cu forță probantă egală (Art. 4, Art. 34) și ajung sub controlul concurenților lor direcți: CNML — format aproape exclusiv din directori IML, profesori din sistemul public și reprezentanți ai statului, cu un singur membru independent (Art. 12) — îi autorizează, îi reevaluează obligatoriu la 3 ani și îi poate suspenda sau radia (Art. 5, Art. 32, Art. 38), soluționând tot el contestațiile (Art. 14 alin. 2, Art. 38 alin. 2).",
+        "Contribuabilii suportă cheltuieli bugetare permanente fără sursă de finanțare: salarii de încadrare cu cel puțin 30% mai mari față de restul sistemului medical public, sporul maxim prin derogare de la plafonul art. 25 din Legea nr. 153/2017, încadrarea tuturor locurilor de muncă în condiții deosebite (Art. 5 alin. 4–7) și eliminarea plafonului de 25% la indemnizațiile membrilor comisiilor (Art. 24, față de OG 1/2000 art. 23 alin. 2).",
+        "Angajații din medicina legală publică — inclusiv personalul auxiliar — au condiționate de acordul CNML sau al IML-urilor nu doar angajarea și transferul, ci și detașarea și încetarea contractului individual de muncă (Art. 11), iar experții radiați după o condamnare profesională nu pot cere reînscrierea decât la 3 ani după reabilitare (Art. 14 alin. 3, Art. 38 alin. 3)."
+      ],
+      "senatForm": {
+        "articleRef": "Art. 25, Art. 26, Art. 35(5), Art. 40 și Art. 41",
+        "proposalContent": "Reintroduceți termenele maxime de 40 zile (Art. 25) și 30 zile (Art. 26) pentru avizele medico-legale. La Art. 35(5), eliminați acordul directorului IML pentru accesul la arhive al experților numiți de instanță. La Art. 40, păstrați stabilirea tarifelor prin HG. La Art. 41, amânați intrarea în vigoare cu 60 de zile de la publicare.",
+        "argumentation": "Eliminarea termenelor de 30/40 zile din OG 1/2000 blochează procesele penale și civile. Blocarea accesului la arhive de către directorul IML încalcă dreptul la apărare. Fixarea tarifelor de către CNML creează conflict de interese, iar abrogarea OG 1/2000 și HG 774/2000 la 3 zile lasă sistemul fără regulament 57 de zile.",
+        "otherComments": "Revizuiți Art. 5(4)-(7) și Art. 24 (creșteri salariale, derogare de la Legea 153/2017 și indemnizații fără plafon fără sursă de finanțare - art. 138(5) Constituție), eliminați controlul CNML asupra experților independenți (concurenți direcți) și corectați trimiterea la standardul retras ISO 9002 (Art. 5). Proiectul necesită adoptare ca lege organică."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "claude-opus-5-6",
+      "durationMs": 43162,
+      "sourceEndMarker": "SF-7B8D4F09",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Legea medicinei legale: experți privați sub control public și avize fără termen",
+      "verdictShort": "Medicii legiști, publici sau privați, își pot pierde dreptul de a face expertize pentru „abateri” pe care legea nu le definește, iar contestația ajunge tot la Consiliul care i-a sancționat. Oamenii aflați în procese pierd termenele maxime de 30 și 40 de zile pentru avizele medico-legale, deși legea aduce și lucruri utile, precum recunoașterea experților independenți.",
+      "initiatorClaim": "Inițiatorii spun că vor să liberalizeze expertiza medico-legală printr-un corp de experți independenți autofinanțați, păstrând și consolidând sistemul public. Promit expertize mai bune, imparțiale și accesibile indiferent de venituri.",
+      "realityCheck": "Experții sunt autorizați, evaluați, sancționați și radiați de Consiliul Național de Medicină Legală, dominat de conducători și profesori din sistemul public, în care experții independenți au un singur loc. Liberalizarea este limitată: raportul oficial rămâne al instituțiilor publice, iar opinia expertului privat este inclusă în el și supusă avizării. Din legea actuală dispar termenele pentru avize și plafonul de 25% pentru indemnizațiile membrilor comisiilor, iar tarifele nu mai sunt stabilite prin hotărâre a Guvernului.",
+      "blindSpotsCaught": "Art. 41 abrogă OG 1/2000 și regulamentul ei, HG 774/2000, chiar la intrarea în vigoare a legii, dar noul regulament poate veni în 60 de zile de la publicare, deci poate apărea un gol de reglementare. Art. 32 cere și experților oficiali să fie „autorizați la zi” de Consiliu, fără o perioadă de tranziție pentru legiștii deja în funcție. În plus, art. 32 exclude orice persoană condamnată definitiv pentru o infracțiune legată de profesie, în timp ce art. 14 și 38 permit reînscrierea la 3 ani după reabilitare. Dispare și plafonul lunar de 25% din salariul de bază pentru indemnizațiile membrilor comisiilor (art. 23 alin. (2) din OG 1/2000).",
+      "constitutionalityNote": "Cea mai serioasă problemă ține de claritatea legii (art. 1 alin. (5)): abaterile disciplinare nu sunt definite, iar condițiile de reînscriere se contrazic. Accesul la justiție (art. 21 și art. 126 alin. (6)) nu este înlăturat, deoarece contenciosul administrativ rămâne aplicabil potrivit regulilor generale, dar textul ar trebui să prevadă expres calea la instanță. Lipsa termenelor pentru avize poate afecta soluționarea cauzelor într-un termen rezonabil (art. 21 alin. (3)), iar restricțiile de acces la arhive pot îngreuna apărarea (art. 24). Majorările salariale fără sursă de finanțare indicată ridică o problemă față de art. 138 alin. (5). Nu se observă o aplicare retroactivă expresă.",
+      "euLawNote": "Directiva (UE) 2018/958 cere o evaluare a proporționalității înainte de introducerea unor condiții noi de acces la profesiile reglementate sau de exercitare a lor. Este relevantă pentru autorizarea de către Consiliu, atestatul reevaluat la 3 ani și înscrierea pe listă, cerute în plus față de specialitatea medicală și autorizația de liberă practică. Expunerea de motive nu prezintă o asemenea evaluare.",
+      "affectedGroups": [
+        "Justiție & Drepturi Civile",
+        "Sănătate & Educație",
+        "Angajați & HR",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Medicii legiști pot fi suspendați între 3 luni și un an sau radiați de pe lista experților pentru „abateri comise în exercitarea activității”, fără ca legea să spună ce fapte atrag fiecare sancțiune (art. 38). Contestația se depune în 15 zile la același Consiliu, al cărui președinte desemnează comisia de contestație (art. 14 alin. (2)).",
+        "Victimele, inculpații și pacienții care reclamă malpraxis pierd termenele maxime pentru avize. Legea actuală cere avizul Comisiei superioare în cel mult 40 de zile și pe cel al comisiilor de avizare în cel mult 30 de zile (art. 24 și 25 din OG 1/2000); art. 25 și 26 din proiect nu mai prevăd niciun termen, ceea ce poate prelungi procesele.",
+        "Partea care solicită o lucrare medico-legală trebuie să o plătească (art. 8 alin. (1) lit. d)), regulă care nu apare în art. 8 din ordonanța actuală. Textul nu prevede vreo scutire sau reducere pentru cei fără bani, deși expunerea de motive promite acces indiferent de venituri.",
+        "Tarifele nu mai sunt stabilite prin hotărâre a Guvernului, ci prin decizia Consiliului, aprobată prin ordin al ministrului sănătății, cu actualizare anuală cu inflația (art. 40). Din Consiliu fac parte directorii institutelor care încasează aceste tarife.",
+        "Expertul independent are acces la datele din arhivele instituțiilor medico-legale numai cu acordul scris al conducătorului instituției și contra cost (art. 35 alin. (5)). Legea nu prevede criterii de refuz, termen de răspuns sau o cale specială de contestare.",
+        "Personalul din instituțiile publice de medicină legală primește un salariu de încadrare cu cel puțin 30% mai mare decât cel al personalului similar din sistemul medical public (art. 5 alin. (5)). Expunerea de motive nu indică nici costul, nici sursa de finanțare."
+      ],
+      "senatForm": {
+        "articleRef": "Art. 38 alin. (2)",
+        "proposalContent": "(2) Sancțiunea se aplică motivat, după ascultarea expertului. Contestația se depune în 15 zile și se soluționează în 30 de zile de o comisie din care nu fac parte persoanele care au aplicat sancțiunea. Decizia poate fi atacată la instanța de contencios administrativ, potrivit Legii nr. 554/2004.",
+        "argumentation": "Consiliul autorizează, evaluează, sancționează și judecă și contestația. Un expert poate fi suspendat până la un an sau radiat fără garanția unei analize imparțiale. Ascultarea, motivarea, o comisie separată și calea expresă la instanță protejează independența expertului și încrederea în expertize.",
+        "otherComments": "Propun și: definirea abaterilor la art. 38; reintroducerea termenelor de 40 și 30 de zile pentru avize la art. 25 și 26; stabilirea tarifelor prin hotărâre a Guvernului la art. 40; intrarea în vigoare la 60 de zile de la publicare, pentru a evita golul creat de abrogarea HG 774/2000 la art. 41."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "durationMs": 118520,
+      "modelId": "gpt-6.1-sol",
+      "durationMs": 114744,
       "sourceEndMarker": "SF-7B8D4F09",
       "riskScore": 7,
       "riskLevel": "red",
-      "plainTitle": "Medicina legală: experți privați sub controlul sistemului public",
-      "verdictShort": "Medicii legiști pot pierde dreptul de a efectua expertize printr-un regim disciplinar insuficient definit, iar cei condamnați pentru fapte profesionale trebuie să aștepte încă trei ani după reabilitare pentru a solicita reînscrierea. Proiectul aduce garanții utile pentru participarea experților aleși de părți, dar concentrează autorizarea, controlul și sancționarea într-un organism dominat de conducerea sistemului public.",
-      "initiatorClaim": "Inițiatorii promit expertize mai bune, independență profesională și acces la servicii indiferent de venituri. Susțin că liberalizarea va permite experților independenți să producă documente cu valoare probantă egală cu cele ale experților oficiali.",
-      "realityCheck": "Experții riscă suspendarea pentru 3–12 luni sau retragerea calității profesionale, fără ca legea să definească suficient abaterile și procedura disciplinară; persoanele reabilitate primesc o interdicție suplimentară de reînscriere de trei ani. Părțile își plătesc expertul independent, iar accesul acestuia la arhive depinde de acordul scris al conducerii instituției și de plată; lucrările dispuse de organele judiciare beneficiază, în principiu, de avansarea cheltuielilor de către stat. Textul păstrează exclusivitatea instituțiilor asupra lucrărilor oficiale, integrează opiniile independente în raportul acestora și acordă personalului public avantaje salariale cu impact bugetar necuantificat în documentele furnizate.",
+      "plainTitle": "Medicina legală: experți privați, dar control profesional concentrat și garanții incomplete",
+      "verdictShort": "Medicii legiști își pot pierde dreptul de a efectua expertize prin sancțiuni ale unui consiliu care controlează și accesul pe piață, fără abateri suficient definite și fără o procedură disciplinară completă în lege. Proiectul deschide participarea experților independenți, dar elimină și plafoane ori termene existente și lasă reorganizarea fără o tranziție clară.",
+      "initiatorClaim": "Inițiatorii promit expertize mai bune, independență profesională și acces financiar pentru cetățeni, prin consolidarea sistemului public și dezvoltarea unui corp de experți independenți. Susțin și egalitatea valorii probante a documentelor experților independenți cu cele ale experților oficiali.",
+      "realityCheck": "Experții independenți primesc un statut explicit și drepturi de participare, dar autorizarea, evaluarea periodică și sancționarea lor sunt concentrate la Consiliul Național de Medicină Legală, în care conducerea sistemului public are un rol important. Cetățenii plătesc deja servicii și experți aleși, însă proiectul adaugă o formulare ambiguă despre plata lucrărilor solicitate de părți și condiționează accesul la arhive de acordul conducerii și de plată. Monopolul instituțional public asupra lucrărilor oficiale este păstrat, iar includerea opiniei independente în raport nu stabilește automat o valoare probantă egală: regulile codurilor de procedură rămân aplicabile.",
+      "blindSpotsCaught": "Cele mai importante eliminări sunt ascunse în efectul art. 41: plafonul special al indemnizațiilor și termenele de avizare dispar deoarece vechea ordonanță este abrogată integral. Dispare și Consiliul de analiză și evaluare prevăzut de art. 29-31 din OG, fără ca atribuțiile generale de control ale ministerului să dispară. Art. 40 mută aprobarea tarifelor de la Guvern la ministrul sănătății, la propunerea Consiliului, și impune actualizarea anuală cu inflația, fără un mecanism propriu de accesibilitate financiară pentru persoanele cu venituri mici.",
+      "constitutionalityNote": "Riscurile principale privesc art. 1 alin. (5) din Constituție: abateri disciplinare insuficient determinate, proceduri interne necorelate, condiții neclare de acces la arhive și tranziție incompletă. Suspendarea și retragerea calității de expert, inclusiv restricția suplimentară după reabilitare, trebuie justificate și proporționale în raport cu art. 41 și, după caz, art. 53. Art. 21 și 24 cer acces efectiv la justiție și apărare; simpla omisiune a unei căi judiciare speciale nu suprimă contenciosul de drept comun. Art. 23 alin. (12) nu este temeiul principal, deoarece proiectul nu instituie infracțiuni ori pedepse penale. Textul nu dispune expres sancționarea retroactivă a unor fapte anterioare; aplicarea noilor sancțiuni unor asemenea fapte ar ridica problema art. 15 alin. (2). Cheltuielile suplimentare trebuie fundamentate potrivit art. 138 alin. (5), iar obligațiile de informare bugetară din art. 111 trebuie respectate; existența finanțării prin bugetul Ministerului Sănătății nu dovedește singură nici conformitatea, nici neconstituționalitatea.",
+      "euLawNote": "Directiva (UE) 2018/958 este relevantă pentru adoptarea unor noi restricții privind accesul la o profesie reglementată sau exercitarea ei: cere evaluarea prealabilă, obiectivă și proporțională a condițiilor precum autorizarea, reevaluarea și cerințele de calificare. Rolul reprezentanților sistemului public în controlul concurenților independenți impune atenție asupra obiectivității evaluării și a alternativelor mai puțin restrictive. Directiva nu obligă, prin ea însăși, la privatizarea expertizei medico-legale. Directiva 2005/36/CE este relevantă pentru recunoașterea calificărilor profesionale în situațiile transfrontaliere acoperite de aceasta. Nu rezultă o obligație TRIS din Directiva (UE) 2015/1535 doar pentru că proiectul reglementează servicii medicale și invocă standarde ISO.",
       "affectedGroups": [
         "Justiție & Drepturi Civile",
         "Sănătate & Educație",
@@ -66,24 +146,71 @@
         "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Medicii legiști oficiali și independenți pot fi suspendați sau radiați de CNML, pierzând dreptul de a efectua expertize și veniturile aferente. Art. 38 nu definește concret abaterile și criteriile de individualizare, iar art. 14 și 38 prevăd căi interne de contestare necorelate. Aceste dispoziții nu exclud, prin ele însele, accesul la instanță.",
-        "Experții radiați pentru o condamnare legată de profesie pot solicita reînscrierea abia după trei ani de la reabilitare, potrivit art. 14 alin. (3) și art. 38 alin. (3). În plus, art. 32 alin. (1) lit. e) interzice accesul persoanei care a suferit o asemenea condamnare, fără excepție expresă pentru reabilitare: condiția de acces trebuie corelată cu posibilitatea reînscrierii.",
-        "Persoanele care vor un expert propriu suportă costul acestuia, conform art. 35 alin. (1). Expertul are formal aceleași drepturi ca expertul oficial, dar accesul la arhive este condiționat de acordul conducerii instituției și de plată, fără criterii, termen sau motivare obligatorie a refuzului, conform alin. (5).",
-        "Experții independenți sunt autorizați și evaluați de CNML, în care conducătorii și reprezentanții sistemului public au o prezență dominantă, potrivit art. 12 și 32. Art. 4, 22, 26 și 34 păstrează controlul instituțional asupra raportului oficial și avizării opiniilor independente; liberalizarea este limitată, iar riscul de control asupra concurenților necesită garanții.",
-        "Personalul public primește un salariu de încadrare cu cel puțin 30% peste cel al personalului comparabil, iar anumite categorii primesc sporul maxim, cu derogare expresă de la plafonul art. 25 din Legea-cadru nr. 153/2017. Art. 5 alin. (4)–(7) și art. 24 produc și alte obligații financiare, fără o estimare de cost în materialele furnizate.",
-        "Art. 41 abrogă imediat OG nr. 1/2000 și regulamentul aprobat prin HG nr. 774/2000, însă art. 39 permite adoptarea noilor norme în 60 de zile de la publicare. Fără o dată specială de intrare în vigoare și fără reguli de continuitate, apare un risc de întrerupere a cadrului procedural; nu se precizează nici tratamentul autorizărilor și lucrărilor în curs."
+        "Experții oficiali și independenți pot fi suspendați între 3 luni și un an sau pot pierde calitatea de expert, potrivit art. 38. Legea enumeră sancțiunile, dar nu definește suficient abaterile și nu reglementează complet audierea, apărarea, termenele și imparțialitatea soluționării. Art. 14 și 38 prevăd căi interne parțial suprapuse; accesul la instanță potrivit dreptului comun nu este însă eliminat.",
+        "Expertul radiat în urma unei condamnări legate de profesie poate cere reînscrierea abia după încă 3 ani de la reabilitare, potrivit art. 14 alin. (3) și art. 38 alin. (3). Așadar, restricția profesională continuă și după reabilitare, fără o justificare individualizată prevăzută aici. Nu există însă o dispoziție care să ordone automat radierea tuturor experților cu condamnări anterioare.",
+        "Pentru justițiabili, art. 8 alin. (1) lit. d) poate genera dispute privind cine avansează costul unei probe: partea solicitantă sau statul, dacă organul judiciar dispune expertiza. Plata serviciilor și a expertului ales exista deja în OG nr. 1/2000; noutatea problematică este formularea acestei obligații. Art. 35 alin. (5) introduce și acordul scris al conducerii, plus plata, pentru accesul la arhive, fără criterii proprii pentru refuz; garanțiile procesuale generale continuă să se aplice.",
+        "Prin abrogarea integrală a OG nr. 1/2000 dispare plafonul special lunar de 25% din salariul de bază pentru indemnizațiile membrilor comisiilor și ale persoanelor cooptate; art. 24 nu introduce unul echivalent. Art. 5 alin. (5)-(7) prevede salariul de încadrare cu minimum 30% peste reperul indicat, sporul maxim pentru anumite activități și derogarea de la plafonarea sporurilor din art. 25 al Legii nr. 153/2017. Aceste reguli au impact bugetar; eliminarea plafonului special al indemnizațiilor nu înlătură automat toate limitele generale aplicabile.",
+        "Dispar termenele speciale de maximum 40 de zile pentru avizul Comisiei superioare și de 30 de zile pentru avizele teritoriale, existente în art. 24 și 25 din OG nr. 1/2000. Art. 25-26 din proiect cer informări și comunicări, dar nu le înlocuiesc cu termene maxime. Pacienții, victimele și persoanele cercetate pierd astfel o garanție sectorială împotriva întârzierilor, chiar dacă termenele judiciare și remediile generale rămân disponibile.",
+        "Nu este o liberalizare completă: art. 4 păstrează exclusivitatea instituțiilor publice pentru lucrările oficiale, exclusivitate existentă și anterior, iar art. 34 integrează opinia independentului în raportul instituției. Participarea plătită a unui expert ales exista deja în art. 33 din OG nr. 1/2000. În schimb, autorizarea periodică și disciplina independenților sunt consolidate la Consiliu, iar art. 26 extinde explicit avizarea și asupra actelor propriului institut, ceea ce cere garanții clare împotriva verificării propriei lucrări.",
+        "Art. 41 abrogă imediat atât OG nr. 1/2000, cât și regulamentul său, dar art. 39 permite adoptarea noilor norme în 60 de zile de la publicare. În lipsa unei date speciale, legea intră în vigoare potrivit termenului constituțional de 3 zile. Nu sunt reglementate suficient continuitatea autorizărilor, dosarele în lucru și transferurile necesare trecerii serviciilor județene de la subordonarea administrativă față de DSP la structura spitalelor, cu finanțare prin institute."
       ],
-      "blindSpotsCaught": "Publicarea online a deciziilor CNML le face obligatorii pentru toți experții, potrivit art. 12 alin. (6), deși limitele acestei puteri normative sunt insuficient delimitate. Directorii pot participa la lucrări și fac parte din structurile de avizare, ceea ce impune aplicarea efectivă a incompatibilităților, nu dovedește automat lipsa imparțialității. Art. 40 impune actualizarea anuală a tarifelor cu inflația, fără o garanție proprie de acces pentru persoanele cu venituri mici; promisiunea accesibilității din expunerea de motive nu devine astfel un drept concret.",
-      "constitutionalityNote": "Principalele riscuri privesc art. 1 alin. (5), art. 41 și art. 53 din Constituție: abateri insuficient definite, delegare normativă largă și restrângerea activității profesionale fără garanții legale suficiente. Art. 23 alin. (12) privește pedepsele penale și nu se aplică automat sancțiunilor disciplinare. Contestarea internă trebuie corelată cu accesul efectiv la instanță, garantat de art. 21 și 52. Condiționarea accesului expertului părții la documente poate afecta dreptul la apărare din art. 24. Nu există o dispoziție expresă de aplicare retroactivă sau de încetare automată a contractelor existente; aplicarea noilor incapacități unor condamnări deja reabilitate ar necesita însă o examinare distinctă prin art. 15 alin. (2). Cheltuielile suplimentare impun verificarea documentelor cerute de art. 111 alin. (1) și art. 138 alin. (5), fără ca lipsa lor să poată fi dedusă numai din extras. Legislația consolidată și dosarul parlamentar nu au putut fi verificate online.",
-      "euLawNote": "Autorizarea obligatorie, reevaluarea trienală și condițiile de acces sau de competență profesională trebuie examinate pentru necesitate, nediscriminare și proporționalitate. Directiva (UE) 2018/958 avea termen de transpunere la 30 iulie 2020, ulterior adoptării formei Senatului din 27 mai 2020; pentru adoptarea ulterioară termenului trebuie verificată evaluarea prealabilă cerută pentru restricțiile profesionale care intră în domeniul directivei. Documentele furnizate nu demonstrează existența acestei evaluări, dar nici nu permit constatarea absenței sale din întregul dosar. Protejarea sănătății și calitatea probelor pot justifica restricții, însă nu justifică automat fiecare condiție sau control exercitat de concurenți. Dreptul UE nu impune prin el însuși liberalizarea integrală a expertizei medico-legale. Textul nu reglementează servicii digitale sau AI, iar publicarea deciziilor pe un site nu declanșează, singură, notificarea TRIS potrivit Directivei (UE) 2015/1535.",
       "senatForm": {
-        "articleRef": "Art. 14 alin. (3) și art. 38 alin. (3)",
-        "proposalContent": "Art. 14 alin. (3) și art. 38 alin. (3) vor avea următorul cuprins: «Expertul radiat ca urmare a unei condamnări poate solicita reînscrierea de la data reabilitării, dacă îndeplinește celelalte condiții legale. Condamnarea reabilitată nu împiedică reînscrierea, prin derogare de la art. 32 alin. (1) lit. e).»",
-        "argumentation": "Așteptarea suplimentară de trei ani după reabilitare prelungește excluderea profesională fără criterii individuale de necesitate. Amendamentul permite examinarea cererii imediat după reabilitare și înlătură contradicția cu interdicția generală din art. 32 alin. (1) lit. e), păstrând celelalte condiții de autorizare.",
-        "otherComments": "Amendamentul nu produce reînscrierea automată. Separat, sunt necesare definirea abaterilor și a procedurii disciplinare, garanții de imparțialitate, criterii pentru accesul la arhive și dispoziții tranzitorii care să asigure continuitatea activității până la adoptarea noilor norme."
+        "articleRef": "Art. 38 – alineat nou (4)",
+        "proposalContent": "Se introduce alin. (4): «Sancțiunile se aplică pentru încălcarea cu vinovăție a obligațiilor legale, proporțional cu gravitatea faptei, după audiere și acces la dosar, prin decizie motivată. Membrii în conflict de interese nu participă. Contestația internă este facultativă. Decizia poate fi atacată în contencios administrativ.»",
+        "argumentation": "Suspendarea sau retragerea calității de expert afectează direct exercitarea profesiei și veniturile. Sunt necesare garanții legale de apărare, imparțialitate și proporționalitate, precum și clarificarea accesului la instanță, în acord cu art. 1 alin. (5), art. 21, 24 și 41 din Constituție.",
+        "otherComments": "Amendamentul trebuie corelat cu art. 14 alin. (2), iar abaterile trebuie definite distinct în lege. Separat, se impun păstrarea termenelor maxime de avizare, a plafonului special al indemnizațiilor și dispoziții tranzitorii pentru autorizații, personal și dosarele în lucru."
       },
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "history": [
+    {
+      "riskScore": 7,
+      "riskLevel": "red",
+      "analyzedAt": "2026-12-12T05:30:19.196Z",
+      "method": "whole-text-v1",
+      "textChars": 47907,
+      "form": "senat",
+      "agyModel": null,
+      "claudeModel": null,
+      "scores": {
+        "agy": null,
+        "claude": null,
+        "codex": 7
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T15:04:03.269Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ],
+  "check": {
+    "analysis": "2026-12-23T15:04:03.269Z",
+    "checkedAt": "2026-12-23T17:53:57.334Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Cine plătește lucrarea medico-legală cerută de o parte",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Partea care cere o lucrare medico-legală trebuie s-o plătească, o regulă nouă față de ordonanța actuală.",
+            "said": "Partea care solicită o lucrare medico-legală trebuie să o plătească (art. 8 alin. (1) lit. d)), regulă care nu apare în art. 8 din ordonanța actuală."
+          },
+          {
+            "model": "codex",
+            "says": "Plata de către părți exista deja în ordonanță. Nouă e doar formularea, care lasă neclar cine avansează costul.",
+            "said": "Plata serviciilor și a expertului ales exista deja în OG nr. 1/2000; noutatea problematică este formularea acestei obligații."
+          }
+        ],
+        "text": "Art. 8 din OG punea lucrările dispuse de organele judiciare doar pe bugetele ministerelor. Lit. d) din proiect e nouă și pune plata pe partea care a cerut lucrarea. Are dreptate Claude.",
+        "article": "art. 8 alin. (1) lit. d) din proiect",
+        "quote": "dacă lucrarea medico-legală a fost solicitată de către una din părți, acesteia îi revine obligația efectuării plății pentru aceasta"
+      }
+    ]
   }
 }

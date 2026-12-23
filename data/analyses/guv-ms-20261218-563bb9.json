@@ -35,7 +35,7 @@
     "plainTitle": "Reguli noi pentru terapeuții alternativi: autorizație de la minister, cabinet autorizat, cursuri obligatorii",
     "summaryTlDr": "Normele erau cerute de lege din 2007 și de ÎCCJ, iar multe garanții sunt bune: consimțământ informat, interdicția promisiunilor de vindecare, dreptul la apărare. Problema este că terapeuții care lucrează deja (masaj, reflexoterapie, yoga terapeutică, naturopatie etc.) nu primesc niciun drept de a continua cât timp așteaptă autorizația. Iar autorizația depinde de curriculumuri, examene și un Ordin profesional care încă nu există.",
     "initiatorClaim": "Ministerul Sănătății spune că execută Decizia ÎCCJ nr. 1249/2025 și operaționalizează Legea nr. 118/2007. Declară că instituie un cadru minimal, clar și previzibil pentru autorizarea practicienilor și a cabinetelor și pentru protecția beneficiarilor, fără să depășească legea.",
-    "realityCheck": "Ordinul creează un lanț în trei pași: curriculum aprobat de MS, examen INMSS cu certificat, apoi aviz OPMCA, aviz INMSS și autorizație de la MS. Doar primul pas are termen de pornire (60 de zile pentru inițiere), iar Ordinul profesional încă nu este constituit. În același timp, art. 36 alin. (4) spune explicit că depunerea cererii nu dă drept de practică, iar după 6 luni cabinetele pot funcționa doar cu practicieni deja autorizați (art. 37 alin. 5). Practicienii existenți riscă astfel o oprire forțată a activității din cauza întârzierilor administrației. Cabinetele mici suportă costuri noi pentru spații: sală de așteptare de 2 mp/persoană, spațiu separat pentru materialele de curățenie cu lavoar cu apă caldă, acces pentru persoane cu dizabilități, autorizație și certificat separate pentru fiecare punct de lucru.",
+    "realityCheck": "Ordinul creează un lanț în trei pași: curriculum aprobat de MS, examen INMSS cu certificat, apoi aviz OPMCA, aviz INMSS și autorizație de la MS. Doar primul pas are termen de pornire (60 de zile pentru inițiere), iar Ordinul profesional încă nu este constituit. În același timp, art. 36 alin. (4) spune explicit că depunerea cererii nu dă drept de practică, iar după 6 luni cabinetele pot funcționa doar cu practicieni deja autorizați (art. 37 alin. 5). Practicienii existenți riscă astfel o oprire forțată a activității din cauza întârzierilor administrației. Și cei deja autorizați trebuie să se oprească la expirarea autorizației dacă reînnoirea întârzie, chiar dacă au cerut-o la timp. Cabinetele mici suportă costuri noi pentru spații: sală de așteptare de 2 mp/persoană, spațiu separat pentru materialele de curățenie cu lavoar cu apă caldă, acces pentru persoane cu dizabilități, autorizație și certificat separate pentru fiecare punct de lucru.",
     "affectedGroups": [
       "Sănătate & Educație",
       "IMM & Antreprenori",
@@ -158,5 +158,46 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-21T08:14:06.746Z",
+    "checkedAt": "2026-12-23T18:04:06.741Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Ordinul creează un lanț în trei pași: curriculum aprobat de MS, examen INMSS cu certificat, apoi aviz OPMCA, aviz INMSS și autorizație de la MS. Doar primul pas are termen de pornire (60 de zile pentru inițiere), iar Ordinul profesional încă nu este constituit. În același timp, art. 36 alin. (4) spune explicit că depunerea cererii nu dă drept de practică, iar după 6 luni cabinetele pot funcționa doar cu practicieni deja autorizați (art. 37 alin. 5). Practicienii existenți riscă astfel o oprire forțată a activității din cauza întârzierilor administrației. Cabinetele mici suportă costuri noi pentru spații: sală de așteptare de 2 mp/persoană, spațiu separat pentru materialele de curățenie cu lavoar cu apă caldă, acces pentru persoane cu dizabilități, autorizație și certificat separate pentru fiecare punct de lucru.",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Lipsea un efect important: practicienii autorizați care cer reînnoirea la timp nu pot lucra după expirare dacă noua autorizație întârzie.",
+            "quote": "Depunerea cererii de reînnoire nu prelungește valabilitatea autorizației. După expirarea acesteia, titularul nu poate exercita activități și practici în baza autorizației expirate, până la eliberarea autorizației reînnoite.",
+            "article": "art. 5 alin. (17) din norme",
+            "found": "codex"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Pierderea mandatului fondatorilor Ordinului practicienilor cu dosar respins",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Aleșii în conducerea Ordinului își pot pierde mandatul retroactiv dacă evaluarea pregătirii lor este respinsă.",
+            "said": "aleșii în conducerea OPMCA își pot pierde mandatul retroactiv dacă evaluarea pregătirii le este respinsă"
+          },
+          {
+            "model": "codex",
+            "says": "Mandatul încetează ulterior, la respingerea dosarului, iar asta e o garanție.",
+            "said": "Încetarea ulterioară a mandatului la respingerea dosarului este o garanție"
+          }
+        ],
+        "text": "Respingerea dosarului încheie calitatea de membru și mandatul de la data comunicării deciziei, nu retroactiv. Are dreptate ChatGPT.",
+        "article": "art. 33 alin. (4) din norme",
+        "quote": "Respingerea cererii de evaluare sau de recunoaștere determină încetarea calității de membru și, după caz, a mandatului în organele de conducere, de la data comunicării deciziei."
+      }
+    ]
   }
 }

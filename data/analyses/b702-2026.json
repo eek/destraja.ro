@@ -33,7 +33,7 @@
     "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Despăgubiri pentru toată lumea afectată de carantina la boli ale animalelor, dar cu articolul 26 rescris din temelii",
-    "summaryTlDr": "Inițiativa ajută crescătorii și firmele din lanț (furnizori de furaje, transportatori, abatoare) care pierd bani din cauza carantinelor. Problema este că rescrie integral art. 26 și șterge fără explicație Centrul Național de Combatere a Bolilor, centrele județene, planurile de contingență și finanțarea altor măsuri anti-epizootie. În plus, lit. c), cea nouă, e vagă, fără plafon și fără sursă de finanțare.",
+    "summaryTlDr": "Inițiativa ajută crescătorii și firmele din lanț (furnizori de furaje, transportatori, abatoare) care pierd bani din cauza carantinelor. Problema este că rescrie integral art. 26 și șterge fără explicație Centrul Național de Combatere a Bolilor, centrele județene, planurile de contingență și finanțarea altor măsuri anti-epizootie. În plus, lit. c), cea nouă, e vagă, fără plafon, iar plata vine din bugetul de stat.",
     "initiatorClaim": "Inițiatorii spun că restricțiile impuse la focarele de boli ale animalelor ruinează fermele mici și firmele din amonte și din aval. Vor ca pierderile acestora să fie despăgubite transparent de la bugetul de stat și ca art. 26 să fie pus de acord cu legislația privind situațiile de urgență.",
     "realityCheck": "Art. 26¹ alin. (1) lit. c) dă drept la despăgubire oricărei persoane fizice sau juridice care arată că o „legătură comercială sau generatoare de venituri” a fost afectată de restricții. Criteriile, plafoanele și cauzalitatea sunt lăsate pe seama unei HG de modificat în 60 de zile. Totodată, Art. I pct. 1 înlocuiește tot art. 26, care acum are alin. (1)-(11), cu doar 4 alineate. Astfel dispar din lege CNCB, centrele locale conduse de prefecți, alin. (8) (finanțarea altor măsuri de combatere) și alin. (9)-(11) (strategii naționale, planuri de necesitate și alertă), deși expunerea de motive spune doar că le „clarifică” statutul. Pentru despăgubirile clasice de la lit. a) și b), textul nou nu mai spune expres că plata se face de la bugetul de stat, cum prevede acum alin. (7); asta se spune doar pentru lit. c).",
     "affectedGroups": [
@@ -158,5 +158,63 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-16T08:35:07.006Z",
+    "checkedAt": "2026-12-23T18:05:54.190Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Inițiativa ajută crescătorii și firmele din lanț (furnizori de furaje, transportatori, abatoare) care pierd bani din cauza carantinelor. Problema este că rescrie integral art. 26 și șterge fără explicație Centrul Național de Combatere a Bolilor, centrele județene, planurile de contingență și finanțarea altor măsuri anti-epizootie. În plus, lit. c), cea nouă, e vagă, fără plafon și fără sursă de finanțare.",
+        "proofs": [
+          {
+            "wrong": "și fără sursă de finanțare",
+            "why": "Noul text spune expres că despăgubirile de la lit. c) se plătesc din bugetul de stat, prin bugetul ANSVSA.",
+            "quote": "Sumele necesare despăgubirii persoanelor prevăzute la alin. (1) lit. c) nu aduc atingere prevederilor art. 11¹ - 11⁹ și se suportă din bugetul de stat prin bugetul Autorității.",
+            "article": "art. I pct. 2, art. 26¹ alin. (3)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Au despăgubirile noi pentru firme o sursă de bani?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Pentru despăgubirile noi nu e indicată nicio sursă de finanțare, deci legea riscă să încalce Constituția.",
+            "said": "Lipsește fișa financiară și nu e indicată sursa de finanțare pentru o cheltuială nouă și potențial mare."
+          },
+          {
+            "model": "codex",
+            "says": "Sursa bugetară e indicată pentru lit. c), deci nu se poate spune simplu că lipsește orice sursă.",
+            "said": "Sursa bugetară este indicată pentru lit. c), deci nu poate fi susținută simplist încălcarea art. 138 alin. (5) pentru lipsa oricărei surse"
+          }
+        ],
+        "text": "Noul art. 26¹ alin. (3) spune că sumele pentru lit. c) se plătesc din bugetul de stat, prin bugetul ANSVSA. Sursa e deci numită în text. Are dreptate ChatGPT.",
+        "article": "art. I pct. 2, art. 26¹ alin. (3)",
+        "quote": "Sumele necesare despăgubirii persoanelor prevăzute la alin. (1) lit. c) nu aduc atingere prevederilor art. 11¹ - 11⁹ și se suportă din bugetul de stat prin bugetul Autorității."
+      },
+      {
+        "topic": "Rămân crescătorii fără despăgubiri de la stat?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Fiindcă bugetul de stat e pomenit doar la lit. c), crescătorii de la lit. a) și b) rămân descoperiți.",
+            "said": "art. 26^1 alin. (3) uită să mai includă lit. a) și b) la finanțarea din bugetul de stat, lăsând descoperiți chiar crescătorii de animale"
+          },
+          {
+            "model": "codex",
+            "says": "Lipsa mențiunii exprese nu înseamnă automat că dispare finanțarea, dar temeiul trebuie clarificat.",
+            "said": "Nu rezultă automat dispariția oricărei finanțări, dar temeiul trebuie clarificat."
+          }
+        ],
+        "text": "Noul art. 26¹ păstrează dreptul crescătorilor de la lit. a) și b): „se acordă despăgubiri”. Lipsește doar mențiunea expresă că plata vine din bugetul de stat. Are dreptate ChatGPT.",
+        "article": "art. I pct. 2, art. 26¹ alin. (1)",
+        "quote": "Ca urmare a măsurilor impuse pentru lichidareă focarelor de boli transmisibile ale animalelor se acordă despăgubiri:"
+      }
+    ]
   }
 }

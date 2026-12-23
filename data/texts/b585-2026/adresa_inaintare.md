@@ -1,8 +1,8 @@
-## PARLAMENTUL ROMÂNIEI
-
-## CAMERA DEPUTAȚILOR
+# PARLAMENTUL ROMÂNIEI CAMERA DEPUTAȚILOR
 
 Către,
+
+Biroul permanent al Senatului
 
 ## Biroul Permanent al Senatului
 
@@ -10,8 +10,6 @@ Către,
 
 Inițiator: Deputat SIMU Aurora-Tasica
 
-Deputat ALBU AUMITRI/Td
+Reputat ALBU AUMITRI/TA
 
-Dep. Piclisan Sheorghe Petreu
-
-AUDREI CSICLAG
+Dep. Bclisan Sheorghe Petru

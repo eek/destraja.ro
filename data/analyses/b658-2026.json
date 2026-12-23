@@ -149,5 +149,32 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-11-24T08:41:48.148Z",
+    "checkedAt": "2026-12-23T17:59:59.239Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Dacă premiile intră automat în calculul pensiei",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Scoaterea cuvântului «premiile» dintre excluderi le face să intre automat în baza de calcul a pensiei.",
+            "said": "eliminarea cuvântului «premiile» din lit. e) le include automat în baza de calcul, pentru că ele sunt drepturi salariale și nu cad sub lit. p)"
+          },
+          {
+            "model": "codex",
+            "says": "Pot intra unele venituri în plus, dar nu orice primă: rămân condiția funcției de bază și celelalte excluderi din art. 28.",
+            "said": "Modificarea poate permite includerea unor venituri suplimentare, însă nu transformă orice primă în venit eligibil: cerința legăturii cu funcția de bază și celelalte excluderi din art. 28 rămân aplicabile."
+          }
+        ],
+        "text": "Noua lit. e) nu mai exclude premiile, dar baza cere venituri «realizate la funcția de bază», iar lit. p) exclude în continuare veniturile nesalariale. Textul nu spune că premiile intră automat: e mai aproape ChatGPT.",
+        "article": "art. 28 alin. (1) lit. p) din Legea nr. 223/2015",
+        "quote": "alte venituri care, potrivit legislației în vigoare la data plății, nu reprezintă drepturi de natură salarială sau asimilate salariilor"
+      }
+    ]
   }
 }

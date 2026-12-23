@@ -153,5 +153,50 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-11-27T07:50:52.824Z",
+    "checkedAt": "2026-12-23T18:04:00.675Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Sunt protejați proprietarii înscriși în vechile cărți funciare?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Condiția privind cererile concurente nu acoperă drepturile înscrise pe numele altor persoane în vechile cărți funciare.",
+            "said": "Condiția de la alin. (2⁴) lit. c) acoperă doar cererile de reconstituire concurente și titlurile deja emise, nu și drepturile înscrise în vechile cărți funciare (Decretul-lege 115/1938) pe numele altor persoane."
+          },
+          {
+            "model": "codex",
+            "says": "Cartea funciară nu permite automat înlăturarea proprietarului înscris, pentru că comisia trebuie să verifice drepturile concurente.",
+            "said": "Existența unei cărți funciare devine compatibilă cu procedura, dar aceasta nu autorizează automat înlăturarea proprietarului înscris: alin. (2¹⁰) cere verificarea drepturilor concurente."
+          }
+        ],
+        "text": "Alin. (2¹⁰) cere comisiei să verifice inexistența drepturilor de proprietate concurente. Alin. (2⁵) ridică piedica doar pentru rezerva comisiei, «proprietar neidentificat» și înscrierea provizorie a UAT. Are dreptate ChatGPT.",
+        "article": "art. unic, art. 27 alin. (2¹⁰) nou",
+        "quote": "comisia locală de fond funciar verifică îndeplinirea condițiilor prevăzute la alin. (2⁴), situația juridică a terenului, identificarea amplasamentului și inexistența unor drepturi de proprietate sau cereri concurente"
+      },
+      {
+        "topic": "Trebuia proiectul adoptat ca lege organică?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul are un viciu clar de neconstituționalitate: invocă procedura legii ordinare, deși regimul proprietății cere lege organică.",
+            "said": "proiectul modifică Legea 18/1991 invocând art. 76 alin. (2) (lege ordinară), deși regimul proprietății impune lege organică (art. 76 alin. (1))"
+          },
+          {
+            "model": "codex",
+            "says": "Nu e sigur. Trebuie verificat dacă noile norme țin de regimul general al proprietății, iar completarea unei legi organice nu decide singură.",
+            "said": "trebuie verificat dacă dispozițiile intră material în regimul general al proprietății, rezervat legii organice prin art. 73 alin. (3) lit. m)"
+          }
+        ],
+        "text": "Formula finală trimite la art. 76 alin. (2), adică la procedura legilor ordinare. Textul nu lămurește dacă noile norme țin de regimul general al proprietății. Aceasta e o chestiune de interpretare constituțională.",
+        "article": null,
+        "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (2) din Constituția României, republicată."
+      }
+    ]
   }
 }

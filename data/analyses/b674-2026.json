@@ -35,7 +35,7 @@
     "plainTitle": "Primarii pot păstra temporar funcționarii fără calificare de arhitect-șef, iar amenzile minime pentru construcții ilegale scad masiv",
     "summaryTlDr": "Partea despre arhitectul-șef e o tranziție rezonabilă și limitată la 2 ani. Problema reală e la amenzi: minimul pentru construirea fără autorizație scade de la 50.000 la 1.000 lei, iar cu plata a jumătate din minim amenda poate ajunge la 500 lei, mai puțin decât costul unei autorizații.",
     "initiatorClaim": "Inițiatorul vrea să evite blocarea emiterii certificatelor de urbanism și a autorizațiilor în comunele mici, păstrând temporar funcționarii experimentați. Mai vrea să simplifice recunoașterea cursurilor de formare și să facă amenzile din urbanism proporționale cu gravitatea faptei.",
-    "realityCheck": "Art. I permite, timp de 2 ani, ca funcționarii care exercitau atribuțiile de arhitect-șef înainte de Cod să continue, prin dispoziția primarului, acolo unde postul e vacant și nu există cooperare intercomunitară. Art. II elimină rolul Registrului Urbaniștilor în cursurile de formare și reduce minimele amenzilor cu 80-98% pentru 9 categorii de contravenții, inclusiv construirea fără autorizație și emiterea ilegală de autorizații de către funcționari. Maximele rămân, dar intervalul devine extrem (1:1000), iar regula plății a jumătate din minim în 15 zile (art. 28 din OG 2/2001, dacă Codul nu o înlătură) golește efectul descurajant.",
+    "realityCheck": "Art. I permite, timp de 2 ani, ca funcționarii care exercitau atribuțiile de arhitect-șef înainte de Cod să continue, prin dispoziția primarului, acolo unde postul e vacant și nu există cooperare intercomunitară. Art. II elimină rolul Registrului Urbaniștilor în cursurile de formare și reduce minimele amenzilor cu 50-98% pentru 9 categorii de contravenții, inclusiv construirea fără autorizație și emiterea ilegală de autorizații de către funcționari. Maximele rămân, dar intervalul devine extrem (1:1000), iar regula plății a jumătate din minim în 15 zile (art. 28 din OG 2/2001, dacă Codul nu o înlătură) golește efectul descurajant.",
     "affectedGroups": [
       "Proprietari & Imobiliare",
       "IMM & Antreprenori",
@@ -161,5 +161,50 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-03T10:26:58.525Z",
+    "checkedAt": "2026-12-23T18:05:52.019Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Art. I permite, timp de 2 ani, ca funcționarii care exercitau atribuțiile de arhitect-șef înainte de Cod să continue, prin dispoziția primarului, acolo unde postul e vacant și nu există cooperare intercomunitară. Art. II elimină rolul Registrului Urbaniștilor în cursurile de formare și reduce minimele amenzilor cu 80-98% pentru 9 categorii de contravenții, inclusiv construirea fără autorizație și emiterea ilegală de autorizații de către funcționari. Maximele rămân, dar intervalul devine extrem (1:1000), iar regula plății a jumătate din minim în 15 zile (art. 28 din OG 2/2001, dacă Codul nu o înlătură) golește efectul descurajant.",
+        "proofs": [
+          {
+            "wrong": "80-98%",
+            "why": "Nu toate cele 9 minime scad cu cel puțin 80%. La lit. g), amenda fixă de 2.000 lei devine un interval cu minimul de 1.000 lei, adică o scădere de 50%. La lit. k), minimul scade de la 3.000 la 1.000 lei, adică cu circa 67%.",
+            "quote": "g) de la 1.000 lei la 2.000 lei pentru nerespectarea prevederilor lit. h) și j);",
+            "article": "art. II pct. 2 (art. 357 alin. (4) lit. g)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Se poate plăti doar jumătate din amenda minimă?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Amenda pentru construirea fără autorizație se poate achita cu 500 lei, plătind jumătate din minim în 15 zile.",
+            "said": "cu plata a jumătate din minim în 15 zile = 500 lei"
+          },
+          {
+            "model": "claude",
+            "says": "Plata a jumătate din minim se aplică dacă legea construcțiilor nu o exclude, așa că suma ar putea coborî la 500 lei.",
+            "said": "regula plății a jumătate din minim în 15 zile (art. 28 din OG 2/2001, dacă Codul nu o înlătură) golește efectul descurajant"
+          },
+          {
+            "model": "codex",
+            "says": "Din textele disponibile nu se poate presupune că legea construcțiilor permite plata a jumătate din minim.",
+            "said": "nu se poate determina exhaustiv întinderea derogării și nici presupune că plata a jumătate din minim este permisă de Cod"
+          }
+        ],
+        "text": "Proiectul coboară minimul la 1.000 lei. Nici proiectul, nici articolele din Cod de mai sus nu spun dacă se poate plăti jumătate din minim. Textul nu lămurește cine are dreptate.",
+        "article": "art. II pct. 2 (art. 357 alin. (4) lit. b)",
+        "quote": "b) de la 1.000 lei la 1.000.000 lei pentru înerespectarea prevederilor lit. b) în raport cu gravitatea faptei și cu impactul asupra vecinătăților;"
+      }
+    ]
   }
 }

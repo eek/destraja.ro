@@ -35,7 +35,7 @@
     "plainTitle": "Primăriile și instituțiile vor putea refuza sau taxa mai ușor cererile de informații publice",
     "summaryTlDr": "Proiectul are garanții formale reale: motivare, dialog prealabil, acces la partea separabilă și gratuitatea primelor 5 pagini. Totuși, criteriile vagi de refuz, cumularea cererilor pe persoană, verificarea identității și tarifele neplafonate pentru comunicarea electronică pot transforma Legea 544 dintr-o regulă a transparenței într-un acces filtrat la discreția administrației.",
     "initiatorClaim": "Inițiatorii spun că vor să oprească abuzurile: sute sau mii de cereri, unele generate cu AI, trimise de aceeași persoană către primării, urmate de procese pentru daune. Vor și să clarifice comunicarea prin link și recuperarea costurilor reale.",
-    "realityCheck": "Legea creează patru temeiuri noi de neacordare a accesului: refuz pentru sarcină «vădit disproporționată» (art. 7¹), clasare pentru cereri reiterate, injurioase sau de «centralizare» (art. 7²), clasare pentru identitate neconfirmată (art. 6 alin. 4-6) și consultare fără copii pentru fonduri «foarte mari» (art. 11²). Azi, art. 9 permite doar recuperarea costului copierii (plafonat prin HG 123/2002 la 0,05% din salariul minim pe pagină). Proiectul permite tarife și pentru pregătirea documentelor electronice, pentru anonimizare și pentru ora de consultare, stabilite de fiecare autoritate, fără plafon legal. Cel mai expuși sunt jurnaliștii, ONG-urile și cercetătorii care fac cereri frecvente și ample.",
+    "realityCheck": "Legea creează patru temeiuri noi de neacordare a accesului: refuz pentru sarcină «vădit disproporționată» (art. 7¹), clasare pentru cereri reiterate, injurioase sau de «centralizare» (art. 7²), clasare pentru identitate neconfirmată (art. 6 alin. 4-6) și consultare fără copii pentru fonduri «foarte mari» (art. 11²). Azi, art. 9 permite doar recuperarea costului copierii (plafonat prin HG 123/2002 la 0,05% din salariul minim pe pagină). Proiectul permite tarife și pentru pregătirea documentelor electronice, pentru anonimizare și pentru ora de consultare, doar când aceasta ocupă cel puțin o treime din timpul de lucru al angajatului desemnat, stabilite de fiecare autoritate, fără plafon legal. Cel mai expuși sunt jurnaliștii, ONG-urile și cercetătorii care fac cereri frecvente și ample.",
     "affectedGroups": [
       "Toți cetățenii",
       "Justiție & Drepturi Civile",
@@ -167,5 +167,45 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-11-26T08:19:14.166Z",
+    "checkedAt": "2026-12-23T17:55:13.879Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea creează patru temeiuri noi de neacordare a accesului: refuz pentru sarcină «vădit disproporționată» (art. 7¹), clasare pentru cereri reiterate, injurioase sau de «centralizare» (art. 7²), clasare pentru identitate neconfirmată (art. 6 alin. 4-6) și consultare fără copii pentru fonduri «foarte mari» (art. 11²). Azi, art. 9 permite doar recuperarea costului copierii (plafonat prin HG 123/2002 la 0,05% din salariul minim pe pagină). Proiectul permite tarife și pentru pregătirea documentelor electronice, pentru anonimizare și pentru ora de consultare, stabilite de fiecare autoritate, fără plafon legal. Cel mai expuși sunt jurnaliștii, ONG-urile și cercetătorii care fac cereri frecvente și ample.",
+        "proofs": [
+          {
+            "wrong": "pentru ora de consultare",
+            "why": "Consultarea la sediu rămâne gratuită. Tariful orar este o excepție, valabilă doar când consultarea ocupă cel puțin o treime din timpul de lucru al angajatului.",
+            "quote": "Consultarea documentelor la sediul autorității sau instituției publice este gratuită. Prin excepție, atunci când consultarea presupune alocarea a cel puțin o treime din timpul efectiv de lucru al angajatului desemnat pentru această activitate, poate fi perceput un tarif orar",
+            "article": "art. I pct. 4, art. 9 alin. (3)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Ajung peste 100 de pagini pentru refuzul cererii?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Instituțiile pot refuza o cerere doar pentru că depășește 100 de pagini sau pentru că persoana a făcut mai multe cereri în 30 de zile.",
+            "said": "instituțiile pot refuza cererile care depășesc doar 100 de pagini ori cererile multiple ale aceleiași persoane în 30 de zile"
+          },
+          {
+            "model": "codex",
+            "says": "Depășirea a 100 de pagini nu duce automat la refuz. Trebuie arătată o sarcină disproporționată, cu impact semnificativ asupra instituției.",
+            "said": "depășirea a 100 de pagini nu produce automat refuzul. Sunt necesare evaluarea concretă a sarcinii și impactului semnificativ"
+          }
+        ],
+        "text": "Pragul de 100 de pagini e doar un criteriu de apreciere. Refuzul cere o sarcină vădit disproporționată, care afectează semnificativ activitatea instituției. Are dreptate ChatGPT.",
+        "article": "art. I pct. 3, art. 7¹ alin. (1)",
+        "quote": "atunci când volumul, complexitatea ori caracterul repetitiv al solicitărilor presupune o sarcină administrativă vădit disproporționată, de natură să afecteze în mod semnificativ îndeplinirea atribuțiilor legale ale instituției"
+      }
+    ]
   }
 }

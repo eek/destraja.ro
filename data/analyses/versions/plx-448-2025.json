@@ -1,0 +1,128 @@
+{
+  "slug": "plx-448-2025",
+  "billId": "PL-x 448/2025",
+  "updatedAt": "2026-12-23T15:10:57.075Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L373FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Primăriile pot garanta sau lua credite peste limite pentru căldura din iarna 2025-2026",
+      "summaryTlDr": "Ajută la menținerea căldurii pentru cei racordați la termoficare, dar mută riscul pe bugetul local: dacă operatorul nu plătește creditul garantat, plătește primăria, din banii tuturor localnicilor. Pot intra în schemă și primării cu datorii peste limita legală, plăți restante sau deficit, fără o sumă maximă în text.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/400/40/8/se563.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Primăriile pot garanta sau lua credite ca să cumpere gaze și păcură pentru termoficare în iarna 2025-2026",
+      "summaryTlDr": "Este o măsură de avarie, utilă și limitată la un singur sezon rece, care ține căldura pornită în orașele cu termoficare. Prețul ei este suspendarea, fără plafon de sumă, a frânelor de îndatorare pentru primăriile care au deja datorii, arierate sau deficit.",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat ordonanța fără schimbări de fond; s-au adăugat doar data și numărul din Monitorul Oficial",
+      "summary": "Senatul a păstrat aprobarea ordonanței așa cum a fost propusă și a completat doar datele ei de identificare. Pentru cetățeni și firme nu se schimbă nimic: garanțiile și împrumuturile pentru combustibilul de termoficare rămân la fel, cu aceleași riscuri.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Dacă operatorul nu plătește creditul garantat, plata cade pe bugetul local",
+            "major": true,
+            "article": "alin. (1) din OUG 54/2025"
+          },
+          {
+            "text": "Se pot îndatora sau pot garanta și localități peste pragul de 30% ori cu restanțe",
+            "major": true,
+            "article": "alin. (1) și (2) din OUG 54/2025"
+          },
+          {
+            "text": "Nu există limită maximă pentru suma garantată sau împrumutată, nici pentru dobândă",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Derogarea de la plafonul din Legea 8/2025 permite datorie publică locală suplimentară",
+            "major": true,
+            "article": "alin. (2) din OUG 54/2025"
+          },
+          {
+            "text": "Impactul bugetar lipsește, deși necesarul comunicat este de aproape 560 milioane lei",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Durata garanției nu este definită, ci doar anul în care se acordă",
+            "major": false,
+            "article": "alin. (1) din OUG 54/2025"
+          }
+        ],
+        "good": [
+          {
+            "text": "Creditul pentru combustibil poate evita întreruperea căldurii pentru populația racordată",
+            "major": true,
+            "article": "alin. (1) și (2) din OUG 54/2025"
+          },
+          {
+            "text": "Banii pot fi folosiți numai pentru combustibilul din sezonul rece 2025-2026",
+            "major": true,
+            "article": "alin. (1) și (2) din OUG 54/2025"
+          },
+          {
+            "text": "Garanțiile trebuie să respecte legislația privind ajutorul de stat",
+            "major": false,
+            "article": "alin. (1) din OUG 54/2025"
+          },
+          {
+            "text": "Localitățile care sunt operatori se pot împrumuta direct doar până la 31.12.2025",
+            "major": false,
+            "article": "alin. (2) din OUG 54/2025"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "4815437420b84f82",
+        "b": "6006ce56d355ced6",
+        "findings": "5272aed6c74a8568",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-23T15:10:57.075Z"
+    }
+  ]
+}

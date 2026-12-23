@@ -36,7 +36,7 @@
     "plainTitle": "Statul își dă drept de cumpărare prioritară și poate prelua active la firmele mari pe care le declară „strategice”",
     "summaryTlDr": "Proprietarii și acționarii firmelor declarate strategice prin HG nu mai pot vinde liber: statul are prioritate la cumpărare, iar o vânzare fără notificare e nulă. Ideea, salvarea capacităților industriale în faliment, e legitimă. Însă domeniile sunt foarte largi (inclusiv distribuția de alimente și IT), pragurile sunt joase (500 de angajați), iar transferul de active pentru datorii fiscale nu cere expres acordul firmei.",
     "initiatorClaim": "Inițiatorul spune că statul nu are astăzi instrumente ca să împiedice pierderea unor capacități industriale și energetice aflate în insolvență și nici să își recupereze creanțele. Propune un cadru unitar de intervenție patrimonială „în condiții de piață”: preempțiune, preluarea activelor în contul datoriilor, operare printr-o societate de stat și vânzare ulterioară competitivă.",
-    "realityCheck": "Odată declarată de interes strategic prin HG, orice vânzare de acțiuni sau active ale firmei trebuie notificată ministerului. Vânzarea poate fi blocată aproximativ 30+90+30 de zile, iar dacă statul plătește prețul ofertei, cumpărătorul pierde afacerea. Activele firmelor datoare la buget pot trece la stat în contul creanțelor, la o valoare stabilită de evaluatorul ministerului. Același mecanism înlocuiește și calea prin care firmele obțineau garantarea a până la 12 salarii pentru angajați din Fondul de garantare, cu praguri naționale mai greu de atins.",
+    "realityCheck": "Odată declarată de interes strategic prin HG, orice vânzare de acțiuni ale firmei (la cele listate, doar vânzările în afara bursei care îi dau cumpărătorului cel puțin 10% din voturi) sau de active declarate strategice trebuie notificată ministerului. Vânzarea poate fi blocată aproximativ 30+90+30 de zile, iar dacă statul plătește prețul ofertei, cumpărătorul pierde afacerea. Activele declarate strategice ale firmelor datoare la buget pot trece la stat în contul creanțelor, la o valoare stabilită de evaluatorul ministerului. Același mecanism înlocuiește și calea prin care firmele obțineau garantarea a până la 12 salarii pentru angajați din Fondul de garantare, cu praguri naționale mai greu de atins. Firmele declarate deja strategice pentru Fondul de garantare intră și ele sub aceste reguli.",
     "affectedGroups": [
       "Proprietari & Imobiliare",
       "IMM & Antreprenori",
@@ -175,5 +175,105 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T14:21:50.932Z",
+    "checkedAt": "2026-12-23T18:02:16.499Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Odată declarată de interes strategic prin HG, orice vânzare de acțiuni sau active ale firmei trebuie notificată ministerului. Vânzarea poate fi blocată aproximativ 30+90+30 de zile, iar dacă statul plătește prețul ofertei, cumpărătorul pierde afacerea. Activele firmelor datoare la buget pot trece la stat în contul creanțelor, la o valoare stabilită de evaluatorul ministerului. Același mecanism înlocuiește și calea prin care firmele obțineau garantarea a până la 12 salarii pentru angajați din Fondul de garantare, cu praguri naționale mai greu de atins.",
+        "proofs": [
+          {
+            "wrong": "orice vânzare de acțiuni",
+            "why": "La firmele listate, vânzările la bursă sunt exceptate, iar preempțiunea prinde doar transferurile în afara pieței care îi dau cumpărătorului cel puțin 10% din voturi.",
+            "quote": "transferurilor directe, în afara pieței, ale unor pachete care conferă dobânditorului, singur sau împreună cu persoanele cu care acționează în mod concertat, cel puțin 10% din drepturile de vot",
+            "article": "art. 14 alin. (1) lit. a)"
+          },
+          {
+            "wrong": "sau active ale firmei",
+            "why": "Preempțiunea și notificarea privesc doar activele declarate ele însele de interes strategic, nu orice activ al firmei.",
+            "quote": "Statul român, prin ministerul coordonator, beneficiază de drept de preempțiune la cumpărarea participațiilor la societățile de interes strategic și a activelor de interes strategic.",
+            "article": "art. 10 alin. (1)"
+          },
+          {
+            "wrong": "Activele firmelor datoare la buget",
+            "why": "Pot trece la stat în contul datoriilor doar activele declarate de interes strategic, nu activele oricărei firme datoare.",
+            "quote": "activele de interes strategic pot fi transferate din patrimoniul societății în proprietatea statului, în contul creanțelor deținute de instituțiile creditoare",
+            "article": "art. 18 alin. (1)"
+          },
+          {
+            "wrong": null,
+            "why": "Lipsea faptul că proprietarii firmelor declarate deja strategice pentru Fondul de garantare intră și ei sub preempțiune și sub restul regulilor noi.",
+            "quote": "inclusiv operatorii economici stabiliți ca fiind de interes strategic în temeiul art.14 alin.(15) din Legea nr.200/2006, cu modificările și completările ulterioare, își păstrează statutul dobândit, dispozițiile prezentei legi aplicându-li-se de la data intrării sale în vigoare",
+            "article": "art. 35 alin. (3)",
+            "found": "claude"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Preluarea activelor pentru datorii: e nevoie de acordul firmei?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Transferul activelor în contul datoriilor se face fără acordul expres al proprietarului și poate deveni o expropriere de facto.",
+            "said": "un transfer de proprietate «prin efectul legii», fără acordul expres al proprietarului, la o valoare fixată de stat și cu plata diferenței plafonată prin HG, ocolește garanțiile exproprierii"
+          },
+          {
+            "model": "codex",
+            "says": "Firma semnează și ea procesul-verbal de predare, deci textul nu arată o confiscare automată.",
+            "said": "Art. 19 presupune semnarea procesului-verbal și de societate, deci nu dovedește singur o confiscare automată"
+          }
+        ],
+        "text": "Proprietatea trece la semnarea procesului-verbal încheiat și de societate, dar textul nu cere expres acordul ei și nu spune ce se întâmplă dacă refuză. Textul nu tranșează.",
+        "article": "art. 19 alin. (1)",
+        "quote": "la data semnării procesului-verbal de predare- preluare încheiat între societate, ministerul coordonator și instituțiile creditoare"
+      },
+      {
+        "topic": "Se aplică retroactiv firmelor deja declarate strategice?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Legea are efect retroactiv asupra firmelor declarate deja strategice pentru Fondul de garantare.",
+            "said": "Efect retroactiv și lovitură pentru salariații din firme locale: art. 35 alin. (3) aplică automat noile restricții de proprietate firmelor declarate deja strategice prin Legea nr. 200/2006"
+          },
+          {
+            "model": "claude",
+            "says": "Nu e retroactivă: regulile noi se aplică doar vânzărilor viitoare.",
+            "said": "Art.35 alin.(3) nu e retroactiv stricto sensu, fiindcă se aplică doar vânzărilor viitoare (art.35 alin.(1))."
+          },
+          {
+            "model": "codex",
+            "says": "Nu e automat retroactivă: se aplică efectelor viitoare ale situațiilor existente.",
+            "said": "Art. 35 nu este automat retroactiv: aplicarea normelor efectelor viitoare ale situațiilor existente este distinctă de desființarea drepturilor deja născute"
+          }
+        ],
+        "text": "Legea se aplică doar vânzărilor cu ofertă fermă primită după intrarea ei în vigoare, iar firmelor deja declarate li se aplică de la acea dată. Au dreptate Claude și ChatGPT.",
+        "article": "art. 35 alin. (1)",
+        "quote": "Prezenta lege se aplică înstrăinărilor pentru care oferta fermă și angajantă a fost primită după data intrării sale în vigoare."
+      },
+      {
+        "topic": "Firmele de stat care operează activele ocolesc achizițiile publice?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Societățile de administrare ale statului sunt exceptate de la regulile achizițiilor publice.",
+            "said": "operează activele prin societăți de administrare exceptate de la regula achizițiilor publice (art. 31)"
+          },
+          {
+            "model": "codex",
+            "says": "Nu există o scutire generală: dacă îndeplinește condițiile legii, societatea rămâne supusă achizițiilor publice.",
+            "said": "Art. 31 nu acordă o scutire generală de achiziții: condițiile Legii nr. 98/2016 și, unde este cazul, legislația achizițiilor sectoriale rămân relevante."
+          }
+        ],
+        "text": "Societatea nu e autoritate contractantă decât dacă îndeplinește condițiile legii achizițiilor; atunci regulile i se aplică. Are dreptate ChatGPT.",
+        "article": "art. 31",
+        "quote": "Societatea de administrare nu este autoritate contractantă în sensul Legii nr.98/2016 privind achizițiile publice, cu modificările și completările ulterioare, decât dacă îndeplinește condițiile prevăzute de aceasta."
+      }
+    ]
   }
 }

@@ -214,12 +214,14 @@ const summary = [];
 // Ce n-a mers: intră și în rezumat, și în e-mailul trimis de site la sfârșit (worker/watch.ts). `more`: { why, next }
 // pentru e-mail (de ce și ce urmează) sau `issues`, când un rând din rezumat înseamnă mai multe rânduri acolo.
 const problems = [];
-const fail = (text, { issues, ...more } = {}) => {
+const solvedLater = new Map(); // problema → a dispărut între timp?
+const fail = (text, { issues, solved, ...more } = {}) => {
   // Aceeași problemă la amândouă publicările (de exemplu verificarea SEO) se spune o dată.
   if (problems.includes(text)) return;
   summary.push(text);
   problems.push(text);
-  for (const issue of issues ?? [{ title: text, ...more }]) rec.issue(issue);
+  if (solved) solvedLater.set(text, () => solved.every((f) => f()));
+  (issues ?? [{ title: text, ...more }]).forEach((issue, i) => rec.issue(issue, solved?.[i]));
 };
 // Un rând din rezumat; în e-mail ajunge mărunt, la „Restul” (null: doar în rezumat, e-mailul îl arată altfel).
 const note = (text, minor = text) => {
@@ -959,7 +961,11 @@ async function sources() {
   const stillMissing = readBills().filter((b) => !fs.existsSync(analysisPath(b.slug)));
   if (stillMissing.length) {
     const res = (b) => analysed.get(b.slug) && { tail: analysed.get(b.slug).tail, slept: analysed.get(b.slug).sleptSeconds };
-    fail(`${stillMissing.length} fără analiză`, { issues: stillMissing.map((b) => missingAnalysisIssue(b.id, res(b))) });
+    fail(`${stillMissing.length} fără analiză`, {
+      issues: stillMissing.map((b) => missingAnalysisIssue(b.id, res(b))),
+      // Pe 23 decembrie 2026 opt analize făcute la 13:53 erau încă „lipsă” în e-mailul de la 18:00.
+      solved: stillMissing.map((b) => () => fs.existsSync(analysisPath(b.slug))),
+    });
   }
   // Întâi analizele făcute fără legea în vigoare, doar când legea se poate citi azi. Cele învechite vin după prima publicare; cu
   // totul, cel mult REDO_PER_DAY pe zi.
@@ -1375,7 +1381,7 @@ async function main() {
     locked = false;
     log(`=== Gata: ${summary.join(', ')} ===`);
     notify(summary.join(', ') || 'fără schimbări');
-    if (beats) await tellSite({ phase: 'end', summary: summary.join(', '), problems, facts: rec.facts({ end: Date.now() }) });
+    if (beats) await tellSite({ phase: 'end', summary: summary.filter((t) => !solvedLater.get(t)?.()).join(', '), problems: problems.filter((t) => !solvedLater.get(t)?.()), facts: rec.facts({ end: Date.now() }) });
   }
 }
 

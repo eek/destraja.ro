@@ -230,6 +230,7 @@ const SOURCE: Record<string, string> = {
   version_note: 'notele formei consolidate',
   text: 'textul actului',
   manual: 'o verificare manuală',
+  checked_text: 'textul actului care abrogă, citit de noi',
 };
 const EFFECT: Record<string, string> = {
   modifica: 'modificare',

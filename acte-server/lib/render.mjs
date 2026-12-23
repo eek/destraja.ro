@@ -200,6 +200,7 @@ const SOURCE = {
   version_note: 'notele formei consolidate',
   text: 'textul actului',
   manual: 'o verificare manuală',
+  checked_text: 'textul actului care abrogă, citit de noi',
 };
 function sourcesOf(g, r) {
   let src = [];

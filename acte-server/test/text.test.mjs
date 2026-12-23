@@ -313,3 +313,13 @@ test('MCP get_act_text: un articol lipit nu e „inexistent”, articolele roman
   assert.match(JSON.stringify((await tool('get_act', { id: 'lege-911-1990' })).text_warning ?? null), /pot lipsi din text/);
   assert.equal((await tool('get_act', { id: 'oug-916-2017' })).act.status.value, 'respins');
 });
+
+test('fiecare sursă a unei legături are nume, același pe pagină și în MCP', () => {
+  const names = (file) => {
+    const body = /const SOURCE(?:: [^=]+)? = \{\n([\s\S]*?)\n\};/.exec(fs.readFileSync(new URL(file, import.meta.url), 'utf8'))[1];
+    return Object.fromEntries([...body.matchAll(/^\s+(\w+): '(.+)',$/gm)].map((m) => [m[1], m[2]]));
+  };
+  const page = names('../lib/render.mjs');
+  assert.deepEqual(Object.keys(page).sort(), ['checked_text', 'manual', 'portal', 'scriptogre', 'text', 'version_note']);
+  assert.deepEqual(names('../../worker/mcp-acts.ts'), page);
+});

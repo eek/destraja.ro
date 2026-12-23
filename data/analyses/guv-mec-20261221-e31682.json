@@ -33,8 +33,8 @@
   "consensus": {
     "riskScore": 3,
     "riskLevel": "green",
-    "plainTitle": "Masă caldă sau pachet gratuit în școli în 2027, de până la 16,5 lei pe zi de copil",
-    "summaryTlDr": "Proiectul continuă un program social util: aproximativ o jumătate de milion de copii din școli defavorizate primesc gratuit o masă pe zi. Problemele sunt de redactare și transparență. Nota de fundamentare declară că programul nu are impact financiar, nu stabilește câți copii vor beneficia și nu spune ce școli sunt incluse din toamna lui 2027. În plus, părinții trebuie să-și declare religia la secretariat ca să primească un meniu adaptat.",
+    "plainTitle": "Masă caldă sau pachet gratuit în școlile selectate în 2027, de până la 16,5 lei pe zi de copil",
+    "summaryTlDr": "Proiectul continuă un program social util: aproximativ o jumătate de milion de copii din școli defavorizate primesc gratuit o masă pe zi. Problemele sunt de redactare și transparență. Nota de fundamentare declară că programul nu are impact financiar, nu stabilește câți copii vor beneficia și nu spune ce școli sunt incluse din toamna lui 2027. În plus, părinții trebuie să-și declare religia la secretariat ca să primească un meniu adaptat din motive religioase.",
     "initiatorClaim": "Ministerul vrea să reducă abandonul școlar și absenteismul copiilor din medii sărace sau izolate. Pentru asta oferă zilnic o masă sănătoasă care să susțină învățarea. Inițiatorii invocă rata de părăsire timpurie a școlii (15,5% în 2025) și rezultatele din anii anteriori ai programului.",
     "realityCheck": "Hotărârea reia aproape identic programul din anii trecuți. Elevii din școlile selectate primesc gratuit, din 11 ianuarie 2027, o masă caldă sau un pachet. Plafonul este de 16,5 lei pe zi, cu TVA, transport și preparare incluse. Banii vin de la bugetul de stat prin primării, care organizează licitațiile. Numărul de beneficiari și lista școlilor sunt lăsate pe seama unor ordine ulterioare și a bugetului. Primăriile bogate pot completa suma din fonduri proprii, cele sărace nu, așa că o masă de 16,5 lei cu tot cu transport poate atrage oferte de calitate slabă în zonele cele mai vulnerabile. Profesorii și alți angajați ai școlii (cu excepția personalului de îngrijire) pot fi puși să recepționeze, să distribuie și să raporteze, fără nicio remunerație prevăzută.",
     "affectedGroups": [
@@ -159,5 +159,38 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T08:32:20.079Z",
+    "checkedAt": "2026-12-23T13:59:25.159Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Masă caldă sau pachet gratuit în școli în 2027, de până la 16,5 lei pe zi de copil",
+        "proofs": [
+          {
+            "wrong": "în școli",
+            "why": "Masa gratuită se dă doar în unitățile de învățământ selectate de inspectorate, nu în toate școlile.",
+            "quote": "Selecția unităților de învățământ incluse în PNMS se face de către inspectoratele școlare județene/al Municipiului București",
+            "article": "art. 2 alin. (4)"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Proiectul continuă un program social util: aproximativ o jumătate de milion de copii din școli defavorizate primesc gratuit o masă pe zi. Problemele sunt de redactare și transparență. Nota de fundamentare declară că programul nu are impact financiar, nu stabilește câți copii vor beneficia și nu spune ce școli sunt incluse din toamna lui 2027. În plus, părinții trebuie să-și declare religia la secretariat ca să primească un meniu adaptat.",
+        "proofs": [
+          {
+            "wrong": "un meniu adaptat",
+            "why": "Declarația de religie se cere doar pentru meniul adaptat din motive religioase; pentru alergii sau boli se depun documente medicale.",
+            "quote": "documente medicale care să ateste intoleranțe/alergii alimentare sau afecțiuni cronice",
+            "article": "art. 3 alin. (5) lit. a)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

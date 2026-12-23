@@ -25,7 +25,7 @@
     "plainTitle": "Reguli dure contra traficului de deșeuri: confiscări de venituri și doar 15 vămi pentru deșeuri",
     "summaryTlDr": "Firmele prinse fără autorizație de mediu ar pierde toate veniturile încasate în acea perioadă, nu doar profitul, printr-un simplu proces-verbal al Gărzii de Mediu executat direct de ANAF, fără judecător. Scopul anti-trafic de deșeuri e legitim, dar textul inversează sarcina probei, intră în conflict cu dreptul UE privind transferurile de deșeuri și e redactat neglijent.",
     "initiatorClaim": "Inițiatorii vor să oprească transformarea României în groapa de gunoi a Europei: interzicerea deșeurilor amestecate sau fără acte, obligarea importatorilor să aibă instalație de reciclare funcțională, puteri mai mari pentru Garda de Mediu și reducerea punctelor de frontieră pentru deșeuri de la 77 la 15.",
-    "realityCheck": "Art. 97 alin. (6) prevede confiscarea tuturor veniturilor brute, nu doar a câștigului ilicit, încasate de orice operator, din orice domeniu, pe perioada în care a funcționat fără autorizație de mediu. Actul de confiscare este titlu executoriu direct pentru ANAF și nu are o cale de contestare prevăzută. Textul nu spune dacă se aplică și perioadelor de dinainte de intrarea în vigoare. În paralel, orice operator acumulează rapid suspendări (două abateri în 6 luni) sau anularea autorizațiilor (peste trei abateri în 12 luni), indiferent de gravitatea abaterilor. Operatorul controlat trebuie să-și dovedească nevinovăția dacă un sondaj arată nepotriviri cu documentele.",
+    "realityCheck": "Art. 97 alin. (6) prevede confiscarea tuturor veniturilor brute, nu doar a câștigului ilicit, încasate de orice operator, din orice domeniu, pe perioada în care a funcționat fără autorizație de mediu. Actul de confiscare este titlu executoriu direct pentru ANAF și nu are o cale de contestare prevăzută. Textul nu spune dacă se aplică și perioadelor de dinainte de intrarea în vigoare. În paralel, orice persoană juridică acumulează rapid suspendări (două abateri în 6 luni) sau anularea autorizațiilor (peste trei abateri în 12 luni), indiferent de gravitatea abaterilor. Operatorul controlat trebuie să-și dovedească nevinovăția dacă un sondaj arată nepotriviri cu documentele.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Agricultură & Mediu",
@@ -154,5 +154,26 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:49:38.880Z",
+    "checkedAt": "2026-12-23T14:06:41.974Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Art. 97 alin. (6) prevede confiscarea tuturor veniturilor brute, nu doar a câștigului ilicit, încasate de orice operator, din orice domeniu, pe perioada în care a funcționat fără autorizație de mediu. Actul de confiscare este titlu executoriu direct pentru ANAF și nu are o cale de contestare prevăzută. Textul nu spune dacă se aplică și perioadelor de dinainte de intrarea în vigoare. În paralel, orice operator acumulează rapid suspendări (două abateri în 6 luni) sau anularea autorizațiilor (peste trei abateri în 12 luni), indiferent de gravitatea abaterilor. Operatorul controlat trebuie să-și dovedească nevinovăția dacă un sondaj arată nepotriviri cu documentele.",
+        "proofs": [
+          {
+            "wrong": "orice operator acumulează rapid suspendări",
+            "why": "Regulile de suspendare și anulare a autorizațiilor se aplică doar persoanelor juridice, nu oricărui operator economic.",
+            "quote": "dacă o persoană juridică săvârșește două fapte care contravin legislației de mediu într-un interval de 6 luni de la constatarea primei abateri, autorizația de mediu va fi suspendată pe o perioadă de 3 luni",
+            "article": "art. unic pct. 2, art. 97 alin. (7) lit. a)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

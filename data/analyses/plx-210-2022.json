@@ -35,7 +35,7 @@
     "riskScore": 6,
     "riskLevel": "yellow",
     "plainTitle": "Consimțământ prin voce sau video, pe o platformă a STS, pentru nevăzători și analfabeți",
-    "summaryTlDr": "Scopul este legitim: nevăzătorii și neștiutorii de carte ar putea lua la cunoștință și accepta acte fără să depindă de martori sau de bunăvoința unui funcționar. Textul are însă o problemă gravă la testamente. Art. III transformă garanția obligatorie a notarului față de testatorul nevăzător în una opțională și amestecă regimul neștiutorilor de carte cu cel care cere 2 martori. În plus, vocea și imaginea cetățenilor ar fi stocate de STS fără nicio regulă de protecție a datelor.",
+    "summaryTlDr": "Scopul este legitim: nevăzătorii și neștiutorii de carte ar putea lua la cunoștință și accepta acte fără să depindă de martori sau de bunăvoința unui funcționar. Textul are însă o problemă gravă la testamente. Art. III transformă garanția obligatorie a notarului față de testatorul nevăzător în una opțională și amestecă regimul neștiutorilor de carte cu cel care cere 2 martori. În plus, vocea și imaginea cetățenilor ar fi stocate de STS fără nicio regulă specială de protecție a datelor.",
     "initiatorClaim": "Inițiatorii vor un serviciu gratuit și universal de consimțământ digital, diferit de semnătura electronică. Prin el, nevăzătorii și cei 250.000+ neștiutori de carte ar putea înțelege și accepta documente la bancă, la poștă sau la notar fără însoțitor, martor sau tutore. Serviciul ar fi deschis oricui dorește să-l folosească.",
     "realityCheck": "Legea desemnează direct STS, un serviciu militar de telecomunicații speciale, drept singur furnizor. Platforma ar autentifica persoana, i-ar citi documentul și ar înregistra acordul ei audio sau video. STS ar stoca aceste înregistrări pe toată «durata înscrisului» și ar stabili singur, prin norme proprii, procedura. Efectul juridic concret apare doar prin noul art. 268 alin.(3) CPC, care nu spune ce forță probantă are acest consimțământ. Art. III slăbește regula de la testamentul nevăzătorului («va întreba» devine «poate întreba»), iar Art. V obligă toate autoritățile și instituțiile, inclusiv cele private, să asigure accesul la serviciu, fără termen, fără finanțare și fără să lămurească pe cine prinde exact.",
     "affectedGroups": [
@@ -162,5 +162,81 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:55:16.843Z",
+    "checkedAt": "2026-12-23T14:08:28.031Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Scopul este legitim: nevăzătorii și neștiutorii de carte ar putea lua la cunoștință și accepta acte fără să depindă de martori sau de bunăvoința unui funcționar. Textul are însă o problemă gravă la testamente. Art. III transformă garanția obligatorie a notarului față de testatorul nevăzător în una opțională și amestecă regimul neștiutorilor de carte cu cel care cere 2 martori. În plus, vocea și imaginea cetățenilor ar fi stocate de STS fără nicio regulă de protecție a datelor.",
+        "proofs": [
+          {
+            "wrong": "fără nicio regulă de protecție a datelor",
+            "why": "Legea nu are reguli proprii de protecție a datelor, dar supune serviciul actelor normative în vigoare, deci regulile generale de protecție a datelor se aplică.",
+            "quote": "Furnizarea serviciului de consimțământ digital se desfășoară cu respectarea actelor normative în vigoare, prin platforma pusă la dispoziție de către Serviciul de Telecomunicații Speciale.",
+            "article": "art. I, art. 6"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Pierd neștiutorii de carte cei 2 martori la testament?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Neștiutorii de carte sunt mutați într-un alineat fără martori și pierd garanția celor 2 martori.",
+            "said": "introduce neștiutorii de carte în alin. (4) fără garanția martorilor"
+          },
+          {
+            "model": "codex",
+            "says": "Formalitățile testamentare pe care proiectul nu le modifică, inclusiv martorii, rămân aplicabile.",
+            "said": "Celelalte formalități testamentare nemodificate rămân aplicabile."
+          }
+        ],
+        "text": "Proiectul modifică doar alin. (4) al art. 1.045. Alin. (1), care cere 2 martori pentru cine nu poate semna, rămâne în vigoare. Are dreptate ChatGPT.",
+        "article": "art. 1.045 alin. (1) din Codul civil",
+        "quote": "Mențiunea va fi citită testatorului de către notar, în prezența a 2 martori, această formalitate suplinind absența semnăturii testatorului."
+      },
+      {
+        "topic": "Se aplică reguli de protecție a datelor la STS?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Vocea și imaginea oamenilor ar fi stocate de STS fără nicio regulă de protecție a datelor.",
+            "said": "vocea și imaginea cetățenilor ar fi stocate de STS fără nicio regulă de protecție a datelor"
+          },
+          {
+            "model": "codex",
+            "says": "Regulile generale de protecție a datelor se aplică, chiar dacă proiectul nu le repetă.",
+            "said": "GDPR rămâne aplicabil chiar dacă proiectul nu îl repetă."
+          }
+        ],
+        "text": "Legea nu are reguli proprii de protecție a datelor. Totuși, art. 6 cere ca serviciul să respecte actele normative în vigoare, deci regulile generale se aplică. Are dreptate ChatGPT.",
+        "article": "art. I, art. 6",
+        "quote": "Furnizarea serviciului de consimțământ digital se desfășoară cu respectarea actelor normative în vigoare, prin platforma pusă la dispoziție de către Serviciul de Telecomunicații Speciale."
+      },
+      {
+        "topic": "Răspunde STS și pentru alte pagube decât pierderea arhivei?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "STS nu răspunde pentru autentificare greșită, fraudă sau pentru o platformă care nu funcționează.",
+            "said": "Nu există răspundere pentru autentificare greșită, fraudă sau indisponibilitatea platformei."
+          },
+          {
+            "model": "codex",
+            "says": "Art. 8 acoperă doar arhivarea, dar nu exclude răspunderea obișnuită pentru alte pagube.",
+            "said": "nu instituie o amendă și nu exclude expres răspunderea de drept comun pentru alte prejudicii."
+          }
+        ],
+        "text": "Art. 8 dă despăgubiri speciale doar pentru încălcarea obligației de stocare. Nu exclude alte forme de răspundere, care rămân aplicabile potrivit legii. Are dreptate ChatGPT.",
+        "article": "art. I, art. 8 alin. (1)",
+        "quote": "Despăgubiri de la 1.000 lei la 50.000 lei, potrivit legii, se acordă beneficiarilor dacă Furnizorul încalcă prevederile de la art.7 alin.(4)"
+      }
+    ]
   }
 }

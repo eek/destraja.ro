@@ -1,0 +1,103 @@
+{
+  "slug": "b690-2026",
+  "billId": "B690/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:34:00.591Z",
+  "basis": {
+    "text": "SF-5185D22E",
+    "baseline": "6dfd9b691e25b4e2",
+    "analysis": 2.7,
+    "prompt": 2
+  },
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 2769,
+    "memoChars": 5890,
+    "baseline": {
+      "file": "data/baseline/b690-2026.json",
+      "key": "6dfd9b691e25b4e2",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O inițiativă cu scop legitim și risc scăzut, dar redactată neglijent, care poate supraîncărca INS, creează acces privilegiat la date și invocă greșit procedura legii organice.",
+  "good": [
+    {
+      "text": "Clarifică procedura și termenele prin care Președintele, miniștrii și parlamentarii (inclusiv individual) pot obține date statistice prelucrate, sprijinind legi și politici publice bazate pe cifre reale.",
+      "article": "art. I (art. 35¹ alin. (1), (4) și (5))",
+      "quote": "Președintele României, membrii Guvernului României și deputații sau senatorii pot solicita Institutului Național de Statistică, precum și celorlalți producători de statistici oficiale, date statistice necesare exercitării atribuțiilor și mandatului acestora.",
+      "weight": 2
+    },
+    {
+      "text": "Protejează independența profesională, programele aprobate și bugetul INS pentru lucrările statistice suplimentare, care se fac doar dacă sunt posibile metodologic, tehnic, legal și în limita resurselor disponibile.",
+      "article": "art. I (art. 35¹ alin. (6))",
+      "quote": "realizarea lucrării statistice suplimentare se efectuează numai dacă aceasta este posibilă din punct de vedere metodologic, tehnic și legal, cu respectarea programelor statistice aprobate, a resurselor disponibile și a principiilor statisticii oficiale.",
+      "weight": 2
+    },
+    {
+      "text": "Oferă un termen de 30 de zile de la publicare până la intrarea în vigoare, lăsând instituțiilor statistice timp să își pregătească fluxurile interne de răspuns.",
+      "article": "art. II",
+      "quote": "Prezenta lege intră în vigoare în termen de 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "INS și ceilalți producători de statistici pot fi blocați de prelucrări obligatorii în 60 de zile, deoarece filtrul resurselor, al programelor aprobate și al fezabilității se aplică doar la alin. (5), nu și la alin. (4).",
+      "article": "art. I (art. 35¹ alin. (4) și (6))",
+      "quote": "Institutul Național de Statistică ori, după caz, producătorul de statistici oficiale competent, comunică solicitantului această situație și transmite datele în forma solicitată în termen de cel mult 60 de zile de la data primirii solicitării.",
+      "weight": 2
+    },
+    {
+      "text": "Datele prelucrate sau produse pe bani publici pentru demnitari se transmit doar solicitantului, fără obligația publicării simultane pentru toți cetățenii, încălcând principiul accesului egal din statistica oficială.",
+      "article": "art. I (art. 35¹ alin. (4) și (5))",
+      "quote": "comunică solicitantului această situație și transmite datele în forma solicitată în termen de cel mult 60 de zile de la data primirii solicitării.",
+      "weight": 2
+    },
+    {
+      "text": "Formula de adoptare invocă greșit art. 76 alin. (1) din Constituție (lege organică), deși completarea Legii nr. 226/2009 ține de lege ordinară (art. 76 alin. 2), creând un risc de viciu procedural la adoptare.",
+      "article": "formula de adoptare",
+      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (1) din Constituția României, republicată.",
+      "weight": 2
+    },
+    {
+      "text": "Plasarea art. 35¹ imediat după art. 35 (care reglementează datele individuale, doar pentru cercetare) fără o clauză expresă că demnitarii primesc doar date agregate creează ambiguitate, deși regulile generale rămân în vigoare.",
+      "article": "art. I (art. 35¹ alin. (1)–(5))",
+      "quote": "După articolul 35 din Legea nr. 226/2009 privind organizarea și funcționarea statisticii oficiale în România",
+      "lawQuote": "Datele individuale prevăzute la art. 32 alin. (3) pot fi diseminate numai în scopuri de cercetare, în următoarele cazuri:",
+      "weight": 1
+    },
+    {
+      "text": "Pentru date deja disponibile se acordă 30 de zile (față de 10 zile pentru cetățeni în Legea 544/2001), iar legea omite termenele pentru notificările din alin. (4)–(5) și obligația de a motiva refuzul unei lucrări la alin. (6).",
+      "article": "art. I (art. 35¹ alin. (3)–(6))",
+      "quote": "În cazul în care datele statistice solicitate sunt deținute și sunt disponibile în forma cerută, acestea se transmit solicitantului în termen de 30 de zile de la data primirii solicitării.",
+      "weight": 1
+    },
+    {
+      "text": "Alin. (2) obligă la răspuns „în termenele prevăzute de lège” (cu greșeală de tipar), o trimitere circulară și neclară, deși termenele sunt stabilite chiar în alineatele (3)–(5) ale aceluiași articol.",
+      "article": "art. I (art. 35¹ alin. (2))",
+      "quote": "Institutul Național de Statistică, precum și ceilalți producători de statistici oficiale, au obligația de a comunica răspunsul la solicitările prevăzute la alin. (1) în termenele prevăzute de lège.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Extinderea condițiilor de resurse și fezabilitate din alin. (6) și la prelucrările din alin. (4), introducerea publicării simultane cu respectarea confidențialității și corectarea formulei de adoptare la lege ordinară (art. 76 alin. 2) ar elimina riscurile principale.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.2
+  },
+  "quotes": {
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

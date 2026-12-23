@@ -25,7 +25,7 @@
     "plainTitle": "Impozit de 90% pe partea din pensiile speciale care trece de salariul net al Președintelui",
     "summaryTlDr": "Magistrații, militarii, diplomații, judecătorii CCR, piloții, funcționarii parlamentari și foștii primari cu pensii speciale ar pierde 90% din suma care depășește indemnizația netă a Președintelui, plus un 10% suplimentar pe tranșa de sub prag. Ținta are legitimitate politică, dar textul e redactat contradictoriu și se lovește frontal de jurisprudența CCR privind independența justiției și impozitarea justă.",
     "initiatorClaim": "Inițiatorii spun că vor să reducă discrepanța dintre pensiile speciale, finanțate în proporție de peste 80% din bugetul de stat, și pensia medie contributivă de circa 1.673 lei. Invocă Deciziile CCR nr. 871/2010 și 900/2020, potrivit cărora partea necontributivă nu ține de dreptul constituțional la pensie.",
-    "realityCheck": "Legea introduce un nou Titlu IV¹ în Codul fiscal, cu un barem lunar: 0% până la 2.000 lei, 10% între 2.001 lei și indemnizația netă a Președintelui și 90% peste ea, aplicat pe pensia totală minus impozitul pe venit. Prin urmare, cine trece de prag plătește încă 10% pe tranșa de mijloc, peste impozitul pe venit de 10% deja reținut, și 90% pe excedent, plafonat doar la nivelul pensiei contributive. Expunerea de motive promite o aplicare limitată până la 31.12.2025 și o bază formată doar din partea plătită de bugetul de stat, însă niciuna dintre aceste promisiuni nu apare în textul articolelor.",
+    "realityCheck": "Legea introduce un nou Titlu IV¹ în Codul fiscal, cu un barem lunar: 0% până la 2.000 lei, 10% între 2.001 lei și indemnizația netă a Președintelui și 90% peste ea, aplicat pe pensia totală minus impozitul pe venit. Prin urmare, cine trece de prag plătește încă 10% pe tranșa de mijloc, peste impozitul pe venit de 10% deja reținut, și 90% pe excedent, plafonat doar la nivelul pensiei contributive. Restanțele stabilite pentru perioade anterioare prin lege sau hotărâri judecătorești definitive se impozitează separat, după regimul de la data calculului, cu baremul lunar aplicat întregii sume, inclusiv 90% pe ce trece de prag. Expunerea de motive promite o aplicare limitată până la 31.12.2025 și o bază formată doar din partea plătită de bugetul de stat, însă niciuna dintre aceste promisiuni nu apare în textul articolelor.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Contabili & Fiscalitate"
@@ -139,5 +139,41 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:38:26.119Z",
+    "checkedAt": "2026-12-23T14:09:18.367Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea introduce un nou Titlu IV¹ în Codul fiscal, cu un barem lunar: 0% până la 2.000 lei, 10% între 2.001 lei și indemnizația netă a Președintelui și 90% peste ea, aplicat pe pensia totală minus impozitul pe venit. Prin urmare, cine trece de prag plătește încă 10% pe tranșa de mijloc, peste impozitul pe venit de 10% deja reținut, și 90% pe excedent, plafonat doar la nivelul pensiei contributive. Expunerea de motive promite o aplicare limitată până la 31.12.2025 și o bază formată doar din partea plătită de bugetul de stat, însă niciuna dintre aceste promisiuni nu apare în textul articolelor.",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Lipsea faptul că restanțele de pensie pentru perioade anterioare, acordate prin lege sau prin hotărâri judecătorești definitive, sunt și ele supuse impozitului de solidaritate, calculat separat.",
+            "quote": "stabilite pentru perioade anterioare, în baza unei legi de acordare expresă a acestora sau în baza hotărârilor judecătorești rămase definitive și irevocabile/hotărârilor judecătorești definitive, impozitul de solidaritate se calculează separat",
+            "article": "art. I pct. 2 (art. 134³ alin. (8))",
+            "found": "codex"
+          },
+          {
+            "wrong": null,
+            "why": "Pe aceste restanțe se aplică baremul lunar asupra sumei întregi, nu împărțită pe luni, așa că partea de peste prag ajunge la cota de 90%.",
+            "quote": "prin aplicarea baremului lunar prevăzut la alin. (2) asupra venitului impozabil",
+            "article": "art. I pct. 2 (art. 134³ alin. (8))",
+            "found": "agy"
+          },
+          {
+            "wrong": null,
+            "why": "Pentru restanțe se aplică regimul în vigoare la data calculului, nu cel din perioada pentru care se plătesc.",
+            "quote": "În acest caz, se aplică regimul de impozitare în vigoare la data calculării impozitului de solidaritate",
+            "article": "art. I pct. 2 (art. 134³ alin. (8))",
+            "found": "codex"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

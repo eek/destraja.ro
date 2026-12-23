@@ -34,7 +34,7 @@
     "riskScore": 2,
     "riskLevel": "green",
     "plainTitle": "Zece medicamente scapă de penalizarea de 5% și rămân pe piață după 1 ianuarie 2027",
-    "summaryTlDr": "Este un ordin tehnic de preț, benign. Pacienții care folosesc aceste 10 medicamente, printre care un tratament pentru o boală rară, unul oncologic și unul pentru Parkinson, le pot găsi în continuare din 2027. În schimb, casele de asigurări plătesc pe ele cu aproximativ 5% mai mult.",
+    "summaryTlDr": "Este un ordin tehnic de preț, benign. Pacienții care folosesc aceste 10 medicamente, printre care un tratament pentru o boală rară, unul oncologic și unul pentru Parkinson, le pot găsi în continuare din 2027. În schimb, casele de asigurări pot plăti pe ele cu aproximativ 5% mai mult.",
     "initiatorClaim": "Ministerul arată că prețurile acestor 10 medicamente, reduse cu 5% ca penalizare, expiră pe 31.12.2026, iar după această dată medicamentele n-ar mai putea fi vândute în România. Propune de aceea eliminarea penalizării, conform art. 5 alin. (10) din Normele aprobate prin OMS 368/2017, și alinierea valabilității prețurilor la 30.06.2027.",
     "realityCheck": "Art. I înlocuiește în Anexa nr. 1 la OMS 5994/2024 pozițiile 471-473 (APO-GO, apomorfină), 3781 (Nutriflex Omega Plus), 5204 (Takhzyro, orfan), 5665-5666 (Vepesid, etopozid) și 5684-5686 (Versatis, plasture cu lidocaină). Noile prețuri de producător sunt cu circa 5,26% peste cele în vigoare. La Takhzyro diferența este de aproximativ 4.350 lei pe cutie, la prețul de producător. Anexa nu arată prețurile actuale și nici referatul nu estimează impactul bugetar, așa că plătitorii și publicul nu văd din text cât crește costul.",
     "affectedGroups": [
@@ -166,5 +166,50 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-22T01:00:46.240Z",
+    "checkedAt": "2026-12-23T14:04:43.942Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Este un ordin tehnic de preț, benign. Pacienții care folosesc aceste 10 medicamente, printre care un tratament pentru o boală rară, unul oncologic și unul pentru Parkinson, le pot găsi în continuare din 2027. În schimb, casele de asigurări plătesc pe ele cu aproximativ 5% mai mult.",
+        "proofs": [
+          {
+            "wrong": "plătesc pe ele cu aproximativ 5% mai mult",
+            "why": "Ordinul aprobă doar prețuri maximale, deci o plată mai mare cu circa 5% este posibilă până la acest plafon, nu sigură.",
+            "quote": "Anexa nr. 1 la Ordinul ministrului sănătății nr. 5994/2024 pentru aprobarea prețurilor maximale ale medicamentelor de uz uman, valabile în România",
+            "article": "art. I"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Dacă plătitorii plătesc sigur cu circa 5% mai mult",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Scumpirea de circa 5,26% este suportată în principal de bugetul CNAS și, unde există coplată, de pacienți.",
+            "said": "Efectul real este o scumpire maximală de circa 5,26% față de nivelul din 2026, suportată în principal de bugetul CNAS"
+          },
+          {
+            "model": "claude",
+            "says": "Costul suplimentar al creșterii prețurilor îl plătesc FNUASS, programele naționale și pacienții prin coplată.",
+            "said": "Costul suplimentar îl plătesc FNUASS, programele naționale și, unde există, pacienții prin coplată."
+          },
+          {
+            "model": "codex",
+            "says": "Ordinul fixează doar plafoane; cât plătesc efectiv statul și pacienții depinde de prețurile practicate, compensare și volume.",
+            "said": "Ordinul stabilește prețuri maximale: efectul asupra contribuției pacientului și cheltuielilor publice depinde de prețurile practicate, compensare și volumele cumpărate."
+          }
+        ],
+        "text": "Ordinul aprobă prețuri maximale, adică plafoane, nu prețul plătit efectiv. Crește plafonul cu circa 5%, iar cheltuiala reală poate rămâne sub el. Are dreptate ChatGPT.",
+        "article": "art. I",
+        "quote": "Anexa nr. 1 la Ordinul ministrului sănătății nr. 5994/2024 pentru aprobarea prețurilor maximale ale medicamentelor de uz uman, valabile în România"
+      }
+    ]
+  }
 }

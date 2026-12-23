@@ -23,7 +23,7 @@
     "riskScore": 2.3,
     "riskLevel": "green",
     "plainTitle": "Radio și TV publice obligate să emită și fără internet, inclusiv în situații de criză",
-    "summaryTlDr": "Proiectul nu ia nimănui un drept, un loc de muncă sau bani. Garantează că populația poate primi gratuit radio public 24/7 și cel puțin un program TV public fără internet. Riscurile sunt mici și țin de redactare și de faptul că costul nu este calculat.",
+    "summaryTlDr": "Proiectul nu ia nimănui un drept, un loc de muncă sau bani. Garantează că populația din zonele acoperite poate primi radio public gratuit 24/7 și cel puțin un program TV public fără internet. Riscurile sunt mici și țin de redactare și de faptul că costul nu este calculat.",
     "initiatorClaim": "Inițiatorul vrea ca informațiile oficiale (apă, transport, avertizări) să ajungă și la cei fără internet, prin radio analogic permanent și TV terestră. Vrea de asemenea ca Parlamentul să primească anual date despre acoperire, întreruperi și costuri.",
     "realityCheck": "Art. I obligă SRR să mențină un program radio generalist analogic non-stop. Obligă SRTV să difuzeze terestru cel puțin un program care poate fi recepționat fără internet. Ambele trebuie să aibă capacități de rezervă testate anual și nu pot retrage o instalație „indispensabilă” înainte de a testa o alternativă. Nimeni nu este sancționat și nu se introduc taxe noi. Chichițele: termenii „capacitate indispensabilă” și „alternativă echivalentă” nu sunt definiți, decizia de retragere rămâne la societăți fără control prealabil, iar costul suplimentar este recunoscut ca necuantificat.",
     "affectedGroups": [
@@ -134,5 +134,74 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T09:28:02.486Z",
+    "checkedAt": "2026-12-23T14:18:26.255Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Proiectul nu ia nimănui un drept, un loc de muncă sau bani. Garantează că populația poate primi gratuit radio public 24/7 și cel puțin un program TV public fără internet. Riscurile sunt mici și țin de redactare și de faptul că costul nu este calculat.",
+        "proofs": [
+          {
+            "wrong": "populația poate",
+            "why": "Proiectul nu fixează o acoperire minimă, așa că recepția nu este garantată oricui, ci doar acolo unde ajunge semnalul, care este doar estimat și raportat.",
+            "quote": "Fiecare societate include în raportul anual de activitate acoperirea estimată a populației și a teritoriului",
+            "article": "art. I (art. 4 alin. (6))"
+          },
+          {
+            "wrong": "primi gratuit radio public 24/7",
+            "why": "Recepția gratuită este cerută expres doar pentru radio, nu și pentru programul TV.",
+            "quote": "Societatea Română de Televiziune asigură difuzarea terestră a cel puțin unui serviciu public de programe prin care se poate realiza informarea populației fără conectarea receptorului la internet.",
+            "article": "art. I (art. 4 alin. (4))"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Primește oricine semnal, oriunde ar locui?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul garantează tuturor cetățenilor acces la radio și TV public fără internet.",
+            "said": "garantează tuturor cetățenilor acces gratuit la un post radio și unul TV fără internet, inclusiv în situații de urgență"
+          },
+          {
+            "model": "claude",
+            "says": "Oamenii fără internet primesc o garanție legală că au radio public și un program TV terestru.",
+            "said": "Aceștia primesc o garanție legală că au radio public gratuit 24/7 și un program TV terestru"
+          },
+          {
+            "model": "codex",
+            "says": "Recepția nu e garantată în fiecare localitate, pentru că nu există un prag minim de acoperire.",
+            "said": "nu primesc garanția recepției în fiecare localitate: art. I nu fixează praguri minime de acoperire"
+          }
+        ],
+        "text": "Textul cere difuzarea serviciilor, dar nu fixează o acoperire minimă. Acoperirea este doar estimată și raportată anual. Are dreptate ChatGPT.",
+        "article": "art. I (art. 4 alin. (6))",
+        "quote": "Fiecare societate include în raportul anual de activitate acoperirea estimată a populației și a teritoriului"
+      },
+      {
+        "topic": "Este și programul TV garantat gratuit și non-stop?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Atât radioul, cât și canalul TV public pot fi recepționate gratuit, 24/7.",
+            "said": "o garanție legală că pot recepționa gratuit, 24/7, un post public de radio analogic și cel puțin un canal public TV terestru"
+          },
+          {
+            "model": "codex",
+            "says": "Pentru TV nu există aceeași obligație expresă de gratuitate sau de program permanent ca la radio.",
+            "said": "pentru TVR se cere cel puțin un serviciu terestru accesibil fără internet, fără aceeași obligație expresă de gratuitate sau program permanent"
+          }
+        ],
+        "text": "Recepția gratuită și programul de 24 de ore sunt cerute expres doar pentru radio. Pentru TV se cere numai difuzare terestră, fără internet. Are dreptate ChatGPT.",
+        "article": "art. I (art. 4 alin. (4))",
+        "quote": "Societatea Română de Televiziune asigură difuzarea terestră a cel puțin unui serviciu public de programe prin care se poate realiza informarea populației fără conectarea receptorului la internet."
+      }
+    ]
   }
 }

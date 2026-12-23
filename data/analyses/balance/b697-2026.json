@@ -1,0 +1,74 @@
+{
+  "slug": "b697-2026",
+  "billId": "B697/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:34:07.247Z",
+  "basis": {
+    "text": "SF-4C808C91",
+    "baseline": "bee939bba2f7c60a",
+    "analysis": 1.7,
+    "prompt": 2
+  },
+  "riskScore": 1.7,
+  "input": {
+    "textChars": 1143,
+    "memoChars": 6293,
+    "baseline": {
+      "file": "data/baseline/b697-2026.json",
+      "key": "bee939bba2f7c60a",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect inofensiv care dublează un text deja corectat prin rectificare, util cel mult ca garanție juridică dacă rectificarea ar fi contestată.",
+  "good": [
+    {
+      "text": "Confirmă prin lege organică transferul atribuțiilor de urbanism către Primăria Capitalei din 1 noiembrie 2028, eliminând riscul ca viitoarele autorizații să fie anulate dacă rectificarea din octombrie 2026 ar fi contestată.",
+      "article": "art. unic",
+      "quote": "competențele și atribuțiile prevăzute la art. 131 și 133, exercitate de primarii de sector și de structurile de specialitate din cadrul aparatelor de specialitate ale acestora, se transferă primarului general al municipiului București",
+      "lawQuote": "(la 14-10-2026, sintagma: competențele și atribuțiile prevăzute la art. 132 și 134 a fost înlocuită de RECTIFICAREA nr. 169 din 5 august 2026, publicată în MONITORUL OFICIAL nr. 862 din 14 octombrie 2026)",
+      "weight": 2
+    },
+    {
+      "text": "Asigură un temei legal sigur înainte de 1 iulie 2027, termenul pentru hotărârea de Guvern de organizare a transferului, și produce efecte abia din 1 noiembrie 2028, fără aplicare retroactivă.",
+      "article": "art. unic",
+      "quote": "De la data prevăzută la alin. (1), competențele și atribuțiile prevăzute la art. 131 și 133, exercitate de primarii de sector",
+      "lawQuote": "În vederea punerii în aplicare a prevederilor prezentului articol, până la data de 1 iulie 2027 se adoptă actele normative și administrative cu caracter normativ necesare, inclusiv hotărârea Guvernului inițiată de Ministerul Dezvoltării, Lucrărilor Publice și Administrației",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Articolul unic rescrie art. 584 alin. (2) exact cum este deja în vigoare după rectificarea din 14 octombrie 2026, fără a menționa acea rectificare, riscând să dubleze inutil procedura legislativă.",
+      "article": "art. unic",
+      "quote": "La articolul 584 din Legea nr. 169/2026 privind Codul amenajării teritoriului, urbanismului și construcțiilor, publicată în Monitorul Oficial al României, Partea I, nr. 661 din 10 august 2026, alineatul (2) se modifică și va avea următorul cuprins:",
+      "lawQuote": "De la data prevăzută la alin. (1), competențele și atribuțiile prevăzute la art. 131 și 133, exercitate de primarii de sector și de structurile de specialitate din cadrul aparatelor de specialitate ale acestora, se transferă primarului general",
+      "weight": 1
+    },
+    {
+      "text": "Expunerea de motive și tabelul comparativ prezintă ca fiind în vigoare vechea trimitere la art. 132 și 134, ignorând Rectificarea din 14 octombrie 2026 și fără a verifica dacă eroarea a fost la vot sau la publicare.",
+      "article": "Expunere de motive",
+      "quote": null,
+      "lawQuote": "(la 14-10-2026, sintagma: competențele și atribuțiile prevăzute la art. 132 și 134 a fost înlocuită de RECTIFICAREA nr. 169 din 5 august 2026, publicată în MONITORUL OFICIAL nr. 862 din 14 octombrie 2026)",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Înainte de adoptare, Parlamentul ar trebui să verifice dacă eroarea a fost în textul votat sau doar la tipar, să menționeze expres Rectificarea din 14 octombrie 2026 și să actualizeze expunerea de motive și tabelul comparativ.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 3,
+    "verified": 3,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

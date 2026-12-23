@@ -35,7 +35,7 @@
     "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Plata suplimentară la clinicile private cu contract CNAS se amână până în 2025",
-    "summaryTlDr": "Pacienții asigurați nu pot fi obligați încă 3 ani să plătească diferența de tarif la clinicile și laboratoarele private cu contract CNAS, ceea ce e în favoarea lor. Medicii specialiști fără contract cu Casa mai așteaptă însă un an până pot da rețete compensate și bilete de trimitere. Riscul vine mai ales din folosirea ordonanței de urgență și din termene legate de o dată nesigură.",
+    "summaryTlDr": "Pacienții asigurați nu pot fi obligați până în 2025 să plătească diferența de tarif la clinicile și laboratoarele private cu contract CNAS, ceea ce e în favoarea lor. Medicii specialiști fără contract cu Casa mai așteaptă însă până în 2023 ca să poată da rețete compensate și bilete de trimitere. Riscul vine mai ales din folosirea ordonanței de urgență și din termene legate de o dată nesigură.",
     "initiatorClaim": "Guvernul spune că pandemia (Delta, Omicron) a pus presiune pe bugetul FNUASS. Mai spune că pacienții cu venituri mici trebuie protejați de o plată suplimentară la furnizorii privați din ambulatoriu și că sistemul informatic nu poate încă valida rețetele și trimiterile date de medici fără contract CNAS.",
     "realityCheck": "Art. I amână până la 60 de zile după intrarea în vigoare a legii bugetului pe 2025 posibilitatea ca asigurații care aleg un furnizor privat din ambulatoriul clinic sau paraclinic să plătească o contribuție personală. Până atunci clinicile private cu contract CNAS pot încasa doar tariful decontat de Casă. Art. II amână până la 60 de zile după legea bugetului pe 2023 contractele prin care medicii specialiști fără contract de furnizare pot elibera rețete compensate și trimiteri. În acest timp pacienții lor trebuie să mai treacă pe la un medic cu contract, ceea ce înseamnă timp pierdut și uneori o consultație plătită în plus.",
     "affectedGroups": [
@@ -152,5 +152,32 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:30:41.612Z",
+    "checkedAt": "2026-12-23T14:15:58.892Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Pacienții asigurați nu pot fi obligați încă 3 ani să plătească diferența de tarif la clinicile și laboratoarele private cu contract CNAS, ceea ce e în favoarea lor. Medicii specialiști fără contract cu Casa mai așteaptă însă un an până pot da rețete compensate și bilete de trimitere. Riscul vine mai ales din folosirea ordonanței de urgență și din termene legate de o dată nesigură.",
+        "proofs": [
+          {
+            "wrong": "încă 3 ani",
+            "why": "Amânarea ține doar până la 60 de zile după intrarea în vigoare a legii bugetului pe 2025, termen deja trecut, nu încă trei ani de acum.",
+            "quote": "se prorogă până la împlinirea termenului de 60 de zile de la data intrării în vigoare a legii bugetului de sțat pe anul 2025",
+            "article": "art. I din OUG nr. 145/2021"
+          },
+          {
+            "wrong": "un an până pot",
+            "why": "Amânarea pentru medicii specialiști a ținut până la 60 de zile după intrarea în vigoare a legii bugetului pe 2023, perioadă deja încheiată, nu încă un an de acum.",
+            "quote": "la împlinirea termenului de 60 de zile de la data intrării în vigoare a legii bugetului de stat pe anul 2023",
+            "article": "art. II din OUG nr. 145/2021"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

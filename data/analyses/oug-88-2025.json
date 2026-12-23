@@ -34,8 +34,8 @@
   "consensus": {
     "riskScore": 4.3,
     "riskLevel": "yellow",
-    "plainTitle": "Centralele pe cărbune din Oltenia mai funcționează: închiderea a 710 MW se amână până în august 2026",
-    "summaryTlDr": "Ordonanța ține în funcțiune grupuri pe cărbune care trebuiau închise la 31 decembrie 2025. Asta protejează locurile de muncă și căldura pentru Craiova și Râmnicu Vâlcea. Prețul este o „închidere pe hârtie”, prin reducerea puterii din licență, și dreptul Guvernului de a muta termenele prin simplă hotărâre, fără Parlament.",
+    "plainTitle": "Centralele pe cărbune din Oltenia au mai funcționat: închiderea a 710 MW a fost amânată până în august 2026",
+    "summaryTlDr": "Ordonanța ține în funcțiune, până la 31 august 2026, grupuri pe cărbune care trebuiau închise la 31 decembrie 2025. Asta protejează locurile de muncă și căldura pentru Craiova și Râmnicu Vâlcea. Prețul este o „închidere pe hârtie”, prin reducerea puterii din licență, și dreptul Guvernului de a muta termenele pentru noile centrale pe gaz și regenerabile și pentru ecologizare prin simplă hotărâre, fără Parlament.",
     "citizenOneLiner": "Amână până la 31 august 2026 închiderea a 710 MW pe cărbune, păstrează căldura în Craiova și Râmnicu Vâlcea și permite „închiderea” prin reducerea puterii din licență.",
     "unrelated": {
       "flaggedBy": [],
@@ -49,7 +49,7 @@
       "mentions": []
     },
     "initiatorClaim": "Guvernul spune că pune legea în acord cu PNRR renegociat (Decizia Consiliului nr. 14452/25), care cere închiderea a 1.045 MW la final de 2025, în loc de 1.755 MW. Scopul declarat este să evite penalități de până la 1,8 miliarde euro, un deficit de energie în timpul reparației Unității 1 Cernavodă și întreruperea termoficării.",
-    "realityCheck": "Angajații și comunitățile din jurul grupurilor CEO de la Rovinari și Turceni își păstrează activitatea până la 31 august 2026. Craiova și Râmnicu Vâlcea primesc în continuare agent termic. Obligația de închidere se poate îndeplini și fără oprirea fizică a centralei: ANRE taie din licență o parte din puterea autorizată, la cererea operatorului sau din oficiu, iar plafonul nu mai poate fi ridicat niciodată. În plus, Guvernul poate muta prin hotărâre termenele pentru noile centrale pe gaz și regenerabile și termenele de închidere și ecologizare. Calendarul votat de Parlament devine astfel flexibil la discreția Executivului.",
+    "realityCheck": "Angajații și comunitățile din jurul grupurilor CEO de la Rovinari și Turceni își păstrează activitatea până la 31 august 2026. Craiova și Râmnicu Vâlcea primesc în continuare agent termic. Obligația de închidere se poate îndeplini și fără oprirea fizică a centralei: ANRE taie din licență o parte din puterea autorizată, la cererea operatorului sau din oficiu, iar plafonul nu mai poate fi ridicat niciodată. În plus, Guvernul poate muta prin hotărâre termenele pentru noile centrale pe gaz și regenerabile și termenele de închidere și ecologizare. O parte din calendarul votat de Parlament devine astfel flexibilă la discreția Executivului.",
     "affectedGroups": [
       "Toți cetățenii",
       "IMM & Antreprenori",
@@ -184,5 +184,75 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-21T14:38:46.296Z",
+    "checkedAt": "2026-12-23T14:27:04.155Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Centralele pe cărbune din Oltenia mai funcționează: închiderea a 710 MW se amână până în august 2026",
+        "proofs": [
+          {
+            "wrong": "mai funcționează: închiderea a 710 MW se amână",
+            "why": "Amânarea a ținut doar până la 31 august 2026, dată deja trecută, așa că nu mai e în curs.",
+            "quote": "până la 31 august 2026, 710 MW de capacități energetice operaționale de producție de energie electrică pe bază de lignit și huilă",
+            "article": "art. I pct. 3 (art. 4 alin. 1 lit. c)"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Ordonanța ține în funcțiune grupuri pe cărbune care trebuiau închise la 31 decembrie 2025. Asta protejează locurile de muncă și căldura pentru Craiova și Râmnicu Vâlcea. Prețul este o „închidere pe hârtie”, prin reducerea puterii din licență, și dreptul Guvernului de a muta termenele prin simplă hotărâre, fără Parlament.",
+        "proofs": [
+          {
+            "wrong": "Ordonanța ține în funcțiune grupuri pe cărbune care trebuiau închise la 31 decembrie 2025",
+            "why": "Prelungirea a ținut doar până la 31 august 2026, termen deja trecut, iar câmpul o prezenta fără limită.",
+            "quote": "până la 31 august 2026, 710 MW de capacități energetice operaționale de producție de energie electrică pe bază de lignit și huilă",
+            "article": "art. I pct. 3 (art. 4 alin. 1 lit. c)"
+          },
+          {
+            "wrong": "dreptul Guvernului de a muta termenele prin simplă hotărâre",
+            "why": "Hotărârea de Guvern poate muta doar termenele pentru centralele pe gaz și regenerabile și pe cele de închidere și ecologizare, nu termenele de închidere a centralelor pe cărbune.",
+            "quote": "Modificarea termenelor pentru punerea în funcțiune a capacităților pe gaze naturale și surse regenerabile de energie prevăzute la alin. (9) se aprobă prin hotărâre a Guvernului",
+            "article": "art. I pct. 6 (art. 4 alin. 9^1)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Angajații și comunitățile din jurul grupurilor CEO de la Rovinari și Turceni își păstrează activitatea până la 31 august 2026. Craiova și Râmnicu Vâlcea primesc în continuare agent termic. Obligația de închidere se poate îndeplini și fără oprirea fizică a centralei: ANRE taie din licență o parte din puterea autorizată, la cererea operatorului sau din oficiu, iar plafonul nu mai poate fi ridicat niciodată. În plus, Guvernul poate muta prin hotărâre termenele pentru noile centrale pe gaz și regenerabile și termenele de închidere și ecologizare. Calendarul votat de Parlament devine astfel flexibil la discreția Executivului.",
+        "proofs": [
+          {
+            "wrong": "Calendarul votat de Parlament devine astfel flexibil",
+            "why": "Prin hotărâre se pot muta doar termenele pentru centralele pe gaz și regenerabile și cele de închidere și ecologizare, iar termenele de scoatere din exploatare rămân fixate în ordonanță.",
+            "quote": "Modificarea termenelor aferente procedurilor de închidere și ecologizare prevăzute la alin. (1) se aprobă prin hotărâre a Guvernului",
+            "article": "art. I pct. 8 (art. 6 alin. 1^1)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Poate Guvernul muta prin hotărâre calendarul închiderilor?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Prin hotărârile de Guvern, calendarul votat de Parlament devine flexibil, la discreția Executivului.",
+            "said": "Calendarul votat de Parlament devine astfel flexibil la discreția Executivului."
+          },
+          {
+            "model": "codex",
+            "says": "Hotărârile de Guvern nu permit depășirea termenelor finale de închidere fixate în ordonanță.",
+            "said": "Modificările prin HG nu echivalează cu o autorizare expresă de depășire a termenelor finale din art. 3."
+          }
+        ],
+        "text": "Hotărârea poate muta doar termenele pentru centralele pe gaz și regenerabile și pe cele de închidere și ecologizare din art. 6. Termenele de scoatere din exploatare a centralelor rămân fixate în ordonanță. Are dreptate ChatGPT.",
+        "article": "art. I pct. 6 (art. 4 alin. 9^1)",
+        "quote": "Modificarea termenelor pentru punerea în funcțiune a capacităților pe gaze naturale și surse regenerabile de energie prevăzute la alin. (9) se aprobă prin hotărâre a Guvernului"
+      }
+    ]
   }
 }

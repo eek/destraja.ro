@@ -1,0 +1,93 @@
+{
+  "slug": "b699-2026",
+  "billId": "B699/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:35:38.185Z",
+  "basis": {
+    "text": "SF-1FD59C47",
+    "baseline": "eac9fd8de33b3be2",
+    "analysis": 4,
+    "prompt": 2
+  },
+  "riskScore": 4,
+  "input": {
+    "textChars": 2518,
+    "memoChars": 9103,
+    "baseline": {
+      "file": "data/baseline/b699-2026.json",
+      "key": "eac9fd8de33b3be2",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop util de extindere a protecției locuințelor, dar prost calibrat la costuri, termene și dovedirea daunelor.",
+  "good": [
+    {
+      "text": "Proprietarii cu poliță PAD primesc protecție și împotriva furtunilor cu rafale peste 75 km/h, grindinei, trăsnetului și a daunelor indirecte, precum arbori sau stâlpi căzuți, nu doar pentru cutremur, alunecări și inundații.",
+      "article": "Art. I",
+      "quote": "furtună care produce rafale de vânt de peste 75 km/h, grindină și trăsnet ca fenomene naturale, care generează prejudicii materiale, inclusiv prin efectele indirecte ale acestora asupra construcțiilor, cum ar fi căderea sau deplasarea arborilor",
+      "lawQuote": "b) dezastru natural - formă de manifestare a riscurilor de cutremur de pământ, alunecare de teren și inundații ca fenomene naturale, care generează prejudicii materiale;",
+      "weight": 3
+    },
+    {
+      "text": "Proprietarii și asigurătorii cu polițe PAD în curs, inclusiv multianuale, nu sunt afectați retroactiv: contractele rămân în condițiile inițiale până la expirare, iar noile reguli se aplică doar polițelor noi sau reînnoite.",
+      "article": "Art. II alin. (1)–(2)",
+      "quote": "Contractele PAD aflate în derulare la data intrării în vigoare a prezentei legi, inclusiv cele încheiate pentru perioade multianuale, rămân valabile în condițiile stabilite la data încheierii lor până la termenul de expirare.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Toți proprietarii de locuințe obligați să cumpere PAD riscă o scumpire fără plafon: legea lasă ASF să stabilească noua primă fără criterii sau estimare de cost, iar cei cu asigurări facultative pot plăti de două ori aceleași riscuri.",
+      "article": "Art. III",
+      "quote": "pentru stabilirea nivelului primei obligatorii aferente contractului PAD corespunzătoare categoriilor de dezastre naturale prevăzute la articolul I.",
+      "lawQuote": "f) primă obligatorie - suma de bani pe care o plătește proprietarul unei locuințe, în calitatea sa de asigurat, ori împuternicitul, contractantul sau reprezentantul legal al acestuia, în scopul încheierii unei asigurări de locuințe, în condițiile prezentei legi;",
+      "weight": 3
+    },
+    {
+      "text": "Proprietarii cu locuințe avariate de furtuni riscă refuzul despăgubirii și procese: legea cere rafale de peste 75 km/h fără să spună cine și unde le măsoară, iar lista deschisă a efectelor indirecte lasă loc de interpretări.",
+      "article": "Art. I",
+      "quote": "rafale de vânt de peste 75 km/h, grindină și trăsnet ca fenomene naturale, care generează prejudicii materiale, inclusiv prin efectele indirecte ale acestora asupra construcțiilor, cum ar fi căderea sau deplasarea arborilor, stâlpilor sau altor obiecte",
+      "weight": 2
+    },
+    {
+      "text": "Cine încheie sau reînnoiește PAD în primele 90 de zile de la intrarea în vigoare intră într-un vid legal: noile riscuri se aplică imediat, dar PAID și ASF au încă 90 de zile să schimbe contractul și să stabilească prima.",
+      "article": "Art. II alin. (2)–(3), Art. III și Art. IV",
+      "quote": "Pool-ul de Asigurare Împotriva Dezastrelor Naturale adaptează documentele standard ale contractului PAD în termen de 90 de zile de la data intrării în vigoare a prezentei legi.",
+      "weight": 2
+    },
+    {
+      "text": "Primăriile și statul plătesc PAD pentru locuințele sociale, de serviciu, de necesitate sau de protocol, însă proiectul susține că nu are impact bugetar și omite fișa financiară obligatorie pentru cheltuielile publice suplimentare.",
+      "article": "Art. III (raportat la art. 2 lit. a) din Legea nr. 260/2008)",
+      "quote": null,
+      "lawQuote": "a) locuință, locuință socială, locuință de serviciu, locuință de intervenție, locuință de necesitate, locuință de protocol, casă de vacanță - au înțelesurile prevăzute la art. 2 din Legea locuinței nr. 114/1996",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul lasă neactualizate restul legii și titlul ei: coasigurarea rămâne limitată doar la cutremur, alunecări și inundații, iar definiția reînnoirii cere „aceleași riscuri”, contrazicând trecerea automată la noile riscuri.",
+      "article": "Art. I și Art. II alin. (2) (raportat la art. 2 lit. i) și j) din Legea nr. 260/",
+      "quote": "Extinderea sferei dezastrelor naturale prevăzută la articolul I se aplică contractelor PAD încheiate sau reînnoite după data intrării în vigoare a prezentei legi.",
+      "lawQuote": "j) coasigurare - operațiunea prin care PAID împreună cu cel puțin un alt asigurător subscrie riscurile de cutremur de pământ, alunecare de teren și inundații ca fenomene naturale;",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Introducerea unui plafon sau a unor criterii clare pentru prima PAD, stabilirea modului de probă a rafalelor de peste 75 km/h și sincronizarea termenelor astfel încât ASF și PAID să își actualizeze normele înainte de intrarea în vigoare.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

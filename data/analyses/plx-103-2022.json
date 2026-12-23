@@ -25,7 +25,7 @@
     "plainTitle": "Amenzi de până la 15.000 lei pentru mâncarea nesănătoasă din școli și grădinițe",
     "summaryTlDr": "Asistentele și medicii școlari, precum și directorii care avizează sau aprobă un meniu care nu respectă lista Ministerului Sănătății riscă amenzi personale de 7.500–15.000 lei. Asta e mai mult decât primește cine chiar vinde sau servește alimentele interzise (2.000–5.000 lei). Scopul e legitim și util, dar redactarea e neglijentă și sancțiunile sunt dezechilibrate.",
     "initiatorClaim": "Inițiatorii spun că Legea nr. 123/2008 declară contravenții fără să precizeze faptele și amenzile, deci nu poate fi aplicată. Vor să le definească expres, să oblige Ministerul Sănătății să țină cont de standardele de calitate și să revizuiască lista la doi ani, și să clarifice că meniurile trebuie să respecte dispozițiile ministerului.",
-    "realityCheck": "Legea pune amenzi pe persoane concrete: personalul școlii care prepară, vinde sau distribuie alimente din listă plătește 2.000–5.000 lei, iar alte persoane (furnizori, operatori de chioșcuri și automate) 2.500–5.000 lei. Cine avizează sau aprobă meniul plătește 7.500–15.000 lei. Directorul plătește 5.000–10.000 lei pentru campanii de promovare a unor alimente „neconforme listei”, chiar dacă nu el le-a organizat. Toate faptele depind de o listă stabilită prin ordin de ministru, cu criterii vagi („standarde de calitate”, „recomandările specialiștilor”), iar controlul revine Inspecției Sanitare de Stat, sesizabilă de oricine.",
+    "realityCheck": "Legea pune amenzi pe persoane concrete: personalul școlii care prepară, vinde sau distribuie alimente din listă plătește 2.000–5.000 lei, iar alte persoane (furnizori, operatori de chioșcuri și automate) 2.500–5.000 lei. Cine avizează sau aprobă un meniu care nu respectă lista plătește 7.500–15.000 lei. Directorul plătește 5.000–10.000 lei pentru campanii de promovare a unor alimente „neconforme listei”, chiar dacă nu el le-a organizat. Toate faptele depind de o listă stabilită prin ordin de ministru, cu criterii vagi („standarde de calitate”, „recomandările specialiștilor”), iar controlul revine Inspecției Sanitare de Stat, sesizabilă de oricine.",
     "affectedGroups": [
       "Sănătate & Educație",
       "IMM & Antreprenori",
@@ -145,5 +145,68 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:29:03.919Z",
+    "checkedAt": "2026-12-23T14:13:23.978Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea pune amenzi pe persoane concrete: personalul școlii care prepară, vinde sau distribuie alimente din listă plătește 2.000–5.000 lei, iar alte persoane (furnizori, operatori de chioșcuri și automate) 2.500–5.000 lei. Cine avizează sau aprobă meniul plătește 7.500–15.000 lei. Directorul plătește 5.000–10.000 lei pentru campanii de promovare a unor alimente „neconforme listei”, chiar dacă nu el le-a organizat. Toate faptele depind de o listă stabilită prin ordin de ministru, cu criterii vagi („standarde de calitate”, „recomandările specialiștilor”), iar controlul revine Inspecției Sanitare de Stat, sesizabilă de oricine.",
+        "proofs": [
+          {
+            "wrong": "avizează sau aprobă meniul plătește",
+            "why": "Amenda nu se dă pentru orice avizare sau aprobare a meniului, ci doar când meniul nu respectă condițiile din listă.",
+            "quote": "dacă acesta nu respectă condițiile impuse în lista menționată la art. 9, se sancționează cu amendă cuprinsă între 7.500 de lei și 15.000 de lei",
+            "article": "art. I pct. 3 (art. 15 alin. (1) lit. b))"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Plătește directorul amenda pentru campanii fără vină?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Directorul e amendat automat pentru campaniile de promovare, chiar dacă nu are nicio vină.",
+            "said": "directorul unității este amendat automat cu 5.000–10.000 de lei pentru campanii de promovare a unor alimente neconforme chiar dacă nu are nicio vină"
+          },
+          {
+            "model": "claude",
+            "says": "Directorul răspunde automat pentru orice campanie, indiferent cine a organizat-o.",
+            "said": "directorul unității răspunde automat (5.000–10.000 lei) pentru orice campanie de promovare a unor alimente „care nu sunt conforme listei”, fără să conteze cine a organizat-o"
+          },
+          {
+            "model": "codex",
+            "says": "Directorul poate fi amendat doar dacă are vină, după regulile generale ale contravențiilor.",
+            "said": "amenda pentru campanii este atribuită directorului fără descrierea conduitei sale personale. Vinovăția rămâne obligatorie potrivit regimului general contravențional"
+          }
+        ],
+        "text": "La lit. c) amenda „se va aplica conducătorului unității”, fără „persoanei culpabile” de la lit. a) și b), iar alin. (2) amendează separat alte persoane care fac campania. Textul nu lămurește dacă e nevoie de vina directorului.",
+        "article": "art. I pct. 3 (art. 15 alin. (1) lit. c))",
+        "quote": "se sancționează cu amendă cuprinsă între 5.000 de lei și 10.000 de lei, care se va aplica conducătorului unității"
+      },
+      {
+        "topic": "Amenzile pentru alte persoane: doar în școli sau oriunde?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Fără limită de loc, orice persoană sau firmă poate fi amendată oriunde vinde sau promovează alimente de pe listă.",
+            "said": "lipsa mențiunii „în incinta unităților de învățământ” la art. 15 alin. (1) și (2) extinde literal amenzile asupra oricărei persoane sau firme, oriunde ar vinde sau promova alimente de pe listă"
+          },
+          {
+            "model": "claude",
+            "says": "„Alte persoane” sunt furnizorii, firmele de catering și operatorii de automate și chioșcuri din școli.",
+            "said": "furnizorii, firmele de catering, operatorii de automate și chioșcuri din școli („alte persoane”) primesc amenzi de 2.500–5.000 lei"
+          }
+        ],
+        "text": "Alin. (2) amendează „alte persoane” pentru faptele de la lit. a) și c) fără să spună unde au loc; doar titlul legii vizează unitățile de învățământ. Textul nu lămurește limita de loc.",
+        "article": "art. I pct. 3 (art. 15 alin. (2))",
+        "quote": "Constituie contravenții și se sancționează cu amendă cuprinsă între 2.500 de lei și 5.000 de lei săvârșirea, de către alte persoane, a faptelor prevăzute la alin. (1) lit. a) și c)."
+      }
+    ]
   }
 }

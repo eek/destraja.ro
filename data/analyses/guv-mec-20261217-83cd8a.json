@@ -34,7 +34,7 @@
     "riskScore": 3.7,
     "riskLevel": "green",
     "plainTitle": "Regulile și datele testelor naționale de la clasele a II-a, a IV-a și a VI-a în 2027",
-    "summaryTlDr": "Ordinul este tehnic și în mare util: testele de diagnostic nu dau note și nu au miză pentru elevi. Problemele reale sunt mici: echivalarea punctajelor în calificative sau note nu are o grilă, școlile plătesc tipărirea din bugetul propriu, iar învățătorul clasei își corectează propriii elevi.",
+    "summaryTlDr": "Ordinul este tehnic și în mare util: testele de diagnostic nu dau note și nu au miză pentru elevi, decât dacă elevul sau părintele cere în scris trecerea punctajelor în catalog. Problemele reale sunt mici: echivalarea punctajelor în calificative sau note nu are o grilă, școlile plătesc tipărirea din bugetul propriu, iar învățătorul clasei își corectează propriii elevi.",
     "initiatorClaim": "Ministerul vrea să stabilească cine organizează, administrează și corectează evaluările naționale de la clasele a II-a, a IV-a și a VI-a. Mai stabilește calendarul pentru mai 2027, iar rezultatele să ajungă în planuri individuale de învățare pentru fiecare elev.",
     "realityCheck": "Testele au loc între 5 și 20 mai 2027 și se corectează în școală. Rezultatele nu se afișează și nu intră în catalog, cu excepția cazului în care elevul sau părintele cere în scris echivalarea în calificative sau note (art. 26 alin. 1). Textul nu spune însă după ce grilă se face echivalarea. Școlile suportă costul tipăririi testelor din finanțarea de bază (art. 8 și art. 38), iar profesorii trebuie să folosească rezultatele în cota de 25% din timpul disciplinei pentru remediere și aprofundare (art. 26 alin. 9), formulare neclară ca întindere.",
     "affectedGroups": [
@@ -171,5 +171,45 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-22T01:04:02.288Z",
+    "checkedAt": "2026-12-23T13:58:01.551Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Ordinul este tehnic și în mare util: testele de diagnostic nu dau note și nu au miză pentru elevi. Problemele reale sunt mici: echivalarea punctajelor în calificative sau note nu are o grilă, școlile plătesc tipărirea din bugetul propriu, iar învățătorul clasei își corectează propriii elevi.",
+        "proofs": [
+          {
+            "wrong": "testele de diagnostic nu dau note și nu au miză pentru elevi",
+            "why": "Câmpul spune că testele nu dau niciodată note. Textul permite însă, la cererea scrisă a elevului sau a părintelui, echivalarea punctajelor în note și trecerea lor în catalog.",
+            "quote": "Prin excepție, la solicitarea scrisă a elevului/părintelui/reprezentantului legal al elevului, punctajele obținute se pot echivala în calificative note și pot fi trecute în catalog.",
+            "article": "art. 26 alin. (1) din Anexa nr. 1"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Pot ajunge rezultatele testelor ca note în catalog",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Testele de diagnostic nu dau note și nu au nicio miză pentru elevi.",
+            "said": "testele de diagnostic nu dau note și nu au miză pentru elevi"
+          },
+          {
+            "model": "codex",
+            "says": "La cererea elevului sau a părintelui, rezultatele pot fi trecute ca note în catalog și influențează situația școlară.",
+            "said": "Art. 26 alin. (1) permite ca rezultatele unei evaluări cu rol diagnostic să influențeze situația școlară prin înscrierea în catalog"
+          }
+        ],
+        "text": "De regulă, rezultatele nu intră în catalog. Prin excepție, la cererea scrisă a elevului sau a părintelui, punctajele pot fi echivalate în calificative sau note și trecute în catalog. Are dreptate ChatGPT.",
+        "article": "art. 26 alin. (1) din Anexa nr. 1",
+        "quote": "Prin excepție, la solicitarea scrisă a elevului/părintelui/reprezentantului legal al elevului, punctajele obținute se pot echivala în calificative note și pot fi trecute în catalog."
+      }
+    ]
+  }
 }

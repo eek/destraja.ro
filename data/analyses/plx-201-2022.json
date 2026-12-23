@@ -22,7 +22,7 @@
   "consensus": {
     "riskScore": 2.3,
     "riskLevel": "green",
-    "plainTitle": "Prescripția faptelor penale se întrerupe doar prin acte comunicate suspectului sau inculpatului",
+    "plainTitle": "Prescripția faptelor penale se întrerupe doar prin acte care trebuie comunicate suspectului sau inculpatului",
     "summaryTlDr": "Lege tehnică și în esență utilă: suspecții și inculpații ar ști când li se resetează termenul de prescripție, pentru că doar actele care trebuie să le fie comunicate îl mai întrerup. Problema reală este că textul a fost depășit de OUG nr. 71/2022, iar forma Senatului e mai imprecisă decât norma deja în vigoare.",
     "initiatorClaim": "Inițiatorii vor să pună art. 155 alin. (1) Cod penal de acord cu Decizia CCR nr. 297/2018. Ei preiau soluția din vechiul Cod penal din 1969: prescripția se întrerupe numai prin acte care trebuie comunicate suspectului sau inculpatului.",
     "realityCheck": "Art. I înlocuiește regula declarată neconstituțională („orice act de procedură în cauză”) cu întreruperea prin „orice act care, potrivit legii, trebuie comunicat suspectului sau inculpatului în desfășurarea procesului penal”. Cine este cercetat penal nu mai poate vedea termenul de prescripție resetat prin acte făcute fără știrea lui, de exemplu acte în faza in rem sau acte interne ale organelor judiciare. Pe de altă parte, textul renunță la sintagma „în cauză” și nu are dispoziții tranzitorii. Pentru faptele comise înainte de intrarea în vigoare se aplică legea penală mai favorabilă. Legea nu poate „repara” perioada iunie 2018 – mai 2022, în care, potrivit CCR și ICCJ, nu a existat niciun caz de întrerupere a prescripției.",
@@ -134,5 +134,50 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:50:49.425Z",
+    "checkedAt": "2026-12-23T14:18:36.063Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Prescripția faptelor penale se întrerupe doar prin acte comunicate suspectului sau inculpatului",
+        "proofs": [
+          {
+            "wrong": "acte comunicate",
+            "why": "Întreruperea are loc la îndeplinirea unui act care trebuie comunicat, nu abia după ce actul a fost comunicat efectiv.",
+            "quote": "se întrerupe prin îndeplinirea oricărui act care, potrivit legii, trebuie comunicat suspectului sau inculpatului în desfășurarea procesului penal",
+            "article": "art. I din proiect"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Cine câștigă timp: victimele sau suspecții?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Victimele câștigă, pentru că proiectul împiedică prescrierea rapidă a faptelor viitoare.",
+            "said": "iar victimele infracțiunilor viitoare evită prescrierea rapidă a faptelor"
+          },
+          {
+            "model": "claude",
+            "says": "Victimele și statul pierd o parte din timpul în care pot urmări penal fapta.",
+            "said": "Victimele și statul pierd o parte din timpul disponibil pentru urmărire în dosarele lungi."
+          },
+          {
+            "model": "codex",
+            "says": "Suspecții pot rămâne mai mult timp expuși răspunderii penale.",
+            "said": "Suspecții și inculpații pot rămâne expuși răspunderii penale mai mult timp, deoarece anumite acte procesuale pornesc un nou termen de prescripție."
+          }
+        ],
+        "text": "Textul limitează întreruperea la actele care trebuie comunicate, la fel ca norma în vigoare. Față de legea de azi nu schimbă clar durata termenelor, deci nu dă dreptate nimănui.",
+        "article": "art. I din proiect",
+        "quote": "se întrerupe prin îndeplinirea oricărui act care, potrivit legii, trebuie comunicat suspectului sau inculpatului în desfășurarea procesului penal"
+      }
+    ]
   }
 }

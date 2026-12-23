@@ -23,9 +23,9 @@
     "riskScore": 6,
     "riskLevel": "yellow",
     "plainTitle": "Paza privată mai puțin birocratică, dar transportul de bani cu mai puțini agenți și alarme",
-    "summaryTlDr": "Ordonanța simplifică real birocrația din paza privată: dispar avizele poliției pentru paza neînarmată și reînnoirea licențelor la 3 ani. Camera adaugă însă o derogare riscantă: la transporturile de bani cu autovehicule blindate, echipajul din localitate scade de la trei agenți la doi, iar mașina poate rămâne nesupravegheată de oameni, păzită doar de alarmă, exact în momentul preluării sau predării banilor.",
+    "summaryTlDr": "Ordonanța simplifică real birocrația din paza privată: dispar avizele poliției pentru paza neînarmată și reînnoirea licențelor la 3 ani. Camera adaugă însă o derogare riscantă: la transporturile de bani cu autovehicule blindate, echipajul din localitate poate scădea de la trei agenți la doi, iar mașina poate rămâne nesupravegheată de oameni, păzită doar de alarmă, exact în momentul preluării sau predării banilor.",
     "initiatorClaim": "Guvernul spune că vrea să reducă birocrația pentru firmele de pază și de sisteme de alarmă și pentru beneficiarii lor. Mai vrea să ridice analiza de risc la nivel de lege și să mute jandarmii din interiorul obiectivelor spre monitorizare, intervenție și patrulare.",
-    "realityCheck": "Efectul mecanic: firmele de pază primesc licență pe durată nedeterminată, iar planul de pază neînarmată nu mai are nevoie de avizul poliției; se trimite doar electronic. Evaluatorii de risc intră însă într-un regim mult mai strict: trebuie să fie angajați sau conducători ai unei firme cu anumite coduri CAEN, pot lucra pentru o singură firmă, iar analizele lor pot fi anulate administrativ, cu suspendare după trei anulări într-un an. Camera adaugă reducerea echipajelor la transportul de valori, rămânerea blindatei doar sub alarmă la staționare și tarife pentru paza cu jandarmi stabilite liber prin hotărâre de Guvern.",
+    "realityCheck": "Efectul mecanic: firmele de pază primesc licență pe durată nedeterminată, iar planul de pază neînarmată nu mai are nevoie de avizul poliției; se trimite doar electronic. Evaluatorii de risc intră însă într-un regim mult mai strict: trebuie să fie angajați sau conducători ai unei firme cu anumite coduri CAEN, pot lucra pentru o singură firmă, iar analizele lor pot fi anulate administrativ, cu suspendare după trei anulări într-un an. La obiectivele păzite permanent de jandarmi se poate institui un perimetru de securitate pe zona adiacentă, cu măsuri stabilite de unitatea de jandarmi și echipamente plătite de beneficiarul pazei. Camera adaugă reducerea echipajelor minime la transportul de valori cu blindate, rămânerea blindatei doar sub alarmă la staționare și tarife pentru paza cu jandarmi stabilite liber prin hotărâre de Guvern.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Justiție & Drepturi Civile",
@@ -155,5 +155,66 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T09:47:24.486Z",
+    "checkedAt": "2026-12-23T14:23:24.331Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Ordonanța simplifică real birocrația din paza privată: dispar avizele poliției pentru paza neînarmată și reînnoirea licențelor la 3 ani. Camera adaugă însă o derogare riscantă: la transporturile de bani cu autovehicule blindate, echipajul din localitate scade de la trei agenți la doi, iar mașina poate rămâne nesupravegheată de oameni, păzită doar de alarmă, exact în momentul preluării sau predării banilor.",
+        "proofs": [
+          {
+            "wrong": "echipajul din localitate scade de la trei agenți la doi",
+            "why": "Textul coboară doar minimul obligatoriu, și numai pentru blindatele cu alarmă care respectă cerințele din normele metodologice, deci echipajul poate scădea, nu scade automat la toate blindatele.",
+            "quote": "dotate cu sisteme de alarmare împotriva efracției, care asigură un nivel de protecție corespunzător, cu respectarea cerințelor tehnice și operaționale stabilite prin normele metodologice de aplicare a legii, paza acestuia se asigură cu minimum doi agenți de pază",
+            "article": "art. 25 alin. (9) din Legea nr. 333/2003 (art. I pct. 2 din legea de aprobare)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Efectul mecanic: firmele de pază primesc licență pe durată nedeterminată, iar planul de pază neînarmată nu mai are nevoie de avizul poliției; se trimite doar electronic. Evaluatorii de risc intră însă într-un regim mult mai strict: trebuie să fie angajați sau conducători ai unei firme cu anumite coduri CAEN, pot lucra pentru o singură firmă, iar analizele lor pot fi anulate administrativ, cu suspendare după trei anulări într-un an. Camera adaugă reducerea echipajelor la transportul de valori, rămânerea blindatei doar sub alarmă la staționare și tarife pentru paza cu jandarmi stabilite liber prin hotărâre de Guvern.",
+        "proofs": [
+          {
+            "wrong": "reducerea echipajelor la transportul de valori",
+            "why": "Camera coboară doar minimul de agenți și numai la transporturile cu autovehicule blindate dotate cu alarmă, nu la orice transport de valori.",
+            "quote": "autovehicule blindate dotate cu sisteme de alarmare împotriva efracției, care asigură un nivel de protecție corespunzător, cu respectarea cerințelor tehnice și operaționale stabilite prin normele metodologice de aplicare a legii, paza acestuia se asigură cu minimum doi agenți",
+            "article": "art. 25 alin. (9) din Legea nr. 333/2003 (art. I pct. 2 din legea de aprobare)"
+          },
+          {
+            "wrong": null,
+            "why": "Lipsea perimetrul de securitate care se poate institui la obiectivele păzite permanent de jandarmi.",
+            "quote": "La obiectivele la care paza fizică permanentă se asigură cu effective de jandarmi se poate institui perimetrul de securitate",
+            "article": "art. 6² alin. (1) din Legea nr. 333/2003 (art. I pct. 4 din OUG nr. 37/2026)",
+            "found": "agy"
+          },
+          {
+            "wrong": null,
+            "why": "Perimetrul acoperă zona adiacentă proprietății obiectivului, delimitată prin planul de pază.",
+            "quote": "Perimetrul de securitate reprezintă zona adiacentă limitei de proprietate a obiectivului păzit, stabilită și delimitată în planul de pază, în aria căreia se instituie una sau mai multe măsuri de securitate.",
+            "article": "art. 6² alin. (2) din Legea nr. 333/2003 (art. I pct. 4 din OUG nr. 37/2026)",
+            "found": "codex"
+          },
+          {
+            "wrong": null,
+            "why": "Măsurile din perimetru le stabilește unitatea de jandarmi.",
+            "quote": "Planul de pază și măsurile de securitate se stabilesc de către unitatea de jandarmi competentă teritorial.",
+            "article": "art. 6² alin. (3) din Legea nr. 333/2003 (art. I pct. 4 din OUG nr. 37/2026)",
+            "found": "agy"
+          },
+          {
+            "wrong": null,
+            "why": "Beneficiarul pazei plătește echipamentele perimetrului și întreținerea lor.",
+            "quote": "Fondurile necesare pentru asigurarea echipamentelor și sistemelor tehnice necesare pentru implementarea măsurilor de securitate, precum și pentru menținerea în funcțiune a echipamentelor și sistemelor tehnice se asigură din bugetul beneficiarului pazei.",
+            "article": "art. 6² alin. (6) din Legea nr. 333/2003 (art. I pct. 4 din OUG nr. 37/2026)",
+            "found": "codex"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

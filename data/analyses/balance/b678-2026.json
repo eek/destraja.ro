@@ -1,0 +1,79 @@
+{
+  "slug": "b678-2026",
+  "billId": "B678/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:31:29.021Z",
+  "basis": {
+    "text": "SF-FDA93845",
+    "baseline": "c0dc4313e6aa95ac",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 1192,
+    "memoChars": 9269,
+    "baseline": {
+      "file": "data/baseline/b678-2026.json",
+      "key": "c0dc4313e6aa95ac",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O modificare punctuală utilă și cu risc redus, dar incomplet corelată cu regula pentru cursele spre alte județe.",
+  "good": [
+    {
+      "text": "Operatorii și șoferii de transport alternativ din afara București-Ilfov pot lucra permanent în tot județul, nu doar în localitatea de sediu ca acum, făcând legale cursele din zonele metropolitane și de la aeroporturile regionale.",
+      "article": "art. unic",
+      "quote": "permanent, în interiorul localității unde își are sediul sau domiciliul, precum și pe teritoriul județului din care face parte această localitate, ori în regiunea de dezvoltare București-Ilfov, după caz;",
+      "lawQuote": "permanent, în interiorul localității unde își are sediul sau domiciliul sau în regiunea de dezvoltare București-Ilfov, după caz;",
+      "weight": 2
+    },
+    {
+      "text": "Aliniază zona de operare cu competența județeană a agenției ARR care emite autorizația și reduce diferența față de București-Ilfov, fără taxe, registre sau proceduri birocratice noi pentru operatori ori stat.",
+      "article": "art. unic",
+      "quote": "pe teritoriul județului din care face parte această localitate, ori în regiunea de dezvoltare București-Ilfov, după caz;",
+      "lawQuote": "agenția teritorială a Autorității Rutiere Române - A.R.R., emitentă a autorizației de transport alternativ, eliberează operatorului de transport alternativ",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Șoferii care preiau pasageri din altă localitate a județului (ex. aeroporturi regionale) riscă amenzi dacă merg spre alt județ, deoarece lit. b) rămâne nemodificată și cere plecarea din localitatea de sediu.",
+      "article": "art. unic (raportat la art. 13 alin. (4) lit. b) din OUG nr. 49/2019)",
+      "quote": "permanent, în interiorul localității unde își are sediul sau domiciliul, precum și pe teritoriul județului din care face parte această localitate",
+      "lawQuote": "ocazional, cu plecare din localitatea unde își are sediul sau domiciliul sau din regiunea de dezvoltare București-Ilfov, după caz, spre alte localități.",
+      "weight": 2
+    },
+    {
+      "text": "Taximetriștii rămân blocați în granițele localității care i-a autorizat, în timp ce concurenții din transportul alternativ primesc acces permanent în tot județul, adâncind diferența de reguli pe aceeași piață.",
+      "article": "art. unic",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Formularea repetă inutil localitatea alături de județul din care face parte și acoperă doar implicit situația operatorilor cu sediul în București, care nu aparține unui județ, prin expresia «după caz».",
+      "article": "art. unic",
+      "quote": "în interiorul localității unde își are sediul sau domiciliul, precum și pe teritoriul județului din care face parte această localitate, ori în regiunea de dezvoltare București-Ilfov, după caz;",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Modificarea în același timp a art. 13 alin. (4) lit. b) ca plecările ocazionale spre alte județe să fie permise din întreg județul de sediu și simplificarea redactării lit. a) ar rezolva necorelarea juridică.",
+    "removes": [
+      0,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

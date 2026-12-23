@@ -34,9 +34,9 @@
     "riskScore": 4.3,
     "riskLevel": "yellow",
     "plainTitle": "Limitele de deficit, datorie și salarii la stat pe 2027, cu regulile fiscale suspendate",
-    "summaryTlDr": "Bugetarii nu au cum să primească creșteri salariale în 2027: plafonul cheltuielilor de personal coboară la 7,3% din PIB, față de 7,9% cât era prevăzut anterior, și este calculat pe înghețarea salariilor, sporurilor și a altor drepturi. În același timp, statul își permite un deficit mai mare decât promisese (-5,3% în loc de -5,1% din PIB) și suspendă din nou, prin derogare, regulile fiscale ale Legii nr. 69/2010.",
+    "summaryTlDr": "Bugetarii au șanse mici să primească creșteri salariale în 2027: plafonul cheltuielilor de personal coboară la 7,3% din PIB, față de 7,9% cât era prevăzut anterior, și este calculat pe înghețarea salariilor, sporurilor și a altor drepturi. În același timp, statul își permite un deficit mai mare decât promisese (-5,3% în loc de -5,1% din PIB) și suspendă din nou, prin derogare, regulile fiscale ale Legii nr. 69/2010.",
     "initiatorClaim": "Ministerul spune că fixează plafoane obligatorii pentru deficit, cheltuieli de personal, datorie publică, împrumuturile autorităților locale și garanții. Scopul declarat este predictibilitatea și continuarea ajustării bugetare asumate față de UE, în contextul procedurii de deficit excesiv.",
-    "realityCheck": "Legea nu taie direct salarii sau drepturi. Plafoanele ei sunt însă calculate pe măsurile enumerate în expunerea de motive: salarii, sporuri și indicatorul social de referință înghețate la nivelul lui decembrie 2026, ocuparea posturilor vacante suspendată, sume din hotărâri judecătorești plătite eșalonat pe 5 ani, pensii de serviciu neactualizate. Orice relaxare a acestor măsuri ar încălca plafonul de personal de 7,3% din PIB. Pe de altă parte, art. 3 alin. (5)-(6) și art. 4 alin. (2)-(3) suspendă iar regulile de disciplină fiscală (art. 6, 7, 14 alin. (1) și 26 alin. (3) din Legea nr. 69/2010) și renunță explicit la o cale de ajustare către obiectivul de -1% din PIB, care rămâne declarativ.",
+    "realityCheck": "Legea nu taie direct salarii sau drepturi. Plafoanele ei sunt însă calculate pe măsurile enumerate în expunerea de motive: salarii, sporuri și indicatorul social de referință înghețate la nivelul lui decembrie 2026, ocuparea posturilor vacante suspendată, sume din hotărâri judecătorești plătite eșalonat pe 5 ani, pensii de serviciu neactualizate. O relaxare a acestor măsuri ar pune presiune pe plafoanele legii, inclusiv pe cel de personal de 7,3% din PIB. Pe de altă parte, art. 3 alin. (5)-(6) și art. 4 alin. (2)-(3) suspendă iar regulile de disciplină fiscală (art. 6, 7, 14 alin. (1) și 26 alin. (3) din Legea nr. 69/2010) și renunță explicit la o cale de ajustare către obiectivul de -1% din PIB, care rămâne declarativ.",
     "affectedGroups": [
       "Toți cetățenii",
       "Angajați & HR",
@@ -176,5 +176,68 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-22T00:59:44.659Z",
+    "checkedAt": "2026-12-23T12:57:39.701Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Bugetarii nu au cum să primească creșteri salariale în 2027: plafonul cheltuielilor de personal coboară la 7,3% din PIB, față de 7,9% cât era prevăzut anterior, și este calculat pe înghețarea salariilor, sporurilor și a altor drepturi. În același timp, statul își permite un deficit mai mare decât promisese (-5,3% în loc de -5,1% din PIB) și suspendă din nou, prin derogare, regulile fiscale ale Legii nr. 69/2010.",
+        "proofs": [
+          {
+            "wrong": "nu au cum",
+            "why": "Proiectul fixează doar un plafon total al cheltuielilor de personal și nu interzice creșterile salariale, deci acestea nu sunt imposibile.",
+            "quote": "Plafonul cheltuielilor de personal ale bugetului general consolidat, exprimat ca procent din produsul intern brut, este de 7,3% în anul 2027",
+            "article": "art. 2 alin. (2)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Legea nu taie direct salarii sau drepturi. Plafoanele ei sunt însă calculate pe măsurile enumerate în expunerea de motive: salarii, sporuri și indicatorul social de referință înghețate la nivelul lui decembrie 2026, ocuparea posturilor vacante suspendată, sume din hotărâri judecătorești plătite eșalonat pe 5 ani, pensii de serviciu neactualizate. Orice relaxare a acestor măsuri ar încălca plafonul de personal de 7,3% din PIB. Pe de altă parte, art. 3 alin. (5)-(6) și art. 4 alin. (2)-(3) suspendă iar regulile de disciplină fiscală (art. 6, 7, 14 alin. (1) și 26 alin. (3) din Legea nr. 69/2010) și renunță explicit la o cale de ajustare către obiectivul de -1% din PIB, care rămâne declarativ.",
+        "proofs": [
+          {
+            "wrong": "Orice relaxare a acestor măsuri ar încălca",
+            "why": "Plafonul de personal este un total agregat. O relaxare într-un loc poate fi compensată în altă parte, deci depășirea plafonului nu este automată.",
+            "quote": "Plafonul cheltuielilor de personal ale bugetului general consolidat, exprimat ca procent din produsul intern brut, este de 7,3% în anul 2027",
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "wrong": "plafonul de personal",
+            "why": "Unele măsuri enumerate, cum ar fi pensiile și indicatorul social, nu sunt cheltuieli de personal. Ele intră sub plafonul separat al cheltuielilor totale.",
+            "quote": "în anul 2027 plafoanele nominale ale cheltuielilor totale și ale cheltuielilor de personal",
+            "article": "art. 3 alin. (5)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Obligă legea la înghețarea salariilor bugetarilor?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Plafonul de personal face inevitabile înghețările de salarii, sporuri și angajări descrise în expunerea de motive.",
+            "said": "însă le fac inevitabile prin plafonarea cheltuielilor de personal la 7,3% din PIB (166,28 miliarde lei)"
+          },
+          {
+            "model": "claude",
+            "says": "Orice relaxare a înghețărilor din expunere ar încălca plafonul de personal de 7,3% din PIB.",
+            "said": "Orice relaxare a acestor măsuri ar încălca plafonul de personal de 7,3% din PIB."
+          },
+          {
+            "model": "codex",
+            "says": "Legea stabilește doar limite agregate; înghețările și restricțiile de angajare nu devin obligatorii prin ea.",
+            "said": "înghețările salariale, restricțiile de angajare și eșalonările hotărârilor judecătorești descrise în expunere nu devin obligatorii prin simpla aprobare a acestei legi"
+          }
+        ],
+        "text": "Proiectul fixează doar un plafon total al cheltuielilor de personal, ca procent din PIB. Nicio prevedere nu îngheață salarii și nu interzice creșteri. Are dreptate ChatGPT.",
+        "article": "art. 2 alin. (2)",
+        "quote": "Plafonul cheltuielilor de personal ale bugetului general consolidat, exprimat ca procent din produsul intern brut, este de 7,3% în anul 2027"
+      }
+    ]
+  }
 }

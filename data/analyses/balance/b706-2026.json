@@ -1,0 +1,59 @@
+{
+  "slug": "b706-2026",
+  "billId": "B706/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:37:17.550Z",
+  "basis": {
+    "text": "SF-EB016B5D",
+    "baseline": "eba847d046b641cf",
+    "analysis": 1,
+    "prompt": 2
+  },
+  "riskScore": 1,
+  "input": {
+    "textChars": 2261,
+    "memoChars": 1714,
+    "baseline": {
+      "file": "data/baseline/b706-2026.json",
+      "key": "eba847d046b641cf",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Corectură tehnică utilă, fără riscuri de fond, care introduce însă o mică greșeală de ortografie.",
+  "good": [
+    {
+      "text": "Corectează o eroare din legea actuală, unde alineatul (12) trimitea la el însuși, și clarifică faptul că suspendarea obligatorie a plăților PNRR la trimiterea în judecată nu exclude suspendarea pe baza contractului de finanțare.",
+      "article": "art. unic",
+      "quote": "Prevederile alin. (11) nu aduc atingere dreptului coordonatorilor de reforme/investiții/agențiilor de dezvoltare regională responsabile de implementarea investiților specifice locale de a lua măsuri privind suspendarea plăților către beneficiari",
+      "lawQuote": "Prevederile alin. (12) nu aduc atingere dreptului coordonatorilor de reforme/investiții/agențiilor de dezvoltare regională responsabile de implementarea investițiilor specifice locale de a lua măsuri privind suspendarea plăților către beneficiari",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "La rescrierea alineatului (12) apare o greșeală de ortografie absentă din legea în vigoare («implementarea investiților» în loc de «implementarea investițiilor»), care ar trebui corectată în Parlament.",
+      "article": "art. unic",
+      "quote": "coordonatorilor de reforme/investiții/agențiilor de dezvoltare regională responsabile de implementarea investiților specifice locale de a lua măsuri",
+      "lawQuote": "coordonatorilor de reforme/investiții/agențiilor de dezvoltare regională responsabile de implementarea investițiilor specifice locale de a lua măsuri",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corectarea cuvântului «investiților» în «investițiilor» în textul articolului unic, la dezbaterea din comisii.",
+    "removes": [
+      0
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

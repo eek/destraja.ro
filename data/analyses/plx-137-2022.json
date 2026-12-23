@@ -143,5 +143,32 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:40:07.151Z",
+    "checkedAt": "2026-12-23T14:11:36.859Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "De când se aplică scutirea de impozit",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul nu are termen de intrare în vigoare, încalcă regula de 6 luni din Codul fiscal și lasă 30 de zile fără norme de aplicare.",
+            "said": "lipsa unui termen de intrare în vigoare încalcă regula de predictibilitate de 6 luni din art. 4 alin. (1) Cod fiscal și creează un vid de 30 de zile până la modificarea HG nr. 1/2016 (Art. II)"
+          },
+          {
+            "model": "claude",
+            "says": "Fiind fără dată, proiectul cade sub art. 4 din Codul fiscal și se aplică, de regulă, de la 1 ianuarie al anului următor adoptării.",
+            "said": "Proiectul nu are nici dată de aplicare, așa că intră sub art. 4 din Codul fiscal: modificările se aplică, de regulă, de la 1 ianuarie a anului următor adoptării."
+          }
+        ],
+        "text": "Proiectul nu fixează o dată de aplicare a scutirii. Singurul termen este cel de 30 de zile pentru normele Guvernului, socotit de la intrarea în vigoare. Textul nu lămurește cine are dreptate.",
+        "article": "art. II din proiect",
+        "quote": "În termen de 30 de ziîe de la data intrării în vigoare a prezentei legi, Guvernul modifică și completează în mod corespunzător Normele metodologice"
+      }
+    ]
   }
 }

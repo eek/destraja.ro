@@ -161,5 +161,32 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:58:18.113Z",
+    "checkedAt": "2026-12-23T14:10:19.233Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Proiectul înăsprește restricțiile la vânzare pentru unii proprietari?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul readuce restricțiile legii asupra caselor cu o parte de teren în extravilan și afectează libera circulație a capitalurilor.",
+            "said": "reintroducerea restricțiilor Legii nr. 17/2014 asupra proprietăților rezidențiale cu o fâșie în extravilan afectează disproporționat libera circulație a capitalurilor"
+          },
+          {
+            "model": "claude",
+            "says": "Proiectul doar relaxează restricțiile la vânzarea terenurilor și nu le înăsprește.",
+            "said": "Proiectul relaxează restricțiile, nu le înăsprește, și nu discriminează după cetățenie."
+          }
+        ],
+        "text": "Noul art. 2 alin. (1) exclude doar terenurile din intravilan. Imobilele mixte intravilan/extravilan intră din nou sub lege, deci pentru ele restricțiile cresc. Pe fapt, are dreptate Gemini.",
+        "article": "art. I pct. 1",
+        "quote": "Nu intră sub incidența prezentei legi următoarele: a) terenurile agricole situate în intravilan;"
+      }
+    ]
   }
 }

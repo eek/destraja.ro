@@ -49,7 +49,7 @@
       "mentions": []
     },
     "initiatorClaim": "Guvernul spune că portofoliul de investiții depășește ce poate plăti bugetul în 2026 și că trebuie prioritizate proiectele mature, pentru a respecta traiectoria de reducere a deficitului și a evita arieratele. Nota de fundamentare susține că măsurile nu reduc investițiile, ci le optimizează.",
-    "realityCheck": "Ordonanța mută o parte din costul programelor de la bugetul de stat la bugetele locale. Nota estimează până la 1,074 mld. lei pentru județe, reședințe și sectoare și până la 7,7 mld. lei dacă aderă toți beneficiarii. Prin art. II alin. (9), contractele de finanțare deja semnate se micșorează unilateral cu acești 20%. Pe lângă asta, ordonanța suspendă depunerea cererilor de plată între 1 ianuarie și 1 martie 2026, lasă criteriile de prioritizare la o hotărâre de Guvern, încetinește la jumătate contractele de lucrări CNI în curs și scoate de pe liste beneficiarii care nu își reconfirmă cererea în 60 de zile. Constructorii, multe dintre ei IMM-uri, sunt plătiți mai târziu și au contracte prelungite forțat, fără nicio compensare prevăzută pentru costurile de șantier.",
+    "realityCheck": "Ordonanța mută o parte din costul programelor de la bugetul de stat la bugetele locale. Nota estimează până la 1,074 mld. lei pentru județe, reședințe și sectoare și până la 7,7 mld. lei dacă aderă toți beneficiarii. Prin art. II alin. (9), contractele de finanțare deja semnate se micșorează unilateral cu acești 20%. Pe lângă asta, ordonanța suspendă depunerea cererilor de plată între 1 ianuarie și 1 martie 2026, lasă criteriile de prioritizare la o hotărâre de Guvern, încetinește la jumătate contractele de lucrări CNI în curs cu execuție sub 50% și scoate de pe listele CNI beneficiarii care nu își reconfirmă cererea în 60 de zile. Constructorii, multe dintre ei IMM-uri, sunt plătiți mai târziu și au contracte prelungite forțat, fără nicio compensare prevăzută pentru costurile de șantier.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
@@ -191,5 +191,56 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-21T14:41:16.242Z",
+    "checkedAt": "2026-12-23T14:19:23.771Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Ordonanța mută o parte din costul programelor de la bugetul de stat la bugetele locale. Nota estimează până la 1,074 mld. lei pentru județe, reședințe și sectoare și până la 7,7 mld. lei dacă aderă toți beneficiarii. Prin art. II alin. (9), contractele de finanțare deja semnate se micșorează unilateral cu acești 20%. Pe lângă asta, ordonanța suspendă depunerea cererilor de plată între 1 ianuarie și 1 martie 2026, lasă criteriile de prioritizare la o hotărâre de Guvern, încetinește la jumătate contractele de lucrări CNI în curs și scoate de pe liste beneficiarii care nu își reconfirmă cererea în 60 de zile. Constructorii, multe dintre ei IMM-uri, sunt plătiți mai târziu și au contracte prelungite forțat, fără nicio compensare prevăzută pentru costurile de șantier.",
+        "proofs": [
+          {
+            "wrong": "încetinește la jumătate contractele de lucrări CNI în curs",
+            "why": "Doar lucrările cu execuție sub 50% sunt încetinite. Cele de cel puțin 50% continuă conform graficelor.",
+            "quote": "al căror stadiu fizic de execuție este mai mare sau egal cu 50% la data intrării în vigoare a prezentei ordonanțe de urgență se face conform graficelor de execuție",
+            "article": "art. IV alin. (1)"
+          },
+          {
+            "wrong": "scoate de pe liste beneficiarii",
+            "why": "Eliminarea de pe liste e prevăzută doar pentru beneficiarii din listele programului CNI, nu și pentru cei cu cereri la ANL.",
+            "quote": "Beneficiarii care nu au depus solicitarea prevăzută la alin. (1) sunt eliminați din listele-sinteză.",
+            "article": "art. V alin. (2)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Pierd locul pe listă cei cu cereri la ANL?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Pentru cei cu cereri la ANL, ordonanța nu prevede expres eliminarea de pe liste, spre deosebire de beneficiarii din programul CNI.",
+            "said": "la Art. V alin. (3) lipsește sancțiunea expresă pentru beneficiarii ANL care nu reconfirmă cererile, spre deosebire de eliminarea expresă prevăzută la CNI"
+          },
+          {
+            "model": "claude",
+            "says": "Și cei cu cereri la ANL care nu își reconfirmă intenția pe platformă în 60 de zile sunt eliminați de pe liste.",
+            "said": "beneficiarii aflați pe listele-sinteză PNCIPS sau cu cereri la ANL (locuințe pentru tineri, locuințe de serviciu) care nu își reconfirmă intenția pe platformă în 60 de zile sunt eliminați de pe liste"
+          },
+          {
+            "model": "codex",
+            "says": "Pentru cererile la ANL, ordonanța cere reconfirmarea în 60 de zile, dar nu prevede expres sancțiunea eliminării.",
+            "said": "Pentru solicitările ANL neincluse în listele indicate, alin. (3) stabilește reconfirmarea în 60 de zile, dar nu prevede expres aceeași sancțiune a eliminării"
+          }
+        ],
+        "text": "Eliminarea din listele-sinteză e prevăzută doar pentru beneficiarii de la alin. (1), adică din programul CNI. Alin. (3), despre ANL, nu prevede această sancțiune. Au dreptate Gemini și ChatGPT.",
+        "article": "art. V alin. (2)",
+        "quote": "Beneficiarii care nu au depus solicitarea prevăzută la alin. (1) sunt eliminați din listele-sinteză."
+      }
+    ]
   }
 }

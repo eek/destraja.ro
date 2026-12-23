@@ -142,5 +142,37 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:44:43.488Z",
+    "checkedAt": "2026-12-23T14:14:37.517Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Deschide proiectul accesul la datele cetățenilor?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Datele personale ale cetățenilor devin accesibile băncilor, notarilor și executorilor fără limite clare în lege.",
+            "said": "datele personale ale cetățenilor devin accesibile fără limite clare în textul legii"
+          },
+          {
+            "model": "claude",
+            "says": "Proiectul nu creează un drept nou de acces la baza de date, ci doar scutește de taxă verificările.",
+            "said": "Articolul unic nu creează un drept nou de acces la baza de date."
+          },
+          {
+            "model": "codex",
+            "says": "Scutirea de taxă nu înseamnă, prin ea însăși, autorizarea accesului la orice date personale.",
+            "said": "Scutirea nu reprezintă, prin ea însăși, autorizarea accesului la orice date personale"
+          }
+        ],
+        "text": "Articolul unic doar adaugă o literă cu beneficiari în lista din art. 11 alin. (3); nu spune ce date se furnizează și nu reglementează accesul. Au dreptate Claude și ChatGPT.",
+        "article": "art. unic, lit. g¹)",
+        "quote": "instituțiile bancare aflate sub controlul Băncii Naționale a României și profesiile liberale din domeniul juridic care au delegat prin lege exercițiul autorității publice"
+      }
+    ]
   }
 }

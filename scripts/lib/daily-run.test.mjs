@@ -162,6 +162,13 @@ test('ziua obișnuită: proiectul nou și alertele după prima publicare, presa 
   assert.equal(fs.existsSync(r.at('ops/daily.lock')) || fs.existsSync(r.at('ops/build.lock')), false);
 });
 
+test('pasul „Senat” oprit după ce lista a fost salvată: alertele pleacă; fără listă, nu', async (t) => {
+  const stopped = setup(t, { steps: { 'straja-sync': `case "$*" in *--texte*) ;; *) ${STEPS['straja-sync']}; exit 1 ;; esac` } });
+  assert.equal(count(parts((await stopped.run()).commands)[1], /straja-digest/), 1);
+  const noList = setup(t, { steps: { 'straja-sync': 'case "$*" in *--texte*) ;; *) exit 1 ;; esac' }, files: { '.cache/senat-sync-day': YESTERDAY } });
+  assert.equal(count((await noList.run()).commands, /straja-digest/), 0);
+});
+
 test('prima publicare cade: a doua duce totul pe site și abia atunci pleacă alertele', async (t) => {
   const r = setup(t, { steps: { npx: `case "$*" in "wrangler deploy") ${FAIL_FIRST} ;; esac` } });
   const { commands, end, titles } = await r.run();

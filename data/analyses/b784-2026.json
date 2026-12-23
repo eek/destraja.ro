@@ -1,7 +1,7 @@
 {
   "billId": "B784/2026",
   "slug": "b784-2026",
-  "updatedAt": "2026-12-23T11:52:54.674Z",
+  "updatedAt": "2026-12-23T19:18:09.651Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -14,17 +14,29 @@
   "promptVersion": "ad7409a5",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/b784-2026.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 403 pentru https://legislatie.just.ro/Public/DetaliiDocument/171282 (titlu: „Just a moment...”, 5457 caractere, început: „Just a moment... Enable JavaScript and cookies to continue”)"
+    "textHash": "15b3234fde6266a5",
+    "fetchedAt": "2026-12-23T18:59:21.159Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 2,
+    "articlesShown": 2,
+    "articleCap": 8000,
+    "articlesCut": 2,
+    "chars": 20288,
+    "truncated": false,
+    "included": true,
+    "key": "16df910df138a3d2"
   },
   "consensus": {
-    "riskScore": 4.3,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
-    "plainTitle": "Banii dați de salariat pe naveta la serviciu ar fi scutiți de impozitul pe venit",
-    "summaryTlDr": "Salariații care își plătesc singuri naveta ar plăti mai puțin impozit: circa 35 de lei pe lună la un cost de 350 de lei. Ideea este utilă, dar formula pentru mașina personală înmulțește drumul cu orele, nu cu zilele de muncă, și trebuie corectată înainte de vot.",
-    "initiatorClaim": "Inițiatorii spun că vor să elimine o inechitate: transportul plătit de angajator este neimpozabil, dar cel plătit de salariat din propriul salariu este impozitat. Mai vor să clarifice că firmele pot deduce integral transportul angajaților.",
-    "realityCheck": "Legea nu rambursează naveta, ci scade costul ei din baza impozitului de 10%: la 100 de lei cheltuiți, salariatul păstrează 10 lei, iar CAS și CASS rămân neschimbate. Pentru asta, el depune lunar declarație, decont și documente, iar angajatorul le prelucrează și le păstrează. Formula pentru mașina personală este greșită, iar excepția pentru vehiculele firmelor este mai largă decât cea descrisă în expunerea de motive.",
+    "plainTitle": "Naveta plătită din buzunar s-ar scădea din impozitul pe salariu, dar formula e greșită",
+    "summaryTlDr": "Angajații care își plătesc singuri drumul la muncă ar primi înapoi 10% din cost: cam 35 de lei pe lună la o cheltuială de 350 de lei. Ideea e echitabilă, dar formula pentru mașina personală înmulțește kilometrii cu orele de muncă în loc de zile, iar actele cerute se potrivesc greu cu mașina proprie.",
+    "initiatorClaim": "Inițiatorii spun că transportul la muncă nu este impozitat când îl plătește angajatorul, dar este când îl plătește salariatul din banii lui. Vor același tratament fiscal în ambele cazuri și reguli clare pentru firmele care decontează naveta.",
+    "realityCheck": "Salariatul scade costul drumului din baza impozitului de 10%, deci recuperează o zecime din el, nu toată cheltuiala, și trebuie să depună lunar declarație, decont și documente. Pentru mașina proprie, calculul cu ore în loc de zile poate umfla de circa opt ori distanța, până la valoarea bonurilor de carburant din luna respectivă. Firmele plătitoare de impozit pe profit ar deduce integral transportul salariaților, fără plafonul de 5% pentru cheltuieli sociale și fără limita de 50% pentru vehicule.",
     "affectedGroups": [
       "Angajați & HR",
       "Contabili & Fiscalitate",
@@ -33,25 +45,25 @@
     ],
     "senatForm": {
       "articleRef": "Art. I pct. 2 - art. 78 alin. (2³) și (2⁴)",
-      "proposalContent": "La art. 78 alin. (2⁴), înlocuirea sintagmei „numărul orelor prevăzute la alin. (2²)” cu „numărul zilelor de prezență efectivă la locul de muncă”. La alin. (2³), după trimiterea la art. 1956 din Codul civil, adăugarea textului: „sau, pentru vehiculul propriu, de bonurile fiscale ori facturile de carburant sau energie”.",
-      "argumentation": "Naveta se face o dată pe zi, nu o dată pe oră: formula umflă cheltuiala de circa 8 ori la un program de 8 ore și contrazice expunerea de motive, care vorbește de zile. Bonul de carburant nu este document de transport potrivit art. 1956 Cod civil, deci navetistul cu mașina riscă refuzul deducerii. Art. 1 alin. (5) din Constituție cere legi clare.",
-      "otherComments": "La art. 25 alin. (2²), propun corectarea sintagmei „aferente de muncă” și limitarea excepției de la alin. (3) lit. l) la vehiculele folosite exclusiv pentru transportul colectiv, cum arată expunerea de motive. Propun și definirea „locului convenit”, precum și precizarea că salariatul, nu angajatorul, răspunde pentru o declarație falsă."
+      "proposalContent": "La alin. (2⁴), „numărul orelor prevăzute la alin. (2²)” se înlocuiește cu „numărul zilelor lucrate efectiv la locul de muncă” și se elimină „și cheltuielilor de transport optime”. La alin. (2³), după „Codul civil” se adaugă „sau, pentru vehiculul propriu, de documentele de achiziție a carburantului ori a energiei”.",
+      "argumentation": "Formula înmulțește kilometrii cu orele, deși expunerea de motive vorbește de zile: la 20 km pe zi și 20 de zile a câte 8 ore ies 3.200 km în loc de 400. Cine merge cu mașina proprie nu are contract de transport, deci nici documentele de la art. 1956 Cod civil. „Optime” nu e definit și permite refuzuri arbitrare.",
+      "otherComments": "La art. 25 alin. (2²), „aferente de muncă” e o expresie incompletă, iar limita de 50% ar trebui înlăturată doar pentru vehiculele folosite exclusiv la transportul colectiv al salariaților, cum spune expunerea de motive. E necesară și fișa financiară, cu sursa de acoperire a pierderii de circa 303 milioane lei pe an."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 69500,
+      "durationMs": 82670,
       "sourceEndMarker": "SF-15B3234F",
-      "riskScore": 5,
+      "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Deducerea navetei din impozitul pe salariu, cu erori de calcul și birocrație",
-      "verdictShort": "Intenția de a reduce impozitul pe salariu pentru navetiști este legitimă, dar legea conține o eroare matematică gravă care umflă de ~8 ori deducerea la mașina personală, creează birocrație lunară masivă pentru angajatori și deschide o portiță de deducere 100% pentru mașinile de firmă.",
-      "initiatorClaim": "Inițiatorii vor să elimine inechitatea fiscală dintre salariații cărora angajatorul le decontează transportul și cei care își plătesc singuri naveta, permițând acestora din urmă să își deducă cheltuiala din impozitul pe venit și clarificând deductibilitatea transportului la firme.",
-      "realityCheck": "Salariații ar câștiga în medie 13–35 lei/lună, dar doar depunând lunar declarații, deconturi și bonuri pe care angajatorii și contabilii trebuie să le verifice sub riscul recalculărilor ANAF din cauza sintagmelor vagi („cheltuieli optime”). În plus, art. 78 alin. (2⁴) înmulțește distanța dus-întors cu numărul orelor lucrate în loc de zile, iar art. 25 alin. (2²) elimină generic limita de 50% pentru mașinile de firmă, contrar celor afirmate în expunerea de motive.",
-      "blindSpotsCaught": "28 de deputați co-inițiatori au semnat pe tabele intitulate «Lege pentru modificarea art. 22 din Legea nr. 227/2015» (scutirea profitului reinvestit), adică o cu totul altă lege; în plus, art. 78 alin. (2³) omite excluderea zilelor de delegare și detașare (menționată în motivare), formula de adoptare invocă greșit art. 76 alin. (1) (lege organică), iar impactul negativ de ~323 mil. lei/an asupra bugetului de stat și bugetelor locale este compensat doar pe hârtie prin ipoteza nerealistă a 12.000–24.000 de noi angajări generate de ~35 lei/lună.",
-      "constitutionalityNote": "Textul prezintă vicii serioase față de art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii): trimiterea în gol la «numărul orelor prevăzute la alin. (2²)», sintagmele nedefinite «cheltuielilor de transport optime» și «aferente de muncă», precum și delegarea prin art. II către o hotărâre de Guvern a elementelor esențiale ale bazei de impozitare (consum normat și preț mediu) fără criterii în lege. În lipsa fișei financiare a Guvernului și a unor surse reale de acoperire a reducerii veniturilor recunoscute de inițiatori, sunt incidente și rigorile art. 138 alin. (5) și art. 111 alin. (1) din Constituție (coroborate cu art. 15 din Legea nr. 500/2002).",
+      "plainTitle": "Deducerea navetei din impozitul pe salariu: idee bună, dar cu erori grave de calcul",
+      "verdictShort": "Salariații ar economisi în medie 13–35 de lei pe lună din impozitul pe salariu, dar angajatorii și contabilii sunt încărcați lunar cu deconturi și reguli vagi ce îi expun la amenzi ANAF. În plus, formula din text înmulțește distanța navetei cu numărul de ore lucrate în loc de zile și elimină fără restricții plafonul de 50% pentru mașinile firmelor, deschizând breșe fiscale pe seama bugetelor locale.",
+      "initiatorClaim": "Inițiatorii susțin că elimină tratamentul fiscal inechitabil dintre salariații cărora angajatorul le decontează transportul și cei care își plătesc singuri naveta, permițând deducerea acestor costuri din baza impozitului pe venit și clarificând deductibilitatea la angajator. Ei estimează că măsura va încuraja angajarea formală din mediul rural și va produce un efect bugetar net pozitiv pe 5 ani.",
+      "realityCheck": "Deși scopul social este legitim, textul propus contrazice direct expunerea de motive și conține erori tehnice majore. Art. 78 alin. (2⁴) calculează deducerea pentru mașina personală înmulțind distanța dus-întors cu «numărul orelor» de muncă în loc de numărul de zile (umflând plafonul de circa 8 ori), iar art. 25 alin. (2²) înlătură integral limitarea de 50% de la alin. (3) lit. l) pentru vehiculele firmelor, fără restricția la transportul colectiv promisă în motivare. Mai mult, proiectul cere «documente de transport în sensul art. 1956 din Codul civil» (specifice contractelor cu transportatori, nu bonurilor de carburant) și obligă angajatorii să evalueze lunar criterii nedefinite precum «cheltuieli de transport optime».",
+      "blindSpotsCaught": "Pe listele de susținători anexate expunerii de motive, 28 de deputați (paginile 3–4) au semnat tabele intitulate «Lege pentru modificarea art. 22 din Legea nr. 227/2015 privind Codul fiscal» — un alt articol (scutirea profitului reinvestit), nu art. 25 și art. 78 — iar un senator figurează dublat pe pagina 2. În plus, formula de adoptare invocă greșit art. 76 alin. (1) din Constituție (lege organică), deși Codul fiscal este lege ordinară, art. 25 alin. (2²) are un text trunchiat («aferente de muncă»), iar art. 78 alin. (2³) omite să excludă zilele de delegare și detașare, deși motivarea afirmă contrariul.",
+      "constitutionalityNote": "Proiectul ridică probleme serioase față de art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii) prin formulări trunchiate («aferente de muncă»), o formulă matematică defectuoasă și contradictorie la art. 78 alin. (2⁴) («înmulțirea distanței... și cheltuielilor de transport optime, cu numărul orelor prevăzute la alin. (2²)»), noțiuni nedefinite («loc convenit», «cheltuieli optime») și trimiterea eronată la art. 1956 Cod civil. De asemenea, art. II încalcă exigențele art. 139 alin. (1) delegând prin hotărâre de Guvern parametri esențiali ai bazei impozabile (consumul normat și prețul mediu), iar lipsa unei surse efective de acoperire a scăderii veniturilor bugetare contravine art. 138 alin. (5) și art. 15 din Legea nr. 500/2002. Formula finală indică eronat caracterul organic al legii (art. 76 alin. (1) în loc de alin. (2)).",
       "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "Angajați & HR",
@@ -60,15 +72,16 @@
         "Șoferi & Auto"
       ],
       "keyFindings": [
-        "Eroare gravă în formula de calcul (art. 78 alin. (2⁴)): cheltuiala deductibilă pentru vehiculul personal se calculează înmulțind distanța dus-întors cu «numărul orelor prevăzute la alin. (2²)» (deși alin. (2²) nu prevede ore, iar naveta se face pe zile, nu pe ore), ceea ce multiplică plafonul deductibil de ~8 ori și permite deducerea carburantului folosit în scop personal.",
-        "Risc fiscal și birocrație disproporționată pentru angajatori și contabili (art. 78 alin. (2²)-(2³)): firmele trebuie să verifice lunar declarații, deconturi și bonuri și să aplice criterii nedefinite («traseului cel mai scurt și cheltuielilor de transport optime»), în timp ce cerința «documentelor de transport în sensul art. 1956 Cod civil» (care vizează contractul de transport cu un terț) intră în conflict cu decontarea bonurilor de carburant.",
-        "Contradicție majoră între lege și expunerea de motive privind mașinile de firmă (art. 25 alin. (2²)): deși motivarea susține că limita de 50% de la art. 25 alin. (3) lit. l) este înlăturată doar pentru transportul colectiv cu foi de parcurs, textul legii elimină limita generic pentru orice transport al salariaților, creând o portiță pentru deducerea integrală a autoturismelor de serviciu (iar textul conține și lipsa de cuvânt «aferente de muncă»)."
+        "Birocrație lunară disproporționată și capcană de control pentru firme și salariați (art. 78 alin. (2²)–(2³)): angajatorii trebuie să colecteze și să verifice lunar declarații pe propria răspundere, deconturi și «documente de transport în sensul art. 1956 Cod civil» (care vizează cărăușii profesioniști, intrând în contradicție cu bonurile de carburant și car-pooling-ul) și să stabilească «traseul cel mai scurt» și «cheltuielile de transport optime», totul pentru un câștig net de circa 13–35 lei/lună per angajat.",
+        "Eroare matematică majoră la mașina personală (art. 78 alin. (2⁴)): formula multiplică distanța dus-întors cu «numărul orelor prevăzute la alin. (2²)» (deși alin. (2²) nu menționează ore), în loc de numărul zilelor lucrate la sediu. Calculul pe ore (cca 168/lună față de 21 de zile) mărește de ~8 ori plafonul kilometric și permite deducerea practic a întregului carburant cumpărat în lună în scop personal.",
+        "Breșă fiscală pentru autoturismele firmelor, contrară expunerii de motive (art. 25 alin. (2²)): deși motivarea susține că limitarea de 50% de la art. 25 alin. (3) lit. l) este ridicată doar pentru vehiculele folosite exclusiv pentru transport colectiv pe bază de foi de parcurs, textul normativ elimină incidența lit. l) necondiționat pentru orice transport al salariaților la și de la muncă.",
+        "Pierdere bugetară neacoperită pe seama comunităților locale: scăderea impozitului pe venit și profit este estimată conservator la circa 323 mil. lei/an (fără a include eroarea orelor și breșa auto), afectând direct bugetele locale ale comunelor, orașelor și județelor. Inițiatorii admit explicit că nu există sursă de acoperire pentru primul an și se bazează pe ipoteza speculativă că o economie de ~35 lei/lună va genera până la 24.000 de locuri de muncă noi."
       ],
       "senatForm": {
-        "articleRef": "Art. I pct. 1 și 2 (art. 25 și art. 78)",
-        "proposalContent": "La art. 78 alin. (2⁴), înlocuiți «numărul orelor prevăzute la alin. (2²)» cu «numărul zilelor de prezență efectivă», eliminați sintagma vagă «cheltuielilor de transport optime» și optați pentru un plafon lunar fix. La art. 25 alin. (2²), corectați «aferente de muncă» și limitați derogarea de la alin. (3) lit. l) strict la transportul colectiv.",
-        "argumentation": "Formula actuală înmulțește distanța dus-întors cu orele lucrate (nu cu zilele), umflând deducerea de ~8 ori, iar alin. (2²) nu prevede ore. Sintagma «cheltuieli optime» și cerința «documentelor de transport» (art. 1956 C. civ.) încalcă art. 1 alin. (5) din Constituție și expun angajatorii la sancțiuni ANAF. Art. 25 contrazice propria expunere de motive.",
-        "otherComments": "Solicitați fișa financiară a Guvernului (art. 15 Legea 500/2002) și stabiliți surse reale de acoperire pentru minusul bugetar (~323 mil. lei/an), fără ipoteze speculative. Verificați tabelele de semnături (28 de deputați au semnat pe liste pentru altă lege, vizând art. 22 Cod fiscal) și excludeți expres din art. 78 alin. (2³) zilele de delegare și detașare."
+        "articleRef": "Art. I pct. 1-2 (art. 25 și art. 78) și Art. II",
+        "proposalContent": "Corectarea art. 78 alin. (2^4) prin înlocuirea «numărului orelor» cu «numărul zilelor lucrate fizic» și introducerea unui plafon lunar fix; restrângerea excepției de la art. 25 alin. (3) lit. l) strict la transportul colectiv; eliminarea trimiterii la art. 1956 Cod civil pentru carburant și definirea clară a «cheltuielilor optime».",
+        "argumentation": "Actuala formulă multiplică distanța cu orele de muncă (eroare de ~8x), iar art. 25 alin. (2^2) elimină fără condiții limita de 50% pentru autoturisme, contrar expunerii de motive. Sintagmele vagi («aferente de muncă», «cheltuieli optime») și cerința art. 1956 Cod civil încalcă art. 1 alin. (5) din Constituție și expun firmele și salariații la blocaje ANAF.",
+        "otherComments": "Este necesară fișa financiară a Guvernului și indicarea sursei de acoperire (art. 138 alin. 5 Constituție), mai ales pentru pierderile bugetelor locale. Corectați formula finală (art. 76 alin. 2, lege ordinară, nu alin. 1) și verificați listele de susținători, unde 28 de deputați au semnat pe foi aferente modificării art. 22 din Codul fiscal."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -76,17 +89,17 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 41173,
+      "durationMs": 34837,
       "sourceEndMarker": "SF-15B3234F",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Banii dați de salariat pe naveta la serviciu ar fi scutiți de impozitul pe venit",
-      "verdictShort": "Salariații care își plătesc singuri naveta ar plăti mai puțin impozit: circa 35 de lei pe lună la un cost de 350 de lei. Ideea este utilă, dar formula pentru mașina personală înmulțește drumul cu orele, nu cu zilele de muncă, și trebuie corectată înainte de vot.",
-      "initiatorClaim": "Inițiatorii spun că vor să elimine o inechitate: transportul plătit de angajator este neimpozabil, dar cel plătit de salariat din propriul salariu este impozitat. Mai vor să clarifice că firmele pot deduce integral transportul angajaților.",
-      "realityCheck": "Legea nu rambursează naveta, ci scade costul ei din baza impozitului de 10%: la 100 de lei cheltuiți, salariatul păstrează 10 lei, iar CAS și CASS rămân neschimbate. Pentru asta, el depune lunar declarație, decont și documente, iar angajatorul le prelucrează și le păstrează. Formula pentru mașina personală este greșită, iar excepția pentru vehiculele firmelor este mai largă decât cea descrisă în expunerea de motive.",
-      "blindSpotsCaught": "Expunerea de motive spune că limita de 50% pentru vehicule este înlăturată numai pentru cele folosite exclusiv la transportul colectiv al salariaților, pe baza foii de parcurs. Art. 25 alin. (2²) nu conține această restricție și înlătură limita pentru toate cheltuielile de transport vizate, deci poate acoperi și autoturisme cu folosință mixtă. Nici excluderea zilelor de delegare și detașare, anunțată în expunere, nu apare expres în articole. În plus, beneficiul poate întârzia: legea intră în vigoare la 6 luni de la publicare și se aplică abia de la 1 ianuarie al anului următor, astfel că o publicare în a doua jumătate a anului 2027 ar putea muta aplicarea la 1 ianuarie 2029.",
-      "constitutionalityNote": "Scopul este compatibil cu așezarea justă a sarcinilor fiscale (art. 56 alin. (2)) și cu egalitatea în drepturi (art. 16). Legea se aplică numai pentru viitor, deci nu ridică o problemă de retroactivitate (art. 15 alin. (2)). Punctul slab este claritatea cerută de art. 1 alin. (5): „numărul orelor prevăzute la alin. (2²)” trimite la un număr pe care acel alineat nu îl stabilește, „aferente de muncă” este o formulare incompletă, iar „locul convenit” și „cheltuielile de transport optime” nu sunt definite. Consumul normat și prețul mediu sunt lăsate normelor Guvernului, deși influențează direct suma dedusă. Pentru impactul bugetar trebuie solicitată informarea Guvernului, potrivit art. 111 alin. (1).",
-      "euLawNote": "Se aplică Regulamentul (UE) 2016/679 (GDPR), deoarece angajatorul ar prelucra lunar date despre domiciliu, traseu și cheltuieli. Normele ar trebui să ceară numai datele strict necesare și să fixeze un termen de păstrare. Deducerea nu este condiționată de cetățenie sau rezidență, ceea ce este în acord cu libera circulație a lucrătorilor (art. 45 TFUE).",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Naveta plătită din buzunar s-ar scădea din impozitul pe salariu, dar formula e greșită",
+      "verdictShort": "Angajații care își plătesc singuri drumul la muncă ar primi înapoi 10% din cost: cam 35 de lei pe lună la o cheltuială de 350 de lei. Ideea e echitabilă, dar formula pentru mașina personală înmulțește kilometrii cu orele de muncă în loc de zile, iar actele cerute se potrivesc greu cu mașina proprie.",
+      "initiatorClaim": "Inițiatorii spun că transportul la muncă nu este impozitat când îl plătește angajatorul, dar este când îl plătește salariatul din banii lui. Vor același tratament fiscal în ambele cazuri și reguli clare pentru firmele care decontează naveta.",
+      "realityCheck": "Salariatul scade costul drumului din baza impozitului de 10%, deci recuperează o zecime din el, nu toată cheltuiala, și trebuie să depună lunar declarație, decont și documente. Pentru mașina proprie, calculul cu ore în loc de zile poate umfla de circa opt ori distanța, până la valoarea bonurilor de carburant din luna respectivă. Firmele plătitoare de impozit pe profit ar deduce integral transportul salariaților, fără plafonul de 5% pentru cheltuieli sociale și fără limita de 50% pentru vehicule.",
+      "blindSpotsCaught": "Expunerea de motive spune că limita de 50% pentru vehicule dispare doar la cele folosite exclusiv pentru transportul colectiv al salariaților, dar art. 25 alin. (2²) nu conține această condiție. Nici excluderea zilelor de delegare și detașare, anunțată în expunere, nu apare în articole. În plus, unele liste de susținători poartă titlul altei propuneri, „pentru modificarea art. 22” din Codul fiscal, nepotrivire care ar trebui lămurită.",
+      "constitutionalityNote": "Scopul este compatibil cu așezarea justă a sarcinilor fiscale (art. 56 alin. (2) din Constituție), iar legea se aplică numai pentru viitor. Problema principală este claritatea cerută de art. 1 alin. (5): formula cu ore, expresia incompletă „aferente de muncă” și termenul „optime” fac greu de prevăzut suma deductibilă. Pentru că afectează veniturile bugetare, este relevantă și solicitarea informării Guvernului, prevăzută de art. 111 alin. (1).",
+      "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "Angajați & HR",
         "Contabili & Fiscalitate",
@@ -94,17 +107,17 @@
         "Șoferi & Auto"
       ],
       "keyFindings": [
-        "Salariații care își plătesc singuri naveta câștigă o reducere de impozit, dar modestă: 35 de lei pe lună, adică 385 de lei pe an, la un cost lunar de 350 de lei. Partea nededusă în anul respectiv se pierde, fără reportare (art. 78 alin. (2²)).",
-        "Navetiștii cu mașina personală riscă să le fie refuzată deducerea: art. 78 alin. (2³) cere documente de transport în sensul art. 1956 din Codul civil, precum biletul sau foaia de parcurs, nu bonul de carburant. Alin. (2⁴) menționează documentele de achiziție a carburantului doar ca plafon, iar corelarea dintre cele două texte lipsește.",
-        "Formula de la art. 78 alin. (2⁴) înmulțește distanța dus-întors cu „numărul orelor”, deși expunerea de motive vorbește de zile. La 40 km pe zi și 21 de zile a câte 8 ore, rezultă 6.720 km în loc de 840 km. Singura frână rămâne valoarea bonurilor din luna respectivă, care pot include și drumuri personale.",
-        "Firmele plătitoare de impozit pe profit ar deduce integral transportul salariaților, în afara plafonului de 5% pentru cheltuieli sociale și a limitei de 50% pentru vehicule (art. 25 alin. (2²)). Microîntreprinderile, impozitate pe venituri, nu câștigă nimic din această deducere, dar primesc aceeași muncă de evidență pentru deconturile salariaților.",
-        "Bugetul ar pierde circa 302,9 milioane de lei pe an din impozitul pe venit și 20 de milioane din impozitul pe profit. Câștigul mediu de 75,5 milioane pe an anunțat de inițiatori depinde de ipoteza că apar între 12.000 și 24.000 de locuri de muncă noi. Fără ele, minusul ar fi de circa 290 de milioane pe an, inclusiv după efectul din TVA."
+        "Art. 78 alin. (2²): salariatul care își plătește singur drumul la muncă îl scade din baza impozitului pe salariu. La 350 de lei pe lună, câștigă cel mult 35 de lei pe lună; CAS și CASS rămân neschimbate, iar partea nededusă nu se reportează.",
+        "Art. 78 alin. (2⁴): pentru mașina proprie, distanța dus-întors se înmulțește cu „numărul orelor”, deși expunerea de motive vorbește despre zile. La 20 km pe zi și 20 de zile a câte 8 ore ies 3.200 km în loc de 400, cu singura limită a bonurilor de carburant din lună.",
+        "Art. 78 alin. (2³): deducerea cere documente de transport în sensul art. 1956 din Codul civil, care privește dovada contractului de transport. Cine merge cu mașina proprie nu are un astfel de contract, așa că poate fi refuzat, deși alin. (2⁴) îi recunoaște cheltuiala.",
+        "Art. 78 alin. (2³): angajatorul primește și aplică lunar deconturile, inclusiv în firmele mici. Criteriul „cheltuielilor de transport optime” nu este definit, ceea ce lasă loc de dispute cu salariații și cu inspectorii fiscali.",
+        "Inițiatorii estimează o pierdere directă de circa 303 milioane de lei pe an din impozitul pe venit, suportată de bugetul de stat și de bugetele locale. Câștigul net anunțat pe cinci ani depinde de ipoteza că apar până la 24.000 de locuri de muncă, iar sursa de acoperire pentru primul an nu este identificată."
       ],
       "senatForm": {
         "articleRef": "Art. I pct. 2 - art. 78 alin. (2³) și (2⁴)",
-        "proposalContent": "La art. 78 alin. (2⁴), înlocuirea sintagmei „numărul orelor prevăzute la alin. (2²)” cu „numărul zilelor de prezență efectivă la locul de muncă”. La alin. (2³), după trimiterea la art. 1956 din Codul civil, adăugarea textului: „sau, pentru vehiculul propriu, de bonurile fiscale ori facturile de carburant sau energie”.",
-        "argumentation": "Naveta se face o dată pe zi, nu o dată pe oră: formula umflă cheltuiala de circa 8 ori la un program de 8 ore și contrazice expunerea de motive, care vorbește de zile. Bonul de carburant nu este document de transport potrivit art. 1956 Cod civil, deci navetistul cu mașina riscă refuzul deducerii. Art. 1 alin. (5) din Constituție cere legi clare.",
-        "otherComments": "La art. 25 alin. (2²), propun corectarea sintagmei „aferente de muncă” și limitarea excepției de la alin. (3) lit. l) la vehiculele folosite exclusiv pentru transportul colectiv, cum arată expunerea de motive. Propun și definirea „locului convenit”, precum și precizarea că salariatul, nu angajatorul, răspunde pentru o declarație falsă."
+        "proposalContent": "La alin. (2⁴), „numărul orelor prevăzute la alin. (2²)” se înlocuiește cu „numărul zilelor lucrate efectiv la locul de muncă” și se elimină „și cheltuielilor de transport optime”. La alin. (2³), după „Codul civil” se adaugă „sau, pentru vehiculul propriu, de documentele de achiziție a carburantului ori a energiei”.",
+        "argumentation": "Formula înmulțește kilometrii cu orele, deși expunerea de motive vorbește de zile: la 20 km pe zi și 20 de zile a câte 8 ore ies 3.200 km în loc de 400. Cine merge cu mașina proprie nu are contract de transport, deci nici documentele de la art. 1956 Cod civil. „Optime” nu e definit și permite refuzuri arbitrare.",
+        "otherComments": "La art. 25 alin. (2²), „aferente de muncă” e o expresie incompletă, iar limita de 50% ar trebui înlăturată doar pentru vehiculele folosite exclusiv la transportul colectiv al salariaților, cum spune expunerea de motive. E necesară și fișa financiară, cu sursa de acoperire a pierderii de circa 303 milioane lei pe an."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -112,16 +125,16 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 69233,
+      "durationMs": 60342,
       "sourceEndMarker": "SF-15B3234F",
-      "riskScore": 5,
+      "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Deduceri fiscale pentru navetă, cu o formulă greșită și facilități mai largi decât se anunță",
-      "verdictShort": "Salariații care își plătesc transportul ar putea economisi din impozit, fără să primească înapoi întregul cost al navetei. Măsura este utilă, dar formula pentru autoturisme poate umfla deducerile, iar facilitatea angajatorilor depășește limitele prezentate în motivare.",
-      "initiatorClaim": "Inițiatorii urmăresc recunoașterea fiscală a transportului la serviciu, inclusiv când salariatul îl plătește singur. Susțin că înlăturarea limitării deductibilității cheltuielilor auto va privi numai vehiculele folosite exclusiv pentru transportul colectiv al salariaților.",
-      "realityCheck": "Salariatul deduce cheltuiala eligibilă din baza impozitului pe venit: la cota de 10%, o cheltuială recunoscută de 350 lei înseamnă cel mult 35 lei economisiți, fără reducerea CAS sau CASS. Pentru vehiculul propriu, textul multiplică distanța dus-întors cu orele, nu cu deplasările efective, iar pentru angajatori înlătură limitările indicate fără condiția utilizării exclusive pentru transport colectiv. Aplicarea este viitoare, după intrarea în vigoare la șase luni și începând cu următorul 1 ianuarie; nu sunt introduse taxe, sancțiuni sau pierderi retroactive de drepturi.",
-      "blindSpotsCaught": "Art. II cere modificarea normelor în 90 de zile de la publicare, dar art. III face legea obligatorie abia după șase luni: termenul obligației expiră înaintea intrării sale în vigoare și trebuie corelat. Motivarea exclude expres delegarea și detașarea, însă textul exclude expres numai telemunca, munca la domiciliu și concediul; pentru celelalte situații operează regula cheltuielii efectiv nesuportate de angajator. Mențiunea din motivare privind vehiculele exclusiv colective nu poate restrânge derogarea mai largă din articol.",
-      "constitutionalityNote": "Riscul principal privește art. 1 alin. (5): formula bazată pe ore, criteriul transportului «optim» și documentele pentru vehiculul propriu nu permit stabilirea suficient de previzibilă a deducerii. Normele pot detalia aplicarea, dar nu ar trebui să aleagă în locul legii unitatea de calcul și întinderea facilității fiscale. Art. 23 alin. (12) nu este incident direct, deoarece proiectul nu instituie pedepse. Nu rezultă retroactivitate contrară art. 15 alin. (2). În procedură trebuie respectată solicitarea informării Guvernului potrivit art. 111 alin. (1); simpla rugăminte din motivare nu îndeplinește acest demers. Diminuarea veniturilor nu trebuie asimilată automat unei cheltuieli noi în sensul art. 138 alin. (5), dar necesită fundamentare financiară. Trimiterea finală la art. 76 alin. (1) trebuie corelată cu natura, în principiu, ordinară a reglementării fiscale; mențiunea nu dovedește singură neconstituționalitatea.",
+      "plainTitle": "Deducerea transportului la serviciu: economie de impozit, cu reguli de calcul defectuoase",
+      "verdictShort": "Salariații care își plătesc transportul la serviciu pot economisi, în principiu, 35 de lei impozit la o cheltuială eligibilă de 350 de lei. Măsura este utilă, dar formula pentru mașina proprie și derogarea acordată angajatorilor trebuie corectate pentru a evita deduceri excesive și aplicări arbitrare.",
+      "initiatorClaim": "Inițiatorii urmăresc recunoașterea fiscală a transportului la serviciu indiferent dacă îl plătește angajatorul sau salariatul. Ei susțin că măsura sprijină navetiștii și ocuparea, în special în mediul rural.",
+      "realityCheck": "Proiectul scade baza impozitului salarial, inclusiv în afara funcției de bază, fără să ramburseze transportul sau să reducă CAS și CASS; salariatul fără bază impozabilă disponibilă nu obține un beneficiu suplimentar. Pentru vehiculul propriu, formula înmulțește distanța dus-întors cu orele, deși costul depinde de deplasările efectuate, iar plafonul facturilor lunare nu garantează separarea carburantului consumat personal. Angajatorii primesc o derogare expresă de la limitele de deductibilitate, mai largă decât cea descrisă în motivare, iar reducerea veniturilor bugetare nu are încă surse concrete de compensare.",
+      "blindSpotsCaught": "Expunerea de motive descrie o formulă bazată pe zile și restrângerea derogării auto la transportul colectiv exclusiv, dar articolele folosesc ore și nu conțin această restrângere. Motivarea menționează și excluderea delegării și detașării, absentă ca interdicție expresă din proiect; rămâne însă aplicabilă condiția ca salariatul să suporte efectiv cheltuiala nedecontată. Derogarea de la art. 25 nu modifică regimul TVA.",
+      "constitutionalityNote": "Obiectivul facilității este legitim, fără o încălcare evidentă a egalității sau a justeței impunerii. Riscul principal privește art. 1 alin. (5): formula dimensional greșită, referința inexistentă la numărul orelor și criteriile insuficient definite pot produce impuneri neuniforme; normele nu pot înlocui soluția fiscală stabilită prin lege. Art. 23 alin. (12) nu este incident direct, deoarece proiectul nu instituie pedepse. Art. III respectă neretroactivitatea din art. 15 alin. (2). Reducerea veniturilor impune solicitarea informării Guvernului potrivit art. 111 alin. (1) și fundamentarea bugetară legală; art. 138 alin. (5), privind cheltuielile bugetare, nu trebuie invocat automat pentru orice facilitate fiscală. Formula finală de adoptare prin art. 76 alin. (1) trebuie corelată cu natura, în principiu ordinară, a completărilor fiscale propuse.",
       "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "IMM & Antreprenori",
@@ -130,29 +143,44 @@
         "Șoferi & Auto"
       ],
       "keyFindings": [
-        "Salariații care suportă naveta primesc o reducere de impozit, nu rambursarea transportului. Cei cu baza impozabilă mică sau nulă beneficiază mai puțin ori deloc; deducerea nu poate depăși baza și partea neutilizată nu se reportează — art. I pct. 2, art. 78 alin. (2²).",
-        "Pentru șoferi, formula distanță dus-întors × ore lucrate nu măsoară costul deplasărilor efective. Poate majora artificial deducerea, în limitele documentelor de achiziție și ale bazei impozabile; alineatul indicat prin trimitere nici nu stabilește un număr de ore — art. 78 alin. (2⁴).",
-        "Angajatorii plătitori de impozit pe profit pot deduce integral cheltuielile eligibile de transport, fără limitările art. 25 alin. (3) lit. b) și l). Textul nu conține condiția transportului colectiv exclusiv și nici obligația foii de parcurs anunțate în motivare; derogarea rămâne însă legată de cheltuielile de transport al salariaților, nu de orice cheltuială auto.",
-        "Salariații și serviciile de salarizare trebuie să gestioneze lunar declarații, deconturi și documente justificative. Trimiterea la documentele unui contract de transport, prin art. 1956 Cod civil, nu clarifică justificarea deplasării cu mașina proprie; «cheltuieli de transport optime» nu are un criteriu legal precis.",
-        "Bugetul de stat și bugetele locale pierd venituri din impozite. Motivarea estimează reduceri directe de 322,9 milioane lei anual, înaintea efectelor indirecte; compensarea depinde în mare parte de locuri de muncă suplimentare presupuse, iar sursele concrete pentru primul an sunt lăsate spre identificare ulterioară.",
-        "Nu se instituie monopoluri, furnizori privilegiați sau bariere de intrare pe piață. Facilitatea pentru angajatori produce efecte diferite în funcție de regimul fiscal: deductibilitatea la calculul profitului nu reduce, prin ea însăși, impozitul unei microîntreprinderi calculat asupra veniturilor."
+        "Salariații care suportă transportul primesc o deducere nouă din baza impozitului de 10%, nu decontarea costului. Art. I pct. 2 interzice dubla deducere, exclude telemunca, munca la domiciliu și concediul și limitează avantajul la baza impozabilă disponibilă.",
+        "Pentru șoferii care folosesc vehiculul propriu sau unul în folosință, art. 78 alin. (2⁴) propus folosește «numărul orelor prevăzute la alin. (2²)», deși acel alineat nu stabilește un asemenea număr. Două persoane cu aceeași navetă pot ajunge la deduceri diferite în funcție de durata programului, fără justificare în costul transportului.",
+        "Pentru angajatori, art. 25 permite deja deducerea cheltuielilor economice și salariale, cu limitele legale. Noul alin. (2²) exclude expres cheltuielile vizate atât din plafonul social de 5%, cât și din limitarea auto de 50%, fără condiția utilizării exclusive pentru transport colectiv anunțată în expunerea de motive. Derogarea privește cheltuielile de transport reglementate, nu automat toate costurile unui autoturism.",
+        "Salariații și departamentele de salarizare trebuie să gestioneze lunar declarații, deconturi și documente. «Locul convenit», «traseul cel mai scurt» și «cheltuielile de transport optime» nu au criterii suficient de clare; documentele pentru transportul cu vehicul propriu trebuie corelate expres cu dovada traseului și a prezenței.",
+        "Art. II cere adoptarea normelor în 90 de zile de la publicare, dar art. III amână intrarea în vigoare a întregii legi cu șase luni. Obligația Guvernului ar deveni astfel aplicabilă după expirarea propriului termen. Aplicarea fiscală începe ulterior, la 1 ianuarie al anului următor intrării în vigoare, fără efect retroactiv.",
+        "Diminuarea directă estimată chiar de inițiatori este de aproximativ 322,9 milioane lei anual din impozitul pe venit și pe profit. Veniturile suplimentare din ocupare sunt ipoteze, iar contribuțiile încasate de bugetele sociale nu compensează automat pierderile bugetelor locale. Simpla trimitere la identificarea ulterioară a surselor de către Ministerul Finanțelor nu reprezintă o compensare concretă.",
+        "Proiectul nu impune un furnizor de transport și nu creează un monopol. Facilitatea angajatorului produce efecte în regimul impozitului pe profit, fără un avantaj echivalent automat pentru microîntreprinderile impozitate pe venit; deducerea salariatului poate funcționa și la acestea."
       ],
       "senatForm": {
-        "articleRef": "Art. I pct. 1–2; art. II–III",
-        "proposalContent": "Înlocuiți «numărul orelor» cu numărul deplasărilor efective. Precizați documentele pentru vehiculul propriu și criteriul traseului eligibil. Limitați expres derogarea de la art. 25 alin. (3) lit. l) la vehiculele utilizate exclusiv pentru transportul colectiv, conform motivării. Calculați termenul pentru norme de la intrarea în vigoare.",
-        "argumentation": "Orele lucrate nu reprezintă numărul deplasărilor și pot umfla deducerea. Documentele contractului de transport nu justifică suficient utilizarea mașinii proprii. Derogarea angajatorilor este mai largă decât cea motivată. Termenul de 90 de zile expiră înaintea intrării în vigoare la șase luni. Sunt necesare reguli previzibile, potrivit art. 1 alin. (5).",
-        "otherComments": "Păstrați facilitatea pentru navetă, dar fundamentați pierderile pe fiecare buget și identificați acoperirea lor, fără a trata ocuparea suplimentară estimată drept venit cert. Clarificați deducerea pentru abonamente în lunile cu prezență mixtă și eventualele regularizări între luni. Directivele 2018/958 și 2015/1535 nu sunt incidente prin obiectul propunerii."
+        "articleRef": "Art. I pct. 2 – art. 78 alin. (2⁴)",
+        "proposalContent": "Înlocuiți «numărul orelor prevăzute la alin. (2²)» cu «numărul deplasărilor dus-întors efectiv realizate în luna respectivă pentru prezența la locul de muncă». Corelați alin. (2³) și (2⁴) prin documente care dovedesc traseul, deplasările și costul suportat pentru navetă.",
+        "argumentation": "Orele lucrate nu măsoară deplasările, iar alin. (2²) nu stabilește numărul de ore invocat. Formula poate supraestima costul navetei; plafonarea la achizițiile lunare de carburant sau energie nu exclude consumul personal. Corectarea asigură previzibilitatea fiscală cerută de art. 1 alin. (5) din Constituție.",
+        "otherComments": "Precizați întinderea derogării auto din art. 25, în acord cu scopul declarat. Corelați termenul normelor cu intrarea în vigoare: cele 90 de zile expiră înaintea celor șase luni. Solicitați informarea și fișa financiară a Guvernului și concretizați compensarea diminuării veniturilor bugetare."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
-  "check": {
-    "analysis": "2026-12-23T11:52:54.674Z",
-    "checkedAt": "2026-12-23T12:57:00.163Z",
-    "model": "claude",
-    "modelId": "claude-opus-5-5",
-    "corrected": [],
-    "disagreements": []
-  }
+  "history": [
+    {
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-12-23T11:52:54.674Z",
+      "method": "whole-text-v1",
+      "textChars": 5067,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 5
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:18:09.651Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

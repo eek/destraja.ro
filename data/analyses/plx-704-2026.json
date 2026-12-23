@@ -2,7 +2,7 @@
   "billId": "PL-x 704/2026",
   "slug": "plx-704-2026",
   "version": "camera",
-  "updatedAt": "2026-12-22T09:50:25.507Z",
+  "updatedAt": "2026-12-23T19:19:22.295Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "camera",
@@ -15,97 +15,109 @@
   "promptVersion": "22e2cc3b",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/plx-704-2026.json",
     "form": "camera",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 403 pentru https://legislatie.just.ro/Public/DetaliiDocument/262466 (titlu: „Just a moment...”, 5469 caractere, început: „Just a moment... Enable JavaScript and cookies to continue”)"
+    "textHash": "9d3de4c122f761ca",
+    "fetchedAt": "2026-12-23T18:59:22.334Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 4,
+    "articlesShown": 4,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 7590,
+    "truncated": false,
+    "included": true,
+    "key": "07fa3e9bcdf3b0cb"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 4,
     "riskLevel": "yellow",
-    "plainTitle": "Interdicția antivirusurilor rusești la stat, prelungită până în 2035 și extinsă la unele firme",
-    "summaryTlDr": "Firmele private care lucrează cu informații clasificate intră pentru prima dată sub interdicție: au cel mult 150 de zile să renunțe la produsele de securitate rusești, altfel sunt amendate, fără studiu de impact și fără un termen de deconectare scris clar pentru ele. Prelungirea până în 2035 este justificată, dar forma adoptată de Cameră merge mult dincolo de propunerea inițială, care modifica doar art. 3, și riscă să intre în vigoare după ce interdicția actuală expiră la 31 decembrie 2026.",
-    "initiatorClaim": "Inițiatorii vor să prelungească de la 31.12.2026 la 31.12.2035 interdicția ca instituțiile publice să cumpere, să instaleze și să folosească produse de securitate informatică (de tip antivirus) din Federația Rusă sau controlate de aceasta. Invocă atacurile cibernetice rusești documentate, inclusiv cele asupra României. Expunerea de motive susține că modificarea privește un singur articol, că nu afectează mediul de afaceri și că nu costă nimic.",
-    "realityCheck": "Forma adoptată nu mai schimbă doar art. 3. Extinde legea la rețelele firmelor private care gestionează informații clasificate (art. I pct. 1). Obligă MEDAT să refacă în 60 de zile lista produselor și furnizorilor interziși (art. II alin. 1). Instituțiile trebuie să dezinstaleze produsele de pe listă în cel mult 150 de zile, sub sancțiune contravențională (art. II alin. 2). Pentru firme, cumpărarea și instalarea devin contravenții imediat, iar folosirea devine contravenție după un termen formulat doar pentru instituții (art. II alin. 3). Expunerea de motive nu a fost actualizată: afirmația că mediul de afaceri nu e afectat este acum falsă.",
+    "plainTitle": "Fără antivirus rusesc în instituțiile publice până în 2035, pe toate rețelele",
+    "summaryTlDr": "Primării, școli și spitale publice care folosesc antivirus, firewall sau VPN de proveniență rusească trebuie să le scoată în cel mult 150 de zile, altfel riscă amenzi de 50.000-200.000 de lei. Măsura e justificată de securitate, dar Camera a extins mult o propunere care schimba doar o dată, fără un cost estimat pentru înlocuiri.",
+    "initiatorClaim": "Inițiatorii spun că interdicția expiră la 31 decembrie 2026, deși amenințarea cibernetică rusă s-a agravat. Vor să o prelungească până la 31 decembrie 2035, ca instituțiile să nu poată reintroduce produse controlate de un stat agresor.",
+    "realityCheck": "Forma Camerei nu doar prelungește termenul: art. 1 alin. (4) trece de la rețelele care gestionează informații clasificate la toate rețelele deținute sau utilizate de instituțiile publice. Instituțiile care au astfel de produse trebuie să le scoată în 90 de zile de la noul ordin al ministrului, dar nu mai târziu de 150 de zile de la intrarea legii în vigoare, chiar dacă ordinul întârzie. Instituțiile din securitate națională, securitate cibernetică, apărare și ordine publică rămân exceptate, ca până acum.",
     "affectedGroups": [
       "IT & AI",
       "IMM & Antreprenori",
-      "Toți cetățenii",
-      "Justiție & Drepturi Civile"
+      "Sănătate & Educație",
+      "Toți cetățenii"
     ],
     "senatForm": {
-      "articleRef": "Art. II alin. (2) și (3)",
-      "proposalContent": "Alin. (2) se completează: „Obligația de deconectare se aplică, în același termen, și persoanelor juridice de drept privat prevăzute la art. 1 alin. (4); acestea sunt informate de ORNISS despre ordinul prevăzut la alin. (1) în 15 zile de la publicare.” Astfel, termenul din alin. (3) devine aplicabil explicit firmelor.",
-      "argumentation": "Forma actuală dă termen de deconectare doar instituțiilor publice. Firmelor care lucrează cu informații clasificate li se aplică amenda pentru utilizare după un termen care nu le privește expres. Lipsa unei obligații clare și a unei notificări încalcă previzibilitatea (art. 1 alin. 5 din Constituție) și expune firmele la sancțiuni.",
-      "otherComments": "Extinderea la firme private pare să nu fi existat în forma Senatului, deci există risc pentru bicameralism. Expunerea de motive spune că mediul de afaceri nu e afectat și trebuie actualizată. Constatarea la firme să includă ORNISS. Legea trebuie să intre în vigoare înainte de 31.12.2026. Corectați „territoriul”."
+      "articleRef": "Art. II alin. (2)",
+      "proposalContent": "La art. II alin. (2), teza întâi, se elimină sintagma „, dar nu mai târziu de 150 de zile de la data intrării în vigoare a prezentei legi”. Termenul de deconectare și dezinstalare rămâne de 90 de zile de la data intrării în vigoare a ordinului prevăzut la alin. (1).",
+      "argumentation": "Dacă ordinul ministrului întârzie peste 60 de zile, instituțiile au mai puțin de 90 de zile pentru înlocuire, deși întârzierea nu le aparține. O primărie sau o școală poate fi amendată cu 50.000-200.000 de lei fără să fi avut la timp lista actualizată. Termenul trebuie să curgă de la ordin, pentru previzibilitate.",
+      "otherComments": "La art. 2 alin. (2) din Legea nr. 354/2022 trebuie actualizată și denumirea ministrului care emite ordinul. La art. 1 alin. (4), excepția ar trebui să cuprindă rețelele „deținute sau utilizate”. Sunt necesare o estimare a costurilor de înlocuire și o regulă clară pentru cazul în care legea intră în vigoare după 31 decembrie 2026."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 96201,
+      "durationMs": 103167,
       "sourceEndMarker": "SF-9D3DE4C1",
-      "riskScore": 5,
+      "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Software rusesc interzis până în 2035 în instituții și firme cu informații clasificate",
-      "verdictShort": "Deși Expunerea de motive prezintă proiectul ca o simplă prelungire până în 2035 a interdicției software-ului rusesc în sectorul public, forma adoptată de Camera Deputaților extinde interdicția și la firmele private care gestionează informații clasificate, sub sancțiune contravențională. Scopul de securitate cibernetică este legitim, dar extinderea operată în camera decizională și termenele rigide de tranziție creează riscuri de neconstituționalitate și amenzi imprevizibile.",
-      "initiatorClaim": "Potrivit Expunerii de motive depuse de parlamentari din PNL, PSD, USR, AUR și Minorități, proiectul modifică un singur articol (art. 3 din Legea nr. 354/2022) pentru a prelungi de la 31 decembrie 2026 până la 31 decembrie 2035 interdicția privind produsele și serviciile de securitate informatică provenite din Federația Rusă sau aflate sub control rusesc. Inițiatorii susțin că măsura nu are efecte asupra mediului de afaceri și nu generează cheltuieli bugetare suplimentare, aplicându-se exclusiv autorităților și instituțiilor publice.",
-      "realityCheck": "În forma adoptată de Camera Deputaților, legea modifică patru articole și adaugă norme tranzitorii: prin noul art. 1 alin. (4), firmele private din România care gestionează informații clasificate intră direct sub interdicție, iar rețelele și sistemele publice neacoperite anterior trebuie eliberate de produsele vizate. De la intrarea în vigoare, achiziția și instalarea produselor interzise devin imediat contravenții (Art. II alin. (3)), iar dezinstalarea trebuie finalizată în 90 de zile de la ordinul actualizat al MEDAT, dar nu mai târziu de 150 de zile de la intrarea în vigoare a legii — expunând instituțiile și companiile la amenzi chiar dacă ministerul întârzie emiterea listei. În plus, obligația expresă de deconectare din Art. II alin. (2) menționează doar autoritățile și instituțiile publice, lăsând regimul contravențional al firmelor private într-o zonă neclară între alin. (2) și alin. (3).",
-      "blindSpotsCaught": "Expunerea de motive și fișa oficială a Camerei Deputaților descriu proiectul ca o simplă modificare a art. 3, cu impact zero asupra mediului de afaceri și a bugetului, însă forma adoptată de Camera Deputaților extinde legea la persoanele juridice private care gestionează informații clasificate și la rețele publice anterior neacoperite, fără evaluare de impact. Totodată, în Art. II alin. (2), condiția cumulativă «și sunt deținute sau utilizate de autoritățile și instituțiile publice» decuplează firmele private de obligația expresă de dezinstalare, deși Art. II alin. (3) le sancționează utilizarea după termen, iar plafonul fix de 150 de zile comprimă termenul de conformare dacă ordinul MEDAT întârzie.",
-      "constitutionalityNote": "Proiectul ridică două vulnerabilități constituționale notabile: (1) principiul bicameralismului (art. 61 alin. (2) și art. 75 din Constituție), întrucât propunerea înregistrată inițial (L572/2026) viza un singur articol privind prelungirea termenului, în timp ce Camera Deputaților, ca for decizional, a lărgit substanțial obiectul legii la persoane juridice de drept privat și la rețele publice neacoperite anterior; (2) claritatea și previzibilitatea normelor contravenționale (art. 1 alin. (5) din Constituție), afectate de necorelarea dintre art. 1 alin. (4) și Art. II alin. (2)-(3) privind firmele private și de plafonul fix de 150 de zile independent de data emiterii ordinului MEDAT. Nu rezultă o încălcare a neretroactivității (art. 15 alin. (2)), întrucât sancțiunile privesc fapte ulterioare intrării în vigoare.",
-      "euLawNote": "Directiva (UE) 2015/1535 (procedura de notificare TRIS) este aplicabilă potențial întrucât interdicția impusă prin lege și ordin de ministru privind achiziționarea, instalarea și utilizarea unor produse și servicii software, extinsă acum și la persoane juridice private, poate fi calificată drept reglementare tehnică privind produse sau servicii ale societății informaționale, supusă notificării prealabile la Comisia Europeană și perioadei de standstill (sub sancțiunea inopozabilității în fața instanțelor naționale). Chiar dacă Expunerea de motive invocă excepția de securitate națională (art. 4 alin. (2) TUE, art. 36 și 346 TFUE) și coordonarea cu Regulamentul (UE) nr. 833/2014, măsurile naționale care restrâng piața pentru operatori privați trebuie să respecte proporționalitatea, procedura TRIS și normele UE privind achizițiile în domeniul apărării și securității (Directiva 2009/81/CE).",
+      "plainTitle": "Software-ul de securitate rusesc, interzis în toate instituțiile publice până în 2035",
+      "verdictShort": "Obiectivul de securitate cibernetică este legitim, dar forma adoptată la Cameră extinde pe tăcute interdicția la toate rețelele publice neclasificate — prinzând primării, școli și spitale sub amenzi de 50.000–200.000 lei fără bani bugetați pentru înlocuire și cu un termen-limită rigid de 150 de zile.",
+      "initiatorClaim": "Inițiatorii susțin că modifică un singur articol (art. 3) pentru a prelungi până la 31 decembrie 2035 interdicția deja în vigoare pentru produsele de securitate informatică rusești, fără costuri bugetare și fără impact asupra mediului de afaceri.",
+      "realityCheck": "În realitate, forma adoptată de Camera Deputaților rescrie domeniul de aplicare al legii (art. 1 alin. 4): dacă până acum legea acoperea doar sistemele cu informații clasificate, acum prinde toate rețelele deținute sau utilizate de autorități și instituții publice, plus sistemele cu informații clasificate utilizate (nu doar deținute) de firme private. Instituțiile nou-intrate trebuie să dezinstaleze soluțiile interzise în cel mult 150 de zile chiar dacă ministerul întârzie lista actualizată, iar achiziția sau instalarea lor devin contravenții imediat la intrarea în vigoare.",
+      "blindSpotsCaught": "În forma din 2022, art. 1 alin. (4) restrângea în mod contradictoriu întreaga lege doar la sistemele care gestionează informații clasificate; Camera Deputaților a reparat această breșă, dar prin Art. II alin. (3) recunoaște explicit că lărgește sfera de aplicare a legii și instituie interdicția imediată de achiziție/instalare înainte ca MEDAT să actualizeze ordinul cu criteriile și lista nominală (termen de 60 de zile), în timp ce art. 2 alin. (2) a fost omis de la actualizarea denumirii ministerului.",
+      "constitutionalityNote": "Există trei vulnerabilități constituționale: (1) posibila încălcare a principiului bicameralismului (art. 61 alin. 2 și art. 75), dacă Senatul a dezbătut exclusiv prelungirea termenului de la art. 3, iar Camera Deputaților a extins substanțial domeniul legii și a introdus obligații contravenționale tranzitorii în Art. II; (2) lipsa de claritate și previzibilitate (art. 1 alin. 5) dată de necorelarea dintre art. 1 alin. (4) (care include firme private) și art. 2/art. 4 (limitate la instituții publice), de menținerea denumirii MCID în art. 2 alin. (2) și de termenul rigid de 150 de zile nesuspendat de întârzierea ordinului MEDAT; (3) lipsa indicării sursei de finanțare (art. 138 alin. 5) pentru înlocuirea soluțiilor IT în sistemele publice neclasificate.",
+      "euLawNote": "Restricția privind software-ul controlat din Federația Rusă se poate întemeia pe excepția de securitate națională (art. 4 alin. 2 TUE și art. 36 și 346 TFUE) și se aliniază politicii sancțiunilor din Regulamentul (UE) nr. 833/2014. Totuși, întrucât criteriile de control din art. 1 alin. (3) al legii în vigoare sunt mai largi decât pragul de 50% din Regulamentul (UE) 2022/576 pentru achiziții publice și vizează servicii digitale (firewall as a service, VPN) extinse acum la toate sistemele neclasificate, măsura trebuie verificată pentru proporționalitate și eventuală obligație de notificare ca reglementare tehnică în temeiul Directivei (UE) 2015/1535 (TRIS).",
       "affectedGroups": [
         "IT & AI",
+        "Sănătate & Educație",
         "IMM & Antreprenori",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Firmele private din România care gestionează informații clasificate intră sub interdicția software-ului și serviciilor IT de origine sau sub control rusesc (Art. I pct. 1 — art. 1 alin. (4)), contrar Expunerii de motive care afirmă că legea nu afectează mediul de afaceri; din prima zi de aplicare nu mai pot achiziționa sau instala produsele vizate, iar după perioada de tranziție riscă amenzi pentru utilizare (Art. II alin. (3)) și suportă propriile costuri de înlocuire.",
-        "Autoritățile publice și entitățile nou incluse riscă amenzi chiar fără vină dacă ministerul întârzie actualizarea listei: Art. II alin. (2) impune deconectarea și dezinstalarea în 90 de zile de la ordinul MEDAT, «dar nu mai târziu de 150 de zile» de la intrarea în vigoare a legii, deși termenul de 60 de zile în care MEDAT trebuie să emită ordinul (Art. II alin. (1)) nu are sancțiune pentru depășire.",
-        "Regimul contravențional al firmelor private este redactat contradictoriu: Art. II alin. (2) instituie obligația de deconectare și sancțiunea de la art. 4 alin. (1) lit. b) exclusiv pentru rețelele «deținute sau utilizate de autoritățile și instituțiile publice», omițând firmele private introduse în art. 1 alin. (4), în timp ce Art. II alin. (3) face ca utilizarea continuată de către acestea să constituie contravenția de la art. 4 alin. (1) lit. a) după același termen.",
-        "Interdicția este prelungită cu nouă ani, până la 31 decembrie 2035 (Art. I pct. 3 — art. 3), iar atribuțiile de identificare și control sunt actualizate la MEDAT și ADR, cu includerea ORNISS printre instituțiile care propun lista produselor și serviciilor interzise (Art. I pct. 2 și pct. 4)."
+        "Primăriile, școlile, spitalele și celelalte instituții publice ale căror sisteme nu gestionează informații clasificate intră abia acum sub interdicție (art. 1 alin. 4 modificat) și trebuie să deconecteze și să înlocuiască soluțiile antivirus, firewall, VPN sau EDR de origine rusească în maximum 150 de zile, sub riscul unor amenzi de 50.000–200.000 lei (art. 4 alin. 2 în vigoare, aplicat prin Art. II alin. 2), fără nicio estimare sau sursă de finanțare pentru noile licențe.",
+        "Plafonul fix de 150 de zile de la intrarea în vigoare pentru dezinstalare (Art. II alin. 2) nu este condiționat de emiterea la timp (în 60 de zile) a ordinului actualizat al ministrului economiei (MEDAT); dacă ministerul întârzie lista, instituțiile publice rămân fără timp real de migrare și riscă direct amenzile contravenționale.",
+        "Firmele private care utilizează (nu doar dețin) sisteme cu informații clasificate sunt incluse în domeniul legii la art. 1 alin. (4), însă interdicția (art. 2 alin. 1), obligația de dezinstalare (Art. II alin. 2) și contravențiile (art. 4 alin. 1) vizează expres doar autoritățile și instituțiile publice, lăsând neclar ce obligații și riscuri au operatorii privați și furnizorii IT care operează sisteme folosite de stat.",
+        "Modificarea extinde radical obiectul unui proiect prezentat ca o simplă prelungire de termen (art. 3) direct în camera decizională, lăsând nemodificat art. 2 alin. (2) — care încă trimite la desființatul ministru al cercetării, inovării și digitalizării — și conținând o eroare materială de redactare («territoriul României» la art. 1 alin. 4)."
       ],
       "senatForm": {
-        "articleRef": "Art. II alin. (2) și alin. (3)",
-        "proposalContent": "La Art. II alin. (2), eliminarea plafonului «dar nu mai târziu de 150 de zile de la data intrării în vigoare a prezentei legi» și a limitării la autoritățile publice, astfel încât termenul de 90 de zile de dezinstalare să curgă strict de la intrarea în vigoare a ordinului MEDAT și să se aplice unitar tuturor entităților din art. 1 alin. (4).",
-        "argumentation": "Plafonul fix de 150 de zile expune instituțiile și firmele la amenzi dacă MEDAT întârzie ordinul cu lista produselor interzise, afectând previzibilitatea legii (art. 1 alin. 5 Constituție). În plus, limitarea alin. (2) la autoritățile publice contrazice extinderea din art. 1 alin. (4) și alin. (3) la firmele private cu informații clasificate.",
-        "otherComments": "Este necesară corelarea cu principiul bicameralismului (art. 61 și 75 Constituție), verificarea notificării prealabile la Comisia Europeană prin procedura TRIS (Directiva (UE) 2015/1535) pentru normele extinse la operatorii privați, o evaluare de impact pentru mediul de afaceri și corectarea erorii de redactare «territoriul» din art. 1 alin. (4)."
+        "articleRef": "Art. I pct. 1-2 și Art. II alin. (2)",
+        "proposalContent": "Actualizați și art. 2 alin. (2) cu MEDAT, corectați «territoriul» în «teritoriul» la art. 1 alin. (4), clarificați obligațiile firmelor private față de art. 2 și art. 4 și eliminați plafonul fix de 150 de zile de la Art. II alin. (2), astfel încât termenul de 90 de zile pentru dezinstalare să curgă exclusiv de la publicarea ordinului MEDAT.",
+        "argumentation": "Dacă MEDAT întârzie lista peste 60 de zile, limita fixă de 150 de zile expune primării, școli și spitale la amenzi de 50.000-200.000 lei fără timp de migrare. Totodată, art. 2 alin. (2) rămâne cu denumirea veche a MCID, iar regimul firmelor private din art. 1 alin. (4) rămâne neclar față de art. 2 și art. 4 (art. 1 alin. 5 din Constituție).",
+        "otherComments": "Obiectivul de securitate cibernetică și prelungirea până în 2035 sunt justificate. Însă extinderea în camera decizională la toate sistemele publice neclasificate necesită evaluarea impactului bugetar pentru înlocuirea licențelor în curs și verificarea respectării principiului bicameralismului (art. 61 alin. 2 și art. 75 din Constituție)."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "modelId": "claude-opus-5-5",
-      "durationMs": 64963,
+      "modelId": "claude-opus-5-6",
+      "durationMs": 37617,
       "sourceEndMarker": "SF-9D3DE4C1",
-      "riskScore": 5,
-      "riskLevel": "yellow",
-      "plainTitle": "Interdicția antivirusurilor rusești la stat, prelungită până în 2035 și extinsă la unele firme",
-      "verdictShort": "Firmele private care lucrează cu informații clasificate intră pentru prima dată sub interdicție: au cel mult 150 de zile să renunțe la produsele de securitate rusești, altfel sunt amendate, fără studiu de impact și fără un termen de deconectare scris clar pentru ele. Prelungirea până în 2035 este justificată, dar forma adoptată de Cameră merge mult dincolo de propunerea inițială, care modifica doar art. 3, și riscă să intre în vigoare după ce interdicția actuală expiră la 31 decembrie 2026.",
-      "initiatorClaim": "Inițiatorii vor să prelungească de la 31.12.2026 la 31.12.2035 interdicția ca instituțiile publice să cumpere, să instaleze și să folosească produse de securitate informatică (de tip antivirus) din Federația Rusă sau controlate de aceasta. Invocă atacurile cibernetice rusești documentate, inclusiv cele asupra României. Expunerea de motive susține că modificarea privește un singur articol, că nu afectează mediul de afaceri și că nu costă nimic.",
-      "realityCheck": "Forma adoptată nu mai schimbă doar art. 3. Extinde legea la rețelele firmelor private care gestionează informații clasificate (art. I pct. 1). Obligă MEDAT să refacă în 60 de zile lista produselor și furnizorilor interziși (art. II alin. 1). Instituțiile trebuie să dezinstaleze produsele de pe listă în cel mult 150 de zile, sub sancțiune contravențională (art. II alin. 2). Pentru firme, cumpărarea și instalarea devin contravenții imediat, iar folosirea devine contravenție după un termen formulat doar pentru instituții (art. II alin. 3). Expunerea de motive nu a fost actualizată: afirmația că mediul de afaceri nu e afectat este acum falsă.",
-      "blindSpotsCaught": "Titlul înregistrat («modificarea art. 3») și expunerea de motive («modifică un singur articol») arată că propunerea inițială viza doar termenul. Camera decizională a adăugat extinderea la persoane private, noi atribuții MEDAT/ADR și un regim tranzitoriu cu sancțiuni, adică o materie aparent nedezbătută în Senat. Art. II alin. (2) dă termen de deconectare doar instituțiilor, deși art. II alin. (3) leagă de același termen sancționarea firmelor. Formula «persoane juridice de drept privat aflate pe teritoriul României» lasă neclar statutul sucursalelor firmelor străine. Mai apar o greșeală de redactare («territoriul») și formula de adoptare «Camera Deputaților adoptă», neobișnuită pentru textul final.",
-      "constitutionalityNote": "Scopul este legitim: securitatea națională și protecția informațiilor clasificate (art. 53 din Constituție). Prelungirea temporară este proporționată. Riscuri reale: (1) principiul bicameralismului (art. 61 alin. 2 și art. 75), după jurisprudența CCR privind diferențele majore de conținut și configurație între formele adoptate de cele două Camere, dacă Senatul a votat doar modificarea art. 3; (2) previzibilitatea normei sancționatoare față de firme (art. 1 alin. 5), din cauza termenului neclar din art. II alin. (2)-(3); (3) restrângerea dreptului de proprietate și a libertății economice (art. 44, art. 45) pentru firme, fără analiză de impact. Nu există retroactivitate (art. 15 alin. 2): sancțiunile pentru cumpărare și instalare se aplică de la intrarea în vigoare, iar pentru utilizare după termen. Există însă aplicare imediată asupra contractelor de licență în curs.",
-      "euLawNote": "Directiva (UE) 2015/1535 (TRIS): interdicția de utilizare a unor produse software, impusă acum și persoanelor private, poate fi o «reglementare tehnică» (interdicție de utilizare a unui produs), care se notifică Comisiei înainte de adoptare. Excepția de securitate esențială (art. 346 TFUE, art. 4 alin. 2 TUE), invocată de inițiatori, este plauzibilă pentru sistemele cu informații clasificate, dar trebuie motivată expres. Pentru instituțiile publice, interdicția rămâne compatibilă cu regimul achizițiilor și cu măsurile restrictive din Regulamentul (UE) nr. 833/2014.",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Fără antivirus rusesc în instituțiile publice până în 2035, pe toate rețelele",
+      "verdictShort": "Primării, școli și spitale publice care folosesc antivirus, firewall sau VPN de proveniență rusească trebuie să le scoată în cel mult 150 de zile, altfel riscă amenzi de 50.000-200.000 de lei. Măsura e justificată de securitate, dar Camera a extins mult o propunere care schimba doar o dată, fără un cost estimat pentru înlocuiri.",
+      "initiatorClaim": "Inițiatorii spun că interdicția expiră la 31 decembrie 2026, deși amenințarea cibernetică rusă s-a agravat. Vor să o prelungească până la 31 decembrie 2035, ca instituțiile să nu poată reintroduce produse controlate de un stat agresor.",
+      "realityCheck": "Forma Camerei nu doar prelungește termenul: art. 1 alin. (4) trece de la rețelele care gestionează informații clasificate la toate rețelele deținute sau utilizate de instituțiile publice. Instituțiile care au astfel de produse trebuie să le scoată în 90 de zile de la noul ordin al ministrului, dar nu mai târziu de 150 de zile de la intrarea legii în vigoare, chiar dacă ordinul întârzie. Instituțiile din securitate națională, securitate cibernetică, apărare și ordine publică rămân exceptate, ca până acum.",
+      "blindSpotsCaught": "Proiectul înlocuiește vechiul minister la art. 2 alin. (3) și (4) și la art. 4 alin. (3), dar lasă la art. 2 alin. (2) „ministrul cercetării, inovării și digitalizării”, chiar în textul care dă competența de a emite lista. Art. II alin. (1) acoperă doar prima actualizare, nu și pe cele semestriale. În plus, legea vizează rețelele „deținute sau utilizate”, dar excepția pentru instituțiile de securitate le menționează doar pe cele „deținute”. Firmele private apar în domeniul de aplicare, însă interdicția de la art. 2 și amenzile de la art. 4 privesc numai autoritățile și instituțiile publice.",
+      "constitutionalityNote": "Scopul de securitate națională este legitim, iar perioada de tranziție evită sancționarea retroactivă a utilizării în rețelele nou incluse (art. 15 alin. (2)). Principala vulnerabilitate este bicameralismul (art. 61 alin. (2) și art. 75): propunerea inițială modifica doar termenul din art. 3, iar forma Camerei extinde domeniul de aplicare și adaugă obligații de deconectare. O eventuală critică ar depinde de cât de mult diferă această formă de cea a Senatului. Se poate discuta și art. 138 alin. (5), pentru că expunerea de motive afirmă că nu există cheltuieli noi, dar se referă la simpla prelungire. Necorelarea privind ministrul competent slăbește claritatea cerută de art. 1 alin. (5).",
+      "euLawNote": "Interdicția de a utiliza anumite produse poate fi o reglementare tehnică în sensul Directivei (UE) 2015/1535, ceea ce ar cere notificarea proiectului la Comisia Europeană înainte de adoptare; directiva are și o procedură de urgență pentru motive serioase de siguranță publică. Restricția poate atinge și firme din UE cu participații rusești, deci trebuie să fie justificată și proporțională potrivit art. 36 TFUE. Expunerea de motive invocă art. 36 și 346 TFUE, dar nu menționează o notificare.",
       "affectedGroups": [
-        "IMM & Antreprenori",
         "IT & AI",
-        "Justiție & Drepturi Civile"
+        "IMM & Antreprenori",
+        "Sănătate & Educație"
       ],
       "keyFindings": [
-        "Firmele private care lucrează cu informații clasificate devin subiecte ale interdicției (art. I pct. 1, noul art. 1 alin. 4). Este vorba de furnizori din apărare, integratori IT și contractori ai statului. Pierd dreptul de a folosi licențele de securitate deja plătite de la producători ruși și trebuie să le înlocuiască pe cheltuiala lor, fără despăgubire. Cumpărarea sau instalarea unui astfel de produs este sancționabilă din prima zi de vigoare a legii, iar utilizarea după cel mult 150 de zile (art. II alin. 3).",
-        "Termenul de deconectare din art. II alin. (2) vizează expres doar sistemele «deținute sau utilizate de autoritățile și instituțiile publice». Alin. (3) amână sancționarea firmelor «până la împlinirea termenului prevăzut la alin. (2)», un termen care nu le privește formal și care depinde de data unui ordin MEDAT. Firmele nu au o obligație de deconectare scrisă clar, dar riscă amenda pentru utilizare. Este o problemă de previzibilitate (art. 1 alin. 5 din Constituție).",
-        "Instituțiile publice trebuie să deconecteze produsele de pe lista actualizată în 90 de zile de la ordinul MEDAT, dar nu mai târziu de 150 de zile de la intrarea legii în vigoare (art. II alin. 2). Neîndeplinirea obligației este contravenția de la art. 4 alin. (1) lit. b). Dacă ordinul întârzie, termenul real se scurtează sub 90 de zile.",
-        "Constatarea contravențiilor trece la personalul MEDAT și al ADR (art. I pct. 4). Pentru sistemele care gestionează informații clasificate, ORNISS, autoritatea care acreditează aceste sisteme, nu are niciun rol de control. Se ridică și întrebarea dacă agenții constatatori au acces la sisteme clasificate.",
-        "Interdicția actuală se aplică până la 31.12.2026, iar legea a fost adoptată la 16.12.2026. Intervalele pentru o eventuală sesizare a CCR, promulgare și publicare pot depăși această dată. Ar urma un gol de protecție și discuția juridică despre modificarea unei norme temporare deja ieșite din aplicare.",
-        "Prelungirea interdicției până la 31.12.2035 (art. I pct. 3) este în sine rezonabilă și proporționată. Scopul este protecția sistemelor statului față de produse controlate de un stat agresor, iar legea își păstrează caracterul temporar."
+        "Art. II alin. (2): instituțiile publice, inclusiv primării mici, școli și spitale publice, care nu scot la timp produsele interzise riscă amendă de la 50.000 la 200.000 de lei. Amenda există deja în lege, dar acum poate atinge toate rețelele lor, iar banii ies din bugete publice.",
+        "Art. I pct. 1: legea se aplică acum rețelelor care gestionează informații clasificate. După proiect, se aplică tuturor rețelelor deținute sau utilizate de instituțiile publice, iar la firmele private rămâne limitată la rețelele cu informații clasificate.",
+        "Firmele care vând instituțiilor publice produse de securitate intrate sub interdicție pierd această piață până la 31 decembrie 2035, față de 31 decembrie 2026 acum. Criteriile de legătură cu Rusia, precum 25% din drepturile de vot sau finanțarea directă ori indirectă, rămân neschimbate.",
+        "Art. II alin. (3): utilizarea produselor în rețelele nou incluse nu se sancționează până la termenul de scoatere. Cumpărarea și instalarea lor se sancționează însă din prima zi de aplicare a legii.",
+        "Art. I pct. 3: dacă legea nu intră în vigoare până la 31 decembrie 2026, interdicția actuală încetează. Proiectul nu spune ce se întâmplă în perioada de gol și nici dacă interdicția expirată renaște."
       ],
       "senatForm": {
-        "articleRef": "Art. II alin. (2) și (3)",
-        "proposalContent": "Alin. (2) se completează: „Obligația de deconectare se aplică, în același termen, și persoanelor juridice de drept privat prevăzute la art. 1 alin. (4); acestea sunt informate de ORNISS despre ordinul prevăzut la alin. (1) în 15 zile de la publicare.” Astfel, termenul din alin. (3) devine aplicabil explicit firmelor.",
-        "argumentation": "Forma actuală dă termen de deconectare doar instituțiilor publice. Firmelor care lucrează cu informații clasificate li se aplică amenda pentru utilizare după un termen care nu le privește expres. Lipsa unei obligații clare și a unei notificări încalcă previzibilitatea (art. 1 alin. 5 din Constituție) și expune firmele la sancțiuni.",
-        "otherComments": "Extinderea la firme private pare să nu fi existat în forma Senatului, deci există risc pentru bicameralism. Expunerea de motive spune că mediul de afaceri nu e afectat și trebuie actualizată. Constatarea la firme să includă ORNISS. Legea trebuie să intre în vigoare înainte de 31.12.2026. Corectați „territoriul”."
+        "articleRef": "Art. II alin. (2)",
+        "proposalContent": "La art. II alin. (2), teza întâi, se elimină sintagma „, dar nu mai târziu de 150 de zile de la data intrării în vigoare a prezentei legi”. Termenul de deconectare și dezinstalare rămâne de 90 de zile de la data intrării în vigoare a ordinului prevăzut la alin. (1).",
+        "argumentation": "Dacă ordinul ministrului întârzie peste 60 de zile, instituțiile au mai puțin de 90 de zile pentru înlocuire, deși întârzierea nu le aparține. O primărie sau o școală poate fi amendată cu 50.000-200.000 de lei fără să fi avut la timp lista actualizată. Termenul trebuie să curgă de la ordin, pentru previzibilitate.",
+        "otherComments": "La art. 2 alin. (2) din Legea nr. 354/2022 trebuie actualizată și denumirea ministrului care emite ordinul. La art. 1 alin. (4), excepția ar trebui să cuprindă rețelele „deținute sau utilizate”. Sunt necesare o estimare a costurilor de înlocuire și o regulă clară pentru cazul în care legea intră în vigoare după 31 decembrie 2026."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -113,45 +125,60 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 111601,
+      "durationMs": 131395,
       "sourceEndMarker": "SF-9D3DE4C1",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Interdicția produselor IT rusești continuă până în 2035 și cuprinde mai multe sisteme",
-      "verdictShort": "Instituțiile deja supuse legii pot fi amendate pentru folosirea unor produse abia adăugate pe lista interzisă, chiar în intervalul acordat pentru dezinstalare. Prelungirea protecției este justificabilă, dar extinderea domeniului și regulile tranzitorii trebuie corelate.",
-      "initiatorClaim": "Inițiatorii susțin că prelungesc până la 31 decembrie 2035 o interdicție existentă, pentru protejarea sistemelor publice împotriva amenințărilor rusești. Expunerea prezintă intervenția ca modificare a unui singur articol, fără obligații sau cheltuieli suplimentare.",
-      "realityCheck": "Instituțiile deja vizate primesc un termen pentru dezinstalare, dar nu și protecție contravențională pentru utilizarea produselor nou interzise prin actualizarea listei. Firmele care gestionează informații clasificate sunt incluse expres în domeniul legii, însă termenul nou de dezinstalare privește numai sistemele deținute sau utilizate de autorități și instituții publice, ceea ce lasă necorelate obligațiile aplicabile sistemelor exclusiv private. Textul prelungește interdicția până în 2035, modifică atribuții administrative și poate genera costuri de înlocuire și verificare, depășind intervenția descrisă în motivare.",
-      "blindSpotsCaught": "Derogarea contravențională urmărește momentul includerii sistemului în domeniul legii, nu momentul în care produsul folosit devine interzis. De aceea, actualizarea listei poate transforma imediat o utilizare anterior permisă într-o contravenție, fără ca termenul pentru dezinstalare să protejeze utilizatorul. În plus, includerea sistemelor private în domeniul legii nu clarifică singură toate obligațiile și sancțiunile aplicabile proprietarilor lor.",
-      "constitutionalityNote": "Riscul principal privește art. 1 alin. (5): destinatarii trebuie să poată identifica precis interdicția, termenul de conformare și sancțiunea. Pentru amenzile contravenționale, acesta este reperul constituțional direct al clarității și previzibilității; art. 23 alin. (12) consacră legalitatea pedepselor, fără ca orice amendă contravențională să devină automat pedeapsă penală. Impunerea pentru viitor a înlocuirii unor produse cumpărate anterior nu constituie, prin ea însăși, retroactivitate; sancționarea conduitei anterioare intrării în vigoare ar încălca art. 15 alin. (2). Costurile și restricțiile pentru operatorii privați trebuie justificate în raport cu proprietatea, libertatea economică și concurența, potrivit art. 44, 45 și 135. Scopul de securitate este legitim, dar nu înlătură obligația de proporționalitate.",
-      "euLawNote": "În măsura în care sunt afectate produse comercializate legal în UE, restricția trebuie examinată prin regulile liberei circulații și justificarea de securitate publică din art. 36 TFUE. Art. 4 alin. (2) TUE și art. 346 TFUE nu oferă o exceptare generală și automată. Extinderea interdicției de utilizare la sisteme private ridică problema încadrării ca reglementare tehnică potrivit Directivei (UE) 2015/1535; dacă sunt îndeplinite condițiile directivei, trebuie respectate notificarea proiectului și perioada de așteptare, sub rezerva excepțiilor aplicabile. Simpla invocare a Regulamentului (UE) nr. 833/2014 nu demonstrează că întreaga măsură națională este impusă de sancțiunile europene. Directiva (UE) 2018/958 nu este incidentă, deoarece textul nu reglementează accesul la o profesie.",
+      "plainTitle": "Interdicția produselor de securitate IT rusești se extinde până în 2035",
+      "verdictShort": "Instituțiile publice vor trebui să înlocuiască produsele interzise și în sistemele fără informații clasificate, cu amenzi existente de 50.000–200.000 lei pentru încălcări. Protecția urmărită este legitimă, dar extinderea obligațiilor, termenele și competența de aprobare a listei necesită corelări.",
+      "initiatorClaim": "Inițiatorii prezintă proiectul ca pe o simplă prelungire până la 31 decembrie 2035 a protecției împotriva produselor informatice provenite din Federația Rusă sau de la operatori controlați de persoane ruse. Ei susțin că nu apar obligații noi de cheltuială sau efecte asupra mediului de afaceri.",
+      "realityCheck": "Instituțiile publice sunt obligate să aplice interdicția tuturor rețelelor și sistemelor deținute sau utilizate, inclusiv celor fără informații clasificate, ceea ce poate genera cheltuieli de migrare și înlocuire. Pentru sistemele nou-incluse, utilizarea beneficiază de perioada tranzitorie, însă achiziționarea și instalarea sunt sancționabile de la intrarea legii în vigoare; instituțiile exceptate prin art. 1 alin. (6) rămân exceptate. Textul schimbă și autoritățile responsabile, iar includerea sistemelor private cu informații clasificate nu este corelată cu interdicțiile și contravențiile, care continuă să vizeze autoritățile și instituțiile publice.",
+      "blindSpotsCaught": "Derogările finale au întinderi diferite: termenul de dezinstalare din art. II alin. (2) privește sistemele publice vizate în general, dar nesancționarea temporară a utilizării din alin. (3) privește exclusiv sistemele nou-incluse. Prin urmare, noul termen nu reprezintă o permisiune generală de a continua utilizarea produselor interzise.",
+      "constitutionalityNote": "Scopul de securitate este legitim. Art. 1 alin. (5) din Constituție cere însă destinatari, competențe și termene previzibile, mai ales când nerespectarea lor atrage amenzi mari. Art. 23 alin. (12) privește legalitatea pedepselor; proiectul operează aici cu sancțiuni contravenționale, pentru care rămân aplicabile garanțiile OG nr. 2/2001. Obligația de a elimina în viitor produse cumpărate anterior nu este, singură, retroactivă, iar achizițiile anterioare includerii în domeniul legii nu devin retroactiv contravenții. Proporționalitatea restrângerilor economice trebuie justificată și prin raportare la art. 45 și 135. O problemă de bicameralism ar exista numai dacă modificările față de prima Cameră întrunesc criteriile constituționale ale unei diferențe substanțiale de conținut și configurație; diferența față de expunerea de motive nu dovedește singură încălcarea.",
+      "euLawNote": "Pentru achizițiile aflate în domeniul Directivei 2014/24/UE sunt relevante principiile de la art. 18 și condițiile derogărilor de securitate de la art. 15. Restricțiile trebuie fundamentate proporțional; art. 4 alin. (2) TUE și art. 36 sau 346 TFUE nu oferă o exceptare generală pentru orice produs informatic civil. Directiva 2015/1535 impune examinarea calificării interdicției de utilizare ca reglementare tehnică și, dacă această calificare se confirmă, a obligațiilor TRIS; simpla referire la software nu dovedește automat obligația notificării. Directiva 2018/958 nu este incidentă, deoarece nu se reglementează accesul la o profesie.",
       "affectedGroups": [
-        "IMM & Antreprenori",
         "IT & AI",
+        "IMM & Antreprenori",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. II alin. (3) protejează temporar utilizarea numai în sistemele care nu intrau anterior în domeniul legii. O instituție deja vizată poate fi sancționată pentru utilizarea unui produs nou înscris pe lista interzisă imediat după intrarea în vigoare a ordinului, deși alin. (2) îi acordă timp pentru dezinstalare.",
-        "Art. I pct. 1 include sistemele care gestionează informații clasificate ale persoanelor juridice private din România. Art. II alin. (2) limitează însă noul termen de dezinstalare la sistemele deținute sau utilizate de instituții publice; obligațiile și sancțiunile pentru sistemele exclusiv private necesită corelare expresă.",
-        "Art. II alin. (3) permite temporar doar utilizarea în sistemele nou incluse. Achiziționarea și instalarea produselor deja interzise sunt sancționabile de la intrarea în vigoare a legii; instituțiile trebuie să distingă continuarea utilizării de instalările noi.",
-        "Art. II alin. (2) stabilește 90 de zile de la intrarea în vigoare a ordinului, cu plafon de 150 de zile de la intrarea în vigoare a legii. Întârzierea ordinului peste termenul de 60 de zile poate scurta perioada efectivă disponibilă pentru înlocuire.",
-        "Interdicția restrânge furnizorii eligibili și poate genera cheltuieli pentru înlocuire, migrare și verificare. Protejarea sistemelor sensibile poate justifica restricția, iar textul nu acordă exclusivitate unui furnizor anume, însă afirmația că mediul privat și bugetele nu sunt afectate nu corespunde întregii intervenții."
+        "Instituțiile publice cu sisteme fără informații clasificate intră acum explicit sub interdicție și pot suporta costuri de înlocuire, incompatibilități și întreruperi în migrare. Art. I pct. 1 extinde domeniul anterior, limitat prin art. 1 alin. (4) la sistemele care gestionează informații clasificate.",
+        "Amenzile de 50.000–200.000 lei există deja; proiectul le face aplicabile unui domeniu mai larg. Art. II alin. (3) protejează temporar numai utilizarea în sistemele nou-incluse, nu achizițiile sau instalările efectuate după intrarea legii în vigoare. Nu instituie răspundere personală nouă pentru angajați.",
+        "Art. II alin. (2) stabilește pentru sistemele publice vizate un termen de dezinstalare de 90 de zile de la intrarea în vigoare a ordinului, plafonat la 150 de zile de la intrarea legii în vigoare. Dacă ordinul întârzie peste cele 60 de zile prevăzute, perioada efectivă de conformare se scurtează. Sistemele deja incluse nu primesc prin alin. (3) aceeași derogare pentru utilizare.",
+        "Sistemele persoanelor juridice private care gestionează informații clasificate figurau deja în art. 1 alin. (4); proiectul adaugă și sistemele utilizate, nu doar deținute. Totuși, art. 2 alin. (1) și art. 4 alin. (1) păstrează ca destinatari autoritățile și instituțiile publice: amenzile nu se pot extinde automat asupra firmelor private.",
+        "Art. I pct. 2 și 4 transferă atribuții către MEDAT, iar art. II îi cere ministrului actualizarea listei. Art. 2 alin. (2), nemodificat expres, păstrează însă ministrul cercetării, inovării și digitalizării ca emitent al ordinului. Este necesară corelarea, ținând seama și de normele privind succesiunea instituțională.",
+        "Prelungirea de la 31 decembrie 2026 la 31 decembrie 2035 restrânge în continuare accesul furnizorilor vizați la contractele publice, fără să creeze un furnizor exclusiv. Expunerea de motive nu justifică distinct costurile și proporționalitatea extinderii la toate sistemele publice."
       ],
       "senatForm": {
-        "articleRef": "Art. II alin. (3)",
-        "proposalContent": "Prin derogare de la art. 4 alin. (1) lit. a) din Legea nr. 354/2022, utilizarea produselor și serviciilor care devin interzise prin extinderea domeniului legii sau actualizarea listei nu constituie contravenție până la termenul de la alin. (2). Achiziționarea și instalarea lor rămân interzise de la data aplicării interdicției.",
-        "argumentation": "Termenul pentru dezinstalare trebuie însoțit de protecție contravențională pentru utilizarea devenită recent interzisă. Altfel, instituțiile deja vizate pot fi amendate imediat pentru produse nou înscrise pe listă, deși legea le acordă timp să le înlocuiască. Amendamentul nu protejează utilizările care erau deja interzise.",
-        "otherComments": "Corelați art. II alin. (2) cu includerea sistemelor private care gestionează informații clasificate și precizați obligațiile, termenele și sancțiunile aplicabile acestora. Actualizați evaluarea costurilor și analiza necesității notificării potrivit Directivei (UE) 2015/1535."
+        "articleRef": "Art. I pct. 2 – art. 2 alin. (2)",
+        "proposalContent": "(2) Criteriile de stabilire și lista nominală a produselor, serviciilor și entităților producătoare și/sau furnizoare interzise se aprobă prin ordin al ministrului economiei, digitalizării, antreprenoriatului și turismului și se actualizează semestrial sau ori de câte ori este nevoie.",
+        "argumentation": "Alineatele (3)-(4) și art. II atribuie competențe MEDAT, însă alin. (2) păstrează vechiul ministru. Corelarea identifică univoc emitentul ordinului și întărește previzibilitatea listei pe care se bazează interdicțiile și amenzile.",
+        "otherComments": "Trebuie clarificate separat obligațiile entităților private, termenele pentru sistemele vechi și noi și impactul financiar. Întârzierea ordinului nu trebuie să reducă perioada de conformare. Extinderea față de prima Cameră trebuie evaluată și prin prisma bicameralismului."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
-  "check": {
-    "analysis": "2026-12-22T09:50:25.507Z",
-    "checkedAt": "2026-12-23T14:22:07.449Z",
-    "model": "claude",
-    "modelId": "claude-opus-5-5",
-    "corrected": [],
-    "disagreements": []
-  }
+  "history": [
+    {
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-12-22T09:50:25.507Z",
+      "method": "whole-text-v1",
+      "textChars": 4698,
+      "form": "camera",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5",
+      "scores": {
+        "agy": 5,
+        "claude": 5,
+        "codex": 5
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:19:22.295Z",
+      "reasons": [
+        "model"
+      ]
+    }
+  ]
 }

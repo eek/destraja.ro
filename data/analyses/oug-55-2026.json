@@ -15,7 +15,7 @@
     "inForce": "2026-12-19",
     "portalId": 317343
   },
-  "updatedAt": "2026-12-23T17:14:59.850Z",
+  "updatedAt": "2026-12-23T19:20:54.822Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "ordonanta",
@@ -28,16 +28,30 @@
   "promptVersion": "634ff22e",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/oug-55-2026.json",
     "form": "ordonanta",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 429 pentru https://legislatie.just.ro/Public/DetaliiDocument/195046 (titlu: „429 Too Many Requests”, 1205 caractere, început: „429 Too Many Requests 429 Too Many Requests nginx/1.24.0 (Ubuntu)”)"
+    "textHash": "6466aa1f81917ce7",
+    "fetchedAt": "2026-12-23T18:59:21.890Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 1,
+    "articlesShown": 1,
+    "before": "2026-12-19",
+    "articlesChanged": 0,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 5059,
+    "truncated": false,
+    "included": true,
+    "key": "699d454dd3bd3786"
   },
   "consensus": {
-    "riskScore": 3.7,
-    "riskLevel": "green",
-    "plainTitle": "Guvernul poate ceda rachete Patriot altor state și poate cumpăra altele în loc",
-    "summaryTlDr": "Guvernul poate ceda interceptori Patriot plătiți din bani publici prin hotărâre, cu aprobarea CSAT, fără un nou vot în Parlament pentru fiecare transfer. Scopul de apărare e legitim, dar textul nu fixează o cantitate maximă, un termen de înlocuire sau un cost.",
-    "citizenOneLiner": "Permite Guvernului să cedeze sau să împrumute interceptori Patriot ai Armatei, cu aprobarea CSAT, și să cumpere alții din SUA, din bugetul Apărării sau din fonduri externe nerambursabile.",
+    "riskScore": 4,
+    "riskLevel": "yellow",
+    "plainTitle": "Guvernul poate ceda rachete PATRIOT prin hotărâre și poate cumpăra altele în loc",
+    "summaryTlDr": "Guvernul poate ceda interceptori PATRIOT din dotarea Armatei prin hotărâre, cu aprobarea CSAT, fără o nouă lege pentru fiecare transfer. Scopul de apărare este legitim, dar textul nu fixează nicio limită de cantitate, niciun termen de înlocuire și niciun plafon de cost.",
+    "citizenOneLiner": "Permite Guvernului să cedeze interceptori PATRIOT ai Armatei, cu aprobarea CSAT, și să cumpere alții din SUA, cu ajustarea valorii programului de 4,64 miliarde USD.",
     "unrelated": {
       "flaggedBy": [],
       "answered": [
@@ -45,55 +59,55 @@
         "claude",
         "codex"
       ],
-      "mainSubject": "Transferul de interceptori Patriot și refacerea stocului României",
+      "mainSubject": "Transferul de interceptori PATRIOT și refacerea stocului prin cumpărare din SUA",
       "items": [],
       "mentions": []
     },
-    "initiatorClaim": "Guvernul spune că atacurile Rusiei asupra infrastructurii civile și solicitările statelor aliate cer un transfer rapid de interceptori Patriot către și de la aliați și parteneri. Mai spune că stocul României trebuie refăcut prin contracte cu Guvernul SUA.",
-    "realityCheck": "Ordonanța nu cedează ea însăși nicio rachetă: fiecare transfer cere aprobarea CSAT și o hotărâre a Guvernului care stabilește cantitatea, configurația și caracteristicile tehnice. Înlocuirea este permisă, nu impusă cu termen, așa că stocul de apărare poate rămâne temporar mai mic. Nota de plată poate ajunge la bugetul Apărării, iar valoarea totală a programului se ajustează fără un plafon scris în text.",
+    "initiatorClaim": "Guvernul spune că atacurile Rusiei și incidentele cu drone de la graniță cer un transfer rapid de interceptori PATRIOT către și de la statele aliate și partenere. Mai spune că stocul cedat trebuie refăcut prin cumpărare din SUA.",
+    "realityCheck": "Ordonanța nu cedează ea însăși nicio rachetă: deschide calea ca Guvernul să o facă prin hotărâre, după aprobarea CSAT. Înlocuirea este o abilitare, nu o obligație cu termen, așa că între cedare și livrarea noilor interceptori apărarea aeriană poate rămâne cu un stoc mai mic. Costul se suportă din bugetul Apărării sau din fonduri externe nerambursabile, iar valoarea programului se poate ajusta fără o limită scrisă în lege.",
     "affectedGroups": [
       "Toți cetățenii"
     ],
     "senatForm": {
-      "articleRef": "Articol unic, alin. (3^4) și (3^5)",
-      "proposalContent": "La (3^4) se adaugă: „Transmiterea se face numai dacă stocul rămas asigură nevoile de apărare ale României. Guvernul informează comisiile de apărare ale Parlamentului în 15 zile de la fiecare hotărâre.” La (3^5) se adaugă: „Demersurile de înlocuire încep în cel mult 90 de zile de la transmitere.”",
-      "argumentation": "Textul permite cedarea interceptorilor fără o cantitate maximă, un stoc minim sau un termen de înlocuire. Condițiile propuse păstrează viteza de reacție și aprobarea CSAT, dar protejează apărarea României și permit controlul parlamentar, inclusiv în regim clasificat.",
-      "otherComments": "Guvernul ar trebui să prezinte comisiilor costul estimat al înlocuirii și sursa banilor, deoarece tabelul financiar din nota de fundamentare este necompletat. Ar fi utilă și precizarea în lege că destinatarii pot fi numai state aliate sau partenere, așa cum spune preambulul."
+      "articleRef": "Articol unic, art. 1 alin. (3^4) și (3^5)",
+      "proposalContent": "La alin. (3^4) se adaugă: „Transmiterea se face numai către state aliate sau partenere, cu păstrarea stocului minim stabilit de CSAT. Guvernul informează comisiile de apărare ale Parlamentului în 15 zile.” La alin. (3^5), după „alin. (2)” se adaugă: „, în limita plafonului aprobat prin lege”.",
+      "argumentation": "Sprijinul pentru aliați este legitim, dar textul nu limitează cantitatea cedată, beneficiarii sau costul înlocuirii. Un stoc minim protejează populația, iar informarea comisiilor permite control parlamentar fără divulgarea datelor clasificate. Plafonul este necesar deoarece nota de fundamentare nu estimează costul.",
+      "otherComments": "Propun și un termen pentru inițierea înlocuirii interceptorilor cedați, precum și precizarea că „cantități egale” se raportează la cantitățile transmise potrivit alin. (3^4). Guvernul ar trebui să prezinte Parlamentului o estimare a costurilor, în regim clasificat dacă este necesar."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 73433,
+      "durationMs": 72968,
       "sourceEndMarker": "SF-6466AA1F",
-      "riskScore": 4,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Transferul de rachete PATRIOT trece la Guvern, cu înlocuire pe buget fără plafon",
-      "verdictShort": "Ordonanța răspunde unei urgențe reale de securitate regională, dar mută de la Parlament la Guvern decizia de a ceda rachete PATRIOT și deschide bugetul apărării pentru înlocuirea lor fără plafon de cost și fără calcul de impact. Contribuabilii suportă eventuala diferență de preț pentru rachete modernizate dacă statul nu atrage fonduri externe nerambursabile.",
-      "initiatorClaim": "Guvernul și MApN susțin că escaladarea atacurilor rusești cu drone și rachete asupra infrastructurii civile în proximitatea graniței (124 de atacuri la frontieră și 6 drone doborâte în 2026) impune un mecanism rapid de transfer al interceptorilor PATRIOT către și de la aliați și parteneri, cu refacerea integrală a stocurilor României.",
-      "realityCheck": "În realitate, ordonanța permite cedarea proprietății sau a folosinței rachetelor PATRIOT prin simplă hotărâre de Guvern (frecvent clasificată), cu aprobarea CSAT, fără o limită legală de cantitate, fără un stoc minim obligatoriu și fără a numi în textul normativ statele beneficiare. Reconstituirea stocului se face prin contracte directe cu Guvernul SUA (FMS/LOA) pentru versiuni similare sau modernizate, cu ajustarea valorii totale a programului (estimat inițial la 4,64 miliarde USD) din bugetul MApN sau din fonduri externe. Secțiunea de impact financiar din nota de fundamentare este complet goală, iar textul nu condiționează transferul de asigurarea prealabilă a unei finanțări externe.",
-      "blindSpotsCaught": "Deși nota de fundamentare invocă inițiativa NATO/NSPA de achiziție în comun de rachete PATRIOT produse în Europa, textul efectiv al alin. (3^5) autorizează reconstituirea stocului exclusiv prin contracte stat-la-stat tip LOA/FMS cu Guvernul SUA, excluzând juridic ruta NSPA în acest temei. În plus, nota de fundamentare lasă necompletată întreaga secțiune de impact financiar și omite fișa financiară cerută de art. 15 din Legea nr. 500/2002, deși ordonanța permite majorarea valorii programului de 4,64 miliarde USD.",
-      "constitutionalityNote": "Situația extraordinară cerută de art. 115 alin. (4) din Constituție este credibil motivată prin deteriorarea securității la graniță și incidentele aeriene din 2026. Apar însă vulnerabilități față de art. 1 alin. (5) privind claritatea și previzibilitatea legii (lipsa din norma efectivă a cercului de beneficiari, a unui stoc minim național și a condiționării exprese a achiziției de un transfer anterior) și față de art. 138 alin. (5) (deschiderea unei ajustări financiare neplafonate fără indicarea concretă a sursei de acoperire și fără fișă financiară).",
-      "euLawNote": "Atribuirea directă a contractelor tip LOA către Guvernul SUA în cadrul programului FMS se încadrează în excepțiile permise de art. 13 lit. f) din Directiva 2009/81/CE privind achizițiile în domeniile apărării și securității (contracte de la guvern la guvern) și de art. 346 alin. (1) lit. b) TFUE privind interesele esențiale de securitate. Nu rezultă o încălcare a dreptului UE, însă limitarea exclusivă la FMS restrânge opțiunea achizițiilor comune europene/NATO menționate chiar în nota de fundamentare.",
+      "plainTitle": "Transfer de rachete PATRIOT prin HG și înlocuire din buget fără plafon maxim",
+      "verdictShort": "Deși răspunde unei nevoi reale de cooperare militară aliată, ordonanța expune contribuabilii la costuri neplafonate din bugetul MApN și lasă stocurile de apărare aeriană fără un prag minim stabilit prin lege. Spre deosebire de donația din 2024 votată de Parlament, Guvernul își acordă acum un cec în alb financiar și operațional prin simplă hotărâre, cu acordul CSAT.",
+      "initiatorClaim": "Guvernul și MApN susțin că escaladarea atacurilor rusești asupra infrastructurii civile și energetice din proximitatea României impune un mecanism rapid de transfer al interceptorilor PATRIOT către și de la statele aliate și partenere, pentru protejarea spațiului aerian regional.",
+      "realityCheck": "Până acum, Legea nr. 222/2017 (completată prin Legea nr. 246/2024) permitea doar donarea unui singur sistem PATRIOT, iar înlocuirea lui trebuia să se încadreze în plafonul de 4,64 miliarde USD și să vină din fonduri externe nerambursabile. Acum, OUG nr. 55/2026 permite cedarea în proprietate sau folosință a oricăror cantități de interceptori prin HG (cu acord CSAT), iar cumpărarea rachetelor noi sau modernizate de la SUA poate fi plătită integral din bugetul MApN și poate majora administrativ plafonul de 4,64 miliarde USD, fără o nouă lege și fără nicio estimare de cost în Nota de fundamentare.",
+      "blindSpotsCaught": "Există o discrepanță directă între motivare și textul legal: Nota de fundamentare invocă inițiativa NATO (prin agenția NSPA) de achiziție comună a rachetelor PATRIOT produse în Europa, însă art. 1 alin. (3^5) abilitează Guvernul să reconstituie stocul exclusiv prin atribuirea de contracte LOA/FMS Guvernului SUA, blocând practic varianta europeană/NSPA. În plus, restricția transferului către «state aliate și partenere» lipsește din dispozitivul alin. (3^4), figurând doar în preambul.",
+      "constitutionalityNote": "Vulnerabilități serioase pe art. 138 alin. (5) din Constituție, deoarece ordonanța deschide posibilitatea majorării plafonului legal de cheltuieli din bugetul MApN fără fișă financiară și fără a estima impactul bugetar real (tabelul din Secțiunea 4 fiind gol). Pe art. 1 alin. (5) (previzibilitatea legii și ierarhia actelor normative), modificarea unei valori stabilite prin lege organică/ordinară (4,64 mld. USD din alin. (2)) printr-un document administrativ (Planul de Înzestrare) și absența unor limite privind stocul minim național afectează claritatea normei. Pe art. 115 alin. (4), contextul de securitate justifică parțial celeritatea, însă proiectul a stat 14 zile în transparență (4–18 decembrie 2026) în timpul sesiunii parlamentare, perioadă în care Parlamentul ar fi putut adopta o lege în procedură de urgență, ca în septembrie 2024.",
+      "euLawNote": "Art. 346 TFUE și art. 13 lit. f) din Directiva 2009/81/CE privind achizițiile publice în domeniile apărării și securității exceptează explicit contractele guvern-la-guvern (precum programul american FMS/LOA) pentru echipamente militare de la normele concurențiale UE, cu condiția ca măsura să fie necesară pentru protecția intereselor esențiale de securitate ale statului membru.",
       "affectedGroups": [
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Contribuabilii pot acoperi costuri neplafonate (Art. unic, alin. (3^5) și (3^6)): înlocuirea interceptorilor cedați se face cu versiuni similare sau modernizate, plus piese de schimb și servicii, prin ajustarea valorii totale estimate a programului din bugetul MApN dacă nu există fonduri externe nerambursabile, în condițiile în care tabelul de impact financiar din nota de fundamentare este gol.",
-        "Parlamentul pierde controlul direct asupra cedării muniției strategice (Art. unic, alin. (3^4)): transmiterea proprietății sau a folosinței asupra rachetelor PATRIOT se decide prin hotărâre a Guvernului în baza aprobării CSAT, care stabilește cantitățile și configurația, fără un plafon maxim sau o rezervă minimă operațională stabilită prin lege.",
-        "Textul normativ omite limitarea destinatarilor și legătura expresă de cauzalitate (Art. unic, alin. (3^4)-(3^5)): deși preambulul vizează „statele aliate și partenere”, alin. (3^4) nu restrânge expres beneficiarii în cuprinsul normei, iar alin. (3^5) abilitează achiziția de interceptori „în cantități egale” fără a o lega explicit de existența unui transfer prealabil.",
-        "Urgența de securitate este concret justificată (Preambul): atacurile repetate asupra infrastructurii energetice din vecinătate și pătrunderile neautorizate în spațiul aerian românesc susțin nevoia de celeritate, însă nu elimină cerința de transparență bugetară și de control parlamentar."
+        "Contribuabilii pot suporta integral costul înlocuirii fără plafon maxim (art. 1 alin. (3^5)-(3^6)): spre deosebire de alin. (3^2), care impunea încadrarea în valoarea de 4,64 miliarde USD și finanțare externă nerambursabilă, noul text permite plata «din bugetul MApN sau din fonduri externe nerambursabile» și ajustarea fără limită a plafonului legal prin Planul de Înzestrare a Armatei.",
+        "Impact financiar complet neevaluat: Secțiunea a 4-a din Nota de fundamentare este complet goală, fără estimări de cheltuieli și fără fișa financiară cerută de art. 15 din Legea nr. 500/2002, deși se autorizează achiziția de interceptori modernizați, piese de schimb, servicii și mentenanță.",
+        "Cedarea stocurilor strategice fără prag minim de rezervă națională (art. 1 alin. (3^4)): ordonanța nu impune păstrarea unui număr minim operațional de interceptori pentru apărarea României și nu fixează un plafon cantitativ, lăsând cantitățile și configurația la latitudinea unor hotărâri de Guvern (de regulă clasificate), avizate doar de CSAT.",
+        "Lipsa limitării beneficiarilor în textul normativ: doar preambulul vorbește despre «statele aliate și partenere», în timp ce alin. (3^4) nu menționează nicio restricție expresă privind destinatarii, făcând trimitere generală la modalitățile din art. 5 alin. (3) al Legii nr. 122/2011."
       ],
       "senatForm": {
-        "articleRef": "Art. unic: art. 1 alin. (3^4)-(3^6)",
-        "proposalContent": "La alin. (3^4), limitarea transferurilor la state aliate/partenere, cu informarea comisiilor parlamentare de apărare și menținerea unui stoc minim. La alin. (3^5)-(3^6), legarea achizițiilor de un transfer efectiv, permiterea achiziției și prin NATO/NSPA și stabilirea unui plafon bugetar dacă lipsesc fonduri externe.",
-        "argumentation": "Forma actuală permite cedarea rachetelor prin HG și majorarea neplafonată a costului programului (4,64 mld. USD) fără fișă financiară și fără control parlamentar. Stabilirea destinatarilor, a stocului minim și a unui plafon bugetar aliniază textul cu art. 1 alin. (5) și art. 138 alin. (5) din Constituție, păstrând celeritatea sprijinului aliat.",
-        "otherComments": "Solicităm comisiei să ceară MApN și Ministerului Finanțelor fișa financiară prevăzută de art. 15 din Legea nr. 500/2002 (omisă din nota de fundamentare) și clarificarea motivului pentru care achiziția în comun prin NATO/NSPA, menționată în nota de fundamentare, lipsește din textul ordonanței."
+        "articleRef": "Articolul unic (art. 1 alin. (3^4)-(3^6))",
+        "proposalContent": "Completarea alin. (3^4) cu obligația păstrării stocului minim operațional național și limitarea expresă la state aliate/partenere; la alin. (3^5)-(3^6), stabilirea unui plafon financiar maxim sau obligativitatea aprobării de către Parlament a depășirii pragului de 4,64 mld. USD și prioritizarea finanțării externe nerambursabile.",
+        "argumentation": "Textul lasă executivului libertate totală privind cantitățile cedate și permite depășirea fără limită a plafonului legal de 4,64 mld. USD din bugetul MApN, fără fișă financiară (art. 138 alin. 5 Constituție). Plafonarea costului și garantarea stocului minim asigură controlul parlamentar și protejează bugetul public și apărarea aeriană.",
+        "otherComments": "Nota de fundamentare invocă achiziția în comun NATO (NSPA) de rachete produse în Europa, dar alin. (3^5) obligă la reconstituire exclusiv prin contracte LOA/FMS cu SUA. Recomandăm corelarea textului pentru a permite și achiziția prin NSPA, precum și prezentarea în comisiile de apărare a impactului financiar estimat."
       },
-      "ceFace": "Permite Guvernului să transfere rachete PATRIOT prin HG, cu aviz CSAT, și să cumpere înlocuitoare din SUA din bugetul MApN sau fonduri externe, fără plafon financiar.",
+      "ceFace": "Permite Guvernului să cedeze rachete PATRIOT prin HG (cu acord CSAT) și să cumpere altele noi din bugetul MApN, putând depăși fără plafon limita legală de 4,64 miliarde USD.",
       "unrelatedChanges": {
-        "mainSubject": "Transferul și înlocuirea interceptorilor PATRIOT (programul HSAM)",
+        "mainSubject": "Transferul și reconstituirea stocului de interceptori PATRIOT din programul HSAM",
         "items": []
       },
       "reachedEnd": true,
@@ -102,36 +116,36 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 26527,
+      "durationMs": 27354,
       "sourceEndMarker": "SF-6466AA1F",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Guvernul poate ceda rachete Patriot altor state și poate cumpăra altele în loc",
-      "verdictShort": "Guvernul poate ceda interceptori Patriot plătiți din bani publici prin hotărâre, cu aprobarea CSAT, fără un nou vot în Parlament pentru fiecare transfer. Scopul de apărare e legitim, dar textul nu fixează o cantitate maximă, un termen de înlocuire sau un cost.",
-      "initiatorClaim": "Guvernul spune că atacurile Rusiei asupra infrastructurii civile și solicitările statelor aliate cer un transfer rapid de interceptori Patriot către și de la aliați și parteneri. Mai spune că stocul României trebuie refăcut prin contracte cu Guvernul SUA.",
-      "realityCheck": "Ordonanța nu cedează ea însăși nicio rachetă: fiecare transfer cere aprobarea CSAT și o hotărâre a Guvernului care stabilește cantitatea, configurația și caracteristicile tehnice. Înlocuirea este permisă, nu impusă cu termen, așa că stocul de apărare poate rămâne temporar mai mic. Nota de plată poate ajunge la bugetul Apărării, iar valoarea totală a programului se ajustează fără un plafon scris în text.",
-      "blindSpotsCaught": "Nota de fundamentare leagă cumpărarea de înlocuitori de „cazul realizării transferului”, dar alin. (3^5) nu scrie expres această condiție. În plus, hotărârile de Guvern cu caracter militar se comunică numai instituțiilor interesate, potrivit art. 108 alin. (4) din Constituție, astfel că publicul ar putea să nu afle câți interceptori au fost cedați.",
-      "constitutionalityNote": "Urgența este motivată în preambul, cum cere art. 115 alin. (4), prin atacurile din vecinătate și solicitările aliaților, iar aprobarea CSAT este o garanție reală. Punctul sensibil este claritatea cerută de art. 1 alin. (5): lipsesc criteriile privind destinatarii, stocul minim și termenul de înlocuire. Textul nu conține o regulă retroactivă și nu restrânge direct drepturi ale cetățenilor.",
-      "euLawNote": "Directiva 2009/81/CE privind achizițiile în domeniul apărării și securității exceptează, la art. 13 lit. f), contractele atribuite de un guvern altui guvern pentru echipamente militare și servicii legate direct de ele. Contractele LOA cu Guvernul SUA se pot încadra aici, deci lipsa unei licitații nu este, în sine, o încălcare a dreptului UE.",
+      "plainTitle": "Guvernul poate ceda rachete PATRIOT prin hotărâre și poate cumpăra altele în loc",
+      "verdictShort": "Guvernul poate ceda interceptori PATRIOT din dotarea Armatei prin hotărâre, cu aprobarea CSAT, fără o nouă lege pentru fiecare transfer. Scopul de apărare este legitim, dar textul nu fixează nicio limită de cantitate, niciun termen de înlocuire și niciun plafon de cost.",
+      "initiatorClaim": "Guvernul spune că atacurile Rusiei și incidentele cu drone de la graniță cer un transfer rapid de interceptori PATRIOT către și de la statele aliate și partenere. Mai spune că stocul cedat trebuie refăcut prin cumpărare din SUA.",
+      "realityCheck": "Ordonanța nu cedează ea însăși nicio rachetă: deschide calea ca Guvernul să o facă prin hotărâre, după aprobarea CSAT. Înlocuirea este o abilitare, nu o obligație cu termen, așa că între cedare și livrarea noilor interceptori apărarea aeriană poate rămâne cu un stoc mai mic. Costul se suportă din bugetul Apărării sau din fonduri externe nerambursabile, iar valoarea programului se poate ajusta fără o limită scrisă în lege.",
+      "blindSpotsCaught": "Preambulul vorbește despre state aliate și partenere, dar alin. (3^4) nu limitează expres beneficiarii la acestea. Nici legătura dintre cedare și înlocuire nu este scrisă clar: alin. (3^5) cere „cantități egale” fără să spună egale cu ce, iar condiția „în cazul realizării transferului” apare doar în nota de fundamentare. Hotărârea stabilește cantitățile, însă textul nu cere informarea Parlamentului; potrivit art. 108 alin. (4) din Constituție, hotărârile cu caracter militar se comunică numai instituțiilor interesate, deci publicul poate să nu afle ce s-a cedat.",
+      "constitutionalityNote": "Urgența este motivată în preambul prin situația de securitate, cum cere art. 115 alin. (4), iar aprobarea CSAT este în acord cu rolul acestuia din art. 119. Rămân două puncte discutabile: claritatea normei (art. 1 alin. (5)), pentru că lipsesc limitele de cantitate și legătura expresă dintre cedare și înlocuire, și art. 138 alin. (5), pentru că sursa banilor este numită, dar costul nu este estimat. Acestea sunt vulnerabilități, nu o neconstituționalitate evidentă. Ordonanța nu conține dispoziții retroactive.",
+      "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Alin. (3^4): Guvernul poate transmite proprietatea sau folosința unor interceptori Patriot prin hotărâre, cu aprobarea CSAT. Textul nu prevede o cantitate maximă și nici un stoc minim care să rămână pentru apărarea României.",
-        "Alin. (3^5): înlocuirea se face cu interceptori „în cantități egale” și în configurații similare sau modernizate, cumpărați prin contracte cu Guvernul SUA. Nu există însă un termen pentru semnarea contractelor sau pentru livrare.",
-        "Alin. (3^6): banii vin din bugetul Ministerului Apărării sau din fonduri externe nerambursabile. Textul nu cere ca finanțarea externă să fie asigurată înainte de transfer, deci costul poate reveni bugetului public.",
-        "Alin. (3^5) permite ajustarea valorii totale estimate a programului, în cadrul Planului de Înzestrare. Nota de fundamentare indică o valoare de circa 4,64 miliarde USD, cu TVA, dar lasă necompletat tabelul impactului financiar.",
-        "Ordonanța nu numește statele care pot primi interceptorii și nu prevede informarea Parlamentului după fiecare transfer. Preambulul vorbește despre state aliate și partenere, dar această limită nu apare în articol."
+        "Art. 1 alin. (3^4) permite transmiterea proprietății sau a folosinței unor interceptori PATRIOT prin hotărâre a Guvernului, cu aprobarea CSAT. Textul nu prevede o cantitate maximă sau un stoc minim care să rămână pentru apărarea populației din România.",
+        "Art. 1 alin. (3^5) permite ajustarea valorii totale estimate a programului, de circa 4,64 miliarde USD cu TVA, fără plafon. La înlocuirea sistemului PATRIOT donat, alin. (3^2) cerea încadrarea în această valoare.",
+        "Banii pentru noii interceptori, piese și servicii vin, potrivit alin. (3^6), din bugetul Ministerului Apărării sau din fonduri externe nerambursabile. Nota de fundamentare nu dă nicio estimare de cost: tabelul de impact bugetar este necompletat.",
+        "Guvernul este abilitat să cumpere interceptori „în cantități egale” și în configurații similare sau modernizate, dar nu are un termen pentru contractare ori livrare.",
+        "Înainte, alin. (3^1) permitea donarea unui singur sistem PATRIOT, prevăzut expres în lege. Acum există o cale generală pentru interceptori, care poate fi folosită de mai multe ori, fără o nouă lege."
       ],
       "senatForm": {
-        "articleRef": "Articol unic, alin. (3^4) și (3^5)",
-        "proposalContent": "La (3^4) se adaugă: „Transmiterea se face numai dacă stocul rămas asigură nevoile de apărare ale României. Guvernul informează comisiile de apărare ale Parlamentului în 15 zile de la fiecare hotărâre.” La (3^5) se adaugă: „Demersurile de înlocuire încep în cel mult 90 de zile de la transmitere.”",
-        "argumentation": "Textul permite cedarea interceptorilor fără o cantitate maximă, un stoc minim sau un termen de înlocuire. Condițiile propuse păstrează viteza de reacție și aprobarea CSAT, dar protejează apărarea României și permit controlul parlamentar, inclusiv în regim clasificat.",
-        "otherComments": "Guvernul ar trebui să prezinte comisiilor costul estimat al înlocuirii și sursa banilor, deoarece tabelul financiar din nota de fundamentare este necompletat. Ar fi utilă și precizarea în lege că destinatarii pot fi numai state aliate sau partenere, așa cum spune preambulul."
+        "articleRef": "Articol unic, art. 1 alin. (3^4) și (3^5)",
+        "proposalContent": "La alin. (3^4) se adaugă: „Transmiterea se face numai către state aliate sau partenere, cu păstrarea stocului minim stabilit de CSAT. Guvernul informează comisiile de apărare ale Parlamentului în 15 zile.” La alin. (3^5), după „alin. (2)” se adaugă: „, în limita plafonului aprobat prin lege”.",
+        "argumentation": "Sprijinul pentru aliați este legitim, dar textul nu limitează cantitatea cedată, beneficiarii sau costul înlocuirii. Un stoc minim protejează populația, iar informarea comisiilor permite control parlamentar fără divulgarea datelor clasificate. Plafonul este necesar deoarece nota de fundamentare nu estimează costul.",
+        "otherComments": "Propun și un termen pentru inițierea înlocuirii interceptorilor cedați, precum și precizarea că „cantități egale” se raportează la cantitățile transmise potrivit alin. (3^4). Guvernul ar trebui să prezinte Parlamentului o estimare a costurilor, în regim clasificat dacă este necesar."
       },
-      "ceFace": "Permite Guvernului să cedeze sau să împrumute interceptori Patriot ai Armatei, cu aprobarea CSAT, și să cumpere alții din SUA, din bugetul Apărării sau din fonduri externe nerambursabile.",
+      "ceFace": "Permite Guvernului să cedeze interceptori PATRIOT ai Armatei, cu aprobarea CSAT, și să cumpere alții din SUA, cu ajustarea valorii programului de 4,64 miliarde USD.",
       "unrelatedChanges": {
-        "mainSubject": "Transferul de interceptori Patriot și refacerea stocului României",
+        "mainSubject": "Transferul de interceptori PATRIOT și refacerea stocului prin cumpărare din SUA",
         "items": []
       },
       "reachedEnd": true,
@@ -140,40 +154,63 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 62926,
+      "durationMs": 68166,
       "sourceEndMarker": "SF-6466AA1F",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Guvernul poate transfera interceptori PATRIOT și cumpăra înlocuitori",
-      "verdictShort": "Ordonanța creează un mecanism util de cooperare militară, fără taxe, sancțiuni sau restrângeri directe ale drepturilor cetățenilor. Principalele vulnerabilități sunt costurile necuantificate și lipsa unui termen pentru înlocuirea interceptorilor transferați.",
-      "initiatorClaim": "Guvernul invocă agravarea amenințărilor din proximitatea României și necesitatea susținerii rapide a aliaților și partenerilor. Susține că transferurile de interceptori și refacerea stocurilor întăresc apărarea națională și regională.",
-      "realityCheck": "Ordonanța permite transferul proprietății sau folosinței unor interceptori prin hotărâre a Guvernului, în baza aprobării CSAT; intrarea ei în vigoare nu transferă automat muniția. Autorizează cumpărarea prin mecanismul american FMS a unor cantități egale, în configurații similare sau modernizate, și ajustarea valorii estimate a programului. Nu fixează un termen pentru reconstituire și nu garantează finanțare externă: bugetul MApN rămâne o sursă expresă de plată.",
-      "blindSpotsCaught": "Avizarea ordonanței de către CSAT, menționată în nota de fundamentare, nu înlocuiește aprobarea cerută de alin. (3^4) pentru transferuri. De asemenea, alin. (3^6) menține expres aplicabilitatea alin. (3^3): noua regulă de finanțare nu îl înlătură. Afirmația notei că nu sunt necesare măsuri normative de aplicare trebuie nuanțată, deoarece transferurile necesită hotărâri ale Guvernului.",
-      "constitutionalityNote": "Nu rezultă o încălcare evidentă a Constituției. Pentru art. 1 alin. (5), mecanismul este identificabil, iar detaliile tehnice sunt atribuite expres hotărârii Guvernului; lipsa termenului de reconstituire reduce însă predictibilitatea implementării. Art. 23 alin. (12) nu este incident, deoarece nu sunt instituite pedepse. Nu există retroactivitate în sensul art. 15 alin. (2). Preambulul prezintă motive concrete de securitate pentru art. 115 alin. (4), fără ca invocarea lor să înlăture controlul constituțional asupra urgenței. Pentru art. 138 alin. (5), sursele de finanțare sunt indicate, însă fundamentarea costurilor rămâne insuficient detaliată. Formula «în condițiile legii» nu permite ignorarea regimului constituțional al proprietății publice.",
-      "euLawNote": "Directiva 2009/81/CE privind achizițiile din apărare este relevantă, însă art. 13 lit. (f) exclude contractele atribuite de un guvern altui guvern pentru echipamente militare și anumite lucrări sau servicii asociate. Contractele LOA descrise folosesc această structură, astfel că desemnarea Guvernului SUA nu dovedește, prin ea însăși, încălcarea concurenței. Excluderea trebuie să corespundă obiectului real al contractelor. Directivele 2018/958 și 2015/1535 nu sunt incidente: ordonanța nu reglementează accesul la o profesie și nu introduce reguli tehnice pentru comercializarea produselor sau pentru servicii digitale.",
+      "plainTitle": "Guvernul poate transfera interceptori PATRIOT și finanța înlocuirea lor",
+      "verdictShort": "Ordonanța creează un mecanism util de cooperare militară, cu efecte asupra banilor publici și stocurilor de apărare. Riscul principal este intervalul dintre transfer și înlocuire: textul nu stabilește un termen de reconstituire și nu cuantifică necesarul financiar.",
+      "initiatorClaim": "Guvernul invocă intensificarea atacurilor rusești și solicitările aliaților pentru a permite transferuri rapide de interceptori PATRIOT și protejarea infrastructurii civile. Nota de fundamentare prezintă mecanismul ca sprijin pentru apărarea națională și regională.",
+      "realityCheck": "De la 19 decembrie 2026 există autorizarea legală pentru transferuri de proprietate sau folosință asupra interceptorilor, dar fiecare transfer necesită hotărâre de Guvern bazată pe aprobarea CSAT. Guvernul este abilitat să cumpere înlocuitori în cantități egale și configurații similare sau modernizate prin contracte cu Guvernul SUA, fără un termen legal de livrare. Finanțarea poate proveni inclusiv din bugetul MApN, iar estimarea totală a programului se ajustează; fondurile externe și refacerea imediată a stocurilor nu sunt garantate.",
+      "blindSpotsCaught": "Nota de fundamentare indică „Nu este cazul” la măsurile normative și de implementare, deși transferurile presupun hotărâri ale Guvernului. De asemenea, cifra de circa 4,64 miliarde USD este estimarea anterioară a întregului program, nu costul noilor înlocuiri; tabelul financiar necompletat nu demonstrează un impact bugetar nul.",
+      "constitutionalityNote": "Mecanismul este suficient de identificabil pentru art. 1 alin. (5): stabilește bunurile vizate, autoritățile competente și instrumentul transferului. Lipsa termenului de reconstituire și a costurilor cuantificate justifică îmbunătățiri legislative, fără a demonstra singură neconstituționalitatea. Art. 23 alin. (12), privind legalitatea pedepselor, nu este incident. Preambulul motivează urgența prin situația de securitate, însă condițiile art. 115 alin. (4) cer și justificarea concretă a imposibilității amânării reglementării. Finanțarea și contractarea trebuie să respecte creditele bugetare și art. 138 alin. (5); indicarea bugetului MApN ca sursă nu reprezintă, singură, alocarea creditelor. Textul nu instituie retroactivitate în sensul art. 15 alin. (2).",
+      "euLawNote": "Directiva 2009/81/CE, art. 13 lit. (f), exclude din domeniul său contractele atribuite de un guvern altui guvern pentru echipamente militare și anumite lucrări ori servicii conexe. Achizițiile LOA/FMS descrise intră în această categorie în măsura îndeplinirii condițiilor excluderii; atribuirea către Guvernul SUA nu dovedește, prin ea însăși, o încălcare a concurenței. Excluderea nu se extinde automat la orice achiziție conexă. Directivele 2018/958 și 2015/1535 nu sunt incidente: textul nu reglementează accesul la profesii și nu introduce reguli tehnice pentru comercializarea produselor sau serviciilor digitale.",
       "affectedGroups": [
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Articolul unic, alin. (3^6): înlocuirea interceptorilor poate fi plătită din bugetul MApN. Cetățenilor și IMM-urilor nu li se impun taxe, declarații sau proceduri noi, dar există un posibil cost pentru bugetul public.",
-        "Alin. (3^4): Guvernul stabilește prin hotărâre cantitățile, configurația și caracteristicile tehnice ale interceptorilor transferați, în baza aprobării CSAT. Ordonanța nu stabilește un număr de interceptori și nu desemnează un beneficiar concret.",
-        "Alin. (3^5): reconstituirea se realizează prin contracte LOA cu Guvernul SUA, pentru cantități egale și configurații similare sau modernizate. Nu există un termen expres care să limiteze intervalul dintre transfer și înlocuire.",
-        "Alin. (3^5)-(3^6): valoarea estimată a programului se ajustează, dar ordonanța nu cuantifică ajustarea. Tabelul financiar din nota de fundamentare nu conține estimări numerice; această omisiune nu dovedește că măsura nu costă.",
-        "Ordonanța completează exclusiv Legea nr. 222/2017. Nu conține modificări străine de subiect, abrogări, sancțiuni sau dispoziții cu aplicare retroactivă."
+        "Efectul asupra cetățenilor este indirect: resursele bugetului apărării pot finanța înlocuirea interceptorilor transferați, iar stocurile disponibile depind de ritmul transferurilor și livrărilor. Ordonanța nu introduce taxe, sancțiuni sau obligații administrative pentru populație ori IMM-uri.",
+        "Art. 1 alin. (3^4) permite transferul proprietății sau folosinței interceptorilor, cu aprobarea CSAT și prin hotărâre de Guvern. Cantitățile, configurația și caracteristicile tehnice sunt stabilite prin acea hotărâre; ordonanța nu individualizează beneficiari și nu fixează un plafon cantitativ.",
+        "Înainte exista deja mecanismul donării unui sistem PATRIOT și al achiziționării unui sistem înlocuitor, potrivit alin. (3^1)-(3^2). Noutatea este mecanismul distinct pentru interceptori, nu autorizarea inițială a donării sistemului.",
+        "Noul alin. (3^5) permite înlocuirea interceptorilor în cantități egale, inclusiv cu configurații modernizate disponibile la semnarea LOA, precum și achiziția pieselor și serviciilor aferente. Abilitarea Guvernului nu echivalează cu existența unor contracte semnate sau a unor livrări realizate.",
+        "Pentru interceptori, alin. (3^5)-(3^6) permite ajustarea valorii totale estimate a programului și finanțarea din bugetul MApN sau din fonduri externe nerambursabile. Regula anterioară pentru sistemul înlocuitor, cu încadrare în estimarea existentă și finanțare externă nerambursabilă, rămâne distinctă.",
+        "Alin. (3^6) păstrează expres aplicarea alin. (3^3): taxele și comisioanele aferente reconstituirii sunt suportate din bugetul MApN. Ordonanța nu introduce dispoziții retroactive, abrogări sau modificări străine de subiect."
       ],
       "senatForm": {
-        "articleRef": "Articol unic – art. 1 alin. (3^5)",
-        "proposalContent": "În termen de 60 de zile de la adoptarea hotărârii prevăzute la alin. (3^4), Guvernul aprobă calendarul reconstituirii capabilității și estimarea costurilor. MApN raportează anual comisiilor parlamentare de apărare stadiul reconstituirii și sursele de finanțare, cu respectarea regimului informațiilor clasificate.",
-        "argumentation": "Egalitatea cantităților nu asigură și înlocuirea la timp a interceptorilor transferați. Calendarul și estimarea costurilor permit controlul parlamentar asupra refacerii capacității de apărare și asupra cheltuielilor, fără a condiționa transferul de finalizarea achiziției.",
-        "otherComments": "Amendamentul privește legea de aprobare a ordonanței deja în vigoare. Raportarea permite controlul costurilor și al întârzierilor, fără publicarea caracteristicilor tehnice clasificate ale interceptorilor."
+        "articleRef": "Articol unic – art. 1, alin. (3^7) nou",
+        "proposalContent": "„(3^7) Pentru fiecare transfer, hotărârea Guvernului prevăzută la alin. (3^4) aprobă și, după caz, calendarul estimat al reconstituirii, costul estimat și sursele de finanțare, cu respectarea regimului informațiilor clasificate. Guvernul informează anual comisiile parlamentare pentru apărare asupra transferurilor și reconstituirii capabilității.”",
+        "argumentation": "Textul permite transferuri și înlocuiri fără un calendar de reconstituire sau costuri cuantificate. Planificarea fiecărui transfer și informarea comisiilor parlamentare permit urmărirea riscurilor pentru stocuri și buget, păstrând protecția informațiilor clasificate.",
+        "otherComments": "Completarea se introduce prin legea de aprobare a OUG, deja în vigoare. Cantitățile și datele tehnice sensibile rămân supuse regimului legal de clasificare. Finanțarea externă nerambursabilă trebuie prezentată distinct de contribuția bugetului MApN."
       },
-      "ceFace": "Permite Guvernului, cu aprobarea CSAT, să transfere interceptori PATRIOT și să cumpere înlocuitori prin acorduri cu SUA, din bugetul apărării sau fonduri externe nerambursabile.",
+      "ceFace": "Permite transferul interceptorilor PATRIOT prin hotărâre de Guvern, cu aprobarea CSAT, și cumpărarea înlocuitorilor din bugetul apărării sau din fonduri externe nerambursabile.",
       "unrelatedChanges": {
-        "mainSubject": "Transferul interceptorilor PATRIOT și refacerea capacității de apărare aeriană",
+        "mainSubject": "Transferul interceptorilor PATRIOT și reconstituirea stocurilor",
         "items": []
       },
       "reachedEnd": true,
       "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "analyzedAt": "2026-12-23T17:14:59.850Z",
+      "method": "whole-text-v1",
+      "textChars": 4421,
+      "form": "ordonanta",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 4,
+        "claude": 4,
+        "codex": 3
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:20:54.822Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

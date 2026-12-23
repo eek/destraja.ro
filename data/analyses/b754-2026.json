@@ -1,7 +1,7 @@
 {
   "billId": "B754/2026",
   "slug": "b754-2026",
-  "updatedAt": "2026-12-23T11:12:54.150Z",
+  "updatedAt": "2026-12-23T19:05:38.102Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -14,57 +14,69 @@
   "promptVersion": "ad7409a5",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/b754-2026.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 403 pentru https://legislatie.just.ro/Public/DetaliiDocument/262872 (titlu: „Just a moment...”, 5460 caractere, început: „Just a moment... Enable JavaScript and cookies to continue”)"
+    "textHash": "404c5f2f7c8c51e2",
+    "fetchedAt": "2026-12-23T18:59:20.137Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 0,
+    "articlesShown": 0,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 1304,
+    "truncated": false,
+    "included": true,
+    "key": "3b6f3ac969d49226"
   },
   "consensus": {
     "riskScore": 1,
     "riskLevel": "green",
-    "plainTitle": "Legea avertizorilor: se înlocuiește trimiterea la o hotărâre abrogată despre CNCAN",
-    "summaryTlDr": "Nimeni nu pierde niciun drept, ban sau loc de muncă: proiectul corectează o singură trimitere dintr-o anexă. Este o actualizare tehnică utilă, fără capcane în text.",
-    "initiatorClaim": "Inițiatorul spune că anexa nr. 2 la Legea nr. 361/2022 trimite la HG nr. 729/2018, abrogată prin HG nr. 828/2024, și că cititorul trebuie îndrumat direct către actul aplicabil organizării CNCAN.",
-    "realityCheck": "Articolul unic face exact ce anunță: la litera F, punctul 21 din anexa nr. 2, trece HG nr. 828/2024 ca act privind organizarea și funcționarea CNCAN. Nu schimbă cine poate fi avertizor, cum se face o raportare, ce protecție există sau ce sancțiuni se aplică. Limita soluției este că trimiterea rămâne legată de un număr de hotărâre și se poate învechi din nou la următoarea reorganizare a CNCAN.",
+    "plainTitle": "Legea avertizorilor: o trimitere la o hotărâre abrogată este adusă la zi",
+    "summaryTlDr": "Nimeni nu pierde și nu câștigă drepturi: proiectul înlocuiește, într-o anexă, o hotărâre de Guvern abrogată cu cea care i-a luat locul. Este o corectură tehnică utilă, cu efect practic mic.",
+    "initiatorClaim": "Inițiatorul spune că anexa nr. 2 la Legea nr. 361/2022 trimite la HG nr. 729/2018, abrogată prin HG nr. 828/2024. Vrea ca cititorul să găsească direct actul aplicabil organizării Comisiei Naționale pentru Controlul Activităților Nucleare (CNCAN).",
+    "realityCheck": "Textul face exact ce anunță: schimbă un singur punct (litera F, punctul 21) din anexa nr. 2. Nu modifică procedura de raportare, protecția împotriva represaliilor sau sancțiunile și nu creează costuri ori obligații noi. Limita este că trimiterea rămâne legată de un anumit act: dacă hotărârea va fi din nou înlocuită, anexa va trebui corectată iar prin lege.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Angajați & HR"
     ],
     "senatForm": {
       "articleRef": "Articol unic (anexa nr. 2, lit. F, pct. 21)",
-      "proposalContent": "Susțin adoptarea. Propun completarea pct. 21 astfel: „21. Hotărârea Guvernului nr. 828/2024 privind organizarea și funcționarea Comisiei Naționale pentru Controlul Activităților Nucleare, cu modificările și completările ulterioare, sau actul normativ care o înlocuiește;”.",
-      "argumentation": "Trimiterea la un act abrogat afectează claritatea legii, cerută de art. 1 alin. (5) din Constituție. Actualizarea este utilă, dar o trimitere fixă se poate învechi la următoarea reorganizare a CNCAN. Formula propusă ar evita o nouă lege doar pentru schimbarea unui număr de hotărâre.",
-      "otherComments": "Recomand corectarea greșelii de scriere „Protectția radiologică” în „Protecția radiologică” și verificarea celorlalte acte din anexa nr. 2, pentru a actualiza printr-o singură lege toate trimiterile la acte abrogate. Proiectul nu creează obligații noi pentru cetățeni sau firme."
+      "proposalContent": "Susțin modificarea, cu două ajustări: corectarea cuvântului „Protectția” din partea introductivă și completarea pct. 21 astfel: „Hotărârea Guvernului nr. 828/2024 privind organizarea și funcționarea Comisiei Naționale pentru Controlul Activităților Nucleare, cu modificările și completările ulterioare;”.",
+      "argumentation": "Trimiterea la un act abrogat îngreunează folosirea anexei. Înlocuirea ei sprijină claritatea legii, cerută de art. 1 alin. (5) din Constituție. Formula „cu modificările și completările ulterioare” arată că este avută în vedere forma actualizată a hotărârii, nu doar cea publicată inițial.",
+      "otherComments": "Recomand verificarea tuturor actelor enumerate în anexa nr. 2 și corectarea, în același proiect, a oricăror alte trimiteri la acte abrogate sau înlocuite. Astfel s-ar evita legi separate pentru fiecare punct. Proiectul nu modifică drepturile avertizorilor și nu creează obligații noi."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 43708,
+      "durationMs": 34205,
       "sourceEndMarker": "SF-404C5F2F",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Actualizarea unei trimiteri la CNCAN în legea avertizorilor de integritate",
-      "verdictShort": "Proiect strict tehnic și benign, fără efecte negative asupra cetățenilor sau firmelor. Înlocuiește trimiterea la o hotărâre de Guvern abrogată privind CNCAN cu actul în vigoare, pentru claritatea legii avertizorilor.",
-      "initiatorClaim": "Inițiatorul arată că anexa nr. 2 la Legea nr. 361/2022 trimite în prezent la HG nr. 729/2018, act abrogat expres prin art. 20 din HG nr. 828/2024 privind organizarea și funcționarea CNCAN. Modificarea urmărește ca cititorul să identifice direct actul normativ în vigoare, fără obligații noi sau impact bugetar.",
-      "realityCheck": "Articolul unic face exact ce promite și nimic în plus: actualizează un singur punct din anexa nr. 2 la Legea nr. 361/2022 pentru a indica HG nr. 828/2024. Nu introduce obligații, sancțiuni, taxe ori restricții noi și nu afectează drepturile sau raportările avertizorilor din domeniul nuclear. Singurul minus minor este o greșeală de tehnoredactare în citarea titlului literei F („Protectția” în loc de „Protecția”).",
-      "blindSpotsCaught": "În Articolul unic s-a strecurat eroarea de tehnoredactare „Protectția” (cu doi de „t”). În plan de tehnică legislativă, listarea statică a numerelor de hotărâri de Guvern în anexa unei legi face ca orice reorganizare ulterioară a CNCAN prin HG să oblige Parlamentul să adopte o nouă lege de modificare pentru un singur rând din anexă.",
-      "constitutionalityNote": "Proiectul respectă Constituția României și sprijină principiul clarității și previzibilității legii (art. 1 alin. (5)), eliminând trimiterea la un act normativ abrogat. Nu produce efecte retroactive (art. 15 alin. (2)), nu afectează drepturi fundamentale și respectă procedura legii ordinare (art. 75 și art. 76 alin. (2)).",
-      "euLawNote": "Legea nr. 361/2022 transpune Directiva (UE) 2019/1937 privind protecția persoanelor care raportează încălcări ale dreptului Uniunii (inclusiv în domeniul protecției radiologice și securității nucleare). Actualizarea trimiterii la HG nr. 828/2024 menține la zi lista actelor naționale corelate cu directiva și nu declanșează obligații de notificare europeană (TRIS sau Directiva 2018/958).",
+      "plainTitle": "Actualizare tehnică: legea avertizorilor trimite la noua hotărâre privind CNCAN",
+      "verdictShort": "O modificare strict tehnică și benignă, care nu impune obligații, taxe sau restricții noi nimănui. Ajută avertizorii de integritate și juriștii din domeniul nuclear să găsească în lege hotărârea de Guvern aflată efectiv în vigoare pentru CNCAN.",
+      "initiatorClaim": "Inițiatorul arată că Anexa nr. 2 la Legea nr. 361/2022 trimite încă la HG nr. 729/2018 privind organizarea CNCAN, deși aceasta a fost abrogată expres prin HG nr. 828/2024, și propune actualizarea trimiterii pentru claritate, fără impact bugetar.",
+      "realityCheck": "Articolul unic înlocuiește mecanic, la anexa nr. 2 lit. F pct. 21 din Legea nr. 361/2022, referința abrogată cu „Hotărârea Guvernului nr. 828/2024 privind organizarea și funcționarea Comisiei Naționale pentru Controlul Activităților Nucleare”. Proiectul nu schimbă procedurile de raportare, nu modifică sancțiuni, nu afectează concurența și nu adaugă birocrație pentru cetățeni sau firme, având doar o mică eroare de tastare („Protectția”) în text.",
+      "blindSpotsCaught": "Pe lângă greșeala de tastare „Protectția” din articolul unic, proiectul ilustrează o vulnerabilitate de tehnică legislativă a Anexei nr. 2 la Legea nr. 361/2022: trimiterile statice la hotărâri de Guvern cu număr și an obligă Parlamentul să adopte câte o lege separată de fiecare dată când Guvernul înlocuiește un act de organizare, riscând să lase neactualizate alte poziții abrogate din aceeași anexă.",
+      "constitutionalityNote": "Propunerea respectă Constituția României și sprijină exigențele de claritate și previzibilitate a legii prevăzute de art. 1 alin. (5). Adoptarea ca lege ordinară (art. 76 alin. 2) este corectă în raport cu regimul Legii nr. 361/2022, iar norma nu ridică probleme de retroactivitate în sensul art. 15 alin. (2).",
+      "euLawNote": "Legea nr. 361/2022 transpune Directiva (UE) 2019/1937 privind protecția avertizorilor de integritate, iar litera F din Anexa nr. 2 corespunde domeniului protecției radiologice și securității nucleare din directivă. Actualizarea trimiterii interne menține coerența transpunerii; nu sunt incidente Directiva (UE) 2015/1535 (TRIS) sau Directiva (UE) 2018/958.",
       "affectedGroups": [
         "Justiție & Drepturi Civile",
         "Angajați & HR"
       ],
       "keyFindings": [
-        "Nicio persoană nu pierde drepturi, bani sau locuri de muncă: Articolul unic operează doar o corelare tehnică la lit. F, pct. 21 din Anexa nr. 2 a Legii nr. 361/2022, înlocuind HG nr. 729/2018 (abrogată) cu HG nr. 828/2024.",
-        "Fără impact bugetar, concurențial sau birocratic: proiectul nu adaugă atribuții noi pentru CNCAN și nu schimbă procedurile de raportare ori protecția angajaților care semnalează nereguli în domeniul radiologic și nuclear.",
-        "Eroare materială de redactare în Articolul unic: titlul literei F este scris greșit „Protectția radiologică și securitatea nucleară”, scăpare care ar trebui corectată în comisiile parlamentare."
+        "Articolul unic elimină o trimitere moartă din legea avertizorilor în interes public, indicând corect HG nr. 828/2024 ca act de organizare al CNCAN, fără a restrânge drepturi și fără a impune obligații sau costuri noi pentru angajați, instituții ori companii.",
+        "Proiectul nu are efecte retroactive, nu modifică regimul contravențional sau penal și nu creează bariere pe piață ori sarcini administrative pentru IMM-uri.",
+        "În corpul articolului unic s-a strecurat eroarea de redactare „Protectția radiologică și securitatea nucleară”, care trebuie corectată în „Protecția” înainte de adoptare."
       ],
       "senatForm": {
-        "articleRef": "Articol unic (Anexa nr. 2, lit. F, pct. 21)",
-        "proposalContent": "Susțin adoptarea proiectului, cu corectarea erorii materiale din Articolul unic, astfel încât denumirea literei F să fie redată corect: „Protecția radiologică și securitatea nucleară” (în loc de „Protectția”). Opțional, luați în calcul o trimitere la actul de organizare în vigoare, pentru a evita noi modificări legislative.",
-        "argumentation": "Actualizarea trimiterii de la HG nr. 729/2018 (abrogată) la HG nr. 828/2024 este necesară pentru claritatea și previzibilitatea Legii nr. 361/2022 (art. 1 alin. (5) din Constituție) și corelarea cu Directiva (UE) 2019/1937. Corectarea greșelii de tehnoredactare („Protectția”) asigură acuratețea tehnicii legislative.",
-        "otherComments": "Proiectul nu are impact bugetar, nu impune obligații noi cetățenilor sau firmelor și nu afectează concurența. O revizuire periodică a întregii Anexe nr. 2 la Legea nr. 361/2022 ar fi utilă pentru a actualiza simultan și alte eventuale hotărâri de Guvern abrogate între timp."
+        "articleRef": "Articol unic",
+        "proposalContent": "Corectarea erorii de redactare din articolul unic, prin înlocuirea grafiei „Protectția” cu „Protecția” în denumirea literei F din anexa nr. 2, și verificarea actualității tuturor celorlalte trimiteri din aceeași anexă în dezbaterile din comisii.",
+        "argumentation": "Actualizarea trimiterii la HG nr. 828/2024 este necesară pentru claritatea legii (art. 1 alin. 5 din Constituție), însă eroarea „Protectția” trebuie corectată înainte de adoptare. O verificare unitară a întregii Anexe nr. 2 ar evita adoptarea repetată de legi punctuale la fiecare abrogare de hotărâre de Guvern.",
+        "otherComments": "Proiectul nu impune obligații noi, taxe sau costuri bugetare și sprijină aplicarea Directivei (UE) 2019/1937 în domeniul nuclear. Recomandăm eliminarea erorii de tastare și evaluarea unei revizuiri complete a Anexei nr. 2 la Legea nr. 361/2022."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -72,31 +84,31 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 15012,
+      "durationMs": 18303,
       "sourceEndMarker": "SF-404C5F2F",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Legea avertizorilor: se înlocuiește trimiterea la o hotărâre abrogată despre CNCAN",
-      "verdictShort": "Nimeni nu pierde niciun drept, ban sau loc de muncă: proiectul corectează o singură trimitere dintr-o anexă. Este o actualizare tehnică utilă, fără capcane în text.",
-      "initiatorClaim": "Inițiatorul spune că anexa nr. 2 la Legea nr. 361/2022 trimite la HG nr. 729/2018, abrogată prin HG nr. 828/2024, și că cititorul trebuie îndrumat direct către actul aplicabil organizării CNCAN.",
-      "realityCheck": "Articolul unic face exact ce anunță: la litera F, punctul 21 din anexa nr. 2, trece HG nr. 828/2024 ca act privind organizarea și funcționarea CNCAN. Nu schimbă cine poate fi avertizor, cum se face o raportare, ce protecție există sau ce sancțiuni se aplică. Limita soluției este că trimiterea rămâne legată de un număr de hotărâre și se poate învechi din nou la următoarea reorganizare a CNCAN.",
-      "blindSpotsCaught": "Trimiterea este la un act anume, cu număr și an, fără o formulă de tipul „sau actul normativ care o înlocuiește”. La o nouă reorganizare a CNCAN prin hotărâre de Guvern, ar fi nevoie iarăși de o lege pentru a corecta anexa. În plus, titlul literei F apare în proiect cu o greșeală de scriere: „Protectția” în loc de „Protecția”.",
-      "constitutionalityNote": "Nu se observă probleme de constituționalitate. Corectarea trimiterii la un act abrogat sprijină claritatea și previzibilitatea legii, cerute de art. 1 alin. (5) din Constituție. Textul nu are efect retroactiv în sensul art. 15 alin. (2) și nu restrânge drepturi.",
-      "euLawNote": "Legea nr. 361/2022 transpune Directiva (UE) 2019/1937 privind protecția persoanelor care raportează încălcări ale dreptului Uniunii, care include în domeniul său protecția radiologică și securitatea nucleară. Modificarea actualizează doar o trimitere la un act național și nu reduce protecția cerută de directivă.",
+      "plainTitle": "Legea avertizorilor: o trimitere la o hotărâre abrogată este adusă la zi",
+      "verdictShort": "Nimeni nu pierde și nu câștigă drepturi: proiectul înlocuiește, într-o anexă, o hotărâre de Guvern abrogată cu cea care i-a luat locul. Este o corectură tehnică utilă, cu efect practic mic.",
+      "initiatorClaim": "Inițiatorul spune că anexa nr. 2 la Legea nr. 361/2022 trimite la HG nr. 729/2018, abrogată prin HG nr. 828/2024. Vrea ca cititorul să găsească direct actul aplicabil organizării Comisiei Naționale pentru Controlul Activităților Nucleare (CNCAN).",
+      "realityCheck": "Textul face exact ce anunță: schimbă un singur punct (litera F, punctul 21) din anexa nr. 2. Nu modifică procedura de raportare, protecția împotriva represaliilor sau sancțiunile și nu creează costuri ori obligații noi. Limita este că trimiterea rămâne legată de un anumit act: dacă hotărârea va fi din nou înlocuită, anexa va trebui corectată iar prin lege.",
+      "blindSpotsCaught": "În partea introductivă a articolului unic, denumirea literei F apare ca „Protectția radiologică”, o greșeală de scriere care trebuie îndreptată sau, dacă provine din textul oficial, tratată ca atare. Noul punct 21 nu conține nici formula „cu modificările și completările ulterioare”, utilă dacă HG nr. 828/2024 a fost sau va fi modificată.",
+      "constitutionalityNote": "Nu se observă probleme de constituționalitate. Actualizarea trimiterii sprijină claritatea și previzibilitatea legii, cerute de art. 1 alin. (5) din Constituție. Proiectul nu restrânge drepturi și nu conține reguli retroactive.",
+      "euLawNote": "Legea nr. 361/2022 transpune Directiva (UE) 2019/1937 privind protecția avertizorilor, care include protecția împotriva radiațiilor și securitatea nucleară printre domeniile acoperite. Proiectul nu schimbă acest domeniu și nu reduce protecția cerută de directivă; doar actualizează un act național din listă.",
       "affectedGroups": [
         "Angajați & HR",
         "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Articolul unic nu ia nimănui drepturi și nu adaugă obligații: angajații care raportează nereguli în domeniul nuclear au o trimitere actualizată la hotărârea privind organizarea CNCAN.",
-        "Singura modificare este la anexa nr. 2, litera F, punctul 21, unde este trecută HG nr. 828/2024; conform expunerii de motive, aceasta a abrogat HG nr. 729/2018 prin art. 20.",
-        "Proiectul nu conține derogări, dispoziții tranzitorii, abrogări ale altor legi, taxe sau sancțiuni și nu prevede aplicarea la situații din trecut."
+        "Articolul unic nu ia și nu adaugă drepturi avertizorilor, inclusiv celor care semnalează nereguli în domeniul nuclear: schimbă doar actul indicat la litera F, punctul 21 din anexa nr. 2.",
+        "Potrivit expunerii de motive, HG nr. 729/2018 a fost abrogată expres prin art. 20 din HG nr. 828/2024, publicată în Monitorul Oficial nr. 686 din 16 iulie 2024. Anexa a rămas deci cu o trimitere depășită.",
+        "Proiectul corectează un singur punct. Expunerea de motive nu spune dacă au fost verificate și celelalte acte din anexă, deși o revizuire completă ar evita mai multe legi succesive pentru corecturi similare."
       ],
       "senatForm": {
         "articleRef": "Articol unic (anexa nr. 2, lit. F, pct. 21)",
-        "proposalContent": "Susțin adoptarea. Propun completarea pct. 21 astfel: „21. Hotărârea Guvernului nr. 828/2024 privind organizarea și funcționarea Comisiei Naționale pentru Controlul Activităților Nucleare, cu modificările și completările ulterioare, sau actul normativ care o înlocuiește;”.",
-        "argumentation": "Trimiterea la un act abrogat afectează claritatea legii, cerută de art. 1 alin. (5) din Constituție. Actualizarea este utilă, dar o trimitere fixă se poate învechi la următoarea reorganizare a CNCAN. Formula propusă ar evita o nouă lege doar pentru schimbarea unui număr de hotărâre.",
-        "otherComments": "Recomand corectarea greșelii de scriere „Protectția radiologică” în „Protecția radiologică” și verificarea celorlalte acte din anexa nr. 2, pentru a actualiza printr-o singură lege toate trimiterile la acte abrogate. Proiectul nu creează obligații noi pentru cetățeni sau firme."
+        "proposalContent": "Susțin modificarea, cu două ajustări: corectarea cuvântului „Protectția” din partea introductivă și completarea pct. 21 astfel: „Hotărârea Guvernului nr. 828/2024 privind organizarea și funcționarea Comisiei Naționale pentru Controlul Activităților Nucleare, cu modificările și completările ulterioare;”.",
+        "argumentation": "Trimiterea la un act abrogat îngreunează folosirea anexei. Înlocuirea ei sprijină claritatea legii, cerută de art. 1 alin. (5) din Constituție. Formula „cu modificările și completările ulterioare” arată că este avută în vedere forma actualizată a hotărârii, nu doar cea publicată inițial.",
+        "otherComments": "Recomand verificarea tuturor actelor enumerate în anexa nr. 2 și corectarea, în același proiect, a oricăror alte trimiteri la acte abrogate sau înlocuite. Astfel s-ar evita legi separate pentru fiecare punct. Proiectul nu modifică drepturile avertizorilor și nu creează obligații noi."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -104,42 +116,56 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 46219,
+      "durationMs": 38031,
       "sourceEndMarker": "SF-404C5F2F",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Actualizarea trimiterii la regulile de organizare ale autorității nucleare",
-      "verdictShort": "Proiect tehnic și util: actualizează o trimitere legislativă, fără să introducă taxe, sancțiuni sau pierderi de drepturi. Nu rezultă efecte negative directe asupra cetățenilor ori firmelor.",
-      "initiatorClaim": "Inițiatorul urmărește înlocuirea trimiterii la HG nr. 729/2018, prezentată ca abrogată, cu trimiterea la HG nr. 828/2024, care reglementează organizarea și funcționarea CNCAN.",
-      "realityCheck": "Articolul unic înlocuiește integral punctul 21 de la litera F a anexei nr. 2, indicând HG nr. 828/2024. Nu modifică organizarea CNCAN, procedurile de raportare sau condițiile de protecție a avertizorilor. Nu conține derogări, dispoziții retroactive ori obligații bugetare noi.",
-      "blindSpotsCaught": "Menționarea HG nr. 828/2024 în anexă nu echivalează cu modificarea conținutului acesteia. Formula „Protectția” din identificarea literei F conține o eroare de redactare, ușor de corectat, fără un risc constituțional serios.",
-      "constitutionalityNote": "Actualizarea trimiterii susține claritatea și previzibilitatea cerute de art. 1 alin. (5) din Constituție. Nu rezultă retroactivitate contrară art. 15 alin. (2). Art. 23 alin. (12), privind legalitatea pedepsei, nu este incident: proiectul nu instituie infracțiuni sau pedepse.",
-      "euLawNote": "Directiva (UE) 2019/1937 constituie cadrul european relevant pentru protecția avertizorilor și include protecția radiologică și securitatea nucleară. Actualizarea trimiterii este compatibilă cu acest cadru, fără ca directiva să impună expres această referință. Proiectul nu reglementează accesul la o profesie și nu introduce reguli tehnice pentru produse sau servicii digitale; nu rezultă obligații de evaluare potrivit Directivei (UE) 2018/958 ori de notificare TRIS potrivit Directivei (UE) 2015/1535.",
+      "plainTitle": "Actualizarea unei trimiteri legale privind autoritatea de control nuclear",
+      "verdictShort": "Proiect tehnic, cu risc minim: înlocuiește trimiterea la o hotărâre abrogată cu actul care a înlocuit-o. Nu introduce taxe, sancțiuni sau restrângeri de drepturi.",
+      "initiatorClaim": "Inițiatorul urmărește să elimine din Legea privind protecția avertizorilor trimiterea depășită la actul de organizare a Comisiei Naționale pentru Controlul Activităților Nucleare.",
+      "realityCheck": "Articolul unic înlocuiește, în anexa nr. 2, lit. F, pct. 21, referirea la HG nr. 729/2018 cu HG nr. 828/2024. Nu modifică procedurile de raportare, condițiile protecției avertizorilor sau atribuțiile Comisiei. Nu conține derogări, abrogări suplimentare ori reguli pentru situații anterioare intrării în vigoare.",
+      "blindSpotsCaught": "Hotărârea introdusă în anexă reglementează organizarea și funcționarea CNCAN; simpla actualizare a trimiterii nu rescrie regimul protecției avertizorilor. Formula introductivă conține și eroarea materială „Protectția”, care trebuie corectată în „Protecția”.",
+      "constitutionalityNote": "Actualizarea sprijină claritatea și previzibilitatea legii, potrivit art. 1 alin. (5) din Constituție. Nu rezultă restrângeri de drepturi sau efecte retroactive contrare art. 15 alin. (2). Art. 23 alin. (12), privind legalitatea pedepselor, nu este incident: proiectul nu instituie pedepse.",
+      "euLawNote": "Directiva (UE) 2019/1937 privind protecția persoanelor care raportează încălcări ale dreptului Uniunii este relevantă pentru cadrul Legii nr. 361/2022, inclusiv în domeniul securității nucleare. Actualizarea nu schimbă garanțiile de protecție. Nu introduce reglementări profesionale sau reguli tehnice care să atragă Directivele (UE) 2018/958 ori 2015/1535.",
       "affectedGroups": [
         "Angajați & HR",
         "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Pentru persoanele care semnalează încălcări în domeniul nuclear, articolul unic facilitează identificarea actului privind organizarea CNCAN; nu introduce restrângeri ale protecției sau sancțiuni noi.",
-        "Intervenția privește exclusiv o trimitere din anexă: nu schimbă atribuțiile autorității și nu instituie formalități, costuri sau avantaje concurențiale pentru întreprinderi.",
-        "Textul nu aplică reguli noi unor fapte anterioare și nu conține dispoziții finale care să retragă drepturi, mandate sau locuri de muncă."
+        "Avertizorii și persoanele care gestionează raportările pot identifica mai ușor actul actual de organizare a autorității nucleare; proiectul nu le retrage drepturi și nu le impune obligații noi.",
+        "Articolul unic actualizează exclusiv pct. 21 din anexa nr. 2: HG nr. 828/2024 înlocuiește referirea la HG nr. 729/2018, abrogată.",
+        "Nu apar avantaje selective pentru operatori economici, bariere concurențiale, costuri administrative pentru IMM-uri sau cheltuieli bugetare noi impuse prin proiect."
       ],
       "senatForm": {
-        "articleRef": "Articol unic – anexa nr. 2, lit. F, pct. 21",
-        "proposalContent": "Se susține actualizarea punctului 21 cu trimiterea la HG nr. 828/2024. Se recomandă corectarea erorii materiale „Protectția” în „Protecția” în denumirea literei F citată în articolul unic.",
-        "argumentation": "Înlocuirea trimiterii la actul abrogat facilitează identificarea cadrului privind organizarea CNCAN și contribuie la claritatea legislației. Textul nu introduce obligații, sancțiuni sau costuri administrative noi pentru cetățeni și întreprinderi.",
-        "otherComments": "Intervenția este punctuală și nu conține derogări sau dispoziții retroactive. Nu rezultă restricții asupra concurenței ori necesitatea notificării TRIS. Corectarea erorii de redactare este o ajustare tehnică minoră."
+        "articleRef": "Articol unic – anexa nr. 2 lit. F pct. 21",
+        "proposalContent": "Se susține înlocuirea trimiterii la HG nr. 729/2018 cu HG nr. 828/2024. În formula introductivă, denumirea literei F se va reda corect: „Protecția radiologică și securitatea nucleară”.",
+        "argumentation": "Actualizarea elimină o trimitere la un act abrogat și facilitează identificarea cadrului actual de organizare a CNCAN. Intervenția îmbunătățește claritatea legii fără să introducă taxe, sancțiuni sau obligații administrative noi.",
+        "otherComments": "Proiectul nu modifică procedurile de raportare ori protecția împotriva represaliilor și nu conține derogări sau dispoziții retroactive. Nu rezultă efecte restrictive asupra concurenței ori sarcini bugetare noi."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
-  "check": {
-    "analysis": "2026-12-23T11:12:54.150Z",
-    "checkedAt": "2026-12-23T14:05:06.822Z",
-    "model": "claude",
-    "modelId": "claude-opus-5-5",
-    "corrected": [],
-    "disagreements": []
-  }
+  "history": [
+    {
+      "riskScore": 1,
+      "riskLevel": "green",
+      "analyzedAt": "2026-12-23T11:12:54.150Z",
+      "method": "whole-text-v1",
+      "textChars": 924,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 1,
+        "claude": 1,
+        "codex": 1
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:05:38.102Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

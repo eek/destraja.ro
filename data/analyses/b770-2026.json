@@ -1,7 +1,7 @@
 {
   "billId": "B770/2026",
   "slug": "b770-2026",
-  "updatedAt": "2026-12-23T11:33:06.088Z",
+  "updatedAt": "2026-12-23T19:11:31.124Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -14,61 +14,71 @@
   "promptVersion": "ad7409a5",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/b770-2026.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 403 pentru https://legislatie.just.ro/Public/DetaliiDocument/171282 (titlu: „Just a moment...”, 5460 caractere, început: „Just a moment... Enable JavaScript and cookies to continue”)"
+    "textHash": "f0ee1232f13f6126",
+    "fetchedAt": "2026-12-23T18:59:20.708Z",
+    "acts": 2,
+    "actsFound": 2,
+    "actsRepealed": 0,
+    "articlesFound": 2,
+    "articlesShown": 2,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 15994,
+    "truncated": false,
+    "included": true,
+    "key": "068f2fa40f18ce9b"
   },
   "consensus": {
     "riskScore": 4,
     "riskLevel": "yellow",
-    "plainTitle": "Firmele care lucrează pentru stat plătesc TVA abia când statul le achită factura",
-    "summaryTlDr": "Firmele neplătite la timp de stat nu ar mai avansa TVA din banii lor, ceea ce este o corecție utilă. Pentru facturile vechi însă, cele neplătite de primării pot compensa TVA doar cu taxele locale datorate primăriei care nu plătește, iar costul bugetar al legii nu este cifrat.",
-    "initiatorClaim": "Inițiatorii spun că firmele plătesc TVA din resurse proprii pentru facturi pe care statul le achită după luni sau ani. Vor ca taxa să fie datorată la încasare, iar pentru facturile vechi neîncasate să existe un mecanism de compensare.",
-    "realityCheck": "Furnizorii statului câștigă lichiditate: TVA se amână până la încasare, fără să fie redusă sau iertată. Beneficiul depinde însă de un document emis sau acceptat de instituția care datorează banii, iar dacă firma cedează factura sau o dă la factoring, TVA pentru partea neîncasată devine exigibilă imediat. Entitățile publice cu drept de deducere, inclusiv companiile de stat, deduc TVA pentru aceste achiziții abia după ce plătesc furnizorul.",
+    "plainTitle": "Firmele plătesc TVA pentru lucrările la stat abia când statul le achită factura",
+    "summaryTlDr": "Firmele care lucrează pentru stat, primării și companii publice nu ar mai plăti din buzunar TVA pentru facturi neîncasate. Măsura e utilă, dar unele facturi rămân pe dinafară, iar firma pierde avantajul dacă beneficiarul public nu confirmă în scris lucrarea.",
+    "initiatorClaim": "Inițiatorii spun că firmele ajung să crediteze statul de două ori: așteaptă luni sau ani plata facturii și achită între timp TVA din banii proprii. Vor ca taxa să fie datorată la încasare, iar pentru facturile vechi TVA deja declarată să poată fi compensată cu alte obligații fiscale.",
+    "realityCheck": "Proiectul mută plata TVA la data încasării, indiferent de cifra de afaceri a furnizorului, dar numai dacă există un document emis sau acceptat de beneficiar și factura face trimitere la el. Subcontractanții care facturează unui antreprenor privat nu intră în noul regim, iar firmele care cedează factura sau o dau la factoring datorează TVA imediat pentru partea neîncasată. Companiile de stat cu drept de deducere vor deduce TVA abia după ce plătesc furnizorul.",
     "affectedGroups": [
       "IMM & Antreprenori",
-      "Contabili & Fiscalitate",
-      "Toți cetățenii"
+      "Contabili & Fiscalitate"
     ],
     "senatForm": {
-      "articleRef": "Art. II, art. 167^1 alin. (1) și (2)",
-      "proposalContent": "La art. 167^1 alin. (1), propun ca TVA aferentă facturilor neîncasate să poată fi compensată cu obligațiile firmei la bugetul de stat și când debitorul este o primărie sau o entitate controlată de aceasta, cu recuperarea sumei de la debitor. La alin. (2), propun un termen-limită clar pentru depunerea cererilor.",
-      "argumentation": "TVA se declară la bugetul de stat, dar firmele neplătite de primării ar putea compensa doar cu taxe locale, adesea mult mai mici. Două firme aflate în aceeași situație ar fi tratate diferit numai după cine le datorează banii. Expunerea de motive numește măsura „limitată în timp”, însă textul nu prevede niciun termen.",
-      "otherComments": "Susțin plata TVA la încasare. Propun ca documentul de la art. 282^1 alin. (3) să se considere acceptat dacă beneficiarul nu răspunde motivat în 15 zile, iar lista publică să includă și societățile de la lit. e) și f). Cer fișa financiară înainte de vot, deoarece expunerea recunoaște un efect bugetar în primul an."
+      "articleRef": "Art. I pct. 1, Art. II și Art. III",
+      "proposalContent": "Art. III: regimul să acopere și facturile emise după intrarea în vigoare pentru lucrări executate înainte. Art. 167^1 alin. (1): să nu se ceară facturilor vechi trimiterea la documentul de recepție. Art. 282^1 alin. (3): dacă beneficiarul nu răspunde în 15 zile, recepția să se considere acceptată.",
+      "argumentation": "Lucrările executate înainte de lege și facturate după nu intră nici la TVA la încasare, nici la compensare. Facturile vechi nu aveau de ce să menționeze recepția, deci pot fi respinse. Un beneficiar public care întârzie semnarea recepției îl scoate pe furnizor din regim și îl obligă să plătească TVA din banii lui.",
+      "otherComments": "Expunerea spune că inițiativa nu are implicații asupra bugetului de stat, dar admite amânarea încasărilor în primul an. Este necesară fișa financiară. Compensarea ar trebui să aibă un termen-limită, iar art. 282^1 alin. (9) să excludă și dobânzile când furnizorul a încadrat greșit beneficiarul cu bună-credință."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 110333,
+      "durationMs": 99747,
       "sourceEndMarker": "SF-F0EE1232",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "TVA la încasare pentru facturile către stat și firme de stat, cu capcane practice",
-      "verdictShort": "Proiectul îi ajută pe antreprenorii și constructorii care lucrează cu statul, scutindu-i de plata TVA din propriul buzunar pentru facturile neîncasate. Totuși, compensarea pentru facturile vechi îi lasă fără soluție pe furnizorii primăriilor unde nu au taxe locale, iar extinderea la firmele de stat fără un registru public și lipsa fișei financiare creează riscuri juridice și contabile serioase.",
-      "initiatorClaim": "Inițiatorii vor să elimine situația în care firmele, mai ales IMM-urile din construcții, finanțează statul plătind TVA din bani proprii pentru facturi neachitate de entitățile publice. Ei susțin că amânarea exigibilității TVA până la încasare și compensarea arieratelor vechi nu reduc veniturile bugetare și nu au implicații asupra bugetului de stat.",
-      "realityCheck": "În practică, firmele care au lucrări neplătite de la o primărie din altă localitate nu își pot compensa TVA veche pe art. 167^1, pentru că legea limitează compensarea la taxele datorate acelei primării, nu la bugetul de stat unde a fost plătită TVA. În plus, firmele care folosesc factoringul ca să supraviețuiască întârzierilor statului datorează TVA imediat la cesiunea creanței, iar contabilii trebuie să identifice fără registru public toate companiile și filialele indirecte ale statului. Deși amânarea colectării produce un gol real de încasări în primul an, proiectul nu include evaluarea impactului bugetar cerută de Constituție.",
-      "blindSpotsCaught": "În art. 282^1 alin. (2), ultima literă este tipărită eronat „t)” în loc de „f)”, deși art. 167^1 face trimitere la „lit. e) și f)”. Mai grav, două goluri procedurale blochează aplicarea art. 167^1: (1) instituțiile finanțate preponderent din FNUASS (spitale publice) sau venituri proprii riscă să nu se încadreze nici la lit. a), nici la lit. b); (2) alin. (2) trimite cererea la „organul fiscal competent” fără a clarifica mecanismul între ANAF (care administrează TVA) și direcțiile de taxe locale (care administrează bugetele UAT).",
-      "constitutionalityNote": "Risc major de neconstituționalitate pe art. 138 alin. (5) din Constituție: proiectul amână încasarea TVA pe achizițiile publice și generează un minus real de lichiditate bugetară în primul an, fără fișă financiară și fără indicarea sursei de finanțare, negând chiar impactul bugetar. Pe art. 1 alin. (5) (claritatea și previzibilitatea legii), lipsa registrului public pentru societățile de la art. 282^1 alin. (2) lit. e)–f), suprapunerea bugetului de stat cu bugetul local în art. 167^1 și ambiguitatea organului fiscal competent vulnerabilizează norma. Transformarea datoriilor comerciale anterioare ale societăților de stat în creanțe fiscale executabile pe baza unei declarații unilaterale (art. 167^1 alin. (2) și (4)) ridică și probleme pe art. 15 alin. (2), art. 21 și art. 120 din Constituție.",
-      "euLawNote": "Se aplică Directiva 2006/112/CE (Directiva TVA). Art. 66 primul paragraf lit. (b) permite amânarea exigibilității TVA până la încasare pentru anumite operațiuni, iar amânarea corelativă a deducerii la beneficiar (art. 297 alin. (2^1)) respectă art. 167 din directivă și jurisprudența CJUE (cauza C-9/20), la fel și mențiunea pe factură (art. 226 pct. 7a). Totuși, extinderea obligatorie a regimului și la societăți comerciale concurențiale cu capital majoritar de stat sau UAT și la filialele lor indirecte depășește noțiunea de organism public (art. 13 din Directiva 2006/112/CE și Directiva 2011/7/UE) și riscă să afecteze principiul neutralității fiscale și concurența loială față de operatorii privați din aceeași piață.",
+      "plainTitle": "TVA la încasare pentru contractele cu statul, dar cu blocaje la facturile vechi",
+      "verdictShort": "Firmele care lucrează cu statul, primăriile și companiile de stat nu vor mai plăti TVA din buzunar înainte să încaseze facturile noi, dar compensarea TVA-ului din facturile vechi neplătite de primării devine aproape inutilă pentru firmele din alte localități. În plus, proiectul transformă retroactiv datorii comerciale ale firmelor de stat în creanțe fiscale executorii pe baza unei simple declarații a furnizorului și riscă să pice la CCR din lipsa fișei financiare.",
+      "initiatorClaim": "Inițiatorii vor să oprească dubla creditare a statului de către firmele — în special IMM-urile din construcții — obligate să plătească TVA din resurse proprii pentru facturi neachitate cu lunile de instituțiile și companiile publice. Complementar, propun compensarea TVA-ului din facturile vechi neîncasate cu taxele proprii ale firmelor, prezentând măsura ca neutră bugetar.",
+      "realityCheck": "Mecanismul principal (art. 282^1 Cod fiscal) rezolvă o problemă reală pentru contractele viitoare, însă Ministerul Finanțelor publică doar lista autorităților și regiilor (lit. a–d), omițând societățile controlate direct sau indirect de stat/UAT (lit. e–f) și lăsând furnizorii expuși la sancțiuni dacă beneficiarul nu își declară statutul. Pentru facturile vechi (art. 167^1 Cod procedură fiscală), compensarea cu primăriile se face doar în limita taxelor locale datorate acelui UAT (adesea zero pentru contractorii din afara localității), iar tăcerea de 15 zile a entității publice permite stingerea datoriilor fiscale ale furnizorului pe declarație pe propria răspundere și executarea silită fiscală automată a beneficiarului. Totodată, cesiunea sau factoringul declanșează imediat plata TVA, iar impactul de lichiditate asupra bugetului în primul an nu are fișă financiară.",
+      "blindSpotsCaught": "Există o gaură de tranziție între Art. III și Art. 167^1 alin. (1): livrările și prestările al căror fapt generator intervine înainte de intrarea în vigoare a legii, dar care sunt facturate ulterior (în termenul legal de până pe 15 ale lunii următoare), nu intră nici sub art. 282^1 (care cere fapt generator ulterior), nici sub compensarea din art. 167^1 (care cere factură emisă anterior). În plus, art. 167^1 alin. (1) omite entitățile publice finanțate din venituri proprii, bugete speciale sau societățile cu acționariat mixt stat–UAT, iar la art. 282^1 alin. (2) litera finală este redactată greșit «t)» în loc de «f)».",
+      "constitutionalityNote": "Riscuri semnificative pe trei paliere: (1) art. 138 alin. (5) din Constituție, prin lipsa fișei financiare și a indicării sursei de acoperire pentru diminuarea încasărilor cash din primul an, contrazisă chiar în expunerea de motive; (2) art. 15 alin. (2) (neretroactivitatea) și art. 44 (dreptul de proprietate), deoarece art. 167^1 alin. (2)–(4) convertește datorii comerciale anterioare ale unor societăți de drept privat cu capital public în creanțe fiscale executorii pe baza declarației unilaterale a furnizorului, fără control judecătoresc; (3) art. 1 alin. (5) (claritatea și previzibilitatea legii), din cauza omisiunii societăților de la lit. e)–f) din lista MF și a necorelării Art. III cu art. 167^1.",
+      "euLawNote": "Amânarea exigibilității TVA la încasare (art. 282^1) și amânarea corelativă a dreptului de deducere al beneficiarului public (art. 297 alin. (2^1)) sunt compatibile în principiu cu art. 66 primul paragraf lit. (b) și art. 167 din Directiva 2006/112/CE (Directiva TVA), fără a necesita derogare pe art. 395. Totuși, aplicarea regimului obligatoriu asupra societăților comerciale de drept privat controlate de stat/UAT atinge principiul neutralității fiscale, iar preluarea de către bugetul de stat a datoriilor comerciale ale unor companii de stat aflate în dificultate financiară (art. 167^1 alin. (4)) poate ridica probleme de ajutor de stat (art. 107 TFUE) dacă sumele devin nerecuperabile.",
       "affectedGroups": [
         "IMM & Antreprenori",
-        "Contabili & Fiscalitate",
-        "Toți cetățenii"
+        "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Firmele cu facturi vechi neîncasate de la primării nu pot folosi efectiv compensarea: art. 167^1 alin. (1) lit. b) permite compensarea doar cu obligații față de bugetul local al acelei primării (unde un constructor din alt județ nu datorează taxe), deși TVA a fost virată la bugetul de stat; în plus, trimiterea la condițiile art. 282^1 alin. (3) descalifică facturile vechi care nu menționau formal documentul de recepție.",
-        "Antreprenorii care recurg la factoring pentru lichidități pierd protecția (art. 282^1 alin. (6) face TVA imediat exigibilă la data cesiunii creanței), iar condiția cumulativă de la art. 282^1 alin. (3) exclude facturile fără recepție semnată anterior — tocmai blocajul cel mai frecvent în relația cu instituțiile publice.",
-        "Firmele și contabilii trebuie să aplice obligatoriu regimul și pentru societățile comerciale cu capital majoritar de stat/UAT și filialele lor indirecte (art. 282^1 alin. (2) lit. e) și t) [f)]), dar lista lunară a Ministerului Finanțelor (alin. (9)) acoperă doar lit. a)–d), generând incertitudine și sarcină administrativă (dublu regim de TVA, adaptări D300, D394 și RO e-Factura).",
-        "Pe art. 167^1 alin. (2) și (4), dacă o entitate publică sau o firmă de stat nu confirmă soldul în 15 zile, simpla declarație pe propria răspundere a furnizorului transformă datoria comercială în creanță fiscală executabilă sau reținută automat de Trezorerie, fără control judecătoresc; iar când debitorul este un UAT, textul creează cercul vicios ca UAT să datoreze suma propriului buget local.",
-        "Expunerea de motive se contrazice frontal: admite o amânare unică a încasărilor din TVA în primul an de aplicare, dar la final afirmă că proiectul nu are implicații asupra bugetului de stat și solicită procedura de urgență fără fișa financiară a Guvernului."
+        "Firmele cu facturi vechi neîncasate de la primării (UAT) sau companii locale nu își pot compensa TVA-ul cu datoriile la ANAF (art. 167^1 alin. (1) lit. b) Cod procedură fiscală): compensarea operează doar cu obligațiile datorate bugetului local al acelui UAT, ceea ce o face inaplicabilă constructorilor și furnizorilor fără sedii sau bunuri impozabile în acea localitate.",
+        "Instituțiile publice și societățile cu capital majoritar de stat sau local (inclusiv cele cu acționari minoritari privați) pot suferi rețineri automate din creditele bugetare sau executări silite fiscale pentru datorii comerciale anterioare legii, fără hotărâre judecătorească, dacă nu răspund în 15 zile și furnizorul depune o declarație pe propria răspundere (art. 167^1 alin. (2)–(4)).",
+        "Furnizorii societăților controlate direct ori indirect de stat sau UAT (art. 282^1 alin. (2) lit. e) și lit. «t)», corect f)) nu beneficiază de lista publicată lunar de Ministerul Finanțelor, care acoperă exclusiv lit. a)–d) (alin. (9)); în lipsa unei mențiuni în contract, firmele nu sunt protejate de sancțiuni la încadrarea greșită a beneficiarului.",
+        "Firmele care apelează la factoring sau cesiune de creanțe pentru a supraviețui întârzierilor statului pierd amânarea și datorează TVA imediat la data cesiunii (art. 282^1 alin. (6)), iar facturile emise fără un proces-verbal sau document de recepție acceptat de beneficiar sunt excluse din noul regim (alin. (3)).",
+        "Expunerea de motive afirmă simultan că în primul an bugetul are un impact de încasări egal cu stocul de TVA aferent facturilor neplătite și că proiectul «nu are implicații asupra bugetului de stat», fără fișă financiară și sursă de acoperire, vulnerabilizând legea în fața CCR (art. 138 alin. (5) din Constituție)."
       ],
       "senatForm": {
-        "articleRef": "Art. I (art. 282^1) și Art. II (art. 167^1)",
-        "proposalContent": "1. Art. 282^1: limitarea la autorități/instituții publice (sau includerea lit. e)-f) în lista MF) și corectarea lit. t) în f). 2. Art. 167^1: compensarea TVA din facturi vechi cu bugetul de stat și pentru datorii UAT/spitale, fără cerința trimiterii la recepție pe facturi anterioare legii și fără executare pe declarație unilaterală.",
-        "argumentation": "Firmele din alte județe nu au taxe locale la primăria datoare, deci art. 167^1 alin. (1) lit. b) e inaplicabil, iar facturile vechi nu conțineau trimiterea la recepție. Lipsa listei MF pentru firmele de stat creează incertitudine și probleme de neutralitate TVA UE, iar executarea pe declarație unilaterală contravine art. 1(5) și art. 21 din Constituție.",
-        "otherComments": "Solicităm obținerea fișei financiare de la Ministerul Finanțelor conform art. 138 alin. (5) din Constituție și renunțarea la procedura de urgență, întrucât amânarea încasării TVA are impact real asupra bugetului în primul an, contrar finalului expunerii de motive. De clarificat și factoringul cu regres la art. 282^1 alin. (6)."
+        "articleRef": "Art. I (art. 282^1), Art. II (art. 167^1)",
+        "proposalContent": "1. Art. 282^1 alin. (9): includeți în lista MF și entitățile de la lit. e)-f) (corectând „t)” în „f)”). 2. Art. 167^1 alin. (1): permiteți compensarea TVA neîncasat de la UAT și cu taxe la bugetul de stat, cu regularizare bugetară. 3. Art. 167^1 alin. (2)-(4): eliminați executarea fiscală fără confirmare sau titlu executoriu.",
+        "argumentation": "Fără lista completă, furnizorii nu pot verifica participațiile indirecte de stat și riscă sancțiuni. Firmele din alte localități nu au taxe locale la UAT-ul debitor, blocând compensarea. Transformarea retroactivă a datoriilor comerciale în creanțe fiscale pe declarație unilaterală încalcă art. 15 alin. (2) și art. 44 din Constituție.",
+        "otherComments": "Solicitați Guvernului fișa financiară și sursa de acoperire pentru impactul cash din primul an, conform art. 138 alin. (5) din Constituție, pentru a evita neconstituționalitatea. Corelați art. III cu art. 167^1 pentru livrările anterioare facturate după intrarea în vigoare și clarificați regimul entităților cu finanțare mixtă sau venituri proprii."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -76,33 +86,33 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 37970,
+      "durationMs": 46733,
       "sourceEndMarker": "SF-F0EE1232",
       "riskScore": 3,
       "riskLevel": "green",
-      "plainTitle": "Firmele care lucrează pentru stat plătesc TVA abia când statul le achită factura",
-      "verdictShort": "Firmele neplătite la timp de stat nu ar mai avansa TVA din banii lor, ceea ce este o corecție utilă. Pentru facturile vechi însă, cele neplătite de primării pot compensa TVA doar cu taxe locale, iar costul bugetar al legii nu este cifrat.",
-      "initiatorClaim": "Inițiatorii spun că firmele plătesc TVA din resurse proprii pentru facturi pe care statul le achită după luni sau ani. Vor ca taxa să fie datorată la încasare, iar pentru facturile vechi neîncasate să existe un mecanism de compensare.",
-      "realityCheck": "Furnizorii statului câștigă lichiditate: TVA se amână până la încasare, fără să fie redusă sau iertată. Beneficiul depinde însă de un document emis sau acceptat de instituția care datorează banii, iar dacă firma cedează factura sau o dă la factoring, TVA pentru partea neîncasată devine exigibilă imediat. Entitățile publice cu drept de deducere, inclusiv companiile de stat, deduc TVA pentru aceste achiziții abia după ce plătesc furnizorul.",
-      "blindSpotsCaught": "Expunerea de motive se contrazice: admite o amânare a încasărilor din TVA în primul an, apoi afirmă că inițiativa „nu are implicații asupra bugetului de stat”. Tot ea numește compensarea „limitată în timp”, dar art. 167^1 nu fixează un termen-limită pentru cereri. În plus, lista publică a Ministerului Finanțelor acoperă doar entitățile de la lit. a)–d), nu și societățile controlate de stat sau de primării, pentru care furnizorul depinde de mențiunea beneficiarului.",
-      "constitutionalityNote": "Noul regim TVA nu pare retroactiv: art. III îl aplică numai operațiunilor al căror fapt generator intervine de la intrarea în vigoare. Compensarea privește însă facturi emise anterior: avantajează firmele, dar creează pentru entitățile publice debitoare o obligație nouă față de buget, cu termen de 30 de zile, aspect de clarificat față de art. 15 alin. (2). Există un risc procedural pe art. 111 alin. (1) și art. 138 alin. (5), deoarece efectul bugetar este recunoscut, dar necifrat, iar datele de la Guvern urmează abia să fie cerute. Pe claritate (art. 1 alin. (5)), nu rezultă ce buget se folosește pentru regiile autonome nefinanțate de la buget sau pentru societățile controlate împreună de mai multe primării.",
-      "euLawNote": "Se aplică Directiva 2006/112/CE privind TVA. Art. 66 lit. (b) permite ca, pentru anumite operațiuni sau categorii de persoane impozabile, taxa să devină exigibilă cel târziu la încasarea prețului, deci soluția are un temei european plauzibil. Art. 167 leagă dreptul de deducere de exigibilitatea taxei, ceea ce susține amânarea deducerii la beneficiar, iar art. 226 pct. 7a cere mențiunea „TVA la încasare” pe factură, preluată prin trimiterea de la art. 282^1 alin. (8).",
+      "plainTitle": "Firmele plătesc TVA pentru lucrările la stat abia când statul le achită factura",
+      "verdictShort": "Firmele care lucrează pentru stat, primării și companii publice nu ar mai plăti din buzunar TVA pentru facturi neîncasate. Măsura e utilă, dar unele facturi rămân pe dinafară, iar firma pierde avantajul dacă beneficiarul public nu confirmă în scris lucrarea.",
+      "initiatorClaim": "Inițiatorii spun că firmele ajung să crediteze statul de două ori: așteaptă luni sau ani plata facturii și achită între timp TVA din banii proprii. Vor ca taxa să fie datorată la încasare, iar pentru facturile vechi TVA deja declarată să poată fi compensată cu alte obligații fiscale.",
+      "realityCheck": "Proiectul mută plata TVA la data încasării, indiferent de cifra de afaceri a furnizorului, dar numai dacă există un document emis sau acceptat de beneficiar și factura face trimitere la el. Subcontractanții care facturează unui antreprenor privat nu intră în noul regim, iar firmele care cedează factura sau o dau la factoring datorează TVA imediat pentru partea neîncasată. Companiile de stat cu drept de deducere vor deduce TVA abia după ce plătesc furnizorul.",
+      "blindSpotsCaught": "Art. 167^1 cere facturilor vechi să îndeplinească și condiția nouă de a face trimitere la documentul de recepție. O factură emisă corect după regulile de atunci poate fi astfel exclusă de la compensare doar pentru că nu conține o mențiune pe care nu o cerea nimeni în acest scop. În plus, lista publică a Ministerului Finanțelor acoperă doar lit. a)-d), nu și companiile controlate de stat sau de primării, iar protecția pentru încadrarea greșită vorbește despre sancțiuni, fără să lămurească situația dobânzilor.",
+      "constitutionalityNote": "Amânarea TVA se aplică numai operațiunilor viitoare, deci nu ridică o problemă evidentă de retroactivitate. Compensarea privește însă facturi emise înainte de lege și transformă datoria contractuală neachitată a entității publice în datorie la buget; efectul se produce după intrarea în vigoare, dar trebuie delimitat clar față de art. 15 alin. (2). Golul dintre art. III și art. 167^1 și lipsa unui termen-limită pentru cererile de compensare slăbesc previzibilitatea cerută de art. 1 alin. (5). Pentru că sunt afectate încasările bugetare, este relevantă și informarea Guvernului prevăzută de art. 111 alin. (1).",
+      "euLawNote": "Art. 66 lit. (b) din Directiva 2006/112/CE permite ca, pentru anumite operațiuni sau categorii de persoane impozabile, TVA să devină exigibilă cel târziu la încasarea prețului, deci mecanismul are temei european. Amânarea deducerii la beneficiar este coerentă cu art. 167, potrivit căruia dreptul de deducere ia naștere când taxa devine exigibilă. De clarificat este art. 282^1 alin. (7): excluderea contractelor publice din calculul eligibilității pentru TVA la încasare trebuie corelată cu plafonul cifrei de afaceri din art. 167a.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Firmele cu facturi vechi neplătite de primării sunt dezavantajate: potrivit art. 167^1 alin. (1) lit. b), compensează doar cu obligații față de bugetul local, deși TVA a fost declarată la bugetul de stat. Dacă au taxe locale mici, recuperează puțin.",
-        "Furnizorii statului, inclusiv cei din construcții, nu mai plătesc TVA înainte de a fi plătiți (art. 282^1 alin. (1)). Regula se aplică indiferent dacă firma folosește sau nu sistemul TVA la încasare, deci ajută și firmele aflate peste plafonul acestuia.",
-        "Firma poate pierde amânarea dacă instituția nu emite sau nu acceptă documentul care atestă executarea ori dacă factura este emisă înaintea acestuia (art. 282^1 alin. (3)). Textul nu prevede un termen de răspuns și nici acceptare tacită.",
-        "Firmele care cedează creanța sau folosesc factoringul datorează TVA pentru partea neîncasată la data cesiunii (art. 282^1 alin. (6)), chiar dacă obțin pe creanță mai puțin decât valoarea ei.",
-        "Entitatea publică rău-platnică trebuie să vireze suma compensată în 30 de zile de la comunicarea deciziei. La instituțiile finanțate din buget, Trezoreria o reține din creditele bugetare, iar în celelalte cazuri devine creanță fiscală (art. 167^1 alin. (4))."
+        "Firmele cu facturi neplătite de entități publice păstrează banii de TVA până la încasare, fără plafon de cifră de afaceri (art. 282^1 alin. (1) și (7)). Sistemul actual de TVA la încasare este opțional și plafonat.",
+        "Furnizorul căruia beneficiarul public nu îi semnează sau nu îi acceptă recepția nu intră în regim și datorează TVA după regulile generale, chiar dacă nu a fost plătit (art. 282^1 alin. (3)). Textul nu prevede un termen de răspuns sau o acceptare tacită.",
+        "Lucrările finalizate înainte de intrarea în vigoare, dar facturate după, rămân neacoperite: art. III cere ca faptul generator să fie ulterior, iar compensarea din art. 167^1 cere ca factura să fie emisă anterior.",
+        "Pentru facturile vechi, firma poate compensa TVA aferentă părții neîncasate la 30 de zile de la scadență. Datoria entității publice față de firmă se stinge în limita sumei compensate și devine datorie la buget, de virat în 30 de zile (art. 167^1 alin. (1) și (4)).",
+        "Firmele care își cedează facturile sau folosesc factoringul datorează TVA la data cesiunii pentru partea neîncasată (art. 282^1 alin. (6)). Avantajul dispare astfel tocmai pentru cele care caută rapid lichidități."
       ],
       "senatForm": {
-        "articleRef": "Art. II, art. 167^1 alin. (1) și (2)",
-        "proposalContent": "La art. 167^1 alin. (1), propun ca TVA aferentă facturilor neîncasate să poată fi compensată cu obligațiile firmei la bugetul de stat și când debitorul este o primărie sau o entitate controlată de aceasta, cu recuperarea sumei de la debitor. La alin. (2), propun un termen-limită clar pentru depunerea cererilor.",
-        "argumentation": "TVA se declară la bugetul de stat, dar firmele neplătite de primării ar putea compensa doar cu taxe locale, adesea mult mai mici. Două firme aflate în aceeași situație ar fi tratate diferit numai după cine le datorează banii. Expunerea de motive numește măsura „limitată în timp”, însă textul nu prevede niciun termen.",
-        "otherComments": "Susțin plata TVA la încasare. Propun ca documentul de la art. 282^1 alin. (3) să se considere acceptat dacă beneficiarul nu răspunde motivat în 15 zile, iar lista publică să includă și societățile de la lit. e) și f). Cer fișa financiară înainte de vot, deoarece expunerea recunoaște un efect bugetar în primul an."
+        "articleRef": "Art. I pct. 1, Art. II și Art. III",
+        "proposalContent": "Art. III: regimul să acopere și facturile emise după intrarea în vigoare pentru lucrări executate înainte. Art. 167^1 alin. (1): să nu se ceară facturilor vechi trimiterea la documentul de recepție. Art. 282^1 alin. (3): dacă beneficiarul nu răspunde în 15 zile, recepția să se considere acceptată.",
+        "argumentation": "Lucrările executate înainte de lege și facturate după nu intră nici la TVA la încasare, nici la compensare. Facturile vechi nu aveau de ce să menționeze recepția, deci pot fi respinse. Un beneficiar public care întârzie semnarea recepției îl scoate pe furnizor din regim și îl obligă să plătească TVA din banii lui.",
+        "otherComments": "Expunerea spune că inițiativa nu are implicații asupra bugetului de stat, dar admite amânarea încasărilor în primul an. Este necesară fișa financiară. Compensarea ar trebui să aibă un termen-limită, iar art. 282^1 alin. (9) să excludă și dobânzile când furnizorul a încadrat greșit beneficiarul cu bună-credință."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -110,58 +120,59 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 170209,
+      "durationMs": 103809,
       "sourceEndMarker": "SF-F0EE1232",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "TVA la încasare pentru facturile către stat, cu excepții și riscuri de corectat",
-      "verdictShort": "Firmele care livrează statului ar putea păstra banii pentru TVA până la încasarea facturilor eligibile, o protecție utilă pentru lichiditate. Proiectul are însă probleme privind factoringul, deducerea TVA și accesul la sistemul general de TVA la încasare.",
-      "initiatorClaim": "Inițiatorii vor ca furnizorii să nu mai finanțeze TVA din banii proprii atunci când entitățile publice întârzie plata. Pentru facturile vechi, propun compensarea TVA declarate cu obligațiile fiscale ale furnizorului.",
-      "realityCheck": "Regimul nou este obligatoriu pentru operațiunile eligibile și include societățile controlate majoritar de stat sau de autoritățile locale, nu doar instituțiile bugetare. Facturile emise înaintea datei documentului de recepție sau confirmare nu beneficiază de protecție, iar cesiunea declanșează exigibilitatea fără condiția încasării efective de la cesionar. Pentru facturile anterioare, TVA deja exigibilă nu se recalculează: există un mecanism separat de compensare, condiționat de existența obligațiilor către bugetul indicat de lege.",
-      "blindSpotsCaught": "Compensarea este prezentată drept limitată în timp, dar art. II nu stabilește un termen final pentru cereri, ci doar categoria facturilor anterioare. Excluderea expresă a facturilor contestate privește compensarea, nu întregul regim nou. În plus, art. II trimite la lit. f), în timp ce ultima categorie din definiția entităților publice este etichetată lit. t); necorelarea afectează identificarea beneficiarilor eligibili.",
-      "constitutionalityNote": "Principalele riscuri țin de previzibilitatea obligațiilor fiscale, potrivit art. 1 alin. (5): eligibilitatea, deducerea după cesiune, bugetul competent și protecția furnizorului trebuie clarificate. Diferențierea după clientul public poate avea o justificare obiectivă, dar trebuie fundamentată în raport cu egalitatea și justa așezare a sarcinilor fiscale. Art. II acoperă facturi și contracte vechi, însă compensarea solicitată după intrarea în vigoare produce efecte pentru viitor; aceasta nu constituie automat retroactivitate interzisă de art. 15 alin. (2). Pentru modificările bugetare trebuie respectată solicitarea informațiilor Guvernului prevăzută de art. 111 alin. (1). Art. 23 alin. (12) nu este incident direct, proiectul neinstituind pedepse.",
-      "euLawNote": "Directiva 2006/112/CE este direct relevantă. Art. 66 lit. (b) permite exigibilitatea la încasare pentru anumite operațiuni sau categorii, astfel că lipsa unui plafon în regimul special nu impune, singură, o derogare potrivit art. 395. Art. 167 cere corelarea nașterii dreptului de deducere cu exigibilitatea; condiția plății necesită clarificare când taxa devine exigibilă prin cesiune sau stingere fără numerar. Separat, art. 167a stabilește plafoane pentru schema opțională care amână deducerea propriilor achiziții: excluderea veniturilor publice din eligibilitatea sistemului general poate permite depășirea lor. Tratamentul diferit al furnizorilor după categoria clientului afectează condițiile de concurență, fără a demonstra automat existența unui ajutor de stat. Directivele 2018/958 și 2015/1535 nu sunt incidente prin simplul obiect fiscal sau prin adaptarea RO e-Factura.",
+      "plainTitle": "TVA pentru facturile către stat: plată la încasare și compensarea unor facturi vechi",
+      "verdictShort": "Furnizorii entităților publice ar putea păstra banii necesari salariilor și activității, plătind TVA când încasează factura. Soluția este utilă, dar condițiile pentru facturile vechi, tratamentul cesiunilor și impactul bugetar necesită corecturi înainte de adoptare.",
+      "initiatorClaim": "Inițiatorii vor să elimine obligația firmelor de a finanța TVA pentru facturi pe care statul întârzie să le plătească. Pentru facturile vechi propun compensarea TVA cu obligațiile fiscale ale furnizorului, urmată de recuperarea banilor de la beneficiarul public.",
+      "realityCheck": "Pentru operațiunile eligibile, proiectul amână exigibilitatea TVA până la încasare, fără plafonul sistemului obișnuit TVA la încasare; cesiunea sau factoringul declanșează însă exigibilitatea chiar dacă furnizorul nu primește atunci bani. Furnizorii cu facturi vechi pot compensa numai componenta TVA aferentă soldului eligibil, iar creanța lor comercială scade cu suma compensată: nu primesc simultan această sumă și dreptul de a o încasa din nou de la beneficiar. Afirmația că inițiativa nu are implicații bugetare contrazice amânarea veniturilor și obligațiile administrative instituite chiar de proiect.",
+      "blindSpotsCaught": "Art. 282^1 alin. (7) exclude operațiunile publice din determinarea eligibilității pentru sistemul TVA la încasare existent, ceea ce poate extinde indirect accesul la acel sistem și pentru operațiunile private ale furnizorului. Separat, lista oficială acoperă numai beneficiarii de la lit. a)-d), iar protecția pentru încadrarea greșită exclude sancționarea, fără să precizeze expres tratamentul diferențelor de TVA și al accesoriilor.",
+      "constitutionalityNote": "Obiectivul are o justificare rezonabilă și nu rezultă o discriminare neconstituțională doar din tratamentul distinct al creanțelor asupra sectorului public. Art. 1 alin. (5) impune însă clarificarea cesiunilor, a facturilor istorice și a efectelor încadrării greșite. Mecanismul privește expres facturi anterioare, dar stingerile se produc de la cererea depusă după intrarea în vigoare; această aplicare asupra unor raporturi existente nu dovedește, singură, retroactivitate interzisă de art. 15 alin. (2). Pentru modificarea veniturilor bugetare trebuie respectată obligația solicitării informării Guvernului potrivit art. 111 alin. (1); promisiunea din expunere nu dovedește îndeplinirea procedurii. Art. 138 alin. (5) privește cheltuielile și nu trebuie invocat automat pentru orice amânare de venituri. Nu sunt introduse pedepse care să atragă analiza art. 23 alin. (12).",
+      "euLawNote": "Directiva 2006/112/CE este direct relevantă: art. 66 lit. (b) permite exigibilitatea la încasare pentru anumite operațiuni sau categorii de persoane, iar art. 167 leagă nașterea dreptului de deducere de exigibilitate. Amânarea deducerii după exigibilitatea declanșată prin cesiune necesită verificarea compatibilității și o corelare expresă. Excluderea veniturilor din operațiuni publice din eligibilitatea sistemului existent trebuie confruntată cu regulile privind cifra de afaceri din art. 167a și 288; plafonul acelui sistem nu se transferă automat noului regim de exigibilitate. Diferența de tratament poate influența concurența, dar nu dovedește automat existența unui ajutor de stat. Directiva privind profesiile reglementate și procedura TRIS nu sunt incidente doar pentru că se modifică raportări fiscale electronice.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Furnizorii cu lucrări, bunuri sau servicii confirmate pot evita prefinanțarea TVA, indiferent de dimensiunea firmei. Totuși, condiția ca factura să fie emisă la data documentului justificativ sau ulterior exclude facturile emise mai devreme, inclusiv din mecanismul pentru facturi vechi: art. I, art. 282^1 alin. (3), și art. II.",
-        "Firmele care cesionează facturi sau folosesc factoringul datorează TVA la transferul creanței, chiar dacă cesionarul plătește ulterior sau numai un avans. Deducerea beneficiarului este însă legată de plata către furnizor; lipsesc corelări explicite pentru cesiune, compensare și dare în plată: art. 282^1 alin. (5)–(6) și art. 297 alin. (2^1).",
-        "Art. 282^1 alin. (7) exclude operațiunile publice din calculul eligibilității pentru sistemul general TVA la încasare. Astfel, o firmă cu venituri totale mari ar putea deveni eligibilă pentru acest sistem și pentru vânzările către clienți privați. Efectul depășește simpla protejare a facturilor către stat și necesită verificarea plafonului european aplicabil.",
-        "Pentru facturile vechi, furnizorul poate cere compensarea după 30 de zile de la scadență, dar numai cu obligații către bugetul determinat de art. II. Cine nu datorează suficiente taxe acelui buget nu primește automat bani sau compensare cu alte bugete. Finanțarea ori controlul public mixt nu au reguli suficiente de repartizare.",
-        "Lista oficială acoperă numai categoriile de la art. 282^1 alin. (2) lit. a)–d), fără societățile controlate public. Furnizorul diligent este protejat de sancționare pentru clasificarea greșită, dar textul nu clarifică expres tratamentul TVA suplimentare și al accesoriilor: alin. (9).",
-        "Afirmația finală din expunere că nu există implicații asupra bugetului contrazice amânarea încasărilor și necesitatea estimărilor anunțate chiar acolo. Recuperarea sumelor compensate de la debitorul public nu garantează neutralitatea fluxurilor de numerar. Art. V acordă însă un interval util de pregătire, de peste șase luni."
+        "Furnizorii înregistrați în scopuri de TVA care livrează către entități publice eligibile nu mai avansează, în principiu, TVA din banii proprii înainte de încasare. Regimul este obligatoriu pentru operațiunile care îndeplinesc condițiile, inclusiv pentru furnizorii mari; avansurile și celelalte operațiuni expres exceptate rămân în afara lui — art. I, art. 282^1.",
+        "Firmele cu facturi vechi fără trimitere la documentul de recepție sau cu facturi emise înaintea acestuia pot pierde accesul la noua compensare. Art. II importă integral condițiile documentare ale art. 282^1 alin. (3), deși acestea nu erau obligatorii pentru întocmirea tuturor facturilor istorice.",
+        "Firmele care cesionează facturi sau folosesc factoringul trebuie să suporte TVA aferentă întregii părți neîncasate la data transferului creanței, chiar dacă finanțarea vine ulterior. Pentru beneficiarul cu drept de deducere, noul art. 297 alin. (2^1) continuă să ceară plata către furnizor; corelarea exigibilității cu deducerea și plata către cesionar trebuie clarificată.",
+        "Compensarea facturilor vechi stinge datoria fiscală a furnizorului și, în aceeași limită, datoria comercială a beneficiarului public. Beneficiarul devine dator bugetului; pentru instituțiile bugetare, suma este reținută din creditele deschise. Mecanismul poate afecta numerarul și resursele disponibile ale instituției, chiar dacă urmărește recuperarea integrală — art. II, alin. (3)-(4).",
+        "Compensarea obișnuită permite deja, în anumite condiții, folosirea unor creanțe contractuale stabilite prin titluri executorii — art. 167 alin. (1) în vigoare. Noutatea proiectului este mecanismul special pentru componenta TVA, inclusiv fără un asemenea titlu, nu introducerea primei posibilități de compensare a creanțelor contractuale.",
+        "Aplicarea principală începe după cel puțin șase luni de la publicare, iar pregătirea normelor începe anterior. TVA devenită exigibilă înainte de intrare nu este recalculată doar pentru trecerea la noul regim; compensarea are un mecanism separat. Pentru facturile istorice eligibile nu este prevăzut un termen special final de depunere, deși expunerea descrie măsura ca limitată în timp."
       ],
       "senatForm": {
-        "articleRef": "Art. I pct. 1–2; art. II",
-        "proposalContent": "Reformulați excluderea operațiunilor publice din calculul eligibilității sistemului general TVA la încasare. Corelați deducerea cu exigibilitatea la cesiune și stingerea fără numerar. Clarificați bugetul competent pentru finanțare sau control mixt și corectați trimiterea la lit. f).",
-        "argumentation": "Art. 282^1 alin. (7) poate permite accesul unor firme cu cifra totală de afaceri peste plafonul european. Alin. (5)–(6) și art. 297 alin. (2^1) pot decala deducerea față de exigibilitate. Sunt necesare reguli clare, compatibile cu art. 167 și 167a din Directiva 2006/112/CE.",
-        "otherComments": "Cuantificați efectul bugetar și solicitați informațiile Guvernului potrivit art. 111 alin. (1) din Constituție. Precizați protecția furnizorului diligent privind TVA suplimentară și accesoriile, precum și tratamentul plăților intervenite între cererea și decizia de compensare."
+        "articleRef": "Art. I: art. 282^1 (6) și art. 297 (2^1)",
+        "proposalContent": "Corelați exigibilitatea și deducerea TVA în cazul cesiunii sau factoringului. Precizați tratamentul transferului fără încasare imediată, al plăților parțiale și al plății către cesionar, astfel încât transferul creanței să nu creeze obligații ori blocaje de deducere necorelate.",
+        "argumentation": "Cesiunea face exigibilă TVA aferentă părții neîncasate, chiar fără finanțare imediată, în timp ce deducerea beneficiarului rămâne legată de plata către furnizor. Diferența necesită corelare cu art. 167 din Directiva 2006/112/CE și reguli previzibile, potrivit art. 1 alin. (5) din Constituție.",
+        "otherComments": "Pentru facturile vechi, permiteți probarea recepției și fără trimiterea înscrisă inițial pe factură. Prezentați impactul bugetar, regulile împotriva folosirii repetate a aceleiași sume și tratamentul diferențelor de TVA și al accesoriilor când furnizorul s-a bazat pe lista oficială ori declarația beneficiarului."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
-  "check": {
-    "analysis": "2026-12-23T11:33:06.088Z",
-    "checkedAt": "2026-12-23T12:58:19.335Z",
-    "model": "claude",
-    "modelId": "claude-opus-5-5",
-    "corrected": [
-      {
-        "field": "summaryTlDr",
-        "before": "Firmele neplătite la timp de stat nu ar mai avansa TVA din banii lor, ceea ce este o corecție utilă. Pentru facturile vechi însă, cele neplătite de primării pot compensa TVA doar cu taxe locale, iar costul bugetar al legii nu este cifrat.",
-        "proofs": [
-          {
-            "wrong": "taxe locale",
-            "why": "Compensarea nu merge cu orice taxe locale, ci numai cu obligațiile față de bugetul local al primăriei datoare, deci o firmă care nu are taxe acolo nu poate compensa.",
-            "quote": "bugetului local al unității administrativ-teritoriale, dacă entitatea publică este unitatea administrativ-teritorială respectivă",
-            "article": "art. II (art. 167^1 alin. (1) lit. b) din Legea nr. 207/2015)"
-          }
-        ]
-      }
-    ],
-    "disagreements": []
-  }
+  "history": [
+    {
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-12-23T11:33:06.088Z",
+      "method": "whole-text-v1",
+      "textChars": 9900,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 4
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:11:31.124Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

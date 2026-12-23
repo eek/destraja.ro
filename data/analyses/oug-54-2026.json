@@ -15,7 +15,7 @@
     "inForce": "2026-12-19",
     "portalId": 317336
   },
-  "updatedAt": "2026-12-23T17:18:36.424Z",
+  "updatedAt": "2026-12-23T19:24:28.099Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "ordonanta",
@@ -28,16 +28,30 @@
   "promptVersion": "634ff22e",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/oug-54-2026.json",
     "form": "ordonanta",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 429 pentru https://legislatie.just.ro/Public/DetaliiDocument/171282 (titlu: „429 Too Many Requests”, 1205 caractere, început: „429 Too Many Requests 429 Too Many Requests nginx/1.24.0 (Ubuntu)”)"
+    "textHash": "8bf456086bf81434",
+    "fetchedAt": "2026-12-23T18:59:21.887Z",
+    "acts": 26,
+    "actsFound": 26,
+    "actsRepealed": 0,
+    "articlesFound": 48,
+    "articlesShown": 23,
+    "before": "2026-12-19",
+    "articlesChanged": 0,
+    "articleCap": 1500,
+    "articlesCut": 17,
+    "chars": 39911,
+    "truncated": true,
+    "included": true,
+    "key": "452f02baeacecacb"
   },
   "consensus": {
     "riskScore": 7.7,
     "riskLevel": "red",
-    "plainTitle": "Salarii înghețate la stat, drepturi tăiate și taxe prelungite: măsurile pentru 2027",
-    "summaryTlDr": "Copiii foștilor persecutați politic și etnic și ai revoluționarilor nu primesc în 2027 banii la care au dreptul, iar bugetarii rămân cu salariile înghețate și pierd plata concediului neefectuat la plecare. Ordonanța acoperă o nevoie bugetară reală, dar pune o parte grea din cost pe oameni cu drepturi deja recunoscute.",
-    "citizenOneLiner": "Îngheață în 2027 salariile bugetarilor, oprește pentru un an banii copiilor de foști persecutați politic și de revoluționari, blochează angajările la stat și prelungește taxe.",
+    "plainTitle": "Salarii înghețate la stat în 2027, contribuție pe pensii peste 3.500 lei și în 2028",
+    "summaryTlDr": "Bugetarii au salariile înghețate în 2027 și își primesc în 5 ani banii câștigați în instanță, copiii persecutaților politic nu primesc indemnizații în 2027, iar pensionarii cu peste 3.500 lei pierd scutirea de contribuție promisă pentru 2028. Firmele rămân cu taxe care trebuiau să dispară și riscă inactivarea la 5 zile după o notificare privind e-Factura.",
+    "citizenOneLiner": "Îngheață salariile bugetarilor în 2027, eșalonează pe 5 ani banii câștigați de ei în instanță și păstrează în 2028 contribuția la sănătate pentru pensiile peste 3.500 lei.",
     "unrelated": {
       "flaggedBy": [
         "agy",
@@ -49,15 +63,15 @@
         "claude",
         "codex"
       ],
-      "mainSubject": "Măsuri fiscal-bugetare pentru 2027 și amânarea unor termene care expiră",
+      "mainSubject": "Măsuri fiscal-bugetare pentru 2027: limitarea cheltuielilor publice, venituri la buget și amânarea unor termene cu impact bugetar",
       "items": [
         {
           "key": "oug-22-2009",
-          "act": "OUG nr. 22/2009 privind înființarea Autorității Naționale pentru Administrare și Reglementare în Comunicații",
+          "act": "Ordonanța de urgență a Guvernului nr. 22/2009 privind înființarea Autorității Naționale pentru Administrare și Reglementare în Comunicații",
           "actSlug": "oug-22-2009",
           "article": "Art. 14",
-          "what": "Permite ANCOM să își plaseze excedentul anilor anteriori în depozite, titluri de stat și alte instrumente cu risc scăzut, să primească fonduri de la organisme internaționale și să organizeze programe proprii de internship.",
-          "why": "Ține de administrarea internă a autorității din comunicații. Preambulul nu explică deloc urgența acestei schimbări.",
+          "what": "ANCOM își poate plasa excedentul anilor anteriori în depozite, titluri de stat sau alte instrumente cu grad scăzut de risc, poate primi fonduri de la organisme internaționale și organizează programe proprii de internship.",
+          "why": "Privește administrarea banilor proprii și internshipul la autoritatea de comunicații, nu deficitul bugetar; preambulul nu motivează urgența.",
           "inTitle": false,
           "quote": "Disponibilitățile bănești ale ANCOM reprezentând excedentul anilor anteriori pot fi plasate, în condiții de piață, în instrumente purtătoare de dobândă la instituții de credit",
           "models": [
@@ -67,17 +81,33 @@
           ]
         },
         {
-          "key": "lege-227-2015",
-          "act": "Legea nr. 227/2015 privind Codul fiscal",
-          "actSlug": "lege-227-2015",
-          "article": "Art. 10 alin. (1) pct. 9-11",
-          "what": "Interzice loteriile publicitare pentru țigarete și oferirea lor gratuită către consumatori. Încălcarea devine contravenție și duce la confiscarea produselor sau la plata valorii lor de piață. Doar aceste puncte sunt străine de subiect, nu și restul art. 10.",
-          "why": "Este o regulă despre promovarea tutunului, nu despre nivelul accizelor sau despre deficit. Preambulul nu o pomenește.",
+          "key": "legea-invatamantului-preuniversitar-nr-198-2023",
+          "act": "Legea învățământului preuniversitar nr. 198/2023",
+          "actSlug": null,
+          "article": "Art. 26",
+          "what": "Definitivatul, concursul național pentru posturi didactice și gradele didactice II și I se organizează după regulile din vechea Lege nr. 1/2011 până în anul școlar 2029-2030 inclusiv.",
+          "why": "Privește regulile de examinare și carieră ale profesorilor, nu veniturile sau cheltuielile bugetului.",
           "inTitle": false,
-          "quote": "este interzisă acordarea cu titlu gratuit către consumatori a țigaretelor prevăzute la art. 354 alin. (2)",
+          "quote": "Examenul de definitivat, concursul național de ocupare a posturilor didactice de predare și obținerea gradelor didactice II și I se organizează în condițiile stabilite în Legea educației naționale nr. 1/2011",
           "models": [
             "claude",
-            "agy"
+            "agy",
+            "codex"
+          ]
+        },
+        {
+          "key": "oug-32-2026",
+          "act": "Ordonanța de urgență a Guvernului nr. 32/2026 privind accesul străinilor pe piața muncii din România",
+          "actSlug": "oug-32-2026",
+          "article": "Art. 67",
+          "what": "Prelungește până la 31 martie 2027 termenul de la art. 52 alin. (1) și le permite străinilor care nu și-au declarat la timp adresa să o facă până la aceeași dată. Cererile lor de ședere se soluționează până la 30 iunie 2027.",
+          "why": "Este o măsură despre șederea și munca străinilor, nu despre buget; preambulul nu o motivează.",
+          "inTitle": false,
+          "quote": "străinii care nu au îndeplinit obligația de declarare a adresei la care locuiesc efectiv pe teritoriul României în termenul prevăzut de acest alineat pot îndeplini această obligație până la data de 31 martie 2027 inclusiv",
+          "models": [
+            "claude",
+            "agy",
+            "codex"
           ]
         },
         {
@@ -85,10 +115,10 @@
           "act": "Legea nr. 30/2023 privind plata unei contribuții financiare voluntare a României pentru susținerea Muzeului Victimelor Comunismului din Washington D.C.",
           "actSlug": "lege-30-2023",
           "article": "Art. 63",
-          "what": "Extinde destinația contribuției României la susținerea activității și funcționării muzeului, pe lângă spațiul expozițional despre victimele comunismului din România. Plata se aprobă prin hotărâre a Guvernului.",
-          "why": "Este o contribuție voluntară către un muzeu din străinătate, fără legătură cu reducerea cheltuielilor și fără motivare în preambul.",
+          "what": "Contribuția României către muzeul din Washington susține activitatea și funcționarea lui, precum și un spațiu expozițional dedicat victimelor comunismului din România. Plata se aprobă prin hotărâre a Guvernului.",
+          "why": "Este o contribuție voluntară către un muzeu din străinătate, nemotivată în preambul și fără rol în reducerea deficitului.",
           "inTitle": false,
-          "quote": "Contribuția prevăzută la art. 1 este destinată pentru susținerea activității și funcționării muzeului, precum și pentru crearea și dotarea unui spațiu expozițional dedicat victimelor comunismului din România",
+          "quote": "Contribuția prevăzută la art. 1 este destinată pentru susținerea activității și funcționării muzeului, precum și pentru crearea și dotarea unui spațiu expozițional dedicat victimelor comunismului din România.",
           "models": [
             "claude",
             "agy"
@@ -96,11 +126,11 @@
         },
         {
           "key": "lege-287-2009",
-          "act": "Legea nr. 287/2009 privind Codul civil și Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
+          "act": "Legea nr. 287/2009 privind Codul civil și OUG nr. 57/2019 privind Codul administrativ",
           "actSlug": "lege-287-2009",
           "article": "Art. 65",
-          "what": "Obligă proprietarii (inclusiv privați) de gări, autogări, aerogări, stații de metrou și locații de concerte sau meciuri să cedeze gratuit spații și utilități structurilor de apărare, ordine publică și securitate națională.",
-          "why": "Instituie o sarcină permanentă de folosință gratuită asupra imobilelor pentru ordine publică și securitate, fără legătură cu bugetul pe 2027.",
+          "what": "Prin derogare de la regimul proprietății, obligă titularii de drepturi reale asupra gărilor, autogărilor, aerogărilor, stațiilor de metrou și perimetrelor de spectacole sau sport să dea gratis spații și utilități structurilor de apărare, ordine publică și securitate.",
+          "why": "Instituie o servitute gratuită de ordine publică și securitate națională asupra imobilelor publice și private, fără nicio legătură cu politica fiscal-bugetară.",
           "inTitle": false,
           "quote": "dau în folosință gratuită, temporar, structurilor/unităților din cadrul instituțiilor publice din sistemul național de apărare, ordine publică și securitate națională părți sau spații din aceste imobile și le pun la dispoziție, gratuit, utilitățile aferente acestora",
           "models": [
@@ -113,24 +143,10 @@
           "act": "Legea nr. 360/2002 privind Statutul polițistului și Legea nr. 80/1995 privind statutul cadrelor militare",
           "actSlug": "lege-360-2002",
           "article": "Art. 66",
-          "what": "Permite MAI să titularizeze pe perioadă nedeterminată, printr-un examen intern declanșat până la 30 septembrie 2027, personalul angajat fără concurs în 2022 pe fondul crizei din Ucraina.",
-          "why": "Modifică regulile de recrutare și carieră în poliție și armată pentru contracte care expiră abia peste 9 luni, fără legătură cu deficitul bugetar.",
+          "what": "Permite MAI să permanentizeze prin examen intern, declanșat până la 30 septembrie 2027 (cu prelungire de până la 90 de zile), personalul rechemat sau angajat fără concurs pe durată determinată în criza din Ucraina (OUG nr. 20/2022).",
+          "why": "Modifică regimul de recrutare și carieră al polițiștilor și militarilor pentru un termen din septembrie 2027, contrar scopului de limitare a cheltuielilor de personal.",
           "inTitle": false,
-          "quote": "organizează examen, în vederea ocupării posturilor pe perioadă nedeterminată, pentru personalul care, în perioada crizei generate de un aflux masiv de persoane din Ucraina, a fost rechemat în activitate/reîncadrat",
-          "models": [
-            "agy",
-            "codex"
-          ]
-        },
-        {
-          "key": "oug-32-2026",
-          "act": "Ordonanța de urgență a Guvernului nr. 32/2026 privind accesul străinilor pe piața muncii din România",
-          "actSlug": "oug-32-2026",
-          "article": "Art. 67",
-          "what": "Prelungește până la 31 martie 2027 termenul în care lucrătorii străini își pot declara adresa efectivă de locuire și fixează termenul de soluționare a cererilor de ședere până la 30 iunie 2027.",
-          "why": "Reglementează regimul imigrației și al dreptului de ședere în scop de muncă, domeniu complet străin de măsurile fiscal-bugetare și nemotivat în preambul.",
-          "inTitle": false,
-          "quote": "străinii care nu au îndeplinit obligația de declarare a adresei la care locuiesc efectiv pe teritoriul României în termenul prevăzut de acest alineat pot îndeplini această obligație până la data de 31 martie 2027 inclusiv",
+          "quote": "organizează examen, în vederea ocupării posturilor pe perioadă nedeterminată, pentru personalul care, în perioada crizei generate de un aflux masiv de persoane din Ucraina, a fost rechemat în activitate/reîncadrat sau a ocupat fără concurs posturi de execuție",
           "models": [
             "agy",
             "codex"
@@ -139,12 +155,25 @@
       ],
       "mentions": [
         {
+          "key": "og-83-2001",
+          "act": "Ordonanța Guvernului nr. 83/2001 privind serviciile de pașapoarte, permise de conducere și înmatriculări",
+          "actSlug": "og-83-2001",
+          "article": "Art. 24",
+          "what": "Ministerul Afacerilor Interne poate plăti din veniturile proprii ale activității de pe lângă direcția de permise și înmatriculări și sistemul informatic de evidență, precum și clădiri sau amenajări pentru direcție.",
+          "why": "Ține de dotarea și digitalizarea serviciului de permise și înmatriculări, nu de limitarea cheltuielilor publice.",
+          "inTitle": false,
+          "quote": "finanțării de obiective/proiecte de investiții realizate în scopul edificării de clădiri sau amenajări destinate desfășurării activității",
+          "models": [
+            "claude"
+          ]
+        },
+        {
           "key": "oug-97-2005",
-          "act": "OUG nr. 97/2005 privind evidența, domiciliul, reședința și actele de identitate ale cetățenilor români",
+          "act": "Ordonanța de urgență a Guvernului nr. 97/2005 privind evidența, domiciliul, reședința și actele de identitate ale cetățenilor români",
           "actSlug": "oug-97-2005",
           "article": "Art. 25",
-          "what": "Costul cărții electronice de identitate pentru persoanele care au împlinit 14 ani se poate acoperi și din proiecte cu finanțare externă nerambursabilă. Condițiile și limitele se stabilesc prin hotărâre a Guvernului.",
-          "why": "Privește actele de identitate, nu ajustarea bugetului pe 2027, iar preambulul nu o motivează.",
+          "what": "Costul cărții electronice de identitate pentru persoanele care au împlinit 14 ani se poate acoperi și din proiecte cu fonduri externe nerambursabile; condițiile și limitele se stabilesc prin hotărâre a Guvernului.",
+          "why": "Reglementează actele de identitate; preambulul nu explică legătura cu măsurile bugetare pentru 2027.",
           "inTitle": false,
           "quote": "Contravaloarea cărții electronice de identitate emise persoanelor care au împlinit vârsta de 14 ani se poate asigura inclusiv prin intermediul proiectelor cu finanțare externă nerambursabilă",
           "models": [
@@ -153,39 +182,52 @@
         },
         {
           "key": "oug-148-2024",
-          "act": "Ordonanța de urgență a Guvernului nr. 148/2024 (derogare de la Legea nr. 197/2012 privind asigurarea calității în domeniul serviciilor sociale)",
+          "act": "Ordonanța de urgență a Guvernului nr. 148/2024 (cu impact asupra Legii nr. 197/2012 privind serviciile sociale)",
           "actSlug": "oug-148-2024",
           "article": "Art. 19",
-          "what": "Prelungește până la 31 decembrie 2027 licențierea și relicențierea serviciilor sociale (1.682 de centre cu peste 60.680 de beneficiari) fără autorizație de securitate la incendiu.",
-          "why": "Modifică condițiile de siguranță la incendiu ale centrelor sociale, aspect care nu ține de politica fiscală sau construcția bugetului.",
+          "what": "Prelungește până la 31 decembrie 2027 posibilitatea licențierii și relicențierii serviciilor sociale (1.682 de unități) fără depunerea autorizației de securitate la incendiu, sub sancțiunea retragerii licenței după acest termen.",
+          "why": "Vizează standardele de securitate la incendiu și licențierea serviciilor sociale, nu limitarea cheltuielilor bugetare sau colectarea veniturilor pe anul 2027.",
           "inTitle": false,
-          "quote": "Furnizorii de servicii sociale au obligația de a continua demersurile de obținere a autorizației de securitate la incendiu pentru dosarele de licențiere sau, după caz, de relicențiere prevăzute la alin. (1)",
+          "quote": "se pot soluționa fără depunerea documentelor justificative prevăzute la art. 12 alin. (2) lit. k) din Legea nr. 197/2012",
           "models": [
             "agy"
           ]
         },
         {
-          "key": "lege-198-2023",
-          "act": "Legea nr. 198/2023 a învățământului preuniversitar",
-          "actSlug": "lege-198-2023",
-          "article": "Art. 26",
-          "what": "Menține până în anul școlar 2029-2030 inclusiv organizarea definitivatului, concursului național pentru posturile didactice și gradelor didactice II și I după Legea nr. 1/2011.",
-          "why": "Regimul examenelor și calificării didactice depășește amânarea unor cheltuieli și reglementează organizarea carierei profesionale.",
+          "key": "lege-227-2015",
+          "act": "Legea nr. 227/2015 privind Codul fiscal",
+          "actSlug": "lege-227-2015",
+          "article": "Art. 10 alin. (1) pct. 9-11",
+          "what": "Interzice loteriile publicitare pentru țigarete și distribuirea gratuită către consumatori; introduce contravenția și confiscarea produselor sau recuperarea valorii lor.",
+          "why": "Aceste interdicții reglementează promovarea comercială a țigaretelor, distinct de stabilirea și încasarea accizelor.",
           "inTitle": false,
-          "quote": "Examenul de definitivat, concursul național de ocupare a posturilor didactice de predare și obținerea gradelor didactice II și I se organizează în condițiile stabilite în Legea educației naționale nr. 1/2011,",
+          "quote": "este interzisă acordarea cu titlu gratuit către consumatori a țigaretelor prevăzute la art. 354 alin. (2).",
+          "models": [
+            "codex"
+          ]
+        },
+        {
+          "key": "og-99-2000",
+          "act": "Ordonanța Guvernului nr. 99/2000 privind comercializarea produselor și serviciilor de piață",
+          "actSlug": "og-99-2000",
+          "article": "Art. 10 alin. (1) pct. 9",
+          "what": "Derogă de la regulile generale ale promoțiilor comerciale: exclude loteriile publicitare pentru țigarete și oferirea gratuită a acestora.",
+          "why": "Derogarea privește metodele de promovare către consumatori, fără o legătură directă necesară cu disciplina bugetară.",
+          "inTitle": false,
+          "quote": "Prin derogare de la prevederile Ordonanței Guvernului nr. 99/2000, republicată, cu modificările și completările ulterioare, este interzisă organizarea de loterii publicitare",
           "models": [
             "codex"
           ]
         },
         {
           "key": "oug-57-2019",
-          "act": "OUG nr. 57/2019 privind Codul administrativ",
+          "act": "Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
           "actSlug": "oug-57-2019",
           "article": "Art. 65 alin. (1)-(2)",
-          "what": "Derogă de la art. 349 și 362 pentru atribuirea temporară gratuită a spațiilor din noduri de transport și perimetre de evenimente către structurile de apărare, ordine publică și securitate.",
-          "why": "Derogarea privește regimul folosinței imobilelor pentru activități operative; celelalte intervenții asupra Codului administrativ au însă legătură bugetară.",
+          "what": "Derogă de la art. 349 și 362 pentru atribuirea temporară și gratuită a spațiilor necesare structurilor de apărare și ordine publică.",
+          "why": "Schimbă regimul folosinței unor imobile pentru intervenții de securitate, distinct de măsurile de salarizare și încadrare bugetară.",
           "inTitle": false,
-          "quote": "Darea în folosință gratuită și punerea la dispoziție prevăzute la alin. (1) se realizează, la solicitarea structurilor/unităților din cadrul instituțiilor din sistemul național de apărare, ordine publică și securitate națională,",
+          "quote": "și le pun la dispoziție, gratuit, utilitățile aferente acestora, cu scopul exercitării, în condițiile legii, a atribuțiilor",
           "models": [
             "codex"
           ]
@@ -195,88 +237,126 @@
           "act": "Legea nr. 80/1995 privind statutul cadrelor militare",
           "actSlug": "lege-80-1995",
           "article": "Art. 66",
-          "what": "Introduce pentru personalul militar MAI vizat aceeași cale de ocupare permanentă prin examen; permite continuarea activității după 30 septembrie 2027, cu acord, pentru maximum 90 de zile.",
-          "why": "Modifică accesul la cariera militară permanentă pentru o categorie determinată, ca măsură de personal operativ.",
+          "what": "Introduce aceeași cale specială de permanentizare pentru personalul militar vizat; activitatea poate continua cel mult 90 de zile după 30 septembrie 2027 pentru finalizarea examenului.",
+          "why": "Derogarea schimbă accesul la cariera militară pentru o categorie determinată, fără o legătură necesară cu ajustarea fiscală.",
           "inTitle": false,
-          "quote": "Personalul nominalizat la alin. (1) poate participa la examenul organizat în vederea încadrării în postul pe care a fost rechemat în activitate/reîncadrat",
+          "quote": "a fost rechemat în activitate/reîncadrat sau a ocupat fără concurs posturi de execuție pe perioadă determinată",
           "models": [
             "codex"
           ]
         }
       ]
     },
-    "initiatorClaim": "Guvernul spune că trebuie să reducă deficitul excesiv, să evite retrogradarea ratingului de țară și să aibă regulile gata înainte de bugetul pe 2027. Mai invocă termenele și regimurile fiscale care expiră la 31 decembrie 2026 sau la începutul lui 2027.",
-    "realityCheck": "Ordonanța oprește pentru un an drepturile unor urmași, îngheață salariile și multe indemnizații, suspendă majoritatea angajărilor la stat și întinde pe cinci ani plata drepturilor salariale câștigate în instanță în 2027. Suma scutită de taxe la salariul minim este de 200 de lei pe lună până în iunie și de 100 de lei din iulie, iar impozitele speciale de la art. 46^1 și 46^2 și impozitul pe construcții rămân și în 2028. Tot aici, firmele care nu trimit nicio factură în e-Factura timp de trei luni pot fi declarate inactive la numai cinci zile după notificare.",
+    "initiatorClaim": "Guvernul spune că trebuie să reducă deficitul excesiv, să păstreze ratingul de țară și să evite un vid legislativ la 1 ianuarie 2027, când expiră plafonări de cheltuieli, taxe și niveluri de accize. Invocă și continuitatea serviciilor sociale, a învățământului și a finanțării companiilor de stat.",
+    "realityCheck": "Nota de plată ajunge la bugetari, la pensionarii cu peste 3.500 lei, la beneficiarii de indemnizații înghețate și la firmele ale căror taxe temporare sunt prelungite. Hotărârile judecătorești salariale devenite executorii în 2027 se plătesc 5%, 5%, 20%, 35% și 35%, iar executarea silită este suspendată. Există și măsuri de protecție: indemnizații de handicap majorate cu 4,5%, o sumă netaxată la salariul minim și continuarea finanțării serviciilor sociale.",
     "affectedGroups": [
-      "Toți cetățenii",
-      "Angajați & HR",
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
+      "Angajați & HR",
       "Proprietari & Imobiliare",
-      "Sănătate & Educație",
       "Justiție & Drepturi Civile",
-      "Șoferi & Auto",
-      "Agricultură & Mediu"
+      "Sănătate & Educație",
+      "Toți cetățenii",
+      "Agricultură & Mediu",
+      "Șoferi & Auto"
     ],
     "senatForm": {
-      "articleRef": "Art. 36 alin. (9) și art. 46 alin. (2) și (4)",
-      "proposalContent": "Art. 36 alin. (9) se elimină. Art. 46 alin. (2) și (4) se elimină, astfel încât drepturile bănești primite în calitatea de copil potrivit Legii nr. 341/2004, Decretului-lege nr. 118/1990 și O.G. nr. 105/1999 să se mențină în plată în anul 2027 la nivelul lunii decembrie 2026, potrivit alin. (1).",
-      "argumentation": "Plata concediului neefectuat la plecare este garantată de art. 7 alin. (2) din Directiva 2003/88/CE și nu poate fi refuzată doar din motive bugetare (CJUE, C-218/22). Oprirea totală a drepturilor urmașilor lovește persoane cu drepturi recunoscute prin lege, deși înghețarea sumelor ar limita creșterea cheltuielii fără să le lase fără bani.",
-      "otherComments": "La art. 12 pct. 3-4, cele trei luni fără e-Factura să se numere doar de la 1 ianuarie 2027, iar termenul după notificare să fie de 30 de zile, nu de 5. La art. 10 alin. (2), formula de actualizare a accizelor să fie clarificată, iar nivelurile finale să fie publicate în Monitorul Oficial."
+      "articleRef": "Art. 12 pct. 4 (art. 92 alin. (3^1))",
+      "proposalContent": "„(3^1) În cazul prevăzut la alin. (1) lit. h), declararea în inactivitate se face numai dacă, în 30 de zile de la comunicarea notificării, contribuabilul nu transmite facturile sau nu dovedește că nu avea această obligație. Cele 3 luni consecutive se calculează numai din luni ulterioare datei de 1 ianuarie 2027.”",
+      "argumentation": "Cinci zile sunt prea puține pentru o firmă mică cu o eroare tehnică, un contabil schimbat sau o notificare citită târziu. Inactivitatea fiscală lovește și clienții firmei. Regula se aplică din 19 decembrie 2026 și poate număra luni anterioare, ceea ce afectează previzibilitatea cerută de art. 1 alin. (5) din Constituție.",
+      "otherComments": "Propun și: la art. 46 alin. (2), păstrarea drepturilor copiilor celor persecutați politic sau etnic; la art. 65, despăgubire și durată maximă pentru proprietarii privați; la art. 69 alin. (4), clarificarea contribuției la sănătate pe pensii după 31 decembrie 2028."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 174113,
+      "durationMs": 192149,
       "sourceEndMarker": "SF-8BF45608",
       "riskScore": 8,
       "riskLevel": "red",
-      "plainTitle": "Ordonanța-trenuleț 2027: înghețări, taxe prelungite și spații luate fără plată",
-      "verdictShort": "Ordonanța lovește direct oameni și firme prin măsuri excesive: bugetarii care pleacă din sistem în 2027 pierd banii pe concediul neefectuat, copiii persecutaților politic și ai revoluționarilor își pierd integral indemnizația pe 2027, firmele pot fi declarate inactive fiscal în 5 zile pentru e-Factura, iar proprietarii privați de arene, săli de concerte sau autogări sunt obligați să cedeze gratuit spații și utilități forțelor de ordine și serviciilor. Sub pretextul reducerii deficitului, Guvernul prelungește taxe fără predictibilitate și strecoară șapte modificări fără legătură cu bugetul.",
-      "initiatorClaim": "Guvernul susține că pachetul este indispensabil pentru fundamentarea bugetului pe 2027, respectarea traiectoriei europene de reducere a deficitului excesiv (cheltuieli nete crescute cu cel mult 4,6%) și evitarea retrogradării ratingului suveran al României la categoria speculativă în evaluările din primul trimestru 2027.",
-      "realityCheck": "Pe lângă înghețările obișnuite de salarii, sporuri, angajări și indemnizații în sectorul public (cu câteva măsuri utile, precum +4,5% la indemnizațiile persoanelor cu handicap și eliminarea redepunerii anuale a actelor pentru scutiri locale), ordonanța introduce măsuri abuzive care încalcă Constituția și dreptul UE. Firmele riscă inactivarea fiscală instantanee, proprietarii privați suportă fără despăgubire spații și utilități pentru structuri de forță, salariul minim primește o scutire de taxe redusă treptat la 200 și apoi 100 lei, primăriile pierd impozitul din Declarația Unică, iar CASS pe pensii se prelungește și în 2028 sub ambalajul ridicării pragului la 3.500 lei.",
-      "blindSpotsCaught": "Art. 69 alin. (5) amână intrarea în vigoare doar pentru art. 12 pct. 1 și 2, nu și pentru pct. 3-5: astfel, inactivitatea fiscală în 5 zile pentru 3 luni fără e-Factura intră în vigoare imediat (19 decembrie 2026) fără normă tranzitorie, permițând aplicarea retroactivă asupra lunilor octombrie–decembrie 2026. În plus, art. 12 pct. 2 lasă ANAF să ascundă contribuabililor propria clasă de risc pentru „obiective de interes general” nedefinite, art. 57 îi scutește pe premier și ministrul finanțelor de răspunderea legală privind respectarea regulilor fiscale din Legea 69/2010, iar art. 23 alin. (5) permite MAI să cheltuiască bani exclusiv din bugetul de stat folosind regulile de achiziție ale Băncii Mondiale (ocolind Legea 98/2016).",
-      "constitutionalityNote": "Ordonanța prezintă vicii serioase de neconstituționalitate: Art. 65 încalcă art. 44 din Constituție (garantarea proprietății private și interdicția exproprierii fără dreaptă și prealabilă despăgubire) impunând cedarea gratuită de spații și utilități private (deductibilitatea fiscală nu este despăgubire); Art. 12 pct. 3-4 riscă aplicare retroactivă (art. 15 alin. 2) și disproporționalitate (art. 53) prin inactivarea firmelor în 5 zile; Art. 12 pct. 2 și derogarea de la art. 4 Cod fiscal (Art. 69 alin. 2) încalcă claritatea și previzibilitatea legii (art. 1 alin. 5); Art. 36 alin. (9) afectează dreptul constituțional la concediu de odihnă plătit (art. 41 alin. 2 și art. 115 alin. 6); iar numeroase norme fără urgență reală sau nemotivate în preambul (Art. 14, 63, 66 cu termen abia în septembrie 2027, 67, CASS pe 2028) încalcă art. 115 alin. (4).",
-      "euLawNote": "Art. 36 alin. (9) încalcă direct art. 7 alin. (2) din Directiva 2003/88/CE privind organizarea timpului de lucru și jurisprudența constantă a CJUE (inclusiv cauza C-218/22, Comune di Copertino), care garantează lucrătorilor și funcționarilor publici dreptul necondiționat la compensarea financiară a concediului minim anual neefectuat la încetarea raportului de muncă. Art. 23 alin. (5) intră în tensiune cu Directiva 2014/24/UE (art. 9), deoarece extinde regulile de achiziție ale BIRD asupra unor contracte finanțate integral din bugetul național după epuizarea împrumutului. Art. 13 transpune cadrul necesar pentru licitațiile EU ETS2 conform Directivei 2003/87/CE și Regulamentului delegat (UE) 2026/787.",
+      "plainTitle": "Ordonanța-trenuleț 2027: taxe prelungite, drepturi tăiate și spații cedate gratis",
+      "verdictShort": "Deși vizează încadrarea în ținta de deficit pe 2027, ordonanța lovește direct cetățeni și firme prin măsuri abuzive: confiscă banii de concediu neefectuat la plecarea de la stat, taie indemnizațiile copiilor deținuților politici, obligă proprietarii de gări și arene să cedeze gratis spații și utilități și declară firmele inactive fiscal în doar 5 zile pe e-Factura. Totodată, prelungește taxe majore peste noapte și strecoară șapte modificări fără legătură cu bugetul.",
+      "initiatorClaim": "Guvernul susține că ordonanța este urgentă pentru respectarea traiectoriei de reducere a deficitului excesiv convenite cu Consiliul UE, evitarea retrogradării ratingului suveran la începutul anului 2027 și prevenirea unui vid legislativ la accize și la aprobarea bugetelor companiilor de stat. De asemenea, invocă nevoia de continuitate a serviciilor sociale, a licitațiilor europene de emisii și a resurselor umane din MAI.",
+      "realityCheck": "În realitate, bugetarii care părăsesc sistemul în 2027 pierd integral compensarea în bani a concediului neefectuat (art. 36 alin. (9)), copiii deținuților politici, ai persecutaților etnic și ai revoluționarilor rămân fără indemnizații tot anul 2027 (art. 46 alin. (2)), iar proprietarii de gări, autogări, aerogări și spații de concerte sau sport sunt forțați să cedeze gratuit spații și utilități structurilor de forță (art. 65). Firmele care emit facturi dar nu le transmit în RO e-Factura 3 luni consecutive devin inactive fiscal la doar 5 zile de la notificare încă din 19 decembrie 2026 (art. 12), iar impozitul pe construcții, taxele suplimentare pe bănci și energie și CASS pe pensii se prelungesc prin derogare de la Codul fiscal. În paralel, Guvernul își restrânge declarația de răspundere bugetară (art. 57), permite numiri interimare pe funcții de conducere fără concurs (art. 42 alin. (8)) și strecoară prevederi punctuale precum majorarea voucherelor de vacanță la 1.000 lei și +4,5% la indemnizațiile persoanelor cu handicap.",
+      "blindSpotsCaught": "Patru capcane tehnice majore ies la iveală la lectura coroborată: (1) art. 69 alin. (5) amână intrarea în vigoare doar pentru pct. 1 și 2 din art. 12, astfel încât declararea în inactivitate fiscală în 5 zile pe e-Factura (pct. 3-5) este deja în vigoare din 19 decembrie 2026, fără a clarifica dacă cele 5 zile sunt lucrătoare sau calendaristice; (2) art. 10 pct. 6 abrogă definitiv scutirea pensionarilor de la plata CASS din 2028 (art. 220^8 alin. (4)), dar art. 69 alin. (4) limitează aplicarea noilor reguli la anul 2028, lăsând un vid legislativ privind CASS pe pensii începând cu 1 ianuarie 2029; (3) art. 65 alin. (3) acordă deductibilitate fiscală după art. 25 Cod fiscal, confirmând că obligația de a ceda gratis spații și utilități vizează și firme private; (4) art. 9 pct. 5 transformă „avizul” AMEPIP privind remunerațiile din companiile de stat într-o simplă „adresă”, slăbind forța controlului.",
+      "constitutionalityNote": "Ordonanța prezintă multiple vicii serioase de neconstituționalitate: (1) Art. 44 (dreptul de proprietate privată) — art. 65 obligă proprietari privați să cedeze gratuit folosința unor spații și utilități fără despăgubire și fără limite de durată sau întindere, iar art. 36 alin. (9) și art. 46 alin. (2) suprimă creanțe salariale și drepturi reparatorii aflate în plată; (2) Art. 41 alin. (2) — interzicerea compensării concediului neefectuat la plecarea din sistem (art. 36 alin. (9)) golește de conținut dreptul la concediu de odihnă plătit; (3) Art. 115 alin. (4) și (6) — lipsesc situația extraordinară și urgența pentru prevederi nemotivate în preambul (art. 14, 26, 63, 67) sau cu termene îndepărtate (art. 66 pentru septembrie 2027, art. 10 pct. 3-6 pentru 2028), afectând totodată drepturi fundamentale și regimul proprietății; (4) Art. 1 alin. (5) (calitatea și previzibilitatea legii) — derogările repetate de la termenul de 6 luni din art. 4 Cod fiscal, neclaritatea regimului CASS pe pensii după 2028, nedefinirea termenului de 5 zile din art. 12 și eșalonarea pe 5 ani cu doar 5% în primii doi ani (art. 61).",
+      "euLawNote": "Art. 36 alin. (9), care interzice compensarea în bani a concediului de odihnă neefectuat la încetarea raportului de muncă/serviciu în 2027, încalcă direct art. 7 alin. (2) din Directiva 2003/88/CE privind organizarea timpului de lucru și art. 31 alin. (2) din Carta Drepturilor Fundamentale a UE (jurisprudența CJUE în cauzele Kreuziger și Max-Planck), fiind direct invocabilă de bugetari împotriva statului în instanță. În rest, art. 13 asigură cadrul instituțional pentru licitarea certificatelor ETS2 (Directiva 2003/87/CE art. 30d și Regulamentul delegat (UE) 2026/787), iar art. 10 actualizează accizele în raport cu directivele UE de profil și procedura de deficit excesiv (art. 126 TFUE).",
       "affectedGroups": [
-        "Toți cetățenii",
-        "Angajați & HR",
         "IMM & Antreprenori",
         "Contabili & Fiscalitate",
+        "Angajați & HR",
         "Proprietari & Imobiliare",
-        "Sănătate & Educație",
         "Justiție & Drepturi Civile",
+        "Sănătate & Educație",
         "Agricultură & Mediu",
-        "Șoferi & Auto"
+        "Toți cetățenii"
       ],
       "keyFindings": [
-        "Bugetarii care ies la pensie, demisionează sau sunt concediați în 2027 nu mai primesc banii pe concediul de odihnă neefectuat aferent anului 2027 (Art. 36 alin. 9), încălcând frontal dreptul european al muncii.",
-        "Copiii persoanelor persecutate politic (DL 118/1990), etnic (OG 105/1999) și ai revoluționarilor (Legea 341/2004, cu excepția copiilor eroilor martiri) își pierd integral indemnizațiile lunare pe tot anul 2027 (Art. 46 alin. 2).",
-        "Proprietarii și titularii de drepturi reale (inclusiv privați) asupra gărilor, autogărilor, aerogărilor, stațiilor de metrou și locațiilor de manifestări cultural-artistice sau sportive cu acces controlat sunt obligați să pună la dispoziție gratuit spații și utilități structurilor de apărare, ordine publică și securitate națională, fără despăgubire (Art. 65).",
-        "Orice firmă care a emis facturi supuse RO e-Factura și nu a transmis nicio factură în sistem timp de 3 luni consecutive este declarată inactivă fiscal după doar 5 zile de la notificare (Art. 12 pct. 3-4), cu efect imediat de la 19 decembrie 2026 — riscând pierderea codului de TVA și blocarea activității.",
-        "Salariații plătiți cu salariul minim pierd din facilitatea fiscală: suma neimpozabilă scade la 200 lei/lună în ianuarie–iunie 2027 și la 100 lei/lună în iulie–decembrie 2027 (Art. 60), iar bugetarii care câștigă procese salariale în 2027 își primesc banii eșalonat pe 5 ani, doar 5% anual în primii doi ani (Art. 61).",
-        "Taxele temporare devin cvasipermanente fără preavizul legal de 6 luni (derogare de la art. 4 Cod fiscal): impozitul pe construcții se aplică încă doi ani până în 2029 (Art. 11), taxa pe bănci (4%/2%) și impozitul pe cifra de afaceri din petrol și gaze se prelungesc până la finalul lui 2028 (Art. 10), accizele cresc de la 1 ianuarie și 1 aprilie 2027, iar CASS pe pensii continuă și în 2028 peste pragul de 3.500 lei (Art. 69 alin. 3-4).",
-        "Primăriile pierd integral impozitul pe venit din Declarația Unică până la ieșirea din procedura de deficit excesiv (Art. 59), iar 1.682 de cămine și centre sociale cu peste 60.680 de beneficiari vulnerabili continuă să funcționeze până la 31 decembrie 2027 fără autorizație de securitate la incendiu (Art. 19)."
+        "Confiscarea concediului neefectuat la plecarea din sistemul public (art. 36 alin. (9)): angajații instituțiilor publice care demisionează, se pensionează sau sunt concediați în 2027 pierd definitiv compensarea în bani a zilelor de concediu neefectuate din 2027, încălcând frontal Directiva 2003/88/CE și dreptul constituțional la concediu plătit.",
+        "Tăierea indemnizațiilor copiilor deținuților politici, persecutaților etnic și revoluționarilor (art. 46 alin. (2)): în tot anul 2027 se suprimă drepturile bănești primite în calitate de copil potrivit DL nr. 118/1990, OG nr. 105/1999 și Legii nr. 341/2004, cu singura excepție a copiilor eroilor-martiri.",
+        "Rechiziționarea gratuită de spații și utilități, inclusiv private (art. 65): titularii de drepturi reale asupra gărilor, autogărilor, aerogărilor, stațiilor de metrou și perimetrelor de manifestări culturale sau sportive cu acces controlat sunt obligați să pună gratuit la dispoziția instituțiilor de apărare, ordine publică și securitate națională spații și utilități, fără despăgubire și fără limită de durată ori suprafață.",
+        "Declararea firmelor ca inactive fiscal în 5 zile pe e-Factura (art. 12 pct. 3-5): în vigoare imediat, din 19 decembrie 2026, firmele care emit facturi cu obligație de raportare dar nu transmit niciuna în RO e-Factura timp de 3 luni consecutive sunt declarate inactive (cu anularea codului de TVA și blocarea partenerilor comerciali) la 5 zile de la notificare.",
+        "Prelungirea taxelor pe firme și pensii și diminuarea facilității la salariul minim (art. 10, 11, 59, 60): impozitul suplimentar pe bănci (4%/2%) și cel pe petrol-gaze se prelungesc până la 31 decembrie 2028, impozitul pe construcții până în 2029, iar scutirea de CASS pe pensii din 2028 se abrogă (plafonul urcă de la 3.000 la 3.500 lei abia din 2028); suma scutită de taxe la salariul minim scade la 200 lei/lună în S1 2027 și 100 lei/lună în S2 2027, iar impozitul din declarația unică rămâne integral la bugetul central, tăind din veniturile primăriilor.",
+        "Înghețări generale, eșalonarea sentințelor pe 5 ani și numiri fără concurs (art. 34-48, 50, 57, 61, 62): salariile bugetare, sporurile, ISR și pensiile speciale rămân la nivelul din decembrie 2026, sentințele salariale executorii din 2027 se plătesc eșalonat pe 5 ani (5%/5%/20%/35%/35%) cu suspendarea de drept a executării silite, studenții au reducerea de 90% limitată la ruta domiciliu-facultate, funcțiile publice de conducere pot fi ocupate temporar fără concurs, iar angajații preluați de Exim Banca Românească de la Fondul Român de Contragarantare (care se lichidează) pierd compensațiile legale de muncă."
       ],
       "senatForm": {
-        "articleRef": "Art. 12 pct. 3-4, Art. 36 alin. (9) și Art. 65",
-        "proposalContent": "Eliminarea art. 36 alin. (9) și a art. 65. Modificarea art. 12 pct. 3-4 astfel încât inactivitatea fiscală să se aplice doar după 3 luni scurse de la intrarea în vigoare, cu termen de remediere de 30 de zile de la notificare, nu 5 zile, și fără anularea automată a codului de TVA pentru erori tehnice.",
-        "argumentation": "Art. 36 alin. (9) încalcă direct art. 7 alin. (2) din Directiva 2003/88/CE privind plata concediului neefectuat la încetarea muncii. Art. 65 încalcă art. 44 din Constituție, impunând cedarea gratuită de spații și utilități private fără despăgubire. Art. 12 pct. 3-4 riscă aplicare retroactivă și blochează firme în doar 5 zile.",
-        "otherComments": "La dezbaterea legii de aprobare, Parlamentul trebuie să elimine și amendamentele fără legătură cu bugetul (art. 14, 63, 66, 67), să reanalizeze tăierea indemnizațiilor copiilor persoanelor persecutate (art. 46 alin. 2) și să respecte termenul de predictibilitate fiscală din art. 4 Cod fiscal pentru taxele prelungite."
+        "articleRef": "Art. 36 alin. (9), Art. 65 și Art. 12 pct. 3-4",
+        "proposalContent": "Eliminarea art. 36 alin. (9), art. 46 alin. (2) și art. 65 în legea de aprobare a OUG nr. 54/2026. Modificarea art. 12 pct. 4 astfel încât termenul de remediere înainte de inactivarea fiscală pe e-Factura să fie de 30 de zile lucrătoare de la notificare, cu aplicare de la 1 iulie 2027.",
+        "argumentation": "Art. 36 alin. (9) încalcă Directiva 2003/88/CE (art. 7) și art. 41 din Constituție, garantând procese pierdute de stat. Art. 65 încalcă art. 44 din Constituție obligând proprietari privați să cedeze gratuit spații și utilități fără despăgubire. Art. 46 alin. (2) taie drepturi reparatorii în plată, iar termenul de 5 zile din art. 12 e excesiv.",
+        "otherComments": "Vă rugăm să eliminați din legea de aprobare și prevederile fără legătură cu bugetul (art. 14, 26, 63, 66, 67), să clarificați regimul CASS pentru pensii după 31 decembrie 2028 (abrogarea art. 220^8 alin. (4) Cod fiscal) și să eliminați derogarea din art. 42 alin. (8) care permite numiri temporare pe funcții de conducere fără concurs."
       },
-      "ceFace": "Taie banii pe concediul neefectuat al bugetarilor și indemnizații ale urmașilor persecutaților, îngheață venituri, prelungește taxe, inactivează firme în 5 zile și ia gratis spații private.",
+      "ceFace": "Taie plata concediilor neefectuate la plecarea de la stat și indemnizațiile copiilor deținuților politici, îngheață salarii în 2027, prelungește taxe și impune cedarea gratuită de spații.",
       "unrelatedChanges": {
-        "mainSubject": "Măsuri fiscal-bugetare pentru fundamentarea bugetului pe 2027 și reducerea deficitului bugetar",
+        "mainSubject": "Măsuri fiscal-bugetare pentru consolidarea bugetului pe anul 2027 (limitarea cheltuielilor publice și creșterea veniturilor)",
         "items": [
           {
+            "key": "oug-22-2009",
+            "act": "Ordonanța de urgență a Guvernului nr. 22/2009 privind înființarea ANCOM",
+            "actSlug": "oug-22-2009",
+            "article": "Art. 14",
+            "what": "Permite ANCOM să plaseze excedentul anilor anteriori în depozite bancare, titluri de stat sau alte instrumente cu risc scăzut, să încaseze dobânzi și fonduri internaționale și să organizeze programe proprii de internship.",
+            "why": "Reglementează plasamentele financiare și programele de internship ale unui reglementator autonom, fără legătură cu consolidarea bugetului pe 2027 și fără nicio mențiune în preambul.",
+            "inTitle": false,
+            "quote": "Disponibilitățile bănești ale ANCOM reprezentând excedentul anilor anteriori pot fi plasate, în condiții de piață, în instrumente purtătoare de dobândă la instituții de credit"
+          },
+          {
+            "key": "oug-148-2024",
+            "act": "Ordonanța de urgență a Guvernului nr. 148/2024 (cu impact asupra Legii nr. 197/2012 privind serviciile sociale)",
+            "actSlug": "oug-148-2024",
+            "article": "Art. 19",
+            "what": "Prelungește până la 31 decembrie 2027 posibilitatea licențierii și relicențierii serviciilor sociale (1.682 de unități) fără depunerea autorizației de securitate la incendiu, sub sancțiunea retragerii licenței după acest termen.",
+            "why": "Vizează standardele de securitate la incendiu și licențierea serviciilor sociale, nu limitarea cheltuielilor bugetare sau colectarea veniturilor pe anul 2027.",
+            "inTitle": false,
+            "quote": "se pot soluționa fără depunerea documentelor justificative prevăzute la art. 12 alin. (2) lit. k) din Legea nr. 197/2012"
+          },
+          {
+            "key": "legea-invatamantului-preuniversitar-nr-198-2023",
+            "act": "Legea învățământului preuniversitar nr. 198/2023",
+            "actSlug": null,
+            "article": "Art. 26",
+            "what": "Prelungește până în anul școlar 2029-2030 inclusiv organizarea examenului de definitivat, a titularizării și a gradelor didactice II și I după regulile vechii Legi a educației nr. 1/2011.",
+            "why": "Reglementează metodologia carierei didactice până în 2030, fără legătură cu măsurile fiscal-bugetare ale anului 2027 și fără nicio justificare în preambul.",
+            "inTitle": false,
+            "quote": "Examenul de definitivat, concursul național de ocupare a posturilor didactice de predare și obținerea gradelor didactice II și I se organizează în condițiile stabilite în Legea educației naționale nr. 1/2011"
+          },
+          {
+            "key": "lege-30-2023",
+            "act": "Legea nr. 30/2023 privind contribuția financiară voluntară a României pentru Muzeul Victimelor Comunismului din Washington D.C.",
+            "actSlug": "lege-30-2023",
+            "article": "Art. 63",
+            "what": "Stabilește aprobarea contribuției voluntare prin hotărâre a Guvernului, la propunerea MAE, și extinde destinația sumelor și pentru susținerea activității și funcționării curente a muzeului.",
+            "why": "Privește politica externă și finanțarea unui muzeu din SUA, fără legătură cu reducerea deficitului bugetar din 2027 și complet nemotivat în preambul.",
+            "inTitle": false,
+            "quote": "Contribuția prevăzută la art. 1 este destinată pentru susținerea activității și funcționării muzeului, precum și pentru crearea și dotarea unui spațiu expozițional dedicat victimelor comunismului din România."
+          },
+          {
             "key": "lege-287-2009",
-            "act": "Legea nr. 287/2009 privind Codul civil și Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
+            "act": "Legea nr. 287/2009 privind Codul civil și OUG nr. 57/2019 privind Codul administrativ",
             "actSlug": "lege-287-2009",
             "article": "Art. 65",
-            "what": "Obligă proprietarii (inclusiv privați) de gări, autogări, aerogări, stații de metrou și locații de concerte sau meciuri să cedeze gratuit spații și utilități structurilor de apărare, ordine publică și securitate națională.",
-            "why": "Instituie o sarcină permanentă de folosință gratuită asupra imobilelor pentru ordine publică și securitate, fără legătură cu bugetul pe 2027.",
+            "what": "Prin derogare de la regimul proprietății, obligă titularii de drepturi reale asupra gărilor, autogărilor, aerogărilor, stațiilor de metrou și perimetrelor de spectacole sau sport să dea gratis spații și utilități structurilor de apărare, ordine publică și securitate.",
+            "why": "Instituie o servitute gratuită de ordine publică și securitate națională asupra imobilelor publice și private, fără nicio legătură cu politica fiscal-bugetară.",
             "inTitle": false,
             "quote": "dau în folosință gratuită, temporar, structurilor/unităților din cadrul instituțiilor publice din sistemul național de apărare, ordine publică și securitate națională părți sau spații din aceste imobile și le pun la dispoziție, gratuit, utilitățile aferente acestora"
           },
@@ -285,60 +365,20 @@
             "act": "Legea nr. 360/2002 privind Statutul polițistului și Legea nr. 80/1995 privind statutul cadrelor militare",
             "actSlug": "lege-360-2002",
             "article": "Art. 66",
-            "what": "Permite MAI să titularizeze pe perioadă nedeterminată, printr-un examen intern declanșat până la 30 septembrie 2027, personalul angajat fără concurs în 2022 pe fondul crizei din Ucraina.",
-            "why": "Modifică regulile de recrutare și carieră în poliție și armată pentru contracte care expiră abia peste 9 luni, fără legătură cu deficitul bugetar.",
+            "what": "Permite MAI să permanentizeze prin examen intern, declanșat până la 30 septembrie 2027 (cu prelungire de până la 90 de zile), personalul rechemat sau angajat fără concurs pe durată determinată în criza din Ucraina (OUG nr. 20/2022).",
+            "why": "Modifică regimul de recrutare și carieră al polițiștilor și militarilor pentru un termen din septembrie 2027, contrar scopului de limitare a cheltuielilor de personal.",
             "inTitle": false,
-            "quote": "organizează examen, în vederea ocupării posturilor pe perioadă nedeterminată, pentru personalul care, în perioada crizei generate de un aflux masiv de persoane din Ucraina, a fost rechemat în activitate/reîncadrat"
-          },
-          {
-            "key": "oug-22-2009",
-            "act": "Ordonanța de urgență a Guvernului nr. 22/2009 privind înființarea ANCOM",
-            "actSlug": "oug-22-2009",
-            "article": "Art. 14",
-            "what": "Permite ANCOM să își plaseze excedentul în depozite sau titluri de stat cu dobândă, să primească fonduri de la organisme internaționale și să organizeze programe proprii de internship.",
-            "why": "Privește plasamentele financiare și stagiile unei autorități autofinanțate, fără impact asupra deficitului bugetar și fără nicio mențiune în preambul.",
-            "inTitle": false,
-            "quote": "ANCOM organizează programe proprii de internship cu aplicarea prevederilor Legii nr. 176/2018 privind internshipul, cu modificările și completările ulterioare."
+            "quote": "organizează examen, în vederea ocupării posturilor pe perioadă nedeterminată, pentru personalul care, în perioada crizei generate de un aflux masiv de persoane din Ucraina, a fost rechemat în activitate/reîncadrat sau a ocupat fără concurs posturi de execuție"
           },
           {
             "key": "oug-32-2026",
             "act": "Ordonanța de urgență a Guvernului nr. 32/2026 privind accesul străinilor pe piața muncii din România",
             "actSlug": "oug-32-2026",
             "article": "Art. 67",
-            "what": "Prelungește până la 31 martie 2027 termenul în care lucrătorii străini își pot declara adresa efectivă de locuire și fixează termenul de soluționare a cererilor de ședere până la 30 iunie 2027.",
-            "why": "Reglementează regimul imigrației și al dreptului de ședere în scop de muncă, domeniu complet străin de măsurile fiscal-bugetare și nemotivat în preambul.",
+            "what": "Prelungește până la 31 martie 2027 termenul pentru declararea adresei efective de locuire de către muncitorii străini și până la 30 iunie 2027 soluționarea cererilor de prelungire a dreptului de ședere în scop de muncă.",
+            "why": "Reglementează regimul șederii muncitorilor străini în România, fără nicio legătură cu consolidarea fiscal-bugetară pe 2027 și nemotivat în preambul.",
             "inTitle": false,
             "quote": "străinii care nu au îndeplinit obligația de declarare a adresei la care locuiesc efectiv pe teritoriul României în termenul prevăzut de acest alineat pot îndeplini această obligație până la data de 31 martie 2027 inclusiv"
-          },
-          {
-            "key": "lege-227-2015",
-            "act": "Legea nr. 227/2015 privind Codul fiscal (prin derogare de la Ordonanța Guvernului nr. 99/2000)",
-            "actSlug": "lege-227-2015",
-            "article": "Art. 10 alin. (1) pct. 9-11",
-            "what": "Interzice loteriile publicitare pentru promovarea țigaretelor și acordarea gratuită de țigarete către consumatori, sub sancțiunea confiscării sau plății valorii lor la prețul pieței.",
-            "why": "Este o restricție comercială și de sănătate publică privind marketingul tutunului, fără rol fiscal-bugetar și nemotivată în preambul.",
-            "inTitle": false,
-            "quote": "este interzisă acordarea cu titlu gratuit către consumatori a țigaretelor prevăzute la art. 354 alin. (2)."
-          },
-          {
-            "key": "oug-148-2024",
-            "act": "Ordonanța de urgență a Guvernului nr. 148/2024 (derogare de la Legea nr. 197/2012 privind asigurarea calității în domeniul serviciilor sociale)",
-            "actSlug": "oug-148-2024",
-            "article": "Art. 19",
-            "what": "Prelungește până la 31 decembrie 2027 licențierea și relicențierea serviciilor sociale (1.682 de centre cu peste 60.680 de beneficiari) fără autorizație de securitate la incendiu.",
-            "why": "Modifică condițiile de siguranță la incendiu ale centrelor sociale, aspect care nu ține de politica fiscală sau construcția bugetului.",
-            "inTitle": false,
-            "quote": "Furnizorii de servicii sociale au obligația de a continua demersurile de obținere a autorizației de securitate la incendiu pentru dosarele de licențiere sau, după caz, de relicențiere prevăzute la alin. (1)"
-          },
-          {
-            "key": "lege-30-2023",
-            "act": "Legea nr. 30/2023 privind plata unei contribuții financiare voluntare a României pentru susținerea Muzeului Victimelor Comunismului din Washington D.C.",
-            "actSlug": "lege-30-2023",
-            "article": "Art. 63",
-            "what": "Stabilește aprobarea prin hotărâre de Guvern a contribuției pentru muzeul din Washington D.C. și extinde destinația banilor la crearea unui spațiu expozițional dedicat României.",
-            "why": "Este o dispoziție punctuală de politică externă și memorie istorică, nemotivată în preambul și fără legătură cu limitarea cheltuielilor bugetare.",
-            "inTitle": false,
-            "quote": "Contribuția prevăzută la art. 1 este destinată pentru susținerea activității și funcționării muzeului, precum și pentru crearea și dotarea unui spațiu expozițional dedicat victimelor comunismului din România."
           }
         ]
       },
@@ -348,86 +388,106 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 69557,
+      "durationMs": 83060,
       "sourceEndMarker": "SF-8BF45608",
       "riskScore": 7,
       "riskLevel": "red",
-      "plainTitle": "Salarii înghețate la stat, drepturi tăiate și taxe prelungite: măsurile pentru 2027",
-      "verdictShort": "Copiii foștilor persecutați politic și etnic și ai revoluționarilor nu primesc în 2027 banii la care au dreptul, iar bugetarii rămân cu salariile înghețate și pierd plata concediului neefectuat la plecare. Ordonanța acoperă o nevoie bugetară reală, dar pune o parte grea din cost pe oameni cu drepturi deja recunoscute.",
-      "initiatorClaim": "Guvernul spune că trebuie să reducă deficitul excesiv, să evite retrogradarea ratingului de țară și să aibă regulile gata înainte de bugetul pe 2027. Mai invocă termenele și regimurile fiscale care expiră la 31 decembrie 2026 sau la începutul lui 2027.",
-      "realityCheck": "Ordonanța oprește pentru un an drepturile unor urmași, îngheață salariile și multe indemnizații, suspendă majoritatea angajărilor la stat și întinde pe cinci ani plata drepturilor salariale câștigate în instanță în 2027. Suma scutită de taxe la salariul minim este de 200 de lei pe lună până în iunie și de 100 de lei din iulie, iar impozitele speciale de la art. 46^1 și 46^2 și impozitul pe construcții rămân și în 2028. Tot aici, firmele care nu trimit nicio factură în e-Factura timp de trei luni pot fi declarate inactive la numai cinci zile după notificare.",
-      "blindSpotsCaught": "Pentru gaz, curent, GPL, păcură, petrol lampant și cărbune, acciza din tabel nu este neapărat cea finală: art. 10 alin. (2) cere actualizarea ei cu inflația. Formula amestecă „ultimele 12 luni” cu o comparație față de 2014-2015, iar nivelul rezultat se publică pe site-ul ministerului. În plus, regula privind inactivarea pentru e-Factura se aplică din 19 decembrie 2026, fără să spună dacă cele trei luni pot include perioada de dinainte.",
-      "constitutionalityNote": "Urgența este motivată pe larg prin termenele de la final de an, dar art. 115 alin. (4) cere o justificare pentru fiecare măsură, iar câteva schimbări nu au niciuna în preambul. Oprirea drepturilor urmașilor ridică probleme de egalitate și de protecție a drepturilor recunoscute (art. 16, 44 și 115 alin. (6)). Inactivarea pentru e-Factura poate deveni retroactivă, contrar art. 15 alin. (2), dacă fiscul numără luni de dinainte de 19 decembrie 2026. Formula accizelor este greu previzibilă (art. 1 alin. (5)), iar obligația proprietarilor de gări și spații de evenimente de a da gratuit spații și utilități, fără limită de suprafață sau durată, atinge dreptul de proprietate (art. 44). Eșalonarea hotărârilor judecătorești a mai fost acceptată de Curtea Constituțională, dar întârzie efectiv executarea lor.",
-      "euLawNote": "Directiva 2003/88/CE, art. 7 alin. (2), dă dreptul la o indemnizație pentru concediul anual minim neefectuat la încetarea raportului de muncă. În cauza C-218/22, Curtea de Justiție a UE a arătat că acest drept nu poate fi refuzat lucrătorilor din sectorul public doar pentru controlul cheltuielilor. Interdicția generală din art. 36 alin. (9) intră în conflict direct cu această regulă, cel puțin pentru cele patru săptămâni garantate de directivă, când angajatul nu a avut posibilitatea reală să își ia concediul.",
+      "plainTitle": "Salarii înghețate la stat în 2027, contribuție pe pensii peste 3.500 lei și în 2028",
+      "verdictShort": "Bugetarii au salariile înghețate în 2027 și își primesc în 5 ani banii câștigați în instanță, copiii persecutaților politic nu primesc indemnizații în 2027, iar pensionarii cu peste 3.500 lei pierd scutirea de contribuție promisă pentru 2028. Firmele rămân cu taxe care trebuiau să dispară și riscă inactivarea la 5 zile după o notificare privind e-Factura.",
+      "initiatorClaim": "Guvernul spune că trebuie să reducă deficitul excesiv, să păstreze ratingul de țară și să evite un vid legislativ la 1 ianuarie 2027, când expiră plafonări de cheltuieli, taxe și niveluri de accize. Invocă și continuitatea serviciilor sociale, a învățământului și a finanțării companiilor de stat.",
+      "realityCheck": "Nota de plată ajunge la bugetari, la pensionarii cu peste 3.500 lei, la beneficiarii de indemnizații înghețate și la firmele ale căror taxe temporare sunt prelungite. Hotărârile judecătorești salariale devenite executorii în 2027 se plătesc 5%, 5%, 20%, 35% și 35%, iar executarea silită este suspendată. Există și măsuri de protecție: indemnizații de handicap majorate cu 4,5%, o sumă netaxată la salariul minim și continuarea finanțării serviciilor sociale.",
+      "blindSpotsCaught": "Preambulul anunță un control mai strict al companiilor de stat, prin avizul ministerelor și respectarea avizului AMEPIP asupra remunerațiilor. Textul face altceva: la bugetele aprobate prin ordin, semnătura comună a celor doi miniștri devine „punct de vedere”, iar avizul AMEPIP devine „adresă” (art. 9 pct. 3 și 5). În plus, art. 57 limitează declarațiile premierului și ministrului finanțelor la corectitudinea datelor din strategie și la încadrarea bugetului în ea. Art. 69 alin. (4) leagă contribuția pe pensii doar de veniturile din 2028, deși scutirea este abrogată fără limită de timp, așa că regimul din 2029 rămâne neclar.",
+      "constitutionalityNote": "Urgența este motivată serios pentru taxele și termenele care expiră la 31 decembrie 2026, dar slab sau deloc pentru ANCOM, cartea de identitate ori muzeul din Washington (art. 115 alin. (4)). Riscuri există la folosința gratuită impusă și proprietarilor privați (art. 44 și art. 115 alin. (6)), la eșalonarea hotărârilor definitive (art. 21 și 44) și la suprimarea pe un an a unor drepturi reparatorii (art. 16). Regula e-Factura poate lua în calcul luni anterioare intrării în vigoare, ceea ce ridică probleme de previzibilitate și neretroactivitate (art. 1 alin. (5) și art. 15 alin. (2)). Prelungirea impozitelor cu câteva zile înainte de expirare, prin derogare de la art. 4 din Codul fiscal, afectează predictibilitatea fiscală. Înghețarea salariilor viitoare nu este, în sine, neconstituțională.",
+      "euLawNote": "Art. 13 pregătește încasarea banilor din licitarea certificatelor de emisii pentru clădiri și transport rutier, potrivit art. 30d din Directiva 2003/87/CE. Directiva cere ca veniturile să meargă spre scopuri climatice și sociale, însă ordonanța ține banii într-un cont până când un act cu putere de lege le stabilește destinația. La art. 62, dacă mutarea portofoliului Fondului Român de Contragarantare la Exim Banca este un transfer de activitate în sensul Directivei 2001/23/CE, preluarea angajaților doar după evaluare și în limita posturilor poate contraveni protecției lor. Accizele trebuie să respecte și nivelurile minime stabilite la nivelul UE.",
       "affectedGroups": [
+        "Angajați & HR",
         "IMM & Antreprenori",
         "Contabili & Fiscalitate",
-        "Angajați & HR",
-        "Șoferi & Auto",
-        "Proprietari & Imobiliare",
         "Justiție & Drepturi Civile",
         "Sănătate & Educație",
+        "Proprietari & Imobiliare",
+        "Șoferi & Auto",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. 46 alin. (2): persoanele care au drepturi bănești în calitate de copil al unui persecutat politic sau etnic ori al unui revoluționar nu primesc acești bani în 2027. Excepție fac copiii eroilor martiri, cărora indemnizația li se menține la nivelul din decembrie 2026.",
-        "Art. 34-37 și 43: personalul plătit din bani publici rămâne în 2027 la salariul de bază din decembrie 2026, cu sporurile plafonate la același nivel. Munca suplimentară se compensează, ca regulă, doar cu timp liber, iar premiile și ajutoarele la pensionare sunt oprite, cu excepții limitate.",
-        "Art. 36 alin. (9): angajatul din sectorul public care pleacă în 2027 nu primește bani pentru concediul neefectuat din acel an, indiferent de motivul pentru care nu l-a putut lua.",
-        "Art. 61: cine câștigă definitiv în 2027 un proces pentru drepturi salariale împotriva unei instituții publice primește banii în cinci ani: 5%, 5%, 20%, 35% și 35%. În acest timp executarea silită este suspendată, dar se plătește dobânda legală remuneratorie.",
-        "Art. 60: salariații cu salariul minim, normă întreagă și venit brut sub plafon au 200 de lei pe lună fără impozit și contribuții în ianuarie-iunie 2027 și doar 100 de lei în iulie-decembrie. Peste 4.600 de lei brut, respectiv 4.800 de lei din iulie, facilitatea se pierde complet.",
-        "Art. 12 pct. 3-4: firma care a emis facturi cu obligație de raportare, dar nu a trimis niciuna în e-Factura timp de trei luni consecutive, poate fi declarată inactivă după cinci zile de la notificare. Pentru o firmă mică, inactivarea poate bloca activitatea.",
-        "Art. 10, 11 și 69: pensionarii cu peste 3.500 de lei pe lună plătesc contribuția de sănătate și în 2028, pentru partea care depășește suma. Pragul crește de la 3.000 la 3.500 de lei abia de la 1 ianuarie 2028.",
-        "Art. 19: servicii sociale, inclusiv rezidențiale, pot obține relicențierea fără autorizație de securitate la incendiu pentru cereri depuse până la 31 decembrie 2027. Măsura evită închiderea unor centre, dar prelungește riscul pentru beneficiari. Preambulul vorbește de 1.682 de servicii și peste 60.680 de oameni."
+        "Copiii celor persecutați politic sau etnic și cei care primesc bani în calitate de copil potrivit Legii nr. 341/2004 nu încasează aceste drepturi în 2027; excepție fac copiii eroilor martiri, ale căror indemnizații rămân la nivelul din decembrie 2026 (art. 46 alin. (2) și (4)).",
+        "Bugetarii care câștigă definitiv drepturi salariale, prin hotărâri devenite executorii în 2027, primesc banii în 5 ani: câte 5% în primii doi ani, apoi 20%, 35% și 35%. Nu îi pot executa silit pe debitori în acest timp, dar primesc dobândă legală remuneratorie (art. 61).",
+        "Pensionarii cu peste 3.500 lei pe lună plătesc contribuția la sănătate și în 2028. Legea îi scutea de la 1 ianuarie 2028; ordonanța abrogă scutirea și ridică pragul neimpozabil de la 3.000 la 3.500 lei (art. 10 alin. (1) pct. 3-6 și art. 69).",
+        "Angajații statului au în 2027 salariile de bază la nivelul din decembrie 2026 și sporurile cel mult la acel nivel. Nu primesc premii sau ajutoare la pensionare, iar munca suplimentară se compensează, ca regulă, doar cu timp liber; militarii și polițiștii au excepții. Concursurile sunt suspendate, tot cu excepții (art. 34-43).",
+        "Firma care a emis facturi, dar nu a transmis niciuna în e-Factura în ultimele 3 luni consecutive poate fi declarată inactivă după 5 zile de la notificare. Regula se aplică din 19 decembrie 2026, iar textul nu exclude lunile de dinaintea acestei date (art. 12 pct. 3-5).",
+        "Peste 60.680 de persoane vulnerabile sunt îngrijite în 1.682 de servicii sociale care, potrivit preambulului, trebuiau să obțină autorizația de securitate la incendiu până la 31 decembrie 2026. Termenul se mută la 31 decembrie 2027: serviciile nu se închid, dar riscul de incendiu rămâne (art. 19).",
+        "Taxe care expirau continuă: impozitul de 4% pe cifra de afaceri a băncilor (2% pentru cele mici) și impozitul de la art. 46^2 se aplică până la sfârșitul lui 2028, iar impozitul pe construcții se abrogă din 2029, nu din 2027 (art. 10 și 11).",
+        "Proprietarii și ceilalți titulari de drepturi asupra gărilor, autogărilor, aerogărilor, stațiilor de metrou și spațiilor pentru evenimente cu acces controlat dau gratuit, temporar, spații și utilități structurilor de ordine publică, apărare și securitate. Costurile sunt deductibile fiscal, dar nu sunt despăgubite (art. 65)."
       ],
       "senatForm": {
-        "articleRef": "Art. 36 alin. (9) și art. 46 alin. (2) și (4)",
-        "proposalContent": "Art. 36 alin. (9) se elimină. Art. 46 alin. (2) și (4) se elimină, astfel încât drepturile bănești primite în calitatea de copil potrivit Legii nr. 341/2004, Decretului-lege nr. 118/1990 și O.G. nr. 105/1999 să se mențină în plată în anul 2027 la nivelul lunii decembrie 2026, potrivit alin. (1).",
-        "argumentation": "Plata concediului neefectuat la plecare este garantată de art. 7 alin. (2) din Directiva 2003/88/CE și nu poate fi refuzată doar din motive bugetare (CJUE, C-218/22). Oprirea totală a drepturilor urmașilor lovește persoane cu drepturi recunoscute prin lege, deși înghețarea sumelor ar limita creșterea cheltuielii fără să le lase fără bani.",
-        "otherComments": "La art. 12 pct. 3-4, cele trei luni fără e-Factura să se numere doar de la 1 ianuarie 2027, iar termenul după notificare să fie de 30 de zile, nu de 5. La art. 10 alin. (2), formula de actualizare a accizelor să fie clarificată, iar nivelurile finale să fie publicate în Monitorul Oficial."
+        "articleRef": "Art. 12 pct. 4 (art. 92 alin. (3^1))",
+        "proposalContent": "„(3^1) În cazul prevăzut la alin. (1) lit. h), declararea în inactivitate se face numai dacă, în 30 de zile de la comunicarea notificării, contribuabilul nu transmite facturile sau nu dovedește că nu avea această obligație. Cele 3 luni consecutive se calculează numai din luni ulterioare datei de 1 ianuarie 2027.”",
+        "argumentation": "Cinci zile sunt prea puține pentru o firmă mică cu o eroare tehnică, un contabil schimbat sau o notificare citită târziu. Inactivitatea fiscală lovește și clienții firmei. Regula se aplică din 19 decembrie 2026 și poate număra luni anterioare, ceea ce afectează previzibilitatea cerută de art. 1 alin. (5) din Constituție.",
+        "otherComments": "Propun și: la art. 46 alin. (2), păstrarea drepturilor copiilor celor persecutați politic sau etnic; la art. 65, despăgubire și durată maximă pentru proprietarii privați; la art. 69 alin. (4), clarificarea contribuției la sănătate pe pensii după 31 decembrie 2028."
       },
-      "ceFace": "Îngheață în 2027 salariile bugetarilor, oprește pentru un an banii copiilor de foști persecutați politic și de revoluționari, blochează angajările la stat și prelungește taxe.",
+      "ceFace": "Îngheață salariile bugetarilor în 2027, eșalonează pe 5 ani banii câștigați de ei în instanță și păstrează în 2028 contribuția la sănătate pentru pensiile peste 3.500 lei.",
       "unrelatedChanges": {
-        "mainSubject": "Măsuri fiscal-bugetare pentru 2027 și amânarea unor termene care expiră",
+        "mainSubject": "Măsuri fiscal-bugetare pentru 2027: limitarea cheltuielilor publice, venituri la buget și amânarea unor termene cu impact bugetar",
         "items": [
           {
             "key": "oug-22-2009",
-            "act": "OUG nr. 22/2009 privind înființarea Autorității Naționale pentru Administrare și Reglementare în Comunicații",
+            "act": "Ordonanța de urgență a Guvernului nr. 22/2009 privind înființarea Autorității Naționale pentru Administrare și Reglementare în Comunicații",
             "actSlug": "oug-22-2009",
             "article": "Art. 14",
-            "what": "Permite ANCOM să își plaseze excedentul anilor anteriori în depozite, titluri de stat și alte instrumente cu risc scăzut, să primească fonduri de la organisme internaționale și să organizeze programe proprii de internship.",
-            "why": "Ține de administrarea internă a autorității din comunicații. Preambulul nu explică deloc urgența acestei schimbări.",
+            "what": "ANCOM își poate plasa excedentul anilor anteriori în depozite, titluri de stat sau alte instrumente cu grad scăzut de risc, poate primi fonduri de la organisme internaționale și organizează programe proprii de internship.",
+            "why": "Privește administrarea banilor proprii și internshipul la autoritatea de comunicații, nu deficitul bugetar; preambulul nu motivează urgența.",
             "inTitle": false,
             "quote": "Disponibilitățile bănești ale ANCOM reprezentând excedentul anilor anteriori pot fi plasate, în condiții de piață, în instrumente purtătoare de dobândă la instituții de credit"
           },
           {
+            "key": "og-83-2001",
+            "act": "Ordonanța Guvernului nr. 83/2001 privind serviciile de pașapoarte, permise de conducere și înmatriculări",
+            "actSlug": "og-83-2001",
+            "article": "Art. 24",
+            "what": "Ministerul Afacerilor Interne poate plăti din veniturile proprii ale activității de pe lângă direcția de permise și înmatriculări și sistemul informatic de evidență, precum și clădiri sau amenajări pentru direcție.",
+            "why": "Ține de dotarea și digitalizarea serviciului de permise și înmatriculări, nu de limitarea cheltuielilor publice.",
+            "inTitle": false,
+            "quote": "finanțării de obiective/proiecte de investiții realizate în scopul edificării de clădiri sau amenajări destinate desfășurării activității"
+          },
+          {
             "key": "oug-97-2005",
-            "act": "OUG nr. 97/2005 privind evidența, domiciliul, reședința și actele de identitate ale cetățenilor români",
+            "act": "Ordonanța de urgență a Guvernului nr. 97/2005 privind evidența, domiciliul, reședința și actele de identitate ale cetățenilor români",
             "actSlug": "oug-97-2005",
             "article": "Art. 25",
-            "what": "Costul cărții electronice de identitate pentru persoanele care au împlinit 14 ani se poate acoperi și din proiecte cu finanțare externă nerambursabilă. Condițiile și limitele se stabilesc prin hotărâre a Guvernului.",
-            "why": "Privește actele de identitate, nu ajustarea bugetului pe 2027, iar preambulul nu o motivează.",
+            "what": "Costul cărții electronice de identitate pentru persoanele care au împlinit 14 ani se poate acoperi și din proiecte cu fonduri externe nerambursabile; condițiile și limitele se stabilesc prin hotărâre a Guvernului.",
+            "why": "Reglementează actele de identitate; preambulul nu explică legătura cu măsurile bugetare pentru 2027.",
             "inTitle": false,
             "quote": "Contravaloarea cărții electronice de identitate emise persoanelor care au împlinit vârsta de 14 ani se poate asigura inclusiv prin intermediul proiectelor cu finanțare externă nerambursabilă"
           },
           {
-            "key": "lege-227-2015",
-            "act": "Legea nr. 227/2015 privind Codul fiscal",
-            "actSlug": "lege-227-2015",
-            "article": "Art. 10 alin. (1) pct. 9-11",
-            "what": "Interzice loteriile publicitare pentru țigarete și oferirea lor gratuită către consumatori. Încălcarea devine contravenție și duce la confiscarea produselor sau la plata valorii lor de piață. Doar aceste puncte sunt străine de subiect, nu și restul art. 10.",
-            "why": "Este o regulă despre promovarea tutunului, nu despre nivelul accizelor sau despre deficit. Preambulul nu o pomenește.",
+            "key": "legea-invatamantului-preuniversitar-nr-198-2023",
+            "act": "Legea învățământului preuniversitar nr. 198/2023",
+            "actSlug": null,
+            "article": "Art. 26",
+            "what": "Definitivatul, concursul național pentru posturi didactice și gradele didactice II și I se organizează după regulile din vechea Lege nr. 1/2011 până în anul școlar 2029-2030 inclusiv.",
+            "why": "Privește regulile de examinare și carieră ale profesorilor, nu veniturile sau cheltuielile bugetului.",
             "inTitle": false,
-            "quote": "este interzisă acordarea cu titlu gratuit către consumatori a țigaretelor prevăzute la art. 354 alin. (2)"
+            "quote": "Examenul de definitivat, concursul național de ocupare a posturilor didactice de predare și obținerea gradelor didactice II și I se organizează în condițiile stabilite în Legea educației naționale nr. 1/2011"
           },
           {
             "key": "lege-30-2023",
             "act": "Legea nr. 30/2023 privind plata unei contribuții financiare voluntare a României pentru susținerea Muzeului Victimelor Comunismului din Washington D.C.",
             "actSlug": "lege-30-2023",
             "article": "Art. 63",
-            "what": "Extinde destinația contribuției României la susținerea activității și funcționării muzeului, pe lângă spațiul expozițional despre victimele comunismului din România. Plata se aprobă prin hotărâre a Guvernului.",
-            "why": "Este o contribuție voluntară către un muzeu din străinătate, fără legătură cu reducerea cheltuielilor și fără motivare în preambul.",
+            "what": "Contribuția României către muzeul din Washington susține activitatea și funcționarea lui, precum și un spațiu expozițional dedicat victimelor comunismului din România. Plata se aprobă prin hotărâre a Guvernului.",
+            "why": "Este o contribuție voluntară către un muzeu din străinătate, nemotivată în preambul și fără rol în reducerea deficitului.",
             "inTitle": false,
-            "quote": "Contribuția prevăzută la art. 1 este destinată pentru susținerea activității și funcționării muzeului, precum și pentru crearea și dotarea unui spațiu expozițional dedicat victimelor comunismului din România"
+            "quote": "Contribuția prevăzută la art. 1 este destinată pentru susținerea activității și funcționării muzeului, precum și pentru crearea și dotarea unui spațiu expozițional dedicat victimelor comunismului din România."
+          },
+          {
+            "key": "oug-32-2026",
+            "act": "Ordonanța de urgență a Guvernului nr. 32/2026 privind accesul străinilor pe piața muncii din România",
+            "actSlug": "oug-32-2026",
+            "article": "Art. 67",
+            "what": "Prelungește până la 31 martie 2027 termenul de la art. 52 alin. (1) și le permite străinilor care nu și-au declarat la timp adresa să o facă până la aceeași dată. Cererile lor de ședere se soluționează până la 30 iunie 2027.",
+            "why": "Este o măsură despre șederea și munca străinilor, nu despre buget; preambulul nu o motivează.",
+            "inTitle": false,
+            "quote": "străinii care nu au îndeplinit obligația de declarare a adresei la care locuiesc efectiv pe teritoriul României în termenul prevăzut de acest alineat pot îndeplini această obligație până la data de 31 martie 2027 inclusiv"
           }
         ]
       },
@@ -437,17 +497,17 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 216372,
+      "durationMs": 234789,
       "sourceEndMarker": "SF-8BF45608",
       "riskScore": 8,
       "riskLevel": "red",
-      "plainTitle": "Venituri înghețate, indemnizații oprite și taxe prelungite pentru 2027",
-      "verdictShort": "Pentru 2027, ordonanța oprește drepturile bănești primite în calitate de copil în trei regimuri reparatorii, cu excepția indemnizațiilor copiilor eroilor martiri, și interzice compensarea concediului neefectuat aferent anului 2027 la încetarea raportului de muncă. Riscul ridicat rezultă din aceste pierderi concrete, din sarcinile gratuite impuse proprietarilor și din restrângerea executării hotărârilor judecătorești.",
-      "initiatorClaim": "Guvernul invocă reducerea deficitului, păstrarea finanțării serviciilor publice și continuitatea unor venituri fiscale care expiră. Preambulul adaugă necesități operative privind personalul MAI, serviciile sociale, licitațiile certificatelor de emisii și digitalizarea.",
-      "realityCheck": "Copiii persoanelor persecutate sau ai beneficiarilor regimului reparatoriu al Revoluției pierd pentru 2027 plățile acordate în această calitate, cu excepția indemnizațiilor copiilor eroilor martiri; salariații publici pierd compensarea concediului vizat, iar creditorii salariali primesc numai 10% din titlu în primii doi ani ai eșalonării. Ordonanța menține mai multe taxe și transferă către titularii spațiilor vizate costul folosinței și utilităților necesare structurilor de securitate, fără limite cantitative explicite. Există și măsuri favorabile, dar cu aplicare precis delimitată: majorarea de 4,5% pentru indemnizațiile indicate la art. 54, facilitățile salariale condiționate și pragul de 3.500 lei pentru pensii aplicabil din ianuarie 2028.",
-      "blindSpotsCaught": "Art. 46 alin. (2) răstoarnă regula aparentă de simplă înghețare din alin. (1): pentru drepturile primite în calitate de copil instituie neplata, cu excepția strictă din alin. (4). Art. 69 separă intrarea ordonanței în vigoare de datele aplicării fiecărei măsuri și limitează prelungirea CASS la anul 2028. Noul motiv de inactivitate fiscală nu are o tranziție expresă pentru calcularea celor trei luni: includerea lunilor anterioare publicării poate pune consecințe noi asupra unor omisiuni anterioare și impune o aplicare prospectivă clarificată legislativ. La art. 65, preambulul discută folosința temporară sau permanentă, dar norma permite numai folosința temporară.",
-      "constitutionalityNote": "Riscurile principale privesc art. 115 alin. (6), raportat la drepturile afectate, art. 41 privind munca și concediul, art. 44 privind proprietatea și art. 21 privind accesul efectiv la justiție. Oprirea unor indemnizații deja acordate, interdicția compensării concediului și sarcinile gratuite asupra proprietarilor cer justificări concrete și garanții de proporționalitate. Eșalonarea hotărârilor nu este automat neconstituțională, dar durata, plata redusă inițială și suspendarea executării trebuie evaluate împreună. Art. 1 alin. (5) este relevant pentru întinderea obligației de folosință gratuită, excepția privind secretizarea riscului fiscal și calendarul sancțiunilor. Art. 23 alin. (12) privește pedepsele penale; nu reprezintă temeiul direct pentru calificarea măsurilor administrative drept neconstituționale. Pentru art. 15 alin. (2), oprirea plăților aferente anului 2027 nu este singură retroactivitate, însă anularea unor creanțe deja născute sau aplicarea unei consecințe noi exclusiv omisiunilor anterioare publicării ridică un risc serios. Referirile la perioade fiscale începute în 2025 sau 2026 nu dovedesc singure introducerea retroactivă a unor cote. Sub art. 115 alin. (4), apropierea unor termene cunoscute și necesitatea consolidării fiscale nu justifică automat fiecare intervenție, mai ales măsurile fără legătură directă ori cu aplicare îndepărtată. Aprobarea parlamentară nu înlătură automat eventualele vicii constituționale originare; la respingere, legea trebuie să reglementeze efectele juridice produse, potrivit art. 115 alin. (8).",
-      "euLawNote": "Directiva 2003/88/CE, art. 7 alin. (2), garantează indemnizația pentru concediul anual minim neefectuat la încetarea raportului de muncă; art. 31 alin. (2) din Carta drepturilor fundamentale protejează concediul anual plătit. Art. 36 alin. (9) contravine acestei garanții în măsura în care exclude compensarea concediului minim protejat de dreptul UE. Pentru art. 13 se aplică Directiva 2003/87/CE, inclusiv art. 30d privind noul sistem de comercializare: păstrarea încasărilor într-un cont nu permite ulterior destinații incompatibile cu cerințele europene de utilizare a veniturilor. Diferența dintre cotele bancare de 4% și 2% influențează concurența și necesită justificarea pragului, dar nu dovedește singură existența unui ajutor de stat ilegal. Interdicțiile de promovare a țigaretelor nu pot fi calificate automat drept reguli tehnice supuse notificării TRIS; este necesară încadrarea concretă în Directiva (UE) 2015/1535. Menținerea examenelor didactice existente nu instituie, prin ea însăși, o nouă restricție profesională care să justifice constatarea încălcării Directivei (UE) 2018/958.",
+      "plainTitle": "Taie indemnizații pentru urmași, îngheață venituri și prelungește taxe",
+      "verdictShort": "În 2027, numeroși copii ai persoanelor persecutate și ai beneficiarilor Legii nr. 341/2004 pierd plățile reparatorii, iar angajații publici care pleacă pierd compensarea concediului neefectuat aferent acelui an. Consolidarea bugetară include măsuri utile, dar aceste restrângeri și obligarea titularilor unor imobile să ofere gratuit spații și utilități ridică probleme serioase constituționale și europene.",
+      "initiatorClaim": "Guvernul invocă reducerea deficitului, evitarea deteriorării ratingului și asigurarea finanțării serviciilor publice. Susține că expirarea unor măsuri fiscale și apropierea exercițiului bugetar 2027 impun intervenția imediată.",
+      "realityCheck": "Art. 46 alin. (2) oprește în 2027 drepturi bănești acordate în calitate de copil, inclusiv drepturi deja stabilite, cu excepția indemnizațiilor copiilor eroilor martiri; art. 36 alin. (9) elimină compensarea concediului aferent anului 2027 la încetarea raportului de muncă sau de serviciu. Ordonanța fixează pentru 2027 înghețări de salarii și prestații, prelungește impozite și menține CASS pe pensii în 2028, deși legislația anterioară prevedea exceptarea începând cu acel an. Actul este în vigoare din 19 decembrie 2026, însă fiecare măsură operează potrivit calendarului propriu: plafonul de 3.500 lei pentru pensii se aplică abia veniturilor din ianuarie 2028.",
+      "blindSpotsCaught": "Dispozițiile finale schimbă decisiv lectura: CASS și pragul de 3.500 lei privesc 2028, disciplina întreprinderilor publice începe la 1 ianuarie 2027, iar noile interdicții promoționale au termen de 30 de zile. Art. 12 elimină de la 1 ianuarie 2027 comunicarea la cerere a clasei de risc din textul actual, dar introduce disponibilizarea electronică abia la 1 iulie 2027, lăsând un interval necorelat. Art. 2 înlocuiește imediat textul voucherelor aferent lui 2026 cu unul pentru 2027, fără o tranziție expresă pentru ultimele zile din 2026. La art. 65, dispozitivul permite numai folosință temporară, chiar dacă preambulul vorbește și despre folosință permanentă. Preluarea portofoliului Fondului de către Exim operează legal înaintea protocolului. Respingerea ulterioară a OUG nu șterge automat efectele deja produse: legea parlamentară trebuie să reglementeze, dacă este cazul, aceste efecte potrivit art. 115 alin. (8) din Constituție.",
+      "constitutionalityNote": "Riscul principal rezultă din art. 115 alin. (6): Guvernul nu poate afecta prin OUG drepturile și libertățile constituționale. Oprirea unor prestații deja stabilite pentru urmași, eliminarea compensării concediului și impunerea folosinței gratuite a proprietății cer examinare prin art. 41, 44 și 47, împreună cu cerințele de proporționalitate. Pentru CASS pe pensii este relevantă Decizia CCR nr. 650/2022 privind afectarea dreptului la pensie prin ordonanță de urgență; un prag mai mare nu elimină singur problema vehiculului normativ. Restricția asupra proprietății din art. 65 nu este automat expropriere, dar lipsa limitelor de durată, întindere și compensare este serioasă. Eșalonarea hotărârilor judecătorești trebuie evaluată prin dreptul la proces echitabil și executarea efectivă a hotărârilor, fără a considera orice eșalonare neconstituțională. Art. 1 alin. (5) reclamă corectarea calendarului comunicării riscului fiscal, a regimului CASS după 2028 și a corelării sancțiunilor pentru țigarete. Art. 23 alin. (12) privește legalitatea pedepselor; pentru contravenții sunt esențiale legalitatea și previzibilitatea sancțiunii. Sub art. 15 alin. (2), oprirea exclusiv a plăților scadente în 2027 nu constituie automat retroactivitate, chiar dacă dreptul a fost stabilit anterior. Totuși, noul motiv de inactivitate fiscală se aplică din 19 decembrie 2026 și poate lua în calcul facturi emise și netransmise în lunile precedente, fără tranziție expresă: trebuie delimitată evaluarea unei situații care continuă de sancționarea retroactivă a unor fapte consumate. Substituirea Exim în contracte și litigii existente operează tot din 19 decembrie și nu reprezintă, prin ea însăși, retroactivitate interzisă. Art. 115 alin. (4) cere o urgență obiectivă pentru fiecare grup de măsuri; calendarul bugetar previzibil și motivarea generală nu justifică automat derogările privind proprietatea ori permanentizarea personalului până în septembrie 2027.",
+      "euLawNote": "Art. 7 alin. (2) din Directiva 2003/88/CE și art. 31 alin. (2) din Carta drepturilor fundamentale protejează compensarea concediului anual minim plătit neefectuat la încetarea raportului de muncă, pentru lucrătorii cărora li se aplică dreptul UE. Interdicția generală din art. 36 alin. (9) intră în conflict cu această protecție în măsura în care o suprimă; economiile bugetare nu constituie o derogare generală. La transferul către Exim, Directiva 2001/23/CE poate impune păstrarea drepturilor salariaților dacă operațiunea reprezintă un transfer de întreprindere sau de parte de întreprindere care își păstrează identitatea; calificarea nu rezultă automat din simpla preluare a portofoliului. Pentru certificatele ETS2, art. 30d din Directiva 2003/87/CE impune respectarea destinațiilor europene ale veniturilor: păstrarea lor temporară în Trezorerie nu permite utilizarea discreționară pentru deficit. Directiva (UE) 2018/958 nu devine aplicabilă prin simpla menționare a medicilor sau profesorilor, ci presupune identificarea unei restricții relevante privind accesul la o profesie reglementată ori exercitarea ei. Nici interdicțiile de promovare a țigaretelor nu dovedesc singure existența unei reglementări tehnice notificabile potrivit Directivei (UE) 2015/1535. Concurențial, diferența dintre cotele bancare de 4% și 2% menține un prag fiscal abrupt la cota de piață de 0,2%, iar regulile pentru țigarete limitează metodele de promovare pentru toți operatorii vizați; acestea nu demonstrează, singure, un monopol sau un ajutor de stat ilegal.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "IT & AI",
@@ -461,86 +521,104 @@
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. 46 alin. (2) oprește în 2027 drepturile bănești primite în calitate de copil potrivit Legii nr. 341/2004, Decretului-lege nr. 118/1990 și OG nr. 105/1999, indiferent de denumirea administrativă. Sunt incluși și beneficiarii adulți care primesc dreptul în calitate de copil al victimei. Alin. (4) protejează expres indemnizațiile copiilor eroilor martiri; alin. (3) amână anumite drepturi din OG nr. 105/1999 până la 1 ianuarie 2028.",
-        "Art. 36 alin. (9) interzice, în anul 2027, compensarea în bani la încetarea raporturilor de muncă sau de serviciu a concediilor neefectuate aferente anului 2027. Pentru concediul anual minim garantat de dreptul UE, interdicția intră în conflict cu dreptul la indemnizație compensatorie la încetarea raportului.",
-        "Art. 65 îi obligă pe titularii drepturilor reale asupra spațiilor din gări, autogări, aeroporturi, metrou și perimetrele de evenimente vizate să asigure temporar spații și utilități gratuite structurilor de apărare, ordine publică și securitate. Nu stabilește suprafața maximă, durata maximă ori plafonul utilităților. Deductibilitatea fiscală a cheltuielilor nu echivalează cu rambursarea lor.",
-        "Art. 61 eșalonează pe cinci ani titlurile devenite executorii în 2027 pentru drepturile enumerate: 5%, 5%, 20%, 35%, 35%. Suspendă de drept executarea silită și acordă dobândă legală remuneratorie. Creditorii primesc doar 10% în primii doi ani; existența dobânzii nu elimină necesitatea verificării proporționalității întârzierii.",
-        "Art. 62 transferă de la intrarea sa în vigoare portofoliul de contragaranții al FRC către Exim, inclusiv obligațiile și litigiile aferente. Preluarea angajaților este facultativă, după evaluare și în limita posturilor disponibile; personalul preluat este exclus de la orice formă de compensare prevăzută de legislația muncii. Textul nu dispune concedierea automată a tuturor angajaților și nici radierea imediată a Fondului.",
-        "Art. 34-35 și 40 îngheață în 2027 salariile publice și plafonează componentele salariale raportat la decembrie 2026, în condițiile expres indicate. Art. 37 fixează indemnizația de doctor la 500 lei brut lunar, condiționată de activitatea relevantă și atribuții verificabile, și instituie restricții suplimentare pentru personalul radioului și televiziunii publice.",
-        "Art. 36 impune, ca regulă, compensarea muncii suplimentare numai prin timp liber în următoarele 90 de zile. Păstrează excepții de plată pentru categoriile operative și situațiile militare indicate, cu condiții și aprobări. Art. 43 oprește ajutoarele și indemnizațiile la pensionare sau încetarea raportului, cu excepția încetării ca urmare a decesului.",
-        "Art. 42 blochează concursurile pentru posturi publice în 2027, dar cu numeroase excepții: anumite posturi din educație, posturi unice, proiecte europene, rezidențiat, integrare clinică, 112 și RO Wallet. Regula de maximum 15% privește posturile care se vacantează după 1 ianuarie 2027, nu toate posturile deja vacante. Procedurile începute înaintea intrării în vigoare continuă.",
-        "Art. 44 îngheață actualizarea pensiilor de serviciu și indemnizațiilor enumerate, iar art. 45 îngheață indicatorul social de referință. Art. 54 majorează cu 4,5% numai indemnizațiile de la art. 58 alin. (3) din Legea nr. 448/2006; nu dispune majorarea tuturor prestațiilor persoanelor cu handicap.",
-        "Art. 10 și 69 păstrează pentru instituțiile de credit cota de 4% până la sfârșitul lui 2028 și excepția de 2% pentru cota de piață sub 0,2%. Prelungesc și aplicarea impozitului de la art. 46^2. Art. 11 mută abrogarea impozitului pe construcții în 2029, astfel încât acesta continuă în 2027 și 2028.",
-        "Pragul neimpozabil de 3.500 lei pentru pensii și deducerea de 3.500 lei pentru calculul CASS nu se aplică din decembrie 2026 sau din ianuarie 2027, ci veniturilor din ianuarie 2028. Art. 69 alin. (4) limitează aplicarea dispozițiilor privind CASS la veniturile din anul 2028; textul nu justifică prezentarea acestei prelungiri drept permanentă.",
-        "Art. 12 pct. 3-5 introduce de la publicare un motiv nou de inactivitate fiscală: contribuabilul emite facturi supuse transmiterii în RO e-Factura, dar nu transmite nicio factură emisă timp de trei luni consecutive. Declararea intervine după cinci zile de la comunicarea notificării. Nu este suficientă simpla lipsă a activității sau omiterea unei singure facturi.",
-        "Art. 12 separă două date: analiza periodică a riscului fiscal intră în vigoare la 1 ianuarie 2027, iar comunicarea clasei de risc la 1 iulie 2027. Excepția bazată pe obiective de interes general permite restrângerea accesului fără criterii specifice în noul alineat, ceea ce slăbește previzibilitatea și posibilitatea de contestare informată.",
-        "Art. 60 scutește de impozit și contribuții 200 lei lunar în ianuarie-iunie 2027 și 100 lei în iulie-decembrie, numai dacă sunt îndeplinite condițiile cumulative privind salariul minim, funcția de bază și plafonul venitului. Plafoanele sunt 4.600 și 4.800 lei; sumele scutite nu reprezintă o majorare egală a salariului net. Reducerea salariului de bază după intrarea în vigoare exclude îndeplinirea condiției prevăzute de text.",
-        "Art. 10 și anexele stabilesc calendare diferite pentru accize. Din ianuarie 2027, benzina fără plumb are nivelul de 3.059,80 lei/1.000 litri, iar motorina de 2.804,29 lei/1.000 litri. Pentru produsele de la pozițiile 2-9 și din anexa nr. 2 se păstrează în primul trimestru nivelurile aplicabile de la 1 aprilie 2026; noile valori relevante se aplică din aprilie 2027. Pentru pozițiile 13-18, valorile din tabel sunt supuse actualizării speciale prevăzute la alin. (2).",
-        "Art. 10 interzice loteriile publicitare pentru promovarea țigaretelor și distribuirea gratuită a acestora, introduce răspundere contravențională și confiscarea sau plata echivalentului produselor distribuite gratuit. Art. 69 plasează intrarea acestor dispoziții în termenul de 30 de zile de la publicare; ele nu intră în vigoare odată cu celelalte modificări fiscale imediate.",
-        "Art. 2-3 instituie pentru 2027 vouchere sau decontări turistice de maximum 1.000 lei, cu condițiile salariale indicate. Instituțiile publice acordă dreptul personalului eligibil; operatorii economici de stat îl pot acorda numai în condițiile prevăzute, inclusiv absența pierderilor. Interdicția generală a biletelor de valoare de la art. 37 trebuie corelată cu aceste norme speciale.",
-        "Art. 17-18 amână pentru 2028 generalizarea noului mecanism de finanțare a serviciilor sociale și păstrează pilotarea în 2027. Art. 19 permite soluționarea cererilor vizate fără documentul privind securitatea la incendiu și mută termenul depunerii acestuia la 31 decembrie 2027, sub sancțiunea retragerii licenței. Nu abrogă prin aceasta obligațiile generale de securitate la incendiu.",
-        "Art. 50 limitează reducerea de 90% pentru transportul auto și feroviar al studenților la rutele domiciliu–localitatea instituției de învățământ; transportul local și metroul sunt acoperite în localitatea programului de studii. Art. 51 suspendă mecanismul general de suportare a repatrierilor, păstrând o posibilitate restrânsă de finanțare prin MAE.",
-        "Art. 57 restrânge obiectul declarațiilor de răspundere pentru strategia și proiectul bugetar și înlătură aplicarea art. 30 alin. (5) din Legea responsabilității fiscal-bugetare pentru planificarea indicată. Art. 59 reține integral la bugetul de stat impozitul pe venit aferent declarației unice până la sfârșitul anului în care Consiliul UE închide procedura deficitului excesiv; măsura nu este limitată la 2027.",
-        "Art. 58 instituie pentru Programul «Masă sănătoasă» plafonul de 1.681.090 mii lei și un mecanism de finanțare înaintea aprobării bugetelor locale. Art. 20-21 mențin posibilitatea plății ajutoarelor pentru crescătorii de suine și bovine până la 30 iunie 2027. Sunt măsuri utile de continuitate, distincte de restrângerile de drepturi.",
-        "Art. 31 prelungește până la 31 decembrie 2030 impozitarea specială a monopolurilor naturale din electricitate și gaze și a exploatării resurselor naturale vizate. Art. 9 extinde disciplina execuției bugetare și controlul asupra unor operatori exceptați prin legi speciale, dar intră în vigoare abia la 1 ianuarie 2027."
+        "Copiii persoanelor persecutate politic sau etnic și beneficiarii în calitate de copil ai Legii nr. 341/2004 nu mai primesc drepturile bănești în 2027, indiferent de denumirea administrativă a prestației. Excepția protejează indemnizațiile copiilor eroilor martiri. Pentru anumite categorii de copii vizate de OG nr. 105/1999, acordarea drepturilor este fixată la 1 ianuarie 2028. Derogarea din art. 46 alin. (2)-(4) prevalează asupra înghețării generale din alin. (1).",
+        "Angajații instituțiilor publice care își încheie raporturile de muncă sau de serviciu în 2027 pierd compensarea în bani a concediilor neefectuate aferente anului 2027: art. 36 alin. (9). Interdicția nu distinge concediul minim garantat de dreptul UE de eventualele zile suplimentare, ceea ce creează un risc major de incompatibilitate cu Directiva 2003/88/CE.",
+        "Titularii drepturilor reale asupra spațiilor din gări, autogări, aeroporturi, metrou și perimetrele evenimentelor cu acces controlat suportă gratuit spațiile și utilitățile solicitate de structurile de apărare și ordine publică: art. 65. Obligația poate prinde și proprietatea privată; textul nu stabilește o durată maximă sau un mecanism de despăgubire. Deductibilitatea fiscală a cheltuielilor nu reprezintă rambursarea lor integrală.",
+        "Pensionarii păstrează CASS și pentru veniturile aferente anului 2028. Anterior, art. 220^8 alin. (4) prevedea exceptarea de la 1 ianuarie 2028; ordonanța abrogă această garanție și majorează pragul de la 3.000 la 3.500 lei pentru impozit și CASS abia din ianuarie 2028: art. 10 alin. (1) pct. 3-6 și art. 69 alin. (3)-(4). Limitarea expresă a aplicării dispozițiilor CASS la anul 2028 trebuie corelată cu abrogarea exceptării pentru a clarifica regimul ulterior.",
+        "Salariile de bază și indemnizațiile publice rămân în 2027 la nivelul din decembrie 2026 pentru aceeași funcție și aceleași condiții; sporurile și celelalte componente sunt plafonate cel mult la acel nivel: art. 34-35. Indemnizația de doctor este fixată la 500 lei brut lunar și condiționată de atribuții verificabile lunar, inclusiv pentru personalul institutelor naționale de cercetare: art. 37 alin. (7) și art. 55.",
+        "Beneficiarii hotărârilor salariale devenite executorii în 2027 primesc sumele în cinci ani, în tranșe de 5%, 5%, 20%, 35% și 35%; executarea silită se suspendă de drept: art. 61. Regimul cuprinde și anumite drepturi pentru misiuni externe și hotărâri privind dobânzi moratorii. Este prevăzută dobândă legală remuneratorie, dar aceasta nu înlătură necesitatea verificării proporționalității întârzierii.",
+        "Personalul Fondului Român de Contragarantare nu are garantată preluarea la Exim: aceasta depinde de evaluarea individuală și de posturile disponibile, iar personalul preluat este exclus de la compensațiile menționate în art. 62 alin. (15). Exim se substituie Fondului pentru portofoliu chiar de la intrarea în vigoare; protocolul din următoarele 30 de zile materializează transferul. Fondul se dizolvă și intră în lichidare în cel mult 12 luni.",
+        "Firmele care emit facturi cu transmitere obligatorie prin RO e-Factura, dar nu transmit nicio factură emisă timp de trei luni consecutive, intră sub un nou motiv de declarare în inactivitate fiscală: art. 12 pct. 3-5. Declararea presupune notificare și împlinirea unui termen de cinci zile. Regula nu vizează simpla lipsă a activității sau omiterea izolată a unei facturi; inactivitatea poate afecta grav activitatea comercială și tratamentul fiscal al tranzacțiilor.",
+        "Instituțiile de credit păstrează până la sfârșitul lui 2028 impozitul suplimentar de 4% pe cifra de afaceri, cu cota de 2% pentru cele sub pragul de 0,2% din activele sectorului: art. 10 alin. (1) pct. 1. Se prelungește până în 2028 și impozitul reglementat de art. 46^2, cu regula specială pentru anul fiscal modificat. Abrogarea impozitului pe construcții este fixată pentru 2029: art. 11. Impozitele speciale asupra monopolurilor naturale și exploatării altor resurse decât gazele naturale continuă până la sfârșitul lui 2030: art. 31.",
+        "Accizele au calendare diferite. Pentru benzină și motorină, de la 1 ianuarie 2027 sunt aplicabile nivelurile explicite din anexă, exceptate de la actualizarea generală. Pentru produsele de la pozițiile 13-18 se aplică actualizarea specială prevăzută de art. 10 alin. (2). Vinurile, celelalte categorii indicate de băuturi, tutunul și produsele din anexa nr. 2 păstrează în primul trimestru nivelurile aplicabile de la 1 aprilie 2026; noile valori relevante operează de la 1 aprilie 2027.",
+        "De la împlinirea termenului de 30 de zile de la publicare, sunt interzise loteriile publicitare pentru țigarete și oferirea gratuită a acestora, cu confiscarea produselor sau recuperarea valorii de piață: art. 10 alin. (1) pct. 9-11 și art. 69 alin. (2) lit. d). Interdicția anterioară a vânzărilor cu prime exista deja. Noua contravenție trebuie corelată precis cu sancțiunea principală aplicabilă, fără completarea amenzii prin analogie.",
+        "Instituțiile publice acordă pentru 2027 vouchere de vacanță de 1.000 lei, față de 800 lei în 2026, pentru salarii de bază nete de până la 6.000 lei; personalul eligibil din apărare și ordine publică are decontarea turistică specială: art. 2-3. La operatorii economici de stat, acordarea este facultativă și condiționată inclusiv de absența pierderilor anterioare și a celor prevăzute pentru 2027. SRR și SRTV au interdicția expresă din art. 37 alin. (4).",
+        "Concursurile pentru posturi publice sunt suspendate în 2027, dar există excepții importante: educație în limitele indicate, posturi unice, proiecte europene, rezidențiat, integrare clinică și aprobări speciale pentru sănătate, apărare și justiție: art. 42. Plafonul de 15% privește posturile care se vacantează după 1 ianuarie 2027. Personalul MAI încadrat temporar în criza ucraineană beneficiază separat de examenul de permanentizare prevăzut de art. 66.",
+        "Pensiile de serviciu și indemnizațiile expres enumerate nu se actualizează în 2027; indicatorul social de referință și numeroase prestații rămân la nivelul din decembrie 2026: art. 44-47. Indemnizațiile pentru persoanele cu handicap vizate strict de art. 58 alin. (3) din Legea nr. 448/2006 cresc însă cu 4,5% de la 1 ianuarie 2027: art. 54.",
+        "Studenții păstrează reducerea de 90% pentru transportul auto și feroviar numai pe traseele domiciliu–localitatea instituției de învățământ; transportul local și metroul sunt acoperite în localitatea programului de studii: art. 50. Unele facilități de transport pentru alte categorii sunt limitate la trei călătorii dus-întors sau șase simple: art. 48.",
+        "Serviciile sociale vizate pot obține licențierea sau relicențierea fără documentul de securitate la incendiu în condițiile art. 19, dar trebuie să continue demersurile și să transmită autorizația până la 31 decembrie 2027, sub sancțiunea retragerii licenței. Măsura conservă accesul beneficiarilor la servicii și prelungește funcționarea fără această dovadă; nu abrogă obligațiile generale de securitate la incendiu.",
+        "Finanțarea generală a serviciilor sociale prin Ministerul Muncii și ANPIS este amânată pentru 2028, cu pilotare în 2027 și introducerea graduală a finanțării prevăzute de art. 134 alin. (12) între 2028 și 2032: art. 17-18. Numeroase reforme și finanțări din educație și cercetare sunt amânate pentru 2028, iar regimul anterior al examenelor didactice continuă până în 2029-2030: art. 26 și 28.",
+        "Salariații eligibili la salariul minim au o sumă exclusă de la impozit și contribuții de 200 lei lunar în primul semestru și 100 lei în al doilea, cu plafoane ale venitului brut de 4.600 și 4.800 lei: art. 60. Aceste sume reprezintă baze scutite, nu bani suplimentari primiți integral. Diminuarea salariului de bază începând chiar cu 19 decembrie 2026 împiedică îndeplinirea condiției pentru facilitate.",
+        "Impozitul pe venit aferent declarației unice rămâne integral la bugetul de stat din 2027 până la sfârșitul anului în care Consiliul UE închide procedura de deficit excesiv: art. 59. Autoritățile locale pierd redistribuirea aferentă acestor încasări pe o durată care depinde de acel eveniment. Art. 57 restrânge și obiectul declarațiilor de răspundere ale premierului și ministrului finanțelor și înlătură aplicarea art. 30 alin. (5) din Legea nr. 69/2010 pentru planificarea indicată.",
+        "Există și măsuri utile: eliminarea redepunerii documentelor încă valabile pentru anumite scutiri locale, plata ajutoarelor pentru crescătorii de suine și bovine până la 30 iunie 2027 și finanțarea Programului «Masă sănătoasă» în limita a 1.681.090 mii lei: art. 10 alin. (1) pct. 14-16, art. 20-21 și art. 58. Raportarea și controlul financiar al întreprinderilor publice sunt extinse de la 1 ianuarie 2027 prin art. 9."
       ],
       "senatForm": {
-        "articleRef": "Art. 36 alin. (9); art. 46 alin. (2)-(4)",
-        "proposalContent": "Art. 36 alin. (9) și art. 46 alin. (2) și (4) se abrogă. La art. 46 alin. (3), data «1 ianuarie 2028» se înlocuiește cu data «1 ianuarie 2027». Sumele neachitate în temeiul dispozițiilor abrogate se plătesc în 60 de zile de la intrarea în vigoare a legii de aprobare.",
-        "argumentation": "Compensarea concediului anual minim la încetarea raportului este garantată de art. 7 din Directiva 2003/88/CE. Oprirea indemnizațiilor acordate copiilor victimelor represiunii impune unei categorii determinate pierderea integrală a venitului reparatoriu pentru un an și necesită reevaluarea proporționalității.",
-        "otherComments": "Legea de aprobare trebuie să indice sursa de finanțare și mecanismul regularizării sumelor deja neplătite. Separat, sunt necesare limite și garanții pentru proprietarii obligați prin art. 65 și protejarea drepturilor deja născute ale personalului FRC."
+        "articleRef": "Art. 36 alin. (9) și art. 46 alin. (2)",
+        "proposalContent": "La art. 36, alin. (9) se înlocuiește cu: «La încetarea raportului de muncă sau de serviciu se compensează în bani concediul anual plătit neefectuat aferent anului 2027, în condițiile legii.» La art. 46, alin. (2) se elimină.",
+        "argumentation": "Interdicția compensării concediului afectează dreptul garantat de art. 7 alin. (2) din Directiva 2003/88/CE. Oprirea plăților pentru copii, inclusiv a drepturilor deja stabilite, transferă ajustarea asupra unor beneficiari determinați și ridică probleme sub art. 44, 47 și 115 alin. (6) din Constituție.",
+        "otherComments": "Legea de aprobare trebuie să reglementeze expres repararea efectelor deja produse, inclusiv plata sumelor neacordate și compensarea concediilor la încetările deja intervenite. Se impun separat limite de durată, întindere și compensare pentru obligația asupra imobilelor din art. 65."
       },
-      "ceFace": "Oprește în 2027 plățile pentru mulți copii ai victimelor represiunii, îngheață venituri publice, restrânge drepturi de muncă și prelungește taxe.",
+      "ceFace": "Oprește în 2027 plățile pentru numeroși copii ai victimelor persecuțiilor și Revoluției, îngheață venituri publice și prelungește taxe, inclusiv CASS pe pensii în 2028.",
       "unrelatedChanges": {
-        "mainSubject": "Consolidare fiscal-bugetară: limitarea cheltuielilor, menținerea veniturilor și amânarea măsurilor cu cost bugetar",
+        "mainSubject": "Consolidarea fiscal-bugetară, limitarea cheltuielilor și menținerea veniturilor publice",
         "items": [
           {
+            "key": "lege-227-2015",
+            "act": "Legea nr. 227/2015 privind Codul fiscal",
+            "actSlug": "lege-227-2015",
+            "article": "Art. 10 alin. (1) pct. 9-11",
+            "what": "Interzice loteriile publicitare pentru țigarete și distribuirea gratuită către consumatori; introduce contravenția și confiscarea produselor sau recuperarea valorii lor.",
+            "why": "Aceste interdicții reglementează promovarea comercială a țigaretelor, distinct de stabilirea și încasarea accizelor.",
+            "inTitle": false,
+            "quote": "este interzisă acordarea cu titlu gratuit către consumatori a țigaretelor prevăzute la art. 354 alin. (2)."
+          },
+          {
+            "key": "og-99-2000",
+            "act": "Ordonanța Guvernului nr. 99/2000 privind comercializarea produselor și serviciilor de piață",
+            "actSlug": "og-99-2000",
+            "article": "Art. 10 alin. (1) pct. 9",
+            "what": "Derogă de la regulile generale ale promoțiilor comerciale: exclude loteriile publicitare pentru țigarete și oferirea gratuită a acestora.",
+            "why": "Derogarea privește metodele de promovare către consumatori, fără o legătură directă necesară cu disciplina bugetară.",
+            "inTitle": false,
+            "quote": "Prin derogare de la prevederile Ordonanței Guvernului nr. 99/2000, republicată, cu modificările și completările ulterioare, este interzisă organizarea de loterii publicitare"
+          },
+          {
             "key": "oug-22-2009",
-            "act": "OUG nr. 22/2009 privind înființarea Autorității Naționale pentru Administrare și Reglementare în Comunicații",
+            "act": "Ordonanța de urgență a Guvernului nr. 22/2009 privind înființarea Autorității Naționale pentru Administrare și Reglementare în Comunicații",
             "actSlug": "oug-22-2009",
             "article": "Art. 14 pct. 3",
-            "what": "Autorizează ANCOM să organizeze programe proprii de internship. Această completare este distinctă de dispozițiile aceluiași articol privind plasarea excedentelor și veniturile financiare.",
-            "why": "Organizarea internshipurilor reprezintă o competență de personal, fără o legătură directă cu limitarea cheltuielilor sau menținerea veniturilor bugetare.",
+            "what": "Autorizează ANCOM să organizeze programe proprii de internship potrivit Legii nr. 176/2018.",
+            "why": "Organizarea internshipurilor reprezintă o măsură de personal, fără legătură directă cu plasarea excedentelor sau consolidarea fiscală.",
             "inTitle": false,
             "quote": "ANCOM organizează programe proprii de internship cu aplicarea prevederilor Legii nr. 176/2018 privind internshipul, cu modificările și completările ulterioare."
           },
           {
-            "key": "lege-198-2023",
-            "act": "Legea nr. 198/2023 a învățământului preuniversitar",
-            "actSlug": "lege-198-2023",
+            "key": "legea-invatamantului-preuniversitar-nr-198-2023",
+            "act": "Legea învățământului preuniversitar nr. 198/2023",
+            "actSlug": null,
             "article": "Art. 26",
-            "what": "Menține până în anul școlar 2029-2030 inclusiv organizarea definitivatului, concursului național pentru posturile didactice și gradelor didactice II și I după Legea nr. 1/2011.",
-            "why": "Regimul examenelor și calificării didactice depășește amânarea unor cheltuieli și reglementează organizarea carierei profesionale.",
+            "what": "Menține organizarea definitivatului, titularizării și gradelor didactice II și I potrivit Legii nr. 1/2011 până în anul școlar 2029-2030 inclusiv.",
+            "why": "Regimul examenelor profesionale depășește amânarea unor cheltuieli și nu este legat concret de o economie bugetară identificată.",
             "inTitle": false,
-            "quote": "Examenul de definitivat, concursul național de ocupare a posturilor didactice de predare și obținerea gradelor didactice II și I se organizează în condițiile stabilite în Legea educației naționale nr. 1/2011,"
+            "quote": "Examenul de definitivat, concursul național de ocupare a posturilor didactice de predare și obținerea gradelor didactice II și I se organizează"
           },
           {
             "key": "lege-287-2009",
             "act": "Legea nr. 287/2009 privind Codul civil",
             "actSlug": "lege-287-2009",
             "article": "Art. 65 alin. (1)-(2)",
-            "what": "Derogă de la art. 874 alin. (1) și obligă titularii drepturilor reale asupra spațiilor vizate să asigure temporar folosință și utilități gratuite structurilor de apărare, ordine publică și securitate.",
-            "why": "Instituie un mecanism de folosire obligatorie a proprietății pentru misiuni operative, distinct de disciplina fiscal-bugetară.",
+            "what": "Impune titularilor drepturilor reale asupra unor spații de transport și evenimente să ofere temporar spații și utilități gratuite structurilor de apărare și ordine publică.",
+            "why": "Instituie o obligație asupra folosinței proprietății pentru misiuni de securitate; scopul direct este operațional.",
             "inTitle": false,
             "quote": "dau în folosință gratuită, temporar, structurilor/unităților din cadrul instituțiilor publice din sistemul național de apărare, ordine publică și securitate națională părți sau spații din aceste imobile"
           },
           {
             "key": "oug-57-2019",
-            "act": "OUG nr. 57/2019 privind Codul administrativ",
+            "act": "Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ",
             "actSlug": "oug-57-2019",
             "article": "Art. 65 alin. (1)-(2)",
-            "what": "Derogă de la art. 349 și 362 pentru atribuirea temporară gratuită a spațiilor din noduri de transport și perimetre de evenimente către structurile de apărare, ordine publică și securitate.",
-            "why": "Derogarea privește regimul folosinței imobilelor pentru activități operative; celelalte intervenții asupra Codului administrativ au însă legătură bugetară.",
+            "what": "Derogă de la art. 349 și 362 pentru atribuirea temporară și gratuită a spațiilor necesare structurilor de apărare și ordine publică.",
+            "why": "Schimbă regimul folosinței unor imobile pentru intervenții de securitate, distinct de măsurile de salarizare și încadrare bugetară.",
             "inTitle": false,
-            "quote": "Darea în folosință gratuită și punerea la dispoziție prevăzute la alin. (1) se realizează, la solicitarea structurilor/unităților din cadrul instituțiilor din sistemul național de apărare, ordine publică și securitate națională,"
+            "quote": "și le pun la dispoziție, gratuit, utilitățile aferente acestora, cu scopul exercitării, în condițiile legii, a atribuțiilor"
           },
           {
             "key": "lege-360-2002",
             "act": "Legea nr. 360/2002 privind Statutul polițistului",
             "actSlug": "lege-360-2002",
             "article": "Art. 66",
-            "what": "Derogă de la art. 9 alin. (5) și permite personalului recrutat temporar în criza ucraineană să ocupe pe durată nedeterminată postul deținut, prin examen declanșat până la 30 septembrie 2027.",
-            "why": "Transformarea încadrărilor temporare în încadrări permanente urmărește continuitatea operativă, fără o condiție proprie de economisire bugetară.",
+            "what": "Permite personalului încadrat temporar în criza ucraineană să ocupe postul pe durată nedeterminată prin examen; procedura se declanșează până la 30 septembrie 2027.",
+            "why": "Creează o cale specială de permanentizare în funcție, justificată prin deficitul de personal și criza ucraineană.",
             "inTitle": false,
             "quote": "organizează examen, în vederea ocupării posturilor pe perioadă nedeterminată, pentru personalul care, în perioada crizei generate de un aflux masiv de persoane din Ucraina,"
           },
@@ -549,25 +627,47 @@
             "act": "Legea nr. 80/1995 privind statutul cadrelor militare",
             "actSlug": "lege-80-1995",
             "article": "Art. 66",
-            "what": "Introduce pentru personalul militar MAI vizat aceeași cale de ocupare permanentă prin examen; permite continuarea activității după 30 septembrie 2027, cu acord, pentru maximum 90 de zile.",
-            "why": "Modifică accesul la cariera militară permanentă pentru o categorie determinată, ca măsură de personal operativ.",
+            "what": "Introduce aceeași cale specială de permanentizare pentru personalul militar vizat; activitatea poate continua cel mult 90 de zile după 30 septembrie 2027 pentru finalizarea examenului.",
+            "why": "Derogarea schimbă accesul la cariera militară pentru o categorie determinată, fără o legătură necesară cu ajustarea fiscală.",
             "inTitle": false,
-            "quote": "Personalul nominalizat la alin. (1) poate participa la examenul organizat în vederea încadrării în postul pe care a fost rechemat în activitate/reîncadrat"
+            "quote": "a fost rechemat în activitate/reîncadrat sau a ocupat fără concurs posturi de execuție pe perioadă determinată"
           },
           {
             "key": "oug-32-2026",
-            "act": "OUG nr. 32/2026 privind accesul străinilor pe piața muncii din România",
+            "act": "Ordonanța de urgență a Guvernului nr. 32/2026 privind accesul străinilor pe piața muncii din România",
             "actSlug": "oug-32-2026",
             "article": "Art. 67",
-            "what": "Prorogă termenul art. 52 alin. (1) până la 31 martie 2027, permite declararea adresei efective până atunci și stabilește soluționarea cererilor vizate până la 30 iunie 2027.",
-            "why": "Reglementează declararea domiciliului efectiv și procedura șederii pentru muncă, fără legătură directă cu ajustarea fiscal-bugetară.",
+            "what": "Prorogă termenul art. 52 alin. (1) și permite declararea adresei până la 31 martie 2027; cererile de prelungire a șederii vizate se soluționează până la 30 iunie 2027.",
+            "why": "Reglementează șederea și obligațiile administrative ale lucrătorilor străini, fără un mecanism fiscal-bugetar direct.",
             "inTitle": false,
-            "quote": "pot îndeplini această obligație până la data de 31 martie 2027 inclusiv, anterior sau concomitent cu depunerea cererii de prelungire a dreptului de ședere temporară în scop de muncă."
+            "quote": "străinii care nu au îndeplinit obligația de declarare a adresei la care locuiesc efectiv pe teritoriul României"
           }
         ]
       },
       "reachedEnd": true,
       "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 7.7,
+      "riskLevel": "red",
+      "analyzedAt": "2026-12-23T17:18:36.424Z",
+      "method": "whole-text-v1",
+      "textChars": 151980,
+      "form": "ordonanta",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 8,
+        "claude": 7,
+        "codex": 8
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:24:28.099Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

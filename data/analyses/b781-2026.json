@@ -1,7 +1,7 @@
 {
   "billId": "B781/2026",
   "slug": "b781-2026",
-  "updatedAt": "2026-12-23T11:48:52.859Z",
+  "updatedAt": "2026-12-23T19:16:46.834Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -14,57 +14,69 @@
   "promptVersion": "ad7409a5",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/b781-2026.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 403 pentru https://legislatie.just.ro/Public/DetaliiDocument/171282 (titlu: „Just a moment...”, 5455 caractere, început: „Just a moment... Enable JavaScript and cookies to continue”)"
+    "textHash": "804dd37a3dbaa246",
+    "fetchedAt": "2026-12-23T18:59:21.137Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 1,
+    "articlesShown": 1,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 9817,
+    "truncated": false,
+    "included": true,
+    "key": "e7b21051b951aeb6"
   },
   "consensus": {
     "riskScore": 2,
     "riskLevel": "green",
-    "plainTitle": "Firmele cu trimestre pe pierdere își pot recupera la final de an scutirea pentru investiții",
-    "summaryTlDr": "Firmele care investesc într-un trimestru cu pierdere, dar încheie anul pe profit, nu ar mai pierde scutirea de impozit pentru acea investiție. Măsura e utilă și nu ia drepturi nimănui, dar îi lipsesc costul bugetar și câteva precizări de calcul.",
-    "initiatorClaim": "Inițiatorii spun că regula actuală dezavantajează firmele cu venituri sezoniere sau neuniforme, care pierd scutirea dacă pun în funcțiune investiția într-un trimestru cu pierdere. Ei propun ca facilitatea să fie raportată la rezultatul întregului an.",
-    "realityCheck": "Textul înlocuiește regula care interzice recalcularea cu o regularizare anuală opțională, plafonată la profitul contabil brut anual, la valoarea investițiilor eligibile și la impozitul anual. Firma deduce doar diferența pozitivă față de scutirea deja primită, deci facilitatea nu se acordă de două ori. Proiectul nu spune ce se întâmplă când recalcularea dă o sumă mai mică decât scutirea din timpul anului, iar costul pentru buget nu este estimat.",
+    "plainTitle": "Firmele cu pierdere într-un trimestru pot recupera la final de an scutirea pentru investiții",
+    "summaryTlDr": "Firmele care cumpără utilaje într-un trimestru slab, dar închid anul pe profit, nu ar mai pierde scutirea de impozit pentru acea investiție. Măsura e utilă și nu ia drepturi nimănui, însă costul pentru buget nu este estimat.",
+    "initiatorClaim": "Inițiatorii spun că regula actuală dezavantajează firmele cu venituri sezoniere sau neuniforme, care pierd scutirea dacă pun în funcțiune investiția într-un trimestru cu pierdere. Ei vor ca facilitatea să fie raportată la rezultatul întregului an.",
+    "realityCheck": "Proiectul elimină regula că impozitul nu se recalculează când trimestrul investiției are pierdere și permite o regularizare prin declarația anuală. De exemplu, o firmă cu pierdere în trimestrul în care pune în funcțiune un utilaj de 200.000 lei, dar cu profit anual de 300.000 lei, ar putea recupera o scutire de până la 32.000 lei, la cota de 16%. Efectul e mai larg decât cazul pierderii: câștigă și firmele al căror profit până la data investiției era mai mic decât valoarea ei, iar încasările statului pot scădea cu o sumă pe care proiectul nu o estimează.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate"
     ],
     "senatForm": {
       "articleRef": "Art. I – art. 22 alin. (3) Cod fiscal",
-      "proposalContent": "Susțin regularizarea anuală. Propun completarea alin. (3) cu două precizări: tratamentul fiscal al cazului în care scutirea recalculată este mai mică decât cea acordată în cursul anului și modul de repartizare la rezerve a profitului aferent scutirii suplimentare.",
-      "argumentation": "Textul reglementează doar diferența pozitivă. Fără o regulă pentru diferența negativă și pentru rezerve, firmele și ANAF pot aplica diferit legea, cu risc de litigii și accesorii. Art. 1 alin. (5) din Constituție cere norme clare și previzibile, iar corectarea este simplă și nu schimbă scopul proiectului.",
-      "otherComments": "Solicit publicarea fișei financiare cu numărul estimat de firme beneficiare și impactul anual asupra încasărilor din impozitul pe profit. Recomand și corectarea exprimării „Pentru contribuabili care” în „Pentru contribuabilii care”, precum și clarificarea titlului diferit de pe listele de susținere ale deputaților."
+      "proposalContent": "Susțin regularizarea anuală. Propun să se adauge: „Regularizarea se aplică și investițiilor puse în funcțiune într-un trimestru în care s-a înregistrat pierdere contabilă.” Propun și corectarea formei „contribuabili” în „contribuabilii”.",
+      "argumentation": "Azi, o firmă sezonieră pierde scutirea dacă pune utilajul în funcțiune într-un trimestru cu pierdere, chiar dacă încheie anul pe profit. Regularizarea corectează situația și apropie regimul trimestrial de cel anual. Mențiunea expresă ar evita interpretări diferite la controlul fiscal.",
+      "otherComments": "Solicit publicarea fișei financiare înainte de vot, cu numărul firmelor vizate și scăderea estimată a încasărilor. Expunerea de motive recunoaște impactul, dar nu îl cuantifică. Ar fi utilă și actualizarea normelor metodologice, cu un exemplu de calcul pentru regularizarea anuală."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 52183,
+      "durationMs": 47395,
       "sourceEndMarker": "SF-804DD37A",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Firmele cu activitate sezonieră nu mai pierd scutirea pe profitul reinvestit",
-      "verdictShort": "Propunere fiscală utilă și bine calibrată, care repară o inechitate reală pentru firmele cu profit fluctuant, fără a introduce retroactivitate sau discriminări. Singurele puncte sensibile țin de lipsa fișei financiare și de mici neclarități tehnice ușor de corectat în comisii.",
-      "initiatorClaim": "Inițiatorii susțin că regula actuală penalizează firmele cu venituri sezoniere care pun în funcțiune utilaje într-un trimestru cu pierdere, chiar dacă încheie anul pe profit, și vor să permită regularizarea anuală a scutirii pentru profitul reinvestit.",
-      "realityCheck": "Textul chiar face ceea ce promite: le permite firmelor care plătesc impozit pe profit trimestrial să recalculeze scutirea la finalul anului în limita profitului contabil brut anual, a investițiilor eligibile și a impozitului anual, scăzând din acesta diferența pozitivă rămasă neutilizată în cursul anului. Legea se aplică doar pentru anii fiscali viitori, la 6 luni de la publicare, însă lasă nespecificată corelarea cu rezerva obligatorie (alin. 5) și nu cuantifică diminuarea veniturilor bugetare.",
-      "blindSpotsCaught": "Textul conține o asimetrie de redactare („pot regulariza” și se deduce doar „diferența pozitivă”), făcând regularizarea opțională în favoarea contribuabilului, dar fără a clarifica tratamentul situațiilor inverse sau corelarea cu rezerva fiscală de la alin. (5). În plus, există două dezacorduri minore („contribuabili” nearticulat în loc de „contribuabilii”), iar pe listele de semnături ale deputaților susținători figurează un alt titlu („Lege pentru completarea Legii nr. 227/2015”) față de titlul oficial al proiectului („modificarea art. 22”).",
-      "constitutionalityNote": "Fără vicii de fond și fără probleme de retroactivitate (art. 15 alin. (2) Constituție). Există însă un risc de neconstituționalitate extrinsecă (art. 1 alin. (5) coroborat cu art. 111 alin. (1) teza a II-a din Constituție) dacă Parlamentul adoptă măsura cu impact asupra veniturilor bugetare fără a solicita în prealabil informarea Guvernului și fișa financiară prevăzută de art. 15 din Legea nr. 500/2002.",
+      "plainTitle": "Regularizare anuală la scutirea de impozit pentru profitul reinvestit",
+      "verdictShort": "Măsură fiscală benefică pentru firmele plătitoare de impozit pe profit trimestrial: elimină penalizarea celor cu venituri sezoniere care investesc într-un trimestru cu pierdere, dar termină anul pe profit. Riscurile sunt minore și țin de lipsa fișei financiare și de o mică necorelare tehnică cu amortizarea accelerată.",
+      "initiatorClaim": "Inițiatorii vor să elimine dezavantajul firmelor cu rezultate neuniforme sau sezoniere care, potrivit regulii actuale, pierd definitiv scutirea pentru profitul reinvestit dacă pun în funcțiune un echipament într-un trimestru cu pierdere contabilă, chiar dacă încheie anul pe profit.",
+      "realityCheck": "Textul face exact ce promite: modifică art. 22 alin. (3) din Codul fiscal, eliminând interdicția de recalculare și permițând firmelor plătitoare de impozit pe profit trimestrial să regularizeze anual scutirea prin declarația anuală, deducând doar diferența pozitivă. Aplicarea este predictibilă și neretroactivă (intrare în vigoare la 6 luni și aplicare din anul fiscal următor), dar legea nu clarifică ce se întâmplă dacă o firmă a ales amortizarea accelerată în cursul anului și nu are încă fișa financiară pentru impactul bugetar.",
+      "blindSpotsCaught": "O firmă care pune în funcțiune un utilaj într-un trimestru cu pierdere poate opta pentru amortizare accelerată presupunând că nu va beneficia de scutire; textul propus nu reglementează dacă și cum poate reveni asupra amortizării la regularizarea anuală, creând un conflict cu interdicția din art. 22 alin. (9). În plus, textul are o mică scăpare de redactare („contribuabili” nearticulat în două locuri) și o neconcordanță minoră de titlu pe o parte dintre listele de semnături.",
+      "constitutionalityNote": "Proiectul respectă neretroactivitatea (art. 15 alin. (2)) și predictibilitatea fiscală prin termenul de 6 luni și aplicarea din anul fiscal următor. Totuși, reducerea estimată a încasărilor din impozitul pe profit necesită solicitarea fișei financiare de la Guvern (art. 15 din Legea nr. 500/2002) și indicarea sursei de acoperire, altfel legea riscă obiecții de neconstituționalitate pe art. 138 alin. (5) din Constituție; corelarea cu art. 22 alin. (4) și (9) ar întări și claritatea cerută de art. 1 alin. (5).",
       "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Firmele cu activitate sezonieră (agricultură, turism, construcții, industrie) care plătesc impozit pe profit trimestrial nu mai pierd scutirea de impozit dacă pun în funcțiune echipamente într-un trimestru cu pierdere, putând recupera diferența pozitivă prin declarația anuală (Art. I, modificarea art. 22 alin. (3) Cod fiscal).",
-        "Intrarea în vigoare la 6 luni de la publicare și aplicarea strict pentru anii fiscali care încep ulterior (Art. II) respectă principiul predictibilității fiscale din art. 4 Cod fiscal și elimină orice risc de retroactivitate.",
-        "Proiectul diminuează încasările din impozitul pe profit fără a conține o estimare a impactului bugetar, pasând sarcina fișei financiare către Guvern, iar textul omite să precizeze interacțiunea regularizării anuale cu obligația repartizării la rezerve (art. 22 alin. (5)) și cu impozitul minim pe cifra de afaceri."
+        "Firmele cu activitate sezonieră sau fluctuații trimestriale nu mai pierd scutirea de impozit pe profitul reinvestit (art. 22 alin. (3) Cod fiscal): în loc să piardă definitiv facilitatea dacă au pierdere contabilă în trimestrul punerii în funcțiune a unui echipament, o pot recupera la final de an în limita profitului contabil brut anual și a impozitului pe profit anual.",
+        "Regularizarea operează exclusiv în favoarea contribuabilului: se deduce prin declarația anuală doar diferența pozitivă față de scutirea acordată trimestrial, iar măsura nu afectează în sens negativ firmele care au beneficiat deja de scutire în cursul anului (în linie cu art. 22 alin. (5) în vigoare).",
+        "Există un risc de blocaj tehnic la controlul fiscal din cauza necorelării cu art. 22 alin. (9) Cod fiscal (care interzice amortizarea accelerată pentru activele scutite) și a unei formulări incomplete pentru firmele trecute de la impozitul micro la impozit pe profit în cursul anului (art. 22 alin. (4))."
       ],
       "senatForm": {
-        "articleRef": "Art. I (art. 22 alin. (3) din Codul fiscal)",
-        "proposalContent": "Susțin regularizarea anuală și propun: 1) corectarea formei „contribuabili” în „contribuabilii”; 2) clarificarea corelării diferenței de scutire cu obligația constituirii rezervei de la alin. (5) și cu impozitul minim pe cifra de afaceri; 3) solicitarea fișei financiare de la Guvern conform art. 15 din Legea nr. 500/2002.",
-        "argumentation": "Eliminarea penalizării firmelor sezoniere este utilă și echitabilă, dar lipsa corelării cu rezerva obligatorie (alin. 5) și cu impozitul minim poate genera litigii la controalele ANAF. Totodată, impactul asupra veniturilor bugetare impune solicitarea informării Guvernului (art. 111 alin. 1 Constituție) pentru a evita neconstituționalitatea.",
-        "otherComments": "Termenul de intrare în vigoare de 6 luni și aplicarea doar pentru anii fiscali viitori respectă predictibilitatea fiscală (art. 4 Cod fiscal). De verificat în comisiile parlamentare neconcordanța dintre titlul legii (modificarea art. 22) și titlul înscris pe listele de susținători ale deputaților („completarea Legii nr. 227/2015”)."
+        "articleRef": "Art. I – art. 22 alin. (3) Cod fiscal",
+        "proposalContent": "Susțin măsura, dar propun completarea art. 22 alin. (3) cu: (1) clarificarea corelării cu alin. (9) dacă firma a aplicat amortizare accelerată în cursul anului; (2) precizarea expresă că pentru firmele de la alin. (4) regularizarea vizează doar profitul și investițiile din perioada de impozit pe profit; (3) corectarea formei articulate «contribuabilii».",
+        "argumentation": "O firmă cu pierdere în T1 poate opta pentru amortizare accelerată crezând că pierde scutirea; fără regulă de corelare cu art. 22 alin. (9), regularizarea anuală creează risc de litigii la controlul ANAF. De asemenea, trimiterea generică la alin. (4) nu lămurește exact plafonul pentru firmele trecute de la micro în cursul anului.",
+        "otherComments": "Pentru a evita respingerea la CCR pe art. 138 alin. (5) din Constituție, Parlamentul trebuie să solicite Guvernului fișa financiară prevăzută de art. 15 din Legea nr. 500/2002 înainte de vot și să indice acoperirea diminuării de venituri. Soluția de intrare în vigoare la 6 luni și aplicarea de la anul fiscal următor respectă art. 4 din Codul fiscal."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -72,32 +84,33 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 26377,
+      "durationMs": 28327,
       "sourceEndMarker": "SF-804DD37A",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Firmele cu trimestre pe pierdere își pot recupera la final de an scutirea pentru investiții",
-      "verdictShort": "Firmele care investesc într-un trimestru cu pierdere, dar încheie anul pe profit, nu ar mai pierde scutirea de impozit pentru acea investiție. Măsura e utilă și nu ia drepturi nimănui, dar îi lipsesc costul bugetar și câteva precizări de calcul.",
-      "initiatorClaim": "Inițiatorii spun că regula actuală dezavantajează firmele cu venituri sezoniere sau neuniforme, care pierd scutirea dacă pun în funcțiune investiția într-un trimestru cu pierdere. Ei propun ca facilitatea să fie raportată la rezultatul întregului an.",
-      "realityCheck": "Textul înlocuiește regula care interzice recalcularea cu o regularizare anuală opțională, plafonată la profitul contabil brut anual, la valoarea investițiilor eligibile și la impozitul anual. Firma deduce doar diferența pozitivă față de scutirea deja primită, deci facilitatea nu se acordă de două ori. Proiectul nu spune ce se întâmplă când recalcularea dă o sumă mai mică decât scutirea din timpul anului, iar costul pentru buget nu este estimat.",
-      "blindSpotsCaught": "Regularizarea este formulată ca opțiune („pot regulariza”) și derogă expres doar de la alin. (2), fără să precizeze cum se corelează scutirea suplimentară cu obligația de repartizare la rezerve a profitului scutit, prevăzută în același articol. În plus, listele de susținere ale deputaților poartă titlul „Lege pentru completarea Legii nr. 227/2015”, diferit de titlul proiectului, „pentru modificarea art. 22”, neconcordanță care ar trebui clarificată.",
-      "constitutionalityNote": "Nu se observă un conflict vădit cu Constituția. Aplicarea numai pentru viitor respectă art. 15 alin. (2), iar corelarea scutirii cu rezultatul anual este compatibilă cu așezarea justă a sarcinilor fiscale din art. 56 alin. (2). Rămân două puncte de corectat: claritatea cerută de art. 1 alin. (5), pentru cazul diferenței negative, și fundamentarea bugetară, inclusiv solicitarea informării Guvernului potrivit art. 111 alin. (1), dacă sunt afectate veniturile bugetului de stat.",
+      "plainTitle": "Firmele cu pierdere într-un trimestru pot recupera la final de an scutirea pentru investiții",
+      "verdictShort": "Firmele care cumpără utilaje într-un trimestru slab, dar închid anul pe profit, nu ar mai pierde scutirea de impozit pentru acea investiție. Măsura e utilă și nu ia drepturi nimănui, însă costul pentru buget nu este estimat.",
+      "initiatorClaim": "Inițiatorii spun că regula actuală dezavantajează firmele cu venituri sezoniere sau neuniforme, care pierd scutirea dacă pun în funcțiune investiția într-un trimestru cu pierdere. Ei vor ca facilitatea să fie raportată la rezultatul întregului an.",
+      "realityCheck": "Proiectul elimină regula că impozitul nu se recalculează când trimestrul investiției are pierdere și permite o regularizare prin declarația anuală. De exemplu, o firmă cu pierdere în trimestrul în care pune în funcțiune un utilaj de 200.000 lei, dar cu profit anual de 300.000 lei, ar putea recupera o scutire de până la 32.000 lei, la cota de 16%. Efectul e mai larg decât cazul pierderii: câștigă și firmele al căror profit până la data investiției era mai mic decât valoarea ei, iar încasările statului pot scădea cu o sumă pe care proiectul nu o estimează.",
+      "blindSpotsCaught": "Regularizarea privește doar investițiile de la art. 22 alin. (1), nu și profitul investit în învățământul profesional-dual, scutit prin alin. (1^1). Textul nu spune expres că investiția făcută într-un trimestru cu pierdere intră în calcul: rezultă din formula anuală și din eliminarea vechii interdicții, dar o precizare ar preveni disputele cu Fiscul.",
+      "constitutionalityNote": "Nu apare un conflict evident cu drepturile fundamentale, iar aplicarea doar pentru anii fiscali viitori respectă art. 15 alin. (2) din Constituție. Punctul sensibil este impactul bugetar: art. 111 alin. (1) cere solicitarea informării Guvernului când o inițiativă implică modificarea bugetului de stat. Formularea este în general previzibilă, cu mici clarificări utile în raport cu art. 1 alin. (5).",
       "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Art. I (art. 22 alin. (3) Cod fiscal): firmele plătitoare de impozit pe profit trimestrial care investesc într-un trimestru cu pierdere pot recupera scutirea prin declarația anuală, dacă încheie anul cu profit și au impozit de plată. Câștigă mai ales activitățile sezoniere.",
-        "Art. II alin. (2): regula se aplică numai anilor fiscali care încep cel mai devreme la data intrării în vigoare. Firmele care au pierdut deja scutirea în anii anteriori nu o recuperează, iar pentru anul calendaristic în care legea intră în vigoare la mijlocul lui rămâne regula veche.",
-        "Art. I reglementează doar diferența pozitivă. Dacă profitul scade spre finalul anului și scutirea recalculată este mai mică decât cea acordată trimestrial, textul nu spune dacă firma păstrează avantajul sau plătește diferența.",
-        "Expunerea de motive admite că încasările din impozitul pe profit pot scădea, dar nu dă nicio sumă și lasă estimarea pe seama informațiilor Guvernului și a fișei financiare."
+        "Art. I: firmele care plătesc impozit pe profit trimestrial pot recupera, prin declarația anuală, scutirea pierdută azi când trimestrul punerii în funcțiune are pierdere contabilă.",
+        "Art. I: regularizarea folosește profitul întregului an, deci ajută și firmele care au avut profit, dar prea mic la data investiției. Ele s-ar apropia de regula aplicată deja firmelor cu impozit anual, potrivit art. 22 alin. (2).",
+        "Art. I: scutirea are trei limite: profitul contabil brut anual, valoarea investițiilor eligibile și impozitul pe profit al anului. Scutirea deja acordată se scade, ceea ce previne dubla folosire.",
+        "Art. II: legea intră în vigoare la 6 luni de la publicare și se aplică numai anilor fiscali care încep după aceea. Investițiile din anii fiscali începuți anterior rămân sub regula veche.",
+        "Expunerea de motive admite că încasările pot scădea, dar nu dă nicio sumă și lasă calculul pe seama unei fișe financiare viitoare."
       ],
       "senatForm": {
         "articleRef": "Art. I – art. 22 alin. (3) Cod fiscal",
-        "proposalContent": "Susțin regularizarea anuală. Propun completarea alin. (3) cu două precizări: tratamentul fiscal al cazului în care scutirea recalculată este mai mică decât cea acordată în cursul anului și modul de repartizare la rezerve a profitului aferent scutirii suplimentare.",
-        "argumentation": "Textul reglementează doar diferența pozitivă. Fără o regulă pentru diferența negativă și pentru rezerve, firmele și ANAF pot aplica diferit legea, cu risc de litigii și accesorii. Art. 1 alin. (5) din Constituție cere norme clare și previzibile, iar corectarea este simplă și nu schimbă scopul proiectului.",
-        "otherComments": "Solicit publicarea fișei financiare cu numărul estimat de firme beneficiare și impactul anual asupra încasărilor din impozitul pe profit. Recomand și corectarea exprimării „Pentru contribuabili care” în „Pentru contribuabilii care”, precum și clarificarea titlului diferit de pe listele de susținere ale deputaților."
+        "proposalContent": "Susțin regularizarea anuală. Propun să se adauge: „Regularizarea se aplică și investițiilor puse în funcțiune într-un trimestru în care s-a înregistrat pierdere contabilă.” Propun și corectarea formei „contribuabili” în „contribuabilii”.",
+        "argumentation": "Azi, o firmă sezonieră pierde scutirea dacă pune utilajul în funcțiune într-un trimestru cu pierdere, chiar dacă încheie anul pe profit. Regularizarea corectează situația și apropie regimul trimestrial de cel anual. Mențiunea expresă ar evita interpretări diferite la controlul fiscal.",
+        "otherComments": "Solicit publicarea fișei financiare înainte de vot, cu numărul firmelor vizate și scăderea estimată a încasărilor. Expunerea de motive recunoaște impactul, dar nu îl cuantifică. Ar fi utilă și actualizarea normelor metodologice, cu un exemplu de calcul pentru regularizarea anuală."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -105,42 +118,57 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 72805,
+      "durationMs": 51661,
       "sourceEndMarker": "SF-804DD37A",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Firmele pot recalcula anual scutirea de impozit pentru profitul reinvestit",
-      "verdictShort": "Firmele care fac investiții eligibile și obțin profit mai târziu în același an ar putea recupera o facilitate fiscală rămasă neutilizată. Proiectul este favorabil investițiilor, cu un cost bugetar care trebuie cuantificat și câteva formulări de clarificat.",
-      "initiatorClaim": "Inițiatorii urmăresc să ajute firmele cu venituri sezoniere sau rezultate fluctuante, pentru care momentul punerii în funcțiune a investiției limitează folosirea scutirii. Soluția propusă este raportarea facilității la rezultatul anual.",
-      "realityCheck": "Art. I permite regularizarea anuală a scutirii pentru investițiile eligibile puse în funcțiune în același an fiscal, inclusiv prin valorificarea profitului contabil obținut ulterior investiției. Beneficiul este limitat de profitul contabil brut anual, valoarea investițiilor eligibile și impozitul pe profit calculat anual, din scutirea recalculată scăzându-se scutirea deja acordată. Măsura poate reduce veniturile bugetare și presupune un calcul suplimentar pentru firmele care aleg regularizarea; microîntreprinderile care rămân exclusiv la impozitarea veniturilor nu primesc acest beneficiu.",
-      "blindSpotsCaught": "Explicația despre pierderea din trimestrul investiției trebuie nuanțată: chiar prima teză păstrează calculul pe profit contabil cumulat de la începutul anului, deci pierderea izolată a unui trimestru nu descrie singură eligibilitatea. În plus, regularizarea este opțională, iar textul reglementează expres numai diferența pozitivă; tratamentul situației în care scutirea anuală recalculată este mai mică decât cea deja acordată merită precizat. Noua teză folosește termenul general «contribuabili», deși contextul vizează plătitorii trimestriali.",
-      "constitutionalityNote": "Nu rezultă o problemă evidentă de constituționalitate. Pentru art. 1 alin. (5), sunt utile precizări privind beneficiarii regularizării și diferențele negative, fără ca aceste neclarități să transforme măsura într-una cu risc ridicat. Art. 23 alin. (12), privind pedepsele, nu este incident. Art. II asigură aplicarea pentru viitor, în acord cu art. 15 alin. (2). Criteriile fiscale și investiționale nu indică, prin ele însele, o discriminare contrară art. 16 sau art. 56. Modificarea veniturilor bugetare impune solicitarea informării Guvernului potrivit art. 111 alin. (1) și fundamentarea financiară; simpla diminuare a unui venit nu echivalează automat cu stabilirea unei cheltuieli fără sursă de finanțare, în sensul art. 138 alin. (5).",
-      "euLawNote": "Art. 107 alin. (1) TFUE este relevant pentru evaluarea eventualului caracter selectiv al avantajului fiscal. Textul nu rezervă regularizarea unor firme nominalizate, unor sectoare sau capitalului de o anumită origine și nu introduce o exclusivitate concurențială. Totuși, caracterul general afirmat în expunerea de motive nu înlocuiește analiza selectivității în cadrul sistemului fiscal aplicabil. Directivele (UE) 2018/958 și 2015/1535 nu sunt incidente: proiectul nu reglementează accesul la o profesie și nu introduce reguli tehnice pentru produse sau servicii digitale.",
+      "plainTitle": "Firmele pot recupera anual scutirea nefolosită pentru profitul reinvestit",
+      "verdictShort": "Firmele care plătesc trimestrial impozitul pe profit vor putea beneficia de scutire și pe baza profitului realizat ulterior investiției, în același an fiscal. Este o corecție favorabilă investițiilor, fără taxe, sancțiuni sau obligații noi pentru cetățeni.",
+      "initiatorClaim": "Inițiatorii urmăresc să ajute firmele cu venituri sezoniere sau rezultate fluctuante, care pierd posibilitatea folosirii scutirii din cauza momentului punerii investiției în funcțiune. Soluția propusă este regularizarea anuală a facilității.",
+      "realityCheck": "Art. I înlocuiește interdicția recalculării cu posibilitatea unei regularizări anuale, în limitele profitului contabil brut anual, investițiilor eligibile și impozitului anual calculat, scăzând scutirea deja acordată. Beneficiarii sunt plătitorii de impozit pe profit; microîntreprinderile care trec la acest impozit rămân supuse limitelor speciale din alin. (4). Art. II exclude anii fiscali începuți înaintea intrării în vigoare, astfel încât avantajul poate deveni utilizabil mult după publicare.",
+      "blindSpotsCaught": "Reperul actual este profitul contabil brut cumulat de la începutul anului, nu simplul rezultat izolat al trimestrului invocat în justificare. Derogarea expresă de la alin. (2) permite folosirea profitului ulterior investiției, dar nu înlătură celelalte condiții ale facilității și nici regulile speciale pentru trecerea de la microîntreprindere la impozitul pe profit.",
+      "constitutionalityNote": "Nu rezultă o problemă constituțională majoră. Aplicarea exclusiv pentru ani fiscali viitori respectă neretroactivitatea din art. 15 alin. (2), iar termenul de șase luni sprijină previzibilitatea. Pentru art. 1 alin. (5), este utilă precizarea expresă a beneficiarilor regularizării și a raportului cu alin. (5). Diminuarea veniturilor bugetare impune solicitarea informațiilor Guvernului potrivit art. 111 alin. (1) și fundamentarea financiară; nu reprezintă automat o cheltuială nouă în sensul art. 138 alin. (5). Art. 23 alin. (12) nu este incident: proiectul nu instituie pedepse.",
+      "euLawNote": "Art. 107 alin. (1) TFUE este relevant pentru eventuala selectivitate a avantajului fiscal. Regularizarea nu introduce explicit preferințe după sector, originea capitalului sau proveniența echipamentelor și poate reduce dezavantajul firmelor cu rezultate sezoniere. Totuși, caracterul general nu se stabilește numai prin absența acestor criterii, ci prin raportare la sistemul fiscal de referință și la contribuabili comparabili. Din modificare nu rezultă, prin ea însăși, necesitatea notificării unui ajutor de stat nou. Directivele 2018/958 și 2015/1535 nu sunt incidente.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Art. I: firmele plătitoare de impozit pe profit trimestrial ar putea deduce suplimentar, prin declarația anuală, scutirea pentru investiții care nu a putut fi folosită integral în cursul anului. Efectul urmărit este reducerea impozitului datorat de aceste firme.",
-        "Art. I: facilitatea păstrează investițiile eligibile de la alin. (1), respectă regulile de la alin. (4) și scade avantajul deja acordat trimestrial. Nu introduce dreptul de a transfera investițiile nevalorificate fiscal către alți ani.",
-        "Art. II: aplicarea începe numai pentru anii fiscali care încep la intrarea în vigoare sau ulterior, după termenul de șase luni de la publicare. Firmele nu pot redeschide, în baza acestei modificări, anii fiscali începuți anterior."
+        "Art. I: firmele cu investiții eligibile și profit realizat ulterior în același an pot obține o scutire suplimentară prin declarația anuală. Scutirea pentru profitul reinvestit există deja; noutatea este regularizarea.",
+        "Art. I: se deduce numai diferența pozitivă față de scutirea deja acordată. Textul nu introduce recuperarea unei diferențe negative, iar alin. (5), nemodificat, păstrează regula nerecalculării când anul se încheie cu pierdere contabilă.",
+        "Art. II: legea intră în vigoare după șase luni și se aplică numai anilor fiscali începuți de atunci. Pentru o firmă cu an calendaristic, intrarea în vigoare în cursul lui 2027 ar însemna aplicarea începând cu anul fiscal 2028.",
+        "Condițiile existente privind activele noi, constituirea rezervelor și păstrarea investițiilor rămân aplicabile. Proiectul poate reduce veniturile bugetare și presupune un calcul anual suplimentar pentru firmele care aleg regularizarea."
       ],
       "senatForm": {
         "articleRef": "Art. I – art. 22 alin. (3) din Codul fiscal",
-        "proposalContent": "Precizați expres că regularizarea privește contribuabilii care plătesc impozitul pe profit trimestrial. Clarificați tratamentul diferenței negative dintre scutirea anuală recalculată și cea acordată în cursul anului, în corelare cu regulile existente.",
-        "argumentation": "Trimiterea generală la «contribuabili» poate crea interpretări diferite privind beneficiarii. Textul permite deducerea diferenței pozitive, dar nu explică situația inversă. Clarificarea sprijină aplicarea unitară și previzibilitatea cerută de art. 1 alin. (5) din Constituție.",
-        "otherComments": "Susțin soluția de principiu și aplicarea exclusiv pentru anii fiscali începuți după intrarea în vigoare sau chiar la acea dată. Cuantificați diminuarea veniturilor bugetare și fundamentați-o prin informarea Guvernului, potrivit art. 111 alin. (1) din Constituție, și fișa financiară prevăzută de art. 15 din Legea nr. 500/2002."
+        "proposalContent": "Precizați expres că regularizarea este opțională pentru contribuabilii cu declarare și plată trimestrială, că diferența negativă nu determină recuperarea scutirii legal acordate în cursul anului și că rămân aplicabile condițiile și obligațiile de la art. 22 alin. (4)–(9).",
+        "argumentation": "Textul permite deducerea numai a diferenței pozitive, iar alin. (5) păstrează scutirea când anul se încheie cu pierdere contabilă. Corelarea expresă evită interpretări divergente și confirmă că regularizarea nu înlătură obligația păstrării activelor ori celelalte condiții existente.",
+        "otherComments": "Susțin soluția de principiu. Fundamentați diminuarea veniturilor bugetare potrivit art. 111 alin. (1) din Constituție și art. 15 din Legea nr. 500/2002. Păstrați aplicarea numai pentru anii fiscali care încep la sau după intrarea în vigoare, inclusiv pentru contribuabilii cu an fiscal modificat."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
-  "check": {
-    "analysis": "2026-12-23T11:48:52.859Z",
-    "checkedAt": "2026-12-23T14:03:28.382Z",
-    "model": "claude",
-    "modelId": "claude-opus-5-5",
-    "corrected": [],
-    "disagreements": []
-  }
+  "history": [
+    {
+      "riskScore": 2,
+      "riskLevel": "green",
+      "analyzedAt": "2026-12-23T11:48:52.859Z",
+      "method": "whole-text-v1",
+      "textChars": 1897,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:16:46.834Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

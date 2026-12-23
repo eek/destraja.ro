@@ -15,7 +15,7 @@
     "inForce": "2026-12-19",
     "portalId": 317337
   },
-  "updatedAt": "2026-12-23T17:13:37.836Z",
+  "updatedAt": "2026-12-23T19:24:15.012Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "ordonanta",
@@ -28,16 +28,30 @@
   "promptVersion": "634ff22e",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/oug-56-2026.json",
     "form": "ordonanta",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 429 pentru https://legislatie.just.ro/Public/DetaliiDocument/275352 (titlu: „429 Too Many Requests”, 1203 caractere, început: „429 Too Many Requests 429 Too Many Requests nginx/1.24.0 (Ubuntu)”)"
+    "textHash": "32827ffd16ccbb4a",
+    "fetchedAt": "2026-12-23T18:59:21.900Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 0,
+    "articlesShown": 0,
+    "before": "2026-12-19",
+    "articlesChanged": 0,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 1654,
+    "truncated": false,
+    "included": true,
+    "key": "90d4fb6165e8b6e9"
   },
   "consensus": {
     "riskScore": 2,
     "riskLevel": "green",
-    "plainTitle": "Fermierii pot primi o parte din subvenție mai devreme, dacă ministrul aprobă prin ordin",
-    "summaryTlDr": "Fermierii cu dosarul complet pot primi subvenția la nivelul minim fără să aștepte verificarea tuturor cererilor. Banii nu vin însă automat: ministrul agriculturii alege prin ordin intervențiile, iar ordonanța nu îi fixează un termen.",
-    "citizenOneLiner": "Permite plata mai devreme a subvențiilor fermierilor, la cuantumul minim, pentru intervențiile alese prin ordin de ministru, și ridică la 30% avansul pentru promovarea produselor agricole.",
+    "plainTitle": "Fermierii pot primi mai devreme subvenția minimă, fără să aștepte toate dosarele",
+    "summaryTlDr": "Fermierii cu dosarul complet pot primi subvenția la nivelul minim fără să aștepte verificarea tuturor cererilor. Banii nu vin însă automat: ministrul Agriculturii alege prin ordin intervențiile, iar ordonanța nu îi dă niciun termen.",
+    "citizenOneLiner": "Permite plata subvenției minime către fermieri înainte de verificarea tuturor cererilor și ridică la 30% avansul pentru programele de promovare a produselor agricole.",
     "unrelated": {
       "flaggedBy": [],
       "answered": [
@@ -45,56 +59,55 @@
         "claude",
         "codex"
       ],
-      "mainSubject": "Plata mai rapidă a fondurilor europene agricole: subvenții pentru fermieri și avansuri pentru programele de promovare",
+      "mainSubject": "Plata mai rapidă a fondurilor europene agricole gestionate de APIA: subvenții și avansuri",
       "items": [],
       "mentions": []
     },
-    "initiatorClaim": "Guvernul spune că fermierii duc lipsă de bani din cauza scumpirii îngrășămintelor și a combustibilului și că trebuie plătiți mai repede. Mai spune că avansul pentru programele de promovare trebuie adus la noul plafon european de 30%.",
-    "realityCheck": "Ordonanța nu mărește subvențiile, ci permite plata mai devreme a unei părți din ele, la cuantumul minim din Planul strategic PAC, numai pentru intervențiile trecute în ordinul ministrului. Condiția dosarului complet și verificat, precum și plata ulterioară a diferenței apar doar în preambul, nu și în articol. Pentru programele de promovare, plafonul avansului crește de la 20% la 30% din contribuția UE, tot cu garanție bancară sau depozit în numerar.",
+    "initiatorClaim": "Guvernul spune că fermierii au nevoie urgentă de bani, din cauza scumpirii îngrășămintelor și a combustibilului, și că avansul pentru programele de promovare trebuie adus la noul plafon european de 30%.",
+    "realityCheck": "Ordonanța nu crește subvențiile, ci permite ca o parte din bani să fie plătită mai devreme, pentru intervențiile alese anual prin ordin de ministru. Condiția dosarului complet și plata ulterioară a diferenței până la cuantumul final sunt explicate în preambul, dar nu apar în articol. A doua schimbare ridică de la 20% la 30% avansul maxim pentru programele de promovare, cu garanție bancară sau depozit în numerar.",
     "affectedGroups": [
       "Agricultură & Mediu",
       "IMM & Antreprenori"
     ],
     "senatForm": {
-      "articleRef": "Articol unic, art. 10 alin. (1) și (4)",
-      "proposalContent": "La alin. (1) se adaugă: „Ordinul se emite anual, până la 15 noiembrie. Plata la cuantumul minim se face fermierilor cu documente complete și verificări finalizate, iar diferența se plătește în 30 de zile de la stabilirea cuantumului final.” La alin. (4) se precizează acordurile de grant cărora li se aplică plafonul de 30%.",
-      "argumentation": "Măsura ajută fermierii, dar condițiile plății minime și plata diferenței apar doar în preambul, care nu creează drepturi. Fără termen pentru ordin și pentru diferență, banii pot întârzia exact când sunt necesari. Regula tranzitorie este anunțată în preambul, dar lipsește din articol.",
-      "otherComments": "Susțin aprobarea ordonanței cu aceste clarificări. Propun ca ordinul ministrului să arate motivele pentru care o intervenție este inclusă sau exclusă, iar APIA să publice periodic sumele plătite la cuantumul minim și diferențele rămase de plată, pe fiecare intervenție."
+      "articleRef": "Art. 10 alin. (1) din OUG nr. 85/2023",
+      "proposalContent": "După alin. (1) se introduce alin. (1^1): „Ordinul prevăzut la alin. (1) se emite până la 30 noiembrie a fiecărui an. Cuantumul minim se plătește fermierilor cu documente complete și verificări finalizate, iar diferența până la cuantumul final se plătește în cel mult 30 de zile de la stabilirea acestuia.”",
+      "argumentation": "Ordonanța permite plata mai devreme a cuantumului minim, dar nu fixează un termen pentru ordinul ministrului și nu prevede în articol cine primește banii și când vine diferența. Aceste reguli apar doar în preambul, care nu creează drepturi. Un termen clar le permite fermierilor să își planifice cheltuielile și respectă cerința de previzibilitate a legii.",
+      "otherComments": "La alin. (4) ar fi utilă o normă tranzitorie care să spună ce plafon al avansului, 20% sau 30%, se aplică acordurilor de grant semnate înainte de 1 decembrie 2026, conform Regulamentului (UE) 2026/1700. Preambulul anunță reguli de aplicare în timp, dar articolul unic nu le conține."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 50686,
+      "durationMs": 61782,
       "sourceEndMarker": "SF-32827FFD",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Plăți mai rapide pentru fermieri și avans de 30% la promovarea agricolă",
-      "verdictShort": "O ordonanță tehnică și utilă care deblochează mai repede banii europeni pentru fermieri și aliniază avansul programelor de promovare agricolă la noul plafon UE de 30%. Nu impune sarcini noi și nu afectează bugetul de stat, însă lasă câteva detalii importante nereglementate în textul efectiv.",
-      "initiatorClaim": "Guvernul susține că scumpirea îngrășămintelor și a combustibililor din cauza crizei din Orientul Mijlociu creează o criză de lichiditate pentru fermieri, iar alinierea rapidă la regulamentele UE previne pierderea a circa 4 milioane de euro din fondurile de promovare agricolă.",
-      "realityCheck": "În practică, ordonanța dă Ministerului Agriculturii baza legală să stabilească anual, prin ordin, intervențiile PAC la care APIA plătește fermierilor cuantumul minim fără să mai aștepte finalizarea tuturor dosarelor la nivel național, și ridică de la 20% la 30% plafonul avansului pentru programele de promovare agricolă. Deși utilă, ordonanța omite chiar în textul normativ regula tranzitorie anunțată în preambul pentru contractele de promovare și lasă integral la ordinul de ministru condițiile plății parțiale și ale regularizării ulterioare.",
-      "blindSpotsCaught": "Preambulul ordonanței afirmă explicit că majorarea avansului de la 20% la 30% „impune stabilirea unor reguli clare privind aplicarea în timp” pentru respectarea contractelor anterioare și menționează data de delimitare de 1 decembrie 2026 din regulamentul UE, dar Articolul unic nu conține nicio dispoziție tranzitorie în acest sens. În plus, pentru majorarea avansului la 30%, regulamentul european era adoptat încă din 14 iulie 2026, iar acordurile de grant se semnează până pe 21 aprilie 2027, deci urgența invocată în decembrie 2026 ascunde parțial o întârziere administrativă a ministerului.",
-      "constitutionalityNote": "Ordonanța nu încalcă drepturi fundamentale și nu introduce efecte retroactive punitive, dar prezintă două vulnerabilități minore raportate la Constituție: (1) lipsa normei tranzitorii promise în preambul și formularea sumară a delegării către ordinul de ministru la art. 10 alin. (1) diminuează claritatea și previzibilitatea legii (art. 1 alin. (5)); (2) motivarea situației extraordinare (art. 115 alin. (4)) este solidă pentru deblocarea plăților către fermieri după 1 decembrie, dar mai slabă pentru alin. (4), care transpune o modificare UE cunoscută din iulie 2026.",
-      "euLawNote": "Ordonanța pune în aplicare directă Regulamentul (UE) 2021/2.116 (art. 44 alin. (2) și (6) privind plățile directe și avansurile FEGA), Regulamentul (UE) 2021/2.115 (flexibilitatea cuantumurilor în Planul strategic PAC) și Regulamentul de punere în aplicare (UE) 2015/1.831, modificat prin Regulamentul de punere în aplicare (UE) 2026/1.700 din 14 iulie 2026, care a majorat de la 20% la 30% plafonul maxim al avansului pentru programele simple de promovare agricolă din Regulamentul (UE) nr. 1.144/2014.",
+      "plainTitle": "Plăți mai rapide pentru fermieri și avans mărit la 30% pentru promovare agricolă",
+      "verdictShort": "Ordonanța este benignă și utilă în practică: deblochează plăți mai rapide către fermierii cu dosarele complete și aliniază avansul la programele de promovare agricolă la plafonul european de 30%. Singurele hibe sunt de redactare și tehnică legislativă: lipsește norma tranzitorie promisă chiar în preambul, iar detaliile plăților parțiale sunt lăsate integral la ordin de ministru.",
+      "initiatorClaim": "Guvernul justifică măsura prin criza de lichiditate a fermierilor, scumpirea îngrășămintelor și combustibililor pe fondul crizei din Orientul Mijlociu și nevoia de aliniere urgentă la modificările europene din 2026 privind avansurile pentru promovarea produselor agricole.",
+      "realityCheck": "Articolul unic modifică doar două alineate din OUG nr. 85/2023: împuternicește ministrul agriculturii să stabilească anual intervențiile FEGA la care APIA poate plăti cuantumul minim înainte de finalizarea tuturor dosarelor pe intervenție și ridică de la 20% la 30% plafonul avansului pentru programele de promovare agricolă (păstrând obligația garanției bancare sau a depozitului în numerar). Nu impune taxe, sancțiuni sau poveri bugetare naționale (sumele FEGA fiind rambursate lunar de Comisia Europeană), însă regulile de selecție a intervențiilor și mecanismul de regularizare a diferenței rămân complet în afara textului ordonanței, la discreția ordinului de ministru.",
+      "blindSpotsCaught": "Contradicție internă între motivare și textul normativ: preambulul anunță „stabilirea unor reguli clare privind aplicarea în timp a noilor dispoziții” în raport cu data-limită europeană de 1 decembrie 2026, dar articolul unic nu include niciun articol tranzitoriu. De asemenea, în preambul apare o eroare materială de citare („Legea nr. 1/2024” în loc de Legea nr. 1/2004 privind APIA), iar procedura de plată a diferenței după plata cuantumului minim există doar în explicațiile din preambul, nu și în norma propriu-zisă.",
+      "constitutionalityNote": "În ansamblu nu ridică probleme grave de neconstituționalitate, dar are două vulnerabilități tehnice: (1) pe art. 1 alin. (5) (claritate și previzibilitate), omisiunea normei tranzitorii promise în preambul și delegarea integrală către ordin de ministru a condițiilor pentru plățile la cuantumul minim; (2) pe art. 115 alin. (4) (urgența), justificarea e solidă pentru plățile curente către fermieri după 1 decembrie 2026, dar mai slabă pentru majorarea avansului la promovare, întrucât regulamentul european a fost adoptat încă din 14 iulie 2026, iar acordurile de grant se semnează până în aprilie 2027.",
+      "euLawNote": "Aliniază legislația națională la Regulamentul (UE) 2021/2.116 (art. 44 alin. (2) și (6)) și Regulamentul (UE) 2021/2.115 (flexibilitatea gestionării plăților directe PAC), precum și la Regulamentul de punere în aplicare (UE) 2026/1.700 al Comisiei din 14 iulie 2026, care a modificat art. 13 alin. (3) din Regulamentul (UE) 2015/1.831 pentru a crește plafonul avansului de la 20% la 30%. Regulamentele UE sunt direct aplicabile, iar OUG elimină plafonul național depășit de 20% care bloca APIA să aplice noua limită.",
       "affectedGroups": [
-        "Agricultură & Mediu",
-        "IMM & Antreprenori"
+        "Agricultură & Mediu"
       ],
       "keyFindings": [
-        "Fermierii care depun din timp documentele justificative și trec verificările APIA primesc mai devreme o plată inițială la cuantumul minim din Planul strategic PAC 2023-2027, fără să mai fie blocați de dosarele altor solicitanți (Articol unic, modificarea art. 10 alin. (1) din OUG nr. 85/2023).",
-        "Organizațiile din sectorul agroalimentar selectate în programele europene de informare și promovare a produselor agricole pot cere de la APIA un avans de până la 30% din contribuția UE, față de 20% anterior, cu garanție bancară sau depozit în numerar (Articol unic, modificarea art. 10 alin. (4) din OUG nr. 85/2023).",
-        "Mecanismul plății parțiale de la art. 10 alin. (1) nu este detaliat în ordonanță: textul nu consacră expres obligația de plată a diferenței până la cuantumul final și nici criteriile de eligibilitate, delegând totul către ordinele anuale ale ministrului agriculturii."
+        "Fermierii care au depus toate documentele justificative pot primi mai repede banii din subvențiile europene (art. 10 alin. (1) modificat): MADR stabilește anual prin ordin intervențiile FEGA pentru care APIA plătește cuantumul minim din Planul Strategic 2023-2027 fără a mai aștepta finalizarea verificărilor pentru toți solicitanții acelei intervenții.",
+        "Organizațiile care derulează programe europene de informare și promovare a produselor agricole (inclusiv cele două programe aprobate pentru România în octombrie 2026) pot cere acum un avans de până la 30% din contribuția UE, față de 20% anterior, cu aceeași condiție de garanție bancară sau depozit în numerar (art. 10 alin. (4) modificat).",
+        "Deși preambulul afirmă explicit că modificarea plafonului de avans impune reguli clare de aplicare în timp pentru a proteja contractele anterioare, dispozitivul ordonanței nu conține nicio dispoziție tranzitorie, iar la art. 10 alin. (1) lipsește regula expresă privind plata ulterioară a diferenței până la cuantumul final."
       ],
       "senatForm": {
-        "articleRef": "Articol unic (art. 10 alin. 1 și 4 OUG 85/2023)",
-        "proposalContent": "Completarea art. 10 alin. (1) cu obligația APIA de a plăti diferența până la cuantumul final după definitivarea verificărilor, precum și introducerea unui articol tranzitoriu care precizează expres că plafonul de avans de 30% de la alin. (4) se aplică acordurilor de grant semnate începând cu 1 decembrie 2026.",
-        "argumentation": "Preambulul OUG recunoaște necesitatea unor reguli clare de aplicare în timp pentru avansul de 30% și explică mecanismul plății diferenței către fermieri, dar textul efectiv al articolului unic omite ambele reguli. Completarea asigură previzibilitatea legii (art. 1 alin. 5 din Constituție) și elimină riscul de blocaje administrative la APIA.",
-        "otherComments": "Măsurile de fond sunt benefice pentru lichiditatea fermierilor și absorbția fondurilor europene FEGA. O corecție punctuală în legea de aprobare a OUG consolidează securitatea juridică a plăților, fără a întârzia aplicarea deja începută."
+        "articleRef": "Art. unic (art. 10 alin. (1) și (4))",
+        "proposalContent": "Completarea art. 10 alin. (1) cu regula expresă că plata la cuantumul minim se face după verificările individuale, cu plata ulterioară a diferenței. Introducerea unui art. II tranzitoriu care să delimiteze aplicarea plafonului de 30% de la alin. (4) pentru acordurile de grant vizate de Regulamentul (UE) 2026/1.700.",
+        "argumentation": "Măsurile sprijină fermierii, dar textul lasă integral la ordin de ministru condițiile plății inițiale și regularizarea diferenței. În plus, deși preambulul invocă reguli clare de aplicare în timp pentru avansul de 30%, ordonanța omite complet norma tranzitorie, afectând previzibilitatea legii (art. 1 alin. 5 din Constituție).",
+        "otherComments": "Este oportună și corectarea, la aprobare, a trimiterii eronate la „Legea nr. 1/2024” din preambul (legea APIA este Legea nr. 1/2004). Susținem aprobarea rapidă a ordonanței cu aceste clarificări tehnice, fără blocarea plăților către fermieri."
       },
-      "ceFace": "Permite plata mai rapidă a cuantumului minim din subvențiile agricole pentru fermierii verificați și crește de la 20% la 30% avansul UE pentru programele de promovare agricolă.",
+      "ceFace": "Permite fermierilor cu dosarul complet să încaseze mai devreme cuantumul minim al subvențiilor UE și crește de la 20% la 30% avansul maxim pentru promovarea produselor agricole.",
       "unrelatedChanges": {
-        "mainSubject": "Gestionarea plăților și avansurilor din fonduri europene agricole (FEGA) prin APIA",
+        "mainSubject": "Accelerarea plăților și avansurilor APIA din fonduri europene agricole (FEGA)",
         "items": []
       },
       "reachedEnd": true,
@@ -103,37 +116,37 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 32265,
+      "durationMs": 25374,
       "sourceEndMarker": "SF-32827FFD",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Fermierii pot primi o parte din subvenție mai devreme, dacă ministrul aprobă prin ordin",
-      "verdictShort": "Fermierii cu dosarul complet pot primi subvenția la nivelul minim fără să aștepte verificarea tuturor cererilor. Banii nu vin însă automat: ministrul agriculturii alege prin ordin intervențiile, iar ordonanța nu îi fixează un termen.",
-      "initiatorClaim": "Guvernul spune că fermierii duc lipsă de bani din cauza scumpirii îngrășămintelor și a combustibilului și că trebuie plătiți mai repede. Mai spune că avansul pentru programele de promovare trebuie adus la noul plafon european de 30%.",
-      "realityCheck": "Ordonanța nu mărește subvențiile, ci permite plata mai devreme a unei părți din ele, la cuantumul minim din Planul strategic PAC, numai pentru intervențiile trecute în ordinul ministrului. Condiția dosarului complet și verificat, precum și plata ulterioară a diferenței apar doar în preambul, nu și în articol. Pentru programele de promovare, plafonul avansului crește de la 20% la 30% din contribuția UE, tot cu garanție bancară sau depozit în numerar.",
-      "blindSpotsCaught": "Preambulul vorbește despre „reguli clare privind aplicarea în timp” și despre data de 1 decembrie 2026, care delimitează regimul acordurilor de grant, dar articolul unic nu conține nicio regulă tranzitorie. Nu precizează deci dacă plafonul de 30% se aplică și acordurilor semnate anterior. În plus, nota de fundamentare invocă pierderi de circa 4 milioane de euro, sumă apropiată de întregul sprijin pentru cele două programe, deși ordonanța schimbă doar mărimea avansului.",
-      "constitutionalityNote": "Nu apare o încălcare evidentă a Constituției. Urgența cerută de art. 115 alin. (4) este mai ușor de susținut pentru plățile către fermieri, a căror perioadă a început la 1 decembrie, decât pentru programele de promovare, ale căror acorduri se pot semna până la 21 aprilie 2027. Sub aspectul clarității (art. 1 alin. (5)), lipsesc din articol condițiile plății minime, termenul diferenței și regula tranzitorie pentru avansul de 30%. Textul nu prevede aplicare retroactivă.",
-      "euLawNote": "Se aplică Regulamentul (UE) 2021/2116, al cărui art. 44 reglementează calendarul plăților și avansurile: potrivit preambulului, plățile care nu sunt avans se pot face de la 1 decembrie. Pentru programele de promovare, Regulamentul de punere în aplicare (UE) 2026/1700 a modificat art. 13 alin. (3) din Regulamentul (UE) 2015/1831 și a ridicat plafonul avansului de la 20% la 30% din contribuția maximă a UE. Ordonanța preia acest plafon, dar nu și delimitarea în timp a acordurilor.",
+      "plainTitle": "Fermierii pot primi mai devreme subvenția minimă, fără să aștepte toate dosarele",
+      "verdictShort": "Fermierii cu dosarul complet pot primi subvenția la nivelul minim fără să aștepte verificarea tuturor cererilor. Banii nu vin însă automat: ministrul Agriculturii alege prin ordin intervențiile, iar ordonanța nu îi dă niciun termen.",
+      "initiatorClaim": "Guvernul spune că fermierii au nevoie urgentă de bani, din cauza scumpirii îngrășămintelor și a combustibilului, și că avansul pentru programele de promovare trebuie adus la noul plafon european de 30%.",
+      "realityCheck": "Ordonanța nu crește subvențiile, ci permite ca o parte din bani să fie plătită mai devreme, pentru intervențiile alese anual prin ordin de ministru. Condiția dosarului complet și plata ulterioară a diferenței până la cuantumul final sunt explicate în preambul, dar nu apar în articol. A doua schimbare ridică de la 20% la 30% avansul maxim pentru programele de promovare, cu garanție bancară sau depozit în numerar.",
+      "blindSpotsCaught": "Preambulul vorbește despre nevoia unor „reguli clare privind aplicarea în timp” a noului avans, dar articolul unic nu conține nicio normă tranzitorie. Nu spune deci expres ce plafon se aplică acordurilor semnate înainte de 1 decembrie 2026, data invocată chiar de Guvern. În plus, nota de fundamentare avertizează asupra unor pierderi de circa 4 milioane de euro pentru 2026, deși acordurile de grant se pot încheia până la 21 aprilie 2027.",
+      "constitutionalityNote": "Nu se vede o problemă majoră de constituționalitate. Urgența cerută de art. 115 alin. (4) este motivată prin lipsa de lichidități a fermierilor și prin calendarul plăților, deși Guvernul intervine după 1 decembrie, când perioada de plată începuse deja. Punctul mai slab este previzibilitatea (art. 1 alin. (5)): condițiile plății minime și plata diferenței apar în preambul, nu în normă. Textul nu prevede aplicare retroactivă.",
+      "euLawNote": "Se aplică art. 44 din Regulamentul (UE) 2021/2116, privind avansurile și calendarul plăților directe, și art. 13 din Regulamentul de punere în aplicare (UE) 2015/1831, modificat prin Regulamentul (UE) 2026/1700, care ridică plafonul avansului pentru promovare de la 20% la 30%. Ordonanța preia plafonul de 30% și lasă plata minimă să funcționeze în limitele regulilor europene. Rămâne neclarificat regimul acordurilor semnate înainte de 1 decembrie 2026.",
       "affectedGroups": [
         "Agricultură & Mediu",
         "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Fermierii cu acte complete și verificări încheiate nu mai trebuie, în principiu, să aștepte administrarea tuturor cererilor din aceeași intervenție: pot primi întâi cuantumul minim (art. 10 alin. (1) din OUG nr. 85/2023, modificat).",
-        "Plata depinde de un ordin anual al ministrului agriculturii, care stabilește intervențiile acoperite. Ordonanța nu prevede criterii de alegere și nici un termen pentru ordin, deși perioada plăților care nu sunt avans a început la 1 decembrie.",
-        "Articolul nu spune când se plătește diferența până la cuantumul final. Preambulul promite această diferență, dar fermierul nu găsește în textul normativ un termen pe care să îl poată invoca.",
-        "Beneficiarii programelor de promovare a produselor agricole pot cere un avans de cel mult 30% din contribuția maximă a UE, față de 20% înainte (art. 10 alin. (4)). Cererea se depune în 30 de zile de la semnarea acordului de grant și trebuie însoțită de garanție.",
-        "Pentru cele două programe românești aprobate în 2026, cu sprijin FEGA de circa 4,08 milioane de euro, avansul maxim total crește de la aproximativ 815.000 la 1,22 milioane de euro. Este o plată mai devreme, nu o finanțare suplimentară."
+        "Art. 10 alin. (1): fermierii pot primi subvenția la nivelul cuantumului minim din Planul strategic PAC 2023-2027 înainte ca APIA să termine toate cererile pentru intervenția respectivă. Până acum, potrivit preambulului, un fermier cu acte complete aștepta stabilirea cuantumului final.",
+        "Art. 10 alin. (1): plata minimă depinde de un ordin anual al ministrului agriculturii, care alege intervențiile. Textul nu fixează un termen pentru ordin și nici criterii de alegere, deși plățile care nu sunt avansuri pot începe de la 1 decembrie.",
+        "Art. 10 alin. (4): avansul maxim pentru programele de promovare a produselor agricole crește de la 20% la 30% din contribuția maximă a UE. Beneficiarul depune cererea în 30 de zile de la semnarea acordului de grant și aduce o garanție bancară și/sau un depozit în numerar.",
+        "Creșterea avansului îi privește direct pe beneficiarii celor două programe românești aprobate în 2026, cu circa 4,08 milioane de euro din FEGA în total. La acest nivel, avansul maxim cumulat urcă de la aproximativ 815.000 la 1,22 milioane de euro.",
+        "Ordonanța nu introduce taxe, sancțiuni sau obligații noi pentru fermieri. Schimbă momentul plății, nu suma totală la care au dreptul."
       ],
       "senatForm": {
-        "articleRef": "Articol unic, art. 10 alin. (1) și (4)",
-        "proposalContent": "La alin. (1) se adaugă: „Ordinul se emite anual, până la 15 noiembrie. Plata la cuantumul minim se face fermierilor cu documente complete și verificări finalizate, iar diferența se plătește în 30 de zile de la stabilirea cuantumului final.” La alin. (4) se precizează acordurile de grant cărora li se aplică plafonul de 30%.",
-        "argumentation": "Măsura ajută fermierii, dar condițiile plății minime și plata diferenței apar doar în preambul, care nu creează drepturi. Fără termen pentru ordin și pentru diferență, banii pot întârzia exact când sunt necesari. Regula tranzitorie este anunțată în preambul, dar lipsește din articol.",
-        "otherComments": "Susțin aprobarea ordonanței cu aceste clarificări. Propun ca ordinul ministrului să arate motivele pentru care o intervenție este inclusă sau exclusă, iar APIA să publice periodic sumele plătite la cuantumul minim și diferențele rămase de plată, pe fiecare intervenție."
+        "articleRef": "Art. 10 alin. (1) din OUG nr. 85/2023",
+        "proposalContent": "După alin. (1) se introduce alin. (1^1): „Ordinul prevăzut la alin. (1) se emite până la 30 noiembrie a fiecărui an. Cuantumul minim se plătește fermierilor cu documente complete și verificări finalizate, iar diferența până la cuantumul final se plătește în cel mult 30 de zile de la stabilirea acestuia.”",
+        "argumentation": "Ordonanța permite plata mai devreme a cuantumului minim, dar nu fixează un termen pentru ordinul ministrului și nu prevede în articol cine primește banii și când vine diferența. Aceste reguli apar doar în preambul, care nu creează drepturi. Un termen clar le permite fermierilor să își planifice cheltuielile și respectă cerința de previzibilitate a legii.",
+        "otherComments": "La alin. (4) ar fi utilă o normă tranzitorie care să spună ce plafon al avansului, 20% sau 30%, se aplică acordurilor de grant semnate înainte de 1 decembrie 2026, conform Regulamentului (UE) 2026/1700. Preambulul anunță reguli de aplicare în timp, dar articolul unic nu le conține."
       },
-      "ceFace": "Permite plata mai devreme a subvențiilor fermierilor, la cuantumul minim, pentru intervențiile alese prin ordin de ministru, și ridică la 30% avansul pentru promovarea produselor agricole.",
+      "ceFace": "Permite plata subvenției minime către fermieri înainte de verificarea tuturor cererilor și ridică la 30% avansul pentru programele de promovare a produselor agricole.",
       "unrelatedChanges": {
-        "mainSubject": "Plata mai rapidă a fondurilor europene agricole: subvenții pentru fermieri și avansuri pentru programele de promovare",
+        "mainSubject": "Plata mai rapidă a fondurilor europene agricole gestionate de APIA: subvenții și avansuri",
         "items": []
       },
       "reachedEnd": true,
@@ -142,42 +155,65 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 68988,
+      "durationMs": 68701,
       "sourceEndMarker": "SF-32827FFD",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Plăți agricole mai rapide și avansuri mai mari pentru promovarea produselor",
-      "verdictShort": "Fermierii primesc o cale de acces mai rapid la sprijin, iar beneficiarii programelor de promovare pot solicita avansuri mai mari, cu garanție. Ordonanța este predominant utilă; principalele rezerve privesc aplicarea la acordurile existente și dependența plăților agricole de ordinul anual al ministrului.",
-      "initiatorClaim": "Guvernul invocă lipsa lichidităților, scumpirea inputurilor și întârzierile provocate de administrarea tuturor cererilor unei intervenții. Pentru promovarea produselor agricole, justifică majorarea avansului prin alinierea la cadrul european și necesitatea finanțării începerii programelor.",
-      "realityCheck": "Articolul unic creează temeiul pentru plata sprijinului la cuantumul minim înainte de finalizarea administrării tuturor cererilor, dar intervențiile eligibile sunt stabilite anual prin ordin MADR: intrarea în vigoare nu înseamnă plata automată către fiecare fermier. Pentru promovare, plafonul avansului crește cu 10 puncte procentuale din contribuția maximă a UE, fără majorarea prin această măsură a finanțării totale aprobate și cu păstrarea garanției. Deși preambulul discută protejarea condițiilor contractuale anterioare, articolul unic nu conține dispoziții tranzitorii explicite și nu acordă automat diferențe pentru avansurile deja plătite.",
-      "blindSpotsCaught": "Plata agricolă la cuantumul minim și avansul de 30% pentru promovare sunt mecanisme diferite. Data de 1 decembrie și plata ulterioară a diferenței către fermieri sunt explicate în preambul, fără a fi reglementate distinct în articolul unic. Tot în preambul apare necesitatea unor reguli tranzitorii pentru acordurile existente, dar asemenea reguli lipsesc din dispozitiv; simpla menționare a lor nu produce efecte normative.",
-      "constitutionalityNote": "Nu rezultă o afectare evidentă a drepturilor fundamentale. Art. 1 alin. (5) justifică o clarificare a aplicării plafonului la acordurile și cererile în curs, precum și criterii previzibile pentru selectarea intervențiilor prin ordin. Art. 23 alin. (12), privind legalitatea pedepselor, nu este incident: actul nu instituie pedepse. Potrivit art. 15 alin. (2), noul plafon nu justifică rescrierea retroactivă a efectelor deja consumate; aplicarea lui unor efecte viitoare ale raporturilor existente nu constituie, singură, retroactivitate. Pentru art. 115 alin. (4), preambulul oferă motive concrete de lichiditate, dar intervalul dintre reperele europene din iulie/octombrie și adoptarea din decembrie lasă discutabilă imposibilitatea folosirii procedurii legislative parlamentare. Aceasta este o vulnerabilitate de motivare, nu o neconstituționalitate demonstrată. Ordonanța produce deja efecte; aprobarea parlamentară nu este condiția începerii aplicării sale.",
-      "euLawNote": "Sunt incidente regulamentele PAC: Regulamentul (UE) 2021/2116, în special art. 44 la care trimite noul alin. (1), și Regulamentul (UE) 2021/2115 privind planurile strategice. Pentru promovare se aplică Regulamentul (UE) nr. 1144/2014 și art. 13 din Regulamentul de punere în aplicare (UE) 2015/1831, cu modificările aplicabile. Plata națională trebuie să respecte condițiile și domeniul temporal al normelor europene; preambulul nu poate înlocui aceste reguli și nici extinde aplicarea lor. Măsura privește aplicarea unor regulamente, nu transpunerea unei directive. Nu reglementează accesul la o profesie și nu introduce reguli tehnice pentru produse sau servicii digitale, astfel că nu rezultă incidența Directivei (UE) 2018/958 ori a procedurii TRIS din Directiva (UE) 2015/1535.",
+      "plainTitle": "Plăți mai rapide pentru fermieri și avansuri mai mari pentru promovarea produselor agricole",
+      "verdictShort": "Ordonanța facilitează accesul fermierilor și al beneficiarilor programelor de promovare la bani europeni, fără să introducă taxe, sancțiuni sau pierderi de drepturi. Riscul este redus: plata minimă depinde de ordinul ministrului, iar aplicarea plafonului de 30% la acordurile existente necesită atenție la regulile europene și contractuale.",
+      "initiatorClaim": "Guvernul invocă lipsa de lichidități a fermierilor, scumpirea inputurilor și întârzierile generate de administrarea tuturor cererilor unei intervenții. Pentru promovarea produselor agricole, justifică majorarea avansului prin alinierea la plafonul european și necesitatea finanțării începutului programelor.",
+      "realityCheck": "De la 19 decembrie 2026, MADR are temeiul să stabilească anual intervențiile pentru care APIA plătește cuantumul minim înainte de finalizarea administrării tuturor cererilor; ordonanța nu identifică direct intervențiile și nu declanșează automat plățile. Separat, plafonul național al avansului pentru promovare crește de la 20% la 30% din contribuția maximă a UE, cu cerere și garanție, fără majorarea finanțării totale aprobate. Deși preambulul anunță reguli privind aplicarea în timp, articolul unic nu conține dispoziții tranzitorii și nu redeschide expres termenele de solicitare expirate.",
+      "blindSpotsCaught": "Preambulul invocă data de 1 decembrie 2026 și necesitatea protejării condițiilor contractuale anterioare, dar articolul unic nu precizează tratamentul acordurilor deja semnate, al cererilor în curs sau al avansurilor deja plătite. Plafonul nou nu înseamnă automat încă 10% pentru orice beneficiar și nici un nou termen de solicitare. Plata minimă către fermieri și avansul pentru promovare sunt două mecanisme diferite.",
+      "constitutionalityNote": "Nu rezultă o restrângere de drepturi sau o retroactivitate expresă: ordonanța produce efecte de la 19 decembrie 2026, iar menționarea datei de 1 decembrie în motivare nu autorizează retroactiv plăți. Aplicarea legii noi efectelor viitoare ale unor raporturi existente nu constituie, singură, retroactivitate interzisă de art. 15 alin. (2). Din perspectiva art. 1 alin. (5), lipsa precizărilor tranzitorii și a criteriilor explicite de selectare a intervențiilor lasă incertitudini de aplicare, fără să demonstreze automat neconstituționalitatea. Motivarea urgenței trebuie evaluată potrivit art. 115 alin. (4): dificultățile actuale de finanțare susțin intervenția, dar calendarul european cunoscut anterior și contractarea programelor până în aprilie 2027 cer justificarea concretă a imposibilității amânării. Art. 23 alin. (12) nu este incident, deoarece nu sunt instituite pedepse. Parlamentul examinează legea de aprobare fără ca această procedură să suspende efectele ordonanței.",
+      "euLawNote": "Sunt incidente regulamentele PAC (UE) 2021/2115 și 2021/2116, precum și Regulamentul (UE) nr. 1144/2014 și Regulamentul de punere în aplicare (UE) 2015/1831 pentru promovarea produselor agricole. Ordinul MADR și plățile APIA trebuie să respecte eligibilitatea, controalele, calendarul și limitele financiare europene; plafonul național de 30% nu înlătură eventualele delimitări temporale europene aplicabile acordurilor. Trimiterea la art. 44 alin. (6) permite raportarea la flexibilitățile europene aplicabile, fără să stabilească ea însăși un nou calendar național. Directivele 2018/958 și 2015/1535 nu sunt incidente: actul nu reglementează accesul la o profesie și nu introduce specificații tehnice pentru produse sau servicii digitale.",
       "affectedGroups": [
         "Agricultură & Mediu",
         "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Fermierii incluși în intervențiile aprobate prin ordin MADR pot primi sprijinul la cuantumul minim din PS 2023-2027 înainte de terminarea administrării tuturor cererilor intervenției. Art. 10 alin. (1) nu elimină verificările și condițiile de eligibilitate.",
-        "Beneficiarii promovării produselor agricole pot solicita un avans de maximum 30%, față de plafonul anterior de 20%, calculat din contribuția financiară maximă a UE, nu din întregul buget al programului. Art. 10 alin. (4) nu garantează acordarea procentului maxim fiecărui solicitant.",
-        "Solicitarea avansului rămâne condiționată de depunerea cererii în 30 de zile de la semnarea acordului de grant și de constituirea unei scrisori de garanție bancară și/sau a unui depozit în numerar. Accesul la lichiditate presupune astfel costuri bancare sau blocarea unor fonduri.",
-        "APIA plătește potrivit celor două repere temporale din art. 10 alin. (4), luând în considerare data cea mai recentă; termenul nu curge pur și simplu de la depunerea cererii. Avansul este lichidat la plata soldului.",
-        "Ordonanța nu rezervă nominal finanțarea celor două programe descrise în nota de fundamentare și nu introduce monopoluri, taxe ori sancțiuni. Avantajul de lichiditate favorizează beneficiarii eligibili, fără o restrângere nouă evidentă a concurenței.",
-        "Articolul unic modifică exclusiv art. 10 alin. (1) și (4) din OUG nr. 85/2023. Nu există alte modificări operative, abrogări sau dispoziții tranzitorii la finalul actului."
+        "Fermierii din intervențiile selectate prin ordin al ministrului pot încasa sprijinul la cuantumul minim din PS 2023-2027 fără să aștepte finalizarea administrării tuturor cererilor aferente intervenției. Noul art. 10 alin. (1) nu elimină condițiile de eligibilitate și controalele impuse de normele aplicabile.",
+        "Beneficiarii programelor de promovare au acces la un avans de maximum 30% din contribuția financiară maximă a UE, față de plafonul anterior de 20% indicat în motivare. Creșterea este de 10 puncte procentuale și privește momentul încasării banilor, nu valoarea totală a grantului — art. 10 alin. (4).",
+        "Cererea pentru avansul de promovare se depune la APIA în 30 de zile de la semnarea acordului de grant și este însoțită de scrisoare de garanție bancară și/sau depozit în numerar. Garanția poate implica un comision bancar sau blocarea unor lichidități; mecanismul nu este prezentat ca o obligație nouă introdusă prin majorarea plafonului.",
+        "Termenul de plată al APIA se calculează folosind reperul mai târziu dintre primirea garanției și data situată cu 10 zile înaintea începerii programului, cu termenul de 30 de zile prevăzut de alin. (4). Avansul se lichidează la plata soldului; nu reprezintă un ajutor suplimentar nerambursabil distinct.",
+        "Ordonanța nu stabilește un termen pentru emiterea ordinului anual și nici criterii explicite pentru selectarea intervențiilor în noul alin. (1). Rapiditatea și predictibilitatea efectivă a plăților depind de reglementările de aplicare, în limitele PS și ale dreptului UE.",
+        "Nu apar exclusivități, bariere noi de intrare pe piață sau avantaje rezervate nominal unor organizații. Cele două programe descrise în nota de fundamentare nu sunt desemnate în articolul unic drept singurele beneficiare ale plafonului majorat.",
+        "Actul modifică exclusiv art. 10 alin. (1) și (4) din OUG nr. 85/2023. Nu introduce abrogări, derogări sau modificări distincte în domeniul garantării, deși această expresie apare în titlul actului modificat."
       ],
       "senatForm": {
-        "articleRef": "Articol unic – art. 10, nou alin. (4^1)",
-        "proposalContent": "„(4^1) Aplicarea plafonului prevăzut la alin. (4) respectă dispozițiile temporale ale legislației Uniunii Europene incidente. Majorarea plafonului nu redeschide termenele de solicitare expirate și nu determină completarea automată a avansurilor deja plătite.”",
-        "argumentation": "Preambulul invocă protejarea condițiilor contractuale anterioare, dar articolul unic nu stabilește reguli tranzitorii. Precizarea previne interpretări divergente pentru acordurile și avansurile existente, fără să extindă domeniul temporal al normelor europene.",
-        "otherComments": "Pentru plățile agricole la cuantumul minim, ordinul anual MADR trebuie să ofere criterii clare și un calendar operațional. Majorarea avansului pentru promovare schimbă fluxul de numerar, nu valoarea totală a grantului; garanția și lichidarea la sold rămân obligatorii."
+        "articleRef": "Articol unic – art. 10 alin. (4)",
+        "proposalContent": "Se adaugă: «Plafonul de 30% se aplică acordurilor de grant și cererilor eligibile potrivit normelor Uniunii Europene, cu respectarea condițiilor contractuale aplicabile. Majorarea plafonului nu redeschide termenele de depunere expirate și nu majorează automat avansurile deja acordate.»",
+        "argumentation": "Preambulul invocă delimitarea temporală a regimurilor și protejarea contractelor existente, dar articolul unic nu le explicitează. Precizarea reduce riscul unor practici diferite ale APIA și al așteptării neîntemeiate că orice beneficiar primește automat diferența de 10 puncte procentuale.",
+        "otherComments": "Pentru alin. (1), ordinul anual trebuie să explice selecția intervențiilor și condițiile plății minime. Accelerarea decontărilor nu majorează prin ea însăși alocările UE; afirmația privind lipsa impactului bugetar nu exclude necesarul temporar de numerar și costurile administrative."
       },
-      "ceFace": "Permite plata mai rapidă a sprijinului minim către fermieri și crește de la 20% la 30% avansul maxim pentru promovarea produselor agricole.",
+      "ceFace": "Permite plata sprijinului minim către fermieri înainte de încheierea tuturor dosarelor și crește de la 20% la 30% plafonul avansului pentru promovarea produselor agricole.",
       "unrelatedChanges": {
-        "mainSubject": "Accelerarea accesului la finanțările europene pentru agricultură și promovarea produselor agricole",
+        "mainSubject": "Accelerarea finanțării europene pentru agricultură și promovarea produselor agricole",
         "items": []
       },
       "reachedEnd": true,
       "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 2,
+      "riskLevel": "green",
+      "analyzedAt": "2026-12-23T17:13:37.836Z",
+      "method": "whole-text-v1",
+      "textChars": 19955,
+      "form": "ordonanta",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:24:15.012Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

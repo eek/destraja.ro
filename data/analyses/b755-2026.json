@@ -1,7 +1,7 @@
 {
   "billId": "B755/2026",
   "slug": "b755-2026",
-  "updatedAt": "2026-12-23T11:14:04.894Z",
+  "updatedAt": "2026-12-23T19:05:30.772Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -14,57 +14,69 @@
   "promptVersion": "ad7409a5",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/b755-2026.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 403 pentru https://legislatie.just.ro/Public/DetaliiDocument/309240 (titlu: „Just a moment...”, 5457 caractere, început: „Just a moment... Enable JavaScript and cookies to continue”)"
+    "textHash": "a0a03aebf17d0adc",
+    "fetchedAt": "2026-12-23T18:59:20.163Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 1,
+    "articlesShown": 1,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 4608,
+    "truncated": false,
+    "included": true,
+    "key": "1d91f54b1e585dd1"
   },
   "consensus": {
     "riskScore": 1.7,
     "riskLevel": "green",
-    "plainTitle": "Telemuncă pentru părinți: Codul muncii spune direct cine nu mai aduce declarația",
-    "summaryTlDr": "Nimeni nu pierde un drept, bani sau locul de muncă: părinții singuri pot vedea direct în Codul muncii când nu trebuie să aducă declarația celuilalt părinte. Este o reparație tehnică utilă, cu câteva scăpări de redactare ușor de corectat.",
-    "initiatorClaim": "Inițiatorii spun că textul actual trimite la art. 3 din Legea nr. 277/2010, abrogată de la 1 ianuarie 2024. Ei vor să înscrie situațiile de acolo direct în Codul muncii, fără să schimbe sfera excepției.",
-    "realityCheck": "Proiectul păstrează declarația pe propria răspundere când ambii părinți sunt salariați și enumeră cinci situații în care ea nu se cere. Nu introduce taxe, sancțiuni sau obligații noi pentru angajatori. Rămân însă neclarități: excepția ține de starea civilă, nu de creșterea efectivă a copilului de către un singur părinte, iar tutorii sunt scutiți și în cazurile soțului dispărut sau aflat în detenție, deși litera dedicată lor trimite doar la starea civilă.",
+    "plainTitle": "Telemuncă pentru părinți: când nu mai e nevoie de declarația celuilalt părinte",
+    "summaryTlDr": "Nimeni nu pierde vreun drept: proiectul scrie direct în Codul muncii când un părinte poate cere zile de telemuncă fără declarația celuilalt. E o reparație tehnică utilă, pentru că legea de azi trimite la un act abrogat.",
+    "initiatorClaim": "Inițiatorii spun că art. 118¹ alin. (2) trimite la Legea nr. 277/2010, abrogată de la 1 ianuarie 2024, iar salariații și angajatorii trebuie să caute excepțiile într-o lege ieșită din vigoare. Propun ca lista să fie scrisă direct în Codul muncii.",
+    "realityCheck": "Proiectul înlocuiește trimiterea la legea abrogată cu o listă de situații: părinte necăsătorit, văduv sau divorțat, soț dispărut ori soț aflat în detenție, plus minori și tutori aflați în astfel de situații. Numărul de zile de telemuncă, vârsta copiilor și condițiile de acordare rămân aceleași. Rămân neacoperiți părinții căsătoriți, dar separați în fapt, al căror soț salariat refuză să semneze, iar textul nu spune cum se dovedește excepția.",
     "affectedGroups": [
       "Angajați & HR",
       "IMM & Antreprenori"
     ],
     "senatForm": {
-      "articleRef": "Articol unic, art. 118¹ alin. (2) lit. d) și e)",
-      "proposalContent": "Susțin proiectul, cu două corecturi. La lit. d), „(it. a)-c)” se înlocuiește cu „lit. a)-c)”. La lit. e), sintagma „situațiile prevăzute la lit. a)” se înlocuiește cu „situațiile prevăzute la lit. a)-c)”.",
-      "argumentation": "Trimiterea la o lege abrogată îngreunează aplicarea normei, iar enumerarea directă o face mai clară, conform art. 1 alin. (5) din Constituție. Tutorele al cărui soț este dispărut sau închis are aceeași dificultate ca părintele aflat în situația respectivă și ar trebui scutit la fel de declarație.",
-      "otherComments": "Propun clarificarea situației părinților necăsătoriți care locuiesc împreună și a cazului în care soțul solicitantului nu este celălalt părinte. Ar fi util ca textul să prevadă că situațiile de la lit. a)-e) se dovedesc prin declarația solicitantului, pentru a evita cererea excesivă de date personale."
+      "articleRef": "Art. unic - art. 118¹ alin. (2) Codul muncii",
+      "proposalContent": "Susțin proiectul, cu două completări: 1) scutirea de declarație și pentru părintele separat în fapt care crește singur copilul, pe baza propriei declarații pe răspundere; 2) precizarea că situațiile de la lit. a)-e) se dovedesc prin declarația pe propria răspundere a salariatului.",
+      "argumentation": "Legea de azi trimite la Legea nr. 277/2010, abrogată, ceea ce afectează claritatea cerută de art. 1 alin. (5) din Constituție. Lista scrisă direct în Cod rezolvă problema. Rămâne însă blocat părintele al cărui soț refuză să semneze, iar lipsa unei reguli de dovadă poate duce la cereri de acte sensibile, de exemplu despre detenția soțului.",
+      "otherComments": "Lit. d) și e) repetă situații deja acoperite: minorul trebuie să fie în cazurile de la lit. a)-c), iar tutorele în cele de la lit. a). Propun eliminarea lor sau reformularea lit. e), ca să fie clar dacă tutorele căsătorit are nevoie de declarația soțului."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 58039,
+      "durationMs": 52542,
       "sourceEndMarker": "SF-A0A03AEB",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Codul muncii: eliminarea trimiterii la o lege abrogată pentru telemunca părinților",
-      "verdictShort": "Proiect tehnic util și benign: repară o trimitere moartă din Codul muncii la o lege abrogată în 2024, fără să taie drepturi și fără să adauge birocrație. Păstrează însă câteva mici scăpări de redactare moștenite din vechea lege, ușor de corectat în comisii.",
-      "initiatorClaim": "Inițiatorul arată că art. 118¹ alin. (2) din Codul muncii trimite încă la Legea nr. 277/2010, abrogată la 1 ianuarie 2024, iar noua Lege nr. 196/2016 are o definiție diferită a persoanei singure. Prin urmare, propune preluarea directă în Codul muncii a listei vechilor excepții și corectarea greșelii de tipar «reprezentați legali».",
-      "realityCheck": "Textul face exact ce promite, fără capcane ascunse, taxe sau sancțiuni noi: părinții salariați și angajatorii pot citi excepțiile direct în Codul muncii, fără să caute o lege abrogată. Totuși, copierea aproape mot-à-mot din vechea lege lasă câteva imperfecțiuni practice: părinții necăsătoriți care trăiesc împreună (concubinaj) sunt scutiți de declarația celuilalt părinte spre deosebire de cuplurile căsătorite, lit. d) este redundantă, iar pentru lit. c) nu se arată cum dovedește angajatul că soțul aflat în detenție nu participă la întreținerea copiilor.",
-      "blindSpotsCaught": "În fosta Lege nr. 277/2010, art. 3 definea «persoana singură» numai împreună cu art. 2 alin. (2)–(3), care asimilau familiei cuplurile necăsătorite ce gospodăresc împreună. Scoasă din acel context și mutată ca atare în art. 118¹ alin. (2) lit. a), excepția pentru părintele «necăsătorit» se aplică literal și părinților în concubinaj; în plus, lit. d) devine redundantă în raport cu lit. a)–c), iar lit. e) nu acoperă cazurile de la lit. b)–c).",
-      "constitutionalityNote": "Proiectul îmbunătățește calitatea și previzibilitatea legii (art. 1 alin. (5) din Constituție), eliminând o trimitere la un act normativ abrogat din 2024, și nu ridică probleme de retroactivitate (art. 15 alin. (2)). Există o ușoară asimetrie formală între părinții căsătoriți și cei necăsătoriți care locuiesc împreună în privința declarației celuilalt părinte (art. 16 alin. (1)), însă efectul privește doar o formalitate administrativă și menține situația existentă din 2023; o scurtă ajustare la comisii pentru lit. c)–e) ar consolida claritatea normei.",
+      "plainTitle": "Telemunca pentru părinți: Codul muncii preia direct lista scutirilor de declarație",
+      "verdictShort": "O corecție legislativă utilă și benignă, care elimină trimiterea la o lege abrogată din 2024 și scrie direct în Codul muncii când nu trebuie adusă declarația celuilalt părinte pentru zilele de telemuncă. Copierea mecanică a vechii liste lasă însă câteva asimetrii minore: tutorii cu soț dispărut sau încarcerat rămân excluși de la scutire, iar părinții necăsătoriți care cresc copilul împreună sunt scutiți automat.",
+      "initiatorClaim": "Inițiatorul arată că art. 118¹ alin. (2) din Codul muncii trimite încă la art. 3 din Legea nr. 277/2010, abrogată la 1 ianuarie 2024, obligând angajații și angajatorii să caute reguli într-un act ieșit din vigoare. Proiectul propune preluarea directă a listei de excepții în Codul muncii, fără a restrânge sfera beneficiarilor, și corectarea greșelii de tipar „reprezentați legali” în „reprezentanți legali”.",
+      "realityCheck": "În practică, proiectul nu taie zilele de muncă la domiciliu sau telemuncă (4 zile/lună, respectiv 8+ zile pentru copii cu handicap sau gemeni/multipleți) și nu introduce birocrație suplimentară, ci face legea ușor de citit pentru salariați și departamentele de HR. Totuși, transplantarea listei fără condiția de familie monoparentală din vechea lege creează două necorelări: părinții necăsătoriți care locuiesc împreună pot lua concomitent telemuncă fără declarația celuilalt, în timp ce tutorii sau persoanele cu copii în plasament ai căror soți sunt dispăruți ori încarcerați nu beneficiază de scutire la lit. e).",
+      "blindSpotsCaught": "Lit. d) (părintele care nu a împlinit 18 ani și se află în situațiile de la lit. a)-c)) este complet redundantă în Codul muncii, fiind deja acoperită de lit. a)-c) și copiată mecanic dintr-o lege de asistență socială. În plus, textul nu spune cum dovedește salariatul excepțiile de la lit. b)-c) (soț dispărut, arestat preventiv peste 30 de zile sau condamnat), lăsând loc solicitărilor excesive de acte judiciare/penale ale soțului la locul de muncă, și nu corelează trimiterea din alin. (2) cu alin. (4)-(6), introduse în octombrie 2025 pentru copii cu handicap și gemeni/multipleți.",
+      "constitutionalityNote": "Proiectul îmbunătățește respectarea art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii), prin înlăturarea unei trimiteri la o lege abrogată. Rămâne o vulnerabilitate minoră pe art. 16 alin. (1) (egalitatea în drepturi) la art. 118¹ alin. (2) lit. e), unde tutorii și persoanele cu copii în plasament al căror soț este dispărut sau încarcerat sunt tratați diferit față de părinții biologici aflați în aceeași situație, precum și la diferența dintre părinții căsătoriți și cei necăsătoriți care coabitează.",
       "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "Angajați & HR",
         "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Părinții salariați care cer până la 4 zile/lună de muncă la domiciliu sau telemuncă și departamentele HR nu mai trebuie să consulte o lege abrogată din 2024 (Legea nr. 277/2010): excepțiile sunt scrise direct în art. 118¹ alin. (2) din Codul muncii și niciun drept existent nu este restrâns.",
-        "Formularea de la art. 118¹ alin. (2) lit. a) («este necăsătorit, văduv sau divorțat») scutește de declarația celuilalt părinte inclusiv cuplurile necăsătorite care locuiesc împreună sau părinții divorțați cu custodie comună, în timp ce părinții căsătoriți rămân obligați să o depună.",
-        "Preluarea mecanică din vechea lege lasă trei mici scăpări tehnice în art. 118¹ alin. (2): lit. d) repetă inutil lit. a)–c) pentru părinții minori, lit. e) omite tutorele al cărui soț este dispărut sau în detenție (lit. b)–c)), iar lit. c) nu precizează ce dovadă poate cere angajatorul pentru «nu participă la întreținerea copiilor»."
+        "Tutorii și persoanele cărora li s-au încredințat ori dat în plasament copii pierd scutirea dacă soțul lor este declarat dispărut sau încarcerat: art. 118¹ alin. (2) lit. e) trimite doar la lit. a) (necăsătorit, văduv, divorțat), nu și la lit. b)-c), spre deosebire de părinții biologici.",
+        "Părinții salariați necăsătoriți care cresc copilul împreună sunt scutiți automat de declarația celuilalt părinte: art. 118¹ alin. (2) lit. a) cere doar starea civilă („necăsătorit, văduv sau divorțat”), fără condiția de a locui și a crește singur copilul, permițându-le să ia zilele de telemuncă în aceeași perioadă, spre deosebire de părinții căsătoriți.",
+        "Salariații și angajatorii nu mai trebuie să consulte Legea nr. 277/2010 (abrogată de la 1 ianuarie 2024) pentru a ști când nu se cere declarația celuilalt părinte, iar greșeala materială „reprezentați legali” din forma în vigoare este corectată."
       ],
       "senatForm": {
-        "articleRef": "Art. unic – art. 118¹ alin. (2) Codul muncii",
-        "proposalContent": "Sprijin adoptarea proiectului, cu trei corecturi tehnice la art. 118¹ alin. (2): eliminarea lit. d), redundantă față de lit. a)–c); extinderea lit. e) și la situațiile de la lit. b)–c) (soț dispărut sau încarcerat); precizarea că dovada încadrării în lit. a)–e) se face prin declarație pe propria răspundere a solicitantului, fără acte suplimentare.",
-        "argumentation": "Preluarea integrală din fosta Lege nr. 277/2010 aduce mici scăpări: lit. d) repetă situațiile de la lit. a)–c) pentru minori; lit. e) omite cazul tutorelui al cărui soț este dispărut sau în detenție; la lit. c), angajatorul nu are criterii pentru a verifica «neparticiparea la întreținere». Clarificarea acestor detalii previne aplicarea neunitară.",
-        "otherComments": "Inițiativa este utilă și necesară: elimină trimiterea la o lege abrogată din 2024 și corectează eroarea «reprezentați legali». Merită clarificată și situația părinților necăsătoriți care locuiesc împreună, unde formularea actuală de la lit. a) scutește ambii părinți de declarație, spre deosebire de cuplurile căsătorite."
+        "articleRef": "Art. unic (art. 118¹ alin. (2) Codul muncii)",
+        "proposalContent": "La art. 118¹ alin. (2): 1) lit. e) să trimită la lit. a)-c), nu doar la lit. a); 2) eliminarea lit. d), fiind deja acoperită de lit. a)-c); 3) precizarea că lit. a) vizează părintele care crește singur copilul și că situațiile de la lit. a)-e) se atestă prin declarație pe propria răspundere a solicitantului.",
+        "argumentation": "Proiectul e util, eliminând trimiterea la Legea nr. 277/2010 (abrogată în 2024). Însă lit. e) exclude nejustificat tutorii cu soț dispărut sau încarcerat (art. 16 Constituție), lit. d) este redundantă, iar lit. a) permite ambilor părinți necăsătoriți care locuiesc împreună să ia telemuncă concomitent, spre deosebire de cei căsătoriți.",
+        "otherComments": "A se corecta în forma finală și micile erori materiale („în” cu minusculă la începutul alin. (2), „(it. a)-c)” la lit. d) dacă rămâne). Recomandăm și corelarea alin. (2) cu alin. (4)-(6), introduse în 2025 pentru părinții copiilor cu handicap sau gemeni/multipleți."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -72,31 +84,32 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 25620,
+      "durationMs": 25974,
       "sourceEndMarker": "SF-A0A03AEB",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Telemuncă pentru părinți: Codul muncii spune direct cine nu mai aduce declarația",
-      "verdictShort": "Nimeni nu pierde un drept, bani sau locul de muncă: părinții singuri pot vedea direct în Codul muncii când nu trebuie să aducă declarația celuilalt părinte. Este o reparație tehnică utilă, cu câteva scăpări de redactare ușor de corectat.",
-      "initiatorClaim": "Inițiatorii spun că textul actual trimite la art. 3 din Legea nr. 277/2010, abrogată de la 1 ianuarie 2024. Ei vor să înscrie situațiile de acolo direct în Codul muncii, fără să schimbe sfera excepției.",
-      "realityCheck": "Proiectul păstrează declarația pe propria răspundere când ambii părinți sunt salariați și enumeră cinci situații în care ea nu se cere. Nu introduce taxe, sancțiuni sau obligații noi pentru angajatori. Rămân însă neclarități: excepția ține de starea civilă, nu de creșterea efectivă a copilului de către un singur părinte, iar tutorii sunt scutiți doar dacă sunt necăsătoriți, văduvi sau divorțați.",
-      "blindSpotsCaught": "La lit. d) apare trimiterea greșită „(it. a)-c)” în loc de „lit. a)-c)”. În plus, lit. b) și c) vorbesc despre „soțul” solicitantului, deși declarația este a „celuilalt părinte sau reprezentant legal”, care poate fi altă persoană. Textul nu spune nici ce dovadă poate cere angajatorul pentru aceste situații, unele sensibile, precum detenția soțului.",
-      "constitutionalityNote": "Nu se observă un conflict evident cu Constituția. Înlocuirea trimiterii la o lege abrogată îmbunătățește claritatea cerută de art. 1 alin. (5), iar proiectul nu conține dispoziții retroactive contrare art. 15 alin. (2). Diferența dintre cuplurile căsătorite și cele necăsătorite merită justificată din perspectiva egalității prevăzute de art. 16, dar miza practică este redusă.",
-      "euLawNote": "Este relevantă Directiva (UE) 2019/1158 privind echilibrul dintre viața profesională și cea privată. Art. 9 dă lucrătorilor cu copii până la o vârstă de cel puțin 8 ani dreptul de a cere formule flexibile de lucru, inclusiv muncă la distanță. Proiectul nu restrânge acest drept și clarifică o formalitate, deci nu apare o incompatibilitate evidentă.",
+      "plainTitle": "Telemuncă pentru părinți: când nu mai e nevoie de declarația celuilalt părinte",
+      "verdictShort": "Nimeni nu pierde vreun drept: proiectul scrie direct în Codul muncii când un părinte poate cere zile de telemuncă fără declarația celuilalt. E o reparație tehnică utilă, pentru că legea de azi trimite la un act abrogat.",
+      "initiatorClaim": "Inițiatorii spun că art. 118¹ alin. (2) trimite la Legea nr. 277/2010, abrogată de la 1 ianuarie 2024, iar salariații și angajatorii trebuie să caute excepțiile într-o lege ieșită din vigoare. Propun ca lista să fie scrisă direct în Codul muncii.",
+      "realityCheck": "Proiectul înlocuiește trimiterea la legea abrogată cu o listă de situații: părinte necăsătorit, văduv sau divorțat, soț dispărut ori soț aflat în detenție, plus minori și tutori aflați în astfel de situații. Numărul de zile de telemuncă, vârsta copiilor și condițiile de acordare rămân aceleași. Rămân neacoperiți părinții căsătoriți, dar separați în fapt, al căror soț salariat refuză să semneze, iar textul nu spune cum se dovedește excepția.",
+      "blindSpotsCaught": "Lit. d) și e) nu adaugă nimic în forma propusă: minorul trebuie să fie deja într-o situație de la lit. a)-c), iar tutorele într-una de la lit. a), deci ambii sunt scutiți oricum. Un tutore căsătorit poate crede greșit că e scutit, deși rămâne obligat să aducă declarația dacă soțul este și el reprezentant legal salariat și nu se aplică lit. b) sau c).",
+      "constitutionalityNote": "Nu se văd probleme de constituționalitate. Proiectul îmbunătățește claritatea și previzibilitatea legii (art. 1 alin. (5)) și sprijină protecția copiilor și a muncii (art. 49 și art. 41). Nu conține dispoziții retroactive, iar adoptarea ca lege organică, potrivit art. 76 alin. (1), corespunde materiei raporturilor de muncă (art. 73 alin. (3) lit. p)).",
+      "euLawNote": "Directiva (UE) 2019/1158 privind echilibrul dintre viața profesională și cea privată cere, la art. 9, ca lucrătorii cu copii până la o vârstă de cel puțin 8 ani să poată solicita formule flexibile de lucru, inclusiv munca la distanță. Proiectul nu restrânge acest drept și clarifică o formalitate legată de exercitarea lui.",
       "affectedGroups": [
         "Angajați & HR",
         "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Tutorii și persoanele cu copii în plasament al căror soț este dispărut sau închis nu sunt scutiți expres de declarație: lit. e) trimite numai la lit. a), nu și la lit. b) și c). Ei pot ajunge să aibă nevoie de o declarație greu sau imposibil de obținut.",
-        "Părinții necăsătoriți, văduvi sau divorțați, cei cu soțul declarat dispărut și cei cu soțul arestat peste 30 de zile sau condamnat, care nu contribuie la întreținerea copiilor, găsesc scutirea direct în Codul muncii, fără să mai caute o lege abrogată.",
-        "Lit. a) scutește orice părinte necăsătorit, inclusiv pe cel care locuiește cu celălalt părinte. În aceste cupluri, angajatorul nu primește declarația că celălalt părinte nu a cerut telemuncă în aceeași perioadă, deși cuplurilor căsătorite li se cere."
+        "Părinții necăsătoriți, văduvi sau divorțați, cei cu soțul declarat dispărut și cei cu soțul arestat preventiv peste 30 de zile sau condamnat, care nu participă la întreținerea copiilor, găsesc scutirea de declarație direct în art. 118¹ alin. (2) din Codul muncii.",
+        "Părintele căsătorit, dar separat în fapt, al cărui soț este salariat și refuză să dea declarația nu apare în listă. Cererea lui de telemuncă se poate bloca, deși crește singur copilul.",
+        "Dreptul în sine nu se schimbă: rămân 4 zile pe lună pentru copii de până la 11 ani și 8 zile pentru copii cu handicap de până la 18 ani, dacă natura muncii permite.",
+        "Textul nu spune ce dovadă poate cere angajatorul pentru excepții. Salariatul ar putea fi pus să prezinte acte sensibile, de exemplu despre detenția soțului."
       ],
       "senatForm": {
-        "articleRef": "Articol unic, art. 118¹ alin. (2) lit. d) și e)",
-        "proposalContent": "Susțin proiectul, cu două corecturi. La lit. d), „(it. a)-c)” se înlocuiește cu „lit. a)-c)”. La lit. e), sintagma „situațiile prevăzute la lit. a)” se înlocuiește cu „situațiile prevăzute la lit. a)-c)”.",
-        "argumentation": "Trimiterea la o lege abrogată îngreunează aplicarea normei, iar enumerarea directă o face mai clară, conform art. 1 alin. (5) din Constituție. Tutorele al cărui soț este dispărut sau închis are aceeași dificultate ca părintele aflat în situația respectivă și ar trebui scutit la fel de declarație.",
-        "otherComments": "Propun clarificarea situației părinților necăsătoriți care locuiesc împreună și a cazului în care soțul solicitantului nu este celălalt părinte. Ar fi util ca textul să prevadă că situațiile de la lit. a)-e) se dovedesc prin declarația solicitantului, pentru a evita cererea excesivă de date personale."
+        "articleRef": "Art. unic - art. 118¹ alin. (2) Codul muncii",
+        "proposalContent": "Susțin proiectul, cu două completări: 1) scutirea de declarație și pentru părintele separat în fapt care crește singur copilul, pe baza propriei declarații pe răspundere; 2) precizarea că situațiile de la lit. a)-e) se dovedesc prin declarația pe propria răspundere a salariatului.",
+        "argumentation": "Legea de azi trimite la Legea nr. 277/2010, abrogată, ceea ce afectează claritatea cerută de art. 1 alin. (5) din Constituție. Lista scrisă direct în Cod rezolvă problema. Rămâne însă blocat părintele al cărui soț refuză să semneze, iar lipsa unei reguli de dovadă poate duce la cereri de acte sensibile, de exemplu despre detenția soțului.",
+        "otherComments": "Lit. d) și e) repetă situații deja acoperite: minorul trebuie să fie în cazurile de la lit. a)-c), iar tutorele în cele de la lit. a). Propun eliminarea lor sau reformularea lit. e), ca să fie clar dacă tutorele căsătorit are nevoie de declarația soțului."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -104,80 +117,57 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 68487,
+      "durationMs": 58037,
       "sourceEndMarker": "SF-A0A03AEB",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Când pot cere părinții telemuncă fără declarația celuilalt părinte",
-      "verdictShort": "Proiectul simplifică formalitățile pentru părinții salariați și elimină trimiterea la o lege abrogată. Riscul este redus, dar trebuie clarificat dacă scutirea de declarație schimbă și tratamentul cererilor simultane ale părinților.",
-      "initiatorClaim": "Inițiatorul urmărește înscrierea directă în Codul muncii a excepțiilor de la depunerea declarației celuilalt părinte, pentru a elimina consultarea Legii nr. 277/2010, abrogate. Susține că păstrează soluția anterioară și corectează o eroare terminologică.",
-      "realityCheck": "Părinții și reprezentanții legali aflați în situațiile enumerate vor putea depune cererea fără declarația celuilalt părinte; condițiile generale ale dreptului, stabilite la alin. (1), nu sunt modificate. Scutirea pentru persoanele necăsătorite sau divorțate operează după starea civilă, chiar dacă ambii părinți sunt salariați și participă la îngrijirea copilului. Textul nu precizează distinct dacă, în aceste cazuri, cererile concomitente rămân restricționate sau doar nu mai trebuie dovedită absența lor.",
-      "blindSpotsCaught": "Lit. e) este în mare parte redundantă: tutorele sau alt reprezentant legal necăsătorit, văduv ori divorțat este deja acoperit de regula introductivă și de lit. a). Trimiterea sa numai la lit. a) nu exclude automat tutorii din excepțiile generale de la lit. b)-c). La lit. d), formularea «(it. a)-c)» necesită corectare.",
-      "constitutionalityNote": "Nu se conturează o neconstituționalitate evidentă. Art. 1 alin. (5) justifică precizarea raportului dintre scutirea de declarație și cererile concomitente, pentru aplicare previzibilă. Diferențierea după starea civilă merită justificată prin scopul facilității, în raport cu art. 16, fără a constitui automat discriminare. Nu există dispoziții retroactive și nici norme penale care să activeze problema legalității pedepsei din art. 23 alin. (12).",
-      "euLawNote": "Art. 9 din Directiva (UE) 2019/1158 reglementează dreptul părinților și îngrijitorilor de a solicita formule flexibile de lucru. Nu impune declarația celuilalt părinte; simplificarea acestei formalități nu indică, în sine, o incompatibilitate. Proiectul nu reglementează accesul la o profesie sau cerințe tehnice pentru produse ori servicii digitale, astfel că Directivele 2018/958 și 2015/1535 nu sunt incidente.",
+      "plainTitle": "Excepțiile de la declarația celuilalt părinte pentru telemuncă intră în Codul muncii",
+      "verdictShort": "Proiect tehnic util: părinții și angajatorii vor găsi direct în Codul muncii situațiile în care declarația celuilalt părinte nu este necesară. Nu introduce taxe, sancțiuni sau reduceri ale numărului de zile de telemuncă.",
+      "initiatorClaim": "Inițiatorul urmărește eliminarea trimiterii la Legea nr. 277/2010, abrogată, prin reproducerea situațiilor relevante direct în Codul muncii. Susține că astfel păstrează sfera excepției și corectează expresia „reprezentați legali”.",
+      "realityCheck": "În prezent, identificarea excepțiilor presupune consultarea articolului din legea abrogată; proiectul îl înlocuiește cu o enumerare expresă în Codul muncii. Păstrează regula declarației când ambii părinți sunt salariați și nu modifică zilele, condițiile tehnice sau categoriile de beneficiari reglementate prin celelalte alineate. Enumerarea scutește inclusiv părinții necăsătoriți ori divorțați, fără să condiționeze expres scutirea de îngrijirea exclusivă a copilului.",
+      "blindSpotsCaught": "La lit. c), poziția expresiei „și nu participă la întreținerea copiilor” poate genera discuții despre aplicarea ei ambelor situații de detenție. La lit. d), trimiterea „(it. a)-c)” trebuie redactată „lit. a)-c)”. Aceste aspecte cer precizie, fără să transforme proiectul într-o intervenție cu risc ridicat.",
+      "constitutionalityNote": "Introducerea expresă a excepțiilor sprijină claritatea și accesibilitatea legii, potrivit art. 1 alin. (5) din Constituție. Diferențierea după starea civilă trebuie să aibă o justificare obiectivă în raport cu scopul facilității, dar textul nu indică o încălcare constituțională evidentă. Nu există dispoziții retroactive și nici sancțiuni penale care să atragă analiza art. 23 alin. (12).",
+      "euLawNote": "Art. 9 din Directiva (UE) 2019/1158 este relevant pentru dreptul părinților de a solicita formule flexibile de lucru în vederea îngrijirii copiilor. Proiectul clarifică documentarea unui mecanism național existent, fără să restrângă expres acest drept. Directivele 2018/958 și 2015/1535 nu sunt incidente: textul nu reglementează accesul la o profesie sau cerințe tehnice pentru produse ori servicii digitale.",
       "affectedGroups": [
         "Angajați & HR",
         "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Articolul unic elimină obligația declarației pentru părinții și reprezentanții legali din categoriile enumerate, reducând formalitățile necesare cererii de muncă la domiciliu sau telemuncă.",
-        "Lit. a) îi scutește inclusiv pe părinții necăsătoriți ori divorțați care îngrijesc copilul împreună cu celălalt părinte salariat. Scutirea nu este condiționată expres de îngrijirea exclusivă a copilului.",
-        "Înlocuirea trimiterii la legea abrogată îmbunătățește accesibilitatea normei. Totuși, prezentarea modificării drept simplă reproducere nu înlocuiește necesitatea clarificării efectului excepțiilor asupra cererilor concomitente.",
-        "Proiectul nu introduce taxe, sancțiuni, privilegii comerciale sau cheltuieli bugetare explicite. Efectul administrativ probabil este reducerea documentelor solicitate salariaților și procesate de angajatori."
+        "Articolul unic simplifică identificarea situațiilor în care salariatul poate solicita munca la domiciliu sau telemunca fără declarația celuilalt părinte.",
+        "Cele 4 zile lunare și drepturile suplimentare prevăzute deja la art. 118¹ alin. (4)-(6) rămân în vigoare. Proiectul nu creează aceste beneficii și nu modifică excepția legată de natura muncii.",
+        "Lit. a) folosește starea civilă drept criteriu al scutirii: un părinte necăsătorit sau divorțat beneficiază de excepție chiar dacă celălalt părinte participă la îngrijirea copilului.",
+        "Nu apar obligații bugetare directe, taxe ori avantaje concurențiale selective. Beneficiul administrativ constă în eliminarea consultării unei legi abrogate."
       ],
       "senatForm": {
-        "articleRef": "Articol unic – art. 118¹ alin. (2)",
-        "proposalContent": "Precizați expres dacă excepțiile elimină numai obligația depunerii declarației sau permit și cereri concomitente ale ambilor părinți. Corectați la lit. d) trimiterea «(it. a)-c)» în «lit. a)-c)» și eliminați redundanța lit. e), păstrând explicit categoriile protejate.",
-        "argumentation": "Părinții necăsătoriți ori divorțați pot fi ambii salariați și pot îngriji împreună copilul. Scutirea de declarație nu clarifică singură regimul cererilor concomitente. O precizare previne interpretări diferite între angajatori și susține previzibilitatea cerută de art. 1 alin. (5) din Constituție.",
-        "otherComments": "Eliminarea trimiterii la legea abrogată este utilă și reduce dificultățile administrative. Nu sunt introduse taxe, sancțiuni sau restricții concurențiale. Justificarea excepțiilor ar trebui să explice alegerea stării civile drept criteriu și efectul urmărit asupra părinților care îngrijesc împreună copilul."
+        "articleRef": "Articol unic – art. 118¹ alin. (2) lit. c)-d)",
+        "proposalContent": "La lit. c), precizați expres dacă neparticiparea la întreținerea copiilor este o condiție pentru ambele situații: arestarea preventivă și executarea pedepsei privative de libertate. La lit. d), redați trimiterea sub forma „lit. a)-c)”.",
+        "argumentation": "Redactarea trebuie să permită salariaților și angajatorilor să identifice aceleași condiții de scutire, fără interpretări diferite privind situațiile de detenție. Corectarea trimiterii de la lit. d) susține precizia normei, potrivit art. 1 alin. (5) din Constituție.",
+        "otherComments": "Eliminarea trimiterii la legea abrogată este utilă. Se recomandă explicarea criteriului stării civile: scutirea acoperă părinții necăsătoriți sau divorțați fără o condiție expresă privind îngrijirea exclusivă. Numărul zilelor și celelalte condiții existente rămân nemodificate."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
-  "check": {
-    "analysis": "2026-12-23T11:14:04.894Z",
-    "checkedAt": "2026-12-23T14:04:54.929Z",
-    "model": "claude",
-    "modelId": "claude-opus-5-5",
-    "corrected": [
-      {
-        "field": "realityCheck",
-        "before": "Proiectul păstrează declarația pe propria răspundere când ambii părinți sunt salariați și enumeră cinci situații în care ea nu se cere. Nu introduce taxe, sancțiuni sau obligații noi pentru angajatori. Rămân însă neclarități: excepția ține de starea civilă, nu de creșterea efectivă a copilului de către un singur părinte, iar tutorii sunt scutiți doar dacă sunt necăsătoriți, văduvi sau divorțați.",
-        "proofs": [
-          {
-            "wrong": "doar dacă sunt necăsătoriți, văduvi sau divorțați",
-            "why": "Situațiile de la lit. b) și c) (soț declarat dispărut, soț arestat sau în detenție) se aplică oricărui părinte sau reprezentant legal care face cererea, deci și tutorelui, nu doar celor de la lit. a).",
-            "quote": "Declarația nu este necesară dacă părintele sau reprezentantul legal care formulează cererea se află în una dintre următoarele situații",
-            "article": "art. unic (art. 118¹ alin. (2))"
-          }
-        ]
-      }
-    ],
-    "disagreements": [
-      {
-        "topic": "Sunt scutiți tutorii cu soțul dispărut sau închis?",
-        "positions": [
-          {
-            "model": "agy",
-            "says": "Litera despre tutori îi lasă pe dinafară pe tutorii al căror soț e dispărut sau în detenție.",
-            "said": "lit. e) omite tutorele al cărui soț este dispărut sau în detenție (lit. b)–c))"
-          },
-          {
-            "model": "claude",
-            "says": "Tutorii al căror soț e dispărut sau închis nu sunt scutiți de declarație, pentru că lit. e) trimite doar la lit. a).",
-            "said": "Tutorii și persoanele cu copii în plasament al căror soț este dispărut sau închis nu sunt scutiți expres de declarație"
-          },
-          {
-            "model": "codex",
-            "says": "Lit. e) nu îi scoate pe tutori din excepțiile de la lit. b) și c), care li se aplică direct.",
-            "said": "Trimiterea sa numai la lit. a) nu exclude automat tutorii din excepțiile generale de la lit. b)-c)."
-          }
-        ],
-        "text": "Excepțiile se aplică oricărui părinte sau reprezentant legal care face cererea, deci lit. b) și c) îl acoperă direct și pe tutorele cu soțul dispărut sau în detenție. Are dreptate ChatGPT.",
-        "article": "art. unic (art. 118¹ alin. (2))",
-        "quote": "Declarația nu este necesară dacă părintele sau reprezentantul legal care formulează cererea se află în una dintre următoarele situații"
-      }
-    ]
-  }
+  "history": [
+    {
+      "riskScore": 1.7,
+      "riskLevel": "green",
+      "analyzedAt": "2026-12-23T11:14:04.894Z",
+      "method": "whole-text-v1",
+      "textChars": 1660,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 2,
+        "claude": 1,
+        "codex": 2
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:05:30.772Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

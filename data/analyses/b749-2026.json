@@ -1,7 +1,7 @@
 {
   "billId": "B749/2026",
   "slug": "b749-2026",
-  "updatedAt": "2026-12-23T11:08:04.370Z",
+  "updatedAt": "2026-12-23T19:04:32.490Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -14,56 +14,67 @@
   "promptVersion": "ad7409a5",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/b749-2026.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 403 pentru https://legislatie.just.ro/Public/DetaliiDocument/70015 (titlu: „Just a moment...”, 5453 caractere, început: „Just a moment... Enable JavaScript and cookies to continue”)"
+    "textHash": "ff92735fad6ec15c",
+    "fetchedAt": "2026-12-23T18:59:20.038Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 1,
+    "articlesShown": 1,
+    "articleCap": 8000,
+    "articlesCut": 1,
+    "chars": 10541,
+    "truncated": false,
+    "included": true,
+    "key": "4861568e8bfe0164"
   },
   "consensus": {
     "riskScore": 1,
     "riskLevel": "green",
-    "plainTitle": "Trimiteri actualizate la Codul administrativ pentru asociațiile de apă, canal și alte utilități",
-    "summaryTlDr": "Nu ia nimănui bani, drepturi, locuri de muncă sau mandate. Este o corectură tehnică utilă: înlocuiește trimiterile la legi abrogate cu trimiteri la Codul administrativ în regulile asociațiilor prin care localitățile gestionează împreună utilitățile.",
-    "initiatorClaim": "Inițiatorul spune că Legea nr. 51/2006 trimite încă la legi abrogate (nr. 215/2001 și nr. 195/2006), iar primăriile trebuie să reconstituie singure regulile aplicabile. Propunerea ar arăta direct cine reprezintă localitatea în asociație și cui i se poate delega această calitate.",
-    "realityCheck": "Textul face, în esență, ce promite: actualizează definiția, temeiul competențelor, organele asociației și regulile de reprezentare. Nu introduce taxe, sancțiuni sau proceduri noi pentru cetățeni ori firme și nu schimbă tarifele la utilități. Efectul practic îi privește pe primari și pe președinții consiliilor județene, care pot delega reprezentarea prin dispoziție, în limitele art. 132 și 175 din Codul administrativ.",
+    "plainTitle": "Legea utilităților publice trimite la Codul administrativ, nu la legi abrogate",
+    "summaryTlDr": "Nimeni nu pierde bani, drepturi sau funcții: proiectul înlocuiește trimiteri la legi abrogate cu trimiteri la Codul administrativ. E o corectură tehnică utilă, care ar câștiga din câteva precizări pentru asociațiile existente.",
+    "initiatorClaim": "Inițiatorul spune că Legea nr. 51/2006 trimite încă la legi abrogate, precum Legea nr. 215/2001 și Legea-cadru nr. 195/2006. Vrea ca primăriile și consiliile județene să găsească direct în Codul administrativ regulile despre asociațiile de utilități și despre cine le poate reprezenta.",
+    "realityCheck": "Proiectul actualizează definiția asociațiilor de dezvoltare intercomunitară pentru utilități, temeiul competențelor lor, organele de conducere și reprezentarea localităților în adunarea generală. Primarul sau președintele consiliului județean poate delega reprezentarea tot prin dispoziție, dar textul trimite acum expres la art. 132 și 175 din Codul administrativ, care arată cui. Nu schimbă tarifele, contractele cu operatorii sau obligațiile utilizatorilor.",
     "affectedGroups": [
-      "Toți cetățenii",
-      "IMM & Antreprenori"
+      "Toți cetățenii"
     ],
     "senatForm": {
-      "articleRef": "Art. unic pct. 2 - art. 10 alin. (2) și (8)",
-      "proposalContent": "La art. 10 alin. (2), înlocuirea cuvântului „competenților” cu „competențelor”. La art. 10 alin. (8), adăugarea tezei: „Delegarea calității de reprezentant nu ține loc de mandatul special prevăzut la alin. (5).”",
-      "argumentation": "Prima modificare corectează o eroare materială care afectează înțelesul textului. A doua aduce în lege o precizare aflată doar în expunerea de motive. Astfel, primarii, consiliile locale și cetățenii pot distinge clar între reprezentarea în adunarea generală și mandatul special acordat de autoritatea deliberativă.",
-      "otherComments": "Susțin propunerea: înlocuiește trimiteri la legi abrogate și face regulile mai ușor de aplicat, fără obligații noi pentru cetățeni sau firme. Recomand verificarea întregii Legi nr. 51/2006, pentru ca eventualele alte trimiteri la Legea nr. 215/2001 și la Legea-cadru nr. 195/2006 să fie actualizate în același demers."
+      "articleRef": "Articol unic, pct. 2 - art. 10 alin. (8)",
+      "proposalContent": "Susțin proiectul și propun completarea art. 10 alin. (8), la final: „Delegarea calității de reprezentant nu ține loc de mandatul special prevăzut la alin. (5).” Propun și o normă tranzitorie: „Delegările în vigoare la data intrării în vigoare a prezentei legi rămân valabile dacă respectă art. 132 sau, după caz, art. 175 din Codul administrativ.”",
+      "argumentation": "Expunerea de motive arată că delegarea nu înlocuiește mandatul special acordat de consiliile locale sau județene, dar textul propus nu o spune. Precizarea ar preveni voturi date fără mandat și litigii privind hotărârile asociației. Norma tranzitorie ar clarifica situația delegărilor emise pe baza vechilor trimiteri, în acord cu art. 1 alin. (5) din Constituție.",
+      "otherComments": "Corelarea cu Codul administrativ este utilă și nu creează taxe sau proceduri noi. Recomand verificarea întregii Legi nr. 51/2006 și a legilor speciale privind serviciile de utilități, pentru ca eventualele trimiteri rămase la Legea nr. 215/2001 și la Legea-cadru nr. 195/2006 să fie actualizate în același timp."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 41498,
+      "durationMs": 50419,
       "sourceEndMarker": "SF-FF92735F",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Actualizare tehnică a legii utilităților publice cu Codul administrativ",
-      "verdictShort": "Propunere legislativă benignă, strict tehnică și utilă, care curăță trimiterile la legi abrogate în 2019 și clarifică reprezentarea primăriilor în asociațiile de utilități publice. Nu introduce taxe, restricții, monopoluri sau efecte negative asupra cetățenilor ori firmelor.",
-      "initiatorClaim": "Inițiatorul urmărește corelarea a patru dispoziții din Legea nr. 51/2006 cu Codul administrativ (OUG nr. 57/2019), eliminând trimiterile depășite la Legea nr. 215/2001 și Legea nr. 195/2006 și clarificând cine poate primi delegarea de reprezentare a primarului sau a președintelui de consiliu județean în adunarea generală a asociațiilor de dezvoltare intercomunitară (ADI).",
-      "realityCheck": "Textul face exact ceea ce anunță: înlocuiește referințele abrogate la legile vechi cu articolele corespunzătoare din Codul administrativ (art. 5 lit. i), art. 91 alin. (1), art. 132 și art. 175) și păstrează regimul actual al ADI și controlul judecătoresc asupra hotărârilor acestora. Nu schimbă tarifele, competențele de fond ale autorităților locale și nu generează cheltuieli bugetare ori birocrație suplimentară. Singurele scăpări sunt două greșeli minore de redactare în textul propus, ușor de corectat în comisii.",
-      "blindSpotsCaught": "Pe lângă cele două erori de tipar («competenților» la art. 10 alin. (2) și «territoriale» la art. 10 alin. (3)), merită două rafinări tehnice: la art. 10 alin. (8), o trimitere expresă că delegarea nu înlocuiește mandatul special al consiliului local/județean prevăzut la alin. (5) ar bloca abuzurile de interpretare în practică (aspect menționat doar în expunerea de motive, nu și în norma propriu-zisă), iar la art. 10 alin. (3) derogarea generală de la OG nr. 26/2000 ar câștiga în precizie prin indicarea articolelor exacte de la care derogă.",
-      "constitutionalityNote": "Proiectul respectă Constituția României: îmbunătățește claritatea și previzibilitatea legii (art. 1 alin. (5)) prin eliminarea trimiterilor la acte abrogate, respectă principiul autonomiei locale (art. 120–121), nu conține dispoziții retroactive (art. 15 alin. (2)) și urmează corect procedura de adoptare a legii organice (art. 76 alin. (1)). Se recomandă corectarea celor două erori ortografice înainte de adoptare.",
+      "plainTitle": "Reguli actualizate la Codul administrativ pentru asociațiile de utilități publice",
+      "verdictShort": "Proiect pur tehnic și util, care elimină trimiterile la legi abrogate din Legea serviciilor de utilități publice și le înlocuiește cu articolele din Codul administrativ. Nu impune taxe, restricții sau sarcini noi cetățenilor ori firmelor, dar conține două greșeli evidente de redactare ce trebuie corectate în comisii.",
+      "initiatorClaim": "Inițiatorul urmărește corelarea a patru dispoziții din Legea nr. 51/2006 cu OUG nr. 57/2019 (Codul administrativ), eliminând trimiterile la actele abrogate (Legea nr. 215/2001 și Legea nr. 195/2006) și clarificând cui pot delega primarii și președinții de consilii județene reprezentarea în adunările generale ale asociațiilor de dezvoltare intercomunitară (ADI).",
+      "realityCheck": "Textul face exact ce promite expunerea de motive, fără chichițe ascunse sau efecte secundare nocive. La art. 2 lit. a), definiția ADI pentru utilități publice trimite la art. 5 lit. i) din Codul administrativ în locul Legii nr. 215/2001, iar art. 10 alin. (2), (3) și (8) aliniază competențele, organele asociației și regulile de reprezentare și delegare la art. 91 alin. (1), art. 132 și art. 175 din Codul administrativ. Se păstrează statutul de utilitate publică, interdicția divizării și a înființării de filiale/sucursale, precum și controlul hotărârilor adunării generale în contencios administrativ.",
+      "blindSpotsCaught": "Pe lângă cele două erori materiale («competenților» la art. 10 alin. (2) și «territoriale» la art. 10 alin. (3)), art. 10 alin. (3) păstrează o formulă derogatorie generală («Prin derogare de la prevederile Ordonanței Guvernului nr. 26/2000...») fără a indica expres articolele din OG nr. 26/2000 privind divizarea și filialele/sucursalele de la care se derogă, ceea ce ar merita precizat pentru acuratețe de tehnică legislativă.",
+      "constitutionalityNote": "Proiectul este conform cu Constituția României și consolidează previzibilitatea legii cerută de art. 1 alin. (5), prin înlocuirea trimiterilor la norme abrogate. Formula de adoptare invocă art. 76 alin. (1) (lege organică), corespunzător domeniului regimului general privind autonomia locală și contenciosul administrativ (art. 73 alin. (3) lit. k) și o)). Singura vulnerabilitate minoră sub aspectul art. 1 alin. (5) o reprezintă greșeala gramaticală «competenților» în loc de «competențelor» de la art. 10 alin. (2), ușor remediabilă prin amendament.",
       "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Eliminarea trimiterilor abrogate (art. 2 lit. a) și art. 10 alin. (2), (3) și (8)): proiectul aliniază Legea nr. 51/2006 la OUG nr. 57/2019, fără a afecta drepturi ale cetățenilor, tarife de utilități sau contracte aflate în derulare.",
-        "Clarificarea delegării reprezentării locale (art. 10 alin. (8)): trimiterea expresă la art. 132 și 175 din Codul administrativ stabilește direct cui pot delega primarii și președinții de consilii județene votul în adunarea generală a ADI, eliminând incertitudinile administrative.",
-        "Păstrarea garanțiilor de legalitate și două greșeli de redactare (art. 10 alin. (2) și (3)): hotărârile adunării generale a ADI rămân asimilate actelor administrative atacabile potrivit Legii nr. 554/2004, dar forma propusă conține erorile de redactare «competenților» (în loc de «competențelor») și «territoriale» (în loc de «teritoriale»)."
+        "Clarifică expres cine poate primi delegare de vot în ADI (art. 10 alin. (8)): primarii și președinții de consilii județene pot delega reprezentarea prin dispoziție doar persoanelor permise de art. 132 și art. 175 din Codul administrativ (viceprimari/vicepreședinți, administrator public, secretarul general al județului, personal din aparatul propriu sau din instituții publice locale/județene), reducând riscul litigiilor privind validitatea hotărârilor ADI.",
+        "Elimină trimiterile la legi abrogate încă din 2019 (art. 2 lit. a) și art. 10 alin. (2), (3) și (8)): înlocuiește referințele la Legea administrației publice locale nr. 215/2001 și Legea-cadru a descentralizării nr. 195/2006 cu normele în vigoare din OUG nr. 57/2019 privind Codul administrativ, fără a crea proceduri suplimentare sau costuri bugetare.",
+        "Textul propus conține două greșeli de redactare: la art. 10 alin. (2) apare «competenților» în loc de «competențelor», iar la art. 10 alin. (3) apare «structuri territoriale» în loc de «structuri teritoriale», erori ce trebuie îndreptate înainte de adoptare."
       ],
       "senatForm": {
-        "articleRef": "Art. unic, pct. 2 (art. 10 alin. (2), (3), (8))",
-        "proposalContent": "Susținem proiectul cu două corecturi de redactare și o clarificare: la art. 10 alin. (2) înlocuirea «competenților» cu «competențelor», la alin. (3) înlocuirea «territoriale» cu «teritoriale», iar la alin. (8) adăugarea mențiunii «fără a aduce atingere dispozițiilor alin. (5)» la finalul ultimei teze.",
-        "argumentation": "Corelarea Legii nr. 51/2006 cu Codul administrativ este necesară pentru claritate și previzibilitate (art. 1 alin. (5) din Constituție). Corectarea celor două erori de tipar asigură rigoarea textului, iar trimiterea expresă la alin. (5) în cuprinsul alin. (8) previne interpretarea că delegarea prin dispoziție ar substitui mandatul special al consiliului.",
-        "otherComments": "Proiectul nu introduce costuri bugetare, taxe sau bariere administrative și nu afectează negativ cetățenii sau mediul de afaceri. În comisii se poate verifica și indicarea exactă a articolelor din OG nr. 26/2000 de la care derogă art. 10 alin. (3), conform art. 63 din Legea nr. 24/2000 privind normele de tehnică legislativă."
+        "articleRef": "Articol unic, pct. 2 – art. 10 alin. (2) și (3)",
+        "proposalContent": "La art. 10 alin. (2), cuvântul «competenților» se înlocuiește cu «competențelor». La art. 10 alin. (3), sintagma «structuri territoriale» se înlocuiește cu «structuri teritoriale», iar derogarea de la OG nr. 26/2000 se precizează prin indicarea expresă a articolelor vizate.",
+        "argumentation": "Îndreptarea celor două erori materiale asigură respectarea art. 1 alin. (5) din Constituție și a exigențelor de redactare și claritate din Legea nr. 24/2000 (art. 8 și 36). Totodată, indicarea expresă a normelor de la care se derogă din OG nr. 26/2000 crește previzibilitatea textului.",
+        "otherComments": "Proiectul este util, tehnic și lipsit de riscuri pentru cetățeni sau mediul de afaceri, eliminând trimiterile la legi abrogate și clarificând limitele delegării reprezentării în ADI. Recomandăm adoptarea după corectarea erorilor de redactare."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -71,30 +82,31 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 24511,
+      "durationMs": 26047,
       "sourceEndMarker": "SF-FF92735F",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Trimiteri actualizate la Codul administrativ pentru asociațiile de apă, canal și alte utilități",
-      "verdictShort": "Nu ia nimănui bani, drepturi, locuri de muncă sau mandate. Este o corectură tehnică utilă: înlocuiește trimiterile la legi abrogate cu trimiteri la Codul administrativ în regulile asociațiilor prin care localitățile gestionează împreună utilitățile.",
-      "initiatorClaim": "Inițiatorul spune că Legea nr. 51/2006 trimite încă la legi abrogate (nr. 215/2001 și nr. 195/2006), iar primăriile trebuie să reconstituie singure regulile aplicabile. Propunerea ar arăta direct cine reprezintă localitatea în asociație și cui i se poate delega această calitate.",
-      "realityCheck": "Textul face, în esență, ce promite: actualizează definiția, temeiul competențelor, organele asociației și regulile de reprezentare. Nu introduce taxe, sancțiuni sau proceduri noi pentru cetățeni ori firme și nu schimbă tarifele la utilități. Efectul practic îi privește pe primari și pe președinții consiliilor județene, care vor delega reprezentarea prin dispoziție, în limitele art. 132 și 175 din Codul administrativ.",
-      "blindSpotsCaught": "La art. 10 alin. (2) apare „competenților autorităților” în loc de „competențelor autorităților”, o greșeală care trebuie corectată înainte de adoptare. De asemenea, expunerea de motive precizează că delegarea reprezentării nu înlocuiește mandatul special prevăzut la art. 10 alin. (5), dar această clarificare nu apare în articolele propuse.",
-      "constitutionalityNote": "Nu se observă un conflict cu Constituția. Înlocuirea trimiterilor la acte abrogate sprijină claritatea și previzibilitatea legii (art. 1 alin. (5)), iar păstrarea aprobării statutului de către autoritățile deliberative locale este compatibilă cu autonomia locală (art. 120). Textul nu conține dispoziții retroactive (art. 15 alin. (2)). Formula de adoptare invocă art. 76 alin. (1), adică majoritatea cerută pentru legile organice.",
+      "plainTitle": "Legea utilităților publice trimite la Codul administrativ, nu la legi abrogate",
+      "verdictShort": "Nimeni nu pierde bani, drepturi sau funcții: proiectul înlocuiește trimiteri la legi abrogate cu trimiteri la Codul administrativ. E o corectură tehnică utilă, care ar câștiga din câteva precizări pentru asociațiile existente.",
+      "initiatorClaim": "Inițiatorul spune că Legea nr. 51/2006 trimite încă la legi abrogate, precum Legea nr. 215/2001 și Legea-cadru nr. 195/2006. Vrea ca primăriile și consiliile județene să găsească direct în Codul administrativ regulile despre asociațiile de utilități și despre cine le poate reprezenta.",
+      "realityCheck": "Proiectul actualizează definiția asociațiilor de dezvoltare intercomunitară pentru utilități, temeiul competențelor lor, organele de conducere și reprezentarea localităților în adunarea generală. Primarul sau președintele consiliului județean poate delega reprezentarea tot prin dispoziție, dar textul trimite acum expres la art. 132 și 175 din Codul administrativ, care arată cui. Nu schimbă tarifele, contractele cu operatorii sau obligațiile utilizatorilor.",
+      "blindSpotsCaught": "Expunerea de motive precizează că delegarea reprezentării nu înlocuiește mandatul special dat de consiliile locale sau județene în cazurile de la art. 10 alin. (5), dar art. 10 alin. (8) propus nu repetă această limită. Mandatul special rămâne obligatoriu, pentru că alin. (5) nu este modificat, însă o trimitere expresă ar preveni confuziile. Proiectul nu spune nici ce se întâmplă cu delegările și statutele redactate după vechile trimiteri.",
+      "constitutionalityNote": "Nu se văd probleme de constituționalitate. Înlocuirea trimiterilor la legi abrogate sprijină claritatea și previzibilitatea legii, cerute de art. 1 alin. (5) din Constituție, și este compatibilă cu autonomia locală de la art. 120. Textul nu conține dispoziții retroactive; o normă tranzitorie privind delegările existente ar fi totuși utilă.",
       "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. 10 alin. (8): reprezentarea localităților și județelor în adunarea generală urmează art. 132 și 175 din Codul administrativ. Delegarea se face prin dispoziție, doar în condițiile acestor articole, ceea ce face mai ușor de verificat cine votează în numele comunității.",
-        "Art. 10 alin. (3): organele asociației sunt cele din art. 91 alin. (1) din Codul administrativ, adică adunarea generală, consiliul director și comisia de cenzori, potrivit expunerii de motive. Hotărârile adunării generale sunt asimilate actelor administrative și intră sub incidența Legii contenciosului administrativ nr. 554/2004.",
-        "Art. 2 lit. a) și art. 10 alin. (2): definiția și competențele asociațiilor sunt legate de Codul administrativ, cu păstrarea obiectivelor specifice utilităților publice. Pentru facturile, contractele și drepturile consumatorilor nu apare nicio regulă nouă."
+        "Art. 10 alin. (8): regulile despre cine reprezintă localitatea sau județul în asociație și cui i se poate delega acest rol se iau expres din art. 132 și 175 din Codul administrativ. Efectul direct este asupra primarilor, președinților de consilii județene și delegaților lor.",
+        "Art. 2 lit. a): definiția asociației trimite la art. 5 lit. i) din Codul administrativ, în locul Legii nr. 215/2001. Obiectivele asociației, de la înființarea și finanțarea serviciilor până la investițiile comune, rămân aceleași ca în textul în vigoare.",
+        "Art. 10 alin. (3): organele asociației sunt cele de la art. 91 alin. (1) din Codul administrativ. Potrivit expunerii de motive, sunt aceleași trei: adunarea generală, consiliul director și comisia de cenzori.",
+        "Art. 10 alin. (3): hotărârile adunării generale sunt asimilate actelor administrative și intră sub incidența Legii nr. 554/2004, deci pot fi contestate în contencios administrativ. Asociațiile nu se pot diviza și nu pot avea filiale sau sucursale."
       ],
       "senatForm": {
-        "articleRef": "Art. unic pct. 2 - art. 10 alin. (2) și (8)",
-        "proposalContent": "La art. 10 alin. (2), înlocuirea cuvântului „competenților” cu „competențelor”. La art. 10 alin. (8), adăugarea tezei: „Delegarea calității de reprezentant nu ține loc de mandatul special prevăzut la alin. (5).”",
-        "argumentation": "Prima modificare corectează o eroare materială care afectează înțelesul textului. A doua aduce în lege o precizare aflată doar în expunerea de motive. Astfel, primarii, consiliile locale și cetățenii pot distinge clar între reprezentarea în adunarea generală și mandatul special acordat de autoritatea deliberativă.",
-        "otherComments": "Susțin propunerea: înlocuiește trimiteri la legi abrogate și face regulile mai ușor de aplicat, fără obligații noi pentru cetățeni sau firme. Recomand verificarea întregii Legi nr. 51/2006, pentru ca eventualele alte trimiteri la Legea nr. 215/2001 și la Legea-cadru nr. 195/2006 să fie actualizate în același demers."
+        "articleRef": "Articol unic, pct. 2 - art. 10 alin. (8)",
+        "proposalContent": "Susțin proiectul și propun completarea art. 10 alin. (8), la final: „Delegarea calității de reprezentant nu ține loc de mandatul special prevăzut la alin. (5).” Propun și o normă tranzitorie: „Delegările în vigoare la data intrării în vigoare a prezentei legi rămân valabile dacă respectă art. 132 sau, după caz, art. 175 din Codul administrativ.”",
+        "argumentation": "Expunerea de motive arată că delegarea nu înlocuiește mandatul special acordat de consiliile locale sau județene, dar textul propus nu o spune. Precizarea ar preveni voturi date fără mandat și litigii privind hotărârile asociației. Norma tranzitorie ar clarifica situația delegărilor emise pe baza vechilor trimiteri, în acord cu art. 1 alin. (5) din Constituție.",
+        "otherComments": "Corelarea cu Codul administrativ este utilă și nu creează taxe sau proceduri noi. Recomand verificarea întregii Legi nr. 51/2006 și a legilor speciale privind serviciile de utilități, pentru ca eventualele trimiteri rămase la Legea nr. 215/2001 și la Legea-cadru nr. 195/2006 să fie actualizate în același timp."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -102,55 +114,55 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 57767,
+      "durationMs": 62179,
       "sourceEndMarker": "SF-FF92735F",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Reguli mai clare pentru reprezentarea localităților în asociațiile de utilități",
-      "verdictShort": "Proiect tehnic, cu risc redus: actualizează trimiterile legale privind asociațiile de utilități și clarifică reprezentarea autorităților locale. Nu introduce taxe, sancțiuni sau privilegii pentru operatori.",
-      "initiatorClaim": "Inițiatorul urmărește înlocuirea trimiterilor la legislația abrogată cu dispozițiile corespunzătoare din Codul administrativ. Scopul declarat este identificarea mai ușoară a regulilor de organizare, reprezentare și delegare.",
-      "realityCheck": "Textul actualizează definiția asociațiilor și temeiurile competențelor, organizării și reprezentării lor, inclusiv prin trimiterea la art. 132 și 175 din Codul administrativ. Păstrează interdicțiile privind divizarea, filialele și sucursalele, precum și supunerea hotărârilor adunării generale contenciosului administrativ. Nu introduce restricții concurențiale, cheltuieli bugetare obligatorii sau obligații administrative suplimentare pentru cetățeni și IMM-uri.",
-      "blindSpotsCaught": "Delegarea reprezentării în adunarea generală nu înlocuiește mandatul special necesar în cazurile reglementate de art. 10 alin. (5), care rămâne nemodificat. Proiectul nu conține dispoziții finale ascunse, abrogări suplimentare sau reguli care să înceteze automat mandatele ori delegările existente.",
-      "constitutionalityNote": "Corelarea trimiterilor legislative susține claritatea și previzibilitatea cerute de art. 1 alin. (5) din Constituție. Textul nu evidențiază o atingere adusă autonomiei locale sau accesului la justiție și nu prevede aplicare retroactivă, în sensul art. 15 alin. (2). Art. 23 alin. (12), privind legalitatea pedepselor, nu este incident: proiectul nu instituie pedepse. Erorile materiale de redactare sunt minore și corectabile.",
+      "plainTitle": "Reguli actualizate pentru reprezentarea primăriilor în asociațiile de utilități",
+      "verdictShort": "Proiect tehnic și util: actualizează trimiteri legislative pentru asociațiile care organizează servicii de utilități publice. Nu introduce taxe, sancțiuni sau restrângeri ale drepturilor cetățenilor.",
+      "initiatorClaim": "Inițiatorul urmărește înlocuirea trimiterilor la legislația abrogată cu dispozițiile corespunzătoare din Codul administrativ și clarificarea regulilor privind reprezentarea și delegarea în asociații.",
+      "realityCheck": "Proiectul modifică patru dispoziții privind definiția, competențele, organele și reprezentarea în asociațiile de dezvoltare intercomunitară pentru utilități. Reprezentarea și limitele delegării sunt legate expres de art. 132 și 175 din Codul administrativ, iar delegarea rămâne făcută prin dispoziție. Nu modifică regulile tarifare, atribuirea contractelor sau mandatul special necesar pentru exercitarea anumitor competențe ale autorităților locale.",
+      "blindSpotsCaught": "Interdicția divizării și a constituirii de filiale sau sucursale, precum și supunerea hotărârilor adunării generale contenciosului administrativ sunt menținute, nu trebuie prezentate ca restricții sau garanții nou introduse. Textul nu conține dispoziții tranzitorii care să retragă mandate existente ori să impună refacerea actelor anterioare.",
+      "constitutionalityNote": "Actualizarea trimiterilor susține claritatea și coerența cerute de art. 1 alin. (5) din Constituție. Nu rezultă o atingere evidentă adusă autonomiei locale sau accesului la justiție și nu este prevăzută aplicarea retroactivă, relevantă pentru art. 15 alin. (2). Art. 23 alin. (12), privind legalitatea pedepselor, nu este incident. Erorile „competenților” și „territoriale” necesită corectare editorială, fără a constitui singure un risc constituțional serios.",
       "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
-        "Toți cetățenii",
-        "IMM & Antreprenori"
+        "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. 10 alin. (8): reprezentarea localităților și județelor, inclusiv persoanele cărora le poate fi delegată, este raportată expres la Codul administrativ; delegarea se face în continuare prin dispoziție.",
-        "Art. 2 lit. a) și art. 10 alin. (2): înlocuirea trimiterilor legislative depășite face mai ușor de identificat cadrul aplicabil asociațiilor, fără să creeze competențe nelimitate sau obligații noi pentru utilizatorii serviciilor.",
-        "Art. 10 alin. (3): interdicția divizării și constituirii filialelor ori sucursalelor este păstrată, nu introdusă acum. Se menține și posibilitatea contestării hotărârilor adunării generale potrivit Legii nr. 554/2004."
+        "Pentru utilizatorii serviciilor de utilități, proiectul nu introduce plăți, obligații administrative sau sancțiuni și nu schimbă direct condițiile furnizării serviciilor.",
+        "Articolul unic pct. 1 și 2 înlocuiește trimiteri legislative depășite cu trimiteri la Codul administrativ. Obiectivele asociațiilor și regulile privind aprobarea și semnarea documentelor constitutive sunt păstrate.",
+        "Art. 10 alin. (8) propus indică expres regulile generale privind reprezentanții și persoanele cărora li se poate delega reprezentarea. Această delegare nu înlocuiește mandatul special prevăzut de art. 10 alin. (5)."
       ],
       "senatForm": {
-        "articleRef": "Articol unic pct. 2 – art. 10 alin. (2) și (3)",
-        "proposalContent": "La art. 10 alin. (2), înlocuiți „competenților” cu „competențelor”. La art. 10 alin. (3), înlocuiți „territoriale” cu „teritoriale”.",
-        "argumentation": "Corecturile elimină erori materiale din formularea normativă și îmbunătățesc acuratețea redactării, fără să modifice soluția legislativă. Actualizarea trimiterilor la Codul administrativ este utilă pentru identificarea regulilor aplicabile.",
-        "otherComments": "Susțin adoptarea cu aceste corecturi. Delegarea reprezentării rămâne distinctă de mandatul special prevăzut la art. 10 alin. (5). Proiectul nu introduce taxe, sancțiuni, exclusivități pentru operatori sau obligații administrative noi pentru cetățeni și IMM-uri."
+        "articleRef": "Articol unic pct. 2, art. 10 alin. (2) și (3)",
+        "proposalContent": "La art. 10 alin. (2), înlocuiți „competenților” cu „competențelor”, iar la alin. (3), înlocuiți „territoriale” cu „teritoriale”.",
+        "argumentation": "Corecturile asigură exprimarea corectă și unitară a normei. Actualizarea trimiterilor la Codul administrativ este utilă și reduce dificultățile de identificare a regulilor aplicabile asociațiilor de dezvoltare intercomunitară.",
+        "otherComments": "Proiectul nu introduce taxe, sancțiuni sau sarcini noi pentru cetățeni și IMM-uri și nu modifică direct concurența între operatori. Delegarea reprezentării trebuie distinsă în continuare de mandatul special cerut de art. 10 alin. (5)."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
-  "check": {
-    "analysis": "2026-12-23T11:08:04.370Z",
-    "checkedAt": "2026-12-23T14:04:45.022Z",
-    "model": "claude",
-    "modelId": "claude-opus-5-5",
-    "corrected": [
-      {
-        "field": "realityCheck",
-        "before": "Textul face, în esență, ce promite: actualizează definiția, temeiul competențelor, organele asociației și regulile de reprezentare. Nu introduce taxe, sancțiuni sau proceduri noi pentru cetățeni ori firme și nu schimbă tarifele la utilități. Efectul practic îi privește pe primari și pe președinții consiliilor județene, care vor delega reprezentarea prin dispoziție, în limitele art. 132 și 175 din Codul administrativ.",
-        "proofs": [
-          {
-            "wrong": "vor delega",
-            "why": "Textul nu îi obligă să delege: stabilește doar forma delegării, dacă aceasta are loc, iar reprezentarea se face potrivit art. 132 și 175 din Codul administrativ.",
-            "quote": "Delegarea calității de reprezentant se face prin dispoziție, în condițiile acelorași articole.",
-            "article": "art. unic pct. 2 (art. 10 alin. (8))"
-          }
-        ]
-      }
-    ],
-    "disagreements": []
-  }
+  "history": [
+    {
+      "riskScore": 1,
+      "riskLevel": "green",
+      "analyzedAt": "2026-12-23T11:08:04.370Z",
+      "method": "whole-text-v1",
+      "textChars": 3906,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 1,
+        "claude": 1,
+        "codex": 1
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:04:32.490Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

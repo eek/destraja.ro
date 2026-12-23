@@ -1,7 +1,7 @@
 {
   "billId": "B782/2026",
   "slug": "b782-2026",
-  "updatedAt": "2026-12-23T11:50:30.168Z",
+  "updatedAt": "2026-12-23T19:15:33.545Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -14,57 +14,71 @@
   "promptVersion": "ad7409a5",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/b782-2026.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 403 pentru https://legislatie.just.ro/Public/DetaliiDocument/171282 (titlu: „Just a moment...”, 5456 caractere, început: „Just a moment... Enable JavaScript and cookies to continue”)"
+    "textHash": "0312136ce0bd8bfa",
+    "fetchedAt": "2026-12-23T18:59:21.147Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 1,
+    "articlesShown": 1,
+    "articleCap": 8000,
+    "articlesCut": 1,
+    "chars": 10519,
+    "truncated": false,
+    "included": true,
+    "key": "ea119fd1f5c1148b"
   },
   "consensus": {
-    "riskScore": 3.7,
-    "riskLevel": "green",
-    "plainTitle": "Firmele care lucrează cu statul ar putea plăti TVA abia după ce statul le achită factura",
-    "summaryTlDr": "Firmele cu contracte publice nu ar mai avansa din banii lor TVA pentru facturi pe care statul nu le-a plătit încă. Măsura e utilă și opțională, dar textul nu lămurește dacă firma care o alege își amână și deducerea TVA la propriile cumpărături.",
-    "initiatorClaim": "Inițiatorii spun că statul nu trebuie să ceară TVA pentru o factură pe care chiar el, prin autoritățile sale, nu a achitat-o. Scopul declarat este protejarea lichidității firmelor, fără scutire sau reducere de TVA.",
-    "realityCheck": "Orice firmă cu sediul în România și cod de TVA, indiferent de cifra de afaceri, ar putea datora TVA la contractele publice abia la încasare; taxa rămâne aceeași, se mută doar momentul plății. Proiectul nu modifică însă regulile de deducere din art. 297 Cod fiscal, care amână deducerea la cumpărături pentru cei aflați în sistemul TVA la încasare, așa că o parte din câștig s-ar putea pierde. Bugetul ar încasa mai târziu o parte din TVA, iar expunerea de motive nu estimează suma.",
+    "riskScore": 4.3,
+    "riskLevel": "yellow",
+    "plainTitle": "Firmele care lucrează pentru stat ar plăti TVA abia când își încasează facturile",
+    "summaryTlDr": "Firmele cu contracte publice n-ar mai avansa TVA pentru facturi pe care statul nu le-a plătit încă, o idee corectă. Textul lasă însă neatinsă regula care exclude din sistem firmele peste plafon, adică tocmai pe cele pe care vrea să le ajute.",
+    "initiatorClaim": "Inițiatorii spun că firmele nu trebuie să vireze TVA către stat înainte ca statul, prin autoritățile sau entitățile contractante, să le achite factura. Ei susțin că măsura amână doar încasarea taxei, fără scutiri sau reduceri.",
+    "realityCheck": "Firmele care aleg regimul ar datora TVA la încasare pentru contractele publice, indiferent de cifra de afaceri. Proiectul nu modifică însă art. 282 alin. (4) lit. c), care declară neeligibile firmele ce au depășit plafonul în anul precedent, așa că o firmă care se bazează pe noua regulă riscă o dispută cu ANAF. Nu spune nici dacă firma își mai poate deduce imediat TVA de la propriii furnizori, iar o amânare a deducerii ar reduce din câștigul de lichiditate.",
     "affectedGroups": [
       "IMM & Antreprenori",
-      "Contabili & Fiscalitate"
+      "Contabili & Fiscalitate",
+      "Toți cetățenii"
     ],
     "senatForm": {
-      "articleRef": "Art. I pct. 1 și 2; Art. II, III și IV",
-      "proposalContent": "Propun: 1) o regulă expresă, corelată cu art. 297 Cod fiscal, privind deducerea TVA la achizițiile firmelor care optează; 2) precizarea situației subcontractanților; 3) corectarea numerotării alineatelor și a trimiterii din Art. III; 4) o normă tranzitorie pentru contractele în derulare și facturile neîncasate.",
-      "argumentation": "Susțin scopul: firmele nu ar trebui să avanseze TVA pentru facturi neplătite de stat. Fără corelare cu art. 297, firma care optează poate pierde o parte din beneficiu prin amânarea deducerii. Art. III trimite la alineatul despre penalități, nu la cel despre opțiune, ceea ce afectează claritatea cerută de art. 1 alin. (5) din Constituție.",
-      "otherComments": "Termenele de 60 și 90 de zile din Art. II și III expiră înainte ca legea să intre în vigoare, la 6 luni de la publicare. Propun ca aceste două articole să se aplice la 3 zile de la publicare. Solicit și o estimare a sumei de TVA amânate la buget, precum și verificarea corelării cu art. 66 și 167a din Directiva 2006/112/CE."
+      "articleRef": "Art. I pct. 1 și 2 (art. 282 Cod fiscal)",
+      "proposalContent": "Mutarea lit. c) de la alin. (3) la alin. (3¹), unde sunt categoriile eligibile. Completarea alin. (4) lit. c) și d) și a alin. (5) cu o excepție pentru operațiunile din contractele publice. Precizarea regimului deducerii TVA pentru achizițiile firmei și a regimului contractelor în curs.",
+      "argumentation": "Alin. (4) lit. c) exclude firmele care au depășit plafonul, iar proiectul nu îl modifică. Aceeași firmă ar fi admisă de o normă și exclusă de alta, cu risc de TVA și accesorii stabilite ulterior. Din 1 martie 2026, alin. (3) lit. a) și b) cuprind doar valorile plafonului. Claritatea este cerută de art. 1 alin. (5) din Constituție.",
+      "otherComments": "Art. III trebuie să trimită la alineatul despre opțiune, nu la alin. (3³), iar cele două alineate „(34)” trebuie renumerotate (3⁴) și (3⁵). Sunt necesare o estimare în lei a decalajului de încasare la buget, definirea expresiei „alte asemenea contracte” și clarificarea situației subcontractanților."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 88344,
+      "durationMs": 104841,
       "sourceEndMarker": "SF-0312136C",
-      "riskScore": 4,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Firmele cu contracte publice ar plăti TVA abia când încasează de la stat",
-      "verdictShort": "Măsura ajută real firmele cu contracte publice să nu mai crediteze statul cu TVA din facturi neîncasate, însă redactarea creează o capcană fiscală chiar pentru cele care optează. Fără corelarea cu art. 297 din Codul fiscal, firmele mari riscă blocarea deducerii TVA la propriile achiziții și un conflict direct cu Directiva UE privind TVA.",
-      "initiatorClaim": "Inițiatorii susțin că operatorii economici nu ar trebui obligați să vireze TVA înainte ca autoritățile sau entitățile contractante să le achite facturile, indiferent de cifra de afaceri. Proiectul propune un regim opțional de TVA la încasare strict pentru contractele publice, fără a afecta termenele de plată sau penalitățile din Legea nr. 72/2013.",
-      "realityCheck": "Regimul este opțional și răspunde unei probleme autentice de lichiditate, dar inserarea lui direct în art. 282 alin. (3) fără modificarea art. 297 alin. (3), art. 319 și art. 324 riscă să blocheze firmelor care optează deducerea TVA pentru propriii furnizori și generează un regim hibrid necorelat cu Registrul ANAF și RO e-Factura. În plus, firmele din alte state UE cu contracte publice în România sunt excluse, iar golul de trezorerie din primul an bugetar nu este cuantificat.",
-      "blindSpotsCaught": "Plasarea noii litere c) chiar în corpul art. 282 alin. (3) activează automat toate trimiterile din Codul fiscal la «sistemul TVA la încasare conform art. 282 alin. (3)-(8)» — inclusiv restricția de deducere din art. 297 alin. (3), excepțiile din art. 282 alin. (6) și înscrierea integrală în Registrul ANAF de la art. 324 — deși textul vrea un regim strict parțial. Totodată, formula «și alte asemenea contracte cu titlu oneros» lasă neclar regimul achizițiilor directe, al acordurilor-cadru și al contractelor din apărare (OUG nr. 114/2011), iar lipsa normelor tranzitorii lasă incert tratamentul contractelor multianuale în derulare.",
-      "constitutionalityNote": "Prezintă două vulnerabilități remediabile în comisii: (1) Art. 1 alin. (5) privind claritatea și previzibilitatea legii — necorelarea cu art. 297, 319 și 324 din Codul fiscal, expresia vagă «alte asemenea contracte cu titlu oneros», numerotarea dublă «(34)» și trimiterea eronată din Art. III către alin. (3³) în locul alin. (3⁴); (2) Art. 138 alin. (5) privind indicarea sursei de finanțare/fișa financiară — amânarea încasării TVA la contractele publice generează un efect negativ de trezorerie (cash) în primul an și la final de exercițiu bugetar, necuantificat în proiect. Nu există probleme de retroactivitate (Art. 15 alin. (2)), opțiunea aplicându-se doar pentru viitor, cu termen de 6 luni de la publicare.",
-      "euLawNote": "Se aplică Directiva 2006/112/CE (Directiva TVA) și normele pieței interne (art. 49/56 TFUE, directivele de achiziții publice 2014/24/UE și 2014/25/UE). Deși art. 66 lit. b) din Directiva TVA permite statelor membre amânarea exigibilității TVA până la încasare pentru anumite operațiuni (precum livrările către autorități publice) fără plafon de cifră de afaceri, art. 167a limitează strict amânarea dreptului de deducere al furnizorului (declanșată involuntar de art. 297 alin. (3) Cod fiscal) la contribuabili cu cifră de afaceri de cel mult 500.000 EUR (sau 2.000.000 EUR cu consultarea Comitetului TVA) care aplică sistemul integral. În plus, limitarea facilității fără plafon exclusiv la firmele cu sediul activității economice în România (excluzând contractorii din alte state UE, chiar și cu sediu fix în România) creează un risc de discriminare nejustificată în achizițiile publice europene.",
+      "plainTitle": "TVA plătită doar la încasarea facturilor de la stat: idee utilă, dar text cu blocaje",
+      "verdictShort": "Firmele cu afaceri peste 5,5 milioane lei care lucrează cu statul primesc promisiunea că nu vor mai prefinanța TVA pe facturi neîncasate, dar textul lasă în vigoare interdicția din Codul fiscal care le exclude și creează riscul ca ANAF să le blocheze deducerea TVA pe achiziții. O idee economică legitimă este redactată deficitar, cu contradicții interne și riscuri serioase față de Directiva europeană de TVA.",
+      "initiatorClaim": "Inițiatorii vor să elimine nedreptatea prin care firmele ce livrează bunuri, lucrări sau servicii către autorități și entități contractante plătesc TVA la buget înainte ca statul să le achite facturile, protejându-le lichiditatea fără a afecta termenele de plată sau penalitățile din Legea nr. 72/2013.",
+      "realityCheck": "În forma propusă, completarea se bate cap în cap cu art. 282 alin. (4) lit. c) din Codul fiscal (nemodificat), care interzice expres aplicarea TVA la încasare firmelor ce au depășit plafonul în anul anterior, și ignoră total art. 297, lăsând firmele cu regim hibrid (contracte publice și private) fără reguli clare privind deducerea TVA la propriile achiziții. În plus, deschiderea sistemului „TVA la încasare” fără plafon intră în coliziune cu limita de 2 milioane euro din Directiva 2006/112/CE (art. 167a), exclude firmele europene fără sediul principal în România și omite subcontractorii care facturează antreprenorul general privat.",
+      "blindSpotsCaught": "Proiectul este grefat pe structura veche a art. 282 alin. (3) de dinaintea OUG nr. 8/2026 (care a mutat categoriile eligibile la alin. (3¹) și a lăsat la alin. (3) lit. a)-b) doar plafoanele de 5 și 5,5 mil. lei). În plus, permite activarea opțiunii „începând cu data comunicată organului fiscal” fără termen minim de rămânere în sistem și fără norme tranzitorii pentru contractele în derulare, folosește formula vagă „și alte asemenea contracte cu titlu oneros” și nu corelează noua mențiune de pe factură cu art. 319 alin. (20) lit. p) și sistemul RO e-Factura.",
+      "constitutionalityNote": "Proiectul respectă termenul de 6 luni de intrare în vigoare prevăzut de art. 4 alin. (1) din Codul fiscal, dar ridică două vulnerabilități serioase pe Constituție: (1) Art. 1 alin. (5) (claritatea și previzibilitatea legii), din cauza contradicției directe cu art. 282 alin. (4) lit. c) nemodificat, a trimiterilor eronate din alin. (3²) și Art. III, a numerotării dublate „(34)”, a expresiei neclare „alte asemenea contracte cu titlu oneros” și a delegării regimului de intrare/ieșire din opțiune către ordin ANAF și norme metodologice; (2) Art. 138 alin. (5), întrucât amânarea încasării TVA pe contracte publice de sute de miliarde de lei produce un gol temporar cert de lichiditate în bugetul primului an fiscal, fără fișă financiară și fără indicarea sursei de acoperire.",
+      "euLawNote": "Se aplică Directiva 2006/112/CE (Directiva TVA) și libertățile pieței interne (art. 49 și 56 TFUE). Art. 167a din Directiva TVA, temeiul sistemului opțional „TVA la încasare”, impune un plafon maxim de 500.000 EUR (sau până la 2.000.000 EUR doar după consultarea Comitetului TVA) și cere ca TVA a contribuabilului să devină exigibilă exclusiv la încasare; eliminarea totală a plafonului într-un regim hibrid încalcă art. 167a, măsura putând fi construită legal doar ca exigibilitate amânată strict pe colectare conform art. 66 lit. b) (decuplată de art. 167a) sau prin derogare a Consiliului UE (art. 395). Totodată, limitarea beneficiului exclusiv la firmele cu sediul activității în România dezavantajează ofertanții din alte state UE în achizițiile publice. Directiva 2011/7/UE nu este afectată, grație garanției din alin. (3³).",
       "affectedGroups": [
         "IMM & Antreprenori",
-        "Contabili & Fiscalitate"
+        "Contabili & Fiscalitate",
+        "Toți cetățenii"
       ],
       "keyFindings": [
-        "Capcană la deducerea TVA pentru firmele care optează (Art. I pct. 1-2 vs. art. 297 alin. (3) Cod fiscal): introducerea facilității în art. 282 alin. (3) lit. c) fără exceptarea expresă de la art. 297 alin. (3) poate face ca firmele care optează să nu își mai deducă TVA de la propriii furnizori și subcontractanți până la plata acestora, anulând avantajul de lichiditate și generând litigii cu ANAF.",
-        "Excluderea contractorilor din alte state UE și necorelarea cu Registrul ANAF / RO e-Factura (Art. I pct. 1-2): condiția sediului activității economice în România (art. 266 alin. (2) lit. a)) lasă pe dinafară firmele stabilite în alte state UE care execută contracte publice în România, iar lipsa modificării art. 319 alin. (20) lit. p) și art. 324 lasă fără mecanism tehnic evidența separată a facturilor hibride.",
-        "Lipsa fișei financiare și trimitere greșită care blochează ordinul ANAF (Art. III și Expunerea de motive): proiectul nu evaluează impactul temporar de cash asupra bugetului de stat, iar Art. III trimite președintele ANAF să emită ordinul de procedură în baza alin. (3³) (care privește Legea nr. 72/2013), nu a alin. (3⁴); în plus, două alineate consecutive sunt numerotate identic «(34)»."
+        "Firmele cu cifră de afaceri peste 5,5 milioane lei care optează riscă blocaje fiscale: proiectul adaugă excepția la art. 282 alin. (3) lit. c), dar lasă nemodificate art. 282 alin. (4) lit. c)-d) și alin. (5) (care le declară neeligibile și le scot din sistem) și nu reglementează art. 297 privind deducerea TVA la achiziții într-un regim hibrid, expunându-le la refuzul deducerii sau la controale de rambursare.",
+        "Antreprenorii europeni fără sediul activității economice în România (care participă la licitații publice românești cu sediu fix sau înregistrare directă de TVA) sunt excluși de art. 282 alin. (3) lit. c), iar subcontractorii care lucrează efectiv pe șantierele statului rămân fără protecție pentru că emit facturi către antreprenorul privat, nu către autoritatea contractantă.",
+        "Bugetul de stat și contribuabilii suportă un decalaj necuantificat de încasări TVA în primul an (fără fișă financiară), iar aplicarea legii este sabotată de greșeli de redactare: art. 282 alin. (3) conține după OUG nr. 8/2026 plafoanele valorice (nu categoriile eligibile, mutate la alin. (3¹)), alin. (3²) trimite greșit la alin. (3) lit. a)-b), ultimele două alineate sunt numerotate ambele „(34)”, iar Art. III obligă ANAF să emită ordinul prevăzut la alin. (3³) (care privește Legea nr. 72/2013, nu procedura ANAF)."
       ],
       "senatForm": {
-        "articleRef": "Art. I pct. 1-2, Art. III (Cod fiscal)",
-        "proposalContent": "Corelați proiectul cu art. 297 alin. (3), art. 319 și art. 324 Cod fiscal, pentru a nu bloca deducerea TVA a furnizorilor și a permite operarea în RO e-Factura. Extindeți opțiunea și la contractorii din UE înregistrați în scopuri de TVA în România, renumerotați alin. (3⁴)-(3⁵) și corectați trimiterea din Art. III către alin. (3⁴).",
-        "argumentation": "Fără excepție la art. 297 alin. (3), firmele mari care optează riscă amânarea deducerii TVA la propriile achiziții, contrar art. 167a din Directiva 2006/112/CE (plafon max. 2 mil. EUR). Excluderea firmelor din alte state UE încalcă egalitatea în achizițiile publice. Art. III trimite eronat la alin. (3³), blocând baza legală a ordinului ANAF.",
-        "otherComments": "Solicităm clarificarea sintagmei «alte asemenea contracte cu titlu oneros» (achiziții directe, acorduri-cadru, OUG 114/2011), introducerea de norme tranzitorii pentru contractele multianuale în derulare și atașarea unei fișe financiare conform art. 138 alin. (5) din Constituție pentru impactul cash asupra bugetului în primul an."
+        "articleRef": "Art. I pct. 1-2 (art. 282 CF) și Art. III",
+        "proposalContent": "Corelați art. 282 alin. (3^1), (4) și (5) cu noua excepție, clarificați deducerea TVA la art. 297 pentru regimul hibrid și configurați măsura ca exigibilitate amânată (art. 66 lit. b Directiva TVA), accesibilă și operatorilor UE. Corectați trimiterile din alin. (3^2) și Art. III, renumerotați (3^4)-(3^5) și introduceți norme tranzitorii.",
+        "argumentation": "În forma actuală, art. 282 alin. (4) lit. c) blochează firmele peste plafon, iar lipsa modificării art. 297 riscă să le amâne deducerea TVA la achiziții. Eliminarea plafonului în sistemul TVA la încasare contravine art. 167a din Directiva 2006/112/CE (plafon 2 mil. EUR), iar limitarea la sediul în România discriminează firmele UE în achiziții publice.",
+        "otherComments": "Solicitați Guvernului fișa financiară (art. 138 alin. 5 Constituție) pentru decalajul de încasări TVA din primul an și consultați Comitetul TVA al UE. Clarificați în lege data aplicării opțiunii (nu prin ordin ANAF), expresia vagă „alte asemenea contracte” și situația subcontractorilor care facturează antreprenorul privat."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -72,32 +86,33 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 37863,
+      "durationMs": 38347,
       "sourceEndMarker": "SF-0312136C",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Firmele care lucrează cu statul ar plăti TVA abia după ce statul le achită factura",
-      "verdictShort": "Firmele cu contracte publice nu ar mai avansa din banii lor TVA pentru facturi pe care statul nu le-a plătit încă. Măsura e utilă și opțională, dar textul nu lămurește dacă firma care o alege își amână și deducerea TVA la propriile cumpărături.",
-      "initiatorClaim": "Inițiatorii spun că statul nu trebuie să ceară TVA pentru o factură pe care chiar el, prin autoritățile sale, nu a achitat-o. Scopul declarat este protejarea lichidității firmelor, fără scutire sau reducere de TVA.",
-      "realityCheck": "Orice firmă cu sediul în România și cod de TVA, indiferent de cifra de afaceri, ar putea datora TVA la contractele publice abia la încasare; taxa rămâne aceeași, se mută doar momentul plății. Proiectul nu modifică însă regulile de deducere din art. 297 Cod fiscal, care amână deducerea la cumpărături pentru cei aflați în sistemul TVA la încasare, așa că o parte din câștig s-ar putea pierde. Bugetul ar încasa mai târziu o parte din TVA, iar expunerea de motive nu estimează suma.",
-      "blindSpotsCaught": "Termenele de 60 de zile pentru norme și 90 de zile pentru ordinul ANAF curg de la publicare, dar întreaga lege, inclusiv aceste obligații, intră în vigoare abia la 6 luni. Termenele ar expira deci înainte ca legea să producă efecte. Lipsește și o regulă tranzitorie pentru contractele în derulare și pentru facturile emise înainte de opțiune, dar neîncasate.",
-      "constitutionalityNote": "Nu se observă o încălcare evidentă a Constituției. Punctele sensibile sunt claritatea legii (art. 1 alin. (5)), din cauza trimiterii greșite, a formulei „alte asemenea contracte cu titlu oneros” și a tăcerii privind deducerea, precum și lipsa unei estimări a impactului bugetar (art. 111 alin. (1) și art. 138 alin. (5)). Textul nu prevede aplicare retroactivă, dar o normă tranzitorie ar preveni disputele legate de art. 15 alin. (2). Diferența față de firmele cu clienți privați are o justificare obiectivă: debitorul este public.",
-      "euLawNote": "Se aplică Directiva 2006/112/CE privind TVA. Art. 66 lit. b) permite ca, pentru anumite operațiuni sau categorii de persoane, TVA să devină exigibilă cel târziu la încasarea prețului, deci ideea de bază are temei european. Art. 167a, care permite amânarea deducerii pentru firmele aflate într-un regim opțional de acest tip, este însă legat de un plafon al cifrei de afaceri. Cum proiectul elimină plafonul, corelarea cu regulile de deducere trebuie clarificată. Directiva 2011/7/UE privind întârzierea plăților nu este afectată, deoarece alin. (3³) păstrează drepturile creditorului.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Firmele care lucrează pentru stat ar plăti TVA abia când își încasează facturile",
+      "verdictShort": "Firmele cu contracte publice n-ar mai avansa TVA pentru facturi pe care statul nu le-a plătit încă, o idee corectă. Textul lasă însă neatinsă regula care exclude din sistem firmele peste plafon, adică tocmai pe cele pe care vrea să le ajute.",
+      "initiatorClaim": "Inițiatorii spun că firmele nu trebuie să vireze TVA către stat înainte ca statul, prin autoritățile sau entitățile contractante, să le achite factura. Ei susțin că măsura amână doar încasarea taxei, fără scutiri sau reduceri.",
+      "realityCheck": "Firmele care aleg regimul ar datora TVA la încasare pentru contractele publice, indiferent de cifra de afaceri. Proiectul nu modifică însă art. 282 alin. (4) lit. c), care declară neeligibile firmele ce au depășit plafonul în anul precedent, așa că o firmă care se bazează pe noua regulă riscă o dispută cu ANAF. Nu spune nici dacă firma își mai poate deduce imediat TVA de la propriii furnizori, iar o amânare a deducerii ar reduce din câștigul de lichiditate.",
+      "blindSpotsCaught": "Art. III cere ANAF să emită ordinul prevăzut la alin. (3³), dar acel alineat privește penalitățile și drepturile creditorului; procedura de opțiune este în primul dintre cele două alineate numerotate identic „(34)”. În plus, „entitățile contractante” pot include, în achizițiile sectoriale, și operatori care nu sunt instituții ale statului, deci regimul depășește justificarea „statul nu și-a plătit factura”.",
+      "constitutionalityNote": "Principala problemă ține de claritatea legii, art. 1 alin. (5) din Constituție: același articol ar admite și ar exclude firmele peste plafon, iar formula „alte asemenea contracte cu titlu oneros” este vagă. Diferența față de firmele cu clienți privați (art. 16 și art. 56) poate fi justificată obiectiv prin natura clientului, dar justificarea e mai slabă pentru entitățile contractante din afara sectorului public. Nu apare o retroactivitate expresă, însă ar trebui precizat regimul contractelor în curs și al facturilor emise înainte de opțiune.",
+      "euLawNote": "Directiva 2006/112/CE privind TVA, art. 66 lit. b), permite ca taxa să devină exigibilă cel târziu la încasarea prețului pentru anumite operațiuni sau categorii de persoane, deci ideea are temei european. Dacă se amână și deducerea TVA de la furnizorii firmei, art. 167a cere un regim opțional, cu un plafon de cel mult 2.000.000 euro, pentru persoane a căror TVA devine exigibilă exclusiv la încasare. Un regim mixt și fără plafon trebuie corelat expres cu această limită.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Firmele care vând, construiesc sau prestează servicii în contracte publice nu ar mai plăti TVA înainte să fie plătite, chiar dacă depășesc plafonul general (art. 282 alin. (3) lit. c) și alin. (3²)). Dobânzile și penalitățile pentru întârzierea plății rămân neatinse (alin. (3³)).",
-        "Firmele care aleg regimul riscă să deducă mai târziu TVA de la furnizorii lor. Proiectul aplică regimul doar contractelor publice, dar nu spune dacă amânarea deducerii din art. 297 Cod fiscal se limitează la cumpărăturile pentru aceste contracte sau le cuprinde pe toate.",
-        "Subcontractanții nu știu sigur dacă sunt acoperiți: titlul vorbește despre facturi emise către autorități, iar lit. c) despre operațiuni „în executarea” contractelor publice. Dacă sunt excluși, ei plătesc în continuare TVA înainte de încasare, deși lucrează la același proiect public.",
-        "Art. III trimite greșit la alin. (3³) pentru ordinul ANAF: acel alineat privește penalitățile și termenele de plată, iar procedura de opțiune este în alineatul următor. Textul anunță alineatele (3²)-(3⁵), dar ultimele două apar cu același număr."
+        "Firmele peste plafon (5.000.000 lei până la 31 decembrie 2026, 5.500.000 lei din 2027) primesc acces la TVA la încasare prin noua lit. c) de la art. 282 alin. (3), dar rămân excluse de alin. (4) lit. c), nemodificat. Dacă ANAF aplică excluderea, ele pot datora TVA de la facturare, cu accesorii pentru întârziere.",
+        "Beneficiul este real pentru cine încasează târziu: TVA ar deveni exigibilă la încasarea totală sau parțială a facturii, doar pentru contractele publice, sectoriale și de concesiune (alin. (3²)). Regimul este opțional, iar dobânzile și penalitățile pentru plata întârziată rămân neatinse (alin. (3³)).",
+        "Subcontractanții nu sunt menționați. O firmă peste plafon care facturează antreprenorului general, nu autorității, ar putea datora în continuare TVA la facturare, chiar dacă antreprenorul își amână propria taxă până la plata de către stat.",
+        "Noua lit. c) este pusă în locul greșit: din 1 martie 2026, alin. (3) lit. a) și b) conțin valorile plafonului, iar categoriile eligibile sunt la alin. (3¹). Trimiterea la aplicarea sistemului „potrivit alin. (3) lit. a) sau b)” nu mai corespunde structurii legii.",
+        "Expunerea de motive recunoaște un decalaj în încasarea TVA la buget, dar nu îl estimează în lei, deși regimul ar cuprinde și contracte foarte mari, fără niciun plafon."
       ],
       "senatForm": {
-        "articleRef": "Art. I pct. 1 și 2; Art. II, III și IV",
-        "proposalContent": "Propun: 1) o regulă expresă, corelată cu art. 297 Cod fiscal, privind deducerea TVA la achizițiile firmelor care optează; 2) precizarea situației subcontractanților; 3) corectarea numerotării alineatelor și a trimiterii din Art. III; 4) o normă tranzitorie pentru contractele în derulare și facturile neîncasate.",
-        "argumentation": "Susțin scopul: firmele nu ar trebui să avanseze TVA pentru facturi neplătite de stat. Fără corelare cu art. 297, firma care optează poate pierde o parte din beneficiu prin amânarea deducerii. Art. III trimite la alineatul despre penalități, nu la cel despre opțiune, ceea ce afectează claritatea cerută de art. 1 alin. (5) din Constituție.",
-        "otherComments": "Termenele de 60 și 90 de zile din Art. II și III expiră înainte ca legea să intre în vigoare, la 6 luni de la publicare. Propun ca aceste două articole să se aplice la 3 zile de la publicare. Solicit și o estimare a sumei de TVA amânate la buget, precum și verificarea corelării cu art. 66 și 167a din Directiva 2006/112/CE."
+        "articleRef": "Art. I pct. 1 și 2 (art. 282 Cod fiscal)",
+        "proposalContent": "Mutarea lit. c) de la alin. (3) la alin. (3¹), unde sunt categoriile eligibile. Completarea alin. (4) lit. c) și d) și a alin. (5) cu o excepție pentru operațiunile din contractele publice. Precizarea regimului deducerii TVA pentru achizițiile firmei și a regimului contractelor în curs.",
+        "argumentation": "Alin. (4) lit. c) exclude firmele care au depășit plafonul, iar proiectul nu îl modifică. Aceeași firmă ar fi admisă de o normă și exclusă de alta, cu risc de TVA și accesorii stabilite ulterior. Din 1 martie 2026, alin. (3) lit. a) și b) cuprind doar valorile plafonului. Claritatea este cerută de art. 1 alin. (5) din Constituție.",
+        "otherComments": "Art. III trebuie să trimită la alineatul despre opțiune, nu la alin. (3³), iar cele două alineate „(34)” trebuie renumerotate (3⁴) și (3⁵). Sunt necesare o estimare în lei a decalajului de încasare la buget, definirea expresiei „alte asemenea contracte” și clarificarea situației subcontractanților."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -105,58 +120,59 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 95560,
+      "durationMs": 83200,
       "sourceEndMarker": "SF-0312136C",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "TVA plătită după încasarea facturilor din contracte publice, indiferent de cifra de afaceri",
-      "verdictShort": "Firmele care execută contracte publice ar putea evita prefinanțarea TVA, indiferent de cifra de afaceri. Măsura este utilă, dar avantajul poate fi diminuat de amânarea deducerii TVA la achiziții, iar regulile de aplicare necesită corecturi.",
-      "initiatorClaim": "Inițiatorii urmăresc ca furnizorii autorităților și entităților contractante să nu mai vireze TVA înainte de încasarea facturilor. Susțin că măsura protejează lichiditatea fără să reducă taxa și fără să afecteze drepturile creditorilor împotriva întârzierilor la plată.",
-      "realityCheck": "Proiectul permite opțiunea pentru exigibilitatea TVA la încasare, fără plafon de cifră de afaceri, exclusiv pentru operațiunile din contractele enumerate; nu garantează plata mai rapidă a facturilor. Încadrarea în sistem poate atrage, prin regulile generale ale art. 297, și amânarea deducerii TVA la achiziții, inclusiv pentru activități care nu beneficiază de noua amânare a colectării. Numerotarea contradictorie, trimiterea greșită privind ordinul ANAF și lipsa regulilor tranzitorii lasă neclarități relevante pentru aplicare.",
-      "blindSpotsCaught": "Eliminarea plafonului pentru exigibilitatea TVA nu trebuie confundată cu eliminarea plafonului european pentru regimul de amânare a deducerii propriilor achiziții. Art. 66 lit. b) și art. 167a din Directiva TVA reglementează aspecte distincte. În plus, termenele pentru actele de aplicare expiră înainte ca obligațiile respective să intre în vigoare, potrivit redactării actuale.",
-      "constitutionalityNote": "Obiectivul de protejare a lichidității este legitim. Riscul principal privește art. 1 alin. (5): contribuabilul trebuie să poată determina momentul aplicării opțiunii, efectele asupra deducerii și regulile de ieșire fără contradicții legislative. Diferențierea față de furnizorii clienților privați și limitarea la sediul activității economice în România necesită justificare proporțională, inclusiv prin raportare la egalitate și justa așezare a sarcinilor fiscale; nu rezultă automat o încălcare. Art. 23 alin. (12) nu este incident, deoarece proiectul nu instituie pedepse. Nu există o dispoziție expres retroactivă: aplicarea prospectivă unor operațiuni din contracte deja încheiate nu reprezintă, singură, retroactivitate, însă TVA devenită deja exigibilă nu trebuie recalculată implicit. Impactul asupra veniturilor impune respectarea cerințelor de informare a Guvernului din art. 111 alin. (1); simpla amânare a veniturilor nu echivalează automat cu stabilirea unei cheltuieli în sensul art. 138 alin. (5).",
-      "euLawNote": "Directiva 2006/112/CE este direct relevantă. Art. 66 lit. b) permite exigibilitatea la încasare pentru anumite operațiuni sau categorii de persoane impozabile, cu respectarea excluderilor directivei; eliminarea plafonului nu este, prin ea însăși, incompatibilă. Art. 167a privește distinct amânarea deducerii propriilor achiziții în regimul opțional și permite un plafon de cel mult 2.000.000 euro, în condițiile sale. Extinderea fără plafon trebuie deci corelată cu art. 297 din Codul fiscal, fără extinderea automată nelimitată a acestei amânări a deducerii. Directiva 2011/7/UE rămâne aplicabilă plăților comerciale, iar proiectul păstrează expres remediile creditorilor. Restricția privind sediul în România necesită examinare și prin prisma libertăților de stabilire și prestare a serviciilor. Directivele 2018/958 și 2015/1535 nu sunt incidente prin obiectul acestei intervenții fiscale.",
+      "plainTitle": "TVA plătită după încasarea facturilor pentru contracte publice, indiferent de cifra de afaceri",
+      "verdictShort": "Firmele care execută contracte publice ar putea păstra banii pentru TVA până încasează facturile, inclusiv dacă depășesc plafonul general. Măsura este utilă, dar regulile contradictorii privind eligibilitatea și lipsa corelării deducerii TVA fac nesigur avantajul promis.",
+      "initiatorClaim": "Inițiatorii vor ca furnizorii autorităților și entităților contractante să nu mai finanțeze TVA înainte de încasarea facturilor. Susțin că extinderea opțională a regimului, indiferent de cifra de afaceri, protejează lichiditatea fără să reducă taxa datorată.",
+      "realityCheck": "Proiectul creează un regim opțional pentru operațiunile din contractele enumerate, păstrează regulile generale pentru celelalte operațiuni și conservă expres drepturile creditorilor împotriva întârzierilor la plată. Totuși, eliminarea plafonului nu este corelată cu excluderile și ieșirea obligatorie din sistem deja prevăzute de Cod, iar încadrarea furnizorului în sistem poate atrage amânarea deducerii TVA pentru propriile achiziții. Bugetul suportă un decalaj al încasărilor, iar firmele și contabilii trebuie să gestioneze separat operațiunile, opțiunea și mențiunea specială pe factură.",
+      "blindSpotsCaught": "Expunerea echivalează frecvent entitatea contractantă cu statul, deși categoria poate include operatori privați. Formula normativă „alte asemenea contracte cu titlu oneros” nu delimitează suficient operațiunile suplimentare. De asemenea, excepțiile existente pentru taxare inversă, scutiri, regimuri speciale și persoane afiliate nu sunt înlăturate expres: nu orice factură către o entitate contractantă intră automat în noul regim.",
+      "constitutionalityNote": "Riscul principal privește art. 1 alin. (5) din Constituție: contradicțiile de eligibilitate, trimiterile greșite și delimitarea incompletă a regimului mixt afectează previzibilitatea obligațiilor fiscale. Opțiunea și renunțarea trebuie să aibă elementele esențiale stabilite prin lege, în acord și cu art. 139 alin. (1). Diferențierea fiscală necesită o justificare obiectivă, dar nu este automat neconstituțională. Nu există o dispoziție expres retroactivă; normele tranzitorii trebuie să respecte art. 15 alin. (2). Decalajul veniturilor impune fundamentare și solicitarea informării Guvernului în condițiile art. 111 alin. (1); nu echivalează automat cu o cheltuială fără sursă, în sensul art. 138 alin. (5). Art. 23 alin. (12) nu este incident, nefiind instituite pedepse.",
+      "euLawNote": "Art. 66 lit. b) din Directiva 2006/112/CE permite stabilirea exigibilității cel târziu la încasare pentru anumite operațiuni sau categorii de persoane impozabile; lipsa plafonului nu dovedește, singură, incompatibilitatea. Trebuie respectate excluderile directivei și corelat dreptul beneficiarului la deducere cu exigibilitatea, potrivit art. 167. Dacă mecanismul include amânarea deducerii propriilor achiziții în regimul opțional prevăzut de art. 167a, condițiile și plafonul acelui regim trebuie analizate distinct. Directiva 2011/7/UE rămâne aplicabilă întârzierilor la plată, iar conservarea expresă a drepturilor creditorului este pozitivă. Directivele 2018/958 și 2015/1535 nu sunt incidente obiectului reglementării.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Art. I permite firmelor eligibile să plătească TVA aferentă operațiunilor vizate după încasare, inclusiv când depășesc plafonul general. Regimul este opțional, iar noul alin. (3³) păstrează expres termenele de plată, dobânzile, daunele și penalitățile creditorilor.",
-        "Firmele cu activitate mixtă pot pierde temporar accesul la deducerea TVA pentru achiziții: proiectul limitează amânarea exigibilității la contractele enumerate, dar nu delimitează corespunzător efectele asupra deducerii prevăzute de art. 297. Beneficiul net de lichiditate nu este garantat pentru fiecare contribuabil.",
-        "Art. I nu corelează expres noua opțiune cu regulile existente privind durata aplicării sistemului, depășirea plafonului, ieșirea și operațiunile excluse. Formula «alte asemenea contracte cu titlu oneros» necesită delimitare; entitățile contractante nu sunt obligatoriu autorități publice sau debitori finanțați din buget.",
-        "Art. I pct. 2 anunță alineatele (3²)–(3⁵), dar reproduce de două ori eticheta (34). Art. III trimite la alin. (3³), care protejează drepturile creditorilor, deși ordinul ANAF este prevăzut în alineatul despre opțiune. Aceste necorelări trebuie eliminate înainte de adoptare.",
-        "Art. II și III stabilesc termene de 60 și 90 de zile de la publicare, dar art. IV amână intrarea în vigoare a întregii legi cu șase luni. Obligațiile de pregătire ar trebui să intre în vigoare anticipat. Lipsesc și reguli pentru facturile anterioare, avansuri, încasări parțiale și renunțarea la opțiune.",
-        "Bugetul suportă o amânare a încasărilor, fără cuantificare în expunerea de motive. Firmele și contabilii trebuie să urmărească separat operațiunile și să adapteze facturarea; afirmația inițiatorilor că aceste costuri sunt limitate nu înlocuiește evaluarea lor."
+        "Furnizorii înregistrați în scopuri de TVA, cu sediul activității economice în România, ar putea opta pentru plata TVA după încasarea operațiunilor din contractele publice enumerate, indiferent de cifra de afaceri. Pentru firmele deja eligibile, TVA la încasare există; noutatea principală este extinderea peste plafon și aplicarea unui regim mixt.",
+        "Firmele mari, principalele beneficiare ale extinderii, întâlnesc un conflict normativ: art. I pct. 1 elimină plafonul, dar art. 282 alin. (4) lit. c)–d) și alin. (5) păstrează excluderile și ieșirea din sistem legate de depășirea acestuia. În plus, categoria este introdusă în lista plafoanelor de la alin. (3), nu în lista eligibilității de la alin. (3¹).",
+        "Avantajul de numerar poate fi redus de amânarea deducerii TVA aferente propriilor achiziții până la plata furnizorilor. Proiectul nu corelează regulile existente de deducere cu noul regim mixt, deși contribuabilul ar aplica TVA la încasare numai pentru anumite operațiuni.",
+        "Art. I pct. 2 anunță alineatele (3²)–(3⁵), dar reproduce de două ori numărul (34). Trimiterea pentru regimul general indică alin. (3) lit. a) sau b), deși acestea stabilesc plafoane, iar eligibilitatea este la alin. (3¹). Art. III trimite ordinul ANAF la alin. (3³), care protejează drepturile creditorului, nu reglementează opțiunea.",
+        "Art. IV stabilește intrarea în vigoare după șase luni, iar art. II–III cer pregătirea normelor în 60 și 90 de zile. Nu există însă reguli tranzitorii pentru facturile anterioare, TVA deja exigibilă și schimbarea regimului în contractele în curs; aplicarea pentru viitor a unui contract existent nu este, singură, retroactivitate.",
+        "Nu sunt introduse scutiri, cote reduse sau sancțiuni noi, iar termenele de plată și remediile creditorului sunt păstrate expres. Avantajul de finanțare favorizează contractarea cu autorități și entități contractante față de tranzacțiile private; justificarea trebuie să țină seama că unele entități contractante pot fi private."
       ],
       "senatForm": {
-        "articleRef": "Art. I pct. 1–2; art. II–IV",
-        "proposalContent": "Corelați regimul cu art. 297, delimitând deducerea pentru activitățile mixte și respectând art. 167a din Directiva TVA. Reglementați facturile anterioare, avansurile și intrarea/ieșirea din regim. Corectați numerotarea și trimiterea din art. III. Prevedeți intrarea anticipată în vigoare a obligațiilor de pregătire a actelor de aplicare.",
-        "argumentation": "Amânarea colectării poate fi contrabalansată de amânarea deducerii TVA la achiziții. Corelările lipsă fac avantajul fiscal și aplicarea opțiunii impredictibile. Termenele de 60/90 de zile expiră înaintea intrării în vigoare a obligațiilor respective. Sunt necesare clarificări pentru respectarea art. 1 alin. (5) din Constituție.",
-        "otherComments": "Susțin obiectivul protejării lichidității și păstrarea drepturilor creditorilor. Solicitați evaluarea decalajului de venituri bugetare și a costurilor administrative. Justificați delimitarea beneficiarilor, inclusiv condiția sediului în România. Nu modificați implicit TVA devenită exigibilă înaintea aplicării noului regim."
+        "articleRef": "Art. I pct. 1–2; art. III–IV",
+        "proposalContent": "Introduceți categoria eligibilă la art. 282 alin. (3¹), cu derogări exprese de la alin. (4) lit. c)–d) și alin. (5). Corectați numerotarea și trimiterile, inclusiv art. III. Stabiliți prin lege regulile deducerii TVA, intrării și ieșirii din regimul mixt și tratamentul facturilor anterioare.",
+        "argumentation": "Eliminarea plafonului nu este corelată cu excluderile și ieșirea obligatorie din sistem. Trimiterile greșite fac nesigură aplicarea opțiunii. Regulile existente pot amâna deducerea TVA și pentru achiziții aferente activității private. Clarificarea este necesară pentru previzibilitate, conform art. 1 alin. (5) din Constituție.",
+        "otherComments": "Cuantificați decalajul veniturilor și costurile administrative; solicitați informarea Guvernului. Corelați mecanismul cu art. 66, 167 și, după caz, 167a din Directiva 2006/112/CE. Delimitați „alte asemenea contracte” și păstrați expres tratamentul TVA deja exigibile înaintea aplicării opțiunii."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
-  "check": {
-    "analysis": "2026-12-23T11:50:30.168Z",
-    "checkedAt": "2026-12-23T13:57:33.824Z",
-    "model": "claude",
-    "modelId": "claude-opus-5-5",
-    "corrected": [
-      {
-        "field": "plainTitle",
-        "before": "Firmele care lucrează cu statul ar plăti TVA abia după ce statul le achită factura",
-        "proofs": [
-          {
-            "wrong": "ar plăti",
-            "why": "Regimul nu se aplică automat tuturor firmelor cu contracte publice: se aplică doar celor care optează pentru el, iar opțiunea o au numai firmele cu sediul activității în România.",
-            "quote": "aplică sistemul TVA la încasare pentru operațiunile prevăzute la alin. (32) pe baza opțiunii exercitate potrivit procedurii aprobate prin ordin",
-            "article": "art. I pct. 2 (art. 282 alin. (3⁴) nou)"
-          }
-        ]
-      }
-    ],
-    "disagreements": []
-  }
+  "history": [
+    {
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "analyzedAt": "2026-12-23T11:50:30.168Z",
+      "method": "whole-text-v1",
+      "textChars": 4278,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 4
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:15:33.545Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

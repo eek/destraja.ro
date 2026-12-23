@@ -1,7 +1,7 @@
 {
   "billId": "B747/2026",
   "slug": "b747-2026",
-  "updatedAt": "2026-12-23T11:05:59.791Z",
+  "updatedAt": "2026-12-23T19:04:08.123Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -14,57 +14,68 @@
   "promptVersion": "ad7409a5",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/b747-2026.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 403 pentru https://legislatie.just.ro/Public/DetaliiDocument/83265 (titlu: „Just a moment...”, 5453 caractere, început: „Just a moment... Enable JavaScript and cookies to continue”)"
+    "textHash": "ec956b833a3e940d",
+    "fetchedAt": "2026-12-23T18:59:20.001Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 1,
+    "articlesShown": 1,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 2125,
+    "truncated": false,
+    "included": true,
+    "key": "7eaa22452d09116f"
   },
   "consensus": {
     "riskScore": 1,
     "riskLevel": "green",
-    "plainTitle": "Chiria locuințelor sociale pentru evacuați: se scot două trimiteri la articole abrogate",
-    "summaryTlDr": "Nimeni nu pierde locuința, bani sau vreun drept prin acest text: proiectul scoate din lege trimiterile la două articole care nu mai există. Este o corectură tehnică utilă, cu efect practic redus.",
-    "initiatorClaim": "Inițiatorul spune că art. 5 alin. (1) din OUG nr. 74/2007 trimite încă la art. 31 și 32 din Legea locuinței nr. 114/1996, abrogate prin Legea nr. 71/2011. Propune eliminarea lor, fără schimbarea chiriilor sau a competențelor.",
-    "realityCheck": "Pentru chiriașii evacuați din case retrocedate, textul nu introduce nicio scumpire, nicio condiție nouă și nicio sancțiune. Chiria nominală se stabilește în continuare după cap. III din OUG nr. 40/1999 și art. 44 și 45 din Legea nr. 114/1996, la propunerea primarului și cu aprobarea consiliului local. Precizarea că nu se recalculează chiriile în plată apare doar în expunerea de motive, însă nici textul legii nu dispune vreo recalculare.",
+    "plainTitle": "Chiria locuințelor sociale pentru chiriașii evacuați: se scot două trimiteri la articole abrogate",
+    "summaryTlDr": "Nimeni nu pierde bani, locuința sau vreun drept: proiectul scoate din lege două trimiteri la articole deja abrogate. Este o corectură tehnică utilă, care nu ieftinește și nu scumpește chiriile.",
+    "initiatorClaim": "Inițiatorul spune că regula de stabilire a chiriei nominale trimite la patru articole din Legea locuinței, dintre care două (art. 31 și 32) au fost abrogate prin Legea nr. 71/2011. Vrea să elimine doar aceste două trimiteri.",
+    "realityCheck": "Textul propus face ce anunță: din art. 5 alin. (1) dispar numerele 31 și 32, iar restul regulii rămâne la fel. Primarul propune în continuare chiria nominală, consiliul local sau Consiliul General o aprobă, iar chiria plătită efectiv se stabilește tot după art. 44 și 45 din Legea nr. 114/1996. Proiectul nu aduce locuințe sociale noi și nu schimbă situația chiriașilor care așteaptă o repartiție.",
     "affectedGroups": [
       "Proprietari & Imobiliare",
       "Justiție & Drepturi Civile"
     ],
     "senatForm": {
-      "articleRef": "Articol unic - art. 5 alin. (1) OUG 74/2007",
-      "proposalContent": "Susțin adoptarea proiectului, cu o corectură de redactare: închiderea ghilimelelor la finalul alin. (1), după cuvintele „Consiliului General al Municipiului București.”, pentru a delimita clar textul modificat de restul legii.",
-      "argumentation": "Trimiterile la art. 31 și 32 din Legea nr. 114/1996, abrogate, îngreunează aplicarea normei. Eliminarea lor sprijină claritatea legii cerută de art. 1 alin. (5) din Constituție. Competențele primarului și ale consiliului local rămân aceleași, iar proiectul nu stabilește tarife noi.",
-      "otherComments": "Expunerea de motive precizează că nu se recalculează chiriile aflate în plată. Ar fi util ca raportul comisiei să consemneze această interpretare, pentru aplicarea unitară de către primării și liniștea chiriașilor evacuați."
+      "articleRef": "Articol unic – art. 5 alin. (1) OUG 74/2007",
+      "proposalContent": "Susțin adoptarea modificării art. 5 alin. (1), prin care se elimină trimiterile la art. 31 și 32 din Legea nr. 114/1996 și se păstrează cele la art. 44 și 45. Propun o singură corectură de redactare: închiderea ghilimelelor la finalul alin. (1), după „Consiliului General al Municipiului București.”",
+      "argumentation": "Potrivit expunerii de motive, art. 31 și 32 au fost abrogate prin art. 230 lit. s) din Legea nr. 71/2011. O trimitere la norme abrogate îngreunează aplicarea legii de către primării și chiriași. Corectura sprijină claritatea cerută de art. 1 alin. (5) din Constituție, fără să schimbe procedura de aprobare a chiriei.",
+      "otherComments": "Modificarea nu afectează art. 5 alin. (2), care reglementează chiria plătită efectiv de beneficiar. Ar fi utilă o verificare a întregii OUG nr. 74/2007, pentru a corecta în aceeași lege și alte eventuale trimiteri la norme abrogate."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 35463,
+      "durationMs": 26876,
       "sourceEndMarker": "SF-EC956B83",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Curățarea legii locuințelor sociale de trimiteri la articole abrogate din 2011",
-      "verdictShort": "Proiect pur tehnic și benign: elimină din lege două trimiteri la articole abrogate încă din 2011, fără să schimbe chiriile, plafoanele sau drepturile chiriașilor evacuați din case retrocedate.",
-      "initiatorClaim": "Inițiatorul arată că art. 5 alin. (1) din OUG nr. 74/2007 face încă trimitere la art. 31 și 32 din Legea locuinței nr. 114/1996, abrogate în 2011 prin Legea nr. 71/2011, și propune eliminarea lor din text.",
-      "realityCheck": "În realitate, proiectul face exact ce declară: șterge din art. 5 alin. (1) referirile moarte la art. 31 și 32 și păstrează trimiterile active la cap. III din OUG nr. 40/1999 și la art. 44 și 45 din Legea nr. 114/1996. Nu modifică tarifele, nu recalculează chiriile în plată, nu schimbă competența primarului sau a consiliului local și nu conține derogări sau dispoziții ascunse.",
-      "blindSpotsCaught": "Forma depusă conține două erori formale ușor de reparat în comisii: dublarea titlului imediat după «Parlamentul României adoptă prezenta lege.» și omiterea ghilimelelor de închidere la finalul citatului din art. 5 alin. (1); în plus, citarea OUG nr. 40/1999 nu include mențiunea legii de aprobare și a modificărilor ulterioare.",
-      "constitutionalityNote": "Proiectul respectă Constituția și îmbunătățește claritatea și previzibilitatea legii cerute de art. 1 alin. (5), eliminând trimiteri la norme abrogate. Nu produce efecte retroactive (art. 15 alin. 2), întrucât articolele eliminate nu mai erau în vigoare din 2011.",
+      "plainTitle": "Curățare tehnică: elimină trimiteri abrogate la calculul chiriilor sociale",
+      "verdictShort": "Proiect pur tehnic și inofensiv: chiriașii din locuințele sociale pentru evacuații din case retrocedate nu plătesc mai mult și nu își pierd niciun drept. Legea doar șterge din text trimiterea la două articole abrogate încă din 2011.",
+      "initiatorClaim": "Inițiatorul arată că art. 5 alin. (1) din OUG nr. 74/2007 trimite la art. 31 și 32 din Legea locuinței nr. 114/1996, deși acestea au fost abrogate în 2011 prin Legea nr. 71/2011, și propune eliminarea acestor referințe fără a schimba chiriile sau procedura de stabilire.",
+      "realityCheck": "Textul face exact ce declară și nimic în plus: din art. 5 alin. (1) al OUG nr. 74/2007 dispar doar numerele „31, 32”. Rămân neschimbate trimiterile la cap. III din OUG nr. 40/1999, la art. 44 și 45 din Legea nr. 114/1996 (care păstrează plafonarea chiriei în funcție de venit) și competența primarului și a consiliului local sau a CGMB, fără efecte asupra contractelor în derulare.",
+      "blindSpotsCaught": "Forma inițiatorului are mici scăpări de redactare ce trebuie corectate în comisii: titlul legii este duplicat imediat sub formula introductivă, lipsește ghilimeaua de închidere la finalul alineatului (1) modificat, iar trimiterea la OUG nr. 40/1999 putea fi actualizată cu datele aprobării prin Legea nr. 241/2001 conform normelor de tehnică legislativă din Legea nr. 24/2000.",
+      "constitutionalityNote": "Proiectul respectă Constituția și chiar îmbunătățește calitatea și previzibilitatea legii în sensul art. 1 alin. (5), eliminând trimiterile la articole abrogate. Nu produce efecte retroactive în sensul art. 15 alin. (2) și nu aduce atingere drepturilor locative sau competențelor autorităților publice locale.",
       "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
-        "Proprietari & Imobiliare",
-        "Justiție & Drepturi Civile"
+        "Proprietari & Imobiliare"
       ],
       "keyFindings": [
-        "Chiriașii din locuințele sociale atribuite după evacuarea din imobile retrocedate nu pierd niciun drept și nu le crește chiria: formula reală de calcul și plafoanele raportate la venit (art. 44–45 din Legea nr. 114/1996) rămân neschimbate.",
-        "Articolul unic elimină trimiterile la art. 31 și 32 din Legea nr. 114/1996, abrogate de peste 15 ani prin art. 230 lit. s) din Legea nr. 71/2011, punând textul OUG nr. 74/2007 în acord cu legislația în vigoare.",
-        "Textul depus are două scăpări minore de redactare: titlul legii este repetat după formula de adoptare, iar la finalul textului propus pentru art. 5 alin. (1) lipsește ghilimeaua de închidere."
+        "Nicio schimbare pentru chiriași: pentru persoanele evacuate din imobile retrocedate care stau în locuințe sociale, Articolul unic nu crește chiria, nu elimină plafonarea raportată la venit (art. 44-45 din Legea nr. 114/1996) și nu impune recalcularea contractelor existente.",
+        "Eliminarea unor norme moarte: în forma în vigoare, art. 5 alin. (1) din OUG nr. 74/2007 trimite la art. 31, 32, 44 și 45 din Legea nr. 114/1996; prin eliminarea art. 31 și 32 (abrogate prin art. 230 lit. s) din Legea nr. 71/2011), textul este aliniat la legislația activă.",
+        "Zero impact bugetar, birocratic sau concurențial: procedura de stabilire a chiriei nominale rămâne la propunerea primarului/primarului general și aprobarea consiliului local sau a Consiliului General al Municipiului București."
       ],
       "senatForm": {
-        "articleRef": "Titlu și Articol unic (art. 5 alin. 1)",
-        "proposalContent": "Susținem adoptarea proiectului, cu două corecții de tehnică legislativă: eliminarea titlului repetat imediat după formula «Parlamentul României adoptă prezenta lege.» și adăugarea ghilimelelor de închidere la finalul textului propus pentru art. 5 alin. (1), după cuvântul «București.».",
-        "argumentation": "Eliminarea trimiterilor la art. 31 și 32 din Legea nr. 114/1996, abrogate din 2011 prin Legea nr. 71/2011, este utilă și crește claritatea legii (art. 1 alin. 5 din Constituție). Corectarea dublării titlului și a ghilimelelor lipsă previne erori formale la publicarea în Monitorul Oficial, conform Legii nr. 24/2000.",
-        "otherComments": "Proiectul nu modifică modul de calcul al chiriei, plafoanele de venit sau competențele consiliilor locale și nu afectează chiriile aflate în plată. Pentru acuratețe, comisiile pot verifica dacă citarea OUG nr. 40/1999 în art. 5 alin. (1) necesită indicarea legii de aprobare și a modificărilor ulterioare."
+        "articleRef": "Articol unic (art. 5 alin. (1) OUG nr. 74/2007)",
+        "proposalContent": "Susțin adoptarea proiectului, cu două corecții de tehnică legislativă: eliminarea titlului duplicat de sub formula introductivă, închiderea ghilimelelor la finalul alin. (1) și completarea trimiterii la OUG nr. 40/1999 cu mențiunea aprobării prin Legea nr. 241/2001, cu modificările și completările ulterioare.",
+        "argumentation": "Eliminarea trimiterilor la art. 31 și 32 din Legea nr. 114/1996, abrogate încă din 2011 prin Legea nr. 71/2011, îmbunătățește claritatea legii (art. 1 alin. 5 din Constituție) fără a modifica chiriile. Corecțiile propuse asigură respectarea normelor de tehnică legislativă din Legea nr. 24/2000.",
+        "otherComments": "Proiectul nu modifică cuantumul chiriei, plafonul raportat la venit sau competența autorităților locale. Verificarea redacțională în comisiile de specialitate este suficientă pentru adoptare."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -72,30 +83,30 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 18827,
+      "durationMs": 14975,
       "sourceEndMarker": "SF-EC956B83",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Chiria locuințelor sociale pentru evacuați: se scot două trimiteri la articole abrogate",
-      "verdictShort": "Nimeni nu pierde locuința, bani sau vreun drept prin acest text: proiectul scoate din lege trimiterile la două articole care nu mai există. Este o corectură tehnică utilă, cu efect practic redus.",
-      "initiatorClaim": "Inițiatorul spune că art. 5 alin. (1) din OUG nr. 74/2007 trimite încă la art. 31 și 32 din Legea locuinței nr. 114/1996, abrogate prin Legea nr. 71/2011. Propune eliminarea lor, fără schimbarea chiriilor sau a competențelor.",
-      "realityCheck": "Pentru chiriașii evacuați din case retrocedate, textul nu introduce nicio scumpire, nicio condiție nouă și nicio sancțiune. Chiria nominală se stabilește în continuare după cap. III din OUG nr. 40/1999 și art. 44 și 45 din Legea nr. 114/1996, la propunerea primarului și cu aprobarea consiliului local. Precizarea că nu se recalculează chiriile în plată apare doar în expunerea de motive, însă nici textul legii nu dispune vreo recalculare.",
-      "blindSpotsCaught": "Ghilimelele deschise la noul alin. (1) nu mai sunt închise, astfel că finalul textului modificator nu este marcat corect. Este o scăpare de redactare ușor de reparat, fără efect asupra drepturilor chiriașilor.",
-      "constitutionalityNote": "Nu se observă probleme de constituționalitate. Eliminarea trimiterilor la norme abrogate sprijină claritatea și previzibilitatea legii, cerute de art. 1 alin. (5) din Constituție. Textul nu conține dispoziții retroactive contrare art. 15 alin. (2), iar adoptarea ca lege ordinară, potrivit art. 76 alin. (2), este potrivită obiectului său.",
+      "plainTitle": "Chiria locuințelor sociale pentru chiriașii evacuați: se scot două trimiteri la articole abrogate",
+      "verdictShort": "Nimeni nu pierde bani, locuința sau vreun drept: proiectul scoate din lege două trimiteri la articole deja abrogate. Este o corectură tehnică utilă, care nu ieftinește și nu scumpește chiriile.",
+      "initiatorClaim": "Inițiatorul spune că regula de stabilire a chiriei nominale trimite la patru articole din Legea locuinței, dintre care două (art. 31 și 32) au fost abrogate prin Legea nr. 71/2011. Vrea să elimine doar aceste două trimiteri.",
+      "realityCheck": "Textul propus face ce anunță: din art. 5 alin. (1) dispar numerele 31 și 32, iar restul regulii rămâne la fel. Primarul propune în continuare chiria nominală, consiliul local sau Consiliul General o aprobă, iar chiria plătită efectiv se stabilește tot după art. 44 și 45 din Legea nr. 114/1996. Proiectul nu aduce locuințe sociale noi și nu schimbă situația chiriașilor care așteaptă o repartiție.",
+      "blindSpotsCaught": "Ghilimelele deschise înaintea alin. (1) nu se mai închid la finalul textului citat, o scăpare de redactare ușor de corectat. Proiectul nu spune nimic despre chiriile deja stabilite; expunerea de motive precizează că ele nu se recalculează, iar textul nu conține nicio regulă care să ceară asta.",
+      "constitutionalityNote": "Nu se văd probleme de constituționalitate. Eliminarea trimiterilor la norme abrogate face legea mai clară și mai previzibilă, în sensul art. 1 alin. (5) din Constituție. Textul nu conține dispoziții retroactive, deci nu ridică probleme față de art. 15 alin. (2), și nu restrânge dreptul de proprietate sau protecția socială.",
       "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "Proprietari & Imobiliare"
       ],
       "keyFindings": [
-        "Chiriașii evacuați sau pe cale de a fi evacuați din case retrocedate nu pierd nimic prin articolul unic: proiectul nu fixează tarife și nu modifică art. 5 alin. (2), indicat în expunerea de motive ca regulă pentru chiria efectiv datorată.",
-        "Dispar trimiterile la art. 31 și 32 din Legea nr. 114/1996, despre care expunerea de motive arată că au fost abrogate prin art. 230 lit. s) din Legea nr. 71/2011. Primăriile vor avea un temei legal mai ușor de urmărit.",
-        "Primarul propune și consiliul local aprobă chiria nominală, la fel ca până acum. În București, aprobarea revine, după caz, Consiliului General. Proiectul nu creează proceduri, taxe sau instituții noi."
+        "Chiriașii evacuați din case retrocedate nu pierd nimic: art. 5 alin. (2), care stabilește chiria plătită efectiv după art. 44 și 45 din Legea nr. 114/1996, rămâne neschimbat.",
+        "Singura modificare de fond a textului este la art. 5 alin. (1): trimiterea la „art. 31, 32, 44 și 45” devine trimitere la „art. 44 și 45” din Legea nr. 114/1996.",
+        "Primăriile păstrează aceeași procedură: primarul sau primarul general propune chiria nominală, iar consiliul local sau Consiliul General al Municipiului București o aprobă, cu respectarea cap. III din OUG nr. 40/1999."
       ],
       "senatForm": {
-        "articleRef": "Articol unic - art. 5 alin. (1) OUG 74/2007",
-        "proposalContent": "Susțin adoptarea proiectului, cu o corectură de redactare: închiderea ghilimelelor la finalul alin. (1), după cuvintele „Consiliului General al Municipiului București.”, pentru a delimita clar textul modificat de restul legii.",
-        "argumentation": "Trimiterile la art. 31 și 32 din Legea nr. 114/1996, abrogate, îngreunează aplicarea normei. Eliminarea lor sprijină claritatea legii cerută de art. 1 alin. (5) din Constituție. Competențele primarului și ale consiliului local rămân aceleași, iar proiectul nu stabilește tarife noi.",
-        "otherComments": "Expunerea de motive precizează că nu se recalculează chiriile aflate în plată. Ar fi util ca raportul comisiei să consemneze această interpretare, pentru aplicarea unitară de către primării și liniștea chiriașilor evacuați."
+        "articleRef": "Articol unic – art. 5 alin. (1) OUG 74/2007",
+        "proposalContent": "Susțin adoptarea modificării art. 5 alin. (1), prin care se elimină trimiterile la art. 31 și 32 din Legea nr. 114/1996 și se păstrează cele la art. 44 și 45. Propun o singură corectură de redactare: închiderea ghilimelelor la finalul alin. (1), după „Consiliului General al Municipiului București.”",
+        "argumentation": "Potrivit expunerii de motive, art. 31 și 32 au fost abrogate prin art. 230 lit. s) din Legea nr. 71/2011. O trimitere la norme abrogate îngreunează aplicarea legii de către primării și chiriași. Corectura sprijină claritatea cerută de art. 1 alin. (5) din Constituție, fără să schimbe procedura de aprobare a chiriei.",
+        "otherComments": "Modificarea nu afectează art. 5 alin. (2), care reglementează chiria plătită efectiv de beneficiar. Ar fi utilă o verificare a întregii OUG nr. 74/2007, pentru a corecta în aceeași lege și alte eventuale trimiteri la norme abrogate."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -103,42 +114,56 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 349666,
+      "durationMs": 36577,
       "sourceEndMarker": "SF-EC956B83",
       "riskScore": 1,
       "riskLevel": "green",
-      "plainTitle": "Eliminarea unor trimiteri legale depășite din calculul chiriilor sociale",
-      "verdictShort": "Chiriașilor vizați nu li se impun majorări de chirie și nu li se retrag drepturi prin acest proiect. Modificarea este tehnică și utilă: elimină trimiteri la două articole abrogate.",
-      "initiatorClaim": "Inițiatorul urmărește eliminarea trimiterilor la art. 31 și 32 din Legea locuinței, abrogate în 2011. Susține că regulile de calcul și competențele autorităților rămân aceleași.",
-      "realityCheck": "Articolul unic păstrează calculul chiriei nominale prin raportare la capitolul III din OUG nr. 40/1999 și la art. 44 și 45 din Legea nr. 114/1996. Primarul propune, iar consiliul local sau Consiliul General al Municipiului București aprobă în continuare chiria. Proiectul nu fixează tarife, nu schimbă expres plafonul raportat la venit și nu dispune recalcularea chiriilor pentru trecut.",
-      "blindSpotsCaught": "Textul modifică stabilirea chiriei nominale și nu modifică separat alin. (2), privind chiria efectiv datorată. Nu conține derogări, abrogări suplimentare sau dispoziții tranzitorii. Lipsește ghilimeaua de închidere a alineatului înlocuit, o scăpare editorială fără efect material identificabil.",
-      "constitutionalityNote": "Eliminarea trimiterilor la dispoziții abrogate îmbunătățește claritatea și previzibilitatea cerute de art. 1 alin. (5) din Constituție. Nu se identifică o restrângere nouă a drepturilor sau o dispoziție retroactivă contrară art. 15 alin. (2). Art. 23 alin. (12), privind legalitatea pedepselor, nu este incident: proiectul nu instituie pedepse.",
+      "plainTitle": "Chiriile locuințelor sociale: eliminarea a două trimiteri la articole abrogate",
+      "verdictShort": "Chiriașilor vizați nu li se impun tarife noi și nu li se retrag drepturi. Proiectul corectează două trimiteri legislative rămase fără obiect, păstrând regulile aplicabile și competențele autorităților locale.",
+      "initiatorClaim": "Inițiatorul urmărește eliminarea trimiterilor la art. 31 și 32 din Legea locuinței, abrogate prin Legea nr. 71/2011. Susține că intervenția clarifică stabilirea chiriei fără să modifice tarifele sau protecția beneficiarilor.",
+      "realityCheck": "În prezent, art. 5 alin. (1) trimite la art. 31, 32, 44 și 45 din Legea nr. 114/1996; proiectul păstrează numai art. 44 și 45, alături de capitolul III din OUG nr. 40/1999. Propunerea primarului și aprobarea consiliului competent rămân obligatorii. Nu sunt introduse recalculări obligatorii, efecte retroactive sau modificări ale contractelor existente.",
+      "blindSpotsCaught": "Chiria nominală din alin. (1) și chiria efectiv plătită din alin. (2) sunt reglementate distinct; modificarea primului alineat nu elimină protecțiile celui de-al doilea. Textului citat îi lipsesc ghilimelele de închidere, o scăpare de redactare fără gravitate materială.",
+      "constitutionalityNote": "Intervenția sprijină claritatea și previzibilitatea cerute de art. 1 alin. (5) din Constituție, eliminând trimiteri la dispoziții abrogate. Nu instituie efecte retroactive în sensul art. 15 alin. (2) și nu rezultă restrângeri noi ale drepturilor. Art. 23 alin. (12), referitor la pedepse, nu este incident.",
       "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "Proprietari & Imobiliare",
         "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Chiriașii evacuați sau care urmează să fie evacuați din imobile retrocedate nu primesc, prin articolul unic, obligații de plată suplimentare, sancțiuni sau condiții noi pentru păstrarea locuinței.",
-        "Art. 5 alin. (1) este curățat de trimiterile la art. 31 și 32 din Legea nr. 114/1996, abrogate prin Legea nr. 71/2011; celelalte repere pentru stabilirea chiriei sunt păstrate.",
-        "Nu sunt introduse proceduri administrative noi, alocări bugetare, avantaje pentru operatori economici sau restricții de concurență. Competența autorităților locale rămâne aceeași."
+        "Pentru chiriașii evacuați sau care urmează să fie evacuați din locuințe retrocedate, articolul unic nu introduce majorări de chirie, evacuări ori pierderea protecțiilor existente.",
+        "Art. 5 alin. (1) pierde exclusiv trimiterile la două articole deja abrogate; eliminarea lor nu înlătură reguli încă în vigoare și reduce confuzia privind calculul chiriei nominale.",
+        "Art. 5 alin. (2), privind chiria efectiv plătită de beneficiar, rămâne nemodificat. Proiectul nu introduce obligații administrative suplimentare, taxe sau restricții de concurență."
       ],
       "senatForm": {
         "articleRef": "Articol unic – art. 5 alin. (1)",
-        "proposalContent": "Se susține eliminarea trimiterilor la art. 31 și 32 din Legea nr. 114/1996. La finalul noului alineat, după „Municipiului București.”, se adaugă ghilimeaua de închidere a textului citat.",
-        "argumentation": "Trimiterile la articole abrogate afectează claritatea normei. Eliminarea lor este justificată și păstrează celelalte repere legale și competențele autorităților locale. Închiderea citatului delimitează corect textul normativ înlocuit.",
-        "otherComments": "Proiectul nu introduce taxe, sancțiuni sau formalități noi și nu dispune recalculări pentru trecut. Nu rezultă obligații de notificare TRIS ori de evaluare potrivit Directivei (UE) 2018/958: obiectul nu privește reguli tehnice pentru produse sau servicii digitale și nici accesul la profesii reglementate."
+        "proposalContent": "Se păstrează soluția propusă. La sfârșitul alineatului reprodus se adaugă ghilimelele de închidere, după punctul final.",
+        "argumentation": "Eliminarea trimiterilor la art. 31 și 32 din Legea nr. 114/1996, deja abrogate, clarifică norma fără a modifica regulile rămase aplicabile. Închiderea citatului asigură delimitarea corectă a textului normativ înlocuit.",
+        "otherComments": "Art. 5 alin. (2) rămâne aplicabil chiriei efectiv plătite. Nu sunt prevăzute recalculări obligatorii sau sarcini noi pentru beneficiari și autorități. Nu rezultă un impact bugetar suplimentar direct ori incidența procedurilor UE pentru profesii reglementate sau reguli tehnice."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
-  "check": {
-    "analysis": "2026-12-23T11:05:59.791Z",
-    "checkedAt": "2026-12-23T14:04:12.582Z",
-    "model": "claude",
-    "modelId": "claude-opus-5-5",
-    "corrected": [],
-    "disagreements": []
-  }
+  "history": [
+    {
+      "riskScore": 1,
+      "riskLevel": "green",
+      "analyzedAt": "2026-12-23T11:05:59.791Z",
+      "method": "whole-text-v1",
+      "textChars": 1722,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 1,
+        "claude": 1,
+        "codex": 1
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:04:08.123Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "billId": "B766/2026",
   "slug": "b766-2026",
-  "updatedAt": "2026-12-23T11:24:25.379Z",
+  "updatedAt": "2026-12-23T19:08:41.622Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -14,58 +14,71 @@
   "promptVersion": "ad7409a5",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/b766-2026.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 403 pentru https://legislatie.just.ro/Public/DetaliiDocument/41006 (titlu: „Just a moment...”, 5454 caractere, început: „Just a moment... Enable JavaScript and cookies to continue”)"
+    "textHash": "e4b34cfba60f258d",
+    "fetchedAt": "2026-12-23T18:59:20.408Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 2,
+    "articlesShown": 2,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 10385,
+    "truncated": false,
+    "included": true,
+    "key": "1c74db1ea5041b6c"
   },
   "consensus": {
-    "riskScore": 4,
+    "riskScore": 4.3,
     "riskLevel": "yellow",
-    "plainTitle": "Mașinuțele de cel mult 25 km/h, interzise pe drumurile naționale și județene dintre localități",
-    "summaryTlDr": "Cine merge cu un cvadriciclu ușor de cel mult 25 km/h nu va mai putea ieși legal din localitate pe drumurile naționale și județene, chiar dacă nu are altă rută. Scopul, siguranța rutieră, este legitim, dar interdicția este totală, fără excepții și fără date care să o susțină.",
-    "initiatorClaim": "Inițiatorii spun că vor mai puține accidente și un trafic mai fluent. Ei invocă diferența mare de viteză față de celelalte vehicule și faptul că aceste cvadricicluri pot fi conduse fără permis.",
-    "realityCheck": "Proprietarii acestor vehicule, inclusiv vârstnici sau oameni fără permis din sate legate de oraș doar printr-un drum național sau județean, pierd dreptul de a le folosi pe drumurile naționale și județene dintre localități și riscă amendă. Textul nu prevede excepții pentru traversarea drumului, pentru distanțe scurte sau pentru lipsa unei rute alternative. Criteriul este viteza constructivă, nu lipsa permisului: cvadriciclurile L6e care depășesc 25 km/h prin construcție nu intră sub noua interdicție.",
+    "plainTitle": "Mașinuțele de maximum 25 km/h, interzise pe drumurile naționale și județene dintre localități",
+    "summaryTlDr": "Cine are un cvadriciclu ușor de cel mult 25 km/h, vehicul care potrivit inițiatorilor se poate conduce fără permis, nu va mai putea merge cu el între localități pe drumuri naționale sau județene și va risca amendă. Scopul, siguranța rutieră, este legitim, dar interdicția e generală și nu are excepții pentru satele legate doar printr-un astfel de drum.",
+    "initiatorClaim": "Inițiatorii spun că vehiculele limitate la 25 km/h, conduse fără permis, creează coloane, depășiri repetate și risc de accidente pe drumurile rapide din afara localităților. Interdicția ar proteja atât utilizatorii lor, cât și ceilalți participanți la trafic.",
+    "realityCheck": "Proprietarii acestor vehicule, inclusiv cei care le-au cumpărat legal înainte, pierd dreptul de a circula cu ele pe drumurile naționale și județene din afara localităților, la 90 de zile de la publicarea legii. Încălcarea se sancționează cu amendă din clasa a III-a. Interdicția nu prevede excepții pentru traversare, distanțe scurte sau lipsa unui drum alternativ și nu atinge alte vehicule lente, precum bicicletele ori tractoarele.",
     "affectedGroups": [
       "Șoferi & Auto",
       "IMM & Antreprenori",
-      "Justiție & Drepturi Civile"
+      "Toți cetățenii"
     ],
     "senatForm": {
-      "articleRef": "Art. I pct. 1 (art. 70 alin. (6) nou)",
-      "proposalContent": "Completarea alin. (6) cu excepții: „Interdicția nu se aplică la traversarea drumului și nici pe sectoarele stabilite de administratorul drumului, cu avizul poliției rutiere, dacă între localități nu există o rută alternativă.”",
-      "argumentation": "Siguranța rutieră este un scop legitim, dar interdicția totală îi poate izola pe locuitorii satelor legate doar printr-un drum național sau județean. Expunerea de motive nu prezintă date despre accidente sau rute alternative. Excepțiile limitate ar face măsura proporțională, conform art. 53 din Constituție.",
-      "otherComments": "Solicit date privind accidentele cu aceste vehicule, numărul lor și localitățile fără rută alternativă. Propun precizarea documentului cu care se dovedesc categoria L6e și viteza constructivă, o campanie de informare în cele 90 de zile și clarificarea necesității notificării TRIS."
+      "articleRef": "Art. I pct. 1 – art. 70 alin. (6)",
+      "proposalContent": "Completarea art. 70 alin. (6) cu excepții pentru traversarea drumului și pentru deplasarea pe traseul cel mai scurt între localități, când nu există un drum alternativ practicabil. În aceste cazuri, circulația să fie permisă numai ziua, cu semnalizare luminoasă și elemente reflectorizante, cu posibilitatea interzicerii prin indicatoare pe sectoarele periculoase.",
+      "argumentation": "Siguranța rutieră este un scop legitim, dar interdicția generală poate izola persoane fără permis din sate legate doar prin drumuri naționale sau județene. Ea afectează și vehicule cumpărate legal. Excepțiile limitate și restricțiile pe sectoare periculoase ar respecta mai bine proporționalitatea cerută de art. 53 din Constituție.",
+      "otherComments": "Solicit completarea expunerii de motive cu date despre accidente, numărul vehiculelor și localitățile fără rută alternativă, precum și cu o analiză a compatibilității cu art. 6 din Regulamentul (UE) nr. 168/2013. Ar trebui explicat și de ce alte vehicule la fel de lente rămân permise."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 71979,
+      "durationMs": 67359,
       "sourceEndMarker": "SF-E4B34CFB",
-      "riskScore": 4,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Mașinuțele de 25 km/h (L6e), interzise pe DN și DJ în afara localităților",
-      "verdictShort": "Proprietarii de cvadricicluri ușoare limitate la 25 km/h — adesea vârstnici sau persoane fără permis din mediul rural — nu vor mai putea ieși cu ele din localitate pe niciun drum național sau județean și riscă amenzi de clasa a III-a (6–8 puncte-amendă). Deși scopul siguranței rutiere pe drumurile naționale e legitim, interdicția absolută pe toate drumurile județene izolează utilizatorii actuali și lasă neatinse alte vehicule la fel de lente.",
-      "initiatorClaim": "Inițiatorii susțin că vor să reducă riscul de accidente și să fluidizeze traficul extraurban, eliminând de pe drumurile naționale și județene cvadriciclurile limitate la 25 km/h. Ei invocă diferența mare de viteză față de restul traficului și faptul că aceste vehicule pot fi conduse fără permis și fără examen.",
-      "realityCheck": "În realitate, la 90 de zile de la publicare, oricine conduce un cvadriciclu ușor categoria L6e (max. 25 km/h) în afara localității pe un DN sau DJ comite contravenție sancționată prin art. 101 alin. (1) pct. 23 din OUG 195/2002 (6–8 puncte-amendă), fără nicio excepție măcar pentru traversarea drumului sau pentru drumuri județene cu trafic redus. Cum între satele din România singura legătură rutieră este frecvent un drum județean, vehiculele cumpărate legal de localnici își pierd brusc utilitatea extraurbană. În același timp, măsura este selectivă: nu vizează triciclurile electrice (L2e) limitate tot la 25 km/h și conduse tot fără permis.",
-      "blindSpotsCaught": "Textul vizează doar categoria L6e din Regulamentul (UE) nr. 168/2013, omițând complet categoria L2e (triciclurile electrice limitate la 25 km/h), foarte răspândite în România și conduse tot fără permis. În plus, interdicția absolută de utilizare pe DN și DJ extraurbane a unui produs omologat UE ridică riscul calificării drept măsură cu efect echivalent restricțiilor cantitative (art. 34 TFUE) și al necesității notificării prealabile TRIS (Directiva (UE) 2015/1535). De asemenea, norma nu prevede nicio excepție pentru simpla traversare a unui drum național sau județean.",
-      "constitutionalityNote": "Nu există o problemă de retroactivitate în sensul art. 15 alin. (2) din Constituție, legea aplicându-se la 90 de zile de la publicare doar faptelor viitoare. Există însă vulnerabilități privind proporționalitatea restrângerii libertății de circulație și a folosinței bunului dobândit legal (art. 25, art. 44 și art. 53 din Constituție), deoarece interdicția absolută pe toate drumurile județene, fără distincție după intensitatea traficului și fără excepție de traversare, depășește ceea ce este strict necesar pentru siguranța rutieră. Sub aspectul art. 16 (egalitate) și art. 1 alin. (5) (calitatea legii), tratamentul diferit față de triciclurile L2e de 25 km/h, care prezintă același profil de risc, ridică semne de întrebare.",
-      "euLawNote": "Sunt incidente art. 34 TFUE (libera circulație a mărfurilor), Regulamentul (UE) nr. 168/2013 privind omologarea vehiculelor categoria L și Directiva (UE) 2015/1535 (procedura TRIS). Potrivit jurisprudenței CJUE privind restricțiile de utilizare a produselor omologate UE, o interdicție largă de circulație pe drumurile naționale și județene care poate influența considerabil comercializarea cvadriciclurilor L6e <= 25 km/h trebuie justificată riguros prin teste de proporționalitate și necesită, ca regulă, notificare prealabilă la Comisia Europeană în sistemul TRIS (cu perioadă de așteptare de 3 luni); omiterea notificării poate face interdicția inopozabilă particularilor în instanță.",
+      "plainTitle": "Cvadriciclurile de 25 km/h, interzise între localități pe DN și drumuri județene",
+      "verdictShort": "Proprietarii de cvadricicluri ușoare limitate la 25 km/h — adesea vârstnici, persoane cu mobilitate redusă sau locuitori din mediul rural — nu vor mai putea ieși din sat pe niciun drum național ori județean, sub sancțiunea amenzii din clasa a III-a. Scopul de siguranță rutieră este legitim pe șoselele de mare viteză, dar interdicția absolută pe drumurile județene și omiterea triciclurilor similare fac măsura disproporționată și vulnerabilă pe dreptul UE.",
+      "initiatorClaim": "Inițiatorii susțin că vor să crească siguranța rutieră și fluența traficului extraurban, unde diferența mare de viteză și faptul că aceste vehicule limitate la 25 km/h pot fi conduse fără permis de conducere favorizează coloanele, depășirile riscante și accidentele.",
+      "realityCheck": "În forma în vigoare, art. 70 din OUG nr. 195/2002 reglementează bicicletele, mopedele și trotinetele electrice fără a interzice circulația extraurbană a cvadriciclurilor ușoare. Proiectul introduce art. 70 alin. (6) și art. 101 alin. (1) pct. 23, blocând total circulația cvadriciclurilor ușoare L6e limitate la 25 km/h pe toate drumurile naționale și județene din afara localităților, la 90 de zile de la publicare, cu amendă din clasa a III-a de sancțiuni. Cum satele din România sunt legate între ele aproape exclusiv prin drumuri județene sau naționale, legea izolează în propria localitate oamenii care au cumpărat legal aceste vehicule, fără excepții pentru traversare, riverani sau persoane cu dizabilități, lăsând însă neatinse triciclurile de 25 km/h (categoria L2e) și bicicletele.",
+      "blindSpotsCaught": "Interzicerea utilizării pe drumurile naționale și județene extraurbane a unor vehicule omologate la nivel european (categoria L6e din Regulamentul (UE) nr. 168/2013) poate afecta semnificativ piața acestora și poate intra sub incidența obligației de notificare prealabilă la Comisia Europeană prin procedura TRIS (Directiva (UE) 2015/1535). În plus, OUG nr. 195/2002 nu definește în art. 6 această subcategorie L6e limitată la 25 km/h și nu clarifică documentele pe baza cărora polițistul rutier verifică în trafic dacă un cvadriciclu are limita constructivă la 25 km/h față de 45 km/h.",
+      "constitutionalityNote": "Proiectul ridică obiecții serioase de proporționalitate a restrângerii liberei circulații și a folosinței proprietății (art. 25, art. 44 și art. 53 din Constituție), întrucât instituie o interdicție generală inclusiv pe drumurile județene fără excepții pentru riverani, traversare sau persoane cu dizabilități și fără a evalua măsuri mai puțin intruzive (precum interdicția doar pe drumurile naționale/europene ori un curs rutier minim). Lipsa de coerență (interzicerea L6e de 25 km/h, dar permiterea L2e de 25 km/h) și neclaritatea verificării în trafic a vitezei constructive ating și cerințele de calitate și previzibilitate a legii (art. 1 alin. (5)).",
+      "euLawNote": "Se aplică art. 34 și art. 36 TFUE (libera circulație a mărfurilor) raportat la Regulamentul (UE) nr. 168/2013 și potențial Directiva (UE) 2015/1535 (procedura TRIS). Potrivit jurisprudenței CJUE privind restricțiile de utilizare a produselor omologate UE (ex. cauzele C-110/05 și C-142/05), o interdicție națională care împiedică semnificativ utilizarea normală a unui vehicul trebuie să fie proporțională și coerentă — condiție greu de îndeplinit cât timp triciclurile L2e de 25 km/h rămân permise. Dacă restricția influențează semnificativ comercializarea cvadriciclurilor L6e de 25 km/h, proiectul trebuie notificat Comisiei Europene prin procedura TRIS cu perioadă de așteptare de 3 luni, sub sancțiunea inopozabilității față de particulari.",
       "affectedGroups": [
         "Șoferi & Auto",
+        "Toți cetățenii",
         "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Utilizatorii de cvadricicluri ușoare L6e de max. 25 km/h (adesea vârstnici și persoane fără permis din rural) rămân blocați în interiorul localității: art. 70 alin. (6) le interzice accesul pe toate drumurile naționale și județene extraurbane, fără excepții pentru traversare sau DJ-uri cu trafic redus, iar încălcarea se amendează prin art. 101 alin. (1) pct. 23 cu 6–8 puncte-amendă (clasa a III-a).",
-        "Incoerență tehnică față de scopul declarat: interdicția lovește exclusiv categoria L6e (cvadricicluri cu 4 roți <= 25 km/h), dar lasă libere pe aceleași DN-uri și DJ-uri triciclurile motorizate (L2e <= 25 km/h), bicicletele și trotinetele electrice, deși au aceeași viteză maximă și se conduc tot fără permis.",
-        "Lipsa oricărei soluții de tranziție de fond pentru bunurile deja achiziționate legal și pentru comercianți: la 90 de zile de la publicare (Art. II), proprietarii actuali și importatorii de cvadricicluri L6e <= 25 km/h se trezesc cu utilizarea extraurbană suprimată complet, fără alternative precum condiționarea circulației de permis AM sau restricționarea prin semnalizare pe sectoarele periculoase."
+        "Locuitorii din mediul rural, vârstnicii și persoanele cu mobilitate redusă care dețin legal cvadricicluri ușoare L6e de 25 km/h pierd dreptul de a circula între sate pe orice drum județean sau național la 90 de zile de la publicarea legii, riscând amenda din clasa a III-a de sancțiuni (art. 70 alin. (6) și art. 101 alin. (1) pct. 23 introduse în OUG nr. 195/2002).",
+        "Interdicția este formulată absolut, fără excepții pentru traversarea unui drum județean sau național, pentru riveranii din afara localității, pentru persoanele cu dizabilități sau pentru drumurile județene cu trafic redus, deși legea permite în continuare bicicletelor și trotinetelor electrice circulația pe drumuri extraurbane.",
+        "Incoerență tehnică majoră: textul vizează exclusiv cvadriciclurile ușoare din categoria L6e (4 roți) limitate la 25 km/h, dar ignoră complet triciclurile din categoria L2e (3 roți) limitate tot la 25 km/h și conduse tot fără permis, deși acestea generează exact aceleași riscuri invocate în expunerea de motive."
       ],
       "senatForm": {
         "articleRef": "Art. I pct. 1 (art. 70 alin. (6) OUG 195/2002)",
-        "proposalContent": "Limitarea interdicției la drumurile naționale și exceptarea drumurilor județene cu trafic redus, precum și permiterea traversării DN/DJ. Alternativ, aplicarea coerentă a regulii și pentru alte vehicule motorizate limitate la 25 km/h (ex. tricicluri L2e) sau condiționarea circulației extraurbane de echipare de vizibilitate și permis AM.",
-        "argumentation": "Interdicția absolută pe toate drumurile județene blochează în propriul sat locuitorii din mediul rural care dețin deja legal cvadricicluri L6e, întrucât între sate există adesea doar DJ. În plus, măsura e incoerentă: interzice cvadriciclurile L6e de 25 km/h, dar permite triciclurile L2e de 25 km/h, conduse tot fără permis.",
-        "otherComments": "Restricționarea drastică a utilizării unui vehicul omologat UE (Regulamentul 168/2013) poate constitui o măsură cu efect echivalent (art. 34 TFUE) și o reglementare tehnică supusă notificării prealabile la Comisia Europeană conform Directivei (UE) 2015/1535 (TRIS). Fără notificare, norma riscă să devină inopozabilă în instanță."
+        "proposalContent": "Restrângeți interdicția la drumurile naționale/europene extraurbane, permițând accesul pe drumurile județene (cu restricții doar unde e semnalizat). Adăugați excepții pentru traversare, riverani și persoane cu dizabilități. Corelați regimul cu triciclurile L2e de 25 km/h sau cereți un curs rutier minim.",
+        "argumentation": "În rural, satele sunt legate aproape exclusiv prin drumuri județene. Interdicția absolută blochează în sat vârstnicii și persoanele cu mobilitate redusă care au cumpărat legal vehicule L6e de 25 km/h. Totodată, interzicerea L6e, dar nu și a triciclurilor L2e de 25 km/h ori a bicicletelor, este incoerentă și disproporționată (art. 53 Constituție).",
+        "otherComments": "Verificați compatibilitatea cu art. 34 TFUE (restricții de utilizare a vehiculelor omologate UE conform Reg. 168/2013) și obligația de notificare la Comisia Europeană prin procedura TRIS (Directiva (UE) 2015/1535), altfel interdicția riscă să devină inopozabilă. Clarificați cum verifică poliția limita de 25 km/h în trafic."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -73,34 +86,33 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 31904,
+      "durationMs": 33365,
       "sourceEndMarker": "SF-E4B34CFB",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Mașinuțele de cel mult 25 km/h, interzise pe drumurile naționale și județene dintre localități",
-      "verdictShort": "Cine merge cu un cvadriciclu ușor de cel mult 25 km/h nu va mai putea ieși legal din localitate pe drumurile naționale și județene, chiar dacă nu are altă rută. Scopul, siguranța rutieră, este legitim, dar interdicția este totală, fără excepții și fără date care să o susțină.",
-      "initiatorClaim": "Inițiatorii spun că vor mai puține accidente și un trafic mai fluent. Ei invocă diferența mare de viteză față de celelalte vehicule și faptul că aceste cvadricicluri pot fi conduse fără permis.",
-      "realityCheck": "Proprietarii acestor vehicule, inclusiv vârstnici sau oameni fără permis din sate legate de oraș doar printr-un drum național sau județean, pierd dreptul de a le folosi între localități și riscă amendă. Textul nu prevede excepții pentru traversarea drumului, pentru distanțe scurte sau pentru lipsa unei rute alternative. Criteriul este viteza constructivă, nu lipsa permisului: cvadriciclurile L6e care depășesc 25 km/h prin construcție nu intră sub noua interdicție.",
-      "blindSpotsCaught": "Interdicția depinde de categoria L6e și de viteza maximă constructivă, date tehnice pe care un cumpărător sau un polițist nu le poate stabili sigur din priviri. Textul nu spune cu ce document se dovedesc în trafic. În plus, expunerea de motive invocă lipsa permisului, dar textul nu îi exceptează pe cei care au permis și nu propune variante mai blânde, precum instruirea, semnalizarea suplimentară sau limitarea la drumurile cu trafic intens.",
-      "constitutionalityNote": "Protejarea vieții și a integrității fizice (art. 22) este un scop legitim, iar condițiile exercitării liberei circulații se stabilesc prin lege (art. 25). Punctul vulnerabil este proporționalitatea (art. 53): interdicția este generală, fără excepții și fără date despre alternative mai puțin restrictive. Textul este în mare parte clar, dar ar câștiga în previzibilitate (art. 1 alin. (5)) dacă ar preciza cum se dovedește viteza constructivă și ce se întâmplă la traversarea drumului. Nu se observă o încălcare a art. 15 alin. (2).",
-      "euLawNote": "Regulamentul (UE) nr. 168/2013 definește categoria L6e și armonizează omologarea acestor vehicule. Proiectul restricționează folosirea lor pe anumite drumuri, nu omologarea sau vânzarea. O astfel de restricție poate totuși afecta libera circulație a mărfurilor (art. 34 și 36 TFUE), deci trebuie să fie justificată prin siguranța rutieră și proporțională. Inițiatorii ar trebui să clarifice și dacă este necesară notificarea TRIS conform Directivei (UE) 2015/1535, care poate acoperi și cerințe privind utilizarea unui produs.",
+      "plainTitle": "Mașinuțele de maximum 25 km/h, interzise pe drumurile naționale și județene dintre localități",
+      "verdictShort": "Cine are un cvadriciclu ușor de cel mult 25 km/h, vehicul care potrivit inițiatorilor se poate conduce fără permis, nu va mai putea merge cu el între localități pe drumuri naționale sau județene și va risca amendă. Scopul, siguranța rutieră, este legitim, dar interdicția e generală și nu are excepții pentru satele legate doar printr-un astfel de drum.",
+      "initiatorClaim": "Inițiatorii spun că vehiculele limitate la 25 km/h, conduse fără permis, creează coloane, depășiri repetate și risc de accidente pe drumurile rapide din afara localităților. Interdicția ar proteja atât utilizatorii lor, cât și ceilalți participanți la trafic.",
+      "realityCheck": "Proprietarii acestor vehicule, inclusiv cei care le-au cumpărat legal înainte, pierd dreptul de a circula cu ele pe drumurile naționale și județene din afara localităților, la 90 de zile de la publicarea legii. Încălcarea se sancționează cu amendă din clasa a III-a. Interdicția nu prevede excepții pentru traversare, distanțe scurte sau lipsa unui drum alternativ și nu atinge alte vehicule lente, precum bicicletele ori tractoarele.",
+      "blindSpotsCaught": "Legea permite deja sancționarea nerespectării indicatoarelor de interzicere sau restricție (art. 101 alin. (1) pct. 6), deci există o cale mai țintită: restricții semnalizate pe sectoarele periculoase. În plus, interdicția depinde de categoria L6e și de viteza constructivă, nu de viteza cu care se circulă, așa că la control contează datele tehnice ale vehiculului. Textul nu spune cum se dovedesc acestea dacă lipsesc documentele.",
+      "constitutionalityNote": "Protejarea vieții și a siguranței rutiere este un scop legitim, iar regula se aplică numai pentru viitor, deci nu apare o retroactivitate în sensul art. 15 alin. (2). Se pot ridica însă întrebări de proporționalitate privind libera circulație (art. 25 și art. 53) și folosirea bunurilor deja cumpărate (art. 44), fiindcă lipsesc excepțiile și datele justificative. Tratamentul diferit față de alte vehicule lente cere o justificare obiectivă (art. 16). Interdicția este în general clară (art. 1 alin. (5)), dar ar trebui precizat regimul traversării drumurilor.",
+      "euLawNote": "Regulamentul (UE) nr. 168/2013 definește categoria L6e și, prin art. 6, limitează dreptul statelor de a împiedica circulația vehiculelor conforme din motive legate de construcția și funcționarea reglementate de el. Statele pot stabili reguli de trafic pentru siguranță, dar, cum interdicția pornește de la viteza constructivă, compatibilitatea și proporționalitatea ei trebuie justificate explicit.",
       "affectedGroups": [
         "Șoferi & Auto",
-        "IMM & Antreprenori",
-        "Justiție & Drepturi Civile"
+        "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Art. I pct. 1 (art. 70 alin. (6) nou): cei care conduc cvadricicluri ușoare L6e de cel mult 25 km/h nu mai pot circula pe drumurile naționale și județene din afara localităților. Cei fără o rută pe drumuri comunale sau locale rămân practic blocați în localitate cu acest vehicul.",
-        "Art. I pct. 2 (art. 101 alin. (1) pct. 23 nou): încălcarea interdicției devine contravenție, în articolul care reglementează clasa a III-a de sancțiuni, adică 6-8 puncte-amendă. Amenda îl vizează pe conducătorul vehiculului.",
-        "Interdicția se aplică și vehiculelor cumpărate legal înainte de lege, fără compensații sau regim special pentru proprietarii actuali. Nu este retroactivă, deoarece privește doar circulația viitoare, iar art. II lasă 90 de zile până la intrarea în vigoare.",
-        "Vânzătorii și importatorii acestor vehicule pot pierde clienți din mediul rural, iar cererea se poate muta spre modele L6e mai rapide. Expunerea de motive nu analizează acest efect.",
-        "Expunerea de motive descrie un risc plauzibil, dar nu oferă numărul accidentelor, al vehiculelor vizate sau al localităților fără rută alternativă."
+        "Art. I pct. 1 (art. 70 alin. (6) nou): cei care folosesc cvadricicluri ușoare L6e de cel mult 25 km/h nu mai pot circula cu ele pe drumurile naționale și județene din afara localităților. Cei fără permis din satele legate doar prin astfel de drumuri pot pierde singurul mijloc propriu motorizat de a ajunge la medic, la magazin sau la serviciu.",
+        "Art. I pct. 2 (art. 101 alin. (1) pct. 23 nou): încălcarea interdicției devine contravenție, cu amendă din clasa a III-a. Textul nu prevede suspendarea dreptului de a conduce sau confiscarea vehiculului.",
+        "Art. II: legea se aplică după 90 de zile de la publicare și tuturor vehiculelor deja cumpărate. Nu sancționează drumuri făcute înainte, dar proprietarii actuali pierd o parte importantă din utilitatea vehiculului, fără excepții sau măsuri de sprijin.",
+        "Interdicția vizează doar cvadriciclurile L6e de cel mult 25 km/h. Cele din aceeași categorie care depășesc această viteză prin construcție rămân permise, iar bicicletele, tractoarele și alte vehicule lente nu sunt atinse, deși pot crea aceeași diferență de viteză invocată de inițiatori.",
+        "Expunerea de motive nu prezintă date despre accidentele produse de aceste vehicule, numărul lor sau localitățile afectate și nu explică de ce nu ar fi suficiente restricții pe sectoarele periculoase, asigurări tehnice ori o pregătire minimă a conducătorilor."
       ],
       "senatForm": {
-        "articleRef": "Art. I pct. 1 (art. 70 alin. (6) nou)",
-        "proposalContent": "Completarea alin. (6) cu excepții: „Interdicția nu se aplică la traversarea drumului și nici pe sectoarele stabilite de administratorul drumului, cu avizul poliției rutiere, dacă între localități nu există o rută alternativă.”",
-        "argumentation": "Siguranța rutieră este un scop legitim, dar interdicția totală îi poate izola pe locuitorii satelor legate doar printr-un drum național sau județean. Expunerea de motive nu prezintă date despre accidente sau rute alternative. Excepțiile limitate ar face măsura proporțională, conform art. 53 din Constituție.",
-        "otherComments": "Solicit date privind accidentele cu aceste vehicule, numărul lor și localitățile fără rută alternativă. Propun precizarea documentului cu care se dovedesc categoria L6e și viteza constructivă, o campanie de informare în cele 90 de zile și clarificarea necesității notificării TRIS."
+        "articleRef": "Art. I pct. 1 – art. 70 alin. (6)",
+        "proposalContent": "Completarea art. 70 alin. (6) cu excepții pentru traversarea drumului și pentru deplasarea pe traseul cel mai scurt între localități, când nu există un drum alternativ practicabil. În aceste cazuri, circulația să fie permisă numai ziua, cu semnalizare luminoasă și elemente reflectorizante, cu posibilitatea interzicerii prin indicatoare pe sectoarele periculoase.",
+        "argumentation": "Siguranța rutieră este un scop legitim, dar interdicția generală poate izola persoane fără permis din sate legate doar prin drumuri naționale sau județene. Ea afectează și vehicule cumpărate legal. Excepțiile limitate și restricțiile pe sectoare periculoase ar respecta mai bine proporționalitatea cerută de art. 53 din Constituție.",
+        "otherComments": "Solicit completarea expunerii de motive cu date despre accidente, numărul vehiculelor și localitățile fără rută alternativă, precum și cu o analiză a compatibilității cu art. 6 din Regulamentul (UE) nr. 168/2013. Ar trebui explicat și de ce alte vehicule la fel de lente rămân permise."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -108,81 +120,58 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 89355,
+      "durationMs": 73984,
       "sourceEndMarker": "SF-E4B34CFB",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Vehiculele L6e de maximum 25 km/h, interzise pe DN și DJ în afara localităților",
-      "verdictShort": "Utilizatorii acestor vehicule pot pierde singura rută spre domiciliu, serviciu sau terenuri, dacă aceasta urmează un drum național ori județean în afara localității. Scopul de siguranță este legitim, dar interdicția generală trebuie justificată și pentru situațiile fără trasee alternative.",
-      "initiatorClaim": "Inițiatorii urmăresc reducerea accidentelor și fluidizarea traficului extraurban prin eliminarea diferențelor mari de viteză. Invocă și posibilitatea conducerii acestor vehicule fără permis și fără pregătire obligatorie.",
-      "realityCheck": "Proiectul interzice circulația cvadriciclurilor încadrate în categoria L6e, cu viteza maximă constructivă de cel mult 25 km/h, pe drumurile de interes național și județean din afara localităților, inclusiv pentru conducătorii care au permis. Nu prevede excepții pentru traversare, acces la domiciliu sau lipsa alternativelor, iar încălcarea atrage amenda din clasa a III-a: 6–8 puncte-amendă. Regimul permiselor nu este modificat, iar interdicția nu se extinde prin acest text la drumurile comunale sau la sectoarele din interiorul localităților.",
-      "blindSpotsCaught": "Expunerea de motive pune accent pe conducerea fără permis, dar interdicția îi cuprinde și pe titularii de permis. Categoria de omologare L6e trebuie stabilită din caracteristicile și documentele vehiculului; simpla etichetă comercială «fără permis» nu delimitează domeniul legii. De asemenea, textul nu exceptează nici simpla traversare a drumului interzis.",
-      "constitutionalityNote": "Protejarea vieții și siguranței rutiere reprezintă un scop legitim, iar restricționarea utilizării unui vehicul pe anumite drumuri nu încalcă automat libera circulație sau proprietatea. Caracterul general al interdicției trebuie însă justificat proporțional, inclusiv pentru accesul la proprietăți fără alternative; sunt relevante art. 16, 25, 44 și 45, iar art. 53 dacă măsura restrânge efectiv exercițiul unui drept fundamental. Art. 1 alin. (5) impune delimitarea previzibilă a contravenției și o dată certă de aplicare. Art. 23 alin. (12) privește pedeapsa penală; aici este introdusă o contravenție. Aplicarea interdicției deplasărilor viitoare cu vehicule cumpărate anterior nu constituie, prin ea însăși, retroactivitate în sensul art. 15 alin. (2).",
-      "euLawNote": "Regulamentul (UE) nr. 168/2013 este relevant pentru încadrarea în categoria L6e; omologarea nu garantează accesul pe orice drum. O restricție de utilizare care afectează accesul produselor pe piață trebuie evaluată potrivit art. 34–36 TFUE, inclusiv sub aspectul necesității și proporționalității pentru siguranța rutieră. Directiva (UE) 2015/1535 impune examinarea notificării TRIS dacă restricția reprezintă o reglementare tehnică, inclusiv o condiție de utilizare care influențează semnificativ comercializarea produsului; notificarea nu rezultă automat din orice regulă rutieră. Directiva (UE) 2018/958 nu este incidentă, deoarece proiectul nu reglementează accesul la o profesie.",
+      "plainTitle": "Cvadriciclurile de maximum 25 km/h, interzise pe DN și DJ în afara localităților",
+      "verdictShort": "Proprietarii cvadriciclurilor L6e de maximum 25 km/h pierd accesul pe drumurile naționale și județene din afara localităților și riscă amendă, inclusiv dacă au permis. Obiectivul de siguranță este legitim, dar interdicția generală poate bloca deplasări esențiale acolo unde lipsesc rute alternative.",
+      "initiatorClaim": "Inițiatorii urmăresc reducerea accidentelor și a coloanelor provocate de diferența de viteză dintre aceste vehicule și restul traficului. Invocă și posibilitatea conducerii fără permis, implicit fără pregătire și examinare obligatorii.",
+      "realityCheck": "Proiectul introduce o interdicție pentru toate cvadriciclurile L6e cu viteză maximă constructivă de cel mult 25 km/h pe sectoarele extraurbane ale drumurilor naționale și județene, fără excepții pentru traversare sau acces indispensabil. Încălcarea atrage amenda din clasa a III-a; noul punct nu introduce suspendarea permisului ori puncte de penalizare. Proiectul nu schimbă regimul permiselor și îi afectează și pe proprietarii actuali, exclusiv pentru circulația după intrarea în vigoare.",
+      "blindSpotsCaught": "Expunerea de motive pune accent pe conducerea fără permis, dar norma interzice circulația inclusiv persoanelor instruite și titulare de permis. Referirea la L6e identifică vehiculul, fără să stabilească singură regimul permisului. Trimiterea din norma contravențională la art. 70 alin. (6) limitează amenda la interdicția exact descrisă acolo, deși formularea sancțiunii menționează generic cvadriciclurile ușoare.",
+      "constitutionalityNote": "Siguranța rutieră justifică restricții, iar art. 25 nu garantează utilizarea oricărui vehicul pe orice drum. Totuși, întinderea interdicției și pragul ales necesită justificare obiectivă și proporțională, inclusiv în raport cu art. 16. Ambiguitatea intrării în vigoare ridică o problemă concretă prin art. 1 alin. (5) și art. 78. Sancțiunea este contravențională; art. 23 alin. (12), referitor la pedepse, nu trebuie invocat automat ca pentru o incriminare penală. Aplicarea regulii proprietarilor actuali pentru deplasări viitoare nu reprezintă, prin ea însăși, retroactivitate contrară art. 15 alin. (2).",
+      "euLawNote": "Regulamentul (UE) nr. 168/2013 este relevant pentru încadrarea L6e și omologare; omologarea nu garantează accesul necondiționat pe orice drum. O restricție de utilizare care împiedică accesul produselor pe piață trebuie justificată și proporțională potrivit art. 34–36 TFUE. Directiva (UE) 2015/1535 impune examinarea notificării TRIS dacă restricția constituie o cerință privind utilizarea produsului care influențează semnificativ comercializarea; obligația nu rezultă automat din simpla referire la categoria L6e.",
       "affectedGroups": [
         "Șoferi & Auto",
         "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Art. I pct. 1: proprietarii și utilizatorii vehiculelor vizate pierd accesul la sectoarele extraurbane ale drumurilor naționale și județene, chiar dacă acestea asigură singura legătură cu domiciliul ori activitatea economică. Nu există excepții pentru deplasări scurte sau traversare.",
-        "Art. I pct. 2: conducătorul riscă 6–8 puncte-amendă. Proiectul nu introduce prin această dispoziție suspendarea permisului, confiscarea vehiculului sau o infracțiune.",
-        "Interdicția depinde cumulativ de categoria L6e, viteza maximă constructivă și categoria și amplasarea drumului. Nu privește automat orice vehicul lent, iar viteza efectivă din momentul controlului nu stabilește aplicabilitatea interdicției.",
-        "Distribuitorii și micile afaceri care folosesc vehiculele vizate pot suporta pierderi comerciale sau costuri de înlocuire. Nu se creează un monopol, taxe ori autorizații noi; sunt însă favorizate indirect vehiculele substituibile care păstrează accesul la aceste drumuri.",
-        "Art. II oferă un interval de adaptare, dar formula «în termen de 90 de zile» nu fixează suficient de clar momentul intrării în vigoare. Proiectul nu instituie cheltuieli bugetare distincte; aplicarea presupune activitate de control rutier."
+        "Art. I pct. 1: utilizatorii vehiculelor vizate pot pierde singura legătură rutieră practicabilă între localități. Interdicția acoperă toate sectoarele extraurbane de DN și DJ, indiferent de traficul concret, configurația drumului sau existența unei alternative.",
+        "Art. I pct. 2: conducătorul riscă amendă din clasa a III-a, adică 6–8 puncte-amendă. Plasarea faptei la art. 101 alin. (1) nu atrage automat suspendarea de 60 de zile prevăzută distinct la alin. (3).",
+        "Art. I pct. 1: pragul privește viteza maximă constructivă, nu viteza efectivă de deplasare. Vehiculele L6e cu viteză constructivă peste 25 km/h nu intră în această nouă interdicție; cele de exact 25 km/h intră.",
+        "Art. II: formularea «intră în vigoare în termen de 90 de zile» nu fixează neechivoc ziua aplicării interdicției și amenzii. Este necesară formula «la 90 de zile de la publicare».",
+        "Nu apar taxe, autorizații noi sau avantaje exclusive pentru un operator. Costurile probabile pentru utilizatori și micile afaceri sunt ocolurile, transportul alternativ și reducerea utilității vehiculelor deja cumpărate; acestea nu sunt cuantificate în motivare."
       ],
       "senatForm": {
-        "articleRef": "Art. I pct. 1 și 2; art. II",
-        "proposalContent": "La art. II, înlocuiți «în termen de 90 de zile» cu «la 90 de zile de la data publicării». La art. I pct. 1, prevedeați soluții strict delimitate pentru traversare și acces la proprietăți fără rute alternative, condiționate de siguranța circulației.",
-        "argumentation": "Interdicția poate împiedica accesul utilizatorilor la domiciliu, serviciu sau terenuri când singura legătură este un DN ori DJ extraurban. Scopul legitim de siguranță rutieră trebuie susținut prin date și o analiză a alternativelor. Momentul aplicării amenzii trebuie să fie previzibil.",
-        "otherComments": "Amenda introdusă este de 6–8 puncte-amendă. Fundamentați impactul asupra utilizatorilor și IMM-urilor și verificați proporționalitatea potrivit art. 34–36 TFUE, precum și eventuala notificare TRIS. Expunerea privind lipsa permisului nu limitează interdicția la conducătorii fără permis."
+        "articleRef": "Art. I pct. 1 și art. II",
+        "proposalContent": "Delimitați restricția prin criterii obiective de risc și reglementați traversarea ori accesul indispensabil la locuințe, unde siguranța permite. La art. II, înlocuiți «în termen de 90 de zile» cu «la 90 de zile de la publicarea în Monitorul Oficial al României, Partea I».",
+        "argumentation": "Interdicția generală poate întrerupe deplasări esențiale ale utilizatorilor fără rute alternative, inclusiv ale titularilor de permis. Întinderea restricției trebuie justificată proporțional cu riscul. Data aplicării interdicției și amenzii trebuie să fie certă, potrivit art. 1 alin. (5) și art. 78 din Constituție.",
+        "otherComments": "Fundamentați pragul de 25 km/h prin date privind accidentele și evaluați costurile pentru utilizatori și IMM-uri. Clarificați regimul permisului separat de omologarea L6e. Examinați proporționalitatea în raport cu libera circulație a mărfurilor și eventuala obligație de notificare TRIS."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
-  "check": {
-    "analysis": "2026-12-23T11:24:25.379Z",
-    "checkedAt": "2026-12-23T12:58:18.523Z",
-    "model": "claude",
-    "modelId": "claude-opus-5-5",
-    "corrected": [
-      {
-        "field": "realityCheck",
-        "before": "Proprietarii acestor vehicule, inclusiv vârstnici sau oameni fără permis din sate legate de oraș doar printr-un drum național sau județean, pierd dreptul de a le folosi între localități și riscă amendă. Textul nu prevede excepții pentru traversarea drumului, pentru distanțe scurte sau pentru lipsa unei rute alternative. Criteriul este viteza constructivă, nu lipsa permisului: cvadriciclurile L6e care depășesc 25 km/h prin construcție nu intră sub noua interdicție.",
-        "proofs": [
-          {
-            "wrong": "pierd dreptul de a le folosi între localități",
-            "why": "Interdicția nu acoperă orice drum dintre localități, ci doar drumurile naționale și județene din afara localităților; pe drumurile comunale se poate circula în continuare.",
-            "quote": "Se interzice circulația pe categoriile de drumuri de interes național și județean situate în afara localităților a cvadriciclurilor ușoare din categoria L6e",
-            "article": "art. I pct. 1 (art. 70 alin. (6) nou)"
-          }
-        ]
-      }
-    ],
-    "disagreements": [
-      {
-        "topic": "Rămân toți utilizatorii blocați în localitate?",
-        "positions": [
-          {
-            "model": "agy",
-            "says": "Toți utilizatorii acestor vehicule rămân blocați în interiorul localității.",
-            "said": "Utilizatorii de cvadricicluri ușoare L6e de max. 25 km/h (adesea vârstnici și persoane fără permis din rural) rămân blocați în interiorul localității"
-          },
-          {
-            "model": "claude",
-            "says": "Rămân practic blocați doar cei care nu au o rută pe drumuri comunale sau locale.",
-            "said": "Cei fără o rută pe drumuri comunale sau locale rămân practic blocați în localitate cu acest vehicul."
-          },
-          {
-            "model": "codex",
-            "says": "Interdicția nu atinge drumurile comunale, ci doar drumurile naționale și județene din afara localităților.",
-            "said": "interdicția nu se extinde prin acest text la drumurile comunale sau la sectoarele din interiorul localităților"
-          }
-        ],
-        "text": "Interdicția privește doar drumurile naționale și județene din afara localităților; pe drumurile comunale se poate circula în continuare, deci blocați rămân doar cei fără altă rută. Au dreptate Claude și ChatGPT.",
-        "article": "art. I pct. 1 (art. 70 alin. (6) nou)",
-        "quote": "Se interzice circulația pe categoriile de drumuri de interes național și județean situate în afara localităților a cvadriciclurilor ușoare din categoria L6e"
-      }
-    ]
-  }
+  "history": [
+    {
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-12-23T11:24:25.379Z",
+      "method": "whole-text-v1",
+      "textChars": 1545,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 4,
+        "claude": 4,
+        "codex": 4
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T19:08:41.622Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ]
 }

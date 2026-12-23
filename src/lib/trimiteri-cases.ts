@@ -5,6 +5,7 @@
 import {
   dateLong,
   formatUnitId,
+  overtakenText,
   shortCite,
   spanParts,
   supText,
@@ -336,7 +337,7 @@ export function billProof(r: VerifiedBillRow, more: Quote | null, wants?: string
   const notes: RefPart[][] = [];
   if (!mark && !more) notes.push(['Bucata citată nu cuprinde trimiterea greșită; o găsești în textul întreg al proiectului.']);
   if (r.vn) notes.push(spanParts(r.vn, r.vnr));
-  if (r.dp) notes.push([`Proiectul a fost depus pe ${dateLong(r.rg)}, când se potrivea cu legea. Legea s-a schimbat pe ${dateLong(r.dp)}, așa că textul lui trebuie adus la zi.`]);
+  if (r.dp) notes.push([overtakenText(r)]);
   else if (r.bb && !r.vn.includes('abrog')) notes.push([`Textul la care se referă a fost scos din vigoare de ${shortCite(r.bb)}${r.bo ? `, pe ${dateLong(r.bo)}` : ''}.`]);
   const missing = r.ch === 'bill_targets_missing_unit';
   const whole = r.ch === 'bill_amends_repealed_act' || !r.tu;

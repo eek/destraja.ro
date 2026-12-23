@@ -15,6 +15,7 @@ import {
   conflictHeadlineParts,
   dateLong,
   formatUnitId,
+  overtakenText,
   pdfHref,
   shortCite,
   spanParts,
@@ -106,8 +107,7 @@ export function BillFindingCard({ r }: { r: VerifiedBillRow }) {
       )}
       {r.dp && (
         <p className="mt-2 text-sm leading-6 text-muted">
-          Proiectul a fost depus la {dateLong(r.rg)}, când se potrivea cu legea; legea s-a schimbat la {dateLong(r.dp)}. Textul
-          lui trebuie doar adus la zi.
+          {overtakenText(r)}
         </p>
       )}
       {r.bb && (

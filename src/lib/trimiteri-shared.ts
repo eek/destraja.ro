@@ -98,8 +98,12 @@ export interface VerifiedBillRow {
   ex: string;
   bb: string;
   bo: string;
-  /** Ziua în care legea s-a schimbat, doar dacă e după depunerea proiectului: proiectul e depășit, nu greșit. */
+  /** Ziua din care legea s-a schimbat, doar dacă e după depunerea proiectului: proiectul e depășit, nu greșit. */
   dp?: string;
+  /** `dp` e ziua în care a apărut legea nouă: schimbarea nu se aplică încă sau nu știm de când se aplică. */
+  pa?: 1;
+  /** Ziua din care se va aplica, când o știm. */
+  da?: string;
   /** Propoziția scrisă de mână pentru cazurile din vitrină (altfel o compune billHeadline). */
   hl?: string;
   /** Ținta din proiect e chiar numărul de lege greșit: fără link spre ea. */
@@ -405,6 +409,13 @@ export function billHeadlineParts(
       return ['Introduce o trimitere la ', target, `, care nu mai e în vigoare${later}`];
   }
 }
+/** De ce un proiect depășit era corect: când a fost depus și când s-a schimbat legea. */
+export const overtakenText = (r: Pick<VerifiedBillRow, 'rg' | 'dp' | 'pa' | 'da'>): string =>
+  `Proiectul a fost depus pe ${dateLong(r.rg)}, când se potrivea cu legea. ` +
+  (r.pa
+    ? `Legea care schimbă textul a apărut pe ${dateLong(r.dp)}${r.da ? ` și se aplică de la ${dateLong(r.da)}` : ''}`
+    : `Legea s-a schimbat pe ${dateLong(r.dp)}`) +
+  ', așa că proiectul trebuie adus la zi.';
 export const billHeadline = (r: Parameters<typeof billHeadlineParts>[0]): string => partsText(billHeadlineParts(r));
 
 /** Ce e greșit, într-o propoziție, când mai multe proiecte schimbă aceeași prevedere. */

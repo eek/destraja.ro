@@ -551,4 +551,4 @@ export const SAME_SPOT = {
 };
 
 /** Primele rânduri din listă, câte unul-două din fiecare categorie. */
-export const FIRST = ['cod-fiscal-2015/art-315^3', 'BC-0037', 'BL-0031', 'cod-muncii-2003/art-118^1', 'BL-0052', 'BC-0012', 'BL-0028', 'CY-0008'];
+export const FIRST = ['cod-fiscal-2015/art-315^3', 'BC-0037', 'BL-0031', 'cod-muncii-2003/art-118^1', 'BL-0052', 'BC-0012', 'BL-0029', 'CY-0008'];

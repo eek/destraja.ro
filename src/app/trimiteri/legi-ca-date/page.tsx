@@ -27,7 +27,7 @@ const EXAMPLE: Record<string, { title: string; text: string }> = {
   },
   abrogata: {
     title: 'O trimitere spre o lege abrogată',
-    text: 'Adresa unei legi e făcută din felul, anul și numărul ei. Programul caută /lege/2016/95 și vede că Legea nr. 95/2016 a fost abrogată în 2024, cu doi ani înainte de acest cod.',
+    text: 'Adresa unei legi e făcută din felul, anul și numărul ei. Programul caută /lege/2016/95 și vede că Legea nr. 95/2016 a fost abrogată în 2024, cu aproape doi ani înainte de acest cod.',
   },
   'acelasi-numar': {
     title: 'Două proiecte, același loc',

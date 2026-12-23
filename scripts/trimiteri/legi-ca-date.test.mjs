@@ -4,7 +4,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { maskCnp } from '../../acte-server/lib/cnp.mjs';
 import { dedent, elementById, leanDecl } from './legi-ca-date.mjs';
-import { matchesQuery } from '../../src/lib/trimiteri-shared.ts';
 
 const ROOT = path.join(import.meta.dirname, '../..');
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/legi-ca-date.json'), 'utf8'));
@@ -39,11 +38,4 @@ test('elementById și leanDecl iau bucata întreagă', () => {
   assert.throws(() => elementById('<a/>', 'art_2'));
   assert.equal(dedent('    a\n      b'), 'a\n  b');
   assert.equal(leanDecl('/-- x -/\ntheorem unu :\n    1 = 1 := by\n  rfl\n\ndef doi := 2', 'unu'), 'theorem unu :\n    1 = 1 := by\n  rfl');
-});
-
-test('căutarea nu ține cont de diacritice și nu confundă art. 90 cu art. 905', () => {
-  assert.ok(matchesQuery('Art. 118¹ din Codul muncii trimite la Legea nr. 277/2010', 'codul MUNCII 118^1'));
-  assert.ok(matchesQuery('Ordonanța de urgență nr. 57/2019', 'ordonanta urgenta 57/2019'));
-  assert.ok(matchesQuery('Art. 90 din Legea nr. 265/2022', 'art. 90'));
-  assert.ok(!matchesQuery('Art. 905 din Codul civil', 'art. 90'));
 });

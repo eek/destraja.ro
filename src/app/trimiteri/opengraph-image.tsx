@@ -1,29 +1,24 @@
-import { getTrimiteriData } from '@/lib/trimiteri';
+import { many } from '@/components/uitate/parts';
+import { getCases } from '@/lib/trimiteri';
 import { OG_SIZE } from '@/og/og';
 import { trimiteriImage } from '@/og/trimiteri';
 
 export const dynamic = 'force-static';
-export const alt = 
-  'Trimiteri rupte în legislație, pe destrajă.ro: legi în vigoare care trimit la articole abrogate sau inexistente și proiecte din Parlament cu aceeași problemă, verificate caz cu caz';
+export const alt =
+  'Legi care trimit în gol, pe destrajă.ro: Legea nr. 56/2010 dă amendă pentru o regulă care a dispărut în 2025';
 export const size = OG_SIZE;
 export const contentType = 'image/png';
 
-const nr = (n: number) => n.toLocaleString('ro-RO');
-
 export default async function Image() {
-  const data = await getTrimiteriData();
-  // Doar cele rupte efectiv; cele acoperite de o clauză de redirecționare (cl = 'r') nu sunt rupte.
-  const laws = data?.verified_rows.broken.filter((r) => r.cl === 'b').length ?? 0;
-  // Fără proiectele depășite de o lege nouă: acelea erau corecte când au fost depuse.
-  const bills = data?.verified_rows.bills.filter((r) => !r.dp).length ?? 0;
+  const { rows } = await getCases();
   return trimiteriImage({
     url: 'destraja.ro/trimiteri',
-    title: 'Legi care trimit la articole care nu mai există',
-    lead: `${nr(laws)} trimiteri rupte în legile în vigoare și ${nr(bills)} greșeli de trimitere în proiectele din Parlament, fiecare cu textul și sursa.`,
+    title: 'Legi care trimit\u00a0în\u00a0gol',
+    lead: `Citează articole care nu mai există. ${many(rows.length, 'caz verificat', 'cazuri verificate')}, în legi și în proiecte, cu textul și sursa.`,
     card: {
-      where: 'Legea nr. 265/2022, art. 90',
-      quote: '„… sunt cele prevăzute la art. 90”',
-      note: 'Articolul 90 trimite la el însuși, așa cum a apărut în Monitorul Oficial.',
+      where: 'Legea nr. 56/2010, art. 8',
+      quote: '„…încălcarea prevederilor art. 5 alin. (1) […] cu amendă de la 15.000 lei la 30.000 lei”',
+      note: 'Regula a dispărut în 2025. Amenda a rămas.',
     },
   });
 }

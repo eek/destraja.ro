@@ -1,0 +1,496 @@
+/* Desenele paginii /trimiteri: foi de lege, gaura rămasă în locul unui articol dispărut, firul care duce spre ea și
+   semnele cazurilor. Restul paginii folosește clasele Tailwind ale site-ului. Starea de repaus e mereu cea terminată;
+   mișcarea pornește de la ea și lipsește la „reduced motion”. */
+
+/* ─── Semnele: câte unul de caz. Culoarea și forma spun categoria, iar numele ei e mereu scris lângă. ─── */
+.mark {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transition: opacity 200ms;
+}
+.lege {
+  background: var(--risk-red);
+}
+.proiect {
+  background: var(--risk-amber);
+}
+.depasit {
+  border: 2px solid var(--risk-amber);
+}
+/* Două inele care se calcă. */
+.loc {
+  position: relative;
+  width: 14px;
+  border-radius: 0;
+}
+.loc::before,
+.loc::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--risk-amber);
+  border-radius: 50%;
+}
+.loc::before {
+  left: 0;
+}
+.loc::after {
+  right: 0;
+}
+.off {
+  opacity: 0.16;
+}
+/* Pe banda bleumarin, în ambele teme: roșul și galbenul din tema întunecată, care se văd pe închis. */
+.band {
+  --risk-red: #f06a5d;
+  --risk-amber: #e8b23e;
+}
+
+/* ─── Foile ─── */
+.sheet {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+/* Rânduri de text văzute de departe. */
+.lines {
+  display: grid;
+  gap: 9px;
+}
+.lines i {
+  height: 6px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.well {
+  background: var(--well);
+  box-shadow:
+    inset 0 9px 14px -6px rgb(var(--shadow-color) / 0.42),
+    inset 5px 0 10px -6px rgb(var(--shadow-color) / 0.3),
+    inset 0 0 0 1px rgb(var(--shadow-color) / 0.12);
+}
+.wrong {
+  border-radius: 3px;
+  background: var(--risk-red-soft);
+  box-shadow: inset 0 -2px 0 var(--risk-red);
+  color: var(--risk-red-text);
+  padding: 0.04em 0.2em 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.amber .wrong {
+  background: var(--risk-amber-soft);
+  box-shadow: inset 0 -2px 0 var(--risk-amber);
+  color: var(--risk-amber-text);
+}
+
+/* ─── Firul ─── */
+.wires {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--risk-red);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.amber .wires {
+  stroke: var(--risk-amber);
+}
+.wires circle {
+  fill: var(--risk-red);
+  stroke: none;
+}
+.amber .wires circle {
+  fill: var(--risk-amber);
+}
+.run {
+  stroke-dasharray: 1;
+}
+
+/* ─── Primul ecran ─── */
+.story {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap: 84px;
+  align-items: start;
+  /* Loc pentru bucata căzută, care se oprește pe marginea benzii următoare. */
+  padding-bottom: 148px;
+}
+.quote {
+  z-index: 1;
+  margin-top: 40px;
+  padding: 26px 30px 32px;
+}
+.quote p {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  line-height: 1.42;
+}
+.quote mark {
+  display: table;
+  margin: 0.16em 0 0.2em -0.14em;
+  font-size: 2.1rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.law {
+  padding: 24px 26px 28px;
+}
+.cut {
+  position: relative;
+  height: 176px;
+  margin: 16px 0 22px;
+}
+.cut .well {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  border-radius: 3px;
+  padding: 14px 18px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.32;
+  color: var(--ink);
+}
+/* Bucata căzută: aceeași mărime cu gaura, așezată strâmb dedesubt, peste marginea benzii următoare. */
+.piece {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  align-content: center;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0 22px 0 54px;
+  box-shadow: var(--shadow-lift);
+  transform: translate(-226px, 262px) rotate(-8deg);
+}
+.piece::before {
+  content: '(1)';
+  position: absolute;
+  left: 18px;
+  top: 20px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+/* ─── Trei proiecte, același loc ─── */
+.pile {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 16px;
+}
+.slip {
+  z-index: 1;
+  padding: 16px 18px 20px;
+  min-height: 146px;
+}
+.slip:nth-child(1) {
+  transform: rotate(-2deg) translateY(12px);
+}
+.slip:nth-child(2) {
+  transform: rotate(0.7deg);
+}
+.slip:nth-child(3) {
+  transform: rotate(2.2deg) translateY(14px);
+}
+.slot {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 380px);
+  margin-top: 78px;
+  padding: 20px 22px 16px;
+  text-align: center;
+}
+.slot .well {
+  display: grid;
+  place-items: end center;
+  width: 210px;
+  height: 84px;
+  margin: 0 auto 12px;
+  border-radius: 3px;
+  padding-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* ─── Panoul unui caz ─── */
+.panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(620px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--body);
+  padding: 0;
+  overflow: hidden;
+  box-shadow: -16px 0 44px rgb(var(--shadow-color) / 0.24);
+}
+.panel[open] {
+  display: flex;
+  flex-direction: column;
+}
+.panel::backdrop {
+  background: rgb(15 21 34 / 0.58);
+}
+.sketch {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 68px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 22px;
+}
+.sketch .sheet {
+  padding: 14px 16px 16px;
+}
+/* O trimitere la ea însăși: o singură foaie, iar firul se întoarce în ea. */
+.loop {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  column-gap: 28px;
+}
+.sketch .well,
+.taken {
+  border-radius: 3px;
+  padding: 12px 12px 12px 28px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.taken {
+  background: var(--risk-amber-soft);
+  box-shadow: inset 0 0 0 1.5px var(--risk-amber);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .piece {
+    animation: fall 1s 450ms both;
+  }
+  .run {
+    animation: draw 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--wait, 1.1s);
+  }
+  .tip {
+    animation: show 140ms both;
+    animation-delay: calc(var(--wait, 1.1s) + 380ms);
+  }
+  .panel[open] {
+    --wait: 260ms;
+    animation: slide 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .panel[open]::backdrop {
+    animation: show 240ms;
+  }
+  /* Bilețelele se așază abia când secțiunea intră în ecran (SameSpot pune clasele). */
+  .pile {
+    --wait: 0ms;
+  }
+  .pile .run,
+  .pile .tip {
+    animation: none;
+  }
+  .waiting .slip {
+    translate: 0 -40px;
+  }
+  .waiting .wires {
+    visibility: hidden;
+  }
+  .landed {
+    --wait: 480ms;
+  }
+  .landed .slip {
+    transition: translate 750ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .landed .slip:nth-child(2) {
+    transition-delay: 90ms;
+  }
+  .landed .slip:nth-child(3) {
+    transition-delay: 180ms;
+  }
+  .landed .run {
+    animation: draw 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--wait);
+  }
+  .landed .tip {
+    animation: show 140ms both;
+    animation-delay: calc(var(--wait) + 380ms);
+  }
+}
+/* Întâi se desprinde de un colț, apoi cade și se așază. */
+@keyframes fall {
+  0% {
+    transform: none;
+    box-shadow: none;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  26% {
+    transform: rotate(4deg);
+    transform-origin: 100% 0;
+    animation-timing-function: cubic-bezier(0.6, 0.04, 0.9, 0.6);
+  }
+  86% {
+    transform: translate(-230px, 270px) rotate(-10deg);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide {
+  from {
+    translate: 48px 0;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1180px) {
+  .story {
+    column-gap: 56px;
+  }
+  .quote {
+    padding: 20px 22px 24px;
+  }
+  .quote mark {
+    font-size: 1.6rem;
+  }
+  /* Textul din gaură stă pe trei rânduri, sub vârful firului. */
+  .law {
+    padding: 20px 20px 24px;
+  }
+  .cut .well {
+    padding: 14px 14px 12px;
+    font-size: 1.02rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .story {
+    display: block;
+    padding-bottom: 72px;
+  }
+  .quote {
+    margin: 0 18px 0 0;
+    padding: 14px 18px 18px;
+  }
+  .quote p {
+    margin-top: 10px;
+    font-size: 1.12rem;
+    line-height: 1.36;
+  }
+  .quote mark {
+    font-size: 1.55rem;
+  }
+  .law {
+    margin: 18px 0 0 28px;
+    padding: 14px 18px 18px;
+  }
+  .cut {
+    height: 92px;
+    margin: 10px 0 14px;
+  }
+  .cut .well {
+    align-content: center;
+    padding: 0 52px 0 16px;
+    font-size: 1.12rem;
+  }
+  .piece {
+    padding-left: 48px;
+    transform: translate(-40px, 122px) rotate(-6deg);
+  }
+  .piece::before {
+    top: 12px;
+  }
+  .pile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-right: 42px;
+  }
+  .slip {
+    min-height: 0;
+    padding: 9px 14px 11px;
+  }
+  .slip:nth-child(1) {
+    transform: rotate(-1.2deg);
+  }
+  .slip:nth-child(2) {
+    transform: rotate(0.8deg) translateX(8px);
+  }
+  .slip:nth-child(3) {
+    transform: rotate(-0.6deg) translateX(-2px);
+  }
+  .slot {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 16px;
+  }
+  .slot .well {
+    place-items: center;
+    height: 58px;
+    margin-bottom: 8px;
+    padding-bottom: 0;
+  }
+  .sketch {
+    column-gap: 40px;
+    padding: 14px;
+  }
+  .sketch .sheet {
+    padding: 11px 12px 13px;
+  }
+  .sketch .well,
+  .taken {
+    padding: 10px 6px 10px 25px;
+  }
+  @keyframes fall {
+    0% {
+      transform: none;
+      box-shadow: none;
+      animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+    }
+    26% {
+      transform: rotate(4deg);
+      transform-origin: 100% 0;
+      animation-timing-function: cubic-bezier(0.6, 0.04, 0.9, 0.6);
+    }
+    86% {
+      transform: translate(-42px, 128px) rotate(-8deg);
+    }
+  }
+}

@@ -275,13 +275,6 @@ export interface TrimiteriData {
   };
 }
 
-export const BROKEN_CHECK_LABEL: Record<BrokenCheckKey, string> = {
-  repealed_act: 'Trimite la o lege abrogată',
-  repealed_unit: 'Trimite la o prevedere abrogată',
-  missing_unit: 'Trimite la o prevedere care nu există',
-  internal_repealed_unit: 'Trimite la o prevedere abrogată din același act',
-};
-
 export const BILL_CHECK_LABEL: Record<BillCheckKey, string> = {
   bill_targets_repealed_unit: 'Modifică o prevedere abrogată',
   bill_insert_collision: 'Număr deja folosit',
@@ -360,17 +353,6 @@ const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 const ref = (t: string, k?: string | null): RefPart => (k ? { t, k } : t);
 /** Textul unei fraze din bucăți (pentru căutare și pentru locurile fără legături). */
-/** Numele cel mai scurt al unui act, pentru desene („Codul fiscal”, „OUG 57/2019”). */
-export function shortActLabel(cite: string): string {
-  const m = /^(Codul\s+[^(]+)\s*\(/.exec(cite);
-  if (m) return m[1].trim();
-  return cite
-    .replace(/^Ordonanța de urgență a Guvernului nr\./i, 'OUG')
-    .replace(/^Ordonanța Guvernului nr\./i, 'OG')
-    .replace(/^Hotărârea Guvernului nr\./i, 'HG')
-    .replace(/^Legea nr\./i, 'Legea');
-}
-
 export const partsText = (parts: RefPart[]): string => parts.map((p) => (typeof p === 'string' ? p : p.t)).join('');
 /** O frază din date, cu trimiterile ei, în bucăți. */
 export function spanParts(text: string | null | undefined, spans?: RefSpan[]): RefPart[] {
@@ -398,33 +380,6 @@ export function actHref(slug: string, uid?: string | null, parentOnly = false): 
   if (!uid) return `/acte/${slug}`;
   return `/acte/${slug}#${parentOnly ? uid.split('/')[0] : uid}`;
 }
-
-function sameActPhrase(cite: string): string {
-  if (/^Codul/.test(cite)) return 'același cod';
-  if (/^(Ordonanța|OUG|OG)/.test(cite)) return 'aceeași ordonanță';
-  if (/^(Hotărârea|HG)/.test(cite)) return 'aceeași hotărâre';
-  if (/^Legea/.test(cite)) return 'aceeași lege';
-  return 'același act';
-}
-
-/** Ce e greșit, într-o propoziție, pentru o trimitere ruptă din legislația în vigoare; sursa și ținta sunt legături. */
-export function brokenHeadlineParts(
-  r: Pick<VerifiedBrokenRow, 'ch' | 'cl' | 'sc' | 'su' | 'tc' | 'tu'> & { ks?: string; kt?: string },
-): RefPart[] {
-  const src = ref(upperFirst(unitOf(r.su, r.sc)), r.ks);
-  const tgt = ref(unitOf(r.tu, r.tc), r.kt);
-  if (r.cl === 'r') return [src, ' trimite la ', tgt, '; între timp, o lege nouă i-a luat locul.'];
-  switch (r.ch) {
-    case 'repealed_act':
-    case 'repealed_unit':
-      return [src, ' trimite la ', tgt, ', care nu mai e în vigoare.'];
-    case 'missing_unit':
-      return [src, ' trimite la ', tgt, ', care nu există.'];
-    case 'internal_repealed_unit':
-      return [src, ' trimite la ', ref(`${formatUnitId(r.tu)} din ${sameActPhrase(r.sc)}`, r.kt), ', care nu mai e în vigoare.'];
-  }
-}
-export const brokenHeadline = (r: Parameters<typeof brokenHeadlineParts>[0]): string => partsText(brokenHeadlineParts(r));
 
 /** Ce e nepotrivit, într-o propoziție, într-un proiect aflat în Parlament. */
 export function billHeadlineParts(
@@ -470,7 +425,6 @@ export function conflictHeadlineParts(
       return same ? [`${n} fac aceeași schimbare la `, target, '.'] : [`${n} schimbă, fiecare altfel, `, target, '.'];
   }
 }
-export const conflictHeadline = (c: Parameters<typeof conflictHeadlineParts>[0]): string => partsText(conflictHeadlineParts(c));
 
 /** Eticheta scurtă a unui conflict; „texte diferite” doar când chiar diferă. */
 export function conflictLabel(c: Pick<VerifiedConflictRow, 'conflict_kind'> & { divergent_texts?: boolean }): string {
@@ -496,20 +450,4 @@ export function pdfPage(ref: string | null | undefined): number | null {
 export function pdfHref(url: string | null | undefined, page: number | null | undefined): string | null {
   if (!url) return null;
   return page ? `${url}#page=${page}` : url;
-}
-
-const plainWords = (s: string) =>
-  s
-    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (d) => `^${[...d].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')}`)
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-
-/** Toate cuvintele căutate apar în text, în orice ordine, fără diacritice; „art. 90” nu se potrivește cu „art. 905”. */
-export function matchesQuery(text: string, query: string): boolean {
-  const hay = plainWords(text);
-  return plainWords(query)
-    .split(/[\s,;„”"()]+/)
-    .filter((w) => w && !/^(nr|din|la)\.?$/.test(w))
-    .every((w) => (/^\d+$/.test(w) ? new RegExp(`(?<!\\d)${w}(?!\\d)`).test(hay) : hay.includes(w)));
 }

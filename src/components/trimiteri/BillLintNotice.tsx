@@ -50,7 +50,7 @@ export default function BillLintNotice({
       <ul className="-mx-5 mt-3 divide-y divide-line border-t border-line sm:-mx-6">
         {[...notices.findings, ...notices.overtaken].map((f) => (
           <li key={f.id}>
-            <BillFindingCard r={f} showBill={false} />
+            <BillFindingCard r={f} />
           </li>
         ))}
         {notices.conflicts.map((c) => (

@@ -506,14 +506,16 @@ for (const item of audit.items) {
   const nk = findingKeyOf(f);
   // Notele din audit sunt de lucru, în engleză: pe pagină apar doar cele scrise în română.
   const note = featuredBrokenNoteByKey.get(nk) ?? NOTE_RO.get(nk) ?? '';
-  verifiedBrokenMap.set(nk, toVerifiedBrokenRow(f, 'audit_esantion', note));
+  // Numărul din registru, ca la proiecte și la suprapuneri: cel din rularea de azi se schimbă când apar sau dispar alte
+  // semnalări (F-000387 era F-000411 cu cinci zile înainte), iar linkul unui caz ar ajunge la altul.
+  verifiedBrokenMap.set(nk, { ...toVerifiedBrokenRow(f, 'audit_esantion', note), id: item.finding_id });
 }
 
 for (const spec of FEATURED_BROKEN_SPECS) {
   if (verifiedBrokenMap.has(spec.natural_key)) continue;
   const f = featuredFinding(spec);
   if (!f) continue;
-  verifiedBrokenMap.set(spec.natural_key, toVerifiedBrokenRow(f, 'verificat_vitrina', spec.note));
+  verifiedBrokenMap.set(spec.natural_key, { ...toVerifiedBrokenRow(f, 'verificat_vitrina', spec.note), id: spec.id });
 }
 
 const kindRank = { cod: 0, lege: 1, oug: 2, og: 3, hg: 4 };

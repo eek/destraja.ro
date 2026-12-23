@@ -1,4 +1,4 @@
-// Rândul de sub antet, același pe toate paginile din /trimiteri: unde ești și ce mai e. Pe telefon se derulează lateral.
+// Rândul de sub antet pe paginile de sub /trimiteri: unde ești și ce mai e. Pagina principală nu îl are. Pe telefon se derulează lateral.
 
 import Link from '@/components/site/Link';
 import { Container } from '@/components/ui';
@@ -6,11 +6,9 @@ import ScrollToCurrent from '@/components/trimiteri/ScrollToCurrent';
 
 export const TRIMITERI_PAGES = [
   { href: '/trimiteri', label: 'Trimiteri rupte' },
-  { href: '/trimiteri/legi', label: 'Legi în vigoare' },
-  { href: '/trimiteri/proiecte', label: 'Proiecte de corectat' },
-  { href: '/trimiteri/suprapuneri', label: 'Același text' },
-  { href: '/trimiteri/legi-ca-date', label: 'Legile ca date' },
+  { href: '/trimiteri/cazuri', label: 'Toate cazurile' },
   { href: '/trimiteri/metoda', label: 'Cum am lucrat' },
+  { href: '/trimiteri/legi-ca-date', label: 'Legile ca date' },
 ] as const;
 
 export default function TrimiteriNav({ current }: { current: (typeof TRIMITERI_PAGES)[number]['href'] }) {
@@ -53,14 +51,5 @@ export function PageTitle({ id, title, children }: { id: string; title: string; 
       </h1>
       <div className="mt-4 max-w-[66ch] space-y-3 text-[16px] leading-7 text-body">{children}</div>
     </div>
-  );
-}
-
-/** Fără JavaScript: listele se văd întregi, iar ce are nevoie de el (căutarea, filtrele, „Arată încă”) dispare. */
-export function NoJs() {
-  return (
-    <noscript>
-      <style>{'.tr-rest{display:block!important}.tr-js{display:none!important}'}</style>
-    </noscript>
   );
 }

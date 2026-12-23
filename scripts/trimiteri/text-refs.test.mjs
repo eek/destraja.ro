@@ -67,8 +67,9 @@ test('fișele pentru Codul silvic: textul vechi și prevederea care l-a abrogat'
     const unit = cards[sp[0][2]];
     assert.match(unit.l, /^Ce scria înainte de abrogare/);
     assert.match(unit.x, /Transportul cu orice mijloace de transport al materialelor lemnoase/);
-    assert.match(unit.s, /abrogat la 9 ianuarie 2025/);
-    assert.match(unit.h, /^\/acte\/cod-silvic-2008\/forma\/2025-01-08#art-68\/alin-2\^1$/);
+    // Noul cod a apărut pe 9 ianuarie și se aplică de pe 12.
+    assert.match(unit.s, /abrogat la 12 ianuarie 2025/);
+    assert.match(unit.h, /^\/acte\/cod-silvic-2008\/forma\/2025-01-11#art-68\/alin-2\^1$/);
     assert.equal(unit.rt, 'Art. 167 lit. a) din Codul silvic (Legea nr. 331/2024)');
     assert.equal(sp[2][2], 'cod-silvic-2024|art-167/lit-a');
     // Ancorele articolelor cu cifre romane sunt numerice pe pagina actului („Articolul II” → #art-2).

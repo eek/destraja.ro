@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
 import { createTextRefs, billKey } from './text-refs.mjs';
+import { filedOn, readFilings } from './depuneri.mjs';
 import { ROOT, ACTE_DIR, hasActeArchive, TRIMITERI_CACHE_DIR as OUT_DIR, resolveAuditFile } from './paths.mjs';
 
 const TARGET_PATH = path.join(ROOT, 'data/trimiteri.json');
@@ -75,6 +76,7 @@ const billPathOf = (slug, chamber) => {
   return chamber === "camera" || slug.startsWith("plx-") ? `/camera/${slug}` : `/legi/${slug}`;
 };
 const dropped = [];
+const filings = readFilings();
 
 // ─── Pentru cititori: PDF-ul oficial la pagina verificată, citatul din jurul trimiterii, note în română ──────────
 
@@ -171,21 +173,21 @@ const cutAtWord = (text, max = 240) => {
 
 // Notele de verificare scrise în engleză, în română (după cheia naturală, ca să nu se lipească de alt rând).
 const NOTE_RO = new Map([
-  ['repealed_act|hg-1178-2024|anexa-2|oug-15-2022|art-1/alin-10', 'HG nr. 1.178/2024 a fost adoptată pe 25 septembrie 2024, ca să aplice OUG nr. 96/2024, dar formularul din anexa 2 trimite tot la art. 1 alin. (10) din OUG nr. 15/2022, abrogată în iunie 2024.'],
-  ['missing_unit|hg-316-2021|art-4|oug-60-2022|art-6/alin-6/lit-a', 'Art. 4 pct. 57 din HG nr. 316/2021 trimite la art. 6 alin. (6) lit. a) din OUG nr. 60/2022, dar alin. (6) a fost rescris în octombrie 2022 (OUG nr. 138/2022) și nu mai are litere.'],
+  ['repealed_act|hg-1178-2024|anexa-2|oug-15-2022|art-1/alin-10', 'HG nr. 1.178/2024 aplică OUG nr. 96/2024, dar formularul din anexa 2 trimite la art. 1 alin. (10) din OUG nr. 15/2022, abrogată la 29 iunie 2024. Poate fi intenționat: formularul îi întreabă pe cei care au primit deja bani după ordonanța veche.'],
+  ['missing_unit|hg-316-2021|art-4|oug-60-2022|art-6/alin-6/lit-a', 'Art. 4 pct. 57 din HG nr. 316/2021 trimite la art. 6 alin. (6) lit. a) din OUG nr. 60/2022, dar OUG nr. 91/2024 a rescris articolul la 29 iunie 2024, iar alin. (6) nu mai are litere.'],
   ['internal_repealed_unit|cod-fiscal-2015|art-315^3|cod-fiscal-2015|art-291/alin-3', 'Art. 315^3 alin. (4) din Codul fiscal trimite la art. 291 alin. (3) din același cod, abrogat la 1 august 2025 prin Legea nr. 141/2025.'],
-  ['repealed_act|lege-226-2021|art-14|lege-416-2001|', 'Legea nr. 226/2021 privind consumatorul vulnerabil de energie cere și acum cererea-tip din Legea nr. 416/2001 a venitului minim garantat, lege abrogată prin Legea nr. 196/2016.'],
+  ['repealed_act|lege-226-2021|art-14|lege-416-2001|', 'Legea nr. 226/2021 privind consumatorul vulnerabil de energie cere și acum cererea-tip din Legea nr. 416/2001 a venitului minim garantat, lege abrogată la 1 ianuarie 2024 prin Legea nr. 196/2016.'],
   ['missing_unit|lege-236-2018|art-28|oug-93-2012|art-7/alin-6', 'Art. 28 alin. (6) din Legea nr. 236/2018 trimite la art. 7 alin. (4)–(6) din OUG nr. 93/2012, dar art. 7 are doar alineatele (1)–(3).'],
   ['missing_unit|lege-236-2018|art-28|oug-93-2012|art-7/alin-14', 'Același alin. (6) trimite și la art. 7 alin. (14) din OUG nr. 93/2012, dar art. 7 are doar alineatele (1)–(3).'],
-  ['missing_unit|lege-296-2023|anexa-1|cod-fiscal-2015|art-291/alin-2/lit-q', 'Formularul de TVA din anexa 1 la Legea nr. 296/2023 trimite la art. 291 alin. (2) lit. n)–q) din Codul fiscal, dar din 2025 (Legea nr. 141/2025) alin. (2) are doar literele a)–o).'],
+  ['missing_unit|lege-296-2023|anexa-1|cod-fiscal-2015|art-291/alin-2/lit-q', 'Formularul de TVA din anexa 1 la Legea nr. 296/2023 trimite la art. 291 alin. (2) lit. n)–q) din Codul fiscal, dar Legea nr. 141/2025 a rescris alineatul de la 1 august 2025. Azi are doar literele a)–o).'],
   ['internal_repealed_unit|lege-303-2022|art-216|lege-303-2022|art-211/alin-2', 'Art. 216 alin. (4) din Legea nr. 303/2022 trimite la art. 211 alin. (2) din aceeași lege, abrogat la 1 ianuarie 2024 prin Legea nr. 282/2023.'],
   ['repealed_act|lege-361-2022|anexa-2|hg-729-2018|', 'Lista din anexa 2 la legea avertizorilor de integritate (Legea nr. 361/2022) cuprinde și acum HG nr. 729/2018, abrogată pe 16 iulie 2024 prin HG nr. 828/2024.'],
   ['internal_repealed_unit|lege-362-2018|art-27|lege-362-2018|art-16', 'Art. 27 din Legea nr. 362/2018 trimite la art. 16 din aceeași lege, abrogat la 31 decembrie 2024 prin OUG nr. 155/2024.'],
   ['internal_repealed_unit|lege-362-2018|art-33|lege-362-2018|art-20/lit-e', 'Art. 33 din Legea nr. 362/2018 trimite la art. 20 lit. e) din aceeași lege, abrogată la 31 decembrie 2024 prin OUG nr. 155/2024.'],
   ['missing_unit|lege-4-2008|art-23|lege-61-1991|art-3/pct-4', 'Art. 23 din Legea nr. 4/2008 trimite la art. 3 pct. 4 din Legea nr. 61/1991; la republicare, faptele au fost mutate la art. 2, iar art. 3 are acum doar alineatele (1)–(8).'],
   ['missing_unit|lege-95-2006|art-188|lege-176-2010|art-5/alin-2/lit-i', 'Art. 188 alin. (2) din Legea nr. 95/2006 trimite la art. 5 alin. (2) lit. i) din Legea nr. 176/2010, dar pe 31 august 2026 Legea nr. 180/2026 a rescris art. 5 în alineatele (1)–(4), fără litere.'],
-  ['repealed_act|oug-41-2015|art-xii|lege-416-2001|art-28^1/alin-1/lit-a', 'O derogare încă în vigoare trimite la art. 28^1 din Legea nr. 416/2001, lege abrogată prin Legea nr. 196/2016.'],
-  ['repealed_act|oug-41-2015|art-xiv|oug-70-2011|art-19/alin-2', 'O derogare încă în vigoare trimite la art. 19 alin. (2) din OUG nr. 70/2011, ordonanță abrogată prin Legea nr. 196/2016.'],
+  ['repealed_act|oug-41-2015|art-xii|lege-416-2001|art-28^1/alin-1/lit-a', 'O derogare încă în vigoare trimite la art. 28^1 din Legea nr. 416/2001, lege abrogată la 1 ianuarie 2024 prin Legea nr. 196/2016.'],
+  ['repealed_act|oug-41-2015|art-xiv|oug-70-2011|art-19/alin-2', 'O derogare încă în vigoare trimite la art. 19 alin. (2) din OUG nr. 70/2011, ordonanță abrogată la 1 noiembrie 2021 prin Legea nr. 226/2021.'],
   ['internal_repealed_unit|oug-80-2018|art-13|oug-80-2018|art-11/alin-5', 'Art. 13 din OUG nr. 80/2018 trimite la art. 11 alin. (5) din aceeași ordonanță, abrogat la 7 noiembrie 2025 prin OUG nr. 59/2025.'],
 ]);
 
@@ -211,8 +213,8 @@ const BILL_HEADLINE = new Map([
   ['BL-0018', 'Modifică vechiul Cod silvic, abrogat în ianuarie 2025, după ce proiectul a fost depus.'],
   ['BL-0004', 'Adaugă la art. 68 din Codul fiscal un alin. (4^3), dar numărul acesta a fost folosit între timp, în octombrie 2026.'],
   ['BL-0061', 'Adaugă un alin. (5) la art. 663 din Codul de procedură civilă, dar alin. (5) există deja.'],
-  ['BL-0015', 'Modifică art. 456 alin. (2) lit. i) din Codul fiscal, abrogată în ianuarie 2026.'],
-  ['BL-0009', 'Trimite la legea semnăturii electronice din 2001, abrogată în iulie 2024.'],
+  ['BL-0015', 'Modifică art. 456 alin. (2) lit. i) din Codul fiscal, abrogată în ianuarie 2026, după ce proiectul a fost depus.'],
+  ['BL-0009', 'Trimite la legea semnăturii electronice din 2001, abrogată în octombrie 2024.'],
 ]);
 // Unde ținta din proiect e chiar numărul greșit: nu trimitem cititorul la legea greșită.
 const BILL_WRONG_LAW = new Set(['BL-0005', 'BL-0006', 'BL-0031']);
@@ -270,7 +272,7 @@ const FEATURED_BROKEN_SPECS = [
   {
     id: 'F-000001',
     natural_key: 'repealed_act|cod-muncii-2003|art-118^1|lege-277-2010|art-3',
-    note: 'Art. 118^1 a fost introdus în Codul muncii prin Legea nr. 241/2023 la 4 luni după ce Legea nr. 277/2010 era deja abrogată de Legea nr. 196/2016.',
+    note: 'Art. 118^1 a intrat în Codul muncii în iulie 2023, prin Legea nr. 241/2023. Trimite la Legea nr. 277/2010, care se aplica atunci, dar a fost abrogată la 1 ianuarie 2024 prin Legea nr. 196/2016.',
   },
   {
     id: 'F-000022',
@@ -280,7 +282,7 @@ const FEATURED_BROKEN_SPECS = [
   {
     id: 'F-000065',
     natural_key: 'repealed_act|cod-amenajarii-2026|art-197|lege-95-2016|',
-    note: 'Codul amenajării (adoptat în august 2026) trimite activ la Legea nr. 95/2016 privind ANANP, abrogată cu doi ani înainte prin OUG nr. 103/2024.',
+    note: 'Codul amenajării (adoptat în august 2026) trimite activ la Legea nr. 95/2016 privind ANANP, abrogată cu aproape doi ani înainte prin OUG nr. 103/2024.',
   },
   {
     id: 'F-000571',
@@ -319,7 +321,7 @@ const featuredBroken = FEATURED_BROKEN_SPECS.flatMap((spec) => {
     ref_raw: f.ref?.raw ?? '',
     quote: snippetAround(f.ref?.sentence, f.ref?.raw, 320),
     broken_by: f.blame?.broken_by_cite ?? null,
-    broken_on: f.blame?.effective_broken_on ?? f.blame?.broken_on ?? null,
+    broken_on: f.blame?.broken_on ?? null,
     inserted_after_break: Boolean(f.blame?.inserted_after_break),
     inserted_by: f.blame?.inserted_by_cite ?? null,
     inserted_on: f.blame?.inserted_on ?? null,
@@ -402,12 +404,12 @@ const BILL_SPOTLIGHT_SPECS = [
   {
     id: 'BL-0018',
     tag: 'Pe ordinea de zi: modifică vechiul Cod silvic',
-    note: 'Verificat pe PDF (forma_senat_se325.pdf, p. 1): modifică art. 68 alin. (2^1) din Legea nr. 46/2008 (vechiul Cod silvic), abrogată la 9 ianuarie 2025 de noul Cod silvic (Legea nr. 331/2024).',
+    note: 'Verificat pe PDF (forma_senat_se325.pdf, p. 1): modifică art. 68 alin. (2^1) din Legea nr. 46/2008 (vechiul Cod silvic), abrogată la 12 ianuarie 2025 de noul Cod silvic (Legea nr. 331/2024).',
   },
   {
     id: 'BL-0004',
     tag: 'Coliziune de numerotare în Codul fiscal',
-    note: 'Verificat pe PDF (forma_senat_se109.pdf, p. 1): introduce alin. (4^3)–(4^5) după alin. (4^2) la art. 68 din Codul fiscal, dar alin. (4^3) există deja (contribuții CEID, Legea nr. 202/2026).',
+    note: 'Verificat pe PDF (forma_senat_se109.pdf, p. 1): introduce alin. (4^3)–(4^5) după alin. (4^2) la art. 68 din Codul fiscal, dar între timp numărul (4^3) a fost folosit de Legea nr. 202/2026, care se aplică de la 1 ianuarie 2027.',
   },
   {
     id: 'BL-0061',
@@ -417,12 +419,12 @@ const BILL_SPOTLIGHT_SPECS = [
   {
     id: 'BL-0015',
     tag: 'Modifică o literă abrogată din Codul fiscal',
-    note: 'Verificat pe PDF (forma_initiatorului_pl295.pdf, p. 1): înregistrat în martie 2026, modifică art. 456 alin. (2) lit. i) din Codul fiscal, abrogată deja la 30 ianuarie 2026 prin OG nr. 6/2026.',
+    note: 'Verificat pe PDF (forma_initiatorului_pl295.pdf, p. 1): depus în decembrie 2025, modifică art. 456 alin. (2) lit. i) din Codul fiscal, abrogată între timp, la 30 ianuarie 2026, prin OG nr. 6/2026.',
   },
   {
     id: 'BL-0009',
     tag: 'Citează o lege abrogată în 2024',
-    note: 'Verificat pe PDF (forma_initiatorului_pl222.pdf, p. 1): introduce în Codul de procedură fiscală o definiție care trimite la Legea nr. 455/2001 privind semnătura electronică, abrogată în iulie 2024 prin Legea nr. 214/2024.',
+    note: 'Verificat pe PDF (forma_initiatorului_pl222.pdf, p. 1): introduce în Codul de procedură fiscală o definiție care trimite la Legea nr. 455/2001 privind semnătura electronică, abrogată în octombrie 2024 prin Legea nr. 214/2024.',
   },
   {
     id: 'BL-0060',
@@ -451,7 +453,7 @@ const featuredBills = BILL_SPOTLIGHT_SPECS.flatMap((spec) => {
     bill_title: b.bill.title,
     chamber: b.bill.chamber,
     stage: b.bill.stage,
-    registered: b.bill.registered,
+    registered: filedOn(b.bill, { items: filings }),
     bill_unit: b.bill.unit_id,
     target_slug: b.target.slug,
     target_cite: b.target.cite,
@@ -459,7 +461,7 @@ const featuredBills = BILL_SPOTLIGHT_SPECS.flatMap((spec) => {
     quote: b.quote.slice(0, 300),
     existing: b.target.existing_text ? b.target.existing_text.slice(0, 220) : null,
     broken_by: b.blame?.broken_by_cite ?? null,
-    broken_on: b.blame?.effective_broken_on ?? b.blame?.broken_on ?? null,
+    broken_on: b.blame?.broken_on ?? null,
   }];
 });
 
@@ -486,7 +488,7 @@ const toVerifiedBrokenRow = (f, verificationSource, verificationNote) => {
   };
   if (f.target.unit_id) row.tu = f.target.unit_id;
   if (f.blame?.broken_by_cite) row.bb = f.blame.broken_by_cite;
-  if (f.blame?.effective_broken_on ?? f.blame?.broken_on) row.bo = f.blame.effective_broken_on ?? f.blame.broken_on;
+  if (f.blame?.broken_on) row.bo = f.blame.broken_on;
   if (f.blame?.inserted_after_break) {
     row.ab = 1;
     if (f.blame.inserted_after_break_kind) row.ak = f.blame.inserted_after_break_kind;
@@ -518,6 +520,9 @@ for (const spec of FEATURED_BROKEN_SPECS) {
   verifiedBrokenMap.set(spec.natural_key, { ...toVerifiedBrokenRow(f, 'verificat_vitrina', spec.note), id: spec.id });
 }
 
+// Vitrina poartă aceleași numere ca lista: pagina caută rândul după id.
+for (const f of featuredBroken) f.id = verifiedBrokenMap.get(findingKeyOf(f))?.id ?? f.id;
+
 const kindRank = { cod: 0, lege: 1, oug: 2, og: 3, hg: 4 };
 const verifiedBrokenRows = [...verifiedBrokenMap.values()].sort((a, b) => {
   if (a.cl !== b.cl) return a.cl === 'b' ? -1 : 1;
@@ -528,11 +533,21 @@ const verifiedBrokenRows = [...verifiedBrokenMap.values()].sort((a, b) => {
   return a.sc.localeCompare(b.sc, 'ro');
 });
 
-// Ziua în care legea s-a schimbat, dacă e după depunerea proiectului (prevederea abrogată, sau numărul ocupat de o lege
-// nouă): proiectul se potrivea cu legea când a fost scris, deci e „depășit”, nu greșit.
-const overtakenOn = (b) => {
-  const changed = b.target.taken_on ?? b.blame?.effective_broken_on ?? b.blame?.broken_on ?? null;
-  return b.bill.registered && changed && changed > b.bill.registered ? changed : null;
+// Proiectul se potrivea cu legea când a fost depus, dacă legea s-a schimbat după aceea (prevederea abrogată, sau numărul
+// ocupat de o lege nouă): e „depășit”, nu greșit. `dp` = ziua din care se aplică schimbarea. Când schimbarea nu se aplică
+// încă sau nu știm ziua, dar actul care o face a apărut după depunere, `dp` e ziua apariției (pa) și `da` ziua aplicării.
+const undated = [];
+const overtaken = (b, filed) => {
+  const t = b.target.taken;
+  const on = t ? t.on : (b.blame?.broken_on ?? null);
+  const published = t ? t.published_on : (b.blame?.published_on ?? null);
+  if (filed && on && on <= summary.data_date) return on > filed ? { dp: on } : {};
+  if (filed && published && published > filed) return { dp: published, pa: 1, ...(on ? { da: on } : {}) };
+  // Greșit de la început: legea nouă apăruse deja, forma legii de la depunere arăta deja ca azi sau prevederea n-a existat.
+  const inForm = t ? t.in_form : b.blame?.vanished_in_form;
+  if (filed && ((on && published) || t?.always || (inForm && inForm <= filed) || (!t && !b.blame?.broken_by_cite))) return {};
+  undated.push(`${b.bill.bill_id} → ${b.target.slug} ${b.target.unit_id ?? ''}${filed ? '' : ' (depunerea)'}`);
+  return {};
 };
 
 // 4b. Proiecte parlamentare: STRICT cele TP verificate pe PDF care apar și azi în semnalări (aceeași cheie naturală);
@@ -544,6 +559,7 @@ const verifiedBillRows = [...billAuditById.values()]
       dropped.push(`proiect ${v.id} (${v.bill_slug} → ${v.target_slug} ${v.target_unit_id ?? ""})`);
       return [];
     }
+    const filed = filedOn(b.bill, { items: filings });
     return [{
       id: v.id,
       ch: b.check,
@@ -556,7 +572,7 @@ const verifiedBillRows = [...billAuditById.values()]
       bt: b.bill.title,
       cm: b.bill.chamber,
       st: b.bill.stage,
-      rg: b.bill.registered ?? '',
+      rg: filed ?? '',
       bu: b.bill.unit_id,
       ts: b.target.slug,
       tc: b.target.cite,
@@ -564,8 +580,8 @@ const verifiedBillRows = [...billAuditById.values()]
       q: snippetOnUnit(b.quote, b.target.unit_id),
       ex: cutAtWord(b.target.existing_text ?? b.target.unit_text ?? ''),
       bb: b.blame?.broken_by_cite ?? '',
-      bo: b.blame?.effective_broken_on ?? b.blame?.broken_on ?? '',
-      ...(overtakenOn(b) ? { dp: overtakenOn(b) } : {}),
+      bo: b.blame?.broken_on ?? '',
+      ...overtaken(b, filed),
       ...(BILL_HEADLINE.has(v.id) ? { hl: BILL_HEADLINE.get(v.id) } : {}),
       ...(BILL_WRONG_LAW.has(v.id) ? { wl: 1 } : {}),
       ...wrongNumberQuote(v.id, b.bill.slug, b.quote),
@@ -824,6 +840,8 @@ fs.mkdirSync(path.dirname(TARGET_PATH), { recursive: true });
 // Numerele proiectelor vin din cdep.ro când „PL-x”, când „Pl-x”; pe pagină le scriem la fel peste tot.
 const sameBillIds = (k, v) => (typeof v === 'string' && /bill_id$|^bid?$/.test(k) ? v.replace(/^PL-x\b/, 'Pl-x') : v);
 fs.writeFileSync(TARGET_PATH, JSON.stringify(payload, sameBillIds) + '\n', 'utf8');
+for (const r of verifiedBrokenRows) if (r.bb && !r.bo) undated.push(`${r.sc} → ${r.ts} ${r.tu ?? ''}`);
+if (undated.length) console.log(`[build-site-data] Fără o zi sigură a schimbării (de citit în lege și de trecut în audits/date-legi.json): ${undated.join('; ')}`);
 if (dropped.length) console.log(`[build-site-data] Nepublicate (nu mai apar azi cu aceeași cheie): ${dropped.join("; ")}`);
 const kb = (fs.statSync(TARGET_PATH).size / 1024).toFixed(1);
 console.log(

@@ -177,7 +177,7 @@ describe('proiecte reale, pe arhiva din teste', () => {
 
   it('un număr ocupat după depunere are ziua ei (PL-x 420/2025, lit. q)', () => {
     const f = lint.find((x) => x.bill.slug === 'plx-420-2025' && x.target.unit_id === 'art-88/lit-q');
-    assert.equal(f?.target.taken_on, '2026-01-15');
+    assert.equal(f?.target.taken.on, '2026-01-15');
     assert.equal(f.bill.registered, '2025-10-22');
   });
 });

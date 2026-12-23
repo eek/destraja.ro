@@ -33,8 +33,8 @@
   "consensus": {
     "riskScore": 4.3,
     "riskLevel": "yellow",
-    "plainTitle": "Firmele care lucrează pentru stat ar plăti TVA abia când își încasează facturile",
-    "summaryTlDr": "Firmele cu contracte publice n-ar mai avansa TVA pentru facturi pe care statul nu le-a plătit încă, o idee corectă. Textul lasă însă neatinsă regula care exclude din sistem firmele peste plafon, adică tocmai pe cele pe care vrea să le ajute.",
+    "plainTitle": "Firmele care lucrează pentru stat ar putea plăti TVA abia când își încasează facturile",
+    "summaryTlDr": "Firmele cu contracte publice ar putea alege să nu mai avanseze TVA pentru facturi pe care statul nu le-a plătit încă, o idee corectă. Textul lasă însă neatinsă regula care exclude din sistem firmele peste plafon, adică tocmai pe cele pe care vrea să le ajute.",
     "initiatorClaim": "Inițiatorii spun că firmele nu trebuie să vireze TVA către stat înainte ca statul, prin autoritățile sau entitățile contractante, să le achite factura. Ei susțin că măsura amână doar încasarea taxei, fără scutiri sau reduceri.",
     "realityCheck": "Firmele care aleg regimul ar datora TVA la încasare pentru contractele publice, indiferent de cifra de afaceri. Proiectul nu modifică însă art. 282 alin. (4) lit. c), care declară neeligibile firmele ce au depășit plafonul în anul precedent, așa că o firmă care se bazează pe noua regulă riscă o dispută cu ANAF. Nu spune nici dacă firma își mai poate deduce imediat TVA de la propriii furnizori, iar o amânare a deducerii ar reduce din câștigul de lichiditate.",
     "affectedGroups": [
@@ -174,5 +174,62 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:15:33.545Z",
+    "checkedAt": "2026-12-23T19:35:09.122Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Firmele care lucrează pentru stat ar plăti TVA abia când își încasează facturile",
+        "proofs": [
+          {
+            "wrong": "ar plăti",
+            "why": "Regimul nu se aplică automat tuturor firmelor cu contracte publice, ci doar celor care optează pentru el.",
+            "quote": "Persoanele impozabile prevăzute la alin. (3) lit. c) aplică sistemul TVA la încasare pentru operațiunile prevăzute la alin. (32) pe baza opțiunii exercitate",
+            "article": "art. I pct. 2, art. 282 alin. (3⁴) propus"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Firmele cu contracte publice n-ar mai avansa TVA pentru facturi pe care statul nu le-a plătit încă, o idee corectă. Textul lasă însă neatinsă regula care exclude din sistem firmele peste plafon, adică tocmai pe cele pe care vrea să le ajute.",
+        "proofs": [
+          {
+            "wrong": "n-ar mai avansa",
+            "why": "Amânarea TVA nu e automată pentru toate firmele cu contracte publice, ci doar pentru cele care optează pentru acest regim.",
+            "quote": "Persoanele impozabile prevăzute la alin. (3) lit. c) aplică sistemul TVA la încasare pentru operațiunile prevăzute la alin. (32) pe baza opțiunii exercitate",
+            "article": "art. I pct. 2, art. 282 alin. (3⁴) propus"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Dacă lipsa plafonului încalcă directiva europeană de TVA",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Eliminarea plafonului într-un regim mixt încalcă art. 167a din Directiva TVA, care permite cel mult 2 milioane euro.",
+            "said": "eliminarea totală a plafonului într-un regim hibrid încalcă art. 167a"
+          },
+          {
+            "model": "claude",
+            "says": "Limita de 2 milioane euro contează doar dacă firmei i se amână și deducerea TVA pe propriile achiziții.",
+            "said": "Dacă se amână și deducerea TVA de la furnizorii firmei, art. 167a cere un regim opțional, cu un plafon de cel mult 2.000.000 euro"
+          },
+          {
+            "model": "codex",
+            "says": "Directiva permite TVA la încasare pentru anumite operațiuni, iar lipsa plafonului nu dovedește singură o încălcare.",
+            "said": "permite stabilirea exigibilității cel târziu la încasare pentru anumite operațiuni sau categorii de persoane impozabile; lipsa plafonului nu dovedește, singură, incompatibilitatea"
+          }
+        ],
+        "text": "Proiectul mută doar momentul în care TVA devine datorată pentru aceste contracte și nu spune nimic despre deducerea TVA la achiziții, de care depinde limita europeană. Textul nu lămurește cine are dreptate.",
+        "article": "art. I pct. 2, art. 282 alin. (3²) propus",
+        "quote": "exigibilitatea taxei intervine la data încasării totale sau parțiale a contravalorii livrării de bunuri, a prestării de servicii"
+      }
+    ]
+  }
 }

@@ -34,7 +34,7 @@
     "riskScore": 3,
     "riskLevel": "green",
     "plainTitle": "Copiii persecutaților politic și ai revoluționarilor ar primi din nou bani în 2027",
-    "summaryTlDr": "Copiii persecutaților politic sau etnic și ai celor recunoscuți prin Legea nr. 341/2004 ar primi din nou indemnizațiile tăiate pentru 2027, la nivelul din decembrie 2026. Textul nu spune însă dacă primesc și banii pe lunile pierdute până la intrarea legii în vigoare.",
+    "summaryTlDr": "Copiii persecutaților politic sau etnic și ai celor recunoscuți prin Legea nr. 341/2004 ar primi din nou indemnizațiile tăiate pentru 2027, la nivelul din decembrie 2026, în afară de unii copii ai persecutaților etnic, ale căror drepturi rămân amânate până la 1 ianuarie 2028. Textul nu spune însă dacă primesc și banii pe lunile pierdute până la intrarea legii în vigoare.",
     "initiatorClaim": "Inițiatorii vor să înlăture neacordarea în 2027 a drepturilor bănești primite în calitate de copil. Ei susțin că acestea repară prejudicii proprii ale urmașilor și că mulți beneficiari sunt vârstnici, bolnavi și cu venituri mici.",
     "realityCheck": "Legea elimină interdicția de plată din art. 46 alin. (2), iar drepturile revin sub regula generală din alin. (1): se plătesc în 2027 la nivelul din decembrie 2026, fără majorare. Copiii eroilor-martiri nu pierd nimic prin abrogarea alin. (4), pentru că indemnizațiile din Legea nr. 341/2004 sunt acoperite de alin. (1) lit. g). Rămân însă două goluri: lunile din 2027 trecute până la intrarea în vigoare și copiii vizați de alin. (3), ale căror drepturi sunt amânate până la 1 ianuarie 2028.",
     "affectedGroups": [
@@ -169,5 +169,26 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:15:55.029Z",
+    "checkedAt": "2026-12-23T19:33:26.690Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Copiii persecutaților politic sau etnic și ai celor recunoscuți prin Legea nr. 341/2004 ar primi din nou indemnizațiile tăiate pentru 2027, la nivelul din decembrie 2026. Textul nu spune însă dacă primesc și banii pe lunile pierdute până la intrarea legii în vigoare.",
+        "proofs": [
+          {
+            "wrong": "ar primi din nou indemnizațiile tăiate pentru 2027, la nivelul din decembrie 2026.",
+            "why": "Nu toți copiii persecutaților etnic primesc bani în 2027: alin. (3), pe care proiectul nu-l abrogă, le amână unora drepturile până la 1 ianuarie 2028.",
+            "quote": "precum și pentru copiii prevăzuți la art. 3^1 alin. (1) din aceeași ordonanță se acordă începând cu data de 1 ianuarie 2028",
+            "article": "art. 46 alin. (3) din OUG nr. 54/2026"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
+  }
 }

@@ -1,0 +1,87 @@
+{
+  "slug": "b778-2026",
+  "billId": "B778/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:51:16.954Z",
+  "basis": {
+    "text": "SF-63384545",
+    "baseline": "9a56566df9a2cefd",
+    "analysis": 3,
+    "prompt": 2
+  },
+  "riskScore": 3,
+  "input": {
+    "textChars": 874,
+    "memoChars": 7560,
+    "baseline": {
+      "file": "data/baseline/b778-2026.json",
+      "key": "9a56566df9a2cefd",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură reparatorie utilă, dar incompletă și vulnerabilă fără norme tranzitorii și sursă de finanțare.",
+  "good": [
+    {
+      "text": "Copiii persecutaților politic, etnic (aflați deja în plată) și ai revoluționarilor își recapătă în 2027 indemnizațiile tăiate de OUG nr. 54/2026, la nivelul din decembrie 2026.",
+      "article": "art. unic",
+      "quote": "publicată în Monitorul Oficial al României, Partea I, nr. 1038 din 20 decembrie 2026, cu modificările și completările ulterioare, alineatele (2) și (4) se abrogă.",
+      "lawQuote": "în anul 2027 nu se mai acordă drepturile bănești primite în calitatea de copil potrivit Legii nr. 341/2004, cu modificările și completările ulterioare, Decretului-lege nr. 118/1990",
+      "weight": 3
+    },
+    {
+      "text": "Abrogarea alin. (4) elimină o excepție devenită inutilă odată cu dispariția interdicției de la alin. (2), iar copiii eroilor-martiri își păstrează indemnizațiile în 2027 prin alin. (1) lit. g).",
+      "article": "art. unic",
+      "quote": "publicată în Monitorul Oficial al României, Partea I, nr. 1038 din 20 decembrie 2026, cu modificările și completările ulterioare, alineatele (2) și (4) se abrogă.",
+      "lawQuote": "Prevederile alin. (2) nu se aplică indemnizațiilor de care beneficiază copiii eroilor martiri prevăzute de Legea nr. 341/2004, cu modificările și completările ulterioare, care în anul 2027 se mențin în plată la nivelul acordat/cuvenit pentru luna decembrie 2026.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Copiii persecutaților politic, etnic și ai revoluționarilor riscă să piardă definitiv indemnizațiile pe lunile din 2027 de până la intrarea în vigoare, lipsind norme tranzitorii pentru reluarea și achitarea lor.",
+      "article": "art. unic",
+      "quote": "publicată în Monitorul Oficial al României, Partea I, nr. 1038 din 20 decembrie 2026, cu modificările și completările ulterioare, alineatele (2) și (4) se abrogă.",
+      "lawQuote": "în anul 2027 nu se mai acordă drepturile bănești primite în calitatea de copil potrivit Legii nr. 341/2004, cu modificările și completările ulterioare, Decretului-lege nr. 118/1990",
+      "weight": 2
+    },
+    {
+      "text": "Copiii persecutaților etnic prevăzuți la art. 46 alin. (3) rămân fără indemnizații tot anul 2027, amânați deja până la 1 ianuarie 2028; proiectul lasă alineatul neatins, deși reia plățile pentru ceilalți copii.",
+      "article": "art. unic",
+      "quote": "pentru abrogarea art. 46 alin. (2) și (4) din Ordonanța de urgență a Guvernului nr. 54/2026",
+      "lawQuote": "din Ordonanța Guvernului nr. 105/1999, republicată, cu modificările și completările ulterioare, precum și pentru copiii prevăzuți la art. 3^1 alin. (1) din aceeași ordonanță se acordă începând cu data de 1 ianuarie 2028.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul redeschide cheltuieli din bugetul pe 2027 fără fișă financiară și fără a indica sursa de finanțare, ceea ce încalcă art. 138 alin. (5) din Constituție și riscă invalidarea legii la Curtea Constituțională.",
+      "article": "art. unic",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Intervenția printr-un proiect separat asupra OUG nr. 54/2026, în loc de amendarea legii de aprobare a ordonanței, creează risc de paralelism legislativ și de conflicte între texte adoptate în ritmuri diferite.",
+      "article": "art. unic",
+      "quote": "pentru abrogarea art. 46 alin. (2) și (4) din Ordonanța de urgență a Guvernului nr. 54/2026 privind unele măsuri fiscal-bugetare",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Proiectul ar trebui integrat în legea de aprobare a OUG nr. 54/2026, completat cu fișa financiară și sursa de finanțare și cu o normă tranzitorie privind reluarea plăților din 2027.",
+    "removes": [
+      0,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

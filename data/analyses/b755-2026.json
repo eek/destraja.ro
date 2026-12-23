@@ -169,5 +169,32 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:05:30.772Z",
+    "checkedAt": "2026-12-23T19:28:10.206Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Sunt scutiți tutorii cu soț dispărut sau închis?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Tutorii și cei cu copii în plasament pierd scutirea dacă soțul e dispărut sau încarcerat, fiindcă lit. e) trimite doar la lit. a).",
+            "said": "Tutorii și persoanele cărora li s-au încredințat ori dat în plasament copii pierd scutirea dacă soțul lor este declarat dispărut sau încarcerat"
+          },
+          {
+            "model": "claude",
+            "says": "Lit. e) nu adaugă nimic, iar un tutore căsătorit e scutit de declarație dacă i se aplică lit. b) sau c).",
+            "said": "Un tutore căsătorit poate crede greșit că e scutit, deși rămâne obligat să aducă declarația dacă soțul este și el reprezentant legal salariat și nu se aplică lit. b) sau c)."
+          }
+        ],
+        "text": "Lit. b) și c) privesc orice părinte sau reprezentant legal care face cererea, deci și tutorii cu soț dispărut ori în detenție. Are dreptate Claude.",
+        "article": "art. unic, art. 118¹ alin. (2) propus",
+        "quote": "Declarația nu este necesară dacă părintele sau reprezentantul legal care formulează cererea se află în una dintre următoarele situații:"
+      }
+    ]
+  }
 }

@@ -189,5 +189,55 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:19:55.121Z",
+    "checkedAt": "2026-12-23T19:37:15.805Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Ce se întâmplă cu contractele când firma pierde licența",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Firmele de pază și alarme își pot pierde brusc licența și contractele când SRI retrage avizul, fără garanții procedurale.",
+            "said": "își pot pierde brusc licența și contractele dacă Serviciul Român de Informații le retrage avizul prealabil"
+          },
+          {
+            "model": "claude",
+            "says": "Anularea licenței poate fi atacată în instanță, iar contractele nu trebuie reziliate până la hotărârea definitivă.",
+            "said": "Anularea poate fi atacată în justiție, iar până la hotărârea definitivă contractele nu trebuie reziliate."
+          },
+          {
+            "model": "codex",
+            "says": "Legea păstrează dreptul de a contesta anularea în instanță și protecția contractelor până la hotărârea definitivă.",
+            "said": "art. 60 alin. (6) păstrează contestarea anulării licenței și protecția împotriva rezilierii contractelor înaintea hotărârii definitive"
+          }
+        ],
+        "text": "Anularea licenței, și după retragerea avizului SRI, se dispune prin act motivat și poate fi atacată în instanță; până la hotărârea definitivă contractele nu se reziliază. Au dreptate Claude și ChatGPT.",
+        "article": "art. 60 alin. (6) din Legea nr. 333/2003",
+        "quote": "Măsura anulării licenței de funcționare poate fi atacată în justiție, potrivit legii, de către societatea sancționată, iar până la rămânerea definitivă a hotărârii judecătorești nu se aplică prevederile alin. (5), referitoare la rezilierea contractelor cu beneficiarii."
+      },
+      {
+        "topic": "Perimetrele de securitate sunt noi sau deja în vigoare",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Perimetrele de securitate din jurul clădirilor păzite de jandarmi sunt introduse de această lege.",
+            "said": "legea introduce „perimetre de securitate” stabilite discreționar de jandarmi pe spațiul public adiacent obiectivelor"
+          },
+          {
+            "model": "codex",
+            "says": "Perimetrele, licențele nedeterminate și restricțiile evaluatorilor vin deja din ordonanța în vigoare, nu apar la promulgare.",
+            "said": "Licențele nedeterminate, eliminarea unor avize, restricțiile profesionale ale evaluatorilor și perimetrele de securitate provin deja din OUG nr. 37/2026, nu apar pentru prima dată la promulgare."
+          }
+        ],
+        "text": "Perimetrele (art. 6²) au fost introduse de OUG nr. 37/2026, publicată în Monitorul Oficial pe 6 mai 2026 și în vigoare de atunci; legea doar aprobă ordonanța. Are dreptate ChatGPT.",
+        "article": "art. I pct. 4 din OUG nr. 37/2026",
+        "quote": "După articolul 6, se introduc două noi articole, art. 6¹ și 6², cu următorul cuprins"
+      }
+    ]
+  }
 }

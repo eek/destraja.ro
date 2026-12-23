@@ -1,0 +1,89 @@
+{
+  "slug": "oug-56-2026",
+  "billId": "OUG nr. 56/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:58:55.368Z",
+  "basis": {
+    "text": "SF-32827FFD",
+    "baseline": "90d4fb6165e8b6e9",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 19955,
+    "memoChars": 23103,
+    "baseline": {
+      "file": "data/baseline/oug-56-2026.json",
+      "key": "90d4fb6165e8b6e9",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "O ordonanță utilă pentru fermieri și promovarea produselor agricole, dar cu câteva goluri de redactare în regulile de aplicare.",
+  "good": [
+    {
+      "text": "Fermierii cu actele complete pot primi mai repede subvenția europeană la nivelul cuantumului minim, fără să mai aștepte finalizarea verificărilor pentru toți ceilalți solicitanți ai intervenției.",
+      "article": "art. unic (art. 10 alin. (1))",
+      "quote": "precum și intervențiile pentru care se aprobă plata sprijinului la nivelul cuantumului minim prevăzut în PS 2023-2027, până la finalizarea administrării tuturor cererilor de plată aferente intervențiilor.",
+      "weight": 3
+    },
+    {
+      "text": "Organizațiile cu programe europene de promovare agricolă pot cere un avans de până la 30% din contribuția UE, față de 20% anterior, cu aceeași garanție bancară sau depozit, în linie cu regulamentul UE.",
+      "article": "art. unic (art. 10 alin. (4))",
+      "quote": "beneficiarul poate depune la APIA o cerere de plată în avans în cuantum de cel mult 30% din contribuția financiară maximă a Uniunii însoțită de garanția constituită sub formă de scrisoare de garanție bancară și/sau depozit în numerar.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Fermierii depind de decizia discreționară a ministrului agriculturii pentru plata anticipată la cuantum minim: textul nu fixează criterii de alegere a intervențiilor și nici un termen-limită pentru emiterea ordinului anual.",
+      "article": "art. unic (art. 10 alin. (1))",
+      "quote": "MADR stabilește, anual, prin ordin al ministrului agriculturii și dezvoltării rurale, condițiile de acordare de către APIA a plății unui avans pentru plățile directe finanțate din FEGA, precum și intervențiile pentru care se aprobă plata sprijinului",
+      "weight": 2
+    },
+    {
+      "text": "Fermierii care încasează plata minimă nu au în textul legii regula expresă privind plata ulterioară a diferenței până la cuantumul final și nici condiția finalizării verificărilor; acestea apar doar în preambul.",
+      "article": "preambul și art. unic (art. 10 alin. (1))",
+      "quote": "fermierii care au primit o plată la nivelul cuantumului minim vor primi diferența dintre cuantumul final și cel deja plătit",
+      "weight": 2
+    },
+    {
+      "text": "Organizațiile cu contracte de promovare semnate anterior nu au reguli clare de aplicare în timp: preambulul afirmă că acestea sunt necesare, dar articolul unic nu conține nicio dispoziție tranzitorie.",
+      "article": "preambul și art. unic (art. 10 alin. (4))",
+      "quote": "modificarea cuantumului avansului impune stabilirea unor reguli clare privind aplicarea în timp a noilor dispoziții, astfel încât să fie respectate condițiile contractuale stabilite anterior intrării în vigoare a noilor reglementări",
+      "weight": 2
+    },
+    {
+      "text": "Urgența constituțională e parțial creată chiar de întârzierea Guvernului: regulamentul UE privind avansul de 30% a fost adoptat în iulie 2026, iar plățile directe non-avans încep anual pe 1 decembrie, dar OUG a venit pe 18 decembrie.",
+      "article": "preambul",
+      "quote": "Regulamentul de punere în aplicare (UE) 2015/1.831 a fost modificat, prin adoptarea Regulamentului de punere în aplicare (UE) 2026/1.700 al Comisiei din 14 iulie 2026",
+      "weight": 1
+    },
+    {
+      "text": "Scăpări mărunte de redactare: preambulul citează greșit „Legii nr. 1/2024” în loc de Legea nr. 1/2004 (de înființare a APIA), iar art. 10 alin. (4) trimite la regulamentul UE din 2015 fără formula „cu modificările ulterioare”.",
+      "article": "preambul și art. unic (art. 10 alin. (4))",
+      "quote": "pentru care Agenția de Plăți și Intervenție pentru Agricultură este instituția abilitată, potrivit Legii nr. 1/2024, cu modificările și completările ulterioare.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "La aprobare, Parlamentul poate completa art. 10 alin. (1) cu criterii, termen pentru ordin și regula de plată a diferenței și poate adăuga o normă tranzitorie pentru contractele anterioare de promovare.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

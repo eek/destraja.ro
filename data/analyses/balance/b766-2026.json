@@ -1,0 +1,92 @@
+{
+  "slug": "b766-2026",
+  "billId": "B766/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:45:29.412Z",
+  "basis": {
+    "text": "SF-E4B34CFB",
+    "baseline": "1c74db1ea5041b6c",
+    "analysis": 4.3,
+    "prompt": 2
+  },
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 1545,
+    "memoChars": 3478,
+    "baseline": {
+      "file": "data/baseline/b766-2026.json",
+      "key": "1c74db1ea5041b6c",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop legitim de siguranță rutieră, dar aplicat printr-o interdicție prea rigidă și incoerentă care izolează locuitorii de la sat cu cvadricicluri L6e.",
+  "good": [
+    {
+      "text": "Scoate vehiculele foarte lente (cel mult 25 km/h), conduse fără permis, de pe drumurile naționale și județene de mare viteză din afara localităților, reducând depășirile periculoase și riscul de accidente grave.",
+      "article": "art. I pct. 1",
+      "quote": "Se interzice circulația pe categoriile de drumuri de interes național și județean situate în afara localităților a cvadriciclurilor ușoare din categoria L6e",
+      "weight": 2
+    },
+    {
+      "text": "Sancționează încălcarea noii reguli doar cu amendă din clasa a III-a, fără măsuri excesive precum confiscarea vehiculului sau suspendarea automată a permisului de conducere.",
+      "article": "art. I pct. 2",
+      "quote": "conducerea pe drumurile publice a cvadriciclurilor ușoare cu nerespectarea interdicției prevăzute la art. 70 alin. (6).",
+      "lawQuote": "Constituie contravenții și se sancționează cu amenda prevăzută în clasa a III-a de sancțiuni următoarele fapte săvârșite de persoane fizice:",
+      "weight": 1
+    },
+    {
+      "text": "Oferă o perioadă de tranziție de aproximativ trei luni înainte de aplicare, astfel încât proprietarii să afle din timp de noua restricție și să își caute alternative de deplasare.",
+      "article": "art. II",
+      "quote": "Prezenta lege intră în vigoare în termen de 90 de zile de la publicarea în Monitorul Oficial, Partea I.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Locuitorii de la sat, vârstnicii și persoanele cu mobilitate redusă care au cumpărat legal cvadricicluri L6e de 25 km/h pierd după 90 de zile dreptul de a merge cu ele între sate pe DN și DJ și riscă amendă din clasa a III-a.",
+      "article": "art. I pct. 1 și 2, art. II",
+      "quote": "Se interzice circulația pe categoriile de drumuri de interes național și județean situate în afara localităților a cvadriciclurilor ușoare din categoria L6e",
+      "lawQuote": "Constituie contravenții și se sancționează cu amenda prevăzută în clasa a III-a de sancțiuni următoarele fapte săvârșite de persoane fizice:",
+      "weight": 3
+    },
+    {
+      "text": "Interdicția este absolută, fără nicio excepție pentru traversarea unui drum național sau județean, pentru riveranii din afara localității, persoanele cu dizabilități sau drumurile județene cu trafic redus și fără rută ocolitoare.",
+      "article": "art. I pct. 1",
+      "quote": "Se interzice circulația pe categoriile de drumuri de interes național și județean situate în afara localităților a cvadriciclurilor ușoare din categoria L6e",
+      "weight": 2
+    },
+    {
+      "text": "Restricția este incoerentă tehnic: blochează doar cvadriciclurile L6e de cel mult 25 km/h, dar lasă pe aceleași drumuri extraurbane tricicluri de 25 km/h (fără permis), cvadricicluri mai rapide, biciclete și trotinete electrice.",
+      "article": "art. I pct. 1",
+      "quote": "pentru vehiculele cu două sau trei roți și pentru cvadricicluri, a căror viteză maximă constructivă nu depășește 25 km/h.",
+      "lawQuote": "conducerea unei biciclete sau a unei trotinete electrice pe autostradă",
+      "weight": 2
+    },
+    {
+      "text": "Formula «intră în vigoare în termen de 90 de zile» este neclară și nu stabilește exact ziua de la care se aplică interdicția și amenda, fiind necesară formularea precisă «la 90 de zile de la publicare».",
+      "article": "art. II",
+      "quote": "Prezenta lege intră în vigoare în termen de 90 de zile de la publicarea în Monitorul Oficial, Partea I.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Restrângerea interdicției de la art. I pct. 1 la drumurile cu trafic intens, cu excepții pentru traversare, riverani, persoane cu dizabilități și drumuri județene fără alternativă, plus includerea coerentă a triciclurilor de 25 km/h.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2.5
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

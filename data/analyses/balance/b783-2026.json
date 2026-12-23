@@ -1,0 +1,96 @@
+{
+  "slug": "b783-2026",
+  "billId": "B783/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:52:30.560Z",
+  "basis": {
+    "text": "SF-07C058CF",
+    "baseline": "e21a0a489b8d2770",
+    "analysis": 2.7,
+    "prompt": 2
+  },
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 1559,
+    "memoChars": 7269,
+    "baseline": {
+      "file": "data/baseline/b783-2026.json",
+      "key": "e21a0a489b8d2770",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O intenție bună pentru dreptul la apărare, dar redactată incomplet: nu garantează scutirea de plată anticipată, nu stabilește proceduri și nu are sursă de finanțare.",
+  "good": [
+    {
+      "text": "Inculpații, victimele, celelalte părți și avocații lor primesc dreptul expres de a obține copia electronică a dosarului penal, nu doar fotocopii pe hârtie, ceea ce ușurează apărarea în dosarele voluminoase.",
+      "article": "art. I pct. 1 (art. 94 alin. (2) CPP)",
+      "quote": "dreptul de a obține fotocopii pe suport hârtie, pe cheltuiala clientului, precum și dreptul de a obține o copie a dosarului în format electronic.",
+      "lawQuote": "dreptul de a nota date sau informații din dosar, precum și de a obține fotocopii pe cheltuiala clientului.",
+      "weight": 3
+    },
+    {
+      "text": "Costurile de stocare și eliberare a dosarului electronic devin cheltuieli judiciare, permițând statului să le avanseze din buget, spre deosebire de fotocopiile pe hârtie lăsate exclusiv pe cheltuiala clientului.",
+      "article": "art. I pct. 2 (art. 272 alin. (1) CPP)",
+      "quote": "stocarea și eliberarea dosarului în format electronic, administrarea și, după caz, valorificarea în cursul procesului penal a bunurilor indisponibilizate",
+      "lawQuote": "Cheltuielile judiciare prevăzute la alin. (1), avansate de stat, sunt cuprinse distinct, după caz, în bugetul de venituri și cheltuieli al Ministerului Justiției, al Ministerului Public, precum și al altor ministere de resort.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Părțile și inculpații fără bani pot primi în continuare refuzuri fără plată anticipată: legea lasă costul copiei electronice sub formula «avansate de stat sau plătite de părți», fără să oblige statul să plătească în avans.",
+      "article": "art. I pct. 1–2 (art. 94 alin. (2) și art. 272 alin. (1) CPP)",
+      "quote": "precum și orice alte cheltuieli ocazionate de desfășurarea procesului penal se acoperă din sumele avansate de stat sau plătite de părți.",
+      "lawQuote": "precum și orice alte cheltuieli ocazionate de desfășurarea procesului penal se acoperă din sumele avansate de stat sau plătite de părți.",
+      "weight": 2
+    },
+    {
+      "text": "Persoanele condamnate sau obligate la cheltuieli judiciare pot ajunge să plătească la final inclusiv costul stocării dosarului electronic, introdus acum fără niciun tarif sau plafon legal, ceea ce permite sume arbitrare.",
+      "article": "art. I pct. 2 (art. 272 alin. (1) CPP)",
+      "quote": "conservarea mijloacelor materiale de probă, stocarea și eliberarea dosarului în format electronic, administrarea și, după caz, valorificarea în cursul procesului penal a bunurilor indisponibilizate",
+      "lawQuote": "Cheltuielile necesare pentru efectuarea actelor de procedură, administrarea probelor, conservarea mijloacelor materiale de probă, administrarea și, după caz, valorificarea în cursul procesului penal a bunurilor indisponibilizate",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul pune cheltuieli noi cu scanarea, stocarea și eliberarea copiilor pe bugetele Justiției și Parchetului, dar nu conține fișă financiară și nu indică sursa de finanțare, riscând invalidarea la Curtea Constituțională.",
+      "article": "art. I pct. 2 (art. 272 alin. (1) CPP)",
+      "quote": null,
+      "lawQuote": "Cheltuielile judiciare prevăzute la alin. (1), avansate de stat, sunt cuprinse distinct, după caz, în bugetul de venituri și cheltuieli al Ministerului Justiției, al Ministerului Public, precum și al altor ministere de resort.",
+      "weight": 2
+    },
+    {
+      "text": "Legea nu stabilește în cât timp se dă copia electronică, dacă este integrală, în ce format, cine furnizează suportul de stocare, cum se procedează pentru dosarele pe hârtie sau de câte ori se actualizează, generând practici neunitare.",
+      "article": "art. I pct. 1 (art. 94 alin. (2) CPP)",
+      "quote": "precum și dreptul de a obține o copie a dosarului în format electronic.",
+      "weight": 2
+    },
+    {
+      "text": "Intrarea în vigoare în doar 30 de zile, fără măsuri tranzitorii sau etape de implementare, riscă blocaje administrative în parchetele și instanțele care nu au echipamente și personal pentru scanarea rapidă a dosarelor.",
+      "article": "art. II",
+      "quote": "Prezenta lege intră în vigoare în termen de 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Precizarea expresă că statul avansează costul eliberării copiei fără a factura stocarea internă, stabilirea regulilor de procedură (termen, format, suport), atașarea fișei financiare și un termen realist de intrare în vigoare.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.2
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 5,
+    "lawVerified": 5
+  }
+}

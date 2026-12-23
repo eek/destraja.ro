@@ -1,0 +1,74 @@
+{
+  "slug": "b746-2026",
+  "billId": "B746/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:40:50.707Z",
+  "basis": {
+    "text": "SF-36E5CC30",
+    "baseline": "1cdd3e0e56e22137",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 1630,
+    "memoChars": 1663,
+    "baseline": {
+      "file": "data/baseline/b746-2026.json",
+      "key": "1cdd3e0e56e22137",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O corecție tehnică utilă și limitată, stricată doar de citarea greșită a titlului legii modificate și de câteva erori de redactare.",
+  "good": [
+    {
+      "text": "Corectează trimiterea din art. 23 de la art. 3 la art. 2 din Legea nr. 61/1991, astfel încât suporterii, agenții și judecătorii pot identifica direct faptele care atrag interdicția de acces la competiții.",
+      "article": "art. unic (art. 23)",
+      "quote": "art. 2 pct. 2, 4, 23, 24 și 31 din Legea nr. 61/1991 pentru sancționarea faptelor de încălcare a unor norme de conviețuire socială, a ordinii și liniștii publice, republicată, cu modificările și completările ulterioare",
+      "lawQuote": "În cazul contravențiilor prevăzute la art. 3 pct. 2, 4, 23, 24 și 31 din Legea nr. 61/1991",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează limitele deja existente în lege — legătura faptei cu competiția și interdicția de 6 luni sau 1 an — fără a introduce pedepse noi, costuri bugetare sau aplicare retroactivă.",
+      "article": "art. unic (art. 23)",
+      "quote": "săvârșite de către suporteri înainte și după desfășurarea competiției sau jocului sportiv, în afara bazei sportive, care au legătură cu competiția ori jocul în cauză",
+      "lawQuote": "săvârșite de către suporteri înainte și după desfășurarea competiției sau jocului sportiv, în afara bazei sportive, care au legătură cu competiția ori jocul în cauză",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Titlul proiectului și articolul unic citează greșit numele Legii nr. 4/2008 („buna organizare și desfășurare” în loc de „prevenirea și combaterea violenței”), încălcând tehnica legislativă și creând risc de confuzie.",
+      "article": "titlu, art. unic",
+      "quote": "Articolul 23 din Legea nr. 4/2008 privind buna organizare și desfășurare a competițiilor și a jocurilor sportive, publicată în Monitorul Oficial al României",
+      "lawQuote": "LEGE nr. 4 din 9 ianuarie 2008 privind prevenirea și combaterea violenței cu ocazia competițiilor și a jocurilor sportive",
+      "weight": 2
+    },
+    {
+      "text": "Textul propus al art. 23 introduce două greșeli de scriere („sanctionea” în loc de „sancțiunea”, corect în legea actuală) și omite punctul final de la lit. b), necesitând îndreptare înainte de adoptare.",
+      "article": "art. unic (art. 23)",
+      "quote": "pe lângă sanctionea principală stabilită de actul normativ, agentul constatator aplică și sanctionea contravențională complementară de interzicere a accesului",
+      "lawQuote": "pe lângă sancțiunea principală stabilită de actul normativ, agentul constatator aplică și sancțiunea contravențională complementară de interzicere a accesului",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Înlocuirea titlului greșit al Legii nr. 4/2008 cu titlul oficial în vigoare și corectarea celor două greșeli „sanctionea” și a punctului lipsă de la lit. b) rezolvă toate problemele proiectului.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

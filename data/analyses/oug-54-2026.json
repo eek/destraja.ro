@@ -248,7 +248,7 @@
       ]
     },
     "initiatorClaim": "Guvernul spune că trebuie să reducă deficitul excesiv, să păstreze ratingul de țară și să evite un vid legislativ la 1 ianuarie 2027, când expiră plafonări de cheltuieli, taxe și niveluri de accize. Invocă și continuitatea serviciilor sociale, a învățământului și a finanțării companiilor de stat.",
-    "realityCheck": "Nota de plată ajunge la bugetari, la pensionarii cu peste 3.500 lei, la beneficiarii de indemnizații înghețate și la firmele ale căror taxe temporare sunt prelungite. Hotărârile judecătorești salariale devenite executorii în 2027 se plătesc 5%, 5%, 20%, 35% și 35%, iar executarea silită este suspendată. Există și măsuri de protecție: indemnizații de handicap majorate cu 4,5%, o sumă netaxată la salariul minim și continuarea finanțării serviciilor sociale.",
+    "realityCheck": "Nota de plată ajunge la bugetari, la pensionarii cu peste 3.500 lei, la beneficiarii de indemnizații înghețate și la firmele ale căror taxe temporare sunt prelungite. Hotărârile judecătorești salariale devenite executorii în 2027 se plătesc 5%, 5%, 20%, 35% și 35%, iar executarea silită este suspendată. Cine pleacă din instituțiile publice în 2027 nu primește bani pentru concediul neefectuat din acel an, iar titularii gărilor, autogărilor, aerogărilor, stațiilor de metrou și spațiilor de evenimente cu acces controlat dau gratuit, temporar, spații și utilități cerute de structurile de apărare și ordine publică. Există și măsuri de protecție: indemnizații de handicap majorate cu 4,5%, o sumă netaxată la salariul minim și continuarea finanțării serviciilor sociale.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
@@ -669,5 +669,34 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:24:28.099Z",
+    "checkedAt": "2026-12-23T19:39:53.531Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Nota de plată ajunge la bugetari, la pensionarii cu peste 3.500 lei, la beneficiarii de indemnizații înghețate și la firmele ale căror taxe temporare sunt prelungite. Hotărârile judecătorești salariale devenite executorii în 2027 se plătesc 5%, 5%, 20%, 35% și 35%, iar executarea silită este suspendată. Există și măsuri de protecție: indemnizații de handicap majorate cu 4,5%, o sumă netaxată la salariul minim și continuarea finanțării serviciilor sociale.",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Lipsea faptul că personalul care pleacă din instituțiile publice în 2027 pierde compensarea în bani a concediului neefectuat din acel an.",
+            "quote": "nu beneficiază la încetarea raporturilor de muncă sau de serviciu de compensarea în bani a concediilor neefectuate aferente anului 2027",
+            "article": "art. 36 alin. (9)",
+            "found": "codex"
+          },
+          {
+            "wrong": null,
+            "why": "Lipsea obligația titularilor gărilor, aerogărilor, stațiilor de metrou și spațiilor de evenimente de a da gratuit spații și utilități structurilor de apărare și ordine publică.",
+            "quote": "dau în folosință gratuită, temporar, structurilor/unităților din cadrul instituțiilor publice din sistemul național de apărare, ordine publică și securitate națională părți sau spații din aceste imobile și le pun la dispoziție, gratuit, utilitățile aferente acestora",
+            "article": "art. 65 alin. (1)",
+            "found": "codex"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
+  }
 }

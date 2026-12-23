@@ -1,0 +1,64 @@
+{
+  "slug": "b749-2026",
+  "billId": "B749/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:41:53.752Z",
+  "basis": {
+    "text": "SF-FF92735F",
+    "baseline": "4861568e8bfe0164",
+    "analysis": 1,
+    "prompt": 2
+  },
+  "riskScore": 1,
+  "input": {
+    "textChars": 3906,
+    "memoChars": 2881,
+    "baseline": {
+      "file": "data/baseline/b749-2026.json",
+      "key": "4861568e8bfe0164",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O actualizare tehnică utilă, fără riscuri reale, care are nevoie doar de corectarea a două greșeli de redactare.",
+  "good": [
+    {
+      "text": "Primarii și președinții de consilii județene au reguli clare din Codul administrativ despre cui îi pot delega prin dispoziție votul în asociațiile de utilități, reducând riscul anulării hotărârilor în instanță.",
+      "article": "art. unic pct. 2 (art. 10 alin. (8))",
+      "quote": "Reprezentarea unităților administrativ-teritoriale în adunarea generală a asociației se realizează potrivit art. 132 și 175 din Ordonanța de urgență a Guvernului nr. 57/2019, cu modificările și completările ulterioare.",
+      "weight": 2
+    },
+    {
+      "text": "Înlocuiește trimiterile din legea actuală la acte abrogate (precum Legea nr. 215/2001) cu regulile în vigoare din Codul administrativ pentru definiția, competențele și organele asociațiilor de utilități, fără costuri noi.",
+      "article": "art. unic pct. 1 și 2 (art. 2 lit. a), art. 10 alin. (2) și (3))",
+      "quote": "asociația de dezvoltare intercomunitară definită la art. 5 lit. i) din Ordonanța de urgență a Guvernului nr. 57/2019 privind Codul administrativ, cu modificările și completările ulterioare",
+      "lawQuote": "asociația de dezvoltare intercomunitară definită potrivit prevederilor Legii administrației publice locale nr. 215/2001, republicată, cu modificările și completările ulterioare",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Textul propus conține două greșeli de redactare — «competenților» în loc de «competențelor» și «structuri territoriale» în loc de «structuri teritoriale» — care trebuie corectate înainte de adoptare.",
+      "article": "art. unic pct. 2 (art. 10 alin. (2) și (3))",
+      "quote": "destinate exercitării și realizării în comun a competenților autorităților administrației publice locale referitoare la furnizarea/prestarea serviciilor de utilități publice",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corectarea celor două greșeli de redactare din art. 10 alin. (2) și (3) («competenților» în «competențelor» și «territoriale» în «teritoriale») înainte de adoptare.",
+    "removes": [
+      0
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 3,
+    "verified": 3,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

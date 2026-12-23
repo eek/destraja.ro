@@ -1,0 +1,93 @@
+{
+  "slug": "b755-2026",
+  "billId": "B755/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:43:23.298Z",
+  "basis": {
+    "text": "SF-A0A03AEB",
+    "baseline": "1d91f54b1e585dd1",
+    "analysis": 1.7,
+    "prompt": 2
+  },
+  "riskScore": 1.7,
+  "input": {
+    "textChars": 1660,
+    "memoChars": 1395,
+    "baseline": {
+      "file": "data/baseline/b755-2026.json",
+      "key": "1d91f54b1e585dd1",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O actualizare utilă și necesară a Codului muncii, cu câteva scăpări de redactare și excepții incomplete care pot fi ușor corectate.",
+  "good": [
+    {
+      "text": "Salariații și angajatorii nu mai trebuie să consulte Legea nr. 277/2010, abrogată din 2024; excepțiile de la declarația celuilalt părinte sunt scrise direct în Codul muncii, făcând regula mai clară și mai ușor de aplicat.",
+      "article": "art. unic (art. 118¹ alin. (2))",
+      "quote": "Declarația nu este necesară dacă părintele sau reprezentantul legal care formulează cererea se află în una dintre următoarele situații:",
+      "lawQuote": "În cazul în care părintele sau reprezentantul legal se află în una dintre situațiile prevăzute la art. 3 din Legea nr. 277/2010 privind alocația pentru susținerea familiei",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul corectează greșeala de redactare din forma în vigoare a Codului muncii, înlocuind expresia „reprezentați legali” cu forma corectă „reprezentanți legali”.",
+      "article": "art. unic (art. 118¹ alin. (2))",
+      "quote": "în situația în care ambii părinți sau reprezentanți legali sunt salariați, cererea prevăzută la alin. (1)",
+      "lawQuote": "În situația în care ambii părinți sau reprezentați legali sunt salariați, cererea prevăzută la alin. (1)",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Tutorii și persoanele care au copii în plasament nu sunt scutiți de declarația soțului dacă acesta este dispărut ori încarcerat, deoarece lit. e) trimite doar la lit. a), nu și la lit. b)-c), spre deosebire de părinți.",
+      "article": "art. unic (art. 118¹ alin. (2) lit. e))",
+      "quote": "e) a fost numit tutore sau i s-au încredințat ori i s-au dat în plasament unul sau mai mulți copii și se află în una dintre situațiile prevăzute la lit. a).",
+      "weight": 2
+    },
+    {
+      "text": "Părinții căsătoriți, dar separați în fapt ori în curs de divorț nu apar în listă și riscă să li se blocheze cererea de telemuncă dacă celălalt soț salariat refuză să semneze declarația, deși cresc singuri copilul.",
+      "article": "art. unic (art. 118¹ alin. (2))",
+      "quote": "cererea prevăzută la alin. (1) va fi însoțită de o declarație pe propria răspundere a celuilalt părinte sau reprezentant legal",
+      "weight": 2
+    },
+    {
+      "text": "Părinții necăsătoriți sau divorțați care cresc copilul împreună sunt scutiți automat doar după starea civilă și pot lua zilele de telemuncă simultan, ceea ce discriminează părinții căsătoriți aflați în aceeași situație.",
+      "article": "art. unic (art. 118¹ alin. (2) lit. a))",
+      "quote": "Declarația nu este necesară dacă părintele sau reprezentantul legal care formulează cererea se află în una dintre următoarele situații:",
+      "weight": 2
+    },
+    {
+      "text": "Salariații scutiți de declarație nu știu ce dovezi le poate cere angajatorul, putând fi obligați să aducă acte sensibile despre detenția ori dispariția soțului sau să dovedească faptul că acesta nu întreține copiii.",
+      "article": "art. unic (art. 118¹ alin. (2) lit. b)-c))",
+      "quote": "c) soțul său este arestat preventiv pe o perioadă mai mare de 30 de zile sau execută o pedeapsă privativă de libertate și nu participă la întreținerea copiilor;",
+      "weight": 1
+    },
+    {
+      "text": "Lit. d) este redundantă față de lit. a)-c), care nu cer vârsta de 18 ani, și conține eroarea de tipar „(it. a)-c)” în loc de „lit. a)-c)”, iar alineatul începe cu literă mică („în situația”).",
+      "article": "art. unic (art. 118¹ alin. (2) lit. d))",
+      "quote": "d) nu a împlinit vârsta de 18 ani și se află în una dintre situațiile prevăzute la (it. a)-c);",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Extinderea lit. e) la situațiile de la lit. a)-c), legarea scutirii de creșterea efectivă singură a copilului (inclusiv în separare în fapt), precizarea dovezii prin declarație pe propria răspundere și eliminarea lit. d) redundante.",
+    "removes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

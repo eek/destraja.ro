@@ -1,0 +1,93 @@
+{
+  "slug": "b781-2026",
+  "billId": "B781/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:52:19.507Z",
+  "basis": {
+    "text": "SF-804DD37A",
+    "baseline": "e7b21051b951aeb6",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 1897,
+    "memoChars": 6437,
+    "baseline": {
+      "file": "data/baseline/b781-2026.json",
+      "key": "e7b21051b951aeb6",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură utilă și echitabilă pentru firmele cu profit fluctuant, cu câteva necorelări tehnice ușor de remediat.",
+  "good": [
+    {
+      "text": "Firmele cu activitate sezonieră sau pierdere în trimestrul investiției nu mai pierd definitiv scutirea pe profitul reinvestit: legea înlocuiește interdicția actuală de recalculare cu o regularizare anuală, ca la plătitorii anuali.",
+      "article": "art. I",
+      "quote": "Prin excepție de la alin. (2), la determinarea impozitului pe profit anual, contribuabili pot regulariza scutirea aferentă investițiilor prevăzute la alin. (1), puse în funcțiune în cursul anului fiscal.",
+      "lawQuote": "în trimestrul în care se pun în funcțiune activele prevăzute la alin. (1) se înregistrează pierdere contabilă, iar în trimestrul următor sau la sfârșitul anului se înregistrează profit contabil, impozitul pe profit aferent profitului investit nu se recalculează.",
+      "weight": 3
+    },
+    {
+      "text": "Regularizarea funcționează doar în favoarea firmelor și previne dubla deducere: se scade scutirea deja acordată în cursul anului, se deduce doar diferența pozitivă, iar plafonul rămâne profitul contabil, investiția și impozitul anual.",
+      "article": "art. I",
+      "quote": "Din scutirea astfel determinată se scade scutirea acordată în cursul anului fiscal, iar diferența pozitivă se deduce din impozitul pe profit anual prin declarația anuală de impozit pe profit.",
+      "weight": 2
+    },
+    {
+      "text": "Intrarea în vigoare la 6 luni și aplicarea doar pentru anii fiscali începuți ulterior oferă predictibilitate firmelor și contabililor, evitând schimbările bruște în mijlocul anului fiscal sau efectele retroactive.",
+      "article": "art. II alin. (1)-(2)",
+      "quote": "Dispozițiile art. I se aplică pentru anii fiscali care încep cel mai devreme la data intrării în vigoare a prezentei legi.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Firmele care aleg amortizarea accelerată într-un trimestru pe pierdere riscă dispute cu ANAF la regularizarea anuală: textul nu corelează regula cu interdicția din alin. (9) și nu clarifică ce active trebuie păstrate conform alin. (8).",
+      "article": "art. I",
+      "quote": "Profitul investit luat în calcul la regularizare se determină în limita profitului contabil brut anual și a valorii investițiilor eligibile puse în funcțiune în anul fiscal respectiv, cu respectarea alin. (4).",
+      "lawQuote": "Contribuabilii care aplică prevederile alin. (1) nu pot opta pentru metoda de amortizare accelerată/superaccelerată, potrivit art. 28 alin. (5) lit. b) și alin. (8^1), pentru activele respective.",
+      "weight": 2
+    },
+    {
+      "text": "Firmele care trec în cursul anului de la microîntreprindere la impozit pe profit primesc o regulă contradictorie: textul invocă profitul și investițiile pe tot anul, deși alin. (4) le limitează la perioada de după trecere.",
+      "article": "art. I",
+      "quote": "Profitul investit luat în calcul la regularizare se determină în limita profitului contabil brut anual și a valorii investițiilor eligibile puse în funcțiune în anul fiscal respectiv, cu respectarea alin. (4).",
+      "lawQuote": "pentru aplicarea facilității se ia în considerare profitul contabil brut cumulat de la începutul trimestrului respectiv investit în activele prevăzute la alin. (1), puse în funcțiune începând cu trimestrul în care aceștia au devenit plătitori de impozit pe profit.",
+      "weight": 2
+    },
+    {
+      "text": "Extinderea scutirii prin regularizare anuală reduce încasările din impozitul pe profit, dar proiectul nu include nicio estimare a pierderii bugetare și nicio sursă de acoperire a acesteia.",
+      "article": "art. I",
+      "quote": "Din scutirea astfel determinată se scade scutirea acordată în cursul anului fiscal, iar diferența pozitivă se deduce din impozitul pe profit anual prin declarația anuală de impozit pe profit.",
+      "weight": 2
+    },
+    {
+      "text": "Textul legii conține greșeli gramaticale de redactare, omiterea articolului hotărât în «Pentru contribuabili care» și «contribuabili pot regulariza», deși legea în vigoare folosește forma corectă «contribuabilii».",
+      "article": "art. I",
+      "quote": "Pentru contribuabili care au obligația de a plăti impozit pe profit trimestrial",
+      "lawQuote": "Pentru contribuabilii care au obligația de a plăti impozit pe profit trimestrial",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Completarea art. I pentru a clarifica corelarea cu amortizarea accelerată, păstrarea activelor și firmele trecute de la micro la profit, plus corectarea erorilor gramaticale.",
+    "removes": [
+      0,
+      1,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

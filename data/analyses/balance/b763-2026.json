@@ -1,0 +1,85 @@
+{
+  "slug": "b763-2026",
+  "billId": "B763/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:44:35.078Z",
+  "basis": {
+    "text": "SF-85300029",
+    "baseline": "2d8d27c3d8262970",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 980,
+    "memoChars": 4507,
+    "baseline": {
+      "file": "data/baseline/b763-2026.json",
+      "key": "2d8d27c3d8262970",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură socială binevenită pentru tinerii cu handicap la studii preuniversitare, cu lipsuri de aplicare și de finanțare ușor de corectat.",
+  "good": [
+    {
+      "text": "Tinerii cu handicap de 18–26 ani la studii preuniversitare păstrează alocația majorată (600 lei bază, 719 lei actualizat); acum, la 18 ani trec pe cuantumul general (243 lei bază, 292 lei actualizat) și pierd 427 lei lunar.",
+      "article": "Art. I lit. b) și c)",
+      "quote": "precum și pentru tinerii prevăzuți la art. 1 alin. (3), încadrați în grad de handicap, care urmează o formă de învățământ preuniversitar prevăzută de lege, până la împlinirea vârstei de 26 de ani",
+      "lawQuote": "600 lei pentru copiii cu vârsta cuprinsă între 3 ani și 18 ani, în cazul copilului cu handicap.",
+      "weight": 3
+    },
+    {
+      "text": "Intrarea în vigoare la 90 de zile de la publicare lasă instituțiilor de plăți și bugetului de stat timp să pregătească aplicarea majorării fără blocaje de pe o zi pe alta.",
+      "article": "Art. II",
+      "quote": "Prezenta lege intră în vigoare la 90 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Tinerii cu handicap aflați deja în plată riscă să primească doar 600 lei sau să rămână în 2026 la 292 lei, deoarece textul scrie suma din 2022 și nu clarifică raportul cu înghețarea alocațiilor prin Legea nr. 141/2025.",
+      "article": "Art. I lit. c)",
+      "quote": "600 lei pentru copiii cu vârsta cuprinsă între 3 ani și 18 ani, în cazul copilului cu handicap, precum și pentru tinerii prevăzuți la art. 1 alin. (3), încadrați în grad de handicap",
+      "lawQuote": "în anul 2026 se mențin în plată la nivelul acordat/cuvenit pentru luna decembrie 2025 alocațiile de stat pentru copii, reglementate de Legea nr. 61/1993",
+      "weight": 2
+    },
+    {
+      "text": "Tinerii cu handicap care primesc deja alocația de 292 lei după 18 ani nu știu dacă trec automat la suma majorată sau trebuie să depună cereri și acte noi la AJPIS, deoarece lipsește orice normă tranzitorie.",
+      "article": "Art. II",
+      "quote": "Prezenta lege intră în vigoare la 90 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul nu indică numărul de beneficiari, costul bugetar și sursa de finanțare, expunând legea unui risc de neconstituționalitate pe art. 138 alin. (5) din Constituție dacă Parlamentul nu cere fișa financiară de la Guvern.",
+      "article": "Expunerea de motive și întregul proiect",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Textul are scăpări minore de redactare: dezacordul „literele b) și c) se modifică și va avea”, punct și virgulă la finalul ultimei litere (c) și repetarea condițiilor deja aflate la art. 1 alin. (3).",
+      "article": "Art. I",
+      "quote": "La articolul 3 alineatul (1) din Legea nr. 61/1993, literele b) și c) se modifică și va avea următorul cuprins:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Completarea Art. II cu trecerea din oficiu la suma actualizată aflată în plată (inclusiv clarificarea aplicării peste plafonarea din 2026) și atașarea fișei financiare cu sursa de finanțare ar rezolva principalele probleme.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

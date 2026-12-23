@@ -35,7 +35,7 @@
     "riskScore": 6,
     "riskLevel": "yellow",
     "plainTitle": "Bugetul pe 2027: deficit de 126 de miliarde de lei și bani din București pentru alte orașe",
-    "summaryTlDr": "Bucureștenii și locuitorii orașelor cu încasări mari pe locuitor văd o parte din impozitul pe venit mutată spre bugetul de stat sau spre alte zone. Statul pornește anul cu un deficit de 126,4 miliarde de lei, iar banii de transport nefolosiți până în decembrie se întorc la bugetul de stat.",
+    "summaryTlDr": "Bucureștenii și locuitorii orașelor cu încasări mari pe locuitor văd o parte din impozitul pe venit mutată spre bugetul de stat sau spre alte zone. Statul pornește anul cu un deficit de 126,4 miliarde de lei, iar banii de transport nerepartizați până în decembrie se întorc la bugetul de stat.",
     "initiatorClaim": "Guvernul propune veniturile și cheltuielile statului pe 2027, regulile de împărțire a banilor către primării și județe și finanțarea sănătății, a proiectelor europene și a investițiilor.",
     "realityCheck": "Din impozitul pe venit din București, 12% merge într-un fond de transport din care cel mult 60% poate ajunge în alte zone metropolitane, iar 3% merge la județul Ilfov. Localitățile care depășesc un prag de venit pe locuitor pierd 15% sau 25% din ce trece peste prag, definitiv, în favoarea bugetului de stat. În mai multe programe, ministerele pot muta bani de la investiții la cheltuieli curente fără un nou vot al Parlamentului.",
     "affectedGroups": [
@@ -189,5 +189,26 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:19:41.704Z",
+    "checkedAt": "2026-12-23T19:38:15.816Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Bucureștenii și locuitorii orașelor cu încasări mari pe locuitor văd o parte din impozitul pe venit mutată spre bugetul de stat sau spre alte zone. Statul pornește anul cu un deficit de 126,4 miliarde de lei, iar banii de transport nefolosiți până în decembrie se întorc la bugetul de stat.",
+        "proofs": [
+          {
+            "wrong": "nefolosiți",
+            "why": "La bugetul de stat se întoarce doar ce rămâne neîmpărțit în contul fondului la 22 decembrie, nu banii primiți și necheltuiți de primării.",
+            "quote": "infrastructura de transport derulate de unitățile/subdiviziunile administrativ-teritoriale\", deschis pe numele Ministerului Dezvoltării, Lucrărilor Publice și Administrației, se virează la bugetul de stat",
+            "article": "art. 8 alin. (3)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
+  }
 }

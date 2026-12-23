@@ -1,0 +1,84 @@
+{
+  "slug": "b779-2026",
+  "billId": "B779/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:50:39.216Z",
+  "basis": {
+    "text": "SF-18903EC3",
+    "baseline": "9ebf56c7d7446d1d",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 1163,
+    "memoChars": 7838,
+    "baseline": {
+      "file": "data/baseline/b779-2026.json",
+      "key": "9ebf56c7d7446d1d",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură utilă firmelor mici, cu mici neclarități privind reînnoirea termenului și contractele în curs.",
+  "good": [
+    {
+      "text": "Antreprenorii, firmele noi și cele care lucrează la distanță pot păstra sediul social la avocat până la 5 ani, evitând mutarea anuală, taxele și formalitățile repetate la Registrul Comerțului.",
+      "article": "art. I",
+      "quote": "stabilirea sediului pentru societăți la sediul profesional al avocatului, pentru o perioadă de cel mult 5 ani",
+      "lawQuote": "stabilirea temporară a sediului pentru societăți la sediul profesional al avocatului",
+      "weight": 2
+    },
+    {
+      "text": "Limita maximă este stabilită prin lege, nu doar în Statutul avocaților, iar Consiliul U.N.B.R. este obligat să își alinieze Statutul în 30 de zile.",
+      "article": "art. I și art. II",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Consiliul U.N.B.R. va modifica statutul profesiei",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Firmele cu sediul la avocat nu pot ști sigur dacă limita de 5 ani e pe contract, pe avocat ori pe toată viața firmei și nici dacă se poate prelungi printr-un nou contract, riscând practici neunitare la Registrul Comerțului.",
+      "article": "art. I",
+      "quote": "stabilirea sediului pentru societăți la sediul profesional al avocatului, pentru o perioadă de cel mult 5 ani",
+      "lawQuote": "activitățile prevăzute la lit. g) și h) se pot desfășura în temeiul unui nou contract de asistență juridică",
+      "weight": 2
+    },
+    {
+      "text": "Firmele aflate deja în anul de găzduire la avocat nu au o regulă tranzitorie care să arate dacă pot prelungi contractul actual până la 5 ani prin act adițional sau dacă trebuie să încheie un contract nou.",
+      "article": "art. I și art. II",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Firmele care cer găzduire imediat după intrarea în vigoare riscă refuzuri sau practici diferite până când U.N.B.R. modifică Statutul, deoarece legea dă un termen de 30 de zile fără să spună ce se aplică dacă acesta e depășit.",
+      "article": "art. II",
+      "quote": "Consiliul U.N.B.R. va modifica statutul profesiei în vederea punerii acestuia în acord cu dispozițiile introduse prin prezenta lege.",
+      "weight": 1
+    },
+    {
+      "text": "Extinderea găzduirii de la un an la 5 ani fără reguli legale suplimentare de evidență sau limitare a numărului de firme la același cabinet poate favoriza acumularea de firme inactive de tip «cutie poștală».",
+      "article": "art. I",
+      "quote": null,
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Clarificarea în art. I dacă limita de 5 ani este per contract ori cumulată pe firmă și introducerea unei norme tranzitorii pentru contractele aflate deja în derulare.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

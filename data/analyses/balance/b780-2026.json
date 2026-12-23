@@ -1,0 +1,91 @@
+{
+  "slug": "b780-2026",
+  "billId": "B780/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:51:53.129Z",
+  "basis": {
+    "text": "SF-37DC3119",
+    "baseline": "4258f8e79ad0f2f4",
+    "analysis": 2.3,
+    "prompt": 2
+  },
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 2195,
+    "memoChars": 13859,
+    "baseline": {
+      "file": "data/baseline/b780-2026.json",
+      "key": "4258f8e79ad0f2f4",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O completare utilă pentru protecția minorilor, care extinde însă arestarea preventivă la o faptă de cel mult 3 ani și are o eroare constituțională în clauza de adoptare.",
+  "good": [
+    {
+      "text": "Minorii sub 16 ani pot fi protejați mai devreme de abuz: judecătorul va putea aresta preventiv pe cineva acuzat de racolare în scopuri sexuale dacă libertatea lui e un pericol public, inclusiv la faptele față în față.",
+      "article": "art. unic",
+      "quote": "viol, racolarea minorilor în scopuri sexuale, lipsire de libertate în mod ilegal, evaziune fiscală, ultraj, ultraj judiciar",
+      "lawQuote": "șantaj, viol, lipsire de libertate în mod ilegal, evaziune fiscală, ultraj, ultraj judiciar, o infracțiune de corupție",
+      "weight": 3
+    },
+    {
+      "text": "Extinderea păstrează garanțiile actuale ale legii: arestarea nu devine automată, ci rămâne decisă de judecător doar după evaluarea probelor, a faptei și a persoanei, când libertatea pune în pericol ordinea publică.",
+      "article": "art. unic",
+      "quote": "se constată că privarea sa de libertate este necesară pentru înlăturarea unei stări de pericol pentru ordinea publică.",
+      "weight": 2
+    },
+    {
+      "text": "Textul preia exact denumirea infracțiunii din Codul penal („racolarea minorilor în scopuri sexuale”), evitând interpretări neclare în instanță și reparând eliminarea ei din lege din 2021.",
+      "article": "art. unic",
+      "quote": "șantaj, viol, racolarea minorilor în scopuri sexuale, lipsire de libertate în mod ilegal",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Persoanele acuzate de racolarea minorilor pot fi private de libertate înainte de condamnare pentru o faptă pedepsită cu cel mult 3 ani, chiar fără risc de fugă ori distrugere de probe, pe criteriul larg al ordinii publice.",
+      "article": "art. unic",
+      "quote": "Măsura arestării preventive a inculpatului poate fi luată și dacă, din probe, rezultă suspiciunea rezonabilă că acesta a săvârșit",
+      "lawQuote": "sau o altă infracțiune pentru care legea prevede pedeapsa închisorii de 5 ani ori mai mare",
+      "weight": 2
+    },
+    {
+      "text": "Clauza de adoptare trimite greșit la legea ordinară (art. 76 alin. (2) din Constituție), deși modificarea Codului de procedură penală cere lege organică (art. 76 alin. (1)), riscând neconstituționalitatea întregii legi.",
+      "article": "clauza de adoptare",
+      "quote": "Această lege a fost adoptată de Parlamentul României, cu respectarea prevederilor art. 75 și ale art. 76 alin. (2) din Constituția României, republicată.",
+      "weight": 2
+    },
+    {
+      "text": "Expunerea de motive declară impact bugetar zero fără să estimeze costurile suplimentare cu arestul preventiv și activitatea instanțelor și folosește date statistice vechi, din 2014–2020.",
+      "article": "art. unic",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Textul propus introduce o greșeală de redactare („cu‘precursori” în loc de „cu precursori”) într-o parte a articolului care nu ar fi trebuit modificată.",
+      "article": "art. unic",
+      "quote": "de efectuare de operațiuni ilegale cu‘precursori sau cu alte produse susceptibile de a avea efecte psihoactive",
+      "lawQuote": "de efectuare de operațiuni ilegale cu precursori sau cu alte produse susceptibile de a avea efecte psihoactive",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corectarea clauzei de adoptare la lege organică (art. 76 alin. (1) din Constituție) și îndreptarea erorii de redactare „cu‘precursori” elimină riscul de neconstituționalitate și greșeala din text.",
+    "removes": [
+      1,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

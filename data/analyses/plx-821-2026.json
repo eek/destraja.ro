@@ -37,7 +37,7 @@
     "plainTitle": "Salariile din instanțe trec la CSM, iar viitorii magistrați admiși în 2027 învață 2 ani",
     "summaryTlDr": "Angajații Înaltei Curți care se ocupă de salariile din instanțe sunt vizați de mutarea a 40 de posturi la CSM, dar textul le dă doar prioritate, nu și garanția că vor fi preluați. Măsurile pentru deficitul de magistrați sunt temporare și explicabile; mutarea bugetului este însă o reformă permanentă, făcută prin ordonanță de urgență.",
     "initiatorClaim": "Guvernul spune că vrea să evite un an fără absolvenți ai Institutului Național al Magistraturii (2029) și scăderea numărului de magistrați care pot promova. Mai susține că Înalta Curte trebuie degrevată de administrarea salariilor celorlalte instanțe, sarcină care s-ar potrivi mai bine rolului CSM.",
-    "realityCheck": "Înalta Curte pierde 40 de posturi în favoarea CSM, iar textul nu spune ce se întâmplă cu angajații care nu sunt preluați. CSM răspunde de salariile din curți de apel, tribunale și judecătorii din ziua în care intră în vigoare legea bugetului pe 2027, dar personalul poate fi preluat în cel mult 60 de zile după aceea, cu risc de blocaje la plată. Auditorii admiși în 2027 fac 2 ani de formare în loc de 3, iar perioada de auditor contează la vechime încă un an, până la 1 ianuarie 2028.",
+    "realityCheck": "Înalta Curte pierde 40 de posturi în favoarea CSM, iar textul nu spune ce se întâmplă cu angajații care nu sunt preluați. CSM răspunde de salariile din curți de apel, tribunale și judecătorii din ziua în care intră în vigoare legea bugetului pe 2027, dar personalul poate fi preluat în cel mult 60 de zile după aceea, cu risc de blocaje la plată. Auditorii admiși în 2027 fac 2 ani de formare în loc de 3, iar perioada de auditor contează la vechime încă un an, până la 1 ianuarie 2028; pentru numirea procurorilor la DNA și DIICOT însă doar de la intrarea în vigoare a legii bugetului pe 2027, așa că unii pot rămâne temporar neeligibili dacă bugetul intră în vigoare după 1 ianuarie 2027.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Angajați & HR",
@@ -177,5 +177,57 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:03:30.166Z",
+    "checkedAt": "2026-12-23T19:28:12.302Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Înalta Curte pierde 40 de posturi în favoarea CSM, iar textul nu spune ce se întâmplă cu angajații care nu sunt preluați. CSM răspunde de salariile din curți de apel, tribunale și judecătorii din ziua în care intră în vigoare legea bugetului pe 2027, dar personalul poate fi preluat în cel mult 60 de zile după aceea, cu risc de blocaje la plată. Auditorii admiși în 2027 fac 2 ani de formare în loc de 3, iar perioada de auditor contează la vechime încă un an, până la 1 ianuarie 2028.",
+        "proofs": [
+          {
+            "wrong": "până la 1 ianuarie 2028",
+            "why": "Prorogarea pentru procurori din art. III pct. 7 se aplică abia de la intrarea în vigoare a legii bugetului pe 2027, nu din 1 ianuarie 2027, deci nu ține pentru toți tot anul.",
+            "quote": "Dispozițiile art. III și IV se aplică începând cu data intrării în vigoare a Legii bugetului de stat pe anul 2027.",
+            "article": "art. V alin. (1)"
+          },
+          {
+            "wrong": null,
+            "why": "Prorogarea vechimii procurorilor din Legea nr. 304/2022 e chiar în art. III, amânat de art. V, așa că unii procurori pot pierde temporar eligibilitatea pentru DNA și DIICOT.",
+            "quote": "dispozițiile prezentei legi privind calculul vechimilor fără luarea în considerare a perioadei cât procurorul a avut calitatea de auditor de justiție intră în vigoare la data de 1 ianuarie 2028",
+            "article": "art. III pct. 7",
+            "found": "codex"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Amânarea regulii de vechime pentru DNA și DIICOT",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Art. V amână și prorogarea pentru DNA și DIICOT până la legea bugetului, deci din 1 ianuarie 2027 poate apărea o pauză.",
+            "said": "Art. V alin. (1) amână aplicarea întregului Art. III până la intrarea în vigoare a Legii bugetului pe 2027, ceea ce blochează involuntar la 1 ianuarie 2027 prorogarea vechimii pentru procurorii DNA și DIICOT"
+          },
+          {
+            "model": "claude",
+            "says": "Perioada de auditor contează la vechime până la 1 ianuarie 2028, prin art. II și art. III pct. 7, fără vreo condiție.",
+            "said": "Art. II și art. III pct. 7: perioada de auditor de justiție contează la vechime până la 1 ianuarie 2028, nu 2027."
+          },
+          {
+            "model": "codex",
+            "says": "Prorogarea pentru DNA și DIICOT așteaptă legea bugetului, deci unii procurori pot pierde temporar eligibilitatea.",
+            "said": "Art. III pct. 7 prorogă termenul până în 2028, dar art. V alin. (1) îi amână aplicarea; prorogarea din Legea nr. 303/2022, operată prin art. II, nu are această condiționare."
+          }
+        ],
+        "text": "Art. V alin. (1) amână tot art. III, deci și pct. 7 (vechimea procurorilor pentru DNA și DIICOT), până intră în vigoare legea bugetului pe 2027; art. II nu are condiția. Au dreptate Gemini și ChatGPT.",
+        "article": "art. V alin. (1)",
+        "quote": "Dispozițiile art. III și IV se aplică începând cu data intrării în vigoare a Legii bugetului de stat pe anul 2027."
+      }
+    ]
+  }
 }

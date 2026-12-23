@@ -1,0 +1,117 @@
+{
+  "slug": "b784-2026",
+  "billId": "B784/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:54:10.531Z",
+  "basis": {
+    "text": "SF-15B3234F",
+    "baseline": "16df910df138a3d2",
+    "analysis": 4.7,
+    "prompt": 2
+  },
+  "riskScore": 4.7,
+  "input": {
+    "textChars": 5067,
+    "memoChars": 19577,
+    "baseline": {
+      "file": "data/baseline/b784-2026.json",
+      "key": "16df910df138a3d2",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop echitabil pentru navetiști, stricat de erori grave de redactare, o breșă auto pentru firme și birocrație lunară disproporționată.",
+  "good": [
+    {
+      "text": "Salariații care își plătesc singuri naveta pot deduce costul din baza impozitului de 10%, facilitate care lipsește acum din Codul fiscal, fără a le fi afectate contribuțiile la pensie și sănătate.",
+      "article": "art. I pct. 2 (art. 78 alin. (2²) și (2³))",
+      "quote": "La determinarea bazei de calcul prevăzute la alin. (2) lit. a) și b) se deduc și cheltuielile suportate de beneficiarul de venituri, pentru transportul între locul convenit, domiciliul sau, după caz, reședința beneficiarului de venituri și locul de muncă",
+      "lawQuote": "la locul unde se află funcția de bază, prin aplicarea cotei de 10% asupra bazei de calcul determinată ca diferență între venitul net din salarii calculat prin deducerea din venitul brut a contribuțiilor sociale obligatorii aferente unei luni",
+      "weight": 2
+    },
+    {
+      "text": "Firmele care decontează transportul salariaților primesc certitudine fiscală: aceste sume devin integral deductibile și ies de sub plafonul actual de 5% al cheltuielilor sociale.",
+      "article": "art. I pct. 1 (art. 25 alin. (2²))",
+      "quote": "Cheltuielile decontate sau efectuate de angajator pentru transportul salariaților între locul convenit cu angajatorul, domiciliul sau, după caz, reședința acestora și locul de muncă, aferente de muncă, sunt deductibile integral la determinarea rezultatului fiscal",
+      "lawQuote": "cheltuielile sociale, în limita unei cote de până la 5%, aplicată asupra valorii cheltuielilor cu salariile personalului, potrivit Codului muncii.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul include frâne clare contra abuzurilor: interzice dubla deducere la mai mulți angajatori, exclude telemunca, munca la domiciliu și concediul și limitează car-pooling-ul la costul total al vehiculului.",
+      "article": "art. I pct. 2 (art. 78 alin. (2²)-(2⁴))",
+      "quote": "Aceeași cheltuială nu poate fi dedusă de mai mulți plătitori de venituri ori pentru mai multe locuri de muncă. Deducerea nu se acordă pentru timpul de muncă în care activitatea se desfășoară în regim de telemuncă ori muncă la domiciliu",
+      "weight": 2
+    },
+    {
+      "text": "Aplicarea este amânată până la 1 ianuarie al anului următor intrării în vigoare (după 6 luni de la publicare), oferind timp pentru norme metodologice, adaptarea salarizării și includerea în bugetul anual.",
+      "article": "art. II și art. III",
+      "quote": "Dispozițiile art. I se aplică începând cu data de 1 ianuarie a anului următor celui în care prezenta lege intră în vigoare, pentru veniturile din salarii și asimilate salariilor aferente lunilor începând cu această dată",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Salariații cu mașină personală sau în car-pooling și firmele cu flotă proprie pot pierde deducerea, fiindcă legea cere „documente de transport” după art. 1956 Cod civil (contract cu un cărăuș), nu bonuri de carburant.",
+      "article": "art. I pct. 1 și pct. 2 (art. 25 alin. (2²), art. 78 alin. (2³) și (2⁴))",
+      "quote": "pe baza declarației pe propria răspundere și a decontului întocmite de beneficiarul de venituri, însoțite de documentele de transport în sensul art. 1956 din Legea nr. 287/2009 privind Codul civil.",
+      "weight": 3
+    },
+    {
+      "text": "Formula pentru mașina proprie înmulțește distanța dus-întors cu „numărul orelor” (absente din alin. (2²)), nu cu zilele: umflă plafonul de ~8 ori, lasă la dedus carburant personal și diferențiază arbitrar navetiștii după program.",
+      "article": "art. I pct. 2 (art. 78 alin. (2⁴))",
+      "quote": "cheltuiala deductibilă se determină prin înmulțirea distanței dus-întors aferente traseului cel mai scurt și cheltuielilor de transport optime, cu numărul orelor prevăzute la alin. (2²), cu consumul normat de carburant sau de energie pe kilometru",
+      "weight": 3
+    },
+    {
+      "text": "Firmele scapă necondiționat de limita actuală de 50% pentru autoturismele folosite și în scop personal, fără obligația transportului colectiv exclusiv și a foilor de parcurs promisă în motivare, creând o breșă fiscală.",
+      "article": "art. I pct. 1 (art. 25 alin. (2²))",
+      "quote": "sunt deductibile integral la determinarea rezultatului fiscal și nu intră sub incidența alin. (3) lit. b) și l), pe baza documentelor de transport în sensul art. 1956 din Legea nr. 287/2009 privind Codul civil.",
+      "lawQuote": "50% din cheltuielile aferente vehiculelor rutiere motorizate care nu sunt utilizate exclusiv în scopul activității economice, cu o masă totală maximă autorizată care să nu depășească 3.500 kg",
+      "weight": 3
+    },
+    {
+      "text": "Comunele, orașele, județele și bugetul de stat pierd cel puțin ~323 mil. lei/an fără sursă de acoperire în primul an; inițiatorii mizează speculativ că o economie de ~35 lei/lună va genera până la 24.000 de locuri de muncă noi.",
+      "article": "art. I pct. 1 și pct. 2 (art. 25 alin. (2²) și art. 78 alin. (2²))",
+      "quote": null,
+      "weight": 3
+    },
+    {
+      "text": "Firmele, inclusiv cele mici, și salariații trebuie să gestioneze lunar declarații, deconturi și termeni nedefiniți („locul convenit”, „traseul cel mai scurt”, „cheltuieli optime”), riscând dispute cu Fiscul pentru 13–35 lei/lună.",
+      "article": "art. I pct. 2 (art. 78 alin. (2²) și (2³))",
+      "quote": "Deducerea se acordă indiferent de mijlocul de transport utilizat, în limita costului efectiv aferent traseului cel mai scurt și cheltuielilor de transport optime, și nu poate depăși baza de calcul determinată potrivit alin. (2)",
+      "weight": 2
+    },
+    {
+      "text": "Guvernul primește mână liberă să stabilească prin norme consumul normat pe kilometru și prețul mediu al carburantului sau energiei, fără criterii ori limite în lege, putând modifica arbitrar valoarea deducerii.",
+      "article": "art. II lit. b) și art. I pct. 2 (art. 78 alin. (2⁴))",
+      "quote": "consumul normat de carburant sau de energie pe kilometru și modul de determinare a prețului mediu prevăzute la art. 78 alin. (2⁴) din aceeași lege;",
+      "weight": 2
+    },
+    {
+      "text": "Textul are greșeli de redactare și necorelări: lipsesc cuvinte („aferente de muncă”, „evidențiere timpului”), o frază e ruptă nefiresc, iar interdicția de reportare vizează „anul fiscal”, deși impozitul salarial e lunar și final.",
+      "article": "art. I pct. 1 și pct. 2, art. II lit. c)",
+      "quote": "Partea nededusă în calculul aferent anului fiscal în care cheltuiala s-a efectuat nu se reportează.",
+      "lawQuote": "Beneficiarii de venituri din salarii și asimilate salariilor datorează un impozit lunar, final, care se calculează și se reține la sursă de către plătitorii de venituri",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Înlocuirea «numărului orelor» cu zilele lucrate la sediu, renunțarea la cerința art. 1956 Cod civil în favoarea bonurilor și biletelor și limitarea exceptării de la plafonul auto de 50% doar la transportul colectiv exclusiv cu foi de parcurs.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 3
+  },
+  "quotes": {
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

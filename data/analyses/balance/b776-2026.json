@@ -1,0 +1,92 @@
+{
+  "slug": "b776-2026",
+  "billId": "B776/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:50:42.008Z",
+  "basis": {
+    "text": "SF-B862A546",
+    "baseline": "84c4f9091b6715a6",
+    "analysis": 5.3,
+    "prompt": 2
+  },
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 1841,
+    "memoChars": 17573,
+    "baseline": {
+      "file": "data/baseline/b776-2026.json",
+      "key": "84c4f9091b6715a6",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O problemă reală a consilierilor locali, rezolvată printr-un privilegiu fără plafon pentru toți demnitarii aleși.",
+  "good": [
+    {
+      "text": "Consilierii locali și județeni pensionați anticipat nu își mai pierd toată pensia pentru o indemnizație mică de ședință; acum legea o suspendă integral, iar proiectul corelează art. 101 și 105 ca să o păstreze.",
+      "article": "Art. I pct. 1 și 2",
+      "quote": "cu excepția veniturilor realizate exclusiv din exercitarea unei funcții elective, pe durata mandatului, în condițiile legii.",
+      "lawQuote": "j) pensionarul, beneficiar al unei pensii anticipate realizează venituri lunare aflându-se în una dintre situațiile prevăzute la art. 6 alin. (1) lit. a), b) sau d).",
+      "weight": 2
+    },
+    {
+      "text": "Aleșii cu pensia anticipată deja suspendată o primesc din nou doar pentru viitor, la 30 de zile de la publicare, fără plăți retroactive și numai dacă nu obțin și alte venituri pentru care suspendarea rămâne.",
+      "article": "Art. II și Art. III",
+      "quote": "beneficiază de reluarea plății pensiei, în condițiile Legii nr. 360/2023, începând cu data intrării în vigoare a prezentei legi, dacă îndeplinesc celelalte condiții legale.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Pensionarii anticipați angajați sau funcționari rămân cu pensia suspendată chiar pentru salarii mici, în timp ce parlamentarii, primarii și șefii de consilii județene o pot cumula fără plafon cu indemnizații mari.",
+      "article": "Art. I pct. 1 și 2",
+      "quote": "situațiile prevăzute la art. 6 alin. (1) lit. a), b) sau d), cu excepția veniturilor realizate exclusiv din exercitarea unei funcții elective, pe durata mandatului, în condițiile legii.",
+      "lawQuote": "b) pensionarului, beneficiar al unei pensii anticipate, care realizează venituri lunare aflându-se în una dintre situațiile prevăzute la art. 6 alin. (1) lit. a), b) sau d).",
+      "weight": 3
+    },
+    {
+      "text": "Soții supraviețuitori cu pensie de urmaș care au o funcție electivă rămân fără pensie dacă indemnizația trece de salariul minim brut, deoarece proiectul lasă neschimbate art. 101 alin. (1) lit. i) și art. 105 lit. a).",
+      "article": "Art. I pct. 1 și 2",
+      "quote": null,
+      "lawQuote": "soțului supraviețuitor beneficiar al unei pensii de urmaș care realizează venituri lunare aflându-se în una dintre situațiile prevăzute la art. 6 alin. (1) lit. a), b) sau d), mai mari decât salariul minim brut pe țară garantat în plată;",
+      "weight": 2
+    },
+    {
+      "text": "Bugetul de pensii suportă cheltuieli suplimentare fără estimarea numărului de beneficiari, fără calculul costului și fără sursă de finanțare, deși inițiatorii recunosc că măsura crește cheltuielile statului.",
+      "article": "Art. I și Art. II",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Reluarea plății pentru aleșii deja suspendați are o procedură neclară: proiectul nu spune dacă se face din oficiu ori la cerere și nici cum se plătește pensia când intrarea în vigoare la 30 de zile cade în mijlocul lunii.",
+      "article": "Art. II și Art. III",
+      "quote": "beneficiază de reluarea plății pensiei, în condițiile Legii nr. 360/2023, începând cu data intrării în vigoare a prezentei legi, dacă îndeplinesc celelalte condiții legale.",
+      "weight": 2
+    },
+    {
+      "text": "Scăpări de redactare și motivare: art. I anunță „completarea” legii deși face doar două modificări, titlul scrie „Pensii” cu majusculă, iar motivarea extinde Decizia ÎCCJ 54/2007 (doar pentru consilieri locali) la toți aleșii.",
+      "article": "Titlu și Art. I",
+      "quote": "cu modificările și completările ulterioare, se modifică și se completează după cum urmează:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Limitarea excepției din art. I doar la consilierii locali și județeni cu indemnizații mici (ori plafonarea la salariul minim) și clarificarea procedurii de reluare a plății în art. II ar elimina privilegiul demnitarilor și incertitudinea aplicării.",
+    "removes": [
+      0,
+      1,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 3
+  },
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

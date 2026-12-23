@@ -177,5 +177,32 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:07:33.273Z",
+    "checkedAt": "2026-12-23T19:29:36.703Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Se poate contesta actul care ridică sechestrul?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Actul care constată încetarea e executoriu și nu poate fi contestat, deci partea civilă rămâne fără cale de atac.",
+            "said": "este executoriu imediat și se comunică din oficiu în 3 zile pentru radiere și deblocarea conturilor, fără a prevedea calea de atac a contestației (nu trimite la art. 250 și 250¹)"
+          },
+          {
+            "model": "codex",
+            "says": "Contestațiile prevăzute la art. 250 și 250¹ rămân valabile, chiar dacă proiectul nu le repetă.",
+            "said": "Trimiterile existente la art. 250 și 250¹ rămân în vigoare; căile de contestare nu pot fi considerate eliminate doar pentru că nu sunt repetate."
+          }
+        ],
+        "text": "Art. 250³ face actul de constatare executoriu și nu pomenește vreo contestație. Art. 250², în vigoare, trimite la art. 250 și 250¹ în cadrul verificării periodice. Textul nu lămurește cine are dreptate.",
+        "article": "art. 250³ alin. (4), introdus prin art. unic pct. 2",
+        "quote": "Actul prevăzut la alin. (2) este executoriu și se comunică din oficiu, în cel mult 3 zile, autorităților și instituțiilor care au efectuat notarea, înscrierea sau indisponibilizarea, în vederea radierii."
+      }
+    ]
+  }
 }

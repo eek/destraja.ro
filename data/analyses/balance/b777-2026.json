@@ -1,0 +1,88 @@
+{
+  "slug": "b777-2026",
+  "billId": "B777/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:50:40.133Z",
+  "basis": {
+    "text": "SF-2F08FB15",
+    "baseline": "c9ae8c510969667a",
+    "analysis": 2.3,
+    "prompt": 2
+  },
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 1444,
+    "memoChars": 10401,
+    "baseline": {
+      "file": "data/baseline/b777-2026.json",
+      "key": "c9ae8c510969667a",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O completare bine intenționată pentru județul Brăila, dar fără acoperire financiară clară și necorelată cu documentele europene și cu expunerea de motive.",
+  "good": [
+    {
+      "text": "Primăriile și comunitățile din județul Brăila intră în cadrul legal al investițiilor teritoriale integrate, putând primi asistență tehnică pentru strategie și o cotă din alocările ITI.",
+      "article": "art. unic",
+      "quote": "r) ITI Balta Mică a Brăilei - Asociația de Dezvoltare Intercomunitară (A.D.I.) Investiții Teritoriale Integrate (I.T.I.) Balta Mică a Brăilei: județul Brăila.",
+      "lawQuote": "Zonele pentru care se aplică ITI, asociațiile înființate pentru implementarea ITI, respectiv județele vizate sunt următoarele:",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Județele din celelalte 17 zone ITI pot primi cote mai mici, deoarece legea împarte suma procentual după suprafață, localități și populație, iar proiectul adaugă Brăila fără bani în plus.",
+      "article": "art. unic",
+      "quote": "r) ITI Balta Mică a Brăilei - Asociația de Dezvoltare Intercomunitară (A.D.I.) Investiții Teritoriale Integrate (I.T.I.) Balta Mică a Brăilei: județul Brăila.",
+      "lawQuote": "Suma alocată pentru ITI se calculează procentual, în raport cu suprafața, numărul de localități și numărul de locuitori ai județelor prevăzute la alin. (10).",
+      "weight": 2
+    },
+    {
+      "text": "Includerea pe listă nu garantează bani europeni, fiindcă legea leagă sprijinul MIPE de zonele din Acordul de parteneriat 2021-2027, iar proiectul nu arată că Brăila figurează acolo, spre finalul ciclului financiar.",
+      "article": "art. unic",
+      "quote": "r) ITI Balta Mică a Brăilei - Asociația de Dezvoltare Intercomunitară (A.D.I.) Investiții Teritoriale Integrate (I.T.I.) Balta Mică a Brăilei: județul Brăila.",
+      "lawQuote": "În vederea implementării ITI care sunt prevăzute în Acordul de parteneriat 2021-2027, Ministerul Investițiilor și Proiectelor Europene acordă asistență tehnică și financiară prin Programul Asistență tehnică 2021-2027, pentru asigurarea funcționării asociațiilor înființate în acest scop.",
+      "weight": 2
+    },
+    {
+      "text": "Impactul asupra bugetului de stat nu este estimat: deși expunerea susține că nu apar costuri noi, legea permite completarea asistenței tehnice pentru strategii ITI din bugetul de stat.",
+      "article": "art. unic",
+      "quote": null,
+      "lawQuote": "asigurate din fonduri europene nerambursabile prin Programul Asistență tehnică 2021-2027, din redistribuiri de fonduri neutilizate în cadrul altor programe cu finanțare europeană nerambursabilă și, în completare, din surse de la bugetul de stat.",
+      "weight": 2
+    },
+    {
+      "text": "Rolul ADR Sud-Est și termenul de 30 de zile pentru demersurile de includere în documentele europene apar doar în expunerea de motive, nu în lege, deci nu devin obligații legale.",
+      "article": "art. unic",
+      "quote": "r) ITI Balta Mică a Brăilei - Asociația de Dezvoltare Intercomunitară (A.D.I.) Investiții Teritoriale Integrate (I.T.I.) Balta Mică a Brăilei: județul Brăila.",
+      "weight": 1
+    },
+    {
+      "text": "Numele asociației diferă între lege («Asociația de Dezvoltare») și expunerea de motive («Asociația pentru Dezvoltare»), neconcordanță care poate bloca finanțarea sau auditul dacă nu corespunde statutului.",
+      "article": "art. unic",
+      "quote": "Asociația de Dezvoltare Intercomunitară (A.D.I.) Investiții Teritoriale Integrate (I.T.I.) Balta Mică a Brăilei: județul Brăila.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corectarea denumirii exacte a asociației, evaluarea impactului financiar fără reducerea cotelor celorlalte zone și corelarea expresă cu actualizarea Acordului de parteneriat ar elimina riscurile principale.",
+    "removes": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.2
+  },
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

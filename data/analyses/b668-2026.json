@@ -174,5 +174,37 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:17:10.757Z",
+    "checkedAt": "2026-12-23T19:34:43.511Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Dacă legea se aplică și pentru trecut",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Legea s-ar aplica retroactiv, de la începutul anului școlar 2026-2027, și încalcă neretroactivitatea.",
+            "said": "neretroactivitatea legii este afectată de Art. III alin. (2), întrucât o lege adoptată în 2027 este dispusă să se aplice de la începutul anului școlar 2026-2027"
+          },
+          {
+            "model": "claude",
+            "says": "Aplicarea de la un an școlar început e neclară; ar fi retroactivă doar dacă ar privi concedii din perioade încheiate.",
+            "said": "Aplicarea de la un an școlar deja început ridică o problemă de claritate (art. 1 alin. (5)) și, dacă ar viza concediul pentru perioade încheiate, una de retroactivitate"
+          },
+          {
+            "model": "codex",
+            "says": "Textul nu cere expres recalcularea trecutului, dar trebuie precizat că nu afectează situații deja consumate.",
+            "said": "Nu impune expres recalcularea trecutului, dar trebuie exclusă afectarea retroactivă a situațiilor consumate"
+          }
+        ],
+        "text": "Art. III alin. (2) spune doar că legea se aplică din anul școlar 2026-2027 și nu cere recalcularea concediilor deja efectuate, cum observă Claude și ChatGPT; prima aplicare rămâne neclară.",
+        "article": "art. III alin. (2)",
+        "quote": "Prevederile prezentei legi se aplică începând cu anul școlar 2026-2027."
+      }
+    ]
+  }
 }

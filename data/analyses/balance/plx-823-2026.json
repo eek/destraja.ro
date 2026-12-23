@@ -1,0 +1,102 @@
+{
+  "slug": "plx-823-2026",
+  "billId": "Pl-x 823/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:56:44.541Z",
+  "basis": {
+    "text": "SF-588455C3",
+    "baseline": "bbb52f2f86414d03",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 2614,
+    "memoChars": 10470,
+    "baseline": {
+      "file": "data/baseline/plx-823-2026.json",
+      "key": "bbb52f2f86414d03",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege cu un scop util și risc scăzut, care garantează informarea prin radio și TV fără internet, dar lasă neclare acoperirea minimă, costurile reale și criteriile tehnice de retragere a echipamentelor.",
+  "good": [
+    {
+      "text": "Adaugă garanția legală a unui post de radio public gratuit, non-stop, și a unui post TV terestru recepționabile fără internet; acum legea prevede doar obligația generală de informare, fără o cale tehnică garantată.",
+      "article": "art. I (art. 4 alin. (3)–(4))",
+      "quote": "Societatea Română de Radiodifuziune asigură difuzarea unui serviciu public de programe radiofonice cu caracter generalist și informativ, prin emisie terestră analogică, cu program de 24 de ore din 24 și recepție gratuită, fără conectarea receptorului la internet.",
+      "lawQuote": "sunt obligate să prezinte, în mod obiectiv, imparțial, realitățile vieții social-politice și economice interne și internaționale, să asigure informarea corecta a cetățenilor asupra treburilor publice",
+      "weight": 2
+    },
+    {
+      "text": "Obligă Radio România și TVR să mențină rezerve pentru funcționare și mesaje de avertizare, să le testeze anual și să nu retragă echipamente esențiale înainte de a testa o alternativă, cu excepții pentru siguranță.",
+      "article": "art. I (art. 4 alin. (5))",
+      "quote": "capacități de rezervă pentru continuitatea serviciilor prevăzute la alin. (3) și (4) și pentru difuzarea mesajelor oficiale de avertizare prevăzute de lege. Soluțiile se testează cel puțin anual.",
+      "weight": 2
+    },
+    {
+      "text": "Introduce raportarea anuală a acoperirii, întreruperilor, rezultatelor testelor și costurilor, oferind publicului și Parlamentului date concrete, protejând totodată independența editorială și securitatea infrastructurii.",
+      "article": "art. I (art. 4 alin. (6))",
+      "quote": "Fiecare societate include în raportul anual de activitate acoperirea estimată a populației și a teritoriului, întreruperile cumulate, rezultatele aggregate ale testării și costurile aferente.",
+      "weight": 2
+    },
+    {
+      "text": "Acordă 6 luni pentru evaluarea acoperirii și a costurilor (inclusiv separat FM față de AM), după consultarea operatorilor, și 12 luni până la intrarea în vigoare, evitând aplicarea haotică și permițând TV digital terestru.",
+      "article": "art. II alin. (1) și art. III",
+      "quote": "În termen de 6 luni de la publicarea prezentei legi, cele două societăți prezintă comisiilor parlamentare de specialitate o evaluare a acoperirii, continuității, necesarului de investiții și costurilor anuale, după consultarea operatorilor de emisie.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Locuitorii din zonele fără semnal bun pot rămâne fără recepție reală: proiectul nu fixează un procent minim de populație sau de teritoriu acoperit, ci cere doar raportarea anuală a acoperirii estimate.",
+      "article": "art. I (art. 4 alin. (3), (4) și (6))",
+      "quote": "Fiecare societate include în raportul anual de activitate acoperirea estimată a populației și a teritoriului",
+      "weight": 2
+    },
+    {
+      "text": "Impune rezerve și testări anuale fără o evaluare prealabilă a costurilor și fără finanțare nouă: în lipsa banilor, obligațiile pot rămâne pe hârtie, pot tăia din alte programe sau pot cere ulterior alocări de la bugetul de stat.",
+      "article": "art. I (art. 4 alin. (5)) și art. II alin. (2)",
+      "quote": "Cheltuielile se suportă din sursele de finanțare prevăzute de Legea nr. 41/1994, republicată, cu modificările și completările ulterioare, în limita bugetelor aprobate potrivit legii.",
+      "weight": 2
+    },
+    {
+      "text": "Nu definește ce sunt „capacitățile indispensabile” sau „alternativa echivalentă” și nu spune cine validează testele; neclaritatea poate bloca închiderea unor emițătoare AM scumpe ori poate permite retrageri arbitrare.",
+      "article": "art. I (art. 4 alin. (5))",
+      "quote": "Capacitățile indispensabile pot fi retrase numai după testarea unei alternative echivalente, cu excepția situațiilor impuse de siguranță sau de încetarea drepturilor de utilizare.",
+      "weight": 2
+    },
+    {
+      "text": "Telespectatorii primesc o garanție mai slabă decât ascultătorii: pentru TVR nu se cer expres „recepția gratuită” și „programul de 24 de ore din 24”, lăsând loc de interpretare asupra accesului gratuit și permanent.",
+      "article": "art. I (art. 4 alin. (4))",
+      "quote": "Societatea Română de Televiziune asigură difuzarea terestră a cel puțin unui serviciu public de programe prin care se poate realiza informarea populației fără conectarea receptorului la internet.",
+      "weight": 1
+    },
+    {
+      "text": "Nu stabilește o metodă unitară pentru estimarea acoperirii (făcând rapoartele greu de comparat în timp) și conține o greșeală de ortografie în textul legii („rezultatele aggregate” în loc de „agregate”).",
+      "article": "art. I (art. 4 alin. (6))",
+      "quote": "acoperirea estimată a populației și a teritoriului, întreruperile cumulate, rezultatele aggregate ale testării și costurile aferente.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Completarea art. 4 alin. (4)–(5) cu un prag minim de acoperire, cu definirea criteriilor și a autorității care validează „capacitățile indispensabile” și „alternativa echivalentă”, și cu menționarea expresă a recepției gratuite 24/24 și pentru TVR.",
+    "removes": [
+      0,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

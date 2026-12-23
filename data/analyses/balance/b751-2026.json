@@ -1,0 +1,58 @@
+{
+  "slug": "b751-2026",
+  "billId": "B751/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:41:51.022Z",
+  "basis": {
+    "text": "SF-0A1D0CA0",
+    "baseline": "4eda63ef142bc53e",
+    "analysis": 1,
+    "prompt": 2
+  },
+  "riskScore": 1,
+  "input": {
+    "textChars": 1022,
+    "memoChars": 1297,
+    "baseline": {
+      "file": "data/baseline/b751-2026.json",
+      "key": "4eda63ef142bc53e",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O corecție pur tehnică și inofensivă a Codului fiscal, fără efect asupra taxelor, doar amânată inutil cu 6 luni.",
+  "good": [
+    {
+      "text": "Elimină din Codul fiscal trimiterea la un alineat abrogat din 2025, fără a schimba TVA-ul plătit la coletele de până la 150 de euro sau obligațiile firmelor de curierat.",
+      "article": "art. I",
+      "quote": "Prin excepție de la art. 291 alin. (2), pentru importurile de bunuri realizate în cadrul mecanismului special pentru declararea și plata TVA la import, este aplicabilă cota standard de TVA prevăzută la art. 291 alin. (1).",
+      "lawQuote": "Prin excepție de la art. 291 alin. (2) și (3), pentru importurile de bunuri realizate în cadrul mecanismului special pentru declararea și plata TVA la import, este aplicabilă cota standard de TVA prevăzută la art. 291 alin. (1).",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Amână cu 6 luni intrarea în vigoare a unei simple corecții tehnice, deși nu schimbă taxele și nu cere timp de adaptare, păstrând inutil în lege trimiterea la un alineat abrogat.",
+      "article": "art. II",
+      "quote": "Prezenta lege intră în vigoare la 6 luni de la data publicării în Monitorul Oficial al României, Partea I.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Eliminarea art. II ar permite ca această corecție pur tehnică să intre în vigoare la termenul obișnuit de 3 zile de la publicare.",
+    "removes": [
+      0
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

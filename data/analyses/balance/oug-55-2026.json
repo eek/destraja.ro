@@ -1,0 +1,97 @@
+{
+  "slug": "oug-55-2026",
+  "billId": "OUG nr. 55/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:58:14.948Z",
+  "basis": {
+    "text": "SF-6466AA1F",
+    "baseline": "699d454dd3bd3786",
+    "analysis": 4,
+    "prompt": 2
+  },
+  "riskScore": 4,
+  "input": {
+    "textChars": 4421,
+    "memoChars": 12107,
+    "baseline": {
+      "file": "data/baseline/oug-55-2026.json",
+      "key": "699d454dd3bd3786",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un mecanism util de sprijin aliat și reînnoire a stocurilor PATRIOT, dar lăsat fără plafon bugetar, fără prag minim de rezervă națională și fără evaluare de cost.",
+  "good": [
+    {
+      "text": "Asigură înlocuirea interceptorilor transferați în cantități egale, inclusiv cu variante modernizate, piese de schimb și servicii aferente, prin contracte guvern-la-guvern (FMS) cu SUA, menținând capabilitatea de apărare aeriană.",
+      "article": "art. unic (art. 1 alin. (3^5))",
+      "quote": "prin achiziționarea unor interceptori în cantități egale și în configurații similare sau modernizate existente la momentul semnării LOA, respectiv a pieselor de schimb și serviciilor aferente",
+      "weight": 2
+    },
+    {
+      "text": "Permite sprijinirea rapidă a apărării aeriene regionale prin cedarea proprietății sau doar a folosinței unor interceptori PATRIOT, condiționată de dublu filtru instituțional: aprobarea CSAT și hotărâre de Guvern.",
+      "article": "art. unic (art. 1 alin. (3^4))",
+      "quote": "Transmiterea dreptului de proprietate sau a celui de folosință asupra unor interceptori din categoria muniției prevăzute la alin. (1) lit. a)",
+      "weight": 2
+    },
+    {
+      "text": "Păstrează posibilitatea de a finanța noii interceptori, piesele și serviciile din fonduri externe nerambursabile, ceea ce poate reduce presiunea pe bugetul național atunci când există sprijin aliat sau european.",
+      "article": "art. unic (art. 1 alin. (3^6))",
+      "quote": "Sumele necesare achiziționării bunurilor și serviciilor menționate la alin. (3^5) se asigură din bugetul Ministerului Apărării Naționale sau din fonduri externe nerambursabile",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Contribuabilii pot suporta integral și fără plafon costul noilor interceptori, piese și servicii: spre deosebire de donarea sistemului din 2024, ordonanța permite plata din bugetul MApN și depășirea limitei de 4,64 miliarde USD.",
+      "article": "art. unic (art. 1 alin. (3^5)-(3^6))",
+      "quote": "cu ajustarea corespunzătoare, în cadrul Planului de Înzestrare a Armatei României, a valorii totale estimate prevăzute la alin. (2), pentru realizarea completă",
+      "lawQuote": "echipamentelor criptografice și cu regim special, cu încadrarea în valoarea prevăzută la alin. (2) și din fonduri externe nerambursabile.",
+      "weight": 2
+    },
+    {
+      "text": "Stocurile de apărare aeriană ale României pot scădea fără limită: nu există un plafon maxim al transferurilor, un stoc minim de rezervă păstrat în țară și nici un termen obligatoriu pentru cumpărarea și livrarea înlocuitorilor.",
+      "article": "art. unic (art. 1 alin. (3^4)-(3^5))",
+      "quote": "În toate cazurile, cantitățile, configurația și caracteristicile tehnice ale bunurilor care se transmit conform prezentului alineat se stabilesc prin respectiva hotărâre a Guvernului.",
+      "lawQuote": "Un sistem de rachete sol-aer PATRIOT, în configurația prezentată în anexa*) care face parte integrantă din prezenta lege, face obiectul unor acte de donație",
+      "weight": 2
+    },
+    {
+      "text": "Parlamentul este ocolit pentru un mecanism permanent de transferuri, iar textul normativ nu restrânge destinatarii la state aliate sau partenere, deși preambulul invocă acest scop; detaliile rămân la HG-uri, posibil clasificate.",
+      "article": "art. unic (art. 1 alin. (3^4))",
+      "quote": "se poate face, în condițiile legii, prin hotărâre a Guvernului, în baza aprobării Consiliului Suprem de Apărare a Țării.",
+      "weight": 2
+    },
+    {
+      "text": "Impactul bugetar nu este evaluat deloc: Secțiunea a 4-a din Nota de fundamentare este goală și lipsesc estimările de cost și fișa financiară cerută de Legea nr. 500/2002, deși se autorizează achiziții plătibile din bugetul MApN.",
+      "article": "art. unic (art. 1 alin. (3^6)) / Nota de fundamentare",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Neconcordanțe de redactare: preambulul vorbește despre transferuri «către și de la» state aliate și partenere, dar ordonanța reglementează doar cedarea și cumpărarea din SUA, nu și primirea de interceptori de la alți parteneri.",
+      "article": "preambul și art. unic (art. 1 alin. (3^4)-(3^5))",
+      "quote": "pentru a permite transferul în mod eficient către și de la statele aliate și partenere a interceptorilor PATRIOT, în funcție de evoluția",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "La aprobarea prin lege, Parlamentul ar trebui să introducă în alin. (3^4)-(3^6) un stoc minim de rezervă națională, limitarea destinatarilor la state aliate și partenere, un termen ferm pentru contractarea înlocuitorilor și un plafon maxim pentru cheltuielile suportate din bugetul MApN.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

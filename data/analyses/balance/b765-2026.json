@@ -1,0 +1,102 @@
+{
+  "slug": "b765-2026",
+  "billId": "B765/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:44:45.829Z",
+  "basis": {
+    "text": "SF-B35B8086",
+    "baseline": "2419d40d99c0c5ff",
+    "analysis": 3,
+    "prompt": 2
+  },
+  "riskScore": 3,
+  "input": {
+    "textChars": 3191,
+    "memoChars": 4536,
+    "baseline": {
+      "file": "data/baseline/b765-2026.json",
+      "key": "2419d40d99c0c5ff",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util pentru reducerea birocrației fermierilor, dar cu omisiuni tehnice care pot penaliza tocmai remorcile agricole lente și pot crea confuzii la aplicare.",
+  "good": [
+    {
+      "text": "Fermierii și proprietarii de remorci ușoare scapă de ITP-uri prea dese: tractoarele lente trec la 5 apoi 3 ani, cele rapide și remorcile (>25 km/h) la 4 apoi 2 ani, iar mașinile autopropulsate la 4 ani.",
+      "article": "art. I pct. 1-6",
+      "quote": "tractoare agricole sau forestiere cu viteză de până la 40 km/h – prima inspecție la 5 ani de la data primei înmatriculări sau înregistrări, indiferent de statul în care a avut loc aceasta, apoi la fiecare 3 ani.",
+      "weight": 2
+    },
+    {
+      "text": "Remorcile grele de marfă (>3,5 t) și cele pentru mărfuri periculoase păstrează ITP-ul anual pentru siguranța traficului, iar rulotele și remorcile apicole au o periodicitate de 4 ani, potrivită uzului sezonier.",
+      "article": "art. I pct. 1-2",
+      "quote": "- remorci și semiremorci agreate pentru transportul mărfurilor periculoase, pentru care periodicitatea este de un an; -remorci și semiremorci apicole, precum și rulotele, pentru care periodicitatea este de 4 ani;",
+      "weight": 2
+    },
+    {
+      "text": "Prima inspecție se calculează de la prima înmatriculare sau înregistrare în orice stat, prevenind ca utilajele și remorcile second-hand importate să fie tratate ca noi și scutite nejustificat de ITP.",
+      "article": "art. I pct. 2-5",
+      "quote": "prima inspecție la 4 ani de la data primei înmatriculări sau înregistrări, indiferent de statul în care a avut loc aceasta, apoi la fiecare 2 ani",
+      "weight": 2
+    },
+    {
+      "text": "ITP-urile aflate în termen la intrarea în vigoare rămân valabile până la expirare pentru categoriile enumerate la art. II, evitând drumuri și cheltuieli inutile de preschimbare.",
+      "article": "art. II",
+      "quote": "aflate în termen de valabilitate la data intrării în vigoare a prezentei legi, își mențin valabilitatea până la data expirării acestora.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Fermierii cu remorci agricole grele (>3,5 t), dar lente (până la 25 km/h), riscă să rămână la ITP anual, deși cele mai rapide trec la 4 apoi 2 ani, deoarece lit. h¹) acoperă doar vitezele de peste 25 km/h.",
+      "article": "art. I pct. 1 și 3",
+      "quote": "remorci și semiremorci având o masă totală maximă autorizată mai mare de 3.500 kg, cu excepția celor prevăzute la lit. h¹) – la un an;",
+      "weight": 2
+    },
+    {
+      "text": "Participanții la trafic sunt expuși mai mult timp defectelor de frânare sau iluminare la tractoare și remorci agricole grele (>25 km/h) prin rărirea ITP-ului, fără date despre accidente sau defecțiuni care să o justifice.",
+      "article": "art. I pct. 1, 3-5",
+      "quote": "remorci și semiremorci agricole sau forestiere din categoria R, cu o viteză maximă constructivă de peste 25 km/h – prima inspecție la 4 ani",
+      "weight": 2
+    },
+    {
+      "text": "Fermierii cu remorci agricole categoria R nu sunt incluși expres în regula tranzitorie din art. II, care omite lit. h¹), ceea ce poate provoca blocaje și interpretări la controale în trafic sau la stațiile ITP.",
+      "article": "art. II",
+      "quote": "Inspecțiile tehnice periodice ale vehiculelor prevăzute la art. 2 alin. (3) lit. h), j), k) și m) din Ordonanța Guvernului nr. 81/2000",
+      "weight": 2
+    },
+    {
+      "text": "Textul lasă neclar regimul remorcilor ușoare lente (până la 3,5 t și 25 km/h), necuprinse în lit. h) și h¹), și nu precizează de când se calculează primul termen de 4 ani pentru mașinile autopropulsate.",
+      "article": "art. I pct. 2, 3 și 6",
+      "quote": "m) mașini autopropulsate, cu excepția celor prevăzute la art. 6⁵ - la 4 ani.",
+      "weight": 1
+    },
+    {
+      "text": "Legea nu prevede un termen de tranziție pentru actualizarea sistemelor RAR și ale stațiilor ITP și conține erori de redactare (ghilimele lipsă și formulări inconsecvente privind viteza constructivă).",
+      "article": "art. I pct. 1, 3-5 și art. II",
+      "quote": "j) tractoare agricole sau forestiere cu viteză de până la 40 km/h – prima inspecție la 5 ani",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Clarificarea regimului remorcilor lente în lit. f), h) și h¹), includerea lit. h¹) în art. II, precizarea momentului de start la lit. m) și un scurt termen de tranziție pentru sistemele RAR ar elimina blocajele practice.",
+    "removes": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

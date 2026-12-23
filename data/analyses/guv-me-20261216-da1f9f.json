@@ -189,5 +189,55 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:23:06.165Z",
+    "checkedAt": "2026-12-23T19:38:30.514Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Pot fi luate bunurile firmei fără acordul ei?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Statul poate lua forțat bunurile firmelor din perimetrele miniere, fără acordul lor.",
+            "said": "Proiectul permite statului să preia forțat, prin OUG, utilajele, uzinele și stocurile firmelor private din perimetre miniere — fără acordul lor"
+          },
+          {
+            "model": "claude",
+            "says": "Firmele pot pierde bunurile fără acordul lor și pot refuza doar în două cazuri.",
+            "said": "Firmele private cu datorii la stat care dețin instalații, stocuri sau clădiri miniere într-un perimetru licențiat altcuiva pot pierde aceste bunuri fără acordul lor."
+          },
+          {
+            "model": "codex",
+            "says": "Ministerul poate porni procedura, dar transferul nu devine automat, pentru că regulile de predare-preluare și de insolvență rămân.",
+            "said": "transferul nu devine însă automat, deoarece regulile existente privind predarea-preluarea și insolvența nu sunt înlăturate expres."
+          }
+        ],
+        "text": "Firma poate refuza pornirea procedurii doar dacă are licență sau acordul titularului, dar procesul-verbal de predare-preluare se încheie și cu ea. Textul nu spune ce se întâmplă dacă nu semnează.",
+        "article": "art. I pct. 4 (art. 2 alin. (1^2))",
+        "quote": "Operatorul economic care deține activele funcționale miniere poate refuza demararea operațiunilor prevăzute la art. 1 doar daca deține licență de exploatare sau daca deține acordul titularului de licență"
+      },
+      {
+        "topic": "Băncile cu ipotecă pe bunurile miniere preluate",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Creditorii cu ipotecă rămân neprotejați și își pot pierde prioritatea, pentru că la activele miniere nu li se cere acordul.",
+            "said": "proiectul omite să includă activele funcționale miniere în această protecție, expunând băncile private și furnizorii cu garanții reale la pierderea priorității"
+          },
+          {
+            "model": "codex",
+            "says": "Faptul că acordul scris nu e cerut nu șterge ipotecile, iar dreptul comun se aplică în continuare.",
+            "said": "Această omisiune nu șterge ipotecile și nu înlătură dreptul comun."
+          }
+        ],
+        "text": "Acordul scris al creditorului e cerut doar la activele energetice și industriale. Proiectul nu îl extinde la cele miniere, dar nici nu desființează ipotecile. Nu spune ce se întâmplă cu ele la preluare.",
+        "article": "art. 2 alin. (12) din OUG nr. 60/2019",
+        "quote": "aferente activelor funcționale energetice sau activelor funcționale industriale, care sunt grevate de alte sarcini sau garanții în afara celor administrate de instituția administrației publice centrale creditoare, nu pot constitui obiectul prezentei ordonanțe de urgență decât cu acordul scris al creditorului"
+      }
+    ]
+  }
 }

@@ -1,0 +1,64 @@
+{
+  "slug": "b754-2026",
+  "billId": "B754/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:42:18.718Z",
+  "basis": {
+    "text": "SF-404C5F2F",
+    "baseline": "3b6f3ac969d49226",
+    "analysis": 1,
+    "prompt": 2
+  },
+  "riskScore": 1,
+  "input": {
+    "textChars": 924,
+    "memoChars": 1296,
+    "baseline": {
+      "file": "data/baseline/b754-2026.json",
+      "key": "3b6f3ac969d49226",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "O actualizare tehnică utilă și lipsită de riscuri, care are nevoie doar de corectarea unei greșeli de redactare.",
+  "good": [
+    {
+      "text": "Actualizează anexa legii avertizorilor în interes public cu actul în vigoare privind organizarea autorității nucleare (HG nr. 828/2024), eliminând trimiterea la o hotărâre abrogată și clarificând norma aplicabilă.",
+      "article": "art. unic",
+      "quote": "21. Hotărârea Guvernului nr. 828/2024 privind organizarea și funcționarea Comisiei Naționale pentru Controlul Activităților Nucleare;",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Modifică o singură trimitere din anexa nr. 2, fără a verifica dacă mai există și alte acte abrogate în aceeași listă, ceea ce poate impune noi legi de actualizare pentru situații similare.",
+      "article": "art. unic",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Textul articolului unic conține o greșeală de redactare („Protectția” în loc de „Protecția”) în titlul literei F, care trebuie îndreptată înainte de adoptare.",
+      "article": "art. unic",
+      "quote": "la litera F „Protectția radiologică și securitatea nucleară”, punctul 21 se modifică și va avea următorul cuprins:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corectarea greșelii de redactare „Protectția” în „Protecția” și verificarea întregii anexe nr. 2 pentru alte trimiteri abrogate ar elimina și puținele neajunsuri rămase.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

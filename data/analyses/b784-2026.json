@@ -33,7 +33,7 @@
   "consensus": {
     "riskScore": 4.7,
     "riskLevel": "yellow",
-    "plainTitle": "Naveta plătită din buzunar s-ar scădea din impozitul pe salariu, dar formula e greșită",
+    "plainTitle": "Naveta plătită din buzunar s-ar scădea din baza impozitului pe salariu, dar formula e greșită",
     "summaryTlDr": "Angajații care își plătesc singuri drumul la muncă ar primi înapoi 10% din cost: cam 35 de lei pe lună la o cheltuială de 350 de lei. Ideea e echitabilă, dar formula pentru mașina personală înmulțește kilometrii cu orele de muncă în loc de zile, iar actele cerute se potrivesc greu cu mașina proprie.",
     "initiatorClaim": "Inițiatorii spun că transportul la muncă nu este impozitat când îl plătește angajatorul, dar este când îl plătește salariatul din banii lui. Vor același tratament fiscal în ambele cazuri și reguli clare pentru firmele care decontează naveta.",
     "realityCheck": "Salariatul scade costul drumului din baza impozitului de 10%, deci recuperează o zecime din el, nu toată cheltuiala, și trebuie să depună lunar declarație, decont și documente. Pentru mașina proprie, calculul cu ore în loc de zile poate umfla de circa opt ori distanța, până la valoarea bonurilor de carburant din luna respectivă. Firmele plătitoare de impozit pe profit ar deduce integral transportul salariaților, fără plafonul de 5% pentru cheltuieli sociale și fără limita de 50% pentru vehicule.",
@@ -182,5 +182,45 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:18:09.651Z",
+    "checkedAt": "2026-12-23T19:34:45.875Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Naveta plătită din buzunar s-ar scădea din impozitul pe salariu, dar formula e greșită",
+        "proofs": [
+          {
+            "wrong": "din impozitul pe salariu",
+            "why": "Costul navetei se scade din baza de calcul a impozitului, nu din impozit, așa că impozitul scade doar cu 10% din cost.",
+            "quote": "La determinarea bazei de calcul prevăzute la alin. (2) lit. a) și b) se deduc și cheltuielile suportate de beneficiarul de venituri",
+            "article": "art. I pct. 2 (art. 78 alin. (2²))"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Ce costuri auto deduc integral firmele",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul ridică fără nicio restricție limita de 50% pentru mașinile firmelor și deschide breșe fiscale.",
+            "said": "elimină fără restricții plafonul de 50% pentru mașinile firmelor, deschizând breșe fiscale pe seama bugetelor locale"
+          },
+          {
+            "model": "codex",
+            "says": "Scutirea de limită privește doar cheltuielile cu transportul salariaților, nu toate costurile unei mașini.",
+            "said": "Derogarea privește cheltuielile de transport reglementate, nu automat toate costurile unui autoturism."
+          }
+        ],
+        "text": "Scutirea de limita de 50% acoperă doar ce cheltuie angajatorul pe transportul salariaților între casă și locul de muncă, nu orice cost auto. Are dreptate ChatGPT.",
+        "article": "art. I pct. 1 (art. 25 alin. (2²))",
+        "quote": "pentru transportul salariaților între locul convenit cu angajatorul, domiciliul sau, după caz, reședința acestora și locul de muncă, aferente de muncă, sunt deductibile integral la determinarea rezultatului fiscal și nu intră sub incidența alin. (3) lit. b) și l)"
+      }
+    ]
+  }
 }

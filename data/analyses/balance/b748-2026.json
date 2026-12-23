@@ -1,0 +1,59 @@
+{
+  "slug": "b748-2026",
+  "billId": "B748/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:41:21.761Z",
+  "basis": {
+    "text": "SF-7888364F",
+    "baseline": "fde9a52bb9eb877e",
+    "analysis": 1,
+    "prompt": 2
+  },
+  "riskScore": 1,
+  "input": {
+    "textChars": 1040,
+    "memoChars": 1485,
+    "baseline": {
+      "file": "data/baseline/b748-2026.json",
+      "key": "fde9a52bb9eb877e",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O curățare tehnică utilă și lipsită de riscuri, dar ușor incompletă pentru că lasă în alineatul următor numele vechii agenții.",
+  "good": [
+    {
+      "text": "Elimină trimiterea la Legea nr. 95/2016, deja abrogată, și păstrează regimul de protecție din OUG nr. 57/2007, făcând legea mai clară pentru proprietari, constructori și autorități.",
+      "article": "art. unic",
+      "quote": "Managementul și intervențiile în cadrul ariilor naturale protejate se fac potrivit Ordonanței de urgență a Guvernului nr. 57/2007 privind regimul ariilor naturale protejate, conservarea habitatelor naturale, a florei și faunei sălbatice, cu modificările și completările ulterioare.",
+      "lawQuote": "și Legii nr. 95/2016 privind înființarea Agenției Naționale pentru Arii Naturale Protejate și pentru modificarea Ordonanței de urgență a Guvernului nr. 57/2007",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Corectura este incompletă: art. 197 alin. (3), rămas nemodificat, păstrează vechea denumire „Agenția Națională pentru Arii Naturale Protejate” în locul actualei Agenții Naționale pentru Mediu și Arii Protejate.",
+      "article": "art. unic",
+      "quote": "La articolul 197 din Legea nr. 169/2026 privind Codul amenajării teritoriului, urbanismului și construcțiilor, publicată în Monitorul Oficial al României, Partea I, nr. 661 din 10 august 2026, alineatul (2) se modifică",
+      "lawQuote": "Ministerul responsabil în domeniul amenajării teritoriului, urbanismului și construcțiilor asigură, împreună cu Agenția Națională pentru Arii Naturale Protejate, elaborarea de regulamente-cadru de urbanism și ghiduri de arhitectură",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Extinderea modificării și la art. 197 alin. (3), pentru a înlocui vechea denumire a agenției cu „Agenția Națională pentru Mediu și Arii Protejate”.",
+    "removes": [
+      0
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

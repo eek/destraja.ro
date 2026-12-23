@@ -177,5 +177,32 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:06:30.234Z",
+    "checkedAt": "2026-12-23T19:28:29.915Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Cine verifică abuzurile: doar spitalul sau și autoritățile",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Verificarea abuzurilor rămâne exclusiv la conducerea aceluiași spital.",
+            "said": "lasă verificarea abuzurilor exclusiv în mâna conducerii aceluiași spital"
+          },
+          {
+            "model": "claude",
+            "says": "Pe lângă verificarea internă, proiectul prevede și controlul autorităților sanitare.",
+            "said": "chiar dacă textul descrie numai verificarea internă și controlul autorităților sanitare"
+          }
+        ],
+        "text": "Cererea pacientului se rezolvă în spital. Respectarea regulilor o controlează însă și Ministerul Sănătății și direcțiile de sănătate publică, care pot cere reevaluarea imediată. Are dreptate Claude.",
+        "article": "art. 175¹⁰ alin. (1), introdus prin art. I",
+        "quote": "Controlul respectării dispozițiilor prezentului capitol se exercită de Ministerul Sănătății, prin structurile cu atribuții de inspecție sanitară de stat, și de direcțiile de sănătate publică județene"
+      }
+    ]
+  }
 }

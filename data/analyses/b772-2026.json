@@ -182,5 +182,37 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:11:59.743Z",
+    "checkedAt": "2026-12-23T19:32:24.678Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Poate funcționarul ataca în instanță ordinul de imputare",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Pentru funcționari, ordinul de imputare al conducătorului e direct executoriu, spre deosebire de ceilalți, care pot fi obligați doar prin instanță.",
+            "said": "pentru funcționari, imputarea se face direct prin ordin executoriu al conducătorului"
+          },
+          {
+            "model": "claude",
+            "says": "Funcționarul poate ataca ordinul în instanță, iar ordinul devine executoriu doar dacă nu e contestat.",
+            "said": "Funcționarul poate contesta ordinul în instanță; dacă nu o face, ordinul devine titlu executoriu."
+          },
+          {
+            "model": "codex",
+            "says": "Contestarea ordinului de imputare în contencios administrativ rămâne, fiindcă art. 500 alin. (2)–(3) nu se schimbă.",
+            "said": "pentru funcționari rămâne aplicabilă contestarea imputării în contencios administrativ, deoarece art. 500 alin. (2)–(3) nu este eliminat"
+          }
+        ],
+        "text": "Proiectul nu modifică art. 500 alin. (2)–(3): funcționarul poate ataca ordinul în contencios administrativ, iar ordinul devine titlu executoriu doar dacă nu e atacat sau acțiunea e respinsă. Au dreptate Claude și ChatGPT.",
+        "article": "art. 500 alin. (3) din Codul administrativ",
+        "quote": "Ordinul sau dispoziția de imputare rămasă definitivă ca urmare a neintroducerii ori respingerii acțiunii la instanța de contencios administrativ constituie titlu executoriu."
+      }
+    ]
+  }
 }

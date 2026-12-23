@@ -198,5 +198,37 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-23T19:17:01.411Z",
+    "checkedAt": "2026-12-23T19:35:49.803Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Plățile cash către magazinele cash and carry",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Plățile către cash and carry rămân limitate la 50.000 lei în total pe zi, spre deosebire de celelalte plăți către firme.",
+            "said": "Incoerent, la lit. d), plățile către magazinele cash and carry rămân limitate la un plafon zilnic total de 50.000 lei."
+          },
+          {
+            "model": "claude",
+            "says": "Toți comercianții ar avea același plafon de 50.000 lei, deci regula devine egală pentru ei.",
+            "said": "iar după proiect toți ar avea 50.000 lei. Regula devine mai simplă și egală pentru comercianți."
+          },
+          {
+            "model": "codex",
+            "says": "Diferența de sumă dispare, dar magazinele cash and carry păstrează un plafon total zilnic pentru plățile de la același plătitor.",
+            "said": "dispare diferența valorică dintre furnizorii obișnuiți și magazinele cash and carry, dar acestea din urmă păstrează un plafon total zilnic pentru plățile primite de la același plătitor."
+          }
+        ],
+        "text": "La furnizorii obișnuiți rămâne doar plafonul de 50.000 lei pe persoană, iar la cash and carry rămâne un plafon zilnic total de 50.000 lei, deci regula nu e egală. Au dreptate Gemini și ChatGPT.",
+        "article": "art. unic pct. 1, art. 3 alin. (1) lit. d)",
+        "quote": "plăți către magazinele de tipul cash and carry, care sunt organize și funcționează în baza legislației în vigoare, în limita unui plafon zilnic total de 50.000 lei"
+      }
+    ]
+  }
 }

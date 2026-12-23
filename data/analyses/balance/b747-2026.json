@@ -1,0 +1,58 @@
+{
+  "slug": "b747-2026",
+  "billId": "B747/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T19:40:42.550Z",
+  "basis": {
+    "text": "SF-EC956B83",
+    "baseline": "7eaa22452d09116f",
+    "analysis": 1,
+    "prompt": 2
+  },
+  "riskScore": 1,
+  "input": {
+    "textChars": 1722,
+    "memoChars": 1439,
+    "baseline": {
+      "file": "data/baseline/b747-2026.json",
+      "key": "7eaa22452d09116f",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O actualizare tehnică inofensivă care curăță legea de două trimiteri abrogate din 2011, fără efecte negative pentru chiriași, necesitând doar mici corecții de redactare.",
+  "good": [
+    {
+      "text": "Elimină trimiterile la art. 31 și 32 din Legea nr. 114/1996, abrogate din 2011, păstrând regulile active privind chiria nominală și plafonarea pentru chiriașii evacuați din case retrocedate.",
+      "article": "art. unic",
+      "quote": "Stabilirea chiriei nominale se face cu respectarea prevederilor cap. III din Ordonanța de urgență a Guvernului nr. 40/1999, coroborate cu prevederile art. 44 și 45 din Legea nr. 114/1996, republicată, cu modificările și completările ulterioare",
+      "lawQuote": "Stabilirea chiriei nominale se face cu respectarea prevederilor cap. III din Ordonanța de urgență a Guvernului nr. 40/1999, coroborate cu prevederile art. 31, 32, 44 și 45 din Legea nr. 114/1996, republicată, cu modificările și completările ulterioare",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Textul proiectului conține scăpări minore de redactare: repetă titlul legii imediat după formula introductivă și omite ghilimelele de închidere la finalul alineatului modificat.",
+      "article": "formula introductivă și art. unic",
+      "quote": "la propunerea primarului/primarului general, cu aprobarea consiliului local sau, după caz, a Consiliului General al Municipiului București.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Eliminarea titlului duplicat și adăugarea ghilimelelor de închidere la finalul alineatului modificat rezolvă singurele scăpări ale proiectului.",
+    "removes": [
+      0
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 2,
+    "verified": 2,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

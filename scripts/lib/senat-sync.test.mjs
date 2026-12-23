@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { queueTexts, readQueuedTexts, rereadQueue, rereadKept, syncBills } from './senat-sync.mjs';
+import { isRequestLetter, queueTexts, readQueuedTexts, rereadQueue, rereadKept, syncBills } from './senat-sync.mjs';
 import { awakeClock } from './awake-clock.mjs';
 
 // Ziua de 25 noiembrie 2026, în mic: lista în consultare are un proiect vechi și unul nou (B660), iar fișierul mai are
@@ -236,6 +236,22 @@ test('readQueuedTexts: cele mai vechi întâi, coada salvată după fiecare, iar
   assert.deepEqual(saves, [['b583-2026', 'b544-2026'], ['b583-2026']]);
   assert.deepEqual(r, { due: 3, done: 2, failed: 0, left: 1 });
   assert.deepEqual(Object.keys(q), ['b583-2026']);
+});
+
+test('cererea de avize așteaptă după celelalte documente, până apare la proiect și altceva de citit', async () => {
+  assert.ok(isRequestLetter('other_AV'));
+  for (const name of ['aviz_LG', 'other_DE', 'forma_initiatorului', 'expunere_motive']) assert.ok(!isRequestLetter(name));
+  const q = {};
+  queueTexts(q, 'b700-2026', [], '2026-12-23T08:00:00Z', { late: true });
+  queueTexts(q, 'b701-2026', [], '2026-12-23T08:01:00Z', { late: true });
+  queueTexts(q, 'b576-2026', [], '2026-12-23T10:00:00Z');
+  queueTexts(q, 'b701-2026', ['aviz_LG'], '2026-12-24T08:00:00Z'); // a venit și un aviz
+  queueTexts(q, 'b576-2026', [], '2026-12-24T08:00:00Z', { late: true }); // avea deja altceva de citit
+  assert.deepEqual(q['b701-2026'], { since: '2026-12-23T08:01:00Z', reread: ['aviz_LG'] });
+  assert.deepEqual(q['b700-2026'], { since: '2026-12-23T08:00:00Z', reread: [], late: true });
+  const read = [];
+  await readQueuedTexts(q, { read: async (slug) => read.push(slug), log: () => {} });
+  assert.deepEqual(read, ['b701-2026', 'b576-2026', 'b700-2026']);
 });
 
 test('readQueuedTexts: un proiect cu eroare trece la coada cozii și nu le blochează pe celelalte', async () => {

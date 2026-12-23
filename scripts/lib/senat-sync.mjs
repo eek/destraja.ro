@@ -168,23 +168,39 @@ export async function syncBills({
 }
 
 // ── Textele documentelor noi ale proiectelor recitite ──
-// Coada: { slug: { since, reread } }. `reread` sunt textele de citit din nou chiar dacă există (PDF-ul a fost înlocuit de
-// altul, dropSuperseded din lib/pdf-text.mjs); documentele fără text le găsește oricum writeBillTexts.
+// Coada: { slug: { since, reread, late } }. `reread` sunt textele de citit din nou chiar dacă există (PDF-ul a fost înlocuit
+// de altul, dropSuperseded din lib/pdf-text.mjs); documentele fără text le găsește oricum writeBillTexts. `late`: proiectul
+// mai are de citit doar cererea de avize, deci stă după celelalte.
+
+/**
+ * Cererea de avize („adresa pentru aviz…”, 26b700AV.pdf) e aceeași scrisoare a Senatului către prim-ministru și către
+ * cei care dau avize, pusă la fiecare proiect din ședința Biroului permanent. Nicio analiză nu o citește. Pe 23 decembrie
+ * 2026 MinerU a citit-o de vreo 40 de ori, câte 18 pagini, și a ținut prima publicare pe loc o oră și jumătate; de atunci
+ * așteaptă la coada lui --texte.
+ */
+export const isRequestLetter = (name) => name === 'other_AV';
 
 /** Pune proiectul în coadă (sau îi adaugă textele de recitit), păstrând locul pe care îl avea. */
-export function queueTexts(queue, slug, reread = [], at = new Date().toISOString()) {
+export function queueTexts(queue, slug, reread = [], at = new Date().toISOString(), { late = false } = {}) {
   const cur = queue[slug];
-  queue[slug] = { since: cur?.since ?? at, reread: [...new Set([...(cur?.reread ?? []), ...reread])] };
+  queue[slug] = {
+    since: cur?.since ?? at,
+    reread: [...new Set([...(cur?.reread ?? []), ...reread])],
+    ...(late && (!cur || cur.late) && { late: true }),
+  };
   return queue;
 }
 
 /**
- * Citește textele proiectelor din coadă, cele intrate de cel mai mult timp întâi, și salvează coada după fiecare. Când
+ * Citește textele proiectelor din coadă, cele intrate de cel mai mult timp întâi (după ele, cele care mai au doar cererea
+ * de avize), și salvează coada după fiecare. Când
  * `stop()` spune că timpul s-a terminat nu mai începe altul; ce rămâne vine a doua zi, tot primele. `read(slug, reread)`
  * citește textele (writeBillTexts); dacă aruncă, proiectul trece la coada cozii, ca să nu le blocheze pe celelalte.
  */
 export async function readQueuedTexts(queue, { read, save = () => {}, stop = () => false, log = console.log, at = () => new Date().toISOString() }) {
-  const slugs = Object.keys(queue).sort((a, b) => queue[a].since.localeCompare(queue[b].since) || a.localeCompare(b));
+  const slugs = Object.keys(queue).sort(
+    (a, b) => Number(queue[a].late ?? false) - Number(queue[b].late ?? false) || queue[a].since.localeCompare(queue[b].since) || a.localeCompare(b),
+  );
   if (!slugs.length) {
     log('📄 Niciun document nou de citit la proiectele recitite.');
     return { due: 0, done: 0, failed: 0, left: 0 };

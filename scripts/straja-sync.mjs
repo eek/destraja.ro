@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { dropSuperseded, textName, writeBillTexts } from './lib/pdf-text.mjs';
 import { todayBucharest } from './lib/web.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
-import { queueTexts, readQueuedTexts, syncBills } from './lib/senat-sync.mjs';
+import { isRequestLetter, queueTexts, readQueuedTexts, syncBills } from './lib/senat-sync.mjs';
 import { awakeClock } from './lib/awake-clock.mjs';
 import { bucharestTime, mergeBills, neededPdfs, senatStep, shortError, sourceLine } from './lib/senat-vm.mjs';
 import os from 'node:os';
@@ -382,17 +382,18 @@ async function loadPdfParse() {
   }
 }
 
-/** Textele PDF-urilor unui proiect (writeBillTexts), cu `reread` textele de citit din nou. */
-async function readTexts(slug, reread = []) {
+/** Textele PDF-urilor unui proiect (writeBillTexts), cu `reread` textele de citit din nou și `skip` cele lăsate pe mai târziu. */
+async function readTexts(slug, reread = [], skip = undefined) {
   const pdfParse = await loadPdfParse();
   if (!pdfParse) return {};
-  return writeBillTexts(path.join(PDF_DIR, slug), path.join(TEXT_DIR, slug), { pdfParse, cacheDir: path.join(ROOT_DIR, '.cache', 'ocr'), reread });
+  return writeBillTexts(path.join(PDF_DIR, slug), path.join(TEXT_DIR, slug), { pdfParse, cacheDir: path.join(ROOT_DIR, '.cache', 'ocr'), reread, skip });
 }
 
 /**
  * Descarcă PDF-urile noi ale proiectului. Cu `texts` le citește și textul acum (proiectele din lista în consultare, pe
- * care le analizăm azi); fără, proiectul intră în coada lui --texte, dacă a venit ceva nou. `pulled`: câte PDF-uri au
- * venit chiar acum de pe VM (sunt noi, deși fișierul există deja).
+ * care le analizăm azi), în afară de cererea de avize (isRequestLetter), care intră în coada lui --texte; fără, toate
+ * intră în coadă, dacă a venit ceva nou. `pulled`: câte PDF-uri au venit chiar acum de pe VM (sunt noi, deși fișierul
+ * există deja).
  */
 async function downloadPdfsAndExtractText(bill, shouldDownload = false, { texts = true, pulled = 0 } = {}) {
   if (!shouldDownload) return {};
@@ -418,16 +419,27 @@ async function downloadPdfsAndExtractText(bill, shouldDownload = false, { texts 
   const reread = dropSuperseded(billPdfDir, (bill.pdfs || []).map((pdf) => `${pdf.type}_${path.basename(pdf.url)}`));
   // Pe VM nu se citesc texte: Mac-ul le citește după ce aduce PDF-urile (syncFromVm).
   if (IS_VM) return {};
-  if (texts) return readTexts(bill.slug, reread);
+  if (texts) {
+    const read = await readTexts(bill.slug, reread.filter((name) => !isRequestLetter(name)), isRequestLetter);
+    const letters = reread.filter(isRequestLetter);
+    if (letters.length || withoutText(bill.slug).some(isRequestLetter)) {
+      saveTextsQueue(queueTexts(readTextsQueue(), bill.slug, letters, undefined, { late: true }));
+    }
+    return read;
+  }
   added += pulled;
   // Coada se scrie pe loc: o oprire a pasului după descărcare nu pierde ce e de citit (fișierul PDF există deja, deci
   // rularea următoare nu l-ar mai vedea ca nou). Intră și proiectele cu un PDF încă fără text (o citire căzută ieri),
   // cum le găsea până acum recitirea, care le citea pe loc.
-  if (added || reread.length || withoutText(bill.slug)) saveTextsQueue(queueTexts(readTextsQueue(), bill.slug, reread));
+  const unread = withoutText(bill.slug);
+  if (added || reread.length || unread.length) {
+    const waiting = [...unread, ...reread];
+    saveTextsQueue(queueTexts(readTextsQueue(), bill.slug, reread, undefined, { late: waiting.length > 0 && waiting.every(isRequestLetter) }));
+  }
   return {};
 }
 
-/** Are proiectul un PDF fără text notat în _meta.json? */
+/** Textele PDF-urilor proiectului care nu sunt notate în _meta.json. */
 function withoutText(slug) {
   let meta = {};
   try {
@@ -435,7 +447,11 @@ function withoutText(slug) {
   } catch {
     // fără meta: niciun text
   }
-  return fs.readdirSync(path.join(PDF_DIR, slug)).some((f) => /\.pdf$/i.test(f) && !meta[textName(f)]);
+  return fs
+    .readdirSync(path.join(PDF_DIR, slug))
+    .filter((f) => /\.pdf$/i.test(f))
+    .map((f) => textName(f))
+    .filter((name) => !meta[name]);
 }
 
 function addDays(iso, n) {

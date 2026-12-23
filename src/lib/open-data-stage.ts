@@ -197,7 +197,13 @@ export function senateStage(b: SenateInput, today: string): Stage {
   };
 }
 
-const BEFORE_VOTE: StatusKey[] = ['avize', 'comisii', 'raport', 'plen', 'adoptat_prima', 'respins_prima', 'reexaminare'];
+const BEFORE_VOTE: StatusKey[] = ['avize', 'comisii', 'raport', 'plen', 'adoptat_prima', 'respins_prima', 'reexaminare', 'predat_senat'];
+
+/** Ultima zi a consultării deschise la Senat, la un proiect pe care i l-a dat Camera; altfel null. */
+export function openSenateConsultation(st: BillStatus, today: string): string | null {
+  const window = st.senat && senateStage(st.senat, today).window;
+  return window?.status === 'open' ? window.closes_on : null;
+}
 
 export interface ChamberInput {
   status: BillStatus;
@@ -208,6 +214,10 @@ export interface ChamberInput {
 /** Stadiul din fișa Camerei (resolveStatus), cu fereastra de consultare a Camerei, dacă există. */
 export function chamberStage({ status: st, consultation }: ChamberInput, today: string): Stage {
   const key = st.key;
+  // Dat de Cameră Senatului: stadiul de acolo, cu consultarea lui. „pt. informare” nu spune nimic nou: așa scrie Senatul la
+  // orice proiect primit, până hotărăște că îl dezbate el (B548/2026).
+  const there = st.senat && !/informare/.test(fold(st.senat.stage)) ? senateStage(st.senat, today) : null;
+  if (there) return there;
   const inDebate = BEFORE_VOTE.includes(key);
   // resolveStatus pune stage = 'senat' când proiectul e acum la Senat (la comisii, cu raport, în plen, în reexaminare) și,
   // după votul primei camere, stage = 'senat' dacă a votat Camera (urmează Senatul), 'comisii' dacă a votat Senatul.
@@ -247,12 +257,15 @@ export function chamberStage({ status: st, consultation }: ChamberInput, today: 
       promulgat: 'law',
       lege: 'law',
       respins_definitiv: 'rejected',
+      predat_senat: 'committees',
+      intors_camera: 'closed',
       incheiat: 'closed',
     } as Record<StatusKey, Phase>
   )[key];
   const open = window.status === 'open' ? `Consultarea publică a Camerei e deschisă până pe ${window.closes_on} inclusiv: acolo se trimite formal o propunere. ` : '';
   let guidance: string;
-  if (!inDebate) guidance = key === 'ccr_admis' ? 'Legea e la Curtea Constituțională sau în urma deciziei ei; cetățenii nu mai au un canal în procedură.' : 'Proiectul nu mai e în dezbatere în Parlament; nu mai e nimic de trimis.';
+  if (key === 'intors_camera') guidance = `${st.title}: acolo se poate interveni.`;
+  else if (!inDebate) guidance = key === 'ccr_admis' ? 'Legea e la Curtea Constituțională sau în urma deciziei ei; cetățenii nu mai au un canal în procedură.' : 'Proiectul nu mai e în dezbatere în Parlament; nu mai e nimic de trimis.';
   else if (atSenate)
     guidance = `${open}Proiectul e acum la Senat. Poți trimite o propunere motivată, pe e-mail, comisiei sesizate de la Senat (o găsești pe fișa Senatului). ${NOT_GUARANTEED}`;
   else if (key === 'avize' || key === 'comisii')

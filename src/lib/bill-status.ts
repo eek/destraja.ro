@@ -1,5 +1,6 @@
-import type { CdepSheet } from './cdep';
-import { stageOf, type StageKey } from './cdep-text';
+import type { CdepSheet, Handover } from './cdep';
+import { handedToSenate, stageOf, type StageKey } from './cdep-text';
+import { senateStage, type Phase, type SenateInput } from './open-data-stage';
 
 /**
  * Unde e un proiect de la Cameră și ce urmează, din pașii datați ai fișei și din stadiul scris pe ea (fișa e citită
@@ -27,6 +28,8 @@ export type StatusKey =
   | 'promulgat'
   | 'lege'
   | 'respins_definitiv'
+  | 'predat_senat'
+  | 'intors_camera'
   | 'incheiat';
 
 export interface StatusDeadline {
@@ -61,6 +64,8 @@ export interface BillStatus {
   returned: string | null;
   /** Stadiul de pe fișă, fără titlul votat lipit la coadă. */
   sheetStage: string;
+  /** Fișa de la Senat a unui proiect pe care i l-a dat Camera, când o știm: de acolo vin consultarea și pașii de acum. */
+  senat: SenateInput | null;
 }
 
 type Chamber = 'Camera Deputaților' | 'Senatul';
@@ -178,12 +183,30 @@ const CHIP: Record<StatusKey, string> = {
   promulgat: 'Promulgat',
   lege: 'Lege',
   respins_definitiv: 'Respins definitiv',
+  predat_senat: 'Trecut la Senat',
+  intors_camera: 'Întors la Cameră',
   incheiat: 'Încheiat',
 };
 
-export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: string }, today: string): BillStatus {
+// Un proiect dat de Cameră Senatului și terminat acolo: ce spune fișa Senatului devine starea lui.
+const ENDED_AT_SENATE: Partial<Record<Phase, StatusKey>> = {
+  withdrawn: 'incheiat',
+  closed: 'incheiat',
+  rejected: 'respins_definitiv',
+  after_final_vote: 'adoptat_parlament',
+  law: 'lege',
+  sent_to_other_chamber: 'intors_camera',
+};
+
+export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: string; urmare?: Handover }, today: string): BillStatus {
   const f = bill.fisa;
-  const decisional = chamberOf(f.cameraDecizionala);
+  // Camera l-a dat Senatului, ca primă cameră (desesizare): procedura de la Cameră s-a încheiat, proiectul nu.
+  const handed = bill.urmare?.on ?? handedToSenate(f);
+  const back = bill.urmare?.camera ?? null;
+  // Fișa Senatului spune ceva nou doar dacă are un pas de atunci încoace: până îl înregistrează, scrie încă stadiul vechi.
+  const senat = !back && bill.urmare?.senat && (bill.urmare.senat.last ?? '') >= bill.urmare.on ? bill.urmare.senat : null;
+  const there = senat && senateStage(senat, today);
+  const decisional = handed ? 'Camera Deputaților' : chamberOf(f.cameraDecizionala);
   // „Camera Deputaților + Senatul” (fiecare decide pe partea ei) sau o lege votată de camerele reunite: nu există o
   // singură cameră decizională; votul e final când au adoptat-o amândouă.
   const split = !decisional && /camer/.test(plain(f.cameraDecizionala ?? '')) && /senat/.test(plain(f.cameraDecizionala ?? ''));
@@ -330,7 +353,13 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
   const foldedNow = folded as StatusKey | null;
   const laterThan = (k: StatusKey) => foldedNow !== null && AFTER_VOTE.indexOf(foldedNow) > AFTER_VOTE.indexOf(k);
   let key: StatusKey;
-  if (!sheet) {
+  if (handed) {
+    at = 'Senatul';
+    key = back ? 'intors_camera' : ((there && ENDED_AT_SENATE[there.phase]) ?? 'predat_senat');
+    const after = key === 'predat_senat' ? ', ca primă cameră' : key === 'intors_camera' ? `; de acolo ${back ? 's-a întors' : 'se întoarce'} cu număr nou` : '';
+    details[key] = `Camera l-a trimis Senatului pe ${ro(handed)}${after}.`;
+    lawNr = there?.status.match(/^Legea nr\. (\S+)/)?.[1] ?? lawNr;
+  } else if (!sheet) {
     if (foldedNow) key = foldedNow;
     else {
       const s = stageOf(bill.stadiu);
@@ -491,16 +520,28 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
       title = 'Respins definitiv';
       nextLabel = null;
       break;
+    case 'predat_senat':
+      stage = 'senat';
+      title = 'Trecut la Senat, care votează primul';
+      next = 'Comisiile și votul Senatului, apoi Camera Deputaților, care decide la final.';
+      if (there?.window.status === 'open') deadlines.push({ kind: 'procedural', label: 'Consultarea publică la Senat', date: there.window.closes_on! });
+      break;
+    case 'intors_camera':
+      // Odată întors, numărul vechi s-a închis: proiectul stă în liste cu cel nou, o singură dată.
+      stage = back ? 'incheiat' : 'senat';
+      title = back ? `Întors la Cameră ca ${back.numar}` : 'Trimis de Senat la Cameră';
+      nextLabel = null;
+      break;
     case 'incheiat':
       stage = 'incheiat';
-      title = 'Procedură încheiată';
+      title = there?.status ?? 'Procedură încheiată';
       detail = detail ?? (sheetStage ? `Pe fișa Camerei: ${sheetStage}.` : null);
       nextLabel = null;
       break;
   }
 
   const oug = /aprobarea ordonantei de urgenta/.test(plain(bill.titlu ?? ''));
-  const beforeVote: StatusKey[] = ['avize', 'comisii', 'raport', 'plen', 'adoptat_prima', 'respins_prima', 'reexaminare'];
+  const beforeVote: StatusKey[] = ['avize', 'comisii', 'raport', 'plen', 'adoptat_prima', 'respins_prima', 'reexaminare', 'predat_senat'];
   const afterVote: StatusKey[] = ['adoptat_parlament', 'depus_ccr', 'la_presedinte', 'sesizat_ccr', 'ccr_respins'];
   const note = !oug
     ? null
@@ -524,5 +565,6 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
     hasReport,
     returned,
     sheetStage,
+    senat,
   };
 }

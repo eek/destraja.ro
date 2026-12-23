@@ -321,7 +321,7 @@ export default async function BillDetailPage({ params }: PageProps) {
                     closed={null}
                   />
                 ) : (
-                  where.chamber && <ChamberPrimary sheet={where.chamber.bill} action={chamberAct} billId={bill.id} builtOn={builtOn} />
+                  where.chamber && <ChamberPrimary until={where.chamber.bill.fisa.consultare?.termen ?? null} action={chamberAct} billId={bill.id} builtOn={builtOn} />
                 )
               }
               slug={slug}

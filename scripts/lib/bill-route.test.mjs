@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 
 register('./ts-resolve.mjs', import.meta.url);
 const { billRoute, chamberVotes } = await import('../../src/lib/bill-route.ts');
-const { senateStage, chamberStage, publishedLaw } = await import('../../src/lib/open-data-stage.ts');
+const { senateStage, chamberStage, openSenateConsultation, publishedLaw } = await import('../../src/lib/open-data-stage.ts');
 const { resolveStatus } = await import('../../src/lib/bill-status.ts');
 
 const TODAY = '2026-12-22';
@@ -83,4 +83,69 @@ test('Pl-x 782/2026: așteaptă avizele, deci e la comisii, nu în plen', () => 
   assert.equal(status.key, 'avize');
   const r = route(stage, { first: 'camera', open: 'camera', consultation: undefined });
   assert.equal(here(r), 'Comisiile Camerei');
+});
+
+// ─── Proiectele date de Cameră Senatului (desesizare) ────────────────────────────────────────────────────────────────
+
+const ENDED = 'procedura legislativa încetata';
+const HANDOVER = { camera: 'Camera Deputaților', data: '25.11.2026', actiune: 'încetarea procedurii legislative prin desesizarea Camerei Deputatilor; înaintare la Senat.' };
+const b668 = { id: 'B668/2026', slug: 'b668-2026', path: null, url: 'https://www.senat.ro/', opinii: 0, last: '2026-12-15', stage: 'înregistrat la Senat pt. dezbatere', consultationDeadline: '2026-12-26' };
+const handed = (over = {}, day = TODAY) => {
+  const bill = { ...sheet(ENDED, [HANDOVER], 'Senatul'), urmare: { on: '2026-11-25', senat: b668, camera: null, ...over } };
+  const status = resolveStatus(bill, day);
+  return { status, stage: chamberStage({ status, consultation: null }, day) };
+};
+
+test('Pl-x 721/2026: dat de Cameră Senatului, nu încheiat; consultarea de la Senat, apoi comisiile lui', () => {
+  const { status, stage } = handed();
+  assert.deepEqual([status.chip, status.stage, status.title], ['Trecut la Senat', 'senat', 'Trecut la Senat, care votează primul']);
+  assert.equal(status.detail, 'Camera l-a trimis Senatului pe 25 noiembrie 2026, ca primă cameră.');
+  assert.deepEqual(status.deadlines.map((d) => d.date), ['2026-12-26']);
+  assert.equal(openSenateConsultation(status, TODAY), '2026-12-26');
+  assert.deepEqual([stage.current_chamber, stage.phase, stage.in_debate], ['senat', 'public_consultation', true]);
+  const r = route(stage, { consultation: 'până pe 26 decembrie 2026' });
+  assert.equal(here(r), 'Consultare publică');
+  assert.equal(r.steps[4].detail, 'decide la final', 'Camera votează a doua');
+  // A doua zi după termen.
+  const after = handed({}, '2026-12-27');
+  assert.equal(openSenateConsultation(after.status, '2026-12-27'), null);
+  assert.deepEqual(after.status.deadlines, []);
+  assert.equal(here(route(after.stage)), 'Comisiile Senatului');
+});
+
+test('dat Senatului, fără fișa de acolo: tot la Senat, din pasul de pe fișa Camerei', () => {
+  const bill = sheet(ENDED, [HANDOVER], 'Senatul');
+  const { status, stage } = chamber(bill);
+  assert.equal(status.key, 'predat_senat');
+  assert.deepEqual([stage.current_chamber, stage.in_debate, stage.deadlines.length], ['senat', true, 0]);
+  // Pl-x 144/2026: doar cererea comisiei, aprobată în Biroul permanent.
+  const asked = { ...HANDOVER, actiune: 'prezentare în Biroul Permanent al Camerei Deputatilor Solicitarea Comisiei pentru învățământ de transmitere a propunerii legislative către Senat, în calitate de primă Cameră sesizată, a fost aprobată' };
+  assert.equal(chamber(sheet(ENDED, [asked], 'Senatul')).status.key, 'predat_senat');
+});
+
+test('B548/2026: „pt. informare” sau un stadiu dinaintea predării nu mută proiectul de la Senat', () => {
+  const info = handed({ senat: { ...b668, stage: 'înregistrat la Senat pt. informare', consultationDeadline: '2026-11-06' } });
+  assert.deepEqual([info.status.key, info.stage.current_chamber, info.stage.phase], ['predat_senat', 'senat', 'committees']);
+  const late = handed({ senat: { ...b668, stage: 'Trimis la Cameră pentru dezbatere', last: '2026-11-14' } });
+  assert.deepEqual([late.status.key, late.stage.current_chamber], ['predat_senat', 'senat']);
+});
+
+test('după Senat: retras acolo, trimis la Cameră sau întors cu număr nou', () => {
+  const gone = handed({ senat: { ...b668, stage: 'Retras de către iniţiator' } });
+  assert.deepEqual([gone.status.key, gone.status.title, gone.stage.in_debate], ['incheiat', 'Retras de inițiator', false]);
+  const sent = handed({ senat: { ...b668, stage: 'Trimis la Cameră pentru dezbatere' } });
+  assert.deepEqual([sent.status.title, sent.status.stage, sent.stage.current_chamber], ['Trimis de Senat la Cameră', 'senat', 'camera']);
+  const back = handed({ senat: null, camera: { slug: 'plx-748-2026', numar: 'Pl-x 748/2026' } });
+  assert.deepEqual([back.status.chip, back.status.title, back.status.next], ['Întors la Cameră', 'Întors la Cameră ca Pl-x 748/2026', null]);
+  assert.deepEqual([back.stage.in_debate, back.stage.guidance], [false, 'Întors la Cameră ca Pl-x 748/2026: acolo se poate interveni.']);
+});
+
+test('o procedură chiar încheiată rămâne „Încheiat”; o desesizare a Senatului sau a unei comisii nu schimbă nimic', () => {
+  const key = (stadiu, ...actiuni) => chamber(sheet(stadiu, actiuni.map((actiune) => ({ ...HANDOVER, actiune })), 'Senatul')).status.key;
+  assert.equal(key('procedura legislativa încetata prin retragere de catre initiator', 'încetarea procedurii legislative prin retragere de catre initiator'), 'incheiat');
+  assert.equal(key(ENDED, 'prezentare în Biroul Permanent al Camerei Deputatilor'), 'incheiat', 'fișa nu spune de ce');
+  assert.equal(key('procedura legislativa încetata prin respingere definitiva de catre Senat', HANDOVER.actiune, 'respinsa de catre Senat'), 'respins_definitiv');
+  // Pl-x 266/2025 și PL-x 319/2020.
+  assert.equal(key('raport depus; urmeaza sa intre pe ordinea de zi', 'prezentare în Biroul Permanent al Camerei Deputatilor desesizare Senat'), 'raport');
+  assert.equal(key('trimis pentru raport la comisiile permanente ale Camerei Deputatilor', 's-a aprobat solicitarea de desesizare a Comisiei pt. industrii'), 'comisii');
 });

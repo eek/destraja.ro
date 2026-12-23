@@ -190,6 +190,9 @@ test('unde e acum legea de aprobare: după votul primei camere, la cealaltă; le
   // Lege, promulgare: rândul Camerei, ca până acum. O cameră singură: aceea.
   assert.deepEqual(approvalRoute({ numar: 'PL-x 466/2026', stadiu: 'Lege 163/2026' }, { numar: 'L308/2026', stadiu: 'A devenit Legea nr.163/05.08.2026' }), { where: 'camera' });
   assert.deepEqual(approvalRoute({ numar: 'PL-x 428/2026', stadiu: 'sesizare de' }, { numar: 'L290/2026', stadiu: 'Trimis la promulgare' }), { where: 'camera' });
+  // Camera a dat-o Senatului, ca primă cameră: procedura e „încetată” doar la ea. Odată plecată și de la Senat, nu mai știm.
+  assert.deepEqual(approvalRoute({ numar: 'PL-x 1/2026', stadiu: 'procedura legislativa încetata' }, senatComisii), { where: 'senat' });
+  assert.deepEqual(approvalRoute({ numar: 'PL-x 1/2026', stadiu: 'procedura legislativa încetata' }, sent), { where: 'camera' });
   assert.deepEqual(approvalRoute(null, senat40), { where: 'senat' });
   // Fără rândul Camerei (ani vechi), dar cu numărul PL-x din fișa Senatului: tot pe traseu.
   assert.deepEqual(approvalRoute(null, { ...senatComisii, sheet: { primaCamera: 'Camera Deputaților', cdepNr: 'PL-x 395/2024' } }), {

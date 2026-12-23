@@ -39,7 +39,9 @@ function RouteCard({ bill, view, still, agenda, builtOn }: { bill: EnrichedBill;
   const registered = isoDate(bill.timeline.find((t) => /Înregistrat la Senat/i.test(t.action))?.date);
   // Propunerea unui deputat trimisă întâi la Senat (BP…): fișa ei de la Cameră e de dinaintea votului Senatului.
   const bp = bill.camera?.tip === 'BP' ? bill.camera : null;
-  const first = /camer/i.test(bill.firstChamber ?? '') ? 'camera' : 'senat';
+  // Camera, sesizată întâi, l-a dat înapoi Senatului (B548/2026): fișa Senatului scrie încă „prima cameră: Camera”.
+  const returned = chamber?.status.key === 'predat_senat';
+  const first = /camer/i.test(bill.firstChamber ?? '') && !returned ? 'camera' : 'senat';
   const report = stage.deadlines.find((d) => d.type === 'committee_report')?.date;
   const consultation =
     stage.phase === 'public_consultation'
@@ -51,12 +53,12 @@ function RouteCard({ bill, view, still, agenda, builtOn }: { bill: EnrichedBill;
     stage,
     first,
     // Pașii pe rând sunt ai camerei unde se lucrează: Senatul, apoi, odată ajuns acolo, Camera.
-    open: chamber || first === 'camera' ? 'camera' : 'senat',
+    open: (chamber && !returned) || first === 'camera' ? 'camera' : 'senat',
     filed: bp
       ? `de deputați, la Cameră pe ${formatDateRo(bp.inregistrat)}, apoi la Senat${registered ? ` pe ${formatDateRo(registered)}` : ''}`
       : `la Senat${registered ? `, pe ${formatDateRo(registered)}` : ''}`,
     consultation,
-    committees: (chamber ? chamber.status.hasReport : ['report', 'plenary', 'sent_to_other_chamber'].includes(stage.phase))
+    committees: (chamber && !returned ? chamber.status.hasReport : ['report', 'plenary', 'sent_to_other_chamber'].includes(stage.phase))
       ? 'raport depus'
       : report
         ? `raport până pe ${formatDateRo(report)}`
@@ -67,7 +69,7 @@ function RouteCard({ bill, view, still, agenda, builtOn }: { bill: EnrichedBill;
   });
   const sheet = chamber ? { numar: chamber.row.numar, url: chamber.row.url } : bp;
   // La Cameră, stadiul și termenele sunt cele din fișa ei. Devenit lege, spunem doar legea și Monitorul Oficial.
-  const atChamber = stage.phase === 'law' ? null : chamber;
+  const atChamber = stage.phase === 'law' || (returned && stage.stage_source === 'senat.ro') ? null : chamber;
 
   return (
     <BillStatusCard

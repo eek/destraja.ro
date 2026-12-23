@@ -26,17 +26,18 @@ import { stillness } from '@/lib/uitate';
 import MoPublication from '@/components/mo/MoPublication';
 import { getMoLaw } from '@/lib/mo';
 import { RISK } from '@/lib/risk';
-import { formatDateRo, todayISO } from '@/lib/format';
+import { addDays, formatDateRo, todayISO } from '@/lib/format';
 import { trackAttrs } from '@/lib/analytics';
 import { Container, RiskChip, panel } from '@/components/ui';
 import OtherChamberPage from '@/components/bills/OtherChamberPage';
 import { canonicalPath, nonCanonicalPair } from '@/lib/cross-chamber';
 import { RouteBar, RouteSteps } from '@/components/bills/BillRoute';
 import { billRoute, chamberVotes } from '@/lib/bill-route';
-import { chamberStage } from '@/lib/open-data-stage';
+import { chamberStage, openSenateConsultation } from '@/lib/open-data-stage';
+import { senatNumber, senatSheetUrl } from '../../../../scripts/lib/senat-votes.mjs';
 import { chamberConsultation } from '@/lib/open-data';
 import WhatYouCanDo from '@/components/camera/WhatYouCanDo';
-import Consultation from '@/components/camera/Consultation';
+import Consultation, { SenateConsultation } from '@/components/camera/Consultation';
 import { chamberAction } from '@/lib/camera-now';
 import { modelsAnswered, modelsNote } from '@/lib/models-answered';
 import BillVersions from '@/components/camera/BillVersions';
@@ -55,6 +56,7 @@ import RiskInfo from '@/components/bills/RiskInfo';
 import BillAvize from '@/components/bills/BillAvize';
 import LiveDeadline from '@/components/bills/LiveDeadline';
 import OpenUntil from '@/components/camera/OpenUntil';
+import Link from '@/components/site/Link';
 import { getBalance } from '@/lib/balance';
 import { getBillAgenda } from '@/lib/agenda';
 import BillAgenda from '@/components/bills/BillAgenda';
@@ -176,25 +178,19 @@ export default async function CameraBillPage({ params }: PageProps) {
   const senateFirst = /camera/i.test(f.cameraDecizionala ?? '');
   const firstDate = f.timeline[0]?.data;
   const initiator = initiatorLabel(f);
-  const route = billRoute({
-    stage: where,
-    first: senateFirst ? 'senat' : 'camera',
-    open: 'camera',
-    filed: senateFirst
-      ? [initiator, f.numarSenat ? `la Senat, cu nr. ${senateNumber(f.numarSenat) ?? f.numarSenat}` : 'la Senat'].filter(Boolean).join(', ')
-      : [initiator, firstDate && `pe ${formatDateRo(iso(firstDate))}`].filter(Boolean).join(', ') || 'la Cameră',
-    // Termenul pentru raport doar cât proiectul e la comisii; după, ar fi o dată veche.
-    committees: status.hasReport ? 'raport depus' : f.comisii?.termenRaport ? `raport până pe ${formatDateRo(f.comisii.termenRaport)}` : 'avize și raport',
-    votes: chamberVotes(f.timeline.map((t) => ({ date: t.data, action: t.actiune }))),
-    returned: status.returned,
-    law: where.phase === 'law' ? status.title : null,
-  });
+  // Dat de Cameră Senatului (bill.urmare): fișa de acolo, cât de știm, și ultima zi a consultării ei, dacă e deschisă.
+  const handed = resolved.key === 'predat_senat';
+  const senat = bill.urmare?.senat ?? null;
+  const senateUntil = openSenateConsultation(resolved, builtOn);
+  const senateNr = senatNumber(f.numarSenat);
+  const senateSheet = senat ? { numar: senat.id, url: senat.url } : bill.urmare && senateNr ? { numar: `${senateNr.nr}/${senateNr.an}`, url: senatSheetUrl(senateNr.nr, senateNr.an) } : null;
 
   const deadline = f.comisii?.termenAmendamente ?? null;
   // „Ce poți face” după starea proiectului (src/lib/camera-now.ts), cu greșelile verificate pe PDF în mesaj.
   const action = await chamberAction({ bill, status: resolved, stage: where, still, agenda, notices: trimiteriNotices, proposal: c?.senatForm, path: `/camera/${slug}`, today: builtOn });
-  const consultDays = f.consultare ? dayDiff(f.consultare.termen, builtOn) : -1;
-  const consultDeadline = f.consultare ? f.consultare.termen.split('-').reverse().join('-') : null;
+  const consultUntil = f.consultare?.termen ?? senateUntil;
+  const consultDays = consultUntil ? dayDiff(consultUntil, builtOn) : -1;
+  const consultDeadline = consultUntil ? consultUntil.split('-').reverse().join('-') : null;
   // Mesajul pentru „Trimite” (src/lib/share.ts): fără analiză, titlul oficial și stadiul.
   const share: ShareInput = {
     title: c?.plainTitle ?? bill.titlu,
@@ -203,8 +199,83 @@ export default async function CameraBillPage({ params }: PageProps) {
     risk: c ? { level: c.riskLevel, score: c.riskScore, models: answered } : null,
     stale: isStale(fresh.analysis),
     stage: status.title,
-    consultationEnd: f.consultare?.termen ?? null,
-    canAct: Boolean(action),
+    consultationEnd: consultUntil,
+    canAct: Boolean(action) || Boolean(senateUntil),
+  };
+
+  // „Unde e acum” în ziua `day`: cât consultarea Senatului e deschisă, pagina are și cardul de după ea (ca BillRoute).
+  const statusCard = (day: string) => {
+    const now = day === builtOn ? status : resolveStatus(bill, day);
+    const at = day === builtOn ? where : chamberStage({ status: now, consultation: chamberConsultation(bill) }, day);
+    const route = billRoute({
+      stage: at,
+      first: senateFirst ? 'senat' : 'camera',
+      // Pașii pe rând sunt ai camerei unde se lucrează acum.
+      open: handed ? 'senat' : 'camera',
+      filed:
+        senateFirst && !handed
+          ? [initiator, f.numarSenat ? `la Senat, cu nr. ${senateNumber(f.numarSenat) ?? f.numarSenat}` : 'la Senat'].filter(Boolean).join(', ')
+          : [initiator, firstDate && `${handed ? 'la Cameră ' : ''}pe ${formatDateRo(iso(firstDate))}`].filter(Boolean).join(', ') || 'la Cameră',
+      consultation: handed && senat?.consultationDeadline ? `${at.window.status === 'open' ? 'până' : 'încheiată'} pe ${formatDateRo(senat.consultationDeadline)}` : undefined,
+      // Termenul pentru raport doar cât proiectul e la comisii; după, ar fi o dată veche.
+      committees: now.hasReport ? 'raport depus' : f.comisii?.termenRaport ? `raport până pe ${formatDateRo(f.comisii.termenRaport)}` : 'avize și raport',
+      votes: chamberVotes(f.timeline.map((t) => ({ date: t.data, action: t.actiune }))),
+      returned: now.returned,
+      law: at.phase === 'law' ? now.title : null,
+    });
+    return (
+      <BillStatusCard
+        status={now}
+        readAt={bill.cititLa}
+        builtOn={builtOn}
+        still={still}
+        slug={slug}
+        agenda={agenda}
+        bar={route && <RouteBar steps={route.steps} now={route.now} />}
+        route={
+          route && (
+            <>
+              <RouteSteps steps={route.steps} now={route.now} slug={slug} />
+              <p className="mt-4 text-sm leading-6 text-body">
+                {at.phase === 'reexamination'
+                  ? 'Parlamentul votează legea din nou; o poate adopta, modifica sau respinge.'
+                  : senateFirst
+                    ? `Senatul ${handed ? 'votează' : 'a votat'} primul, iar Camera Deputaților decide la final.`
+                    : 'Camera Deputaților votează prima, iar Senatul decide la final.'}
+                {older && ` A fost înregistrat la Cameră pe ${formatDateRo(bill.inregistrat)}${atChamber ? ' și e încă în dezbatere.' : '.'}`}
+              </p>
+              <p className="mt-2 text-xs leading-5 text-muted">Pe fișa Camerei: {now.sheetStage || bill.stadiu}</p>
+            </>
+          )
+        }
+        source={
+          senateSheet && (
+            <>
+              {senat && `Stadiul oficial la Senat: ${senat.stage} · `}
+              <a
+                href={senateSheet.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                {...trackAttrs('official_source_open', { bill_id: bill.numar, source: 'sheet' })}
+                className="font-semibold text-link underline underline-offset-4"
+              >
+                Fișa de la Senat ({senateSheet.numar})
+                <ExternalLink className="ml-1 inline h-3 w-3 align-[-1px]" aria-hidden />
+                <span className="sr-only">(se deschide într-o filă nouă)</span>
+              </a>
+              {senat?.path && (
+                <>
+                  {' · '}
+                  <Link href={senat.path} className="font-semibold text-link underline underline-offset-4">
+                    {senat.id} pe destrajă.ro
+                  </Link>
+                </>
+              )}
+            </>
+          )
+        }
+      />
+    );
   };
 
   return (
@@ -241,13 +312,13 @@ export default async function CameraBillPage({ params }: PageProps) {
               </span>
             </div>
             {/* Pe rândul lui, ca să nu se rupă în coloane înguste pe telefon. */}
-            {f.consultare && consultDays >= 0 && (
+            {consultDays >= 0 && (
               <OpenUntil
                 deadline={consultDeadline!}
                 days={consultDays}
                 open={
                   <p className="mt-2 text-sm leading-6">
-                    <span className="mr-1.5 text-muted">Consultare publică:</span>
+                    <span className="mr-1.5 text-muted">Consultare publică{senateUntil && ' la Senat'}:</span>
                     <LiveDeadline deadline={consultDeadline!} days={consultDays} />
                   </p>
                 }
@@ -260,7 +331,7 @@ export default async function CameraBillPage({ params }: PageProps) {
                 <Cited slug={slug} text={c.summaryTlDr} />
               </p>
             )}
-            <BillActions primary={<ChamberPrimary sheet={bill} action={action} billId={bill.numar} builtOn={builtOn} />} slug={slug} billId={bill.numar} share={share} builtOn={builtOn} filed={filed} />
+            <BillActions primary={<ChamberPrimary until={consultUntil} senate={Boolean(senateUntil)} action={action} billId={bill.numar} builtOn={builtOn} />} slug={slug} billId={bill.numar} share={share} builtOn={builtOn} filed={filed} />
 
             {c && (
               <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-5 text-sm">
@@ -348,31 +419,7 @@ export default async function CameraBillPage({ params }: PageProps) {
         )}
 
         <div className={`mt-6 grid gap-6 ${happenings.length > 0 ? 'lg:grid-cols-2' : ''}`}>
-          <BillStatusCard
-            status={status}
-            readAt={bill.cititLa}
-            builtOn={builtOn}
-            still={still}
-            slug={slug}
-            agenda={agenda}
-            bar={route && <RouteBar steps={route.steps} now={route.now} />}
-            route={
-              route && (
-                <>
-                  <RouteSteps steps={route.steps} now={route.now} slug={slug} />
-                  <p className="mt-4 text-sm leading-6 text-body">
-                    {where.phase === 'reexamination'
-                      ? 'Parlamentul votează legea din nou; o poate adopta, modifica sau respinge.'
-                      : senateFirst
-                        ? 'Senatul a votat primul, iar Camera Deputaților decide la final.'
-                        : 'Camera Deputaților votează prima, iar Senatul decide la final.'}
-                    {older && ` A fost înregistrat la Cameră pe ${formatDateRo(bill.inregistrat)}${atChamber ? ' și e încă în dezbatere.' : '.'}`}
-                  </p>
-                  <p className="mt-2 text-xs leading-5 text-muted">Pe fișa Camerei: {status.sheetStage || bill.stadiu}</p>
-                </>
-              )
-            }
-          />
+          {senateUntil ? <OpenUntil deadline={consultDeadline!} days={consultDays} open={statusCard(builtOn)} closed={statusCard(addDays(senateUntil, 1))} /> : statusCard(builtOn)}
           <BillHappenings items={happenings} note={happeningsNote} builtOn={builtOn} billId={bill.numar} shown={3} />
         </div>
         {mo && <MoPublication law={mo.law} readOn={mo.readOn} />}
@@ -380,6 +427,7 @@ export default async function CameraBillPage({ params }: PageProps) {
         {f.consultare && (
           <Consultation c={f.consultare} builtOn={builtOn} billId={bill.numar} />
         )}
+        {senat && senateUntil && <SenateConsultation senat={senat} until={senateUntil} builtOn={builtOn} />}
 
         <BillSimulare slug={slug} />
         {trimiteriNotices && <BillLintNotice notices={trimiteriNotices} currentPath={`/camera/${slug}`} />}

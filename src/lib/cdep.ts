@@ -10,8 +10,11 @@ import { getBalanceSummary } from './balance';
 import { getMpContacts } from './mp-contacts';
 import { countWord, slugify, todayISO } from './format';
 import { modelsAnswered } from './models-answered';
-import { stageOf, type StageKey } from './cdep-text';
+import { handedToSenate, stageOf, type StageKey } from './cdep-text';
 import { resolveStatus } from './bill-status';
+import { isoDate } from './bill-ids';
+import { openSenateConsultation, senateReportCommittees, type SenateInput } from './open-data-stage';
+import { handovers } from '../../scripts/lib/senat-link.mjs';
 
 export type { StageKey };
 
@@ -71,6 +74,18 @@ export interface CdepRow {
 export interface CdepBill extends CdepRow {
   cititLa: string;
   fisa: CdepSheet;
+  /** Doar la un proiect pe care Camera l-a dat Senatului: unde continuă. */
+  urmare?: Handover;
+}
+
+/** Ce știm despre un proiect după ce Camera l-a dat Senatului (handovers din scripts/lib/senat-link.mjs). */
+export interface Handover {
+  /** Ziua în care Camera l-a trimis (YYYY-MM-DD). */
+  on: string;
+  /** Fișa de la Senat; `path` e pagina ei de pe site, null cât n-are analiză. */
+  senat: (SenateInput & { id: string; slug: string; path: string | null; url: string; opinii: number; /** Ziua ultimului pas. */ last: string | null }) | null;
+  /** Numărul nou de la Cameră, când s-a întors de la Senat. */
+  camera: { slug: string; numar: string } | null;
 }
 
 /** Rândul din listă, cu ce afișăm din fișă și din analiză, pentru pagina /camera. */
@@ -91,8 +106,10 @@ export interface CdepListItem extends Omit<CdepRow, 'tip' | 'stadiu' | 'stadiuDa
   textChange: { direction: 'mai_riscant' | 'mai_putin_riscant'; after: 'senat' | 'camera' } | null;
   /** Ce e bine și ce strică în textul proiectului, pe scurt (scripts/straja-balance.mjs). */
   balance: BalanceSummary;
-  /** Consultarea publică de la Cameră, dacă proiectul a avut una: termenul și câte propuneri s-au trimis. */
+  /** Consultarea publică: termenul și câte propuneri s-au trimis. A Senatului (`stage` „senat”) la un proiect dat lui de Cameră. */
   consultare: { termen: string; propuneri: number } | null;
+  /** Numărul nou, când proiectul a fost la Senat și s-a întors: „Pl-x 748/2026”. */
+  numarNou?: string;
 }
 
 /** „Guvernul”, „12 parlamentari” sau „22 de parlamentari”: fișa Camerei scrie „Initiator: Guvern” fără nume, altfel listează parlamentarii. */
@@ -143,7 +160,44 @@ export async function getCdepIndex(): Promise<CdepIndex | null> {
 
 export async function getCdepBill(slug: string): Promise<CdepBill | null> {
   const bill = await readJson<CdepBill>(path.join(DIR, 'proiecte', `${slug}.json`));
-  return bill && saneDeadlines(bill);
+  return bill && withHandover(saneDeadlines(bill));
+}
+
+let handed: ReturnType<typeof handovers> | null = null;
+
+/**
+ * Un proiect dat de Cameră Senatului: legătura cu fișa de acolo sau cu numărul nou, dacă s-a întors. Fișa Camerei a rămas
+ * cum era: comisiile și consultarea ei nu mai sunt valabile, iar camera care decide la final e acum Camera.
+ */
+async function withHandover(bill: CdepBill): Promise<CdepBill> {
+  if (!/[îi]ncetat/i.test(bill.fisa.stadiu ?? '')) return bill;
+  const next = (handed ??= handovers(path.join(process.cwd(), 'data'))).get(bill.slug);
+  const on = next?.on ?? handedToSenate(bill.fisa);
+  if (!on) return bill;
+  const b = next?.senat;
+  const senat = b && {
+    id: b.id,
+    slug: b.slug,
+    path: (await getCdepAnalysis(b.slug)) ? `/legi/${b.slug}` : null,
+    url: b.sheetUrl,
+    opinii: b.opinionsCount,
+    last: isoDate(b.timeline.at(-1)?.date),
+    stage: b.stage,
+    consultationDeadline: isoDate(b.consultationDeadline),
+    reportCommittees: senateReportCommittees(b.timeline),
+  };
+  const camera = next?.camera && { slug: next.camera.slug, numar: next.camera.numar };
+  return {
+    ...bill,
+    urmare: { on, senat: senat || null, camera: camera || null },
+    fisa: {
+      ...bill.fisa,
+      numarSenat: bill.fisa.numarSenat ?? b?.id ?? null,
+      cameraDecizionala: camera ? bill.fisa.cameraDecizionala : 'Camera Deputaților',
+      comisii: null,
+      consultare: null,
+    },
+  };
 }
 
 /**
@@ -274,10 +328,12 @@ export async function getCdepList(): Promise<CdepListItem[]> {
       const [analysis, versions] = await Promise.all([getCdepAnalysis(page), getBillVersions(page)]);
       const c = analysis?.consensus;
       const { tip: _tip, stadiu: _stadiu, stadiuData: _data, ...rest } = row;
+      const status = bill && resolveStatus({ ...bill, stadiu: row.stadiu }, todayISO());
+      const atSenate = status && openSenateConsultation(status, todayISO());
       return {
         ...rest,
         an: registeredYear(row),
-        stage: bill ? resolveStatus({ ...bill, stadiu: row.stadiu }, todayISO()).stage : stageOf(row.stadiu),
+        stage: status?.stage ?? stageOf(row.stadiu),
         page: row.senat ? `/legi/${row.senat}` : bill ? `/camera/${row.slug}` : null,
         senatNr: senateNumber(bill?.fisa.numarSenat),
         initiator: bill ? initiatorLabel(bill.fisa) : null,
@@ -286,7 +342,12 @@ export async function getCdepList(): Promise<CdepListItem[]> {
         risk: c ? { level: c.riskLevel, score: c.riskScore, plainTitle: c.plainTitle, oneLiner: clip(c.citizenOneLiner || c.summaryTlDr, 260), move: listMove(analysis, todayISO()), models: modelsAnswered(analysis?.council) } : null,
         textChange: listChange(versions),
         balance: await getBalanceSummary(page),
-        consultare: bill?.fisa.consultare ? { termen: bill.fisa.consultare.termen, propuneri: bill.fisa.consultare.propuneri } : null,
+        consultare: atSenate
+          ? { termen: atSenate, propuneri: bill?.urmare?.senat?.opinii ?? 0 }
+          : bill?.fisa.consultare && status?.stage !== 'senat'
+            ? { termen: bill.fisa.consultare.termen, propuneri: bill.fisa.consultare.propuneri }
+            : null,
+        ...(bill?.urmare?.camera && { numarNou: bill.urmare.camera.numar }),
       };
     }),
   );

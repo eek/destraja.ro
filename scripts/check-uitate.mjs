@@ -66,6 +66,7 @@ check('sesizarea, raportul, retrimiterea, plenul și votul sunt pași', () => {
     ['vot final adoptare - fără majoritate calificată', 'vot'],
     ['Biroul permanent aproba solicitarea de sesizare în fond primita de la: Comisia pentru agricultură', 'comisii'],
     ['încetarea procedurii legislative prin respingere definitiva de catre Senat', 'incheiat'],
+    ['încetarea procedurii legislative prin desesizarea Camerei Deputatilor; înaintare la Senat.', 'transfer'],
   ];
   for (const [a, k] of cases) assert.equal(U.stepKind(a), k, a);
 });

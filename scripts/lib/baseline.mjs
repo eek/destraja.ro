@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { fetchAct, PortalError } from './legislatie.mjs';
 import { writeFileAtomic } from './atomic.mjs';
 import { readCdepIndex } from './cdep-index.mjs';
+import { handovers } from './senat-link.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const BASELINE_DIR = path.join(ROOT, 'data', 'baseline');
@@ -48,10 +49,18 @@ export function lawFromStage(stage) {
   const m = /^(?:lege|a devenit legea nr\.?)\s*(\d+)\/(?:\d{1,2}\.\d{1,2}\.)?(\d{4})/i.exec(stage ?? '');
   return m ? `${m[1]}/${m[2]}` : null;
 }
-/** Stadiul de pe fișă al proiectelor de la Senat și de la Cameră, după slug. */
+/**
+ * Stadiul de pe fișă al proiectelor de la Senat și de la Cameră, după slug. Un proiect dat de Cameră Senatului, și neîntors
+ * încă, are stadiul de acolo: la Cameră scrie „procedura legislativa încetata”, dar e în dezbatere (Pl-x 721/2026).
+ */
 export function billStages(dataDir) {
+  const handed = handovers(dataDir);
+  const stage = (p) => {
+    const h = handed.get(p.slug);
+    return h && !h.camera ? (h.senat?.stage ?? 'la Senat') : p.stadiu;
+  };
   return new Map([
-    ...readCdepIndex(dataDir).proiecte.map((p) => [p.slug, p.stadiu]),
+    ...readCdepIndex(dataDir).proiecte.map((p) => [p.slug, stage(p)]),
     ...(readJson(path.join(dataDir, 'senat-bills.json')) ?? []).map((b) => [b.slug, b.stage]),
   ]);
 }

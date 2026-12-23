@@ -332,14 +332,15 @@ function getLinks(): Promise<Links> {
         continue;
       }
       // Legătura o hotărăște un singur loc, scripts/straja-cdep.mjs, care o verifică și o scrie în `senat`; aici doar o citim.
-      const senate = row.senat ? await getBillBySlug(row.senat) : null;
+      // Un număr vechi, întors de la Senat cu altul (urmare.camera), nu mai spune unde e proiectul.
+      const senate = row.senat && !bill.urmare?.camera ? await getBillBySlug(row.senat) : null;
       if (senate) {
         candidates.set(senate.slug, [...(candidates.get(senate.slug) ?? []), { row, bill }]);
         continue;
       }
       chamber.push({ row, bill });
       if (!row.senat) pages.add(row.slug);
-      if (senateNumbers.has(normalizeId(bill.fisa.numarSenat ?? ''))) untrustedSenateNumber.add(row.slug);
+      if (!bill.urmare?.senat && senateNumbers.has(normalizeId(bill.fisa.numarSenat ?? ''))) untrustedSenateNumber.add(row.slug);
     }
     // Două proiecte ale Camerei legate de același proiect al Senatului: nu alegem; fiecare rămâne cu dosarul lui.
     const bySenate = new Map<string, { row: CdepRow; bill: CdepBill }>();
@@ -402,7 +403,8 @@ export async function getSenateBillStage(b: EnrichedBill, today: string): Promis
   const stage = chamberStage({ status, consultation }, today);
   // Consultarea Senatului s-a încheiat când proiectul a ajuns la Cameră: fereastra rămâne „închisă”, cu data ei, afară de
   // proiectele la care Camera votează prima și are consultarea ei.
-  if (!consultation) stage.window = { status: 'closed', kind: 'senate_public_consultation', closes_on: isoDate(b.consultationDeadline), channel: null, channel_url: null };
+  // Un proiect dat înapoi Senatului are deja stadiul și fereastra de acolo.
+  if (!consultation && stage.stage_source === 'cdep.ro') stage.window = { status: 'closed', kind: 'senate_public_consultation', closes_on: isoDate(b.consultationDeadline), channel: null, channel_url: null };
   return { stage, chamber: { ...linked, status }, reportCommittees };
 }
 
@@ -536,7 +538,7 @@ async function chamberDossier(bill: CdepBill, a: BillAnalysis | null, today: str
       ...(stage.in_debate ? formFields(a, analysis) : NO_FORM),
       memo_url: stage.in_debate ? await memoUrl(bill.numar) : null,
     },
-    links: { page, official: bill.url, senate: null, chamber: bill.url },
+    links: { page, official: bill.url, senate: bill.urmare?.senat?.url ?? null, chamber: bill.url },
     ...(await amendedActs(bill.slug)),
     licence: LICENCE,
     built_at: builtAt,
@@ -630,7 +632,8 @@ async function buildIdIndex(): Promise<IdIndex> {
     add(primary, normalizeId(row.numar), row.slug);
     add(primary, normalizeId(row.slug), row.slug);
     add(primary, `idp:${row.idp}`, row.slug);
-    if (untrustedSenateNumber.has(row.slug)) continue;
+    // Întors de la Senat cu alt număr: numărul Senatului duce la cel nou (B750/2025 → Pl-x 748/2026).
+    if (untrustedSenateNumber.has(row.slug) || bill.urmare?.camera) continue;
     const l = senateNumber(bill.fisa.numarSenat);
     if (l) add(secondary, normalizeId(l), row.slug);
   }

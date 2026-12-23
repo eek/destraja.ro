@@ -44,8 +44,8 @@ const STEP_RULES: { re: RegExp; kind: StepKind | null }[] = [
   { re: /solicita reexaminarea|reexaminare la (senat|camer)|cererea de reexaminare/, kind: 'reexaminare' },
   { re: /^curtea constitutionala decide|^sesizare de neconstitu/, kind: 'ccr' },
   { re: /^(depunere la secretarul general|trimitere la presedintele)|promulgat[a]? prin decret|devine legea/, kind: 'promulgare' },
+  { re: /^inaintat la (senat|camer)|desesizarea camerei deputatilor/, kind: 'transfer' },
   { re: /^incetarea procedurii|respingere definitiva|^retras/, kind: 'incheiat' },
-  { re: /^inaintat la (senat|camer)/, kind: 'transfer' },
   { re: /(^|\s)(adoptat[a]?|respins[a]?) de (catre )?(senat|camera)|^vot final|depasirii termenului|^legea .* (adoptata|respinsa)|^adoptat in sedinta comuna/, kind: 'vot' },
 ];
 

@@ -1,6 +1,6 @@
 import { getAllBills } from './bills';
 import type { EnrichedBill } from './types';
-import { getCdepBill, getCdepIndex, getCdepSlugs, type CdepRow } from './cdep';
+import { getCdepBill, getCdepIndex, getCdepSlugs, type CdepBill, type CdepRow } from './cdep';
 import { isoDate } from './bill-ids';
 import { plausibleLink } from './open-data-stage';
 
@@ -11,7 +11,8 @@ import { plausibleLink } from './open-data-stage';
  * Cealaltă pagină își păstrează conținutul, nu intră în sitemap și trimite la prima printr-un link vizibil.
  *
  * Legătura vine din data/camera/<senat>.json (numărul Camerei găsit de straja-camera.mjs) sau din numărul Senatului de pe
- * fișa Camerei, și trece doar plauzibilă, ca în src/lib/open-data.ts: fișa scrie uneori anul greșit.
+ * fișa Camerei, și trece doar plauzibilă, ca în src/lib/open-data.ts: fișa scrie uneori anul greșit. La un proiect dat de
+ * Cameră Senatului, numărul îl pune getCdepBill (B668/2026 la Pl-x 721/2026).
  */
 export interface ChamberPair {
   senat: { slug: string; id: string; path: string };
@@ -25,9 +26,10 @@ const norm = (s: string | null | undefined) => (s ?? '').toLowerCase().replace(/
 const senateRegistered = (b: EnrichedBill) => isoDate((b.timeline.find((x) => /înregistrat la senat/i.test(x.action)) ?? b.timeline[0])?.date);
 
 /** Proiectul a trecut întâi prin Cameră: înregistrat acolo înainte de Senat, cu votul Camerei (sau trimiterea) până atunci. */
-function chamberFirst(row: CdepRow, timeline: { camera: string | null; data: string; actiune: string }[], senateOn: string) {
+function chamberFirst(row: CdepRow, { fisa: { timeline }, urmare }: CdepBill, senateOn: string) {
   const chamberOn = isoDate(row.inregistrat);
   if (!chamberOn || chamberOn >= senateOn) return false;
+  if (urmare) return urmare.on <= senateOn;
   return timeline.some((t) => !/senat/i.test(t.camera ?? '') && /adoptat|respins|trimis la senat/.test(fold(t.actiune)) && (isoDate(t.data) ?? '9999') <= senateOn);
 }
 
@@ -64,7 +66,7 @@ export function getChamberPairs(): Promise<ChamberPair[]> {
         if (!row || !sheet) continue;
         const link = { senateRegistered: senateOn, senateStage: b.stage ?? '', chamberRegistered: isoDate(row.inregistrat), chamberNumber: row.numar, chamberTimeline: sheet.fisa.timeline };
         if (plausibleLink(link)) ok.push({ row, first: 'senat' });
-        else if (chamberFirst(row, sheet.fisa.timeline, senateOn)) ok.push({ row, first: 'camera' });
+        else if (chamberFirst(row, sheet, senateOn)) ok.push({ row, first: 'camera' });
       }
       // Două proiecte ale Camerei pentru același proiect al Senatului: nu alegem (ca în open-data).
       if (ok.length !== 1) continue;

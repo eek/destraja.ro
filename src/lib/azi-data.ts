@@ -9,6 +9,7 @@ import { getChamberPress } from './camera-press';
 import { getCdepAnalysis, getCdepBill, getCdepIndex, type CdepBill, type CdepRow } from './cdep';
 import { STAGES } from './cdep-text';
 import { resolveStatus } from './bill-status';
+import { openSenateConsultation } from './open-data-stage';
 import { getMoLaws, type MoLaw } from './mo';
 import { getOugAnalysis, getOugRows, ougLabel, type OugItem } from './ordonante';
 import { REASON_LABEL, bucharestDay, scoreMove } from './score-history';
@@ -190,15 +191,21 @@ export function senateItem(b: EnrichedBill, law: MoLaw | undefined, since: strin
   };
 }
 
+/**
+ * `senat`: consultarea deschisă la Senat, la un proiect dat lui de Cameră, cât fișa de acolo n-are pagină pe site. Când are,
+ * termenul e pe rândul ei (senateItem), ca proiectul să nu apară de două ori.
+ */
 export function chamberItem(sheet: ChamberSheet, a: BillAnalysis | null, law: MoLaw | undefined, since: string, recentSince: string, today: string, pressDates: string[]): AziItem {
   const { row, bill } = sheet;
+  const next = bill.urmare?.senat;
+  const senat = next && !next.path ? openSenateConsultation(resolveStatus({ ...bill, stadiu: row.stadiu }, today), today) : null;
   const rows = bill.fisa.timeline.map((t) => ({ date: iso(t.data), action: t.actiune }));
   const href = `/camera/${row.slug}`;
   return {
     key: row.slug,
-    chamber: 'camera',
+    chamber: senat ? 'senat' : 'camera',
     href,
-    numar: row.numar,
+    numar: senat ? `${row.numar} (${next!.id})` : row.numar,
     title: a?.consensus.plainTitle ?? row.titlu,
     level: a?.consensus.riskLevel ?? null,
     score: a?.consensus.riskScore ?? null,
@@ -208,7 +215,7 @@ export function chamberItem(sheet: ChamberSheet, a: BillAnalysis | null, law: Mo
       ...moEvent(law, since),
       ...pressEvent(pressDates, recentSince),
     ],
-    deadlines: atChamber(sheet, today) ? chamberDeadlines(sheet, href) : [],
+    deadlines: senat ? [{ kind: 'consultare-senat', date: senat, href: `${href}#consultare` }] : atChamber(sheet, today) ? chamberDeadlines(sheet, href) : [],
     attention: { press: pressDates.filter((d) => d >= recentSince).length, positions: 0, opinions: 0 },
   };
 }

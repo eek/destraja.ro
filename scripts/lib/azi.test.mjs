@@ -215,6 +215,15 @@ test('Camera e prima sesizată: și consultarea publică, și amendamentele', ()
   assert.deepEqual(openDeadlines([b548], NOW).map((d) => [d.kind, d.date]), [['amendamente', '2026-12-28'], ['consultare-camera', '2027-01-20']]);
 });
 
+test('dat de Cameră Senatului: termenul de la Senat, pe rândul Camerei cât fișa de la Senat n-are pagină', () => {
+  // Pl-x 721/2026 → B668/2026, în consultare la Senat până pe 26 decembrie.
+  const s = sheet('Pl-x 721/2026', '2026-11-04', { stadiu: 'procedura legislativa încetata' }, 'procedura legislativa încetata');
+  const senat = { id: 'B668/2026', path: null, stage: 'înregistrat la Senat pt. dezbatere', consultationDeadline: '2026-12-26', last: '2026-12-15' };
+  const open = (path) => openDeadlines([chamberItem({ ...s, bill: { ...s.bill, urmare: { on: '2026-11-25', senat: { ...senat, path }, camera: null } } }, null, undefined, '2026-12-08', '2026-12-15', NOW, [])], NOW);
+  assert.deepEqual(open(null).map((d) => [d.kind, d.date, d.href, d.item.numar, d.item.chamber]), [['consultare-senat', '2026-12-26', '/camera/plx-721-2026#consultare', 'Pl-x 721/2026 (B668/2026)', 'senat']]);
+  assert.deepEqual(open('/legi/b668-2026'), [], 'are rândul ei, din lista Senatului');
+});
+
 test('o fișă a Camerei mai veche decât proiectul de la Senat e a altui proiect', () => {
   // Pl-x 182/2026 (ordinul de protecție), din martie, legat greșit de B549/2026 (pensii), din octombrie.
   const b549 = senateRow(senate('B549/2026', '05-10-2026', '06-11-2026'), sheet('Pl-x 182/2026', '2026-03-11', { comisii: { raport: [], aviz: [], termenAmendamente: '2026-12-28', termenRaport: null } }));

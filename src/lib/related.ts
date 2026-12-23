@@ -7,7 +7,9 @@ import path from 'node:path';
 import type { EnrichedBill, RiskLevel } from './types';
 import { getAllBills } from './bills';
 import { getCdepAnalysis, getCdepBill, getCdepIndex, getCdepSlugs, type CdepRow } from './cdep';
+import { resolveStatus } from './bill-status';
 import { stageLabel, stageOf } from './cdep-text';
+import { todayISO } from './format';
 import { actLabel, extractActs, type ActRef } from './acts';
 import { sharedArticles, unitLabel } from './articole';
 
@@ -156,7 +158,8 @@ async function cdepMembers(): Promise<Member[]> {
       if (nr) keys.push(`sen:${nr}`);
       const bpi = bpiNo(fisa?.bpi);
       if (bpi) keys.push(`bpi:${bpi}`);
-      const st = cdepStage(bill?.stadiu ?? row.stadiu);
+      // Dat de Cameră Senatului: stadiul listei e „procedura legislativa încetata”, dar proiectul merge mai departe.
+      const st = bill?.urmare ? { stage: resolveStatus(bill, todayISO()).chip, active: !bill.urmare.camera } : cdepStage(bill?.stadiu ?? row.stadiu);
       const c = analysis?.consensus;
       return {
         node: `c:${row.slug}`,

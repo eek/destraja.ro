@@ -42,6 +42,14 @@ test('la același scor, întâi proiectul evaluat de trei modele; fără analiz�
   assert.equal(applyFilters(items, { ...EMPTY, sort: 'risc_mic' }, AT).at(-1).numar, 'PL-x 9/2022');
 });
 
+test('filtrul consultărilor aduce și proiectele date Senatului, cât consultarea lui e deschisă', () => {
+  const at = (termen) => ({ stage: 'senat', consultare: { termen, propuneri: 0 } });
+  const items = [bill('Pl-x 721/2026', at('2026-12-26')), bill('Pl-x 722/2026', at('2026-12-01')), bill('Pl-x 723/2026')];
+  const numbers = (f) => applyFilters(items, { ...EMPTY, ...f }, AT).map((p) => p.numar);
+  assert.deepEqual(numbers({ consulting: true }), ['Pl-x 721/2026']);
+  assert.deepEqual(numbers({}), ['Pl-x 723/2026'], '„acum la Cameră” rămâne la fel');
+});
+
 test('adresa: filtrele se întorc la fel, iar cele necunoscute se lasă deoparte', () => {
   const f = { ...EMPTY, scope: 'toate', stage: 'plen', risk: 'red', drum: 'mai_riscant', month: '2026-11', deadline: '2026-12-28', fixable: true, consulting: true, older: true, sort: 'noi', q: 'pensii' };
   assert.deepEqual(fromQuery(toQuery(f)), f);

@@ -20,6 +20,22 @@ export const STAGES: { key: StageKey; label: string; match: RegExp; atChamber: b
 export const stageOf = (stadiu: string): StageKey => STAGES.find((s) => s.match.test(stadiu))!.key;
 export const stageLabel = (key: StageKey) => STAGES.find((s) => s.key === key)!.label;
 
+const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const HANDED = /desesizarea camerei deputatilor|transmitere a propunerii legislative catre senat.* a fost aprobata/;
+
+/**
+ * Ziua (AAAA-LL-ZZ) în care Camera a dat proiectul Senatului, când procedura ei s-a încheiat doar de aceea; altfel null.
+ * Stadiul fișei e atunci simplu „procedura legislativa încetata”; la o respingere sau o retragere are și „prin …”. Pasul e
+ * „încetarea procedurii legislative prin desesizarea Camerei Deputatilor; înaintare la Senat.” (Pl-x 721/2026) sau cererea
+ * comisiei de transmitere „către Senat, în calitate de primă Cameră sesizată, a fost aprobată” (Pl-x 144/2026). Fără
+ * niciunul, fișa nu spune de ce s-a încheiat, iar noi nu ghicim.
+ */
+export function handedToSenate(fisa: { stadiu: string | null; timeline: { data: string; actiune: string }[] }): string | null {
+  if (!/^procedura legislativa incetata$/.test(plain(fisa.stadiu ?? '').trim())) return null;
+  const step = fisa.timeline.findLast((t) => /^\d{2}\.\d{2}\.\d{4}$/.test(t.data) && HANDED.test(plain(t.actiune)));
+  return step ? step.data.split('.').reverse().join('-') : null;
+}
+
 /** „Comisia pentru administrație publică…” → „Administrație publică…”, ca să încapă pe un rând. */
 export const shortCommittee = (name: string) => name.replace(/^Comisia (pentru )?/, '').replace(/^./, (c) => c.toUpperCase());
 

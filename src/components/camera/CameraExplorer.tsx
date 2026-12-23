@@ -5,7 +5,7 @@ import Link from '@/components/site/Link';
 import { ArrowDownRight, ArrowUp, ArrowUpRight, CalendarClock, ChevronDown, Clock, Info, Landmark, Megaphone, Search, Wrench, X } from 'lucide-react';
 import type { CdepListItem } from '@/lib/cdep';
 import type { RiskLevel } from '@/lib/types';
-import { EMPTY, FIRST, SORTS, STEP, applyFilters, canAmend, fromQuery, hasCard, isAtChamber, isConsulting, join, toQuery, type CameraFilters, type LightRow, type Sort } from '@/lib/camera-list';
+import { EMPTY, FIRST, SORTS, STEP, applyFilters, canAmend, fromQuery, hasCard, inScope, isAtChamber, isConsulting, join, toQuery, type CameraFilters, type LightRow, type Sort } from '@/lib/camera-list';
 import { RISK } from '@/lib/risk';
 import { STAGES, dayDiff, shortDate, stageLabel, type StageKey } from '@/lib/cdep-text';
 import { countWord, initialRows, todayISO } from '@/lib/format';
@@ -73,7 +73,7 @@ export default function CameraExplorer({
   const counts = useMemo(() => byLevel(universe), [universe]);
   const rated = LEVELS.reduce((s, l) => s + counts[l], 0);
   const fixable = useMemo(() => universe.filter((p) => p.balance?.fix).length, [universe]);
-  const inConsultation = useMemo(() => universe.filter((p) => isConsulting(p, today)).length, [universe, today]);
+  const inConsultation = useMemo(() => items.filter((p) => isConsulting(p, today) && inScope(p, scope, { year, consulting: true })).length, [items, today, scope, year]);
   const openCount = useMemo(() => universe.filter((p) => canAmend(p, today)).length, [universe, today]);
   const drums = useMemo(() => ({ mai_riscant: universe.filter((p) => p.textChange?.direction === 'mai_riscant').length, mai_putin_riscant: universe.filter((p) => p.textChange?.direction === 'mai_putin_riscant').length }), [universe]);
   const byModels = useMemo(() => ({ three: universe.filter((p) => p.risk?.models === 3).length, one: universe.filter((p) => p.risk?.models === 1).length }), [universe]);
@@ -245,7 +245,7 @@ export default function CameraExplorer({
                   <button
                     type="button"
                     aria-pressed={consultOnly}
-                    title="Proiecte la care Camera e prima sesizată și oricine poate trimite o propunere, până la termen"
+                    title="Proiecte la care oricine poate trimite o propunere, până la termen: la Cameră sau, dacă ea le-a dat Senatului, la Senat"
                     onClick={() => update({ consulting: !consultOnly })}
                     {...trackAttrs('camera_filter', { filter: 'consultation', value: consultOnly ? 'off' : 'on' })}
                     className={chipCls(consultOnly)}

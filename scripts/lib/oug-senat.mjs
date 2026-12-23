@@ -234,6 +234,8 @@ const dmy = (s) => {
  *   - Camera a votat-o (adoptat, respinsă, „la Senat”, sau fișa Senatului spune că prima cameră a fost Camera) și Senatul
  *     o are încă în lucru: acum la Senat, cu votul Camerei ca pas de dinainte (OUG nr. 40/2026, PL-x 690/2026 → B663/2026).
  *   - Senatul a votat-o și a trimis-o la Cameră, iar Camera n-a terminat: acum la Cameră, cu votul Senatului înainte.
+ *   - Procedura „încetată” la Cameră, dar Senatul o are în lucru: Camera i-a dat-o lui (o respingere sau o retragere are alt
+ *     stadiu în listă); la Senat.
  *   - Altfel (lege, promulgare, sau nu putem spune): rândul Camerei, ca până acum.
  * @returns {null | { where: 'camera' } | { where: 'senat' } | { where: 'traseu', now: 'camera'|'senat', before: { camera: 'camera'|'senat', text: string, numar?: string } }}
  */
@@ -249,6 +251,7 @@ export function approvalRoute(camera, senat) {
     return atSenate && chamberFirst && cdepNr ? { where: 'traseu', now: 'senat', before: { camera: 'camera', text: 'Adoptată de Cameră', numar: cdepNr } } : { where: 'senat' };
   }
   const cdep = foldRo(camera.stadiu).trim();
+  if (atSenate && /^procedura legislativa incetata$/.test(cdep)) return { where: 'senat' };
   const chamberFinal = /^lege\b|^la promulgare|incetat/.test(cdep);
   const chamberVoted = /^adoptat|^respins|^la senat/.test(cdep);
   if (atSenate && !chamberFinal && (chamberVoted || chamberFirst)) {

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { senatNumber } from './senat-votes.mjs';
-import { chamberSheetProblem, linkSheet, otherSenatBill, sameBillTitle, senatIndex } from './senat-link.mjs';
+import { afterHandover, chamberSheetProblem, linkSheet, otherSenatBill, sameBillTitle, senatIndex } from './senat-link.mjs';
 
 const bill = (id, senatNr, registered, officialTitle) => ({ id, slug: id.toLowerCase().replace('/', '-'), senatNr, officialTitle, timeline: [{ date: registered, action: `Înregistrat la Senat pentru dezbatere cu nr.${id.split('/')[0].toLowerCase()}` }] });
 const BILLS = senatIndex([
@@ -89,6 +89,73 @@ test('B635/2026 nu ia fișa Pl-x 819/2026, care scrie numărul lui B528/2026', (
   assert.equal(otherSenatBill(fisa, 'b635-2026', BILLS), 'b528-2026');
   assert.equal(otherSenatBill(fisa, 'b528-2026', BILLS), null);
   assert.equal(otherSenatBill(sheet(null), 'b635-2026', BILLS), null);
+});
+
+// Proiectele date de Cameră Senatului: urmarea lor la Senat sau, cu număr nou, la Cameră.
+const people = (...names) => names.map((nume) => ({ nume }));
+const given = (slug, titlu, over = {}) => ({ slug, titlu, inregistrat: '2026-05-13', fisa: { numarSenat: null, initiatori: people('Szabó Ödön', 'Vass Levente'), ...over.fisa }, ...(over.inregistrat && { inregistrat: over.inregistrat }) });
+const atSenate = (id, registered, officialTitle, names, step = '') => ({
+  id,
+  slug: id.toLowerCase().replace('/', '-'),
+  senatNr: id,
+  officialTitle,
+  initiators: names.map((name) => ({ name })),
+  timeline: [{ date: registered, action: `Înregistrat la Senat pentru dezbatere cu nr.${id.split('/')[0].toLowerCase()}${step}` }],
+});
+const next = (...args) => {
+  const { senat, camera } = afterHandover(...args);
+  return [senat?.id ?? null, camera?.slug ?? null];
+};
+const ART220 = 'Propunere legislativă pentru modificarea și completarea art.220 din Legea învățământului preuniversitar nr.198/2023';
+
+test('Pl-x 721/2026: Senatul scrie de la ce număr al Camerei a primit proiectul', () => {
+  const b668 = atSenate('B668/2026', '26-11-2026', 'Propunere legislativă pentru modificarea şi completarea art.220 din Legea învăţământului preuniversitar nr.198/2023', ['Altcineva'], ' (adresa nr.plx721/2026/25.11.2026)');
+  const b581 = atSenate('B581/2026', '26-11-2026', 'Propunere legislativă pentru modificarea art.181 din Legea învățământului preuniversitar nr.198/2023', ['Szabó Ödön', 'Vass Levente']);
+  assert.deepEqual(next(given('plx-721-2026', ART220), '2026-11-25', [b581, b668], []), ['B668/2026', null]);
+  assert.deepEqual(next(given('plx-72-2026', ART220), '2026-11-25', [b668], []), [null, null], 'plx721 nu e plx72');
+});
+
+test('fără numărul Camerei: același titlu, aceiași inițiatori, în următoarele zile, un singur candidat', () => {
+  const same = (id, day, names = ['VASS Levente', 'Szabo Odon']) => atSenate(id, day, ART220.replace('nr.198', 'nr. 198'), names);
+  const p = given('plx-721-2026', ART220);
+  assert.deepEqual(next(p, '2026-11-25', [same('B668/2026', '26-11-2026')], []), ['B668/2026', null]);
+  assert.deepEqual(next(p, '2026-11-25', [same('B668/2026', '26-11-2026', ['Altcineva'])], []), [null, null], 'alți inițiatori');
+  assert.deepEqual(next(p, '2026-11-25', [same('B600/2026', '24-11-2026'), same('B700/2026', '10-01-2027')], []), [null, null], 'dinainte sau mult după');
+  assert.deepEqual(next(p, '2026-11-25', [same('B668/2026', '26-11-2026'), same('B669/2026', '27-11-2026')], []), [null, null], 'doi candidați');
+  // Pl-x 395/2026 și B556/2026: aceeași lege, alt articol, înregistrat după patru luni.
+  const other = atSenate('B556/2026', '10-06-2026', 'Propunere legislativă pentru completarea art.149 din Legea învățământului superior nr.199/2023', ['Szabó Ödön', 'Vass Levente']);
+  assert.deepEqual(next(given('plx-395-2026', 'Propunere legislativă pentru modificarea art.259 alin.(6) din Legea învățământului superior nr.199/2023'), '2026-06-08', [other], []), [null, null]);
+});
+
+test('numărul Senatului de pe fișa Camerei, cu titlul potrivit', () => {
+  const titlu = 'Propunere legislativă privind organizarea și funcționarea Institutului Român pentru Drepturile Omului';
+  const b548 = { ...atSenate('B548/2026', '07-10-2026', titlu, []), senatNr: 'L645/2026' };
+  assert.deepEqual(next(given('plx-805-2026', titlu, { fisa: { numarSenat: 'L645/2026' } }), '2026-12-22', [b548], []), ['B548/2026', null]);
+  assert.deepEqual(next(given('plx-805-2026', ART220, { fisa: { numarSenat: 'L645/2026' } }), '2026-12-22', [b548], []), [null, null], 'numărul e al altui proiect');
+});
+
+test('întors la Cameră cu număr nou: ultimul cu același număr al Senatului', () => {
+  const titlu = 'Propunere legislativă pentru modificarea și completarea Legii învățământului superior nr.199/2023';
+  const again = (slug, inregistrat, numarSenat = 'B750/2025', over = {}) => given(slug, titlu, { inregistrat, fisa: { numarSenat, ...over } });
+  const first = again('plx-76-2026', '2026-02-23');
+  const later = [again('plx-404-2026', '2026-05-26'), again('plx-748-2026', '2026-11-11'), again('plx-800-2026', '2026-12-02', 'L700/2026', { initiatori: people('Altcineva') })];
+  assert.deepEqual(next(first, '2026-04-20', [], later), [null, 'plx-748-2026']);
+  assert.deepEqual(next(later[1], '2026-12-01', [], [first, ...later]), [null, null], 'cele de dinainte nu sunt urmarea lui');
+});
+
+test('întors fără număr pe fișa veche: titlul și inițiatorii, iar cu alți inițiatori nu', () => {
+  // Pl-x 395/2026 a trecut de Senat ca L495/2026: „Propunere legislativă” a devenit „Proiect de Lege”.
+  const art259 = 'pentru modificarea art.259 alin.(6) din Legea învățământului superior nr.199/2023';
+  const voted = given('plx-655-2026', `Proiect de Lege ${art259}`, { inregistrat: '2026-10-05', fisa: { numarSenat: 'L495/2026' } });
+  assert.deepEqual(next(given('plx-395-2026', `Propunere legislativă ${art259}`), '2026-06-08', [], [voted]), [null, 'plx-655-2026']);
+  // Pl-x 753/2026 și Pl-x 811/2026: același titlu, două zile între ele, alți inițiatori.
+  const edu = 'Propunere legislativă pentru completarea Legii învățământului preuniversitar nr.198/2023';
+  const b575 = given('plx-811-2026', edu, { inregistrat: '2026-12-16', fisa: { numarSenat: 'B575/2026', initiatori: people('Ion Popescu', 'Ana Ionescu') } });
+  assert.deepEqual(next(given('plx-753-2026', edu), '2026-12-14', [], [b575]), [null, null]);
+  // Două proiecte ale Senatului se potrivesc la fel: nu alegem.
+  const twin = given('plx-812-2026', edu, { inregistrat: '2026-12-16', fisa: { numarSenat: 'B576/2026' } });
+  const twin2 = given('plx-813-2026', edu, { inregistrat: '2026-12-17', fisa: { numarSenat: 'B577/2026' } });
+  assert.deepEqual(next(given('plx-753-2026', edu), '2026-12-14', [], [twin, twin2]), [null, null]);
 });
 
 test('o pagină de eroare sau tăiată nu trece drept fișă', () => {

@@ -3,6 +3,10 @@
 // protecție, Legea 26/2024) scria L646/2026, adică B549/2026 (pensii, Legea 360/2023), deși la Senat fusese L646/2025:
 // votul Senatului a ajuns pe pagina altei legi. De aceea legătura cere și același titlu, iar straja-cdep.mjs o reface la
 // fiecare rulare din fișa păstrată, în loc s-o moștenească pe cea de ieri.
+import fs from 'node:fs';
+import path from 'node:path';
+import { handedToSenate } from '../../src/lib/cdep-text.ts';
+import { readCdepIndex } from './cdep-index.mjs';
 import { senatNumber } from './senat-votes.mjs';
 
 const fold = (s) =>
@@ -93,6 +97,99 @@ export function otherSenatBill(fisa, slug, bills) {
   const n = senatNumber(fisa.numarSenat);
   const other = n && bills.get(`${n.nr}/${n.an}`);
   return other && other.slug !== slug ? other.slug : null;
+}
+
+// ─── Proiectele date de Cameră Senatului (handedToSenate) ────────────────────────────────────────────────────────
+
+const numberKey = (s) => {
+  const n = senatNumber(s);
+  return n && `${n.nr}/${n.an}`;
+};
+const person = (name) => fold(name).split(/[^a-z]+/).filter(Boolean).sort().join(' ');
+
+// „Propunere legislativă” devine „Proiect de Lege” după votul Senatului (Pl-x 395/2026 → PL-x 655/2026).
+const titleKey = (title) => fold(title).replace(/^\s*(propunere legislativa|proiect de lege)/, '').replace(/[^a-z0-9]+/g, '');
+
+/**
+ * Aceeași propunere, fără un număr care s-o spună: același titlu, cuvânt cu cuvânt, și cel puțin jumătate din inițiatori,
+ * din lista mai lungă. sameBillTitle singur nu ajunge: compară primul act citat, iar Legea nr. 198/2023 o schimbă zeci de
+ * proiecte; nici titlul întreg (Pl-x 753/2026 și Pl-x 811/2026 îl au la fel, cu alți inițiatori).
+ */
+function sameProposal(a, b) {
+  const [x, y] = [a, b].map((p) => new Set(p.people.map(person)));
+  return titleKey(a.title) === titleKey(b.title) && [...x].filter((n) => y.has(n)).length >= Math.max(1, x.size, y.size) / 2;
+}
+
+/** Numerele Camerei de la care Senatul scrie că a primit proiectul: „(adresa nr.plx721/2026/25.11.2026)” → plx-721-2026. */
+const cameFrom = (b) => (b.timeline ?? []).flatMap((t) => [...t.action.matchAll(/adresa nr\.?\s*pl-?x\s*(\d+)\/(\d{4})/gi)].map((m) => `plx-${m[1]}-${m[2]}`));
+// Senatul înregistrează proiectul la una-două zile după adresa Camerei; mai târziu de atât, un titlu la fel poate fi al altuia.
+const HANDOVER_DAYS = 30;
+
+/**
+ * Unde continuă un proiect pe care Camera l-a dat Senatului în ziua `on`: { senat, camera }.
+ * `senat`: rândul din data/senat-bills.json, după numărul Camerei scris de Senat, apoi după numărul Senatului de pe fișa
+ * Camerei (și titlu), iar fără niciun număr, după aceeași propunere înregistrată în următoarele zile. Doar când e unul singur.
+ * `camera`: fișa cu număr nou, când s-a întors de la Senat, votat sau nu: Pl-x 76/2026 → Pl-x 404/2026 → Pl-x 748/2026,
+ * toate B750/2025. Cea mai nouă, dacă toate sunt ale aceluiași proiect al Senatului.
+ */
+export function afterHandover(bill, on, senatBills, chamber) {
+  const nr = numberKey(bill.fisa.numarSenat);
+  const own = { title: bill.titlu, people: bill.fisa.initiatori.map((i) => i.nume) };
+  const until = new Date(Date.parse(`${on}T00:00:00Z`) + HANDOVER_DAYS * 86_400_000).toISOString().slice(0, 10);
+  const numbers = (b) => [numberKey(b.id), numberKey(b.senatNr)].filter(Boolean);
+  const inTime = (b) => {
+    const day = iso((b.timeline ?? []).find((t) => /înregistrat la senat/i.test(t.action))?.date);
+    return day >= on && day <= until;
+  };
+  const found =
+    [
+      (b) => cameFrom(b).includes(bill.slug),
+      (b) => nr && numbers(b).includes(nr) && sameBillTitle(bill.titlu, b.officialTitle),
+      (b) => !nr && !cameFrom(b).length && inTime(b) && sameProposal(own, { title: b.officialTitle, people: (b.initiators ?? []).map((i) => i.name) }),
+    ]
+      .map((is) => senatBills.filter(is))
+      .find((list) => list.length) ?? [];
+  const senat = found.length === 1 ? found[0] : null;
+
+  const known = new Set([nr, ...(senat ? numbers(senat) : [])].filter(Boolean));
+  const again = chamber.filter((p) => {
+    const n = numberKey(p.fisa.numarSenat);
+    if (!n || p.slug === bill.slug || p.inregistrat < on) return false;
+    return known.has(n) ? sameBillTitle(bill.titlu, p.titlu) : sameProposal(own, { title: p.titlu, people: p.fisa.initiatori.map((i) => i.nume) });
+  });
+  const one = new Set(again.map((p) => numberKey(p.fisa.numarSenat))).size === 1;
+  return { senat, camera: one ? again.sort((a, b) => a.inregistrat.localeCompare(b.inregistrat)).at(-1) : null };
+}
+
+/**
+ * Toate proiectele date de Cameră Senatului și unde continuă fiecare: Map(slug → { on, senat, camera }). La unele fișe pasul
+ * desesizării lipsește, iar stadiul e tot „procedura legislativa încetata” (Pl-x 400/2026): intră doar dacă le-am găsit
+ * urmarea, cu ziua stadiului.
+ */
+export function handovers(dataDir) {
+  const read = (...file) => {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(dataDir, ...file), 'utf8'));
+    } catch {
+      return null;
+    }
+  };
+  const sheet = (row) => read('cdep', 'proiecte', `${row.slug}.json`);
+  const rows = readCdepIndex(dataDir).proiecte;
+  const senatBills = read('senat-bills.json') ?? [];
+  const out = new Map();
+  for (const row of rows) {
+    if (!/[îi]ncetat/i.test(row.stadiu)) continue;
+    const bill = sheet(row);
+    if (!bill?.fisa) continue;
+    const step = handedToSenate(bill.fisa);
+    const on = step ?? (/^procedura legislativa incetata$/.test(fold(bill.fisa.stadiu).trim()) ? iso(bill.stadiuData) : '');
+    if (!on) continue;
+    const later = rows.filter((r) => r.inregistrat >= on && (sameBillTitle(row.titlu, r.titlu) || titleKey(row.titlu) === titleKey(r.titlu))).map(sheet);
+    const next = afterHandover(bill, on, senatBills, later.filter((p) => p?.fisa));
+    if (step || next.senat || next.camera) out.set(row.slug, { on, ...next });
+  }
+  return out;
 }
 
 /** De ce o fișă a Camerei nu poate fi crezută (pagină de eroare sau tăiată), față de cea de dinainte; null când e bună. */

@@ -24,7 +24,7 @@ export interface CameraFilters {
   deadline: string | 'deschis' | null;
   /** Doar proiectele la care o schimbare punctuală ar face legea acceptabilă (scripts/straja-balance.mjs). */
   fixable: boolean;
-  /** Doar cele în consultare publică la Cameră (când e prima sesizată), cu termenul încă deschis. */
+  /** Doar cele cu o consultare publică deschisă: la Cameră, când e prima sesizată, sau la Senat, când i le-a dat Camera. */
   consulting: boolean;
   /** Doar cele înregistrate în anii trecuți și încă în dezbatere (scripts/straja-cdep-vechi.mjs). */
   older: boolean;
@@ -97,6 +97,13 @@ export const isAtChamber = (p: CdepListItem) => AT_CHAMBER.has(p.stage);
 export const canAmend = (p: CdepListItem, today: string) => p.termenAmendamente !== null && p.termenAmendamente >= today;
 export const isConsulting = (p: CdepListItem, today: string) => p.consultare !== null && p.consultare.termen >= today;
 
+/**
+ * Proiectele din universul ales. La filtrul consultărilor intră în „acum” și cele date de Cameră Senatului (etapa „senat”),
+ * cât consultarea lui e deschisă: tot de pe pagina lor de la Cameră se ajunge la ea.
+ */
+export const inScope = (p: CdepListItem, scope: CameraFilters['scope'], { year, consulting = false }: { year: number; consulting?: boolean }) =>
+  scope === 'toate' ? p.an === year : isAtChamber(p) || (consulting && p.stage === 'senat');
+
 // Numărul în toate scrierile: „PL-x 353/2023”, „plx 353”, „353/2023”, plus numerele de la Senat (L621/2026, B522/2026).
 const numbers = (p: CdepListItem) => `${p.numar} ${p.numar.replace('-', '')} ${p.numar.replace(/[-\s]/g, '')} ${p.senatNr ?? ''} ${p.senat?.replace('-', '/') ?? ''}`;
 // Un termen care începe cu o cifră se potrivește doar de la începutul unui număr: „353” nu găsește PL-x 1353.
@@ -113,7 +120,7 @@ export function applyFilters(items: CdepListItem[], f: CameraFilters, { today, y
   return items
     .filter(
       (p) =>
-        (f.scope === 'acum' ? isAtChamber(p) : p.an === year) &&
+        inScope(p, f.scope, { year, consulting: f.consulting }) &&
         (!f.stage || p.stage === f.stage) &&
         (!f.risk || p.risk?.level === f.risk) &&
         (!f.drum || p.textChange?.direction === f.drum) &&

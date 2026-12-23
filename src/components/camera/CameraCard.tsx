@@ -42,9 +42,11 @@ export default function CameraCard({ p, today, year }: { p: CdepListItem; today:
   const title = p.risk?.plainTitle ?? p.titlu;
   const cta = consulting ? 'Trimite o propunere' : canAmend ? 'Propune un amendament' : 'Citește analiza';
   const deadline = consulting
-    ? `Consultare publică: ${left(consultDays)}`
+    ? `Consultare publică${p.stage === 'senat' ? ' la Senat' : ''}: ${left(consultDays)}`
     : days === null
-      ? stageLabel(p.stage)
+      ? p.numarNou
+        ? `Întors la Cameră ca ${p.numarNou}`
+        : stageLabel(p.stage)
       : days < 0
         ? `Amendamente închise pe ${longDate(p.termenAmendamente!)}`
         : days === 0
@@ -109,7 +111,7 @@ export default function CameraCard({ p, today, year }: { p: CdepListItem; today:
           {consulting && (
             <p className="inline-flex min-h-7 items-center gap-1.5 rounded-md bg-brand-soft px-2 text-xs font-semibold text-ink">
               <Megaphone className="h-3.5 w-3.5" aria-hidden />
-              În consultare publică · {p.consultare!.propuneri === 0 ? 'nicio propunere trimisă încă' : countWord(p.consultare!.propuneri, 'propunere trimisă', 'propuneri trimise')}
+              În consultare publică{p.stage === 'senat' && ' la Senat'} · {p.consultare!.propuneri === 0 ? 'nicio propunere trimisă încă' : countWord(p.consultare!.propuneri, 'propunere trimisă', 'propuneri trimise')}
             </p>
           )}
           {p.textChange && (

@@ -45,6 +45,13 @@ export const CHANGELOG: ChangeDay[] = [
         shot: { id: '2026-12-23-date-trimiteri', alt: 'Cazul din Codul muncii, art. 118¹: trimite la Legea nr. 277/2010, abrogată la 1 ianuarie 2024' },
       },
       {
+        kind: 'corectat',
+        title: 'Proiecte care păreau încheiate, dar merg mai departe',
+        text: '26 de proiecte de la Camera Deputaților apăreau „Încheiat”, deși au trecut la Senat sau s-au întors la Cameră cu alt număr. Pl-x 721/2026, de exemplu, e acum la Senat ca B668/2026. Pagina spune asta și, când îl știm, te duce la numărul nou.',
+        link: { href: '/camera/plx-721-2026', label: 'Pl-x 721/2026, acum la Senat' },
+        shot: { id: '2026-12-23-la-senat', alt: 'Pagina Pl-x 721/2026: „Trecut la Senat”, cu legătura spre B668/2026' },
+      },
+      {
         kind: 'schimbat',
         title: 'Proiectele noi și alertele vin în jurul prânzului',
         text: 'Până acum site-ul se actualiza o singură dată, după-amiaza. Acum proiectele noi, cu analiza și cu „Ce e bine și ce strică”, apar în jurul prânzului, iar e-mailul cu noutăți pleacă atunci. Presa, pozițiile organizațiilor și comparațiile dintre forme vin după-amiaza, la a doua actualizare.',

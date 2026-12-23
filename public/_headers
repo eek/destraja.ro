@@ -28,6 +28,10 @@
 /*.txt
   X-Robots-Tag: noindex
 
+# Legile în XML de pe /trimiteri/legi-ca-date: se descarcă de acolo, nu sunt pagini de căutat.
+/trimiteri/xml/*
+  X-Robots-Tag: noindex
+
 # Citările fiecărui proiect (/citari/<slug>.json), citite de pagina lui în browser; nici ele nu sunt de căutat.
 /citari/*
   X-Robots-Tag: noindex

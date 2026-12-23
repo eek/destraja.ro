@@ -1,18 +1,27 @@
 import type { Metadata } from 'next';
+import { ArrowRight } from 'lucide-react';
 import Link from '@/components/site/Link';
-import { Container, linkCls } from '@/components/ui';
-import { Bar, BarRow, PAINT, SectionTitle, nr } from '@/components/uitate/parts';
-import TrimiteriExplorer from '@/components/trimiteri/TrimiteriExplorer';
-import TrimiteriGraph from '@/components/trimiteri/TrimiteriGraph';
+import { Container, linkCls, panel } from '@/components/ui';
+import { nr } from '@/components/uitate/parts';
+import CaseSearch, { type CaseHit } from '@/components/trimiteri/CaseSearch';
+import OldAnchors from '@/components/trimiteri/OldAnchors';
+import { NoJs } from '@/components/trimiteri/TrimiteriNav';
+import { BrokenFindingCard, selfReferenceHeadline } from '@/components/trimiteri/FindingCards';
+import { getLawsAsData } from '@/lib/legi-ca-date';
 import {
-  BillFindingCard,
-  BrokenFindingCard,
-  ConflictCard,
-  SelfReferenceCard,
-} from '@/components/trimiteri/FindingCards';
-import { countWord } from '@/lib/format';
-import { SOURCE_URL } from '@/lib/site';
-import { BILL_CHECK_LABEL, OVERTAKEN_LABEL, dateLong, getTrimiteriData, type VerifiedConflictRow } from '@/lib/trimiteri';
+  BILL_CHECK_LABEL,
+  BROKEN_CHECK_LABEL,
+  OVERTAKEN_LABEL,
+  billHeadline,
+  brokenHeadline,
+  conflictHeadline,
+  conflictLabel,
+  getTrimiteriData,
+  matchesQuery,
+  plainNote,
+  supText,
+  type TrimiteriData,
+} from '@/lib/trimiteri';
 
 const DESCRIPTION =
   'Legi în vigoare și proiecte din Parlament care trimit la articole abrogate sau care nu există. Fiecare caz publicat e verificat, cu textul exact și linkul spre lege sau spre PDF-ul oficial.';
@@ -24,37 +33,33 @@ export const metadata: Metadata = {
   openGraph: { title: 'Legi care trimit la articole care nu mai există · destrajă.ro', description: DESCRIPTION },
 };
 
-const section = 'py-12 sm:py-16';
-const sunkenBand = 'border-y border-line bg-sunken/60';
-const jump =
-  'inline-flex min-h-11 items-center rounded-lg border border-line-strong bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:border-muted hover:bg-sunken';
-
-/** Tipurile de trimiteri rupte, spuse simplu (cheile din data/trimiteri.json → breakdown). */
-const BREAKDOWN_LABEL: Record<string, string> = {
-  repealed_act: 'Trimit la o lege abrogată',
-  repealed_unit: 'Trimit la o prevedere abrogată din altă lege',
-  internal_repealed_unit: 'Trimit la o prevedere abrogată din aceeași lege',
-  missing_unit: 'Trimit la o prevedere care nu există',
-  stale_redirected: 'Trimit la o lege înlocuită, dar legea nouă le acoperă',
-};
-
-const countRo = (n: number, one: string, many: string) => countWord(n, one, many).replace(/^\d+/, (d) => nr(Number(d)));
-const pctRo = (v: number) => `${Math.round(v * 100)}%`;
-const sampleRo = (s: string) => s.replace(/^(\d+)\/(\d+)$/, '$1 din $2');
-
-/** Câteva conflicte de tipuri diferite pentru vitrină (id-urile se renumerotează la fiecare rulare, tipurile nu). */
-function pickConflicts(all: VerifiedConflictRow[]): VerifiedConflictRow[] {
-  const take = (kind: VerifiedConflictRow['conflict_kind'], n: number, pred: (c: VerifiedConflictRow) => boolean = () => true) =>
-    all.filter((c) => c.conflict_kind === kind && pred(c)).slice(0, n);
+/** Toate cazurile, cât le trebuie căutării: propoziția, eticheta, pagina lor și cuvintele care nu se văd în propoziție. */
+function allCases({ verified_rows: v }: TrimiteriData): CaseHit[] {
   return [
-    ...take('concurrent_insert_collision', 3, (c) => c.divergent_texts),
-    ...take('concurrent_repeal_vs_modify', 1),
-    ...take('concurrent_unit_modification', 2),
+    ...v.broken.map((r) => ({
+      href: `/trimiteri/legi#${r.id}`,
+      chip: r.cl === 'r' ? 'Trimite la o lege înlocuită' : BROKEN_CHECK_LABEL[r.ch],
+      title: supText(brokenHeadline(r)),
+      hay: `${r.sc} ${r.tc}`,
+    })),
+    ...v.cycles.map((r) => ({ href: `/trimiteri/legi#${r.id}`, chip: 'Trimite la el însuși', title: supText(selfReferenceHeadline(r)), hay: r.ns.map((n) => n.c).join(' ') })),
+    ...v.bills.map((r) => ({
+      href: `/trimiteri/proiecte#${r.id}`,
+      chip: `${r.bi} · ${r.dp ? OVERTAKEN_LABEL : BILL_CHECK_LABEL[r.ch]}`,
+      title: plainNote(billHeadline(r)),
+      hay: `${r.bt} ${r.tc}`,
+    })),
+    ...(v.conflicts ?? []).map((c) => ({
+      href: `/trimiteri/suprapuneri#${c.id}`,
+      chip: `${c.bills.map((b) => b.bill_id).join(', ')} · ${conflictLabel(c)}`,
+      title: supText(conflictHeadline(c)),
+      hay: c.target_cite,
+    })),
   ];
 }
 
 export default async function TrimiteriPage() {
-  const data = await getTrimiteriData();
+  const [data, laws] = await Promise.all([getTrimiteriData(), getLawsAsData()]);
   if (!data) {
     return (
       <Container className="py-16">
@@ -62,318 +67,116 @@ export default async function TrimiteriPage() {
       </Container>
     );
   }
+  const v = data.verified_rows;
+  const conflicts = v.conflicts ?? [];
+  const cases = allCases(data);
+  const broken = v.broken.filter((r) => r.cl === 'b');
+  const covered = v.broken.length - broken.length;
+  const wrongBills = v.bills.filter((r) => !r.dp).length;
+  const overtaken = v.bills.length - wrongBills;
+  const example = broken.find((r) => r.ss === 'cod-amenajarii-2026') ?? broken[0];
+  // Doar exemple care chiar găsesc ceva în datele de azi.
+  const examples = ['Codul fiscal', 'Legea nr. 143/2000', v.bills[0]?.bi, 'Codul muncii']
+    .filter((e): e is string => Boolean(e) && cases.some((c) => matchesQuery(`${c.title} ${c.chip} ${c.hay}`, e!)))
+    .slice(0, 3);
 
-  const { kpis, breakdown, sample, featured, verified_rows, meta } = data;
-  const ag = kpis.active_group;
-  const unknown = kpis.unknown_not_repealed;
-  const missing = ag.noisy_internal_missing;
-  const breakMax = Math.max(...breakdown.map((b) => b.count), 1);
-  const totalSec = Math.round((meta.scan_runtime_ms + meta.bill_lint_runtime_ms + meta.cycles_runtime_ms) / 1000);
-  const totalMin = Math.max(1, Math.round(totalSec / 60));
-  const verifiedConflicts = verified_rows.conflicts ?? [];
-  const overtakenCount = kpis.bills.verified_overtaken;
-  // Cazurile publicate, pe tipuri; cele depășite de o lege nouă au tipul lor, oricare ar fi verificarea care le-a găsit.
-  const billKinds = Object.entries(
-    verified_rows.bills.reduce<Record<string, number>>((acc, r) => {
-      const label = r.dp ? OVERTAKEN_LABEL : BILL_CHECK_LABEL[r.ch];
-      return { ...acc, [label]: (acc[label] ?? 0) + 1 };
-    }, {}),
-  ).sort((a, b) => b[1] - a[1]);
-  const totalVerifiedPublic =
-    verified_rows.broken.length + verified_rows.bills.length + verifiedConflicts.length + verified_rows.cycles.length;
-
-  // Vitrina folosește aceleași rânduri ca lista (același id în același fișier de date).
-  const brokenById = new Map(verified_rows.broken.map((r) => [r.id, r]));
-  const billById = new Map(verified_rows.bills.map((r) => [r.id, r]));
-  const showcaseBroken = featured.broken.flatMap((f) => brokenById.get(f.id) ?? []);
-  const showcaseBills = featured.bills.flatMap((f) => billById.get(f.id) ?? []);
-  const showcaseConflicts = pickConflicts(verifiedConflicts);
-  const heroExample = showcaseBroken.find((r) => r.ss === 'cod-amenajarii-2026') ?? showcaseBroken[0];
-  const shownBroken = showcaseBroken.filter((r) => r !== heroExample);
-  // Grila are două coloane: cu un număr impar de exemple, mai adăugăm unul verificat, ușor de urmărit (alin. care lipsește).
-  if (shownBroken.length % 2 === 1) {
-    const extra =
-      verified_rows.broken.find((r) => r.ss === 'lege-236-2018' && r.ch === 'missing_unit' && !showcaseBroken.includes(r)) ??
-      verified_rows.broken.find((r) => r.ch === 'missing_unit' && r.cl !== 'r' && !showcaseBroken.includes(r));
-    if (extra) shownBroken.push(extra);
-  }
+  const cards = [
+    {
+      href: '/trimiteri/legi',
+      ids: ['legi', 'rupte', 'autoreferinte'],
+      title: 'Greșeli în legi în vigoare',
+      count: broken.length + v.cycles.length,
+      text: `Articole care trimit la o lege abrogată, la un articol care nu există sau la ele însele.${covered ? ` Alte ${nr(covered)} trimit la o lege înlocuită, dar legea nouă le acoperă.` : ''}`,
+    },
+    {
+      href: '/trimiteri/proiecte',
+      ids: ['proiecte'],
+      title: 'Proiecte de corectat înainte de vot',
+      count: v.bills.length,
+      text: `${nr(wrongBills)} de greșeli și ${nr(overtaken)} de cazuri în care legea s-a schimbat după ce proiectul a fost depus.`,
+    },
+    {
+      href: '/trimiteri/suprapuneri',
+      ids: ['conflicte', 'graf'],
+      title: 'Proiecte care schimbă același text',
+      count: conflicts.length,
+      text: 'Prevederile pe care două sau mai multe proiecte vor să le schimbe deodată, pe o hartă și într-o listă.',
+    },
+    {
+      href: '/trimiteri/legi-ca-date',
+      ids: ['formal', 'detalii'],
+      title: 'Legile ca date',
+      count: null,
+      text: `Cum arată o lege scrisă ca să o poată citi un program, lângă textul ei. Cu ${laws?.files.length ?? 0} de fișiere de descărcat.`,
+    },
+  ].filter((c) => c.href !== '/trimiteri/legi-ca-date' || laws);
 
   return (
     <>
-      {/* ─── Deschiderea: ce e o trimitere ruptă, cât am găsit și un exemplu cu dovada ─── */}
-      <section aria-labelledby="trimiteri-title" className="border-b border-line">
-        <Container className="pt-10 pb-12 sm:pt-14 sm:pb-16">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
-            <div>
-              <h1
-                id="trimiteri-title"
-                className="font-display text-[clamp(2.2rem,5vw,3.6rem)] font-normal leading-[1.04] tracking-[-0.03em] text-ink [text-wrap:balance]"
-              >
-                Legi care trimit la articole care nu mai există
-              </h1>
-              <p className="mt-5 max-w-[34ch] font-display text-[clamp(1.2rem,2.2vw,1.6rem)] font-normal leading-[1.3] tracking-[-0.01em] sm:max-w-[40ch]">
-                <span className="text-muted">
-                  O lege spune „potrivit art. 7 din Legea X”, dar art. 7 a fost abrogat sau n-a existat niciodată.{' '}
-                </span>
-                <span className="text-ink">
-                  Am verificat {nr(totalVerifiedPublic)} de cazuri: în legi în vigoare și în proiecte aflate acum în
-                  Parlament.
-                </span>
-              </p>
-              <p className="mt-5 max-w-[60ch] text-[15px] leading-7 text-body">
-                O trimitere ruptă face o regulă greu de aplicat: cine o citește nu mai știe ce se cere. Fiecare caz de aici
-                are textul exact și linkul spre lege sau spre PDF-ul oficial, ca să îl poți verifica și tu.
-              </p>
-              <p className="mt-3 max-w-[60ch] text-[14px] leading-6 text-muted">
-                Un program le caută în toate legile și proiectele. A semnalat automat {nr(ag.broken_high_precision)} de cazuri
-                în legi, ordonanțe și hotărâri și {nr(kpis.bills.findings_total)} în proiecte, cele mai multe încă
-                neverificate. Dintre cele trase la întâmplare s-au confirmat {pctRo(ag.precision)} la legi și{' '}
-                {pctRo(kpis.bills.precision)} la proiecte, așa că publicăm doar ce am verificat.
-              </p>
-              <nav aria-label="Pe această pagină" className="mt-6 flex flex-wrap gap-2">
-                <a href="#cum" className={jump}>
-                  Cum am lucrat
-                </a>
-                <a href="#proiecte" className={jump}>
-                  Greșeli în proiecte
-                </a>
-                <a href="#toate" className={jump}>
-                  Toate cele {nr(totalVerifiedPublic)} de cazuri
-                </a>
-              </nav>
-            </div>
-
-            {heroExample && (
-              <div className="min-w-0 self-start">
-                <p className="mb-2 text-sm font-semibold text-muted">Un exemplu, adoptat în august 2026</p>
-                <BrokenFindingCard r={heroExample} framed />
-              </div>
-            )}
-          </div>
-        </Container>
-      </section>
-
-      {/* ─── Cum am lucrat: patru pași, cât de des greșește programul și ce nu facem ─── */}
-      <section aria-labelledby="cum" className={sunkenBand}>
-        <Container className={section}>
-          <span id="metodologie" className="block scroll-mt-24" aria-hidden />
-          <SectionTitle id="cum">Cum am lucrat</SectionTitle>
-          <ol className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                t: 'Am luat legile în forma de azi',
-                d: `Din arhiva Monitorului Oficial de pe destraja.ro/acte am luat cele ${nr(ag.acts_total)} de legi, coduri, ordonanțe și hotărâri în vigoare care au textul la zi, articol cu articol.`,
-              },
-              {
-                t: 'Am găsit fiecare trimitere',
-                d: `Un program, nu un model AI, a citit fiecare frază de tipul „potrivit art. 7 alin. (6) din OUG nr. 93/2012” și a verificat dacă acel text există azi și e în vigoare. Durează cam ${totalMin} minute. Legile le recitește când arhiva primește texte noi, proiectele în fiecare zi.`,
-              },
-              {
-                t: 'Am citit proiectele din Parlament',
-                d: `Pentru cele ${nr(kpis.bills.pending_linted)} de proiecte aflate în dezbatere am luat textul din PDF-ul oficial și am verificat ce vor să schimbe: dacă articolul mai există, dacă un număr nou e deja ocupat, dacă alt proiect schimbă același text.`,
-              },
-              {
-                t: 'Am verificat fiecare caz publicat',
-                d: 'Un model AI a verificat fiecare caz: la proiecte pe paginile din PDF-ul oficial, la legi pe textul din arhivă. Cazurile noi din proiecte le verifică în fiecare zi. Când arhiva noastră pare să aibă textul legii incomplet, cazul așteaptă să-l verifice un om. Publicăm doar ce a trecut verificarea, cu linkul spre sursă.',
-              },
-            ].map((s, i) => (
-              <li key={s.t} className="border-t border-line-strong pt-4">
-                <p className="text-sm font-semibold tabular-nums text-muted">Pasul {i + 1}</p>
-                <h3 className="mt-1 text-[1.05rem] font-semibold leading-snug text-ink">{s.t}</h3>
-                <p className="mt-2 text-[14.5px] leading-6 text-body">{s.d}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-10 grid gap-8 lg:grid-cols-2">
-            <div>
-              <h3 className="text-[1.05rem] font-semibold text-ink">Cât de des greșește programul</h3>
-              <p className="mt-2 max-w-[62ch] text-[14.5px] leading-6 text-body">
-                Pe {dateLong(sample.drawn_on)} am tras la întâmplare {ag.sample_n} de semnalări din legi și{' '}
-                {kpis.bills.sample_n} din proiecte, iar un model AI ({sample.judged_by}) le-a citit pe rând, cu textul legii
-                alături. S-au confirmat cam {pctRo(ag.precision)} la legi și {pctRo(kpis.bills.precision)} la proiecte (aici
-                intră și proiectele depășite de o lege nouă).
-                Celelalte erau, de exemplu, reguli de trecere care și-au făcut deja efectul, trimiteri vechi făcute
-                intenționat sau goluri în textul din arhivă. Semnalările neverificate nu le publicăm.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-[1.05rem] font-semibold text-ink">Ce nu facem</h3>
-              <p className="mt-2 max-w-[62ch] text-[14.5px] leading-6 text-body">
-                Nu spunem dacă o lege e bună sau rea și nu interpretăm formulări ca „termen rezonabil”. Verificăm doar
-                lucruri care se pot număra: dacă textul la care se trimite există și e în vigoare, dacă un număr nou e
-                liber și dacă două proiecte schimbă același text.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ─── Legile în vigoare: tipurile, câte sunt și exemplele verificate ─── */}
-      <section aria-labelledby="legi" className="border-b border-line">
-        <Container className={section}>
-          <span id="rupte" className="block scroll-mt-24" aria-hidden />
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
-            <SectionTitle
-              id="legi"
-              lead={`Semnalările automate din cele ${nr(ag.acts_total)} de acte în vigoare, pe tipuri, cele mai multe încă neverificate. În dreapta, câte s-au confirmat din cele trase la întâmplare. Exemplele de mai jos sunt toate verificate.`}
+      <OldAnchors />
+      <NoJs />
+      <section aria-labelledby="trimiteri-title">
+        <Container className="grid grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+          <div className="min-w-0">
+            <h1
+              id="trimiteri-title"
+              className="font-display text-[clamp(2.2rem,4.6vw,3.4rem)] font-normal leading-[1.04] tracking-[-0.03em] text-ink [text-wrap:balance]"
             >
-              Ce am găsit în legile în vigoare
-            </SectionTitle>
-            <ul className="space-y-3">
-              {breakdown.map((b) => (
-                <BarRow
-                  key={b.key}
-                  label={BREAKDOWN_LABEL[b.key]}
-                  value={nr(b.count)}
-                  note={b.sample ? `${sampleRo(b.sample)} confirmate` : undefined}
-                >
-                  <Bar
-                    label={`${BREAKDOWN_LABEL[b.key]}: ${nr(b.count)}`}
-                    parts={[{ value: b.count, paint: b.key === 'stale_redirected' ? PAINT.incheiat : PAINT.nemiscat }]}
-                    scale={breakMax}
-                    h={8}
-                  />
-                </BarRow>
-              ))}
-            </ul>
+              Legi care trimit la articole care nu mai există
+            </h1>
+            <p className="mt-5 max-w-[54ch] text-[17px] leading-7 text-body">
+              O lege spune „potrivit art. 7 din Legea X”, dar art. 7 a fost abrogat sau n-a existat niciodată. Aici sunt{' '}
+              {nr(cases.length)} de cazuri din legi și din proiecte, verificate unul câte unul, cu textul și sursa.
+            </p>
+            {/* Adresele vechi ale listei complete. */}
+            <span id="verificate" className="block scroll-mt-24" aria-hidden />
+            <div id="toate" className="mt-7 max-w-xl scroll-mt-24">
+              <CaseSearch cases={cases} examples={examples} />
+            </div>
           </div>
-          <p className="mt-4 max-w-[68ch] text-sm leading-6 text-muted">
-            Ultimul rând nu intră în cele {nr(ag.broken_high_precision)}: multe legi noi spun că „trimiterile la Legea nr. X
-            se consideră făcute la prezenta lege”, așa că trimiterea veche încă funcționează.
-          </p>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {shownBroken.map((r) => (
-              <BrokenFindingCard key={r.id} r={r} framed />
-            ))}
-          </div>
-
-          {verified_rows.cycles.length > 0 && (
-            <>
-              <h3 id="autoreferinte" className="mt-14 scroll-mt-24 font-display text-[1.4rem] font-normal leading-tight text-ink sm:text-[1.6rem]">
-                Articole care trimit la ele însele
-              </h3>
-              <p className="mt-2 max-w-[68ch] text-[14.5px] leading-6 text-body">
-                Două articole își citează propriul număr în loc de cel vecin. Le-am verificat în textul original din
-                Monitorul Oficial: greșeala e acolo de la publicare.
-              </p>
-              <div className="mt-6 grid gap-5 md:grid-cols-2">
-                {verified_rows.cycles.map((r) => (
-                  <SelfReferenceCard key={r.id} r={r} framed />
-                ))}
-              </div>
-            </>
+          {example && (
+            <div className="min-w-0 self-start">
+              <p className="mb-2 text-sm font-semibold text-muted">Un exemplu</p>
+              <BrokenFindingCard r={example} framed />
+            </div>
           )}
         </Container>
       </section>
 
-      {/* ─── Proiectele din Parlament: greșeli în text și proiecte care schimbă același text ─── */}
-      <section aria-labelledby="proiecte" className={sunkenBand}>
-        <Container className={section}>
-          <SectionTitle
-            id="proiecte"
-            lead={`Proiectele de mai jos sunt încă în dezbatere. O trimitere greșită se poate corecta la comisie, înainte de vot; după vot, rămâne în lege. Fiecare caz are linkul spre PDF-ul oficial, deschis la pagina respectivă. ${nr(overtakenCount)} de cazuri nu sunt greșeli ale autorilor: legea s-a schimbat după ce proiectul a fost depus.`}
-          >
-            Proiecte de corectat, aflate acum în Parlament
-          </SectionTitle>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm text-body">
-            {billKinds.map(([label, n]) => (
-              <li key={label}>
-                <strong className="font-semibold tabular-nums text-ink">{nr(n)}</strong> {label.toLowerCase()}
+      <section aria-label="Ce găsești aici" className="border-y border-line bg-sunken/60">
+        <Container className="py-10 sm:py-14">
+          <ul className={`${panel} grid overflow-hidden md:grid-cols-2`}>
+            {cards.map((c, i) => (
+              <li
+                key={c.href}
+                className={`relative border-line ${i > 0 ? 'border-t' : ''} ${i === 1 ? 'md:border-t-0' : ''} ${i % 2 === 1 ? 'md:border-l' : ''}`}
+              >
+                {c.ids.map((id) => (
+                  <span key={id} id={id} className="absolute -top-24" aria-hidden />
+                ))}
+                <Link href={c.href} className="group flex h-full flex-col p-5 transition-colors hover:bg-sunken/50 focus-visible:-outline-offset-2 sm:p-7">
+                  <span className="flex items-baseline justify-between gap-4">
+                    <span className="font-display text-[1.35rem] leading-[1.25] text-ink decoration-1 underline-offset-4 group-hover:underline sm:text-[1.5rem]">
+                      {c.title}
+                    </span>
+                    {c.count === null ? (
+                      <ArrowRight aria-hidden className="h-5 w-5 shrink-0 self-center text-muted" />
+                    ) : (
+                      <span className="font-display text-[1.5rem] leading-none tabular-nums text-muted sm:text-[1.7rem]">{nr(c.count)}</span>
+                    )}
+                  </span>
+                  <span className="mt-2 block max-w-[52ch] text-[15px] leading-6 text-body">{c.text}</span>
+                </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {showcaseBills.map((r) => (
-              <BillFindingCard key={r.id} r={r} framed />
-            ))}
-          </div>
-
-          {showcaseConflicts.length > 0 && (
-            <>
-              <h3 id="conflicte" className="mt-14 scroll-mt-24 font-display text-[1.4rem] font-normal leading-tight text-ink sm:text-[1.6rem]">
-                Proiecte care schimbă același text
-              </h3>
-              <p className="mt-2 max-w-[68ch] text-[14.5px] leading-6 text-body">
-                Am găsit {nr(verifiedConflicts.length)} de cazuri în care două sau mai multe proiecte schimbă aceeași
-                prevedere. Dacă trec amândouă, legea poate ajunge cu două alineate cu același număr sau unul îl înlocuiește
-                pe celălalt. Comisiile le pot discuta împreună.
-              </p>
-              <div className="mt-6 grid gap-5 md:grid-cols-2">
-                {showcaseConflicts.map((c) => (
-                  <ConflictCard key={c.id} c={c} framed />
-                ))}
-              </div>
-            </>
-          )}
-        </Container>
-      </section>
-
-      {/* ─── Lista completă a cazurilor verificate ─── */}
-      <section aria-labelledby="toate" className="border-b border-line">
-        <Container className={section}>
-          {/* Adresa veche a listei (linkuri distribuite înainte de 9 decembrie 2026). */}
-          <span id="verificate" className="block scroll-mt-24" aria-hidden />
-          <SectionTitle
-            id="toate"
-            lead="Toate cazurile verificate, cu căutare după lege, articol sau numărul proiectului. Semnalările automate pe care nu le-am verificat nu apar aici."
-          >
-            Toate cele {nr(totalVerifiedPublic)} de cazuri
-          </SectionTitle>
-          <div className="mt-6">
-            <TrimiteriExplorer
-              verifiedBroken={verified_rows.broken}
-              verifiedBills={verified_rows.bills}
-              verifiedConflicts={verifiedConflicts}
-              verifiedCycles={verified_rows.cycles}
-            />
-          </div>
-        </Container>
-      </section>
-
-      {/* ─── Pentru specialiști: harta proiectelor și ce intră în cifre ─── */}
-      <section aria-labelledby="detalii" className={sunkenBand}>
-        <Container className={section}>
-          <SectionTitle
-            id="detalii"
-            lead="Pentru juriști, jurnaliști și programatori: harta proiectelor care se suprapun și ce intră în cifrele de mai sus."
-          >
-            Detalii
-          </SectionTitle>
-
-          {verifiedConflicts.length > 0 && (
-            <div className="mt-8">
-              <h3 id="graf" className="scroll-mt-24 text-[1.05rem] font-semibold text-ink">Harta proiectelor care schimbă același text</h3>
-              <div className="mt-4">
-                <TrimiteriGraph conflicts={verifiedConflicts} brokenRows={verified_rows.broken} />
-              </div>
-            </div>
-          )}
-
-          {/* Adresa veche a secțiunii despre XML și Lean, scoasă pe 22 decembrie 2026. */}
-          <span id="formal" className="block scroll-mt-24" aria-hidden />
-          <h3 className="mt-12 text-[1.05rem] font-semibold text-ink">Cum am numărat</h3>
-          <p className="mt-2 max-w-[68ch] text-[14.5px] leading-6 text-body">
-            La legi, cifrele de mai sus sunt doar din cele {countRo(ag.acts_total, 'act', 'acte')} despre care știm că sunt în
-            vigoare. Am lăsat deoparte alte {countRo(unknown.acts_total, 'act', 'acte')} la care arhiva noastră nu spune asta:
-            pe 10 decembrie 2026 s-au confirmat doar {unknown.sample_tp} din cele {unknown.sample_n} de semnalări verificate
-            acolo. Nu am numărat nici {countRo(missing.count, 'trimitere', 'trimiteri')} la prevederi care par să lipsească din
-            aceeași lege: s-au confirmat {missing.sample_tp} din {missing.sample_n}. Verdictul și motivul fiecărei semnalări
-            trase la întâmplare sunt publice, în{' '}
-            <a
-              href={`${SOURCE_URL}/blob/main/scripts/trimiteri/audits/esantion.json`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkCls}
-            >
-              fișierul cu verificarea
-            </a>
-            . De unde luăm textele și cum folosim modelele AI scrie în{' '}
-            <Link href="/metodologie" className={linkCls}>
-              metodologie
+          <span id="metodologie" className="block scroll-mt-24" aria-hidden />
+          <p id="cum" className="mt-6 max-w-[72ch] scroll-mt-24 text-[15px] leading-7 text-body">
+            Un program caută trimiterile rupte, iar un model AI verifică separat fiecare caz înainte să-l publicăm: la legi pe textul din
+            arhivă, la proiecte pe PDF-ul oficial.{' '}
+            <Link href="/trimiteri/metoda" className={linkCls}>
+              Cum am lucrat și cât de des greșește programul
             </Link>
-            .
           </p>
         </Container>
       </section>

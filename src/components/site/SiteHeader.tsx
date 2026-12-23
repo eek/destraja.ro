@@ -62,7 +62,7 @@ const GROUPS: NavGroup[] = [
       // Paginile actelor vin de la serverul lor (acte-server), cu antetul din acte-shell: același meniu, același grup activ.
       { href: '/acte', label: 'Caută o lege', desc: 'Legile și ordonanțele, cu textul și modificările', icon: Scale, match: starts('/acte') },
       { href: '/monitorul-oficial', label: 'Monitorul Oficial, în cifre', desc: 'Actele publicate zi de zi, din 1990', icon: ChartColumn, match: starts('/monitorul-oficial') },
-      { href: '/trimiteri', label: 'Trimiteri rupte', desc: 'Trimiteri spre legi abrogate, auto-referințe și proiecte cu erori', icon: Link2Off, match: starts('/trimiteri') },
+      { href: '/trimiteri', label: 'Trimiteri rupte', desc: 'Legi și proiecte care trimit la articole dispărute, și legile ca date', icon: Link2Off, match: starts('/trimiteri') },
     ],
   },
   {

@@ -1,4 +1,4 @@
-// Tipuri, etichete și formatări pure (fără importuri Node) partajate între server (`/trimiteri`) și client (`TrimiteriExplorer`).
+// Tipuri, etichete și formatări pure (fără importuri Node) partajate între server (paginile din `/trimiteri`) și client (listele și harta).
 
 export type BrokenCheckKey = 'repealed_act' | 'repealed_unit' | 'missing_unit' | 'internal_repealed_unit';
 export type BillCheckKey =
@@ -360,6 +360,17 @@ const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 const ref = (t: string, k?: string | null): RefPart => (k ? { t, k } : t);
 /** Textul unei fraze din bucăți (pentru căutare și pentru locurile fără legături). */
+/** Numele cel mai scurt al unui act, pentru desene („Codul fiscal”, „OUG 57/2019”). */
+export function shortActLabel(cite: string): string {
+  const m = /^(Codul\s+[^(]+)\s*\(/.exec(cite);
+  if (m) return m[1].trim();
+  return cite
+    .replace(/^Ordonanța de urgență a Guvernului nr\./i, 'OUG')
+    .replace(/^Ordonanța Guvernului nr\./i, 'OG')
+    .replace(/^Hotărârea Guvernului nr\./i, 'HG')
+    .replace(/^Legea nr\./i, 'Legea');
+}
+
 export const partsText = (parts: RefPart[]): string => parts.map((p) => (typeof p === 'string' ? p : p.t)).join('');
 /** O frază din date, cu trimiterile ei, în bucăți. */
 export function spanParts(text: string | null | undefined, spans?: RefSpan[]): RefPart[] {
@@ -485,4 +496,20 @@ export function pdfPage(ref: string | null | undefined): number | null {
 export function pdfHref(url: string | null | undefined, page: number | null | undefined): string | null {
   if (!url) return null;
   return page ? `${url}#page=${page}` : url;
+}
+
+const plainWords = (s: string) =>
+  s
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (d) => `^${[...d].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')}`)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+/** Toate cuvintele căutate apar în text, în orice ordine, fără diacritice; „art. 90” nu se potrivește cu „art. 905”. */
+export function matchesQuery(text: string, query: string): boolean {
+  const hay = plainWords(text);
+  return plainWords(query)
+    .split(/[\s,;„”"()]+/)
+    .filter((w) => w && !/^(nr|din|la)\.?$/.test(w))
+    .every((w) => (/^\d+$/.test(w) ? new RegExp(`(?<!\\d)${w}(?!\\d)`).test(hay) : hay.includes(w)));
 }

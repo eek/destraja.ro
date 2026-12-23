@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { senatNumber } from './senat-votes.mjs';
-import { afterHandover, chamberSheetProblem, linkSheet, otherSenatBill, sameBillTitle, senatIndex } from './senat-link.mjs';
+import { afterHandover, chamberSheetProblem, linkSheet, otherSenatBill, sameBillTitle, senatIndex, stageAfterHandover } from './senat-link.mjs';
 
 const bill = (id, senatNr, registered, officialTitle) => ({ id, slug: id.toLowerCase().replace('/', '-'), senatNr, officialTitle, timeline: [{ date: registered, action: `Înregistrat la Senat pentru dezbatere cu nr.${id.split('/')[0].toLowerCase()}` }] });
 const BILLS = senatIndex([
@@ -164,4 +164,14 @@ test('o pagină de eroare sau tăiată nu trece drept fișă', () => {
   assert.match(chamberSheetProblem(steps(3), steps(12)), /3 pași, față de 12/);
   assert.equal(chamberSheetProblem(steps(11), steps(12)), null);
   assert.equal(chamberSheetProblem(steps(2), undefined), null);
+});
+
+test('modelele nu mai află că procedura „a încetat” la un proiect dat Senatului', () => {
+  const back = stageAfterHandover({ senat: null, camera: { numar: 'PL-x 748/2026', stadiu: 'la comisii' } });
+  assert.match(back, /s-a întors la Cameră cu numărul PL-x 748\/2026 \(la comisii\)/);
+  const there = stageAfterHandover({ senat: { stage: 'înregistrat la Senat pt. dezbatere' }, camera: null });
+  assert.match(there, /dat Senatului, ca primă cameră \(înregistrat la Senat pt\. dezbatere\)/);
+  for (const s of [back, there, stageAfterHandover({ senat: null, camera: null })]) assert.doesNotMatch(s, /încetat/);
+  // Devenit lege: stadiul rămâne cel citit de lawFromStage.
+  assert.equal(stageAfterHandover({ senat: null, camera: { numar: 'PL-x 347/2026', stadiu: 'Lege 186/2026' } }), 'Lege 186/2026');
 });

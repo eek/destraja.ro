@@ -17,7 +17,7 @@ import { baselineForAnalysis, lawFromStage } from './lib/baseline.mjs';
 import { COMPARE_SCHEMA, COUNCIL_METHOD, Inputs, baselineFormOf, basisReasons, checkForm, compareBasisFrom, compareFindings, freshness, mainFormKey, withOrdinance } from './lib/fresh.mjs';
 import { FIRST_CHARS_METHOD, agyModelOf, claudeModelOf, nextHistory, sameModels } from './lib/score-history.mjs';
 import { GROUPS, commonGroups, correctionFacts, foreignForm, publishedDocuments, readAnswer } from './lib/council.mjs';
-import { sameBillTitle } from './lib/senat-link.mjs';
+import { handovers, sameBillTitle, stageAfterHandover } from './lib/senat-link.mjs';
 import { BACKFILL_PER_DAY, OUG_FORM, OUG_MEMO, OUG_TEXT, newestFirst, ougBefore, ougBill, ougConsensus, ougPromptParts } from './lib/oug.mjs';
 import { guardArgs } from './lib/args.mjs';
 
@@ -562,6 +562,15 @@ const CDEP_DOCS = [
 // Aceleași documente pe senat.ro, după codul din numele fișierului (vezi senatPdf).
 const SENAT_CODE = { forma_senat: 'FS', forma_initiatorului: 'FG', expunere_motive: 'EM' };
 
+let moved = null;
+/** Stadiul de pe fișă; la un proiect dat Senatului, unde a ajuns, nu „procedura legislativa încetata”. */
+function stageNow(sheet) {
+  if (!/[îi]ncetat/i.test(sheet.stadiu ?? '')) return sheet.stadiu;
+  moved ??= handovers(DATA_DIR);
+  const h = moved.get(sheet.slug);
+  return h ? stageAfterHandover(h) : sheet.stadiu;
+}
+
 function chamberBill(sheet) {
   const f = sheet.fisa;
   const comisii = f.comisii ?? {};
@@ -573,7 +582,7 @@ function chamberBill(sheet) {
     initiators: f.initiatori.map((i) => ({ name: i.nume, role: 'parlamentar', party: i.partid ?? '' })),
     chamber: {
       numarSenat: f.numarSenat,
-      stadiu: sheet.stadiu,
+      stadiu: stageNow(sheet),
       cameraDecizionala: f.cameraDecizionala,
       raport: (comisii.raport ?? []).map((c) => c.nume),
       termenAmendamente: comisii.termenAmendamente ?? null,

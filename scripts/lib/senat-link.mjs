@@ -192,6 +192,19 @@ export function handovers(dataDir) {
   return out;
 }
 
+/**
+ * Stadiul spus modelelor pentru un proiect dat de Cameră Senatului. Fișa lui scrie „procedura legislativa încetata”, iar pe
+ * 24 noiembrie 2026 douăsprezece analize au spus de aici că textul „nu mai produce efecte”, deși proiectul mergea mai
+ * departe (Pl-x 404/2026 → Pl-x 748/2026).
+ */
+export function stageAfterHandover({ senat, camera }) {
+  if (camera) {
+    if (/^lege\s/i.test(camera.stadiu)) return camera.stadiu;
+    return `Camera l-a dat Senatului, ca primă cameră, iar proiectul s-a întors la Cameră cu numărul ${camera.numar} (${camera.stadiu}); procedura continuă`;
+  }
+  return `Camera l-a dat Senatului, ca primă cameră${senat?.stage ? ` (${senat.stage})` : ''}; procedura continuă acolo`;
+}
+
 /** De ce o fișă a Camerei nu poate fi crezută (pagină de eroare sau tăiată), față de cea de dinainte; null când e bună. */
 export function chamberSheetProblem(fisa, prev) {
   if (!fisa.timeline.length) return 'fișa nu are niciun pas din procedură';

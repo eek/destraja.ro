@@ -434,5 +434,8 @@ export function findReference(r: VerifiedBillRow, source: string): Quote | null 
 export function caseIdAt({ verified_rows: v }: TrimiteriData, key: string): string | null {
   const law = v.broken.find((r) => `${r.ss}/${r.su}` === key);
   if (law) return law.id;
+  // Numerele CY-… se schimbă când apare un caz nou de același fel: și acestea se găsesc după lege și articol.
+  const cycle = v.cycles.find((r) => `${r.ns[0].s}/${r.ns[0].u}` === key);
+  if (cycle) return cycle.id;
   return [...v.bills, ...(v.conflicts ?? []), ...v.cycles].some((r) => r.id === key) ? key : null;
 }

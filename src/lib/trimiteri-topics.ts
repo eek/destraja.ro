@@ -33,6 +33,7 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-187-2012': ['punerea în aplicare a Codului penal', 'pedepse'],
     'lege-135-2020': ['număr greșit pentru Codul de procedură penală', 'codul de procedura penala 135/2010'],
     'cod-de-procedura-civila-2010': ['procesele civile', 'proces executare'],
+    'cod-de-procedura-penala-2010': ['procesele penale', 'proces penal ancheta avocat victime minori'],
     'lege-303-2004': ['vechiul statut al magistraților', 'judecatori procurori'],
     'lege-303-2022': ['statutul judecătorilor și procurorilor', 'magistrati pensii'],
     'lege-49-2022': ['desființarea Secției speciale din justiție', 'siij magistrati'],
@@ -551,4 +552,4 @@ export const SAME_SPOT = {
 };
 
 /** Primele rânduri din listă, câte unul-două din fiecare categorie. */
-export const FIRST = ['cod-fiscal-2015/art-315^3', 'BC-0037', 'BL-0031', 'cod-muncii-2003/art-118^1', 'BL-0052', 'BC-0012', 'BL-0029', 'CY-0008'];
+export const FIRST = ['cod-fiscal-2015/art-315^3', 'BC-0037', 'BL-0031', 'cod-muncii-2003/art-118^1', 'BL-0052', 'BC-0012', 'BL-0029', 'lege-265-2022/art-90'];

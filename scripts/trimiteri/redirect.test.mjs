@@ -76,7 +76,8 @@ test('createBlameTracer traces act repeals and unit-level repeals with exact dat
     // Whole-act repeal: OUG 34/2006 -> repealed by Legea 98/2016
     const b34 = tracer.traceActBreak(idx.bySlug.get('oug-34-2006'));
     assert.equal(b34.broken_by_slug, 'lege-98-2016');
-    assert.ok(b34.broken_on?.startsWith('2016-'));
+    assert.equal(b34.published_on, '2016-05-23');
+    assert.ok(b34.broken_on === null || b34.broken_on > b34.published_on, 'ziua apariției nu e ziua abrogării');
 
     // Unit-level repeal from portal note: Legea 95/2006 art. 28 -> OG 18/2021 on 2021-09-03
     const l95 = idx.bySlug.get('lege-95-2006');
@@ -96,10 +97,13 @@ test('createBlameTracer traces act repeals and unit-level repeals with exact dat
     // Truly repealed acts: OUG 34/2006 and Decretul 92/1976 (cod-muncii partial CCR rulings must NOT mark it suspect)
     assert.equal(b34.repeal_suspect, false);
     assert.equal(tracer.traceActBreak(idx.bySlug.get('decret-92-1976')).repeal_suspect, false);
-    // Deferred repeal (Legea 196/2016 effective 2024, not 2016): effective_broken_on advances past 2016
+    // Legea nr. 196/2016 a apărut în 2016, dar abrogă Legea nr. 277/2010 abia de la 1 ianuarie 2024. Ziua ultimei forme a
+    // legii vechi (16 martie 2023) nu e ziua abrogării.
     const b277 = tracer.traceActBreak(idx.bySlug.get('lege-277-2010'));
     assert.equal(b277.repeal_suspect, false);
-    assert.ok(b277.effective_broken_on >= '2023-03-16');
+    assert.equal(b277.broken_on, '2024-01-01');
+    assert.equal(b277.published_on, '2016-11-03');
+    assert.equal(tracer.traceActBreak(idx.bySlug.get('lege-277-2010'), '2023-12-01').repeal_suspect, true, 'până în 2024 legea veche se aplica');
   } finally {
     store.close();
   }
@@ -143,8 +147,8 @@ test('ziua în care un număr a fost ocupat (Legea nr. 69/2000, art. 88 lit. q)'
   try {
     const idx = buildActIndex(store.meta);
     const { traceUnitAdded } = createBlameTracer(store, idx);
-    assert.equal(traceUnitAdded(idx.bySlug.get('lege-69-2000'), 'art-88/lit-q'), '2026-01-15');
-    assert.equal(traceUnitAdded(idx.bySlug.get('lege-69-2000'), 'art-88/lit-a'), null, 'era acolo de la prima formă');
+    assert.equal(traceUnitAdded(idx.bySlug.get('lege-69-2000'), 'art-88/lit-q').on, '2026-01-15');
+    assert.equal(traceUnitAdded(idx.bySlug.get('lege-69-2000'), 'art-88/lit-a').always, true, 'era acolo de la prima formă');
   } finally {
     store.close();
   }

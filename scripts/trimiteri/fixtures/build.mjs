@@ -51,7 +51,8 @@ const TEXTS = {
   'cod-silvic-2024': ['art-1', 'art-164', 'art-167'],
   'lege-51-2025': '*',
   'lege-98-2016': ['art-1', 'art-238', 'art-239', 'art-240'],
-  'lege-214-2024': ['art-1', 'art-35'],
+  'lege-214-2024': ['art-1', 'art-34', 'art-35'],
+  'lege-196-2016': ['art-1', 'art-96', 'art-97'],
   'hg-907-2025': ['art-1', 'art-63'],
   'oug-34-2014': '*',
   'lege-71-2011': ['art-1', 'art-2', 'art-230'],
@@ -75,12 +76,14 @@ const OLD_FORMS = {
   'cod-silvic-2008': { from: '2024-01-01', units: ['art-36', 'art-68'] },
   'cod-fiscal-2015': { from: '2025-04-01', units: ['art-291'] },
   'lege-69-2000': { from: '2024-01-01', units: ['art-88'] },
+  'oug-60-2022': { from: '2022-10-01', units: '*' },
+  'cod-muncii-2003': { from: '2011-01-01', units: ['art-56'] },
 };
 /** Acte fără text, doar pomenite în teste. */
 const NAMED = [
   'lege-227-2015', 'lege-134-2010', 'cod-de-procedura-civila-2010', 'hg-1265-2010', 'lege-571-2003', 'oug-34-2006', 'lege-337-2006', 'hg-1391-2006',
   'lege-126-2018', 'lege-198-2023', 'lege-677-2001', 'og-92-2003', 'lege-32-1968', 'lege-46-2008', 'lege-331-2024', 'oug-103-2006', 'lege-90-2001',
-  'lege-263-2010', 'lege-2-1968', 'lege-94-1992', 'og-15-2002', 'decret-92-1976', 'lege-277-2010', 'lege-196-2016', 'og-18-2021', 'lege-455-2001',
+  'lege-263-2010', 'lege-2-1968', 'lege-94-1992', 'og-15-2002', 'decret-92-1976', 'lege-277-2010', 'og-18-2021', 'oug-138-2022', 'oug-91-2024', 'oug-32-2026', 'lege-227-2025', 'lege-455-2001',
   'hg-780-2006', 'og-106-1999', 'og-130-2000', 'lege-85-2006', 'lege-105-1992', 'lege-211-2011', 'og-79-2003', 'lege-19-2000', 'cod-penal-2009',
   'lege-286-2009', 'lege-287-2009', 'oug-41-2022', 'oug-130-2021', 'lege-250-2022', 'cod-silvic-2008', 'lege-187-2012', 'lege-80-1992', 'lege-272-2004', 'oug-195-2002', 'oug-99-2006',
 ]; // prettier-ignore

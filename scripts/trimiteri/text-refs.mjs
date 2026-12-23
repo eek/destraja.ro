@@ -8,6 +8,9 @@
 
 import { register } from 'node:module';
 import { parseDocument, checkUnitPath } from './doc.mjs';
+import { buildActIndex } from './resolver.mjs';
+import { createBlameTracer } from './redirect.mjs';
+import { createDates } from './vigoare.mjs';
 
 register('../lib/ts-resolve.mjs', import.meta.url);
 const { LETTER, anchorFor, idPart } = await import('../../src/lib/citari-text.ts');
@@ -172,6 +175,10 @@ const unitFeminine = (uid) => /(^|\/)lit-[^/]+$/.test(uid ?? '');
  */
 export function createTextRefs(store, { dataDate, billPaths = new Map() } = {}) {
   const meta = store.meta;
+  // Zilele și legile care abrogă, aceleași ca în cazuri: o fișă nu poate spune altceva decât rândul de lângă ea.
+  const actIndex = buildActIndex(meta);
+  const dates = createDates(store, actIndex);
+  const tracer = createBlameTracer(store, actIndex, { dates });
   const q = {
     byNumber: meta.prepare(
       "SELECT a.* FROM act_numbers n JOIN acts a ON a.id = n.act_id WHERE n.kind = ? AND n.number_norm = ? AND n.year = ? AND a.annex_of IS NULL",
@@ -181,8 +188,6 @@ export function createTextRefs(store, { dataDate, billPaths = new Map() } = {}) 
     codeOf: meta.prepare('SELECT * FROM acts WHERE code_of = ? AND is_code = 1 ORDER BY id LIMIT 1'),
     codesNamed: meta.prepare('SELECT * FROM acts WHERE code_name = ? AND is_code = 1'),
     versions: meta.prepare('SELECT valid_from, doc, form_id FROM versions WHERE act_id = ? AND doc IS NOT NULL ORDER BY seq'),
-    repealsInto: meta.prepare("SELECT * FROM relations WHERE to_id = ? AND effect = 'abroga' ORDER BY published_on DESC"),
-    includes: meta.prepare('SELECT amending_id FROM version_includes WHERE form_id = ? AND amending_id IS NOT NULL'),
   };
   const today = dataDate ?? new Date().toISOString().slice(0, 10);
   const cards = new Map();
@@ -278,9 +283,15 @@ export function createTextRefs(store, { dataDate, billPaths = new Map() } = {}) 
       return { status: 'unclear', text: parent.text ?? null, form: last.valid_from };
     }
     // Ultima formă în care unitatea mai era în vigoare (căutare binară: odată abrogată, rămâne așa).
-    if (look(vs[0], uid).status !== 'ok') {
+    const first = look(vs[0], uid).status;
+    if (first !== 'ok') {
+      // Introdusă mai târziu și apoi abrogată (art. 64^1 din OUG nr. 109/2011): forma de dinaintea abrogării.
+      const on = unitRepealer({ text: textAct }, uid)?.on;
+      const i = on ? vs.findLastIndex((v) => v.valid_from < on) : -1;
+      const before = i >= 0 ? look(vs[i], uid) : null;
+      if (before?.status === 'ok') return { status: now.status === 'repealed' ? 'repealed' : 'gone', text: before.text, form: vs[i].valid_from, changedFrom: vs[i + 1].valid_from };
       const parent = look(last, uid.split('/')[0]);
-      return { status: now.status === 'missing' ? 'missing' : 'repealed_always', text: now.status === 'missing' ? parent.text ?? null : now.text, form: last.valid_from, firstForm: vs[0].valid_from };
+      return { status: now.status === 'missing' ? 'missing' : 'repealed_always', text: now.status === 'missing' ? parent.text ?? null : now.text, form: last.valid_from, firstForm: first === 'repealed' ? vs[0].valid_from : null };
     }
     let lo = 0;
     let hi = vs.length - 1;
@@ -294,34 +305,21 @@ export function createTextRefs(store, { dataDate, billPaths = new Map() } = {}) 
       text: look(vs[lo], uid).text,
       form: vs[lo].valid_from,
       changedFrom: vs[hi].valid_from,
-      changedForm: vs[hi].form_id,
     };
   }
 
   // ── Cine a abrogat și cu ce prevedere ────────────────────────────────────────────────────────────────────────
-  const unitsOf = (r) => {
-    try {
-      return JSON.parse(r.units ?? 'null') ?? [];
-    } catch {
-      return [];
-    }
-  };
-  /** Actul care a abrogat o unitate (după relații; altfel, actul unic numit de forma în care dispare). */
-  function unitRepealer(p, uid, state) {
-    const top = uid.split('/');
-    const covers = (us) => us.some((u) => uid === u || uid.startsWith(`${u}/`) || top.slice(0, u.split('/').length).join('/') === u);
-    for (const id of new Set([p.text.id, p.adopt.id])) {
-      for (const r of q.repealsInto.all(id)) {
-        if (r.scope !== 'total' && covers(unitsOf(r)) && (!state.changedFrom || !r.published_on || r.published_on <= state.changedFrom)) {
-          return { act: q.byId.get(r.from_id), on: r.effective_on ?? state.changedFrom ?? r.published_on };
-        }
-      }
-    }
-    if (state.changedForm) {
-      const named = q.includes.all(state.changedForm).map((r) => r.amending_id);
-      if (named.length === 1) return { act: q.byId.get(named[0]), on: state.changedFrom };
-    }
-    return null;
+  /** Actul care a abrogat un act întreg și ziua din care se aplică (null când nu e sigură). */
+  function actRepeal(act) {
+    const { by, on } = dates.repealOf(actIndex.byId.get(act.id) ?? act);
+    return { act: by ? q.byId.get(by.id) : act.status_by ? q.byId.get(act.status_by) : null, on };
+  }
+  /** Actul care a scos o unitate din lege și ziua; null dacă nu-l știm sigur. */
+  function unitRepealer(p, uid) {
+    const act = actIndex.byId.get(p.text.id);
+    if (!act) return null;
+    const b = tracer.traceUnitBreak(act, uid, look(versionsOf(act.id).at(-1), uid));
+    return b.broken_by_id ? { act: q.byId.get(b.broken_by_id), on: b.broken_on } : null;
   }
 
   /**
@@ -413,11 +411,15 @@ export function createTextRefs(store, { dataDate, billPaths = new Map() } = {}) 
     const name = nameOf(p);
     const card = { t: uid ? `${upperFirst(unitLabel(uid))} din ${name}` : name, n: titleOf(p) };
     const textOk = hasText(act.id);
-    const actRepealed = act.status === 'abrogat';
-    const repealer = actRepealed && act.status_by ? pair(q.byId.get(act.status_by)) : null;
+    const repeal = act.status === 'abrogat' ? actRepeal(act) : null;
+    // O abrogare care se aplică abia de la anul: legea e încă în vigoare.
+    const actRepealed = Boolean(repeal) && !(repeal.on > today);
+    const repealer = repeal?.act ? pair(repeal.act) : null;
+    // Ultima zi în care legea era în vigoare; fără ziua abrogării, ultima formă pe care o avem.
+    const lastDay = repeal?.on ? dayBefore(repeal.on) : act.latest_form_from;
     const repealSentence = () =>
       `${name} a fost ${!p.text.is_code && feminine(p.adopt) ? 'abrogată' : 'abrogat'}` +
-      `${act.status_from ? ` la ${dayRo(act.status_from)}` : ''}${repealer ? ` prin ${nameOf(repealer)}` : ''}.`;
+      `${repeal.on ? ` la ${dayRo(repeal.on)}` : ''}${repealer ? ` prin ${nameOf(repealer)}` : ''}.`;
     const addProvision = (rp, target, unit) => {
       const pc = rp && provisionCard(rp, target, unit);
       if (pc) Object.assign(card, { rt: pc.card.t, rx: pc.card.x, rh: pc.card.h });
@@ -427,8 +429,7 @@ export function createTextRefs(store, { dataDate, billPaths = new Map() } = {}) 
       if (actRepealed) {
         card.s = repealSentence();
         addProvision(repealer, p, null);
-        const day = act.status_from ? dayBefore(act.status_from) : act.latest_form_from;
-        Object.assign(card, textOk && day ? { h: formHref(act.slug, day), hl: 'Deschide legea abrogată' } : { h: portalHref(act), hl: 'Legea, pe legislatie.just.ro', e: 1 });
+        Object.assign(card, textOk && lastDay ? { h: formHref(act.slug, lastDay), hl: 'Deschide legea abrogată' } : { h: portalHref(act), hl: 'Legea, pe legislatie.just.ro', e: 1 });
       } else {
         if (act.status === 'in_vigoare') card.s = `În vigoare${act.in_force_from ? ` din ${dayRo(act.in_force_from)}` : ''}.`;
         Object.assign(card, { h: `/acte/${act.slug}`, hl: 'Deschide legea' });
@@ -451,36 +452,39 @@ export function createTextRefs(store, { dataDate, billPaths = new Map() } = {}) 
         addProvision(repealer, p, null);
         const c = cut(st.text);
         const what = st.status === 'act_repealed' ? (st.unitRepealed ? `${label} era deja abrogat` : 'Ce scria înainte de abrogare') : `Ce scria la ${unitLabel(uid.split('/')[0])} înainte de abrogare`;
-        const day = act.status_from ? dayBefore(act.status_from) : st.form;
         Object.assign(card, {
           l: `${what} (forma din ${dayRo(st.form)})`,
           x: c.x || null,
           more: c.more,
-          h: formHref(act.slug, day, st.status === 'act_repealed' ? uid : uid.split('/')[0]),
+          h: formHref(act.slug, lastDay ?? st.form, st.status === 'act_repealed' ? uid : uid.split('/')[0]),
           hl: 'Deschide legea abrogată',
         });
         break;
       }
       case 'repealed':
       case 'gone': {
-        const who = unitRepealer(p, uid, st);
+        const who = unitRepealer(p, uid);
         const whoPair = who?.act ? pair(who.act) : null;
         card.s =
           st.status === 'repealed'
             ? `${label} a fost ${unitFeminine(uid) ? 'abrogată' : 'abrogat'}${who?.on ? ` la ${dayRo(who.on)}` : ` (nu mai apare din forma din ${dayRo(st.changedFrom)})`}${whoPair ? ` prin ${nameOf(whoPair)}` : ''}.`
             : `${label} nu mai apare din forma din ${dayRo(st.changedFrom)}${whoPair ? `, după ${nameOf(whoPair)}` : ''}.`;
         if (whoPair) addProvision(whoPair, p, uid);
-        const c = cut(st.text);
-        Object.assign(card, { l: `Ce scria înainte (forma din ${dayRo(st.form)})`, x: c.x, more: c.more, h: formHref(act.slug, dayBefore(st.changedFrom), uid), hl: 'Deschide forma de dinainte' });
+        // Un articol abrogat întreg își păstrează uneori literele în formele de după: textul de dinainte e din ziua abrogării.
+        const early = who?.on && who.on < st.changedFrom ? versionsOf(act.id).findLast((v) => v.valid_from < who.on) : null;
+        const c = cut((early && look(early, uid).text) || st.text);
+        const day = dayBefore(early ? who.on : st.changedFrom);
+        Object.assign(card, { l: `Ce scria înainte (forma din ${dayRo(early?.valid_from ?? st.form)})`, x: c.x, more: c.more, h: formHref(act.slug, day, uid), hl: 'Deschide forma de dinainte' });
         break;
       }
       case 'repealed_always': {
         // Abrogată deja în cea mai veche formă pe care o avem: textul de dinainte e doar în forma publicată inițial.
-        const who = unitRepealer(p, uid, st);
+        const who = unitRepealer(p, uid);
         const whoPair = who?.act ? pair(who.act) : null;
-        card.s =
-          `${label} ${unitFeminine(uid) ? 'era abrogată' : 'era abrogat'} deja în cea mai veche formă din arhiva noastră ` +
-          `(${dayRo(st.firstForm)})${whoPair ? `; abrogarea vine din ${nameOf(whoPair)}` : ''}.`;
+        const gone = unitFeminine(uid) ? 'abrogată' : 'abrogat';
+        card.s = st.firstForm
+          ? `${label} era ${gone} deja în cea mai veche formă din arhiva noastră (${dayRo(st.firstForm)})${whoPair ? `; abrogarea vine din ${nameOf(whoPair)}` : ''}.`
+          : `${label} a fost ${gone}${who?.on ? ` la ${dayRo(who.on)}` : ''}${whoPair ? ` prin ${nameOf(whoPair)}` : ''}.`;
         if (whoPair) addProvision(whoPair, p, uid);
         Object.assign(card, {
           l: null,
@@ -526,12 +530,12 @@ export function createTextRefs(store, { dataDate, billPaths = new Map() } = {}) 
     const p = pairBySlug(slug);
     if (!p) return null;
     if (p.text.status === 'abrogat' && p.text.status_by) {
-      const rp = pair(q.byId.get(p.text.status_by));
+      const rp = pair(actRepeal(p.text).act);
       return provisionCard(rp, p, null)?.key ?? cardKey(rp);
     }
     if (!uid) return null;
     const st = unitState(p.text, uid);
-    const who = st.changedFrom ? unitRepealer(p, uid, st) : null;
+    const who = st.changedFrom ? unitRepealer(p, uid) : null;
     if (!who?.act) return null;
     const rp = pair(who.act);
     return provisionCard(rp, p, uid)?.key ?? cardKey(rp);

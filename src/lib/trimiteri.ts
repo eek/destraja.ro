@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { TrimiteriData, VerifiedBillRow, VerifiedConflictRow } from './trimiteri-shared';
+import { caseProofs, caseRows, findReference } from './trimiteri-cases';
+import type { CaseProofs, CaseRow } from './trimiteri-list';
 
 export * from './trimiteri-shared';
 
@@ -39,4 +41,45 @@ export async function getVerifiedBillNotices(pagePath: string): Promise<BillTrim
   const conflicts = (data.verified_rows?.conflicts ?? []).filter((c) => c.bills.some((b) => b.bill_path === pagePath));
   if (!rows.length && !conflicts.length) return null;
   return { findings, overtaken, conflicts };
+}
+
+const readJson = async <T>(file: string): Promise<T | null> => {
+  try {
+    return JSON.parse(await fs.readFile(path.join(process.cwd(), 'data', file), 'utf8')) as T;
+  } catch {
+    return null;
+  }
+};
+
+/** Titlurile oficiale ale legilor, pentru cele care n-au încă un nume scris de mână. */
+export const getLawTitles = async () => (await readJson<Record<string, { n?: string | null } | null>>('trimiteri-refs.json')) ?? {};
+
+export interface Cases {
+  rows: CaseRow[];
+  proofs: CaseProofs;
+}
+let cases: Promise<Cases> | null = null;
+
+/** Cazurile de pe /trimiteri: rândurile listei și dovada fiecăruia, cu ce vrea proiectul (din analiza lui). */
+export function getCases(): Promise<Cases> {
+  cases ??= (async () => {
+    const data = await getTrimiteriData();
+    if (!data) return { rows: [], proofs: {} };
+    const wants = new Map<string, string>();
+    const texts = new Map<string, string>();
+    await Promise.all(
+      data.verified_rows.bills.map(async (r) => {
+        const analysis = await readJson<{ consensus?: { plainTitle?: string } }>(`analyses/${r.bs}.json`);
+        if (analysis?.consensus?.plainTitle) wants.set(r.bs, analysis.consensus.plainTitle);
+        // Forma din care e citatul („forma_senat_se325.pdf” → forma_senat.txt).
+        const form = r.pdf.match(/^forma_[a-z]+/)?.[0];
+        texts.set(r.id, form ? await fs.readFile(path.join(process.cwd(), 'data/texts', r.bs, `${form}.txt`), 'utf8').catch(() => '') : '');
+      }),
+    );
+    return {
+      rows: caseRows(data, await getLawTitles()),
+      proofs: caseProofs(data, (r) => findReference(r, texts.get(r.id) ?? ''), (slug) => wants.get(slug)),
+    };
+  })();
+  return cases;
 }

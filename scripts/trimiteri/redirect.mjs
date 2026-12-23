@@ -5,6 +5,7 @@
 import { register } from 'node:module';
 import { parseDocument, checkUnitPath } from './doc.mjs';
 import { REDIRECT_EFFECT, findActMentions, sentenceBounds } from './resolver.mjs';
+import { createDates } from './vigoare.mjs';
 
 register('../lib/ts-resolve.mjs', import.meta.url);
 const { findRefs, refIds } = await import('../../src/lib/citari.ts');
@@ -191,7 +192,7 @@ export function createRedirectFinder(store, actIndex, getParsedDoc) {
 
 // ─── Blame tracing & Inserted-after-break ────────────────────────────────────────────────────────────────────────
 
-export function createBlameTracer(store, actIndex) {
+export function createBlameTracer(store, actIndex, { dates = createDates(store, actIndex) } = {}) {
   const qActRepealRel = store.meta.prepare(
     `SELECT from_id, published_on, effective_on, confidence
      FROM relations
@@ -199,13 +200,6 @@ export function createBlameTracer(store, actIndex) {
      ORDER BY CASE confidence WHEN 'confirmed' THEN 0 WHEN 'single' THEN 1 ELSE 2 END,
               coalesce(effective_on, published_on) ASC
      LIMIT 1`,
-  );
-  const qUnitRepealRels = store.meta.prepare(
-    `SELECT from_id, units, units_raw, published_on, effective_on, confidence
-     FROM relations
-     WHERE to_id = ? AND effect = 'abroga' AND units IS NOT NULL
-     ORDER BY CASE confidence WHEN 'confirmed' THEN 0 WHEN 'single' THEN 1 ELSE 2 END,
-              coalesce(effective_on, published_on) DESC`,
   );
   const qVersionsAsc = store.meta.prepare(
     `SELECT form_id, seq, valid_from, integrated, doc
@@ -275,6 +269,10 @@ export function createBlameTracer(store, actIndex) {
     const lastVer = [a1?.last_ver, a2?.last_ver].filter(Boolean).sort().at(-1) ?? null;
     const lastActivity = [lastMod, lastVer].filter(Boolean).sort().at(-1) ?? null;
 
+    // 0. Legea care abrogă a apărut, dar abrogarea se aplică abia de acum înainte: actul e încă în vigoare.
+    const repeal = dates.repealOf(targetAct);
+    if (repeal.on && repeal.on > dataDate) return { suspect: true, reason: `repealed_only_from_${repeal.on}`, lastMod, lastVer };
+
     const cutoff3y = `${Number(dataDate.slice(0, 4)) - 3}${dataDate.slice(4)}`;
     const oneYearAfter = statusFrom ? `${Number(statusFrom.slice(0, 4)) + 1}${statusFrom.slice(4)}` : null;
 
@@ -296,7 +294,6 @@ export function createBlameTracer(store, actIndex) {
         reason: `repealer_struck_down_${struck.effect}_and_amended_until_${lastActivity}`,
         lastMod,
         lastVer,
-        effectiveBrokenOn: null,
       };
     }
 
@@ -307,18 +304,16 @@ export function createBlameTracer(store, actIndex) {
         reason: `active_after_status_from_${statusFrom}_until_${lastActivity}`,
         lastMod,
         lastVer,
-        effectiveBrokenOn: null,
       };
     }
 
-    // 3. Altfel, actul este într-adevăr abrogat; dar dacă a mai primit versiuni/modificări după status_from
-    // (ex. Legea 196/2016 publicată în 2016 dar intrată în vigoare abia în 2024!), data efectivă a rupturii
-    // pentru `inserted_after_break` este cel puțin ultima activitate confirmată.
-    const effectiveBrokenOn = [statusFrom, lastMod, lastVer].filter(Boolean).sort().at(-1) ?? statusFrom;
-    return { suspect: false, reason: null, lastMod, lastVer, effectiveBrokenOn };
+    return { suspect: false, reason: null, lastMod, lastVer };
   }
 
-  /** Urmărește actul și data care au abrogat un act întreg (cu cache pe targetAct.id). */
+  /**
+   * Actul care a abrogat un act întreg și ziua din care se aplică abrogarea (cu cache pe targetAct.id). `broken_on` e null
+   * când ziua nu e sigură; `published_on`, ziua în care a apărut actul care abrogă, spune doar că mai devreme nu putea fi.
+   */
   function traceActBreak(targetAct, dataDate = '2026-11-27') {
     const cacheKey = `${targetAct.id}:${dataDate}`;
     if (actBreakCache.has(cacheKey)) return actBreakCache.get(cacheKey);
@@ -326,17 +321,16 @@ export function createBlameTracer(store, actIndex) {
     const peer = actIndex.codeBodyByWrapper.get(targetAct.id) ?? actIndex.wrapperByCodeBody.get(targetAct.id);
     const rel = qActRepealRel.get(targetAct.id) ?? (peer ? qActRepealRel.get(peer.id) : null);
 
+    const repeal = dates.repealOf(targetAct);
     const byId = eff?.by ?? rel?.from_id ?? null;
-    const byAct = byId ? actIndex.getAct(byId) : null;
-    const rawBrokenOn =
-      rel?.effective_on ?? eff?.from ?? rel?.published_on ?? byAct?.in_force_from ?? byAct?.mo_date ?? null;
+    const byAct = repeal.by ?? (byId ? actIndex.getAct(byId) : null);
     const validity = assessRepealValidity(targetAct, dataDate);
-    const effectiveBrokenOn = [rawBrokenOn, validity.effectiveBrokenOn].filter(Boolean).sort().at(-1) ?? rawBrokenOn;
 
     const result = {
       ...actInfo(byAct),
-      broken_on: rawBrokenOn,
-      effective_broken_on: effectiveBrokenOn,
+      broken_on: repeal.on,
+      published_on: repeal.from,
+      date_source: repeal.source,
       repeal_suspect: validity.suspect,
       repeal_suspect_reason: validity.reason,
       blame_source: rel ? `relations:${rel.confidence ?? 'unknown'}` : 'acts.status_by',
@@ -346,21 +340,48 @@ export function createBlameTracer(store, actIndex) {
   }
 
   /**
-   * Ziua primei forme consolidate în care unitatea există (null dacă e deja în cea mai veche formă din arhivă): un proiect
-   * depus înainte de ziua asta a ales un număr care era liber.
+   * De când e ocupat un număr: { on, published_on, by_slug }. `on` e ziua din care se aplică textul de azi, adică începutul
+   * ultimei perioade fără întrerupere în care unitatea există (lit. k) de la art. 56 din Codul muncii a lipsit între 2012
+   * și 2026); null dacă nu știm ziua. `published_on`: ziua legii noi. `in_form`: forma în care apare întâi; `always`: e în toate.
    */
   function traceUnitAdded(targetAct, unitPath) {
+    const none = { on: null, published_on: null, by_slug: null, in_form: null, always: false };
+    const reg = dates.registered(targetAct, unitPath, 'numar');
+    if (reg) return { ...none, on: reg.on, published_on: reg.published ?? null, by_slug: reg.by };
     const versions = qVersionsAsc.all(actIndex.textTargetOf(targetAct).id);
-    const has = (v) => checkUnitPath(parseBlobCached(v.doc), unitPath).status === 'ok';
-    if (!versions.length || has(versions[0])) return null;
-    let lo = 0;
-    let hi = versions.length - 1;
-    while (hi - lo > 1) {
-      const mid = (lo + hi) >> 1;
-      if (has(versions[mid])) hi = mid;
-      else lo = mid;
-    }
-    return versions[hi].valid_from;
+    // Întâi doar articolul (repede), apoi tot documentul: portalul ține uneori articolele la grămadă într-o singură bucată.
+    const top = unitPath.split('/')[0];
+    const has = (v) => {
+      const doc = store.blob(v.doc);
+      const own = { ...doc, items: (doc.items ?? []).filter((it) => it.id === top) };
+      if (own.items.length && checkUnitPath(parseDocument(own, store.units(own)), unitPath)?.status === 'ok') return true;
+      return checkUnitPath(parseBlobCached(v.doc), unitPath).status === 'ok';
+    };
+    if (!versions.length || !has(versions.at(-1))) return none;
+    let i = versions.length - 1;
+    while (i > 0 && has(versions[i - 1])) i--;
+    if (i === 0) return { ...none, always: true };
+    const { on, by } = changeAt(versions, i, unitPath);
+    return { ...none, on, published_on: baseOf(by)?.mo_date ?? null, by_slug: by?.slug ?? null, in_form: versions[i].valid_from };
+  }
+
+  const baseOf = (act) => (act ? (actIndex.adoptingActOf(act) ?? act) : null);
+
+  /**
+   * Ce act a schimbat unitatea în forma `versions[i]` și din ce zi se aplică: { by, on }. Le știm doar dacă le spune și
+   * nota portalului de sub articol, sau dacă forma are un singur act nou, care se aplică întreg de atunci. Portalul trece
+   * în text și prevederi care se aplică abia de la anul („Începând cu data de 1 ianuarie 2027 …”).
+   */
+  function changeAt(versions, i, unitPath) {
+    const day = versions[i].valid_from;
+    const notes = checkUnitPath(parseBlobCached(versions[i].doc), unitPath)?.notes ?? [];
+    const note = notes.find((n) => n.date === day && n.op !== 'other');
+    const noted = note ? (findActMentions(note.text, actIndex).filter((m) => m.status === 'resolved').at(-1)?.act ?? null) : null;
+    if (noted) return { by: noted, on: day };
+    const before = new Set((i > 0 ? qVersionIncludes.all(versions[i - 1].form_id) : []).map((x) => x.amending_cite));
+    const added = qVersionIncludes.all(versions[i].form_id).filter((x) => !before.has(x.amending_cite));
+    const by = added.length === 1 && added[0].amending_id ? actIndex.getAct(added[0].amending_id) : null;
+    return by && dates.entryOf(by) === day ? { by, on: day } : { by: null, on: null };
   }
 
   /** Urmărește actul și data care au abrogat sau șters o unitate din `targetAct` (cu cache pe textAct.id + unitPath). */
@@ -375,11 +396,16 @@ export function createBlameTracer(store, actIndex) {
   }
 
   function traceUnitBreakUncached(targetAct, textAct, unitPath, checkResult) {
-    const peer = actIndex.adoptingActOf(textAct) ?? actIndex.codeBodyByWrapper.get(targetAct.id);
-    const [topId, ...subParts] = unitPath.split('/');
-    const subPath = subParts.length ? subParts.join('/') : null;
+    const subPath = unitPath.split('/').slice(1).join('/') || null;
 
-    // 1. Notele portalului atașate direct unității („(la DD-MM-YYYY, ... a fost abrogat de ... LEGEA nr. X)”)
+    // 1. Registrul citit de om (audits/date-legi.json)
+    const reg = dates.registered(targetAct, unitPath);
+    if (reg) {
+      const r = dates.fromRegister(reg);
+      return { ...actInfo(r.by), broken_on: r.on, published_on: r.from, date_source: r.source, blame_source: 'registru' };
+    }
+
+    // 2. Notele portalului atașate direct unității („(la DD-MM-YYYY, ... a fost abrogat de ... LEGEA nr. X)”)
     const notes = checkResult?.notes ?? [];
     if (notes.length) {
       const abrogaNotes = notes.filter((n) => n.op === 'abroga');
@@ -393,37 +419,20 @@ export function createBlameTracer(store, actIndex) {
         const mentions = findActMentions(matched.text, actIndex).filter((m) => m.status === 'resolved');
         // Ultima mențiune rezolvată dintr-o notă „a fost abrogat de ... din <ACT>” e actul abrogator
         const byAct = mentions.at(-1)?.act ?? null;
+        const holds = matched.date && dates.noteHolds(byAct, targetAct, matched.date);
         return {
           ...actInfo(byAct),
-          broken_on: matched.date,
+          broken_on: holds ? matched.date : null,
+          published_on: baseOf(byAct)?.mo_date ?? null,
+          date_source: holds ? 'nota' : null,
           blame_source: 'portal_unit_note',
           blame_note: matched.text.slice(0, 320),
         };
       }
     }
 
-    // 2. Tabelul `relations` (`effect = 'abroga'` cu lista `units`)
-    const rels = [
-      ...qUnitRepealRels.all(textAct.id),
-      ...(peer && peer.id !== textAct.id ? qUnitRepealRels.all(peer.id) : []),
-    ];
-    for (const r of rels) {
-      let arr;
-      try {
-        arr = JSON.parse(r.units);
-      } catch {
-        continue;
-      }
-      if (!Array.isArray(arr)) continue;
-      if (arr.includes(unitPath) || arr.includes(topId)) {
-        const byAct = actIndex.getAct(r.from_id);
-        return {
-          ...actInfo(byAct),
-          broken_on: r.effective_on ?? r.published_on ?? byAct?.in_force_from ?? byAct?.mo_date ?? null,
-          blame_source: `relations:${r.confidence ?? 'single'}`,
-        };
-      }
-    }
+    // Tabelul `relations` nu ajută aici: spune doar articolul („ART. 6”) și când e abrogat un singur alineat din el. OUG
+    // nr. 138/2022 a abrogat art. 6 alin. (8) din OUG nr. 60/2022, iar noi spuneam că a scos și alin. (6) lit. a).
 
     // 3. Căutare în istoricul versiunilor consolidate (`versions` + `version_includes`)
     const versions = qVersionsAsc.all(textAct.id);
@@ -477,22 +486,13 @@ export function createBlameTracer(store, actIndex) {
 
       if (breakVerIdx >= 0) {
         const bv = versions[breakVerIdx];
-        const prev = breakVerIdx > 0 ? versions[breakVerIdx - 1] : null;
-        const incNow = qVersionIncludes.all(bv.form_id);
-        const prevIds = new Set((prev ? qVersionIncludes.all(prev.form_id) : []).map((x) => x.amending_cite));
-        const added = incNow.filter((x) => !prevIds.has(x.amending_cite));
-        // Preferăm actul nou-inclus cu operații de abrogare/modificare, altfel ultimul act inclus în versiune
-        const pick =
-          added.find((x) => x.operations && /abrogat/i.test(x.operations)) ??
-          added[0] ??
-          incNow.at(-1) ??
-          null;
-        const byAct = pick?.amending_id ? actIndex.getAct(pick.amending_id) : null;
+        const change = changeAt(versions, breakVerIdx, unitPath);
         return {
-          broken_by_id: byAct?.id ?? pick?.amending_id ?? null,
-          broken_by_slug: byAct?.slug ?? null,
-          broken_by_cite: byAct ? (actIndex.adoptingActOf(byAct)?.cite ?? byAct.cite) : (pick?.amending_cite ?? null),
-          broken_on: bv.valid_from,
+          ...actInfo(change.by),
+          broken_on: change.on,
+          published_on: baseOf(change.by)?.mo_date ?? null,
+          date_source: change.on ? 'forme' : null,
+          vanished_in_form: bv.valid_from,
           blame_source: 'version_diff',
           ...(repubs.length ? { target_republished_on: repubs.at(-1).mo_date } : {}),
         };
@@ -531,10 +531,9 @@ export function createBlameTracer(store, actIndex) {
     }
 
     const srcBase = actIndex.adoptingActOf(sourceAct) ?? sourceAct;
-    const dates = [srcBase.act_date, srcBase.mo_date, sourceAct.act_date, sourceAct.mo_date].filter(
-      (d) => d && /^\d{4}-\d{2}-\d{2}$/.test(d),
-    );
-    const earliestEnacted = dates.sort()[0] ?? null;
+    const writtenOn = (...acts) =>
+      acts.flatMap((a) => [a?.act_date, a?.mo_date]).filter((d) => d && /^\d{4}-\d{2}-\d{2}$/.test(d)).sort()[0] ?? null;
+    const earliestEnacted = writtenOn(srcBase, sourceAct);
 
     // 1. Actul sursă însuși a fost adoptat și publicat DUPĂ data rupturii!
     if (earliestEnacted && earliestEnacted > brokenOn) {
@@ -611,40 +610,23 @@ export function createBlameTracer(store, actIndex) {
       return { inserted_after_break: false };
     }
 
-    // Identificăm actul de modificare din notele unității sursă sau din `version_includes`
-    let insertedBy = null;
+    // Actul care a adus trimiterea trebuie să fi fost scris după abrogare, nu doar să se aplice după ea.
     const noteHit = (sourceUnitNotes ?? []).find(
       (n) => (n.op === 'modifica' || n.op === 'completeaza') && n.date === appearVer.valid_from,
     );
-    if (noteHit) {
-      const ms = findActMentions(noteHit.text, actIndex).filter((m) => m.status === 'resolved');
-      insertedBy = ms.at(-1)?.act ?? null;
-    }
-    if (!insertedBy) {
-      const prev = firstAppearIdx > 0 ? versions[firstAppearIdx - 1] : null;
-      const prevSet = new Set((prev ? qVersionIncludes.all(prev.form_id) : []).map((x) => x.amending_cite));
-      const added = qVersionIncludes.all(appearVer.form_id).filter((x) => !prevSet.has(x.amending_cite));
-      const pick = added[0];
-      if (pick?.amending_id) insertedBy = actIndex.getAct(pick.amending_id);
-      else if (pick?.amending_cite) {
-        return {
-          inserted_after_break: true,
-          inserted_after_break_kind: 'amended_after_break',
-          inserted_on: appearVer.valid_from,
-          inserted_by_id: null,
-          inserted_by_slug: null,
-          inserted_by_cite: pick.amending_cite,
-        };
-      }
-    }
+    const insertedBy =
+      (noteHit && findActMentions(noteHit.text, actIndex).filter((m) => m.status === 'resolved').at(-1)?.act) ??
+      changeAt(versions, firstAppearIdx, sourceUnitId).by;
+    const written = writtenOn(baseOf(insertedBy), insertedBy);
+    if (!written || written <= brokenOn) return { inserted_after_break: false };
 
     return {
       inserted_after_break: true,
       inserted_after_break_kind: 'amended_after_break',
       inserted_on: appearVer.valid_from,
-      inserted_by_id: insertedBy?.id ?? null,
-      inserted_by_slug: insertedBy?.slug ?? null,
-      inserted_by_cite: insertedBy ? (actIndex.adoptingActOf(insertedBy)?.cite ?? insertedBy.cite) : null,
+      inserted_by_id: insertedBy.id,
+      inserted_by_slug: insertedBy.slug,
+      inserted_by_cite: baseOf(insertedBy).cite,
     };
   }
 

@@ -642,7 +642,7 @@ export function runScan({
                 sourceUnitNotes: item.notes,
                 targetAct,
                 unitPath: unitId,
-                brokenOn: blame.effective_broken_on ?? blame.broken_on,
+                brokenOn: blame.broken_on,
               });
               addFinding(`rep_act:${item.id}:${targetAct.id}:${unitId ?? ''}`, {
                 check: 'repealed_act',

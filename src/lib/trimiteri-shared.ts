@@ -1,4 +1,4 @@
-// Tipuri, etichete și formatări pure (fără importuri Node) partajate între server (`/trimiteri`) și client (`TrimiteriExplorer`).
+// Tipuri, etichete și formatări pure (fără importuri Node) partajate între server (paginile din `/trimiteri`) și client (listele și harta).
 
 export type BrokenCheckKey = 'repealed_act' | 'repealed_unit' | 'missing_unit' | 'internal_repealed_unit';
 export type BillCheckKey =
@@ -98,8 +98,12 @@ export interface VerifiedBillRow {
   ex: string;
   bb: string;
   bo: string;
-  /** Ziua în care legea s-a schimbat, doar dacă e după depunerea proiectului: proiectul e depășit, nu greșit. */
+  /** Ziua din care legea s-a schimbat, doar dacă e după depunerea proiectului: proiectul e depășit, nu greșit. */
   dp?: string;
+  /** `dp` e ziua în care a apărut legea nouă: schimbarea nu se aplică încă sau nu știm de când se aplică. */
+  pa?: 1;
+  /** Ziua din care se va aplica, când o știm. */
+  da?: string;
   /** Propoziția scrisă de mână pentru cazurile din vitrină (altfel o compune billHeadline). */
   hl?: string;
   /** Ținta din proiect e chiar numărul de lege greșit: fără link spre ea. */
@@ -275,13 +279,6 @@ export interface TrimiteriData {
   };
 }
 
-export const BROKEN_CHECK_LABEL: Record<BrokenCheckKey, string> = {
-  repealed_act: 'Trimite la o lege abrogată',
-  repealed_unit: 'Trimite la o prevedere abrogată',
-  missing_unit: 'Trimite la o prevedere care nu există',
-  internal_repealed_unit: 'Trimite la o prevedere abrogată din același act',
-};
-
 export const BILL_CHECK_LABEL: Record<BillCheckKey, string> = {
   bill_targets_repealed_unit: 'Modifică o prevedere abrogată',
   bill_insert_collision: 'Număr deja folosit',
@@ -388,33 +385,6 @@ export function actHref(slug: string, uid?: string | null, parentOnly = false): 
   return `/acte/${slug}#${parentOnly ? uid.split('/')[0] : uid}`;
 }
 
-function sameActPhrase(cite: string): string {
-  if (/^Codul/.test(cite)) return 'același cod';
-  if (/^(Ordonanța|OUG|OG)/.test(cite)) return 'aceeași ordonanță';
-  if (/^(Hotărârea|HG)/.test(cite)) return 'aceeași hotărâre';
-  if (/^Legea/.test(cite)) return 'aceeași lege';
-  return 'același act';
-}
-
-/** Ce e greșit, într-o propoziție, pentru o trimitere ruptă din legislația în vigoare; sursa și ținta sunt legături. */
-export function brokenHeadlineParts(
-  r: Pick<VerifiedBrokenRow, 'ch' | 'cl' | 'sc' | 'su' | 'tc' | 'tu'> & { ks?: string; kt?: string },
-): RefPart[] {
-  const src = ref(upperFirst(unitOf(r.su, r.sc)), r.ks);
-  const tgt = ref(unitOf(r.tu, r.tc), r.kt);
-  if (r.cl === 'r') return [src, ' trimite la ', tgt, '; între timp, o lege nouă i-a luat locul.'];
-  switch (r.ch) {
-    case 'repealed_act':
-    case 'repealed_unit':
-      return [src, ' trimite la ', tgt, ', care nu mai e în vigoare.'];
-    case 'missing_unit':
-      return [src, ' trimite la ', tgt, ', care nu există.'];
-    case 'internal_repealed_unit':
-      return [src, ' trimite la ', ref(`${formatUnitId(r.tu)} din ${sameActPhrase(r.sc)}`, r.kt), ', care nu mai e în vigoare.'];
-  }
-}
-export const brokenHeadline = (r: Parameters<typeof brokenHeadlineParts>[0]): string => partsText(brokenHeadlineParts(r));
-
 /** Ce e nepotrivit, într-o propoziție, într-un proiect aflat în Parlament. */
 export function billHeadlineParts(
   r: Pick<VerifiedBillRow, 'ch' | 'tc' | 'tu'> & { hl?: string; hlr?: RefSpan[]; kt?: string; dp?: string },
@@ -439,6 +409,13 @@ export function billHeadlineParts(
       return ['Introduce o trimitere la ', target, `, care nu mai e în vigoare${later}`];
   }
 }
+/** De ce un proiect depășit era corect: când a fost depus și când s-a schimbat legea. */
+export const overtakenText = (r: Pick<VerifiedBillRow, 'rg' | 'dp' | 'pa' | 'da'>): string =>
+  `Proiectul a fost depus pe ${dateLong(r.rg)}, când se potrivea cu legea. ` +
+  (r.pa
+    ? `Legea care schimbă textul a apărut pe ${dateLong(r.dp)}${r.da ? ` și se aplică de la ${dateLong(r.da)}` : ''}`
+    : `Legea s-a schimbat pe ${dateLong(r.dp)}`) +
+  ', așa că proiectul trebuie adus la zi.';
 export const billHeadline = (r: Parameters<typeof billHeadlineParts>[0]): string => partsText(billHeadlineParts(r));
 
 /** Ce e greșit, într-o propoziție, când mai multe proiecte schimbă aceeași prevedere. */
@@ -459,7 +436,6 @@ export function conflictHeadlineParts(
       return same ? [`${n} fac aceeași schimbare la `, target, '.'] : [`${n} schimbă, fiecare altfel, `, target, '.'];
   }
 }
-export const conflictHeadline = (c: Parameters<typeof conflictHeadlineParts>[0]): string => partsText(conflictHeadlineParts(c));
 
 /** Eticheta scurtă a unui conflict; „texte diferite” doar când chiar diferă. */
 export function conflictLabel(c: Pick<VerifiedConflictRow, 'conflict_kind'> & { divergent_texts?: boolean }): string {

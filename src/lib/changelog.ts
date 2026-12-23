@@ -32,6 +32,20 @@ export const CHANGELOG: ChangeDay[] = [
     items: [
       {
         kind: 'schimbat',
+        title: 'Legile care trimit în gol, pe înțelesul tuturor',
+        text: 'Pagina începe acum cu un exemplu: o amendă care a rămas în lege după ce regula ei a dispărut. Mai jos, cazurile sunt pe domenii, de la taxe la școală. Fiecare se deschide alături, cu un desen, textul legii și sursa.',
+        link: { href: '/trimiteri', label: 'Legi care trimit în gol' },
+        shot: { id: '2026-12-23-trimiteri', alt: 'Pagina „Legi care trimit în gol”: amenda din Legea nr. 56/2010 trimite la art. 5 alin. (1), o regulă dispărută în 2025' },
+      },
+      {
+        kind: 'corectat',
+        title: 'De când nu se mai aplică o lege abrogată',
+        text: 'La unele trimiteri rupte scriam ziua în care a apărut legea nouă, nu cea din care se aplică. Așa am spus greșit că un articol din Codul muncii a fost scris după abrogarea legii la care trimite; era scris cu cinci luni înainte. Am verificat toate datele în textul legilor și am corectat peste 70 de cazuri. Patru cazuri nesigure nu mai apar.',
+        link: { href: '/trimiteri/cazuri', label: 'Toate cazurile' },
+        shot: { id: '2026-12-23-date-trimiteri', alt: 'Cazul din Codul muncii, art. 118¹: trimite la Legea nr. 277/2010, abrogată la 1 ianuarie 2024' },
+      },
+      {
+        kind: 'schimbat',
         title: 'Proiectele noi și alertele vin în jurul prânzului',
         text: 'Până acum site-ul se actualiza o singură dată, după-amiaza. Acum proiectele noi, cu analiza și cu „Ce e bine și ce strică”, apar în jurul prânzului, iar e-mailul cu noutăți pleacă atunci. Presa, pozițiile organizațiilor și comparațiile dintre forme vin după-amiaza, la a doua actualizare.',
         link: { href: '/abonare', label: 'Primește noutățile pe e-mail' },
@@ -123,7 +137,7 @@ export const CHANGELOG: ChangeDay[] = [
         kind: 'corectat',
         title: 'Proiectele depășite de o lege nouă nu mai apar ca greșite',
         text: 'Un proiect scris corect rămâne în urmă când legea pe care o modifică se schimbă între timp. Pagina „Legi care trimit la articole care nu există” le arată acum separat: 69 de cazuri depășite de o lege nouă, nu greșeli ale autorilor. Am verificat din nou tot ce era publicat și am retras 11 cazuri; au rămas 241.',
-        link: { href: '/trimiteri', label: 'Cazurile verificate' },
+        link: { href: '/trimiteri?fel=ramase-in-urma#cazuri', label: 'Cazurile verificate' },
         shot: { id: '2026-12-22-trimiteri', alt: 'Secțiunea „Proiecte de corectat, aflate acum în Parlament”: explicația, câte cazuri sunt de fiecare fel, 69 depășite de o lege nouă, și primele proiecte, fiecare cu citatul din text.' },
       },
       {
@@ -364,7 +378,7 @@ export const CHANGELOG: ChangeDay[] = [
         kind: 'schimbat',
         title: 'Legile pomenite pe pagina trimiterilor se deschid cu un clic',
         text: 'Pe pagina despre trimiterile rupte și în casetele de pe paginile proiectelor, fiecare lege, articol și proiect pomenit într-o frază e acum o legătură. Ține mouse-ul pe ea și vezi ce scria articolul înainte să fie abrogat, când și prin ce lege a fost abrogat și prevederea exactă care l-a abrogat, de exemplu art. 167 lit. a) din noul Cod silvic. Un clic te duce la textul legii așa cum era în ziua dinaintea abrogării, chiar la articol. Pe telefon, prima atingere deschide fișa, cu legătura în ea.',
-        link: { href: '/trimiteri#verificate', label: 'Vezi cazurile verificate' },
+        link: { href: '/trimiteri?fel=legi#cazuri', label: 'Vezi cazurile verificate' },
         shot: {
           id: '2026-12-10-trimiteri-legaturi',
           alt: 'Un caz verificat de pe pagina trimiterilor, cu fișa deschisă peste legea pomenită: când și prin ce a fost abrogată, prevederea care a abrogat-o și legătura spre lege.',
@@ -374,7 +388,7 @@ export const CHANGELOG: ChangeDay[] = [
         kind: 'schimbat',
         title: 'Proiectele care schimbă același text, verificate în fiecare zi',
         text: 'Când două proiecte din Parlament schimbă aceeași prevedere, le arătăm pe pagina despre trimiterile rupte, fiecare cu linkul spre PDF-ul oficial. Până acum, cazurile noi așteptau să le verifice cineva; de azi, Gemini le verifică în fiecare zi pe paginile PDF-urilor, iar cele confirmate apar pe site în aceeași zi. La fel și greșelile de trimitere din proiecte, cum ar fi o lege abrogată pe care un proiect vrea s-o modifice; când arhiva noastră pare să aibă textul legii incomplet, cazul așteaptă să-l verifice un om. Explicațiile spun pe scurt ce schimbă fiecare proiect, fără termeni juridici și fără stadiul de ieri, iar pe telefon harta lor e o listă. Citatele din legi arată acum mereu trimiterea găsită, și în frazele lungi.',
-        link: { href: '/trimiteri#conflicte', label: 'Vezi proiectele care schimbă același text' },
+        link: { href: '/trimiteri?fel=suprapuneri#cazuri', label: 'Vezi proiectele care schimbă același text' },
         shot: {
           id: '2026-12-10-trimiteri-conflicte',
           alt: 'Secțiunea „Proiecte care schimbă același text”: carduri cu propoziția care spune ce adaugă sau schimbă fiecare proiect, explicația pe scurt și, pentru fiecare proiect, stadiul și linkul spre PDF-ul oficial la pagina respectivă.',

@@ -28,6 +28,7 @@ import { runBillLint } from './trimiteri/lint-bills.mjs';
 import { runBillConflicts } from './trimiteri/bill-conflicts.mjs';
 import { runScan } from './trimiteri/scan.mjs';
 import { runCycleScan } from './trimiteri/cycles.mjs';
+import { refreshFilings } from './trimiteri/depuneri.mjs';
 
 export function billNaturalKey(x) {
   return [
@@ -50,7 +51,7 @@ export function conflictNaturalKey(c) {
 
 /** Amprenta codului care găsește trimiterile: o corectură a lui cere o rescanare, chiar dacă legile sunt aceleași. */
 function engineHash() {
-  const files = ['scripts/trimiteri/doc.mjs', 'scripts/trimiteri/resolver.mjs', 'scripts/trimiteri/redirect.mjs', 'scripts/trimiteri/scan.mjs', 'scripts/trimiteri/cycles.mjs', 'src/lib/citari.ts', 'src/lib/citari-text.ts']; // prettier-ignore
+  const files = ['scripts/trimiteri/doc.mjs', 'scripts/trimiteri/resolver.mjs', 'scripts/trimiteri/redirect.mjs', 'scripts/trimiteri/vigoare.mjs', 'scripts/trimiteri/audits/date-legi.json', 'scripts/trimiteri/scan.mjs', 'scripts/trimiteri/cycles.mjs', 'src/lib/citari.ts', 'src/lib/citari-text.ts']; // prettier-ignore
   const hash = createHash('sha256');
   for (const f of files) hash.update(fs.readFileSync(path.join(ROOT, f)));
   return hash.digest('hex').slice(0, 16);
@@ -244,6 +245,9 @@ export function runDailyEngine({
     throw new Error(`build-site-data.mjs failed: ${siteBuild.stderr || siteBuild.stdout}`);
   }
 
+  const undated = siteBuild.stdout.split('\n').find((l) => l.includes('Fără o zi sigură'));
+  if (undated) log(undated);
+
   const prevConflictKeys = new Set(prevState?.seen_conflict_keys ?? []);
   const prevBillKeys = new Set(prevState?.seen_bill_keys ?? []);
   const hasHistory = Array.isArray(prevState?.seen_conflict_keys) && Array.isArray(prevState?.seen_bill_keys);
@@ -290,5 +294,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const argv = new Set(process.argv.slice(2));
   // Întâi copia arhivei actelor de pe VM-ul de căutare (doar când s-a schimbat generația); fără VM rămâne cea de ieri.
   if (!argv.has("--no-sync")) syncActeArchive();
+  // Ziua depunerii la Senat, pentru cazurile publicate la care n-am putut-o citi când au fost confirmate.
+  const unfiled = (readJsonOr(path.join(DEFAULT_DATA_DIR, 'trimiteri.json'))?.verified_rows?.bills ?? []).filter((r) => !r.rg);
+  await refreshFilings(unfiled.map((r) => ({ slug: r.bs, chamber: r.cm })));
   runDailyEngine({ fullCorpus: argv.has('--full-corpus') });
 }

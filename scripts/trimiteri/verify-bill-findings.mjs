@@ -24,6 +24,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROOT, ACTE_DIR, TRIMITERI_CACHE_DIR, TRIMITERI_AUDIT_DIR, hasActeArchive } from './paths.mjs';
+import { refreshFilings } from './depuneri.mjs';
 import { pdfFor, pageNeedles, pickPages, unitLabel, pageCount, pageText, renderPage } from './verify-conflicts.mjs';
 
 const AUDIT_FILE = path.join(TRIMITERI_AUDIT_DIR, 'bill-audit-results.json');
@@ -74,6 +75,12 @@ export function preCheck(f, { siblings = null } = {}) {
 
 const blameText = (b) => (b?.broken_by_cite ? `, prin ${b.broken_by_cite}${b.broken_on ? ` (${b.broken_on})` : ''}` : '');
 
+/** Numărul e al unei legi apărute, dar care nu se aplică încă: nota nu poate spune doar că „există deja”. */
+const takenText = (t, today = new Date().toISOString().slice(0, 10)) => {
+  if (!t?.published_on || (t.on && t.on <= today)) return '';
+  return ` Textul acesta vine dintr-un act apărut pe ${t.published_on}, care ${t.on ? `se aplică abia de la ${t.on}` : 'nu știm de când se aplică'}; spune asta în notă.`;
+};
+
 /** Ce scrie azi în lege, ce trebuie verificat pe PDF și când e FP, pe tipuri de semnalări. */
 export function lawFacts(f, parentText = '') {
   const unit = `${unitLabel(f.target.unit_id)} din ${f.target.cite}`;
@@ -81,7 +88,7 @@ export function lawFacts(f, parentText = '') {
   switch (f.check) {
     case 'bill_insert_collision':
       return {
-        facts: `În forma de azi a legii, ${unit} există deja: „${cut(f.target.existing_text ?? f.target.unit_text, 500)}”.`,
+        facts: `În forma de azi a legii, ${unit} există deja: „${cut(f.target.existing_text ?? f.target.unit_text, 500)}”.${takenText(f.target.taken)}`,
         task: `Proiectul pare să adauge o prevedere nouă cu același număr, ${unitLabel(f.target.unit_id)}. Verifică dacă proiectul chiar adaugă exact acest număr în această lege (atenție la indici: „15^1” nu e „15”).`,
         fp: 'FP dacă proiectul adaugă alt număr sau în altă lege, ori dacă tot proiectul renumerotează sau înlocuiește prevederea care există deja (de exemplu, un punct vecin o renumerotează ori o abrogă).',
       };
@@ -133,7 +140,7 @@ export function buildBillPrompt(f, pages, parentText = '') {
     `- ${lf.fp}`,
     '- "unclear" dacă imaginile nu arată punctul (de exemplu, e pe o pagină care lipsește).',
     '- pdf_page: numărul paginii din lista de mai sus pe care e punctul (nu numărul tipărit pe pagină).',
-    '- note: o singură propoziție (cel mult 40 de cuvinte) în română simplă, neutră, care spune ce face proiectul și de ce e o problemă, folosind pentru lege doar faptele de mai sus (nume, date). Exemplu: „Pct. 1 introduce alin. (4^3)-(4^5) după alin. (4^2) la art. 68 din Codul fiscal, dar alin. (4^3) există deja.” Indicii se scriu cu ^ (4^3). Fără stadiul proiectului, fără jargon („coliziune”, „unitate”, „deontic”) și fără aprecieri („grav”, „drastic”).',
+    '- note: o singură propoziție (cel mult 40 de cuvinte) în română simplă, neutră, care spune ce face proiectul și de ce e o problemă, folosind pentru lege doar faptele de mai sus (nume, date); o dată care nu e scrisă mai sus nu apare în notă. Exemplu: „Pct. 1 introduce alin. (4^3)-(4^5) după alin. (4^2) la art. 68 din Codul fiscal, dar alin. (4^3) există deja.” Indicii se scriu cu ^ (4^3). Fără stadiul proiectului, fără jargon („coliziune”, „unitate”, „deontic”) și fără aprecieri („grav”, „drastic”).',
     '',
     'Răspunde doar cu JSON, fără alt text:',
     '{"verdict":"TP|FP|unclear","reason":"de ce, pe scurt","pdf_page":3,"note":"..."}',
@@ -347,6 +354,9 @@ async function main() {
   stats.waiting_human = waiting.filter((b) => state[b.natural_key]?.human).length;
 
   if (stats.tp || stats.fp) {
+    // Ziua depunerii la Senat, pentru cele confirmate azi: pagina spune dacă legea s-a schimbat înainte sau după.
+    const confirmed = new Set((audit.auto_verified ?? []).filter((x) => x.checked_on === day).map((x) => x.bill_slug));
+    await refreshFilings([...rawByKey.values()].map((f) => f.bill).filter((b) => confirmed.has(b.slug)));
     const build = spawnSync(process.execPath, [path.join(ROOT, 'scripts/trimiteri/build-site-data.mjs')], { cwd: ROOT, encoding: 'utf8' });
     if (build.status !== 0) throw new Error(`build-site-data.mjs: ${(build.stderr || build.stdout).slice(-400)}`);
   }

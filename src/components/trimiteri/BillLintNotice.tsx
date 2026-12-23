@@ -42,7 +42,7 @@ export default function BillLintNotice({
         <h2 id="verificare-trimiteri" className="text-base font-semibold text-ink">
           {heading}
         </h2>
-        <Link href="/trimiteri" className="text-sm text-link underline decoration-1 underline-offset-4 hover:decoration-2 sm:ml-auto">
+        <Link href="/trimiteri/metoda" className="text-sm text-link underline decoration-1 underline-offset-4 hover:decoration-2 sm:ml-auto">
           Cum am verificat
         </Link>
       </div>
@@ -50,7 +50,7 @@ export default function BillLintNotice({
       <ul className="-mx-5 mt-3 divide-y divide-line border-t border-line sm:-mx-6">
         {[...notices.findings, ...notices.overtaken].map((f) => (
           <li key={f.id}>
-            <BillFindingCard r={f} showBill={false} />
+            <BillFindingCard r={f} />
           </li>
         ))}
         {notices.conflicts.map((c) => (

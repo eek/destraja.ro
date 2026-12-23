@@ -630,7 +630,7 @@ export function runBillLint({
                     integrated: targetEntry.integrated,
                     valid_from: targetEntry.validFrom,
                     existing_text: chk.text?.slice(0, 320) ?? null,
-                    taken_on: blameTracer.traceUnitAdded(targetTextAct, insId),
+                    taken: blameTracer.traceUnitAdded(targetTextAct, insId),
                   },
                   quote: header.slice(0, 420),
                 });

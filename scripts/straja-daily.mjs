@@ -156,6 +156,8 @@ const REPORTS_UNPUBLISHED = path.join(ROOT, '.cache', 'rapoarte-nepublicate');
 const DIGEST_PENDING = path.join(DATA, 'digests', 'pending.json');
 // Ce au primit deja abonații; `day` e ziua ultimei ediții plecate întregi (sau fără nimic nou de trimis).
 const DIGEST_STATE = path.join(DATA, 'digests', 'state.json');
+// Ziua listei Senatului de pe acest calculator (straja-sync.mjs); o citește și straja-digest.mjs înainte să trimită.
+const SENATE_DAY = path.join(ROOT, '.cache', 'senat-sync-day');
 // Ce intră în commit-ul zilei, și ziua datelor rămase necomise la o rulare trecută.
 // scripts/trimiteri/audits: registrele în care verificările zilnice pe PDF (verify-bill-findings.mjs și conflictele)
 // scriu ce au confirmat sau infirmat; fără ele în commit, rezultatele rămâneau doar pe Mac.
@@ -532,6 +534,9 @@ const sentOf = (tail) => {
   return found ? JSON.parse(found[1]) : null;
 };
 const NO_SENATE_LIST = 'alertele n-au plecat: lista Senatului n-a fost citită azi';
+// Lista e citită și când pasul „Senat” s-a oprit la limita de timp în recitiri sau a fost terminat de mână: straja-sync.mjs
+// notează ziua imediat ce a salvat-o (23 decembrie 2026: lista era citită, dar alertele n-au plecat).
+const senateListRead = () => run.senateList || (fs.existsSync(SENATE_DAY) && fs.readFileSync(SENATE_DAY, 'utf8').trim() === day);
 const pausedUntil = (tail) => tail.match(/⏸ Trimiterea e oprită până pe (\d{4}-\d{2}-\d{2})/)?.[1];
 
 /**
@@ -544,7 +549,7 @@ async function sendDigest() {
   if (!left && readJson(DIGEST_STATE)?.day === day) return null;
   // Fără lista Senatului de azi ediția ar pleca cu datele de ieri (10 noiembrie: rețeaua a lipsit la pornire și pasul de
   // e-mail a rulat oricum). Evidența nu se mută, deci noutățile pleacă la rularea următoare.
-  if (!run.senateList) return NO_SENATE_LIST;
+  if (!senateListRead()) return NO_SENATE_LIST;
   const anunt = fs.existsSync(ANUNT_FILE) ? fs.readFileSync(ANUNT_FILE, 'utf8').trim() : '';
   if (left?.day && left.day < day) {
     // Oprită pe drum de serviciul de e-mail: cei rămași o primesc acum și evidența se mută la ea. Până nu pleacă toată,

@@ -94,8 +94,9 @@ export function runRecorder({ start = Date.now() } = {}) {
     todo(item) {
       if (item) todo.push(item);
     },
-    issue(item) {
-      issues.push(item);
+    /** `solved()`: problema s-a rezolvat între timp (analiza făcută mai târziu în aceeași zi); atunci nu mai ajunge în e-mail. */
+    issue(item, solved = null) {
+      issues.push({ item, solved });
     },
     minor(text) {
       minor.push(text);
@@ -121,7 +122,7 @@ export function runRecorder({ start = Date.now() } = {}) {
         start: new Date(start).toISOString(),
         numbers: { ...numbers },
         todo,
-        issues,
+        issues: issues.filter((x) => !x.solved?.()).map((x) => x.item),
         timeline: timeline(done.map((s) => ({ ...s, from: sec(s.from), to: sec(s.to) })), {
           sleeps: sleeps.map(([a, b]) => [sec(a), sec(b)]),
           waits: waits.map(([a, b]) => [sec(a), sec(b)]),

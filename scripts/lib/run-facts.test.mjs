@@ -122,6 +122,17 @@ test('runRecorder: faptele de pe drum și de la sfârșit', () => {
   assert.equal(runRecorder({ start: t0 }).facts({ end: t0 + 1000 }).published, null);
 });
 
+test('o problemă rezolvată în aceeași zi nu mai ajunge în e-mail', () => {
+  const rec = runRecorder({ start: at('09:30') });
+  let analysed = false;
+  rec.issue(missingAnalysisIssue('B778/2026'), () => analysed);
+  rec.issue({ title: 'Textul în vigoare n-a fost actualizat' });
+  assert.equal(rec.facts().issues.length, 2);
+  analysed = true;
+  assert.deepEqual(rec.facts().issues, [{ title: 'Textul în vigoare n-a fost actualizat' }]);
+  assert.equal(rec.facts({ end: at('20:00') }).issues.length, 1);
+});
+
 test('două publicări: orele amândurora, și în e-mailul de la 18:00', () => {
   const t0 = at('09:30');
   const rec = runRecorder({ start: t0 });

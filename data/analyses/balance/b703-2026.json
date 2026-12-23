@@ -1,0 +1,89 @@
+{
+  "slug": "b703-2026",
+  "billId": "B703/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:35:31.419Z",
+  "basis": {
+    "text": "SF-EF81EC2F",
+    "baseline": "6bf8468f8f2040b3",
+    "analysis": 3.7,
+    "prompt": 2
+  },
+  "riskScore": 3.7,
+  "input": {
+    "textChars": 1741,
+    "memoChars": 6549,
+    "baseline": {
+      "file": "data/baseline/b703-2026.json",
+      "key": "6bf8468f8f2040b3",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop necesar împotriva urmăririi digitale, dar stricat de omiterea anchetei din oficiu și de formulări neclare.",
+  "good": [
+    {
+      "text": "Protejează victimele urmăririi digitale (inclusiv prin alinierea la Directiva UE 2024/1385), pedepsind fapta cu 3 luni–1 an sau amendă chiar fără dovada temerii cerute acum pentru hărțuirea fizică.",
+      "article": "art. unic pct. 1",
+      "quote": "Fapta celui care, în mod repetat sau continuu, urmărește, fără drept, o persoană ori îi supraveghează activitățile, printr-un sistem informatic sau prin orice alte mijloace de comunicare bazate pe servicii de comunicații electronice",
+      "lawQuote": "urmărește, fără drept sau fără un interes legitim, o persoană ori îi supraveghează locuința, locul de muncă sau alte locuri frecventate de către aceasta, cauzându-i astfel o stare de temere",
+      "weight": 3
+    },
+    {
+      "text": "Extinde protecția minorilor și la urmărirea digitală, majorând pedeapsa cu o treime (4 luni–1 an și 4 luni închisoare), la fel cum legea prevede deja pentru hărțuirea fizică și prin mesaje.",
+      "article": "art. unic pct. 2",
+      "quote": "Dacă faptele prevăzute la alin. (1), (1¹) și (2) sunt săvârșite asupra unui minor, limitele speciale ale pedepsei se majorează cu o treime.",
+      "lawQuote": "(2^1) Dacă faptele prevăzute la alin. (1) și (2) sunt săvârșite asupra unui minor, limitele speciale ale pedepsei se majorează cu o treime.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Victimele adulte ale urmăririi digitale, inclusiv ale violenței domestice, rămân fără anchetă din oficiu: art. 208 alin. (3) nu e modificat, blocând procurorii fără plângere și ratând art. 15 alin. (3) din Directivă.",
+      "article": "clauza de transpunere (raportat la art. 208 alin. (3) C. pen.)",
+      "quote": "în ceea ce privește art. 6, art. 10 alin. (4) și, în privința urmăririi cibernetice prevăzute de prezenta lege, art. 15 alin. (3).",
+      "lawQuote": "(3) Acțiunea penală se pune în mișcare la plângerea prealabilă a persoanei vătămate.",
+      "weight": 3
+    },
+    {
+      "text": "Jurnaliștii, părinții, angajatorii sau detectivii care monitorizează legitim riscă dosare penale și închisoare: alin. (1¹) cere doar „fără drept”, omițând scutirea „sau fără un interes legitim” din alin. (1).",
+      "article": "art. unic pct. 1",
+      "quote": "Fapta celui care, în mod repetat sau continuu, urmărește, fără drept, o persoană ori îi supraveghează activitățile, printr-un sistem informatic",
+      "lawQuote": "(1) Fapta celui care, în mod repetat, urmărește, fără drept sau fără un interes legitim, o persoană ori îi supraveghează locuința",
+      "weight": 2
+    },
+    {
+      "text": "Oricine poate fi cercetat penal după criterii vagi: legea nu definește pragul „de natură să aducă un prejudiciu grav” și nu cere ca victima să fi simțit teamă, lăsând procurorilor o marjă largă de interpretare.",
+      "article": "art. unic pct. 1",
+      "quote": "dacă fapta este de natură să aducă un prejudiciu grav acesteia, se pedepsește cu închisoare de la 3 luni la un an sau cu amendă.",
+      "lawQuote": "cauzându-i astfel o stare de temere, se pedepsește cu închisoare de la 3 la 6 luni sau cu amendă.",
+      "weight": 2
+    },
+    {
+      "text": "Pedeapsa din interiorul art. 208 devine incoerentă: urmărirea online doar aptă să producă un prejudiciu riscă până la un an de închisoare, dublu față de urmărirea fizică repetată care chiar a produs teamă (3–6 luni, alin. 1).",
+      "article": "art. unic pct. 1 (raportat la art. 208 alin. (1) C. pen.)",
+      "quote": "dacă fapta este de natură să aducă un prejudiciu grav acesteia, se pedepsește cu închisoare de la 3 luni la un an sau cu amendă.",
+      "lawQuote": "cauzându-i astfel o stare de temere, se pedepsește cu închisoare de la 3 la 6 luni sau cu amendă.",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Modificarea art. 208 alin. (3) pentru a introduce efectiv urmărirea din oficiu la alin. (1¹) și clarificarea în alin. (1¹) a scutirii pentru interes legitim și a criteriilor de „prejudiciu grav”.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 6,
+    "lawVerified": 6
+  }
+}

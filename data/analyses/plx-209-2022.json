@@ -22,8 +22,8 @@
   "consensus": {
     "riskScore": 5,
     "riskLevel": "yellow",
-    "plainTitle": "Permisul suspendat de instanță contează abia după ce șoferul primește hotărârea",
-    "summaryTlDr": "Legea ajută șoferii care și-au pierdut contestația: nu mai pot primi dosar penal pentru condus cu permisul suspendat fără să fi primit hotărârea instanței. Textul are însă două termene care se contrazic (30 de zile de la rămânerea definitivă și 15 zile de la comunicare), așa că nu e clar din ce zi mai au voie să conducă.",
+    "plainTitle": "Permisul suspendat de instanță contează după ce șoferul primește hotărârea, uneori și înainte",
+    "summaryTlDr": "Legea vrea să ajute șoferii care și-au pierdut contestația să nu primească dosar penal pentru condus cu permisul suspendat fără să fi primit hotărârea instanței. Textul are însă două termene care se contrazic (30 de zile de la rămânerea definitivă și 15 zile de la comunicare), așa că nu e clar din ce zi mai au voie să conducă.",
     "initiatorClaim": "Inițiatorii spun că azi suspendarea dreptului de a conduce începe automat, la 30 de zile după rămânerea definitivă a hotărârii, fără ca șoferul să fie anunțat. Unii șoferi au ajuns astfel cercetați penal și și-au pierdut locul de muncă. Ei vor ca suspendarea să înceapă doar după ce titularul primește hotărârea.",
     "realityCheck": "Articolul unic înlocuiește regula „își produce efectele fără îndeplinirea vreunei alte formalități” cu „își produce efectele în termen de 15 zile de la comunicarea hotărârii judecătorești titularului permisului”. Prima frază păstrează însă limita de 30 de zile de la rămânerea definitivă, așa că legea are două momente de început diferite. Când comunicarea întârzie, cele două termene se contrazic. Formula „în termen de 15 zile” nu spune ziua exactă în care începe suspendarea, iar problema dispoziției de suspendare emise de poliție cu întârziere, descrisă în expunerea de motive, rămâne nerezolvată.",
     "affectedGroups": [
@@ -141,5 +141,62 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:53:48.867Z",
+    "checkedAt": "2026-12-23T14:12:36.577Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Permisul suspendat de instanță contează abia după ce șoferul primește hotărârea",
+        "proofs": [
+          {
+            "wrong": "abia după ce șoferul primește hotărârea",
+            "why": "Prima frază păstrează termenul-limită de 30 de zile de la rămânerea definitivă, care poate expira înainte ca șoferul să primească hotărârea.",
+            "quote": "dar nu mai târziu de 30 de zile de la data rămânerii definitive a hotărârii judecătorești prin care instanța a respins plângerea",
+            "article": "art. 118 alin. (4) teza I din OUG nr. 195/2002, forma propusă"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Legea ajută șoferii care și-au pierdut contestația: nu mai pot primi dosar penal pentru condus cu permisul suspendat fără să fi primit hotărârea instanței. Textul are însă două termene care se contrazic (30 de zile de la rămânerea definitivă și 15 zile de la comunicare), așa că nu e clar din ce zi mai au voie să conducă.",
+        "proofs": [
+          {
+            "wrong": "Legea ajută șoferii care și-au pierdut contestația: nu mai pot primi dosar penal",
+            "why": "Textul nu garantează acest lucru: limita de 30 de zile de la rămânerea definitivă rămâne și poate face suspendarea să curgă înainte de comunicarea hotărârii.",
+            "quote": "dar nu mai târziu de 30 de zile de la data rămânerii definitive a hotărârii judecătorești prin care instanța a respins plângerea",
+            "article": "art. 118 alin. (4) teza I din OUG nr. 195/2002, forma propusă"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Dosar penal înainte ca șoferul să primească hotărârea",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Șoferii care pierd contestația riscă în continuare dosar penal, pentru că cele două termene se bat cap în cap.",
+            "said": "Șoferii care pierd în instanță contestația unei amenzi riscă în continuare dosare penale pentru conducere cu permisul suspendat"
+          },
+          {
+            "model": "claude",
+            "says": "Șoferii nu mai riscă dosar penal pentru condus înainte să afle de hotărâre, fiindcă suspendarea curge de la comunicare.",
+            "said": "Șoferii a căror plângere împotriva procesului-verbal a fost respinsă nu mai riscă dosar penal (art. 335 Cod penal) pentru că au condus înainte să afle de hotărâre."
+          },
+          {
+            "model": "codex",
+            "says": "Proiectul nu împiedică începerea suspendării înainte ca șoferul să primească hotărârea, deci riscul rămâne.",
+            "said": "proiectul nu stabilește o regulă de prioritate sau un mecanism care să împiedice suspendarea înaintea comunicării"
+          }
+        ],
+        "text": "Prima frază păstrează limita de 30 de zile de la rămânerea definitivă, care nu depinde de primirea hotărârii, iar textul nu spune care termen prevalează. Au dreptate Gemini și ChatGPT.",
+        "article": "art. 118 alin. (4) teza I din OUG nr. 195/2002, forma propusă",
+        "quote": "dar nu mai târziu de 30 de zile de la data rămânerii definitive a hotărârii judecătorești prin care instanța a respins plângerea"
+      }
+    ]
   }
 }

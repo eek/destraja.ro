@@ -34,10 +34,10 @@
   "consensus": {
     "riskScore": 7,
     "riskLevel": "red",
-    "plainTitle": "Scutire de impozit auto doar pentru mașini sub 2.000 cm³, dar textul a rămas pe numerotarea veche",
-    "summaryTlDr": "Scopul este rezonabil: veteranii și foștii deținuți politici nu mai primesc scutire pentru mașini mari, iar persoanele cu handicap grav sau accentuat recapătă scutirea totală. Problema este că forma Senatului modifică lit. a)-c) ale art.469 alin.(1), care după Legea 239/2025 nu mai sunt cele vizate. Adoptat ca atare, textul ar elimina scutirea pentru instituțiile publice, transportul public și vehiculele istorice.",
+    "plainTitle": "Scutire de impozit auto pentru mașini de până la 2.000 cm³, dar textul a rămas pe numerotarea veche",
+    "summaryTlDr": "Scopul este rezonabil: veteranii și foștii deținuți politici primesc noua scutire doar până la 2.000 cm³, dar actualele lit. e) și f) le păstrează scutirea pentru mașini mari, iar persoanele cu handicap grav sau accentuat recapătă scutirea totală. Problema este că forma Senatului modifică lit. a)-c) ale art.469 alin.(1), care după Legea 239/2025 nu mai sunt cele vizate. Adoptat ca atare, textul ar elimina scutirea pentru instituțiile publice, transportul public și vehiculele istorice.",
     "initiatorClaim": "Inițiatorii spun că scutirea gândită pentru persoane vulnerabile a ajuns să scutească și mașini de lux. Vor să limiteze scutirea la un singur vehicul cu capacitate cilindrică de cel mult 2.000 cm³.",
-    "realityCheck": "Proiectul a fost scris pe forma art.469 din 2023, când lit. a)-c) priveau veteranii, persoanele cu handicap și foștii deținuți politici. Legea 239/2025 a schimbat alin.(1), iar acum lit. a)-c) sunt instituțiile publice, transportul public de pasageri și vehiculele istorice. Articolul unic ar înlocui aceste scutiri, iar actualele lit. e) (deținuți politici) și f) (veterani, fără limită de cilindree) ar rămâne în vigoare alături de noile litere, cu reguli contradictorii. Pe fond, persoanele cu handicap grav sau accentuat și cele cu invaliditate de gradul I ar trece de la reducerea actuală de 50% sau 25% la scutire totală. Pierderea de venituri la bugetele locale nu are nicio sursă de acoperire.",
+    "realityCheck": "Proiectul a fost scris pe forma art.469 din 2023, când lit. a)-c) priveau veteranii, persoanele cu handicap și foștii deținuți politici. Legea 239/2025 a schimbat alin.(1), iar acum lit. a)-c) sunt instituțiile publice, transportul public de pasageri și vehiculele istorice. Articolul unic ar înlocui aceste scutiri, iar actualele lit. e) (deținuți politici) și f) (veterani, fără limită de cilindree) ar rămâne în vigoare alături de noile litere, așa că veteranii și foștii deținuți politici își păstrează scutirea și pentru mașini de peste 2.000 cm³. Pe fond, persoanele cu handicap grav sau accentuat ar trece de la reducerea actuală de 50% sau 25% la scutire totală, acordată și celor cu invaliditate de gradul I. Pierderea de venituri la bugetele locale nu are nicio sursă de acoperire.",
     "affectedGroups": [
       "Șoferi & Auto",
       "Contabili & Fiscalitate",
@@ -183,5 +183,86 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-12-22T08:23:48.869Z",
+    "checkedAt": "2026-12-23T14:09:47.350Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Scutire de impozit auto doar pentru mașini sub 2.000 cm³, dar textul a rămas pe numerotarea veche",
+        "proofs": [
+          {
+            "wrong": "doar",
+            "why": "Actualele lit. e) și f), pe care proiectul nu le modifică, scutesc în continuare un vehicul fără plafon de cilindree, așa că scutirea nu se limitează la mașinile mici.",
+            "quote": "mijloacele de transport aflate în proprietatea veteranilor de război, văduvelor de război sau văduvelor nerecăsătorite ale veteranilor de război, pentru un singur mijloc de transport",
+            "article": "art. 469 alin. (1) lit. f) din Legea nr. 227/2015"
+          },
+          {
+            "wrong": "sub 2.000 cm³",
+            "why": "Pragul din proiect include și mașinile de exact 2.000 cm³.",
+            "quote": "pentru un singur mijloc de transport, la alegerea contribuabilului, cu capacitate cilindrică mai mică sau egală cu 2.000 cm³",
+            "article": "art. unic, lit. a)-c) propuse"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Scopul este rezonabil: veteranii și foștii deținuți politici nu mai primesc scutire pentru mașini mari, iar persoanele cu handicap grav sau accentuat recapătă scutirea totală. Problema este că forma Senatului modifică lit. a)-c) ale art.469 alin.(1), care după Legea 239/2025 nu mai sunt cele vizate. Adoptat ca atare, textul ar elimina scutirea pentru instituțiile publice, transportul public și vehiculele istorice.",
+        "proofs": [
+          {
+            "wrong": "nu mai primesc scutire pentru mașini mari",
+            "why": "Proiectul modifică doar lit. a)-c). Actualele lit. e) și f) rămân în vigoare și scutesc fără plafon de cilindree, iar plafonul nou se aplică doar noii scutiri.",
+            "quote": "mijloacele de transport aflate în proprietatea veteranilor de război, văduvelor de război sau văduvelor nerecăsătorite ale veteranilor de război, pentru un singur mijloc de transport",
+            "article": "art. 469 alin. (1) lit. f) din Legea nr. 227/2015"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Proiectul a fost scris pe forma art.469 din 2023, când lit. a)-c) priveau veteranii, persoanele cu handicap și foștii deținuți politici. Legea 239/2025 a schimbat alin.(1), iar acum lit. a)-c) sunt instituțiile publice, transportul public de pasageri și vehiculele istorice. Articolul unic ar înlocui aceste scutiri, iar actualele lit. e) (deținuți politici) și f) (veterani, fără limită de cilindree) ar rămâne în vigoare alături de noile litere, cu reguli contradictorii. Pe fond, persoanele cu handicap grav sau accentuat și cele cu invaliditate de gradul I ar trece de la reducerea actuală de 50% sau 25% la scutire totală. Pierderea de venituri la bugetele locale nu are nicio sursă de acoperire.",
+        "proofs": [
+          {
+            "wrong": "cu reguli contradictorii",
+            "why": "Proiectul modifică doar lit. a)-c), iar noile litere nu interzic scutirea peste 2.000 cm³. Lit. e) și f), nemodificate, o acordă în continuare fără plafon, deci regulile se suprapun, nu se contrazic.",
+            "quote": "literele a)-c) se modifică și vor avea următorul cuprins",
+            "article": "art. unic din proiect"
+          },
+          {
+            "wrong": "și cele cu invaliditate de gradul I ar trece de la reducerea actuală de 50% sau 25% la scutire totală",
+            "why": "Reducerile actuale de 50% și 25% se acordă doar pentru handicap grav sau accentuat, nu și pentru invaliditatea de gradul I.",
+            "quote": "aflate în proprietatea persoanelor cu handicap grav și, respectiv a reprezentanților legali, pe perioada în care au în îngrijire, supraveghere și întreținere persoane cu handicap grav, impozitul se reduce cu 50%",
+            "article": "art. 469 alin. (2^1) din Legea nr. 227/2015"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Păstrează veteranii scutirea pentru mașini de peste 2.000 cm³?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Veteranii și persecutații politici ajung sub reguli contradictorii: plafon nou la lit. a) și c), fără plafon la lit. e) și f).",
+            "said": "sunt reglementați dublu și contradictoriu în același alineat: lit. a) și c) propuse impun plafonul de 2.000 cm³"
+          },
+          {
+            "model": "claude",
+            "says": "Veteranii cu mașini de peste 2.000 cm³ pierd scutirea totală, deși lit. f) rămâne, așa că apar două texte contradictorii.",
+            "said": "Veteranii de război și văduvele lor care au o mașină de peste 2.000 cm³ ar pierde scutirea totală."
+          },
+          {
+            "model": "codex",
+            "says": "Veteranii și foștii deținuți politici păstrează scutirea și peste 2.000 cm³, pentru că lit. e) și f) nu se modifică.",
+            "said": "păstrează scutirile respective: proiectul nu modifică aceste litere. Plafonul de 2.000 cm³ introdus la noile lit. a) și c) nu înlătură aceste temeiuri independente de scutire."
+          }
+        ],
+        "text": "Proiectul modifică doar lit. a)-c). Actuala lit. f) scutește un vehicul al veteranilor fără plafon de cilindree și rămâne în vigoare. Are dreptate ChatGPT.",
+        "article": "art. 469 alin. (1) lit. f) din Legea nr. 227/2015",
+        "quote": "mijloacele de transport aflate în proprietatea veteranilor de război, văduvelor de război sau văduvelor nerecăsătorite ale veteranilor de război, pentru un singur mijloc de transport"
+      }
+    ]
+  }
 }

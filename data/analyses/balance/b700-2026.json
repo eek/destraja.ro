@@ -1,0 +1,92 @@
+{
+  "slug": "b700-2026",
+  "billId": "B700/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:36:42.421Z",
+  "basis": {
+    "text": "SF-BC4892B3",
+    "baseline": "850d7d46a2be9ce7",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 944,
+    "memoChars": 9968,
+    "baseline": {
+      "file": "data/baseline/b700-2026.json",
+      "key": "850d7d46a2be9ce7",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege bună care întărește dreptul la apărare, cu câteva neclarități practice ușor de corectat.",
+  "good": [
+    {
+      "text": "Suspecții, inculpații, persoanele vătămate, părțile civile și avocații lor primesc gratuit accesul și copiile electronice ale dosarelor penale, eliminând taxele pe pagină care blocau apărarea în cauzele voluminoase.",
+      "article": "art. unic pct. 1 (art. 94 alin. (2¹))",
+      "quote": "Accesul la dosarele și la actele din cuprinsul acestora, în format electronic, precum și furnizarea de copii ale acestora în format electronic se realizează cu titlu gratuit",
+      "lawQuote": "Consultarea dosarului presupune dreptul de a studia actele acestuia, dreptul de a nota date sau informații din dosar, precum și de a obține fotocopii pe cheltuiala clientului.",
+      "weight": 3
+    },
+    {
+      "text": "Stabilește gratuitatea prin lege, unitar pe tot parcursul procesului penal, la parchete și instanțe, împiedicând introducerea de taxe pe pagină pentru copii electronice prin ordine administrative.",
+      "article": "art. unic pct. 1 (art. 94 alin. (2¹))",
+      "quote": "Accesul la dosarele și la actele din cuprinsul acestora, în format electronic, precum și furnizarea de copii ale acestora în format electronic se realizează cu titlu gratuit",
+      "lawQuote": "Avocatul părților și al subiecților procesuali principali are dreptul de a solicita consultarea dosarului pe tot parcursul procesului penal.",
+      "weight": 2
+    },
+    {
+      "text": "Măsura rămâne echilibrată: copiile pe hârtie rămân pe cheltuiala solicitantului (art. 94 alin. (2)), iar restricțiile din urmărirea penală și confidențialitatea (alin. (4)–(5)) nu sunt slăbite, reducând risipa de hârtie.",
+      "article": "art. unic pct. 1 (art. 94 alin. (2¹))",
+      "quote": "cu excepția costurilor aferente suportului de stocare, în cazul în care acesta este solicitat.",
+      "lawQuote": "În cursul urmăririi penale, procurorul poate restricționa motivat consultarea dosarului, dacă prin aceasta s-ar putea aduce atingere bunei desfășurări a urmăririi penale.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Părțile și avocații riscă în continuare taxe nejustificate pentru suportul de stocare, deoarece textul nu precizează cine îl furnizează, cum se calculează costul și nici nu garantează transmiterea online gratuită.",
+      "article": "art. unic pct. 1 (art. 94 alin. (2¹))",
+      "quote": "cu excepția costurilor aferente suportului de stocare, în cazul în care acesta este solicitat.",
+      "weight": 2
+    },
+    {
+      "text": "Părțile din dosarele păstrate doar pe hârtie riscă practici inegale, deoarece proiectul nu clarifică dacă parchetele și instanțele trebuie să le scaneze gratuit sau pot trimite solicitantul la fotocopii contra cost.",
+      "article": "art. unic pct. 1 (art. 94 alin. (2¹))",
+      "quote": "Accesul la dosarele și la actele din cuprinsul acestora, în format electronic, precum și furnizarea de copii ale acestora în format electronic se realizează cu titlu gratuit",
+      "lawQuote": "Consultarea dosarului presupune dreptul de a studia actele acestuia, dreptul de a nota date sau informații din dosar, precum și de a obține fotocopii pe cheltuiala clientului.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul nu cuprinde o estimare a impactului financiar pentru parchete și instanțe (venituri pierdute din taxe și eventuale costuri de scanare) și nu prevede corelarea cu ordinele interne de tarifare.",
+      "article": "art. unic",
+      "quote": null,
+      "weight": 1
+    },
+    {
+      "text": "Articolul unic are greșeli de redactare: citează o dată greșită de publicare pentru Legea nr. 135/2010 (Monitorul Oficial din 24 iulie 2009) și numerotează cu „1.” o singură completare.",
+      "article": "art. unic",
+      "quote": "Legea nr. 135/2010 privind Codul de procedură penală, publicată în Monitorul Oficial al României, Partea I, nr. 510 din 24 iulie 2009",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Clarificarea art. 94 alin. (2¹) — transmitere online gratuită, plata strict a costului efectiv al suportului furnizat de autoritate la cerere și reguli clare pentru dosarele nescanate — ar elimina riscul de practici abuzive.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

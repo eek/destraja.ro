@@ -1,0 +1,84 @@
+{
+  "slug": "b688-2026",
+  "billId": "B688/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:32:57.039Z",
+  "basis": {
+    "text": "SF-500F507B",
+    "baseline": "no-acts",
+    "analysis": 3.3,
+    "prompt": 2
+  },
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1132,
+    "memoChars": 7287,
+    "baseline": "no-acts"
+  },
+  "summary": "O măsură simplă de scădere a facturilor la curent, dar grăbită: creează risc de retroactivitate, un termen nerealist pentru furnizori și nu își calculează costul bugetar.",
+  "good": [
+    {
+      "text": "Gospodăriile, instituțiile publice, ONG-urile și firmele mici care nu deduc TVA primesc o scădere directă de circa 13% la factura de curent (TVA 5% față de 21%), fără birocrație sau scheme de compensare.",
+      "article": "art. unic alin. (1)",
+      "quote": "în perioada 1 ianuarie-31 decembrie 2027 se aplică cota redusă de taxă pe valoare adăugată de 5% pentru livrarea de energie electrică.",
+      "weight": 3
+    },
+    {
+      "text": "Reducerea este temporară, limitată la un singur an, și se aplică uniform tuturor livrărilor de energie electrică, fără a favoriza anumiți furnizori și fără a crea datorii ale statului către aceștia.",
+      "article": "art. unic alin. (1)",
+      "quote": "în perioada 1 ianuarie-31 decembrie 2027 se aplică cota redusă de taxă pe valoare adăugată de 5% pentru livrarea de energie electrică.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Consumatorii și furnizorii riscă blocaje și dispute pe facturi: legea fixează cota de 5% de la 1 ianuarie 2027, dar intră în vigoare după publicare, intrând în conflict cu interdicția retroactivității dacă apare în 2027.",
+      "article": "art. unic alin. (1) și (2)",
+      "quote": "în perioada 1 ianuarie-31 decembrie 2027 se aplică cota redusă de taxă pe valoare adăugată de 5% pentru livrarea de energie electrică.",
+      "weight": 3
+    },
+    {
+      "text": "Furnizorii de energie și firmele au doar 3 zile de la publicare să își adapteze sistemele de facturare și raportare fiscală, prin derogare de la art. 4 alin. (1) din Codul fiscal, crescând riscul de facturi greșite.",
+      "article": "art. unic alin. (2)",
+      "quote": "Prin derogare de la prevederile art. 4 alin. (1) din Legea nr. 227/2015 privind Codul fiscal, cu modificările și completările ulterioare",
+      "weight": 2
+    },
+    {
+      "text": "Consumatorii și furnizorii nu au reguli clare pentru avansuri, consum estimat și regularizări care trec din 2026 în 2027 sau din 2027 în 2028; regula faptului generator apare doar în expunerea de motive, nu în lege.",
+      "article": "art. unic alin. (1)",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Toți contribuabilii suportă riscul unui gol bugetar necalculat: proiectul nu estimează pierderea de venituri din TVA și nu indică surse concrete de finanțare, ci doar invocă generic reducerea cheltuielilor publice.",
+      "article": "art. unic alin. (1)",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Sprijinul din bani publici nu țintește familiile vulnerabile: beneficiul crește direct proporțional cu consumul, astfel încât gospodăriile cu consum mare economisesc mult mai mulți bani decât cele cu venituri mici.",
+      "article": "art. unic alin. (1)",
+      "quote": "în perioada 1 ianuarie-31 decembrie 2027 se aplică cota redusă de taxă pe valoare adăugată de 5% pentru livrarea de energie electrică.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Aplicarea cotei de 5% ar trebui mutată prospectiv, începând cu prima zi a lunii după un termen rezonabil de pregătire pentru furnizori (cel puțin 30–60 de zile de la publicare), cu reguli tranzitorii clare în lege pentru avansuri și regularizări.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

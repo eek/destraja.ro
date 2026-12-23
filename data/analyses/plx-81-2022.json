@@ -37,7 +37,7 @@
     "plainTitle": "Drepturi clare când cumperi aplicații, jocuri, filme sau abonamente online care nu merg",
     "summaryTlDr": "Lege de protecție a consumatorului, în mare pozitivă: cine plătește pentru o aplicație, un joc, un e-book sau un abonament cloud, cu bani sau cu datele personale, poate cere reparare, reducere de preț sau banii înapoi dacă produsul nu funcționează. Costul cade pe firmele mici de software și conținut digital, care răspund 5 ani pentru defecte la furnizările unice și trebuie să dea actualizări, inclusiv de securitate.",
     "initiatorClaim": "Guvernul spune că transpune Directiva (UE) 2019/770, cu întârziere și sub presiunea procedurii de infringement 2021/0491, ca să armonizeze drepturile consumatorilor la conținut și servicii digitale și să reducă fragmentarea juridică din piața unică.",
-    "realityCheck": "Comercianții de aplicații, jocuri, muzică, video, cloud sau rețele sociale răspund pentru nefurnizare și neconformitate. Răspunderea durează 5 ani de la furnizare pentru vânzările unice (Art. 10 alin. 2) și toată durata contractului pentru abonamente (Art. 10 alin. 3). Tot ei trebuie să ofere actualizări, inclusiv de securitate, și dovedesc că au furnizat (Art. 11). Serviciile „gratuite” plătite cu date personale intră și ele sub lege (Art. 3 alin. 1 lit. b), deci și platformele care trăiesc din publicitate. Există însă o portiță: comerciantul poate scăpa de cerințele obiective de calitate dacă consumatorul acceptă „expres și separat” o abatere (Art. 7 alin. 6), iar legea nu spune cum trebuie să arate această acceptare.",
+    "realityCheck": "Comercianții de aplicații, jocuri, muzică, video, cloud sau rețele sociale răspund pentru nefurnizare și neconformitate. Răspunderea durează 5 ani de la furnizare pentru vânzările unice (Art. 10 alin. 2) și toată durata contractului pentru abonamente (Art. 10 alin. 3). Tot ei trebuie să ofere actualizări, inclusiv de securitate, și dovedesc că au furnizat (Art. 11). Serviciile „gratuite” plătite cu date personale intră și ele sub lege (Art. 3 alin. 1 lit. b), deci și platformele care trăiesc din publicitate. Există însă o portiță: comerciantul poate scăpa de cerințele obiective de calitate dacă consumatorul acceptă „expres și separat” o abatere (Art. 7 alin. 6), iar legea cere ca acesta să fie informat explicit, în limbaj clar, despre consecințe.",
     "affectedGroups": [
       "Toți cetățenii",
       "IT & AI",
@@ -153,5 +153,45 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:32:23.128Z",
+    "checkedAt": "2026-12-23T14:16:20.635Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Comercianții de aplicații, jocuri, muzică, video, cloud sau rețele sociale răspund pentru nefurnizare și neconformitate. Răspunderea durează 5 ani de la furnizare pentru vânzările unice (Art. 10 alin. 2) și toată durata contractului pentru abonamente (Art. 10 alin. 3). Tot ei trebuie să ofere actualizări, inclusiv de securitate, și dovedesc că au furnizat (Art. 11). Serviciile „gratuite” plătite cu date personale intră și ele sub lege (Art. 3 alin. 1 lit. b), deci și platformele care trăiesc din publicitate. Există însă o portiță: comerciantul poate scăpa de cerințele obiective de calitate dacă consumatorul acceptă „expres și separat” o abatere (Art. 7 alin. 6), iar legea nu spune cum trebuie să arate această acceptare.",
+        "proofs": [
+          {
+            "wrong": "iar legea nu spune cum trebuie să arate această acceptare",
+            "why": "Legea spune cum trebuie să arate acceptarea: expresă, separată și precedată de informarea explicită, în limbaj clar, despre consecințe, deci nu poate fi ascunsă în condițiile generale.",
+            "quote": "consumatorul a fost informat în mod explicit și într-un limbaj clar care îi pemite să înțeleagă consecințele respectivei neconformități, iar consumatorul a acceptat în mod expres și separat acest lucru",
+            "article": "art. 7 alin. (6) din OUG nr. 141/2021"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Poate fi ascunsă renunțarea la calitate în condițiile generale",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Acceptarea abaterii de la calitatea normală poate fi ascunsă în condițiile generale, bifate dintr-un singur clic.",
+            "said": "Fără precizări, acceptarea poate fi ascunsă în termenii generali, acceptați dintr-un singur clic."
+          },
+          {
+            "model": "codex",
+            "says": "Simpla acceptare a condițiilor generale nu ajunge: abaterea trebuie explicată clar și acceptată expres și separat.",
+            "said": "Un furnizor nu poate transforma simpla acceptare a condițiilor generale într-o renunțare la cerințele obiective de conformitate"
+          }
+        ],
+        "text": "Art. 7 alin. (6) cere informarea explicită a consumatorului, în limbaj clar, despre consecințe și o acceptare expresă și separată. Simpla acceptare a condițiilor generale nu ajunge. Are dreptate ChatGPT.",
+        "article": "art. 7 alin. (6) din OUG nr. 141/2021",
+        "quote": "consumatorul a fost informat în mod explicit și într-un limbaj clar care îi pemite să înțeleagă consecințele respectivei neconformități, iar consumatorul a acceptat în mod expres și separat acest lucru"
+      }
+    ]
   }
 }

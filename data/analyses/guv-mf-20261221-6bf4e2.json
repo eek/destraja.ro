@@ -34,9 +34,9 @@
     "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Bugetul de stat pe 2027: deficit de 126 mld. lei, salarii înghețate la firmele de stat",
-    "summaryTlDr": "Angajații companiilor de stat rămân în 2027 cu salariile, sporurile și primele din decembrie 2026, iar șefii care acordă măriri riscă amenzi de 20.000–60.000 lei, fără posibilitatea plății a jumătate din minim. Orașele bogate pierd o parte din impozitul pe venit, iar 12% din impozitul pe venit al Bucureștiului intră într-un fond împărțit de Guvern după criterii deschise.",
+    "summaryTlDr": "Angajații companiilor de stat (în afara celor listate la bursă și a filialelor lor) rămân în 2027 cu salariile, sporurile și primele din decembrie 2026, iar șefii care acordă măriri riscă amenzi de 20.000–60.000 lei, fără posibilitatea plății a jumătate din minim. Orașele bogate pierd o parte din impozitul pe venit, iar 12% din impozitul pe venit al Bucureștiului intră într-un fond împărțit de Guvern după criterii deschise.",
     "initiatorClaim": "Ministerul Finanțelor spune că urmărește corectarea deficitului excesiv, de la 6,0% din PIB în 2026 la 5,3% în 2027 (ESA), cu menținerea investițiilor și absorbția fondurilor europene. Construcția bugetară se bazează pe o creștere economică de 1,9% și o inflație medie de 5,4%.",
-    "realityCheck": "Legea fixează veniturile la 381.298 mil. lei și creditele bugetare la 507.667 mil. lei, cu un deficit de 126.369 mil. lei. Pe lângă cifre, legea îngheață salariile în companiile de stat, mută bani dinspre orașele bogate și dinspre București spre bugetul de stat și spre fonduri repartizate prin hotărâre de Guvern, și dă ordonatorilor libertate largă de a muta credite între titluri pe tot parcursul anului. Măsurile dure din raportul macroeconomic pentru bugetari (salarii înghețate, ore suplimentare plătite doar cu timp liber, sume din procese plătite eșalonat pe 5 ani cu suspendarea executării silite) nu se află în textul acestei legi: ele sunt doar ipoteze de calcul ale bugetului și vor veni prin alte acte.",
+    "realityCheck": "Legea fixează veniturile la 381.298 mil. lei și creditele bugetare la 507.667 mil. lei, cu un deficit de 126.369 mil. lei. Pe lângă cifre, legea îngheață salariile în companiile de stat (în afara celor listate la bursă și a filialelor lor), mută bani dinspre orașele bogate și dinspre București spre bugetul de stat și spre fonduri repartizate prin hotărâre de Guvern, și dă ordonatorilor libertate largă de a muta credite între titluri pe tot parcursul anului. Măsurile dure din raportul macroeconomic pentru bugetari (salarii înghețate, ore suplimentare plătite doar cu timp liber, sume din procese plătite eșalonat pe 5 ani cu suspendarea executării silite) nu se află în textul acestei legi: ele sunt doar ipoteze de calcul ale bugetului și vor veni prin alte acte.",
     "affectedGroups": [
       "Angajați & HR",
       "IMM & Antreprenori",
@@ -166,5 +166,62 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T08:30:51.752Z",
+    "checkedAt": "2026-12-23T12:54:05.040Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Angajații companiilor de stat rămân în 2027 cu salariile, sporurile și primele din decembrie 2026, iar șefii care acordă măriri riscă amenzi de 20.000–60.000 lei, fără posibilitatea plății a jumătate din minim. Orașele bogate pierd o parte din impozitul pe venit, iar 12% din impozitul pe venit al Bucureștiului intră într-un fond împărțit de Guvern după criterii deschise.",
+        "proofs": [
+          {
+            "wrong": "Angajații companiilor de stat rămân",
+            "why": "Înghețarea salariilor nu se aplică firmelor de stat listate la bursă și nici filialelor acestora.",
+            "quote": "În anul 2027, prevederile art.47 și art.48 nu se aplică operatorilor economici ale căror acțiuni sunt admise la tranzacționare pe o piață reglementată și filialelor acestora.",
+            "article": "art. 50 din proiect"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Legea fixează veniturile la 381.298 mil. lei și creditele bugetare la 507.667 mil. lei, cu un deficit de 126.369 mil. lei. Pe lângă cifre, legea îngheață salariile în companiile de stat, mută bani dinspre orașele bogate și dinspre București spre bugetul de stat și spre fonduri repartizate prin hotărâre de Guvern, și dă ordonatorilor libertate largă de a muta credite între titluri pe tot parcursul anului. Măsurile dure din raportul macroeconomic pentru bugetari (salarii înghețate, ore suplimentare plătite doar cu timp liber, sume din procese plătite eșalonat pe 5 ani cu suspendarea executării silite) nu se află în textul acestei legi: ele sunt doar ipoteze de calcul ale bugetului și vor veni prin alte acte.",
+        "proofs": [
+          {
+            "wrong": "legea îngheață salariile în companiile de stat",
+            "why": "Înghețarea salariilor nu se aplică firmelor de stat listate la bursă și nici filialelor acestora.",
+            "quote": "În anul 2027, prevederile art.47 și art.48 nu se aplică operatorilor economici ale căror acțiuni sunt admise la tranzacționare pe o piață reglementată și filialelor acestora.",
+            "article": "art. 50 din proiect"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Cine aprobă măririle salariale la firmele primăriilor",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "La firmele de stat și ale primăriilor, creșterea din semestrul II se poate da numai cu memorandum al Guvernului.",
+            "said": "din semestrul II, o creștere cel mult egală cu inflația, numai cu memorandum al Guvernului"
+          },
+          {
+            "model": "agy",
+            "says": "La firmele de stat și municipale, indexarea cu inflația se poate da doar prin memorandum de Guvern.",
+            "said": "indexarea cu inflația se poate da abia din semestrul II, doar prin memorandum de Guvern și condiții restrictive"
+          },
+          {
+            "model": "codex",
+            "says": "Pentru operatorii locali există o excepție separată, în art. 48 alin. (8).",
+            "said": "excepția pentru operatorii locali din alin. (8) conține expresia incompletă «cheltuielilor de natură»"
+          }
+        ],
+        "text": "La regiile și societățile autorităților locale, creșterile prevăzute la alin. (3)–(5) se aprobă prin act administrativ al autorității tutelare locale, nu prin memorandum al Guvernului. Are dreptate ChatGPT.",
+        "article": "art. 48 alin. (8) din proiect",
+        "quote": "Prin excepție de la prevederile alin. (3) - (5), în cazul regiilor autonome și al societăților din subordinea, coordonarea sau de sub autoritatea autorităților administrației publice locale, creșterea cheltuielilor de natură se face prin act administrativ al autorității publice tutelare."
+      }
+    ]
   }
 }

@@ -1,0 +1,107 @@
+{
+  "slug": "plx-811-2026",
+  "billId": "Pl-x 811/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:30:36.732Z",
+  "basis": {
+    "text": "SF-0B8B42E2",
+    "baseline": "acdf474b9449e507",
+    "analysis": 2.3,
+    "prompt": 2
+  },
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 6493,
+    "memoChars": 31956,
+    "baseline": {
+      "file": "data/baseline/plx-811-2026.json",
+      "key": "acdf474b9449e507",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă și bine intenționată pentru sănătatea preșcolarilor, cu câteva lacune de aplicare ușor de corectat.",
+  "good": [
+    {
+      "text": "Preșcolarii înscriși la grădiniță primesc gratuit cel puțin două testări ale vederii, inclusiv una în anul în care împlinesc 5 ani, pentru depistarea din timp a ambliopiei.",
+      "article": "art. 82¹ alin. (1)–(2)",
+      "quote": "Toți copiii înscriși în învățământul preșcolar beneficiază, în mod gratuit, de screeningul vederii, în scopul depistării precoce a ambliopiei, a viciilor de refracție și a strabismului.",
+      "weight": 3
+    },
+    {
+      "text": "Grădinițele fără cabinet medical, mai ales din mediul rural, sunt acoperite obligatoriu de DSP prin echipe mobile, medici de familie sau alți furnizori, direct la sediul unității.",
+      "article": "art. 82¹ alin. (3)–(4)",
+      "quote": "Lipsa cabinetului de medicină școlară nu înlătură dreptul prevăzut la alin. (1).",
+      "weight": 3
+    },
+    {
+      "text": "Părinții primesc rezultatul în scris, cu pașii de urmat, iar neprezentarea copilului la oftalmolog nu atrage nicio sancțiune, consecință defavorabilă sau măsură administrativă.",
+      "article": "art. 82² alin. (1) și (4)",
+      "quote": "Neprezentarea nu atrage nicio sancțiune și nicio consecință defavorabilă pentru copil sau pentru familie și nu poate fi folosită ca temei pentru vreo măsură administrativă.",
+      "weight": 2
+    },
+    {
+      "text": "Datele medicale prelucrate sunt strict limitate, iar ministerele publică anual un raport exclusiv anonim despre acoperirea screeningului pe județe, urban și rural.",
+      "article": "art. 82¹ alin. (7) și art. 82³ alin. (3)",
+      "quote": "Raportarea prevăzută la art. 82³ alin. (3) se face exclusiv în formă agregată, fără date care să permită identificarea copilului.",
+      "weight": 2
+    },
+    {
+      "text": "Aplicarea legii începe abia după 12 luni, în timp ce normele metodologice se aprobă în primele 90 de zile, oferind timp real pentru pregătire și instruire.",
+      "article": "art. 82³ alin. (1) și art. II",
+      "quote": "Prezenta lege intră în vigoare la 12 luni de la data publicării în Monitorul Oficial al României, Partea I.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Părinții nu au garantat expres acordul sau dreptul de refuz: textul cere doar informarea lor prealabilă, ceea ce poate crea conflicte în grădinițe, deși legea generală cere consimțământ pentru minori.",
+      "article": "art. 82¹ alin. (6)–(7)",
+      "quote": "Screeningul vederii se efectuează cu informarea prealabilă a părintelui sau a reprezentantului legal.",
+      "weight": 2
+    },
+    {
+      "text": "Copiii depistați cu probleme nu au asigurat consultul oftalmologic: legea obligă doar la îndrumare în 60 de zile, fără să clarifice cine emite biletul de trimitere, cum obțin programare sau cum revine confirmarea în fișă.",
+      "article": "art. 82² alin. (2)–(3)",
+      "quote": "copilul este îndrumat către consult oftalmologic de specialitate, în termenul stabilit prin normele metodologice, care nu poate fi mai mare de 60 de zile de la data comunicării rezultatului.",
+      "weight": 2
+    },
+    {
+      "text": "Copiii de vârstă preșcolară neînscriși la grădiniță, adesea din familii vulnerabile, nu beneficiază de acest drept, deoarece legea acoperă exclusiv copiii înscriși în învățământul preșcolar.",
+      "article": "art. 82¹ alin. (1)",
+      "quote": "Toți copiii înscriși în învățământul preșcolar beneficiază, în mod gratuit, de screeningul vederii",
+      "weight": 2
+    },
+    {
+      "text": "Finanțarea este împărțită neclar între Ministerul Sănătății și primării, iar articolul despre finanțare intră în vigoare abia după 12 luni, lipsind de temei achizițiile pregătitoare și costurile recurente.",
+      "article": "art. 82³ alin. (2) și art. II",
+      "quote": "Finanțarea screeningului vederii se asigură din bugetul Ministerului Sănătății și din bugetele autorităților administrației publice locale care organizează cabinetele de medicină școlară.",
+      "weight": 2
+    },
+    {
+      "text": "Nu există remedii clare dacă DSP nu asigură echipe mobile sau contracte în unitățile fără cabinet, iar textul are și o mică scăpare de redactare („raportării aggregate”).",
+      "article": "art. 82¹ alin. (4) și art. 82² alin. (4)",
+      "quote": "exclusiv în scopul reluării informării părintelui sau reprezentantului legal și al raportării aggregate prevăzute la art. 82³ alin. (3).",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Ar trebui introduse acordul expres al părintelui (cu drept clar de refuz), regulile pentru biletul de trimitere și confirmarea consultului oftalmologic, precum și delimitarea și intrarea în vigoare anticipată a finanțării pentru pregătire.",
+    "removes": [
+      0,
+      1,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.2
+  },
+  "quotes": {
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

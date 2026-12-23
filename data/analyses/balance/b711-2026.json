@@ -1,0 +1,93 @@
+{
+  "slug": "b711-2026",
+  "billId": "B711/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:38:34.215Z",
+  "basis": {
+    "text": "SF-8C24FF97",
+    "baseline": "5eaf54ac08cdb6e1",
+    "analysis": 6.7,
+    "prompt": 2
+  },
+  "riskScore": 6.7,
+  "input": {
+    "textChars": 1434,
+    "memoChars": 8820,
+    "baseline": {
+      "file": "data/baseline/b711-2026.json",
+      "key": "5eaf54ac08cdb6e1",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Scop legitim de protejare a vieții private în locuință, dar aplicat printr-o interdicție atât de largă încât blochează anchetarea infracțiunilor grave și salvarea victimelor.",
+  "good": [
+    {
+      "text": "Suspecții de fapte mai puțin grave (precum evaziunea sau infracțiunile contra patrimoniului) și familiile sau copiii lor nu mai pot fi filmați ori înregistrați audio în secret în locuință.",
+      "article": "Art. I (art. 139 alin. (2¹))",
+      "quote": "supravegherea video, audio sau prin fotografiere în spațiul privat folosit ca domiciliu se poate dispune doar în cazul infracțiunilor contra securității naționale",
+      "lawQuote": "în cazul infracțiunilor care se săvârșesc prin sisteme informatice sau mijloace de comunicare electronică, contra patrimoniului, de șantaj, de viol, de lipsire de libertate în mod ilegal, de evaziune fiscală",
+      "weight": 3
+    },
+    {
+      "text": "Intrarea în vigoare la 30 de zile de la publicare oferă parchetelor și instanțelor un scurt răgaz să își adapteze procedurile față de termenul obișnuit de 3 zile.",
+      "article": "Art. III",
+      "quote": "Prezenta lege intră în vigoare în termen de 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Victimele violului, sechestrării, traficului de persoane sau abuzurilor asupra minorilor pierd supravegherea audio-video în locuința agresorului, inclusiv în urgența de 48 de ore când siguranța lor e în pericol.",
+      "article": "Art. I (art. 139 alin. (2¹)) și Art. II (art. 141 alin. (1) lit. b))",
+      "quote": "Prin excepție de la prevederile alin. (2), supravegherea video, audio sau prin fotografiere în spațiul privat folosit ca domiciliu se poate dispune doar în cazul infracțiunilor contra securității naționale",
+      "lawQuote": "ar conduce la o întârziere substanțială a cercetărilor, la pierderea, alterarea sau distrugerea probelor ori ar pune în pericol siguranța persoanei vătămate, a martorului sau membrilor familiilor acestora;",
+      "weight": 3
+    },
+    {
+      "text": "Cetățenii rămân mai expuși în fața terorismului: legea actuală separă actele de terorism de infracțiunile contra securității naționale, iar noul text permite supravegherea în locuințe doar pentru ultima categorie.",
+      "article": "Art. I (art. 139 alin. (2¹))",
+      "quote": "supravegherea video, audio sau prin fotografiere în spațiul privat folosit ca domiciliu se poate dispune doar în cazul infracțiunilor contra securității naționale prevăzute de Codul penal și de legi speciale.",
+      "lawQuote": "de trafic și exploatarea persoanelor vulnerabile, acte de terorism, de spălare a banilor, de falsificare de monede, timbre sau de alte valori",
+      "weight": 3
+    },
+    {
+      "text": "Corupții, traficanții de droguri sau de arme și rețelele de crimă organizată nu mai pot fi înregistrați ambiental în locuințe nici cu mandat de judecător, deși acum legea permite asta când nu există alte probe.",
+      "article": "Art. I (art. 139 alin. (2¹))",
+      "quote": "Prin excepție de la prevederile alin. (2), supravegherea video, audio sau prin fotografiere în spațiul privat folosit ca domiciliu se poate dispune doar în cazul infracțiunilor contra securității naționale",
+      "lawQuote": "în cazul infracțiunilor de corupție și al infracțiunilor asimilate infracțiunilor de corupție, infracțiunilor împotriva intereselor financiare ale Uniunii Europene ori în cazul altor infracțiuni pentru care legea prevede pedeapsa închisorii de 5 ani sau mai mare.",
+      "weight": 3
+    },
+    {
+      "text": "Lipsesc normele tranzitorii pentru mandatele de supraveghere aflate deja în desfășurare la intrarea în vigoare după 30 de zile, ceea ce poate opri brusc anchete în curs și genera dispute privind nulitatea probelor.",
+      "article": "Art. III",
+      "quote": "Prezenta lege intră în vigoare în termen de 30 de zile de la publicarea în Monitorul Oficial al României, Partea I.",
+      "weight": 2
+    },
+    {
+      "text": "Expresia „spațiul privat folosit ca domiciliu” nu e definită și nu se limitează la locuința suspectului; poate bloca supravegherea în hoteluri, anexe, curți sau filmarea din exterior, generând interpretări neunitare.",
+      "article": "Art. I (art. 139 alin. (2¹))",
+      "quote": "supravegherea video, audio sau prin fotografiere în spațiul privat folosit ca domiciliu se poate dispune doar în cazul infracțiunilor contra securității naționale",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Limitarea interdicției din art. 139 alin. (2¹) doar la infracțiunile de gravitate redusă, păstrând supravegherea în locuințe cu mandat și în urgențele din art. 141 pentru infracțiunile contra vieții, libertății, terorism, corupție și trafic de droguri sau arme.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 3.5
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

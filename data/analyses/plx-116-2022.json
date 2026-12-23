@@ -157,5 +157,32 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:33:48.918Z",
+    "checkedAt": "2026-12-23T14:11:02.032Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Dacă „orice sumă” prinde și amenzi sau chirii",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Noua definiție nu face diferența între impozite și amenzi, chirii sau alte datorii nefiscale către stat.",
+            "said": "nu deosebește impozitele de amenzi, chirii, redevențe sau alte creanțe nefiscale ale statului"
+          },
+          {
+            "model": "codex",
+            "says": "„Orice sumă” e limitată la obligațiile fiscale principale și accesorii și nu prinde orice datorie către o instituție publică.",
+            "said": "Expresia «orice sumă» trebuie citită împreună cu limitarea la obligații fiscale principale și accesorii: nu transformă automat orice datorie către o instituție publică în obiect al evaziunii."
+          }
+        ],
+        "text": "Proiectul spune „oricărei sume”, dar adaugă „reprezentând obligația fiscală principală și obligația fiscală accesorie”, fără să definească aceste noțiuni. Textul nu lămurește singur cine are dreptate.",
+        "article": "Articol unic (art. 2 lit. e) din Legea nr. 241/2005)",
+        "quote": "obligația de plată a oricărei sume care se cuvine bugetului general consolidat, reprezentând obligația fiscală principală și obligația fiscală accesorie"
+      }
+    ]
   }
 }

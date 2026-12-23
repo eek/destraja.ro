@@ -1,0 +1,86 @@
+{
+  "slug": "b708-2026",
+  "billId": "B708/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:37:22.042Z",
+  "basis": {
+    "text": "SF-36960A39",
+    "baseline": "88c72d1aa197039b",
+    "analysis": 2.3,
+    "prompt": 2
+  },
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 1725,
+    "memoChars": 5125,
+    "baseline": {
+      "file": "data/baseline/b708-2026.json",
+      "key": "88c72d1aa197039b",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect util împotriva falsurilor sexuale generate cu IA și a abuzurilor audio, care necesită însă clarificări pentru a proteja satira, caricatura și presa.",
+  "good": [
+    {
+      "text": "Victimele materialelor sexuale trucate ori generate cu IA (foto, video, voce) primesc protecție penală clară (6 luni–3 ani închisoare sau amendă); acum legea acoperă expres doar reproducerea unei imagini reale.",
+      "article": "art. unic, alin. (2¹) și (2²) lit. c)",
+      "quote": "orice alt material vizual ori sonor produs sau falsificat, indiferent de tehnologia utilizată, care este de natură să creeze aparența că o persoană identificată sau identificabilă se află într-una dintre situațiile prevăzute la lit. a) sau b).",
+      "lawQuote": "Prin imagine intimă se înțelege orice reproducere, indiferent de suport, a imaginii unei persoane nude, care își expune total sau parțial organele genitale",
+      "weight": 3
+    },
+    {
+      "text": "Persoanele înregistrate doar audio într-un act sexual primesc protecție sporită (6 luni–3 ani închisoare sau amendă), indiferent de loc; acum sunetele intră doar la alin. (2), pentru spații ori convorbiri private (3 luni–2 ani).",
+      "article": "art. unic, alin. (2¹) și (2²) lit. b)",
+      "quote": "orice înregistrare sonoră care redă participarea unei persoane la un raport sexual sau act sexual;",
+      "lawQuote": "Divulgarea, difuzarea, prezentarea sau transmiterea, fără drept, a sunetelor, convorbirilor ori a imaginilor prevăzute în alin. (1), către o altă persoană sau către public, se pedepsește cu închisoare de la 3 luni la 2 ani sau cu amendă.",
+      "weight": 2
+    },
+    {
+      "text": "Victimele recunoscute prin chip, voce ori context sunt protejate și fără date atașate (dispare condiția «după informațiile furnizate»), iar legea sancționează expres și punerea la dispoziție prin link ori încărcare.",
+      "article": "art. unic, alin. (2¹)",
+      "quote": "Divulgarea, difuzarea, prezentarea, transmiterea sau punerea la dispoziție, în orice mod, a unui material cu caracter intim privind o persoană identificată sau identificabilă, fără consimțământul acesteia",
+      "lawQuote": "Divulgarea, difuzarea, prezentarea sau transmiterea, în orice mod, a unei imagini intime a unei persoane identificate sau identificabile după informațiile furnizate, fără consimțământul persoanei înfățișate",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Autorii de satire, parodii sau montaje evident false riscă 6 luni–3 ani de închisoare ori amendă: lit. c) cere doar să «creeze aparența», fără criteriu de realism ori excepție pentru umor și artă, afectând libertatea de exprimare.",
+      "article": "art. unic, alin. (2²) lit. c)",
+      "quote": "orice alt material vizual ori sonor produs sau falsificat, indiferent de tehnologia utilizată, care este de natură să creeze aparența că o persoană identificată sau identificabilă se află într-una dintre situațiile prevăzute la lit. a) sau b).",
+      "weight": 2
+    },
+    {
+      "text": "Caricaturiștii și jurnaliștii nu au excepția interesului public la alin. (2¹), iar trecerea de la «reproducerea imaginii» la «orice reprezentare vizuală» poate expune penal desene, caricaturi sau relatări despre falsuri.",
+      "article": "art. unic, alin. (2²) lit. a)",
+      "quote": "orice reprezentare vizuală, indiferent de suport, a unei persoane nude, care expune integral sau parțial organele sale genitale, anusul, zona pubiană",
+      "lawQuote": "Nu constituie infracțiune fapta prevăzută la alin. (2^1) dacă făptuitorul surprinde săvârșirea unei infracțiuni sau contribuie la dovedirea săvârșirii unei infracțiuni.",
+      "weight": 2
+    },
+    {
+      "text": "Redactarea are mici scăpări: lit. a) nu delimitează clar imaginile autentice de falsurile din lit. c), lit. c) repetă inutil «persoană identificată sau identificabilă», iar alin. (2²) începe cu literă mică («în sensul»).",
+      "article": "art. unic, alin. (2²)",
+      "quote": "(2²) în sensul alin. (2¹), prin material cu caracter intim se înțelege:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Ar trebui adăugată o condiție de realism pentru falsurile din lit. c), păstrată lit. a) la capturi autentice și introdusă o excepție expresă pentru satiră, artă și informare de interes public.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.2
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "slug": "b704-2026",
+  "billId": "B704/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:36:35.873Z",
+  "basis": {
+    "text": "SF-8C03562F",
+    "baseline": "f9bbec7406436082",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 1334,
+    "memoChars": 2306,
+    "baseline": {
+      "file": "data/baseline/b704-2026.json",
+      "key": "f9bbec7406436082",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O corecție legislativă utilă și necesară, dar lipsită de o regulă tranzitorie pentru cererile în curs și cele depuse în cele 30 de zile până la modificarea normelor.",
+  "good": [
+    {
+      "text": "Înlocuiește trimiterea la anexa din HG nr. 50/2011 (abrogată în 2024) cu normele Legii nr. 226/2021, aliniind cererea de ajutor pentru încălzire cu suplimentul de energie, fără a afecta drepturile familiilor.",
+      "article": "Art. I (art. 14 alin. (2))",
+      "quote": "Formularul de cerere și declarația pe propria răspundere se completează potrivit modelului stabilit prin normele metodologice de aplicare a prezentei legi.",
+      "lawQuote": "modelului stabilit în anexa nr. 1 la Normele metodologice de aplicare a prevederilor Legii nr. 416/2001 privind venitul minim garantat, aprobate prin Hotărârea Guvernului nr. 50/2011, cu modificările și completările ulterioare.",
+      "weight": 2
+    },
+    {
+      "text": "Impune Guvernului un termen scurt și precis de 30 de zile pentru a actualiza normele metodologice aprobate prin HG nr. 1.073/2021, evitând amânarea pe termen nelimitat a noului formular.",
+      "article": "Art. II",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Normele metodologice de aplicare a prevederilor Legii nr. 226/2021",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Familiile care au depus deja cereri pentru ajutorul de încălzire nu au în lege garanția, promisă doar în expunerea de motive, că nu trebuie să refacă dosarul; primăriile pot interpreta diferit și pot cere redepunerea.",
+      "article": "Art. II",
+      "quote": "Normele metodologice de aplicare a prevederilor Legii nr. 226/2021 privind stabilirea măsurilor de protecție socială pentru consumatorul vulnerabil de energie, aprobate prin Hotărârea Guvernului nr. 1.073/2021, cu modificările și completările ulterioare, se modifică în mod corespunzător.",
+      "weight": 2
+    },
+    {
+      "text": "Consumatorii vulnerabili care depun cereri în primele 30 de zile de la intrarea în vigoare riscă blocaje la primării: proiectul nu precizează ce formular se folosește până când Guvernul modifică HG nr. 1.073/2021.",
+      "article": "Art. II",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Normele metodologice de aplicare a prevederilor Legii nr. 226/2021",
+      "weight": 2
+    },
+    {
+      "text": "Curățarea trimiterilor abrogate este incompletă chiar în același articol: art. 14 alin. (7) rămâne nemodificat și păstrează referiri la legile abrogate nr. 416/2001 și nr. 277/2010 pentru excepțiile de la ancheta socială.",
+      "article": "Art. I (art. 14 alin. (7) nemodificat)",
+      "quote": null,
+      "lawQuote": "Fac excepție beneficiarii de ajutor social acordat în baza Legii nr. 416/2001, cu modificările și completările ulterioare, și beneficiarii de alocații pentru susținerea familiei acordate în baza Legii nr. 277/2010, republicată, cu modificările și completările ulterioare",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Introducerea în Art. II a unei norme tranzitorii care să prevadă expres că formularul actual rămâne valabil până la modificarea HG nr. 1.073/2021 și că cererile depuse anterior se soluționează fără redepunere.",
+    "removes": [
+      0,
+      1
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

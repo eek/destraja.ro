@@ -161,5 +161,37 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T09:31:45.359Z",
+    "checkedAt": "2026-12-23T14:25:21.393Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Dacă limitele din anexe sunt obligatorii",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Anexele sunt marcate „estimări”, dar articolele legii le impun ca plafoane obligatorii.",
+            "said": "sunt marcate cu nota „estimări”, deși art. 3 alin. (5), art. 4 alin. (2) și art. 5 le impun ca plafoane obligatorii"
+          },
+          {
+            "model": "claude",
+            "says": "Eticheta „estimări” lasă fără forță juridică limita soldului structural din anexa 3.",
+            "said": "Asta golește de forță juridică exact limita care ar trebui să înlocuiască regula suspendată prin Art. 4."
+          },
+          {
+            "model": "codex",
+            "says": "Anexele au valoare normativă, iar eticheta „estimări” trebuie doar clarificată.",
+            "said": "Art.6 conferă anexelor valoare normativă: eticheta «estimări» de lângă unele valori viitoare trebuie clarificată pentru a nu face incert caracterul obligatoriu al plafoanelor."
+          }
+        ],
+        "text": "Art. 6 face anexele parte integrantă din lege, iar art. 4 alin. (2) trimite la anexa 3 pentru plafoane. Nota „estimări” creează neclaritate, dar nu le scoate din lege. Au dreptate Gemini și ChatGPT.",
+        "article": "art. 6",
+        "quote": "Anexele nr.1 - 3 fac parte integrantă din prezenta lege."
+      }
+    ]
   }
 }

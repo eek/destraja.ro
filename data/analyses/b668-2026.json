@@ -21,7 +21,7 @@
   "consensus": {
     "riskScore": 3.7,
     "riskLevel": "green",
-    "plainTitle": "Directorii de școli și inspectorii școlari primesc 38-42 de zile de concediu pe an",
+    "plainTitle": "Directorii școlilor de stat și inspectorii școlari primesc 38-42 de zile de concediu pe an",
     "summaryTlDr": "Directorii, directorii adjuncți, inspectorii școlari și șefii caselor corpului didactic din sistemul de stat trec de la 24-35 la 38-42 de zile lucrătoare de concediu și primesc o perioadă de vară în care ministerul nu îi poate solicita. Este o lege favorabilă, dar are trei probleme tehnice: ordonă ministerului să modifice singur un contract colectiv negociat, se aplică unui an școlar deja în curs și omite fișa financiară.",
     "initiatorClaim": "Inițiatorii vor să reducă diferența mare dintre concediul cadrelor didactice de predare (62 de zile) și cel al personalului de conducere și control (cel mult 35 de zile). Mai urmăresc creșterea atractivității funcțiilor de conducere și garantarea unui concediu efectiv, fără raportări și solicitări administrative.",
     "realityCheck": "Legea fixează direct un concediu de bază de 35 de zile lucrătoare, plus 3/5/7 zile după vechime, care înlocuiește suplimentul de 3-7 zile din contractul colectiv. Câștigul este de aproximativ 7-14 zile pe an. Obligă ministerul și instituțiile din subordine să nu programeze examene, inspecții, ședințe sau termene de raportare într-o fereastră de cel puțin 14 zile din iulie-august. Primăriile, Curtea de Conturi, ISU sau DSP nu sunt însă ținute de această interdicție. Calendarul de aplicare este incoerent: se raportează la anul școlar 2026-2027, deja început, și la un termen de 31 decembrie care va fi trecut până la adoptare.",
@@ -139,5 +139,63 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T08:18:13.994Z",
+    "checkedAt": "2026-12-23T12:59:25.125Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Directorii de școli și inspectorii școlari primesc 38-42 de zile de concediu pe an",
+        "proofs": [
+          {
+            "wrong": "Directorii de școli",
+            "why": "Proiectul acordă concediul doar conducerii din învățământul de stat, nu tuturor directorilor de școli. Directorii școlilor particulare nu sunt incluși.",
+            "quote": "Personalul de conducere, de îndrumare și control din învățământul preuniversitar de stat beneficiază de concediu de odihnă anual cu o durată de 35 de zile lucrătoare.",
+            "article": "art. I pct. 1 (art. 220 alin. (4))"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Se aplică legea retroactiv anului școlar în curs?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Aplicarea pe anul școlar 2026-2027, deja început, înseamnă retroactivitate și încalcă interdicția constituțională.",
+            "said": "Art. III alin. (2) contravine art. 15 alin. (2) (neretroactivitatea legii) prin aplicarea pe un an școlar deja început"
+          },
+          {
+            "model": "codex",
+            "says": "Simpla raportare la anul școlar 2026-2027 nu face automat legea retroactivă. Trebuie doar clarificat ce se întâmplă cu concediile deja efectuate.",
+            "said": "retroactivitatea nu rezultă automat din simpla referire la anul școlar"
+          }
+        ],
+        "text": "Legea intră în vigoare la 3 zile după publicare și se aplică din anul școlar 2026-2027. Nu spune nimic despre recalcularea concediilor deja efectuate. Textul nu lămurește cine are dreptate.",
+        "article": "art. III alin. (2)",
+        "quote": "Prevederile prezentei legi se aplică începând cu anul școlar 2026-2027."
+      },
+      {
+        "topic": "Perioada protejată de vară blochează școlile?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Cele minimum 14 zile din vară sunt un blocaj național, în care școlile rămân fără cine să semneze plăți sau acte de studii.",
+            "said": "nu stabilește cine semnează actele școlilor în cele minimum 14 zile de blocaj național din timpul verii"
+          },
+          {
+            "model": "codex",
+            "says": "Perioada protejată nu îi trimite automat în concediu pe toți beneficiarii. Ea doar limitează solicitările venite de la minister.",
+            "said": "Perioada protejată nu echivalează juridic cu programarea automată a concediului tuturor beneficiarilor."
+          }
+        ],
+        "text": "Textul interzice doar ministerului și instituțiilor lui să programeze activități sau să ceară rapoarte. Nu trimite personalul în concediu și nu oprește activitatea școlilor. Are dreptate ChatGPT.",
+        "article": "art. I pct. 2 (art. 220 alin. (4³))",
+        "quote": "În perioada protejată, Ministerul Educației și Cercetării, inspectoratele școlare și celelalte instituții aflate în subordinea ori coordonarea ministerului nu programează examene, concursuri, inspecții, controale planificate, ședințe sau instruiri obligatorii"
+      }
+    ]
   }
 }

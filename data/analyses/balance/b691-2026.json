@@ -1,0 +1,92 @@
+{
+  "slug": "b691-2026",
+  "billId": "B691/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:31:40.957Z",
+  "basis": {
+    "text": "SF-8F3E2DF4",
+    "baseline": "ba3d5cc3019a541a",
+    "analysis": 5.3,
+    "prompt": 2
+  },
+  "riskScore": 5.3,
+  "input": {
+    "textChars": 2391,
+    "memoChars": 6459,
+    "baseline": {
+      "file": "data/baseline/b691-2026.json",
+      "key": "ba3d5cc3019a541a",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Scop util pentru disciplina bugetară, dar ambele articole sunt neclare și blochează inclusiv ajutoare umanitare sau cheltuieli de prevenție.",
+  "good": [
+    {
+      "text": "Fondurile din buget pentru situații de urgență sunt limitate strict la dezastre, accidente colective și crize grave de sănătate, reducând riscul ca Guvernul să le cheltuie discreționar pe alte proiecte.",
+      "article": "art. I pct. 2 (art. 25¹)",
+      "quote": "Este interzisă utilizarea acestor sume pentru finanțarea programelor, proiectelor, transferurilor sau altor cheltuieli care nu au legătură directă cu înlăturarea efectelor situațiilor prevăzute la alin. (1).",
+      "weight": 2
+    },
+    {
+      "text": "În perioade de dezechilibru bugetar, noile ajutoare externe necesită aprobarea prealabilă a Parlamentului, iar angajamentele internaționale deja asumate rămân protejate și pot fi plătite în continuare.",
+      "article": "art. I pct. 1 (art. 8¹ alin. (1)-(2))",
+      "quote": "prin hotărâre a Parlamentului României, la solicitarea Guvernului, înainte de angajarea cheltuielilor.",
+      "weight": 2
+    },
+    {
+      "text": "Propunerile de finanțare pentru Republica Moldova care îndeplinesc condițiile legii primesc prioritate și un termen rapid de 10 zile pentru dezbatere și vot în Parlament.",
+      "article": "art. I pct. 1 (art. 8¹ alin. (3))",
+      "quote": "sunt tratate cu prioritate propunerile de alocare a fondurilor al căror destinatar este Republica Moldova. Acestea se dezbat și se votează de Parlament în termen de 10 zile de la solicitarea Guvernului.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Cât timp deficitul trece de 3%, statul nu mai poate da ajutoare umanitare externe, garanții sau contribuții noi în UE ori alianțe care nu vizează direct redresarea economică internă, inclusiv pentru Republica Moldova.",
+      "article": "art. I pct. 1 (art. 8¹ alin. (1)-(3))",
+      "quote": "pot fi aprobate numai acele ajutoare sau contribuții externe care au ca obiectiv real și verificabil susținerea capacității productive, stabilitatea sistemului financiar public, securitatea energetică sau alte componente esențiale redresării economice interne a României",
+      "weight": 3
+    },
+    {
+      "text": "Art. 25¹ nu spune ce fonduri vizează și limitează banii strict la înlăturarea efectelor unor urgențe deja produse, riscând să blocheze prevenirea dezastrelor și intrând în conflict cu Legea nr. 500/2002 fără să o modifice.",
+      "article": "art. I pct. 2 (art. 25¹ alin. (1)-(2))",
+      "quote": "Sumele prevăzute în bugetul de stat pentru situații de urgență pot fi utilizate exclusiv pentru finanțarea cheltuielilor generate direct de situații de urgență reale și imediate",
+      "weight": 2
+    },
+    {
+      "text": "Pragurile care declanșează blocajul sunt neclare: lipsesc definiția recesiunii extraordinare, sensul creșterii datoriei peste 60% din PIB, metodologia de calcul și instituția care constată activarea ori încetarea restricției.",
+      "article": "art. I pct. 1 (art. 8¹ alin. (1))",
+      "quote": "deficit bugetar peste pragul de 3% din PIB, creștere a datoriei publice care depășește 60% din PIB sau circumstanțe extraordinare de recesiune economică",
+      "weight": 2
+    },
+    {
+      "text": "Excepția pentru obligațiile deja asumate nu are reper temporal și lasă neclar regimul acordurilor-cadru, al tranșelor viitoare ori al contribuțiilor impuse direct de dreptul UE, riscând blocaje juridice și financiare.",
+      "article": "art. I pct. 1 (art. 8¹ alin. (1))",
+      "quote": "statul român nu poate aproba și efectua plăți sub formă de ajutoare financiare, garanții, contribuții sau transferuri către alte state, organisme internaționale sau programe externe, altele decât cele asumate deja prin angajamente încheiate.",
+      "weight": 2
+    },
+    {
+      "text": "Procedura de aprobare în Parlament e incompletă: lipsesc criteriile de verificare, actele necesare și termenul general de vot, iar termenul fix de 10 zile pentru Republica Moldova nu are sancțiune și forțează autonomia Parlamentului.",
+      "article": "art. I pct. 1 (art. 8¹ alin. (2)-(3))",
+      "quote": "În situația prevăzută la alin. (2), sunt tratate cu prioritate propunerile de alocare a fondurilor al căror destinatar este Republica Moldova. Acestea se dezbat și se votează de Parlament în termen de 10 zile",
+      "weight": 2
+    },
+    {
+      "text": "Textul contrazice motivarea și are scăpări de redactare: lipsește excepția parlamentară promisă la art. 25¹, prioritatea pentru Republica Moldova nu e explicată, iar garanțiile și transferurile dispar din excepția art. 8¹.",
+      "article": "art. I pct. 1-2 (art. 8¹ și art. 25¹)",
+      "quote": null,
+      "weight": 1
+    }
+  ],
+  "fix": null,
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

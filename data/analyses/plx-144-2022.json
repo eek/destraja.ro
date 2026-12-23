@@ -22,8 +22,8 @@
   "consensus": {
     "riskScore": 5,
     "riskLevel": "yellow",
-    "plainTitle": "Votul în diaspora: fără dovada reședinței și cu publicarea criteriilor pentru secții",
-    "summaryTlDr": "Prin prezumția absolută că oricine se prezintă la o secție din străinătate locuiește acolo, orice român cu domiciliul în țară poate vota în circumscripția diasporei. Astfel, cei 4 deputați și 2 senatori ai românilor din străinătate pot fi aleși și de oameni care nu trăiesc acolo. Partea despre publicarea documentelor pentru secțiile de votare este utilă și fără riscuri.",
+    "plainTitle": "Votul în diaspora: fără dovada reședinței și cu publicarea listei pentru secții",
+    "summaryTlDr": "Prin prezumția absolută că oricine se prezintă la o secție din străinătate locuiește acolo, orice român cu domiciliul în țară poate vota în circumscripția diasporei. Astfel, cei 4 deputați și 2 senatori ai românilor din străinătate pot fi aleși și de oameni care nu trăiesc acolo. Partea despre publicarea listei pentru secțiile de votare este utilă și fără riscuri.",
     "initiatorClaim": "Inițiatorii vor ca Autoritatea Electorală Permanentă să publice documentele pe baza cărora stabilește numărul secțiilor din străinătate, ca să se vadă dacă acesta e justificat. Mai vor să elimine birocrația și costurile dovedirii reședinței, astfel încât orice român din străinătate să poată vota doar cu un act de identitate.",
     "realityCheck": "Art. 83 alin. (4) nu mai cere nicio dovadă a reședinței și declară prezența la secție o prezumție «absolută», adică una care nu poate fi răsturnată nici atunci când e vădit falsă, de exemplu la un turist sau la un locuitor din zona de frontieră. Votul exprimat la secțiile din străinătate merge la circumscripția pentru românii din afara țării, deci persoane din România pot alege să voteze acolo, inclusiv prin deplasări organizate peste graniță, iar votul diasporei se diluează. Formula „orice act de identitate” este neclară, pentru că nu precizează dacă un permis de conducere sau un act străin, care nu dovedește cetățenia, ajunge.",
     "affectedGroups": [
@@ -136,5 +136,80 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T00:41:45.203Z",
+    "checkedAt": "2026-12-23T14:12:43.824Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Votul în diaspora: fără dovada reședinței și cu publicarea criteriilor pentru secții",
+        "proofs": [
+          {
+            "wrong": "criteriilor",
+            "why": "Proiectul obligă AEP să publice lista, nu și criteriile sau documentele care stau la baza ei.",
+            "quote": "Lista prevăzută la alin. (5) va fi însoțită de următoarele documente și va fi publicată de îndată pe site-ul Autorității Electorale Permanente",
+            "article": "art. unic pct. 1"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Prin prezumția absolută că oricine se prezintă la o secție din străinătate locuiește acolo, orice român cu domiciliul în țară poate vota în circumscripția diasporei. Astfel, cei 4 deputați și 2 senatori ai românilor din străinătate pot fi aleși și de oameni care nu trăiesc acolo. Partea despre publicarea documentelor pentru secțiile de votare este utilă și fără riscuri.",
+        "proofs": [
+          {
+            "wrong": "documentelor",
+            "why": "Obligația de publicare privește lista. Pentru documentele care o însoțesc, textul nu prevede că se publică.",
+            "quote": "Lista prevăzută la alin. (5) va fi însoțită de următoarele documente și va fi publicată de îndată pe site-ul Autorității Electorale Permanente",
+            "article": "art. unic pct. 1"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Ce publică AEP despre secțiile din străinătate",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "AEP trebuie să publice pe site atât lista propunerilor, cât și documentele care o însoțesc.",
+            "said": "obligația de a publica de îndată pe site-ul AEP lista propunerilor misiunilor diplomatice și documentele însoțitoare este o măsură reală de transparență"
+          },
+          {
+            "model": "agy",
+            "says": "Proiectul obligă AEP să publice doar lista, nu și documentele care justifică numărul de secții.",
+            "said": "obligă strict la publicarea listei, nu și a motivărilor"
+          },
+          {
+            "model": "codex",
+            "says": "Obligația de publicare privește explicit doar lista; documentele însoțitoare ar trebui menționate separat.",
+            "said": "obligația de publicare are ca subiect explicit lista prevăzută la art. 23 alin. (5)"
+          }
+        ],
+        "text": "Proiectul spune că lista „va fi publicată”, la singular, legat de listă. Nu scrie că se publică și documentele care o însoțesc. Au dreptate Gemini și ChatGPT.",
+        "article": "art. unic pct. 1",
+        "quote": "Lista prevăzută la alin. (5) va fi însoțită de următoarele documente și va fi publicată de îndată pe site-ul Autorității Electorale Permanente"
+      },
+      {
+        "topic": "Cu ce act de identitate se poate vota",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Formula permite votul fără un act de identitate românesc valabil.",
+            "said": "textul permite votul „în baza oricărui act de identitate”, fără a cere un act românesc valabil"
+          },
+          {
+            "model": "codex",
+            "says": "Formula se citește împreună cu regulile legii, deci nu acceptă automat acte expirate sau străine.",
+            "said": "nu rezultă automat că sunt acceptate documente expirate sau orice document străin"
+          }
+        ],
+        "text": "Proiectul spune doar „conform prezentei legi, în baza oricărui act de identitate” și nu enumeră actele. Din proiect singur nu se poate stabili cine are dreptate.",
+        "article": "art. unic pct. 2",
+        "quote": "își pot exercita dreptul de vot la secțiile de votare organizate în străinătate, conform prezentei legi, în baza oricărui act de identitate"
+      }
+    ]
   }
 }

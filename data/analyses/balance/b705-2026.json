@@ -1,0 +1,74 @@
+{
+  "slug": "b705-2026",
+  "billId": "B705/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-23T14:37:28.560Z",
+  "basis": {
+    "text": "SF-B54BA983",
+    "baseline": "f086dfbb8d59ff62",
+    "analysis": 1,
+    "prompt": 2
+  },
+  "riskScore": 1,
+  "input": {
+    "textChars": 891,
+    "memoChars": 2928,
+    "baseline": {
+      "file": "data/baseline/b705-2026.json",
+      "key": "f086dfbb8d59ff62",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O actualizare tehnică utilă și inofensivă, cu câteva scăpări mărunte de redactare și tehnică legislativă.",
+  "good": [
+    {
+      "text": "Furnizorii și administratorii de arhive electronice află direct din lege că se adresează Autorității pentru Digitalizarea României, fiind eliminată trimiterea la Legea nr. 455/2001, deja abrogată.",
+      "article": "art. unic",
+      "quote": "Responsabilitatea aplicării dispozițiilor prezentei legi și a reglementărilor legate de aceasta revine Autorității pentru Digitalizarea României.",
+      "lawQuote": "Responsabilitatea aplicării dispozițiilor prezentei legi și a reglementărilor legate de aceasta revine autorității de reglementare și supraveghere specializate în domeniu, prevăzută la cap. IV din Legea nr. 455/2001 privind semnătura electronică, cu modificările ulterioare.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Proiectul schimbă doar alin. (1) al art. 22 cu numele ADR, dar lasă în alin. (2) formula veche „autoritatea de reglementare și supraveghere specializată în domeniu”, rupând legătura dintre cele două alineate.",
+      "article": "art. unic",
+      "quote": "Responsabilitatea aplicării dispozițiilor prezentei legi și a reglementărilor legate de aceasta revine Autorității pentru Digitalizarea României.",
+      "lawQuote": "autoritatea de reglementare și supraveghere specializată în domeniu, în colaborare cu Arhivele Naționale, va elabora reglementări și metodologii în aplicarea prezentei legi",
+      "weight": 1
+    },
+    {
+      "text": "Trecerea numelui exact al ADR direct în lege, în locul trimiterii la Legea nr. 214/2024 privind serviciile de încredere, va obliga Parlamentul să modifice iar legea dacă instituția va fi redenumită sau reorganizată.",
+      "article": "art. unic",
+      "quote": "Responsabilitatea aplicării dispozițiilor prezentei legi și a reglementărilor legate de aceasta revine Autorității pentru Digitalizarea României.",
+      "weight": 1
+    },
+    {
+      "text": "Titlul și articolul unic citează greșit denumirea legii modificate („documentelor electronice” în loc de „documentelor în formă electronică”), iar din antetul proiectului lipsește cuvântul „LEGE”.",
+      "article": "titlu și art. unic",
+      "quote": "La articolul 22 din Legea nr. 135/2007 privind arhivarea documentelor electronice, republicată în Monitorul Oficial al României",
+      "lawQuote": "LEGE nr. 135 din 15 mai 2007 privind arhivarea documentelor în formă electronică",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corectarea titlului oficial al Legii nr. 135/2007, completarea antetului și corelarea alin. (1) și (2) ale art. 22, preferabil cu trimitere la autoritatea din Legea nr. 214/2024, ar elimina toate scăpările tehnice.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

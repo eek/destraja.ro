@@ -35,7 +35,7 @@
     "riskScore": 5.7,
     "riskLevel": "yellow",
     "plainTitle": "Bani pentru ieșirea persoanelor cu dizabilități din centre, plus mașini de stat mai scumpe, salarii înghețate la TVR și Radio și chirii MAE fără licitație",
-    "summaryTlDr": "Partea despre dizabilitate e în mare favorabilă oamenilor, dar repunerea prestațiilor suspendate rămâne la latitudinea DGASPC («pot fi revocate»). Ordonanța e un «tren» legislativ: îngheață salariile de la TVR și Radio, deschide ușa mașinilor de stat scumpe și închirierilor MAE fără licitație, sub pretextul urgenței PNRR.",
+    "summaryTlDr": "Partea despre dizabilitate e în mare favorabilă oamenilor, dar repunerea prestațiilor suspendate rămâne la latitudinea DGASPC («pot fi revocate») și e posibilă doar dacă noul certificat nu a fost emis. Ordonanța e un «tren» legislativ: îngheață salariile de la TVR și Radio, deschide ușa mașinilor de stat scumpe și închirierilor MAE fără licitație, sub pretextul urgenței PNRR.",
     "citizenOneLiner": "Finanțează ieșirea persoanelor cu dizabilități din centre până la 30.06.2026, permite repunerea prestațiilor suspendate și strecoară schimbări la mașini de stat, MAE, TVR și Radio.",
     "unrelated": {
       "flaggedBy": [
@@ -635,5 +635,50 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-21T14:37:08.232Z",
+    "checkedAt": "2026-12-23T14:22:47.337Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Partea despre dizabilitate e în mare favorabilă oamenilor, dar repunerea prestațiilor suspendate rămâne la latitudinea DGASPC («pot fi revocate»). Ordonanța e un «tren» legislativ: îngheață salariile de la TVR și Radio, deschide ușa mașinilor de stat scumpe și închirierilor MAE fără licitație, sub pretextul urgenței PNRR.",
+        "proofs": [
+          {
+            "wrong": "rămâne la latitudinea DGASPC («pot fi revocate»)",
+            "why": "Fraza lasă să se înțeleagă că repunerea e posibilă pentru toți cei suspendați, dar textul o permite doar celor al căror nou certificat nu a fost emis.",
+            "quote": "sau la solicitarea persoanei cu handicap, potrivit prevederilor art. 7 alin. (1) din același act normativ, dacă noul certificat de încadrare în grad de handicap nu a fost emis",
+            "article": "art. XVIII din OUG nr. 90/2025"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Revin sigur prestațiile de handicap suspendate la reevaluare?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Toți cei cărora li s-au suspendat prestațiile la reevaluare își recapătă drepturile și banii reținuți.",
+            "said": "Persoanele cu handicap cărora li s-au suspendat prestațiile sociale în timpul reevaluării își recapătă drepturile și primesc sumele reținute în luna următoare revocării deciziei"
+          },
+          {
+            "model": "claude",
+            "says": "Banii se restituie doar dacă decizia de suspendare e revocată și numai dacă noul certificat nu a fost emis.",
+            "said": "li se restituie banii doar dacă DGASPC revocă decizia («pot fi revocate») sau dacă persoana o cere, și numai dacă noul certificat nu a fost emis"
+          },
+          {
+            "model": "codex",
+            "says": "Revocarea nu e automată: deciziile doar pot fi revocate și numai dacă noul certificat nu a fost emis.",
+            "said": "Pentru suspendările deja dispuse, revocarea nu este automată: textul spune că pot fi revocate și cere să nu fi fost emis noul certificat"
+          }
+        ],
+        "text": "Banii se restituie doar după revocarea deciziei de suspendare, pe care art. XVIII o face doar posibilă («pot fi revocate»), și numai dacă noul certificat nu a fost emis. Au dreptate Claude și ChatGPT.",
+        "article": "art. IV din OUG nr. 90/2025",
+        "quote": "urmează să fie restituite în luna următoare celei în care deciziile/dispozițiile sunt revocate din oficiu sau la solicitarea persoanei cu handicap, dacă noul certificat de încadrare în grad de handicap nu a fost emis."
+      }
+    ]
   }
 }

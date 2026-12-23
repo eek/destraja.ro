@@ -23,9 +23,9 @@
     "riskScore": 4.7,
     "riskLevel": "yellow",
     "plainTitle": "INM rămâne la 2 ani, stagiul de auditor contează încă un an, iar CSM preia salariile instanțelor",
-    "summaryTlDr": "Prorogările pentru INM și pentru vechime sunt utile, previzibile și favorabile magistraților. Riscul vine din pachetul atașat: o ordonanță de urgență mută de la Înalta Curte la CSM gestiunea salariilor tuturor judecătorilor din țară, adică o reformă structurală a două instituții fundamentale făcută fără dezbatere parlamentară prealabilă.",
+    "summaryTlDr": "Prorogările pentru INM și pentru vechime sunt utile, previzibile și favorabile magistraților. Riscul vine din pachetul atașat: o ordonanță de urgență mută de la Înalta Curte la CSM gestiunea salariilor judecătorilor de la celelalte instanțe, adică o reformă structurală a două instituții fundamentale făcută fără dezbatere parlamentară prealabilă.",
     "initiatorClaim": "Guvernul spune că vrea să evite lipsa unei promoții de absolvenți INM în 2029 și reducerea numărului de magistrați eligibili la promovare și la DNA/DIICOT. Mai spune că vrea să scoată Înalta Curte din rolul de ordonator de credite, pentru că aceasta este pârâtă în procesele salariale pe care tot ea le unifică jurisprudențial.",
-    "realityCheck": "Auditorii admiși în 2027 fac tot 2 ani de formare, nu 3. Este al patrulea an la rând în care regula legală de 3 ani se amână, deci regula «temporară» a devenit de fapt permanentă. Judecătorii și procurorii care au fost auditori își păstrează în 2027 vechimea folosită la concursuri. Pe lângă acestea, de la intrarea în vigoare a bugetului pe 2027, salariile judecătorilor de la judecătorii, tribunale și curți de apel se plătesc din bugetul CSM. Președintele CSM devine ordonator principal de credite, iar CSM preia toate procesele salariale în curs. Președintele CSM este ales pe un singur an și poate fi procuror, deci un procuror ar putea semna actele de salarizare ale judecătorilor. Totodată, 40 de posturi trec de la ÎCCJ la CSM.",
+    "realityCheck": "Auditorii admiși în 2027 fac tot 2 ani de formare, nu 3. Este al patrulea an la rând în care regula legală de 3 ani se amână, deci regula «temporară» a devenit de fapt permanentă. Judecătorii și procurorii care au fost auditori își păstrează în 2027 vechimea folosită la concursuri, dar pentru numirea la DNA și DIICOT doar de la intrarea în vigoare a bugetului pe 2027. Pe lângă acestea, de la intrarea în vigoare a bugetului pe 2027, salariile judecătorilor de la judecătorii, tribunale și curți de apel se plătesc din bugetul CSM. Președintele CSM devine ordonator principal de credite, iar CSM preia toate procesele salariale în curs. Președintele CSM este ales pe un singur an și poate fi procuror, deci un procuror ar putea semna actele de salarizare ale judecătorilor. Totodată, 40 de posturi trec de la ÎCCJ la CSM.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Toți cetățenii",
@@ -142,5 +142,85 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-22T09:22:36.778Z",
+    "checkedAt": "2026-12-23T12:56:52.806Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Prorogările pentru INM și pentru vechime sunt utile, previzibile și favorabile magistraților. Riscul vine din pachetul atașat: o ordonanță de urgență mută de la Înalta Curte la CSM gestiunea salariilor tuturor judecătorilor din țară, adică o reformă structurală a două instituții fundamentale făcută fără dezbatere parlamentară prealabilă.",
+        "proofs": [
+          {
+            "wrong": "tuturor judecătorilor din țară",
+            "why": "Transferul îi exclude pe judecătorii Înaltei Curți, al căror buget rămâne exceptat; privește doar curțile de apel, tribunalele, tribunalele specializate și judecătoriile.",
+            "quote": "cu excepția bugetului Înaltei Curți de Casație și Justiție, este cuprins distinct în bugetul Consiliului Superior al Magistraturii și este gestionat de acesta",
+            "article": "art. III pct. 1 (art. 142 alin. (2) din Legea nr. 304/2022)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Auditorii admiși în 2027 fac tot 2 ani de formare, nu 3. Este al patrulea an la rând în care regula legală de 3 ani se amână, deci regula «temporară» a devenit de fapt permanentă. Judecătorii și procurorii care au fost auditori își păstrează în 2027 vechimea folosită la concursuri. Pe lângă acestea, de la intrarea în vigoare a bugetului pe 2027, salariile judecătorilor de la judecătorii, tribunale și curți de apel se plătesc din bugetul CSM. Președintele CSM devine ordonator principal de credite, iar CSM preia toate procesele salariale în curs. Președintele CSM este ales pe un singur an și poate fi procuror, deci un procuror ar putea semna actele de salarizare ale judecătorilor. Totodată, 40 de posturi trec de la ÎCCJ la CSM.",
+        "proofs": [
+          {
+            "wrong": "Judecătorii și procurorii care au fost auditori își păstrează în 2027 vechimea folosită la concursuri.",
+            "why": "Prorogarea pentru procurorii numiți la DNA și DIICOT (art. III pct. 7, art. 168 alin. (2) din Legea nr. 304/2022) face parte din art. III, care se aplică abia de la intrarea în vigoare a bugetului pe 2027, posibil după 1 ianuarie.",
+            "quote": "Dispozițiile art. III și IV se aplică începând cu data intrării în vigoare a Legii bugetului de stat pe anul 2027.",
+            "article": "art. V alin. (1)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Vechimea de auditor la numirea în DNA și DIICOT",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Prorogarea până la 1 ianuarie 2028 păstrează în 2027 eligibilitatea procurorilor pentru DNA/DIICOT.",
+            "said": "astfel rămân eligibili în 2027 aproximativ 68 de judecători și 52 de procurori pentru tribunale și 50 de procurori pentru DNA/DIICOT, care altfel ar fi pierdut dreptul de a candida"
+          },
+          {
+            "model": "agy",
+            "says": "Procurorii pot pierde temporar, de la 1 ianuarie 2027, vechimea de auditor pentru DNA/DIICOT, fiindcă art. III se aplică abia odată cu bugetul pe 2027.",
+            "said": "Procurorii eligibili pentru numirea la DNA și DIICOT riscă să piardă temporar luarea în calcul a vechimii de auditor de justiție de la 1 ianuarie 2027"
+          },
+          {
+            "model": "codex",
+            "says": "Eligibilitatea pentru DNA/DIICOT se poate întrerupe, pentru că prorogarea din art. III pct. 7 așteaptă intrarea în vigoare a bugetului pe 2027.",
+            "said": "Procurorii care îndeplinesc vechimea pentru DNA/DIICOT numai prin includerea perioadei de auditor riscă o întrerupere a eligibilității: art. V alin. (1) amână aplicarea întregului art. III, inclusiv pct. 7, până la intrarea în vigoare a bugetului pe 2027."
+          }
+        ],
+        "text": "Art. V alin. (1) amână tot art. III, inclusiv pct. 7 (vechimea pentru DNA/DIICOT), până la intrarea în vigoare a bugetului pe 2027. Dacă aceasta vine după 1 ianuarie, apare o pauză. Au dreptate Gemini și ChatGPT.",
+        "article": "art. V alin. (1)",
+        "quote": "Dispozițiile art. III și IV se aplică începând cu data intrării în vigoare a Legii bugetului de stat pe anul 2027."
+      },
+      {
+        "topic": "Ce se întâmplă cu angajații ÎCCJ la mutarea la CSM",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "40 de angajați ai ÎCCJ sunt transferați la CSM.",
+            "said": "Patruzeci de angajați ai ÎCCJ sunt transferați la CSM prin decizie unilaterală și cu derogare de la regulile de recrutare"
+          },
+          {
+            "model": "claude",
+            "says": "Se mută 40 de posturi, iar personalul ÎCCJ este preluat doar cu prioritate, nu obligatoriu.",
+            "said": "Personalul de la ÎCCJ care gestionează acest buget este preluat doar «cu prioritate», prin decizia președintelui CSM"
+          },
+          {
+            "model": "codex",
+            "says": "Personalul ÎCCJ are prioritate la cele 40 de posturi, dar nu există garanția preluării fiecărei persoane.",
+            "said": "Personalul ÎCCJ care gestionează bugetele instanțelor are prioritate la ocuparea celor 40 de posturi transferate, dar nu o garanție expresă a preluării fiecărei persoane."
+          }
+        ],
+        "text": "Art. VII mută 40 de posturi. Acestea se ocupă cu prioritate cu personal de la ÎCCJ sau cu personal nou încadrat, deci preluarea fiecărui angajat nu e garantată. Au dreptate Claude și ChatGPT.",
+        "article": "art. VII alin. (2)",
+        "quote": "Posturile prevăzute la alin. (1) sunt ocupate, cu prioritate, cu personal preluat de la Inalta Curte de Casație și Justiție"
+      }
+    ]
   }
 }

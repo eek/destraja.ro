@@ -11,7 +11,11 @@
 //   node scripts/straja-oug.mjs --senat [--seed] [--max-sheets=10]   # legea de aprobare la Senat (data/ordonante/senat.json)
 //
 // Sursele și regulile lor (verificate pe 5 decembrie 2026), toate cu același User-Agent ca restul scripturilor:
-// - legislatie.just.ro: fără robots.txt, termenii permit reutilizarea. Lista pe intervalul publicării (o cerere, 50 de
+// - Consiliul Legislativ (din 23 decembrie 2026, lib/mo-pdf.mjs): PDF-urile Monitorului Oficial, Partea I, la care trimite
+//   „Evidența legislației” de pe www.clr.ro. Fiecare număr nou se citește o dată, la cinci secunde unul de altul: de aici vin
+//   ordonanțele noi și textul lor. Portalul rămâne de rezervă, când numărul lipsește de aici.
+// - legislatie.just.ro: fără robots.txt, termenii permit reutilizarea; din 22 decembrie 2026 răspunde programelor cu 403.
+//   Lista pe intervalul publicării (o cerere, 50 de
 //   rezultate) și pagina fiecărui act nou, cu pauza comună a portalului (lib/legislatie.mjs, câteva secunde între cereri).
 // - monitoruloficial.ro: doar prima pagină (robots.txt interzice /ramo_customs/, /docs/, /search/; prima pagină e
 //   permisă): o cerere pe zi. Arată ultimele 12 acte din Partea I, cu numărul ordonanței, înaintea portalului.
@@ -51,6 +55,7 @@ import {
   rejectedOugs,
 } from './lib/oug.mjs';
 import { readActeExport } from './lib/acte-export.mjs';
+import { moDate, moPdf, moText, ougText, ougsIn } from './lib/mo-pdf.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -67,6 +72,12 @@ const OVERLAP_DAYS = 7;
 // Nota de fundamentare apare pe gov.ro uneori după ordonanță: o căutăm încă atâtea zile.
 const NF_DAYS = 30;
 const NF_TRIES_PER_RUN = 4;
+// Numerele Monitorului Oficial citite de la Consiliul Legislativ: câte la o rulare, câte căutăm după ultimul găsit (unul
+// poate lipsi o vreme) și cât mai încercăm un număr lipsă.
+const MO_CACHE = path.join(ROOT, '.cache', 'mo-clr');
+const MO_PER_RUN = 15;
+const MO_AHEAD = 3;
+const MO_GAP_DAYS = 14;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = (file, fallback = null) => {
@@ -99,13 +110,17 @@ function writeIndex(index) {
 function upsert(index, item, source) {
   const at = index.items.findIndex((x) => x.slug === item.slug);
   if (at < 0) {
-    index.items.push({ ...item, ...(source !== 'portal' && { provisional: source }) });
+    index.items.push({ ...item, ...(!['portal', 'monitor'].includes(source) && { provisional: source }) });
     return true;
   }
   const old = index.items[at];
   if (source === 'portal') {
     const { provisional, ...rest } = old;
     index.items[at] = { ...rest, ...item };
+  } else if (source === 'monitor' && old.provisional) {
+    // Numărul Monitorului are ordonanța întreagă: titlul și datele lui le înlocuiesc pe cele văzute doar în sumar.
+    const { provisional, ...rest } = old;
+    index.items[at] = { ...rest, n: item.n, year: item.year, date: item.date, title: item.title, mo: item.mo };
   } else {
     index.items[at] = { ...item, ...old };
   }
@@ -135,6 +150,51 @@ async function getText(url, opts) {
   return res.text();
 }
 
+// ─── Consiliul Legislativ: numerele Monitorului Oficial ─────────────────────────────────────────────────────────
+
+let pdfParse = null;
+const moCache = new Map();
+/** Un număr al Monitorului: { date, ougs }; null dacă nu e (încă) acolo. */
+async function moIssue(mo) {
+  const key = `${mo.date.slice(0, 4)}-${mo.number}`;
+  if (!moCache.has(key)) {
+    pdfParse ??= (await import('pdf-parse/lib/pdf-parse.js')).default;
+    const pdf = await moPdf(mo, { cacheDir: MO_CACHE, fetchUrl: (url) => gentleFetch(url, { pauseMs: 5000 }) });
+    const text = pdf && (await moText(pdf, pdfParse));
+    const date = text && moDate(text, mo.number);
+    if (pdf && !date) throw new Error(`Consiliul Legislativ: PDF-ul nu e al Monitorului nr. ${mo.number}/${mo.date.slice(0, 4)}`);
+    moCache.set(key, pdf ? { date, ougs: ougsIn(text) } : null);
+  }
+  return moCache.get(key);
+}
+
+/** Numerele apărute de la ultima verificare; `state` = { year, last, gaps: { "<număr>": ziua în care a lipsit } }. */
+async function newIssues(state, today) {
+  const issues = [];
+  const year = Number(today.slice(0, 4));
+  const read = async (y, number) => {
+    const issue = await moIssue({ number, date: `${y}-01-01` });
+    if (issue) issues.push({ number, ...issue });
+    return !!issue;
+  };
+  for (const [key, since] of Object.entries(state.gaps ?? {})) {
+    const [y, number] = key.split('-').map(Number);
+    if ((await read(y, number)) || addDays(since, MO_GAP_DAYS) < today) delete state.gaps[key];
+  }
+  // La început de an numerotarea o ia de la 1; ultimele numere din decembrie se mai caută câteva zile.
+  for (const y of state.year < year ? [state.year, year] : [year]) {
+    let last = y === state.year ? state.last : 0;
+    for (let number = last + 1; number <= last + MO_AHEAD && issues.length < MO_PER_RUN; number++) {
+      if (!(await read(y, number))) continue;
+      for (let miss = last + 1; miss < number; miss++) (state.gaps ??= {})[`${y}-${miss}`] = today;
+      last = number;
+    }
+    if (y === state.year) state.last = last;
+    else if (last) Object.assign(state, { year: y, last });
+  }
+  return issues;
+}
+
 // ─── Portalul: lista pe un interval ─────────────────────────────────────────────────────────────────────────────
 
 /** Toate ordonanțele publicate între două zile, pagină cu pagină (50 pe pagină). */
@@ -152,16 +212,32 @@ async function portalWindow(from, to) {
 // ─── Textul și nota ─────────────────────────────────────────────────────────────────────────────────────────────
 
 async function fetchText(item) {
+  let missing = null;
+  if (item.mo?.number && !item.mo.bis) {
+    const issue = await moIssue(item.mo);
+    const oug = issue?.ougs.find((x) => x.n === item.n && x.date === item.date);
+    if (oug) return writeText(item, ougText(oug, { ...item.mo, date: issue.date }), 'Monitorul Oficial');
+    missing = `${issue ? 'nu e' : 'lipsește'} în Monitorul Oficial nr. ${item.mo.number} de la Consiliul Legislativ`;
+  }
+  const r = await portalText(item);
+  return r.ok || !missing ? r : { ok: false, reason: `${missing}; ${r.reason}` };
+}
+
+function writeText(item, text, from) {
+  const dir = path.join(TEXT_DIR, item.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  writeFileAtomic(path.join(dir, 'ordonanta.txt'), `${text}\n`);
+  return { ok: true, chars: text.length, from };
+}
+
+async function portalText(item) {
   if (!item.portalId) return { ok: false, reason: 'încă nu e pe portal' };
   const page = parseActPage(await getText(portalTextUrl(item.portalId)));
   if (!page.ok) return page;
   // Pagina trebuie să fie a acestei ordonanțe: numărul din denumire.
   const n = Number(page.denomination?.match(/nr\.\s*([\d.]+)/)?.[1]?.replace(/\./g, ''));
   if (n !== item.n) return { ok: false, reason: `pagina portalului e a altui act (${page.denomination})` };
-  const dir = path.join(TEXT_DIR, item.slug);
-  fs.mkdirSync(dir, { recursive: true });
-  writeFileAtomic(path.join(dir, 'ordonanta.txt'), `${page.text}\n`);
-  return { ok: true, chars: page.text.length };
+  return writeText(item, page.text, 'portal');
 }
 
 /** Textul întreg al notei din documentul atașat (.docx), dacă e unul; altfel null. */
@@ -222,17 +298,40 @@ async function detect() {
     seen.seen[slug][source] ??= now;
   };
 
-  // 1. Portalul: tot ce s-a publicat în fereastră (aici e și textul).
+  // 1. Numerele noi ale Monitorului Oficial, de la Consiliul Legislativ (aici e și textul). Prima oară pornim de la ultimul
+  // număr cu o ordonanță din listă.
+  const latest = index.items.filter((x) => x.mo?.number && !x.mo.bis).sort((a, b) => b.mo.date.localeCompare(a.mo.date) || b.mo.number - a.mo.number)[0];
+  seen.monitor ??= latest && { year: Number(latest.mo.date.slice(0, 4)), last: latest.mo.number };
   try {
-    const items = await portalWindow(from, addDays(today, 1));
-    check.portal = items.map((x) => x.n);
-    for (const it of items) {
-      if (upsert(index, it, 'portal')) fresh.push(it.slug);
-      mark(it.slug, 'portal');
+    if (!seen.monitor) throw new Error('nu știm de la ce număr să pornim');
+    const issues = await newIssues(seen.monitor, today);
+    check.monitor = issues.map((x) => x.number);
+    for (const issue of issues) {
+      for (const { text, ...oug } of issue.ougs) {
+        const slug = `oug-${oug.n}-${oug.date.slice(0, 4)}`;
+        const item = { slug, n: oug.n, year: Number(oug.date.slice(0, 4)), date: oug.date, title: oug.title, mo: { number: issue.number, bis: false, date: issue.date }, inForce: null, portalId: null };
+        if (upsert(index, item, 'monitor')) fresh.push(slug);
+        mark(slug, 'monitor');
+      }
     }
   } catch (err) {
-    check.portalError = err.message;
-    console.log(`⚠️  portal: ${err.message}`);
+    check.monitorError = err.message;
+    console.log(`⚠️  Monitorul Oficial: ${err.message}`);
+  }
+
+  // Portalul, doar când numerele de mai sus n-au putut fi citite: tot ce s-a publicat în fereastră.
+  if (check.monitorError) {
+    try {
+      const items = await portalWindow(from, addDays(today, 1));
+      check.portal = items.map((x) => x.n);
+      for (const it of items) {
+        if (upsert(index, it, 'portal')) fresh.push(it.slug);
+        mark(it.slug, 'portal');
+      }
+    } catch (err) {
+      check.portalError = err.message;
+      console.log(`⚠️  portal: ${err.message}`);
+    }
   }
 
   // 2. Prima pagină a Monitorului Oficial: numărul ordonanței, uneori înaintea portalului.
@@ -271,10 +370,10 @@ async function detect() {
   // 5. Textul ordonanțelor noi (și al celor recente care n-aveau încă text) și nota lor.
   const recent = index.items.filter((x) => x.date >= addDays(today, -NF_DAYS));
   for (const it of recent) {
-    if (hasText(it.slug) || !it.portalId) continue;
+    if (hasText(it.slug) || !(it.portalId || it.mo)) continue;
     try {
       const r = await fetchText(it);
-      console.log(r.ok ? `📄 ${it.slug}: textul, ${r.chars} caractere` : `⏭️  ${it.slug}: ${r.reason}`);
+      console.log(r.ok ? `📄 ${it.slug}: textul (${r.from}), ${r.chars} caractere` : `⏭️  ${it.slug}: ${r.reason}`);
     } catch (err) {
       console.log(`⚠️  ${it.slug}: textul: ${err.message}`);
     }
@@ -301,8 +400,9 @@ async function detect() {
   seen.checks = [...(seen.checks ?? []), { ...check, new: fresh }].slice(-60);
   writeIndex(index);
   writeFileAtomic(SEEN, `${JSON.stringify(seen, null, 2)}\n`);
-  console.log(`🆕 Ordonanțe noi: ${fresh.length ? fresh.join(', ') : 'niciuna'} · fereastra ${from}…${today} · ${requestStats.count} cereri la portal`);
-  // Portalul necitit e un pas eșuat, deși restul s-a scris: rularea zilnică îl trece în rezumat.
+  console.log(`🆕 Ordonanțe noi: ${fresh.length ? fresh.join(', ') : 'niciuna'} · Monitorul Oficial: ${check.monitor?.length ?? 0} numere noi, până la nr. ${seen.monitor?.last ?? '?'} · ${requestStats.count} cereri la portal`);
+  // Nici Monitorul de la Consiliul Legislativ, nici portalul: pas eșuat, deși restul s-a scris; rularea zilnică îl trece în
+  // rezumat.
   if (check.portalError) process.exitCode = 1;
 }
 
@@ -330,7 +430,7 @@ async function catalog() {
 // ─── --texts ────────────────────────────────────────────────────────────────────────────────────────────────────
 
 /** Următoarele ordonanțe de analizat la recuperare: cele mai noi fără analiză. Aceeași ordine ca straja-council --oug. */
-const backfillOrder = (items) => items.filter((x) => !hasAnalysis(x.slug) && x.portalId).sort(newestFirst);
+const backfillOrder = (items) => items.filter((x) => !hasAnalysis(x.slug) && (x.portalId || x.mo)).sort(newestFirst);
 
 async function texts() {
   const index = readIndex();
@@ -341,7 +441,7 @@ async function texts() {
     try {
       if (!hasText(it.slug)) {
         const r = await fetchText(it);
-        console.log(r.ok ? `📄 ${it.slug}: textul, ${r.chars} caractere` : `⏭️  ${it.slug}: ${r.reason}`);
+        console.log(r.ok ? `📄 ${it.slug}: textul (${r.from}), ${r.chars} caractere` : `⏭️  ${it.slug}: ${r.reason}`);
       }
       if (!hasNf(it.slug)) {
         const r = await fetchNf(it, it.nf);
@@ -416,7 +516,7 @@ function report() {
     shown++;
     const published = `${it.mo.date}T00:00:00+02:00`;
     const fmt = (src) => (s[src] ? `${src} +${hours(s[src], published)}h` : `${src} –`);
-    console.log(`${slug} (MO ${it.mo.number} din ${it.mo.date}): ${['mo', 'portal', 'gov'].map(fmt).join(' · ')}`);
+    console.log(`${slug} (MO ${it.mo.number} din ${it.mo.date}): ${['mo', 'monitor', 'portal', 'gov'].map(fmt).join(' · ')}`);
   }
   if (!shown) console.log(`Nicio ordonanță publicată de la prima verificare (${seen.since ?? 'încă niciuna'}).`);
 }

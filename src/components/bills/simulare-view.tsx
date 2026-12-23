@@ -230,7 +230,7 @@ export interface Source {
 /** `a`: doar ce trebuie pentru propoziție și legături, ca să meargă și înainte de încărcarea articolului. */
 export function Provenance({ a, src }: { a: Pick<ArticleView, 'outcome' | 'unchanged' | 'acteUrl'>; src: Source }) {
   const form = `${src.form}${src.date ? ` din ${src.date}` : ''}`;
-  const read = src.readOn ? `textul în vigoare de pe Portalul Legislativ, citit pe ${src.readOn}` : 'textul în vigoare din Portalul Legislativ';
+  const read = src.readOn ? `textul în vigoare, citit pe ${src.readOn}` : 'textul în vigoare';
   return (
     <p className="text-sm leading-6 text-muted">
       {a.outcome === 'merged' && !a.unchanged

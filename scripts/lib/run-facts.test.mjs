@@ -269,7 +269,7 @@ test('dayChart: fiecare rând al barei are lățimile adunate la 100%', () => {
 test('cozile pașilor: cât au făcut și cât a rămas, din rândurile lor de azi (jurnalele din 18 și 21 decembrie 2026)', () => {
   const cases = [
     ['Senat: documentele noi', '✅ texte: {"due":2,"done":2,"failed":0,"left":0}', { done: 2, left: 0 }],
-    ['Textul în vigoare', '✅ baseline: {"bills":2743,"due":19,"written":0,"unchanged":0,"actsRefreshed":0,"portalErrors":3,"stopped":"portalul nu răspunde"}', { done: 0, left: 19 }],
+    ['Textul în vigoare', '✅ baseline: {"bills":2743,"due":19,"written":0,"unchanged":0,"errors":3,"stopped":"nicio sursă nu răspunde"}', { done: 0, left: 19 }],
     ['Poziția presei', '60 răspunsuri\n✅ clasificare: {"complete":0,"total":60,"postponed":840,"models":["glide","d3","luna"],"seconds":2769}', { done: 0, left: 900 }],
     ['Documente: surse', '📄 {"mode":"verifica","inDebate":6941,"due":6039,"checked":468,"same":338,"unknown":130,"missing":0,"cdepRequests":30,"changed":[]}', { done: 338, left: 5701 }],
     ['Avize comisii', '   2349 proiecte cu avize de comisie, 6300 PDF-uri: 755 citite, 5545 necitite (5283 la proiecte în dezbatere)\n   texte citite acum de pe {"text":25}; cereri: cdep.ro 25, senat.ro 0 (0 lipsă)', { done: 25, left: 5520 }],

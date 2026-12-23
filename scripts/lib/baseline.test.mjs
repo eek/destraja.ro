@@ -185,11 +185,11 @@ test('secțiunea din prompt: articolele găsite, cele noi, limita și nicio sec�
     ],
   };
   const { text, meta } = baselinePrompt(baseline, '/tmp/b.json');
-  assert.match(text, /^TEXTUL ÎN VIGOARE AL ARTICOLELOR MODIFICATE, de pe legislatie\.just\.ro, cu caracter informativ:/);
+  assert.match(text, /^TEXTUL ÎN VIGOARE AL ARTICOLELOR MODIFICATE, cu caracter informativ:/);
   assert.match(text, /=== Legea nr\. 51\/1995 \(LEGE nr\. 51 din 7 iunie 1995 pentru organizarea profesiei de avocat\), forma consolidată/);
   assert.match(text, /--- Articolul 3, în vigoare:\n\(1\) Activitatea avocatului\./);
   assert.match(text, /--- Art\. 3\^1: articol nou/);
-  assert.match(text, /Legea nr\. 9\/1991: actul nu a fost găsit/);
+  assert.match(text, /Legea nr\. 9\/1991: textul actului nu a fost găsit/);
   assert.equal(meta.articlesShown, 2);
   assert.equal(meta.truncated, false);
   const small = baselinePrompt(baseline, '/tmp/b.json', { max: 2000 });
@@ -362,7 +362,7 @@ test('baza unei ordonanțe: articolele schimbate din ziua Monitorului încoace s
   };
   const { text, meta } = baselinePrompt(baseline, '/tmp/b.json');
   assert.match(text, /^TEXTUL ARTICOLELOR MODIFICATE, AȘA CUM ERAU ÎNAINTE DE ORDONANȚĂ/);
-  assert.match(text, /--- Articolul 2: forma de pe portal e modificată din 27\.11\.2026/);
+  assert.match(text, /--- Articolul 2: forma citită e modificată din 27\.11\.2026/);
   assert.doesNotMatch(text, /Textul articolului 2/);
   assert.match(text, /--- Articolul 3, înainte de ordonanță:\n\(1\) Textul articolului 3\./);
   assert.match(text, /--- Art\. 3\^1: articol nou, introdus de ordonanță/);

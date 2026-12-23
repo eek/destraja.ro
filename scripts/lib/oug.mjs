@@ -506,7 +506,7 @@ export function ougBill(item) {
   };
 }
 
-/** Ziua de la care textul de pe portal poate include modificările ordonanței: ziua Monitorului Oficial (lib/baseline.mjs). */
+/** Ziua de la care textul legii poate include modificările ordonanței: ziua Monitorului Oficial (lib/baseline.mjs). */
 export const ougBefore = (bill) => bill.oug.mo?.date ?? bill.oug.inForce ?? bill.oug.date;
 
 /**

@@ -130,6 +130,19 @@ test('alineat înlocuit și alineat introdus după ancoră, în același articol
   assert.equal(s.merged, '(1) Cererea se depune în scris.\n(2) Termenul este de 30 de zile.\n(2^1) Termenul se poate prelungi o singură dată.\n(3) Răspunsul se comunică.');
 });
 
+test('un text care nu mai e cel de acum nu se îmbină și nu se arată', () => {
+  const text = bill(['1. La articolul 5, alineatul (2) se modifică și va avea următorul cuprins:\n„(2) Doi, nou.”']);
+  const run = (extra) => {
+    const [res] = simulateBill(text, [{ ...ACT, articles: [{ num: '5', status: 'found', label: 'Articolul 5', text: 'Articolul 5\n(1) Unu.\n(2) Doi.', instructions: ['1. La articolul 5, alineatul (2) se modifică și va avea următorul cuprins:'], ...extra }] }]);
+    return [res.sims[0].outcome, res.sims[0].reason ?? null, res.sims[0].current === null];
+  };
+  assert.equal(run({})[0], 'merged');
+  const off = ['proposal_only', 'fara_text_in_vigoare', true];
+  assert.deepEqual(run({ changedBy: { cite: 'Legea nr. 1/2026', date: '2026-02-01' } }), off);
+  assert.deepEqual(run({ source: 'consiliu', notes: ['Notă: A se vedea LEGEA 35/2019: sintagma „doi” se înlocuiește cu „trei”.'] }), off);
+  assert.equal(run({ source: 'consiliu', notes: ['Modificat prin LEGEA 35/2019 -- aln. (2)'] })[0], 'merged');
+});
+
 test('litera introdusă după ancoră, în alineatul numit', () => {
   const ins = ['1. La articolul 8 alineatul (1), după litera b) se introduce o nouă literă, lit. b^1), cu următorul cuprins:'];
   const text = bill([ins[0], '„b^1) organizațiile neguvernamentale;”']);

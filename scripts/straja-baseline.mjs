@@ -1,27 +1,27 @@
 #!/usr/bin/env node
-// Textul în vigoare al articolelor pe care le modifică fiecare proiect, de pe legislatie.just.ro (scripts/lib/baseline.mjs):
-// toate proiectele de la Senat (data/senat-bills.json, forma inițiatorului) și de la Cameră (fișele cu text, forma cea mai
-// nouă), pe forma pe care o analizează straja-council. Determinist, fără modele. Dacă portalul nu răspunde, proiectul
+// Textul în vigoare al articolelor pe care le modifică fiecare proiect (scripts/lib/baseline.mjs): toate proiectele de la
+// Senat (data/senat-bills.json, forma inițiatorului) și de la Cameră (fișele cu text, forma cea mai nouă), pe forma pe care
+// o analizează straja-council. Determinist, fără modele. Sursele, în ordine (lib/lege-surse.mjs): biblioteca noastră de
+// acte, din copia locală; Consiliul Legislativ; legislatie.just.ro, dacă răspunde. Dacă nu răspunde nicio sursă, proiectul
 // rămâne cum era și se reia la rularea următoare.
 //
-// Ce face o rulare, în ordinea asta:
-// 1. recitește actele neverificate de REFRESH_DAYS zile (întâi cele ale proiectelor încă în dezbatere), cel mult
-//    --acts=N; un act cu textul schimbat face ca proiectele care țin de el să fie refăcute la pasul 2
-// 2. reface baza proiectelor noi, a celor cu textul sau forma schimbată, a celor făcute cu altă metodă, a celor cu un
-//    act schimbat și, o dată pe săptămână, a celor cu un act negăsit (o lege nouă apare pe portal după câteva zile)
-// Fiecare act se cere cel mult o dată pe zi (lib/baseline.mjs, actStore), cu pauza portalului (lib/legislatie.mjs).
+// O rulare reface baza proiectelor noi, a celor cu textul sau forma schimbată, a celor făcute cu altă metodă, a celor cu un
+// articol schimbat între timp de o lege publicată și, o dată pe săptămână, a celor cu un act negăsit. Un act fără nicio
+// schimbare nouă rămâne cum a fost citit.
 //
-//   node scripts/straja-baseline.mjs [slug] [--force] [--dry-run] [--stats] [--acts=60] [--minutes=30] [--senat|--camera]
-//   --dry-run  doar ce s-a citit din texte, fără cereri către portal
+//   node scripts/straja-baseline.mjs [slug] [--force] [--dry-run] [--stats] [--sync] [--acts=60] [--minutes=30] [--senat|--camera]
+//   --dry-run  doar ce s-a citit din texte, fără cereri
 //   --stats    acoperirea bazelor scrise, fără cereri
-//   --minutes  după atâtea minute nu mai începe alt act sau alt proiect (rularea zilnică); fără ea, până la capăt
+//   --sync     întâi aduce copia arhivei de acte, dacă s-a schimbat (scripts/trimiteri/sync-acte.mjs)
+//   --acts     cel mult atâtea cereri către Consiliul Legislativ (câte un act, la 5 secunde)
+//   --minutes  după atâtea minute nu mai începe alt proiect (rularea zilnică); fără ea, până la capăt
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { requestStats } from './lib/legislatie.mjs';
 import { AT_CHAMBER, readCdepIndex } from './lib/cdep-index.mjs';
+import { syncActeArchive } from './trimiteri/sync-acte.mjs';
 import {
-  BASELINE_DIR,
   BASELINE_METHOD,
   PortalError,
   actKey,
@@ -30,14 +30,13 @@ import {
   analysedForm,
   baselineFile,
   buildBaseline,
+  outdatedBy,
   textHashOf,
 } from './lib/baseline.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
-const MAX_PORTAL_FAILURES = 3;
-// O lege se schimbă rar, iar un act recitit e o cerere (pagina lui; Codul fiscal are câțiva MB): o dată pe săptămână ajunge.
-const REFRESH_DAYS = 7;
+const MAX_FAILURES = 3;
 const NOT_FOUND_RETRY_DAYS = 7;
 
 const args = process.argv.slice(2);
@@ -48,9 +47,9 @@ const opt = (name, def) => {
 };
 const force = flag('force');
 const only = args.find((a) => !a.startsWith('--'))?.toLowerCase();
-const maxActs = opt('acts', 60);
+const maxCouncil = opt('acts', 60);
 const minutes = opt('minutes', 0);
-const started = Date.now();
+let started = Date.now();
 const timeLeft = () => !minutes || Date.now() - started < minutes * 60_000;
 
 const readJson = (file) => {
@@ -60,7 +59,7 @@ const readJson = (file) => {
     return null;
   }
 };
-// Ce s-a citit din text, fără ce a venit de pe portal: actele, care sunt abrogate întregi și numerele articolelor.
+// Ce s-a citit din textul proiectului, fără ce a venit din surse: actele, care sunt abrogate întregi și numerele articolelor.
 const readingOf = (acts) => JSON.stringify(acts.map((a) => [actKey(a), !!a.repealed, a.articles.map((x) => `${x.num}${x.status === 'new' ? '+' : ''}`)]));
 const daysAgo = (iso) => (Date.now() - Date.parse(iso ?? 0)) / 86_400_000;
 
@@ -144,24 +143,15 @@ async function main() {
     return console.log(`Fără text: ${noText}`);
   }
 
-  const store = actStore();
+  // Fără copia de azi merge și cu cea de ieri; actele schimbate între timp se văd mâine.
+  if (flag('sync')) {
+    syncActeArchive();
+    started = Date.now();
+  }
+  const store = await actStore({ maxCouncil });
   const failed = [];
-  let portalFailures = 0;
-  // Erorile portalului la rând opresc rularea: dacă portalul e jos, nu are rost să mai cerem.
-  const portal = async (label, fn) => {
-    try {
-      const r = await fn();
-      portalFailures = 0;
-      return r;
-    } catch (err) {
-      if (!(err instanceof PortalError)) throw err;
-      failed.push(label);
-      console.error(`${label}: legislatie.just.ro nu a răspuns (${err.message}); rămâne pentru rularea următoare`);
-      portalFailures++;
-      return undefined;
-    }
-  };
-  const stop = () => portalFailures >= MAX_PORTAL_FAILURES || !timeLeft();
+  let failures = 0;
+  const stop = () => failures >= MAX_FAILURES || !timeLeft();
 
   // Proiectele cu text și baza lor de acum.
   const items = [];
@@ -175,37 +165,7 @@ async function main() {
     items.push({ ...t, ...f, prev: readJson(baselineFile(t.slug)) });
   }
 
-  // 1. Actele de recitit: cele folosite de proiecte și neverificate de o săptămână.
-  let refreshed = 0;
-  let changedActs = 0;
-  if (!only && maxActs > 0) {
-    const used = new Map();
-    for (const it of items) {
-      for (const a of it.prev?.acts ?? []) {
-        const k = actKey(a);
-        used.set(k, { act: a, active: (used.get(k)?.active ?? false) || it.active });
-      }
-    }
-    const stale = [...used.entries()]
-      .map(([k, u]) => ({ k, ...u, entry: store.index[k] }))
-      .filter((u) => u.entry?.found && daysAgo(u.entry.checkedAt) >= REFRESH_DAYS)
-      .sort((a, b) => Number(b.active) - Number(a.active) || (a.entry.checkedAt ?? '').localeCompare(b.entry.checkedAt ?? ''))
-      .slice(0, maxActs);
-    for (const u of stale) {
-      if (stop()) break;
-      const before = u.entry.hash;
-      const res = await portal(u.k, () => store.get(u.act));
-      if (!res) continue;
-      refreshed++;
-      if (res.found && res.hash !== before) {
-        changedActs++;
-        console.log(`↻ ${u.k}: textul consolidat s-a schimbat de la ${u.entry.checkedAt.slice(0, 10)}`);
-      }
-    }
-    store.saveIndex();
-  }
-
-  // 2. Proiectele de refăcut.
+  // Proiectele de refăcut.
   const why = (it) => {
     const p = it.prev;
     if (force || only) return 'cerut';
@@ -216,10 +176,12 @@ async function main() {
     // Același text, citit altfel de o versiune nouă a lib/baseline.mjs (articole dintr-o listă, un act abrogat întreg).
     if (readingOf(amendedArticles(it.text)) !== readingOf(p.acts)) return 'citire nouă';
     for (const a of p.acts) {
-      const e = store.index[actKey(a)];
-      if (a.status === 'found' && e?.found && e.hash !== a.hash) return 'act schimbat';
+      // O sursă n-a răspuns data trecută, sau textul nou al unui articol schimbat nu era încă nicăieri.
+      if (a.retry || a.articles.some((x) => x.changedBy)) return 'act incomplet, din nou';
+      if (outdatedBy(a, store).length) return 'act schimbat';
       // Ziua căutării e cea din index: fișierul proiectului nu se rescrie când actul e tot negăsit, deci fetchedAt din el
       // rămâne cel de la prima căutare și ar cere actul în fiecare zi.
+      const e = store.index[actKey(a)];
       if (a.status !== 'found' && (e?.found || daysAgo(e?.checkedAt ?? a.fetchedAt) >= NOT_FOUND_RETRY_DAYS)) return 'act negăsit, din nou';
     }
     return null;
@@ -230,8 +192,18 @@ async function main() {
   const due = dueList.length;
   for (const { it, reason } of dueList) {
     if (stop()) break;
-    const res = await portal(it.billId, () => buildBaseline(it, store));
-    if (!res) continue;
+    let res;
+    try {
+      res = await buildBaseline(it, store);
+      failures = 0;
+    } catch (err) {
+      if (!(err instanceof PortalError)) throw err;
+      // Erorile la rând opresc rularea: dacă nu răspunde nicio sursă, nu are rost să mai cerem.
+      failures++;
+      failed.push(it.billId);
+      console.error(`${it.billId}: textul în vigoare nu a putut fi citit (${err.message}); rămâne pentru rularea următoare`);
+      continue;
+    }
     if (!res.written) {
       same++;
       continue;
@@ -252,19 +224,18 @@ async function main() {
     due,
     written,
     unchanged: same,
-    actsRefreshed: refreshed,
-    actsChanged: changedActs,
-    actsFetched: store.stats.fetched,
-    actsFromCache: store.stats.cached,
-    requests: requestStats.count,
-    portalErrors: failed.length,
+    // De câte ori a venit un act din fiecare sursă.
+    acts: store.stats,
+    councilRequests: store.requests(),
+    portalRequests: requestStats.count,
+    errors: failed.length,
     seconds: Math.round((Date.now() - started) / 1000),
-    ...(portalFailures >= MAX_PORTAL_FAILURES && { stopped: 'portalul nu răspunde' }),
+    ...(failures >= MAX_FAILURES && { stopped: 'nicio sursă nu răspunde' }),
     ...(!timeLeft() && { stopped: `limita de ${minutes} minute` }),
   };
   // Rândul pe care îl citește rularea zilnică (straja-daily.mjs).
   console.log(`✅ baseline: ${JSON.stringify(summary)}`);
-  if (portalFailures >= MAX_PORTAL_FAILURES) process.exitCode = 2;
+  if (failures >= MAX_FAILURES) process.exitCode = 2;
 }
 
 main().catch((err) => {

@@ -187,7 +187,7 @@ async function memoUrl(id: string): Promise<string | null> {
 
 type BaselineFile = { form?: string; acts?: { reference?: string; status?: string; url?: string; articles?: { num?: string; status?: string }[] }[] };
 
-/** Actele modificate de proiect, din data/baseline/<slug>.json (doar cele găsite pe Portalul Legislativ). */
+/** Actele modificate de proiect, din data/baseline/<slug>.json (doar cele cu pagină pe Portalul Legislativ). */
 async function amendedActs(slug: string): Promise<Pick<BillDossier, 'amends_acts' | 'amends_acts_form'>> {
   const b = await readJson<BaselineFile>(path.join('data', 'baseline', `${slug}.json`));
   const out: AmendedAct[] = [];

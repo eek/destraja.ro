@@ -1,5 +1,5 @@
 // „Cum s-ar modifica legea”: pentru fiecare articol al unei legi în vigoare pe care îl modifică un proiect, textul de
-// acum (data/baseline, forma consolidată de pe legislatie.just.ro) și cum ar arăta după instrucțiunile proiectului
+// acum (data/baseline) și cum ar arăta după instrucțiunile proiectului
 // („La articolul 18, după alineatul (1) se introduc două alineate noi…”). Determinist, fără modele și fără importuri de
 // Node: rulează la build (paginile proiectelor, prin src/lib/simulare-data.ts), în raportul de verificare
 // (scripts/straja-simulare-raport.mjs) și în teste.
@@ -110,6 +110,11 @@ export interface BaselineArticle {
   text?: string;
   duplicates?: number;
   exists?: boolean;
+  notes?: string[];
+  /** Sursa lui, când nu e a actului (scripts/lib/lege-surse.mjs). */
+  source?: string;
+  /** Actul care l-a schimbat după forma citită: textul de aici nu mai e cel de acum. */
+  changedBy?: { cite: string; date: string };
 }
 export interface BaselineAct {
   reference: string;
@@ -117,6 +122,9 @@ export interface BaselineAct {
   numar?: string;
   an?: string;
   status?: string;
+  source?: string;
+  /** Schimbările publicate după forma citită. */
+  later?: { repeals?: boolean }[];
   articles?: BaselineArticle[];
 }
 
@@ -854,6 +862,12 @@ function currentLines(a: BaselineArticle): string[] {
   return /^(?:Articolul|Art\.|ARTICOL)\b/i.test(lines[0] ?? '') ? lines.slice(1) : lines;
 }
 
+/**
+ * Textul din bază e chiar cel de acum? Unul schimbat între timp nu e, nici al unui act abrogat. La textele de la Consiliul Legislativ, notele cu
+ * „Notă:” spun că litera lui diferă: o expresie înlocuită peste tot, o schimbare care se aplică abia mai târziu.
+ */
+const isCurrent = (act: BaselineAct, a: BaselineArticle) => !a.changedBy && !act.later?.some((c) => c.repeals) && !((a.source ?? act.source) === 'consiliu' && a.notes?.some((n) => n.startsWith('Notă: ')));
+
 /** Un articol: toate instrucțiunile lui din proiect, aplicate în ordine, sau motivul pentru care nu le îmbinăm. */
 function simulateArticle(a: BaselineArticle, units: Unit[], matched: Unit[] | null, missing: boolean, ordinance: boolean): ArticleSim {
   const num = a.num;
@@ -949,7 +963,7 @@ export function simulateBill(text: string, acts: BaselineAct[], aliases: (string
       }
       const ordinance = inOug > 0 && !matched.length && !missing;
       if (inOug > 0 && !ordinance) missing = true;
-      const sim = simulateArticle(a, list, matched.length ? matched : null, missing, ordinance);
+      const sim = simulateArticle(a.status === 'found' && !isCurrent(act, a) ? { ...a, status: 'not-found', text: undefined } : a, list, matched.length ? matched : null, missing, ordinance);
       // Textul proiectului recunoscut dintr-o scanare: o literă citită greșit („depuis” în loc de „depus”) ar apărea ca
       // modificare propusă. Nu îmbinăm; arătăm pasajul, ca la orice instrucțiune pe care n-o aplicăm.
       sims.push(opts.scanned && sim.outcome === 'merged' ? { ...sim, outcome: 'proposal_only', reason: 'ocr', merged: null, unchanged: undefined } : sim);

@@ -203,7 +203,7 @@ const lines = (out, re) => out.match(re)?.length ?? 0;
 // de un rând aici. `waiting`: câte așteptau la pornire, pentru pașii a căror coadă o știe rularea (verificarea prospețimii).
 const QUEUES = [
   [/^Senat: documentele noi$/, fromJson('✅ texte:', (q) => ({ done: q.done - q.failed, left: q.left + q.failed }))],
-  [/^Textul în vigoare/, fromJson('✅ baseline:', (q) => ({ done: q.written + q.unchanged + q.actsRefreshed, left: q.due - q.written - q.unchanged }))],
+  [/^Textul în vigoare/, fromJson('✅ baseline:', (q) => ({ done: q.written + q.unchanged, left: q.due - q.written - q.unchanged }))],
   [/^Conflicte noi verificate/, fromJson('✅ conflicte verificate:', (q) => ({ done: q.checked - q.errors, left: q.left + q.errors }))],
   [/^Semnalări noi/, fromJson('✅ semnalări verificate:', (q) => ({ done: q.checked - q.errors, left: q.left + q.errors }))],
   [/^Poziția presei$/, fromJson('✅ clasificare:', (q) => ({ done: q.complete, left: q.total - q.complete + q.postponed }))],

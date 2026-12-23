@@ -10,10 +10,10 @@
 // 1. senat.ro → data/senat-bills.json (citit de VM-ul destraja la 07:30 și 12:30, ca proiectele noi să vină și cu Mac-ul
 //    adormit; Mac-ul citește singur doar când lista VM-ului nu e de azi, lib/senat-vm.mjs), cu PDF-urile noi și textul
 //    lor: scanările citite cu MinerU și verificate pagină cu pagină cu Tesseract (straja-sync, scripts/lib/pdf-text.mjs);
-//    ordonanțele noi (straja-oug); apoi textul în vigoare al articolelor modificate, de pe legislatie.just.ro, pentru
-//    proiectele noi sau schimbate și pentru legile cu textul schimbat (straja-baseline). Portalul care nu răspunde se
-//    încearcă iar înaintea analizelor Camerei, înaintea primei publicări și după ea, iar analizele făcute între timp fără
-//    lege se refac primele (lib/redo.mjs)
+//    ordonanțele noi (straja-oug); apoi textul în vigoare al articolelor modificate, din biblioteca noastră de acte și de
+//    la Consiliul Legislativ, pentru proiectele noi sau schimbate și pentru legile schimbate între timp (straja-baseline).
+//    Pasul căzut se încearcă iar înaintea analizelor Camerei, înaintea primei publicări și după ea, iar analizele făcute
+//    între timp fără lege se refac primele (lib/redo.mjs)
 // 2. analiza celor trei modele pentru proiectele noi (straja-council): Senat, ordonanțe, ministere (straja-guvern), apoi
 //    Camera, după listele, ordinile de zi și fișele ei (straja-camera, straja-cdep-agenda, straja-cdep-plen, straja-cdep-vechi,
 //    straja-cdep) și voturile din plen (straja-votes)
@@ -859,12 +859,15 @@ const run = {
 };
 
 async function readLaws(name) {
-  const baseline = await step(name, 'node', ['scripts/straja-baseline.mjs', `--acts=${run.lawsRead ? 0 : 60}`, '--minutes=25'], { timeoutMs: 2_100_000 });
+  // Prima citire a zilei aduce întâi copia bibliotecii de acte (câteva minute, doar când s-a schimbat): altfel legea
+  // publicată ieri s-ar vedea abia mâine. Celelalte au câteva cereri către Consiliu pentru textele abia citite.
+  const first = !run.lawsRead;
+  const baseline = await step(name, 'node', ['scripts/straja-baseline.mjs', `--acts=${first ? 60 : 20}`, '--minutes=25', ...(first ? ['--sync'] : [])], { timeoutMs: first ? 4_500_000 : 2_100_000 });
   const based = baseline.tail.match(/✅ baseline: (\{.*\})/);
   run.lawsRead ||= baseline.ok;
   if (baseline.ok && based) {
     const b = JSON.parse(based[1]);
-    log(`Textul în vigoare: ${b.written} proiecte refăcute din ${b.due} de văzut, ${b.actsChanged} legi schimbate din ${b.actsRefreshed} recitite, ${b.requests} cereri`);
+    log(`Textul în vigoare: ${b.written} proiecte refăcute din ${b.due} de văzut; acte: ${b.acts.arhiva} din bibliotecă, ${b.acts.consiliu} de la Consiliul Legislativ (${b.councilRequests} cereri), ${b.acts.notFound} negăsite`);
   }
 }
 
@@ -942,11 +945,11 @@ async function sources() {
 
   // Textul în vigoare al articolelor pe care le modifică proiectele (straja-baseline → data/baseline), înaintea
   // analizelor: proiectele noi de la Senat, cele de la Cameră cu textul sau forma schimbată de ieri încoace, și cele cu
-  // o lege recitită care s-a schimbat (cel mult 60 de acte pe zi, fiecare o dată pe săptămână). Un act se cere o dată
-  // pe zi, cu pauza portalului; după 25 de minute nu mai începe altele, iar ce rămâne vine mâine. Analizele îl
-  // folosesc din 19 noiembrie 2026 (COUNCIL_BASELINE=0 le-ar opri).
-  // Când portalul nu răspunde (18 și 21 decembrie 2026: HTTP 500 dimineața, pasul oprit după 11 secunde), pasul se
-  // reia înaintea analizelor Camerei, înaintea primei publicări și după ea, iar analizele făcute fără lege se refac.
+  // un articol schimbat între timp de altă lege. Din copia locală a bibliotecii; Consiliul Legislativ primește cel mult 60
+  // de cereri, pentru actele pe care ea nu le are la zi. După 25 de minute nu mai începe alte proiecte, iar ce rămâne vine
+  // mâine. Analizele îl folosesc din 19 noiembrie 2026 (COUNCIL_BASELINE=0 le-ar opri).
+  // Până pe 22 decembrie 2026 venea de pe legislatie.just.ro, care de atunci refuză programele. Un pas căzut se reia
+  // înaintea analizelor Camerei, înaintea primei publicări și după ea, iar analizele făcute fără lege se refac.
   await readLaws('Textul în vigoare');
 
   const missing = readBills().filter((b) => !fs.existsSync(analysisPath(b.slug)));
@@ -958,7 +961,7 @@ async function sources() {
     const res = (b) => analysed.get(b.slug) && { tail: analysed.get(b.slug).tail, slept: analysed.get(b.slug).sleptSeconds };
     fail(`${stillMissing.length} fără analiză`, { issues: stillMissing.map((b) => missingAnalysisIssue(b.id, res(b))) });
   }
-  // Întâi analizele făcute fără legea în vigoare, doar când portalul merge azi. Cele învechite vin după prima publicare; cu
+  // Întâi analizele făcute fără legea în vigoare, doar când legea se poate citi azi. Cele învechite vin după prima publicare; cu
   // totul, cel mult REDO_PER_DAY pe zi.
   if (run.lawsRead) await redoWithoutLaw();
   // Ordonanțele publicate în ultimele două săptămâni și încă neanalizate: toate, azi, înaintea recuperării celor vechi
@@ -1101,11 +1104,11 @@ async function upkeep() {
   }
   if (!senatTexts.ok) note('documentele noi de la Senat: eroare, rămân pentru mâine');
 
-  // Legea textelor abia citite și a formelor noi de la Cameră, ca analizele și listele de mai jos s-o aibă. Dacă portalul
-  // n-a răspuns dimineață, e ultima încercare de azi, cu analizele care o așteptau.
+  // Legea textelor abia citite și a formelor noi de la Cameră, ca analizele și listele de mai jos s-o aibă. Dacă pasul
+  // a căzut dimineață, e ultima încercare de azi, cu analizele care o așteptau.
   await readLaws('Textul în vigoare: textele noi');
   if (run.lawsRead) await redoWithoutLaw();
-  else fail('textul în vigoare (legislatie.just.ro) n-a fost actualizat, după toate încercările de azi', { next: 'Se reia mâine; analizele făcute azi fără legea în vigoare se refac primele.' });
+  else fail('textul în vigoare al legilor n-a fost actualizat, după toate încercările de azi', { next: 'Se reia mâine; analizele făcute azi fără legea în vigoare se refac primele.' });
 
   // Ce e învechit față de textele și legile de azi, înaintea pașilor care fac rezultatele: fiecare își ia coada de aici.
   // Pe 24 noiembrie 2026 analizele au fost refăcute, iar „ce e bine și ce strică” și scorurile pe forme au rămas vechi.

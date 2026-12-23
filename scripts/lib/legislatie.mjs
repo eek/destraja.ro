@@ -55,37 +55,48 @@ const KNOWN_DOCS = {
 // prin .cache/legislatie/last-request. Lacătul e un dosar (mkdir e atomic); unul mai vechi de un minut e al unui proces
 // oprit la mijloc.
 const PACE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '.cache', 'legislatie');
-const PACE_FILE = path.join(PACE_DIR, 'last-request');
-const PACE_LOCK = path.join(PACE_DIR, 'lock');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Pauza unei surse, împărțită între procese prin fișierele din `dir`: `await turn()` înaintea cererii, `done()` după ea. */
+export function pacer(dir, pauseMs) {
+  const file = path.join(dir, 'last-request');
+  const lock = path.join(dir, 'lock');
+  return {
+    async turn() {
+      fs.mkdirSync(dir, { recursive: true });
+      for (;;) {
+        try {
+          fs.mkdirSync(lock);
+          break;
+        } catch {
+          try {
+            if (Date.now() - fs.statSync(lock).mtimeMs > 60_000) fs.rmSync(lock, { recursive: true, force: true });
+          } catch {}
+          await sleep(200);
+        }
+      }
+      try {
+        const last = Number(fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : 0) || 0;
+        const wait = last + pauseMs - Date.now();
+        if (wait > 0) await sleep(wait);
+        fs.writeFileSync(file, String(Date.now()));
+      } finally {
+        fs.rmSync(lock, { recursive: true, force: true });
+      }
+    },
+    // Pauza se numără de la sfârșitul cererii: o pagină de câțiva MB (Codul fiscal) nu scurtează pauza următoare.
+    done() {
+      try {
+        fs.writeFileSync(file, String(Date.now()));
+      } catch {}
+    },
+  };
+}
+const portalPace = pacer(PACE_DIR, PAUSE_MS);
 /** Cererile făcute de proces către portal, pentru raportul rulării. */
 export const requestStats = { count: 0 };
 
-async function waitTurn() {
-  fs.mkdirSync(PACE_DIR, { recursive: true });
-  for (;;) {
-    try {
-      fs.mkdirSync(PACE_LOCK);
-      break;
-    } catch {
-      try {
-        if (Date.now() - fs.statSync(PACE_LOCK).mtimeMs > 60_000) fs.rmSync(PACE_LOCK, { recursive: true, force: true });
-      } catch {}
-      await sleep(200);
-    }
-  }
-  try {
-    const last = Number(fs.existsSync(PACE_FILE) ? fs.readFileSync(PACE_FILE, 'utf8') : 0) || 0;
-    const wait = last + PAUSE_MS - Date.now();
-    if (wait > 0) await sleep(wait);
-    fs.writeFileSync(PACE_FILE, String(Date.now()));
-  } finally {
-    fs.rmSync(PACE_LOCK, { recursive: true, force: true });
-  }
-}
-
 export async function politeFetch(url, init = {}) {
-  await waitTurn();
+  await portalPace.turn();
   requestStats.count++;
   try {
     return await fetch(url, {
@@ -94,10 +105,7 @@ export async function politeFetch(url, init = {}) {
       headers: { 'User-Agent': UA, 'Accept-Language': 'ro-RO,ro;q=0.9', ...init.headers },
     });
   } finally {
-    // Pauza se numără de la sfârșitul cererii: o pagină de câțiva MB (Codul fiscal) nu scurtează pauza următoare.
-    try {
-      fs.writeFileSync(PACE_FILE, String(Date.now()));
-    } catch {}
+    portalPace.done();
   }
 }
 

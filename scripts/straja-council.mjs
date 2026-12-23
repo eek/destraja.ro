@@ -121,9 +121,8 @@ function councilInput(bill, texts, version) {
   return { form, fg, em, marker, coverage: { method: WHOLE_TEXT_METHOD, form: formKey, billChars: main.length, ordinanceChars: oug.length, memoChars: em.length, memoSupplied: Math.min(em.length, EXPUNERE_MAX), marker } };
 }
 
-// COUNCIL_BASELINE=1: promptul primește și textul în vigoare al articolelor pe care le modifică proiectul, de pe
-// legislatie.just.ro (scripts/lib/baseline.mjs), după expunerea de motive; analiza înregistrează ce bază a folosit
-// (`baseline`). Pornit din 19 noiembrie 2026, după comparația pe 10 proiecte (~/work/destraja-eval/baseline-ab: cu textul
+// COUNCIL_BASELINE=1: promptul primește și textul în vigoare al articolelor pe care le modifică proiectul
+// (scripts/lib/baseline.mjs), după expunerea de motive; analiza înregistrează ce bază a folosit (`baseline`). Pornit din 19 noiembrie 2026, după comparația pe 10 proiecte (~/work/destraja-eval/baseline-ab: cu textul
 // în vigoare, analizele au câștigat 48 din 60 de judecăți). COUNCIL_BASELINE=0 îl oprește, pentru comparații.
 const USE_BASELINE = process.env.COUNCIL_BASELINE !== '0';
 
@@ -137,8 +136,8 @@ async function councilBaseline(bill, texts, version, wanted) {
   const textFile = councilInput(bill, texts, version).form.text;
   const main = texts[textFile] ?? '';
   if (!main.trim()) return null;
-  // La o ordonanță, textul de pe portal poate include deja modificările ei: baza arată doar articolele neschimbate de
-  // la publicarea ei (lib/baseline.mjs, `before`).
+  // La o ordonanță, textul de azi poate include deja modificările ei: baza are forma din ajunul publicării ei
+  // (lib/baseline.mjs, `before`).
   const form = bill.oug
     ? { form: baselineFormOf(textFile), textFile, text: main, before: ougBefore(bill) }
     : { form: baselineFormOf(textFile), textFile, text: withOrdinance(main, texts.forma_ordonanta ?? '') };
@@ -1233,7 +1232,7 @@ function writeVersionsStatus(index, read) {
 // Comparațiile învechite sau cu forme incomplete (lib/fresh.mjs, checkVersions; incomplete = fără un model din
 // COUNCIL_MODELS), cele mai riscante întâi, în --parallel proiecte deodată (fiecare cu cel mult un apel pe model).
 // --wait-on-limit: la limita unui model pasul așteaptă 15 minute și reia proiectul, în loc să se oprească.
-// --prepare: doar textul în vigoare al formelor de refăcut (legislatie.just.ro, cu pauza portalului), fără modele.
+// --prepare: doar textul în vigoare al formelor de refăcut (lib/baseline.mjs), fără modele.
 const LIMIT_WAIT_MS = 15 * 60_000;
 async function refreshVersions(args) {
   const slug = args.find((a) => !a.startsWith('--'));

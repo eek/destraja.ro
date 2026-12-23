@@ -206,7 +206,7 @@ async function buildBill(slug) {
       ...(meta && { acte: meta.slug }),
       ...(asOf && { asOf }),
       units: {},
-      _baseline: Object.fromEntries((a.articles ?? []).filter((x) => x.text).map((x) => [`art-${x.num}`, x])),
+      _baseline: Object.fromEntries((a.articles ?? []).filter((x) => x.text && !x.changedBy).map((x) => [`art-${x.num}`, x])),
       _latest: meta?.latest ?? null,
     });
   }

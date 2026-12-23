@@ -61,7 +61,7 @@ export default function InfraMap() {
       items: [
         'Proiectele, cu PDF-urile, cronologia și voturile',
         'De la cdep.ro, cel mult o pagină pe minut',
-        'Legea în vigoare, de pe legislatie.just.ro',
+        'Legea în vigoare, de la Consiliul Legislativ',
         'Ordonanțele și proiectele ministerelor',
       ],
       flows: [{ text: 'proiecte, documente, fișe' }],

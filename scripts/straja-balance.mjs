@@ -153,7 +153,7 @@ const WORDS = {
 /** Regula despre textul legilor modificate, la o ordonanță: baza arată articolele așa cum erau înainte de ea. */
 const ougLaw = (b) =>
   b.baseline
-    ? `- Mai jos, după nota de fundamentare, ai și TEXTUL ARTICOLELOR MODIFICATE, AȘA CUM ERAU ÎNAINTE DE ORDONANȚĂ (unde portalul le-a schimbat deja, sunt doar numite). Folosește-l. Când ordonanța abrogă sau înlocuiește un articol, un alineat sau o literă care apare acolo, spune concret ce prevedea acea prevedere și ce s-a schimbat după ordonanță (ce regulă a dispărut, ce a devenit mai strict sau mai permisiv). Nu scrie că nu se știe ce conținea o prevedere al cărei text de dinainte îl ai. Nu prezenta ca nou ce era deja în lege.
+    ? `- Mai jos, după nota de fundamentare, ai și TEXTUL ARTICOLELOR MODIFICATE, AȘA CUM ERAU ÎNAINTE DE ORDONANȚĂ (unde n-avem forma de dinainte, sunt doar numite). Folosește-l. Când ordonanța abrogă sau înlocuiește un articol, un alineat sau o literă care apare acolo, spune concret ce prevedea acea prevedere și ce s-a schimbat după ordonanță (ce regulă a dispărut, ce a devenit mai strict sau mai permisiv). Nu scrie că nu se știe ce conținea o prevedere al cărei text de dinainte îl ai. Nu prezenta ca nou ce era deja în lege.
 - „lawQuote”: când un lucru se sprijină pe textul de dinainte (de exemplu o prevedere abrogată), un fragment copiat EXACT din acea secțiune, între 8 și 40 de cuvinte; altfel null. „quote” rămâne doar din textul ordonanței.`
     : `- Nu ai textul de dinainte al legilor modificate. Dacă ordonanța abrogă sau înlocuiește o prevedere pe care nu o citează, nu ghici ce conținea; spune ce se poate afla din ordonanță și din nota de fundamentare. „lawQuote” e null.`;
 

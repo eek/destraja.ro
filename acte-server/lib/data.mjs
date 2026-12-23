@@ -8,6 +8,7 @@ import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
+import { maskCnp, parseMasked } from './cnp.mjs';
 import { tidyUnit } from './textul.mjs';
 
 export const SCHEMA_SUPPORTED = { min: 1, max: 1 };
@@ -376,7 +377,7 @@ export class Generation {
   }
 
   evidence(relId) {
-    return this.q.evidence.all(relId);
+    return this.q.evidence.all(relId).map((r) => ({ ...r, label: r.label && maskCnp(r.label) }));
   }
   mentionsIn(id, limit = 20) {
     return this.q.mentionsIn.all(id, limit);
@@ -399,6 +400,7 @@ export class Generation {
 
   // ---- texte (contract §4–§5)
 
+  /** Singurul loc prin care ies textele actelor: pagini, API, MCP. Aici se ascund CNP-urile (cnp.mjs). */
   blob(hash) {
     const ix = this.q.blobShard.get(hash);
     if (!ix) throw new Error(`blob lipsă din index: ${hash}`);
@@ -409,7 +411,7 @@ export class Generation {
     if (row.n > MAX_DOC) throw new Error('blob prea mare');
     const buf = zlib.inflateSync(row.z, { maxOutputLength: row.n });
     if (buf.length !== row.n) throw new Error('blob: lungime greșită');
-    return JSON.parse(buf.toString('utf8'));
+    return parseMasked(buf.toString('utf8'));
   }
 
   /** Documentul fără unitățile referite (doar id, hash și dimensiunea din blob_index): pentru cuprins și pagini. */

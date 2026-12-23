@@ -52,6 +52,13 @@ export const CHANGELOG: ChangeDay[] = [
         shot: { id: '2026-12-23-la-senat', alt: 'Pagina Pl-x 721/2026: „Trecut la Senat”, cu legătura spre B668/2026' },
       },
       {
+        kind: 'corectat',
+        title: 'Analizele au din nou legea în vigoare',
+        text: 'Din 22 decembrie, portalul legislativ al Ministerului Justiției nu mai răspunde programelor, așa că analizele noi au fost făcute fără legea pe care o schimbă proiectul. Am refăcut 48 dintre ele. Textul legii vine acum din biblioteca noastră de acte și, unde nu e la zi, de la Consiliul Legislativ. La B746/2026, de exemplu, analiza spune acum că interdicția pentru suporteri există deja, cu aceleași durate.',
+        link: { href: '/legi/b746-2026', label: 'B746/2026, analiza refăcută' },
+        shot: { id: '2026-12-23-legea-in-vigoare', alt: 'Pagina B746/2026: analiza spune că interdicția pentru suporteri există deja în lege, cu aceleași durate' },
+      },
+      {
         kind: 'nou',
         title: 'Șase ordonanțe din 18 decembrie, cu text și analiză',
         text: 'OUG nr. 54–59/2026 au acum textul întreg și analiza. Între ele sunt ordonanța de final de an, care îngheață salariile bugetarilor în 2027 și suspendă angajările la stat, și cea despre pensii. Lipseau pentru că portalul legislativ al Ministerului Justiției nu mai răspunde programelor. Textul vine acum din Monitorul Oficial, prin Consiliul Legislativ.',

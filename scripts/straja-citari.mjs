@@ -208,6 +208,7 @@ async function buildBill(slug) {
       units: {},
       _baseline: Object.fromEntries((a.articles ?? []).filter((x) => x.text && !x.changedBy).map((x) => [`art-${x.num}`, x])),
       _latest: meta?.latest ?? null,
+      _source: a.source,
     });
   }
 
@@ -251,7 +252,7 @@ async function buildBill(slug) {
     if (!a.available || !ids.length) continue;
     for (const id of ids) {
       const b = a._baseline[id];
-      if (b) a.units[id] = { label: b.label ?? `Articolul ${id.slice(4)}`, ...cleanUnit(b.text, b.label), src: 'baseline' };
+      if (b) a.units[id] = { label: b.label ?? `Articolul ${id.slice(4)}`, ...cleanUnit(b.text, b.label), src: 'baseline', ...((b.source ?? a._source) === 'consiliu' && { from: 'consiliu' }) };
     }
     const rest = ids.filter((id) => !a.units[id]);
     const atDay = await acteUnits(a.acte, rest.length ? rest : [ids[0]], a.asOf);
@@ -325,7 +326,7 @@ async function buildBill(slug) {
   for (const units of Object.values(ownOut)) for (const u of Object.values(units)) for (const r of u.refs ?? []) used[r.act].add(r.ids[0].split('/')[0]);
   for (const [i, a] of acts.entries()) for (const id of Object.keys(a.units)) if (!used[i].has(id)) delete a.units[id];
 
-  const cleanActs = acts.map(({ _baseline, _latest, ...a }) => a);
+  const cleanActs = acts.map(({ _baseline, _latest, _source, ...a }) => a);
   const hasUnits = cleanActs.some((a) => Object.keys(a.units).length) || Object.keys(ownOut).length;
   if (!hasUnits) return null;
   return {

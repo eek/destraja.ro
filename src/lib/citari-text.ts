@@ -20,6 +20,8 @@ export interface CiteUnit {
   text: string;
   /** De unde e textul: din baza analizei (data/baseline) sau din API-ul destraja.ro/acte, la aceeași dată. */
   src: 'baseline' | 'acte';
+  /** Textul din bază a venit de la Consiliul Legislativ, nu din biblioteca de acte. */
+  from?: 'consiliu';
   /** Articolul arată altfel în forma cea mai nouă (doar când există una mai nouă și am comparat-o). */
   changed?: boolean;
   /** Textul a fost tăiat (anexele lungi). */

@@ -182,7 +182,7 @@ export default async function OugPage({ params }: PageProps) {
             )}
           </ul>
           <p className="mt-6 text-xs leading-5 text-muted">
-            Analiza a citit textul publicat în Monitorul Oficial, de pe Portalul Legislativ{item.nf ? ', nota de fundamentare de pe gov.ro' : ''} și, unde s-a putut,
+            Analiza a citit textul publicat în Monitorul Oficial{item.nf ? ', nota de fundamentare de pe gov.ro' : ''} și, unde s-a putut,
             articolele modificate așa cum erau înainte de ordonanță. Copie informativă; textul oficial e cel din Monitorul Oficial.
           </p>
         </section>

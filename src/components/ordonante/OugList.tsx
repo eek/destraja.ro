@@ -161,7 +161,7 @@ export function YearNav({ years, current, latest }: { years: { year: number; cou
 export function OugSources({ dataDate, className = '' }: { dataDate: string | null; className?: string }) {
   return (
     <p className={`max-w-2xl text-xs leading-5 text-muted ${className}`}>
-      Lista vine de pe Portalul Legislativ al Ministerului Justiției (legislatie.just.ro), verificată zilnic, împreună cu prima pagină a Monitorului Oficial;
+      Lista vine din prima pagină a Monitorului Oficial, verificată în fiecare zi lucrătoare, și de pe Portalul Legislativ al Ministerului Justiției, când răspunde;
       nota de fundamentare, de pe gov.ro. Ordonanțele vechi și starea fiecăreia sunt din{' '}
       <a href="/acte" className={linkCls}>
         biblioteca actelor

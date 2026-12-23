@@ -223,7 +223,7 @@ function ActBody({ file, act, ids, nested = false }: { file: CiteFile; act: Cite
       </span>
       <span className={`block text-[13px] leading-5 text-muted ${nested ? 'pt-2' : 'border-t border-line px-5 pb-4 pt-3'}`}>
         {act.cite}, forma consolidată la {act.asOf ? dayRo(act.asOf) : 'data analizei'}
-        {act.formFrom && act.formFrom !== act.asOf && ` (în vigoare din ${dayRo(act.formFrom)})`}, după legislatie.just.ro.
+        {act.formFrom && act.formFrom !== act.asOf && ` (în vigoare din ${dayRo(act.formFrom)})`}, după {unit.from === 'consiliu' ? 'Consiliul Legislativ' : 'legislatie.just.ro'}.
         {act.newerFrom && (
           <>
             {' '}

@@ -11,7 +11,8 @@ const read = (file) => fs.readFileSync(path.join(ROOT, 'public', file), 'utf8');
 
 test('fiecare fișier oferit la descărcare există, cu mărimea scrisă pe pagină, și niciunul nu e în plus', () => {
   for (const f of data.files) assert.equal(fs.statSync(path.join(ROOT, 'public', f.file)).size, f.bytes, f.file);
-  assert.deepEqual(fs.readdirSync(path.join(ROOT, 'public/trimiteri/xml')).sort(), data.files.map((f) => path.basename(f.file)).sort());
+  const dir = path.join(ROOT, 'public/trimiteri/xml');
+  assert.deepEqual(fs.existsSync(dir) ? fs.readdirSync(dir).sort() : [], data.files.map((f) => path.basename(f.file)).sort());
 });
 
 test('fișierele nu au CNP-uri și au identificatori unici', () => {
@@ -27,9 +28,10 @@ test('exemplele de pe pagină sunt tăiate din fișierele care se descarcă', ()
   const flat = (s) => s.replace(/\s+/g, ' ');
   for (const ex of data.examples)
     for (const p of ex.parts) {
+      for (const m of p.mark) assert.ok(p.code.includes(m), `${ex.id}: ${m}`);
+      if (!data.files.some((f) => f.file === p.file)) continue; // fișierul nu se oferă încă
       const xml = flat(read(p.file));
       for (const line of p.code.split('\n').filter((l) => l.trim())) assert.ok(xml.includes(flat(line.trim())), `${ex.id}: ${line.trim().slice(0, 80)}`);
-      for (const m of p.mark) assert.ok(p.code.includes(m), `${ex.id}: ${m}`);
     }
 });
 

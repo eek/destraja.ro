@@ -10,7 +10,7 @@ import { CONTACT_EMAIL, SOURCE_URL } from '@/lib/site';
 import { BILL_CHECK_LABEL, dateLong } from '@/lib/trimiteri';
 
 const DESCRIPTION =
-  'Cum arată o lege scrisă ca să o poată citi un program: textul din lege lângă XML-ul Akoma Ntoso, fișiere de descărcat și ce a verificat un program de demonstrații, Lean 4.';
+  'Cum arată o lege scrisă ca să o poată citi un program: textul din lege lângă XML-ul Akoma Ntoso și ce a verificat un program de demonstrații, Lean 4.';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/trimiteri/legi-ca-date' },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: { title: 'Legile ca date · destrajă.ro', description: DESCRIPTION },
 };
 
-/** Ce spune fiecare exemplu; fragmentele vin din data/legi-ca-date.json, tăiate din fișierele care se pot descărca. */
+/** Ce spune fiecare exemplu; fragmentele vin din data/legi-ca-date.json, tăiate din fișierele XML. */
 const EXAMPLE: Record<string, { title: string; text: string }> = {
   insusi: {
     title: 'Un articol care trimite la el însuși',
@@ -169,6 +169,8 @@ export default async function LegiCaDatePage() {
   if (!d) notFound();
   const acts = d.files.filter((f) => f.kind === 'act');
   const bills = d.files.filter((f) => f.kind === 'bill');
+  // Fișierele se oferă doar după ce trec prin schema oficială; până atunci `files` e gol și pagina nu are descărcări.
+  const offered = new Set(d.files.map((f) => f.file));
   const read = [...d.sample.laws, ...d.sample.bills].reduce((s, r) => s + r.n, 0);
   const subtle = 'text-[13px] font-semibold text-muted';
 
@@ -190,7 +192,7 @@ export default async function LegiCaDatePage() {
           <nav aria-label="Pe această pagină" className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
             {[
               ['#exemple', 'Text și XML'],
-              ['#fisiere', 'Fișiere de descărcat'],
+              ...(offered.size ? [['#fisiere', 'Fișiere de descărcat']] : []),
               ['#lean', 'Ce a verificat Lean'],
               ['#proba', 'Proba la întâmplare'],
             ].map(([href, label]) => (
@@ -223,10 +225,16 @@ export default async function LegiCaDatePage() {
                       </div>
                       <div className="min-w-0 border-t border-line bg-sunken/40 p-4 sm:p-5 lg:border-l lg:border-t-0">
                         <p className={`mb-2 ${subtle}`}>
-                          În XML ·{' '}
-                          <a href={p.file} download className="text-link underline decoration-1 underline-offset-4 hover:decoration-2">
-                            tot fișierul
-                          </a>
+                          În XML
+                          {offered.has(p.file) && (
+                            <>
+                              {' '}
+                              ·{' '}
+                              <a href={p.file} download className="text-link underline decoration-1 underline-offset-4 hover:decoration-2">
+                                tot fișierul
+                              </a>
+                            </>
+                          )}
                         </p>
                         <Xml code={p.code} mark={p.mark} />
                       </div>
@@ -248,8 +256,8 @@ export default async function LegiCaDatePage() {
             <div>
               <h3 className="text-[1.05rem] font-semibold text-ink">Ce nu se vede</h3>
               <p className="mt-2 max-w-[62ch] text-[15px] leading-6 text-body">
-                Dacă textul din arhivă e complet și dacă regula e bună. Fișierele nu sunt oficiale. Am verificat că se deschid corect și că
-                nicio adresă nu se repetă, dar nu le-am trecut prin schema oficială a standardului. Textul proiectelor vine din PDF-uri, așa
+                Dacă textul din arhivă e complet și dacă regula e bună. XML-ul nu e oficial, iar fișierele întregi nu
+                sunt publicate încă: le trecem întâi prin schema oficială a standardului. Textul proiectelor vine din PDF-uri, așa
                 că poate avea litere citite greșit.
               </p>
             </div>
@@ -257,6 +265,7 @@ export default async function LegiCaDatePage() {
         </Container>
       </section>
 
+      {offered.size > 0 && (
       <section aria-labelledby="fisiere" className="border-t border-line">
         <Container className="py-10 sm:py-14">
           <SectionTitle id="fisiere" lead={`${d.files.length} de fișiere pe care le poți descărca și folosi cum vrei. Textele legilor nu au drepturi de autor.`}>
@@ -283,6 +292,7 @@ export default async function LegiCaDatePage() {
           </div>
         </Container>
       </section>
+      )}
 
       <section aria-labelledby="lean" className="border-t border-line bg-sunken/60">
         <Container className="py-10 sm:py-14">

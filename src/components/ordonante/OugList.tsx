@@ -89,7 +89,7 @@ function Row({ r }: { r: OugRow }) {
       {r.risk ? (
         <p className="mt-1 text-[14.5px] leading-6 text-body">{r.risk.oneLiner}</p>
       ) : (
-        r.provisional && <p className="mt-1 text-[13px] leading-5 text-muted">Apărută în Monitorul Oficial; textul vine de pe Portalul Legislativ în câteva ore.</p>
+        r.provisional && <p className="mt-1 text-[13px] leading-5 text-muted">Apărută în Monitorul Oficial; textul vine de obicei a doua zi.</p>
       )}
       <UnrelatedFlag acts={r.unrelated} className="mt-2" />
       <p className="mt-1.5 text-xs leading-5 text-muted">

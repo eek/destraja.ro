@@ -919,9 +919,8 @@ async function sources() {
   // Câteva cereri; analiza lor vine după analizele Senatului, în aceeași zi.
   const ougDetect = await step('Ordonanțe: cele noi', 'node', ['scripts/straja-oug.mjs', '--detect'], { timeoutMs: 900_000 });
   const ougNew = ougDetect.tail.match(/🆕 Ordonanțe noi: ([^·]+)·/)?.[1]?.trim();
-  if (!ougDetect.ok) fail('ordonanțele noi n-au fost căutate (legislatie.just.ro)');
-  else if (/⚠️\s+portal:/.test(ougDetect.tail)) fail('ordonanțele noi n-au fost căutate pe Portalul Legislativ, care n-a răspuns');
-  // Și când portalul n-a răspuns: ordonanțele se găsesc și în știrile Guvernului.
+  if (!ougDetect.ok) fail('ordonanțele noi n-au fost căutate: n-au răspuns nici Consiliul Legislativ, nici Portalul Legislativ');
+  // Și atunci: ordonanțele se găsesc și în știrile Guvernului.
   if (ougNew && ougNew !== 'niciuna') note(`ordonanțe noi: ${ougNew}`);
   // Legea de aprobare a fiecărei ordonanțe cât e la Senat (straja-oug --senat): căutarea Senatului după proiectele de
   // aprobare înregistrate anul acesta (două cereri) și fișele celor care s-au mișcat, cel mult 10. Înainte de build, ca

@@ -32,6 +32,20 @@ export const CHANGELOG: ChangeDay[] = [
     items: [
       {
         kind: 'schimbat',
+        title: 'Legile care trimit în gol, pe înțelesul tuturor',
+        text: 'Pagina începe acum cu un exemplu: o amendă care a rămas în lege după ce regula ei a dispărut. Mai jos, cazurile sunt pe domenii, de la taxe la școală. Fiecare se deschide alături, cu un desen, textul legii și sursa.',
+        link: { href: '/trimiteri', label: 'Legi care trimit în gol' },
+        shot: { id: '2026-12-23-trimiteri', alt: 'Pagina „Legi care trimit în gol”: amenda din Legea nr. 56/2010 trimite la art. 5 alin. (1), o regulă dispărută în 2025' },
+      },
+      {
+        kind: 'corectat',
+        title: 'De când nu se mai aplică o lege abrogată',
+        text: 'La unele trimiteri rupte scriam ziua în care a apărut legea nouă, nu cea din care se aplică. Așa am spus greșit că un articol din Codul muncii a fost scris după abrogarea legii la care trimite; era scris cu cinci luni înainte. Am verificat toate datele în textul legilor și am corectat peste 70 de cazuri. Patru cazuri nesigure nu mai apar.',
+        link: { href: '/trimiteri/cazuri', label: 'Toate cazurile' },
+        shot: { id: '2026-12-23-date-trimiteri', alt: 'Cazul din Codul muncii, art. 118¹: trimite la Legea nr. 277/2010, abrogată la 1 ianuarie 2024' },
+      },
+      {
+        kind: 'schimbat',
         title: 'Proiectele noi și alertele vin în jurul prânzului',
         text: 'Până acum site-ul se actualiza o singură dată, după-amiaza. Acum proiectele noi, cu analiza și cu „Ce e bine și ce strică”, apar în jurul prânzului, iar e-mailul cu noutăți pleacă atunci. Presa, pozițiile organizațiilor și comparațiile dintre forme vin după-amiaza, la a doua actualizare.',
         link: { href: '/abonare', label: 'Primește noutățile pe e-mail' },

@@ -503,6 +503,8 @@ for (const item of audit.items) {
   if (item.corpus_group !== 'confirmed_in_force') continue;
   if (item.bucket === 'internal_missing_unit:broken') continue;
   if (item.verdict !== 'TP' || !item.strict_live) continue;
+  // `de_lamurit`: poate nu e greșeală (motivul e scris lângă verdict). Nu apare pe pagină până nu se lămurește.
+  if (item.de_lamurit) continue;
   const f = lookupFinding(item);
   if (!f) continue;
   const nk = findingKeyOf(f);

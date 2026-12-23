@@ -150,3 +150,12 @@ test('date reale: „scrisă după abrogare” și „rămas în urmă” se pot
   const f1 = v.broken.find((r) => r.ss === 'cod-muncii-2003' && r.su === 'art-118^1');
   assert.deepEqual([f1.bo, f1.ab], ['2024-01-01', undefined]);
 });
+
+test('cazurile de lămurit din audit nu apar pe pagină', () => {
+  const root = new URL('../../', import.meta.url);
+  const read = (f) => JSON.parse(fs.readFileSync(new URL(f, root), 'utf8'));
+  const held = read('scripts/trimiteri/audits/audit-results.json').items.filter((it) => it.de_lamurit);
+  const shown = new Set(read('data/trimiteri.json').verified_rows.broken.map((r) => r.id));
+  assert.ok(held.every((it) => it.finding_id && it.de_lamurit.length > 20), 'fiecare are motivul scris');
+  assert.deepEqual(held.filter((it) => shown.has(it.finding_id)).map((it) => it.finding_id), []);
+});

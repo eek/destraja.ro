@@ -80,7 +80,7 @@ const fix = (s) => s.replace(/ş/g, 'ș').replace(/ţ/g, 'ț').replace(/Ş/g, '�
 const PAGE_HEAD = /^(?:\d{1,3}\s*\|?\s*)?MONITORUL OFICIAL AL ROMÂNIEI,\s*PARTEA I\s*,\s*Nr\.\s*\d+(?:\s*bis)?\/\d+\.[IVX]+\.\d{4}(?:\s*\|?\s*\d{1,3})?$/gim;
 // Un rând nou începe aici și când cel dinainte nu s-a terminat cu punct.
 const PREAMBLE = /^(?:având în vedere|ținând (?:cont|seama)|luând în considerare|întrucât|în considerarea|în temeiul|pentru a |văzând)/i;
-const STARTS = /^(?:[„"]?(?:Art\.|Articolul|CAPITOLUL|Capitolul|SECȚIUNEA|Secțiunea|TITLUL|Titlul|ANEX[AE])\b|[„"]?\(\d+(?:\^\d+)?\)|[„"]?\d+(?:\^\d+)?\.\s|[„"]?[a-z]{1,2}(?:\^\d+)?\)|[–—-]\s|\||București, \d|Nr\. \d+\.$|PRIM-MINISTRU|Contrasemnează)/;
+const STARTS = /^(?:[„"]?(?:Art\.\s|(?:Articolul|CAPITOLUL|Capitolul|SECȚIUNEA|Secțiunea|TITLUL|Titlul)\s|ANEX[AE](?:\s|$))|[„"]?\(\d+(?:\^\d+)?\)|[„"]?\d+(?:\^\d+)?\.\s|[„"]?[a-z]{1,2}(?:\^\d+)?\)|[–—-]\s|\||București, \d|Nr\. \d+\.$|PRIM-MINISTRU|Contrasemnează)/;
 // Rândurile de semnături și titlul unei anexe nu se lipesc de ce urmează.
 const ALONE = /^(?:PRIM-MINISTRU|Contrasemnează:?|ANEX[AE](?: [Nn]r\. ?\d+)?)$/;
 

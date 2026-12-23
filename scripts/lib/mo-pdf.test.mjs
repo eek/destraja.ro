@@ -30,6 +30,8 @@ Art. 1. — Se acordă un ajutor pensionarilor
 cu venituri mici.
 MONITORUL OFICIAL AL ROMÂNIEI, PARTEA I, Nr. 1040/19.XII.2026
 3
+CAPITOLUL II
+Dispoziții finale
 Art. 2. — Ajutorul se plătește în anul 2027.
 PRIM-MINISTRU
 X Y
@@ -53,7 +55,7 @@ test('ordonanța se ia întreagă, cu anexa ei, fără capetele de pagină și f
   assert.equal(oug.date, '2026-12-18');
   assert.equal(oug.title, 'privind unele măsuri în domeniul pensiilor');
   assert.match(oug.text, /^Având în vedere că bugetul se aprobă,\nținând seama de termene,\n/);
-  assert.match(oug.text, /Art\. 1\. — Se acordă un ajutor pensionarilor cu venituri mici\.\nArt\. 2\./);
+  assert.match(oug.text, /Art\. 1\. — Se acordă un ajutor pensionarilor cu venituri mici\.\nCAPITOLUL II Dispoziții finale\nArt\. 2\. — Ajutorul/);
   assert.match(oug.text, /ANEXA Nr\. 1\nLista județelor$/);
   assert.doesNotMatch(oug.text, /MONITORUL OFICIAL|altceva/);
   assert.match(ougText(oug, { number: 1040, date: '2026-12-19' }), /^ORDONANȚĂ DE URGENȚĂ nr\. 59 din 18 decembrie 2026 privind .*\nPublicat în\nMONITORUL OFICIAL nr\. 1040 din 19 decembrie 2026\n/);

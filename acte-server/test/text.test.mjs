@@ -27,7 +27,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -80,6 +80,13 @@ function world(ctx) {
     act(id, number, 2005, 'pentru aprobarea regulamentului (act de test)', '2005-01-28');
     text(id, 0, [art(1, 'Se aprobă regulamentul.'), art(2, 'Ordonanța intră în vigoare în 30 de zile.'), annex('Regulamentul. '.repeat(400))]);
     form(id, '2014-09-01', [art(1, 'Se aprobă regulamentul, cu modificări.'), art(2, 'Ordonanța intră în vigoare în 30 de zile.'), ...(anexa ? [annex(anexa)] : [])]);
+  }
+
+  // Legea nr. 213/1998: din toată legea a rămas art. 6. La cealaltă n-a mai rămas nimic.
+  for (const [id, number, sixth] of [[ID.golita, 917, 'Fac parte din domeniul public și bunurile dobândite de stat.'], [ID.goala, 918, '(1) Abrogat. ...']]) {
+    act(id, number, 1998, 'privind bunurile (act de test)', '1998-11-24');
+    text(id, 0, Array.from({ length: 6 }, (_, i) => art(i + 1, 'Text din 1998.')));
+    form(id, '2019-07-05', [...['Abrogat.', '(1) Abrogat.', 'Abrogat', '... a) Abrogată. ...', 'Abrogat.'].map((l, i) => art(i + 1, l)), art(6, sixth)]);
   }
 
   // Constituția: fără forme consolidate, cu textul din 1991 și cel republicat în 2003.
@@ -147,6 +154,12 @@ test('forma consolidată fără regulament nu ține loc de text pe pagină, dar 
   assert.match(plain(page(ID.regulament)), /are o formă consolidată din 1 septembrie 2014, dar copia noastră nu are textul ei întreg/);
   assert.equal(kind(ID.anexaAbrogata), 'consolidated', 'anexa scrisă ca abrogată nu lipsește');
   assert.equal(kind(ID.doarInceput, { articles: true }), 'published', 'forma cu doar preambulul n-are articole de luat');
+});
+
+test('un act din care au rămas unul-două articole spune care', () => {
+  assert.match(plain(page(ID.golita)), /Aproape toate articolele au fost abrogate\. A rămas doar articolul 6\./);
+  assert.match(plain(page(ID.goala)), /Toate articolele au fost abrogate\./);
+  assert.ok(!plain(page(ID.forma)).includes('articolele au fost abrogate'));
 });
 
 test('textul de azi, același pe pagină și în API: republicarea mai nouă decât forma, forma fără text, era cea mai nouă', () => {

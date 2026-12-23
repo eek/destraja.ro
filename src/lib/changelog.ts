@@ -47,9 +47,16 @@ export const CHANGELOG: ChangeDay[] = [
       {
         kind: 'corectat',
         title: 'Proiecte care păreau încheiate, dar merg mai departe',
-        text: '26 de proiecte de la Camera Deputaților apăreau „Încheiat”, deși au trecut la Senat sau s-au întors la Cameră cu alt număr. Pl-x 721/2026, de exemplu, e acum la Senat ca B668/2026. Pagina spune asta și, când îl știm, te duce la numărul nou.',
+        text: '26 de proiecte de la Camera Deputaților apăreau „Încheiat”, deși au trecut la Senat sau s-au întors la Cameră cu alt număr. Pl-x 721/2026, de exemplu, e acum la Senat ca B668/2026. Pagina spune asta și, când îl știm, te duce la numărul nou. Am refăcut și 12 analize care spuneau că procedura a încetat.',
         link: { href: '/camera/plx-721-2026', label: 'Pl-x 721/2026, acum la Senat' },
         shot: { id: '2026-12-23-la-senat', alt: 'Pagina Pl-x 721/2026: „Trecut la Senat”, cu legătura spre B668/2026' },
+      },
+      {
+        kind: 'nou',
+        title: 'Șase ordonanțe din 18 decembrie, cu text și analiză',
+        text: 'OUG nr. 54–59/2026 au acum textul întreg și analiza. Între ele sunt ordonanța de final de an, care îngheață salariile bugetarilor în 2027 și suspendă angajările la stat, și cea despre pensii. Lipseau pentru că portalul legislativ al Ministerului Justiției nu mai răspunde programelor. Textul vine acum din Monitorul Oficial, prin Consiliul Legislativ.',
+        link: { href: '/ordonante/oug-54-2026', label: 'OUG nr. 54/2026, ordonanța de final de an' },
+        shot: { id: '2026-12-23-ordonante', alt: 'Pagina OUG nr. 54/2026: ce face ordonanța de final de an și analiza ei' },
       },
       {
         kind: 'schimbat',

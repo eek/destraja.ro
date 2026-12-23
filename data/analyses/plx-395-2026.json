@@ -2,7 +2,7 @@
   "billId": "Pl-x 395/2026",
   "slug": "plx-395-2026",
   "version": "initiator",
-  "updatedAt": "2026-11-24T15:09:55.797Z",
+  "updatedAt": "2026-12-23T17:21:30.524Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -12,6 +12,7 @@
     "memoSupplied": 12443,
     "marker": "SF-140B0BDC"
   },
+  "promptVersion": "22e2cc3b",
   "baseline": {
     "method": "baseline-v2",
     "file": "data/baseline/plx-395-2026.json",
@@ -33,132 +34,148 @@
   "consensus": {
     "riskScore": 2,
     "riskLevel": "green",
-    "plainTitle": "Poliția poate amenda vânzarea de lucrări de licență și fără cererea universității",
-    "summaryTlDr": "Este o corectură procedurală utilă și benignă: deblochează aplicarea unor amenzi care există deja, fără să creeze fapte sau sancțiuni noi. Procedura legislativă este însă încetată, deci propunerea nu mai produce efecte.",
-    "initiatorClaim": "Inițiatorii spun că poliția poate acționa acum doar la solicitarea motivată a unei universități, ceea ce întârzie sau împiedică sancționarea comerțului online cu lucrări de licență, disertații și teze. Ei vor ca oricine să poată sesiza poliția și ca poliția să se poată autosesiza.",
-    "realityCheck": "Articolul unic schimbă doar cine poate declanșa constatarea contravențiilor de la art. 259 alin. (5): în locul «solicitării motivate a instituției de învățământ superior», orice persoană fizică sau juridică și poliția din oficiu. Amenzile foarte mari, de 100.000–200.000 lei, rămân neschimbate. Vor deveni mai ușor aplicabile, inclusiv studenților cumpărători, deci crește expunerea reală la sancțiuni pe care legea le prevede deja. Mecanismul de blocare a site-urilor (alin. 7–13) va porni mai des, dar cu garanțiile existente.",
+    "plainTitle": "Oricine va putea sesiza poliția despre vânzarea sau cumpărarea de lucrări de licență",
+    "summaryTlDr": "Studenții care cumpără lucrări și cei care le vând riscă mai des amenzile de 100.000-200.000 de lei existente deja, pentru că poliția nu mai trebuie să aștepte cererea universității. Schimbarea e utilă și scurtă, dar nu cere ca sesizarea să fie motivată.",
+    "initiatorClaim": "Inițiatorii spun că lucrările de licență, disertație și doctorat se vând în continuare pe față pe internet, fiindcă poliția poate acționa doar la cererea motivată a unei universități. Vor ca orice persoană să poată face sesizarea, iar poliția să poată interveni și din oficiu.",
+    "realityCheck": "Cine vinde, oferă sau cumpără lucrări poate fi amendat și în urma sesizării unui coleg, a unui jurnalist sau a unui ONG, ori la inițiativa poliției. Faptele interzise și amenzile rămân aceleași. Regula se aplică și celor care organizează cursuri sau programe de studii neautorizate, cu amenzi de 50.000-100.000 de lei, efect despre care expunerea de motive nu vorbește explicit.",
     "affectedGroups": [
       "Sănătate & Educație",
       "Justiție & Drepturi Civile",
-      "IT & AI",
-      "IMM & Antreprenori"
+      "IMM & Antreprenori",
+      "IT & AI"
     ],
     "senatForm": {
-      "articleRef": "Art. 259 alin. (6) din Legea nr. 199/2023",
-      "proposalContent": "(6) Constatarea contravenției și aplicarea amenzilor prevăzute la alin. (5) se fac de ofițerii sau agenții de poliție din cadrul MAI, cu competențe în domeniu, din oficiu sau la sesizarea oricărei persoane fizice ori juridice. Când fapta privește o lucrare depusă la o instituție de învățământ superior, poliția informează instituția în cel mult 15 zile.",
-      "argumentation": "Formularea «din oficiu sau la sesizare» urmează regimul general al OG 2/2001 și nu lasă impresia că poliția depinde de o solicitare. Informarea universității permite verificarea disciplinară și, după caz, anularea diplomei obținute cu lucrarea cumpărată. Altfel, sancțiunea contravențională rămâne fără efect academic.",
-      "otherComments": "Propunerea este utilă și neutră bugetar. Recomand ca MAI să publice anual numărul de sesizări și de procese-verbale încheiate pe art. 259, pentru evaluarea eficienței. Amenzile de 100.000–200.000 lei pentru cumpărare, nemodificate aici, merită reanalizate sub aspectul proporționalității față de studenți."
+      "articleRef": "Articol unic - art. 259 alin. (6)",
+      "proposalContent": "(6) Constatarea contravențiilor și aplicarea amenzilor prevăzute la alin. (5) se fac de către ofițerii sau agenții de poliție din cadrul Ministerului Afacerilor Interne, care au competențe în domeniu, din oficiu sau la sesizarea oricărei persoane, care cuprinde descrierea faptei și elementele pe care se întemeiază.",
+      "argumentation": "Susțin deschiderea sesizării către orice persoană și intervenția din oficiu. Amenzile ajung însă la 200.000 de lei, iar proiectul elimină cerința motivării. O descriere minimă a faptei ajută poliția să verifice repede și descurajează sesizările vagi sau răuvoitoare, fără să îngreuneze semnalarea anunțurilor online.",
+      "otherComments": "Termenul „sesizare” e mai potrivit decât „solicitare”: persoana semnalează fapta, iar polițistul decide dacă există contravenție. Ar fi util ca expunerea de motive să precizeze că noua regulă se aplică și activităților de formare și programelor de studii neautorizate de la alin. (4)."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 69935,
+      "durationMs": 61282,
       "sourceEndMarker": "SF-140B0BDC",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Poliția poate amenda din oficiu vânzarea de lucrări universitare și programele de studii neautorizate",
-      "verdictShort": "O reparație legislativă utilă și proporțională, care elimină un blocaj absurd din legea în vigoare: în prezent, poliția nu poate amenda vânzătorii de lucrări de licență decât dacă o universitate îi trimite o cerere motivată. Proiectul nu introduce noi fapte sau amenzi, însă procedura legislativă figurează deja ca încetată.",
-      "initiatorClaim": "Inițiatorii susțin că piața online a lucrărilor de licență, disertație și doctorat prosperă deoarece art. 259 alin. (6) blochează intervenția poliției în lipsa unei solicitări motivate din partea unei universități. Ei propun să poată sesiza poliția orice persoană sau instituție, iar poliția să poată acționa și din oficiu.",
-      "realityCheck": "Textul face exact ce promite: modifică exclusiv art. 259 alin. (6) din Legea nr. 199/2023, înlocuind filtrul „la solicitarea motivată a instituției de învățământ superior” cu „la solicitarea oricărei persoane fizice sau juridice de drept public sau drept privat, precum și din oficiu”. Nu creează contravenții noi și nu majorează amenzile deja în vigoare (100.000–200.000 lei pentru traficul de lucrări și 50.000–100.000 lei pentru programe neautorizate ARACIS), dar face aplicabile în practică inclusiv mecanismele existente de blocare a site-urilor prin ANCOM din alin. (7)–(12), care până acum depindeau de inițiativa universităților.",
+      "plainTitle": "Poliția va putea amenda din oficiu vânzarea de lucrări de licență și disertații",
+      "verdictShort": "O reparație legislativă utilă și proporțională: poliția nu va mai fi obligată să aștepte cererea unei universități ca să amendeze vânzarea de lucrări academice sau programele universitare neautorizate. Proiectul nu introduce sancțiuni noi, ci deblochează aplicarea unor amenzi deja în vigoare.",
+      "initiatorClaim": "Inițiatorii susțin că traficul online cu lucrări de licență, disertație și doctorat continuă nestingherit deoarece legea actuală permite poliției să intervină doar la solicitarea motivată a unei universități. De aceea, propun ca oricine să poată sesiza poliția, iar polițiștii să se poată autosesiza din oficiu.",
+      "realityCheck": "Articolul unic face exact ce promite: elimină filtrul obligatoriu al universității din art. 259 alin. (6) al Legii nr. 199/2023 și aliniază constatarea contravențiilor la regula generală (sesizare de la oricine sau din oficiu). Deși motivarea vorbește doar despre comerțul cu lucrări, textul deblochează simultan și sancționarea programelor de studii neautorizate de ARACIS (alin. 4). Efectul practic este că atât vânzătorii și cumpărătorii de lucrări, cât și operatorii de site-uri devin efectiv expuși unor sancțiuni preexistente severe (amenzi de 100.000–200.000 lei și blocare online fără suspendare).",
+      "blindSpotsCaught": "Expunerea de motive vizează exclusiv vânzarea online de lucrări (alin. 2–3), dar modificarea alin. (6) produce două efecte colaterale importante: (1) deblochează sancționarea programelor de studii neautorizate de ARACIS (alin. 4) și (2) facilitează declanșarea procedurii deja existente de blocare a site-urilor și domeniilor «.ro» prin ANCOM/ICI (alin. 7–12), unde acțiunea în instanță nu suspendă blocarea. În plus, formula «la solicitarea oricărei persoane» (cu eliminarea lui «motivată») este improprie față de «la sesizarea» și cere vigilență din partea poliției pentru a filtra eventuale reclamații șicanatorii.",
+      "constitutionalityNote": "Proiectul respectă Constituția României: nu are caracter retroactiv (art. 15 alin. 2), nu creează sancțiuni noi (art. 23 alin. 12) și respectă regimul legii organice (art. 73 alin. 3 lit. n și art. 76 alin. 1). Sub aspectul clarității legii (art. 1 alin. 5), menținerea sintagmei generice «care au competențe în domeniu» fără indicarea structurilor MAI și folosirea expresiei «la solicitarea» în loc de «la sesizarea» reprezintă scăpări minore de tehnică legislativă, fără a atinge un prag de neconstituționalitate, cadrul procedural fiind completat de OG nr. 2/2001.",
+      "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "Sănătate & Educație",
-        "Justiție & Drepturi Civile",
-        "IT & AI"
+        "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Articolul unic (art. 259 alin. 6) aliniază regimul de constatare la regula generală a dreptului contravențional (OG nr. 2/2001): în forma în vigoare, poliția MAI nu putea interveni nici măcar la fapte flagrante online fără „solicitarea motivată a instituției de învățământ superior”.",
-        "Deși expunerea de motive vorbește doar despre vânzarea de lucrări (alin. 2–3), modificarea alin. (6) deblochează mecanic și sancționarea faptei de la alin. (4) — organizarea de programe de studii fără autorizare ARACIS (amendă 50.000–100.000 lei) — permițând acum inclusiv ARACIS, Ministerului Educației sau studenților să sesizeze poliția.",
-        "Nu există impact bugetar direct sau obligații birocratice noi pentru cetățeni ori IMM-uri; singura vulnerabilitate indirectă este că eliminarea filtrului universitar expune mai ușor la sesizări și conținutul educațional de graniță, pe fondul formulării largi deja în vigoare la alin. (2) („punerea la dispoziție, cu orice titlu”) și al blocărilor online nesuspendate la contestare din alin. (7)–(12)."
+        "Persoanele care vând, oferă (inclusiv gratuit) sau cumpără lucrări de licență, disertație, doctorat ori referate (art. 259 alin. 2–3) vor putea fi amendate de poliție cu 100.000–200.000 lei (sancțiune deja în vigoare) direct din oficiu sau la sesizarea oricărui cetățean, profesor, jurnalist ori ONG, fără cererea prealabilă a unei universități (art. 259 alin. 6).",
+        "Organizatorii de programe universitare fără autorizare ARACIS (art. 259 alin. 4, amendă 50.000–100.000 lei deja în vigoare) vor putea fi reclamați direct la poliție de ARACIS, Ministerul Educației, studenți sau orice terț, reparând blocajul actual în care era cerută solicitarea unei instituții de învățământ superior.",
+        "Proiectul nu creează contravenții, taxe sau cheltuieli bugetare noi și păstrează garanțiile generale din OG nr. 2/2001 privind constatarea și contestarea amenzilor, având doar mici imprecizii redacționale («la solicitarea» în loc de «la sesizarea» și formula generică «care au competențe în domeniu»)."
       ],
-      "blindSpotsCaught": "Trei detalii subtile: (1) expunerea de motive ignoră că art. 259 alin. (6) guvernează și contravenția din alin. (4) privind studiile neautorizate ARACIS, unde blocajul anterior era și mai paradoxal; (2) textul propus păstrează mecanic termenul «solicitarea» (în loc de «sesizarea», termenul propriu în dreptul contravențional) și elimină cerința motivării, ceea ce poate crea ambiguitate minoră privind obligativitatea acțiunii poliției; (3) activarea reală a alin. (6) deblochează implicit și mecanismul de eliminare/blocare a site-urilor prin ANCOM și ICI București din alin. (7)–(12), deja în vigoare, unde acțiunea în instanță nu suspendă blocarea — aspect ce impune atenție la garanțiile Regulamentului UE privind serviciile digitale (DSA).",
-      "constitutionalityNote": "Modificarea respectă exigențele de claritate și previzibilitate ale art. 1 alin. (5) din Constituție și nu afectează legalitatea sancțiunilor (art. 23 alin. 12 aplicat prin analogie materiei contravenționale), întrucât nu modifică faptele incriminate și nici cuantumul amenzilor. Competența de reglementare ca lege organică (art. 73 alin. 3 lit. n – organizarea generală a învățământului) și ordinea Camerelor (Camera Deputaților prima sesizată, Senatul decizional, conform art. 75 și art. 76 alin. 1) sunt corect indicate.",
-      "euLawNote": "Directiva (UE) 2018/958 privind testul de proporționalitate nu este incidentă, nefiind reglementat accesul la o profesie reglementată. Directiva (UE) 2015/1535 (TRIS) nu impune notificare pentru acest proiect, deoarece regulile privind blocarea serviciilor societății informaționale (art. 259 alin. 7–15) sunt deja în vigoare din Legea nr. 427/2023; totuși, odată facilitată declanșarea lor, ordinele MAI/ANCOM către furnizorii de găzduire vor trebui să respecte cerințele art. 9 din Regulamentul (UE) 2022/2065 (DSA) privind ordinele de a acționa împotriva conținutului ilegal.",
       "senatForm": {
-        "articleRef": "Art. unic (art. 259 alin. 6, Legea 199/2023)",
-        "proposalContent": "(6) Constatarea contravenției și aplicarea amenzilor contravenționale prevăzute la alin. (5) se fac de către ofițerii sau agenții de poliție din cadrul Ministerului Afacerilor Interne, care au competențe în domeniu, din oficiu sau ca urmare a sesizării oricărei persoane fizice ori juridice, de drept public sau privat.",
-        "argumentation": "În dreptul contravențional, persoanele formulează «sesizări», nu «solicitări». Clarificarea terminologică arată că poliția verifică temeinicia sesizării potrivit OG nr. 2/2001, evitând interpretarea unei obligații automate de sancționare, dar menținând scopul util al proiectului: reacția rapidă, inclusiv din oficiu, la traficul de lucrări.",
-        "otherComments": "Fișa Camerei indică procedura legislativă încetată; la o eventuală reluare, merită clarificată și limita față de resursele educaționale legitime din art. 259 alin. (2), având în vedere amenzile mari (100.000-200.000 lei) și blocările online nesuspendate din alin. (7)-(12) deja în vigoare."
+        "articleRef": "Articol unic (modificarea art. 259 alin. (6))",
+        "proposalContent": "(6) Constatarea contravențiilor și aplicarea sancțiunilor prevăzute la alin. (5) se fac de către ofițerii și agenții de poliție din cadrul Ministerului Afacerilor Interne cu atribuții în domeniu, la sesizarea oricărei persoane fizice sau juridice, de drept public ori privat, precum și din oficiu.",
+        "argumentation": "Susțin proiectul, dar propun înlocuirea «la solicitarea» cu «la sesizarea» și pluralul «contravențiilor» (alin. 5 include și programele neautorizate ARACIS). În dreptul contravențional, persoanele sesizează o faptă, nu solicită aplicarea amenzii; poliția trebuie să verifice temeinicia sesizării, evitând abuzurile.",
+        "otherComments": "Ar fi utilă precizarea structurilor competente din MAI (ex. investigarea criminalității economice/cibernetice) pentru claritatea legii (art. 1 alin. 5 Constituție) și corelarea practică cu procedura de blocare online din alin. (7)-(12), unde contestația nu suspendă executarea."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "durationMs": 39107,
+      "modelId": "claude-opus-5-6",
+      "durationMs": 23920,
       "sourceEndMarker": "SF-140B0BDC",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Poliția poate amenda vânzarea de lucrări de licență și fără cererea universității",
-      "verdictShort": "Este o corectură procedurală utilă și benignă: deblochează aplicarea unor amenzi care există deja, fără să creeze fapte sau sancțiuni noi. Procedura legislativă este însă încetată, deci propunerea nu mai produce efecte.",
-      "initiatorClaim": "Inițiatorii spun că poliția poate acționa acum doar la solicitarea motivată a unei universități, ceea ce întârzie sau împiedică sancționarea comerțului online cu lucrări de licență, disertații și teze. Ei vor ca oricine să poată sesiza poliția și ca poliția să se poată autosesiza.",
-      "realityCheck": "Articolul unic schimbă doar cine poate declanșa constatarea contravențiilor de la art. 259 alin. (5): în locul «solicitării motivate a instituției de învățământ superior», orice persoană fizică sau juridică și poliția din oficiu. Amenzile foarte mari, de 100.000–200.000 lei, rămân neschimbate. Vor deveni mai ușor aplicabile, inclusiv studenților cumpărători, deci crește expunerea reală la sancțiuni pe care legea le prevede deja. Mecanismul de blocare a site-urilor (alin. 7–13) va porni mai des, dar cu garanțiile existente.",
+      "plainTitle": "Oricine va putea sesiza poliția despre vânzarea sau cumpărarea de lucrări de licență",
+      "verdictShort": "Studenții care cumpără lucrări și cei care le vând riscă mai des amenzile de 100.000-200.000 de lei existente deja, pentru că poliția nu mai trebuie să aștepte cererea universității. Schimbarea e utilă și scurtă, dar nu cere ca sesizarea să fie motivată.",
+      "initiatorClaim": "Inițiatorii spun că lucrările de licență, disertație și doctorat se vând în continuare pe față pe internet, fiindcă poliția poate acționa doar la cererea motivată a unei universități. Vor ca orice persoană să poată face sesizarea, iar poliția să poată interveni și din oficiu.",
+      "realityCheck": "Cine vinde, oferă sau cumpără lucrări poate fi amendat și în urma sesizării unui coleg, a unui jurnalist sau a unui ONG, ori la inițiativa poliției. Faptele interzise și amenzile rămân aceleași. Regula se aplică și celor care organizează cursuri sau programe de studii neautorizate, cu amenzi de 50.000-100.000 de lei, efect despre care expunerea de motive nu vorbește explicit.",
+      "blindSpotsCaught": "Expunerea de motive vorbește aproape numai despre comerțul cu lucrări, dar noul alin. (6) acoperă și programele de studii neautorizate de la alin. (4). În plus, textul folosește „la solicitarea” oricărei persoane, deși termenul potrivit ar fi „sesizarea”: un cetățean semnalează o faptă, nu cere aplicarea unei amenzi. Inițiatorii exclud un impact bugetar, însă mai multe sesizări pot însemna mai multă muncă pentru poliție.",
+      "constitutionalityNote": "Nu se vede un conflict serios cu Constituția. Faptele și amenzile sunt deja stabilite de lege, iar procesul-verbal poate fi contestat în continuare în instanță, potrivit OG nr. 2/2001, ceea ce păstrează accesul la justiție (art. 21). Proiectul nu creează contravenții noi și nu prevede aplicarea la fapte care nu erau interzise când au fost comise, deci nu ridică o problemă evidentă de retroactivitate (art. 15 alin. (2)). Pentru claritate (art. 1 alin. (5)), ar ajuta termenul „sesizare” și un conținut minim al acesteia.",
+      "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "Sănătate & Educație",
-        "IT & AI",
-        "IMM & Antreprenori",
-        "Justiție & Drepturi Civile"
+        "Justiție & Drepturi Civile",
+        "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Art. unic modifică exclusiv art. 259 alin. (6) din Legea 199/2023. Condiția «solicitării motivate a instituției de învățământ superior» este înlocuită cu sesizarea oricărei persoane și autosesizarea poliției.",
-        "Modificarea acoperă și fapta de la alin. (4), adică activități de formare fără autorizare ARACIS. În forma actuală era ilogic ca sesizarea să depindă de o universitate, fiindcă organizatorul neautorizat nu este o instituție de învățământ superior. Proiectul corectează și această incoerență.",
-        "Nu se creează contravenții noi și nu se modifică cuantumul amenzilor. Pretenția de impact bugetar zero este plauzibilă, dar volumul de muncă al poliției poate crește fără resurse dedicate.",
-        "Crește indirect frecvența aplicării alin. (7)–(8), adică întreruperea transmiterii conținutului și blocarea domeniilor .ro prin ANCOM. Căile de atac din alin. (11)–(13) rămân însă intacte.",
-        "Universitatea nu mai este parte obligatorie în procedură. Textul nu prevede nicio informare a instituției vizate, așa că diplomele obținute cu lucrări cumpărate pot rămâne neverificate disciplinar."
+        "Studenții care cumpără lucrări și cei care le vând sau le oferă pot fi amendați cu 100.000-200.000 de lei și fără cererea universității. Amenda există deja la art. 259 alin. (5) lit. a); se schimbă cine poate declanșa controlul.",
+        "Acum, art. 259 alin. (6) cere „solicitarea motivată a instituției de învățământ superior”. După proiect, ajunge solicitarea oricărei persoane fizice sau juridice, iar poliția poate acționa și din oficiu.",
+        "Schimbarea îi privește și pe organizatorii de activități de formare sau programe de studii neautorizate, pentru că alin. (6) trimite la toate contravențiile din alin. (5). Pentru ei, amenda rămâne de 50.000-100.000 de lei.",
+        "Dispare cerința ca solicitarea să fie motivată, fără o condiție minimă în loc, cum ar fi descrierea faptei sau linkul anunțului. Pot apărea sesizări vagi ori răuvoitoare, dar amenda tot nu se poate aplica fără constatarea faptei de către polițist.",
+        "Oprirea conținutului online poate începe mai repede, deoarece măsura de la alin. (7) depinde de constatarea contravenției. Procedura de blocare prin ANCOM, de la alin. (8)-(13), rămâne neschimbată."
       ],
-      "blindSpotsCaught": "Formularea «la solicitarea oricărei persoane... precum și din oficiu» lasă poliției aprecierea oportunității. Solicitarea nu obligă la constatare, iar textul nu fixează un termen de soluționare. Termenul general de prescripție de 6 luni pentru aplicarea sancțiunii (OG 2/2001) rămâne aplicabil, iar conținutul online volatil o face presantă. Lipsește și o legătură cu instituția de învățământ: sancțiunea contravențională nu atrage automat consecințe academice, cum ar fi anularea diplomei. Amenzile minime de 100.000 lei pentru cumpărători, adesea studenți, nu sunt atinse aici, dar vor fi aplicate mai des, iar proporționalitatea lor rămâne discutabilă.",
-      "constitutionalityNote": "Problemele constituționale sunt minime. Textul este clar și previzibil (art. 1 alin. 5) și desemnează precis organul constatator și modul de sesizare. Sunt menținute garanțiile procedurale din OG 2/2001: plângerea contravențională și controlul judiciar (art. 21, art. 52). Materia ține de legea învățământului, deci de lege organică (art. 73 alin. 3 lit. n), iar formula finală invocă art. 76 alin. (1), ceea ce este corect. Senatul este cameră decizională potrivit art. 75. Proporționalitatea amenzilor (art. 53) poate fi criticată, dar privește norma existentă, nu proiectul.",
-      "euLawNote": "Directiva (UE) 2018/958 nu se aplică, pentru că proiectul nu reglementează accesul la o profesie sau exercitarea ei. Nu este nici regulă tehnică privind serviciile societății informaționale în sensul Directivei (UE) 2015/1535, deci nu necesită notificare TRIS. Modifică doar sesizarea organului constatator, fără obligații noi pentru furnizorii de servicii. Mecanismul existent de eliminare și blocare a conținutului trebuie aplicat în continuare conform Regulamentului (UE) 2022/2065 (DSA), art. 9, privind ordinele de acționare împotriva conținutului ilegal. Proiectul nu afectează această compatibilitate.",
       "senatForm": {
-        "articleRef": "Art. 259 alin. (6) din Legea nr. 199/2023",
-        "proposalContent": "(6) Constatarea contravenției și aplicarea amenzilor prevăzute la alin. (5) se fac de ofițerii sau agenții de poliție din cadrul MAI, cu competențe în domeniu, din oficiu sau la sesizarea oricărei persoane fizice ori juridice. Când fapta privește o lucrare depusă la o instituție de învățământ superior, poliția informează instituția în cel mult 15 zile.",
-        "argumentation": "Formularea «din oficiu sau la sesizare» urmează regimul general al OG 2/2001 și nu lasă impresia că poliția depinde de o solicitare. Informarea universității permite verificarea disciplinară și, după caz, anularea diplomei obținute cu lucrarea cumpărată. Altfel, sancțiunea contravențională rămâne fără efect academic.",
-        "otherComments": "Propunerea este utilă și neutră bugetar. Recomand ca MAI să publice anual numărul de sesizări și de procese-verbale încheiate pe art. 259, pentru evaluarea eficienței. Amenzile de 100.000–200.000 lei pentru cumpărare, nemodificate aici, merită reanalizate sub aspectul proporționalității față de studenți."
+        "articleRef": "Articol unic - art. 259 alin. (6)",
+        "proposalContent": "(6) Constatarea contravențiilor și aplicarea amenzilor prevăzute la alin. (5) se fac de către ofițerii sau agenții de poliție din cadrul Ministerului Afacerilor Interne, care au competențe în domeniu, din oficiu sau la sesizarea oricărei persoane, care cuprinde descrierea faptei și elementele pe care se întemeiază.",
+        "argumentation": "Susțin deschiderea sesizării către orice persoană și intervenția din oficiu. Amenzile ajung însă la 200.000 de lei, iar proiectul elimină cerința motivării. O descriere minimă a faptei ajută poliția să verifice repede și descurajează sesizările vagi sau răuvoitoare, fără să îngreuneze semnalarea anunțurilor online.",
+        "otherComments": "Termenul „sesizare” e mai potrivit decât „solicitare”: persoana semnalează fapta, iar polițistul decide dacă există contravenție. Ar fi util ca expunerea de motive să precizeze că noua regulă se aplică și activităților de formare și programelor de studii neautorizate de la alin. (4)."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "durationMs": 61440,
+      "modelId": "gpt-6.1-sol",
+      "durationMs": 63007,
       "sourceEndMarker": "SF-140B0BDC",
       "riskScore": 2,
       "riskLevel": "green",
-      "plainTitle": "Oricine ar putea sesiza poliția despre comerțul cu lucrări universitare",
-      "verdictShort": "Modificarea este utilă și are un risc redus: ar permite poliției să intervină fără solicitarea unei universități. Procedura legislativă fiind încetată, această propunere nu produce efecte juridice.",
-      "initiatorClaim": "Inițiatorii urmăresc combaterea vânzării și cumpărării lucrărilor universitare prin sesizări accesibile oricărei persoane și intervenția poliției din oficiu. Ei susțin că dependența de solicitarea motivată a universității întârzie sancționarea, mai ales în mediul online.",
-      "realityCheck": "Articolul unic înlocuiește condiția solicitării motivate a universității cu sesizarea oricărei persoane fizice sau juridice și intervenția din oficiu, păstrând aceiași agenți constatatori și aceleași amenzi. Efectul acoperă toate contravențiile de la art. 259 alin. (5), inclusiv activitățile educaționale neautorizate de la alin. (4), nu doar comerțul cu lucrări. Blocarea conținutului și a domeniilor este deja reglementată: proiectul ar facilita declanșarea procedurii, fără să elimine condițiile și căile de atac existente.",
+      "plainTitle": "Poliția poate interveni din oficiu împotriva vânzării lucrărilor universitare",
+      "verdictShort": "Cei care comercializează sau cumpără lucrări pentru evaluări vor putea fi sancționați fără ca o universitate să solicite intervenția poliției. Modificarea este utilă și cu risc redus: deschide sesizarea, păstrând contravențiile, amenzile și căile de contestare existente.",
+      "initiatorClaim": "Inițiatorii vor să elimine dependența poliției de solicitarea motivată a unei universități și să permită intervenția rapidă împotriva comercializării lucrărilor, inclusiv online.",
+      "realityCheck": "Astăzi, constatarea și amendarea sunt condiționate de solicitarea motivată a instituției de învățământ superior; proiectul permite sesizarea de către orice persoană fizică sau juridică și intervenția din oficiu, fără ca sesizarea să dovedească automat contravenția. Schimbarea privește și organizatorii activităților educaționale neautorizate de la alin. (4), care riscă amenzile deja existente de 50.000–100.000 lei. Blocarea conținuturilor și domeniilor rămâne mecanismul existent pentru faptele de la alin. (2), cu etapele și condițiile sale, fără a deveni o consecință automată a unei reclamații.",
+      "blindSpotsCaught": "Eliminarea cuvântului «motivată» privește solicitarea inițială către poliție, nu motivarea procesului-verbal sau a solicitărilor MAI către ANCOM, cerută în continuare de alin. (8)–(10). Proiectul nu conferă puteri noi de supraveghere și nu extinde blocarea site-urilor asupra tuturor contravențiilor din articol.",
+      "constitutionalityNote": "Extinderea sesizării nu indică, în sine, o încălcare a Constituției. Pentru art. 1 alin. (5), formularea «la sesizarea» ar descrie mai precis declanșarea verificărilor decât «la solicitarea»; contravențiile și limitele amenzilor rămân definite, fără o problemă nouă evidentă prin raportare la art. 23 alin. (12). Accesul la instanță și garanțiile generale ale procedurii contravenționale nu sunt înlăturate. Nu există o dispoziție retroactivă expresă; aplicarea imediată a unei reguli procedurale trebuie distinsă de introducerea retroactivă a răspunderii, interzisă de art. 15 alin. (2). Caracterul organic și ordinea Camerelor trebuie determinate după obiectul intervenției, potrivit art. 73, 75 și 76, nu doar după formula finală a proiectului.",
+      "euLawNote": "Modificarea modalității de sesizare nu reglementează accesul la o profesie și nu introduce, prin ea însăși, o regulă tehnică pentru servicii digitale: nu rezultă obligații de evaluare potrivit Directivei (UE) 2018/958 sau de notificare TRIS potrivit Directivei (UE) 2015/1535. Pentru ordinele împotriva conținutului ilegal adresate intermediarilor rămân relevante cerințele art. 9 din Regulamentul (UE) 2022/2065 privind temeiul legal, identificarea conținutului și informarea asupra căilor de atac; proiectul nu modifică acest mecanism.",
       "affectedGroups": [
         "Sănătate & Educație",
         "Justiție & Drepturi Civile",
         "IMM & Antreprenori",
-        "IT & AI",
-        "Toți cetățenii"
+        "IT & AI"
       ],
       "keyFindings": [
-        "Articolul unic modifică exclusiv art. 259 alin. (6). Nu introduce contravenții, taxe, amenzi suplimentare, abrogări sau dispoziții tranzitorii.",
-        "În textul în vigoare furnizat, constatarea și amendarea depind de solicitarea motivată a instituției de învățământ superior. Propunerea elimină această condiție și permite expres intervenția din oficiu.",
-        "Trimiterea la întregul alin. (5) extinde noua modalitate de sesizare și asupra activităților de formare ori programelor de studii neautorizate prevăzute la alin. (4), aspect insuficient explicat în expunerea de motive.",
-        "Amenzile de 100.000–200.000 lei pentru faptele de la alin. (2) și (3), respectiv de 50.000–100.000 lei pentru cele de la alin. (4), există deja. Proiectul ar crește posibilitatea aplicării lor, fără să modifice cuantumurile.",
-        "O sesizare nu dovedește contravenția și nu obligă la amendare. Eliminarea cuvântului «motivată» din condiția sesizării nu elimină obligațiile legale privind probele, procesul-verbal și controlul judecătoresc.",
-        "Art. 259 alin. (7)–(13) rămâne aplicabil: blocarea presupune mecanismul legal existent, iar decizia ANCOM nu se suspendă automat prin contestare. Acest regim este preexistent, nu introdus prin proiect.",
-        "Nu apar obligații administrative generale noi pentru cetățeni sau IMM-uri. Numărul verificărilor poliției ar putea crește; afirmația inițiatorilor că impactul bugetar este nul nu este demonstrată printr-o estimare a volumului de activitate."
+        "Articolul unic permite poliției să aplice amenzile existente de 100.000–200.000 lei pentru oferta, vânzarea, punerea la dispoziție sau cumpărarea lucrărilor în scopurile interzise, fără solicitarea unei universități. Proiectul nu creează aceste amenzi și nu elimină obligația de a dovedi fapta și scopul prevăzut de lege.",
+        "Trimiterea la întregul alin. (5) extinde noua modalitate de sesizare și asupra activităților educaționale neautorizate de la alin. (4). Acest efect depășește tema comercializării lucrărilor, dominantă în expunerea de motive.",
+        "Art. 259 alin. (7)–(13) rămâne nemodificat: întreruperea conținutului presupune constatarea contravenției, iar intervenția ANCOM presupune și neexecutarea sancțiunii complementare. Contestarea nu suspendă automat decizia ANCOM, regulă deja existentă, cu efecte potențial importante pentru operatorii și utilizatorii afectați.",
+        "Nu apar taxe, autorizații, obligații noi de raportare sau avantaje exclusive pentru anumite firme. Concurența legală poate beneficia de combaterea activităților interzise; numărul verificărilor poliției poate crește, astfel încât absența unor cheltuieli noi expres prevăzute nu înseamnă absența oricărui cost administrativ."
       ],
-      "blindSpotsCaught": "Extinderea privește și învățământul neautorizat, deoarece alin. (6) trimite la toate faptele sancționate prin alin. (5). În schimb, mecanismul blocării online rămâne limitat la fapta de la alin. (2) și păstrează etapele existente, inclusiv neexecutarea sancțiunii complementare înaintea solicitării către ANCOM. Formula finală despre adoptarea legii este parte a proiectului și nu dovedește adoptarea sa.",
-      "constitutionalityNote": "Din textul furnizat nu rezultă un viciu constituțional evident. Modificarea este suficient de inteligibilă pentru art. 1 alin. (5), deși termenul «sesizare» ar fi mai precis decât «solicitare». Nu schimbă faptele sau pedepsele contravenționale și nu introduce o problemă nouă de legalitate a sancțiunii în raport cu art. 23 alin. (12). Drepturile la apărare și acces la justiție, protejate de art. 24 și art. 21, rămân aplicabile. Autonomia universitară nu implică un drept exclusiv al universităților de a declanșa aplicarea legii contravenționale.",
-      "euLawNote": "Directiva (UE) 2018/958 privește testarea proporționalității restricțiilor privind accesul la profesii reglementate sau exercitarea lor; această modificare a sesizării poliției nu introduce asemenea restricții. Pentru Directiva (UE) 2015/1535, simpla legătură cu mediul online nu atrage automat notificarea TRIS: textul nu introduce cerințe specifice noi pentru servicii ale societății informaționale. Pe baza modificării furnizate, nu se identifică un temei evident pentru notificare. Nu sunt create monopoluri, avantaje selective sau bariere noi pentru prestatorii legali; eventuala analiză distinctă a blocării online privește în principal normele existente.",
       "senatForm": {
         "articleRef": "Articol unic – art. 259 alin. (6)",
-        "proposalContent": "(6) Constatarea contravenției și aplicarea amenzilor contravenționale prevăzute la alin. (5) se fac de către ofițerii sau agenții de poliție din cadrul Ministerului Afacerilor Interne, care au competențe în domeniu, din oficiu sau în urma sesizării oricărei persoane fizice ori juridice, de drept public sau privat.",
-        "argumentation": "Termenul «sesizare» descrie mai precis informarea organului constatator și evită impresia că solicitantul poate impune amendarea. Soluția păstrează intervenția din oficiu și accesul oricărei persoane, fără să modifice obligația poliției de a verifica și dovedi fapta potrivit legii.",
-        "otherComments": "Procedura legislativă este încetată, iar comisia de raport nu este stabilită; formularea este o sugestie pentru o eventuală reluare legislativă. Analiza se bazează pe documentele furnizate; verificarea externă nu a fost disponibilă."
+        "proposalContent": "(6) Constatarea contravențiilor și aplicarea amenzilor prevăzute la alin. (5) se fac de către ofițerii sau agenții de poliție din cadrul Ministerului Afacerilor Interne, care au competențe în domeniu, la sesizarea oricărei persoane fizice ori juridice, de drept public sau privat, sau din oficiu.",
+        "argumentation": "Termenul «sesizare» descrie precis declanșarea verificărilor și evită impresia că solicitantul poate impune aplicarea unei amenzi. Se păstrează accesul oricărei persoane la sesizare și intervenția din oficiu, competența legală și obligația poliției de a stabili existența contravenției.",
+        "otherComments": "Raportul comisiei ar trebui să explice expres că modificarea acoperă și activitățile educaționale neautorizate de la alin. (4), nu doar comercializarea lucrărilor. Mecanismul blocării conținuturilor și garanțiile sale rămân cele existente."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
   "history": [
+    {
+      "riskScore": 2,
+      "riskLevel": "green",
+      "analyzedAt": "2026-11-24T15:09:55.797Z",
+      "method": "whole-text-v1",
+      "textChars": 991,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-23T17:21:30.524Z",
+      "reasons": [
+        "model"
+      ]
+    },
     {
       "riskScore": 2,
       "riskLevel": "green",

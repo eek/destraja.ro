@@ -145,7 +145,7 @@ export default function PrivacyPage() {
         <Ticks items={NOT_SENT} icon={X} tone="text-muted" />
         <p className={p}>
           Până pe 22 decembrie 2026, dacă acceptaseși statisticile, Google primea și textul căutat pe site, pentru că el face parte din adresa
-          paginii de rezultate. A fost greșeala noastră și am reparat-o.
+          paginii de rezultate. A fost greșeala noastră și am reparat-o. Am cerut Google să șteargă și ce strânsese până atunci.
         </p>
 
         <h3 className={h3}>Cookie-urile Google Analytics</h3>

@@ -1,0 +1,173 @@
+{
+  "slug": "plx-485-2025",
+  "billId": "PL-x 485/2025",
+  "updatedAt": "2026-12-23T15:14:17.129Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L334FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Poliția anticorupție din MAI va putea ancheta orice infracțiune, la cererea procurorului",
+      "summaryTlDr": "Angajații MAI pot fi testați și filmați pe ascuns și pot fi sancționați disciplinar chiar dacă fapta nu e infracțiune, iar oricine poate apărea pe camerele publice la care DGA primește acces direct. Extinderea anchetelor DGA are un motiv real, dar garanțiile scrise în lege sunt prea puține pentru puterile acordate.",
+      "scores": {
+        "agy": 8,
+        "claude": 5,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/400/80/5/se619.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Legea DGA: poliția anticorupție a MAI primește o lege proprie și puteri mai largi",
+      "summaryTlDr": "Proiectul pune într-o lege proprie, de nivel legal, o instituție reglementată azi prin bucăți de ordonanțe, ceea ce e util. În schimb, extinde competența DGA la orice infracțiune delegată de procuror. Adaugă și puteri de supraveghere, cum sunt accesul liber la camerele publice și înregistrările din testele de integritate, fără control judiciar. Unele condiții sunt lăsate pe seama ordinelor și instrucțiunilor ministrului.",
+      "scores": {
+        "agy": 7,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul nu a schimbat nimic de fond: legea Direcției Generale Anticorupție a trecut tacit, în forma inițială",
+      "summary": "Proiectul se consideră adoptat de Senat în forma inițială. Diferă doar numerotarea, câteva litere și formulele de adoptare. Puterile date Direcției Generale Anticorupție și riscurile pentru cetățeni au rămas aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Polițiștii DGA pot cerceta orice infracțiune, nu doar corupția, dacă dispune procurorul",
+            "major": true,
+            "article": "art. 7 alin. (1)"
+          },
+          {
+            "text": "Acces direct la camerele publice, pe suspiciuni neverificate de procuror sau judecător",
+            "major": true,
+            "article": "art. 28 alin. (2)"
+          },
+          {
+            "text": "Și simplii martori pot fi identificați prin camerele de supraveghere",
+            "major": true,
+            "article": "art. 28 alin. (2) pct. 2"
+          },
+          {
+            "text": "Condițiile de obținere a informațiilor sunt stabilite prin instrucțiuni ale ministrului, nu prin lege",
+            "major": true,
+            "article": "art. 7 alin. (2)"
+          },
+          {
+            "text": "Angajații MAI sunt testați pe ascuns, acordul fiind presupus prin angajare",
+            "major": true,
+            "article": "art. 12 alin. (1), art. 18, art. 19"
+          },
+          {
+            "text": "Testele sunt aprobate doar de conducerea DGA, fără verificare independentă",
+            "major": true,
+            "article": "art. 18 alin. (2)"
+          },
+          {
+            "text": "Măsuri disciplinare după test, chiar dacă fapta nu este infracțiune",
+            "major": true,
+            "article": "art. 22 alin. (1)"
+          },
+          {
+            "text": "Nu este prevăzută o cale proprie de contestare a testului",
+            "major": true,
+            "article": "art. 20-22"
+          },
+          {
+            "text": "Armele de foc sunt permise fără condiții distincte față de celelalte mijloace",
+            "major": true,
+            "article": "art. 29 alin. (1)"
+          },
+          {
+            "text": "Oamenii pot fi filmați în locuri publice fără consimțământ",
+            "major": true,
+            "article": "art. 28 alin. (1)"
+          },
+          {
+            "text": "Imaginile pot fi păstrate 6 luni, fără legătură cu necesitatea lor",
+            "major": false,
+            "article": "art. 28 alin. (4)"
+          },
+          {
+            "text": "Cheltuielile operative nu au în text limite sau reguli de control",
+            "major": false,
+            "article": "art. 9"
+          }
+        ],
+        "good": [
+          {
+            "text": "Provocarea angajatului testat la infracțiuni sau abateri este interzisă",
+            "major": true,
+            "article": "art. 16 alin. (3)-(4)"
+          },
+          {
+            "text": "Actele de cercetare penală se fac numai la dispoziția procurorului",
+            "major": true,
+            "article": "art. 7 alin. (1)"
+          },
+          {
+            "text": "Forța trebuie folosită proporțional, gradual și, de regulă, după avertizare",
+            "major": true,
+            "article": "art. 29 alin. (2)-(5)"
+          },
+          {
+            "text": "Imaginile nu pot fi folosite în alte scopuri, cu excepții prevăzute de lege",
+            "major": true,
+            "article": "art. 28 alin. (3)"
+          },
+          {
+            "text": "Înregistrările nefolosite în proceduri judiciare se distrug ireversibil după 6 luni",
+            "major": false,
+            "article": "art. 28 alin. (4)"
+          },
+          {
+            "text": "DGA trebuie să asigure confidențialitatea și securitatea datelor personale",
+            "major": false,
+            "article": "art. 27"
+          },
+          {
+            "text": "Cetățenii pot sesiza corupția prin call-center, iar apelurile ajung la parchet",
+            "major": false,
+            "article": "art. 26"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 41,
+        "removed": 27,
+        "same": 0.62
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "1e18f8a42f96c18b",
+        "b": "b95f5130017cb0c5",
+        "findings": "89b6bb190051cee5",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-23T15:14:17.129Z"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "slug": "plx-447-2025",
+  "billId": "PL-x 447/2025",
+  "updatedAt": "2026-12-23T15:09:27.120Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L345FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Statul își restrânge șantierele și amână plăți: ce pierd primăriile, constructorii și bugetarii",
+      "summaryTlDr": "Angajații din justiție cu drepturi salariale câștigate în instanță ar urma să primească abia în 2026 tranșele din 2025, iar primăriile riscă să returneze toți banii pentru școli și spitale consolidate dacă nu le păstrează destinația 5 ani. Prioritizarea investițiilor e justificată bugetar, dar o parte din cost trece la salariați, comunități și constructori.",
+      "scores": {
+        "agy": 7,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/400/40/7/se561.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Statul taie și reordonează banii pentru școli, spitale, consolidări seismice, „Anghel Saligny” și stadioane",
+      "summaryTlDr": "Este în mare parte o ordonanță tehnico-bugetară de austeritate, cu corecturi utile la programele de consolidare seismică. Riscurile sunt cofinanțarea de 25% impusă stadioanelor „indiferent de stadiu”, restituirea integrală a banilor pentru orice abatere în 5 ani și amânarea plății unor drepturi salariale stabilite prin titluri executorii, anunțată în expunerea de motive.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul, în forma inițială, fără nicio schimbare de fond",
+      "summary": "Senatul nu a modificat nimic de fond: proiectul se consideră adoptat în forma inițială, conform Constituției. Diferă doar formulele de adoptare și datele de publicare ale ordonanței. Riscurile și părțile bune pentru cetățeni și firme rămân aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Tranșele din 2025 ale drepturilor salariale restante sunt amânate pentru 2026",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Restituirea banilor pentru școli și spitale consolidate, fără proporționalitate sau excepții, timp de 5 ani",
+            "major": true,
+            "article": "art. III pct. 8 și art. V pct. 6"
+          },
+          {
+            "text": "Localitățile fără contract semnat pot pierde finanțarea pentru apă, canalizare, drumuri sau gaze",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Comunitățile suportă 25% din construcția stadioanelor, inclusiv la proiecte deja începute",
+            "major": true,
+            "article": null
+          },
+          {
+            "text": "Beneficiarii și constructorii nu au un termen-limită de plată a sumelor cerute",
+            "major": false,
+            "article": "art. I pct. 10–11 și art. III pct. 6"
+          }
+        ],
+        "good": [
+          {
+            "text": "Monumentele istorice pot fi consolidate fără clasa RsIV, când avizul Culturii nu permite",
+            "major": true,
+            "article": "art. I pct. 4"
+          },
+          {
+            "text": "Locuințele sociale și de serviciu ale autorităților devin eligibile pentru consolidare",
+            "major": true,
+            "article": "art. I pct. 5–6"
+          },
+          {
+            "text": "Rambursările se fac în ordine cronologică, în limita creditelor",
+            "major": false,
+            "article": "art. I pct. 10–11"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "9efd7c03d587adfe",
+        "b": "4da4b4c98c7caf97",
+        "findings": "257a42bce22efb68",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-23T15:09:27.120Z"
+    }
+  ]
+}

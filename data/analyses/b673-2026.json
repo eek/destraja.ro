@@ -35,7 +35,7 @@
     "plainTitle": "Animalele din focarele de boli grave nu mai pot fi ucise imediat: 5 zile de așteptare, proces în instanță și despăgubiri mai mari",
     "summaryTlDr": "Scopul este legitim: crescătorii trebuie protejați de abuzuri și de decizii nemotivate. Mecanismul ales este însă periculos. Un termen obligatoriu de 5 zile, plus suspendarea automată la contestație și la recurs, întârzie uciderea în focarele de pestă porcină, gripă aviară sau variolă ovină, contrar Regulamentului (UE) 2020/687. Riscul epidemiologic și financiar se mută asupra întregului sector zootehnic.",
     "initiatorClaim": "Inițiatorii spun că uciderea întregului efectiv se face adesea fără analize concludente, fără motivare și fără control judiciar înainte ca animalele să dispară. Ei propun decizie motivată, termen de apărare, contestație suspensivă și despăgubiri la costul real de înlocuire.",
-    "realityCheck": "Proiectul introduce o procedură obligatorie pentru orice ucidere într-un focar de boală de categoria A: decizie cu 9 mențiuni sub sancțiunea nulității, așteptare minimă de 5 zile, contestație care suspendă de drept executarea și recurs, de asemenea suspensiv. În practică, uciderea poate fi amânată 10–14 zile sau mai mult, timp în care animalele infectate rămân vii și răspândesc boala. În paralel, despăgubirea devine obligatorie și pentru animalele necrotaliate, ceea ce slăbește stimulentul de a înregistra efectivele. Totodată, proiectul rescrie alin. (6¹) astfel încât dispare baza legală ca HG să stabilească bolile, condițiile și modalitățile de despăgubire.",
+    "realityCheck": "Proiectul introduce o procedură obligatorie pentru orice ucidere într-un focar de boală de categoria A: decizie cu 9 mențiuni sub sancțiunea nulității, așteptare minimă de 5 zile, contestație care suspendă de drept executarea și recurs, de asemenea suspensiv. În practică, uciderea poate fi amânată 10–14 zile sau mai mult, timp în care animalele infectate rămân vii și răspândesc boala. În paralel, despăgubirea devine obligatorie și pentru animalele necrotaliate fără culpa proprietarului, ceea ce slăbește stimulentul de a înregistra efectivele. Totodată, proiectul rescrie alin. (6¹) astfel încât dispare baza legală ca HG să stabilească bolile și modalitățile de despăgubire, deși HG stabilește în continuare condițiile de plată, potrivit alin. (7).",
     "affectedGroups": [
       "Agricultură & Mediu",
       "IMM & Antreprenori",
@@ -163,5 +163,87 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-03T10:25:10.794Z",
+    "checkedAt": "2026-12-23T17:56:32.936Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Proiectul introduce o procedură obligatorie pentru orice ucidere într-un focar de boală de categoria A: decizie cu 9 mențiuni sub sancțiunea nulității, așteptare minimă de 5 zile, contestație care suspendă de drept executarea și recurs, de asemenea suspensiv. În practică, uciderea poate fi amânată 10–14 zile sau mai mult, timp în care animalele infectate rămân vii și răspândesc boala. În paralel, despăgubirea devine obligatorie și pentru animalele necrotaliate, ceea ce slăbește stimulentul de a înregistra efectivele. Totodată, proiectul rescrie alin. (6¹) astfel încât dispare baza legală ca HG să stabilească bolile, condițiile și modalitățile de despăgubire.",
+        "proofs": [
+          {
+            "wrong": "despăgubirea devine obligatorie și pentru animalele necrotaliate",
+            "why": "Despăgubirea pentru animalele necrotaliate se acordă doar dacă lipsa crotalierii nu se datorează culpei proprietarului, nu pentru toate.",
+            "quote": "doar atunci când neîndeplinirea operațiunii de crotaliere nu este cauzată de culpa proprietarului",
+            "article": "art. I pct. 2 (art. 26 alin. (7¹))"
+          },
+          {
+            "wrong": "bolile, condițiile și modalitățile de despăgubire",
+            "why": "Alin. (7), pe care proiectul nu îl modifică, lasă în continuare Guvernului stabilirea prin HG a condițiilor de plată a despăgubirilor.",
+            "quote": "Plata despăgubirilor prevăzute la alin. (6) se asigură de la bugetul de stat, prin bugetul Autorității, în condiții care se stabilesc prin hotărâre a Guvernului.",
+            "article": "art. 26 alin. (7) din OG nr. 42/2004"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Despăgubiri pentru animalele fără crotalii",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Despăgubirea devine obligatorie pentru animalele necrotaliate, ceea ce descurajează înregistrarea efectivelor.",
+            "said": "despăgubirea devine obligatorie și pentru animalele necrotaliate, ceea ce slăbește stimulentul de a înregistra efectivele"
+          },
+          {
+            "model": "codex",
+            "says": "Despăgubirea depinde de lipsa culpei proprietarului, deci nu e o amnistie generală pentru lipsa identificării.",
+            "said": "despăgubirea animalelor necrotaliate este condiționată de lipsa culpei proprietarului, deci nu constituie o amnistie generală pentru nerespectarea identificării"
+          }
+        ],
+        "text": "Proiectul acordă despăgubirea pentru animalele necrotaliate doar dacă lipsa crotalierii nu se datorează culpei proprietarului. Are dreptate ChatGPT.",
+        "article": "art. I pct. 2 (art. 26 alin. (7¹))",
+        "quote": "doar atunci când neîndeplinirea operațiunii de crotaliere nu este cauzată de culpa proprietarului"
+      },
+      {
+        "topic": "Rămân despăgubirile pentru pagubele colaterale?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Rescrierea alin. (6¹) lasă fără temei despăgubirile pentru efecte colaterale și poate bloca plățile către fermieri.",
+            "said": "lăsând fără temei condițiile de eligibilitate și despăgubirile colaterale de la alin. (6) lit. c)"
+          },
+          {
+            "model": "codex",
+            "says": "Despăgubirile pentru efecte colaterale și plata lor de la buget rămân în vigoare.",
+            "said": "Despăgubirile pentru efecte colaterale din alin. (6) lit. c) și finanțarea din alin. (7) rămân; actele subsecvente necesită însă corelare."
+          }
+        ],
+        "text": "Proiectul nu modifică alin. (6) și (7) din art. 26, care prevăd despăgubirea pentru efecte colaterale și plata ei de la buget, în condiții stabilite prin HG. Are dreptate ChatGPT.",
+        "article": "art. 26 alin. (6) lit. c) din OG nr. 42/2004",
+        "quote": "proprietarilor, crescători de animale, pentru pierderile financiare suferite ca efecte colaterale rezultate din măsurile întreprinse pentru combaterea epizootiei"
+      },
+      {
+        "topic": "Există sursă de bani pentru despăgubiri?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Despăgubirile mai mari cresc cheltuielile bugetare fără sursă de finanțare, ceea ce poate face legea neconstituțională.",
+            "said": "despăgubirea la costul real de înlocuire și extinderea ei la animalele necrotaliate cresc cheltuielile bugetare fără sursă de finanțare și fără fișă financiară (Legea 500/2002)"
+          },
+          {
+            "model": "codex",
+            "says": "Sursa bugetară există deja în legea în vigoare, deși lipsește o estimare a costurilor suplimentare.",
+            "said": "Sursa bugetară există deja în art. 26 alin. (7), dar documentele furnizate nu conțin o estimare a cheltuielilor suplimentare."
+          }
+        ],
+        "text": "Legea în vigoare, pe care proiectul nu o schimbă, plătește despăgubirile de la bugetul de stat, prin bugetul Autorității; proiectul nu estimează costurile în plus. Pe existența sursei are dreptate ChatGPT.",
+        "article": "art. 26 alin. (7) din OG nr. 42/2004",
+        "quote": "Plata despăgubirilor prevăzute la alin. (6) se asigură de la bugetul de stat, prin bugetul Autorității"
+      }
+    ]
   }
 }

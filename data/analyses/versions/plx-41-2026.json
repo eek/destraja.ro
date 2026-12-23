@@ -1,7 +1,7 @@
 {
   "slug": "plx-41-2026",
   "billId": "PL-x 41/2026",
-  "updatedAt": "2026-12-02T12:16:50.584Z",
+  "updatedAt": "2026-12-23T15:16:38.385Z",
   "plan": [
     "initiator",
     "senat"
@@ -22,24 +22,26 @@
         "codex": 7
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2026/000/40/1/se34.pdf",
       "source": "cdep.ro",
-      "riskScore": 7.3,
-      "riskLevel": "red",
-      "plainTitle": "Ordonanța „trenuleț” pentru 2026: taxe mai mici pentru firme, reguli mult mai dure pentru comerțul cu carburanți și alcool, salarii înghețate la companiile de stat",
-      "summaryTlDr": "Pachetul conține relaxări fiscale reale: IMCA redus la 0,5% și eliminat din 2027, impozitul pe construcții abrogat din 2027, cota unică de 1% la micro și cei 300/200 lei netaxați la salariul minim. Le însoțesc însă bariere de intrare foarte mari pe piața produselor accizabile, o reautorizare forțată a tuturor operatorilor, suspendarea unor drepturi sociale prin OUG și erori de redactare care lasă dispoziții fără conținut sau fără dată.",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Ordonanța fiscală de final de an 2025: taxe mai mici pentru firme, reguli mult mai dure pentru comerțul cu carburanți, alcool și tutun, mai multe drepturi înghețate",
+      "summaryTlDr": "Este o ordonanță „trenuleț” în care relaxările fiscale reale stau lângă bariere de piață disproporționate în comerțul angro cu produse accizabile, înghețări de drepturi sociale și derogări de la regulile de responsabilitate fiscală. Senatul a aprobat-o fără nicio corectură, deși are erori de redactare care fac unele sancțiuni imprevizibile.",
       "scores": {
-        "agy": 8,
+        "agy": 7,
         "claude": 6,
-        "codex": 8
+        "codex": 7
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     }
   ],
   "changes": [
@@ -47,72 +49,67 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a aprobat OUG 89/2025 fără modificări; s-au schimbat doar formulări tehnice",
-      "summary": "Senatul a aprobat ordonanța exact cum a dat-o Guvernul. S-au corectat doar numărul ordonanței, data și Monitorul Oficial, și s-a adăugat mențiunea adoptării. Pentru cetățeni și firme riscurile și avantajele rămân aceleași.",
+      "headline": "Senatul a aprobat ordonanța fiscală fără modificări de fond; a corectat doar numărul și data ei",
+      "summary": "Senatul a adoptat legea de aprobare a OUG 89/2025 fără să schimbe vreo regulă fiscală. S-au corectat doar numărul ordonanței și datele publicării. Pentru cetățeni și firme, efectele rămân aceleași, cu bune și rele.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Garanție și active fixe de 2.500.000 lei pentru angrosiștii de carburanți elimină IMM-urile",
+            "text": "Angrosiștii de carburanți: garanție și active fixe de câte 2.500.000 lei, indiferent de volum",
             "major": true,
-            "article": "art. 435 alin. 3^14"
+            "article": "art. I pct. 42 (art. 435 alin. (3^14) Cod fiscal)"
           },
           {
-            "text": "Angrosistul fără depozitare riscă confiscarea sumelor și revocarea atestatului dacă vinde altora",
+            "text": "„Risc fiscal ridicat” dintr-un singur criteriu, unul fără metodă de calcul; garanție de 120%",
             "major": true,
-            "article": "art. 449 alin. 2 lit. p^1, alin. 3 lit. c^1, alin. 5"
+            "article": "art. I pct. 20 (art. 367 alin. (1^3) Cod fiscal)"
           },
           {
-            "text": "Criterii largi de „risc fiscal ridicat”, inclusiv „fonduri financiare” nedefinite",
+            "text": "Autorizația poate fi revocată în 3 zile, la propunerea organelor de control",
             "major": true,
-            "article": "art. 367 alin. 1^3"
+            "article": "art. 393 alin. (1^1) Cod fiscal"
           },
           {
-            "text": "Riscul fiscal ridicat aduce garanție de 120% și revocarea autorizației în 3 zile",
-            "major": true,
-            "article": "art. 393 alin. 1^1"
-          },
-          {
-            "text": "Toți deținătorii de autorizații trebuie reautorizați; altfel acestea încetează la 1 iunie 2026",
+            "text": "Reautorizare obligatorie; fără cerere la timp, autorizația încetează la 1 iunie 2026",
             "major": true,
             "article": "art. V"
           },
           {
-            "text": "Avantajele primite de asociați se impozitează cu 16% în loc de 10%",
+            "text": "Avantajele primite de asociați de la firmă, impozitate cu 16% în loc de 10%",
             "major": true,
-            "article": "art. 114 alin. 2 lit. h-i"
+            "article": "art. I pct. 8 (art. 114 alin. (2) lit. h)-i) Cod fiscal)"
           },
           {
-            "text": "Majorarea se aplică din 1 ianuarie 2026, fără cele 6 luni de previzibilitate",
+            "text": "Majorarea la 16% se aplică fără cele 6 luni de previzibilitate",
             "major": true,
-            "article": "art. II alin. 1"
+            "article": "art. II alin. (1)"
           },
           {
-            "text": "„Distribuitor” poate fi doar o firmă afiliată unui antrepozitar",
+            "text": "Angrosistul fără depozitare riscă confiscarea sumelor și revocarea atestatului pentru vânzări nepermise",
             "major": true,
-            "article": "art. 336 pct. 6^1"
+            "article": "art. 449 alin. (2) lit. p^1), alin. (3) lit. c^1) și alin. (5) Cod fiscal"
           },
           {
-            "text": "Impozitele speciale din OG 5/2013 și OG 6/2013 se prelungesc până la 31.12.2027",
+            "text": "„Distribuitor” de carburanți poate fi doar o firmă afiliată unui antrepozitar",
+            "major": true,
+            "article": "art. 336 pct. 6^1 Cod fiscal"
+          },
+          {
+            "text": "Impozitele speciale din OG 5/2013 și OG 6/2013, prelungite până la 31.12.2027",
             "major": true,
             "article": "art. IX"
           },
           {
-            "text": "Impozitul suplimentar pe petrol și gaze rămâne până la 31.12.2026",
-            "major": true,
-            "article": "art. 46^2"
-          },
-          {
-            "text": "Ieșirea din categoria de risc fiscal ridicat vine abia după 36 de luni",
+            "text": "Strategia fiscal-bugetară: se atestă doar corectitudinea informațiilor, nu și respectarea regulilor fiscale",
             "major": false,
-            "article": "art. 367 alin. 1^3"
+            "article": "art. XX"
           }
         ],
         "good": [
           {
-            "text": "Impozitul minim pe cifra de afaceri scade la 0,5% și dispare din 2027",
+            "text": "Impozitul minim pe cifra de afaceri scade la 0,5% în 2026, dispare din 2027",
             "major": true,
-            "article": "art. 18^1 alin. 16-17"
+            "article": "art. I pct. 1 (art. 18^1 alin. (16)-(17) Cod fiscal)"
           },
           {
             "text": "Impozitul pe construcții se abrogă din 2027",
@@ -120,14 +117,9 @@
             "article": "art. I pct. 52"
           },
           {
-            "text": "Microîntreprinderile au o cotă unică de 1%, fără cota de 3% și liste CAEN",
+            "text": "Microîntreprinderile au o singură cotă de impozit, de 1%",
             "major": true,
             "article": "art. I pct. 4-5"
-          },
-          {
-            "text": "Micii producători de vin, bere și distilate sunt scutiți de reautorizare",
-            "major": false,
-            "article": "art. V"
           }
         ],
         "partial": false
@@ -142,10 +134,10 @@
       "basis": {
         "a": "be28e2b6902ac505",
         "b": "efad0e9b94d7d218",
-        "findings": "fe56a400e22bb3eb",
+        "findings": "a2fad36d878f9ede",
         "prompt": 4
       },
-      "updatedAt": "2026-12-02T12:16:50.584Z"
+      "updatedAt": "2026-12-23T15:16:38.385Z"
     }
   ]
 }

@@ -1,0 +1,141 @@
+{
+  "slug": "plx-495-2025",
+  "billId": "PL-x 495/2025",
+  "updatedAt": "2026-12-23T15:16:03.127Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L395FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Medicii de adulți, scutiți de răspundere când tratează de urgență copii în pericol de moarte",
+      "summaryTlDr": "Copiii vătămați într-o intervenție de urgență și familiile lor ar putea pierde dreptul la despăgubiri de la medicul de adulți care a acționat cu bună-credință, chiar dacă transferul la un pediatru era posibil. Scopul e legitim, ca medicul să nu mai ezite când un copil moare, dar textul scoate condiția transferului fără să pună altă garanție în loc.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/400/90/5/se626.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Medicii care salvează copii în urgență fără pediatru: o modificare de un cuvânt care poate întoarce efectul",
+      "summaryTlDr": "Proiectul nu creează o protecție nouă, pentru că ea există deja din OUG 130/2024. Singura schimbare reală este eliminarea sintagmei „în timp util”, iar la o lectură literală asta îngustează protecția medicilor, adică exact opusul a ce urmăresc inițiatorii.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Medicul de adulți e scutit de daune doar dacă nici transferul copilului nu poate fi realizat",
+      "summary": "Inițial, medicul de adulți care trata de urgență un copil era scutit de daune dacă lipsea pediatrul. Acum trebuie, în plus, ca transferul copilului să nu poată fi realizat. Familiile păstrează mai multe șanse la despăgubiri, dar medicii sunt mai puțin protejați.",
+      "changes": [
+        {
+          "title": "Familia poate cere daune dacă transferul era posibil",
+          "text": "La art. 654 alin. (3), scutirea medicului cere acum și ca transferul copilului să nu poată fi realizat. Dacă transferul era posibil, scutirea nu se aplică, iar familia poate cere despăgubiri.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 654 alin. (3)",
+          "before": "atunci când serviciile medicale nu pot fi acordate de medici specialiști sau primari în specialități pediatrice, medicii specialiști în specialitățile",
+          "after": "atunci când serviciile medicale nu pot fi acordate de medici specialiști sau primari în specialități pediatrice, iar transferul acestuia, potrivit prevederilor art.109, nu poate fi realizat, medicii specialiști în specialitățile",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Medicii de adulți au o protecție mai îngustă",
+          "text": "Medicul care intervine de urgență, cu bună-credință, poate răspunde dacă se stabilește ulterior că transferul era posibil. Textul nu spune ce se întâmplă când transferul e posibil, dar prea târziu.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 654 alin. (3)",
+          "before": null,
+          "after": "iar transferul acestuia, potrivit prevederilor art.109, nu poate fi realizat",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Medicul poate răspunde dacă transferul era posibil, dar ar fi durat prea mult",
+            "major": true,
+            "article": "art. 654 alin. (3)"
+          },
+          {
+            "text": "Scutirea numește doar medicii specialiști, nu și primarii sau rezidenții",
+            "major": true,
+            "article": "art. 654 alin. (3)"
+          },
+          {
+            "text": "Familia nu primește daune de la medicul scutit, chiar dacă există un prejudiciu",
+            "major": true,
+            "article": "art. 654 alin. (3)"
+          },
+          {
+            "text": "Nu e clar când serviciile pediatrice „nu pot fi acordate”",
+            "major": false,
+            "article": "art. 654 alin. (3)"
+          },
+          {
+            "text": "Motivarea cere eliminarea regulilor despre transport, dar textul păstrează condiția transferului",
+            "major": false,
+            "article": "art. 654 alin. (3)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Scutirea nu se aplică dacă transferul copilului putea fi realizat",
+            "major": true,
+            "article": "art. 654 alin. (3)"
+          },
+          {
+            "text": "Medicii de adulți rămân protejați când lipsește pediatrul și transferul e imposibil",
+            "major": true,
+            "article": "art. 654 alin. (3)"
+          },
+          {
+            "text": "Scutirea e limitată la pericol iminent pentru viață și la bună-credință",
+            "major": true,
+            "article": "art. 654 alin. (3)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 3,
+        "same": 0.25
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "af0b677de4d19d59",
+        "b": "0591bc1db5ed16d4",
+        "findings": "851a54cd8f4a56f1",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-23T15:16:03.127Z"
+    }
+  ]
+}

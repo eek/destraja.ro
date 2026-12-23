@@ -5,10 +5,10 @@
   "pre_fix_tp": 45,
   "pre_fix_fp": 1,
   "pre_fix_precision": 0.9783,
-  "total_audited": 120,
-  "tp": 114,
+  "total_audited": 129,
+  "tp": 123,
   "fp": 6,
-  "precision": 0.95,
+  "precision": 0.9535,
   "fixed_false_positives": [
     {
       "conflict_kind": "concurrent_unit_modification",
@@ -4043,6 +4043,357 @@
       "note": "Proiectele propun norme diferite: un deputat la 90.000 și un senator la 210.000 de locuitori (Pl-x 296/2023), la 100.000 și 200.000 (Pl-x 579/2026), ori plafon fix de 300 de parlamentari (PL-x 454/2025).",
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-22",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0121",
+      "natural_key": "concurrent_unit_modification|lege-208-2015|art-94/alin-2|b731-2026,plx-543-2020,plx-734-2023",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-208-2015",
+      "target_cite": "Legea nr. 208/2015",
+      "target_unit_id": "art-94/alin-2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b731-2026",
+          "bill_id": "B731/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-10",
+          "pdf_file": "forma_initiatorului_26b731FG.PDF",
+          "pdf_page": "6",
+          "summary": "Rescrie art. 94 alin. (2) și stabilește pragul electoral de 5% la nivel național fără includerea în total a voturilor pentru candidaturile speciale prevăzute la art. 56, păstrând pragul de până la 10% pentru alianțe."
+        },
+        {
+          "slug": "plx-543-2020",
+          "bill_id": "PL-x 543/2020",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_senat_se717.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 94 alin. (2) lit. a) pentru a stabili pragul electoral la 5% din totalul voturilor valabil exprimate la nivel național pentru toți competitorii electorali."
+        },
+        {
+          "slug": "plx-734-2023",
+          "bill_id": "Pl-x 734/2023",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_pl541.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 94 alin. (2) lit. a) pentru a stabili pragul electoral la 7% din totalul voturilor valabil exprimate la nivel național."
+        }
+      ],
+      "note": "Pentru pragul electoral național, un proiect propune 7% (Pl-x 734/2023), altul 5% pentru toți competitorii (PL-x 543/2020), iar al treilea 5% fără voturile candidaturilor speciale de la art. 56 (B731/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-23",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0122",
+      "natural_key": "concurrent_unit_modification|lege-349-2002|art-2/lit-e|plx-174-2024,plx-547-2026,plx-706-2023",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-349-2002",
+      "target_cite": "Legea nr. 349/2002",
+      "target_unit_id": "art-2/lit-e",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-174-2024",
+          "bill_id": "PL-x 174/2024",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_senat_se207.pdf",
+          "pdf_page": "1",
+          "summary": "Redefinește fumatul ca inhalarea voluntară a emisiilor din arderea sau încălzirea unei liste specifice de produse, inclusiv țigarete electronice și produse de tutun încălzit."
+        },
+        {
+          "slug": "plx-547-2026",
+          "bill_id": "Pl-x 547/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl594.pdf",
+          "pdf_page": "1",
+          "summary": "Redefinește fumatul incluzând fumul din arderea tutunului și aerosolii din încălzirea sau vaporizarea de produse cu tutun, nicotină ori alte substanțe inhalabile, cu excepția produselor de uz medical."
+        },
+        {
+          "slug": "plx-706-2023",
+          "bill_id": "Pl-x 706/2023",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl810.pdf",
+          "pdf_page": "1",
+          "summary": "Redefinește fumatul ca inhalarea voluntară a emisiilor unui produs din tutun sau produs similar utilizat conform destinației, cu excepția produselor aprobate în scop medical."
+        }
+      ],
+      "note": "Definiția diferă ca sferă: enumeră produse fără excepție medicală (PL-x 174/2024), include aerosolii altor substanțe inhalabile (Pl-x 547/2026) sau vizează generic produsele similare (Pl-x 706/2023), ultimele două exceptând uzul medical.",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-23",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0123",
+      "natural_key": "concurrent_unit_modification|lege-38-2003|art-1^1/lit-j|b641-2026,plx-258-2024,plx-543-2022",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-38-2003",
+      "target_cite": "Legea nr. 38/2003",
+      "target_unit_id": "art-1^1/lit-j",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b641-2026",
+          "bill_id": "B641/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_26L724FG.PDF",
+          "pdf_page": "1",
+          "summary": "Redefinește dispeceratul taxi ca activitate de preluare și transmitere a comenzilor prin telefon, stații radio sau alte mijloace de comunicații, inclusiv aplicații informatice, în condițiile art. 15."
+        },
+        {
+          "slug": "plx-258-2024",
+          "bill_id": "Pl-x 258/2024",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl301.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică definiția dispeceratului taxi astfel încât comenzile să poată fi transmise prin stație radio sau printr-o aplicație informatică dedicată exclusiv taximetriei."
+        },
+        {
+          "slug": "plx-543-2022",
+          "bill_id": "Pl-x 543/2022",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl642.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică definiția dispeceratului taxi pentru a prevedea transmiterea comenzilor atât prin stația radio, cât și prin aplicația tehnologică dedicată exclusiv taximetriei."
+        }
+      ],
+      "note": "Diferă modul de transmitere a comenzilor: prin telefon, radio ori aplicații informatice (B641/2026), prin radio sau aplicație dedicată exclusiv taximetriei (Pl-x 258/2024), respectiv cumulativ prin radio și aplicație tehnologică dedicată (Pl-x 543/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-23",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0124",
+      "natural_key": "concurrent_unit_modification|lege-38-2003|art-15/alin-2/lit-b|b641-2026,plx-258-2024,plx-543-2022",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-38-2003",
+      "target_cite": "Legea nr. 38/2003",
+      "target_unit_id": "art-15/alin-2/lit-b",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b641-2026",
+          "bill_id": "B641/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-21",
+          "pdf_file": "forma_initiatorului_26L724FG.PDF",
+          "pdf_page": "6",
+          "summary": "Cere reprezentantului legal o declarație pe propria răspundere privind deținerea bazei tehnice, a mijloacelor de comunicații, a personalului și a spațiilor necesare activității."
+        },
+        {
+          "slug": "plx-258-2024",
+          "bill_id": "Pl-x 258/2024",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-3",
+          "pdf_file": "forma_initiatorului_pl301.pdf",
+          "pdf_page": "1",
+          "summary": "Cere managerului de transport o declarație că dispeceratul deține dotările radio, personalul și spațiile necesare ori, alternativ, o aplicație informatică pentru preluarea și plasarea comenzilor."
+        },
+        {
+          "slug": "plx-543-2022",
+          "bill_id": "Pl-x 543/2022",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-3",
+          "pdf_file": "forma_initiatorului_pl642.pdf",
+          "pdf_page": "1",
+          "summary": "Cere persoanei desemnate să administreze o declarație că dispeceratul deține dotările radio, personalul, spațiile necesare și, cumulativ, o aplicație tehnologică dedicată exclusiv taximetriei."
+        }
+      ],
+      "note": "Proiectele stabilesc semnatari și dotări diferite: formulare generală pentru mijloacele de comunicații (B641/2026), aplicație informatică alternativă stației radio (Pl-x 258/2024) sau aplicație dedicată obligatorie alături de stația radio (Pl-x 543/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-23",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0125",
+      "natural_key": "concurrent_unit_modification|lege-61-1993|art-3|plx-478-2021,plx-69-2022,plx-768-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "lege-61-1993",
+      "target_cite": "Legea nr. 61/1993",
+      "target_unit_id": "art-3",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-478-2021",
+          "bill_id": "Pl-x 478/2021",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl615.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică integral art. 3, stabilind alocații de 600 lei pentru copiii până la 2 ani și cei cu handicap, 300 lei între 2 și 18 ani și indexare anuală prin hotărâre de Guvern."
+        },
+        {
+          "slug": "plx-69-2022",
+          "bill_id": "Pl-x 69/2022",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl66.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 3, acordând 600 lei pentru copiii până la 2 ani, cei cu handicap și familiile cu peste 2 copii minori, respectiv 300 lei pentru ceilalți copii între 2 și 18 ani."
+        },
+        {
+          "slug": "plx-768-2026",
+          "bill_id": "Pl-x 768/2026",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl878.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 3 alin. (1) și (2), stabilind din septembrie 2027 alocații de 719 lei până la 3 ani și pentru copiii cu handicap, 100 lei între 3 și 18 ani și indexare anuală din oficiu."
+        }
+      ],
+      "note": "Cuantumurile și criteriile diferă: 600/300 lei cu prag la 2 ani (Pl-x 478/2021), 600 lei și pentru familii cu peste doi copii (Pl-x 69/2022), respectiv 719/100 lei cu prag la 3 ani (Pl-x 768/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-23",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0126",
+      "natural_key": "concurrent_unit_modification|cod-de-procedura-penala-2010|art-111/alin-8|plx-228-2026,plx-568-2022",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-de-procedura-penala-2010",
+      "target_cite": "Codul de procedură penală (Legea nr. 135/2010)",
+      "target_unit_id": "art-111/alin-8",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-228-2026",
+          "bill_id": "PL-x 228/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-16",
+          "pdf_file": "forma_camera_pl228cd22826.pdf",
+          "pdf_page": "7",
+          "summary": "Impune înregistrarea audio-video obligatorie a audierii persoanei vătămate minore și prevede înregistrarea audio-video, ori audio când video nu este posibil, pentru persoanele vătămate de la alin. (7)."
+        },
+        {
+          "slug": "plx-568-2022",
+          "bill_id": "Pl-x 568/2022",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl694.pdf",
+          "pdf_page": "1",
+          "summary": "Stabilește că înregistrarea audierii persoanei vătămate minore prin mijloace tehnice audio sau audiovideo este obligatorie în toate cazurile."
+        }
+      ],
+      "note": "Un proiect cere înregistrare audio-video pentru minori și acoperă și victimele de la alin. (7) (PL-x 228/2026), iar celălalt permite și înregistrare audio, vizând doar minorii (Pl-x 568/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-23",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0127",
+      "natural_key": "concurrent_unit_modification|cod-de-procedura-penala-2010|art-281/alin-1/lit-f|plx-228-2026,plx-568-2022",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-de-procedura-penala-2010",
+      "target_cite": "Codul de procedură penală (Legea nr. 135/2010)",
+      "target_unit_id": "art-281/alin-1/lit-f",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-228-2026",
+          "bill_id": "PL-x 228/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-32",
+          "pdf_file": "forma_camera_pl228cd22826.pdf",
+          "pdf_page": "13",
+          "summary": "Modifică art. 281 alin. (1) lit. f) astfel încât prevederea să vizeze doar asistarea de către avocat a suspectului, respectiv a inculpatului, atunci când asistența este obligatorie."
+        },
+        {
+          "slug": "plx-568-2022",
+          "bill_id": "Pl-x 568/2022",
+          "op": "modifica",
+          "unit_id": "art-i/pct-5",
+          "pdf_file": "forma_initiatorului_pl694.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 281 alin. (1) lit. f) pentru a cuprinde, pe lângă suspect sau inculpat, și ceilalți subiecți procesuali principali și părțile, atunci când asistența de către avocat este obligatorie."
+        }
+      ],
+      "note": "La asistența obligatorie de către avocat, un proiect acoperă doar suspectul și inculpatul (PL-x 228/2026), pe când celălalt include și ceilalți subiecți procesuali principali și părțile (Pl-x 568/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-23",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0128",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-123^1/alin-1|plx-634-2022,plx-700-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-123^1/alin-1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-634-2022",
+          "bill_id": "PL-x 634/2022",
+          "op": "modifica",
+          "unit_id": "art-i/pct-9",
+          "pdf_file": "forma_senat_se776.pdf",
+          "pdf_page": "3",
+          "summary": "Include bibliotecile de drept public cu personalitate juridică printre beneficiarii redirecționării de până la 3,5% din impozit și păstrează trimiterile la impozitele stabilite potrivit art. 68^1, 72, 78, 82, 101 alin. (12) și 123."
+        },
+        {
+          "slug": "plx-700-2026",
+          "bill_id": "Pl-x 700/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-2",
+          "pdf_file": "forma_initiatorului_pl793.pdf",
+          "pdf_page": "1",
+          "summary": "Permite redirecționarea a până la 3,5% din impozitul stabilit potrivit art. 78 alin. (6), art. 82 alin. (6) și art. 101 alin. (1) (venituri din pensii), către entități nonprofit, unități de cult și burse private."
+        }
+      ],
+      "note": "Proiectele propun liste diferite atât pentru beneficiari, doar unul adăugând bibliotecile publice (PL-x 634/2022), cât și pentru sursele de impozit, celălalt restrângându-le la trei articole, inclusiv pensiile (Pl-x 700/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-23",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0129",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-148|plx-335-2023,plx-358-2023",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-148",
+      "verdict": "TP",
+      "divergent_texts": false,
+      "bills": [
+        {
+          "slug": "plx-335-2023",
+          "bill_id": "Pl-x 335/2023",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-3",
+          "pdf_file": "forma_initiatorului_pl373.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 148, stabilind plafonul anual de cel puțin 12 salarii minime brute pe țară ca prag de datorare și bază minimă de calcul pentru contribuția de asigurări sociale."
+        },
+        {
+          "slug": "plx-358-2023",
+          "bill_id": "Pl-x 358/2023",
+          "op": "modifica",
+          "unit_id": "art-i/pct-26",
+          "pdf_file": "forma_initiatorului_pl400.pdf",
+          "pdf_page": "4",
+          "summary": "Modifică art. 148, stabilind plafonul anual de cel puțin 12 salarii minime brute pe țară ca prag de datorare și bază minimă de calcul pentru contribuția de asigurări sociale."
+        }
+      ],
+      "note": "Proiectele (Pl-x 335/2023 și Pl-x 358/2023) nu diferă pe fond la art. 148, propunând același conținut, cu o singură diferență de tehnoredactare la art. 68¹ (tipărit „681” în Pl-x 358/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-23",
       "method": "gemini_vision_pdf_pages"
     }
   ],

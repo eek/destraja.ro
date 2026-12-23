@@ -33,7 +33,7 @@
     "riskScore": 7.3,
     "riskLevel": "red",
     "plainTitle": "Cetățenii naturalizați ar trebui să aștepte 10 ani ca să candideze la președinție sau să fie miniștri, prefecți ori diplomați",
-    "summaryTlDr": "Proiectul împarte cetățenii români în două categorii după modul în care au dobândit cetățenia. Este redactat atât de neglijent încât, citit literal, condiția nouă nu o poate îndeplini nici un român din naștere, iar excluderea basarabenilor promisă în expunerea de motive nu se regăsește în text.",
+    "summaryTlDr": "Proiectul împarte cetățenii români în două categorii după modul în care au dobândit cetățenia. Este redactat atât de neglijent încât, citit literal, condiția nouă pentru Guvern, prefecți și diplomați nu o poate îndeplini nici un român din naștere, iar excluderea basarabenilor promisă în expunerea de motive nu se regăsește în text.",
     "initiatorClaim": "Inițiatorii susțin că cei care au primit cetățenia la cerere trebuie să-și dovedească atașamentul față de România prin 10 ani de domiciliu în țară înainte de a ocupa funcții de autoritate. Invocă art. 16 alin. (3) din Constituție, accesul la informații clasificate și riscul unui conflict de loialitate la cei cu dublă cetățenie.",
     "realityCheck": "Proiectul introduce o condiție de domiciliu de 10 ani după naturalizare pentru: candidatura la Președinție (L. 370/2004), membrii Guvernului, secretarii și subsecretarii de stat, prefecți și subprefecți (OUG 57/2019) și pentru intrarea în Corpul diplomatic și consular (L. 269/2003). Contrar expunerii de motive, interdicția nu se limitează la un număr restrâns de demnitari: închide o carieră întreagă, cea diplomatică, inclusiv pozițiile de execuție. În plus, la art. 17 CA, la art. 251 CA și la art. 17 din L. 269/2003, condiția e formulată ca o cerință pozitivă cumulativă, pe care, citită literal, cetățenii prin naștere nu o pot îndeplini.",
     "affectedGroups": [
@@ -151,5 +151,45 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-11-24T08:33:21.425Z",
+    "checkedAt": "2026-12-23T17:55:20.974Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Proiectul împarte cetățenii români în două categorii după modul în care au dobândit cetățenia. Este redactat atât de neglijent încât, citit literal, condiția nouă nu o poate îndeplini nici un român din naștere, iar excluderea basarabenilor promisă în expunerea de motive nu se regăsește în text.",
+        "proofs": [
+          {
+            "wrong": "condiția nouă nu o poate îndeplini nici un român din naștere",
+            "why": "Problema de redactare apare doar la Guvern, prefecți și diplomați. La candidatura pentru Președinție și la secretarii de stat, condiția e scrisă ca interdicție numai pentru cei care au primit cetățenia la cerere, deci nu-i privește pe românii din naștere.",
+            "quote": "Nu pot candida persoanele care au dobândit cetățenia română prin acordare la cerere și care, la data depunerii candidaturii, nu au domiciliul în România de cel puțin 10 ani",
+            "article": "art. I din proiect"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Intră sub regulă și cei care au redobândit cetățenia?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Cei care au redobândit cetățenia nu intră la „acordare la cerere”. Citit literal, nici ei, nici românii din naștere nu pot îndeplini condiția.",
+            "said": "ceea ce, citit literal, exclude toți cetățenii români prin naștere, adopție sau redobândire"
+          },
+          {
+            "model": "claude",
+            "says": "Redobândirea e tot o acordare la cerere, așa că regula de 10 ani îi poate prinde și pe basarabenii care au redobândit cetățenia.",
+            "said": "Legea nr. 21/1991 (art. 5 lit. c) și art. 10–11) tratează redobândirea ca formă de acordare a cetățeniei la cerere"
+          }
+        ],
+        "text": "Proiectul vizează doar cetățenia dobândită „prin acordare la cerere” și nu exceptează expres redobândirea. Textul proiectului nu lămurește singur dacă redobândirea intră aici.",
+        "article": "art. I din proiect",
+        "quote": "Nu pot candida persoanele care au dobândit cetățenia română prin acordare la cerere"
+      }
+    ]
   }
 }

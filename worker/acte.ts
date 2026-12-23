@@ -24,6 +24,9 @@ const NO_CACHE = new Set(['/acte/api/sanatate', '/acte/date/site-export.ndjson.g
 // Antetele interne ale copiei din cache; nu pleacă la vizitator.
 const FRESH_UNTIL = 'x-acte-fresh-until';
 const ORIGIN_CC = 'x-acte-cc';
+// Copiile făcute înainte de ascunderea CNP-urilor (acte-server/lib/cnp.mjs) nu se mai servesc deloc, nici când originea
+// întârzie sau e căzută. După 30 decembrie 2026 au expirat toate (STALE_MAX_S), iar rândul ăsta poate pleca.
+const DISTRUST_BEFORE = Date.parse('2026-12-23T10:15:00Z');
 
 export const isActePath = (path: string) => path === '/acte' || path.startsWith('/acte/');
 
@@ -141,7 +144,8 @@ export async function handleActe(request: Request, env: Env, ctx: ExecutionConte
 
   const cache = caches.default;
   const key = new Request(cacheKeyUrl(url), { method: 'GET' });
-  const hit = await cache.match(key);
+  const trusted = (copy: Response | undefined) => (copy && Number(copy.headers.get(FRESH_UNTIL) || 0) >= DISTRUST_BEFORE ? copy : undefined);
+  const hit = trusted(await cache.match(key));
   const now = Date.now();
   if (hit && now < Number(hit.headers.get(FRESH_UNTIL) || 0)) return forVisitor(hit, request, 'HIT');
 
@@ -149,7 +153,7 @@ export async function handleActe(request: Request, env: Env, ctx: ExecutionConte
   let done = hit ? await Promise.race([refreshed, new Promise<null>((resolve) => setTimeout(() => resolve(null), SLOW_MS))]) : await refreshed;
   if (!done) {
     // Originea lentă nu ține vizitatorul în loc: are copia veche, iar cererea merge mai departe pentru următorul.
-    const old = await cache.match(key);
+    const old = trusted(await cache.match(key));
     if (old) {
       ctx.waitUntil(refreshed);
       return forVisitor(old, request, 'STALE');

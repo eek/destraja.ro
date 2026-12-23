@@ -4,13 +4,19 @@
 //
 // Ascundem orice număr de 13 cifre care are pe locurile din CNP o dată și un județ posibile, și când cifra de control nu se
 // potrivește: greșelile de tipar tot spre o persoană duc. Un alt număr de 13 cifre trece rar de regula asta, iar dacă
-// trece, dintr-un act lipsește un cod, nu un text.
+// trece, dintr-un act lipsește un cod, nu un text. Excepție: ISBN-urile (978…, 979…), dacă nu scrie „CNP” în față.
+//
+// Rămân la vedere numerele personale din listele de sancțiuni ale Uniunii Europene (fugari căutați pentru crime de război,
+// cu numere bosniace, în alt format): acolo sunt publicate tocmai ca să arate despre cine e vorba.
 
 export const CNP_MASK = '[CNP ascuns]';
 
 const THIRTEEN = /(?<!\d)[1-9]\d{12}(?!\d)/g;
 // Scris pe bucăți („CNP 1 650101 …”, „1650101.400010”): doar cu „CNP” sau „cod numeric personal” chiar în față.
 const SPACED = /((?:\bC\.?\s?N\.?\s?P\.?|numeric personal)[^0-9]{0,25})((?:\d[ .\u00a0-]?){12}\d)(?!\d)/gi;
+// Greșite la tipar, cu o cifră în plus sau în minus ori cu o dată imposibilă: tot ce urmează după „CNP”.
+const AFTER_LABEL = /(\bC\.?\s?N\.?\s?P\.?[^0-9\n]{0,15})\d{10,16}(?!\d)/g;
+const ISBN = /^97[89]/;
 const DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 export function looksLikeCnp(s) {
@@ -22,7 +28,8 @@ export function looksLikeCnp(s) {
 
 export function maskCnp(text) {
   return text
-    .replace(THIRTEEN, (s) => (looksLikeCnp(s) ? CNP_MASK : s))
+    .replace(AFTER_LABEL, (all, before) => before + CNP_MASK)
+    .replace(THIRTEEN, (s) => (looksLikeCnp(s) && !ISBN.test(s) ? CNP_MASK : s))
     .replace(SPACED, (all, before, digits) => (looksLikeCnp(digits.replace(/\D/g, '')) ? before + CNP_MASK : all));
 }
 

@@ -25,8 +25,16 @@ test('și cu cifra de control greșită ori scris pe bucăți după „CNP”', 
   assert.equal(maskCnp(`cod numeric personal: ${[...A].join(' ')}`), `cod numeric personal: ${CNP_MASK}`);
 });
 
+test('după „CNP” dispar și numerele cu greșeli de tipar, dar nu alte coduri și nici ISBN-urile', () => {
+  assert.equal(maskCnp(`Ionescu Ana, CNP ${A.slice(0, 12)}, 500 lei`), `Ionescu Ana, CNP ${CNP_MASK}, 500 lei`);
+  assert.equal(maskCnp('CNP: 1991399123456'), `CNP: ${CNP_MASK}`);
+  assert.equal(maskCnp('https://example.org/book/9780128123454'), 'https://example.org/book/9780128123454');
+  assert.equal(maskCnp('Cod numeric personal: 0112955100063'), 'Cod numeric personal: 0112955100063');
+  assert.equal(maskCnp('CNP și CUI 12345678'), 'CNP și CUI 12345678');
+});
+
 test('alte numere rămân: coduri de 13 cifre fără dată posibilă, sume, numere mai lungi, telefoane', () => {
-  for (const s of ['5940000000000', '1999999999999', `9${A}`, `${A}0`, '0212345678', '1.234.567.890.123 lei', '1 000 000 000 000']) assert.equal(maskCnp(s), s);
+  for (const s of ['5940000000000', '1999999999999', `${A}0`, '0212345678', '1.234.567.890.123 lei', '1 000 000 000 000']) assert.equal(maskCnp(s), s);
 });
 
 test('în JSON: doar textele; numerele și amprentele fragmentelor nu se ating', () => {

@@ -68,7 +68,7 @@ export function lawSources({ today, changed, maxCouncil = 60, archive = openArch
     if (before || list.some((c) => c.effect === 'abroga_total')) return list;
     // O abrogare publicată înaintea ultimei forme se aplică uneori la câteva luni după ea (Legea nr. 263/2010). Un act cu o
     // formă mai nouă de atât a mers mai departe: relația greșește (Legea nr. 94/1992, republicată în 2009).
-    const lastForm = archive.currentText(act, today)?.since;
+    const lastForm = archive.currentText(act, today, { articles: true })?.since;
     const repeal = changesSince(archive, act, null, { recent }).find((c) => c.effect === 'abroga_total' && c.sure && c.date <= since && !(Date.parse(lastForm) > Date.parse(c.date) + 400 * 864e5));
     return repeal ? [...list, repeal] : list;
   };

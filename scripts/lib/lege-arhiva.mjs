@@ -306,7 +306,7 @@ export const touches = (change, num) => change.nums === null || change.nums.some
 export function archiveAct(g, wanted, { day }) {
   const act = findAct(g, wanted);
   if (!act || act.text_policy !== 'show') return null;
-  const cur = g.currentText(act, day);
+  const cur = g.currentText(act, day, { articles: true });
   if (!cur) return null;
   const date = cur.since ?? cur.publication?.mo_date ?? act.mo_date;
   if (date > day) return null;

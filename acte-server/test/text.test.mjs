@@ -27,7 +27,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -72,6 +72,15 @@ function world(ctx) {
   text(ID.doarInceput, 0, [art(1, 'Se aprobă normele.'), art(2, 'x'.repeat(2000))]);
   form(ID.doarInceput, '2023-11-27', [{ k: 'u', u: { id: 'preambul', kind: 'preambul', label: 'Preambul', blocks: p('În temeiul Constituției') } }]);
   addRel(ctx, ID.modif, ID.doarInceput, 'modifica', null, '2026-12-10');
+
+  // OG nr. 7/2005: forma consolidată are articolele ordonanței, dar nu regulamentul pe care îl aprobă. La celălalt act,
+  // anexa lipsește din formă fiindcă a fost abrogată.
+  for (const [id, number, anexa] of [[ID.regulament, 915, null], [ID.anexaAbrogata, 916, '*) Anexa nr. 1 a fost abrogată.']]) {
+    const annex = (...texts) => ({ k: 'u', u: { id: 'anexa-1', kind: 'anexa', label: 'Anexa nr. 1', blocks: p(...texts) } });
+    act(id, number, 2005, 'pentru aprobarea regulamentului (act de test)', '2005-01-28');
+    text(id, 0, [art(1, 'Se aprobă regulamentul.'), art(2, 'Ordonanța intră în vigoare în 30 de zile.'), annex('Regulamentul. '.repeat(400))]);
+    form(id, '2014-09-01', [art(1, 'Se aprobă regulamentul, cu modificări.'), art(2, 'Ordonanța intră în vigoare în 30 de zile.'), ...(anexa ? [annex(anexa)] : [])]);
+  }
 
   // Constituția: fără forme consolidate, cu textul din 1991 și cel republicat în 2003.
   act(ID.constitutie, 914, 1991, 'revizuită și republicată (act de test)', '1991-11-21', { slug: 'constitutia-romaniei', kind: 'constitutie', kind_label: 'Constituția', cite: 'Constituția României', cite_norm: 'constitutia romaniei', number_norm: null, number_raw: null, status: 'in_vigoare', status_source: 'constitution', status_from: '1991-12-08', in_force_from: '1991-12-08', indexable: 1 });
@@ -130,6 +139,14 @@ test('pagina arată forma consolidată de azi, cu data ei și cu modificările d
   assert.match(plain(old), /Acesta e textul vechi, cum a apărut în Monitorul Oficial nr\. 900 din 29 ianuarie 1998, fără modificările de după/);
   assert.match(old, /<meta name="robots" content="noindex, follow">/);
   assert.ok(!old.includes(' data-proiecte'), 'nu și sub articolele textului vechi, care aveau alte numere');
+});
+
+test('forma consolidată fără regulament nu ține loc de text pe pagină, dar articolele ei rămân cele de azi', () => {
+  const kind = (id, more) => g.currentText(g.byId(id), TODAY, more).kind;
+  assert.deepEqual([kind(ID.regulament), kind(ID.regulament, { articles: true })], ['published', 'consolidated']);
+  assert.match(plain(page(ID.regulament)), /are o formă consolidată din 1 septembrie 2014, dar copia noastră nu are textul ei întreg/);
+  assert.equal(kind(ID.anexaAbrogata), 'consolidated', 'anexa scrisă ca abrogată nu lipsește');
+  assert.equal(kind(ID.doarInceput, { articles: true }), 'published', 'forma cu doar preambulul n-are articole de luat');
 });
 
 test('textul de azi, același pe pagină și în API: republicarea mai nouă decât forma, forma fără text, era cea mai nouă', () => {

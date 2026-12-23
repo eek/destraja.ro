@@ -166,22 +166,35 @@ export class Generation {
   /**
    * Textul pe care pagina actului și „ultima” din API îl arată întâi: cel mai nou dintre forma consolidată care se aplică în
    * ziua `today` și ultima republicare din Monitorul Oficial; altfel textul publicat. O formă din care copia noastră are
-   * doar preambulul nu ține loc de text: rămâne în `partial`. null: niciun text.
+   * doar preambulul sau din care lipsește grosul actului (regulamentul, anexa) nu ține loc de text: rămâne în `partial`.
+   * Cu `articles`, forma e bună și fără anexe: articolele ei sunt cele de azi. null: niciun text.
    * → { kind: 'consolidated' | 'republished' | 'published', doc, since, form, text, publication, partial }
    */
-  currentText(act, today) {
+  currentText(act, today, { articles = false } = {}) {
     const text = this.texts(act.id).at(-1) || null;
     const publication = text ? this.publicationOf(act, text) : null;
     const form = this.versionAt(act.id, today);
     const newer = text?.era > 0 && publication?.mo_date > form?.valid_from;
-    if (form && !newer && (!text || this.isWhole(form, text))) return { kind: 'consolidated', doc: form.doc, since: form.valid_from, form, text: null, publication: null, partial: null };
+    if (form && !newer && (!text || this.isWhole(form, text, articles))) return { kind: 'consolidated', doc: form.doc, since: form.valid_from, form, text: null, publication: null, partial: null };
     if (!text) return null;
     return { kind: text.era > 0 ? 'republished' : 'published', doc: text.doc, since: text.era > 0 ? publication?.mo_date ?? null : null, form: null, text, publication, partial: newer ? null : form };
   }
 
-  isWhole(form, text) {
+  isWhole(form, text, articles = false) {
     if (form.chars == null || form.chars >= 0.3 * text.chars) return true;
-    return (this.blob(form.doc).items || []).some((it) => it.k === 'u' && !FRAME.test(it.id || it.u?.id || ''));
+    const units = (hash) => this.doc(hash).items.filter((it) => it.k === 'u').map((it) => it.u);
+    const kept = new Map(units(form.doc).map((u) => [u.id, u]));
+    if (![...kept.keys()].some((id) => !FRAME.test(id))) return false;
+    if (articles) return true;
+    // Portalul pune uneori în forma consolidată doar articolele hotărârii, fără regulamentul pe care îl aprobă: dacă o parte
+    // cât jumătate din act (sau toate anexele, împreună) aproape dispare și nu scrie că e abrogată, forma nu e actul întreg.
+    const size = (u) => JSON.stringify(u?.blocks ?? []).length + (u?.children ?? []).reduce((n, c) => n + size(c), 0);
+    const parts = units(text.doc).map((u) => ({ id: u.id, was: size(u), is: size(kept.get(u.id)) }));
+    const total = parts.reduce((n, x) => n + x.was, 0);
+    const annexes = parts.filter((x) => x.id.startsWith('anexa'));
+    const sum = (key) => annexes.reduce((n, x) => n + x[key], 0);
+    const lost = (was, is, ids) => was >= total / 2 && is < was / 10 && !ids.some((id) => /abrogat/i.test(JSON.stringify(kept.get(id)?.blocks ?? '')));
+    return !parts.some((x) => lost(x.was, x.is, [x.id])) && !lost(sum('was'), sum('is'), annexes.map((x) => x.id));
   }
 
   /** Monitorul în care a apărut un text publicat: al publicării lui, nu al altei republicări a actului. */

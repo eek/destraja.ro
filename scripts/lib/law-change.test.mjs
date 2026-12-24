@@ -32,3 +32,9 @@ test('textul proiectului schimbat are propoziția lui; o analiză la zi, niciuna
   assert.equal(outdatedWhy(a, { analysis: [] }), null);
   assert.equal(outdatedWhy(a, { analysis: ['legea-în-vigoare'] }), null, 'fără bază salvată nu avem dovada');
 });
+
+test('un text completat de noi nu e un text schimbat (OUG nr. 47/2026)', () => {
+  const why = (slug) => outdatedWhy({ slug, updatedAt: '2026-12-04T23:07:41.296Z', coverage: { form: 'ordonanta' } }, { analysis: ['text'] });
+  assert.match(why('oug-47-2026'), /^Analiza din \d+ decembrie 2026 s-a făcut pe o copie incompletă a ordonanței/);
+  assert.match(why('plx-1-2026'), /^Textul proiectului s-a schimbat/);
+});

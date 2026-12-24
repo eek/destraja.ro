@@ -125,6 +125,8 @@ export interface BaselineAct {
   source?: string;
   /** Schimbările publicate după forma citită. */
   later?: { repeals?: boolean }[];
+  /** Pagina spune că actul e abrogat: textul din bază se arată, ca ultimul lui text. */
+  repealShown?: boolean;
   articles?: BaselineArticle[];
 }
 
@@ -863,10 +865,11 @@ function currentLines(a: BaselineArticle): string[] {
 }
 
 /**
- * Textul din bază e chiar cel de acum? Unul schimbat între timp nu e, nici al unui act abrogat. La textele de la Consiliul Legislativ, notele cu
+ * Textul din bază e chiar cel de acum? Unul schimbat între timp nu e, nici al unui act abrogat (în afară de cazul în care
+ * pagina o spune și îl arată ca ultimul text). La textele de la Consiliul Legislativ, notele cu
  * „Notă:” spun că litera lui diferă: o expresie înlocuită peste tot, o schimbare care se aplică abia mai târziu.
  */
-const isCurrent = (act: BaselineAct, a: BaselineArticle) => !a.changedBy && !act.later?.some((c) => c.repeals) && !((a.source ?? act.source) === 'consiliu' && a.notes?.some((n) => n.startsWith('Notă: ')));
+const isCurrent = (act: BaselineAct, a: BaselineArticle) => !a.changedBy && (act.repealShown || !act.later?.some((c) => c.repeals)) && !((a.source ?? act.source) === 'consiliu' && a.notes?.some((n) => n.startsWith('Notă: ')));
 
 /** Un articol: toate instrucțiunile lui din proiect, aplicate în ordine, sau motivul pentru care nu le îmbinăm. */
 function simulateArticle(a: BaselineArticle, units: Unit[], matched: Unit[] | null, missing: boolean, ordinance: boolean): ArticleSim {

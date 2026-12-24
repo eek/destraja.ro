@@ -201,22 +201,28 @@ export class Generation {
   /**
    * Textul pe care pagina actului și „ultima” din API îl arată întâi: cel mai nou dintre forma consolidată care se aplică în
    * ziua `today` și ultima republicare din Monitorul Oficial; altfel textul publicat. O formă din care copia noastră are
-   * doar preambulul sau din care lipsește grosul actului (regulamentul, anexa) nu ține loc de text: rămâne în `partial`.
-   * Cu `articles`, forma e bună și fără anexe: articolele ei sunt cele de azi. null: niciun text.
+   * doar preambulul sau din care lipsește grosul actului (regulamentul, anexa) nu ține loc de text: rămâne în `partial`, iar
+   * textul e al celei mai noi forme întregi de după republicare (OG nr. 92/2003: cea din 2014, nu republicarea din 2007).
+   * Cu `articles`, forma e bună și fără anexe: articolele ei sunt cele de azi (ale uneia mai vechi, nu). null: niciun text.
    * → { kind: 'consolidated' | 'republished' | 'published', doc, since, form, text, publication, partial }
    */
   currentText(act, today, { articles = false } = {}) {
     const text = this.texts(act.id).at(-1) || null;
     const publication = text ? this.publicationOf(act, text) : null;
-    const form = this.versionAt(act.id, today);
-    const newer = text?.era > 0 && publication?.mo_date > form?.valid_from;
-    if (form && !newer && (!text || this.isWhole(form, text, articles))) return { kind: 'consolidated', doc: form.doc, since: form.valid_from, form, text: null, publication: null, partial: null };
+    const newest = this.versionAt(act.id, today);
+    const republished = text?.era > 0 ? publication?.mo_date ?? '' : '';
+    const newer = !!newest && republished > newest.valid_from;
+    let form = newest && !newer && (!text || this.isWhole(newest, text, articles)) ? newest : null;
+    if (newest && !newer && !form && !articles)
+      form = this.versions(act.id).find((v) => v.doc && v.form_id !== newest.form_id && v.valid_from <= newest.valid_from && v.valid_from > republished && this.isWhole(v, text, articles, 0.6)) || null;
+    if (form) return { kind: 'consolidated', doc: form.doc, since: form.valid_from, form, text: null, publication: null, partial: form === newest ? null : newest };
     if (!text) return null;
-    return { kind: text.era > 0 ? 'republished' : 'published', doc: text.doc, since: text.era > 0 ? publication?.mo_date ?? null : null, form: null, text, publication, partial: newer ? null : form };
+    return { kind: text.era > 0 ? 'republished' : 'published', doc: text.doc, since: text.era > 0 ? publication?.mo_date ?? null : null, form: null, text, publication, partial: newer ? null : newest };
   }
 
-  isWhole(form, text, articles = false) {
-    if (form.chars == null || form.chars >= 0.3 * text.chars) return true;
+  /** `enough`: cât din textul publicat trebuie să aibă forma ca să nu-i mai căutăm părțile; la o formă mai veche, mai mult. */
+  isWhole(form, text, articles = false, enough = 0.3) {
+    if (form.chars == null || form.chars >= enough * text.chars) return true;
     const units = (hash) => this.doc(hash).items.filter((it) => it.k === 'u').map((it) => it.u);
     const kept = new Map(units(form.doc).map((u) => [u.id, u]));
     if (![...kept.keys()].some((id) => !FRAME.test(id))) return false;

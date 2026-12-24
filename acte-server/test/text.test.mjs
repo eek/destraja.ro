@@ -29,7 +29,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -75,6 +75,15 @@ function world(ctx) {
   text(ID.doarInceput, 0, [art(1, 'Se aprobă normele.'), art(2, 'x'.repeat(2000))]);
   form(ID.doarInceput, '2023-11-27', [{ k: 'u', u: { id: 'preambul', kind: 'preambul', label: 'Preambul', blocks: p('În temeiul Constituției') } }]);
   addRel(ctx, ID.modif, ID.doarInceput, 'modifica', null, '2026-12-10');
+
+  // OG nr. 92/2003: după republicare are o formă întreagă, iar formele de după ea au doar titlul.
+  act(ID.ciuntita, 899, 2003, 'privind procedura fiscală (act de test)', '2003-12-29');
+  text(ID.ciuntita, 0, [art(1, 'Textul din 2003.'), art(2, 'x'.repeat(2000))]);
+  text(ID.ciuntita, 1, [art(1, 'Textul republicat în 2007.'), art(2, 'x'.repeat(2000))]);
+  pub(ID.ciuntita, 1, 513, '2007-07-31');
+  form(ID.ciuntita, '2006-01-01', [art(1, 'Forma din 2006.'), art(2, 'x'.repeat(2000))]);
+  form(ID.ciuntita, '2014-07-28', [art(1, 'Forma din 2014.'), art(2, 'x'.repeat(2000))]);
+  form(ID.ciuntita, '2015-12-22', [{ k: 'u', u: { id: 'preambul', kind: 'preambul', label: 'Preambul', blocks: p('COD PR FISCALA 24/12/2003') } }]);
 
   // OG nr. 7/2005: forma consolidată are articolele ordonanței, dar nu regulamentul pe care îl aprobă. La celălalt act,
   // anexa lipsește din formă fiindcă a fost abrogată.
@@ -216,6 +225,16 @@ test('forma consolidată fără regulament nu ține loc de text pe pagină, dar 
   assert.match(plain(page(ID.regulament)), /are o formă consolidată din 1 septembrie 2014, dar copia noastră nu are textul ei întreg/);
   assert.equal(kind(ID.anexaAbrogata), 'consolidated', 'anexa scrisă ca abrogată nu lipsește');
   assert.equal(kind(ID.doarInceput, { articles: true }), 'published', 'forma cu doar preambulul n-are articole de luat');
+});
+
+test('când cea mai nouă formă e doar un titlu, textul e al celei mai noi forme întregi de după republicare, spus ca atare', () => {
+  const cur = g.currentText(g.byId(ID.ciuntita), TODAY);
+  assert.deepEqual([cur.kind, cur.since, cur.partial?.valid_from], ['consolidated', '2014-07-28', '2015-12-22']);
+  const t = plain(page(ID.ciuntita));
+  assert.ok(t.includes('Forma din 2014.') && !t.includes('Textul republicat în 2007.'));
+  assert.match(t, /Portalul Legislativ are o formă consolidată din 22 decembrie 2015, dar copia noastră nu are textul ei întreg/);
+  assert.equal(g.currentText(g.byId(ID.ciuntita), TODAY, { articles: true }).kind, 'republished', 'articolele unei forme mai vechi nu sunt cele de azi');
+  assert.equal(g.currentText(g.byId(ID.ciuntita), '2014-08-01').partial, null);
 });
 
 test('un act din care au rămas unul-două articole spune care', () => {

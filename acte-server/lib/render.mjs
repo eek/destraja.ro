@@ -833,8 +833,8 @@ function currentSection(g, act, cur, { page = 1, today }) {
     const after = g.changesAfter(act.id, cur.since);
     if (after.length)
       warn = amber(html`Acesta nu e textul de azi: de la ${cur.kind === 'republished' ? 'republicare' : 'publicare'} l-${after.length === 1 ? 'a schimbat un act' : `au schimbat ${countWord(after.length, 'act', 'acte')}`}: ${changesList(g, after)}. Nu avem o formă consolidată cu aceste modificări.${onPortal('Caut-o')}`);
-    if (cur.partial) warn = html`${warn}${amber(html`Portalul Legislativ are o formă consolidată din ${dateRo(cur.partial.valid_from)}, dar copia noastră nu are textul ei întreg: <a href="${portalUrl(cur.partial.form_id)}" rel="noopener">deschide-o acolo</a>.`)}`;
   }
+  if (cur.partial) warn = html`${warn}${amber(html`Portalul Legislativ are o formă consolidată din ${dateRo(cur.partial.valid_from)}, dar copia noastră nu are textul ei întreg: <a href="${portalUrl(cur.partial.form_id)}" rel="noopener">deschide-o acolo</a>.`)}`;
   const links = [
     first && html`<a class="${C.quiet}" href="${actPath(act, '/publicat')}">Textul publicat inițial</a>`,
     versions.some((v) => v.doc) && html`<a class="${C.quiet}" href="${actPath(act, `/forma/${versions.find((v) => v.doc).valid_from}`)}">Textul la altă dată</a>`,
@@ -859,7 +859,7 @@ function missingAnnexes(g, act, cur, first) {
 }
 
 /** Proiectele se pun sub articole doar când textul de pe pagină e cel de azi (altfel articolele pot avea alte numere). */
-const panelsOn = (g, act, cur) => cur?.kind === 'consolidated' || (!!cur && !g.changesAfter(act.id, cur.since).length);
+const panelsOn = (g, act, cur) => (cur?.kind === 'consolidated' && !cur.partial) || (!!cur && !g.changesAfter(act.id, cur.since).length);
 
 const jump = (href, label, attrs = '') => html`<a class="rounded-full border border-line px-3 py-1.5 text-body hover:bg-sunken" href="${href}"${raw(attrs)}>${label}</a>`;
 
@@ -910,7 +910,7 @@ ${footerNote(g, (act.flags || []).includes('suspect_consolidation') ? html`<p cl
 </article>
 </div>`;
 
-  const upToDate = cur?.kind === 'consolidated' && !newerEdition(g, act) && !['abrogat', 'respins', 'expirat'].includes(g.statusShown(act));
+  const upToDate = cur?.kind === 'consolidated' && !cur.partial && !newerEdition(g, act) && !['abrogat', 'respins', 'expirat'].includes(g.statusShown(act));
   return layout(tpl, {
     title: `${act.cite}${act.title ? ` ${shorten(act.title, 90)}` : ''}: ${upToDate ? 'textul actualizat' : 'textul'} și modificările | destrajă.ro`,
     description: `${upToDate ? `Textul consolidat din ${dateRo(cur.since)}. ` : ''}${st.verified && st.changes ? `${sentence} ` : ''}${act.cite}${act.title ? ` ${shorten(act.title, 160)}` : ''}. ${moLine(act) || ''}`.trim().slice(0, 300),

@@ -2,7 +2,7 @@
   "billId": "PL-x 41/2025",
   "slug": "plx-41-2025",
   "version": "senat",
-  "updatedAt": "2026-12-11T21:04:49.505Z",
+  "updatedAt": "2026-12-24T10:16:20.053Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -12,6 +12,7 @@
     "memoSupplied": 28207,
     "marker": "SF-E62830BA"
   },
+  "promptVersion": "22e2cc3b",
   "baseline": {
     "method": "baseline-v2",
     "file": "data/baseline/plx-41-2025.json",
@@ -25,40 +26,98 @@
     "articlesShown": 1,
     "articleCap": 8000,
     "articlesCut": 0,
-    "chars": 2852,
+    "chars": 3010,
     "truncated": false,
     "included": true,
     "key": "74b48f6c76b18d6e"
   },
   "consensus": {
-    "riskScore": 6,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
-    "plainTitle": "Stocarea CO₂: autorizare rapidă și avantaje pentru operatorii existenți",
-    "summaryTlDr": "Operarea unui sit fără autorizație atrage răspundere penală, iar fabricile și noii operatori pot întâmpina acces limitat dacă infrastructura este rezervată integral proprietarului sau primilor săi clienți. Proiectul sprijină decarbonizarea, dar avantajele acordate operatorilor existenți necesită garanții mai clare pentru concurență.",
-    "initiatorClaim": "Guvernul urmărește dezvoltarea rapidă a transportului și stocării geologice a CO₂, pentru reducerea emisiilor și continuarea activității industriilor greu de decarbonizat. Folosirea datelor și infrastructurii petroliere existente ar trebui să reducă etapele administrative redundante.",
-    "realityCheck": "Ordonanța incriminează operarea fără autorizație și permite titularilor acordurilor petroliere să primească direct autorizații de stocare, în condiții determinate; proprietarii sau operatorii infrastructurii primesc o prioritate care poate acoperi întreaga capacitate. Articolul unic aprobă fără modificări OUG nr. 139/2024, astfel încât efectele analizate provin din ordonanța deja intrată în vigoare, nu apar pentru prima dată prin aprobarea parlamentară. Simplificarea nu elimină expres cerințele generale de protecție a mediului, dar poate îngreuna intrarea concurenților și accesul fabricilor fără contracte inițiale.",
+    "plainTitle": "Companiile petroliere pot primi direct autorizații de stocare a CO2 în subteran",
+    "summaryTlDr": "Firmele fără acord petrolier pierd șansa de a concura pentru siturile din perimetrele petroliere, iar fabricile care vin mai târziu pot găsi toată capacitatea de stocare deja rezervată. Scopul climatic este legitim, dar avantajele date primilor veniți au prea puține limite scrise în lege.",
+    "initiatorClaim": "Guvernul spune că vrea să accelereze autorizarea transportului și stocării geologice a CO2, pentru ca România să își îndeplinească obligațiile climatice europene până în 2030. Susține că astfel industria grea se poate decarboniza fără să se închidă și fără să piardă locuri de muncă.",
+    "realityCheck": "Titularii de acorduri petroliere în vigoare pot obține direct autorizația de stocare în perimetrele lor, fără explorare prealabilă, dacă situl este deja caracterizat și dovedesc competență tehnică și financiară. Proprietarii și operatorii de rețele și situri pot folosi cu prioritate chiar întreaga capacitate, pentru ei și pentru primii clienți cu contracte ferme, înainte ca alții să primească acces. Ordonanța este în vigoare din decembrie 2024, iar legea o aprobă fără nicio modificare, lăsând multe reguli esențiale pe seama ordinelor ANRMPSG și ANRE.",
     "affectedGroups": [
       "IMM & Antreprenori",
-      "Justiție & Drepturi Civile",
-      "Agricultură & Mediu"
+      "Agricultură & Mediu",
+      "Justiție & Drepturi Civile"
     ],
     "senatForm": {
-      "articleRef": "Art. I pct. 9 – art. 22 alin. (3) lit. d)",
-      "proposalContent": "La art. 22 alin. (3) lit. d), textul de după primul punct și virgulă se înlocuiește cu: «Prioritatea se limitează la capacitatea și durata justificate prin nevoi proprii sau contracte ferme. Capacitatea neutilizată se oferă terților transparent și nediscriminatoriu. ANRE și ANRMPSG verifică rezervările, potrivit competențelor.»",
-      "argumentation": "Rezervarea întregii capacități, fără limite explicite de durată și utilizare, poate exclude fabricile și noii furnizori de servicii CCS. Propunerea protejează investițiile, dar face prioritatea verificabilă și asigură accesul la capacitatea neutilizată, în acord cu art. 21 din Directiva 2009/31/CE.",
-      "otherComments": "Propunere pentru comisiile de raport ale Camerei Deputaților, preluabilă de un deputat ca amendament. Evaluarea privește forma Senatului furnizată. Verificarea online nu a fost disponibilă; forma istorică integrală și evoluțiile legislative ulterioare nu au putut fi confirmate."
+      "articleRef": "Art. I pct. 9 - art. 22 alin. (3) lit. d)",
+      "proposalContent": "La finalul lit. d) se adaugă: „Dreptul prioritar se exercită pentru cel mult 70% din capacitatea anuală de transport sau de stocare. Capacitatea rămasă și cea rezervată, dar neutilizată, se oferă terților în mod transparent și nediscriminatoriu, potrivit procedurilor aprobate de ANRE și ANRMPSG.”",
+      "argumentation": "Textul permite operatorului să rezerve integral capacitatea pentru sine și primii clienți, înainte de accesul terților. Art. 21 din Directiva 2009/31/CE cere acces transparent și nediscriminatoriu. Un plafon protejează investiția, dar lasă loc și fabricilor mai mici, care altfel riscă să nu aibă unde să își stocheze emisiile.",
+      "otherComments": "La art. 22¹ lit. a) și b), normele ar trebui elaborate de ANRE cu consultare publică, nu de „părțile interesate”, termen nedefinit. La art. 7 alin. (8¹), cererea și proiectul de autorizație ar trebui publicate, cu termen pentru observații. Plafonul de 70% este o propunere și poate fi ajustat de comisii."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 90275,
+      "sourceEndMarker": "SF-E62830BA",
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "plainTitle": "Stocarea CO2: prioritate de 100% pentru petroliști și reguli-cheie date prin ordin",
+      "verdictShort": "Deși răspunde unei obligații europene reale privind stocarea CO2, ordonanța le permite actualilor titulari de acorduri petroliere să obțină direct situri de stocare și să rezerve integral capacitatea pentru ei și primii clienți, riscând să blocheze accesul celorlalte fabrici din România. În plus, lasă regimul activelor petroliere ale statului și retragerea autorizațiilor la simple ordine de agenție și creează o infracțiune nouă printr-o OUG care acordă 18 luni pentru normele de aplicare.",
+      "initiatorClaim": "Guvernul susține că modifică de urgență OUG 64/2011 pentru a accelera construirea infrastructurii de captare, transport și stocare a dioxidului de carbon, astfel încât România să își atingă cota UE de circa 9 milioane de tone pe an până în 2030 și să salveze locurile de muncă din industria grea.",
+      "realityCheck": "Producătorii industriali care nu dețin perimetre petroliere (ciment, chimie, metalurgie, IMM-uri industriale) pot fi excluși din infrastructura de CO2, deoarece operatorii și titularii actuali de acorduri petroliere primesc acces direct la zăcăminte și dreptul prioritar de a ocupa până la 100% din capacitatea de transport și stocare. Concomitent, administratorii și operatorii pot răspunde penal pentru „operare” fără autorizație (închisoare de la 3 luni la 1 an sau amendă), deși termenul nu e definit clar, iar conversia infrastructurii petroliere care trebuia să revină statului este scoasă din lege și trimisă la un ordin al președintelui ANRMPSG.",
+      "blindSpotsCaught": "Art. 7 alin. (8^3) citează doar art. 44 alin. (1) din Legea petrolului nr. 238/2004 (publicarea încetării concesiunii), ocolind tacit alin. (2), care impune restituirea către stat, în deplină proprietate, a bunurilor și investițiilor petroliere. De asemenea, Art. II acordă 18 luni pentru elaborarea normelor secundare — ceea ce contrazice urgența invocată pentru adoptarea OUG (trecută tacit prin Senat) — iar la art. 22^1 lit. a)-b) redactarea normelor tehnice ale rețelei de transport CO2 este lăsată „părților interesate”, creând risc de capturare a reglementării.",
+      "constitutionalityNote": "Există vulnerabilități serioase pe patru paliere: (1) art. 115 alin. (4) — introducerea unei infracțiuni și modificarea regimului concesiunilor prin OUG, deși nu există niciun sit activ și Art. II acordă 18 luni pentru legislația secundară, lipsind urgența reală; (2) art. 1 alin. (5) și art. 23 alin. (12) — lipsa de previzibilitate a infracțiunii de „operare” (art. 24^1) și delegarea prin ordin a cazurilor de retragere a autorizației de explorare (art. 6 alin. 14); (3) art. 136 — regimul conversiei bunurilor de retur ale statului lăsat la ordin de agenție; (4) art. 135 — afectarea concurenței loiale prin rezervarea integrală a capacității.",
+      "euLawNote": "Se aplică Directiva 2009/31/CE (Directiva CCS) și Regulamentul (UE) 2024/1735 (Net-Zero Industry Act – NZIA). Deși NZIA (art. 20 și 23) obligă producătorii de petrol și gaze din UE să dezvolte capacități de injectare (cca 9 Mt/an pentru România până în 2030), art. 21 din Directiva 2009/31/CE impune acces transparent și nediscriminatoriu al potențialilor utilizatori la transport și stocare; transformarea excepției privind nevoile rezonabile ale operatorului într-un drept prioritar de a ocupa 100% din capacitate (art. 22 alin. 3 lit. d) riscă să încalce Directiva CCS și regulile UE de concurență (art. 102 TFUE).",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Agricultură & Mediu",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Blocarea terților și monopol de facto (Art. I pct. 7 și 9 – art. 7 alin. 8^1 și art. 22 alin. 3 lit. d): titularii actuali de acorduri petroliere primesc direct, fără competiție și explorare prealabilă, autorizația de stocare pe perimetrele lor, iar operatorii rețelelor și siturilor capătă drept prioritar să folosească integral (100%) capacitatea pentru CO2 propriu sau al primilor clienți cu contracte ferme, lăsând pe dinafară celelalte fabrici care au nevoie de stocare.",
+        "Infrastructura petrolieră de retur a statului convertită prin ordin de agenție (Art. I pct. 7 – art. 7 alin. 8^2 și 8^3): la încetarea acordului petrolier, art. 44 alin. (2) din Legea petrolului nr. 238/2004 obligă concesionarul să restituie statului bunurile concesionate și investițiile aferente, însă OUG trimite la un simplu ordin al președintelui ANRMPSG condițiile de conversie a acestor active în infrastructură de stocare CO2, fără reguli primare privind proprietatea statului sau compensarea.",
+        "Infracțiune nouă prin OUG nejustificat de urgentă și delegare legislativă excesivă (Art. I pct. 5, 11, 12 și Art. II): operarea fără autorizație a unui sit de stocare devine infracțiune (pedepsită cf. art. 348 Cod penal – 3 luni la 1 an închisoare sau amendă) fără a defini ce acte intră în „operare”, cazurile de retragere a autorizației de explorare se stabilesc doar prin ordin ANRMPSG (art. 6 alin. 14), iar normele tehnice și operaționale pentru conductele de CO2 sunt elaborate chiar de „părțile interesate” și doar aprobate de ANRE (art. 22^1 lit. a-b)."
+      ],
+      "senatForm": {
+        "articleRef": "Art. I pct. 9 (art. 22 alin. 3 lit. d)",
+        "proposalContent": "La art. 22 alin. (3) lit. d), se elimină rezervarea integrală a capacității. Dreptul prioritar al operatorului și al primilor utilizatori cu contracte ferme se limitează la o cotă maximă aprobată de ANRE/ANRMPSG cu avizul Consiliului Concurenței, asigurând accesul nediscriminatoriu al terților la rețeaua de transport și la siturile de stocare.",
+        "argumentation": "Rezervarea a 100% din capacitate pentru operator sau primii clienți, cumulată cu autorizarea directă a petroliștilor (art. 7 alin. 8^1), creează un monopol de facto. Art. 21 din Directiva 2009/31/CE cere acces nediscriminatoriu al terților; fără o limită și aviz de concurență, celelalte fabrici pot fi excluse de la stocarea CO2.",
+        "otherComments": "Solicităm și clarificarea prin lege a regimului bunurilor de retur convertite (art. 7 alin. 8^2 vs. art. 44 alin. 2 din Legea 238/2004), stabilirea în lege a cazurilor de retragere a autorizației (art. 6 alin. 14), elaborarea normelor tehnice de ANRE, nu de „părțile interesate” (art. 22^1), și definirea clară a „operării” la infracțiunea din art. 24^1."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "claude-opus-5-6",
+      "durationMs": 41071,
+      "sourceEndMarker": "SF-E62830BA",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Companiile petroliere pot primi direct autorizații de stocare a CO2 în subteran",
+      "verdictShort": "Firmele fără acord petrolier pierd șansa de a concura pentru siturile din perimetrele petroliere, iar fabricile care vin mai târziu pot găsi toată capacitatea de stocare deja rezervată. Scopul climatic este legitim, dar avantajele date primilor veniți au prea puține limite scrise în lege.",
+      "initiatorClaim": "Guvernul spune că vrea să accelereze autorizarea transportului și stocării geologice a CO2, pentru ca România să își îndeplinească obligațiile climatice europene până în 2030. Susține că astfel industria grea se poate decarboniza fără să se închidă și fără să piardă locuri de muncă.",
+      "realityCheck": "Titularii de acorduri petroliere în vigoare pot obține direct autorizația de stocare în perimetrele lor, fără explorare prealabilă, dacă situl este deja caracterizat și dovedesc competență tehnică și financiară. Proprietarii și operatorii de rețele și situri pot folosi cu prioritate chiar întreaga capacitate, pentru ei și pentru primii clienți cu contracte ferme, înainte ca alții să primească acces. Ordonanța este în vigoare din decembrie 2024, iar legea o aprobă fără nicio modificare, lăsând multe reguli esențiale pe seama ordinelor ANRMPSG și ANRE.",
+      "blindSpotsCaught": "Art. 7 alin. (8³) spune că acordul petrolier încetează parțial „potrivit art. 44 alin. (1)” din Legea petrolului, dar acel alineat reglementează publicarea și înscrierea deciziei de încetare. Art. 44 alin. (2) cere restituirea bunurilor concesionate, inclusiv a investițiilor legate nemijlocit de operațiunile petroliere, iar ordonanța nu explică în ce fel se împacă această obligație cu conversia lor pentru stocarea CO2. În plus, urgența invocată contrastează cu termenul de 18 luni pentru normele de aplicare, care s-a împlinit în iunie 2026.",
+      "constitutionalityNote": "Nu se vede o neconstituționalitate evidentă și nici o aplicare retroactivă: autorizațiile și încetarea parțială a acordurilor produc efecte pentru viitor, la cererea titularului. Există însă puncte vulnerabile: claritatea legii (art. 1 alin. (5)), din cauza expresiei nedefinite „părțile interesate” și a trimiterii la art. 44 din Legea petrolului, și protecția concurenței loiale (art. 135 alin. (2) lit. a)), din cauza autorizării directe și a rezervării integrale a capacității. Urgența cerută de art. 115 alin. (4) este motivată prin obligațiile UE pentru 2030, dar termenul de 18 luni pentru norme slăbește argumentul. Infracțiunea de la art. 24¹ are temei și pedeapsă determinabile, conform art. 23 alin. (12). Adoptarea tacită de către Senat este permisă de art. 115 alin. (5).",
+      "euLawNote": "Se aplică Directiva 2009/31/CE privind stocarea geologică a CO2. Art. 6 cere ca procedurile de autorizare să fie deschise tuturor entităților cu capacitățile necesare și bazate pe criterii obiective, publicate și transparente, iar art. 21 cere acces transparent și nediscriminatoriu la rețele și situri. Directiva admite protejarea nevoilor rezonabile și justificate ale operatorului, dar o prioritate care poate acoperi toată capacitatea riscă să golească de conținut accesul terților. Regulamentul (UE) 2024/1735 susține accelerarea proiectelor, prin ținta UE de injectare de 50 de milioane de tone pe an până în 2030, însă nu înlătură cerințele directivei.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Agricultură & Mediu",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Fabricile și firmele care nu sunt printre primii clienți pot rămâne fără loc de stocare sau transport: art. 22 alin. (3) lit. d) permite operatorului să rezerve „integral” capacitatea pentru CO2 propriu și pentru primii utilizatori cu angajamente ferme, înainte de accesul celorlalți.",
+        "Firmele fără acord petrolier nu pot concura prin această procedură pentru siturile din perimetrele petroliere: art. 7 alin. (8¹) prevede emiterea autorizației direct titularului acordului, la cererea lui. Condițiile privind datele sitului și competența sunt cumulative, dar textul nu cere anunț public sau compararea ofertelor.",
+        "Cine operează un sit de stocare fără autorizație comite o infracțiune (art. 24¹). Trimiterea la art. 348 din Codul penal înseamnă închisoare de la 3 luni la un an sau amendă. Fapta este descrisă destul de clar și sancțiunea nu pare excesivă față de riscurile activității.",
+        "Normele tehnice și reglementările operaționale pentru rețelele de CO2 sunt elaborate de „părțile interesate” și doar aprobate de ANRE (art. 22¹ lit. a) și b)). Termenul nu este definit, deci chiar viitorii operatori își pot scrie regulile.",
+        "Acordul petrolier încetează pentru porțiunea devenită sit de stocare, iar condițiile de abandonare sau conversie a infrastructurii petroliere sunt lăsate la nivelul unui ordin al președintelui ANRMPSG (art. 7 alin. (8²) și (8³)). Titularul rămâne răspunzător, potrivit Legii petrolului, pentru restul perimetrului."
+      ],
+      "senatForm": {
+        "articleRef": "Art. I pct. 9 - art. 22 alin. (3) lit. d)",
+        "proposalContent": "La finalul lit. d) se adaugă: „Dreptul prioritar se exercită pentru cel mult 70% din capacitatea anuală de transport sau de stocare. Capacitatea rămasă și cea rezervată, dar neutilizată, se oferă terților în mod transparent și nediscriminatoriu, potrivit procedurilor aprobate de ANRE și ANRMPSG.”",
+        "argumentation": "Textul permite operatorului să rezerve integral capacitatea pentru sine și primii clienți, înainte de accesul terților. Art. 21 din Directiva 2009/31/CE cere acces transparent și nediscriminatoriu. Un plafon protejează investiția, dar lasă loc și fabricilor mai mici, care altfel riscă să nu aibă unde să își stocheze emisiile.",
+        "otherComments": "La art. 22¹ lit. a) și b), normele ar trebui elaborate de ANRE cu consultare publică, nu de „părțile interesate”, termen nedefinit. La art. 7 alin. (8¹), cererea și proiectul de autorizație ar trebui publicate, cu termen pentru observații. Plafonul de 70% este o propunere și poate fi ajustat de comisii."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "codex": {
       "model": "codex",
@@ -95,5 +154,37 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-24T10:16:20.053Z",
+    "checkedAt": "2026-12-24T12:18:16.158Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Este clar definită noua infracțiune de operare fără autorizație?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Infracțiunea e neclară, pentru că legea nu definește ce înseamnă „operare”, deci e vulnerabilă constituțional.",
+            "said": "fără a defini ce acte intră în „operare”"
+          },
+          {
+            "model": "claude",
+            "says": "Fapta este descrisă suficient de clar, iar pedeapsa este determinabilă și nu pare excesivă.",
+            "said": "Fapta este descrisă destul de clar și sancțiunea nu pare excesivă față de riscurile activității."
+          },
+          {
+            "model": "codex",
+            "says": "Textul identifică activitatea interzisă și pedeapsa, iar trimiterea la Codul penal nu este, singură, neconstituțională.",
+            "said": "incriminarea identifică activitatea interzisă și trimite la o pedeapsă stabilită prin Codul penal; această tehnică nu este, singură, neconstituțională."
+          }
+        ],
+        "text": "Textul numește fapta, adică operarea unui sit fără autorizație de stocare, și stabilește pedeapsa prin trimitere la art. 348 din Codul penal. Nu definește însă separat „operarea”, așa că nu lămurește singur cine are dreptate.",
+        "article": "art. I pct. 12 (art. 24¹ din OUG nr. 64/2011)",
+        "quote": "Operarea unui sit de stocare fără deținerea autorizației de stocare a dioxidului de carbon constituie infracțiune și se pedepsește potrivit art. 348 din Legea nr. 286/2009 privind Codul penal"
+      }
+    ]
   }
 }

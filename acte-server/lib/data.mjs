@@ -31,13 +31,15 @@ const isRepealed = (unit) => {
   return rows.some((l) => REPEALED_ROW.test(l)) && rows.every((l) => REPEALED_ROW.test(l) || CHANGE_ROW.test(l));
 };
 // „Abrogat.” cu altceva lipit dedesubt (semnătura, „Anexa nr. 1 Abrogată.”, titlul secțiunii care urmează): nu e un articol rămas.
-const startsRepealed = (unit) => {
-  const rows = (unit.blocks ?? []).filter((b) => b.t !== 'note').flatMap((b) => String(b.text ?? '').split('\n')).map((l) => l.trim());
-  return /^(?:\*+\)\s*)?abrogat[ăe]?(?!\p{L})/iu.test(rows.find((l) => l && !/^\*+\)?$/.test(l)) ?? '');
-};
+const firstRow = (unit) => (unit.blocks ?? []).filter((b) => b.t !== 'note').flatMap((b) => String(b.text ?? '').split('\n')).map((l) => l.trim()).find((l) => l && !/^\*+\)?$/.test(l)) ?? '';
+const startsRepealed = (unit) => /^(?:\*+\)\s*)?abrogat[ăe]?(?!\p{L})/iu.test(firstRow(unit));
+// Abrogat cel puțin la început: și „(1) Abrogat.”, și formele vechi, unde sub titlu stă numai nota („a fost abrogat de pct. 1 …”).
+// „Sunt abrogate următoarele …” e un articol care abrogă altceva.
+const REPEAL_FIRST = /^(?:\*+\)\s*)?(?:\(1\)\s*)?(?:(?:art\S*\s+\S+\s+)?(?:a|au) fost abrogat|abrogat)[ăe]?(?!\p{L})/iu;
 const FRAME = /^(?:preambul|formula|nota-)/;
 // Felurile de acte care nu sunt anexa altuia, nici când le lipsește numărul.
 const STANDALONE = /^(?:lege|oug|og|hg|cod|decret|decret-lege|ordin|decizie|hotarare|rectificare|comunicat)(?:-|$)/;
+const HEADER_ONLY = 6000; // caractere
 const isArticleItem = (it) => it.k === 'u' && /^art-/.test(it.u?.id ?? it.id ?? '');
 
 const SMALL_WORDS = new Set(['a', 'al', 'ale', 'ai', 'și', 'de', 'din', 'în', 'la', 'cu', 'pe', 'lângă', 'pentru', 'privind']);
@@ -248,19 +250,30 @@ export class Generation {
 
   /** O formă din copia noastră are cam tot textul actului? Fără text publicat, o comparăm cu cea mai lungă formă. */
   isWholeForm(act, form) {
-    // Cu textul de atunci: o formă din 2010 nu e incompletă fiindcă actul, republicat în 2015, a crescut.
+    // Și cu textul de atunci, și cu ultimul: oricare poate fi el însuși ciuntit. Codul consumului republicat are la noi 16
+    // caractere, iar Codul silvic din 2008, 36; numai cu unul din ele, o formă fără articole ar trece drept întreagă.
     const texts = this.texts(act.id);
-    const like = texts.findLast((t) => t.era > 0 && this.publicationOf(act, t)?.mo_date <= form.valid_from) ?? texts.find((t) => !(t.era > 0)) ?? texts.at(-1) ?? this.versions(act.id).filter((v) => v.doc).sort((a, b) => (b.chars ?? 0) - (a.chars ?? 0))[0];
-    return !like || this.isWhole(form, like);
+    const then = texts.findLast((t) => t.era > 0 && this.publicationOf(act, t)?.mo_date <= form.valid_from) ?? texts.find((t) => !(t.era > 0));
+    const like = [...new Set([then, texts.at(-1)])].filter(Boolean);
+    if (!like.length) like.push(...this.versions(act.id).filter((v) => v.doc).sort((a, b) => (b.chars ?? 0) - (a.chars ?? 0)).slice(0, 1));
+    return like.every((t) => this.isWhole(form, t));
   }
 
   /** `enough`: cât din textul publicat trebuie să aibă forma ca să nu-i mai căutăm părțile; la o formă mai veche, mai mult. */
   isWhole(form, text, articles = false, enough = 0.3) {
+    const count = (hash) => this.docShallow(hash).items.filter(isArticleItem).length;
+    // Din unele forme au rămas doar titlul și lista actelor care le-au modificat (act-35470: 911 cuvinte, niciunul din cele 31 de
+    // articole). O formă lungă fără articole e însă, de obicei, chiar actul: articolele din textul publicat sunt ale ordinului
+    // care îl aprobă sau ale altei anexe (cod-de-bune-2021: cele 22 sunt ale Programului de acțiune, tipărit după Cod).
+    if (form.chars < HEADER_ONLY && form.doc && text.doc && form.chars < text.chars && !count(form.doc) && count(text.doc) >= 5) return false;
     if (form.chars == null || form.chars >= enough * text.chars) return true;
     const units = (hash) => this.doc(hash).items.filter((it) => it.k === 'u').map((it) => it.u);
     const kept = new Map(units(form.doc).map((u) => [u.id, u]));
     if (![...kept.keys()].some((id) => !FRAME.test(id))) return false;
     if (articles) return true;
+    // Scurtă fiindcă articolele i-au fost abrogate, nu fiindcă ne lipsesc: Legea nr. 40/1991, cu 39 din 43 abrogate în 2010.
+    const repealed = [...kept.values()].filter((u) => /^art-/.test(u.id) && REPEAL_FIRST.test(firstRow(u))).length;
+    if (repealed && repealed * 2 >= Math.max(count(form.doc), count(text.doc))) return true;
     // Portalul pune uneori în forma consolidată doar articolele hotărârii, fără regulamentul pe care îl aprobă: dacă o parte
     // cât jumătate din act (sau toate anexele, împreună) aproape dispare și nu scrie că e abrogată, forma nu e actul întreg.
     const size = (u) => JSON.stringify(u?.blocks ?? []).length + (u?.children ?? []).reduce((n, c) => n + size(c), 0);

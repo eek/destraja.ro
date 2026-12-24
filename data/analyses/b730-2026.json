@@ -32,10 +32,10 @@
   "consensus": {
     "riskScore": 4,
     "riskLevel": "yellow",
-    "plainTitle": "Convocările la asociația de proprietari: afiș la avizier plus e-mail/SMS, fără tabel semnat și fără scrisori recomandate",
+    "plainTitle": "Convocările la asociația de proprietari: afiș la avizier plus e-mail/SMS pentru cine optează, fără tabel semnat și fără scrisori recomandate",
     "summaryTlDr": "Simplificarea este utilă și reduce costuri reale pentru asociații. Proprietarii care nu locuiesc în bloc și nu își lasă e-mailul sau telefonul vor fi convocați doar prin afișul de la avizier. La adunarea reconvocată se poate decide cu oricâți proprietari prezenți, iar hotărârile îi obligă și pe ei la plată.",
     "initiatorClaim": "Inițiatorii vor să elimine tabelul nominal convocator și scrisorile recomandate, considerate costisitoare și învechite. În locul lor propun afișarea la avizier ca regulă și transmiterea electronică pentru proprietarii care o aleg, fără confirmare de primire.",
-    "realityCheck": "Proprietarii care nu au comunicat date de contact, mai ales cei plecați în alt oraș sau în străinătate, pierd scrisoarea recomandată pe care o primeau acum dacă nu semnau tabelul. Ei se consideră convocați doar prin afișul de la avizier, uneori cu numai 3 zile înainte, pentru adunările extraordinare sau reconvocate. La adunarea reconvocată, o minoritate prezentă poate adopta hotărâri care obligă toți proprietarii la plata lucrărilor și cheltuielilor (art. 48 alin. 5, nemodificat). Proiectul reduce și controlul asupra hotărârilor: acestea vor fi semnate doar de președinte, de secretar (membru al comitetului executiv) și de cenzor, nu de toți cei prezenți. Legea nu spune cum se dovedește afișarea sau expedierea electronică.",
+    "realityCheck": "Proprietarii care nu au comunicat date de contact, mai ales cei plecați în alt oraș sau în străinătate, pierd scrisoarea recomandată pe care o primeau acum dacă nu semnau tabelul. Ei se consideră convocați doar prin afișul de la avizier, uneori cu numai 3 zile înainte, pentru adunările extraordinare sau reconvocate. La adunarea reconvocată, o minoritate prezentă poate adopta hotărâri care obligă toți proprietarii la plata lucrărilor și cheltuielilor (art. 48 alin. 5, nemodificat). Proiectul reduce și controlul asupra hotărârilor: acestea vor fi semnate doar de președinte, de secretar (membru al comitetului executiv, unde acesta există) și de cenzor, nu de toți cei prezenți. Legea nu spune cum se dovedește afișarea sau expedierea electronică.",
     "affectedGroups": [
       "Proprietari & Imobiliare",
       "Justiție & Drepturi Civile",
@@ -149,5 +149,38 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:40:53.175Z",
+    "checkedAt": "2026-12-24T12:25:44.114Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Convocările la asociația de proprietari: afiș la avizier plus e-mail/SMS, fără tabel semnat și fără scrisori recomandate",
+        "proofs": [
+          {
+            "wrong": "plus e-mail/SMS",
+            "why": "E-mailul sau SMS-ul ajunge doar la proprietarii care și-au comunicat datele de contact. Ceilalți sunt convocați numai prin afișul de la avizier, deci titlul nu poate sugera că toți primesc mesaj.",
+            "quote": "Proprietarii care nu au comunicat datele de contact potrivit art. 30 alin. (2¹) se consideră convocați doar prin afișare la avizier.",
+            "article": "art. I pct. 2 (art. 47 alin. (4))"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Proprietarii care nu au comunicat date de contact, mai ales cei plecați în alt oraș sau în străinătate, pierd scrisoarea recomandată pe care o primeau acum dacă nu semnau tabelul. Ei se consideră convocați doar prin afișul de la avizier, uneori cu numai 3 zile înainte, pentru adunările extraordinare sau reconvocate. La adunarea reconvocată, o minoritate prezentă poate adopta hotărâri care obligă toți proprietarii la plata lucrărilor și cheltuielilor (art. 48 alin. 5, nemodificat). Proiectul reduce și controlul asupra hotărârilor: acestea vor fi semnate doar de președinte, de secretar (membru al comitetului executiv) și de cenzor, nu de toți cei prezenți. Legea nu spune cum se dovedește afișarea sau expedierea electronică.",
+        "proofs": [
+          {
+            "wrong": "(membru al comitetului executiv)",
+            "why": "Secretarul trebuie să fie membru al comitetului executiv doar în asociațiile care au un comitet. Unde nu există comitet, secretarul este un membru al asociației.",
+            "quote": "sau, în cazul asociațiilor de proprietari în care nu este constituit un comitet executiv, de un membru al asociației de proprietari",
+            "article": "art. I pct. 4 (art. 49 alin. (7))"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

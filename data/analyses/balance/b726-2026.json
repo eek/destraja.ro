@@ -1,0 +1,102 @@
+{
+  "slug": "b726-2026",
+  "billId": "B726/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-24T08:56:51.919Z",
+  "basis": {
+    "text": "SF-E877B6AD",
+    "baseline": "no-acts",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 3235,
+    "memoChars": 13093,
+    "baseline": "no-acts"
+  },
+  "summary": "O inițiativă prudentă și lipsită de poveri pentru firme sau cetățeni, cu bune garanții de confidențialitate, dar slăbită de lipsa datelor la nivel de magazin și de câteva scăpări de procedură.",
+  "good": [
+    {
+      "text": "Comercianții nu primesc taxe, restricții sau obligații noi de raportare, iar participarea lor rămâne voluntară, folosindu-se date deja deținute legal de instituții.",
+      "article": "art. 2 alin. (2)",
+      "quote": "Institutul Național de Statistică și Consiliul Concurenței furnizează, la cerere, în limitele competențelor și ale legii, indicatorii agregați disponibili și precizările metodologice aferente. Nu se instituie obligații de raportare pentru comercianți.",
+      "weight": 2
+    },
+    {
+      "text": "Secretul fiscal, statistic și comercial este protejat ferm, fiind eliminate inclusiv combinațiile de date care ar permite identificarea indirectă a unei firme sau persoane.",
+      "article": "art. 4 alin. (2)",
+      "quote": "Se respectă secretul fiscal, statistic și comercial. Se omit inclusiv combinațiile de date care permit identificarea indirectă a unei persoane sau a unei întreprinderi.",
+      "weight": 2
+    },
+    {
+      "text": "Metodologia se publică din timp, iar raportul final și tabelele reutilizabile ajung atât la comisiile Parlamentului, cât și online, permițând verificarea publică a datelor.",
+      "article": "art. 2 alin. (1) și art. 4 alin. (1)",
+      "quote": "În termen de 10 zile lucrătoare de la finalizare, Ministerul Finanțelor transmite raportul comisiilor pentru buget și muncă ale ambelor Camere și publică raportul și tabelele reutilizabile pe pagina proprie de internet.",
+      "weight": 2
+    },
+    {
+      "text": "Analiza separă efectele reale de simplele corelații, distinge concedierile de redistribuirea angajaților, evaluează asistența clienților și arată transparent ce nu se poate demonstra.",
+      "article": "art. 1 alin. (2) și art. 3",
+      "quote": "Estimările cauzale se prezintă separat de asocierile statistice și de scenariile ipotetice, cu precizarea ipotezelor și a incertitudinii.",
+      "weight": 2
+    },
+    {
+      "text": "Activitatea instituțiilor rămâne în limita bugetelor și a posturilor deja aprobate, fără a crea automat cheltuieli publice suplimentare sau noi structuri birocratice.",
+      "article": "art. 5",
+      "quote": "Activitățile se realizează în limita creditelor bugetare și a numărului de posturi aprobate pentru instituțiile implicate.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Statul deține de obicei date pe firmă, nu pe magazin; fără buget dedicat și cu participare doar voluntară, clauzele de disponibilitate permit un raport minimal, redus la o listă de lipsuri.",
+      "article": "art. 2 alin. (2), art. 3 și art. 5",
+      "quote": "În lipsa datelor necesare, raportul indică pentru fiecare indicator lipsurile, costul estimat al completării și concluziile care nu pot fi trase.",
+      "weight": 2
+    },
+    {
+      "text": "Termenul de 10 zile pentru publicare și trimitere la Parlament curge de la o «finalizare» nedefinită, iar depășirea termenului de 12 luni nu are nicio consecință, permițând amânări fără limită.",
+      "article": "art. 1 alin. (1) și art. 4 alin. (1)",
+      "quote": "În termen de 10 zile lucrătoare de la finalizare, Ministerul Finanțelor transmite raportul comisiilor pentru buget și muncă ale ambelor Camere și publică raportul și tabelele reutilizabile pe pagina proprie de internet.",
+      "weight": 2
+    },
+    {
+      "text": "Consultarea sindicatelor, angajatorilor și organizațiilor de consumatori, promisă în expunerea de motive, lipsește din lege, iar publicul nu primește un termen pentru observații asupra metodologiei.",
+      "article": "art. 2 alin. (1) și (2)",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Deși raportul trebuie făcut împreună cu Ministerul Muncii, doar Ministerul Finanțelor stabilește metodologia și îl publică, fără reguli de avizare comună sau de rezolvare a dezacordurilor.",
+      "article": "art. 1 alin. (1), art. 2 alin. (1) și art. 4 alin. (1)",
+      "quote": "În termen de 90 de zile de la intrarea în vigoare a prezentei legi, Ministerul Finanțelor publică metodologia, sursele utilizabile, perioada de observație, unitatea de comparație și indicatorii indisponibili, cu motivarea limitelor constatate.",
+      "weight": 1
+    },
+    {
+      "text": "Textul are scăpări minore de redactare și terminologie: «date aggregate» în loc de «agregate», numerotarea greșită «Art. 4..-(1)» și folosirea termenului generic «terminale» după ce definește «casă cu autoservire».",
+      "article": "art. 2 alin. (2), art. 3 și art. 4 alin. (1)",
+      "quote": "Se utilizează date aggregate deținute legal și contribuții voluntare.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Ar trebui completate art. 2 și art. 4 pentru a lega transmiterea și publicarea raportului direct de termenul de 12 luni, a impune avizarea comună cu Ministerul Muncii și a include consultarea sindicatelor, angajatorilor și consumatorilor.",
+    "removes": [
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 9,
+    "verified": 9,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

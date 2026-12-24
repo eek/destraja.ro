@@ -5,10 +5,10 @@
   "pre_fix_tp": 45,
   "pre_fix_fp": 1,
   "pre_fix_precision": 0.9783,
-  "total_audited": 129,
-  "tp": 123,
-  "fp": 6,
-  "precision": 0.9535,
+  "total_audited": 139,
+  "tp": 132,
+  "fp": 7,
+  "precision": 0.9496,
   "fixed_false_positives": [
     {
       "conflict_kind": "concurrent_unit_modification",
@@ -4395,6 +4395,321 @@
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-23",
       "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0130",
+      "natural_key": "concurrent_insert_collision|cod-de-procedura-fiscala-2015|art-167^1|b770-2026,plx-587-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "cod-de-procedura-fiscala-2015",
+      "target_cite": "Codul de procedură fiscală (Legea nr. 207/2015)",
+      "target_unit_id": "art-167^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b770-2026",
+          "bill_id": "B770/2026",
+          "op": "introduce",
+          "unit_id": "art-ii",
+          "pdf_file": "forma_initiatorului_26b770FG.PDF",
+          "pdf_page": "3",
+          "summary": "Introduce art. 167^1 pentru a permite compensarea TVA aferente facturilor neîncasate de la entități publice, după 30 de zile de la scadență, cu obligațiile fiscale datorate bugetului de stat sau local."
+        },
+        {
+          "slug": "plx-587-2026",
+          "bill_id": "Pl-x 587/2026",
+          "op": "introduce",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl670.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce art. 167^1 pentru a permite angajatorilor compensarea sumelor aprobate la restituire pentru indemnizații de asigurări sociale de sănătate cu obligațiile fiscale administrate de organul fiscal central."
+        }
+      ],
+      "note": "Ambele propun art. 167^1 pentru mecanisme diferite: compensarea TVA din facturi neîncasate de la entități publice (B770/2026) față de compensarea indemnizațiilor de sănătate aprobate la restituire angajatorilor (Pl-x 587/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-24",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0131",
+      "natural_key": "concurrent_insert_collision|cod-fiscal-2015|art-282/alin-3/lit-c|b782-2026,plx-509-2024",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-282/alin-3/lit-c",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b782-2026",
+          "bill_id": "B782/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_26b782FG.PDF",
+          "pdf_page": "1",
+          "summary": "Introduce art. 282 alin. (3) lit. c) pentru a elimina plafonul cifrei de afaceri la TVA la încasare pentru firmele cu sediul în România, exclusiv pentru operațiunile din contracte de achiziție publică, sectoriale și de concesiune."
+        },
+        {
+          "slug": "plx-509-2024",
+          "bill_id": "Pl-x 509/2024",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl599.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce art. 282 alin. (3) lit. c) pentru a permite firmelor care emit facturi B2G să opteze pentru TVA la încasare fără plafonul de 4.500.000 lei și stabilește momentul de la care se aplică opțiunea."
+        }
+      ],
+      "note": "Un proiect (B782/2026) cere sediul în România și limitează aplicarea strict la livrările din achiziții publice și concesiuni, iar celălalt (Pl-x 509/2024) folosește criteriul facturării B2G și fixează data aplicării.",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-24",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0132",
+      "natural_key": "concurrent_insert_collision|cod-fiscal-2015|art-282^1|b719-2026,b770-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-282^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b719-2026",
+          "bill_id": "B719/2026",
+          "op": "introduce",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_26b719FG.PDF",
+          "pdf_page": "1",
+          "summary": "Introduce art. 282^1 pentru ca TVA la livrările și serviciile către autoritățile contractante din Legea nr. 98/2016 să devină exigibilă la încasare, indiferent de cifra de afaceri."
+        },
+        {
+          "slug": "b770-2026",
+          "bill_id": "B770/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_26b770FG.PDF",
+          "pdf_page": "1",
+          "summary": "Introduce art. 282^1 pentru ca TVA la livrările și serviciile către entități publice, inclusiv regii autonome și societăți de stat, să devină exigibilă la încasare dacă există un document de recepție."
+        }
+      ],
+      "note": "Textele propuse pentru art. 282^1 diferă ca arie, condiții și excepții: doar autorități contractante (B719/2026), față de entități publice incluzând regii și companii de stat, cu recepție obligatorie (B770/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-24",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0133",
+      "natural_key": "concurrent_insert_collision|cod-fiscal-2015|art-76/alin-4/lit-z|plx-137-2022,plx-697-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-76/alin-4/lit-z",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-137-2022",
+          "bill_id": "Pl-x 137/2022",
+          "op": "introduce",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl158.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce la art. 76 alin. (4) lit. z) veniturile din salarii și asimilate salariilor primite de ambii părinți care au cel puțin 3 copii."
+        },
+        {
+          "slug": "plx-697-2026",
+          "bill_id": "Pl-x 697/2026",
+          "op": "introduce",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl789.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce la art. 76 alin. (4) lit. z) contravaloarea chiriei, în limita a 1000 lei/lună, primită de salariatul student de până la 26 de ani în anumite condiții."
+        }
+      ],
+      "note": "Ambele propun lit. z), dar pentru categorii diferite: veniturile salariale ale părinților cu cel puțin 3 copii (Pl-x 137/2022), respectiv chiria de până la 1000 lei/lună pentru studenții salariați (Pl-x 697/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-24",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0135",
+      "natural_key": "concurrent_insert_collision|lege-205-2004|art-6^1|plx-374-2025,plx-376-2025",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-205-2004",
+      "target_cite": "Legea nr. 205/2004",
+      "target_unit_id": "art-6^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-374-2025",
+          "bill_id": "Pl-x 374/2025",
+          "op": "introduce",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_pl466.pdf",
+          "pdf_page": "1",
+          "summary": "Interzice organizarea și participarea la spectacole, concursuri și alte evenimente care provoacă suferință, stres sau efort fizic animalelor, stabilind și excepții pentru expozițiile non-competitive."
+        },
+        {
+          "slug": "plx-376-2025",
+          "bill_id": "Pl-x 376/2025",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl469.pdf",
+          "pdf_page": "1",
+          "summary": "Înființează Registrul Național al Persoanelor Condamnate pentru Fapte de Cruzime față de Animale, gestionat de ANSVSA și accesibil autorităților publice."
+        }
+      ],
+      "note": "Sub același număr nou (art. 6^1), un proiect interzice spectacolele și competițiile dăunătoare pentru animale (Pl-x 374/2025), iar celălalt înființează registrul persoanelor condamnate pentru cruzime (Pl-x 376/2025).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-24",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0136",
+      "natural_key": "concurrent_insert_collision|oug-195-2002|art-101/alin-1/pct-23|b687-2026,b766-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "oug-195-2002",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 195/2002",
+      "target_unit_id": "art-101/alin-1/pct-23",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b687-2026",
+          "bill_id": "B687/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-17",
+          "pdf_file": "forma_initiatorului_26b687FG.PDF",
+          "pdf_page": "6",
+          "summary": "Introduce la pct. 23 contravenția pentru nerespectarea normelor de circulație a bicicletelor și trotinetelor electrice (fără sancțiune distinctă) sau conducerea acestora cu alcoolemie de până la 0,40 mg/l alcool pur în aerul expirat."
+        },
+        {
+          "slug": "b766-2026",
+          "bill_id": "B766/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_26b766FG.PDF",
+          "pdf_page": "1",
+          "summary": "Introduce la pct. 23 contravenția pentru conducerea pe drumurile publice a cvadriciclurilor ușoare cu nerespectarea interdicției prevăzute la art. 70 alin. (6)."
+        }
+      ],
+      "note": "Proiectele atribuie același număr nou unor contravenții fără legătură: circulația bicicletelor și trotinetelor electrice (B687/2026), respectiv circulația cvadriciclurilor ușoare pe drumuri interzise (B766/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-24",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0137",
+      "natural_key": "concurrent_insert_collision|oug-195-2002|art-102/alin-1/pct-42|b687-2026,b788-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "oug-195-2002",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 195/2002",
+      "target_unit_id": "art-102/alin-1/pct-42",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b687-2026",
+          "bill_id": "B687/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-18",
+          "pdf_file": "forma_initiatorului_26b687FG.PDF",
+          "pdf_page": "7",
+          "summary": "Introduce la art. 102 alin. (1) pct. 42 contravenții privind conducerea bicicletelor și a trotinetelor electrice, inclusiv lipsa iluminării, circulația pe autostrăzi, pe trotuar ori sub influența alcoolului sau a substanțelor psihoactive."
+        },
+        {
+          "slug": "b788-2026",
+          "bill_id": "B788/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_26b788FG.PDF",
+          "pdf_page": "1",
+          "summary": "Introduce la art. 102 alin. (1) pct. 42 sancționarea încălcării interdicției de a bloca roțile vehiculelor oprite sau staționate pe drumurile publice ori în parcările deschise publicului."
+        }
+      ],
+      "note": "Ambele proiecte introduc un nou punct 42, dar stabilesc contravenții diferite: abateri ale conducătorilor de biciclete și trotinete electrice (B687/2026), respectiv blocarea roților vehiculelor oprite sau staționate (B788/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-24",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0138",
+      "natural_key": "concurrent_insert_collision|oug-195-2002|art-70/alin-6|b687-2026,b766-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "oug-195-2002",
+      "target_cite": "Ordonanța de urgență a Guvernului nr. 195/2002",
+      "target_unit_id": "art-70/alin-6",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b687-2026",
+          "bill_id": "B687/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-8",
+          "pdf_file": "forma_initiatorului_26b687FG.PDF",
+          "pdf_page": "3",
+          "summary": "Introduce art. 70 alin. (6) pentru a interzice conducerea trotinetelor electrice pe trotuare, cu excepția pistelor pentru biciclete amenajate pe acestea."
+        },
+        {
+          "slug": "b766-2026",
+          "bill_id": "B766/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_26b766FG.PDF",
+          "pdf_page": "1",
+          "summary": "Introduce art. 70 alin. (6) pentru a interzice circulația cvadriciclurilor ușoare din categoria L6e cu viteză maximă constructivă de cel mult 25 km/h pe drumurile naționale și județene din afara localităților."
+        }
+      ],
+      "note": "Ambele proiecte propun un nou art. 70 alin. (6) cu conținut diferit: trotinetele electrice pe trotuare (B687/2026) față de cvadriciclurile ușoare pe drumuri naționale și județene din afara localităților (B766/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-24",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0139",
+      "natural_key": "concurrent_repeal_vs_modify|cod-fiscal-2015|art-22|b781-2026,plx-282-2026,plx-34-2025",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-22",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b781-2026",
+          "bill_id": "B781/2026",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_26b781FG.PDF",
+          "pdf_page": "1",
+          "summary": "Modifică art. 22 alin. (3) din Codul fiscal pentru a permite contribuabililor care plătesc impozit pe profit trimestrial să regularizeze anual scutirea pentru profitul reinvestit."
+        },
+        {
+          "slug": "plx-282-2026",
+          "bill_id": "Pl-x 282/2026",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_pl301.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică și completează art. 22 din Codul fiscal prin extinderea investițiilor eligibile pentru scutirea de impozit pe profit și introducerea unor condiții dedicate IMM-urilor."
+        },
+        {
+          "slug": "plx-34-2025",
+          "bill_id": "Pl-x 34/2025",
+          "op": "abroga",
+          "unit_id": "art-i/pct-6",
+          "pdf_file": "forma_initiatorului_pl793.pdf",
+          "pdf_page": "1",
+          "summary": "Abrogă integral art. 22 din Codul fiscal, eliminând facilitatea fiscală pentru profitul reinvestit odată cu trecerea la impozitul pe profitul distribuit."
+        }
+      ],
+      "note": "Un proiect abrogă integral art. 22 privind scutirea profitului reinvestit (Pl-x 34/2025), iar celelalte două păstrează articolul și îi modifică regulile de calcul sau eligibilitate (B781/2026, Pl-x 282/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-24",
+      "method": "gemini_vision_pdf_pages"
     }
   ],
   "rejected": [
@@ -4493,6 +4808,22 @@
       "reason": "Cele trei proiecte nu modifică toate același subpunct din art. 78 alin. (2) lit. a): Pl-x 377/2025 modifică pct. (v), PL-x 381/2022 modifică pct. (iv), iar Pl-x 441/2025 modifică pct. (iii) și (iv), suprapunerea fiind doar între ultimele două pe pct. (iv).",
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-22",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0134",
+      "natural_key": "concurrent_insert_collision|lege-153-2017|art-14/alin-4|b767-2026,plx-558-2020",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-153-2017",
+      "target_unit_id": "art-14/alin-4",
+      "bills": [
+        "b767-2026",
+        "plx-558-2020"
+      ],
+      "verdict": "FP",
+      "reason": "B767/2026 adaugă art. 14 alin. (4) în corpul Legii-cadru nr. 153/2017, dar PL-x 558/2020 adaugă alin. (4) la art. 14 din Anexa nr. II, Capitolul II, adică un alt articol.",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-24",
       "method": "gemini_vision_pdf_pages"
     }
   ]

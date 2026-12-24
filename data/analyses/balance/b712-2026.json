@@ -1,0 +1,101 @@
+{
+  "slug": "b712-2026",
+  "billId": "B712/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-24T08:55:36.951Z",
+  "basis": {
+    "text": "SF-BD10FE97",
+    "baseline": "81c79292defcedd9",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 3315,
+    "memoChars": 22025,
+    "baseline": {
+      "file": "data/baseline/b712-2026.json",
+      "key": "81c79292defcedd9",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "O lege benefică pentru familiile cu nou-născuți în terapie intensivă, dar slăbită de câteva ambiguități și lipsa garanțiilor la restricții colective ori refuzuri.",
+  "good": [
+    {
+      "text": "Nou-născuții din terapia intensivă neonatală și prematuri primesc dreptul legal la prezența gratuită a părinților, la orice oră, 2 ore cumulate pe zi, în spitale publice și private, iar părinții se pot alterna.",
+      "article": "art. I (art. 169¹ alin. (1))",
+      "quote": "Unitățile sanitare publice și private asigură accesul gratuit, la orice oră, și posibilitatea prezenței lângă copil timp de două ore cumulate în 24 de ore",
+      "weight": 3
+    },
+    {
+      "text": "Limitarea individuală a accesului e permisă doar cât e strict necesar, iar medicul trebuie să noteze motivele în actele medicale, să le comunice imediat părintelui și să reevalueze măsura la cel mult 24 de ore.",
+      "article": "art. I (art. 169¹ alin. (2))",
+      "quote": "medicul curant sau medicul de gardă consemnează motivele restrângerii în documentele medicale, le comunică de îndată părintelui vizat și reevaluează măsura ori de câte ori se schimbă împrejurările, dar cel puțin o dată la 24 de ore.",
+      "weight": 2
+    },
+    {
+      "text": "Legea păstrează dreptul nou-născutului de a rămâne cu mama după naștere (art. 28² din Legea 46/2003) și orice alte reguli legale mai favorabile privind prezența lângă copil.",
+      "article": "art. I (art. 169¹ alin. (3))",
+      "quote": "Prevederile prezentului articol se aplică fără a aduce atingere drepturilor prevăzute la art. 28² din Legea drepturilor pacientului nr. 46/2003, cu modificările și completările ulterioare, ori altor dispoziții legale mai favorabile privind prezența lângă copil.",
+      "weight": 2
+    },
+    {
+      "text": "Ministrul sănătății e obligat să emită normele și să actualizeze Ordinul 3.670/2022 în 120 de zile, astfel încât regulile spitalelor să fie armonizate din timp cu noul drept.",
+      "article": "art. II",
+      "quote": "ministrul sănătății aprobă, prin ordin, normele de organizare a accesului și a prezenței părinților în unitățile sanitare publice și private și pune în acord dispozițiile art. 3 și 6 din Ordinul ministrului sănătății nr. 3.670/2022",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Părinții pot rămâne fără acces pe termen nedefinit dacă spitalul închide toată secția din motive epidemiologice, deoarece motivarea, comunicarea și reevaluarea la 24 de ore se aplică doar cazurilor individuale.",
+      "article": "art. I (art. 169¹ alin. (2))",
+      "quote": "pentru aplicarea unei măsuri epidemiologice dispuse potrivit legii. În cazurile individuale, medicul curant sau medicul de gardă consemnează motivele restrângerii în documentele medicale",
+      "weight": 2
+    },
+    {
+      "text": "Părinții riscă să fie limitați la cel mult două ore sau la o oră împreună, deoarece textul nu spune «cel puțin două ore» și omite regula ca prezența simultană a ambilor părinți să se numere o singură dată.",
+      "article": "art. I (art. 169¹ alin. (1))",
+      "quote": "asigură accesul gratuit, la orice oră, și posibilitatea prezenței lângă copil timp de două ore cumulate în 24 de ore",
+      "weight": 2
+    },
+    {
+      "text": "Părinții refuzați nejustificat de un spital public sau privat nu au o procedură rapidă de contestare, iar legea nu stabilește sancțiuni explicite pentru unitățile care încalcă obligația de acces.",
+      "article": "art. I (art. 169¹)",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Prematurii internați peste 28 de zile riscă excluderea prin termenul «nou-născut», iar copiii din neonatologia obișnuită, ATI pediatrică ori aflați în grija unui reprezentant legal nu sunt acoperiți.",
+      "article": "art. I (art. 169¹ alin. (1))",
+      "quote": "Pe durata internării într-o secție sau într-un compartiment de terapie intensivă neonatală ori de prematuri, nou-născutul are dreptul, la cererea oricăruia dintre părinți, la prezența părinților lângă el.",
+      "weight": 1
+    },
+    {
+      "text": "Părinții vor aștepta 9 luni de la publicare până la aplicarea dreptului, iar cheltuielile spitalelor publice rămân pe veniturile proprii și bugetele deja aprobate, fără finanțare suplimentară garantată.",
+      "article": "art. III și art. IV",
+      "quote": "Art. I și III intră în vigoare la 9 luni de la data publicării prezentei legi în Monitorul Oficial al României, Partea I.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Completarea art. 169¹ cu formularea «cel puțin două ore», regula prezenței simultane, obligarea la motivare și reevaluare și pentru restricțiile pe întreaga secție și introducerea unor sancțiuni clare pentru refuz nejustificat.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

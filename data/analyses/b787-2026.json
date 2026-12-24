@@ -1,0 +1,164 @@
+{
+  "billId": "B787/2026",
+  "slug": "b787-2026",
+  "updatedAt": "2026-12-24T07:57:48.573Z",
+  "coverage": {
+    "method": "whole-text-v1",
+    "form": "initiator",
+    "billChars": 17196,
+    "ordinanceChars": 0,
+    "memoChars": 3597,
+    "memoSupplied": 3597,
+    "marker": "SF-E4FC6B80"
+  },
+  "promptVersion": "ad7409a5",
+  "baseline": {
+    "method": "baseline-v2",
+    "file": "data/baseline/b787-2026.json",
+    "form": "initiator",
+    "textHash": "e4fc6b80980fda9a",
+    "fetchedAt": "2026-12-24T07:50:31.598Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 2,
+    "articlesShown": 2,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 3415,
+    "truncated": false,
+    "included": true,
+    "key": "df08fb9cca167448"
+  },
+  "consensus": {
+    "riskScore": 3.3,
+    "riskLevel": "green",
+    "plainTitle": "RO-ALERT pe cinci niveluri: când sună telefonul, cine decide și cum afli că a trecut pericolul",
+    "summaryTlDr": "Un proiect util: pune în lege niveluri de alertă, mesaje clare și anunțul că pericolul a trecut. Are însă două puncte slabe care privesc siguranța oamenilor: alertele pentru fragmente de dronă pot fi oprite din telefon, iar armata nu are termen în care să anunțe IGSU.",
+    "initiatorClaim": "Inițiatorii spun că același tip de mesaj, folosit pentru pericole foarte diferite, scade încrederea în RO-ALERT, și dau exemplul baloanelor din 15 decembrie 2026. Vor niveluri de alertă distincte, reguli pentru incidentele aeriene și maritime și mesaje obligatorii de încetare.",
+    "realityCheck": "Cine se află în zona unor fragmente de dronă sau a unui obiect care poate cădea peste case primește doar un semnal discret, pe care îl poate dezactiva, deci poate rata avertizarea, mai ales noaptea. La incidentele aeriene, IGSU are 5 minute să transmită mesajul, dar termenul curge abia după ce primește datele de la MApN, care nu are niciun termen. În plus, regulile intră în vigoare la 30 de zile de la publicare, iar procedura, decizia ANCOM și adaptarea rețelelor vin cu luni mai târziu.",
+    "affectedGroups": [
+      "Toți cetățenii",
+      "IT & AI",
+      "Justiție & Drepturi Civile"
+    ],
+    "senatForm": {
+      "articleRef": "Art. I pct. 6 - art. 6^5 alin. (1)",
+      "proposalContent": "Completarea alin. (1) cu teza: „Informațiile se furnizează de îndată, dar nu mai târziu de 5 minute de la identificarea riscului pentru populație, chiar dacă natura obiectului nu este confirmată. Dacă există risc de cădere într-o zonă populată în cel mult o oră, nivelul recomandat este alerta de pericol iminent.”",
+      "argumentation": "IGSU are 5 minute pentru transmitere, dar numai de la primirea datelor, iar MApN nu are niciun termen. Întârzierea poate apărea exact înainte de sesizare. În plus, obiectele care pot cădea în zone populate sunt trecute la alertă severă, cu sunet discret și dezactivabilă, deși pericolul poate fi imediat.",
+      "otherComments": "Propun: eliminarea lui „etc.” din art. 6^1 și 6^3; clarificarea autorității care decide nivelul final când IGSU și MApN nu sunt de acord; introducerea în text a informării publice de către MApN în 12 ore, promisă în expunerea de motive; o normă tranzitorie până la adaptarea rețelelor; prezentarea fișei financiare."
+    }
+  },
+  "council": {
+    "agy": {
+      "model": "agy",
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 71235,
+      "sourceEndMarker": "SF-E4FC6B80",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "Reforma RO-ALERT: 5 niveluri de alertă, sunete diferențiate și mesaje de încetare",
+      "verdictShort": "Proiect util care oprește abuzul de alerte sonore identice, obligă la mesaje de încetare în 30 de minute și face publică procedura RO-ALERT. Are însă un defect periculos de proiectare: cetățenii care dezactivează informările neurgente își blochează automat și alertele tăcute pentru atacuri armate sau luări de ostatici.",
+      "initiatorClaim": "Inițiatorii vor să refacă încrederea în RO-ALERT după alertele din decembrie 2026 declanșate de baloane identificate greșit ca drone. Propun niveluri clare de alertă aliniate la standardul european, rol explicit pentru MApN în incidente aeriene sau maritime, delimitarea precisă a zonelor și mesaje obligatorii de încetare a pericolului.",
+      "realityCheck": "Față de OUG nr. 46/2019 în vigoare, care lasă toate criteriile într-o procedură internă nepublicată, proiectul stabilește în lege 5 niveluri de alertă, obligă la publicarea procedurii în Monitorul Oficial, interzice RO-ALERT pentru banguri sonice sau zboruri militare fără pericol și impune transmiterea alertelor MApN în cel mult 5 minute. În schimb, textul pune pe același canal dezactivabil atacurile armate și recomandările fără urgență, trece costurile de rețea integral pe seama operatorilor mobili fără o evaluare de impact și omite obligația MApN de informare publică în 12 ore, deși o promite în expunerea de motive.",
+      "blindSpotsCaught": "Pe lângă amestecarea atacurilor armate cu anunțurile banale pe același canal dezactivabil (art. 6^1), textul conține patru detalii tehnice problematice: (1) folosește «etc.» în enumerări obligatorii (art. 6^1 alin. (1) lit. a) și art. 6^3 alin. (1) lit. f)); (2) păstrează denumirea depășită «Comitetul Național pentru Situații Speciale de Urgență» (CNSSU) în locul celei actuale (CNSU); (3) cere mesaje în română, engleză și limba minorității naționale (art. 6^8) fără a clarifica cum se evită trunchierea în limita de caractere a protocolului Cell Broadcast; (4) solicită procedură de urgență, deși aplicarea efectivă durează circa 11 luni (30 zile intrare în vigoare + 120 zile decizia ANCOM + 6 luni adaptarea rețelelor).",
+      "constitutionalityNote": "Proiectul nu are vicii grave de fond, dar ridică două vulnerabilități remediabile: (1) art. 1 alin. (5) din Constituție (claritatea și previzibilitatea legii), din cauza folosirii termenului «etc.» la elementele obligatorii ale mesajului (art. 6^3 alin. (1)) și a trimiterii la vechea titulatură a CNSSU; (2) art. 111 alin. (1) și art. 138 alin. (5) din Constituție, întrucât impune obligații de interconectare și adaptare tehnică pentru IGSU, STS, MApN și alte autorități fără fișă financiară și fără indicarea concretă a sursei de finanțare dincolo de formula generică «din bugetele aprobate».",
+      "euLawNote": "Se aplică Directiva (UE) 2018/1972 (Codul european al comunicațiilor electronice, art. 110 privind sistemele publice de avertizare), corelată cu standardul tehnic ETSI TS 102 900 (EU-Alert), precum și Directiva (UE) 2019/882 privind cerințele de accesibilitate pentru produse și servicii (invocată la art. 6^8 alin. (3)). Proiectul aliniază cadrul național la aceste norme europene și nu instituie restricții nejustificate pe piața internă.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IT & AI",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Risc direct pentru siguranța oamenilor (art. 6^1 alin. (1) lit. d) și alin. (4)): «alerta de siguranță publică» (fără sunet, dezactivabilă de utilizator) reunește situații letale imediate (atacuri armate, luări de ostatici) cu anunțuri fără urgență (restricții de apă/alimente, puncte de ajutor). Oamenii care opresc mesajele neurgente nu vor mai primi avertizarea tăcută în caz de atac armat.",
+        "Îmbunătățire reală față de legea actuală (art. 5, art. 5^1, art. 6^1–6^9): în timp ce OUG nr. 46/2019 nu prevede niveluri, principii sau publicitate, proiectul obligă la publicarea procedurii operaționale în Monitorul Oficial, limitează semnalul obligatoriu pe silențios la pericolul iminent și alerta extremă, impune mesaj de încetare în 30 de minute, introduce limba engleză, limba minorităților naționale și accesibilitatea pentru persoanele cu dizabilități.",
+        "Costuri fără evaluare de impact (art. 4 alin. (1^1), art. II alin. (3)): operatorii mobili trebuie să își adapteze rețelele în 6 luni pe cheltuială proprie, iar IGSU, STS, MApN și alte instituții trebuie să își interconecteze sistemele din bugetele aprobate, fără ca proiectul să fie însoțit de o fișă financiară sau estimare a costurilor.",
+        "Promisiune lipsă din text și reguli de transmisie MApN (art. 6^5): IGSU devine simplu releu tehnic (obligat să transmită în 5 minute fără a modifica fondul), răspunderea operativă revenind MApN. Deși expunerea de motive anunță obligarea MApN la o informare publică în maximum 12 ore de la încetarea alertei, această obligație a fost uitată din textul legii."
+      ],
+      "senatForm": {
+        "articleRef": "Art. I pct. 6 (art. 6^1, art. 6^3, art. 6^5)",
+        "proposalContent": "Separarea la art. 6^1 a alertelor tăcute pentru atacuri armate/ostatici (nedezactivabile) de mesajele fără urgență (dezactivabile). Eliminarea „etc.” din art. 6^1 lit. a) și art. 6^3 lit. f). Introducerea în art. 6^5 a informării publice MApN în 12 ore, promisă în expunerea de motive, și înlocuirea denumirii vechi CNSSU cu CNSU.",
+        "argumentation": "Punerea atacurilor armate pe același canal dezactivabil cu informările neurgente îi lasă neprotejați pe cei care dezactivează alertele banale. „Etc.” în liste obligatorii încalcă art. 1 alin. (5) din Constituție (previzibilitate). Textul omite obligația MApN de informare în 12 ore, asumată în motivare, și menține vechea denumire CNSSU.",
+        "otherComments": "Solicitați Guvernului fișa financiară (art. 111 și 138 din Constituție) pentru costurile IGSU, STS, MApN și ale operatorilor telecom. Clarificați tehnic trimiterea mesajelor trilingve (română, engleză, minorități) fără trunchiere în protocolul Cell Broadcast. Procedura de urgență contrastează cu perioada de implementare de circa 11 luni."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    },
+    "claude": {
+      "model": "claude",
+      "modelId": "claude-opus-5-6",
+      "durationMs": 35893,
+      "sourceEndMarker": "SF-E4FC6B80",
+      "riskScore": 3,
+      "riskLevel": "green",
+      "plainTitle": "RO-ALERT pe cinci niveluri: când sună telefonul, cine decide și cum afli că a trecut pericolul",
+      "verdictShort": "Un proiect util: pune în lege niveluri de alertă, mesaje clare și anunțul că pericolul a trecut. Are însă două puncte slabe care privesc siguranța oamenilor: alertele pentru fragmente de dronă pot fi oprite din telefon, iar armata nu are termen în care să anunțe IGSU.",
+      "initiatorClaim": "Inițiatorii spun că același tip de mesaj, folosit pentru pericole foarte diferite, scade încrederea în RO-ALERT, și dau exemplul baloanelor din 15 decembrie 2026. Vor niveluri de alertă distincte, reguli pentru incidentele aeriene și maritime și mesaje obligatorii de încetare.",
+      "realityCheck": "Cine se află în zona unor fragmente de dronă sau a unui obiect care poate cădea peste case primește doar un semnal discret, pe care îl poate dezactiva, deci poate rata avertizarea, mai ales noaptea. La incidentele aeriene, IGSU are 5 minute să transmită mesajul, dar termenul curge abia după ce primește datele de la MApN, care nu are niciun termen. În plus, regulile intră în vigoare la 30 de zile de la publicare, iar procedura, decizia ANCOM și adaptarea rețelelor vin cu luni mai târziu.",
+      "blindSpotsCaught": "Expunerea de motive promite că MApN va informa public în maximum 12 ore de la mesajul de încetare, dar obligația nu apare în articole. Testele sunt prezentate ca periodice, însă art. 6^9 spune doar că DSU „poate” să le organizeze. Art. 6^1 alin. (4) permite dezactivarea alertei „copil dispărut”, fără să lămurească situația alertei pentru adulți dispăruți, deși cele două formează același nivel.",
+      "constitutionalityNote": "Nu se vede un conflict major cu Constituția; proiectul sprijină dreptul la viață (art. 22) și dreptul la informație (art. 31). Există probleme de claritate față de art. 1 alin. (5): „etc.” în enumerări normative, niveluri care se pot suprapune și împărțirea neclară a deciziei între MApN și IGSU. Impactul bugetar nu este estimat, iar inițiatorii cer fișa financiară de la Guvern, aspect relevant pentru art. 111 alin. (1) și art. 138 alin. (5).",
+      "euLawNote": "Se aplică art. 110 din Directiva (UE) 2018/1972, care cere ca alertele publice să ajungă prin rețelele mobile la utilizatorii din zonele afectate. Proiectul merge în această direcție și se raportează la standardul ETSI TS 102 900. Rămâne de urmărit ca încadrarea pe niveluri dezactivabile să nu reducă eficiența avertizării la pericolele grave.",
+      "affectedGroups": [
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Art. 6^1 alin. (1) lit. c) și alin. (4): fragmentele de dronă căzute și obiectele care pot cădea în zone populate intră la „alertă severă”, cu sunet discret și posibilitate de dezactivare. Oamenii din zonă pot rata mesajul, deși o cădere iminentă poate însemna și „pericol iminent”.",
+        "Art. 6^1 alin. (1) lit. d): atacurile armate și luările de ostatici stau în aceeași categorie, fără sunet și dezactivabilă, cu restricțiile la apă sau alimente. Tăcerea îi protejează pe cei ascunși, dar cei care se îndreaptă spre zona atacului pot să nu observe avertizarea.",
+        "Art. 6^5 alin. (1)-(2): IGSU trebuie să transmită mesajul în cel mult 5 minute de la primirea informațiilor, dar MApN nu are termen pentru a le furniza. Întârzierea cea mai periculoasă, cea dinaintea sesizării IGSU, rămâne nereglementată.",
+        "Art. 5 alin. (4) și art. 6^5 alin. (3)-(4): decizia de transmitere aparține DSU/IGSU, dar la incidentele aeriene IGSU verifică doar forma mesajului, iar MApN răspunde de conținutul operativ. Nu e clar cine hotărăște dacă nivelul „recomandat” de MApN este contestat.",
+        "Art. 5 alin. (2) și art. 6^6: câștiguri reale pentru public. Procedura operațională se publică în Monitorul Oficial, cu excepția anexelor clasificate, iar mesajul de încetare devine obligatoriu în cel mult 30 de minute pentru patru dintre cele cinci niveluri."
+      ],
+      "senatForm": {
+        "articleRef": "Art. I pct. 6 - art. 6^5 alin. (1)",
+        "proposalContent": "Completarea alin. (1) cu teza: „Informațiile se furnizează de îndată, dar nu mai târziu de 5 minute de la identificarea riscului pentru populație, chiar dacă natura obiectului nu este confirmată. Dacă există risc de cădere într-o zonă populată în cel mult o oră, nivelul recomandat este alerta de pericol iminent.”",
+        "argumentation": "IGSU are 5 minute pentru transmitere, dar numai de la primirea datelor, iar MApN nu are niciun termen. Întârzierea poate apărea exact înainte de sesizare. În plus, obiectele care pot cădea în zone populate sunt trecute la alertă severă, cu sunet discret și dezactivabilă, deși pericolul poate fi imediat.",
+        "otherComments": "Propun: eliminarea lui „etc.” din art. 6^1 și 6^3; clarificarea autorității care decide nivelul final când IGSU și MApN nu sunt de acord; introducerea în text a informării publice de către MApN în 12 ore, promisă în expunerea de motive; o normă tranzitorie până la adaptarea rețelelor; prezentarea fișei financiare."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    },
+    "codex": {
+      "model": "codex",
+      "modelId": "gpt-6.1-sol",
+      "durationMs": 80600,
+      "sourceEndMarker": "SF-E4FC6B80",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "RO-ALERT: niveluri de pericol, sunete diferite și reguli pentru incidente cu drone",
+      "verdictShort": "Oamenii ar putea rata un avertisment vital dacă un pericol imediat este încadrat într-o categorie dezactivabilă; pentru cei ascunși de un atacator, alegerea greșită a categoriei sonore poate fi periculoasă. Proiectul aduce îmbunătățiri utile, dar trebuie clarificate prioritatea nivelurilor și tranziția tehnică.",
+      "initiatorClaim": "Inițiatorii urmăresc reducerea alertelor disproporționate și refacerea încrederii în RO-ALERT, invocând avertizări pentru obiecte aeriene identificate ulterior drept baloane. Propun niveluri diferențiate, delimitarea precisă a zonelor și responsabilități explicite pentru incidente aeriene sau maritime.",
+      "realityCheck": "Cetățenii vor primi mesaje diferențiate, inclusiv unele fără sunet, și vor putea dezactiva anumite categorii; suprapunerea definițiilor lasă însă neclar ce categorie prevalează când sunt amenințate imediat vieți. Selecția informațiilor după risc și gravitate există deja: proiectul adaugă criterii legale, publicarea procedurii, termene și responsabilitatea MApN pentru conținutul operativ furnizat. Noile obligații devin aplicabile înaintea termenelor pentru procedură și adaptarea rețelelor, fără un regim tranzitoriu expres pentru funcțiile încă neimplementate.",
+      "blindSpotsCaught": "Expunerea de motive promite informarea publică a MApN în maximum 12 ore după mesajul de încetare, dar această obligație nu apare în articolele propuse. În schimb, textul normativ impune mesajul de încetare și pentru alerta de siguranță publică, categorie omisă din rezumatul expunerii. Art. 6^4 trebuie corelat cu avertizarea pericolelor prognozate: «risc real» nu trebuie interpretat ca obligație de a aștepta confirmarea producerii pericolului.",
+      "constitutionalityNote": "Principala vulnerabilitate privește claritatea și coerența cerute de art. 1 alin. (5): suprapunerea nivelurilor și calendarul de implementare pot afecta aplicarea unor reguli destinate protejării vieții, potrivit art. 22. Publicarea procedurii sprijină dreptul la informație din art. 31. Nu rezultă o aplicare retroactivă contrară art. 15 alin. (2), iar art. 23 alin. (12) nu este direct incident, deoarece proiectul nu introduce pedepse penale. Pentru cheltuielile publice, indicarea bugetelor aprobate trebuie susținută prin evaluarea impactului și respectarea art. 111 alin. (1) și art. 138 alin. (5); lipsa unei estimări în expunere nu dovedește singură neconstituționalitatea.",
+      "euLawNote": "Art. 110 din Directiva (UE) 2018/1972 este relevant: avertizările publice trebuie transmise utilizatorilor mobili vizați din zona afectată. Diferențierea nivelurilor trebuie să păstreze eficiența avertizării și să fie compatibilă cu terminalele și standardele aplicabile. Trimiterea la ETSI TS 102 900 nu garantează singură că rețeaua poate impune sunetul sau setările fiecărui telefon. Obligația unei notificări TRIS potrivit Directivei (UE) 2015/1535 depinde de încadrarea concretă a cerințelor tehnice, inclusiv a celor stabilite ulterior prin decizia ANCOM; nu rezultă automat din folosirea comunicațiilor mobile.",
+      "affectedGroups": [
+        "Toți cetățenii",
+        "IT & AI",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. 6^1 alin. (1) și (4): obiectele care pot cădea în zone populate sunt incluse la alerta severă, dezactivabilă, dar pot îndeplini și condițiile pericolului iminent. Similar, un atac armat poate justifica atât avertizarea sonoră pentru pericol iminent, cât și avertizarea fără sunet pentru persoane ascunse. Legea trebuie să stabilească prioritatea criteriilor, pentru a preveni subalertarea sau dezvăluirea poziției persoanelor.",
+        "Art. II–III: legea intră în vigoare după 30 de zile de la publicare, dar procedura poate fi aprobată în următoarele 90 de zile, decizia ANCOM în 120 de zile, iar adaptarea rețelelor poate dura încă 6 luni de la publicarea deciziei. Lipsesc reguli care să precizeze aplicarea noilor obligații până la operaționalizarea tehnică.",
+        "Art. 4–5 și art. 6^5: primirea informațiilor și selecția lor prin procedură există deja. Sunt noi obligația expresă de interconectare, publicarea procedurii, delegarea deciziei către dispeceri și termenul maxim de 5 minute pentru transmiterea informațiilor primite de la MApN. Acest termen este un plafon, nu o obligație de a aștepta.",
+        "Art. 5, art. 6^3, art. 6^6 și art. 6^8 aduc beneficii concrete: procedură și mesaje-tip publice, mesaje de încetare obligatorii inclusiv pentru siguranța publică, comunicare în română și engleză, în limbile minorităților în condițiile prevăzute și cerințe de accesibilitate. Excepția de la publicare privește anexele clasificate.",
+        "Art. II alin. (3): operatorii mobili suportă adaptarea rețelelor, iar IGSU și STS folosesc bugetele aprobate. Nu se instituie o taxă directă pentru cetățeni sau un monopol nou; costurile fixe de conformare pot apăsa proporțional mai mult asupra operatorilor mici. Interconectarea, registrul, traducerile și actualizările periodice generează și sarcini administrative."
+      ],
+      "senatForm": {
+        "articleRef": "Art. II–III; art. 6^1 propus",
+        "proposalContent": "Introduceți un regim tranzitoriu care asigură avertizarea până la operaționalizarea noilor categorii, cu termene corelate și testare. Stabiliți prioritatea urgenței și severității față de exemplele de incidente și regula avertizării fără sunet când sunetul ar expune persoanele.",
+        "argumentation": "Obligațiile devin aplicabile înaintea procedurii, a deciziei ANCOM și a adaptării rețelelor. Un obiect care amenință imediat vieți poate intra și la alerta severă, dezactivabilă. Un atac armat poate impune simultan alerta iminentă sonoră și alerta fără sunet. Clarificarea previne avertizări periculoase sau insuficiente.",
+        "otherComments": "Corelați «riscul real» cu avertizarea pericolelor prognozate. Evaluați costurile publice și ale operatorilor și compatibilitatea terminalelor. Obligația MApN de informare în 12 ore, anunțată în expunerea de motive, trebuie introdusă expres dacă se dorește să producă efecte."
+      },
+      "reachedEnd": true,
+      "status": "ok"
+    }
+  },
+  "check": {
+    "analysis": "2026-12-24T07:57:48.573Z",
+    "checkedAt": "2026-12-24T08:44:47.990Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": []
+  }
+}

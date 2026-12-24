@@ -8,7 +8,7 @@ import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate, gazetteText, todayRo, articl
 import { actUrl, robotsFor, blockAnchors, tableRows } from './render.mjs';
 import { articleElsewhere, articleRange, currentId, innerArticles, itemLabel, labelFromId, oversizedUnits, withHeadings, UNIT_ID } from './textul.mjs';
 import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
-import { alsoRejected, plain, repealAside, repealEnd, repealSentence } from './abrogari.mjs';
+import { alsoRejected, plain, repealAside, repealEnd, repealSentence, repealedWith, withApprover } from './abrogari.mjs';
 
 const KIND_WEIGHT = { cod: 6, lege: 5, oug: 5, og: 4, hg: 4, 'decret-lege': 3, 'decizie-ccr': 3 };
 const KIND_RE = /^[a-z0-9-]{1,40}$/;
@@ -51,7 +51,10 @@ function statusJson(g, act, today = todayRo()) {
   // La „în vigoare”, status_from și status_by sunt ale ultimei dovezi, nu ale intrării în vigoare (act.in_force_from).
   const evidence = v.value === 'in_vigoare';
   const rejected = alsoRejected(g, act, { today, t: plain, link: shortCite });
-  return { value: v.value, source: act.status_source, by: act.status_by && !evidence ? actRef(g.byId(act.status_by)) : null, from: evidence ? null : act.status_from, confirmed: true, ...into(v), ...ahead, ...(rejected ? { note: rejected } : {}) };
+  // Regulamentul abrogat odată cu ordinul care l-a aprobat: `with`, ordinul (null când nu e la noi); `note`, propoziția de pe pagină.
+  const fell = v.value === 'abrogat' ? repealedWith(g, act) : null;
+  const withOrder = fell ? { with: actRef(fell.host), note: `${withApprover(act, fell, { t: plain, link: shortCite }).replace(/^./, (c) => c.toUpperCase())}.` } : {};
+  return { value: v.value, source: act.status_source, by: act.status_by && !evidence ? actRef(g.byId(act.status_by)) : null, from: evidence ? null : act.status_from, confirmed: true, ...into(v), ...ahead, ...withOrder, ...(rejected ? { note: rejected } : {}) };
 }
 
 /** Ce a mai rămas dintr-un act din care aproape toate articolele au fost abrogate, ca pe pagina lui; altfel null. */

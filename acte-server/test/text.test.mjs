@@ -18,7 +18,7 @@ import { annexNotes, saysOwnAnnex } from '../lib/anexe.mjs';
 import { agree } from '../lib/format.mjs';
 import { statusProblems } from '../lib/status.mjs';
 import { actFacts } from '../lib/og.mjs';
-import { askedUnit, courtOutcome, currentId, tidyBlocks, withHeadings } from '../lib/textul.mjs';
+import { askedUnit, courtOutcome, currentId, noteShare, tidyBlocks, withHeadings } from '../lib/textul.mjs';
 import { buildFixture } from '../tools/build-fixture.mjs';
 import { addRel, synthAct } from './new-statuses.mjs';
 
@@ -30,7 +30,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532, douaAnexe: 9910533, incorporata: 9910534, urmeaza: 9910535, renumerotata: 9910536, semnata: 9910537, crescuta: 9910538, normele: 9910539 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532, douaAnexe: 9910533, incorporata: 9910534, urmeaza: 9910535, renumerotata: 9910536, semnata: 9910537, crescuta: 9910538, normele: 9910539, golitaScurt: 9910540, partialAbrogata: 9910541, faraArticole: 9910542, altaAnexa: 9910543 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -113,13 +113,36 @@ function world(ctx) {
   text(ID.semnata, 0, Array.from({ length: 6 }, (_, i) => art(i + 1, 'Text din 2007.')));
   form(ID.semnata, '2012-07-19', [...Array.from({ length: 5 }, (_, i) => art(i + 1, 'Abrogat.')), art(6, '**)', 'Abrogat.', 'PREȘEDINTELE CAMEREI DEPUTAȚILOR', 'BOGDAN OLTEANU')]);
 
-  // Legea nr. 46/2008: codul a crescut la republicarea din 2015; forma din 2010 e întreagă pentru textul de atunci.
-  act(ID.crescuta, 951, 2008, 'Codul silvic (act de test)', '2008-03-27');
-  text(ID.crescuta, 0, [art(1, 'Textul din 2008.'), art(2, 'x'.repeat(500))]);
-  text(ID.crescuta, 1, [art(1, 'Textul din 2015.'), art(2, 'x'.repeat(500)), art(3, 'y'.repeat(9000))]);
+  // Legea nr. 296/2004: republicarea a rămas la noi doar cu titlul, deci nu arată că o formă mai veche e ciuntită; textul din 2008, da.
+  act(ID.crescuta, 951, 2008, 'Codul consumului (act de test)', '2008-03-27');
+  text(ID.crescuta, 0, [art(1, 'Textul din 2008.'), art(2, 'x'.repeat(5000))]);
+  text(ID.crescuta, 1, [{ k: 'u', u: { id: 'preambul', kind: 'preambul', label: 'Preambul', blocks: p('Codul consumului') } }]);
   pub(ID.crescuta, 1, 611, '2015-08-12');
-  form(ID.crescuta, '2010-05-01', [art(1, 'Forma din 2010.'), art(2, 'x'.repeat(500))]);
-  form(ID.crescuta, '2020-01-01', [art(1, 'Forma din 2020.'), art(2, 'x'.repeat(500)), art(3, 'y'.repeat(9000))]);
+  form(ID.crescuta, '2009-05-01', [{ k: 'u', u: { id: 'preambul', kind: 'preambul', label: 'Preambul', blocks: p('Codul consumului') } }]);
+  form(ID.crescuta, '2010-05-01', [art(1, 'Forma din 2010.'), art(2, 'x'.repeat(5000))]);
+
+  // Legea nr. 40/1991: forma din 2010 e scurtă fiindcă articolele i-au fost abrogate. HG nr. 162/1993: la art. 1, doar alin. (1).
+  const big = (n) => Array.from({ length: n }, (_, i) => art(i + 1, `Textul din 1991. ${'x'.repeat(900)}`));
+  const grids = { k: 'u', u: { id: 'anexa', kind: 'anexa', label: 'Anexă', blocks: p('Salarii. '.repeat(3000)) } };
+  act(ID.golitaScurt, 953, 1991, 'privind salarizarea (act de test)', '1991-07-20');
+  text(ID.golitaScurt, 0, [...big(7), grids]);
+  form(ID.golitaScurt, '1999-08-31', [...big(7), grids]);
+  form(ID.golitaScurt, '2010-01-01', [art(1, '(1) Abrogat.', '(2) Se înființează societatea.'), ...[2, 3].map((n) => art(n, 'a fost abrogat de pct. 1 al alin. (1) al art. 48 din LEGEA-CADRU nr. 330 din 5 noiembrie 2009.')), art(4, 'Abrogat.', 'Art. 4 a fost abrogat de art. 4 din ORDINUL nr. 1.337 din 25 noiembrie 2013.'), art(5, 'Rămâne.'), art(6, 'Rămâne.'), art(7, 'Rămâne.')]);
+  // Trei din șapte nu ajung; nici articolele care abrogă altceva.
+  act(ID.partialAbrogata, 954, 1991, 'privind altă salarizare (act de test)', '1991-07-20');
+  text(ID.partialAbrogata, 0, [...big(7), grids]);
+  form(ID.partialAbrogata, '1999-08-31', [...big(7), grids]);
+  form(ID.partialAbrogata, '2010-01-01', [...[1, 2, 3].map((n) => art(n, 'Abrogat.')), art(4, 'Sunt abrogate următoarele acte: x.'), art(5, 'Se consideră abrogat art. 2.'), art(6, 'Rămâne.'), art(7, 'Rămâne.')]);
+  // Regulamentul-cadru al asociațiilor de proprietari: din forma din 2008 a rămas doar lista actelor care l-au modificat.
+  const block = (words, n) => [{ k: 'u', u: { id: 'preambul', kind: 'preambul', label: 'Preambul', blocks: p(words.repeat(n)) } }];
+  act(ID.faraArticole, 955, 1996, 'al asociațiilor de proprietari (act de test)', '1997-12-31');
+  text(ID.faraArticole, 0, big(5));
+  form(ID.faraArticole, '2006-06-30', big(6));
+  form(ID.faraArticole, '2008-12-11', block('Forma actualizată cuprinde modificările aduse de LEGEA nr. 230 din 6 iulie 2007. ', 30));
+  // cod-de-bune-2021: forma e Codul, într-un singur bloc; articolele din textul publicat sunt ale altei anexe a ordinului.
+  act(ID.altaAnexa, 956, 2021, 'Codul de bune practici (act de test)', '2021-08-03');
+  text(ID.altaAnexa, 0, [...block('Textul Codului. ', 900), ...big(5)]);
+  form(ID.altaAnexa, '2021-08-12', block('Textul Codului. ', 900));
 
   act(ID.normele, 952, 2016, 'de aplicare a unei legi (act de test)', '2016-03-01', { slug: 'norme-952-2016', kind: 'norme', kind_label: 'Normele metodologice', cite: 'Normele metodologice nr. 952/2016' });
   text(ID.normele, 0, [art(1, 'Textul normelor.')]);
@@ -355,9 +378,23 @@ test('un articol cu „Abrogat.” și semnătura lipită dedesubt nu e un artic
   assert.ok(!/A rămas doar|Au rămas|au fost abrogate/.test(plain(page(ID.semnata))));
 });
 
-test('o formă veche nu e „incompletă” fiindcă actul, republicat mai târziu, a crescut', () => {
+test('o formă scurtă fiindcă articolele i-au fost abrogate e cea de azi; una din care a rămas doar lista modificărilor, nu', () => {
+  const shown = (id) => {
+    const c = g.currentText(g.byId(id), TODAY);
+    return [c.kind, c.since, c.partial?.valid_from ?? null];
+  };
+  assert.deepEqual(shown(ID.golitaScurt), ['consolidated', '2010-01-01', null]);
+  assert.ok(!/nu are textul ei întreg/.test(plain(page(ID.golitaScurt))));
+  assert.match(plain(page(ID.golitaScurt)), /Se înființează societatea/);
+  assert.deepEqual(shown(ID.partialAbrogata), ['consolidated', '1999-08-31', '2010-01-01'], 'trei din șapte articole abrogate nu explică lipsa anexei');
+  assert.deepEqual(shown(ID.faraArticole), ['consolidated', '2006-06-30', '2008-12-11'], 'o formă doar cu lista modificărilor nu ține loc de text');
+  assert.match(page(ID.faraArticole), /id="art-6"/);
+  assert.deepEqual(shown(ID.altaAnexa), ['consolidated', '2021-08-12', null], 'o formă lungă fără articole e chiar actul');
+});
+
+test('o formă ciuntită nu trece drept întreagă fiindcă republicarea de mai târziu e și ea ciuntită', () => {
   const a = g.byId(ID.crescuta);
-  assert.deepEqual(g.versions(a.id).map((v) => [v.valid_from, g.isWholeForm(a, v)]), [['2020-01-01', true], ['2010-05-01', true]]);
+  assert.deepEqual(g.versions(a.id).map((v) => [v.valid_from, g.isWholeForm(a, v)]), [['2010-05-01', true], ['2009-05-01', false]]);
 });
 
 test('forma mai nouă căreia îi lipsește anexa: pagina, API-ul și MCP-ul spun unde sunt articolele ei; una doar cu titlu, nu', async () => {
@@ -651,6 +688,37 @@ test('nota portalului se termină unde vorbește iar actul: alineatul lipit de e
   const ready = [...p('(4) Statul e organizat.'), { t: 'note', text: 'Notă: Decizie de respingere: HP nr. 115/2024, din 16 iulie 2025. (5) rămâne' }, ...p('(5) În România')];
   assert.deepEqual(tidyBlocks(ready), ready);
   assert.deepEqual(tidyBlocks(p('Notă ...', 'Notă ...', '*) Anexa a fost comunicată.')), [{ t: 'note', text: 'Notă: *) Anexa a fost comunicată.' }]);
+  // „Notă ...” de două ori: ce e lung sub al doilea e textul actului (act-51955, hg-1274-2001), nu notă.
+  const annexText = `*) - probe de lucru ale instalațiilor de elaborare ${'4.2. Investiții planificate în contractele de privatizare '.repeat(8)}`.trim();
+  assert.deepEqual(tidyBlocks(p('Notă ...', 'Notă ...', annexText)), p(annexText));
+  assert.deepEqual(tidyBlocks(p('- lucrări;', 'Notă ...', 'Notă ...', '*) Se stabilesc prin hotărâri ale Guvernului. - destinate procesului de producție;')), [...p('- lucrări;'), { t: 'note', text: 'Notă: *) Se stabilesc prin hotărâri ale Guvernului.' }, ...p('- destinate procesului de producție;')]);
+});
+
+test('fără un semn unde se termină nota: textul rămâne de citit, cu litera legii, iar pagina spune ce poate fi', () => {
+  const line = /începutul paragrafului de mai jos poate fi nota/g;
+  const long = `*) Consiliul consideră că ${'pot fi socotite astfel și alte fapte, '.repeat(80)}după caz`;
+  const [b] = tidyBlocks(p('Notă ...', long));
+  assert.deepEqual([b.t, b.glued, b.text], ['p', true, long]);
+  const out = String(R.renderBlocks([b]));
+  assert.match(out, line);
+  assert.doesNotMatch(out, /data-nota/);
+  // Contract v1.14: datele dau ele `glued`, cu textul de după într-un paragraf al lui. Rândul apare o dată, și dacă „Notă ...” a rămas deasupra.
+  const ready = [{ t: 'note', text: 'Notă: scurtă' }, { t: 'p', text: `${long}. (5) În România se aplică.`, glued: true }, ...p('(6) Mai departe.')];
+  assert.deepEqual(tidyBlocks(ready), ready);
+  assert.deepEqual(tidyBlocks([...p('(4) Statul.', 'Notă ...'), ...ready.slice(1)]), [...p('(4) Statul.'), ...ready.slice(1)]);
+  assert.equal(String(R.renderBlocks(tidyBlocks([...p('(4) Statul.', 'Notă ...'), ...ready.slice(1)])).join('')).match(line).length, 1);
+  assert.match(String(R.renderBlocks([{ ...b }], ['art-1/alin-5"x']).join('')), /<p id="art-1\/alin-5&quot;x" class="mt-1/, 'ancora rămâne la paragraf, nu la rândul de deasupra');
+  // „acesta nu este prezent în baza de date …” e tot ce are cititorul; istoricul modificărilor nu se socotește, tabelele da.
+  const unit = (...blocks) => [{ k: 'u', u: { id: 'art-unic', blocks } }];
+  const note = { t: 'note', text: 'x'.repeat(60) };
+  assert.equal(noteShare(unit(note, ...p('y'.repeat(40)))), 0.6);
+  assert.equal(noteShare(unit({ ...note, amend: true }, ...p('y'))), 0);
+  assert.equal(noteShare(unit(note, { t: 'table', rows: [['z'.repeat(60)]] })), 0.5);
+  assert.equal(noteShare(unit(note, { t: 'pre', text: '│'.repeat(60) })), 0.5, 'o schemă desenată e text al actului');
+  assert.equal(noteShare(unit({ t: 'table', note: true, rows: [['z'.repeat(60)]] }, { t: 'missing', text: 'imagine' })), 1, 'tabelul din notă e notă; ce lipsește nu se socotește');
+  assert.equal(noteShare([]), 0);
+  const names = String(R.renderBlocks([{ t: 'note', text: 'Notă: Din cauza conținutului mare de date cu caracter personal din cadrul acestui act, acesta nu este prezent în baza de date.' }]));
+  assert.match(names, /bg-risk-amber-soft[^>]*>Din cauza conținutului/, 'lista de nume lipsește: se spune ca la orice lipsă');
 });
 
 test('„Mergi la articolul”: cum scriu oamenii', () => {
@@ -758,7 +826,24 @@ test('căutarea: un nume cunoscut („codul rutier”, „constituția româniei
 test('ce a hotărât Curtea Constituțională, din dispozitiv', () => {
   const items = (text) => [{ k: 'u', u: { blocks: p('Curtea respinge des excepția de neconstituționalitate.', text) } }];
   assert.equal(courtOutcome(items('DECIDE: 1. Admite excepția de neconstituționalitate ridicată de X. 2. Respinge, ca inadmisibilă, excepţia de neconstituţionalitate a art. 5.')), 'admite excepția de neconstituționalitate; respinge, ca inadmisibilă, excepția de neconstituționalitate');
+  // Admiterea în parte nu se sare: altfel pagina spunea „respinge” la decizii care admit (decizie-ccr-255-2001, decizie-ccr-463-2014).
+  assert.equal(courtOutcome(items('DECIDE: 1. Admite, în parte, excepția de neconstituționalitate ridicată de X. 2. Respinge, ca neîntemeiată, excepția de neconstituționalitate a art. 5.')), 'admite, în parte, excepția de neconstituționalitate; respinge, ca neîntemeiată, excepția de neconstituționalitate');
+  assert.equal(courtOutcome(items('DECIDE: Admite în parte excepţia de neconstituţionalitate a art. 2.')), 'admite în parte excepția de neconstituționalitate');
+  assert.equal(courtOutcome(items('DECIDE: 1. Admite , cu majoritate de voturi, obiecția de neconstituționalitate.')), 'admite, cu majoritate de voturi, obiecția de neconstituționalitate');
+  assert.equal(courtOutcome(items('DECIDE: Respinge ca vadit nefondată excepția de neconstituționalitate.')), 'respinge ca vadit nefondată excepția de neconstituționalitate');
+  assert.equal(courtOutcome(items('DECIDE: Respinge recursul declarat de X împotriva Deciziei nr. 5.')), 'respinge recursul');
+  assert.equal(courtOutcome(items('DECIDE: Constată că dispozițiile art. 2 sunt constituționale. Cererea a fost respinsă ca tardivă.')), null);
+  assert.equal(courtOutcome(items('DECIDE: Respinge, ca neîntemeiată, sesizarea de neconstituționalitate. OPINIE SEPARATĂ Curtea trebuia să pronunțe: 1. Admite sesizarea.')), 'respinge, ca neîntemeiată, sesizarea de neconstituționalitate');
   assert.equal(courtOutcome(items('Fără dispozitiv.')), null);
+  // Contract v1.14: hotărârea are unitatea ei. Decizia nr. 455/2021 (opinia separată nu e hotărârea), nr. 43/1997 și nr. 37/2024 („Decide:”, „HOTĂRĂȘTE:”).
+  const split = (ruling, opinion = '') => [['preambul', 'Curtea reține că, prin Decizia nr. 5, a decis: Admite cererea.'], ['dispozitiv', ruling], ['opinie-1', opinion]].map(([id, text]) => ({ k: 'u', u: { id, blocks: p(text) } }));
+  assert.equal(courtOutcome(split('CURTEA CONSTITUȚIONALĂ În numele legii DECIDE: Admite sesizarea de neconstituționalitate.', 'Considerăm că se impunea: Admite sesizarea formulată. DECIDE: Respinge sesizarea.')), 'admite sesizarea de neconstituționalitate');
+  assert.equal(courtOutcome(split('CURTEA În numele legii Decide: Admite recursul declarat de X.')), 'admite recursul');
+  assert.equal(courtOutcome(split('CURTEA CONSTITUȚIONALĂ În numele legii HOTĂRĂȘTE: Respinge, ca neîntemeiată, excepția de neconstituționalitate ridicată de X.')), 'respinge, ca neîntemeiată, excepția de neconstituționalitate');
+  assert.equal(courtOutcome(split('CURTEA CONSTITUȚIONALĂ În numele legii DECIDE: Constată că art. 2 e constituțional.', 'DECIDE: Admite excepția de neconstituționalitate.')), null);
+  const t0 = performance.now();
+  assert.equal(courtOutcome(split(`DECIDE: Respinge sesizarea.${'\n'.repeat(60000)}x`)), 'respinge sesizarea');
+  assert.ok(performance.now() - t0 < 1000, 'miile de rânduri goale nu țin serverul ocupat');
 });
 
 // Uneltele MCP (worker/mcp-acts.ts), pe aceleași acte, cu API-ul chemat direct.
@@ -800,6 +885,6 @@ test('fiecare sursă a unei legături are nume, același pe pagină și în MCP'
     return Object.fromEntries([...body.matchAll(/^\s+(\w+): '(.+)',$/gm)].map((m) => [m[1], m[2]]));
   };
   const page = names('../lib/render.mjs');
-  assert.deepEqual(Object.keys(page).sort(), ['checked_text', 'manual', 'portal', 'ruling', 'scriptogre', 'text', 'version_note']);
+  assert.deepEqual(Object.keys(page).sort(), ['approving_act', 'checked_text', 'manual', 'portal', 'ruling', 'scriptogre', 'text', 'version_note']);
   assert.deepEqual(names('../../worker/mcp-acts.ts'), page);
 });

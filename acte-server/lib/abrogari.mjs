@@ -2,7 +2,7 @@
 // (ordonanța care abroga a fost respinsă ori declarată neconstituțională), sau numai pentru o parte ori cu o condiție.
 // Pagina, API-ul, MCP-ul și imaginea spun aceeași propoziție, din repealSentence().
 
-import { agree, dateRo, plural } from './format.mjs';
+import { agree, agreeAll, dateRo, plural } from './format.mjs';
 import { commaBelow } from './norm.mjs';
 
 const isWhole = (g, r, effect) => r.effect === effect && r.units_raw == null && g.isConfirmed(r);
@@ -106,6 +106,27 @@ export function repealAside(g, r, { today, link }) {
   if (end.own) return { whole: true, row: '', note: `${link(act)} a fost respinsă de Parlament prin ${link(end.own)}.` };
   if (end.why) return { whole: false, row: `${/^[,;:]/.test(end.why) ? '' : ' '}${end.why}`, note: note() };
   return { whole: false, row: `, dar nu am confirmat că ${agree(act, 'îl', 'o')} abrogă cu totul și că abrogarea se aplică deja`, note: note() };
+}
+
+/**
+ * Regulamentul abrogat odată cu ordinul care l-a aprobat (contract §3.3, status_source 'approving_act'): actul din status_by abrogă
+ * ordinul, nu numește regulamentul, iar pagina o spune. → { host, by }, `host` null când ordinul nu e la noi; altfel null.
+ */
+export function repealedWith(g, act) {
+  if (act?.status !== 'abrogat' || act.status_source !== 'approving_act') return null;
+  const by = g.byId(act.status_by);
+  return by ? { host: act.annex_of != null ? g.byId(act.annex_of) : null, by } : null;
+}
+
+/** „abrogate de la 1 ianuarie 2016 odată cu Ordinul nr. 951/2008, prin care au fost aprobate: ordinul a fost abrogat prin Ordinul nr. 950/2015” */
+export function withApprover(act, { host, by }, { t, link }) {
+  const word = agree(act, 'abrogat', 'abrogată');
+  const day = act.status_from ? ` de la ${dateRo(act.status_from)}` : '';
+  const approved = agreeAll(act, 'a fost aprobat', 'a fost aprobată', 'au fost aprobate');
+  const unknown = act.status_from ? '' : '; nu știm din ce zi';
+  if (!host) return t`${word}${day} odată cu actul prin care ${approved}, abrogat prin ${link(by)}${unknown}`;
+  const noun = (host.kind_label || 'Actul').split(' ')[0].toLowerCase();
+  return t`${word}${day} odată cu ${link(host)}, prin care ${approved}: ${noun} a fost ${agree(host, 'abrogat', 'abrogată')} prin ${link(by)}${unknown}`;
 }
 
 /** Șablon de text simplu, pentru API și imagine. */

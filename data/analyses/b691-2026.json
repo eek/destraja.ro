@@ -32,7 +32,7 @@
   "consensus": {
     "riskScore": 5.3,
     "riskLevel": "yellow",
-    "plainTitle": "Stop la ajutoarele externe cât timp deficitul e mare, plus fondurile de urgență doar pentru urgențe reale",
+    "plainTitle": "Stop la ajutoarele externe noi cât timp deficitul e mare, plus fondurile de urgență doar pentru urgențe reale",
     "summaryTlDr": "Ideea de disciplină bugetară e legitimă, iar art. 25¹ e util. Art. 8¹ e însă redactat vag și se aplică imediat, fiindcă deficitul e de 7,9% din PIB. Nu lasă loc nici măcar pentru ajutorul umanitar de urgență și produce tensiuni cu separația puterilor și cu obligațiile internaționale viitoare.",
     "initiatorClaim": "Inițiatorii vor ca, în perioade de deficit sau datorie excesivă, fiecare leu cheltuit în afara țării să fie justificat prin interesul economic al României. Mai vor ca fondurile pentru situații de urgență să nu mai fie folosite pentru alocări discreționare, așa cum a semnalat Curtea de Conturi.",
     "realityCheck": "Art. 8¹ instituie o interdicție generală pentru orice ajutor, garanție, contribuție sau transfer nou către state, organisme internaționale sau «programe externe». Interdicția se declanșează de oricare dintre cele trei condiții alternative, iar condiția deficitului este deja îndeplinită. Singura excepție o reprezintă proiectele utile redresării economice interne, aprobate prin hotărâre a Parlamentului. Rezultatul: ajutorul umanitar (de exemplu, după un cutremur într-o țară vecină) nu poate fi acordat nici măcar cu votul Parlamentului. În plus, alin. (3) acordă prioritate procedurală Republicii Moldova fără nicio justificare în expunerea de motive. Art. 25¹ restrânge utilizarea sumelor pentru urgențe, dar nu definește fondurile vizate și nu modifică Legea 500/2002.",
@@ -156,5 +156,26 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-11T07:57:32.209Z",
+    "checkedAt": "2026-12-24T12:17:02.454Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Stop la ajutoarele externe cât timp deficitul e mare, plus fondurile de urgență doar pentru urgențe reale",
+        "proofs": [
+          {
+            "wrong": "Stop la ajutoarele externe cât timp",
+            "why": "Interdicția privește doar ajutoarele noi. Plățile din angajamentele deja încheiate continuă, deci nu toate ajutoarele externe se opresc.",
+            "quote": "programe externe, altele decât cele asumate deja prin angajamente încheiate",
+            "article": "art. I pct. 1 (art. 8¹ alin. (1))"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

@@ -34,9 +34,9 @@
     "riskScore": 4,
     "riskLevel": "yellow",
     "plainTitle": "Reguli mai dure și termene fixe pentru școli în cazurile de bullying",
-    "summaryTlDr": "Proiectul protejează mai bine victima: școala trebuie să ia măsuri în 5 zile lucrătoare, nu mai poate muta victima și nu-i mai poate condiționa protecția de o mediere. În schimb, elevul acuzat de agresiune, tot un copil, poate fi scos din clasă, din activități sau trimis spre transfer fără ca legea să-i garanteze că este ascultat. Directorii riscă personal amenzi de 5.000–15.000 lei pentru obligații formulate vag.",
+    "summaryTlDr": "Proiectul protejează mai bine victima: școala trebuie să ia măsuri în 5 zile lucrătoare de la confirmarea cazului, nu mai poate muta victima și nu-i mai poate condiționa protecția de o mediere. În schimb, elevul acuzat de agresiune, tot un copil, poate fi scos din clasă, din activități sau trimis spre transfer fără ca legea să-i garanteze că este ascultat. Directorii riscă personal amenzi de 5.000–15.000 lei pentru obligații formulate vag.",
     "initiatorClaim": "Inițiatoarea spune că legea actuală nu fixează termene unitare și nu dă garanții clare victimei de bullying. Vrea o intervenție mai rapidă, interzicerea mutării victimei și a medierii forțate, școală online temporară pentru victimă și sancțiuni pentru școlile care nu acționează.",
-    "realityCheck": "Elevii găsiți agresori pot fi mutați în altă clasă, li se poate schimba programul, pot fi excluși din unele activități și, în cazurile grave, pot fi propuși pentru transfer la altă școală (art. 65 alin. (13), (18), (19)). Contestația nu oprește aceste măsuri, iar textul nu spune clar dacă părinții agresorului primesc comunicarea și pot contesta. Directorii devin personal răspunzători contravențional pentru obligații pe care legea le pune în sarcina «unității de învățământ», iar școala capătă competență și asupra bullyingului online dintre elevii săi, «indiferent de locul sau momentul» faptei. Legea 272/2004 se schimbă și ea: în locul principiului actual, care dă întâietate medierii, prioritatea trece la protecția imediată a victimei.",
+    "realityCheck": "Elevii găsiți agresori pot fi mutați în altă clasă, li se poate schimba programul, pot fi excluși din unele activități și, în cazurile grave, pot fi propuși pentru transfer la altă școală (art. 65 alin. (13), (18), (19)). Contestația nu oprește aceste măsuri dacă oprirea lor ar afecta protecția victimei, iar textul nu spune clar dacă părinții agresorului primesc comunicarea și pot contesta. Directorii devin personal răspunzători contravențional pentru obligații pe care legea le pune în sarcina «unității de învățământ», iar școala capătă competență și asupra bullyingului online dintre elevii săi, «indiferent de locul sau momentul» faptei. Legea 272/2004 se schimbă și ea: în locul principiului actual, care dă întâietate medierii, prioritatea trece la protecția imediată a victimei.",
     "affectedGroups": [
       "Sănătate & Educație",
       "Justiție & Drepturi Civile",
@@ -153,5 +153,38 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T14:01:10.485Z",
+    "checkedAt": "2026-12-24T12:27:55.585Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Proiectul protejează mai bine victima: școala trebuie să ia măsuri în 5 zile lucrătoare, nu mai poate muta victima și nu-i mai poate condiționa protecția de o mediere. În schimb, elevul acuzat de agresiune, tot un copil, poate fi scos din clasă, din activități sau trimis spre transfer fără ca legea să-i garanteze că este ascultat. Directorii riscă personal amenzi de 5.000–15.000 lei pentru obligații formulate vag.",
+        "proofs": [
+          {
+            "wrong": "școala trebuie să ia măsuri în 5 zile lucrătoare",
+            "why": "Termenul de 5 zile nu curge de la sesizare, ci de la confirmarea cazului prin procedură, al cărei termen proiectul nu îl fixează.",
+            "quote": "unitatea de învățământ dispune, în termen de cel mult 5 zile lucrătoare de la confirmare, una sau mai multe măsuri de protecție a elevului victimă",
+            "article": "art. I pct. 2, art. 65 alin. (12) din Legea nr. 198/2023"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Elevii găsiți agresori pot fi mutați în altă clasă, li se poate schimba programul, pot fi excluși din unele activități și, în cazurile grave, pot fi propuși pentru transfer la altă școală (art. 65 alin. (13), (18), (19)). Contestația nu oprește aceste măsuri, iar textul nu spune clar dacă părinții agresorului primesc comunicarea și pot contesta. Directorii devin personal răspunzători contravențional pentru obligații pe care legea le pune în sarcina «unității de învățământ», iar școala capătă competență și asupra bullyingului online dintre elevii săi, «indiferent de locul sau momentul» faptei. Legea 272/2004 se schimbă și ea: în locul principiului actual, care dă întâietate medierii, prioritatea trece la protecția imediată a victimei.",
+        "proofs": [
+          {
+            "wrong": "Contestația nu oprește aceste măsuri",
+            "why": "Textul nu exclude suspendarea în toate cazurile, ci doar atunci când suspendarea ar afecta protecția elevului victimă.",
+            "quote": "nu suspendă executarea măsurilor dispuse, dacă suspendarea ar afecta protecția elevului victimă",
+            "article": "art. I pct. 2, art. 65 alin. (21) din Legea nr. 198/2023"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

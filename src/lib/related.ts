@@ -6,7 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { EnrichedBill, RiskLevel } from './types';
 import { getAllBills } from './bills';
-import { getCdepAnalysis, getCdepBill, getCdepIndex, getCdepSlugs, type CdepRow } from './cdep';
+import { getCdepAnalysis, getCdepBill, getCdepIndex, getCdepSlugs, type CdepBill, type CdepRow } from './cdep';
 import { resolveStatus } from './bill-status';
 import { stageLabel, stageOf } from './cdep-text';
 import { todayISO } from './format';
@@ -110,6 +110,16 @@ function cdepStage(stadiu: string): { stage: string; active: boolean } {
   return { stage: stageLabel(key), active: true };
 }
 
+/**
+ * Stadiul din listă, dacă fișa spune același lucru; altfel cel de pe pagina proiectului (resolveStatus). Lista rămâne în
+ * urmă: „raport” la Pl-x 266/2025, adoptat și trimis Senatului, ori „procedura legislativa încetata” la unul dat Senatului.
+ */
+function chamberRow(bill: CdepBill | null, listStage: string): { stage: string; active: boolean } {
+  const stadiu = bill?.stadiu ?? listStage;
+  const st = bill && resolveStatus(bill, todayISO());
+  return st && (bill.urmare || st.stage !== stageOf(stadiu)) ? { stage: st.chip, active: !['promulgare', 'lege', 'incheiat'].includes(st.stage) } : cdepStage(stadiu);
+}
+
 async function senatMembers(): Promise<Member[]> {
   const bills = await getAllBills();
   return Promise.all(
@@ -158,8 +168,7 @@ async function cdepMembers(): Promise<Member[]> {
       if (nr) keys.push(`sen:${nr}`);
       const bpi = bpiNo(fisa?.bpi);
       if (bpi) keys.push(`bpi:${bpi}`);
-      // Dat de Cameră Senatului: stadiul listei e „procedura legislativa încetata”, dar proiectul merge mai departe.
-      const st = bill?.urmare ? { stage: resolveStatus(bill, todayISO()).chip, active: !bill.urmare.camera } : cdepStage(bill?.stadiu ?? row.stadiu);
+      const st = chamberRow(bill, row.stadiu);
       const c = analysis?.consensus;
       return {
         node: `c:${row.slug}`,

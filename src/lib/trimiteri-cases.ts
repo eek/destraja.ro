@@ -20,6 +20,7 @@ import { flat, KINDS, type CaseProof, type CaseProofs, type CaseRow, type Quote,
 import { BILL_NAMES, BILL_TEXTS, FIRST, LAWS, OTHER_TOPIC, OVERLAP_TEXTS, PLACE_NAMES, SOURCE_NAMES, TOPIC_WORDS } from './trimiteri-topics';
 
 type Titles = Record<string, { n?: string | null } | null | undefined>;
+type Rows = Pick<TrimiteriData, 'verified_rows'>;
 
 const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const year = (iso?: string) => (iso && /^\d{4}/.test(iso) ? iso.slice(0, 4) : '');
@@ -131,7 +132,7 @@ export function overlapText(c: VerifiedConflictRow): string {
 
 // ─── Lista ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-export function caseRows(data: TrimiteriData, titles: Titles = {}): CaseRow[] {
+export function caseRows(data: Rows, titles: Titles = {}): CaseRow[] {
   const v = data.verified_rows;
   const title = (slug: string) => titles[slug]?.n;
   const rows: CaseRow[] = [
@@ -174,7 +175,7 @@ export function caseRows(data: TrimiteriData, titles: Titles = {}): CaseRow[] {
 }
 
 /** Legile din cazurile de azi care n-au nume și domeniu scrise de mână, cu numele și domeniul de rezervă. */
-export function missingLaws({ verified_rows: v }: TrimiteriData, titles: Titles = {}) {
+export function missingLaws({ verified_rows: v }: Rows, titles: Titles = {}) {
   const laws = new Map<string, { cite: string; bill?: string }>();
   for (const r of v.broken) laws.set(r.ss, { cite: r.sc });
   for (const r of v.cycles) laws.set(r.ns[0].s, { cite: r.ns[0].c });
@@ -385,7 +386,7 @@ const actPath = (slug: string, unit?: string | null) => (unit ? `/acte/${slug}#$
 
 /** Dovezile tuturor cazurilor. `find` caută în textul proiectului trimiterea care lipsește din citat; `wants` spune ce vrea el. */
 export function caseProofs(
-  { verified_rows: v }: TrimiteriData,
+  { verified_rows: v }: Rows,
   find: (r: VerifiedBillRow) => Quote | null = () => null,
   wants: (slug: string) => string | undefined = () => undefined,
 ): CaseProofs {
@@ -431,7 +432,7 @@ export function findReference(r: VerifiedBillRow, source: string): Quote | null 
  * Cazul unei povești alese de mână: după locul din lege („lege-56-2010/art-8”) sau după numărul din registru („BC-0055”).
  * Numerele F-… se schimbă de la o zi la alta, deci pe ele nu ne putem baza. null când cazul nu mai e pe pagină.
  */
-export function caseIdAt({ verified_rows: v }: TrimiteriData, key: string): string | null {
+export function caseIdAt({ verified_rows: v }: Rows, key: string): string | null {
   const law = v.broken.find((r) => `${r.ss}/${r.su}` === key);
   if (law) return law.id;
   // Numerele CY-… se schimbă când apare un caz nou de același fel: și acestea se găsesc după lege și articol.

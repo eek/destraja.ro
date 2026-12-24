@@ -49,7 +49,7 @@
   "consensus": {
     "riskScore": 3.7,
     "riskLevel": "green",
-    "plainTitle": "Pensiile cresc din 2027, dar militarii pensionați după 1 ianuarie 2025 nu primesc indexare",
+    "plainTitle": "Pensiile cresc din 2027, dar militarii pensionați după 1 ianuarie 2025 nu primesc indexare în 2027",
     "summaryTlDr": "Militarii pensionați după 1 ianuarie 2025, cu pensia stabilită potrivit art. 28^1, nu primesc indexarea din 2027, chiar dacă unii sunt la pensie de aproape doi ani. Pentru pensionarii din sistemul public, ordonanța aduce o creștere reală în lei, după doi ani de îngheț.",
     "citizenOneLiner": "Ridică punctul de referință al pensiilor la 87 lei și pensia minimă la 1.375 lei din 2027, dar lasă fără indexare pensiile militare stabilite după 1 ianuarie 2025.",
     "unrelated": {
@@ -190,5 +190,26 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-23T17:08:46.699Z",
+    "checkedAt": "2026-12-24T08:48:19.393Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Pensiile cresc din 2027, dar militarii pensionați după 1 ianuarie 2025 nu primesc indexare",
+        "proofs": [
+          {
+            "wrong": "nu primesc indexare",
+            "why": "Titlul lasă impresia că acești militari pierd indexarea definitiv, dar ordonanța o oprește doar pentru anul 2027.",
+            "quote": "în anul 2027, pensiile militare de stat stabilite după data de 1.01.2025 potrivit art. 28^1 din Legea nr. 223/2015, cu modificările și completările ulterioare, și aflate în plată la data de 31.12.2026 nu se indexează",
+            "article": "art. 3"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

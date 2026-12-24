@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from '@/components/site/Link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, FileText } from 'lucide-react';
-import { actName, gazette, getGuvernAnalysis, getGuvernIndex, officialTitle, roDeadline, tipLabel } from '@/lib/guvern';
+import { getGuvernAnalysis, getGuvernIndex, officialTitle, projectDescription, roDeadline, tipLabel } from '@/lib/guvern';
 import { getOugAnalysis } from '@/lib/ordonante';
 import { RISK } from '@/lib/risk';
 import { formatDateRo, todayISO } from '@/lib/format';
@@ -36,11 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const [p, analysis] = await Promise.all([getGuvernIndex().then((x) => x.proiecte.find((y) => y.slug === slug)), getGuvernAnalysis(slug)]);
   if (!p) return { title: 'Proiect negăsit' };
   const title = analysis?.consensus.plainTitle ?? officialTitle(p.titlu);
-  const description =
-    analysis?.consensus.summaryTlDr ??
-    (p.publicatCa
-      ? `${actName(p.publicatCa)}, din ${gazette(p.publicatCa)}: proiectul, așa cum l-a pus în consultare ${p.institutie}.`
-      : `${tipLabel(p.tip)} pus în consultare publică de ${p.institutie}; ${p.termen < todayISO() ? 'consultarea s-a încheiat' : 'propunerile se trimit până'} pe ${formatDateRo(p.termen)}.`);
+  const description = analysis?.consensus.summaryTlDr ?? projectDescription(p, todayISO());
   return { title, description, alternates: { canonical: `/guvern/${slug}` }, openGraph: { title, description } };
 }
 

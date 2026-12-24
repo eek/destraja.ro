@@ -33,7 +33,7 @@
     "riskScore": 4,
     "riskLevel": "yellow",
     "plainTitle": "Statul nu mai încasează amenzile COVID și dă înapoi banii plătiți pe ele",
-    "summaryTlDr": "Cine a fost amendat pentru încălcarea restricțiilor COVID (2020–2023) nu mai poate fi executat pentru restul neplătit și își primește înapoi, fără dobândă pe trecut, suma plătită efectiv, inclusiv cheltuielile de executare. Legea e bine construită și favorabilă cetățenilor; principalele probleme sunt banii pierduți de bugetele locale fără compensare și costul total, încă necalculat.",
+    "summaryTlDr": "Cine a fost amendat ca persoană fizică pentru încălcarea restricțiilor COVID (2020–2023) nu mai poate fi executat pentru restul neplătit și își primește înapoi, fără dobândă pe trecut, suma plătită efectiv, inclusiv cheltuielile de executare. Legea e bine construită și favorabilă cetățenilor; principalele probleme sunt banii pierduți de bugetele locale fără compensare și costul total, încă necalculat.",
     "initiatorClaim": "Inițiatorul vrea ca persoanele care au plătit amenzile COVID să fie tratate la fel ca cele care nu le-au plătit. Pentru aceeași categorie de fapte, statul ar renunța la executare și ar restitui sumele încasate efectiv, după o procedură verificabilă și egală pentru toți.",
     "realityCheck": "Persoanele fizice amendate pentru restricții COVID scapă de executarea soldurilor (art. 2). Ele primesc înapoi valoarea nominală a sumelor plătite, chiar dacă nu au contestat amenda ori au pierdut în instanță, iar suma nu se compensează cu alte datorii (art. 3, 6, 7). Firmele așteaptă evaluarea, eventual decizia Comisiei Europene privind ajutorul de stat, și până atunci nu primesc niciun avantaj. Bugetele locale pierd soldurile scoase din evidență, iar art. 8 finanțează din bugetul de stat doar restituirile, nu și aceste venituri nerealizate. Costul total nu e confirmat: expunerea de motive recunoaște că fișa financiară lipsește.",
     "affectedGroups": [
@@ -159,5 +159,73 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:28:09.399Z",
+    "checkedAt": "2026-12-24T12:26:40.085Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Cine a fost amendat pentru încălcarea restricțiilor COVID (2020–2023) nu mai poate fi executat pentru restul neplătit și își primește înapoi, fără dobândă pe trecut, suma plătită efectiv, inclusiv cheltuielile de executare. Legea e bine construită și favorabilă cetățenilor; principalele probleme sunt banii pierduți de bugetele locale fără compensare și costul total, încă necalculat.",
+        "proofs": [
+          {
+            "wrong": "Cine a fost amendat",
+            "why": "Pentru firme, oprirea executării și restituirea nu sunt sigure: se aplică doar când dreptul UE privind ajutorul de stat le permite, iar o decizie negativă duce la respingere.",
+            "quote": "Pentru întreprinderile vizate, măsurile se aplică și termenele aferente curg numai de la data la care acordarea este permisă de dreptul Uniunii Europene",
+            "article": "art. 8 alin. (3)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Ce alte amenzi COVID intră în lege",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Legea acoperă orice amendă dată pentru o măsură COVID dintr-un alt act normativ.",
+            "said": "ci toate contravențiile din Legea 55/2020 și orice măsură COVID din alte acte (art. 1 alin. 1 lit. d)"
+          },
+          {
+            "model": "claude",
+            "says": "Categoria generală e bine delimitată, pentru că trebuie arătate obligația concretă și actul care a instituit-o.",
+            "said": "categoria reziduală e bine delimitată, fiindcă se cer obligația concretă și actul care a instituit-o"
+          },
+          {
+            "model": "codex",
+            "says": "Nu intră orice amendă din perioadă: trebuie dovedite măsura temporară COVID, obligația concretă și actul care a instituit-o.",
+            "said": "Categoria reziduală nu șterge orice amendă aplicată între 30 ianuarie 2020 și 5 mai 2023. Trebuie dovedite măsura temporară COVID, obligația concretă și actul care a instituit-o"
+          }
+        ],
+        "text": "Intră doar măsuri temporare instituite expres pentru COVID, în domeniile enumerate. Trebuie dovedite obligația și actul, iar obligațiile care existau oricum sunt excluse. Au dreptate Claude și ChatGPT.",
+        "article": "art. 1 alin. (3)",
+        "quote": "Nu este suficientă coincidența cu perioada prevăzută la alin. (1) lit. d). Se exclud încălcările obligațiilor care existau cu același conținut independent de măsurile privind COVID-19."
+      },
+      {
+        "topic": "Ce se întâmplă cu hotărârile definitive ale instanțelor",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Legea golește de efecte bănești hotărârile definitive și redeschide situații închise, deci încalcă interdicția retroactivității.",
+            "said": "în substanță golește de efecte patrimoniale hotărâri judecătorești definitive și redeschide termene prescrise din 2020–2023"
+          },
+          {
+            "model": "claude",
+            "says": "Hotărârile definitive rămân valabile și se respectă autoritatea de lucru judecat, deci nu e retroactivitate interzisă.",
+            "said": "hotărârile definitive rămân în ființă, iar plățile din titluri executorii se fac pe temeiul lor, deci autoritatea de lucru judecat e respectată"
+          },
+          {
+            "model": "codex",
+            "says": "Legea protejează hotărârile definitive și nu apare o neconstituționalitate evidentă.",
+            "said": "Art. 7 protejează hotărârile definitive, relevant pentru art. 1 alin. (4), art. 21 și art. 126"
+          }
+        ],
+        "text": "Hotărârile și procesele-verbale rămân valabile, dar banii se dau înapoi și pentru amenzile menținute în instanță. Textul nu lămurește dacă asta e retroactivitate interzisă; hotărăște Curtea Constituțională.",
+        "article": "art. 7 alin. (1)",
+        "quote": "Măsurile patrimoniale se aplică și amenzilor menținute sau reduse prin hotărâri definitive. Ele nu desființează procesele-verbale ori hotărârile judecătorești și nu redeschid termenele de plângere."
+      }
+    ]
   }
 }

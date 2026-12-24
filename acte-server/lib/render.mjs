@@ -3,7 +3,7 @@
 
 import { html, raw, jsonForScript, richText, safeUrl } from './html.mjs';
 import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine, plural, listRo } from './format.mjs';
-import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome, hasRuling } from './textul.mjs';
+import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome, hasRuling, noteShare } from './textul.mjs';
 import { linker } from './legaturi.mjs';
 import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
 import { alsoRejected, repealAside, repealEnd, repealSentence } from './abrogari.mjs';
@@ -435,6 +435,7 @@ export function tableRows(b) {
   );
 }
 
+const PERSONAL_DATA = /^Not[ăa]: Din cauza con[tțţ]inu[tțţ]ului (?:mare )?de date cu caracter personal/;
 /** Blocurile unei unități, ca HTML; `linked`: textul fiecăruia cu legături (legaturi.mjs), unde are. */
 export function renderBlocks(blocks, anchors = [], linked = []) {
   return (blocks || []).map((b, i) => {
@@ -451,7 +452,9 @@ ${head ? html`<thead>${rows.slice(0, head).map((row) => html`<tr>${row.map((c) =
     if (b.t === 'pre')
       return html`<div role="group" aria-label="Schemă desenată din linii" tabindex="0" class="my-3 max-w-full overflow-x-auto rounded-lg border border-line bg-surface px-3 py-2 print:overflow-visible"><pre class="w-max whitespace-pre font-mono text-xs leading-tight text-body print:text-[8px]">
 ${String(b.text ?? '')}</pre></div>`;
-    if (b.t === 'note') return html`<p${anchors[i] ? html` id="${anchors[i]}"` : ''} class="${b.amend ? 'mt-1 scroll-mt-24 text-xs leading-5 text-muted' : 'mt-2 scroll-mt-24 rounded-lg bg-sunken px-3 py-2 text-sm leading-6 text-muted'}">${linked[i] ?? richText(b.text)}</p>`;
+    // Listele cu nume scoase de portal: nota spune că lipsește chiar conținutul actului, deci stă în caseta celor lipsă.
+    if (b.t === 'note' && PERSONAL_DATA.test(b.text)) return html`<p class="mt-2 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">${richText(b.text.replace(/^Not[ăa]: |\s*[-_─]{4,}\s*$/g, ''))}</p>`;
+    if (b.t === 'note') return html`<p${b.amend ? '' : raw(' data-nota')}${anchors[i] ? html` id="${anchors[i]}"` : ''} class="${b.amend ? 'mt-1 scroll-mt-24 text-xs leading-5 text-muted' : 'mt-2 scroll-mt-24 rounded-lg bg-sunken px-3 py-2 text-sm leading-6 text-muted'}">${linked[i] ?? richText(b.text)}</p>`;
     if (b.t === 'missing') {
       // v1.8: imaginile din actele portalului vin cu adresele lor (`links`), ca cititorul să le deschidă acolo.
       const links = (Array.isArray(b.links) ? b.links : []).map(safeUrl).filter(Boolean).slice(0, 40);
@@ -460,6 +463,9 @@ ${String(b.text ?? '')}</pre></div>`;
         : '';
       return html`<p class="mt-2 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">Lipsește din copia noastră (${b.what || 'conținut'}): ${b.text || 'vezi Portalul Legislativ'}.${open}</p>`;
     }
+    if (b.glued)
+      return html`<p class="mt-3 text-sm leading-6 text-muted">În copia noastră, o notă a portalului e lipită de textul actului: începutul paragrafului de mai jos poate fi nota.</p>
+<p${anchors[i] ? html` id="${anchors[i]}"` : ''} class="mt-1 scroll-mt-24 text-[15px] leading-7 text-body">${linked[i] ?? richText(b.text ?? '')}</p>`;
     return anchors[i]
       ? html`<p id="${anchors[i]}" class="mt-2 scroll-mt-24 text-[15px] leading-7 text-body">${linked[i] ?? richText(b.text ?? '')}</p>`
       : html`<p class="mt-2 text-[15px] leading-7 text-body">${linked[i] ?? richText(b.text ?? '')}</p>`;
@@ -635,8 +641,10 @@ function readingView(g, act, { hash, page = 1, where, date }) {
   };
   // Ancora veche #anexa, doar când anexa are acum alt id.
   const oldAnnex = currentId(text.items, 'anexa');
+  // Când nota portalului e mai lungă decât restul actului, ea e ce are de citit cititorul: cu litera textului, nu mic și gri.
+  const noteFirst = text.pages.length === 1 && noteShare(items) > 0.5 ? ' [&_[data-nota]]:text-[15px] [&_[data-nota]]:leading-7 [&_[data-nota]]:text-body' : '';
   return html`${completenessNotes(g, act, text.doc, gaps)}${ask}${toc(text.items, here)}${nav}
-<div class="mt-6 break-words [&_p]:max-w-[80ch] [&_p_a]:underline [&_p_a]:decoration-dotted [&_p_a]:decoration-faint [&_p_a]:underline-offset-[3px] [&_p_a:hover]:decoration-link">${renderItems(items, link, { oldAnnex: oldAnnex === 'anexa' ? null : oldAnnex, pointer })}</div>${nav}`;
+<div class="mt-6 break-words [&_p]:max-w-[80ch] [&_p_a]:underline [&_p_a]:decoration-dotted [&_p_a]:decoration-faint [&_p_a]:underline-offset-[3px] [&_p_a:hover]:decoration-link${noteFirst}">${renderItems(items, link, { oldAnnex: oldAnnex === 'anexa' ? null : oldAnnex, pointer })}</div>${nav}`;
 }
 
 /**

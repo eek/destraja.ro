@@ -66,6 +66,9 @@ function noteEnd(t, before) {
   return ends.length ? Math.min(...ends) : t.length;
 }
 
+// O „notă” mai lungă are aproape sigur și text din act: rămâne paragraf obișnuit, cu `glued` (ca în date, contract v1.14), iar
+// pagina spune că la început poate fi nota.
+const LONG_NOTE = 2000;
 const LIST_DASH = new RegExp(`${AFTER_SENTENCE}(?=- \\p{Ll})`, 'u');
 /**
  * „Notă ...” de două ori la rând: sub al doilea stă de obicei o notă scurtă, „*) Funcționează la nivel de direcție generală.”,
@@ -105,14 +108,38 @@ export function tidyBlocks(blocks, { annex = false } = {}) {
       if (isP(blocks[i + 1]) && text(blocks[i + 1]) === '...') i++;
     } else if (text(b) === 'Notă ...') {
       if (!isP(blocks[i + 1]) || NOTE_OPEN.test(text(blocks[i + 1])) || text(blocks[i + 1]) === 'Notă ...') continue;
+      // Marcat deja în date: nu-l mai tăiem, altfel amândouă bucățile ar avea `glued`, iar pagina ar spune de două ori același lucru.
+      if (blocks[i + 1].glued) continue;
       const before = blocks.slice(0, i).filter(isP).map(text).join(' ');
       const t = text(blocks[++i]);
       const end = i > 1 && text(blocks[i - 2] ?? {}) === 'Notă ...' ? doubledNoteEnd(t, before) : noteEnd(t, before);
-      if (end) out.push({ t: 'note', text: `Notă: ${text(tidy({ text: t.slice(0, end).trim() }))}` });
+      if (end > LONG_NOTE) out.push(tidy({ ...blocks[i], text: t.slice(0, end).trim(), glued: true }));
+      else if (end) out.push({ t: 'note', text: `Notă: ${text(tidy({ text: t.slice(0, end).trim() }))}` });
       if (end < t.length) out.push(tidy({ ...blocks[i], text: t.slice(end).trim() }));
     } else out.push(tidy(b));
   }
   return out;
+}
+
+/**
+ * Cât din textul unor elemente e notă a portalului (0–1). Istoricul modificărilor („(la …)”) și ce lipsește din copia noastră nu
+ * intră în socoteală; un tabel e text al actului, dacă datele nu-l dau ca parte a unei note. Peste jumătate, nota e tot ce are
+ * cititorul de citit („Raportul se publică în Monitorul Oficial nr. 775 bis”) și pagina o scrie cu litera textului.
+ */
+export function noteShare(items) {
+  let notes = 0;
+  let law = 0;
+  const walk = (u) => {
+    for (const b of u?.blocks || []) {
+      if (b.amend || b.t === 'missing') continue;
+      const chars = b.t === 'table' ? (b.rows || []).flat().join(' ').length : (b.text || '').length;
+      if (b.t === 'note' || b.note) notes += chars;
+      else law += chars;
+    }
+    (u?.children || []).forEach(walk);
+  };
+  for (const it of items) walk(it.u);
+  return notes / (notes + law || 1);
 }
 
 export function tidyUnit(u, annex = /^anexa/.test(u?.id ?? '')) {

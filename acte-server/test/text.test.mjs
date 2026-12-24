@@ -18,7 +18,7 @@ import { annexNotes, saysOwnAnnex } from '../lib/anexe.mjs';
 import { agree } from '../lib/format.mjs';
 import { statusProblems } from '../lib/status.mjs';
 import { actFacts } from '../lib/og.mjs';
-import { askedUnit, courtOutcome, currentId, tidyBlocks, withHeadings } from '../lib/textul.mjs';
+import { askedUnit, courtOutcome, currentId, noteShare, tidyBlocks, withHeadings } from '../lib/textul.mjs';
 import { buildFixture } from '../tools/build-fixture.mjs';
 import { addRel, synthAct } from './new-statuses.mjs';
 
@@ -650,6 +650,33 @@ test('nota portalului se termină unde vorbește iar actul: alineatul lipit de e
   const annexText = `*) - probe de lucru ale instalațiilor de elaborare ${'4.2. Investiții planificate în contractele de privatizare '.repeat(8)}`.trim();
   assert.deepEqual(tidyBlocks(p('Notă ...', 'Notă ...', annexText)), p(annexText));
   assert.deepEqual(tidyBlocks(p('- lucrări;', 'Notă ...', 'Notă ...', '*) Se stabilesc prin hotărâri ale Guvernului. - destinate procesului de producție;')), [...p('- lucrări;'), { t: 'note', text: 'Notă: *) Se stabilesc prin hotărâri ale Guvernului.' }, ...p('- destinate procesului de producție;')]);
+});
+
+test('fără un semn unde se termină nota: textul rămâne de citit, cu litera legii, iar pagina spune ce poate fi', () => {
+  const line = /începutul paragrafului de mai jos poate fi nota/g;
+  const long = `*) Consiliul consideră că ${'pot fi socotite astfel și alte fapte, '.repeat(80)}după caz`;
+  const [b] = tidyBlocks(p('Notă ...', long));
+  assert.deepEqual([b.t, b.glued, b.text], ['p', true, long]);
+  const out = String(R.renderBlocks([b]));
+  assert.match(out, line);
+  assert.doesNotMatch(out, /data-nota/);
+  // Contract v1.14: datele dau ele `glued`, cu textul de după într-un paragraf al lui. Rândul apare o dată, și dacă „Notă ...” a rămas deasupra.
+  const ready = [{ t: 'note', text: 'Notă: scurtă' }, { t: 'p', text: `${long}. (5) În România se aplică.`, glued: true }, ...p('(6) Mai departe.')];
+  assert.deepEqual(tidyBlocks(ready), ready);
+  assert.deepEqual(tidyBlocks([...p('(4) Statul.', 'Notă ...'), ...ready.slice(1)]), [...p('(4) Statul.'), ...ready.slice(1)]);
+  assert.equal(String(R.renderBlocks(tidyBlocks([...p('(4) Statul.', 'Notă ...'), ...ready.slice(1)])).join('')).match(line).length, 1);
+  assert.match(String(R.renderBlocks([{ ...b }], ['art-1/alin-5"x']).join('')), /<p id="art-1\/alin-5&quot;x" class="mt-1/, 'ancora rămâne la paragraf, nu la rândul de deasupra');
+  // „acesta nu este prezent în baza de date …” e tot ce are cititorul; istoricul modificărilor nu se socotește, tabelele da.
+  const unit = (...blocks) => [{ k: 'u', u: { id: 'art-unic', blocks } }];
+  const note = { t: 'note', text: 'x'.repeat(60) };
+  assert.equal(noteShare(unit(note, ...p('y'.repeat(40)))), 0.6);
+  assert.equal(noteShare(unit({ ...note, amend: true }, ...p('y'))), 0);
+  assert.equal(noteShare(unit(note, { t: 'table', rows: [['z'.repeat(60)]] })), 0.5);
+  assert.equal(noteShare(unit(note, { t: 'pre', text: '│'.repeat(60) })), 0.5, 'o schemă desenată e text al actului');
+  assert.equal(noteShare(unit({ t: 'table', note: true, rows: [['z'.repeat(60)]] }, { t: 'missing', text: 'imagine' })), 1, 'tabelul din notă e notă; ce lipsește nu se socotește');
+  assert.equal(noteShare([]), 0);
+  const names = String(R.renderBlocks([{ t: 'note', text: 'Notă: Din cauza conținutului mare de date cu caracter personal din cadrul acestui act, acesta nu este prezent în baza de date.' }]));
+  assert.match(names, /bg-risk-amber-soft[^>]*>Din cauza conținutului/, 'lista de nume lipsește: se spune ca la orice lipsă');
 });
 
 test('„Mergi la articolul”: cum scriu oamenii', () => {

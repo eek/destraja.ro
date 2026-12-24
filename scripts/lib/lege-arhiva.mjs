@@ -100,6 +100,9 @@ export function articleOf(unit) {
       addNote(String(b.text ?? '').trim());
       continue;
     }
+    // Tabelul sau imaginea dintr-o notă (`note`) e tot al ei; un paragraf lipit de o notă (`glued`) nu dovedește nimic.
+    if (b.note) continue;
+    if (b.glued) unsure ??= mixed;
     if (b.t === 'missing') {
       unsure ??= 'o parte din articol lipsește din copia noastră';
       continue;
@@ -214,6 +217,13 @@ const EFFECTS = new Set(['modifica', 'completeaza', 'abroga', 'suspenda', 'proro
 // Relațiile lipsesc uneori la actele recente (pe 23 decembrie 2026, OUG nr. 52/2026 nu avea niciuna, deși schimbă Codul
 // fiscal): de aceea citim și textele din ultimul an, ca pe ale proiectelor.
 const SCAN_DAYS = 365;
+/**
+ * Abrogări căzute, pe care biblioteca le dă încă drept bune: „actul abrogat ← actul care abrogă”. Decizia CCR nr. 198/2021
+ * (M. Of. nr. 421 din 21 aprilie 2021): legea de aprobare a OUG nr. 91/2019 și ordonanța „sunt neconstituționale, în ansamblul
+ * lor”, deci Legea nr. 556/2004 (Institutul Revoluției Române) n-a fost abrogată.
+ */
+const FALLEN_REPEALS = new Set(['lege-556-2004 ← oug-91-2019']);
+export const repealFell = (act, by) => FALLEN_REPEALS.has(`${act.slug} ← ${by.slug}`);
 const addDays = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 
 /** Textul unui document, pentru changedArticles: rândurile, cu titlurile articolelor, fără note, câte o instrucțiune pe rând. */
@@ -276,7 +286,7 @@ export function changesSince(g, act, since, { recent = new Map(), before = null 
   for (const r of g.incoming(act.id)) {
     if (!EFFECTS.has(r.effect) || g.confidence(r) === 'contested' || !inRange(r.published_on)) continue;
     const from = g.byId(r.from_id);
-    if (!from) continue;
+    if (!from || (r.effect === 'abroga' && repealFell(act, from))) continue;
     const c = byAct.get(from.slug) ?? { slug: from.slug, cite: from.cite, date: r.published_on, effect: r.effect, nums: [], sure: false };
     c.sure ||= g.isConfirmed(r);
     if (r.effect === 'abroga' && r.scope === 'total') c.effect = 'abroga_total';

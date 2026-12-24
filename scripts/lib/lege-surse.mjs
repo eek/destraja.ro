@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contractAtLeast } from './contract-acte.mjs';
 import { archiveAct, articlesOf, changesSince, findAct, openArchive, recentChanges, touches } from './lege-arhiva.mjs';
 import { COUNCIL_PAGE, CouncilError, councilLabel, councilSource } from './lege-consiliu.mjs';
 import { PORTAL, PortalError, fetchAct } from './legislatie.mjs';
@@ -70,7 +71,11 @@ export function lawSources({ today, changed, maxCouncil = 60, archive = openArch
     // formă mai nouă de atât a mers mai departe: relația greșește (Legea nr. 94/1992, republicată în 2009).
     const lastForm = archive.currentText(act, today)?.since;
     const repeal = changesSince(archive, act, null, { recent }).find((c) => c.effect === 'abroga_total' && c.sure && c.date <= since && !(Date.parse(lastForm) > Date.parse(c.date) + 400 * 864e5));
-    return repeal ? [...list, repeal] : list;
+    // Uneori se aplică abia după câțiva ani (Legea nr. 277/2010, abrogată din 2024 de o lege din 2016): atunci starea actului o
+    // confirmă, în datele de la contractul 1.14 încoace.
+    const stands = act.status === 'abrogat' && contractAtLeast(archive.meta?.contract, 14);
+    const total = repeal ?? (stands && changesSince(archive, act, null, { recent }).find((c) => c.effect === 'abroga_total' && c.sure && c.date <= since));
+    return total ? [...list, total] : list;
   };
 
   /** De ce nu putem da articolul `num` al unei forme; null când textul e sigur (chiar dacă a fost schimbat după ea). */
@@ -143,10 +148,10 @@ export function lawSources({ today, changed, maxCouncil = 60, archive = openArch
   return {
     council,
     touches,
-    /** Schimbările actului publicate după `since` care ating unul dintre articole. */
+    /** Schimbările actului publicate după `since` care ating unul dintre articole; abrogarea întregului act, oricând a apărut. */
     changedSince(act, since, nums) {
       const known = archive && findAct(archive, act);
-      return known ? changes(known, since, null).filter((c) => c.sure && c.date > since && nums.some((n) => touches(c, n))) : [];
+      return known ? changes(known, since, null).filter((c) => c.sure && (c.effect === 'abroga_total' || (c.date > since && nums.some((n) => touches(c, n))))) : [];
     },
     /**
      * Actul, din biblioteca noastră dacă are măcar un articol cerut, altfel din sursa următoare; articolele care nu sunt

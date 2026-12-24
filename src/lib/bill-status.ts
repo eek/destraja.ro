@@ -238,6 +238,8 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
   let lawNr: string | null = null;
   // Prima cameră a votat și a dat proiectul celeilalte: niciun pas de comisie de la ea nu-l mai aduce înapoi.
   let sentOn = false;
+  // Camera, care decide, a adoptat legea și a transmis-o din nou Senatului (art. 117 alin. 4 din regulamentul ei).
+  let sentBack: string | null = null;
   const registered = registeredAtChamber(f.timeline);
   const voter = (c: Chamber, date: string): Chamber => (c === 'Camera Deputaților' && registered && date < registered ? 'Senatul' : c);
 
@@ -309,6 +311,7 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
       set(final ? 'respins_definitiv' : 'respins_prima', `${c} l-a respins pe ${ro(date)}${votes(p)}.`, c);
     } else if (/^inaintat la senat/.test(p)) {
       sentOn = (folded === 'adoptat_prima' || folded === 'respins_prima') && at === 'Camera Deputaților';
+      sentBack = folded === 'adoptat_parlament' && at === 'Camera Deputaților' ? date : null;
     } else if (/^depunere la secretarul general/.test(p)) {
       set('depus_ccr', `Depusă pe ${ro(date)} la secretarii generali ai Camerelor, pentru eventuale sesizări la Curtea Constituțională.`);
     } else if (/^trimitere la presedintele/.test(p)) {
@@ -381,6 +384,8 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
   } else if (sheet.key === 'la_senat') {
     key = foldedNow === 'adoptat_prima' || foldedNow === 'respins_prima' ? foldedNow : 'adoptat_prima';
     if (key !== foldedNow) at = 'Camera Deputaților';
+    if (foldedNow === 'adoptat_parlament' && sentBack) details[key] = `${details.adoptat_parlament} Legea a fost transmisă din nou Senatului pe ${ro(sentBack)}.`;
+    else sentBack = null;
   } else if (sheet.key === 'depus_ccr' || sheet.key === 'la_presedinte' || sheet.key === 'sesizat_ccr') {
     key = foldedNow && (laterThan(sheet.key) || (foldedNow === 'sesizat_ccr' && sheet.key === 'la_presedinte')) ? foldedNow : sheet.key;
   } else if (sheet.key === 'reexaminare') {
@@ -466,8 +471,8 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
     }
     case 'adoptat_prima':
       stage = atSenate ? 'comisii' : 'senat';
-      title = `Adoptat de ${at}, prima cameră`;
-      next = split ? `${other(at)}, pentru partea ei.` : `${other(at)}, care decide la final. Pentru votul final nu există un termen constituțional.`;
+      title = sentBack ? 'Adoptat de Cameră și transmis din nou Senatului' : `Adoptat de ${at}, prima cameră`;
+      next = sentBack ? 'Votul Senatului, în procedură de urgență, apoi promulgarea.' : split ? `${other(at)}, pentru partea ei.` : `${other(at)}, care decide la final. Pentru votul final nu există un termen constituțional.`;
       break;
     case 'respins_prima':
       stage = atSenate ? 'comisii' : 'senat';
@@ -563,9 +568,9 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
   return {
     key,
     stage,
-    chip: key === 'ccr_admis' && !ccrWhole ? 'De reexaminat după CCR' : CHIP[key],
+    chip: key === 'ccr_admis' && !ccrWhole ? 'De reexaminat după CCR' : sentBack && key === 'adoptat_prima' ? 'Din nou la Senat' : CHIP[key],
     title,
-    role: beforeVote.includes(key) ? role : null,
+    role: beforeVote.includes(key) && !(sentBack && key === 'adoptat_prima') ? role : null,
     detail,
     nextLabel,
     next: nextLabel ? next : null,

@@ -123,6 +123,22 @@ test('PL-x 7/2026: votul scris „de Camera Deputatilor” înainte de înregist
   assert.deepEqual(chamberVotes(timeline.map((t) => ({ date: t.data, action: t.actiune }))), { senat: 'l-a adoptat pe 22 decembrie 2025' });
 });
 
+test('PL-x 51/2026: Camera, care decide, l-a adoptat și l-a transmis din nou Senatului; nu e „prima cameră”', () => {
+  const timeline = [
+    at('04.02.2026', 'adoptat de Senat ca urmare a depasirii termenului de adoptare, potrivit art.75 alin.(2) teza a III-a din Constitutia României republicata', 'Senat'),
+    at('09.02.2026', 'înregistrat la Camera Deputatilor pentru dezbatere'),
+    at('14.10.2026', 'adoptat de Camera Deputatilor rezultat vot pentru=195, contra=1, abtineri=61, nu au votat=1'),
+    at('14.10.2026', 'înaintat la Senat potrivit art.117 alin .(4) din Regulamentul Camerei Deputaților s-a decis transmiterea acestei legi Senatului', 'Senat'),
+  ];
+  const { status, stage } = chamber(sheet('la Senat', timeline));
+  assert.deepEqual([status.title, status.stage, status.role], ['Adoptat de Cameră și transmis din nou Senatului', 'senat', null]);
+  assert.equal(status.detail, 'Camera Deputaților l-a adoptat pe 14 octombrie 2026 (195 pentru, 1 contra, 61 abțineri). Legea a fost transmisă din nou Senatului pe 14 octombrie 2026.');
+  assert.deepEqual([stage.current_chamber, stage.in_debate], ['senat', true]);
+  // PL-x 532/2026: Senatul a votat a doua zi, iar legea a mers mai departe.
+  const next = [...timeline, at('15.10.2026', 'adoptat de Senat', 'Senat'), at('19.10.2026', 'trimitere la Presedintele României pentru promulgare', null)];
+  assert.equal(chamber(sheet('trimisa la promulgare', next)).status.key, 'la_presedinte');
+});
+
 // ─── Proiectele date de Cameră Senatului (desesizare) ────────────────────────────────────────────────────────────────
 
 const ENDED = 'procedura legislativa încetata';

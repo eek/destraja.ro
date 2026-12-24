@@ -17,7 +17,7 @@ const note = (text) => ({ t: 'note', text });
 const unit = (label, ...blocks) => ({ k: 'u', id: label, u: { kind: 'articol', label, blocks: blocks.flat() } });
 
 // O arhivă mică, cu doar ce citește lege-arhiva.mjs din Generation. `acts`: { slug: { cite, date, form, kind, items, incoming } }.
-function archive(acts) {
+function archive(acts, contract = '1.14') {
   const rows = Object.entries(acts).map(([slug, a], i) => {
     const [, kind, number, year] = /^(\w+)-([\d.]+)-(\d+)$/.exec(slug);
     return { id: i + 1, slug, kind, number, year: Number(year), cite: a.cite, title: a.title ?? a.cite, mo_date: a.date, text_policy: 'show', portal_id: 100 + i, ...a };
@@ -25,6 +25,7 @@ function archive(acts) {
   const byId = (id) => rows.find((r) => r.id === id);
   return {
     dataDate: '2026-12-19',
+    meta: { contract },
     q: { cite: { all: (kind, number, year) => rows.filter((r) => r.kind === kind && r.number === number && r.year === year) } },
     db: { prepare: () => ({ all: (since) => rows.filter((r) => r.mo_date >= since).map(({ id }) => ({ id })) }) },
     byId,
@@ -262,4 +263,37 @@ test('schimbările din legile publicate: „vor avea” și termenele mutate', (
   const nums = (text) => changedArticles(text).map((a) => [a.numar, a.articles.map((x) => x.num)]);
   assert.deepEqual(nums('Legea nr. 10/2010 privind ceva se modifică după cum urmează:\n1. Articolul 7 vor avea următorul cuprins:'), [['10', ['7']]]);
   assert.deepEqual(nums('Termenul de 31 decembrie 2026 prevăzut la art. 12 din Ordonanța de urgență a Guvernului nr. 36/2023 privind ceva se prelungește până la 31 decembrie 2027.').at(-1), ['36', ['12']]);
+});
+
+test('abrogarea întregului act se vede oricând a apărut și la un proiect care doar adaugă articole; una căzută, nu', (t) => {
+  const total = (from, date) => ({ from, date, effect: 'abroga', scope: 'total' });
+  const acts = {
+    // Abrogată din 2024 de o lege din 2016, cu forme până în 2023: starea o confirmă.
+    'lege-277-2010': { cite: 'Legea nr. 277/2010', date: '2010-12-30', form: '2023-05-01', status: 'abrogat', incoming: [total('lege-196-2016', '2016-11-03')] },
+    // Aceeași relație, dar actul a mers mai departe și biblioteca nu-l dă abrogat.
+    'lege-94-1992': { cite: 'Legea nr. 94/1992', date: '1992-09-09', form: '2023-05-01', status: 'in_vigoare', incoming: [total('lege-196-2016', '2016-11-03')] },
+    'lege-196-2016': { cite: 'Legea nr. 196/2016', date: '2016-11-03' },
+    // OUG nr. 91/2019 e neconstituțională în ansamblul ei (Decizia CCR nr. 198/2021).
+    'lege-556-2004': { cite: 'Legea nr. 556/2004', date: '2004-12-14', form: '2019-05-27', status: 'abrogat', incoming: [total('oug-91-2019', '2019-12-31')] },
+    'oug-91-2019': { cite: 'OUG nr. 91/2019', date: '2019-12-31' },
+  };
+  const s = sources(t, { acts });
+  const act = (numar, an, date, extra) => ({ tipAct: 'LEGE', numar, an, status: 'found', form: { kind: 'consolidated', date }, articles: [{ num: '3^1', status: 'new' }], ...extra });
+  const late = (a) => outdatedBy(a, s).map((c) => [c.cite, c.effect]);
+  assert.deepEqual(late(act('277', '2010', '2023-05-01')), [['Legea nr. 196/2016', 'abroga_total']]);
+  assert.deepEqual(late(act('277', '2010', '2023-05-01', { articles: [{ num: '3', status: 'found', text: 'x' }] })), [['Legea nr. 196/2016', 'abroga_total']]);
+  // Spusă deja în bază: nu se reface în fiecare zi.
+  assert.deepEqual(late(act('277', '2010', '2023-05-01', { later: [{ slug: 'lege-196-2016', repeals: true }] })), []);
+  assert.deepEqual(late(act('94', '1992', '2023-05-01')), []);
+  assert.deepEqual(late(act('556', '2004', '2019-05-27')), []);
+  assert.deepEqual(late(act('277', '2010', null, { status: 'not-found', form: undefined })), []);
+  // În datele vechi starea greșea uneori (Legea nr. 2/1968): acolo contează doar formele.
+  const old = sources(t, { archive: archive(acts, null) });
+  assert.deepEqual(outdatedBy(act('277', '2010', '2023-05-01'), old), []);
+});
+
+test('notele din datele noi: tabelul unei note nu e al articolului, iar un paragraf lipit de o notă nu se dă', () => {
+  const table = articleOf({ label: 'Articolul 3', blocks: [...p('(1) Primul.'), note('Notă: Sumele actualizate sunt în tabel.'), { t: 'table', note: true, rows: [['Venit', '100']] }, ...p('(2) Al doilea.')] });
+  assert.deepEqual([table.content, table.unsure], ['(1) Primul.\n(2) Al doilea.', undefined]);
+  assert.match(articleOf({ label: 'Articolul 3', blocks: [...p('(1) Primul.'), { t: 'p', glued: true, text: 'Notă ... Potrivit art. II (2) Al doilea.' }] }).unsure, /notă a portalului/);
 });

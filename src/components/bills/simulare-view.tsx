@@ -2,6 +2,7 @@ import { ChevronDown, ExternalLink } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ArticleView, ViewRow } from '@/lib/simulare-data';
 import type { Seg, SimReason } from '@/lib/simulare';
+import { lastText } from '@/lib/act-abrogat-text';
 import { linkCls } from '@/components/ui';
 
 /**
@@ -12,6 +13,8 @@ import { linkCls } from '@/components/ui';
 
 /** Peste atâtea caractere, textul în vigoare al unui articol nesimulat stă închis. */
 const LONG = 1500;
+/** Titlul textului unui act abrogat, în locul lui „Textul în vigoare”. */
+const LAST_TEXT = 'Ultimul text, înainte de abrogare';
 
 export const REASON: Record<SimReason, string> = {
   articol_nou: 'proiectul introduce un articol nou.',
@@ -118,10 +121,10 @@ const rowText = (segs: Seg[]) => segs.map((s) => (s.t === 'eq' ? s.b : s.s)).joi
 const tag = 'mr-1.5 inline-block rounded bg-sunken px-1.5 py-px align-[1px] text-[11px] font-semibold uppercase tracking-wide text-body';
 
 /** Comparația: rândurile neschimbate pe toată lățimea, cele schimbate pe două coloane de la lg. */
-function Diff({ rows }: { rows: ViewRow[] }) {
+function Diff({ rows, repealed }: { rows: ViewRow[]; repealed?: boolean }) {
   return (
     <div className="grid gap-y-2.5 text-[15px] leading-7 lg:grid-cols-2 lg:gap-x-8">
-      <p className="hidden text-xs font-semibold uppercase tracking-wide text-muted lg:block">În vigoare</p>
+      <p className="hidden text-xs font-semibold uppercase tracking-wide text-muted lg:block">{repealed ? 'Înainte de abrogare' : 'În vigoare'}</p>
       <p className="hidden text-xs font-semibold uppercase tracking-wide text-muted lg:block">Propus de proiect</p>
       {rows.map((r, i) => {
         if (r.kind === 'skip')
@@ -225,12 +228,15 @@ export interface Source {
   pdf: string | null;
   date: string | null;
   readOn: string | null;
+  /** Actul e abrogat: textul lui e ultimul de dinainte, nu cel în vigoare. */
+  repealed?: boolean;
 }
 
 /** `a`: doar ce trebuie pentru propoziție și legături, ca să meargă și înainte de încărcarea articolului. */
 export function Provenance({ a, src }: { a: Pick<ArticleView, 'outcome' | 'unchanged' | 'acteUrl'>; src: Source }) {
   const form = `${src.form}${src.date ? ` din ${src.date}` : ''}`;
-  const read = src.readOn ? `textul în vigoare, citit pe ${src.readOn}` : 'textul în vigoare';
+  const law = src.repealed ? 'ultimul text al actului, dinainte de abrogare' : 'textul în vigoare';
+  const read = src.readOn ? `${law}, citit pe ${src.readOn}` : law;
   return (
     <p className="text-sm leading-6 text-muted">
       {a.outcome === 'merged' && !a.unchanged
@@ -254,12 +260,13 @@ export function Provenance({ a, src }: { a: Pick<ArticleView, 'outcome' | 'uncha
 }
 
 export function ArticleBody({ a, src }: { a: ArticleView; src: Source }) {
+  const now = (s: string) => (src.repealed ? lastText(s) : s);
   if (a.outcome === 'merged' && a.rows && !a.unchanged)
     return (
       <>
         <p className="text-sm leading-6 text-muted">
           <span className="mr-2 inline-block rounded-md bg-sunken px-2 text-xs font-semibold leading-6 text-body">Simulare, nu este textul oficial</span>
-          <span className={insCls}>Subliniat</span> = adăugat de proiect · <span className={delCls}>tăiat</span> = scos din legea în vigoare
+          <span className={insCls}>Subliniat</span> = adăugat de proiect · <span className={delCls}>tăiat</span> = {src.repealed ? 'scos din textul dinainte de abrogare' : 'scos din legea în vigoare'}
         </p>
         <ul className="space-y-1 text-sm leading-6 text-muted">
           {a.steps.map((st, i) => (
@@ -268,7 +275,7 @@ export function ArticleBody({ a, src }: { a: ArticleView; src: Source }) {
             </li>
           ))}
         </ul>
-        <Diff rows={a.rows} />
+        <Diff rows={a.rows} repealed={src.repealed} />
         <Provenance a={a} src={src} />
       </>
     );
@@ -276,7 +283,9 @@ export function ArticleBody({ a, src }: { a: ArticleView; src: Source }) {
     return (
       <>
         <p className="text-[15px] leading-7 text-body">
-          Textul propus e identic cu cel în vigoare: modificarea pare deja făcută, de regulă printr-o lege adoptată între timp.
+          {src.repealed
+            ? 'Textul propus e identic cu ultimul text al actului, dinainte de abrogare: modificarea fusese deja făcută.'
+            : 'Textul propus e identic cu cel în vigoare: modificarea pare deja făcută, de regulă printr-o lege adoptată între timp.'}
         </p>
         <ul className="space-y-1 text-sm leading-6 text-muted">
           {a.steps.map((st, i) => (
@@ -293,7 +302,7 @@ export function ArticleBody({ a, src }: { a: ArticleView; src: Source }) {
       <>
         <p className="text-[15px] font-semibold leading-7 text-ink">Proiectul propune abrogarea articolului.</p>
         <Passages steps={a.steps} title="Pasajul din proiect" />
-        {a.current && <Current text={a.current} title="Textul în vigoare, care ar fi abrogat" />}
+        {a.current && <Current text={a.current} title={src.repealed ? LAST_TEXT : 'Textul în vigoare, care ar fi abrogat'} />}
         <Provenance a={a} src={src} />
       </>
     );
@@ -302,16 +311,16 @@ export function ArticleBody({ a, src }: { a: ArticleView; src: Source }) {
     <>
       <p className="text-[15px] leading-7 text-body">
         {isNew ? (
-          'Proiectul introduce un articol nou; nu există în textul în vigoare.'
+          now('Proiectul introduce un articol nou; nu există în textul în vigoare.')
         ) : (
           <>
             <span className="font-semibold text-ink">Nu am generat o simulare pentru această modificare</span>
-            {a.reason ? `: ${REASON[a.reason]}` : '.'} Mai jos, pasajul din proiect, întocmai, și textul în vigoare.
+            {a.reason ? `: ${now(REASON[a.reason])}` : '.'} {now('Mai jos, pasajul din proiect, întocmai, și textul în vigoare.')}
           </>
         )}
       </p>
       <Passages steps={a.steps} title="Pasajul din proiect" />
-      {a.current && <Current text={a.current} title="Textul în vigoare" />}
+      {a.current && <Current text={a.current} title={src.repealed ? LAST_TEXT : 'Textul în vigoare'} />}
       <Provenance a={a} src={src} />
     </>
   );
@@ -321,8 +330,8 @@ export function ArticleBody({ a, src }: { a: ArticleView; src: Source }) {
  * Ce face proiectul cu articolul, pe rândul lui: „alineat modificat”, „abrogat”. Unde n-am putut pune schimbarea în text,
  * trimitem la pasaj, fără „modificat”: la B606/2026, lângă art. 96^1 intră de fapt un articol nou, 96^2.
  */
-export const kindOf = (a: Pick<ArticleView, 'outcome' | 'unchanged' | 'summary' | 'reason'>) => {
-  if (a.outcome === 'merged') return a.unchanged ? 'deja în vigoare' : a.summary;
+export const kindOf = (a: Pick<ArticleView, 'outcome' | 'unchanged' | 'summary' | 'reason'>, repealed = false) => {
+  if (a.outcome === 'merged') return a.unchanged ? (repealed ? 'la fel ca ultimul text' : 'deja în vigoare') : a.summary;
   if (a.outcome === 'repeal') return 'abrogat';
   return a.reason === 'articol_nou' || a.reason === 'articol_nou_exista' ? 'articol nou' : 'vezi ce scrie în proiect';
 };
@@ -350,7 +359,7 @@ export function Article({ a, src, open }: { a: ArticleView; src: Source; open: b
   return (
     <details open={open} className="group">
       <summary className={summaryCls}>
-        <ArticleSummary label={a.label} kind={kindOf(a)} />
+        <ArticleSummary label={a.label} kind={kindOf(a, src.repealed)} />
       </summary>
       <div className={bodyCls}>
         <ArticleBody a={a} src={src} />

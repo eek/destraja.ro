@@ -46,10 +46,17 @@ function baselineActs(slug: string, form: string | undefined): Act[] {
   return [];
 }
 
+/** Texte corectate de noi: actul e același, doar copia noastră pierduse o parte din el. */
+const CORRECTED: Record<string, string> = {
+  // Textul dintre „<” și următorul „>” a căzut la citirea paginii; la fel în pagina 316685 a Portalului Legislativ.
+  'oug-47-2026': 'pe o copie incompletă a ordonanței: lipsea o parte din pct. 5^1 lit. b). Textul e acum întreg.',
+};
+
 /** Propoziția pentru o analiză depășită, sau null când nu știm nimic schimbat. */
 export function outdatedWhy(analysis: Pick<BillAnalysis, 'slug' | 'updatedAt' | 'coverage'>, fresh: Staleness): string | null {
   const reasons = fresh.analysis ?? [];
   const day = formatDateRo(analysis.updatedAt);
+  if (reasons.includes('text') && CORRECTED[analysis.slug]) return `Analiza din ${day} s-a făcut ${CORRECTED[analysis.slug]}`;
   if (reasons.includes('text')) return `Textul proiectului s-a schimbat după analiza noastră din ${day}.`;
   // Analizată fără articolele legii pe care o modifică, pentru că portalul n-a răspuns atunci; de când le avem, se reface.
   if (reasons.includes('fără-lege')) return `Analiza din ${day} s-a făcut fără articolele în vigoare ale legii modificate; le avem acum și o refacem.`;

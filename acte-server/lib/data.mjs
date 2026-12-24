@@ -20,9 +20,13 @@ export const isChange = (r) => CHANGES.has(r.effect) || (r.effect === 'abroga' &
 // Părțile unui act care nu sunt textul lui propriu-zis: o formă doar cu ele e o copie incompletă.
 // „Abrogat.”, „(2) Abrogat”, „... c) Abrogată. ...”: tot ce a rămas dintr-un articol abrogat.
 const REPEALED_ROW = /^(?:\(?\d+(?:\^\d+)?[).]\s*|[a-zăâîșț]\)\s*|\.{3}\s*)*abrogat[ăe]?\.?(?:\s*\.{3})?$/iu;
+// La actele vechi, nota de sub „Abrogat.” e scrisă ca text: „Art. 80 a fost abrogat de art. 53 din ...”.
+const CHANGE_ROW = /^(?:\*+\)\s*)?(?:Art|Alin|Lit|Pct|Punct|Tez|Par)[^\s]*\s.{0,160}?\b(?:a|au) fost (?:abrogat|modificat|completat|introdus|reintrodus|eliminat|renumerotat)/iu;
 const isRepealed = (unit) => {
-  const rows = (unit.blocks ?? []).filter((b) => (b.t ?? 'p') === 'p').flatMap((b) => String(b.text ?? '').split('\n')).map((l) => l.trim()).filter(Boolean);
-  return rows.length > 0 && !unit.children?.length && rows.every((l) => REPEALED_ROW.test(l));
+  const blocks = (unit.blocks ?? []).filter((b) => b.t !== 'note');
+  if (unit.children?.length || blocks.some((b) => (b.t ?? 'p') !== 'p')) return false;
+  const rows = blocks.flatMap((b) => String(b.text ?? '').split('\n')).map((l) => l.trim()).filter(Boolean);
+  return rows.some((l) => REPEALED_ROW.test(l)) && rows.every((l) => REPEALED_ROW.test(l) || CHANGE_ROW.test(l));
 };
 const FRAME = /^(?:preambul|formula|nota-)/;
 
@@ -205,14 +209,18 @@ export class Generation {
 
   /**
    * Un act din care au rămas unul-două articole (Legea nr. 213/1998: doar art. 6) sau niciunul, după forma consolidată de
-   * azi: starea lui nu e „abrogat”, dar nici „în vigoare” nu spune tot. → { total, left: [etichete] } sau null.
+   * azi: starea lui nu e „abrogat”, dar nici „în vigoare” nu spune tot. → { total, left: [etichete], since } sau null.
    */
   articlesLeft(act, today) {
     const cur = this.currentText(act, today, { articles: true });
     if (cur?.kind !== 'consolidated') return null;
     const articles = this.doc(cur.doc).items.filter((it) => it.k === 'u' && /^art-/.test(it.u.id)).map((it) => it.u);
     const left = articles.filter((u) => !isRepealed(u));
-    return articles.length >= 5 && left.length <= Math.max(2, articles.length * 0.05) ? { total: articles.length, left: left.map((u) => u.label) } : null;
+    if (articles.length < 5 || left.length > Math.max(2, articles.length * 0.05)) return null;
+    // O formă din care lipsesc articole ale legii n-ar da numărul adevărat: atunci nu spunem nimic.
+    const first = this.texts(act.id).at(-1);
+    const own = first ? this.doc(first.doc).items.filter((it) => it.k === 'u' && /^art-/.test(it.u.id)).length : 0;
+    return own > articles.length ? null : { total: articles.length, left: left.map((u) => u.label), since: cur.since };
   }
 
   /** Monitorul în care a apărut un text publicat: al publicării lui, nu al altei republicări a actului. */

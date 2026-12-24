@@ -633,14 +633,18 @@ export function robotsFor(act) {
 /** Legea al cărei text e un cod are pagina canonică a codului: în Google e o singură pagină, cea cu textul. */
 const canonicalAct = (g, act) => g.codePair(act)?.code ?? act;
 
-/** „Aproape toate articolele au fost abrogate. A rămas doar articolul 6.”, la actele care nu sunt abrogate cu totul. */
+/** „Din 28 de articole, 27 au fost abrogate (forma din 5 iulie 2019). A rămas doar articolul 6.”, la actele care nu sunt abrogate cu totul. */
 function articlesLeftSentence(g, act, today) {
   if (act.text_policy !== 'show' || ['abrogat', 'respins', 'expirat'].includes(g.statusShown(act))) return '';
   const a = g.articlesLeft(act, today);
   if (!a) return '';
   const names = a.left.map((l) => l.replace(/^Articolul/, 'articolul'));
-  const rest = !names.length ? 'Toate articolele au fost abrogate.' : `Aproape toate articolele au fost abrogate. ${names.length === 1 ? `A rămas doar ${names[0]}` : names.length <= 3 ? `Au rămas doar ${names.slice(0, -1).join(', ')} și ${names.at(-1)}` : `Au rămas ${countWord(names.length, 'articol', 'articole')} din ${a.total}`}.`;
-  return html`<p class="mt-1 text-base leading-7 text-ink">${rest}</p>`;
+  const form = a.since ? ` (forma din ${dateRo(a.since)})` : '';
+  const gone = a.total - names.length;
+  const rest = !names.length
+    ? `Toate cele ${countWord(a.total, 'articol', 'articole')} au fost abrogate${form}.`
+    : `Din ${countWord(a.total, 'articol', 'articole')}, ${gone} au fost abrogate${form}. ${names.length === 1 ? `A rămas doar ${names[0]}` : names.length <= 3 ? `Au rămas doar ${names.slice(0, -1).join(', ')} și ${names.at(-1)}` : `Au rămas ${names.length}`}.`;
+  return html`<p class="mt-1 text-base leading-7 text-ink">${richText(rest)}</p>`;
 }
 
 function actHeader(g, act, { sub = null, st = g.confirmedStats(act.id), today = todayRo(), outcome = null } = {}) {

@@ -86,7 +86,7 @@ function world(ctx) {
   for (const [id, number, sixth] of [[ID.golita, 917, 'Fac parte din domeniul public și bunurile dobândite de stat.'], [ID.goala, 918, '(1) Abrogat. ...']]) {
     act(id, number, 1998, 'privind bunurile (act de test)', '1998-11-24');
     text(id, 0, Array.from({ length: 6 }, (_, i) => art(i + 1, 'Text din 1998.')));
-    form(id, '2019-07-05', [...['Abrogat.', '(1) Abrogat.', 'Abrogat', '... a) Abrogată. ...', 'Abrogat.'].map((l, i) => art(i + 1, l)), art(6, sixth)]);
+    form(id, '2019-07-05', [...['Abrogat.', '(1) Abrogat.', 'Abrogat', '... a) Abrogată. ...', 'Abrogat.\nArt. 5 a fost abrogat de art. 53 din ORDONANȚA DE URGENȚĂ nr. 51 din 21 aprilie 2008, publicată în MONITORUL OFICIAL nr. 327 din 25 aprilie 2008.'].map((l, i) => art(i + 1, l)), art(6, sixth)]);
   }
 
   // Constituția: fără forme consolidate, cu textul din 1991 și cel republicat în 2003.
@@ -157,9 +157,9 @@ test('forma consolidată fără regulament nu ține loc de text pe pagină, dar 
 });
 
 test('un act din care au rămas unul-două articole spune care', () => {
-  assert.match(plain(page(ID.golita)), /Aproape toate articolele au fost abrogate\. A rămas doar articolul 6\./);
-  assert.match(plain(page(ID.goala)), /Toate articolele au fost abrogate\./);
-  assert.ok(!plain(page(ID.forma)).includes('articolele au fost abrogate'));
+  assert.match(plain(page(ID.golita)), /Din 6 articole, 5 au fost abrogate \(forma din 5 iulie 2019\)\. A rămas doar articolul 6\./);
+  assert.match(plain(page(ID.goala)), /Toate cele 6 articole au fost abrogate \(forma din 5 iulie 2019\)\./);
+  assert.ok(!plain(page(ID.forma)).includes('au fost abrogate (forma'));
 });
 
 test('textul de azi, același pe pagină și în API: republicarea mai nouă decât forma, forma fără text, era cea mai nouă', () => {

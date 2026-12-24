@@ -18,6 +18,7 @@ import StaleNote from '@/components/bills/StaleNote';
 import BillBalance from '@/components/bills/BillBalance';
 import { BillHeaderStatus, FreshnessStatus } from '@/components/bills/BillHeaderStatus';
 import { OugStateChip, UnrelatedFlag } from '@/components/ordonante/OugList';
+import OugRemark from '@/components/ordonante/OugRemark';
 import UnrelatedChanges from '@/components/ordonante/UnrelatedChanges';
 import { ApprovalBlock, approvalHeading } from '@/components/ordonante/OugApproval';
 
@@ -131,6 +132,8 @@ export default async function OugPage({ params }: PageProps) {
             </dl>
           </div>
         </header>
+
+        <OugRemark slug={slug} />
 
         <UnrelatedChanges data={c.unrelated} />
 

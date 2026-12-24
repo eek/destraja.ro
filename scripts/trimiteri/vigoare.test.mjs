@@ -112,3 +112,21 @@ test('„scrisă după abrogare” cere o zi sigură și un act scris după ea (
     // Codul muncii a primit trimiterea pe 24 iulie 2023, cu cinci luni înainte de abrogare.
     assert.ok(traceActBreak(target).broken_on > '2023-07-24');
   }));
+
+test('ziua abrogării nu vine dintr-o notă a portalului și nici dintr-un act cu un paragraf lipit de o notă', () => {
+  const day = (...extra) => {
+    const law = { id: 1, slug: 'lege-1-2026', kind: 'lege', number_norm: '1', year: 2026, mo_date: '2026-03-02', in_force_from: null };
+    const old = { id: 2, slug: 'lege-9-2000', kind: 'lege', number_norm: '9', year: 2000 };
+    const acts = new Map([law, old].map((a) => [a.id, a]));
+    const blocks = [{ t: 'p', text: 'La data intrării în vigoare a prezentei legi se abrogă Legea nr. 9/2000.' }, ...extra];
+    const store = { meta: { prepare: () => ({ all: () => [{ from_id: 1, published_on: '2026-03-02' }], get: () => null }) }, latestDoc: () => ({ doc: {} }), units: () => [{ id: 'art-3', unit: { blocks } }] };
+    const index = { codeBodyByWrapper: new Map(), wrapperByCodeBody: new Map(), bySlug: new Map(), byId: acts, textTargetOf: (a) => a, adoptingActOf: () => null, isSameAct: (a, b) => a.id === b.id, effectiveStatusOf: (a) => (a.id === 2 ? { status: 'abrogat', by: 1, from: '2026-03-02' } : null) };
+    return createDates(store, index, { register: new Map() }).repealOf(old).on;
+  };
+  assert.equal(day(), '2026-03-05');
+  // Nota citează altă lege, cu alt termen: nu e al legii noastre.
+  const entry = 'Prezenta lege intră în vigoare la 1 ianuarie 2027.';
+  assert.equal(day({ t: 'note', text: entry }), '2026-03-05');
+  assert.equal(day({ t: 'p', text: entry }), '2027-01-01');
+  assert.equal(day({ t: 'p', glued: true, text: `Notă ... ${entry}` }), null);
+});

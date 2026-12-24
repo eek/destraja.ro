@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
+import { contractAtLeast } from '../lib/contract-acte.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 import { TEST_ACTE_DIR as ACTE_DIR } from './paths.mjs';
@@ -43,4 +44,9 @@ test('openStore reads meta, verifies blobs, loads doc units, and closes cleanly'
   } finally {
     store.close();
   }
+});
+
+test('contractul datelor hotărăște cum se citesc unitățile; fără el, ca până acum', () => {
+  for (const c of ['1.14', '1.15', '2.0']) assert.ok(contractAtLeast(c, 14), c);
+  for (const c of [undefined, null, '', '1.9', '1.13', '0.99']) assert.ok(!contractAtLeast(c, 14), String(c));
 });

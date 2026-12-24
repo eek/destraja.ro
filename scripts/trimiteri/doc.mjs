@@ -10,6 +10,9 @@
 //    publicate (ex.: HG 1275/2000) au toate articolele în `preambul`.
 // 3. Duplicatele reale de numerotare nu apar ca două `doc.items` cu același `id`: al doilea ajunge în blocurile
 //    unității precedente. Reconstruind din textul curățat le vedem exact (fără note, anexe sau citate de modificare).
+//
+// Toate acestea sunt ale datelor de dinaintea contractului 1.14. De la el, unitățile sunt chiar articolele și anexele actului,
+// iar `parseStructured` le ia așa cum sunt; calea veche rămâne neschimbată cât timp biblioteca publicată e una dintre cele vechi.
 
 import { register } from 'node:module';
 
@@ -380,9 +383,175 @@ export function lookupSubPath(parsedArt, path) {
 }
 
 /**
+ * Nota portalului, când vine ca bloc al ei (și tabelul din ea), nu e textul actului: articolele pe care le citează sunt ale
+ * altei legi. Notele de modificare (`amend`) se citesc: ele spun cine și când a schimbat articolul.
+ */
+const isNote = (b) => (b.t === 'note' || Boolean(b.note)) && !b.amend;
+
+const tidyLine = (raw) => String(raw).trim().replace(/\s+([,.;:])/g, '$1').replace(/\s{2,}/g, ' ');
+const blockLines = (b) =>
+  b.t === 'table' && Array.isArray(b.rows)
+    ? b.rows.map((row) => row.map((c) => String(c ?? '').trim()).filter(Boolean).join(' | '))
+    : String(b.text ?? '').replace(/\r/g, '').split('\n');
+
+/**
+ * `glued`: un paragraf lung la începutul căruia e lipită o notă a portalului, fără să se știe unde se termină. Nu dovedește
+ * nimic: nu-l citim, iar o prevedere pe care n-o găsim într-un act cu așa ceva poate fi chiar acolo (checkUnitPath).
+ */
+const hasGlued = (docUnits) => docUnits.some(({ unit }) => (unit.blocks ?? []).some((b) => b.glued));
+
+const newArticle = (ah, label, itemId, section) => ({
+  id: ah.id,
+  label,
+  num: ah.num,
+  roman: ah.roman,
+  arabic: ah.arabic,
+  sup: ah.sup,
+  lines: ah.inlineText ? [ah.inlineText] : [],
+  notes: [],
+  noteMarks: new Set(),
+  sourceItemId: itemId,
+  section,
+});
+
+/**
+ * Cititorul datelor cu contractul 1.14 sau mai nou (docs/acte/contract.md §4). Acolo `art-<n>` e mereu un articol al
+ * actului, articolele citate din alte legi sunt text al articolului care le dă, notele portalului sunt blocuri separate, iar
+ * articolele unei anexe sunt text al anexei. Nu mai ghicim deci unde începe un articol: ghicitul de mai jos, făcut pentru
+ * datele vechi, pierdea 57 din cele 115 articole ale Legii 196/2016 și aproape toată Legea 247/2005.
+ */
+function parseStructured(doc, docUnits) {
+  const preambleLines = [];
+  const mainUnits = [];
+  const annexes = [];
+  // Articolele numite în interiorul altora: citate dintr-o altă lege, sau ale unui articol cu numerotarea lui (OUG 80/2010, art. II).
+  const inner = new Set();
+
+  /** Rândurile actului dintr-o unitate, pe rând, la `onLine`; notele de modificare la `onNote`, marcajele din note la `onMark`. */
+  function readBlocks(blocks, { onLine, onNote, onMark }) {
+    let amend = null;
+    const closeAmend = () => {
+      const note = amend && parseAmendmentNote(amend.join(' '));
+      if (note) onNote(note);
+      amend = null;
+    };
+    for (const b of blocks ?? []) {
+      if (b.t === 'missing' || b.glued) continue;
+      const lines = blockLines(b).map(tidyLine).filter(Boolean);
+      if (isNote(b)) {
+        closeAmend();
+        // Dacă o prevedere „lipsește” din articol, dar marcajul ei e în notă, nu putem spune că nu există (lookupSubPath).
+        for (const l of lines.map(normalizeLine)) {
+          const m = ALIN_LINE.exec(l) ?? LIT_LINE.exec(l) ?? PCT_LINE.exec(l);
+          if (m) onMark(`${l[0] === '(' ? 'alin' : /^\d/.test(l) ? 'pct' : 'lit'}-${idPart(m[1])}`);
+        }
+        continue;
+      }
+      for (const raw of lines) {
+        if (amend) {
+          if (SUB_MARK.test(raw) || amend.length >= 6) closeAmend();
+          else {
+            amend.push(raw);
+            if (/\)\.?\s*$/.test(raw)) closeAmend();
+            continue;
+          }
+        }
+        if (AMEND_START.test(raw)) {
+          amend = [raw];
+          if (/\)\.?\s*$/.test(raw)) closeAmend();
+          continue;
+        }
+        if (OLD_NOTE_DASH.test(raw)) continue;
+        if (OLD_AMEND_NOTE.test(raw) && !/^(?:a|au)\s+fost\s+abrogat/iu.test(raw)) {
+          onNote({ date: null, op: /abrogat/iu.test(raw) ? 'abroga' : 'modifica', subPath: null, text: raw });
+          continue;
+        }
+        const line = normalizeLine(raw);
+        if (line && !FOOTNOTE_EDITORIAL.test(line)) onLine(line);
+      }
+    }
+    closeAmend();
+  }
+
+  /**
+   * Un articol, o anexă sau formula finală. Un antet de anexă pe rândul lui deschide o anexă oriunde: unele stau în mijlocul
+   * actului, după ultimul articol al unui titlu (Codul fiscal, după art. 46), iar altele după semnături.
+   */
+  function readUnit(id, u) {
+    const label = u.label || id;
+    let annex = null;
+    let art = null;
+    const openAnnex = (axId, num, axLabel) => {
+      annex = { id: axId, num, label: axLabel, lines: [], units: [], notes: [], sourceItemId: id, link: axId === id && Boolean(u.annex_links?.length) };
+      annexes.push(annex);
+      art = null;
+    };
+    const last = mainUnits.at(-1);
+    if (id.startsWith('art-')) {
+      const digits = /^art-(\d+)/.exec(id);
+      const ah = parseArtHeading(label) ?? { id, num: id.slice(4), arabic: digits ? Number(digits[1]) : null, sup: parseSup(id), roman: false };
+      art = newArticle({ ...ah, inlineText: '' }, label, id, 'body');
+      mainUnits.push(art);
+    } else if (id !== 'formula') openAnnex(id, /^anexa-(.+)$/.exec(id)?.[1] ?? null, label);
+
+    readBlocks(u.blocks, {
+      onLine: (line) => {
+        const anh = parseAnexaHeading(line);
+        if (anh) {
+          // Titlul repetat al anexei („Anexa nr. 2”, apoi „ANEXA 2”) nu deschide încă una.
+          if (anh.id !== annex?.id || annex.lines.length || annex.units.length) openAnnex(anh.id, anh.num, anh.label);
+          return;
+        }
+        if (annex) {
+          // Textul articolului stă uneori pe rândul antetului („Articolul 3 Definiții În sensul...”): îl credem doar la rând.
+          const inline = parseArtHeading(line, true);
+          const ah = parseArtHeading(line) ?? (inline && inline.arabic === (annex.units.at(-1)?.arabic ?? 0) + 1 ? inline : null);
+          if (ah) {
+            art = { ...newArticle(ah, ah === inline ? `Articolul ${ah.num}` : line, id, 'annex'), localId: ah.id, id: `${annex.id}/${ah.id}`, annexId: annex.id };
+            annex.units.push(art);
+            return;
+          }
+        } else if (id === 'formula') {
+          // „… fișa postului nu se contrasemnează.” a fost luat drept semnături (OUG 121/2023): articolele de după sunt ale actului.
+          const ah = parseArtHeading(line);
+          const prev = art ?? last;
+          if (ah && prev && ah.roman === prev.roman && (ah.arabic === prev.arabic + 1 || (ah.arabic === prev.arabic && ah.sup > prev.sup))) {
+            art = newArticle(ah, line, id, 'body');
+            mainUnits.push(art);
+            return;
+          }
+        }
+        if (!annex) {
+          const ah = parseArtHeading(line);
+          if (ah) inner.add(ah.id);
+        }
+        (art ?? annex)?.lines.push(line);
+      },
+      onNote: (n) => (art ?? annex)?.notes.push(n),
+      onMark: (m) => art?.noteMarks.add(m),
+    });
+  }
+
+  let k = 0;
+  for (const it of doc.items) {
+    if (it.k !== 'u') continue; // titluri de capitole și notele dintre articole
+    const { unit: u } = docUnits[k++];
+    if (/^(?:art-|anexa|formula$)/.test(it.id)) readUnit(it.id, u);
+    else readBlocks(u.blocks, { onLine: (l) => preambleLines.push(l), onNote: () => {}, onMark: () => {} });
+  }
+
+  const low = (roman) => mainUnits.filter((u) => u.roman === roman && u.arabic >= 1 && u.arabic <= 10).length;
+  const first = mainUnits.find((u) => u.arabic === 1 || u.id === 'art-unic');
+  const prefersRoman = Boolean(first?.roman) && low(true) >= 2;
+  return indexDocument({ preambleLines, mainUnits, annexes, prefersRoman, prefersArabic: !prefersRoman && low(false) >= 2, completeness: doc.completeness, structured: true, inner, glued: hasGlued(docUnits) });
+}
+
+/**
  * Reconstruiește un document curat din `doc` și lista de unități (`store.units(doc)`).
  */
 export function parseDocument(doc, docUnits) {
+  if (docUnits.structured && doc.items.some((it) => it.k === 'u' && /^(?:art-|anexa)/.test(it.id))) return parseStructured(doc, docUnits);
+
   const unitByIdx = new Map();
   let uIdx = 0;
   for (const it of doc.items) {
@@ -425,7 +594,7 @@ export function parseDocument(doc, docUnits) {
     }
 
     for (const b of rawBlocks) {
-      if (b.t === 'missing') continue;
+      if (b.t === 'missing' || isNote(b) || b.glued) continue;
       if (b.t === 'table' && Array.isArray(b.rows)) {
         for (const row of b.rows) {
           const line = row.map((c) => String(c ?? '').trim()).filter(Boolean).join(' | ');
@@ -1032,7 +1201,26 @@ export function parseDocument(doc, docUnits) {
 
   if (inAmend) flushAmend();
 
-  // Pas 4: parsăm corpul fiecărui articol și indexăm după id + detectăm duplicate reale
+  return indexDocument({ preambleLines, mainUnits, annexes, prefersRoman, prefersArabic, completeness: doc.completeness, glued: hasGlued(docUnits) });
+}
+
+// O anexă fără text: doar titlul ei sau legătura portalului („REGULAMENT 07/06/2006”), iar textul e pe altă pagină.
+const EMPTY_ANNEX = 200;
+/** Numerele unei enumerări sunt întregi, de la 1 la cel mai mare? */
+const isWhole = (numbers) => numbers.size > 0 && Math.max(...numbers) === numbers.size;
+/**
+ * Avem toate anexele actului? `completeness.annexes` e „ok” și când lipsește una din mijloc, când anexa e doar un titlu și chiar
+ * când actul n-are niciuna la noi: HG 1705/2006, inventarul domeniului public, e citată de peste 2.000 de ori cu anexele ei. O
+ * trimitere la o anexă pe care n-o găsim e greșită doar dacă le avem pe celelalte, fără goluri.
+ */
+function annexesWhole(annexes) {
+  const numbers = new Set(annexes.map((a) => /^\d+/.exec(a.num ?? '')?.[0]).filter(Boolean).map(Number));
+  const empty = (a) => a.link || (!a.repealed && a.text.length + a.units.reduce((n, u) => n + u.parsed.fullText.length, 0) < EMPTY_ANNEX);
+  return isWhole(numbers) && !annexes.some(empty);
+}
+
+/** Pas 4: parsăm corpul fiecărui articol și indexăm după id + detectăm duplicate reale. */
+function indexDocument({ preambleLines, mainUnits, annexes, prefersRoman, prefersArabic, completeness, structured = false, inner = new Set(), glued }) {
   const mainById = new Map();
   const mainAllById = new Map();
   for (const u of mainUnits) {
@@ -1084,7 +1272,11 @@ export function parseDocument(doc, docUnits) {
     annexAllById,
     duplicates,
     numbering,
-    completeness: doc.completeness ?? null,
+    completeness: completeness ?? null,
+    structured,
+    inner,
+    annexesWhole: !structured || annexesWhole(annexes),
+    glued,
   };
 }
 
@@ -1092,6 +1284,11 @@ export function parseDocument(doc, docUnits) {
  * Verifică existența și starea unei căi de unitate (`art-54/alin-3/lit-b`, `anexa-2`, `anexa-1/art-3`) într-un document parsat.
  */
 export function checkUnitPath(parsedDoc, fullId) {
+  const found = findUnitPath(parsedDoc, fullId);
+  return found?.status === 'missing' && parsedDoc.glued ? { ...found, status: 'ambiguous' } : found;
+}
+
+function findUnitPath(parsedDoc, fullId) {
   const [top, ...rest] = String(fullId).split('/');
 
   if (top === 'anexa' || top.startsWith('anexa-')) {
@@ -1103,7 +1300,7 @@ export function checkUnitPath(parsedDoc, fullId) {
       ax = parsedDoc.annexes[0];
     }
     if (!ax) {
-      if (parsedDoc.completeness && parsedDoc.completeness.annexes && parsedDoc.completeness.annexes !== 'ok') {
+      if ((parsedDoc.completeness?.annexes && parsedDoc.completeness.annexes !== 'ok') || !parsedDoc.annexesWhole) {
         return { status: 'incomplete_annexes' };
       }
       return { status: 'missing' };
@@ -1116,6 +1313,10 @@ export function checkUnitPath(parsedDoc, fullId) {
       if (!subArt) {
         if (ax.repealed) return { status: 'repealed' };
         if (ax.units.length === 0 && parsedDoc.completeness?.annexes && parsedDoc.completeness.annexes !== 'ok') {
+          return { status: 'incomplete_annexes' };
+        }
+        // În datele noi articolele anexei sunt text: le credem numerotarea doar când e întreagă.
+        if (parsedDoc.structured && !isWhole(new Set(ax.units.filter((u) => !u.roman && !u.sup && u.arabic).map((u) => u.arabic)))) {
           return { status: 'incomplete_annexes' };
         }
         return { status: 'missing' };
@@ -1138,11 +1339,13 @@ export function checkUnitPath(parsedDoc, fullId) {
     if (
       top.startsWith('art-') &&
       parsedDoc.mainUnits.length <= 6 &&
-      parsedDoc.completeness?.annexes &&
-      parsedDoc.completeness.annexes !== 'ok'
+      // În datele noi anexa e separată, deci „ok”, dar textul ei tot nu se poate citi mereu pe articole (tabele, contracte lipite).
+      ((parsedDoc.completeness?.annexes && parsedDoc.completeness.annexes !== 'ok') || (parsedDoc.structured && parsedDoc.annexes.length > 0))
     ) {
       return { status: 'incomplete_annexes' };
     }
+    // Numărul apare în textul altui articol al actului: nu putem spune că nu există.
+    if (parsedDoc.inner?.has(top)) return { status: 'ambiguous' };
     return { status: 'missing' };
   }
 

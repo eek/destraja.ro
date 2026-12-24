@@ -113,7 +113,7 @@ export function createDates(store, actIndex, { register = readRegister() } = {})
   const bySlug = (slug) => (slug ? (actIndex.bySlug.get(slug) ?? null) : null);
 
   const textCache = new Map();
-  /** Rândurile actului, fără notele portalului dintre paranteze. */
+  /** Rândurile actului, fără notele portalului. `glued` pe listă: un paragraf amestecat cu o notă poate da alt termen. */
   function linesOf(act) {
     const text = actIndex.textTargetOf(act);
     if (textCache.has(text.id)) return textCache.get(text.id);
@@ -123,6 +123,11 @@ export function createDates(store, actIndex, { register = readRegister() } = {})
     for (const { id, unit } of latest ? store.units(latest.doc) : []) {
       let art = id;
       for (const b of unit.blocks ?? []) {
+        if (b.t === 'note' || b.note) continue;
+        if (b.glued) {
+          lines.glued = true;
+          continue;
+        }
         const t = String(b.text ?? '').trim();
         // Portalul ține uneori toate articolele într-o singură bucată („preambul”, „formula”).
         const h = t.match(/^Articolul\s+([\d.]+(?:\^\d+)?|[IVXLC]+)$/);
@@ -169,7 +174,7 @@ export function createDates(store, actIndex, { register = readRegister() } = {})
     const base = actIndex.adoptingActOf(by) ?? by;
     const lines = linesOf(by);
     const [clause, ...more] = repealClauses(lines, { number: adopting.number_norm, year: adopting.year });
-    if (!clause || more.length || clause.when === 'alta') return done(none);
+    if (lines.glued || !clause || more.length || clause.when === 'alta') return done(none);
     const on = clause.when === 'intrare' ? entryDay(lines, { kind: base.kind, published: base.mo_date, portal: base.in_force_from, art: clause.art }) : clause.when;
     // O formă mai nouă a legii abrogate spune că se aplica încă.
     if (!on || (from && on < from) || pair.some((a) => (qLastForm.get(a.id)?.day ?? '') > on)) return done(none);
@@ -180,7 +185,9 @@ export function createDates(store, actIndex, { register = readRegister() } = {})
   function noteHolds(by, target, day) {
     if (!by) return true;
     const adopting = actIndex.adoptingActOf(target) ?? target;
-    const clauses = repealClauses(linesOf(by), { number: adopting.number_norm, year: adopting.year });
+    const lines = linesOf(by);
+    if (lines.glued) return false;
+    const clauses = repealClauses(lines, { number: adopting.number_norm, year: adopting.year });
     return !clauses.length || (!clauses.some((c) => c.when === 'alta') && clauses.some((c) => c.when === 'intrare' || c.when === day));
   }
 
@@ -189,7 +196,8 @@ export function createDates(store, actIndex, { register = readRegister() } = {})
   function entryOf(act) {
     if (!entryCache.has(act.id)) {
       const base = actIndex.adoptingActOf(act) ?? act;
-      entryCache.set(act.id, entryDay(linesOf(act), { kind: base.kind, published: base.mo_date, portal: base.in_force_from, whole: true }));
+      const lines = linesOf(act);
+      entryCache.set(act.id, lines.glued ? null : entryDay(lines, { kind: base.kind, published: base.mo_date, portal: base.in_force_from, whole: true }));
     }
     return entryCache.get(act.id);
   }

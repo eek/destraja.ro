@@ -614,7 +614,7 @@ function readingView(g, act, { hash, page = 1, where, date }) {
     }
     return null;
   };
-  const link = linker(g, act, { here, roman: romanArticles(items), added: addedNotes(text.items), date, actHref: (a, id) => `${actPath(a)}${id ? unitHref(id) : ''}` });
+  const link = linker(g, act, { here, roman: romanArticles(items), added: addedNotes(text.items), inner: innerArticles, date, actHref: (a, id) => `${actPath(a)}${id ? unitHref(id) : ''}` });
   const nav =
     text.pages.length > 1
       ? html`<nav aria-label="Paginile textului" class="mt-6 flex flex-wrap gap-2 text-sm print:hidden">${text.pages.map((its, i) => pageBtn(i + 1 === page, where.page(i + 1), html`${i + 1}${pageRange(its) ? html`<span class="font-normal"> · ${richText(pageRange(its))}</span>` : ''}`))}</nav>`

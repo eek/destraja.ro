@@ -20,7 +20,7 @@ const roman = (n, label, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'art
 const art = (n, ...texts) => roman(n, `Articolul ${n}`, ...texts);
 const unit = (id, label, ...texts) => ({ k: 'u', u: { id, kind: id, label, blocks: p(...texts) } });
 
-const ID = { note: 9920045, codul: 9920046, veche: 9920047, trimiteri: 9920049, codulVechi: 9920050, aplicare: 9920051, romane: 9920052, reguli: 9920055, inainte: 9920056, odata: 9920071, aplicat: 9920072 };
+const ID = { note: 9920045, codul: 9920046, veche: 9920047, trimiteri: 9920049, codulVechi: 9920050, aplicare: 9920051, romane: 9920052, reguli: 9920055, inainte: 9920056, odata: 9920071, aplicat: 9920072, anexat: 9920073 };
 const DOCS = {
   [ID.note]: [
     art(1, 'Primul articol.', { t: 'note', text: 'Notă: Conform art. 14 din LEGEA nr. 95 din 14 aprilie 2006, publicată în MONITORUL OFICIAL nr. 372 din 28 aprilie 2006, cererile prevăzute la art. 3 din prezenta lege se depun în 30 de zile.' }),
@@ -70,6 +70,14 @@ const DOCS = {
     art('295^28', 'Fără literă.'), art('295^28a', 'Cu literă.'),
   ],
 };
+// Un ordin cu un regulament anexat și un titlu care își numerotează articolele din nou (Titlul VI din Legea nr. 99/1999).
+DOCS[ID.anexat] = [
+  art(1, 'Se aprobă regulamentul.'), art(2, 'Se aplică art. 1.'), art(7, 'Prezentul ordin se publică.'),
+  { k: 'u', u: { id: 'partea-6', kind: 'partea', label: 'Titlul VI', blocks: p('Articolul 1', 'Se aplică art. 2.', 'Articolul 2', 'Al doilea.') } },
+  unit('anexa-1', 'Anexa nr. 1', 'Regulament', 'Articolul 1', '(1) Se aplică art. 2 și art. 7.', '(2) Potrivit art. 2 din prezentul regulament, art. 7 din prezenta lege și art. 2 în prezenta lege.', 'Articolul 2', 'Al doilea.', 'Organizarea secției\nArt. 3', 'Art.3', 'Art. 3 nu se aplică înainte de art. 2.'),
+  unit('anexa-2', 'Anexa nr. 2', 'Lista prevăzută la art. 2.'),
+  unit('anexa-3', 'Anexa nr. 3', 'Capitolul I', 'Art. 1. - Prima.', 'Capitolul II', 'Art. 1. - Se aplică art. 1, art. 2 și art. 9 din prezentele norme.'),
+];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-legaturi-'));
 
 function world(ctx) {
@@ -92,6 +100,7 @@ function world(ctx) {
   add(ID.odata, 1071, 2011, 'care se aplică odată cu noul cod (act de test)', '2011-09-28', { in_force_from: '2011-10-01' });
   add(ID.aplicat, 1072, 2011, 'de aplicare a Codului civil al României (act de test)', '2011-09-28', { in_force_from: '2011-09-28' });
   add(ID.reguli, 1037, 2020, 'cu alte reguli (act de test)', '2020-06-10');
+  add(ID.anexat, 1073, 2020, 'cu un regulament anexat (act de test)', '2020-06-12');
   add(ID.trimiteri, 1032, 2020, 'cu trimiteri (act de test)', '2020-07-15');
   // Forma de azi a celor două e din 2012, după noul Cod civil.
   for (const [id, ...more] of [[ID.veche, 1031, 2004, 'care numește Codul civil (act de test)', '2004-03-23'], [ID.aplicare, 1035, 2011, 'pentru punerea în aplicare a Legii nr. 287/2009 privind Codul civil (act de test)', '2011-06-10']]) {
@@ -175,4 +184,12 @@ test('intervalul întreg e legătura; „același regulament”, numerele vechi 
 
 test('„art. 3 din prezenta lege”, într-un act cu articole romane, nu e articolul III', () => {
   assert.deepEqual(links(ID.romane, 'art-1'), ['art. III → #art-3']);
+});
+
+test('„art. 2” dintr-un regulament anexat sau dintr-un titlu numerotat din nou e articolul lui, nu al legii', () => {
+  assert.deepEqual(links(ID.anexat, 'anexa-1'), ['art. 2 → #anexa-1/art-2', 'art. 7 → #art-7', 'art. 2 → #anexa-1/art-2', 'art. 7 → #art-7', 'art. 2 → #art-2', 'Art. 3 → #anexa-1/art-3', 'art. 2 → #anexa-1/art-2'], 'regulamentul nu are articolul 7');
+  assert.deepEqual(links(ID.anexat, 'anexa-3'), ['art. 2 → #art-2'], 'două articole 1 în normă; articolul 9 nu e în ea');
+  assert.deepEqual(links(ID.anexat, 'partea-6'), ['art. 2 → #partea-6/art-2']);
+  assert.deepEqual(links(ID.anexat, 'anexa-2'), ['art. 2 → #art-2'], 'o anexă fără articolele ei');
+  assert.deepEqual(links(ID.anexat, 'art-2'), ['art. 1 → #art-1']);
 });

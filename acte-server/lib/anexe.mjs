@@ -4,7 +4,7 @@
 // (contract §4.1) nu ajunge ca dovadă: înseamnă doar că textul are cuvântul „anexă” și nicio anexă a lui, deci o poartă și
 // legile care modifică anexa altei legi.
 
-import { countWord } from './format.mjs';
+import { countWord, listRo } from './format.mjs';
 import { norm } from './norm.mjs';
 import { isAnnex, itemLabel } from './textul.mjs';
 
@@ -149,14 +149,13 @@ function runs(numbers) {
   }
   return out.flatMap((r) => (r.from === r.to ? [r.from] : Number(r.to) === Number(r.from) + 1 ? [r.from, r.to] : [`${r.from}–${r.to}`]));
 }
-const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} și ${xs.at(-1)}`);
 /** „Anexa nr. 1”, „Anexele nr. 1–3 și 5”; când nu toate au număr sau sunt prea multe de înșirat, „12 anexe”: { name, many }. */
 function nameOf(stubs) {
   const all = stubs.map((s) => s.name);
   if (all.length === 1) return { name: all[0], many: /^Anexele/.test(all[0]) };
   const numbers = all.map((n) => /^Anex\S*\s+(?:nr\.?\s*)?(\S.*)$/.exec(n)?.[1]);
   const pieces = numbers.every(Boolean) ? runs([...new Set(numbers)]) : [];
-  return { name: pieces.length && pieces.length <= NAMED ? `Anexele nr. ${list(pieces)}` : countWord(all.length, 'anexă', 'anexe'), many: true };
+  return { name: pieces.length && pieces.length <= NAMED ? `Anexele nr. ${listRo(pieces)}` : countWord(all.length, 'anexă', 'anexe'), many: true };
 }
 
 /**

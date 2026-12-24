@@ -9,6 +9,7 @@ import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { maskCnp, parseMasked } from './cnp.mjs';
+import { norm } from './norm.mjs';
 import { tidyUnit } from './textul.mjs';
 
 export const SCHEMA_SUPPORTED = { min: 1, max: 1 };
@@ -32,6 +33,27 @@ const FRAME = /^(?:preambul|formula|nota-)/;
 // Felurile de acte care nu sunt anexa altuia, nici când le lipsește numărul.
 const STANDALONE = /^(?:lege|oug|og|hg|cod|decret|decret-lege|ordin|decizie|hotarare|rectificare|comunicat)(?:-|$)/;
 const isArticleItem = (it) => it.k === 'u' && /^art-/.test(it.u?.id ?? it.id ?? '');
+
+const SMALL_WORDS = new Set(['a', 'al', 'ale', 'ai', 'și', 'de', 'din', 'în', 'la', 'cu', 'pe', 'lângă', 'pentru', 'privind']);
+/** „MINISTERUL FINANȚELOR PUBLICE” → „Ministerul Finanțelor Publice”; un nume scris deja cu litere mici rămâne. */
+function capsToTitle(name) {
+  if (!name || name !== name.toUpperCase()) return name;
+  return name.toLowerCase().replace(/[\p{L}]+/gu, (w, i) => (i && SMALL_WORDS.has(w) ? w : w[0].toUpperCase() + w.slice(1)));
+}
+/** Numele cel mai des folosit, în scrierea lui cu cele mai multe diacritice: portalul scrie și „Cercetarii, Inovarii si”. */
+function bestName(rows) {
+  const by = new Map();
+  for (const { name, n } of rows) {
+    if (!name) continue;
+    const x = by.get(norm(name)) ?? by.set(norm(name), { n: 0, names: [] }).get(norm(name));
+    x.n += n;
+    x.names.push(name.replace(/[şţŞŢ]/g, (c) => ({ ş: 'ș', ţ: 'ț', Ş: 'Ș', Ţ: 'Ț' })[c]));
+  }
+  const best = [...by.values()].sort((a, b) => b.n - a.n)[0];
+  if (!best) return null;
+  const marks = (t) => (t.match(/[ăâîșț]/gi) || []).length;
+  return capsToTitle(best.names.sort((a, b) => marks(b) - marks(a) || Number(a === a.toUpperCase()) - Number(b === b.toUpperCase()))[0]);
+}
 
 export function openReadOnly(file) {
   const url = `${pathToFileURL(file).href}?immutable=1`;
@@ -271,7 +293,9 @@ export class Generation {
       pubByPortal: p('SELECT act_id FROM publications WHERE portal_id = ?'),
       actByPortal: p('SELECT id AS act_id FROM acts WHERE portal_id = ?'),
       portalAfter: p('SELECT id FROM acts WHERE portal_id > ? AND portal_id <= ? ORDER BY portal_id'),
-      numbers: p('SELECT kind, issuer_key, number_norm, number_raw, year FROM act_numbers WHERE act_id = ?'),
+      numbers: p('SELECT kind, issuer_key, number_norm, number_raw, year FROM act_numbers WHERE act_id = ? ORDER BY rowid'),
+      issuerNames: p('SELECT issuers, count(*) AS n FROM acts WHERE kind = ? AND year = ? AND issuer_key = ? GROUP BY issuers'),
+      issuer: p('SELECT name FROM issuers WHERE issuer_key = ?'),
       publications: p('SELECT portal_id, kind, era, mo_part, mo_number, mo_bis, mo_date, text_id FROM publications WHERE act_id = ? ORDER BY era, mo_date, portal_id'),
       relIn: p(`SELECT * FROM relations WHERE to_id = ? AND (? IS NULL OR effect = ?) AND (? IS NULL OR published_on >= ?)
         AND (? IS NULL OR (COALESCE(published_on, '') || '|' || id) < ?) ORDER BY COALESCE(published_on, '') DESC, id DESC LIMIT ?`),
@@ -434,6 +458,36 @@ export class Generation {
   numbers(id) {
     return this.q.numbers.all(id);
   }
+
+  /**
+   * Toate numerele unui act semnat de mai multe instituții, fiecare cu numărul și anul ei: [{ number, year, issuer }], al
+   * actului întâi; null la actele cu un singur număr.
+   */
+  jointNumbers(act) {
+    const all = this.numbers(act.id);
+    const rows = all.filter((r) => r.issuer_key || !all.some((x) => x.issuer_key && x.number_norm === r.number_norm));
+    if (new Set(rows.map((r) => r.number_norm)).size < 2) return null;
+    const own = rows.findIndex((r) => r.number_norm === act.number_norm && r.issuer_key === act.issuer_key);
+    if (own > 0) rows.unshift(...rows.splice(own, 1));
+    return rows.map((r) => ({ number: r.number_raw || r.number_norm, year: r.year ?? act.year, issuer: this.issuerName(r.issuer_key, act.kind, r.year ?? act.year) }));
+  }
+
+  /**
+   * Cum se numea o instituție într-un an, după actele ei de atunci: ministerele își schimbă numele, iar `issuers` ține unul
+   * singur („mdlpa” e acolo „Ministerul Dezvoltării și Prognozei”). Fără acte în anul acela sau în vecinii lui: numele de acolo.
+   */
+  issuerName(key, kind, year) {
+    if (!key) return null;
+    const at = `${key}|${kind}|${year}`;
+    this._issuers ??= new Map();
+    if (!this._issuers.has(at)) {
+      let rows = [];
+      for (const y of [year, year - 1, year + 1]) if (!rows.length) rows = this.q.issuerNames.all(kind, y, key);
+      this._issuers.set(at, bestName(rows.map((r) => ({ name: parseJson(r.issuers, [])[0], n: r.n }))) ?? capsToTitle(this.q.issuer.get(key)?.name ?? null));
+    }
+    return this._issuers.get(at);
+  }
+
   publications(id) {
     return this.q.publications.all(id);
   }

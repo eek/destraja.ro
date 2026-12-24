@@ -22,6 +22,9 @@ export function countWord(n, one, many) {
   return `${n.toLocaleString('ro-RO')}${(rest === 0 && n !== 0) || rest >= 20 ? ' de' : ''} ${many}`;
 }
 
+/** „1, 2 și 3”. */
+export const listRo = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} și ${xs.at(-1)}`);
+
 /** „Din 28 de articole, 27 au fost abrogate (forma din 5 iulie 2019). A rămas doar articolul 6.”, din Generation.articlesLeft(). */
 export function articlesLeftText({ total, left, since }) {
   const names = left.map((x) => x.label.replace(/^Articolul/, 'articolul'));

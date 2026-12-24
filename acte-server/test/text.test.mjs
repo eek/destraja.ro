@@ -29,7 +29,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -161,6 +161,17 @@ function world(ctx) {
   text(ID.promite, 0, [art(1, 'Se aprobă acordul prevăzut în anexa care face parte integrantă din prezenta lege.')], partial);
   act(ID.comunica, 934, 2003, 'privind concesiunea Bata (act de test)', '2003-02-01');
   text(ID.comunica, 0, [art(1, 'Se aprobă licența prevăzută în anexa*) care face parte integrantă din prezenta lege.', '*) Anexa se comunică Agenției Naționale pentru Resurse Minerale.')], partial);
+
+  // Ordine comune: un act, câte un număr de la fiecare instituție; numele instituției e cel din anul numărului.
+  const joint = (id, number, year, title, others) => {
+    act(id, number, year, title, `${year}-12-15`, { slug: `ordin-mcid-${number}-${year}`, kind: 'ordin', kind_label: 'Ordinul', cite: `Ordinul nr. ${number}/${year}`, issuer_key: 'mcid', issuers: '["MINISTERUL CERCETĂRII ȘI DIGITALIZĂRII"]' });
+    ctx.numbers.push({ act_id: id, kind: 'ordin', issuer_key: 'mcid', number_norm: String(number), number_raw: String(number), year }, ...others.map(([issuer_key, raw, y = year]) => ({ act_id: id, kind: 'ordin', issuer_key, number_norm: raw.replace(/\W/g, '').toLowerCase(), number_raw: raw, year: y })));
+  };
+  joint(ID.comun, 21813, 2022, 'privind programatorii (act de test)', [['men', '6.421'], ['mj', '2.868/C', 2023]]);
+  joint(ID.comunMare, 77001, 2021, 'privind serviciile (act de test)', ['mc', 'mai', 'mj', 'sri', 'sie', 'sts', 'spp', 'arsps', 'men'].map((k, i) => [k, String(77010 + i)]));
+  act(ID.comun + 1, 77100, 2022, 'al ministerului (act de test)', '2022-02-01', { slug: 'ordin-men-77100-2022', kind: 'ordin', issuer_key: 'men', issuers: '["MINISTERUL EDUCAŢIEI"]' });
+  ctx.issuerRows.set('men', 'MINISTERUL EDUCAȚIEI NAȚIONALE');
+  ctx.issuerRows.set('mj', 'MINISTERUL JUSTIȚIEI');
 
   // Abrogate de un act fără Monitor: ziua nu se știe (status_from null).
   const undated = { status: 'abrogat', status_source: 'scriptogre', status_by: ID.modif, status_from: null };
@@ -441,6 +452,25 @@ test('anexele publicate separat: pagina, API-ul și MCP-ul trimit la actul lor d
   assert.ok(mcp.warnings.includes(`Anexa nr. 1 e publicată ca act separat: Normele din 2002-12-10 (https://destraja.ro/acte/act-${ID.legaturi + 1}).`));
   assert.equal(mcp.annexes_elsewhere[1].act.act_id, `act-${ID.legaturi + 2}`);
   assert.ok(!JSON.stringify((await tool('get_act_text', { id: 'lege-932-2006' })).warnings).includes('anexe'));
+});
+
+test('ordin comun: toate numerele, cu instituția fiecăruia, pe pagină, în căutare, în API și în MCP', async () => {
+  const head = (id) => /<(p|details) data-numere.*?<\/\1>/s.exec(page(id))?.[0] ?? null;
+  assert.equal(plain(head(ID.comun)).trim(), 'Ordin comun: nr. 21813/2022 (Ministerul Cercetării și Digitalizării), nr. 6.421/2022 (Ministerul Educației) și nr. 2.868/C/2023 (Ministerul Justiției).');
+  const long = head(ID.comunMare);
+  assert.match(plain(long), /^\s*Ordin comun: nr\. 77001, 77010, 77011, 77012, 77013, 77014 și încă 4, din 2021/);
+  assert.ok(long.startsWith('<details') && !/<details[^>]* open/.test(long), 'lista lungă stă închisă');
+  assert.equal(long.match(/<li>/g).length, 10);
+  assert.equal(head(ID.golita), null, 'un act cu un singur număr nu are rândul');
+
+  for (const q of ['Ordinul 6421/2022', 'ordin nr. 6.421 din 2022', 'ordinul 2.868/C/2023', 'Ordinul nr. 21.813/6.421/2022', '6421/2022'])
+    assert.equal(search(g, { q }).results[0]?.act_id, 'ordin-mcid-21813-2022', q);
+  assert.match(plain(R.searchPage(R.FALLBACK_TEMPLATE, g, 'Ordinul 6421/2022', search(g, { q: 'Ordinul 6421/2022' }), false)), /are și numerele 6\.421 și 2\.868\/C\/2023/);
+  const want = [['21813', 2022], ['6.421', 2022], ['2.868/C', 2023]];
+  assert.deepEqual(actJson(g, g.byId(ID.comun), {}, TODAY).act.numbers.map((n) => [n.number, n.year]), want);
+  assert.equal(actJson(g, g.byId(ID.golita), {}, TODAY).act.numbers, null);
+  const mcp = await tool('get_act', { id: 'ordin-mcid-21813-2022' });
+  assert.deepEqual(mcp.act.joint_act_numbers.map((n) => [n.number, n.year]), want);
 });
 
 test('„are o anexă, dar copia nu o are”: doar când anexa e a actului, nu e deja în text și actul nu spune unde e', () => {

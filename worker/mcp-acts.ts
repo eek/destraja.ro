@@ -21,8 +21,10 @@ const STATUS_NOTE =
 type Mo = { part: string | null; number: number | null; bis: boolean; date: string | null } | null;
 /** Când aproape toate articolele unui act au fost abrogate: câte și care au rămas; `note` spune asta în română. */
 type ArticlesLeft = { total: number; repealed: number; left: { id: string; label: string }[]; since: string | null; note: string };
+/** Numerele unui act semnat de mai multe instituții, fiecare cu al ei; null la actele cu un singur număr. */
+type JointNumber = { number: string; year: number | null; issuer: string | null };
 type ActRef = { act_id: string; cite: string; title: string | null; kind: string; kind_label: string; year: number | null; url: string };
-type SearchHit = ActRef & { mo: Mo; status: string; portal_ids: number[]; match: 'exact' | 'title'; minor: boolean };
+type SearchHit = ActRef & { mo: Mo; status: string; portal_ids: number[]; match: 'exact' | 'title'; minor: boolean; numbers?: JointNumber[] };
 type SearchBody = { generation: number; data_date: string; q: string; citation: { kind?: string | null; number?: string; year?: number | null; portal_id?: number } | null; results: SearchHit[]; more: boolean };
 type ActBody = {
   generation: number;
@@ -30,6 +32,7 @@ type ActBody = {
   act: ActRef & {
     issuers: string[];
     number: string | null;
+    numbers?: JointNumber[] | null;
     act_date: string | null;
     mo: Mo;
     in_force_from: string | null;
@@ -160,7 +163,7 @@ export const ACT_TOOLS: Tool[] = [
     name: 'get_act',
     title: 'One Romanian act: status, versions, changes',
     description:
-      'Everything known about one act: citation, title, publication in Monitorul Oficial, republications, the list of consolidated versions, how many times it was amended (confirmed changes only), which articles are left when almost all of them were repealed (articles_left), the latest changes to it and what it changes in other acts. Each relation carries its confidence and sources; "neconfirmat" ones must not be presented as fact. Use get_act_text for the wording.',
+      'Everything known about one act: citation, title, publication in Monitorul Oficial, republications, the list of consolidated versions, how many times it was amended (confirmed changes only), which articles are left when almost all of them were repealed (articles_left), every number of an order signed by several institutions, each with its issuer (joint_act_numbers), the latest changes to it and what it changes in other acts. Each relation carries its confidence and sources; "neconfirmat" ones must not be presented as fact. Use get_act_text for the wording.',
     inputSchema: {
       type: 'object',
       properties: { id: { type: 'string', minLength: 1, maxLength: 300, description: ID_DESCRIPTION } },
@@ -516,6 +519,7 @@ export async function searchActsData(ctx: McpContext, args: Json) {
     published_in: moText(r.mo),
     ...(['in_vigoare', 'abrogat', 'suspendat', 'respins', 'expirat'].includes(r.status) ? { status: r.status, status_confirmed: true } : {}),
     match: r.match === 'exact' ? 'citation' : 'title',
+    ...(r.numbers?.length ? { joint_act_numbers: r.numbers } : {}),
     ...(r.minor ? { minor: true } : {}),
     url: r.url,
   }));
@@ -580,6 +584,7 @@ async function getAct(ctx: McpContext, args: Json) {
       ...(a.annexes?.length ? { annexes_published_separately: a.annexes.map(ref) } : {}),
       issuers: a.issuers,
       number: a.number,
+      ...(a.numbers?.length ? { joint_act_numbers: a.numbers } : {}),
       year: a.year,
       act_date: a.act_date,
       published_in: moText(a.mo),

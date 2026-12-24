@@ -26,9 +26,12 @@ const mo = (a) => (a.mo_number == null && !a.mo_date && !a.mo_part ? null : { pa
 export const actRef = (a) => (a ? { act_id: a.slug, cite: a.cite, title: a.title, kind: a.kind, kind_label: a.kind_label, year: a.year, url: actUrl(a) } : null);
 
 function resultOf(g, a, match) {
+  const numbers = g.jointNumbers(a);
   return {
     act_id: a.slug, cite: a.cite, title: a.title, kind: a.kind, kind_label: a.kind_label, year: a.year, mo: mo(a), status: g.statusShown(a) || 'necunoscut',
     portal_ids: g.portalIds(a.id), match, minor: !!a.minor, url: actUrl(a),
+    // Un ordin comun găsit după numărul altei instituții decât cel din `cite`: toate numerele lui.
+    ...(numbers ? { numbers } : {}),
   };
 }
 
@@ -74,7 +77,7 @@ export function search(g, params) {
   } else if (citation) {
     citeOut = { kind: citation.kind, number: citation.number, year: citation.year };
     const nn = numberNorm(citation.number);
-    const kindsToTry = citation.kind ? [citation.kind, ...(citation.kind === 'og' ? ['oug'] : []), ...(citation.kind === 'hg' ? ['hotarare'] : [])] : ['lege', 'oug', 'og', 'hg', 'decret', 'decizie-ccr'];
+    const kindsToTry = citation.kind ? [citation.kind, ...(citation.kind === 'og' ? ['oug'] : []), ...(citation.kind === 'hg' ? ['hotarare'] : [])] : ['lege', 'oug', 'og', 'hg', 'decret', 'decizie-ccr', 'ordin'];
     for (const k of kindsToTry) {
       for (const r of g.q.cite.all(k, nn, citation.year, citation.year)) {
         if (seen.has(r.id)) continue;
@@ -282,6 +285,8 @@ export function actJson(g, act, params = {}, today = todayRo()) {
     data_date: g.dataDate,
     act: {
       act_id: act.slug, cite: act.cite, title: act.title, kind: act.kind, kind_label: act.kind_label, issuers: act.issuers, number: nums, year: act.year,
+      // Actele semnate de mai multe instituții: câte un număr de la fiecare, primul e al lui `cite`; null la celelalte.
+      numbers: g.jointNumbers(act),
       act_date: act.act_date, mo: mo(act), in_force_from: act.in_force_from, in_force_source: act.in_force_source,
       // Doar starea pe care pagina o poate afirma (contract §3.4, v1.6); altfel „necunoscut”. O lege de aprobare dă
       // „urmeaza_ordonanta”, cu ordonanța în `by` și starea ei (după regulile ordonanței) în `ordinance_status`.

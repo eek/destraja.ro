@@ -2,7 +2,7 @@
 // șabloane escapate. Fără React și fără JavaScript în pagină, în afară de scriptul mic al antetului din șablon.
 
 import { html, raw, jsonForScript, richText, safeUrl } from './html.mjs';
-import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine } from './format.mjs';
+import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine, listRo } from './format.mjs';
 import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome } from './textul.mjs';
 import { linker } from './legaturi.mjs';
 import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
@@ -700,6 +700,35 @@ function articlesLeftSentence(g, act, today) {
   return a ? html`<p class="mt-1 text-base leading-7 text-ink">${richText(articlesLeftText(a))}</p>` : '';
 }
 
+const JOINT = { ordin: 'Ordin comun', decizie: 'Decizie comună', hotarare: 'Hotărâre comună', norma: 'Normă comună', regulament: 'Regulament comun', protocol: 'Protocol comun', circulara: 'Circulară comună' };
+/** „are și numerele 6.421 și 2.246”: la un rezultat al căutării găsit, poate, după unul dintre ele. */
+function otherNumbers({ numbers, year }) {
+  if (!numbers) return null;
+  const rest = numbers.slice(1).map((n) => (n.year === year || !n.year ? n.number : `${n.number}/${n.year}`));
+  return `are și ${rest.length === 1 ? 'nr.' : 'numerele'} ${shortList(rest)}`;
+}
+
+const JOINT_INLINE = 3;
+const JOINT_SHOWN = 6;
+const shortList = (nums) => (nums.length > JOINT_SHOWN + 1 ? `${nums.slice(0, JOINT_SHOWN).join(', ')} și încă ${nums.length - JOINT_SHOWN}` : listRo(nums));
+/**
+ * Un act semnat de mai multe instituții are câte un număr de la fiecare, dar o singură pagină, iar titlul are doar primul:
+ * „Ordin comun: nr. 21.813 (Ministerul Cercetării …), nr. 6.421 (…) și nr. 2.246 (…), din 2022”. La multe numere, cele cu
+ * instituția lor stau sub un rând care se deschide.
+ */
+function jointLine(g, act) {
+  const all = g.jointNumbers(act);
+  if (!all) return '';
+  const year = all.every((x) => x.year === all[0].year) ? all[0].year : null;
+  const num = (x) => (year || !x.year ? x.number : `${x.number}/${x.year}`);
+  const what = new Set(all.map((x) => x.issuer)).size > 1 ? JOINT[act.kind] || 'Act comun' : 'Are mai multe numere';
+  const tail = year ? `, din ${year}` : '';
+  const pair = (x) => `nr. ${num(x)}${x.issuer ? ` (${x.issuer})` : ''}`;
+  if (all.length <= JOINT_INLINE) return html`<p data-numere class="mt-3 text-[15px] leading-6 text-body">${what}: ${listRo(all.map(pair))}${tail}.</p>`;
+  return html`<details data-numere class="mt-3 text-[15px] leading-6 text-body"><summary class="cursor-pointer">${what}: nr. ${shortList(all.map(num))}${tail}${CHEVRON}</summary>
+  <ul class="mt-2 space-y-1">${all.map((x) => html`<li>${pair(x)}</li>`)}</ul></details>`;
+}
+
 function actHeader(g, act, { sub = null, st = g.confirmedStats(act.id), today = todayRo(), outcome = null } = {}) {
   const mo = moLine(act);
   const starts = forceDate(act);
@@ -710,7 +739,7 @@ function actHeader(g, act, { sub = null, st = g.confirmedStats(act.id), today = 
     ${statusChip(g, act, today)}
     <span class="tabular-nums text-muted">${act.kind_label}${iss ? ` · ${iss}` : ''}</span>
   </div>
-  <h1 class="font-display mt-5 text-[clamp(1.8rem,4vw,2.8rem)] font-normal leading-[1.12] text-ink">${act.cite}${act.title ? html` <span class="block text-[0.62em] leading-snug text-body">${richText(act.title)}</span>` : ''}</h1>
+  <h1 class="font-display mt-5 text-[clamp(1.8rem,4vw,2.8rem)] font-normal leading-[1.12] text-ink">${act.cite}${act.title ? html` <span class="block text-[0.62em] leading-snug text-body">${richText(act.title)}</span>` : ''}</h1>${jointLine(g, act)}
   ${sub ? html`<p class="mt-3 text-base text-muted">${sub}</p>` : ''}
   ${contested
       ? html`<p class="mt-4 text-base leading-7 text-risk-amber-text">Un cititor a semnalat o problemă la acest act; verificăm.</p>`
@@ -1140,7 +1169,7 @@ ${breadcrumb([['Acte', BASE], ['Căutare', null]])}
 <div class="mt-6 max-w-3xl">${searchFormSimple(q, all)}</div>
 ${q ? html`<section class="mt-8 max-w-3xl" aria-live="polite">
   ${r.error ? html`<p class="text-body">${r.error}</p>` : r.results.length ? html`<p class="${C.muted}">${r.citation ? 'Am recunoscut o citare. ' : ''}${countWord(r.results.length, 'rezultat', 'rezultate')}${r.more ? ' (primele)' : ''}.</p>
-  <ul class="mt-3">${r.results.map((x) => actListItem(g, g.bySlug(x.act_id), [x.mo?.date ? dateRo(x.mo.date) : null, x.match === 'exact' ? 'potrivire exactă' : null].filter(Boolean).join(' · ') || null))}</ul>` : html`<p class="text-body">Nu am găsit niciun act pentru „${q}”. Încearcă numărul și anul („OUG 34/2024”) sau câteva cuvinte din titlu.</p>`}
+  <ul class="mt-3">${r.results.map((x) => actListItem(g, g.bySlug(x.act_id), [otherNumbers(x), x.mo?.date ? dateRo(x.mo.date) : null, x.match === 'exact' ? 'potrivire exactă' : null].filter(Boolean).join(' · ') || null))}</ul>` : html`<p class="text-body">Nu am găsit niciun act pentru „${q}”. Încearcă numărul și anul („OUG 34/2024”) sau câteva cuvinte din titlu.</p>`}
 </section>` : ''}
 ${footerNote(g)}
 </div>`;

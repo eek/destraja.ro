@@ -23,6 +23,9 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
     rămas și aceeași propoziție ca pe pagină (`Generation.articlesLeft()`; Legea nr. 213/1998: doar art. 6). `null` și când
     actul e abrogat, respins sau expirat, ori când forma nu are toate articolele legii.
   - `status.from`: `null` la un act abrogat înseamnă că nu știm ziua (`status.by` rămâne); pagina spune asta.
+  - `numbers` (la `/api/acte/<slug>` și la rezultatele căutării): `[{ number, year, issuer }]`, toate numerele unui act semnat
+    de mai multe instituții, primul fiind cel din `cite`; `null` (la căutare, lipsă) la actele cu un singur număr. Căutarea
+    găsește actul după oricare dintre ele.
   - `completeness` (la `/text`) e cel din date, cu adevărul despre anexe: `annexes` e `partial` când o anexă a actului chiar
     lipsește din copia noastră, `missing` când toate cele fără text sunt acte separate din arhivă, altfel `ok`; `notes` spune
     care și unde se citesc. În date, `partial` înseamnă doar că textul are cuvântul „anexă” (`lib/anexe.mjs`).

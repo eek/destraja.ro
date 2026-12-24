@@ -50,6 +50,9 @@ test('legi cu nume între tip și număr, numere cu punct, ordonanțe și hotăr
 test('un articol fără act e păstrat „bare”, ca să fie legat doar când contextul îl lămurește', () => {
   const ms = findMentions('Art. II pct. 2 introduce un alt art. 73^2 privind sistemele de balcon.');
   assert.deepEqual(ms.map((m) => [m.unit, Boolean(m.bare)]), [['art-ii/pct-2', true], ['art-73^2', true]]);
+  // Articolele cu literă după indice (Legea nr. 312/2015): nici 295^28, nici 295.
+  assert.deepEqual(findMentions('Vezi art. 295^28a alin. (1).').map((m) => m.unit), ['art-295^28a/alin-1']);
+  assert.deepEqual(findMentions('Autorizarea (art. 295^28a) se retrage.').map((m) => m.unit), ['art-295^28a']);
 });
 
 test('proiectele pomenite în text', () => {
@@ -88,8 +91,8 @@ test('literele ș) și ț) rămân ele însele: în text, în listă, în adres�
   const text = '(2) Se pedepsește:\ns) unu;\nș) doi;\nt) trei;\nț) patru;';
   assert.equal(extract({ text }, ['alin-2', 'lit-ț']).text, 'ț) patru;');
   assert.equal(extract({ text }, ['alin-2', 'lit-t']).text, 't) trei;');
-  // Serverul actelor n-are ancoră pentru literele cu diacritice: legătura duce la alineat, nu la altă literă.
-  assert.equal(anchorFor('art-11/alin-1/lit-ț', true), '#art-11/alin-1');
+  // Adresa e cea a literei: serverul actelor îi dă același id (blockAnchors, acte-server/lib/render.mjs).
+  assert.equal(anchorFor('art-11/alin-1/lit-ț', true), '#art-11/alin-1/lit-%C8%9B');
   assert.equal(formatUnitId('art-153/alin-1/lit-f^8'), 'art. 153 alin. (1) lit. f⁸)');
 });
 

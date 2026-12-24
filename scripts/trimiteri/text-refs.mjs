@@ -43,8 +43,10 @@ const CODE_NAMES = ['de procedură fiscală', 'de procedură civilă', 'de proce
 const CODE_SRC = `(?<!\\p{L})(?:(vechiul|noul|vechiului|noului)\\s+)?(?:Codul|Codului|Cod|codul|codului)\\s+(${CODE_NAMES.map(esc).join('|')})(?!\\p{L})(?:\\s*\\((\\d{4})\\))?`;
 
 const NUM = '\\d+(?:\\^\\d+)?';
+// „art. 295^28a”; urmată de „)”, litera e a articolului doar în paranteza deschisă înaintea lui: „(art. 295^28a)”
+const ART_NUM = '\\d+(?:\\^\\d+(?:[a-z](?!\\))|(?<=\\([^()]*)[a-z](?=\\)))?)?';
 const UNIT_SRC =
-  `(?<!\\p{L})(?:art\\.|Art\\.|articolul|Articolul|articolului)\\s*(${NUM}|[IVXLC]+)(?![\\p{L}\\d])` +
+  `(?<!\\p{L})(?:art\\.|Art\\.|articolul|Articolul|articolului)\\s*(${ART_NUM}|[IVXLC]+)(?![\\p{L}\\d^])` +
   `((?:\\s*alin\\.\\s*\\(${NUM}\\)(?:\\s*[–-]\\s*\\(${NUM}\\))?)?` +
   `(?:\\s*lit\\.\\s*${LETTER}(?:\\^\\d+)?\\)(?:\\s*[–-]\\s*${LETTER}(?:\\^\\d+)?\\))?)?` +
   `(?:\\s*pct\\.\\s*${NUM})?)`;

@@ -44,7 +44,7 @@ const TOOL_GROUPS = [
     title: 'Legea de azi',
     tools: [
       ['search_acts', 'Caută un act după citare („Legea 95/2006”, „OUG 57/2019”, „codul fiscal”) sau după cuvinte din titlu.'],
-      ['get_act', 'Fișa actului: publicarea în Monitorul Oficial, republicările, formele consolidate, de câte ori a fost modificat și de cine.'],
+      ['get_act', 'Fișa actului: publicarea în Monitorul Oficial, republicările, formele consolidate, de câte ori a fost modificat și de cine, iar la o lege aproape golită de abrogări, ce articole au mai rămas.'],
       ['get_act_text', 'Textul: un articol („art. 5^1”), cuprinsul sau tot actul pe pagini, în forma de azi, în cea publicată sau la o dată.'],
       ['get_act_relations', 'Toate modificările unui act sau tot ce schimbă el în alte acte, fiecare cu sursa și cu gradul de încredere.'],
     ],
@@ -269,8 +269,8 @@ export default function McpPage() {
                 pot rămâne în urmă: asistentul primește data formei și modificările publicate după ea.
               </li>
               <li>
-                Legăturile dintre acte (cine modifică, cine abrogă) sunt încă în verificare. Numărăm doar modificările confirmate din două surse
-                independente; celelalte ajung la asistent marcate „neconfirmat”. Un act apare abrogat doar cu o abrogare confirmată, iar „în
+                Legăturile dintre acte (cine modifică, cine abrogă) sunt încă în verificare. Numărăm doar legăturile confirmate din două surse
+                sau citite direct în textul legii; celelalte ajung la asistent marcate „neconfirmat”. Un act apare abrogat doar cu o abrogare confirmată, iar „în
                 vigoare” nu e presupus niciodată.
               </li>
               <li>

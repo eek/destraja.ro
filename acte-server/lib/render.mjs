@@ -2,9 +2,12 @@
 // șabloane escapate. Fără React și fără JavaScript în pagină, în afară de scriptul mic al antetului din șablon.
 
 import { html, raw, jsonForScript, richText, safeUrl } from './html.mjs';
-import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase } from './format.mjs';
-import { openText, contents, itemLabel, isArticle, articleRange, askedUnit, pageOfUnit, oversizedUnits, courtOutcome } from './textul.mjs';
+import { dateRo, todayRo, countWord, moLine, gazetteText, agree, agreeAll, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine, plural, listRo } from './format.mjs';
+import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome, hasRuling, noteShare } from './textul.mjs';
 import { linker } from './legaturi.mjs';
+import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
+import { alsoRejected, repealAside, repealEnd, repealSentence, repealedWith, withApprover } from './abrogari.mjs';
+import { commaBelow } from './norm.mjs';
 import { isChange } from './data.mjs';
 
 // Paginile stau pe destraja.ro/acte: Worker-ul site-ului le cere de la acest server (worker/acte.ts). Legăturile,
@@ -96,7 +99,7 @@ export function refLink(g, id, fallback) {
 }
 
 function statusChip(g, act, today) {
-  const v = g.statusView(act);
+  const v = g.statusView(act, today);
   if (upcoming(act, v, today)) return '';
   // Legea de aprobare poartă eticheta stării ordonanței, când ordonanța are una afișabilă.
   const shown = v?.follows ? v.inner : v?.value;
@@ -123,9 +126,14 @@ const doubtfulRepeal = (g, act) =>
  * se poate verifica; nu deducem niciodată „în vigoare” din lipsa unei abrogări.
  */
 function statusSentence(g, act, st, today) {
-  const v = g.statusView(act);
+  const v = g.statusView(act, today);
   if (upcoming(act, v, today)) return html`Încă nu e în vigoare: intră pe ${dateRo(forceDate(act))}.`;
   const portal = act.portal_id ? html` Verifică <a class="${C.quiet}" href="${portalUrl(act.portal_id)}" rel="noopener">pe Portalul Legislativ</a>.` : '';
+  // v1.14: abrogarea publicată, dar fără efect: încă (de la o zi care vine) sau deloc. Pe a doua o spunem doar când actul n-are stare.
+  const end = !v || v.value === 'in_vigoare' ? repealEnd(g, act) : null;
+  const actLink = (a) => html`<a class="${C.quiet}" href="${actPath(a)}">${shortCite(a)}</a>`;
+  const endSentence = () => repealSentence(act, end, { today, inForce: !!v, t: html, link: actLink });
+  if (end?.day) return endSentence();
   if (!v) {
     if (act.kind === 'decizie-ccr') return html`General obligatorie de la publicarea în Monitorul Oficial.`;
     const newer = newerEdition(g, act);
@@ -133,8 +141,13 @@ function statusSentence(g, act, st, today) {
     const rejects = g.outgoing(act.id).find((x) => x.effect === 'respinge' && x.to_id != null && !x.target_ambiguous && g.isConfirmed(x));
     if (rejects) return html`Respinge ${refLink(g, rejects.to_id)}.`;
     const r = doubtfulRepeal(g, act);
-    if (r && g.confidence(r) === 'contested') return html`Abrogarea prin ${refLink(g, r.from_id)} a fost semnalată de un cititor ca greșită; o verificăm.${portal}`;
-    if (r) return html`${capFirst(sourcesOf(g, r).join(' și ')) || 'O sursă'} ${agree(act, 'îl trece ca abrogat', 'o trece ca abrogată')} prin ${refLink(g, r.from_id)}, dar nu am confirmat încă.${portal}`;
+    // O abrogare nesigură poate fi totuși adevărată, deci trece înaintea uneia căzute; una semnalată ca greșită, nu.
+    if (r && !end && g.confidence(r) === 'contested') return html`Abrogarea prin ${refLink(g, r.from_id)} a fost semnalată de un cititor ca greșită; o verificăm.${portal}`;
+    if (r && g.confidence(r) !== 'contested') {
+      const by = sourcesOf(g, r).map((s) => s.replace(/ \([^)]*\)/g, ''));
+      return html`${capFirst(by.join(' și ')) || 'O sursă'} ${agree(act, 'îl', 'o')} ${by.length > 1 ? 'trec' : 'trece'} ca ${agree(act, 'abrogat', 'abrogată')} prin ${refLink(g, r.from_id)}, dar nu am confirmat încă.${portal}`;
+    }
+    if (end) return html`${endSentence()}${end.own ? '' : portal}`;
     return html`Nu am găsit o abrogare, dar nici o confirmare că e în vigoare.${portal}`;
   }
   if (v.follows) {
@@ -146,16 +159,10 @@ function statusSentence(g, act, st, today) {
     const by = g.byId(st.last_change_by);
     return by ? html`În vigoare, ${agree(act, 'modificat', 'modificată')} ultima dată prin ${refLink(g, by.id)}${st.last_change ? `, ${agree(by, 'publicat', 'publicată')} pe ${dateRo(st.last_change)}` : ''}.` : html`În vigoare.`;
   }
-  if (v.value === 'incorporat') {
-    // Dacă actul în care s-a încorporat a fost abrogat sau a expirat, o spunem: așa se vede de ce nici modificarea nu mai
-    // are efect (portalul trece aceste acte ca abrogate odată cu actul de bază, dar textul abrogării nu le numește).
-    const end = v.into ? g.statusView(v.into)?.value : null;
-    const tail = end && ['abrogat', 'expirat', 'suspendat'].includes(end) ? html`, ${statusPhrase(g, v.into, end)}` : '';
-    return html`${agree(act, 'Încorporat', 'Încorporată')} în ${v.into ? html`<a class="${C.quiet}" href="${actPath(v.into)}">${v.into.cite}</a>` : 'actele pe care le modifică'}${tail}`;
-  }
   if (v.value === 'ratificat') return html`${ratificationPhrase(act.title)}`;
   if (v.value === 'expirat') return html`${agree(act, 'Expirat', 'Expirată')} la ${dateRo(act.status_from)} (${budgetKind(act)})`;
-  return raw(capFirst(String(statusPhrase(g, act, v.value))));
+  const rejected = alsoRejected(g, act, { today, t: html, link: actLink });
+  return html`${raw(capFirst(String(statusPhrase(g, act, v.value))))}${rejected ? html`. ${rejected}` : ''}`;
 }
 
 /** Ce fel de act de buget a expirat: legea bugetului pe un an sau o rectificare a lui (lege, OUG sau OG). */
@@ -164,21 +171,37 @@ function budgetKind(act) {
   return act.kind === 'lege' ? 'lege a bugetului pe un an' : 'act al bugetului pe un an';
 }
 
-/** Starea unui act spusă în urma altuia, cu literă mică: „abrogată de la 1 ianuarie 2025 prin Legea nr. 5/2024”. */
+/**
+ * Starea unui act spusă în urma altuia, cu literă mică: „abrogată de la 1 ianuarie 2025 prin Legea nr. 5/2024” sau, când
+ * datele nu au ziua (status_from null), „abrogată prin Legea nr. 5/2024; nu știm din ce zi”. La „încorporată”, status_by e
+ * actul în care a intrat modificarea, nu cel care a produs-o: „încorporată în OUG nr. 105/2001”, niciodată „prin”.
+ */
 function statusPhrase(g, a, value) {
   const st = STATUS[value];
   const word = agree(a, st.label, st.labelF || st.label).toLowerCase();
   // status_from e, la „în vigoare”, data ultimei dovezi, iar la o ordonanță respinsă, data legii care a respins-o.
   if (value === 'in_vigoare') return html`${word}`;
-  return html`${word}${a.status_from && value !== 'respins' ? ` de la ${dateRo(a.status_from)}` : ''}${a.status_by ? html` prin ${refLink(g, a.status_by)}` : ''}`;
+  if (value === 'incorporat') {
+    // Dacă actul în care s-a încorporat a fost abrogat sau a expirat, o spunem: așa se vede de ce nici modificarea nu mai
+    // are efect (portalul trece aceste acte ca abrogate odată cu actul de bază, dar textul abrogării nu le numește).
+    const { into } = g.statusView(a);
+    const end = into ? g.statusView(into)?.value : null;
+    return html`${word} în ${into ? refLink(g, into.id) : 'actele pe care le modifică'}${['abrogat', 'expirat', 'suspendat'].includes(end) ? html`, ${statusPhrase(g, into, end)}` : ''}`;
+  }
+  if (value === 'expirat') return html`${word} la ${dateRo(a.status_from)}`;
+  const fell = value === 'abrogat' ? repealedWith(g, a) : null;
+  if (fell) return withApprover(a, fell, { t: html, link: (x) => refLink(g, x.id) });
+  const by = a.status_by ? html` prin ${refLink(g, a.status_by)}` : '';
+  if (value === 'respins') return html`${word}${by}`;
+  return a.status_from ? html`${word} de la ${dateRo(a.status_from)}${by}` : html`${word}${by}; nu știm din ce zi`;
 }
 
 /** „Modificată de 14 ori în 3 ani, 9 dintre modificări (64%) prin ordonanțe de urgență. Ultima: …” (doar confirmate). */
 export function counterSentence(g, act, st) {
-  if (!st.verified) return 'Încă nu numărăm modificările acestui act: legăturile de mai jos nu sunt confirmate din două surse.';
+  if (!st.verified) return 'Încă nu numărăm modificările acestui act: legăturile de mai jos nu sunt confirmate.';
   if (!st.changes)
     return st.unconfirmed
-      ? `Nicio modificare confirmată din două surse; vezi legăturile neconfirmate de mai jos.`
+      ? `Nicio modificare confirmată; vezi legăturile neconfirmate de mai jos.`
       : `${agree(act, 'Nemodificat', 'Nemodificată')} potrivit legăturilor din Portalul Legislativ.`;
   const n = st.changes;
   const years = st.years ? Math.max(1, Math.round(st.years)) : null;
@@ -200,6 +223,9 @@ const SOURCE = {
   version_note: 'notele formei consolidate',
   text: 'textul actului',
   manual: 'o verificare manuală',
+  checked_text: 'textul actului care abrogă, citit de noi',
+  ruling: 'ce a hotărât Curtea, citit de noi în decizie',
+  approving_act: 'abrogarea actului prin care a fost aprobat',
 };
 function sourcesOf(g, r) {
   let src = [];
@@ -295,13 +321,34 @@ function reportForm(g, act) {
 }
 
 /**
+ * Legea (ordonanța, decretul) care ratifică un tratat e o relație `aproba` (contract §3.1): verbul e cel din fraza ei sau din nota
+ * tratatului, păstrată în relation_evidence.label („Se ratifică Acordul …”, „Ratificat prin LEGEA nr. 3 …”). Null la aprobările obișnuite.
+ */
+const RATIFYING = {
+  ratific: { verb: 'ratifică', past: ['Ratificat', 'Ratificată', 'Ratificate'] },
+  accept: { verb: 'acceptă', past: ['Acceptat', 'Acceptată', 'Acceptate'] },
+  ader: { verb: 'aderă la', past: null },
+  aprob: { verb: 'aprobă', past: ['Aprobat', 'Aprobată', 'Aprobate'] },
+};
+// O ordonanță „pentru aderarea României la …” e aprobată de legea ei, deși fraza legii spune „aderarea”: OG nr. 40/2006 nu e un tratat.
+const DOMESTIC = new Set(['lege', 'og', 'oug', 'hg', 'cod', 'decret', 'decret-lege', 'constitutie', 'ordin', 'decizie', 'decizie-ccr', 'hotarare']);
+function ratifying(g, r) {
+  if (r.effect !== 'aproba' || DOMESTIC.has(g.byId(r.to_id)?.kind)) return null;
+  const said = (g.evidence(r.id).find((e) => e.source === 'text')?.label ?? '').slice(0, 70).toLowerCase();
+  const word = /aprob\S* aderarea/.test(said) ? 'ader' : /ratific|accept|ader|aprob/.exec(said)?.[0];
+  return RATIFYING[word] ?? null;
+}
+
+/**
  * Un act și ce face, din relații confirmate: „Legea nr. 141/2025 modifică art. 1, 43; completează art. 46” sau, dinspre
  * act, „modifică art. 1, 43 din Codul fiscal”. Relațiile fără articole stau la urmă, lângă numele actului.
  */
 function relationRow(g, { rows, date }, dir) {
   const effects = new Map();
+  // „OUG nr. 23/1999 abrogă în întregime acest act” ar contrazice antetul, când abrogarea a căzut, nu e sigură sau vine abia de la o zi.
+  const aside = dir === 'in' ? rows.map((r) => repealAside(g, r, { today: todayRo(), link: shortCite })).find(Boolean) : null;
   for (const r of rows) {
-    const verb = `${effectVerb(r.effect)}${r.effect === 'abroga' && !r.units_raw ? (r.scope === 'total' ? ' în întregime' : ' parțial') : ''}`;
+    const verb = `${ratifying(g, r)?.verb ?? effectVerb(r.effect)}${r.effect === 'abroga' && !r.units_raw ? (r.scope !== 'total' ? ' parțial' : aside?.whole === false ? '' : ' în întregime') : ''}`;
     if (!effects.has(verb)) effects.set(verb, []);
     effects.get(verb).push(r);
   }
@@ -310,9 +357,16 @@ function relationRow(g, { rows, date }, dir) {
   const whole = !parts.at(-1).units;
   const other = otherEnd(g, rows[0], dir);
   const via = [...new Set(rows.map((r) => r.via_id).filter(Boolean))];
+  // Regulamentul abrogat odată cu ordinul lui: actul abrogă ordinul, nu regulamentul.
+  const repeal = rows.find((r) => r.effect === 'abroga' && r.scope === 'total' && r.to_id != null);
+  const act = repeal ? g.byId(repeal.to_id) : null;
+  const fell = act?.status_by === repeal?.from_id ? repealedWith(g, act) : null;
+  const order = fell?.host ? refLink(g, fell.host.id) : null;
+  const inText = () => (fell ? html`${other} ${what} ${order ? html`${order},` : 'actul'} prin care a fost aprobat acest act` : html`${other} ${what}${whole ? ' acest act' : ''}${aside?.row ?? ''}`);
+  const outText = () => html`${what}${whole ? ' ' : ' din '}${other}${fell ? html`, odată cu ${order ?? `actul prin care ${agreeAll(act, 'a fost aprobat', 'a fost aprobată', 'au fost aprobate')}`}` : ''}`;
   return html`<li class="flex flex-col gap-1 border-b border-line py-3 last:border-0 sm:flex-row sm:gap-4">
   ${dateCell(date)}
-  <span class="text-[15px] leading-7 text-body">${dir === 'in' ? html`${other} ${what}${whole ? ' acest act' : ''}` : html`${what}${whole ? ' ' : ' din '}${other}`}${via.map((id) => html` (prin ${refLink(g, id)})`)}${reportButton(g, rows, dir)}</span>
+  <span class="text-[15px] leading-7 text-body">${dir === 'in' ? inText() : outText()}${via.map((id) => html` (prin ${refLink(g, id)})`)}${reportButton(g, rows, dir)}</span>
 </li>`;
 }
 
@@ -358,7 +412,7 @@ function unconfirmedSection(g, inc, out, { open = false } = {}) {
   if (!inc.length && !out.length) return '';
   return html`<details id="neconfirmate" class="mt-10 rounded-2xl border border-dashed border-line-strong bg-sunken p-5 sm:p-7"${open ? raw(' open') : ''}>
   <summary class="cursor-pointer font-display text-xl font-normal text-ink sm:text-2xl">Legături neconfirmate</summary>
-  <p class="mt-2 ${C.muted}">Le arătăm cu sursa lor, dar nu le numărăm și nu ne bazăm pe ele: nu sunt confirmate din două surse independente sau au fost semnalate ca greșite.</p>
+  <p class="mt-2 ${C.muted}">Le arătăm cu sursa lor, dar nu le numărăm și nu ne bazăm pe ele: nu le-am confirmat sau au fost semnalate ca greșite.</p>
   ${inc.length ? html`<h3 class="mt-4 text-sm font-semibold text-ink">Spre acest act</h3><ul class="mt-1">${inc.map((x) => unconfirmedRows(g, x, 'in'))}</ul>` : ''}
   ${out.length ? html`<h3 class="mt-4 text-sm font-semibold text-ink">De la acest act</h3><ul class="mt-1">${out.map((x) => unconfirmedRows(g, x, 'out'))}</ul>` : ''}
 </details>`;
@@ -370,7 +424,8 @@ function unconfirmedSection(g, inc, out, { open = false } = {}) {
  * Ancorele alineatelor și literelor dintr-un articol fără subunități (convertorul la nivel de articol, contract §4.2):
  * paragraful „(3) …” primește id-ul `art-54/alin-3`, litera „b) …” de sub el `art-54/alin-3/lit-b` (sau `art-54/lit-b`,
  * fără alineat), adică id-urile din contract (§4.3) pe care le va da și convertorul complet. Un id deja folosit nu se
- * repetă. Paginile proiectelor de pe destraja.ro trimit aici, la alineatul citat.
+ * repetă. „ș) …” și „ț) …” sunt litere ale lor, ca în legăturile site-ului (`lit-ș`, idPart din src/lib/citari-text.ts), nu
+ * „s” și „t”. Paginile proiectelor de pe destraja.ro trimit aici, la alineatul citat.
  */
 export function blockAnchors(unitId, blocks) {
   const seen = new Set();
@@ -383,7 +438,7 @@ export function blockAnchors(unitId, blocks) {
     if ((m = /^\((\d+(?:\^\d+)?)\)\s/.exec(t))) {
       alin = `alin-${m[1]}`;
       id = `${unitId}/${alin}`;
-    } else if ((m = /^([a-z](?:\^\d+)?)\)\s/.exec(t))) id = `${unitId}/${alin ? `${alin}/` : ''}lit-${m[1]}`;
+    } else if ((m = /^([a-zăâîșțşţ](?:\^\d+)?)\)\s/.exec(t))) id = `${unitId}/${alin ? `${alin}/` : ''}lit-${commaBelow(m[1])}`;
     if (!id || seen.has(id)) return null;
     seen.add(id);
     return id;
@@ -409,6 +464,7 @@ export function tableRows(b) {
   );
 }
 
+const PERSONAL_DATA = /^Not[ăa]: Din cauza con[tțţ]inu[tțţ]ului (?:mare )?de date cu caracter personal/;
 /** Blocurile unei unități, ca HTML; `linked`: textul fiecăruia cu legături (legaturi.mjs), unde are. */
 export function renderBlocks(blocks, anchors = [], linked = []) {
   return (blocks || []).map((b, i) => {
@@ -420,7 +476,14 @@ export function renderBlocks(blocks, anchors = [], linked = []) {
 ${head ? html`<thead>${rows.slice(0, head).map((row) => html`<tr>${row.map((c) => cell('th', c, ' scope="col"'))}</tr>`)}</thead>` : ''}
 <tbody>${rows.slice(head).map((row) => html`<tr>${row.map((c) => cell('td', c, ''))}</tr>`)}</tbody></table></div>`;
     }
-    if (b.t === 'note') return html`<p class="${b.amend ? 'mt-1 text-xs leading-5 text-muted' : 'mt-2 rounded-lg bg-sunken px-3 py-2 text-sm leading-6 text-muted'}">${linked[i] ?? richText(b.text)}</p>`;
+    // O organigramă sau un formular desenat cu │ ─ ┼: coloanele se țin doar cu litere de aceeași lățime și fără rânduri rupte,
+    // deci caseta lui derulează în lateral, nu pagina. Cu tabindex, se derulează și de la tastatură.
+    if (b.t === 'pre')
+      return html`<div role="group" aria-label="Schemă desenată din linii" tabindex="0" class="my-3 max-w-full overflow-x-auto rounded-lg border border-line bg-surface px-3 py-2 print:overflow-visible"><pre class="w-max whitespace-pre font-mono text-xs leading-tight text-body print:text-[8px]">
+${String(b.text ?? '')}</pre></div>`;
+    // Listele cu nume scoase de portal: nota spune că lipsește chiar conținutul actului, deci stă în caseta celor lipsă.
+    if (b.t === 'note' && PERSONAL_DATA.test(b.text)) return html`<p class="mt-2 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">${richText(b.text.replace(/^Not[ăa]: |\s*[-_─]{4,}\s*$/g, ''))}</p>`;
+    if (b.t === 'note') return html`<p${b.amend ? '' : raw(' data-nota')}${anchors[i] ? html` id="${anchors[i]}"` : ''} class="${b.amend ? 'mt-1 scroll-mt-24 text-xs leading-5 text-muted' : 'mt-2 scroll-mt-24 rounded-lg bg-sunken px-3 py-2 text-sm leading-6 text-muted'}">${linked[i] ?? richText(b.text)}</p>`;
     if (b.t === 'missing') {
       // v1.8: imaginile din actele portalului vin cu adresele lor (`links`), ca cititorul să le deschidă acolo.
       const links = (Array.isArray(b.links) ? b.links : []).map(safeUrl).filter(Boolean).slice(0, 40);
@@ -429,34 +492,53 @@ ${head ? html`<thead>${rows.slice(0, head).map((row) => html`<tr>${row.map((c) =
         : '';
       return html`<p class="mt-2 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">Lipsește din copia noastră (${b.what || 'conținut'}): ${b.text || 'vezi Portalul Legislativ'}.${open}</p>`;
     }
+    if (b.glued)
+      return html`<p class="mt-3 text-sm leading-6 text-muted">În copia noastră, o notă a portalului e lipită de textul actului: începutul paragrafului de mai jos poate fi nota.</p>
+<p${anchors[i] ? html` id="${anchors[i]}"` : ''} class="mt-1 scroll-mt-24 text-[15px] leading-7 text-body">${linked[i] ?? richText(b.text ?? '')}</p>`;
     return anchors[i]
       ? html`<p id="${anchors[i]}" class="mt-2 scroll-mt-24 text-[15px] leading-7 text-body">${linked[i] ?? richText(b.text ?? '')}</p>`
       : html`<p class="mt-2 text-[15px] leading-7 text-body">${linked[i] ?? richText(b.text ?? '')}</p>`;
   });
 }
 
-const anchorsOf = (u, top) => (top && /^art-/.test(u.id) && !u.children?.length ? blockAnchors(u.id, u.blocks) : []);
+/** Ancorele din interiorul unei unități de vârf: alineatele și literele unui articol, articolele scrise într-o unitate. */
+function anchorsOf(u, top) {
+  if (!top || u.children?.length) return [];
+  const inner = innerArticles(u.id, u.blocks);
+  return /^art-/.test(u.id) ? blockAnchors(u.id, u.blocks).map((id, i) => id ?? inner[i]) : inner;
+}
 
-function renderUnit(u, link, depth = 0) {
+/** La locul unei anexe fără text în copia noastră: unde se citește. */
+function annexPointer(act, s) {
+  if (s.doc) return html`<p class="mt-2 text-[15px] leading-7 text-body">Textul anexei: <a href="${actPath(s.doc)}">${s.doc.cite}${s.doc.title ? ` ${shorten(s.doc.title, 120)}` : ''}</a></p>`;
+  const where = act.portal_id ? html`; <a class="underline underline-offset-2" href="${portalUrl(act.portal_id)}" rel="noopener">vezi actul pe Portalul Legislativ</a>` : '';
+  return html`<p class="mt-2 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">${s.link ? 'Textul anexei nu e în copia noastră' : 'În copia noastră, anexa are doar titlul'}${where}.</p>`;
+}
+
+function renderUnit(u, link, pointer = null, depth = 0) {
   if (!u || typeof u !== 'object') return '';
   const top = depth === 0;
   return html`<section id="${u.id}" class="${top ? 'scroll-mt-24 border-t border-line pt-5 mt-5 first:border-0 first:mt-0 first:pt-0' : 'mt-2 pl-4'}">
 ${top ? html`<h3 class="text-base font-semibold text-ink"><a data-ancora href="${unitHref(u.id)}" title="Legătura spre ${u.label || u.id}" class="group hover:underline">${richText(u.label || u.id)}<span aria-hidden="true" class="ml-2 font-normal text-muted group-hover:text-link print:hidden">#</span></a>${u.title ? html`<span class="mt-1 block font-normal text-body">${richText(u.title)}</span>` : ''}</h3>` : u.label ? html`<span class="font-semibold text-ink">${richText(u.label)}</span>` : ''}
-${renderBlocks(u.blocks, anchorsOf(u, top), link(u.blocks || []))}
-${(u.children || []).map((c) => renderUnit(c, link, depth + 1))}
+${renderBlocks(u.blocks, anchorsOf(u, top), link(u.blocks || []))}${pointer}
+${(u.children || []).map((c) => renderUnit(c, link, null, depth + 1))}
 ${(u.notes || []).map((n) => html`<p class="mt-2 text-xs leading-5 text-muted">${richText(n.text)}</p>`)}
 </section>`;
 }
 
 const HEADING_TAG = ['h2', 'h2', 'h3', 'h3', 'h4', 'h4'];
-function renderItems(items, link) {
+/**
+ * `oldAnnex`: prima anexă a unui text ale cărui anexe au numere; „#anexa”, adresa ei dinainte, duce tot la ea. `pointer(id)`:
+ * unde se citește o anexă fără text.
+ */
+function renderItems(items, link, { oldAnnex = null, pointer = () => null } = {}) {
   return items.map((it) => {
     if (it.k === 'h') {
       const tag = HEADING_TAG[Math.min(5, it.level - 1)];
       return raw(`<${tag} id="${it.id}" class="mt-8 scroll-mt-24 font-display text-xl font-normal text-ink">${richText(it.label)}${it.title ? ` <span class="block text-base text-body">${richText(it.title)}</span>` : ''}</${tag}>`);
     }
     if (it.k === 'note') return html`<p class="mt-2 text-xs leading-5 text-muted">${richText(it.text)}</p>`;
-    if (it.k === 'u') return renderUnit(it.u, link);
+    if (it.k === 'u') return html`${it.u?.id === oldAnnex ? raw('<span id="anexa" class="block scroll-mt-24"></span>') : ''}${renderUnit(it.u, link, it.u && pointer(it.u.id))}`;
     return '';
   });
 }
@@ -473,30 +555,50 @@ function idsOn(items) {
   return ids;
 }
 
+const CHEVRON = raw('<svg aria-hidden="true" class="chevron ml-1 inline h-4 w-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+const TOC_ROWS = 40;
+const TOC_ANNEXES = 6;
+
 /**
  * Cuprinsul: cu titluri și capitole, ele, fiecare cu articolele lui („art. 7–12”), și unitățile din afara articolelor
  * (preambul, anexe, formula); fără capitole, toate unitățile, iar peste 20 de articole, pe rând, scurt („Art. 12”).
- * `href(id)`: adresa unei unități, pe pagina ei.
+ * Să încapă pe telefon: peste TOC_ROWS rânduri, capitolele stau strânse sub titlul lor, iar anexele, de la TOC_ANNEXES în
+ * sus, sunt un singur rând de numere. `href(id)`: adresa unei unități, pe pagina ei.
  */
 export function toc(items, href = unitHref) {
   const entries = contents(items);
   const headings = entries.some((e) => e.level);
   const arts = items.filter(isArticle).length;
-  if (!headings && arts < 6) return '';
+  const annexes = items.filter(isAnnex).length;
+  const ruling = hasRuling(items);
+  if (!headings && arts < 6 && annexes < 3 && !ruling) return '';
   const link = (e, label) => html`<a class="${C.quiet}" href="${href(e.id)}">${richText(label)}</a>`;
   const compact = !headings && arts > 20;
+  const row = (e) => (e.level ? html`${link(e, e.label)}${e.title ? html` · ${richText(e.title)}` : ''}${e.range ? html` <span class="text-muted">(${richText(e.range)})</span>` : ''}` : link(e, compact && e.article ? e.label.replace(/^Articolul\s+/, 'Art. ') : e.label));
+  // Rândurile: un titlu mare cu capitolele lui, un șir de anexe sau o singură intrare.
+  const top = Math.min(...entries.filter((e) => e.level).map((e) => e.level));
+  const rows = [];
+  for (const e of entries) {
+    const last = rows.at(-1);
+    if (e.annex && annexes >= TOC_ANNEXES) last?.annexes ? last.annexes.push(e) : rows.push({ annexes: [e] });
+    else if (entries.length > TOC_ROWS && (e.level > top || (!e.level && !e.annex && e.id !== 'formula')) && last?.e?.level === top) last.under.push(e);
+    else rows.push({ e, under: [] });
+  }
+  const list = (es, cls) => html`<ol class="${cls}">${es.map((e) => html`<li class="${e.level > top + 1 ? 'pl-4' : ''}">${row(e)}</li>`)}</ol>`;
   return html`<details class="mt-4 rounded-xl bg-sunken p-4 text-sm print:hidden">
-<summary class="cursor-pointer font-semibold text-ink">Cuprins (${countWord(arts, 'articol', 'articole')})</summary>
-${compact
-    ? html`<ol class="mt-3 flex flex-wrap gap-x-3 gap-y-1">${entries.map((e) => html`<li>${link(e, e.article ? e.label.replace(/^Articolul\s+/, 'Art. ') : e.label)}</li>`)}</ol>`
-    : html`<ol class="mt-3 space-y-1">${entries.map((e) =>
-        e.level
-          ? html`<li class="${e.level > 2 ? 'pl-4' : ''} text-body">${link(e, e.label)}${e.title ? html` · ${richText(e.title)}` : ''}${e.range ? html` <span class="text-muted">(${richText(e.range)})</span>` : ''}</li>`
-          : html`<li>${link(e, e.label)}</li>`,
-      )}</ol>`}
+<summary class="cursor-pointer font-semibold text-ink">Cuprins${ruling && !arts && !annexes ? '' : ` (${[arts || !annexes ? countWord(arts, 'articol', 'articole') : '', annexes ? countWord(annexes, 'anexă', 'anexe') : ''].filter(Boolean).join(', ')})`}${CHEVRON}</summary>
+<ol class="mt-3 leading-6 text-body ${compact ? 'flex flex-wrap gap-x-3 gap-y-2' : 'space-y-2 sm:space-y-1'}">${rows.map((r) =>
+    r.annexes
+      ? html`<li class="${compact ? 'w-full' : ''}">Anexe:<ol class="mt-1 flex flex-wrap gap-x-1 gap-y-1">${r.annexes.map((e) => html`<li><a class="inline-flex min-w-9 justify-center rounded-md border border-line bg-surface px-2 py-1 text-link hover:bg-sunken" href="${href(e.id)}" title="${e.label}">${richText(e.id.replace(/^anexa-?/, '') || 'anexa')}</a></li>`)}</ol></li>`
+      : r.under.length
+        ? html`<li><details><summary class="cursor-pointer">${row(r.e)}${CHEVRON}</summary>${list(r.under, 'mt-2 space-y-2 border-l border-line-strong pl-4 sm:space-y-1')}</details></li>`
+        : html`<li class="${r.e.level > 2 ? 'pl-4' : ''}">${row(r.e)}</li>`,
+  )}</ol>
 </details>`;
 }
 
+/** Ce e pe o pagină a textului: „art. 1–3, anexele 1–29”. */
+const pageRange = (items) => [articleRange(items), annexRange(items)].filter(Boolean).join(', ');
 const pageBtn = (on, href, label) =>
   on ? html`<span aria-current="page" class="rounded-md bg-brand px-3 py-1 font-semibold text-on-brand">${label}</span>` : html`<a class="rounded-md border border-line px-3 py-1 hover:bg-sunken" href="${href}">${label}</a>`;
 
@@ -504,17 +606,27 @@ const pageBtn = (on, href, label) =>
 const CURRENT = (act) => ({ page: (n) => (n > 1 ? actPath(act, `/text?pagina=${n}`) : actPath(act)), ask: actPath(act, '/text') });
 const AT = (act, sub) => ({ page: (n) => actPath(act, n > 1 ? `${sub}?pagina=${n}` : sub), ask: actPath(act, sub) });
 
-/** Adresa articolului cerut într-un text („15”, „5 indice 1”, „anexa 2”, „art-15/alin-2”), sau null când textul nu îl are. */
+/**
+ * Adresa articolului cerut într-un text („15”, „5 indice 1”, „anexa 2”, „art-15/alin-2”) sau de pe o adresă veche: { href },
+ * altfel, când textul nu îl are, { id, elsewhere, oversized }: unde mai e scris un articol cu acest număr (articleElsewhere).
+ */
 function findUnit(g, hash, where, asked) {
-  const id = askedUnit(asked);
   const text = openText(g, hash);
+  const id = currentId(text.items, askedUnit(asked));
   const page = id && pageOfUnit(text, id);
-  if (!page) return { missing: id, oversized: oversizedUnits(text.items) };
+  const at = (unit, x) => `${where.page(text.pageOf.get(unit))}${unitHref(x)}`;
+  if (!page) {
+    const { list, own } = articleElsewhere(g.resolveItems(text.items), id);
+    if (own) return { href: at(own.unit, own.id) };
+    return { id, elsewhere: list.map((x) => ({ ...x, href: at(x.unit, x.id) })), oversized: oversizedUnits(text.items) };
+  }
   const ids = idsOn(g.resolveItems(text.pages[page - 1]));
-  let at = id;
-  while (!ids.has(at)) at = at.slice(0, at.lastIndexOf('/'));
-  return { href: `${where.page(page)}${unitHref(at)}` };
+  let on = id;
+  while (!ids.has(on)) on = on.slice(0, on.lastIndexOf('/'));
+  return { href: `${where.page(page)}${unitHref(on)}` };
 }
+/** O decizie a unei instanțe: nu are articole ale ei; o adresă veche spre unul duce la decizie. */
+export const isRuling = (g, act, hash) => /^decizie-(?:ccr|iccj)/.test(act.kind) || hasRuling(g.docShallow(hash).items);
 /** Pentru `?articol=`: în textul de azi, în cel publicat sau într-o formă. */
 export const findInCurrent = (g, act, cur, asked) => findUnit(g, cur.doc, CURRENT(act), asked);
 export const findInText = (g, act, hash, sub, asked) => findUnit(g, hash, AT(act, sub), asked);
@@ -541,7 +653,7 @@ function readingView(g, act, { hash, page = 1, where, date }) {
   const link = linker(g, act, { here, roman, date, actHref: (a, id) => `${actPath(a)}${id ? unitHref(id) : ''}` });
   const nav =
     text.pages.length > 1
-      ? html`<nav aria-label="Paginile textului" class="mt-6 flex flex-wrap gap-2 text-sm print:hidden">${text.pages.map((its, i) => pageBtn(i + 1 === page, where.page(i + 1), html`${i + 1}${articleRange(its) ? html`<span class="font-normal"> · ${richText(articleRange(its))}</span>` : ''}`))}</nav>`
+      ? html`<nav aria-label="Paginile textului" class="mt-6 flex flex-wrap gap-2 text-sm print:hidden">${text.pages.map((its, i) => pageBtn(i + 1 === page, where.page(i + 1), html`${i + 1}${pageRange(its) ? html`<span class="font-normal"> · ${richText(pageRange(its))}</span>` : ''}`))}</nav>`
       : '';
   const ask =
     text.articles >= 6
@@ -551,24 +663,38 @@ function readingView(g, act, { hash, page = 1, where, date }) {
   <button type="submit" class="h-11 rounded-lg bg-brand px-4 font-semibold text-on-brand hover:bg-brand-hover">Deschide</button>
 </form>`
       : '';
-  return html`${completenessNotes(text.doc)}${ask}${toc(text.items, here)}${nav}
-<div class="mt-6 [&_p]:max-w-[80ch] [&_p_a]:underline [&_p_a]:decoration-dotted [&_p_a]:decoration-faint [&_p_a]:underline-offset-[3px] [&_p_a:hover]:decoration-link">${renderItems(items, link)}</div>${nav}`;
+  const gaps = annexGaps(g, act, text.items, text.doc?.completeness);
+  const pointer = (id) => {
+    const s = gaps.stubs.find((x) => x.id === id);
+    return s ? annexPointer(act, s) : null;
+  };
+  // Ancora veche #anexa, doar când anexa are acum alt id.
+  const oldAnnex = currentId(text.items, 'anexa');
+  // Când nota portalului e mai lungă decât restul actului, ea e ce are de citit cititorul: cu litera textului, nu mic și gri.
+  const noteFirst = text.pages.length === 1 && noteShare(items) > 0.5 ? ' [&_[data-nota]]:text-[15px] [&_[data-nota]]:leading-7 [&_[data-nota]]:text-body' : '';
+  return html`${completenessNotes(g, act, text.doc, gaps)}${ask}${toc(text.items, here)}${nav}
+<div class="mt-6 break-words [&_p]:max-w-[80ch] [&_p_a]:underline [&_p_a]:decoration-dotted [&_p_a]:decoration-faint [&_p_a]:underline-offset-[3px] [&_p_a:hover]:decoration-link${noteFirst}">${renderItems(items, link, { oldAnnex: oldAnnex === 'anexa' ? null : oldAnnex, pointer })}</div>${nav}`;
 }
 
-function completenessNotes(doc) {
-  const c = doc?.completeness;
-  if (!c) return '';
-  const notes = [...(c.notes || [])];
-  if (c.annexes === 'missing') notes.unshift('Anexele lipsesc din copia noastră.');
-  if (c.annexes === 'partial') notes.unshift('Unele anexe lipsesc din copia noastră.');
-  if (c.tables === 'unreadable') notes.unshift('Unele tabele nu se pot citi în copia noastră.');
-  if (!notes.length) return '';
-  return html`<ul class="mt-3 space-y-1 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">${notes.map((n) => html`<li>${noteWithLinks(capFirst(n))}</li>`)}</ul>`;
+/**
+ * Ce nu e în text: anexele (anexe.mjs) și tabelele care nu se pot citi. Anexele care sunt acte în arhivă nu lipsesc, deci
+ * stau fără galben, cu legătura lor; cele pe care antetul le numește deja (`annexesOf`) nu se repetă aici.
+ */
+function completenessNotes(g, act, doc, gaps) {
+  const said = new Set(g.annexesOf(act.id).map((a) => a.id));
+  const { found, missing } = annexNotes({ ...gaps, stubs: gaps.stubs.filter((s) => !said.has(s.doc?.id)) }, act.portal_id ? portalUrl(act.portal_id) : null);
+  const c = completenessOf(doc?.completeness ?? {}, { found, missing });
+  const named = (n) => [...said].some((id) => n.includes(`(/${g.byId(id).slug})`));
+  const rest = c.notes.filter((n) => !found.includes(n) && !missing.includes(n) && !named(n));
+  const notes = [...missing, ...(c.tables === 'unreadable' ? ['Unele tabele nu se pot citi în copia noastră.'] : []), ...rest];
+  return html`${found.length ? html`<ul class="mt-3 space-y-1 text-[15px] leading-7 text-body">${found.map((n) => html`<li>${noteWithLinks(n)}</li>`)}</ul>` : ''}${notes.length ? html`<ul class="mt-3 space-y-1 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">${notes.map((n) => html`<li>${noteWithLinks(capFirst(n))}</li>`)}</ul>` : ''}`;
 }
 
-/** Notele de completitudine trimit la alte acte cu o cale relativă la /acte: „… Norma din 6 ianuarie 2016 (/act-174823)”. */
+/** Adresele din note devin legături: un act, „… Norma din 6 ianuarie 2016 (/act-174823)”, sau pagina lui de pe portal. */
 function noteWithLinks(n) {
-  return String(n).split(/\((\/[a-z0-9][a-z0-9^-]*)\)/).map((x, i) => (i % 2 ? html`(<a class="underline" href="${BASE}${x}">deschide</a>)` : x));
+  return String(n)
+    .split(/\((\/[a-z0-9][a-z0-9^-]*|https:\/\/legislatie\.just\.ro\/[\w/?=&]+)\)/)
+    .map((x, i) => (i % 2 ? html`(<a class="underline" href="${x[0] === '/' ? `${BASE}${x}` : x}"${x[0] === '/' ? '' : raw(' rel="noopener"')}>deschide</a>)` : x));
 }
 
 // ---------------------------------------------------------------- pagina actului
@@ -632,7 +758,43 @@ export function robotsFor(act) {
 /** Legea al cărei text e un cod are pagina canonică a codului: în Google e o singură pagină, cea cu textul. */
 const canonicalAct = (g, act) => g.codePair(act)?.code ?? act;
 
-function actHeader(g, act, { sub = null, st = g.confirmedStats(act.id), today = todayRo(), outcome = null } = {}) {
+/** Ce a mai rămas dintr-un act golit de abrogări, sub fraza de stare. */
+function articlesLeftSentence(g, act, today) {
+  const a = g.articlesLeft(act, today);
+  return a ? html`<p class="mt-1 text-base leading-7 text-ink">${richText(articlesLeftText(a))}</p>` : '';
+}
+
+const JOINT = { ordin: 'Ordin comun', decizie: 'Decizie comună', hotarare: 'Hotărâre comună', norma: 'Normă comună', regulament: 'Regulament comun', protocol: 'Protocol comun', circulara: 'Circulară comună' };
+/** „are și numerele 6.421 și 2.246”: la un rezultat al căutării găsit, poate, după unul dintre ele. */
+function otherNumbers({ numbers, year }) {
+  if (!numbers) return null;
+  const rest = numbers.slice(1).map((n) => (n.year === year || !n.year ? n.number : `${n.number}/${n.year}`));
+  return `are și ${rest.length === 1 ? 'nr.' : 'numerele'} ${shortList(rest)}`;
+}
+
+const JOINT_INLINE = 3;
+const JOINT_SHOWN = 6;
+const shortList = (nums) => (nums.length > JOINT_SHOWN + 1 ? `${nums.slice(0, JOINT_SHOWN).join(', ')} și încă ${nums.length - JOINT_SHOWN}` : listRo(nums));
+/**
+ * Un act semnat de mai multe instituții are câte un număr de la fiecare, dar o singură pagină, iar titlul are doar primul:
+ * „Ordin comun: nr. 21.813 (Ministerul Cercetării …), nr. 6.421 (…) și nr. 2.246 (…), din 2022”. La multe numere, cele cu
+ * instituția lor stau sub un rând care se deschide.
+ */
+function jointLine(g, act) {
+  const all = g.jointNumbers(act);
+  if (!all) return '';
+  const year = all.every((x) => x.year === all[0].year) ? all[0].year : null;
+  const num = (x) => (year || !x.year ? x.number : `${x.number}/${x.year}`);
+  const joint = new Set(all.map((x) => x.issuer)).size > 1;
+  const what = joint ? JOINT[act.kind] || 'Act comun' : 'Are mai multe numere';
+  const tail = year ? `, din ${year}` : '';
+  const pair = (x) => `nr. ${num(x)}${joint && x.issuer ? ` (${x.issuer})` : ''}`;
+  if (all.length <= JOINT_INLINE) return html`<p data-numere class="mt-3 text-[15px] leading-6 text-body">${what}: ${listRo(all.map(pair))}${tail}.</p>`;
+  return html`<details data-numere class="mt-3 text-[15px] leading-6 text-body"><summary class="cursor-pointer">${what}: nr. ${shortList(all.map(num))}${tail}${CHEVRON}</summary>
+  <ul class="mt-2 space-y-1">${all.map((x) => html`<li>${pair(x)}</li>`)}</ul></details>`;
+}
+
+function actHeader(g, act, { sub = null, st = g.confirmedStats(act.id), today = todayRo(), outcome = null, ruling = null } = {}) {
   const mo = moLine(act);
   const starts = forceDate(act);
   const contested = g.contested.acts.has(act.slug);
@@ -642,12 +804,12 @@ function actHeader(g, act, { sub = null, st = g.confirmedStats(act.id), today = 
     ${statusChip(g, act, today)}
     <span class="tabular-nums text-muted">${act.kind_label}${iss ? ` · ${iss}` : ''}</span>
   </div>
-  <h1 class="font-display mt-5 text-[clamp(1.8rem,4vw,2.8rem)] font-normal leading-[1.12] text-ink">${act.cite}${act.title ? html` <span class="block text-[0.62em] leading-snug text-body">${richText(act.title)}</span>` : ''}</h1>
+  <h1 class="font-display mt-5 text-[clamp(1.8rem,4vw,2.8rem)] font-normal leading-[1.12] text-ink">${act.cite}${act.title ? html` <span class="block text-[0.62em] leading-snug text-body">${richText(act.title)}</span>` : ''}</h1>${jointLine(g, act)}
   ${sub ? html`<p class="mt-3 text-base text-muted">${sub}</p>` : ''}
   ${contested
       ? html`<p class="mt-4 text-base leading-7 text-risk-amber-text">Un cititor a semnalat o problemă la acest act; verificăm.</p>`
-      : html`<p data-stare class="mt-4 text-base leading-7 text-ink">${statusSentence(g, act, st, today)}</p>`}
-  ${outcome ? html`<p class="mt-1 text-base leading-7 text-ink">Ce a hotărât Curtea: ${outcome}.</p>` : ''}
+      : html`<p data-stare class="mt-4 text-base leading-7 text-ink">${statusSentence(g, act, st, today)}</p>${articlesLeftSentence(g, act, today)}`}
+  ${outcome || ruling ? html`<p class="mt-1 text-base leading-7 text-ink">Ce a hotărât Curtea: ${outcome ? `${outcome}. ` : ''}${ruling ? html`<a class="${C.link}" href="${ruling}">${outcome ? 'Citește hotărârea' : 'citește hotărârea'}</a>.` : ''}</p>` : ''}
   <dl class="mt-5 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
     ${mo ? html`<div><dt class="sr-only">Publicare</dt><dd class="text-body">${mo}</dd></div>` : html`<div><dd class="text-muted">Nu știm în ce Monitor a apărut.</dd></div>`}
     ${starts && !upcoming(act, g.statusView(act), today) ? html`<div><dt class="sr-only">Intrare în vigoare</dt><dd class="text-body">${starts > today ? 'Intră' : agree(act, 'Intrat', 'Intrată')} în vigoare pe ${dateRo(starts)}${act.in_force_source === 'rule' ? ' (regula celor 3 zile de la publicare)' : ''}</dd></div>` : ''}
@@ -659,6 +821,7 @@ function actHeader(g, act, { sub = null, st = g.confirmedStats(act.id), today = 
 
 /** Unde e textul unui act-înveliș, și invers: legea care adoptă un cod → corpul codului; actul care aprobă anexe
  *  publicate separat → anexele; anexa → actul care o aprobă (contract §2.5, v1.7). */
+const ANNEXES_INLINE = 5;
 function wrapperLinks(g, act) {
   const row = (body) => html`<div class="sm:col-span-2"><dd class="text-body">${body}</dd></div>`;
   const out = [];
@@ -668,8 +831,15 @@ function wrapperLinks(g, act) {
   else if (body) out.push(row(html`Aprobă ${refLink(g, body.id)}; textul codului e pe pagina lui.`));
   if (act.kind === 'cod' && act.code_of) out.push(row(html`${pair ? 'Adoptat' : 'Aprobat'} prin ${refLink(g, act.code_of)}.`));
   if (act.annex_of) out.push(row(html`Anexă la ${refLink(g, act.annex_of)}, publicată ca act separat.`));
+  for (const r of g.incoming(act.id).filter((x) => x.effect === 'aproba' && g.isConfirmed(x))) {
+    const how = ratifying(g, r);
+    if (how) out.push(row(how.past ? html`${agreeAll(act, ...how.past)} prin ${refLink(g, r.from_id)}.` : html`România a aderat prin ${refLink(g, r.from_id)}.`));
+  }
   const annexes = g.annexesOf(act.id);
-  if (annexes.length) out.push(row(html`${annexes.length === 1 ? 'Anexa e publicată ca act separat' : 'Anexele sunt publicate ca acte separate'}: ${annexes.map((a, i) => html`${i ? '; ' : ''}${refLink(g, a.id)}`)}.`));
+  const links = (list) => list.map((a, i) => html`${i ? '; ' : ''}${refLink(g, a.id)}`);
+  if (annexes.length > ANNEXES_INLINE + 1)
+    out.push(row(html`<details><summary class="cursor-pointer">Are ${countWord(annexes.length, 'anexă', 'anexe')} publicate ca acte separate${CHEVRON}</summary><ul class="mt-2 space-y-1">${annexes.map((a) => html`<li>${refLink(g, a.id)}</li>`)}</ul></details>`));
+  else if (annexes.length) out.push(row(html`${annexes.length === 1 ? 'Anexa e publicată ca act separat' : 'Anexele sunt publicate ca acte separate'}: ${links(annexes)}.`));
   return out;
 }
 
@@ -735,11 +905,11 @@ function currentSection(g, act, cur, { page = 1, today }) {
     const after = g.changesAfter(act.id, cur.since);
     if (after.length)
       warn = amber(html`Acesta nu e textul de azi: de la ${cur.kind === 'republished' ? 'republicare' : 'publicare'} l-${after.length === 1 ? 'a schimbat un act' : `au schimbat ${countWord(after.length, 'act', 'acte')}`}: ${changesList(g, after)}. Nu avem o formă consolidată cu aceste modificări.${onPortal('Caut-o')}`);
-    if (cur.partial) warn = html`${warn}${amber(html`Portalul Legislativ are o formă consolidată din ${dateRo(cur.partial.valid_from)}, dar copia noastră nu are textul ei întreg: <a href="${portalUrl(cur.partial.form_id)}" rel="noopener">deschide-o acolo</a>.`)}`;
   }
+  if (cur.partial) warn = html`${warn}${amber(html`Portalul Legislativ are o formă consolidată ${cur.form ? 'mai nouă, ' : ''}din ${dateRo(cur.partial.valid_from)}, dar copia noastră nu are textul ei întreg: <a href="${portalUrl(cur.partial.form_id)}" rel="noopener">deschide-o acolo</a>${g.hasArticles(cur.partial) ? html` sau <a href="${actPath(act, `/forma/${cur.partial.valid_from}`)}">citește articolele ei care sunt la noi</a>` : ''}.`)}`;
   const links = [
     first && html`<a class="${C.quiet}" href="${actPath(act, '/publicat')}">Textul publicat inițial</a>`,
-    versions.some((v) => v.doc) && html`<a class="${C.quiet}" href="${actPath(act, `/forma/${versions.find((v) => v.doc).valid_from}`)}">Textul la altă dată</a>`,
+    versions.some((v) => v.doc) && html`<a class="${C.quiet}" href="${actPath(act, `/forma/${(cur.form ?? versions.find((v) => v.doc)).valid_from}`)}">Textul la altă dată</a>`,
   ].filter(Boolean);
   return wrap(title, html`
 <p class="mt-3 ${C.muted}">${label}${gone ? ` Actul nu mai e în vigoare; păstrăm textul pentru ${cur.kind === 'consolidated' ? 'cine are nevoie de el' : 'consultare'}.` : ''}</p>
@@ -750,15 +920,18 @@ ${links.length ? html`<p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px] 
 ${view}`);
 }
 
-/** Anexele pe care textul publicat le are, iar forma consolidată nu. */
+/** Anexele pe care textul publicat le are (cu textul lor, nu doar legătura portalului), iar forma consolidată nu. */
 function missingAnnexes(g, act, cur, first) {
-  const has = (hash) => (g.docShallow(hash).items || []).some((it) => /^anexa/.test(it.id || it.u?.id || ''));
-  if (cur.kind !== 'consolidated' || !first || has(cur.doc) || !has(first.doc)) return '';
+  const has = (hash) => {
+    const items = g.docShallow(hash).items.filter(isAnnex);
+    return items.length > 0 && items.length > annexGaps(g, act, items).stubs.length;
+  };
+  if (cur.kind !== 'consolidated' || !first || g.docShallow(cur.doc).items.some(isAnnex) || !has(first.doc)) return '';
   return html`<p class="mt-3 text-[15px] leading-7 text-body">Forma consolidată nu are anexele; le găsești, cum erau la publicare, în <a class="${C.quiet}" href="${actPath(act, '/publicat')}">textul publicat inițial</a>.</p>`;
 }
 
 /** Proiectele se pun sub articole doar când textul de pe pagină e cel de azi (altfel articolele pot avea alte numere). */
-const panelsOn = (g, act, cur) => cur?.kind === 'consolidated' || (!!cur && !g.changesAfter(act.id, cur.since).length);
+const panelsOn = (g, act, cur) => (cur?.kind === 'consolidated' && !cur.partial) || (!!cur && !g.changesAfter(act.id, cur.since).length);
 
 const jump = (href, label, attrs = '') => html`<a class="rounded-full border border-line px-3 py-1.5 text-body hover:bg-sunken" href="${href}"${raw(attrs)}>${label}</a>`;
 
@@ -777,11 +950,12 @@ export function actPage(tpl, g, act, { today = todayRo() } = {}) {
   const all = [inc.changes, inc.others, inc.unconfirmed, out.changes, out.unconfirmed];
   const decision = act.kind.startsWith('decizie');
   const outcome = act.kind === 'decizie-ccr' && cur ? courtOutcome(g.doc(cur.doc).items) : null;
+  const ruling = cur && hasRuling(g.docShallow(cur.doc).items) ? findInCurrent(g, act, cur, 'dispozitiv').href : null;
 
   const main = html`<div class="${C.container}">
 ${breadcrumb([['Acte', BASE], [act.cite, null]])}
 <article>
-${actHeader(g, act, { st, today, outcome })}
+${actHeader(g, act, { st, today, outcome, ruling })}
 <nav aria-label="Pe pagină" class="mt-4 flex flex-wrap gap-2 text-sm print:hidden">
   ${jump('#text', 'Textul')}
   ${inc.changes.length ? jump('#modificari', html`Modificări (${inc.changes.length})`) : ''}
@@ -792,7 +966,7 @@ ${currentSection(g, act, cur, { today })}
 ${decision && !inc.changes.length ? '' : html`<section aria-labelledby="modificari" class="mt-12">
   <h2 id="modificari" class="${C.h2} scroll-mt-24">Modificări</h2>
   <p class="mt-3 text-lg leading-8 text-ink">${sentence}</p>
-  ${st.verified ? html`<p class="${C.muted}">Numărăm doar legăturile confirmate din două surse; pot lipsi modificări.</p>` : ''}
+  ${st.verified ? html`<p class="${C.muted}">Numărăm doar legăturile confirmate din două surse sau citite direct în textul legii; pot lipsi modificări.</p>` : ''}
   ${inc.changes.length ? html`<ul class="mt-4">${top(inc.changes).map((x) => relationRow(g, x, 'in'))}</ul>` : ''}
 </section>`}
 <section id="in-parlament" data-articole-rezumat aria-labelledby="in-parlament-titlu" class="mt-10 scroll-mt-20 print:hidden" hidden></section>
@@ -809,7 +983,7 @@ ${footerNote(g, (act.flags || []).includes('suspect_consolidation') ? html`<p cl
 </article>
 </div>`;
 
-  const upToDate = cur?.kind === 'consolidated' && !newerEdition(g, act) && !['abrogat', 'respins', 'expirat'].includes(g.statusShown(act));
+  const upToDate = cur?.kind === 'consolidated' && !cur.partial && !newerEdition(g, act) && !['abrogat', 'respins', 'expirat'].includes(g.statusShown(act));
   return layout(tpl, {
     title: `${act.cite}${act.title ? ` ${shorten(act.title, 90)}` : ''}: ${upToDate ? 'textul actualizat' : 'textul'} și modificările | destrajă.ro`,
     description: `${upToDate ? `Textul consolidat din ${dateRo(cur.since)}. ` : ''}${st.verified && st.changes ? `${sentence} ` : ''}${act.cite}${act.title ? ` ${shorten(act.title, 160)}` : ''}. ${moLine(act) || ''}`.trim().slice(0, 300),
@@ -916,7 +1090,9 @@ function includedActs(g, form) {
 /** /<slug>/forma/<data> și /forma/v<id>: o formă consolidată a portalului; niciodată indexată. null: pagina nu există. */
 export function formPage(tpl, g, act, form, { asked = null, sub, page = 1, today = todayRo() }) {
   const versions = g.versions(act.id);
-  const isCurrent = g.currentText(act, today)?.form?.form_id === form.form_id;
+  const cur = g.currentText(act, today);
+  const isCurrent = cur?.form?.form_id === form.form_id;
+  const cut = !isCurrent && form.doc && !g.isWholeForm(act, form);
   const view = form.doc ? readingView(g, act, { hash: form.doc, page, where: AT(act, sub), date: form.valid_from }) : html`<p class="mt-3 text-muted">Textul acestei forme nu e preluat încă de pe Portalul Legislativ.</p>`;
   if (!view) return null;
   const main = html`<div class="${C.container}">
@@ -929,7 +1105,10 @@ ${isCurrent
       ? formNotes(g, act, form)
       : form.valid_from > today
         ? amber(html`Forma se aplică abia de la ${dateRo(form.valid_from)}. <a href="${actPath(act)}">Vezi textul de azi</a>.`)
-        : amber(html`E o formă mai veche. <a href="${actPath(act)}">Vezi textul de azi</a>.`)}
+        : cur?.partial && form.valid_from >= cur.partial.valid_from
+          ? ''
+          : amber(html`E o formă mai veche. <a href="${actPath(act)}">Vezi textul de azi</a>.`)}
+${cut ? amber(html`Copia noastră nu are textul întreg al acestei forme: <a href="${portalUrl(form.form_id)}" rel="noopener">deschide-o pe Portalul Legislativ</a>. Pe <a href="${actPath(act)}">pagina actului</a> e ${cur?.form ? `forma din ${dateRo(cur.since)}, ultima întreagă` : 'textul publicat'}.`) : ''}
 <form method="get" action="${actPath(act, '/forma')}" class="mt-5 flex flex-wrap items-end gap-3 text-sm print:hidden">
   <label class="flex flex-col gap-1"><span class="text-muted">Altă dată</span><input type="date" name="la" class="h-10 rounded-lg border border-line-strong bg-surface px-3 text-ink" value="${asked || form.valid_from || ''}"></label>
   <button class="h-10 rounded-lg border border-line-strong bg-surface px-4 font-semibold text-ink hover:bg-sunken" type="submit">Arată</button>
@@ -1069,7 +1248,7 @@ ${breadcrumb([['Acte', BASE], ['Căutare', null]])}
 <div class="mt-6 max-w-3xl">${searchFormSimple(q, all)}</div>
 ${q ? html`<section class="mt-8 max-w-3xl" aria-live="polite">
   ${r.error ? html`<p class="text-body">${r.error}</p>` : r.results.length ? html`<p class="${C.muted}">${r.citation ? 'Am recunoscut o citare. ' : ''}${countWord(r.results.length, 'rezultat', 'rezultate')}${r.more ? ' (primele)' : ''}.</p>
-  <ul class="mt-3">${r.results.map((x) => actListItem(g, g.bySlug(x.act_id), [x.mo?.date ? dateRo(x.mo.date) : null, x.match === 'exact' ? 'potrivire exactă' : null].filter(Boolean).join(' · ') || null))}</ul>` : html`<p class="text-body">Nu am găsit niciun act pentru „${q}”. Încearcă numărul și anul („OUG 34/2024”) sau câteva cuvinte din titlu.</p>`}
+  <ul class="mt-3">${r.results.map((x) => actListItem(g, g.bySlug(x.act_id), [otherNumbers(x), x.mo?.date ? dateRo(x.mo.date) : null, x.match === 'exact' ? 'potrivire exactă' : null].filter(Boolean).join(' · ') || null))}</ul>` : html`<p class="text-body">Nu am găsit niciun act pentru „${q}”. Încearcă numărul și anul („OUG 34/2024”) sau câteva cuvinte din titlu.</p>`}
 </section>` : ''}
 ${footerNote(g)}
 </div>`;
@@ -1083,9 +1262,28 @@ ${footerNote(g)}
   });
 }
 
-/** Unde poate fi un articol pe care nu îl găsim singur: lipit de convertor într-o unitate uriașă, sau nicăieri. */
-export function articleMissing(asked, near, back) {
-  const what = `„${shorten(asked, 40)}”`;
+/**
+ * Articolul cerut (sau de pe o adresă veche) nu e în text: ce spunem. `found`: ce a găsit findUnit. Poate fi scris în alt
+ * articol, citat din legea pe care actul o modifică; în ordonanța pe care legea o aprobă; sau lipit de altul de convertor.
+ */
+export function articleMissing(g, act, asked, found, back) {
+  const { id, elsewhere = [], oversized = [] } = found;
+  const label = id && /^(?:art|anexa)(?:-|$)/.test(id) ? labelFromId(id.split('/')[0]) : null;
+  const name = label ? label[0].toLowerCase() + label.slice(1) : `„${shorten(asked, 40)}”`;
+  const what = richText(name);
+  const have = plural(act) ? 'au' : 'are';
+  if (elsewhere.length) {
+    // `partea-6` (Titlul VI din Legea nr. 99/1999) e text al legii, cu articolele numerotate din nou: nu „din alt text”.
+    const parts = elsewhere.filter((x) => /^partea-\d+$/.test(x.unit));
+    const places = (parts.length ? parts : elsewhere).slice(0, 5).map((x, i) => html`${i ? ', ' : ''}<a href="${x.href}">${richText(x.label)}</a>`);
+    if (parts.length) return html`${act.cite} ${have} ${what} doar în ${places}, unde articolele se numerotează din nou de la 1.`;
+    return html`${act.cite} nu ${have} un ${richText(name.replace('articolul', 'articol'))} al ${agree(act, 'lui', 'ei')}. Un articol cu acest număr, din alt text, e scris în: ${places}.`;
+  }
+  const ord = g.statusView(act)?.follows;
+  const cur = ord?.text_policy === 'show' ? g.currentText(ord, todayRo()) : null;
+  const there = cur && findUnit(g, cur.doc, CURRENT(ord), asked).href;
+  if (there) return html`${act.cite} nu ${have} ${what}. Îl are ${shortCite(ord)}, pe care ${act.kind === 'lege' ? 'legea' : 'actul'} ${feminine(ord) ? 'o' : 'îl'} aprobă: <a href="${there}">deschide-l acolo</a>.`;
+  const near = oversized[0];
   return near
     ? html`Nu găsim separat ${what}. În copia noastră, unele articole sunt lipite unul de altul: caută-l în <a href="${back}${unitHref(near.id)}">${near.label}</a>.`
     : html`Textul de aici nu are ${what}. Poate are alt număr sau e într-o altă formă; vezi cuprinsul din <a href="${back}">pagina actului</a>.`;

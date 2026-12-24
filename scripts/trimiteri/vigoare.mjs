@@ -125,7 +125,7 @@ export function createDates(store, actIndex, { register = readRegister() } = {})
       for (const b of unit.blocks ?? []) {
         const t = String(b.text ?? '').trim();
         // Portalul ține uneori toate articolele într-o singură bucată („preambul”, „formula”).
-        const h = t.match(/^Articolul\s+([\d.]+(?:\^\d+)?|[IVXLC]+)$/);
+        const h = t.match(/^Articolul\s+([\d.]+(?:\^\d+[a-z]?)?|[IVXLC]+)$/);
         if (h) art = `art-${h[1].replace(/\./g, '').toLowerCase()}`;
         else if (t && !/^\(la\s+\d{2}-\d{2}-\d{4}/.test(t)) lines.push({ art, text: t });
       }

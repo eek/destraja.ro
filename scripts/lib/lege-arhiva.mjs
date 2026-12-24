@@ -53,7 +53,7 @@ const FOLDED = new RegExp(FOLD.source, 'u');
 const FOLD_ENDS = /^(?:\.\.\.\s+)+|(?:\s+\.\.\.)+$/g;
 const AMEND_NOTE = /^\(la \d{2}-\d{2}-\d{4}\b/;
 // „Articolul 7” sau „Art. 7. - …” pe rândul lui, în alt articol: articolul următor, lipit la convertire.
-const INNER_HEAD = /^(?:Articolul|ARTICOLUL|Art\.|ART\.)\s+(?:\d{1,3}(?:\.\d{3})+|\d+|([IVXLC]+)|unic)(?:\s*\^\s*\d+)?(?:\s*[a-z]\))?\s*(?:$|\.?\s*[-–—]\s|\.\s*$)/u;
+const INNER_HEAD = /^(?:Articolul|ARTICOLUL|Art\.|ART\.)\s+(?:\d{1,3}(?:\.\d{3})+|\d+|([IVXLC]+)|unic)(?:\s*\^\s*\d+[a-z]?)?(?:\s*[a-z]\))?\s*(?:$|\.?\s*[-–—]\s|\.\s*$)/u;
 // Un articol care schimbă alte legi le citează articolele, cu titlurile lor cu tot. Un „Articolul I^1” în „Articolul I” e însă
 // chiar următorul: legile citate au articolele cu cifre arabe.
 const AMENDS_OTHER = /\bse\s+(?:modific|complet|introduc|abrog|înlocui)|\b(?:va|vor)\s+avea\s+următo|următo\p{L}+\s+(?:cuprins|conținut)/iu;
@@ -104,8 +104,8 @@ export function articleOf(unit) {
       unsure ??= 'o parte din articol lipsește din copia noastră';
       continue;
     }
-    const table = b.t === 'table';
-    const text = table ? (b.rows ?? []).map((r) => r.join(' | ')).join('\n') : String(b.text ?? '').replace(FOLD, '\n').replace(ADOPTED, '\n');
+    const table = b.t === 'table' || b.t === 'pre'; // o schemă desenată din linii nu are alineate, ca un tabel
+    const text = b.t === 'pre' ? String(b.text ?? '') : table ? (b.rows ?? []).map((r) => r.join(' | ')).join('\n') : String(b.text ?? '').replace(FOLD, '\n').replace(ADOPTED, '\n');
     for (const raw of text.split('\n')) {
       const line = raw.replace(FOLD_ENDS, '').trim();
       if (!line || line === '...') continue;
@@ -132,7 +132,7 @@ export function articleOf(unit) {
 
 // ─── Articolele actului ─────────────────────────────────────────────────────────────────────────────────────────
 
-const LABEL_NUM = /^(?:articol(?:ul)?|art\.?)\s*((?:[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+)(?:\^[0-9]+)?|[IVXLCDM]+(?:\^[0-9]+)?|unic)(?![\p{L}\d])/iu;
+const LABEL_NUM = /^(?:articol(?:ul)?|art\.?)\s*((?:[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+)(?:\^[0-9]+[a-z]?)?|[IVXLCDM]+(?:\^[0-9]+)?|unic)(?![\p{L}\d])/iu;
 /** Numărul din eticheta articolului, ca în amendedArticles: „7^1”, „1270”, „iii”, „unic”. */
 export const labelNum = (label) => LABEL_NUM.exec(label ?? '')?.[1].toLowerCase().replace(/\./g, '') ?? null;
 const isRoman = (num) => /^[ivxlcdm]+(?:\^|$)/.test(num);
@@ -140,7 +140,9 @@ const isRoman = (num) => /^[ivxlcdm]+(?:\^|$)/.test(num);
 export const plainNum = (num) => (num === 'unic' ? '1' : isRoman(num) ? num.replace(/^[a-z]+/, (r) => String(romanToInt(r))) : num);
 function rankOf(num) {
   const [base, sup] = plainNum(num).split('^');
-  return Number(base) + Number(sup ?? 0) / 1000;
+  // „295^28a” stă între 295^28 și 295^29.
+  const [, n, letter] = /^(\d+)([a-z]?)$/.exec(sup ?? '0') ?? [, NaN, ''];
+  return Number(base) + (Number(n) + (letter ? (letter.charCodeAt(0) - 96) / 27 : 0)) / 1000;
 }
 
 /**
@@ -306,7 +308,7 @@ export const touches = (change, num) => change.nums === null || change.nums.some
 export function archiveAct(g, wanted, { day }) {
   const act = findAct(g, wanted);
   if (!act || act.text_policy !== 'show') return null;
-  const cur = g.currentText(act, day);
+  const cur = g.currentText(act, day, { articles: true });
   if (!cur) return null;
   const date = cur.since ?? cur.publication?.mo_date ?? act.mo_date;
   if (date > day) return null;

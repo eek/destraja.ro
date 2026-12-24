@@ -4,15 +4,16 @@
 
 import { parseCitation, ftsQuery } from './cite.mjs';
 import { numberNorm } from './norm.mjs';
-import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate, gazetteText, todayRo } from './format.mjs';
+import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate, gazetteText, todayRo, articlesLeftText, shortCite } from './format.mjs';
 import { actUrl, robotsFor, blockAnchors, tableRows } from './render.mjs';
-import { articleRange, itemLabel, labelFromId, oversizedUnits, withHeadings } from './textul.mjs';
+import { articleElsewhere, articleRange, currentId, innerArticles, itemLabel, labelFromId, oversizedUnits, withHeadings, UNIT_ID } from './textul.mjs';
+import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
+import { alsoRejected, plain, repealAside, repealEnd, repealSentence, repealedWith, withApprover } from './abrogari.mjs';
 
 const KIND_WEIGHT = { cod: 6, lege: 5, oug: 5, og: 4, hg: 4, 'decret-lege': 3, 'decizie-ccr': 3 };
 const KIND_RE = /^[a-z0-9-]{1,40}$/;
 const VERSIONS_MAX = 400;
 const RELATIONS_SCAN = 20000;
-const UNIT_RE = /^[a-z0-9^/-]{1,80}$/;
 
 export class ApiError extends Error {
   constructor(status, code, message) {
@@ -26,19 +27,40 @@ const mo = (a) => (a.mo_number == null && !a.mo_date && !a.mo_part ? null : { pa
 export const actRef = (a) => (a ? { act_id: a.slug, cite: a.cite, title: a.title, kind: a.kind, kind_label: a.kind_label, year: a.year, url: actUrl(a) } : null);
 
 function resultOf(g, a, match) {
+  const numbers = g.jointNumbers(a);
   return {
     act_id: a.slug, cite: a.cite, title: a.title, kind: a.kind, kind_label: a.kind_label, year: a.year, mo: mo(a), status: g.statusShown(a) || 'necunoscut',
     portal_ids: g.portalIds(a.id), match, minor: !!a.minor, url: actUrl(a),
+    // Un ordin comun găsit după numărul altei instituții decât cel din `cite`: toate numerele lui.
+    ...(numbers ? { numbers } : {}),
   };
 }
 
-function statusJson(g, act) {
-  const v = g.statusView(act);
-  if (!v) return { value: 'necunoscut', source: null, by: null, from: null, confirmed: false };
-  if (v.follows) return { value: 'urmeaza_ordonanta', source: act.status_source === 'decree' ? 'decree' : 'ordinance', by: actRef(v.follows), from: act.status_from, confirmed: true, ordinance_status: v.inner || 'necunoscut' };
+/** La un act încorporat: actul în care a intrat modificarea lui, sau null când nu știm care. `by` îl are și el, dar nu e cauza. */
+const into = (v) => (v?.value === 'incorporat' ? { incorporated_into: actRef(v.into) } : {});
+
+function statusJson(g, act, today = todayRo()) {
+  const v = g.statusView(act, today);
+  // v1.14: o abrogare publicată, dar fără efect, încă sau deloc. `repealed_from`: { by, from }, ziua care vine; `note`: ce spunem despre ea.
+  const end = !v || v.value === 'in_vigoare' ? repealEnd(g, act) : null;
+  const ahead = end && (end.day || !v)
+    ? { ...(end.day ? { repealed_from: { by: actRef(end.by), from: end.day } } : {}), note: repealSentence(act, end, { today, inForce: !!v, t: plain, link: shortCite }) }
+    : {};
+  if (!v) return { value: 'necunoscut', source: null, by: null, from: null, confirmed: false, ...ahead };
+  if (v.follows) return { value: 'urmeaza_ordonanta', source: act.status_source === 'decree' ? 'decree' : 'ordinance', by: actRef(v.follows), from: act.status_from, confirmed: true, ordinance_status: v.inner || 'necunoscut', ...into(g.statusView(v.follows)) };
   // La „în vigoare”, status_from și status_by sunt ale ultimei dovezi, nu ale intrării în vigoare (act.in_force_from).
   const evidence = v.value === 'in_vigoare';
-  return { value: v.value, source: act.status_source, by: act.status_by && !evidence ? actRef(g.byId(act.status_by)) : null, from: evidence ? null : act.status_from, confirmed: true };
+  const rejected = alsoRejected(g, act, { today, t: plain, link: shortCite });
+  // Regulamentul abrogat odată cu ordinul care l-a aprobat: `with`, ordinul (null când nu e la noi); `note`, propoziția de pe pagină.
+  const fell = v.value === 'abrogat' ? repealedWith(g, act) : null;
+  const withOrder = fell ? { with: actRef(fell.host), note: `${withApprover(act, fell, { t: plain, link: shortCite }).replace(/^./, (c) => c.toUpperCase())}.` } : {};
+  return { value: v.value, source: act.status_source, by: act.status_by && !evidence ? actRef(g.byId(act.status_by)) : null, from: evidence ? null : act.status_from, confirmed: true, ...into(v), ...ahead, ...withOrder, ...(rejected ? { note: rejected } : {}) };
+}
+
+/** Ce a mai rămas dintr-un act din care aproape toate articolele au fost abrogate, ca pe pagina lui; altfel null. */
+function articlesLeftJson(g, act, today) {
+  const a = g.articlesLeft(act, today);
+  return a ? { total: a.total, repealed: a.total - a.left.length, left: a.left, since: a.since, note: articlesLeftText(a) } : null;
 }
 
 /** Căutarea din §10.1. params: { q, tip, de_la, pana_la, toate, limit } (șiruri, din query). */
@@ -68,7 +90,7 @@ export function search(g, params) {
   } else if (citation) {
     citeOut = { kind: citation.kind, number: citation.number, year: citation.year };
     const nn = numberNorm(citation.number);
-    const kindsToTry = citation.kind ? [citation.kind, ...(citation.kind === 'og' ? ['oug'] : []), ...(citation.kind === 'hg' ? ['hotarare'] : [])] : ['lege', 'oug', 'og', 'hg', 'decret', 'decizie-ccr'];
+    const kindsToTry = citation.kind ? [citation.kind, ...(citation.kind === 'og' ? ['oug'] : []), ...(citation.kind === 'hg' ? ['hotarare'] : [])] : ['lege', 'oug', 'og', 'hg', 'decret', 'decizie-ccr', 'ordin'];
     for (const k of kindsToTry) {
       for (const r of g.q.cite.all(k, nn, citation.year, citation.year)) {
         if (seen.has(r.id)) continue;
@@ -196,9 +218,15 @@ export function subLabel(id) {
 
 /** Alineatul sau litera `id` tăiate din blocurile unei unități care nu le are ca unități separate (faza 1: text pe
  *  articole), după aceleași ancore ca pagina: „(2) …” începe alineatul 2, „a) …” litera a. Alineatul ține până la
- *  următorul alineat, litera până la următoarea ancoră. */
+ *  următorul alineat, litera până la următoarea ancoră, articolul unei anexe (`anexa-1/art-3`) până la următorul articol. */
 function sliceBlocks(node, nodeId, id) {
   const blocks = node.blocks || [];
+  if (/^anexa[^/]*\/art-[^/]+$/.test(id)) {
+    const at = innerArticles(nodeId, blocks);
+    const from = at.indexOf(id);
+    const next = at.findIndex((x, k) => k > from && x);
+    return from < 0 ? null : { id, label: subLabel(id), blocks: blocks.slice(from, next < 0 ? undefined : next) };
+  }
   const anchors = blockAnchors(nodeId, blocks);
   const i = anchors.indexOf(id);
   if (i < 0) return null;
@@ -233,7 +261,7 @@ function locate(u, id, topId = u.id) {
   return { u: node, id: nodeId, within: id };
 }
 
-/** Un bloc ca text simplu: tabelele pe rânduri cu „ | ”, ce lipsește din copie spus ca atare. */
+/** Un bloc ca text simplu: tabelele pe rânduri cu „ | ”, schemele desenate (`pre`) cu spațiile lor, ce lipsește din copie spus ca atare. */
 function blockText(b) {
   if (b.t === 'missing') return `[Lipsește din copia noastră (${b.what || 'conținut'})${b.text ? `: ${b.text}` : ''}${Array.isArray(b.links) && b.links.length ? `; pe Portalul Legislativ: ${b.links.slice(0, 5).join(' ')}` : ''}]`;
   if (b.t === 'table' && Array.isArray(b.rows)) return tableRows(b).map((r) => r.map((c) => c.text).join(' | ')).join('\n');
@@ -252,16 +280,16 @@ function flatten(u) {
 }
 
 /** §10.2: actul, fără sau cu unități de text. */
-export function actJson(g, act, params = {}) {
+export function actJson(g, act, params = {}, today = todayRo()) {
   const st = g.confirmedStats(act.id);
   const latest = act.latest_form_id ? g.version(act.latest_form_id) : null;
-  const cur = act.text_policy === 'link_only' ? null : g.currentText(act, todayRo());
+  const cur = act.text_policy === 'link_only' ? null : g.currentText(act, today);
   const pending = latest ? g.includes(latest.form_id).filter((i) => i.state !== 'confirmed').map((i) => ({ act_id: g.byId(i.amending_id)?.slug ?? null, cite: i.amending_cite, state: i.state })) : [];
   const nums = act.number_raw ?? null;
   const versions = g.versions(act.id);
   let text = null;
   if (params.unitati) {
-    const ids = String(params.unitati).split(',').map((s) => s.trim()).filter((s) => /^[a-z0-9^/-]{1,80}$/.test(s)).slice(0, 20);
+    const ids = String(params.unitati).split(',').map((s) => s.trim()).filter((s) => UNIT_ID.test(s)).slice(0, 20);
     if (params.la && !isIsoDate(params.la)) throw new ApiError(400, 'bad_request', 'Data (la) trebuie scrisă AAAA-LL-ZZ.');
     text = ids.length ? textOf(g, act, ids, params.la || null) : null;
   }
@@ -270,10 +298,14 @@ export function actJson(g, act, params = {}) {
     data_date: g.dataDate,
     act: {
       act_id: act.slug, cite: act.cite, title: act.title, kind: act.kind, kind_label: act.kind_label, issuers: act.issuers, number: nums, year: act.year,
+      // Actele semnate de mai multe instituții: câte un număr de la fiecare, primul e al lui `cite`; null la celelalte.
+      numbers: g.jointNumbers(act),
       act_date: act.act_date, mo: mo(act), in_force_from: act.in_force_from, in_force_source: act.in_force_source,
       // Doar starea pe care pagina o poate afirma (contract §3.4, v1.6); altfel „necunoscut”. O lege de aprobare dă
       // „urmeaza_ordonanta”, cu ordonanța în `by` și starea ei (după regulile ordonanței) în `ordinance_status`.
-      status: statusJson(g, act),
+      status: statusJson(g, act, today),
+      // Starea nu spune tot când din act a rămas un articol: câte au fost abrogate și care au rămas, în forma din `since`.
+      articles_left: articlesLeftJson(g, act, today),
       contested: g.contested.acts.has(act.slug),
       portal_ids: g.portalIds(act.id), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, url: actUrl(act), text_policy: act.text_policy,
       indexable: robotsFor(act).startsWith('index'), code_name: act.code_name, code_of: act.code_of ? actRef(g.byId(act.code_of)) : null, code_body: actRef(g.codeBodyOf(act.id)),
@@ -289,7 +321,7 @@ export function actJson(g, act, params = {}) {
       : null,
     latest_form: latest ? { form_id: latest.form_id, valid_from: latest.valid_from, integrated: latest.integrated, has_text: !!latest.doc, pending } : null,
     // Textul de pe pagina actului și al MCP-ului, cu modificările confirmate care pot lipsi din el.
-    current_text: cur ? { kind: cur.kind, form_id: cur.form?.form_id ?? null, since: cur.since, changes_after: changesJson(g, act, cur.since) } : null,
+    current_text: cur ? { kind: cur.kind, form_id: cur.form?.form_id ?? null, since: cur.since, changes_after: changesJson(g, act, cur.since), missed_form: missedForm(g, act, cur) } : null,
     publications: g.publications(act.id).filter((p) => p.kind !== 'original').map((p) => ({ portal_id: p.portal_id, kind: p.kind, era: p.era, mo: mo(p) })),
     relations: g.relationCounts(act.id),
     // Pentru MCP (ramura mcp-acte): formele consolidate (cele mai noi întâi) și textele publicate, pentru MCP (get_act, get_act_text).
@@ -332,6 +364,7 @@ export function relationsJson(g, act, params = {}) {
       cur = `${lastRow.published_on || ''}|${lastRow.id}`;
     }
   }
+  const aside = (r) => repealAside(g, r, { today: todayRo(), link: shortCite });
   const items = rows.slice(0, limit).map((r) => {
     const other = dir === 'in' ? g.byId(r.from_id) : r.to_id != null && !r.target_ambiguous ? g.byId(r.to_id) : null;
     const confidence = g.confidence(r);
@@ -344,6 +377,8 @@ export function relationsJson(g, act, params = {}) {
       target_ambiguous: !!r.target_ambiguous, units: r.units, units_raw: r.units_raw, act: actRef(other), cite: other?.cite ?? r.to_cite,
       published_on: r.published_on, effective_on: r.effective_on, via: r.via_id ? actRef(g.byId(r.via_id)) : null,
       evidence: g.evidence(r.id).map((e) => ({ source: e.source, label: e.label })),
+      // Abrogarea scrisă în act e confirmată, dar poate să nu aibă efect: aceeași propoziție ca în antetul actului abrogat.
+      ...(confidence === 'confirmed' && aside(r) ? { note: aside(r).note } : {}),
     };
   });
   const last = rows[limit - 1];
@@ -379,6 +414,11 @@ function consolidatedForm(v) {
   };
 }
 
+/** Forma consolidată de pe portal, mai nouă decât textul arătat, pe care copia noastră nu o are întreagă; altfel null. */
+// `text_url`: ce avem noi din ea, când are articole; altfel e doar numele actului.
+const missedForm = (g, act, cur) =>
+  cur?.partial ? { form_id: cur.partial.form_id, valid_from: cur.partial.valid_from, url: portalUrl(cur.partial.form_id), ...(g.hasArticles(cur.partial) ? { text_url: actUrl(act, `/forma/${cur.partial.valid_from}`) } : {}) } : null;
+
 /** Forma cerută: ultima (implicit: textul de azi, același ca pe pagina actului), publicata, r<era>, o dată, v<formId>. */
 function pickForm(g, act, forma, today) {
   if (forma === 'ultima') {
@@ -387,6 +427,7 @@ function pickForm(g, act, forma, today) {
     if (out) {
       const newer = g.versions(act.id).find((x) => x.doc && x.valid_from && x.valid_from > today);
       if (newer) out.newer = { form_id: newer.form_id, valid_from: newer.valid_from };
+      out.missed = missedForm(g, act, cur);
     }
     return out;
   }
@@ -450,7 +491,7 @@ export function textJson(g, act, params = {}, today = todayRo()) {
 }
 
 function actTextJson(g, act, params = {}, today = todayRo()) {
-  const base = { generation: g.generation, data_date: g.dataDate, act: actRef(act), status: statusJson(g, act), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, notice: FOOTER_NOTE };
+  const base = { generation: g.generation, data_date: g.dataDate, act: actRef(act), status: statusJson(g, act, today), articles_left: articlesLeftJson(g, act, today), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, notice: FOOTER_NOTE };
   if (act.text_policy === 'link_only') return { ...base, available: false, reason: 'link_only', message: 'Textul conține date personale și nu îl copiem; e pe Portalul Legislativ.' };
   const forma = String(params.forma || 'ultima');
   const max = Math.min(TEXT_MAX, Math.max(1000, Number(params.max) || TEXT_DEFAULT));
@@ -485,15 +526,19 @@ function actTextJson(g, act, params = {}, today = todayRo()) {
     toc.push({ id, label: itemLabel(it), chars: it.u ? JSON.stringify(it.u).length : it.n || 0 });
     if (!/^art-/.test(id)) headings.push(toc.at(-1));
   });
+  const gaps = annexGaps(g, act, items, doc.completeness);
   const out = {
     ...base,
     available: true,
     form: picked.form,
     label: picked.label,
     newer_form: picked.newer || null,
+    missed_form: picked.missed || null,
     changes_after_form: changesJson(g, act, picked.since),
     pending: picked.form.kind === 'consolidated' ? g.includes(picked.form.form_id).filter((i) => i.state !== 'confirmed').map((i) => ({ act_id: g.byId(i.amending_id)?.slug ?? null, cite: i.amending_cite, state: i.state })) : [],
-    completeness: doc.completeness || null,
+    completeness: completenessOf(doc.completeness, annexNotes(gaps, base.portal_url)),
+    // Anexele care în textul acesta sunt doar o legătură: actul din arhivă care le are textul, sau null.
+    ...(gaps.stubs.length ? { annexes_elsewhere: gaps.stubs.map((s) => ({ id: s.id, label: s.name, act: actRef(s.doc) })) } : {}),
     total_units: units.length,
   };
   if (params.cuprins === '1' || params.cuprins === 'true') {
@@ -505,7 +550,7 @@ function actTextJson(g, act, params = {}, today = todayRo()) {
   }
   const resolve = (x) => g.unit(x.it);
   if (params.unitati) {
-    const ids = [...new Set(String(params.unitati).split(',').map((s) => s.trim()).filter((s) => UNIT_RE.test(s)))].slice(0, 20);
+    const ids = [...new Set(String(params.unitati).split(',').map((s) => s.trim()).filter((s) => UNIT_ID.test(s)))].slice(0, 20);
     const got = [];
     let chars = 0;
     let truncated = false;
@@ -513,7 +558,8 @@ function actTextJson(g, act, params = {}, today = todayRo()) {
     // fără titlu e luat când un singur titlu îl are; altfel spunem în `ambiguous` între care să aleagă.
     const ambiguous = {};
     const answered = new Set();
-    const topOf = (id) => {
+    const topOf = (asked) => {
+      const id = currentId(items, asked); // „anexa” de dinainte, când anexele au acum numere
       const exact = units.find((x) => x.id === id || id.startsWith(`${x.id}/`));
       if (exact) return { top: exact, id };
       const [head, ...rest] = id.split('/');
@@ -523,8 +569,15 @@ function actTextJson(g, act, params = {}, today = todayRo()) {
       if (many.length > 1) ambiguous[id] = many.slice(0, 12).map((x) => `${x.id}${tail}`);
       return null;
     };
+    const elsewhere = {}; // articolele cerute pe care actul nu le are, dar care sunt scrise într-o unitate a lui
+    let loaded = null;
     for (const asked of ids) {
-      const hit = topOf(asked);
+      let hit = topOf(asked);
+      if (!hit && !ambiguous[asked]) {
+        const { list, own } = articleElsewhere((loaded ??= g.resolveItems(items)), asked);
+        if (own) hit = topOf(own.id);
+        else if (list.length) elsewhere[asked] = list.map(({ id, unit, label }) => ({ id, unit, label }));
+      }
       if (!hit) continue;
       const loc = locate(resolve(hit.top), hit.id, hit.top.id);
       const { top } = hit;
@@ -545,7 +598,7 @@ function actTextJson(g, act, params = {}, today = todayRo()) {
     const missing = ids.filter((id) => !truncated && !answered.has(id));
     // Un articol pe care nu îl găsim poate fi lipit într-o unitate uriașă: atunci nu putem spune că nu există.
     const glued = missing.length ? oversizedUnits(items) : [];
-    return { ...out, units: got, missing, ...(glued.length ? { oversized_units: glued } : {}), ...(Object.keys(ambiguous).length ? { ambiguous } : {}), truncated, next_unit: null };
+    return { ...out, units: got, missing, ...(glued.length ? { oversized_units: glued } : {}), ...(Object.keys(ambiguous).length ? { ambiguous } : {}), ...(Object.keys(elsewhere).length ? { elsewhere } : {}), truncated, next_unit: null };
   }
   let start = 0;
   if (params.de_la) {

@@ -272,7 +272,7 @@ export function parseConsolidatedArticles(rawHtml) {
     if (stack.length < artDepth) {
       const lbl = label.join('').replace(/\s+/g, ' ').trim();
       // Articolele de peste 999 apar ca „Articolul 1.270” (separator de mii); cele romane și ca „Articolul V^1”.
-      const numM = /^(?:articol(?:ul)?|art\.?)\s*((?:[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+)(?:\^[0-9]+)?|[IVXLCDM]+(?:\^[0-9]+)?|unic)(?![\p{L}\d])/iu.exec(lbl);
+      const numM = /^(?:articol(?:ul)?|art\.?)\s*((?:[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+)(?:\^[0-9]+[a-z]?)?|[IVXLCDM]+(?:\^[0-9]+)?|unic)(?![\p{L}\d])/iu.exec(lbl);
       const { content, notes } = splitArticleLines(buf.join(''));
       articles.push({
         // Fără număr citibil nu inventăm unul: „#5” nu se potrivește cu niciun articol cerut (înainte era poziția, „5”,

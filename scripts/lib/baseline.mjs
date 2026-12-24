@@ -66,8 +66,8 @@ let stages = null;
 
 // ─── Citirea proiectului ────────────────────────────────────────────────────────────────────────────────────────
 
-// Numărul unui articol, ca pe portal: „7^1”, „1270” (scris „1.270”).
-const NUM = String.raw`(\d{1,3}(?:\.\d{3})+|\d+)(?:\s*\^\s*(\d+))?`;
+// Numărul unui articol, ca pe portal: „7^1”, „1270” (scris „1.270”), „295^28a”.
+const NUM = String.raw`(\d{1,3}(?:\.\d{3})+|\d+)(?:\s*\^\s*(\d+(?:[a-z](?![\wăâîșțşţĂÂÎȘȚŞŢ)]))?))?`;
 // „art 183” fără punct (Pl-x 150/2026) e tot un articol, dacă urmează cifre.
 const ART_REF = new RegExp(String.raw`\b(?:articol(?:ul|ului|ele|elor)?|art\.?)\s*${NUM}`, 'gi');
 // „se aprobă … cu următoarele modificări” e legea de aprobare a unei ordonanțe: punctele ei modifică ordonanța.

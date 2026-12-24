@@ -260,7 +260,7 @@ test('urmele paginii portalului: „ ...” de la capătul paragrafelor, notele 
 });
 
 test('„Mergi la articolul”: cum scriu oamenii', () => {
-  const cases = { 15: 'art-15', 'art. 5^1': 'art-5^1', 'Art. 5¹': 'art-5^1', '5 indice 1': 'art-5^1', 'articolul 12 alin. (2)': 'art-12/alin-2', XXI: 'art-21', '1.357': 'art-1357', 'anexa nr. 2': 'anexa-2', Anexa: 'anexa', 'art-15/alin-2/lit-a': 'art-15/alin-2/lit-a', unic: 'art-unic', 'ce zice legea': null, '': null };
+  const cases = { 15: 'art-15', 'art. 5^1': 'art-5^1', 'Art. 5¹': 'art-5^1', '5 indice 1': 'art-5^1', 'articolul 12 alin. (2)': 'art-12/alin-2', 'art. 295^28a': 'art-295^28a', '295 indice 28b alin. (1)': 'art-295^28b/alin-1', XXI: 'art-21', '1.357': 'art-1357', 'anexa nr. 2': 'anexa-2', Anexa: 'anexa', 'art-15/alin-2/lit-a': 'art-15/alin-2/lit-a', unic: 'art-unic', 'ce zice legea': null, '': null };
   for (const [q, id] of Object.entries(cases)) assert.equal(askedUnit(q), id, q);
   const find = (id, q) => R.findInCurrent(g, g.byId(id), g.currentText(g.byId(id), TODAY), q);
   assert.equal(find(ID.forma, '15').href, '/acte/lege-911-1990#art-15');

@@ -10,6 +10,8 @@
 import { type CiteFile, type CiteForm, LETTER, idPart, supNorm } from './citari-text';
 
 const SUPC = String.raw`(?:\s*\^\s*\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)`;
+// Numărul unui articol poate avea și o literă după indice: „art. 295^28a” (Legea nr. 312/2015) nu e articolul 295^28.
+const ART_SUP = String.raw`${SUPC}(?:[a-z](?![\p{L}\d)]))?`;
 const LSEP = String.raw`\s*(?:,|și|şi|sau|ori|respectiv)\s*`;
 const RANGE = String.raw`\s*[-–]\s*`;
 
@@ -19,7 +21,7 @@ const ANEXA_KW = /(?<![\p{L}\d])anex(?:a|ei|ele|elor|ă)\s+(?:nr\.\s*)?/giu;
 const ROMAN = new RegExp(String.raw`([IVXL]+)(${SUPC})?(?![\p{L}\d])`, 'uy');
 const UNIC = /unic(?![\p{L}])/iuy;
 // „1.270” (Codul civil) e articolul 1270; „227/2015”, „5%”, „4,5” nu sunt articole.
-const ARABIC = new RegExp(String.raw`(\d{1,3}(?:\.\d{3})+|\d{1,4})(${SUPC})?(?![\d/%]|[.,]\d|\s*\/\s*\d)`, 'uy');
+const ARABIC = new RegExp(String.raw`(\d{1,3}(?:\.\d{3})+|\d{1,4})(${ART_SUP})?(?![\d/%]|[.,]\d|\s*\/\s*\d)`, 'uy');
 
 const ALIN_KW = /\s*,?\s*alin(?:eat(?:ului|ul|elor|ele)?)?\.?\s*/iuy;
 const LIT_KW = /\s*,?\s*lit(?:er(?:elor|ele|ei|a))?\.?\s*/iuy;
@@ -30,7 +32,7 @@ const LET = new RegExp(String.raw`(${LETTER}${SUPC}?)\)`, 'uy');
 const PT = new RegExp(String.raw`(\d{1,3}${SUPC}?)(?![\d/%]|[.,]\d)`, 'uy');
 const SEP = new RegExp(`(${LSEP}|${RANGE})`, 'uy');
 // Un număr gol după listă e alt articol („art. 47, 52 și 54”) doar dacă nu e o sumă, o durată sau un an.
-const NEXT_ART = new RegExp(String.raw`${LSEP}(?:art(?:icol(?:ul|ele)?)?\.?\s*)?(\d{1,4})(${SUPC})?(?=\s*(?:[,;.)]|și|sau|alin|lit|din|al\b|$))`, 'iuy');
+const NEXT_ART = new RegExp(String.raw`${LSEP}(?:art(?:icol(?:ul|ele)?)?\.?\s*)?(\d{1,4})(${ART_SUP})?(?=\s*(?:[,;.)]|și|sau|alin|lit|din|al\b|$))`, 'iuy');
 
 const sticky = (re: RegExp, s: string, at: number) => {
   re.lastIndex = at;

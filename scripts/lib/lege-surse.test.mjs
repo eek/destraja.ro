@@ -77,6 +77,10 @@ test('articolele nedespărțite sau amestecate cu ale altor acte nu se dau', () 
   const { articles } = doc(...nums.map((a) => unit(`Articolul ${a.num}`, p(`Textul ${a.num}.`))));
   assert.deepEqual(articles.filter((a) => a.unsure).map((a) => a.num), ['17']);
   assert.ok(!articles.some((a) => a.num === '291'));
+  // „295^28a” și „295^28b” stau între 295^28 și 295^29 și nu se confundă cu articolul 295.
+  const letters = ['295', '295^28', '295^28a', '295^28b', '295^29', '296'];
+  const { articles: own } = doc(...['294', ...letters].map((num) => unit(`Articolul ${num}`, p(`Textul ${num}.`))));
+  assert.deepEqual(own.filter((a) => !a.unsure).map((a) => a.num), ['294', ...letters]);
 });
 
 test('schimbările de după formă: din relații și din textul legilor noi', () => {

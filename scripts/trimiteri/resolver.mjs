@@ -635,7 +635,7 @@ export function extractReferences(text, actIndex, sourceAct, { numbering = 'arab
     const sent = sentenceBounds(text, r.start, r.end);
 
     // Ignorăm liniile care sunt pur și simplu un antet de articol („Articolul 14^20”)
-    if (/^(?:Articolul|ARTICOLUL|Art\.|ART\.)\s+(?:\d{1,4}(?:\^\d+)?|[IVXL]+(?:\^\d+)?|unic)\.?\s*$/u.test(sent.text)) {
+    if (/^(?:Articolul|ARTICOLUL|Art\.|ART\.)\s+(?:\d{1,4}(?:\^\d+[a-z]?)?|[IVXL]+(?:\^\d+)?|unic)\.?\s*$/u.test(sent.text)) {
       continue;
     }
 

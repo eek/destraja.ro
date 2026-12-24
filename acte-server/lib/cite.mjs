@@ -33,9 +33,9 @@ export function parseCitation(q) {
     if (!m) continue;
     const rest = t.slice(m[0].length).trim();
     const n = /^(\d{1,6}[a-z]?)(?: din(?: \d{1,2} [a-z]+)?)? (\d{4})$/.exec(rest) || /^(\d{1,6}[a-z]?) (\d{4})\b/.exec(rest);
-    if (n && !JOINT.test(rest)) return { kind, number: n[1], year: Number(n[2]) };
-    // Un ordin comun, cu toate numerele: „Ordinul nr. 21.813/6.421/2.246/2022”.
-    const joint = JOINT.exec(rest);
+    // Un ordin comun, cu toate numerele: „Ordinul nr. 21.813/6.421/2.246/2022”. Legile au unul singur: „Legea 82 1991 2008”.
+    const joint = kind === 'ordin' ? JOINT.exec(rest) : null;
+    if (n && !joint) return { kind, number: n[1], year: Number(n[2]) };
     if (joint) return { kind, number: joint[1], year: Number(joint[2]) };
     const only = /^(\d{1,6}[a-z]?)$/.exec(rest);
     if (only && kind !== 'lege') return { kind, number: only[1], year: null };

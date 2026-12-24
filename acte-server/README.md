@@ -28,6 +28,8 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
   - `status.repealed_from`: `{ by, from }`, la un act a cărui abrogare e publicată, dar are efect de la o zi de după `data_date`.
     `status.note`: propoziția despre o astfel de abrogare sau despre una care a căzut (ordonanța care abroga a fost respinsă ori
     declarată neconstituțională); relația de abrogare rămâne confirmată, deci fără notă ar părea abrogat (`lib/abrogari.mjs`).
+    La o ordonanță `abrogat` pe care altă lege a respins-o, nota spune și respingerea: „Parlamentul a și respins ordonanța, prin …”.
+  - `note` pe o relație (`/relatii`): la o abrogare totală și confirmată care nu are efect, încă sau deloc, de ce; altfel lipsește.
   - Deciziile instanțelor (Curtea Constituțională, Înalta Curte) sunt împărțite în `preambul` (motivarea), `dispozitiv` (ce a
     hotărât Curtea), `formula` (semnăturile) și `opinie-1`, `opinie-2` … (opiniile judecătorilor, cu numele lor în `label`).
     `/text?unitati=dispozitiv` dă doar hotărârea; `opinie-separata` și `opinie-concurenta` duc la prima opinie cu numele acesta.
@@ -36,8 +38,9 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
     Un articol care e numai acolo e în `missing`, iar `elsewhere` spune partea; nu trimitem singuri la ea.
   - Un bloc `pre` (organigramă sau formular desenat cu │ ─ ┼) vine în `text` rând cu rând, cu spațiile lui; pe pagină are litere de
     aceeași lățime și derulează în caseta lui.
-  - `missed_form` (în `current_text` și la `/text?forma=ultima`): `{ form_id, valid_from, url }`, forma consolidată mai nouă
-    decât textul arătat, pe care copia noastră nu o are întreagă; `null` când textul e cel mai nou.
+  - `missed_form` (în `current_text` și la `/text?forma=ultima`): `{ form_id, valid_from, url, text_url }`, forma consolidată
+    mai nouă decât textul arătat, pe care copia noastră nu o are întreagă; `null` când textul e cel mai nou. `url` e pe portal;
+    `text_url`, pagina formei la noi, apare doar când îi avem articolele.
   - `numbers` (la `/api/acte/<slug>` și la rezultatele căutării): `[{ number, year, issuer }]`, toate numerele unui act semnat
     de mai multe instituții, primul fiind cel din `cite`; `null` (la căutare, lipsă) la actele cu un singur număr. Căutarea
     găsește actul după oricare dintre ele.

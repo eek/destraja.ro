@@ -6,7 +6,7 @@
 
 import { countWord, listRo } from './format.mjs';
 import { norm } from './norm.mjs';
-import { isAnnex, itemLabel } from './textul.mjs';
+import { isAnnex, itemLabel, squeeze } from './textul.mjs';
 
 const STUB_BYTES = 1500; // o anexă mai mare de atât are text
 const MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
@@ -111,7 +111,7 @@ export function saysOwnAnnex(act, units) {
   const end = (units.at(-1)?.blocks || []).map((b) => String(b.text ?? `│${b.t}`)).join('\n');
   const signed = SIGNED.exec(end);
   if (/^art-|^preambul/.test(units.at(-1)?.id) && (/[│┐└]/.test(end) || (signed && end.length - signed.index > SIGNATURES_MAX))) return false;
-  return !blocks.some((t) => EXPLAINED.test(t) || GLUED.test(t));
+  return !blocks.map(squeeze).some((t) => EXPLAINED.test(t) || GLUED.test(t));
 }
 
 /**
@@ -166,7 +166,7 @@ export function annexNotes(gaps, portal = null) {
   const at = portal ? ` (${portal})` : '';
   const docs = gaps.stubs.filter((s) => s.doc);
   const found = docs.slice(0, NAMED).map((s) => `${s.name} ${nameOf([s]).many ? 'sunt publicate' : 'e publicată'} ca act separat: ${s.doc.cite} (/${s.doc.slug}).`);
-  if (docs.length > NAMED) found.push(`${docs.length - NAMED === 1 ? 'Încă o anexă e act separat; legătura e la locul ei' : `Încă ${docs.length - NAMED} anexe sunt acte separate; legătura e la locul fiecăreia`}, în text.`);
+  if (docs.length > NAMED) found.push(`${docs.length - NAMED === 1 ? 'Încă o anexă e act separat; legătura e la locul ei' : `Încă ${countWord(docs.length - NAMED, 'anexă', 'anexe')} sunt acte separate; legătura e la locul fiecăreia`}, în text.`);
   const missing = [];
   const links = gaps.stubs.filter((s) => s.link && !s.doc);
   const titles = gaps.stubs.filter((s) => !s.link && !s.doc);

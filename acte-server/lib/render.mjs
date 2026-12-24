@@ -2,11 +2,11 @@
 // șabloane escapate. Fără React și fără JavaScript în pagină, în afară de scriptul mic al antetului din șablon.
 
 import { html, raw, jsonForScript, richText, safeUrl } from './html.mjs';
-import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine, listRo } from './format.mjs';
+import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine, plural, listRo } from './format.mjs';
 import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome, hasRuling, romanArticles, addedNotes } from './textul.mjs';
 import { linker } from './legaturi.mjs';
 import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
-import { repealEnd, repealSentence } from './abrogari.mjs';
+import { alsoRejected, repealAside, repealEnd, repealSentence } from './abrogari.mjs';
 import { commaBelow } from './norm.mjs';
 import { isChange } from './data.mjs';
 
@@ -129,9 +129,10 @@ function statusSentence(g, act, st, today) {
   const v = g.statusView(act, today);
   if (upcoming(act, v, today)) return html`Încă nu e în vigoare: intră pe ${dateRo(forceDate(act))}.`;
   const portal = act.portal_id ? html` Verifică <a class="${C.quiet}" href="${portalUrl(act.portal_id)}" rel="noopener">pe Portalul Legislativ</a>.` : '';
-  // v1.15: abrogarea publicată, dar fără efect: încă (de la o zi care vine) sau deloc. Pe a doua o spunem doar când actul n-are stare.
+  // v1.14: abrogarea publicată, dar fără efect: încă (de la o zi care vine) sau deloc. Pe a doua o spunem doar când actul n-are stare.
   const end = !v || v.value === 'in_vigoare' ? repealEnd(g, act) : null;
-  const endSentence = () => repealSentence(act, end, { today, inForce: !!v, t: html, link: (a) => html`<a class="${C.quiet}" href="${actPath(a)}">${shortCite(a)}</a>` });
+  const actLink = (a) => html`<a class="${C.quiet}" href="${actPath(a)}">${shortCite(a)}</a>`;
+  const endSentence = () => repealSentence(act, end, { today, inForce: !!v, t: html, link: actLink });
   if (end?.day) return endSentence();
   if (!v) {
     if (act.kind === 'decizie-ccr') return html`General obligatorie de la publicarea în Monitorul Oficial.`;
@@ -160,7 +161,8 @@ function statusSentence(g, act, st, today) {
   }
   if (v.value === 'ratificat') return html`${ratificationPhrase(act.title)}`;
   if (v.value === 'expirat') return html`${agree(act, 'Expirat', 'Expirată')} la ${dateRo(act.status_from)} (${budgetKind(act)})`;
-  return raw(capFirst(String(statusPhrase(g, act, v.value))));
+  const rejected = alsoRejected(g, act, { today, t: html, link: actLink });
+  return html`${raw(capFirst(String(statusPhrase(g, act, v.value))))}${rejected ? html`. ${rejected}` : ''}`;
 }
 
 /** Ce fel de act de buget a expirat: legea bugetului pe un an sau o rectificare a lui (lege, OUG sau OG). */
@@ -321,8 +323,10 @@ function reportForm(g, act) {
  */
 function relationRow(g, { rows, date }, dir) {
   const effects = new Map();
+  // „OUG nr. 23/1999 abrogă în întregime acest act” ar contrazice antetul, când abrogarea a căzut, nu e sigură sau vine abia de la o zi.
+  const aside = dir === 'in' ? rows.map((r) => repealAside(g, r, { today: todayRo(), link: shortCite })).find(Boolean) : null;
   for (const r of rows) {
-    const verb = `${effectVerb(r.effect)}${r.effect === 'abroga' && !r.units_raw ? (r.scope === 'total' ? ' în întregime' : ' parțial') : ''}`;
+    const verb = `${effectVerb(r.effect)}${r.effect === 'abroga' && !r.units_raw ? (r.scope !== 'total' ? ' parțial' : aside?.whole === false ? '' : ' în întregime') : ''}`;
     if (!effects.has(verb)) effects.set(verb, []);
     effects.get(verb).push(r);
   }
@@ -331,13 +335,9 @@ function relationRow(g, { rows, date }, dir) {
   const whole = !parts.at(-1).units;
   const other = otherEnd(g, rows[0], dir);
   const via = [...new Set(rows.map((r) => r.via_id).filter(Boolean))];
-  // „OUG nr. 23/1999 abrogă în întregime acest act” ar contrazice antetul, când abrogarea a căzut sau vine abia de la o zi.
-  const repeal = dir === 'in' && rows.find((r) => r.effect === 'abroga' && r.scope === 'total');
-  const end = repeal ? repealEnd(g, g.byId(repeal.to_id)) : null;
-  const effect = !end || end.by.id !== repeal.from_id ? '' : end.day ? `, de la ${dateRo(end.day)}` : end.rejected || end.struck ? ' (abrogarea nu mai are efect)' : '';
   return html`<li class="flex flex-col gap-1 border-b border-line py-3 last:border-0 sm:flex-row sm:gap-4">
   ${dateCell(date)}
-  <span class="text-[15px] leading-7 text-body">${dir === 'in' ? html`${other} ${what}${whole ? ' acest act' : ''}${effect}` : html`${what}${whole ? ' ' : ' din '}${other}`}${via.map((id) => html` (prin ${refLink(g, id)})`)}${reportButton(g, rows, dir)}</span>
+  <span class="text-[15px] leading-7 text-body">${dir === 'in' ? html`${other} ${what}${whole ? ' acest act' : ''}${aside?.row ?? ''}` : html`${what}${whole ? ' ' : ' din '}${other}`}${via.map((id) => html` (prin ${refLink(g, id)})`)}${reportButton(g, rows, dir)}</span>
 </li>`;
 }
 
@@ -451,7 +451,7 @@ ${head ? html`<thead>${rows.slice(0, head).map((row) => html`<tr>${row.map((c) =
     if (b.t === 'pre')
       return html`<div role="group" aria-label="Schemă desenată din linii" tabindex="0" class="my-3 max-w-full overflow-x-auto rounded-lg border border-line bg-surface px-3 py-2 print:overflow-visible"><pre class="w-max whitespace-pre font-mono text-xs leading-tight text-body print:text-[8px]">
 ${String(b.text ?? '')}</pre></div>`;
-    if (b.t === 'note') return html`<p${anchors[i] ? raw(` id="${anchors[i]}"`) : ''} class="${b.amend ? 'mt-1 scroll-mt-24 text-xs leading-5 text-muted' : 'mt-2 scroll-mt-24 rounded-lg bg-sunken px-3 py-2 text-sm leading-6 text-muted'}">${linked[i] ?? richText(b.text)}</p>`;
+    if (b.t === 'note') return html`<p${anchors[i] ? html` id="${anchors[i]}"` : ''} class="${b.amend ? 'mt-1 scroll-mt-24 text-xs leading-5 text-muted' : 'mt-2 scroll-mt-24 rounded-lg bg-sunken px-3 py-2 text-sm leading-6 text-muted'}">${linked[i] ?? richText(b.text)}</p>`;
     if (b.t === 'missing') {
       // v1.8: imaginile din actele portalului vin cu adresele lor (`links`), ca cititorul să le deschidă acolo.
       const links = (Array.isArray(b.links) ? b.links : []).map(safeUrl).filter(Boolean).slice(0, 40);
@@ -632,8 +632,10 @@ function readingView(g, act, { hash, page = 1, where, date }) {
     const s = gaps.stubs.find((x) => x.id === id);
     return s ? annexPointer(act, s) : null;
   };
+  // Ancora veche #anexa, doar când anexa are acum alt id.
+  const oldAnnex = currentId(text.items, 'anexa');
   return html`${completenessNotes(g, act, text.doc, gaps)}${ask}${toc(text.items, here)}${nav}
-<div class="mt-6 break-words [&_p]:max-w-[80ch] [&_p_a]:underline [&_p_a]:decoration-dotted [&_p_a]:decoration-faint [&_p_a]:underline-offset-[3px] [&_p_a:hover]:decoration-link">${renderItems(items, link, { oldAnnex: currentId(text.items, 'anexa'), pointer })}</div>${nav}`;
+<div class="mt-6 break-words [&_p]:max-w-[80ch] [&_p_a]:underline [&_p_a]:decoration-dotted [&_p_a]:decoration-faint [&_p_a]:underline-offset-[3px] [&_p_a:hover]:decoration-link">${renderItems(items, link, { oldAnnex: oldAnnex === 'anexa' ? null : oldAnnex, pointer })}</div>${nav}`;
 }
 
 /**
@@ -781,6 +783,7 @@ function actHeader(g, act, { sub = null, st = g.confirmedStats(act.id), today = 
 
 /** Unde e textul unui act-înveliș, și invers: legea care adoptă un cod → corpul codului; actul care aprobă anexe
  *  publicate separat → anexele; anexa → actul care o aprobă (contract §2.5, v1.7). */
+const ANNEXES_INLINE = 5;
 function wrapperLinks(g, act) {
   const row = (body) => html`<div class="sm:col-span-2"><dd class="text-body">${body}</dd></div>`;
   const out = [];
@@ -791,7 +794,10 @@ function wrapperLinks(g, act) {
   if (act.kind === 'cod' && act.code_of) out.push(row(html`${pair ? 'Adoptat' : 'Aprobat'} prin ${refLink(g, act.code_of)}.`));
   if (act.annex_of) out.push(row(html`Anexă la ${refLink(g, act.annex_of)}, publicată ca act separat.`));
   const annexes = g.annexesOf(act.id);
-  if (annexes.length) out.push(row(html`${annexes.length === 1 ? 'Anexa e publicată ca act separat' : 'Anexele sunt publicate ca acte separate'}: ${annexes.map((a, i) => html`${i ? '; ' : ''}${refLink(g, a.id)}`)}.`));
+  const links = (list) => list.map((a, i) => html`${i ? '; ' : ''}${refLink(g, a.id)}`);
+  if (annexes.length > ANNEXES_INLINE + 1)
+    out.push(row(html`<details><summary class="cursor-pointer">Are ${countWord(annexes.length, 'anexă', 'anexe')} publicate ca acte separate${CHEVRON}</summary><ul class="mt-2 space-y-1">${annexes.map((a) => html`<li>${refLink(g, a.id)}</li>`)}</ul></details>`));
+  else if (annexes.length) out.push(row(html`${annexes.length === 1 ? 'Anexa e publicată ca act separat' : 'Anexele sunt publicate ca acte separate'}: ${links(annexes)}.`));
   return out;
 }
 
@@ -858,7 +864,7 @@ function currentSection(g, act, cur, { page = 1, today }) {
     if (after.length)
       warn = amber(html`Acesta nu e textul de azi: de la ${cur.kind === 'republished' ? 'republicare' : 'publicare'} l-${after.length === 1 ? 'a schimbat un act' : `au schimbat ${countWord(after.length, 'act', 'acte')}`}: ${changesList(g, after)}. Nu avem o formă consolidată cu aceste modificări.${onPortal('Caut-o')}`);
   }
-  if (cur.partial) warn = html`${warn}${amber(html`Portalul Legislativ are o formă consolidată ${cur.form ? 'mai nouă, ' : ''}din ${dateRo(cur.partial.valid_from)}, dar copia noastră nu are textul ei întreg: <a href="${portalUrl(cur.partial.form_id)}" rel="noopener">deschide-o acolo</a>.`)}`;
+  if (cur.partial) warn = html`${warn}${amber(html`Portalul Legislativ are o formă consolidată ${cur.form ? 'mai nouă, ' : ''}din ${dateRo(cur.partial.valid_from)}, dar copia noastră nu are textul ei întreg: <a href="${portalUrl(cur.partial.form_id)}" rel="noopener">deschide-o acolo</a>${g.hasArticles(cur.partial) ? html` sau <a href="${actPath(act, `/forma/${cur.partial.valid_from}`)}">citește articolele ei care sunt la noi</a>` : ''}.`)}`;
   const links = [
     first && html`<a class="${C.quiet}" href="${actPath(act, '/publicat')}">Textul publicat inițial</a>`,
     versions.some((v) => v.doc) && html`<a class="${C.quiet}" href="${actPath(act, `/forma/${(cur.form ?? versions.find((v) => v.doc)).valid_from}`)}">Textul la altă dată</a>`,
@@ -1223,17 +1229,18 @@ export function articleMissing(g, act, asked, found, back) {
   const label = id && /^(?:art|anexa)(?:-|$)/.test(id) ? labelFromId(id.split('/')[0]) : null;
   const name = label ? label[0].toLowerCase() + label.slice(1) : `„${shorten(asked, 40)}”`;
   const what = richText(name);
+  const have = plural(act) ? 'au' : 'are';
   if (elsewhere.length) {
     // `partea-6` (Titlul VI din Legea nr. 99/1999) e text al legii, cu articolele numerotate din nou: nu „din alt text”.
-    const parts = elsewhere.filter((x) => /^partea-/.test(x.unit));
+    const parts = elsewhere.filter((x) => /^partea-\d+$/.test(x.unit));
     const places = (parts.length ? parts : elsewhere).slice(0, 5).map((x, i) => html`${i ? ', ' : ''}<a href="${x.href}">${richText(x.label)}</a>`);
-    if (parts.length) return html`${act.cite} are ${what} doar în ${places}, unde articolele se numerotează din nou de la 1.`;
-    return html`${act.cite} nu are un ${richText(name.replace('articolul', 'articol'))} al ${agree(act, 'lui', 'ei')}. Un articol cu acest număr, din alt text, e scris în: ${places}.`;
+    if (parts.length) return html`${act.cite} ${have} ${what} doar în ${places}, unde articolele se numerotează din nou de la 1.`;
+    return html`${act.cite} nu ${have} un ${richText(name.replace('articolul', 'articol'))} al ${agree(act, 'lui', 'ei')}. Un articol cu acest număr, din alt text, e scris în: ${places}.`;
   }
   const ord = g.statusView(act)?.follows;
   const cur = ord?.text_policy === 'show' ? g.currentText(ord, todayRo()) : null;
   const there = cur && findUnit(g, cur.doc, CURRENT(ord), asked).href;
-  if (there) return html`${act.cite} nu are ${what}. Îl are ${shortCite(ord)}, pe care ${act.kind === 'lege' ? 'legea' : 'actul'} ${feminine(ord) ? 'o' : 'îl'} aprobă: <a href="${there}">deschide-l acolo</a>.`;
+  if (there) return html`${act.cite} nu ${have} ${what}. Îl are ${shortCite(ord)}, pe care ${act.kind === 'lege' ? 'legea' : 'actul'} ${feminine(ord) ? 'o' : 'îl'} aprobă: <a href="${there}">deschide-l acolo</a>.`;
   const near = oversized[0];
   return near
     ? html`Nu găsim separat ${what}. În copia noastră, unele articole sunt lipite unul de altul: caută-l în <a href="${back}${unitHref(near.id)}">${near.label}</a>.`

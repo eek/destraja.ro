@@ -27,7 +27,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -131,6 +131,12 @@ function world(ctx) {
   text(ID.aproba, 0, [{ k: 'u', u: { id: 'art-unic', kind: 'articol', label: 'Articol unic', blocks: p('Se aprobă Ordonanța de urgență.') } }]);
   text(ID.ord, 0, Array.from({ length: 4 }, (_, i) => art(i + 1, 'Regulă din ordonanță.')));
 
+  // Abrogate de un act fără Monitor: ziua nu se știe (status_from null).
+  const undated = { status: 'abrogat', status_source: 'scriptogre', status_by: ID.modif, status_from: null };
+  act(ID.faraZi, 926, 1992, 'privind un comitet (act de test)', '1992-05-05', undated);
+  act(ID.codVechi, 927, 1973, null, '1973-05-05', { slug: 'cod-vechi-1973', kind: 'cod', kind_label: 'Codul', cite: 'Codul vechi (1973)', code_name: 'Codul vechi', is_code: 1, ...undated });
+  for (const id of [ID.faraZi, ID.codVechi]) addRel(ctx, ID.modif, id, 'abroga', 'total', null);
+
   // Codul civil: 942.000 de caractere lipite în art. 999.
   act(ID.uriasa, 923, 2009, 'cu articole lipite (act de test)', '2009-07-24');
   text(ID.uriasa, 0, [art(1, 'Primul.'), art(999, 'x'.repeat(70_000))]);
@@ -212,6 +218,21 @@ test('fraza de stare: fiecare act are una, iar ce nu știm spunem ca atare', () 
   assert.ok(!page(ID.viitor).includes('Intrată în vigoare'));
   assert.equal(status(ID.republicat), 'Nu am găsit o abrogare, dar nici o confirmare că e în vigoare. Verifică pe Portalul Legislativ.');
   assert.ok(!/6201/.test(R.actPage(R.FALLBACK_TEMPLATE, g, { ...g.byId(ID.viitor), in_force_from: '6201-06-01' }, { today: TODAY })), 'o dată imposibilă nu se arată');
+});
+
+test('abrogat într-o zi necunoscută: nicio dată goală sau greșită pe pagină, în imagine, în căutare, în API sau în MCP', async () => {
+  assert.equal(status(ID.faraZi), 'Abrogată prin Legea nr. 921/2026; nu știm din ce zi');
+  assert.match(page(ID.faraZi), /schema\.org\/NotInForce/);
+  assert.deepEqual(actFacts(g, g.byId(ID.faraZi)), ['Abrogată']);
+  assert.match(plain(String(R.codeRow(g, g.byId(ID.codVechi)).html)), /Codul vechi \(1973\)abrogat(?! în)/);
+  const found = search(g, { q: 'Legea nr. 926/1992' });
+  assert.equal(found.results[0].status, 'abrogat');
+  assert.match(plain(String(R.searchPage(R.FALLBACK_TEMPLATE, g, 'Legea nr. 926/1992', found, false))), /Legea nr\. 926\/1992 abrogată privind un comitet/);
+  const { act } = actJson(g, g.byId(ID.faraZi));
+  assert.deepEqual([act.status.value, act.status.from, act.status.by.act_id], ['abrogat', null, 'lege-921-2026']);
+  const mcp = (await tool('get_act', { id: 'lege-926-1992' })).act.status;
+  assert.deepEqual([mcp.value, mcp.from, mcp.from_note], ['abrogat', null, 'Nu știm din ce zi.']);
+  for (const h of [page(ID.faraZi), page(ID.codVechi), String(R.changesPage(R.FALLBACK_TEMPLATE, g, g.byId(ID.faraZi), 1))]) assert.ok(!/ (?:de la|din|în)\s*(?:prin|[.;,<])|null|undefined|NaN/.test(plain(h)), plain(h).match(/.{30}(?: (?:de la|din|în)\s*(?:prin|[.;,<])|null|undefined|NaN).{20}/)?.[0]);
 });
 
 test('ordonanța respinsă de o lege (contract v1.10) trece verificarea; altă sursă sau alt fel de act, nu', () => {

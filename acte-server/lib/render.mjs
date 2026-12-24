@@ -165,13 +165,18 @@ function budgetKind(act) {
   return act.kind === 'lege' ? 'lege a bugetului pe un an' : 'act al bugetului pe un an';
 }
 
-/** Starea unui act spusă în urma altuia, cu literă mică: „abrogată de la 1 ianuarie 2025 prin Legea nr. 5/2024”. */
+/**
+ * Starea unui act spusă în urma altuia, cu literă mică: „abrogată de la 1 ianuarie 2025 prin Legea nr. 5/2024” sau, când
+ * datele nu au ziua (status_from null), „abrogată prin Legea nr. 5/2024; nu știm din ce zi”.
+ */
 function statusPhrase(g, a, value) {
   const st = STATUS[value];
   const word = agree(a, st.label, st.labelF || st.label).toLowerCase();
   // status_from e, la „în vigoare”, data ultimei dovezi, iar la o ordonanță respinsă, data legii care a respins-o.
   if (value === 'in_vigoare') return html`${word}`;
-  return html`${word}${a.status_from && value !== 'respins' ? ` de la ${dateRo(a.status_from)}` : ''}${a.status_by ? html` prin ${refLink(g, a.status_by)}` : ''}`;
+  const by = a.status_by ? html` prin ${refLink(g, a.status_by)}` : '';
+  if (value === 'respins') return html`${word}${by}`;
+  return a.status_from ? html`${word} de la ${dateRo(a.status_from)}${by}` : html`${word}${by}; nu știm din ce zi`;
 }
 
 /** „Modificată de 14 ori în 3 ani, 9 dintre modificări (64%) prin ordonanțe de urgență. Ultima: …” (doar confirmate). */

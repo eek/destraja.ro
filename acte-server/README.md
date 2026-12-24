@@ -22,6 +22,7 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
     articole (sau 5% din ele) ori niciunul: câte articole are forma consolidată din `since`, câte sunt abrogate, care au
     rămas și aceeași propoziție ca pe pagină (`Generation.articlesLeft()`; Legea nr. 213/1998: doar art. 6). `null` și când
     actul e abrogat, respins sau expirat, ori când forma nu are toate articolele legii.
+  - `status.from`: `null` la un act abrogat înseamnă că nu știm ziua (`status.by` rămâne); pagina spune asta.
   - `elsewhere` (doar la `/text?unitati=`): articolele cerute pe care actul nu le are, dar care sunt scrise în alt loc al lui
     (citate din legea pe care o modifică), cu unitatea în care sunt.
 - Adrese vechi: `#anexa` duce la prima anexă și când anexele au numere (ancoră goală pe pagină, `currentId()`); un articol

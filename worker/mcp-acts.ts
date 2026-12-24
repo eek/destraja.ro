@@ -551,7 +551,7 @@ async function getAct(ctx: McpContext, args: Json) {
   const outgoing = grouped(out.items.map((r) => relationView(r, 'out')), 'target');
   const st = b.stats;
   const status = a.status.confirmed
-    ? { value: a.status.value, confirmed: true, by: ref(a.status.by), from: a.status.from }
+    ? { value: a.status.value, confirmed: true, by: ref(a.status.by), from: a.status.from, ...(!a.status.from && ['abrogat', 'suspendat'].includes(a.status.value) ? { from_note: 'Nu știm din ce zi.' } : {}) }
     : { value: 'necunoscut', confirmed: false, note: STATUS_NOTE };
   const pubs = b.publications ?? [];
   const republications = pubs.filter((p) => p.kind === 'republicare').map((p) => ({ era: p.era, published_in: moText(p.mo), date: p.mo?.date ?? null, portal_id: p.portal_id }));

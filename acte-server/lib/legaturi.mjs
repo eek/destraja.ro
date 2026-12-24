@@ -193,7 +193,22 @@ function hostNamed(text, r, act, own) {
 const OWN_TEXT = /^[^;:.]{0,60}?(?<!\p{L})prezent\p{L}*\s+(?:regulament|statut|norm|metodolog|instruc|anex|conven|acord|protocol|tratat|memorandum|titl|capitol|sec[țţt]iun|contract|procedur|ghid)/iu;
 // „art. 3 lit. c) în prezenta ordonanță”, „art. 20 sau 27, după caz, din lege”: articolul actului, oriunde e scris.
 const OF_ACT = /^[^;:.]{0,40}?\s(?:din|[îi]n|la|a|ale?)\s+(?:(?:prezent\p{L}*|aceast[ăa]|acest(?:ei|ui))\s+)?(?:leg(?:e|ea|ii)|ordonan[țţ]\p{L}*|hot[ăa]r[âî]r\p{L}*|ordin(?:ul|ului)?|act(?:ul|ului)?\s+normativ)(?!\p{L}|\s+nr)/iu;
-const FORMER = /(?<!\p{L})fost(?:ul|a|ele|ului|ei|elor)\s+(?:(?:art|alin|lit|pct|nr)\.\s*|articol\p{L}*\s+|[\d^]+\s*|\([\d^]+\)\s*|[a-z]\)\s*|,\s*|(?:și|sau)\s+|[-–]\s*)*$/iu;
+// Într-un regulament anexat, „art. 7, paragraful 4 din Protocolul de la Kyoto” (Legea nr. 587/2004) nu e articolul 7 al anexei.
+const OF_OTHER = /^[^;:.]{0,45}?\s(?:din|al|ale)\s+(?!prezent|acest|același|aceeași)[„"]?(?:anex\p{L}*\s+(?:nr|\d)|proced|metodolog|regul|statut|conven|directiv|decizi|tratat|acord|protocol)/iu;
+// „art. 1, art. 2 și art. 9 din prezentele norme”: actul numit la sfârșit e al tuturor. Aici, restul listei de după o trimitere.
+const LISTED = /^(?:\s*(?:,|și|sau|ori|respectiv|[-–])\s*|[^\S\n]+)(?:(?:art|alin|lit|pct)\.\s*|articol\p{L}*\s+)?(?:\d[\d^]*|\([\d^]+\)|[a-z]\))(?![\p{L}\d^])/u;
+function afterList(text) {
+  for (let rest = text; ; ) {
+    const m = LISTED.exec(rest);
+    if (!m) return rest;
+    rest = rest.slice(m[0].length);
+  }
+}
+// Un șir foarte lung de goluri ar ține serverul secunde întregi (tiparele cu \s* îl iau de la capăt din fiecare loc). Pozițiile
+// rămân aceleași; în textele noastre, cel mai lung are 33.
+const calm = (text) => text.replace(/\s{40,}/g, (m) => `${m[0]}${'\0'.repeat(m.length - 2)}${m.at(-1)}`);
+// Un număr se ia întreg (?![\d^]): altfel, un șir de 28 de cifre s-ar împărți în toate felurile posibile, 16 secunde.
+const FORMER = /(?<!\p{L})fost(?:ul|a|ele|ului|ei|elor)\s+(?:(?:art|alin|lit|pct|nr)\.\s*|articol\p{L}*\s+|[\d^]+(?![\d^])\s*|\([\d^]+\)\s*|[a-z]\)\s*|,\s*|(?:și|sau)\s+|[-–]\s*)*$/iu;
 
 /** Articolele scrise cu cifre romane au în pagini id-ul cu cifre arabe: art-xxi → art-21. */
 const pageId = (id) => id.replace(/^art-([ivxlc]+)(?=$|[\^/])/, (_, r) => `art-${romanToInt(r)}`);
@@ -250,8 +265,9 @@ export function refFinder(g, act, { here, actHref, roman, added, inner, date }) 
     const { alin, lit } = unit.at(r.start) ?? {};
     return unit.ruling?.(r.start) >= from || unit.changes().some((c) => c.day >= from && (!c.alin.size || !alin || c.alin.has(alin)) && (!c.lit.size || !lit || c.lit.has(lit)));
   };
-  const spans = (text, note, unit) => {
-    if (text.length > MAX_CHARS) return [];
+  const spans = (raw, note, unit) => {
+    if (raw.length > MAX_CHARS) return [];
+    const text = calm(raw);
     const { refs } = extractReferences(text, ix, act, { numbering: roman ? 'roman' : 'arabic', allowBareInternal: !note });
     const out = [];
     refs.sort((a, b) => a.start - b.start || a.end - b.end);
@@ -283,18 +299,20 @@ export function refFinder(g, act, { here, actHref, roman, added, inner, date }) 
       if (r.kind === 'internal' && (!id || (roman && /^art-\d/.test(id) && (r.via === 'bare_internal' || roman.has(id.split('/')[0]))))) return;
       // Într-un regulament anexat, „art. 5” e articolul lui, dacă are unul singur cu acest număr. Titlul „Articolul 5” nu
       // trimite la el însuși.
-      const after = text.slice(r.end, r.end + 110);
+      const next = text.slice(r.end, r.end + 110);
+      const after = afterList(next);
       const ofText = OWN_TEXT.test(after);
       const bare = !OF_ACT.test(after) && (r.via === 'bare_internal' || (r.via === 'explicit_self' && ofText));
       // Într-un titlu care își numerotează articolele din nou (`partea-7`), „art. 9” nu e al legii, dar nici sigur al titlului:
       // „La articolul 7 alineatul (2) se abrogă …” e al legii modificate. Rămâne text. La fel „art. X din prezentul act
       // normativ”, când și titlul are un articol cu acest număr.
       if (r.kind === 'internal' && /^art-/.test(id) && unit.again && (bare || unit.again().has(pageId(id).split('/')[0]))) return;
-      const inside = bare && r.kind === 'internal' && /^art-/.test(id) && !note ? unit.inner?.() : null;
+      const inside = bare && r.kind === 'internal' && /^art-/.test(id) && !note ? unit.annex?.() : null;
       const printed = inside?.get(pageId(id).split('/')[0]);
-      const heading = /^[\s„"”«]*$/u.test(text.slice(text.lastIndexOf('\n', r.start - 1) + 1, r.start)) && !/^\s*\p{Ll}/u.test(after);
-      if (printed > 1 || (printed && heading) || (inside?.size && ofText && !printed)) return;
-      const at = (x) => (r.kind === 'internal' ? here(printed ? `${unit.id}/${pageId(x)}` : pageId(x)) : actHref(ix.textOf(r.targetAct), x ? pageId(x) : null, x));
+      const heading = /^[\s„"”«]*$/u.test(text.slice(text.lastIndexOf('\n', r.start - 1) + 1, r.start)) && !/^\s*\p{Ll}/u.test(next);
+      if (printed && OF_OTHER.test(after)) return;
+      if (inner && (printed > 1 || (printed && heading) || (inside?.size && ofText && !printed))) return;
+      const at = (x) => (r.kind === 'internal' ? here(inner && printed ? `${unit.id}/${pageId(x)}` : pageId(x)) : actHref(ix.textOf(r.targetAct), x ? pageId(x) : null, x));
       // „anexa nr. 2a a aceleiași hotărâri”, într-o ordonanță.
       if (annex && r.kind === 'internal' && act.kind !== 'hg' && /^\p{L}?\)?\s+(?:a|la|din)\s+acelea?i?a[șş]i\s+hot[ăa]r/iu.test(text.slice(written, written + 24))) return;
       // „Anexele nr. 1A și 1B”, „anexa nr. 5a)”: anexa cu litera ei, când textul o are.
@@ -346,7 +364,7 @@ export function refFinder(g, act, { here, actHref, roman, added, inner, date }) 
       id: unitId,
       again,
       // Doar în anexe: în preambulul unei decizii, articolele scrise sunt citate din legi.
-      inner: inner && /^anexa/.test(unitId) ? printed : null,
+      annex: /^anexa/.test(unitId) ? printed : null,
       changes: () => (changes ??= changesOf(g, all, [...blocks, ...(added?.get(unitId) ?? [])])),
       at: (start) => (places ??= placesOf(blocks))[blockAt(start)],
       // Ziua hotărârii: scrisă în rândul ei sau în cele de deasupra.

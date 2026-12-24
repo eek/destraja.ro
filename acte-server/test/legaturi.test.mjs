@@ -11,7 +11,7 @@ import crypto from 'node:crypto';
 import { buildFixture } from '../tools/build-fixture.mjs';
 import { Generation } from '../lib/data.mjs';
 import * as R from '../lib/render.mjs';
-import { editionNamed } from '../lib/legaturi.mjs';
+import { editionNamed, linker } from '../lib/legaturi.mjs';
 import { synthAct } from './new-statuses.mjs';
 
 const TODAY = '2026-12-23';
@@ -76,6 +76,7 @@ DOCS[ID.anexat] = [
   { k: 'u', u: { id: 'partea-6', kind: 'partea', label: 'Titlul VI', blocks: [...p('Articolul 1', '1. La articolul 7 alineatul (2), se abrogă litera d).', 'Se aplică art. 2, art. 9 și art. 7 din prezenta lege, dar și art. 2 din prezenta lege.', 'Articolul 2', 'Al doilea.'), { t: 'note', text: '(la 01-05-2003, Alin. (1) al art. 8 [de la art. 2 din prezentul act normativ] a fost modificat.)' }] } },
   unit('anexa-1', 'Anexa nr. 1', 'Regulament', 'Articolul 1', '(1) Se aplică art. 2 și art. 7.', '(2) Potrivit art. 2 din prezentul regulament, art. 7 din prezenta lege și art. 2 în prezenta lege.', 'Articolul 2', 'Al doilea.', 'Organizarea secției\nArt. 3', 'Art.3', 'Art. 3 nu se aplică înainte de art. 2.'),
   unit('anexa-2', 'Anexa nr. 2', 'Lista prevăzută la art. 2.'),
+  unit('anexa-4', 'Anexa nr. 4', 'Regulament', 'Articolul 1', 'Se aplică art. 1, art. 2 și art. 9 din prezentul regulament.', 'Se aplică art. 1, art. 2 și art. 7 din prezenta lege.', 'Articolul 2', 'Potrivit art. 1, paragraful 4 din Protocolul de la Kyoto, și art. 1 alin. (2) din Decizia 2000/597/CE, se aplică art. 1.'),
   unit('anexa-3', 'Anexa nr. 3', 'Capitolul I', 'Art. 1. - Prima.', 'Capitolul II', 'Art. 1. - Se aplică art. 1, art. 2 și art. 9 din prezentele norme.'),
 ];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-legaturi-'));
@@ -193,7 +194,21 @@ test('„art. 9” dintr-un titlu care își numerotează articolele din nou ră
 
 test('„art. 2” dintr-un regulament anexat e articolul lui, nu al ordinului care îl aprobă', () => {
   assert.deepEqual(links(ID.anexat, 'anexa-1'), ['art. 2 → #anexa-1/art-2', 'art. 7 → #art-7', 'art. 2 → #anexa-1/art-2', 'art. 7 → #art-7', 'art. 2 → #art-2', 'Art. 3 → #anexa-1/art-3', 'art. 2 → #anexa-1/art-2'], 'regulamentul nu are articolul 7');
-  assert.deepEqual(links(ID.anexat, 'anexa-3'), ['art. 2 → #art-2'], 'două articole 1 în normă; articolul 9 nu e în ea');
+  assert.deepEqual(links(ID.anexat, 'anexa-3'), [], 'două articole 1 în normă; articolele 2 și 9 nu sunt în ea, nici ale ordinului');
+  assert.deepEqual(links(ID.anexat, 'anexa-4'), ['art. 1 → #anexa-4/art-1', 'art. 2 → #anexa-4/art-2', 'art. 1 → #art-1', 'art. 2 → #art-2', 'art. 7 → #art-7', 'art. 1 → #anexa-4/art-1'], 'actul numit la sfârșitul listei e al tuturor; articolele Protocolului și ale Deciziei nu sunt ale regulamentului');
   assert.deepEqual(links(ID.anexat, 'anexa-2'), ['art. 2 → #art-2'], 'o anexă fără articolele ei');
   assert.deepEqual(links(ID.anexat, 'art-2'), ['art. 1 → #art-1']);
+});
+
+test('un șir lung de cifre sau de goluri nu ține serverul pe loc', () => {
+  // Fără (?![\d^]) în FORMER, primul cerea 2–7 secunde, iar al doilea, 3.
+  const a = g.byId(ID.trimiteri);
+  const link = linker(g, a, { here: (x) => `#${x}`, roman: null, inner: true, date: '2026-01-01', actHref: (b) => b.slug });
+  for (const text of [`fostul ${'1'.repeat(26)} x art. 2 din prezenta lege`, `fostele ${'1998 '.repeat(8)}x art. 2 din prezenta lege`, `Potrivit art. 5 ${' '.repeat(20000)} art. 2 din prezenta lege`, `Potrivit art. 5 ${'\n '.repeat(10000)} art. 2 din prezenta lege`]) {
+    const start = performance.now();
+    const [html] = link([{ t: 'p', text }], 'art-1');
+    const ms = performance.now() - start;
+    assert.ok(ms < 500, `${Math.round(ms)} ms pentru „${text.slice(0, 20)}…”`);
+    assert.match(String(html.join('')), /<a href="#art-2">art\. 2 din prezenta lege<\/a>|<a href="#art-2">art\. 2<\/a>/);
+  }
 });

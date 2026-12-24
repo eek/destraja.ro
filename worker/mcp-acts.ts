@@ -409,20 +409,24 @@ const fromRoman = (r: string) => {
   return n;
 };
 
+// Fără diacritice, în afară de litera unei enumerări: „lit. ș)” și „lit. ț)” nu sunt „s)” și „t)”.
+const bare = (s: string) =>
+  s
+    .normalize('NFC')
+    .replace(/ş/g, 'ș')
+    .replace(/ţ/g, 'ț')
+    .replace(/(\blit(?:er[aăei]+|\.|-)?\s*)?([ăâîșț])/g, (m, lit: string | undefined, c: string) => (lit ? lit.replace('ă', 'a') + c : c.normalize('NFD')[0]));
+
 /** „art. 5^1”, „articolul 12 alin. (2) lit. b)”, „anexa nr. 1” → id-urile din contract §4.3 (art-5^1, art-12/alin-2/lit-b, anexa-1). */
 export function unitId(input: string): string | null {
-  const t = input
-    .trim()
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+  const t = bare(input.trim().toLowerCase())
     .replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰]/g, (c) => `^${'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)}`)
     .replace(/\s*indice\s*/g, '^')
     .replace(/\s+/g, ' ');
   // Articolele scrise cu cifre romane („art. XXI”, art-xxi din get_bill) au id-ul cu cifre arabe.
   const roman = /^(art-|art(?:icolul|icol|\.)?\s*)([ivxlc]+)(?=$|[\s,/^])/.exec(t);
   if (roman) return unitId(`${roman[1]}${fromRoman(roman[2])}${t.slice(roman[0].length)}`);
-  if (/^(?:art-[a-z0-9^]+|anexa(?:-[a-z0-9^]+)?|preambul|formula|nota-\d+|partea-\d+|par-\d+|(?:(?:titlul|capitolul|sectiunea|partea)-[a-z0-9^]+\/)*pct-[a-z0-9^]+)(?:\/[a-z0-9^-]+)*$/.test(t)) return t;
+  if (/^(?:art-[a-z0-9^]+|anexa(?:-[a-z0-9^]+)?|preambul|formula|nota-\d+|partea-\d+|par-\d+|(?:(?:titlul|capitolul|sectiunea|partea)-[a-z0-9^]+\/)*pct-[a-z0-9^]+)(?:\/[a-z0-9ăâîșț^-]+)*$/.test(t)) return t;
   if (/^preambul/.test(t)) return 'preambul';
   const num = '(\\d+(?:\\^\\d+)?|unic)';
   const parts: string[] = [];
@@ -456,7 +460,7 @@ export function unitId(input: string): string | null {
   }
   const sub: [RegExp, string][] = [
     [/^,?\s*(?:alin(?:eatul|\.)?)\s*\(?\s*(\d+(?:\^\d+)?)\s*\)?/, 'alin'],
-    [/^,?\s*(?:lit(?:era|\.)?)\s*([a-z](?:\^\d+)?)\s*\)?/, 'lit'],
+    [/^,?\s*(?:lit(?:era|\.)?)\s*([a-zăâîșț](?:\^\d+)?)\s*\)?/, 'lit'],
     [/^,?\s*(?:pct\.?|punctul)\s*(\d+(?:\^\d+)?)/, 'pct'],
     [/^,?\s*(?:teza)\s*(?:a\s*)?(\d+)/, 'teza'],
   ];
@@ -469,7 +473,7 @@ export function unitId(input: string): string | null {
   }
   if (rest.replace(/[.,;)\s]/g, '')) return null;
   const id = parts.join('/');
-  return /^[a-z0-9^/-]{1,80}$/.test(id) ? id : null;
+  return /^[a-z0-9ăâîșț^/-]{1,80}$/.test(id) ? id : null;
 }
 
 /** version din schemă → forma serverului (forma=…). */

@@ -55,6 +55,7 @@ function world(ctx) {
     { k: 'h', level: 2, label: 'Capitolul I', title: 'din Titlul I a fost completat de Punctul 2, Articolul I din LEGEA nr. 5 din 1 iunie 2006' },
     ...Array.from({ length: 14 }, (_, i) => art(i + 1, 'Text de azi.')),
     art(15, 'Contractele cu asociatul unic se încheie în scris, potrivit art. 3 alin. (1).', 'Se aplică și art. 2 din Legea nr. 95/2006.', 'Prevederile art. 4 și ale Legii nr. 95/2006 rămân.'),
+    art(16, 'Sunt scutite:', 's) școlile;', 'ș) șantierele;', 'ț) țesătoriile.', 'Nu și cele de la lit. ț) a art. 16.'),
   ]);
   for (const units_raw of ['ART. 11', 'ART. 2', 'ART. 153']) addRel(ctx, ID.modif, ID.forma, 'modifica', null, '2026-12-10', { units_raw });
   addRel(ctx, ID.derog, ID.forma, 'deroga', null, '2026-12-15');
@@ -249,6 +250,15 @@ test('legăturile din text: în act, spre alt act, spre articolul lui', () => {
   assert.match(h, /Prevederile art\. 4 și ale <a href="\/acte\/lege-95-2006">Legii nr\. 95\/2006<\/a>/, 'al cui e art. 4 nu e limpede: nu ghicim');
 });
 
+test('literele ș) și ț) au ancora lor, legăturile din text duc la ea, iar API-ul și MCP-ul o dau pe ea, nu pe „s)” sau „t)”', async () => {
+  const h = page(ID.forma);
+  for (const l of ['s', 'ș', 'ț']) assert.ok(h.includes(`<p id="art-16/lit-${l}"`), l);
+  assert.match(h, /<a href="#art-16\/lit-%C8%9B">lit\. ț\) a art\. 16<\/a>/);
+  assert.equal(R.findInCurrent(g, g.byId(ID.forma), g.currentText(g.byId(ID.forma), TODAY), 'art-16/lit-ț').href, '/acte/lege-911-1990#art-16/lit-%C8%9B');
+  assert.equal(textJson(g, g.byId(ID.forma), { unitati: 'art-16/lit-ț' }, TODAY).units[0].text, 'ț) țesătoriile.\nNu și cele de la lit. ț) a art. 16.');
+  assert.equal((await tool('get_act_text', { id: 'lege-911-1990', unit: 'art. 16 lit. ș)' })).units[0].text, 'ș) șantierele;');
+});
+
 test('titlurile au id-uri după locul lor, iar notele citite ca titluri nu intră în cuprins', () => {
   const items = withHeadings([
     { k: 'h', level: 1, label: 'Titlul IV', title: 'Taxe' }, { k: 'h', level: 2, label: 'Capitolul III', title: '^1 Norme speciale' }, { k: 'h', level: 2, label: 'Capitolul III', title: '^1 Norme speciale' },
@@ -256,7 +266,7 @@ test('titlurile au id-uri după locul lor, iar notele citite ca titluri nu intr�
   ]);
   assert.deepEqual(items.map((x) => x.id), ['titlul-4', 'titlul-4/capitolul-3^1', 'titlul-4/capitolul-3^1-3', undefined]);
   assert.deepEqual([items[1].label, items[1].title, items[3].k], ['Capitolul III^1', 'Norme speciale', 'note']);
-  assert.match(page(ID.forma), /href="#titlul-1">Titlul I<\/a> · Dispoziții generale <span[^>]*>\(art\. 1–15\)/);
+  assert.match(page(ID.forma), /href="#titlul-1">Titlul I<\/a> · Dispoziții generale <span[^>]*>\(art\. 1–16\)/);
 });
 
 test('urmele paginii portalului: „ ...” de la capătul paragrafelor, notele în trei bucăți; locurile de completat rămân', () => {
@@ -273,7 +283,7 @@ test('urmele paginii portalului: „ ...” de la capătul paragrafelor, notele 
 });
 
 test('„Mergi la articolul”: cum scriu oamenii', () => {
-  const cases = { 15: 'art-15', 'art. 5^1': 'art-5^1', 'Art. 5¹': 'art-5^1', '5 indice 1': 'art-5^1', 'articolul 12 alin. (2)': 'art-12/alin-2', 'art. 295^28a': 'art-295^28a', '295 indice 28b alin. (1)': 'art-295^28b/alin-1', XXI: 'art-21', '1.357': 'art-1357', 'anexa nr. 2': 'anexa-2', Anexa: 'anexa', 'art-15/alin-2/lit-a': 'art-15/alin-2/lit-a', unic: 'art-unic', 'ce zice legea': null, '': null };
+  const cases = { 15: 'art-15', 'art. 5^1': 'art-5^1', 'Art. 5¹': 'art-5^1', '5 indice 1': 'art-5^1', 'articolul 12 alin. (2)': 'art-12/alin-2', 'art. 295^28a': 'art-295^28a', '295 indice 28b alin. (1)': 'art-295^28b/alin-1', XXI: 'art-21', '1.357': 'art-1357', 'anexa nr. 2': 'anexa-2', Anexa: 'anexa', 'art-15/alin-2/lit-a': 'art-15/alin-2/lit-a', 'art-15/lit-Ș': 'art-15/lit-ș', unic: 'art-unic', 'ce zice legea': null, '': null };
   for (const [q, id] of Object.entries(cases)) assert.equal(askedUnit(q), id, q);
   const find = (id, q) => R.findInCurrent(g, g.byId(id), g.currentText(g.byId(id), TODAY), q);
   assert.equal(find(ID.forma, '15').href, '/acte/lege-911-1990#art-15');

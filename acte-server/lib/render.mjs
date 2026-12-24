@@ -5,6 +5,7 @@ import { html, raw, jsonForScript, richText, safeUrl } from './html.mjs';
 import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText } from './format.mjs';
 import { openText, contents, itemLabel, isArticle, articleRange, askedUnit, pageOfUnit, oversizedUnits, courtOutcome } from './textul.mjs';
 import { linker } from './legaturi.mjs';
+import { commaBelow } from './norm.mjs';
 import { isChange } from './data.mjs';
 
 // Paginile stau pe destraja.ro/acte: Worker-ul site-ului le cere de la acest server (worker/acte.ts). Legăturile,
@@ -371,7 +372,8 @@ function unconfirmedSection(g, inc, out, { open = false } = {}) {
  * Ancorele alineatelor și literelor dintr-un articol fără subunități (convertorul la nivel de articol, contract §4.2):
  * paragraful „(3) …” primește id-ul `art-54/alin-3`, litera „b) …” de sub el `art-54/alin-3/lit-b` (sau `art-54/lit-b`,
  * fără alineat), adică id-urile din contract (§4.3) pe care le va da și convertorul complet. Un id deja folosit nu se
- * repetă. Paginile proiectelor de pe destraja.ro trimit aici, la alineatul citat.
+ * repetă. „ș) …” și „ț) …” sunt litere ale lor, ca în legăturile site-ului (`lit-ș`, idPart din src/lib/citari-text.ts), nu
+ * „s” și „t”. Paginile proiectelor de pe destraja.ro trimit aici, la alineatul citat.
  */
 export function blockAnchors(unitId, blocks) {
   const seen = new Set();
@@ -384,7 +386,7 @@ export function blockAnchors(unitId, blocks) {
     if ((m = /^\((\d+(?:\^\d+)?)\)\s/.exec(t))) {
       alin = `alin-${m[1]}`;
       id = `${unitId}/${alin}`;
-    } else if ((m = /^([a-z](?:\^\d+)?)\)\s/.exec(t))) id = `${unitId}/${alin ? `${alin}/` : ''}lit-${m[1]}`;
+    } else if ((m = /^([a-zăâîșțşţ](?:\^\d+)?)\)\s/.exec(t))) id = `${unitId}/${alin ? `${alin}/` : ''}lit-${commaBelow(m[1])}`;
     if (!id || seen.has(id)) return null;
     seen.add(id);
     return id;

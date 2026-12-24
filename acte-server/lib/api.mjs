@@ -6,13 +6,12 @@ import { parseCitation, ftsQuery } from './cite.mjs';
 import { numberNorm } from './norm.mjs';
 import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate, gazetteText, todayRo, articlesLeftText } from './format.mjs';
 import { actUrl, robotsFor, blockAnchors, tableRows } from './render.mjs';
-import { articleRange, itemLabel, labelFromId, oversizedUnits, withHeadings } from './textul.mjs';
+import { articleRange, itemLabel, labelFromId, oversizedUnits, withHeadings, UNIT_ID } from './textul.mjs';
 
 const KIND_WEIGHT = { cod: 6, lege: 5, oug: 5, og: 4, hg: 4, 'decret-lege': 3, 'decizie-ccr': 3 };
 const KIND_RE = /^[a-z0-9-]{1,40}$/;
 const VERSIONS_MAX = 400;
 const RELATIONS_SCAN = 20000;
-const UNIT_RE = /^[a-z0-9^/-]{1,80}$/;
 
 export class ApiError extends Error {
   constructor(status, code, message) {
@@ -267,7 +266,7 @@ export function actJson(g, act, params = {}, today = todayRo()) {
   const versions = g.versions(act.id);
   let text = null;
   if (params.unitati) {
-    const ids = String(params.unitati).split(',').map((s) => s.trim()).filter((s) => /^[a-z0-9^/-]{1,80}$/.test(s)).slice(0, 20);
+    const ids = String(params.unitati).split(',').map((s) => s.trim()).filter((s) => UNIT_ID.test(s)).slice(0, 20);
     if (params.la && !isIsoDate(params.la)) throw new ApiError(400, 'bad_request', 'Data (la) trebuie scrisă AAAA-LL-ZZ.');
     text = ids.length ? textOf(g, act, ids, params.la || null) : null;
   }
@@ -513,7 +512,7 @@ function actTextJson(g, act, params = {}, today = todayRo()) {
   }
   const resolve = (x) => g.unit(x.it);
   if (params.unitati) {
-    const ids = [...new Set(String(params.unitati).split(',').map((s) => s.trim()).filter((s) => UNIT_RE.test(s)))].slice(0, 20);
+    const ids = [...new Set(String(params.unitati).split(',').map((s) => s.trim()).filter((s) => UNIT_ID.test(s)))].slice(0, 20);
     const got = [];
     let chars = 0;
     let truncated = false;

@@ -90,8 +90,8 @@ test('literele ș) și ț) rămân ele însele: în text, în listă, în adres�
   const text = '(2) Se pedepsește:\ns) unu;\nș) doi;\nt) trei;\nț) patru;';
   assert.equal(extract({ text }, ['alin-2', 'lit-ț']).text, 'ț) patru;');
   assert.equal(extract({ text }, ['alin-2', 'lit-t']).text, 't) trei;');
-  // Serverul actelor n-are ancoră pentru literele cu diacritice: legătura duce la alineat, nu la altă literă.
-  assert.equal(anchorFor('art-11/alin-1/lit-ț', true), '#art-11/alin-1');
+  // Adresa e cea a literei: serverul actelor îi dă același id (blockAnchors, acte-server/lib/render.mjs).
+  assert.equal(anchorFor('art-11/alin-1/lit-ț', true), '#art-11/alin-1/lit-%C8%9B');
   assert.equal(formatUnitId('art-153/alin-1/lit-f^8'), 'art. 153 alin. (1) lit. f⁸)');
 });
 

@@ -189,6 +189,8 @@ test('ancorele alineatelor și literelor, ca id-urile din contract (§4.3)', () 
     null,
   ]);
   assert.deepEqual(R.blockAnchors('art-5', [{ t: 'p', text: 'a) fără alineat;' }]), ['art-5/lit-a']);
+  // Legile numără și cu ș), ț): fiecare cu ancora ei, și când textul are litera cu sedilă.
+  assert.deepEqual(R.blockAnchors('art-7', ['s) unu;', 'ș) doi;', 't) trei;', 'ţ) patru;', 'ț^1) cinci;'].map((text) => ({ t: 'p', text }))), ['art-7/lit-s', 'art-7/lit-ș', 'art-7/lit-t', 'art-7/lit-ț', 'art-7/lit-ț^1']);
   // Pe paginile actelor din datele de test, paragrafele „(1) …” ale articolelor au id-ul alineatului.
   const pages = g.db
     .prepare("SELECT slug FROM acts WHERE flags IS NULL OR flags NOT LIKE '%fixture_stub%'")

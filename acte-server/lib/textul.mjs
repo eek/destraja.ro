@@ -2,7 +2,7 @@
 // titluri și capitole, paginile, cuprinsul cu articolele fiecărui capitol și articolul cerut („15”, „5 indice 1”).
 // Fără HTML: paginile (render.mjs) și API-ul (api.mjs) citesc același text de aici, prin Generation (data.mjs).
 
-import { norm } from './norm.mjs';
+import { commaBelow, norm } from './norm.mjs';
 
 const PAGE_CHARS = 300_000; // peste atât, textul se împarte în pagini
 
@@ -175,18 +175,18 @@ export function contents(items) {
 
 // ---------------------------------------------------------------- articolul cerut
 
+/** Id-ul unei unități; literele „ș)” și „ț)” își țin diacriticele (`art-7/alin-1/lit-ș`), ca „s)” și „t)” să rămână altele. */
+export const UNIT_ID = /^[a-z0-9ăâîșț^/-]{1,80}$/;
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 /** Ce scrie cititorul în „Mergi la articolul” („15”, „art. 5^1”, „5 indice 1”, „IV”, „anexa 2”) sau un id („art-15/alin-2”) → id. */
 export function askedUnit(q) {
-  const t = String(q ?? '')
-    .trim()
-    .toLowerCase()
+  const t = commaBelow(String(q ?? '').normalize('NFC').trim().toLowerCase())
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (s) => `^${[...s].map((c) => SUP.indexOf(c)).join('')}`)
     .replace(/(\d)\.(?=\d{3}(?!\d))/g, '$1')
     .replace(/\s*(?:\^|indice)\s*/g, '^')
     .replace(/\s+/g, ' ');
   if (!t || t.length > 80) return null;
-  if (/^[a-z]+-[a-z0-9^/-]+$|^(?:anexa|preambul|formula)$/.test(t)) return t;
+  if (/^(?:[a-z]+-.+|anexa|preambul|formula)$/.test(t) && UNIT_ID.test(t)) return t;
   let m;
   if ((m = /^anexa (?:nr\.? ?)?(\d+(?:\^\d+)?)$/.exec(t))) return `anexa-${m[1]}`;
   if ((m = /^(?:art(?:icolul|icol)?\.? ?)?(\d+(?:\^\d+[a-z]?)?|unic|[ivxlc]+)(?:,? ?alin(?:eatul)?\.? ?\(?(\d+(?:\^\d+)?)\)?)?$/.exec(t)))

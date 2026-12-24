@@ -66,6 +66,17 @@ function noteEnd(t, before) {
   return ends.length ? Math.min(...ends) : t.length;
 }
 
+const LIST_DASH = new RegExp(`${AFTER_SENTENCE}(?=- \\p{Ll})`, 'u');
+/**
+ * „Notă ...” de două ori la rând: sub al doilea stă de obicei o notă scurtă, „*) Funcționează la nivel de direcție generală.”,
+ * dar uneori toată anexa („*) - probe de lucru ale instalațiilor …”, 19.349 de caractere la act-51955). Ce e lung rămâne text.
+ */
+function doubledNoteEnd(t, before) {
+  const dash = LIST_DASH.exec(t)?.index;
+  const end = Math.min(noteEnd(t, before), dash > 3 ? dash : t.length);
+  return end <= 300 ? end : 0;
+}
+
 /**
  * Blocurile fără urmele paginii portalului: nota „(la 26-11-2022,” / „Litera i) … a fost modificată de …” / „)”, venită ca
  * trei paragrafe (și cu „...” după ea), devine un singur bloc `note` (cu `amend`); „Notă ...” devine începutul notei de sub
@@ -96,8 +107,8 @@ export function tidyBlocks(blocks, { annex = false } = {}) {
       if (!isP(blocks[i + 1]) || NOTE_OPEN.test(text(blocks[i + 1])) || text(blocks[i + 1]) === 'Notă ...') continue;
       const before = blocks.slice(0, i).filter(isP).map(text).join(' ');
       const t = text(blocks[++i]);
-      const end = noteEnd(t, before);
-      out.push({ t: 'note', text: `Notă: ${text(tidy({ text: t.slice(0, end).trim() }))}` });
+      const end = i > 1 && text(blocks[i - 2] ?? {}) === 'Notă ...' ? doubledNoteEnd(t, before) : noteEnd(t, before);
+      if (end) out.push({ t: 'note', text: `Notă: ${text(tidy({ text: t.slice(0, end).trim() }))}` });
       if (end < t.length) out.push(tidy({ ...blocks[i], text: t.slice(end).trim() }));
     } else out.push(tidy(b));
   }

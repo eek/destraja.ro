@@ -260,6 +260,10 @@ test('nota portalului se termină unde vorbește iar actul: alineatul lipit de e
   const ready = [...p('(4) Statul e organizat.'), { t: 'note', text: 'Notă: Decizie de respingere: HP nr. 115/2024, din 16 iulie 2025. (5) rămâne' }, ...p('(5) În România')];
   assert.deepEqual(tidyBlocks(ready), ready);
   assert.deepEqual(tidyBlocks(p('Notă ...', 'Notă ...', '*) Anexa a fost comunicată.')), [{ t: 'note', text: 'Notă: *) Anexa a fost comunicată.' }]);
+  // „Notă ...” de două ori: ce e lung sub al doilea e textul actului (act-51955, hg-1274-2001), nu notă.
+  const annexText = `*) - probe de lucru ale instalațiilor de elaborare ${'4.2. Investiții planificate în contractele de privatizare '.repeat(8)}`.trim();
+  assert.deepEqual(tidyBlocks(p('Notă ...', 'Notă ...', annexText)), p(annexText));
+  assert.deepEqual(tidyBlocks(p('- lucrări;', 'Notă ...', 'Notă ...', '*) Se stabilesc prin hotărâri ale Guvernului. - destinate procesului de producție;')), [...p('- lucrări;'), { t: 'note', text: 'Notă: *) Se stabilesc prin hotărâri ale Guvernului.' }, ...p('- destinate procesului de producție;')]);
 });
 
 test('„Mergi la articolul”: cum scriu oamenii', () => {

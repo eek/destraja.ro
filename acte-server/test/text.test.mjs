@@ -384,6 +384,18 @@ test('abrogat într-o zi necunoscută: nicio dată goală sau greșită pe pagin
   for (const h of [page(ID.faraZi), page(ID.codVechi), String(R.changesPage(R.FALLBACK_TEMPLATE, g, g.byId(ID.faraZi), 1))]) assert.ok(!/ (?:de la|din|în)\s*(?:prin|[.;,<])|null|undefined|NaN/.test(plain(h)), plain(h).match(/.{30}(?: (?:de la|din|în)\s*(?:prin|[.;,<])|null|undefined|NaN).{20}/)?.[0]);
 });
 
+test('o schemă desenată din linii: caseta ei derulează, spațiile rămân, iar API-ul și MCP-ul îi dau textul', async () => {
+  const drawing = '   ┌──────────┐\n   │ MINISTRU │ ...\n   └────┬─────┘\n  <a) Cabinet>  (la 01-01-2020,';
+  const blocks = [...p('Organigrama:'), { t: 'pre', text: drawing }, ...p('b) altceva')];
+  assert.deepEqual(tidyBlocks(blocks), blocks, 'curățarea nu atinge desenul');
+  const h = String(R.renderBlocks(blocks, R.blockAnchors('art-1', blocks), []).join(''));
+  assert.match(h, /<div role="group" aria-label="Schemă desenată din linii" tabindex="0" class="[^"]*overflow-x-auto[^"]*"><pre class="[^"]*whitespace-pre font-mono/);
+  assert.ok(h.includes(`>\n${drawing.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`), 'rând cu rând, cu spațiile din față');
+  assert.deepEqual(textJson(g, g.byId(ID.schema), { unitati: 'anexa' }, TODAY).units[0].text, drawing);
+  assert.ok((await tool('get_act_text', { id: 'lege-945-2020', unit: 'anexa' })).units[0].text.includes('   │ MINISTRU │ ...\n'));
+  assert.ok(!/copia noastră/.test(plain(page(ID.schema))), 'o anexă desenată are text');
+});
+
 test('MCP get_act: la un act încorporat, și la legea care îl aprobă, spune în ce act a intrat modificarea', async () => {
   const ord = (await tool('get_act', { id: 'oug-947-2009' })).act.status;
   assert.deepEqual([ord.value, ord.incorporated_into.act_id], ['incorporat', 'lege-911-1990']);
@@ -506,18 +518,6 @@ test('nota portalului se termină unde vorbește iar actul: alineatul lipit de e
   const ready = [...p('(4) Statul e organizat.'), { t: 'note', text: 'Notă: Decizie de respingere: HP nr. 115/2024, din 16 iulie 2025. (5) rămâne' }, ...p('(5) În România')];
   assert.deepEqual(tidyBlocks(ready), ready);
   assert.deepEqual(tidyBlocks(p('Notă ...', 'Notă ...', '*) Anexa a fost comunicată.')), [{ t: 'note', text: 'Notă: *) Anexa a fost comunicată.' }]);
-});
-
-test('o schemă desenată din linii: caseta ei derulează, spațiile rămân, iar API-ul și MCP-ul îi dau textul', async () => {
-  const drawing = '   ┌──────────┐\n   │ MINISTRU │ ...\n   └────┬─────┘\n  <a) Cabinet>  (la 01-01-2020,';
-  const blocks = [...p('Organigrama:'), { t: 'pre', text: drawing }, ...p('b) altceva')];
-  assert.deepEqual(tidyBlocks(blocks), blocks, 'curățarea nu atinge desenul');
-  const h = String(R.renderBlocks(blocks, R.blockAnchors('art-1', blocks), []).join(''));
-  assert.match(h, /<div role="group" aria-label="Schemă desenată din linii" tabindex="0" class="[^"]*overflow-x-auto[^"]*"><pre class="[^"]*whitespace-pre font-mono/);
-  assert.ok(h.includes(`>\n${drawing.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`), 'rând cu rând, cu spațiile din față');
-  assert.deepEqual(textJson(g, g.byId(ID.schema), { unitati: 'anexa' }, TODAY).units[0].text, drawing);
-  assert.ok((await tool('get_act_text', { id: 'lege-945-2020', unit: 'anexa' })).units[0].text.includes('   │ MINISTRU │ ...\n'));
-  assert.ok(!/copia noastră/.test(plain(page(ID.schema))), 'o anexă desenată are text');
 });
 
 test('„Mergi la articolul”: cum scriu oamenii', () => {

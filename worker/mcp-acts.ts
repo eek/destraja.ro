@@ -579,6 +579,8 @@ async function getAct(ctx: McpContext, args: Json) {
     : { value: 'necunoscut', confirmed: false, note: a.status.note ? `${a.status.note} ${STATUS_NOTE}` : STATUS_NOTE };
   // O abrogare publicată, cu efect de la o zi care vine: relația apare confirmată, dar actul nu e încă abrogat.
   if (a.status.repealed_from) Object.assign(status, { repealed_from: { by: ref(a.status.repealed_from.by), from: a.status.repealed_from.from }, note: a.status.note });
+  // O ordonanță abrogată de o lege și respinsă de alta: starea are doar abrogarea.
+  else if (a.status.confirmed && a.status.note) Object.assign(status, { note: a.status.note });
   const pubs = b.publications ?? [];
   const republications = pubs.filter((p) => p.kind === 'republicare').map((p) => ({ era: p.era, published_in: moText(p.mo), date: p.mo?.date ?? null, portal_id: p.portal_id }));
   const rectifications = pubs.filter((p) => p.kind === 'rectificare').map((p) => ({ published_in: moText(p.mo), portal_id: p.portal_id }));

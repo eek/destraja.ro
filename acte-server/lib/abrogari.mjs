@@ -1,4 +1,4 @@
-// Abrogările care nu dau starea „abrogat” (contract §3.3, v1.15): publicate, dar cu efect de la o zi care vine, sau căzute
+// Abrogările care nu dau starea „abrogat” (contract §3.3, v1.14): publicate, dar cu efect de la o zi care vine, sau căzute
 // (ordonanța care abroga a fost respinsă ori declarată neconstituțională), sau numai pentru o parte ori cu o condiție.
 // Pagina, API-ul, MCP-ul și imaginea spun aceeași propoziție, din repealSentence().
 
@@ -12,6 +12,16 @@ const rejection = (g, act) => {
   const r = ['og', 'oug'].includes(act.kind) ? g.incoming(act.id).find((x) => isWhole(g, x, 'respinge') && g.byId(x.from_id)?.kind === 'lege') : null;
   return r ? g.byId(r.from_id) : null;
 };
+
+/**
+ * O ordonanță abrogată de o lege și respinsă de alta, de obicei din același Monitor (OG nr. 19/2007): starea spune abrogarea,
+ * iar lista are și respingerea, deci o numim. Același text pe pagină, în API și în MCP; null la celelalte acte.
+ */
+export function alsoRejected(g, act, { today, t, link }) {
+  if (g.statusView(act, today)?.value !== 'abrogat') return null;
+  const law = rejection(g, act);
+  return law && law.id !== act.status_by ? t`Parlamentul a și respins ordonanța, prin ${link(law)}.` : null;
+}
 
 const textOf = (u) => [...(u.blocks || []).map((b) => b.text ?? ''), ...(u.children || []).map(textOf)].join(' ');
 

@@ -154,7 +154,7 @@ export class Generation {
     if (act.status === 'ratificat') return act.status_source === 'title' ? { value: 'ratificat' } : null;
     if (act.status === 'expirat') return /^\d{4}-12-31$/.test(act.status_from || '') ? { value: 'expirat' } : null;
     if (act.status === 'in_vigoare') {
-      // v1.15: ziua unei abrogări publicate din timp poate veni înaintea datelor noi; de atunci nu mai spunem „în vigoare”.
+      // v1.14: ziua unei abrogări publicate din timp poate veni înaintea datelor noi; de atunci nu mai spunem „în vigoare”.
       const ahead = this.repealWithoutStatus(act)?.ahead;
       return ahead && ahead <= today ? null : { value: 'in_vigoare' };
     }
@@ -320,7 +320,7 @@ export class Generation {
   }
 
   /**
-   * Abrogarea totală confirmată care nu dă (încă) starea „abrogat” (contract §3.3, v1.15): are efect abia de la o zi de după
+   * Abrogarea totală confirmată care nu dă (încă) starea „abrogat” (contract §3.3, v1.14): are efect abia de la o zi de după
    * datele noastre ({ ahead: ziua }) sau a căzut odată cu actul care o prevedea ({ ahead: null }). Null când nu e niciuna.
    */
   repealWithoutStatus(act) {

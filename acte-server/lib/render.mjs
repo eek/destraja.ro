@@ -6,7 +6,7 @@ import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectV
 import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome, hasRuling } from './textul.mjs';
 import { linker } from './legaturi.mjs';
 import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
-import { repealAside, repealEnd, repealSentence } from './abrogari.mjs';
+import { alsoRejected, repealAside, repealEnd, repealSentence } from './abrogari.mjs';
 import { commaBelow } from './norm.mjs';
 import { isChange } from './data.mjs';
 
@@ -129,9 +129,10 @@ function statusSentence(g, act, st, today) {
   const v = g.statusView(act, today);
   if (upcoming(act, v, today)) return html`Încă nu e în vigoare: intră pe ${dateRo(forceDate(act))}.`;
   const portal = act.portal_id ? html` Verifică <a class="${C.quiet}" href="${portalUrl(act.portal_id)}" rel="noopener">pe Portalul Legislativ</a>.` : '';
-  // v1.15: abrogarea publicată, dar fără efect: încă (de la o zi care vine) sau deloc. Pe a doua o spunem doar când actul n-are stare.
+  // v1.14: abrogarea publicată, dar fără efect: încă (de la o zi care vine) sau deloc. Pe a doua o spunem doar când actul n-are stare.
   const end = !v || v.value === 'in_vigoare' ? repealEnd(g, act) : null;
-  const endSentence = () => repealSentence(act, end, { today, inForce: !!v, t: html, link: (a) => html`<a class="${C.quiet}" href="${actPath(a)}">${shortCite(a)}</a>` });
+  const actLink = (a) => html`<a class="${C.quiet}" href="${actPath(a)}">${shortCite(a)}</a>`;
+  const endSentence = () => repealSentence(act, end, { today, inForce: !!v, t: html, link: actLink });
   if (end?.day) return endSentence();
   if (!v) {
     if (act.kind === 'decizie-ccr') return html`General obligatorie de la publicarea în Monitorul Oficial.`;
@@ -160,7 +161,8 @@ function statusSentence(g, act, st, today) {
   }
   if (v.value === 'ratificat') return html`${ratificationPhrase(act.title)}`;
   if (v.value === 'expirat') return html`${agree(act, 'Expirat', 'Expirată')} la ${dateRo(act.status_from)} (${budgetKind(act)})`;
-  return raw(capFirst(String(statusPhrase(g, act, v.value))));
+  const rejected = alsoRejected(g, act, { today, t: html, link: actLink });
+  return html`${raw(capFirst(String(statusPhrase(g, act, v.value))))}${rejected ? html`. ${rejected}` : ''}`;
 }
 
 /** Ce fel de act de buget a expirat: legea bugetului pe un an sau o rectificare a lui (lege, OUG sau OG). */

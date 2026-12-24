@@ -1,4 +1,4 @@
-// Abrogările fără stare (contract v1.15): cu efect de la o zi care vine, căzute odată cu actul care abroga, ori legate de o condiție.
+// Abrogările fără stare (contract v1.14): cu efect de la o zi care vine, căzute odată cu actul care abroga, ori legate de o condiție.
 //   node --test acte-server/test/repeals.test.mjs
 
 import test from 'node:test';
@@ -54,7 +54,7 @@ const mutate = (ctx) => {
     repeal(9900000 + n, 9900000 + n + 10);
     const decision = act(9900000 + n + 20, n + 20, { kind: 'decizie-ccr', kind_label: 'Decizia', slug: `decizie-ccr-${n + 20}-2020`, cite: `Decizia nr. ${n + 20}/2020` });
     text(decision.id, 'CURTEA, constată că a fost legal sesizată.', ruling);
-    // Legătura citită în hotărâre (contract v1.16, sursa `ruling`): confirmată la una, la cealaltă doar „single”.
+    // Legătura citită în hotărâre (contract v1.14, sursa `ruling`): confirmată la una, la cealaltă doar „single”.
     addRel(ctx, decision.id, 9900000 + n, 'ccr_admite', null, '2020-07-01', { evidence_sources: '["ruling"]', confidence: n === 916 ? 'confirmed' : 'single' });
   }
   // Abrogări despre care datele spun de ce n-au (încă) efect, sau nu spun.
@@ -62,6 +62,11 @@ const mutate = (ctx) => {
   // Abrogat, fără zi.
   act(9900920, 920, { status: 'abrogat', status_source: 'portal', status_by: LAW, status_from: null });
   repeal(LAW, 9900920);
+  // OG nr. 19/2007: o lege o respinge, alta, din același Monitor, o abrogă de peste trei zile. OUG 929: numai abrogată; 930: abrogată și respinsă de aceeași lege.
+  for (const n of [928, 929, 930]) oug(9900000 + n, n, { status: 'abrogat', status_source: 'portal', status_by: LAW, status_from: '2020-02-06' }), repeal(LAW, 9900000 + n, { effective_on: '2020-02-06', effective_source: 'text' });
+  addRel(ctx, 9900920, 9900928, 'respinge', null, '2020-02-03');
+  text(9900928, 'Textul ordonanței.');
+  addRel(ctx, LAW, 9900930, 'respinge', null, '2020-02-03');
   // Un ordin comun care abrogă, trecut cu două numere: niciunul nu dă starea, amândouă își spun îndoiala.
   repeal(9900920, 9900912, { published_on: '2020-02-02' });
   // Legea nr. 94/1992: pe lângă abrogarea căzută, una semnalată ca greșită. Legea nr. 60/1881: una pe care sursele o au, dar neconfirmată.
@@ -203,6 +208,21 @@ test('hotărârea Curții: „nu este neconstituțională” și „neconstituț
   assert.equal(says('este neconstituțională în ansamblul ei.'), 'decizie-ccr-936-2020');
   assert.equal(says('nu este neconstituțională.'), null);
   assert.equal(says('este neconstituțională în ceea ce privește alin. (2).'), null);
+});
+
+test('o ordonanță abrogată de o lege și respinsă de alta, din aceeași zi: antetul, API-ul și MCP-ul le spun pe amândouă', async () => {
+  const note = 'Parlamentul a și respins ordonanța, prin Legea nr. 920/2020.';
+  const head = (slug) => strip(/<p data-stare[^>]*>.*?<\/p>/s.exec(page(slug))[0]).trim();
+  assert.equal(head('oug-928-2020'), `Abrogată de la 6 februarie 2020 prin Legea nr. 913/2020. ${note}`);
+  const { status } = actJson(g, g.bySlug('oug-928-2020'), {}, TODAY).act;
+  assert.deepEqual([status.value, status.by.act_id, status.from, status.note], ['abrogat', 'lege-913-2020', '2020-02-06', note]);
+  const mcp = await tool('get_act', { id: 'oug-928-2020' });
+  assert.deepEqual([mcp.act.status.value, mcp.act.status.note], ['abrogat', note]);
+  assert.ok((await tool('get_act_text', { id: 'oug-928-2020' })).warnings.includes(note));
+  for (const slug of ['oug-929-2020', 'oug-930-2020']) {
+    assert.equal(head(slug), 'Abrogată de la 6 februarie 2020 prin Legea nr. 913/2020', slug);
+    assert.ok(!('note' in actJson(g, g.bySlug(slug), {}, TODAY).act.status), slug);
+  }
 });
 
 test('poarta de la activare primește aceste acte', () => assert.deepEqual(statusProblems(g.db), []));

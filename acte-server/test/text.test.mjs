@@ -185,7 +185,7 @@ function world(ctx) {
   act(ID.incorporata, 947, 2009, 'pentru modificarea unei ordonanțe (act de test)', '2009-03-24', { slug: 'oug-947-2009', kind: 'oug', kind_label: 'Ordonanța de urgență a Guvernului', cite: 'Ordonanța de urgență a Guvernului nr. 947/2009', status: 'incorporat', status_source: 'amended_act', status_by: ID.forma, status_from: '2009-03-24' });
   act(ID.urmeaza, 948, 2009, 'privind aprobarea Ordonanței de urgență a Guvernului nr. 947/2009 (act de test)', '2009-06-24', { status: 'urmeaza_ordonanta', status_source: 'ordinance', status_by: ID.incorporata, status_from: '2009-06-24' });
 
-  // Legea nr. 99/1999: art. 1–16, apoi Titlul VI, cu articolele numerotate din nou de la 1, ca o singură unitate (contract v1.16).
+  // Legea nr. 99/1999: art. 1–16, apoi Titlul VI, cu articolele numerotate din nou de la 1, ca o singură unitate (contract v1.14).
   act(ID.renumerotata, 949, 1999, 'privind unele măsuri pentru accelerarea reformei (act de test)', '1999-05-27');
   text(ID.renumerotata, 0, [
     { k: 'h', id: 'titlul-1', level: 1, label: 'Titlul I', title: 'Privatizarea' }, art(1, 'Privatizarea se face astfel.'), art(2, 'Se înființează o agenție.'),

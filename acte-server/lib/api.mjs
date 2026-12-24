@@ -8,7 +8,7 @@ import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate, gazetteText, todayRo, articl
 import { actUrl, robotsFor, blockAnchors, tableRows } from './render.mjs';
 import { articleElsewhere, articleRange, currentId, innerArticles, itemLabel, labelFromId, oversizedUnits, withHeadings, UNIT_ID } from './textul.mjs';
 import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
-import { plain, repealAside, repealEnd, repealSentence } from './abrogari.mjs';
+import { alsoRejected, plain, repealAside, repealEnd, repealSentence } from './abrogari.mjs';
 
 const KIND_WEIGHT = { cod: 6, lege: 5, oug: 5, og: 4, hg: 4, 'decret-lege': 3, 'decizie-ccr': 3 };
 const KIND_RE = /^[a-z0-9-]{1,40}$/;
@@ -41,7 +41,7 @@ const into = (v) => (v?.value === 'incorporat' ? { incorporated_into: actRef(v.i
 
 function statusJson(g, act, today = todayRo()) {
   const v = g.statusView(act, today);
-  // v1.15: o abrogare publicată, dar fără efect, încă sau deloc. `repealed_from`: { by, from }, ziua care vine; `note`: ce spunem despre ea.
+  // v1.14: o abrogare publicată, dar fără efect, încă sau deloc. `repealed_from`: { by, from }, ziua care vine; `note`: ce spunem despre ea.
   const end = !v || v.value === 'in_vigoare' ? repealEnd(g, act) : null;
   const ahead = end && (end.day || !v)
     ? { ...(end.day ? { repealed_from: { by: actRef(end.by), from: end.day } } : {}), note: repealSentence(act, end, { today, inForce: !!v, t: plain, link: shortCite }) }
@@ -50,7 +50,8 @@ function statusJson(g, act, today = todayRo()) {
   if (v.follows) return { value: 'urmeaza_ordonanta', source: act.status_source === 'decree' ? 'decree' : 'ordinance', by: actRef(v.follows), from: act.status_from, confirmed: true, ordinance_status: v.inner || 'necunoscut', ...into(g.statusView(v.follows)) };
   // La „în vigoare”, status_from și status_by sunt ale ultimei dovezi, nu ale intrării în vigoare (act.in_force_from).
   const evidence = v.value === 'in_vigoare';
-  return { value: v.value, source: act.status_source, by: act.status_by && !evidence ? actRef(g.byId(act.status_by)) : null, from: evidence ? null : act.status_from, confirmed: true, ...into(v), ...ahead };
+  const rejected = alsoRejected(g, act, { today, t: plain, link: shortCite });
+  return { value: v.value, source: act.status_source, by: act.status_by && !evidence ? actRef(g.byId(act.status_by)) : null, from: evidence ? null : act.status_from, confirmed: true, ...into(v), ...ahead, ...(rejected ? { note: rejected } : {}) };
 }
 
 /** Ce a mai rămas dintr-un act din care aproape toate articolele au fost abrogate, ca pe pagina lui; altfel null. */

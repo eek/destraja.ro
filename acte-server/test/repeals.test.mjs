@@ -62,6 +62,8 @@ const mutate = (ctx) => {
   // Abrogat, fără zi.
   act(9900920, 920, { status: 'abrogat', status_source: 'portal', status_by: LAW, status_from: null });
   repeal(LAW, 9900920);
+  // Un ordin comun care abrogă, trecut cu două numere: niciunul nu dă starea, amândouă își spun îndoiala.
+  repeal(9900920, 9900912, { published_on: '2020-02-02' });
   // Legea nr. 94/1992: pe lângă abrogarea căzută, una semnalată ca greșită. Legea nr. 60/1881: una pe care sursele o au, dar neconfirmată.
   addRel(ctx, 9900920, 9900926, 'abroga', 'total', '2020-02-01', { confidence: 'contested' });
   act(9900923, 923);
@@ -146,6 +148,7 @@ test('rândul din lista de legături nu contrazice antetul', () => {
   assert.match(all('lege-912-2020'), /nr\. 913\/2020 abrogă acest act, dar nu am confirmat că o abrogă cu totul și că abrogarea se aplică deja/);
   assert.match(all('lege-921-2020'), /nr\. 913\/2020 abrogă acest act abia după ce se termină cadastrul în toată țara/);
   assert.match(all('lege-922-2020'), /nr\. 913\/2020 abrogă acest act, dar a fost revocată prin HG nr\. 798\/1998/);
+  assert.match(all('lege-912-2020'), /nr\. 920\/2020 abrogă acest act, dar nu am confirmat că o abrogă/, 'și a doua abrogare, nu doar cea mai nouă');
   for (const slug of ['lege-912-2020', 'lege-921-2020', 'lege-922-2020']) assert.ok(!/abrogă în întregime acest act/.test(all(slug)), slug);
 });
 

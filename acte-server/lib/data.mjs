@@ -327,7 +327,12 @@ export class Generation {
     if (!act || act.status === 'abrogat' || this.contested.acts.has(act.slug)) return null;
     const all = this.q.totalRepeals.all(act.id).filter((r) => this.isConfirmed(r));
     const r = all.sort((a, b) => (b.published_on || '').localeCompare(a.published_on || ''))[0];
-    return r ? { r, ahead: r.effective_on && this.dataDate && r.effective_on > this.dataDate ? r.effective_on : null } : null;
+    return r ? { r, ahead: this.dayAhead(r) } : null;
+  }
+
+  /** Ziua de la care are efect o relație, când e după datele noastre; altfel null. */
+  dayAhead(r) {
+    return r.effective_on && this.dataDate && r.effective_on > this.dataDate ? r.effective_on : null;
   }
 
   /** Toate relațiile spre act (și spre perechea lui), fără cele dintre cele două. */

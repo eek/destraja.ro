@@ -41,8 +41,10 @@ function struckDown(g, act) {
  *   { by, own } actul însuși e o ordonanță respinsă (OUG nr. 164/2000, abrogată întâi de o ordonanță respinsă și ea);
  *   { by, why } motivul scris de om în date („abia după ce se termină cadastrul …”), sau null când datele nu-l au.
  */
-export function repealEnd(g, act) {
-  const end = g.repealWithoutStatus(act);
+export function repealEnd(g, act, one = null) {
+  const last = g.repealWithoutStatus(act);
+  // Un act poate avea mai multe abrogări fără efect (un ordin comun, trecut cu fiecare număr al lui); `one`: cea despre care e vorba.
+  const end = last && one ? { r: one, ahead: g.dayAhead(one) } : last;
   const by = end && g.byId(end.r.from_id);
   if (!by) return null;
   if (end.ahead) return { by, day: end.ahead };
@@ -81,10 +83,10 @@ export function repealSentence(act, end, { today, inForce = false, t, link }) {
  * rămâne); `note`: propoziția pentru API și MCP, unde relația apare `total` și `confirmed`.
  */
 export function repealAside(g, r, { today, link }) {
-  if (r.effect !== 'abroga' || r.scope !== 'total' || r.to_id == null || r.target_ambiguous) return null;
+  if (r.effect !== 'abroga' || r.scope !== 'total' || r.to_id == null || r.target_ambiguous || !g.isConfirmed(r)) return null;
   const act = g.byId(r.to_id);
-  const end = act ? repealEnd(g, act) : null;
-  if (!end || end.by.id !== r.from_id) return null;
+  const end = act ? repealEnd(g, act, r) : null;
+  if (!end) return null;
   const inForce = g.statusView(act, today)?.value === 'in_vigoare';
   const note = () => repealSentence(act, end, { today, inForce, t: plain, link });
   if (end.day) return { whole: true, row: `, de la ${dateRo(end.day)}`, note: note() };

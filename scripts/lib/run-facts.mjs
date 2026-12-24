@@ -352,6 +352,32 @@ export function handTodo(state, day, file = '.cache/trimiteri/verify-bill-findin
   };
 }
 
+/**
+ * Ce a lăsat de făcut construcția paginii /trimiteri (.cache/trimiteri/oprite.json, scris de
+ * scripts/trimiteri/build-site-data.mjs): cazurile oprite, fiecare cu motivul, și legile care apar cu titlul oficial
+ * fiindcă nu le-a scris nimeni un nume. Apar în fiecare zi, până se rezolvă.
+ */
+export function heldTodos({ held = [], unnamed = [] } = {}, file = '.cache/trimiteri/oprite.json') {
+  const out = [];
+  if (held.length) {
+    out.push({
+      key: 'held',
+      title: `${held.length === 1 ? 'Un caz oprit' : `${held.length} cazuri oprite`} de pe /trimiteri`,
+      detail: `${held.length === 1 ? 'Nu apare' : 'Nu apar'} pe pagină până se corectează. Pe Mac, în ${file}.`,
+      lines: held.map((h) => ({ label: h.id, href: h.path ? `${SITE}${h.path}` : null, text: `${h.name}, ${h.place}`, note: h.why.join('; ') })),
+    });
+  }
+  if (unnamed.length) {
+    out.push({
+      key: 'names',
+      title: `${unnamed.length === 1 ? 'O lege' : `${unnamed.length} legi`} fără nume scris de mână pe /trimiteri`,
+      detail: 'Cazurile apar, cu titlul oficial al legii. Numele se scriu în LAWS, în src/lib/trimiteri-topics.ts.',
+      lines: unnamed.map((l) => ({ label: l.cite, href: `${SITE}/acte/${l.slug}`, text: `acum „${l.name}”, la „${l.topic}”` })),
+    });
+  }
+  return out;
+}
+
 const MODEL = { AGY: 'Gemini', Claude: 'Claude', Codex: 'ChatGPT' };
 const andList = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} și ${xs.at(-1)}` : (xs[0] ?? ''));
 

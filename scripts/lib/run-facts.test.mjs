@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { actLabel, billLabel, factsFromLog, handTodo, idleIssue, laneOf, LANES, missingAnalysisIssue, parseRunLog, repairIssues, runRecorder, sourceTodos, staleLine, stepQueue, timeline, unitLabel } from './run-facts.mjs';
+import { actLabel, billLabel, factsFromLog, handTodo, heldTodos, idleIssue, laneOf, LANES, missingAnalysisIssue, parseRunLog, repairIssues, runRecorder, sourceTodos, staleLine, stepQueue, timeline, unitLabel } from './run-facts.mjs';
 import { dayChart, duration, runEmail } from '../../email/run-report.mjs';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'run-log');
@@ -189,6 +189,24 @@ test('handTodo: doar cele de azi, unite pe proiect, lege și motiv', () => {
     note: 'nu am putut citi forma de azi a legii din arhivă',
   });
   assert.equal(handTodo(STATE, '2026-12-18'), null);
+});
+
+test('heldTodos: cazul oprit cu motivul lui, legea fără nume cu titlul sub care apare', () => {
+  const held = [{ id: 'BV-0106', name: 'Rezidențiatul', place: 'Pl-x 222/2020 · OG nr. 18/2009', path: '/camera/plx-222-2020', why: ['fișa spune 19 decembrie 2025, iar datele 3 august 2025'] }];
+  const unnamed = [{ slug: 'lege-9-2027', cite: 'Legea nr. 9/2027', name: 'Pensiile militare de stat', topic: 'Pensii' }];
+  const [a, b] = heldTodos({ held, unnamed });
+  assert.equal(a.title, 'Un caz oprit de pe /trimiteri');
+  assert.deepEqual(a.lines, [
+    { label: 'BV-0106', href: 'https://destraja.ro/camera/plx-222-2020', text: 'Rezidențiatul, Pl-x 222/2020 · OG nr. 18/2009', note: 'fișa spune 19 decembrie 2025, iar datele 3 august 2025' },
+  ]);
+  assert.equal(b.title, 'O lege fără nume scris de mână pe /trimiteri');
+  assert.equal(b.lines[0].text, 'acum „Pensiile militare de stat”, la „Pensii”');
+  assert.deepEqual(heldTodos({ held: [], unnamed: [] }), []);
+  assert.deepEqual(heldTodos(), []);
+  // Raportul de la sfârșit le arată, cu motivul.
+  const { subject, text } = runEmail({ kind: 'failed', day: DAY, facts: JSON.stringify({ ...FACTS, todo: [b, a] }), problems: ['1 fără analiză'] });
+  assert.match(subject, /2 de făcut/);
+  assert.match(text, /BV-0106[\s\S]*fișa spune 19 decembrie 2025[\s\S]*Pensiile militare de stat/);
 });
 
 test('sourceTodos: un card pe proiect, cu pagina lui', () => {

@@ -111,7 +111,7 @@ import { analysesWithoutLaw } from './lib/redo.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { retryAfterSleep, runStep, signalAll, tree } from './lib/step-runner.mjs';
 import { sourceLine } from './lib/senat-vm.mjs';
-import { GIT_ISSUE, billLabel, handTodo, idleIssue, missingAnalysisIssue, repairIssues, reportsTodo, runRecorder, sourceTodos, staleLine, stepQueue } from './lib/run-facts.mjs';
+import { GIT_ISSUE, billLabel, handTodo, heldTodos, idleIssue, missingAnalysisIssue, repairIssues, reportsTodo, runRecorder, sourceTodos, staleLine, stepQueue } from './lib/run-facts.mjs';
 
 guardArgs(import.meta.url, ['--no-deploy', '--test-alert', '--skip-news', '--skip-positions', '--skip-mps', '--skip-pairwise', '--skip-oug-backfill', '--skip-trimiteri']);
 
@@ -176,6 +176,8 @@ const NET_DOWN = /ENOTFOUND|EAI_AGAIN|ENETUNREACH|ENETDOWN/;
 const RUN_API = process.env.STRAJA_RUN_API ?? 'https://destraja.ro/api/run';
 // Semnalările din proiecte lăsate omului de verificarea pe PDF (scripts/trimiteri/verify-bill-findings.mjs).
 const HAND_STATE = '.cache/trimiteri/verify-bill-findings-state.json';
+// Cazurile oprite de pe /trimiteri și legile fără nume (scripts/trimiteri/build-site-data.mjs).
+const HELD_CASES = '.cache/trimiteri/oprite.json';
 // Un salt al ceasului mai mare de atât între două bătăi de 15 secunde e somnul Mac-ului (ca în lib/awake-clock.mjs).
 const SLEEP_GAP_MS = 90_000;
 // După un somn, pasul următor așteaptă ca Mac-ul să stea treaz atât, fără întrerupere: trezirile de câteva secunde de sub
@@ -1309,6 +1311,15 @@ async function upkeep() {
       }
       log(`Semnalări din proiecte verificate pe PDF: ${r.checked} (${r.tp} confirmate, ${r.fp} infirmate, ${r.unclear} nesigure, ${r.human} de verificat de mână, ${r.errors} erori, ${r.left} rămase)`);
     } else if (!bv.ok) log('Semnalări din proiecte verificate pe PDF: pasul a eșuat; cazurile rămân în coadă');
+
+    // Pagina s-a construit ultima oară după cazurile de azi: ce n-a trecut verificările nu apare. Rezumatul zilei și
+    // notificarea le numesc; e-mailul, care pleacă doar când e o problemă, le arată la „De făcut de tine”.
+    const left = readJsonOr(path.join(ROOT, HELD_CASES), {});
+    for (const h of left.held ?? []) log(`Oprit de pe /trimiteri: ${h.id} (${h.place}): ${h.why.join('; ')}`);
+    for (const item of heldTodos(left, HELD_CASES)) {
+      summary.push(`${item.title[0].toLowerCase()}${item.title.slice(1)} (${item.lines.map((l) => l.label).join(', ')})`);
+      rec.todo(item);
+    }
   }
 
   // Jurnalul complet de pe /noutati: câte un rând în română pentru fiecare schimbare nouă din cod (Gemini).

@@ -27,6 +27,8 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
     hotărât Curtea), `formula` (semnăturile) și `opinie-1`, `opinie-2` … (opiniile judecătorilor, cu numele lor în `label`).
     `/text?unitati=dispozitiv` dă doar hotărârea; `opinie-separata` și `opinie-concurenta` duc la prima opinie cu numele acesta.
     La deciziile neîmpărțite încă, `dispozitiv` e în `missing`. O adresă veche spre un articol (`#art-5`) duce la decizie.
+  - Un bloc `pre` (organigramă sau formular desenat cu │ ─ ┼) vine în `text` rând cu rând, cu spațiile lui; pe pagină are litere de
+    aceeași lățime și derulează în caseta lui.
   - `missed_form` (în `current_text` și la `/text?forma=ultima`): `{ form_id, valid_from, url }`, forma consolidată mai nouă
     decât textul arătat, pe care copia noastră nu o are întreagă; `null` când textul e cel mai nou.
   - `numbers` (la `/api/acte/<slug>` și la rezultatele căutării): `[{ number, year, issuer }]`, toate numerele unui act semnat

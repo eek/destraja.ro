@@ -29,7 +29,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -153,6 +153,9 @@ function world(ctx) {
   ]);
   act(ID.decizieVeche, 944, 2023, 'referitoare la excepția de neconstituționalitate (act de test)', '2023-07-01', { ...ccr, slug: 'decizie-ccr-944-2023' });
   text(ID.decizieVeche, 0, [part('preambul', 'Preambul', 'Curtea constată următoarele.', 'DECIDE:', 'Respinge excepția de neconstituționalitate a art. 2.')]);
+
+  act(ID.schema, 945, 2020, 'privind organigrama (act de test)', '2020-02-01');
+  text(ID.schema, 0, [art(1, 'Se aprobă organigrama.'), { k: 'u', u: { id: 'anexa', kind: 'anexa', label: 'Anexa', blocks: [{ t: 'pre', text: '   ┌──────────┐\n   │ MINISTRU │ ...\n   └────┬─────┘\n  <a) Cabinet>  (la 01-01-2020,' }] } }]);
 
   // Un act cu două anexe numerotate (un regulament, un tabel) care citează și un articol din legea pe care o modifică.
   const annexN = (n, ...texts) => ({ k: 'u', u: { id: `anexa-${n}`, kind: 'anexa', label: `Anexa nr. ${n}`, blocks: p(...texts) } });
@@ -482,6 +485,18 @@ test('nota portalului se termină unde vorbește iar actul: alineatul lipit de e
   const ready = [...p('(4) Statul e organizat.'), { t: 'note', text: 'Notă: Decizie de respingere: HP nr. 115/2024, din 16 iulie 2025. (5) rămâne' }, ...p('(5) În România')];
   assert.deepEqual(tidyBlocks(ready), ready);
   assert.deepEqual(tidyBlocks(p('Notă ...', 'Notă ...', '*) Anexa a fost comunicată.')), [{ t: 'note', text: 'Notă: *) Anexa a fost comunicată.' }]);
+});
+
+test('o schemă desenată din linii: caseta ei derulează, spațiile rămân, iar API-ul și MCP-ul îi dau textul', async () => {
+  const drawing = '   ┌──────────┐\n   │ MINISTRU │ ...\n   └────┬─────┘\n  <a) Cabinet>  (la 01-01-2020,';
+  const blocks = [...p('Organigrama:'), { t: 'pre', text: drawing }, ...p('b) altceva')];
+  assert.deepEqual(tidyBlocks(blocks), blocks, 'curățarea nu atinge desenul');
+  const h = String(R.renderBlocks(blocks, R.blockAnchors('art-1', blocks), []).join(''));
+  assert.match(h, /<div role="group" aria-label="Schemă desenată din linii" tabindex="0" class="[^"]*overflow-x-auto[^"]*"><pre class="[^"]*whitespace-pre font-mono/);
+  assert.ok(h.includes(`>\n${drawing.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`), 'rând cu rând, cu spațiile din față');
+  assert.deepEqual(textJson(g, g.byId(ID.schema), { unitati: 'anexa' }, TODAY).units[0].text, drawing);
+  assert.ok((await tool('get_act_text', { id: 'lege-945-2020', unit: 'anexa' })).units[0].text.includes('   │ MINISTRU │ ...\n'));
+  assert.ok(!/copia noastră/.test(plain(page(ID.schema))), 'o anexă desenată are text');
 });
 
 test('„Mergi la articolul”: cum scriu oamenii', () => {

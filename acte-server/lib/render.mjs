@@ -429,6 +429,11 @@ export function renderBlocks(blocks, anchors = [], linked = []) {
 ${head ? html`<thead>${rows.slice(0, head).map((row) => html`<tr>${row.map((c) => cell('th', c, ' scope="col"'))}</tr>`)}</thead>` : ''}
 <tbody>${rows.slice(head).map((row) => html`<tr>${row.map((c) => cell('td', c, ''))}</tr>`)}</tbody></table></div>`;
     }
+    // O organigramă sau un formular desenat cu │ ─ ┼: coloanele se țin doar cu litere de aceeași lățime și fără rânduri rupte,
+    // deci caseta lui derulează în lateral, nu pagina. Cu tabindex, se derulează și de la tastatură.
+    if (b.t === 'pre')
+      return html`<div role="group" aria-label="Schemă desenată din linii" tabindex="0" class="my-3 max-w-full overflow-x-auto rounded-lg border border-line bg-surface px-3 py-2 print:overflow-visible"><pre class="w-max whitespace-pre font-mono text-xs leading-tight text-body print:text-[8px]">
+${String(b.text ?? '')}</pre></div>`;
     if (b.t === 'note') return html`<p${anchors[i] ? raw(` id="${anchors[i]}"`) : ''} class="${b.amend ? 'mt-1 scroll-mt-24 text-xs leading-5 text-muted' : 'mt-2 scroll-mt-24 rounded-lg bg-sunken px-3 py-2 text-sm leading-6 text-muted'}">${linked[i] ?? richText(b.text)}</p>`;
     if (b.t === 'missing') {
       // v1.8: imaginile din actele portalului vin cu adresele lor (`links`), ca cititorul să le deschidă acolo.

@@ -104,8 +104,8 @@ export function articleOf(unit) {
       unsure ??= 'o parte din articol lipsește din copia noastră';
       continue;
     }
-    const table = b.t === 'table';
-    const text = table ? (b.rows ?? []).map((r) => r.join(' | ')).join('\n') : String(b.text ?? '').replace(FOLD, '\n').replace(ADOPTED, '\n');
+    const table = b.t === 'table' || b.t === 'pre'; // o schemă desenată din linii nu are alineate, ca un tabel
+    const text = b.t === 'pre' ? String(b.text ?? '') : table ? (b.rows ?? []).map((r) => r.join(' | ')).join('\n') : String(b.text ?? '').replace(FOLD, '\n').replace(ADOPTED, '\n');
     for (const raw of text.split('\n')) {
       const line = raw.replace(FOLD_ENDS, '').trim();
       if (!line || line === '...') continue;

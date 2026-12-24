@@ -216,6 +216,8 @@ export function courtOutcome(items) {
   const text = items.flatMap((it) => (it.u?.blocks || []).map((b) => b.text || '')).join('\n');
   const at = text.search(/D\s?E\s?C\s?I\s?D\s?E\s*:?\s/);
   if (at < 0) return null;
-  const said = text.slice(at).matchAll(/(?<!\p{L})(Admite|Respinge)((?:,? ca (?:fiind )?(?:devenită )?\p{L}+,?)?) (excep[țţ]i(?:a|ile)|obiec[țţ]i(?:a|ile)|sesizar(?:ea|ile)|cerer(?:ea|ile)|contesta[țţ]i(?:a|ile))((?: de neconstitu[țţ]ionalitate)?)/gu);
-  return [...new Set([...said].map(([, verb, as, what, of]) => `${verb.toLowerCase()}${as} ${what}${of}`.replace(/ţ/g, 'ț')))].join('; ') || null;
+  // „Admite, în parte, excepția”, „Respinge ca vădit nefondată excepția”, „Respinge recursul” (deciziile de până în 1997)
+  const said = text.slice(at).matchAll(/(?<!\p{L})(Admite|Respinge)((?: ?,? în parte ?,?)?(?: ?,? cu (?:majoritate|unanimitate) de voturi ?,?)?(?: ?,? ca [\p{L}, ]{3,60}?)?) (excep[țţ]i(?:a|ile)|obiec[țţ]i(?:a|ile)|sesiz[ăa]r(?:ea|ile)|cerer(?:ea|ile)|contesta[țţ]i(?:a|ile)|recurs(?:ul|urile))(?!\p{L})((?: de neconstitu[țţ]ionalitate)?)/gu);
+  const tidy = (s) => s.replace(/ţ/g, 'ț').replace(/ ,/g, ',');
+  return [...new Set([...said].map(([, verb, as, what, of]) => tidy(`${verb.toLowerCase()}${as} ${what}${of}`)))].join('; ') || null;
 }

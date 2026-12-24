@@ -113,6 +113,13 @@ export function portalOff(file = PORTAL_STATE) {
   }
 }
 
+const dayRo = new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** Aceeași stare, pentru raportul zilei: „Portalul Legislativ refuză programele din 22 decembrie 2026”; null când e pornit. */
+export function portalOffRo(file = PORTAL_STATE) {
+  const off = portalOff(file);
+  return off && `Portalul Legislativ refuză programele${off.oprit ? ` din ${dayRo.format(new Date(`${off.oprit}T12:00:00Z`))}` : ''}`;
+}
+
 /** O cerere către portal, la rând cu celelalte; niciuna cât e oprit. `state` și `pace`: pentru teste. */
 export async function politeFetch(url, init = {}, { state = PORTAL_STATE, pace = portalPace } = {}) {
   const off = portalOff(state);

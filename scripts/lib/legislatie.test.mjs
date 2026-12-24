@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PORTAL_STATE, PortalError, politeFetch, portalOff, requestStats } from './legislatie.mjs';
+import { PORTAL_STATE, PortalError, politeFetch, portalOff, portalOffRo, requestStats } from './legislatie.mjs';
 
 const URL_ACT = 'https://legislatie.just.ro/Public/DetaliiDocument/171282';
 const pace = { turn: async () => {}, done: () => {} };
@@ -48,4 +48,13 @@ test('o pană (500, 502) nu oprește portalul; o stare stricată îl ține oprit
 test('starea din repo se citește: oprit sau pornit, nu stricat', () => {
   const s = portalOff(PORTAL_STATE);
   if (s) assert.match(s.oprit, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test('starea, pentru raportul zilei: de când refuză programele; nimic cât e pornit', (t) => {
+  const { opts } = setup(t, { now: 200 });
+  assert.equal(portalOffRo(opts.state), null);
+  fs.writeFileSync(opts.state, '{"oprit":"2026-12-22","motiv":"HTTP 403"}');
+  assert.equal(portalOffRo(opts.state), 'Portalul Legislativ refuză programele din 22 decembrie 2026');
+  fs.writeFileSync(opts.state, 'stricat');
+  assert.equal(portalOffRo(opts.state), 'Portalul Legislativ refuză programele');
 });

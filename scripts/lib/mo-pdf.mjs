@@ -155,7 +155,8 @@ export function ougsIn(text) {
   return found;
 }
 
-/** Textul de scris în ordonanta.txt, cu același cap ca al portalului. */
+/** Textul de scris în ordonanta.txt, cu același cap ca al portalului; fără Monitor când nu-l știm. */
 export function ougText({ n, date, title, text }, mo) {
-  return `ORDONANȚĂ DE URGENȚĂ nr. ${n} din ${dayRo(date)} ${title} EMITENT GUVERNUL ROMÂNIEI\nPublicat în\nMONITORUL OFICIAL nr. ${mo.number} din ${dayRo(mo.date)}\n${text}`;
+  const head = ['ORDONANȚĂ DE URGENȚĂ nr.', n, 'din', dayRo(date), title, 'EMITENT GUVERNUL ROMÂNIEI'].filter(Boolean).join(' ');
+  return `${head}${mo?.number ? `\nPublicat în\nMONITORUL OFICIAL nr. ${mo.number}${mo.bis ? ' bis' : ''} din ${dayRo(mo.date)}` : ''}\n${text}`;
 }

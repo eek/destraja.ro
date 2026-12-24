@@ -375,8 +375,10 @@ export const oversizedUnits = (items) =>
 
 /** Ce a hotărât Curtea, din dispozitiv: „admite excepția de neconstituționalitate”; soluțiile diferite, unite; altfel null. */
 export function courtOutcome(items) {
-  const text = items.flatMap((it) => (it.u?.blocks || []).map((b) => b.text || '')).join('\n');
-  const at = text.search(/D\s?E\s?C\s?I\s?D\s?E\s*:?\s/);
+  // Contract v1.14: hotărârea are unitatea ei; se citește numai ea, de la început: sunt și „Decide:”, „HOTĂRĂȘTE:”.
+  const part = items.filter((it) => it.u?.id === 'dispozitiv');
+  const text = (part.length ? part : items).flatMap((it) => (it.u?.blocks || []).map((b) => squeeze(b.text || ''))).join('\n');
+  const at = part.length ? 0 : text.search(/D\s?E\s?C\s?I\s?D\s?E\s*:?\s/);
   if (at < 0) return null;
   // „Admite, în parte, excepția”, „Respinge ca vădit nefondată excepția”, „Respinge recursul” (deciziile de până în 1997)
   // Opinia separată vine după dispozitiv și poate spune contrariul („Admite sesizarea”, la decizie-ccr-455-2021).

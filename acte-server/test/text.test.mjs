@@ -766,6 +766,15 @@ test('ce a hotărât Curtea Constituțională, din dispozitiv', () => {
   assert.equal(courtOutcome(items('DECIDE: Constată că dispozițiile art. 2 sunt constituționale. Cererea a fost respinsă ca tardivă.')), null);
   assert.equal(courtOutcome(items('DECIDE: Respinge, ca neîntemeiată, sesizarea de neconstituționalitate. OPINIE SEPARATĂ Curtea trebuia să pronunțe: 1. Admite sesizarea.')), 'respinge, ca neîntemeiată, sesizarea de neconstituționalitate');
   assert.equal(courtOutcome(items('Fără dispozitiv.')), null);
+  // Contract v1.14: hotărârea are unitatea ei. Decizia nr. 455/2021 (opinia separată nu e hotărârea), nr. 43/1997 și nr. 37/2024 („Decide:”, „HOTĂRĂȘTE:”).
+  const split = (ruling, opinion = '') => [['preambul', 'Curtea reține că, prin Decizia nr. 5, a decis: Admite cererea.'], ['dispozitiv', ruling], ['opinie-1', opinion]].map(([id, text]) => ({ k: 'u', u: { id, blocks: p(text) } }));
+  assert.equal(courtOutcome(split('CURTEA CONSTITUȚIONALĂ În numele legii DECIDE: Admite sesizarea de neconstituționalitate.', 'Considerăm că se impunea: Admite sesizarea formulată. DECIDE: Respinge sesizarea.')), 'admite sesizarea de neconstituționalitate');
+  assert.equal(courtOutcome(split('CURTEA În numele legii Decide: Admite recursul declarat de X.')), 'admite recursul');
+  assert.equal(courtOutcome(split('CURTEA CONSTITUȚIONALĂ În numele legii HOTĂRĂȘTE: Respinge, ca neîntemeiată, excepția de neconstituționalitate ridicată de X.')), 'respinge, ca neîntemeiată, excepția de neconstituționalitate');
+  assert.equal(courtOutcome(split('CURTEA CONSTITUȚIONALĂ În numele legii DECIDE: Constată că art. 2 e constituțional.', 'DECIDE: Admite excepția de neconstituționalitate.')), null);
+  const t0 = performance.now();
+  assert.equal(courtOutcome(split(`DECIDE: Respinge sesizarea.${'\n'.repeat(60000)}x`)), 'respinge sesizarea');
+  assert.ok(performance.now() - t0 < 1000, 'miile de rânduri goale nu țin serverul ocupat');
 });
 
 // Uneltele MCP (worker/mcp-acts.ts), pe aceleași acte, cu API-ul chemat direct.

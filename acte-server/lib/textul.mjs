@@ -142,7 +142,8 @@ function headingSegment(label) {
   if (/\s[cdm](?![\p{L}\d])/u.test(name)) return null;
   const m = /^(partea|cartea|titlul|capitolul|sectiunea|subsectiunea|paragraful) (?:a )?([ivxlcdm]+|\d+)\b/.exec(norm(name));
   if (!m || !/^\d/.test(m[2]) && !ROMAN_NUMBER.test(m[2])) return null;
-  return `${m[1]}-${/^\d/.test(m[2]) ? m[2] : romanToInt(m[2])}${sup ? `^${parseInt(sup, 10)}` : ''}`;
+  // „Secțiunea C”, după A și B, nu e a suta: niciun act nu are atâtea, iar C, D, L și M singure sunt mereu litere.
+  return `${m[1]}-${/^(?:\d|[cdlm]$)/.test(m[2]) ? m[2] : romanToInt(m[2])}${sup ? `^${parseInt(sup, 10)}` : ''}`;
 }
 
 /** Titlurile primesc id-uri după locul lor („titlul-4/capitolul-3”), ca să se poată lega; notele citite ca titluri, `note`. */

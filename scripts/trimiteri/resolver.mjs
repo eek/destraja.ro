@@ -281,9 +281,10 @@ const SELF_TAIL_RE =
 const SAME_ACT_TAIL_RE =
   /(?:acel(?:a[șş]i|uia[șş]i)\s+(?:act\s+normativ|cod)|acee?a[șş]i\s+(?:lege|ordonan[țţ][ăa](?:\s+de\s+urgen[țţ][ăa])?|hot[ăa]r[âa]re)|aceleia[șş]i\s+(?:legi|ordonan[țţ]e(?:\s+de\s+urgen[țţ][ăa])?|hot[ăa]r[âa]ri)|actul(?:ui)?\s+normativ\s+(?:men[țţ]ionat|sus-men[țţ]ionat|prev[ăa]zut))(?![\p{L}])/iuy;
 
-// Act generic numit după trimitere („din legea specială”, „din regulament”, „din ordinul”, „din normele”)
+// Act generic numit după trimitere („din legea specială”, „din regulament”, „din ordinul”, „din normele”, „din același
+// regulament”: cel numit înainte, pe care nu-l avem)
 const GENERIC_TAIL_RE =
-  /(?:Leg(?:ea|ii|e)(?![\p{L}])|Cod(?:ul|ului)(?![\p{L}])|Constitu[țţ]i|Cart(?:a|ei)(?![\p{L}])|Conven[țţ]i|Tratat|Directiv|Decizi|Pact(?:ul|ului)(?![\p{L}])|Ordonan[țţ]|Hot[ăa]r[âa]r|Ordin(?:ul|ului)(?![\p{L}])|Norm(?:ele|elor|a|ei)(?![\p{L}])|Regulament|Reglement[ăa]r|Statut(?:ul|ului)(?![\p{L}])|Contract(?:ul|ului)(?![\p{L}])|Protocol(?:ul|ului)(?![\p{L}])|Acord(?:ul|ului)(?![\p{L}])|Metodologi|Procedur|O\.?U\.?G(?![\p{L}])|H\.?G(?![\p{L}])|O\.?G(?![\p{L}])|Decret|actul(?:ui)?\s+normativ)/iuy;
+  /(?:(?:acel(?:a|uia)|acee?a|aceleia)[șş]i\s+(?:regulament|statut|ordin|directiv|decizi|conven[țţ]i|acord|tratat|protocol|contract|norm|metodologi|document|anex)|Leg(?:ea|ii|e)(?![\p{L}])|Cod(?:ul|ului)(?![\p{L}])|Constitu[țţ]i|Cart(?:a|ei)(?![\p{L}])|Conven[țţ]i|Tratat|Directiv|Decizi|Pact(?:ul|ului)(?![\p{L}])|Ordonan[țţ]|Hot[ăa]r[âa]r|Ordin(?:ul|ului)(?![\p{L}])|Norm(?:ele|elor|a|ei)(?![\p{L}])|Regulament|Reglement[ăa]r|Statut(?:ul|ului)(?![\p{L}])|Contract(?:ul|ului)(?![\p{L}])|Protocol(?:ul|ului)(?![\p{L}])|Acord(?:ul|ului)(?![\p{L}])|Metodologi|Procedur|O\.?U\.?G(?![\p{L}])|H\.?G(?![\p{L}])|O\.?G(?![\p{L}])|Decret|actul(?:ui)?\s+normativ)/iuy;
 
 // Sufixe opționale de sub-unitate pe care `citari.ts` nu le consumă (`^b`, `-14`, `lit. a)` / `lit. kk)` după `pct. 77`, `prima teză`, `teza a II-a`, `subpct. 1`, `ale art. II`).
 const LIT_TOK = String.raw`[a-z\u0103\u00e2\u00ee\u0219\u021b]{1,2}(?:\^\d+)?\)`;

@@ -107,6 +107,9 @@ test('extractReferences handles external, internal, same-act backref, no-guessin
     assert.equal(e5.refs.length, 2);
     assert.equal(e5.refs[1].targetAct.slug, 'lege-227-2015');
     assert.equal(e5.refs[1].via, 'same_act_backref');
+    // `din același regulament` e un act pe care nu-l avem, nu articolul 12 al actului nostru
+    const other = extractReferences('Se aplică art. 12 din același regulament și alin. (2) al aceluiași articol.', idx, src);
+    assert.equal(other.refs.length, 0);
 
     // Repeal clause is classified non-normative (`repeal_clause`), not `active`
     const e6 = extractReferences('La data intrării în vigoare a prezentei legi se abrogă Legea nr. 571/2003.', idx, src);

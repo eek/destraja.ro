@@ -28,7 +28,7 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   // DE VERIFICAT înainte de publicare, pe generația publicată: data zilei (și cea din numele capturilor), „26 de acte”,
-  // „406 legi”, „peste 700”, „doar articolul 6”, OG nr. 1/2020. Pe NAS: ~/work/akn-site59/probe/cifre.mjs <generația nouă> 50.
+  // „406 legi” (pe generația 58 numărătoarea de mai jos dă 557), „peste 700”, „doar articolul 6”, OG nr. 1/2020. Pe NAS: ~/work/akn-site59/probe/cifre.mjs <generația nouă> 50.
   {
     date: '2026-12-24',
     items: [

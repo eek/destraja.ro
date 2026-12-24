@@ -16,10 +16,60 @@ const FOLD_MARK_ANNEX = /(?<=[;:,)”"]|(?:\p{L}{4}|[\d)])\.)(?: \.\.\.)+$/u;
 // Spațiul rămas din legăturile portalului: „prevăzute la lit. f) , semințe”.
 const STRAY_SPACE = / (?=[,;.](?:\s|$))/g;
 
+// ---- unde se termină nota de sub „Notă ...”
+
+const AFTER_SENTENCE = '(?<=[.;)”"]\\s|\\s\\.\\.\\.\\s)';
+// „Decizie de respingere: HP nr. 115/2024, publicată în Monitorul Oficial nr. 666 din 16 iulie 2025.”: nota are mereu forma asta.
+const REJECTION = /^Decizi[ei] de respingere:.*?\sdin\s\d{1,2}\s\p{Ll}+\s\d{4}(?:\s?\.)?\s+/su;
+// Nimeni nu semnează o notă: urmează formula finală a actului, sau completul care a dat decizia Curții Constituționale.
+const SIGNATURE = new RegExp(`${AFTER_SENTENCE}(?=(?:p\\. )?(?:PRIM-MINISTRU|PREȘEDINTELE) \\p{Lu}|Contrasemnează:)`, 'u');
+const COURT = /\s(?=(?:\p{Lu}[\p{L}.-]+\s){2,4}-\s(?:președinte|judecător)(?!\p{L})|Completul de judecată,)/u;
+const LETTERS = [...'abcdefghijklmnopqrsștțuvwxyz'];
+// Numerotarea unui text: „(4) Statul …”, „d) …”, „12. Societățile …”; „art. 144 lit. c) din …” nu e numerotare.
+const REFERENCE = '(?<!(?:[Nn]r|[Aa]rt|[Aa]lin|[Ll]it|[Pp]ct|[Pp]ag|[Cc]ap)\\.\\s)';
+const NUMBERINGS = [
+  { mark: '\\((\\d+)(?:\\^\\d+)?\\)\\s+["„]?\\p{Lu}', from: '(?:^|\\s)', next: (n) => Number(n) + 1 },
+  { mark: '([a-zșț])(?:\\^\\d+)?\\)\\s+\\S', from: '(?:^|[.;:]\\s)', next: (x) => LETTERS[LETTERS.indexOf(x) + 1] },
+  { mark: '(\\d+)\\.\\s+["„]?\\p{Lu}', from: '(?:^|[.;:]\\s|-\\s)', next: (n) => Number(n) + 1 },
+].map(({ mark, from, next }) => ({ first: new RegExp(AFTER_SENTENCE + REFERENCE + mark, 'u'), all: new RegExp(from + REFERENCE + mark, 'gu'), next }));
+
+/** În citat: s-a deschis o ghilimea care nu s-a închis („Reproducem art. 40: "Art. 40 - (1) …”). */
+function insideQuote(t) {
+  let depth = 0;
+  for (const m of t.matchAll(/[„“”"«»]/g)) {
+    const opens = m[0] === '„' || m[0] === '«' || (m[0] === '"' && /^$|[\s(]/.test(t[m.index - 1] ?? '') && /\S/.test(t[m.index + 1] ?? ''));
+    depth = Math.max(0, depth + (opens ? 1 : -1));
+  }
+  return depth > 0;
+}
+
+/**
+ * Unde se termină nota, în paragraful de sub „Notă ...”; lungimea lui, dacă e toată notă. În textele preluate dintr-o copie a
+ * portalului, paragraful are și ce urma în act: „… nr. 666 din 16 iulie 2025. (5) În România, respectarea Constituției …”.
+ * Îl tăiem doar unde se vede că vorbește iar actul: numerotarea merge mai departe de unde rămăsese deasupra notei
+ * (`before`), urmează semnătura sau nota are o formă cunoscută. Un alineat citat în notă rămâne în notă.
+ */
+function noteEnd(t, before) {
+  const ends = [REJECTION.exec(t)?.[0].length, SIGNATURE.exec(t)?.index, COURT.exec(t)?.index].filter((x) => x > 0);
+  for (const { first, all, next } of NUMBERINGS) {
+    const m = first.exec(t);
+    // Numerele care încep în notă („… se aplică astfel: a) …; b) …”) sunt ale ei.
+    if (!m || t.slice(0, m.index).match(all) || insideQuote(t.slice(0, m.index))) continue;
+    const last = [...before.matchAll(all)].at(-1)?.[1];
+    const due = last == null ? null : String(next(last));
+    // Nota despre alin. 4, scos din text: urmează (5), nu (4).
+    const skipped = due != null && new RegExp(`alin\\S*\\s\\(?${due}(?!\\d)`).test(t.slice(0, m.index)) ? String(next(due)) : null;
+    // La începutul textului sau după două puncte („… care vor cuprinde: ----”) numerotarea începe.
+    const starts = (!before || /:[\s─_=*.-]*$/.test(before)) && /^[1a]$/.test(m[1]);
+    if (starts || (due != null && [due, skipped].includes(m[1]))) ends.push(m.index);
+  }
+  return ends.length ? Math.min(...ends) : t.length;
+}
+
 /**
  * Blocurile fără urmele paginii portalului: nota „(la 26-11-2022,” / „Litera i) … a fost modificată de …” / „)”, venită ca
  * trei paragrafe (și cu „...” după ea), devine un singur bloc `note` (cu `amend`); „Notă ...” devine începutul notei de sub
- * el; „ ...” de la capătul paragrafelor dispare. Tabelele rămân cum sunt.
+ * el (noteEnd), iar ce urmează după ea rămâne textul actului; „ ...” de la capătul paragrafelor dispare. Tabelele rămân cum sunt.
  */
 export function tidyBlocks(blocks, { annex = false } = {}) {
   const out = [];
@@ -43,7 +93,12 @@ export function tidyBlocks(blocks, { annex = false } = {}) {
       i += close;
       if (isP(blocks[i + 1]) && text(blocks[i + 1]) === '...') i++;
     } else if (text(b) === 'Notă ...') {
-      if (isP(blocks[i + 1]) && !NOTE_OPEN.test(text(blocks[i + 1]))) out.push({ t: 'note', text: `Notă: ${text(tidy(blocks[++i]))}` });
+      if (!isP(blocks[i + 1]) || NOTE_OPEN.test(text(blocks[i + 1])) || text(blocks[i + 1]) === 'Notă ...') continue;
+      const before = blocks.slice(0, i).filter(isP).map(text).join(' ');
+      const t = text(blocks[++i]);
+      const end = noteEnd(t, before);
+      out.push({ t: 'note', text: `Notă: ${text(tidy({ text: t.slice(0, end).trim() }))}` });
+      if (end < t.length) out.push(tidy({ ...blocks[i], text: t.slice(end).trim() }));
     } else out.push(tidy(b));
   }
   return out;

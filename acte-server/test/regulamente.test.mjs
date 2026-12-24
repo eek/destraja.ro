@@ -36,7 +36,7 @@ const mutate = (ctx) => {
   page(9900955, 'acord', 'Acordul', 'Acordul din 23 martie 2023', { title: 'în domeniul securității sociale' });
   act(9900956, 956, { title: 'pentru ratificarea Acordului în domeniul securității sociale', status: 'ratificat', status_source: 'title', status_from: '2020-05-20' });
   addRel(ctx, 9900956, 9900955, 'aproba', null, '2020-02-03', { evidence_sources: '["text"]' });
-  for (const [id, kind, label] of [[9900957, 'conventie', 'Convenția'], [9900958, 'amendamente', 'Amendamentele'], [9900959, 'contract-de-finantare', 'Contractul de finanțare'], [9900960, 'oug', 'Ordonanța de urgență a Guvernului']])
+  for (const [id, kind, label] of [[9900957, 'conventie', 'Convenția'], [9900958, 'amendamente', 'Amendamentele'], [9900959, 'contract-de-finantare', 'Contractul de finanțare'], [9900960, 'oug', 'Ordonanța de urgență a Guvernului'], [9900963, 'og', 'Ordonanța Guvernului']])
     page(id, kind, label, `${label} din 22 martie 1985`), addRel(ctx, 9900956, id, 'aproba', null, '2020-02-03', { evidence_sources: '["text"]' });
 };
 const fx = buildFixture({ outDir: path.join(tmp, 'fx'), generation: 59, synthetic: false, mutate });
@@ -54,6 +54,7 @@ const LABELS = {
   9900957: 'Republica Socialistă România adera la Convenția privind protecția stratului de ozon, adoptată la Viena la 22 martie 1985',
   9900958: 'Acceptate prin LEGEA nr. 956 din 3 februarie 2020',
   9900959: 'Se aprobă Contractul de finanțare dintre România și Banca Europeană de Investiții, semnat la 22 martie 1985',
+  9900963: 'Se aprobă O.G. nr. 6/1985 pentru aderarea României la Convenția de la Viena', // OG nr. 40/2006
   9900960: 'Se aprobă Ordonanța de urgență a Guvernului nr. 5/1985',
 };
 g.evidence = (id) => {
@@ -109,4 +110,6 @@ test('tratatul: „Ratificat prin Legea nr. …”, iar legea îl ratifică, nu 
   assert.match(strip(page('act-9900959')), /Aprobat prin Legea nr\. 956\/2020\./);
   assert.doesNotMatch(strip(page('act-9900960')), /Aprobată prin/); // legea de aprobare a unei ordonanțe se spune ca până acum
   assert.match(strip(page('act-9900960')), /Legea nr\. 956\/2020 aprobă acest act/);
+  assert.doesNotMatch(strip(page('act-9900963')), /a aderat|aderă la/, 'ordonanța pentru aderare nu e tratatul');
+  assert.match(strip(page('act-9900963')), /Legea nr\. 956\/2020 aprobă acest act/);
 });

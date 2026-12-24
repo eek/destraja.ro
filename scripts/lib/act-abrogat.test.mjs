@@ -23,7 +23,20 @@ test('propoziția: trecut, viitor, fără zi, și acordul cu numele actului', ()
 test('fără reproș: proiectul depus înainte e spus ca atare, doar când știm amândouă zilele', () => {
   assert.match(say(lege50, '2023-02-01'), / Proiectul a fost depus înainte de apariția legii noi\.$/);
   assert.match(say({ ...lege50, by: { slug: 'oug-4-2026', cite: 'Ordonanța de urgență a Guvernului nr. 4/2026' } }, '2023-02-01'), /ordonanței noi\.$/);
-  for (const [filed, published] of [['2026-10-01', '2026-08-10'], [null, '2026-08-10'], ['2023-02-01', null]]) assert.doesNotMatch(say({ ...lege50, published }, filed), /Proiectul/);
+  for (const filed of ['2026-10-01', null]) assert.doesNotMatch(say(lege50, filed), /Proiectul/);
+  // Fără ziua apariției, hotărăște ziua abrogării.
+  assert.match(say({ ...lege50, published: null }, '2023-02-01'), /înainte de abrogare\.$/);
+});
+
+test('propoziția despre depunere urmează ziua arătată (OG nr. 15/2002, abrogată de o lege din 2023 de la 1 octombrie 2026)', () => {
+  const og15 = { slug: 'og-15-2002', cite: 'Ordonanța Guvernului nr. 15/2002', by: { slug: 'lege-226-2023', cite: 'Legea nr. 226/2023' }, on: '2026-10-01', published: '2023-07-18' };
+  // B545/2026, din 5 octombrie 2026: după abrogare, deci nimic.
+  assert.equal(say(og15, '2026-10-05'), 'Ordonanța Guvernului nr. 15/2002 a fost abrogată de la 1 octombrie 2026 prin Legea nr. 226/2023.');
+  assert.match(say(og15, '2026-09-30'), / Proiectul a fost depus înainte de abrogare\.$/);
+  assert.match(say(og15, '2023-01-10'), / Proiectul a fost depus înainte de apariția legii noi\.$/);
+  // În ziua abrogării nu mai e „înainte”; fără zi, doar apariția legii noi contează; o abrogare viitoare n-are nevoie de ea.
+  for (const [r, filed] of [[og15, '2026-10-01'], [{ ...og15, on: null }, '2024-05-05'], [{ ...og15, on: '2027-03-01' }, '2024-05-05']]) assert.doesNotMatch(say(r, filed), /Proiectul/);
+  assert.equal(say({ ...og15, on: null }, '2023-01-10'), 'Ordonanța Guvernului nr. 15/2002 a fost abrogată prin Legea nr. 226/2023. Proiectul a fost depus înainte de apariția legii noi.');
 });
 
 test('abrogarea făcută chiar de proiect sau de ordonanța pe care o aprobă nu e o veste', () => {

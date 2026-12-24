@@ -17,6 +17,10 @@ test('ziua e cea din care se aplică abrogarea, nu cea a apariției legii', () =
   assert.equal(of({ ...old, trace: trace() }), null);
   // În cele noi, o abrogare fără zi sigură se spune fără zi.
   assert.deepEqual(of({ status: { status: 'abrogat', by: 7, from: null } }), { by: 7, on: null, published: null });
+  // Ziua bibliotecii, sau lipsa ei, contează și când clauza spune altceva (OG nr. 15/2002).
+  const clause = trace({ broken_on: '2026-01-01' });
+  assert.equal(of({ status: { status: 'abrogat', by: 7, from: '2026-10-01' }, trace: clause }).on, '2026-10-01');
+  assert.equal(of({ status: { status: 'abrogat', by: 7, from: null }, trace: clause }).on, null);
 });
 
 test('o abrogare viitoare se spune cu ziua ei', () => {

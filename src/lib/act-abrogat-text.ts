@@ -61,14 +61,24 @@ export function ownRepeal(r: RepealedAct, bill: Pick<RepealBill, 'title' | 'law'
 
 const NEW_ACT: Record<string, string> = { Legea: 'legii noi', Ordonanța: 'ordonanței noi', Hotărârea: 'hotărârii noi' };
 
+/**
+ * Cele mai multe proiecte sunt mai vechi decât abrogarea: o spunem când știm zilele. Hotărăște ziua arătată: OG nr. 15/2002 e
+ * abrogată de o lege din 2023, dar abia de la 1 octombrie 2026, deci un proiect din septembrie 2026 e tot de dinainte. Despre
+ * unul de după (B545/2026, din 5 octombrie) nu spunem nimic.
+ */
+function filedBefore(r: RepealedAct, today: string, filed: string | null): string {
+  if (!filed || (r.on && filed >= r.on)) return '';
+  const act = NEW_ACT[r.by?.cite.split(' ')[0] ?? ''];
+  if (act && r.published && filed < r.published) return ` Proiectul a fost depus înainte de apariția ${act}.`;
+  return r.on && isRepealed(r, today) ? ' Proiectul a fost depus înainte de abrogare.' : '';
+}
+
 /** Propoziția, în bucăți: actul, ce s-a întâmplat cu el, actul care îl abrogă. `date`: ziua, scrisă de formatDateRo. */
 export function repealSentence(r: RepealedAct, today: string, filed: string | null, date: (iso: string) => string) {
   const masculine = /^(?:Cod|Decret)/.test(r.cite);
   const since = r.on ? ` de la ${date(r.on)}` : '';
   const verb = isRepealed(r, today) ? ` a fost ${masculine ? 'abrogat' : 'abrogată'}${since}` : ` se abrogă${since}`;
-  const act = NEW_ACT[r.by?.cite.split(' ')[0] ?? ''];
-  // Cele mai multe proiecte sunt mai vechi decât abrogarea: o spunem când știm amândouă zilele.
-  const before = act && filed && r.published && filed < r.published ? ` Proiectul a fost depus înainte de apariția ${act}.` : '';
+  const before = filedBefore(r, today, filed);
   return { act: r as ActRef, verb, by: r.by, before, text: `${r.cite}${verb}${r.by ? ` prin ${r.by.cite}` : ''}.${before}` };
 }
 

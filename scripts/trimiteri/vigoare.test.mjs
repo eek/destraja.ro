@@ -130,3 +130,45 @@ test('ziua abrogării nu vine dintr-o notă a portalului și nici dintr-un act c
   assert.equal(day({ t: 'p', text: entry }), '2027-01-01');
   assert.equal(day({ t: 'p', glued: true, text: `Notă ... ${entry}` }), null);
 });
+
+// Fraza art. 12 alin. (1) din OUG nr. 4/2026, întocmai.
+const OUG4 = '(1) La 30 de zile de la data intrării în vigoare a prezentei ordonanțe de urgență, Legea nr. 34/2017 privind instalarea infrastructurii pentru combustibili alternativi, publicată în Monitorul Oficial al României, Partea I, nr. 214 din 29 martie 2017, cu modificările și completările ulterioare, se abrogă.';
+
+test('termenul scris în clauza abrogării: numărat de la intrarea în vigoare, o zi anume, o ultimă zi', () => {
+  assert.deepEqual(repealClauses(l('art-12', OUG4), { number: '34', year: 2017 }), [{ art: 'art-12', when: 'intrare', after: { n: 30, unit: 'zi' } }]);
+  const when = (text, number = '9', year = 2000) => repealClauses(l('art-3', ...[text].flat()), { number, year }).map((c) => (c.after ? `${c.when}+${c.after.n} ${c.after.unit}` : c.when));
+  // OUG nr. 75/2005, art. 39; luni, cu termenul la sfârșit; capul unei liste.
+  assert.deepEqual(when('La 3 luni de la intrarea în vigoare a prezentei ordonanțe de urgență, se abrogă Legea nr. 9/2000 privind ceva.'), ['intrare+3 luna']);
+  assert.deepEqual(when('Legea nr. 9/2000 privind ceva se abrogă la 60 de zile de la data intrării în vigoare a prezentei legi.'), ['intrare+60 zi']);
+  assert.deepEqual(when(['La 6 luni de la data intrării în vigoare a prezentei legi se abrogă:', 'a) Legea nr. 9/2000 privind ceva;']), ['intrare+6 luna']);
+  assert.deepEqual(when('Pe data de 15 aprilie 2005 se abrogă Legea nr. 9/2000 privind ceva.'), ['2005-04-15']);
+  assert.deepEqual(when('Începând cu 1 ianuarie 2007 se abrogă Legea nr. 9/2000 privind ceva.'), ['2007-01-01']);
+  // O ultimă zi, un termen de la altceva, un eveniment: ziua nu e în frază.
+  for (const s of ['În termen de 60 de zile de la data intrării în vigoare a prezentei legi se abrogă Legea nr. 9/2000.', 'Până la data de 1 iunie 2014 se abrogă Legea nr. 9/2000.', 'Legea nr. 9/2000 se abrogă la 30 de zile de la aprobarea normelor.', 'La data aderării României la Uniunea Europeană se abrogă Legea nr. 9/2000.']) assert.deepEqual(when(s), ['alta'], s);
+  // Termenul intrării în vigoare, al altui alineat sau din titlul legii abrogate nu e al abrogării.
+  for (const s of ['Prezenta lege intră în vigoare în termen de 30 de zile de la data publicării, dată la care se abrogă Legea nr. 9/2000.', '(1) În termen de 60 de zile se aprobă normele. ... (2) La data intrării în vigoare a prezentei legi se abrogă Legea nr. 9/2000.', 'La data intrării în vigoare a prezentei legi se abrogă Legea nr. 9/2000 privind plata în termen de 30 de zile.', 'La data intrării în vigoare a prezentei legi se abrogă Legea nr. 9/2000, cu excepția art. 66^1 care se abrogă la 90 de zile de la data intrării în vigoare a prezentei legi.']) assert.deepEqual(when(s), ['intrare'], s);
+});
+
+test('de la contractul 1.14 ziua e a bibliotecii, și când n-o dă; în datele vechi rămâne cea din lege', () => {
+  const day = ({ contract, from, text, by = {}, status = 'abrogat' }) => {
+    const law = { id: 1, slug: 'x', kind: 'oug', in_force_from: null, ...by };
+    const old = { id: 2, slug: 'y', kind: 'og', number_norm: '9', year: 2000, ...by.old };
+    const store = {
+      meta: { prepare: (sql) => ({ all: () => [{ from_id: 1, published_on: law.mo_date }], get: () => (/'contract'/.test(sql) && contract ? { value: contract } : null) }) },
+      latestDoc: () => ({ doc: {} }),
+      units: () => [{ id: 'art-24', unit: { blocks: [{ t: 'p', text }] } }],
+    };
+    const index = { codeBodyByWrapper: new Map(), wrapperByCodeBody: new Map(), bySlug: new Map(), byId: new Map([[1, law], [2, old]]), textTargetOf: (a) => a, adoptingActOf: () => null, isSameAct: (a, b) => a.id === b.id, effectiveStatusOf: () => ({ status, by: 1, from }) };
+    return createDates(store, index, { register: new Map([['y#art-1', { on: '2001-01-01' }]]) }).repealOf(old);
+  };
+  // OG nr. 15/2002, prin Legea nr. 226/2023: termenul a fost amânat de două ori, ultima oară la 1 octombrie 2026.
+  const og15 = { by: { slug: 'lege-226-2023', kind: 'lege', mo_date: '2023-07-18', old: { slug: 'og-15-2002', number_norm: '15', year: 2002 } }, text: '(1) Ordonanța Guvernului nr. 15/2002 privind aplicarea tarifului de utilizare, publicată în Monitorul Oficial al României, Partea I, nr. 82 din 1 februarie 2002, se abrogă la data de 1 ianuarie 2026.' };
+  assert.equal(day({ ...og15, from: '2023-07-18' }).on, '2026-01-01');
+  const now = day({ ...og15, contract: '1.14', from: '2026-10-01' });
+  assert.deepEqual([now.on, now.by.slug, now.from, now.source], ['2026-10-01', 'lege-226-2023', '2023-07-18', 'biblioteca']);
+  assert.deepEqual([day({ ...og15, contract: '1.14', from: null }).on, day({ ...og15, contract: '1.14', from: null }).by.slug], [null, 'lege-226-2023']);
+  assert.deepEqual(day({ ...og15, contract: '1.14', status: 'in_vigoare', from: null }), { on: null, by: null, from: null, source: null });
+  // OUG nr. 4/2026, apărută pe 18 februarie 2026: 30 de zile mai târziu.
+  const oug4 = { by: { slug: 'oug-4-2026', mo_date: '2026-02-18', in_force_from: '2026-02-18', old: { slug: 'lege-34-2017', number_norm: '34', year: 2017 } }, text: OUG4 };
+  assert.equal(day({ ...oug4, from: '2026-02-18' }).on, '2026-03-20');
+});

@@ -229,6 +229,43 @@ test('urmele paginii portalului: „ ...” de la capătul paragrafelor, notele 
   assert.deepEqual(tidyBlocks(p('Subsemnatul ...', 'str. ...', 'masa maximă de 750 kg; ...'), { annex: true }), p('Subsemnatul ...', 'str. ...', 'masa maximă de 750 kg;'));
 });
 
+test('nota portalului se termină unde vorbește iar actul: alineatul lipit de ea rămâne text de lege', () => {
+  const after = (before, t) => tidyBlocks(p(...before, 'Notă ...', t)).slice(before.length).map((b) => (b.t === 'note' ? `[${b.text}]` : b.text));
+  // Constituția, art. 1 și art. 23.
+  const hp = 'Decizie de respingere: HP nr. 115/2024 , publicată în Monitorul Oficial nr. 666 din 16 iulie 2025.';
+  const art1 = ['Statul român (1) România este stat național. (4) Statul se organizează potrivit principiului separației puterilor.'];
+  assert.deepEqual(after(art1, `${hp} (5) În România, respectarea Constituției este obligatorie.`), [`[Notă: ${hp.replace(' ,', ',')}]`, '(5) În România, respectarea Constituției este obligatorie.']);
+  assert.deepEqual(after(art1, hp), [`[Notă: ${hp.replace(' ,', ',')}]`]);
+  const law = { k: 'u', u: { id: 'art-1', blocks: p(...art1, 'Notă ...', `${hp} (5) În România, respectarea legilor este obligatorie.`) } };
+  assert.equal(R.blockAnchors('art-1', tidyBlocks(law.u.blocks))[2], 'art-1/alin-5', 'alineatul are iar adresa lui');
+
+  // Numerotarea merge mai departe: alineate, litere, puncte; nota despre alin. 4, scos din text, e urmată de (5).
+  assert.deepEqual(after(['(1) Structura e în anexa nr. 1*).'], '*) Anexa se comunică unităților interesate. (2) Statul de funcții se aprobă.'), ['[Notă: *) Anexa se comunică unităților interesate.]', '(2) Statul de funcții se aprobă.']);
+  assert.deepEqual(after(['c) văduvele de război; ...'], '**) A se vedea Hotărârea Guvernului nr. 594/1996 . d) veteranii de război; ...'), ['[Notă: **) A se vedea Hotărârea Guvernului nr. 594/1996.]', 'd) veteranii de război;']);
+  assert.deepEqual(after(['1. Articolul 1 se modifică.'], '*) Legea nr. 84/1995 a fost republicată. 2. Articolul 2 se abrogă.')[1], '2. Articolul 2 se abrogă.');
+  assert.deepEqual(after(['(3) Pensia se plătește.'], 'Textul alin. 4 al art. 20 a fost pus de acord cu Legea nr. 27/1966 . (5) Pentru gradele II și III, pensia scade.')[1], '(5) Pentru gradele II și III, pensia scade.');
+  assert.equal(after(['Normele vor cuprinde: ______'], '*) Termenul de 3 luni curge de la publicare. a) metodologia de recunoaștere;')[1], 'a) metodologia de recunoaștere;');
+  assert.equal(after(['Art. 1'], '*) Anexa se comunică celor interesați. p. PRIM-MINISTRU ANTON VĂTĂȘESCU')[1], 'p. PRIM-MINISTRU ANTON VĂTĂȘESCU');
+  assert.match(after([], '*) Definitivă prin nerecurare. Ion Filipescu - președinte Antonie Iorgovan - judecător Completul de judecată, convocat')[1], /^Ion Filipescu - președinte/);
+
+  // Notele adevărate rămân întregi, și când citează alte texte cu numere.
+  for (const note of [
+    'Reproducem mai jos prevederile art. II din Legea nr. 239/2025 : (1) Prevederile se aplică de la 1 ianuarie. (2) Contractele se modifică.',
+    '*) Textul art. 40 din Legea nr. 27/1966 are următorul cuprins: "Art. 40 - Vechimea se dovedește cu carnetul. (2) Pentru angajații cu mai puțin de o normă, vechimea scade."',
+    'Potrivit art. XI alin. (1) lit. b) din Ordonanța de urgență nr. 115/2023 , plafonul e de 100 lei. În cazul art. 144 lit. c) din Constituție, nu.',
+    'Se scutesc: a) mărfurile în tranzit; b) bunurile personale.',
+    'Conform art. 2, termenul e de 30 de zile. (7) Alt alineat, fără legătură cu numerele de sus.',
+  ]) assert.equal(after(['a) prima literă; (1) Primul alineat al legii.'], note).length, 1, note.slice(0, 40));
+  // Datele cu note gata făcute (contract v1.14) nu se schimbă, iar „Notă ...” scris de două ori nu lasă nota în text.
+  const ready = [...p('(4) Statul e organizat.'), { t: 'note', text: 'Notă: Decizie de respingere: HP nr. 115/2024, din 16 iulie 2025. (5) rămâne' }, ...p('(5) În România')];
+  assert.deepEqual(tidyBlocks(ready), ready);
+  assert.deepEqual(tidyBlocks(p('Notă ...', 'Notă ...', '*) Anexa a fost comunicată.')), [{ t: 'note', text: 'Notă: *) Anexa a fost comunicată.' }]);
+  // „Notă ...” de două ori: ce e lung sub al doilea e textul actului (act-51955, hg-1274-2001), nu notă.
+  const annexText = `*) - probe de lucru ale instalațiilor de elaborare ${'4.2. Investiții planificate în contractele de privatizare '.repeat(8)}`.trim();
+  assert.deepEqual(tidyBlocks(p('Notă ...', 'Notă ...', annexText)), p(annexText));
+  assert.deepEqual(tidyBlocks(p('- lucrări;', 'Notă ...', 'Notă ...', '*) Se stabilesc prin hotărâri ale Guvernului. - destinate procesului de producție;')), [...p('- lucrări;'), { t: 'note', text: 'Notă: *) Se stabilesc prin hotărâri ale Guvernului.' }, ...p('- destinate procesului de producție;')]);
+});
+
 test('„Mergi la articolul”: cum scriu oamenii', () => {
   const cases = { 15: 'art-15', 'art. 5^1': 'art-5^1', 'Art. 5¹': 'art-5^1', '5 indice 1': 'art-5^1', 'articolul 12 alin. (2)': 'art-12/alin-2', XXI: 'art-21', '1.357': 'art-1357', 'anexa nr. 2': 'anexa-2', Anexa: 'anexa', 'art-15/alin-2/lit-a': 'art-15/alin-2/lit-a', unic: 'art-unic', 'ce zice legea': null, '': null };
   for (const [q, id] of Object.entries(cases)) assert.equal(askedUnit(q), id, q);
@@ -255,6 +292,14 @@ test('căutarea: un nume cunoscut („codul rutier”, „constituția româniei
 test('ce a hotărât Curtea Constituțională, din dispozitiv', () => {
   const items = (text) => [{ k: 'u', u: { blocks: p('Curtea respinge des excepția de neconstituționalitate.', text) } }];
   assert.equal(courtOutcome(items('DECIDE: 1. Admite excepția de neconstituționalitate ridicată de X. 2. Respinge, ca inadmisibilă, excepţia de neconstituţionalitate a art. 5.')), 'admite excepția de neconstituționalitate; respinge, ca inadmisibilă, excepția de neconstituționalitate');
+  // Admiterea în parte nu se sare: altfel pagina spunea „respinge” la decizii care admit (decizie-ccr-255-2001, decizie-ccr-463-2014).
+  assert.equal(courtOutcome(items('DECIDE: 1. Admite, în parte, excepția de neconstituționalitate ridicată de X. 2. Respinge, ca neîntemeiată, excepția de neconstituționalitate a art. 5.')), 'admite, în parte, excepția de neconstituționalitate; respinge, ca neîntemeiată, excepția de neconstituționalitate');
+  assert.equal(courtOutcome(items('DECIDE: Admite în parte excepţia de neconstituţionalitate a art. 2.')), 'admite în parte excepția de neconstituționalitate');
+  assert.equal(courtOutcome(items('DECIDE: 1. Admite , cu majoritate de voturi, obiecția de neconstituționalitate.')), 'admite, cu majoritate de voturi, obiecția de neconstituționalitate');
+  assert.equal(courtOutcome(items('DECIDE: Respinge ca vadit nefondată excepția de neconstituționalitate.')), 'respinge ca vadit nefondată excepția de neconstituționalitate');
+  assert.equal(courtOutcome(items('DECIDE: Respinge recursul declarat de X împotriva Deciziei nr. 5.')), 'respinge recursul');
+  assert.equal(courtOutcome(items('DECIDE: Constată că dispozițiile art. 2 sunt constituționale. Cererea a fost respinsă ca tardivă.')), null);
+  assert.equal(courtOutcome(items('DECIDE: Respinge, ca neîntemeiată, sesizarea de neconstituționalitate. OPINIE SEPARATĂ Curtea trebuia să pronunțe: 1. Admite sesizarea.')), 'respinge, ca neîntemeiată, sesizarea de neconstituționalitate');
   assert.equal(courtOutcome(items('Fără dispozitiv.')), null);
 });
 

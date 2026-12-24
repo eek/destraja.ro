@@ -207,6 +207,17 @@ export class Generation {
    * → { kind: 'consolidated' | 'republished' | 'published', doc, since, form, text, publication, partial }
    */
   currentText(act, today, { articles = false } = {}) {
+    // Aceeași pagină îl cere de mai multe ori, iar formele ciuntite se citesc una câte una.
+    const key = `${act.id}|${today}|${articles}`;
+    this._current ??= new Map();
+    if (!this._current.has(key)) {
+      if (this._current.size >= 500) this._current.clear();
+      this._current.set(key, this.chooseText(act, today, articles));
+    }
+    return this._current.get(key);
+  }
+
+  chooseText(act, today, articles) {
     const text = this.texts(act.id).at(-1) || null;
     const publication = text ? this.publicationOf(act, text) : null;
     const newest = this.versionAt(act.id, today);
@@ -215,9 +226,15 @@ export class Generation {
     let form = newest && !newer && (!text || this.isWhole(newest, text, articles)) ? newest : null;
     if (newest && !newer && !form && !articles)
       form = this.versions(act.id).find((v) => v.doc && v.form_id !== newest.form_id && v.valid_from <= newest.valid_from && v.valid_from > republished && this.isWhole(v, text, articles, 0.6)) || null;
-    if (form) return { kind: 'consolidated', doc: form.doc, since: form.valid_from, form, text: null, publication: null, partial: form === newest ? null : newest };
+    if (form) return { kind: 'consolidated', doc: form.doc, since: form.valid_from, form, text: null, publication: null, partial: form.valid_from < newest.valid_from ? newest : null };
     if (!text) return null;
     return { kind: text.era > 0 ? 'republished' : 'published', doc: text.doc, since: text.era > 0 ? publication?.mo_date ?? null : null, form: null, text, publication, partial: newer ? null : newest };
+  }
+
+  /** O formă din copia noastră are cam tot textul actului? Fără text publicat, o comparăm cu cea mai lungă formă. */
+  isWholeForm(act, form) {
+    const like = this.texts(act.id).at(-1) ?? this.versions(act.id).filter((v) => v.doc).sort((a, b) => (b.chars ?? 0) - (a.chars ?? 0))[0];
+    return !like || this.isWhole(form, like);
   }
 
   /** `enough`: cât din textul publicat trebuie să aibă forma ca să nu-i mai căutăm părțile; la o formă mai veche, mai mult. */
@@ -530,8 +547,12 @@ export class Generation {
   version(formId) {
     return this.q.version.get(formId) || null;
   }
+  /** Forma care se aplica într-o zi; dintre două cu aceeași dată, cea cu textul actului, nu cea cu doar numele lui. */
   versionAt(id, date) {
-    return this.q.versionAt.get(id, date) || null;
+    const last = this.q.versionAt.get(id, date);
+    if (!last) return null;
+    const longest = this.versions(id).filter((v) => v.doc && v.valid_from === last.valid_from).sort((a, b) => (b.chars ?? 0) - (a.chars ?? 0))[0];
+    return (last.chars ?? Infinity) < 0.3 * (longest.chars ?? 0) ? longest : last;
   }
   includes(formId) {
     return this.q.includes.all(formId).map((r) => ({ ...r, operations: parseJson(r.operations, {}), effective: parseJson(r.effective, []) }));

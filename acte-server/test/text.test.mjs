@@ -29,7 +29,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -128,6 +128,18 @@ function world(ctx) {
   addRel(ctx, ID.modif, ID.lege, 'completeaza', null, '2026-12-10', { units_raw: 'ART. 4' });
   addRel(ctx, ID.derog, ID.lege, 'modifica', null, '2026-12-15', { units_raw: 'ART. 5' });
   addRel(ctx, ID.lege, ID.cod, 'aproba', null, '2015-09-10');
+
+  // Două forme din aceeași zi: actul și, peste el, doar numele celui care îl schimbă (OMFP nr. 203/2021). Nu lipsește nimic.
+  act(ID.aceeasiZi, 941, 2021, 'pentru aprobarea normelor (act de test)', '2021-02-01');
+  text(ID.aceeasiZi, 0, [art(1, 'Textul din 2021.'), art(2, 'x'.repeat(2000))]);
+  form(ID.aceeasiZi, '2026-01-23', [art(1, 'Textul din 2026.'), art(2, 'x'.repeat(2000))]);
+  form(ID.aceeasiZi, '2026-01-23', [{ k: 'u', u: { id: 'preambul', kind: 'preambul', label: 'Preambul', blocks: p('ORDIN nr. 90 din 23 ianuarie 2026') } }]);
+  // Cea mai nouă are articolele, dar nu regulamentul; cea dinaintea ei le are pe toate.
+  act(ID.faraAnexa, 942, 2005, 'pentru aprobarea regulamentului vechi (act de test)', '2005-01-28');
+  const rules = { k: 'u', u: { id: 'anexa', kind: 'anexa', label: 'Anexa', blocks: p('Regulamentul. '.repeat(400)) } };
+  text(ID.faraAnexa, 0, [art(1, 'Se aprobă regulamentul.'), rules]);
+  form(ID.faraAnexa, '2010-05-05', [art(1, 'Se aprobă regulamentul din 2010.'), rules]);
+  form(ID.faraAnexa, '2014-09-01', [art(1, 'Se aprobă regulamentul din 2014.')]);
 
   // Un act cu două anexe numerotate (un regulament, un tabel) care citează și un articol din legea pe care o modifică.
   const annexN = (n, ...texts) => ({ k: 'u', u: { id: `anexa-${n}`, kind: 'anexa', label: `Anexa nr. ${n}`, blocks: p(...texts) } });
@@ -232,9 +244,32 @@ test('când cea mai nouă formă e doar un titlu, textul e al celei mai noi form
   assert.deepEqual([cur.kind, cur.since, cur.partial?.valid_from], ['consolidated', '2014-07-28', '2015-12-22']);
   const t = plain(page(ID.ciuntita));
   assert.ok(t.includes('Forma din 2014.') && !t.includes('Textul republicat în 2007.'));
-  assert.match(t, /Portalul Legislativ are o formă consolidată din 22 decembrie 2015, dar copia noastră nu are textul ei întreg/);
+  assert.match(t, /Portalul Legislativ are o formă consolidată mai nouă, din 22 decembrie 2015, dar copia noastră nu are textul ei întreg/);
   assert.equal(g.currentText(g.byId(ID.ciuntita), TODAY, { articles: true }).kind, 'republished', 'articolele unei forme mai vechi nu sunt cele de azi');
   assert.equal(g.currentText(g.byId(ID.ciuntita), '2014-08-01').partial, null);
+});
+
+test('forma mai nouă, care nu e întreagă: ce spun forma cerută după dată, API-ul și MCP-ul', async () => {
+  const shown = (id, opt) => { const c = g.currentText(g.byId(id), TODAY, opt); return [c.kind, c.since, c.partial?.valid_from ?? null]; };
+  assert.deepEqual(shown(ID.aceeasiZi), ['consolidated', '2026-01-23', null], 'din aceeași zi: cea cu text, fără avertisment');
+  assert.ok(!/copia noastră nu are textul/.test(plain(page(ID.aceeasiZi))));
+  assert.ok(g.versionAt(ID.aceeasiZi, '2026-02-01').chars > 1000, '/forma/2026-02-01 are textul, nu numele');
+  assert.deepEqual(shown(ID.faraAnexa), ['consolidated', '2010-05-05', '2014-09-01']);
+  assert.deepEqual(shown(ID.faraAnexa, { articles: true }), ['consolidated', '2014-09-01', null], 'articolele sunt cele de azi');
+
+  const cut = plain(R.formPage(R.FALLBACK_TEMPLATE, g, g.byId(ID.ciuntita), g.versionAt(ID.ciuntita, '2016-02-01'), { sub: '/forma/2015-12-22', today: TODAY }));
+  assert.match(cut, /Copia noastră nu are textul întreg al acestei forme: deschide-o pe Portalul Legislativ\. Pe pagina actului e forma din 28 iulie 2014, ultima întreagă\./);
+  assert.ok(!/E o formă mai veche/.test(cut));
+
+  const missed = actJson(g, g.byId(ID.ciuntita), {}, TODAY).current_text.missed_form;
+  assert.equal(missed.valid_from, '2015-12-22');
+  assert.deepEqual(textJson(g, g.byId(ID.ciuntita), {}, TODAY).missed_form, missed);
+  assert.equal(textJson(g, g.byId(ID.aceeasiZi), {}, TODAY).missed_form, null);
+  const mcp = await tool('get_act_text', { id: 'lege-899-2003' });
+  assert.equal(mcp.version.applies_from, '2014-07-28');
+  assert.ok(mcp.warnings.some((w) => /mai nouă, din 2015-12-22, dar copia noastră nu are textul ei întreg/.test(w)));
+  const latest = (await tool('get_act', { id: 'lege-899-2003' })).latest_consolidated_version;
+  assert.ok(latest === null || latest.text_complete === false);
 });
 
 test('un act din care au rămas unul-două articole spune care', () => {

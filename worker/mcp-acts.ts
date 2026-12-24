@@ -21,6 +21,9 @@ const STATUS_NOTE =
 type Mo = { part: string | null; number: number | null; bis: boolean; date: string | null } | null;
 /** Când aproape toate articolele unui act au fost abrogate: câte și care au rămas; `note` spune asta în română. */
 type ArticlesLeft = { total: number; repealed: number; left: { id: string; label: string }[]; since: string | null; note: string };
+/** O formă consolidată mai nouă decât textul arătat, pe care copia noastră nu o are întreagă. */
+type MissedForm = { form_id: number; valid_from: string; url: string };
+const missedText = (f: MissedForm) => `Portalul Legislativ are o formă consolidată mai nouă, din ${f.valid_from}, dar copia noastră nu are textul ei întreg: ${f.url}.`;
 /** Numerele unui act semnat de mai multe instituții, fiecare cu al ei; null la actele cu un singur număr. */
 type JointNumber = { number: string; year: number | null; issuer: string | null };
 type ActRef = { act_id: string; cite: string; title: string | null; kind: string; kind_label: string; year: number | null; url: string };
@@ -65,7 +68,7 @@ type ActBody = {
     unconfirmed_relations: number;
   } | null;
   /** Textul de pe pagina actului, cu modificările confirmate care pot lipsi din el. */
-  current_text?: { kind: 'consolidated' | 'republished' | 'published'; form_id: number | null; since: string | null; changes_after: { act: ActRef | null; effect: string; published_on: string | null }[] } | null;
+  current_text?: { kind: 'consolidated' | 'republished' | 'published'; form_id: number | null; since: string | null; changes_after: { act: ActRef | null; effect: string; published_on: string | null }[]; missed_form?: MissedForm | null } | null;
   latest_form: { form_id: number; valid_from: string | null; integrated: string; has_text?: boolean; pending: { act_id: string | null; cite: string; state: string }[] } | null;
   publications: { portal_id: number; kind: string; era: number; mo: Mo }[];
   versions_total?: number;
@@ -110,6 +113,7 @@ type TextBody = {
   form?: { kind: 'published' | 'republished' | 'consolidated'; form_id: number | null; valid_from: string | null; era: number; integrated?: string };
   label?: string;
   newer_form?: { form_id: number; valid_from: string } | null;
+  missed_form?: MissedForm | null;
   changes_after_form?: { act: ActRef | null; effect: string; published_on: string }[];
   pending?: { act_id: string | null; cite: string; state: string }[];
   completeness?: { annexes?: string; tables?: string; notes?: string[] } | null;
@@ -614,6 +618,7 @@ async function getAct(ctx: McpContext, args: Json) {
           version: `form-${b.latest_form.form_id}`,
           applies_from: b.latest_form.valid_from,
           text_available: b.latest_form.has_text ?? null,
+          ...(b.current_text?.missed_form?.form_id === b.latest_form.form_id ? { text_complete: false, note: `${missedText(b.current_text.missed_form)} version=current dă ultimul text pe care îl avem întreg.` } : {}),
           lists_included_acts: b.latest_form.integrated === 'confirmed',
           not_confirmed_included: b.latest_form.pending.map((p) => ({ act_id: p.act_id, cite: p.cite })),
         }
@@ -687,6 +692,7 @@ function textView(t: TextBody, asked: string[]) {
     if (t.newer_form) warnings.push(`Există o formă aplicabilă de la ${t.newer_form.valid_from} (version=form-${t.newer_form.form_id}).`);
   } else if (f.kind === 'republished') warnings.push('Textul republicat, fără modificările de după republicare.');
   else warnings.push('Textul așa cum a fost publicat inițial; poate fi modificat de atunci. Pentru forma de azi: version=current (dacă există o formă consolidată).');
+  if (t.missed_form) warnings.push(missedText(t.missed_form));
   if (t.changes_after_form?.length) warnings.push(laterChanges(f.kind, t.changes_after_form));
   const c = t.completeness;
   // Ce anexe lipsesc și unde se citesc spun notele; „partial” fără o notă înseamnă doar că textul pomenește o anexă.

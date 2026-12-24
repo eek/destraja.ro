@@ -308,7 +308,7 @@ export function actJson(g, act, params = {}, today = todayRo()) {
       : null,
     latest_form: latest ? { form_id: latest.form_id, valid_from: latest.valid_from, integrated: latest.integrated, has_text: !!latest.doc, pending } : null,
     // Textul de pe pagina actului și al MCP-ului, cu modificările confirmate care pot lipsi din el.
-    current_text: cur ? { kind: cur.kind, form_id: cur.form?.form_id ?? null, since: cur.since, changes_after: changesJson(g, act, cur.since) } : null,
+    current_text: cur ? { kind: cur.kind, form_id: cur.form?.form_id ?? null, since: cur.since, changes_after: changesJson(g, act, cur.since), missed_form: missedForm(cur) } : null,
     publications: g.publications(act.id).filter((p) => p.kind !== 'original').map((p) => ({ portal_id: p.portal_id, kind: p.kind, era: p.era, mo: mo(p) })),
     relations: g.relationCounts(act.id),
     // Pentru MCP (ramura mcp-acte): formele consolidate (cele mai noi întâi) și textele publicate, pentru MCP (get_act, get_act_text).
@@ -398,6 +398,9 @@ function consolidatedForm(v) {
   };
 }
 
+/** Forma consolidată de pe portal, mai nouă decât textul arătat, pe care copia noastră nu o are întreagă; altfel null. */
+const missedForm = (cur) => (cur?.partial ? { form_id: cur.partial.form_id, valid_from: cur.partial.valid_from, url: portalUrl(cur.partial.form_id) } : null);
+
 /** Forma cerută: ultima (implicit: textul de azi, același ca pe pagina actului), publicata, r<era>, o dată, v<formId>. */
 function pickForm(g, act, forma, today) {
   if (forma === 'ultima') {
@@ -406,6 +409,7 @@ function pickForm(g, act, forma, today) {
     if (out) {
       const newer = g.versions(act.id).find((x) => x.doc && x.valid_from && x.valid_from > today);
       if (newer) out.newer = { form_id: newer.form_id, valid_from: newer.valid_from };
+      out.missed = missedForm(cur);
     }
     return out;
   }
@@ -511,6 +515,7 @@ function actTextJson(g, act, params = {}, today = todayRo()) {
     form: picked.form,
     label: picked.label,
     newer_form: picked.newer || null,
+    missed_form: picked.missed || null,
     changes_after_form: changesJson(g, act, picked.since),
     pending: picked.form.kind === 'consolidated' ? g.includes(picked.form.form_id).filter((i) => i.state !== 'confirmed').map((i) => ({ act_id: g.byId(i.amending_id)?.slug ?? null, cite: i.amending_cite, state: i.state })) : [],
     completeness: completenessOf(doc.completeness, annexNotes(gaps, base.portal_url)),

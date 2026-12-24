@@ -834,10 +834,10 @@ function currentSection(g, act, cur, { page = 1, today }) {
     if (after.length)
       warn = amber(html`Acesta nu e textul de azi: de la ${cur.kind === 'republished' ? 'republicare' : 'publicare'} l-${after.length === 1 ? 'a schimbat un act' : `au schimbat ${countWord(after.length, 'act', 'acte')}`}: ${changesList(g, after)}. Nu avem o formă consolidată cu aceste modificări.${onPortal('Caut-o')}`);
   }
-  if (cur.partial) warn = html`${warn}${amber(html`Portalul Legislativ are o formă consolidată din ${dateRo(cur.partial.valid_from)}, dar copia noastră nu are textul ei întreg: <a href="${portalUrl(cur.partial.form_id)}" rel="noopener">deschide-o acolo</a>.`)}`;
+  if (cur.partial) warn = html`${warn}${amber(html`Portalul Legislativ are o formă consolidată ${cur.form ? 'mai nouă, ' : ''}din ${dateRo(cur.partial.valid_from)}, dar copia noastră nu are textul ei întreg: <a href="${portalUrl(cur.partial.form_id)}" rel="noopener">deschide-o acolo</a>.`)}`;
   const links = [
     first && html`<a class="${C.quiet}" href="${actPath(act, '/publicat')}">Textul publicat inițial</a>`,
-    versions.some((v) => v.doc) && html`<a class="${C.quiet}" href="${actPath(act, `/forma/${versions.find((v) => v.doc).valid_from}`)}">Textul la altă dată</a>`,
+    versions.some((v) => v.doc) && html`<a class="${C.quiet}" href="${actPath(act, `/forma/${(cur.form ?? versions.find((v) => v.doc)).valid_from}`)}">Textul la altă dată</a>`,
   ].filter(Boolean);
   return wrap(title, html`
 <p class="mt-3 ${C.muted}">${label}${gone ? ` Actul nu mai e în vigoare; păstrăm textul pentru ${cur.kind === 'consolidated' ? 'cine are nevoie de el' : 'consultare'}.` : ''}</p>
@@ -1017,7 +1017,9 @@ function includedActs(g, form) {
 /** /<slug>/forma/<data> și /forma/v<id>: o formă consolidată a portalului; niciodată indexată. null: pagina nu există. */
 export function formPage(tpl, g, act, form, { asked = null, sub, page = 1, today = todayRo() }) {
   const versions = g.versions(act.id);
-  const isCurrent = g.currentText(act, today)?.form?.form_id === form.form_id;
+  const cur = g.currentText(act, today);
+  const isCurrent = cur?.form?.form_id === form.form_id;
+  const cut = !isCurrent && form.doc && !g.isWholeForm(act, form);
   const view = form.doc ? readingView(g, act, { hash: form.doc, page, where: AT(act, sub), date: form.valid_from }) : html`<p class="mt-3 text-muted">Textul acestei forme nu e preluat încă de pe Portalul Legislativ.</p>`;
   if (!view) return null;
   const main = html`<div class="${C.container}">
@@ -1030,7 +1032,10 @@ ${isCurrent
       ? formNotes(g, act, form)
       : form.valid_from > today
         ? amber(html`Forma se aplică abia de la ${dateRo(form.valid_from)}. <a href="${actPath(act)}">Vezi textul de azi</a>.`)
-        : amber(html`E o formă mai veche. <a href="${actPath(act)}">Vezi textul de azi</a>.`)}
+        : cur?.partial && form.valid_from >= cur.partial.valid_from
+          ? ''
+          : amber(html`E o formă mai veche. <a href="${actPath(act)}">Vezi textul de azi</a>.`)}
+${cut ? amber(html`Copia noastră nu are textul întreg al acestei forme: <a href="${portalUrl(form.form_id)}" rel="noopener">deschide-o pe Portalul Legislativ</a>. Pe <a href="${actPath(act)}">pagina actului</a> e ${cur?.form ? `forma din ${dateRo(cur.since)}, ultima întreagă` : 'textul publicat'}.`) : ''}
 <form method="get" action="${actPath(act, '/forma')}" class="mt-5 flex flex-wrap items-end gap-3 text-sm print:hidden">
   <label class="flex flex-col gap-1"><span class="text-muted">Altă dată</span><input type="date" name="la" class="h-10 rounded-lg border border-line-strong bg-surface px-3 text-ink" value="${asked || form.valid_from || ''}"></label>
   <button class="h-10 rounded-lg border border-line-strong bg-surface px-4 font-semibold text-ink hover:bg-sunken" type="submit">Arată</button>

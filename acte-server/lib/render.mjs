@@ -2,8 +2,8 @@
 // șabloane escapate. Fără React și fără JavaScript în pagină, în afară de scriptul mic al antetului din șablon.
 
 import { html, raw, jsonForScript, richText, safeUrl } from './html.mjs';
-import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText } from './format.mjs';
-import { openText, contents, itemLabel, isArticle, articleRange, askedUnit, pageOfUnit, oversizedUnits, courtOutcome } from './textul.mjs';
+import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine } from './format.mjs';
+import { openText, contents, itemLabel, isArticle, articleRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome } from './textul.mjs';
 import { linker } from './legaturi.mjs';
 import { commaBelow } from './norm.mjs';
 import { isChange } from './data.mjs';
@@ -423,7 +423,7 @@ export function renderBlocks(blocks, anchors = [], linked = []) {
 ${head ? html`<thead>${rows.slice(0, head).map((row) => html`<tr>${row.map((c) => cell('th', c, ' scope="col"'))}</tr>`)}</thead>` : ''}
 <tbody>${rows.slice(head).map((row) => html`<tr>${row.map((c) => cell('td', c, ''))}</tr>`)}</tbody></table></div>`;
     }
-    if (b.t === 'note') return html`<p class="${b.amend ? 'mt-1 text-xs leading-5 text-muted' : 'mt-2 rounded-lg bg-sunken px-3 py-2 text-sm leading-6 text-muted'}">${linked[i] ?? richText(b.text)}</p>`;
+    if (b.t === 'note') return html`<p${anchors[i] ? raw(` id="${anchors[i]}"`) : ''} class="${b.amend ? 'mt-1 scroll-mt-24 text-xs leading-5 text-muted' : 'mt-2 scroll-mt-24 rounded-lg bg-sunken px-3 py-2 text-sm leading-6 text-muted'}">${linked[i] ?? richText(b.text)}</p>`;
     if (b.t === 'missing') {
       // v1.8: imaginile din actele portalului vin cu adresele lor (`links`), ca cititorul să le deschidă acolo.
       const links = (Array.isArray(b.links) ? b.links : []).map(safeUrl).filter(Boolean).slice(0, 40);
@@ -438,7 +438,12 @@ ${head ? html`<thead>${rows.slice(0, head).map((row) => html`<tr>${row.map((c) =
   });
 }
 
-const anchorsOf = (u, top) => (top && /^art-/.test(u.id) && !u.children?.length ? blockAnchors(u.id, u.blocks) : []);
+/** Ancorele din interiorul unei unități de vârf: alineatele și literele unui articol, articolele scrise într-o unitate. */
+function anchorsOf(u, top) {
+  if (!top || u.children?.length) return [];
+  const inner = innerArticles(u.id, u.blocks);
+  return /^art-/.test(u.id) ? blockAnchors(u.id, u.blocks).map((id, i) => id ?? inner[i]) : inner;
+}
 
 function renderUnit(u, link, depth = 0) {
   if (!u || typeof u !== 'object') return '';
@@ -452,14 +457,15 @@ ${(u.notes || []).map((n) => html`<p class="mt-2 text-xs leading-5 text-muted">$
 }
 
 const HEADING_TAG = ['h2', 'h2', 'h3', 'h3', 'h4', 'h4'];
-function renderItems(items, link) {
+/** `oldAnnex`: prima anexă a unui text ale cărui anexe au numere; „#anexa”, adresa ei dinainte, duce tot la ea. */
+function renderItems(items, link, oldAnnex = null) {
   return items.map((it) => {
     if (it.k === 'h') {
       const tag = HEADING_TAG[Math.min(5, it.level - 1)];
       return raw(`<${tag} id="${it.id}" class="mt-8 scroll-mt-24 font-display text-xl font-normal text-ink">${richText(it.label)}${it.title ? ` <span class="block text-base text-body">${richText(it.title)}</span>` : ''}</${tag}>`);
     }
     if (it.k === 'note') return html`<p class="mt-2 text-xs leading-5 text-muted">${richText(it.text)}</p>`;
-    if (it.k === 'u') return renderUnit(it.u, link);
+    if (it.k === 'u') return html`${it.u?.id === oldAnnex ? raw('<span id="anexa" class="block scroll-mt-24"></span>') : ''}${renderUnit(it.u, link)}`;
     return '';
   });
 }
@@ -507,16 +513,24 @@ const pageBtn = (on, href, label) =>
 const CURRENT = (act) => ({ page: (n) => (n > 1 ? actPath(act, `/text?pagina=${n}`) : actPath(act)), ask: actPath(act, '/text') });
 const AT = (act, sub) => ({ page: (n) => actPath(act, n > 1 ? `${sub}?pagina=${n}` : sub), ask: actPath(act, sub) });
 
-/** Adresa articolului cerut într-un text („15”, „5 indice 1”, „anexa 2”, „art-15/alin-2”), sau null când textul nu îl are. */
+/**
+ * Adresa articolului cerut într-un text („15”, „5 indice 1”, „anexa 2”, „art-15/alin-2”) sau de pe o adresă veche: { href },
+ * altfel, când textul nu îl are, { id, elsewhere, oversized }: unde mai e scris un articol cu acest număr (articleElsewhere).
+ */
 function findUnit(g, hash, where, asked) {
-  const id = askedUnit(asked);
   const text = openText(g, hash);
+  const id = currentId(text.items, askedUnit(asked));
   const page = id && pageOfUnit(text, id);
-  if (!page) return { missing: id, oversized: oversizedUnits(text.items) };
+  const at = (unit, x) => `${where.page(text.pageOf.get(unit))}${unitHref(x)}`;
+  if (!page) {
+    const { list, own } = articleElsewhere(g.resolveItems(text.items), id);
+    if (own) return { href: at(own.unit, own.id) };
+    return { id, elsewhere: list.map((x) => ({ ...x, href: at(x.unit, x.id) })), oversized: oversizedUnits(text.items) };
+  }
   const ids = idsOn(g.resolveItems(text.pages[page - 1]));
-  let at = id;
-  while (!ids.has(at)) at = at.slice(0, at.lastIndexOf('/'));
-  return { href: `${where.page(page)}${unitHref(at)}` };
+  let on = id;
+  while (!ids.has(on)) on = on.slice(0, on.lastIndexOf('/'));
+  return { href: `${where.page(page)}${unitHref(on)}` };
 }
 /** Pentru `?articol=`: în textul de azi, în cel publicat sau într-o formă. */
 export const findInCurrent = (g, act, cur, asked) => findUnit(g, cur.doc, CURRENT(act), asked);
@@ -555,7 +569,7 @@ function readingView(g, act, { hash, page = 1, where, date }) {
 </form>`
       : '';
   return html`${completenessNotes(text.doc)}${ask}${toc(text.items, here)}${nav}
-<div class="mt-6 [&_p]:max-w-[80ch] [&_p_a]:underline [&_p_a]:decoration-dotted [&_p_a]:decoration-faint [&_p_a]:underline-offset-[3px] [&_p_a:hover]:decoration-link">${renderItems(items, link)}</div>${nav}`;
+<div class="mt-6 [&_p]:max-w-[80ch] [&_p_a]:underline [&_p_a]:decoration-dotted [&_p_a]:decoration-faint [&_p_a]:underline-offset-[3px] [&_p_a:hover]:decoration-link">${renderItems(items, link, currentId(text.items, 'anexa'))}</div>${nav}`;
 }
 
 function completenessNotes(doc) {
@@ -1092,9 +1106,24 @@ ${footerNote(g)}
   });
 }
 
-/** Unde poate fi un articol pe care nu îl găsim singur: lipit de convertor într-o unitate uriașă, sau nicăieri. */
-export function articleMissing(asked, near, back) {
-  const what = `„${shorten(asked, 40)}”`;
+/**
+ * Articolul cerut (sau de pe o adresă veche) nu e în text: ce spunem. `found`: ce a găsit findUnit. Poate fi scris în alt
+ * articol, citat din legea pe care actul o modifică; în ordonanța pe care legea o aprobă; sau lipit de altul de convertor.
+ */
+export function articleMissing(g, act, asked, found, back) {
+  const { id, elsewhere = [], oversized = [] } = found;
+  const label = id && /^(?:art|anexa)(?:-|$)/.test(id) ? labelFromId(id.split('/')[0]) : null;
+  const name = label ? label[0].toLowerCase() + label.slice(1) : `„${shorten(asked, 40)}”`;
+  const what = richText(name);
+  if (elsewhere.length) {
+    const places = elsewhere.slice(0, 5).map((x, i) => html`${i ? ', ' : ''}<a href="${x.href}">${richText(x.label)}</a>`);
+    return html`${act.cite} nu are un ${richText(name.replace('articolul', 'articol'))} al ${agree(act, 'lui', 'ei')}. Un articol cu acest număr, din alt text, e scris în: ${places}.`;
+  }
+  const ord = g.statusView(act)?.follows;
+  const cur = ord?.text_policy === 'show' ? g.currentText(ord, todayRo()) : null;
+  const there = cur && findUnit(g, cur.doc, CURRENT(ord), asked).href;
+  if (there) return html`${act.cite} nu are ${what}. Îl are ${shortCite(ord)}, pe care ${act.kind === 'lege' ? 'legea' : 'actul'} ${feminine(ord) ? 'o' : 'îl'} aprobă: <a href="${there}">deschide-l acolo</a>.`;
+  const near = oversized[0];
   return near
     ? html`Nu găsim separat ${what}. În copia noastră, unele articole sunt lipite unul de altul: caută-l în <a href="${back}${unitHref(near.id)}">${near.label}</a>.`
     : html`Textul de aici nu are ${what}. Poate are alt număr sau e într-o altă formă; vezi cuprinsul din <a href="${back}">pagina actului</a>.`;

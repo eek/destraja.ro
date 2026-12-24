@@ -16,7 +16,7 @@ import * as R from '../lib/render.mjs';
 import { actJson, relationsJson, search, textJson } from '../lib/api.mjs';
 import { statusProblems } from '../lib/status.mjs';
 import { actFacts } from '../lib/og.mjs';
-import { askedUnit, courtOutcome, tidyBlocks, withHeadings } from '../lib/textul.mjs';
+import { askedUnit, courtOutcome, currentId, tidyBlocks, withHeadings } from '../lib/textul.mjs';
 import { buildFixture } from '../tools/build-fixture.mjs';
 import { addRel, synthAct } from './new-statuses.mjs';
 
@@ -27,7 +27,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -117,6 +117,19 @@ function world(ctx) {
   addRel(ctx, ID.modif, ID.lege, 'completeaza', null, '2026-12-10', { units_raw: 'ART. 4' });
   addRel(ctx, ID.derog, ID.lege, 'modifica', null, '2026-12-15', { units_raw: 'ART. 5' });
   addRel(ctx, ID.lege, ID.cod, 'aproba', null, '2015-09-10');
+
+  // Un act cu două anexe numerotate (un regulament, un tabel) care citează și un articol din legea pe care o modifică.
+  const annexN = (n, ...texts) => ({ k: 'u', u: { id: `anexa-${n}`, kind: 'anexa', label: `Anexa nr. ${n}`, blocks: p(...texts) } });
+  act(ID.anexe, 924, 2010, 'pentru aprobarea unui regulament (act de test)', '2010-03-01');
+  text(ID.anexe, 0, [
+    art(1, 'Se aprobă regulamentul.'), art(2, 'După articolul 11 se introduce articolul 12, cu următorul cuprins:', '„Articolul 12', '(1) Text nou.”', 'Articolul 13 se abrogă.'),
+    annexN(1, 'REGULAMENT', 'Art. 1. - Dispoziții.', 'Art. 7. - (1) Cererea se depune la primărie.', 'Răspunsul vine în 30 de zile.', 'Art. 8. - Alte reguli.'), annexN(2, 'Art. 1. - Tabelul.'),
+  ]);
+
+  // Legea nr. 28/1999 aprobă OUG nr. 28/1999: articolele sunt ale ordonanței.
+  act(ID.aproba, 925, 2017, 'privind aprobarea Ordonanței de urgență a Guvernului nr. 916/2017', '2017-02-24', { status: 'urmeaza_ordonanta', status_source: 'ordinance', status_by: ID.ord, status_from: '2017-02-24' });
+  text(ID.aproba, 0, [{ k: 'u', u: { id: 'art-unic', kind: 'articol', label: 'Articol unic', blocks: p('Se aprobă Ordonanța de urgență.') } }]);
+  text(ID.ord, 0, Array.from({ length: 4 }, (_, i) => art(i + 1, 'Regulă din ordonanță.')));
 
   // Codul civil: 942.000 de caractere lipite în art. 999.
   act(ID.uriasa, 923, 2009, 'cu articole lipite (act de test)', '2009-07-24');
@@ -290,10 +303,34 @@ test('„Mergi la articolul”: cum scriu oamenii', () => {
   assert.equal(find(ID.forma, 'art. 3 alin. (9)').href, '/acte/lege-911-1990#art-3', 'alineatul nu e separat: articolul');
   assert.equal(find(ID.forma, '230').href, undefined);
   // Codul civil, art. 1357: lipit în art. 999, deci nu spunem că nu există.
-  assert.match(plain(String(R.articleMissing('1357', find(ID.uriasa, '1357').oversized[0], '/acte/x'))), /unele articole sunt lipite unul de altul: caută-l în Articolul 999/);
+  assert.match(plain(String(R.articleMissing(g, g.byId(ID.uriasa), '1357', find(ID.uriasa, '1357'), '/acte/x'))), /unele articole sunt lipite unul de altul: caută-l în Articolul 999/);
   const t = textJson(g, g.byId(ID.uriasa), { unitati: 'art-1357' }, TODAY);
   assert.deepEqual([t.missing, t.oversized_units.map((u) => u.id)], [['art-1357'], ['art-999']]);
   assert.equal(textJson(g, g.byId(ID.forma), { unitati: 'art-230' }, TODAY).oversized_units, undefined);
+});
+
+test('o adresă veche: #anexa duce la prima anexă, articolul regulamentului la locul lui din anexă, iar cel citat din altă lege nu trece drept al actului', async () => {
+  const find = (id, q) => R.findInCurrent(g, g.byId(id), g.currentText(g.byId(id), TODAY), q);
+  const said = (id, q) => plain(String(R.articleMissing(g, g.byId(id), q, find(id, q), '/acte/x')));
+  const h = page(ID.anexe);
+  assert.match(h, /<span id="anexa" class="[^"]*"><\/span><section id="anexa-1"/, 'ancora veche merge și fără JavaScript');
+  assert.equal(h.split('id="anexa"').length, 2);
+  assert.ok(!page(ID.golita).includes('id="anexa"'), 'un act fără anexe n-o are');
+  assert.deepEqual(['anexa', 'anexa-2', 'anexa/art-7', 'art-7', 'art. 7 alin. (1)'].map((q) => find(ID.anexe, q).href.split('#')[1]), ['anexa-1', 'anexa-2', 'anexa-1/art-7', 'anexa-1/art-7', 'anexa-1/art-7']);
+  assert.ok(h.includes('<p id="anexa-1/art-7"') && h.includes('<p id="art-2/art-12"') && !h.includes('/art-13"'), '„Articolul 13 se abrogă” e o trimitere');
+  assert.equal(said(ID.anexe, 'art-12'), 'Legea nr. 924/2010 nu are un articol 12 al ei. Un articol cu acest număr, din alt text, e scris în: Articolul 2.');
+  assert.deepEqual(find(ID.anexe, 'art-12').elsewhere.map((x) => x.href), ['/acte/lege-924-2010#art-2/art-12']);
+  assert.match(said(ID.anexe, 'art-40'), /^Textul de aici nu are articolul 40\./);
+  assert.match(said(ID.anexe, 'anexa-9'), /^Textul de aici nu are anexa nr\. 9\./);
+  assert.equal(said(ID.aproba, 'art-3'), 'Legea nr. 925/2017 nu are articolul 3. Îl are OUG nr. 916/2017, pe care legea o aprobă: deschide-l acolo.');
+  // O singură anexă, „anexa”: și „anexa-1” e ea; „anexa-2” doar dacă numele ei nu spune alt număr.
+  const one = (label) => [{ k: 'u', id: 'art-1' }, { k: 'u', id: 'anexa', label }];
+  assert.deepEqual([currentId(one('Anexa'), 'anexa-2'), currentId(one('Anexa nr. IV'), 'anexa-4'), currentId(one('Anexa nr. 1'), 'anexa-2'), currentId(one('Anexa'), 'art-1')], ['anexa', 'anexa', 'anexa-2', 'art-1']);
+
+  const t = textJson(g, g.byId(ID.anexe), { unitati: 'anexa,art-7,art-12' }, TODAY);
+  assert.deepEqual([t.units.map((u) => u.id), t.missing, t.elsewhere], [['anexa-1', 'anexa-1/art-7'], ['art-12'], { 'art-12': [{ id: 'art-2/art-12', unit: 'art-2', label: 'Articolul 2' }] }]);
+  assert.equal(t.units[1].text, 'Art. 7. - (1) Cererea se depune la primărie.\nRăspunsul vine în 30 de zile.');
+  assert.match((await tool('get_act_text', { id: 'lege-924-2010', unit: 'art. 12' })).missing_hint, /din alt text .* art-12 în Articolul 2 \(art-2\)\. Nu îl cita/);
 });
 
 test('căutarea: un nume cunoscut („codul rutier”, „constituția româniei”) duce întâi la actul lui; filtrul de tip rămâne filtru', () => {

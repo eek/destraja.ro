@@ -186,12 +186,33 @@ export function askedUnit(q) {
     .replace(/\s*(?:\^|indice)\s*/g, '^')
     .replace(/\s+/g, ' ');
   if (!t || t.length > 80) return null;
-  if (/^(?:[a-z]+-.+|anexa|preambul|formula)$/.test(t) && UNIT_ID.test(t)) return t;
+  if (/^(?:[a-z]+-.+|anexa(?:\/.+)?|preambul|formula)$/.test(t) && UNIT_ID.test(t)) return t;
   let m;
   if ((m = /^anexa (?:nr\.? ?)?(\d+(?:\^\d+)?)$/.exec(t))) return `anexa-${m[1]}`;
   if ((m = /^(?:art(?:icolul|icol)?\.? ?)?(\d+(?:\^\d+[a-z]?)?|unic|[ivxlc]+)(?:,? ?alin(?:eatul)?\.? ?\(?(\d+(?:\^\d+)?)\)?)?$/.exec(t)))
     return `art-${/^[ivxlc]+$/.test(m[1]) ? romanToInt(m[1]) : m[1]}${m[2] ? `/alin-${m[2]}` : ''}`;
   return null;
+}
+
+/** Numărul din numele unei anexe („Anexa nr. IV” → „4”), sau null. */
+function annexNumber(label) {
+  const m = /^anex\S*\s+(?:nr\.?\s*)?(\d+(?:\^\d+)?[a-z]?|[ivxlc]+)(?![\p{L}\d])/iu.exec(label ?? '');
+  return m && (/^\d/.test(m[1]) ? m[1].toLowerCase() : String(romanToInt(m[1])));
+}
+
+/**
+ * Id-ul de azi al unei anexe cerute cu cel vechi: „anexa”, când anexele au acum numere, e prima dintre ele; „anexa-1”, când
+ * textul are o singură anexă, „anexa”, e ea, dacă numele ei nu poartă alt număr. Celelalte id-uri rămân cum sunt.
+ */
+export function currentId(items, id) {
+  const [head, ...rest] = (id ?? '').split('/');
+  if (!/^anexa(?:-|$)/.test(head)) return id;
+  const annexes = items.filter((it) => it.k === 'u' && /^anexa/.test(idOf(it)));
+  if (annexes.some((it) => idOf(it) === head)) return id;
+  let now = null;
+  if (head === 'anexa') now = annexes[0];
+  else if (annexes.length === 1 && idOf(annexes[0]) === 'anexa' && [null, head.slice(6)].includes(annexNumber(itemLabel(annexes[0])))) now = annexes[0];
+  return now ? [idOf(now), ...rest].join('/') : id;
 }
 
 /** Pagina unui id cerut: a lui, dacă e unitate de vârf sau titlu, altfel a unității care îl conține; null dacă nu e în text. */
@@ -202,6 +223,41 @@ export function pageOfUnit(text, id) {
     if (page) return page;
   }
   return null;
+}
+
+// Începutul unui articol scris în alt loc decât la rândul lui: „Art. 12. - (1) …”, „Articolul II Formele cooperării”,
+// „„Articolul 12” singur pe rând. „Articolul 12 se modifică …” și „art. 12 din Legea nr. …” sunt trimiteri.
+const INNER_ARTICLE = /^[„"”«]?\s*(?:Articolul|ARTICOLUL|Articol|ARTICOL|Art\.?|ART\.?)\s+(\d+(?:\.\d{3})?(?:\^\d+[a-z]?)?|[IVXLC]+(?:\^\d+)?|unic|UNIC)(?:\s*(?:[.:–—-]|$|\(\d)|\s+(?:[„"”«]?\p{Lu}|\d+\.\s))/u;
+
+/**
+ * Articolele din interiorul unei unități, pe blocuri: ale regulamentului dintr-o anexă, ale protocolului aprobat sau citate
+ * din legea pe care actul o modifică ori într-o notă. Id-ul spune unde stau, `anexa-1/art-12`, `art-2/art-12` (contract
+ * §4.3), ca să nu treacă drept articole ale actului.
+ */
+export function innerArticles(unitId, blocks) {
+  const seen = new Set();
+  return (blocks || []).map((b) => {
+    if (b.t && b.t !== 'p' && b.t !== 'note') return null;
+    for (const line of String(b.text ?? '').split('\n')) {
+      const m = INNER_ARTICLE.exec(line.trimStart());
+      if (!m) continue;
+      const id = `${unitId}/art-${m[1].replace('.', '').replace(/^[IVXLC]+/, (r) => romanToInt(r)).toLowerCase()}`;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      return id;
+    }
+    return null;
+  });
+}
+
+/**
+ * Unde mai e scris articolul cerut, când actul nu are unul al lui: în ce unități (încărcate), cu id-ul de acolo. `own`: e al
+ * actului, fiindcă doar una dintre anexele lui (un regulament, niște norme) are un articol cu acest număr.
+ */
+export function articleElsewhere(items, id) {
+  const article = /^art-[^/]+/.exec(id ?? '')?.[0];
+  const list = !article ? [] : items.flatMap((it) => (it.k === 'u' && it.u && innerArticles(it.u.id, it.u.blocks).includes(`${it.u.id}/${article}`) ? [{ id: `${it.u.id}/${article}`, unit: it.u.id, label: itemLabel(it) }] : []));
+  return { list, own: list.length === 1 && /^anexa/.test(list[0].unit) ? list[0] : null };
 }
 
 /** Unitățile atât de mari încât conțin sigur mai mult decât spune numele lor (articole pe care convertorul nu le-a despărțit). */

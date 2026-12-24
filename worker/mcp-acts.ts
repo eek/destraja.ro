@@ -121,6 +121,8 @@ type TextBody = {
   oversized_units?: { id: string; label: string; chars: number }[];
   /** Un punct cerut fără titlu, când mai multe titluri au un punct cu acest număr: id-ul cerut → id-urile posibile. */
   ambiguous?: Record<string, string[]>;
+  /** Articolele cerute pe care actul nu le are, dar un articol cu acel număr, din alt text, e scris în unitățile acestea. */
+  elsewhere?: Record<string, { id: string; unit: string; label: string }[]>;
   truncated?: boolean;
   position?: number;
   next_unit?: string | null;
@@ -694,7 +696,7 @@ function textView(t: TextBody, asked: string[]) {
   return {
     ...base,
     units: (t.units ?? []).map((u) => ({ id: u.id, label: u.label, path: u.path, text: u.text, ...(u.within ? { requested: u.within } : {}) })),
-    ...(asked.length ? { missing: (t.missing ?? []).filter((id) => !t.ambiguous?.[id]), ...((t.missing ?? []).some((id) => !t.ambiguous?.[id]) ? { missing_hint: missingHint(t.oversized_units) } : {}) } : {}),
+    ...(asked.length ? { missing: (t.missing ?? []).filter((id) => !t.ambiguous?.[id]), ...((t.missing ?? []).some((id) => !t.ambiguous?.[id]) ? { missing_hint: missingHint(t) } : {}) } : {}),
     ...(t.ambiguous && Object.keys(t.ambiguous).length ? { ambiguous: t.ambiguous, ambiguous_hint: 'Punctele sunt numerotate din nou în fiecare titlu: cere unul dintre id-urile din ambiguous (de exemplu titlul-4/pct-12).' } : {}),
     ...(t.truncated ? { truncated: true } : {}),
     ...(t.position ? { position: t.position } : {}),
@@ -703,11 +705,14 @@ function textView(t: TextBody, asked: string[]) {
   };
 }
 
-/** De ce lipsește un articol: nu e în formă, sau copia noastră l-a lipit de altele și nu putem spune că nu există. */
-const missingHint = (glued: TextBody['oversized_units']) =>
-  glued?.length
-    ? `Nu găsim unitatea separat, dar nu înseamnă că nu există: în copia noastră unele articole sunt lipite în ${glued.slice(0, 3).map((u) => `${u.label} (${u.id})`).join(', ')}. Verifică pe Portalul Legislativ (links.portal).`
-    : 'Unitatea nu există în această formă (numerotarea se poate schimba la republicare). Vezi cuprinsul cu toc=true.';
+/** De ce lipsește un articol: e al altui text, citat în act; copia noastră l-a lipit de altele și nu putem spune că nu există; sau nu e în formă. */
+function missingHint(t: TextBody) {
+  const elsewhere = Object.entries(t.elsewhere ?? {}).map(([id, at]) => `${id} în ${at.slice(0, 5).map((x) => `${x.label} (${x.unit})`).join(', ')}`);
+  if (elsewhere.length) return `Actul nu are aceste articole ale lui. Un articol cu același număr, din alt text (de obicei legea pe care o modifică), e scris în interiorul altei unități: ${elsewhere.join('; ')}. Nu îl cita ca articol al acestui act.`;
+  if (t.oversized_units?.length)
+    return `Nu găsim unitatea separat, dar nu înseamnă că nu există: în copia noastră unele articole sunt lipite în ${t.oversized_units.slice(0, 3).map((u) => `${u.label} (${u.id})`).join(', ')}. Verifică pe Portalul Legislativ (links.portal).`;
+  return 'Unitatea nu există în această formă (numerotarea se poate schimba la republicare). Vezi cuprinsul cu toc=true.';
+}
 
 /** Serverul actelor de dinainte de API-ul pentru MCP (fără /text): doar unități cerute, prin /api/acte/<slug>?unitati=. */
 async function oldServerText(ctx: McpContext, slug: string, forma: string, units: string[]) {

@@ -6,7 +6,7 @@ import { parseCitation, ftsQuery } from './cite.mjs';
 import { numberNorm } from './norm.mjs';
 import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate, gazetteText, todayRo, articlesLeftText } from './format.mjs';
 import { actUrl, robotsFor, blockAnchors, tableRows } from './render.mjs';
-import { articleRange, itemLabel, labelFromId, oversizedUnits, withHeadings, UNIT_ID } from './textul.mjs';
+import { articleElsewhere, articleRange, currentId, innerArticles, itemLabel, labelFromId, oversizedUnits, withHeadings, UNIT_ID } from './textul.mjs';
 
 const KIND_WEIGHT = { cod: 6, lege: 5, oug: 5, og: 4, hg: 4, 'decret-lege': 3, 'decizie-ccr': 3 };
 const KIND_RE = /^[a-z0-9-]{1,40}$/;
@@ -201,9 +201,15 @@ export function subLabel(id) {
 
 /** Alineatul sau litera `id` tăiate din blocurile unei unități care nu le are ca unități separate (faza 1: text pe
  *  articole), după aceleași ancore ca pagina: „(2) …” începe alineatul 2, „a) …” litera a. Alineatul ține până la
- *  următorul alineat, litera până la următoarea ancoră. */
+ *  următorul alineat, litera până la următoarea ancoră, articolul unei anexe (`anexa-1/art-3`) până la următorul articol. */
 function sliceBlocks(node, nodeId, id) {
   const blocks = node.blocks || [];
+  if (/^anexa[^/]*\/art-[^/]+$/.test(id)) {
+    const at = innerArticles(nodeId, blocks);
+    const from = at.indexOf(id);
+    const next = at.findIndex((x, k) => k > from && x);
+    return from < 0 ? null : { id, label: subLabel(id), blocks: blocks.slice(from, next < 0 ? undefined : next) };
+  }
   const anchors = blockAnchors(nodeId, blocks);
   const i = anchors.indexOf(id);
   if (i < 0) return null;
@@ -520,7 +526,8 @@ function actTextJson(g, act, params = {}, today = todayRo()) {
     // fără titlu e luat când un singur titlu îl are; altfel spunem în `ambiguous` între care să aleagă.
     const ambiguous = {};
     const answered = new Set();
-    const topOf = (id) => {
+    const topOf = (asked) => {
+      const id = currentId(items, asked); // „anexa” de dinainte, când anexele au acum numere
       const exact = units.find((x) => x.id === id || id.startsWith(`${x.id}/`));
       if (exact) return { top: exact, id };
       const [head, ...rest] = id.split('/');
@@ -530,8 +537,15 @@ function actTextJson(g, act, params = {}, today = todayRo()) {
       if (many.length > 1) ambiguous[id] = many.slice(0, 12).map((x) => `${x.id}${tail}`);
       return null;
     };
+    const elsewhere = {}; // articolele cerute pe care actul nu le are, dar care sunt scrise într-o unitate a lui
+    let loaded = null;
     for (const asked of ids) {
-      const hit = topOf(asked);
+      let hit = topOf(asked);
+      if (!hit && !ambiguous[asked]) {
+        const { list, own } = articleElsewhere((loaded ??= g.resolveItems(items)), asked);
+        if (own) hit = topOf(own.id);
+        else if (list.length) elsewhere[asked] = list.map(({ id, unit, label }) => ({ id, unit, label }));
+      }
       if (!hit) continue;
       const loc = locate(resolve(hit.top), hit.id, hit.top.id);
       const { top } = hit;
@@ -552,7 +566,7 @@ function actTextJson(g, act, params = {}, today = todayRo()) {
     const missing = ids.filter((id) => !truncated && !answered.has(id));
     // Un articol pe care nu îl găsim poate fi lipit într-o unitate uriașă: atunci nu putem spune că nu există.
     const glued = missing.length ? oversizedUnits(items) : [];
-    return { ...out, units: got, missing, ...(glued.length ? { oversized_units: glued } : {}), ...(Object.keys(ambiguous).length ? { ambiguous } : {}), truncated, next_unit: null };
+    return { ...out, units: got, missing, ...(glued.length ? { oversized_units: glued } : {}), ...(Object.keys(ambiguous).length ? { ambiguous } : {}), ...(Object.keys(elsewhere).length ? { elsewhere } : {}), truncated, next_unit: null };
   }
   let start = 0;
   if (params.de_la) {

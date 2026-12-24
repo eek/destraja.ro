@@ -261,8 +261,8 @@ export function createActeServer(opts) {
   }
 
   /** `?articol=15`: trimite la pagina și ancora articolului, sau spune că nu l-am găsit. */
-  const toArticle = (g, found, asked, back) =>
-    found.href ? redirect(found.href, 302) : noindex(htmlR(404, R.messagePage(tpl, g, { status: 404, title: 'Nu am găsit articolul', text: R.articleMissing(asked, found.oversized[0], back) })));
+  const toArticle = (g, act, found, asked, back) =>
+    found.href ? redirect(found.href, 302) : noindex(htmlR(404, R.messagePage(tpl, g, { status: 404, title: /^anexa/.test(found.id ?? '') ? 'Nu am găsit anexa' : 'Nu am găsit articolul', text: R.articleMissing(g, act, asked, found, back) })));
 
   // Textul de azi stă la adresa actului, iar de la pagina a doua, la /text?pagina=N; textele vechi (/publicat,
   // /republicat-<n>, /forma/…) au adresele lor, neindexate.
@@ -281,14 +281,14 @@ export function createActeServer(opts) {
       if (page === 1 && !qp.articol) return redirect(home);
       const cur = act.text_policy === 'show' ? g.currentText(act, today) : null;
       if (!cur) return notFound(g, 'Nu avem textul acestui act.');
-      return qp.articol ? toArticle(g, R.findInCurrent(g, act, cur, qp.articol), qp.articol, home) : show(R.textPage(tpl, g, act, cur, page, { today }));
+      return qp.articol ? toArticle(g, act, R.findInCurrent(g, act, cur, qp.articol), qp.articol, home) : show(R.textPage(tpl, g, act, cur, page, { today }));
     }
     let m;
     if ((m = /^\/(?:publicat|republicat-(\d{1,2}))$/.exec(rest))) {
       const texts = act.text_policy === 'show' ? g.texts(act.id) : [];
       const text = m[1] ? texts.find((t) => t.era === Number(m[1])) : texts[0];
       if (!text) return notFound(g, 'Nu avem textul acestei publicări.');
-      if (qp.articol) return toArticle(g, R.findInText(g, act, text.doc, rest, qp.articol), qp.articol, `${home}${rest}`);
+      if (qp.articol) return toArticle(g, act, R.findInText(g, act, text.doc, rest, qp.articol), qp.articol, `${home}${rest}`);
       // Textul publicat poate fi chiar cel de pe pagina actului, până apare o formă consolidată.
       if (!law && g.currentText(act, today)?.text?.id === text.id) return redirect(page > 1 ? `${home}/text?pagina=${page}` : home, 302);
       return show(R.publishedPage(tpl, g, act, text, rest, page), noindex);
@@ -303,7 +303,7 @@ export function createActeServer(opts) {
       const v = date ? g.versionAt(act.id, date) || g.versions(act.id).find((x) => x.valid_from && x.valid_from <= date) : g.version(Number(id));
       if (date && !v) return noindex(htmlR(404, R.messagePage(tpl, g, { status: 404, title: 'Nicio formă la această dată', text: `Nu avem o formă consolidată a actului ${act.cite} pentru ${dateRo(date)}.` })));
       if (!v || v.act_id !== act.id) return notFound(g);
-      if (qp.articol && v.doc) return toArticle(g, R.findInText(g, act, v.doc, rest, qp.articol), qp.articol, `${home}${rest}`);
+      if (qp.articol && v.doc) return toArticle(g, act, R.findInText(g, act, v.doc, rest, qp.articol), qp.articol, `${home}${rest}`);
       return show(R.formPage(tpl, g, act, v, { asked: date ?? null, sub: rest, page, today }), noindex);
     }
     return notFound(g);

@@ -22,6 +22,11 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
     articole (sau 5% din ele) ori niciunul: câte articole are forma consolidată din `since`, câte sunt abrogate, care au
     rămas și aceeași propoziție ca pe pagină (`Generation.articlesLeft()`; Legea nr. 213/1998: doar art. 6). `null` și când
     actul e abrogat, respins sau expirat, ori când forma nu are toate articolele legii.
+  - `elsewhere` (doar la `/text?unitati=`): articolele cerute pe care actul nu le are, dar care sunt scrise în alt loc al lui
+    (citate din legea pe care o modifică), cu unitatea în care sunt.
+- Adrese vechi: `#anexa` duce la prima anexă și când anexele au numere (ancoră goală pe pagină, `currentId()`); un articol
+  care nu mai e al actului (`#art-12` citat din altă lege) trece prin `/text?articol=art-12`, care duce la articolul din
+  anexă, dacă e unul singur, sau spune unde e scris (`articleMissing()`), fără să-l dea drept articol al actului.
 - Serverul primește aceleași rute și fără `/acte` (pe 127.0.0.1, pentru operator și probele versiunii); toate legăturile,
   adresele canonice, imaginile și sitemap-urile pe care le scrie sunt `https://destraja.ro/acte/…` (`lib/render.mjs`: `BASE`).
 - Cine poate cere (`lib/server.mjs`, `checkAccess`): pe 127.0.0.1 oricine; prin Cloudflare doar cu una din cheile din

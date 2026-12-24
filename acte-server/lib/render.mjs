@@ -148,13 +148,6 @@ function statusSentence(g, act, st, today) {
     const by = g.byId(st.last_change_by);
     return by ? html`În vigoare, ${agree(act, 'modificat', 'modificată')} ultima dată prin ${refLink(g, by.id)}${st.last_change ? `, ${agree(by, 'publicat', 'publicată')} pe ${dateRo(st.last_change)}` : ''}.` : html`În vigoare.`;
   }
-  if (v.value === 'incorporat') {
-    // Dacă actul în care s-a încorporat a fost abrogat sau a expirat, o spunem: așa se vede de ce nici modificarea nu mai
-    // are efect (portalul trece aceste acte ca abrogate odată cu actul de bază, dar textul abrogării nu le numește).
-    const end = v.into ? g.statusView(v.into)?.value : null;
-    const tail = end && ['abrogat', 'expirat', 'suspendat'].includes(end) ? html`, ${statusPhrase(g, v.into, end)}` : '';
-    return html`${agree(act, 'Încorporat', 'Încorporată')} în ${v.into ? html`<a class="${C.quiet}" href="${actPath(v.into)}">${v.into.cite}</a>` : 'actele pe care le modifică'}${tail}`;
-  }
   if (v.value === 'ratificat') return html`${ratificationPhrase(act.title)}`;
   if (v.value === 'expirat') return html`${agree(act, 'Expirat', 'Expirată')} la ${dateRo(act.status_from)} (${budgetKind(act)})`;
   return raw(capFirst(String(statusPhrase(g, act, v.value))));
@@ -168,13 +161,22 @@ function budgetKind(act) {
 
 /**
  * Starea unui act spusă în urma altuia, cu literă mică: „abrogată de la 1 ianuarie 2025 prin Legea nr. 5/2024” sau, când
- * datele nu au ziua (status_from null), „abrogată prin Legea nr. 5/2024; nu știm din ce zi”.
+ * datele nu au ziua (status_from null), „abrogată prin Legea nr. 5/2024; nu știm din ce zi”. La „încorporată”, status_by e
+ * actul în care a intrat modificarea, nu cel care a produs-o: „încorporată în OUG nr. 105/2001”, niciodată „prin”.
  */
 function statusPhrase(g, a, value) {
   const st = STATUS[value];
   const word = agree(a, st.label, st.labelF || st.label).toLowerCase();
   // status_from e, la „în vigoare”, data ultimei dovezi, iar la o ordonanță respinsă, data legii care a respins-o.
   if (value === 'in_vigoare') return html`${word}`;
+  if (value === 'incorporat') {
+    // Dacă actul în care s-a încorporat a fost abrogat sau a expirat, o spunem: așa se vede de ce nici modificarea nu mai
+    // are efect (portalul trece aceste acte ca abrogate odată cu actul de bază, dar textul abrogării nu le numește).
+    const { into } = g.statusView(a);
+    const end = into ? g.statusView(into)?.value : null;
+    return html`${word} în ${into ? refLink(g, into.id) : 'actele pe care le modifică'}${['abrogat', 'expirat', 'suspendat'].includes(end) ? html`, ${statusPhrase(g, into, end)}` : ''}`;
+  }
+  if (value === 'expirat') return html`${word} la ${dateRo(a.status_from)}`;
   const by = a.status_by ? html` prin ${refLink(g, a.status_by)}` : '';
   if (value === 'respins') return html`${word}${by}`;
   return a.status_from ? html`${word} de la ${dateRo(a.status_from)}${by}` : html`${word}${by}; nu știm din ce zi`;
@@ -182,10 +184,10 @@ function statusPhrase(g, a, value) {
 
 /** „Modificată de 14 ori în 3 ani, 9 dintre modificări (64%) prin ordonanțe de urgență. Ultima: …” (doar confirmate). */
 export function counterSentence(g, act, st) {
-  if (!st.verified) return 'Încă nu numărăm modificările acestui act: legăturile de mai jos nu sunt confirmate din două surse.';
+  if (!st.verified) return 'Încă nu numărăm modificările acestui act: legăturile de mai jos nu sunt confirmate.';
   if (!st.changes)
     return st.unconfirmed
-      ? `Nicio modificare confirmată din două surse; vezi legăturile neconfirmate de mai jos.`
+      ? `Nicio modificare confirmată; vezi legăturile neconfirmate de mai jos.`
       : `${agree(act, 'Nemodificat', 'Nemodificată')} potrivit legăturilor din Portalul Legislativ.`;
   const n = st.changes;
   const years = st.years ? Math.max(1, Math.round(st.years)) : null;
@@ -366,7 +368,7 @@ function unconfirmedSection(g, inc, out, { open = false } = {}) {
   if (!inc.length && !out.length) return '';
   return html`<details id="neconfirmate" class="mt-10 rounded-2xl border border-dashed border-line-strong bg-sunken p-5 sm:p-7"${open ? raw(' open') : ''}>
   <summary class="cursor-pointer font-display text-xl font-normal text-ink sm:text-2xl">Legături neconfirmate</summary>
-  <p class="mt-2 ${C.muted}">Le arătăm cu sursa lor, dar nu le numărăm și nu ne bazăm pe ele: nu sunt confirmate din două surse independente sau au fost semnalate ca greșite.</p>
+  <p class="mt-2 ${C.muted}">Le arătăm cu sursa lor, dar nu le numărăm și nu ne bazăm pe ele: nu le-am confirmat sau au fost semnalate ca greșite.</p>
   ${inc.length ? html`<h3 class="mt-4 text-sm font-semibold text-ink">Spre acest act</h3><ul class="mt-1">${inc.map((x) => unconfirmedRows(g, x, 'in'))}</ul>` : ''}
   ${out.length ? html`<h3 class="mt-4 text-sm font-semibold text-ink">De la acest act</h3><ul class="mt-1">${out.map((x) => unconfirmedRows(g, x, 'out'))}</ul>` : ''}
 </details>`;
@@ -902,7 +904,7 @@ ${currentSection(g, act, cur, { today })}
 ${decision && !inc.changes.length ? '' : html`<section aria-labelledby="modificari" class="mt-12">
   <h2 id="modificari" class="${C.h2} scroll-mt-24">Modificări</h2>
   <p class="mt-3 text-lg leading-8 text-ink">${sentence}</p>
-  ${st.verified ? html`<p class="${C.muted}">Numărăm doar legăturile confirmate din două surse; pot lipsi modificări.</p>` : ''}
+  ${st.verified ? html`<p class="${C.muted}">Numărăm doar legăturile confirmate din două surse sau citite direct în textul legii; pot lipsi modificări.</p>` : ''}
   ${inc.changes.length ? html`<ul class="mt-4">${top(inc.changes).map((x) => relationRow(g, x, 'in'))}</ul>` : ''}
 </section>`}
 <section id="in-parlament" data-articole-rezumat aria-labelledby="in-parlament-titlu" class="mt-10 scroll-mt-20 print:hidden" hidden></section>

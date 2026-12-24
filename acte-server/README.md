@@ -23,6 +23,8 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
     rămas și aceeași propoziție ca pe pagină (`Generation.articlesLeft()`; Legea nr. 213/1998: doar art. 6). `null` și când
     actul e abrogat, respins sau expirat, ori când forma nu are toate articolele legii.
   - `status.from`: `null` la un act abrogat înseamnă că nu știm ziua (`status.by` rămâne); pagina spune asta.
+  - `status.incorporated_into`: la `incorporat`, și la o lege care urmează o ordonanță încorporată, actul în care a intrat
+    modificarea (`null` când nu știm care). `status.by` e, la `incorporat`, același act: se spune „încorporată în”, nu „prin”.
   - Deciziile instanțelor (Curtea Constituțională, Înalta Curte) sunt împărțite în `preambul` (motivarea), `dispozitiv` (ce a
     hotărât Curtea), `formula` (semnăturile) și `opinie-1`, `opinie-2` … (opiniile judecătorilor, cu numele lor în `label`).
     `/text?unitati=dispozitiv` dă doar hotărârea; `opinie-separata` și `opinie-concurenta` duc la prima opinie cu numele acesta.

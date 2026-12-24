@@ -29,6 +29,8 @@ export interface ChangeDay {
 export const CHANGELOG: ChangeDay[] = [
   // DE VERIFICAT înainte de publicare, pe generația publicată: data zilei (și cea din numele capturilor), „26 de acte”,
   // „406 legi” (pe generația 58 numărătoarea de mai jos dă 557), „peste 700”, „doar articolul 6”, OG nr. 1/2020. Pe NAS: ~/work/akn-site59/probe/cifre.mjs <generația nouă> 50.
+  // „133 de adrese”: doar OG și OUG (70 de adrese og-…, 63 oug-…, lista adrese-og-oug-133.tsv); celelalte feluri de acte se numără încă.
+  // Captura 2026-12-24-adrese e provizorie, de pe generația 58; pe cea publicată, /acte/og-137-2000 trebuie să deschidă ordonanța despre discriminare.
   {
     date: '2026-12-24',
     items: [
@@ -45,6 +47,13 @@ export const CHANGELOG: ChangeDay[] = [
         text: 'La 406 legi, toate articolele stăteau în introducere, așa că o legătură spre un articol nu avea unde să ducă. Legea nr. 312/2015 avea pe pagină un singur articol; acum le are pe toate, peste 700. Câteva acte arătau textul altui act cu același număr: la OG nr. 1/2020 apărea o ordonanță militară. Acum fiecare îl are pe al lui.',
         link: { href: '/acte/lege-312-2015', label: 'Legea nr. 312/2015' },
         shot: { id: '2026-12-24-articole', alt: 'Cuprinsul Legii nr. 312/2015: 727 de articole în douăsprezece titluri, fiecare cu articolele lui' },
+      },
+      {
+        kind: 'corectat',
+        title: 'Ordonanțe cu același număr, fiecare la adresa ei',
+        text: 'În același an, o ordonanță simplă și una de urgență pot avea același număr. Adresa scurtă a OG nr. 137/2000, despre discriminare, deschidea OUG nr. 137/2000, despre banii militarilor trecuți în rezervă. Am corectat 133 de adrese: acum fiecare deschide ordonanța ei.',
+        link: { href: '/acte/og-137-2000', label: 'OG nr. 137/2000, despre discriminare' },
+        shot: { id: '2026-12-24-adrese', alt: 'Pagina Ordonanței Guvernului nr. 137/2000 privind prevenirea și sancționarea tuturor formelor de discriminare' },
       },
     ],
   },

@@ -269,8 +269,8 @@ export default function McpPage() {
                 pot rămâne în urmă: asistentul primește data formei și modificările publicate după ea.
               </li>
               <li>
-                Legăturile dintre acte (cine modifică, cine abrogă) sunt încă în verificare. Numărăm doar modificările confirmate din două surse
-                independente; celelalte ajung la asistent marcate „neconfirmat”. Un act apare abrogat doar cu o abrogare confirmată, iar „în
+                Legăturile dintre acte (cine modifică, cine abrogă) sunt încă în verificare. Numărăm doar legăturile confirmate din două surse
+                sau citite direct în textul legii; celelalte ajung la asistent marcate „neconfirmat”. Un act apare abrogat doar cu o abrogare confirmată, iar „în
                 vigoare” nu e presupus niciodată.
               </li>
               <li>

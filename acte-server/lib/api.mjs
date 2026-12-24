@@ -35,13 +35,16 @@ function resultOf(g, a, match) {
   };
 }
 
+/** La un act încorporat: actul în care a intrat modificarea lui, sau null când nu știm care. `by` îl are și el, dar nu e cauza. */
+const into = (v) => (v?.value === 'incorporat' ? { incorporated_into: actRef(v.into) } : {});
+
 function statusJson(g, act) {
   const v = g.statusView(act);
   if (!v) return { value: 'necunoscut', source: null, by: null, from: null, confirmed: false };
-  if (v.follows) return { value: 'urmeaza_ordonanta', source: act.status_source === 'decree' ? 'decree' : 'ordinance', by: actRef(v.follows), from: act.status_from, confirmed: true, ordinance_status: v.inner || 'necunoscut' };
+  if (v.follows) return { value: 'urmeaza_ordonanta', source: act.status_source === 'decree' ? 'decree' : 'ordinance', by: actRef(v.follows), from: act.status_from, confirmed: true, ordinance_status: v.inner || 'necunoscut', ...into(g.statusView(v.follows)) };
   // La „în vigoare”, status_from și status_by sunt ale ultimei dovezi, nu ale intrării în vigoare (act.in_force_from).
   const evidence = v.value === 'in_vigoare';
-  return { value: v.value, source: act.status_source, by: act.status_by && !evidence ? actRef(g.byId(act.status_by)) : null, from: evidence ? null : act.status_from, confirmed: true };
+  return { value: v.value, source: act.status_source, by: act.status_by && !evidence ? actRef(g.byId(act.status_by)) : null, from: evidence ? null : act.status_from, confirmed: true, ...into(v) };
 }
 
 /** Ce a mai rămas dintr-un act din care aproape toate articolele au fost abrogate, ca pe pagina lui; altfel null. */

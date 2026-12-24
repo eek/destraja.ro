@@ -145,6 +145,32 @@ test('incorporat: în actul modificat, sau în actele pe care le modifică; acor
   assert.equal(header(g.bySlug('lege-5-2026')).line, 'Încorporată în [Legea nr. 446/2006](/acte/lege-446-2006)');
 });
 
+test('legea care aprobă o ordonanță încorporată sau expirată: „încorporată în”, „expirată la”, niciodată „prin” actul modificat', () => {
+  // Legea nr. 245/2009 aprobă OUG nr. 26/2009, care a modificat OUG nr. 105/2001.
+  const law = g.bySlug('lege-3-2026');
+  const ord = g.byId(law.status_by);
+  const orig = g.byId;
+  const as = (fields) => (g.byId = (id) => (id === ord.id ? { ...ord, ...fields } : orig.call(g, id)));
+  const base = g.bySlug('lege-446-2006');
+  try {
+    as({ status: 'incorporat', status_source: 'amended_act', status_by: base.id, status_from: '2009-03-24' });
+    const ordRef = `[${shortCite(ord)}](/acte/${ord.slug})`;
+    assert.equal(header(law).line, `Urmează ${ordRef}: încorporată în [Legea nr. 446/2006](/acte/lege-446-2006)`);
+    const st = actJson(g, law).act.status;
+    assert.deepEqual([st.ordinance_status, st.incorporated_into.act_id, st.by.act_id], ['incorporat', 'lege-446-2006', ord.slug]);
+    assert.deepEqual(actFacts(g, law), [`Urmează ${shortCite(ord)}, încorporată`]);
+    as({ status: 'incorporat', status_source: 'amended_act', status_by: null, status_from: '2009-03-24' });
+    assert.equal(header(law).line, `Urmează ${ordRef}: încorporată în actele pe care le modifică`);
+    assert.equal(actJson(g, law).act.status.incorporated_into, null);
+    as({ status: 'expirat', status_source: 'budget_year', status_by: null, status_from: '2008-12-31' });
+    assert.equal(header(law).line, `Urmează ${ordRef}: expirată la 31 decembrie 2008`);
+    assert.ok(!('incorporated_into' in actJson(g, law).act.status));
+  } finally {
+    g.byId = orig;
+  }
+  assert.equal(actJson(g, g.bySlug('lege-5-2026')).act.status.incorporated_into.act_id, 'lege-446-2006');
+});
+
 test('ratificat: eticheta „Ratificare” și formularea după titlu', () => {
   const a = g.bySlug('lege-901-2026');
   const h = header(a);

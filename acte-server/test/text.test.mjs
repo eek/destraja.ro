@@ -29,7 +29,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532, douaAnexe: 9910533 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532, douaAnexe: 9910533, incorporata: 9910534, urmeaza: 9910535 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -162,6 +162,10 @@ function world(ctx) {
 
   act(ID.schema, 945, 2020, 'privind organigrama (act de test)', '2020-02-01');
   text(ID.schema, 0, [art(1, 'Se aprobă organigrama.'), { k: 'u', u: { id: 'anexa', kind: 'anexa', label: 'Anexa', blocks: [{ t: 'pre', text: '   ┌──────────┐\n   │ MINISTRU │ ...\n   └────┬─────┘\n  <a) Cabinet>  (la 01-01-2020,' }] } }]);
+
+  // OUG nr. 26/2009 a modificat OUG nr. 105/2001 (aici Legea nr. 911/1990); Legea nr. 245/2009 a aprobat-o.
+  act(ID.incorporata, 947, 2009, 'pentru modificarea unei ordonanțe (act de test)', '2009-03-24', { slug: 'oug-947-2009', kind: 'oug', kind_label: 'Ordonanța de urgență a Guvernului', cite: 'Ordonanța de urgență a Guvernului nr. 947/2009', status: 'incorporat', status_source: 'amended_act', status_by: ID.forma, status_from: '2009-03-24' });
+  act(ID.urmeaza, 948, 2009, 'privind aprobarea Ordonanței de urgență a Guvernului nr. 947/2009 (act de test)', '2009-06-24', { status: 'urmeaza_ordonanta', status_source: 'ordinance', status_by: ID.incorporata, status_from: '2009-06-24' });
 
   // Un act cu două anexe numerotate (un regulament, un tabel) care citează și un articol din legea pe care o modifică.
   const annexN = (n, ...texts) => ({ k: 'u', u: { id: `anexa-${n}`, kind: 'anexa', label: `Anexa nr. ${n}`, blocks: p(...texts) } });
@@ -378,6 +382,16 @@ test('abrogat într-o zi necunoscută: nicio dată goală sau greșită pe pagin
   const mcp = (await tool('get_act', { id: 'lege-926-1992' })).act.status;
   assert.deepEqual([mcp.value, mcp.from, mcp.from_note], ['abrogat', null, 'Nu știm din ce zi.']);
   for (const h of [page(ID.faraZi), page(ID.codVechi), String(R.changesPage(R.FALLBACK_TEMPLATE, g, g.byId(ID.faraZi), 1))]) assert.ok(!/ (?:de la|din|în)\s*(?:prin|[.;,<])|null|undefined|NaN/.test(plain(h)), plain(h).match(/.{30}(?: (?:de la|din|în)\s*(?:prin|[.;,<])|null|undefined|NaN).{20}/)?.[0]);
+});
+
+test('MCP get_act: la un act încorporat, și la legea care îl aprobă, spune în ce act a intrat modificarea', async () => {
+  const ord = (await tool('get_act', { id: 'oug-947-2009' })).act.status;
+  assert.deepEqual([ord.value, ord.incorporated_into.act_id], ['incorporat', 'lege-911-1990']);
+  const law = (await tool('get_act', { id: 'lege-948-2009' })).act.status;
+  assert.deepEqual([law.value, law.by.act_id, law.ordinance_status, law.incorporated_into.act_id], ['urmeaza_ordonanta', 'oug-947-2009', 'incorporat', 'lege-911-1990']);
+  assert.match(law.incorporated_note, /au intrat în textul actului din incorporated_into .* nu acela le-a făcut/);
+  assert.ok(!('incorporated_into' in (await tool('get_act', { id: 'lege-926-1992' })).act.status));
+  assert.match(plain(page(ID.urmeaza)), /Urmează OUG nr\. 947\/2009: încorporată în Legea nr\. 911\/1990/);
 });
 
 test('ordonanța respinsă de o lege (contract v1.10) trece verificarea; altă sursă sau alt fel de act, nu', () => {

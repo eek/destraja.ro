@@ -53,7 +53,8 @@ const mutate = (ctx) => {
     repeal(9900000 + n, 9900000 + n + 10);
     const decision = act(9900000 + n + 20, n + 20, { kind: 'decizie-ccr', kind_label: 'Decizia', slug: `decizie-ccr-${n + 20}-2020`, cite: `Decizia nr. ${n + 20}/2020` });
     text(decision.id, 'CURTEA, constată că a fost legal sesizată.', ruling);
-    addRel(ctx, decision.id, 9900000 + n, 'ccr_admite', null, '2020-07-01');
+    // Legătura citită în hotărâre (contract v1.16, sursa `ruling`): confirmată la una, la cealaltă doar „single”.
+    addRel(ctx, decision.id, 9900000 + n, 'ccr_admite', null, '2020-07-01', { evidence_sources: '["ruling"]', confidence: n === 916 ? 'confirmed' : 'single' });
   }
   // Abrogări despre care datele spun de ce n-au (încă) efect, sau nu spun.
   for (const id of [9900912, 9900921, 9900922]) act(id, id - 9900000), repeal(LAW, id);
@@ -153,6 +154,13 @@ test('MCP: relația de abrogare apare confirmată, așa că starea spune că abr
   const ahead = (await tool('get_act', { id: 'lege-909-2020' })).act.status;
   assert.deepEqual([ahead.value, ahead.repealed_from.from, ahead.repealed_from.by.act_id], ['in_vigoare', '2027-01-01', 'lege-913-2020']);
   assert.match(JSON.stringify((await tool('get_act_text', { id: 'lege-909-2020' })).warnings), /În vigoare până la 1 ianuarie 2027, când va fi abrogată/);
+});
+
+test('legătura citită în hotărârea Curții are numele ei, pe pagină și în MCP', async () => {
+  assert.match(strip(page('oug-917-2020')), /ce a hotărât Curtea, citit de noi în decizie/i);
+  const { relations, items } = await tool('get_act_relations', { id: 'oug-916-2020', direction: 'in' });
+  assert.match(JSON.stringify(relations ?? items), /"sources":\["ce a hotărât Curtea, citit de noi în decizie"\]/);
+  assert.ok(!/\bruling\b/.test(strip(page('oug-916-2020')) + strip(page('oug-917-2020'))));
 });
 
 test('poarta de la activare primește aceste acte', () => assert.deepEqual(statusProblems(g.db), []));

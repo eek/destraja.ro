@@ -220,6 +220,7 @@ const SOURCE = {
   text: 'textul actului',
   manual: 'o verificare manuală',
   checked_text: 'textul actului care abrogă, citit de noi',
+  ruling: 'ce a hotărât Curtea, citit de noi în decizie',
 };
 function sourcesOf(g, r) {
   let src = [];

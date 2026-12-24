@@ -246,6 +246,7 @@ const SOURCE: Record<string, string> = {
   text: 'textul actului',
   manual: 'o verificare manuală',
   checked_text: 'textul actului care abrogă, citit de noi',
+  ruling: 'ce a hotărât Curtea, citit de noi în decizie',
 };
 const EFFECT: Record<string, string> = {
   modifica: 'modificare',

@@ -30,7 +30,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532, douaAnexe: 9910533, incorporata: 9910534, urmeaza: 9910535, renumerotata: 9910536, semnata: 9910537, crescuta: 9910538, normele: 9910539 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532, douaAnexe: 9910533, incorporata: 9910534, urmeaza: 9910535, renumerotata: 9910536, semnata: 9910537, crescuta: 9910538, normele: 9910539, golitaScurt: 9910540, partialAbrogata: 9910541, faraArticole: 9910542, altaAnexa: 9910543 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -120,6 +120,29 @@ function world(ctx) {
   pub(ID.crescuta, 1, 611, '2015-08-12');
   form(ID.crescuta, '2009-05-01', [{ k: 'u', u: { id: 'preambul', kind: 'preambul', label: 'Preambul', blocks: p('Codul consumului') } }]);
   form(ID.crescuta, '2010-05-01', [art(1, 'Forma din 2010.'), art(2, 'x'.repeat(5000))]);
+
+  // Legea nr. 40/1991: forma din 2010 e scurtă fiindcă articolele i-au fost abrogate. HG nr. 162/1993: la art. 1, doar alin. (1).
+  const big = (n) => Array.from({ length: n }, (_, i) => art(i + 1, `Textul din 1991. ${'x'.repeat(900)}`));
+  const grids = { k: 'u', u: { id: 'anexa', kind: 'anexa', label: 'Anexă', blocks: p('Salarii. '.repeat(3000)) } };
+  act(ID.golitaScurt, 953, 1991, 'privind salarizarea (act de test)', '1991-07-20');
+  text(ID.golitaScurt, 0, [...big(7), grids]);
+  form(ID.golitaScurt, '1999-08-31', [...big(7), grids]);
+  form(ID.golitaScurt, '2010-01-01', [art(1, '(1) Abrogat.', '(2) Se înființează societatea.'), ...[2, 3].map((n) => art(n, 'a fost abrogat de pct. 1 al alin. (1) al art. 48 din LEGEA-CADRU nr. 330 din 5 noiembrie 2009.')), art(4, 'Abrogat.', 'Art. 4 a fost abrogat de art. 4 din ORDINUL nr. 1.337 din 25 noiembrie 2013.'), art(5, 'Rămâne.'), art(6, 'Rămâne.'), art(7, 'Rămâne.')]);
+  // Trei din șapte nu ajung; nici articolele care abrogă altceva.
+  act(ID.partialAbrogata, 954, 1991, 'privind altă salarizare (act de test)', '1991-07-20');
+  text(ID.partialAbrogata, 0, [...big(7), grids]);
+  form(ID.partialAbrogata, '1999-08-31', [...big(7), grids]);
+  form(ID.partialAbrogata, '2010-01-01', [...[1, 2, 3].map((n) => art(n, 'Abrogat.')), art(4, 'Sunt abrogate următoarele acte: x.'), art(5, 'Se consideră abrogat art. 2.'), art(6, 'Rămâne.'), art(7, 'Rămâne.')]);
+  // Regulamentul-cadru al asociațiilor de proprietari: din forma din 2008 a rămas doar lista actelor care l-au modificat.
+  const block = (words, n) => [{ k: 'u', u: { id: 'preambul', kind: 'preambul', label: 'Preambul', blocks: p(words.repeat(n)) } }];
+  act(ID.faraArticole, 955, 1996, 'al asociațiilor de proprietari (act de test)', '1997-12-31');
+  text(ID.faraArticole, 0, big(5));
+  form(ID.faraArticole, '2006-06-30', big(6));
+  form(ID.faraArticole, '2008-12-11', block('Forma actualizată cuprinde modificările aduse de LEGEA nr. 230 din 6 iulie 2007. ', 30));
+  // cod-de-bune-2021: forma e Codul, într-un singur bloc; articolele din textul publicat sunt ale altei anexe a ordinului.
+  act(ID.altaAnexa, 956, 2021, 'Codul de bune practici (act de test)', '2021-08-03');
+  text(ID.altaAnexa, 0, [...block('Textul Codului. ', 900), ...big(5)]);
+  form(ID.altaAnexa, '2021-08-12', block('Textul Codului. ', 900));
 
   act(ID.normele, 952, 2016, 'de aplicare a unei legi (act de test)', '2016-03-01', { slug: 'norme-952-2016', kind: 'norme', kind_label: 'Normele metodologice', cite: 'Normele metodologice nr. 952/2016' });
   text(ID.normele, 0, [art(1, 'Textul normelor.')]);
@@ -353,6 +376,20 @@ test('decizie a Curții: hotărârea întâi, cu legătura ei, părțile pe nume
 test('un articol cu „Abrogat.” și semnătura lipită dedesubt nu e un articol rămas: atunci nu numărăm deloc', () => {
   assert.equal(g.articlesLeft(g.byId(ID.semnata), TODAY), null);
   assert.ok(!/A rămas doar|Au rămas|au fost abrogate/.test(plain(page(ID.semnata))));
+});
+
+test('o formă scurtă fiindcă articolele i-au fost abrogate e cea de azi; una din care a rămas doar lista modificărilor, nu', () => {
+  const shown = (id) => {
+    const c = g.currentText(g.byId(id), TODAY);
+    return [c.kind, c.since, c.partial?.valid_from ?? null];
+  };
+  assert.deepEqual(shown(ID.golitaScurt), ['consolidated', '2010-01-01', null]);
+  assert.ok(!/nu are textul ei întreg/.test(plain(page(ID.golitaScurt))));
+  assert.match(plain(page(ID.golitaScurt)), /Se înființează societatea/);
+  assert.deepEqual(shown(ID.partialAbrogata), ['consolidated', '1999-08-31', '2010-01-01'], 'trei din șapte articole abrogate nu explică lipsa anexei');
+  assert.deepEqual(shown(ID.faraArticole), ['consolidated', '2006-06-30', '2008-12-11'], 'o formă doar cu lista modificărilor nu ține loc de text');
+  assert.match(page(ID.faraArticole), /id="art-6"/);
+  assert.deepEqual(shown(ID.altaAnexa), ['consolidated', '2021-08-12', null], 'o formă lungă fără articole e chiar actul');
 });
 
 test('o formă ciuntită nu trece drept întreagă fiindcă republicarea de mai târziu e și ea ciuntită', () => {

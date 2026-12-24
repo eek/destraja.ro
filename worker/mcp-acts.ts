@@ -40,7 +40,7 @@ type ActBody = {
     mo: Mo;
     in_force_from: string | null;
     in_force_source: string | null;
-    status: { value: string; source: string | null; by: ActRef | null; from: string | null; confirmed: boolean; ordinance_status?: string; incorporated_into?: ActRef | null };
+    status: { value: string; source: string | null; by: ActRef | null; from: string | null; confirmed: boolean; ordinance_status?: string; incorporated_into?: ActRef | null; repealed_from?: { by: ActRef | null; from: string }; note?: string };
     articles_left?: ArticlesLeft | null;
     contested?: boolean;
     portal_ids: number[];
@@ -571,7 +571,9 @@ async function getAct(ctx: McpContext, args: Json) {
         ...(a.status.incorporated_into !== undefined
           ? { incorporated_into: ref(a.status.incorporated_into), incorporated_note: 'Modificările au intrat în textul actului din incorporated_into (null: nu știm care); nu acela le-a făcut, iar actul nu e abrogat.' }
           : {}) }
-    : { value: 'necunoscut', confirmed: false, note: STATUS_NOTE };
+    : { value: 'necunoscut', confirmed: false, note: a.status.note ? `${a.status.note} ${STATUS_NOTE}` : STATUS_NOTE };
+  // O abrogare publicată, cu efect de la o zi care vine: relația apare confirmată, dar actul nu e încă abrogat.
+  if (a.status.repealed_from) Object.assign(status, { repealed_from: { by: ref(a.status.repealed_from.by), from: a.status.repealed_from.from }, note: a.status.note });
   const pubs = b.publications ?? [];
   const republications = pubs.filter((p) => p.kind === 'republicare').map((p) => ({ era: p.era, published_in: moText(p.mo), date: p.mo?.date ?? null, portal_id: p.portal_id }));
   const rectifications = pubs.filter((p) => p.kind === 'rectificare').map((p) => ({ published_in: moText(p.mo), portal_id: p.portal_id }));
@@ -694,6 +696,7 @@ function textView(t: TextBody, asked: string[]) {
   const note = t.text_note ?? t.code_note;
   if (note) warnings.push(note);
   if (t.status?.confirmed && GONE[t.status.value]) warnings.push(`${GONE[t.status.value]}${t.status.by ? ` (${t.status.by.cite}${t.status.from ? `, ${t.status.from}` : ''})` : ''}: textul nu mai e în vigoare.`);
+  if (t.status?.note) warnings.push(t.status.note);
   if (t.articles_left) warnings.push(t.articles_left.note);
   if (f.kind === 'consolidated') {
     warnings.push(`Formă consolidată informativă (nu e textul oficial), aplicabilă de la ${f.valid_from}.`);

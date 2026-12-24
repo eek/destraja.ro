@@ -25,6 +25,9 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
   - `status.from`: `null` la un act abrogat înseamnă că nu știm ziua (`status.by` rămâne); pagina spune asta.
   - `status.incorporated_into`: la `incorporat`, și la o lege care urmează o ordonanță încorporată, actul în care a intrat
     modificarea (`null` când nu știm care). `status.by` e, la `incorporat`, același act: se spune „încorporată în”, nu „prin”.
+  - `status.repealed_from`: `{ by, from }`, la un act a cărui abrogare e publicată, dar are efect de la o zi de după `data_date`.
+    `status.note`: propoziția despre o astfel de abrogare sau despre una care a căzut (ordonanța care abroga a fost respinsă ori
+    declarată neconstituțională); relația de abrogare rămâne confirmată, deci fără notă ar părea abrogat (`lib/abrogari.mjs`).
   - Deciziile instanțelor (Curtea Constituțională, Înalta Curte) sunt împărțite în `preambul` (motivarea), `dispozitiv` (ce a
     hotărât Curtea), `formula` (semnăturile) și `opinie-1`, `opinie-2` … (opiniile judecătorilor, cu numele lor în `label`).
     `/text?unitati=dispozitiv` dă doar hotărârea; `opinie-separata` și `opinie-concurenta` duc la prima opinie cu numele acesta.

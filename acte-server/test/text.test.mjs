@@ -362,7 +362,7 @@ test('fraza de stare: fiecare act are una, iar ce nu știm spunem ca atare', () 
   assert.equal(status(ID.forma), 'În vigoare, modificată ultima dată prin Legea nr. 922/2026, publicată pe 15 decembrie 2026.');
   assert.equal(status(ID.ord), 'Respinsă prin Legea nr. 915/2017');
   assert.equal(status(ID.resp), 'Respinge Ordonanța de urgență a Guvernului nr. 916/2017.');
-  assert.equal(status(ID.veche), 'Portalul Legislativ (Acțiuni induse) o trece ca abrogată prin Legea nr. 921/2026, dar nu am confirmat încă. Verifică pe Portalul Legislativ.');
+  assert.equal(status(ID.veche), 'Portalul Legislativ o trece ca abrogată prin Legea nr. 921/2026, dar nu am confirmat încă. Verifică pe Portalul Legislativ.');
   assert.equal(status(ID.viitor), 'Încă nu e în vigoare: intră pe 24 iunie 2027.');
   assert.ok(!page(ID.viitor).includes('Intrată în vigoare'));
   assert.equal(status(ID.republicat), 'Nu am găsit o abrogare, dar nici o confirmare că e în vigoare. Verifică pe Portalul Legislativ.');

@@ -6,6 +6,7 @@ import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectV
 import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome, hasRuling } from './textul.mjs';
 import { linker } from './legaturi.mjs';
 import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
+import { repealEnd, repealSentence } from './abrogari.mjs';
 import { commaBelow } from './norm.mjs';
 import { isChange } from './data.mjs';
 
@@ -98,7 +99,7 @@ export function refLink(g, id, fallback) {
 }
 
 function statusChip(g, act, today) {
-  const v = g.statusView(act);
+  const v = g.statusView(act, today);
   if (upcoming(act, v, today)) return '';
   // Legea de aprobare poartă eticheta stării ordonanței, când ordonanța are una afișabilă.
   const shown = v?.follows ? v.inner : v?.value;
@@ -125,9 +126,13 @@ const doubtfulRepeal = (g, act) =>
  * se poate verifica; nu deducem niciodată „în vigoare” din lipsa unei abrogări.
  */
 function statusSentence(g, act, st, today) {
-  const v = g.statusView(act);
+  const v = g.statusView(act, today);
   if (upcoming(act, v, today)) return html`Încă nu e în vigoare: intră pe ${dateRo(forceDate(act))}.`;
   const portal = act.portal_id ? html` Verifică <a class="${C.quiet}" href="${portalUrl(act.portal_id)}" rel="noopener">pe Portalul Legislativ</a>.` : '';
+  // v1.15: abrogarea publicată, dar fără efect: încă (de la o zi care vine) sau deloc. Pe a doua o spunem doar când actul n-are stare.
+  const end = !v || v.value === 'in_vigoare' ? repealEnd(g, act) : null;
+  const endSentence = () => repealSentence(act, end, { today, inForce: !!v, t: html, link: (a) => html`<a class="${C.quiet}" href="${actPath(a)}">${shortCite(a)}</a>` });
+  if (end?.day) return endSentence();
   if (!v) {
     if (act.kind === 'decizie-ccr') return html`General obligatorie de la publicarea în Monitorul Oficial.`;
     const newer = newerEdition(g, act);
@@ -135,8 +140,13 @@ function statusSentence(g, act, st, today) {
     const rejects = g.outgoing(act.id).find((x) => x.effect === 'respinge' && x.to_id != null && !x.target_ambiguous && g.isConfirmed(x));
     if (rejects) return html`Respinge ${refLink(g, rejects.to_id)}.`;
     const r = doubtfulRepeal(g, act);
-    if (r && g.confidence(r) === 'contested') return html`Abrogarea prin ${refLink(g, r.from_id)} a fost semnalată de un cititor ca greșită; o verificăm.${portal}`;
-    if (r) return html`${capFirst(sourcesOf(g, r).join(' și ')) || 'O sursă'} ${agree(act, 'îl trece ca abrogat', 'o trece ca abrogată')} prin ${refLink(g, r.from_id)}, dar nu am confirmat încă.${portal}`;
+    // O abrogare nesigură poate fi totuși adevărată, deci trece înaintea uneia căzute; una semnalată ca greșită, nu.
+    if (r && !end && g.confidence(r) === 'contested') return html`Abrogarea prin ${refLink(g, r.from_id)} a fost semnalată de un cititor ca greșită; o verificăm.${portal}`;
+    if (r && g.confidence(r) !== 'contested') {
+      const by = sourcesOf(g, r).map((s) => s.replace(/ \([^)]*\)/g, ''));
+      return html`${capFirst(by.join(' și ')) || 'O sursă'} ${agree(act, 'îl', 'o')} ${by.length > 1 ? 'trec' : 'trece'} ca ${agree(act, 'abrogat', 'abrogată')} prin ${refLink(g, r.from_id)}, dar nu am confirmat încă.${portal}`;
+    }
+    if (end) return html`${endSentence()}${end.own ? '' : portal}`;
     return html`Nu am găsit o abrogare, dar nici o confirmare că e în vigoare.${portal}`;
   }
   if (v.follows) {
@@ -320,9 +330,13 @@ function relationRow(g, { rows, date }, dir) {
   const whole = !parts.at(-1).units;
   const other = otherEnd(g, rows[0], dir);
   const via = [...new Set(rows.map((r) => r.via_id).filter(Boolean))];
+  // „OUG nr. 23/1999 abrogă în întregime acest act” ar contrazice antetul, când abrogarea a căzut sau vine abia de la o zi.
+  const repeal = dir === 'in' && rows.find((r) => r.effect === 'abroga' && r.scope === 'total');
+  const end = repeal ? repealEnd(g, g.byId(repeal.to_id)) : null;
+  const effect = !end || end.by.id !== repeal.from_id ? '' : end.day ? `, de la ${dateRo(end.day)}` : end.rejected || end.struck ? ' (abrogarea nu mai are efect)' : '';
   return html`<li class="flex flex-col gap-1 border-b border-line py-3 last:border-0 sm:flex-row sm:gap-4">
   ${dateCell(date)}
-  <span class="text-[15px] leading-7 text-body">${dir === 'in' ? html`${other} ${what}${whole ? ' acest act' : ''}` : html`${what}${whole ? ' ' : ' din '}${other}`}${via.map((id) => html` (prin ${refLink(g, id)})`)}${reportButton(g, rows, dir)}</span>
+  <span class="text-[15px] leading-7 text-body">${dir === 'in' ? html`${other} ${what}${whole ? ' acest act' : ''}${effect}` : html`${what}${whole ? ' ' : ' din '}${other}`}${via.map((id) => html` (prin ${refLink(g, id)})`)}${reportButton(g, rows, dir)}</span>
 </li>`;
 }
 

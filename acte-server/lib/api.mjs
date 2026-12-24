@@ -4,10 +4,11 @@
 
 import { parseCitation, ftsQuery } from './cite.mjs';
 import { numberNorm } from './norm.mjs';
-import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate, gazetteText, todayRo, articlesLeftText } from './format.mjs';
+import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate, gazetteText, todayRo, articlesLeftText, shortCite } from './format.mjs';
 import { actUrl, robotsFor, blockAnchors, tableRows } from './render.mjs';
 import { articleElsewhere, articleRange, currentId, innerArticles, itemLabel, labelFromId, oversizedUnits, withHeadings, UNIT_ID } from './textul.mjs';
 import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
+import { plain, repealEnd, repealSentence } from './abrogari.mjs';
 
 const KIND_WEIGHT = { cod: 6, lege: 5, oug: 5, og: 4, hg: 4, 'decret-lege': 3, 'decizie-ccr': 3 };
 const KIND_RE = /^[a-z0-9-]{1,40}$/;
@@ -38,13 +39,18 @@ function resultOf(g, a, match) {
 /** La un act încorporat: actul în care a intrat modificarea lui, sau null când nu știm care. `by` îl are și el, dar nu e cauza. */
 const into = (v) => (v?.value === 'incorporat' ? { incorporated_into: actRef(v.into) } : {});
 
-function statusJson(g, act) {
-  const v = g.statusView(act);
-  if (!v) return { value: 'necunoscut', source: null, by: null, from: null, confirmed: false };
+function statusJson(g, act, today = todayRo()) {
+  const v = g.statusView(act, today);
+  // v1.15: o abrogare publicată, dar fără efect, încă sau deloc. `repealed_from`: { by, from }, ziua care vine; `note`: ce spunem despre ea.
+  const end = !v || v.value === 'in_vigoare' ? repealEnd(g, act) : null;
+  const ahead = end && (end.day || !v)
+    ? { ...(end.day ? { repealed_from: { by: actRef(end.by), from: end.day } } : {}), note: repealSentence(act, end, { today, inForce: !!v, t: plain, link: shortCite }) }
+    : {};
+  if (!v) return { value: 'necunoscut', source: null, by: null, from: null, confirmed: false, ...ahead };
   if (v.follows) return { value: 'urmeaza_ordonanta', source: act.status_source === 'decree' ? 'decree' : 'ordinance', by: actRef(v.follows), from: act.status_from, confirmed: true, ordinance_status: v.inner || 'necunoscut', ...into(g.statusView(v.follows)) };
   // La „în vigoare”, status_from și status_by sunt ale ultimei dovezi, nu ale intrării în vigoare (act.in_force_from).
   const evidence = v.value === 'in_vigoare';
-  return { value: v.value, source: act.status_source, by: act.status_by && !evidence ? actRef(g.byId(act.status_by)) : null, from: evidence ? null : act.status_from, confirmed: true, ...into(v) };
+  return { value: v.value, source: act.status_source, by: act.status_by && !evidence ? actRef(g.byId(act.status_by)) : null, from: evidence ? null : act.status_from, confirmed: true, ...into(v), ...ahead };
 }
 
 /** Ce a mai rămas dintr-un act din care aproape toate articolele au fost abrogate, ca pe pagina lui; altfel null. */
@@ -293,7 +299,7 @@ export function actJson(g, act, params = {}, today = todayRo()) {
       act_date: act.act_date, mo: mo(act), in_force_from: act.in_force_from, in_force_source: act.in_force_source,
       // Doar starea pe care pagina o poate afirma (contract §3.4, v1.6); altfel „necunoscut”. O lege de aprobare dă
       // „urmeaza_ordonanta”, cu ordonanța în `by` și starea ei (după regulile ordonanței) în `ordinance_status`.
-      status: statusJson(g, act),
+      status: statusJson(g, act, today),
       // Starea nu spune tot când din act a rămas un articol: câte au fost abrogate și care au rămas, în forma din `since`.
       articles_left: articlesLeftJson(g, act, today),
       contested: g.contested.acts.has(act.slug),
@@ -476,7 +482,7 @@ export function textJson(g, act, params = {}, today = todayRo()) {
 }
 
 function actTextJson(g, act, params = {}, today = todayRo()) {
-  const base = { generation: g.generation, data_date: g.dataDate, act: actRef(act), status: statusJson(g, act), articles_left: articlesLeftJson(g, act, today), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, notice: FOOTER_NOTE };
+  const base = { generation: g.generation, data_date: g.dataDate, act: actRef(act), status: statusJson(g, act, today), articles_left: articlesLeftJson(g, act, today), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, notice: FOOTER_NOTE };
   if (act.text_policy === 'link_only') return { ...base, available: false, reason: 'link_only', message: 'Textul conține date personale și nu îl copiem; e pe Portalul Legislativ.' };
   const forma = String(params.forma || 'ultima');
   const max = Math.min(TEXT_MAX, Math.max(1000, Number(params.max) || TEXT_DEFAULT));

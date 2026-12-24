@@ -10,6 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { maskCnp, parseMasked } from './cnp.mjs';
 import { norm } from './norm.mjs';
+import { todayRo } from './format.mjs';
 import { courtLabels, tidyUnit } from './textul.mjs';
 
 export const SCHEMA_SUPPORTED = { min: 1, max: 1 };
@@ -114,8 +115,8 @@ export class Generation {
   }
 
   /** Starea pe care pagina o poate afirma (contract §3.4), ca valoare, sau null: vezi statusView(). */
-  statusShown(act) {
-    return this.statusView(act)?.value ?? null;
+  statusShown(act, today) {
+    return this.statusView(act, today)?.value ?? null;
   }
 
   /**
@@ -131,14 +132,14 @@ export class Generation {
    *  - expirat, din rând, doar cu status_from la 31 decembrie (bugetul unui an trecut).
    * necunoscut rămâne null: pagina spune atunci că nu poate confirma (render.mjs, statusSentence).
    */
-  statusView(act) {
+  statusView(act, today = todayRo()) {
     if (!act || this.contested.acts.has(act.slug)) return null;
     if (act.status_source === 'ordinance' || act.status_source === 'decree' || act.status === 'urmeaza_ordonanta') {
       const ord = this.byId(act.status_by);
       // v1.6.1: o lege de aprobare a unui decret (status_source 'decree') urmează decretul, la fel ca pe o ordonanță.
       const kinds = act.status_source === 'decree' ? ['decret', 'decret-lege'] : ['oug', 'og'];
       if (!ord || !kinds.includes(ord.kind) || ord.status_source === 'ordinance' || ord.status_source === 'decree' || ord.status === 'urmeaza_ordonanta') return null;
-      return { value: 'urmeaza_ordonanta', follows: ord, inner: this.statusView(ord)?.value ?? null };
+      return { value: 'urmeaza_ordonanta', follows: ord, inner: this.statusView(ord, today)?.value ?? null };
     }
     if (act.status === 'incorporat') {
       if (act.status_source !== 'amended_act') return null;
@@ -147,7 +148,11 @@ export class Generation {
     }
     if (act.status === 'ratificat') return act.status_source === 'title' ? { value: 'ratificat' } : null;
     if (act.status === 'expirat') return /^\d{4}-12-31$/.test(act.status_from || '') ? { value: 'expirat' } : null;
-    if (act.status === 'in_vigoare') return { value: 'in_vigoare' };
+    if (act.status === 'in_vigoare') {
+      // v1.15: ziua unei abrogări publicate din timp poate veni înaintea datelor noi; de atunci nu mai spunem „în vigoare”.
+      const ahead = this.repealWithoutStatus(act)?.ahead;
+      return ahead && ahead <= today ? null : { value: 'in_vigoare' };
+    }
     if (act.status === 'respins') {
       const contested = this.q.relByPair.all(act.status_by, act.id, 'respinge').some((r) => this.contested.relations.has(r.id));
       return act.status_source === 'law' && this.byId(act.status_by)?.kind === 'lege' && !contested ? { value: 'respins' } : null;
@@ -300,6 +305,17 @@ export class Generation {
     return pair ? [pair.code.id, pair.law.id] : [id];
   }
 
+  /**
+   * Abrogarea totală confirmată care nu dă (încă) starea „abrogat” (contract §3.3, v1.15): are efect abia de la o zi de după
+   * datele noastre ({ ahead: ziua }) sau a căzut odată cu actul care o prevedea ({ ahead: null }). Null când nu e niciuna.
+   */
+  repealWithoutStatus(act) {
+    if (!act || act.status === 'abrogat' || this.contested.acts.has(act.slug)) return null;
+    const all = this.q.totalRepeals.all(act.id).filter((r) => this.isConfirmed(r));
+    const r = all.sort((a, b) => (b.published_on || '').localeCompare(a.published_on || ''))[0];
+    return r ? { r, ahead: r.effective_on && this.dataDate && r.effective_on > this.dataDate ? r.effective_on : null } : null;
+  }
+
   /** Toate relațiile spre act (și spre perechea lui), fără cele dintre cele două. */
   incoming(id) {
     const ids = this.family(id);
@@ -333,6 +349,7 @@ export class Generation {
       portalIds: p('SELECT portal_id FROM publications WHERE act_id = ? ORDER BY CASE kind WHEN \'original\' THEN 0 WHEN \'republicare\' THEN 1 WHEN \'duplicat\' THEN 2 ELSE 3 END, portal_id'),
       relByPair: p('SELECT * FROM relations WHERE from_id = ? AND to_id = ? AND effect = ?'),
       relInAll: p('SELECT * FROM relations WHERE to_id = ?'),
+      totalRepeals: p("SELECT * FROM relations WHERE to_id = ? AND effect = 'abroga' AND scope = 'total'"),
       relOutAll: p('SELECT * FROM relations WHERE from_id = ?'),
       actKind: p('SELECT kind FROM acts WHERE id = ?'),
       relCountIn: p('SELECT effect, count(*) AS n FROM relations WHERE to_id = ? GROUP BY effect ORDER BY n DESC'),

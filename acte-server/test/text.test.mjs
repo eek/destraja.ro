@@ -424,7 +424,8 @@ test('„Încă 22 de anexe”: numerele de la 20 în sus au „de”', () => {
 
 test('mii de rânduri goale într-un act nu țin serverul ocupat', () => {
   const t0 = performance.now();
-  assert.equal(saysOwnAnnex({ kind: 'hg', kind_label: 'Hotărârea Guvernului', title: 'privind un lucru' }, [{ blocks: p(`Se aprobă normele prevăzute în anexa care face parte integrantă din prezenta hotărâre.${'\n'.repeat(60000)}x`) }]), true);
+  for (const gap of ['\n'.repeat(60000), `${'\n'.repeat(60000)}x`, `\nANEXA${' '.repeat(60000)}x`])
+    assert.equal(saysOwnAnnex({ kind: 'hg', kind_label: 'Hotărârea Guvernului', title: 'privind un lucru' }, [{ blocks: p(`Se aprobă normele prevăzute în anexa care face parte integrantă din prezenta hotărâre.${gap}`) }]), true);
   assert.ok(performance.now() - t0 < 1000);
 });
 

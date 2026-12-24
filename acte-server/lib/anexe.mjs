@@ -6,7 +6,7 @@
 
 import { countWord, listRo } from './format.mjs';
 import { norm } from './norm.mjs';
-import { isAnnex, itemLabel } from './textul.mjs';
+import { isAnnex, itemLabel, squeeze } from './textul.mjs';
 
 const STUB_BYTES = 1500; // o anexă mai mare de atât are text
 const MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
@@ -91,8 +91,7 @@ const OWN_WORD = { lege: 'lege', oug: 'ordo', og: 'ordo', hg: 'hota', cod: 'cod'
 // clasificată; sau o notă de subsol spune că documentul „se comunică părților”.
 const EXPLAINED = /anex\p{L}*(?:[^.\n]|nr\.){0,140}?\s(?:(?:nu\s+)?se\s+(?:va\s+|vor\s+)?(?:afl|comunic|public|transmit|difuz|pun|afi[sș]|poate|g[ăa]s|distribui|[îi]naint|trimit|pred|p[ăa]str)|nu\s+(?:poate|pot)\s+fi|(?:este|sunt|va\s+fi|vor\s+fi|a\s+fost|au\s+fost)\s+(?:reprodus|publicat|comunicat|transmis|pus|editat|disponibil|clasificat|secret)|con[țţ]in\p{L}*\s+(?:informa[țţ]ii|date)\s+(?:clasificate|secrete))|\*\)(?:[^.\n]|nr\.){0,120}?\sse\s+(?:comunic|public|transmit)/iu;
 // Anexa e în text, lipită de ultimul articol de convertor: „Anexa”, „Anexa 1 STATUTUL Societății …”, „Anexa la regulament MODEL”.
-// (fără \s* după început de rând: la mii de rânduri goale, căutarea ar crește cu pătratul lor)
-const GLUED = /(?:^|\n)[^\S\n]*[„"]?(?:ANEX(?:A|Ă|E|ELE)|Anex(?:a|ă|e|ele))(?:\s+(?:nr\.?\s*)?(?:\d+|[IVX]+|[A-F]|[a-z]\)))?\s*(?:\*+\)?)?[\s─_-]*(?:$|\n|\(|\p{Lu}|la\s(?!(?:lege|ordin|decret|hot[ăa]r|ordonan)\p{L}*\s+nr)\p{L}+)/u;
+const GLUED = /(?:^|\n)\s*[„"]?(?:ANEX(?:A|Ă|E|ELE)|Anex(?:a|ă|e|ele))(?:\s+(?:nr\.?\s*)?(?:\d+|[IVX]+|[A-F]|[a-z]\)))?\s*(?:\*+\)?)?[\s─_-]*(?:$|\n|\(|\p{Lu}|la\s(?!(?:lege|ordin|decret|hot[ăa]r|ordonan)\p{L}*\s+nr)\p{L}+)/u;
 // Semnătura; un text lung sau un tabel după ea e anexa, pusă de convertor în ultimul articol, fără titlu.
 const SIGNED = /PRIM-MINISTRU|PREȘEDINTE|Contrasemnează|Ministrul\s|Președintele\s|București,\s+\d/u;
 const SIGNATURES_MAX = 700;
@@ -112,7 +111,7 @@ export function saysOwnAnnex(act, units) {
   const end = (units.at(-1)?.blocks || []).map((b) => String(b.text ?? `│${b.t}`)).join('\n');
   const signed = SIGNED.exec(end);
   if (/^art-|^preambul/.test(units.at(-1)?.id) && (/[│┐└]/.test(end) || (signed && end.length - signed.index > SIGNATURES_MAX))) return false;
-  return !blocks.some((t) => EXPLAINED.test(t) || GLUED.test(t));
+  return !blocks.map(squeeze).some((t) => EXPLAINED.test(t) || GLUED.test(t));
 }
 
 /**

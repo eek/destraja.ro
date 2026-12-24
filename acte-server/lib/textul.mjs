@@ -124,6 +124,9 @@ function headingText(it) {
   return m ? { label: `${it.label}${m[1]}`, title: m[2] } : { label: it.label || '', title: it.title || '' };
 }
 
+/** Șirurile lungi de goluri, scurtate: pe zeci de mii de rânduri goale la rând, o căutare cu `\s*` ar ține serverul secunde întregi. */
+export const squeeze = (t) => t.replace(/\s{20,}/g, (m) => (m.includes('\n') ? '\n' : ' '));
+
 const ROMAN = { i: 1, v: 5, x: 10, l: 50, c: 100, d: 500, m: 1000 };
 export const romanToInt = (r) => [...r.toLowerCase()].reduce((n, ch, i, a) => (ROMAN[ch] < (ROMAN[a[i + 1]] ?? 0) ? n - ROMAN[ch] : n + ROMAN[ch]), 0);
 

@@ -500,6 +500,8 @@ test('titlurile au id-uri după locul lor, iar notele citite ca titluri nu intr�
   assert.deepEqual(items.map((x) => x.id), ['titlul-4', 'titlul-4/capitolul-3^1', 'titlul-4/capitolul-3^1-3', undefined]);
   assert.deepEqual([items[1].label, items[1].title, items[3].k], ['Capitolul III^1', 'Norme speciale', 'note']);
   assert.match(page(ID.forma), /href="#titlul-1">Titlul I<\/a> · Dispoziții generale <span[^>]*>\(art\. 1–16\)/);
+  // Codul penal („Partea civilă”) și titluri scrise cu litera l sau numerotate cu litere.
+  assert.deepEqual(withHeadings(['Partea civil', 'Titlul c', 'Capitolul l', 'Capitolul XIV', 'Capitolul L'].map((label) => ({ k: 'h', level: 1, label }))).map((x) => x.id), ['parte-1', 'parte-2', 'capitolul-1', 'capitolul-14', 'capitolul-50']);
 });
 
 test('urmele paginii portalului: „ ...” de la capătul paragrafelor, notele în trei bucăți; locurile de completat rămân', () => {

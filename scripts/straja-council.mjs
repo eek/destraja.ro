@@ -1533,6 +1533,11 @@ async function mainOug(args) {
     }
   }
   console.log(`📜 Ordonanțe: ${done} analizate${failed ? `, ${failed} cu erori` : ''}${noText ? `, ${noText} încă fără text` : ''}`);
+  // Coada întreagă, nu doar ce s-a sărit până la a cincea: raportul zilei arată câte ordonanțe mai așteaptă o analiză.
+  if (backfill) console.log(`📊 coadă: ${JSON.stringify({ done, left: targets.length - done })}`);
+  if (backfill && noText && noText === targets.length) {
+    console.log(`🔌 fără sursă: ${JSON.stringify({ why: 'Niciuna dintre ordonanțele neanalizate nu are încă textul, pe care îl aduce pasul „Ordonanțe: textele de recuperat”.', next: 'Pornește singură la prima rulare în care pasul acela aduce texte.' })}`);
+  }
 }
 
 async function main() {

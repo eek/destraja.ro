@@ -3,8 +3,8 @@
 //    ea n-o are încă despărțită pe articole, textul din Monitorul Oficial de pe pagina ei (data/texts/oug-…);
 // 2. Consiliul Legislativ (lege-consiliu.mjs), când biblioteca nu are actul, nu poate separa sigur un articol cerut sau
 //    știe o schimbare publicată după forma ei;
-// 3. legislatie.just.ro, când celelalte două nu au actul. Din 22 decembrie 2026 refuză programele: după primul refuz nu-l
-//    mai cerem în rularea aceea.
+// 3. legislatie.just.ro, când celelalte două nu au actul. Din 22 decembrie 2026 refuză programele: după un refuz nu-l mai
+//    cerem deloc, nici în zilele următoare, până nu e repornit de mână (data/portal-just.json, lib/legislatie.mjs).
 //
 // Un articol pe care biblioteca îl are sigur și la zi rămâne al ei: Consiliul scrie uneori indicii ca cifre („alin. (21)” în
 // loc de (2^1)) și păstrează texte abrogate sau căzute la Curtea Constituțională. De la Consiliu vin doar celelalte articole,

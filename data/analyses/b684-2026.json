@@ -35,7 +35,7 @@
     "plainTitle": "Șoferii de ambulanță, pompieri și poliție aflați în misiune nu mai sunt amendați automat și nu mai rămân fără permis pentru abateri permise de lege",
     "summaryTlDr": "Este o lege tehnică și în mare parte utilă: face să funcționeze o regulă care azi există doar pe hârtie, confirmarea misiunii de urgență. Problema principală este că scutirea de suspendarea permisului acoperă tocmai cazul șoferului care nu a fost prudent la semafor și se poate aplica de oricâte ori.",
     "initiatorClaim": "Inițiatorii spun că șoferii de autosanitare aflați în misiune sunt sancționați pentru fapte pe care art. 61 alin. (2) le permite expres și că suspendarea permisului scoate din serviciu personal greu de înlocuit. Vor ca procedura de aplicare să fie coerentă, fără să extindă privilegiile de circulație.",
-    "realityCheck": "Proiectul reduce termenul de confirmare de la 30 la 15 zile, fixează conținutul confirmării și îi dă efect: dacă misiunea e confirmată, procesul-verbal nu se mai încheie (art. 61 alin. 7). Prevede și nulitatea absolută a procesului-verbal nemotivat pentru încălcarea art. 62 alin. (1). În practică, art. 96 alin. (2^1) scutește de suspendarea permisului exact șoferul căruia i s-a reținut lipsa de prudență în intersecție, dacă nu au existat victime, iar scutirea nu are limită de repetare. Beneficiază toate instituțiile de la art. 32 alin. (2) lit. a) și b), inclusiv poliția, jandarmeria și serviciile de informații, nu doar ambulanțele.",
+    "realityCheck": "Proiectul reduce termenul de confirmare de la 30 la 15 zile, fixează conținutul confirmării și îi dă efect: dacă misiunea e confirmată, procesul-verbal nu se mai încheie (art. 61 alin. 7), decât dacă s-a reținut lipsa de prudență sau au rezultat morți ori răniți (alin. 8). Prevede și nulitatea absolută a procesului-verbal nemotivat pentru încălcarea art. 62 alin. (1). În practică, art. 96 alin. (2^1) scutește de suspendarea permisului exact șoferul căruia i s-a reținut lipsa de prudență în intersecție, dacă nu au existat victime, iar scutirea nu are limită de repetare. În schimb, instituția dispune o evaluare profesională; până la promovare, șoferul nu poate conduce în misiuni de urgență. Beneficiază toate instituțiile de la art. 32 alin. (2) lit. a) și b), inclusiv poliția, jandarmeria și serviciile de informații, nu doar ambulanțele.",
     "affectedGroups": [
       "Șoferi & Auto",
       "Sănătate & Educație",
@@ -162,5 +162,46 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-10T08:01:12.729Z",
+    "checkedAt": "2026-12-24T12:29:32.226Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Proiectul reduce termenul de confirmare de la 30 la 15 zile, fixează conținutul confirmării și îi dă efect: dacă misiunea e confirmată, procesul-verbal nu se mai încheie (art. 61 alin. 7). Prevede și nulitatea absolută a procesului-verbal nemotivat pentru încălcarea art. 62 alin. (1). În practică, art. 96 alin. (2^1) scutește de suspendarea permisului exact șoferul căruia i s-a reținut lipsa de prudență în intersecție, dacă nu au existat victime, iar scutirea nu are limită de repetare. Beneficiază toate instituțiile de la art. 32 alin. (2) lit. a) și b), inclusiv poliția, jandarmeria și serviciile de informații, nu doar ambulanțele.",
+        "proofs": [
+          {
+            "wrong": "dacă misiunea e confirmată, procesul-verbal nu se mai încheie (art. 61 alin. 7)",
+            "why": "Confirmarea nu oprește întotdeauna procesul-verbal: alin. (8) îl impune totuși când s-a reținut lipsa de prudență sau au rezultat morți ori răniți.",
+            "quote": "procesul-verbal de constatare a contravenției se încheie chiar dacă din confirmare rezultă că deplasarea s-a efectuat în acțiunea de intervenție sau în misiunea cu caracter de urgență",
+            "article": "art. I pct. 2 (art. 61 alin. (8))"
+          },
+          {
+            "wrong": "dacă misiunea e confirmată, procesul-verbal nu se mai încheie (art. 61 alin. 7)",
+            "why": "Excepția are două cazuri: lipsa de prudență reținută și accidentul cu morți sau răniți.",
+            "quote": "în cazul în care a fost reținută încălcarea obligației prevăzute la art. 62 alin. (1) ori prin faptă săvârșită s-a produs un accident de circulație din care a rezultat decesul sau rănirea unei persoane",
+            "article": "art. I pct. 2 (art. 61 alin. (8))"
+          },
+          {
+            "wrong": null,
+            "why": "Lipsea faptul că scutirea de suspendare este înlocuită de o evaluare profesională, până la care șoferul pierde dreptul de a conduce în misiuni.",
+            "quote": "Până la promovarea evaluării, conducătorul nu poate conduce autovehicule ale instituției în acțiuni de intervenție sau în misiuni cu caracter de urgență.",
+            "article": "art. I pct. 4 (art. 96 alin. (2^1))",
+            "found": "claude"
+          },
+          {
+            "wrong": null,
+            "why": "Evaluarea profesională este dispusă obligatoriu de instituția șoferului.",
+            "quote": "Instituția din care face parte conducătorul dispune, în acest caz, evaluarea pregătirii profesionale a acestuia",
+            "article": "art. I pct. 4 (art. 96 alin. (2^1))",
+            "found": "agy"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

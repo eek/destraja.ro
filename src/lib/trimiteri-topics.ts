@@ -1,7 +1,7 @@
 // Domeniile și numele de zi cu zi ale cazurilor de pe /trimiteri: „TVA la import”, nu „art. 315^3”. Scrise de mână, după
 // titlurile oficiale și textele din arhivă. Cazuri noi vin în fiecare zi: o lege care lipsește de aici își ia numele din
-// titlul oficial și domeniul din cuvintele titlului (topicOf, nameOf din trimiteri-cases.ts), iar
-// scripts/lib/trimiteri-cases.test.mjs spune care lipsesc.
+// titlul oficial și domeniul din cuvintele titlului (topicOf, lawName din trimiteri-cases.ts), iar raportul zilei spune
+// care lipsesc (heldTodos din scripts/lib/run-facts.mjs).
 
 /** Domeniul legilor pe care nu le putem așeza nicăieri. */
 export const OTHER_TOPIC = 'Alte domenii';
@@ -10,6 +10,7 @@ export const OTHER_TOPIC = 'Alte domenii';
 export const LAWS: Record<string, Record<string, [about: string, words: string]>> = {
   'Taxe': {
     'cod-fiscal-2015': ['impozite și taxe', 'tva dividende impozit venit pfa microintreprinderi'],
+    'cod-de-procedura-fiscala-2015': ['declararea și plata taxelor', 'anaf datorii executare silita'],
     'oug-130-2021': ['măsuri fiscal-bugetare', 'buget salarii'],
     'oug-146-2002': ['banii statului din trezorerie', 'trezoreria'],
     'lege-296-2023': ['măsuri fiscal-bugetare', 'tva buget'],
@@ -94,6 +95,7 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-74-2015': ['fondurile de investiții', 'investitii'],
     'lege-243-2024': ['costul creditelor', 'credit ifn camata dobanda banca'],
     'lege-265-2022': ['registrul comerțului', 'firma companie'],
+    'lege-31-1990': ['societățile comerciale', 'firma companie srl actionari'],
     'og-99-2000': ['comerțul cu produse și servicii', 'magazine reduceri'],
     'lege-148-2000': ['publicitatea', 'reclame reclama'],
     'hg-1102-2014': ['vânzarea articolelor pirotehnice', 'artificii petarde'],
@@ -145,6 +147,7 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-95-2006': ['sistemul de sănătate', 'spitale medici doctor'],
     'oug-158-2005': ['concediile medicale', 'concediu medical'],
     'og-124-1998': ['cabinetele medicale', 'medici doctor'],
+    'og-18-2009': ['rezidențiatul', 'medici rezidenti concurs'],
     'lege-349-2002': ['fumatul', 'tigari tutun vape'],
   },
   'Energie și utilități': {

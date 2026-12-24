@@ -32,7 +32,7 @@
   "consensus": {
     "riskScore": 3.7,
     "riskLevel": "green",
-    "plainTitle": "Firmele mici cu cel puțin doi angajați ar putea rămâne la impozitul de 1% până la 250.000 de euro venituri",
+    "plainTitle": "Firmele mici cu cel puțin două norme întregi de muncă ar putea rămâne la impozitul de 1% până la 250.000 de euro venituri",
     "summaryTlDr": "Este o relaxare fiscală opțională, bine construită, care nu ia nimic nimănui: firmele cu cel puțin două norme de muncă pot rămâne la impozitul de 1% până la 250.000 €, nu doar până la 100.000 €. Riscurile reale sunt pierderea de venituri la buget, nefinanțată deocamdată, și posibilul conflict cu angajamentele PNRR, nu efectele asupra oamenilor.",
     "initiatorClaim": "Inițiatorul vrea ca o firmă mică ce susține cel puțin două norme de muncă să nu fie împinsă la impozitul pe profit de o singură comandă care îi trece veniturile peste 100.000 €. De asemenea, vrea să îi dea timp să angajeze atunci când trece pragul în cursul anului.",
     "realityCheck": "Legea creează un al doilea plafon, de 250.000 €. Plafonul se aplică numai firmelor cu cel puțin două persoane angajate cu contract de muncă, care însumează două norme întregi; contractele de administrator sau de mandat nu se numără. Firma care trece de 100.000 € în cursul anului cu un singur angajat primește 6 luni să completeze efectivul. Dacă nu reușește, trece la impozitul pe profit abia din trimestrul următor expirării termenului, deci poate rămâne în regim până la circa 9 luni peste plafonul actual, cost suportat de buget. Firmele care lucrează cu un singur specialist sau cu colaboratori independenți nu au acces la plafonul superior. Legea nu se aplică înainte de 1 ianuarie 2028 și nu atinge impozitele deja datorate.",
@@ -153,5 +153,26 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:37:01.737Z",
+    "checkedAt": "2026-12-24T12:30:01.532Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Firmele mici cu cel puțin doi angajați ar putea rămâne la impozitul de 1% până la 250.000 de euro venituri",
+        "proofs": [
+          {
+            "wrong": "doi angajați",
+            "why": "Doi angajați oarecare nu ajung: contractele lor trebuie să însumeze cel puțin două norme întregi, așa că o firmă cu doi angajați cu timp parțial nu are acces la plafonul de 250.000 de euro.",
+            "quote": "persoana juridică română trebuie să aibă cel puțin două persoane încadrate cu contract individual de muncă, cu normă întreagă sau cu timp parțial, ale căror norme de muncă însumate reprezintă cel puțin două norme întregi",
+            "article": "art. I pct. 3 (art. 47¹ alin. (1) din Legea nr. 227/2015)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

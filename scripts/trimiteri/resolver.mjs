@@ -219,6 +219,17 @@ export function buildActIndex(meta) {
     return { status: 'unresolved', acts: [] };
   }
 
+  // Un număr de ordin se repetă la fiecare minister, dar numai unul a apărut în Monitorul Oficial în ziua aceea.
+  const qPublished = meta.prepare(
+    `SELECT DISTINCT a.id FROM act_numbers n JOIN acts a ON a.id = n.act_id
+     WHERE n.kind = ? AND n.number_norm = ? AND n.year = ? AND a.mo_date = ? AND a.annex_of IS NULL`,
+  );
+  /** Actul cu numărul și anul date, apărut în Monitorul Oficial în ziua `moDate`; null dacă nu e exact unul. */
+  function publishedAct(kinds, rawNum, year, moDate) {
+    const ids = new Set(kinds.flatMap((k) => qPublished.all(k, numberNorm(rawNum), year, moDate).map((r) => r.id)));
+    return ids.size === 1 ? getAct([...ids][0]) : null;
+  }
+
   return {
     byId,
     bySlug,
@@ -234,6 +245,7 @@ export function buildActIndex(meta) {
     isSameAct,
     repealsAct,
     lookupNumber,
+    publishedAct,
   };
 }
 
@@ -412,6 +424,36 @@ export function findActMentions(text, actIndex) {
     merged.push(cur);
   }
   return merged;
+}
+
+const RO_MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
+const NOTE_ACT_RE = new RegExp(
+  String.raw`(?<![\p{L}])(?<fel>LEG(?:EA|E)|ORDONAN[ȚŢT][AĂ](?:\s+DE\s+URGEN[ȚŢT][AĂ])?|HOT[ĂA]R[ÂAÎ]RE[AĂ]?|ORDIN(?:UL)?)\s+nr\.\s*(?<numar>${NUM})\s+din\s+\d{1,2}\s+\p{L}+\s+(?<an>${YEAR})` +
+    String.raw`,?\s+publicat[ăe]?\s+[îi]n\s+MONITORUL\s+OFICIAL\s+nr\.\s*[\d.]+(?:\s+bis)?\s+din\s+(?<zi>\d{1,2})\s+(?<luna>${RO_MONTHS.join('|')})\s+(?<anmo>${YEAR})`,
+  'giu',
+);
+const NOTE_KINDS = [
+  [/^leg/i, ['lege']],
+  [/^ordonan\S+\s+de/i, ['oug']],
+  [/^ordonan/i, ['og']],
+  [/^hot/i, ['hg', 'hotarare']],
+  [/^ordin/i, ['ordin']],
+];
+
+/**
+ * Actul numit la sfârșitul unei note de pe portal („… a fost abrogat de Alineatul (1), Articolul 34 … din ORDINUL nr.
+ * 1.066 din 3 aprilie 2025, publicat în MONITORUL OFICIAL nr. 396 din 5 mai 2025”). findActMentions știe doar actele spre
+ * care verificăm trimiteri (legi, ordonanțe, hotărâri ale Guvernului scrise întregi); nota poate numi și un ordin, „LEGE
+ * nr.” sau „HOTĂRÂREA nr.” fără „Guvernului”. Pe acelea le găsim după număr, an și ziua Monitorului Oficial.
+ */
+export function noteActOf(text, actIndex) {
+  const known = findActMentions(text, actIndex).filter((m) => m.status === 'resolved').at(-1)?.act;
+  if (known) return known;
+  const g = [...String(text ?? '').matchAll(NOTE_ACT_RE)].at(-1)?.groups;
+  if (!g) return null;
+  const kinds = NOTE_KINDS.find(([re]) => re.test(g.fel))[1];
+  const month = RO_MONTHS.indexOf(g.luna.toLowerCase()) + 1;
+  return actIndex.publishedAct(kinds, g.numar, Number(g.an), `${g.anmo}-${String(month).padStart(2, '0')}-${g.zi.padStart(2, '0')}`);
 }
 
 // ─── Limitele propoziției și clasificarea contextului juridic ────────────────────────────────────────────────────

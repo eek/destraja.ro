@@ -1,7 +1,7 @@
 {
   "slug": "plx-772-2026",
   "billId": "PL-x 772/2026",
-  "updatedAt": "2026-12-03T13:21:17.919Z",
+  "updatedAt": "2026-12-24T10:17:42.373Z",
   "plan": [
     "initiator",
     "senat"
@@ -12,17 +12,18 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2026/26L603FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5.7,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Cine rănește sau ucide un urs (sau alt animal protejat) care îl atacă nu mai răspunde penal",
-      "summaryTlDr": "Scopul este legitim: omul atacat nu trebuie să ajungă penal pentru că s-a apărat. Textul este însă formulat foarte larg. Nu cere ca atacul să fie actual, nu spune pe cine trebuie să vizeze atacul și nu cere proporționalitate sau lipsa unei alternative. Astfel, poate deveni o portiță pentru uciderea speciilor strict protejate și expune România unui risc de infringement.",
+      "plainTitle": "Cine rănește sau ucide un animal sălbatic care l-a atacat nu mai comite infracțiune",
+      "summaryTlDr": "Omul atacat de un urs sau de alt animal protejat nu ar mai răspunde penal, potrivit OUG 57/2007, dacă îl rănește sau îl ucide ca reacție la atac. Scopul este legitim, dar textul nu cere ca pericolul să fie imediat sau ca reacția să fie necesară, așa că poate acoperi și uciderea animalului după ce atacul s-a încheiat.",
       "scores": {
         "agy": 6,
-        "claude": 5,
+        "claude": 4,
         "codex": 6
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
     },
     {
       "key": "senat",
@@ -39,7 +40,8 @@
         "codex": 7
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     }
   ],
   "changes": [
@@ -47,66 +49,61 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a păstrat neschimbat fondul: rănirea sau uciderea unui animal care atacă nu e infracțiune",
-      "summary": "Forma adoptată de Senat are același conținut ca forma inițiatorului. A dispărut doar enumerarea cu o singură literă, o corectură de tehnică legislativă. Problemele de fond rămân: lipsesc condiții, limite și obligația de raportare.",
+      "headline": "Senatul a păstrat regula: rănirea sau uciderea unui animal ca reacție la atac nu e infracțiune",
+      "summary": "Regula a rămas aceeași: cine rănește sau ucide un animal ca reacție la atacul acestuia nu comite infracțiune. Senatul a schimbat doar forma textului, fără să adauge condiții sau limite.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Lipsesc condițiile de atac actual, necesitate și proporționalitate a reacției",
+            "text": "Nu cere ca atacul să fie în desfășurare; poate acoperi reacții întârziate sau răzbunări",
             "major": true,
             "article": "art. 52¹"
           },
           {
-            "text": "Nu se precizează dacă atacul trebuie să vizeze o persoană, animale sau bunuri",
+            "text": "Nu cere ca reacția să fie necesară sau proporțională cu atacul",
             "major": true,
             "article": "art. 52¹"
           },
           {
-            "text": "Formula „ca reacție la atacul acestuia” poate acoperi reacții întârziate sau retaliatorii",
+            "text": "Poate fi invocată de braconieri care pretind că au fost atacați",
             "major": true,
             "article": "art. 52¹"
           },
           {
-            "text": "Înlocuiește starea de necesitate, care are limite, cu o atipicitate fără limite",
+            "text": "Neclar dacă îi acoperă pe cei care intervin pentru a salva altă persoană",
             "major": true,
             "article": "art. 52¹"
           },
           {
-            "text": "Acțiunea civilă rămâne nesoluționată în penal, iar daunele se cer separat",
+            "text": "Neclar dacă „atacul” include atacul asupra animalelor domestice sau a bunurilor",
             "major": true,
             "article": "art. 52¹"
           },
           {
-            "text": "Nu există obligație de raportare a incidentului către autoritatea de mediu",
+            "text": "Înlătură doar infracțiunea; amenzile contravenționale și despăgubirile civile nu sunt excluse expres",
             "major": true,
             "article": "art. 52¹"
           },
           {
-            "text": "Fără raportare, statul nu poate monitoriza derogările cerute de Directiva 92/43/CEE",
+            "text": "Nu modifică Legea vânătorii nr. 407/2006, deci protecția promisă este parțială",
             "major": true,
             "article": "art. 52¹"
           },
           {
-            "text": "Nu exclude răspunderea contravențională și nu modifică Legea vânătorii nr. 407/2006",
+            "text": "Preia o regulă din legea protecției animalelor, ignorând protecția europeană strictă a speciilor sălbatice",
             "major": true,
             "article": "art. 52¹"
           },
           {
-            "text": "Textul e preluat din legea animalelor domestice, nepotrivit pentru specii strict protejate",
+            "text": "Starea de necesitate din Codul penal acoperă deja atacurile animalelor, dar cu limite",
             "major": false,
             "article": "art. 52¹"
           }
         ],
         "good": [
           {
-            "text": "Persoana atacată de un animal sălbatic nu răspunde penal pentru apărare",
+            "text": "Cine rănește sau ucide un animal care îl atacă nu mai comite infracțiune",
             "major": true,
-            "article": "art. 52¹"
-          },
-          {
-            "text": "A dispărut enumerarea cu o singură literă, deci textul e redactat corect",
-            "major": false,
             "article": "art. 52¹"
           }
         ],
@@ -122,10 +119,10 @@
       "basis": {
         "a": "030a295514e149b4",
         "b": "df91fee72008c88a",
-        "findings": "e45dd5595f651906",
+        "findings": "b149750317de9c04",
         "prompt": 4
       },
-      "updatedAt": "2026-12-03T13:21:17.919Z"
+      "updatedAt": "2026-12-24T10:17:42.373Z"
     }
   ]
 }

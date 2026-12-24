@@ -21,12 +21,12 @@
 // ca rularea zilnică să aibă loc la modele.
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { MODEL_IDS, runModel } from './lib/ai-cli.mjs';
 import { readCdepIndex } from './lib/cdep-index.mjs';
 import { clean, quoteKey, verifiedQuote } from './lib/quotes.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
+import { dailyRunning } from './lib/publish-gate.mjs';
 import { FORMS, baselineFile, baselinePrompt, formText, storedBaseline } from './lib/baseline.mjs';
 import { OUG_FORM, OUG_MEMO, OUG_TEXT, isOugSlug } from './lib/oug.mjs';
 import { BALANCE_REVISION, BALANCE_SCHEMA, balanceBasis, basisReasons } from './lib/fresh.mjs';
@@ -310,15 +310,6 @@ async function balance(b) {
 
 // ─── Rularea ────────────────────────────────────────────────────────────────────────────────────────────────────
 
-const dailyRunning = () => {
-  try {
-    execFileSync('pgrep', ['-f', 'scripts/straja-daily.mjs'], { stdio: 'ignore' });
-    return true;
-  } catch {
-    return false;
-  }
-};
-
 fs.mkdirSync(OUT, { recursive: true });
 // Scara scorului e 1–10: „ar rămâne 0,5” nu există.
 const validAfter = (x) => Number.isFinite(x) && x >= 1 && x <= 10;
@@ -354,7 +345,7 @@ async function worker(index) {
     }
     if (!queue.length) return;
     // Firele în plus așteaptă cât rulează straja-daily.
-    if (dailyParallel != null && index >= dailyParallel && dailyRunning()) {
+    if (dailyParallel != null && index >= dailyParallel && dailyRunning(ROOT)) {
       await sleep(120_000);
       continue;
     }

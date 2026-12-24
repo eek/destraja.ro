@@ -9,6 +9,7 @@ import { createRedirectFinder, createBlameTracer } from './redirect.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 import { TEST_ACTE_DIR as ACTE_DIR } from './paths.mjs';
+import { miniStore } from './fixtures/mini-store.mjs';
 
 test('createRedirectFinder classifies top repealed acts with vs without redirect clauses', () => {
   const store = openStore(ACTE_DIR);
@@ -149,6 +150,21 @@ test('ziua în care un număr a fost ocupat (Legea nr. 69/2000, art. 88 lit. q)'
     const { traceUnitAdded } = createBlameTracer(store, idx);
     assert.equal(traceUnitAdded(idx.bySlug.get('lege-69-2000'), 'art-88/lit-q').on, '2026-01-15');
     assert.equal(traceUnitAdded(idx.bySlug.get('lege-69-2000'), 'art-88/lit-a').always, true, 'era acolo de la prima formă');
+  } finally {
+    store.close();
+  }
+});
+
+test('un alineat abrogat printr-un ordin: ziua și ordinul din nota de sub articol (OG nr. 18/2009, art. 3 alin. (1))', () => {
+  const store = miniStore('og-18-2009.json');
+  try {
+    const idx = buildActIndex(store.meta);
+    const og = idx.bySlug.get('og-18-2009');
+    const d = store.latestDoc(og.id);
+    const check = checkUnitPath(parseDocument(d.doc, store.units(d.doc)), 'art-3/alin-1');
+    assert.equal(check.status, 'repealed');
+    const b = createBlameTracer(store, idx).traceUnitBreak(og, 'art-3/alin-1', check);
+    assert.deepEqual([b.broken_on, b.broken_by_slug, b.broken_by_cite, b.published_on, b.date_source], ['2025-08-03', 'ordin-ms-1066-2025', 'Ordinul nr. 1.066/2025', '2025-05-05', 'nota']);
   } finally {
     store.close();
   }

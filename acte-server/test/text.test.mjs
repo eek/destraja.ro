@@ -646,6 +646,10 @@ test('nota portalului se termină unde vorbește iar actul: alineatul lipit de e
   const ready = [...p('(4) Statul e organizat.'), { t: 'note', text: 'Notă: Decizie de respingere: HP nr. 115/2024, din 16 iulie 2025. (5) rămâne' }, ...p('(5) În România')];
   assert.deepEqual(tidyBlocks(ready), ready);
   assert.deepEqual(tidyBlocks(p('Notă ...', 'Notă ...', '*) Anexa a fost comunicată.')), [{ t: 'note', text: 'Notă: *) Anexa a fost comunicată.' }]);
+  // „Notă ...” de două ori: ce e lung sub al doilea e textul actului (act-51955, hg-1274-2001), nu notă.
+  const annexText = `*) - probe de lucru ale instalațiilor de elaborare ${'4.2. Investiții planificate în contractele de privatizare '.repeat(8)}`.trim();
+  assert.deepEqual(tidyBlocks(p('Notă ...', 'Notă ...', annexText)), p(annexText));
+  assert.deepEqual(tidyBlocks(p('- lucrări;', 'Notă ...', 'Notă ...', '*) Se stabilesc prin hotărâri ale Guvernului. - destinate procesului de producție;')), [...p('- lucrări;'), { t: 'note', text: 'Notă: *) Se stabilesc prin hotărâri ale Guvernului.' }, ...p('- destinate procesului de producție;')]);
 });
 
 test('„Mergi la articolul”: cum scriu oamenii', () => {
@@ -753,6 +757,14 @@ test('căutarea: un nume cunoscut („codul rutier”, „constituția româniei
 test('ce a hotărât Curtea Constituțională, din dispozitiv', () => {
   const items = (text) => [{ k: 'u', u: { blocks: p('Curtea respinge des excepția de neconstituționalitate.', text) } }];
   assert.equal(courtOutcome(items('DECIDE: 1. Admite excepția de neconstituționalitate ridicată de X. 2. Respinge, ca inadmisibilă, excepţia de neconstituţionalitate a art. 5.')), 'admite excepția de neconstituționalitate; respinge, ca inadmisibilă, excepția de neconstituționalitate');
+  // Admiterea în parte nu se sare: altfel pagina spunea „respinge” la decizii care admit (decizie-ccr-255-2001, decizie-ccr-463-2014).
+  assert.equal(courtOutcome(items('DECIDE: 1. Admite, în parte, excepția de neconstituționalitate ridicată de X. 2. Respinge, ca neîntemeiată, excepția de neconstituționalitate a art. 5.')), 'admite, în parte, excepția de neconstituționalitate; respinge, ca neîntemeiată, excepția de neconstituționalitate');
+  assert.equal(courtOutcome(items('DECIDE: Admite în parte excepţia de neconstituţionalitate a art. 2.')), 'admite în parte excepția de neconstituționalitate');
+  assert.equal(courtOutcome(items('DECIDE: 1. Admite , cu majoritate de voturi, obiecția de neconstituționalitate.')), 'admite, cu majoritate de voturi, obiecția de neconstituționalitate');
+  assert.equal(courtOutcome(items('DECIDE: Respinge ca vadit nefondată excepția de neconstituționalitate.')), 'respinge ca vadit nefondată excepția de neconstituționalitate');
+  assert.equal(courtOutcome(items('DECIDE: Respinge recursul declarat de X împotriva Deciziei nr. 5.')), 'respinge recursul');
+  assert.equal(courtOutcome(items('DECIDE: Constată că dispozițiile art. 2 sunt constituționale. Cererea a fost respinsă ca tardivă.')), null);
+  assert.equal(courtOutcome(items('DECIDE: Respinge, ca neîntemeiată, sesizarea de neconstituționalitate. OPINIE SEPARATĂ Curtea trebuia să pronunțe: 1. Admite sesizarea.')), 'respinge, ca neîntemeiată, sesizarea de neconstituționalitate');
   assert.equal(courtOutcome(items('Fără dispozitiv.')), null);
 });
 

@@ -13,10 +13,14 @@
 // Sursele și regulile lor (verificate pe 5 decembrie 2026), toate cu același User-Agent ca restul scripturilor:
 // - Consiliul Legislativ (din 23 decembrie 2026, lib/mo-pdf.mjs): PDF-urile Monitorului Oficial, Partea I, la care trimite
 //   „Evidența legislației” de pe www.clr.ro. Fiecare număr nou se citește o dată, la cinci secunde unul de altul: de aici vin
-//   ordonanțele noi și textul lor. Portalul rămâne de rezervă, când numărul lipsește de aici.
-// - legislatie.just.ro: fără robots.txt, termenii permit reutilizarea; din 22 decembrie 2026 răspunde programelor cu 403.
-//   Lista pe intervalul publicării (o cerere, 50 de
-//   rezultate) și pagina fiecărui act nou, cu pauza comună a portalului (lib/legislatie.mjs, câteva secunde între cereri).
+//   ordonanțele noi și textul lor.
+// - biblioteca noastră de acte, copia locală a arhivei (lib/oug-biblioteca.mjs, fără cereri): textul primei publicări, la
+//   toate ordonanțele în afară de OUG nr. 5/2003. De aici vin textele celor vechi, din 24 decembrie 2026; dacă arhiva nu e
+//   pe disc, același text vine de la destraja.ro/acte/api, la o secundă și jumătate între cereri.
+// - legislatie.just.ro: fără robots.txt, termenii permit reutilizarea; din 22 decembrie 2026 răspunde programelor cu 403 și
+//   nu-i mai cerem nimic până nu e repornit de mână (data/portal-just.json).
+//   Cât răspunde: lista pe intervalul publicării (o cerere, 50 de rezultate) și pagina fiecărui act nou, cu pauza comună a
+//   portalului (lib/legislatie.mjs, câteva secunde între cereri).
 // - monitoruloficial.ro: doar prima pagină (robots.txt interzice /ramo_customs/, /docs/, /search/; prima pagină e
 //   permisă): o cerere pe zi. Arată ultimele 12 acte din Partea I, cu numărul ordonanței, înaintea portalului.
 // - gov.ro: fără robots.txt; prima pagină a listei notelor de fundamentare și pagina notei fiecărei ordonanțe noi.
@@ -31,7 +35,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { UA, politeFetch, requestStats } from './lib/legislatie.mjs';
+import { UA, politeFetch, portalOff, portalOffRo, requestStats } from './lib/legislatie.mjs';
 import { fetchSenat, searchSenatLegis, senatNumber, senatRequests, senatSheetUrl } from './lib/senat-votes.mjs';
 import { parseSenatSearch, parseSenatSheet, senatStage, sheetDue } from './lib/oug-senat.mjs';
 import { readCdepIndex } from './lib/cdep-index.mjs';
@@ -56,6 +60,8 @@ import {
 } from './lib/oug.mjs';
 import { readActeExport } from './lib/acte-export.mjs';
 import { moDate, moPdf, moText, ougText, ougsIn } from './lib/mo-pdf.mjs';
+import { openArchive } from './lib/lege-arhiva.mjs';
+import { apiText, archiveText } from './lib/oug-biblioteca.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -211,16 +217,73 @@ async function portalWindow(from, to) {
 
 // ─── Textul și nota ─────────────────────────────────────────────────────────────────────────────────────────────
 
+// Fiecare sursă întoarce { ok: true, text } sau { ok: false, reason }; null: n-are ce căuta acolo.
+
+/** PDF-ul Monitorului Oficial, de la Consiliul Legislativ. */
+async function gazetteText(item) {
+  if (!item.mo?.number || item.mo.bis) return null;
+  const issue = await moIssue(item.mo);
+  const oug = issue?.ougs.find((x) => x.n === item.n && x.date === item.date);
+  if (oug) return { ok: true, text: ougText(oug, { ...item.mo, date: issue.date }) };
+  return { ok: false, reason: `${issue ? 'nu e' : 'lipsește'} în Monitorul Oficial nr. ${item.mo.number} de la Consiliul Legislativ` };
+}
+
+// Arhiva se deschide la prima ordonanță; false fără copie locală.
+let archive;
+/** Biblioteca noastră: copia locală, iar ce lipsește din ea, de la destraja.ro/acte/api. */
+async function libraryText(item) {
+  archive ??= openArchive() ?? false;
+  const r = (archive && archiveText(archive, item)) || (await apiText(askLibrary, ACTE_API, item));
+  return r.ok ? { ok: true, text: ougText({ ...item, text: r.text }, item.mo) } : r;
+}
+async function askLibrary(url) {
+  const res = await gentleFetch(url, { pauseMs: 1500 });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function portalText(item) {
+  if (portalOff()) return null;
+  if (!item.portalId) return { ok: false, reason: 'încă nu e pe portal' };
+  const page = parseActPage(await getText(portalTextUrl(item.portalId)));
+  if (!page.ok) return page;
+  // Pagina trebuie să fie a acestei ordonanțe: numărul din denumire.
+  const n = Number(page.denomination?.match(/nr\.\s*([\d.]+)/)?.[1]?.replace(/\./g, ''));
+  if (n !== item.n) return { ok: false, reason: `pagina portalului e a altui act (${page.denomination})` };
+  return { ok: true, text: page.text };
+}
+
+const GAZETTE = ['Monitorul Oficial', gazetteText];
+const LIBRARY = ['biblioteca noastră', libraryText];
+const PORTAL_PAGE = ['portal', portalText];
+// Sursele care n-au răspuns la rularea asta: nu le mai încercăm la ordonanța următoare. Un singur fișier stricat nu e o pană.
+const down = new Map();
+const isOutage = (err) => err.name === 'TimeoutError' || /fetch failed|HTTP (?:403|429|5\d\d)/.test(err.message);
+
+/**
+ * Textul unei ordonanțe, din prima sursă care îl are întreg: la cele noi, Monitorul Oficial, unde apar întâi; la cele
+ * vechi, biblioteca noastră. O sursă căzută nu le oprește pe celelalte: pe 24 decembrie 2026 serverul Consiliului
+ * Legislativ n-a mai răspuns, iar eroarea lui încheia încercarea.
+ */
 async function fetchText(item) {
-  let missing = null;
-  if (item.mo?.number && !item.mo.bis) {
-    const issue = await moIssue(item.mo);
-    const oug = issue?.ougs.find((x) => x.n === item.n && x.date === item.date);
-    if (oug) return writeText(item, ougText(oug, { ...item.mo, date: issue.date }), 'Monitorul Oficial');
-    missing = `${issue ? 'nu e' : 'lipsește'} în Monitorul Oficial nr. ${item.mo.number} de la Consiliul Legislativ`;
+  const fresh = item.date >= addDays(bucharestDay(), -NF_DAYS);
+  const reasons = [];
+  for (const [name, read] of [...(fresh ? [GAZETTE] : []), LIBRARY, PORTAL_PAGE]) {
+    if (down.has(name)) {
+      reasons.push(`${name}: ${down.get(name)}`);
+      continue;
+    }
+    try {
+      const r = await read(item);
+      if (r?.ok) return writeText(item, r.text, name);
+      if (r) reasons.push(r.reason);
+    } catch (err) {
+      if (isOutage(err)) down.set(name, err.message);
+      reasons.push(`${name}: ${err.message}`);
+    }
   }
-  const r = await portalText(item);
-  return r.ok || !missing ? r : { ok: false, reason: `${missing}; ${r.reason}` };
+  return { ok: false, reason: reasons.join('; ') || 'nicio sursă' };
 }
 
 function writeText(item, text, from) {
@@ -228,16 +291,6 @@ function writeText(item, text, from) {
   fs.mkdirSync(dir, { recursive: true });
   writeFileAtomic(path.join(dir, 'ordonanta.txt'), `${text}\n`);
   return { ok: true, chars: text.length, from };
-}
-
-async function portalText(item) {
-  if (!item.portalId) return { ok: false, reason: 'încă nu e pe portal' };
-  const page = parseActPage(await getText(portalTextUrl(item.portalId)));
-  if (!page.ok) return page;
-  // Pagina trebuie să fie a acestei ordonanțe: numărul din denumire.
-  const n = Number(page.denomination?.match(/nr\.\s*([\d.]+)/)?.[1]?.replace(/\./g, ''));
-  if (n !== item.n) return { ok: false, reason: `pagina portalului e a altui act (${page.denomination})` };
-  return writeText(item, page.text, 'portal');
 }
 
 /** Textul întreg al notei din documentul atașat (.docx), dacă e unul; altfel null. */
@@ -435,27 +488,49 @@ const backfillOrder = (items) => items.filter((x) => !hasAnalysis(x.slug) && (x.
 async function texts() {
   const index = readIndex();
   const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-  const max = Number(arg('max', BACKFILL_PER_DAY));
-  const list = only.length ? only.map((s) => index.items.find((x) => x.slug === s)).filter(Boolean) : backfillOrder(index.items).filter((x) => !hasText(x.slug)).slice(0, max);
+  const max = only.length || Number(arg('max', BACKFILL_PER_DAY));
+  const list = only.length ? only.map((s) => index.items.find((x) => x.slug === s)).filter(Boolean) : backfillOrder(index.items).filter((x) => !hasText(x.slug));
+  const refused = [];
+  let done = 0;
   for (const it of list) {
+    // Una fără text bun nu ține locul următoarei. Fără copia locală a bibliotecii fiecare încercare e o cerere, deci ne
+    // oprim repede.
+    if (done >= max || down.has(LIBRARY[0]) || (archive === false && refused.length >= 3 * max)) break;
+    if (!hasText(it.slug)) {
+      const r = await fetchText(it);
+      if (!r.ok) {
+        refused.push(`${it.slug} (${r.reason})`);
+        continue;
+      }
+      console.log(`📄 ${it.slug}: textul (${r.from}), ${r.chars} caractere`);
+    }
+    done++;
+    if (hasNf(it.slug)) continue;
     try {
-      if (!hasText(it.slug)) {
-        const r = await fetchText(it);
-        console.log(r.ok ? `📄 ${it.slug}: textul (${r.from}), ${r.chars} caractere` : `⏭️  ${it.slug}: ${r.reason}`);
+      const r = await fetchNf(it, it.nf);
+      if (r.ok) {
+        const i = index.items.findIndex((x) => x.slug === it.slug);
+        index.items[i] = { ...index.items[i], nf: r.url, ...(r.doc && { nfDoc: r.doc }) };
       }
-      if (!hasNf(it.slug)) {
-        const r = await fetchNf(it, it.nf);
-        if (r.ok) {
-          const i = index.items.findIndex((x) => x.slug === it.slug);
-          index.items[i] = { ...index.items[i], nf: r.url, ...(r.doc && { nfDoc: r.doc }) };
-        }
-        console.log(r.ok ? `📝 ${it.slug}: nota de fundamentare (${r.from}, ${r.chars} caractere)` : `·  ${it.slug}: fără notă de fundamentare pe gov.ro`);
-      }
+      console.log(r.ok ? `📝 ${it.slug}: nota de fundamentare (${r.from}, ${r.chars} caractere)` : `·  ${it.slug}: fără notă de fundamentare pe gov.ro`);
     } catch (err) {
-      console.log(`⚠️  ${it.slug}: ${err.message}`);
+      console.log(`⚠️  ${it.slug}: nota: ${err.message}`);
     }
   }
   writeIndex(index);
+  if (refused.length) console.log(`⏭️  fără un text întreg, ${refused.length}: ${refused.join(', ')}`);
+  if (only.length) return;
+  console.log(`📊 coadă: ${JSON.stringify({ done, left: list.length - done })}`);
+  if (!done && list.length) {
+    const library = down.get(LIBRARY[0]);
+    const portal = portalOffRo();
+    console.log(
+      `🔌 fără sursă: ${JSON.stringify({
+        why: `Biblioteca noastră de acte ${library ? `n-a răspuns (${library === 'fetch failed' ? 'fără legătură cu serverul' : library})` : 'nu are textul întreg al niciunei ordonanțe rămase'}${portal ? `, iar ${portal}` : ''}.`,
+        next: library ? 'Se încearcă din nou la rularea următoare.' : 'Nu se rezolvă singur: textele care lipsesc trebuie completate în biblioteca de acte.',
+      })}`,
+    );
+  }
 }
 
 // ─── --status ───────────────────────────────────────────────────────────────────────────────────────────────────

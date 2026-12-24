@@ -21,7 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dropSuperseded, textName, writeBillTexts } from './lib/pdf-text.mjs';
+import { dropSuperseded, stoppedTexts, textName, writeBillTexts } from './lib/pdf-text.mjs';
 import { todayBucharest } from './lib/web.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { isRequestLetter, queueTexts, readQueuedTexts, syncBills } from './lib/senat-sync.mjs';
@@ -48,6 +48,7 @@ const REREAD_MINUTES = 90;
 // Textele documentelor noi ale proiectelor recitite (--texte): după atâtea minute de lucru nu mai începe alt proiect.
 const TEXTS_MINUTES = 45;
 const TEXTS_QUEUE = path.join(ROOT_DIR, '.cache', 'senat-texte.json');
+const OCR_CACHE = path.join(ROOT_DIR, '.cache', 'ocr');
 const ARGS = process.argv.slice(2);
 // Pe VM (--vm): doar ce vine de pe senat.ro, fără texte și fără coada lor; starea rulării în data/status.json, iar ce i-a
 // trimis Mac-ul (put-bills) în inbox/mac-bills.json.
@@ -383,10 +384,10 @@ async function loadPdfParse() {
 }
 
 /** Textele PDF-urilor unui proiect (writeBillTexts), cu `reread` textele de citit din nou și `skip` cele lăsate pe mai târziu. */
-async function readTexts(slug, reread = [], skip = undefined) {
+async function readTexts(slug, reread = [], skip = undefined, only = undefined) {
   const pdfParse = await loadPdfParse();
   if (!pdfParse) return {};
-  return writeBillTexts(path.join(PDF_DIR, slug), path.join(TEXT_DIR, slug), { pdfParse, cacheDir: path.join(ROOT_DIR, '.cache', 'ocr'), reread, skip });
+  return writeBillTexts(path.join(PDF_DIR, slug), path.join(TEXT_DIR, slug), { pdfParse, cacheDir: OCR_CACHE, reread, skip, only });
 }
 
 /**
@@ -550,8 +551,12 @@ async function restoreBills(pairs) {
   console.log(`\n🎉 Salvat ${previous.size} proiecte în ${BILLS_FILE}`);
 }
 
-/** --texte: textele documentelor noi ale proiectelor recitite, din coada lăsată de recitiri. */
+/**
+ * --texte: textele documentelor noi ale proiectelor recitite, din coada lăsată de recitiri, apoi, cât mai e timp, cele la
+ * care MinerU s-a oprit într-o zi trecută, de la Senat și de la Cameră.
+ */
 async function readQueue(minutes) {
+  const stop = () => clock.awakeMs() >= minutes * 60_000;
   const queue = readTextsQueue();
   const stats = await readQueuedTexts(queue, {
     read: async (slug, reread) => {
@@ -559,9 +564,31 @@ async function readQueue(minutes) {
       await readTexts(slug, reread);
     },
     save: saveTextsQueue,
-    stop: () => clock.awakeMs() >= minutes * 60_000,
+    stop,
   });
+  await rereadStopped(stop);
+  // Ultimul rând: îl citește rularea zilnică (straja-daily.mjs) din coada ieșirii.
   console.log(`✅ texte: ${JSON.stringify(stats)}`);
+}
+
+/** Documentele la care MinerU s-a oprit într-o zi trecută (stoppedTexts), cele mai scurte întâi, cât `stop()` nu cere oprirea. */
+async function rereadStopped(stop) {
+  if (stop()) return;
+  const stopped = [];
+  for (const slug of fs.existsSync(TEXT_DIR) ? fs.readdirSync(TEXT_DIR) : []) {
+    for (const d of await stoppedTexts(path.join(PDF_DIR, slug), path.join(TEXT_DIR, slug), OCR_CACHE)) stopped.push({ slug, ...d });
+  }
+  if (!stopped.length) return;
+  stopped.sort((a, b) => a.pages - b.pages);
+  let tried = 0;
+  let read = 0;
+  for (const d of stopped) {
+    if (stop()) break;
+    await readTexts(d.slug, [], undefined, [d.name]);
+    tried++;
+    if (/^mineru/.test(readJsonFile(path.join(TEXT_DIR, d.slug, '_meta.json'))?.[d.name] ?? '')) read++;
+  }
+  console.log(`📄 Documente la care MinerU s-a oprit: ${read} citite acum din ${tried} reluate${tried < stopped.length ? `; ${stopped.length - tried} rămase pentru mâine (timpul pasului s-a terminat)` : ''}.`);
 }
 
 // ── VM-ul destraja ──

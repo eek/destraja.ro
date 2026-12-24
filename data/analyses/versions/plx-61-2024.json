@@ -1,0 +1,128 @@
+{
+  "slug": "plx-61-2024",
+  "billId": "PL-x 61/2024",
+  "updatedAt": "2026-12-24T10:09:56.020Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2023/23L743FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Reguli noi pentru angajarea, promovarea și evidența funcționarilor publici",
+      "summaryTlDr": "Funcționarii publici pierd calea promovării interne către cele mai înalte posturi, iar sancțiunile, evaluările și salariile lor ajung într-o evidență centrală. Reforma are părți utile, dar promisa deschidere către specialiștii din privat este blocată de o condiție rămasă în lege.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/000/60/1/se68.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Noile reguli de angajare a funcționarilor publici și registrul electronic al personalului plătit din bani publici",
+      "summaryTlDr": "Este o lege tehnică de aprobare a unei ordonanțe în vigoare din decembrie 2023, legată de jaloanele PNRR. Reforma recrutării pe bază de competențe e utilă. Punctul sensibil este centralizarea la ANFP a unor date personale delicate (salarii, sancțiuni, evaluări), cu garanții lăsate mai ales pe seama unei hotărâri de Guvern.",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat ordonanța despre funcționarii publici fără nicio schimbare de fond",
+      "summary": "Senatul a adoptat legea fără să modifice ordonanța. S-au adăugat doar data ordonanței și numărul Monitorului Oficial. Pentru cetățeni și firme, efectele sunt aceleași ca în forma inițiatorului.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Funcționarii publici nu mai pot deveni înalți funcționari prin concurs de promovare",
+            "major": true,
+            "article": "art. I pct. 3"
+          },
+          {
+            "text": "Rămâne condiția programului INA sau a unui mandat complet de parlamentar",
+            "major": true,
+            "article": "art. I pct. 3-6"
+          },
+          {
+            "text": "Candidații la funcții înalte trebuie să știe o limbă străină, nivel A2",
+            "major": true,
+            "article": "art. I pct. 5"
+          },
+          {
+            "text": "Instituțiile trimit la ANFP sancțiuni, evaluări și salarii, în 10 zile lucrătoare",
+            "major": true,
+            "article": "art. I pct. 12"
+          },
+          {
+            "text": "Prim-ministrul numește atât comisia de concurs, cât și pe cea de contestații",
+            "major": false,
+            "article": "art. I pct. 8"
+          },
+          {
+            "text": "Fără avizul ANFP, posturile vacante pot fi transformate cu mai puțin control",
+            "major": false,
+            "article": "art. I pct. 11"
+          }
+        ],
+        "good": [
+          {
+            "text": "Funcțiile publice înalte se ocupă prin concurs, deschis și celor din afara sistemului",
+            "major": true,
+            "article": "art. I pct. 3-6"
+          },
+          {
+            "text": "Încălcarea confidențialității datelor funcționarilor este sancționată de ANSPDCP",
+            "major": true,
+            "article": "art. I pct. 16-19"
+          },
+          {
+            "text": "Evidența funcționarilor publici se leagă de sistemele ministerelor Finanțelor, Muncii și Educației",
+            "major": false,
+            "article": "art. I pct. 16-19"
+          },
+          {
+            "text": "Promovările în clasă sau grad nu mai așteaptă avizul ANFP pentru structură",
+            "major": false,
+            "article": "art. I pct. 11"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "6040a863a2c56789",
+        "b": "f0603149c28c5cf9",
+        "findings": "adc799bf55ece8fd",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-24T10:09:56.020Z"
+    }
+  ]
+}

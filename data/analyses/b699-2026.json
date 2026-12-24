@@ -33,9 +33,9 @@
     "riskScore": 4,
     "riskLevel": "yellow",
     "plainTitle": "Polița obligatorie de locuință (PAD) va acoperi și furtuna, grindina și trăsnetul, dar va costa probabil mai mult",
-    "summaryTlDr": "Peste 2 milioane de proprietari obligați să aibă PAD primesc acoperire pentru furtună (rafale peste 75 km/h), grindină și trăsnet, însă vor plăti o primă obligatorie mai mare, pe care legea nu o plafonează. Ideea e utilă și nu se aplică retroactiv. Problemele sunt calendarul de punere în aplicare, cu o fereastră de până la 90 de zile fără primă și fără contract-tip adaptate, și un prag de vânt fără un mod clar de probă.",
+    "summaryTlDr": "Peste 2 milioane de proprietari obligați să aibă PAD primesc acoperire pentru furtună (rafale peste 75 km/h), grindină și trăsnet, însă pot plăti o primă obligatorie mai mare, pe care legea nu o plafonează. Ideea e utilă și nu se aplică retroactiv. Problemele sunt calendarul de punere în aplicare, cu o fereastră de până la 90 de zile fără primă și fără contract-tip adaptate, și un prag de vânt fără un mod clar de probă.",
     "initiatorClaim": "Inițiatorii spun că legea are o lacună: PAD acoperă doar cutremurul, alunecarea de teren și inundația, deși furtuna, grindina și trăsnetul produc pagube similare. Vor să completeze definiția dezastrului natural fără costuri bugetare și să alinieze România la Franța, Germania și Belgia.",
-    "realityCheck": "Art. I extinde riscurile acoperite obligatoriu de polița PAD, deci și prima obligatorie pe care o plătesc toți proprietarii de locuințe, inclusiv primăriile pentru locuințele sociale pe care le dețin. Art. III cere ASF să recalculeze prima, fără nicio limită de creștere. Riscurile noi sunt frecvente, nu catastrofale, așa că PAD se schimbă din asigurare de catastrofă în asigurare de daune curente, cu efect direct asupra prețului. Legea intră în vigoare la 90 de zile de la publicare, iar ASF și PAID primesc încă 90 de zile după aceea. Contractele încheiate sau reînnoite în acest interval trebuie să acopere noile riscuri (art. II alin. 2), dar fără primă recalculată și fără condiții-tip.",
+    "realityCheck": "Art. I extinde riscurile acoperite obligatoriu de polița PAD, deci și prima obligatorie pe care o plătesc toți proprietarii de locuințe, inclusiv primăriile pentru locuințele sociale pe care le dețin. Art. III cere ASF să recalculeze prima, fără nicio limită de creștere. Riscurile noi sunt frecvente, nu catastrofale, așa că PAD se schimbă din asigurare de catastrofă în asigurare de daune curente, cu efect direct asupra prețului. Legea intră în vigoare la 90 de zile de la publicare, iar ASF și PAID primesc încă 90 de zile după aceea. Contractele încheiate sau reînnoite în acest interval trebuie să acopere noile riscuri (art. II alin. 2), dar, până la adaptare, fără primă recalculată și fără condiții-tip.",
     "affectedGroups": [
       "Proprietari & Imobiliare",
       "IMM & Antreprenori",
@@ -152,5 +152,104 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-16T08:31:00.281Z",
+    "checkedAt": "2026-12-24T12:26:19.045Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Peste 2 milioane de proprietari obligați să aibă PAD primesc acoperire pentru furtună (rafale peste 75 km/h), grindină și trăsnet, însă vor plăti o primă obligatorie mai mare, pe care legea nu o plafonează. Ideea e utilă și nu se aplică retroactiv. Problemele sunt calendarul de punere în aplicare, cu o fereastră de până la 90 de zile fără primă și fără contract-tip adaptate, și un prag de vânt fără un mod clar de probă.",
+        "proofs": [
+          {
+            "wrong": "vor plăti o primă obligatorie mai mare",
+            "why": "Art. III lasă ASF să stabilească nivelul primei fără să fixeze suma sau să impună o creștere, deci majorarea e posibilă, nu sigură.",
+            "quote": "pentru stabilirea nivelului primei obligatorii aferente contractului PAD corespunzătoare categoriilor de dezastre naturale prevăzute la articolul I",
+            "article": "art. III"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Art. I extinde riscurile acoperite obligatoriu de polița PAD, deci și prima obligatorie pe care o plătesc toți proprietarii de locuințe, inclusiv primăriile pentru locuințele sociale pe care le dețin. Art. III cere ASF să recalculeze prima, fără nicio limită de creștere. Riscurile noi sunt frecvente, nu catastrofale, așa că PAD se schimbă din asigurare de catastrofă în asigurare de daune curente, cu efect direct asupra prețului. Legea intră în vigoare la 90 de zile de la publicare, iar ASF și PAID primesc încă 90 de zile după aceea. Contractele încheiate sau reînnoite în acest interval trebuie să acopere noile riscuri (art. II alin. 2), dar fără primă recalculată și fără condiții-tip.",
+        "proofs": [
+          {
+            "wrong": "dar fără primă recalculată și fără condiții-tip",
+            "why": "ASF are un termen maxim de 90 de zile, deci prima poate fi stabilită mai devreme. Lipsa ei ține doar până la adaptare, nu neapărat tot intervalul.",
+            "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi, Autoritatea de Supraveghere Financiară modifică și completează Norma",
+            "article": "art. III"
+          },
+          {
+            "wrong": "dar fără primă recalculată și fără condiții-tip",
+            "why": "Și PAID are doar un termen maxim de 90 de zile pentru contractul-tip, care poate fi adaptat înainte de sfârșitul intervalului.",
+            "quote": "Pool-ul de Asigurare Împotriva Dezastrelor Naturale adaptează documentele standard ale contractului PAD în termen de 90 de zile",
+            "article": "art. II alin. (3)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Crește sigur prima PAD?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Toți proprietarii vor plăti sigur o primă PAD mai mare, fixată de ASF.",
+            "said": "Toți proprietarii de locuințe (peste 2,3 milioane de polițe PAD active) vor plăti o primă obligatorie mai mare"
+          },
+          {
+            "model": "claude",
+            "says": "Toți proprietarii vor plăti o primă mai mare, stabilită de ASF.",
+            "said": "obligați deja să încheie PAD și amendabili dacă nu o fac, vor plăti o primă obligatorie mai mare, stabilită de ASF"
+          },
+          {
+            "model": "codex",
+            "says": "Prima poate crește, dar proiectul nu stabilește cuantumul ei.",
+            "said": "dar prima obligatorie poate crește. Art. III nu stabilește cuantumul"
+          }
+        ],
+        "text": "Art. III cere ASF doar să stabilească nivelul primei pentru riscurile din art. I. Nu fixează suma și nu impune o creștere. Are dreptate ChatGPT.",
+        "article": "art. III",
+        "quote": "pentru stabilirea nivelului primei obligatorii aferente contractului PAD corespunzătoare categoriilor de dezastre naturale prevăzute la articolul I"
+      },
+      {
+        "topic": "Poate ASF fixa prima fără criterii în lege?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Lăsarea prețului la ASF, fără criterii sau limite în lege, ridică probleme de claritate a legii (art. 1 alin. 5 din Constituție).",
+            "said": "deleagă stabilirea costului unei obligații legale către ASF fără criterii sau limite în lege"
+          },
+          {
+            "model": "claude",
+            "says": "Faptul că ASF stabilește prima e compatibil cu rolul ei de autoritate de supraveghere.",
+            "said": "Atribuirea către ASF a stabilirii primei e compatibilă cu rolul său de autoritate de supraveghere."
+          }
+        ],
+        "text": "Art. III dă ASF sarcina de a stabili prima, fără plafon sau criterii în lege. Textul nu lămurește dacă asta încalcă Constituția.",
+        "article": "art. III",
+        "quote": "În termen de 90 de zile de la data intrării în vigoare a prezentei legi, Autoritatea de Supraveghere Financiară modifică și completează Norma"
+      },
+      {
+        "topic": "Efectele indirecte se extind și la cutremur și inundații?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Formula despre efectele indirecte se aplică tuturor riscurilor, deci lărgește și acoperirea pentru cutremur și inundație.",
+            "said": "deci se poate aplica și cutremurului sau inundației, nu doar furtunii, ceea ce lărgește acoperirea dincolo de ce susține expunerea de motive"
+          },
+          {
+            "model": "codex",
+            "says": "Efectele indirecte nu sunt o noutate, pentru că art. 6 le acoperă deja pentru riscurile existente.",
+            "said": "Menționarea expresă a efectelor indirecte nu trebuie confundată cu introducerea lor pentru prima dată: expunerea afirmă că art. 6 le acoperă deja pentru riscurile existente."
+          }
+        ],
+        "text": "Noua lit. b) leagă efectele indirecte de toate riscurile enumerate, inclusiv de cutremur și inundații. Art. 6 din lege nu e redat, deci nu se poate stabili dacă acoperirea lor e nouă.",
+        "article": "art. I (art. 2 lit. b) din Legea nr. 260/2008)",
+        "quote": "care generează prejudicii materiale, inclusiv prin efectele indirecte ale acestora asupra construcțiilor"
+      }
+    ]
   }
 }

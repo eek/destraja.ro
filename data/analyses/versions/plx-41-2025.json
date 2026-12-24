@@ -1,7 +1,7 @@
 {
   "slug": "plx-41-2025",
   "billId": "PL-x 41/2025",
-  "updatedAt": "2026-12-21T08:55:42.893Z",
+  "updatedAt": "2026-12-24T10:16:35.082Z",
   "plan": [
     "initiator",
     "senat"
@@ -12,34 +12,36 @@
       "label": "Forma inițiatorului",
       "url": "https://www.senat.ro/legis/PDF/2024/24L635FG.PDF",
       "source": "senat.ro",
-      "riskScore": 5,
+      "riskScore": 5.3,
       "riskLevel": "yellow",
-      "plainTitle": "Companiile petroliere primesc direct dreptul de a stoca CO2 în zăcămintele lor epuizate",
-      "summaryTlDr": "Legea e utilă pentru climă și în mare parte tehnică. Are însă o scurtătură serioasă: companiile care au deja acorduri petroliere primesc autorizația de stocare a CO2 direct, fără explorare prealabilă și fără nicio competiție, iar ceilalți investitori rămân pe dinafară. Riscul principal privește concurența și compatibilitatea cu Directiva CCS, nu buzunarul cetățeanului.",
+      "plainTitle": "Firmele de petrol și gaze pot primi direct dreptul de a stoca CO2 în subteran",
+      "summaryTlDr": "Cine operează un sit de stocare a CO2 fără autorizație răspunde penal, iar firmele cu acorduri petroliere în vigoare pot primi autorizația direct, fără explorare prealabilă. Scopul climatic este legitim, dar legea avantajează companiile deja prezente pe piață și lasă reguli esențiale pe seama unor ordine ale autorităților.",
       "scores": {
-        "agy": 5,
+        "agy": 6,
         "claude": 5,
         "codex": 5
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
     },
     {
       "key": "senat",
       "label": "Forma adoptată de Senat",
       "url": "https://www.cdep.ro/proiecte/2025/000/40/1/se17.pdf",
       "source": "cdep.ro",
-      "riskScore": 6,
+      "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Stocarea CO₂: autorizare rapidă și avantaje pentru operatorii existenți",
-      "summaryTlDr": "Operarea unui sit fără autorizație atrage răspundere penală, iar fabricile și noii operatori pot întâmpina acces limitat dacă infrastructura este rezervată integral proprietarului sau primilor săi clienți. Proiectul sprijină decarbonizarea, dar avantajele acordate operatorilor existenți necesită garanții mai clare pentru concurență.",
+      "plainTitle": "Companiile petroliere pot primi direct autorizații de stocare a CO2 în subteran",
+      "summaryTlDr": "Firmele fără acord petrolier pierd șansa de a concura pentru siturile din perimetrele petroliere, iar fabricile care vin mai târziu pot găsi toată capacitatea de stocare deja rezervată. Scopul climatic este legitim, dar avantajele date primilor veniți au prea puține limite scrise în lege.",
       "scores": {
-        "agy": null,
-        "claude": null,
+        "agy": 6,
+        "claude": 5,
         "codex": 6
       },
       "method": "whole-text-v1",
-      "agyModel": null
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
     }
   ],
   "changes": [
@@ -47,26 +49,26 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul a adoptat tacit OUG 139/2024 privind stocarea CO2, fără modificări de fond",
-      "summary": "Acum, proiectul e considerat adoptat tacit de Senat, în forma inițială. Singurele schimbări sunt corectarea numărului ordonanței (139, nu 159) și precizarea publicării ei. Regulile despre stocarea CO2 au rămas aceleași.",
+      "headline": "Senatul a corectat numărul ordonanței aprobate; regulile de stocare a CO2 rămân aceleași",
+      "summary": "Forma adoptată de Senat corectează numărul ordonanței aprobate: 139/2024, nu 159/2024, cum scria inițial în articolul unic. Regulile pentru cetățeni și firme nu se schimbă, deci riscurile rămân aceleași.",
       "changes": [
         {
-          "title": "Corectat numărul ordonanței aprobate",
-          "text": "Articolul unic indică acum corect OUG nr. 139 din 4 decembrie 2024, cu Monitorul Oficial în care a fost publicată. Inițial scria greșit nr. 159/2024.",
+          "title": "Numărul ordonanței aprobate a fost corectat",
+          "text": "Articolul unic trimitea inițial la OUG 159/2024, deși titlul legii indica 139/2024. Acum numărul este corect și sunt adăugate data și Monitorul Oficial în care a fost publicată.",
           "effect": "neutru",
           "major": false,
-          "article": "Articol unic",
-          "before": "Articol unic. – Se aprobă Ordonanța de urgență a Guvernului nr. 159/2024 pentru modificarea și completarea Ordonanței de urgență a Guvernului nr. 64/2011 privind stocarea geologică a dioxidului de carbon.",
-          "after": "Articol unic.- Se aprobă Ordonanța de urgență a Guvernului nr.139 din 4 decembrie 2024 pentru modificarea și completarea Ordonanței de urgență a Guvernului nr.64/2011 privind stocarea geologică a dioxidului de carbon, publicată în Monitorul Oficial al României, Partea I, nr.1225 din 5 decembrie 2024.",
+          "article": "articol unic",
+          "before": "Se aprobă Ordonanța de urgență a Guvernului nr. 159/2024 pentru modificarea și completarea Ordonanței de urgență a Guvernului nr. 64/2011 privind stocarea geologică a dioxidului de carbon.",
+          "after": "Se aprobă Ordonanța de urgență a Guvernului nr.139 din 4 decembrie 2024",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Adoptare tacită de Senat, fără dezbatere",
-          "text": "Senatul nu a votat textul în termen. Proiectul se consideră adoptat în forma inițială, conform art. 115 alin. (5) din Constituție, și nu a fost modificat.",
+          "title": "Proiectul se consideră adoptat de Senat în forma inițială",
+          "text": "Textul precizează că proiectul se consideră adoptat de Senat în forma inițială, potrivit art. 115 alin. (5) din Constituție. Este o mențiune de procedură, fără reguli noi pentru cetățeni sau firme.",
           "effect": "neutru",
           "major": false,
-          "article": "Articol unic",
+          "article": null,
           "before": null,
           "after": "Acest proiect de lege se consideră adoptat de Senat în forma inițială, în condițiile articolului 115 alineatul (5) teza a III-a din Constituția României, republicată.",
           "beforeAbsent": true,
@@ -76,66 +78,26 @@
       "remaining": {
         "problems": [
           {
-            "text": "Titularii acordurilor petroliere primesc autorizare directă, fără competiție, pentru zăcămintele epuizate",
+            "text": "Operatorul poate rezerva toată capacitatea pentru sine și primii clienți, fără loc pentru alții",
+            "major": true,
+            "article": "art. 22 alin. (3) lit. d)"
+          },
+          {
+            "text": "Titularii de acorduri petroliere primesc direct autorizația de stocare, fără anunț public sau concurență",
             "major": true,
             "article": "art. 7 alin. (8^1)"
           },
           {
-            "text": "Operatorul și primii clienți au prioritate la capacitate; fabricile venite ulterior pot rămâne fără loc",
-            "major": true,
-            "article": "art. 22 alin. (3) lit. d)"
-          },
-          {
-            "text": "Nu există limită de durată sau regulă pentru capacitatea rezervată, dar neutilizată",
-            "major": true,
-            "article": "art. 22 alin. (3) lit. d)"
-          },
-          {
-            "text": "Abandonarea sondelor și conversia lor se stabilesc prin ordin ANRMPSG, nu prin lege",
-            "major": true,
-            "article": "art. 7 alin. (8^2)"
-          },
-          {
-            "text": "La conversie, obligațiile anterioare de abandonare și garanțiile nu sunt reglementate expres",
-            "major": true,
-            "article": "art. 7 alin. (8^3)"
-          },
-          {
-            "text": "Sancțiunea penală a fost introdusă prin ordonanță de urgență, cu pedeapsă relativ modestă",
+            "text": "„Părțile interesate”, nedefinite, scriu normele tehnice ale rețelelor de CO2; ANRE doar le aprobă",
             "major": false,
-            "article": "art. 24^1"
-          },
-          {
-            "text": "Proiectul a trecut tacit de Senat, fără dezbatere și fără amendamente",
-            "major": false,
-            "article": null
+            "article": "art. 22^1 lit. a) și b)"
           }
         ],
         "good": [
           {
-            "text": "Operarea unui sit de stocare fără autorizație este sancționată penal",
+            "text": "Operarea unui sit de stocare fără autorizație este infracțiune, cu pedeapsă proporțională cu riscurile",
             "major": true,
             "article": "art. 24^1"
-          },
-          {
-            "text": "Autorizarea directă cere caracterizarea sitului și competență tehnică și financiară dovedită",
-            "major": false,
-            "article": "art. 7 alin. (8^1)"
-          },
-          {
-            "text": "Reutilizarea zăcămintelor epuizate evită explorarea redundantă a siturilor de stocare",
-            "major": false,
-            "article": "art. 7 alin. (8^1)"
-          },
-          {
-            "text": "Dreptul petrolier încetează clar asupra porțiunii convertite la emiterea autorizației de stocare",
-            "major": false,
-            "article": "art. 7 alin. (8^3)"
-          },
-          {
-            "text": "Prioritatea la capacitate e limitată la nevoi rezonabile și justificate",
-            "major": false,
-            "article": "art. 22 alin. (3) lit. d)"
           }
         ],
         "partial": false
@@ -150,10 +112,10 @@
       "basis": {
         "a": "cefaa456207266b3",
         "b": "294182bf89fe9010",
-        "findings": "8d783c313a7ff663",
+        "findings": "fbf3090dddb3ab49",
         "prompt": 4
       },
-      "updatedAt": "2026-12-21T08:55:42.893Z"
+      "updatedAt": "2026-12-24T10:16:35.082Z"
     }
   ]
 }

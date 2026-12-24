@@ -1,0 +1,101 @@
+{
+  "slug": "b725-2026",
+  "billId": "B725/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-24T08:56:01.752Z",
+  "basis": {
+    "text": "SF-8C7949A5",
+    "baseline": "no-acts",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 3709,
+    "memoChars": 11953,
+    "baseline": "no-acts"
+  },
+  "summary": "Un proiect util și neinvaziv de transparență publică, cu riscuri mici legate de finanțarea necuantificată, datele voluntare și termenele de verificare.",
+  "good": [
+    {
+      "text": "Cetățenii primesc anual, gratuit, o hartă și un tabel descărcabil cu bancomatele, ghișeele și punctele de avans în numerar din fiecare sat, inclusiv distanța pe șosea.",
+      "article": "art. 1 alin. (1)–(2), art. 2 alin. (1) și (3)",
+      "quote": "Ministerul Finanțelor întocmește și publică anual, gratuit, pe pagina proprie de internet, evidența accesului teritorial la numerar, sub forma unei hărți și a unui tabel în format deschis, prelucrabil automat.",
+      "weight": 2
+    },
+    {
+      "text": "Băncile, comercianții și primăriile nu primesc obligații noi de raportare, datele fiind adunate doar din surse publice și raportări voluntare, fără a atinge independența BNR.",
+      "article": "art. 3 alin. (1)–(2)",
+      "quote": "Datele Băncii Naționale a României sunt utilizate numai în măsura în care aceasta le publică sau le comunică potrivit legii. Nu se instituie o nouă obligație de raportare pentru entitățile supravegheate.",
+      "weight": 2
+    },
+    {
+      "text": "Harta nu poate arăta fals lipsa serviciului: trece «zero» doar după verificare completă, marchează golurile cu «date insuficiente» și păstrează arhiva edițiilor.",
+      "article": "art. 2 alin. (2)–(3), art. 4 alin. (2)",
+      "quote": "Absența se marchează cu zero numai dacă sursele acoperă integral categoria și teritoriul analizat și au fost verificate pentru perioada respectivă. Dacă nu există puncte confirmate și verificarea este incompletă, se înscrie «date insuficiente».",
+      "weight": 2
+    },
+    {
+      "text": "Evidența exclude datele personale, stocurile de numerar, detaliile de securitate și datele protejate prin secret bancar, fiscal, profesional ori statistic.",
+      "article": "art. 3 alin. (3)",
+      "quote": "Evidența nu conține date cu caracter personal, niveluri ale stocurilor, informații de securitate sau informații protejate prin secret profesional, bancar, statistic ori fiscal.",
+      "weight": 2
+    },
+    {
+      "text": "Oricine poate semnala greșeli, inclusiv prin poștă, cu răspuns în 30 de zile, iar lipsa unui protocol între instituții nu poate bloca publicarea anuală a hărții.",
+      "article": "art. 4 alin. (1), art. 5 alin. (2)",
+      "quote": "Orice persoană poate semnala Ministerului Finanțelor, inclusiv prin poștă, erori sau modificări. Ministerul verifică informația și comunică rezultatul în 30 de zile de la înregistrare.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Legea trece costurile în bugetul existent al Ministerului Finanțelor fără a calcula suma necesară și fără fișă financiară, ceea ce poate bloca proiectul la CCR sau în aplicare.",
+      "article": "art. 5 alin. (3)",
+      "quote": "Finanțarea se asigură din bugetul de stat prin bugetul Ministerului Finanțelor, în limita creditelor aprobate.",
+      "weight": 2
+    },
+    {
+      "text": "Colectarea pur voluntară, combinată cu regula strictă pentru marcarea lipsei de servicii, riscă să producă o hartă plină de «date insuficiente» și greu de folosit în practică.",
+      "article": "art. 3 alin. (1)–(2), art. 2 alin. (2)",
+      "quote": "Ministerul Finanțelor utilizează evidențe publice, informații statistice și cartografice disponibile legal și informații comunicate voluntar de administratorii punctelor ori de autoritățile locale.",
+      "weight": 2
+    },
+    {
+      "text": "Ministerul Finanțelor trebuie să verifice orice sesizare în 30 de zile și să actualizeze datele în 10 zile lucrătoare, deși nu are mijloace de control în teren și depinde de terți.",
+      "article": "art. 4 alin. (1)",
+      "quote": "Ministerul verifică informația și comunică rezultatul în 30 de zile de la înregistrare. Actualizează datele confirmate în următoarele 10 zile lucrătoare și publică data rectificării.",
+      "weight": 2
+    },
+    {
+      "text": "Termeni esențiali precum «reperul declarat al localității» și regulile de calcul al distanțelor sau de eliminare a dublurilor nu sunt în lege, ci lăsate la ordin de ministru.",
+      "article": "art. 2 alin. (3), art. 5 alin. (1)",
+      "quote": "Tabelul include, când datele permit, distanța de la reperul declarat al localității până la cel mai apropiat punct confirmat din fiecare categorie.",
+      "weight": 1
+    },
+    {
+      "text": "Textul conține mici greșeli de redactare care trebuie curățate înainte de adoptare, precum un punct în plus în «a unității. administrativ-teritoriale» și forma greșită «date aggregate».",
+      "article": "art. 1 alin. (2), art. 3 alin. (1)",
+      "quote": "Poate conveni prin protocol schimbul de date aggregate, în limitele competențelor legale.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Ar trebui atașată fișa financiară cu impactul bugetar real la art. 5 alin. (3) și adaptat termenul de verificare din art. 4 alin. (1) la sursele pe care ministerul le poate confirma efectiv.",
+    "removes": [
+      0,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 10,
+    "verified": 10,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

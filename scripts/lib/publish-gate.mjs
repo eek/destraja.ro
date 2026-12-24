@@ -153,6 +153,17 @@ export function lockHeld(file) {
   }
 }
 
+/**
+ * Rulează acum actualizarea zilnică? După lacătul ei, din copia principală chiar când întrebăm dintr-un worktree. Nu după
+ * numele din lista de procese: `pgrep -f scripts/straja-daily.mjs` se potrivea și cu orice terminal sau editor care avea
+ * numele acela în linia lui de comandă.
+ */
+export function dailyRunning(root) {
+  const git = spawnSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: root, encoding: 'utf8' });
+  const main = git.status === 0 ? path.dirname(git.stdout.trim()) : root;
+  return lockHeld(path.join(main, 'ops', 'daily.lock'));
+}
+
 /** Ia lacătul `file` pentru procesul acesta; false cât îl ține alt proces viu. Doi care îl cer deodată nu-l iau amândoi. */
 export function takeLock(file) {
   if (lockHeld(file)) return false;

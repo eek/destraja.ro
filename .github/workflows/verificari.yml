@@ -5,9 +5,9 @@ name: Verificări
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'scripts/**', 'worker/**', 'email/**', 'package.json', 'package-lock.json', 'tsconfig.json', '.github/workflows/**']
+    paths: ['src/**', 'scripts/**', 'worker/**', 'email/**', 'acte-server/**', 'package.json', 'package-lock.json', 'tsconfig.json', '.github/workflows/**']
   pull_request:
-    paths: ['src/**', 'scripts/**', 'worker/**', 'email/**', 'package.json', 'package-lock.json', 'tsconfig.json', '.github/workflows/**']
+    paths: ['src/**', 'scripts/**', 'worker/**', 'email/**', 'acte-server/**', 'package.json', 'package-lock.json', 'tsconfig.json', '.github/workflows/**']
 permissions:
   contents: read
 jobs:
@@ -23,3 +23,4 @@ jobs:
       - run: npx tsc --noEmit
       - run: node --test --test-skip-pattern='date reale|pe toate proiectele' 'scripts/lib/*.test.mjs'
       - run: node --test 'scripts/trimiteri/*.test.mjs'
+      - run: node --test 'acte-server/test/*.test.mjs'

@@ -1,0 +1,85 @@
+{
+  "slug": "b745-2026",
+  "billId": "B745/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-24T08:59:07.243Z",
+  "basis": {
+    "text": "SF-167EF984",
+    "baseline": "c33e80cce8b5a471",
+    "analysis": 1.7,
+    "prompt": 2
+  },
+  "riskScore": 1.7,
+  "input": {
+    "textChars": 1649,
+    "memoChars": 4750,
+    "baseline": {
+      "file": "data/baseline/b745-2026.json",
+      "key": "c33e80cce8b5a471",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă de debirocratizare între instituții, cu mici lipsuri de aplicare și o eroare de redactare la intrarea în vigoare.",
+  "good": [
+    {
+      "text": "Organele fiscale și instituțiile publice trebuie să accepte ca originale actele cu semnătură electronică calificată, fără a le mai cere și pe hârtie, reducând birocrația, timpii de lucru și costurile.",
+      "article": "art. 1 pct. 1 (art. 79 alin. (6)-(7))",
+      "quote": "documentele emise în format electronic și semnate cu semnătură electronică calificată, în condițiile legii, sunt acceptate, înregistrate și utilizate în cadrul procedurilor fiscale, fără a fi necesară transmiterea acestora și pe suport hârtie.",
+      "weight": 2
+    },
+    {
+      "text": "Solicitarea actului pe hârtie, cu ștampilă ori semnătură olografă rămâne permisă doar când o cere expres o lege, astfel încât refuzul nu mai poate fi justificat prin proceduri interne sau ordine administrative.",
+      "article": "art. 1 pct. 1 (art. 79 alin. (7))",
+      "quote": "Organul fiscal, autoritatea sau instituția publică destinatară nu poate solicita transmiterea aceluiași document pe suport hârtie, aplicarea unei semnături olografe ori a ștampilei, cu excepția cazurilor în care o asemenea cerință este prevăzută în mod expres de lege.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Interdicția de a cere hârtie nu are sancțiune, termen de înregistrare sau reguli tehnice de schimb; dacă o instituție refuză actul electronic ori nu are sistem compatibil în 30 de zile, legea nu oferă soluții.",
+      "article": "art. 1 pct. 1 (art. 79 alin. (6)-(7)) și art. 2",
+      "quote": "Organul fiscal, autoritatea sau instituția publică destinatară nu poate solicita transmiterea aceluiași document pe suport hârtie, aplicarea unei semnături olografe ori a ștampilei",
+      "weight": 2
+    },
+    {
+      "text": "Textul recunoaște doar semnătura electronică calificată și omite sigiliul electronic calificat, folosit des de instituții la acte emise automat, ceea ce lasă loc refuzului unor documente electronice valide.",
+      "article": "art. 1 pct. 1 (art. 79 alin. (6))",
+      "quote": "documentele emise în format electronic și semnate cu semnătură electronică calificată, în condițiile legii, sunt acceptate, înregistrate și utilizate în cadrul procedurilor fiscale",
+      "weight": 1
+    },
+    {
+      "text": "Regula dintre instituții e lipită la art. 79, care acum vizează doar cererile trimise de contribuabili; amestecă două regimuri și nu le dă și cetățenilor ori firmelor o garanție clară contra cererii de hârtie.",
+      "article": "art. 1 pct. 1 (art. 79 alin. (6)-(7))",
+      "quote": "În relațiile dintre organele fiscale și autoritățile și instituțiile publice, documentele emise în format electronic și semnate cu semnătură electronică calificată, în condițiile legii",
+      "lawQuote": "Contribuabilul/Plătitorul poate transmite organului fiscal competent cereri, înscrisuri sau orice alte documente și prin mijloace electronice de transmitere la distanță în condițiile alin. (4) ori (5).",
+      "weight": 1
+    },
+    {
+      "text": "Art. 2 prevede o derogare de la art. 4 din Codul fiscal (Legea nr. 227/2015), deși proiectul completează Codul de procedură fiscală (Legea nr. 207/2015), o lege diferită; eroarea de redactare poate crea confuzie.",
+      "article": "art. 2",
+      "quote": "Prin derogare de la prevederile art. 4 din Legea nr. 227/2015 privind Codul fiscal, cu modificările și completările ulterioare, prezenta lege intră în vigoare la 30 de zile",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Scoaterea derogării greșite la Codul fiscal din art. 2, includerea sigiliului electronic calificat, mutarea regulii într-un articol dedicat cooperării între instituții și stabilirea regulilor de aplicare ar elimina aceste deficiențe.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

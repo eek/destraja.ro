@@ -1,0 +1,97 @@
+{
+  "slug": "b715-2026",
+  "billId": "B715/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-24T08:52:31.324Z",
+  "basis": {
+    "text": "SF-E9942E07",
+    "baseline": "ff79bcb0e8b810c8",
+    "analysis": 3.3,
+    "prompt": 2
+  },
+  "riskScore": 3.3,
+  "input": {
+    "textChars": 1877,
+    "memoChars": 13075,
+    "baseline": {
+      "file": "data/baseline/b715-2026.json",
+      "key": "ff79bcb0e8b810c8",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O reducere utilă și predictibilă de impozit pe salarii, dar neacoperită bugetar și cu lacune la schimbarea locului de muncă.",
+  "good": [
+    {
+      "text": "Salariații impozabili la funcția de bază primesc până la 100 de lei net în plus pe lună (1.200 lei/an), indiferent de normă, păstrând integral deducerea personală, celelalte deduceri și contribuțiile sociale.",
+      "article": "art. I pct. 1–2 (art. 77¹ alin. (1)–(2), art. 78 alin. (2) lit. a) pct. (i¹))",
+      "quote": "La determinarea impozitului lunar potrivit art. 78 alin. (2) lit. a), persoana fizică beneficiază, pentru veniturile din activitatea dependentă la funcția de bază, de o deducere de 1.000 de lei pe lună",
+      "lawQuote": "a) la locul unde se află funcția de bază, prin aplicarea cotei de 10% asupra bazei de calcul determinată ca diferență între venitul net din salarii",
+      "weight": 3
+    },
+    {
+      "text": "Intrarea în vigoare este predictibilă și neretroactivă: legea se aplică după 6 luni de la publicare, din prima zi a lunii următoare, doar veniturilor viitoare, dând timp firmelor și ANAF să adapteze calculul salariilor.",
+      "article": "art. II",
+      "quote": "Prezenta lege intră în vigoare în prima zi a lunii următoare împlinirii termenului de 6 luni de la data publicării în Monitorul Oficial al României, Partea I și se aplică veniturilor aferente lunii intrării în vigoare și lunilor următoare.",
+      "weight": 2
+    },
+    {
+      "text": "Regula acordării unice la funcția de bază împiedică multiplicarea artificială a deducerii prin împărțirea muncii în mai multe contracte simultane.",
+      "article": "art. I pct. 1 (art. 77¹ alin. (3))",
+      "quote": "Deducerea se acordă o singură dată pentru fiecare lună, la funcția de bază declarată potrivit art. 7 pct. 2.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Primăriile, consiliile județene și bugetul de stat riscă o pierdere de până la 6,24 miliarde lei/an fără sursă de finanțare, avize bugetare sau compensare, amenințând serviciile locale sau forțând creșterea altor taxe.",
+      "article": "art. I pct. 1 (art. 77¹ alin. (1))",
+      "quote": "persoana fizică beneficiază, pentru veniturile din activitatea dependentă la funcția de bază, de o deducere de 1.000 de lei pe lună, indiferent de venitul brut și de durata timpului de muncă.",
+      "weight": 3
+    },
+    {
+      "text": "Angajatorii care preiau salariați în cursul lunii riscă dublarea deducerii, recalculări și penalități, deoarece legea nu prevede adeverință sau declarație de verificare, spre deosebire de deducerea pentru investiții din art. 78.",
+      "article": "art. I pct. 1 (art. 77¹ alin. (3))",
+      "quote": "Deducerea se acordă o singură dată pentru fiecare lună, la funcția de bază declarată potrivit art. 7 pct. 2.",
+      "lawQuote": "se efectuează în baza documentelor justificative eliberate de către angajatorul anterior prin care se atestă nivelul deducerilor acordate până la momentul mutării.",
+      "weight": 2
+    },
+    {
+      "text": "Salariații care își schimbă locul de muncă în cursul lunii pierd irecuperabil partea nefolosită din deducere (până la 100 lei), chiar dacă la prima funcție de bază au lucrat puține zile sau au fost în concediu fără plată.",
+      "article": "art. I pct. 1 (art. 77¹ alin. (2)–(3))",
+      "quote": "În cazul schimbării acesteia în cursul lunii, deducerea se acordă exclusiv pentru veniturile aferente primei funcții de bază din luna respectivă, inclusiv în cazul recalculării impozitului pentru acea lună.",
+      "weight": 2
+    },
+    {
+      "text": "Salariații cu venituri mari primesc integral cei 100 lei/lună fără plafon, în timp ce angajații cu baza impozabilă zero (scutiți sau cu salarii foarte mici și persoane în întreținere) nu primesc niciun sprijin suplimentar.",
+      "article": "art. I pct. 1 (art. 77¹ alin. (1)–(2))",
+      "quote": "Deducerea se limitează la baza pozitivă rămasă după scăderea tuturor celorlalte deduceri prevăzute la art. 78 alin. (2) lit. a). Diferența neutilizată nu se restituie, nu se reportează și nu se transferă altui plătitor.",
+      "weight": 1
+    },
+    {
+      "text": "Redactare contradictorie: deducerea este inserată în listă ca pct. (i¹), imediat după deducerea personală, deși textul cere să fie calculată abia după toate celelalte deduceri de la pct. (ii)–(vi), ceea ce poate deruta la calcul.",
+      "article": "art. I pct. 2 (art. 78 alin. (2) lit. a) pct. (i¹))",
+      "quote": "deducerea lunară prevăzută la art. 77¹, calculată după aplicarea celorlalte deduceri prevăzute la prezenta literă;",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Introducerea unei surse clare de finanțare cu compensare pentru bugetele locale și a unei adeverințe de la fostul angajator la art. 77¹ alin. (3), care să permită verificarea și folosirea părții neutilizate la schimbarea locului de muncă.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

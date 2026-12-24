@@ -1,0 +1,98 @@
+{
+  "slug": "b713-2026",
+  "billId": "B713/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-24T08:53:55.057Z",
+  "basis": {
+    "text": "SF-A82E2E7A",
+    "baseline": "9138bd1b027fdc10",
+    "analysis": 2.3,
+    "prompt": 2
+  },
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 3759,
+    "memoChars": 22391,
+    "baseline": {
+      "file": "data/baseline/b713-2026.json",
+      "key": "9138bd1b027fdc10",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură bună de sprijin pentru educație și lectură, cu riscuri mici legate de rambursarea TVA, definirea detaliilor prin norme și lipsa sursei de compensare bugetară.",
+  "good": [
+    {
+      "text": "Cititorii, părinții, elevii și bibliotecile scapă de TVA de 11% la manuale școlare și cărți tipărite sau electronice, mutate la scutire cu drept de deducere; ziarele și revistele rămân taxate cu 11%.",
+      "article": "art. I pct. 2 și 3",
+      "quote": "Sunt scutite de taxă cu drept de deducere livrările de manuale școlare și de cărți, pe suport fizic și/sau pe cale electronică",
+      "lawQuote": "livrarea de manuale școlare, cărți, ziare și reviste, pe suport fizic și/sau pe cale electronică",
+      "weight": 3
+    },
+    {
+      "text": "Editurile și librăriile își păstrează dreptul de deducere a TVA pentru hârtie, tipar, chirii și servicii, evitând ca taxa pe achiziții să devină un cost în plus, prin corelarea expresă a art. 268 și art. 297.",
+      "article": "art. I pct. 1 și 4",
+      "quote": "este permisă deducerea taxei datorate sau achitate pentru achiziții. În prezentul titlu aceste operațiuni sunt prevăzute la art. 292 alin. (2¹), art. 292¹ și art. 294–296;",
+      "lawQuote": "este permisă deducerea taxei datorate sau achitate pentru achiziții. În prezentul titlu aceste operațiuni sunt prevăzute la art. 292^1 și art. 294-296;",
+      "weight": 2
+    },
+    {
+      "text": "Modificarea fiscală nu se aplică retroactiv și lasă cel puțin 6 luni de pregătire până la intrarea în vigoare, timp în care Guvernul, Finanțele și ANAF trebuie să adapteze normele și formularele în 120 de zile.",
+      "article": "art. II și art. III",
+      "quote": "Articolul I intră în vigoare în prima zi a lunii următoare împlinirii unui termen de 6 luni de la data publicării prezentei legi în Monitorul Oficial al României, Partea I.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Editurile și librăriile care vând aproape numai cărți vor avea permanent TVA de recuperat de la ANAF, fiindcă colectează 0% dar plătesc taxa la tipar și chirii, riscând blocaje de lichidități și controale dese.",
+      "article": "art. I pct. 1, 3 și 4",
+      "quote": "operațiuni scutite de taxă cu drept de deducere, pentru care nu se datorează taxa, dar este permisă deducerea taxei datorate sau achitate pentru achiziții.",
+      "weight": 2
+    },
+    {
+      "text": "Guvernul primește prin norme puterea să stabilească tratamentul cărților audio, al partiturilor, al abonamentelor digitale și al pachetelor, putând restrânge în practică scutirea fără vot în Parlament.",
+      "article": "art. II alin. (1)",
+      "quote": "inclusiv pentru clarificarea definiției cărților și a manualelor școlare, a tratamentului cărților electronice și audio, al partiturilor și al altor publicații aflate la limita definiției, al abonamentelor la colecții digitale și al pachetelor",
+      "weight": 2
+    },
+    {
+      "text": "Bugetul de stat pierde venituri estimate preliminar la 51–56 de milioane de lei anual fără o evaluare fiscală oficială și fără indicarea unei surse de compensare, ceea ce creează un risc de neconstituționalitate.",
+      "article": "art. I pct. 2 și 3",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Cititorii și părinții nu au garanția unei ieftiniri de până la 9,91%, deoarece eliminarea TVA nu obligă editurile și librăriile să scadă prețul final al cărților, iar reducerea poate fi păstrată parțial în marje.",
+      "article": "art. I pct. 3",
+      "quote": "Sunt scutite de taxă cu drept de deducere livrările de manuale școlare și de cărți, pe suport fizic și/sau pe cale electronică",
+      "weight": 1
+    },
+    {
+      "text": "Art. 292 alin. (2¹) folosește doar termenul „livrările” și pentru cărțile electronice (care fiscal sunt servicii) și introduce o scutire cu deducere într-un articol dedicat scutirilor fără deducere, riscând confuzii.",
+      "article": "art. I pct. 1 și 3",
+      "quote": "În prezentul titlu aceste operațiuni sunt prevăzute la art. 292, cu excepția alin. (2¹);",
+      "lawQuote": "operațiuni scutite de taxă fără drept de deducere, pentru care nu se datorează taxa și nu este permisă deducerea taxei datorate sau achitate pentru achiziții. În prezentul titlu aceste operațiuni sunt prevăzute la art. 292;",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Definirea direct în lege a publicațiilor de la graniță (cărți audio, partituri, abonamente digitale), precizarea sursei de compensare bugetară și mutarea scutirii la art. 292¹ ar elimina principalele riscuri juridice.",
+    "removes": [
+      1,
+      2,
+      4
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "slug": "b729-2026",
+  "billId": "B729/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-24T08:57:06.940Z",
+  "basis": {
+    "text": "SF-F0442557",
+    "baseline": "9918fd9ff534a267",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 1486,
+    "memoChars": 11891,
+    "baseline": {
+      "file": "data/baseline/b729-2026.json",
+      "key": "9918fd9ff534a267",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege bună și utilă pentru transparența licitațiilor, care are doar câteva neclarități minore de aplicare.",
+  "good": [
+    {
+      "text": "Ofertanții primesc dreptul clar la copia electronică a dosarului în cel mult o zi lucrătoare, nu doar la consultare pe loc; dispar deplasările și copiile plătite, ceea ce ajută mai ales firmele mici să conteste la timp.",
+      "article": "art. I pct. 2 (art. 217 alin. (6¹))",
+      "quote": "Accesul neîngrădit prevăzut la alin. (6) include și transmiterea către solicitant, în termenul prevăzut la alin. (6), a copiei în format electronic a documentelor și informațiilor la care acesta are acces",
+      "lawQuote": "autoritatea contractantă este obligată să permită, la cerere, într-un termen care nu poate depăși o zi lucrătoare de la data primirii cererii, accesul neîngrădit al oricărui ofertant/candidat la raportul procedurii de atribuire",
+      "weight": 2
+    },
+    {
+      "text": "Autoritatea trebuie să trimită și deciziile prin care a blocat accesul la date confidențiale, astfel încât ofertanții să vadă ce lipsește și să poată contesta refuzurile abuzive, fără a afecta secretele probate.",
+      "article": "art. I pct. 2 (art. 217 alin. (6¹))",
+      "quote": "împreună, după caz, cu deciziile prin care autoritatea contractantă a reținut caracterul confidențial al informațiilor netransmise.",
+      "lawQuote": "informațiile din cadrul propunerilor tehnice și/sau la fundamentările/justificările de preț/cost care nu au fost declarate și probate de către ofertanți ca fiind confidențiale.",
+      "weight": 2
+    },
+    {
+      "text": "Autoritățile sunt obligate să întocmească și să păstreze dosarul achiziției în format electronic, ceea ce reduce birocrația pe hârtie și face posibilă practic trimiterea rapidă a documentelor cerute.",
+      "article": "art. I pct. 1 (art. 217 alin. (1¹))",
+      "quote": "Autoritatea contractantă întocmește și păstrează dosarul achiziției publice în format electronic.",
+      "lawQuote": "Autoritatea contractantă are obligația de a întocmi dosarul achiziției publice pentru fiecare contract de achiziție publică/acord-cadru încheiat, respectiv pentru fiecare sistem dinamic de achiziții lansat.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Autoritatea trebuie să trimită „după caz” deciziile de confidențialitate, dar legea nu îi cere expres o decizie scrisă și motivată; instituțiile pot invoca lipsa unui act formal pentru a nu explica refuzul.",
+      "article": "art. I pct. 2 (art. 217 alin. (6¹))",
+      "quote": "împreună, după caz, cu deciziile prin care autoritatea contractantă a reținut caracterul confidențial al informațiilor netransmise.",
+      "weight": 2
+    },
+    {
+      "text": "Autoritățile cu licitații deja începute și fără raport final trebuie să aplice noile reguli imediat, fără termen de grație, riscând blocaje dacă au acte pe hârtie de scanat și trimis într-o singură zi.",
+      "article": "art. II",
+      "quote": "se aplică și procedurilor de atribuire aflate în curs la data intrării în vigoare a prezentei legi, pentru care nu a fost elaborat raportul procedurii de atribuire.",
+      "weight": 1
+    },
+    {
+      "text": "Proiectul nu stabilește canalul de transmitere (SEAP, e-mail), formatul fișierelor mari și nici raportul cu arhiva pe hârtie, iar lipsa unui termen pentru normele de aplicare poate genera dispute tehnice.",
+      "article": "art. I pct. 1 și 2 (art. 217 alin. (1¹) și (6¹))",
+      "quote": "Autoritatea contractantă întocmește și păstrează dosarul achiziției publice în format electronic.",
+      "lawQuote": "Conținutul dosarului achiziției publice se stabilește prin normele metodologice de aplicare a prezentei legi.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Să se ceară explicit o decizie scrisă și motivată pentru confidențialitate și să se introducă un scurt termen de grație (de exemplu 30–60 de zile) pentru actualizarea normelor tehnice și digitalizarea procedurilor în curs.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

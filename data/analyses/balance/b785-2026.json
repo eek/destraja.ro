@@ -1,0 +1,77 @@
+{
+  "slug": "b785-2026",
+  "billId": "B785/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-24T08:59:15.166Z",
+  "basis": {
+    "text": "SF-B594FBF8",
+    "baseline": "no-acts",
+    "analysis": 1.3,
+    "prompt": 2
+  },
+  "riskScore": 1.3,
+  "input": {
+    "textChars": 1692,
+    "memoChars": 12614,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege simbolică fără obligații sau riscuri majore, dar cu o necorelare de conținut și greșeli vizibile de redactare.",
+  "good": [
+    {
+      "text": "Participarea și promovarea sunt opționale: instituțiile, școlile, radioul și televiziunea publică pot marca ziua dacă doresc, iar cetățenii și firmele nu primesc obligații, taxe sau sancțiuni.",
+      "article": "art. 1 alin. (2), art. 2",
+      "quote": "Sărbătorirea anuală a Zilei Eroilor și Personalităților Sălăjene poate fi marcată de autoritățile publice, autoritățile administrației publice centrale și locale",
+      "weight": 2
+    },
+    {
+      "text": "Nu creează fonduri speciale și nu impune cheltuieli obligatorii; instituțiile publice pot oferi sprijin material sau logistic doar din bugetele deja aprobate.",
+      "article": "art. 2 alin. (1)",
+      "quote": "pot sprijini material sau logistic organizarea și desfășurarea evenimentelor prevăzute la art. 1 alin. (2), în limita alocărilor bugetare aprobate.",
+      "weight": 2
+    },
+    {
+      "text": "Oferă un cadru simbolic anual pentru comemorarea victimelor masacrelor din 1940 de la Ip și Treznea și pentru activități educative și culturale despre istoria Sălajului.",
+      "article": "art. 1 alin. (1)–(2)",
+      "quote": "prin organizarea unor acțiuni și evenimente cu caracter comemorativ, cultural, educativ și științific",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Deși titlul include personalitățile sălăjene, iar expunerea invocă dialogul interetnic și figuri maghiare, textul limitează scopul evenimentelor doar la eroii și martirii români și la victimele din 1940.",
+      "article": "art. 1 alin. (2)",
+      "quote": "dedicate dedicată cinsitirii eroilor și martirilor români legați de istoria Sălajului, precum și memoriei victimelor evenimentelor tragice",
+      "weight": 2
+    },
+    {
+      "text": "Permite instituțiilor publice să acorde sprijin material din bani publici pentru evenimente fără criterii de alocare și fără o estimare a costurilor posibile.",
+      "article": "art. 2 alin. (1)",
+      "quote": "Autoritățile publice centrale și locale, serviciile publice deconcentrate, instituțiile de cultură, structurile militare, unitățile de învățământ, precum și organizațiile non-guvernamentale pot sprijini material sau logistic",
+      "weight": 1
+    },
+    {
+      "text": "Textul are greșeli de redactare: «dedicate dedicată cinsitirii», «sărbătorirea» asociată cu masacre, enumerarea redundantă a autorităților și plasarea ONG-urilor sub «limita alocărilor bugetare aprobate».",
+      "article": "art. 1 alin. (2), art. 2 alin. (1)",
+      "quote": "precum și organizațiile non-guvernamentale pot sprijini material sau logistic organizarea și desfășurarea evenimentelor prevăzute la art. 1 alin. (2), în limita alocărilor bugetare aprobate.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corectarea art. 1 alin. (2) pentru a include explicit personalitățile sălăjene ale tuturor comunităților și eliminarea greșelilor de redactare din art. 1 alin. (2) și art. 2 alin. (1).",
+    "removes": [
+      0,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

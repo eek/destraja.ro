@@ -1,0 +1,93 @@
+{
+  "slug": "b724-2026",
+  "billId": "B724/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-24T08:56:04.392Z",
+  "basis": {
+    "text": "SF-FB31A07E",
+    "baseline": "94fb6786f8fcbfee",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 3415,
+    "memoChars": 12540,
+    "baseline": {
+      "file": "data/baseline/b724-2026.json",
+      "key": "94fb6786f8fcbfee",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă și echilibrată pentru accesul la numerar, cu câteva scăpări remediabile privind amenzile micilor comercianți și lipsa sancțiunilor pentru bănci.",
+  "good": [
+    {
+      "text": "Clienții care retrag bani la magazin află dinainte lipsa numerarului și comisionul exact în lei; avansul parțial cere acordul lor și pot renunța fără cost, față de legea actuală unde primesc automat suma disponibilă.",
+      "article": "art. I pct. 1 și 2 (art. 1 alin. (5²) și (7))",
+      "quote": "Avansul parțial se acordă numai cu acordul titularului cardului. Acesta poate renunța la avans fără cost pentru operațiunea de avans.",
+      "lawQuote": "În cazul în care suma existentă în casă, la dispoziția comercianților acceptanți de carduri, prevăzuți la alin. (5), nu acoperă suma solicitată de clientul utilizator de card, acesta va primi suma disponibilă.",
+      "weight": 2
+    },
+    {
+      "text": "Comercianții cu terminal de plată pot cere în scris activarea serviciului, iar băncile trebuie să răspundă în 15 zile lucrătoare cu condițiile, costurile și termenul ori cu motivele concrete ale refuzului.",
+      "article": "art. I pct. 1 (art. 1 alin. (5¹))",
+      "quote": "instituția acceptantă înregistrează cererea și comunică solicitantului, în cel mult 15 zile lucrătoare de la primire, condițiile tehnice și contractuale, costurile și termenul propus pentru activarea serviciului de avans în numerar la terminalul indicat",
+      "weight": 2
+    },
+    {
+      "text": "Magazinele care oferă serviciul trebuie să afișeze clar condiția cumpărăturii, plafonul legal, comisionul sau gratuitatea și posibilele tarife ale băncii emitente, înlocuind regula vagă actuală privind costurile.",
+      "article": "art. I pct. 1 (art. 1 alin. (5²))",
+      "quote": "Entitatea care oferă serviciul afișează vizibil, alături de semnul prevăzut la alin. (5), condiția efectuării unei achiziții, plafonul legal și comisionul perceput de aceasta sau gratuitatea.",
+      "lawQuote": "Acestea afișează la loc vizibil semnul privind acordarea acestui serviciu, precum și informații privind costurile serviciului.",
+      "weight": 2
+    },
+    {
+      "text": "Primăriile din localitățile fără bancomat pot pune în legătură magazinele cu băncile, fără exclusivitate, iar Ministerul Finanțelor publică modele facultative și o evaluare la 18 luni, fără date personale sau stocuri de numerar.",
+      "article": "art. II alin. (1)–(3)",
+      "quote": "Autoritățile locale pot facilita, la cerere și fără exclusivitate, contactul cu instituțiile acceptante, cu prioritate în localitățile fără bancomat ori ghișeu de retragere confirmat.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Micii comercianți voluntari riscă amenda existentă de 5.000–15.000 lei pentru lista extinsă de mențiuni pe afiș, inclusiv în primele 90 de zile, înainte să apară modelul Ministerului Finanțelor, ceea ce poate descuraja serviciul.",
+      "article": "art. I pct. 3, art. II alin. (1) și art. III",
+      "quote": "neafișarea semnului sau a informațiilor prevăzute la art. 1 alin. (5) și (5²) de către entitățile care oferă serviciul de avans în numerar;",
+      "lawQuote": "contravențiile prevăzute la lit. a), b) și g) se sancționează cu amendă de la 5.000 lei la 15.000 lei;",
+      "weight": 2
+    },
+    {
+      "text": "Băncile care depășesc termenul de 15 zile lucrătoare nu riscă nicio amendă (sancțiunile actuale privesc doar refuzul sau lipsa infrastructurii), iar evaluarea Ministerului Finanțelor la 18 luni se bazează și pe date voluntare.",
+      "article": "art. I pct. 1 (art. 1 alin. (5¹)) și art. II alin. (2)",
+      "quote": "În termen de 18 luni de la intrarea în vigoare a prezentei legi, Ministerul Finanțelor publică o evaluare a utilizării serviciului și a duratei de răspuns, pe baza informațiilor deținute legal sau comunicate voluntar",
+      "lawQuote": "refuzul instituțiilor prevăzute la art. 1 alin. (4) de a implementa sistemul de acordare de avansuri în numerar pentru utilizatorii cardurilor de debit și cardurilor de credit;",
+      "weight": 2
+    },
+    {
+      "text": "Redactarea contravenției permite interpretări la control: pedepsește „neafișarea” datelor de la alin. (5²), deși alineatul cuprinde și comunicarea verbală dinaintea plății (suma și comisionul în lei) și dublări cu alin. (5).",
+      "article": "art. I pct. 1 (art. 1 alin. (5²)) și pct. 3 (art. 3 alin. (1) lit. g))",
+      "quote": "Înainte de confirmare comunică suma care poate fi acordată și comisionul propriu, exprimat în lei. Se indică distinct posibilitatea aplicării unor tarife de către emitentul cardului, potrivit contractului cu titularul.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Publicarea modelului de afiș înainte de intrarea în vigoare, clarificarea exactă a obligațiilor sancționate cu amendă pentru comercianți și introducerea unei sancțiuni ori raportări obligatorii pentru băncile care întârzie răspunsul.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

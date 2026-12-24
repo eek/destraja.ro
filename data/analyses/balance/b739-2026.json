@@ -1,0 +1,87 @@
+{
+  "slug": "b739-2026",
+  "billId": "B739/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-24T08:58:37.329Z",
+  "basis": {
+    "text": "SF-F9368446",
+    "baseline": "6aaafde1346acada",
+    "analysis": 2,
+    "prompt": 2
+  },
+  "riskScore": 2,
+  "input": {
+    "textChars": 1952,
+    "memoChars": 20242,
+    "baseline": {
+      "file": "data/baseline/b739-2026.json",
+      "key": "6aaafde1346acada",
+      "articlesShown": 4,
+      "truncated": false
+    }
+  },
+  "summary": "O lege în general benefică pentru sectorul cultural, dar care lasă primăriile fără o parte din venituri, menține birocrația doar pentru sport și are o scăpare de redactare ușor de corectat.",
+  "good": [
+    {
+      "text": "Organizatorii de concerte, teatru, film, festivaluri și alte activități distractive nu mai plătesc impozitul local pe spectacole (până la 2%, respectiv 5%) și scapă de înregistrarea biletelor la fiecare primărie în turnee.",
+      "article": "Art. I pct. 2 și 3 (art. 480, art. 481 alin. (2))",
+      "quote": "Orice persoană care organizează în România o competiție sportivă internă sau internațională are obligația de a plăti impozitul prevăzut în prezentul capitol, denumit în continuare impozitul pe spectacole.",
+      "lawQuote": "Orice persoană care organizează o manifestare artistică, o competiție sportivă sau altă activitate distractivă în România are obligația de a plăti impozitul prevăzut în prezentul capitol, denumit în continuare impozitul pe spectacole.",
+      "weight": 3
+    },
+    {
+      "text": "Organizațiile nonprofit, sindicatele și patronatele își păstrează scutirea de impozit pe profit pentru biletele și abonamentele la evenimente culturale, sportive sau distractive, evitând taxarea lor accidentală.",
+      "article": "Art. I pct. 1 (art. 15 alin. (2) lit. h))",
+      "quote": "veniturile obținute din vânzarea biletelor de intrare și a abonamentelor la manifestări artistice, competiții sportive sau alte activități distractive;",
+      "lawQuote": "h) veniturile pentru care se datorează impozit pe spectacole;",
+      "weight": 2
+    },
+    {
+      "text": "Legea nu se aplică brusc, ci din 1 ianuarie al anului următor după 6 luni de la publicare, respectând predictibilitatea fiscală și lăsând primăriilor și organizatorilor timp să își pregătească bugetele.",
+      "article": "Art. II",
+      "quote": "Prezenta lege intră în vigoare la data de 1 ianuarie a anului următor celui în care se împlinește termenul de 6 luni de la data publicării în Monitorul Oficial al României, Partea I.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Primăriile, mai ales din marile orașe cu festivaluri și concerte, pierd banii din impozitul pe spectacole pentru cultură și divertisment fără compensare, fără un calcul pe localități și fără garanția ieftinirii biletelor.",
+      "article": "Art. I pct. 2 și 4 (art. 480, art. 494 alin. (8))",
+      "quote": "Impozitul pe spectacole, precum și amenzile aferente constituie venituri la bugetul local al unității administrativ-teritoriale unde are loc competiția sportivă.",
+      "lawQuote": "Impozitul pe spectacole, precum și amenzile aferente constituie venituri la bugetul local al unității administrativ-teritoriale unde are loc manifestarea artistică, competiția sportivă sau altă activitate distractivă.",
+      "weight": 2
+    },
+    {
+      "text": "Organizatorii de competiții sportive rămân singurii care plătesc impozitul de până la 2% pe încasări brute și fac birocrația veche la primărie, deși proiectul scoate de sub taxă chiar și activitățile pur distractive.",
+      "article": "Art. I pct. 2 și 3 (art. 480, art. 481 alin. (2))",
+      "quote": "Consiliile locale hotărăsc cota de impozit de până la 2% pentru orice competiție sportivă internă sau internațională.",
+      "lawQuote": "a înregistra biletele de intrare și/sau abonamentele la compartimentul de specialitate al autorității administrației publice locale care își exercită autoritatea asupra locului unde are loc spectacolul;",
+      "weight": 2
+    },
+    {
+      "text": "Art. 480 alin. (1) omite să definească competiția sportivă drept «spectacol», lăsând contestabile obligațiile și amenzile legate de «spectacol», iar art. 481 alin. (4) păstrează avizul Ministerului Culturii.",
+      "article": "Art. I pct. 2 (art. 480 alin. (1))",
+      "quote": "Orice persoană care organizează în România o competiție sportivă internă sau internațională are obligația de a plăti impozitul prevăzut în prezentul capitol, denumit în continuare impozitul pe spectacole.",
+      "lawQuote": "a anunța tarifele pentru spectacol în locul unde este programat să aibă loc spectacolul, precum și în orice alt loc în care se vând bilete de intrare și/sau abonamente;",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corelarea expresă a terminologiei din art. 480 alin. (1) și a articolelor 481–483 și 493 pentru competițiile sportive, împreună cu simplificarea procedurilor birocratice pentru biletele electronice la sport sau justificarea clară a diferențierii față de activitățile pur distractive.",
+    "removes": [
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 5,
+    "lawVerified": 5
+  }
+}

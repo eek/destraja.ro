@@ -1,0 +1,77 @@
+{
+  "slug": "b723-2026",
+  "billId": "B723/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-24T08:56:37.830Z",
+  "basis": {
+    "text": "SF-6E6D58AE",
+    "baseline": "no-acts",
+    "analysis": 1,
+    "prompt": 2
+  },
+  "riskScore": 1,
+  "input": {
+    "textChars": 1498,
+    "memoChars": 10293,
+    "baseline": "no-acts"
+  },
+  "summary": "O lege pur simbolică, fără obligații sau costuri impuse cetățenilor și instituțiilor, cu mici neajunsuri de redactare și o suprapunere calendaristică cu Ziua Constituției.",
+  "good": [
+    {
+      "text": "Nu impune obligații cetățenilor, firmelor, școlilor, cultelor sau ONG-urilor: organizarea activităților este opțională și se face cu respectarea drepturilor fundamentale.",
+      "article": "art. 3",
+      "quote": "pot organiza, potrivit legii, activități comemorative, educative, culturale și științifice dedicate victimelor, cunoașterii istoriei și prevenirii violenței teroriste, cu respectarea drepturilor și libertăților fundamentale.",
+      "weight": 2
+    },
+    {
+      "text": "Nu creează cheltuieli obligatorii și nici zile libere noi: instituțiile pot cheltui doar din bugetele deja aprobate, iar regimul zilelor libere din Codul muncii rămâne neschimbat.",
+      "article": "art. 4 și art. 5 alin. (2)",
+      "quote": "Cheltuielile ocazionate de activitățile organizate de autoritățile și instituțiile publice se suportă în limita fondurilor aprobate anual în bugetele proprii, potrivit legii.",
+      "weight": 2
+    },
+    {
+      "text": "Oferă un cadru oficial de comemorare a victimelor atentatului din Senat din 1920 și ale terorismului, păstrând expres statutul Zilei Constituției României.",
+      "article": "art. 2 și art. 5 alin. (1)",
+      "quote": "Marcarea zilei prevăzute la art. 1 nu aduce atingere dispozițiilor Legii nr. 120/1995 privind proclamarea „Zilei Constituției României”.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Suprapunerea cu Ziua Constituției României de pe 8 decembrie poate dilua vizibilitatea ambelor teme în școli și instituții, chiar dacă legea îi protejează formal statutul.",
+      "article": "art. 1 și art. 5 alin. (1)",
+      "quote": "Se instituie ziua de 8 decembrie ca Ziua națională de combatere a terorismului.",
+      "weight": 1
+    },
+    {
+      "text": "Nu trimite la definiția terorismului din Legea nr. 535/2004, ceea ce lasă loc disputelor despre ce fapte istorice sau recente intră în comemorare.",
+      "article": "art. 2",
+      "quote": "tuturor victimelor actelor de terorism săvârșite pe territoriul României și cetățenilor români victime ale terorismului în străinătate.",
+      "weight": 1
+    },
+    {
+      "text": "Denumirea de „combatere” nu corespunde conținutului pur comemorativ și educativ, iar art. 2 conține o greșeală de ortografie („territoriul”).",
+      "article": "art. 1 și art. 2",
+      "quote": "Ziua prevăzută la art. 1 este dedicată memoriei victimelor atentatului din Senatul României din 8 decembrie 1920, tuturor victimelor actelor de terorism săvârșite pe territoriul României",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Alinierea titlului la scopul comemorativ, trimiterea la definiția terorismului din Legea nr. 535/2004 și corectarea greșelii de ortografie din art. 2 ar elimina neclaritățile textului.",
+    "removes": [
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1
+  },
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

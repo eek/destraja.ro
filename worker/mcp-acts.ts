@@ -185,7 +185,7 @@ export const ACT_TOOLS: Tool[] = [
       type: 'object',
       properties: {
         id: { type: 'string', minLength: 1, maxLength: 300, description: ID_DESCRIPTION },
-        unit: { type: 'string', maxLength: 300, description: 'Articles or other units: "art. 5^1", "articolul 12 alin. (2)", "art-12/alin-2/lit-b", "anexa-1", "preambul". Up to 10, separated by commas.' },
+        unit: { type: 'string', maxLength: 300, description: 'Articles or other units: "art. 5^1", "articolul 12 alin. (2)", "art-12/alin-2/lit-b", "anexa-1", "preambul". For a court decision: "dispozitiv" (only what the court ruled), "preambul" (the reasoning), "opinie-1", "opinie separată" (judges\' opinions). Up to 10, separated by commas.' },
         version: { type: 'string', maxLength: 40, default: 'current', description: 'current (default), published (as first published), republished-N, YYYY-MM-DD (the version applicable that day) or form-<id>.' },
         toc: { type: 'boolean', default: false, description: 'true: only the table of contents: headings with their articles and, when it fits in max_chars, every article id.' },
         cursor: { type: 'string', maxLength: 100, description: 'next_cursor from the previous page.' },
@@ -437,7 +437,12 @@ export function unitId(input: string): string | null {
   // Articolele scrise cu cifre romane („art. XXI”, art-xxi din get_bill) au id-ul cu cifre arabe.
   const roman = /^(art-|art(?:icolul|icol|\.)?\s*)([ivxlc]+)(?=$|[\s,/^])/.exec(t);
   if (roman) return unitId(`${roman[1]}${fromRoman(roman[2])}${t.slice(roman[0].length)}`);
-  if (/^(?:art-[a-z0-9^]+|anexa(?:-[a-z0-9^]+)?|preambul|formula|nota-\d+|partea-\d+|par-\d+|(?:(?:titlul|capitolul|sectiunea|partea)-[a-z0-9^]+\/)*pct-[a-z0-9^]+)(?:\/[a-z0-9ăâîșț^-]+)*$/.test(t)) return t;
+  // Deciziile Curții: ce a hotărât („dispozitiv”), motivarea și opiniile judecătorilor, cu id-ul sau pe nume.
+  if (/^(?:dispozitiv(?:ul)?|ce a hotarat(?: curtea)?|hotararea curtii|ruling|holding)$/.test(t)) return 'dispozitiv';
+  if (/^(?:motivarea?|considerente(?:le)?)$/.test(t)) return 'preambul';
+  const opinion = /^opini[ea](?:[- ](separata|concurenta))?(?:[- ](?:nr\.? ?)?(\d+))?$/.exec(t);
+  if (opinion) return opinion[1] ? `opinie-${opinion[1]}${opinion[2] ? `-${opinion[2]}` : ''}` : `opinie-${opinion[2] ?? 1}`;
+  if (/^(?:art-[a-z0-9^]+|anexa(?:-[a-z0-9^]+)?|preambul|formula|dispozitiv|nota-\d+|partea-\d+|par-\d+|(?:(?:titlul|capitolul|sectiunea|partea)-[a-z0-9^]+\/)*pct-[a-z0-9^]+)(?:\/[a-z0-9ăâîșț^-]+)*$/.test(t)) return t;
   if (/^preambul/.test(t)) return 'preambul';
   const num = '(\\d+(?:\\^\\d+)?|unic)';
   const parts: string[] = [];
@@ -724,6 +729,10 @@ function missingHint(t: TextBody) {
   if (elsewhere.length) return `Actul nu are aceste articole ale lui. Un articol cu același număr, din alt text (de obicei legea pe care o modifică), e scris în interiorul altei unități: ${elsewhere.join('; ')}. Nu îl cita ca articol al acestui act.`;
   if (t.oversized_units?.length)
     return `Nu găsim unitatea separat, dar nu înseamnă că nu există: în copia noastră unele articole sunt lipite în ${t.oversized_units.slice(0, 3).map((u) => `${u.label} (${u.id})`).join(', ')}. Verifică pe Portalul Legislativ (links.portal).`;
+  if (/^decizie/.test(t.act.kind) && t.missing?.some((id) => /^(?:dispozitiv|opinie-)/.test(id)))
+    return t.missing.includes('dispozitiv')
+      ? 'În copia noastră, textul acestei decizii nu e împărțit pe părți: ce a hotărât Curtea e spre sfârșitul textului, după „DECIDE”. Cere textul fără unit.'
+      : 'Decizia nu are o asemenea opinie sau copia noastră nu o desparte de restul textului. Vezi părțile ei cu toc=true.';
   return 'Unitatea nu există în această formă (numerotarea se poate schimba la republicare). Vezi cuprinsul cu toc=true.';
 }
 

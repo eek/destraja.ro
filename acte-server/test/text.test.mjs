@@ -29,7 +29,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -140,6 +140,19 @@ function world(ctx) {
   text(ID.faraAnexa, 0, [art(1, 'Se aprobă regulamentul.'), rules]);
   form(ID.faraAnexa, '2010-05-05', [art(1, 'Se aprobă regulamentul din 2010.'), rules]);
   form(ID.faraAnexa, '2014-09-01', [art(1, 'Se aprobă regulamentul din 2014.')]);
+
+  // O decizie împărțită pe părți (motivarea, ce a hotărât Curtea, semnăturile, opiniile) și una dintr-o copie de dinainte.
+  const ccr = { kind: 'decizie-ccr', kind_label: 'Decizia', issuer_key: 'ccr', issuers: '["CURTEA CONSTITUŢIONALĂ"]' };
+  const part = (id, label, ...texts) => ({ k: 'u', u: { id, kind: id.replace(/-\d+$/, ''), label, blocks: p(...texts) } });
+  act(ID.decizie, 943, 2024, 'referitoare la excepția de neconstituționalitate (act de test)', '2024-07-01', { ...ccr, slug: 'decizie-ccr-943-2024' });
+  text(ID.decizie, 0, [
+    part('preambul', 'Preambul', 'Curtea constată că art. 5 din Legea nr. 1/2000 are următorul cuprins:', '„Art. 5. - Termenul e de 3 zile.”'),
+    part('dispozitiv', 'Ce a hotărât Curtea', 'Pentru considerentele arătate,', 'CURTEA CONSTITUȚIONALĂ', 'DECIDE:', 'Admite excepția de neconstituționalitate a art. 5 din Legea nr. 1/2000.'),
+    part('formula', 'Formula finală', 'PREȘEDINTELE CURȚII CONSTITUȚIONALE'),
+    part('opinie-1', 'Opinie concurentă', 'Soluția trebuia motivată altfel.'), part('opinie-2', 'Opinie separată', 'Excepția trebuia respinsă.'),
+  ]);
+  act(ID.decizieVeche, 944, 2023, 'referitoare la excepția de neconstituționalitate (act de test)', '2023-07-01', { ...ccr, slug: 'decizie-ccr-944-2023' });
+  text(ID.decizieVeche, 0, [part('preambul', 'Preambul', 'Curtea constată următoarele.', 'DECIDE:', 'Respinge excepția de neconstituționalitate a art. 2.')]);
 
   // Un act cu două anexe numerotate (un regulament, un tabel) care citează și un articol din legea pe care o modifică.
   const annexN = (n, ...texts) => ({ k: 'u', u: { id: `anexa-${n}`, kind: 'anexa', label: `Anexa nr. ${n}`, blocks: p(...texts) } });
@@ -270,6 +283,32 @@ test('forma mai nouă, care nu e întreagă: ce spun forma cerută după dată, 
   assert.ok(mcp.warnings.some((w) => /mai nouă, din 2015-12-22, dar copia noastră nu are textul ei întreg/.test(w)));
   const latest = (await tool('get_act', { id: 'lege-899-2003' })).latest_consolidated_version;
   assert.ok(latest === null || latest.text_complete === false);
+});
+
+test('decizie a Curții: hotărârea întâi, cu legătura ei, părțile pe nume în cuprins; pe datele de dinainte nimic nu se schimbă', async () => {
+  const h = page(ID.decizie);
+  assert.match(h, /Ce a hotărât Curtea: admite excepția de neconstituționalitate[^<]*\. <a class="[^"]*" href="\/acte\/decizie-ccr-943-2024#dispozitiv">Citește hotărârea<\/a>\./);
+  const toc = /<details class="mt-4 rounded-xl[^]*?<\/details>/.exec(h)[0];
+  assert.deepEqual([...toc.matchAll(/href="#([^"]+)">([^<]+)</g)].map((m) => m.slice(1)), [['preambul', 'Motivarea'], ['dispozitiv', 'Ce a hotărât Curtea'], ['formula', 'Semnăturile'], ['opinie-1', 'Opinie concurentă'], ['opinie-2', 'Opinie separată']]);
+  assert.match(plain(toc), /^\s*Cuprins\s*Motivarea/);
+  assert.match(h, /<section id="preambul"[^>]*>\s*<h3[^>]*><a[^>]*>Motivarea</);
+
+  const old = page(ID.decizieVeche);
+  assert.match(plain(old), /Ce a hotărât Curtea: respinge excepția de neconstituționalitate[^.]*\.(?! ?Citește)/);
+  assert.ok(!/#dispozitiv/.test(old) && !/<details class="mt-4 rounded-xl/.test(old));
+
+  for (const [q, id] of [['dispozitiv', 'dispozitiv'], ['Dispozitivul', 'dispozitiv'], ['ce a hotărât Curtea', 'dispozitiv'], ['motivarea', 'preambul'], ['opinie-2', 'opinie-2'], ['opinia 2', 'opinie-2'], ['Opinie separată', 'opinie-separata'], ['15', 'art-15']]) assert.equal(askedUnit(q), id, q);
+  const cur = g.currentText(g.byId(ID.decizie), TODAY);
+  assert.equal(R.findInCurrent(g, g.byId(ID.decizie), cur, 'opinie separată').href, '/acte/decizie-ccr-943-2024#opinie-2');
+  assert.ok(!R.findInCurrent(g, g.byId(ID.decizie), cur, 'art-5').href && R.isRuling(g, g.byId(ID.decizie), cur.doc), 'articolul altei legi: serverul duce la decizie');
+
+  const only = textJson(g, g.byId(ID.decizie), { unitati: 'dispozitiv' }, TODAY);
+  assert.deepEqual(only.units.map((u) => [u.id, u.label]), [['dispozitiv', 'Ce a hotărât Curtea']]);
+  assert.ok(!/Curtea constată/.test(only.units[0].text));
+  const mcp = await tool('get_act_text', { id: 'decizie-ccr-943-2024', unit: 'dispozitivul, opinie separată' });
+  assert.deepEqual(mcp.units.map((u) => u.id), ['dispozitiv', 'opinie-2']);
+  const none = await tool('get_act_text', { id: 'decizie-ccr-944-2023', unit: 'dispozitiv' });
+  assert.deepEqual([none.missing, /nu e împărțit pe părți/.test(none.missing_hint)], [['dispozitiv'], true]);
 });
 
 test('un act din care au rămas unul-două articole spune care', () => {

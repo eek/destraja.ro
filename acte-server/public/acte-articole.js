@@ -24,7 +24,7 @@
       var at = document.getElementById(up);
       if (at) return at.scrollIntoView();
     }
-    if (find && /^(?:art|anexa|titlul|capitolul|partea|cartea|sectiunea|pct)(?:[-/]|$)/.test(id)) location.replace(find + '?articol=' + encodeURIComponent(id));
+    if (find && /^(?:art|anexa|titlul|capitolul|partea|cartea|sectiunea|pct|dispozitiv|opinie)(?:[-/]|$)/.test(id)) location.replace(find + '?articol=' + encodeURIComponent(id));
   }
   toHash();
   window.addEventListener('hashchange', toHash);

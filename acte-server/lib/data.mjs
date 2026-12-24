@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { maskCnp, parseMasked } from './cnp.mjs';
 import { norm } from './norm.mjs';
-import { tidyUnit } from './textul.mjs';
+import { courtLabels, tidyUnit } from './textul.mjs';
 
 export const SCHEMA_SUPPORTED = { min: 1, max: 1 };
 const MAX_DOC = 48 * 1024 * 1024;
@@ -580,13 +580,14 @@ export class Generation {
   /** Documentul fără unitățile referite (doar id, hash și dimensiunea din blob_index): pentru cuprins și pagini. */
   docShallow(hash) {
     const d = this.blob(hash);
-    d.items = (d.items || []).map((it) => (it.k === 'u' && !it.u && it.h ? { ...it, n: this.q.blobShard.get(it.h)?.n ?? 0 } : it));
+    d.items = courtLabels(d.items || []).map((it) => (it.k === 'u' && !it.u && it.h ? { ...it, n: this.q.blobShard.get(it.h)?.n ?? 0 } : it));
     return d;
   }
 
   /** Unitatea unui element, curățată de urmele paginii portalului (textul.mjs), fie că e în document, fie în blob-ul ei. */
   unit(it) {
-    return tidyUnit(it.u ?? this.blob(it.h));
+    const u = tidyUnit(it.u ?? this.blob(it.h));
+    return it.as && u ? { ...u, label: it.as } : u;
   }
 
   /** Încarcă unitățile dintr-o listă de elemente. */
@@ -597,7 +598,7 @@ export class Generation {
   /** Documentul cu toate unitățile, rezolvate (referințele h înlocuite cu unitatea). */
   doc(hash) {
     const d = this.blob(hash);
-    d.items = this.resolveItems(d.items || []);
+    d.items = this.resolveItems(courtLabels(d.items || []));
     return d;
   }
 }

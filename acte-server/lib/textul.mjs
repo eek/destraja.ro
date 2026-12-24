@@ -187,10 +187,20 @@ export function labelFromId(id) {
   if ((m = /^anexa-([^/]+)$/.exec(id))) return `Anexa nr. ${m[1]}`;
   if (id === 'preambul') return 'Preambul';
   if (id === 'formula') return 'Formula de încheiere';
+  if (id === 'dispozitiv') return 'Ce a hotărât Curtea';
+  if ((m = /^opinie-(\d+)$/.exec(id))) return `Opinia nr. ${m[1]}`;
   return id;
 }
+// Deciziile instanțelor: motivarea stă în `preambul`, ce a hotărât Curtea în `dispozitiv`, semnăturile în `formula`, iar
+// opiniile judecătorilor în `opinie-1`, `opinie-2` … („Opinie separată”, „Opinie concurentă”). Datele de dinainte nu au
+// `dispozitiv`: acolo nimic nu se schimbă.
+const COURT_LABELS = { preambul: 'Motivarea', formula: 'Semnăturile' };
+export const hasRuling = (items) => items.some((it) => it.k === 'u' && (it.u?.id ?? it.id) === 'dispozitiv');
+/** Într-o decizie, „Preambul” și „Formula finală” au nume pe înțeles (`as`, luat și de unitatea încărcată). */
+export const courtLabels = (items) => (hasRuling(items) ? items.map((it) => (it.k === 'u' && COURT_LABELS[it.u?.id ?? it.id] ? { ...it, as: COURT_LABELS[it.u?.id ?? it.id] } : it)) : items);
+
 /** Eticheta unei unități din cuprins: a unității încărcate, a elementului (v1.8, „Articolul I”), altfel din id. */
-export const itemLabel = (it) => it.u?.label || it.label || labelFromId(idOf(it));
+export const itemLabel = (it) => it.as || it.u?.label || it.label || labelFromId(idOf(it));
 export const isArticle = (it) => it.k === 'u' && (it.u ? it.u.kind === 'articol' : /^art-/.test(it.id || ''));
 
 /** „art. 7–12”, „art. 7”, sau null, pentru articolele dintr-o listă de elemente. */
@@ -250,12 +260,23 @@ export function askedUnit(q) {
     .replace(/\s*(?:\^|indice)\s*/g, '^')
     .replace(/\s+/g, ' ');
   if (!t || t.length > 80) return null;
-  if (/^(?:[a-z]+-.+|anexa(?:\/.+)?|preambul|formula)$/.test(t) && UNIT_ID.test(t)) return t;
+  if (/^(?:[a-z]+-.+|anexa(?:\/.+)?|preambul|formula|dispozitiv(?:\/.+)?)$/.test(t) && UNIT_ID.test(t)) return t;
+  const court = askedCourtUnit(norm(t));
+  if (court) return court;
   let m;
   if ((m = /^anexa (?:nr\.? ?)?(\d+(?:\^\d+)?)$/.exec(t))) return `anexa-${m[1]}`;
   if ((m = /^(?:art(?:icolul|icol)?\.? ?)?(\d+(?:\^\d+[a-z]?)?|unic|[ivxlc]+)(?:,? ?alin(?:eatul)?\.? ?\(?(\d+(?:\^\d+)?)\)?)?$/.exec(t)))
     return `art-${/^[ivxlc]+$/.test(m[1]) ? romanToInt(m[1]) : m[1]}${m[2] ? `/alin-${m[2]}` : ''}`;
   return null;
+}
+
+/** Părțile unei decizii, cerute pe nume: „dispozitivul”, „ce a hotărât Curtea”, „motivarea”, „opinia separată 2”. */
+function askedCourtUnit(t) {
+  if (/^(?:dispozitiv(?:ul)?|(?:ce a )?hotarat(?: curtea)?|hotararea curtii)$/.test(t)) return 'dispozitiv';
+  if (/^(?:motivarea?|considerente(?:le)?)$/.test(t)) return 'preambul';
+  if (/^semnaturi(?:le)?$/.test(t)) return 'formula';
+  const m = /^opini[ea](?: (separata|concurenta))?(?: (\d+))?$/.exec(t);
+  return m && (m[1] ? `opinie-${m[1]}${m[2] ? `-${m[2]}` : ''}` : `opinie-${m[2] ?? 1}`);
 }
 
 /** Numărul din numele unei anexe („Anexa nr. IV” → „4”), sau null. */
@@ -270,6 +291,13 @@ function annexNumber(label) {
  */
 export function currentId(items, id) {
   const [head, ...rest] = (id ?? '').split('/');
+  // „opinie-separata-2”: a doua opinie cu numele acesta; id-ul ei numără toate opiniile.
+  const opinion = /^opinie-(separata|concurenta)(?:-(\d+))?$/.exec(head);
+  if (opinion) {
+    const named = items.filter((it) => /^opinie-/.test(idOf(it) ?? '') && norm(itemLabel(it)).split(' ')[1] === opinion[1]);
+    const it = named[Number(opinion[2] ?? 1) - 1];
+    return it ? [idOf(it), ...rest].join('/') : id;
+  }
   if (!/^anexa(?:-|$)/.test(head)) return id;
   const annexes = items.filter(isAnnex);
   if (annexes.some((it) => idOf(it) === head)) return id;

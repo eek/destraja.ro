@@ -387,6 +387,8 @@ test('HTTP: rute, 301, 404, ETag/304, gzip, cache, limită pe IP', async () => {
     // Textul de azi e la adresa actului; /text rămâne pentru paginile următoare și pentru „Mergi la articolul”.
     assert.deepEqual([(await get(port, '/lege-95-2006/text')).status, (await get(port, '/lege-95-2006/text')).headers.location], [301, '/acte/lege-95-2006']);
     assert.equal((await get(port, '/lege-95-2006/text?articol=2')).headers.location, '/acte/lege-95-2006#art-2');
+    const decision = await get(port, '/decizie-ccr-1224-2008/text?articol=art-999');
+    assert.deepEqual([decision.status, decision.headers.location], [302, '/acte/decizie-ccr-1224-2008'], 'o decizie nu are articole ale ei: adresa veche duce la ea');
     const lawOfCode = JSON.parse((await get(port, '/api/acte/cod-fiscal-2015')).body).act.code_of.act_id;
     assert.equal((await get(port, `/${lawOfCode}/text?articol=2`)).headers.location, '/acte/cod-fiscal-2015/text?articol=2', 'legea care adoptă codul duce la cod');
     const page = await get(port, '/lege-95-2006');

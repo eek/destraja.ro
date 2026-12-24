@@ -3,7 +3,7 @@
 
 import { html, raw, jsonForScript, richText, safeUrl } from './html.mjs';
 import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine, listRo } from './format.mjs';
-import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome } from './textul.mjs';
+import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome, hasRuling } from './textul.mjs';
 import { linker } from './legaturi.mjs';
 import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
 import { commaBelow } from './norm.mjs';
@@ -513,7 +513,8 @@ export function toc(items, href = unitHref) {
   const headings = entries.some((e) => e.level);
   const arts = items.filter(isArticle).length;
   const annexes = items.filter(isAnnex).length;
-  if (!headings && arts < 6 && annexes < 3) return '';
+  const ruling = hasRuling(items);
+  if (!headings && arts < 6 && annexes < 3 && !ruling) return '';
   const link = (e, label) => html`<a class="${C.quiet}" href="${href(e.id)}">${richText(label)}</a>`;
   const compact = !headings && arts > 20;
   const row = (e) => (e.level ? html`${link(e, e.label)}${e.title ? html` · ${richText(e.title)}` : ''}${e.range ? html` <span class="text-muted">(${richText(e.range)})</span>` : ''}` : link(e, compact && e.article ? e.label.replace(/^Articolul\s+/, 'Art. ') : e.label));
@@ -528,7 +529,7 @@ export function toc(items, href = unitHref) {
   }
   const list = (es, cls) => html`<ol class="${cls}">${es.map((e) => html`<li class="${e.level > top + 1 ? 'pl-4' : ''}">${row(e)}</li>`)}</ol>`;
   return html`<details class="mt-4 rounded-xl bg-sunken p-4 text-sm print:hidden">
-<summary class="cursor-pointer font-semibold text-ink">Cuprins (${[arts || !annexes ? countWord(arts, 'articol', 'articole') : '', annexes ? countWord(annexes, 'anexă', 'anexe') : ''].filter(Boolean).join(', ')})${CHEVRON}</summary>
+<summary class="cursor-pointer font-semibold text-ink">Cuprins${ruling && !arts && !annexes ? '' : ` (${[arts || !annexes ? countWord(arts, 'articol', 'articole') : '', annexes ? countWord(annexes, 'anexă', 'anexe') : ''].filter(Boolean).join(', ')})`}${CHEVRON}</summary>
 <ol class="mt-3 leading-6 text-body ${compact ? 'flex flex-wrap gap-x-3 gap-y-2' : 'space-y-2 sm:space-y-1'}">${rows.map((r) =>
     r.annexes
       ? html`<li class="${compact ? 'w-full' : ''}">Anexe:<ol class="mt-1 flex flex-wrap gap-x-1 gap-y-1">${r.annexes.map((e) => html`<li><a class="inline-flex min-w-9 justify-center rounded-md border border-line bg-surface px-2 py-1 text-link hover:bg-sunken" href="${href(e.id)}" title="${e.label}">${richText(e.id.replace(/^anexa-?/, '') || 'anexa')}</a></li>`)}</ol></li>`
@@ -567,6 +568,8 @@ function findUnit(g, hash, where, asked) {
   while (!ids.has(on)) on = on.slice(0, on.lastIndexOf('/'));
   return { href: `${where.page(page)}${unitHref(on)}` };
 }
+/** O decizie a unei instanțe: nu are articole ale ei; o adresă veche spre unul duce la decizie. */
+export const isRuling = (g, act, hash) => /^decizie-(?:ccr|iccj)/.test(act.kind) || hasRuling(g.docShallow(hash).items);
 /** Pentru `?articol=`: în textul de azi, în cel publicat sau într-o formă. */
 export const findInCurrent = (g, act, cur, asked) => findUnit(g, cur.doc, CURRENT(act), asked);
 export const findInText = (g, act, hash, sub, asked) => findUnit(g, hash, AT(act, sub), asked);
@@ -730,7 +733,7 @@ function jointLine(g, act) {
   <ul class="mt-2 space-y-1">${all.map((x) => html`<li>${pair(x)}</li>`)}</ul></details>`;
 }
 
-function actHeader(g, act, { sub = null, st = g.confirmedStats(act.id), today = todayRo(), outcome = null } = {}) {
+function actHeader(g, act, { sub = null, st = g.confirmedStats(act.id), today = todayRo(), outcome = null, ruling = null } = {}) {
   const mo = moLine(act);
   const starts = forceDate(act);
   const contested = g.contested.acts.has(act.slug);
@@ -745,7 +748,7 @@ function actHeader(g, act, { sub = null, st = g.confirmedStats(act.id), today = 
   ${contested
       ? html`<p class="mt-4 text-base leading-7 text-risk-amber-text">Un cititor a semnalat o problemă la acest act; verificăm.</p>`
       : html`<p data-stare class="mt-4 text-base leading-7 text-ink">${statusSentence(g, act, st, today)}</p>${articlesLeftSentence(g, act, today)}`}
-  ${outcome ? html`<p class="mt-1 text-base leading-7 text-ink">Ce a hotărât Curtea: ${outcome}.</p>` : ''}
+  ${outcome || ruling ? html`<p class="mt-1 text-base leading-7 text-ink">Ce a hotărât Curtea: ${outcome ? `${outcome}. ` : ''}${ruling ? html`<a class="${C.link}" href="${ruling}">${outcome ? 'Citește hotărârea' : 'citește hotărârea'}</a>.` : ''}</p>` : ''}
   <dl class="mt-5 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
     ${mo ? html`<div><dt class="sr-only">Publicare</dt><dd class="text-body">${mo}</dd></div>` : html`<div><dd class="text-muted">Nu știm în ce Monitor a apărut.</dd></div>`}
     ${starts && !upcoming(act, g.statusView(act), today) ? html`<div><dt class="sr-only">Intrare în vigoare</dt><dd class="text-body">${starts > today ? 'Intră' : agree(act, 'Intrat', 'Intrată')} în vigoare pe ${dateRo(starts)}${act.in_force_source === 'rule' ? ' (regula celor 3 zile de la publicare)' : ''}</dd></div>` : ''}
@@ -878,11 +881,12 @@ export function actPage(tpl, g, act, { today = todayRo() } = {}) {
   const all = [inc.changes, inc.others, inc.unconfirmed, out.changes, out.unconfirmed];
   const decision = act.kind.startsWith('decizie');
   const outcome = act.kind === 'decizie-ccr' && cur ? courtOutcome(g.doc(cur.doc).items) : null;
+  const ruling = cur && hasRuling(g.docShallow(cur.doc).items) ? findInCurrent(g, act, cur, 'dispozitiv').href : null;
 
   const main = html`<div class="${C.container}">
 ${breadcrumb([['Acte', BASE], [act.cite, null]])}
 <article>
-${actHeader(g, act, { st, today, outcome })}
+${actHeader(g, act, { st, today, outcome, ruling })}
 <nav aria-label="Pe pagină" class="mt-4 flex flex-wrap gap-2 text-sm print:hidden">
   ${jump('#text', 'Textul')}
   ${inc.changes.length ? jump('#modificari', html`Modificări (${inc.changes.length})`) : ''}

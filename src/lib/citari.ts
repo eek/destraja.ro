@@ -11,7 +11,8 @@ import { type CiteFile, type CiteForm, LETTER, idPart, supNorm } from './citari-
 
 const SUPC = String.raw`(?:\s*\^\s*\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)`;
 // Numărul unui articol poate avea și o literă după indice: „art. 295^28a” (Legea nr. 312/2015) nu e articolul 295^28.
-const ART_SUP = String.raw`${SUPC}(?:[a-z](?![\p{L}\d)]))?`;
+// Litera urmată de „)” e a articolului doar când paranteza s-a deschis înaintea lui: „(art. 295^28a)”; altfel e o literă.
+const ART_SUP = String.raw`${SUPC}(?:[a-z](?![\p{L}\d)])|(?<=\([^()]*)[a-z](?=\)))?`;
 const LSEP = String.raw`\s*(?:,|și|şi|sau|ori|respectiv)\s*`;
 const RANGE = String.raw`\s*[-–]\s*`;
 

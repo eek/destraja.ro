@@ -26,6 +26,7 @@ test('trimiterile, cu alineate, litere, liste și intervale', () => {
   // Legea nr. 312/2015 are articolele 295^28, 295^28a și 295^28b; „5^1a)” e o literă lipită de indice.
   assert.deepEqual(refs('art. 295^28a alin. (2), 295^28b și 296'), [['art. 295^28a alin. (2)', 'art-295^28a/alin-2'], ['295^28b', 'art-295^28b'], ['296', 'art-296']]);
   assert.deepEqual(refs('art. 295²⁸a'), [['art. 295²⁸a', 'art-295^28a']]);
+  assert.deepEqual(refs('autorizarea (art. 295^28a) și retragerea (art. 5^1, 295^28b)'), [['art. 295^28a', 'art-295^28a'], ['art. 5^1', 'art-5^1'], ['295^28b', 'art-295^28b']]);
   assert.deepEqual(refs('art. 5^1a) și art. 5^1alin').map((r) => r[1]), ['art-5^1', 'art-5^1']);
 });
 

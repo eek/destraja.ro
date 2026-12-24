@@ -51,6 +51,7 @@ test('un articol fără act e păstrat „bare”, ca să fie legat doar când c
   assert.deepEqual(ms.map((m) => [m.unit, Boolean(m.bare)]), [['art-ii/pct-2', true], ['art-73^2', true]]);
   // Articolele cu literă după indice (Legea nr. 312/2015): nici 295^28, nici 295.
   assert.deepEqual(findMentions('Vezi art. 295^28a alin. (1).').map((m) => m.unit), ['art-295^28a/alin-1']);
+  assert.deepEqual(findMentions('Autorizarea (art. 295^28a) se retrage.').map((m) => m.unit), ['art-295^28a']);
 });
 
 test('proiectele pomenite în text', () => {

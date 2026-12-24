@@ -194,9 +194,13 @@ function findChild(u, id) {
 const ROMAN = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
 const roman = (n) => ROMAN.reduce((out, [v, r]) => { while (n >= v) { out += r; n -= v; } return out; }, '');
 
-/** „art-291/alin-2/lit-a” → „Art. 291 alin. (2) lit. a)”; „titlul-4/pct-12” → „Titlul IV pct. 12”. */
-export function subLabel(id) {
-  const words = id.split('/').map((seg) => {
+/**
+ * „art-291/alin-2/lit-a” → „Art. 291 alin. (2) lit. a)”; „titlul-4/pct-12” → „Titlul IV pct. 12”. `partea-11` e un titlu sau
+ * un capitol care își numerotează articolele din nou: cum se numește spune doar eticheta lui, `label` („Titlul XI”).
+ */
+export function subLabel(id, label = null) {
+  const words = id.split('/').map((seg, i) => {
+    if (i === 0 && label && /^partea-/.test(seg)) return /^\p{L}+\s+(?:a\s+)?(?:[IVXLCDM]+|\d+)(?:-a)?(?:\^\d+)?(?![\p{L}\d])/iu.exec(label)?.[0] ?? label;
     const m = /^([a-z]+)-(.+)$/.exec(seg);
     if (!m) return seg;
     const [, k, v] = m;
@@ -216,7 +220,7 @@ export function subLabel(id) {
 /** Alineatul sau litera `id` tăiate din blocurile unei unități care nu le are ca unități separate (faza 1: text pe
  *  articole), după aceleași ancore ca pagina: „(2) …” începe alineatul 2, „a) …” litera a. Alineatul ține până la
  *  următorul alineat, litera până la următoarea ancoră, articolul unei anexe (`anexa-1/art-3`) până la următorul articol. */
-function sliceBlocks(node, nodeId, id) {
+function sliceBlocks(node, nodeId, id, label) {
   const blocks = node.blocks || [];
   if (/^anexa[^/]*\/art-[^/]+$/.test(id)) {
     const at = innerArticles(nodeId, blocks);
@@ -230,7 +234,7 @@ function sliceBlocks(node, nodeId, id) {
   const isAlin = /\/alin-[^/]+$/.test(id);
   let j = i + 1;
   while (j < blocks.length && !(anchors[j] && (!isAlin || /\/alin-[^/]+$/.test(anchors[j])))) j++;
-  return { id, label: subLabel(id), blocks: blocks.slice(i, j) };
+  return { id, label: subLabel(id, label), blocks: blocks.slice(i, j) };
 }
 
 /**
@@ -252,7 +256,7 @@ function locate(u, id, topId = u.id) {
   const segs = id.split('/');
   for (let n = segs.length; n > nodeId.split('/').length; n--) {
     const cand = segs.slice(0, n).join('/');
-    const part = sliceBlocks(node, nodeId, cand);
+    const part = sliceBlocks(node, nodeId, cand, /^partea-\d+$/.test(topId) ? u.label : null);
     if (part) return n === segs.length ? { u: part, id } : { u: part, id: cand, within: id };
   }
   return { u: node, id: nodeId, within: id };

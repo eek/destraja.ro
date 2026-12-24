@@ -13,7 +13,7 @@ import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { Generation } from '../lib/data.mjs';
 import * as R from '../lib/render.mjs';
-import { actJson, relationsJson, search, textJson } from '../lib/api.mjs';
+import { actJson, relationsJson, search, subLabel, textJson } from '../lib/api.mjs';
 import { annexNotes, saysOwnAnnex } from '../lib/anexe.mjs';
 import { agree } from '../lib/format.mjs';
 import { statusProblems } from '../lib/status.mjs';
@@ -189,7 +189,7 @@ function world(ctx) {
   act(ID.renumerotata, 949, 1999, 'privind unele măsuri pentru accelerarea reformei (act de test)', '1999-05-27');
   text(ID.renumerotata, 0, [
     { k: 'h', id: 'titlul-1', level: 1, label: 'Titlul I', title: 'Privatizarea' }, art(1, 'Privatizarea se face astfel.'), art(2, 'Se înființează o agenție.'),
-    { k: 'u', u: { id: 'partea-6', kind: 'partea', label: 'Titlul VI Regimul juridic al garanțiilor reale mobiliare', blocks: p('Capitolul I Dispoziții generale', 'Art. 1. - Prezentul titlu reglementează garanțiile.', 'Art. 20. - (1) Garanția se înscrie în arhivă.', 'Art. 21. - Avizul de garanție.') } },
+    { k: 'u', u: { id: 'partea-6', kind: 'partea', label: 'Titlul VI Regimul juridic al garanțiilor reale mobiliare', blocks: p('Capitolul I Dispoziții generale', 'Art. 1. - Prezentul titlu reglementează garanțiile.', 'Art. 20. - (1) Garanția se înscrie în arhivă.', '(2) Înscrierea e valabilă cinci ani.', 'Art. 21. - Avizul de garanție.') } },
   ]);
 
   // Un act cu două anexe numerotate (un regulament, un tabel) care citează și un articol din legea pe care o modifică.
@@ -515,6 +515,9 @@ test('un titlu cu articolele numerotate din nou (partea-6): are adresa lui, iar 
   assert.match(plain(String(R.articleMissing(g, a, 'art-40', find('art-40'), '/acte/x'))), /^Textul de aici nu are articolul 40\./);
   const part = await tool('get_act_text', { id: 'lege-949-1999', unit: 'partea-6' });
   assert.deepEqual([part.units[0].label, part.missing], ['Titlul VI Regimul juridic al garanțiilor reale mobiliare', []]);
+  // Numele unității e cel tipărit: Titlul VI, nu „Partea VI”; în OG nr. 86/2003, `partea-2` e Capitolul II.
+  assert.equal((await tool('get_act_text', { id: 'lege-949-1999', unit: 'partea-6/alin-2' })).units[0].label, 'Titlul VI alin. (2)');
+  assert.deepEqual([subLabel('partea-2/alin-1', 'Capitolul II Modificarea unor acte'), subLabel('partea-1/titlul-2/pct-3')], ['Capitolul II alin. (1)', 'Partea I titlul II pct. 3']);
   const old = await tool('get_act_text', { id: 'lege-949-1999', unit: 'art. 20' });
   assert.deepEqual(old.missing, ['art-20']);
   // Un punct dintr-o parte (`partea-1/pct-2`, Codul internațional 1996) nu e o numerotare nouă.

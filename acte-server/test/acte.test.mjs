@@ -784,6 +784,25 @@ test('cuprinsul: fără capitole are articolele (legea de modificare I–XIII), 
   assert.match(String(R.toc(many)), />Art\. 30</);
 });
 
+test('cuprinsul pe telefon: multe anexe pe un rând de numere, capitolele multe strânse sub titlul lor', () => {
+  const annexes = (n) => Array.from({ length: n }, (_, i) => ({ k: 'u', id: `anexa-${i + 1}`, label: `Anexa nr. ${i + 1}` }));
+  const items = [{ k: 'u', id: 'art-1' }, ...annexes(81), { k: 'u', id: 'anexa-12^1', label: 'Anexa nr. 12^1' }];
+  const out = String(R.toc(items));
+  assert.match(out, /Cuprins \(1 articol, 82 de anexe\)/);
+  assert.equal(out.split('Anexe:').length, 2, 'un singur rând');
+  assert.match(out, /href="#anexa-81" title="Anexa nr\. 81">81<\/a>/);
+  assert.match(out, />12<sup>1<\/sup><\/a>/);
+  assert.match(String(R.toc([{ k: 'u', id: 'art-1' }, ...annexes(3)])), />Anexa nr\. 3<\/a>/, 'puține anexe: cu numele lor');
+  assert.equal(String(R.toc([{ k: 'u', id: 'art-1' }, ...annexes(2)])), '');
+
+  // Codul civil: cărți, titluri și capitole; pe pagină se văd întâi cărțile.
+  const book = (b) => [{ k: 'h', level: 1, label: `Cartea ${b}`, title: 'Despre ceva' }, ...['I', 'II', 'III', 'IV'].flatMap((t) => [{ k: 'h', level: 2, label: `Titlul ${t}`, title: '' }, { k: 'h', level: 3, label: 'Capitolul I', title: '' }, { k: 'u', id: `art-${b}${t}` }])];
+  const civil = String(R.toc(withHeadings([{ k: 'u', id: 'preambul' }, ...['I', 'II', 'III', 'IV', 'V'].flatMap(book), ...annexes(1), { k: 'u', id: 'formula' }])));
+  assert.equal(civil.split('<li><details>').length, 6);
+  assert.match(civil, /<\/ol><\/details><\/li><li class=""><a [^>]*href="#anexa-1">/, 'anexa și formula stau după cărți, nu sub ultima');
+  assert.ok(!String(R.toc(withHeadings(book('I')))).includes('<li><details>'), 'un cuprins scurt rămâne întreg');
+});
+
 test('golden `text` (v1.8): tabelele din textul publicat, pe unități și coloane', () => {
   const real = blobReader(g.db, { blobsDir: path.join(fx.dataDir, 'blobs') });
   const doc = g.db.prepare("SELECT t.doc FROM texts t JOIN acts a ON a.id = t.act_id WHERE a.slug = 'lege-3-2026' AND t.era = 0").get().doc;

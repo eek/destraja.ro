@@ -3,7 +3,7 @@
 
 import { html, raw, jsonForScript, richText, safeUrl } from './html.mjs';
 import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine } from './format.mjs';
-import { openText, contents, itemLabel, isArticle, articleRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome } from './textul.mjs';
+import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome } from './textul.mjs';
 import { linker } from './legaturi.mjs';
 import { commaBelow } from './norm.mjs';
 import { isChange } from './data.mjs';
@@ -487,30 +487,49 @@ function idsOn(items) {
   return ids;
 }
 
+const CHEVRON = raw('<svg aria-hidden="true" class="chevron ml-1 inline h-4 w-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+const TOC_ROWS = 40;
+const TOC_ANNEXES = 6;
+
 /**
  * Cuprinsul: cu titluri și capitole, ele, fiecare cu articolele lui („art. 7–12”), și unitățile din afara articolelor
  * (preambul, anexe, formula); fără capitole, toate unitățile, iar peste 20 de articole, pe rând, scurt („Art. 12”).
- * `href(id)`: adresa unei unități, pe pagina ei.
+ * Să încapă pe telefon: peste TOC_ROWS rânduri, capitolele stau strânse sub titlul lor, iar anexele, de la TOC_ANNEXES în
+ * sus, sunt un singur rând de numere. `href(id)`: adresa unei unități, pe pagina ei.
  */
 export function toc(items, href = unitHref) {
   const entries = contents(items);
   const headings = entries.some((e) => e.level);
   const arts = items.filter(isArticle).length;
-  if (!headings && arts < 6) return '';
+  const annexes = items.filter(isAnnex).length;
+  if (!headings && arts < 6 && annexes < 3) return '';
   const link = (e, label) => html`<a class="${C.quiet}" href="${href(e.id)}">${richText(label)}</a>`;
   const compact = !headings && arts > 20;
+  const row = (e) => (e.level ? html`${link(e, e.label)}${e.title ? html` · ${richText(e.title)}` : ''}${e.range ? html` <span class="text-muted">(${richText(e.range)})</span>` : ''}` : link(e, compact && e.article ? e.label.replace(/^Articolul\s+/, 'Art. ') : e.label));
+  // Rândurile: un titlu mare cu capitolele lui, un șir de anexe sau o singură intrare.
+  const top = Math.min(...entries.filter((e) => e.level).map((e) => e.level));
+  const rows = [];
+  for (const e of entries) {
+    const last = rows.at(-1);
+    if (e.annex && annexes >= TOC_ANNEXES) last?.annexes ? last.annexes.push(e) : rows.push({ annexes: [e] });
+    else if (entries.length > TOC_ROWS && (e.level > top || (!e.level && !e.annex && e.id !== 'formula')) && last?.e?.level === top) last.under.push(e);
+    else rows.push({ e, under: [] });
+  }
+  const list = (es, cls) => html`<ol class="${cls}">${es.map((e) => html`<li class="${e.level > top + 1 ? 'pl-4' : ''}">${row(e)}</li>`)}</ol>`;
   return html`<details class="mt-4 rounded-xl bg-sunken p-4 text-sm print:hidden">
-<summary class="cursor-pointer font-semibold text-ink">Cuprins (${countWord(arts, 'articol', 'articole')})</summary>
-${compact
-    ? html`<ol class="mt-3 flex flex-wrap gap-x-3 gap-y-1">${entries.map((e) => html`<li>${link(e, e.article ? e.label.replace(/^Articolul\s+/, 'Art. ') : e.label)}</li>`)}</ol>`
-    : html`<ol class="mt-3 space-y-1">${entries.map((e) =>
-        e.level
-          ? html`<li class="${e.level > 2 ? 'pl-4' : ''} text-body">${link(e, e.label)}${e.title ? html` · ${richText(e.title)}` : ''}${e.range ? html` <span class="text-muted">(${richText(e.range)})</span>` : ''}</li>`
-          : html`<li>${link(e, e.label)}</li>`,
-      )}</ol>`}
+<summary class="cursor-pointer font-semibold text-ink">Cuprins (${[arts || !annexes ? countWord(arts, 'articol', 'articole') : '', annexes ? countWord(annexes, 'anexă', 'anexe') : ''].filter(Boolean).join(', ')})${CHEVRON}</summary>
+<ol class="mt-3 leading-6 text-body ${compact ? 'flex flex-wrap gap-x-3 gap-y-2' : 'space-y-2 sm:space-y-1'}">${rows.map((r) =>
+    r.annexes
+      ? html`<li class="${compact ? 'w-full' : ''}">Anexe:<ol class="mt-1 flex flex-wrap gap-x-1 gap-y-1">${r.annexes.map((e) => html`<li><a class="inline-flex min-w-9 justify-center rounded-md border border-line bg-surface px-2 py-1 text-link hover:bg-sunken" href="${href(e.id)}" title="${e.label}">${richText(e.id.replace(/^anexa-?/, '') || 'anexa')}</a></li>`)}</ol></li>`
+      : r.under.length
+        ? html`<li><details><summary class="cursor-pointer">${row(r.e)}${CHEVRON}</summary>${list(r.under, 'mt-2 space-y-2 border-l border-line-strong pl-4 sm:space-y-1')}</details></li>`
+        : html`<li class="${r.e.level > 2 ? 'pl-4' : ''}">${row(r.e)}</li>`,
+  )}</ol>
 </details>`;
 }
 
+/** Ce e pe o pagină a textului: „art. 1–3, anexele 1–29”. */
+const pageRange = (items) => [articleRange(items), annexRange(items)].filter(Boolean).join(', ');
 const pageBtn = (on, href, label) =>
   on ? html`<span aria-current="page" class="rounded-md bg-brand px-3 py-1 font-semibold text-on-brand">${label}</span>` : html`<a class="rounded-md border border-line px-3 py-1 hover:bg-sunken" href="${href}">${label}</a>`;
 
@@ -563,7 +582,7 @@ function readingView(g, act, { hash, page = 1, where, date }) {
   const link = linker(g, act, { here, roman, date, actHref: (a, id) => `${actPath(a)}${id ? unitHref(id) : ''}` });
   const nav =
     text.pages.length > 1
-      ? html`<nav aria-label="Paginile textului" class="mt-6 flex flex-wrap gap-2 text-sm print:hidden">${text.pages.map((its, i) => pageBtn(i + 1 === page, where.page(i + 1), html`${i + 1}${articleRange(its) ? html`<span class="font-normal"> · ${richText(articleRange(its))}</span>` : ''}`))}</nav>`
+      ? html`<nav aria-label="Paginile textului" class="mt-6 flex flex-wrap gap-2 text-sm print:hidden">${text.pages.map((its, i) => pageBtn(i + 1 === page, where.page(i + 1), html`${i + 1}${pageRange(its) ? html`<span class="font-normal"> · ${richText(pageRange(its))}</span>` : ''}`))}</nav>`
       : '';
   const ask =
     text.articles >= 6
@@ -574,7 +593,7 @@ function readingView(g, act, { hash, page = 1, where, date }) {
 </form>`
       : '';
   return html`${completenessNotes(text.doc)}${ask}${toc(text.items, here)}${nav}
-<div class="mt-6 [&_p]:max-w-[80ch] [&_p_a]:underline [&_p_a]:decoration-dotted [&_p_a]:decoration-faint [&_p_a]:underline-offset-[3px] [&_p_a:hover]:decoration-link">${renderItems(items, link, currentId(text.items, 'anexa'))}</div>${nav}`;
+<div class="mt-6 break-words [&_p]:max-w-[80ch] [&_p_a]:underline [&_p_a]:decoration-dotted [&_p_a]:decoration-faint [&_p_a]:underline-offset-[3px] [&_p_a:hover]:decoration-link">${renderItems(items, link, currentId(text.items, 'anexa'))}</div>${nav}`;
 }
 
 function completenessNotes(doc) {

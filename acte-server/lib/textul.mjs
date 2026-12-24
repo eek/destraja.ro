@@ -146,6 +146,15 @@ export function articleRange(items) {
   return a === b ? `art. ${a}` : `art. ${a}–${b}`;
 }
 
+export const isAnnex = (it) => it.k === 'u' && /^anexa/.test(idOf(it) ?? '');
+
+/** „anexele 5–12”, „anexa 5”, sau null, pentru anexele numerotate dintr-o listă de elemente. */
+export function annexRange(items) {
+  const ns = items.filter(isAnnex).map((it) => /^anexa-([^/]+)$/.exec(idOf(it))?.[1]).filter(Boolean);
+  if (!ns.length) return null;
+  return ns.length === 1 ? `anexa ${ns[0]}` : `anexele ${ns[0]}–${ns.at(-1)}`;
+}
+
 /**
  * Un document deschis pentru pagini: elementele cu id-uri pe titluri, paginile și pagina fiecărui id. Unitățile grele
  * rămân referințe (docShallow); pagina le încarcă doar pe ale ei.
@@ -168,7 +177,7 @@ export function contents(items) {
       let j = i + 1;
       while (j < items.length && !(items[j].k === 'h' && items[j].level <= it.level)) j++;
       out.push({ id: it.id, level: it.level, label: it.label, title: it.title, range: articleRange(items.slice(i + 1, j)) });
-    } else if (it.k === 'u' && (!hasHeadings || !isArticle(it))) out.push({ id: idOf(it), article: isArticle(it), label: itemLabel(it) });
+    } else if (it.k === 'u' && (!hasHeadings || !isArticle(it))) out.push({ id: idOf(it), article: isArticle(it), annex: isAnnex(it), label: itemLabel(it) });
   });
   return out;
 }
@@ -207,7 +216,7 @@ function annexNumber(label) {
 export function currentId(items, id) {
   const [head, ...rest] = (id ?? '').split('/');
   if (!/^anexa(?:-|$)/.test(head)) return id;
-  const annexes = items.filter((it) => it.k === 'u' && /^anexa/.test(idOf(it)));
+  const annexes = items.filter(isAnnex);
   if (annexes.some((it) => idOf(it) === head)) return id;
   let now = null;
   if (head === 'anexa') now = annexes[0];

@@ -74,6 +74,18 @@ export function officialTitle(t: string) {
   return s ? s[0].toLocaleUpperCase('ro-RO') + s.slice(1) : s;
 }
 
+/**
+ * Descrierea paginii unui proiect fără analiză, pentru Google și rețele: întâi despre ce e actul, apoi unde a ajuns.
+ * „Proiectul” ține acordul la orice fel de act; până pe 24 decembrie 2026 scria „Hotărâre a Guvernului pus în
+ * consultare”, fără subiect, la fel pe toate paginile unui minister cu același termen.
+ */
+export function projectDescription(p: { titlu: string; institutie: string; publicat: string; termen: string; publicatCa?: PublishedAct | null }, today: string) {
+  const subject = officialTitle(p.titlu).replace(/[\s.;,]+$/, '');
+  if (p.publicatCa) return `${subject}. Proiectul pus în consultare de ${p.institutie} a apărut ca ${actName(p.publicatCa)}, în ${gazette(p.publicatCa)}.`;
+  const deadline = `${p.termen < today ? 'consultarea s-a încheiat' : 'propunerile se trimit până'} pe ${formatDateRo(p.termen)}`;
+  return `${subject}. Proiectul a fost pus în consultare publică de ${p.institutie} pe ${formatDateRo(p.publicat)}; ${deadline}.`;
+}
+
 /** Numele scurt al ministerului, pentru rândurile din liste: „Ministerul Mediului, Apelor și Pădurilor” → „Ministerul Mediului”. */
 export const shortInstitution = (name: string) => name.replace(/^(Ministerul \p{L}+),.*$/u, '$1');
 

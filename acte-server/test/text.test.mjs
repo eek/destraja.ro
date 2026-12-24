@@ -880,6 +880,6 @@ test('fiecare sursă a unei legături are nume, același pe pagină și în MCP'
     return Object.fromEntries([...body.matchAll(/^\s+(\w+): '(.+)',$/gm)].map((m) => [m[1], m[2]]));
   };
   const page = names('../lib/render.mjs');
-  assert.deepEqual(Object.keys(page).sort(), ['checked_text', 'manual', 'portal', 'ruling', 'scriptogre', 'text', 'version_note']);
+  assert.deepEqual(Object.keys(page).sort(), ['approving_act', 'checked_text', 'manual', 'portal', 'ruling', 'scriptogre', 'text', 'version_note']);
   assert.deepEqual(names('../../worker/mcp-acts.ts'), page);
 });

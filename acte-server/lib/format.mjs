@@ -37,10 +37,12 @@ export function articlesLeftText({ total, left, since }) {
 /** Eticheta tipului se termină în -a (Legea, Decizia, Hotărârea) → feminin. */
 export const feminine = (act) => /a$/.test((act.kind_label || '').split(' ')[0]);
 /** „Normele”, „Instrucțiunile”, „Criteriile”, „Reguli”: plural. */
-export const plural = (act) => /^(?:\p{L}+(?:ele|ile)|Norme|Reguli|Standarde|Cerințe|Condiții|Dispoziții|Amendamente|Programe|Măsuri|Prescripții|Tarife)(?!\p{L})/u.test(act.kind_label || '');
+export const plural = (act) => /^(?:\p{L}+(?:ele|ile)|Norme|Anexe|Reguli|Standarde|Cerințe|Criterii|Condiții|Dispoziții|Instrucțiuni|Reglementări|Precizări|Proceduri|Metode|Metodologii|Atribuții|Amendamente|Protocoale|Programe|Măsuri|Prescripții|Tarife)(?!\p{L})/u.test(act.kind_label || '');
 const PLURAL = { o: 'le', ei: 'lor' };
 /** Forma după felul actului; pluralul se face din feminin: „Publicată” → „Publicate”, „o” → „le”. */
 export const agree = (act, m, f) => (plural(act) ? (m === f ? f : PLURAL[f] ?? f.replace(/ă$/, 'e')) : feminine(act) ? f : m);
+/** Ca agree(), pentru mai multe cuvinte: „a fost aprobat”, „a fost aprobată”, „au fost aprobate”. */
+export const agreeAll = (act, m, f, many) => (plural(act) ? many : feminine(act) ? f : m);
 
 const PART = { I: 'Partea I', V: 'Partea a V-a' };
 

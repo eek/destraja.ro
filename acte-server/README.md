@@ -28,6 +28,8 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
   - `status.repealed_from`: `{ by, from }`, la un act a cărui abrogare e publicată, dar are efect de la o zi de după `data_date`.
     `status.note`: propoziția despre o astfel de abrogare sau despre una care a căzut (ordonanța care abroga a fost respinsă ori
     declarată neconstituțională); relația de abrogare rămâne confirmată, deci fără notă ar părea abrogat (`lib/abrogari.mjs`).
+    La un regulament `abrogat` odată cu ordinul care l-a aprobat (`source: approving_act`), `with` e ordinul (`null` când nu e la
+    noi), iar `note`, propoziția de pe pagină: `by` a abrogat ordinul, nu numește regulamentul.
     La o ordonanță `abrogat` pe care altă lege a respins-o, nota spune și respingerea: „Parlamentul a și respins ordonanța, prin …”.
   - `note` pe o relație (`/relatii`): la o abrogare totală și confirmată care nu are efect, încă sau deloc, de ce; altfel lipsește.
   - Deciziile instanțelor (Curtea Constituțională, Înalta Curte) sunt împărțite în `preambul` (motivarea), `dispozitiv` (ce a

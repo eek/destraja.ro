@@ -2,11 +2,11 @@
 // șabloane escapate. Fără React și fără JavaScript în pagină, în afară de scriptul mic al antetului din șablon.
 
 import { html, raw, jsonForScript, richText, safeUrl } from './html.mjs';
-import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine, plural, listRo } from './format.mjs';
+import { dateRo, todayRo, countWord, moLine, gazetteText, agree, agreeAll, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine, plural, listRo } from './format.mjs';
 import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome, hasRuling, noteShare } from './textul.mjs';
 import { linker } from './legaturi.mjs';
 import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
-import { alsoRejected, repealAside, repealEnd, repealSentence } from './abrogari.mjs';
+import { alsoRejected, repealAside, repealEnd, repealSentence, repealedWith, withApprover } from './abrogari.mjs';
 import { commaBelow } from './norm.mjs';
 import { isChange } from './data.mjs';
 
@@ -189,6 +189,8 @@ function statusPhrase(g, a, value) {
     return html`${word} în ${into ? refLink(g, into.id) : 'actele pe care le modifică'}${['abrogat', 'expirat', 'suspendat'].includes(end) ? html`, ${statusPhrase(g, into, end)}` : ''}`;
   }
   if (value === 'expirat') return html`${word} la ${dateRo(a.status_from)}`;
+  const fell = value === 'abrogat' ? repealedWith(g, a) : null;
+  if (fell) return withApprover(a, fell, { t: html, link: (x) => refLink(g, x.id) });
   const by = a.status_by ? html` prin ${refLink(g, a.status_by)}` : '';
   if (value === 'respins') return html`${word}${by}`;
   return a.status_from ? html`${word} de la ${dateRo(a.status_from)}${by}` : html`${word}${by}; nu știm din ce zi`;
@@ -223,6 +225,7 @@ const SOURCE = {
   manual: 'o verificare manuală',
   checked_text: 'textul actului care abrogă, citit de noi',
   ruling: 'ce a hotărât Curtea, citit de noi în decizie',
+  approving_act: 'abrogarea actului prin care a fost aprobat',
 };
 function sourcesOf(g, r) {
   let src = [];
@@ -318,6 +321,24 @@ function reportForm(g, act) {
 }
 
 /**
+ * Legea (ordonanța, decretul) care ratifică un tratat e o relație `aproba` (contract §3.1): verbul e cel din fraza ei sau din nota
+ * tratatului, păstrată în relation_evidence.label („Se ratifică Acordul …”, „Ratificat prin LEGEA nr. 3 …”). Null la aprobările obișnuite.
+ */
+const RATIFYING = {
+  ratific: { verb: 'ratifică', past: ['Ratificat', 'Ratificată', 'Ratificate'] },
+  accept: { verb: 'acceptă', past: ['Acceptat', 'Acceptată', 'Acceptate'] },
+  ader: { verb: 'aderă la', past: null },
+  aprob: { verb: 'aprobă', past: ['Aprobat', 'Aprobată', 'Aprobate'] },
+};
+function ratifying(g, r) {
+  if (r.effect !== 'aproba') return null;
+  const said = (g.evidence(r.id).find((e) => e.source === 'text')?.label ?? '').slice(0, 70).toLowerCase();
+  if (/ordonan/.test(said)) return null; // „Se aprobă Ordonanța …”: legea de aprobare, cu verbul ei
+  const word = /aprob\S* aderarea/.test(said) ? 'ader' : /ratific|accept|ader|aprob/.exec(said)?.[0];
+  return RATIFYING[word] ?? null;
+}
+
+/**
  * Un act și ce face, din relații confirmate: „Legea nr. 141/2025 modifică art. 1, 43; completează art. 46” sau, dinspre
  * act, „modifică art. 1, 43 din Codul fiscal”. Relațiile fără articole stau la urmă, lângă numele actului.
  */
@@ -326,7 +347,7 @@ function relationRow(g, { rows, date }, dir) {
   // „OUG nr. 23/1999 abrogă în întregime acest act” ar contrazice antetul, când abrogarea a căzut, nu e sigură sau vine abia de la o zi.
   const aside = dir === 'in' ? rows.map((r) => repealAside(g, r, { today: todayRo(), link: shortCite })).find(Boolean) : null;
   for (const r of rows) {
-    const verb = `${effectVerb(r.effect)}${r.effect === 'abroga' && !r.units_raw ? (r.scope !== 'total' ? ' parțial' : aside?.whole === false ? '' : ' în întregime') : ''}`;
+    const verb = `${ratifying(g, r)?.verb ?? effectVerb(r.effect)}${r.effect === 'abroga' && !r.units_raw ? (r.scope !== 'total' ? ' parțial' : aside?.whole === false ? '' : ' în întregime') : ''}`;
     if (!effects.has(verb)) effects.set(verb, []);
     effects.get(verb).push(r);
   }
@@ -335,9 +356,16 @@ function relationRow(g, { rows, date }, dir) {
   const whole = !parts.at(-1).units;
   const other = otherEnd(g, rows[0], dir);
   const via = [...new Set(rows.map((r) => r.via_id).filter(Boolean))];
+  // Regulamentul abrogat odată cu ordinul lui: actul abrogă ordinul, nu regulamentul.
+  const repeal = rows.find((r) => r.effect === 'abroga' && r.scope === 'total' && r.to_id != null);
+  const act = repeal ? g.byId(repeal.to_id) : null;
+  const fell = act?.status_by === repeal?.from_id ? repealedWith(g, act) : null;
+  const order = fell?.host ? refLink(g, fell.host.id) : null;
+  const inText = () => (fell ? html`${other} ${what} ${order ? html`${order},` : 'actul'} prin care a fost aprobat acest act` : html`${other} ${what}${whole ? ' acest act' : ''}${aside?.row ?? ''}`);
+  const outText = () => html`${what}${whole ? ' ' : ' din '}${other}${fell ? html`, odată cu ${order ?? `actul prin care ${agreeAll(act, 'a fost aprobat', 'a fost aprobată', 'au fost aprobate')}`}` : ''}`;
   return html`<li class="flex flex-col gap-1 border-b border-line py-3 last:border-0 sm:flex-row sm:gap-4">
   ${dateCell(date)}
-  <span class="text-[15px] leading-7 text-body">${dir === 'in' ? html`${other} ${what}${whole ? ' acest act' : ''}${aside?.row ?? ''}` : html`${what}${whole ? ' ' : ' din '}${other}`}${via.map((id) => html` (prin ${refLink(g, id)})`)}${reportButton(g, rows, dir)}</span>
+  <span class="text-[15px] leading-7 text-body">${dir === 'in' ? inText() : outText()}${via.map((id) => html` (prin ${refLink(g, id)})`)}${reportButton(g, rows, dir)}</span>
 </li>`;
 }
 
@@ -802,6 +830,10 @@ function wrapperLinks(g, act) {
   else if (body) out.push(row(html`Aprobă ${refLink(g, body.id)}; textul codului e pe pagina lui.`));
   if (act.kind === 'cod' && act.code_of) out.push(row(html`${pair ? 'Adoptat' : 'Aprobat'} prin ${refLink(g, act.code_of)}.`));
   if (act.annex_of) out.push(row(html`Anexă la ${refLink(g, act.annex_of)}, publicată ca act separat.`));
+  for (const r of g.incoming(act.id).filter((x) => x.effect === 'aproba' && g.isConfirmed(x))) {
+    const how = ratifying(g, r);
+    if (how) out.push(row(how.past ? html`${agreeAll(act, ...how.past)} prin ${refLink(g, r.from_id)}.` : html`România a aderat prin ${refLink(g, r.from_id)}.`));
+  }
   const annexes = g.annexesOf(act.id);
   const links = (list) => list.map((a, i) => html`${i ? '; ' : ''}${refLink(g, a.id)}`);
   if (annexes.length > ANNEXES_INLINE + 1)

@@ -40,7 +40,7 @@ type ActBody = {
     mo: Mo;
     in_force_from: string | null;
     in_force_source: string | null;
-    status: { value: string; source: string | null; by: ActRef | null; from: string | null; confirmed: boolean; ordinance_status?: string; incorporated_into?: ActRef | null; repealed_from?: { by: ActRef | null; from: string }; note?: string };
+    status: { value: string; source: string | null; by: ActRef | null; from: string | null; confirmed: boolean; ordinance_status?: string; incorporated_into?: ActRef | null; /** regulamentul abrogat odată cu ordinul care l-a aprobat (contract §3.3, sursa `approving_act`): ordinul */ with?: ActRef | null; repealed_from?: { by: ActRef | null; from: string }; note?: string };
     articles_left?: ArticlesLeft | null;
     contested?: boolean;
     portal_ids: number[];
@@ -249,6 +249,7 @@ const SOURCE: Record<string, string> = {
   manual: 'o verificare manuală',
   checked_text: 'textul actului care abrogă, citit de noi',
   ruling: 'ce a hotărât Curtea, citit de noi în decizie',
+  approving_act: 'abrogarea actului prin care a fost aprobat',
 };
 const EFFECT: Record<string, string> = {
   modifica: 'modificare',
@@ -573,13 +574,14 @@ async function getAct(ctx: McpContext, args: Json) {
   const status = a.status.confirmed
     ? { value: a.status.value, confirmed: true, by: ref(a.status.by), from: a.status.from, ...(!a.status.from && ['abrogat', 'suspendat'].includes(a.status.value) ? { from_note: 'Nu știm din ce zi.' } : {}),
         ...(a.status.ordinance_status ? { ordinance_status: a.status.ordinance_status } : {}),
+        ...(a.status.with ? { repealed_with: ref(a.status.with) } : {}),
         ...(a.status.incorporated_into !== undefined
           ? { incorporated_into: ref(a.status.incorporated_into), incorporated_note: 'Modificările au intrat în textul actului din incorporated_into (null: nu știm care); nu acela le-a făcut, iar actul nu e abrogat.' }
           : {}) }
     : { value: 'necunoscut', confirmed: false, note: a.status.note ? `${a.status.note} ${STATUS_NOTE}` : STATUS_NOTE };
   // O abrogare publicată, cu efect de la o zi care vine: relația apare confirmată, dar actul nu e încă abrogat.
   if (a.status.repealed_from) Object.assign(status, { repealed_from: { by: ref(a.status.repealed_from.by), from: a.status.repealed_from.from }, note: a.status.note });
-  // O ordonanță abrogată de o lege și respinsă de alta: starea are doar abrogarea.
+  // O ordonanță abrogată de o lege și respinsă de alta; un regulament abrogat odată cu ordinul lui: starea are doar abrogarea.
   else if (a.status.confirmed && a.status.note) Object.assign(status, { note: a.status.note });
   const pubs = b.publications ?? [];
   const republications = pubs.filter((p) => p.kind === 'republicare').map((p) => ({ era: p.era, published_in: moText(p.mo), date: p.mo?.date ?? null, portal_id: p.portal_id }));

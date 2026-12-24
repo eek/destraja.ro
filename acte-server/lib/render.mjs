@@ -721,9 +721,10 @@ function jointLine(g, act) {
   if (!all) return '';
   const year = all.every((x) => x.year === all[0].year) ? all[0].year : null;
   const num = (x) => (year || !x.year ? x.number : `${x.number}/${x.year}`);
-  const what = new Set(all.map((x) => x.issuer)).size > 1 ? JOINT[act.kind] || 'Act comun' : 'Are mai multe numere';
+  const joint = new Set(all.map((x) => x.issuer)).size > 1;
+  const what = joint ? JOINT[act.kind] || 'Act comun' : 'Are mai multe numere';
   const tail = year ? `, din ${year}` : '';
-  const pair = (x) => `nr. ${num(x)}${x.issuer ? ` (${x.issuer})` : ''}`;
+  const pair = (x) => `nr. ${num(x)}${joint && x.issuer ? ` (${x.issuer})` : ''}`;
   if (all.length <= JOINT_INLINE) return html`<p data-numere class="mt-3 text-[15px] leading-6 text-body">${what}: ${listRo(all.map(pair))}${tail}.</p>`;
   return html`<details data-numere class="mt-3 text-[15px] leading-6 text-body"><summary class="cursor-pointer">${what}: nr. ${shortList(all.map(num))}${tail}${CHEVRON}</summary>
   <ul class="mt-2 space-y-1">${all.map((x) => html`<li>${pair(x)}</li>`)}</ul></details>`;

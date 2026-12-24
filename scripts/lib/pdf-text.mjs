@@ -35,10 +35,16 @@ const VISION_DOCS = new Set(['expunere_motive', 'forma_ordonanta']);
 // modelelor. Limita e de două-trei ori peste: 3 minute și 20 s pe pagină (5 minute la 6 pagini, 13 la 30). Cu 10 minute
 // și un minut pe pagină, un document de 6 pagini la care MinerU s-a blocat a ținut pasul „Avize” 40 de minute (10
 // noiembrie 2026). `maxMs` e plafonul apelantului, pentru pașii cu timp puțin.
-const mineruTimeout = (pages, maxMs = Infinity) => Math.min(maxMs, 3 * 60_000 + 20_000 * Math.max(1, pages));
-// Un document la care MinerU s-a oprit nu e reîncercat la fiecare rulare: abia după 7 zile, apoi după 14, apoi la câte
-// 28. Evidența ține de conținutul PDF-ului și de versiunea uneltei: un fișier schimbat sau un MinerU nou îl iau de la capăt.
-const MINERU_RETRY_DAYS = [7, 14, 28];
+// Limita prinde un program blocat, nu un document greu: în jurnalele până la 24 decembrie 2026 (1.387 de porniri) MinerU
+// s-a oprit de 37 de ori, cele mai multe la documente de 1–3 pagini, iar la rulările cu mai multe documente mereu la
+// primul; de cele patru ori când a fost repornit pe loc a citit același document în 9–15 secunde. De aceea îl repornim o
+// dată, cu limita dublă, și abia a doua oprire la rând lasă documentul lui Tesseract.
+const mineruTimeout = (pages, maxMs = Infinity, attempt = 1) => Math.min(maxMs, attempt * (3 * 60_000 + 20_000 * Math.max(1, pages)));
+const MINERU_ATTEMPTS = 2;
+// Un document la care MinerU s-a oprit de două ori la rând e reluat a doua zi, apoi după 7 zile, apoi la câte 28
+// (stoppedTexts). Evidența ține de conținutul PDF-ului și de versiunea uneltei: un fișier schimbat sau un MinerU nou îl
+// iau de la capăt.
+const MINERU_RETRY_DAYS = [1, 7, 28];
 // Câte pagini dăm odată lui MinerU (o rulare ține 4–9 GB de RAM, în funcție de numărul de pagini).
 const BATCH_PAGES = 80;
 // În modul rapid, câte pagini citim cu OCR dintr-un PDF. Modelele primesc ~14.000 de caractere din formă și 10.000 din
@@ -1160,14 +1166,53 @@ async function qpdfPages(pdfPath) {
   }
 }
 
+const readJson = (file) => {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return null;
+  }
+};
+const bucharestDay = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(ms);
 const failFile = (cacheDir, hash, tool) => path.join(cacheDir, 'mineru-ratat', `${hash}-${tool.id}.json`);
+/**
+ * Documentele unui proiect citite doar de Tesseract fiindcă MinerU s-a oprit la ele, a căror zi de reluare a venit:
+ * [{ name, pages }], numele pentru `only` din writeBillTexts. Până pe 24 decembrie 2026 jurnalul promitea reluarea, dar
+ * nimeni nu o făcea: un text de la Tesseract trecea drept citit, iar documentele la care MinerU s-a oprit au rămas așa.
+ * Copiile tăiate din modul rapid („-p40”) nu intră: PDF-ul întreg îl citește scripts/straja-texts.mjs.
+ */
+export async function stoppedTexts(pdfDir, textDir, cacheDir) {
+  let meta;
+  try {
+    meta = JSON.parse(fs.readFileSync(path.join(textDir, META), 'utf8'));
+  } catch {
+    return [];
+  }
+  const dir = path.join(cacheDir, 'mineru-ratat');
+  if (!Object.values(meta).includes('ocr') || !fs.existsSync(pdfDir) || !fs.existsSync(dir)) return [];
+  const { mineru } = await ocrTools();
+  if (!mineru) return [];
+  const noted = fs.readdirSync(dir);
+  const due = [];
+  for (const f of fs.readdirSync(pdfDir)) {
+    const name = /\.pdf$/i.test(f) && textName(f);
+    if (!name || meta[name] !== 'ocr') continue;
+    const hash = sha1(fs.readFileSync(path.join(pdfDir, f)));
+    // Evidența unei versiuni mai vechi a lui MinerU ajunge ca să știm de ce e textul de la Tesseract; cea nouă îl reia acum.
+    const file = noted.find((n) => n.startsWith(`${hash}-mineru-`));
+    if (file && !mineruFailed(cacheDir, hash, mineru)) due.push({ name, pages: readJson(path.join(dir, file))?.pagini ?? 30 });
+  }
+  return due;
+}
+
 /** Eșecul ținut minte al unui document, cât nu e încă de reîncercat: { la, ori, eroare, pana }; altfel null. */
 function mineruFailed(cacheDir, hash, tool) {
   try {
     const f = JSON.parse(fs.readFileSync(failFile(cacheDir, hash, tool), 'utf8'));
     const days = MINERU_RETRY_DAYS[Math.min(Math.max(1, f.ori), MINERU_RETRY_DAYS.length) - 1];
-    const until = Date.parse(f.la) + days * 86_400_000;
-    return Date.now() < until ? { ...f, pana: new Date(until).toISOString().slice(0, 10) } : null;
+    // Pe zile întregi: rularea de mâine îl reia, chiar dacă începe cu câteva minute mai devreme decât azi.
+    const pana = bucharestDay(Date.parse(f.la) + days * 86_400_000);
+    return bucharestDay(Date.now()) < pana ? { ...f, pana } : null;
   } catch {
     return null;
   }
@@ -1187,8 +1232,8 @@ function noteMineruFailure(cacheDir, doc, tool, error, pages) {
 /**
  * Rulează MinerU o dată pe mai multe PDF-uri (modelele se încarcă o singură dată) și pune paginile fiecăruia în cache.
  * `docs`: [{ pdfPath, hash, pages }]. Întoarce numărul de documente citite. Fiecare document are limita lui de timp
- * (mineruTimeout, cel mult `maxMs`); cel la care MinerU s-a oprit e ținut minte (mineruFailed). Exportat pentru teste
- * (`pollMs` ca la runTool).
+ * (mineruTimeout, cel mult `maxMs`); la prima oprire MinerU pornește din nou pentru ce a rămas, iar documentul la care se
+ * oprește și a doua oară e ținut minte (mineruFailed). Exportat pentru teste (`pollMs` ca la runTool).
  */
 export async function runMineru(docs, { cacheDir, tool, label, maxMs, pollMs }) {
   if (!docs.length) return 0;
@@ -1208,12 +1253,24 @@ export async function runMineru(docs, { cacheDir, tool, label, maxMs, pollMs }) 
       for (const d of docs) counts.push(d.pages || (await qpdfPages(d.pdfPath)) || 30);
       const pages = counts.reduce((s, n) => s + n, 0);
       let error = null;
-      try {
-        // mineru-kit citește documentele pe rând și scrie rezultatul fiecăruia când l-a terminat.
-        const steps = docs.map((d, i) => ({ done: outOf(i), ms: mineruTimeout(counts[i], maxMs) }));
-        await runTool(MINERU_BIN, ['parse', ...inputs, '-o', out, ...MINERU_ARGS, '-f', 'middle_json'], { env: MINERU_ENV, steps, pollMs });
-      } catch (err) {
-        error = err;
+      let stuck = -1;
+      for (let attempt = 1; attempt <= MINERU_ATTEMPTS; attempt++) {
+        const left = docs.map((_, i) => i).filter((i) => !fs.existsSync(outOf(i)));
+        error = null;
+        try {
+          // mineru-kit citește documentele pe rând și scrie rezultatul fiecăruia când l-a terminat.
+          const steps = left.map((i) => ({ done: outOf(i), ms: mineruTimeout(counts[i], maxMs, attempt) }));
+          await runTool(MINERU_BIN, ['parse', ...left.map((i) => inputs[i]), '-o', out, ...MINERU_ARGS, '-f', 'middle_json'], { env: MINERU_ENV, steps, pollMs });
+        } catch (err) {
+          error = err;
+        }
+        // Repornim doar după o oprire la limită: o ieșire cu eroare e a instalării sau a fișierului și s-ar repeta.
+        const at = error?.timedOut ? docs.findIndex((_, i) => !fs.existsSync(outOf(i))) : -1;
+        const again = at >= 0 && at === stuck;
+        stuck = at;
+        if (at < 0) break;
+        if (attempt < MINERU_ATTEMPTS) console.warn(`ℹ️ ${label}: MinerU s-a blocat (${error.message}); îl pornesc din nou`);
+        else if (!again) stuck = -1; // blocat acum la alt document decât prima dată: îl ia extractPdfText, singur
       }
       let read = 0;
       docs.forEach((d, i) => {
@@ -1231,10 +1288,9 @@ export async function runMineru(docs, { cacheDir, tool, label, maxMs, pollMs }) 
       });
       if (error) {
         tool.failures++;
-        // Ținem minte doar documentul la care MinerU a stat peste limită: primul fără rezultat. Cele de după el n-au
-        // apucat să fie citite și le ia extractPdfText, câte unul. O ieșire cu eroare costă secunde și poate fi a
-        // instalării, nu a documentului, deci nu se ține minte.
-        const stuck = error.timedOut ? docs.findIndex((d, i) => !fs.existsSync(outOf(i))) : -1;
+        // Ținem minte doar documentul la care MinerU a stat peste limită de două ori la rând. Cele de după el n-au apucat
+        // să fie citite și le ia extractPdfText, câte unul. O ieșire cu eroare costă secunde și poate fi a instalării, nu a
+        // documentului, deci nu se ține minte.
         if (stuck >= 0) noteMineruFailure(cacheDir, docs[stuck], tool, error, counts[stuck]);
         console.warn(`⚠️ ${label}: MinerU a eșuat (${error.message}); ${read}/${docs.length} documente citite`);
       } else tool.failures = 0;
@@ -1300,7 +1356,7 @@ export async function extractPdfText(pdfPath, { pdfParse, cacheDir, fresh = fals
   if (tools.mineru) {
     mine = !fresh && mineruCached(cacheDir, src.hash, tools.mineru);
     const failed = !mine && !fresh && mineruFailed(cacheDir, src.hash, tools.mineru);
-    if (failed) console.warn(`ℹ️ ${label}: MinerU s-a oprit la acest document pe ${failed.la.slice(0, 10)} (${failed.eroare}); îl mai încercăm după ${failed.pana}`);
+    if (failed) console.warn(`ℹ️ ${label}: MinerU s-a oprit la acest document pe ${failed.la.slice(0, 10)} (${failed.eroare}); îl reluăm din ${failed.pana}`);
     else if (!mine && tools.mineru.failures < 3) {
       await runMineru([{ pdfPath: src.pdfPath, hash: src.hash, pages: src.pages }], { cacheDir, tool: tools.mineru, label, maxMs: mineruMaxMs });
       mine = mineruCached(cacheDir, src.hash, tools.mineru);
@@ -1360,9 +1416,10 @@ const RANK = { text: 0, ocr: 1, vision: 1, 'mineru+ocr': 2, mineru: 2 };
  * citi: îl sare și păstrează textul vechi. Întoarce textele după nume (forma_initiatorului, expunere_motive, aviz_ES...).
  * `onDoc(name, result)` primește rezultatul fiecărui PDF citit acum (pentru statistici). `skip(name)` lasă necitite acum
  * PDF-urile fără text de care apelantul nu are nevoie (le citește o rulare de mai târziu). `reread` sunt numele al căror
- * PDF a fost înlocuit de altul (dropSuperseded): se citesc din nou, iar textul vechi nu mai are întâietate.
+ * PDF a fost înlocuit de altul (dropSuperseded): se citesc din nou, iar textul vechi nu mai are întâietate. `only`: doar
+ * textele acestea, chiar dacă există (stoppedTexts); restul proiectului rămâne cum e.
  */
-export async function writeBillTexts(pdfDir, textDir, { pdfParse, cacheDir, force = false, fresh = false, fast = false, skip = () => false, reread = [], onDoc } = {}) {
+export async function writeBillTexts(pdfDir, textDir, { pdfParse, cacheDir, force = false, fresh = false, fast = false, skip = () => false, reread = [], only = null, onDoc } = {}) {
   const texts = {};
   if (!fs.existsSync(pdfDir)) return texts;
   fs.mkdirSync(textDir, { recursive: true });
@@ -1378,6 +1435,7 @@ export async function writeBillTexts(pdfDir, textDir, { pdfParse, cacheDir, forc
   const partial = (name) => meta[name] === 'vision' || CUT_NOTE.test(fs.readFileSync(path.join(textDir, `${name}.txt`), 'utf8').slice(-200));
   const todo = files.filter((f) => {
     const name = textName(f);
+    if (only) return only.includes(name);
     const missing = !meta[name] || !fs.existsSync(path.join(textDir, `${name}.txt`));
     if (missing && skip(name)) return false;
     return force || missing || reread.includes(name) || (!fast && partial(name));

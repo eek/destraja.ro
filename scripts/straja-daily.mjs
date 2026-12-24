@@ -1099,9 +1099,10 @@ async function sources() {
 async function upkeep() {
   // Textele documentelor noi ale proiectelor recitite, ieșite din consultare (straja-sync --texte): pasul „Senat” le aduce
   // fișele și PDF-urile, iar MinerU (~7 s pe pagină) le citește aici, cu bugetul lui: după 45 de minute de lucru nu mai
-  // începe alt proiect, iar ce rămâne vine mâine, primul. Pe 9 decembrie 2026 a ținut 57 de minute. Textele proiectelor în
-  // consultare se citesc chiar în pasul „Senat”.
-  const senatTexts = await step('Senat: documentele noi', 'node', ['scripts/straja-sync.mjs', '--texte', '--minute=45'], { timeoutMs: 75 * 60_000 });
+  // începe alt proiect, iar ce rămâne vine mâine, primul. Pe 9 decembrie 2026 a ținut 57 de minute. Limita pasului lasă
+  // loc și pentru cel mai lung document început la sfârșit, cu MinerU repornit (55 de pagini: cel mult 64 de minute).
+  // Textele proiectelor în consultare se citesc chiar în pasul „Senat”.
+  const senatTexts = await step('Senat: documentele noi', 'node', ['scripts/straja-sync.mjs', '--texte', '--minute=45'], { timeoutMs: 120 * 60_000 });
   const textStats = senatTexts.tail.match(/✅ texte: (\{.*\})/);
   if (textStats) {
     const t = JSON.parse(textStats[1]);

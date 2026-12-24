@@ -14,7 +14,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { Generation } from '../lib/data.mjs';
 import * as R from '../lib/render.mjs';
 import { actJson, relationsJson, search, textJson } from '../lib/api.mjs';
-import { saysOwnAnnex } from '../lib/anexe.mjs';
+import { annexNotes, saysOwnAnnex } from '../lib/anexe.mjs';
+import { agree } from '../lib/format.mjs';
 import { statusProblems } from '../lib/status.mjs';
 import { actFacts } from '../lib/og.mjs';
 import { askedUnit, courtOutcome, currentId, tidyBlocks, withHeadings } from '../lib/textul.mjs';
@@ -23,13 +24,13 @@ import { addRel, synthAct } from './new-statuses.mjs';
 
 register('../../scripts/lib/ts-resolve.mjs', import.meta.url);
 
-const { ACT_HANDLERS } = await import('../../worker/mcp-acts.ts');
+const { ACT_HANDLERS, unitId } = await import('../../worker/mcp-acts.ts');
 
 const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532, douaAnexe: 9910533, incorporata: 9910534, urmeaza: 9910535, renumerotata: 9910536 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532, douaAnexe: 9910533, incorporata: 9910534, urmeaza: 9910535, renumerotata: 9910536, semnata: 9910537, crescuta: 9910538, normele: 9910539 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -106,6 +107,23 @@ function world(ctx) {
     text(id, 0, Array.from({ length: 6 }, (_, i) => art(i + 1, 'Text din 1998.')));
     form(id, '2019-07-05', [...['Abrogat.', '(1) Abrogat.', 'Abrogat', '... a) Abrogată. ...', 'Abrogat.\nArt. 5 a fost abrogat de art. 53 din ORDONANȚA DE URGENȚĂ nr. 51 din 21 aprilie 2008, publicată în MONITORUL OFICIAL nr. 327 din 25 aprilie 2008.'].map((l, i) => art(i + 1, l)), art(6, sixth)]);
   }
+
+  // Legea nr. 13/2007: sub „Abrogat.” de la ultimul articol a rămas lipită semnătura, deci art. 6 nu e „rămas”.
+  act(ID.semnata, 950, 2007, 'privind energia (act de test)', '2007-01-23');
+  text(ID.semnata, 0, Array.from({ length: 6 }, (_, i) => art(i + 1, 'Text din 2007.')));
+  form(ID.semnata, '2012-07-19', [...Array.from({ length: 5 }, (_, i) => art(i + 1, 'Abrogat.')), art(6, '**)', 'Abrogat.', 'PREȘEDINTELE CAMEREI DEPUTAȚILOR', 'BOGDAN OLTEANU')]);
+
+  // Legea nr. 46/2008: codul a crescut la republicarea din 2015; forma din 2010 e întreagă pentru textul de atunci.
+  act(ID.crescuta, 951, 2008, 'Codul silvic (act de test)', '2008-03-27');
+  text(ID.crescuta, 0, [art(1, 'Textul din 2008.'), art(2, 'x'.repeat(500))]);
+  text(ID.crescuta, 1, [art(1, 'Textul din 2015.'), art(2, 'x'.repeat(500)), art(3, 'y'.repeat(9000))]);
+  pub(ID.crescuta, 1, 611, '2015-08-12');
+  form(ID.crescuta, '2010-05-01', [art(1, 'Forma din 2010.'), art(2, 'x'.repeat(500))]);
+  form(ID.crescuta, '2020-01-01', [art(1, 'Forma din 2020.'), art(2, 'x'.repeat(500)), art(3, 'y'.repeat(9000))]);
+
+  act(ID.normele, 952, 2016, 'de aplicare a unei legi (act de test)', '2016-03-01', { slug: 'norme-952-2016', kind: 'norme', kind_label: 'Normele metodologice', cite: 'Normele metodologice nr. 952/2016' });
+  text(ID.normele, 0, [art(1, 'Textul normelor.')]);
+  addRel(ctx, ID.modif, ID.normele, 'modifica', null, '2026-12-10');
 
   // Constituția: fără forme consolidate, cu textul din 1991 și cel republicat în 2003.
   act(ID.constitutie, 914, 1991, 'revizuită și republicată (act de test)', '1991-11-21', { slug: 'constitutia-romaniei', kind: 'constitutie', kind_label: 'Constituția', cite: 'Constituția României', cite_norm: 'constitutia romaniei', number_norm: null, number_raw: null, status: 'in_vigoare', status_source: 'constitution', status_from: '1991-12-08', in_force_from: '1991-12-08', indexable: 1 });
@@ -332,6 +350,84 @@ test('decizie a Curții: hotărârea întâi, cu legătura ei, părțile pe nume
   assert.deepEqual([none.missing, /nu e împărțit pe părți/.test(none.missing_hint)], [['dispozitiv'], true]);
 });
 
+test('un articol cu „Abrogat.” și semnătura lipită dedesubt nu e un articol rămas: atunci nu numărăm deloc', () => {
+  assert.equal(g.articlesLeft(g.byId(ID.semnata), TODAY), null);
+  assert.ok(!/A rămas doar|Au rămas|au fost abrogate/.test(plain(page(ID.semnata))));
+});
+
+test('o formă veche nu e „incompletă” fiindcă actul, republicat mai târziu, a crescut', () => {
+  const a = g.byId(ID.crescuta);
+  assert.deepEqual(g.versions(a.id).map((v) => [v.valid_from, g.isWholeForm(a, v)]), [['2020-01-01', true], ['2010-05-01', true]]);
+});
+
+test('forma mai nouă căreia îi lipsește anexa: pagina, API-ul și MCP-ul spun unde sunt articolele ei; una doar cu titlu, nu', async () => {
+  const link = `/acte/${g.byId(ID.regulament).slug}/forma/2014-09-01`;
+  assert.ok(page(ID.regulament).includes(`href="${link}">citește articolele ei care sunt la noi</a>`));
+  const { current_text } = actJson(g, g.byId(ID.regulament), {}, TODAY).act ? actJson(g, g.byId(ID.regulament), {}, TODAY) : {};
+  assert.equal(current_text.missed_form.text_url, `https://destraja.ro${link}`);
+  const mcp = await tool('get_act_text', { id: g.byId(ID.regulament).slug });
+  assert.match(JSON.stringify(mcp.warnings), new RegExp(`Articolele ei care sunt la noi: version=form-${current_text.missed_form.form_id}\\.`));
+  assert.ok(!/citește articolele ei/.test(page(ID.ciuntita)), 'forma din 2015 e doar numele codului');
+  assert.ok(!('text_url' in actJson(g, g.byId(ID.ciuntita), {}, TODAY).current_text.missed_form));
+});
+
+test('acordul la plural: „Normele … publicate”, „modificate”; singularul rămâne', () => {
+  const t = plain(page(ID.normele));
+  assert.match(t, /Publicate în Monitorul Oficial/);
+  assert.match(t, /Modificate o dată/);
+  assert.ok(!/Publicat[ă ]|Modificat[ă ]/.test(t.split('Modificări')[0]));
+  const f = (kind_label) => agree({ kind_label }, 'Publicat', 'Publicată');
+  assert.deepEqual(['Legea', 'Ordinul', 'Instrucțiunile', 'Criteriile', 'Reguli', 'Regulamentul', 'Hotărârea Guvernului'].map(f), ['Publicată', 'Publicat', 'Publicate', 'Publicate', 'Publicate', 'Publicat', 'Publicată']);
+  assert.deepEqual([agree({ kind_label: 'Normele' }, 'îl', 'o'), agree({ kind_label: 'Normele' }, 'lui', 'ei'), agree({ kind_label: 'Normele' }, 'Respins', 'Respinsă'), agree({ kind_label: 'Normele' }, 'În vigoare', 'În vigoare')], ['le', 'lor', 'Respinse', 'În vigoare']);
+});
+
+test('antetul: la multe anexe, lista stă sub un rând care se deschide', () => {
+  const orig = g.annexesOf;
+  const many = [ID.forma, ID.republicat, ID.regulament, ID.normele, ID.golita, ID.goala, ID.semnata, ID.crescuta].map((id) => g.byId(id));
+  try {
+    const head = (n) => {
+      g.annexesOf = (id) => (id === ID.lege ? many.slice(0, n) : orig.call(g, id));
+      const h = page(ID.lege);
+      return h.slice(h.indexOf('<header'), h.indexOf('</header>'));
+    };
+    assert.match(plain(head(8)), /Are 8 anexe publicate ca acte separate/);
+    assert.equal(head(8).split('<li>').length - 1, 8);
+    assert.ok(!head(6).includes('<details') && /Anexele sunt publicate ca acte separate: /.test(plain(head(6))), 'șase încap');
+  } finally {
+    g.annexesOf = orig;
+  }
+});
+
+test('ancora unei note nu poate ieși din atribut; ancora #anexa apare o singură dată', () => {
+  const h = String(R.renderBlocks([{ t: 'note', text: 'Notă' }], ['art-1"onclick="x']).join(''));
+  assert.ok(h.includes('id="art-1&quot;onclick=&quot;x"') && !/ onclick=/.test(h), h);
+  for (const { id } of g.db.prepare('SELECT id FROM acts WHERE has_text = 1').all()) {
+    const ids = [...page(id).matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(ids.filter((x, i) => ids.indexOf(x) !== i), [], g.byId(id).slug);
+  }
+});
+
+test('MCP: „art. 295^28a”, „art. 160^a”; litera nu ia începutul cuvântului de după', () => {
+  const ids = { 'art. 295^28a': 'art-295^28a', 'art. 270^2a alin. (1)': 'art-270^2a/alin-1', 'art. 160^a': 'art-160^a', 'articolul 5^1 lit. b)': 'art-5^1/lit-b', 'art. 5^1alin. (2)': 'art-5^1/alin-2', 'art. 12 alin. (2) lit. a)': 'art-12/alin-2/lit-a', 'art-295^28a': 'art-295^28a' };
+  for (const [q, id] of Object.entries(ids)) assert.equal(unitId(q), id, q);
+  for (const [q, id] of [['art. 160^a', 'art-160^a'], ['295^28a', 'art-295^28a']]) assert.equal(askedUnit(q), id, q);
+});
+
+test('„Încă 22 de anexe”: numerele de la 20 în sus au „de”', () => {
+  const stubs = (n) => Array.from({ length: n }, (_, i) => ({ id: `anexa-${i + 1}`, name: `Anexa nr. ${i + 1}`, label: `Anexa nr. ${i + 1}`, doc: { cite: `Normele nr. ${i}`, slug: `norme-${i}` } }));
+  const last = (n) => annexNotes({ stubs: stubs(n) }).found.at(-1);
+  const shown = annexNotes({ stubs: stubs(60) }).found.length - 1;
+  assert.match(last(shown + 22), /^Încă 22 de anexe sunt acte separate/);
+  assert.match(last(shown + 5), /^Încă 5 anexe sunt acte separate/);
+  assert.match(last(shown + 1), /^Încă o anexă e act separat/);
+});
+
+test('mii de rânduri goale într-un act nu țin serverul ocupat', () => {
+  const t0 = performance.now();
+  assert.equal(saysOwnAnnex({ kind: 'hg', kind_label: 'Hotărârea Guvernului', title: 'privind un lucru' }, [{ blocks: p(`Se aprobă normele prevăzute în anexa care face parte integrantă din prezenta hotărâre.${'\n'.repeat(60000)}x`) }]), true);
+  assert.ok(performance.now() - t0 < 1000);
+});
+
 test('un act din care au rămas unul-două articole spune care', () => {
   assert.match(plain(page(ID.golita)), /Din 6 articole, 5 au fost abrogate \(forma din 5 iulie 2019\)\. A rămas doar articolul 6\./);
   assert.match(plain(page(ID.goala)), /Toate cele 6 articole au fost abrogate \(forma din 5 iulie 2019\)\./);
@@ -420,6 +516,9 @@ test('un titlu cu articolele numerotate din nou (partea-6): are adresa lui, iar 
   assert.deepEqual([part.units[0].label, part.missing], ['Titlul VI Regimul juridic al garanțiilor reale mobiliare', []]);
   const old = await tool('get_act_text', { id: 'lege-949-1999', unit: 'art. 20' });
   assert.deepEqual(old.missing, ['art-20']);
+  // Un punct dintr-o parte (`partea-1/pct-2`, Codul internațional 1996) nu e o numerotare nouă.
+  const point = plain(String(R.articleMissing(g, a, 'art-7', { id: 'art-7', elsewhere: [{ id: 'partea-1/pct-2/art-7', unit: 'partea-1/pct-2', label: 'Punctul 2', href: '/x' }] }, '/acte/x')));
+  assert.match(point, /din alt text, e scris în: Punctul 2/);
   assert.match(old.missing_hint, /partea-6\/art-20 în Titlul VI .*unit=partea-6/);
   assert.ok(!/alt text|Nu îl cita/.test(old.missing_hint));
 });

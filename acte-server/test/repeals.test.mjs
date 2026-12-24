@@ -11,6 +11,7 @@ import { Generation } from '../lib/data.mjs';
 import * as R from '../lib/render.mjs';
 import { actJson, relationsJson, textJson } from '../lib/api.mjs';
 import { actFacts } from '../lib/og.mjs';
+import { repealEnd } from '../lib/abrogari.mjs';
 import { statusProblems } from '../lib/status.mjs';
 import { buildFixture } from '../tools/build-fixture.mjs';
 import { addRel, bySlug, synthAct } from './new-statuses.mjs';
@@ -140,6 +141,12 @@ test('rândul din lista de legături nu contrazice antetul', () => {
   assert.match(row('lege-911-2020'), /nr\. 914\/2020 abrogă în întregime acest act \(abrogarea nu mai are efect\)/);
   assert.match(row('lege-909-2020'), /nr\. 913\/2020 abrogă în întregime acest act, de la 1 ianuarie 2027/);
   assert.match(row('lege-920-2020'), /abrogă în întregime acest act(?!,| \()/);
+  // Abrogările nesigure: rândul spune ce spune și antetul, nu „în întregime”.
+  const all = (slug) => strip(page(slug));
+  assert.match(all('lege-912-2020'), /nr\. 913\/2020 abrogă acest act, dar nu am confirmat că o abrogă cu totul și că abrogarea se aplică deja/);
+  assert.match(all('lege-921-2020'), /nr\. 913\/2020 abrogă acest act abia după ce se termină cadastrul în toată țara/);
+  assert.match(all('lege-922-2020'), /nr\. 913\/2020 abrogă acest act, dar a fost revocată prin HG nr\. 798\/1998/);
+  for (const slug of ['lege-912-2020', 'lege-921-2020', 'lege-922-2020']) assert.ok(!/abrogă în întregime acest act/.test(all(slug)), slug);
 });
 
 test('o abrogare neconfirmată, dar posibilă, trece înaintea celei căzute; una semnalată ca greșită, nu', () => {
@@ -161,6 +168,38 @@ test('legătura citită în hotărârea Curții are numele ei, pe pagină și î
   const { relations, items } = await tool('get_act_relations', { id: 'oug-916-2020', direction: 'in' });
   assert.match(JSON.stringify(relations ?? items), /"sources":\["ce a hotărât Curtea, citit de noi în decizie"\]/);
   assert.ok(!/\bruling\b/.test(strip(page('oug-916-2020')) + strip(page('oug-917-2020'))));
+});
+
+test('API și MCP: o abrogare totală și confirmată, dar fără efect, își spune starea lângă ea, din ambele sensuri', async () => {
+  const notes = { 'lege-911-2020': /^Abrogarea prin OUG nr\. 914\/2020 nu mai are efect: Parlamentul a respins ordonanța/, 'lege-926-2020': /nu mai are efect: ordonanța a fost declarată neconstituțională/, 'lege-912-2020': /^Legea nr\. 913\/2020 spune că o abrogă, dar nu am confirmat/, 'lege-921-2020': /o abrogă abia după ce se termină cadastrul/, 'lege-909-2020': /^În vigoare până la 1 ianuarie 2027, când va fi abrogată/, 'oug-915-2020': /^OUG nr\. 915\/2020 a fost respinsă de Parlament prin Legea nr\. 913\/2020\.$/ };
+  for (const [slug, note] of Object.entries(notes)) {
+    const r = relationsJson(g, g.bySlug(slug), { dir: 'in' }).items.find((x) => x.effect === 'abroga' && x.confirmed);
+    assert.deepEqual([r.scope, r.confidence], ['total', 'confirmed'], slug);
+    assert.match(r.note, note, slug);
+    const mcp = await tool('get_act_relations', { id: slug, direction: 'in' });
+    assert.ok(JSON.stringify(mcp).includes(JSON.stringify(r.note).slice(1, -1)), `${slug} în MCP`);
+    assert.ok(JSON.stringify(await tool('get_act', { id: slug })).includes(JSON.stringify(r.note).slice(1, -1)), `${slug} în get_act`);
+  }
+  // Dinspre actul care abrogă: tot cu nota ei. O abrogare care se aplică n-are niciuna.
+  assert.match(relationsJson(g, g.bySlug('oug-914-2020'), { dir: 'out' }).items.find((x) => x.act?.act_id === 'lege-911-2020').note, notes['lege-911-2020']);
+  assert.ok(!('note' in relationsJson(g, g.bySlug('lege-920-2020'), { dir: 'in' }).items.find((x) => x.effect === 'abroga')));
+});
+
+test('hotărârea Curții: „nu este neconstituțională” și „neconstituțională în ceea ce privește …” nu lovesc actul întreg; „în ansamblul ei”, da', () => {
+  const orig = g.doc;
+  const ruling = (text) => {
+    g.doc = (h) => ({ items: [{ k: 'u', u: { id: 'preambul', blocks: [{ t: 'p', text }] } }] });
+    try {
+      return repealEnd(g, g.bySlug('lege-926-2020')).struck?.slug ?? null;
+    } finally {
+      g.doc = orig;
+    }
+  };
+  const says = (end) => ruling(`Curtea constată că Ordonanța de urgență a Guvernului nr. 916/2020 privind proba ${end}`);
+  assert.equal(says('este neconstituțională.'), 'decizie-ccr-936-2020');
+  assert.equal(says('este neconstituțională în ansamblul ei.'), 'decizie-ccr-936-2020');
+  assert.equal(says('nu este neconstituțională.'), null);
+  assert.equal(says('este neconstituțională în ceea ce privește alin. (2).'), null);
 });
 
 test('poarta de la activare primește aceste acte', () => assert.deepEqual(statusProblems(g.db), []));

@@ -30,6 +30,11 @@ const isRepealed = (unit) => {
   const rows = blocks.flatMap((b) => String(b.text ?? '').split('\n')).map((l) => l.trim()).filter(Boolean);
   return rows.some((l) => REPEALED_ROW.test(l)) && rows.every((l) => REPEALED_ROW.test(l) || CHANGE_ROW.test(l));
 };
+// „Abrogat.” cu altceva lipit dedesubt (semnătura, „Anexa nr. 1 Abrogată.”, titlul secțiunii care urmează): nu e un articol rămas.
+const startsRepealed = (unit) => {
+  const rows = (unit.blocks ?? []).filter((b) => b.t !== 'note').flatMap((b) => String(b.text ?? '').split('\n')).map((l) => l.trim());
+  return /^(?:\*+\)\s*)?abrogat[ăe]?(?!\p{L})/iu.test(rows.find((l) => l && !/^\*+\)?$/.test(l)) ?? '');
+};
 const FRAME = /^(?:preambul|formula|nota-)/;
 // Felurile de acte care nu sunt anexa altuia, nici când le lipsește numărul.
 const STANDALONE = /^(?:lege|oug|og|hg|cod|decret|decret-lege|ordin|decizie|hotarare|rectificare|comunicat)(?:-|$)/;
@@ -236,9 +241,16 @@ export class Generation {
     return { kind: text.era > 0 ? 'republished' : 'published', doc: text.doc, since: text.era > 0 ? publication?.mo_date ?? null : null, form: null, text, publication, partial: newer ? null : newest };
   }
 
+  /** Forma mai nouă pe care nu o avem întreagă are totuși articolele actului, nu doar numele: se pot citi la noi. */
+  hasArticles(form) {
+    return !!form?.doc && this.docShallow(form.doc).items.some((it) => it.k === 'u' && !FRAME.test(it.u?.id ?? it.id));
+  }
+
   /** O formă din copia noastră are cam tot textul actului? Fără text publicat, o comparăm cu cea mai lungă formă. */
   isWholeForm(act, form) {
-    const like = this.texts(act.id).at(-1) ?? this.versions(act.id).filter((v) => v.doc).sort((a, b) => (b.chars ?? 0) - (a.chars ?? 0))[0];
+    // Cu textul de atunci: o formă din 2010 nu e incompletă fiindcă actul, republicat în 2015, a crescut.
+    const texts = this.texts(act.id);
+    const like = texts.findLast((t) => t.era > 0 && this.publicationOf(act, t)?.mo_date <= form.valid_from) ?? texts.find((t) => !(t.era > 0)) ?? texts.at(-1) ?? this.versions(act.id).filter((v) => v.doc).sort((a, b) => (b.chars ?? 0) - (a.chars ?? 0))[0];
     return !like || this.isWhole(form, like);
   }
 
@@ -283,6 +295,8 @@ export class Generation {
     for (const it of articles) {
       const u = this.unit(it);
       if (isRepealed(u)) continue;
+      // Nu știm sigur ce a mai rămas din el, deci nu numărăm deloc: Legea nr. 13/2007 nu mai are niciun articol, nici art. 90.
+      if (startsRepealed(u)) return null;
       left.push({ id: u.id, label: u.label });
       if (left.length > max) return null;
     }

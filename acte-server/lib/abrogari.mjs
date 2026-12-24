@@ -2,7 +2,7 @@
 // (ordonanța care abroga a fost respinsă ori declarată neconstituțională), sau numai pentru o parte ori cu o condiție.
 // Pagina, API-ul, MCP-ul și imaginea spun aceeași propoziție, din repealSentence().
 
-import { agree, dateRo } from './format.mjs';
+import { agree, dateRo, plural } from './format.mjs';
 import { commaBelow } from './norm.mjs';
 
 const isWhole = (g, r, effect) => r.effect === effect && r.units_raw == null && g.isConfirmed(r);
@@ -23,7 +23,7 @@ const textOf = (u) => [...(u.blocks || []).map((b) => b.text ?? ''), ...(u.child
 function struckDown(g, act) {
   if (!/^\d+$/.test(act.number_norm ?? '')) return null;
   const said = new RegExp(
-    `constat[ăa] c[ăa] (?:(?:dispozițiile|prevederile) )?(?:Ordonanț[^.;]{1,40}|Leg(?:ea|ii)) nr\\. ?${act.number_norm}(?:/| din [^/;]{4,20}[ /])${act.year}\\b(?:(?!constat[ăa] c[ăa])[^;]){0,700}? (?:este|sunt) neconstituțional`,
+    `constat[ăa] c[ăa] (?:(?:dispozițiile|prevederile) )?(?:Ordonanț[^.;]{1,40}|Leg(?:ea|ii)) nr\\. ?${act.number_norm}(?:/| din [^/;]{4,20}[ /])${act.year}\\b(?:(?!constat[ăa] c[ăa])[^;]){0,700}?(?<! nu) (?:este|sunt) neconstituțional\\p{L}{0,3}(?!\\p{L})(?! (?:în (?!ansamblu|integral|întregime|total)|numai |doar |sub |cu ))`,
     'iu',
   );
   for (const r of g.incoming(act.id).filter((x) => isWhole(g, x, 'ccr_admite'))) {
@@ -58,11 +58,12 @@ export function repealEnd(g, act) {
 /** Propoziția, cu `t` ca șablon (html pe pagină, text simplu în rest) și `link` ca nume al unui act. */
 export function repealSentence(act, end, { today, inForce = false, t, link }) {
   const word = agree(act, 'abrogat', 'abrogată');
+  const will = plural(act) ? 'vor' : 'va';
   const by = link(end.by);
   if (end.day) {
     const day = dateRo(end.day);
     if (end.day <= today) return t`${agree(act, 'Abrogat', 'Abrogată')} de la ${day} prin ${by}.`;
-    return inForce ? t`În vigoare până la ${day}, când va fi ${word} prin ${by}.` : t`Va fi ${word} de la ${day} prin ${by}.`;
+    return inForce ? t`În vigoare până la ${day}, când ${will} fi ${word} prin ${by}.` : t`${will === 'vor' ? 'Vor' : 'Va'} fi ${word} de la ${day} prin ${by}.`;
   }
   if (end.own) return t`Respinsă de Parlament prin ${link(end.own)}.`;
   const doubt = 'Nu am confirmat că e în vigoare.';
@@ -72,6 +73,27 @@ export function repealSentence(act, end, { today, inForce = false, t, link }) {
   if (end.why) return t`${by} ${it} abrogă${/^[,;:]/.test(end.why) ? '' : ' '}${end.why}. ${doubt}`;
   // Poate fi doar pentru o parte (Decretul nr. 199/1955: taxele notarilor), cu o condiție sau întrecută de ce a urmat; datele nu spun care.
   return t`${by} spune că ${it} abrogă, dar nu am confirmat că ${it} abrogă cu totul și că abrogarea se aplică deja.`;
+}
+
+/**
+ * O relație de abrogare totală, confirmată, dar fără efect (încă sau deloc): ce se spune lângă ea, ca să nu contrazică antetul
+ * actului. null la celelalte relații. `row`: continuarea rândului „X abrogă în întregime acest act” (`whole`: „în întregime”
+ * rămâne); `note`: propoziția pentru API și MCP, unde relația apare `total` și `confirmed`.
+ */
+export function repealAside(g, r, { today, link }) {
+  if (r.effect !== 'abroga' || r.scope !== 'total' || r.to_id == null || r.target_ambiguous) return null;
+  const act = g.byId(r.to_id);
+  const end = act ? repealEnd(g, act) : null;
+  if (!end || end.by.id !== r.from_id) return null;
+  const inForce = g.statusView(act, today)?.value === 'in_vigoare';
+  const note = () => repealSentence(act, end, { today, inForce, t: plain, link });
+  if (end.day) return { whole: true, row: `, de la ${dateRo(end.day)}`, note: note() };
+  // Repus în vigoare (Legea nr. 2/1968) sau abrogat abia când se întâmplă ceva: actul e în vigoare, cu dovadă.
+  if (inForce) return { whole: true, row: ' (abrogarea nu are efect: actul e în vigoare)', note: `Abrogarea prin ${link(end.by)} nu are efect: ${link(act)} e în vigoare.` };
+  if (end.rejected || end.struck) return { whole: true, row: ' (abrogarea nu mai are efect)', note: note() };
+  if (end.own) return { whole: true, row: '', note: `${link(act)} a fost respinsă de Parlament prin ${link(end.own)}.` };
+  if (end.why) return { whole: false, row: `${/^[,;:]/.test(end.why) ? '' : ' '}${end.why}`, note: note() };
+  return { whole: false, row: `, dar nu am confirmat că ${agree(act, 'îl', 'o')} abrogă cu totul și că abrogarea se aplică deja`, note: note() };
 }
 
 /** Șablon de text simplu, pentru API și imagine. */

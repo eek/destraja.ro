@@ -51,6 +51,8 @@ test('citări', () => {
   assert.deepEqual(parseCitation('OUG 34/2024'), { kind: 'oug', number: '34', year: 2024 });
   assert.deepEqual(parseCitation('O.U.G. nr. 34 din 2024'), { kind: 'oug', number: '34', year: 2024 });
   assert.deepEqual(parseCitation('Legea 198/2023'), { kind: 'lege', number: '198', year: 2023 });
+  assert.deepEqual(parseCitation('Legea 82 1991 2008'), { kind: 'lege', number: '82', year: 1991 }, 'doar ordinele comune au mai multe numere');
+  assert.deepEqual(parseCitation('Ordinul 21.813/6.421/2.246/2022'), { kind: 'ordin', number: '21813', year: 2022 });
   assert.deepEqual(parseCitation('L198/2023'), { kind: 'lege', number: '198', year: 2023 });
   assert.deepEqual(parseCitation('HG nr. 1.234/2022'), { kind: 'hg', number: '1234', year: 2022 });
   assert.deepEqual(parseCitation('Hotărârea Guvernului nr. 1234 din 12 mai 2022'), { kind: 'hg', number: '1234', year: 2022 });

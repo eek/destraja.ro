@@ -265,7 +265,7 @@ export function askedUnit(q) {
   if (court) return court;
   let m;
   if ((m = /^anexa (?:nr\.? ?)?(\d+(?:\^\d+)?)$/.exec(t))) return `anexa-${m[1]}`;
-  if ((m = /^(?:art(?:icolul|icol)?\.? ?)?(\d+(?:\^\d+[a-z]?)?|unic|[ivxlc]+)(?:,? ?alin(?:eatul)?\.? ?\(?(\d+(?:\^\d+)?)\)?)?$/.exec(t)))
+  if ((m = /^(?:art(?:icolul|icol)?\.? ?)?(\d+(?:\^(?:\d+[a-z]?|[a-z]))?|unic|[ivxlc]+)(?:,? ?alin(?:eatul)?\.? ?\(?(\d+(?:\^\d+)?)\)?)?$/.exec(t)))
     return `art-${/^[ivxlc]+$/.test(m[1]) ? romanToInt(m[1]) : m[1]}${m[2] ? `/alin-${m[2]}` : ''}`;
   return null;
 }

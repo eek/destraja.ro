@@ -22,8 +22,8 @@ type Mo = { part: string | null; number: number | null; bis: boolean; date: stri
 /** Când aproape toate articolele unui act au fost abrogate: câte și care au rămas; `note` spune asta în română. */
 type ArticlesLeft = { total: number; repealed: number; left: { id: string; label: string }[]; since: string | null; note: string };
 /** O formă consolidată mai nouă decât textul arătat, pe care copia noastră nu o are întreagă. */
-type MissedForm = { form_id: number; valid_from: string; url: string };
-const missedText = (f: MissedForm) => `Portalul Legislativ are o formă consolidată mai nouă, din ${f.valid_from}, dar copia noastră nu are textul ei întreg: ${f.url}.`;
+type MissedForm = { form_id: number; valid_from: string; url: string; text_url?: string };
+const missedText = (f: MissedForm) => `Portalul Legislativ are o formă consolidată mai nouă, din ${f.valid_from}, dar copia noastră nu are textul ei întreg: ${f.url}.${f.text_url ? ` Articolele ei care sunt la noi: version=form-${f.form_id}.` : ''}`;
 /** Numerele unui act semnat de mai multe instituții, fiecare cu al ei; null la actele cu un singur număr. */
 type JointNumber = { number: string; year: number | null; issuer: string | null };
 type ActRef = { act_id: string; cite: string; title: string | null; kind: string; kind_label: string; year: number | null; url: string };
@@ -90,6 +90,8 @@ type Relation = {
   published_on: string | null;
   effective_on: string | null;
   via: ActRef | null;
+  /** La o abrogare confirmată, dar fără efect (încă sau deloc): de ce. */
+  note?: string;
 };
 type RelationsBody = { generation: number; data_date: string; act_id: string; dir: 'in' | 'out'; confidence_filter?: string | null; items: Relation[]; next_cursor: string | null };
 type TextUnit = { id: string; label: string; path: string[]; text: string; text_truncated?: boolean; /** Unitatea cerută, când serverul a dat partea mai mare care o conține. */ within?: string };
@@ -308,7 +310,7 @@ export function relationView(r: Relation, dir: 'in' | 'out') {
     ...(confirmed ? {} : { confidence_detail: partialRepeal ? 'abrogare parțială, încă neverificată de noi' : (CONFIDENCE_NOTE[r.confidence] ?? 'neconfirmată') }),
     sources,
     ...(confirmed
-      ? {}
+      ? r.note ? { note: r.note } : {}
       : {
           note: `Neconfirmat: ${sources.length ? sources.join(' și ') : 'o sursă'} listează o legătură de tip „${noun}”; ${partialRepeal ? 'abrogările parțiale nu sunt încă verificate de noi, oricâte surse le au' : 'noi nu am confirmat-o'}. Nu o prezenta ca fapt.`,
         }),
@@ -332,6 +334,7 @@ function grouped(views: RelationView[], side: 'by' | 'target') {
     const hit = index.get(key);
     if (hit) {
       if (!hit.changes.includes(change)) hit.changes.push(change);
+      if (x.note && !hit.note) hit.note = x.note;
       continue;
     }
     const { effect: _e, effect_label: _l, units: _u, ...rest } = x as Json & { effect: unknown; effect_label: unknown; units: unknown };
@@ -453,7 +456,8 @@ export function unitId(input: string): string | null {
     parts.push(anexa[1] ? `anexa-${anexa[1]}` : 'anexa');
     rest = t.slice(anexa[0].length).trim();
   }
-  const art = new RegExp(`^(?:art(?:icolul|icol|\\.)?|art)\\s*${num}`).exec(rest);
+  // „art. 295^28a”, „art. 160^a”: litera de după indice e parte din număr.
+  const art = /^(?:art(?:icolul|icol|\.)?|art)\s*(\d+(?:\^(?:\d+(?:[a-z](?![a-z]))?|[a-z](?![a-z])))?|unic)/.exec(rest);
   if (art) {
     parts.push(`art-${art[1]}`);
     rest = rest.slice(art[0].length).trim();
@@ -734,7 +738,7 @@ function textView(t: TextBody, asked: string[]) {
 /** De ce lipsește un articol: e al altui text, citat în act; copia noastră l-a lipit de altele și nu putem spune că nu există; sau nu e în formă. */
 function missingHint(t: TextBody) {
   // Un titlu care își numerotează articolele din nou (`partea-6`, Titlul VI din Legea nr. 99/1999) e text al actului, nu al altei legi.
-  const parts = Object.values(t.elsewhere ?? {}).flat().filter((x) => /^partea-/.test(x.unit));
+  const parts = Object.values(t.elsewhere ?? {}).flat().filter((x) => /^partea-\d+$/.test(x.unit));
   if (parts.length)
     return `Actul are acest număr de articol doar într-o parte a lui care își numerotează articolele din nou de la 1: ${parts.slice(0, 5).map((x) => `${x.id} în ${x.label}`).join('; ')}. Cere partea întreagă (unit=${parts[0].unit}) și citează articolul împreună cu numele părții.`;
   const elsewhere = Object.entries(t.elsewhere ?? {}).map(([id, at]) => `${id} în ${at.slice(0, 5).map((x) => `${x.label} (${x.unit})`).join(', ')}`);

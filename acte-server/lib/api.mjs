@@ -8,7 +8,7 @@ import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate, gazetteText, todayRo, articl
 import { actUrl, robotsFor, blockAnchors, tableRows } from './render.mjs';
 import { articleElsewhere, articleRange, currentId, innerArticles, itemLabel, labelFromId, oversizedUnits, withHeadings, UNIT_ID } from './textul.mjs';
 import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
-import { plain, repealEnd, repealSentence } from './abrogari.mjs';
+import { plain, repealAside, repealEnd, repealSentence } from './abrogari.mjs';
 
 const KIND_WEIGHT = { cod: 6, lege: 5, oug: 5, og: 4, hg: 4, 'decret-lege': 3, 'decizie-ccr': 3 };
 const KIND_RE = /^[a-z0-9-]{1,40}$/;
@@ -317,7 +317,7 @@ export function actJson(g, act, params = {}, today = todayRo()) {
       : null,
     latest_form: latest ? { form_id: latest.form_id, valid_from: latest.valid_from, integrated: latest.integrated, has_text: !!latest.doc, pending } : null,
     // Textul de pe pagina actului și al MCP-ului, cu modificările confirmate care pot lipsi din el.
-    current_text: cur ? { kind: cur.kind, form_id: cur.form?.form_id ?? null, since: cur.since, changes_after: changesJson(g, act, cur.since), missed_form: missedForm(cur) } : null,
+    current_text: cur ? { kind: cur.kind, form_id: cur.form?.form_id ?? null, since: cur.since, changes_after: changesJson(g, act, cur.since), missed_form: missedForm(g, act, cur) } : null,
     publications: g.publications(act.id).filter((p) => p.kind !== 'original').map((p) => ({ portal_id: p.portal_id, kind: p.kind, era: p.era, mo: mo(p) })),
     relations: g.relationCounts(act.id),
     // Pentru MCP (ramura mcp-acte): formele consolidate (cele mai noi întâi) și textele publicate, pentru MCP (get_act, get_act_text).
@@ -360,6 +360,7 @@ export function relationsJson(g, act, params = {}) {
       cur = `${lastRow.published_on || ''}|${lastRow.id}`;
     }
   }
+  const aside = (r) => repealAside(g, r, { today: todayRo(), link: shortCite });
   const items = rows.slice(0, limit).map((r) => {
     const other = dir === 'in' ? g.byId(r.from_id) : r.to_id != null && !r.target_ambiguous ? g.byId(r.to_id) : null;
     const confidence = g.confidence(r);
@@ -372,6 +373,8 @@ export function relationsJson(g, act, params = {}) {
       target_ambiguous: !!r.target_ambiguous, units: r.units, units_raw: r.units_raw, act: actRef(other), cite: other?.cite ?? r.to_cite,
       published_on: r.published_on, effective_on: r.effective_on, via: r.via_id ? actRef(g.byId(r.via_id)) : null,
       evidence: g.evidence(r.id).map((e) => ({ source: e.source, label: e.label })),
+      // Abrogarea scrisă în act e confirmată, dar poate să nu aibă efect: aceeași propoziție ca în antetul actului abrogat.
+      ...(confidence === 'confirmed' && aside(r) ? { note: aside(r).note } : {}),
     };
   });
   const last = rows[limit - 1];
@@ -408,7 +411,9 @@ function consolidatedForm(v) {
 }
 
 /** Forma consolidată de pe portal, mai nouă decât textul arătat, pe care copia noastră nu o are întreagă; altfel null. */
-const missedForm = (cur) => (cur?.partial ? { form_id: cur.partial.form_id, valid_from: cur.partial.valid_from, url: portalUrl(cur.partial.form_id) } : null);
+// `text_url`: ce avem noi din ea, când are articole; altfel e doar numele actului.
+const missedForm = (g, act, cur) =>
+  cur?.partial ? { form_id: cur.partial.form_id, valid_from: cur.partial.valid_from, url: portalUrl(cur.partial.form_id), ...(g.hasArticles(cur.partial) ? { text_url: actUrl(act, `/forma/${cur.partial.valid_from}`) } : {}) } : null;
 
 /** Forma cerută: ultima (implicit: textul de azi, același ca pe pagina actului), publicata, r<era>, o dată, v<formId>. */
 function pickForm(g, act, forma, today) {
@@ -418,7 +423,7 @@ function pickForm(g, act, forma, today) {
     if (out) {
       const newer = g.versions(act.id).find((x) => x.doc && x.valid_from && x.valid_from > today);
       if (newer) out.newer = { form_id: newer.form_id, valid_from: newer.valid_from };
-      out.missed = missedForm(cur);
+      out.missed = missedForm(g, act, cur);
     }
     return out;
   }

@@ -1,5 +1,5 @@
 import type { CdepSheet, Handover } from './cdep';
-import { handedToSenate, stageOf, type StageKey } from './cdep-text';
+import { handedToSenate, registeredAtChamber, stageOf, type StageKey } from './cdep-text';
 import { senateStage, type Phase, type SenateInput } from './open-data-stage';
 
 /**
@@ -236,6 +236,10 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
   let tenDays = false;
   let ccrWhole = false;
   let lawNr: string | null = null;
+  // Prima cameră a votat și a dat proiectul celeilalte: niciun pas de comisie de la ea nu-l mai aduce înapoi.
+  let sentOn = false;
+  const registered = registeredAtChamber(f.timeline);
+  const voter = (c: Chamber, date: string): Chamber => (c === 'Camera Deputaților' && registered && date < registered ? 'Senatul' : c);
 
   for (const t of f.timeline) {
     if (!/^\d{2}\.\d{2}\.\d{4}$/.test(t.data)) continue;
@@ -290,7 +294,7 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
       set('comisii', `Retrimis de plen la comisii${kind}${failed}, pe ${ro(date)}.`);
     } else if (/(^|\s)adoptat[a]? de (catre )?(senat|camera)/.test(p)) {
       const both = /camera deputatilor si (de )?senat/.test(p);
-      const c = chamberInText(p) ?? evChamber ?? at;
+      const c = voter(chamberInText(p) ?? evChamber ?? at, date);
       adoptedBy.add(c);
       const final = both || (split ? adoptedBy.size === 2 : decisional ? c === decisional : adoptedBy.size === 2);
       agenda = [];
@@ -299,10 +303,12 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
         : `${both ? 'Camerele reunite l-au' : `${c} l-a`} adoptat pe ${ro(date)}${votes(p)}.`;
       set(final ? 'adoptat_parlament' : 'adoptat_prima', d, c);
     } else if (/(^|\s)respins[a]? de (catre )?(senat|camera)/.test(p)) {
-      const c = chamberInText(p) ?? evChamber ?? at;
+      const c = voter(chamberInText(p) ?? evChamber ?? at, date);
       const final = !split && decisional ? c === decisional : false;
       agenda = [];
       set(final ? 'respins_definitiv' : 'respins_prima', `${c} l-a respins pe ${ro(date)}${votes(p)}.`, c);
+    } else if (/^inaintat la senat/.test(p)) {
+      sentOn = (folded === 'adoptat_prima' || folded === 'respins_prima') && at === 'Camera Deputaților';
     } else if (/^depunere la secretarul general/.test(p)) {
       set('depus_ccr', `Depusă pe ${ro(date)} la secretarii generali ai Camerelor, pentru eventuale sesizări la Curtea Constituțională.`);
     } else if (/^trimitere la presedintele/.test(p)) {
@@ -382,6 +388,10 @@ export function resolveStatus(bill: { stadiu: string; fisa: CdepSheet; titlu?: s
     at = sheet.at ?? at;
     reexamBy = reexamBy ?? sheet.by ?? null;
     if (reexamBy === 'presedinte') tenDays = true;
+  } else if (sentOn && (foldedNow === 'adoptat_prima' || foldedNow === 'respins_prima') && ['avize', 'comisii', 'raport', 'plen'].includes(sheet.key)) {
+    // Adoptat tacit și trimis Senatului, iar comisia și-a depus raportul abia a doua zi: stadiul fișei a rămas „raport
+    // depus; urmeaza sa intre pe ordinea de zi” (Pl-x 266/2025, din noiembrie 2025; Pl-x 41/2022). Votul rămâne.
+    key = foldedNow;
   } else if ((sheet.key === 'raport' || sheet.key === 'plen') && foldedNow === 'comisii' && supplementary) {
     // Fișa rămâne la „raport depus” după ce plenul îl retrimite comisiei (PL-x 429/2026): pasul de după raport are
     // ultimul cuvânt, până la raportul nou.

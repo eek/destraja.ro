@@ -5,7 +5,7 @@
 import { extractReferences } from '../../scripts/trimiteri/resolver.mjs';
 import { html, richText } from './html.mjs';
 import { norm, numberNorm } from './norm.mjs';
-import { romanToInt } from './textul.mjs';
+import { innerArticles, romanToInt } from './textul.mjs';
 
 // resolver.mjs a pornit deja citirea fișierelor .ts ale site-ului.
 const { aliasPattern } = await import('../../src/lib/citari.ts');
@@ -204,8 +204,8 @@ const pageId = (id) => id.replace(/^art-([ivxlc]+)(?=$|[\^/])/, (_, r) => `art-$
  * ultimul). Paginile (linker) și XML-ul (akn.mjs) citesc aceleași trimiteri.
  * Funcția primește blocurile și id-ul unității în care stau.
  *   here(id)                 adresa unei unități din textul arătat, sau null
- *   inner                    innerArticles (textul.mjs): articolele scrise într-o anexă au pe pagină adresa anexei; fără el,
- *                            trimiterile spre ele poartă doar `bare`
+ *   inner                    true: articolele scrise într-o anexă au pe pagină adresa anexei (textul.mjs, innerArticles);
+ *                            altfel, trimiterile spre ele poartă doar `bare`
  *   actHref(act, id, scris)  adresa altui act; `scris`: id-ul cu cifrele romane ale textului
  *   roman                    id-urile articolelor cu cifre romane (textul.mjs, romanArticles), sau null
  *   added                    notele din afara articolelor (textul.mjs, addedNotes), sau nimic
@@ -281,11 +281,15 @@ export function refFinder(g, act, { here, actHref, roman, added, inner, date }) 
       if (note && r.via === 'explicit_self' && !hostNamed(text, r, act, unit.own)) return;
       // „art. 5”, „art. 5 din prezenta lege” într-un act cu articole romane nu e articolul V: textul e al legii modificate.
       if (r.kind === 'internal' && (!id || (roman && /^art-\d/.test(id) && (r.via === 'bare_internal' || roman.has(id.split('/')[0]))))) return;
-      // Într-un regulament anexat sau un titlu care își numerotează articolele din nou, „art. 5” e articolul lui, dacă are unul
-      // singur cu acest număr. Titlul „Articolul 5” nu trimite la el însuși.
+      // Într-un regulament anexat, „art. 5” e articolul lui, dacă are unul singur cu acest număr. Titlul „Articolul 5” nu
+      // trimite la el însuși.
       const after = text.slice(r.end, r.end + 110);
       const ofText = OWN_TEXT.test(after);
       const bare = !OF_ACT.test(after) && (r.via === 'bare_internal' || (r.via === 'explicit_self' && ofText));
+      // Într-un titlu care își numerotează articolele din nou (`partea-7`), „art. 9” nu e al legii, dar nici sigur al titlului:
+      // „La articolul 7 alineatul (2) se abrogă …” e al legii modificate. Rămâne text. La fel „art. X din prezentul act
+      // normativ”, când și titlul are un articol cu acest număr.
+      if (r.kind === 'internal' && /^art-/.test(id) && unit.again && (bare || unit.again().has(pageId(id).split('/')[0]))) return;
       const inside = bare && r.kind === 'internal' && /^art-/.test(id) && !note ? unit.inner?.() : null;
       const printed = inside?.get(pageId(id).split('/')[0]);
       const heading = /^[\s„"”«]*$/u.test(text.slice(text.lastIndexOf('\n', r.start - 1) + 1, r.start)) && !/^\s*\p{Ll}/u.test(after);
@@ -315,7 +319,7 @@ export function refFinder(g, act, { here, actHref, roman, added, inner, date }) 
   const headingsIn = (blocks) => {
     const found = new Map();
     for (const b of blocks) for (const line of b.t && b.t !== 'p' ? [] : String(b.text ?? '').split('\n')) {
-      const id = inner('x', [{ t: 'p', text: line }])[0]?.slice(2);
+      const id = innerArticles('x', [{ t: 'p', text: line }])[0]?.slice(2);
       if (id) found.set(id, (found.get(id) ?? 0) + 1);
     }
     return found;
@@ -335,11 +339,14 @@ export function refFinder(g, act, { here, actHref, roman, added, inner, date }) 
     let changes = null;
     let places = null;
     let inside = null;
+    const printed = () => (inside ??= headingsIn(blocks));
+    const again = /^partea-\d+$/.test(unitId) ? printed : null;
     const blockAt = (start) => starts.findLastIndex((s) => s != null && s <= start);
     const unit = {
       id: unitId,
-      // Doar în anexe și în titlurile numerotate din nou: în preambulul unei decizii, articolele scrise sunt citate din legi.
-      inner: inner && /^(?:anexa|partea-)/.test(unitId) ? () => (inside ??= headingsIn(blocks)) : null,
+      again,
+      // Doar în anexe: în preambulul unei decizii, articolele scrise sunt citate din legi.
+      inner: inner && /^anexa/.test(unitId) ? printed : null,
       changes: () => (changes ??= changesOf(g, all, [...blocks, ...(added?.get(unitId) ?? [])])),
       at: (start) => (places ??= placesOf(blocks))[blockAt(start)],
       // Ziua hotărârii: scrisă în rândul ei sau în cele de deasupra.
@@ -351,7 +358,7 @@ export function refFinder(g, act, { here, actHref, roman, added, inner, date }) 
     };
     const list = spans(text.join('\n'), false, unit);
     return blocks.map((b, i) => {
-      if (b.t === 'note') return spans(b.text ?? '', true, { changes: () => [{ day: writtenOn(b.text ?? '') ?? '', alin: new Set(), lit: new Set() }], at: () => null, own });
+      if (b.t === 'note') return spans(b.text ?? '', true, { changes: () => [{ day: writtenOn(b.text ?? '') ?? '', alin: new Set(), lit: new Set() }], at: () => null, own, again });
       if (starts[i] == null) return null;
       const length = (b.text ?? '').length;
       return list.filter((s) => s.start < starts[i] + length && s.end > starts[i]).map((s) => ({ start: Math.max(0, s.start - starts[i]), end: Math.min(length, s.end - starts[i]), href: s.href, ...(s.bare && { bare: true }), ...(s.units && { units: s.units }) }));

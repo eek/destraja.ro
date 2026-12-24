@@ -73,7 +73,7 @@ const DOCS = {
 // Un ordin cu un regulament anexat și un titlu care își numerotează articolele din nou (Titlul VI din Legea nr. 99/1999).
 DOCS[ID.anexat] = [
   art(1, 'Se aprobă regulamentul.'), art(2, 'Se aplică art. 1.'), art(7, 'Prezentul ordin se publică.'),
-  { k: 'u', u: { id: 'partea-6', kind: 'partea', label: 'Titlul VI', blocks: p('Articolul 1', 'Se aplică art. 2.', 'Articolul 2', 'Al doilea.') } },
+  { k: 'u', u: { id: 'partea-6', kind: 'partea', label: 'Titlul VI', blocks: [...p('Articolul 1', '1. La articolul 7 alineatul (2), se abrogă litera d).', 'Se aplică art. 2, art. 9 și art. 7 din prezenta lege, dar și art. 2 din prezenta lege.', 'Articolul 2', 'Al doilea.'), { t: 'note', text: '(la 01-05-2003, Alin. (1) al art. 8 [de la art. 2 din prezentul act normativ] a fost modificat.)' }] } },
   unit('anexa-1', 'Anexa nr. 1', 'Regulament', 'Articolul 1', '(1) Se aplică art. 2 și art. 7.', '(2) Potrivit art. 2 din prezentul regulament, art. 7 din prezenta lege și art. 2 în prezenta lege.', 'Articolul 2', 'Al doilea.', 'Organizarea secției\nArt. 3', 'Art.3', 'Art. 3 nu se aplică înainte de art. 2.'),
   unit('anexa-2', 'Anexa nr. 2', 'Lista prevăzută la art. 2.'),
   unit('anexa-3', 'Anexa nr. 3', 'Capitolul I', 'Art. 1. - Prima.', 'Capitolul II', 'Art. 1. - Se aplică art. 1, art. 2 și art. 9 din prezentele norme.'),
@@ -186,10 +186,14 @@ test('„art. 3 din prezenta lege”, într-un act cu articole romane, nu e arti
   assert.deepEqual(links(ID.romane, 'art-1'), ['art. III → #art-3']);
 });
 
-test('„art. 2” dintr-un regulament anexat sau dintr-un titlu numerotat din nou e articolul lui, nu al legii', () => {
+test('„art. 9” dintr-un titlu care își numerotează articolele din nou rămâne text; „art. 7 din prezenta lege” e al legii', () => {
+  // Legea nr. 247/2005, OG nr. 86/2003: al titlului, al legii modificate sau al legii? Cu articolul 2 are și titlul unul.
+  assert.deepEqual(links(ID.anexat, 'partea-6'), ['art. 7 → #art-7']);
+});
+
+test('„art. 2” dintr-un regulament anexat e articolul lui, nu al ordinului care îl aprobă', () => {
   assert.deepEqual(links(ID.anexat, 'anexa-1'), ['art. 2 → #anexa-1/art-2', 'art. 7 → #art-7', 'art. 2 → #anexa-1/art-2', 'art. 7 → #art-7', 'art. 2 → #art-2', 'Art. 3 → #anexa-1/art-3', 'art. 2 → #anexa-1/art-2'], 'regulamentul nu are articolul 7');
   assert.deepEqual(links(ID.anexat, 'anexa-3'), ['art. 2 → #art-2'], 'două articole 1 în normă; articolul 9 nu e în ea');
-  assert.deepEqual(links(ID.anexat, 'partea-6'), ['art. 2 → #partea-6/art-2']);
   assert.deepEqual(links(ID.anexat, 'anexa-2'), ['art. 2 → #art-2'], 'o anexă fără articolele ei');
   assert.deepEqual(links(ID.anexat, 'art-2'), ['art. 1 → #art-1']);
 });

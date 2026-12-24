@@ -208,7 +208,8 @@ export function createActeServer(opts) {
 
   const htmlR = (status, body, extra = {}) => ({ status, body, headers: { ...(release.launched ? {} : { 'X-Robots-Tag': 'noindex, follow' }), 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': status === 200 ? PAGE_CC : status >= 500 ? 'no-store' : SHORT_CC, ...extra } });
   const jsonR = (status, obj, extra = {}) => ({ status, body: JSON.stringify(obj), headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': status === 200 ? API_CC : status >= 500 ? 'no-store' : SHORT_CC, ...extra } });
-  const redirect = (to, status = 301) => ({ status, body: '', headers: { Location: to, 'Cache-Control': status === 301 ? 'public, max-age=86400' : 'no-store' }, compress: false });
+  // Cinci minute, ca paginile: o adresă scurtă poate duce la alt act după o generație nouă, iar o zi în cache ar ține-o greșită.
+  const redirect = (to, status = 301) => ({ status, body: '', headers: { Location: to, 'Cache-Control': status === 301 ? 'public, max-age=300' : 'no-store' }, compress: false });
   const noindex = (r) => ((r.headers['X-Robots-Tag'] = 'noindex, follow'), r);
 
   const tpl = release.template;

@@ -72,7 +72,7 @@ const REMARKS: Record<string, OugRemark> = {
       },
     ],
     checked: '2026-12-24',
-    covers: 'Monitorul Oficial până la nr. 1052 din 23 decembrie, fără numerele bis',
+    covers: 'Monitorul Oficial până la nr. 1054 din 24 decembrie, fără numerele bis',
     reviewFrom: '2027-01-01',
   },
 };

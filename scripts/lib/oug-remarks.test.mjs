@@ -27,7 +27,7 @@ test('fiecare observație e la o ordonanță cu pagină, cu surse și cu date î
 test('OUG nr. 54/2026: rândul despre verificare, înainte și după 1 ianuarie 2027', () => {
   const before = ougRemark('oug-54-2026', '2026-12-31');
   assert.equal(before.outdated, false);
-  assert.equal(before.status, 'Verificat pe 24 decembrie 2026: Monitorul Oficial până la nr. 1052 din 23 decembrie, fără numerele bis.');
+  assert.equal(before.status, 'Verificat pe 24 decembrie 2026: Monitorul Oficial până la nr. 1054 din 24 decembrie, fără numerele bis.');
   const after = ougRemark('oug-54-2026', '2027-01-01');
   assert.equal(after.outdated, true);
   assert.match(after.status, /Textul e scris înainte de 1 ianuarie 2027 și n-a mai fost verificat de atunci\.$/);

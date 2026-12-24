@@ -1,0 +1,219 @@
+{
+  "slug": "plx-508-2025",
+  "billId": "PL-x 508/2025",
+  "updatedAt": "2026-12-24T10:08:10.658Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L494FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Fermierii vor putea stropi culturile cu drona, anunțând autoritatea cu 48 de ore înainte",
+      "summaryTlDr": "Oamenii care locuiesc sau lucrează lângă terenurile tratate pot fi expuși la pesticide pulverizate din dronă fără ca produsul să fi fost evaluat pentru acest mod de aplicare și fără ca textul să ceară avertizarea lor. Ideea e utilă pentru fermieri, dar excepția „provizorie” nu are termen final și contrazice regula europeană.",
+      "scores": {
+        "agy": 6,
+        "claude": 6,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/500/00/8/se649.pdf",
+      "source": "cdep.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Fermierii pot stropi culturile cu drone, cu mai puține aprobări",
+      "summaryTlDr": "Scopul e legitim și util: dronele agricole au nevoie de un cadru clar. Textul votat de Senat ocolește însă regimul european al pulverizării aeriene, trimite la un regulament UE greșit și permite folosirea cu drona a pesticidelor neevaluate pentru acest mod de aplicare, ceea ce creează risc de infringement și de afectare a mediului.",
+      "scores": {
+        "agy": 6,
+        "claude": 6,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_riscant",
+      "headline": "Fermierii nu mai anunță Oficiul Fitosanitar înainte de stropirea cu drona, iar registrul zborurilor dispare",
+      "summary": "Senatul a scos notificarea cu 48 de ore înainte și registrul zborurilor cu drone și a scos dronele de sub regulile stropirii aeriene. Fermierii au mai puține formalități, dar autoritățile află mai greu cine, unde și cu ce stropește.",
+      "changes": [
+        {
+          "title": "Dispare notificarea fitosanitară cu 48 de ore înainte",
+          "text": "Art. 9¹: fermierii nu mai anunță Oficiul Fitosanitar Județean despre teren, produs, doză și dată. Scapă de o formalitate, dar autoritatea nu mai știe dinainte unde se stropește.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 9¹ alin. (6)-(7) din forma inițiatorului",
+          "before": "doar în baza unei notificări transmise către Oficiul Fitosanitar Județean, cu cel puțin 48 de ore înainte de începerea operațiunii.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Dispare registrul operatorilor și al zborurilor cu drone",
+          "text": "Nu se mai înființează registrul cu operatorii, dronele, zborurile, produsele și dozele. Controlul de la alin. (7) trimite totuși la un „registru” pe care articolul nu îl mai definește.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 9¹ alin. (9) din forma inițiatorului",
+          "before": "(9) Se înființează, în cadrul Autorității Naționale Fitosanitare, Registrul Național al Operatorilor Autorizați ai Zborurilor cu Aeronave Fără Pilot la Bord, în care se înscriu:",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Dronele ies de sub regulile stropirii din avion",
+          "text": "Art. 9¹ alin. (1) spune acum expres că stropirea cu drona nu urmează regimul de la art. 9, aplicabil avioanelor și elicopterelor, ci doar condițiile din noul articol.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 9¹ alin. (1)",
+          "before": null,
+          "after": "nu se supune regimului specific tratamentelor aeriene cu avion sau elicopter prevăzut la art.9.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Drona este tratată ca un echipament terestru",
+          "text": "Art. 9¹ alin. (2) asimilează drona echipamentelor terestre la autorizare, operare și utilizare, deși art. 3 lit. e) o include la pulverizarea aeriană. Regulile devin contradictorii.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 9¹ alin. (2)",
+          "before": null,
+          "after": "În sensul prezentei legi, din perspectiva autorizării, operării și utilizării, aeronava fâră pilot la bord este asimilată echipamentelor terestre.",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Produsele autorizate în alte state UE, recunoscute automat",
+          "text": "Art. 9¹ alin. (6): produsele autorizate în alte state UE pentru drone sunt recunoscute automat. Firmele pot avea acces mai rapid la ele, dar textul nu prevede o evaluare națională și poate intra în conflict cu dreptul UE.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 9¹ alin. (6)",
+          "before": null,
+          "after": "Autoritatea Națională Fitosanitară recunoaște automat produsele de protecție a plantelor autorizate în alte state membre ale Uniunii Europene pentru aplicare cu aeronave fâră pilot la bord",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Produse autorizate doar pentru aplicare terestră pot fi folosite cu drona, fără termen-limită",
+            "major": true,
+            "article": "art. 9¹ alin. (6)"
+          },
+          {
+            "text": "Recunoașterea automată a produselor din alte state UE poate contrazice regulamentul european",
+            "major": true,
+            "article": "art. 9¹ alin. (6)"
+          },
+          {
+            "text": "Drona e pulverizare aeriană, dar scapă de art. 9 și e asimilată echipamentelor terestre",
+            "major": true,
+            "article": "art. 3 lit. e) și art. 9¹ alin. (1)-(2)"
+          },
+          {
+            "text": "Lipsesc distanțe minime față de locuințe, școli, ape și stupine",
+            "major": true,
+            "article": "art. 9¹"
+          },
+          {
+            "text": "Vecinii și apicultorii nu trebuie informați înainte de stropire",
+            "major": true,
+            "article": "art. 9¹"
+          },
+          {
+            "text": "Nu există limite de vânt pentru stropirea cu drona",
+            "major": true,
+            "article": "art. 9¹"
+          },
+          {
+            "text": "Autoritatea fitosanitară nu este anunțată înainte de tratament",
+            "major": true,
+            "article": "art. 9¹"
+          },
+          {
+            "text": "Controlul se bazează pe un registru pe care articolul nu îl definește",
+            "major": true,
+            "article": "art. 9¹ alin. (7)"
+          },
+          {
+            "text": "Certificatele și instruirea pot însemna costuri pentru micii fermieri",
+            "major": true,
+            "article": "art. 9¹ alin. (3)"
+          },
+          {
+            "text": "Zborul în zone restricționate trimite la un regulament UE fără legătură cu dronele",
+            "major": false,
+            "article": "art. 9¹ alin. (5)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Fermierii și firmele pot folosi legal drone pentru tratamente agricole și silvice",
+            "major": true,
+            "article": "art. 9¹ alin. (1)"
+          },
+          {
+            "text": "Piloții au nevoie de certificat, iar operatorii de instruire specifică",
+            "major": true,
+            "article": "art. 9¹ alin. (3)"
+          },
+          {
+            "text": "Regula de bază cere produse autorizate expres pentru drone, pe baza studiilor",
+            "major": true,
+            "article": "art. 9¹ alin. (6)"
+          },
+          {
+            "text": "Lista produselor autorizate pentru drone se publică și se actualizează online",
+            "major": false,
+            "article": "art. 9¹ alin. (6)"
+          },
+          {
+            "text": "În urgențe, notificarea pentru zone restricționate se poate face cu două ore înainte",
+            "major": false,
+            "article": "art. 9¹ alin. (4)"
+          },
+          {
+            "text": "Oficiile fitosanitare județene fac controale periodice asupra produselor utilizate",
+            "major": false,
+            "article": "art. 9¹ alin. (7)"
+          },
+          {
+            "text": "Guvernul trebuie să adopte normele de aplicare în 90 de zile",
+            "major": false,
+            "article": "art. II"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 13,
+        "removed": 21,
+        "same": 0.52
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "74e11b6c38994ae6",
+        "b": "724f64e8e4f3edff",
+        "findings": "a7f3c1befe10dc0d",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-24T10:08:10.658Z"
+    }
+  ]
+}

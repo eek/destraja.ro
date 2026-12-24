@@ -35,7 +35,7 @@
     "plainTitle": "Scutire de impozit și amortizare rapidă pentru firmele care administrează parcuri industriale",
     "summaryTlDr": "Este o facilitate fiscală țintită și, în esență, benignă: banii reinvestiți în drumuri, utilități, clădiri și energie verde din parc sunt scutiți de impozit pe profit timp de 2 ani. Textul are însă o eroare de numerotare în Codul fiscal și câteva goluri de redactare. Impactul bugetar nu este cuantificat deloc, deși urgența este cerută.",
     "initiatorClaim": "Inițiatorii spun că administratorul parcului finanțează infrastructura comună, dar nu are nicio facilitate la impozitul pe profit pentru ea, iar construcțiile și utilitățile se amortizează lent. Propun stimularea investițiilor private în parcuri, mai ales în județele slab dotate.",
-    "realityCheck": "Art. 20^1 nou scutește de impozit profitul reinvestit de administrator în active eligibile din parc, timp de 2 ani de la acordarea titlului. Ca alternativă, permite amortizarea accelerată (50% în primul an), fără cumul pe același activ. Pentru parcurile existente, termenul curge de la intrarea în vigoare a legii, deci toate cele circa 120 de parcuri primesc 2 ani noi. Chichițele: alineatul inserat în art. 22 Cod fiscal poartă un număr deja ocupat, construcțiile rămân formal supuse amortizării liniare (art. 28 alin. 5 lit. a), iar recuperarea facilității nu are excepțiile pe care le prevede regimul general (reorganizare, faliment, distrugere).",
+    "realityCheck": "Art. 20^1 nou scutește de impozit profitul reinvestit de administrator în active eligibile din parc, timp de 2 ani de la acordarea titlului. Ca alternativă, permite amortizarea accelerată (50% în primul an), fără cumul pe același activ. Pentru parcurile existente, termenul curge de la intrarea în vigoare a legii, deci toate cele circa 120 de parcuri primesc 2 ani noi, însă în Codul fiscal amortizarea accelerată rămâne legată de primii 2 ani de la acordarea titlului. Chichițele: alineatul inserat în art. 22 Cod fiscal poartă un număr deja ocupat, construcțiile rămân formal supuse amortizării liniare (art. 28 alin. 5 lit. a), iar recuperarea facilității nu are excepțiile pe care le prevede regimul general (reorganizare, faliment, distrugere).",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
@@ -158,5 +158,50 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-10T07:59:15.927Z",
+    "checkedAt": "2026-12-24T12:21:10.915Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Art. 20^1 nou scutește de impozit profitul reinvestit de administrator în active eligibile din parc, timp de 2 ani de la acordarea titlului. Ca alternativă, permite amortizarea accelerată (50% în primul an), fără cumul pe același activ. Pentru parcurile existente, termenul curge de la intrarea în vigoare a legii, deci toate cele circa 120 de parcuri primesc 2 ani noi. Chichițele: alineatul inserat în art. 22 Cod fiscal poartă un număr deja ocupat, construcțiile rămân formal supuse amortizării liniare (art. 28 alin. 5 lit. a), iar recuperarea facilității nu are excepțiile pe care le prevede regimul general (reorganizare, faliment, distrugere).",
+        "proofs": [
+          {
+            "wrong": "toate cele circa 120 de parcuri primesc 2 ani noi.",
+            "why": "Noul alineat din Codul fiscal nu repornește termenul pentru amortizarea accelerată, care rămâne legată de primii 2 ani de la acordarea titlului, deci parcurile mai vechi nu au sigur 2 ani noi pentru ea.",
+            "quote": "puse în funcțiune în primii 2 ani de la data acordării titlului de parc industrial",
+            "article": "art. II pct. 2 (art. 28 alin. (5^1) Cod fiscal)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Primesc parcurile vechi 2 ani noi și pentru amortizare?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Pentru parcurile existente, cei 2 ani curg de la intrarea în vigoare a legii, deci toate cele circa 120 de parcuri primesc 2 ani noi.",
+            "said": "Pentru parcurile existente, termenul curge de la intrarea în vigoare a legii, deci toate cele circa 120 de parcuri primesc 2 ani noi."
+          },
+          {
+            "model": "agy",
+            "says": "Codul fiscal leagă amortizarea accelerată tot de primii 2 ani de la acordarea titlului, în contradicție cu regula pentru parcurile existente.",
+            "said": "în timp ce art. 28 alin. (5^1) din Codul fiscal rămâne ancorat rigid în «primii 2 ani de la data acordării titlului»"
+          },
+          {
+            "model": "codex",
+            "says": "Termenul repornește doar în legea parcurilor, nu și în Codul fiscal, ceea ce creează o contradicție pentru parcurile titulare de peste 2 ani.",
+            "said": "Noul art. 28 alin. (5^1) păstrează calculul de la acordarea titlului, ceea ce creează o contradicție pentru parcurile titulare de peste doi ani."
+          }
+        ],
+        "text": "Art. IV alin. (2) repornește termenul doar pentru art. 20^1, dar noul art. 28 alin. (5^1) din Codul fiscal leagă amortizarea accelerată tot de primii 2 ani de la acordarea titlului. Au dreptate Gemini și ChatGPT.",
+        "article": "art. II pct. 2 (art. 28 alin. (5^1) Cod fiscal)",
+        "quote": "puse în funcțiune în primii 2 ani de la data acordării titlului de parc industrial"
+      }
+    ]
   }
 }

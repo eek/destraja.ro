@@ -1,0 +1,128 @@
+{
+  "slug": "plx-504-2025",
+  "billId": "PL-x 504/2025",
+  "updatedAt": "2026-12-24T10:05:46.933Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2025/25L444FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Primăriile se pot împrumuta la stat pentru căldură și proiecte europene neterminate",
+      "summaryTlDr": "Nu ia nimănui un drept și nu introduce taxe: ajută localitățile să nu rămână fără căldură și să nu piardă bani europeni. Dar banii sunt împrumut cu dobândă, nu ajutor gratuit, iar ratele se plătesc ani la rând din bugetele locale.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2025/500/00/4/se642.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Primăriile primesc mai mult timp pentru împrumuturi de la stat, inclusiv pentru căldura de la termoficare",
+      "summaryTlDr": "Lege tehnică de aprobare a unei ordonanțe care a prelungit până la 31.12.2025 accesul primăriilor la împrumuturi ieftine din Trezorerie și a adăugat o linie de 250 mil. lei pentru termoficare. Riscul e mic. Problemele reale sunt fișa financiară goală, derogarea de la limita de îndatorare și faptul că aprobarea vine după ce termenele au expirat și plafoanele au fost deja modificate prin OUG 77/2025.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat ordonanța fără schimbări de fond; diferă doar titlul și datele de identificare",
+      "summary": "Senatul a păstrat aprobarea simplă a OUG 58/2025. S-au corectat titlul și datele de publicare ale ordonanței, fără efect asupra banilor, drepturilor sau obligațiilor cetățenilor și firmelor.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Credit pe termen lung pentru facturi restante și pierderi din termoficare, suportat din bugetul local",
+            "major": true,
+            "article": "art. 1 alin. (1) lit. f) din OUG 25/2025"
+          },
+          {
+            "text": "Împrumuturile derogă de la limita de îndatorare și de la plafoanele anuale de finanțare",
+            "major": true,
+            "article": "art. 1 alin. (1) din OUG 25/2025"
+          },
+          {
+            "text": "Fără plafon individual la lit. a)-d): localitățile mici se pot îndatora excesiv",
+            "major": true,
+            "article": "art. 1 alin. (1) lit. a)-d) din OUG 25/2025"
+          },
+          {
+            "text": "Pragul de 80.001 locuințe racordate țintește Bucureștiul, care poate lua 40% din linie",
+            "major": true,
+            "article": "art. 1 alin. (2) lit. f) pct. (vi)-(vii) din OUG 25/2025"
+          },
+          {
+            "text": "Termenele au expirat la 31.12.2025; aprobarea nu mai ajută solicitanți noi",
+            "major": false,
+            "article": "art. 1 alin. (1) și (3) din OUG 25/2025"
+          }
+        ],
+        "good": [
+          {
+            "text": "Până la 250 milioane lei pentru termoficare în sezonul 2025-2026",
+            "major": true,
+            "article": "art. 1 alin. (1) lit. f) din OUG 25/2025"
+          },
+          {
+            "text": "Firmele din proiecte europene întârziate au șanse mai mari să fie plătite",
+            "major": true,
+            "article": "art. 1 alin. (1) din OUG 25/2025"
+          },
+          {
+            "text": "Primăriile pot evita returnarea fondurilor europene",
+            "major": true,
+            "article": "art. 1 alin. (1) din OUG 25/2025"
+          },
+          {
+            "text": "Plafoane pe localitate la termoficare: 100, respectiv 50 de milioane lei",
+            "major": true,
+            "article": "art. 1 alin. (2) lit. f) pct. (vi)-(vii) din OUG 25/2025"
+          },
+          {
+            "text": "Localitățile au avut mai mult timp pentru cereri și documente, până la 31.12.2025",
+            "major": false,
+            "article": "art. 1 alin. (1) și (3) din OUG 25/2025"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "37cefba2f9d7ccf8",
+        "b": "7bb983e724ff4da7",
+        "findings": "74a3bfc682b1b4b9",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-24T10:05:46.933Z"
+    }
+  ]
+}

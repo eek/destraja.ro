@@ -1,0 +1,161 @@
+{
+  "slug": "plx-127-2024",
+  "billId": "PL-x 127/2024",
+  "updatedAt": "2026-12-24T10:11:45.327Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2023/23L749FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Scutirea de impozit auto, limitată la 2.000 cm³, dar alte scutiri dispar din lege",
+      "summaryTlDr": "Veteranii, văduvele de război și foștii deținuți politici cu mașini peste 2.000 cm³ ar pierde toată scutirea, iar persoanele cu handicap grav, accentuat sau cu invaliditate de gradul I ar câștiga una integrală. Fiindcă rescrie tot alin. (1), proiectul șterge și scutirile pentru transportul public, instituțiile publice, vehiculele istorice și mașinile second-hand din stoc.",
+      "scores": {
+        "agy": 8,
+        "claude": 6,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/100/20/7/se139.pdf",
+      "source": "cdep.ro",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Scutire de impozit auto pentru mașini de până la 2.000 cm³, dar textul a rămas pe numerotarea veche",
+      "summaryTlDr": "Scopul este rezonabil: veteranii și foștii deținuți politici primesc noua scutire doar până la 2.000 cm³, dar actualele lit. e) și f) le păstrează scutirea pentru mașini mari, iar persoanele cu handicap grav sau accentuat recapătă scutirea totală. Problema este că forma Senatului modifică lit. a)-c) ale art.469 alin.(1), care după Legea 239/2025 nu mai sunt cele vizate. Adoptat ca atare, textul ar elimina scutirea pentru instituțiile publice, transportul public și vehiculele istorice.",
+      "scores": {
+        "agy": 8,
+        "claude": 6,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Dealerii auto își păstrează scutirea, dar instituțiile și transportul public tot o pierd",
+      "summary": "Inițial se rescria toată lista scutirilor de impozit pe mașini. Acum se înlocuiesc doar lit. a)-c), iar restul rămân în vigoare. Dealerii și veteranii sunt mai protejați, dar instituțiile publice, transportul public și vehiculele istorice tot pierd scutirea.",
+      "changes": [
+        {
+          "title": "Mașinile second-hand ținute ca marfă rămân scutite",
+          "text": "Inițial, noul alin. (1) al art. 469 avea doar lit. a)-c), iar dealerii pierdeau scutirea. Acum se înlocuiesc numai lit. a)-c), deci celelalte scutiri rămân în lege.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 469 alin. (1)",
+          "before": "Alin.(1) al art.469 se modifică și va avea următorul cuprins:",
+          "after": "literele a)-c) se modifică și vor avea următorul cuprins:",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Veteranii păstrează vechea scutire, dar cu texte contradictorii",
+          "text": "Inițial, scutirea fără limită de motor dispărea. Acum lit. f) rămâne în vigoare lângă noua lit. a), limitată la 2.000 cm³. Veteranii și văduvele o pot invoca, dar primăriile pot aplica diferit regulile.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 469 alin. (1) lit. a) și f)",
+          "before": "Alin.(1) al art.469 se modifică și va avea următorul cuprins:",
+          "after": "literele a)-c) se modifică și vor avea următorul cuprins:",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Instituțiile publice pierd scutirea de impozit pentru mijloacele lor de transport",
+            "major": true,
+            "article": "art. 469 alin. (1) lit. a)-c)"
+          },
+          {
+            "text": "Operatorii de transport public urban și suburban ajung să plătească impozit pe vehicule",
+            "major": true,
+            "article": "art. 469 alin. (1) lit. a)-c)"
+          },
+          {
+            "text": "Proprietarii de vehicule istorice pierd scutirea de impozit",
+            "major": true,
+            "article": "art. 469 alin. (1) lit. a)-c)"
+          },
+          {
+            "text": "Veteranii și văduvele au două reguli contradictorii pentru mașinile peste 2.000 cm³",
+            "major": true,
+            "article": "art. 469 alin. (1) lit. a) și f)"
+          },
+          {
+            "text": "Scutirea moștenită de copii nu are limită de timp sau condiție de venit",
+            "major": true,
+            "article": "art. 469 alin. (1) lit. c)"
+          },
+          {
+            "text": "Reducerile vechi de 50% și 25% rămân în lege, deși devin redundante",
+            "major": false,
+            "article": "art. 469 alin. (2^1) și (2^2)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Persoanele cu handicap grav sau accentuat primesc scutire totală până la 2.000 cm³",
+            "major": true,
+            "article": "art. 469 alin. (1) lit. b)"
+          },
+          {
+            "text": "Persoanele cu invaliditate de gradul I devin beneficiari ai scutirii",
+            "major": true,
+            "article": "art. 469 alin. (1) lit. b)"
+          },
+          {
+            "text": "Reprezentanții legali care îngrijesc aceste persoane primesc și ei scutirea totală",
+            "major": true,
+            "article": "art. 469 alin. (1) lit. b)"
+          },
+          {
+            "text": "Scutirea se extinde la persoanele din art. 5 al Decretului-lege 118/1990",
+            "major": true,
+            "article": "art. 469 alin. (1) lit. c)"
+          },
+          {
+            "text": "Copiii care moștenesc mașina foștilor persecutați păstrează scutirea",
+            "major": true,
+            "article": "art. 469 alin. (1) lit. c)"
+          },
+          {
+            "text": "Mașinile second-hand ținute ca marfă de dealeri rămân scutite",
+            "major": true,
+            "article": "art. 469 alin. (1)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 5,
+        "removed": 6,
+        "same": 0.17
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "82ff434374b2f2b3",
+        "b": "ad1b494948e4cb70",
+        "findings": "2d606300624ede84",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-24T10:11:45.327Z"
+    }
+  ]
+}

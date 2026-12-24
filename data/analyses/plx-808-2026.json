@@ -33,7 +33,7 @@
   "consensus": {
     "riskScore": 5,
     "riskLevel": "yellow",
-    "plainTitle": "Relaxarea unor incompatibilități pentru consilieri locali, funcționari și administratori publici",
+    "plainTitle": "Relaxarea unor incompatibilități pentru consilieri locali și administratori publici",
     "summaryTlDr": "Administratorii publici din primării și consilii județene scapă de regimul incompatibilităților până la mandatele rezultate din următoarele alegeri locale, inclusiv cei numiți după 31 august 2026, care cunoșteau deja regula. În plus, consilierul local ar putea deveni consilier personal al viceprimarului din propria comună, pentru că textul nou omite fără explicație cuvântul „viceprimar”. Restul proiectului e în mare parte tehnic sau chiar redundant față de legea în vigoare.",
     "initiatorClaim": "Inițiatorii spun că Legea nr. 180/2026 a extins incompatibilitățile fără limitare teritorială și fără corelare cu Codul administrativ. Ei vor să le limiteze la unitatea administrativ-teritorială în care alesul are mandat, să nu mai sancționeze funcționarii suspendați care lucrează în organizații internaționale și să nu aplice noul regim administratorilor publici cu contracte aflate în derulare.",
     "realityCheck": "Efectul cel mai concret este la art. II: toți administratorii publici, nu doar cei numiți înainte de 31.08.2026, nu mai pot fi declarați incompatibili până la începutul mandatelor din următoarele alegeri locale generale, deci aproximativ până în toamna lui 2028. Le rămân aplicabile doar regulile privind conflictul de interese. La art. 88 alin. (1) lit. i), forma în vigoare îl include deja pe consilierul personal al viceprimarului, iar textul propus îl scoate pentru consilierii locali, deși îl păstrează pe vicepreședintele consiliului județean. Este o relaxare nemotivată și o asimetrie. Totodată, comparația cu forma consolidată arată că lit. i) și j) sunt deja limitate la unitatea în care se exercită mandatul, iar art. 94 alin. (2^4) are deja exact textul propus. Pretextul din expunere este, deci, în parte depășit, iar art. I pct. 3 pare să nu schimbe nimic.",
@@ -152,5 +152,26 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T14:07:35.802Z",
+    "checkedAt": "2026-12-24T12:18:56.533Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Relaxarea unor incompatibilități pentru consilieri locali, funcționari și administratori publici",
+        "proofs": [
+          {
+            "wrong": "consilieri locali, funcționari și administratori publici",
+            "why": "Proiectul nu relaxează nimic pentru funcționarii publici: textul propus pentru art. 94 alin. (2^4) este identic cu cel deja în vigoare.",
+            "quote": "Prevederile alin. (2) lit. a), c) și d) se aplică și în situația în care raportul de serviciu al funcționarului public este suspendat conform legii.",
+            "article": "art. 94 alin. (2^4) din Legea nr. 161/2003, în vigoare (identic cu art. I pct. 3)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

@@ -152,5 +152,55 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:22:08.334Z",
+    "checkedAt": "2026-12-24T12:23:46.133Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Dacă pensionarii militari primesc vreo reducere de impozit",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Pensionarii militari rămân impozitați, spre deosebire de titularii pensiilor de serviciu cu parte contributivă separată.",
+            "said": "pensionarii militari (Legea 223/2015) și beneficiarii Pilonului II/III rămân impozitați, spre deosebire de pensionarii din sistemul public sau de titularii pensiilor de serviciu cu componentă contributivă separată"
+          },
+          {
+            "model": "claude",
+            "says": "Rămân impozitați integral doar cei fără componentă publică, printre care mulți pensionari militari.",
+            "said": "Cei fără componentă publică, de exemplu mulți pensionari militari, rămân impozitați integral."
+          },
+          {
+            "model": "codex",
+            "says": "Doar drepturile exclusiv speciale, fără componentă publică, rămân în regimul de acum.",
+            "said": "pensiile private și drepturile exclusiv speciale fără această componentă rămân în regimul existent"
+          }
+        ],
+        "text": "Textul nu-i numește pe militari. Reducerea se aplică oricărei pensii dintr-o lege specială care are o parte publică evidențiată distinct. Au dreptate Claude și ChatGPT.",
+        "article": "art. I, art. 100¹ alin. (2) din Codul fiscal",
+        "quote": "Pentru pensia stabilită potrivit unei legi speciale care cuprinde o parte corespunzătoare pensiei din sistemul public, determinată potrivit legislației acestui sistem și evidențiată distinct în decizia de pensie sau în evidențele de plată ale instituției competente"
+      },
+      {
+        "topic": "Dacă lipsa sursei de finanțare face legea neconstituțională",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Proiectul nu are sursa de finanțare cerută de art. 138 alin. (5), ceea ce îl expune la neconstituționalitate.",
+            "said": "Propunerea micșorează veniturile bugetare fără sursă de finanțare (art. 138 alin. (5)) și fără fișă financiară."
+          },
+          {
+            "model": "codex",
+            "says": "Art. 138 alin. (5) privește cheltuielile și nu duce automat la neconstituționalitatea unei reduceri de venituri.",
+            "said": "Art. 138 alin. (5), privind cheltuielile, nu justifică automat declararea neconstituționalității unei reduceri de venituri."
+          }
+        ],
+        "text": "Proiectul elimină un impozit, deci reduce venituri, fără să aprobe vreo cheltuială. Textul nu lămurește dacă art. 138 alin. (5) din Constituție se aplică în acest caz.",
+        "article": "art. I, art. 100¹ alin. (1) din Codul fiscal",
+        "quote": "nu se datorează impozit pe venit pentru pensiile prevăzute la art. 45 alin. (1) din Legea nr. 360/2023 privind sistemul public de pensii"
+      }
+    ]
   }
 }

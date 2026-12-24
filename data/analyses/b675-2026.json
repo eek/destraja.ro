@@ -32,10 +32,10 @@
   "consensus": {
     "riskScore": 4.3,
     "riskLevel": "yellow",
-    "plainTitle": "Statul plătește și el penalități, controalele devin anunțate și limitate, iar prima abatere fără pagubă se sancționează de regulă cu avertisment",
+    "plainTitle": "Statul plătește și el penalități, controalele planificate devin anunțate și limitate, iar prima abatere fără pagubă se sancționează de regulă cu avertisment",
     "summaryTlDr": "Este un proiect bun în esență pentru firme: statul plătește penalități când întârzie, controalele au reguli clare și răspunde pentru măsurile anulate. Riscurile reale stau în detalii: lista închisă de excepții de la avertisment, nulitățile pentru formalități combinate cu răspunderea fără culpă și costul bugetar, care nu este încă cuantificat.",
     "initiatorClaim": "Inițiatorii vor să elimine dezechilibrul dintre stat și firme: statul să plătească aceleași accesorii când întârzie, controalele să fie planificate, anunțate, limitate în timp și evidențiate electronic, iar costul măsurilor anulate să cadă pe autoritate. Vor și ca prevenția să se aplice oricărei prime contravenții fără prejudiciu.",
-    "realityCheck": "Art. 6 și noul art. 182¹ CPF introduc accesorii simetrice și plată din oficiu. Art. 8–17 impun notificare cu 15 zile, durată maximă de 30 (15) de zile și RUCE, sub sancțiunea nulității. Art. 18–19 instituie răspunderea obiectivă a autorității, inclusiv pentru onorarii de avocat. Cel mai mare efect secundar vine din art. 25: azi Legea 270/2017 se aplică doar contravențiilor din HG 33/2018, iar după proiect se aplică tuturor contravențiilor constatate de autoritățile de control. Guvernul poate excepta doar 5 categorii închise, iar avertismentul se aplică chiar și când legea specială îl exclude. Urbanismul, ordinea publică și obligațiile cu pagubă greu de cuantificat nu pot fi exceptate.",
+    "realityCheck": "Art. 6 și noul art. 182¹ CPF introduc accesorii simetrice și plată din oficiu. Art. 8–17 impun notificare cu 15 zile pentru controalele planificate, durată maximă de 30 (15) de zile și RUCE, sub sancțiunea nulității. Art. 18–19 instituie răspunderea obiectivă a autorității, inclusiv pentru onorarii de avocat. Cel mai mare efect secundar vine din art. 25: azi Legea 270/2017 se aplică doar contravențiilor din HG 33/2018, iar după proiect se aplică tuturor contravențiilor constatate de autoritățile de control. Guvernul poate excepta doar 5 categorii închise, iar avertismentul se aplică chiar și când legea specială îl exclude. Urbanismul, ordinea publică și obligațiile cu pagubă greu de cuantificat nu pot fi exceptate.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
@@ -173,5 +173,57 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-08T08:23:22.512Z",
+    "checkedAt": "2026-12-24T12:23:04.319Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Statul plătește și el penalități, controalele devin anunțate și limitate, iar prima abatere fără pagubă se sancționează de regulă cu avertisment",
+        "proofs": [
+          {
+            "wrong": "controalele devin anunțate",
+            "why": "Numai controlul planificat se notifică. Controlul inopinat rămâne posibil, de exemplu la sesizări, la pericol pentru persoane sau la munca nedeclarată.",
+            "quote": "Prin excepție de la prevederile art. 9, controlul inopinat poate fi efectuat numai în următoarele situații",
+            "article": "art. 10 alin. (1)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Art. 6 și noul art. 182¹ CPF introduc accesorii simetrice și plată din oficiu. Art. 8–17 impun notificare cu 15 zile, durată maximă de 30 (15) de zile și RUCE, sub sancțiunea nulității. Art. 18–19 instituie răspunderea obiectivă a autorității, inclusiv pentru onorarii de avocat. Cel mai mare efect secundar vine din art. 25: azi Legea 270/2017 se aplică doar contravențiilor din HG 33/2018, iar după proiect se aplică tuturor contravențiilor constatate de autoritățile de control. Guvernul poate excepta doar 5 categorii închise, iar avertismentul se aplică chiar și când legea specială îl exclude. Urbanismul, ordinea publică și obligațiile cu pagubă greu de cuantificat nu pot fi exceptate.",
+        "proofs": [
+          {
+            "wrong": "impun notificare cu 15 zile",
+            "why": "Notificarea cu 15 zile înainte e obligatorie numai pentru controlul planificat, nu pentru toate controalele.",
+            "quote": "Controlul planificat începe numai după notificarea operatorului economic cu cel puțin 15 zile calendaristice înainte de data începerii",
+            "article": "art. 9 alin. (1)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Pot fi scutite de avertisment protecția datelor și a consumatorilor?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Guvernul poate și trebuie să excepteze de la avertisment domenii precum GDPR sau protecția consumatorilor, pe criteriul dreptului UE.",
+            "said": "Guvernul va trebui să includă exhaustiv domeniile în care dreptul UE impune sancțiuni efective, proporționale și disuasive (ex. GDPR, protecția consumatorilor, piața unică, prevenirea spălării banilor)"
+          },
+          {
+            "model": "claude",
+            "says": "Criteriul UE e îngust: actele UE cer sancțiuni efective, dar nu interzic avertismentul, deci protecția datelor nu poate fi exceptată.",
+            "said": "Multe acte UE (protecția consumatorilor, AML, GDPR, siguranța produselor) cer sancțiuni «efective, proporționale și disuasive» fără să interzică expres avertismentul."
+          }
+        ],
+        "text": "Criteriul e cel descris de Claude: dreptul UE trebuie să impună sancțiuni care nu pot fi înlocuite cu avertismentul. Textul nu lămurește dacă GDPR sau protecția consumatorilor intră aici.",
+        "article": "art. 25 pct. 2 (noul art. 10 alin. (3) lit. d) din Legea nr. 270/2017)",
+        "quote": "privesc obligații pentru care dreptul Uniunii Europene impune aplicarea unor sancțiuni care nu pot fi înlocuite cu avertismentul"
+      }
+    ]
   }
 }

@@ -29,7 +29,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532, douaAnexe: 9910533 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -93,6 +93,12 @@ function world(ctx) {
     text(id, 0, [art(1, 'Se aprobă regulamentul.'), art(2, 'Ordonanța intră în vigoare în 30 de zile.'), annex('Regulamentul. '.repeat(400))]);
     form(id, '2014-09-01', [art(1, 'Se aprobă regulamentul, cu modificări.'), art(2, 'Ordonanța intră în vigoare în 30 de zile.'), ...(anexa ? [annex(anexa)] : [])]);
   }
+
+  // Ordinul Casei de Pensii din 2011 (act-128307): anexa 2 e abrogată, iar din anexa 1 a rămas în formă doar titlul.
+  const twoAnnexes = (first, second) => [art(1, 'Se aprobă regulamentele.'), ...[first, second].map((t, i) => ({ k: 'u', u: { id: `anexa-${i + 1}`, kind: 'anexa', label: `Anexa nr. ${i + 1}`, blocks: p(t) } }))];
+  act(ID.douaAnexe, 946, 2011, 'pentru aprobarea a două regulamente (act de test)', '2011-05-04');
+  text(ID.douaAnexe, 0, twoAnnexes('Primul regulament. '.repeat(100), 'Al doilea regulament. '.repeat(100)));
+  form(ID.douaAnexe, '2016-03-17', twoAnnexes('REGULAMENT 04/05/2011', 'Abrogată. Anexa 2 a fost abrogată.'));
 
   // Legea nr. 213/1998: din toată legea a rămas art. 6. La cealaltă n-a mai rămas nimic.
   for (const [id, number, sixth] of [[ID.golita, 917, 'Fac parte din domeniul public și bunurile dobândite de stat.'], [ID.goala, 918, '(1) Abrogat. ...']]) {
@@ -252,6 +258,7 @@ test('forma consolidată fără regulament nu ține loc de text pe pagină, dar 
   assert.deepEqual([kind(ID.regulament), kind(ID.regulament, { articles: true })], ['published', 'consolidated']);
   assert.match(plain(page(ID.regulament)), /are o formă consolidată din 1 septembrie 2014, dar copia noastră nu are textul ei întreg/);
   assert.equal(kind(ID.anexaAbrogata), 'consolidated', 'anexa scrisă ca abrogată nu lipsește');
+  assert.equal(kind(ID.douaAnexe), 'published', 'anexa 2 abrogată nu scuză anexa 1 din care a rămas titlul');
   assert.equal(kind(ID.doarInceput, { articles: true }), 'published', 'forma cu doar preambulul n-are articole de luat');
 });
 

@@ -252,7 +252,13 @@ export class Generation {
     const annexes = parts.filter((x) => x.id.startsWith('anexa'));
     const sum = (key) => annexes.reduce((n, x) => n + x[key], 0);
     const lost = (was, is, ids) => was >= total / 2 && is < was / 10 && !ids.some((id) => /abrogat/i.test(JSON.stringify(kept.get(id)?.blocks ?? '')));
-    return !parts.some((x) => lost(x.was, x.is, [x.id])) && !lost(sum('was'), sum('is'), annexes.map((x) => x.id));
+    if (parts.some((x) => lost(x.was, x.is, [x.id])) || lost(sum('was'), sum('is'), annexes.map((x) => x.id))) return false;
+    // O anexă abrogată nu scuză alta din care a rămas doar titlul (ordinele Casei de Pensii din 2011: anexa 2 abrogată, anexa 1
+    // „REGULAMENT 04/05/2011”). Numai anexele scrise în formă: la o lege mult abrogată, cele abrogate pot lipsi cu totul.
+    const gone = annexes.filter((x) => x.is < x.was / 10 && kept.has(x.id));
+    const bare = gone.filter((x) => !/abrogat/i.test(JSON.stringify(kept.get(x.id).blocks ?? '')));
+    const add = (list) => list.reduce((n, x) => n + x.was, 0);
+    return !bare.length || add(bare) < (total - add(gone) + add(bare)) / 2;
   }
 
   /**

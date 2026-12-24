@@ -14,9 +14,10 @@
 // - Consiliul Legislativ (din 23 decembrie 2026, lib/mo-pdf.mjs): PDF-urile Monitorului Oficial, Partea I, la care trimite
 //   „Evidența legislației” de pe www.clr.ro. Fiecare număr nou se citește o dată, la cinci secunde unul de altul: de aici vin
 //   ordonanțele noi și textul lor. Portalul rămâne de rezervă, când numărul lipsește de aici.
-// - legislatie.just.ro: fără robots.txt, termenii permit reutilizarea; din 22 decembrie 2026 răspunde programelor cu 403.
-//   Lista pe intervalul publicării (o cerere, 50 de
-//   rezultate) și pagina fiecărui act nou, cu pauza comună a portalului (lib/legislatie.mjs, câteva secunde între cereri).
+// - legislatie.just.ro: fără robots.txt, termenii permit reutilizarea; din 22 decembrie 2026 răspunde programelor cu 403 și
+//   nu-i mai cerem nimic până nu e repornit de mână (data/portal-just.json).
+//   Cât răspunde: lista pe intervalul publicării (o cerere, 50 de rezultate) și pagina fiecărui act nou, cu pauza comună a
+//   portalului (lib/legislatie.mjs, câteva secunde între cereri).
 // - monitoruloficial.ro: doar prima pagină (robots.txt interzice /ramo_customs/, /docs/, /search/; prima pagină e
 //   permisă): o cerere pe zi. Arată ultimele 12 acte din Partea I, cu numărul ordonanței, înaintea portalului.
 // - gov.ro: fără robots.txt; prima pagină a listei notelor de fundamentare și pagina notei fiecărei ordonanțe noi.

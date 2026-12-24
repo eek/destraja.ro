@@ -1225,7 +1225,10 @@ export function articleMissing(g, act, asked, found, back) {
   const name = label ? label[0].toLowerCase() + label.slice(1) : `„${shorten(asked, 40)}”`;
   const what = richText(name);
   if (elsewhere.length) {
-    const places = elsewhere.slice(0, 5).map((x, i) => html`${i ? ', ' : ''}<a href="${x.href}">${richText(x.label)}</a>`);
+    // `partea-6` (Titlul VI din Legea nr. 99/1999) e text al legii, cu articolele numerotate din nou: nu „din alt text”.
+    const parts = elsewhere.filter((x) => /^partea-/.test(x.unit));
+    const places = (parts.length ? parts : elsewhere).slice(0, 5).map((x, i) => html`${i ? ', ' : ''}<a href="${x.href}">${richText(x.label)}</a>`);
+    if (parts.length) return html`${act.cite} are ${what} doar în ${places}, unde articolele se numerotează din nou de la 1.`;
     return html`${act.cite} nu are un ${richText(name.replace('articolul', 'articol'))} al ${agree(act, 'lui', 'ei')}. Un articol cu acest număr, din alt text, e scris în: ${places}.`;
   }
   const ord = g.statusView(act)?.follows;

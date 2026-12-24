@@ -29,7 +29,7 @@ const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532, douaAnexe: 9910533, incorporata: 9910534, urmeaza: 9910535 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402, comun: 9910500, comunMare: 9910510, ciuntita: 9910099, aceeasiZi: 9910521, faraAnexa: 9910522, decizie: 9910530, decizieVeche: 9910531, schema: 9910532, douaAnexe: 9910533, incorporata: 9910534, urmeaza: 9910535, renumerotata: 9910536 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
@@ -166,6 +166,13 @@ function world(ctx) {
   // OUG nr. 26/2009 a modificat OUG nr. 105/2001 (aici Legea nr. 911/1990); Legea nr. 245/2009 a aprobat-o.
   act(ID.incorporata, 947, 2009, 'pentru modificarea unei ordonanțe (act de test)', '2009-03-24', { slug: 'oug-947-2009', kind: 'oug', kind_label: 'Ordonanța de urgență a Guvernului', cite: 'Ordonanța de urgență a Guvernului nr. 947/2009', status: 'incorporat', status_source: 'amended_act', status_by: ID.forma, status_from: '2009-03-24' });
   act(ID.urmeaza, 948, 2009, 'privind aprobarea Ordonanței de urgență a Guvernului nr. 947/2009 (act de test)', '2009-06-24', { status: 'urmeaza_ordonanta', status_source: 'ordinance', status_by: ID.incorporata, status_from: '2009-06-24' });
+
+  // Legea nr. 99/1999: art. 1–16, apoi Titlul VI, cu articolele numerotate din nou de la 1, ca o singură unitate (contract v1.16).
+  act(ID.renumerotata, 949, 1999, 'privind unele măsuri pentru accelerarea reformei (act de test)', '1999-05-27');
+  text(ID.renumerotata, 0, [
+    { k: 'h', id: 'titlul-1', level: 1, label: 'Titlul I', title: 'Privatizarea' }, art(1, 'Privatizarea se face astfel.'), art(2, 'Se înființează o agenție.'),
+    { k: 'u', u: { id: 'partea-6', kind: 'partea', label: 'Titlul VI Regimul juridic al garanțiilor reale mobiliare', blocks: p('Capitolul I Dispoziții generale', 'Art. 1. - Prezentul titlu reglementează garanțiile.', 'Art. 20. - (1) Garanția se înscrie în arhivă.', 'Art. 21. - Avizul de garanție.') } },
+  ]);
 
   // Un act cu două anexe numerotate (un regulament, un tabel) care citează și un articol din legea pe care o modifică.
   const annexN = (n, ...texts) => ({ k: 'u', u: { id: `anexa-${n}`, kind: 'anexa', label: `Anexa nr. ${n}`, blocks: p(...texts) } });
@@ -394,6 +401,27 @@ test('o schemă desenată din linii: caseta ei derulează, spațiile rămân, ia
   assert.deepEqual(textJson(g, g.byId(ID.schema), { unitati: 'anexa' }, TODAY).units[0].text, drawing);
   assert.ok((await tool('get_act_text', { id: 'lege-945-2020', unit: 'anexa' })).units[0].text.includes('   │ MINISTRU │ ...\n'));
   assert.ok(!/copia noastră/.test(plain(page(ID.schema))), 'o anexă desenată are text');
+});
+
+test('un titlu cu articolele numerotate din nou (partea-6): are adresa lui, iar articolele de acolo nu trec drept ale altei legi', async () => {
+  const a = g.byId(ID.renumerotata);
+  const find = (q) => R.findInCurrent(g, a, g.currentText(a, TODAY), q);
+  for (const [q, id] of [['partea-6', 'partea-6'], ['partea-6/art-20', 'partea-6/art-20'], ['art. 1', 'art-1']]) assert.equal(find(q).href, `/acte/lege-949-1999#${id}`, q);
+  const h = page(ID.renumerotata);
+  assert.ok(h.includes('<section id="partea-6"') && h.includes('id="partea-6/art-20"'));
+  assert.match(plain(h), /Cuprins \(2 articole\) ?Titlul I · Privatizarea \(art\. 1–2\) ?Titlul VI Regimul juridic al garanțiilor reale mobiliare/);
+  // Adresa veche #art-20: rămâne la act; pagina spune unde e articolul, fără să trimită singură acolo.
+  for (const q of ['art-20', 'art-20/alin-1']) {
+    assert.equal(find(q).href, undefined);
+    assert.equal(plain(String(R.articleMissing(g, a, q, find(q), '/acte/x'))), 'Legea nr. 949/1999 are articolul 20 doar în Titlul VI Regimul juridic al garanțiilor reale mobiliare, unde articolele se numerotează din nou de la 1.');
+  }
+  assert.match(plain(String(R.articleMissing(g, a, 'art-40', find('art-40'), '/acte/x'))), /^Textul de aici nu are articolul 40\./);
+  const part = await tool('get_act_text', { id: 'lege-949-1999', unit: 'partea-6' });
+  assert.deepEqual([part.units[0].label, part.missing], ['Titlul VI Regimul juridic al garanțiilor reale mobiliare', []]);
+  const old = await tool('get_act_text', { id: 'lege-949-1999', unit: 'art. 20' });
+  assert.deepEqual(old.missing, ['art-20']);
+  assert.match(old.missing_hint, /partea-6\/art-20 în Titlul VI .*unit=partea-6/);
+  assert.ok(!/alt text|Nu îl cita/.test(old.missing_hint));
 });
 
 test('MCP get_act: la un act încorporat, și la legea care îl aprobă, spune în ce act a intrat modificarea', async () => {

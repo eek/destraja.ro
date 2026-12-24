@@ -733,6 +733,10 @@ function textView(t: TextBody, asked: string[]) {
 
 /** De ce lipsește un articol: e al altui text, citat în act; copia noastră l-a lipit de altele și nu putem spune că nu există; sau nu e în formă. */
 function missingHint(t: TextBody) {
+  // Un titlu care își numerotează articolele din nou (`partea-6`, Titlul VI din Legea nr. 99/1999) e text al actului, nu al altei legi.
+  const parts = Object.values(t.elsewhere ?? {}).flat().filter((x) => /^partea-/.test(x.unit));
+  if (parts.length)
+    return `Actul are acest număr de articol doar într-o parte a lui care își numerotează articolele din nou de la 1: ${parts.slice(0, 5).map((x) => `${x.id} în ${x.label}`).join('; ')}. Cere partea întreagă (unit=${parts[0].unit}) și citează articolul împreună cu numele părții.`;
   const elsewhere = Object.entries(t.elsewhere ?? {}).map(([id, at]) => `${id} în ${at.slice(0, 5).map((x) => `${x.label} (${x.unit})`).join(', ')}`);
   if (elsewhere.length) return `Actul nu are aceste articole ale lui. Un articol cu același număr, din alt text (de obicei legea pe care o modifică), e scris în interiorul altei unități: ${elsewhere.join('; ')}. Nu îl cita ca articol al acestui act.`;
   if (t.oversized_units?.length)

@@ -227,12 +227,32 @@ export function stepQueue(name, out, waiting) {
 
 const thousands = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 
+/**
+ * De ce n-a făcut nimic un pas a cărui sursă e oprită, spus de pas: „🔌 fără sursă: {"why":"…","next":"…"}”, în fraze
+ * întregi; null când n-a spus.
+ */
+export const stepBlocked = (out) => lastJson(out, '🔌 fără sursă:');
+
 /** Un pas care avea ce face și n-a făcut nimic: nu e un pas reușit, chiar dacă a ieșit cu bine. */
-export const idleIssue = (name, { left }) => ({
+export const idleIssue = (name, { left, why, next }) => ({
   title: `${name}: nimic făcut azi, ${thousands(left)} în așteptare`,
-  why: 'Pasul a ieșit fără eroare, dar coada lui n-a scăzut; detaliile sunt în jurnal.',
-  next: 'Se reia mâine.',
+  why: why ?? 'Pasul a ieșit fără eroare, dar coada lui n-a scăzut; detaliile sunt în jurnal.',
+  next: next ?? 'Se încearcă din nou la rularea următoare.',
 });
+
+/**
+ * De ce sunt în urmă cifrele din Monitorul Oficial (straja-mo.mjs) și ce trebuie să se întâmple. Cât portalul refuză
+ * programele (`portal`: portalOffRo()), biblioteca nu primește actele noi, deci mâine nu se schimbă nimic.
+ */
+export function gazetteBehind(tail, portal) {
+  const why = tail.match(/⚠️ mo: (.*)/)?.[1] ?? 'Pasul a eșuat; detaliile sunt în jurnal.';
+  if (!/are Monitorul Oficial doar până pe/.test(why)) return { why, next: 'Se încearcă din nou la rularea următoare.' };
+  if (!portal) return { why, next: 'Merg mai departe când biblioteca de acte are și numerele noi.' };
+  return {
+    why,
+    next: `Nu se rezolvă singur: ${portal}, iar de acolo lua biblioteca actele noi. Cifrele merg mai departe abia când biblioteca ia actele din PDF-urile Monitorului Oficial (de la Consiliul Legislativ) sau când portalul ne primește din nou.`,
+  };
+}
 
 /** Cozile care au rămas după rulare, cea mai lungă întâi: „în așteptare: Documente: surse 5.571 (468 făcute azi)”. */
 export function queueLine(queues) {

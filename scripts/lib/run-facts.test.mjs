@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { actLabel, billLabel, factsFromLog, handTodo, heldTodos, idleIssue, laneOf, LANES, missingAnalysisIssue, parseRunLog, repairIssues, runRecorder, sourceTodos, staleLine, stepQueue, timeline, unitLabel } from './run-facts.mjs';
+import { actLabel, billLabel, factsFromLog, gazetteBehind, handTodo, heldTodos, idleIssue, laneOf, LANES, missingAnalysisIssue, parseRunLog, repairIssues, runRecorder, sourceTodos, staleLine, stepBlocked, stepQueue, timeline, unitLabel } from './run-facts.mjs';
 import { dayChart, duration, runEmail } from '../../email/run-report.mjs';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'run-log');
@@ -189,6 +189,29 @@ test('handTodo: doar cele de azi, unite pe proiect, lege și motiv', () => {
     note: 'nu am putut citi forma de azi a legii din arhivă',
   });
   assert.equal(handTodo(STATE, '2026-12-18'), null);
+});
+
+test('un pas a cărui sursă e oprită spune de ce și ce trebuie făcut, nu „se reia mâine”', () => {
+  const out = '📊 coadă: {"done":0,"left":4124}\n🔌 fără sursă: {"why":"Biblioteca nu răspunde.","next":"Se încearcă din nou la rularea următoare."}\n';
+  const queue = stepQueue('Ordonanțe: textele de recuperat', out);
+  assert.deepEqual(queue, { done: 0, left: 4124 });
+  assert.deepEqual(idleIssue('Ordonanțe: textele de recuperat', { ...queue, ...stepBlocked(out) }), {
+    title: 'Ordonanțe: textele de recuperat: nimic făcut azi, 4.124 în așteptare',
+    why: 'Biblioteca nu răspunde.',
+    next: 'Se încearcă din nou la rularea următoare.',
+  });
+  assert.equal(stepBlocked('nimic special'), null);
+  assert.match(idleIssue('X', { left: 1, ...stepBlocked('') }).why, /detaliile sunt în jurnal/);
+});
+
+test('cifrele din Monitorul Oficial nu promit ziua de mâine cât portalul refuză programele', () => {
+  const tail = '[mo] ceva\n⚠️ mo: Biblioteca noastră de acte are Monitorul Oficial doar până pe 19 decembrie 2026; cifrele și datele de publicare se opresc acolo.\n';
+  const off = gazetteBehind(tail, 'Portalul Legislativ refuză programele din 22 decembrie 2026');
+  assert.match(off.why, /^Biblioteca noastră de acte are Monitorul Oficial doar până pe 19 decembrie 2026;/);
+  assert.match(off.next, /^Nu se rezolvă singur: Portalul Legislativ refuză programele din 22 decembrie 2026, iar /);
+  assert.doesNotMatch(off.next, /mâine/);
+  assert.match(gazetteBehind(tail, null).next, /când biblioteca de acte are și numerele noi/);
+  assert.deepEqual(gazetteBehind('Error: x', 'Portalul …'), { why: 'Pasul a eșuat; detaliile sunt în jurnal.', next: 'Se încearcă din nou la rularea următoare.' });
 });
 
 test('heldTodos: cazul oprit cu motivul lui, legea fără nume cu titlul sub care apare', () => {

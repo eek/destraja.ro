@@ -1,6 +1,7 @@
 import type { Chamber, Stage } from './open-data-stage';
 import { formatDateRo } from './format';
 import { isoDate } from './bill-ids';
+import { registeredAtChamber } from './cdep-text';
 
 /**
  * Drumul unui proiect prin Parlament, pentru „Unde este proiectul” de pe /legi și /camera: pașii și cel de acum, din
@@ -99,11 +100,13 @@ export function billRoute(i: RouteInput): Route | null {
 /** „l-a respins pe 16 noiembrie 2026”, „l-a adoptat tacit pe …”: ultimul vot al fiecărei camere, din pașii fișei. */
 export function chamberVotes(timeline: { date: string; action: string }[]): Partial<Record<Chamber, string>> {
   const out: Partial<Record<Chamber, string>> = {};
+  const registered = registeredAtChamber(timeline.map((t) => ({ data: t.date, actiune: t.action })));
   for (const t of timeline) {
     const p = fold(t.action);
     const m = p.match(/(?:^|\s)(adoptat|respins)a? de (?:catre )?(senat|camera deputatilor)/);
     const on = isoDate(t.date);
-    if (m && on) out[m[2] === 'senat' ? 'senat' : 'camera'] = `l-a ${m[1]}${/depasirii termenului/.test(p) ? ' tacit' : ''} pe ${formatDateRo(on)}`;
+    // Pe fișa Camerei, un vot dinaintea înregistrării e al Senatului, orice cameră ar scrie rândul (registeredAtChamber).
+    if (m && on) out[m[2] === 'senat' || (registered && on < registered) ? 'senat' : 'camera'] = `l-a ${m[1]}${/depasirii termenului/.test(p) ? ' tacit' : ''} pe ${formatDateRo(on)}`;
   }
   return out;
 }

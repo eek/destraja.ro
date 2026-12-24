@@ -2,8 +2,8 @@
 // Textul în vigoare al articolelor pe care le modifică fiecare proiect (scripts/lib/baseline.mjs): toate proiectele de la
 // Senat (data/senat-bills.json, forma inițiatorului) și de la Cameră (fișele cu text, forma cea mai nouă), pe forma pe care
 // o analizează straja-council. Determinist, fără modele. Sursele, în ordine (lib/lege-surse.mjs): biblioteca noastră de
-// acte, din copia locală; Consiliul Legislativ; legislatie.just.ro, dacă răspunde. Dacă nu răspunde nicio sursă, proiectul
-// rămâne cum era și se reia la rularea următoare.
+// acte, din copia locală; Consiliul Legislativ; legislatie.just.ro, cât nu e oprit (data/portal-just.json). Dacă nu răspunde
+// nicio sursă, proiectul rămâne cum era și se reia la rularea următoare.
 //
 // O rulare reface baza proiectelor noi, a celor cu textul sau forma schimbată, a celor făcute cu altă metodă, a celor cu un
 // articol schimbat între timp de o lege publicată și, o dată pe săptămână, a celor cu un act negăsit. Un act fără nicio

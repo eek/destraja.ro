@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { headInfo, pagePath, parseRedirects } from '../check-seo.mjs';
 
 test('pagePath: fișierul din out/ → adresa paginii, fără / la final', () => {
@@ -26,4 +27,11 @@ test('parseRedirects: reguli fixe și cu :nume', () => {
   assert.equal(match('/legi'), '/senat');
   assert.ok(match('/metodologie/'));
   assert.equal(match('/legi/b517-2026'), null);
+});
+
+test('public/_redirects: adresele cu / sau .html la final au regulă, deci 301, nu 307 de la Cloudflare', () => {
+  const rules = parseRedirects(fs.readFileSync(new URL('../../public/_redirects', import.meta.url), 'utf8'));
+  const match = (p) => rules.map((r) => r(p)).find(Boolean) ?? null;
+  for (const p of ['/index.html', '/senat.html', '/legi/b578-2026.html', '/legi/b578-2026/versiuni.html', '/legi/b578-2026/']) assert.ok(match(p), p);
+  for (const p of ['/', '/senat', '/legi/b578-2026', '/sitemap.xml']) assert.equal(match(p), null, p);
 });

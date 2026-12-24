@@ -4,7 +4,7 @@
 
 import { register } from 'node:module';
 import { parseDocument, checkUnitPath } from './doc.mjs';
-import { REDIRECT_EFFECT, findActMentions, sentenceBounds } from './resolver.mjs';
+import { REDIRECT_EFFECT, findActMentions, noteActOf, sentenceBounds } from './resolver.mjs';
 import { createDates } from './vigoare.mjs';
 
 register('../lib/ts-resolve.mjs', import.meta.url);
@@ -376,7 +376,7 @@ export function createBlameTracer(store, actIndex, { dates = createDates(store, 
     const day = versions[i].valid_from;
     const notes = checkUnitPath(parseBlobCached(versions[i].doc), unitPath)?.notes ?? [];
     const note = notes.find((n) => n.date === day && n.op !== 'other');
-    const noted = note ? (findActMentions(note.text, actIndex).filter((m) => m.status === 'resolved').at(-1)?.act ?? null) : null;
+    const noted = note ? noteActOf(note.text, actIndex) : null;
     if (noted) return { by: noted, on: day };
     const before = new Set((i > 0 ? qVersionIncludes.all(versions[i - 1].form_id) : []).map((x) => x.amending_cite));
     const added = qVersionIncludes.all(versions[i].form_id).filter((x) => !before.has(x.amending_cite));
@@ -416,9 +416,7 @@ export function createBlameTracer(store, actIndex, { dates = createDates(store, 
         abrogaNotes.find((n) => !n.subPath) ??
         null;
       if (matched) {
-        const mentions = findActMentions(matched.text, actIndex).filter((m) => m.status === 'resolved');
-        // Ultima mențiune rezolvată dintr-o notă „a fost abrogat de ... din <ACT>” e actul abrogator
-        const byAct = mentions.at(-1)?.act ?? null;
+        const byAct = noteActOf(matched.text, actIndex);
         const holds = matched.date && dates.noteHolds(byAct, targetAct, matched.date);
         return {
           ...actInfo(byAct),
@@ -615,7 +613,7 @@ export function createBlameTracer(store, actIndex, { dates = createDates(store, 
       (n) => (n.op === 'modifica' || n.op === 'completeaza') && n.date === appearVer.valid_from,
     );
     const insertedBy =
-      (noteHit && findActMentions(noteHit.text, actIndex).filter((m) => m.status === 'resolved').at(-1)?.act) ??
+      (noteHit && noteActOf(noteHit.text, actIndex)) ??
       changeAt(versions, firstAppearIdx, sourceUnitId).by;
     const written = writtenOn(baseOf(insertedBy), insertedBy);
     if (!written || written <= brokenOn) return { inserted_after_break: false };

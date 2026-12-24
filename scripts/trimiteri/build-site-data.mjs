@@ -7,13 +7,22 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { register } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
 import { createTextRefs, billKey } from './text-refs.mjs';
 import { filedOn, readFilings } from './depuneri.mjs';
+import { caseFaults, MAX_HELD } from './case-checks.mjs';
 import { ROOT, ACTE_DIR, hasActeArchive, TRIMITERI_CACHE_DIR as OUT_DIR, resolveAuditFile } from './paths.mjs';
 
+// casesOf citește analizele și textele proiectelor din dosarul în care rulează.
+process.chdir(ROOT);
+register('../lib/ts-resolve.mjs', import.meta.url);
+const { casesOf } = await import('../../src/lib/trimiteri.ts');
+const { missingLaws } = await import('../../src/lib/trimiteri-cases.ts');
+
 const TARGET_PATH = path.join(ROOT, 'data/trimiteri.json');
+const HELD_PATH = path.join(OUT_DIR, 'oprite.json');
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const readNdjson = (p) =>
@@ -699,6 +708,7 @@ const unkRedirected = Object.entries(unkBy).reduce((n, [k, v]) => n + (k.endsWit
 // când și prin ce a fost abrogat, prevederea care a abrogat) în data/trimiteri-refs.json, iar rândurile primesc
 // pozițiile lor în text (…r) și cheile fișelor pentru titlurile compuse pe pagină (ks/kt/kb).
 const REFS_PATH = path.join(ROOT, 'data/trimiteri-refs.json');
+let cards = fs.existsSync(REFS_PATH) ? readJson(REFS_PATH) : {};
 if (hasActeArchive()) {
   const refStore = openStore(ACTE_DIR);
   try {
@@ -735,15 +745,24 @@ if (hasActeArchive()) {
       put(r, 'vnr', r.vn, { slug: r.ns?.[0]?.s, bareSlug: r.ns?.[0]?.s, bareArt: '*' });
       for (const n of r.ns ?? []) keys(n, [['k', refs.keyFor(n.s, n.u)]]);
     }
-    const cards = refs.cards();
-    fs.writeFileSync(REFS_PATH, JSON.stringify(cards) + '\n', 'utf8');
-    console.log(`[build-site-data] Fișe pentru trimiterile din fraze: ${Object.keys(cards).length} (${(fs.statSync(REFS_PATH).size / 1024).toFixed(1)} KB)`);
+    cards = refs.cards();
   } finally {
     refStore.close?.();
   }
-} else if (!fs.existsSync(REFS_PATH)) {
-  fs.writeFileSync(REFS_PATH, '{}\n', 'utf8');
 }
+
+// 4f. Un caz care se contrazice sau nu-și arată trimiterea rămâne în afara paginii până e corectat (case-checks.mjs).
+const verifiedRows = { broken: verifiedBrokenRows, bills: verifiedBillRows, cycles: verifiedCycleRows, conflicts: verifiedConflictRows };
+const shown = await casesOf({ verified_rows: verifiedRows }, cards);
+const faults = caseFaults(verifiedRows, { cards, dates: readJson(resolveAuditFile('date-legi.json', OUT_DIR)).items, ...shown });
+if (faults.size > MAX_HELD) throw new Error(`${faults.size} cazuri nu trec verificările, prea multe ca să fie greșeala lor: ${[...faults].slice(0, 3).map(([id, why]) => `${id}: ${why[0]}`).join('; ')}`);
+const billOf = new Map(verifiedBillRows.map((r) => [r.id, r]));
+const held = shown.rows.filter((r) => faults.has(r.id)).map((r) => ({ id: r.id, name: r.name, place: r.place, path: billOf.get(r.id)?.bp ?? null, why: faults.get(r.id) }));
+for (const rows of [verifiedBrokenRows, verifiedBillRows, verifiedCycleRows, verifiedConflictRows, featuredBroken, featuredCycles, featuredBills]) {
+  rows.splice(0, rows.length, ...rows.filter((r) => !faults.has(r.id)));
+}
+// Legile fără nume scris de mână apar cu titlul oficial; raportul zilei le cere numele.
+const unnamed = missingLaws({ verified_rows: verifiedRows }, cards);
 
 const verifiedBrokenCount = verifiedBrokenRows.filter((r) => r.cl === 'b').length;
 const verifiedRedirectedCount = verifiedBrokenRows.filter((r) => r.cl === 'r').length;
@@ -842,6 +861,11 @@ fs.mkdirSync(path.dirname(TARGET_PATH), { recursive: true });
 // Numerele proiectelor vin din cdep.ro când „PL-x”, când „Pl-x”; pe pagină le scriem la fel peste tot.
 const sameBillIds = (k, v) => (typeof v === 'string' && /bill_id$|^bid?$/.test(k) ? v.replace(/^PL-x\b/, 'Pl-x') : v);
 fs.writeFileSync(TARGET_PATH, JSON.stringify(payload, sameBillIds) + '\n', 'utf8');
+fs.writeFileSync(REFS_PATH, JSON.stringify(cards) + '\n', 'utf8');
+console.log(`[build-site-data] Fișe pentru trimiterile din fraze: ${Object.keys(cards).length} (${(fs.statSync(REFS_PATH).size / 1024).toFixed(1)} KB)`);
+fs.writeFileSync(HELD_PATH, JSON.stringify({ at: payload.meta.generated_at, held, unnamed }, null, 2) + '\n', 'utf8');
+for (const h of held) console.log(`[build-site-data] Oprit de pe pagină: ${h.id} (${h.place}): ${h.why.join('; ')}`);
+if (unnamed.length) console.log(`[build-site-data] Legi fără nume scris de mână (LAWS, în src/lib/trimiteri-topics.ts): ${unnamed.map((l) => `${l.slug}, acum „${l.name}”, la „${l.topic}”`).join('; ')}`);
 for (const r of verifiedBrokenRows) if (r.bb && !r.bo) undated.push(`${r.sc} → ${r.ts} ${r.tu ?? ''}`);
 if (undated.length) console.log(`[build-site-data] Fără o zi sigură a schimbării (de citit în lege și de trecut în audits/date-legi.json): ${undated.join('; ')}`);
 if (dropped.length) console.log(`[build-site-data] Nepublicate (nu mai apar azi cu aceeași cheie): ${dropped.join("; ")}`);

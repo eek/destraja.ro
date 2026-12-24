@@ -111,7 +111,8 @@ import { analysesWithoutLaw } from './lib/redo.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { retryAfterSleep, runStep, signalAll, tree } from './lib/step-runner.mjs';
 import { sourceLine } from './lib/senat-vm.mjs';
-import { GIT_ISSUE, billLabel, handTodo, idleIssue, missingAnalysisIssue, repairIssues, reportsTodo, runRecorder, sourceTodos, staleLine, stepQueue } from './lib/run-facts.mjs';
+import { GIT_ISSUE, billLabel, gazetteBehind, handTodo, heldTodos, idleIssue, missingAnalysisIssue, repairIssues, reportsTodo, runRecorder, sourceTodos, staleLine, stepBlocked, stepQueue } from './lib/run-facts.mjs';
+import { portalOffRo } from './lib/legislatie.mjs';
 
 guardArgs(import.meta.url, ['--no-deploy', '--test-alert', '--skip-news', '--skip-positions', '--skip-mps', '--skip-pairwise', '--skip-oug-backfill', '--skip-trimiteri']);
 
@@ -176,6 +177,8 @@ const NET_DOWN = /ENOTFOUND|EAI_AGAIN|ENETUNREACH|ENETDOWN/;
 const RUN_API = process.env.STRAJA_RUN_API ?? 'https://destraja.ro/api/run';
 // Semnalările din proiecte lăsate omului de verificarea pe PDF (scripts/trimiteri/verify-bill-findings.mjs).
 const HAND_STATE = '.cache/trimiteri/verify-bill-findings-state.json';
+// Cazurile oprite de pe /trimiteri și legile fără nume (scripts/trimiteri/build-site-data.mjs).
+const HELD_CASES = '.cache/trimiteri/oprite.json';
 // Un salt al ceasului mai mare de atât între două bătăi de 15 secunde e somnul Mac-ului (ca în lib/awake-clock.mjs).
 const SLEEP_GAP_MS = 90_000;
 // După un somn, pasul următor așteaptă ca Mac-ul să stea treaz atât, fără întrerupere: trezirile de câteva secunde de sub
@@ -270,7 +273,7 @@ async function step(name, cmd, argv, { timeoutMs = AI_SCRIPTS.has(argv[0]) ? 0 :
   const { idle, queue, ...result } = res;
   rec.stepEnd(record, { ok: res.ok, slept });
   if (queue) rec.queue(name, queue);
-  if (idle) fail(idleIssue(name, queue).title, idleIssue(name, queue));
+  if (idle) fail(idleIssue(name, queue).title, idleIssue(name, { ...queue, ...stepBlocked(res.tail) }));
   return result;
 }
 
@@ -929,7 +932,13 @@ async function sources() {
   // Câteva cereri; analiza lor vine după analizele Senatului, în aceeași zi.
   const ougDetect = await step('Ordonanțe: cele noi', 'node', ['scripts/straja-oug.mjs', '--detect'], { timeoutMs: 900_000 });
   const ougNew = ougDetect.tail.match(/🆕 Ordonanțe noi: ([^·]+)·/)?.[1]?.trim();
-  if (!ougDetect.ok) fail('ordonanțele noi n-au fost căutate: n-au răspuns nici Consiliul Legislativ, nici Portalul Legislativ');
+  if (!ougDetect.ok) {
+    const portal = portalOffRo();
+    fail('ordonanțele noi n-au fost căutate în Monitorul Oficial', {
+      why: `Numerele noi de la Consiliul Legislativ n-au putut fi citite${/⚠️ {2}Monitorul Oficial: (.*)/.exec(ougDetect.tail)?.[1] === 'fetch failed' ? ' (serverul nu răspunde)' : ''}, iar ${portal ?? 'Portalul Legislativ, sursa de rezervă, n-a răspuns nici el'}.`,
+      next: 'Se caută din nou la rularea următoare, de la ultimul număr citit. Până atunci, ordonanțele noi vin doar de pe prima pagină a monitoruloficial.ro și din biblioteca noastră.',
+    });
+  }
   // Și atunci: ordonanțele se găsesc și în știrile Guvernului.
   if (ougNew && ougNew !== 'niciuna') note(`ordonanțe noi: ${ougNew}`);
   // Legea de aprobare a fiecărei ordonanțe cât e la Senat (straja-oug --senat): căutarea Senatului după proiectele de
@@ -1083,7 +1092,7 @@ async function sources() {
   // Din exportul bibliotecii, adus chiar acum de acteLinks(): publicarea legilor în care s-au transformat proiectele
   // noastre și cifrele de pe /monitorul-oficial. Codul 1 și când biblioteca are Monitorul mai vechi de 3 zile lucrătoare.
   const mo = await step('Monitorul Oficial', 'node', ['scripts/straja-mo.mjs'], { timeoutMs: 600_000 });
-  if (!mo.ok) fail('cifrele din Monitorul Oficial sunt în urmă', { why: mo.tail.match(/⚠️ mo: (.*)/)?.[1] ?? 'Pasul a eșuat; detaliile sunt în jurnal.', next: 'Se reiau mâine, din exportul bibliotecii de acte.' });
+  if (!mo.ok) fail('cifrele din Monitorul Oficial sunt în urmă', gazetteBehind(mo.tail, portalOffRo()));
 
   // Tot din export, fără cereri: ce proiecte ale ministerelor au apărut în Monitor (pagina nu mai cere propuneri la ele) și
   // starea ordonanțelor (respinse, abrogate), ca pagina de azi să o spună, nu cea de mâine.
@@ -1099,9 +1108,10 @@ async function sources() {
 async function upkeep() {
   // Textele documentelor noi ale proiectelor recitite, ieșite din consultare (straja-sync --texte): pasul „Senat” le aduce
   // fișele și PDF-urile, iar MinerU (~7 s pe pagină) le citește aici, cu bugetul lui: după 45 de minute de lucru nu mai
-  // începe alt proiect, iar ce rămâne vine mâine, primul. Pe 9 decembrie 2026 a ținut 57 de minute. Textele proiectelor în
-  // consultare se citesc chiar în pasul „Senat”.
-  const senatTexts = await step('Senat: documentele noi', 'node', ['scripts/straja-sync.mjs', '--texte', '--minute=45'], { timeoutMs: 75 * 60_000 });
+  // începe alt proiect, iar ce rămâne vine mâine, primul. Pe 9 decembrie 2026 a ținut 57 de minute. Limita pasului lasă
+  // loc și pentru cel mai lung document început la sfârșit, cu MinerU repornit (55 de pagini: cel mult 64 de minute).
+  // Textele proiectelor în consultare se citesc chiar în pasul „Senat”.
+  const senatTexts = await step('Senat: documentele noi', 'node', ['scripts/straja-sync.mjs', '--texte', '--minute=45'], { timeoutMs: 120 * 60_000 });
   const textStats = senatTexts.tail.match(/✅ texte: (\{.*\})/);
   if (textStats) {
     const t = JSON.parse(textStats[1]);
@@ -1308,6 +1318,15 @@ async function upkeep() {
       }
       log(`Semnalări din proiecte verificate pe PDF: ${r.checked} (${r.tp} confirmate, ${r.fp} infirmate, ${r.unclear} nesigure, ${r.human} de verificat de mână, ${r.errors} erori, ${r.left} rămase)`);
     } else if (!bv.ok) log('Semnalări din proiecte verificate pe PDF: pasul a eșuat; cazurile rămân în coadă');
+
+    // Pagina s-a construit ultima oară după cazurile de azi: ce n-a trecut verificările nu apare. Rezumatul zilei și
+    // notificarea le numesc; e-mailul, care pleacă doar când e o problemă, le arată la „De făcut de tine”.
+    const left = readJsonOr(path.join(ROOT, HELD_CASES), {});
+    for (const h of left.held ?? []) log(`Oprit de pe /trimiteri: ${h.id} (${h.place}): ${h.why.join('; ')}`);
+    for (const item of heldTodos(left, HELD_CASES)) {
+      summary.push(`${item.title[0].toLowerCase()}${item.title.slice(1)} (${item.lines.map((l) => l.label).join(', ')})`);
+      rec.todo(item);
+    }
   }
 
   // Jurnalul complet de pe /noutati: câte un rând în română pentru fiecare schimbare nouă din cod (Gemini).

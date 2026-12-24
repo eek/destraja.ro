@@ -17,6 +17,11 @@
 /:a/ /:a 301
 /:a/:b/ /:a/:b 301
 /:a/:b/:c/ /:a/:b/:c 301
+# La fel, adresele cu .html la final (/legi/b578-2026.html): și pe ele Cloudflare le muta doar temporar.
+/index.html / 301
+/:a.html /:a 301
+/:a/:b.html /:a/:b 301
+/:a/:b/:c.html /:a/:b/:c 301
 # Trei parlamentari aveau câte două pagini, cu numele scris altfel de fiecare cameră (data/mp-aliases.json).
 /parlamentari/bolojan-ilie-gavril /parlamentari/bolojan-ilie 301
 /parlamentari/brian-cristian /parlamentari/cristian-brian 301

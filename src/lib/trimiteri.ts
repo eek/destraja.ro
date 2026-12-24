@@ -58,28 +58,33 @@ export interface Cases {
   rows: CaseRow[];
   proofs: CaseProofs;
 }
+
+/** Rândurile listei și dovada fiecărui caz, cu ce vrea proiectul (din analiza lui); le cere și scripts/trimiteri/build-site-data.mjs. */
+export async function casesOf(data: Pick<TrimiteriData, 'verified_rows'>, titles: Awaited<ReturnType<typeof getLawTitles>>): Promise<Cases> {
+  const wants = new Map<string, string>();
+  const texts = new Map<string, string>();
+  await Promise.all(
+    data.verified_rows.bills.map(async (r) => {
+      const analysis = await readJson<{ consensus?: { plainTitle?: string } }>(`analyses/${r.bs}.json`);
+      if (analysis?.consensus?.plainTitle) wants.set(r.bs, analysis.consensus.plainTitle);
+      // Forma din care e citatul („forma_senat_se325.pdf” → forma_senat.txt).
+      const form = r.pdf.match(/^forma_[a-z]+/)?.[0];
+      texts.set(r.id, form ? await fs.readFile(path.join(process.cwd(), 'data/texts', r.bs, `${form}.txt`), 'utf8').catch(() => '') : '');
+    }),
+  );
+  return {
+    rows: caseRows(data, titles),
+    proofs: caseProofs(data, (r) => findReference(r, texts.get(r.id) ?? ''), (slug) => wants.get(slug)),
+  };
+}
+
 let cases: Promise<Cases> | null = null;
 
-/** Cazurile de pe /trimiteri: rândurile listei și dovada fiecăruia, cu ce vrea proiectul (din analiza lui). */
+/** Cazurile de pe /trimiteri, din datele publicate. */
 export function getCases(): Promise<Cases> {
   cases ??= (async () => {
     const data = await getTrimiteriData();
-    if (!data) return { rows: [], proofs: {} };
-    const wants = new Map<string, string>();
-    const texts = new Map<string, string>();
-    await Promise.all(
-      data.verified_rows.bills.map(async (r) => {
-        const analysis = await readJson<{ consensus?: { plainTitle?: string } }>(`analyses/${r.bs}.json`);
-        if (analysis?.consensus?.plainTitle) wants.set(r.bs, analysis.consensus.plainTitle);
-        // Forma din care e citatul („forma_senat_se325.pdf” → forma_senat.txt).
-        const form = r.pdf.match(/^forma_[a-z]+/)?.[0];
-        texts.set(r.id, form ? await fs.readFile(path.join(process.cwd(), 'data/texts', r.bs, `${form}.txt`), 'utf8').catch(() => '') : '');
-      }),
-    );
-    return {
-      rows: caseRows(data, await getLawTitles()),
-      proofs: caseProofs(data, (r) => findReference(r, texts.get(r.id) ?? ''), (slug) => wants.get(slug)),
-    };
+    return data ? casesOf(data, await getLawTitles()) : { rows: [], proofs: {} };
   })();
   return cases;
 }

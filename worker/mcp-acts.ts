@@ -19,6 +19,8 @@ const STATUS_NOTE =
 // ─── Forme ale API-ului (contract §10) ───────────────────────────────────────────────────────────────────────────
 
 type Mo = { part: string | null; number: number | null; bis: boolean; date: string | null } | null;
+/** Când aproape toate articolele unui act au fost abrogate: câte și care au rămas; `note` spune asta în română. */
+type ArticlesLeft = { total: number; repealed: number; left: { id: string; label: string }[]; since: string | null; note: string };
 type ActRef = { act_id: string; cite: string; title: string | null; kind: string; kind_label: string; year: number | null; url: string };
 type SearchHit = ActRef & { mo: Mo; status: string; portal_ids: number[]; match: 'exact' | 'title'; minor: boolean };
 type SearchBody = { generation: number; data_date: string; q: string; citation: { kind?: string | null; number?: string; year?: number | null; portal_id?: number } | null; results: SearchHit[]; more: boolean };
@@ -33,6 +35,7 @@ type ActBody = {
     in_force_from: string | null;
     in_force_source: string | null;
     status: { value: string; source: string | null; by: ActRef | null; from: string | null; confirmed: boolean };
+    articles_left?: ArticlesLeft | null;
     contested?: boolean;
     portal_ids: number[];
     portal_url: string | null;
@@ -89,6 +92,7 @@ type TextBody = {
   data_date: string;
   act: ActRef;
   status?: ActBody['act']['status'];
+  articles_left?: ArticlesLeft | null;
   portal_url: string | null;
   available: boolean;
   /** Actul cerut, când serverul a răspuns cu textul codului adoptat de el sau al anexei lui publicate separat
@@ -152,7 +156,7 @@ export const ACT_TOOLS: Tool[] = [
     name: 'get_act',
     title: 'One Romanian act: status, versions, changes',
     description:
-      'Everything known about one act: citation, title, publication in Monitorul Oficial, republications, the list of consolidated versions, how many times it was amended (confirmed changes only), the latest changes to it and what it changes in other acts. Each relation carries its confidence and sources; "neconfirmat" ones must not be presented as fact. Use get_act_text for the wording.',
+      'Everything known about one act: citation, title, publication in Monitorul Oficial, republications, the list of consolidated versions, how many times it was amended (confirmed changes only), which articles are left when almost all of them were repealed (articles_left), the latest changes to it and what it changes in other acts. Each relation carries its confidence and sources; "neconfirmat" ones must not be presented as fact. Use get_act_text for the wording.',
     inputSchema: {
       type: 'object',
       properties: { id: { type: 'string', minLength: 1, maxLength: 300, description: ID_DESCRIPTION } },
@@ -575,6 +579,7 @@ async function getAct(ctx: McpContext, args: Json) {
       in_force_from: a.in_force_from,
       in_force_from_source: a.in_force_source,
       status,
+      ...(a.articles_left ? { articles_left: { total: a.articles_left.total, repealed: a.articles_left.repealed, left: a.articles_left.left, as_of: a.articles_left.since, note: a.articles_left.note } } : {}),
       ...(a.contested ? { reader_report: 'Un cititor a semnalat o problemă la acest act; verificăm. Nu ne baza pe stare sau pe legături până atunci.' } : {}),
       text_available: a.text_policy !== 'link_only' && (texts.length > 0 || Boolean(b.latest_form?.has_text)),
       ...(a.text_policy === 'link_only' ? { text_note: 'Textul conține date personale și nu e copiat; e pe Portalul Legislativ.' } : {}),
@@ -662,6 +667,7 @@ function textView(t: TextBody, asked: string[]) {
   const note = t.text_note ?? t.code_note;
   if (note) warnings.push(note);
   if (t.status?.confirmed && GONE[t.status.value]) warnings.push(`${GONE[t.status.value]}${t.status.by ? ` (${t.status.by.cite}${t.status.from ? `, ${t.status.from}` : ''})` : ''}: textul nu mai e în vigoare.`);
+  if (t.articles_left) warnings.push(t.articles_left.note);
   if (f.kind === 'consolidated') {
     warnings.push(`Formă consolidată informativă (nu e textul oficial), aplicabilă de la ${f.valid_from}.`);
     if (t.pending?.length) warnings.push(`Forma nu confirmă că include: ${t.pending.map((p) => p.cite).join('; ')}.`);

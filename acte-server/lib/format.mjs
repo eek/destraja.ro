@@ -22,6 +22,15 @@ export function countWord(n, one, many) {
   return `${n.toLocaleString('ro-RO')}${(rest === 0 && n !== 0) || rest >= 20 ? ' de' : ''} ${many}`;
 }
 
+/** „Din 28 de articole, 27 au fost abrogate (forma din 5 iulie 2019). A rămas doar articolul 6.”, din Generation.articlesLeft(). */
+export function articlesLeftText({ total, left, since }) {
+  const names = left.map((x) => x.label.replace(/^Articolul/, 'articolul'));
+  const form = since ? ` (forma din ${dateRo(since)})` : '';
+  if (!names.length) return `Toate cele ${countWord(total, 'articol', 'articole')} au fost abrogate${form}.`;
+  const rest = names.length === 1 ? `A rămas doar ${names[0]}` : names.length <= 3 ? `Au rămas doar ${names.slice(0, -1).join(', ')} și ${names.at(-1)}` : `Au rămas ${names.length}`;
+  return `Din ${countWord(total, 'articol', 'articole')}, ${total - names.length} au fost abrogate${form}. ${rest}.`;
+}
+
 /** Eticheta tipului se termină în -a (Legea, Decizia, Hotărârea) → feminin. */
 export const feminine = (act) => /a$/.test((act.kind_label || '').split(' ')[0]);
 export const agree = (act, m, f) => (feminine(act) ? f : m);

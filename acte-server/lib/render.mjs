@@ -2,7 +2,7 @@
 // șabloane escapate. Fără React și fără JavaScript în pagină, în afară de scriptul mic al antetului din șablon.
 
 import { html, raw, jsonForScript, richText, safeUrl } from './html.mjs';
-import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase } from './format.mjs';
+import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText } from './format.mjs';
 import { openText, contents, itemLabel, isArticle, articleRange, askedUnit, pageOfUnit, oversizedUnits, courtOutcome } from './textul.mjs';
 import { linker } from './legaturi.mjs';
 import { isChange } from './data.mjs';
@@ -633,18 +633,10 @@ export function robotsFor(act) {
 /** Legea al cărei text e un cod are pagina canonică a codului: în Google e o singură pagină, cea cu textul. */
 const canonicalAct = (g, act) => g.codePair(act)?.code ?? act;
 
-/** „Din 28 de articole, 27 au fost abrogate (forma din 5 iulie 2019). A rămas doar articolul 6.”, la actele care nu sunt abrogate cu totul. */
+/** Ce a mai rămas dintr-un act golit de abrogări, sub fraza de stare. */
 function articlesLeftSentence(g, act, today) {
-  if (act.text_policy !== 'show' || ['abrogat', 'respins', 'expirat'].includes(g.statusShown(act))) return '';
   const a = g.articlesLeft(act, today);
-  if (!a) return '';
-  const names = a.left.map((l) => l.replace(/^Articolul/, 'articolul'));
-  const form = a.since ? ` (forma din ${dateRo(a.since)})` : '';
-  const gone = a.total - names.length;
-  const rest = !names.length
-    ? `Toate cele ${countWord(a.total, 'articol', 'articole')} au fost abrogate${form}.`
-    : `Din ${countWord(a.total, 'articol', 'articole')}, ${gone} au fost abrogate${form}. ${names.length === 1 ? `A rămas doar ${names[0]}` : names.length <= 3 ? `Au rămas doar ${names.slice(0, -1).join(', ')} și ${names.at(-1)}` : `Au rămas ${names.length}`}.`;
-  return html`<p class="mt-1 text-base leading-7 text-ink">${richText(rest)}</p>`;
+  return a ? html`<p class="mt-1 text-base leading-7 text-ink">${richText(articlesLeftText(a))}</p>` : '';
 }
 
 function actHeader(g, act, { sub = null, st = g.confirmedStats(act.id), today = todayRo(), outcome = null } = {}) {

@@ -4,7 +4,7 @@
 
 import { parseCitation, ftsQuery } from './cite.mjs';
 import { numberNorm } from './norm.mjs';
-import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate, gazetteText, todayRo } from './format.mjs';
+import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate, gazetteText, todayRo, articlesLeftText } from './format.mjs';
 import { actUrl, robotsFor, blockAnchors, tableRows } from './render.mjs';
 import { articleRange, itemLabel, labelFromId, oversizedUnits, withHeadings } from './textul.mjs';
 
@@ -39,6 +39,12 @@ function statusJson(g, act) {
   // La „în vigoare”, status_from și status_by sunt ale ultimei dovezi, nu ale intrării în vigoare (act.in_force_from).
   const evidence = v.value === 'in_vigoare';
   return { value: v.value, source: act.status_source, by: act.status_by && !evidence ? actRef(g.byId(act.status_by)) : null, from: evidence ? null : act.status_from, confirmed: true };
+}
+
+/** Ce a mai rămas dintr-un act din care aproape toate articolele au fost abrogate, ca pe pagina lui; altfel null. */
+function articlesLeftJson(g, act, today) {
+  const a = g.articlesLeft(act, today);
+  return a ? { total: a.total, repealed: a.total - a.left.length, left: a.left, since: a.since, note: articlesLeftText(a) } : null;
 }
 
 /** Căutarea din §10.1. params: { q, tip, de_la, pana_la, toate, limit } (șiruri, din query). */
@@ -252,10 +258,10 @@ function flatten(u) {
 }
 
 /** §10.2: actul, fără sau cu unități de text. */
-export function actJson(g, act, params = {}) {
+export function actJson(g, act, params = {}, today = todayRo()) {
   const st = g.confirmedStats(act.id);
   const latest = act.latest_form_id ? g.version(act.latest_form_id) : null;
-  const cur = act.text_policy === 'link_only' ? null : g.currentText(act, todayRo());
+  const cur = act.text_policy === 'link_only' ? null : g.currentText(act, today);
   const pending = latest ? g.includes(latest.form_id).filter((i) => i.state !== 'confirmed').map((i) => ({ act_id: g.byId(i.amending_id)?.slug ?? null, cite: i.amending_cite, state: i.state })) : [];
   const nums = act.number_raw ?? null;
   const versions = g.versions(act.id);
@@ -274,6 +280,8 @@ export function actJson(g, act, params = {}) {
       // Doar starea pe care pagina o poate afirma (contract §3.4, v1.6); altfel „necunoscut”. O lege de aprobare dă
       // „urmeaza_ordonanta”, cu ordonanța în `by` și starea ei (după regulile ordonanței) în `ordinance_status`.
       status: statusJson(g, act),
+      // Starea nu spune tot când din act a rămas un articol: câte au fost abrogate și care au rămas, în forma din `since`.
+      articles_left: articlesLeftJson(g, act, today),
       contested: g.contested.acts.has(act.slug),
       portal_ids: g.portalIds(act.id), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, url: actUrl(act), text_policy: act.text_policy,
       indexable: robotsFor(act).startsWith('index'), code_name: act.code_name, code_of: act.code_of ? actRef(g.byId(act.code_of)) : null, code_body: actRef(g.codeBodyOf(act.id)),
@@ -450,7 +458,7 @@ export function textJson(g, act, params = {}, today = todayRo()) {
 }
 
 function actTextJson(g, act, params = {}, today = todayRo()) {
-  const base = { generation: g.generation, data_date: g.dataDate, act: actRef(act), status: statusJson(g, act), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, notice: FOOTER_NOTE };
+  const base = { generation: g.generation, data_date: g.dataDate, act: actRef(act), status: statusJson(g, act), articles_left: articlesLeftJson(g, act, today), portal_url: act.portal_id ? portalUrl(act.portal_id) : null, notice: FOOTER_NOTE };
   if (act.text_policy === 'link_only') return { ...base, available: false, reason: 'link_only', message: 'Textul conține date personale și nu îl copiem; e pe Portalul Legislativ.' };
   const forma = String(params.forma || 'ultima');
   const max = Math.min(TEXT_MAX, Math.max(1000, Number(params.max) || TEXT_DEFAULT));

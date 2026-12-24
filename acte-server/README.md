@@ -16,7 +16,12 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
   `/text?articol=15` la articol, pe pagina lui. Textele vechi sunt la `/publicat` și `/republicat-<era>`, formele la
   `/forma/<data>`: toate `noindex`, ca Google să trimită la textul de azi. O lege al cărei text e un cod are pagina
   canonică a codului și nu intră în sitemap.
-- API-ul JSON: `/acte/api/cauta`, `/acte/api/acte/<slug>`, `/acte/api/acte/<slug>/relatii`, `/acte/api/sanatate`.
+- API-ul JSON: `/acte/api/cauta`, `/acte/api/acte/<slug>`, `/acte/api/acte/<slug>/text`, `/acte/api/acte/<slug>/relatii`,
+  `/acte/api/sanatate`. Câmpurile sunt în contract, §10. În plus față de el, în `act` și în răspunsul de la `/text`:
+  - `articles_left`: `null` sau `{ total, repealed, left: [{ id, label }], since, note }`, când din act au rămas cel mult două
+    articole (sau 5% din ele) ori niciunul: câte articole are forma consolidată din `since`, câte sunt abrogate, care au
+    rămas și aceeași propoziție ca pe pagină (`Generation.articlesLeft()`; Legea nr. 213/1998: doar art. 6). `null` și când
+    actul e abrogat, respins sau expirat, ori când forma nu are toate articolele legii.
 - Serverul primește aceleași rute și fără `/acte` (pe 127.0.0.1, pentru operator și probele versiunii); toate legăturile,
   adresele canonice, imaginile și sitemap-urile pe care le scrie sunt `https://destraja.ro/acte/…` (`lib/render.mjs`: `BASE`).
 - Cine poate cere (`lib/server.mjs`, `checkAccess`): pe 127.0.0.1 oricine; prin Cloudflare doar cu una din cheile din

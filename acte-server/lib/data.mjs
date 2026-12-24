@@ -29,6 +29,7 @@ const isRepealed = (unit) => {
   return rows.some((l) => REPEALED_ROW.test(l)) && rows.every((l) => REPEALED_ROW.test(l) || CHANGE_ROW.test(l));
 };
 const FRAME = /^(?:preambul|formula|nota-)/;
+const isArticleItem = (it) => it.k === 'u' && /^art-/.test(it.u?.id ?? it.id ?? '');
 
 export function openReadOnly(file) {
   const url = `${pathToFileURL(file).href}?immutable=1`;
@@ -209,18 +210,28 @@ export class Generation {
 
   /**
    * Un act din care au rămas unul-două articole (Legea nr. 213/1998: doar art. 6) sau niciunul, după forma consolidată de
-   * azi: starea lui nu e „abrogat”, dar nici „în vigoare” nu spune tot. → { total, left: [etichete], since } sau null.
+   * azi: starea lui nu e „abrogat”, dar nici „în vigoare” nu spune tot. Aceeași regulă pe pagină, în API și în MCP.
+   * → { total, left: [{ id, label }], since } sau null: textul nu e la noi, actul nu mai e în vigoare sau au rămas mai multe.
    */
   articlesLeft(act, today) {
+    if (act.text_policy !== 'show' || this.contested.acts.has(act.slug) || ['abrogat', 'respins', 'expirat'].includes(this.statusShown(act))) return null;
     const cur = this.currentText(act, today, { articles: true });
     if (cur?.kind !== 'consolidated') return null;
-    const articles = this.doc(cur.doc).items.filter((it) => it.k === 'u' && /^art-/.test(it.u.id)).map((it) => it.u);
-    const left = articles.filter((u) => !isRepealed(u));
-    if (articles.length < 5 || left.length > Math.max(2, articles.length * 0.05)) return null;
+    const articles = this.docShallow(cur.doc).items.filter(isArticleItem);
+    if (articles.length < 5) return null;
+    // Articolele se citesc pe rând: la aproape toate actele, primele câteva spun deja că a rămas mai mult.
+    const max = Math.max(2, articles.length * 0.05);
+    const left = [];
+    for (const it of articles) {
+      const u = this.unit(it);
+      if (isRepealed(u)) continue;
+      left.push({ id: u.id, label: u.label });
+      if (left.length > max) return null;
+    }
     // O formă din care lipsesc articole ale legii n-ar da numărul adevărat: atunci nu spunem nimic.
     const first = this.texts(act.id).at(-1);
-    const own = first ? this.doc(first.doc).items.filter((it) => it.k === 'u' && /^art-/.test(it.u.id)).length : 0;
-    return own > articles.length ? null : { total: articles.length, left: left.map((u) => u.label), since: cur.since };
+    const own = first ? this.docShallow(first.doc).items.filter(isArticleItem).length : 0;
+    return own > articles.length ? null : { total: articles.length, left, since: cur.since };
   }
 
   /** Monitorul în care a apărut un text publicat: al publicării lui, nu al altei republicări a actului. */

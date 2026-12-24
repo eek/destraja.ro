@@ -162,6 +162,19 @@ test('un act din care au rămas unul-două articole spune care', () => {
   assert.ok(!plain(page(ID.forma)).includes('au fost abrogate (forma'));
 });
 
+test('articolele rămase sunt și în API, cu aceeași propoziție; nu la un act abrogat sau semnalat, nici când au rămas mai multe', () => {
+  const left = (id) => actJson(g, g.byId(id), {}, TODAY).act.articles_left;
+  const note = 'Din 6 articole, 5 au fost abrogate (forma din 5 iulie 2019). A rămas doar articolul 6.';
+  assert.deepEqual(left(ID.golita), { total: 6, repealed: 5, left: [{ id: 'art-6', label: 'Articolul 6' }], since: '2019-07-05', note });
+  assert.deepEqual([left(ID.goala).repealed, left(ID.goala).left], [6, []]);
+  assert.equal(textJson(g, g.byId(ID.golita), {}, TODAY).articles_left.note, note);
+  for (const id of [ID.forma, ID.republicat, ID.regulament, ID.constitutie]) assert.equal(left(id), null);
+  assert.equal(g.articlesLeft({ ...g.byId(ID.golita), text_policy: 'link_only' }, TODAY), null);
+  g.setContested({ acts: ['lege-917-1998'] });
+  assert.equal(left(ID.golita), null, 'cât verificăm un act semnalat, nu spunem ce a rămas din el');
+  g.setContested({});
+});
+
 test('textul de azi, același pe pagină și în API: republicarea mai nouă decât forma, forma fără text, era cea mai nouă', () => {
   const kind = (id) => g.currentText(g.byId(id), TODAY).kind;
   assert.deepEqual([kind(ID.forma), kind(ID.republicat), kind(ID.doarInceput), kind(ID.constitutie)], ['consolidated', 'republished', 'published', 'republished']);
@@ -312,6 +325,13 @@ test('MCP get_act_text: un articol lipit nu e „inexistent”, articolele roman
   assert.match(JSON.stringify((await tool('get_act_text', { id: 'lege-913-2000' })).warnings), /Nu e textul de azi: după publicare l-au modificat Legea nr\. 921\/2026/);
   assert.match(JSON.stringify((await tool('get_act', { id: 'lege-911-1990' })).text_warning ?? null), /pot lipsi din text/);
   assert.equal((await tool('get_act', { id: 'oug-916-2017' })).act.status.value, 'respins');
+});
+
+test('MCP: din ce act au rămas doar câteva articole, și care, lângă stare și între avertismentele textului', async () => {
+  const { act } = await tool('get_act', { id: g.byId(ID.golita).slug });
+  assert.deepEqual([act.articles_left.repealed, act.articles_left.left, act.articles_left.as_of], [5, [{ id: 'art-6', label: 'Articolul 6' }], '2019-07-05']);
+  assert.ok((await tool('get_act_text', { id: g.byId(ID.golita).slug, unit: 'art. 6' })).warnings.includes(act.articles_left.note));
+  assert.ok(!('articles_left' in (await tool('get_act', { id: 'lege-911-1990' })).act));
 });
 
 test('fiecare sursă a unei legături are nume, același pe pagină și în MCP', () => {

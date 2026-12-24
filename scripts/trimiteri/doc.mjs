@@ -414,6 +414,9 @@ const newArticle = (ah, label, itemId, section) => ({
   section,
 });
 
+/** Un titlu care își numerotează articolele din nou, ca o singură unitate; `partea-1/pct-2` e un punct (Codul internațional 1996). */
+const PART_ID = /^partea-\d+$/;
+
 /**
  * Cititorul datelor cu contractul 1.14 sau mai nou (docs/acte/contract.md §4). Acolo `art-<n>` e mereu un articol al
  * actului, articolele citate din alte legi sunt text al articolului care le dă, notele portalului sunt blocuri separate, iar
@@ -426,6 +429,8 @@ function parseStructured(doc, docUnits) {
   const annexes = [];
   // Articolele numite în interiorul altora: citate dintr-o altă lege, sau ale unui articol cu numerotarea lui (OUG 80/2010, art. II).
   const inner = new Set();
+  // Numerele articolelor din titlurile care își reiau numerotarea (`partea-<n>`: Legea nr. 161/2003, Cartea II).
+  const restarted = new Set();
 
   /** Rândurile actului dintr-o unitate, pe rând, la `onLine`; notele de modificare la `onNote`, marcajele din note la `onMark`. */
   function readBlocks(blocks, { onLine, onNote, onMark }) {
@@ -486,13 +491,15 @@ function parseStructured(doc, docUnits) {
       annexes.push(annex);
       art = null;
     };
-    const last = mainUnits.at(-1);
+    // Articolele din formulă le continuă pe cele ale actului; cele dintr-o parte încep din nou de la 1.
+    const last = id === 'formula' ? mainUnits.at(-1) : null;
+    const loose = id === 'formula' || PART_ID.test(id);
     if (id.startsWith('art-')) {
       const digits = /^art-(\d+)/.exec(id);
       const ah = parseArtHeading(label) ?? { id, num: id.slice(4), arabic: digits ? Number(digits[1]) : null, sup: parseSup(id), roman: false };
       art = newArticle({ ...ah, inlineText: '' }, label, id, 'body');
       mainUnits.push(art);
-    } else if (id !== 'formula') openAnnex(id, /^anexa-(.+)$/.exec(id)?.[1] ?? null, label);
+    } else if (!loose) openAnnex(id, /^anexa-(.+)$/.exec(id)?.[1] ?? null, label);
 
     readBlocks(u.blocks, {
       onLine: (line) => {
@@ -511,13 +518,18 @@ function parseStructured(doc, docUnits) {
             annex.units.push(art);
             return;
           }
-        } else if (id === 'formula') {
+        } else if (loose) {
           // „… fișa postului nu se contrasemnează.” a fost luat drept semnături (OUG 121/2023): articolele de după sunt ale actului.
-          const ah = parseArtHeading(line);
+          // Și ale unei părți sunt text; ale ei sunt cele la rând, iar celelalte sunt citate din legile pe care le schimbă. La cele
+          // romane ajunge să crească: citatele au cifre arabe. Antetul poate avea o notă de subsol („Articolul VI*)”, Legea 363/2007).
+          const ah = parseArtHeading(line.replace(/\s*\*+\)$/, ''));
           const prev = art ?? last;
-          if (ah && prev && ah.roman === prev.roman && (ah.arabic === prev.arabic + 1 || (ah.arabic === prev.arabic && ah.sup > prev.sup))) {
+          const after = (n) => ah.arabic === n + 1 || (ah.roman && id !== 'formula' && ah.arabic > n);
+          const next = prev ? ah?.roman === prev.roman && (after(prev.arabic) || (ah.arabic === prev.arabic && ah.sup > prev.sup)) : id !== 'formula' && ah?.arabic === 1;
+          if (next) {
             art = newArticle(ah, line, id, 'body');
             mainUnits.push(art);
+            if (id !== 'formula') restarted.add(ah.id);
             return;
           }
         }
@@ -536,14 +548,14 @@ function parseStructured(doc, docUnits) {
   for (const it of doc.items) {
     if (it.k !== 'u') continue; // titluri de capitole și notele dintre articole
     const { unit: u } = docUnits[k++];
-    if (/^(?:art-|anexa|formula$)/.test(it.id)) readUnit(it.id, u);
+    if (/^(?:art-|anexa|formula$)/.test(it.id) || PART_ID.test(it.id)) readUnit(it.id, u);
     else readBlocks(u.blocks, { onLine: (l) => preambleLines.push(l), onNote: () => {}, onMark: () => {} });
   }
 
   const low = (roman) => mainUnits.filter((u) => u.roman === roman && u.arabic >= 1 && u.arabic <= 10).length;
   const first = mainUnits.find((u) => u.arabic === 1 || u.id === 'art-unic');
   const prefersRoman = Boolean(first?.roman) && low(true) >= 2;
-  return indexDocument({ preambleLines, mainUnits, annexes, prefersRoman, prefersArabic: !prefersRoman && low(false) >= 2, completeness: doc.completeness, structured: true, inner, glued: hasGlued(docUnits) });
+  return indexDocument({ preambleLines, mainUnits, annexes, prefersRoman, prefersArabic: !prefersRoman && low(false) >= 2, completeness: doc.completeness, structured: true, inner, restarted, glued: hasGlued(docUnits) });
 }
 
 /**
@@ -1220,7 +1232,7 @@ function annexesWhole(annexes) {
 }
 
 /** Pas 4: parsăm corpul fiecărui articol și indexăm după id + detectăm duplicate reale. */
-function indexDocument({ preambleLines, mainUnits, annexes, prefersRoman, prefersArabic, completeness, structured = false, inner = new Set(), glued }) {
+function indexDocument({ preambleLines, mainUnits, annexes, prefersRoman, prefersArabic, completeness, structured = false, inner = new Set(), restarted = new Set(), glued }) {
   const mainById = new Map();
   const mainAllById = new Map();
   for (const u of mainUnits) {
@@ -1275,6 +1287,7 @@ function indexDocument({ preambleLines, mainUnits, annexes, prefersRoman, prefer
     completeness: completeness ?? null,
     structured,
     inner,
+    restarted,
     annexesWhole: !structured || annexesWhole(annexes),
     glued,
   };
@@ -1350,13 +1363,17 @@ function findUnitPath(parsedDoc, fullId) {
   }
 
   let best = null;
+  // „art. 5” al unui act cu două articole 5 nu spune la care trimite: le judecăm doar când răspunsul e același.
+  let same = true;
   for (const occ of occurrences) {
     const r = lookupSubPath(occ.parsed, rest);
+    if (best && r.status !== best.status) same = false;
     if (r.status === 'ok') return { ...r, unit: occ, notes: occ.notes };
     if (r.status === 'ambiguous') return { ...r, unit: occ, notes: occ.notes };
     if (!best || (best.status === 'missing' && r.status === 'repealed')) {
       best = { ...r, unit: occ, notes: occ.notes };
     }
   }
+  if (parsedDoc.restarted?.has(top) && (!same || best.status === 'missing')) return { ...best, status: 'ambiguous' };
   return best;
 }

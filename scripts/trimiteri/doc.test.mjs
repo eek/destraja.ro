@@ -268,3 +268,18 @@ test('anexa din mijlocul actului și articolele rămase după semnături (Codul 
   assert.equal(doc.mainById.get('art-ii').parsed.fullText, 'Text.');
   assert.equal(status(doc, 'anexa-1'), 'ok');
 });
+
+test('un titlu care își reia numerotarea: articolele lui contează, cele citate nu (Legea nr. 161/2003, Cartea II; Legea nr. 247/2005)', () => {
+  const doc = read({
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`art-${n}`, [`Articolul ${n}`, p('(1) Text.', '(2) Text.')]])),
+    'partea-2': ['Titlul II Modificarea unor acte', p('Articolul I', 'Legea nr. 5/2000 se modifică:', 'Articolul 15', '(1) Citat.', 'Articolul II*)', 'Text.', 'Articolul III', 'Abrogat.')],
+    'partea-7': ['Titlul VII Despăgubiri', p('Articolul 1', '(1) Text.', '(3) Text.', 'Articolul 2', 'Abrogat.', 'Articolul 12', 'Text citat.')],
+    'partea-7/pct-1': ['Punctul 1', p('Articolul 90')],
+  });
+  assert.equal(doc.numbering, 'arabic');
+  assert.deepEqual(doc.mainUnits.slice(7).map((u) => [u.id, u.sourceItemId]), [['art-i', 'partea-2'], ['art-ii', 'partea-2'], ['art-iii', 'partea-2'], ['art-1', 'partea-7'], ['art-2', 'partea-7']]);
+  // Cele două articole 1 au alineate diferite; „alin. (9)” nu e în niciunul, dar nu știm care e cel citat.
+  assert.deepEqual(['art-1/alin-2', 'art-1/alin-3', 'art-1/alin-9', 'art-2'].map((id) => status(doc, id)), ['ok', 'ok', 'ambiguous', 'ok']);
+  assert.deepEqual(['art-ii', 'art-iii', 'art-iv', 'art-12', 'art-15'].map((id) => status(doc, id)), ['ok', 'repealed', 'missing', 'ambiguous', 'ambiguous']);
+  assert.deepEqual(['art-3/alin-9', 'art-8', 'art-90'].map((id) => status(doc, id)), ['missing', 'missing', 'missing']);
+});

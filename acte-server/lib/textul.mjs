@@ -168,11 +168,20 @@ export const squeeze = (t) => t.replace(/\s{20,}/g, (m) => (m.includes('\n') ? '
 const ROMAN = { i: 1, v: 5, x: 10, l: 50, c: 100, d: 500, m: 1000 };
 export const romanToInt = (r) => [...r.toLowerCase()].reduce((n, ch, i, a) => (ROMAN[ch] < (ROMAN[a[i + 1]] ?? 0) ? n - ROMAN[ch] : n + ROMAN[ch]), 0);
 
+// „Partea civil(ă)” nu e Partea a CLIII-a: literele trebuie să fie chiar un număr roman.
+const ROMAN_NUMBER = /^m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})$/;
+
+/** „Capitolul l”, scris cu litera l în loc de I. */
+export const romanLabel = (label) => label.replace(/(?<=\s)[IVXl]*l[IVXl]*(?![\p{L}\d])/gu, (x) => x.replaceAll('l', 'I'));
+
 function headingSegment(label) {
-  const [name, sup] = label.split('^');
+  // „Titlul c)” e o literă, nu suta romană.
+  const [name, sup] = romanLabel(label).split('^');
+  if (/\s[cdm](?![\p{L}\d])/u.test(name)) return null;
   const m = /^(partea|cartea|titlul|capitolul|sectiunea|subsectiunea|paragraful) (?:a )?([ivxlcdm]+|\d+)\b/.exec(norm(name));
-  if (!m) return null;
-  return `${m[1]}-${/^\d/.test(m[2]) ? m[2] : romanToInt(m[2])}${sup ? `^${parseInt(sup, 10)}` : ''}`;
+  if (!m || !/^\d/.test(m[2]) && !ROMAN_NUMBER.test(m[2])) return null;
+  // „Secțiunea C”, după A și B, nu e a suta: niciun act nu are atâtea, iar C, D, L și M singure sunt mereu litere.
+  return `${m[1]}-${/^(?:\d|[cdlm]$)/.test(m[2]) ? m[2] : romanToInt(m[2])}${sup ? `^${parseInt(sup, 10)}` : ''}`;
 }
 
 /** Titlurile primesc id-uri după locul lor („titlul-4/capitolul-3”), ca să se poată lega; notele citite ca titluri, `note`. */
@@ -243,6 +252,35 @@ export const courtLabels = (items) => (hasRuling(items) ? items.map((it) => (it.
 /** Eticheta unei unități din cuprins: a unității încărcate, a elementului (v1.8, „Articolul I”), altfel din id. */
 export const itemLabel = (it) => it.as || it.u?.label || it.label || labelFromId(idOf(it));
 export const isArticle = (it) => it.k === 'u' && (it.u ? it.u.kind === 'articol' : /^art-/.test(it.id || ''));
+
+/** Id-urile articolelor scrise cu cifre romane („Articolul II” e art-2), sau null când actul nu are. */
+export function romanArticles(items) {
+  const ids = items.filter((it) => isArticle(it) && /^Articolul [IVXLC]+(?:\^\d+)?$/.test(itemLabel(it))).map(idOf);
+  return ids.length ? new Set(ids) : null;
+}
+
+/**
+ * Notele care spun când a intrat un articol în text, dar stau în afara lui: „Capitolul IV a fost completat de … LEGEA nr. 58
+ * din 8 aprilie 2019” urmează după articolul adăugat; sub un titlu, e a tuturor articolelor lui. Id-ul articolului → notele.
+ */
+export function addedNotes(items) {
+  const out = new Map();
+  let above = [];
+  let last = null;
+  const add = (it, notes) => out.set(idOf(it), [...(out.get(idOf(it)) ?? []), ...notes]);
+  for (const it of items) {
+    if (it.k === 'note') {
+      if (!/\sa\s+fost\s+(?:introdus|completat|modificat)/u.test(it.text ?? '')) continue;
+      if (last?.k === 'h') above.push({ level: last.level, note: it });
+      else if (last && isArticle(last)) add(last, [it]);
+      continue;
+    }
+    if (it.k === 'h') above = above.filter((x) => x.level < it.level);
+    else if (isArticle(it) && above.length) add(it, above.map((x) => x.note));
+    last = it;
+  }
+  return out;
+}
 
 /** „art. 7–12”, „art. 7”, sau null, pentru articolele dintr-o listă de elemente. */
 export function articleRange(items) {

@@ -3,7 +3,7 @@
 
 import { html, raw, jsonForScript, richText, safeUrl } from './html.mjs';
 import { dateRo, todayRo, countWord, moLine, gazetteText, agree, agreeAll, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine, plural, listRo } from './format.mjs';
-import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome, hasRuling, noteShare } from './textul.mjs';
+import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome, hasRuling, noteShare, romanArticles, addedNotes } from './textul.mjs';
 import { linker } from './legaturi.mjs';
 import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
 import { alsoRejected, repealAside, repealEnd, repealSentence, repealedWith, withApprover } from './abrogari.mjs';
@@ -520,7 +520,7 @@ function renderUnit(u, link, pointer = null, depth = 0) {
   const top = depth === 0;
   return html`<section id="${u.id}" class="${top ? 'scroll-mt-24 border-t border-line pt-5 mt-5 first:border-0 first:mt-0 first:pt-0' : 'mt-2 pl-4'}">
 ${top ? html`<h3 class="text-base font-semibold text-ink"><a data-ancora href="${unitHref(u.id)}" title="Legătura spre ${u.label || u.id}" class="group hover:underline">${richText(u.label || u.id)}<span aria-hidden="true" class="ml-2 font-normal text-muted group-hover:text-link print:hidden">#</span></a>${u.title ? html`<span class="mt-1 block font-normal text-body">${richText(u.title)}</span>` : ''}</h3>` : u.label ? html`<span class="font-semibold text-ink">${richText(u.label)}</span>` : ''}
-${renderBlocks(u.blocks, anchorsOf(u, top), link(u.blocks || []))}${pointer}
+${renderBlocks(u.blocks, anchorsOf(u, top), link(u.blocks || [], u.id))}${pointer}
 ${(u.children || []).map((c) => renderUnit(c, link, null, depth + 1))}
 ${(u.notes || []).map((n) => html`<p class="mt-2 text-xs leading-5 text-muted">${richText(n.text)}</p>`)}
 </section>`;
@@ -649,8 +649,7 @@ function readingView(g, act, { hash, page = 1, where, date }) {
     }
     return null;
   };
-  const roman = items.some((it) => isArticle(it) && /^Articolul [IVXLC]+(?:\^\d+)?$/.test(itemLabel(it)));
-  const link = linker(g, act, { here, roman, date, actHref: (a, id) => `${actPath(a)}${id ? unitHref(id) : ''}` });
+  const link = linker(g, act, { here, roman: romanArticles(items), added: addedNotes(text.items), inner: true, date, actHref: (a, id) => `${actPath(a)}${id ? unitHref(id) : ''}` });
   const nav =
     text.pages.length > 1
       ? html`<nav aria-label="Paginile textului" class="mt-6 flex flex-wrap gap-2 text-sm print:hidden">${text.pages.map((its, i) => pageBtn(i + 1 === page, where.page(i + 1), html`${i + 1}${pageRange(its) ? html`<span class="font-normal"> · ${richText(pageRange(its))}</span>` : ''}`))}</nav>`

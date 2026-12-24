@@ -330,10 +330,11 @@ const RATIFYING = {
   ader: { verb: 'aderă la', past: null },
   aprob: { verb: 'aprobă', past: ['Aprobat', 'Aprobată', 'Aprobate'] },
 };
+// O ordonanță „pentru aderarea României la …” e aprobată de legea ei, deși fraza legii spune „aderarea”: OG nr. 40/2006 nu e un tratat.
+const DOMESTIC = new Set(['lege', 'og', 'oug', 'hg', 'cod', 'decret', 'decret-lege', 'constitutie', 'ordin', 'decizie', 'decizie-ccr', 'hotarare']);
 function ratifying(g, r) {
-  if (r.effect !== 'aproba') return null;
+  if (r.effect !== 'aproba' || DOMESTIC.has(g.byId(r.to_id)?.kind)) return null;
   const said = (g.evidence(r.id).find((e) => e.source === 'text')?.label ?? '').slice(0, 70).toLowerCase();
-  if (/ordonan/.test(said)) return null; // „Se aprobă Ordonanța …”: legea de aprobare, cu verbul ei
   const word = /aprob\S* aderarea/.test(said) ? 'ader' : /ratific|accept|ader|aprob/.exec(said)?.[0];
   return RATIFYING[word] ?? null;
 }

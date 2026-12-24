@@ -113,13 +113,13 @@ function world(ctx) {
   text(ID.semnata, 0, Array.from({ length: 6 }, (_, i) => art(i + 1, 'Text din 2007.')));
   form(ID.semnata, '2012-07-19', [...Array.from({ length: 5 }, (_, i) => art(i + 1, 'Abrogat.')), art(6, '**)', 'Abrogat.', 'PREȘEDINTELE CAMEREI DEPUTAȚILOR', 'BOGDAN OLTEANU')]);
 
-  // Legea nr. 46/2008: codul a crescut la republicarea din 2015; forma din 2010 e întreagă pentru textul de atunci.
-  act(ID.crescuta, 951, 2008, 'Codul silvic (act de test)', '2008-03-27');
-  text(ID.crescuta, 0, [art(1, 'Textul din 2008.'), art(2, 'x'.repeat(500))]);
-  text(ID.crescuta, 1, [art(1, 'Textul din 2015.'), art(2, 'x'.repeat(500)), art(3, 'y'.repeat(9000))]);
+  // Legea nr. 296/2004: republicarea a rămas la noi doar cu titlul, deci nu arată că o formă mai veche e ciuntită; textul din 2008, da.
+  act(ID.crescuta, 951, 2008, 'Codul consumului (act de test)', '2008-03-27');
+  text(ID.crescuta, 0, [art(1, 'Textul din 2008.'), art(2, 'x'.repeat(5000))]);
+  text(ID.crescuta, 1, [{ k: 'u', u: { id: 'preambul', kind: 'preambul', label: 'Preambul', blocks: p('Codul consumului') } }]);
   pub(ID.crescuta, 1, 611, '2015-08-12');
-  form(ID.crescuta, '2010-05-01', [art(1, 'Forma din 2010.'), art(2, 'x'.repeat(500))]);
-  form(ID.crescuta, '2020-01-01', [art(1, 'Forma din 2020.'), art(2, 'x'.repeat(500)), art(3, 'y'.repeat(9000))]);
+  form(ID.crescuta, '2009-05-01', [{ k: 'u', u: { id: 'preambul', kind: 'preambul', label: 'Preambul', blocks: p('Codul consumului') } }]);
+  form(ID.crescuta, '2010-05-01', [art(1, 'Forma din 2010.'), art(2, 'x'.repeat(5000))]);
 
   act(ID.normele, 952, 2016, 'de aplicare a unei legi (act de test)', '2016-03-01', { slug: 'norme-952-2016', kind: 'norme', kind_label: 'Normele metodologice', cite: 'Normele metodologice nr. 952/2016' });
   text(ID.normele, 0, [art(1, 'Textul normelor.')]);
@@ -355,9 +355,9 @@ test('un articol cu „Abrogat.” și semnătura lipită dedesubt nu e un artic
   assert.ok(!/A rămas doar|Au rămas|au fost abrogate/.test(plain(page(ID.semnata))));
 });
 
-test('o formă veche nu e „incompletă” fiindcă actul, republicat mai târziu, a crescut', () => {
+test('o formă ciuntită nu trece drept întreagă fiindcă republicarea de mai târziu e și ea ciuntită', () => {
   const a = g.byId(ID.crescuta);
-  assert.deepEqual(g.versions(a.id).map((v) => [v.valid_from, g.isWholeForm(a, v)]), [['2020-01-01', true], ['2010-05-01', true]]);
+  assert.deepEqual(g.versions(a.id).map((v) => [v.valid_from, g.isWholeForm(a, v)]), [['2010-05-01', true], ['2009-05-01', false]]);
 });
 
 test('forma mai nouă căreia îi lipsește anexa: pagina, API-ul și MCP-ul spun unde sunt articolele ei; una doar cu titlu, nu', async () => {

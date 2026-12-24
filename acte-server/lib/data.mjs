@@ -248,10 +248,13 @@ export class Generation {
 
   /** O formă din copia noastră are cam tot textul actului? Fără text publicat, o comparăm cu cea mai lungă formă. */
   isWholeForm(act, form) {
-    // Cu textul de atunci: o formă din 2010 nu e incompletă fiindcă actul, republicat în 2015, a crescut.
+    // Și cu textul de atunci, și cu ultimul: oricare poate fi el însuși ciuntit. Codul consumului republicat are la noi 16
+    // caractere, iar Codul silvic din 2008, 36; numai cu unul din ele, o formă fără articole ar trece drept întreagă.
     const texts = this.texts(act.id);
-    const like = texts.findLast((t) => t.era > 0 && this.publicationOf(act, t)?.mo_date <= form.valid_from) ?? texts.find((t) => !(t.era > 0)) ?? texts.at(-1) ?? this.versions(act.id).filter((v) => v.doc).sort((a, b) => (b.chars ?? 0) - (a.chars ?? 0))[0];
-    return !like || this.isWhole(form, like);
+    const then = texts.findLast((t) => t.era > 0 && this.publicationOf(act, t)?.mo_date <= form.valid_from) ?? texts.find((t) => !(t.era > 0));
+    const like = [...new Set([then, texts.at(-1)])].filter(Boolean);
+    if (!like.length) like.push(...this.versions(act.id).filter((v) => v.doc).sort((a, b) => (b.chars ?? 0) - (a.chars ?? 0)).slice(0, 1));
+    return like.every((t) => this.isWhole(form, t));
   }
 
   /** `enough`: cât din textul publicat trebuie să aibă forma ca să nu-i mai căutăm părțile; la o formă mai veche, mai mult. */

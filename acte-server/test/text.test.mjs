@@ -295,6 +295,7 @@ test('ce a hotărât Curtea Constituțională, din dispozitiv', () => {
   assert.equal(courtOutcome(items('DECIDE: Respinge ca vadit nefondată excepția de neconstituționalitate.')), 'respinge ca vadit nefondată excepția de neconstituționalitate');
   assert.equal(courtOutcome(items('DECIDE: Respinge recursul declarat de X împotriva Deciziei nr. 5.')), 'respinge recursul');
   assert.equal(courtOutcome(items('DECIDE: Constată că dispozițiile art. 2 sunt constituționale. Cererea a fost respinsă ca tardivă.')), null);
+  assert.equal(courtOutcome(items('DECIDE: Respinge, ca neîntemeiată, sesizarea de neconstituționalitate. OPINIE SEPARATĂ Curtea trebuia să pronunțe: 1. Admite sesizarea.')), 'respinge, ca neîntemeiată, sesizarea de neconstituționalitate');
   assert.equal(courtOutcome(items('Fără dispozitiv.')), null);
 });
 

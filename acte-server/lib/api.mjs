@@ -7,6 +7,7 @@ import { numberNorm } from './norm.mjs';
 import { FOOTER_NOTE, portalUrl, dateRo, isIsoDate, gazetteText, todayRo, articlesLeftText } from './format.mjs';
 import { actUrl, robotsFor, blockAnchors, tableRows } from './render.mjs';
 import { articleElsewhere, articleRange, currentId, innerArticles, itemLabel, labelFromId, oversizedUnits, withHeadings, UNIT_ID } from './textul.mjs';
+import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
 
 const KIND_WEIGHT = { cod: 6, lege: 5, oug: 5, og: 4, hg: 4, 'decret-lege': 3, 'decizie-ccr': 3 };
 const KIND_RE = /^[a-z0-9-]{1,40}$/;
@@ -498,6 +499,7 @@ function actTextJson(g, act, params = {}, today = todayRo()) {
     toc.push({ id, label: itemLabel(it), chars: it.u ? JSON.stringify(it.u).length : it.n || 0 });
     if (!/^art-/.test(id)) headings.push(toc.at(-1));
   });
+  const gaps = annexGaps(g, act, items, doc.completeness);
   const out = {
     ...base,
     available: true,
@@ -506,7 +508,9 @@ function actTextJson(g, act, params = {}, today = todayRo()) {
     newer_form: picked.newer || null,
     changes_after_form: changesJson(g, act, picked.since),
     pending: picked.form.kind === 'consolidated' ? g.includes(picked.form.form_id).filter((i) => i.state !== 'confirmed').map((i) => ({ act_id: g.byId(i.amending_id)?.slug ?? null, cite: i.amending_cite, state: i.state })) : [],
-    completeness: doc.completeness || null,
+    completeness: completenessOf(doc.completeness, annexNotes(gaps, base.portal_url)),
+    // Anexele care în textul acesta sunt doar o legătură: actul din arhivă care le are textul, sau null.
+    ...(gaps.stubs.length ? { annexes_elsewhere: gaps.stubs.map((s) => ({ id: s.id, label: s.name, act: actRef(s.doc) })) } : {}),
     total_units: units.length,
   };
   if (params.cuprins === '1' || params.cuprins === 'true') {

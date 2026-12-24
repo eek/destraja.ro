@@ -5,6 +5,7 @@ import { html, raw, jsonForScript, richText, safeUrl } from './html.mjs';
 import { dateRo, todayRo, countWord, moLine, gazetteText, agree, EFFECT, effectVerb, STATUS, FOOTER_NOTE, portalUrl, shortCite, ratificationPhrase, articlesLeftText, feminine } from './format.mjs';
 import { openText, contents, itemLabel, isArticle, isAnnex, articleRange, annexRange, askedUnit, currentId, pageOfUnit, oversizedUnits, innerArticles, articleElsewhere, labelFromId, courtOutcome } from './textul.mjs';
 import { linker } from './legaturi.mjs';
+import { annexGaps, annexNotes, completenessOf } from './anexe.mjs';
 import { commaBelow } from './norm.mjs';
 import { isChange } from './data.mjs';
 
@@ -450,27 +451,37 @@ function anchorsOf(u, top) {
   return /^art-/.test(u.id) ? blockAnchors(u.id, u.blocks).map((id, i) => id ?? inner[i]) : inner;
 }
 
-function renderUnit(u, link, depth = 0) {
+/** La locul unei anexe fără text în copia noastră: unde se citește. */
+function annexPointer(act, s) {
+  if (s.doc) return html`<p class="mt-2 text-[15px] leading-7 text-body">Textul anexei: <a href="${actPath(s.doc)}">${s.doc.cite}${s.doc.title ? ` ${shorten(s.doc.title, 120)}` : ''}</a></p>`;
+  const where = act.portal_id ? html`; <a class="underline underline-offset-2" href="${portalUrl(act.portal_id)}" rel="noopener">vezi actul pe Portalul Legislativ</a>` : '';
+  return html`<p class="mt-2 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">${s.link ? 'Textul anexei nu e în copia noastră' : 'În copia noastră, anexa are doar titlul'}${where}.</p>`;
+}
+
+function renderUnit(u, link, pointer = null, depth = 0) {
   if (!u || typeof u !== 'object') return '';
   const top = depth === 0;
   return html`<section id="${u.id}" class="${top ? 'scroll-mt-24 border-t border-line pt-5 mt-5 first:border-0 first:mt-0 first:pt-0' : 'mt-2 pl-4'}">
 ${top ? html`<h3 class="text-base font-semibold text-ink"><a data-ancora href="${unitHref(u.id)}" title="Legătura spre ${u.label || u.id}" class="group hover:underline">${richText(u.label || u.id)}<span aria-hidden="true" class="ml-2 font-normal text-muted group-hover:text-link print:hidden">#</span></a>${u.title ? html`<span class="mt-1 block font-normal text-body">${richText(u.title)}</span>` : ''}</h3>` : u.label ? html`<span class="font-semibold text-ink">${richText(u.label)}</span>` : ''}
-${renderBlocks(u.blocks, anchorsOf(u, top), link(u.blocks || []))}
-${(u.children || []).map((c) => renderUnit(c, link, depth + 1))}
+${renderBlocks(u.blocks, anchorsOf(u, top), link(u.blocks || []))}${pointer}
+${(u.children || []).map((c) => renderUnit(c, link, null, depth + 1))}
 ${(u.notes || []).map((n) => html`<p class="mt-2 text-xs leading-5 text-muted">${richText(n.text)}</p>`)}
 </section>`;
 }
 
 const HEADING_TAG = ['h2', 'h2', 'h3', 'h3', 'h4', 'h4'];
-/** `oldAnnex`: prima anexă a unui text ale cărui anexe au numere; „#anexa”, adresa ei dinainte, duce tot la ea. */
-function renderItems(items, link, oldAnnex = null) {
+/**
+ * `oldAnnex`: prima anexă a unui text ale cărui anexe au numere; „#anexa”, adresa ei dinainte, duce tot la ea. `pointer(id)`:
+ * unde se citește o anexă fără text.
+ */
+function renderItems(items, link, { oldAnnex = null, pointer = () => null } = {}) {
   return items.map((it) => {
     if (it.k === 'h') {
       const tag = HEADING_TAG[Math.min(5, it.level - 1)];
       return raw(`<${tag} id="${it.id}" class="mt-8 scroll-mt-24 font-display text-xl font-normal text-ink">${richText(it.label)}${it.title ? ` <span class="block text-base text-body">${richText(it.title)}</span>` : ''}</${tag}>`);
     }
     if (it.k === 'note') return html`<p class="mt-2 text-xs leading-5 text-muted">${richText(it.text)}</p>`;
-    if (it.k === 'u') return html`${it.u?.id === oldAnnex ? raw('<span id="anexa" class="block scroll-mt-24"></span>') : ''}${renderUnit(it.u, link)}`;
+    if (it.k === 'u') return html`${it.u?.id === oldAnnex ? raw('<span id="anexa" class="block scroll-mt-24"></span>') : ''}${renderUnit(it.u, link, it.u && pointer(it.u.id))}`;
     return '';
   });
 }
@@ -592,24 +603,34 @@ function readingView(g, act, { hash, page = 1, where, date }) {
   <button type="submit" class="h-11 rounded-lg bg-brand px-4 font-semibold text-on-brand hover:bg-brand-hover">Deschide</button>
 </form>`
       : '';
-  return html`${completenessNotes(text.doc)}${ask}${toc(text.items, here)}${nav}
-<div class="mt-6 break-words [&_p]:max-w-[80ch] [&_p_a]:underline [&_p_a]:decoration-dotted [&_p_a]:decoration-faint [&_p_a]:underline-offset-[3px] [&_p_a:hover]:decoration-link">${renderItems(items, link, currentId(text.items, 'anexa'))}</div>${nav}`;
+  const gaps = annexGaps(g, act, text.items, text.doc?.completeness);
+  const pointer = (id) => {
+    const s = gaps.stubs.find((x) => x.id === id);
+    return s ? annexPointer(act, s) : null;
+  };
+  return html`${completenessNotes(g, act, text.doc, gaps)}${ask}${toc(text.items, here)}${nav}
+<div class="mt-6 break-words [&_p]:max-w-[80ch] [&_p_a]:underline [&_p_a]:decoration-dotted [&_p_a]:decoration-faint [&_p_a]:underline-offset-[3px] [&_p_a:hover]:decoration-link">${renderItems(items, link, { oldAnnex: currentId(text.items, 'anexa'), pointer })}</div>${nav}`;
 }
 
-function completenessNotes(doc) {
-  const c = doc?.completeness;
-  if (!c) return '';
-  const notes = [...(c.notes || [])];
-  if (c.annexes === 'missing') notes.unshift('Anexele lipsesc din copia noastră.');
-  if (c.annexes === 'partial') notes.unshift('Unele anexe lipsesc din copia noastră.');
-  if (c.tables === 'unreadable') notes.unshift('Unele tabele nu se pot citi în copia noastră.');
-  if (!notes.length) return '';
-  return html`<ul class="mt-3 space-y-1 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">${notes.map((n) => html`<li>${noteWithLinks(capFirst(n))}</li>`)}</ul>`;
+/**
+ * Ce nu e în text: anexele (anexe.mjs) și tabelele care nu se pot citi. Anexele care sunt acte în arhivă nu lipsesc, deci
+ * stau fără galben, cu legătura lor; cele pe care antetul le numește deja (`annexesOf`) nu se repetă aici.
+ */
+function completenessNotes(g, act, doc, gaps) {
+  const said = new Set(g.annexesOf(act.id).map((a) => a.id));
+  const { found, missing } = annexNotes({ ...gaps, stubs: gaps.stubs.filter((s) => !said.has(s.doc?.id)) }, act.portal_id ? portalUrl(act.portal_id) : null);
+  const c = completenessOf(doc?.completeness ?? {}, { found, missing });
+  const named = (n) => [...said].some((id) => n.includes(`(/${g.byId(id).slug})`));
+  const rest = c.notes.filter((n) => !found.includes(n) && !missing.includes(n) && !named(n));
+  const notes = [...missing, ...(c.tables === 'unreadable' ? ['Unele tabele nu se pot citi în copia noastră.'] : []), ...rest];
+  return html`${found.length ? html`<ul class="mt-3 space-y-1 text-[15px] leading-7 text-body">${found.map((n) => html`<li>${noteWithLinks(n)}</li>`)}</ul>` : ''}${notes.length ? html`<ul class="mt-3 space-y-1 rounded-lg bg-risk-amber-soft px-3 py-2 text-sm leading-6 text-risk-amber-text">${notes.map((n) => html`<li>${noteWithLinks(capFirst(n))}</li>`)}</ul>` : ''}`;
 }
 
-/** Notele de completitudine trimit la alte acte cu o cale relativă la /acte: „… Norma din 6 ianuarie 2016 (/act-174823)”. */
+/** Adresele din note devin legături: un act, „… Norma din 6 ianuarie 2016 (/act-174823)”, sau pagina lui de pe portal. */
 function noteWithLinks(n) {
-  return String(n).split(/\((\/[a-z0-9][a-z0-9^-]*)\)/).map((x, i) => (i % 2 ? html`(<a class="underline" href="${BASE}${x}">deschide</a>)` : x));
+  return String(n)
+    .split(/\((\/[a-z0-9][a-z0-9^-]*|https:\/\/legislatie\.just\.ro\/[\w/?=&]+)\)/)
+    .map((x, i) => (i % 2 ? html`(<a class="underline" href="${x[0] === '/' ? `${BASE}${x}` : x}"${x[0] === '/' ? '' : raw(' rel="noopener"')}>deschide</a>)` : x));
 }
 
 // ---------------------------------------------------------------- pagina actului
@@ -797,10 +818,13 @@ ${links.length ? html`<p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px] 
 ${view}`);
 }
 
-/** Anexele pe care textul publicat le are, iar forma consolidată nu. */
+/** Anexele pe care textul publicat le are (cu textul lor, nu doar legătura portalului), iar forma consolidată nu. */
 function missingAnnexes(g, act, cur, first) {
-  const has = (hash) => (g.docShallow(hash).items || []).some((it) => /^anexa/.test(it.id || it.u?.id || ''));
-  if (cur.kind !== 'consolidated' || !first || has(cur.doc) || !has(first.doc)) return '';
+  const has = (hash) => {
+    const items = g.docShallow(hash).items.filter(isAnnex);
+    return items.length > 0 && items.length > annexGaps(g, act, items).stubs.length;
+  };
+  if (cur.kind !== 'consolidated' || !first || g.docShallow(cur.doc).items.some(isAnnex) || !has(first.doc)) return '';
   return html`<p class="mt-3 text-[15px] leading-7 text-body">Forma consolidată nu are anexele; le găsești, cum erau la publicare, în <a class="${C.quiet}" href="${actPath(act, '/publicat')}">textul publicat inițial</a>.</p>`;
 }
 

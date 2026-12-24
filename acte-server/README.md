@@ -23,6 +23,11 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
     rămas și aceeași propoziție ca pe pagină (`Generation.articlesLeft()`; Legea nr. 213/1998: doar art. 6). `null` și când
     actul e abrogat, respins sau expirat, ori când forma nu are toate articolele legii.
   - `status.from`: `null` la un act abrogat înseamnă că nu știm ziua (`status.by` rămâne); pagina spune asta.
+  - `completeness` (la `/text`) e cel din date, cu adevărul despre anexe: `annexes` e `partial` când o anexă a actului chiar
+    lipsește din copia noastră, `missing` când toate cele fără text sunt acte separate din arhivă, altfel `ok`; `notes` spune
+    care și unde se citesc. În date, `partial` înseamnă doar că textul are cuvântul „anexă” (`lib/anexe.mjs`).
+  - `annexes_elsewhere` (la `/text`): `[{ id, label, act }]`, anexele care în text sunt doar legătura portalului sau doar
+    titlul, cu actul care le are textul, ori `act: null`.
   - `elsewhere` (doar la `/text?unitati=`): articolele cerute pe care actul nu le are, dar care sunt scrise în alt loc al lui
     (citate din legea pe care o modifică), cu unitatea în care sunt.
 - Adrese vechi: `#anexa` duce la prima anexă și când anexele au numere (ancoră goală pe pagină, `currentId()`); un articol
@@ -48,6 +53,7 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
 | `lib/render.mjs` | paginile HTML din `template.html` (șablonul site-ului); reguli de afișare fail-closed (contract §3.4) |
 | `lib/textul.mjs` | textul ca pagini: curățarea urmelor portalului, titlurile cu id, împărțirea în pagini, articolul cerut |
 | `lib/legaturi.mjs` | trimiterile din text ca legături, cu recunoașterea din `scripts/trimiteri/resolver.mjs` |
+| `lib/anexe.mjs` | anexele care nu sunt în text: cele publicate pe portal ca documente separate, cu actul lor din arhivă, și cele care lipsesc |
 | `lib/api.mjs`, `lib/cite.mjs`, `lib/norm.mjs` | căutarea și API-ul JSON (contract §10) |
 | `lib/og.mjs`, `lib/og-font.mjs` | imaginile de previzualizare (`/<act>/imagine.png`, `/imagine.png`): SVG cu rândurile rupte după lățimile fonturilor site-ului, desenat de `bin/resvg` (în versiune), cache pe disc în `$STATE_DIRECTORY/og-cache`; fără binar, paginile trimit spre imaginea de rezervă de pe destraja.ro |
 | `lib/golden.mjs` | cazurile golden rulate la activarea datelor (contract §7.1) |

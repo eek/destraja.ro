@@ -110,6 +110,8 @@ type TextBody = {
   changes_after_form?: { act: ActRef | null; effect: string; published_on: string }[];
   pending?: { act_id: string | null; cite: string; state: string }[];
   completeness?: { annexes?: string; tables?: string; notes?: string[] } | null;
+  /** Anexele care în text sunt doar o legătură a portalului, cu actul din arhivă care le are textul. */
+  annexes_elsewhere?: { id: string; label: string; act: ActRef | null }[];
   total_units?: number;
   toc?: ({ heading: string; level: number; articles?: string; /** Prima unitate de sub titlu, în cuprinsul scurt. */ id?: string } | { id: string; label: string; chars: number })[];
   /** Cuprinsul întreg nu încăpea în max: doar titlurile, fiecare cu articolele lui („art. 7–12”). */
@@ -682,8 +684,8 @@ function textView(t: TextBody, asked: string[]) {
   else warnings.push('Textul așa cum a fost publicat inițial; poate fi modificat de atunci. Pentru forma de azi: version=current (dacă există o formă consolidată).');
   if (t.changes_after_form?.length) warnings.push(laterChanges(f.kind, t.changes_after_form));
   const c = t.completeness;
-  if (c?.annexes === 'missing') warnings.push('Anexele lipsesc din copia noastră.');
-  if (c?.annexes === 'partial') warnings.push('Unele anexe lipsesc din copia noastră.');
+  // Ce anexe lipsesc și unde se citesc spun notele; „partial” fără o notă înseamnă doar că textul pomenește o anexă.
+  if (c?.annexes === 'missing' && !c.notes?.some((n) => /^anex/i.test(n))) warnings.push('Anexele lipsesc din copia noastră.');
   if (c?.tables === 'unreadable') warnings.push('Unele tabele nu se pot citi în copia noastră.');
   // Notele trimit la alte acte cu o cale relativă la /acte („… (/act-174823)”); asistentul primește adresa întreagă.
   for (const n of c?.notes ?? []) warnings.push(n.replace(/\((\/[a-z0-9][a-z0-9^-]*)\)/g, `(${ACTS_SITE}$1)`));
@@ -691,7 +693,7 @@ function textView(t: TextBody, asked: string[]) {
   if (t.units?.some((u) => u.text_truncated)) warnings.push('O unitate e prea lungă și e tăiată; restul e pe Portalul Legislativ.');
   const version = { kind: f.kind, label: t.label, applies_from: f.valid_from, ...(f.form_id ? { version: `form-${f.form_id}` } : {}), ...(f.era ? { era: f.era } : {}) };
   const askedAct = t.asked_for ?? t.code_of_law;
-  const base = { act: ref(t.act), ...(askedAct ? { asked_for: ref(askedAct) } : {}), ...(t.annexes?.length ? { annexes_published_separately: t.annexes.map(ref) } : {}), version, warnings, total_units: t.total_units, links: f.kind === 'consolidated' && f.valid_from ? { ...links, version: `${t.act.url}/forma/${f.valid_from}` } : links };
+  const base = { act: ref(t.act), ...(askedAct ? { asked_for: ref(askedAct) } : {}), ...(t.annexes?.length ? { annexes_published_separately: t.annexes.map(ref) } : {}), ...(t.annexes_elsewhere?.length ? { annexes_elsewhere: t.annexes_elsewhere.map((x) => ({ id: x.id, label: x.label, act: ref(x.act) })) } : {}), version, warnings, total_units: t.total_units, links: f.kind === 'consolidated' && f.valid_from ? { ...links, version: `${t.act.url}/forma/${f.valid_from}` } : links };
   if (t.toc) return { ...base, toc: t.toc, ...(t.toc_headings_only ? { toc_note: 'Doar titlurile, cu articolele lor (id: primul articol de sub titlu); mărește max_chars pentru lista întreagă.' } : {}), ...(t.toc_truncated ? { toc_truncated: true } : {}), next_step: 'get_act_text cu unit=<id> pentru un articol sau cu cursor=<id> pentru a citi de acolo.', ...meta(t) };
   return {
     ...base,

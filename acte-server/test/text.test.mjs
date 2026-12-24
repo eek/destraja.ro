@@ -14,6 +14,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { Generation } from '../lib/data.mjs';
 import * as R from '../lib/render.mjs';
 import { actJson, relationsJson, search, textJson } from '../lib/api.mjs';
+import { saysOwnAnnex } from '../lib/anexe.mjs';
 import { statusProblems } from '../lib/status.mjs';
 import { actFacts } from '../lib/og.mjs';
 import { askedUnit, courtOutcome, currentId, tidyBlocks, withHeadings } from '../lib/textul.mjs';
@@ -21,26 +22,27 @@ import { buildFixture } from '../tools/build-fixture.mjs';
 import { addRel, synthAct } from './new-statuses.mjs';
 
 register('../../scripts/lib/ts-resolve.mjs', import.meta.url);
+
 const { ACT_HANDLERS } = await import('../../worker/mcp-acts.ts');
 
 const TODAY = '2026-12-22';
 const p = (...texts) => texts.map((text) => ({ t: 'p', text }));
 const art = (n, ...texts) => ({ k: 'u', u: { id: `art-${n}`, kind: 'articol', label: `Articolul ${n}`, blocks: p(...texts) } });
 
-const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021 };
+const ID = { forma: 9910001, republicat: 9910002, doarInceput: 9910003, constitutie: 9910004, ord: 9910005, resp: 9910006, modif: 9910007, derog: 9910008, veche: 9910009, viitor: 9910010, cod: 9910011, lege: 9910012, uriasa: 9910013, regulament: 9910014, anexaAbrogata: 9910015, golita: 9910016, goala: 9910017, anexe: 9910018, aproba: 9910019, faraZi: 9910020, codVechi: 9910021, legaturi: 9910100, legat: 9910200, titluri: 9910300, pomeneste: 9910400, promite: 9910401, comunica: 9910402 };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acte-text-'));
 
 function world(ctx) {
   const base = [...ctx.acts.values()].find((a) => a.slug === 'lege-48-2026');
-  const doc = (items) => {
-    const buf = Buffer.from(JSON.stringify({ v: 1, items }));
+  const doc = (items, completeness) => {
+    const buf = Buffer.from(JSON.stringify({ v: 1, ...(completeness ? { completeness } : {}), items }));
     const hash = crypto.createHash('sha256').update(buf).digest('hex');
     ctx.blobs.set(hash, { buf, kind: 'doc' });
     return { doc: hash, chars: buf.length };
   };
   const act = (id, number, year, title, mo_date, more = {}) => synthAct(ctx, base, { id, number, year, title, mo_date, portal_id: id, has_text: 1, ...more });
   let n = 990000;
-  const text = (act_id, era, items) => ctx.textRows.push({ ...ctx.textRows[0], id: ++n, act_id, portal_id: era ? act_id + 50_000 + era : act_id, era, origin: 'portal', completeness: null, ...doc(items) });
+  const text = (act_id, era, items, completeness = null) => ctx.textRows.push({ ...ctx.textRows[0], id: ++n, act_id, portal_id: era ? act_id + 50_000 + era : act_id, era, origin: 'portal', completeness: completeness && JSON.stringify(completeness), ...doc(items, completeness) });
   const form = (act_id, valid_from, items) => ctx.verRows.push({ form_id: ++n, act_id, era: 0, valid_from, seq: 0, stated_date: valid_from, fetched_at: null, integrated: 'unknown', quality: null, ...doc(items) });
   const pub = (act_id, era, mo_number, mo_date) => ctx.publications.push({ portal_id: act_id + 50_000 + era, act_id, kind: 'republicare', era, mo_part: 'I', mo_number, mo_bis: 0, mo_date, text_id: null });
 
@@ -130,6 +132,35 @@ function world(ctx) {
   act(ID.aproba, 925, 2017, 'privind aprobarea Ordonanței de urgență a Guvernului nr. 916/2017', '2017-02-24', { status: 'urmeaza_ordonanta', status_source: 'ordinance', status_by: ID.ord, status_from: '2017-02-24' });
   text(ID.aproba, 0, [{ k: 'u', u: { id: 'art-unic', kind: 'articol', label: 'Articol unic', blocks: p('Se aprobă Ordonanța de urgență.') } }]);
   text(ID.ord, 0, Array.from({ length: 4 }, (_, i) => art(i + 1, 'Regulă din ordonanță.')));
+
+  // Anexe pe care portalul le ține ca documente separate; copia are doar legătura lor („NORMA 10/12/2002”) sau doar titlul.
+  const partial = { annexes: 'partial', tables: 'ok', notes: [] };
+  const annexDoc = (id, kind, kind_label, date, title) => {
+    act(id, id, 2002, title, date, { slug: `act-${id}`, kind, kind_label, cite: `${kind_label} din ${date}`, number_raw: null, number_norm: null });
+    text(id, 0, [art(1, 'Textul anexei.')]);
+  };
+  act(ID.legaturi, 928, 2002, 'pentru aprobarea unor norme (act de test)', '2002-12-10');
+  text(ID.legaturi, 0, [art(1, 'Se aprobă normele din anexele nr. 1-4.'), annexN(1, 'NORMA 10/12/2002'), annexN(2, 'REGULAMENT din 10 decembrie 2002'), annexN(3, 'REGULAMENT 10/12/2002'), annexN(4, 'PLAN 10/12/2002')], partial);
+  annexDoc(ID.legaturi + 1, 'norme', 'Normele', '2002-12-10', 'de tăiere a păsărilor');
+  annexDoc(ID.legaturi + 2, 'regulament', 'Regulamentul', '2002-12-10', 'primului sit');
+  annexDoc(ID.legaturi + 3, 'regulament', 'Regulamentul', '2002-12-10', 'celui de-al doilea sit');
+  act(ID.legaturi + 4, 929, 2002, 'următorul act de pe portal (act de test)', '2002-12-10');
+  annexDoc(ID.legaturi + 5, 'plan', 'Planul', '2002-12-10', 'altui act');
+  // Legătura portalului are ținta ei în date (mentions), oriunde ar fi documentul.
+  act(ID.legat, 930, 2007, 'pentru ratificarea unui acord (act de test)', '2007-03-22');
+  text(ID.legat, 0, [art(1, 'Se ratifică acordul.'), { k: 'u', u: { id: 'formula', kind: 'formula', label: 'Formula finală', blocks: p('Nr. 930.\nACORD 05/07/2006') } }]);
+  annexDoc(ID.legat + 80, 'acord', 'Acordul', '2006-07-05', 'privind informațiile clasificate');
+  ctx.mentionRows.push({ from_id: ID.legat, to_id: ID.legat + 80, label: 'ACORD 05/07/2006' });
+  act(ID.titluri, 931, 2005, 'pentru aprobarea normelor de decontare (act de test)', '2005-07-14');
+  text(ID.titluri, 0, [art(1, 'Se aprobă normele.'), annexN(1, 'NORME METODOLOGICE', 'privind modul de decontare a cheltuielilor pentru recolta anului 2005'), annexN(2, 'STEMA', 'comunei Odoreu, județul Satu Mare'), annexN(3, 'TABEL', 'Nr.', '12', 'Valoare;')]);
+  annexDoc(ID.titluri + 1, 'norme', 'Normele', '2005-07-14', 'privind modul de decontare a cheltuielilor pentru recolta anului 2005');
+  // „partial” din date înseamnă doar că textul are cuvântul „anexă”.
+  act(ID.pomeneste, 932, 2006, 'pentru modificarea Legii nr. 215/2001 (act de test)', '2006-07-18');
+  text(ID.pomeneste, 0, [art(1, 'Anexa nr. 2 la Legea nr. 95/2006 se modifică.', '„(2) Lista e în anexa care face parte integrantă din prezenta ordonanță.”')], partial);
+  act(ID.promite, 933, 1999, 'privind un acord petrolier (act de test)', '1999-04-01');
+  text(ID.promite, 0, [art(1, 'Se aprobă acordul prevăzut în anexa care face parte integrantă din prezenta lege.')], partial);
+  act(ID.comunica, 934, 2003, 'privind concesiunea Bata (act de test)', '2003-02-01');
+  text(ID.comunica, 0, [art(1, 'Se aprobă licența prevăzută în anexa*) care face parte integrantă din prezenta lege.', '*) Anexa se comunică Agenției Naționale pentru Resurse Minerale.')], partial);
 
   // Abrogate de un act fără Monitor: ziua nu se știe (status_from null).
   const undated = { status: 'abrogat', status_source: 'scriptogre', status_by: ID.modif, status_from: null };
@@ -352,6 +383,42 @@ test('o adresă veche: #anexa duce la prima anexă, articolul regulamentului la 
   assert.deepEqual([t.units.map((u) => u.id), t.missing, t.elsewhere], [['anexa-1', 'anexa-1/art-7'], ['art-12'], { 'art-12': [{ id: 'art-2/art-12', unit: 'art-2', label: 'Articolul 2' }] }]);
   assert.equal(t.units[1].text, 'Art. 7. - (1) Cererea se depune la primărie.\nRăspunsul vine în 30 de zile.');
   assert.match((await tool('get_act_text', { id: 'lege-924-2010', unit: 'art. 12' })).missing_hint, /din alt text .* art-12 în Articolul 2 \(art-2\)\. Nu îl cita/);
+});
+
+test('anexele publicate separat: pagina, API-ul și MCP-ul trimit la actul lor din arhivă; ce lipsește e numit, cu actul de pe portal', async () => {
+  const text = (id) => plain(page(id).slice(page(id).indexOf('id="text"')));
+  const links = text(ID.legaturi);
+  assert.match(links, /Anexa nr\. 1 e publicată ca act separat: Normele din 2002-12-10 \(deschide\)\./);
+  assert.match(links, /Anexa nr\. 4 nu e în copia noastră; e un document separat pe Portalul Legislativ \(deschide\)\./, 'planul de după următoarea lege e al ei');
+  assert.ok(!/lipsesc din copia noastră/.test(links));
+  const h = page(ID.legaturi);
+  for (const [n, id] of [[1, 1], [2, 2], [3, 3]]) assert.ok(new RegExp(`id="anexa-${n}"(?:(?!</section>)[^])*Textul anexei: <a href="/acte/act-${ID.legaturi + id}">`).test(h), `anexa ${n}`);
+  assert.match(h, /id="anexa-4"(?:(?!<\/section>)[^])*Textul anexei nu e în copia noastră; <a [^>]*href="https:\/\/legislatie\.just\.ro\/Public\/DetaliiDocument\/9910100"/);
+  assert.match(text(ID.legat), /Anexa e publicată ca act separat: Acordul din 2006-07-05/);
+
+  assert.match(text(ID.titluri), /Anexa nr\. 1 e publicată ca act separat: Normele din 2005-07-14 \(deschide\)\.\s*Anexa nr\. 2 are în copia noastră doar titlul; vezi-o pe Portalul Legislativ/);
+  assert.ok(!/[Aa]nex\S* (?:nu e|lipse|are în copia)|are o anexă/.test(text(ID.pomeneste)), 'o lege care modifică anexa alteia nu are anexe lipsă');
+  assert.match(text(ID.promite), /Actul spune că are o anexă, dar copia noastră nu o are; vezi dacă e pe Portalul Legislativ \(deschide\)\./);
+  assert.ok(!/are o anexă/.test(text(ID.comunica)), 'actul spune singur unde e anexa');
+
+  const t = textJson(g, g.byId(ID.legaturi), {}, TODAY);
+  assert.deepEqual([t.completeness.annexes, t.annexes_elsewhere.map((x) => x.act?.act_id ?? null)], ['partial', [1, 2, 3].map((n) => `act-${ID.legaturi + n}`).concat(null)]);
+  assert.equal(textJson(g, g.byId(ID.pomeneste), {}, TODAY).completeness.annexes, 'ok');
+  const mcp = await tool('get_act_text', { id: 'lege-928-2002' });
+  assert.ok(mcp.warnings.includes(`Anexa nr. 1 e publicată ca act separat: Normele din 2002-12-10 (https://destraja.ro/acte/act-${ID.legaturi + 1}).`));
+  assert.equal(mcp.annexes_elsewhere[1].act.act_id, `act-${ID.legaturi + 2}`);
+  assert.ok(!JSON.stringify((await tool('get_act_text', { id: 'lege-932-2006' })).warnings).includes('anexe'));
+});
+
+test('„are o anexă, dar copia nu o are”: doar când anexa e a actului, nu e deja în text și actul nu spune unde e', () => {
+  const says = (kind, title, ...texts) => saysOwnAnnex({ kind, kind_label: 'Hotărârea Guvernului', title }, texts.map((text, i) => ({ id: `art-${i + 1}`, blocks: [{ text }] })));
+  const own = 'Se aprobă strategia prevăzută în anexa care face parte integrantă din prezenta hotărâre.';
+  assert.equal(says('hg', 'privind aprobarea Strategiei', own), true);
+  assert.equal(says('hg', 'pentru modificarea Hotărârii Guvernului nr. 1/2000', own), false, 'textul actului modificat');
+  assert.equal(says('lege', 'privind o strategie', own), false, 'hotărârea citată nu e legea');
+  assert.equal(says('hg', 'x', `Articolul 4 va avea următorul cuprins: „${own}”`), false);
+  for (const more of ['Notă: *) Anexa a fost comunicată instituțiilor interesate.', '*) Actul adițional nr. 9/2025 se comunică părților.', 'Anexele nr. 1 și 2 se publică în Monitorul Oficial nr. 68 bis.', 'Anexa 1 STATUTUL Societății Comerciale', 'Anexa Punctele de trecere a frontierei', 'Anexa a)', `PRIM-MINISTRU ${'rând de tabel fără titlu '.repeat(40)}`])
+    assert.equal(says('hg', 'x', own, more), false, more.slice(0, 50));
 });
 
 test('căutarea: un nume cunoscut („codul rutier”, „constituția româniei”) duce întâi la actul lui; filtrul de tip rămâne filtru', () => {

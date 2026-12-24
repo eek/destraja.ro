@@ -29,6 +29,8 @@ const isRepealed = (unit) => {
   return rows.some((l) => REPEALED_ROW.test(l)) && rows.every((l) => REPEALED_ROW.test(l) || CHANGE_ROW.test(l));
 };
 const FRAME = /^(?:preambul|formula|nota-)/;
+// Felurile de acte care nu sunt anexa altuia, nici când le lipsește numărul.
+const STANDALONE = /^(?:lege|oug|og|hg|cod|decret|decret-lege|ordin|decizie|hotarare|rectificare|comunicat)(?:-|$)/;
 const isArticleItem = (it) => it.k === 'u' && /^art-/.test(it.u?.id ?? it.id ?? '');
 
 export function openReadOnly(file) {
@@ -268,6 +270,7 @@ export class Generation {
       alias: p('SELECT act_id, why FROM act_aliases WHERE alias = ?'),
       pubByPortal: p('SELECT act_id FROM publications WHERE portal_id = ?'),
       actByPortal: p('SELECT id AS act_id FROM acts WHERE portal_id = ?'),
+      portalAfter: p('SELECT id FROM acts WHERE portal_id > ? AND portal_id <= ? ORDER BY portal_id'),
       numbers: p('SELECT kind, issuer_key, number_norm, number_raw, year FROM act_numbers WHERE act_id = ?'),
       publications: p('SELECT portal_id, kind, era, mo_part, mo_number, mo_bis, mo_date, text_id FROM publications WHERE act_id = ? ORDER BY era, mo_date, portal_id'),
       relIn: p(`SELECT * FROM relations WHERE to_id = ? AND (? IS NULL OR effect = ?) AND (? IS NULL OR published_on >= ?)
@@ -383,6 +386,35 @@ export class Generation {
       }
     }
     return (this._annexes.get(id) || []).map((x) => this.byId(x)).filter(Boolean);
+  }
+
+  /**
+   * Actele spre care duc, în textul altui act, legăturile scrise doar cu felul și data documentului („NORMA 30/08/2007”), în
+   * ordinea de pe portal: așa leagă portalul anexele publicate separat, iar două anexe pot avea aceeași legătură. Restul
+   * mențiunilor nu se țin minte (tabelul n-are index pe actul care menționează).
+   */
+  linkedActs(fromId, label) {
+    if (!this._dated) {
+      this._dated = new Map();
+      const rows = this.db.prepare("SELECT DISTINCT from_id, to_id, label FROM mentions WHERE label GLOB '[A-Z][A-Z]* [0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]*' OR label GLOB '[A-Z][A-Z]* din [0-9]*' ORDER BY to_id").all();
+      for (const r of rows) {
+        const key = `${r.from_id}|${r.label.replace(/\s+/g, ' ').replace(/\s\([\d-]+\)$/, '').trim()}`;
+        this._dated.set(key, [...(this._dated.get(key) || []), r.to_id]);
+      }
+    }
+    return (this._dated.get(`${fromId}|${label}`) || []).map((id) => this.byId(id)).filter(Boolean);
+  }
+
+  /** Documentele fără număr puse pe portal imediat după un act, până la următorul act de sine stătător: anexele lui. */
+  documentsAfter(act, max = 60) {
+    if (act.portal_id == null) return [];
+    const out = [];
+    for (const { id } of this.q.portalAfter.all(act.portal_id, act.portal_id + max)) {
+      const a = this.byId(id);
+      if (a.number_norm || STANDALONE.test(a.kind)) break;
+      out.push(a);
+    }
+    return out;
   }
 
   /** Slug, alias sau nimic: { act, canonical: bool }. */

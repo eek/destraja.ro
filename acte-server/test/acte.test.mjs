@@ -807,6 +807,14 @@ test('cuprinsul pe telefon: multe anexe pe un rând de numere, capitolele multe 
   assert.ok(!String(R.toc(withHeadings(book('I')))).includes('<li><details>'), 'un cuprins scurt rămâne întreg');
 });
 
+test('golden `act`: actul se găsește și la adresa veche, dar nu unul care lipsește', () => {
+  const run = (act, expect) => runGolden(g.db, { cases: [{ case: 't', checks: [{ act, expect }] }] });
+  // Generația 52 a dat OUG nr. 1/1993 adresa ei firească, iar cea dinainte a rămas ca trimitere: respinsă pe VM, trecută pe NAS.
+  assert.deepEqual(run('codul-fiscal', { slug: 'cod-fiscal-2015' }), []);
+  assert.match(run('codul-fiscal', { slug: 'altceva' })[0].error, /slug/);
+  assert.match(run('lege-999-2026')[0].error, /actul lege-999-2026 lipsește/);
+});
+
 test('golden `text` (v1.8): tabelele din textul publicat, pe unități și coloane', () => {
   const real = blobReader(g.db, { blobsDir: path.join(fx.dataDir, 'blobs') });
   const doc = g.db.prepare("SELECT t.doc FROM texts t JOIN acts a ON a.id = t.act_id WHERE a.slug = 'lege-3-2026' AND t.era = 0").get().doc;

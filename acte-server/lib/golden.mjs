@@ -88,7 +88,9 @@ export function runGolden(db, golden, readBlob = null) {
 
   function checkOne(ch) {
     if (ch.act) {
-      const a = actBySlug.get(ch.act);
+      // Și prin adresa veche: un act care și-a primit adresa firească rămâne același (OUG nr. 1/1993, 25 decembrie 2026). La fel
+      // face verificarea de pe NAS (bin/acte-golden.mjs), altfel o generație bună trece acolo și cade aici.
+      const a = resolveSlug(ch.act);
       if (!a) {
         if (ch.optional) return;
         throw new Error(`actul ${ch.act} lipsește`);

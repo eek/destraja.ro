@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { getAllBills } from '@/lib/bills';
 import { getChamberPress } from '@/lib/camera-press';
+import { getGuvernPress } from '@/lib/guvern-press';
 import { Frame, OG, OG_SIZE, clip, logoSrc, ogFonts } from '@/og/og';
 
 export const dynamic = 'force-static';
@@ -9,9 +10,9 @@ export const size = OG_SIZE;
 export const contentType = 'image/png';
 
 export default async function Image() {
-  const [senate, chamber, fonts, logo] = await Promise.all([getAllBills(), getChamberPress(), ogFonts(), logoSrc()]);
-  // Ambele camere, ca lista de pe pagină.
-  const bills = [...senate.map((b) => ({ id: b.id, news: b.news })), ...chamber.values()];
+  const [senate, chamber, drafts, fonts, logo] = await Promise.all([getAllBills(), getChamberPress(), getGuvernPress(), ogFonts(), logoSrc()]);
+  // Ambele camere și ministerele, ca lista de pe pagină.
+  const bills = [...senate.map((b) => ({ id: b.id, news: b.news })), ...chamber.values(), ...drafts.values()];
   const articles = bills.flatMap((b) => (b.news?.articles ?? []).map((a) => ({ ...a, billId: b.id }))).sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
   const stats = [
     { n: articles.length, label: 'articole' },

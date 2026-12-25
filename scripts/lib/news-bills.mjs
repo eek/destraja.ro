@@ -1,6 +1,7 @@
 // Proiectele pentru care citim presa din indexul de știri (scripts/straja-news.mjs --index): pe lângă cele ale Senatului
 // (data/senat-bills.json), proiectele Camerei care au pagina lor cu analiză, inclusiv cele devenite lege. Cele trecute
-// întâi pe la Senat rămân pe pagina lor de la Senat, ca peste tot pe site.
+// întâi pe la Senat rămân pe pagina lor de la Senat, ca peste tot pe site. Din 25 decembrie 2026 și proiectele puse în
+// consultare de ministere, înainte de Guvern și de Parlament.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -49,6 +50,27 @@ export function chamberBills(dataDir) {
   return bills;
 }
 
+const DRAFT_KIND = { OUG: 'ordonanță de urgență', OG: 'ordonanță', HG: 'hotărâre a Guvernului', lege: 'lege', ordin: 'ordin de ministru' };
+
+/** Cuvintele titlului, fără felul actului („Proiectul de OUG…”), ca să recunoaștem același proiect publicat din nou. */
+const titleKey = (t) =>
+  [...new Set((t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^.*?\b(privind|pentru)\b/, '').match(/[a-z0-9]{3,}/g) ?? [])].sort().join(' ');
+
+/** Ziua în care ministerul a publicat o versiune mai nouă a aceluiași proiect: de atunci, presa scrie despre aceea. */
+const replacedOn = (p, all) =>
+  all.filter((q) => q !== p && q.sursa === p.sursa && q.publicat > p.publicat && titleKey(q.titlu) === titleKey(p.titlu)).map((q) => q.publicat).sort()[0] ?? null;
+
+/** Proiectele ministerelor (data/guvern/index.json), deschise sau încheiate; n-au număr, așa că le numim după fel și minister. */
+export function draftBills(dataDir) {
+  return (readJson(path.join(dataDir, 'guvern', 'index.json'), { proiecte: [] }).proiecte ?? []).map((p, _, all) => ({
+    id: `proiect de ${DRAFT_KIND[p.tip] ?? 'act normativ'}, ${p.institutie}`,
+    slug: p.slug,
+    officialTitle: p.titlu,
+    registered: p.publicat,
+    draft: { kind: DRAFT_KIND[p.tip] ?? 'act normativ', by: p.institutie, on: p.publicat, until: replacedOn(p, all), act: p.publicatCa ? `${p.publicatCa.slug.split('-')[0].toUpperCase()} nr. ${p.publicatCa.numar}/${p.publicatCa.an}` : null },
+  }));
+}
+
 /** Legile publicate, după slugul proiectului (data/mo/legi.json): „plx-530-2026” → „180/2026”. */
 export function lawNumbers(dataDir) {
   const bills = readJson(path.join(dataDir, 'mo', 'legi.json'), { bills: {} }).bills ?? {};
@@ -57,6 +79,10 @@ export function lawNumbers(dataDir) {
 
 /** Rândul „Număr” din întrebarea pentru model: camera, numărul de la cealaltă cameră și legea, dacă a devenit lege. */
 export function numberLine(bill, law = null) {
+  if (bill.draft) {
+    const { kind, by, on, act } = bill.draft;
+    return `fără număr; proiect de ${kind}, pus în consultare publică de ${by} pe ${on}${act ? `; adoptat, a devenit ${act}` : ''}`;
+  }
   const where = bill.chamber ? `${bill.id} la Camera Deputaților${bill.senat ? ` (${bill.senat} la Senat)` : ''}` : `${bill.id} (cod Senat ${bill.cod})`;
   return law ? `${where}; adoptat, a devenit Legea nr. ${law}` : where;
 }

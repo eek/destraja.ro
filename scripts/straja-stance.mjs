@@ -32,7 +32,7 @@ import { DECISION_MODELS, available, decide, extractArticles } from './lib/decid
 import { client as systemOne, EndpointDown } from './lib/systemone.mjs';
 import { runModel } from './lib/ai-cli.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
-import { chamberBills } from './lib/news-bills.mjs';
+import { chamberBills, draftBills } from './lib/news-bills.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NEWS = path.join(ROOT, 'data', 'news');
@@ -189,12 +189,14 @@ async function main() {
     .map((f) => path.join(NEWS, f));
   // Proiectele Senatului și ale Camerei (presa din index le are pe amândouă), pentru numărul și titlul oficial.
   const senate = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'senat-bills.json'), 'utf8'));
-  const bills = Object.fromEntries([...senate, ...chamberBills(path.join(ROOT, 'data'))].map((b) => [b.slug, b]));
+  const bills = Object.fromEntries([...senate, ...chamberBills(path.join(ROOT, 'data')), ...draftBills(path.join(ROOT, 'data'))].map((b) => [b.slug, b]));
   const docs = new Map();
   const todo = [];
   for (const file of files) {
     const news = JSON.parse(fs.readFileSync(file, 'utf8'));
     docs.set(file, news);
+    // Un proiect al unui minister poate avea presă fără analiză; fără rezumat, cititorii n-au cu ce compara articolul.
+    if (!fs.existsSync(path.join(ROOT, 'data', 'analyses', `${news.slug}.json`))) continue;
     for (const kind of ['articles', 'pending']) {
       for (const item of news[kind] ?? []) {
         const kept = !all && item.decision?.v === VERSION ? item.decision.models : {};

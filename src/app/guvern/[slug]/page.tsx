@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, FileText } from 'lucide-react';
 import { getGuvernAnalysis, getGuvernIndex, officialTitle, projectDescription, roDeadline, tipLabel } from '@/lib/guvern';
 import { getOugAnalysis } from '@/lib/ordonante';
+import { pressSummary } from '@/lib/bills';
+import { getGuvernNews } from '@/lib/guvern-press';
 import { RISK } from '@/lib/risk';
 import { formatDateRo, todayISO } from '@/lib/format';
 import { dayDiff } from '@/lib/cdep-text';
@@ -13,6 +15,7 @@ import RiskInfo from '@/components/bills/RiskInfo';
 import ModelsDisagree from '@/components/bills/ModelsDisagree';
 import ModelsVerdict from '@/components/bills/ModelsVerdict';
 import LiveDeadline from '@/components/bills/LiveDeadline';
+import BillNews, { PressLink } from '@/components/bills/BillNews';
 import OpenUntil from '@/components/camera/OpenUntil';
 import { PrimaryAction } from '@/components/bills/BillActions';
 import GuvernConsultation from '@/components/guvern/GuvernConsultation';
@@ -52,6 +55,7 @@ export default async function GuvernProjectPage({ params }: PageProps) {
   const p = index.proiecte.find((x) => x.slug === slug);
   if (!p) notFound();
   const c = analysis?.consensus ?? null;
+  const news = await getGuvernNews(slug, p.publicat);
   const builtOn = todayISO();
   const days = dayDiff(p.termen, builtOn);
   const title = officialTitle(p.titlu);
@@ -128,6 +132,11 @@ export default async function GuvernProjectPage({ params }: PageProps) {
                 closed={null}
               />
             )}
+            {news && (
+              <p className="mt-5 text-sm">
+                <PressLink press={pressSummary(news)} builtOn={builtOn} />
+              </p>
+            )}
             {c && <p className="mt-5 text-sm leading-6 text-muted">Titlul oficial: {title}</p>}
             <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 text-sm sm:grid-cols-4">
               <div>
@@ -185,6 +194,12 @@ export default async function GuvernProjectPage({ params }: PageProps) {
                   : 'Modelele n-au citit încă proiectul; analiza apare aici în zilele următoare.'
                 : 'Documentele proiectului nu au text pe care să-l poată citi modelele (sunt scanate sau tabele), așa că nu are analiză.'}
           </p>
+        )}
+
+        {news && (
+          <div className="mt-12">
+            <BillNews billId={slug} news={news} builtOn={builtOn} />
+          </div>
         )}
 
         <section aria-labelledby="documente" className="mt-12">

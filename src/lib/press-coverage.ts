@@ -1,19 +1,21 @@
 import { getAllBills } from './bills';
 import { getChamberPress } from './camera-press';
+import { getGuvernPress } from './guvern-press';
 import { pressCheckedAt } from './press';
 import type { PressArticle, RiskLevel } from './types';
 
-/** `href`: pagina proiectului, la Senat (/legi) sau la Cameră (/camera). */
+/** `href`: pagina proiectului, la Senat (/legi), la Cameră (/camera) sau la minister (/guvern). */
 export type CoverageItem = PressArticle & { billId: string; href: string; plainTitle: string; riskLevel: RiskLevel; checkedAt: string };
 
 let cache: Promise<CoverageItem[]> | null = null;
 
-/** Toate articolele despre proiectele cu analiză, de la ambele camere, cele mai noi întâi (/presa și /presa/articole.json). */
+/** Toate articolele despre proiectele cu analiză, de la ambele camere și de la ministere, cele mai noi întâi (/presa și /presa/articole.json). */
 export function getPressCoverage(): Promise<CoverageItem[]> {
   cache ??= (async () => {
     const sources = [
       ...(await getAllBills()).map((b) => ({ id: b.id, href: `/legi/${b.slug}`, plainTitle: b.analysis.consensus.plainTitle, riskLevel: b.analysis.consensus.riskLevel, news: b.news })),
       ...(await getChamberPress()).values(),
+      ...(await getGuvernPress()).values(),
     ];
     return sources
       .flatMap((b) =>

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { getAllBills, getBillExtractedTexts } from './bills';
 import { getCdepSlugs } from './cdep';
 import { getChamberPress } from './camera-press';
+import { getGuvernPress } from './guvern-press';
 import { getGuvernIndex } from './guvern';
 import { getOugItems } from './ordonante';
 import { countOrganisations } from './positions';
@@ -103,8 +104,8 @@ export async function getTechFacts() {
     }
   }
 
-  // Presa verificată la ambele camere (la Cameră, din indexul de știri).
-  const articles = [...bills.map((b) => b.news), ...[...(await getChamberPress()).values()].map((p) => p.news)].flatMap((n) => n?.articles ?? []);
+  // Presa verificată la ambele camere și la ministere (acolo și la Cameră, din indexul de știri).
+  const articles = [...bills.map((b) => b.news), ...[...(await getChamberPress()).values(), ...(await getGuvernPress()).values()].map((p) => p.news)].flatMap((n) => n?.articles ?? []);
   const positions = bills.flatMap((b) => b.positions?.positions ?? []);
 
   const example = bills.find((b) => b.id === FEATURED_ID) ?? bills[0] ?? null;

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { chamberBills, chamberPressBill, indexProblem, lawNumbers, numberLine } from './news-bills.mjs';
+import { chamberBills, chamberPressBill, draftBills, indexProblem, lawNumbers, numberLine } from './news-bills.mjs';
 import { billIdRegex, billSentence } from './web.mjs';
 
 const write = (root, rel, data) => {
@@ -71,4 +71,34 @@ test('indexul de știri: mort de o săptămână, în urmă sau la zi', () => {
   assert.equal(indexProblem('2026-12-22T09:20:00+02:00', 11_011, now), '11011 de bucăți de articole așteaptă să fie citite');
   assert.equal(indexProblem('2026-12-22T09:20:00+02:00', 340, now), null);
   assert.equal(indexProblem(null, 0, now), 'nicio rulare nu s-a terminat');
+});
+
+test('draftBills: proiectele ministerelor, numite după fel și minister, cu actul în care s-au transformat', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'news-guvern-'));
+  assert.deepEqual(draftBills(root), []);
+  write(root, 'guvern/index.json', {
+    proiecte: [
+      { slug: 'guv-me-20261216-da1f9f', tip: 'OUG', institutie: 'Ministerul Energiei', titlu: 'Ordonanță…', publicat: '2026-12-16' },
+      { slug: 'guv-mf-20261026-48addc', tip: 'HG', institutie: 'Ministerul Finanțelor', titlu: 'Hotărâre…', publicat: '2026-10-26', publicatCa: { slug: 'hg-952-2026', numar: '952', an: 2026 } },
+    ],
+  });
+  const [energie, finante] = draftBills(root);
+  assert.equal(energie.id, 'proiect de ordonanță de urgență, Ministerul Energiei');
+  assert.equal(energie.registered, '2026-12-16');
+  assert.equal(numberLine(energie), 'fără număr; proiect de ordonanță de urgență, pus în consultare publică de Ministerul Energiei pe 2026-12-16');
+  assert.match(numberLine(finante), /; adoptat, a devenit HG nr\. 952\/2026$/);
+});
+
+test('draftBills: același proiect publicat din nou de minister, cu ziua de la care presa scrie despre cel nou', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'news-guvern-'));
+  const p = (slug, publicat, titlu, sursa = 'me') => ({ slug, sursa, tip: 'OUG', institutie: 'M', titlu, publicat });
+  write(root, 'guvern/index.json', {
+    proiecte: [
+      p('nou', '2026-12-23', 'Proiectul de Ordonanță de urgență a Guvernului privind gazele naturale din producția internă'),
+      p('vechi', '2026-11-26', 'Proiectul de ORDONANȚĂ DE URGENȚĂ privind gazele naturale din producția internă'),
+      p('altul', '2026-11-26', 'Ordonanță de urgență privind gazele naturale din import'),
+      p('alt-minister', '2026-11-26', 'Ordonanță privind gazele naturale din producția internă', 'mf'),
+    ],
+  });
+  assert.deepEqual(Object.fromEntries(draftBills(root).map((b) => [b.slug, b.draft.until])), { nou: null, vechi: '2026-12-23', altul: null, 'alt-minister': null });
 });

@@ -3,9 +3,11 @@ import { getSimulare, type ArticleView } from '@/lib/simulare-data';
 import { inlineKeys, keyOf } from '@/lib/simulare-split';
 import { getBillBySlug } from '@/lib/bills';
 import { getCdepBill } from '@/lib/cdep';
-import { countWord } from '@/lib/format';
+import { countWord, formatDateRo, todayISO } from '@/lib/format';
+import { getMoLaw } from '@/lib/mo';
+import { type RepealBill, type RepealedAct, isRepealed, ownRepeal, repealSentence } from '@/lib/act-abrogat-text';
 import { senatPdf } from '@/lib/bill-pdf';
-import { panel } from '@/components/ui';
+import { linkCls, panel } from '@/components/ui';
 import { Article, kindOf, type Source } from './simulare-view';
 import SimArticleLazy from './SimArticleLazy';
 
@@ -60,11 +62,56 @@ async function formSource(slug: string, form: string | null): Promise<{ pdf: str
 }
 
 
+// ─── Actul abrogat ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+/** „24.11.2026” sau „2026-11-24” → „2026-11-24”. */
+const isoDay = (d: string | null | undefined) => dotted(d)?.split('.').reverse().join('-') ?? null;
+
+/** Ziua depunerii, titlul și legea proiectului: pentru a nu da drept veste o abrogare făcută chiar de el. */
+async function repealBill(slug: string): Promise<RepealBill> {
+  const law = (await getMoLaw(slug))?.law.law ?? null;
+  if (/^b\d/.test(slug)) {
+    const bill = await getBillBySlug(slug);
+    return { filed: isoDay(bill?.timeline[0]?.date), title: bill?.officialTitle ?? '', law };
+  }
+  const sheet = await getCdepBill(slug);
+  return { filed: isoDay(sheet?.fisa.timeline[0]?.data), title: sheet?.titlu ?? '', law };
+}
+
+/** „Legea nr. 50/1991 a fost abrogată de la 25 august 2026 prin Legea nr. 169/2026.”, cu legături spre cele două acte. */
+function RepealLine({ r, today, filed }: { r: RepealedAct; today: string; filed: string | null }) {
+  // „1 septembrie” nu se rupe pe două rânduri.
+  const s = repealSentence(r, today, filed, (iso) => formatDateRo(iso).replace(' ', '\u00a0'));
+  return (
+    <p className="mt-2 rounded-lg bg-sunken px-4 py-3 text-[15px] leading-7 text-ink">
+      <a href={`/acte/${s.act.slug}`} className={linkCls}>
+        {s.act.cite}
+      </a>
+      {s.verb}
+      {s.by && (
+        <>
+          {' prin '}
+          <a href={`/acte/${s.by.slug}`} className={linkCls}>
+            {s.by.cite}
+          </a>
+        </>
+      )}
+      .{s.before}
+    </p>
+  );
+}
+
 // ─── Secțiunea ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
 export default async function BillSimulare({ slug, className = 'mt-12' }: { slug: string; className?: string }) {
   const view = await getSimulare(slug);
   if (!view) return null;
+  const today = todayISO();
+  const bill = view.repealed.length || view.acts.some((a) => a.repeal) ? await repealBill(slug) : null;
+  const news = (r: RepealedAct | null) => (r && bill && !ownRepeal(r, bill) ? r : null);
+  // Actele fără articole de comparat (o anexă, un capitol, actul întreg) au doar rândul lor.
+  const others = view.repealed.filter(news);
+  if (!view.acts.length && !others.length) return null;
   const { pdf, date } = await formSource(slug, view.form);
   const inline = inlineKeys(view);
   let shown = 0;
@@ -78,7 +125,7 @@ export default async function BillSimulare({ slug, className = 'mt-12' }: { slug
         src={`/simulare/${slug}.json`}
         k={keyOf(i, a.num)}
         label={a.label}
-        kind={kindOf(a)}
+        kind={kindOf(a, src.repealed)}
         stub={{ outcome: a.outcome, unchanged: a.unchanged, acteUrl: a.acteUrl }}
         source={src}
       />
@@ -90,7 +137,8 @@ export default async function BillSimulare({ slug, className = 'mt-12' }: { slug
       </h2>
       <div className="mt-4 space-y-6">
         {view.acts.map((act, i) => {
-          const src: Source = { form: view.formLabel, pdf, date, readOn: dotted(act.readOn) };
+          const src: Source = { form: view.formLabel, pdf, date, readOn: dotted(act.readOn), ...(act.repeal && isRepealed(act.repeal, today) && { repealed: true }) };
+          const repeal = news(act.repeal);
           const head = act.articles.slice(0, LISTED);
           const rest = act.articles.slice(LISTED);
           return (
@@ -99,6 +147,7 @@ export default async function BillSimulare({ slug, className = 'mt-12' }: { slug
                 {act.reference.replace(/\bnr\.\s*(?=\d)/g, 'nr. ')}
                 <span className="font-normal text-muted"> · {countWord(act.articles.length, 'articol', 'articole')}</span>
               </h3>
+              {repeal && <RepealLine r={repeal} today={today} filed={bill!.filed} />}
               <div className={`${panel} mt-3 divide-y divide-line overflow-hidden`}>
                 {head.map((a) => item(i, a, src, shown++ < OPEN))}
                 {rest.length > 0 && (
@@ -116,6 +165,9 @@ export default async function BillSimulare({ slug, className = 'mt-12' }: { slug
             </div>
           );
         })}
+        {others.map((r) => (
+          <RepealLine key={r.slug} r={r} today={today} filed={bill!.filed} />
+        ))}
       </div>
     </section>
   );

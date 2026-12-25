@@ -5,6 +5,7 @@ import { inflateSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { contractAtLeast } from '../lib/contract-acte.mjs';
 
 /** Găsește directorul generației: explicit (`gen-40`), `current`, sau cel mai mare `gen-<n>`. */
 function resolveGenDir(dir, gen) {
@@ -23,6 +24,7 @@ export function openStore(dir, { gen = null, verify = false } = {}) {
   const genDir = resolveGenDir(dir, gen);
   const meta = new DatabaseSync(path.join(genDir, 'meta.sqlite'), { readOnly: true });
   const shards = new Map(); // seq -> { db, stmt }
+  const structured = contractAtLeast(meta.prepare("SELECT value FROM meta WHERE key = 'contract'").get()?.value, 14);
 
   const shard = (n) => {
     if (!shards.has(n)) {
@@ -54,16 +56,20 @@ export function openStore(dir, { gen = null, verify = false } = {}) {
     return JSON.parse(buf.toString('utf8'));
   }
 
-  /** Unitățile unui doc, în ordine, cu blob-ul fiecăreia încărcat. */
+  /**
+   * Unitățile unui doc, în ordine, cu blob-ul fiecăreia încărcat. `structured` pe listă: datele au contractul 1.14 sau mai
+   * nou, deci parseDocument le ia așa cum sunt, fără să caute articolele în text.
+   */
   function units(doc) {
     if (!doc || !Array.isArray(doc.items)) throw new Error('invalid doc: missing items array');
-    return doc.items
+    const list = doc.items
       .filter((it) => it.k === 'u')
       .map((it) => {
         if (it.u != null) return { id: it.id, unit: it.u };
         if (!it.h) throw new Error(`unit ${it.id} has neither inline u nor hash h`);
         return { id: it.id, unit: blob(it.h) };
       });
+    return Object.assign(list, { structured });
   }
 
   /**

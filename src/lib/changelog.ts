@@ -28,6 +28,39 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-25',
+    items: [
+      {
+        kind: 'corectat',
+        title: 'Legi abrogate care apăreau în vigoare',
+        text: 'Legea nr. 50/1991, a construcțiilor, și Legea nr. 350/2001, a urbanismului, apăreau în vigoare, deși au fost abrogate la 25 august 2026. Am citit abrogările direct în textul legilor noi și am corectat 147 de acte, între ele și vechiul Cod al familiei. La legile din care a rămas foarte puțin, pagina spune acum ce mai există: din Legea nr. 213/1998, doar articolul 6.',
+        link: { href: '/acte/lege-50-1991', label: 'Legea nr. 50/1991, abrogată' },
+        shot: { id: '2026-12-25-legi-abrogate', alt: 'Pagina Legii nr. 213/1998: „Din 28 de articole, 27 au fost abrogate. A rămas doar articolul 6.”' },
+      },
+      {
+        kind: 'corectat',
+        title: 'Articolele legilor, la locul lor',
+        text: 'La 557 de legi, toate articolele stăteau în introducere, așa că o legătură spre un articol nu avea unde să ducă. Legea nr. 312/2015 avea pe pagină un singur articol; acum le are pe toate, peste 700. Câteva acte arătau textul altui act cu același număr: la OG nr. 1/2020 apărea o ordonanță militară. Acum fiecare îl are pe al lui.',
+        link: { href: '/acte/lege-312-2015', label: 'Legea nr. 312/2015' },
+        shot: { id: '2026-12-25-articole', alt: 'Cuprinsul Legii nr. 312/2015: 727 de articole în douăsprezece titluri, fiecare cu articolele lui' },
+      },
+      {
+        kind: 'corectat',
+        title: 'Ordonanțe cu același număr, fiecare la adresa ei',
+        text: 'În același an, o ordonanță simplă și una de urgență pot avea același număr. Adresa scurtă a OG nr. 137/2000, despre discriminare, deschidea OUG nr. 137/2000, despre banii militarilor trecuți în rezervă. Am corectat 133 de adrese: acum fiecare deschide ordonanța ei.',
+        link: { href: '/acte/og-137-2000', label: 'OG nr. 137/2000, despre discriminare' },
+        shot: { id: '2026-12-25-adrese', alt: 'Pagina Ordonanței Guvernului nr. 137/2000 privind prevenirea și sancționarea tuturor formelor de discriminare' },
+      },
+      {
+        kind: 'nou',
+        title: 'Când termenul cade într-o zi liberă',
+        text: 'Un proiect de la Ministerul Energiei are termenul pe 26 decembrie, a doua zi de Crăciun, iar unul de la Ministerul Muncii pe 27, duminică. Pagina spune acum că ziua e nelucrătoare: după Codul civil, termenul ar trebui să țină până la sfârșitul primei zile lucrătoare. Nu știm dacă ministerele aplică regula, așa că cel mai sigur e să trimiți până la data din anunț.',
+        link: { href: '/guvern/guv-me-20261216-da1f9f', label: 'Proiectul de la Ministerul Energiei' },
+        shot: { id: '2026-12-25-termen-zi-libera', alt: 'Pagina unui proiect de la Ministerul Energiei, cu termen pe 26 decembrie 2026: „Termenul cade într-o zi nelucrătoare”, cu regula din Codul civil' },
+      },
+    ],
+  },
+  {
     date: '2026-12-23',
     items: [
       {

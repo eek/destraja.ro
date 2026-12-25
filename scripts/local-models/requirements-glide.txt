@@ -1,7 +1,8 @@
-# GLiDE v1.2 (fastino/GLiDE), convertit la MLX pe 8 biți: aceleași versiuni ca în testul din ~/work/destraja-glide.
+# GLiDE v1.2 (fastino/GLiDE), convertit la MLX pe 8 biți: aceleași versiuni ca în testul din ~/work/destraja-glide, fără
+# transformers, urcat de la 5.22.1 pentru CVE-2026-145808; de acolo vine doar tokenizerul, care dă aceiași tokeni.
 mlx==0.32.4
 mlx-lm==0.32.2
-transformers==5.22.1
+transformers==5.25.1
 tokenizers==0.23.3
 huggingface_hub==2.4.0
 safetensors==0.8.0

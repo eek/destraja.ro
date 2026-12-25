@@ -66,8 +66,8 @@ let stages = null;
 
 // ─── Citirea proiectului ────────────────────────────────────────────────────────────────────────────────────────
 
-// Numărul unui articol, ca pe portal: „7^1”, „1270” (scris „1.270”).
-const NUM = String.raw`(\d{1,3}(?:\.\d{3})+|\d+)(?:\s*\^\s*(\d+))?`;
+// Numărul unui articol, ca pe portal: „7^1”, „1270” (scris „1.270”), „295^28a”.
+const NUM = String.raw`(\d{1,3}(?:\.\d{3})+|\d+)(?:\s*\^\s*(\d+(?:[a-z](?![\wăâîșțşţĂÂÎȘȚŞŢ)]))?))?`;
 // „art 183” fără punct (Pl-x 150/2026) e tot un articol, dacă urmează cifre.
 const ART_REF = new RegExp(String.raw`\b(?:articol(?:ul|ului|ele|elor)?|art\.?)\s*${NUM}`, 'gi');
 // „se aprobă … cu următoarele modificări” e legea de aprobare a unei ordonanțe: punctele ei modifică ordonanța.
@@ -697,12 +697,13 @@ const PORTAL_LAG_DAYS = 30;
  * `store.changedSince` le ia din bibliotecă; fără copia ei, niciuna.
  */
 export function outdatedBy(act, store) {
-  const found = act.status === 'found' ? act.articles.filter((a) => a.status === 'found') : [];
-  if (!found.length) return [];
+  if (act.status !== 'found') return [];
+  const found = act.articles.filter((a) => a.status === 'found');
   const since = act.form?.date ?? addDays(bucharestDay(new Date(act.fetchedAt)), -PORTAL_LAG_DAYS);
   const known = new Set((act.later ?? []).map((c) => c.slug));
   return store.changedSince(act, since, found.map((a) => a.num)).filter((c) => {
     if (known.has(c.slug)) return false;
+    // Abrogarea schimbă ceva și pentru un proiect care doar adaugă articole.
     if (c.effect === 'abroga_total') return true;
     const [, number, year] = /(\d+)\/(\d{4})$/.exec(c.cite) ?? [];
     const noted = new RegExp(`\\b${number}(?: din [^,)]*|/)${year}\\b`);

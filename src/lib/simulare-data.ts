@@ -3,6 +3,8 @@ import path from 'node:path';
 import { type ActSim, type ArticleSim, type BaselineAct, type DiffRow, diffArticle, simulateBill } from './simulare';
 import { FORM_LABEL, anchorFor, type CiteFile, type CiteForm } from './citari-text';
 import { inlineKeys, keyOf, type SimulareFile } from './simulare-split';
+import { getRepealedActs } from './act-abrogat';
+import { type RepealedAct, amendsAct, repealKey } from './act-abrogat-text';
 
 // „Cum s-ar modifica legea”, la build: baza proiectului (data/baseline/<slug>.json, forma cea mai nouă citită de
 // scripts/lib/baseline.mjs), textul acelei forme (data/texts/<slug>/) și numele codurilor din data/citari, apoi
@@ -20,8 +22,9 @@ export interface BaselineFile {
   form?: string;
   textFile?: string;
   textHash?: string;
-  acts?: (BaselineAct & { url?: string; title?: string; fetchedAt?: string })[];
+  acts?: (BaselineAct & { url?: string; title?: string; fetchedAt?: string; repealed?: boolean; unresolved?: { reason?: string; instruction?: string }[] })[];
 }
+const readBaseline = (slug: string) => readJson<BaselineFile>(path.join(BASELINE, `${slug}.json`));
 
 async function readJson<T>(file: string): Promise<T | null> {
   try {
@@ -48,7 +51,7 @@ export interface Simulated {
  * fost citită baza (atunci instrucțiunile din bază pot fi ale altui text și nu le folosim până se reface).
  */
 export async function simulateSlug(slug: string): Promise<Simulated | null> {
-  const baseline = await readJson<BaselineFile>(path.join(BASELINE, `${slug}.json`));
+  const baseline = await readBaseline(slug);
   if (!baseline?.acts?.length || !baseline.textFile) return null;
   const main = await readText(path.join(TEXTS, slug, `${baseline.textFile}.txt`));
   if (!main?.trim()) return null;
@@ -61,7 +64,9 @@ export async function simulateSlug(slug: string): Promise<Simulated | null> {
   // Cum a fost citit PDF-ul (data/texts/<slug>/_meta.json): „ocr”, „mineru+ocr” = recunoaștere de caractere pe scanare.
   const meta = await readJson<Record<string, string>>(path.join(TEXTS, slug, '_meta.json'));
   const scanned = /ocr/.test(meta?.[baseline.textFile] ?? '') || (!!oug && /ocr/.test(meta?.forma_ordonanta ?? ''));
-  return { baseline, acts: simulateBill(text, baseline.acts, aliases, { scanned }) };
+  const repealed = await getRepealedActs();
+  const known = baseline.acts.map((a) => (repealed[repealKey(a)] ? { ...a, repealShown: true } : a));
+  return { baseline, acts: simulateBill(text, known, aliases, { scanned }) };
 }
 
 // ─── Ce arată pagina ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -92,12 +97,16 @@ export interface ActView {
   readOn: string | null;
   portalUrl: string | null;
   articles: ArticleView[];
+  /** Abrogarea actului, dacă e abrogat sau se abrogă de la o zi viitoare (data/acte-abrogate.json). */
+  repeal: RepealedAct | null;
 }
 
 export interface SimulareView {
   form: CiteForm | null;
   formLabel: string;
   acts: ActView[];
+  /** Actele abrogate pe care proiectul le schimbă fără să avem un articol de comparat: o anexă, un capitol, actul întreg. */
+  repealed: RepealedAct[];
   counts: Record<ArticleSim['outcome'], number>;
 }
 
@@ -206,13 +215,15 @@ export async function getSimulareFile(slug: string): Promise<SimulareFile | null
 }
 
 async function buildSimulare(slug: string): Promise<SimulareView | null> {
-  const sim = await simulateSlug(slug);
-  if (!sim) return null;
-  const form = (['initiator', 'senat', 'camera'] as const).find((f) => f === sim.baseline.form) ?? null;
+  const [sim, repealedActs] = await Promise.all([simulateSlug(slug), getRepealedActs()]);
+  const baseline = sim?.baseline ?? (await readBaseline(slug));
+  if (!baseline?.acts?.length) return null;
+  const form = (['initiator', 'senat', 'camera'] as const).find((f) => f === baseline.form) ?? null;
   const counts: SimulareView['counts'] = { merged: 0, proposal_only: 0, repeal: 0 };
   const acts: ActView[] = [];
-  for (const { act, sims } of sim.acts) {
-    const a = sim.baseline.acts![act];
+  const shown = new Set<string>();
+  for (const { act, sims } of sim?.acts ?? []) {
+    const a = baseline.acts[act];
     const pid = Number(/DetaliiDocument(?:Afis)?\/(\d{1,9})/.exec(a.url ?? '')?.[1]) || null;
     const articles: ArticleView[] = [];
     for (const s of sims) {
@@ -234,9 +245,12 @@ async function buildSimulare(slug: string): Promise<SimulareView | null> {
         acteUrl: pid && !/^[ivxl]+$|^unic$/.test(s.num) ? `https://destraja.ro/acte/p/${pid}${anchorFor(`art-${s.num}`, false)}` : null,
       });
     }
-    if (articles.length)
-      acts.push({ reference: a.reference.replace(/\s+/g, ' ').trim(), readOn: dayOf(a.fetchedAt), portalUrl: a.url ?? null, articles });
+    if (!articles.length) continue;
+    shown.add(repealKey(a));
+    acts.push({ reference: a.reference.replace(/\s+/g, ' ').trim(), readOn: dayOf(a.fetchedAt), portalUrl: a.url ?? null, articles, repeal: repealedActs[repealKey(a)] ?? null });
   }
-  if (!acts.length) return null;
-  return { form, formLabel: form ? FORM_LABEL[form] : 'forma proiectului', acts, counts };
+  const rest = new Map(baseline.acts.filter((a) => amendsAct(a) && !shown.has(repealKey(a))).map((a) => [repealKey(a), repealedActs[repealKey(a)]]));
+  const repealed = [...rest.values()].filter(Boolean);
+  if (!acts.length && !repealed.length) return null;
+  return { form, formLabel: form ? FORM_LABEL[form] : 'forma proiectului', acts, repealed, counts };
 }

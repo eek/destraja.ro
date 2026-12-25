@@ -32,8 +32,8 @@
   "consensus": {
     "riskScore": 3.3,
     "riskLevel": "green",
-    "plainTitle": "Fără TVA la apa de băut: la robinet pentru gospodării, școli, spitale și centre sociale, plus apa îmbuteliată fără adaosuri",
-    "summaryTlDr": "Proiectul nu ia nimic nimănui. Gospodăriile, spitalele, școlile și centrele sociale ar plăti cu aproximativ 9,9% mai puțin pe apa potabilă (fără canalizare), iar apa îmbuteliată simplă ar ieși complet din TVA. Problemele reale sunt două: costul bugetar nu e calculat deloc, iar redactarea lasă neclar dacă locatarii din blocuri, care plătesc apa prin asociația de proprietari, beneficiază efectiv de scutire.",
+    "plainTitle": "Fără TVA la apa de băut: la robinet pentru gospodării, școli, spitale și centre sociale rezidențiale, plus apa îmbuteliată fără adaosuri",
+    "summaryTlDr": "Proiectul nu ia nimic nimănui. Gospodăriile, spitalele, școlile și centrele sociale rezidențiale ar plăti cu aproximativ 9,9% mai puțin pe apa potabilă (fără canalizare), iar apa îmbuteliată simplă ar ieși complet din TVA. Problemele reale sunt două: costul bugetar nu e calculat deloc, iar redactarea lasă neclar dacă locatarii din blocuri, care plătesc apa prin asociația de proprietari, beneficiază efectiv de scutire.",
     "initiatorClaim": "Inițiatorii vor să elimine TVA de 11% din prețul apei potabile, fiind un bun esențial pentru viață și sănătate, prin scutire cu drept de deducere permisă de Directiva TVA după modificarea din 2022. Păstrează la 11% canalizarea și epurarea.",
     "realityCheck": "Mecanic, art. I pct. 2 creează art. 294¹, care aduce la cota zero trei operațiuni: apa din rețea livrată consumatorilor casnici, apa din rețea livrată spitalelor cu paturi, școlilor, creșelor și centrelor sociale rezidențiale, precum și apa îmbuteliată (inclusiv minerală și carbogazoasă) fără zahăr sau arome, indiferent cine o cumpără. Tot restul rămâne la 11%: firmele, instituțiile publice care nu sunt pe listă, ONG-urile, cabinetele medicale fără paturi și canalizarea. Cheia de încadrare pentru apa din rețea este contractul și categoria beneficiarului (alin. 3), ceea ce poate exclude de facto locatarii din blocurile cu contract colectiv. Operatorii de apă, care facturează la 0% și deduc 21% la investiții, vor intra structural pe rambursare de TVA, cu presiune pe cash-flow și pe ANAF.",
     "affectedGroups": [
@@ -161,5 +161,57 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:38:34.454Z",
+    "checkedAt": "2026-12-25T12:35:22.595Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Fără TVA la apa de băut: la robinet pentru gospodării, școli, spitale și centre sociale, plus apa îmbuteliată fără adaosuri",
+        "proofs": [
+          {
+            "wrong": "centre sociale",
+            "why": "Scutirea apei din rețea privește doar serviciile sociale rezidențiale pentru vârstnici, persoane cu dizabilități și copii; centrele sociale de zi rămân la 11%.",
+            "quote": "precum și serviciile sociale rezidențiale destinate persoanelor vârstnice, persoanelor cu dizabilități și copiilor",
+            "article": "art. 294¹ alin. (1) lit. c), introdus prin art. I pct. 2"
+          }
+        ]
+      },
+      {
+        "field": "summaryTlDr",
+        "before": "Proiectul nu ia nimic nimănui. Gospodăriile, spitalele, școlile și centrele sociale ar plăti cu aproximativ 9,9% mai puțin pe apa potabilă (fără canalizare), iar apa îmbuteliată simplă ar ieși complet din TVA. Problemele reale sunt două: costul bugetar nu e calculat deloc, iar redactarea lasă neclar dacă locatarii din blocuri, care plătesc apa prin asociația de proprietari, beneficiază efectiv de scutire.",
+        "proofs": [
+          {
+            "wrong": "centrele sociale",
+            "why": "Scutirea apei din rețea privește doar serviciile sociale rezidențiale pentru vârstnici, persoane cu dizabilități și copii; centrele sociale de zi rămân la 11%.",
+            "quote": "precum și serviciile sociale rezidențiale destinate persoanelor vârstnice, persoanelor cu dizabilități și copiilor",
+            "article": "art. 294¹ alin. (1) lit. c), introdus prin art. I pct. 2"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Excluderea cabinetelor fără paturi și a centrelor de zi",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Excluderea unităților medicale fără paturi și a centrelor sociale de zi ridică o problemă de egalitate de tratament (art. 16 din Constituție).",
+            "said": "pe art. 16 alin. (1) (egalitatea de tratament) prin excluderea unităților medicale fără paturi și a centrelor sociale de zi"
+          },
+          {
+            "model": "claude",
+            "says": "Diferențierea beneficiarilor are o justificare obiectivă și rezonabilă și intră în marja de apreciere a legiuitorului fiscal.",
+            "said": "Diferențierea beneficiarilor (casnici și anumite instituții sociale, nu și firmele sau alte instituții) are o justificare obiectivă și rezonabilă, de interes social"
+          }
+        ],
+        "text": "Scutirea apei din rețea pentru instituții privește doar unitățile sanitare cu paturi, învățământul și serviciile sociale rezidențiale. Textul confirmă excluderea, dar nu lămurește dacă diferența e constituțională.",
+        "article": "art. 294¹ alin. (1) lit. c), introdus prin art. I pct. 2",
+        "quote": "către unitățile sanitare cu paturi, unitățile și instituțiile de învățământ, inclusiv creșele, precum și serviciile sociale rezidențiale destinate persoanelor vârstnice"
+      }
+    ]
   }
 }

@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStore } from './store.mjs';
-import { buildActIndex, findActMentions, extractReferences } from './resolver.mjs';
+import { buildActIndex, findActMentions, extractReferences, noteActOf } from './resolver.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 import { TEST_ACTE_DIR as ACTE_DIR } from './paths.mjs';
+import { miniStore } from './fixtures/mini-store.mjs';
 
 test('buildActIndex resolves numbers (including thousands dots), detects ambiguity, and links code wrappers', () => {
   const store = openStore(ACTE_DIR);
@@ -107,6 +108,9 @@ test('extractReferences handles external, internal, same-act backref, no-guessin
     assert.equal(e5.refs.length, 2);
     assert.equal(e5.refs[1].targetAct.slug, 'lege-227-2015');
     assert.equal(e5.refs[1].via, 'same_act_backref');
+    // `din același regulament` e un act pe care nu-l avem, nu articolul 12 al actului nostru
+    const other = extractReferences('Se aplică art. 12 din același regulament și alin. (2) al aceluiași articol.', idx, src);
+    assert.equal(other.refs.length, 0);
 
     // Repeal clause is classified non-normative (`repeal_clause`), not `active`
     const e6 = extractReferences('La data intrării în vigoare a prezentei legi se abrogă Legea nr. 571/2003.', idx, src);
@@ -242,5 +246,33 @@ test('trimiterile care doar citează (titluri de legi, notele portalului, ce a f
     ]) assert.ok(contexts(t).length && contexts(t).every((c) => c === 'historical_ack'), t);
   } finally {
     store.close();
+  }
+});
+
+test('noteActOf: actul dintr-o notă de pe portal, și când e un ordin, „LEGE nr.” sau „HOTĂRÂREA nr.”', () => {
+  const note = (act, mo) => `(la 03-08-2025, Alineatul (1), Articolul 3 a fost abrogat de Alineatul (1), Articolul 34, Anexa nr. 1 din ${act}, publicat în MONITORUL OFICIAL nr. ${mo} )`;
+  const mini = miniStore('og-18-2009.json');
+  try {
+    // În arhiva mică: încă un ordin cu același număr și an, de la alt minister, apărut în altă zi.
+    const order = mini.meta.prepare("SELECT * FROM acts WHERE slug = 'ordin-ms-1066-2025'").get();
+    const add = (row, kind) => {
+      const cols = Object.keys(row);
+      mini.meta.prepare(`INSERT INTO acts (${cols}) VALUES (${cols.map(() => '?')})`).run(...Object.values(row));
+      mini.meta.prepare('INSERT INTO act_numbers (act_id, kind, number_norm, year) VALUES (?, ?, ?, ?)').run(row.id, kind, row.number_norm, row.year);
+    };
+    add({ ...order, id: 1, slug: 'ordin-mai-1066-2025', mo_date: '2025-09-01' }, 'ordin');
+    add({ ...order, id: 2, slug: 'lege-441-2006', kind: 'lege', number_norm: '441', year: 2006, mo_date: '2006-11-28' }, 'lege');
+    add({ ...order, id: 3, slug: 'hg-1176-2024', kind: 'hg', number_norm: '1176', year: 2024, mo_date: '2024-10-07' }, 'hg');
+    const idx = buildActIndex(mini.meta);
+    const slug = (act, mo) => noteActOf(note(act, mo), idx)?.slug ?? null;
+    assert.equal(slug('ORDINUL nr. 1.066 din 3 aprilie 2025', '396 din 5 mai 2025'), 'ordin-ms-1066-2025');
+    assert.equal(slug('ORDINUL nr. 1.066 din 20 august 2025', '801 din 1 septembrie 2025'), 'ordin-mai-1066-2025');
+    assert.equal(slug('ORDINUL nr. 1.066 din 3 aprilie 2025', '396 din 6 mai 2025'), null, 'altă zi a Monitorului Oficial: nu ghicim');
+    assert.equal(slug('LEGE nr. 441 din 27 noiembrie 2006', '955 din 28 noiembrie 2006.'), 'lege-441-2006');
+    assert.equal(slug('HOTĂRÂREA nr. 1.176 din 25 septembrie 2024', '1000 din 7 octombrie 2024'), 'hg-1176-2024');
+    // O decizie a Curții Constituționale nu abrogă; cazul rămâne de citit de om.
+    assert.equal(slug('DECIZIEI nr. 1.066 din 3 aprilie 2025', '396 din 5 mai 2025'), null);
+  } finally {
+    mini.close();
   }
 });

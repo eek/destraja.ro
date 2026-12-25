@@ -24,6 +24,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeFileAtomic } from './atomic.mjs';
 
 export const PORTAL = 'https://legislatie.just.ro';
 const SOAP_URL = `${PORTAL}/apiws/FreeWebService.svc/SOAP`;
@@ -54,7 +55,8 @@ const KNOWN_DOCS = {
 // Camerei, care pot rula în mai multe loturi deodată (straja-council --camera, COUNCIL_BASELINE=1), împart aceeași pauză
 // prin .cache/legislatie/last-request. Lacătul e un dosar (mkdir e atomic); unul mai vechi de un minut e al unui proces
 // oprit la mijloc.
-const PACE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '.cache', 'legislatie');
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const PACE_DIR = path.join(ROOT, '.cache', 'legislatie');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Pauza unei surse, împărțită între procese prin fișierele din `dir`: `await turn()` înaintea cererii, `done()` după ea. */
 export function pacer(dir, pauseMs) {
@@ -95,17 +97,53 @@ const portalPace = pacer(PACE_DIR, PAUSE_MS);
 /** Cererile făcute de proces către portal, pentru raportul rulării. */
 export const requestStats = { count: 0 };
 
-export async function politeFetch(url, init = {}) {
-  await portalPace.turn();
+// Portalul refuză programele din 22 decembrie 2026 (HTTP 403 la paginile actelor): de atunci nu-i mai cerem nimic, nici
+// căutarea prin SOAP, care încă răspundea (21 de cereri pe 24 decembrie, pentru patru acte pe care nu le are). Starea e în
+// repo, deci ține de la o zi la alta și pe orice mașină. Un refuz nou o scrie singur; portalul pornește din nou doar când
+// cineva șterge fișierul.
+export const PORTAL_STATE = path.join(ROOT, 'data', 'portal-just.json');
+/** { oprit, motiv } cât portalul e oprit, altfel null. O stare care nu se poate citi îl ține oprit. */
+export function portalOff(file = PORTAL_STATE) {
+  if (!fs.existsSync(file)) return null;
+  try {
+    const s = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return { oprit: s.oprit, motiv: s.motiv };
+  } catch {
+    return { oprit: null, motiv: 'starea lui nu se poate citi' };
+  }
+}
+
+const dayRo = new Intl.DateTimeFormat('ro-RO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/**
+ * Aceeași stare, pentru raportul zilei; null când e pornit. Doar programele de aici nu-l mai întreabă: colectorul bibliotecii,
+ * de pe NAS, primește din nou răspunsuri din 24 decembrie 2026, deci „portalul refuză programele” nu mai e adevărat.
+ */
+export function portalOffRo(file = PORTAL_STATE) {
+  const off = portalOff(file);
+  return off && `Portalul Legislativ, sursa de rezervă, nu mai e întrebat de aici ${off.oprit ? `din ${dayRo.format(new Date(`${off.oprit}T12:00:00Z`))}, când` : 'de când'} a refuzat programele`;
+}
+
+/** O cerere către portal, la rând cu celelalte; niciuna cât e oprit. `state` și `pace`: pentru teste. */
+export async function politeFetch(url, init = {}, { state = PORTAL_STATE, pace = portalPace } = {}) {
+  const off = portalOff(state);
+  if (off) throw new PortalError(`nu cerem nimic de la legislatie.just.ro${off.oprit ? ` din ${off.oprit}` : ''} (${off.motiv}); pornește din nou ștergând ${path.relative(ROOT, state)}`);
+  await pace.turn();
   requestStats.count++;
   try {
-    return await fetch(url, {
+    const res = await fetch(url, {
       ...init,
       signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: { 'User-Agent': UA, 'Accept-Language': 'ro-RO,ro;q=0.9', ...init.headers },
     });
+    // Un refuz, nu o pană (500, 502 sau fără răspuns, după care mâine încercăm din nou).
+    if (res.status === 401 || res.status === 403) {
+      const oprit = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(new Date());
+      writeFileAtomic(state, `${JSON.stringify({ oprit, motiv: `HTTP ${res.status} pentru ${new URL(url).pathname}` }, null, 2)}\n`);
+      console.warn(`⚠️ legislatie.just.ro refuză programele (HTTP ${res.status}); nu-i mai cerem nimic până nu e repornit (${path.relative(ROOT, state)})`);
+    }
+    return res;
   } finally {
-    portalPace.done();
+    pace.done();
   }
 }
 
@@ -272,7 +310,7 @@ export function parseConsolidatedArticles(rawHtml) {
     if (stack.length < artDepth) {
       const lbl = label.join('').replace(/\s+/g, ' ').trim();
       // Articolele de peste 999 apar ca „Articolul 1.270” (separator de mii); cele romane și ca „Articolul V^1”.
-      const numM = /^(?:articol(?:ul)?|art\.?)\s*((?:[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+)(?:\^[0-9]+)?|[IVXLCDM]+(?:\^[0-9]+)?|unic)(?![\p{L}\d])/iu.exec(lbl);
+      const numM = /^(?:articol(?:ul)?|art\.?)\s*((?:[0-9]{1,3}(?:\.[0-9]{3})+|[0-9]+)(?:\^[0-9]+[a-z]?)?|[IVXLCDM]+(?:\^[0-9]+)?|unic)(?![\p{L}\d])/iu.exec(lbl);
       const { content, notes } = splitArticleLines(buf.join(''));
       articles.push({
         // Fără număr citibil nu inventăm unul: „#5” nu se potrivește cu niciun articol cerut (înainte era poziția, „5”,

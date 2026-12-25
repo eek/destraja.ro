@@ -35,7 +35,7 @@
     "plainTitle": "Încă 1.000 de lei pe lună scutiți de impozit pentru salariul de la locul de muncă de bază",
     "summaryTlDr": "Salariații care plătesc impozit la funcția de bază ar câștiga cel mult 100 de lei net pe lună (1.200 lei/an), fără să piardă nimeni vreun drept. Riscul real nu e pentru cetățeni, ci pentru buget: o pierdere de până la ~6,24 mld. lei/an fără sursă de acoperire confirmată, la care se adaugă câteva neclarități de redactare ușor de corectat.",
     "initiatorClaim": "Inițiatorul vrea să reducă impozitarea muncii, mai ales a celei slab plătite, lăsând salariatului impozitul aferent primilor 1.000 de lei din baza de calcul, fără să atingă contribuțiile sociale sau costul angajatorului.",
-    "realityCheck": "Orice salariat cu venit impozabil la funcția de bază primește o deducere fixă de 1.000 lei/lună, indiferent de cât câștigă sau câte ore lucrează. Câștigul este de maximum 100 lei/lună. Cine nu plătește deja impozit (persoane scutite, salarii foarte mici cu deducere personală mare) nu primește nimic: diferența nu se restituie, nu se reportează și nu trece la alt angajator. Măsura nu este țintită: un salariat cu 3.000 lei și unul cu 30.000 lei primesc același avantaj în lei. Bugetul de stat și bugetele locale, care primesc o parte din impozitul pe salarii, pierd venituri, iar proiectul nu prevede nicio compensare.",
+    "realityCheck": "Orice salariat cu venit impozabil la funcția de bază primește o deducere de până la 1.000 lei/lună, indiferent de cât câștigă sau câte ore lucrează. Câștigul este de maximum 100 lei/lună. Cine nu plătește deja impozit (persoane scutite, salarii foarte mici cu deducere personală mare) nu primește nimic: diferența nu se restituie, nu se reportează și nu trece la alt angajator. Măsura nu este țintită: un salariat cu 3.000 lei și unul cu 30.000 lei primesc același avantaj în lei. Bugetul de stat și bugetele locale, care primesc o parte din impozitul pe salarii, pierd venituri, iar proiectul nu prevede nicio compensare.",
     "affectedGroups": [
       "Angajați & HR",
       "Contabili & Fiscalitate",
@@ -154,5 +154,45 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:20:50.265Z",
+    "checkedAt": "2026-12-25T12:32:18.782Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Orice salariat cu venit impozabil la funcția de bază primește o deducere fixă de 1.000 lei/lună, indiferent de cât câștigă sau câte ore lucrează. Câștigul este de maximum 100 lei/lună. Cine nu plătește deja impozit (persoane scutite, salarii foarte mici cu deducere personală mare) nu primește nimic: diferența nu se restituie, nu se reportează și nu trece la alt angajator. Măsura nu este țintită: un salariat cu 3.000 lei și unul cu 30.000 lei primesc același avantaj în lei. Bugetul de stat și bugetele locale, care primesc o parte din impozitul pe salarii, pierd venituri, iar proiectul nu prevede nicio compensare.",
+        "proofs": [
+          {
+            "wrong": "o deducere fixă de 1.000 lei/lună",
+            "why": "Deducerea nu este fixă: se limitează la baza rămasă după celelalte deduceri, deci cine are o bază sub 1.000 de lei primește mai puțin.",
+            "quote": "Deducerea se limitează la baza pozitivă rămasă după scăderea tuturor celorlalte deduceri prevăzute la art. 78 alin. (2) lit. a).",
+            "article": "art. 77¹ alin. (2), introdus prin art. I pct. 1"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Primește oricine plătește impozit întreaga deducere?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Orice salariat care plătește impozit la funcția de bază primește o deducere fixă de 1.000 de lei pe lună.",
+            "said": "Orice salariat cu venit impozabil la funcția de bază primește o deducere fixă de 1.000 lei/lună, indiferent de cât câștigă sau câte ore lucrează."
+          },
+          {
+            "model": "codex",
+            "says": "Salariații cu impozit mic primesc doar o parte din avantaj, iar cei scutiți integral nu primesc nimic.",
+            "said": "Salariații cu impozit mic beneficiază parțial, cei scutiți integral nu beneficiază, iar persoanele cu salarii mari pot utiliza integral facilitatea."
+          }
+        ],
+        "text": "Deducerea este de cel mult 1.000 de lei. Ea se oprește la baza rămasă după celelalte deduceri, așa că cine are o bază mai mică primește mai puțin. Are dreptate ChatGPT.",
+        "article": "art. 77¹ alin. (2), introdus prin art. I pct. 1",
+        "quote": "Deducerea se limitează la baza pozitivă rămasă după scăderea tuturor celorlalte deduceri prevăzute la art. 78 alin. (2) lit. a)."
+      }
+    ]
   }
 }

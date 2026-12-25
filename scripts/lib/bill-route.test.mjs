@@ -85,6 +85,60 @@ test('Pl-x 782/2026: așteaptă avizele, deci e la comisii, nu în plen', () => 
   assert.equal(here(r), 'Comisiile Camerei');
 });
 
+// ─── Votul rămâne, orice ar scrie stadiul fișei ──────────────────────────────────────────────────────────────────────
+
+const at = (data, actiune, camera = 'Camera Deputaților') => ({ camera, data, actiune });
+const tacit = at('24.11.2025', 'adoptata de Camera Deputatilor ca urmare a depasirii termenului de 45 de zile, potrivit art.75 alin.(2) teza a III-a din Constitutia României republicata');
+const arrived = [at('17.09.2025', 'înregistrat la Camera Deputatilor pentru dezbatere'), at('17.09.2025', 'trimis pentru raport la: Comisia pentru muncă și protecție socială')];
+const lateReport = at('25.11.2025', 'primire raport de respingere de la: Comisia pentru muncă și protecție socială');
+const WITH_REPORT = 'raport depus; urmeaza sa intre pe ordinea de zi';
+
+test('Pl-x 266/2025: adoptat tacit și trimis Senatului; raportul depus a doua zi nu-l aduce înapoi în plenul Camerei', () => {
+  const { status, stage } = chamber(sheet(WITH_REPORT, [...arrived, tacit, at('24.11.2025', 'înaintat la Senat', 'Senat'), lateReport], 'Senatul'));
+  assert.deepEqual([status.key, status.stage, status.title], ['adoptat_prima', 'senat', 'Adoptat de Camera Deputaților, prima cameră']);
+  assert.match(status.detail, /adoptat tacit pe 24 noiembrie 2025/);
+  assert.deepEqual([stage.current_chamber, stage.phase], ['senat', 'sent_to_other_chamber']);
+});
+
+test('stadiul fișei hotărăște cât proiectul n-a plecat la Senat, iar o încheiere acolo rămâne încheiere', () => {
+  // Fără „înaintat la Senat” nu știm că a plecat: rămâne ce scrie fișa.
+  assert.equal(chamber(sheet(WITH_REPORT, [...arrived, tacit, lateReport], 'Senatul')).status.key, 'raport');
+  // Pl-x 305/2026: Senatul l-a respins definitiv.
+  const sent = [...arrived, tacit, at('24.11.2025', 'înaintat la Senat', 'Senat')];
+  assert.equal(chamber(sheet('procedura legislativa încetata prin respingere definitiva de catre Senat', sent, 'Senatul')).status.key, 'respins_definitiv');
+  // Pl-x 4/2025: după decizia Curții, legea e din nou la Cameră, cu raport.
+  const back = [...sent, at('31.03.2026', 'adoptata de Senat', 'Senat'), at('05.05.2026', 'Curtea Constitutionala decide: constata ca prevederi din lege sunt neconstitutionale', null)];
+  assert.equal(chamber(sheet('raport depus', back, 'Senatul')).status.key, 'raport');
+});
+
+test('PL-x 7/2026: votul scris „de Camera Deputatilor” înainte de înregistrarea la Cameră e al Senatului', () => {
+  const timeline = [
+    at('22.12.2025', 'proiectul de lege pentru aprobarea ordonantei de urgenta adoptat de Camera Deputatilor adoptare cu respectarea prevederilor art.76 alin.(2) din Constitutia României'),
+    at('02.02.2026', 'înregistrat la Camera Deputatilor pentru dezbatere'),
+    at('02.02.2026', 'trimis pentru raport la: Comisia juridică, de disciplină și imunități'),
+    at('22.09.2026', 'primire raport favorabil aprobarii ordonantei de urgenta de la: Comisia juridică, de disciplină și imunități'),
+  ];
+  const { status } = chamber(sheet(WITH_REPORT, timeline));
+  assert.deepEqual([status.key, status.detail, status.hasReport], ['raport', 'Raport favorabil, primit pe 22 septembrie 2026.', true]);
+  assert.deepEqual(chamberVotes(timeline.map((t) => ({ date: t.data, action: t.actiune }))), { senat: 'l-a adoptat pe 22 decembrie 2025' });
+});
+
+test('PL-x 51/2026: Camera, care decide, l-a adoptat și l-a transmis din nou Senatului; nu e „prima cameră”', () => {
+  const timeline = [
+    at('04.02.2026', 'adoptat de Senat ca urmare a depasirii termenului de adoptare, potrivit art.75 alin.(2) teza a III-a din Constitutia României republicata', 'Senat'),
+    at('09.02.2026', 'înregistrat la Camera Deputatilor pentru dezbatere'),
+    at('14.10.2026', 'adoptat de Camera Deputatilor rezultat vot pentru=195, contra=1, abtineri=61, nu au votat=1'),
+    at('14.10.2026', 'înaintat la Senat potrivit art.117 alin .(4) din Regulamentul Camerei Deputaților s-a decis transmiterea acestei legi Senatului', 'Senat'),
+  ];
+  const { status, stage } = chamber(sheet('la Senat', timeline));
+  assert.deepEqual([status.title, status.stage, status.role], ['Adoptat de Cameră și transmis din nou Senatului', 'senat', null]);
+  assert.equal(status.detail, 'Camera Deputaților l-a adoptat pe 14 octombrie 2026 (195 pentru, 1 contra, 61 abțineri). Legea a fost transmisă din nou Senatului pe 14 octombrie 2026.');
+  assert.deepEqual([stage.current_chamber, stage.in_debate], ['senat', true]);
+  // PL-x 532/2026: Senatul a votat a doua zi, iar legea a mers mai departe.
+  const next = [...timeline, at('15.10.2026', 'adoptat de Senat', 'Senat'), at('19.10.2026', 'trimitere la Presedintele României pentru promulgare', null)];
+  assert.equal(chamber(sheet('trimisa la promulgare', next)).status.key, 'la_presedinte');
+});
+
 // ─── Proiectele date de Cameră Senatului (desesizare) ────────────────────────────────────────────────────────────────
 
 const ENDED = 'procedura legislativa încetata';

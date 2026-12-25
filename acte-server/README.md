@@ -16,7 +16,46 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
   `/text?articol=15` la articol, pe pagina lui. Textele vechi sunt la `/publicat` și `/republicat-<era>`, formele la
   `/forma/<data>`: toate `noindex`, ca Google să trimită la textul de azi. O lege al cărei text e un cod are pagina
   canonică a codului și nu intră în sitemap.
-- API-ul JSON: `/acte/api/cauta`, `/acte/api/acte/<slug>`, `/acte/api/acte/<slug>/relatii`, `/acte/api/sanatate`.
+- API-ul JSON: `/acte/api/cauta`, `/acte/api/acte/<slug>`, `/acte/api/acte/<slug>/text`, `/acte/api/acte/<slug>/relatii`,
+  `/acte/api/sanatate`. Câmpurile sunt în contract, §10. În plus față de el, în `act` și în răspunsul de la `/text`:
+  - `articles_left`: `null` sau `{ total, repealed, left: [{ id, label }], since, note }`, când din act au rămas cel mult două
+    articole (sau 5% din ele) ori niciunul: câte articole are forma consolidată din `since`, câte sunt abrogate, care au
+    rămas și aceeași propoziție ca pe pagină (`Generation.articlesLeft()`; Legea nr. 213/1998: doar art. 6). `null` și când
+    actul e abrogat, respins sau expirat, ori când forma nu are toate articolele legii.
+  - `status.from`: `null` la un act abrogat înseamnă că nu știm ziua (`status.by` rămâne); pagina spune asta.
+  - `status.incorporated_into`: la `incorporat`, și la o lege care urmează o ordonanță încorporată, actul în care a intrat
+    modificarea (`null` când nu știm care). `status.by` e, la `incorporat`, același act: se spune „încorporată în”, nu „prin”.
+  - `status.repealed_from`: `{ by, from }`, la un act a cărui abrogare e publicată, dar are efect de la o zi de după `data_date`.
+    `status.note`: propoziția despre o astfel de abrogare sau despre una care a căzut (ordonanța care abroga a fost respinsă ori
+    declarată neconstituțională); relația de abrogare rămâne confirmată, deci fără notă ar părea abrogat (`lib/abrogari.mjs`).
+    La un regulament `abrogat` odată cu ordinul care l-a aprobat (`source: approving_act`), `with` e ordinul (`null` când nu e la
+    noi), iar `note`, propoziția de pe pagină: `by` a abrogat ordinul, nu numește regulamentul.
+    La o ordonanță `abrogat` pe care altă lege a respins-o, nota spune și respingerea: „Parlamentul a și respins ordonanța, prin …”.
+  - `note` pe o relație (`/relatii`): la o abrogare totală și confirmată care nu are efect, încă sau deloc, de ce; altfel lipsește.
+  - Deciziile instanțelor (Curtea Constituțională, Înalta Curte) sunt împărțite în `preambul` (motivarea), `dispozitiv` (ce a
+    hotărât Curtea), `formula` (semnăturile) și `opinie-1`, `opinie-2` … (opiniile judecătorilor, cu numele lor în `label`).
+    `/text?unitati=dispozitiv` dă doar hotărârea; `opinie-separata` și `opinie-concurenta` duc la prima opinie cu numele acesta.
+    La deciziile neîmpărțite încă, `dispozitiv` e în `missing`. O adresă veche spre un articol (`#art-5`) duce la decizie.
+  - `partea-<n>`: un titlu care își numerotează articolele din nou de la 1 (Titlul VI din Legea nr. 99/1999), ca o singură unitate.
+    Un articol care e numai acolo e în `missing`, iar `elsewhere` spune partea; nu trimitem singuri la ea.
+  - Un bloc `pre` (organigramă sau formular desenat cu │ ─ ┼) vine în `text` rând cu rând, cu spațiile lui; pe pagină are litere de
+    aceeași lățime și derulează în caseta lui.
+  - `missed_form` (în `current_text` și la `/text?forma=ultima`): `{ form_id, valid_from, url, text_url }`, forma consolidată
+    mai nouă decât textul arătat, pe care copia noastră nu o are întreagă; `null` când textul e cel mai nou. `url` e pe portal;
+    `text_url`, pagina formei la noi, apare doar când îi avem articolele.
+  - `numbers` (la `/api/acte/<slug>` și la rezultatele căutării): `[{ number, year, issuer }]`, toate numerele unui act semnat
+    de mai multe instituții, primul fiind cel din `cite`; `null` (la căutare, lipsă) la actele cu un singur număr. Căutarea
+    găsește actul după oricare dintre ele.
+  - `completeness` (la `/text`) e cel din date, cu adevărul despre anexe: `annexes` e `partial` când o anexă a actului chiar
+    lipsește din copia noastră, `missing` când toate cele fără text sunt acte separate din arhivă, altfel `ok`; `notes` spune
+    care și unde se citesc. În date, `partial` înseamnă doar că textul are cuvântul „anexă” (`lib/anexe.mjs`).
+  - `annexes_elsewhere` (la `/text`): `[{ id, label, act }]`, anexele care în text sunt doar legătura portalului sau doar
+    titlul, cu actul care le are textul, ori `act: null`.
+  - `elsewhere` (doar la `/text?unitati=`): articolele cerute pe care actul nu le are, dar care sunt scrise în alt loc al lui
+    (citate din legea pe care o modifică), cu unitatea în care sunt.
+- Adrese vechi: `#anexa` duce la prima anexă și când anexele au numere (ancoră goală pe pagină, `currentId()`); un articol
+  care nu mai e al actului (`#art-12` citat din altă lege) trece prin `/text?articol=art-12`, care duce la articolul din
+  anexă, dacă e unul singur, sau spune unde e scris (`articleMissing()`), fără să-l dea drept articol al actului.
 - Serverul primește aceleași rute și fără `/acte` (pe 127.0.0.1, pentru operator și probele versiunii); toate legăturile,
   adresele canonice, imaginile și sitemap-urile pe care le scrie sunt `https://destraja.ro/acte/…` (`lib/render.mjs`: `BASE`).
 - Cine poate cere (`lib/server.mjs`, `checkAccess`): pe 127.0.0.1 oricine; prin Cloudflare doar cu una din cheile din
@@ -37,6 +76,7 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
 | `lib/render.mjs` | paginile HTML din `template.html` (șablonul site-ului); reguli de afișare fail-closed (contract §3.4) |
 | `lib/textul.mjs` | textul ca pagini: curățarea urmelor portalului, titlurile cu id, împărțirea în pagini, articolul cerut |
 | `lib/legaturi.mjs` | trimiterile din text ca legături, cu recunoașterea din `scripts/trimiteri/resolver.mjs` |
+| `lib/anexe.mjs` | anexele care nu sunt în text: cele publicate pe portal ca documente separate, cu actul lor din arhivă, și cele care lipsesc |
 | `lib/api.mjs`, `lib/cite.mjs`, `lib/norm.mjs` | căutarea și API-ul JSON (contract §10) |
 | `lib/og.mjs`, `lib/og-font.mjs` | imaginile de previzualizare (`/<act>/imagine.png`, `/imagine.png`): SVG cu rândurile rupte după lățimile fonturilor site-ului, desenat de `bin/resvg` (în versiune), cache pe disc în `$STATE_DIRECTORY/og-cache`; fără binar, paginile trimit spre imaginea de rezervă de pe destraja.ro |
 | `lib/golden.mjs` | cazurile golden rulate la activarea datelor (contract §7.1) |

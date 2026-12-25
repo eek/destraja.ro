@@ -20,6 +20,7 @@ import { guardArgs } from './lib/args.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { actOfExport, aggregate, decreeIndex, lawIndex, lawOfSheet, matchBills, workdaysSince } from './lib/mo.mjs';
 import { pre1990, pre1990Date } from './lib/mo-pre1990.mjs';
+import { dayRo } from './lib/mo-pdf.mjs';
 
 guardArgs(import.meta.url);
 
@@ -113,6 +114,6 @@ console.log(`[mo] ${stats.totals.acts} acte din Partea I, ${FROM} … ${to}; în
 console.log(`[mo] proiecte devenite lege: ${withLaw}; găsite în Monitor: ${laws.matchedCount}; nepotriviri: ${misses.length}`);
 for (const m of misses) console.log(`[mo]   ${m.slug} ${m.law}: ${m.reason}`);
 if (workdaysSince(library.dataDate, today) > MAX_WORKDAYS_OLD) {
-  console.error(`⚠️ mo: biblioteca de acte are Monitorul Oficial doar până pe ${library.dataDate}; cifrele și datele de publicare se opresc acolo`);
+  console.error(`⚠️ mo: Biblioteca noastră de acte are Monitorul Oficial doar până pe ${dayRo(library.dataDate)}; cifrele și datele de publicare se opresc acolo.`);
   process.exitCode = 1;
 }

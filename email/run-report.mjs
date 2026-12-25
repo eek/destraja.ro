@@ -92,7 +92,7 @@ export function reportsTodo(count, bills = []) {
 }
 
 // Ordinea cardurilor: întâi ce așteaptă cititorii, la urmă ce poate aștepta.
-const TODO_ORDER = { reports: 0, source: 1, hand: 3 };
+const TODO_ORDER = { reports: 0, hand: 3, names: 4 };
 
 /**
  * Ce e de făcut, în ordine, cu rapoartele luate din D1 chiar acum (`live`): cele decise între timp nu mai apar, iar

@@ -219,6 +219,17 @@ export function buildActIndex(meta) {
     return { status: 'unresolved', acts: [] };
   }
 
+  // Un număr de ordin se repetă la fiecare minister, dar numai unul a apărut în Monitorul Oficial în ziua aceea.
+  const qPublished = meta.prepare(
+    `SELECT DISTINCT a.id FROM act_numbers n JOIN acts a ON a.id = n.act_id
+     WHERE n.kind = ? AND n.number_norm = ? AND n.year = ? AND a.mo_date = ? AND a.annex_of IS NULL`,
+  );
+  /** Actul cu numărul și anul date, apărut în Monitorul Oficial în ziua `moDate`; null dacă nu e exact unul. */
+  function publishedAct(kinds, rawNum, year, moDate) {
+    const ids = new Set(kinds.flatMap((k) => qPublished.all(k, numberNorm(rawNum), year, moDate).map((r) => r.id)));
+    return ids.size === 1 ? getAct([...ids][0]) : null;
+  }
+
   return {
     byId,
     bySlug,
@@ -234,6 +245,7 @@ export function buildActIndex(meta) {
     isSameAct,
     repealsAct,
     lookupNumber,
+    publishedAct,
   };
 }
 
@@ -281,9 +293,10 @@ const SELF_TAIL_RE =
 const SAME_ACT_TAIL_RE =
   /(?:acel(?:a[șş]i|uia[șş]i)\s+(?:act\s+normativ|cod)|acee?a[șş]i\s+(?:lege|ordonan[țţ][ăa](?:\s+de\s+urgen[țţ][ăa])?|hot[ăa]r[âa]re)|aceleia[șş]i\s+(?:legi|ordonan[țţ]e(?:\s+de\s+urgen[țţ][ăa])?|hot[ăa]r[âa]ri)|actul(?:ui)?\s+normativ\s+(?:men[țţ]ionat|sus-men[țţ]ionat|prev[ăa]zut))(?![\p{L}])/iuy;
 
-// Act generic numit după trimitere („din legea specială”, „din regulament”, „din ordinul”, „din normele”)
+// Act generic numit după trimitere („din legea specială”, „din regulament”, „din ordinul”, „din normele”, „din același
+// regulament”: cel numit înainte, pe care nu-l avem)
 const GENERIC_TAIL_RE =
-  /(?:Leg(?:ea|ii|e)(?![\p{L}])|Cod(?:ul|ului)(?![\p{L}])|Constitu[țţ]i|Cart(?:a|ei)(?![\p{L}])|Conven[țţ]i|Tratat|Directiv|Decizi|Pact(?:ul|ului)(?![\p{L}])|Ordonan[țţ]|Hot[ăa]r[âa]r|Ordin(?:ul|ului)(?![\p{L}])|Norm(?:ele|elor|a|ei)(?![\p{L}])|Regulament|Reglement[ăa]r|Statut(?:ul|ului)(?![\p{L}])|Contract(?:ul|ului)(?![\p{L}])|Protocol(?:ul|ului)(?![\p{L}])|Acord(?:ul|ului)(?![\p{L}])|Metodologi|Procedur|O\.?U\.?G(?![\p{L}])|H\.?G(?![\p{L}])|O\.?G(?![\p{L}])|Decret|actul(?:ui)?\s+normativ)/iuy;
+  /(?:(?:acel(?:a|uia)|acee?a|aceleia)[șş]i\s+(?:regulament|statut|ordin|directiv|decizi|conven[țţ]i|acord|tratat|protocol|contract|norm|metodologi|document|anex)|Leg(?:ea|ii|e)(?![\p{L}])|Cod(?:ul|ului)(?![\p{L}])|Constitu[țţ]i|Cart(?:a|ei)(?![\p{L}])|Conven[țţ]i|Tratat|Directiv|Decizi|Pact(?:ul|ului)(?![\p{L}])|Ordonan[țţ]|Hot[ăa]r[âa]r|Ordin(?:ul|ului)(?![\p{L}])|Norm(?:ele|elor|a|ei)(?![\p{L}])|Regulament|Reglement[ăa]r|Statut(?:ul|ului)(?![\p{L}])|Contract(?:ul|ului)(?![\p{L}])|Protocol(?:ul|ului)(?![\p{L}])|Acord(?:ul|ului)(?![\p{L}])|Metodologi|Procedur|O\.?U\.?G(?![\p{L}])|H\.?G(?![\p{L}])|O\.?G(?![\p{L}])|Decret|actul(?:ui)?\s+normativ)/iuy;
 
 // Sufixe opționale de sub-unitate pe care `citari.ts` nu le consumă (`^b`, `-14`, `lit. a)` / `lit. kk)` după `pct. 77`, `prima teză`, `teza a II-a`, `subpct. 1`, `ale art. II`).
 const LIT_TOK = String.raw`[a-z\u0103\u00e2\u00ee\u0219\u021b]{1,2}(?:\^\d+)?\)`;
@@ -412,6 +425,36 @@ export function findActMentions(text, actIndex) {
     merged.push(cur);
   }
   return merged;
+}
+
+const RO_MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
+const NOTE_ACT_RE = new RegExp(
+  String.raw`(?<![\p{L}])(?<fel>LEG(?:EA|E)|ORDONAN[ȚŢT][AĂ](?:\s+DE\s+URGEN[ȚŢT][AĂ])?|HOT[ĂA]R[ÂAÎ]RE[AĂ]?|ORDIN(?:UL)?)\s+nr\.\s*(?<numar>${NUM})\s+din\s+\d{1,2}\s+\p{L}+\s+(?<an>${YEAR})` +
+    String.raw`,?\s+publicat[ăe]?\s+[îi]n\s+MONITORUL\s+OFICIAL\s+nr\.\s*[\d.]+(?:\s+bis)?\s+din\s+(?<zi>\d{1,2})\s+(?<luna>${RO_MONTHS.join('|')})\s+(?<anmo>${YEAR})`,
+  'giu',
+);
+const NOTE_KINDS = [
+  [/^leg/i, ['lege']],
+  [/^ordonan\S+\s+de/i, ['oug']],
+  [/^ordonan/i, ['og']],
+  [/^hot/i, ['hg', 'hotarare']],
+  [/^ordin/i, ['ordin']],
+];
+
+/**
+ * Actul numit la sfârșitul unei note de pe portal („… a fost abrogat de Alineatul (1), Articolul 34 … din ORDINUL nr.
+ * 1.066 din 3 aprilie 2025, publicat în MONITORUL OFICIAL nr. 396 din 5 mai 2025”). findActMentions știe doar actele spre
+ * care verificăm trimiteri (legi, ordonanțe, hotărâri ale Guvernului scrise întregi); nota poate numi și un ordin, „LEGE
+ * nr.” sau „HOTĂRÂREA nr.” fără „Guvernului”. Pe acelea le găsim după număr, an și ziua Monitorului Oficial.
+ */
+export function noteActOf(text, actIndex) {
+  const known = findActMentions(text, actIndex).filter((m) => m.status === 'resolved').at(-1)?.act;
+  if (known) return known;
+  const g = [...String(text ?? '').matchAll(NOTE_ACT_RE)].at(-1)?.groups;
+  if (!g) return null;
+  const kinds = NOTE_KINDS.find(([re]) => re.test(g.fel))[1];
+  const month = RO_MONTHS.indexOf(g.luna.toLowerCase()) + 1;
+  return actIndex.publishedAct(kinds, g.numar, Number(g.an), `${g.anmo}-${String(month).padStart(2, '0')}-${g.zi.padStart(2, '0')}`);
 }
 
 // ─── Limitele propoziției și clasificarea contextului juridic ────────────────────────────────────────────────────
@@ -635,7 +678,7 @@ export function extractReferences(text, actIndex, sourceAct, { numbering = 'arab
     const sent = sentenceBounds(text, r.start, r.end);
 
     // Ignorăm liniile care sunt pur și simplu un antet de articol („Articolul 14^20”)
-    if (/^(?:Articolul|ARTICOLUL|Art\.|ART\.)\s+(?:\d{1,4}(?:\^\d+)?|[IVXL]+(?:\^\d+)?|unic)\.?\s*$/u.test(sent.text)) {
+    if (/^(?:Articolul|ARTICOLUL|Art\.|ART\.)\s+(?:\d{1,4}(?:\^\d+[a-z]?)?|[IVXL]+(?:\^\d+)?|unic)\.?\s*$/u.test(sent.text)) {
       continue;
     }
 

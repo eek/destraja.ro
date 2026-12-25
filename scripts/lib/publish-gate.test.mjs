@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
-import { dropBrokenWebpackCache, failedPageSlug, lockHeld, repairData, restoreSlug, siteFingerprint, takeLock, unfinishedCode } from './publish-gate.mjs';
+import { dailyRunning, dropBrokenWebpackCache, failedPageSlug, lockHeld, repairData, restoreSlug, siteFingerprint, takeLock, unfinishedCode } from './publish-gate.mjs';
 
 const bill = (n, over = {}) => ({ id: `B${n}/2026`, slug: `b${n}-2026`, officialTitle: `Propunerea ${n}`, consultationDeadline: '16-01-2027', initiators: [], timeline: [], pdfs: [], ...over });
 const analysis = (title, over = {}) => ({
@@ -195,4 +195,26 @@ test('lacătul publicării: îl ține doar un proces viu, iar unul rămas după 
   other.kill();
   await new Promise((resolve) => other.on('close', resolve));
   assert.equal(takeLock(file), true);
+});
+
+test('dailyRunning: după lacătul copiei principale, și dintr-un worktree; un proces care doar pomenește scriptul nu contează', async (t) => {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'daily-running-')));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const main = path.join(dir, 'main');
+  const git = (...a) => execFileSync('git', ['-C', main, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { stdio: 'ignore' });
+  fs.mkdirSync(path.join(main, 'ops'), { recursive: true });
+  git('init', '-q');
+  git('commit', '-q', '--allow-empty', '-m', 'x');
+  git('worktree', 'add', '-q', path.join(dir, 'wt'));
+  // Ce prindea pgrep -f: numele scriptului în linia de comandă a altui proces.
+  const other = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)', 'scripts/straja-daily.mjs'], { stdio: 'ignore' });
+  t.after(() => other.kill('SIGKILL'));
+  assert.equal(dailyRunning(main), false);
+  fs.writeFileSync(path.join(main, 'ops', 'daily.lock'), String(process.pid));
+  assert.equal(dailyRunning(main), true);
+  assert.equal(dailyRunning(path.join(dir, 'wt')), true);
+  other.kill('SIGKILL');
+  await new Promise((r) => other.on('exit', r));
+  fs.writeFileSync(path.join(main, 'ops', 'daily.lock'), String(other.pid));
+  assert.equal(dailyRunning(main), false, 'un lacăt rămas de la un proces oprit');
 });

@@ -2,8 +2,10 @@
 // Textul în vigoare al articolelor pe care le modifică fiecare proiect (scripts/lib/baseline.mjs): toate proiectele de la
 // Senat (data/senat-bills.json, forma inițiatorului) și de la Cameră (fișele cu text, forma cea mai nouă), pe forma pe care
 // o analizează straja-council. Determinist, fără modele. Sursele, în ordine (lib/lege-surse.mjs): biblioteca noastră de
-// acte, din copia locală; Consiliul Legislativ; legislatie.just.ro, dacă răspunde. Dacă nu răspunde nicio sursă, proiectul
-// rămâne cum era și se reia la rularea următoare.
+// acte, din copia locală; Consiliul Legislativ; legislatie.just.ro, cât nu e oprit (data/portal-just.json). Dacă nu răspunde
+// nicio sursă, proiectul rămâne cum era și se reia la rularea următoare.
+//
+// La sfârșit scrie data/acte-abrogate.json (lib/acte-abrogate.mjs): actele abrogate dintre cele pe care le schimbă proiectele.
 //
 // O rulare reface baza proiectelor noi, a celor cu textul sau forma schimbată, a celor făcute cu altă metodă, a celor cu un
 // articol schimbat între timp de o lege publicată și, o dată pe săptămână, a celor cu un act negăsit. Un act fără nicio
@@ -20,6 +22,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { requestStats } from './lib/legislatie.mjs';
 import { AT_CHAMBER, readCdepIndex } from './lib/cdep-index.mjs';
+import { writeRepealedActs } from './lib/acte-abrogate.mjs';
 import { syncActeArchive } from './trimiteri/sync-acte.mjs';
 import {
   BASELINE_METHOD,
@@ -218,6 +221,13 @@ async function main() {
     );
   }
   store.saveIndex();
+  // Rândul „… a fost abrogată de la …” de pe pagina proiectului; fără el, pagina merge mai departe cu fișierul de ieri.
+  let repealed = null;
+  try {
+    repealed = writeRepealedActs();
+  } catch (err) {
+    console.error(`actele abrogate n-au putut fi citite (${err.message}); data/acte-abrogate.json rămâne cum era`);
+  }
   const summary = {
     bills: items.length,
     noText,
@@ -226,6 +236,7 @@ async function main() {
     unchanged: same,
     // De câte ori a venit un act din fiecare sursă.
     acts: store.stats,
+    ...(repealed && { repealedActs: Object.keys(repealed.acts).length }),
     councilRequests: store.requests(),
     portalRequests: requestStats.count,
     errors: failed.length,

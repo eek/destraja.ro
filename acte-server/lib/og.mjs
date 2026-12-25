@@ -119,6 +119,9 @@ function statusFact(g, act) {
     const st = STATUS[v.inner];
     return `Urmează ${shortCite(v.follows)}${st ? `, ${agree(v.follows, st.label, st.labelF || st.label).toLowerCase()}` : ''}`;
   }
+  // O zi scrisă întreagă rămâne adevărată și înainte, și după ea; imaginea se păstrează la rețele mult timp.
+  const day = !v || v.value === 'in_vigoare' ? g.repealWithoutStatus(act)?.ahead : null;
+  if (day) return `${agree(act, 'Abrogat', 'Abrogată')} de la ${dateRo(day)}`;
   if (!v?.value || !STATUS[v.value]) return null;
   const st = STATUS[v.value];
   if (v.value === 'incorporat') return `${agree(act, 'Încorporat', 'Încorporată')} în ${v.into ? shortCite(v.into) : 'actele modificate'}`;

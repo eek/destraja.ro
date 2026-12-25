@@ -1,0 +1,99 @@
+{
+  "slug": "b788-2026",
+  "billId": "B788/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-25T08:31:02.709Z",
+  "basis": {
+    "text": "SF-1438CA10",
+    "baseline": "7e29fcea1c9ad3e8",
+    "analysis": 2.7,
+    "prompt": 2
+  },
+  "riskScore": 2.7,
+  "input": {
+    "textChars": 1505,
+    "memoChars": 4337,
+    "baseline": {
+      "file": "data/baseline/b788-2026.json",
+      "key": "7e29fcea1c9ad3e8",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O măsură bună pentru șoferi, dar formulată prea absolut, cu efecte colaterale ușor de corectat",
+  "good": [
+    {
+      "text": "Șoferii nu mai pot fi lipsiți de mașină prin blocarea roților pe drumurile publice sau în parcările deschise publicului și scapă de taxele locale de deblocare impuse de primării ori firme.",
+      "article": "art. I pct. 1 (art. 64² alin. (1))",
+      "quote": "Se interzice blocarea roților vehiculelor oprite sau staționate pe drumurile publice ori în parcările deschise publicului.",
+      "weight": 3
+    },
+    {
+      "text": "Interdicția are sancțiuni clare și descurajante: amendă din clasa a IV-a pentru persoane fizice și din clasa a V-a pentru firme și instituții, fără să suspende permisul și fără să rămână doar o declarație fără efect.",
+      "article": "art. I pct. 2–3 (art. 102 alin. (1) pct. 42, art. 105 pct. 32)",
+      "quote": "La articolul 102 alineatul (1), după punctul 41 se introduce un nou punct, pct. 42, cu următorul cuprins:",
+      "lawQuote": "Constituie contravenții și se sancționează cu amenda prevăzută în clasa a V-a de sancțiuni următoarele fapte săvârșite de către persoane juridice:",
+      "weight": 2
+    },
+    {
+      "text": "Poliția își păstrează dreptul de a imobiliza vehiculele în cazurile grave prevăzute de art. 117, iar regulile privind ridicarea mașinilor parcate ilegal nu sunt afectate.",
+      "article": "art. I pct. 1 (art. 64² alin. (2))",
+      "quote": "Interdicția prevăzută la alin. (1) nu se aplică imobilizării dispuse potrivit art. 117.",
+      "weight": 2
+    },
+    {
+      "text": "Termenul de 90 de zile până la intrarea în vigoare oferă primăriilor și operatorilor de parcări răgaz să își adapteze regulamentele și contractele.",
+      "article": "art. II",
+      "quote": "Prezenta lege intră în vigoare la 90 de zile de la data publicării în Monitorul Oficial al României, Partea I.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Proprietarii de motociclete, rulote sau mașini care își pun singuri antifurt pe roată riscă amendă din clasa a IV-a, deoarece interdicția absolută nu exclude blocarea făcută de proprietar sau în scop tehnic.",
+      "article": "art. I pct. 1–2 (art. 64² alin. (1), art. 102 alin. (1) pct. 42)",
+      "quote": "Se interzice blocarea roților vehiculelor oprite sau staționate pe drumurile publice ori în parcările deschise publicului.",
+      "lawQuote": "Constituie contravenții și se sancționează cu amenda prevăzută în clasa a IV-a de sancțiuni următoarele fapte săvârșite de persoane fizice:",
+      "weight": 2
+    },
+    {
+      "text": "Angajații firmelor sau ai serviciilor de parcări care montează dispozitivele la ordinul angajatorului pot fi amendați personal cu amendă din clasa a IV-a, proiectul nedelimitând răspunderea executantului de cea a firmei.",
+      "article": "art. I pct. 2–3 (art. 102 alin. (1) pct. 42, art. 105 pct. 32)",
+      "quote": "La articolul 102 alineatul (1), după punctul 41 se introduce un nou punct, pct. 42, cu următorul cuprins:",
+      "lawQuote": "Constituie contravenții și se sancționează cu amenda prevăzută în clasa a IV-a de sancțiuni următoarele fapte săvârșite de persoane fizice:",
+      "weight": 2
+    },
+    {
+      "text": "Administratorii parcărilor private cu acces public (magazine, mall-uri, parcări fără bariere) pierd blocarea fără a avea dreptul să dea amenzi sau să ridice mașini, iar sintagma «parcările deschise publicului» nu e definită.",
+      "article": "art. I pct. 1 (art. 64² alin. (1))",
+      "quote": "Se interzice blocarea roților vehiculelor oprite sau staționate pe drumurile publice ori în parcările deschise publicului.",
+      "weight": 2
+    },
+    {
+      "text": "Excepția acoperă doar imobilizarea dispusă de poliție pe art. 117, fără să menționeze măsuri legale dispuse în temeiul altor legi, precum executarea silită sau sechestrul penal, lăsând loc de interpretări.",
+      "article": "art. I pct. 1 (art. 64² alin. (2))",
+      "quote": "Interdicția prevăzută la alin. (1) nu se aplică imobilizării dispuse potrivit art. 117.",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Reformulează art. 64² ca să interzică doar blocarea făcută de terți fără acordul proprietarului, să definească parcările vizate, să excepteze măsurile din alte legi și să clarifice că răspunde firma care dispune măsura, nu angajatul.",
+    "removes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.5
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

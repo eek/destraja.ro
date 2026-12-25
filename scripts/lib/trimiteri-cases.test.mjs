@@ -1,5 +1,5 @@
 // Cazurile de pe /trimiteri (src/lib/trimiteri-cases.ts, trimiteri-list.ts): numele de zi cu zi, domeniul, trimiterea
-// subliniată în citat și căutarea. Testele „date reale” spun ce mai e de scris de mână după cazurile noi din ziua aceea.
+// subliniată în citat și căutarea. Testele „date reale” trec datele publicate prin verificările din case-checks.mjs.
 import { register } from 'node:module';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,9 +7,10 @@ import fs from 'node:fs';
 
 register('./ts-resolve.mjs', import.meta.url);
 const { billSpan, billText, caseIdAt, findReference, lawName, lawNumberSpan, missingLaws, overlapText, topicOf, TOPICS } = await import('../../src/lib/trimiteri-cases.ts');
-const { indexWords, KINDS, matches, queryWords, topicParam } = await import('../../src/lib/trimiteri-list.ts');
+const { indexWords, matches, queryWords, topicParam } = await import('../../src/lib/trimiteri-list.ts');
 const { EXAMPLES, FIRST, HERO_CASE, SAME_SPOT } = await import('../../src/lib/trimiteri-topics.ts');
 const { getCases, getLawTitles, getTrimiteriData } = await import('../../src/lib/trimiteri.ts');
+const { caseFaults, repealDays } = await import('../trimiteri/case-checks.mjs');
 
 const marked = (text, span) => span && text.slice(...span);
 
@@ -73,26 +74,30 @@ test('adresele domeniilor sunt diferite și fără diacritice', () => {
 const data = await getTrimiteriData();
 const { rows, proofs } = await getCases();
 
-test('date reale: fiecare lege are nume și domeniu scrise de mână', async () => {
-  const missing = missingLaws(data, await getLawTitles());
-  assert.deepEqual(
-    missing.map((m) => `${m.slug} (${m.cite}): acum apare „${m.name}”, la „${m.topic}”`),
-    [],
-    'legi fără nume; adaugă-le în LAWS, în src/lib/trimiteri-topics.ts',
-  );
-});
+// Aceleași verificări opresc un caz nou înainte de publicare (scripts/trimiteri/build-site-data.mjs), deci aici nu pot
+// pica decât dacă s-au schimbat regulile sau datele au fost scrise altfel decât prin ea.
+const cards = await getLawTitles();
+const dates = JSON.parse(fs.readFileSync(new URL('../trimiteri/audits/date-legi.json', import.meta.url), 'utf8')).items;
 
-test('date reale: fiecare caz are rând, dovadă și trimiterea subliniată în citat', () => {
+test('date reale: niciun caz publicat nu se contrazice și fiecare își arată trimiterea', () => {
   const v = data.verified_rows;
   assert.equal(rows.length, v.broken.length + v.cycles.length + v.bills.length + v.conflicts.length);
   assert.equal(new Set(rows.map((r) => r.id)).size, rows.length);
-  for (const r of rows) {
-    assert.ok(KINDS.includes(r.kind) && TOPICS.includes(r.topic) && r.name && r.place && r.text, r.id);
-    assert.ok(!/\^\d|undefined|null|\d{4}-\d{2}-\d{2}/.test(`${r.name} ${r.place} ${r.text}`), `${r.id}: ${r.text}`);
-    const p = proofs[r.id];
-    assert.ok(p.links.length && p.links.every((l) => l.href), r.id);
-    if (r.kind !== 'loc') assert.ok(p.quotes.some((q) => q.mark && q.text.slice(...q.mark).trim()), `${r.id}: trimiterea nu se vede în niciun citat`);
-  }
+  assert.deepEqual(Object.fromEntries(caseFaults(v, { cards, dates, rows, proofs })), {});
+  const days = [...v.broken, ...v.bills].filter((r) => r.bo).flatMap((r) => [...repealDays(r.vn), ...repealDays(cards[r.kt]?.s)]);
+  assert.ok(days.length > 100, `doar ${days.length} zile găsite în texte`);
+});
+
+// O lege nouă fără nume scris de mână nu strică pagina: raportul zilei o numește (heldTodos din run-facts.mjs).
+test('date reale: o lege fără nume scris de mână apare cu titlul ei oficial, nu cu numărul', () => {
+  const bare = missingLaws(data, cards).filter((m) => /^(Legea|OUG|OG|HG) nr\./.test(m.name));
+  assert.deepEqual(bare.map((m) => m.slug), [], 'adaugă-le în LAWS, în src/lib/trimiteri-topics.ts');
+  // Cele trei legi din cazurile de pe 24 decembrie 2026.
+  assert.deepEqual(
+    ['og-18-2009', 'lege-31-1990', 'cod-de-procedura-fiscala-2015'].map((slug) => topicOf(slug)),
+    ['Sănătate', 'Bănci și firme', 'Taxe'],
+  );
+  assert.equal(lawName('og-18-2009', 'Ordonanța Guvernului nr. 18/2009'), 'Rezidențiatul');
 });
 
 test('date reale: cazurile alese pentru pagină mai există', () => {
@@ -112,42 +117,9 @@ test('un proiect rămas în urmă: când a fost depus și de când s-a schimbat 
   assert.match(overtakenText({ ...r, pa: 1 }), /a apărut pe 15 octombrie 2026, așa că/);
 });
 
-// Zilele din texte sunt cele din date: o notă scrisă de mână sau de model nu poate spune altă zi decât rândul ei.
-const MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
-const repealDays = (text) =>
-  [...String(text ?? '').matchAll(new RegExp(`(?:abrogat|nu mai este în vigoare)[^.;]*?(?:\\d+/\\d{4}[^.;]*?)?(\\d{4}-\\d{2}-\\d{2}|(\\d{1,2}) (${MONTHS.join('|')}) (\\d{4}))`, 'gu'))].map(
-    ([, iso, d, m, y]) => (d ? `${y}-${String(MONTHS.indexOf(m) + 1).padStart(2, '0')}-${d.padStart(2, '0')}` : iso),
-  );
-
-test('date reale: ziua abrogării din note și din fișe e cea din date', () => {
-  const v = data.verified_rows;
-  const cards = JSON.parse(fs.readFileSync(new URL('../../data/trimiteri-refs.json', import.meta.url), 'utf8'));
-  let seen = 0;
-  for (const r of [...v.broken, ...v.bills]) {
-    if (!r.bo) continue;
-    for (const day of [...repealDays(r.vn), ...repealDays(cards[r.kt]?.s)]) {
-      assert.equal(day, r.bo, `${r.id}: „${r.vn}” / „${cards[r.kt]?.s}”`);
-      seen++;
-    }
-  }
-  assert.ok(seen > 100, `doar ${seen} zile găsite în texte`);
-});
-
-test('date reale: „scrisă după abrogare” și „rămas în urmă” se potrivesc cu zilele', () => {
-  const register = JSON.parse(fs.readFileSync(new URL('../trimiteri/audits/date-legi.json', import.meta.url), 'utf8')).items;
-  const v = data.verified_rows;
-  for (const r of [...v.broken, ...v.bills]) {
-    const known = register[r.ts];
-    if (known && (r.ch === 'repealed_act' || r.ch === 'bill_amends_repealed_act')) assert.equal(r.bo, known.on, r.id);
-    if (r.ab) assert.ok(r.bo && r.io > r.bo, `${r.id}: scrisă pe ${r.io}, abrogată pe ${r.bo}`);
-    assert.ok(!r.bo || r.bb, `${r.id}: o zi fără legea care a schimbat textul`);
-  }
-  for (const r of v.bills) {
-    if (r.dp) assert.ok(r.rg && r.dp > r.rg, `${r.id}: depus pe ${r.rg}, legea schimbată pe ${r.dp}`);
-    else if (r.bo && r.rg) assert.ok(r.bo <= r.rg, `${r.id}: era corect la depunere (${r.rg} < ${r.bo})`);
-  }
-  // Art. 118^1 din Codul muncii e din iulie 2023, iar legea spre care trimite s-a aplicat până la 1 ianuarie 2024.
-  const f1 = v.broken.find((r) => r.ss === 'cod-muncii-2003' && r.su === 'art-118^1');
+test('date reale: art. 118^1 din Codul muncii nu e „scris după abrogare”', () => {
+  // E din iulie 2023, iar legea spre care trimite s-a aplicat până la 1 ianuarie 2024.
+  const f1 = data.verified_rows.broken.find((r) => r.ss === 'cod-muncii-2003' && r.su === 'art-118^1');
   assert.deepEqual([f1.bo, f1.ab], ['2024-01-01', undefined]);
 });
 

@@ -23,6 +23,11 @@ test('trimiterile, cu alineate, litere, liste și intervale', () => {
   assert.deepEqual(refs('art. I pct. 2 (art. 52 alin. (1))').map((r) => r[1]), ['art-i/pct-2', 'art-52/alin-1']);
   assert.deepEqual(refs('Articolul unic pct. 3')[0][1], 'art-unic/pct-3');
   assert.deepEqual(refs('art. 1 alin. 5 Constituție')[0][1], 'art-1/alin-5');
+  // Legea nr. 312/2015 are articolele 295^28, 295^28a și 295^28b; „5^1a)” e o literă lipită de indice.
+  assert.deepEqual(refs('art. 295^28a alin. (2), 295^28b și 296'), [['art. 295^28a alin. (2)', 'art-295^28a/alin-2'], ['295^28b', 'art-295^28b'], ['296', 'art-296']]);
+  assert.deepEqual(refs('art. 295²⁸a'), [['art. 295²⁸a', 'art-295^28a']]);
+  assert.deepEqual(refs('autorizarea (art. 295^28a) și retragerea (art. 5^1, 295^28b)'), [['art. 295^28a', 'art-295^28a'], ['art. 5^1', 'art-5^1'], ['295^28b', 'art-295^28b']]);
+  assert.deepEqual(refs('art. 5^1a) și art. 5^1alin').map((r) => r[1]), ['art-5^1', 'art-5^1']);
 });
 
 test('ce nu e o trimitere', () => {

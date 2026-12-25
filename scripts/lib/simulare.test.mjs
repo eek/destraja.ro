@@ -130,6 +130,15 @@ test('alineat înlocuit și alineat introdus după ancoră, în același articol
   assert.equal(s.merged, '(1) Cererea se depune în scris.\n(2) Termenul este de 30 de zile.\n(2^1) Termenul se poate prelungi o singură dată.\n(3) Răspunsul se comunică.');
 });
 
+test('textul unui act abrogat se arată doar când pagina spune că e abrogat', () => {
+  const ins = '1. La articolul 5, alineatul (2) se modifică și va avea următorul cuprins:';
+  const run = (extra) => simulateBill(bill([`${ins}\n„(2) Doi, nou.”`]), [{ ...ACT, articles: [article('5', '(1) Unu.\n(2) Doi.', [ins])], ...extra }])[0].sims[0];
+  const later = [{ slug: 'lege-169-2026', repeals: true }];
+  // Știm din textul legii noi că e abrogat, dar biblioteca nu are încă starea: nu-l dăm drept text în vigoare.
+  assert.deepEqual([run({ later }).outcome, run({ later }).current], ['proposal_only', null]);
+  assert.deepEqual([run({ later, repealShown: true }).outcome, run({ later, repealShown: true }).merged], ['merged', '(1) Unu.\n(2) Doi, nou.']);
+});
+
 test('un text care nu mai e cel de acum nu se îmbină și nu se arată', () => {
   const text = bill(['1. La articolul 5, alineatul (2) se modifică și va avea următorul cuprins:\n„(2) Doi, nou.”']);
   const run = (extra) => {
@@ -273,4 +282,22 @@ test('pe toate proiectele: pagina ține articolele până la INLINE_CHARS, iar r
   }
   // Cele mai multe proiecte încap întregi; doar cele cu mult text au fișier.
   assert.ok(files > 0 && files < slugs.length / 4, `${files} fișiere`);
+});
+
+test('pe toate proiectele: rândul despre abrogare vine doar din starea actului, o dată pentru fiecare act', async () => {
+  const { acts } = JSON.parse(fs.readFileSync('data/acte-abrogate.json', 'utf8'));
+  const known = new Set(Object.values(acts).map((a) => a.slug));
+  let lines = 0;
+  for (const f of fs.readdirSync('data/baseline').filter((x) => /^(?:plx|b\d).*\.json$/.test(x))) {
+    const slug = f.slice(0, -5);
+    const view = await getSimulare(slug);
+    if (!view) continue;
+    const shown = [...view.acts.map((a) => a.repeal).filter(Boolean), ...view.repealed].map((r) => r.slug);
+    assert.equal(new Set(shown).size, shown.length, `${slug}: un act spus de două ori`);
+    for (const s of shown) assert.ok(known.has(s), `${slug}: ${s}`);
+    const wanted = new Set(JSON.parse(fs.readFileSync(`data/baseline/${f}`, 'utf8')).acts.map((a) => acts[`${a.tipAct} ${a.numar}/${a.an}`]?.slug).filter(Boolean));
+    for (const s of shown) assert.ok(wanted.has(s), `${slug}: ${s} nu e în baza proiectului`);
+    lines += shown.length;
+  }
+  assert.ok(lines >= known.size / 2, `${lines} rânduri`);
 });

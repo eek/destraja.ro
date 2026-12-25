@@ -17,21 +17,26 @@ const KINDS = [
   [/^(?:ordin(?:ul|ului)?)\b/, 'ordin'],
 ];
 
+const JOINT = /^(\d{1,6}[a-z]?)(?: \d{1,6}[a-z]?)+ ((?:19|20)\d{2})$/;
+
 /** { kind, number, year } dintr-o citare, sau { portalId }, sau null. */
 export function parseCitation(q) {
   if (!q) return null;
   const s = String(q).trim();
   const url = /legislatie\.just\.ro\/Public\/DetaliiDocument(?:Afis)?\/(\d+)/i.exec(s);
   if (url) return { portalId: Number(url[1]) };
-  // „1.234” → „1234”, „L198/2023” → „l 198/2023” înainte de normalizare.
-  const pre = s.replace(/(\d)\.(\d{3})\b/g, '$1$2').replace(/^([lL])(\d)/, '$1 $2');
+  // „1.234” → „1234”, „2.868/C/2018” → „2868C/2018”, „L198/2023” → „l 198/2023” înainte de normalizare.
+  const pre = s.replace(/(\d)\.(\d{3})\b/g, '$1$2').replace(/(\d)\/([A-Za-z])(?=\/|\s|$)/g, '$1$2').replace(/^([lL])(\d)/, '$1 $2');
   const t = norm(pre);
   for (const [re, kind] of KINDS) {
     const m = re.exec(t);
     if (!m) continue;
     const rest = t.slice(m[0].length).trim();
     const n = /^(\d{1,6}[a-z]?)(?: din(?: \d{1,2} [a-z]+)?)? (\d{4})$/.exec(rest) || /^(\d{1,6}[a-z]?) (\d{4})\b/.exec(rest);
-    if (n) return { kind, number: n[1], year: Number(n[2]) };
+    // Un ordin comun, cu toate numerele: „Ordinul nr. 21.813/6.421/2.246/2022”. Legile au unul singur: „Legea 82 1991 2008”.
+    const joint = kind === 'ordin' ? JOINT.exec(rest) : null;
+    if (n && !joint) return { kind, number: n[1], year: Number(n[2]) };
+    if (joint) return { kind, number: joint[1], year: Number(joint[2]) };
     const only = /^(\d{1,6}[a-z]?)$/.exec(rest);
     if (only && kind !== 'lege') return { kind, number: only[1], year: null };
     return null;

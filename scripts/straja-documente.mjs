@@ -17,8 +17,9 @@
 //     comună (scripts/lib/cdep.mjs: un minut între cereri, 60 pe oră, oprire la captcha). Documentele Camerei care au
 //     aceeași formă pe senat.ro se verifică întâi acolo.
 //     La o schimbare: originalul rămâne la adresa lui (R2, NAS și data/pdf-versions), versiunea nouă se salvează ca
-//     <nume>@<zi>.<ext>, iar data/pdfs primește conținutul nou și textul se citește din nou; dacă textul diferă, analiza
-//     devine învechită prin amprenta textului (lib/fresh.mjs) și se reface. Schimbarea intră în data/documente/schimbari.json.
+//     <nume>@<zi>.<ext>, iar data/pdfs primește conținutul nou și textul se citește din nou. Dacă diferă doar ștampila
+//     (lib/doc-schimbat.mjs), rămâne textul de dinainte; dacă diferă conținutul, rularea zilnică reface pe loc ce s-a făcut
+//     din el (redoFromSources în straja-daily.mjs). Schimbarea intră în data/documente/schimbari.json.
 //
 //   --fara-r2, --fara-nas    sare peste pasul acela
 //   --esantion=N             câte fișiere se verifică pe NAS (implicit 20)
@@ -49,6 +50,7 @@ import {
   urlsToTry,
   verdict,
 } from './lib/documente.mjs';
+import { readByAnalysis, realChanges, stampNumbers } from './lib/doc-schimbat.mjs';
 import { guardArgs } from './lib/args.mjs';
 
 guardArgs(import.meta.url, ['--arhiva', '--verifica', '--fara-r2', '--fara-nas', '--esantion=', '--minute=', '--cdep-max=']);
@@ -366,11 +368,24 @@ async function reextract(row) {
   }
   const slug = path.dirname(row.path);
   const name = textName(path.basename(row.path));
-  const txt = path.join(TEXT_DIR, slug, `${name}.txt`);
-  const before = fs.existsSync(txt) ? fs.readFileSync(txt, 'utf8') : null;
+  const dir = path.join(TEXT_DIR, slug);
+  const [txt, md, metaFile] = [path.join(dir, `${name}.txt`), path.join(dir, `${name}.md`), path.join(dir, '_meta.json')];
+  const read = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null);
+  const [before, mdBefore, metaBefore] = [read(txt), read(md), readJsonWhole(metaFile, {})[name]];
   await writeBillTexts(path.join(PDF_DIR, slug), path.join(TEXT_DIR, slug), { pdfParse, cacheDir: path.join(ROOT, '.cache', 'ocr'), reread: [name] });
-  const after = fs.existsSync(txt) ? fs.readFileSync(txt, 'utf8') : null;
-  return before === null || after === null ? null : before !== after;
+  const after = read(txt);
+  if (before === null || after === null) return { text: null };
+  if (before === after) return { text: false };
+  const real = realChanges(before, after, { strict: readByAnalysis(row.path), numbers: stampNumbers(row.path) });
+  if (real.length) return { text: true };
+  // Doar altă ștampilă sau altă citire a acelorași cuvinte: textul de dinainte rămâne. Cel nou nu aduce nimic, ar cere
+  // degeaba o altă citire a avizului, iar uneori e mai prost: pe 25 decembrie 2026, avizul CES la B598/2026 a trecut de la
+  // 1.617 la 21.981 de caractere, aproape toate „..../” din ștampila nouă.
+  writeFileAtomic(txt, before);
+  if (mdBefore !== null) writeFileAtomic(md, mdBefore);
+  else fs.rmSync(md, { force: true });
+  if (metaBefore !== undefined) writeFileAtomic(metaFile, `${JSON.stringify({ ...readJsonWhole(metaFile, {}), [name]: metaBefore }, null, 2)}\n`);
+  return { text: false, stamp: true };
 }
 
 async function verify() {
@@ -463,7 +478,9 @@ async function verify() {
     if (fs.existsSync(work)) {
       writeFileAtomic(work, buf);
       try {
-        change.text_changed = await reextract(row);
+        const read = await reextract(row);
+        change.text_changed = read?.text ?? null;
+        if (read?.stamp) change.stamp = true;
       } catch (err) {
         console.warn(`⚠️ ${row.path}: textul nou nu s-a putut citi (${err.message})`);
       }
@@ -471,8 +488,8 @@ async function verify() {
     changes.push(change);
     writeFileAtomic(CHANGES, JSON.stringify(changes, null, 2) + '\n');
     saveManifest(map);
-    s.changed.push({ path: row.path, version: version.path, text: change.text_changed });
-    console.log(`🔔 ${row.path} s-a schimbat la sursă (${v.from.url}) → ${version.path}${change.text_changed ? ', cu alt text' : change.text_changed === false ? ', același text' : ''}`);
+    s.changed.push({ path: row.path, version: version.path, text: change.text_changed, ...(change.stamp && { stamp: true }) });
+    console.log(`🔔 ${row.path} s-a schimbat la sursă (${v.from.url}) → ${version.path}${change.stamp ? ', doar cu altă ștampilă' : change.text_changed ? ', cu alt text' : change.text_changed === false ? ', același text' : ''}`);
   }
   saveManifest(map);
   console.log(`🔎 verificate ${s.checked} din ${s.due} de verificat (${s.inDebate} în dezbatere): ${s.same} la fel, ${s.changed.length} schimbate, ${s.unknown} nedecise, ${s.missing} lipsă la sursă; ${s.cdepRequests} cereri la cdep.ro`);

@@ -1,0 +1,128 @@
+{
+  "slug": "plx-217-2024",
+  "billId": "PL-x 217/2024",
+  "updatedAt": "2026-12-25T09:48:25.538Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L139FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Mai mulți bani publici pentru salariile din culte și un Secretariat pentru Culte mai puternic",
+      "summaryTlDr": "Angajații neclericali ai cultelor primesc sprijin la nivelul salariului minim brut, dar numărul posturilor sprijinite pentru preoți și alți clerici de execuție scade cu 504, în timp ce posturile de conducere și administrație cresc cu 354. Nota de plată estimată este de circa 291 de milioane de lei pe an, iar tabelul oficial de impact pe cinci ani este gol.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/200/10/7/se244.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Mai mulți bani și posturi plătite de stat pentru culte, iar Secretariatul pentru Culte devine instituție de sine stătătoare",
+      "summaryTlDr": "Lege tehnico-bugetară, fără sancțiuni sau obligații pentru cetățeni ori firme: redistribuie posturi în culte, ridică sprijinul pentru personalul neclerical la salariul minim și dă autonomie Secretariatului de Stat pentru Culte. Problemele țin de cost (circa 291 mil. lei/an), de fundamentarea financiară necompletată și de urgența invocată pentru solicitări vechi din 2019.",
+      "scores": {
+        "agy": 6,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat proiectul fără schimbări de fond: ordonanța privind sprijinul pentru culte e aprobată",
+      "summary": "Senatul a completat doar numărul, data și publicarea ordonanței aprobate. Regulile privind banii și posturile sprijinite la culte au rămas aceleași, deci riscurile pentru cetățeni și bugete sunt neschimbate.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Clerul de execuție pierde 504 posturi sprijinite, fără măsură tranzitorie în text",
+            "major": true,
+            "article": "art. I pct. 4"
+          },
+          {
+            "text": "Primăriile și județele plătesc în 2024 contribuția pentru neclerici, fără sursă de compensare",
+            "major": true,
+            "article": "art. I pct. 7"
+          },
+          {
+            "text": "Din 2025, costul de circa 263,2 milioane lei anual trece la bugetul de stat",
+            "major": true,
+            "article": "art. I pct. 8"
+          },
+          {
+            "text": "Cresc posturile administrative și de conducere ale cultelor sprijinite de stat",
+            "major": true,
+            "article": "art. I pct. 1 și 2"
+          },
+          {
+            "text": "834.200 euro lunar pentru așezăminte din străinătate, fără publicarea beneficiarilor sau cheltuielilor",
+            "major": true,
+            "article": "art. I pct. 5"
+          },
+          {
+            "text": "Cifrele despre arhiereii-vicari nu se potrivesc complet cu motivarea din preambul",
+            "major": false,
+            "article": "art. I pct. 1"
+          }
+        ],
+        "good": [
+          {
+            "text": "Angajații neclericali primesc sprijin la nivelul salariului minim brut, pentru 21.452 de posturi",
+            "major": true,
+            "article": "art. I pct. 7 și 8"
+          },
+          {
+            "text": "Din 2025, bugetele locale scapă de plata sprijinului de bază pentru neclerici",
+            "major": true,
+            "article": "art. I pct. 8"
+          },
+          {
+            "text": "Autoritățile locale pot suplimenta posturile din venituri proprii",
+            "major": false,
+            "article": "art. I pct. 8"
+          },
+          {
+            "text": "Plata din 2024 se face la cerere, în limita bugetului local",
+            "major": false,
+            "article": "art. I pct. 7"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "00dc3d0ce9f2acf3",
+        "b": "29b85cb647d0e3e3",
+        "findings": "86e0a8af54faa1f9",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-25T09:48:25.538Z"
+    }
+  ]
+}

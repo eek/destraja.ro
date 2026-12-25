@@ -1,0 +1,172 @@
+{
+  "slug": "plx-165-2024",
+  "billId": "PL-x 165/2024",
+  "updatedAt": "2026-12-25T09:42:56.851Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2023/23L758FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Magazinele mari, obligate să aibă câte un centru de prim ajutor la fiecare 2.000 m²",
+      "summaryTlDr": "Comercianții mari ar trebui să plătească spații, defibrilatoare și personal medical la fiecare 2.000 m², fără perioadă de tranziție, iar costul poate ajunge în prețuri și chirii. Scopul e bun și poate salva vieți, dar regula e rigidă și neclară, iar amenda de 2.000-4.000 lei poate fi mai ieftină decât respectarea ei.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/100/60/5/se169.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Magazinele mari ar trebui să aibă puncte de prim ajutor cu personal și defibrilator, câte unul la fiecare 2.000 m²",
+      "summaryTlDr": "Scopul e bun: prim ajutor și defibrilator rapid acolo unde sunt aglomerări mari de oameni. Textul e însă scris prost. Se suprapune numeric peste alineatele adăugate deja în art. 6 prin Legea 310/2024, impune un centru cu personal la fiecare 2.000 m², ceea ce e disproporționat, și cere „asistență medicală de urgență” unor persoane fără pregătire medicală.",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Personalul centrelor de prim ajutor din magazine nu mai are nevoie de studii sanitare, ci de studii medii",
+      "summary": "Magazinele mari pot angaja în centrele de prim ajutor oameni cu studii medii și pregătire în prim ajutor, nu doar cadre sanitare. Costă mai puțin, dar ajutorul poate fi mai slab calificat. Obligația unui centru la 2.000 m² și amenda rămân.",
+      "changes": [
+        {
+          "title": "Studii medii în loc de studii sanitare",
+          "text": "Art. 6 alin. (7): firmele nu mai trebuie să angajeze personal cu studii sanitare postliceale sau superioare. Ajung studiile medii și pregătirea în prim ajutor, deci angajarea e mai ușoară și mai ieftină.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 6 alin. (7)",
+          "before": "Personalul încadrat în centru de prim ajutor trebuie să fi absolvit studii sanitare postliceale sau superioare și să aibă experiența necesară pentru a putea interveni în caz de urgență.",
+          "after": "Personalul încadrat în centrul de prim ajutor trebuie să fie absolvent de cel puțin studii medii și să aibă pregătire în acordarea primului ajutor.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Asistență „medicală” de urgență, fără personal medical obligatoriu",
+          "text": "Art. 6 alin. (4) cere acum asistență „medicală”, nu „sanitară”, de urgență, deși personalul nu mai trebuie să aibă studii sanitare. Clienții pot aștepta un ajutor pe care angajații nu sunt calificați să îl dea.",
+          "effect": "mai_rau",
+          "major": false,
+          "article": "art. 6 alin. (4)",
+          "before": "au obligația de a institui în spațiu lor centre de prim ajutor pentru acordarea asistenței sanitare de urgență.",
+          "after": "au obligația de a institui în spațiul lor centre de prim ajutor pentru acordarea asistenței medicale de urgență.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Se precizează cine acordă ajutorul",
+          "text": "Art. 6 alin. (6) spune acum că personalul încadrat în centru acordă asistență până la sosirea ambulanței. Inițial, textul nu spunea cine face acest lucru.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 6 alin. (6)",
+          "before": "astfel încât să poată acorda asistență medicală până la sosirea ambulanței",
+          "after": "astfel încât personalul încadrat în respectivul centru să poată acorda asistență medicală până la sosirea ambulanței",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Câte un centru cu personal la fiecare 2.000 m², fără plafon sau variante",
+            "major": true,
+            "article": "art. 6 alin. (5)"
+          },
+          {
+            "text": "Neclar cine plătește într-un mall: administratorul, magazinul mare sau amândoi",
+            "major": true,
+            "article": "art. 6 alin. (4) și (5)"
+          },
+          {
+            "text": "Amenda vizează doar alin. (4); lipsa defibrilatorului sau a personalului pregătit poate rămâne nesancționată",
+            "major": true,
+            "article": "art. 73 pct. 20¹"
+          },
+          {
+            "text": "Pentru lanțurile mari, amenda poate costa mai puțin decât conformarea",
+            "major": true,
+            "article": "art. 73 pct. 20¹"
+          },
+          {
+            "text": "Asistență medicală cerută de la personal fără studii medicale, cu răspundere neclară",
+            "major": true,
+            "article": "art. 6 alin. (4), (6) și (7)"
+          },
+          {
+            "text": "Nu se precizează dacă suprafața este cea de vânzare sau cea construită",
+            "major": true,
+            "article": "art. 6 alin. (5)"
+          },
+          {
+            "text": "Pregătirea în prim ajutor nu are standard și nici reciclare periodică",
+            "major": false,
+            "article": "art. 6 alin. (7)"
+          },
+          {
+            "text": "Numerotarea se suprapune cu alineatele introduse deja prin Legea 310/2024",
+            "major": false,
+            "article": "art. unic pct. 1"
+          },
+          {
+            "text": "Centrul nu trebuie expres să funcționeze pe tot programul magazinului",
+            "major": false,
+            "article": "art. 6 alin. (4)-(7)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Prim ajutor la fața locului pentru clienți și angajați, până la sosirea ambulanței",
+            "major": true,
+            "article": "art. 6 alin. (4) și (6)"
+          },
+          {
+            "text": "Cel puțin un defibrilator și o trusă de urgență în fiecare centru",
+            "major": true,
+            "article": "art. 6 alin. (6)"
+          },
+          {
+            "text": "Firmele pot încadra personal cu studii medii, pregătit în prim ajutor",
+            "major": true,
+            "article": "art. 6 alin. (7)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 10,
+        "removed": 8,
+        "same": 0.17
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "0250fa2b008fb70d",
+        "b": "6ff038dbb14e5d72",
+        "findings": "93a8d6bec1b26406",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-25T09:42:56.851Z"
+    }
+  ]
+}

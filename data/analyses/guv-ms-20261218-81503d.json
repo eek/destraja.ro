@@ -32,7 +32,7 @@
   "consensus": {
     "riskScore": 3,
     "riskLevel": "green",
-    "plainTitle": "Rezidenții noi la medicină de familie și urgență se pot transfera în alt oraș din primăvara lui 2027",
+    "plainTitle": "Rezidenții noi la medicină de familie și urgență se pot transfera în alt oraș în primăvara lui 2027",
     "summaryTlDr": "Rezidenții din anul 1 de medicină de familie și medicină de urgență, confirmați în noiembrie 2026, primesc un drept pe care nu îl aveau: pot cere transferul în alt centru universitar în martie-aprilie 2027, fără acordul cerut în mod obișnuit. Măsura e favorabilă și limitată la o singură sesiune. Rămâne neclar dacă rezidenții din anii mai mari își păstrează prioritatea la locurile de transfer.",
     "initiatorClaim": "Ministerul spune că suplimentarea locurilor de rezidențiat prin HG nr. 1.012/2026 a creat o situație specială. Scopul declarat este ca rezidenții noi să aibă șanse egale de a se pregăti în centrele universitare unde au interese familiale sau profesionale.",
     "realityCheck": "Ordinul adaugă un alineat (6^1) la art. 25 din Regulament. Pentru o singură sesiune (martie-aprilie 2027) și doar pentru rezidenții confirmați prin OMS nr. 510/2026 în cele două specialități, ridică interdicția transferului în anul 1 și renunță la acordul de la alin. (3) lit. c). Problema este formularea „prin derogare de la prevederile alin. (6)”: alin. (6) conține și regula priorității pentru anii mai mari, iar derogarea globală poate fi citită ca suspendând și această prioritate. Astfel, noii rezidenți ar concura de la egal la egal, pe locuri limitate, cu rezidenții din anii 2+ care așteaptă transferul. În plus, unitățile din centrele de origine pot pierde rezidenți fără să își fi dat acordul.",
@@ -142,5 +142,26 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-21T08:17:54.313Z",
+    "checkedAt": "2026-12-25T12:38:58.421Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Rezidenții noi la medicină de familie și urgență se pot transfera în alt oraș din primăvara lui 2027",
+        "proofs": [
+          {
+            "wrong": "din primăvara lui 2027",
+            "why": "Derogarea nu se aplică de atunci încolo, ci doar pentru sesiunea de transfer din martie-aprilie 2027.",
+            "quote": "vor putea să depună dosare pentru sesiunea de transfer organizată în martie-aprilie 2027",
+            "article": "art. I, art. 25 alin. (6^1)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

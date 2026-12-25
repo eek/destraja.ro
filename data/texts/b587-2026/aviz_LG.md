@@ -1,5 +1,7 @@
 # AVIZ
 
+# referitor la propunerea legislativă pentru completarea Legii nr. 227/2015 privind Codul fiscal
+
 Analizând propunerea legislativă pentru completarea Legii nr. 227/2015 privind Codul fiscal (b587/21.10.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5175/26.10.2026 și înregistrată la Consiliul Legislativ cu nr. D901/27.10.2026,
 
 ## CONSILIUL LEGISLATIV
@@ -38,8 +40,10 @@ Referitor la sintagma „indiferent de calitatea beneficiarului” din prima tez
 
 c) La art. II alin. (3), pentru precizia exprimării, propunem înlocuirea expresiei „dintr-un material diferit față de alte produse” cu expresia „dintr-un material diferit de cel din care sunt fabricate alte produse”.
 
-PRESE/DINHE
+PRESE DINE \*
 
 Florim IORDAGHE
 
-București Nr. 970/23.11.2026
+București
+
+Nr. 970/23.11.2026

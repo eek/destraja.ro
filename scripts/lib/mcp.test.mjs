@@ -773,6 +773,8 @@ test('unitId: articolele scrise ca oamenii devin id-urile contractului', () => {
   assert.equal(unitId('Art. 5¹'), 'art-5^1');
   assert.equal(unitId('articolul 12 alin. (2) lit. b)'), 'art-12/alin-2/lit-b');
   assert.equal(unitId('art. 12, alin. (2)'), 'art-12/alin-2');
+  for (const x of ['art. 12 alin. (2) lit. ț)', 'Articolul 12 alineatul (2) litera ţ)', 'art-12/alin-2/lit-ț']) assert.equal(unitId(x), 'art-12/alin-2/lit-ț', x);
+  assert.equal(unitId('art. 12 lit. t)'), 'art-12/lit-t');
   assert.equal(unitId('art-12/alin-2'), 'art-12/alin-2');
   assert.equal(unitId('Articolul unic'), 'art-unic');
   assert.equal(unitId('anexa nr. 1'), 'anexa-1');

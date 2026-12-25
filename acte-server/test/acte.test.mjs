@@ -51,6 +51,8 @@ test('citări', () => {
   assert.deepEqual(parseCitation('OUG 34/2024'), { kind: 'oug', number: '34', year: 2024 });
   assert.deepEqual(parseCitation('O.U.G. nr. 34 din 2024'), { kind: 'oug', number: '34', year: 2024 });
   assert.deepEqual(parseCitation('Legea 198/2023'), { kind: 'lege', number: '198', year: 2023 });
+  assert.deepEqual(parseCitation('Legea 82 1991 2008'), { kind: 'lege', number: '82', year: 1991 }, 'doar ordinele comune au mai multe numere');
+  assert.deepEqual(parseCitation('Ordinul 21.813/6.421/2.246/2022'), { kind: 'ordin', number: '21813', year: 2022 });
   assert.deepEqual(parseCitation('L198/2023'), { kind: 'lege', number: '198', year: 2023 });
   assert.deepEqual(parseCitation('HG nr. 1.234/2022'), { kind: 'hg', number: '1234', year: 2022 });
   assert.deepEqual(parseCitation('Hotărârea Guvernului nr. 1234 din 12 mai 2022'), { kind: 'hg', number: '1234', year: 2022 });
@@ -189,6 +191,8 @@ test('ancorele alineatelor și literelor, ca id-urile din contract (§4.3)', () 
     null,
   ]);
   assert.deepEqual(R.blockAnchors('art-5', [{ t: 'p', text: 'a) fără alineat;' }]), ['art-5/lit-a']);
+  // Legile numără și cu ș), ț): fiecare cu ancora ei, și când textul are litera cu sedilă.
+  assert.deepEqual(R.blockAnchors('art-7', ['s) unu;', 'ș) doi;', 't) trei;', 'ţ) patru;', 'ț^1) cinci;'].map((text) => ({ t: 'p', text }))), ['art-7/lit-s', 'art-7/lit-ș', 'art-7/lit-t', 'art-7/lit-ț', 'art-7/lit-ț^1']);
   // Pe paginile actelor din datele de test, paragrafele „(1) …” ale articolelor au id-ul alineatului.
   const pages = g.db
     .prepare("SELECT slug FROM acts WHERE flags IS NULL OR flags NOT LIKE '%fixture_stub%'")
@@ -385,6 +389,8 @@ test('HTTP: rute, 301, 404, ETag/304, gzip, cache, limită pe IP', async () => {
     // Textul de azi e la adresa actului; /text rămâne pentru paginile următoare și pentru „Mergi la articolul”.
     assert.deepEqual([(await get(port, '/lege-95-2006/text')).status, (await get(port, '/lege-95-2006/text')).headers.location], [301, '/acte/lege-95-2006']);
     assert.equal((await get(port, '/lege-95-2006/text?articol=2')).headers.location, '/acte/lege-95-2006#art-2');
+    const decision = await get(port, '/decizie-ccr-1224-2008/text?articol=art-999');
+    assert.deepEqual([decision.status, decision.headers.location], [302, '/acte/decizie-ccr-1224-2008'], 'o decizie nu are articole ale ei: adresa veche duce la ea');
     const lawOfCode = JSON.parse((await get(port, '/api/acte/cod-fiscal-2015')).body).act.code_of.act_id;
     assert.equal((await get(port, `/${lawOfCode}/text?articol=2`)).headers.location, '/acte/cod-fiscal-2015/text?articol=2', 'legea care adoptă codul duce la cod');
     const page = await get(port, '/lege-95-2006');
@@ -780,6 +786,33 @@ test('cuprinsul: fără capitole are articolele (legea de modificare I–XIII), 
   // multe articole fără capitole: pe rând, scurt
   const many = Array.from({ length: 30 }, (_, i) => ({ k: 'u', id: `art-${i + 1}` }));
   assert.match(String(R.toc(many)), />Art\. 30</);
+});
+
+test('cuprinsul pe telefon: multe anexe pe un rând de numere, capitolele multe strânse sub titlul lor', () => {
+  const annexes = (n) => Array.from({ length: n }, (_, i) => ({ k: 'u', id: `anexa-${i + 1}`, label: `Anexa nr. ${i + 1}` }));
+  const items = [{ k: 'u', id: 'art-1' }, ...annexes(81), { k: 'u', id: 'anexa-12^1', label: 'Anexa nr. 12^1' }];
+  const out = String(R.toc(items));
+  assert.match(out, /Cuprins \(1 articol, 82 de anexe\)/);
+  assert.equal(out.split('Anexe:').length, 2, 'un singur rând');
+  assert.match(out, /href="#anexa-81" title="Anexa nr\. 81">81<\/a>/);
+  assert.match(out, />12<sup>1<\/sup><\/a>/);
+  assert.match(String(R.toc([{ k: 'u', id: 'art-1' }, ...annexes(3)])), />Anexa nr\. 3<\/a>/, 'puține anexe: cu numele lor');
+  assert.equal(String(R.toc([{ k: 'u', id: 'art-1' }, ...annexes(2)])), '');
+
+  // Codul civil: cărți, titluri și capitole; pe pagină se văd întâi cărțile.
+  const book = (b) => [{ k: 'h', level: 1, label: `Cartea ${b}`, title: 'Despre ceva' }, ...['I', 'II', 'III', 'IV'].flatMap((t) => [{ k: 'h', level: 2, label: `Titlul ${t}`, title: '' }, { k: 'h', level: 3, label: 'Capitolul I', title: '' }, { k: 'u', id: `art-${b}${t}` }])];
+  const civil = String(R.toc(withHeadings([{ k: 'u', id: 'preambul' }, ...['I', 'II', 'III', 'IV', 'V'].flatMap(book), ...annexes(1), { k: 'u', id: 'formula' }])));
+  assert.equal(civil.split('<li><details>').length, 6);
+  assert.match(civil, /<\/ol><\/details><\/li><li class=""><a [^>]*href="#anexa-1">/, 'anexa și formula stau după cărți, nu sub ultima');
+  assert.ok(!String(R.toc(withHeadings(book('I')))).includes('<li><details>'), 'un cuprins scurt rămâne întreg');
+});
+
+test('golden `act`: actul se găsește și la adresa veche, dar nu unul care lipsește', () => {
+  const run = (act, expect) => runGolden(g.db, { cases: [{ case: 't', checks: [{ act, expect }] }] });
+  // Generația 52 a dat OUG nr. 1/1993 adresa ei firească, iar cea dinainte a rămas ca trimitere: respinsă pe VM, trecută pe NAS.
+  assert.deepEqual(run('codul-fiscal', { slug: 'cod-fiscal-2015' }), []);
+  assert.match(run('codul-fiscal', { slug: 'altceva' })[0].error, /slug/);
+  assert.match(run('lege-999-2026')[0].error, /actul lege-999-2026 lipsește/);
 });
 
 test('golden `text` (v1.8): tabelele din textul publicat, pe unități și coloane', () => {

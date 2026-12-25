@@ -1,0 +1,78 @@
+{
+  "slug": "b789-2026",
+  "billId": "B789/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-25T08:29:57.166Z",
+  "basis": {
+    "text": "SF-5AFF2EA2",
+    "baseline": "391c3aa7cb5a3e5a",
+    "analysis": 3,
+    "prompt": 2
+  },
+  "riskScore": 3,
+  "input": {
+    "textChars": 1997,
+    "memoChars": 8339,
+    "baseline": {
+      "file": "data/baseline/b789-2026.json",
+      "key": "391c3aa7cb5a3e5a",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "O scutire fiscală utilă pentru angajații cu vouchere de vacanță, dar aplicată inegal în mijlocul anului, fără estimarea costului bugetar și cu o eroare de redactare la o literă din Codul fiscal.",
+  "good": [
+    {
+      "text": "Angajații de la stat și din privat care primesc vouchere de vacanță nu mai pierd circa 19% din salariul net pe impozit și contribuția la sănătate, păstrând întreaga valoare (circa 190 lei în plus la 1.000 lei).",
+      "article": "Art. I pct. 1–4",
+      "quote": "z) biletele de valoare sub forma voucherelor de vacanță, acordate potrivit legii.",
+      "lawQuote": "h) bilete de valoare sub forma tichetelor cadou acordate potrivit legii, cu excepția destinațiilor și limitelor prevăzute la alin. (4) lit. a), tichetelor de masă, voucherelor de vacanță, tichetelor de creșă și tichetelor culturale, acordate potrivit legii.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Angajații care primesc voucherele de vacanță pentru lunile ianuarie–mai 2027 plătesc în continuare circa 19% impozit și contribuție la sănătate, spre deosebire de cei care le primesc din iunie 2027, în același an.",
+      "article": "Art. II",
+      "quote": "prezenta lege intră în vigoare la data de 1 iunie 2027 și se aplică începând cu veniturile aferente lunii iunie 2027.",
+      "weight": 2
+    },
+    {
+      "text": "Bugetul de stat și fondul de sănătate pierd direct încasări în mijlocul anului 2027, prin derogare de la regula de predictibilitate fiscală, fără ca proiectul să estimeze costul ori să indice de unde acoperă golul.",
+      "article": "Art. I și Art. II",
+      "quote": "Prin derogare de la prevederile art. 4 alin. (1) din Legea nr. 227/2015, cu modificările și completările ulterioare, prezenta lege intră în vigoare la data de 1 iunie 2027",
+      "weight": 2
+    },
+    {
+      "text": "Voucherele de vacanță devin un canal complet netaxat, inclusiv la privat, fără a intra în plafonul lunar de 33% al beneficiilor, în timp ce angajații care primesc tichete de masă continuă să plătească atât impozit, cât și CASS.",
+      "article": "Art. I pct. 1, 2 și 4",
+      "quote": "cu excepția sumelor reprezentând valoarea nominală a biletelor de valoare sub forma tichetelor de masă, acordate potrivit legii.",
+      "lawQuote": "h) bilete de valoare sub forma tichetelor cadou acordate potrivit legii, cu excepția destinațiilor și limitelor prevăzute la alin. (4) lit. a), tichetelor de masă, voucherelor de vacanță, tichetelor de creșă și tichetelor culturale, acordate potrivit legii.",
+      "weight": 2
+    },
+    {
+      "text": "Eroare de redactare: Art. I pct. 3 anunță modificarea literei „ț)” de la art. 157 alin. (1), dar textul nou este numerotat „t)”, suprapunându-se peste o literă existentă separat în Codul fiscal și creând ambiguitate.",
+      "article": "Art. I pct. 3",
+      "quote": "t) valoarea nominală a tichetelor cadou și a tichetelor de masă, acordate de angajatori, potrivit legii, prevăzute la art. 76 alin. (3) lit. h);",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Corectarea indicativului din „t)” în „ț)” la Art. I pct. 3 și mutarea intrării în vigoare din Art. II la 1 ianuarie al anului fiscal următor (cu respectarea art. 4 alin. (1) din Codul fiscal) ar elimina eroarea de redactare și taxarea inegală din cursul aceluiași an.",
+    "removes": [
+      0,
+      3
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2
+  },
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 2,
+    "lawVerified": 2
+  }
+}

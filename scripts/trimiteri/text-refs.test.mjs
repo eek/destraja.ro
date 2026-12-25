@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { register } from 'node:module';
 import { billKey, dayRo, findMentions, unitIdOf, unitLabel } from './text-refs.mjs';
 import { TEST_ACTE_DIR as ACTE_DIR } from './paths.mjs';
+import { miniStore } from './fixtures/mini-store.mjs';
 
 register('../lib/ts-resolve.mjs', import.meta.url);
 const { findRefs, refIds } = await import('../../src/lib/citari.ts');
@@ -49,6 +50,9 @@ test('legi cu nume între tip și număr, numere cu punct, ordonanțe și hotăr
 test('un articol fără act e păstrat „bare”, ca să fie legat doar când contextul îl lămurește', () => {
   const ms = findMentions('Art. II pct. 2 introduce un alt art. 73^2 privind sistemele de balcon.');
   assert.deepEqual(ms.map((m) => [m.unit, Boolean(m.bare)]), [['art-ii/pct-2', true], ['art-73^2', true]]);
+  // Articolele cu literă după indice (Legea nr. 312/2015): nici 295^28, nici 295.
+  assert.deepEqual(findMentions('Vezi art. 295^28a alin. (1).').map((m) => m.unit), ['art-295^28a/alin-1']);
+  assert.deepEqual(findMentions('Autorizarea (art. 295^28a) se retrage.').map((m) => m.unit), ['art-295^28a']);
 });
 
 test('proiectele pomenite în text', () => {
@@ -87,8 +91,8 @@ test('literele ș) și ț) rămân ele însele: în text, în listă, în adres�
   const text = '(2) Se pedepsește:\ns) unu;\nș) doi;\nt) trei;\nț) patru;';
   assert.equal(extract({ text }, ['alin-2', 'lit-ț']).text, 'ț) patru;');
   assert.equal(extract({ text }, ['alin-2', 'lit-t']).text, 't) trei;');
-  // Serverul actelor n-are ancoră pentru literele cu diacritice: legătura duce la alineat, nu la altă literă.
-  assert.equal(anchorFor('art-11/alin-1/lit-ț', true), '#art-11/alin-1');
+  // Adresa e cea a literei: serverul actelor îi dă același id (blockAnchors, acte-server/lib/render.mjs).
+  assert.equal(anchorFor('art-11/alin-1/lit-ț', true), '#art-11/alin-1/lit-%C8%9B');
   assert.equal(formatUnitId('art-153/alin-1/lit-f^8'), 'art. 153 alin. (1) lit. f⁸)');
 });
 
@@ -97,4 +101,28 @@ test('un proiect depășit de o lege nouă nu e scris ca greșeală', () => {
   assert.match(billHeadline(row), /care nu mai e în vigoare\.$/);
   assert.match(billHeadline({ ...row, dp: '2023-12-04' }), /legea s-a schimbat după ce proiectul a fost depus\.$/);
   assert.match(billHeadline({ ch: 'bill_insert_collision', tc: 'Legea nr. 69/2000', tu: 'art-88/lit-q', dp: '2026-01-15' }), /folosit între timp de o lege nouă/);
+});
+
+// Pl-x 222/2020 (BV-0106, 24 decembrie 2026): fișa spunea „nu mai apare din forma din 19 decembrie 2025”, iar rândul ei
+// 3 august 2025. Nota de sub articol numește ziua și ordinul, dar noi căutam în ea doar legi și ordonanțe.
+test('un alineat abrogat printr-un ordin: ziua și actul din nota de sub articol, nu ziua următoarei forme', async () => {
+  const { createTextRefs } = await import('./text-refs.mjs');
+  const cardOf = (without) => {
+    const store = miniStore('og-18-2009.json', { without });
+    try {
+      const refs = createTextRefs(store, { dataDate: '2026-12-23' });
+      const key = refs.keyFor('og-18-2009', 'art-3/alin-1');
+      return { ...refs.cards()[key], by: refs.repealKeyFor('og-18-2009', 'art-3/alin-1') };
+    } finally {
+      store.close();
+    }
+  };
+  const card = cardOf([]);
+  assert.equal(card.s, 'Art. 3 alin. (1) a fost abrogat la 3 august 2025 prin Ordinul nr. 1.066/2025.');
+  assert.equal(card.by, 'ordin-ms-1066-2025');
+  assert.match(card.x, /^\(1\) Ministerul Sănătății organizează admiterea în rezidențiat/);
+  // Când arhiva nu are actul din notă, ziua rămâne cea din notă.
+  const unknown = cardOf(['ordin-ms-1066-2025']);
+  assert.equal(unknown.s, 'Art. 3 alin. (1) a fost abrogat la 3 august 2025.');
+  assert.equal(unknown.by, null);
 });

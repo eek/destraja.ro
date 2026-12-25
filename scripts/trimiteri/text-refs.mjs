@@ -43,8 +43,10 @@ const CODE_NAMES = ['de procedură fiscală', 'de procedură civilă', 'de proce
 const CODE_SRC = `(?<!\\p{L})(?:(vechiul|noul|vechiului|noului)\\s+)?(?:Codul|Codului|Cod|codul|codului)\\s+(${CODE_NAMES.map(esc).join('|')})(?!\\p{L})(?:\\s*\\((\\d{4})\\))?`;
 
 const NUM = '\\d+(?:\\^\\d+)?';
+// „art. 295^28a”; urmată de „)”, litera e a articolului doar în paranteza deschisă înaintea lui: „(art. 295^28a)”
+const ART_NUM = '\\d+(?:\\^\\d+(?:[a-z](?!\\))|(?<=\\([^()]*)[a-z](?=\\)))?)?';
 const UNIT_SRC =
-  `(?<!\\p{L})(?:art\\.|Art\\.|articolul|Articolul|articolului)\\s*(${NUM}|[IVXLC]+)(?![\\p{L}\\d])` +
+  `(?<!\\p{L})(?:art\\.|Art\\.|articolul|Articolul|articolului)\\s*(${ART_NUM}|[IVXLC]+)(?![\\p{L}\\d^])` +
   `((?:\\s*alin\\.\\s*\\(${NUM}\\)(?:\\s*[–-]\\s*\\(${NUM}\\))?)?` +
   `(?:\\s*lit\\.\\s*${LETTER}(?:\\^\\d+)?\\)(?:\\s*[–-]\\s*${LETTER}(?:\\^\\d+)?\\))?)?` +
   `(?:\\s*pct\\.\\s*${NUM})?)`;
@@ -314,12 +316,12 @@ export function createTextRefs(store, { dataDate, billPaths = new Map() } = {}) 
     const { by, on } = dates.repealOf(actIndex.byId.get(act.id) ?? act);
     return { act: by ? q.byId.get(by.id) : act.status_by ? q.byId.get(act.status_by) : null, on };
   }
-  /** Actul care a scos o unitate din lege și ziua; null dacă nu-l știm sigur. */
+  /** Actul care a scos o unitate din lege și ziua; `act` e null când nota dă doar ziua, null cu totul când nu știm nimic. */
   function unitRepealer(p, uid) {
     const act = actIndex.byId.get(p.text.id);
     if (!act) return null;
     const b = tracer.traceUnitBreak(act, uid, look(versionsOf(act.id).at(-1), uid));
-    return b.broken_by_id ? { act: q.byId.get(b.broken_by_id), on: b.broken_on } : null;
+    return b.broken_by_id || b.broken_on ? { act: b.broken_by_id ? q.byId.get(b.broken_by_id) : null, on: b.broken_on } : null;
   }
 
   /**

@@ -1,0 +1,123 @@
+{
+  "slug": "plx-193-2024",
+  "billId": "PL-x 193/2024",
+  "updatedAt": "2026-12-25T09:44:44.115Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L121FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Ajutorul de încălzire nu se pierde din cauza majorării pensiei sau a salariului",
+      "summaryTlDr": "Pensionarii și bugetarii cu venituri mici nu pierd ajutorul de încălzire și suplimentul pentru energie din cauza majorărilor de la 1 ianuarie 2024, iar datoriile deja stabilite li se șterg. Măsura îi protejează pe oameni și e limitată la o singură iarnă, dar nu spune nimic despre cei care apucaseră să dea banii înapoi.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/100/90/3/se218.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2.7,
+      "riskLevel": "green",
+      "plainTitle": "Ajutorul de încălzire nu se taie din cauza măririi pensiilor și salariilor din ianuarie 2024",
+      "summaryTlDr": "Este o lege de aprobare benignă și favorabilă celor vulnerabili: îngheață ajutorul de încălzire pentru iarna 2023-2024 și iartă debitele create de majorările din ianuarie. Are însă o scăpare de redactare: scutirea de debite nu e legată de cauza care o justifică.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat ordonanța privind ajutorul de încălzire fără nicio schimbare de fond",
+      "summary": "Senatul a schimbat doar formulări și a adăugat data ordonanței și numărul Monitorului Oficial. Regulile pentru ajutorul de încălzire și scutirea de datorii rămân aceleași pentru cetățeni.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Cine a returnat deja banii nu are un drept expres la restituire",
+            "major": true,
+            "article": "art. 2 alin. (1)"
+          },
+          {
+            "text": "Alte creșteri de venit, precum salariul minim din privat, nu sunt excluse din calcul",
+            "major": true,
+            "article": "art. 1 alin. (1)"
+          },
+          {
+            "text": "Pot rămâne în plată și persoane care pierdeau dreptul din alte motive",
+            "major": true,
+            "article": "art. 1 alin. (2)"
+          },
+          {
+            "text": "Scutirea acoperă toate debitele, nu doar cele cauzate de majorările de venit",
+            "major": true,
+            "article": "art. 2 alin. (1)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Majorarea pensiei și unele majorări salariale nu afectează ajutorul de încălzire",
+            "major": true,
+            "article": "art. 1 alin. (1)"
+          },
+          {
+            "text": "Ajutoarele stabilite înainte de 1 ianuarie 2024 rămân în același cuantum până în martie",
+            "major": true,
+            "article": "art. 1 alin. (2)"
+          },
+          {
+            "text": "Beneficiarii sunt scutiți de datoriile constituite până la intrarea în vigoare a ordonanței",
+            "major": true,
+            "article": "art. 2 alin. (1)"
+          },
+          {
+            "text": "Scutirea se face prin decizia agenției, fără sarcini pentru cetățean",
+            "major": false,
+            "article": "art. 2 alin. (2)"
+          },
+          {
+            "text": "Datoriile ajunse la fisc se scad din evidență pe baza deciziei comunicate",
+            "major": false,
+            "article": "art. 2 alin. (3)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "e4a8ca9c9d381ad5",
+        "b": "e44a626cd06e9baf",
+        "findings": "b9ad9c9f2db912c2",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-25T09:44:44.115Z"
+    }
+  ]
+}

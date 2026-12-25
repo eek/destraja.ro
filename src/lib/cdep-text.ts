@@ -36,6 +36,16 @@ export function handedToSenate(fisa: { stadiu: string | null; timeline: { data: 
   return step ? step.data.split('.').reverse().join('-') : null;
 }
 
+/**
+ * Ziua în care proiectul a fost înregistrat la Cameră, din pașii fișei. Un vot „de Camera Deputatilor” dinaintea ei e al
+ * Senatului: cdep.ro scrie greșit camera la 10 proiecte din 2.599 (PL-x 7/2026: „adoptat de Camera Deputatilor” pe 22
+ * decembrie 2025, înregistrat la Cameră abia pe 2 februarie 2026).
+ */
+export function registeredAtChamber(timeline: { data: string; actiune: string }[]): string | null {
+  const step = timeline.find((t) => /^\d{2}\.\d{2}\.\d{4}$/.test(t.data) && /^inregistrat la camera/.test(plain(t.actiune)));
+  return step ? step.data.split('.').reverse().join('-') : null;
+}
+
 /** „Comisia pentru administrație publică…” → „Administrație publică…”, ca să încapă pe un rând. */
 export const shortCommittee = (name: string) => name.replace(/^Comisia (pentru )?/, '').replace(/^./, (c) => c.toUpperCase());
 

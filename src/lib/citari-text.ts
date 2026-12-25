@@ -191,12 +191,9 @@ export function idLabel(id: string): string {
     .join(' ');
 }
 
-/**
- * Ancora de pe destraja.ro/acte: doar articolul, dacă serverul n-are încă ancore pentru alineate. Literele cu diacritice
- * n-au ancoră pe server (blockAnchors din acte-server/lib/render.mjs citește a–z): legătura duce la alineatul lor.
- */
+/** Ancora de pe destraja.ro/acte: doar articolul, dacă serverul n-are încă ancore pentru alineate și litere. */
 export function anchorFor(id: string, deep: boolean) {
-  const target = deep ? id.replace(/\/lit-[ăâîșț].*$/, '') : id.split('/')[0];
+  const target = deep ? id : id.split('/')[0];
   return `#${encodeURIComponent(target).replace(/%2F/g, '/').replace(/%5E/g, '^')}`;
 }
 

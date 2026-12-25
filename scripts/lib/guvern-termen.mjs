@@ -38,6 +38,13 @@ export function addWorkdays(iso, n) {
   return d;
 }
 
+/**
+ * Un termen care cade într-o zi nelucrătoare: prima zi lucrătoare de după el, altfel null. Legea nr. 52/2003 nu spune nimic
+ * despre asta; regula generală e în Codul civil, art. 2.551 și 2.554 („termenul se consideră împlinit la sfârșitul primei
+ * zile lucrătoare care îi urmează”). De Crăciunul din 2026, 17 din 22 de consultări se închideau în zile libere.
+ */
+export const workdayAfter = (iso) => (isWorkday(iso) ? null : addWorkdays(iso, 1));
+
 const KEYWORD = /(?<!\p{L})(propuner|sugesti|observa[țţt]ii|opinii|termen|cet[ăa][țţ]enii|persoanele\s+interesate)/giu;
 const DATE = /p[âa]n[ăa]\s+(?:la\s+data\s+de|[îi]n\s+data\s+de|pe|la)\s+(\d{1,2}[./]\d{1,2}[./]\d{4}|\d{1,2}\s+[a-zăâîșț]+\s+\d{4})/gi;
 // „în perioada 18.12.2026 – 27.12.2026”, „(21.12.2026 – 23.12.2026)”, „17.11 – 26.11.2026” (Ministerul Muncii): ultima zi e a

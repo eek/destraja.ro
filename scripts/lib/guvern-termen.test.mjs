@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addWorkdays, consultationFacts, contactEmail, deadline, deadlineRule, isoDate } from './guvern-termen.mjs';
+import { addWorkdays, consultationFacts, contactEmail, deadline, deadlineRule, isoDate, workdayAfter } from './guvern-termen.mjs';
 
 // Pagina MF: meniul, firimiturile și fraza despre propuneri, fără niciun punct între ele.
 const MF =
@@ -88,4 +88,14 @@ test('adresa pentru propuneri: și când vine după numele direcției și al per
   assert.equal(contactEmail(text), 'cristina.paun@mmediu.ro');
   assert.equal(contactEmail('Contact: secretariat@ms.ro. Propunerile pot fi transmise pe adresa:propuneri@ms.ro, Termenul limita'), 'propuneri@ms.ro');
   assert.equal(contactEmail('Fără adresă despre propuneri.'), null);
+});
+
+test('termenul dintr-o zi nelucrătoare ține până la prima zi lucrătoare (Codul civil, art. 2.554)', () => {
+  assert.equal(workdayAfter('2026-12-25'), '2026-12-28'); // vineri, Crăciunul, apoi sâmbătă și duminică
+  assert.equal(workdayAfter('2026-12-26'), '2026-12-28');
+  assert.equal(workdayAfter('2026-12-27'), '2026-12-28');
+  assert.equal(workdayAfter('2027-01-01'), '2027-01-04');
+  assert.equal(workdayAfter('2027-01-06'), '2027-01-08'); // Boboteaza și Sfântul Ioan, una după alta
+  assert.equal(workdayAfter('2026-12-31'), null); // joi, zi lucrătoare
+  assert.equal(workdayAfter('2026-12-28'), null);
 });

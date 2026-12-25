@@ -6,6 +6,7 @@ import { getGuvernAnalysis, getGuvernIndex, officialTitle, projectDescription, r
 import { getOugAnalysis } from '@/lib/ordonante';
 import { pressSummary } from '@/lib/bills';
 import { getGuvernNews } from '@/lib/guvern-press';
+import { getDraftRelatedActs, relatedCount } from '@/lib/related';
 import { RISK } from '@/lib/risk';
 import { formatDateRo, todayISO } from '@/lib/format';
 import { dayDiff } from '@/lib/cdep-text';
@@ -16,6 +17,7 @@ import ModelsDisagree from '@/components/bills/ModelsDisagree';
 import ModelsVerdict from '@/components/bills/ModelsVerdict';
 import LiveDeadline from '@/components/bills/LiveDeadline';
 import BillNews, { PressLink } from '@/components/bills/BillNews';
+import RelatedActs, { RelatedActsLink } from '@/components/bills/RelatedActs';
 import OpenUntil from '@/components/camera/OpenUntil';
 import { PrimaryAction } from '@/components/bills/BillActions';
 import GuvernConsultation from '@/components/guvern/GuvernConsultation';
@@ -55,7 +57,7 @@ export default async function GuvernProjectPage({ params }: PageProps) {
   const p = index.proiecte.find((x) => x.slug === slug);
   if (!p) notFound();
   const c = analysis?.consensus ?? null;
-  const news = await getGuvernNews(slug, p.publicat);
+  const [news, related] = await Promise.all([getGuvernNews(slug, p.publicat), getDraftRelatedActs(slug)]);
   const builtOn = todayISO();
   const days = dayDiff(p.termen, builtOn);
   const title = officialTitle(p.titlu);
@@ -132,10 +134,11 @@ export default async function GuvernProjectPage({ params }: PageProps) {
                 closed={null}
               />
             )}
-            {news && (
-              <p className="mt-5 text-sm">
-                <PressLink press={pressSummary(news)} builtOn={builtOn} />
-              </p>
+            {(news || related.length > 0) && (
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
+                {news && <PressLink press={pressSummary(news)} builtOn={builtOn} />}
+                <RelatedActsLink count={relatedCount(related)} acts={related.length} draft />
+              </div>
             )}
             {c && <p className="mt-5 text-sm leading-6 text-muted">Titlul oficial: {title}</p>}
             <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 text-sm sm:grid-cols-4">
@@ -201,6 +204,8 @@ export default async function GuvernProjectPage({ params }: PageProps) {
             <BillNews billId={slug} news={news} builtOn={builtOn} />
           </div>
         )}
+
+        <RelatedActs acts={related} draft />
 
         <section aria-labelledby="documente" className="mt-12">
           <h2 id="documente" className="font-display text-2xl font-normal sm:text-3xl">

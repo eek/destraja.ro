@@ -192,24 +192,58 @@ export async function getArticleActIds(): Promise<number[]> {
   return [...(await getArticleIndex()).keys()].sort((a, b) => a - b);
 }
 
+let unitsOfAct: Promise<Map<string, Map<string, Set<string>>>> | null = null;
+
+/**
+ * Cheia actului („lege-227-2015”) → articolul → proiectele în curs care îl schimbă. După act, nu după numărul de pe portal:
+ * aceeași lege are acolo un număr pentru forma publicată și altele pentru formele la zi, iar proiectele au fost citite din
+ * surse diferite (pe 25 decembrie 2026, 106 legi aveau două sau mai multe numere, iar articolele comune nu se găseau).
+ */
+function getUnitsByAct() {
+  unitsOfAct ??= getArticleIndex().then((index) => {
+    const out = new Map<string, Map<string, Set<string>>>();
+    for (const act of index.values()) {
+      if (!act.key) continue;
+      const units = out.get(act.key) ?? out.set(act.key, new Map()).get(act.key)!;
+      for (const [unit, bills] of Object.entries(act.units)) {
+        const slugs = units.get(unit) ?? units.set(unit, new Set()).get(unit)!;
+        for (const b of bills) slugs.add(b.slug);
+      }
+    }
+    return out;
+  });
+  return unitsOfAct;
+}
+
+/** act → alt proiect → articolele comune. `changes` spune dacă proiectul de pe pagină schimbă articolul. */
+async function sharedUnits(slug: string, changes: (act: string, unit: string, bills: Set<string>) => boolean) {
+  const out = new Map<string, Map<string, string[]>>();
+  for (const [act, units] of await getUnitsByAct()) {
+    for (const [unit, bills] of units) {
+      if (!changes(act, unit, bills)) continue;
+      const byBill = out.get(act) ?? out.set(act, new Map()).get(act)!;
+      for (const other of bills) if (other !== slug) byBill.set(other, [...(byBill.get(other) ?? []), unit]);
+    }
+  }
+  return out;
+}
+
 /**
  * Articolele pe care două proiecte le modifică amândouă, după cheia actului („lege-227-2015” → [„art-456”]), pentru
  * „Alte proiecte care modifică aceeași lege” de pe pagina proiectului. Doar proiectele încă în Parlament sunt în index.
  */
-export async function sharedArticles(slug: string): Promise<Map<string, Map<string, string[]>>> {
-  const out = new Map<string, Map<string, string[]>>();
-  for (const act of (await getArticleIndex()).values()) {
-    if (!act.key) continue;
-    for (const [unit, bills] of Object.entries(act.units)) {
-      if (!bills.some((b) => b.slug === slug)) continue;
-      for (const other of bills) {
-        if (other.slug === slug) continue;
-        const byBill = out.get(act.key) ?? out.set(act.key, new Map()).get(act.key)!;
-        (byBill.get(other.slug) ?? byBill.set(other.slug, []).get(other.slug)!).push(unit);
-      }
-    }
-  }
-  return out;
+export const sharedArticles = (slug: string) => sharedUnits(slug, (_act, _unit, bills) => bills.has(slug));
+
+/** La fel, pentru un proiect care nu e în Parlament (al unui minister): articolele lui, din data/baseline/<slug>.json. */
+export async function sharedWithDraft(slug: string) {
+  const file = await fs.readFile(path.join(process.cwd(), 'data', 'baseline', `${slug}.json`), 'utf8').then((s) => JSON.parse(s) as BaselineFile, () => null);
+  const own = new Set(
+    (file?.acts ?? []).flatMap((a) => {
+      const kind = a.tipAct ? KIND[a.tipAct.toUpperCase()] : undefined;
+      return a.status === 'found' && kind ? (a.articles ?? []).filter((x) => x.status === 'found' && x.num).map((x) => `${kind}-${a.numar}-${a.an}|${unitId(x.num!)}`) : [];
+    }),
+  );
+  return sharedUnits(slug, (act, unit) => own.has(`${act}|${unit}`));
 }
 
 /** „art-76^1” → „art. 76¹”, „art-xxi” → „art. XXI”, pentru afișare. */

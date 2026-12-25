@@ -11,7 +11,9 @@ import { resolveStatus } from './bill-status';
 import { stageLabel, stageOf } from './cdep-text';
 import { todayISO } from './format';
 import { actLabel, extractActs, type ActRef } from './acts';
-import { sharedArticles, unitLabel } from './articole';
+import { sharedArticles, sharedWithDraft, unitLabel } from './articole';
+import { getGuvernIndex } from './guvern';
+import { voteLines } from './related-votes';
 
 const CAMERA_DIR = path.join(process.cwd(), 'data', 'camera');
 
@@ -31,6 +33,8 @@ export interface RelatedRow {
   date: string;
   /** Articolele actului pe care le modifică și proiectul de pe pagină („art. 456”), găsite în textele lor (src/lib/articole.ts). */
   shared?: string[];
+  /** Ce s-a votat până acum („Respins de Senat pe 7 decembrie 2026: 43 pentru, 56 contra, 9 abțineri”); doar pe paginile ministerelor. */
+  votes?: string[];
 }
 
 export interface RelatedAct {
@@ -291,6 +295,44 @@ const byStage = (a: RelatedRow, b: RelatedRow) =>
 /** Slug-ul paginii din nodul indexului („s:b563-2026” → „b563-2026”). */
 const nodeSlug = (node: string) => node.replace(/^[sc]:/, '');
 
+/** Rândul unui proiect, cu articolele pe care le schimbă și proiectul de pe pagină. */
+function withShared(g: Group, onAct?: Map<string, Iterable<string>>): RelatedRow {
+  const units = new Set(g.members.flatMap((m) => [...(onAct?.get(nodeSlug(m.node)) ?? [])]));
+  const list = [...units].sort((x, y) => x.localeCompare(y, 'ro', { numeric: true })).map(unitLabel);
+  return list.length ? { ...g.row!, shared: list } : g.row!;
+}
+
+// Doar o lege sau o ordonanță poate schimba o lege; o hotărâre sau un ordin o pomenesc ca temei.
+const CHANGES_LAWS = ['OUG', 'OG', 'lege'];
+
+/**
+ * Proiectele din Parlament care schimbă aceeași lege ca proiectul unui minister, cu ce s-a votat la fiecare. Legea din
+ * titlu: toate proiectele ei. Legile atinse doar în text (o „ordonanță trenuleț” schimbă zeci): numai proiectele care
+ * schimbă aceleași articole, altfel pagina ar avea sute de rânduri despre altceva.
+ */
+export async function getDraftRelatedActs(slug: string): Promise<RelatedAct[]> {
+  const draft = (await getGuvernIndex()).proiecte.find((p) => p.slug === slug);
+  if (!draft || !CHANGES_LAWS.includes(draft.tip)) return [];
+  const { byAct, labels } = await index();
+  const shared = await sharedWithDraft(slug);
+  const titled = extractActs(draft.titlu);
+  const keys = [...new Set([...titled.map((a) => a.key), ...shared.keys()])];
+  const out: RelatedAct[] = [];
+  for (const key of keys) {
+    const inTitle = titled.find((a) => a.key === key);
+    const groups = (byAct.get(key) ?? []).filter((g) => g.row);
+    const rows = await Promise.all(
+      groups
+        .map((g) => ({ g, row: withShared(g, shared.get(key)) }))
+        .filter(({ row }) => inTitle || row.shared)
+        .map(async ({ g, row }) => ({ ...row, votes: await voteLines(g.members.map((m) => nodeSlug(m.node)), row.active) })),
+    );
+    const label = labels.get(key) ?? (inTitle ? actLabel(inTitle, inTitle.name, inTitle.prefixName) : null);
+    if (rows.length && label) out.push({ key, ...label, rows: rows.sort(byStage) });
+  }
+  return out;
+}
+
 /**
  * Celelalte proiecte care modifică actele proiectului de pe pagină, câte un grup pe act (în ordinea din titlu): întâi cele
  * încă în dezbatere, apoi după dată, cele mai noi primele. Doar proiectele care au pagină la noi; fără el însuși.
@@ -311,11 +353,7 @@ export async function getRelatedActs(page: { senat: string } | { camera: string 
     const onAct = shared.get(a.key);
     const rows = (byAct.get(a.key) ?? [])
       .filter((g) => g !== own && g.row)
-      .map((g) => {
-        const units = new Set(g.members.flatMap((m) => [...(onAct?.get(nodeSlug(m.node)) ?? [])]));
-        const list = [...units].sort((x, y) => x.localeCompare(y, 'ro', { numeric: true })).map(unitLabel);
-        return list.length ? { ...g.row!, shared: list } : g.row!;
-      })
+      .map((g) => withShared(g, onAct))
       .sort(byStage);
     if (!rows.length) return [];
     const label = labels.get(a.key) ?? actLabel(a, a.name, a.prefixName);

@@ -67,6 +67,21 @@ export function outcomeLabel(v: PlenaryVote) {
   return `Votat ${by}`;
 }
 
+/** Votul pe un rând: „Respins de Senat pe 7 decembrie 2026: 43 pentru, 56 contra, 9 abțineri”; la un raport de respingere, „80 pentru respingere”. */
+export function voteLine(v: PlenaryVote, on: string) {
+  const { pentru, contra, abtineri } = v.totals;
+  const parts = [`${pentru} pentru${v.question === 'respingere' ? ' respingere' : ''}`, `${contra} contra`, ...(abtineri ? [countWord(abtineri, 'abținere', 'abțineri')] : [])];
+  return `${outcomeLabel(v)} pe ${on}: ${parts.join(', ')}`;
+}
+
+/** Ce a hotărât Senatul, din fișa Camerei („respinsa de catre Senat”, „adoptat de Senat ca urmare a depasirii termenului…”); null dacă nu spune. */
+export function senateOutcome(timeline: { actiune: string }[]): string | null {
+  const said = timeline.map((t) => t.actiune.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
+  const adopted = said.find((a) => /\badoptat[ae]? de(?: catre)? senat/.test(a));
+  if (adopted) return /depasirii termenului/.test(adopted) ? 'Adoptat tacit de Senat, după expirarea termenului' : 'Adoptat de Senat';
+  return said.some((a) => /\brespins[ae]? de(?: catre)? senat/.test(a)) ? 'Respins de Senat' : null;
+}
+
 const ALL_MEMBERS = { cdep: 'toți deputații (Camera are 331 de locuri)', senat: 'toți senatorii (Senatul are 134 de locuri)' };
 /**
  * De ce n-a trecut un proiect cu mai multe voturi pentru decât contra: majoritatea cerută de art. 76 din Constituție.

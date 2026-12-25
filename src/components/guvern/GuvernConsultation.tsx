@@ -8,8 +8,10 @@ import { trackAttrs } from '@/lib/analytics';
 import OpenUntil from '@/components/camera/OpenUntil';
 import LiveDeadline from '@/components/bills/LiveDeadline';
 import CopyOnBand from './CopyOnBand';
+import { workdayAfter } from '../../../scripts/lib/guvern-termen.mjs';
 
 const mailto = (to: string, subject: string, body: string) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const weekday = (iso: string) => new Intl.DateTimeFormat('ro-RO', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
 const host = (url: string) => new URL(url).host.replace(/^www\./, '');
 // Butonul deschis pe banda închisă. Nu pornim de la btnPrimary: culoarea textului lui (text-on-brand) vine în CSS după
 // text-band și ar câștiga, deci textul ar ieși deschis pe fond deschis.
@@ -37,10 +39,15 @@ export default function GuvernConsultation({ p, proposal, builtOn }: { p: Guvern
       .filter(Boolean)
       .join('\n\n');
 
+  // Termenul căzut într-o zi liberă: regula din Codul civil, fără să promitem că ministerul o aplică.
+  const next = workdayAfter(p.termen);
+  const until = next && `${weekday(next)}, ${formatDateRo(next)}`;
+
   const closed = (
     <p className="mt-6 flex items-start gap-2 rounded-2xl border border-line bg-surface px-5 py-4 text-[15px] leading-7 text-body">
       <Megaphone className="mt-1 h-4 w-4 shrink-0 text-muted" aria-hidden />
       Consultarea publică de la {p.institutie} s-a încheiat pe {formatDateRo(p.termen)}.
+      {next && builtOn <= next && ` A fost o zi nelucrătoare, iar după Codul civil (art. 2.554) termenul ar trebui să țină până la sfârșitul zilei de ${until}. Dacă trimiți acum, amintește de articol.`}
     </p>
   );
   if (days < 0) return closed;
@@ -57,6 +64,16 @@ export default function GuvernConsultation({ p, proposal, builtOn }: { p: Guvern
       <p className="mt-3 max-w-[64ch] text-[15.5px] leading-7 text-on-band-muted">
         Oricine poate trimite propuneri sau observații la text{p.email ? ', pe e-mail' : '. Pagina proiectului nu dă o adresă pentru ele; întreabă la minister unde le trimiți'}.
       </p>
+      {next && (
+        <p className="mt-3 max-w-[64ch] text-[15.5px] leading-7 text-on-band-muted">
+          Termenul cade într-o zi nelucrătoare. După{' '}
+          <a href="/acte/cod-civil-2009/text?pagina=6#art-2554" className="font-semibold text-on-band underline underline-offset-4 hover:decoration-2">
+            Codul civil
+          </a>
+          , art. 2.554, ar trebui să țină până la sfârșitul zilei de {until}. Nu știm dacă ministerul aplică regula, așa că cel mai sigur e să trimiți până pe{' '}
+          {formatDateRo(p.termen)}.
+        </p>
+      )}
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
         {p.email ? (
           <a

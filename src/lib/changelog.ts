@@ -33,9 +33,9 @@ export const CHANGELOG: ChangeDay[] = [
       {
         kind: 'nou',
         title: 'Ce scrie presa despre proiectele ministerelor',
-        text: 'Paginile proiectelor puse în consultare de ministere au acum secțiunea „În presă”, ca proiectele din Parlament. La ordonanța care ar lăsa statul să preia mine private pentru datorii, de exemplu, găsești criticile din presă, nu doar explicația ministerului. Păstrăm doar articolele care vorbesc chiar despre acel proiect și căutăm altele în fiecare zi lucrătoare.',
+        text: 'Paginile proiectelor puse în consultare de ministere au acum secțiunea „În presă”, ca proiectele din Parlament. La ordonanța care ar lăsa statul să preia mine private pentru datorii, de exemplu, găsești și criticile relatate de presă, nu doar explicația ministerului. Păstrăm doar articolele care vorbesc chiar despre acel proiect și căutăm altele în fiecare zi lucrătoare.',
         link: { href: '/guvern/guv-me-20261216-da1f9f', label: 'Proiectul despre mine și datorii' },
-        shot: { id: '2026-12-25-presa-ministere', alt: 'Pagina unui proiect de la Ministerul Energiei, cu secțiunea „În presă”: un articol Digi24 cu eticheta „Critic”' },
+        shot: { id: '2026-12-25-presa-ministere', alt: 'Pagina unui proiect de la Ministerul Energiei, cu secțiunea „În presă” și un articol Digi24 despre criticile aduse ordonanței' },
       },
       {
         kind: 'corectat',

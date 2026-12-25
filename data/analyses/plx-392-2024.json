@@ -2,7 +2,7 @@
   "billId": "Pl-x 392/2024",
   "slug": "plx-392-2024",
   "version": "initiator",
-  "updatedAt": "2026-12-03T13:04:34.301Z",
+  "updatedAt": "2026-12-25T07:44:34.431Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -12,136 +12,224 @@
     "memoSupplied": 10072,
     "marker": "SF-B5D54A50"
   },
+  "promptVersion": "22e2cc3b",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/plx-392-2024.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: fetch failed"
+    "textHash": "b5d54a506c069cb6",
+    "fetchedAt": "2026-12-04T07:58:29.010Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 3,
+    "articlesShown": 3,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 10963,
+    "truncated": false,
+    "included": true,
+    "key": "ea2e7002df1bc474"
   },
   "consensus": {
-    "riskScore": 5.3,
+    "riskScore": 5,
     "riskLevel": "yellow",
-    "plainTitle": "Firme private plătite din fondul de șomaj pentru fiecare om angajat, plus un „cupon” de 30% din salariul minim",
-    "summaryTlDr": "Ideea de a plăti furnizorii privați doar la rezultat e legitimă și există în alte state UE. Textul însă plătește la simpla angajare, fără durată minimă și fără mecanisme anti-fraudă, cu un declanșator ambiguu și fără o fișă financiară credibilă, așa că riscul de risipă a banilor din bugetul asigurărilor pentru șomaj este real.",
-    "initiatorClaim": "Inițiatorii afirmă că ANOFM nu mai are credibilitate, mai ales pentru persoanele calificate, și că serviciile private de plasare sunt mai eficiente. De aceea propun contractarea obligatorie a furnizorilor privați acolo unde șomajul depășește 2% și un cupon pentru cei care își caută loc de muncă, după modelele din Germania și Marea Britanie.",
-    "realityCheck": "Legea obligă agențiile județene să încheie, prin achiziție publică, contracte plătite per persoană plasată, cu un plafon de 30% din salariul minim. Introduce și un „cupon” pe care persoana nu îl încasează: îl decontează furnizorul privat după angajarea titularului, oricât ar dura acea angajare. Lipsesc durata minimă a angajării, recuperarea sumelor plătite necuvenit, interdicția de a cere taxe suplimentare de la candidat și precizarea ratei șomajului care declanșează obligația, deci firmele pot alege cazurile ușoare, iar angajările de o zi sau simulate pot fi plătite.",
+    "plainTitle": "Cupon pentru cei care caută de lucru, folosit doar la firme private de plasare",
+    "summaryTlDr": "Cine caută un loc de muncă poate primi un cupon de 30% din salariul minim, dar banii ajung la firma privată de plasare, după angajare. Ideea poate ajuta, însă textul nu cere ca angajarea să dureze și nu interzice plata de două ori pentru aceeași persoană.",
+    "initiatorClaim": "Inițiatorii spun că ANOFM nu mai inspiră încredere, mai ales persoanelor cu pregătire medie sau ridicată, și că firmele private specializate pot găsi mai eficient locuri de muncă potrivite.",
+    "realityCheck": "Persoana care caută de lucru nu primește bani în mână, ci un cupon valabil 6 luni, utilizabil doar la furnizori privați acreditați; poate cere altul abia la 3 ani după expirare. Cuponul se cere după înregistrarea la agenția din zona domiciliului sau reședinței, iar condiția de a fi avut acolo ultimul loc de muncă ori venituri îi poate lăsa fără cupon pe cei care caută primul loc de muncă sau s-au mutat recent. Contractele cu furnizori acreditați sunt permise și azi, dar proiectul le face obligatorii în județele cu șomaj peste 2%. Plata depinde de angajare, însă nu există o durată minimă a acesteia, așa că și un contract de câteva zile ar putea fi decontat.",
     "affectedGroups": [
       "Angajați & HR",
       "IMM & Antreprenori",
       "Toți cetățenii"
     ],
     "senatForm": {
-      "articleRef": "Art. I pct. 5 – art. 56^1 alin. (7)",
-      "proposalContent": "(7) Furnizorul decontează contravaloarea cuponului numai dacă acesta e valabil și numai după ce titularul a lucrat cel puțin 6 luni neîntrerupte cu contract individual de muncă la un angajator neafiliat furnizorului. Sumele decontate necuvenit se recuperează de la furnizor, iar acesta nu poate pretinde titularului alte sume pentru aceleași servicii.",
-      "argumentation": "Forma actuală plătește la simpla angajare, fără durată minimă. O angajare de o zi sau una simulată cu un angajator apropiat ar consuma bani din fondul de șomaj. Condiția de 6 luni, interdicția de afiliere, recuperarea sumelor și interdicția taxelor suplimentare leagă plata de rezultatul real urmărit de inițiatori și protejează fondul.",
-      "otherComments": "Art. 55 alin. (3) nu precizează ce rată a șomajului (ANOFM sau BIM-INS) declanșează obligația. Art. 56^1 alin. (2) îi poate exclude pe absolvenții fără loc de muncă anterior. Alin. (8) trebuie raportat la intrarea în vigoare. Art. 56 trebuie limitat la fonduri publice. Lipsesc fișa financiară și avizul Guvernului (art. 111, 138 alin. 5 din Constituție)."
+      "articleRef": "Art. 56^1 alin. (7)",
+      "proposalContent": "(7) Cuponul se decontează dacă angajarea are loc în perioada de valabilitate: 50% la angajare și 50% după 6 luni de muncă la același angajator. Pentru aceeași angajare nu se plătește și suma prevăzută la art. 55 alin. (4). Furnizorul nu poate cere beneficiarului sume suplimentare.",
+      "argumentation": "Textul actual permite decontarea integrală și pentru o angajare de câteva zile și nu interzice plata dublă, prin contract și prin cupon. Plata în două tranșe leagă banii din bugetul asigurărilor pentru șomaj de locuri de muncă stabile, iar interzicerea taxelor suplimentare îi protejează pe cei care caută de lucru.",
+      "otherComments": "Propun clarificarea condiției de localitate din art. 56^1 alin. (2), pentru a nu exclude absolvenții și persoanele mutate recent, precizarea sursei și datei pentru rata șomajului de 2% din art. 55 alin. (3) și prezentarea costului estimat al contractelor obligatorii, separat de cel al cupoanelor."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 83841,
+      "durationMs": 249205,
       "sourceEndMarker": "SF-B5D54A50",
       "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Cupoane de angajare și externalizare la privat a serviciilor ANOFM, fără garanții anti-fraudă",
-      "verdictShort": "Deși ideea parteneriatului cu furnizori privați și a voucherului de angajare este inspirată din modele europene utile, forma actuală lasă ușa larg deschisă fraudei din bani publici: decontarea se face imediat la angajare, fără nicio durată minimă a contractului de muncă și fără reguli privind conflictul de interese.",
-      "initiatorClaim": "Inițiatorii susțin că ANOFM nu are credibilitate și expertiză pentru persoanele cu pregătire medie sau ridicată și propun atragerea agențiilor private de recrutare prin contracte obligatorii și cupoane individuale, după modelul german, cu un impact bugetar estimat la circa 2 milioane lei/an.",
-      "realityCheck": "În realitate, proiectul obligă AJOFM-urile să încheie contracte de achiziție publică imediat ce șomajul județean depășește 2% și creează un drept deschis la un cupon de 30% din salariul minim brut pentru orice persoană în căutarea unui job (nu doar șomeri), fără plafon bugetar anual. Pentru că plata către firma privată nu depinde de menținerea omului la locul de muncă (ex. 3-6 luni), bugetul asigurărilor pentru șomaj poate fi drenat prin angajări de câteva zile sau prin decontarea unor recrutări care oricum s-ar fi produs.",
+      "plainTitle": "Bani publici pentru firme de recrutare, fără durată minimă de angajare",
+      "verdictShort": "Proiectul deschide o conductă necontrolată de bani publici către firme private de recrutare: statul le plătește 30% din salariul minim brut pentru fiecare persoană angajată, chiar și pentru un contract de o zi sau un job găsit fără ajutorul firmei. În plus, legea impune absurd regulile achizițiilor publice pentru servicii plătite din fonduri private și nu indică sursa de finanțare a cupoanelor.",
+      "initiatorClaim": "Inițiatorii susțin că ANOFM nu inspiră încredere și nu atrage persoanele cu studii medii sau superioare, motiv pentru care propun contractarea obligatorie a firmelor private acreditate și cupoane de angajare inspirate din Germania și Marea Britanie. Ei estimează un impact bugetar redus, de circa 2 milioane lei în primul an pentru aproximativ 2.000 de beneficiari, compensat prin taxele din noile angajări.",
+      "realityCheck": "Legea nr. 76/2002 permite deja AJOFM să lucreze cu furnizori privați acreditați, însă proiectul face contractarea obligatorie în orice județ cu șomaj peste 2% (fără a preciza dacă se folosește rata ANOFM sau INS) și introduce un cupon fix de 30% din salariul minim brut, încasat exclusiv de firma privată, nu de cetățean. Pentru că textul nu impune o durată minimă a angajării, nu verifică aportul real al firmei și nu interzice taxarea dublă (și a angajatorului, și a statului), schema este ușor de abuzat inclusiv pentru simple schimbări de job. Totodată, noul art. 56 obligă furnizorii plătiți din „alte fonduri decât bugetul asigurărilor pentru șomaj” să presteze serviciile în temeiul Legii nr. 98/2016 privind achizițiile publice, creând un blocaj juridic pentru recrutarea privată și proiectele ONG.",
+      "blindSpotsCaught": "Art. 55 alin. (5) plafonează costul per persoană plasată la 30% din salariul minim inclusiv din „alte fonduri”, ceea ce poate bloca decontările din proiecte europene (FSE+) pentru grupuri vulnerabile cu costuri reale mai mari. În plus, art. 33 alin. (1) lit. e) acoperă doar contractele încheiate de AJOFM cu furnizorii, nu și cupoanele bazate pe contractul dintre cetățean și firmă, iar art. 56^1 alin. (8) trimite regulile de decontare la un ordin al președintelui ANOFM în 60 de zile de la «aprobarea» legii (nu de la intrarea în vigoare), lăsând garanțiile anti-fraudă în afara legii.",
+      "constitutionalityNote": "Proiectul prezintă vulnerabilități serioase față de art. 138 alin. (5) și art. 111 alin. (1) din Constituție, deoarece creează o schemă neplafonată de cupoane în art. 56^1 fără a stabili expres sursa de finanțare și fără fișa financiară a Guvernului. Încalcă standardul de claritate și previzibilitate (art. 1 alin. 5) prin nedefinirea ratei șomajului de 2%, lipsa condițiilor minime de angajare pentru decontare, extinderea absurdă a Legii nr. 98/2016 la fonduri nepublice (art. 56) și delegarea regulilor esențiale de cheltuire a banului public către un ordin ANOFM. Condiționarea din art. 56^1 alin. (2) poate ridica și o problemă de egalitate (art. 16 alin. 1) pentru persoanele fără venituri anterioare în localitatea de reședință.",
+      "euLawNote": "Apar trei puncte de fricțiune cu dreptul UE: (1) art. 56 extinde aplicarea Legii nr. 98/2016 (care transpune Directiva 2014/24/UE privind achizițiile publice) la servicii finanțate din fonduri nepublice, generând o restricție disproporționată față de Directiva 2006/123/CE privind serviciile; (2) plata unei sume fixe de 30% din salariul minim exclusiv către firme private, fără licitație și fără interdicția dublei taxări a angajatorului, prezintă riscuri de ajutor de stat indirect și supracompensare (art. 107 TFUE); (3) plafonarea costului din «alte fonduri» (art. 55 alin. 5) poate intra în conflict cu regulile de eligibilitate ale proiectelor FSE+ (Regulamentul (UE) 2021/1060).",
       "affectedGroups": [
         "Angajați & HR",
         "IMM & Antreprenori",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Lipsa oricărei garanții de retenție și anti-fraudă (Art. 55 alin. 4 și Art. 56^2 alin. 7): furnizorii privați își încasează banii publici (până la 30% din salariul minim brut per persoană) imediat după încadrarea în muncă, fără condiția unei durate minime a contractului, a normei de lucru sau a absenței legăturilor de afiliere cu angajatorul.",
-        "Obligație vagă de externalizare la pragul de 2% șomaj (Art. 55 alin. 3): AJOFM-urile sunt obligate să contracteze privați când șomajul județean depășește 2% (situație prezentă în majoritatea județelor), fără a se preciza metodologia de calcul (ANOFM vs. INS), perioada de referință sau bugetul alocat.",
-        "Risc de blocare a proiectelor private și ONG prin extinderea achizițiilor publice (Art. 56): textul impune prestarea în temeiul Legii nr. 98/2016 inclusiv pentru servicii finanțate din «alte fonduri» decât bugetul asigurărilor pentru șomaj, deși entitățile private nu sunt autorități contractante.",
-        "Drept bugetar deschis fără plafon și fără sursă de finanțare (Art. 56^2 alin. 1-2): cuponul poate fi cerut de orice persoană în căutarea unui loc de muncă (nu doar șomeri), contrazicând estimarea minimală de 2.000 de beneficiari/an din expunerea de motive; în plus, condiția privind ultimul loc de muncă sau veniturile în localitatea de domiciliu/reședință este ambiguă și poate exclude navetiștii sau absolvenții.",
-        "Scăpări tehnice de legiferare (Art. 55 alin. 7 și Art. 56^2 alin. 8): lista furnizorilor acreditați se actualizează doar anual pe site-ul ANOFM, iar termenul de 60 de zile pentru ordinul de decontare curge eronat «de la aprobarea prezentei legi», nu de la intrarea în vigoare."
+        "Risc major de fraudare a bugetului de șomaj prin angajări de o zi sau fictive (art. 55 alin. 4 și art. 56^1 alin. 7): firmele private acreditate decontează 30% din salariul minim brut per persoană imediat „după încadrarea în muncă”, fără o durată minimă obligatorie a contractului, fără prag de normă de lucru, fără dovada că firma a intermediat efectiv angajarea și fără interdicție de a taxa simultan angajatorul ori de a plasa oameni la firme afiliate.",
+        "Cheltuieli publice neplafonate fără sursă stabilită de finanțare (art. 56^1 și art. 55 alin. 3): orice persoană în căutarea unui loc de muncă — inclusiv salariați activi care doar își schimbă jobul — poate cere un cupon fix de 30% din salariul minim, ceea ce infirmă estimarea de 2.000 de beneficiari/an, iar art. 56^1 nu indică bugetul din care se suportă cupoanele.",
+        "Blocaj juridic pentru firmele de recrutare și ONG-urile finanțate din fonduri private (art. 56): deși acreditarea ANOFM există deja în lege, proiectul adaugă obligația ca serviciile finanțate din „alte fonduri decât bugetul asigurărilor pentru șomaj” să fie prestate „în temeiul Legii nr. 98/2016 privind achizițiile publice”, o regulă imposibil de aplicat în contracte private fără autoritate contractantă.",
+        "Prag neclar pentru licitațiile obligatorii și risc de excludere a unor cetățeni (art. 55 alin. 3 și art. 56^1 alin. 2): AJOFM este obligată să contracteze firme private când șomajul județean depășește 2%, fără a defini indicatorul (ANOFM vs. INS) sau perioada de referință, iar formularea privind ultimul loc de muncă sau veniturile din localitatea de reședință îi poate exclude de la cupon pe tinerii absolvenți sau pe cei mutați recent în alt oraș."
       ],
-      "blindSpotsCaught": "Textul nu interzice expres dubla finanțare pentru aceeași persoană plasată (cumulul dintre contractul pe achiziție publică din art. 55 și decontarea cuponului individual din art. 56^2). În plus, spre deosebire de modelul german invocat în expunerea de motive (unde voucherul AVGS se plătește în tranșe după 6 săptămâni și 6 luni de angajare efectivă), proiectul românesc a preluat doar plata, eliminând filtrele de performanță.",
-      "constitutionalityNote": "Proiectul prezintă vulnerabilități serioase față de Art. 1 alin. (5) din Constituție (calitatea și previzibilitatea legii), din cauza omiterii metodologiei pentru pragul de 2% șomaj, a formulării contradictorii din art. 56 privind aplicarea Legii nr. 98/2016 pe «alte fonduri», a delegării condițiilor esențiale de decontare către un simplu ordin al președintelui ANOFM și a termenului raportat la «aprobarea legii». De asemenea, contravine Art. 138 alin. (5) din Constituție, instituind cheltuieli bugetare potențial masive (drept la cerere fără plafon) fără indicarea sursei de finanțare și fără o fișă financiară credibilă.",
-      "euLawNote": "Nu intră sub incidența Directivei (UE) 2015/1535 (TRIS), deoarece nu reglementează servicii digitale sau standarde tehnice. Ridică însă posibile riscuri pe Directiva Servicii (2006/123/CE) și principiul proporționalității din piața unică: condiționarea accesului la finanțări din «alte fonduri» de acreditarea exclusivă la ANOFM și actualizarea doar anuală a listei publice pot dezavantaja prestatorii noi sau transfrontalieri din UE. Totodată, în absența regulilor privind conflictul de interese, cuponul poate degenera în subvenționare indirectă a angajatorilor (incidență potențială art. 107 TFUE privind ajutorul de stat).",
       "senatForm": {
-        "articleRef": "Art. I pct. 3 (art. 55) și pct. 5 (art. 56^2)",
-        "proposalContent": "La art. 55 alin. (4) și art. 56^2 alin. (7), decontarea se va face în tranșe, condiționat de menținerea raportului de muncă minimum 6 luni, cu interzicerea dublei decontări și a conflictului de interese între furnizor și angajator. La art. 56, limitați aplicarea Legii 98/2016 strict la autoritățile contractante.",
-        "argumentation": "Fără o durată minimă a angajării (ca în modelul german invocat), plata imediată la semnare creează un risc major de fraudă prin angajări fictive sau de câteva zile. De asemenea, obligarea aplicării Legii 98/2016 pe «alte fonduri» la art. 56 blochează nejustificat proiectele private/ONG. Aceste garanții protejează bugetul șomajului și clarifică legea.",
-        "otherComments": "Clarificați în art. 55 alin. (3) metodologia și perioada de calcul pentru pragul de 2% șomaj, actualizați lunar (nu anual) lista furnizorilor acreditați (alin. 7), corectați la art. 56^2 alin. (8) «de la aprobarea» cu «de la intrarea în vigoare» și solicitați fișa financiară conform art. 138 alin. (5) din Constituție."
+        "articleRef": "Art. I, pct. 3, 4 și 5 (art. 55, 56 și 56^1)",
+        "proposalContent": "Art. 55(4), 56^1(7): decontare după min. 6 luni de angajare cu normă întreagă, cu dovada plasării, fără dublă taxare sau firme afiliate. Art. 55(3): definiți pragul de 2% ca rată ANOFM. Art. 56: eliminați Legea 98/2016 pentru fonduri private. Art. 56^1: indicați sursa de finanțare și limitați cuponul la șomeri.",
+        "argumentation": "Fără durată minimă de angajare și reguli anti-fraudă, statul ar putea plăti 30% din salariul minim pentru angajări de o zi sau joburi găsite fără aportul firmei. Impunerea Legii 98/2016 pentru fonduri private (art. 56) blochează firmele și ONG-urile, iar lipsa sursei de finanțare și a pragului clar încalcă art. 138(5) și 1(5) din Constituție.",
+        "otherComments": "Clarificați art. 56^1(2) ca să nu îi excludă pe absolvenții sau navetiștii fără venituri anterioare în localitatea de reședință. La art. 55(5), exceptați proiectele din fonduri europene de la plafonul de 30%. La art. 55(7), actualizați lista firmelor acreditate lunar, nu anual, iar la art. 56^1(8) înlocuiți «aprobarea» cu «intrarea în vigoare»."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "durationMs": 68339,
+      "modelId": "claude-opus-5-6",
+      "durationMs": 34475,
       "sourceEndMarker": "SF-B5D54A50",
-      "riskScore": 5,
+      "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Firme private plătite din fondul de șomaj pentru fiecare om angajat, plus un „cupon” de 30% din salariul minim",
-      "verdictShort": "Ideea de a plăti furnizorii privați doar la rezultat e legitimă și există în alte state UE. Textul însă plătește la simpla angajare, fără durată minimă și fără mecanisme anti-fraudă, cu un declanșator ambiguu și fără o fișă financiară credibilă, așa că riscul de risipă a banilor din bugetul asigurărilor pentru șomaj este real.",
-      "initiatorClaim": "Inițiatorii afirmă că ANOFM nu mai are credibilitate, mai ales pentru persoanele calificate, și că serviciile private de plasare sunt mai eficiente. De aceea propun contractarea obligatorie a furnizorilor privați acolo unde șomajul depășește 2% și un cupon pentru cei care își caută loc de muncă, după modelele din Germania și Marea Britanie.",
-      "realityCheck": "Legea obligă agențiile județene să încheie, prin achiziție publică, contracte plătite per persoană plasată, cu un plafon de 30% din salariul minim. Introduce și un „cupon” pe care persoana nu îl încasează: îl decontează furnizorul privat după angajarea titularului, oricât ar dura acea angajare. Lipsesc durata minimă a angajării, recuperarea sumelor plătite necuvenit, interdicția de a cere taxe suplimentare de la candidat și precizarea ratei șomajului care declanșează obligația, deci firmele pot alege cazurile ușoare, iar angajările de o zi sau simulate pot fi plătite.",
+      "plainTitle": "Cupon pentru cei care caută de lucru, folosit doar la firme private de plasare",
+      "verdictShort": "Cine caută un loc de muncă primește un cupon de 30% din salariul minim, dar banii ajung la firma privată de plasare, după angajare. Ideea poate ajuta, însă textul nu cere ca angajarea să dureze și nu interzice plata de două ori pentru aceeași persoană.",
+      "initiatorClaim": "Inițiatorii spun că ANOFM nu mai inspiră încredere, mai ales persoanelor cu pregătire medie sau ridicată, și că firmele private specializate pot găsi mai eficient locuri de muncă potrivite.",
+      "realityCheck": "Persoana care caută de lucru nu primește bani în mână, ci un cupon valabil 6 luni, utilizabil doar la furnizori privați acreditați; poate cere altul abia la 3 ani după expirare. Contractele cu furnizori acreditați sunt permise și azi, dar proiectul le face obligatorii în județele cu șomaj peste 2%. Plata depinde de angajare, însă nu există o durată minimă a acesteia, așa că și un contract de câteva zile ar putea fi decontat.",
+      "blindSpotsCaught": "Estimarea de circa 2 milioane lei/an acoperă doar aproximativ 2.000 de cupoane și nu prezintă separat costul contractelor obligatorii din art. 55. În plus, noul art. 56 trimite la Legea achizițiilor publice pentru toate serviciile plătite din „alte fonduri”, fără să excludă expres banii privați, deși acea lege vizează în principal autoritățile contractante. Alin. (3) și (4) ale art. 55 figurează azi ca abrogate, iar proiectul le refolosește numerotarea.",
+      "constitutionalityNote": "Scopul este compatibil cu protecția socială a muncii (art. 41) și cu dreptul la ajutor de șomaj (art. 47), iar textul nu conține o regulă retroactivă. Punctele vulnerabile sunt claritatea legii (art. 1 alin. (5)), din cauza condiției de localitate, a pragului de 2% și a trimiterii la achiziții publice, și fundamentarea cheltuielii (art. 138 alin. (5)), deoarece costul contractelor obligatorii nu este explicat. Sunt riscuri de redactare și fundamentare, nu o neconstituționalitate evidentă.",
+      "euLawNote": "Pentru contractele încheiate de agenții este relevantă Directiva 2014/24/UE privind achizițiile publice, transpusă prin Legea nr. 98/2016: contractele care intră sub incidența ei trebuie atribuite transparent și cu tratament egal al furnizorilor. Pentru cupoane contează și libera circulație a lucrătorilor și a serviciilor: în cauza C-208/05, ITC, despre voucherul german, Curtea de Justiție a UE a considerat problematică limitarea plății la locuri de muncă din statul respectiv. Proiectul nu prevede expres o asemenea limitare, iar procedura de decontare nu ar trebui să o introducă.",
       "affectedGroups": [
         "Angajați & HR",
-        "IMM & Antreprenori",
-        "Toți cetățenii"
+        "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Art. 56^1 alin. (7) condiționează decontarea cuponului doar de valabilitate și de „încadrarea în muncă” a titularului. Nu cere o durată minimă a contractului, nu exclude angajatorii afiliați furnizorului și nu prevede recuperarea sumelor, ceea ce deschide calea unor angajări fictive sau de câteva zile plătite din bugetul asigurărilor pentru șomaj.",
-        "Art. 55 alin. (3) face contractarea obligatorie când „rata șomajului este mai mare de 2% la nivelul județului”, fără să spună dacă e vorba de rata înregistrată la ANOFM sau de rata BIM calculată de INS. Pragul este foarte jos și ar declanșa obligația în majoritatea județelor, iar textul nu stabilește nici volumul minim, nici durata contractelor.",
-        "Art. 56 impune aplicarea Legii nr. 98/2016 și serviciilor „finanțate din alte fonduri decât bugetul asigurărilor pentru șomaj”. Formularea poate include fonduri europene gestionate de beneficiari care nu sunt autorități contractante, ba chiar fonduri private, și astfel devine inaplicabilă sau absurdă.",
-        "Contradicție internă: art. 55 alin. (1) permite finanțarea din bugetul asigurărilor pentru șomaj numai pe bază de contracte de achiziție publică, în timp ce cuponul din art. 56^1 se plătește în baza unui contract privat între persoană și furnizor (alin. 6), fără achiziție publică.",
-        "Art. 56^1 alin. (2) preia condiția „dacă a avut ultimul loc de muncă ori a realizat venituri în acea localitate”. Astfel îi poate exclude pe absolvenți și pe cei fără istoric de muncă, adică exact categoriile care au cea mai mare nevoie de sprijin, precum și pe cei care au lucrat în altă localitate.",
-        "Art. 55 alin. (5) și art. 56^1 alin. (1) leagă costul de salariul minim brut, deci cheltuiala crește automat la fiecare majorare a acestuia. Estimarea din expunerea de motive (circa 2 mil. lei/an pentru 2.000 de persoane) nu acoperă nici măcar cupoanele la nivelul actual al salariului minim și ignoră complet contractele obligatorii din art. 55 alin. (3)."
+        "Cei care caută de lucru nu sunt protejați de costuri suplimentare: art. 56^1 alin. (6) îi pune să încheie contract cu furnizorul, dar textul nu interzice taxe peste valoarea cuponului și nu spune cine plătește dacă angajarea nu are loc ori cuponul expiră.",
+        "Unii solicitanți pot rămâne fără cupon: art. 56^1 alin. (2) leagă înregistrarea de domiciliu sau reședință, „dacă a avut ultimul loc de muncă ori a realizat venituri în acea localitate”. Formularea este neclară pentru absolvenții fără venituri și pentru cei care s-au mutat recent.",
+        "Banii publici se pot plăti pentru angajări de scurtă durată: art. 55 alin. (4) și art. 56^1 alin. (7) cer doar plasarea sau încadrarea în muncă, fără perioadă minimă, normă minimă ori recuperarea sumei dacă persoana pleacă imediat.",
+        "Aceeași angajare ar putea fi plătită de două ori: o dată prin contractul cu agenția (cel mult 30% din salariul minim, art. 55 alin. (5)) și o dată prin cupon (30%, art. 56^1). Niciun articol nu interzice cumulul.",
+        "Obligația de a contracta apare la un șomaj județean de peste 2% (art. 55 alin. (3)), dar textul nu spune ce statistică se folosește, la ce dată se măsoară rata și ce se întâmplă dacă nu există furnizori sau buget."
       ],
-      "blindSpotsCaught": "„Prima individuală” din art. 56^1 nu ajunge niciodată la persoană: e de fapt o plată către furnizor, iar denumirea creează confuzie fiscală și juridică. Textul nu interzice furnizorului să ceară bani în plus de la candidat peste valoarea cuponului. Art. 56^1 alin. (8) raportează termenul de 60 de zile la „aprobarea” legii, nu la intrarea ei în vigoare. Art. 55 alin. (3), care obligă la contractare, și alin. (6), care spune că furnizorii „pot” presta servicii „la solicitarea” agențiilor „pentru anumite domenii” nedefinite, sunt incoerente între ele. Cuponul se acordă oricărei „persoane în căutarea unui loc de muncă”, deci și angajaților care vor doar să-și schimbe jobul, din fondul de șomaj. Pauza de 3 ani dintre cupoane nu are nicio justificare în expunerea de motive.",
-      "constitutionalityNote": "Previzibilitatea normei (art. 1 alin. 5) este afectată de pragul ambiguu din art. 55 alin. (3), de sfera nedefinită a art. 56 și de contradicția dintre art. 55 alin. (1) și art. 56^1. Propunerea generează cheltuieli noi din bugetul asigurărilor pentru șomaj, deci sunt incidente art. 111 alin. (1) teza finală (punctul de vedere obligatoriu al Guvernului) și art. 138 alin. (5) (sursa de finanțare). Conform jurisprudenței constante a CCR, lipsa fișei financiare și a sursei de finanțare poate atrage neconstituționalitatea extrinsecă, iar estimarea sumară din expunerea de motive nu satisface cerințele Legii nr. 500/2002 și ale Legii nr. 69/2010. Condiția de domiciliu sau de venituri anterioare din art. 56^1 alin. (2) ridică probleme de egalitate (art. 16) față de persoanele fără istoric de muncă. Externalizarea în sine nu încalcă Constituția.",
-      "euLawNote": "Directiva (UE) 2018/958 privind testul de proporționalitate are relevanță redusă, deoarece activitatea furnizorilor de servicii de ocupare nu e o profesie reglementată în sensul directivei. Acreditarea de către ANOFM rămâne totuși o schemă de autorizare care trebuie să respecte art. 9–10 și 16 din Directiva 2006/123: criterii nediscriminatorii și recunoașterea furnizorilor din alte state membre, aspecte pe care textul nu le abordează. Pentru contractele din art. 55 se aplică Directiva 2014/24/UE, unde serviciile de plasare intră de regulă în regimul simplificat pentru servicii sociale (art. 74–77). Plata la preț de piață, prin procedură competitivă, nu ar trebui să constituie ajutor de stat. Directiva TRIS (UE) 2015/1535 nu e incidentă, pentru că nu se reglementează servicii ale societății informaționale sau reguli tehnice. Modelul voucherului există în Germania (Vermittlungsgutschein, actual AVGS), dar acolo plata este eșalonată și condiționată de o durată minimă a angajării, garanție care lipsește aici.",
       "senatForm": {
-        "articleRef": "Art. I pct. 5 – art. 56^1 alin. (7)",
-        "proposalContent": "(7) Furnizorul decontează contravaloarea cuponului numai dacă acesta e valabil și numai după ce titularul a lucrat cel puțin 6 luni neîntrerupte cu contract individual de muncă la un angajator neafiliat furnizorului. Sumele decontate necuvenit se recuperează de la furnizor, iar acesta nu poate pretinde titularului alte sume pentru aceleași servicii.",
-        "argumentation": "Forma actuală plătește la simpla angajare, fără durată minimă. O angajare de o zi sau una simulată cu un angajator apropiat ar consuma bani din fondul de șomaj. Condiția de 6 luni, interdicția de afiliere, recuperarea sumelor și interdicția taxelor suplimentare leagă plata de rezultatul real urmărit de inițiatori și protejează fondul.",
-        "otherComments": "Art. 55 alin. (3) nu precizează ce rată a șomajului (ANOFM sau BIM-INS) declanșează obligația. Art. 56^1 alin. (2) îi poate exclude pe absolvenții fără loc de muncă anterior. Alin. (8) trebuie raportat la intrarea în vigoare. Art. 56 trebuie limitat la fonduri publice. Lipsesc fișa financiară și avizul Guvernului (art. 111, 138 alin. 5 din Constituție)."
+        "articleRef": "Art. 56^1 alin. (7)",
+        "proposalContent": "(7) Cuponul se decontează dacă angajarea are loc în perioada de valabilitate: 50% la angajare și 50% după 6 luni de muncă la același angajator. Pentru aceeași angajare nu se plătește și suma prevăzută la art. 55 alin. (4). Furnizorul nu poate cere beneficiarului sume suplimentare.",
+        "argumentation": "Textul actual permite decontarea integrală și pentru o angajare de câteva zile și nu interzice plata dublă, prin contract și prin cupon. Plata în două tranșe leagă banii din bugetul asigurărilor pentru șomaj de locuri de muncă stabile, iar interzicerea taxelor suplimentare îi protejează pe cei care caută de lucru.",
+        "otherComments": "Propun clarificarea condiției de localitate din art. 56^1 alin. (2), pentru a nu exclude absolvenții și persoanele mutate recent, precizarea sursei și datei pentru rata șomajului de 2% din art. 55 alin. (3) și prezentarea costului estimat al contractelor obligatorii, separat de cel al cupoanelor."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "durationMs": 88149,
+      "modelId": "gpt-6.1-sol",
+      "durationMs": 78870,
       "sourceEndMarker": "SF-B5D54A50",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Servicii private de găsire a unui loc de muncă, plătite din fonduri publice",
-      "verdictShort": "Proiectul poate îmbunătăți accesul la servicii de ocupare, dar obligă agențiile să contracteze servicii fără garanții suficiente privind rezultatele durabile și evitarea plăților duble. Riscul principal este folosirea ineficientă a banilor publici, nu instituirea unui monopol sau a unor sancțiuni.",
-      "initiatorClaim": "Inițiatorii susțin că ANOFM nu răspunde suficient nevoilor persoanelor care caută de lucru, inclusiv celor cu pregătire medie sau superioară. Propun implicarea furnizorilor privați și cupoane pentru servicii care duc la angajare.",
-      "realityCheck": "Art. I pct. 3 obligă agențiile să contracteze furnizori acreditați când șomajul județean depășește 2%, cu plata în funcție de persoanele plasate și un plafon per persoană de 30% din salariul minim brut. Cuponul introdus la pct. 5 are aceeași valoare, dar reprezintă decontarea serviciului furnizorului după angajare, nu bani disponibili liber persoanei. Textul nu interzice expres decontarea aceleiași plasări prin ambele mecanisme și nu cere menținerea locului de muncă pentru o perioadă minimă.",
+      "plainTitle": "Agenții private plătite pentru angajări și cupoane pentru cei care caută de lucru",
+      "verdictShort": "Persoanele care caută primul loc de muncă sau se mută în altă localitate riscă să fie excluse de la cupon prin condiția privind munca ori veniturile anterioare. Colaborarea cu furnizorii privați poate ajuta angajarea, dar proiectul lasă neclarități importante privind accesul, contractarea și decontarea.",
+      "initiatorClaim": "Inițiatorii vor servicii de ocupare mai eficiente, inclusiv pentru persoanele cu pregătire medie sau ridicată, prin implicarea furnizorilor privați. Propun contractarea obligatorie peste un prag județean de șomaj și cupoane individuale decontate după angajare.",
+      "realityCheck": "Cuponul nu este o sumă încasată liber de persoana angajată: furnizorul privat îl decontează după încadrarea acesteia în muncă, iar condiția teritorială poate restrânge accesul persoanelor fără muncă sau venituri anterioare în localitatea respectivă. Legea permite deja contractarea furnizorilor acreditați; proiectul introduce obligația contractării când șomajul județean depășește 2%, plata după numărul persoanelor plasate și plafonul de 30% din salariul minim. Separat, noua formulare a art. 56 trimite la achiziții publice pentru servicii finanțate din orice alte fonduri, fără să delimiteze fondurile private și fără să clarifice relația cu alegerea furnizorului de către titularul cuponului.",
+      "blindSpotsCaught": "Cuponul expirat fără folosire produce aceeași perioadă de așteptare ca unul utilizat: trei ani calculați după expirare, nu după emitere. Totodată, contractul încheiat de beneficiar cu furnizorul nu devine automat o achiziție publică doar pentru că serviciul este ulterior decontat; trimiterea generală din art. 56 trebuie corelată cu acest mecanism.",
+      "constitutionalityNote": "Principalele riscuri țin de art. 1 alin. (5): condiția teritorială ambiguă, indicatorul nedefinit de șomaj și raportul dintre cele două mecanisme de plată reduc previzibilitatea. Condiționarea accesului la cupon de activitatea anterioară în localitate necesită o justificare obiectivă în raport cu art. 16 și cu protecția socială a muncii prevăzută de art. 41 alin. (2); diferența de tratament nu este automat neconstituțională. Pentru obligațiile financiare noi sunt relevante art. 111 alin. (1), privind solicitarea informării Guvernului când se modifică prevederile bugetului asigurărilor sociale de stat, și art. 138 alin. (5), privind stabilirea sursei de finanțare. Nu rezultă o aplicare retroactivă, eliminarea unor drepturi existente sau sancțiuni penale pentru care art. 23 alin. (12) să fie incident.",
+      "euLawNote": "Directiva 2014/24/UE este relevantă pentru contractele de servicii care îndeplinesc condițiile sale de aplicare, inclusiv cele privind autoritatea contractantă, obiectul și pragurile; Legea nr. 98/2016 reglementează achizițiile la nivel național. Finanțarea din alte fonduri decât bugetul șomajului nu justifică singură aplicarea procedurilor de achiziție oricărui contract privat. Mecanismul cupoanelor trebuie delimitat de achizițiile agențiilor, în funcție de modul efectiv de selectare și contractare a furnizorilor. Nu rezultă instituirea unei profesii reglementate care să declanșeze Directiva (UE) 2018/958 sau a unor reguli tehnice pentru produse ori servicii ale societății informaționale care să impună notificarea TRIS potrivit Directivei (UE) 2015/1535.",
       "affectedGroups": [
-        "IMM & Antreprenori",
-        "Angajați & HR"
+        "Angajați & HR",
+        "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Art. I pct. 3, art. 55 alin. (3): depășirea pragului de 2% declanșează obligația contractării, fără precizarea indicatorului de șomaj, a sursei statistice, a perioadei de referință sau a termenului de conformare. Obligația nu stabilește însă un volum minim de servicii.",
-        "Art. I pct. 3 și 5: plata contractuală și cuponul coexistă fără o regulă expresă împotriva dublei decontări a aceleiași angajări. Nu este impusă o durată minimă a raportului de muncă, ceea ce poate recompensa și plasări foarte scurte.",
-        "Art. I pct. 4, art. 56: trimiterea la Legea nr. 98/2016 pentru servicii finanțate din orice alte fonduri decât bugetul șomajului este prea generală. Trebuie clarificat că achizițiile publice se aplică numai contractelor care intră în domeniul legii respective, evitând interpretarea că și contractele integral private ar necesita asemenea proceduri.",
-        "Art. I pct. 5 alin. (4) și (7): cuponul expiră după 6 luni, iar decontarea presupune un cupon încă valabil. Nu este clar protejat furnizorul care obține angajarea înainte de expirare, dar solicită decontarea ulterior; un nou cupon poate fi cerut abia după 3 ani de la expirarea celui anterior, inclusiv dacă acesta nu a fost utilizat.",
-        "Plata exclusiv după plasare poate încuraja furnizorii să selecteze persoanele cel mai ușor de angajat. Textul nu introduce stimulente distincte pentru cazurile dificile și nici criterii privind calitatea sau stabilitatea angajării.",
-        "Expunerea estimează aproximativ 2 milioane lei anual și 2.000 de utilizatori în primul an, dar nu prezintă distinct costul contractării obligatorii, administrarea cupoanelor și evoluția cheltuielilor odată cu salariul minim. Veniturile fiscale viitoare invocate nu constituie, singure, o finanțare certă.",
-        "Art. I pct. 5 alin. (8): termenul de 60 de zile pentru ordin curge de la «aprobarea» legii, reper juridic imprecis. Ordinul privește decontarea; condițiile esențiale de eligibilitate, cumul și rezultat trebuie stabilite în lege."
+        "Acces restrictiv la noul sprijin: articolul privind cuponul, alin. (2), condiționează înregistrarea de existența ultimului loc de muncă ori a unor venituri în localitatea respectivă. Nu este clar dacă această condiție privește numai înregistrarea la reședință sau și la domiciliu; persoanele care caută primul serviciu ori se mută pot fi excluse.",
+        "Cuponul finanțează serviciul furnizorului, nu o primă disponibilă în numerar pentru beneficiar: valoarea este exact 30% din salariul minim, valabilitatea este de șase luni, iar un nou cupon poate fi solicitat numai după trei ani de la expirarea precedentului. Textul nu diferențiază între un cupon folosit și unul expirat fără utilizare, astfel încât și acesta din urmă declanșează așteptarea.",
+        "Art. I pct. 4 extinde formularea art. 56 prin trimiterea la Legea nr. 98/2016 inclusiv pentru servicii finanțate din alte fonduri decât bugetul șomajului. Citită literal, regula poate împovăra contracte finanțate privat; acreditarea ANOFM era deja obligatorie și nu reprezintă o barieră nou introdusă.",
+        "Art. 55 alin. (3) propus obligă agențiile să contracteze peste pragul de 2%, dar nu identifică indicatorul de șomaj, sursa, perioada de referință sau termenul pentru declanșarea contractării. Expunerea discută statistici diferite, fără ca textul normativ să aleagă una.",
+        "Art. 55 alin. (4)-(5) condiționează plata de plasare și plafonează costul la 30% din salariul minim. Nu precizează durata minimă ori timpul de lucru al angajării; mecanismul poate încuraja angajări foarte scurte și selectarea candidaților ușor de plasat, în detrimentul celor care au nevoie de sprijin mai costisitor.",
+        "Cele două mecanisme pot finanța servicii pentru aceeași persoană, dar proiectul nu clarifică relația dintre plata contractuală și decontarea cuponului. Această necorelare justifică o regulă expresă împotriva decontării aceluiași serviciu de două ori; nu înseamnă că regulile generale privind utilizarea fondurilor publice dispar.",
+        "Estimarea din expunerea de motive, de aproximativ două milioane lei anual, nu detaliază separat costul contractării obligatorii, administrarea cupoanelor și creșterea numărului beneficiarilor. Art. 33 permite finanțarea serviciilor din bugetul șomajului, dar plafonarea costului individual nu limitează singură cheltuiala totală.",
+        "La final, termenul de 60 de zile pentru ordinul ANOFM curge de la «aprobarea» legii, moment insuficient determinat. Nu există o regulă tranzitorie pentru intervalul dintre intrarea în vigoare și adoptarea procedurii; numerotarea articolului nou trebuie, de asemenea, redactată fără echivoc."
       ],
-      "blindSpotsCaught": "Modificarea art. 56 poate crea incertitudine chiar pentru serviciile plătite din fonduri private, prin introducerea unei trimiteri generale la achizițiile publice. Separat, regula reemiterii cuponului se raportează la expirare, nu la utilizare: și persoana care nu obține niciun serviciu decontat poate rămâne fără un nou cupon timp de 3 ani după expirare. Numerotarea noului articol este neclară în extragerea furnizată și trebuie verificată în original.",
-      "constitutionalityNote": "Obiectivul sprijinirii ocupării este compatibil cu art. 41 din Constituție, iar colaborarea cu furnizori privați nu este neconstituțională prin ea însăși. Problemele de previzibilitate privind pragul statistic, decontarea și aplicarea achizițiilor publice interesează art. 1 alin. (5). Diferențierea teritorială poate avea o justificare obiectivă prin nivelul șomajului, dar necesită criterii verificabile în raport cu art. 16. Pentru art. 138 alin. (5) trebuie verificată finanțarea efectivă a cheltuielilor suplimentare, iar pentru art. 111 alin. (1), solicitarea informării Guvernului în condițiile constituționale; documentele furnizate nu permit constatarea unei încălcări procedurale. Art. 23 alin. (12) nu este incident direct: proiectul nu instituie pedepse.",
-      "euLawNote": "Nu rezultă un monopol sau o nouă cerință de calificare profesională: acreditarea este prezentată ca un mecanism deja existent. Directiva (UE) 2018/958 privește restricțiile asupra accesului la profesii reglementate sau exercitării lor, nu orice condiție de contractare; aplicabilitatea sa nu poate fi dedusă numai din existența acreditării. Directiva (UE) 2015/1535 nu apare incidentă: proiectul nu reglementează specific servicii ale societății informaționale, iar publicarea listei furnizorilor pe internet nu este suficientă pentru declanșarea TRIS. Achizițiile trebuie să respecte transparența, egalitatea de tratament și proporționalitatea în domeniul aplicabil al Legii nr. 98/2016 și al Directivei 2014/24/UE. Plata exclusiv după rezultat poate dezavantaja furnizorii mici prin necesarul de finanțare inițială, fără ca aceasta să demonstreze automat o încălcare a dreptului UE.",
       "senatForm": {
-        "articleRef": "Art. I pct. 3 – art. 55 alin. (4)",
-        "proposalContent": "(4) Plata se face o singură dată pentru aceeași persoană și aceeași încadrare în muncă, după menținerea raportului de muncă cel puțin 3 luni. Decontarea serviciilor în baza contractului cu agenția nu se cumulează cu decontarea cuponului pentru aceeași încadrare în muncă.",
-        "argumentation": "Textul condiționează plata de un rezultat verificabil și durabil și exclude dubla finanțare a aceleiași angajări prin contract și cupon. Reduce stimulentul pentru plasări foarte scurte și protejează bugetul fără a exclude participarea furnizorilor acreditați.",
-        "otherComments": "Evaluarea privește textul furnizat; forma actuală, avizele și documentele bugetare nu au putut fi verificate online. Propunerea poate fi trimisă Comisiei pentru muncă și protecție socială a Camerei Deputaților, pentru eventuala preluare de către un deputat."
+        "articleRef": "Art. I pct. 4 – art. 56 din Legea nr. 76/2002",
+        "proposalContent": "Art. 56. Serviciile specializate pentru stimularea ocupării forței de muncă, finanțate din alte fonduri decât bugetul asigurărilor pentru șomaj, se prestează numai de furnizori acreditați de Agenția Națională pentru Ocuparea Forței de Muncă. Legea nr. 98/2016 se aplică numai contractelor care intră în domeniul său de aplicare.",
+        "argumentation": "Acreditarea este deja obligatorie. Trimiterea necondiționată la achiziții publice poate bloca servicii plătite din fonduri private și creează incertitudine pentru contractele titularilor de cupoane. Amendamentul păstrează acreditarea și procedurile obligatorii, fără a extinde aceste proceduri la orice contract privat.",
+        "otherComments": "Sunt necesare amendamente distincte pentru accesul persoanelor fără activitate anterioară în localitate, cupoanele expirate neutilizate, evitarea dublei decontări și fundamentarea bugetară. Termenul pentru ordinul ANOFM trebuie calculat de la intrarea în vigoare. Propunerea poate fi preluată de un deputat în comisia pentru muncă a Camerei Deputaților."
       },
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "history": [
+    {
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-12-03T13:04:34.301Z",
+      "method": "whole-text-v1",
+      "textChars": 5379,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5",
+      "scores": {
+        "agy": 6,
+        "claude": 5,
+        "codex": 5
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-25T07:44:34.431Z",
+      "reasons": [
+        "model"
+      ]
+    }
+  ],
+  "check": {
+    "analysis": "2026-12-25T07:44:34.431Z",
+    "checkedAt": "2026-12-25T08:28:09.453Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Cine caută un loc de muncă primește un cupon de 30% din salariul minim, dar banii ajung la firma privată de plasare, după angajare. Ideea poate ajuta, însă textul nu cere ca angajarea să dureze și nu interzice plata de două ori pentru aceeași persoană.",
+        "proofs": [
+          {
+            "wrong": "Cine caută un loc de muncă primește un cupon",
+            "why": "Cuponul nu se dă automat oricui caută de lucru, ci la cerere și numai după înregistrarea la agenția locală, cu o condiție legată de localitate.",
+            "quote": "Persoana în căutarea unui loc de muncă poate beneficia de cuponul prevăzut la alin. (1) numai după înregistrarea la agențiile pentru ocuparea forței de muncă",
+            "article": null
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Persoana care caută de lucru nu primește bani în mână, ci un cupon valabil 6 luni, utilizabil doar la furnizori privați acreditați; poate cere altul abia la 3 ani după expirare. Contractele cu furnizori acreditați sunt permise și azi, dar proiectul le face obligatorii în județele cu șomaj peste 2%. Plata depinde de angajare, însă nu există o durată minimă a acesteia, așa că și un contract de câteva zile ar putea fi decontat.",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Lipsea condiția de localitate, care îi poate exclude de la cupon pe cei fără muncă sau venituri anterioare în localitate.",
+            "quote": "își are domiciliul sau, după caz, reședința, dacă a avut ultimul loc de muncă ori a realizat venituri în acea localitate",
+            "article": null,
+            "found": "codex"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Din ce bani se plătesc cupoanele",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Art. 33 lit. e) acoperă doar contractele agențiilor, nu și cupoanele, așa că acestea nu au o sursă de finanțare stabilită.",
+            "said": "art. 33 alin. (1) lit. e) acoperă doar contractele încheiate de AJOFM cu furnizorii, nu și cupoanele bazate pe contractul dintre cetățean și firmă"
+          },
+          {
+            "model": "codex",
+            "says": "Art. 33 permite deja finanțarea acestor servicii din bugetul de șomaj; problema este doar costul total, care nu e estimat.",
+            "said": "Art. 33 permite finanțarea serviciilor din bugetul șomajului, dar plafonarea costului individual nu limitează singură cheltuiala totală."
+          }
+        ],
+        "text": "Litera e) modificată finanțează din bugetul de șomaj măsurile de stimulare a ocupării, „inclusiv” contractele, iar cuponul se acordă „pentru stimularea ocupării”. Are dreptate ChatGPT.",
+        "article": "art. I pct. 1 (art. 33 alin. (1) lit. e))",
+        "quote": "finanțarea măsurilor pentru stimularea ocupării forței de muncă și a măsurilor pentru prevenirea șomajului, inclusiv în cazul contractelor încheiate de către agențiile pentru ocuparea forței de muncă"
+      }
+    ]
   }
 }

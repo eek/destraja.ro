@@ -2,7 +2,7 @@
   "billId": "Pl-x 420/2024",
   "slug": "plx-420-2024",
   "version": "initiator",
-  "updatedAt": "2026-12-03T12:58:57.692Z",
+  "updatedAt": "2026-12-25T07:38:43.653Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -12,133 +12,220 @@
     "memoSupplied": 3125,
     "marker": "SF-3BD2D86F"
   },
+  "promptVersion": "22e2cc3b",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/plx-420-2024.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: fetch failed"
+    "textHash": "3bd2d86faa762b47",
+    "fetchedAt": "2026-12-04T07:58:14.910Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 0,
+    "articlesShown": 0,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 1763,
+    "truncated": false,
+    "included": true,
+    "key": "6887c71aaf736788"
   },
   "consensus": {
-    "riskScore": 4.3,
+    "riskScore": 5,
     "riskLevel": "yellow",
-    "plainTitle": "Televiziunile regionale TVR și posturile locale ar putea fi difuzate și prin satelit (DTH), nu doar prin cablu",
-    "summaryTlDr": "Este o lege mică și în esență favorabilă consumatorilor, mai ales celor de la sate care primesc televiziunea prin satelit. Problema ei principală e redactarea: numărul legii și al articolului sunt greșite, iar fraza-cheie nu spune clar dacă impune o obligație sau doar permite ceva.",
-    "initiatorClaim": "Inițiatorul spune că unii operatori prin satelit (DTH) refuză să includă programele regionale TVR și posturile locale, pe motiv că ar încălca licențele radiodifuzorilor, ceea ce îi dezavantajează pe abonații din mediul rural și contrazice neutralitatea tehnologică. Mai cere ca audiența folosită pentru lista must-carry să fie măsurată pe 12 luni neîntrerupte.",
-    "realityCheck": "Textul păstrează regula existentă (SRTV, minimum 25% posturi private libere la retransmisie, ordonate după audiență) și aduce două noutăți: audiența se calculează pe 12 luni neîntrerupte, iar retransmiterea prin DTH a programelor regionale TVR și a celor regionale/locale «aferente județelor în care se asigură retransmisia» nu mai este considerată încălcare a licențelor TV. Nu se precizează dacă e o obligație sau doar o permisiune. Cum un satelit acoperă toată țara, «județele în care se asigură retransmisia» ar putea însemna toate județele, deci teoretic sute de posturi locale, cu costuri de capacitate pentru operatori. Ficțiunea legală nu poate anula drepturile de autor pe care posturile locale le-au licențiat doar pentru un anumit teritoriu.",
+    "plainTitle": "Cel puțin 25% din grila TV: posturi românești obligatorii la cablu și satelit",
+    "summaryTlDr": "Operatorii de cablu și satelit ar trebui să rezerve cel puțin 25% din grilă posturilor obligatorii, fără o limită superioară, ceea ce restrânge spațiul pentru alte canale. Scopul e legitim, dar proiectul trimite la numărul unei alte legi și trebuie corectat înainte de vot.",
+    "initiatorClaim": "Inițiatorul spune că vrea ca și abonații la televiziunea prin satelit, mai ales din mediul rural, să primească programele regionale ale TVR și posturile locale. Mai vrea ca audiența care decide ce posturi private intră obligatoriu în grilă să fie măsurată pe 12 luni neîntrerupte.",
+    "realityCheck": "Distribuitorii, inclusiv firmele mici de cablu, ar avea un prag minim de 25% posturi obligatorii, iar costurile de adaptare a grilei ar putea ajunge la abonați. Pentru programele regionale și locale prin satelit, textul spune doar că retransmiterea nu încalcă licențele TV; nu obligă expres operatorii să le includă. Obligația de a transmite TVR și anumite posturi private exista deja, deci noutățile sunt pragul minim, măsurarea pe 12 luni și clarificarea privind licențele.",
     "affectedGroups": [
-      "IMM & Antreprenori",
       "Toți cetățenii",
-      "Agricultură & Mediu",
+      "IMM & Antreprenori",
       "Justiție & Drepturi Civile"
     ],
     "senatForm": {
-      "articleRef": "Art. I (art. 82 alin. (1) Legea nr. 504/2002)",
-      "proposalContent": "Se corectează «nr.54/2002» în «nr.504/2002» și «Art.84» în «Art.82». Ultima frază devine: «Distribuitorii prin satelit (DTH) pot retransmite pe întreg teritoriul României programele regionale ale SRTV și programele locale/regionale, cu acordul radiodifuzorilor și cu respectarea drepturilor de autor și conexe; CNA stabilește prin decizie condițiile.»",
-      "argumentation": "Trimiterile greșite (Legea 54/2002, art. 84) încalcă art. 1 alin. (5) din Constituție și Legea 24/2000 și pot face norma inaplicabilă. Ficțiunea «nu constituie încălcare a licențelor» e ambiguă: nu spune dacă e obligație sau permisiune și nu poate înlătura drepturile de autor licențiate teritorial (Directivele 93/83/CEE, 2019/789) sau proprietatea (art. 44).",
-      "otherComments": "Să se precizeze dacă programele locale intră în cota de 25% și cum se departajează cele fără măsurare de audiență. Fișa Camerei indică inițiatorul ca PNL, expunerea ca USR, iar prenumele diferă (Marian/Marin), deci trebuie verificat. Obligațiile must-carry trebuie justificate și revizuite periodic, conform art. 114 din Directiva (UE) 2018/1972."
+      "articleRef": "Art. I (art. 82 alin. (1)) și art. II",
+      "proposalContent": "La art. I și art. II, „nr. 54/2002” se înlocuiește cu „nr. 504/2002”. La art. I, „Art. 84 – (1)” se înlocuiește cu „Art. 82 – (1)”, iar sintagma „într-o proporție de minimum 25%” se înlocuiește cu „în limita a 25%”.",
+      "argumentation": "Legea nr. 54/2002 privește transporturile feroviare, nu audiovizualul, iar articolul modificat este 82, nu 84. Pragul de minimum 25%, fără plafon, restrânge libertatea distribuitorilor de a-și alcătui grila și nu este explicat în expunerea de motive. Art. 114 din Directiva (UE) 2018/1972 cere obligații de retransmitere rezonabile și proporționale.",
+      "otherComments": "Propun și un termen de adaptare de 6 luni pentru distribuitori, precum și o regulă clară pentru posturile noi, fără 12 luni de audiență măsurată. Dacă se dorește accesul real al abonaților la satelit la programele regionale TVR, textul trebuie să spună expres dacă includerea lor este obligatorie sau doar permisă."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 88155,
+      "durationMs": 74539,
       "sourceEndMarker": "SF-3BD2D86F",
       "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Televiziuni obligatorii în grilă: prag minim de 25%, presiune pe satelit și bariere pentru posturi noi",
-      "verdictShort": "Sub pretextul clarificării retransmisiei prin satelit (DTH), proiectul transformă pe tăcute plafonul de 25% al canalelor «must-carry» într-un prag minim neplafonat și conține erori grave de redactare (modifică o lege cu număr greșit și numerotează eronat articolul). Textul creează riscuri de costuri disproporționate pe satelit, distorsionează concurența și contravine proporționalității cerute de dreptul UE.",
-      "initiatorClaim": "Inițiatorul susține că vrea să aplice principiul neutralității tehnologice astfel încât abonații la televiziune prin satelit (DTH), mai ales din mediul rural, să poată recepționa canalele regionale ale TVR și posturile locale/regionale fără încălcarea licențelor TV, precum și să impună calcularea audienței pe 12 luni neîntrerupte.",
-      "realityCheck": "În realitate, fără nicio explicație în expunerea de motive, textul înlocuiește plafonul actual «în limita a 25%» cu «minimum 25%», eliminând limita superioară a canalelor obligatorii și intrând în contradicție cu propriul criteriu de departajare. În plus, regula măsurării neîntrerupte pe 12 luni blochează accesul televiziunilor nou-lansate în lista must-carry, iar dezincriminarea licențelor pentru DTH nu rezolvă capacitatea limitată/scumpă a sateliților și nici drepturile teritoriale de autor. Mai grav, Art. I și Art. II citează eronat «Legea nr. 54/2002» (în loc de 504/2002), iar textul introdus pentru art. 82 este numerotat «Art. 84».",
+      "plainTitle": "Mai multe canale TV obligatorii pe cablu și satelit, fără plafon și cu erori grave",
+      "verdictShort": "Sub pretextul aducerii canalelor regionale pe satelit, proiectul elimină pe tăcute plafonul de 25% al canalelor „must-carry” și îl transformă într-un prag minim obligatoriu, riscând scumpiri sau tăierea canalelor plătite pentru abonați. În plus, blochează posturile TV nou-lansate timp de un an și conține erori grave de redactare care modifică altă lege și alt articol.",
+      "initiatorClaim": "Inițiatorul susține că vrea să elimine discriminarea abonaților la televiziunea prin satelit (DTH), mai ales din mediul rural, permițând retransmisia canalelor regionale TVR și locale fără încălcarea licențelor, și să asigure măsurarea audienței pe 12 luni neîntrerupte.",
+      "realityCheck": "Fără nicio explicație în expunerea de motive, textul schimbă plafonul „în limita a 25%” în obligația de „minimum 25%” fără limită superioară, ceea ce poate forța operatorii cu grile mari să elimine canale plătite (filme, sport, documentare) sau să scumpească abonamentele DTH din cauza costurilor mari de satelit. În același timp, condiția măsurării neîntrerupte a audienței pe 12 luni scoate de pe lista „must-carry” televiziunile noi, iar derogarea DTH oferă posturilor locale acoperire națională fără licență națională și fără a rezolva drepturile de autor teritoriale.",
+      "blindSpotsCaught": "Cea mai mare schimbare din proiect — înlocuirea plafonului „în limita a 25%” cu pragul „minimum 25%” — nu este menționată nici măcar cu un cuvânt în Expunerea de motive și intră în contradicție directă cu păstrarea unui „criteriu de departajare” (care are sens doar când există o limită maximă, nu un minim). De asemenea, trimiterea greșită la „Legea nr. 54/2002” și la „Art. 84” ar crea un blocaj juridic imediat la publicare.",
+      "constitutionalityNote": "Proiectul încalcă grav cerințele de calitate, claritate și previzibilitate a legii (Art. 1 alin. 5 din Constituție) prin erorile materiale din dispozitiv (indicarea Legii nr. 54/2002 în loc de 504/2002 și a Art. 84 în loc de Art. 82), prin contradicția logică dintre pragul „minimum 25%” și criteriul de departajare, precum și prin lipsa de precizie a sintagmei „județelor în care se asigură retransmisia” aplicată satelitului național. Impunerea unei cote obligatorii fără plafon superior și excluderea posturilor noi din „must-carry” ridică probleme serioase și sub aspectul libertății economice (Art. 45), al concurenței loiale (Art. 135 alin. 2 lit. a) și al proporționalității (Art. 53).",
+      "euLawNote": "Art. 114 din Directiva (UE) 2018/1972 (Codul european al comunicațiilor electronice) permite obligații „must-carry” doar dacă sunt rezonabile, transparente, proporționale și strict necesare pentru obiective de interes general clar definite. Eliminarea plafonului de 25% prin transformarea lui în prag minim și forțarea preluării pe satelit (cu capacitate limitată) a canalelor locale aferente tuturor județelor riscă să încalce principiul proporționalității din Art. 114.",
       "affectedGroups": [
-        "IMM & Antreprenori",
-        "Toți cetățenii"
+        "Toți cetățenii",
+        "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Art. I (textul citat eronat ca Art. 84 alin. 1): impune includerea canalelor must-carry «într-o proporție de minimum 25%» din grilă, fără plafon superior și fără justificare în expunerea de motive, generând o obligație imposibilă dacă există mai puține canale eligibile sau nelimitată dacă există mai multe.",
-        "Art. I: cerința ca indicele anual de audiență să fie măsurat într-o «perioadă neîntreruptă de 12 luni» creează o barieră de intrare pe piață pentru televiziunile private noi sau nou-măsurate, avantajând posturile consacrate, fără a preciza cine face măsurarea sau perioada calendaristică de referință.",
-        "Art. I: teza finală privind retransmisia prin DTH a canalelor regionale/locale elimină doar obstacolul licenței TV, expunând operatorii DTH la obligația costisitoare de a urca pe satelit (acoperire națională) canale din toate județele, fără a reglementa drepturile teritoriale de autor ale conținutului.",
-        "Art. I și Art. II: erori materiale severe de tehnică legislativă — proiectul modifică și dispune republicarea «Legii audiovizualului nr. 54/2002» (în loc de nr. 504/2002), iar norma care ar trebui să înlocuiască art. 82 alin. (1) este numerotată «Art. 84 — (1)»."
+        "Abonații la cablu și satelit riscă grile mai sărace sau abonamente mai scumpe (Art. I): trecerea de la plafonul „în limita a 25%” la pragul „minimum 25%” elimină limita maximă a canalelor gratuite obligatorii; dacă nu există destule canale „must-carry” pentru 25% dintr-o grilă de 200 de posturi, operatorul ar fi împins să scoată canale plătite ca să respecte procentul, iar pe satelit (DTH) încărcarea transponderelor cu zeci de canale județene crește costurile transferate în facturi.",
+        "Posturile TV private nou-lansate sunt blocate de la retransmisia obligatorie 1–2 ani (Art. I): impunerea măsurării audienței pe o „perioadă neîntreruptă de 12 luni” exclude automat orice televiziune nouă sau care suferă o întrerupere tehnică a monitorizării, protejând marile trusturi deja instalate în lista „must-carry”.",
+        "Posturile locale și regionale capătă acoperire națională pe satelit fără licență națională (Art. I): scutirea retransmisiei DTH de la respectarea licenței TV distorsionează concurența față de posturile cu licență națională și lasă nerezolvată problema drepturilor de autor pentru programele cumpărate doar pentru difuzare locală.",
+        "Erori majore de redactare care fac legea inaplicabilă (Art. I și Art. II): deși titlul vizează art. 82 din Legea audiovizualului nr. 504/2002, atât Art. I, cât și Art. II trimit la „Legea nr. 54/2002” (o lege din domeniul transporturilor feroviare), iar textul introdus în ghilimele modifică „Art. 84” în loc de „Art. 82”."
       ],
-      "blindSpotsCaught": "Cea mai importantă chichiță ascunsă este inversarea tăcută a plafonului must-carry din «în limita a 25%» în «minimum 25%», aspect complet absent din expunerea de motive, dar prezent în textul normativ și în fișa Camerei. De asemenea, textul confundă tehnic «spectrul radio» cu «DTH» (spectrul radio include și televiziunea digitală terestră DVB-T2) și ignoră că difuzarea națională prin satelit a unor posturi cu licență locală le oferă acoperire națională gratuită, distorsionând concurența și încălcând contractele teritoriale de drepturi de autor (Directiva 2019/789 și Legea nr. 8/1996).",
-      "constitutionalityNote": "Vulnerabilitate ridicată față de art. 1 alin. (5) din Constituție (principiul legalității, calității și previzibilității legii): citarea greșită a «Legii nr. 54/2002» în Art. I și Art. II, numerotarea textului modificator ca «Art. 84» în loc de «Art. 82», contradicția logică dintre pragul «minimum 25%» și existența unui «criteriu de departajare», precum și lipsa definirii metodologiei pentru cele «12 luni neîntrerupte» viciază claritatea normei. Totodată, o obligație must-carry neplafonată și extinsă disproporționat pe capacitatea satelitară afectează libertatea economică (art. 45 coroborat cu art. 53) și concurența loială (art. 135 alin. 2 lit. a).",
-      "euLawNote": "Risc direct de neconformitate cu art. 114 din Directiva (UE) 2018/1972 (Codul european al comunicațiilor electronice), care impune ca obligațiile «must-carry» să fie strict proporționale, transparente, limitate la obiective clare de interes general și revizuite periodic; transformarea plafonului de 25% într-un minim neplafonat și presiunea de a difuza național pe DTH canale locale încalcă testul de proporționalitate din art. 114 și libertatea de a desfășura o activitate comercială (art. 16 CDFUE). De asemenea, retransmisia națională a canalelor locale prin satelit ridică probleme de compatibilitate cu regimul drepturilor de autor din Directivele 93/83/CEE și (UE) 2019/789. Directiva (UE) 2018/958 (profesii reglementate) și Directiva (UE) 2015/1535 (TRIS — servicii ale societății informaționale) nu sunt incidente direct, proiectul vizând servicii media audiovizuale și rețele de comunicații electronice.",
       "senatForm": {
         "articleRef": "Art. I (art. 82 alin. 1) și Art. II",
-        "proposalContent": "Corectarea erorilor materiale („Legea nr. 504/2002” și „Art. 82”), menținerea plafonului „în limita a 25%” în loc de „minimum 25%”, eliminarea obligativității implicite pentru DTH de a prelua canale locale/regionale și introducerea unei derogări pentru posturile noi privind perioada de 12 luni.",
-        "argumentation": "Trecerea nemotivată de la plafonul „în limita a 25%” la „minimum 25%” încalcă proporționalitatea din art. 114 al Directivei (UE) 2018/1972 și contrazice departajarea. Erorile „Legea 54/2002” și „Art. 84” încalcă art. 1 alin. (5) din Constituție. Pragul de 12 luni neîntrerupte blochează intrarea posturilor noi.",
-        "otherComments": "Clarificați dacă preluarea canalelor regionale/locale pe DTH este opțională, având în vedere costurile mari ale capacității satelitare și drepturile teritoriale de autor (Legea nr. 8/1996, Directiva 2019/789). Solicităm evaluarea de impact din partea CNA și a Consiliului Concurenței înainte de adoptarea raportului."
+        "proposalContent": "Corectarea trimiterilor la Legea nr. 504/2002 și Art. 82; păstrarea formulei „în limita a 25%” (în loc de „minimum 25%”); eliminarea cerinței de măsurare „neîntreruptă” de 12 luni pentru a nu bloca posturile noi și limitarea derogării DTH strict la programele regionale ale SRTV.",
+        "argumentation": "Trecerea la „minimum 25%” nu e motivată, încalcă proporționalitatea cerută de art. 114 din Directiva (UE) 2018/1972 și poate scumpi abonamentele sau reduce canalele plătite. Cerința de 12 luni neîntrerupte blochează posturile TV noi, iar extinderea națională prin DTH a canalelor locale eludează regimul licențelor naționale.",
+        "otherComments": "Textul are erori grave de redactare (art. 1 alin. 5 Constituție): Art. I și II indică „Legea nr. 54/2002” în loc de 504/2002, iar textul citat scrie „Art. 84” în loc de „Art. 82”. Derogarea DTH ignoră și drepturile de autor teritoriale ale posturilor locale. Solicităm consultarea CNA și a Consiliului Concurenței."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "durationMs": 63191,
+      "modelId": "claude-opus-5-6",
+      "durationMs": 27633,
       "sourceEndMarker": "SF-3BD2D86F",
-      "riskScore": 3,
-      "riskLevel": "green",
-      "plainTitle": "Televiziunile regionale TVR și posturile locale ar putea fi difuzate și prin satelit (DTH), nu doar prin cablu",
-      "verdictShort": "Este o lege mică și în esență favorabilă consumatorilor, mai ales celor de la sate care primesc televiziunea prin satelit. Problema ei principală e redactarea: numărul legii și al articolului sunt greșite, iar fraza-cheie nu spune clar dacă impune o obligație sau doar permite ceva.",
-      "initiatorClaim": "Inițiatorul spune că unii operatori prin satelit (DTH) refuză să includă programele regionale TVR și posturile locale, pe motiv că ar încălca licențele radiodifuzorilor, ceea ce îi dezavantajează pe abonații din mediul rural și contrazice neutralitatea tehnologică. Mai cere ca audiența folosită pentru lista must-carry să fie măsurată pe 12 luni neîntrerupte.",
-      "realityCheck": "Textul păstrează regula existentă (SRTV, minimum 25% posturi private libere la retransmisie, ordonate după audiență) și aduce două noutăți: audiența se calculează pe 12 luni neîntrerupte, iar retransmiterea prin DTH a programelor regionale TVR și a celor regionale/locale «aferente județelor în care se asigură retransmisia» nu mai este considerată încălcare a licențelor TV. Nu se precizează dacă e o obligație sau doar o permisiune. Cum un satelit acoperă toată țara, «județele în care se asigură retransmisia» ar putea însemna toate județele, deci teoretic sute de posturi locale, cu costuri de capacitate pentru operatori. Ficțiunea legală nu poate anula drepturile de autor pe care posturile locale le-au licențiat doar pentru un anumit teritoriu.",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Cel puțin 25% din grila TV: posturi românești obligatorii la cablu și satelit",
+      "verdictShort": "Operatorii de cablu și satelit ar trebui să rezerve cel puțin 25% din grilă posturilor obligatorii, fără o limită superioară, ceea ce restrânge spațiul pentru alte canale. Scopul e legitim, dar proiectul trimite la numărul unei alte legi și trebuie corectat înainte de vot.",
+      "initiatorClaim": "Inițiatorul spune că vrea ca și abonații la televiziunea prin satelit, mai ales din mediul rural, să primească programele regionale ale TVR și posturile locale. Mai vrea ca audiența care decide ce posturi private intră obligatoriu în grilă să fie măsurată pe 12 luni neîntrerupte.",
+      "realityCheck": "Distribuitorii, inclusiv firmele mici de cablu, ar avea un prag minim de 25% posturi obligatorii, iar costurile de adaptare a grilei ar putea ajunge la abonați. Pentru programele regionale și locale prin satelit, textul spune doar că retransmiterea nu încalcă licențele TV; nu obligă expres operatorii să le includă. Obligația de a transmite TVR și anumite posturi private exista deja, deci noutățile sunt pragul minim, măsurarea pe 12 luni și clarificarea privind licențele.",
+      "blindSpotsCaught": "Expunerea de motive vorbește despre satelit și despre audiență, dar nu explică pragul de „minimum 25%”, deși acesta este cel mai important efect economic. Textul nu spune nici ce se întâmplă dacă nu există destule posturi libere la retransmisie pentru a atinge pragul și nu acordă un termen de adaptare a grilelor și contractelor.",
+      "constitutionalityNote": "Principala vulnerabilitate ține de claritatea legii (art. 1 alin. (5)): numărul greșit al legii și numerotarea „Art. 84” creează confuzie asupra textului modificat, dar se pot corecta prin amendament. Pragul minim fără plafon atinge și libertatea economică (art. 45) și trebuie justificat ca proporțional cu scopul de pluralism și acces la informație (art. 31). Proiectul nu conține o dispoziție retroactivă.",
+      "euLawNote": "Se aplică art. 114 din Directiva (UE) 2018/1972 (Codul european al comunicațiilor electronice). Statele pot impune obligații de retransmitere („must carry”) doar dacă sunt rezonabile, proporționale, transparente și necesare unor obiective de interes general clar definite. Un prag minim fără plafon și fără motivare este greu de susținut în fața acestor cerințe.",
       "affectedGroups": [
         "IMM & Antreprenori",
-        "Agricultură & Mediu",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Erori materiale în Art. I și Art. II: se modifică «Legea audiovizualului nr.54/2002» în loc de nr. 504/2002, iar textul nou e numerotat «Art.84» în loc de art. 82. Așa cum e scrisă, norma vizează un act și un articol greșit; trebuie corectată în comisie.",
-        "Art. I, ultima frază: formularea «Nu constituie o încălcare a licențelor TV deținute de radiodifuzori» este o ficțiune juridică permisivă, nu o obligație expresă de retransmisie. Rămâne neclar dacă operatorii DTH trebuie să includă aceste programe sau doar pot să le includă, deci scopul declarat în expunerea de motive s-ar putea să nu fie atins.",
-        "Art. I: sintagma «programele regionale/locale aferente județelor în care se asigură retransmisia» este imprecisă pentru DTH, care acoperă tot teritoriul. Nu se spune dacă aceste posturi intră în cota de minimum 25% și nici cum se departajează posturile locale care nu au măsurare de audiență.",
-        "Art. I: cerința ca indicele de audiență să fie calculat pe 12 luni neîntrerupte crește previzibilitatea listei must-carry și e o îmbunătățire tehnică reală.",
-        "Fără impact bugetar pentru stat sau cetățeni și fără taxe sau sancțiuni noi. Costurile de capacitate pe satelit revin distribuitorilor DTH și pot fi transferate parțial în abonamente."
+        "Art. I: distribuitorii de cablu și satelit pierd o parte din libertatea de a-și alcătui grila, pentru că posturile obligatorii trebuie să atingă „minimum 25%” din total. Textul nu prevede o limită maximă și nici o excepție pentru operatorii mici.",
+        "Art. I: posturile private sunt alese după audiența anuală, măsurată pe 12 luni neîntrerupte. Criteriul e mai stabil, dar avantajează posturile deja mari, iar un post nou, fără 12 luni de măsurători, riscă să rămână în afara listei.",
+        "Art. I: retransmiterea prin satelit a programelor regionale TVR și a celor regionale/locale nu mai constituie o încălcare a licențelor TV. Abonații din rural pot câștiga acces la ele, dar numai dacă operatorul decide să le includă, fiindcă fraza permite, nu obligă.",
+        "Art. I și art. II numesc „Legea audiovizualului nr. 54/2002”, deși legea vizată este nr. 504/2002. Legea nr. 54/2002 privește transporturile feroviare internaționale. În plus, textul nou este numerotat „Art. 84”, deși se modifică art. 82."
       ],
-      "blindSpotsCaught": "Ficțiunea «nu constituie încălcare a licențelor» acoperă doar licența audiovizuală CNA. Ea nu poate stinge drepturile de autor și conexe (filme, sport, emisiuni cumpărate) pe care posturile locale le dețin licențiate strict teritorial, iar retransmisia prin satelit în toată țara poate încălca acele contracte (Directiva 93/83/CEE, Directiva (UE) 2019/789). Există și o neconcordanță de identificare: fișa Camerei îl indică pe inițiator ca «Lazăr Ion-Marian (PNL)», iar expunerea de motive ca «Ion-Marin LAZĂR (USR)».",
-      "constitutionalityNote": "Fondul nu ridică probleme majore. Măsura servește pluralismului și accesului la informație (art. 30-31 din Constituție), iar must-carry este o limitare acceptată a libertății economice (art. 45). Riscul vine din art. 1 alin. (5) (claritate și previzibilitate): trimiterile greșite la Legea nr. 54/2002 și la «Art.84», plus ambiguitatea obligație/permisiune, contravin Legii nr. 24/2000 și jurisprudenței CCR privind calitatea legii. Dacă textul ar fi interpretat ca obligație de a retransmite conținut protejat fără acordul titularilor, ar apărea și o tensiune cu art. 44 (proprietatea, inclusiv intelectuală). Nu se pune problema art. 138 alin. (5), pentru că nu există cheltuieli bugetare.",
-      "euLawNote": "Directiva (UE) 2018/958 (testul de proporționalitate) nu se aplică, fiindcă vizează profesiile reglementate. Nici notificarea TRIS (Directiva (UE) 2015/1535) nu pare necesară: radiodifuziunea televizată este exclusă din noțiunea de serviciu al societății informaționale (Anexa I), iar textul nu reglementează servicii digitale sau AI. Cadrul relevant este art. 114 din Codul european al comunicațiilor electronice (Directiva (UE) 2018/1972): obligațiile must-carry trebuie să fie rezonabile, necesare pentru obiective de interes general clar definite, proporționale, transparente și revizuite periodic. Extinderea neprecizată la toate posturile locale prin DTH ar putea fi greu de justificat ca proporțională. Trebuie respectate și Directiva SMAV 2010/13/UE și regimul drepturilor de retransmisie (Directivele 93/83/CEE și 2019/789).",
       "senatForm": {
-        "articleRef": "Art. I (art. 82 alin. (1) Legea nr. 504/2002)",
-        "proposalContent": "Se corectează «nr.54/2002» în «nr.504/2002» și «Art.84» în «Art.82». Ultima frază devine: «Distribuitorii prin satelit (DTH) pot retransmite pe întreg teritoriul României programele regionale ale SRTV și programele locale/regionale, cu acordul radiodifuzorilor și cu respectarea drepturilor de autor și conexe; CNA stabilește prin decizie condițiile.»",
-        "argumentation": "Trimiterile greșite (Legea 54/2002, art. 84) încalcă art. 1 alin. (5) din Constituție și Legea 24/2000 și pot face norma inaplicabilă. Ficțiunea «nu constituie încălcare a licențelor» e ambiguă: nu spune dacă e obligație sau permisiune și nu poate înlătura drepturile de autor licențiate teritorial (Directivele 93/83/CEE, 2019/789) sau proprietatea (art. 44).",
-        "otherComments": "Să se precizeze dacă programele locale intră în cota de 25% și cum se departajează cele fără măsurare de audiență. Fișa Camerei indică inițiatorul ca PNL, expunerea ca USR, iar prenumele diferă (Marian/Marin), deci trebuie verificat. Obligațiile must-carry trebuie justificate și revizuite periodic, conform art. 114 din Directiva (UE) 2018/1972."
+        "articleRef": "Art. I (art. 82 alin. (1)) și art. II",
+        "proposalContent": "La art. I și art. II, „nr. 54/2002” se înlocuiește cu „nr. 504/2002”. La art. I, „Art. 84 – (1)” se înlocuiește cu „Art. 82 – (1)”, iar sintagma „într-o proporție de minimum 25%” se înlocuiește cu „în limita a 25%”.",
+        "argumentation": "Legea nr. 54/2002 privește transporturile feroviare, nu audiovizualul, iar articolul modificat este 82, nu 84. Pragul de minimum 25%, fără plafon, restrânge libertatea distribuitorilor de a-și alcătui grila și nu este explicat în expunerea de motive. Art. 114 din Directiva (UE) 2018/1972 cere obligații de retransmitere rezonabile și proporționale.",
+        "otherComments": "Propun și un termen de adaptare de 6 luni pentru distribuitori, precum și o regulă clară pentru posturile noi, fără 12 luni de audiență măsurată. Dacă se dorește accesul real al abonaților la satelit la programele regionale TVR, textul trebuie să spună expres dacă includerea lor este obligatorie sau doar permisă."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "durationMs": 96667,
+      "modelId": "gpt-6.1-sol",
+      "durationMs": 73151,
       "sourceEndMarker": "SF-3BD2D86F",
-      "riskScore": 4,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Mai multe televiziuni obligatorii în grilă și acces la posturi locale prin satelit",
-      "verdictShort": "Proiectul urmărește un obiectiv util pentru telespectatori, dar modifică și întinderea obligației de retransmisie: înlocuiește plafonul de 25% cu un minimum de 25%. Această schimbare și regulile incomplete privind audiența justifică un risc moderat, corectabil prin amendamente.",
-      "initiatorClaim": "Inițiatorul dorește ca utilizatorii televiziunii prin satelit, inclusiv cei din mediul rural, să primească programe regionale și locale fără invocarea limitelor teritoriale ale licențelor. Mai urmărește calcularea audienței pe o perioadă neîntreruptă de 12 luni.",
-      "realityCheck": "Art. I introduce o cotă de minimum 25%, față de formularea «în limita a 25%» din regimul existent, eliminând plafonul fără să precizeze suficient întinderea obligației peste acest prag. Obligația generală pentru distribuitorii DTH exista deja; noutatea privește exceptarea retransmisiei indicate de la încălcarea limitelor licențelor radiodifuzorilor. Cerința celor 12 luni poate dezavantaja posturile noi sau insuficient măsurate, iar art. II dispune numai republicarea legii, fără modificări suplimentare de fond.",
+      "plainTitle": "Canale TV obligatorii: minimum 25% din grilă și retransmisie regională prin satelit",
+      "verdictShort": "Distribuitorii TV ar trebui să rezerve minimum un sfert din grilă canalelor eligibile, iar radiodifuzorii noi pot fi dezavantajați de cerința măsurării audienței timp de 12 luni. Accesul prin satelit la televiziunile regionale este util, dar proiectul necesită corectarea pragului, a regulilor de audiență și a identificării legii modificate.",
+      "initiatorClaim": "Inițiatorul urmărește accesul abonaților DTH, inclusiv din mediul rural, la programe regionale și locale, în condiții de neutralitate tehnologică. Mai urmărește calcularea audienței pe o perioadă neîntreruptă de 12 luni.",
+      "realityCheck": "Regimul must-carry și includerea distribuitorilor DTH există deja; proiectul schimbă limita de 25% într-un minimum obligatoriu, fără să precizeze soluția pentru lipsa unui număr suficient de servicii eligibile. Adaugă perioada neîntreruptă de măsurare a audienței și declară că retransmiterea națională prin DTH a programelor regionale și locale nu încalcă licențele radiodifuzorilor. Această ultimă regulă înlătură un obstacol juridic invocat, dar nu stabilește singură ce programe locale trebuie preluate de fiecare operator.",
+      "blindSpotsCaught": "Expunerea de motive pune accentul pe DTH și audiențe, dar schimbarea economică importantă este trecerea de la plafon la minimum 25%. Gratuitatea retransmisiei nu elimină costurile tehnice ale distribuitorului. Art. II dispune republicarea și renumerotarea, fără să remedieze trimiterile greșite; proiectul nu conține dispoziții tranzitorii pentru noua perioadă de audiență.",
+      "constitutionalityNote": "Accesul la informație și pluralismul audiovizual susțin obiectivul proiectului, prin art. 31 din Constituție. Identificarea contradictorie a actului modificat, pragul insuficient delimitat și tratamentul audiențelor incomplete ridică probleme de claritate și previzibilitate potrivit art. 1 alin. (5). Sarcinile asupra distribuitorilor și avantajele pentru televiziunile consacrate trebuie justificate în raport cu libertatea economică și concurența, potrivit art. 45 și art. 135. Art. 23 alin. (12) nu este direct incident, deoarece proiectul nu instituie pedepse penale. Nu există o dispoziție expres retroactivă; aplicarea pentru retransmisiuni viitoare în baza unor licențe existente nu constituie, singură, retroactivitate.",
+      "euLawNote": "Art. 114 din Directiva (UE) 2018/1972 permite obligații must-carry rezonabile pentru rețele utilizate de un număr semnificativ de utilizatori ca principal mijloc de recepție TV. Aceste obligații trebuie să urmărească obiective de interes general clar definite, să fie proporționale, transparente și revizuite periodic. Pragul minim general și selecția după audiență necesită justificare prin aceste criterii; nu rezultă automat o incompatibilitate. Directiva (UE) 2018/958 nu este incidentă, deoarece nu se reglementează accesul la o profesie. Folosirea rețelelor electronice și a DTH nu declanșează, singură, notificarea TRIS potrivit Directivei (UE) 2015/1535.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Justiție & Drepturi Civile",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. I — Trecerea de la plafon la minimum 25% este o modificare materială distinctă de problema televiziunilor locale prin satelit. Poate restrânge alegerea comercială a distribuitorilor și poate crește necesarul de capacitate, fără să impună explicit retransmiterea tuturor posturilor eligibile.",
-        "Art. I — Excepția privind licențele facilitează retransmisia națională prin DTH a programelor regionale și locale indicate. Nu elimină obligațiile privind drepturile de autor și nu reprezintă o derogare generală de la toate condițiile licențelor.",
-        "Art. I — Perioada neîntreruptă de 12 luni poate uniformiza comparația audiențelor, dar lipsesc reguli pentru serviciile nou-lansate și pentru situațiile în care măsurarea a fost întreruptă. Textul nu interzice expres accesul posturilor noi, însă creează un risc de excludere în aplicare.",
-        "Art. I — Referirea la județele în care se asigură retransmisia rămâne dificil de aplicat unei distribuții naționale prin satelit: trebuie clarificat ce programe regionale și locale intră concret în obligație.",
-        "Art. II — Republicarea nu introduce taxe, sancțiuni sau obligații declarative pentru cetățeni. Costurile potențiale privesc în principal distribuitorii, inclusiv operatorii mici; transferarea lor în abonamente este posibilă, dar nu este impusă de proiect și nu poate fi cuantificată din extrase."
+        "Art. I: distribuitorii TV primesc un prag obligatoriu de minimum 25%, în locul limitei de 25%. Dispare plafonul exprimat astfel pentru categoria vizată; capacitatea ocupată și costurile de distribuție pot crește, cu posibile efecte asupra abonamentelor. Proiectul nu introduce direct taxe pentru cetățeni sau sancțiuni noi.",
+        "Art. I: radiodifuzorii nou-intrați sau cei cu întreruperi ale măsurării pot pierde accesul efectiv la distribuția obligatorie dacă cele 12 luni sunt interpretate ca o condiție de eligibilitate. Textul reglementează calculul indicelui, fără să prevadă expres excluderea lor, dar nu oferă o regulă pentru aceste situații.",
+        "Art. I permite retransmisia prin DTH pe teritoriul României fără încălcarea licențelor regionale sau locale, însă păstrează o referire geografică neclară la județele retransmisiei. Separat, art. I și II indică greșit Legea nr. 54/2002, iar textul de înlocuire începe cu «Art.84», deși intervenția vizează art. 82 din Legea nr. 504/2002."
       ],
-      "blindSpotsCaught": "Expunerea de motive insistă asupra DTH și audienței, dar efectul schimbării plafonului în cotă minimă trebuie evaluat separat. În extras apar și neconcordanțe între titlu și corp: «nr.54/2002» în loc de «nr.504/2002» și «Art.84» în loc de art.82; acestea trebuie confruntate cu documentul original, deoarece pot proveni din extragerea textului. Republicarea nu este un substitut pentru corectarea identificării normei modificate.",
-      "constitutionalityNote": "Obiectivul accesului la informație este compatibil cu art. 31 din Constituție. Problemele potențiale țin de art. 1 alin. (5): identificarea exactă a dispoziției modificate, întinderea cotei obligatorii, selecția programelor locale și tratamentul serviciilor fără 12 luni de măsurare trebuie să fie previzibile. Restrângerea libertății economice și efectele concurențiale trebuie justificate în raport cu art. 45 și 135; textul nu demonstrează singur o neconstituționalitate certă. Art. 23 alin. (12), privind legalitatea pedepsei, nu este direct incident, deoarece proiectul nu instituie pedepse.",
-      "euLawNote": "Reperul principal este art. 114 din Directiva (UE) 2018/1972: obligațiile must-carry trebuie să urmărească obiective de interes general clar definite, să fie rezonabile, proporționale, transparente și revizuite periodic, cu respectarea condițiilor privind rețelele vizate. Eliminarea plafonului și efectele asupra capacității și concurenței necesită o justificare concretă; nu rezultă automat o încălcare a dreptului UE. Directiva (UE) 2018/958 privește reglementarea accesului la profesii și exercitării profesiilor reglementate, astfel că nu este direct aplicabilă acestei cote de retransmisie. Nici notificarea TRIS potrivit Directivei (UE) 2015/1535 nu devine obligatorie doar deoarece distribuția utilizează rețele electronice: textul privește televiziunea liniară și nu identifică, prin el însuși, o regulă tehnică notificabilă ori o normă specifică serviciilor societății informaționale. Nu există dispoziții despre AI.",
       "senatForm": {
-        "articleRef": "Art. I — art. 82 alin. (1)",
-        "proposalContent": "În cuprinsul art. I, în textul propus pentru art. 82 alin. (1), sintagma «într-o proporție de minimum 25%» se înlocuiește cu sintagma «în limita a 25%».",
-        "argumentation": "Se păstrează plafonul obligației must-carry, evitând extinderea insuficient justificată a sarcinilor distribuitorilor. Corectarea păstrează soluția privind retransmisia prin DTH și reduce riscul unor costuri disproporționate, în acord cu cerințele art. 114 din Directiva (UE) 2018/1972.",
-        "otherComments": "Sunt necesare reguli pentru posturile cu mai puțin de 12 luni de măsurare și clarificarea programelor locale vizate. Verificați în original trimiterile «54/2002» și «Art.84». Analiza folosește extrasele furnizate; verificarea online a documentelor oficiale nu a fost disponibilă."
+        "articleRef": "Art. I – art. 82 alin. (1)",
+        "proposalContent": "Sintagma «într-o proporție de minimum 25%» se înlocuiește cu «în limita a 25%». La finalul alineatului se adaugă: «CNA stabilește o metodologie publică pentru compararea audiențelor, inclusiv pentru serviciile cu mai puțin de 12 luni de măsurare.»",
+        "argumentation": "Se păstrează plafonul obligației de retransmisie, evitând o sarcină minimă insuficient delimitată. Metodologia trebuie să asigure comparații transparente și să prevină excluderea televiziunilor noi doar pentru lipsa unui istoric complet de măsurare.",
+        "otherComments": "În art. I și II se corectează «54/2002» în «504/2002», iar în textul de înlocuire «Art.84» în «Art.82». Se clarifică selecția programelor regionale și locale pentru DTH și trecerea la noua metodologie. Republicarea nu remediază aceste contradicții."
       },
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "history": [
+    {
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-12-03T12:58:57.692Z",
+      "method": "whole-text-v1",
+      "textChars": 2147,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5",
+      "scores": {
+        "agy": 6,
+        "claude": 3,
+        "codex": 4
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-25T07:38:43.653Z",
+      "reasons": [
+        "model"
+      ]
+    }
+  ],
+  "check": {
+    "analysis": "2026-12-25T07:38:43.653Z",
+    "checkedAt": "2026-12-25T08:27:39.410Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Sunt obligați operatorii de satelit să preia posturile locale?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul îi obligă pe operatorii de satelit să preia canalele locale ale tuturor județelor.",
+            "said": "forțarea preluării pe satelit (cu capacitate limitată) a canalelor locale aferente tuturor județelor riscă să încalce principiul proporționalității"
+          },
+          {
+            "model": "claude",
+            "says": "Fraza doar permite retransmiterea pe satelit. Operatorul decide dacă include programele regionale.",
+            "said": "Abonații din rural pot câștiga acces la ele, dar numai dacă operatorul decide să le includă, fiindcă fraza permite, nu obligă."
+          },
+          {
+            "model": "codex",
+            "says": "Regula înlătură un obstacol juridic, dar nu stabilește ce programe locale trebuie preluate.",
+            "said": "Această ultimă regulă înlătură un obstacol juridic invocat, dar nu stabilește singură ce programe locale trebuie preluate de fiecare operator."
+          }
+        ],
+        "text": "Fraza despre satelit spune doar că retransmiterea programelor regionale și locale nu încalcă licențele. Nu le impune operatorilor să le preia. Au dreptate Claude și ChatGPT.",
+        "article": "art. I (art. 82 alin. (1) propus, ultima frază)",
+        "quote": "Nu constituie o încălcare a licențelor TV deținute de radiodifuzori, retransmiterea pe teritoriul României, prin spectrul radio (DTH), a programelor regionale"
+      },
+      {
+        "topic": "Sunt excluse automat posturile TV noi?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Cerința celor 12 luni neîntrerupte de măsurare exclude automat orice televiziune nouă.",
+            "said": "impunerea măsurării audienței pe o „perioadă neîntreruptă de 12 luni” exclude automat orice televiziune nouă sau care suferă o întrerupere tehnică a monitorizării"
+          },
+          {
+            "model": "claude",
+            "says": "Un post nou, fără 12 luni de măsurători, doar riscă să rămână în afara listei.",
+            "said": "un post nou, fără 12 luni de măsurători, riscă să rămână în afara listei."
+          },
+          {
+            "model": "codex",
+            "says": "Textul reglementează doar calculul audienței și nu exclude expres posturile noi.",
+            "said": "Textul reglementează calculul indicelui, fără să prevadă expres excluderea lor, dar nu oferă o regulă pentru aceste situații."
+          }
+        ],
+        "text": "Textul spune doar cum se calculează indicele de audiență și nu exclude expres posturile noi. Excluderea „automată” nu reiese din text. Mai aproape de text sunt Claude și ChatGPT.",
+        "article": "art. I (art. 82 alin. (1) propus)",
+        "quote": "Criteriul de departajare pentru radiodifuzorii privați este ordinea descrescătoare a indicelui anual de audiență ce se va calcula pe baza măsurării audienței realizată în decursul unei perioade neîntrerupte de 12 luni"
+      }
+    ]
   }
 }

@@ -32,6 +32,13 @@ export const CHANGELOG: ChangeDay[] = [
     items: [
       {
         kind: 'nou',
+        title: 'Ce a votat Parlamentul despre legea pe care o schimbă un minister',
+        text: 'La ordonanțele și legile pregătite de ministere vezi acum proiectele din Parlament care schimbă aceeași lege, cu votul fiecărei camere. Ministerul Energiei, de exemplu, modifică printr-o ordonanță de urgență articole pe care le schimba și un proiect respins de Senat pe 7 decembrie, cu 43 de voturi pentru și 56 contra. Pe paginile proiectelor din Parlament am găsit încă 665 de cazuri în care două proiecte schimbă același articol.',
+        link: { href: '/guvern/guv-me-20261216-da1f9f', label: 'Proiectul Ministerului Energiei' },
+        shot: { id: '2026-12-25-aceeasi-lege', alt: 'Secțiunea „Aceeași lege, în Parlament”: B542/2026, respins de Senat pe 7 decembrie 2026, acum la Camera Deputaților, care decide' },
+      },
+      {
+        kind: 'nou',
         title: 'Ce scrie presa despre proiectele ministerelor',
         text: 'Paginile proiectelor puse în consultare de ministere au acum secțiunea „În presă”, ca proiectele din Parlament. La ordonanța care ar lăsa statul să preia mine private pentru datorii, de exemplu, găsești și criticile relatate de presă, nu doar explicația ministerului. Păstrăm doar articolele care vorbesc chiar despre acel proiect și căutăm altele în fiecare zi lucrătoare.',
         link: { href: '/guvern/guv-me-20261216-da1f9f', label: 'Proiectul despre mine și datorii' },

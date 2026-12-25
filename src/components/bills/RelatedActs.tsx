@@ -11,16 +11,17 @@ const SHOWN = 5;
  * proiectele de la ambele camere care îl schimbă și ele. Primele cinci se văd, restul stau sub „și încă N”.
  * Fără proiecte înrudite, nu apare nimic.
  */
-export default function RelatedActs({ acts, className = 'mt-12' }: { acts: RelatedAct[]; className?: string }) {
+export default function RelatedActs({ acts, className = 'mt-12', draft = false }: { acts: RelatedAct[]; className?: string; draft?: boolean }) {
   if (!acts.length) return null;
   return (
     <section id="aceeasi-lege" aria-labelledby="aceeasi-lege-titlu" className={`${className} scroll-mt-20`}>
       <h2 id="aceeasi-lege-titlu" className="font-display text-2xl font-normal sm:text-3xl">
-        Alte proiecte care modifică aceeași lege
+        {draft ? 'Aceeași lege, în Parlament' : 'Alte proiecte care modifică aceeași lege'}
       </h2>
       <p className="mt-2 max-w-[64ch] text-[15px] leading-7 text-muted">
-        Luate separat, schimbările aceleiași legi trec ușor neobservate. Le găsim după titlul oficial, la Senat și la Cameră; întâi cele încă în
-        dezbatere și cele care schimbă aceleași articole ca acest proiect (găsite automat în texte; nu înseamnă că se contrazic).
+        {draft
+          ? 'Proiectele de la Senat și de la Cameră care schimbă și ele o lege atinsă de acest proiect, cu ce s-a votat. Le găsim automat: aceeași lege nu înseamnă aceeași măsură, așa că deschide-le și compară.'
+          : 'Luate separat, schimbările aceleiași legi trec ușor neobservate. Le găsim după titlul oficial, la Senat și la Cameră; întâi cele încă în dezbatere și cele care schimbă aceleași articole ca acest proiect (găsite automat în texte; nu înseamnă că se contrazic).'}
       </p>
       <div className="mt-5 space-y-4">
         {acts.map((a) => {
@@ -83,6 +84,11 @@ function Row({ row }: { row: RelatedRow }) {
               Modifică și el {listRo(row.shared, 6)}
             </span>
           )}
+          {row.votes?.map((v) => (
+            <span key={v} className="mt-1 block text-sm leading-6 text-body">
+              {v}
+            </span>
+          ))}
         </span>
         <span className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end">
           {row.risk && <RiskChip level={row.risk.level} score={row.risk.score} />}
@@ -103,13 +109,15 @@ function listRo(items: string[], max: number) {
 }
 
 /** Rândul mic din antetul proiectului: „Încă 10 proiecte modifică aceeași lege”, cu trimitere la bloc. */
-export function RelatedActsLink({ count, acts }: { count: number; acts: number }) {
+export function RelatedActsLink({ count, acts, draft = false }: { count: number; acts: number; draft?: boolean }) {
   if (!count) return null;
   return (
     <a href="#aceeasi-lege" className="inline-flex min-h-11 items-center gap-1.5 text-sm text-body underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">
       <Layers className="h-4 w-4 text-muted" aria-hidden />
       <span>
-        Încă <span className="tabular-nums">{count === 1 ? 'un proiect' : countWord(count, 'proiect', 'proiecte')}</span>{' '}
+        {draft ? '' : 'Încă '}
+        <span className="tabular-nums">{count === 1 ? (draft ? 'Un proiect' : 'un proiect') : countWord(count, 'proiect', 'proiecte')}</span>
+        {draft ? ' din Parlament ' : ' '}
         modifică {acts === 1 ? 'aceeași lege' : 'aceleași legi'}
       </span>
     </a>

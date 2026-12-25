@@ -107,11 +107,11 @@ import { fileURLToPath } from 'node:url';
 import { guardArgs } from './lib/args.mjs';
 import { awakeClock, formatSleep, steadyClock } from './lib/awake-clock.mjs';
 import { dropBrokenWebpackCache, failedPageSlug, lockHeld, repairData, restoreSlug, siteFingerprint, takeLock, unfinishedCode } from './lib/publish-gate.mjs';
-import { analysesWithoutLaw } from './lib/redo.mjs';
+import { analysesWithoutLaw, redoChanged } from './lib/redo.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
 import { retryAfterSleep, runStep, signalAll, tree } from './lib/step-runner.mjs';
 import { sourceLine } from './lib/senat-vm.mjs';
-import { GIT_ISSUE, billLabel, gazetteBehind, handTodo, heldTodos, idleIssue, missingAnalysisIssue, repairIssues, reportsTodo, runRecorder, sourceTodos, staleLine, stepBlocked, stepQueue } from './lib/run-facts.mjs';
+import { GIT_ISSUE, billLabel, gazetteBehind, handTodo, heldTodos, idleIssue, missingAnalysisIssue, repairIssues, reportsTodo, runRecorder, sourceNotes, staleLine, stepBlocked, stepQueue } from './lib/run-facts.mjs';
 import { portalOffRo } from './lib/legislatie.mjs';
 
 guardArgs(import.meta.url, ['--no-deploy', '--test-alert', '--skip-news', '--skip-positions', '--skip-mps', '--skip-pairwise', '--skip-oug-backfill', '--skip-trimiteri']);
@@ -858,6 +858,9 @@ const run = {
   senateList: false,
   chamberList: false,
   lawsRead: false,
+  // Numerele noi ale Monitorului Oficial au fost citite de la Consiliul Legislativ; `gazetteTries`: orele încercărilor.
+  gazette: false,
+  gazetteTries: [],
   // Câte analize s-au refăcut azi (REDO_PER_DAY) și câte liste s-au făcut pentru proiectele noi (LISTS_PER_DAY).
   redone: 0,
   lists: 0,
@@ -890,6 +893,55 @@ async function readLawsAgain(when) {
   if (run.lawsRead) return;
   await readLaws(`Textul în vigoare, din nou ${when}`);
   if (run.lawsRead) await redoWithoutLaw();
+}
+
+/**
+ * Ordonanțele de urgență publicate de la ultima verificare (scripts/straja-oug.mjs --detect). Serverul Consiliului Legislativ
+ * cade uneori ore întregi (25 decembrie 2026: OUG nr. 60/2026 a rămas fără text), deci o citire nereușită se reia după
+ * prima publicare și înaintea celei de-a doua. Întoarce rezultatul pasului.
+ */
+async function newOrdinances(name) {
+  run.gazetteTries.push(clock(Date.now()));
+  const r = await step(name, 'node', ['scripts/straja-oug.mjs', '--detect'], { timeoutMs: 900_000 });
+  const found = r.tail.match(/🆕 Ordonanțe noi: ([^·]+)·/)?.[1]?.trim();
+  run.gazette = Boolean(found) && !/⚠️ {2}Monitorul Oficial: /.test(r.tail);
+  // Și la o citire nereușită: ordonanțele se găsesc și în știrile Guvernului.
+  if (found && found !== 'niciuna') note(`ordonanțe noi: ${found}`);
+  return r;
+}
+
+// Problema din e-mail, aceeași și după încă o încercare; dispare când una reușește.
+let gazetteIssue = null;
+const gazetteNext = () =>
+  run.gazetteTries.length < 3
+    ? 'Se mai caută azi, înaintea celei de-a doua publicări.'
+    : `Am încercat la ${run.gazetteTries.join(' · ')}. Se caută din nou la rularea următoare, de la ultimul număr citit. Până atunci, ordonanțele noi vin doar de pe prima pagină a monitoruloficial.ro și din biblioteca noastră.`;
+
+/** Încă o încercare, dacă dimineață n-a mers, și analiza ordonanțelor care și-au primit textul. */
+async function newOrdinancesAgain(when) {
+  if (run.gazette) return;
+  await newOrdinances(`Ordonanțe: cele noi, din nou ${when}`);
+  if (gazetteIssue) gazetteIssue.next = gazetteNext();
+  if (!run.gazette) return;
+  const council = await step('Ordonanțe: analize noi, după Monitorul Oficial', 'node', ['scripts/straja-council.mjs', '--oug', '--new']);
+  if (!council.ok) fail('analizele ordonanțelor noi au eșuat');
+}
+
+// Proiectele cu un document schimbat la care n-am apucat să refacem ce ținea de el: { slug: [fișierele] }.
+const REDO_FROM_SOURCES = path.join(ROOT, '.cache', 'documente-de-refacut.json');
+
+/** Ce s-a făcut dintr-un document cu alt conținut la sursă se reface pe loc (lib/redo.mjs). Întoarce proiectele refăcute. */
+async function redoFromSources(changed) {
+  const { done, analysed, waiting } = await redoChanged({
+    changed,
+    waiting: readJsonOr(REDO_FROM_SOURCES, {}),
+    analysedAt: (slug) => readJson(analysisPath(slug))?.updatedAt ?? null,
+    run: (name, argv) => step(name, 'node', argv),
+  });
+  fs.writeFileSync(REDO_FROM_SOURCES, `${JSON.stringify(waiting, null, 2)}\n`);
+  // Memoriile .docx se fac din analiză.
+  if (analysed) await memos();
+  return done;
 }
 
 async function sources() {
@@ -930,17 +982,17 @@ async function sources() {
   // Ordonanțele de urgență publicate de la ultima verificare (scripts/straja-oug.mjs): lista portalului pe ultimele
   // zile, prima pagină a Monitorului Oficial și notele de fundamentare de pe gov.ro, cu textul fiecărei ordonanțe noi.
   // Câteva cereri; analiza lor vine după analizele Senatului, în aceeași zi.
-  const ougDetect = await step('Ordonanțe: cele noi', 'node', ['scripts/straja-oug.mjs', '--detect'], { timeoutMs: 900_000 });
-  const ougNew = ougDetect.tail.match(/🆕 Ordonanțe noi: ([^·]+)·/)?.[1]?.trim();
-  if (!ougDetect.ok) {
+  const ougDetect = await newOrdinances('Ordonanțe: cele noi');
+  if (!run.gazette) {
     const portal = portalOffRo();
-    fail('ordonanțele noi n-au fost căutate în Monitorul Oficial', {
+    gazetteIssue = {
+      title: 'ordonanțele noi n-au fost căutate în Monitorul Oficial',
       why: `Numerele noi de la Consiliul Legislativ n-au putut fi citite${/⚠️ {2}Monitorul Oficial: (.*)/.exec(ougDetect.tail)?.[1] === 'fetch failed' ? ' (serverul nu răspunde)' : ''}, iar ${portal ?? 'Portalul Legislativ, sursa de rezervă, n-a răspuns nici el'}.`,
-      next: 'Se caută din nou la rularea următoare, de la ultimul număr citit. Până atunci, ordonanțele noi vin doar de pe prima pagină a monitoruloficial.ro și din biblioteca noastră.',
-    });
+      next: gazetteNext(),
+    };
+    // Cu portalul pornit, lista lui ține loc de numerele necitite: se reîncearcă, dar nu e o problemă.
+    if (!ougDetect.ok) fail(gazetteIssue.title, { issues: [gazetteIssue], solved: [() => run.gazette] });
   }
-  // Și atunci: ordonanțele se găsesc și în știrile Guvernului.
-  if (ougNew && ougNew !== 'niciuna') note(`ordonanțe noi: ${ougNew}`);
   // Legea de aprobare a fiecărei ordonanțe cât e la Senat (straja-oug --senat): căutarea Senatului după proiectele de
   // aprobare înregistrate anul acesta (două cereri) și fișele celor care s-au mișcat, cel mult 10. Înainte de build, ca
   // pagina să spună azi unde e legea; ordinile de zi le aduce VM-ul.
@@ -1092,7 +1144,7 @@ async function sources() {
   // Din exportul bibliotecii, adus chiar acum de acteLinks(): publicarea legilor în care s-au transformat proiectele
   // noastre și cifrele de pe /monitorul-oficial. Codul 1 și când biblioteca are Monitorul mai vechi de 3 zile lucrătoare.
   const mo = await step('Monitorul Oficial', 'node', ['scripts/straja-mo.mjs'], { timeoutMs: 600_000 });
-  if (!mo.ok) fail('cifrele din Monitorul Oficial sunt în urmă', gazetteBehind(mo.tail, portalOffRo()));
+  if (!mo.ok) fail('cifrele din Monitorul Oficial sunt în urmă', gazetteBehind(mo.tail));
 
   // Tot din export, fără cereri: ce proiecte ale ministerelor au apărut în Monitor (pagina nu mai cere propuneri la ele) și
   // starea ordonanțelor (respinse, abrogate), ca pagina de azi să o spună, nu cea de mâine.
@@ -1106,6 +1158,8 @@ async function sources() {
 // ─── Partea a doua: întreținerea, care ține ore ────────────────────────────────────────────────────────────────────
 
 async function upkeep() {
+  await newOrdinancesAgain('după prima publicare');
+
   // Textele documentelor noi ale proiectelor recitite, ieșite din consultare (straja-sync --texte): pasul „Senat” le aduce
   // fișele și PDF-urile, iar MinerU (~7 s pe pagină) le citește aici, cu bugetul lui: după 45 de minute de lucru nu mai
   // începe alt proiect, iar ce rămâne vine mâine, primul. Pe 9 decembrie 2026 a ținut 57 de minute. Limita pasului lasă
@@ -1348,19 +1402,18 @@ async function upkeep() {
   // Copiile documentelor parlamentare (scripts/straja-documente.mjs), încă o dată, după toți pașii care descarcă PDF-uri și după cei ai
   // Camerei, ca cererile la cdep.ro să nu se calce cu ale lor. Întâi sursele: o cincime pe zi din documentele proiectelor
   // în dezbatere (fiecare o dată pe săptămână), cel mult 30 de cereri la cdep.ro; un document schimbat își păstrează
-  // originalul la adresa lui, iar textul nou face analiza învechită (rândul de prospețime de mai jos îl numără). Apoi
-  // arhiva. Niciunul nu oprește publicarea.
+  // originalul la adresa lui, iar ce s-a făcut din conținutul vechi se reface pe loc (redoFromSources). Apoi arhiva.
+  // Niciunul nu oprește publicarea.
   const docCheck = await step('Documente: surse', 'node', ['scripts/straja-documente.mjs', '--verifica', '--cdep-max=30', '--minute=40'], { timeoutMs: 50 * 60_000 });
   const checked = lastJson(docCheck.tail);
-  if (checked?.changed?.length) {
-    const names = checked.changed.map((c) => c.path.replace(/\/.*_/, ' ')).join(', ');
-    summary.push(`${checked.changed.length === 1 ? 'un document schimbat' : `${checked.changed.length} documente schimbate`} la sursă (${names})`);
-    for (const item of sourceTodos(checked.changed)) rec.todo(item);
-  }
+  const redone = await redoFromSources(checked?.changed ?? []);
+  for (const line of sourceNotes(checked?.changed, redone)) note(line);
   if (!docCheck.ok) fail('verificarea documentelor la sursă a eșuat');
   const notArchived = await archiveDocuments();
   if (docsAdded) note(`${docsAdded} documente noi în arhivă`);
   if (notArchived) fail(`arhiva documentelor: ${notArchived}`);
+
+  await newOrdinancesAgain('înaintea celei de-a doua publicări');
 
   // Ce rămâne învechit la a doua publicare: site-ul le arată cu nota „din analiza anterioară, se actualizează” (src/lib/fresh.ts).
   await freshness('Prospețime la publicare');

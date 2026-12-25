@@ -79,6 +79,7 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'og-80-2001': ['cheltuielile autorităților', 'masini de serviciu'],
     'oug-28-2013': ['Programul național de dezvoltare locală', 'pndl sate comune'],
     'lege-98-2016': ['achizițiile publice', 'licitatii'],
+    'lege-99-2016': ['achizițiile sectoriale', 'licitatii apa energie transporturi posta'],
     'lege-100-2016': ['concesiunile', 'licitatii'],
     'hg-1705-2006': ['inventarul bunurilor statului', 'domeniul public'],
     'hg-23-2022': ['organizarea Ministerului Muncii', ''],
@@ -123,6 +124,7 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-61-1993': ['alocația pentru copii', 'alocatie copil'],
     'oug-111-2010': ['concediul de creștere a copilului', 'mame indemnizatie copil'],
     'lege-272-2004': ['drepturile copilului', 'copii parinti'],
+    'lege-263-2007': ['creșele', 'cresa copii mici anteprescolar'],
     'lege-448-2006': ['persoanele cu handicap', 'dizabilitati'],
     'lege-217-2003': ['violența în familie', 'violenta domestica'],
     'lege-26-2024': ['ordinul de protecție', 'violenta domestica bratara'],
@@ -167,6 +169,7 @@ export const LAWS: Record<string, Record<string, [about: string, words: string]>
     'lege-21-1991': ['cetățenia română', 'cetatenie'],
     'lege-248-2005': ['călătoriile în străinătate', 'pasaport pasapoarte'],
     'oug-97-2005': ['cartea de identitate și domiciliul', 'buletin carte de identitate'],
+    'lege-119-1996': ['actele de stare civilă', 'nastere casatorie deces certificat'],
   },
 };
 

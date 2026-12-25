@@ -4,11 +4,9 @@ referitor la propunerea legislativă pentru modificarea și completarea Legii nr
 
 Analizând propunerea legislativă pentru modificarea și completarea Legii nr. 448/2006 privind protecția și promovarea drepturilor persoanelor cu handicap, precum și pentru modificarea și completarea Legii nr. 76/2002 privind sistemul asigurărilor pentru șomaj și stimularea ocupării forței de muncă (b586/21.10.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5175/26.10.2026 și înregistrată la Consiliul Legislativ cu nr. D900/27.10.2026,
 
-Biroul permanent ai Senatului L679....17.12.2026.
-
 ## CONSILIUL LEGISLATIV
 
-—În temeiul art. 2 alin. (1) lit. a) din Legea nr. 73/1993, republicată, și al art. 29 alin. (3) din Regulamentul de organizare și funcționare a Consiliului Legislativ,
+În temeiul art. 2 alin. (1) lit. a) din Legea nr. 73/1993, republicată, și al art. 29 alin. (3) din Regulamentul de organizare și funcționare a Consiliului Legislativ,
 
 Avizează favorabil propunerea legislativă, cu următoarele observații și propuneri:
 
@@ -98,7 +96,7 @@ La alin. (7), referitor la „Standardele minime de calitate și metodologia de 
 
 La actualul art. 77², prin care se propune ca persoana cu handicap grav sau accentuat încadrată în muncă să beneficieze, pe baza evaluării nevoilor individuale, de servicii individualizate de sprijin la locul de muncă, atragem atenția asupra faptului că, de lege lata, toate persoanele cu handicap, indiferent de gradul de handicap, pot beneficia de sprijin la locul de muncă. Astfel, potrivit art. 74 alin. (2) din Legea nr. 448/2006, „În vederea dezvoltării potențialului persoanelor cu handicap, acestea pot beneficia de servicii și activități de pregătire pentru muncă, precum și de angajare asistată”.
 
-Reiterăm faptul că, potrivit art. 5 pct. 5 din Legea nr. 448/2006, angajarea asistată reprezintă „opțiunea de angajare care facilitează munca în locurile de muncă obișnuite de pe piața competitivă a muncii și care presupune oferirea de sprijin în căutarea locului de muncă și la locul de muncă, transport, tehnologii ajutătoare, instruire, specializare și adaptarea sarcinilor în conformitate cu potențialul persoanei cu handicap”.
+Reiterăm faptul că, potrivit art. 5 pct. 5 din Legea nr. 448/2006, angajarea asistată reprezintă „opțiunea de angajare care facilitează munca în locurile de muncă obișnuite de pe piața competitivă a muncii și care presupune oferirea de sprijin în căutarea locului de muncă și la locul de muncă, transport, tehnologii ajutătoare, instruire, specializare și adaptarea sarcinilor în conformitate cu potențialul persoanei cu handicap".
 
 Prin urmare, pentru evitarea paralelismului legislativ, este necesar ca soluțiile legislative propuse doar pentru persoanele cu handicap grav și accentuat să vizeze doar servicii care nu sunt deja prevăzute la art. 74 alin. (2), iar, pentru respectarea exigențelor de tehnică legislativă, acestea ar trebui să se regăsească tot în cuprinsul art. 74 (care va fi modificat sau completat), cu care prezintă legătură tematică, nu într-un articol distinct. În urma însușirii acestei observații, partea dispozitivă a pct. 3 se va reformula în consecință.
 
@@ -122,7 +120,7 @@ La textul preconizat pentru art. 83¹ alin. (1), referitor la sintagma „adapta
 
 Normele preconizate la alin. (2) - (9), referitoare la finanțarea cheltuielilor prevăzute la alin. (1), sunt incomplete și nu pot fi aplicate în forma propusă, deoarece lipsește un element esențial pentru acordarea acesteia, respectiv sursa de finanțare. Precizăm că în cuprinsul Legii nr. 448/2006 este prevăzut bugetul din care se asigură finanțarea anumitor măsuri. De exemplu, la art. 51 alin. (10), se prevede că „Finanțarea măsurilor de protecție se asigură de la bugetul de stat, prin bugetul direcțiilor generale de asistență socială și protecția copilului sau al autorității administrației publice locale la nivel de municipiu, oraș sau comună, după caz, din sume defalcate din taxa pe valoarea adăugată alocate cu această destinație, în proporție de cel mult 90% din necesarul stabilit anual de Ministerul Muncii și Solidarității Sociale la elaborarea bugetului de stat, în baza standardelor de cost calculate pentru beneficiari/tipuri de servicii sociale”.
 
-In plus:
+În plus:
 
 \- la alin. (3), norma este neclară, neînțelegându-se ce elemente trebuie să conțină planul individual de adaptare a locului de muncă, dacă acesta trebuie aprobat/avizat și de altcineva în afara de angajatorul solicitant;
 
@@ -236,7 +234,7 @@ La alin. (6), propunem eliminarea textului, întrucât are caracter declarativ.
 
 PRESEDINTE
 
-Florin IORDACHE
+Florin IQRDACHE
 
 București Nr. 968/23.11.2026
 

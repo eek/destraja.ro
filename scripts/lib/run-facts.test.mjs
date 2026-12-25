@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { actLabel, billLabel, factsFromLog, gazetteBehind, handTodo, heldTodos, idleIssue, laneOf, LANES, missingAnalysisIssue, parseRunLog, repairIssues, runRecorder, sourceTodos, staleLine, stepBlocked, stepQueue, timeline, unitLabel } from './run-facts.mjs';
+import { actLabel, billLabel, factsFromLog, gazetteBehind, handTodo, heldTodos, idleIssue, laneOf, LANES, missingAnalysisIssue, parseRunLog, repairIssues, runRecorder, sourceNotes, staleLine, stepBlocked, stepQueue, timeline, unitLabel } from './run-facts.mjs';
 import { dayChart, duration, runEmail } from '../../email/run-report.mjs';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'run-log');
@@ -66,12 +66,11 @@ test('factsFromLog: e-mailul din 17 decembrie, cu ce e de făcut și ce n-a mers
   assert.deepEqual(facts.numbers, { newBills: 23, emails: 278 });
   assert.equal(facts.published, true);
   assert.equal(new Date(Date.parse(facts.start) + facts.publishedAt * 1000).toISOString(), '2026-12-17T19:24:59.000Z');
-  assert.deepEqual(facts.todo.map((t) => t.key), ['hand', 'reports', 'source']);
+  assert.deepEqual(facts.todo.map((t) => t.key), ['hand', 'reports']);
   const reports = facts.todo.find((t) => t.key === 'reports');
   assert.equal(reports.href, 'https://destraja.ro/admin/rapoarte?status=review');
-  const source = facts.todo.find((t) => t.key === 'source');
-  assert.equal(source.href, 'https://destraja.ro/camera/plx-51-2026#documente');
-  assert.equal(source.detail, 'se37.pdf · textul e același');
+  // Un document înlocuit la sursă nu e treaba omului: rămâne la „Restul”.
+  assert.ok(facts.minor.some((t) => /un document schimbat la sursă/.test(t)));
   assert.deepEqual(facts.issues, [
     { title: 'B731/2026 n-are analiză', why: 'Mac-ul a dormit în timpul ei (2 h 27 min); Gemini și ChatGPT n-au răspuns.', next: 'Se reia mâine.' },
     {
@@ -204,14 +203,13 @@ test('un pas a cărui sursă e oprită spune de ce și ce trebuie făcut, nu „
   assert.match(idleIssue('X', { left: 1, ...stepBlocked('') }).why, /detaliile sunt în jurnal/);
 });
 
-test('cifrele din Monitorul Oficial nu promit ziua de mâine cât portalul refuză programele', () => {
+test('cifrele din Monitorul Oficial: numerele noi vin prin colectorul bibliotecii, nu „mâine”', () => {
   const tail = '[mo] ceva\n⚠️ mo: Biblioteca noastră de acte are Monitorul Oficial doar până pe 19 decembrie 2026; cifrele și datele de publicare se opresc acolo.\n';
-  const off = gazetteBehind(tail, 'Portalul Legislativ refuză programele din 22 decembrie 2026');
-  assert.match(off.why, /^Biblioteca noastră de acte are Monitorul Oficial doar până pe 19 decembrie 2026;/);
-  assert.match(off.next, /^Nu se rezolvă singur: Portalul Legislativ refuză programele din 22 decembrie 2026, iar /);
-  assert.doesNotMatch(off.next, /mâine/);
-  assert.match(gazetteBehind(tail, null).next, /când biblioteca de acte are și numerele noi/);
-  assert.deepEqual(gazetteBehind('Error: x', 'Portalul …'), { why: 'Pasul a eșuat; detaliile sunt în jurnal.', next: 'Se încearcă din nou la rularea următoare.' });
+  const { why, next } = gazetteBehind(tail);
+  assert.match(why, /^Biblioteca noastră de acte are Monitorul Oficial doar până pe 19 decembrie 2026;/);
+  assert.match(next, /când biblioteca de acte are și numerele noi/);
+  assert.doesNotMatch(next, /mâine|refuză/);
+  assert.deepEqual(gazetteBehind('Error: x'), { why: 'Pasul a eșuat; detaliile sunt în jurnal.', next: 'Se încearcă din nou la rularea următoare.' });
 });
 
 test('heldTodos: cazul oprit cu motivul lui, legea fără nume cu titlul sub care apare', () => {
@@ -232,15 +230,23 @@ test('heldTodos: cazul oprit cu motivul lui, legea fără nume cu titlul sub car
   assert.match(text, /BV-0106[\s\S]*fișa spune 19 decembrie 2025[\s\S]*Pensiile militare de stat/);
 });
 
-test('sourceTodos: un card pe proiect, cu pagina lui', () => {
-  const todos = sourceTodos([
-    { path: 'b700-2026/expunere_x.pdf', text: true },
-    { path: 'b700-2026/aviz_CL.pdf', text: false },
+test('sourceNotes: ștampilele la un loc, conținutul schimbat pe proiect, cu ce s-a făcut', () => {
+  // 25 decembrie 2026: 12 documente cu ștampila nouă a Senatului apăreau ca patru lucruri „de făcut de tine”.
+  const changed = [
+    { path: 'b591-2026/aviz_26L681LG.PDF', text: false, stamp: true },
+    { path: 'b596-2026/aviz_26L682CF.PDF', text: false },
+    { path: 'b596-2026/aviz_26L682ES.PDF', text: null },
+    { path: 'b563-2026/aviz_26L653CC.pdf', text: true },
+    { path: 'b647-2026/expunere_motive_26b647EM.PDF', text: true },
+  ];
+  assert.deepEqual(sourceNotes(changed, new Set(['b563-2026'])), [
+    'B563/2026: un document cu alt conținut la sursă (26L653CC.pdf); refăcut azi ce ținea de ele',
+    'B647/2026: un document cu alt conținut la sursă (26b647EM.PDF); ce ține de ele se reface la rularea următoare',
+    '3 documente puse din nou la sursă fără alt conținut (B591/2026 · B596/2026)',
   ]);
-  assert.equal(todos.length, 1);
-  assert.equal(todos[0].title, 'B700/2026: 2 documente schimbate la sursă');
-  assert.equal(todos[0].href, 'https://destraja.ro/legi/b700-2026');
-  assert.match(todos[0].detail, /textul s-a schimbat/);
+  assert.deepEqual(sourceNotes(undefined), []);
+  // Virgula desparte rândurile din rezumatul zilei.
+  assert.ok(sourceNotes(changed).every((l) => !l.includes(', ')));
 });
 
 // --- e-mailul ------------------------------------------------------------------------------------
@@ -250,15 +256,14 @@ const PROBLEMS = ['1 fără analiză', 'datele n-au ajuns pe GitHub'];
 
 test('runEmail: raportul de la sfârșit, cu butoane spre locul unde se face fiecare lucru', () => {
   const { subject, html, text } = runEmail({ kind: 'failed', day: DAY, facts: JSON.stringify(FACTS), problems: PROBLEMS });
-  assert.equal(subject, '17 dec.: publicat · 3 de făcut · 2 probleme');
+  assert.equal(subject, '17 dec.: publicat · 2 de făcut · 2 probleme');
   assert.match(html, /href="https:\/\/destraja\.ro\/admin\/rapoarte\?status=review"[^>]*>Decide în panou</);
-  assert.match(html, /href="https:\/\/destraja\.ro\/camera\/plx-51-2026#documente"/);
   assert.match(html, /Mac-ul a dormit/);
   assert.doesNotMatch(html, /<(script|svg|img(?![^>]*email\/logo-light\.png))/i);
   // Gmail taie mesajele de peste 102 KB.
   assert.ok(Buffer.byteLength(html) < 90_000, `${Buffer.byteLength(html)} octeți`);
   // Rapoartele întâi, semnalările de mână la urmă.
-  assert.ok(html.indexOf('2 rapoarte de decis') < html.indexOf('un document schimbat') && html.indexOf('un document schimbat') < html.indexOf('semnalări de verificat'));
+  assert.ok(html.indexOf('2 rapoarte de decis') < html.indexOf('semnalări de verificat'));
   assert.match(text, /Decide în panou: https:\/\/destraja\.ro\/admin\/rapoarte\?status=review/);
   assert.match(text, /B731\/2026 n-are analiză\. Mac-ul a dormit în timpul ei \(2 h 27 min\); Gemini și ChatGPT n-au răspuns\. → Se reia mâine\./);
 });
@@ -269,12 +274,12 @@ test('runEmail: rapoartele luate din D1 la trimitere', () => {
   assert.match(live.html, /nelămurite de modele: B618\/2026, PL-x 51\/2026/);
   const decided = runEmail({ kind: 'failed', day: DAY, facts: FACTS, problems: PROBLEMS, live: { reports: { count: 0, bills: [] } } });
   assert.doesNotMatch(decided.html, /rapoarte de decis/);
-  assert.equal(decided.subject, '17 dec.: publicat · 2 de făcut · 2 probleme');
+  assert.equal(decided.subject, '17 dec.: publicat · 1 de făcut · 2 probleme');
 });
 
 test('runEmail: nepublicat și fără publicare', () => {
   const failed = runEmail({ kind: 'failed', day: DAY, facts: { ...FACTS, published: false }, problems: PROBLEMS });
-  assert.equal(failed.subject, '17 dec.: NEPUBLICAT · 3 de făcut · 2 probleme');
+  assert.equal(failed.subject, '17 dec.: NEPUBLICAT · 2 de făcut · 2 probleme');
   assert.match(failed.html, /Nepublicat: site-ul a rămas cu datele de ieri/);
   const paused = runEmail({ kind: 'failed', day: DAY, facts: { ...FACTS, published: null, paused: true }, problems: PROBLEMS });
   assert.match(paused.subject, /^17 dec\.: publicare oprită/);

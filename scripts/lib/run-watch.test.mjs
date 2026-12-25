@@ -76,7 +76,7 @@ test('end: raportul cu ce e de făcut, cu rapoartele luate din D1 la trimitere',
   const res = await post({ phase: 'end', summary: run.summary, problems: ['1 fără analiză', 'datele n-au ajuns pe GitHub'], facts });
   assert.deepEqual(await res.json(), { ok: true, problems: 2, alerted: true });
   assert.equal(mails.length, 1);
-  assert.equal(mails[0].subject, '17 dec.: publicat · 3 de făcut · 2 probleme');
+  assert.equal(mails[0].subject, '17 dec.: publicat · 2 de făcut · 2 probleme');
   assert.match(mails[0].text, /3 rapoarte de decis\. Greșeli semnalate de cititori, nelămurite de modele: B618\/2026, PL-x 51\/2026\./);
   assert.match(mails[0].text, /Decide în panou: https:\/\/destraja\.ro\/admin\/rapoarte\?status=review/);
   assert.equal(JSON.parse(row().facts).published, true);

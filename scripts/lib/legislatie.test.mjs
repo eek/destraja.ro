@@ -50,11 +50,11 @@ test('starea din repo se citește: oprit sau pornit, nu stricat', () => {
   if (s) assert.match(s.oprit, /^\d{4}-\d{2}-\d{2}$/);
 });
 
-test('starea, pentru raportul zilei: de când refuză programele; nimic cât e pornit', (t) => {
+test('starea, pentru raportul zilei: de când nu-l mai întrebăm; nimic cât e pornit', (t) => {
   const { opts } = setup(t, { now: 200 });
   assert.equal(portalOffRo(opts.state), null);
   fs.writeFileSync(opts.state, '{"oprit":"2026-12-22","motiv":"HTTP 403"}');
-  assert.equal(portalOffRo(opts.state), 'Portalul Legislativ refuză programele din 22 decembrie 2026');
+  assert.equal(portalOffRo(opts.state), 'Portalul Legislativ, sursa de rezervă, nu mai e întrebat de aici din 22 decembrie 2026, când a refuzat programele');
   fs.writeFileSync(opts.state, 'stricat');
-  assert.equal(portalOffRo(opts.state), 'Portalul Legislativ refuză programele');
+  assert.equal(portalOffRo(opts.state), 'Portalul Legislativ, sursa de rezervă, nu mai e întrebat de aici de când a refuzat programele');
 });

@@ -1,12 +1,8 @@
-Biroul permanent al Senatului 681 7 12 2026
-
-# AVIZ
-
-# referitor la propunerea legislativă pentru modificarea Legii nr. 155 din 12 iulie 2010, republicată, a poliției locale
+## AVIZ referitor la propunerea legislativă pentru modificarea Legii nr. 155 din 12 iulie 2010, republicată, a poliției locale
 
 Analizând propunerea legislativă pentru modificarea Legii nr. 155 din 12 iulie 2010, republicată, a poliției locale (b591/27.10.2026), transmisă de Secretarul General al Senatului cu adresa nr. XXXV/5311/02.11.2026 și înregistrată la Consiliul Legislativ cu nr. D917/03.11.2026,
 
-## CONSILIUL LEGISLATIV
+## CONSILIUL LEGISLATIV ,
 
 În temeiul art. 2 alin. (1) lit. a) din Legea nr. 73/1993, republicată, și al art. 29 alin. (3) din Regulamentul de organizare și funcționare a Consiliului Legislativ,
 
@@ -42,6 +38,6 @@ Sub aspectul integrării soluției legislative în reglementările de aplicare, 
 
 De asemenea, în secțiunea „Impactul asupra administrației publice locale” se menționează că instituirea caracterului obligatoriu al normei de hrană presupune cheltuieli din bugetele unităților administrativ-teritoriale, fără a se prezenta însă o estimare a impactului financiar ori sursele de finanțare a cheltuielilor suplimentare. Întrucât prin articolul unic se transformă o cheltuială facultativă într-o obligație legală, este de analizat necesitatea completării instrumentului de motivare cu evaluarea impactului financiar al măsurii și identificarea surselor de finanțare, potrivit art. 31 alin. (1) lit. c) din Legea nr. 24/2000 și cu luarea în considerare a art. 14 alin. (4) și (5) din Legea nr. 273/2006 privind finanțele publice locale, cu modificările și completările ulterioare.
 
-PRESEDENTE
+PRESEDIENT\*
 
-Florin IORDACHE
+Florin IQRD'ACHE

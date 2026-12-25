@@ -244,14 +244,10 @@ export const idleIssue = (name, { left, why, next }) => ({
  * De ce sunt în urmă cifrele din Monitorul Oficial (straja-mo.mjs) și ce trebuie să se întâmple. Cât portalul refuză
  * programele (`portal`: portalOffRo()), biblioteca nu primește actele noi, deci mâine nu se schimbă nimic.
  */
-export function gazetteBehind(tail, portal) {
+export function gazetteBehind(tail) {
   const why = tail.match(/⚠️ mo: (.*)/)?.[1] ?? 'Pasul a eșuat; detaliile sunt în jurnal.';
   if (!/are Monitorul Oficial doar până pe/.test(why)) return { why, next: 'Se încearcă din nou la rularea următoare.' };
-  if (!portal) return { why, next: 'Merg mai departe când biblioteca de acte are și numerele noi.' };
-  return {
-    why,
-    next: `Nu se rezolvă singur: ${portal}, iar de acolo lua biblioteca actele noi. Cifrele merg mai departe abia când biblioteca ia actele din PDF-urile Monitorului Oficial (de la Consiliul Legislativ) sau când portalul ne primește din nou.`,
-  };
+  return { why, next: 'Merg mai departe când biblioteca de acte are și numerele noi: le adună colectorul de pe NAS, de pe Portalul Legislativ.' };
 }
 
 /** Cozile care au rămas după rulare, cea mai lungă întâi: „în așteptare: Documente: surse 5.571 (468 făcute azi)”. */
@@ -316,27 +312,22 @@ const CHECK_TEXT = {
 export { reportsTodo };
 
 /**
- * Documentele schimbate la sursă (scripts/straja-documente.mjs --verifica, câmpul `changed`): câte unul pe proiect, cu
- * pagina lui, unde stau documentele. `text: false` înseamnă că s-a schimbat doar fișierul, nu și textul.
+ * Documentele înlocuite la sursă (scripts/straja-documente.mjs --verifica, câmpul `changed`), câte un rând la „Restul”: nu
+ * sunt treaba omului. `done`: proiectele la care s-a refăcut azi ce fusese făcut din ele; celelalte se reiau la rularea
+ * următoare. Fără virgule, ca rezumatul zilei să rămână împărțit bine.
  */
-export function sourceTodos(changed = []) {
-  const bySlug = new Map();
-  for (const c of changed) {
-    const slug = c.path?.split('/')[0];
-    if (!slug) continue;
-    bySlug.set(slug, [...(bySlug.get(slug) ?? []), c]);
-  }
-  return [...bySlug].map(([slug, docs]) => {
-    const names = docs.map((d) => d.path.split('/').pop().replace(/^.*_/, '')).join(', ');
-    const sameText = docs.every((d) => d.text === false);
-    return {
-      key: 'source',
-      title: `${billLabel(slug)}: ${docs.length === 1 ? 'un document schimbat' : `${docs.length} documente schimbate`} la sursă`,
-      detail: `${names}${sameText ? ' · textul e același' : ' · textul s-a schimbat, analiza intră la refăcut'}`,
-      href: billUrl(slug, slug.startsWith('plx-') ? '#documente' : ''),
-      cta: 'Vezi proiectul',
-    };
+export function sourceNotes(changed = [], done = new Set()) {
+  const slugOf = (c) => c.path?.split('/')[0];
+  const count = (n) => (n === 1 ? 'un document' : `${n} documente`);
+  const names = (list) => [...new Set(list.map(slugOf).filter(Boolean).map(billLabel))].join(' · ');
+  const real = changed.filter((c) => c.text === true && slugOf(c));
+  const out = [...new Set(real.map(slugOf))].map((slug) => {
+    const docs = real.filter((c) => slugOf(c) === slug);
+    return `${billLabel(slug)}: ${count(docs.length)} cu alt conținut la sursă (${docs.map((d) => d.path.split('/').pop().replace(/^.*_/, '')).join(' · ')}); ${done.has(slug) ? 'refăcut azi ce ținea de ele' : 'ce ține de ele se reface la rularea următoare'}`;
   });
+  const stamps = changed.filter((c) => c.text !== true);
+  if (stamps.length) out.push(`${count(stamps.length)} puse din nou la sursă fără alt conținut (${names(stamps)})`);
+  return out;
 }
 
 /**
@@ -601,10 +592,7 @@ export function factsFromLog(run, { day, handState = null, upTo = null } = {}) {
     else if (item === 'publicat') stepOut(/^Publicare$/).filter((s) => s.ok).forEach((s) => rec.published(true, s.to));
     else if (item === 'publicare oprită') rec.paused();
     else if (/rapoarte de decis de tine$/.test(item)) rec.todo(reportsTodo(Number(item.split(' ')[0])));
-    else if (/la sursă \(/.test(item)) {
-      const checked = jsonAfter(outOf('Documente: surse')?.out, /📄 (\{.*\})/g);
-      for (const t of sourceTodos(checked?.changed ?? [])) rec.todo(t);
-    } else if (/de verificat de mână/.test(item)) rec.todo(handTodo(handState, day));
+    else if (/de verificat de mână/.test(item)) rec.todo(handTodo(handState, day));
     else if ((m = /^(\d+) fără analiză$/.exec(item))) {
       const held = stepOut(/^Analiză /).filter((s) => !s.ok || /⏳/.test(s.out));
       for (const s of held.slice(-Number(m[1]))) rec.issue(missingAnalysisIssue(s.name.replace(/^Analiză /, ''), { tail: s.out, slept: s.slept }));

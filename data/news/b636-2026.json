@@ -2,7 +2,7 @@
   "slug": "b636-2026",
   "billId": "B636/2026",
   "checkedAt": "2026-11-23T11:24:53.066Z",
-  "indexCheckedAt": "2026-12-24T10:59:50.489Z",
+  "indexCheckedAt": "2026-12-25T10:54:32.165Z",
   "models": {
     "agy": "error: cod 3: error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 14m27s. AGY_ERROR: {\"short_error\":\"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 14m27s.\",\"status\":\"RESOURCE_EXHAUSTED\",",
     "claude": "ok",
@@ -10,6 +10,50 @@
     "index": "ok"
   },
   "articles": [
+    {
+      "url": "https://economedia.ro/adrian-caciu-sustine-ca-eliminarea-supraimpozitarii-contractelor-part-time-ar-putea-afecta-pilonul-ii-de-pensii-cere-un-calcul-al-impactului.html",
+      "title": "Adrian Câciu: Eliminarea supraimpozitării part-time ar putea afecta Pilonul II",
+      "outlet": "Economedia",
+      "domain": "economedia.ro",
+      "publishedAt": "2026-12-24",
+      "foundBy": [
+        "index"
+      ],
+      "quote": "Modificarea legislativă adoptată de Camera Deputaților elimină obligația de a calcula CAS și CASS pentru contractele part-time la nivelul salariului minim brut pe economie, atunci când veniturile efective ale angajatului sunt sub acest prag.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-25",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-25",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "critical",
+            "stanceP": 0.613,
+            "source": "national_news",
+            "sourceP": 0.76,
+            "about": 0.986,
+            "release": 0.126
+          },
+          "d3": {
+            "stance": "critical",
+            "stanceP": 0.637,
+            "source": "trade_press",
+            "sourceP": 0.989,
+            "about": 0.992,
+            "release": 0.178
+          },
+          "luna": {
+            "stance": "critical",
+            "stanceP": 0.91,
+            "source": "trade_press",
+            "sourceP": 0.84,
+            "about": 0.99,
+            "release": 0.03
+          }
+        }
+      }
+    },
     {
       "url": "https://www.zf.ro/profesii/se-termina-suprataxarea-part-time-ului-de-la-1-ianuarie-cas-si-cass-se-platesc-pe-venitul-real-nu-pe-salariul-minim-23302878",
       "title": "Se termină suprataxarea part-time-ului: de la 1 ianuarie, CAS şi CASS se plătesc pe venitul real, nu pe salariul minim",

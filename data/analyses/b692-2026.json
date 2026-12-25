@@ -33,7 +33,7 @@
     "riskScore": 3.3,
     "riskLevel": "green",
     "plainTitle": "Aceeași cotă de 3% sau 6% pe bursă și pentru cei care folosesc brokeri din UE",
-    "summaryTlDr": "Este o lege fiscală favorabilă contribuabilului. Elimină diferența de impozitare dintre brokerii români și cei din UE/SEE, iar riscurile reale țin de redactare (corelări lipsă și norme tranzitorii neclare), nu de fond.",
+    "summaryTlDr": "Este o lege fiscală favorabilă contribuabilului. Extinde cotele de 3%/6% la clienții brokerilor din UE/SEE, care pot alege și 16% pe câștigul net, opțiune pe care clienții brokerilor români nu o au, iar riscurile reale țin de redactare (corelări lipsă și norme tranzitorii neclare), nu de fond.",
     "initiatorClaim": "Inițiatorii spun că vor să închidă procedura de infringement deschisă de Comisia Europeană, potrivit expunerii de motive, la 1 octombrie 2026. Motivul invocat este impozitarea cu 16% a câștigurilor obținute prin brokeri din UE/SEE, față de 3% sau 6% prin intermediari români. Ei susțin și că măsura ar aduce venituri suplimentare la buget.",
     "realityCheck": "Art. 96² nou permite persoanei fizice care tranzacționează prin brokeri UE/SEE fără sediu permanent în România să aleagă anual între două variante: cotele de 3%/6% din art. 97 alin. (8¹), fără compensarea pierderilor, sau 16% pe câștigul net anual, cu reportarea pierderilor după art. 119. Diferențele de procedură rămân: clientul brokerului străin calculează, declară și plătește singur impozitul prin declarația unică, fără reținere la sursă. Varianta de la lit. b) dă clienților brokerilor UE o opțiune pe care clienții brokerilor români nu o au, deci afirmația din expunerea de motive că nu se creează un tratament mai favorabil nu este exactă.",
     "affectedGroups": [
@@ -151,5 +151,56 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-11T07:59:17.557Z",
+    "checkedAt": "2026-12-25T12:31:41.179Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Este o lege fiscală favorabilă contribuabilului. Elimină diferența de impozitare dintre brokerii români și cei din UE/SEE, iar riscurile reale țin de redactare (corelări lipsă și norme tranzitorii neclare), nu de fond.",
+        "proofs": [
+          {
+            "wrong": "Elimină diferența de impozitare dintre brokerii români și cei din UE/SEE",
+            "why": "Diferența nu dispare: clienții brokerilor UE/SEE primesc și varianta de 16% pe câștigul net, cu reportarea pierderilor, pe care clienții brokerilor români nu o au.",
+            "quote": "prin aplicarea unei cote unice de 16% asupra câștigului net anual impozabil determinat potrivit art. 119",
+            "article": "art. I, art. 96² alin. (1) lit. b)"
+          },
+          {
+            "wrong": "Elimină diferența de impozitare dintre brokerii români și cei din UE/SEE",
+            "why": "Pentru brokerii români rămâne neschimbată reținerea la sursă după cotele de 3%/6%, fără vreo opțiune pentru regimul de 16%.",
+            "quote": "calcularea, reținerea la sursă, declararea și plata impozitului pe venit, conform art. 97 alin. (8^1)-(8^5)",
+            "article": "art. 96^1 alin. (1) lit. b) din Legea nr. 227/2015"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Dispare diferența dintre brokerii români și cei din UE?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Proiectul elimină diferența de impozitare dintre clienții brokerilor români și cei ai brokerilor din UE/SEE.",
+            "said": "Elimină diferența de impozitare dintre brokerii români și cei din UE/SEE, iar riscurile reale țin de redactare"
+          },
+          {
+            "model": "agy",
+            "says": "Clienții brokerilor UE/SEE pot alege regimul mai avantajos, iar clienții brokerilor români rămân obligatoriu cu reținerea la sursă.",
+            "said": "Investitorii prin brokeri UE/SEE pot alege ex post regimul fiscal cel mai avantajos (3%/6% în ani buni, 16% cu reportarea pierderilor în ani slabi)"
+          },
+          {
+            "model": "codex",
+            "says": "Alegerea regimului după încheierea anului poate da clienților brokerilor UE/SEE un avantaj față de cei ai brokerilor români.",
+            "said": "alegerea regimului după încheierea anului poate crea un avantaj față de brokerii români, contrar egalizării promise"
+          }
+        ],
+        "text": "Art. 96² le dă clienților brokerilor UE/SEE și varianta de 16% pe câștigul net, cu reportarea pierderilor, iar art. 96¹ păstrează reținerea la sursă pentru brokerii români. Au dreptate Gemini și ChatGPT.",
+        "article": "art. I, art. 96² alin. (1) lit. b)",
+        "quote": "prin aplicarea unei cote unice de 16% asupra câștigului net anual impozabil determinat potrivit art. 119"
+      }
+    ]
   }
 }

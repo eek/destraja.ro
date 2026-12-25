@@ -33,7 +33,7 @@
     "riskScore": 3,
     "riskLevel": "green",
     "plainTitle": "Statul își pune ordine în date ca să nu-ți mai ceară aceleași acte de mai multe ori",
-    "summaryTlDr": "Lege tehnică și în mare parte utilă: obligă instituțiile să-și inventarieze datele, să corecteze erorile la sursă și să nu mai ceară cetățenilor acte pe care statul le are deja. Riscul real e mic. Primăriile mici pot fi amendate cu până la 50.000 lei din bugetul local pentru adaptări IT pe care legea nu le finanțează.",
+    "summaryTlDr": "Lege tehnică și în mare parte utilă: obligă instituțiile să-și inventarieze datele, să corecteze erorile la sursă și să-și facă planuri ca să nu mai ceară cetățenilor acte ale căror informații le pot obține legal de la sursă. Riscul real e mic. Primăriile mici pot fi amendate cu până la 50.000 lei din bugetul local pentru adaptări IT pe care legea nu le finanțează.",
     "initiatorClaim": "Inițiatorii vor ca instituțiile să știe ce date dețin, cine răspunde de ele și care e sursa oficială. Scopul declarat este ca datele să fie corecte și reutilizate între instituții, iar cetățenii și firmele să nu mai depună documente redundante.",
     "realityCheck": "Legea nu creează o bază de date centralizată și nu dă acces nou la date. Creează obligații de inventariere, catalogare, planuri de calitate, jurnalizare și planuri de simplificare, coordonate și controlate de ADR, cu amenzi de 5.000–50.000 lei aplicate instituțiilor publice, inclusiv comunelor și orașelor (art. 21). Finanțarea vine din bugetele existente (art. 25), iar lipsa banilor nu scutește de amendă (art. 21 alin. 5), deci costul neconformării ajunge tot la contribuabilii locali. Pentru cetățean, câștigul concret este că indisponibilitatea unui serviciu de date nu mai poate fi, singură, motiv de respingere a cererii (art. 16 alin. 4).",
     "affectedGroups": [
@@ -156,5 +156,32 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-16T08:42:50.898Z",
+    "checkedAt": "2026-12-25T12:40:28.473Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Lege tehnică și în mare parte utilă: obligă instituțiile să-și inventarieze datele, să corecteze erorile la sursă și să nu mai ceară cetățenilor acte pe care statul le are deja. Riscul real e mic. Primăriile mici pot fi amendate cu până la 50.000 lei din bugetul local pentru adaptări IT pe care legea nu le finanțează.",
+        "proofs": [
+          {
+            "wrong": "să nu mai ceară",
+            "why": "Legea nu interzice direct cererea actelor. Impune un plan de simplificare, iar măsurile care depind de alte legi sau de un serviciu de date se aplică abia după ce dispare impedimentul.",
+            "quote": "Pentru măsurile care depind de modificarea legislației sau de disponibilitatea unui serviciu de date, termenul curge de la înlăturarea ultimului impediment.",
+            "article": "art. 16 alin. (3)"
+          },
+          {
+            "wrong": "pe care statul le are deja",
+            "why": "Sunt vizate doar documentele a căror informație poate fi obținută legal de la sursă, nu orice act pe care îl deține statul.",
+            "quote": "documentele a căror prezentare poate fi înlocuită prin obținerea legală a informației de la sursă",
+            "article": "art. 16 alin. (1)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

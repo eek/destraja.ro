@@ -35,7 +35,7 @@
     "plainTitle": "Dreptul de a rezolva treburile esențiale fără telefon și internet, și planuri pentru când „pică sistemul”",
     "summaryTlDr": "O lege utilă și atent scrisă. Cetățenii primesc dreptul la ghișeu, la hârtie și la plata în numerar fără taxe în plus, iar instituțiile trebuie să le dea dovada depunerii când cade sistemul informatic. Costul cade pe furnizorii care taxează azi factura pe hârtie sau plata cash, iar riscurile reale sunt de procedură: impactul bugetar e necuantificat și mai sunt câteva goluri de aplicare.",
     "initiatorClaim": "Inițiatorul vrea ca nimeni să nu piardă un drept sau un termen pentru că nu are telefon, cont sau aplicație ori pentru că sistemul informatic al instituției e căzut. Vrea și ca serviciile esențiale (sănătate, utilități, transport, plăți, alimente) să funcționeze în regim de rezervă, cu verificare ulterioară.",
-    "realityCheck": "Furnizorii de utilități, telecom, transport și băncile (pentru contul de bază) nu mai pot percepe tarif suplimentar doar pentru că clientul alege hârtia sau ghișeul (art. 3 alin. (3)). Autoritățile și utilitățile trebuie să ofere o plată cash fără comision pentru client, deci comisioanele rețelelor de încasare mandatate trec la furnizor (art. 5 alin. (2)). În timpul unei pene informatice, cererea pe hârtie primește dovadă cu data, ora și minutul, iar data se păstrează (art. 6, art. 16–19). Sancțiunea e graduală: amenda de 2.000–20.000 lei vine numai dacă comerciantul nu execută măsura motivată a ANPC (art. 14). Chichițele: declarațiile fiscale rămân neprotejate la căderea SPV (art. 18), procedura antifraudă de la art. 13 nu are sancțiune proprie, iar costul bugetar rămâne „de cuantificat”.",
+    "realityCheck": "Furnizorii de utilități, telecom, transport și băncile (pentru contul de bază) nu mai pot percepe tarif suplimentar doar pentru că clientul alege hârtia sau ghișeul (art. 3 alin. (3)). Autoritățile și utilitățile trebuie să ofere o plată cash fără comision pentru client, iar dacă aceasta se face prin rețele de încasare mandatate, comisionul trece la furnizor (art. 5 alin. (2)). În timpul unei pene informatice, cererea pe hârtie primește dovadă cu data, ora și minutul, iar data se păstrează, la ANAF numai dacă agenția confirmă incidentul (art. 6, art. 16–19). Sancțiunea e graduală: amenda de 2.000–20.000 lei vine numai dacă comerciantul nu execută măsura motivată a ANPC (art. 14). Chichițele: declarațiile fiscale rămân neprotejate la căderea SPV (art. 18), procedura antifraudă de la art. 13 nu are sancțiune proprie, iar costul bugetar rămâne „de cuantificat”.",
     "affectedGroups": [
       "Toți cetățenii",
       "IMM & Antreprenori",
@@ -168,5 +168,32 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:31:09.373Z",
+    "checkedAt": "2026-12-25T12:35:25.130Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Furnizorii de utilități, telecom, transport și băncile (pentru contul de bază) nu mai pot percepe tarif suplimentar doar pentru că clientul alege hârtia sau ghișeul (art. 3 alin. (3)). Autoritățile și utilitățile trebuie să ofere o plată cash fără comision pentru client, deci comisioanele rețelelor de încasare mandatate trec la furnizor (art. 5 alin. (2)). În timpul unei pene informatice, cererea pe hârtie primește dovadă cu data, ora și minutul, iar data se păstrează (art. 6, art. 16–19). Sancțiunea e graduală: amenda de 2.000–20.000 lei vine numai dacă comerciantul nu execută măsura motivată a ANPC (art. 14). Chichițele: declarațiile fiscale rămân neprotejate la căderea SPV (art. 18), procedura antifraudă de la art. 13 nu are sancțiune proprie, iar costul bugetar rămâne „de cuantificat”.",
+        "proofs": [
+          {
+            "wrong": "deci comisioanele rețelelor de încasare mandatate trec la furnizor",
+            "why": "Legea cere ca doar cel puțin o variantă de plată cash să fie fără comision. Furnizorul poate alege plata directă, iar în acest caz comisioanele celorlalte rețele nu trec automat la el.",
+            "quote": "Autoritățile publice și furnizorii de utilități oferă cel puțin o modalitate de plată în numerar direct ori prin rețele mandatate, fără comision în sarcina beneficiarului exclusiv pentru alegerea numerarului.",
+            "article": "art. 5 alin. (2)"
+          },
+          {
+            "wrong": "iar data se păstrează",
+            "why": "La organul fiscal central, data depunerii pe hârtie se păstrează numai după ce ANAF confirmă intervalul de indisponibilitate, nu automat.",
+            "quote": "La confirmare se păstrează data depunerii potrivit modalității folosite.",
+            "article": "art. 18 (art. 79 alin. (1⁴) din Legea nr. 207/2015)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

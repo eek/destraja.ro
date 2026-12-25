@@ -5,10 +5,10 @@
   "pre_fix_tp": 45,
   "pre_fix_fp": 1,
   "pre_fix_precision": 0.9783,
-  "total_audited": 139,
-  "tp": 132,
-  "fp": 7,
-  "precision": 0.9496,
+  "total_audited": 148,
+  "tp": 139,
+  "fp": 9,
+  "precision": 0.9392,
   "fixed_false_positives": [
     {
       "conflict_kind": "concurrent_unit_modification",
@@ -4710,6 +4710,262 @@
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-24",
       "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0140",
+      "natural_key": "concurrent_repeal_vs_modify|lege-51-2006|art-42|plx-15-2023,plx-166-2022,plx-571-2026",
+      "conflict_kind": "concurrent_repeal_vs_modify",
+      "target_slug": "lege-51-2006",
+      "target_cite": "Legea nr. 51/2006",
+      "target_unit_id": "art-42",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-15-2023",
+          "bill_id": "Pl-x 15/2023",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl1008.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 42 alin. (6¹) din Legea nr. 51/2006 pentru a prevedea că factura emisă pentru serviciile de utilități publice nu constituie titlu executoriu."
+        },
+        {
+          "slug": "plx-166-2022",
+          "bill_id": "Pl-x 166/2022",
+          "op": "abroga",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl196.pdf",
+          "pdf_page": "1",
+          "summary": "Abrogă art. 42 alin. (6¹) din Legea nr. 51/2006."
+        },
+        {
+          "slug": "plx-571-2026",
+          "bill_id": "Pl-x 571/2026",
+          "op": "abroga",
+          "unit_id": "art-viii",
+          "pdf_file": "forma_initiatorului_pl651.pdf",
+          "pdf_page": "5",
+          "summary": "Abrogă art. 42 alin. (6¹) din Legea nr. 51/2006."
+        }
+      ],
+      "note": "Un proiect păstrează alineatul (6¹) și prevede expres că factura de utilități nu este titlu executoriu (Pl-x 15/2023), pe când celelalte două elimină complet alineatul (Pl-x 166/2022, Pl-x 571/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-25",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0141",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-157/alin-2|b789-2026,plx-156-2024,plx-645-2024",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-157/alin-2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b789-2026",
+          "bill_id": "B789/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_initiatorului_26b789FG.PDF",
+          "pdf_page": "1",
+          "summary": "Modifică art. 157 alin. (2) pentru a exclude din baza de calcul al CASS sumele de la art. 76 alin. (4) lit. d), art. 141 lit. d) și art. 142, păstrând excepția doar pentru valoarea nominală a tichetelor de masă."
+        },
+        {
+          "slug": "plx-156-2024",
+          "bill_id": "Pl-x 156/2024",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl204.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 157 alin. (2) prin introducerea trimiterii la art. 140 alin. (4) (diferența dintre 5.000 lei brut și salariul minim brut) printre sumele excluse din baza de calcul al CASS, fără excepții pentru biletele de valoare."
+        },
+        {
+          "slug": "plx-645-2024",
+          "bill_id": "Pl-x 645/2024",
+          "op": "modifica",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_initiatorului_pl729.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 157 alin. (2) prin adăugarea veniturilor de la art. 76 alin. (4) lit. a) (ajutoare, cadouri și bilete de valoare) printre sumele excluse din baza de calcul al CASS, fără excepții pentru tichetele de masă."
+        }
+      ],
+      "note": "Proiectele rescriu diferit excluderile din baza CASS: păstrează în bază tichetele de masă (B789/2026), exclud o tranșă salarială (Pl-x 156/2024) sau exclud ajutoarele și biletele de valoare (Pl-x 645/2024).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-25",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0142",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-157/alin-1/lit-ț|b789-2026,plx-645-2024",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-157/alin-1/lit-ț",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b789-2026",
+          "bill_id": "B789/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_initiatorului_26b789FG.PDF",
+          "pdf_page": "1",
+          "summary": "Modifică art. 157 alin. (1) lit. ț) pentru a cuprinde în baza de calcul al contribuției de asigurări sociale de sănătate valoarea nominală a tichetelor cadou și a tichetelor de masă acordate de angajatori."
+        },
+        {
+          "slug": "plx-645-2024",
+          "bill_id": "Pl-x 645/2024",
+          "op": "modifica",
+          "unit_id": "art-i/pct-3",
+          "pdf_file": "forma_initiatorului_pl729.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 157 alin. (1) lit. ț) pentru a cuprinde în baza de calcul al contribuției de asigurări sociale de sănătate doar valoarea nominală a tichetelor cadou acordate de angajatori."
+        }
+      ],
+      "note": "Un proiect cuprinde în această literă și tichetele de masă, pe lângă cele cadou (B789/2026), iar celălalt prevede doar tichetele cadou (Pl-x 645/2024).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-25",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0143",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-174/alin-7|b774-2026,plx-259-2023",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-174/alin-7",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b774-2026",
+          "bill_id": "B774/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_26b774FG.PDF",
+          "pdf_page": "3",
+          "summary": "Modifică art. 174 alin. (7) pentru a scuti de plata diferenței de contribuție de sănătate până la 12 salarii minime persoanele care au realizat venituri din salarii sau alte categorii prevăzute la art. 155 alin. (1) lit. c)–h) de cel puțin 12 salarii minime, ori venituri din pensii."
+        },
+        {
+          "slug": "plx-259-2023",
+          "bill_id": "Pl-x 259/2023",
+          "op": "modifica",
+          "unit_id": "art-i/pct-18",
+          "pdf_file": "forma_initiatorului_pl278.pdf",
+          "pdf_page": "4",
+          "summary": "Modifică art. 174 alin. (7) pentru a excepta de la reținerea la sursă veniturile estimate sub 12 salarii minime pe fiecare sursă, dar cumulat cel puțin 12 salarii minime, obligând contribuabilul să depună declarația."
+        }
+      ],
+      "note": "Același alineat reglementează teme diferite: scutirea de diferența de contribuție de sănătate (B774/2026), față de excepția de la reținerea la sursă pentru venituri cumulate de cel puțin 12 salarii minime (Pl-x 259/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-25",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0144",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-22|b781-2026,plx-282-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-22",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b781-2026",
+          "bill_id": "B781/2026",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_26b781FG.PDF",
+          "pdf_page": "1",
+          "summary": "Permite contribuabililor care plătesc impozit pe profit trimestrial să regularizeze anual scutirea pentru profitul reinvestit, în limita investițiilor puse în funcțiune și a impozitului anual."
+        },
+        {
+          "slug": "plx-282-2026",
+          "bill_id": "Pl-x 282/2026",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_pl301.pdf",
+          "pdf_page": "1",
+          "summary": "Extinde categoriile de investiții eligibile pentru scutirea profitului reinvestit, introduce reguli adaptate pentru IMM-uri și aplică facilitatea tuturor plătitorilor de impozit pe profit."
+        }
+      ],
+      "note": "Unul modifică doar alin. (3), folosind profitul brut și actualele alin. (1) și (4) (B781/2026), iar celălalt rescrie alin. (1) și (4) pe baza profitului ajustat (Pl-x 282/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-25",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0145",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-291/alin-2/lit-c|b728-2026,plx-574-2025",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-291/alin-2/lit-c",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b728-2026",
+          "bill_id": "B728/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_26b728FG.PDF",
+          "pdf_page": "1",
+          "summary": "Menține la cota redusă de TVA serviciile de canalizare și pe cele de alimentare cu apă, cu excepția apei potabile scutite pentru consumatorii casnici și unitățile sanitare, de învățământ și de asistență socială."
+        },
+        {
+          "slug": "plx-574-2025",
+          "bill_id": "Pl-x 574/2025",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl750.pdf",
+          "pdf_page": "1",
+          "summary": "Restrânge aplicarea cotei reduse de TVA pentru serviciile de alimentare cu apă și de canalizare exclusiv la consumatorii noncasnici."
+        }
+      ],
+      "note": "Unul păstrează canalizarea pentru toți și exclude doar apa potabilă a casnicilor și a unor instituții (B728/2026), iar celălalt restrânge atât apa, cât și canalizarea doar la consumatorii noncasnici (Pl-x 574/2025).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-25",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0146",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-310/alin-6|plx-439-2026,plx-571-2023",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-310/alin-6",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-439-2026",
+          "bill_id": "PL-x 439/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_senat_se474.pdf",
+          "pdf_page": "1",
+          "summary": "Impune solicitarea înregistrării în scopuri de TVA în cel mult 3 zile lucrătoare de la depășirea plafonului de scutire și aplicarea regimului normal din ziua următoare comunicării codului de TVA."
+        },
+        {
+          "slug": "plx-571-2023",
+          "bill_id": "PL-x 571/2023",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_senat_se658.pdf",
+          "pdf_page": "1",
+          "summary": "Prevede un termen de 25 de zile de la prima zi a lunii următoare atingerii sau depășirii plafonului pentru solicitarea înregistrării în scopuri de TVA și procedura fiscală în caz de întârziere."
+        }
+      ],
+      "note": "Proiectele stabilesc termene și reguli de aplicare diferite: cel mult 3 zile lucrătoare de la depășire (PL-x 439/2026) față de 25 de zile de la prima zi a lunii următoare (PL-x 571/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-25",
+      "method": "gemini_vision_pdf_pages"
     }
   ],
   "rejected": [
@@ -4824,6 +5080,38 @@
       "reason": "B767/2026 adaugă art. 14 alin. (4) în corpul Legii-cadru nr. 153/2017, dar PL-x 558/2020 adaugă alin. (4) la art. 14 din Anexa nr. II, Capitolul II, adică un alt articol.",
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-24",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0147",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-342|plx-623-2024,plx-741-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_unit_id": "art-342",
+      "bills": [
+        "plx-623-2024",
+        "plx-741-2026"
+      ],
+      "verdict": "FP",
+      "reason": "Proiectele vizează alineate diferite din art. 342 al Codului fiscal și nu se suprapun: Pl-x 623/2024 modifică alin. (1^6), iar Pl-x 741/2026 modifică alin. (8) și introduce alin. (8^1)-(8^8).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-25",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0148",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-456|plx-429-2023,plx-575-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_unit_id": "art-456",
+      "bills": [
+        "plx-429-2023",
+        "plx-575-2026"
+      ],
+      "verdict": "FP",
+      "reason": "Niciunul dintre proiecte nu modifică art. 456 în ansamblu, iar acestea vizează subdiviziuni complet diferite ale articolului: Pl-x 429/2023 modifică alin. (2) lit. h^1) și introduce lit. h^2) și alin. (2^1), în timp ce Pl-x 575/2026 modifică la Art. I pct. 1 alin. (2^5) (și la pct. 2–4 alin. (2^6)–(2^8)).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-25",
       "method": "gemini_vision_pdf_pages"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "slug": "plx-110-2026",
   "billId": "Pl-x 110/2026",
-  "updatedAt": "2026-12-23T15:07:42.475Z",
+  "updatedAt": "2026-12-25T09:52:36.870Z",
   "plan": [
     "initiator",
     "camera",
@@ -15,30 +15,30 @@
       "source": "cdep.ro",
       "riskScore": 5.7,
       "riskLevel": "yellow",
-      "plainTitle": "Firmele vor putea plăti și încasa cash până la 50.000 lei pe zi de la fiecare persoană, în loc de 5.000–10.000 lei",
-      "summaryTlDr": "Legea ridică de 5–10 ori plafoanele de numerar și elimină plafonul total zilnic pentru plățile între firme. În paralel, amenda minimă crește de 10 ori. Rezultatul e mai mult cash în economie, mai puțin control și sancțiuni disproporționate pentru greșelile mici.",
+      "plainTitle": "Plăți cash de până la 50.000 lei pe zi, dar amenda minimă crește de zece ori",
+      "summaryTlDr": "Firmele mici și PFA-urile care greșesc cu sume mici ar plăti o amendă de cel puțin 5.000 lei, față de 500 lei acum. În schimb, plafoanele de numerar cresc de 5-10 ori, iar limita totală de 10.000 lei pe zi pentru plățile între firme dispare.",
       "scores": {
-        "agy": 5,
-        "claude": 6,
+        "agy": 6,
+        "claude": 5,
         "codex": 6
       },
       "method": "whole-text-v1",
       "agyModel": "gemini-4-neon-high",
-      "claudeModel": "claude-opus-5-5"
+      "claudeModel": "claude-opus-5-6"
     },
     {
       "key": "camera",
       "label": "Forma adoptată de Cameră",
       "url": "https://www.cdep.ro/ords/pls/proiecte/docs?2026/pl110_plx_110_26cd_stema2.docx.pdf",
       "source": "cdep.ro",
-      "riskScore": 5.3,
+      "riskScore": 4.7,
       "riskLevel": "yellow",
-      "plainTitle": "Plăți cash de până la 50.000 lei pe zi, dar cu amendă de minimum 5.000 lei",
-      "summaryTlDr": "Firmele, PFA-urile și clienții lor pot plăti cash mult mai mult, dar cine depășește plafonul chiar și cu 100 de lei riscă o amendă de cel puțin 5.000 lei. Relaxarea este reală și utilă pentru micii comercianți, însă slăbește trasabilitatea banilor.",
+      "plainTitle": "Plăți cash de până la 50.000 lei pe zi între firme și între firme și persoane fizice",
+      "summaryTlDr": "Firmele și clienții lor vor putea plăti și încasa cash până la 50.000 lei pe zi de persoană, față de 5.000 sau 10.000 lei acum, dar cine trece limita chiar și cu 100 de lei riscă o amendă de cel puțin 5.000 lei. Relaxarea ajută comerțul legitim, însă lasă mai mulți bani în afara băncilor, unde evaziunea se urmărește mai greu.",
       "scores": {
         "agy": 6,
         "claude": 4,
-        "codex": 6
+        "codex": 4
       },
       "method": "whole-text-v1",
       "agyModel": "gemini-4-neon-high",
@@ -50,72 +50,62 @@
       "from": "initiator",
       "to": "camera",
       "direction": "la_fel",
-      "headline": "Camera a păstrat neschimbate plafonul de 50.000 lei la numerar și amenda minimă de 5.000 lei",
-      "summary": "Camera a făcut doar corecturi de formă: titlul legii, renumerotări și trimiteri complete la alte acte. Regulile rămân cele propuse inițial: plafon de 50.000 lei pe zi la numerar și amenzi de minimum 5.000 lei pentru încălcări.",
+      "headline": "Camera a păstrat plafonul de 50.000 lei cash și amenda minimă de 5.000 lei; s-a schimbat doar redactarea",
+      "summary": "Pe fond nu s-a schimbat nimic: plafoanele de 50.000 lei în numerar și amenda minimă de 5.000 lei au rămas ca în forma inițiatorului. Camera a corectat doar titlul legii citate, trimiterile și numerotarea, deci riscurile pentru cetățeni și firme sunt aceleași.",
       "changes": [],
       "remaining": {
         "problems": [
           {
-            "text": "Amenda minimă de 5.000 lei lovește disproporționat depășirile mici ale plafonului",
+            "text": "Amendă de minimum 5.000 lei chiar și pentru depășiri foarte mici ale plafonului",
             "major": true,
             "article": "art. 12 alin. (1)"
           },
           {
-            "text": "Amenda de 25% se aplică întregii sume, cu minimum 5.000 lei",
+            "text": "Împrumuturile cash între firme și persoane fizice, chiar mici, riscă minimum 5.000 lei amendă",
             "major": true,
             "article": "art. 12 alin. (3)"
           },
           {
-            "text": "Plafonul de 50.000 lei permite sume mai mari fără urmă bancară",
-            "major": true,
-            "article": "art. 3 alin. (1) și art. 4 alin. (1)"
-          },
-          {
-            "text": "Plățile cash între firme nu au limită zilnică totală, doar pe persoană",
+            "text": "Firmele pot plăti cash 50.000 lei fiecărui furnizor, fără un total zilnic",
             "major": true,
             "article": "art. 3 alin. (1) lit. c)"
           },
           {
-            "text": "Doar plățile către magazinele cash and carry au plafon zilnic total",
-            "major": false,
-            "article": "art. 3 alin. (1) lit. d)"
+            "text": "Plafoanele mult mai mari permit tranzacții importante în afara circuitului bancar, greu de urmărit",
+            "major": true,
+            "article": "art. 3 și art. 4 alin. (1)"
           },
           {
-            "text": "Restituirea integrală în numerar se bazează doar pe o declarație pe propria răspundere",
+            "text": "Restituirea integrală în numerar, fără limită, se bazează doar pe declarația clientului",
             "major": false,
             "article": "art. 9 alin. (2)"
           }
         ],
         "good": [
           {
-            "text": "Firmele pot încasa și plăti cash până la 50.000 lei zilnic pe persoană",
-            "major": true,
-            "article": "art. 3 alin. (1)"
-          },
-          {
-            "text": "Persoanele fizice pot face cu firmele operațiuni cash până la 50.000 lei zilnic",
+            "text": "Persoanele fizice pot plăti sau încasa cash până la 50.000 lei pe zi",
             "major": true,
             "article": "art. 4 alin. (1)"
           },
           {
-            "text": "Cumpărătorii pot primi înapoi în numerar până la 50.000 lei la retur",
+            "text": "Firmele pot încasa și plăti între ele până la 50.000 lei cash zilnic",
             "major": true,
-            "article": "art. 9 alin. (2)"
+            "article": "art. 3 alin. (1)"
           },
           {
-            "text": "Cei care nu mai au cont bancar pot primi toată suma cash",
+            "text": "Restituirile pentru bunuri returnate sau servicii neprestate pot ajunge la 50.000 lei cash",
+            "major": true,
+            "article": "art. 9"
+          },
+          {
+            "text": "Clienții persoane fizice fără cont bancar pot primi toată suma restituită în numerar",
             "major": true,
             "article": "art. 9 alin. (2)"
           },
           {
             "text": "Facturile peste plafon pot fi achitate parțial cash, până la 50.000 lei",
-            "major": false,
+            "major": true,
             "article": "art. 3 alin. (3)"
-          },
-          {
-            "text": "Fragmentarea facturilor și a plăților pentru ocolirea plafonului este interzisă",
-            "major": false,
-            "article": "art. 3 alin. (2) și (3)"
           }
         ],
         "partial": false
@@ -130,10 +120,10 @@
       "basis": {
         "a": "bedca6c34caaff08",
         "b": "ae2dbc95e71a6510",
-        "findings": "2865b8e55b21cfed",
+        "findings": "2f2dee4d953213e0",
         "prompt": 4
       },
-      "updatedAt": "2026-12-23T15:07:42.475Z"
+      "updatedAt": "2026-12-25T09:52:36.870Z"
     }
   ]
 }

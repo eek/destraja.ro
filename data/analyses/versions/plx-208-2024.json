@@ -1,0 +1,163 @@
+{
+  "slug": "plx-208-2024",
+  "billId": "PL-x 208/2024",
+  "updatedAt": "2026-12-25T09:46:38.704Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L126FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Școlile, obligate să spună public dacă au autorizație de incendiu și sanitară",
+      "summaryTlDr": "Părinții ar putea afla de pe site-ul școlii sau al grădiniței dacă aceasta are autorizație de securitate la incendiu și autorizație sanitară. Măsura e utilă, dar nu prevede termen sau sancțiune, iar o trimitere greșită slăbește tocmai obligația de a anunța lipsa autorizațiilor.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/200/00/8/se231.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Școlile trebuie să arate public dacă au autorizație de incendiu și autorizație sanitară",
+      "summaryTlDr": "Este o lege de transparență, benignă și utilă: părinții află ușor dacă școala copilului are autorizațiile de siguranță. Riscul e mic, dar textul Senatului are o trimitere greșită la alin.(12) și nu prevede termene sau sancțiuni, așa că obligația riscă să rămână declarativă.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_putin_riscant",
+      "headline": "Școlile trebuie să afișeze autorizațiile de incendiu și sanitare și la intrare sau avizier, nu doar pe site",
+      "summary": "Părinții pot vedea autorizațiile, sau anunțul că lipsesc, și la intrare ori la avizier, nu doar pe site. În schimb, unitățile de educație timpurie nu mai sunt numite expres, deci poate fi neclar dacă toate au această obligație.",
+      "changes": [
+        {
+          "title": "Autorizațiile se afișează și la intrare sau avizier",
+          "text": "Art. 64 alin. (11): avizul sau autorizația de securitate la incendiu și autorizația sanitară se publică și la loc vizibil la intrare sau la avizier. Inițial, era cerută doar publicarea pe site.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 64 alin. (11)",
+          "before": "au obligația publicării, pe site-urile proprii, a avizului, respectiv a autorizației de securitate la incendiu, precum și a autorizației sanitare de funcționare.",
+          "after": "au obligația publicării, pe site-urile proprii și la loc vizibil la intrarea în unitățile de învățământ sau la avizier, a avizului, respectiv a autorizației de securitate la incendiu, precum și a autorizației sanitare de funcționare.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Unitățile de educație timpurie nu mai sunt numite expres",
+          "text": "Art. 64 alin. (11): au rămas doar unitățile de învățământ preuniversitar și cele de educație extrașcolară. Unele unități de educație timpurie ar putea susține că nu au obligația de publicare.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 64 alin. (11)",
+          "before": "Unitățile de educație timpurie, unitățile de învățământ preuniversitar și unitățile de educație extrașcolară au obligația publicării",
+          "after": "Unitățile de învățământ preuniversitar și unitățile de educație extrașcolară au obligația publicării",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Lipsa autorizațiilor se anunță și la intrare sau avizier",
+          "text": "Art. 64 alin. (12): lipsa documentelor trebuie anunțată și la loc vizibil la intrare sau la avizier, nu doar pe site. Trimiterea greșită la alin. (1) a rămas, deci nu e clar cine are obligația.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. 64 alin. (12)",
+          "before": "entitățile prevăzute la alin. (1) au obligația aducerii la cunoștința publicului, prin intermediul site-urilor proprii, a acestui fapt.",
+          "after": "entitățile prevăzute la alin.(1) au obligația aducerii la cunoștința publicului, prin intermediul site-urilor proprii și la loc vizibil la intrarea în unitățile de învățământ sau la avizier, a acestui fapt.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Se afișează „modalitatea”, nu „procedura” de acces",
+          "text": "Art. 65 alin. (4) lit. a): pentru persoanele din afara școlii se afișează „modalitatea de acces” în loc de „procedura de acces”. Afișarea la intrare rămâne obligatorie.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 65 alin. (4) lit. a)",
+          "before": "procedura de acces al persoanelor din afara unității de învățământ, care este afișată la loc vizibil la intrarea în unitatea de învățământ",
+          "after": "modalitatea de acces al persoanelor din afara unității de învățământ, care este afișată la loc vizibil la intrarea în unitatea de învățământ",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Trimiterea greșită la alin. (1) face neclar cine anunță lipsa autorizațiilor",
+            "major": true,
+            "article": "art. 64 alin. (12)"
+          },
+          {
+            "text": "Unitățile de educație timpurie nu sunt numite expres și ar putea evita obligația",
+            "major": true,
+            "article": "art. 64 alin. (11)"
+          },
+          {
+            "text": "Nu prevede o sancțiune proprie pentru unitățile care nu publică documentele",
+            "major": true,
+            "article": "art. 64 alin. (11) și (12)"
+          },
+          {
+            "text": "Nu prevede termen de publicare și nici obligația de actualizare a documentelor",
+            "major": false,
+            "article": "art. 64 alin. (11) și (12)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Autorizațiile de incendiu și sanitare se publică pe site și la intrare sau avizier",
+            "major": true,
+            "article": "art. 64 alin. (11)"
+          },
+          {
+            "text": "Lipsa autorizațiilor trebuie anunțată public, pe site și la intrare sau avizier",
+            "major": true,
+            "article": "art. 64 alin. (12)"
+          },
+          {
+            "text": "Regulamentul de ordine interioară apare pe site într-o secțiune dedicată siguranței",
+            "major": false,
+            "article": "art. 63 alin. (3)"
+          },
+          {
+            "text": "Modalitatea de acces a persoanelor din afară este afișată vizibil la intrare",
+            "major": false,
+            "article": "art. 65 alin. (4) lit. a)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 10,
+        "removed": 8,
+        "same": 0.29
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "0c8e5be689f55587",
+        "b": "badae2284e107d31",
+        "findings": "0616e3e8598ec647",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-25T09:46:38.704Z"
+    }
+  ]
+}

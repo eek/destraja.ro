@@ -1,8 +1,10 @@
-PARLAMENTUL ROMÂNIEI
+# PARLAMENTUL ROMÂNIEI
 
-SENAT
+## SENAT
 
-LEGE privind stabilirea unor măsuri pentru derularea Programului național de dezvoltare locală
+## LEGE
+
+privind stabilirea unor măsuri pentru derularea Programului național de dezvoltare locală
 
 Senatul adoptă prezentul proiect de lege.
 
@@ -10,6 +12,8 @@ Art. 1- Pentru finalizarea obiectivelor de investiții incluse în Programul na�
 
 Art. 2 - În vederea punerii în aplicare a dispozițiilor art. 1, cu cel puțin 15 zile înainte de data expirării duratei contractelor de finanțare, Ministerul Dezvoltării, Lucrărilor Publice și Administrației va modifica în mod corespunzător ordinele ministrului dezvoltării, lucrărilor publice și administrației prin care sunt aprobate listele obiectivelor propuse spre finanțare prin Programul național de dezvoltare locală, prevăzute la art. 9 alin. (2) din Ordonanța de urgență a Guvernului nr. 28/2013 pentru aprobarea Programului național de dezvoltare locală, aprobată prin Legea nr. 89/2015, cu modificările și completările ulterioare, și contractele de finanțare aferente acestora, aflate în derulare la data intrării în vigoare a prezentei legi.
 
-Acest proiect de lege a fost adoptat de Senat în ședința din ............. 2026, cu respectarea prevederilor articolului 76 alineatul (2) din Constituția României, republicată.
+Acest proiect de lege a fost adoptat de Senat în ședința din ......2026, cu respectarea prevederilor articolului 76 alineatul (2) din Constituția României, republicată.
 
-PREȘEDINTELE SENATULUI MIRCEA ABRUDEAN
+## PREȘEDINTELE SENATULUI
+
+## MIRCEA ABRUDEAN

@@ -147,5 +147,37 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-11T07:55:53.688Z",
+    "checkedAt": "2026-12-25T12:39:12.947Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Cine acoperă costul prelucrărilor de date în 60 de zile",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Prelucrările de la alin. (4) sunt obligatorii în 60 de zile, fără limită de resurse sau finanțare, deci proiectul are costuri.",
+            "said": "alin. (4) impune o obligație imperativă și necondiționată de prelucrare ad-hoc în 60 de zile"
+          },
+          {
+            "model": "claude",
+            "says": "Clauza resurselor disponibile acoperă lipsa finanțării, deci proiectul nu creează costuri neacoperite.",
+            "said": "În privința art. 138 alin. (5), lipsa sursei de finanțare e acoperită de clauza"
+          },
+          {
+            "model": "codex",
+            "says": "Condiția resurselor privește doar lucrările suplimentare. Prelucrările în 60 de zile pot costa, iar lipsa costurilor nu e demonstrată.",
+            "said": "Condiția resurselor disponibile apare expres numai pentru lucrările suplimentare de la alin. (5). Prelucrările obligatorii în 60 de zile, prevăzute la alin. (4), pot consuma resurse semnificative"
+          }
+        ],
+        "text": "Alin. (6) leagă de resursele disponibile doar lucrarea suplimentară de la alin. (5). Prelucrările de la alin. (4), cu termen de 60 de zile, nu au această condiție. Au dreptate Gemini și ChatGPT.",
+        "article": "art. I, art. 35¹ alin. (6)",
+        "quote": "În situația prevăzută la alin. (5), realizarea lucrării statistice suplimentare se efectuează numai dacă aceasta este posibilă din punct de vedere metodologic, tehnic și legal, cu respectarea programelor statistice aprobate, a resurselor disponibile"
+      }
+    ]
   }
 }

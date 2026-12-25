@@ -2,7 +2,7 @@
   "billId": "Pl-x 110/2026",
   "slug": "plx-110-2026",
   "version": "camera",
-  "updatedAt": "2026-12-23T15:07:27.221Z",
+  "updatedAt": "2026-12-25T09:52:23.847Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "camera",
@@ -15,61 +15,71 @@
   "promptVersion": "22e2cc3b",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/plx-110-2026.json",
     "form": "camera",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 429 pentru https://legislatie.just.ro/Public/DetaliiDocument/167088 (titlu: „429 Too Many Requests”, 1205 caractere, început: „429 Too Many Requests 429 Too Many Requests nginx/1.24.0 (Ubuntu)”)"
+    "textHash": "ae2dbc95e71a6510",
+    "fetchedAt": "2026-12-24T07:52:05.554Z",
+    "acts": 1,
+    "actsFound": 1,
+    "actsRepealed": 0,
+    "articlesFound": 2,
+    "articlesShown": 2,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 4539,
+    "truncated": false,
+    "included": true,
+    "key": "33b62c4f0850c4f1"
   },
   "consensus": {
-    "riskScore": 5.3,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
-    "plainTitle": "Plăți cash de până la 50.000 lei pe zi, dar cu amendă de minimum 5.000 lei",
-    "summaryTlDr": "Firmele, PFA-urile și clienții lor pot plăti cash mult mai mult, dar cine depășește plafonul chiar și cu 100 de lei riscă o amendă de cel puțin 5.000 lei. Relaxarea este reală și utilă pentru micii comercianți, însă slăbește trasabilitatea banilor.",
-    "initiatorClaim": "Inițiatorii spun că plafoanele de 5.000 și 10.000 lei sunt depășite de inflație și îngreunează activitatea IMM-urilor, a profesiilor liberale și a comercianților din mediul rural. Vor un plafon unic de 50.000 lei, apropiat de limita europeană de 10.000 euro.",
-    "realityCheck": "Amenda este de 25% din suma care depășește plafonul, dar minimum 5.000 lei: la o depășire de 1.000 lei, procentul ar da 250 lei, iar firma plătește de 20 de ori mai mult. Plafonul crește la 50.000 lei pe zi pentru fiecare persoană, atât între firme, cât și în relația cu persoanele fizice. La plățile către furnizori obișnuiți nu apare un plafon zilnic total, deci o firmă poate plăti cash câte 50.000 lei mai multor furnizori în aceeași zi.",
+    "plainTitle": "Plăți cash de până la 50.000 lei pe zi între firme și între firme și persoane fizice",
+    "summaryTlDr": "Firmele și clienții lor vor putea plăti și încasa cash până la 50.000 lei pe zi de persoană, față de 5.000 sau 10.000 lei acum, dar cine trece limita chiar și cu 100 de lei riscă o amendă de cel puțin 5.000 lei. Relaxarea ajută comerțul legitim, însă lasă mai mulți bani în afara băncilor, unde evaziunea se urmărește mai greu.",
+    "initiatorClaim": "Inițiatorii spun că plafoanele actuale sunt depășite de inflație și îngreunează activitatea IMM-urilor, a profesiilor liberale și a comercianților din mediul rural. Un plafon unic de 50.000 lei ar simplifica regulile și ar fi aliniat limitei europene de 10.000 euro.",
+    "realityCheck": "Legea ridică de cinci ori plafonul dintre firme și persoane fizice (de la 10.000 la 50.000 lei) și de până la zece ori pe cel dintre firme (de la 5.000 lei). Amenda este de 25% din depășire, dar minimum 5.000 lei, așa că la orice depășire sub 20.000 lei minimul lovește mai tare decât procentul, mai ales în firmele mici. Interdicția de a fragmenta facturile rămâne, dar plafonul la plățile către alte firme se calculează pe fiecare persoană, fără un total zilnic.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
       "Toți cetățenii"
     ],
     "senatForm": {
-      "articleRef": "Art. unic pct. 4 – art. 12 alin. (1) și (3)",
-      "proposalContent": "La art. 12 alin. (1) și (3), sintagma „dar nu mai puțin de 5.000 lei” se înlocuiește cu „dar nu mai puțin de 500 lei”. La art. 12 alin. (3), amenda de 25% se aplică numai la suma care depășește plafonul legal, atunci când fapta constă în depășirea unui plafon.",
-      "argumentation": "Minimul de 5.000 lei lovește disproporționat firmele mici. La o depășire de 1.000 lei, cota de 25% înseamnă 250 lei, dar amenda ar fi de 5.000 lei, adică de 20 de ori mai mare. Un minim de 500 lei păstrează efectul descurajator, iar cota de 25% sancționează în continuare serios depășirile mari.",
-      "otherComments": "Propun și: corelarea art. 4 alin. (2) cu noul plafon; un plafon zilnic total la art. 3 alin. (1) lit. c); respectarea limitei UE de 10.000 euro la art. 9 alin. (2); un termen de tranziție în lege. Textul poartă mențiunea adoptării la 18 noiembrie 2026, deci corecțiile pot necesita reexaminare sau o lege ulterioară."
+      "articleRef": "Articol unic, pct. 4 - art. 12 alin. (1)",
+      "proposalContent": "La art. 12 alin. (1), sintagma „dar nu mai puțin de 5.000 lei” se înlocuiește cu „dar nu mai puțin de 500 lei. La prima abatere, dacă depășirea plafonului este de cel mult 1.000 lei, se aplică avertisment”.",
+      "argumentation": "Minimul de 5.000 lei face ca o depășire de 100 lei să fie sancționată cu de 50 de ori suma în plus. Pentru orice depășire sub 20.000 lei, minimul este mai aspru decât cota de 25%. Un minim redus și avertismentul la prima abatere păstrează descurajarea, fără a lovi disproporționat firmele mici.",
+      "otherComments": "Propun și un termen de intrare în vigoare de 30 de zile, deoarece expunerea de motive promite o tranziție absentă din text, precum și clarificarea plafonului total zilnic la art. 3 alin. (1) lit. c). Dacă legea a fost deja adoptată, observațiile pot susține o cerere de reexaminare."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 92959,
+      "durationMs": 84368,
       "sourceEndMarker": "SF-AE2DBC95",
       "riskScore": 6,
       "riskLevel": "yellow",
-      "plainTitle": "Plafon cash unic de 50.000 lei, dar cu amendă minimă mărită de 10 ori la 5.000 lei",
-      "verdictShort": "Firmele și PFA-urile pot încasa și plăti până la 50.000 lei cash pe zi, dar dacă depășesc plafonul de casierie sau un asociat împrumută firma în numerar, plătesc o amendă minimă de 5.000 lei, de zece ori mai mare decât cea actuală. În plus, eliminarea plafonului zilnic total la plățile între firme deschide o portiță majoră pentru tranzacții netrasabile și creează coliziuni cu regulile europene anti-spălare de bani.",
-      "initiatorClaim": "Inițiatorii susțin că instituirea unui plafon unic de 50.000 lei actualizează legea din 2015 la inflație, sprijină IMM-urile și comerțul rural și aliniază România la pragul european de 10.000 euro din Regulamentul (UE) 2024/1624. Ei mai afirmă că mențin sancțiunile actuale și oferă un termen de tranziție rezonabil.",
-      "realityCheck": "În realitate, deși relaxează plafoanele de numerar, legea majorează pe tăcute amenda minimă contravențională de la 500 lei la 5.000 lei (art. 12) și omite complet termenul de tranziție promis. Întrucât plafonul de casierie (art. 4²) rămâne blocat la 50.000 lei, iar împrumuturile în numerar între asociați și firmă rămân interzise (art. 4 alin. 4), micii antreprenori care utilizează noile plafoane riscă amenzi de cel puțin 5.000 lei pentru depășiri minore. Totodată, eliminarea plafonului zilnic total la plățile între firme (art. 3 alin. 1 lit. c) permite achitarea unor sume cumulate nelimitate într-o singură zi, dacă sunt împărțite pe mai mulți parteneri.",
-      "blindSpotsCaught": "Expunerea de motive prezintă modificarea art. 12 drept o «menținere» a minimului de 5.000 lei, mascând creșterea de 10 ori față de pragul real de 500 lei din Legea nr. 70/2015, și promite un «termen de tranziție rezonabil» inexistent în textul adoptat. În plus, apare o asimetrie nejustificată între art. 3 alin. (1) lit. c) (fără plafon zilnic total la plăți către firme) și lit. d) (unde rămâne «plafon zilnic total de 50.000 lei» la magazinele cash and carry, alături de eroarea gramaticală «sunt organize» în loc de «sunt organizate»).",
-      "constitutionalityNote": "Proiectul prezintă deficiențe de claritate, previzibilitate și corelare legislativă față de art. 1 alin. (5) din Constituție: nu corelează noile plafoane cu plafonul de casierie din art. 4² și majorează sever amenda minimă fără un termen expres de intrare în vigoare, creând incertitudine între termenul constituțional de 3 zile (art. 78) și cel de 30 de zile din art. 4 al OG nr. 2/2001. De asemenea, excepția de restituire nelimitată în numerar (art. 9 alin. 2) și lipsa unei ancore față de cursul euro pot încălca prioritatea dreptului UE (art. 148 alin. 2) odată cu aplicarea Regulamentului (UE) 2024/1624.",
-      "euLawNote": "Regulamentul (UE) 2024/1624 privind prevenirea spălării banilor (AMLR), direct aplicabil din 10 iulie 2027, stabilește la art. 80 alin. (1) o limită maximă de 10.000 EUR (sau echivalentul în moneda națională) pentru plățile în numerar ale comercianților și prestatorilor, incluzând operațiunile legate. Un plafon fix de 50.000 lei riscă să depășească 10.000 EUR dacă cursul coboară sub 5,00 lei/euro, iar excepția din art. 9 alin. (2) (restituiri cash nelimitate pe baza declarației că persoana fizică nu deține cont bancar) depășește derogările strict limitate de art. 80 alin. (3) din regulament.",
+      "plainTitle": "Plafon cash de 50.000 lei/zi, dar amenda minimă crește de 10 ori, la 5.000 lei",
+      "verdictShort": "Mărește de 5-10 ori plafoanele pentru plăți și încasări cash, dar ascunde o majorare de 10 ori a amenzii minime (de la 500 la 5.000 lei), care îi lovește pe micii antreprenori și pe cetățeni chiar și pentru erori de 100 de lei. În plus, elimină limita zilnică totală la plățile cash între firme și intră în vigoare în 3 zile, fără perioada de tranziție promisă.",
+      "initiatorClaim": "Inițiatorii susțin că un plafon unic zilnic de 50.000 lei adaptează legea la inflația din 2015 încoace, elimină birocrația pentru IMM-uri și comercianții din mediul rural și aliniază România la pragul european de 10.000 euro, menținând sancțiunile actuale și oferind un termen rezonabil de tranziție.",
+      "realityCheck": "În realitate, deși ridică plafoanele de la 5.000/10.000 lei la 50.000 lei, proiectul majorează de 10 ori amenda minimă din art. 12 (de la 500 la 5.000 lei), inclusiv pentru abateri minore precum un împrumut cash între firmă și asociat (rămas interzis de art. 4 alin. 4) sau depășirea plafonului de casierie de 50.000 lei (rămas nemodificat în art. 4^2). Totodată, la plățile între firme (art. 3 alin. 1 lit. c) dispare plafonul total zilnic — o firmă poate plăti 50.000 lei/zi fiecărui furnizor și fiecărui angajat din avansuri spre decontare —, dar limita totală de 50.000 lei/zi rămâne pentru plățile către magazinele cash and carry. Legea nu are niciun articol de tranziție, deci intră în vigoare la 3 zile de la publicare.",
+      "blindSpotsCaught": "Două capcane ascunse în redactare: (1) Expunerea de motive afirmă explicit «menținerea sancțiunii... cu un minim de 5.000 lei» și promite «un termen de tranziție rezonabil», deși în Legea nr. 70/2015 în vigoare minimul amenzii este 500 lei, iar în textul legii nu există niciun articol de tranziție (se aplică termenul de 3 zile din art. 78 din Constituție); (2) Prin eliminarea pragului total zilnic la art. 3 alin. (1) lit. c), dar păstrarea cuvântului «total» la lit. d) (unde apare și eroarea «care sunt organize»), magazinele cash and carry ajung mai restricționate decât orice alt furnizor, deși scopul declarat era «eliminarea diferențelor artificiale».",
+      "constitutionalityNote": "Proiectul ridică probleme de calitate și previzibilitate a legii (art. 1 alin. 5 din Constituție): contradicția dintre art. 3 alin. (1) lit. c) (fără plafon total zilnic) și lit. d) (plafon total zilnic de 50.000 lei pentru cash and carry), eroarea gramaticală «organize», precum și necorelarea cu plafonul de casierie nemodificat din art. 4^2. Majorarea de 10 ori a amenzii minime la 5.000 lei, aplicabilă mecanic și unor abateri infime (ex. un împrumut cash de 100 lei sub art. 4 alin. 4), ridică semne de întrebare privind proporționalitatea sancțiunii contravenționale (art. 53 și jurisprudența CCR privind individualizarea sancțiunilor). De asemenea, absența oricărei evaluări reale a impactului bugetar contravine exigențelor de fundamentare din Legea nr. 24/2000 și art. 111 alin. (1) din Constituție.",
+      "euLawNote": "Regulamentul (UE) 2024/1624 (AMLR, aplicabil de la 10 iulie 2027), art. 80 alin. (1), instituie o limită maximă în UE de 10.000 euro pentru plățile în numerar către/de la comercianți, indiferent dacă se fac într-o singură operațiune sau în mai multe operațiuni care par legate (inclusiv în zile diferite). Plafonul fix de 50.000 lei/zi din proiect nu are mecanism de ajustare la cursul EUR/RON (la un curs sub 5,00 lei/euro depășește 10.000 euro și încalcă direct regulamentul UE) și nu acoperă explicit operațiunile legate efectuate în zile diferite, ci doar fragmentarea facturilor sau a livrărilor individuale.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Contabili & Fiscalitate",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Amenda minimă pentru firme, PFA-uri și asociați crește de 10 ori (Art. 12 alin. 1 și 3): minimul sancțiunii urcă de la 500 lei la 5.000 lei (pe lângă 25% din suma ce depășește plafonul), contrar afirmației din expunerea de motive că pragul ar fi doar «menținut». Un asociat care creditează firma cu 200 lei cash (faptă interzisă de art. 4 alin. 4) sau o firmă care depășește cu câțiva lei plafonul de casierie va fi amendată cu cel puțin 5.000 lei.",
-        "Plafonul de casierie rămâne nemodificat la 50.000 lei, creând o capcană practică (Art. 3 alin. 1 vs. Art. 4²): o firmă care încasează legal 50.000 lei cash și mai are bani în casierie depășește automat plafonul de sold la finalul zilei și riscă noua amendă minimă de 5.000 lei dacă nu depune imediat surplusul la bancă.",
-        "Dispare plafonul zilnic total la plățile în numerar între firme (Art. 3 alin. 1 lit. c): textul păstrează doar limita de 50.000 lei/persoană și elimină limita cumulată pe zi (anterior 10.000 lei/zi). În paralel, avansurile spre decontare urcă la 50.000 lei/zi per persoană (lit. e), reducând sever trasabilitatea fluxurilor de bani și amplificând riscul de evaziune.",
-        "Lipsește termenul de tranziție promis în expunerea de motive (Articol unic): neprevăzând o dată ulterioară, legea intră în vigoare în 3 zile de la publicare (art. 78 Constituție), în tensiune cu regula de 30 de zile pentru normele contravenționale din art. 4 al OG nr. 2/2001.",
-        "Restituirile cash fără limită către persoane fizice pot încălca dreptul UE (Art. 9 alin. 2): declarația pe propria răspundere a clientului că nu are cont bancar permite restituirea integrală în numerar a oricărei sume, excepție neacceptată de Regulamentul (UE) 2024/1624."
+        "Micii antreprenori, asociații de SRL și cetățenii riscă o amendă minimă de 10 ori mai mare — 5.000 lei în loc de 500 lei (art. unic pct. 4, modificând art. 12 alin. 1 și 3) — chiar și pentru o abatere de câțiva zeci de lei, cum ar fi un împrumut cash către propria firmă (interzis în continuare de art. 4 alin. 4) sau depășirea cu 100 lei a plafonului de casă (art. 4^2), contrar expunerii de motive care vorbește despre «menținerea sancțiunii».",
+        "Firmele pot face plăți cash cumulate nelimitate pe zi către furnizori diferiți (art. 3 alin. 1 lit. c elimină plafonul total zilnic, păstrând doar 50.000 lei/persoană) și pot acorda avansuri spre decontare de 50.000 lei/zi fiecărui angajat (lit. e), crescând riscul de evaziune; în schimb, plățile către magazinele cash and carry rămân blocate la un plafon zilnic «total» de 50.000 lei (lit. d), creând o discriminare arbitrară.",
+        "Firmele care încasează legal 50.000 lei cash de la doi sau mai mulți clienți în aceeași zi depășesc automat plafonul de casierie de 50.000 lei din art. 4^2 (nemodificat), fiind forțate la depuneri bancare rapide sub amenințarea noii amenzi minime de 5.000 lei; în plus, proiectul intră în vigoare în 3 zile, fără perioada de tranziție anunțată în expunerea de motive."
       ],
       "senatForm": {
-        "articleRef": "Articol unic pct. 1, 3 și 4 (Art. 3, 9 și 12)",
-        "proposalContent": "La art. 12 alin. (1) și (3), păstrați amenda minimă la 500 lei; la art. 3 alin. (1) lit. c), reintroduceți un plafon zilnic total și corectați «organizate» la lit. d); la art. 9 alin. (2), limitați excepția la echivalentul a 10.000 euro; adăugați Art. II cu termen de 30 zile și corelați plafonul de casierie din art. 4².",
-        "argumentation": "Creșterea amenzii minime de la 500 la 5.000 lei sancționează disproporționat IMM-urile pentru abateri minore și contrazice expunerea de motive. Fără plafon zilnic total la plăți B2B crește riscul de evaziune, iar restituirea nelimitată cash (art. 9 alin. 2) încalcă art. 80 din Regulamentul (UE) 2024/1624. Normele contravenționale cer termen de tranziție.",
-        "otherComments": "Ancorați plafonul de 50.000 lei cu formula «dar nu mai mult de echivalentul în lei a 10.000 euro» pentru a evita încălcarea automată a Regulamentului (UE) 2024/1624 dacă cursul scade sub 5 lei/euro. Solicitați și o analiză de impact fiscal privind reducerea trasabilității B2B înainte de adoptarea finală."
+        "articleRef": "Art. unic pct. 1 și 4 (art. 3 și art. 12)",
+        "proposalContent": "La art. 12 alin. (1) și (3), menținerea amenzii minime de 500 lei. La art. 3 alin. (1) lit. c), reintroducerea unui plafon zilnic total, corelat cu lit. d), și corectarea erorii „organize” în „organizate”. Adăugarea unui termen de intrare în vigoare de 30 de zile și limitarea plafonului la echivalentul a 10.000 euro conform Regulamentului (UE) 2024/1624.",
+        "argumentation": "Expunerea de motive invocă menținerea sancțiunii, dar textul crește amenda minimă de 10 ori (de la 500 la 5.000 lei), lovind disproporționat abateri mici (ex. un împrumut cash de 100 lei la art. 4 alin. 4). Lipsa plafonului total zilnic la lit. c) creează inechitate față de cash & carry și risc de evaziune, iar termenul de tranziție promis lipsește.",
+        "otherComments": "Corelați noile plafoane cu limita soldului de casierie din art. 4^2 (rămasă 50.000 lei), altfel două încasări legale în aceeași zi pot duce rapid la amenda minimă de 5.000 lei. Solicitați Ministerului Finanțelor un studiu privind impactul asupra evaziunii și alinierea la art. 80 din Regulamentul (UE) 2024/1624 (operațiuni legate pe mai multe zile)."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -77,34 +87,33 @@
     "claude": {
       "model": "claude",
       "modelId": "claude-opus-5-6",
-      "durationMs": 41648,
+      "durationMs": 37781,
       "sourceEndMarker": "SF-AE2DBC95",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Plăți cash de până la 50.000 lei pe zi, dar cu amendă de minimum 5.000 lei",
-      "verdictShort": "Firmele, PFA-urile și clienții lor pot plăti cash mult mai mult, dar cine depășește plafonul chiar și cu 100 de lei riscă o amendă de cel puțin 5.000 lei. Relaxarea este reală și utilă pentru micii comercianți, însă slăbește trasabilitatea banilor.",
-      "initiatorClaim": "Inițiatorii spun că plafoanele de 5.000 și 10.000 lei sunt depășite de inflație și îngreunează activitatea IMM-urilor, a profesiilor liberale și a comercianților din mediul rural. Vor un plafon unic de 50.000 lei, apropiat de limita europeană de 10.000 euro.",
-      "realityCheck": "Amenda este de 25% din suma care depășește plafonul, dar minimum 5.000 lei: la o depășire de 1.000 lei, procentul ar da 250 lei, iar firma plătește de 20 de ori mai mult. Plafonul crește la 50.000 lei pe zi pentru fiecare persoană, atât între firme, cât și în relația cu persoanele fizice. La plățile către furnizori obișnuiți nu apare un plafon zilnic total, deci o firmă poate plăti cash câte 50.000 lei mai multor furnizori în aceeași zi.",
-      "blindSpotsCaught": "Expunerea de motive promite un „termen de tranziție rezonabil”, dar articolele nu conțin niciunul. În plus, art. 4 alin. (2) rămâne nemodificat, deși încălcarea lui este sancționată prin art. 12: trebuie corelat expres cu noul plafon de 50.000 lei, ca interdicția de fragmentare să nu fie interpretată diferit.",
-      "constitutionalityNote": "Nu apare un viciu evident de neconstituționalitate, iar textul nu prevede aplicare retroactivă. Punctul sensibil este proporționalitatea amenzii minime de 5.000 lei pentru depășiri mici. Lipsa tranziției și necorelarea cu art. 4 alin. (2) pot ridica probleme de claritate și previzibilitate (art. 1 alin. (5)). Pentru contravenții, legea mai favorabilă se poate aplica și faptelor anterioare (art. 15 alin. (2)).",
-      "euLawNote": "Regulamentul (UE) 2024/1624, art. 80, limitează de la 10 iulie 2027 plățile cash pentru bunuri și servicii la 10.000 euro, inclusiv prin operațiuni legate, și permite statelor plafoane mai mici. Suma de 50.000 lei este apropiată de limită, dar fiind fixată în lei poate ajunge peste ea dacă leul se apreciază sub 5 lei/euro. Restituirea integrală în numerar de la art. 9 alin. (2), fără limită de sumă, poate intra în conflict cu regula europeană.",
+      "plainTitle": "Plăți cash de până la 50.000 lei pe zi între firme și între firme și persoane fizice",
+      "verdictShort": "Firmele și clienții lor vor putea plăti și încasa cash până la 50.000 lei pe zi de persoană, față de 5.000 sau 10.000 lei acum, dar cine trece limita chiar și cu 100 de lei riscă o amendă de cel puțin 5.000 lei. Relaxarea ajută comerțul legitim, însă lasă mai mulți bani în afara băncilor, unde evaziunea se urmărește mai greu.",
+      "initiatorClaim": "Inițiatorii spun că plafoanele actuale sunt depășite de inflație și îngreunează activitatea IMM-urilor, a profesiilor liberale și a comercianților din mediul rural. Un plafon unic de 50.000 lei ar simplifica regulile și ar fi aliniat limitei europene de 10.000 euro.",
+      "realityCheck": "Legea ridică de cinci ori plafonul dintre firme și persoane fizice (de la 10.000 la 50.000 lei) și de până la zece ori pe cel dintre firme (de la 5.000 lei). Amenda este de 25% din depășire, dar minimum 5.000 lei, așa că la orice depășire sub 20.000 lei minimul lovește mai tare decât procentul, mai ales în firmele mici. Interdicția de a fragmenta facturile rămâne, dar plafonul la plățile către alte firme se calculează pe fiecare persoană, fără un total zilnic.",
+      "blindSpotsCaught": "Expunerea de motive promite un „termen de tranziție rezonabil”, dar textul legii nu conține niciunul: fără o dată proprie, legea intră în vigoare la 3 zile de la publicare. În plus, 50.000 lei este foarte aproape de 10.000 euro, pragul de raportare a tranzacțiilor în numerar invocat chiar de inițiatori, astfel că plăți mari pot rămâne puțin sub el, deși operațiunile legate între ele trebuie în continuare raportate.",
+      "constitutionalityNote": "Nu apare un conflict evident cu Constituția: ridicarea plafoanelor lărgește libertatea economică (art. 45), iar textul nu prevede aplicare retroactivă (art. 15 alin. (2)). Discutabilă este proporționalitatea amenzii minime de 5.000 lei la depășiri mici. Diferența dintre plafonul „pe persoană” și cel „total” ar trebui clarificată pentru previzibilitate (art. 1 alin. (5)).",
+      "euLawNote": "Regulamentul (UE) 2024/1624 limitează de la 10 iulie 2027 plățile în numerar pentru bunuri și servicii la 10.000 euro, inclusiv pentru operațiuni legate, și permite statelor praguri mai mici. Plafonul de 50.000 lei este apropiat de această limită, dar, fiind fixat în lei, relația cu ea depinde de curs: dacă leul s-ar aprecia sub 5 lei/euro, ar depăși-o. Restituirea integrală cash de la art. 9 alin. (2) ar trebui corelată cu limita europeană.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Contabili & Fiscalitate",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Art. 12 alin. (1): firmele și PFA-urile care încalcă regulile riscă o amendă de minimum 5.000 lei. Pragul minim se aplică la orice depășire sub 20.000 lei, așa că greșelile mici sunt lovite proporțional cel mai greu.",
-        "Art. 12 alin. (3): pentru încălcarea art. 4 alin. (4), amenda de 25% se calculează din întreaga sumă încasată sau plătită, nu doar din depășire, tot cu minimum 5.000 lei.",
-        "Art. 3 alin. (1) și art. 4 alin. (1): plafonul devine 50.000 lei pe zi de persoană, inclusiv pentru dividende, cesiuni de creanțe și avansuri spre decontare. Scad costurile bancare și cresc sumele care circulă fără urmă bancară.",
-        "Art. 3 alin. (1) lit. c) și d): plățile către magazinele cash and carry au un plafon zilnic total de 50.000 lei, dar cele către ceilalți furnizori au doar o limită pe persoană. Tratamentul diferit contrazice ideea de „plafon unic”.",
-        "Art. 9 alin. (2): persoana fizică ce declară pe propria răspundere că nu mai are cont bancar poate primi restituirea integral în numerar, indiferent de sumă. O protejează pe cea fără cont, dar textul nu prevede nicio verificare a declarației."
+        "Firmele și ceilalți operatori vizați de lege plătesc minimum 5.000 lei amendă pentru orice depășire a plafonului (art. 12 alin. (1)). La o depășire de 100 lei, amenda este de 50 de ori mai mare decât suma în plus. Expunerea de motive prezintă sancțiunea ca fiind menținută, nu nou introdusă.",
+        "Persoanele fizice vor putea plăti unei firme sau încasa de la ea până la 50.000 lei cash pe zi, față de 10.000 lei acum (art. 4 alin. (1)), inclusiv pentru dividende și cesiuni de creanțe. Împrumuturile și finanțările rămân permise numai prin instrumente fără numerar (art. 4 alin. (4), nemodificat).",
+        "O firmă va putea plăti cash 50.000 lei pe zi fiecărui furnizor (art. 3 alin. (1) lit. c)), fără ca textul să fixeze un total zilnic. Pentru magazinele cash and carry, lit. d) prevede în schimb un plafon „total”. Diferența slăbește ideea de „plafon unic” și lasă loc unor sume mari în numerar.",
+        "La bunuri returnate sau servicii neprestate, restituirea cash crește la 50.000 lei (art. 9). Clientul persoană fizică ce declară că nu mai are cont bancar poate primi în continuare toată suma în numerar, oricât de mare ar fi; excepția există deja în legea actuală."
       ],
       "senatForm": {
-        "articleRef": "Art. unic pct. 4 – art. 12 alin. (1) și (3)",
-        "proposalContent": "La art. 12 alin. (1) și (3), sintagma „dar nu mai puțin de 5.000 lei” se înlocuiește cu „dar nu mai puțin de 500 lei”. La art. 12 alin. (3), amenda de 25% se aplică numai la suma care depășește plafonul legal, atunci când fapta constă în depășirea unui plafon.",
-        "argumentation": "Minimul de 5.000 lei lovește disproporționat firmele mici. La o depășire de 1.000 lei, cota de 25% înseamnă 250 lei, dar amenda ar fi de 5.000 lei, adică de 20 de ori mai mare. Un minim de 500 lei păstrează efectul descurajator, iar cota de 25% sancționează în continuare serios depășirile mari.",
-        "otherComments": "Propun și: corelarea art. 4 alin. (2) cu noul plafon; un plafon zilnic total la art. 3 alin. (1) lit. c); respectarea limitei UE de 10.000 euro la art. 9 alin. (2); un termen de tranziție în lege. Textul poartă mențiunea adoptării la 18 noiembrie 2026, deci corecțiile pot necesita reexaminare sau o lege ulterioară."
+        "articleRef": "Articol unic, pct. 4 - art. 12 alin. (1)",
+        "proposalContent": "La art. 12 alin. (1), sintagma „dar nu mai puțin de 5.000 lei” se înlocuiește cu „dar nu mai puțin de 500 lei. La prima abatere, dacă depășirea plafonului este de cel mult 1.000 lei, se aplică avertisment”.",
+        "argumentation": "Minimul de 5.000 lei face ca o depășire de 100 lei să fie sancționată cu de 50 de ori suma în plus. Pentru orice depășire sub 20.000 lei, minimul este mai aspru decât cota de 25%. Un minim redus și avertismentul la prima abatere păstrează descurajarea, fără a lovi disproporționat firmele mici.",
+        "otherComments": "Propun și un termen de intrare în vigoare de 30 de zile, deoarece expunerea de motive promite o tranziție absentă din text, precum și clarificarea plafonului total zilnic la art. 3 alin. (1) lit. c). Dacă legea a fost deja adoptată, observațiile pot susține o cerere de reexaminare."
       },
       "reachedEnd": true,
       "status": "ok"
@@ -112,45 +121,87 @@
     "codex": {
       "model": "codex",
       "modelId": "gpt-6.1-sol",
-      "durationMs": 170772,
+      "durationMs": 92828,
       "sourceEndMarker": "SF-AE2DBC95",
-      "riskScore": 6,
+      "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Numerar până la 50.000 lei pe persoană, cu amenzi minime de 5.000 lei",
-      "verdictShort": "O firmă care depășește plafonul chiar și cu 1 leu riscă o amendă de minimum 5.000 lei. Majorarea plafoanelor poate ajuta tranzacțiile legitime, dar proiectul păstrează reguli necorelate și nu instituie plafonul unic promis.",
-      "initiatorClaim": "Inițiatorii promit simplificarea operațiunilor în numerar printr-un plafon zilnic de 50.000 lei, adaptat inflației și cadrului european. Susțin că sancțiunile, controlul și interdicțiile de fragmentare păstrează disciplina financiară.",
-      "realityCheck": "Proiectul permite tranzacții mai mari în numerar, dar stabilește limite pe persoană pentru furnizorii obișnuiți și o limită totală pentru plățile către magazinele cash and carry. Amenzile au un minimum de 5.000 lei, iar pentru împrumuturile sau finanțările interzise în numerar procentul se aplică întregii sume, nu unei depășiri. Restituirile către persoanele fizice pot rămâne nelimitate în numerar pe baza declarației că nu mai dețin cont bancar, iar tranziția promisă nu este reglementată expres.",
-      "blindSpotsCaught": "Expunerea promite un termen de tranziție, însă articolul unic nu îl stabilește. Se aplică regulile generale de intrare în vigoare și regulile speciale privind dispozițiile contravenționale din OG nr. 2/2001, nu un termen creat prin expunerea de motive. De asemenea, titlul lung reproduce denumirea Legii nr. 70/2015: proiectul nu modifică direct OUG nr. 193/2002.",
-      "constitutionalityNote": "Art. 1 alin. (5) impune corelarea pragurilor și previzibilitatea sancțiunilor. Minimul de 5.000 lei inclusiv pentru depășiri foarte mici ridică o problemă serioasă de proporționalitate în raport cu protecția proprietății din art. 44, fără a demonstra automat neconstituționalitatea. Art. 23 alin. (12) privește legalitatea pedepselor; sancțiunile reglementate aici sunt contravenționale. Nu există retroactivitate expresă: potrivit art. 15 alin. (2), sancțiunea mai severă nu poate fi aplicată faptelor anterioare, iar dispozițiile contravenționale mai favorabile pot beneficia de aplicare retroactivă.",
-      "euLawNote": "Regulamentul (UE) 2024/1624, art. 80, aplicabil din 10 iulie 2027, plafonează la 10.000 euro sau echivalent plățile în numerar efectuate ori acceptate de comercianți și prestatori, inclusiv prin operațiuni care par legate. Acesta permite limite naționale mai mici și nu obligă România să majoreze plafoanele. Echivalența aproximativă de 50.000 lei și limita zilnică nu garantează singure conformitatea. Pentru operațiunile acoperite de regulament, declarația privind lipsa contului bancar nu permite depășirea plafonului european. Directivele 2018/958 și 2015/1535 nu sunt incidente prin simpla modificare a acestor limite de numerar.",
+      "plainTitle": "Plafon de numerar de 50.000 lei pentru firme și clienți, cu reguli încă neuniforme",
+      "verdictShort": "Firmele și clienții ar putea folosi mai mult numerar, fără taxe sau sancțiuni noi. Relaxarea elimină însă limita totală zilnică pentru plățile obișnuite între firme, păstrează diferențe între operațiuni și necesită corelare cu plafonul european aplicabil din 2027.",
+      "initiatorClaim": "Inițiatorii urmăresc simplificarea plafoanelor, adaptarea lor la inflație și reducerea costurilor administrative pentru întreprinderi și profesioniști. Prezintă suma de 50.000 lei drept un plafon unic, aliniat limitei europene de 10.000 euro.",
+      "realityCheck": "Clienții persoane fizice și profesioniștii vor putea efectua operațiunile enumerate la art. 4 alin. (1) până la 50.000 lei zilnic de persoană, față de 10.000 lei, iar împrumuturile și finanțările dintre aceste categorii rămân obligatoriu fără numerar. Pentru plățile obișnuite între profesioniști, art. 3 alin. (1) lit. c) permite 50.000 lei pentru fiecare beneficiar și elimină limita totală zilnică, astfel încât plățile cumulate către beneficiari diferiți pot depăși mult această sumă. Interdicțiile de fragmentare și sancțiunile sunt păstrate, iar termenul de tranziție promis în motivare nu apare în lege.",
+      "blindSpotsCaught": "Expunerea promite o perioadă de tranziție, dar textul se încheie fără dispoziții tranzitorii sau termen special: se aplică regula constituțională a intrării în vigoare la trei zile de la publicare. Plafonul zilnic național nu echivalează cu plafonul european pentru o operațiune sau operațiuni legate, inclusiv desfășurate în zile diferite. Titlul reproduce denumirea completă a Legii nr. 70/2015; proiectul nu modifică distinct OUG nr. 193/2002.",
+      "constitutionalityNote": "Majorarea plafoanelor reprezintă, în principiu, o opțiune legitimă de politică economică. Art. 1 alin. (5) impune însă delimitarea previzibilă a plafoanelor pe persoană, a celor totale și a excepțiilor, mai ales în legătură cu sancțiunile. Minimumul amenzii ridică o problemă de proporționalitate în raport cu protecția proprietății din art. 44, fără a rezulta automat neconstituționalitatea sa. Art. 23 alin. (12) privește pedepsele penale; pentru contravențiile analizate, reperul central al clarității este art. 1 alin. (5). Nu sunt prevăzute efecte retroactive defavorabile; aplicarea legii contravenționale mai favorabile rămâne permisă de art. 15 alin. (2).",
+      "euLawNote": "Art. 80 din Regulamentul (UE) 2024/1624, aplicabil de la 10 iulie 2027, limitează plățile în numerar pentru bunuri și servicii la 10.000 euro sau echivalent, luând în calcul și operațiunile care par legate; statele pot păstra limite inferioare. Echivalența aproximativă cu 50.000 lei nu asigură singură conformitatea: contează conversia și cumularea operațiunilor legate. Excepția națională pentru restituiri nu poate înlătura regulamentul în operațiunile acoperite de acesta. Obligațiile aplicabile potrivit Legii nr. 129/2019 rămân distincte. Proiectul nu reglementează accesul la o profesie și nu introduce reguli tehnice pentru produse sau servicii digitale, astfel încât nu rezultă incidența Directivelor 2018/958 ori 2015/1535.",
       "affectedGroups": [
         "IMM & Antreprenori",
         "Contabili & Fiscalitate",
         "Toți cetățenii"
       ],
       "keyFindings": [
-        "Articolul unic pct. 4: pentru o operațiune care depășește plafonul cu 1 leu, formula de sancționare conduce la o amendă minimă de 5.000 lei. La încălcarea regulii privind împrumuturile și finanțările, art. 12 alin. (3) stabilește 25% din întreaga sumă încasată sau plătită, cu același minimum. Aceste formule pot apăsa disproporționat asupra micilor întreprinzători.",
-        "Articolul unic pct. 1, art. 3 alin. (1) lit. c)-d): dispare plafonul zilnic total pentru plățile către furnizorii obișnuiți, fiind permisă plata a câte 50.000 lei către mai mulți furnizori. Pentru magazinele cash and carry rămâne limita zilnică totală de 50.000 lei. Diferența poate influența alegerea furnizorilor și nu este explicată prin obiectivul uniformizării.",
-        "Articolul unic pct. 2 modifică numai art. 4 alin. (1): pragul de 10.000 lei din alin. (2), privind fragmentarea tranzacțiilor cu persoane fizice, rămâne necorelat. Astfel, plafonul majorat nu înseamnă libertatea împărțirii unei tranzacții în plăți succesive; rămâne relevantă excepția legală pentru contractele cu plata în rate. Împrumuturile și finanțările de la alin. (4) rămân supuse utilizării instrumentelor fără numerar.",
-        "Articolul unic pct. 3, art. 9 alin. (2): este păstrată posibilitatea restituirii integrale în numerar, indiferent de sumă, dacă persoana fizică declară că nu mai deține cont bancar. Aceasta este o excepție reală de la plafonul prezentat drept unic și necesită corelare cu plafonul european aplicabil din 10 iulie 2027.",
-        "Plafoanele mai mari pot reduce numărul transferurilor bancare și unele costuri administrative ale IMM-urilor. Proiectul nu introduce taxe sau cheltuieli publice explicite, dar păstrarea controalelor nu demonstrează, singură, absența unui impact bugetar negativ."
+        "Firmele și clienții persoane fizice pot plăti sau încasa în numerar până la 50.000 lei zilnic de persoană pentru bunuri, servicii, dividende și celelalte operațiuni enumerate, față de 10.000 lei în prezent: articol unic pct. 2. Interdicția fragmentării rămâne aplicabilă, iar împrumuturile și alte finanțări rămân exclusiv fără numerar, potrivit art. 4 alin. (4), nemodificat.",
+        "Pentru plățile obișnuite între profesioniști, limita actuală de 5.000 lei de persoană și 10.000 lei total pe zi este înlocuită cu 50.000 lei de persoană, fără limită totală zilnică: art. 3 alin. (1) lit. c). Pentru plățile către magazine cash and carry, lit. d) păstrează un plafon total zilnic, majorat la 50.000 lei. Diferența poate influența alegerea furnizorilor.",
+        "Plafonul pentru avansuri spre decontare crește la 50.000 lei pentru fiecare persoană care primește avansul: art. 3 alin. (1) lit. e). Crește flexibilitatea operațională, dar și volumul numerarului care poate circula prin asemenea avansuri.",
+        "La restituiri, art. 9 ridică plafoanele obișnuite la 50.000 lei. Restituirea integrală în numerar către persoana fizică ce declară că nu mai deține cont bancar este o excepție deja existentă, păstrată de proiect; nu reprezintă o facilitate nouă.",
+        "Cei care depășesc plafoanele relevante rămân expuși amenzii de 25% din depășire, minimum 5.000 lei. Minimumul poate produce o sancțiune foarte mare raportată la o depășire mică, dar proiectul păstrează această regulă, fără să o introducă. Pentru încălcarea interdicției numerarului la împrumuturi, art. 12 alin. (3) raportează procentul la întreaga sumă încasată sau plătită.",
+        "Proiectul nu introduce obligații noi de raportare și poate reduce costurile folosirii instrumentelor de plată. Afirmația că nu există impact bugetar negativ nu este însă demonstrată printr-o estimare: majorarea pragurilor poate influența încasările din amenzi și controlul fluxurilor de numerar."
       ],
       "senatForm": {
-        "articleRef": "Articolul unic pct. 4 – art. 12 alin. (1) și (3)",
-        "proposalContent": "La punctul 4, în textul propus pentru art. 12 alin. (1) și (3), sintagma „dar nu mai puțin de 5.000 lei” se înlocuiește cu sintagma „dar nu mai puțin de 500 lei”.",
-        "argumentation": "Minimul de 5.000 lei poate sancționa excesiv o depășire foarte mică și afectează în special micile întreprinderi. Procentul de 25% păstrează caracterul descurajator pentru abaterile mari, iar reducerea minimului limitează disproporția pentru cele mici.",
-        "otherComments": "Corelați art. 4 alin. (2) cu noul plafon și art. 9 alin. (2) cu Regulamentul (UE) 2024/1624. Introduceți dispoziții clare privind aplicarea în timp, cu respectarea legii contravenționale mai favorabile. Justificați diferența dintre furnizorii obișnuiți și magazinele cash and carry."
+        "articleRef": "Articol unic pct. 1, art. 3 alin. (1) lit. c)",
+        "proposalContent": "c) plăți către persoanele prevăzute la art. 1 alin. (1), în limita unui plafon zilnic de 50.000 lei de persoană, fără depășirea unui plafon total de 50.000 lei pe zi;",
+        "argumentation": "Textul propus elimină limita totală zilnică pentru plățile obișnuite, dar o păstrează pentru plățile către magazine cash and carry. Amendamentul permite majorarea plafoanelor și asigură o limită totală clară, reducând diferențele de tratament între furnizori.",
+        "otherComments": "Corelați aplicarea cu art. 80 din Regulamentul (UE) 2024/1624, inclusiv pentru operațiuni legate. Introduceți expres termenul de tranziție promis în motivare și reevaluați proporționalitatea amenzii minime pentru depășiri mici."
       },
       "reachedEnd": true,
       "status": "ok"
     }
   },
+  "history": [
+    {
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-12-23T15:07:27.221Z",
+      "method": "whole-text-v1",
+      "textChars": 5234,
+      "form": "camera",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 6
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-25T09:52:23.847Z",
+      "reasons": [
+        "reluare"
+      ]
+    }
+  ],
   "check": {
-    "analysis": "2026-12-23T15:07:27.221Z",
-    "checkedAt": "2026-12-23T17:53:23.935Z",
+    "analysis": "2026-12-25T09:52:23.847Z",
+    "checkedAt": "2026-12-25T12:27:57.862Z",
     "model": "claude",
     "modelId": "claude-opus-5-5",
     "corrected": [],
-    "disagreements": []
+    "disagreements": [
+      {
+        "topic": "Amenda minimă de 5.000 lei: nouă sau deja existentă",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul ridică de zece ori amenda minimă, de la 500 la 5.000 lei.",
+            "said": "proiectul majorează de 10 ori amenda minimă din art. 12 (de la 500 la 5.000 lei)"
+          },
+          {
+            "model": "codex",
+            "says": "Minimul de 5.000 lei există deja, iar proiectul doar îl păstrează, fără să îl introducă.",
+            "said": "Minimumul poate produce o sancțiune foarte mare raportată la o depășire mică, dar proiectul păstrează această regulă, fără să o introducă."
+          }
+        ],
+        "text": "Proiectul fixează amenda la 25% din depășire, dar cel puțin 5.000 lei. Forma în vigoare a art. 12 nu e redată în textele disponibile, așa că nu se poate stabili dacă minimul e nou sau doar păstrat.",
+        "article": "art. unic pct. 4 (art. 12 alin. (1))",
+        "quote": "cu amendă de 25% din suma încasată sau plătită, respectiv deținută în casierie, care depășește plafonul stabilit de prezentul capitol pentru fiecare tip de operațiune, dar nu mai puțin de 5.000 lei"
+      }
+    ]
   }
 }

@@ -1,0 +1,153 @@
+{
+  "slug": "plx-218-2024",
+  "billId": "PL-x 218/2024",
+  "updatedAt": "2026-12-25T09:50:45.893Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L067FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Diagnosticul psihic ajunge la Poliție, iar permisele celor cu handicap sunt verificate",
+      "summaryTlDr": "Pacienții diagnosticați cu o tulburare psihică riscă să le ajungă datele medicale la Poliția Rutieră, chiar dacă boala nu le afectează condusul, iar medicii care nu respectă regula riscă amenzi de până la 100.000 lei. Scopul, siguranța rutieră, e legitim, dar textul e prea larg și prea neclar.",
+      "scores": {
+        "agy": 7,
+        "claude": 6,
+        "codex": 8
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/200/10/8/se249.pdf",
+      "source": "cdep.ro",
+      "riskScore": 7.7,
+      "riskLevel": "red",
+      "plainTitle": "Persoanele cu handicap care au permis pot pierde drepturile, iar psihiatrii trebuie să-și anunțe pacienții la Poliție",
+      "summaryTlDr": "Proiectul pornește de la o problemă reală, cazul Olt cu 78 de beneficiari de indemnizație pentru nevăzători care aveau permis valabil, dar o rezolvă prost. Orice persoană cu handicap care are permis valid poate pierde măsurile de protecție, psihiatrul pare obligat să anunțe Poliția la orice diagnostic, iar medicii, polițiștii și comisiile riscă amenzi „progresive” de până la 100.000 lei, fără reguli clare de calcul. Textul e redactat haotic și, scris în 2024, ar șterge prevederi adoptate între timp.",
+      "scores": {
+        "agy": 8,
+        "claude": 8,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul, în forma inițială: nicio schimbare de fond, riscurile rămân",
+      "summary": "Textul a trecut de Senat fără modificări de fond, considerat adoptat în forma inițială; diferă doar redactarea. Rămân riscurile pentru confidențialitatea pacienților psihiatrici și pentru persoanele cu handicap care au permis.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Diagnosticul psihiatric poate ajunge la Poliție, fără listă de afecțiuni sau condiția permisului",
+            "major": true,
+            "article": "art. 15 alin. (3) din Legea 487/2002"
+          },
+          {
+            "text": "Măsura de protecție poate fi revocată sau înlocuită pentru că persoana are permis valid",
+            "major": true,
+            "article": "art. 87 alin. (1) lit. d) din Legea 448/2006"
+          },
+          {
+            "text": "Comisia propune anularea permisului fără criterii medicale, ascultarea persoanei sau contestație prevăzute în text",
+            "major": true,
+            "article": "art. 87 alin. (11) din Legea 448/2006"
+          },
+          {
+            "text": "Psihiatrii riscă amenzi progresive de la 2.000 la 100.000 lei pentru fiecare încălcare",
+            "major": true,
+            "article": "art. 69 alin. (3) din Legea 487/2002"
+          },
+          {
+            "text": "Psihiatrul poate fi sancționat și pentru divulgarea datelor, și pentru neinformarea Poliției",
+            "major": true,
+            "article": "art. 69 alin. (1) din Legea 487/2002"
+          },
+          {
+            "text": "Avertisment și amendă pentru încălcarea art. 15, fără cuantum precizat în text",
+            "major": true,
+            "article": "art. 69 alin. (2) din Legea 487/2002"
+          },
+          {
+            "text": "Comisiile de evaluare riscă amenzi progresive până la 100.000 lei pentru fiecare încălcare",
+            "major": true,
+            "article": "art. 100¹ alin. (2) din Legea 448/2006"
+          },
+          {
+            "text": "Amenzi pentru medici și polițiști, fără a preciza articolul încălcat",
+            "major": true,
+            "article": "art. 95¹ din OUG 195/2002"
+          },
+          {
+            "text": "Certificatul permanent poate fi reevaluat dacă permisul e considerat incompatibil, fără criterii clare",
+            "major": true,
+            "article": "art. 59 alin. (2) lit. b) din Legea 448/2006"
+          },
+          {
+            "text": "Se verifică dreptul de a conduce la handicap grav, fără procedură sau urmări precizate",
+            "major": false,
+            "article": "art. 87 alin. (12) din Legea 448/2006"
+          }
+        ],
+        "good": [
+          {
+            "text": "Certificat permanent, fără reevaluări periodice, pentru afecțiuni ireversibile care nu permit recuperarea",
+            "major": true,
+            "article": "art. 87 alin. (11) din Legea 448/2006"
+          },
+          {
+            "text": "Autoritățile care nu respectă anumite obligații față de persoanele cu handicap pot fi amendate",
+            "major": true,
+            "article": "art. 100¹ alin. (1) din Legea 448/2006"
+          },
+          {
+            "text": "Evaluarea periodică pentru handicap grav se poate face la domiciliu, la cerere",
+            "major": false,
+            "article": "art. 87 alin. (12) din Legea 448/2006"
+          },
+          {
+            "text": "Afecțiunile incompatibile cu condusul se stabilesc prin ordin publicat în Monitorul Oficial",
+            "major": false,
+            "article": "art. 22 alin. (2) din OUG 195/2002"
+          },
+          {
+            "text": "Pacientul trebuie informat despre rezultatul evaluării și programul terapeutic",
+            "major": false,
+            "article": "art. 15 alin. (2) și (3) din Legea 487/2002"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 26,
+        "removed": 19,
+        "same": 0.42
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "66a6d26a813e6b89",
+        "b": "40d73447d3ab0cb0",
+        "findings": "a25cdea97359ff99",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-25T09:50:45.893Z"
+    }
+  ]
+}

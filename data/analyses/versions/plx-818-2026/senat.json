@@ -36,7 +36,7 @@
     "plainTitle": "Statul trebuie să te anunțe pe e-mail/SMS înainte să-ți expire autorizația, avizul sau licența",
     "summaryTlDr": "Lege utilă și în principiu benignă pentru cetățeni și firme: primesc gratuit un memento înainte să le expire actele emise de stat, fără ca lipsa lui să le schimbe drepturile. Cei care suportă costul sunt instituțiile publice, mai ales primăriile mici. Ele trebuie să digitizeze arhive de hârtie fără o sursă de finanțare prevăzută și riscă amenzi de 8.000–20.000 lei, plătite tot din bani publici.",
     "initiatorClaim": "Inițiatorii vor ca beneficiarii autorizațiilor, licențelor și avizelor cu termen să fie anunțați electronic înainte de expirare. Scopul declarat este să nu mai piardă drepturi sau să nu mai fie sancționați doar din neatenție, și să scadă arbitrariul și intervențiile informale.",
-    "realityCheck": "Legea obligă autoritățile centrale și locale să ceară date de contact (opționale), să trimită notificarea cu 60 de zile înainte de expirare (10 zile pentru actele valabile 11–60 de zile) și să digitizeze evidențele. Notificarea nu are niciun efect juridic: dacă nu vine, actul expiră oricum, iar beneficiarul rămâne singurul responsabil (art.6). Chichițele țin de implementare: amenzi aplicate instituțiilor, avizul CTE ca filtru pentru orice achiziție IT nouă, termene contradictorii pentru digitizare (6 vs 24 de luni) și o dovadă a trimiterii păstrată doar 30 de zile.",
+    "realityCheck": "Legea obligă autoritățile centrale și locale să ceară date de contact (opționale), să trimită notificarea cu 60 de zile înainte de expirare (10 zile pentru actele valabile 11–60 de zile) și să digitizeze evidențele. Notificarea nu are niciun efect juridic: dacă nu vine, actul expiră oricum, iar beneficiarul rămâne singurul responsabil (art.6). Chichițele țin de implementare: amenzi aplicate instituțiilor, avizul CTE ca filtru pentru orice achiziție IT nouă de gestionare a actelor cu termen, termene contradictorii pentru digitizare (6 vs 24 de luni) și o dovadă a trimiterii păstrată doar 30 de zile.",
     "affectedGroups": [
       "Toți cetățenii",
       "IMM & Antreprenori",
@@ -155,5 +155,68 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T14:24:29.112Z",
+    "checkedAt": "2026-12-25T12:37:43.489Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea obligă autoritățile centrale și locale să ceară date de contact (opționale), să trimită notificarea cu 60 de zile înainte de expirare (10 zile pentru actele valabile 11–60 de zile) și să digitizeze evidențele. Notificarea nu are niciun efect juridic: dacă nu vine, actul expiră oricum, iar beneficiarul rămâne singurul responsabil (art.6). Chichițele țin de implementare: amenzi aplicate instituțiilor, avizul CTE ca filtru pentru orice achiziție IT nouă, termene contradictorii pentru digitizare (6 vs 24 de luni) și o dovadă a trimiterii păstrată doar 30 de zile.",
+        "proofs": [
+          {
+            "wrong": "orice achiziție IT nouă",
+            "why": "Avizul CTE se cere doar pentru aplicațiile destinate actelor cu termen de valabilitate determinat, nu pentru orice achiziție IT.",
+            "quote": "Aplicațiile informatice dezvoltate sau achiziționate ulterior intrării în vigoare a prezentei legi, destinate gestionării actelor administrative individuale cu termen de valabilitate determinat",
+            "article": "art. 14 alin. (2)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Ce achiziții IT au nevoie de avizul CTE",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Orice achiziție de aplicație IT a statului rămâne blocată până la avizul CTE.",
+            "said": "orice achiziție de aplicație IT rămâne blocată legal până la avizul Comitetului tehnico-economic (CTE)"
+          },
+          {
+            "model": "claude",
+            "says": "Avizul CTE se cere pentru aplicațiile IT noi care gestionează acte cu termen.",
+            "said": "Orice aplicație IT nouă pentru acte cu termen are nevoie de avizul prealabil al CTE-SI"
+          },
+          {
+            "model": "codex",
+            "says": "Avizul se cere doar pentru aplicațiile vizate de lege.",
+            "said": "Art. 14 alin. (3)–(5) impune avizarea aplicațiilor vizate și permite blocarea achizițiilor pentru o componentă de notificare absentă sau neconformă"
+          }
+        ],
+        "text": "Avizul CTE privește doar aplicațiile destinate gestionării sau emiterii actelor cu termen de valabilitate determinat, nu orice achiziție IT. Au dreptate Claude și ChatGPT.",
+        "article": "art. 14 alin. (2)",
+        "quote": "Aplicațiile informatice dezvoltate sau achiziționate ulterior intrării în vigoare a prezentei legi, destinate gestionării actelor administrative individuale cu termen de valabilitate determinat"
+      },
+      {
+        "topic": "De când pot fi amendate instituțiile",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Sancțiunile se aplică abia după 6 luni, potrivit art. 16 alin. (2).",
+            "said": "Sancțiunile devin aplicabile după 6 luni (art.16 alin.(2)), deci nu e clar de când poate fi amendată o primărie."
+          },
+          {
+            "model": "codex",
+            "says": "Se amână doar sancțiunile pentru lipsa notificării, nu și cele pentru cererea datelor de contact sau pentru sisteme.",
+            "said": "Art. 16 alin. (2) amână expres obligația de notificare și sancțiunile aferente acesteia, dar nu clarifică aceeași amânare pentru colectarea datelor și asigurarea transmiterii"
+          }
+        ],
+        "text": "Amânarea cu 6 luni de la intrarea în vigoare privește doar obligația de notificare de la art. 4 alin. (1) și sancțiunile ei. Amenzile pentru art. 7 alin. (1) și art. 8 alin. (1) nu sunt amânate expres. Are dreptate ChatGPT.",
+        "article": "art. 16 alin. (2)",
+        "quote": "Obligația de transmitere a notificărilor electronice prevăzută la art.4 alin.(1) precum și regimul sancționator aferent nerespectării acesteia devin aplicabile la data împlinirii termenului prevăzut la art.14 alin.(1)."
+      }
+    ]
   }
 }

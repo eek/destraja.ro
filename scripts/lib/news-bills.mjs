@@ -71,6 +71,31 @@ export function draftBills(dataDir) {
   }));
 }
 
+/**
+ * Ce propune un proiect al unui minister care n-are (încă) analiză, pentru cititorii presei (scripts/straja-stance.mjs):
+ * „Schimbări preconizate” din nota de fundamentare; la referatele fără secțiuni, textul de după titlu; fără notă,
+ * începutul proiectului. null fără niciun text. Ministerele au avut 14 proiecte încheiate înainte să le analizăm, iar
+ * până pe 26 decembrie 2026 cele 48 de articole despre ele erau sărite fără niciun cuvânt.
+ */
+export function draftSummary(dataDir, slug, max = 1500) {
+  const read = (name) => {
+    try {
+      return fs.readFileSync(path.join(dataDir, 'texts', slug, `${name}.txt`), 'utf8').replace(/\s+/g, ' ').trim();
+    } catch {
+      return '';
+    }
+  };
+  const text = read('expunere_motive') || read('forma_initiatorului');
+  if (!text) return null;
+  // Titlul secțiunii, nu cuvintele pomenite într-o frază („principalele schimbări preconizate sunt…”).
+  const section = /\d\.\s*\d\.?\s*Schimb[aăâ]ri preconizate[\s.:]*/i.exec(text) ?? /\bREFERAT\b/.exec(text);
+  const from = text.slice(section ? section.index + section[0].length : 0).split(/\s\d\.\s*\d\.?\s*Alte informa/i)[0].trim();
+  if (from.length <= max) return from;
+  const part = from.slice(0, max);
+  const end = Math.max(part.lastIndexOf('. '), part.lastIndexOf('; '));
+  return end > max / 2 ? part.slice(0, end + 1) : `${part.replace(/\s\S*$/, '')}…`;
+}
+
 /** Legile publicate, după slugul proiectului (data/mo/legi.json): „plx-530-2026” → „180/2026”. */
 export function lawNumbers(dataDir) {
   const bills = readJson(path.join(dataDir, 'mo', 'legi.json'), { bills: {} }).bills ?? {};

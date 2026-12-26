@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Clasifică articolele din data/news/<slug>.json cu trei cititori: GLiDE (Fastino), model de decizie rulat local
-// (scripts/local-models), d3-ultra (vLLM), model deschis întrebat prin System One (scripts/lib/systemone.mjs), și
+// (scripts/local-models), mobius-1 (vLLM), model deschis întrebat prin System One (scripts/lib/systemone.mjs), și
 // GPT-6 Luna prin Codex, în același mediu izolat ca restul modelelor (scripts/lib/ai-cli.mjs). Pentru fiecare link verificat, din `articles` și din `pending`, fiecare
 // răspunde la patru întrebări cu variante fixe: poziția față de proiect, tipul sursei, dacă articolul chiar e despre
 // proiect și dacă e de fapt comunicatul unui partid sau politician. Niciunul nu are unelte; articolul e doar „starea”
@@ -14,11 +14,15 @@
 // cu GLiDE și Luna, poziția corectă apare la ~81% din articole în loc de ~77%, cu jumătate din etichetele greșite, iar
 // tipul sursei corect la ~84% în loc de ~70%.
 //
+// Din 24 decembrie 2026, serviciul gratuit nu mai are d3-ultra, ci urmașul lui, mobius-1. Pe 208 articole din același test,
+// mobius-1 citește poziția corect la 81% (d3-ultra: 87%) și tipul sursei la 92% (89%). Pe site, etichetele greșite nu sunt
+// mai dese (3 din 90, față de 4 din 108), dar sunt mai puține. Răspunsurile date de d3-ultra rămân, sub cheia „d3”.
+//
 //   node scripts/straja-stance.mjs              articolele cărora le lipsește un răspuns
 //   node scripts/straja-stance.mjs --all        reclasifică tot (de exemplu după ce schimbi întrebările)
 //   node scripts/straja-stance.mjs b563         doar proiectele al căror slug conține „b563”
 //   node scripts/straja-stance.mjs --no-luna    fără Luna
-//   node scripts/straja-stance.mjs --readers=d3 doar cititorii numiți (glide, d3, luna), de exemplu ca să completezi d3
+//   node scripts/straja-stance.mjs --readers=mobius doar cititorii numiți (glide, mobius, luna)
 //   node scripts/straja-stance.mjs --prepare    doar citește paginile și scrie cererile în .cache/decide, fără modele
 //   node scripts/straja-stance.mjs --max=60     cel mult 60 de articole, cele mai noi întâi; restul la rularea următoare
 //
@@ -32,7 +36,7 @@ import { DECISION_MODELS, available, decide, extractArticles } from './lib/decid
 import { client as systemOne, EndpointDown } from './lib/systemone.mjs';
 import { runModel } from './lib/ai-cli.mjs';
 import { writeFileAtomic } from './lib/atomic.mjs';
-import { chamberBills, draftBills } from './lib/news-bills.mjs';
+import { chamberBills, draftBills, draftSummary } from './lib/news-bills.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NEWS = path.join(ROOT, 'data', 'news');
@@ -88,11 +92,11 @@ const QUESTIONS = {
   },
 };
 
-// d3-ultra primește două cereri: poziția, „despre” și „comunicat” cu întrebările de mai sus, iar tipul sursei singur, cu
-// criterii mai clare. Testul din 15 decembrie: d3 citea presa economică și juridică drept presă națională; cu întrebarea
+// mobius-1 primește două cereri, ca d3-ultra înaintea lui: poziția, „despre” și „comunicat” cu întrebările de mai sus, iar
+// tipul sursei singur, cu criterii mai clare. Testul din 15 decembrie: d3 citea presa economică și juridică drept presă națională; cu întrebarea
 // asta, pusă singură, tipul sursei e corect la 89% din articole în loc de 75%. GLiDE și Luna rămân la întrebarea de sus
 // (cu formularea nouă, Luna a ieșit mai slabă).
-const D3_SOURCE = {
+const OPEN_SOURCE = {
   type: 'choice',
   instructions:
     'What kind of publication is this? Classify the outlet itself, judging mainly by its name and web address and then by the text. The topic of the bill does not decide it: a general news site writing about an energy bill is still general news.',
@@ -108,9 +112,9 @@ const D3_SOURCE = {
     ngo_or_institution: QUESTIONS.source.criteria.ngo_or_institution,
   },
 };
-const D3_GROUPS = [
+const OPEN_GROUPS = [
   { stance: QUESTIONS.stance, about: QUESTIONS.about, release: QUESTIONS.release },
-  { source: D3_SOURCE },
+  { source: OPEN_SOURCE },
 ];
 
 // Cel mult 6.000 de caractere, în jurul pasajului cu citatul verificat la găsire.
@@ -153,36 +157,38 @@ async function askLuna(requests, onProgress) {
   return answers;
 }
 
-// d3-ultra: cele două cereri ale unui articol (D3_GROUPS), unite într-un răspuns cu forma celorlalți cititori. Dacă
+// mobius-1: cele două cereri ale unui articol (OPEN_GROUPS), unite într-un răspuns cu forma celorlalți cititori. Dacă
 // serviciul cade, ne oprim cu ce avem; restul se cere la rularea următoare.
-async function askD3(api, requests, onProgress) {
+async function askMobius(api, requests, onProgress) {
   const answers = new Map();
   const read = (questions) => (a) => (Object.keys(questions).every((q) => a[q]) ? a : null);
   let down = null;
   await mapLimit(requests, 8, async (r) => {
     if (down) return;
     try {
-      const parts = await Promise.all(D3_GROUPS.map((questions) => api.request(r.state, questions, read(questions))));
+      const parts = await Promise.all(OPEN_GROUPS.map((questions) => api.request(r.state, questions, read(questions))));
       answers.set(r.id, Object.assign({}, ...parts));
       onProgress?.(answers);
     } catch (err) {
       if (err instanceof EndpointDown) down = err;
-      else console.log(`  d3-ultra, articolul ${r.id}: ${err.message}`);
+      else console.log(`  mobius-1, articolul ${r.id}: ${err.message}`);
     }
   });
-  if (down) console.log(`  d3-ultra nu răspunde (${down.message}); ${answers.size} din ${requests.length} articole, restul data viitoare`);
+  if (down) console.log(`  mobius-1 nu răspunde (${down.message}); ${answers.size} din ${requests.length} articole, restul data viitoare`);
   return answers;
 }
 
 async function main() {
   const models = DECISION_MODELS.filter((m) => use(m.key) && available(m));
-  const d3 = use('d3') ? systemOne({ root: ROOT }) : null;
-  const remote = [...(d3?.hasKey ? ['d3'] : []), ...(luna ? ['luna'] : [])];
+  const mobius = use('mobius') ? systemOne({ root: ROOT }) : null;
+  const remote = [...(mobius?.hasKey ? ['mobius'] : []), ...(luna ? ['luna'] : [])];
   if (!models.length && !remote.length && !prepare) {
     console.log('Niciun cititor disponibil (GLiDE nu e instalat, lipsește VLLM_API_KEY, fără Luna); sar peste clasificare.');
     return;
   }
   const wanted = [...models.map((m) => m.key), ...remote];
+  // Un articol citit de d3-ultra nu mai trece pe la mobius-1: ar fi patru cititori, doi din aceeași familie.
+  const has = (answers, key) => Boolean(answers[key] || (key === 'mobius' && answers.d3));
   const files = fs
     .readdirSync(NEWS)
     .filter((f) => f.endsWith('.json') && (!only || f.includes(only.toLowerCase())))
@@ -192,31 +198,49 @@ async function main() {
   const bills = Object.fromEntries([...senate, ...chamberBills(path.join(ROOT, 'data')), ...draftBills(path.join(ROOT, 'data'))].map((b) => [b.slug, b]));
   const docs = new Map();
   const todo = [];
+  const subjects = {};
+  // Cu ce compară cititorii articolul: titlul și rezumatul din analiză sau, la un proiect al unui minister fără analiză,
+  // titlul oficial și ce spune ministerul că schimbă.
+  const subject = (slug) =>
+    (subjects[slug] ??= (() => {
+      const file = path.join(ROOT, 'data', 'analyses', `${slug}.json`);
+      if (fs.existsSync(file)) {
+        const c = JSON.parse(fs.readFileSync(file, 'utf8')).consensus;
+        return { titlu: c.plainTitle, rezumat: c.summaryTlDr };
+      }
+      const rezumat = bills[slug]?.draft ? draftSummary(path.join(ROOT, 'data'), slug) : null;
+      return rezumat ? { titlu: bills[slug].officialTitle, rezumat } : { lipsa: true };
+    })());
+  const skipped = new Map();
   for (const file of files) {
     const news = JSON.parse(fs.readFileSync(file, 'utf8'));
     docs.set(file, news);
-    // Un proiect al unui minister poate avea presă fără analiză; fără rezumat, cititorii n-au cu ce compara articolul.
-    if (!fs.existsSync(path.join(ROOT, 'data', 'analyses', `${news.slug}.json`))) continue;
+    if (subject(news.slug).lipsa) {
+      const n = (news.articles ?? []).length + (news.pending ?? []).length;
+      if (n) skipped.set(news.slug, n);
+      continue;
+    }
     for (const kind of ['articles', 'pending']) {
       for (const item of news[kind] ?? []) {
         const kept = !all && item.decision?.v === VERSION ? item.decision.models : {};
-        const need = wanted.filter((k) => !kept[k]);
+        const need = wanted.filter((k) => !has(kept, k));
         if (need.length) todo.push({ file, slug: news.slug, item, kept, need });
       }
     }
   }
+  if (skipped.size) console.log(`⚠️  ${[...skipped.values()].reduce((a, b) => a + b, 0)} articole sărite, la proiecte fără analiză și fără text: ${[...skipped.keys()].join(', ')}`);
   if (!todo.length) {
     console.log('✅ clasificare: nimic nou');
     return;
   }
-  // Cele mai noi întâi: articolele găsite azi primesc eticheta azi, iar valul vechi se termină în zilele următoare.
+  // Întâi articolele care n-au încă doi cititori, deci nu pot avea etichetă, apoi cele cărora le lipsește doar al treilea;
+  // în fiecare grup, cele mai noi întâi. Doar după dată, un val nou le-ar fi ținut pe cele vechi necitite.
   const newest = (t) => t.item.firstSeenAt ?? t.item.publishedAt ?? '';
-  todo.sort((a, b) => newest(b).localeCompare(newest(a)));
+  const unlabelled = (t) => Object.keys(t.kept).length < 2;
+  todo.sort((a, b) => Number(unlabelled(b)) - Number(unlabelled(a)) || newest(b).localeCompare(newest(a)));
   const postponed = todo.length > max ? todo.splice(max).length : 0;
   console.log(`📰 ${todo.length} articole de clasificat${postponed ? ` (${postponed} amânate pe data viitoare, cel mult ${max} odată)` : ''}; le citesc din nou…`);
 
-  const analyses = {};
-  const analysis = (slug) => (analyses[slug] ??= JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'analyses', `${slug}.json`), 'utf8')));
   const pages = await mapLimit(todo, 6, async ({ item }) => (await fetchPage(item.url)).html ?? null);
   const extracted = await extractArticles(pages.flatMap((html, i) => (html ? [[String(i), html]] : [])));
   const sources = [];
@@ -229,11 +253,11 @@ async function main() {
     if (clean.length >= 300 && (!item.quote || quoteFound(item.quote, clean))) [body, sources[i]] = [clean, 'trafilatura'];
     else if (html) [body, sources[i]] = [articleText(html), 'pagina'];
     else [body, sources[i]] = [item.quote ?? '', 'citat'];
-    const c = analysis(slug).consensus;
+    const { titlu, rezumat } = subject(slug);
     return {
       id: String(i),
       state: {
-        proiect: { id: bills[slug]?.id ?? slug, titlu: c.plainTitle, titlu_oficial: bills[slug]?.officialTitle, rezumat: c.summaryTlDr },
+        proiect: { id: bills[slug]?.id ?? slug, titlu, titlu_oficial: bills[slug]?.officialTitle, rezumat },
         articol: {
           publicatie: item.outlet,
           domeniu: item.domain,
@@ -278,20 +302,21 @@ async function main() {
       }
       // Ce lipsește încă (de exemplu Luna, fără răspuns azi) se cere la rularea următoare.
       if (!Object.keys(answers).length) return;
-      // GLiDE a luat locul lui Clef, iar d3-ultra pe al lui d1-3B: cu amândoi ar fi patru cititori și „doi din trei”
+      // GLiDE a luat locul lui Clef, iar mobius-1 pe al lui d3-ultra și d1-3B: cu amândoi ar fi patru cititori și „doi din trei”
       // n-ar mai fi o majoritate.
       if (answers.glide) delete answers.clef;
-      if (answers.d3) delete answers.d1;
+      if (answers.mobius) delete answers.d3;
+      if (answers.d3 || answers.mobius) delete answers.d1;
       item.decision = { v: VERSION, checkedAt: today, text: sources[i], models: answers };
       delete item.clef;
       touched.add(file);
-      if (wanted.every((k) => answers[k])) ok++;
+      if (wanted.every((k) => has(answers, k))) ok++;
     });
     // Articolele au fost completate pe loc, în obiectele citite la început; scriem doar fișierele atinse.
     for (const file of touched) writeFileAtomic(file, JSON.stringify(docs.get(file), null, 2) + '\n');
     return ok;
   };
-  // d3-ultra răspunde de câteva ori pe secundă: pe parcurs salvăm cel mult o dată la 10 secunde, ca la modelele locale.
+  // mobius-1 răspunde o dată la câteva secunde: pe parcurs salvăm cel mult o dată la 10 secunde, ca la modelele locale.
   let lastSave = 0;
   const throttledSave = () => {
     if (Date.now() - lastSave < 10_000) return;
@@ -309,9 +334,9 @@ async function main() {
     });
     save();
   }
-  if (remote.includes('d3') && asked('d3').length) {
-    byModel.d3 = await askD3(d3, asked('d3'), (answers) => {
-      byModel.d3 = answers;
+  if (remote.includes('mobius') && asked('mobius').length) {
+    byModel.mobius = await askMobius(mobius, asked('mobius'), (answers) => {
+      byModel.mobius = answers;
       throttledSave();
     });
     save();

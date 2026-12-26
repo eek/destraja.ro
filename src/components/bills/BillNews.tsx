@@ -193,8 +193,8 @@ export default function BillNews({ billId, news, builtOn }: { billId: string; ne
       )}
       {news.articles.length > 0 && (
         <p className="mt-3 text-xs leading-5 text-muted">
-          Eticheta spune ce predomină în articol, nu ce crede publicația. O pun automat trei modele: GLiDE (Fastino), rulat de noi, d3-ultra
-          (vLLM), model deschis, și GPT-6 Luna (OpenAI); apare doar unde cel puțin două sunt de acord. „Doar comunicat” înseamnă că articolul
+          Eticheta spune ce predomină în articol, nu ce crede publicația. O pun automat trei modele: GLiDE (Fastino), rulat de noi, mobius-1
+          (vLLM; până pe 23 decembrie 2026, d3-ultra), model deschis, și GPT-6 Luna (OpenAI); apare doar unde cel puțin două sunt de acord. „Doar comunicat” înseamnă că articolul
           preia un comunicat sau declarațiile cuiva, fără alte voci.{' '}
           {news.checkedAt
             ? 'Articolele le găsesc Gemini, Claude și ChatGPT prin căutare pe web și indexul nostru de știri, iar noi verificăm citatul pe site-ul publicației.'

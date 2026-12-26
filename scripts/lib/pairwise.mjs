@@ -10,10 +10,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { client as systemOne, EndpointDown, MODEL } from './systemone.mjs';
+import { client as systemOne, EndpointDown } from './systemone.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-export { MODEL };
+/**
+ * Modelul cu care s-au fixat reperele și pozițiile. Din 24 decembrie 2026 serviciul răspunde cu mobius-1, care pune aceleași
+ * proiecte cu vreo 6 puncte procentuale mai jos: clientul refuză răspunsurile lui, ca să nu amestecăm două scări, până
+ * când rularea mare din 26 decembrie așază toate proiectele cu mobius-1 (~/work/destraja-eval/pairwise/scale/2026-12-26).
+ */
+export const MODEL = 'vllm-sr/d3-ultra';
 export const COUNCIL = ['agy', 'claude', 'codex'];
 
 /** Întrebarea, identică cu cea din rularea mare (destraja-eval/pairwise/pilot/glide.json). */
@@ -198,7 +203,7 @@ export { EndpointDown };
 
 /** Clientul System One cu întrebarea despre risc: `ask(state)` dă probabilitățile pentru A, B și „la fel”. */
 export function client({ root = ROOT, ...opts } = {}) {
-  const api = systemOne({ root, ...opts });
+  const api = systemOne({ root, model: MODEL, ...opts });
   const ask = (st) =>
     api.request(st, QUESTIONS, (answers) => {
       const p = answers.risk?.probabilities;

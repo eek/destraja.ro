@@ -1245,13 +1245,16 @@ async function upkeep() {
   }
 
   if (fs.existsSync(PAIRWISE_ON) && !args.has('--skip-pairwise')) {
-    // Comparația pe perechi: proiectele noi și cele reanalizate, fiecare față de cele 12 repere (24 de cereri la d3-ultra, prin
-    // System One). Dacă serviciul nu răspunde, pasul iese liniștit cu pozițiile de ieri, deci nu oprește nimic.
-    const pairwise = await step('Comparația pe perechi', 'node', ['scripts/straja-pairwise.mjs', '--max=40'], { timeoutMs: 1_200_000 });
+    // Comparația pe perechi: proiectele noi și cele reanalizate, fiecare față de cele 12 repere (24 de cereri la modelul deschis, prin
+    // System One). Dacă serviciul nu răspunde, pasul iese liniștit cu pozițiile de ieri, deci nu oprește nimic. Planul gratuit
+    // lasă cam 15 cereri pe minut, deci un proiect ține un minut și jumătate; pe 25 decembrie 2026, limita de 20 de minute
+    // oprise pasul după 16 proiecte din 40.
+    const pairwise = await step('Comparația pe perechi', 'node', ['scripts/straja-pairwise.mjs', '--max=30']);
     const placed = pairwise.tail.match(/✅ pairwise: (\{.*\})/);
     if (placed) {
       const r = JSON.parse(placed[1]);
-      log(`Comparația pe perechi: ${r.placed ?? 0} plasate, ${r.left ?? 0} rămase${r.down ? ', serviciul n-a răspuns' : ''}`);
+      log(`Comparația pe perechi: ${r.placed ?? 0} plasate, ${r.left ?? 0} rămase${r.down ? `, serviciul n-a răspuns (${r.down})` : ''}`);
+      if (/alt model/.test(r.down || '')) fail(`comparația pe perechi: ${r.down}`);
     } else if (!pairwise.ok) log('Comparația pe perechi: pasul n-a mers; rămân pozițiile de ieri');
   }
 
@@ -1282,6 +1285,8 @@ async function upkeep() {
     else {
       const left = Number(stance.tail.match(/✅ clasificare: .*"postponed":(\d+)/)?.[1] ?? 0);
       if (left) note(`${left} articole de presă de clasificat a doua zi`);
+      const swapped = stance.tail.match(/răspunde alt model, [^\s,]+, în loc de [^\s)]+/);
+      if (swapped) fail(`poziția presei: ${swapped[0]}`);
     }
   }
 

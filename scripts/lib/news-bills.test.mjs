@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { chamberBills, chamberPressBill, draftBills, indexProblem, lawNumbers, numberLine } from './news-bills.mjs';
+import { chamberBills, chamberPressBill, draftBills, draftSummary, indexProblem, lawNumbers, numberLine } from './news-bills.mjs';
 import { billIdRegex, billSentence } from './web.mjs';
 
 const write = (root, rel, data) => {
@@ -101,4 +101,21 @@ test('draftBills: același proiect publicat din nou de minister, cu ziua de la c
     ],
   });
   assert.deepEqual(Object.fromEntries(draftBills(root).map((b) => [b.slug, b.draft.until])), { nou: null, vechi: '2026-12-23', altul: null, 'alt-minister': null });
+});
+
+test('draftSummary: ce schimbă proiectul unui minister, când n-are analiză', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'draft-summary-'));
+  const text = (slug, name, s) => {
+    fs.mkdirSync(path.join(root, 'texts', slug), { recursive: true });
+    fs.writeFileSync(path.join(root, 'texts', slug, `${name}.txt`), s);
+  };
+  text('a', 'expunere_motive', 'Nota\n2.2. Descrierea situației actuale\nPrincipalele schimbări preconizate vin mai jos.\n2.3. Schimbări preconizate\nAjutorul crește la\n490 lei. \n2.4. Alte informații*)\nNu e cazul.');
+  assert.equal(draftSummary(root, 'a'), 'Ajutorul crește la 490 lei.');
+  text('b', 'expunere_motive', 'Str. X nr. 2\nREFERAT\nprivind Lista ocupațiilor deficitare');
+  assert.equal(draftSummary(root, 'b'), 'privind Lista ocupațiilor deficitare');
+  text('c', 'forma_initiatorului', `${'Articolul se modifică. '.repeat(100)}`);
+  const c = draftSummary(root, 'c', 200);
+  assert.ok(c.length <= 200 && c.endsWith('.'), c);
+  assert.equal(draftSummary(root, 'd'), null);
+  fs.rmSync(root, { recursive: true });
 });

@@ -1,8 +1,8 @@
 import type { PressArticle, PressMention, PressStance } from './types';
 
-// Pragurile pentru clasificarea făcută de cei trei cititori (scripts/straja-stance.mjs): GLiDE, d3-ultra și GPT-6 Luna
-// (până pe 6 noiembrie 2026, Clef în locul lui GLiDE; până pe 15 decembrie 2026, d1-3B în locul lui d3-ultra; un
-// articol încă necitit de cel nou îl păstrează pe cel vechi).
+// Pragurile pentru clasificarea făcută de cei trei cititori (scripts/straja-stance.mjs): GLiDE, mobius-1 și GPT-6 Luna
+// (până pe 6 noiembrie 2026, Clef în locul lui GLiDE; până pe 15 decembrie 2026, d1-3B, apoi până
+// pe 23 decembrie d3-ultra, în locul lui mobius-1; articolele citite atunci își păstrează răspunsurile).
 // Punem o etichetă doar unde cel puțin doi cititori sunt de acord, cum scrie pe pagină; cu un singur răspuns, niciuna.
 const READERS_MIN = 2;
 const AGREE_MIN = 0.6;

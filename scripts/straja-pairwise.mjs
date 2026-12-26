@@ -10,6 +10,7 @@
 //   node scripts/straja-pairwise.mjs --import=~/work/destraja-eval/pairwise/scale/2026-11-25
 //       pozițiile din rularea mare (result.json, repere.json, cards.json din folderul rulării).
 //
+// `model` din fișier e cel al rulării mari; un proiect plasat de altul îl are scris la el (pagina îl numește).
 // Pozițiile reperelor rămân fixe între rulările mari: un proiect nou nu le mută, doar își găsește locul între ele.
 // Ultima linie, pentru rezumatul rulării zilnice: „✅ pairwise: {…}”.
 import fs from 'node:fs';
@@ -85,7 +86,7 @@ if (!api.hasKey && batch.length) down = 'lipsește VLLM_API_KEY';
 for (const t of down ? [] : batch) {
   try {
     const r = await place(t.slug, t.card.md, anchors, api.ask);
-    data.bills[t.slug] = { theta: r.theta, se: r.se, n: r.n, card: t.card.hash, at: new Date().toISOString().slice(0, 10) };
+    data.bills[t.slug] = { theta: r.theta, se: r.se, n: r.n, card: t.card.hash, at: new Date().toISOString().slice(0, 10), model: MODEL };
     save(data);
     placed++;
     console.log(`  ${t.slug}: θ ${r.theta.toFixed(2)} ± ${r.se.toFixed(2)}, ${data.bills[t.slug].pct}%`);
@@ -100,4 +101,4 @@ for (const t of down ? [] : batch) {
 }
 if (dropped && !placed) save(data);
 if (down) console.log(`Serviciul nu răspunde (${down.slice(0, 120)}); rămân pozițiile de până acum.`);
-console.log(`✅ pairwise: ${JSON.stringify({ placed, failed, left: todo.length - placed, down: Boolean(down) })}`);
+console.log(`✅ pairwise: ${JSON.stringify({ placed, failed, left: todo.length - placed, down: down ? down.slice(0, 160) : false })}`);

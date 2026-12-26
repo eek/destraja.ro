@@ -59,3 +59,40 @@ test('request: fără cheie, EndpointDown înainte de orice cerere', async () =>
     if (saved !== undefined) process.env.VLLM_API_KEY = saved;
   }
 });
+
+test('request: ritmul vine din limitele spuse de serviciu, nu dintr-un număr scris de noi', async () => {
+  process.env.VLLM_API_KEY = 'test';
+  const orig = setTimeout;
+  const pauses = [];
+  globalThis.setTimeout = (f, ms) => (pauses.push(ms), orig(f, 0));
+  try {
+    const headers = new Headers({ 'x-ratelimit-limit-requests': '20', 'x-ratelimit-limit-tokens': '60000' });
+    const reply = (input_tokens) => ({ ...json(200, { model: MODEL, answers: { stance: { choice: 'neutral' } }, usage: { input_tokens } }), headers });
+    const short = client({ fetchImpl: async () => reply(500) });
+    for (let i = 0; i < 2; i++) await short.request('s', QUESTIONS, READ);
+    // 20 pe minut, folosite 90%: o cerere la 3,3 secunde.
+    assert.ok(pauses.at(-1) > 3000 && pauses.at(-1) <= 3334, String(pauses.at(-1)));
+    const long = client({ fetchImpl: async () => reply(5400) });
+    for (let i = 0; i < 3; i++) await long.request('s', QUESTIONS, READ);
+    // Cereri lungi: tokenii țin ritmul, 54.000 pe minut înseamnă una la 6 secunde.
+    assert.ok(pauses.at(-1) > 5500, String(pauses.at(-1)));
+  } finally {
+    globalThis.setTimeout = orig;
+  }
+});
+
+test('request: un 429 care nu se mai termină oprește clientul după 6 pauze', async () => {
+  process.env.VLLM_API_KEY = 'test';
+  let calls = 0;
+  const api = client({ fetchImpl: async () => (calls++, json(429, {})) });
+  await assert.rejects(fast(() => api.request('s', QUESTIONS, READ)), (err) => err instanceof EndpointDown && /429/.test(err.message));
+  assert.equal(calls, 7);
+});
+
+test('request: răspunsul altui model nu trece drept al modelului nostru', async () => {
+  process.env.VLLM_API_KEY = 'test';
+  let calls = 0;
+  const api = client({ fetchImpl: async () => (calls++, json(200, { model: 'vllm-sr/altul', answers: { stance: { choice: 'neutral' } } })) });
+  await assert.rejects(fast(() => api.request('s', QUESTIONS, READ)), (err) => err instanceof EndpointDown && /alt model, vllm-sr\/altul/.test(err.message));
+  assert.equal(calls, 1);
+});

@@ -138,7 +138,8 @@ export function LocalModels() {
             <p className="mt-1 text-sm leading-6 text-body">
               Model de decizie deschis ({OPEN_READER.license}), cu {OPEN_READER.params} de parametri. Nu rulează local: îl întrebăm {OPEN_READER.runtime},
               ca la comparația pe perechi. Tipul sursei îl întrebăm separat, cu criterii mai precise. vLLM păstrează cererile; trimitem doar
-              articolul publicat și fișa proiectului.
+              articolul publicat și fișa proiectului. Până pe 23 decembrie 2026, în locul lui citea d3-ultra, modelul dinainte al aceluiași
+              producător; articolele citite atunci își păstrează eticheta.
             </p>
           </li>
           <li className="py-4">

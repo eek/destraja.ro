@@ -28,6 +28,18 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-26',
+    items: [
+      {
+        kind: 'corectat',
+        title: 'Articole de presă rămase necitite',
+        text: 'La 14 proiecte ale ministerelor, articolele din presă erau doar listate: nimeni nu le citea, pentru că proiectele nu au analiza noastră. Acum sunt citite și ele, iar unde cel puțin două modele sunt de acord vezi dacă articolul e neutru sau relatează critici ori susținere. La fel și la câteva sute de articole mai vechi despre proiecte din Parlament. Unul dintre cele trei modele care citesc presa e de azi mobius-1, urmașul lui d3-ultra.',
+        link: { href: '/guvern/guv-me-20261202-5227de', label: 'Proiectul despre energia pentru marii consumatori' },
+        shot: { id: '2026-12-26-presa-citita', alt: 'Secțiunea „În presă” a unui proiect de la Ministerul Energiei, cu etichete la articole' },
+      },
+    ],
+  },
+  {
     date: '2026-12-25',
     items: [
       {

@@ -54,45 +54,7 @@ Ca instrument al politicilor publice, subliniem utilitatea sa, permițând efici
 
 Sprijinind, astfel, accesul larg la cultură al elevilor, asigurăm o măsură justă și echitabilă, și implicit un standard educațional ridicat, de nivel european.
 
-Francesca Feraru - Consiliul Județean al Elevilor Timiș, președinte Natanael Iriciuc - CȘE Liceul Tehnologic Valeriu Braniște, vicepreședinte Ene Daniela Daiana - Președinte, CȘE Liceul Teoretic Buzias
-
-Popescu lasmina - Președinte, CȘE Liceul cu program sportiv "Banatul" Lascu Denisa - Președinte, CȘE Liceul Tehnologic " Regele Ferdinand I" Pitica Raluca - Președinte, CȘE Liceul Tehnologic Romulus Paraschivoiu Rades Vlad - Președinte, CȘE Liceul Teologic Baptist Timișoara Irimuș Daria - Președinte, CȘE Liceul Tehnologic UCECOM Spiru Haret Timisoara Simion Denisa Gianina - Președinte, CȘE Colegiul Național Bănățean Nechitescu Raluca Elena - Presedinte, CȘE Liceul Teoretic William Shakespeare timisoara Amalia Gabriela Berciu - Presedinte, CȘE Liceul Teoretic Peciu Nou Holodneac Cristian Ioan - Președinte, CȘE Liceul Teologic Ortodox Sf. Antim Ivireanul
-
-Jîdic Lăcrămioara-Gabriela - Președinte, CȘE Liceul Tehnologic de Silvicultură și Agricultură „Casa Verde" Timișoara Grecu Ana Serena - Presedinte, CȘE CN Ana Asian Herea Bogdan - Președinte, CȘE Liceul Tehnologic de Industrie Alimentară Malancea Denisa- președinte, CȘE Traian Vuia Făget loana Simeon - Președinte, CȘE Liceul Teoretic "Vlad Țepeș" Maletici Miroslav, vicepreședinte, CȘE Liceul Tehnologic "Sf.Nicolae" Deta Pau Darius, vicepreședinte, CȘE Liceu Teoretic Traian Vuia Făget. Govoreanu Laurențiu - Președinte, CȘE Lic. Tehnologic "Sf. Nicolae" Deta Mara Bulzan - Presedinte, CȘE Colegiul national C.D. Loga Dinescu Denisa, președinte, CȘE Pedagogic "Carmen Sylva Balaș Robert - Vicepreședinte, CȘE Colegiul Economic F.S.Nitti Radu Preda - Consiliul Județean al Elevilor, Arad, președinte Alexandra Drăghici - Consiliul Județean al Elevilor, Dolj, președinte Khaddour Haron - Consiliul Școlar al Elevilor Craiova, președinte Celia Crăciun - Consiliul Școlar al Elevilor Craiova, președinte Sfetcu Eliza - Consiliul Școlar al Elevilor Craiova, președinte
-
-Ioana Nunu - Asociația Elevilor din Bacău, președinte Antonia Maria Dovleag - Consiliul Județean al Elevilor, Bacău, președinte Aura Badiu - Consiliul Județean al Elevilor, Galați, președinte Sabina Spătariu - Asociația Elevilor din Constanța, președinte Matei Canavea - Asociația Vâlceană a Elevilor, președinte Miclea Partenie - Asociația Elevilor din Mureș, președinte Ana-Maria Groza - Asociația Elevilor București și Ilfov, președinte Cristina Miculaiciuc - Asociația Elevilor din Maramureș, președinte Denisa Haneș - Consiliul Școlar al Elevilor Arad, președinte Alida Heveși - Consiliul Școlar al Elevilor Adea, președinte Patricia Stecko - Consiliul Școlar al Elevilor Arad, președinte Alice Nicole Ududec - Consiliul Școlar al Elevilor Arad, președinte Antonia Popa - Consiliul Școlar al Elevilor Chișineu Criș, președinte Tara Amelia Tripa - Consiliul Școlar al Elevilor Ineu, președinte Maria Kurunczi - Consiliul Școlar al Elevilor Pecica, președinte Denisa Chirică - Consiliul Școlar al Elevilor Arad, președinte Valentin Tiritean - Consiliul Școlar al Elevilor Pâncota, președinte Laurențiu Barba - Consiliul Școlar al Elevilor Ineu, președinte Mihaela Maria Covaciu - Consiliul Școlar al Elevilor Lipova, președinte Claudiu Alexandru Oprița - Consiliul Școlar al Elevilor Arad, președinte Roland Toth - Consiliul Școlar al Elevilor Arad, președinte Angelo Ionuț Marocico - Consiliul Școlar al Elevilor Iratoșu, președinte Ana-Maria Chirla - Consiliul Școlar al Elevilor Arad, președinte Anca Larisa David - Consiliul Școlar al Elevilor Sebiș, președinte Denis Arsene - Consiliul Școlar al Elevilor Arad, președinte Andreea Haideea Rus - Consiliul Școlar al Elevilor Gurahonț, președinte Darius Pop - Consiliul Școlar al Elevilor Arad, președinte
-
-Andrada Costea - Consiliul Școlar al Elevilor Arad, președinte Roxana Marton - Consiliul Școlar al Elevilor Nădlac, președinte Manaila Crina-Luiza - Președinte al Consiliului Școlar al Elevilor al Liceului de Arte „Dimitrie Cuclin", Galați lacob Anamaria Mihaela - Vicepreședinte al Consiliului Școlar al Elevilor al Colegiului Național „Costache Negri", Galați Mustafa Allen-Mihai - Președinte al Consiliului Școlar al Elevilor „Traian Vuia", Galați Panaite Cezar- Cristian - Președinte al Consiliului Școlar al Elevilor al Colegiului Național „Costache Negri", Galați Buzenche Veronica - Președinte al Consiliului Școlar al Elevilor al Colegiului Național de Agricultură și Economie, Tecuci Roșca-Mayer Bianca - Președinte al Consiliului Școlar al Elevilor al Colegiului Național „Vasile Alecsandri", Galați Bute Adelina Florentina - Președinte al Consiliului Școlar al Elevilor al Liceului Tehnologic „Costache Conachi", Pechea Orac Diana-Gabriela - Președinte al Consiliului Școlar al Elevilor „Carol I", Galați Băraru Bianca Mihaela - Președinte al Consiliului Școlar al Elevilor al Colegiului Național „„Alexandru Ioan Cuza", Galați Andrei Ana-Maria - Președinte al Consiliului Școlar al Elevilor al Liceului Teoretic ,, Mircea Eliade", Galați Luca Raluca Denisa - Vicepreședinte al Consiliului Școlar al Elevilor Liceul Teoretic, Sfânta Maria", Galați Tudor David - Vicepreședinte al Consiliului Școlar al Elevilor al Colegiului de Industrie Alimentară „Elena Doamna" Apostu Ioana-Delia - Președinte al Consiliului Școlar al Elevilor al Liceului Teoretic „Emil Racoviță" Timotei Istrate - Vicepreședinte al Consiliului Școlar al Elevilor al Colegiului Național de Agricultură și Economie, Tecuci Bogean Rareș - Președinte Al Consiliului Școlar al Elevilor al Colegiului Național „Spiru Haret", Tecuci Enachi Bogdan George - Vicepreședinte al Vicepreședinte al Consiliului Școlar ai Elevilor al Colegiului Național „Costache Negri", Galați Lupu Alexandru - Președinte al Consiliului Școlar al Elevilor al Seminarului Teologic-Ortodox ,,Sf. Ap. Andrei", Galați
-
-Manole Diana Maria - Președinte al Consiliului Școlar al Elevilor al Colegiului Național „Virgil Madgearu" , Galați Onosă Diana Maria - Președinte al Consiliului Școlar al Elevilor al Liceului Teoretic Dunărea, Galați Lupu Georgiana - Vicepreședinte al Consiliului Școlar al Elevilor al Colegiului de Industrie Alimentară „Elena Doamna", Galați Stroia Maranda Mădălina - Vicepreședinte al Consiliului Școlar al Elevilor al Liceului Tehnologic ,Anghel Salignyt, Galați Petenchia Onur - Consiliul Școlar al Elevilor Bacău, președinte Georgiana Prisacaru - Consiliul Școlar al Elevilor Bacău, președinte Paval Andrei Boby - Consiliul Școlar al Elevilor Bacău, președinte Dârlea Andrei-Ionuț - Consiliul Școlar al Elevilor Bacău, președinte Manolache Ioana Alexandra - Consiliul Școlar al Elevilor Bacău, președinte Jalba Magdalena - Consiliul Școlar al Elevilor Bacău, președinte Grădinariu Sara-Anamaria - Consiliul Școlar al Elevilor Bacău, președinte Vasilache Diana-Veronica - Consiliul Școlar al Elevilor Bacău, președinte Ilie Bianca - Consiliul Școlar al Elevilor Bacău, președinte Corocea Andreea-Viviana - Consiliul Școlar al Elevilor Bacău, președinte Vrote Dumitru - Consiliul Școlar al Elevilor Bacău, președinte Ghiurcanaș Ana-Maria - Consiliul Școlar al Elevilor Bacău, președinte Grigoras Andreea-Nicola - Consiliul Școlar al Elevilor Bacău, președinte Guramba Alexandra - Consiliul Școlar al Elevilor Bacău, președinte Noghi Ancuța-Maria - Consiliul Școlar al Elevilor Bacău, președinte Blagă Andreea Diana - Consiliul Școlar al Elevilor Bacău, președinte Alexandra Nanu - Consiliul Școlar al Elevilor Bacău, președinte Gisela Mihaela Andrei - Consiliul Școlar al Elevilor Bacău, președinte
-
-Raul Roman - Consiliul Școlar al Elevilor Bacău, președinte Antonia Pup - ex-președinte al Consiliului Național al Elevilor
-
-Cristina Liberis - jurnalist
-
-Popa Loreta - jurnalist, scriitoare Asociația Pe-un picior de plai Asociația Incantesimo
-
-Marius Herea - compozitor
-
-Bobby Stoica - compozitor Teatrul muzical „Șapte" Alexandra Ușurelu - cântăreață Izabela Barbu - cântăreață Alexandru Burcă - muzician
-
-Iordache Basalu - cântăreț operă Mihnea Blidaru - muzician (Luna amară) Ștefan - Mardale - folkist, cantautor Silviu Biriș - actor Ștefan Iordănescu - regizor
-
-Toma Enache - regizor Ion Mânzatu - regizor Răzvan Rădos - dirijor Vasile Lupașc - scriitor Petre Stelian - scriitor
-
-Librăria Corina
-
-Editura Rhea
-
-Editura O editură
-
-Nilă Mihai-Petre Piciu - sculptor
-
-Lucian Tidorescu - pictor
-
-Liviu Mihaiu - jurnalist, Radio Guerrilla
-
-Florin laru - scriitor
+[Pasaj scos de destrajă.ro: date despre persoane private. Textul întreg e în documentul oficial.]
 
 Mircea Dumitru - prof universitar, fost ministru al educației Mircea Miclea - prof. Universitar, fost minsitru al educației
 

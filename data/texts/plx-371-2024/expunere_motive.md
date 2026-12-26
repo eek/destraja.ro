@@ -38,7 +38,7 @@ Secretar general, Dragomir Doina
 
 2 ex. DD/DD
 
-ROMÂNIA JUDEȚUL SIBIU MUNICIPIUL MEDIAȘ SERVICIUL PUBLIC COMUNITAR LOCAL DE EVIDENTĂ A PERSOANELOR P-ța Regelc Ferdinand l nr.l spclep.mediax@yahoo.com stareacivila.medias@sibiu.stslink.ro Tel. 0269 / 845932 - Evidența Persoanelor 0269 / 844229 - Stare Civilă Fax: 0269 / 845932
+ROMÂNIA JUDEȚUL SIBIU MUNICIPIUL MEDIAȘ SERVICIUL PUBLIC COMUNITAR LOCAL DE EVIDENTĂ A PERSOANELOR P-ța Regelc Ferdinand l nr.l [e-mail ascuns] [e-mail ascuns] Tel. 0269 / 845932 - Evidența Persoanelor 0269 / 844229 - Stare Civilă Fax: 0269 / 845932
 
 Nr. 22108/19.02.2024 | PRIMĂRIA COMI E ZENAVA 20
 

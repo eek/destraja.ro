@@ -1196,7 +1196,7 @@ export async function stoppedTexts(pdfDir, textDir, cacheDir) {
   const due = [];
   for (const f of fs.readdirSync(pdfDir)) {
     const name = /\.pdf$/i.test(f) && textName(f);
-    if (!name || meta[name] !== 'ocr') continue;
+    if (!name || meta[name] !== 'ocr' || hiddenText(meta, name)) continue;
     const hash = sha1(fs.readFileSync(path.join(pdfDir, f)));
     // Evidența unei versiuni mai vechi a lui MinerU ajunge ca să știm de ce e textul de la Tesseract; cea nouă îl reia acum.
     const file = noted.find((n) => n.startsWith(`${hash}-mineru-`));
@@ -1404,6 +1404,12 @@ async function warmMineru(pdfPaths, { pdfParse, cacheDir, fresh, fast, label }) 
 }
 
 const META = '_meta.json';
+/**
+ * Un text cu date despre persoane private ascunse de mână are în _meta.json și „<nume>:ascuns”, cu ziua. Nu se mai citește
+ * niciodată din PDF (nici cu --force, nici când documentul se schimbă la sursă): ar aduce înapoi numele. Ce rămâne vizibil
+ * se hotărăște tot de un om; pentru o recitire se scoate întâi cheia, apoi textul nou se verifică înainte de commit.
+ */
+export const hiddenText = (meta, name) => Boolean(meta?.[`${name}:ascuns`]);
 // Numele de dinainte de textName: un singur aviz.txt pentru toate avizele, plus dubluri vechi.
 const LEGACY = ['adresa.txt', 'expunere.txt', 'forma.txt', 'aviz.txt', 'other.txt'];
 // Un text citit mai bine nu e înlocuit de unul citit mai prost (de exemplu --force pe o mașină fără MinerU).
@@ -1435,6 +1441,10 @@ export async function writeBillTexts(pdfDir, textDir, { pdfParse, cacheDir, forc
   const partial = (name) => meta[name] === 'vision' || CUT_NOTE.test(fs.readFileSync(path.join(textDir, `${name}.txt`), 'utf8').slice(-200));
   const todo = files.filter((f) => {
     const name = textName(f);
+    if (hiddenText(meta, name)) {
+      if (reread.includes(name)) console.warn(`⚠️ ${slug}/${name}: documentul s-a schimbat, dar textul are date personale ascunse de mână; rămâne cel vechi până îl verifică cineva`);
+      return false;
+    }
     if (only) return only.includes(name);
     const missing = !meta[name] || !fs.existsSync(path.join(textDir, `${name}.txt`));
     if (missing && skip(name)) return false;

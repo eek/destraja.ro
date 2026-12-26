@@ -8,7 +8,7 @@ Secțiunea 2 -Motivul emiterii actului administrativ
 
 I. Descrierea situației actuale În prezent, în România, art. 2, alin. (1) din Legea nr. 62/2011 prevede căiOrganizațiile sindicale sunt independente față de autoritățile publice, de partidele politice și de organizațiile patronale." Alineatul 2 prevede expres că " Organizațiile sindicale nu pot desfășura activități cu caracter politic". Prevederi identice se regăsesc și pentru patronate la art. 54, art. 56, alin. (2) din Lege. În ceea ce privește forma de manifestare a activității sindicale, tot Legea dialogului social prevede expres, la art. 190, alin. (2), că "Greva nu poate urmări realizarea unor scopuri politice." Cu toate acestea, de-a lungul anilor, organizațiile sindicale și patronale din România au fost folosite de diverși lideri politici pentru a servi intereselor partidelor din care făceau parte. În domeniul sindical, unii membri ai organelor de conducere organizau greve și acțiuni de protest la determinarea unor lideri politici. Unele dintre aceste greve au fost declarate de către instanțe ca fiind nelegale. Astfel de acțiuni au denaturat activitatea sindicală de la scopul pe care legiuitorul i-a conferit-o și a condus la asocierea unor organizații sindicale cu anumite partide politice. În domeniul patronal, unii lideri ai organelor de conducere propuneau politici economice sau fiscale la determinarea unor lideri politici. Respectivii lideri politici utilizau organizațiile patronale drept instrumente de confirmare/ legitimare a unor măsuri politice care nu veneau de la angajatori, ci tot de la politicieni. Astfel, de multe ori, misiunea patronatelor se confunda cu obiectivele de politici publice ale unor partide și contraveneau interesului general al membrilor organizațiilor patronale. Potrivit art. 9 din Constituția României, republicată, sindicatele, patronatele și asociațiile profesionale au deplină autonomie de organizare și funcționare. Redactarea art. 9 ilustrează pregnant atât rolul cât și libertatea pe care o are societatea civilă, reprezentată, în principal, de sindicate, patronate și asociații profesionale, economice și sociale ale membrilor
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 1
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 1
 
 Sebastian I. Burduja Deputat al Partidului Național Liberal SEBASTIAN BURDUJA Bra 6 men so Foias | În Parlamentul României | ROMANIA
 
@@ -16,13 +16,13 @@ lor, cu singura condiție de a acționa în limitele statutelor proprii elaborat
 
 II. Schimbări preconizate Prezenta propunere legislativă modifică și completează Legea dialogului social nr. 62/2011 în sensul introducerii, la art. 8 și 63, a interdicției membrilor organelor de conducere din sindicate și patronate de a deține calitatea de membru al unui partid politic pe durata mandatului în cadrul acelei organizații.
 
-'A. Popescu, I. Dima, "Articolul 9. Sindicatele, patronatele și asociațiile profesionale" în loan Muraru, Elena-Simina Tănăsescu, Constituția României- Comentariu pe articole, ediția II-a, Editura C. H. Beck, București, 2019, p. 89. 2 Ihid, pp.89-90. 3I.Tr. Ștefănescu, Tratat teoretic și practic de dreptul muncii, Universul Juridic, București, 2017, pp. 116/120. 4 Ibid., p. 89. +40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 2
+'A. Popescu, I. Dima, "Articolul 9. Sindicatele, patronatele și asociațiile profesionale" în loan Muraru, Elena-Simina Tănăsescu, Constituția României- Comentariu pe articole, ediția II-a, Editura C. H. Beck, București, 2019, p. 89. 2 Ihid, pp.89-90. 3I.Tr. Ștefănescu, Tratat teoretic și practic de dreptul muncii, Universul Juridic, București, 2017, pp. 116/120. 4 Ibid., p. 89. [telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 2
 
 Sebastian I. Burduja Deputat al Partidului Național Liberal SEBASTIAN BURDUJA Bra só ne , po tocua | în Parlamentul României | ROMANIA
 
 Scopul legii este acela de a proteja membrii sindicatelor și patronatelor de ingerințe politice în activitatea sindicală și patronală și a credibiliza reprezentativitatea acestor organizațil. Propunerea legislativă nu afectează substanța drep'urilor prevăzute la art. 9 și 40 din Constituția României, republicată, deoarece, după cum astfel a reținut și Curtea Constituțională a României în Decizia nr. 233/2004,ạLibertatea de asociere, consacrată de art. 40 din Legea fundamentală, nu înseamnă că orice persoană, indiferent de statutul său civil și profesional, poate face parte din orice tip de asociație. Legiuitorul are libertatea de a reglementa condițiile în care pot fi constituite, organizate și în care funcționează diferite tipuri și forme de asociației Așadar, Parlamentul poate și trebuie să decidă cu privire la interdicția explicită a liderilor de sindicate și patronate de a face parte din partide politice, tocmai ca o protecție a independenței față de politic garantată de art. 9 din Constituție. În jurisprudența constituțională s-au mai relevat interdicții similare cu cea propusă în prezenta propunere pe care Curtea le-a apreciat ca neîncălcând art. 40 din Constituție. Astfel în Decizia nr. 534/2017, Curtea evidențiază că "odată cu desemnarea prin hotărâre a Parlamentului în calitatea de membru în consiliul de administrație al societății naționale media, pe toată durata exercitării mandatului legal, persoana în cauză nu poate deține o funcție în structurile de conducere ale sindicatului, însă își poate exercita în continuare dreptul constituțional de asociere, păstrând calitatea de simplu membru al sindicatului". De asemenea, în Decizia nr. 2/2011, Curtea a arătat că ipersoanele care ocupă o funcție de conducere sau de demnitate publică nu pot exercita funcția de rector pe perioada îndeplinirii mandatului, iar funcția de rector este incompatibilă cu deținerea de funcții de conducere în cadrul unui partid politic, pe perioada exercitării mandatului. Aceste dispoziții reprezintă rezultatul opțiunii legiuitorului, care a dorit să ferească mediul universitar de subiectivismul care caracterizează viața politică. Astfel, prevederile art. 215 alin. (3) și (4) din lege, prin care legiuitorul a dorit doar să stabilească anumite condiții cu privire la ocuparea poziției de rector al unei universități, constituie o garanție pentru evitarea atât a ingerințelor de natură să afecteze autonomia universitară, cât și a posibilității de deturnare a finalității actului de educației. Măsura este temporară, deoarece interdicția se aplică numai pe durata exercitării mandatului de membru al organului de conducere dintr-un sindicat sau patronat, respectiva persoană putând reveni în partid imediat după încetarea mandatului. Măsura este proporțională, deoarece se aplică numai membrilor organelor de conducere din sindicate și patronate, în considerarea rolului acestora de reprezentanți ai organizației în relația cu terții și formatori de opinie în cadrul organizației. Măsura nu este discriminatorie, deoarece se aplică, în egală măsură, atât patronatelor cât și sindicatelor în considerarea rolului social important al acestora în economie, piața muncii și drepturile angajaților.
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 3
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 3
 
 Sebastian I. Burduja SEBASTIAN | Deputat al Partidului Național Liberal BURDUJA Zin we os tor | în Parlamentul României | ROMANIA
 
@@ -40,7 +40,7 @@ Secțiunea 5 - Efectele prezentului act normativ asupra legislației în vigoare
 
 I. Măsuri normative necesare pentru aplicarea prevederilor prezentului act normativ: a) acte normative în vigoare ce vor fi modificate, ca urmare a intrării în vigoare a prezentului act normativ; Prezentul act normativ nu se referă la acest subiect. b) acte normative ce urmează a fi elaborate în vederea implementării noilor dispoziții:
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 4
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 4
 
 Sebastian I. Burduja Deputat al Partidului Național Liberal SEBASTIAN BURDUIA Eretire po oero | în Parlamentul României | ROMANIA
 
@@ -48,14 +48,14 @@ Prezentul act normativ nu se referă la acest subiect. II. | Conformitatea preze
 
 Inițiator, Sebastian loạn BURDUJA Deputat PN·
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 5
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 5
 
 SEMNATARI ai propunerii legislative pentru modificarea și completarea Legii dialogului social nr. 62/2011
 
 Nr. crt | Nume | Prenume | Partid | Semnătura 1 | BURDUJA | JEBASTIAN-IOAN PAL L. | MORAR OLIVIA DIANA | PASL SARCARI LUMINIH | PNL 4 | VAROUESOU DUBITAL | PNL 5. | saratăo Sera | PNL Grot hótolino a | PrIL PNL SiGHiARTAU ROBERT | PNL DUMITRU FLORIANI EMIL | PNL 10 | STANESCU VETUTA | ANL 11 | SIMiON GEORGE NICOLAE | PSA CUPFA XeR | PAL 13 | GHEORGHE DANIEL | PRILT 12. | ROMAN FLORIN | 7XeL MiRCEA ROSCA | PHL VARGA GLAS | PNL NURA | PNL-Pavel farese | PTLE AVRAMESCU GABRiEL-iOAN 20 | FAGARASiAN VALENTiM | PAL 21 | CAZAN LAURENTIA 22 | STOICA STERAN-BUCUR PN.L. 23 | HORCA MARIA-CABRELA | 9NL V
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro
 
 Nr. crt | Nume | Prenume | Partid | Semnățura ăgnen. Oone-Marciona USR 2 | TEMITA DRAGOS CATALIM 3 | MURARiU OANA | USR GIUGEA NICOLAE CHIRA CLAUDIU MARTIN | NEAFiLiATI
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro

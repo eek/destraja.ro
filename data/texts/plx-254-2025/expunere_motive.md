@@ -12,13 +12,13 @@ I. Descrierea situației actuale În legislația din România există o necorela
 
 Cu toate că cele două proceduri funcționează în paralel și au același scop, respectiv autorizarea executării unor lucrări pe terenurile extravilane, pentru scoaterea terenurilor din circuitul agricol, legea solicită îndeplinirea anumitor condiții, care anulează procedura simplificată reglementată pentru autorizarea lucrărilor de construcții. In concret, pentru realizarea lucrărilor din domeniul energiei electrice, gazelor naturale și extracției de țiței, legea prevede că pentru scoaterea terenurilor din circuitul agricol este necesară dovada dreptului de proprietate și dovada acordului proprietarului pentru realizarea acestei proceduri. În schimb, în cazul autorizării lucrărilor de construire, legea permite titularului de licență / autorizație / permis să urmeze o procedură simplificată ce are ca rol echivalarea acestor documente. Această necorelare a celor două proceduri conduce la grave amânări și întârzieri ale proiectelor din domenii vitale pentru economia României, mai ales în această perioadă marcată de o acută criză energetică. În concret, prin Legea nr. 197/2016 privind aprobarea Ordonanței de Urgență a Guvernului pentru modificarea și completarea Legii nr. 50/1991 privind autorizarea executării lucrărilor de construcții („Legea nr. 197/2016") a fost introdus art. 7' din Legea nr. 50/1991 prin care a fost reglementată o procedură excepțională și mai rapidă ce are rolul de a facilita realizarea unor obiective speciale de investiții pentru economia României. In acest sens, prin art. 7' alin. (1) din Legea nr. 50/1991 s-a stabilit că, la solicitarea titularilor de licențe/permise/autorizații care vor să realizeze construcții din domeniul energiei electrice, gazelor naturale și al țițeiului, certificatul de urbanism și autorizația de construire se emit prin derogare de la regulile stabilite de art. 6 alin. (4) și art. 7 alin. (1) lit. b) din Legea nr. 50/1991. Acestea din urmă [art. 6 alin. (4) și art. 7 alin. (1) lit. b) din Legea nr. 50/1991] stabilesc ca regulă generală că pentru emiterea certificatului de urbanism și a autorizației de construire
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 1
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 1
 
 Sebastian I. Burduja Deputat al Partidului Național Liberal SEBASTIAN BURDUJA în Parlamentul României | ROMANIA
 
 solicitantul trebuie să indice datele de identificare ale terenului (prin număr cadastral și număr de carte funciară), să facă dovada titlului asupra imobilului și să prezinte extrasul de plan cadastral și extrasul de carte funciară de informare actualizate la zi. Intrucât proiectele din domeniul gazelor naturale, țițeiului și energie electrice se blocau adesea din cauza acestor formalități, prin modificările aduse prin Legea nr. 197/2016 legiuitorul a permis titularilor de licență / autorizație / acord petrolier ca terenul să fie identificat prin numărul de tarla și de parcelă, prin titlu de proprietate și proces-verbal de punere în posesie, precum și prin orice altă modalitate de identificare prevăzută de lege (art. 7' alin. (1) lit. a) din Legea nr. 50/1991). Mai mult decât atât, prin art. 7' alin. (1) lit. b) și art. 7' alin. (2), legiuitorul a permis titularilor de licență / autorizație / permise ca autorizația de construire să fie emisă în baza contractul de închiriere, licenței, acordului de concesiune sau acordului petrolier, dacă a notificat proprietarii terenurilor afectate și a urmat procedura de acordare a despăgubirilor către aceștia. Această procedură este valabilă indiferent dacă proprietarul terenului afectat este acord sau nu cu încheierea convenției cadru, precum și în cazul în care aceștia nu sunt identificați. Scopul pentru care a fost adoptată Legea nr. 197/2016 este acela de a facilita realizarea investițiilor în domenii critice pentru România și a căror întârziere ar putea afecta dezvoltarea economică a țării. Acest fapt este confirmat și de nota de fundamentare a actului normativ în care se arată că acesta „poate avea un impact macroeconomic favorabil prin facilitarea și urgentarea emiterii autorizațiilor pentru executarea de lucrări de construcții necesare derulării operațiunilor de explorare / prospectare / exploatare a petrolului și gazelor naturale". Cu alte cuvinte, pentru a nu împiedica realizarea unor proiecte care vizează infrastructura critică a României, legiuitorul a reglementat posibilitatea emiterii autorizațiilor de construire pentru realizarea acestor construcții indiferent dacă pentru terenul pe care urmează a fi amplasate există un titlul de proprietate sau dacă proprietarul este cunoscut ori nu este de acord. Cu toate acestea, această reglementare nu a avut efectul scontat, întrucât, cea mai mare parte a proiectelor din domeniul energiei, gazelor naturale și țițeiului se realizează pe terenuri situate în extravilan, iar procedura de scoatere a terenurilor din circuitul agricol nu este corelată cu cea pentru autorizarea lucrărilor de construire. Astfel, Legea nr. 18/1991, OUG nr. 34/2013 și, în special, legislația subsecventă acestora nu permit scoaterea terenurilor pe care urmează a fi amplasate aceste obiective speciale decât dacă solicitantul face dovada titlului de proprietate sau a unui alt titlu, obținerii acordului proprietarului și depune extrasul de carte funciară, extras de plan cadastral și planul topografic. Prin urmare, solicitarea titlurilor de proprietate / altor acte de deținere și a acordului proprietarului pentru scoaterea din circuitul agricol sunt de natură să conducă la anularea excepțiilor stabilite pentru autorizarea lucrărilor de construcții, mai ales prin prisma faptului că cele două proceduri sunt strâns legate între ele.
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 2
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 2
 
 Sebastian I. Burduja Deputat al Partidului Național Liberal SEBASTIAN BURDUJA în Parlamentul României | ROMANIA
 
@@ -32,7 +32,7 @@ Art. 6 alin. (4) și art. 7 alin. (1) lit. b) din Legea nr. 50/1991 stabilesc un
 
 a) prin excepție de la prevederile art. 6 alin. (4)[1] și art. 7 alin. (1) lit. b)[2], terenurile care nu sunt înscrise în evidențele de cadastru și carte funciară se pot identifica prin numărul de tarla și de parcelă, prin titlu de proprietate și proces-verbal de punere în posesie, precum și prin orice altă modalitate de identificare prevăzută de lege;
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 3
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 3
 
 Sebastian I. Burduja Deputat al Partidului Național Liberal SEBASTIAN BURDUJA în Parlamentul României | ROMANIA
 
@@ -42,7 +42,7 @@ a) contractul de închiriere/convenție între părți, termenul de plată al in
 
 c) dovada consemnării prealabile, la dispoziția acestora, în termen de 60 de zile de la data la care au fost notificați să se prezinte în vederea semnării convențiilor, dar nu s-au prezentat sau au refuzat încheierea convenției, a sumelor aferente despăgubirilor/indemnizațiilor, în cazul în care proprietarii sunt identificați, dar nu se prezintă sau refuză să încheie convenția."
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 4
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 4
 
 Sebastian I. Burduja SEBASTIAN | Deputat al Partidului Național Liberal BURDUJA În Parlamentul României | ROMANIA Așadar, în cazul în care titularii de licențe și autorizații sau acorduri petroliere doresc să realizeze lucrări pentru dezvoltarea, revizia, reabilitarea sistemelor naționale de transport al energie electrice, al gazelor naturale și al țițeiului, atunci licența, acordul de concesiune, acordul petrolier sau contractul de închiriere vor ține loc de titlu asupra imobilului, sub condiția parcurgerii unei proceduri prealabile de acordare a despăgubirilor. În plus, în măsura în care titularii de licențe și autorizații sau acorduri petroliere realizează procedura prealabilă de consemnare a sumelor de bani, autorizația de construire va putea fi emisă chiar dacă proprietarii nu sunt identificați sau, deși identificați, nu se prezintă sau refuză să încheie convenția.
 
@@ -60,7 +60,7 @@ Ca regulă generală, art. 92 alin. (1) din Legea nr. 18/1991 prevede că amplas
 
 Prin excepție de la această regulă, art. 92 alin. (2) din Legea nr. 18/1991 prevede că pe terenurile agricole de clasa a III-a, a IV-a și a V-a de calitate, având categoria de folosință
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 5
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 5
 
 Sebastian I. Burduja Deputat al Partidului Național Liberal SEBASTIAN BURDUJA în Parlamentul României | ROMANIA arabil, pășune, situate în extravilan, în baza autorizației de construire și a aprobării scoaterii definitive sau temporare din circuitul agricol, pot fi amplasate următoarele obiective de investiție: „g) cu destinație militară, căile ferate, șoselele de importanță deosebită, liniile electrice de înaltă tensiune, forarea și echiparea sondelor, lucrările aferente exploatării țițeiului ‚și gazului, conductele magistrale de transport gaze sau petrol, lucrările de gospodărire a apelor, canalizare și realizarea de surse de apă, puțuri, aducții de apă pentru exploatația agricolă, precum și obiective meteorologice;" Mai mult decât atât, potrivit art. 92 alin. (3) liniile electrice de înaltă tensiune, forarea și echiparea sondelor, lucrările aferente exploatării țițeiului și gazului, conductele magistrale de transport gaze sau petrol pot fi amplasate în baza autorizației de construire și a aprobării scoaterii definitive sau temporare din circuitul agricol și pe terenurile agricole din extravilan de clasa I și a II-a de calitate, pe terenurile ocupate de parcuri naționale, rezervații, monumente, ansambluri arheologice și istorice. Așadar, legea permite amplasarea unor construcții speciale de o importanță deosebită pentru securitatea energetică a României pe terenurile agricole situate în extravilan (i.e. linii electrice, conducte de gaze naturale și țiței etc.), indiferent de categoria de folosință a terenurilor, de clasa de calitate a acestuia ori de regimul de protecție (i.e. parc național, rezervație, monumente istorice). Amplasarea acestor Construcții speciale pe terenurile extravilane se realizează numai în baza autorizației de construire și a scoaterii din circuitul agricol a terenurilor (definitivă sau temporară, după caz).
 
@@ -68,7 +68,7 @@ Scoaterea terenurilor din circuitul agricol se aprobă în mod diferit în func�
 
 După emiterea deciziei de aprobare sau o hotărârii Guvernului, după caz, scoaterea efectivă din circuitul agricol a terenurilor agricole situate în extravilan se produce potrivit art. 92 alin. (5) din Legea nr. 18/1991 de la momentul autorizării construcției, cu plata tarifelor prevăzute de anexele nr. 1 și 2 din lege.
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 6
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 6
 
 Sebastian I. Burduja Deputat al Partidului Național Liberal SEBASTIAN BURDUJA în Parlamentul României | ROMANIA
 
@@ -92,7 +92,7 @@ In ceea ce privește momentul la care se produce efectul scoaterii din circuitul
 
 Potrivit art. 4 alin. (1) din Ordinul nr. 83/2018 pentru aprobarea Procedurii privind scoaterea definitivă sau temporară din circuitul agricol a terenurilor situate în extravilanul localităților, precum și pentru aprobarea Procedurii privind restituirea tarifului achitat la Fondul
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 7
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 7
 
 Sebastian I. Burduja Deputat al Partidului Național Liberal SEBASTIAN DURDUA în Parlamentul României | ROMANIA
 
@@ -110,7 +110,7 @@ Potrivit art. 10 din Ordinul nr. 83/2018 documentația se restituie fără solu�
 
 c) în caz de reprezentare, procura notarială, respectiv delegația, hotărârea adunării generale a asociaților, decizia asociatului unic, decizia reprezentantului formei asociative, dupa caz, în original, precum și o copie a BI/C 1 al/a împuternicitului persoană fizică sau o copie a pașaportului pentru împuternicitul persoană fizică cu domiciliul în străinătate;
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 8
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 8
 
 Sebastian I. Burduja Deputat al Partidului Național Liberal SEBASTIAN BURDUJA în Parlamentul României | ROMANIA
 
@@ -128,7 +128,7 @@ Deși scoaterea din circuitul agricol produce efecte de la momentul emiterii aut
 
 In continuare, atașate doar o parte din proiectele care la acest moment sunt blocate din cauza acestei necorelări legislative, fiind zeci de astfel de exemple care afectează securitatea energetică a României.
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 9
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 9
 
 Sebastian I. Burduja Deputat al Partidului Național Liberal SEBASTIAN BURDUJA în Parlamentul României | ROMANIA ANEXA 1
 
@@ -142,7 +142,7 @@ Nr. | Denumire lucrare | Contract | Valoare | Observație crt. | contract Nr. / 
 
 SITUAȚIE CONTRACTE CONPET S.A.
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 10
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 10
 
 Sebastian I. Burduja Deputat al Partidului Național Liberal SEBASTIAN BURDUJA în Parlamentul României | ROMANIA
 
@@ -152,7 +152,7 @@ N | Denumire lucrare | Contract | Valoare | Observații r. | contract Nr. / Data
 
 2\. | "Inlocuire | conducta | S-CA 746 | 150.000,00 | Toate avizele obtinute, mai titei Ø 103/4" F2 Poiana | puțin scoatere circuit 31.10.201 | agricol. Lucrare blocată din Lacului, L=7510m, în 7 | lipsa situatie juridica cf. zonele supratraversare rau Teleorman cu | Ordine 83 si 1366. punere în siguranta (localitatea Mares fosta SMA, Parvu Rosu, islaz Oarja, Cateasca Leordeni, | Cobiuta, Cobia, Siliste)"
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 11
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 11
 
 Sebastian I. Burduja Deputat al Partidului Național Liberala SEBASTIAN BURDUJA tîn Parlamentul României | ROMANIA
 
@@ -162,6 +162,6 @@ Sebastian I. Burduja Deputat al Partidului Național Liberala SEBASTIAN BURDUJA 
 
 „Înlocuire conductă | S-CA 421 | 148.750,00 | Toate avizele obtinute, mai 65/8" Pădure II - Buda | puțin scoatere circuit pe o distanță de cca. | 31.12.202 | agricol. Lucrare blocată din 7690m, de la gara de | lipsa situatie juridica cf. godevil lansare Pădure | Ordine 83 și 1366. Cadastru Il până la gara de | sistematic implementat godevil primire Buda și | deficitar. Opozitie comuna modernizarea gărilor | Baicoi. de godevil lansare Pădure II și primire Buda"
 
-\+40 753 983 613 | sebastian.burduja@cdep.ro | www.burduja.ro 12
+\[telefon ascuns] | sebastian.burduja@cdep.ro | www.burduja.ro 12
 
 *Documentul are 24 de pagini; am citit primele 12.*

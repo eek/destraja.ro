@@ -16,4 +16,4 @@ Data: 26.10.2026
 
 Aurora Tasica SIMU Deputat în Parlamentul României
 
-Telefon: +40 712 212 701 Adresă: Str. Decebal nr 11, ap 5, Cluj-Napoca, Romania
+Telefon: [telefon ascuns] Adresă: Str. Decebal nr 11, ap 5, Cluj-Napoca, Romania

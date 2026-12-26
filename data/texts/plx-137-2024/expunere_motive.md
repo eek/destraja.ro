@@ -6,7 +6,15 @@ Fără îndoială, justiția penală urmărește câteva coordonate:
 
 \- funcția de retribuție (răzbunare): este necesară restabilirea echității față de victimă, iar aceasta se realizată și prin fapul că inculpatul se află în penitenciar, fiind lipsit de libertate, ca urmare a atingerii aduse persoanei vătămate. Victima nu este complet răsplătită atât timp cât fugarul nu se află în executarea pedepsei; prin măsura propusă se conferă respect față de victima infracțiunii. - funcția de reeducare (reabilitare): este necesară reeducarea inculpatului pentru a preveni comiterea de alte infracțiuni. Atitudinea disprețuitoare față de ordinea legală pe care o au fugarii lipsește de efecte această funcție. Condamnatul penal la pedeapsa închisorii cu executare trebuie să se afle în penitenciar pentru a fi reabilitat de autorități.
 
-\-https://www.digi24.ro/stiri/actualitate/justiție/gorghiu-150-de-fugari-au-fost-adusi-din-germania-in-romania-anul-acest a-nu-i-putem-aresta-pe-toti-cetatenii-romani-de-frica-ca-fug-2603263; Persoane notorii aleg să fuga se sancțiunile aplicate, așa cum se arată și în presa din România: „Alina Bica, Mario lorgulescu, Paul de România, Sorin Oprescu, Dragoș Săvulescu sau Cătălin Cherecheș sunt doar câteva nume de pe lista persoanelor condamnate definitiv în România, care au reușit să fugă din țară pentru a scăpa de închisoare. Italia și Grecia sunt țările preferate de fugarii condamnați.": https://financialintelligence.ro/icci-sesizeaza-ccr-cu-privire-la-legea-fugarilor-se-incalca-dreptul-la-libertate-individuala 2 Decizia nr. 3762/2006, din 13 iunie 2006, Inalta Curte de Casație și Justiție, Secția Penală.
+\-https://www.digi24.ro/stiri/actualitate/justiție/gorghiu-150-de-fugari-au-fost-adusi-din-germania-in-romania-anul-acest a-nu-i-putem-aresta-pe-toti-cetatenii-romani-de-frica-ca-fug-2603263; Persoane notorii aleg să fuga se sancțiunile aplicate, așa cum se arată și în presa din România:
+
+[Pasaj scos de destrajă.ro: date despre persoane private. Textul întreg e în documentul oficial.]
+
+Italia și Grecia sunt țările preferate de fugarii condamnați.":
+
+[Pasaj scos de destrajă.ro: date despre persoane private. Textul întreg e în documentul oficial.]
+
+2 Decizia nr. 3762/2006, din 13 iunie 2006, Inalta Curte de Casație și Justiție, Secția Penală.
 
 \- funcția de prevenție (descurajare): aceasta vizează efectul disuasiv al justiției penale, prin faptul că tragerea la răspundere penală ar trebui să conducă la descurajarea celorlalte persoane de a comite infracțiuni (prevenția generală), dar și a condamnatului (prevenția specială). Această funcție este periclitată atât timp cât condamnatul este fugar; dimpotrivă această situație stimulează un comportament disprețuitor față de organele penale și lege.
 

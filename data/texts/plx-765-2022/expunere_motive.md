@@ -62,8 +62,8 @@ Cu respect,
 
 Data: 22.11.2022 | Senator A.U.R., Rodica Boancă
 
-Adresa: Calea 13 Septembrie, nr. 1-3, Sector 5, București, cod poștal: 050711 Tel: 0790101298
+Adresa: Calea 13 Septembrie, nr. 1-3, Sector 5, București, cod poștal: 050711 Tel: [telefon ascuns]
 
 Adresa: Calea 13 Septembrie, nr. 1-3, Sector 5, București, cod poștal: 050711
 
-Tel: 0790101298
+Tel: [telefon ascuns]

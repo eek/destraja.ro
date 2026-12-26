@@ -21,6 +21,10 @@
 //     (lib/doc-schimbat.mjs), rămâne textul de dinainte; dacă diferă conținutul, rularea zilnică reface pe loc ce s-a făcut
 //     din el (redoFromSources în straja-daily.mjs). Schimbarea intră în data/documente/schimbari.json.
 //
+//   node scripts/straja-documente.mjs --retrage=<slug>/<fișier>[,…]     de mână, pentru documente cu date personale
+//     Copia nu mai e publică: întâi verifică pe NAS amprenta fiecărui document (și a versiunilor lui), apoi le șterge din R2
+//     și le notează `privat` în manifest, ca --arhiva să nu le mai urce. Pagina proiectului rămâne cu linkul oficial.
+//
 //   --fara-r2, --fara-nas    sare peste pasul acela
 //   --esantion=N             câte fișiere se verifică pe NAS (implicit 20)
 //   --minute=N               cât poate dura verificarea surselor (implicit 40)
@@ -39,6 +43,7 @@ import {
   dayRo,
   dueRows,
   isCdepUrl,
+  isPrivate,
   latestPath,
   manifestText,
   mergeScan,
@@ -53,7 +58,7 @@ import {
 import { readByAnalysis, realChanges, stampNumbers } from './lib/doc-schimbat.mjs';
 import { guardArgs } from './lib/args.mjs';
 
-guardArgs(import.meta.url, ['--arhiva', '--verifica', '--fara-r2', '--fara-nas', '--esantion=', '--minute=', '--cdep-max=']);
+guardArgs(import.meta.url, ['--arhiva', '--verifica', '--retrage=', '--fara-r2', '--fara-nas', '--esantion=', '--minute=', '--cdep-max=']);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PDF_DIR = path.join(ROOT, 'data', 'pdfs');
@@ -194,8 +199,21 @@ async function r2Put(key, buf) {
   }
 }
 
+/** Șterge un obiect din R2; 404 înseamnă că nu mai era. */
+async function r2Delete(key) {
+  const { CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: account } = ENV;
+  if (!token || !account) throw new Error('lipsesc CLOUDFLARE_API_TOKEN sau CLOUDFLARE_ACCOUNT_ID');
+  const enc = key.split('/').map(encodeURIComponent).join('/');
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/r2/buckets/${BUCKET}/objects/${enc}`, {
+    method: 'DELETE',
+    headers: { authorization: `Bearer ${token}` },
+    signal: AbortSignal.timeout(60_000),
+  });
+  if (!res.ok && res.status !== 404) throw new Error(`R2 ${res.status}: ${(await res.text().catch(() => '')).slice(0, 200)}`);
+}
+
 async function uploadMissing(map) {
-  const todo = [...map.values()].filter((r) => !r.r2);
+  const todo = [...map.values()].filter((r) => !r.r2 && !isPrivate(map, r));
   let done = 0;
   let missing = 0;
   let failed = 0;
@@ -274,7 +292,12 @@ function verifyNas(map, n) {
   const pool = [...map.values()].filter((r) => r.nas && r.nas !== today);
   const want = sample.length + Math.min(n, pool.length);
   while (sample.length < want) sample.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-  const input = sample.map((r) => `pdfs/${r.path}`).join('\0') + '\0';
+  return { checked: sample.length, bad: nasDiffers(sample) };
+}
+
+/** Căile rândurilor al căror fișier de pe NAS lipsește sau are altă amprentă decât în manifest. */
+function nasDiffers(rows) {
+  const input = rows.map((r) => `pdfs/${r.path}`).join('\0') + '\0';
   const res = spawnSync(sshCmd()[0], [...sshCmd().slice(1), NAS_HOST, 'verify'], { input, encoding: 'utf8', timeout: 600_000 });
   if (res.status !== 0) throw new Error(`verificarea pe NAS: cod ${res.status ?? res.signal}: ${(res.stderr || '').trim().slice(-300)}`);
   const got = new Map();
@@ -282,8 +305,32 @@ function verifyNas(map, n) {
     const m = /^([0-9a-f]{64}) [ *](.+)$/.exec(line);
     if (m) got.set(m[2].replace(/^pdfs\//, ''), m[1]);
   }
-  const bad = sample.filter((r) => got.get(r.path) !== r.sha256).map((r) => r.path);
-  return { checked: sample.length, bad };
+  return rows.filter((r) => got.get(r.path) !== r.sha256).map((r) => r.path);
+}
+
+// ─── --retrage ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+/** Scoate de pe site copiile date, cu versiunile lor; NAS-ul le păstrează. Nimic nu se șterge dacă o copie de pe NAS nu e bună. */
+async function withdraw() {
+  const paths = [...new Set(process.argv.find((a) => a.startsWith('--retrage=')).slice(10).split(',').map((p) => p.trim()).filter(Boolean))];
+  const map = readManifest(MANIFEST);
+  const unknown = paths.filter((p) => !map.has(p) || map.get(p).version_of);
+  if (unknown.length) throw new Error(`nu sunt documente din manifest: ${unknown.join(', ')}`);
+  const rows = [...map.values()].filter((r) => paths.includes(r.path) || paths.includes(r.version_of));
+  const bad = nasDiffers(rows);
+  if (bad.length) throw new Error(`copia de pe NAS lipsește sau diferă, nu șterg nimic: ${bad.join(', ')}`);
+  for (const p of paths) map.get(p).privat ??= today;
+  saveManifest(map);
+  let removed = 0;
+  for (const row of rows) {
+    if (!row.r2) continue;
+    await r2Delete(row.path);
+    delete row.r2;
+    saveManifest(map);
+    removed++;
+  }
+  console.log(`🔒 ${paths.length} documente nu mai au copie publică; ${removed} fișiere scoase din R2, păstrate pe NAS`);
+  return { mode: 'retrage', documents: paths.length, removed };
 }
 
 // ─── --arhiva ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -496,9 +543,9 @@ async function verify() {
   return s;
 }
 
-const run = flag('arhiva') ? archive : flag('verifica') ? verify : null;
+const run = flag('arhiva') ? archive : flag('verifica') ? verify : process.argv.some((a) => a.startsWith('--retrage=')) ? withdraw : null;
 if (!run) {
-  console.error('Folosire: node scripts/straja-documente.mjs --arhiva | --verifica');
+  console.error('Folosire: node scripts/straja-documente.mjs --arhiva | --verifica | --retrage=<slug>/<fișier>[,…]');
   process.exit(2);
 }
 const result = await run();

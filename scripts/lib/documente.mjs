@@ -18,6 +18,8 @@
 //   alt_url       aceeași formă pe senat.ro, pentru documentele Camerei luate de acolo (vezi chamberSources)
 //   last_checked  ultima zi în care l-am comparat cu sursa (la început, first_seen)
 //   r2, nas       ziua în care a ajuns în R2, respectiv pe NAS
+//   privat        ziua din care copia noastră nu mai e publică: nu se urcă în R2 (nici versiunile ei), iar pagina
+//                 proiectului trimite doar la documentul oficial. Copia rămâne pe NAS (straja-documente --retrage)
 //   version_of    la o versiune nouă: calea documentului
 //   current       la un document schimbat: calea versiunii de acum
 //   matched       care adresă a dat ultima oară același conținut ('source' sau 'alt'): întâi pe ea o întrebăm
@@ -30,6 +32,9 @@ import { keyFromPath, ourCopyPathUrl, versionDay } from '../../src/lib/documente
 
 export { keyFromPath, versionDay };
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Copia nu e publică: rândul sau documentul a cărui versiune e are câmpul `privat`. */
+export const isPrivate = (map, row) => Boolean(row.privat || (row.version_of && map.get(row.version_of)?.privat));
 
 /** Adresa copiei noastre pentru o cale <slug>/<fișier> (src/lib/documente-url.ts). */
 export const ourCopyPath = (relPath, page) => ourCopyPathUrl(relPath, { page });
@@ -142,7 +147,7 @@ export function readManifest(file) {
   return map;
 }
 
-const FIELD_ORDER = ['path', 'size', 'sha256', 'first_seen', 'source_url', 'alt_url', 'last_checked', 'r2', 'nas', 'version_of', 'current', 'matched', 'gone'];
+const FIELD_ORDER = ['path', 'size', 'sha256', 'first_seen', 'source_url', 'alt_url', 'last_checked', 'r2', 'nas', 'privat', 'version_of', 'current', 'matched', 'gone'];
 const ordered = (row) => Object.fromEntries(FIELD_ORDER.filter((k) => row[k] !== undefined).map((k) => [k, row[k]]));
 
 /** Textul manifestului: rândurile ordonate după cale, câmpurile în aceeași ordine, ca diferențele din git să fie mici. */

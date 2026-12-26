@@ -46,7 +46,7 @@ process.env.LASTRAJA_OCR_HOME = path.join(dir, 'ocr-home');
 process.env.FAKE_PID_FILE = pidFile;
 process.env.FAKE_RUNS_FILE = runsFile;
 process.env.FAKE_MODE = 'hang';
-const { runTool, runMineru, stoppedTexts } = await import('./pdf-text.mjs');
+const { hiddenText, runTool, runMineru, stoppedTexts, writeBillTexts } = await import('./pdf-text.mjs');
 
 const alive = (pid) => {
   try {
@@ -151,4 +151,27 @@ test('stoppedTexts: textul rămas de la Tesseract după o oprire a lui MinerU e 
   assert.equal((await stoppedTexts(pdfDir, textDir, cacheDir)).length, 1);
   fs.writeFileSync(path.join(textDir, '_meta.json'), JSON.stringify({ other_SE1: 'mineru', other_AV: 'ocr' }));
   assert.deepEqual(await stoppedTexts(pdfDir, textDir, cacheDir), [], 'citit între timp');
+});
+
+test('writeBillTexts: un text cu date personale ascunse de mână nu se mai citește din PDF, nici cu force sau reread', async () => {
+  const pdfs = path.join(dir, 'ascuns', 'plx-1-2024');
+  const texts = path.join(dir, 'ascuns', 'texte');
+  fs.mkdirSync(pdfs, { recursive: true });
+  fs.mkdirSync(texts, { recursive: true });
+  // Nu e un PDF adevărat: dacă ar încerca să-l citească, textul ar rămâne cel vechi, dar onDoc sau o eroare l-ar trăda.
+  fs.writeFileSync(path.join(pdfs, 'expunere_motive_em1.pdf'), '%PDF-1.4 stricat');
+  fs.writeFileSync(path.join(texts, 'expunere_motive.txt'), 'A declarat [nume ascuns].');
+  const meta = { expunere_motive: 'vision', 'expunere_motive:ascuns': '2026-12-26' };
+  fs.writeFileSync(path.join(texts, '_meta.json'), JSON.stringify(meta));
+  let read = 0;
+  const pdfParse = async () => (read++, { text: 'A declarat Ion Popescu, din Cluj, la telefon.', numpages: 1 });
+  for (const opts of [{}, { force: true }, { reread: ['expunere_motive'] }, { only: ['expunere_motive'] }]) {
+    const got = await writeBillTexts(pdfs, texts, { pdfParse, cacheDir: path.join(dir, 'ascuns', 'cache'), onDoc: () => read++, ...opts });
+    assert.equal(got.expunere_motive, 'A declarat [nume ascuns].');
+  }
+  assert.equal(read, 0);
+  assert.equal(fs.readFileSync(path.join(texts, 'expunere_motive.txt'), 'utf8'), 'A declarat [nume ascuns].');
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(texts, '_meta.json'), 'utf8')), meta);
+  assert.equal(hiddenText(meta, 'expunere_motive'), true);
+  assert.equal(hiddenText(meta, 'forma_senat'), false);
 });

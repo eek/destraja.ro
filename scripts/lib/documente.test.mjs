@@ -141,6 +141,16 @@ test('manifestul: rânduri ordonate și câmpuri în aceeași ordine, citite în
   fs.rmSync(dir, { recursive: true });
 });
 
+test('isPrivate: documentul retras și versiunile lui; câmpul rămâne în manifest', () => {
+  const map = new Map([
+    ['b1/x.pdf', { ...row('b1/x.pdf'), privat: '2026-12-26' }],
+    ['b1/x@2026-12-20.pdf', { ...row('b1/x@2026-12-20.pdf'), version_of: 'b1/x.pdf' }],
+    ['b1/y.pdf', row('b1/y.pdf')],
+  ]);
+  assert.deepEqual([...map.values()].map((r) => D.isPrivate(map, r)), [true, true, false]);
+  assert.match(D.manifestText(map), /"privat":"2026-12-26"/);
+});
+
 test('dueRows: doar documente din R2, cu sursă, în dezbatere, neverificate de 6 zile; cele mai vechi și formele întâi', () => {
   const map = new Map(
     [

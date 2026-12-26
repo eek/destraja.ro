@@ -152,4 +152,4 @@ România are propriile exigențe constituționale, iar prezenta inițiativă le 
 
 Față de argumentele prezentate, supunem Parlamentului României spre dezbatere și adoptare Propunerea legislativă pentru modificarea și completarea Legii nr. 80/1995 privind statutul cadrelor militare și a Legii nr: 367/2022 privind dialogul social. INIȚIATOR
 
-Ninel PEIA Senator al României Chestor al Senatului Grupul parlamentar PACE - Întâi România Semnat digital de PEIA PEIA NINEL NINEL Data: 2026.09.04 13:57:58 +03'00' 0747477777 ninel.peia@senat.ro ninelpeia@yahoo.com
+Ninel PEIA Senator al României Chestor al Senatului Grupul parlamentar PACE - Întâi România Semnat digital de PEIA PEIA NINEL NINEL Data: 2026.09.04 13:57:58 +03'00' [telefon ascuns] ninel.peia@senat.ro [e-mail ascuns]

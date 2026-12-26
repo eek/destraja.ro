@@ -660,7 +660,7 @@ Tabel de susținători pentru sesizarea de neconstituționalitate referitoare la
 
 ## FW: Sesizare Legea bugetului asig sociale 2026
 
-From: Secretariat SG \<secretariat.sg@senat.ro> To: "grefier.sef@ccr.ro" \<grefier.sef@ccr.ro>, "registratura.jurisdictionala@ccr.ro" \<registratura.jurisdictionala@ccr.ro>
+From: Secretariat SG \<secretariat.sg@senat.ro> To: "[e-mail ascuns]" \<[e-mail ascuns]>, "registratura.jurisdictionala@ccr.ro" \<registratura.jurisdictionala@ccr.ro>
 
 Sat, 03/21/2026 03:38 PM
 

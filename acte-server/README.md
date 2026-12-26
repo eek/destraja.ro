@@ -6,6 +6,11 @@ lângă API-ul de căutare. Vizitatorii nu ajung direct la el: Worker-ul site-ul
 `/acte/*`, ține paginile în cache-ul Cloudflare și le cere, la nevoie, de la `https://acte-origin.destraja.ro` (tunelul
 `destraja-search`), cu cheia din `X-Acte-Key`. Fără cheie, originea răspunde 404 oricui.
 
+Din 26 decembrie 2026, cererile directe către origine sunt oprite de Cloudflare cu 403, înainte de tunel, chiar și cu cheia:
+regula „Acte: originea doar pentru Worker-ul site-ului” (zona destraja.ro, Security rules) lasă doar cererile venite din
+Worker (`cf.worker.upstream_zone`: destraja.ro, lastraja.ro, destraja.md, destrajă.ro). Tokenul din `.env` nu poate schimba
+regula; se face din panoul Cloudflare. Un domeniu nou al site-ului trebuie adăugat în ea, altfel nu vede actele.
+
 ## Adrese
 
 - Paginile: `/acte` (start), `/acte/<slug>`, `/acte/<slug>/modificari`, `/acte/cauta`, `/acte/p/<id portal>`; imaginile `/acte/<slug>/imagine.png`, `/acte/imagine.png`; fișierele versiunii `/acte/_static/…` (nu se ating de `/_next`

@@ -50,12 +50,21 @@ fi
 # În Worker. secret put face o versiune nouă cu codul deja publicat; nu publică site-ul din acest repo.
 ( cd "$REPO" && printf '%s' "$KEY" | npx wrangler secret put ACTE_ORIGIN_KEY --name lastraja >/dev/null ) && echo "Worker: secretul ACTE_ORIGIN_KEY pus"
 
-# Originea: 404 fără cheie, 200 cu cheia nouă.
+# Verificarea, în trei locuri. Regula Cloudflare „Acte: originea doar pentru Worker-ul site-ului” oprește cu 403 orice
+# cerere directă din afară, și pe cele cu cheia; de aceea cheia nouă se încearcă pe VM, cu antetele puse de Cloudflare.
+ORIGIN=acte-origin.destraja.ro
 for _ in $(seq 12); do
-  a=$(curl -s -o /dev/null -w '%{http_code}' https://acte-origin.destraja.ro/acte/api/sanatate || true)
-  b=$(curl -s -o /dev/null -w '%{http_code}' -H @<(printf 'X-Acte-Key: %s\n' "$KEY") https://acte-origin.destraja.ro/acte/api/sanatate || true)
-  if [ "$a" = 404 ] && [ "$b" = 200 ]; then echo "acte-origin.destraja.ro: 404 fără cheie, 200 cu cheia"; exit 0; fi
+  out=$(curl -s -o /dev/null -w '%{http_code}' "https://$ORIGIN/acte/api/sanatate" || true)
+  vm=$(printf '%s\n' "$KEY" | "${SSH[@]}" "$VM" 'read -r K; u=http://127.0.0.1:8090/acte/api/sanatate
+    h=(-H "Host: acte-origin.destraja.ro" -H "CF-Connecting-IP: 198.51.100.1")
+    a=$(curl -s -o /dev/null -w "%{http_code}" "${h[@]}" $u)
+    b=$(curl -s -o /dev/null -w "%{http_code}" "${h[@]}" -H @<(printf "X-Acte-Key: %s\n" "$K") $u)
+    echo "$a $b"' || true)
+  site=$(curl -s -o /dev/null -w '%{http_code}' "https://destraja.ro/acte/cauta?q=verificare$RANDOM" || true)
+  if [ "$out" = 403 ] && [ "$vm" = '404 200' ] && [ "$site" = 200 ]; then
+    echo "$ORIGIN: 403 direct din afară; pe VM 404 fără cheie, 200 cu cheia nouă; site-ul răspunde"; exit 0
+  fi
   sleep 5
 done
-echo "acte-origin.destraja.ro: fără cheie $a, cu cheia $b (aștept 404 și 200); vezi vm/tunnel.sh și journalctl -u acte-server" >&2
+echo "$ORIGIN: direct $out (aștept 403), pe VM $vm (aștept 404 200), prin site $site (aștept 200); vezi vm/tunnel.sh și journalctl -u acte-server" >&2
 exit 1

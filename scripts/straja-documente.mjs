@@ -71,7 +71,11 @@ const HASH_CACHE = path.join(ROOT, '.cache', 'documente-hash.json');
 const BUCKET = process.env.DOCUMENTE_BUCKET || 'destraja-documente';
 // Cheia destraja_archive poate doar rsync fără ștergeri în arhivă și sha256 pe fișierele ei (forțat pe NAS, vezi
 // scripts/vm/documente-nas.sh); trece prin același tunel cloudflared ca destraja-jump, fără 1Password.
-const NAS_HOST = process.env.DOCUMENTE_NAS || 'eek@eek-nas.eek.ro';
+// Adresa NAS-ului stă doar în .env (DOCUMENTE_NAS, un nume din ~/.ssh/config), nu aici: codul e public.
+const nasHost = () => {
+  if (!ENV.DOCUMENTE_NAS) throw new Error('lipsește DOCUMENTE_NAS din .env (adresa NAS-ului)');
+  return ENV.DOCUMENTE_NAS;
+};
 const NAS_KEY = process.env.DOCUMENTE_NAS_KEY || path.join(os.homedir(), '.ssh', 'destraja_archive');
 const RSYNC = fs.existsSync('/opt/homebrew/bin/rsync') ? '/opt/homebrew/bin/rsync' : 'rsync';
 const UA = 'DeStraja/1.0 (+https://destraja.ro; contact@destraja.ro)';
@@ -251,7 +255,7 @@ async function uploadMissing(map) {
 const sshCmd = () => ['ssh', '-i', NAS_KEY, '-o', 'IdentitiesOnly=yes', '-o', 'IdentityAgent=none', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=30', '-o', 'ServerAliveInterval=30'];
 
 function rsync(from, to, extra = []) {
-  const argv = ['-rt', '--chmod=D755,F444', '-e', sshCmd().join(' '), ...extra, from, `${NAS_HOST}:${to}`];
+  const argv = ['-rt', '--chmod=D755,F444', '-e', sshCmd().join(' '), ...extra, from, `${nasHost()}:${to}`];
   const r = spawnSync(RSYNC, argv, { encoding: 'utf8', timeout: 3 * 3_600_000, maxBuffer: 64 * 1024 * 1024 });
   if (r.status !== 0) throw new Error(`rsync ${from} → ${to}: cod ${r.status ?? r.signal}: ${(r.stderr || '').trim().slice(-400)}`);
 }
@@ -278,7 +282,7 @@ function syncNas(map) {
 }
 
 function nasPut(command, file) {
-  const r = spawnSync(sshCmd()[0], [...sshCmd().slice(1), NAS_HOST, command], { input: fs.readFileSync(file), timeout: 300_000 });
+  const r = spawnSync(sshCmd()[0], [...sshCmd().slice(1), nasHost(), command], { input: fs.readFileSync(file), timeout: 300_000 });
   if (r.status !== 0) throw new Error(`${command}: cod ${r.status ?? r.signal}: ${String(r.stderr || '').trim().slice(-300)}`);
 }
 
@@ -298,7 +302,7 @@ function verifyNas(map, n) {
 /** Căile rândurilor al căror fișier de pe NAS lipsește sau are altă amprentă decât în manifest. */
 function nasDiffers(rows) {
   const input = rows.map((r) => `pdfs/${r.path}`).join('\0') + '\0';
-  const res = spawnSync(sshCmd()[0], [...sshCmd().slice(1), NAS_HOST, 'verify'], { input, encoding: 'utf8', timeout: 600_000 });
+  const res = spawnSync(sshCmd()[0], [...sshCmd().slice(1), nasHost(), 'verify'], { input, encoding: 'utf8', timeout: 600_000 });
   if (res.status !== 0) throw new Error(`verificarea pe NAS: cod ${res.status ?? res.signal}: ${(res.stderr || '').trim().slice(-300)}`);
   const got = new Map();
   for (const line of res.stdout.split('\n')) {

@@ -44,7 +44,7 @@ const LAST_RUN = path.join(ROOT, '.cache', 'news-last-run.json');
 // (scripts/lib/news-bills.mjs), și proiectele puse în consultare de ministere, de la un prag mai mic (DRAFT_MIN): acolo
 // indexul pornește de la proiect, nu de la articol. Căutarea pe web rămâne doar pentru proiectele în consultare la Senat.
 // .cache/news-index are gazda de salt spre VM (destraja-jump, cheia fără 1Password, odată ce NAS-ul o lasă și spre
-// 192.168.154.10; până atunci eek@eek-nas.eek.ro, care cere 1Password deblocat); fără el, --index nu face nimic.
+// 192.168.154.10; până atunci contul de pe NAS, care cere 1Password deblocat); fără el, --index nu face nimic.
 // .cache/news-index-seen.json ține starea fiecărei perechi articol–proiect: „done” când a fost citită până la capăt
 // (modelul a spus că nu e despre proiect, sau articolul a trecut ori a picat definitiv verificarea), altfel candidatul și
 // numărul de încercări. Un articol care nu s-a deschis, pentru care modelul n-a răspuns sau al cărui citat nu s-a găsit

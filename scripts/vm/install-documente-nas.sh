@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Arhiva documentelor pe NAS (scripts/straja-documente.mjs --arhiva), o singură dată, cu cheia din 1Password a lui eek:
-#   bash scripts/vm/install-documente-nas.sh
+#   NAS_ADMIN=cineva@gazda bash scripts/vm/install-documente-nas.sh
 # - datasetul ZFS storage/backups/destraja-documente (/storage/backups/destraja-documente), al lui eek
 # - instantanee zilnice ale lui (03:15, crontab-ul lui eek, cu `zfs allow … snapshot`), păstrate toate: sunt mici, fișierele
 #   nu se schimbă, iar un fișier suprascris din greșeală rămâne în instantaneul de ieri
@@ -12,12 +12,14 @@ set -euo pipefail
 # Fără opțiuni: orice altceva (și --help) arată doar comentariul de sus.
 [ $# -eq 0 ] || { grep '^#' "$0"; exit 2; }
 cd "$(dirname "$0")/../.."
+# Contul de administrare de pe NAS, ca argument de mediu: codul e public, deci adresa nu stă aici.
+NAS=${NAS_ADMIN:?dă contul de pe NAS: NAS_ADMIN=cineva@gazda bash scripts/vm/install-documente-nas.sh}
 KEY=~/.ssh/destraja_archive
 [ -f "$KEY" ] || ssh-keygen -q -t ed25519 -N '' -C destraja-archive -f "$KEY"
 PUB=$(cat "$KEY.pub")
 DAY=$(date +%F)
-scp -q scripts/vm/documente-nas-ssh.sh eek@eek-nas.eek.ro:/tmp/destraja-documente-ssh
-ssh eek@eek-nas.eek.ro "set -e
+scp -q scripts/vm/documente-nas-ssh.sh "$NAS":/tmp/destraja-documente-ssh
+ssh "$NAS" "set -e
   zfs list storage/backups/destraja-documente >/dev/null 2>&1 || sudo zfs create storage/backups/destraja-documente
   sudo chown eek:eek /storage/backups/destraja-documente
   sudo zfs allow eek snapshot storage/backups/destraja-documente

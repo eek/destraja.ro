@@ -133,9 +133,9 @@ test('senatStep: lista VM-ului de azi → datele de pe VM, Mac-ul nu citește Se
 });
 
 test('senatStep: VM-ul nu răspunde → citește Mac-ul, cu motivul', async () => {
-  const s = stepWith({ pullError: 'ssh: connect to host eek-nas.eek.ro: Operation timed out' });
+  const s = stepWith({ pullError: 'ssh: connect to host nas.exemplu.ro: Operation timed out' });
   const source = await s.run();
-  assert.deepEqual(s.calls, ['pull', 'mac:VM-ul n-a răspuns: ssh: connect to host eek-nas.eek.ro: Operation timed out']);
+  assert.deepEqual(s.calls, ['pull', 'mac:VM-ul n-a răspuns: ssh: connect to host nas.exemplu.ro: Operation timed out']);
   assert.equal(source.from, 'mac');
   assert.equal(source.vmConfigured, true);
   assert.match(sourceLine(source), /^Senat: citit de Mac \(VM-ul n-a răspuns/);

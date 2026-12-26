@@ -1,5 +1,5 @@
 #!/bin/bash
-# Comanda forțată a cheii destraja_archive pe NAS (eek@eek-nas.eek.ro, ~/.ssh/authorized_keys): arhiva documentelor din
+# Comanda forțată a cheii destraja_archive pe NAS (~/.ssh/authorized_keys): arhiva documentelor din
 # /storage/backups/destraja-documente (scripts/straja-documente.mjs --arhiva). Cheia poate doar atât:
 #   verify        sha256 pentru căile primite pe stdin (separate prin NUL), relative la arhivă; fără „..” și fără căi absolute
 #   put-manifest  stdin devine manifest.jsonl (singurul fișier care se rescrie, prin redenumire)

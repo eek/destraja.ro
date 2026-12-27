@@ -75,7 +75,7 @@ Comenzi individuale și flag-uri utile:
 - `data/ces/`, `data/avize/`, `data/news/`, `data/mp-contacts.json`: avizele CES, avizele instituțiilor și ale comisiilor Camerei, presa verificată și datele de contact ale parlamentarilor.
 - `data/votes/<slug>.json`: voturile nominale din plen (Cameră și Senat), cu totaluri, grupuri, votul fiecărui parlamentar și pagina oficială, plus formula majorității din raportul comisiei. `node scripts/straja-votes.mjs --offline` le reface din cache fără cereri.
 - `data/positions/<slug>.json`: pozițiile organizațiilor. `positions` sunt cele verificate (publicate pe site); `pending` sunt cele care au picat o verificare, cu motivul. O poziție manuală se adaugă cu `npm run straja:positions -- <slug> --add --issuer=… --stance=… --quote=… --page=… --doc=…`; `--recheck` le reverifică fără modele.
-- `data/pairwise.json` și `data/pairwise/`: comparațiile pe perechi făcute cu `d3-ultra`.
+- `data/pairwise.json` și `data/pairwise/`: comparațiile pe perechi, făcute cu `d3-ultra` până pe 23 decembrie 2026, de atunci cu `mobius-1` (câmpul `model` al fiecărui proiect).
 - `data/mo/`: cifrele și legile din Monitorul Oficial (1990–2026 și înainte de 1990), făcute zilnic de `straja-mo.mjs` din exportul bibliotecii de acte.
 - `data/documente/`: manifestul copiilor oficiale arhivate în R2 și pe NAS.
 - `src/lib/site.ts`: proiectul pus în față, împărțirea putere/opoziție (de actualizat când se schimbă guvernul), datele operatorului și cheile publice.

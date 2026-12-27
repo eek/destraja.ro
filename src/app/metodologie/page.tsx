@@ -454,7 +454,7 @@ export default async function MethodPage() {
       <section id="comparatii" aria-labelledby="comparatii-title" className="deferred scroll-mt-20 border-t border-line py-16 sm:py-24">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
           <div>
-            <QHead id="comparatii-title" q="Ce e comparația pe perechi?" a="Un loc printre celelalte proiecte, făcut cu d3-ultra, nu un al patrulea scor." />
+            <QHead id="comparatii-title" q="Ce e comparația pe perechi?" a="Un loc printre celelalte proiecte, făcut cu un model deschis, nu un al patrulea scor." />
             <p className="mt-5 max-w-[60ch] text-lg leading-8 text-body">
               Sub verdictele celor trei modele arătăm unde se așază proiectul printre toate cele analizate. Nu-l notăm de la 1 la 10: îl punem față în față
               cu 12 proiecte de referință și întrebăm, de fiecare dată, care dintre cele două e mai riscant așa cum e scris.
@@ -469,8 +469,9 @@ export default async function MethodPage() {
             <div className="py-4">
               <dt className="font-semibold text-ink">Cine compară</dt>
               <dd className="mt-1 text-body">
-                d3-ultra, un model deschis de 27 de miliarde de parametri (licență Apache-2.0), prin serviciul gratuit System One al vLLM. Nu e unul
-                dintre cele trei modele care dau scorul. vLLM păstrează cererile; trimitem doar date publice despre proiecte.
+                mobius-1, un model deschis de 28 de miliarde de parametri (licență Apache-2.0), prin serviciul gratuit System One al vLLM. Până pe 23
+                decembrie 2026 compara d3-ultra, modelul dinaintea lui de la același producător; pagina fiecărui proiect spune care a făcut comparația.
+                Nu e unul dintre cele trei modele care dau scorul. vLLM păstrează cererile; trimitem doar date publice despre proiecte.
               </dd>
             </div>
             <div className="py-4">
@@ -498,9 +499,9 @@ export default async function MethodPage() {
             <div className="py-4">
               <dt className="font-semibold text-ink">Cât de bine merge</dt>
               <dd className="mt-1 text-body">
-                Pe un test cu 157 de perechi la care două modele mari, Gemini și GPT, au fost de acord, d3-ultra a dat același răspuns în 86% din cazuri; cu
-                ordinea inversată, aceeași decizie în 82%. E un model mic: poate greși la un proiect anume, de aceea scorul celor trei modele rămâne cel de
-                referință.
+                Pe un test cu 157 de perechi la care două modele mari, Gemini și GPT, au fost de acord, mobius-1 a dat același răspuns în 90% din cazuri,
+                iar d3-ultra în 86%. Cu ordinea inversată, mobius-1 a luat aceeași decizie în 94% din cazuri, d3-ultra în 82%. Sunt modele mici și pot
+                greși la un proiect anume, de aceea scorul celor trei modele rămâne cel de referință.
                 {pw && (
                   <>
                     {' '}

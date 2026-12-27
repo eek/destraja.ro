@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { RiskLevel } from './types';
 
-// Comparația pe perechi de pe paginile proiectelor (făcută cu d3-ultra): locul proiectului printre toate cele analizate, din comparații pe perechi cu
+// Comparația pe perechi de pe paginile proiectelor, făcută cu un model deschis: locul proiectului printre toate cele analizate, din comparații cu
 // 12 proiecte de referință (scripts/straja-pairwise.mjs → data/pairwise.json). Nu schimbă scorul și nici culoarea.
 
 type Raw = {
@@ -10,16 +10,16 @@ type Raw = {
   run: string;
   updatedAt: string;
   anchors: { slug: string; id: string; title: string; theta: number; pct: number | null }[];
-  bills: Record<string, { theta: number; se: number; pct: number; lo: number; hi: number; below: string | null; above: string | null; anchor?: boolean }>;
+  bills: Record<string, { theta: number; se: number; pct: number; lo: number; hi: number; below: string | null; above: string | null; anchor?: boolean; model?: string }>;
   /** unde stau 90% dintre proiectele fiecărei culori (percentilele 5 și 95 ale procentelor lor) */
   bands?: Partial<Record<RiskLevel, [number, number]>>;
 };
 
-/** Modelul comparațiilor; același ca în scripts/lib/pairwise.mjs. */
-export const PAIRWISE_MODEL = 'vllm-sr/d3-ultra';
 
 export type PairwiseAnchor = { slug: string; id: string; title: string; href: string | null };
 export type PairwiseView = {
+  /** cine a făcut comparația: d3-ultra până pe 23 decembrie 2026, de atunci mobius-1 */
+  model: string;
   /** procentul proiectelor analizate cu poziție mai mică (mai puțin riscante) */
   pct: number;
   /** același procent la o eroare standard sub și peste poziție */
@@ -75,6 +75,7 @@ export function getPairwise(slug: string, level: RiskLevel): PairwiseView | null
     return a ? { slug: a.slug, id: a.id, title: a.title, href: billHref(a.slug) } : null;
   };
   return {
+    model: b.model ?? data.model,
     pct: b.pct,
     lo: b.lo,
     hi: b.hi,

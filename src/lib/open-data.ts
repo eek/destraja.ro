@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { BillAnalysis, EnrichedBill, RiskLevel } from './types';
-import { getPairwise, PAIRWISE_MODEL } from './pairwise';
+import { getPairwise } from './pairwise';
 import { getAllBills, getBillBySlug, getDataSyncedAt } from './bills';
 import { getCdepAnalysis, getCdepBill, getCdepIndex, getCommittees, senateNumber, type CdepBill, type CdepRow } from './cdep';
 import { resolveStatus, type BillStatus } from './bill-status';
@@ -100,7 +100,7 @@ export interface BillDossier extends BillSummary {
       eu_law: string | null;
     }[];
     corrections: number;
-    /** Comparația pe perechi, făcută cu d3-ultra: locul proiectului printre cele analizate (src/lib/pairwise.ts). Nu schimbă scorul. */
+    /** Comparația pe perechi, făcută cu modelul deschis din `model`: locul proiectului printre cele analizate (src/lib/pairwise.ts). Nu schimbă scorul. */
     pairwise_comparison: {
       method: 'pairwise';
       model: string;
@@ -205,7 +205,7 @@ function pairwiseComparison(slug: string | undefined, level: RiskLevel): NonNull
   if (!p) return null;
   return {
     method: 'pairwise',
-    model: PAIRWISE_MODEL,
+    model: p.model,
     riskier_than_pct: p.pct,
     range_pct: [p.lo, p.hi],
     bills_compared: p.total,

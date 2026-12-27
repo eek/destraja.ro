@@ -1,5 +1,5 @@
 // Comparația pe perechi de pe paginile proiectelor: fiecare proiect pus față în față cu 12 proiecte de
-// referință (reperele), de un model de decizie deschis (vllm-sr/d3-ultra, 27B, Apache-2.0), în ambele ordini. Din
+// referință (reperele), de un model de decizie deschis (vllm-sr/mobius-1, 28B, Apache-2.0), în ambele ordini. Din
 // răspunsuri iese o poziție pe o scară comună (θ, modelul Bradley–Terry), iar din ea locul proiectului printre toate
 // cele analizate. Rularea mare și reperele: ~/work/destraja-eval/pairwise (scale.mjs, scale-fit.mjs, reanchor.mjs).
 //
@@ -14,11 +14,12 @@ import { client as systemOne, EndpointDown } from './systemone.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 /**
- * Modelul cu care s-au fixat reperele și pozițiile. Din 24 decembrie 2026 serviciul răspunde cu mobius-1, care pune aceleași
- * proiecte cu vreo 6 puncte procentuale mai jos: clientul refuză răspunsurile lui, ca să nu amestecăm două scări, până
- * când rularea mare din 26 decembrie așază toate proiectele cu mobius-1 (~/work/destraja-eval/pairwise/scale/2026-12-26).
+ * Modelul cu care s-au fixat reperele și pozițiile, în rularea mare din 26–27 decembrie 2026. Până pe 23 decembrie a fost d3-ultra
+ * (27B); pe 24 decembrie serviciul l-a înlocuit cu mobius-1. Pe perechile din pilot, mobius-1 dă același răspuns ca Gemini și GPT
+ * la 90% (d3-ultra: 86%) și aceeași decizie cu ordinea inversată la 94% (~/work/destraja-eval/pairwise/pilot/mobius-1.json).
+ * Clientul refuză răspunsurile altui model, ca să nu amestecăm două scări.
  */
-export const MODEL = 'vllm-sr/d3-ultra';
+export const MODEL = 'vllm-sr/mobius-1';
 export const COUNCIL = ['agy', 'claude', 'codex'];
 
 /** Întrebarea, identică cu cea din rularea mare (destraja-eval/pairwise/pilot/glide.json). */

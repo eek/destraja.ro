@@ -28,6 +28,18 @@ export interface ChangeDay {
 
 export const CHANGELOG: ChangeDay[] = [
   {
+    date: '2026-12-27',
+    items: [
+      {
+        kind: 'schimbat',
+        title: 'Comparația pe perechi, refăcută cu alt model',
+        text: 'Pe pagina fiecărui proiect analizat scrie cât de riscant e față de celelalte. Comparația o făcea d3-ultra, pe care nu-l mai avem din 24 decembrie, așa că am luat-o de la capăt cu mobius-1, la toate cele 1.321 de proiecte. Mai mult de jumătate s-au mutat cu cel mult 4 puncte, dar 82 cu peste 15. B756/2026, de exemplu, a urcat de la 48% la 87%, și pentru că analiza lui fusese refăcută între timp. Scorurile și culorile date de cele trei modele nu s-au schimbat; unde comparația nu se potrivește cu ele, la 23 de proiecte (înainte 15), scrie pe pagină.',
+        link: { href: '/legi/b756-2026', label: 'Comparația la B756/2026' },
+        shot: { id: '2026-12-27-comparatie-mobius', alt: 'Blocul „Comparație pe perechi, făcută cu mobius-1” de pe pagina B756/2026: mai riscant decât 87% dintre cele 1.321 de proiecte analizate' },
+      },
+    ],
+  },
+  {
     date: '2026-12-26',
     items: [
       {

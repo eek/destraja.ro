@@ -1,13 +1,12 @@
 {
   "slug": "b723-2026",
   "billId": "B723/2026",
-  "checkedAt": "2026-12-21T15:31:16.179Z",
+  "checkedAt": "2026-12-28T10:20:45.585Z",
   "indexCheckedAt": "2026-12-24T10:59:35.270Z",
   "models": {
     "agy": "ok",
     "claude": "ok",
-    "codex": "ok",
-    "index": "ok"
+    "codex": "ok"
   },
   "articles": [
     {
@@ -17,7 +16,9 @@
       "domain": "romaniatv.net",
       "publishedAt": "2026-12-22",
       "foundBy": [
-        "index"
+        "index",
+        "agy",
+        "claude"
       ],
       "quote": "Deputatul Robert Alecu a înaintat Senatului propunerea legislativă pentru instituirea zilei de 8 decembrie ca Ziua națională de combatere a terorismului.",
       "match": "quote",
@@ -107,9 +108,10 @@
       "foundBy": [
         "agy",
         "claude",
-        "index"
+        "index",
+        "codex"
       ],
-      "quote": "Ziua de 8 decembrie ar putea deveni Ziua națională de combatere a terorismului în România, potrivit unei propuneri legislative înaintate Senatului de deputatul Robert Alecu, reprezentant al Acțiunii Conservatoare.",
+      "quote": "Propunerea legislativă a fost înaintată Senatului și urmează să parcurgă procedura parlamentară.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -139,6 +141,240 @@
   ],
   "pending": [
     {
+      "url": "https://anchetaonline.ro/o-noua-zi-nationala-romania-364718",
+      "title": "O nouă zi națională ar putea fi introdusă în România. Ce dată au ales inițiatorii - Ziarul Ancheta Online",
+      "outlet": "Ziarul Ancheta Online",
+      "domain": "anchetaonline.ro",
+      "publishedAt": "2026-12-24",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "Proiectul legislativ stabilește că ziua de 8 decembrie ar urma să fie dedicată atât victimelor atentatului din 1920",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.921,
+            "source": "aggregator",
+            "sourceP": 0.745,
+            "about": 0.997,
+            "release": 0.107
+          },
+          "mobius": {
+            "stance": "neutral",
+            "stanceP": 0.749,
+            "source": "national_news",
+            "sourceP": 0.396,
+            "about": 1,
+            "release": 0.1
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.97,
+            "source": "local_news",
+            "sourceP": 0.88,
+            "about": 0.99,
+            "release": 0.04
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.notabn.ro/ziua-de-8-decembrie-a-fost-propusa-drept-ziua-nationala-de-combatere-a-terorismului",
+      "title": "Ziua de 8 decembrie a fost propusă drept Ziua națională de combatere a terorismului - NotaBN",
+      "outlet": "NotaBN",
+      "domain": "notabn.ro",
+      "publishedAt": "2026-12-24",
+      "foundBy": [
+        "agy",
+        "claude"
+      ],
+      "quote": "Propunerea legislativă a fost înaintată Senatului de Robert Alecu și urmează să parcurgă procedura parlamentară.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.919,
+            "source": "national_news",
+            "sourceP": 0.628,
+            "about": 0.993,
+            "release": 0.085
+          },
+          "mobius": {
+            "stance": "neutral",
+            "stanceP": 0.592,
+            "source": "national_news",
+            "sourceP": 0.284,
+            "about": 0.982,
+            "release": 0.29
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.86,
+            "source": "local_news",
+            "sourceP": 0.79,
+            "about": 0.99,
+            "release": 0.08
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.amosnews.ro/actiunea-conservatoare-propune-ca-8-decembrie-sa-devina-ziua-nationala-de-combatere-a-terorismului",
+      "title": "Acțiunea Conservatoare propune ca 8 decembrie să devină Ziua națională de combatere a terorismului -",
+      "outlet": "amosnews.ro",
+      "domain": "amosnews.ro",
+      "publishedAt": "2026-12-22",
+      "foundBy": [
+        "codex"
+      ],
+      "quote": "Colegul meu, deputatul Robert Alecu, a depus deja inițiativa legislativă în Parlament.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "supportive",
+            "stanceP": 0.769,
+            "source": "party_or_politician",
+            "sourceP": 0.45,
+            "about": 0.994,
+            "release": 0.965
+          },
+          "mobius": {
+            "stance": "supportive",
+            "stanceP": 0.868,
+            "source": "national_news",
+            "sourceP": 0.163,
+            "about": 0.999,
+            "release": 0.993
+          },
+          "luna": {
+            "stance": "supportive",
+            "stanceP": 0.99,
+            "source": "party_or_politician",
+            "sourceP": 0.91,
+            "about": 0.99,
+            "release": 0.99
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.gorjeanul.ro/ultima-ora/o-noua-zi-nationala-ar-putea-fi-introdusa-in-calendarul-romaniei-ce-semnificatie-are-data-de-8-decembrie-si-ce-eveniment-istoric-vor-parlamentarii-sa-readuca-in-memoria-romanilor",
+      "title": "O nouă zi națională ar putea fi introdusă în calendarul României! Ce semnificație are data de 8 decembrie și ce eveniment istoric vor parlamentarii să readucă în memoria românilor - Ştiri locale de ultima ora, stiri vide",
+      "outlet": "Ştiri locale de ultima ora, stiri video - Ştiri Gorjeanul.ro",
+      "domain": "gorjeanul.ro",
+      "publishedAt": "2026-12-22",
+      "foundBy": [
+        "codex"
+      ],
+      "quote": "Proiectul prevede ca această zi să fie dedicată combaterii terorismului și comemorării victimelor unor asemenea acte de violență.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.865,
+            "source": "local_news",
+            "sourceP": 0.789,
+            "about": 0.998,
+            "release": 0.281
+          },
+          "mobius": {
+            "stance": "neutral",
+            "stanceP": 0.527,
+            "source": "local_news",
+            "sourceP": 0.769,
+            "about": 1,
+            "release": 0.284
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.84,
+            "source": "local_news",
+            "sourceP": 0.98,
+            "about": 0.99,
+            "release": 0.08
+          }
+        }
+      }
+    },
+    {
+      "url": "https://rostonline.ro/2026/12/8-decembrie-ar-putea-deveni-ziua-nationala-de-combatere-a-terorismului-initiativa-legislativa-depusa-de-actiunea-conservatoare",
+      "title": "8 Decembrie ar putea deveni Ziua Națională de Combatere a Terorismului. Inițiativă legislativă depusă de Acțiunea Conservatoare",
+      "outlet": "Rost Online",
+      "domain": "rostonline.ro",
+      "publishedAt": "2026-12-22",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "Inițiativa legislativă a fost depusă în Parlament de deputatul Robert Alecu, iar anunțul a fost făcut de Claudiu Târziu.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.712,
+            "source": "national_news",
+            "sourceP": 0.418,
+            "about": 0.998,
+            "release": 0.693
+          },
+          "mobius": {
+            "stance": "supportive",
+            "stanceP": 0.473,
+            "source": "national_news",
+            "sourceP": 0.523,
+            "about": 1,
+            "release": 0.72
+          },
+          "luna": {
+            "stance": "supportive",
+            "stanceP": 0.76,
+            "source": "national_news",
+            "sourceP": 0.66,
+            "about": 0.99,
+            "release": 0.18
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.wowbiz.ro/romania-ar-putea-marca-o-noua-zi-nationala-ce-s-a-intamplat-pe-8-decembrie-1920-20622095",
+      "title": "România ar putea marca o nouă zi națională! Ce s-a întâmplat pe 8 decembrie 1920 - WOWbiz.ro",
+      "outlet": "WOWbiz.ro",
+      "domain": "wowbiz.ro",
+      "publishedAt": "2026-12-22",
+      "foundBy": [
+        "codex"
+      ],
+      "quote": "Dacă inițiativa va fi adoptată, ziua de 8 decembrie va deveni Ziua națională de combatere a terorismului.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28"
+    },
+    {
       "url": "https://www.desteptarea.ro/deputatul-bacauan-robert-alecu-propune-instituirea-zilei-nationale-de-combatere-a-terorismului",
       "title": "Deputatul băcăuan Robert Alecu propune instituirea Zilei naționale de combatere a terorismului",
       "outlet": "Desteptarea.ro",
@@ -146,9 +382,10 @@
       "publishedAt": "2026-12-21",
       "foundBy": [
         "agy",
-        "claude"
+        "claude",
+        "codex"
       ],
-      "quote": "Deputatul de Bacău Robert Alecu, reprezentant al Acțiunii Conservatoare (ACT), a înaintat Senatului o propunere legislativă privind instituirea zilei de 8 decembrie ca Ziua națională de combatere a terorismului.",
+      "quote": "Inițiativa nu prevede instituirea unei noi zile libere legale și nici cheltuieli bugetare suplimentare obligatorii.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -174,6 +411,19 @@
           }
         }
       }
+    },
+    {
+      "url": "https://ro24tv.ro/ziua-nationala-de-combatere-a-terorismului-propusa-in-parlament-la",
+      "title": "Ziua națională de combatere a terorismului, propusă în Parlament la 106 ani de la atentatul din Senat",
+      "outlet": "RO24TV",
+      "domain": "ro24tv.ro",
+      "publishedAt": "2026-12-21",
+      "foundBy": [
+        "agy"
+      ],
+      "quote": "Ziua de 8 decembrie ar putea deveni Ziua națională de combatere a terorismului în România, potrivit unei propuneri legislative înaintate Senatului de deputatul Robert Alecu, reprezentant al Acțiunii Conservatoare.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28"
     }
   ]
 }

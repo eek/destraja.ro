@@ -1,13 +1,12 @@
 {
   "slug": "b713-2026",
   "billId": "B713/2026",
-  "checkedAt": "2026-12-21T15:25:40.893Z",
+  "checkedAt": "2026-12-28T10:17:17.757Z",
   "indexCheckedAt": "2026-12-24T10:59:35.150Z",
   "models": {
     "agy": "ok",
     "claude": "ok",
-    "codex": "ok",
-    "index": "ok"
+    "codex": "ok"
   },
   "articles": [
     {
@@ -61,9 +60,12 @@
       "domain": "edupedu.ro",
       "publishedAt": "2026-12-20",
       "foundBy": [
-        "index"
+        "index",
+        "agy",
+        "claude",
+        "codex"
       ],
-      "quote": "Potrivit proiectului B713/2026 , depus la Semnat pe 16 decembrie, reducerea unei cărți la prețul final ar fi de aproape 10% iar impactul la bugetul țării de 0,003% PIB.",
+      "quote": "Proiectul inițiat de parlamentari USR propune reducerea la zero a TVA-lui la cărți printr-o modificare a Codului Fiscal.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -151,9 +153,10 @@
       "domain": "alba24.ro",
       "publishedAt": "2026-12-18",
       "foundBy": [
-        "claude"
+        "claude",
+        "agy"
       ],
-      "quote": "Inițiativa legislativă, semnată de parlamentari ai USR și UDMR, urmărește reducerea costurilor de achiziție a cărților",
+      "quote": "O propunere legislativă pentru modificarea și completarea Legii nr. 227/2015 privind Codul fiscal a fost înregistrată miercuri, 16 decembrie, la Senat.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -187,9 +190,10 @@
       "domain": "stirileprotv.ro",
       "publishedAt": "2026-12-18",
       "foundBy": [
-        "index"
+        "index",
+        "claude"
       ],
-      "quote": "TVA zero la cărți și manuale școlare, propun câțiva parlamentari USR într-un proiect de lege pe care l-au depus în această săptămână.",
+      "quote": "Pentru ca proiectul de lege să fie adoptat, este nevoie de votul majorității parlamentarilor prezenți la ședințe.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -220,6 +224,42 @@
             "sourceP": 0.99,
             "about": 0.99,
             "release": 0.01
+          }
+        }
+      }
+    },
+    {
+      "url": "https://agerpres.ro/politic/2026/12/17/usr-propune-eliminarea-tva-la-carti-manuale-si-auxiliare-scolare--1623462",
+      "title": "USR propune eliminarea TVA la cărți, manuale și auxiliare școlare",
+      "outlet": "Agerpres",
+      "domain": "agerpres.ro",
+      "publishedAt": "2026-12-17",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "Propunem TVA 0% pentru cărți și manuale, tipărite sau digitale.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-21",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-26",
+        "text": "trafilatura",
+        "models": {
+          "mobius": {
+            "stance": "supportive",
+            "stanceP": 0.517,
+            "source": "national_news",
+            "sourceP": 0.966,
+            "about": 0.999,
+            "release": 0.899
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.84,
+            "source": "national_news",
+            "sourceP": 0.99,
+            "about": 0.99,
+            "release": 0.08
           }
         }
       }
@@ -312,9 +352,10 @@
       "domain": "observatornews.ro",
       "publishedAt": "2026-12-17",
       "foundBy": [
-        "claude"
+        "claude",
+        "agy"
       ],
-      "quote": "Propunem TVA 0% pentru cărţi şi manuale, tipărite sau digitale.",
+      "quote": "Parlamentarii USR Adelina Dobra şi Adrian Echert au depus o propunere legislativă pentru eliminarea TVA la cărţi şi auxiliare şcolare.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -384,42 +425,6 @@
           }
         }
       }
-    },
-    {
-      "url": "https://agerpres.ro/politic/2026/12/17/usr-propune-eliminarea-tva-la-carti-manuale-si-auxiliare-scolare--1623462",
-      "title": "USR propune eliminarea TVA la cărți, manuale și auxiliare școlare",
-      "outlet": "Agerpres",
-      "domain": "agerpres.ro",
-      "publishedAt": null,
-      "foundBy": [
-        "claude"
-      ],
-      "quote": "Propunem TVA 0% pentru cărți și manuale, tipărite sau digitale.",
-      "match": "quote",
-      "firstSeenAt": "2026-12-21",
-      "decision": {
-        "v": 2,
-        "checkedAt": "2026-12-26",
-        "text": "trafilatura",
-        "models": {
-          "mobius": {
-            "stance": "supportive",
-            "stanceP": 0.517,
-            "source": "national_news",
-            "sourceP": 0.966,
-            "about": 0.999,
-            "release": 0.899
-          },
-          "luna": {
-            "stance": "neutral",
-            "stanceP": 0.84,
-            "source": "national_news",
-            "sourceP": 0.99,
-            "about": 0.99,
-            "release": 0.08
-          }
-        }
-      }
     }
   ],
   "pending": [
@@ -460,13 +465,58 @@
       }
     },
     {
+      "url": "https://www.radiooltenia.ro/eliminarea-tva-pentru-carti-si-manuale-propusa-in-parlament",
+      "title": "Eliminarea TVA pentru cărți și manuale, propusă în Parlament - Radio România Oltenia-Craiova",
+      "outlet": "Radio România Oltenia-Craiova",
+      "domain": "radiooltenia.ro",
+      "publishedAt": "2026-12-18",
+      "foundBy": [
+        "codex"
+      ],
+      "quote": "Doi parlamentari USR au depus un proiect de modificare a Codului fiscal care acoperă publicațiile tipărite și electronice.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.968,
+            "source": "local_news",
+            "sourceP": 0.902,
+            "about": 0.994,
+            "release": 0.06
+          },
+          "mobius": {
+            "stance": "neutral",
+            "stanceP": 0.95,
+            "source": "local_news",
+            "sourceP": 0.823,
+            "about": 1,
+            "release": 0.055
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.97,
+            "source": "local_news",
+            "sourceP": 0.98,
+            "about": 0.99,
+            "release": 0.02
+          }
+        }
+      }
+    },
+    {
       "url": "https://financialintelligence.ro/usr-propune-eliminarea-tva-la-carti-si-auxiliare-scolare",
       "title": "USR propune eliminarea TVA la cărți și auxiliare școlare - Financial Intelligence",
       "outlet": "Financial Intelligence",
       "domain": "financialintelligence.ro",
       "publishedAt": "2026-12-17",
       "foundBy": [
-        "agy"
+        "agy",
+        "codex"
       ],
       "quote": "Parlamentarii USR Adelina Dobra și Adrian Echert au inițiat o propunere legislativă care prevede eliminarea TVA pentru cărți și auxiliare școlare, potrivit Agerpres.",
       "match": "quote",
@@ -527,6 +577,94 @@
             "sourceP": 0.98,
             "about": 0.99,
             "release": 0.84
+          }
+        }
+      }
+    },
+    {
+      "url": "https://sibiunews.net/adrian-echert-sibiu-tva-zero-carti-manuale",
+      "title": "Cât ar economisi părinții dacă dispare TVA la cărți și manuale? Ce propune deputatul sibian Adrian Echert",
+      "outlet": "SibiuNews",
+      "domain": "sibiunews.net",
+      "publishedAt": "2026-12-17",
+      "foundBy": [
+        "codex"
+      ],
+      "quote": "Senatul a înregistrat propunerea legislativă B713/2026 pe 16 decembrie.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.943,
+            "source": "local_news",
+            "sourceP": 0.95,
+            "about": 0.998,
+            "release": 0.031
+          },
+          "mobius": {
+            "stance": "neutral",
+            "stanceP": 0.821,
+            "source": "local_news",
+            "sourceP": 0.944,
+            "about": 1,
+            "release": 0.016
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.95,
+            "source": "local_news",
+            "sourceP": 0.98,
+            "about": 0.99,
+            "release": 0.02
+          }
+        }
+      }
+    },
+    {
+      "url": "https://tribunainvatamantului.ro/tva-0-la-carti-manuale-si-auxiliare-scolare-proiect-usr-depus-in-parlament",
+      "title": "TVA 0% la cărți, manuale și auxiliare școlare: proiect USR depus în Parlament",
+      "outlet": "Tribuna Învățământului",
+      "domain": "tribunainvatamantului.ro",
+      "publishedAt": "2026-12-17",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "Inițiatorii spun că măsura ar îmbunătăți accesul la educație și cultură și ar reduce cheltuielile suportate de familii.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "supportive",
+            "stanceP": 0.541,
+            "source": "party_or_politician",
+            "sourceP": 0.413,
+            "about": 0.998,
+            "release": 0.798
+          },
+          "mobius": {
+            "stance": "supportive",
+            "stanceP": 0.52,
+            "source": "trade_press",
+            "sourceP": 0.595,
+            "about": 1,
+            "release": 0.844
+          },
+          "luna": {
+            "stance": "supportive",
+            "stanceP": 0.92,
+            "source": "trade_press",
+            "sourceP": 0.82,
+            "about": 0.99,
+            "release": 0.78
           }
         }
       }

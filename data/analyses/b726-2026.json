@@ -35,7 +35,7 @@
     "plainTitle": "Un raport al statului despre ce fac casele de marcat cu autoservire cu locurile de muncă și cu contribuțiile la pensii",
     "summaryTlDr": "Este o lege de documentare: nimeni nu pierde un loc de muncă, bani sau vreun drept, iar comercianții nu primesc obligații, taxe sau amenzi. Riscurile reale sunt mici și țin de redactare: termenul de transmitere a raportului e legat de o «finalizare» nedefinită, iar consultarea partenerilor sociali apare doar în expunerea de motive.",
     "initiatorClaim": "Inițiatorul vrea să afle, pe bază de date verificabile, dacă introducerea caselor cu autoservire în comerț a redus locurile de muncă, orele lucrate și contribuțiile sociale. Vrea totodată să evite concluziile pripite trase din mediile naționale, de pe care s-ar putea justifica, de exemplu, o taxă pe terminale.",
-    "realityCheck": "Legea obligă doar Ministerul Finanțelor și ministerul muncii să publice o metodologie în 90 de zile și un raport în 12 luni. Raportul se face din date agregate existente și din contribuții voluntare, fără obligații de raportare pentru comercianți și fără schimbări fiscale. Efectul secundar principal este că Art. 5 limitează activitatea la bugetul și posturile existente, iar Art. 3 cere indicatorii doar «în măsura în care există serii comparabile». Raportul poate ieși, legal, aproape gol, cu concluzia că datele lipsesc. Lipsesc și sancțiunile sau consecințele pentru depășirea termenelor.",
+    "realityCheck": "Legea obligă doar Ministerul Finanțelor și ministerul muncii să întocmească un raport în 12 luni, pe care Ministerul Finanțelor îl publică, după o metodologie publicată în 90 de zile. Raportul se face din date agregate existente și din contribuții voluntare, fără obligații de raportare pentru comercianți și fără schimbări fiscale. Efectul secundar principal este că Art. 5 limitează activitatea la bugetul și posturile existente, iar Art. 3 cere indicatorii doar «în măsura în care există serii comparabile». Raportul poate ieși, legal, aproape gol, cu concluzia că datele lipsesc. Lipsesc și sancțiunile sau consecințele pentru depășirea termenelor.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Angajați & HR",
@@ -148,5 +148,32 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:35:19.698Z",
+    "checkedAt": "2026-12-28T12:20:32.606Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea obligă doar Ministerul Finanțelor și ministerul muncii să publice o metodologie în 90 de zile și un raport în 12 luni. Raportul se face din date agregate existente și din contribuții voluntare, fără obligații de raportare pentru comercianți și fără schimbări fiscale. Efectul secundar principal este că Art. 5 limitează activitatea la bugetul și posturile existente, iar Art. 3 cere indicatorii doar «în măsura în care există serii comparabile». Raportul poate ieși, legal, aproape gol, cu concluzia că datele lipsesc. Lipsesc și sancțiunile sau consecințele pentru depășirea termenelor.",
+        "proofs": [
+          {
+            "wrong": "să publice o metodologie în 90 de zile și un raport în 12 luni",
+            "why": "Metodologia o publică numai Ministerul Finanțelor. Ministerul muncii nu are obligația de a publica nimic.",
+            "quote": "În termen de 90 de zile de la intrarea în vigoare a prezentei legi, Ministerul Finanțelor publică metodologia",
+            "article": "art. 2 alin. (1)"
+          },
+          {
+            "wrong": "un raport în 12 luni",
+            "why": "Termenul de 12 luni privește întocmirea raportului de către cele două ministere. Publicarea lui revine Ministerului Finanțelor.",
+            "quote": "Ministerul Finanțelor, împreună cu ministerul de resort în domeniul muncii, întocmește, în termen de 12 luni de la intrarea în vigoare a prezentei legi, un raport",
+            "article": "art. 1 alin. (1)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

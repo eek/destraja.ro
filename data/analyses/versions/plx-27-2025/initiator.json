@@ -2,7 +2,7 @@
   "billId": "PL-x 27/2025",
   "slug": "plx-27-2025",
   "version": "initiator",
-  "updatedAt": "2026-12-18T08:30:46.081Z",
+  "updatedAt": "2026-12-28T09:00:49.034Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "initiator",
@@ -12,44 +12,60 @@
     "memoSupplied": 5635,
     "marker": "SF-485DD46B"
   },
+  "promptVersion": "22e2cc3b",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/versions/plx-27-2025/initiator.json",
     "form": "initiator",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 500 pentru https://legislatie.just.ro/Public/DetaliiDocument/304485 (titlu: „Error”, 19093 caractere, început: „Error Portal Legislativ Meniu Meniu Acasa Despre Proiect Facilități Oferite Legături Utile Meniu Acasa Despre Proiect Facilități Oferite Legături Utile Prin por”)"
+    "textHash": "485dd46b9a1a5193",
+    "fetchedAt": "2026-12-23T18:59:22.471Z",
+    "acts": 2,
+    "actsFound": 2,
+    "actsRepealed": 0,
+    "articlesFound": 2,
+    "articlesShown": 2,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 3088,
+    "truncated": false,
+    "included": true,
+    "key": "a1cafc341db0afff"
   },
   "consensus": {
-    "riskScore": 6,
+    "riskScore": 5.7,
     "riskLevel": "yellow",
-    "plainTitle": "Cine pierde un proces cu o firmă sau cu statul va plăti și munca juriștilor angajați ai acestora",
-    "summaryTlDr": "Cine pierde un proces cu o instituție publică (ANAF, primărie, casă de sănătate) sau cu o firmă reprezentată de consilier juridic va putea fi obligat să plătească și costul acestui reprezentant. Ideea are o logică de echitate, dar textul e redactat larg și vag: include „reprezentanții legali” și „mandatarii”, nu dă nicio metodă de calcul și nu extinde explicit puterea judecătorului de a reduce sumele.",
-    "initiatorClaim": "Inițiatorii spun că persoanele juridice, inclusiv instituțiile publice, reprezentate de consilieri juridici nu își pot recupera costul reprezentării când câștigă procesul, spre deosebire de cele reprezentate de avocați. Mai susțin că astfel s-ar descuraja procesele „precare” împotriva statului și s-ar aduce venituri la buget.",
-    "realityCheck": "Art. 1 rescrie art. 451 alin. (1) CPC. Lista cheltuielilor de judecată cuprinde acum „onorariile și cheltuielile avansate cu reprezentanții convenționali și legali, mandatarii”. Textul nu îi numește pe consilierii juridici, dar nici pe avocați, care erau menționați expres. Formula prinde și administratorii de societăți, primarii care reprezintă UAT-ul, părinții sau tutorii, ba chiar rude împuternicite prin mandat. Persoana fizică care se judecă cu statul și pierde suportă astfel un risc financiar nou, fără plafon și fără o metodă clară de a stabili cât costă munca unui salariat într-un dosar. Art. 2 introduce un „spor” facultativ pentru consilierii juridici, care la instituțiile publice nu poate funcționa în afara Legii nr. 153/2017 a salarizării unitare.",
+    "plainTitle": "Dacă pierzi procesul cu o firmă sau o instituție, îi poți plăti și juristul angajat",
+    "summaryTlDr": "Cine pierde un proces civil cu o firmă, o bancă sau o instituție publică ar putea plăti și costul juristului angajat al acesteia. Proiectul nu spune cum se calculează suma și nu extinde expres la ea puterea judecătorului de a reduce onorariile excesive.",
+    "initiatorClaim": "Inițiatorii spun că persoanele juridice reprezentate de consilieri juridici sunt dezavantajate, pentru că nu își pot recupera cheltuielile de la partea care pierde. Ei susțin și că măsura ar aduce bani instituțiilor publice și ar descuraja procesele șicanatorii.",
+    "realityCheck": "Costul se mută pe cel care pierde: cetățean, angajat, consumator sau firmă mică. Regula funcționează și invers, deci o firmă mică ce câștigă își poate recupera costul propriului jurist. Expunerea de motive spune că judecătorii pot deja limita sumele, dar art. 451 alin. (2), lăsat neschimbat, vorbește doar despre onorariul avocaților, iar textul nou include și „reprezentanții legali”, fără să definească ce cheltuieli cu ei se decontează.",
     "affectedGroups": [
-      "Toți cetățenii",
       "Justiție & Drepturi Civile",
       "IMM & Antreprenori",
-      "Angajați & HR"
+      "Angajați & HR",
+      "Toți cetățenii"
     ],
     "senatForm": {
-      "articleRef": "Art. 1 pct. 1 (art. 451 alin. 1 CPC)",
-      "proposalContent": "Se păstrează textul actual și se introduce, după „onorariile avocaților”: „sumele dovedite plătite consilierului juridic pentru reprezentarea în cauză, în limita unui plafon raportat la onorariile minimale ale avocaților”. Se completează alin.(2): instanța poate reduce și aceste sume. Se elimină „reprezentanții legali” și „mandatarii”.",
-      "argumentation": "Formula „cheltuieli cu reprezentanții legali și mandatarii” permite cererea unor costuri legate de administratori, primari sau rude mandatare și scoate onorariul avocatului din enumerarea expresă. Lipsa plafonului și a puterii de reducere de la alin.(2) afectează accesul liber la justiție (art. 21 din Constituție) al celor care se judecă cu statul.",
-      "otherComments": "Art. 2 (spor) e iluzoriu sau neconstituțional la instituțiile publice: sporurile bugetarilor se stabilesc doar prin Legea 153/2017 și lipsește sursa de finanțare (art. 138 alin. 5 din Constituție). Se cer: o metodă de calcul a costului per dosar, norme tranzitorii și fișa financiară."
+      "articleRef": "Art. 1 pct. 1 (art. 451 C. proc. civ.)",
+      "proposalContent": "La art. 451 alin. (1) se elimină „și legali”. Alin. (2) va prevedea: „Instanța poate, chiar și din oficiu, să reducă motivat cheltuielile cu avocații, consilierii juridici și mandatarii, când sunt vădit disproporționate față de valoarea sau complexitatea cauzei ori de activitatea depusă.”",
+      "argumentation": "Proiectul mută pe cel care pierde costul juristului angajat, dar alin. (2) permite expres doar reducerea onorariului avocaților. Fără corelare, cetățenii și firmele mici riscă sume imprevizibile. Expunerea de motive invocă deja controlul judecătorului, deci el trebuie scris în lege. „Reprezentanții legali” este o formulă prea largă.",
+      "otherComments": "Propun și o regulă de calcul: doar cheltuieli dovedite, aferente dosarului, fără a deconta salariul plătit oricum pentru activitatea curentă. La art. 2, sporul ar trebui corelat cu statutul consilierilor juridici funcționari și cu regulile de salarizare din sectorul public."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 68408,
+      "durationMs": 71560,
       "sourceEndMarker": "SF-485DD46B",
       "riskScore": 7,
       "riskLevel": "red",
-      "plainTitle": "Cetățenii și firmele mici riscă să plătească „onorarii” și sporuri pentru juriștii statului și ai companiilor",
-      "verdictShort": "Dacă pierzi un proces cu o primărie, ANAF, o bancă sau un furnizor de utilități, acest proiect te obligă să plătești bani în plus pentru consilierii lor juridici angajați, pentru directori sau chiar pentru mandatari neavocați, fără plafon și fără o regulă clară prin care judecătorul să poată tăia sumele umflate. În plus, creează un spor bugetar neplafonat și nefinanțat care exclude tocmai consilierii juridici funcționari publici.",
-      "initiatorClaim": "Inițiatorii susțin că vor să elimine o inechitate față de persoanele juridice și instituțiile publice reprezentate de consilieri juridici, permițându-le să recupereze cheltuielile de judecată de la partea care pierde, să aducă venituri la buget și să descurajeze procesele neîntemeiate.",
-      "realityCheck": "În practică, cetățenii și IMM-urile care contestă o amendă, o decizie de impunere, o pensie calculată greșit sau o clauză abuzivă riscă să plătească cheltuieli opace și imprevizibile pentru salariații adversarului, descurajând accesul la justiție. Deși expunerea de motive susține că judecătorii pot limita sumele disproporționate, proiectul nu modifică art. 451 alin. (2) CPC, care permite expres reducerea doar pentru «onorariul avocaților». Totodată, noul spor din Legea nr. 514/2003 este legat exclusiv de contractul individual de muncă, lăsând pe dinafară consilierii juridici funcționari publici și intrând în coliziune cu Legea salarizării nr. 153/2017.",
+      "plainTitle": "Pierzi un proces cu statul sau o firmă? Le plătești juristul și mandatarul",
+      "verdictShort": "Cetățenii și firmele mici care pierd un proces cu statul, băncile sau recuperatorii de creanțe vor putea fi obligați să le plătească și costurile cu consilierii juridici, reprezentanții legali sau mandatarii. Mai grav, proiectul uită să permită judecătorului să reducă sumele umflate pentru aceștia, deschizând ușa abuzurilor și descurajând contestarea deciziilor statului în instanță.",
+      "initiatorClaim": "Inițiatorii susțin că persoanele juridice și instituțiile publice sunt dezavantajate față de părțile cu avocat, deoarece nu își pot recupera cheltuielile cu consilierii juridici angajați. Ei prezintă proiectul drept o sursă de venit la bugetul statului și un mijloc de a descuraja procesele împotriva instituțiilor publice.",
+      "realityCheck": "În prezent, art. 451 alin. (1) din Codul de procedură civilă permite recuperarea onorariilor de avocat, expert și specialist, nu și a costurilor interne cu angajații sau șefii părții. Proiectul șterge mențiunea expresă a avocaților și o înlocuiește cu formula vagă «reprezentanții convenționali și legali, mandatarii», permițând firmelor și instituțiilor să ceară adversarului care pierde sporuri neplafonate din contractul consilierului juridic ori cheltuieli cu directorii și mandatarii. Deși inițiatorii afirmă că judecătorii pot limita sumele exagerate, textul nu modifică art. 451 alin. (2), care restrânge reducerea exclusiv la onorariul avocaților.",
+      "blindSpotsCaught": "Cea mai serioasă capcană este necorelarea internă a art. 451 CPC: deși Expunerea de Motive asigură că judecătorii pot reduce sumele disproporționate, proiectul modifică exclusiv alin. (1) — de unde chiar elimină cuvântul «avocaților» — și lasă intact alin. (2), care permite cenzurarea doar a «onorariului avocaților». Un al doilea punct orb este contradicția din art. 3 al Legii nr. 514/2003: noul spor se acordă doar «în condițiile contractului individual de muncă», excluzându-i tocmai pe consilierii juridici funcționari publici de la alin. (1) și intrând în conflict cu plafoanele Legii salarizării nr. 153/2017.",
+      "constitutionalityNote": "Risc ridicat de neconstituționalitate pe patru paliere: (1) Art. 1 alin. (5) — lipsă de claritate și previzibilitate privind definiția «cheltuielilor avansate», plafonul sporului și necorelarea art. 451 alin. (1) cu alin. (2) CPC; (2) Art. 21 — îngrădirea accesului liber la justiție prin riscuri financiare imprevizibile, gândite explicit pentru a descuraja acțiunile împotriva statului; (3) Art. 16 alin. (1) — discriminare între consilierii juridici salariați și cei funcționari publici; (4) Art. 138 alin. (5) — instituirea unui nou spor aplicabil personalului contractual din sectorul public fără fișă financiară și fără sursă certă de finanțare.",
+      "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
         "Toți cetățenii",
         "Justiție & Drepturi Civile",
@@ -57,64 +73,112 @@
         "Angajați & HR"
       ],
       "keyFindings": [
-        "Cetățenii și firmele mici care pierd procese cu instituții publice (ANAF, primării, poliție, case de pensii) sau companii mari (bănci, utilități, recuperatori) pot fi puși la plată pentru «onorariile și cheltuielile avansate» cu consilierii juridici salariați, reprezentanții legali (administratori, directori) sau simpli mandatari (Art. 1, modificare art. 451 alin. (1) CPC).",
-        "Scăpare gravă contrară expunerii de motive: proiectul înlocuiește sintagma «onorariile avocaților» la art. 451 alin. (1) CPC, dar lasă nemodificat art. 451 alin. (2) CPC, astfel încât judecătorul nu primește temei expres să reducă sumele disproporționate cerute pentru consilieri juridici, reprezentanți legali sau mandatari.",
-        "Art. 2 introduce la art. 3 alin. (3) din Legea nr. 514/2003 un «spor» neplafonat și fără criterii de calcul pentru activități care fac deja parte din fișa postului consilierului juridic, dar îl condiționează de contractul individual de muncă — excluzând discriminatoriu consilierii juridici funcționari publici și ignorând plafoanele din Legea-cadru nr. 153/2017.",
-        "Recunoașterea expresă a «onorariilor» pentru «mandatari» și «reprezentanți legali» în art. 451 alin. (1) CPC, fără a distinge de profesia reglementată de avocat, creează o zonă gri periculoasă în raport cu interdicția avocaturii clandestine (Legea nr. 51/1995)."
+        "Cetățenii și IMM-urile care pierd procese cu instituții publice (ANAF, primării, poliție, case de pensii) sau companii mari (bănci, utilități, recuperatori de creanțe) riscă cheltuieli de judecată suplimentare și imprevizibile pentru consilierii juridici, reprezentanții legali (administratori, directori) ori mandatarii adversarului (Art. 1 pct. 1 — modificarea art. 451 alin. (1) CPC).",
+        "Judecătorii rămân fără temei legal expres pentru a tăia sumele umflate: proiectul adaugă noile categorii de cheltuieli la art. 451 alin. (1) CPC, dar lasă nemodificat art. 451 alin. (2), care permite instanței să reducă doar «onorariul avocaților» (și, prin alin. 3, al experților și specialiștilor).",
+        "Noul spor de litigiu pentru consilierii juridici este neplafonat, definit vag («orice alte activități desfășurate în legătură cu o procedură judiciară») și legat strict de contractul individual de muncă — excluzând consilierii juridici funcționari publici și permițând facturarea artificială a acestor sume către partea care pierde procesul (Art. 2 pct. 1 — art. 3 alin. (3) din Legea nr. 514/2003).",
+        "Legea nu definește ce intră în «cheltuielile avansate» cu reprezentanții legali sau mandatarii și nu prevede nicio normă tranzitorie pentru procesele aflate deja pe rol, generând practică judiciară neunitară și incertitudine financiară."
       ],
-      "blindSpotsCaught": "Cea mai gravă chichiță este asimetria dintre art. 451 alin. (1) și art. 451 alin. (2) CPC: inițiatorii afirmă explicit în expunerea de motive că «judecătorii pot limita aceste sume», dar au uitat să modifice alin. (2), care se referă strict la «onorariul avocaților». În plus, art. 2 acordă spor și pentru reprezentarea «în fața organelor de urmărire penală», deși Codul de procedură penală nu este modificat, iar textul nu conține nicio metodologie de alocare a unui salariu/spor pe dosar și nicio dispoziție tranzitorie pentru procesele aflate deja pe rol.",
-      "constitutionalityNote": "Proiectul ridică patru probleme serioase de constituționalitate: (1) Art. 1 alin. (5) — lipsă gravă de claritate și previzibilitate privind ce reprezintă «cheltuielile avansate», cum se calculează pe dosar și ce plafon are noul spor; (2) Art. 21 (accesul liber la justiție) — expunerea justițiabililor la costuri imprevizibile și neplafonate în litigii cu statul creează un efect disuasiv disproporționat; (3) Art. 16 (egalitatea în drepturi) — acordarea sporului doar prin contract individual de muncă discriminează consilierii juridici funcționari publici față de personalul contractual; (4) Art. 138 alin. (5) — introducerea unui nou spor aplicabil și personalului contractual din instituții publice fără stabilirea sursei de finanțare și fără fișă financiară.",
-      "euLawNote": "Directiva (UE) 2015/1535 (TRIS) nu este incidentă (nu reglementează servicii digitale sau norme tehnice). Din perspectiva art. 47 din Carta drepturilor fundamentale a UE (dreptul la o cale de atac eficientă) și a Directivei 93/13/CEE privind clauzele abuzive, impunerea unor cheltuieli interne opace și greu de cenzurat ale băncilor, furnizorilor sau autorităților poate descuraja consumatorii și cetățenii să își apere în instanță drepturile conferite de dreptul UE. În raport cu Directiva (UE) 2018/958 privind proporționalitatea în profesiile reglementate, deși nu restricționează direct accesul la profesie, asimilarea «onorariilor» mandatarilor neavocați cu cele ale avocaților distorsionează cadrul concurențial al serviciilor juridice.",
       "senatForm": {
-        "articleRef": "Art. 1 pct. 1 și Art. 2 pct. 1 (PL-x 27/2025)",
-        "proposalContent": "Eliminarea Art. 1 și Art. 2 sau reformularea Art. 451 alin. (1)-(2) CPC astfel: păstrarea mențiunii exprese a onorariilor avocaților, excluderea mandatarilor neavocați și a reprezentanților legali de la onorarii, limitarea cheltuielilor consilierilor juridici la un plafon clar și extinderea expresă a dreptului instanței de a le reduce la alin. (2).",
-        "argumentation": "Textul actual descurajează cetățenii și IMM-urile să conteste decizii ale statului sau abuzuri ale companiilor mari, expunându-i la cheltuieli imprevizibile. Neactualizarea art. 451 alin. (2) CPC lasă instanța fără temei expres să reducă aceste sume, iar sporul din art. 2 nu are plafon, sursă de finanțare și exclude consilierii juridici funcționari publici.",
-        "otherComments": "Proiectul nu respectă art. 1 alin. (5), art. 16, art. 21 și art. 138 alin. (5) din Constituție și nu este corelat cu Legea salarizării nr. 153/2017 sau cu Legea nr. 51/1995. Menționarea «onorariilor» pentru mandatari neavocați creează risc de avocatură clandestină. Solicităm raport de respingere sau refacerea integrală cu avizul CSM și al Ministerului Finanțelor."
+        "articleRef": "Art. 1 (art. 451 CPC) și Art. 2 (L. 514/2003)",
+        "proposalContent": "Respingerea proiectului în integralitate. În subsidiar, păstrarea formulării actuale a art. 451 alin. (1) CPC pentru avocați, eliminarea referirii la reprezentanții legali și mandatari, extinderea expresă a art. 451 alin. (2) CPC pentru cenzurarea oricăror cheltuieli de reprezentare și plafonarea clară a acestora prin lege.",
+        "argumentation": "Proiectul descurajează contestarea în instanță a deciziilor statului și marilor companii (art. 21 Constituție). Nu definește «cheltuielile avansate» și nu modifică art. 451 alin. (2) CPC, lăsând sumele necenzurabile de judecător. Noul spor pe CIM este neplafonat, discriminează funcționarii publici (art. 16) și nu are fișă financiară (art. 138 alin. 5).",
+        "otherComments": "Consilierii juridici sunt deja plătiți prin salariu pentru reprezentarea angajatorului. Transformarea cheltuielilor de judecată în sursă de venit bugetar și facturarea unor sporuri neplafonate către partea care pierde vor genera abuzuri, mai ales în litigii cu statul, bănci sau recuperatori de creanțe. Lipsesc și dispozițiile tranzitorii."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "durationMs": 53352,
+      "modelId": "claude-opus-5-6",
+      "durationMs": 27965,
       "sourceEndMarker": "SF-485DD46B",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Cine pierde un proces cu o firmă sau cu statul va plăti și munca juriștilor angajați ai acestora",
-      "verdictShort": "Cine pierde un proces cu o instituție publică (ANAF, primărie, casă de sănătate) sau cu o firmă reprezentată de consilier juridic va putea fi obligat să plătească și costul acestui reprezentant. Ideea are o logică de echitate, dar textul e redactat larg și vag: include „reprezentanții legali” și „mandatarii”, nu dă nicio metodă de calcul și nu extinde explicit puterea judecătorului de a reduce sumele.",
-      "initiatorClaim": "Inițiatorii spun că persoanele juridice, inclusiv instituțiile publice, reprezentate de consilieri juridici nu își pot recupera costul reprezentării când câștigă procesul, spre deosebire de cele reprezentate de avocați. Mai susțin că astfel s-ar descuraja procesele „precare” împotriva statului și s-ar aduce venituri la buget.",
-      "realityCheck": "Art. 1 rescrie art. 451 alin. (1) CPC. Lista cheltuielilor de judecată cuprinde acum „onorariile și cheltuielile avansate cu reprezentanții convenționali și legali, mandatarii”. Textul nu îi numește pe consilierii juridici, dar nici pe avocați, care erau menționați expres. Formula prinde și administratorii de societăți, primarii care reprezintă UAT-ul, părinții sau tutorii, ba chiar rude împuternicite prin mandat. Persoana fizică care se judecă cu statul și pierde suportă astfel un risc financiar nou, fără plafon și fără o metodă clară de a stabili cât costă munca unui salariat într-un dosar. Art. 2 introduce un „spor” facultativ pentru consilierii juridici, care la instituțiile publice nu poate funcționa în afara Legii nr. 153/2017 a salarizării unitare.",
+      "plainTitle": "Dacă pierzi procesul cu o firmă sau o instituție, îi poți plăti și juristul angajat",
+      "verdictShort": "Cine pierde un proces civil cu o firmă, o bancă sau o instituție publică ar putea plăti și costul juristului angajat al acesteia. Proiectul nu spune cum se calculează suma și nu extinde expres la ea puterea judecătorului de a reduce onorariile excesive.",
+      "initiatorClaim": "Inițiatorii spun că persoanele juridice reprezentate de consilieri juridici sunt dezavantajate, pentru că nu își pot recupera cheltuielile de la partea care pierde. Ei susțin și că măsura ar aduce bani instituțiilor publice și ar descuraja procesele șicanatorii.",
+      "realityCheck": "Costul se mută pe cel care pierde: cetățean, angajat, consumator sau firmă mică. Regula funcționează și invers, deci o firmă mică ce câștigă își poate recupera costul propriului jurist. Expunerea de motive spune că judecătorii pot deja limita sumele, dar art. 451 alin. (2), lăsat neschimbat, vorbește doar despre onorariul avocaților, iar textul nou include și „reprezentanții legali”, fără să definească ce cheltuieli cu ei se decontează.",
+      "blindSpotsCaught": "Sporul este legat de contractul individual de muncă, deși art. 3 alin. (1) din Legea nr. 514/2003 recunoaște și consilieri juridici cu statut de funcționar, care nu lucrează pe baza unui astfel de contract. Proiectul nu lămurește nici corelarea sporului cu regulile de salarizare din sectorul public. În plus, afirmația că sumele recuperate devin venit la bugetul statului apare doar în expunerea de motive, nu și în articole.",
+      "constitutionalityNote": "Principala vulnerabilitate este claritatea legii, cerută de art. 1 alin. (5) din Constituție: nu sunt definite cheltuielile cu reprezentanții legali, modul de calcul și limitele lor. Costurile imprevizibile pot descuraja și accesul la justiție, protejat de art. 21, deși obligarea celui care pierde la plata cheltuielilor nu este în sine neconstituțională. Proiectul nu prevede aplicare retroactivă; potrivit regulii generale din art. 24 al Codului de procedură civilă, legea nouă de procedură se aplică proceselor începute după intrarea ei în vigoare.",
+      "euLawNote": "Nu pare să se aplice o regulă UE anume.",
       "affectedGroups": [
-        "Justiție & Drepturi Civile",
         "Toți cetățenii",
         "IMM & Antreprenori",
         "Angajați & HR",
-        "Contabili & Fiscalitate"
+        "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Art. 1 (art. 451 alin. 1 CPC): persoanele fizice și IMM-urile care contestă acte ale ANAF, primăriilor, CNAS sau ale altor instituții și pierd vor putea fi obligate să plătească, pe lângă taxa de timbru, și costul consilierului juridic al instituției. Riscul de a merge în instanță contra statului crește, iar asta poate descuraja contestarea actelor administrative (art. 21 și art. 52 din Constituție).",
-        "Art. 1: noua formulare „cheltuielile avansate cu reprezentanții […] legali, mandatarii” este mult mai largă decât scopul declarat. Ea permite cererea, ca cheltuieli de judecată, a unor sume legate de administratori, primari, tutori sau mandatari neprofesioniști. Mențiunea expresă a „onorariilor avocaților” dispare din enumerare, ceea ce creează ambiguitate fără niciun câștig.",
-        "Art. 451 alin. (2) CPC, nemodificat, permite reducerea din oficiu doar pentru „onorariul avocaților”. Expunerea de motive afirmă că „judecătorii pot limita aceste sume”, dar textul nu extinde această putere la noile categorii. Proiectul nu spune nici cum se cuantifică munca unui salariat într-un dosar anume (fracție din salariu, ore, normă). Rezultă practică neunitară și sume imprevizibile.",
-        "Art. 2 (art. 3 alin. 3 din Legea nr. 514/2003): „spor” pe care consilierul juridic „poate” să-l primească „în condițiile contractului individual de muncă”. La angajatorii privați nu adaugă nimic, pentru că sporul se putea negocia oricum. La instituțiile publice nu are efect sau intră în conflict cu Legea nr. 153/2017, care stabilește limitativ sporurile. Nu există nici fișă financiară, nici sursă de finanțare.",
-        "Proiectul nu are dispoziții tranzitorii. Conform art. 24 CPC, noile reguli se vor aplica doar proceselor începute după intrarea în vigoare, deci nu există retroactivitate propriu-zisă. Totuși, momentul aplicării și regimul cererilor de cheltuieli din căile de atac ar fi trebuit clarificate expres."
+        "Art. 1 pct. 1: omul sau firma care pierde un proces civil poate fi obligat(ă) să plătească și cheltuielile părții adverse cu consilierul juridic, nu doar cu avocatul. Sunt expuși mai ales cei care se judecă cu angajatori, bănci, furnizori de utilități sau instituții publice.",
+        "Art. 451 alin. (2) din Codul de procedură civilă nu este modificat: permite expres reducerea onorariului disproporționat al avocaților, dar nu menționează consilierii juridici, reprezentanții legali sau mandatarii. Protecția invocată de inițiatori nu este astfel garantată clar în text.",
+        "Formula „reprezentanții convenționali și legali” depășește cazul consilierilor juridici. Ea poate deschide calea unor cereri pentru cheltuieli cu administratorii sau directorii care reprezintă firma, fără criterii de calcul.",
+        "Proiectul nu arată cum se stabilește costul pe dosar al unui jurist plătit cu salariu lunar: ore lucrate, parte din salariu, spor sau tarif. Pot apărea soluții diferite de la o instanță la alta și dispute suplimentare despre probe.",
+        "Art. 2: consilierul juridic „poate beneficia” de un spor pentru activitatea legată de proceduri judiciare, în condițiile contractului individual de muncă. Este o posibilitate, nu un drept garantat, iar textul nu prevede un plafon."
       ],
-      "blindSpotsCaught": "Fișa Camerei și titlul vorbesc despre consilierii juridici, dar textul articolului nu îi menționează deloc. Recurge la noțiunea generică de „reprezentanți convenționali și legali, mandatarii”, iar efectul juridic real e mult mai larg decât cel declarat. A doua capcană e neconcordanța internă cu art. 451 alin. (2) CPC: instanța poate reduce doar onorariul avocaților, deci tocmai noile costuri rămân fără mecanism expres de moderare. A treia: banii recuperați de instituțiile publice vor fi, cum recunoaște expunerea de motive, venit la buget, dar justițiabilul plătește un salariu pe care contribuabilul îl finanțează deja. Concret, plătește de două ori.",
-      "constitutionalityNote": "Art. 1 alin. (5) din Constituție (claritate și previzibilitate): text vag, fără criteriu de cuantificare și cu categorii nedefinite („reprezentanți legali”, „mandatari”), deci risc real de practică neunitară. Art. 21 (accesul liber la justiție) și art. 52 (dreptul persoanei vătămate de o autoritate publică): obligarea la plata unor costuri suplimentare nelimitate poate descuraja contestarea actelor administrative. Riscul e moderat, nu flagrant, pentru că instanța acordă cheltuieli doar părții câștigătoare și doar pe bază de probe. Art. 138 alin. (5) din Constituție și art. 15 din Legea nr. 500/2002: dacă sporul din art. 2 ar fi aplicat la instituțiile publice, ar fi o cheltuială bugetară fără sursă de finanțare. Art. 15 alin. (2) (neretroactivitate): nu este încălcat, pentru că art. 24 CPC aplică noua lege doar proceselor viitoare.",
-      "euLawNote": "Directiva (UE) 2018/958 nu este afectată în mod semnificativ. Proiectul nu introduce condiții noi de acces la profesia de consilier juridic și nici restricții privind exercitarea ei, ci doar regimul cheltuielilor de judecată și o posibilitate salarială. Directiva (UE) 2015/1535 (TRIS) nu se aplică, fiindcă nu sunt reglementate servicii ale societății informaționale sau reguli tehnice. Pe concurență, efectul e neutru sau ușor pozitiv: diferența de tratament dintre reprezentarea prin avocat și cea prin consilier juridic angajat se reduce. Din perspectiva art. 47 din Carta drepturilor fundamentale (acces efectiv la instanță), relevant în litigiile de drept al Uniunii (TVA, fonduri UE, consumatori), costurile imprevizibile pot pune probleme de efectivitate dacă nu sunt plafonate și moderate de instanță.",
       "senatForm": {
-        "articleRef": "Art. 1 pct. 1 (art. 451 alin. 1 CPC)",
-        "proposalContent": "Se păstrează textul actual și se introduce, după „onorariile avocaților”: „sumele dovedite plătite consilierului juridic pentru reprezentarea în cauză, în limita unui plafon raportat la onorariile minimale ale avocaților”. Se completează alin.(2): instanța poate reduce și aceste sume. Se elimină „reprezentanții legali” și „mandatarii”.",
-        "argumentation": "Formula „cheltuieli cu reprezentanții legali și mandatarii” permite cererea unor costuri legate de administratori, primari sau rude mandatare și scoate onorariul avocatului din enumerarea expresă. Lipsa plafonului și a puterii de reducere de la alin.(2) afectează accesul liber la justiție (art. 21 din Constituție) al celor care se judecă cu statul.",
-        "otherComments": "Art. 2 (spor) e iluzoriu sau neconstituțional la instituțiile publice: sporurile bugetarilor se stabilesc doar prin Legea 153/2017 și lipsește sursa de finanțare (art. 138 alin. 5 din Constituție). Se cer: o metodă de calcul a costului per dosar, norme tranzitorii și fișa financiară."
+        "articleRef": "Art. 1 pct. 1 (art. 451 C. proc. civ.)",
+        "proposalContent": "La art. 451 alin. (1) se elimină „și legali”. Alin. (2) va prevedea: „Instanța poate, chiar și din oficiu, să reducă motivat cheltuielile cu avocații, consilierii juridici și mandatarii, când sunt vădit disproporționate față de valoarea sau complexitatea cauzei ori de activitatea depusă.”",
+        "argumentation": "Proiectul mută pe cel care pierde costul juristului angajat, dar alin. (2) permite expres doar reducerea onorariului avocaților. Fără corelare, cetățenii și firmele mici riscă sume imprevizibile. Expunerea de motive invocă deja controlul judecătorului, deci el trebuie scris în lege. „Reprezentanții legali” este o formulă prea largă.",
+        "otherComments": "Propun și o regulă de calcul: doar cheltuieli dovedite, aferente dosarului, fără a deconta salariul plătit oricum pentru activitatea curentă. La art. 2, sporul ar trebui corelat cu statutul consilierilor juridici funcționari și cu regulile de salarizare din sectorul public."
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "status": "error",
-      "durationMs": 3931,
-      "error": "cod 1: {\"type\":\"error\",\"message\":\"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 19th, 2026 6:37 AM.\"} {\"type\":\"turn.failed\",\"error\":{\"message\":\"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits"
+      "modelId": "gpt-6.1-sol",
+      "durationMs": 54279,
+      "sourceEndMarker": "SF-485DD46B",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Cine pierde procesul poate plăti și costurile consilierului juridic al adversarului",
+      "verdictShort": "Cetățenii și firmele care pierd procese pot suporta și cheltuielile adversarului cu propriul consilier juridic sau reprezentant legal. Recuperarea costurilor poate fi justificată, dar proiectul nu extinde explicit asupra noilor cheltuieli mecanismul de reducere a sumelor vădit disproporționate.",
+      "initiatorClaim": "Inițiatorii vor ca persoanele juridice reprezentate prin consilieri juridici să poată recupera costurile reprezentării, asemenea celor care angajează avocați. Pentru instituțiile publice, prezintă recuperarea acestor bani și ca mijloc de descurajare a proceselor considerate nejustificate.",
+      "realityCheck": "Partea care pierde poate fi obligată, în condițiile generale privind cheltuielile de judecată, să suporte costuri suplimentare de reprezentare ale adversarului; textul acoperă reprezentanții convenționali și legali și mandatarii, depășind cazul consilierilor juridici. Proiectul permite și negocierea unui spor prin contractul individual de muncă, fără cuantum sau metodă de calcul, dar nu transformă automat salariul integral ori orice spor în cheltuială recuperabilă. Necesitatea, realitatea și legătura cheltuielii cu procesul rămân de demonstrat, însă reducerea specială pentru disproporționalitate rămâne formulată pentru avocați, experți și specialiști.",
+      "blindSpotsCaught": "Expunerea de motive susține că judecătorii pot limita sumele disproporționate, dar proiectul nu adaptează alineatele care reglementează expres această limitare. Instanța păstrează controlul asupra existenței, necesității și dovedirii cheltuielilor; acesta nu trebuie confundat cu extinderea expresă a mecanismului special de reducere. Proiectul nu stabilește nici repartizarea costurilor salariale între dosare, ceea ce poate favoriza solicitări suprapuse sau includerea unor costuri obișnuite de funcționare.",
+      "constitutionalityNote": "Principalele vulnerabilități privesc claritatea și previzibilitatea, potrivit art. 1 alin. (5), și proporționalitatea poverii financiare asupra accesului la justiție, protejat de art. 21. Diferența dintre controlul expres al onorariilor avocaților și regimul noilor costuri necesită justificare și corelare, inclusiv din perspectiva art. 16; nu rezultă automat o neconstituționalitate. Art. 23 alin. (12) nu este incident, deoarece nu sunt instituite pedepse. Nu există o dispoziție care să impună aplicarea retroactivă; aplicarea în timp urmează regulile generale, inclusiv cele procesuale. Posibilele cheltuieli salariale publice trebuie corelate cu legislația salarizării și, dacă implică majorarea cheltuielilor bugetare, cu exigențele art. 138 alin. (5).",
+      "euLawNote": "Nu pare să se aplice o regulă UE anume.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Angajați & HR",
+        "Justiție & Drepturi Civile"
+      ],
+      "keyFindings": [
+        "Art. 1: cetățenii și IMM-urile care pierd litigii cu firme sau instituții publice reprezentate prin personal propriu pot suporta și costurile acestei reprezentări. Plata nu devine automată: rămân aplicabile regulile generale privind solicitarea, dovedirea și acordarea cheltuielilor de judecată.",
+        "Art. 1 modifică numai art. 451 alin. (1). Alin. (2) permite reducerea motivată a onorariilor avocaților vădit disproporționate, iar alin. (3) extinde mecanismul numai la experți și specialiști. Noile costuri de reprezentare nu sunt incluse explicit în această protecție.",
+        "Art. 1 are o întindere mai mare decât obiectivul prezentat: include și reprezentanți legali, precum administratorii societăților, și mandatari. Nu precizează cum se separă remunerația pentru proces de remunerația pentru activitatea obișnuită; nu modifică însă regulile privind persoanele care pot reprezenta legal o parte în instanță.",
+        "Art. 2: consilierul juridic poate beneficia de un spor negociat prin contractul individual de muncă, inclusiv pentru activități legate de proceduri penale. Nu este un drept salarial automat și nu creează, prin el însuși, un mecanism nou de recuperare a cheltuielilor în procesul penal.",
+        "Consilierii juridici numiți în funcție, care au statut de funcționar potrivit art. 3 alin. (1), nu primesc prin această formulare un temei clar pentru spor: noul alineat se raportează exclusiv la contractul individual de muncă. Pentru personalul contractual public rămân aplicabile regulile speciale de salarizare și limitele bugetare."
+      ],
+      "senatForm": {
+        "articleRef": "Art. 1 – art. 451 alin. (3) CPC",
+        "proposalContent": "(3) Dispozițiile alin. (2) se aplică în mod corespunzător onorariilor și cheltuielilor cu toți reprezentanții legali sau convenționali și mandatarii, precum și plății experților judiciari și a specialiștilor prevăzuți la art. 330 alin. (3).",
+        "argumentation": "Extinderea categoriilor de cheltuieli recuperabile trebuie însoțită de același control al proporționalității. Instanța trebuie să poată reduce motivat sumele excesive cerute adversarului, fără modificarea remunerației datorate reprezentantului de către angajator sau mandant.",
+        "otherComments": "Precizați separat că se recuperează numai costurile dovedite, necesare și atribuibile cauzei, fără dublă decontare. Sporul trebuie corelat cu salarizarea publică. Nu se instituie monopoluri sau restricții de acces la profesie care să activeze Directiva 2018/958 și nici reguli tehnice supuse TRIS."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     }
-  }
+  },
+  "history": [
+    {
+      "riskScore": 6,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-12-18T08:30:46.081Z",
+      "method": "whole-text-v1",
+      "textChars": 1889,
+      "form": "initiator",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5",
+      "scores": {
+        "agy": 7,
+        "claude": 5,
+        "codex": null
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-28T09:00:49.034Z",
+      "reasons": [
+        "model"
+      ]
+    }
+  ]
 }

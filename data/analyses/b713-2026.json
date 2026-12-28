@@ -35,7 +35,7 @@
     "plainTitle": "Fără TVA la cărți și manuale școlare, tipărite sau electronice",
     "summaryTlDr": "Este o lege benignă și bine construită tehnic. Cărțile și manualele trec de la TVA 11% la TVA zero, iar editurile și librăriile își păstrează dreptul de a-și recupera TVA-ul plătit pe achiziții. Riscurile reale sunt procedurale: lipsesc punctul de vedere al Guvernului și sursa de compensare a pierderii la buget, iar definiția cărții este lăsată prea mult în seama normelor metodologice.",
     "initiatorClaim": "Inițiatorii vor să elimine TVA la cărți și manuale școlare pentru a ieftini lectura și materialele educaționale suportate de familii, școli și biblioteci. Măsura ar susține și editurile și librăriile afectate de creșterea TVA de la 5% la 11% din august 2025.",
-    "realityCheck": "Legea scoate manualele și cărțile (fizice și electronice) din cota de 11% de la art. 291 alin. (2) lit. g) și le trece la scutire cu drept de deducere, prin noul art. 292 alin. (2¹). Ziarele și revistele rămân la 11%. Ieftinirea de aproximativ 9,91% nu este garantată: depinde de transmiterea reducerii în preț, iar expunerea de motive recunoaște acest lucru. Ca efect secundar, editurile și librăriile ajung structural pe poziție de rambursare de TVA, adică cer bani înapoi de la ANAF. Lichiditățile lor depind astfel de viteza cu care ANAF soluționează deconturile. Pierderea bugetară, estimată la 51–56 mil. lei pe an, se bazează pe o piață ipotetică de 100 mil. euro, pe care inițiatorii înșiși spun că nu o pot valida.",
+    "realityCheck": "Legea scoate manualele și cărțile (fizice și electronice) din cota de 11% de la art. 291 alin. (2) lit. g) și le trece la scutire cu drept de deducere, prin noul art. 292 alin. (2¹). Ziarele și revistele rămân la 11%. Ieftinirea de aproximativ 9,91% nu este garantată: depinde de transmiterea reducerii în preț, iar expunerea de motive recunoaște acest lucru. Ca efect secundar, editurile și librăriile plătitoare de TVA ajung structural pe poziție de rambursare de TVA, adică cer bani înapoi de la ANAF. Lichiditățile lor depind astfel de viteza cu care ANAF soluționează deconturile. Pierderea bugetară, estimată la 51–56 mil. lei pe an, se bazează pe o piață ipotetică de 100 mil. euro, pe care inițiatorii înșiși spun că nu o pot valida.",
     "affectedGroups": [
       "Toți cetățenii",
       "Sănătate & Educație",
@@ -154,5 +154,26 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:18:04.372Z",
+    "checkedAt": "2026-12-28T12:15:39.864Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea scoate manualele și cărțile (fizice și electronice) din cota de 11% de la art. 291 alin. (2) lit. g) și le trece la scutire cu drept de deducere, prin noul art. 292 alin. (2¹). Ziarele și revistele rămân la 11%. Ieftinirea de aproximativ 9,91% nu este garantată: depinde de transmiterea reducerii în preț, iar expunerea de motive recunoaște acest lucru. Ca efect secundar, editurile și librăriile ajung structural pe poziție de rambursare de TVA, adică cer bani înapoi de la ANAF. Lichiditățile lor depind astfel de viteza cu care ANAF soluționează deconturile. Pierderea bugetară, estimată la 51–56 mil. lei pe an, se bazează pe o piață ipotetică de 100 mil. euro, pe care inițiatorii înșiși spun că nu o pot valida.",
+        "proofs": [
+          {
+            "wrong": "editurile și librăriile ajung structural",
+            "why": "Editurile și librăriile mici din regimul special de scutire nu au drept de deducere, deci nu ajung pe rambursare; efectul îi privește doar pe cei plătitori de TVA, iar proiectul nu schimbă acest regim.",
+            "quote": "fiind efectuate de întreprinderile mici care aplică regimul special de scutire prevăzut la art. 310 sau 310^2, pentru care nu se datorează taxa și nu este permisă deducerea taxei datorate sau achitate pentru achiziții",
+            "article": "art. 268 alin. (9) lit. e) din Legea nr. 227/2015"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

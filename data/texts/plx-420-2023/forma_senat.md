@@ -1,28 +1,30 @@
-PARLAMENTUL | ROMÂNIEI SENAT
+# PARLAMENTUL ROMÂNIEI SENAT
 
-LEGE
+## L E G E
 
-pentru modificarea și completarea Legii nr.45/2009 privind organizarea și funcționarea Academiei de Științe Agricole și Silvice „Gheorghe lonescu-Șișești”” și a sistemului de cercetare- dezvoltare din domeniile agriculturii, silviculturii și industriei alimentare
+pentru modificarea și completarea Legii nr.45/2009 privind organizarea și funcționarea Academiei de Științe Agricole și Silvice „Gheorghe Ionescu-Șișești” și a sistemului de cercetare- dezvoltare din domeniile agriculturii, silviculturii și industriei alimentare
 
-Senatul adoptă prezentul proiect de lege
+## Senatul adoptă prezentul proiect de lege
 
-Art.I.- Legea nr. 45/2009 privind organizarea și funcționarea Academiei de Științe Agricole și Silvice „Gheorghe Ionescu-Sișești” și a sistemului de cercetare-dezvoltare din domeniile agriculturii, silviculturii și industriei alimentare, publicată în Monitorul Oficial al României, Partea 1, nr.200 din 30 martie 2009, cu modificările și completările ulterioare, se modifică și se completează după cum urmează: ,
+Art.I.- Legea nr. 45/2009 privind organizarea și funcționarea Academiei de Științe Agricole și Silvice „Gheorghe Ionescu-Șișești” și a sistemului de cercetare-dezvoltare din domeniile agriculturii, silviculturii și industriei alimentare, publicată în Monitorul Oficial al României, Partea I, nr.200 din 30 martie 2009, cu modificările și completările ulterioare, se modifică și se completează după cum urmează:
 
-1\. La articolul 54, după alineatul (6), se introduc patru noi alineate, alin.(7) - (10), cu următorul cuprins: „(7) Suprafața de teren de 0,83 ha, cu datele de identificare din Cartea Funciară nr.17 a comunei Mârșani, județul Dolj, se înscrie în anexa nr.7.18.
+1\. La articolul 54, după alineatul (6), se introduc patru noi alineate, alin.(7) - (10), cu următorul cuprins:
 
-(8) Suprafața de teren de 1,35 ha din domeniul privat al statului, aferentă construcțiilor valorificate în baza Legii nr.85/ 1992, republicată, cu modificările și completările ulterioare, cu datele de identificare prevăzute în anexa nr.11 la prezenta lege, aflată în administrarea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, trece în domeniul privat al comunei Călărași, județul Dolj, și se predă pe bază de protocol de predare-preluare în termen de 30 de zile de la data intrării în vigoare a prezentei legi, în vederea aplicării art.36 alin.(2) din Legea fondului funciar nr.18/1991, republicată, cu modificările și completările ulterioare.
+„(7) Suprafața de teren de 0,83 ha, cu datele de identificare din Cartea Funciară nr.17 a comunei Mârșani, județul Dolj, se înscrie în anexa nr.7.18.
 
-(9) Suprafața de teren de 11,34 ha din domeniul public al statului, cu datele de identificare prevăzute în anexa nr.11.1 la prezenta lege, aflată în administrarea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, trece în domeniul public al comunei Amărăștii de los, județul Dolj și se predă pe bază de protocol de predare-preluare în termen de 30 de zile de la data intrării în vigoare a prezentei legi.
+(8) Suprafața de teren de 1,35 ha din domeniul privat al statului, aferentă construcțiilor valorificate în baza Legii nr.85/1992, republicată, cu modificările și completările ulterioare, cu datele de identificare prevăzute în anexa nr.11 la prezenta lege, aflată în administrarea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, trece în domeniul privat al comunei Călărași, județul Dolj, și se predă pe bază de protocol de predare-preluare în termen de 30 de zile de la data intrării în vigoare a prezentei legi, în vederea aplicării art.36 alin.(2) din Legea fondului funciar nr.18/1991, republicată, cu modificările și completările ulterioare.
 
-(10) Suprafața de teren de 10,84 ha din domeniul privat al statului, cu datele de identificare prevăzute în anexa nr.11.2 la prezenta lege, aflată în administrarea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, trece în domeniul privat al comunei Amărăștii de os, județul Dolj și se predă pe bază de protocol de predare-preluare în termen de 30 de zile de la data intrării în vigoare a prezentei legi.”
+(9) Suprafața de teren de 11,34 ha din domeniul public al statului, cu datele de identificare prevăzute în anexa nr.11.1 la prezenta lege, aflată în administrarea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, trece în domeniul public al comunei Amărăștii de Jos, județul Dolj și se predă pe bază de protocol de predare-preluare în termen de 30 de zile de la data intrării în vigoare a prezentei legi.
 
-2, La anexa nr.3, numărul curent 38 și rubrica „ TOTAL” se modifică și vor avea următorul cuprins:
+(10) Suprafața de teren de 10,84 ha din domeniul privat al statului, cu datele de identificare prevăzute în anexa nr.11.2 la prezenta lege, aflată în administrarea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, trece în domeniul privat al comunei Amărăștii de Jos, județul Dolj și se predă pe bază de protocol de predare-preluare în termen de 30 de zile de la data intrării în vigoare a prezentei legi.”
 
-Stațiunea de Cercetare-
+2\. La anexa nr.3, numărul curent 38 și rubrica „TOTAL” se modifică și vor avea următorul cuprins:
 
-„38. Dezvoltare pentru Cultura Dăbuleni Doij 3045,73 Plantelor pe Nisipuri Dăbuleni
-
-TOTAL 26.824,0942" |
+| ...... | ...... | ...... | ...... | ...... |
+| --- | --- | --- | --- | --- |
+| „38. | Stațiunea de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni | Dăbuleni | Doij | 3045,73 |
+| ...... | ...... | ...... | ...... | ...... |
+|  | TOTAL |  |  | 26.824,0942" |
 
 3\. Anexa nr.3.48 se modifică și va avea următorul cuprins:
 
@@ -30,348 +32,854 @@ TOTAL 26.824,0942" |
 
 Datele de identificare a suprafețelor minime de teren, din domeniul public al statului, aflate în administrarea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, județul Dolj, indispensabile activității de cercetare - dezvoltare - inovare și multiplicării materialului biologic
 
-Caracteristicile tehnice ale terenului
-
-Locul unde este
-
-: Ss fe situat terenul Tarlaua Parcela Categoria de folosință "a ața Comuna Dăbuleni 16 182 arabil 8,12
-
-78/3 arabil 8.26
-
-78/6 arabil 3,43
-
-787 arabil 3,39 79 arabil 16,24 80 arabil 15,90 19 88 arabil 1231 88/2 arabil 273 88/3 arabil 2,29 88/6 arabil 12,90 89 arabil 7,56 89/1 arabil 7,98 392 arabil 3,39 89/3 arabil 3,43 20 96 arabil 15,77 97 arabil 16,47 36 169 arabil 28,46 170 arabil 61,94 171 arabil 31,72 172 arabil 32,44 173 arabil 66,44 174 arabil 3,46 16 77 arabil 4,00 73 arabil 4,00 78 arabil 480 78/1 arabil 4,50 17 82 arabil 17,14 83 arabil 15,64 18 85 arabil 15,72 86 arabil 17,17 19 892 arabil 4,95 89/3 arabil 4,48 19 90 arabil 1,96 26 972 arabil 8,58 973 arabil 8,06 98 arabil 8,34 98/1 arabil 8,77 Comuna Dăbuleni 21 104 arabil 15,77 105 arabil 17,65 22 108 arabil 15,10 108 arabil 17,45 23 110 arabil 15,86 ui arabil 16,33 NH12 arabil 8,18 1113 arabil 7,9 112 arabil 8,68
-
-112/1 arabil 8,93 24 118 arabil 15,40 119 arabil 15,96 1192 arabil 8,29 119/3 arabil 7,61 120 arabil 125 120/1 arabil 185 25 126 arabil 16,97 127 arabil 15,43 26 128 arabil 15,53 130 arabil 16,42 27 132 arabil 16,25 133 arabil 15,90 1332 arabil 6,80 133/4 arabil 7,32 135 arabil 8,08 33 153 arabil 5,57 154 arabil 4,63 34 15972 arabil 22,63 163 arabil 25,63 1632 arabil 24,79 164 arabil 26,18 35 165 arabil 17,74 165/1 arabil 9,36 166 arabil 17,90 166/1 arabil 9,64 32 150 arabil 1,90 1502 arabil 6,69 151 arabil 6,16 36 174 arabil 26,84 Total arabil 1.011,26 Comuna Călărași 80 933 arabil 3,10 81 939 arabil 2,00 939/2 arabil 2,00 939/4 arabil 2,00 82 943 arabil 0,67 943/2 arabil 0,67 943/4 arabil 0,67 Comuna Călărași 90 977 arabil 7,21 9782 arabil 0,52 91 983 arabil 7,11 984/2 arabil 0,49 92 988 arabil 7,1
-
-988/3 arabil 0,60 95 999 arabil 10,43 98 1014 arabil 10,19 99 1021 arabil 742 102 1038 arabil 4,94 103 10402 arabil 2,08 4 16 arabil 3,33 162 arabil 4,25 18 arabil 5,30 2—1 arabil 13,07 24 arabil 2,00 5 21 arabil 2,00 6 30 arabil 541 7 33 arabil 1,61 8 36 arabil 8,46 39 arabil 8,14 0 47 arabil 6,00 472 arabil 3,60 1 52 arabil 2,70 53 arabil 5,82 532 arabil 10,60 12 60 arabil 2,66 60/2 arabil 10,11 61 arabil 2,00 61/2 arabil 2,00 13 65 arabil 5,88 65/1 arabil 10,05 66 arabil 2,00 66/2 arabil 2.00 14 69 arabil 3,00 70 arabil 5,76 102 arabil 10,87 15 73 arabil 2,00 132 arabil 2,00 74 arabil 8,19 742 arabil 741 78 arabil 6,97 16 81 arabil 3,00 82 arabil 5,36 86 arabil 8,25 86/1 arabil 142 86/2 arabil 0,30
-
-87 arabil 6,81 Comuna Călărași 17 90 arabil 7,10 93/1 arabil 3,15 18 100 arabil 4,98 105 arabil 4,05 103/6 arabil 377 106/3 arabil 2,00 1072 arabil 0,36
-
-19 121 arabil 12,62 136 arabil 1,00 138/1 arabil 1,29 19 140 arabil 242 142 arabil 6,27 19 143 arabil 1,00 20 182 arabil 2,00 183 arabil 2,00 194 arabil 5,87 202/1 arabil 2,05 21 208/2 arabil 0,36 211 arabil 2,56 22 219 arabil 1,36 23 225 arabil 437 24 227 arabil 4,52 26 233 arabil 2,50 235 arabil 2,50 27 237 arabil 2,50 33 268 arabil 1,07 269 arabil 0,02 34 273 arabil 0,90 2781 arabil 1,19 278 arabil 3,00 279 arabil 392 279/2 arabil 0,75 279/4 arabil 1,7% 280 arabil 3,07 282 arabil 5,38 284 arabil 2,87 286 arabil 3,40 35 304 arabil 6,99 305 arabil 2,00 305/2 arabil 2,47 305/4 arabil 8,15
-
-306 arabil 10,81 36 308 arabil 2,32 36 310 arabil 6,00 3112 arabil 381 3113 arabil 8,98 312 arabil 13,20 37 318 arabil 4,87 Comuna Călărași 319 arabil 4,04 3192 arabil 3,48 319/3 arabil 8,84 320 arabil 6,02 3202 arabil 1,57 321 arabil 5,83 322 arabil 1,09 38 326 arabil 6,28 326/3 arabil 0,73 327 arabil 8,06 38 3272 arabil 7,14 3273 arabil 1,40 328 arabil 6,47 328/7 arabil 2,35 328/9 arabil 2,64 329 arabil 3,58 39 3423 arabil 0,64 345/4 arabil 8,75 346 arabil 8,47 346/5 arabil 5,96 40 3521 arabil 0,80 353 arabil 5,86 354 arabil 8,55 3541 arabil 9,03 355/1 arabil 8,25 4l 360 arabil 2,24 360/4 arabil 4,36 363/2 arabil 822 364 arabil 8,12 364/1 arabil 1,52 42 368 arabil 2,20 368/3 arabil 3,99 85 955 arabil 1,2 955/2 arabil 172 955/4 arabil 1,72
-
-89 972 arabil 6,22 101 1032 arabil 3,10 1033 arabil 6,66 42 370 arabil 8,46 3702 arabil 8,37 371 arabil 6,99 Total arabil 654,44 Comuna Amărăștii | 4 375/3 arabil 4,83 de Jos 377 arabil 33,59 378 arabil 18,24 57 386 arabil 13,56 387 arabil 33,32 388 arabil 4,44 390 arabil 411 391 arabil 5,57 58 395 arabil 14,98 396 arabil 31,23 397 arabil 9,50 3972 arabil 705 39 400 arabil 3222 4002 arabil 0,80 39 401 arabil 34,50 4012 arabil 29,39 4013 arabil 0,90 402 arabil 28,89 402/2 arabil 3.00 60 404 arabil 17,65 405 arabil 18,25 405/1 arabil 18,69 406 arabil 16,05 57 388 arabil 1,00 393 arabil 1,93 Total arabil 397,79 Comuna Dăneți 152 13462 arabil 22,26 1365 arabil 16,28 1366 arabil 0,16 133 13692 arabil 26,14 1370 arabil 16,60 154 1374 arabil 24,82 1375 arabil 17,02 156 1381 arabil 0,46
-
-1382 arabil 16,42 1383 arabil 33,79 1384 arabil 16,34 1385 arabil 0,46 157 1387 arabil 15,28 1388 arabil 33,71 1389 arabil 16,33 1386 arabil 0,46 158 1392 arabil 15,91 1393 arabil 33,38 1394 arabil 16,15 Total arabil 321,97 Comuna Mârșani | 76 | 496/1 arabil 1,34 Total arabil 1,34 TOTAL ARABIL 2.386,74 Comuna Călărași 37 95 viță - de - vie nobilă (vie) | 5,62 96 vie 2,11 18 100 vie 2,50 103 vie 3,51 104 vie 3,61 1041 vie 2,06 105/3 vie 1,35 105/4 vie 0,45 19 116 vie 5,70 121 vie 279 125 vie 5,30 128 vie 2,50 130 vie 1,11 131 vie 2,22 132 vie 1,67 134 vie 3,70 135 vie 5,62 136 vie 10,01 137 vie 5,82 138 vie 7,90 138/1 vie 1,52 143 vie 4,70 144 vie 4,08 145 vie 6,38 147 vie 9,71 149 vie 1,52 151 vie 3,83
-
-153 vie 3,15 155 vie 5,05
-
-156 vie 15,16 20 177 vie 3,92 17772 vie 481 1774 vie 6,08 19 179 vie 9,19 182 vie 3,58 183 vie 3,7% 184 vie 5,76
-
-194 vie 15,56 202 vie 3,67 204 vie 5,83 20 206 vie 5,89 21 209 vie 1,52 212 vie 2,68 22 2191 vie 0,35 221 vie 2,77 223 vie 3,01 25 229 vie 2,70 231 vie 2,69 26 233 vie 0,31 235 vie 9,25 27 237 vie 0,47 239 vie 2,0 28 241 vie 2,61 243 vie 2,87 29 245 vie 2,61 247 vie 249 Comuna Călărași 30 249 vie 2,83 251 vie 2,78 253 vie 2,02 31 255 vie 2,16 33 262/6 vie 2,48 262/8 vie 2,48 263 vie 691 265 vie 0,30 267 vie 0,36 270 vie 1,17 34 274 vie 1,32 2142 vie 2,65 275 vie 8,02
-
-279/5 vie 2,65 280 vie 3,08 284 vie 2,87 286 vie 2,51 35 308 vie 2.00 36 312/6 vie 1,30 312/8 vie 1,13 312/10 vie 1,73 313 vie 4,90 37 320/5 vie 2,95 320/7 vie 2,42 3209 vie 2,53 38 328/5 vie 3,16 3292 vie 4,06 39 344 vie 6,49 345 vie 8,75 346/5 vie 2,00 347 vie 4,87 3472 vie 3,19 40 3535 vie 8,52 357 vie 53,70 3571 vie 2,93 41 363 vie 2,16 365 vie 5,09 3652 vie 2,14 80 932/2 vie 1,1 84 951 vie 211 951/2 vie 2,1 9514 vie 21 42 371 vie 143 372 vie 493 372/1 vie 2,17 Total vie 374,09 Comuna Dăbuleni 16 nm livadă 4,37 771 livadă 8,11 772 livadă 8,11 773 livadă 4,67 19 90 livadă 6,06 91 livadă 739 92 livadă 1,59 93 livadă 7,70 Total livadă 54,00
-
-Comuna Călărași 4 24 livadă 3,76 5 27 livadă 581 6 30 livadă 3,14 10 47 livadă 4,39
-
-49 livadă 3,36 49/3 livadă 3,25 N 52 livadă 5,20 12 60 livadă 294 61 livadă 1,70 61/2 livadă 2,15 13 66 livadă 2,05 66/2 livadă 1,69 14 69 livadă 4,42 15 73 livadă 137 132 livadă 1,88 16 81 livadă 4,28 17 96/2 livadă 3,51 97 livadă 3,64 972 livadă 3,47 18 105 livadă 0,30 106/3 livadă 1,34 34 278 livadă 3,02 35 305 livadă 1,64 36 310 livadă 237 311 livadă 389 37 318 livadă 2,00 41 363 livadă 6,00 82 943 livadă 1,42 943/2 livadă 1,42 943/4 livadă 1,42 83 947 livadă 2,05 9472 livadă 205 947/4 livadă 2,06 85 955 țivadă 0,33 9552 livadă 0,33 955/4 livadă 0,34 88 968 livadă 1,82 968/1 livadă 0,05 89 9732 livadă 1,12 100 1026 livadă 8,01 Total livadă 110,79 TOTAL livadă 164,79
-
-TOTAL AGRICOL 2.925,62 Comuna Călărași (Muzeu, zonă | 34 299 vegetație forestieră 12,43 protejată) Total vegetație forestieră 12,43 Comuna Călărași 80 934 ape, bălți 3,00 9353 ape, bălți 2,15 Total ape, bălți 3,15 Comuna Dăbuleni | 16 7” drum 0,12 77/6 drum 0,11 78/4 drum 0,23 19 88/1 drum 021 88/4 drum 0,39 88/5 drum 0,07 88/11 drum 0,12 36 175 drum 0,46 19 89/4 drum 011 89/5 drum 9,11 89/6 drum 9,11 89/8 drum 0,11 89/9 drum 0,12 92/1 drum 0,11 93/1 drum 0,12 19 93/3 drum 0,12 20 982 drum 0,12 98/3 drum 0,18 23 11 drum 0,23 111/6 drum 0,35 24 119/1 drum 0,23 119/4 drum 0,34 27 1331 drum 0,23 1341 drum 0,25 29 138 drum 0,51 140 drum 0,51 32 150/1 drum 0,10 34 163/1 drum 0,35 36 168 drum 4,10 176 drum 0,46 64 315/1 drum 2,15 316 drum 1,40 Total drumuri exploatare 14,13 Comuna Călărași [4 [161 drum 0î1
-
-16/3 drum 0,14 17 drum 031 25 drum 0,08 5 28 drum 0,07 6 31 drum 0,07 7 34 drum 0,06 8 37 drum 0,06 42 drum 0,14 10 491 drum 9,11 49/4 drum 0,14 50 drum 0,31 i 52/3 drum 0,14 55 drum 0,31 12 6V1 drum 0,12 61/3 drum 0,14 62 drum 0,24 13 65/3 drum 0,12 66/1 drum 0,12 66/3 drum 0,14 67 drum 0,30 14 69/3 drum 0,14 70/1 drum 0,12 7" drum 0,30 15 731 drum 0,11 133 drum 0,14 79 drum 0,42 16 81/3 drum 0,14 86/3 drum 0,23 88 drum 0,45 17 93 drum 0,32 952 drum 0,11 96/1 drum 0,12 97/1 drum 0,10 973 drum 0,14 97/4 drum 0,11 98 drum 0,40 18 105/1 drum 0,12 1062 drum 9,11 18 106/4 drum 0,14 107 drum 0,45 19 109 drum 0,59 113 drum 0,42
-
-117 drum 024
-
-123 drum 0,24
-
-126 drum 0,24
-
-130/1 drum 0,19
-
-133 drum 0,15
-
-1341 drum 0,05
-
-139/1 drum 0,12
-
-146 drum 0,47
-
-150 drum 0,15
-
-152 drum 0,15
-
-154 drum 0,50
-
-20 174 drum 3,40 Comuna Călărași 176/1 drum 0,23 1771 drum 0,24
-
-1773 drum 0,24
-
-178 drum 0,34
-
-180 drum 0,18
-
-182/1 drum 0,23
-
-1831 drum 0,35
-
-185 drum 0,23
-
-187 drum 3,24
-
-201 drum 0,35
-
-203 drum 0,06
-
-203/1 drum 0,16
-
-205 drum 0,35
-
-21 207 drum 0,52 210 drum 0,08
-
-213 drum 0,08
-
-214 drum 0,48
-
-215 drum 0,60
-
-217 drum 0,68
-
-22 220 drum 0,09 222 drum 0,
-
-224 drum 0,99
-
-23 226 drum 0,24 24 228 drum 0,21 25 230 drum 0,11 232 drum 0,20
-
-26 234 drum 0,09 236 drum 0,24
-
-27 238 drum 0,12 240 drum 0,24
-
-28 242 drum 0,11 28 244 drum 0,22 29 246 drum 0,09 248 drum 0,22
-
-30 250 drum 0, 252 drum 9,11
-
-254 drum 9,11
-
-31 256 drum 0,21 33 262/5 drum 0,19 263/7 drum 0,12
-
-2629 drum 0,12
-
-34 2741 drum 1,15 27 drum 0,24
-
-2791 drum 0,08
-
-2793 drum 0,10
-
-281 drum 0,32
-
-283 drum 0,32
-
-285 drum 0,32
-
-Comuna Călărași 287 drum 0,32 35 303 drum 1,06 305/1 drum 0,11
-
-306/6 drum 0,11
-
-3071 drum 0,31
-
-3072 drum 0,06
-
-36 309 drum 0,56 311 drum 0,11
-
-312/5 drum 0,1
-
-3127 drum 0,11
-
-3129 drum 0,28
-
-3102 drum 0,17
-
-37 316 drum 0,70 319/1 drum 0,11
-
-320/1 drum 0,29
-
-320/6 drum 0,11
-
-320/8 drum 0,11
-
-321 drum 0,17
-
-38 324 drum 0,70 3262 drum 0,18
-
-3271 drum 0,17
-
-328/4 drum 0,17
-
-328/6 drum 9,11
-
-328/8 drum 9,11
-
-328/10 drum 0,12
-
-329/1 drum 0,20
-
-329/5 drum 0,44
-
-39 341 drum 0,67 3452 drum 0,15
-
-40 349 drum 0,66 40 352/2 drum 0,18 3572 drum 0,21
-
-41 359 drum 0,71 80 931 drum 1,79 936 drum 0,20
-
-81 938 drum 0,20 940 drum 0,19
-
-82 942 drum 0,20 944 drum 0,20
-
-83 948 drum 0,20 84 950 drum 0,20 9511 drum 0,09
-
-9513 drum 0,09
-
-951/5 drum 0,09
-
-952 drum 0,20
-
-85 954 drum 0,20 955/1 drum 0,09
-
-955/3 drum 0,09
-
-Comuna Călărași 955/5 drum 0,09 956 drum 0,20
-
-38 966 drum 0,15 968/3 drum 0,14
-
-968/4 drum 0,14
-
-969 drum 0,15
-
-39 971 drum 0,15 972/1 drum 0,14
-
-9722 drum 0,14
-
-9733 drum 0,16
-
-973/4 drum 0,14
-
-974 drum 0,15
-
-90 976 drum 0,15 90 979 drum 0,15 101 1031 drum 0,31 1032/1 drum 0,13
-
-1033/1 drum 0,15
-
-102 1037 drum 0,15
-
-99 1024 drum 0,15 100 1026/1 drum 0,14 1026/2 drum 0,14
-
-1028 drum 0,15
-
-1029 drum 0,15
-
-80 932/1 drum 0,09 932/3 drum 0,09
-
-sI 939/1 drum 0,09 939/3 drum 0,09
-
-939/5 drum 0,09
-
-82 943/1 drum 0,09 943/3 drum 0,09
-
-943/5 drum 0,09
-
-83 946 drum 0,20 947/1 drum 0,09
-
-9473 drum 0,09
-
-947/5 drum 0,09
-
-90 9771 drum 0,14 9772 drum 0,14
-
-91 981 drum 0,05 983/1 drum 0,14
-
-9832 drum 0,14
-
-985 drum 0,15
-
-92 986 drum 0,15 988/1 drum 0,14
-
-988/2 drum 0,14
-
-990 drum 0,15
-
-95 997 drum 013 999/1 drum 0,10
-
-1001 drum 0,15
-
-Comuna Călărași 98 10141 drum 0,15 1016 drum 0,55
-
-1017 drum 0,15
-
-1012 drum 0,13
-
-99 1019 drum 0,15 10211 drum 0,15
-
-102 1038/1 drum 9,13 1039 drum 0,15
-
-42 367 drum 0,68 3712 drum 0,15
-
-3722 drum 0,18
-
-Total drumuri exploatare 32,36
-
-Comuna Amărăștii
-
-56 380 drum 0,52 de Jos 383 drum 0,25 57 383 drum 0,45 58 394 drum 4,05 59 399 drum 0,46 60 403 drum 0,69 Total drumuri exploatare 6,42 Comuna Dăneți 154 1372 drum 0,38 1376 drum 0,46 137 1390 drum 0,46 138 1391 drum 0,46 Total drumuri exploatare 1,76 DRUMURI TOTAL EXPLOATARE 74,67 Comuna Dăbuleni 16 78/5 curți, construcții 0,24 78/8 curți, construcții 0,24 80/1 curți, construcții 2,46 19 88/11 curți, construcții 0,11 88/10 curți, construcții 0,11 88/13 curți, construcții 0,11 19 88/7 curți, construcții 0,23 88/8 curți, construcții 0,11 20 99/1 curți, construcții 0,12 34 162 curți, construcții 0,12 Total curți, construcții 3,85 Comuna Călărași 4 21 curți, construcții 1907 15 1413 curți, construcții 0,19 15 74/4 curți, construcții 0,12 mn curți, construcții 0,26 16 871 curți, construcții 0,26 18 101 curți, construcții 0,33 103/1 curți, construcții 0,11 1052 curți, construcții 0,03 1071 curți, construcții 0,07 19 1351 curți, construcții 0,56 139 curți, construcții 2,48 141 curți, construcții 0,84 148 curți, construcții 0,45 20 176 curți, construcții 0,35 186 curți, construcții 0,15 20 193 curți, construcții 0,35 21 208/1 curți, construcții 0,17
-
-22 218/1 curți, construcții 0,18 34 2782 curți, construcții 0,10 35 3042 curți, construcții 0,17 37 3171 curți, construcții 0,17 3212 curți, construcții 0,11 39 3422 curți, construcții 0,18 3473 curți, construcții 0,20 41 360/1 curți, construcții 0,17 3603 curți, construcții 2,51 365/1 curți, construcții 0,20 42 3682 curți, construcții 0,17 88 9682 curți, construcții 0,06 89 9731 curți, constracții 0,30 101 10341 curți, construcții 09,32 90 978/1 curți, construcții 0,27 91 984/1 curți, construcții 0,29 92 988/4 curți, construcții 0,14 95 1004 curți, construcții 0,20 98 1013/1 curți, construcții 044 99 1023/1 curți, construcții 0,17 103 1040/1 curți, construcții 0,36 1041 curți, construcții 0,22 160 2030 curți, construcții 740 Total curți, construcții 22,12 Comuna Amărăștii | 7 388/1 curți, construcții 1,00 de Jos 38 282/1 curți construcții 0,89 Total curți, construcții 1,89 CURȚI, TOTAL CONSTRUCȚII 21,86 TOTAL NEAGRICOL 120,11 Total comuna Dăbuleni agricol + neagricol 1.083,18 Total comuna Călărași agricol + neagrical 1.231,38 Total comuna Amărăștii de Jos agricol + neagricol 406,10 Total comuna Dăneți agricol + neagricol 323,73 Total comuna Mârșani agricol 1,34 TOTAL GENERAL 3.045,73\*)
-
-\*) Suprafață înregistrată la Ministerul Finanțelor Publice sub nr. M.F, 115851
+<table>
+<tbody>
+<tr><td rowspan="2">Locul unde este situat terenul</td><td colspan="4">Caracteristicile tehnice ale terenului</td></tr>
+<tr><td>Tarlaua</td><td>Parcela</td><td>Categoria de folosință</td><td>Suprafața - ha -</td></tr>
+<tr><td>Comuna Dăbuleni</td><td>16</td><td>78/2</td><td>arabil</td><td>8,12</td></tr>
+<tr><td></td><td></td><td>78/3</td><td>arabil</td><td>8,26</td></tr>
+<tr><td></td><td></td><td>78/6</td><td>arabil</td><td>3,43</td></tr>
+<tr><td></td><td></td><td>78/7</td><td>arabil</td><td>3,39</td></tr>
+<tr><td></td><td></td><td>79</td><td>arabil</td><td>16,24</td></tr>
+<tr><td></td><td></td><td>80</td><td>arabil</td><td>15,90</td></tr>
+<tr><td></td><td>19</td><td>88</td><td>arabil</td><td>12,31</td></tr>
+<tr><td></td><td></td><td>88/2</td><td>arabil</td><td>2,73</td></tr>
+<tr><td></td><td></td><td>88/3</td><td>arabil</td><td>2,29</td></tr>
+<tr><td></td><td></td><td>88/6</td><td>arabil</td><td>12,90</td></tr>
+<tr><td></td><td></td><td>89</td><td>arabil</td><td>7,56</td></tr>
+<tr><td></td><td></td><td>89/1</td><td>arabil</td><td>7,98</td></tr>
+<tr><td></td><td></td><td>89/2</td><td>arabil</td><td>3,39</td></tr>
+<tr><td></td><td></td><td>89/3</td><td>arabil</td><td>3,43</td></tr>
+<tr><td></td><td>20</td><td>96</td><td>arabil</td><td>15,77</td></tr>
+<tr><td></td><td></td><td>97</td><td>arabil</td><td>16,47</td></tr>
+<tr><td></td><td>36</td><td>169</td><td>arabil</td><td>28,46</td></tr>
+<tr><td></td><td></td><td>170</td><td>arabil</td><td>61,94</td></tr>
+<tr><td></td><td></td><td>171</td><td>arabil</td><td>31,72</td></tr>
+<tr><td></td><td></td><td>172</td><td>arabil</td><td>32,44</td></tr>
+<tr><td></td><td></td><td>173</td><td>arabil</td><td>66,44</td></tr>
+<tr><td></td><td></td><td>174</td><td>arabil</td><td>3,46</td></tr>
+<tr><td></td><td>16</td><td>77</td><td>arabil</td><td>4,00</td></tr>
+<tr><td></td><td></td><td>77/3</td><td>arabil</td><td>4,00</td></tr>
+<tr><td></td><td></td><td>78</td><td>arabil</td><td>4,80</td></tr>
+<tr><td></td><td></td><td>78/1</td><td>arabil</td><td>4,50</td></tr>
+<tr><td></td><td>17</td><td>82</td><td>arabil</td><td>17,14</td></tr>
+<tr><td></td><td></td><td>83</td><td>arabil</td><td>15,64</td></tr>
+<tr><td></td><td>18</td><td>85</td><td>arabil</td><td>15,72</td></tr>
+<tr><td></td><td></td><td>86</td><td>arabil</td><td>17,17</td></tr>
+<tr><td></td><td>19</td><td>89/2</td><td>arabil</td><td>4,95</td></tr>
+<tr><td></td><td></td><td>89/3</td><td>arabil</td><td>4,48</td></tr>
+<tr><td></td><td>19</td><td>90</td><td>arabil</td><td>1,96</td></tr>
+<tr><td></td><td>20</td><td>97/2</td><td>arabil</td><td>8,58</td></tr>
+<tr><td></td><td></td><td>97/3</td><td>arabil</td><td>8,06</td></tr>
+<tr><td></td><td></td><td>98</td><td>arabil</td><td>8,34</td></tr>
+<tr><td></td><td></td><td>98/1</td><td>arabil</td><td>8,77</td></tr>
+<tr><td>Comuna Dăbuleni</td><td>21</td><td>104</td><td>arabil</td><td>15,77</td></tr>
+<tr><td></td><td></td><td>105</td><td>arabil</td><td>17,65</td></tr>
+<tr><td></td><td>22</td><td>108</td><td>arabil</td><td>15,10</td></tr>
+<tr><td></td><td></td><td>109</td><td>arabil</td><td>17,45</td></tr>
+<tr><td></td><td>23</td><td>110</td><td>arabil</td><td>15,86</td></tr>
+<tr><td></td><td></td><td>111</td><td>arabil</td><td>16,33</td></tr>
+<tr><td></td><td></td><td>111/2</td><td>arabil</td><td>8,18</td></tr>
+<tr><td></td><td></td><td>111/3</td><td>arabil</td><td>7,79</td></tr>
+<tr><td></td><td></td><td>112</td><td>arabil</td><td>8,68</td></tr>
+<tr><td></td><td></td><td>112/1</td><td>arabil</td><td>8,93</td></tr>
+<tr><td></td><td>24</td><td>118</td><td>arabil</td><td>15,40</td></tr>
+<tr><td></td><td></td><td>119</td><td>arabil</td><td>15,96</td></tr>
+<tr><td></td><td></td><td>119/2</td><td>arabil</td><td>8,29</td></tr>
+<tr><td></td><td></td><td>119/3</td><td>arabil</td><td>7,61</td></tr>
+<tr><td></td><td></td><td>120</td><td>arabil</td><td>7,25</td></tr>
+<tr><td></td><td></td><td>120/1</td><td>arabil</td><td>7,85</td></tr>
+<tr><td></td><td>25</td><td>126</td><td>arabil</td><td>16,97</td></tr>
+<tr><td></td><td></td><td>127</td><td>arabil</td><td>15,43</td></tr>
+<tr><td></td><td>26</td><td>129</td><td>arabil</td><td>15,53</td></tr>
+<tr><td></td><td></td><td>130</td><td>arabil</td><td>16,42</td></tr>
+<tr><td></td><td>27</td><td>132</td><td>arabil</td><td>16,25</td></tr>
+<tr><td></td><td></td><td>133</td><td>arabil</td><td>15,90</td></tr>
+<tr><td></td><td></td><td>133/2</td><td>arabil</td><td>6,80</td></tr>
+<tr><td></td><td></td><td>133/4</td><td>arabil</td><td>7,32</td></tr>
+<tr><td></td><td></td><td>135</td><td>arabil</td><td>8,08</td></tr>
+<tr><td></td><td>33</td><td>153</td><td>arabil</td><td>5,57</td></tr>
+<tr><td></td><td></td><td>154</td><td>arabil</td><td>4,63</td></tr>
+<tr><td></td><td>34</td><td>159/2</td><td>arabil</td><td>22,63</td></tr>
+<tr><td></td><td></td><td>163</td><td>arabil</td><td>25,63</td></tr>
+<tr><td></td><td></td><td>163/2</td><td>arabil</td><td>24,79</td></tr>
+<tr><td></td><td></td><td>164</td><td>arabil</td><td>26,18</td></tr>
+<tr><td></td><td>35</td><td>165</td><td>arabil</td><td>17,74</td></tr>
+<tr><td></td><td></td><td>165/1</td><td>arabil</td><td>9,36</td></tr>
+<tr><td></td><td></td><td>166</td><td>arabil</td><td>17,90</td></tr>
+<tr><td></td><td></td><td>166/1</td><td>arabil</td><td>9,64</td></tr>
+<tr><td></td><td>32</td><td>150</td><td>arabil</td><td>1,90</td></tr>
+<tr><td></td><td></td><td>150/2</td><td>arabil</td><td>6,69</td></tr>
+<tr><td></td><td></td><td>151</td><td>arabil</td><td>6,16</td></tr>
+<tr><td></td><td>36</td><td>174</td><td>arabil</td><td>26,84</td></tr>
+<tr><td colspan="3">Total</td><td>arabil</td><td>1.011,20</td></tr>
+<tr><td>Comuna Călărași</td><td>80</td><td>933</td><td>arabil</td><td>3,10</td></tr>
+<tr><td></td><td>81</td><td>939</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td></td><td>939/2</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td></td><td>939/4</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td>82</td><td>943</td><td>arabil</td><td>0,67</td></tr>
+<tr><td></td><td></td><td>943/2</td><td>arabil</td><td>0,67</td></tr>
+<tr><td></td><td></td><td>943/4</td><td>arabil</td><td>0,67</td></tr>
+<tr><td>Comuna Călărași</td><td>90</td><td>977</td><td>arabil</td><td>7,21</td></tr>
+<tr><td></td><td></td><td>978/2</td><td>arabil</td><td>0,52</td></tr>
+<tr><td></td><td>91</td><td>983</td><td>arabil</td><td>7,11</td></tr>
+<tr><td></td><td></td><td>984/2</td><td>arabil</td><td>0,49</td></tr>
+<tr><td></td><td>92</td><td>988</td><td>arabil</td><td>7,11</td></tr>
+<tr><td></td><td></td><td>988/3</td><td>arabil</td><td>0,60</td></tr>
+<tr><td></td><td>95</td><td>999</td><td>arabil</td><td>10,43</td></tr>
+<tr><td></td><td>98</td><td>1014</td><td>arabil</td><td>10,19</td></tr>
+<tr><td></td><td>99</td><td>1021</td><td>arabil</td><td>7,42</td></tr>
+<tr><td></td><td>102</td><td>1038</td><td>arabil</td><td>4,94</td></tr>
+<tr><td></td><td>103</td><td>1040/2</td><td>arabil</td><td>2,08</td></tr>
+<tr><td></td><td>4</td><td>16</td><td>arabil</td><td>3,33</td></tr>
+<tr><td></td><td></td><td>16/2</td><td>arabil</td><td>4,25</td></tr>
+<tr><td></td><td></td><td>18</td><td>arabil</td><td>5,30</td></tr>
+<tr><td></td><td></td><td>21</td><td>arabil</td><td>13,07</td></tr>
+<tr><td></td><td></td><td>24</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td>5</td><td>27</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td>6</td><td>30</td><td>arabil</td><td>5,41</td></tr>
+<tr><td></td><td>7</td><td>33</td><td>arabil</td><td>7,61</td></tr>
+<tr><td></td><td>8</td><td>36</td><td>arabil</td><td>8,46</td></tr>
+<tr><td></td><td></td><td>39</td><td>arabil</td><td>8,14</td></tr>
+<tr><td></td><td>10</td><td>47</td><td>arabil</td><td>6,00</td></tr>
+<tr><td></td><td></td><td>47/2</td><td>arabil</td><td>5,60</td></tr>
+<tr><td></td><td>11</td><td>52</td><td>arabil</td><td>2,70</td></tr>
+<tr><td></td><td></td><td>53</td><td>arabil</td><td>5,82</td></tr>
+<tr><td></td><td></td><td>53/2</td><td>arabil</td><td>10,60</td></tr>
+<tr><td></td><td>12</td><td>60</td><td>arabil</td><td>2,66</td></tr>
+<tr><td></td><td></td><td>60/2</td><td>arabil</td><td>10,11</td></tr>
+<tr><td></td><td></td><td>61</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td></td><td>61/2</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td>13</td><td>65</td><td>arabil</td><td>5,88</td></tr>
+<tr><td></td><td></td><td>65/1</td><td>arabil</td><td>10,05</td></tr>
+<tr><td></td><td></td><td>66</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td></td><td>66/2</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td>14</td><td>69</td><td>arabil</td><td>3,00</td></tr>
+<tr><td></td><td></td><td>70</td><td>arabil</td><td>5,76</td></tr>
+<tr><td></td><td></td><td>70/2</td><td>arabil</td><td>10,87</td></tr>
+<tr><td></td><td>15</td><td>73</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td></td><td>73/2</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td></td><td>74</td><td>arabil</td><td>8,19</td></tr>
+<tr><td></td><td></td><td>74/2</td><td>arabil</td><td>7,41</td></tr>
+<tr><td></td><td></td><td>78</td><td>arabil</td><td>6,97</td></tr>
+<tr><td></td><td>16</td><td>81</td><td>arabil</td><td>3,00</td></tr>
+<tr><td></td><td></td><td>82</td><td>arabil</td><td>5,36</td></tr>
+<tr><td></td><td></td><td>86</td><td>arabil</td><td>8,25</td></tr>
+<tr><td></td><td></td><td>86/1</td><td>arabil</td><td>1,42</td></tr>
+<tr><td></td><td></td><td>86/2</td><td>arabil</td><td>0,30</td></tr>
+<tr><td></td><td></td><td>87</td><td>arabil</td><td>6,81</td></tr>
+<tr><td>Comuna Călărași</td><td>17</td><td>90</td><td>arabil</td><td>7,10</td></tr>
+<tr><td></td><td></td><td>93/1</td><td>arabil</td><td>3,15</td></tr>
+<tr><td></td><td>18</td><td>100</td><td>arabil</td><td>4,98</td></tr>
+<tr><td></td><td></td><td>105</td><td>arabil</td><td>4,05</td></tr>
+<tr><td></td><td></td><td>105/6</td><td>arabil</td><td>3,77</td></tr>
+<tr><td></td><td></td><td>106/3</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td></td><td>107/2</td><td>arabil</td><td>0,36</td></tr>
+<tr><td></td><td>19</td><td>121</td><td>arabil</td><td>12,62</td></tr>
+<tr><td></td><td></td><td>136</td><td>arabil</td><td>1,00</td></tr>
+<tr><td></td><td></td><td>138/1</td><td>arabil</td><td>1,29</td></tr>
+<tr><td></td><td>19</td><td>140</td><td>arabil</td><td>2,42</td></tr>
+<tr><td></td><td></td><td>142</td><td>arabil</td><td>6,27</td></tr>
+<tr><td></td><td>19</td><td>143</td><td>arabil</td><td>1,00</td></tr>
+<tr><td></td><td>20</td><td>182</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td></td><td>183</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td></td><td>194</td><td>arabil</td><td>5,87</td></tr>
+<tr><td></td><td></td><td>202/1</td><td>arabil</td><td>2,05</td></tr>
+<tr><td></td><td>21</td><td>208/2</td><td>arabil</td><td>0,36</td></tr>
+<tr><td></td><td></td><td>211</td><td>arabil</td><td>2,56</td></tr>
+<tr><td></td><td>22</td><td>219</td><td>arabil</td><td>1,36</td></tr>
+<tr><td></td><td>23</td><td>225</td><td>arabil</td><td>4,37</td></tr>
+<tr><td></td><td>24</td><td>227</td><td>arabil</td><td>4,52</td></tr>
+<tr><td></td><td>26</td><td>233</td><td>arabil</td><td>2,50</td></tr>
+<tr><td></td><td></td><td>235</td><td>arabil</td><td>2,50</td></tr>
+<tr><td></td><td>27</td><td>237</td><td>arabil</td><td>2,50</td></tr>
+<tr><td></td><td>33</td><td>268</td><td>arabil</td><td>1,07</td></tr>
+<tr><td></td><td></td><td>269</td><td>arabil</td><td>0,02</td></tr>
+<tr><td></td><td>34</td><td>273</td><td>arabil</td><td>0,90</td></tr>
+<tr><td></td><td></td><td>278/1</td><td>arabil</td><td>1,19</td></tr>
+<tr><td></td><td></td><td>278</td><td>arabil</td><td>3,00</td></tr>
+<tr><td></td><td></td><td>279</td><td>arabil</td><td>3,92</td></tr>
+<tr><td></td><td></td><td>279/2</td><td>arabil</td><td>0,75</td></tr>
+<tr><td></td><td></td><td>279/4</td><td>arabil</td><td>1,75</td></tr>
+<tr><td></td><td></td><td>280</td><td>arabil</td><td>3,07</td></tr>
+<tr><td></td><td></td><td>282</td><td>arabil</td><td>5,38</td></tr>
+<tr><td></td><td></td><td>284</td><td>arabil</td><td>2,87</td></tr>
+<tr><td></td><td></td><td>286</td><td>arabil</td><td>3,40</td></tr>
+<tr><td></td><td>35</td><td>304</td><td>arabil</td><td>6,99</td></tr>
+<tr><td></td><td></td><td>305</td><td>arabil</td><td>2,00</td></tr>
+<tr><td></td><td></td><td>305/2</td><td>arabil</td><td>2,47</td></tr>
+<tr><td></td><td></td><td>305/4</td><td>arabil</td><td>8,15</td></tr>
+<tr><td></td><td></td><td>306</td><td>arabil</td><td>10,81</td></tr>
+<tr><td></td><td>36</td><td>308</td><td>arabil</td><td>2,32</td></tr>
+<tr><td></td><td>36</td><td>310</td><td>arabil</td><td>6,00</td></tr>
+<tr><td></td><td></td><td>311/2</td><td>arabil</td><td>3,81</td></tr>
+<tr><td></td><td></td><td>311/3</td><td>arabil</td><td>8,98</td></tr>
+<tr><td></td><td></td><td>312</td><td>arabil</td><td>13,20</td></tr>
+<tr><td></td><td>37</td><td>318</td><td>arabil</td><td>4,87</td></tr>
+<tr><td>Comuna Călărași</td><td></td><td>319</td><td>arabil</td><td>4,04</td></tr>
+<tr><td></td><td></td><td>319/2</td><td>arabil</td><td>3,48</td></tr>
+<tr><td></td><td></td><td>319/3</td><td>arabil</td><td>8,84</td></tr>
+<tr><td></td><td></td><td>320</td><td>arabil</td><td>6,02</td></tr>
+<tr><td></td><td></td><td>320/2</td><td>arabil</td><td>1,57</td></tr>
+<tr><td></td><td></td><td>321</td><td>arabil</td><td>5,83</td></tr>
+<tr><td></td><td></td><td>322</td><td>arabil</td><td>1,09</td></tr>
+<tr><td></td><td>38</td><td>326</td><td>arabil</td><td>6,28</td></tr>
+<tr><td></td><td></td><td>326/3</td><td>arabil</td><td>0,73</td></tr>
+<tr><td></td><td></td><td>327</td><td>arabil</td><td>8,06</td></tr>
+<tr><td></td><td>38</td><td>327/2</td><td>arabil</td><td>7,14</td></tr>
+<tr><td></td><td></td><td>327/3</td><td>arabil</td><td>1,40</td></tr>
+<tr><td></td><td></td><td>328</td><td>arabil</td><td>6,47</td></tr>
+<tr><td></td><td></td><td>328/7</td><td>arabil</td><td>2,35</td></tr>
+<tr><td></td><td></td><td>328/9</td><td>arabil</td><td>2,64</td></tr>
+<tr><td></td><td></td><td>329</td><td>arabil</td><td>3,58</td></tr>
+<tr><td></td><td>39</td><td>342/3</td><td>arabil</td><td>0,64</td></tr>
+<tr><td></td><td></td><td>345/4</td><td>arabil</td><td>8,75</td></tr>
+<tr><td></td><td></td><td>346</td><td>arabil</td><td>8,47</td></tr>
+<tr><td></td><td></td><td>346/5</td><td>arabil</td><td>5,90</td></tr>
+<tr><td></td><td>40</td><td>352/1</td><td>arabil</td><td>0,80</td></tr>
+<tr><td></td><td></td><td>353</td><td>arabil</td><td>5,86</td></tr>
+<tr><td></td><td></td><td>354</td><td>arabil</td><td>8,55</td></tr>
+<tr><td></td><td></td><td>354/1</td><td>arabil</td><td>9,03</td></tr>
+<tr><td></td><td></td><td>355/1</td><td>arabil</td><td>8,25</td></tr>
+<tr><td></td><td>41</td><td>360</td><td>arabil</td><td>2,24</td></tr>
+<tr><td></td><td></td><td>360/4</td><td>arabil</td><td>4,36</td></tr>
+<tr><td></td><td></td><td>363/2</td><td>arabil</td><td>8,22</td></tr>
+<tr><td></td><td></td><td>364</td><td>arabil</td><td>8,12</td></tr>
+<tr><td></td><td></td><td>364/1</td><td>arabil</td><td>7,52</td></tr>
+<tr><td></td><td>42</td><td>368</td><td>arabil</td><td>2,20</td></tr>
+<tr><td></td><td></td><td>368/3</td><td>arabil</td><td>3,99</td></tr>
+<tr><td></td><td>85</td><td>955</td><td>arabil</td><td>1,72</td></tr>
+<tr><td></td><td></td><td>955/2</td><td>arabil</td><td>1,72</td></tr>
+<tr><td></td><td></td><td>955/4</td><td>arabil</td><td>1,72</td></tr>
+<tr><td></td><td>89</td><td>972</td><td>arabil</td><td>6,22</td></tr>
+<tr><td></td><td>101</td><td>1032</td><td>arabil</td><td>3,10</td></tr>
+<tr><td></td><td></td><td>1033</td><td>arabil</td><td>6,66</td></tr>
+<tr><td></td><td>42</td><td>370</td><td>arabil</td><td>8,46</td></tr>
+<tr><td></td><td></td><td>370/2</td><td>arabil</td><td>8,37</td></tr>
+<tr><td></td><td></td><td>371/1</td><td>arabil</td><td>6,99</td></tr>
+<tr><td colspan="3">Total</td><td>arabil</td><td>654,44</td></tr>
+<tr><td>Comuna Amārāṣṭi de Jos</td><td>55</td><td>375/3</td><td>arabil</td><td>4,83</td></tr>
+<tr><td></td><td></td><td>377</td><td>arabil</td><td>33,59</td></tr>
+<tr><td></td><td></td><td>378</td><td>arabil</td><td>18,24</td></tr>
+<tr><td></td><td>57</td><td>386</td><td>arabil</td><td>15,56</td></tr>
+<tr><td></td><td></td><td>387</td><td>arabil</td><td>33,32</td></tr>
+<tr><td></td><td></td><td>388</td><td>arabil</td><td>4,44</td></tr>
+<tr><td></td><td></td><td>390</td><td>arabil</td><td>4,11</td></tr>
+<tr><td></td><td></td><td>391</td><td>arabil</td><td>6,57</td></tr>
+<tr><td></td><td>58</td><td>395</td><td>arabil</td><td>14,98</td></tr>
+<tr><td></td><td></td><td>396</td><td>arabil</td><td>31,23</td></tr>
+<tr><td></td><td></td><td>397</td><td>arabil</td><td>9,50</td></tr>
+<tr><td></td><td></td><td>397/2</td><td>arabil</td><td>7,05</td></tr>
+<tr><td></td><td>59</td><td>400</td><td>arabil</td><td>32,22</td></tr>
+<tr><td></td><td></td><td>400/2</td><td>arabil</td><td>0,90</td></tr>
+<tr><td></td><td>59</td><td>401</td><td>arabil</td><td>34,50</td></tr>
+<tr><td></td><td></td><td>401/2</td><td>arabil</td><td>29,39</td></tr>
+<tr><td></td><td></td><td>401/3</td><td>arabil</td><td>0,90</td></tr>
+<tr><td></td><td></td><td>402</td><td>arabil</td><td>28,89</td></tr>
+<tr><td></td><td></td><td>402/2</td><td>arabil</td><td>3,00</td></tr>
+<tr><td></td><td>60</td><td>404</td><td>arabil</td><td>17,65</td></tr>
+<tr><td></td><td></td><td>405</td><td>arabil</td><td>19,25</td></tr>
+<tr><td></td><td></td><td>405/1</td><td>arabil</td><td>18,69</td></tr>
+<tr><td></td><td></td><td>406</td><td>arabil</td><td>16,05</td></tr>
+<tr><td></td><td>57</td><td>388</td><td>arabil</td><td>11,00</td></tr>
+<tr><td></td><td></td><td>393</td><td>arabil</td><td>1,93</td></tr>
+<tr><td colspan="3">Total</td><td>arabil</td><td>397,79</td></tr>
+<tr><td>Comuna Dăneți</td><td>152</td><td>1346/2</td><td>arabil</td><td>22,26</td></tr>
+<tr><td></td><td></td><td>1365</td><td>arabil</td><td>16,28</td></tr>
+<tr><td></td><td></td><td>1366</td><td>arabil</td><td>0,16</td></tr>
+<tr><td></td><td>153</td><td>1369/2</td><td>arabil</td><td>26,14</td></tr>
+<tr><td></td><td></td><td>1370</td><td>arabil</td><td>16,60</td></tr>
+<tr><td></td><td>154</td><td>1374</td><td>arabil</td><td>24,82</td></tr>
+<tr><td></td><td></td><td>1375</td><td>arabil</td><td>17,02</td></tr>
+<tr><td></td><td>156</td><td>1381</td><td>arabil</td><td>0,46</td></tr>
+<tr><td></td><td></td><td>1382</td><td>arabil</td><td>16,42</td></tr>
+<tr><td></td><td></td><td>1383</td><td>arabil</td><td>33,79</td></tr>
+<tr><td></td><td></td><td>1384</td><td>arabil</td><td>16,34</td></tr>
+<tr><td></td><td></td><td>1385</td><td>arabil</td><td>0,46</td></tr>
+<tr><td></td><td>157</td><td>1387</td><td>arabil</td><td>15,28</td></tr>
+<tr><td></td><td></td><td>1388</td><td>arabil</td><td>33,71</td></tr>
+<tr><td></td><td></td><td>1389</td><td>arabil</td><td>16,33</td></tr>
+<tr><td></td><td></td><td>1386</td><td>arabil</td><td>0,46</td></tr>
+<tr><td></td><td>158</td><td>1392</td><td>arabil</td><td>15,91</td></tr>
+<tr><td></td><td></td><td>1393</td><td>arabil</td><td>33,38</td></tr>
+<tr><td></td><td></td><td>1394</td><td>arabil</td><td>16,15</td></tr>
+<tr><td colspan="3">Total</td><td>arabil</td><td>321,97</td></tr>
+<tr><td>Comuna Mârșani</td><td>76</td><td>496/1</td><td>arabil</td><td>1,34</td></tr>
+<tr><td colspan="3">Total</td><td>arabil</td><td>1,34</td></tr>
+<tr><td colspan="3">TOTAL</td><td>ARABIL</td><td>2.386,74</td></tr>
+<tr><td>Comuna Călărași</td><td>17</td><td>95</td><td>viță - de - vie nobilă (vie)</td><td>5,62</td></tr>
+<tr><td></td><td></td><td>96</td><td>vie</td><td>2,11</td></tr>
+<tr><td></td><td>18</td><td>100</td><td>vie</td><td>2,50</td></tr>
+<tr><td></td><td></td><td>103</td><td>vie</td><td>3,51</td></tr>
+<tr><td></td><td></td><td>104</td><td>vie</td><td>3,61</td></tr>
+<tr><td></td><td></td><td>104/1</td><td>vie</td><td>2,06</td></tr>
+<tr><td></td><td></td><td>105/3</td><td>vie</td><td>1,35</td></tr>
+<tr><td></td><td></td><td>105/4</td><td>vie</td><td>0,45</td></tr>
+<tr><td></td><td>19</td><td>116</td><td>vie</td><td>5,70</td></tr>
+<tr><td></td><td></td><td>121</td><td>vie</td><td>2,79</td></tr>
+<tr><td></td><td></td><td>125</td><td>vie</td><td>5,30</td></tr>
+<tr><td></td><td></td><td>128</td><td>vie</td><td>2,50</td></tr>
+<tr><td></td><td></td><td>130</td><td>vie</td><td>1,11</td></tr>
+<tr><td></td><td></td><td>131</td><td>vie</td><td>2,22</td></tr>
+<tr><td></td><td></td><td>132</td><td>vie</td><td>1,67</td></tr>
+<tr><td></td><td></td><td>134</td><td>vie</td><td>3,70</td></tr>
+<tr><td></td><td></td><td>135</td><td>vie</td><td>5,62</td></tr>
+<tr><td></td><td></td><td>136</td><td>vie</td><td>10,01</td></tr>
+<tr><td></td><td></td><td>137</td><td>vie</td><td>5,82</td></tr>
+<tr><td></td><td></td><td>138</td><td>vie</td><td>7,90</td></tr>
+<tr><td></td><td></td><td>138/1</td><td>vie</td><td>1,52</td></tr>
+<tr><td></td><td></td><td>143</td><td>vie</td><td>4,70</td></tr>
+<tr><td></td><td></td><td>144</td><td>vie</td><td>4,08</td></tr>
+<tr><td></td><td></td><td>145</td><td>vie</td><td>6,38</td></tr>
+<tr><td></td><td></td><td>147</td><td>vie</td><td>0,71</td></tr>
+<tr><td></td><td></td><td>149</td><td>vie</td><td>1,52</td></tr>
+<tr><td></td><td></td><td>151</td><td>vie</td><td>3,83</td></tr>
+<tr><td></td><td></td><td>153</td><td>vie</td><td>3,15</td></tr>
+<tr><td></td><td></td><td>155</td><td>vie</td><td>6,05</td></tr>
+<tr><td></td><td></td><td>156</td><td>vie</td><td>15,16</td></tr>
+<tr><td></td><td>20</td><td>177</td><td>vie</td><td>3,92</td></tr>
+<tr><td></td><td></td><td>177/2</td><td>vie</td><td>4,81</td></tr>
+<tr><td></td><td></td><td>177/4</td><td>vie</td><td>6,08</td></tr>
+<tr><td></td><td>19</td><td>179</td><td>vie</td><td>9,19</td></tr>
+<tr><td></td><td></td><td>182</td><td>vie</td><td>3,58</td></tr>
+<tr><td></td><td></td><td>183</td><td>vie</td><td>3,76</td></tr>
+<tr><td></td><td></td><td>184</td><td>vie</td><td>5,76</td></tr>
+<tr><td></td><td></td><td>194</td><td>vie</td><td>15,56</td></tr>
+<tr><td></td><td></td><td>202</td><td>vie</td><td>3,67</td></tr>
+<tr><td></td><td></td><td>204</td><td>vie</td><td>5,83</td></tr>
+<tr><td></td><td>20</td><td>206</td><td>vie</td><td>5,89</td></tr>
+<tr><td></td><td>21</td><td>209</td><td>vie</td><td>1,52</td></tr>
+<tr><td></td><td></td><td>212</td><td>vie</td><td>2,68</td></tr>
+<tr><td></td><td>22</td><td>219/1</td><td>vie</td><td>0,35</td></tr>
+<tr><td></td><td></td><td>221</td><td>vie</td><td>2,77</td></tr>
+<tr><td></td><td></td><td>223</td><td>vie</td><td>3,01</td></tr>
+<tr><td></td><td>25</td><td>229</td><td>vie</td><td>2,70</td></tr>
+<tr><td></td><td></td><td>231</td><td>vie</td><td>2,69</td></tr>
+<tr><td></td><td>26</td><td>233</td><td>vie</td><td>0,31</td></tr>
+<tr><td></td><td></td><td>235</td><td>vie</td><td>0,29</td></tr>
+<tr><td></td><td>27</td><td>237</td><td>vie</td><td>0,47</td></tr>
+<tr><td></td><td></td><td>239</td><td>vie</td><td>2,70</td></tr>
+<tr><td></td><td>28</td><td>241</td><td>vie</td><td>2,61</td></tr>
+<tr><td></td><td></td><td>243</td><td>vie</td><td>2,67</td></tr>
+<tr><td></td><td>29</td><td>245</td><td>vie</td><td>2,61</td></tr>
+<tr><td></td><td></td><td>247</td><td>vie</td><td>2,49</td></tr>
+<tr><td>Comuna Călărași</td><td>30</td><td>249</td><td>vie</td><td>2,83</td></tr>
+<tr><td></td><td></td><td>251</td><td>vie</td><td>2,78</td></tr>
+<tr><td></td><td></td><td>253</td><td>vie</td><td>2,02</td></tr>
+<tr><td></td><td>31</td><td>255</td><td>vie</td><td>2,16</td></tr>
+<tr><td></td><td>33</td><td>262/6</td><td>vie</td><td>2,48</td></tr>
+<tr><td></td><td></td><td>262/8</td><td>vie</td><td>2,48</td></tr>
+<tr><td></td><td></td><td>263</td><td>vie</td><td>6,91</td></tr>
+<tr><td></td><td></td><td>265</td><td>vie</td><td>0,30</td></tr>
+<tr><td></td><td></td><td>267</td><td>vie</td><td>0,30</td></tr>
+<tr><td></td><td></td><td>270</td><td>vie</td><td>1,17</td></tr>
+<tr><td></td><td>34</td><td>274</td><td>vie</td><td>7,32</td></tr>
+<tr><td></td><td></td><td>274/2</td><td>vie</td><td>2,65</td></tr>
+<tr><td></td><td></td><td>275</td><td>vie</td><td>8,02</td></tr>
+<tr><td></td><td></td><td>279/5</td><td>vie</td><td>2,65</td></tr>
+<tr><td></td><td></td><td>280</td><td>vie</td><td>3,08</td></tr>
+<tr><td></td><td></td><td>284</td><td>vie</td><td>2,87</td></tr>
+<tr><td></td><td></td><td>286</td><td>vie</td><td>2,51</td></tr>
+<tr><td></td><td>35</td><td>308</td><td>vie</td><td>2,00</td></tr>
+<tr><td></td><td>36</td><td>312/6</td><td>vie</td><td>1,30</td></tr>
+<tr><td></td><td></td><td>312/8</td><td>vie</td><td>1,13</td></tr>
+<tr><td></td><td></td><td>312/10</td><td>vie</td><td>1,73</td></tr>
+<tr><td></td><td></td><td>313</td><td>vie</td><td>4,90</td></tr>
+<tr><td></td><td>37</td><td>320/5</td><td>vie</td><td>2,95</td></tr>
+<tr><td></td><td></td><td>320/7</td><td>vie</td><td>2,42</td></tr>
+<tr><td></td><td></td><td>320/9</td><td>vie</td><td>2,53</td></tr>
+<tr><td></td><td>38</td><td>328/5</td><td>vie</td><td>3,16</td></tr>
+<tr><td></td><td></td><td>329/2</td><td>vie</td><td>4,06</td></tr>
+<tr><td></td><td>39</td><td>344</td><td>vie</td><td>6,49</td></tr>
+<tr><td></td><td></td><td>345</td><td>vie</td><td>8,75</td></tr>
+<tr><td></td><td></td><td>346/5</td><td>vie</td><td>2,00</td></tr>
+<tr><td></td><td></td><td>347</td><td>vie</td><td>4,87</td></tr>
+<tr><td></td><td></td><td>347/2</td><td>vie</td><td>3,19</td></tr>
+<tr><td></td><td>40</td><td>355</td><td>vie</td><td>8,52</td></tr>
+<tr><td></td><td></td><td>357</td><td>vie</td><td>5,70</td></tr>
+<tr><td></td><td></td><td>357/1</td><td>vie</td><td>2,93</td></tr>
+<tr><td></td><td>41</td><td>363</td><td>vie</td><td>2,16</td></tr>
+<tr><td></td><td></td><td>365</td><td>vie</td><td>6,09</td></tr>
+<tr><td></td><td></td><td>365/2</td><td>vie</td><td>2,14</td></tr>
+<tr><td></td><td>80</td><td>932/2</td><td>vie</td><td>1,11</td></tr>
+<tr><td></td><td>84</td><td>951</td><td>vie</td><td>2,11</td></tr>
+<tr><td></td><td></td><td>951/2</td><td>vie</td><td>2,11</td></tr>
+<tr><td></td><td></td><td>951/4</td><td>vie</td><td>2,11</td></tr>
+<tr><td></td><td>42</td><td>371</td><td>vie</td><td>7,43</td></tr>
+<tr><td></td><td></td><td>372</td><td>vie</td><td>4,93</td></tr>
+<tr><td></td><td></td><td>372/1</td><td>vie</td><td>2,17</td></tr>
+<tr><td colspan="3">Total</td><td>vie</td><td>374,09</td></tr>
+<tr><td>Comuna Dăbuleni</td><td>16</td><td>77</td><td>livadă</td><td>4,37</td></tr>
+<tr><td></td><td></td><td>77/1</td><td>livadă</td><td>8,11</td></tr>
+<tr><td></td><td></td><td>77/2</td><td>livadă</td><td>8,11</td></tr>
+<tr><td></td><td></td><td>77/3</td><td>livadă</td><td>4,67</td></tr>
+<tr><td></td><td>19</td><td>90</td><td>livadă</td><td>6,06</td></tr>
+<tr><td></td><td></td><td>91</td><td>livadă</td><td>7,39</td></tr>
+<tr><td></td><td></td><td>92</td><td>livadă</td><td>7,59</td></tr>
+<tr><td></td><td></td><td>93</td><td>livadă</td><td>7,70</td></tr>
+<tr><td colspan="3">Total</td><td>livadă</td><td>54,00</td></tr>
+<tr><td>Comuna Călărași</td><td>4</td><td>24</td><td>livadă</td><td>3,76</td></tr>
+<tr><td></td><td>5</td><td>27</td><td>livadă</td><td>5,81</td></tr>
+<tr><td></td><td>6</td><td>30</td><td>livadă</td><td>3,14</td></tr>
+<tr><td></td><td>10</td><td>47</td><td>livadă</td><td>4,39</td></tr>
+<tr><td></td><td></td><td>49</td><td>livadă</td><td>3,36</td></tr>
+<tr><td></td><td></td><td>49/3</td><td>livadă</td><td>3,25</td></tr>
+<tr><td></td><td>11</td><td>52</td><td>livadă</td><td>5,20</td></tr>
+<tr><td></td><td>12</td><td>60</td><td>livadă</td><td>2,94</td></tr>
+<tr><td></td><td></td><td>61</td><td>livadă</td><td>1,70</td></tr>
+<tr><td></td><td></td><td>61/2</td><td>livadă</td><td>2,15</td></tr>
+<tr><td></td><td>13</td><td>66</td><td>livadă</td><td>2,05</td></tr>
+<tr><td></td><td></td><td>66/2</td><td>livadă</td><td>1,69</td></tr>
+<tr><td></td><td>14</td><td>69</td><td>livadă</td><td>4,42</td></tr>
+<tr><td></td><td>15</td><td>73</td><td>livadă</td><td>1,37</td></tr>
+<tr><td></td><td></td><td>73/2</td><td>livadă</td><td>1,88</td></tr>
+<tr><td></td><td>16</td><td>81</td><td>livadă</td><td>4,28</td></tr>
+<tr><td></td><td>17</td><td>96/2</td><td>livadă</td><td>3,51</td></tr>
+<tr><td></td><td></td><td>97</td><td>livadă</td><td>3,64</td></tr>
+<tr><td></td><td></td><td>97/2</td><td>livadă</td><td>3,47</td></tr>
+<tr><td></td><td>18</td><td>105</td><td>livadă</td><td>0,30</td></tr>
+<tr><td></td><td></td><td>106/3</td><td>livadă</td><td>1,34</td></tr>
+<tr><td></td><td>34</td><td>278</td><td>livadă</td><td>3,02</td></tr>
+<tr><td></td><td>35</td><td>305</td><td>livadă</td><td>1,64</td></tr>
+<tr><td></td><td>36</td><td>310</td><td>livadă</td><td>2,37</td></tr>
+<tr><td></td><td></td><td>311</td><td>livadă</td><td>3,99</td></tr>
+<tr><td></td><td>37</td><td>318</td><td>livadă</td><td>2,00</td></tr>
+<tr><td></td><td>41</td><td>363</td><td>livadă</td><td>6,00</td></tr>
+<tr><td></td><td>82</td><td>943</td><td>livadă</td><td>1,42</td></tr>
+<tr><td></td><td></td><td>943/2</td><td>livadă</td><td>1,42</td></tr>
+<tr><td></td><td></td><td>943/4</td><td>livadă</td><td>1,42</td></tr>
+<tr><td></td><td>83</td><td>947</td><td>livadă</td><td>2,05</td></tr>
+<tr><td></td><td></td><td>947/2</td><td>livadă</td><td>2,05</td></tr>
+<tr><td></td><td></td><td>947/4</td><td>livadă</td><td>2,06</td></tr>
+<tr><td></td><td>85</td><td>955</td><td>livadă</td><td>0,33</td></tr>
+<tr><td></td><td></td><td>955/2</td><td>livadă</td><td>0,33</td></tr>
+<tr><td></td><td></td><td>955/4</td><td>livadă</td><td>0,34</td></tr>
+<tr><td></td><td>88</td><td>968</td><td>livadă</td><td>7,52</td></tr>
+<tr><td></td><td></td><td>968/1</td><td>livadă</td><td>0,05</td></tr>
+<tr><td></td><td>89</td><td>973/2</td><td>livadă</td><td>1,12</td></tr>
+<tr><td></td><td>100</td><td>1026</td><td>livadă</td><td>8,01</td></tr>
+<tr><td colspan="3">Total</td><td>livadă</td><td>110,79</td></tr>
+<tr><td colspan="3">TOTAL</td><td>livadă</td><td>164,79</td></tr>
+<tr><td colspan="3">TOTAL</td><td>AGRICOL</td><td>2.925,62</td></tr>
+<tr><td>Comuna Călărași (Muzeu, zonă protejată)</td><td>34</td><td>299</td><td>vegetație forestieră</td><td>12,43</td></tr>
+<tr><td colspan="3">Total</td><td>vegetație forestieră</td><td>12,43</td></tr>
+<tr><td>Comuna Călărași</td><td>80</td><td>934</td><td>ape, bălți</td><td>3,00</td></tr>
+<tr><td></td><td></td><td>935</td><td>ape, bălți</td><td>2,15</td></tr>
+<tr><td colspan="3">Total</td><td>ape, bălți</td><td>5,15</td></tr>
+<tr><td>Comuna Dăbuleni</td><td>16</td><td>77/5</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>77/6</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>78/4</td><td>drum</td><td>0,23</td></tr>
+<tr><td></td><td>19</td><td>88/1</td><td>drum</td><td>0,21</td></tr>
+<tr><td></td><td></td><td>88/4</td><td>drum</td><td>0,39</td></tr>
+<tr><td></td><td></td><td>88/5</td><td>drum</td><td>0,07</td></tr>
+<tr><td></td><td></td><td>88/11</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td>36</td><td>175</td><td>drum</td><td>0,46</td></tr>
+<tr><td></td><td>19</td><td>89/4</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>89/5</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>89/6</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>89/8</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>89/9</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>92/1</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>93/1</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td>19</td><td>93/3</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td>20</td><td>98/2</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>98/3</td><td>drum</td><td>0,18</td></tr>
+<tr><td></td><td>23</td><td>111/1</td><td>drum</td><td>0,23</td></tr>
+<tr><td></td><td></td><td>111/6</td><td>drum</td><td>0,35</td></tr>
+<tr><td></td><td>24</td><td>119/1</td><td>drum</td><td>0,23</td></tr>
+<tr><td></td><td></td><td>119/4</td><td>drum</td><td>0,34</td></tr>
+<tr><td></td><td>27</td><td>133/1</td><td>drum</td><td>0,23</td></tr>
+<tr><td></td><td></td><td>134/1</td><td>drum</td><td>0,25</td></tr>
+<tr><td></td><td>29</td><td>138</td><td>drum</td><td>0,51</td></tr>
+<tr><td></td><td></td><td>140</td><td>drum</td><td>0,51</td></tr>
+<tr><td></td><td>32</td><td>150/1</td><td>drum</td><td>0,10</td></tr>
+<tr><td></td><td>34</td><td>163/1</td><td>drum</td><td>0,35</td></tr>
+<tr><td></td><td>36</td><td>168</td><td>drum</td><td>4,10</td></tr>
+<tr><td></td><td></td><td>176</td><td>drum</td><td>0,46</td></tr>
+<tr><td></td><td>64</td><td>315/1</td><td>drum</td><td>2,15</td></tr>
+<tr><td></td><td></td><td>316</td><td>drum</td><td>1,40</td></tr>
+<tr><td colspan="3">Total</td><td>drumuri exploatare</td><td>14,13</td></tr>
+<tr><td>Comuna Călărași</td><td>4</td><td>16/1</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>16/3</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>17</td><td>drum</td><td>0,31</td></tr>
+<tr><td></td><td></td><td>25</td><td>drum</td><td>0,08</td></tr>
+<tr><td></td><td>5</td><td>28</td><td>drum</td><td>0,07</td></tr>
+<tr><td></td><td>6</td><td>31</td><td>drum</td><td>0,07</td></tr>
+<tr><td></td><td>7</td><td>34</td><td>drum</td><td>0,06</td></tr>
+<tr><td></td><td>8</td><td>37</td><td>drum</td><td>0,06</td></tr>
+<tr><td></td><td></td><td>42</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td>10</td><td>49/1</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>49/4</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>50</td><td>drum</td><td>0,31</td></tr>
+<tr><td></td><td>11</td><td>52/3</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>55</td><td>drum</td><td>0,31</td></tr>
+<tr><td></td><td>12</td><td>61/1</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>61/3</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>62</td><td>drum</td><td>0,24</td></tr>
+<tr><td></td><td>13</td><td>65/3</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>66/1</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>66/3</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>67</td><td>drum</td><td>0,30</td></tr>
+<tr><td></td><td>14</td><td>69/3</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>70/1</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>71</td><td>drum</td><td>0,30</td></tr>
+<tr><td></td><td>15</td><td>73/1</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>73/3</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>79</td><td>drum</td><td>0,42</td></tr>
+<tr><td></td><td>16</td><td>81/3</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>86/3</td><td>drum</td><td>0,23</td></tr>
+<tr><td></td><td></td><td>88</td><td>drum</td><td>0,45</td></tr>
+<tr><td></td><td>17</td><td>93</td><td>drum</td><td>0,32</td></tr>
+<tr><td></td><td></td><td>95/2</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>96/1</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>97/1</td><td>drum</td><td>0,10</td></tr>
+<tr><td></td><td></td><td>97/3</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>97/4</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>98</td><td>drum</td><td>0,40</td></tr>
+<tr><td></td><td>18</td><td>105/1</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>106/2</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td>18</td><td>106/4</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>107</td><td>drum</td><td>0,45</td></tr>
+<tr><td></td><td>19</td><td>109</td><td>drum</td><td>0,59</td></tr>
+<tr><td></td><td></td><td>115</td><td>drum</td><td>0,42</td></tr>
+<tr><td></td><td></td><td>117</td><td>drum</td><td>0,24</td></tr>
+<tr><td></td><td></td><td>123</td><td>drum</td><td>0,24</td></tr>
+<tr><td></td><td></td><td>126</td><td>drum</td><td>0,24</td></tr>
+<tr><td></td><td></td><td>130/1</td><td>drum</td><td>0,19</td></tr>
+<tr><td></td><td></td><td>133</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td></td><td>134/1</td><td>drum</td><td>0,05</td></tr>
+<tr><td></td><td></td><td>139/1</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>146</td><td>drum</td><td>0,47</td></tr>
+<tr><td></td><td></td><td>150</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td></td><td>152</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td></td><td>154</td><td>drum</td><td>0,50</td></tr>
+<tr><td></td><td>20</td><td>174</td><td>drum</td><td>3,40</td></tr>
+<tr><td>Comuna Călărași</td><td></td><td>176/1</td><td>drum</td><td>0,23</td></tr>
+<tr><td></td><td></td><td>177/1</td><td>drum</td><td>0,24</td></tr>
+<tr><td></td><td></td><td>177/3</td><td>drum</td><td>0,24</td></tr>
+<tr><td></td><td></td><td>178</td><td>drum</td><td>0,34</td></tr>
+<tr><td></td><td></td><td>180</td><td>drum</td><td>0,18</td></tr>
+<tr><td></td><td></td><td>182/1</td><td>drum</td><td>0,23</td></tr>
+<tr><td></td><td></td><td>183/1</td><td>drum</td><td>0,35</td></tr>
+<tr><td></td><td></td><td>185</td><td>drum</td><td>0,23</td></tr>
+<tr><td></td><td></td><td>187</td><td>drum</td><td>3,24</td></tr>
+<tr><td></td><td></td><td>201</td><td>drum</td><td>0,35</td></tr>
+<tr><td></td><td></td><td>203</td><td>drum</td><td>0,06</td></tr>
+<tr><td></td><td></td><td>203/1</td><td>drum</td><td>0,16</td></tr>
+<tr><td></td><td></td><td>205</td><td>drum</td><td>0,35</td></tr>
+<tr><td></td><td>21</td><td>207</td><td>drum</td><td>0,52</td></tr>
+<tr><td></td><td></td><td>210</td><td>drum</td><td>0,08</td></tr>
+<tr><td></td><td></td><td>213</td><td>drum</td><td>0,08</td></tr>
+<tr><td></td><td></td><td>214</td><td>drum</td><td>0,48</td></tr>
+<tr><td></td><td></td><td>215</td><td>drum</td><td>0,60</td></tr>
+<tr><td></td><td></td><td>217</td><td>drum</td><td>0,68</td></tr>
+<tr><td></td><td>22</td><td>220</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>222</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>224</td><td>drum</td><td>0,99</td></tr>
+<tr><td></td><td>23</td><td>226</td><td>drum</td><td>0,24</td></tr>
+<tr><td></td><td>24</td><td>228</td><td>drum</td><td>0,21</td></tr>
+<tr><td></td><td>25</td><td>230</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>232</td><td>drum</td><td>0,20</td></tr>
+<tr><td></td><td>26</td><td>234</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>236</td><td>drum</td><td>0,24</td></tr>
+<tr><td></td><td>27</td><td>238</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>240</td><td>drum</td><td>0,24</td></tr>
+<tr><td></td><td>28</td><td>242</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td>28</td><td>244</td><td>drum</td><td>0,22</td></tr>
+<tr><td></td><td>29</td><td>246</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>248</td><td>drum</td><td>0,22</td></tr>
+<tr><td></td><td>30</td><td>250</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>252</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>254</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td>31</td><td>256</td><td>drum</td><td>0,21</td></tr>
+<tr><td></td><td>33</td><td>262/5</td><td>drum</td><td>0,19</td></tr>
+<tr><td></td><td></td><td>262/7</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>262/9</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td>34</td><td>274/1</td><td>drum</td><td>1,15</td></tr>
+<tr><td></td><td></td><td>277</td><td>drum</td><td>0,24</td></tr>
+<tr><td></td><td></td><td>279/1</td><td>drum</td><td>0,08</td></tr>
+<tr><td></td><td></td><td>279/3</td><td>drum</td><td>0,10</td></tr>
+<tr><td></td><td></td><td>281</td><td>drum</td><td>0,32</td></tr>
+<tr><td></td><td></td><td>283</td><td>drum</td><td>0,32</td></tr>
+<tr><td></td><td></td><td>285</td><td>drum</td><td>0,32</td></tr>
+<tr><td>Comuna Călărași</td><td></td><td>287</td><td>drum</td><td>0,32</td></tr>
+<tr><td></td><td>35</td><td>303</td><td>drum</td><td>1,06</td></tr>
+<tr><td></td><td></td><td>305/1</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>306/6</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>307/1</td><td>drum</td><td>0,31</td></tr>
+<tr><td></td><td></td><td>307/2</td><td>drum</td><td>0,06</td></tr>
+<tr><td></td><td>36</td><td>309</td><td>drum</td><td>0,56</td></tr>
+<tr><td></td><td></td><td>311/1</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>312/5</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>312/7</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>312/9</td><td>drum</td><td>0,28</td></tr>
+<tr><td></td><td></td><td>310/2</td><td>drum</td><td>0,17</td></tr>
+<tr><td></td><td>37</td><td>316</td><td>drum</td><td>0,70</td></tr>
+<tr><td></td><td></td><td>319/1</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>320/1</td><td>drum</td><td>0,29</td></tr>
+<tr><td></td><td></td><td>320/6</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>320/8</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>321/1</td><td>drum</td><td>0,17</td></tr>
+<tr><td></td><td>38</td><td>324</td><td>drum</td><td>0,70</td></tr>
+<tr><td></td><td></td><td>326/2</td><td>drum</td><td>0,18</td></tr>
+<tr><td></td><td></td><td>327/1</td><td>drum</td><td>0,17</td></tr>
+<tr><td></td><td></td><td>328/4</td><td>drum</td><td>0,17</td></tr>
+<tr><td></td><td></td><td>328/6</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>328/8</td><td>drum</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>328/10</td><td>drum</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>329/1</td><td>drum</td><td>0,20</td></tr>
+<tr><td></td><td></td><td>329/5</td><td>drum</td><td>0,44</td></tr>
+<tr><td></td><td>39</td><td>341</td><td>drum</td><td>0,67</td></tr>
+<tr><td></td><td></td><td>345/2</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>40</td><td>349</td><td>drum</td><td>0,66</td></tr>
+<tr><td></td><td>40</td><td>352/2</td><td>drum</td><td>0,18</td></tr>
+<tr><td></td><td></td><td>357/2</td><td>drum</td><td>0,21</td></tr>
+<tr><td></td><td>41</td><td>359</td><td>drum</td><td>0,71</td></tr>
+<tr><td></td><td>80</td><td>931</td><td>drum</td><td>1,79</td></tr>
+<tr><td></td><td></td><td>936</td><td>drum</td><td>0,20</td></tr>
+<tr><td></td><td>81</td><td>938</td><td>drum</td><td>0,20</td></tr>
+<tr><td></td><td></td><td>940</td><td>drum</td><td>0,19</td></tr>
+<tr><td></td><td>82</td><td>942</td><td>drum</td><td>0,20</td></tr>
+<tr><td></td><td></td><td>944</td><td>drum</td><td>0,20</td></tr>
+<tr><td></td><td>83</td><td>948</td><td>drum</td><td>0,20</td></tr>
+<tr><td></td><td>84</td><td>950</td><td>drum</td><td>0,20</td></tr>
+<tr><td></td><td></td><td>951/1</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>951/3</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>951/5</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>952</td><td>drum</td><td>0,20</td></tr>
+<tr><td></td><td>85</td><td>954</td><td>drum</td><td>0,20</td></tr>
+<tr><td></td><td></td><td>955/1</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>955/3</td><td>drum</td><td>0,09</td></tr>
+<tr><td>Comuna Călărași</td><td></td><td>955/5</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>956</td><td>drum</td><td>0,20</td></tr>
+<tr><td></td><td>88</td><td>966</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td></td><td>968/3</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>968/4</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>969</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>89</td><td>971</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td></td><td>972/1</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>972/2</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>973/3</td><td>drum</td><td>0,16</td></tr>
+<tr><td></td><td></td><td>973/4</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>974</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>90</td><td>976</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>90</td><td>979</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>101</td><td>1031</td><td>drum</td><td>0,31</td></tr>
+<tr><td></td><td></td><td>1032/1</td><td>drum</td><td>0,13</td></tr>
+<tr><td></td><td></td><td>1033/1</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>102</td><td>1037</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>99</td><td>1024</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>100</td><td>1026/1</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>1026/2</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>1028</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td></td><td>1029</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>80</td><td>932/1</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>932/3</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td>81</td><td>939/1</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>939/3</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>939/5</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td>82</td><td>943/1</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>943/3</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>943/5</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td>83</td><td>946</td><td>drum</td><td>0,20</td></tr>
+<tr><td></td><td></td><td>947/1</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>947/3</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td></td><td>947/5</td><td>drum</td><td>0,09</td></tr>
+<tr><td></td><td>90</td><td>977/1</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>977/2</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td>91</td><td>981</td><td>drum</td><td>0,05</td></tr>
+<tr><td></td><td></td><td>983/1</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>983/2</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>985</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>92</td><td>986</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td></td><td>988/1</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>988/2</td><td>drum</td><td>0,14</td></tr>
+<tr><td></td><td></td><td>990</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>95</td><td>997</td><td>drum</td><td>0,13</td></tr>
+<tr><td></td><td></td><td>999/1</td><td>drum</td><td>0,10</td></tr>
+<tr><td></td><td></td><td>1001</td><td>drum</td><td>0,15</td></tr>
+<tr><td>Comuna Călărași</td><td>98</td><td>1014/1</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td></td><td>1016</td><td>drum</td><td>0,55</td></tr>
+<tr><td></td><td></td><td>1017</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td></td><td>1012</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>99</td><td>1019</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td></td><td>1021/1</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>102</td><td>1038/1</td><td>drum</td><td>0,13</td></tr>
+<tr><td></td><td></td><td>1039</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td>42</td><td>367</td><td>drum</td><td>0,68</td></tr>
+<tr><td></td><td></td><td>371/2</td><td>drum</td><td>0,15</td></tr>
+<tr><td></td><td></td><td>372/2</td><td>drum</td><td>0,18</td></tr>
+<tr><td colspan="3">Total</td><td>drumuri exploatare</td><td>52,36</td></tr>
+<tr><td>Comuna Amărăști de Jos</td><td>56</td><td>380</td><td>drum</td><td>0,52</td></tr>
+<tr><td></td><td></td><td>383</td><td>drum</td><td>0,25</td></tr>
+<tr><td></td><td>57</td><td>385</td><td>drum</td><td>0,45</td></tr>
+<tr><td></td><td>58</td><td>394</td><td>drum</td><td>4,05</td></tr>
+<tr><td></td><td>59</td><td>399</td><td>drum</td><td>0,46</td></tr>
+<tr><td></td><td>60</td><td>403</td><td>drum</td><td>0,69</td></tr>
+<tr><td colspan="3">Total</td><td>drumuri exploatare</td><td>6,42</td></tr>
+<tr><td>Comuna Dăneți</td><td>154</td><td>1372</td><td>drum</td><td>0,38</td></tr>
+<tr><td></td><td></td><td>1376</td><td>drum</td><td>0,46</td></tr>
+<tr><td></td><td>157</td><td>1390</td><td>drum</td><td>0,46</td></tr>
+<tr><td></td><td>158</td><td>1391</td><td>drum</td><td>0,46</td></tr>
+<tr><td colspan="3">Total</td><td>drumuri exploatare</td><td>1,76</td></tr>
+<tr><td colspan="3">TOTAL</td><td>DRUMURI EXPLOATARE</td><td>74,67</td></tr>
+<tr><td>Comuna Dăbuleni</td><td>16</td><td>78/5</td><td>curți, construcții</td><td>0,24</td></tr>
+<tr><td></td><td></td><td>78/8</td><td>curți, construcții</td><td>0,24</td></tr>
+<tr><td></td><td></td><td>80/1</td><td>curți, construcții</td><td>2,46</td></tr>
+<tr><td></td><td>19</td><td>88/11</td><td>curți, construcții</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>88/10</td><td>curți, construcții</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>88/13</td><td>curți, construcții</td><td>0,11</td></tr>
+<tr><td></td><td>19</td><td>88/7</td><td>curți, construcții</td><td>0,23</td></tr>
+<tr><td></td><td></td><td>88/8</td><td>curți, construcții</td><td>0,11</td></tr>
+<tr><td></td><td>20</td><td>99/1</td><td>curți, construcții</td><td>0,12</td></tr>
+<tr><td></td><td>34</td><td>162</td><td>curți, construcții</td><td>0,12</td></tr>
+<tr><td colspan="3">Total</td><td>curți, construcții</td><td>3,85</td></tr>
+<tr><td>Comuna Călărași</td><td>4</td><td>21/1</td><td>curți, construcții</td><td>1,07</td></tr>
+<tr><td></td><td>15</td><td>74/3</td><td>curți, construcții</td><td>0,19</td></tr>
+<tr><td></td><td>15</td><td>74/4</td><td>curți, construcții</td><td>0,12</td></tr>
+<tr><td></td><td></td><td>77/1</td><td>curți, construcții</td><td>0,26</td></tr>
+<tr><td></td><td>16</td><td>87/1</td><td>curți, construcții</td><td>0,26</td></tr>
+<tr><td></td><td>18</td><td>101</td><td>curți, construcții</td><td>0,33</td></tr>
+<tr><td></td><td></td><td>103/1</td><td>curți, construcții</td><td>0,11</td></tr>
+<tr><td></td><td></td><td>105/2</td><td>curți, construcții</td><td>0,03</td></tr>
+<tr><td></td><td></td><td>107/1</td><td>curți, construcții</td><td>0,07</td></tr>
+<tr><td></td><td>19</td><td>135/1</td><td>curți, construcții</td><td>0,56</td></tr>
+<tr><td></td><td></td><td>139</td><td>curți, construcții</td><td>2,48</td></tr>
+<tr><td></td><td></td><td>141</td><td>curți, construcții</td><td>0,84</td></tr>
+<tr><td></td><td></td><td>148</td><td>curți, construcții</td><td>0,45</td></tr>
+<tr><td></td><td>20</td><td>176</td><td>curți, construcții</td><td>0,35</td></tr>
+<tr><td></td><td></td><td>186</td><td>curți, construcții</td><td>0,15</td></tr>
+<tr><td></td><td>20</td><td>193</td><td>curți, construcții</td><td>0,35</td></tr>
+<tr><td></td><td>21</td><td>208/1</td><td>curți, construcții</td><td>0,17</td></tr>
+<tr><td></td><td>22</td><td>218/1</td><td>curți, construcții</td><td>0,18</td></tr>
+<tr><td></td><td>34</td><td>278/2</td><td>curți, construcții</td><td>0,10</td></tr>
+<tr><td></td><td>35</td><td>304/2</td><td>curți, construcții</td><td>0,17</td></tr>
+<tr><td></td><td>37</td><td>317/1</td><td>curți, construcții</td><td>0,17</td></tr>
+<tr><td></td><td></td><td>321/2</td><td>curți, construcții</td><td>0,11</td></tr>
+<tr><td></td><td>39</td><td>342/2</td><td>curți, construcții</td><td>0,18</td></tr>
+<tr><td></td><td></td><td>347/3</td><td>curți, construcții</td><td>0,20</td></tr>
+<tr><td></td><td>41</td><td>360/1</td><td>curți, construcții</td><td>0,17</td></tr>
+<tr><td></td><td></td><td>360/3</td><td>curți, construcții</td><td>2,51</td></tr>
+<tr><td></td><td></td><td>365/1</td><td>curți, construcții</td><td>0,20</td></tr>
+<tr><td></td><td>42</td><td>368/2</td><td>curți, construcții</td><td>0,17</td></tr>
+<tr><td></td><td>88</td><td>968/2</td><td>curți, construcții</td><td>0,06</td></tr>
+<tr><td></td><td>89</td><td>973/1</td><td>curți, construcții</td><td>0,30</td></tr>
+<tr><td></td><td>101</td><td>1034/1</td><td>curți, construcții</td><td>0,32</td></tr>
+<tr><td></td><td>90</td><td>978/1</td><td>curți, construcții</td><td>0,27</td></tr>
+<tr><td></td><td>91</td><td>984/1</td><td>curți, construcții</td><td>0,29</td></tr>
+<tr><td></td><td>92</td><td>988/4</td><td>curți, construcții</td><td>0,14</td></tr>
+<tr><td></td><td>95</td><td>1004</td><td>curți, construcții</td><td>0,20</td></tr>
+<tr><td></td><td>98</td><td>1013/1</td><td>curți, construcții</td><td>0,44</td></tr>
+<tr><td></td><td>99</td><td>1023/1</td><td>curți, construcții</td><td>0,17</td></tr>
+<tr><td></td><td>103</td><td>1040/1</td><td>curți, construcții</td><td>0,36</td></tr>
+<tr><td></td><td></td><td>1041</td><td>curți, construcții</td><td>0,22</td></tr>
+<tr><td></td><td>160</td><td>2030</td><td>curți, construcții</td><td>7,40</td></tr>
+<tr><td colspan="3">Total</td><td>curți, construcții</td><td>22,12</td></tr>
+<tr><td>Comuna Amărăști de Jos</td><td>57</td><td>388/1</td><td>curți, construcții</td><td>1,00</td></tr>
+<tr><td></td><td>38</td><td>282/1</td><td>curți construcții</td><td>0,89</td></tr>
+<tr><td colspan="3">Total</td><td>curți, construcții</td><td>1,89</td></tr>
+<tr><td colspan="3">TOTAL</td><td>CURȚI, CONSTRUCȚII</td><td>27,86</td></tr>
+<tr><td colspan="3">TOTAL</td><td>NEAGRICOL</td><td>120,11</td></tr>
+<tr><td colspan="3">Total comuna Dăbuleni</td><td>agricol + neagricol</td><td>1.083,18</td></tr>
+<tr><td colspan="3">Total comuna Călărași</td><td>agricol + neagricol</td><td>1.231,38</td></tr>
+<tr><td colspan="3">Total comuna Amărăști de Jos</td><td>agricol + neagricol</td><td>406,10</td></tr>
+<tr><td colspan="3">Total comuna Dăneți</td><td>agricol + neagricol</td><td>323,73</td></tr>
+<tr><td colspan="3">Total comuna Mârșani</td><td>agricol</td><td>1,34</td></tr>
+<tr><td colspan="3">TOTAL GENERAL</td><td></td><td>3.045,73*)</td></tr>
+</tbody>
+</table>
+
+\*) Suprafață înregistrată la Ministerul Finanțelor Publice sub nr. M.F. 115851
 
 4\. La anexa nr.7, numărul curent 18 și rubrica „TOTAL” se modifică și vor avea următorul cuprins:
 
-„18. | Stațiunea de Cercetare-Dezvoltare pentru i ; „18 Cultura Plantelor pe Nisipuri Dăbuleni Dăbuleni | Dolj 191
+<table>
+<tbody>
+<tr><td>......</td><td>............</td><td>............</td><td>............</td><td>............</td></tr>
+<tr><td>„18.</td><td>Stațiunea de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni</td><td>Dăbuleni</td><td>Dolj</td><td>19,11</td></tr>
+<tr><td>......</td><td>............</td><td>............</td><td>............</td><td>............</td></tr>
+<tr><td colspan="4">TOTAL</td><td>152,1473</td></tr>
+</tbody>
+</table>
 
-TOTAL 132,1473
+## 5. Anexa nr. 7.18 se modifică și va avea următorul cuprins:
 
-5, Anexa nr. 7.18 se modifică și va avea următorul cuprins:
+## „Anexa nr. 7.18
 
-„Anexa nr. 7.18
+Terenurile din domeniul public al statului, aflate în administrarea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, județul Dolj, aferente construcțiilor proprietate privată a statului/construcțiilor valorificate în baza Legii nr. 85/1992 privind vânzarea de locuințe și spații cu altă destinație construite din fondurile statului și din fondurile unităților economice sau bugetare de stat, republicată, cu modificările și completările ulterioare/construcțiilor proprietatea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, județul Dolj, care trec în domențul privat al statului și în administrarea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, județul Dolj
 
-Terenurile din domeniul public al statului, aflate în administrarea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, județul Dolj, aferente construcțiilor proprietate privată a statului/construcțiilor valorificate în baza Legii nr. 85/1992 privind vânzarea de locuințe și spații cu altă destinație construite din fondurile statului și din fondurile unităților economice sau bugetare de stat, republicată, cu modificările și completările ulterioare/construcțiilor proprietatea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, județul Dolj, care trec în domeniul privat al statului și în administrarea Stațiunii de Cercetare-Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, județul Dolj
+<table>
+<tbody>
+<tr><td rowspan="2">Locul unde este situat terenul</td><td colspan="4">Caracteristici tehnice ale terenului</td></tr>
+<tr><td>Tarlaua</td><td>Parcela</td><td>Categoria de folosință</td><td>Suprafața - ha -</td></tr>
+<tr><td>Oraș Dăbuleni</td><td>36</td><td>172/1</td><td>curți, construcții</td><td>1,00</td></tr>
+<tr><td></td><td>208</td><td>1479</td><td>curți, construcții</td><td>4,79</td></tr>
+<tr><td colspan="3">Total</td><td>curți, construcții</td><td>5,79</td></tr>
+<tr><td>Comuna Călărași</td><td>10</td><td>49/5</td><td>curți, construcții</td><td>0,49</td></tr>
+<tr><td></td><td>19</td><td>148</td><td>curți, construcții</td><td>0,45</td></tr>
+<tr><td></td><td>33</td><td>264</td><td>curți, construcții</td><td>1,66</td></tr>
+<tr><td></td><td>35</td><td>305/3</td><td>curți, construcții</td><td>1,04</td></tr>
+<tr><td></td><td>39</td><td>347/1</td><td>curți, construcții</td><td>0,25</td></tr>
+<tr><td></td><td>103</td><td>1041</td><td>curți, construcții</td><td>0,10</td></tr>
+<tr><td></td><td>160</td><td>2030/1</td><td>curți, construcții</td><td>5,50</td></tr>
+<tr><td colspan="3">Total</td><td>curți, construcții</td><td>9,49</td></tr>
+<tr><td>Comuna Daneți</td><td>157</td><td>1387</td><td>curți, construcții</td><td>1,00</td></tr>
+<tr><td colspan="3">Total</td><td>curți, construcții</td><td>1,00</td></tr>
+<tr><td>Comuna Mîrșani</td><td>52</td><td>223/1</td><td>curți, construcții</td><td>0,67</td></tr>
+<tr><td></td><td>76</td><td>496/2</td><td>curți, construcții</td><td>0,67</td></tr>
+<tr><td></td><td>91</td><td>586/2</td><td>curți, construcții</td><td>0,66</td></tr>
+<tr><td></td><td></td><td></td><td>curți, construcții</td><td>0,83**)</td></tr>
+<tr><td colspan="3">Total</td><td>curți, construcții</td><td>2,83</td></tr>
+<tr><td colspan="4">TOTAL GENERAL</td><td>19,11*)</td></tr>
+</tbody>
+</table>
 
-Locul unde Caracteristici tehnice ale terenului este situat Tarlaua Parcela Categoria de folosință Suprafața terenul - ha» Oraș Dăbuleni | 36 1721 curți, construcții 1,00 208 1479 curți, construcții 4,79 Total curți, construcții 5,9 Caras 10 49/5 curți, construcții 0,49 19 148 curți, construcții 0,45 33 264 curți, construcții 1,66 35 305/3 curți, construcții 1,04 39 3471 curți, construcții 0,25
-
-103 1041 curți, construcții 0,10 160 2030/1 curți, construcții 5,50 Total curți, construcții 9,49 Comuna Daneți | 157 | 1387 curți, construcții 1,00 Total curți, construcții 1,00 Comuna 52 223/1 curți, construcții 0,67 Miîrșani 76 496/2 curți, construcții 0,67 91 5862 curți, construcții 0,66 curți, construcții 0,83\*\*) Total curți, construcții 2,83 TOTAL GENERAL 19,11%)
-
-\*) Suprafață de teren care provine din suprafața de teren înregistrată cu nr. M.F. 115851 + Suprafață de teren de 0,83 ha, al cărui nr. de inventar INVPPS se va atribui ulterior, la înscrierea în domeniul privat al statului;
+\*) Suprafață de teren care provine din suprafața de teren înregistrată cu nr. M.F. 115851 + Suprafață de teren de 0,83 ha, al cărui nr. de inventar înVPPS se va atribui ulterior, la înscrierea în domeniul privat al statului;
 
 \*\*) Suprafață de teren al cărui nr. de inventar INVPPS se va atribui ulterior, la înscrierea în domeniul privat al statului;
 
 6\. După anexa nr.10.2 se introduc 3 noi anexe, anexele nr.11, 11.1 și 11.2, având conținutul cuprins în anexele nr.1-3 la prezenta lege.
 
-Art.Hl.- În termen de 60 de zile de la intrarea în vigoare a prezentei legi, prin hotărâre de Guvern emisă la inițiativa Ministerului Agriculturii și Dezvoltării Rurale, la propunerea Academiei de Științe Agricole și Silvice „Gheorghe lonescu-Șișești”, institutele se reorganizează.
+Art.II.- În termen de 60 de zile de la intrarea în vigoare a prezentei legi, prin hotărâre de Guvern emisă la inițiativa Ministerului Agriculturii și Dezvoltării Rurale, la propunerea Academiei de Științe Agricole și Silvice „Gheorghe Ionescu-Șișești”, institutele se reorganizează.
 
 Acest proiect de lege a fost adoptat de Senat în ședința din 12 iunie 2023, cu respectarea prevederilor articolului 76 alineatul (1) din Constituția României, republicată.
 
-p- PREȘEDINTELE SENATULUI
+p. PREȘEDINTELE SENATULUI
 
 Alina-Ștefania Gorghiu
 
-Anexa nr.1 (Anexa nr. 1] la Legea nr. 45/2009)
-
 Suprafața de teren din domeniul privat al statului, aflată în administrarea Stațiunii de Cercetare Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, aferentă construcțiilor care intră sub incidența Legii nr.85/1992 privind vânzarea de locuințe și spații cu altă destinație construite din fondurile statului și din fondurile unităților economice sau bugetare de stat, republicată, cu modificările și completările ulterioare, care trece în domeniul privat al comunei Călărași, județul Dolj în vederea aplicării art.36 alin.(2) din Legea fondului funciar nr.18/1991, republicată, cu modificările și completările ulterioare
 
-Caracteristici tehnice ale terenului Locul unde este situat terenul Tarlaua Parcela Categoria de folosință Suprafața -ha-Comuna Călărași 160 2030/2 curți, construcții 1,35 Total curți, construcții 1,35%)
+<table>
+<tbody>
+<tr><td rowspan="2">Locul unde este situat terenul</td><td colspan="4">Caracteristici tehnice ale terenului</td></tr>
+<tr><td>Tarlaua</td><td>Parcela</td><td>Categoria de folosință</td><td>Suprafața - ha -</td></tr>
+<tr><td>Comuna Călărași</td><td>160</td><td>2030/2</td><td>curți, construcții</td><td>1,35</td></tr>
+<tr><td colspan="3">Total</td><td>curți, construcții</td><td>1,35*)</td></tr>
+</tbody>
+</table>
 
 \*) Suprafață înregistrată la Ministerul Finanțelor Publice sub nr. M.F. 115851
-
-Anexa nr.2
-
-(4nexa nr. 11.1 la Legea nr. 45/2009)
 
 Suprafața de teren din domeniul public al statului, aflată în administrarea Stațiunii de Cercetare Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, care trece în domeniul public al comunei Amărăștii de Jos, județul Dolj
 
-Locul unde este situat Suprafață de Tarla Parcela Categoria de folosință teren terenul -ha-: 8,42 Comuna Amărăștii de Jos \_ 1371 arabil Ă . 0,89
-
-28 137 curți, construcții
-
-28 137 drum 1,03 TOTAL GENERAL 11,34%)
+<table>
+<tbody>
+<tr><td>Locul unde este situat terenul</td><td>Tarla</td><td>Parcela</td><td>Categoria de folosință</td><td>Suprafață de teren -ha-</td></tr>
+<tr><td>Comuna Amărăștii de Jos</td><td>29</td><td>137/1</td><td>arabil</td><td>9,42</td></tr>
+<tr><td></td><td>28</td><td>137</td><td>curți, construcții</td><td>0,89</td></tr>
+<tr><td></td><td>28</td><td>137</td><td>drum</td><td>1,03</td></tr>
+<tr><td colspan="4">TOTAL GENERAL</td><td>11,34*)</td></tr>
+</tbody>
+</table>
 
 \*) Suprafață înregistrată la Ministerul Finanțelor Publice sub nr. M.F. 115851
 
-Anexa nr. 3
-
-(dnexa nr. 11.2 la Legea nr. 45/2009)
-
 Suprafața de teren din domeniul privat al statului, aflată în administrarea Stațiunii de Cercetare Dezvoltare pentru Cultura Plantelor pe Nisipuri Dăbuleni, care trece în domeniul privat al comunei Amărăștii de Jos, județul Dolj
 
-de este sit: Locul unde este situat Tarla Parcela | Categoria de folosință Suprafață de terenul teren -ha-Comuna Amărăștii de Jos 29 141 curți, construcții 10,84 TOTAL GENERAL 10,84\*)
+| Locul unde este situat terenul | Tarla | Parcela | Categoria de folosință | Suprafață de teren -ha- |
+| --- | --- | --- | --- | --- |
+| Comuna Amărăștii de Jos | 29 | 141 | curți, construcții | 10,84 |
+| TOTAL GENERAL |  |  |  | 10,84\*) |
 
 \*) Suprafață înregistrată la Ministerul Finanțelor Publice sub nr. M.F. 115851

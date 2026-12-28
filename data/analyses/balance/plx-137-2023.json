@@ -1,0 +1,80 @@
+{
+  "slug": "plx-137-2023",
+  "billId": "Pl-x 137/2023",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-28T09:31:51.256Z",
+  "basis": {
+    "text": "SF-4A946E7E",
+    "baseline": "54f2ef7a31100879",
+    "analysis": 8,
+    "prompt": 2
+  },
+  "riskScore": 8,
+  "input": {
+    "textChars": 1964,
+    "memoChars": 14750,
+    "baseline": {
+      "file": "data/baseline/plx-137-2023.json",
+      "key": "54f2ef7a31100879",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect deturnat complet de la tema inițială, care introduce două infracțiuni vagi și riscă neconstituționalitatea.",
+  "good": [
+    {
+      "text": "Comunitățile mici primesc o protecție suplimentară împotriva păcănelelor: legea pedepsește penal funcționarea fără adeverința de peste 15.000 de locuitori și eliberarea de adeverințe contrare datelor recensământului.",
+      "article": "art. unic pct. 1 (art. 348¹)",
+      "quote": "care atestă amplasarea spațiului într-o localitate cu o populație mai mare de 15000 de locuitori, constituie infracțiune și se pedepsește cu închisoare de la 3 luni la un an sau cu amendă.",
+      "weight": 2
+    },
+    {
+      "text": "Locatarii și vecinii sunt feriți de dosare penale deschise din oficiu de poliție în certuri private, deoarece urmărirea penală pentru tulburarea locuinței pornește doar la plângerea prealabilă a victimei.",
+      "article": "art. unic pct. 2 (art. 371¹ alin. (3))",
+      "quote": "Acțiunea penală se pune în mișcare la plângerea prealabilă a persoanei vătămate.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Vecinii, proprietarii sau chiriașii riscă până la 5 ani de închisoare (fără alternativă cu amendă la alin. 2) pentru certuri sau zgomot, deoarece textul nu definește concret ce fapte tulbură ori împiedică folosința locuinței.",
+      "article": "art. unic pct. 2 (art. 371¹ alin. (1)–(2))",
+      "quote": "Fapta prin care se împiedică folosința normală a locuinței prin punerea titularului dreptului de folosință în situația de a nu-și putea exercita în mod firesc dreptul său, se pedepsește cu închisoare de la unu la 5 ani.",
+      "weight": 3
+    },
+    {
+      "text": "Operatorii de săli de jocuri riscă închisoare până la 1 an sau amendă doar pentru lipsa adeverinței de la primărie, chiar în orașe mari unde legea le permite să funcționeze, fără termen de eliberare sau reguli tranzitorii.",
+      "article": "art. unic pct. 1 (art. 348¹ alin. (1))",
+      "quote": "Desfășurarea activității cu mijloace de joc de tip slot-machine fără adeverință, eliberată de primăria în a cărei rază teritorială se află spațiul propus",
+      "weight": 3
+    },
+    {
+      "text": "Funcționarii și primarii riscă închisoare de la 6 luni la 3 ani (fără amendă) pentru adeverințe neconforme cu datele INS, dar textul vizează generic „primăria”, nu stabilește cine răspunde și nu separă eroarea de falsul intenționat.",
+      "article": "art. unic pct. 1 (art. 348¹ alin. (2))",
+      "quote": "Eliberarea de către primărie a adeverinței ce atestă numărul de locuitori cu nerespectarea datelor furnizate de Institutul Național de Statistică rezultate din ultimul recensământ al populației și locuințelor, constituie infracțiune",
+      "weight": 3
+    },
+    {
+      "text": "Proiectul abandonează complet tema inițială despre conducerea tractoarelor fără permis și introduce două infracțiuni fără motivare ori corelare cu alte legi, riscând neconstituționalitatea pentru ocolirea votului din ambele camere.",
+      "article": "art. unic",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Scăpări de redactare: art. 371¹ nu are titlu, spre deosebire de restul Codului penal, iar textul conține virgule greșite între subiect și predicat și formulări care repetă aceeași idee („folosința normală... în mod firesc”).",
+      "article": "art. unic pct. 1–2",
+      "quote": "punerea titularului dreptului de folosință în situația de a nu-și putea exercita în mod firesc dreptul său, se pedepsește cu închisoare",
+      "weight": 1
+    }
+  ],
+  "fix": null,
+  "quotes": {
+    "checked": 6,
+    "verified": 6,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

@@ -32,10 +32,10 @@
   "consensus": {
     "riskScore": 2,
     "riskLevel": "green",
-    "plainTitle": "Părinții prematurilor din terapie intensivă: acces gratuit, oricând, cel puțin 2 ore pe zi lângă copil",
+    "plainTitle": "Părinții prematurilor din terapie intensivă: acces gratuit, oricând, 2 ore pe zi lângă copil",
     "summaryTlDr": "Lege benefică: părinții copiilor din terapie intensivă neonatală și din secțiile de prematuri trec de la vizite de 5-10 minute la un drept prin lege de a sta lângă copil 2 ore pe zi, gratuit, la orice oră, în spitalele publice și private. Riscurile reale sunt de redactare: cele 2 ore pot fi citite ca plafon, iar suspendările generale ale accesului pe tot spitalul nu au garanții de motivare.",
     "initiatorClaim": "Inițiatorii spun că, din cauza Ordinului MS nr. 3.670/2022, părintele unui prematur din terapie intensivă e tratat ca un vizitator oarecare, cu 5-10 minute, uneori cu acces interzis. Vor să recunoască prin lege prezența părinților ca parte a îngrijirii, cu o durată minimă garantată și motive limitate de restrângere.",
-    "realityCheck": "Art. 169¹ obligă orice spital, public sau privat, să permită gratuit, la cererea unui părinte, accesul la orice oră și prezența lângă nou-născut cel puțin în practică 2 ore cumulate pe zi, cu alternarea părinților. Accesul poate fi restrâns doar temporar, pentru un act medical, un risc concret sau o măsură epidemiologică, iar în cazurile individuale medicul trebuie să noteze motivul, să-l comunice părintelui și să reevalueze cel puțin o dată la 24 de ore. Chichițele: textul nu spune „cel puțin două ore” (doar expunerea de motive o spune), garanțiile de motivare nu se aplică restricțiilor colective, nu există sancțiune pentru refuz, iar finanțarea e „în limita creditelor aprobate”, deci fără bani dedicați.",
+    "realityCheck": "Art. 169¹ obligă orice spital, public sau privat, să permită gratuit, la cererea unui părinte, accesul la orice oră și prezența lângă nou-născut 2 ore cumulate pe zi, cu alternarea părinților. Accesul poate fi restrâns doar temporar, pentru un act medical, un risc concret sau o măsură epidemiologică, iar în cazurile individuale medicul trebuie să noteze motivul, să-l comunice părintelui și să reevalueze cel puțin o dată la 24 de ore. Chichițele: textul nu spune „cel puțin două ore” (doar expunerea de motive o spune), garanțiile de motivare nu se aplică restricțiilor colective, nu există sancțiune pentru refuz, iar finanțarea e „în limita creditelor aprobate”, deci fără bani dedicați.",
     "affectedGroups": [
       "Sănătate & Educație",
       "Justiție & Drepturi Civile",
@@ -151,5 +151,38 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:16:33.650Z",
+    "checkedAt": "2026-12-28T12:19:01.316Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Părinții prematurilor din terapie intensivă: acces gratuit, oricând, cel puțin 2 ore pe zi lângă copil",
+        "proofs": [
+          {
+            "wrong": "cel puțin 2 ore pe zi",
+            "why": "Textul garantează două ore cumulate în 24 de ore, fără să spună că acestea sunt un minimum, deci pot fi citite și ca plafon.",
+            "quote": "posibilitatea prezenței lângă copil timp de două ore cumulate în 24 de ore",
+            "article": "art. I, art. 169¹ alin. (1)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Art. 169¹ obligă orice spital, public sau privat, să permită gratuit, la cererea unui părinte, accesul la orice oră și prezența lângă nou-născut cel puțin în practică 2 ore cumulate pe zi, cu alternarea părinților. Accesul poate fi restrâns doar temporar, pentru un act medical, un risc concret sau o măsură epidemiologică, iar în cazurile individuale medicul trebuie să noteze motivul, să-l comunice părintelui și să reevalueze cel puțin o dată la 24 de ore. Chichițele: textul nu spune „cel puțin două ore” (doar expunerea de motive o spune), garanțiile de motivare nu se aplică restricțiilor colective, nu există sancțiune pentru refuz, iar finanțarea e „în limita creditelor aprobate”, deci fără bani dedicați.",
+        "proofs": [
+          {
+            "wrong": "cel puțin în practică 2 ore",
+            "why": "Textul prevede două ore cumulate în 24 de ore, fără să le stabilească drept minimum, așa cum recunoaște chiar câmpul mai jos.",
+            "quote": "posibilitatea prezenței lângă copil timp de două ore cumulate în 24 de ore",
+            "article": "art. I, art. 169¹ alin. (1)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

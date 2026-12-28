@@ -1,4 +1,4 @@
-## CÂTRE,
+CÂTRE,
 
 ## BIROUL PERMANENT AL SENATULUI
 
@@ -8,4 +8,4 @@
 
 De asemenea, adresăm rugămintea de a solicita avizele Consiliului Legislativ , Consiliului Economic și Social și Consiliului Suprem de Apărare al Țării.
 
-Senator AUR- Ștefan Geamănu
+## Senator AUR- Ștefan Geamănu

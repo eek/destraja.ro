@@ -1,0 +1,128 @@
+{
+  "slug": "plx-223-2024",
+  "billId": "PL-x 223/2024",
+  "updatedAt": "2026-12-28T08:52:02.835Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L081FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Amendă pentru șoferii care staționează cu motorul pornit în orașe",
+      "summaryTlDr": "Șoferii care stau pe loc voluntar peste 5 minute cu motorul pornit, în orașe și municipii, riscă o amendă din clasa I, cea mai ușoară. Scopul e legitim, dar excepțiile sunt prea puține și scrise neglijent: nu apar gerul, canicula sau pasagerii vulnerabili.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/200/20/3/se252.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3.3,
+      "riskLevel": "green",
+      "plainTitle": "Amendă dacă ții motorul pornit cu mașina parcată în oraș",
+      "summaryTlDr": "Este o măsură anti-poluare legitimă, ieftină și folosită pe scară largă în Europa, cu o sancțiune modestă. Textul e însă scris neglijent: articolul care interzice și articolul care sancționează descriu fapte diferite, iar lipsa unei excepții pentru caniculă sau ger poate pune oameni în pericol.",
+      "scores": {
+        "agy": 4,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul nu a schimbat nimic de fond: rămâne interzisă staționarea cu motorul pornit în orașe",
+      "summary": "Regulile au rămas aceleași: în orașe și municipii nu ai voie să staționezi cu motorul termic pornit, cu câteva excepții. S-au schimbat doar antetul, formula de adoptare și semnatarul, pentru că proiectul e considerat adoptat de Senat în forma inițială.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Fără excepții pentru ger, caniculă, copii, bolnavi sau echipamente medicale în mașină",
+            "major": true,
+            "article": "art. 63 alin. (7)"
+          },
+          {
+            "text": "Taxiurile, curierii, autocarele și camioanele aflate în pauză nu sunt exceptate",
+            "major": true,
+            "article": "art. 63 alin. (7)"
+          },
+          {
+            "text": "Amenda cere oprirea motorului, obligație pe care art. 63 nu o formulează clar",
+            "major": true,
+            "article": "art. 99 alin. (1) pct. 19"
+          },
+          {
+            "text": "Excepțiile vizează „interdicția staționării”, nu motorul pornit, și pot fi înțelese greșit",
+            "major": true,
+            "article": "art. 63 alin. (7)"
+          },
+          {
+            "text": "Lista vehiculelor exceptate se încheie cu „etc.” și poate fi interpretată diferit",
+            "major": true,
+            "article": "art. 63 alin. (7) lit. c)"
+          },
+          {
+            "text": "Interdicția nu se aplică în comune, nici lângă școli sau spitale",
+            "major": true,
+            "article": "art. 63 alin. (6)"
+          },
+          {
+            "text": "Primele 5 minute cu motorul pornit rămân, în practică, permise",
+            "major": false,
+            "article": "art. 63 alin. (6)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Interzice staționarea cu motorul termic pornit în orașe și municipii",
+            "major": true,
+            "article": "art. 63 alin. (6)"
+          },
+          {
+            "text": "Sancțiunea e amendă din clasa I, fără puncte de penalizare sau suspendarea permisului",
+            "major": true,
+            "article": "art. 99 alin. (1) pct. 19"
+          },
+          {
+            "text": "Exceptează vehiculele cu semnale speciale, cele frigorifice și cele cu echipamente active",
+            "major": true,
+            "article": "art. 63 alin. (7)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 3,
+        "same": 0.79
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "dae6012ee32b070d",
+        "b": "b09a68d5cddac55a",
+        "findings": "05f85b6d04abb48f",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-28T08:52:02.835Z"
+    }
+  ]
+}

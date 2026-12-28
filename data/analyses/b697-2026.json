@@ -32,10 +32,10 @@
   "consensus": {
     "riskScore": 1.7,
     "riskLevel": "green",
-    "plainTitle": "Corectarea unei trimiteri greșite: autorizațiile de construire din București trec de la sectoare la Primăria Generală",
+    "plainTitle": "Confirmarea corectării unei trimiteri greșite: autorizațiile de construire din București trec din 2028 de la sectoare la Primăria Generală",
     "summaryTlDr": "Lege tehnică și utilă, fără victime. Textul consolidat arată însă că trimiterea a fost deja înlocuită cu art. 131 și 133 prin Rectificarea nr. 169/2026, publicată în MO nr. 862 din 14.10.2026. Proiectul nu mai schimbă practic nimic în text, dar confirmă prin lege o corectură făcută pe o cale pe care chiar Legea 24/2000 o interzice pentru modificări de fond.",
     "initiatorClaim": "Inițiatorii spun că art. 584 alin. (2) trimite greșit la art. 132 și 134, în loc de art. 131 și 133. Din cauza acestei erori, transferul către primarul general al emiterii certificatelor de urbanism și a autorizațiilor de construire, votat la referendumul din 2024, nu ar avea temei legal valid.",
-    "realityCheck": "Proiectul înlocuiește trimiterea la art. 132 și 134 cu trimiterea la art. 131 și 133. Nimeni nu pierde un drept, un loc de muncă sau bani din cauza acestei legi: primarii de sector pierd competența de a emite autorizații de construire de la 1 noiembrie 2028, dar asta prevede deja Codul în vigoare, nu proiectul. Expunerea de motive ignoră faptul că forma consolidată conține deja trimiterea corectă, introdusă prin Rectificarea nr. 169/2026. Proiectul devine astfel o confirmare legislativă a unei rectificări care a modificat conținutul normativ, lucru interzis de art. 71 alin. (2) din Legea nr. 24/2000. Confirmarea e utilă, pentru că elimină riscul ca actele de transfer să fie contestate.",
+    "realityCheck": "Proiectul confirmă înlocuirea trimiterii la art. 132 și 134 cu trimiterea la art. 131 și 133. Nimeni nu pierde un drept, un loc de muncă sau bani din cauza acestei legi: primarii de sector pierd competența de a emite autorizații de construire de la 1 noiembrie 2028, dar asta prevede deja Codul în vigoare, nu proiectul. Expunerea de motive ignoră faptul că forma consolidată conține deja trimiterea corectă, introdusă prin Rectificarea nr. 169/2026. Proiectul devine astfel o confirmare legislativă a unei rectificări care a modificat conținutul normativ, lucru interzis de art. 71 alin. (2) din Legea nr. 24/2000. Confirmarea e utilă, pentru că elimină riscul ca actele de transfer să fie contestate.",
     "affectedGroups": [
       "Proprietari & Imobiliare",
       "IMM & Antreprenori",
@@ -150,5 +150,44 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-16T08:29:31.575Z",
+    "checkedAt": "2026-12-28T12:22:59.317Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Corectarea unei trimiteri greșite: autorizațiile de construire din București trec de la sectoare la Primăria Generală",
+        "proofs": [
+          {
+            "wrong": "Corectarea unei trimiteri greșite",
+            "why": "Trimiterea greșită a fost deja înlocuită în legea în vigoare, iar proiectul doar confirmă prin lege corectura existentă.",
+            "quote": "sintagma: competențele și atribuțiile prevăzute la art. 132 și 134 a fost înlocuită de RECTIFICAREA nr. 169 din 5 august 2026",
+            "article": "nota la art. 584 din Legea nr. 169/2026"
+          },
+          {
+            "wrong": "trec de la sectoare",
+            "why": "Transferul nu se produce la adoptarea proiectului, ci abia de la 1 noiembrie 2028.",
+            "quote": "Începând cu data de 1 noiembrie 2028, în cadrul aparatului de specialitate al primarului general al municipiului București",
+            "article": "art. 584 alin. (1) din Legea nr. 169/2026"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Proiectul înlocuiește trimiterea la art. 132 și 134 cu trimiterea la art. 131 și 133. Nimeni nu pierde un drept, un loc de muncă sau bani din cauza acestei legi: primarii de sector pierd competența de a emite autorizații de construire de la 1 noiembrie 2028, dar asta prevede deja Codul în vigoare, nu proiectul. Expunerea de motive ignoră faptul că forma consolidată conține deja trimiterea corectă, introdusă prin Rectificarea nr. 169/2026. Proiectul devine astfel o confirmare legislativă a unei rectificări care a modificat conținutul normativ, lucru interzis de art. 71 alin. (2) din Legea nr. 24/2000. Confirmarea e utilă, pentru că elimină riscul ca actele de transfer să fie contestate.",
+        "proofs": [
+          {
+            "wrong": "înlocuiește trimiterea",
+            "why": "Legea în vigoare trimite deja la art. 131 și 133, iar proiectul reproduce identic acest text, fără să înlocuiască ceva față de legea de acum.",
+            "quote": "De la data prevăzută la alin. (1), competențele și atribuțiile prevăzute la art. 131 și 133, exercitate de primarii de sector",
+            "article": "art. 584 alin. (2) din Legea nr. 169/2026, forma în vigoare"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

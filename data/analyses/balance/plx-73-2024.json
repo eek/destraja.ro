@@ -1,0 +1,83 @@
+{
+  "slug": "plx-73-2024",
+  "billId": "Pl-x 73/2024",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-28T09:28:48.847Z",
+  "basis": {
+    "text": "SF-F52BC8FB",
+    "baseline": "1b567b7d5acedc27",
+    "analysis": 8,
+    "prompt": 2
+  },
+  "riskScore": 8,
+  "input": {
+    "textChars": 2569,
+    "memoChars": 3129,
+    "baseline": {
+      "file": "data/baseline/plx-73-2024.json",
+      "key": "1b567b7d5acedc27",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Proiect scurt, problematic în ansamblu: permite vânzarea nelimitată de carne de porc din gospodării fără autorizare, evidență a animalelor sau înregistrare fiscală, cu riscuri sanitare și contradicții majore.",
+  "good": [
+    {
+      "text": "Gospodăriile de subzistență care cresc porci rămân legate de înregistrarea în sistemul oficial al animalelor (SNIIA), util pentru urmărirea și oprirea focarelor de pestă porcină.",
+      "article": "art. 35 alin. (2)",
+      "quote": "Creșterea porcinelor poate fi făcută de către persoane fizice în cadrul exploatațiilor noncomerciale de subzistență, înregistrate în Sistemul Național de Identificare și Înregistrare a Animalelor – SNIIA",
+      "weight": 1
+    },
+    {
+      "text": "Familiile care cresc porci doar pentru consumul propriu primesc confirmarea clară în lege că nu au nevoie de atestat de producător și carnet de comercializare.",
+      "article": "art. 35 alin. (3)",
+      "quote": "Persoanele fizice care doresc să crească porcine exclusiv pentru consum familial, în gospodării țărănești și în alte gospodării ale populației, nu sunt obligate să obțină atestatul de producător și carnetul de comercializare",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Cumpărătorii și crescătorii riscă carne necontrolată și focare de pestă: față de legea actuală, cu autorizare veterinară, se permite vânzarea nelimitată de carne din gospodărie fără autorizare și fără evidența animalelor.",
+      "article": "art. 35 alin. (4)",
+      "quote": "fiind permisă reproducția în aceste exploatații, iar carnea și produsele din carne rezultate în urma sacrificării acestora pot fi destinate consumului în gospodăria proprie și se pot comercializa",
+      "lawQuote": "către exploatații de tip gospodăresc și comerciale de tip familial, precum și către abatoare, au obligația de a solicita autorizarea sanitar-veterinară la direcția sanitară veterinară și pentru siguranța alimentelor județeană",
+      "weight": 3
+    },
+    {
+      "text": "Fermierii autorizați și măcelăriile suferă concurență neloială, iar bugetul pierde taxe: vânzătorii din gospodării sunt scutiți de autorizare și înregistrare fiscală fără limită de volum, creând haos fiscal.",
+      "article": "art. 35 alin. (4)",
+      "quote": "Aceste persoane fizice nu se vor autoriza și înregistra fiscal și nu se vor înregistra în SNIJA.",
+      "weight": 3
+    },
+    {
+      "text": "Micii crescători riscă amenzi arbitrare din cauza regulilor contradictorii: alin. (1) și (2) cer autorizare veterinară și înregistrare în SNIIA, iar alin. (4) le elimină fără să arate cine intră la fiecare regulă.",
+      "article": "art. 35 alin. (1), (2) și (4)",
+      "quote": "Persoanele fizice neînregistrate la oficiul registrului comerțului din cadrul exploatațiilor comerciale de tip familial, care doresc să crească porcine atât pentru consum familial, cât și pentru comercializare",
+      "lawQuote": "Persoanele fizice neînregistrate la oficiul registrului comerțului din cadrul exploatațiilor comerciale de tip familial, care doresc să crească porcine atât pentru consum familial, cât și pentru comercializare",
+      "weight": 2
+    },
+    {
+      "text": "Gospodăriile care cresc porci doar pentru familie primesc obligația neclară de a lua o adeverință de la medicul veterinar, fără reguli privind conținutul, costul, valabilitatea sau legătura cu înregistrarea animalelor.",
+      "article": "art. 35 alin. (3)",
+      "quote": "nu sunt obligate să obțină atestatul de producător și carnetul de comercializare, ci doar eliberarea unei Adeverințe de către medicul veterinar.",
+      "weight": 2
+    },
+    {
+      "text": "Textul are erori de redactare: folosește acronimul nedefinit și greșit „SNIJA” în loc de „SNIIA” și păstrează neschimbat termenul vechi de 6 luni de la intrarea în vigoare a legii din 2023.",
+      "article": "art. 35 alin. (1) și (4)",
+      "quote": "au obligația de a solicita autorizarea sanitar-veterinară la direcția sanitară veterinară și pentru siguranța alimentelor județeană, respectiv a municipiului București, în maximum 6 luni de la intrarea în vigoare a prezentei legi.",
+      "lawQuote": "respectiv a municipiului București, în maximum 6 luni de la intrarea în vigoare a prezentei legi.",
+      "weight": 1
+    }
+  ],
+  "fix": null,
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

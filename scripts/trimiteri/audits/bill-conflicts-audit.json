@@ -5,10 +5,10 @@
   "pre_fix_tp": 45,
   "pre_fix_fp": 1,
   "pre_fix_precision": 0.9783,
-  "total_audited": 148,
-  "tp": 139,
+  "total_audited": 157,
+  "tp": 148,
   "fp": 9,
-  "precision": 0.9392,
+  "precision": 0.9427,
   "fixed_false_positives": [
     {
       "conflict_kind": "concurrent_unit_modification",
@@ -4965,6 +4965,375 @@
       "note": "Proiectele stabilesc termene și reguli de aplicare diferite: cel mult 3 zile lucrătoare de la depășire (PL-x 439/2026) față de 25 de zile de la prima zi a lunii următoare (PL-x 571/2023).",
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-25",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0149",
+      "natural_key": "concurrent_insert_collision|lege-45-2009|art-54/alin-7|plx-177-2026,plx-311-2026,plx-395-2021,plx-411-2022,plx-420-2023,plx-83-2023",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-45-2009",
+      "target_cite": "Legea nr. 45/2009",
+      "target_unit_id": "art-54/alin-7",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-177-2026",
+          "bill_id": "PL-x 177/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_senat_se196.pdf",
+          "pdf_page": "1",
+          "summary": "Scoate un teren de 0,2387 ha din București din administrarea Stațiunii de Cercetare-Dezvoltare pentru Pomicultură Băneasa, pentru a fi transmis Institutului de Stat pentru Testarea și Înregistrarea Soiurilor."
+        },
+        {
+          "slug": "plx-311-2026",
+          "bill_id": "PL-x 311/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_senat_se342.pdf",
+          "pdf_page": "2",
+          "summary": "Trece un teren de 53,2382 ha, administrat de Stațiunea de Cercetare-Dezvoltare Agricolă Oradea, din domeniul public al statului în proprietatea publică a municipiului Oradea."
+        },
+        {
+          "slug": "plx-395-2021",
+          "bill_id": "PL-x 395/2021",
+          "op": "introduce",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_camera_cd39521.pdf",
+          "pdf_page": "1",
+          "summary": "Transmite un teren de 50,3278 ha, aflat în domeniul public al statului, din administrarea IBNA Balotești în administrarea IBA București."
+        },
+        {
+          "slug": "plx-411-2022",
+          "bill_id": "Pl-x 411/2022",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_camera_cd41122.pdf",
+          "pdf_page": "1",
+          "summary": "Transmite un teren de 2,2073 ha, administrat de Stațiunea de Cercetare-Dezvoltare Agricolă Turda, în domeniul public al municipiului Turda și în administrarea Consiliului Local."
+        },
+        {
+          "slug": "plx-420-2023",
+          "bill_id": "PL-x 420/2023",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_senat_se473.pdf",
+          "pdf_page": "1",
+          "summary": "Înscrie în anexa nr. 7.18 un teren de 0,83 ha identificat în Cartea Funciară nr. 17 a comunei Mârșani, județul Dolj."
+        },
+        {
+          "slug": "plx-83-2023",
+          "bill_id": "PL-x 83/2023",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_camera_cd08323.pdf",
+          "pdf_page": "1",
+          "summary": "Transmite un teren de 20 ha, administrat de Stațiunea de Cercetare-Dezvoltare Agricolă Suceava, în domeniul public al municipiului Suceava pentru construirea unui ansamblu arhiepiscopal."
+        }
+      ],
+      "note": "Fiecare proiect introduce art. 54 alin. (7) pentru alt teren: București (PL-x 177/2026), Oradea (PL-x 311/2026), Balotești (PL-x 395/2021), Turda (PL-x 411/2022), Mârșani (PL-x 420/2023) și Suceava (PL-x 83/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-28",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0150",
+      "natural_key": "concurrent_insert_collision|cod-fiscal-2015|art-76/alin-4/lit-z|plx-137-2022,plx-202-2024,plx-697-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-76/alin-4/lit-z",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-137-2022",
+          "bill_id": "Pl-x 137/2022",
+          "op": "introduce",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl158.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce lit. z) la art. 76 alin. (4) din Codul fiscal pentru veniturile din salarii și asimilate salariilor primite de ambii părinți care au cel puțin 3 copii."
+        },
+        {
+          "slug": "plx-202-2024",
+          "bill_id": "PL-x 202/2024",
+          "op": "introduce",
+          "unit_id": "art-ii/pct-2",
+          "pdf_file": "forma_senat_se230.pdf",
+          "pdf_page": "3",
+          "summary": "Introduce lit. z) la art. 76 alin. (4) din Codul fiscal pentru indemnizația de hrană primită de lucrătorii mobili prevăzuți în HG nr. 38/2008."
+        },
+        {
+          "slug": "plx-697-2026",
+          "bill_id": "Pl-x 697/2026",
+          "op": "introduce",
+          "unit_id": "art-i",
+          "pdf_file": "forma_initiatorului_pl789.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce lit. z) la art. 76 alin. (4) din Codul fiscal pentru contravaloarea chiriei în limita a 1.000 lei/lună primită de salariatul student de până la 26 de ani, în anumite condiții."
+        }
+      ],
+      "note": "Litera z) este propusă pentru categorii diferite: salariile părinților cu cel puțin 3 copii (Pl-x 137/2022), indemnizația de hrană a lucrătorilor mobili (PL-x 202/2024) și chiria salariaților studenți (Pl-x 697/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-28",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0151",
+      "natural_key": "concurrent_insert_collision|cod-fiscal-2015|art-18^1|plx-261-2023,plx-424-2023",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-18^1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-261-2023",
+          "bill_id": "Pl-x 261/2023",
+          "op": "introduce",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl283.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce un impozit de 1% aplicat cifrei de afaceri pentru contribuabilii cu venituri anuale de peste 250.000.000 lei care au un profit brut impozabil sub 10% din venituri."
+        },
+        {
+          "slug": "plx-424-2023",
+          "bill_id": "Pl-x 424/2023",
+          "op": "introduce",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl481.pdf",
+          "pdf_page": "1",
+          "summary": "Introduce un impozit de 5% aplicat veniturilor pentru contribuabilii cu activități în domeniul produselor petroliere și gazelor naturale care au venituri anuale de peste 50.000.000 lei."
+        }
+      ],
+      "note": "Propunerile dau noului art. 18^1 regimuri diferite: impozit de 1% pe cifra de afaceri pentru firme mari (Pl-x 261/2023), respectiv 5% pe venituri în petrol și gaze (Pl-x 424/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-28",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0152",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-157/alin-2|b789-2026,plx-156-2024,plx-202-2024,plx-645-2024",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-157/alin-2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b789-2026",
+          "bill_id": "B789/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_initiatorului_26b789FG.PDF",
+          "pdf_page": "1",
+          "summary": "Scoate voucherele de vacanță din excepția privind baza de calcul al CASS, păstrând supuse contribuției doar tichetele de masă."
+        },
+        {
+          "slug": "plx-156-2024",
+          "bill_id": "Pl-x 156/2024",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl204.pdf",
+          "pdf_page": "1",
+          "summary": "Exclude din baza de calcul al CASS sumele de la noul art. 140 alin. (4) și elimină excepția pentru tichetele de masă și voucherele de vacanță."
+        },
+        {
+          "slug": "plx-202-2024",
+          "bill_id": "PL-x 202/2024",
+          "op": "modifica",
+          "unit_id": "art-ii/pct-6",
+          "pdf_file": "forma_senat_se230.pdf",
+          "pdf_page": "5",
+          "summary": "Exclude din baza de calcul al CASS indemnizația de hrană a lucrătorilor mobili de la art. 76 alin. (4) lit. z), păstrând excepția pentru tichetele de masă și voucherele de vacanță."
+        },
+        {
+          "slug": "plx-645-2024",
+          "bill_id": "Pl-x 645/2024",
+          "op": "modifica",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_initiatorului_pl729.pdf",
+          "pdf_page": "2",
+          "summary": "Exclude din baza de calcul al CASS sumele de la art. 76 alin. (4) lit. a), unde include biletele de valoare, și elimină excepția pentru tichetele de masă și voucherele de vacanță."
+        }
+      ],
+      "note": "Textele stabilesc scutiri diferite de la CASS: voucherele de vacanță (B789/2026), o deducere salarială (Pl-x 156/2024), indemnizația de hrană din transporturi (PL-x 202/2024) sau biletele de valoare (Pl-x 645/2024).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-28",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0153",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-48/alin-2|plx-119-2026,plx-358-2023",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-48/alin-2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-119-2026",
+          "bill_id": "PL-x 119/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_senat_se104.pdf",
+          "pdf_page": "1",
+          "summary": "Permite persoanelor juridice române să opteze pentru impozitul pe veniturile microîntreprinderilor începând cu anul fiscal următor celui în care îndeplinesc condițiile de la art. 47 alin. (1)."
+        },
+        {
+          "slug": "plx-358-2023",
+          "bill_id": "Pl-x 358/2023",
+          "op": "modifica",
+          "unit_id": "art-i/pct-7",
+          "pdf_file": "forma_initiatorului_pl400.pdf",
+          "pdf_page": "2",
+          "summary": "Prevede aplicarea obligatorie a impozitului pe veniturile microîntreprinderilor de către persoanele juridice române începând cu anul fiscal următor celui în care îndeplinesc condițiile de la art. 47."
+        }
+      ],
+      "note": "Impozitul pe veniturile microîntreprinderilor este opțional, cu trimitere la art. 47 alin. (1) (PL-x 119/2026), față de aplicarea obligatorie, cu trimitere la întregul art. 47 (Pl-x 358/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-28",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0154",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-48/alin-3|plx-119-2026,plx-358-2023",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-48/alin-3",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-119-2026",
+          "bill_id": "PL-x 119/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_senat_se104.pdf",
+          "pdf_page": "1",
+          "summary": "Permite firmelor nou-înființate să opteze pentru impozitul pe veniturile microîntreprinderilor din primul an, dacă îndeplinesc condițiile de la art. 47 alin. (1) lit. d) și h) la înregistrare și pe cea de la lit. g) în termen de 90 de zile."
+        },
+        {
+          "slug": "plx-358-2023",
+          "bill_id": "Pl-x 358/2023",
+          "op": "modifica",
+          "unit_id": "art-i/pct-9",
+          "pdf_file": "forma_initiatorului_pl400.pdf",
+          "pdf_page": "2",
+          "summary": "Obligă firmele nou-înființate să plătească impozit pe veniturile microîntreprinderilor din primul an, dacă îndeplinesc condiția de la art. 47 alin. (1) lit. d) la înregistrare."
+        }
+      ],
+      "note": "Regimul de microîntreprindere pentru firmele noi ar fi opțional, cu condițiile lit. d), h) și g) în 90 de zile (PL-x 119/2026), ori obligatoriu, doar cu condiția lit. d) (Pl-x 358/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-28",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0155",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-490|plx-176-2026,plx-343-2023",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-490",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-176-2026",
+          "bill_id": "PL-x 176/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-10",
+          "pdf_file": "forma_senat_se189.pdf",
+          "pdf_page": "4",
+          "summary": "Rescrie art. 490 și adaugă alin. (2), stabilind că în București autoritățile subdiviziunilor colectează și virează integral impozitele, taxele și amenzile locale către bugetul local al municipiului."
+        },
+        {
+          "slug": "plx-343-2023",
+          "bill_id": "PL-x 343/2023",
+          "op": "modifica",
+          "unit_id": "art-ii",
+          "pdf_file": "forma_senat_se389.pdf",
+          "pdf_page": "2",
+          "summary": "Rescrie art. 490 și adaugă alin. (2), scutind autoritățile locale de responsabilitatea colectării amenzilor și penalizărilor a căror executare silită este preluată de ANAF."
+        }
+      ],
+      "note": "Ambele rescriu art. 490 cu câte un alin. (2) diferit: virarea veniturilor locale de subdiviziunile Bucureștiului (PL-x 176/2026) față de exceptarea amenzilor preluate de ANAF (PL-x 343/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-28",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0156",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-494/alin-8|b739-2026,plx-176-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-494/alin-8",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b739-2026",
+          "bill_id": "B739/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_initiatorului_26b739FG.PDF",
+          "pdf_page": "2",
+          "summary": "Modifică art. 494 alin. (8) astfel încât impozitul pe spectacole și amenzile aferente să constituie venituri la bugetul local al unității administrativ-teritoriale unde are loc competiția sportivă, eliminând manifestările artistice și alte activități distractive."
+        },
+        {
+          "slug": "plx-176-2026",
+          "bill_id": "PL-x 176/2026",
+          "op": "modifica",
+          "unit_id": "art-i/pct-11",
+          "pdf_file": "forma_senat_se189.pdf",
+          "pdf_page": "5",
+          "summary": "Modifică art. 494 alin. (8) păstrând referirea la manifestarea artistică, competiția sportivă și altă activitate distractivă și adaugă că, la nivelul municipiului București, aceste sume constituie venituri la bugetul local al municipiului București."
+        }
+      ],
+      "note": "Un proiect restrânge prevederea doar la competițiile sportive (B739/2026), iar celălalt păstrează și manifestările artistice ori activitățile distractive și trimite veniturile din București la bugetul local al municipiului (PL-x 176/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-28",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0157",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-77|plx-478-2021,plx-740-2022",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-77",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-478-2021",
+          "bill_id": "Pl-x 478/2021",
+          "op": "modifica",
+          "unit_id": "art-iv",
+          "pdf_file": "forma_initiatorului_pl615.pdf",
+          "pdf_page": "3",
+          "summary": "Acordă deducerea personală din venitul brut lunar salariaților cu venit de până la 5.000 lei care au copii minori în întreținere, în sume fixe între 1.000 și 3.000 lei."
+        },
+        {
+          "slug": "plx-740-2022",
+          "bill_id": "Pl-x 740/2022",
+          "op": "modifica",
+          "unit_id": "art-i/pct-1",
+          "pdf_file": "forma_initiatorului_pl900.pdf",
+          "pdf_page": "1",
+          "summary": "Stabilește deducerea personală din venitul net lunar la un procent progresiv din salariul minim brut pe țară, crescând de la 25% în 2023 la 100% începând din 2026."
+        }
+      ],
+      "note": "Un proiect leagă deducerea personală de venitul brut maxim și numărul de copii în întreținere (Pl-x 478/2021), iar celălalt o aplică din venitul net ca procent din salariul minim (Pl-x 740/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-28",
       "method": "gemini_vision_pdf_pages"
     }
   ],

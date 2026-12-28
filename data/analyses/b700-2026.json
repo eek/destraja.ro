@@ -35,7 +35,7 @@
     "plainTitle": "Dosarul penal în format electronic devine gratuit pentru cei cercetați și avocații lor",
     "summaryTlDr": "Lege scurtă și favorabilă cetățenilor: suspecții, inculpații, părțile și avocații lor nu mai plătesc pe pagină pentru fișierele unui dosar penal deja scanat, ci cel mult suportul de stocare (de exemplu un stick). Nu ia nimănui vreun drept; singurii care pierd sunt parchetele și instanțele, care rămân fără încasările din tarife. Are câteva imprecizii de redactare, ușor de corectat.",
     "initiatorClaim": "Inițiatorii vor ca accesul la propriul dosar penal să nu depindă de bani. Ei invocă un caz real în care copia electronică a unui dosar de 149.719 pagini a costat aproape 30.000 lei, ca efect al tarifului de 0,20 lei/pagină stabilit prin Ordinul PG nr. 17/2014, modificat prin Ordinul nr. 247/2025. Invocă și art. 7 din Directiva 2012/13/UE.",
-    "realityCheck": "Acum, art. 94 alin. (2) CPP prevede că fotocopiile se obțin pe cheltuiala clientului, iar Ministerul Public tarifează și copiile electronice la pagină. Noul alin. (2¹) face gratuite consultarea în format electronic și copiile electronice, cu excepția suportului de stocare, dacă acesta este cerut. Prin alin. (8), regula se aplică avocaților, părților și subiecților procesuali principali. Copiile pe hârtie rămân cu plată. Restricțiile de acces din alin. (4) nu se schimbă, iar legea nu obligă autoritățile să scaneze dosarele care există doar pe hârtie.",
+    "realityCheck": "Acum, art. 94 alin. (2) CPP prevede că fotocopiile se obțin pe cheltuiala clientului, iar Ministerul Public tarifează și copiile electronice la pagină. Noul alin. (2¹) face gratuite consultarea în format electronic și copiile electronice, cu excepția suportului de stocare, dacă acesta este cerut. Prin alin. (8), regula se aplică avocaților, părților și subiecților procesuali principali. Copiile pe hârtie rămân cu plată. Restricțiile de acces din alin. (4) nu se schimbă, iar legea nu spune clar dacă autoritățile trebuie să scaneze dosarele care există doar pe hârtie.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Toți cetățenii"
@@ -146,5 +146,50 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-16T08:32:09.009Z",
+    "checkedAt": "2026-12-28T12:17:56.282Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Acum, art. 94 alin. (2) CPP prevede că fotocopiile se obțin pe cheltuiala clientului, iar Ministerul Public tarifează și copiile electronice la pagină. Noul alin. (2¹) face gratuite consultarea în format electronic și copiile electronice, cu excepția suportului de stocare, dacă acesta este cerut. Prin alin. (8), regula se aplică avocaților, părților și subiecților procesuali principali. Copiile pe hârtie rămân cu plată. Restricțiile de acces din alin. (4) nu se schimbă, iar legea nu obligă autoritățile să scaneze dosarele care există doar pe hârtie.",
+        "proofs": [
+          {
+            "wrong": "legea nu obligă autoritățile să scaneze",
+            "why": "Textul face gratuită furnizarea copiilor electronice ale actelor din dosar și nu o limitează la actele deja scanate. Nici nu impune, nici nu exclude expres scanarea, deci întrebarea rămâne neclară, nu tranșată.",
+            "quote": "precum și furnizarea de copii ale acestora în format electronic se realizează cu titlu gratuit",
+            "article": "art. unic pct. 1 (art. 94 alin. (2¹) CPP)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Trebuie scanate gratuit dosarele care există doar pe hârtie?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Legea nu obligă autoritățile să scaneze dosarele care există doar pe hârtie.",
+            "said": "Restricțiile de acces din alin. (4) nu se schimbă, iar legea nu obligă autoritățile să scaneze dosarele care există doar pe hârtie."
+          },
+          {
+            "model": "agy",
+            "says": "Textul nu clarifică dacă parchetele trebuie să scaneze gratuit un dosar ținut doar pe hârtie.",
+            "said": "Textul nu clarifică însă dacă parchetele sunt obligate să scaneze gratuit un dosar ținut doar pe hârtie"
+          },
+          {
+            "model": "codex",
+            "says": "Gratuitatea copiei electronice nu lămurește singură dacă autoritatea trebuie să digitalizeze actele pe hârtie.",
+            "said": "Gratuitatea unei copii electronice nu clarifică, singură, dacă autoritatea trebuie să transforme orice document pe hârtie în fișier electronic."
+          }
+        ],
+        "text": "Noul alin. (2¹) face gratuită furnizarea copiilor electronice ale actelor din dosar. Nu le limitează la cele deja scanate și nu pomenește scanarea. Întrebarea rămâne deschisă. Au dreptate Gemini și ChatGPT.",
+        "article": "art. unic pct. 1 (art. 94 alin. (2¹) CPP)",
+        "quote": "precum și furnizarea de copii ale acestora în format electronic se realizează cu titlu gratuit"
+      }
+    ]
   }
 }

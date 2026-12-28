@@ -32,7 +32,7 @@
   "consensus": {
     "riskScore": 2,
     "riskLevel": "green",
-    "plainTitle": "Firmele care pierd o licitație publică primesc dosarul pe e-mail, nu doar la ghișeu",
+    "plainTitle": "Firmele care pierd o licitație publică primesc dosarul în format electronic, nu doar la ghișeu",
     "summaryTlDr": "Lege tehnică și utilă: nu ia nimic nimănui, ci obligă autoritățile să trimită electronic, în o zi lucrătoare, documentele pe care ofertanții au deja dreptul să le vadă, plus decizia prin care unele au fost declarate confidențiale. Riscurile sunt doar de redactare: nu spune pe ce canal se trimit documentele și lasă loc de interpretare la deciziile de confidențialitate.",
     "initiatorClaim": "Inițiatorii spun că dreptul de acces la dosarul achiziției din art. 217 alin. (6) este golit de conținut când ofertantul poate doar să consulte și să copieze de mână mii de pagini la sediul autorității, în timp ce termenul de contestare este de 7 sau 10 zile. Vor contestații întemeiate pe documente, nu formulate „de principiu”.",
     "realityCheck": "Proiectul are două obligații noi, ambele pentru autoritățile contractante. Prima: dosarul achiziției se întocmește și se păstrează în format electronic (alin. 1¹). A doua: la cerere, ofertantul primește în o zi lucrătoare copia electronică a documentelor accesibile, împreună cu deciziile de confidențialitate (alin. 6¹). Sfera informațiilor accesibile și regimul confidențialității din art. 57 și art. 217 alin. (5)-(6) nu se schimbă. Neclarități: canalul de transmitere (SEAP sau e-mail) nu e precizat. Formula „după caz” poate fi folosită de autorități care nu au emis o decizie formală de confidențialitate ca să nu transmită nimic. Nu se corelează nici cu legile achizițiilor sectoriale și concesiunilor.",
@@ -146,5 +146,26 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:39:38.779Z",
+    "checkedAt": "2026-12-28T12:20:02.166Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Firmele care pierd o licitație publică primesc dosarul pe e-mail, nu doar la ghișeu",
+        "proofs": [
+          {
+            "wrong": "pe e-mail",
+            "why": "Proiectul cere transmiterea unei copii în format electronic, dar nu spune că se trimite pe e-mail; canalul nu e stabilit.",
+            "quote": "transmiterea către solicitant, în termenul prevăzut la alin. (6), a copiei în format electronic a documentelor și informațiilor la care acesta are acces",
+            "article": "art. I pct. 2 (art. 217 alin. (6¹))"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

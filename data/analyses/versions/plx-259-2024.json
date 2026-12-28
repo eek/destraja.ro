@@ -1,0 +1,113 @@
+{
+  "slug": "plx-259-2024",
+  "billId": "PL-x 259/2024",
+  "updatedAt": "2026-12-28T08:53:45.430Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L181FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Bani în plus pentru analizele gravidelor și lăuzelor, dar pe un text de lege depășit",
+      "summaryTlDr": "Gravidele și lăuzele ar putea primi mai ușor analize și ecografii decontate, fiindcă laboratoarele ar primi bani suplimentari după fiecare lună. Scopul este bun, dar textul rescrie o formă veche a legii și trebuie corectat înainte de vot.",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/200/50/9/se297.pdf",
+      "source": "cdep.ro",
+      "riskScore": 3.7,
+      "riskLevel": "green",
+      "plainTitle": "Analizele pentru gravide și lăuze, decontate peste plafonul lunar al laboratoarelor",
+      "summaryTlDr": "Scopul e util și benign: gravidele și lăuzele ar primi analize decontate în afara plafonului lunar și în maximum 5 zile lucrătoare. Problema e că textul adoptat de Senat în aprilie 2024 a rămas în urma legii. Dacă e adoptat neadaptat, rescrie alin.(1) peste reforma din Legea 163/2025 și produce suprapuneri și costuri nebugetate.",
+      "scores": {
+        "agy": 5,
+        "claude": 3,
+        "codex": 3
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a păstrat neschimbată regula de decontare; diferă doar formulele de tehnică legislativă",
+      "summary": "Textul care stabilește cine primește investigații decontate suplimentar este același. S-au schimbat doar antetul, formula de adoptare, semnăturile și o mențiune tehnică. Pentru pacienți și furnizori, efectele și neclaritățile rămân aceleași.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Boli cronice: regim diferit față de alin. (4)-(5), care limitează investigațiile decontate suplimentar",
+            "major": true,
+            "article": "art. IX alin. (1)"
+          },
+          {
+            "text": "Condiția externării sau izolării poate fi citită ca aplicându-se și gravidelor",
+            "major": true,
+            "article": "art. IX alin. (1)"
+          },
+          {
+            "text": "Termenul de 5 zile e nesigur pentru gravide: alin. (2) vorbește despre „afecțiuni”",
+            "major": false,
+            "article": "art. IX alin. (2)"
+          },
+          {
+            "text": "Reintroduce COVID-19, scos din alin. (1) prin Legea 163/2025",
+            "major": false,
+            "article": "art. IX alin. (1)"
+          },
+          {
+            "text": "Schimbă trimiterea la ghidurile medicale față de textul în vigoare",
+            "major": false,
+            "article": "art. IX alin. (1)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Investigațiile din ambulatoriu pentru gravide și lăuze primesc decontare suplimentară lunară",
+            "major": true,
+            "article": "art. IX alin. (1)"
+          },
+          {
+            "text": "Bolnavii cronici enumerați ar avea decontare suplimentară pentru toate investigațiile paraclinice",
+            "major": true,
+            "article": "art. IX alin. (1)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 4,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "f04a7b3b06043178",
+        "b": "6e0705760682d4c6",
+        "findings": "00dbd76ac6213e8c",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-28T08:53:45.430Z"
+    }
+  ]
+}

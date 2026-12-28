@@ -35,7 +35,7 @@
     "plainTitle": "Firmele care își modernizează utilajele vechi pot scuti de impozit profitul investit, la fel ca la utilajele noi",
     "summaryTlDr": "Proiectul nu ia nimic nimănui. Firmele care plătesc impozit pe profit primesc o scutire opțională și pentru modernizarea mașinilor pe care le folosesc deja, cu filtre solide anti-abuz. Riscurile reale sunt de redactare și de previzibilitate: nu se știe din start dacă e nevoie de notificare la Comisia Europeană, iar costul bugetar nu e confirmat.",
     "initiatorClaim": "Inițiatorul spune că acum scutirea profitului reinvestit (art. 22 Cod fiscal) se dă doar pentru active noi (alin. 7). Astfel, o firmă care modernizează un strung existent, de exemplu cu comandă numerică, e dezavantajată față de una care cumpără utilaj nou, deși rezultatul tehnologic e același. Vrea ca regimul fiscal să nu mai încline decizia între cele două variante.",
-    "realityCheck": "Proiectul introduce alin. (7¹)–(7⁵) la art. 22. Scutirea se extinde la costurile de modernizare care majorează valoarea echipamentelor din subgrupa 2.1, deținute sau în leasing financiar și folosite deja de contribuabil. Sunt excluse reparațiile care doar readuc parametrii inițiali, partea acoperită de granturi și costurile deja scutite. Dacă grantul vine ulterior, scutirea se recalculează. Nimeni nu pierde un drept. Singura obligație nouă apare pentru cine alege facilitatea: păstrează utilajul jumătate din durata rămasă (maximum 5 ani), altfel plătește impozitul plus accesorii, potrivit regulii existente din alin. (8). Chichițele: (i) alin. (7⁵) poate amâna sau anula efectiv scutirea, pentru că, dacă e ajutor de stat notificabil, se aplică doar lucrărilor începute după autorizarea Comisiei; asta intră în conflict cu art. II alin. (2), care admite lucrările în curs; (ii) proba „parametrilor inițiali” la utilaje vechi poate genera dispute cu ANAF.",
+    "realityCheck": "Proiectul introduce alin. (7¹)–(7⁵) la art. 22. Scutirea se extinde la costurile de modernizare care majorează valoarea echipamentelor din subgrupa 2.1, deținute sau în leasing financiar și folosite deja de contribuabil. Sunt excluse reparațiile care doar readuc parametrii inițiali, partea acoperită de granturi și costurile deja scutite. Dacă grantul vine ulterior, scutirea se recalculează și firma plătește diferența. Nimeni nu pierde un drept. Obligațiile noi apar doar pentru cine alege facilitatea: păstrează utilajul jumătate din durata rămasă (maximum 5 ani), altfel plătește impozitul plus accesorii, potrivit regulii existente din alin. (8). Chichițele: (i) alin. (7⁵) poate amâna sau anula efectiv scutirea, pentru că, dacă e ajutor de stat notificabil, se aplică doar lucrărilor începute după autorizarea Comisiei; asta intră în conflict cu art. II alin. (2), care admite lucrările în curs; (ii) proba „parametrilor inițiali” la utilaje vechi poate genera dispute cu ANAF.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
@@ -151,5 +151,52 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:23:39.464Z",
+    "checkedAt": "2026-12-28T12:17:18.537Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Proiectul introduce alin. (7¹)–(7⁵) la art. 22. Scutirea se extinde la costurile de modernizare care majorează valoarea echipamentelor din subgrupa 2.1, deținute sau în leasing financiar și folosite deja de contribuabil. Sunt excluse reparațiile care doar readuc parametrii inițiali, partea acoperită de granturi și costurile deja scutite. Dacă grantul vine ulterior, scutirea se recalculează. Nimeni nu pierde un drept. Singura obligație nouă apare pentru cine alege facilitatea: păstrează utilajul jumătate din durata rămasă (maximum 5 ani), altfel plătește impozitul plus accesorii, potrivit regulii existente din alin. (8). Chichițele: (i) alin. (7⁵) poate amâna sau anula efectiv scutirea, pentru că, dacă e ajutor de stat notificabil, se aplică doar lucrărilor începute după autorizarea Comisiei; asta intră în conflict cu art. II alin. (2), care admite lucrările în curs; (ii) proba „parametrilor inițiali” la utilaje vechi poate genera dispute cu ANAF.",
+        "proofs": [
+          {
+            "wrong": null,
+            "why": "Lipsea faptul că, la un grant primit ulterior pentru aceleași costuri, firma plătește diferența de impozit.",
+            "quote": "contribuabilul recalculează scutirea și adaugă diferența la impozitul pe profit al perioadei în care finanțarea a fost acordată",
+            "article": "art. I, art. 22 alin. (7²) din Codul fiscal",
+            "found": "codex"
+          },
+          {
+            "wrong": "Singura obligație nouă apare",
+            "why": "Păstrarea utilajului nu e singura obligație nouă: cine alege facilitatea trebuie și să țină evidența distinctă a costurilor și să plătească diferența la un grant ulterior.",
+            "quote": "Contribuabilul evidențiază distinct pentru fiecare investiție costurile eligibile și consemnează în documentația tehnică parametrii inițiali ai echipamentului",
+            "article": "art. I, art. 22 alin. (7³) din Codul fiscal"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Ce plătește firma dacă primește ulterior un grant",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Singura obligație nouă pentru cine alege scutirea este să păstreze utilajul o anumită perioadă.",
+            "said": "Singura obligație nouă apare pentru cine alege facilitatea: păstrează utilajul jumătate din durata rămasă (maximum 5 ani)"
+          },
+          {
+            "model": "codex",
+            "says": "Firmele plătesc diferențe de impozit și dacă primesc ulterior granturi pentru aceleași costuri, nu doar dacă vând utilajul prea devreme.",
+            "said": "vor plăti diferențe de impozit dacă primesc ulterior granturi pentru aceleași costuri sau încalcă obligația de păstrare"
+          }
+        ],
+        "text": "Textul obligă firma care primește ulterior un grant pentru aceleași costuri să refacă scutirea și să adauge diferența la impozitul perioadei respective. Are dreptate ChatGPT.",
+        "article": "art. I, art. 22 alin. (7²) din Codul fiscal",
+        "quote": "contribuabilul recalculează scutirea și adaugă diferența la impozitul pe profit al perioadei în care finanțarea a fost acordată"
+      }
+    ]
   }
 }

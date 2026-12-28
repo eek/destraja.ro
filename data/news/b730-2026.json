@@ -1,13 +1,12 @@
 {
   "slug": "b730-2026",
   "billId": "B730/2026",
-  "checkedAt": "2026-12-21T15:33:20.410Z",
+  "checkedAt": "2026-12-28T10:25:16.465Z",
   "indexCheckedAt": "2026-12-23T16:20:14.398Z",
   "models": {
     "agy": "ok",
     "claude": "ok",
-    "codex": "ok",
-    "index": "ok"
+    "codex": "ok"
   },
   "articles": [
     {
@@ -54,9 +53,11 @@
       "publishedAt": "2026-12-19",
       "foundBy": [
         "index",
-        "agy"
+        "agy",
+        "claude",
+        "codex"
       ],
-      "quote": "Un proiect de lege depus de doi deputați USR propune ca notificările să poată fi trimise prin e-mail, SMS sau aplicații de mesagerie.",
+      "quote": "Propunerea legislativă modifică Legea nr. 196/2018 privind organizarea și funcționarea asociațiilor de proprietari.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -98,9 +99,12 @@
       "domain": "alba24.ro",
       "publishedAt": "2026-12-19",
       "foundBy": [
-        "index"
+        "index",
+        "agy",
+        "claude",
+        "codex"
       ],
-      "quote": "Potrivit proiectului legislativ , afișarea convocatorului la avizier ar deveni modalitatea principală de informare, completată de transmiterea electronică a acestuia.",
+      "quote": "Pentru a intra în vigoare, proiectul trebuie adoptat de Parlament, promulgat și publicat în Monitorul Oficial.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -145,7 +149,7 @@
         "claude",
         "index"
       ],
-      "quote": "Un proiect de lege depus în Parlament prevede înlocuirea acestei proceduri cu notificări prin e-mail, SMS sau aplicații de mesagerie.",
+      "quote": "De asemenea, proiectul elimină obligația ca hotărârile adunării generale să fie semnate de toți membrii prezenți.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -173,15 +177,54 @@
       }
     },
     {
+      "url": "https://agerpres.ro/viata-parlamentara/2026/12/18/proprietarii-ar-putea-fi-convocati-prin-email-sau-sms-la-adunarile-generale-ale-asociatiei--1623837",
+      "title": "Proprietarii ar putea fi convocați prin email sau SMS la Adunările generale ale asociației",
+      "outlet": "Agerpres",
+      "domain": "agerpres.ro",
+      "publishedAt": "2026-12-18",
+      "foundBy": [
+        "claude",
+        "agy"
+      ],
+      "quote": "Convocarea membrilor Adunării generale a asociației de proprietari din blocuri ar putea fi făcută prin email, SMS sau aplicații de mesagerie, conform unei propuneri legislative a USR.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-21",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-26",
+        "text": "trafilatura",
+        "models": {
+          "mobius": {
+            "stance": "neutral",
+            "stanceP": 0.375,
+            "source": "national_news",
+            "sourceP": 0.965,
+            "about": 0.998,
+            "release": 0.849
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.92,
+            "source": "national_news",
+            "sourceP": 0.99,
+            "about": 0.99,
+            "release": 0.03
+          }
+        }
+      }
+    },
+    {
       "url": "https://www.antena3.ro/actualitate/social/se-schimba-modul-de-convocare-a-membrilor-asociatiilor-de-proprietari-anunturile-lipite-la-intrarea-in-bloc-ar-putea-disparea-815530.html",
       "title": "Se schimbă modul de convocare a membrilor asociațiilor de proprietari. Anunțurile lipite la intrarea în bloc ar putea dispărea",
       "outlet": "Antena 3 CNN",
       "domain": "antena3.ro",
       "publishedAt": "2026-12-18",
       "foundBy": [
-        "index"
+        "index",
+        "claude",
+        "codex"
       ],
-      "quote": "Convocarea membrilor Adunării generale la asociațiile de proprietari din blocuri ar urma să fie făcută prin email, SMS sau aplicații de mesagerie, prevede o propunere legislativă semnalată de Agerpres.",
+      "quote": "Proiectul spune că proprietarul locuinței va transmite președintelui de asociație care este modalitatea de informare pentru care optează: email, SMS sau aplicație de mesagerie.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -227,7 +270,7 @@
         "agy",
         "claude"
       ],
-      "quote": "conform unei propuneri legislative a USR",
+      "quote": "Convocarea membrilor Adunării generale a asociaţiei de proprietari din blocuri ar putea fi făcută prin email, SMS sau aplicaţii de mesagerie, conform unei propuneri legislative a USR.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -317,7 +360,7 @@
         "agy",
         "claude"
       ],
-      "quote": "conform unei propuneri legislative a USR, scrie Agerpres.",
+      "quote": "Convocarea membrilor Adunării generale a asociaţiei de proprietari din blocuri ar putea fi făcută prin email, SMS sau aplicaţii de mesagerie, conform unei propuneri legislative a USR, scrie Agerpres.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -404,9 +447,10 @@
       "publishedAt": "2026-12-18",
       "foundBy": [
         "index",
-        "claude"
+        "claude",
+        "agy"
       ],
-      "quote": "conform unei propuneri legislative a USR",
+      "quote": "Convocarea membrilor Adunării generale a asociaţiei de proprietari din blocuri ar putea fi făcută prin email, SMS sau aplicaţii de mesagerie, conform unei propuneri legislative a USR.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -476,43 +520,47 @@
           }
         }
       }
-    },
+    }
+  ],
+  "pending": [
     {
-      "url": "https://agerpres.ro/viata-parlamentara/2026/12/18/proprietarii-ar-putea-fi-convocati-prin-email-sau-sms-la-adunarile-generale-ale-asociatiei--1623837",
-      "title": "Proprietarii ar putea fi convocați prin email sau SMS la Adunările generale ale asociației",
-      "outlet": "Agerpres",
-      "domain": "agerpres.ro",
-      "publishedAt": null,
+      "url": "https://infohuedin.ro/sedintele-asociatiilor-de-proprietari-ar-putea-fi-anuntate-prin-whatsapp-sms-sau-e-mail-ce-se-intampla-cu-tabelele-semnate-la-usa-blocului",
+      "title": "Ședințele asociațiilor de proprietari ar putea fi anunțate prin WhatsApp, SMS sau e-mail. Ce se întâmplă cu tabelele semnate la ușa blocului - Info Huedin",
+      "outlet": "Info Huedin",
+      "domain": "infohuedin.ro",
+      "publishedAt": "2026-12-20",
       "foundBy": [
         "claude"
       ],
-      "quote": "Convocarea membrilor Adunării generale a asociației de proprietari din blocuri ar putea fi făcută prin email",
+      "quote": "Proiectul stabilește că proprietarii nu vor fi obligați să confirme primirea convocărilor expediate electronic.",
       "match": "quote",
-      "firstSeenAt": "2026-12-21",
-      "decision": {
-        "v": 2,
-        "checkedAt": "2026-12-26",
-        "text": "trafilatura",
-        "models": {
-          "mobius": {
-            "stance": "neutral",
-            "stanceP": 0.375,
-            "source": "national_news",
-            "sourceP": 0.965,
-            "about": 0.998,
-            "release": 0.849
-          },
-          "luna": {
-            "stance": "neutral",
-            "stanceP": 0.92,
-            "source": "national_news",
-            "sourceP": 0.99,
-            "about": 0.99,
-            "release": 0.03
-          }
-        }
-      }
+      "firstSeenAt": "2026-12-28"
+    },
+    {
+      "url": "https://apuseni.info/adio-convocarilor-din-usa-in-usa-la-bloc-asociatiile-de-proprietari-ar-putea-anunta-sedintele-prin-sms-e-mail-sau-whatsapp",
+      "title": "Adio convocărilor din ușă în ușă la bloc! Asociațiile de proprietari ar putea anunța ședințele prin SMS, e-mail sau WhatsApp - Apuseni Info",
+      "outlet": "Apuseni Info",
+      "domain": "apuseni.info",
+      "publishedAt": "2026-12-17",
+      "foundBy": [
+        "codex"
+      ],
+      "quote": "În perioada următoare, proiectul legislativ va intra în procedura de dezbatere parlamentară din Senatul României, care este prima cameră sesizată.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28"
+    },
+    {
+      "url": "https://www.efainlacluj.ro/sedintele-asociatiilor-de-proprietari-ar-putea-fi-convocate-prin-sms-ce-prevede-proiectul",
+      "title": "Asociațiile de proprietari ar putea fi convocate prin SMS",
+      "outlet": "E fain la Cluj!",
+      "domain": "efainlacluj.ro",
+      "publishedAt": "2026-12-17",
+      "foundBy": [
+        "codex"
+      ],
+      "quote": "Măsura este prevăzută într-o nouă propunere legislativă înregistrată de deputata Oana Murariu (USR).",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28"
     }
-  ],
-  "pending": []
+  ]
 }

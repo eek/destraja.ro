@@ -33,9 +33,9 @@
     "riskScore": 2,
     "riskLevel": "green",
     "plainTitle": "Mai multă claritate când scoți bani cash la casa magazinului, cu cardul",
-    "summaryTlDr": "Lege mică, tehnică și în mare parte favorabilă clienților: afli dinainte cât primești și cât plătești, iar avansul parțial nu ți se mai impune. Riscul real e redus și ține de micii comercianți: amenda existentă de 5.000–15.000 lei se aplică acum și pentru mențiunile noi de pe afiș.",
+    "summaryTlDr": "Lege mică, tehnică și în mare parte favorabilă clienților: afli dinainte cât primești și cât plătești comerciantului, iar avansul parțial nu ți se mai impune. Riscul real e redus și ține de micii comercianți: amenda existentă de 5.000–15.000 lei se aplică acum și pentru mențiunile noi de pe afiș.",
     "initiatorClaim": "Inițiatorul vrea ca oamenii din satele fără bancomat să poată scoate mai ușor sume mici de numerar la magazin, odată cu cumpărăturile. Pentru asta cere ca băncile acceptante să răspundă rapid comercianților care vor să activeze serviciul și ca prețul operațiunii să fie transparent.",
-    "realityCheck": "Comercianții care oferă deja sau vor oferi avans în numerar trebuie să afișeze în plus condiția cumpărăturii, plafonul de 500 lei și comisionul sau gratuitatea. Lipsa acestor mențiuni intră sub amenda existentă de la art. 3 lit. g), de 5.000–15.000 lei, aplicată de ANAF. Băncile acceptante primesc un termen de 15 zile lucrătoare pentru a răspunde cererilor de activare, dar depășirea lui nu se sancționează, așa că obligația poate rămâne declarativă. Pentru clienți, avansul parțial cere de acum acordul lor, se pot retrage fără cost, iar comisionul de cel mult 1% se calculează doar pe suma primită. Această ultimă regulă clarifică ceva ce legea actuală prevedea deja („1% din valoarea avansului acordat”). Rolul primăriilor și al Ministerului Finanțelor este facultativ sau limitat la modele și o evaluare, în limita bugetelor existente.",
+    "realityCheck": "Comercianții care oferă deja sau vor oferi avans în numerar trebuie să afișeze în plus condiția cumpărăturii, plafonul de 500 lei și comisionul sau gratuitatea. Lipsa acestor mențiuni intră sub amenda existentă de la art. 3 lit. g), de 5.000–15.000 lei, aplicată de ANAF. Băncile acceptante primesc un termen de 15 zile lucrătoare pentru a răspunde cererilor de activare, dar depășirea lui nu se sancționează, așa că obligația poate rămâne declarativă. Pentru clienți, avansul parțial cere de acum acordul lor, pot renunța la avans fără cost, iar comisionul de cel mult 1% se calculează doar pe suma primită. Această ultimă regulă clarifică ceva ce legea actuală prevedea deja („1% din valoarea avansului acordat”). Rolul primăriilor și al Ministerului Finanțelor este facultativ sau limitat la modele și o evaluare, în limita bugetelor existente.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Toți cetățenii",
@@ -151,5 +151,62 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T10:33:18.772Z",
+    "checkedAt": "2026-12-28T12:19:49.531Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Lege mică, tehnică și în mare parte favorabilă clienților: afli dinainte cât primești și cât plătești, iar avansul parțial nu ți se mai impune. Riscul real e redus și ține de micii comercianți: amenda existentă de 5.000–15.000 lei se aplică acum și pentru mențiunile noi de pe afiș.",
+        "proofs": [
+          {
+            "wrong": "afli dinainte cât primești și cât plătești",
+            "why": "Înainte de confirmare se comunică doar comisionul comerciantului; eventualele tarife ale emitentului cardului sunt doar semnalate ca posibile, deci costul total nu e cunoscut dinainte.",
+            "quote": "Înainte de confirmare comunică suma care poate fi acordată și comisionul propriu, exprimat în lei. Se indică distinct posibilitatea aplicării unor tarife de către emitentul cardului",
+            "article": "art. I pct. 1 (art. 1 alin. (5²))"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Comercianții care oferă deja sau vor oferi avans în numerar trebuie să afișeze în plus condiția cumpărăturii, plafonul de 500 lei și comisionul sau gratuitatea. Lipsa acestor mențiuni intră sub amenda existentă de la art. 3 lit. g), de 5.000–15.000 lei, aplicată de ANAF. Băncile acceptante primesc un termen de 15 zile lucrătoare pentru a răspunde cererilor de activare, dar depășirea lui nu se sancționează, așa că obligația poate rămâne declarativă. Pentru clienți, avansul parțial cere de acum acordul lor, se pot retrage fără cost, iar comisionul de cel mult 1% se calculează doar pe suma primită. Această ultimă regulă clarifică ceva ce legea actuală prevedea deja („1% din valoarea avansului acordat”). Rolul primăriilor și al Ministerului Finanțelor este facultativ sau limitat la modele și o evaluare, în limita bugetelor existente.",
+        "proofs": [
+          {
+            "wrong": "se pot retrage fără cost",
+            "why": "Textul permite doar renunțarea la avans, fără costul operațiunii de avans, nu retragerea gratuită din întreaga tranzacție, cumpărătura inclusă.",
+            "quote": "Avansul parțial se acordă numai cu acordul titularului cardului. Acesta poate renunța la avans fără cost pentru operațiunea de avans.",
+            "article": "art. I pct. 2 (art. 1 alin. (7))"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Este nouă regula comisionului de 1% pe suma primită?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Calculul comisionului doar pe suma efectiv primită e o garanție nouă, pe care legea actuală nu o dădea explicit.",
+            "said": "iar comisionul se aplică strict la suma efectiv primită (în legea actuală, clientul pur și simplu primea suma disponibilă din casă, fără aceste garanții explicite)"
+          },
+          {
+            "model": "claude",
+            "says": "Regula nu e nouă: legea în vigoare limitează deja comisionul la 1% din avansul acordat.",
+            "said": "Regula că comisionul de 1% se aplică doar la suma acordată nu e nouă: art. 1 alin. (6) în vigoare o prevede deja."
+          },
+          {
+            "model": "codex",
+            "says": "Comisionul comerciantului de maximum 1% din avans există deja în legea actuală.",
+            "said": "Plafonul de 500 lei, comisionul comerciantului de maximum 1% din avans și legătura cu achiziția există deja."
+          }
+        ],
+        "text": "Art. 1 alin. (6) în vigoare limitează deja comisionul comerciantului la 1% din avansul acordat, iar noul alin. (7) doar repetă regula. Are dreptate Claude.",
+        "article": "art. 1 alin. (6) din OUG nr. 193/2002",
+        "quote": "Comercianții pot percepe, de la titularul cardului, un comision care nu poate depăși 1% din valoarea avansului acordat."
+      }
+    ]
   }
 }

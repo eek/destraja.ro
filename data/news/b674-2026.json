@@ -1,7 +1,7 @@
 {
   "slug": "b674-2026",
   "billId": "B674/2026",
-  "checkedAt": "2026-12-21T14:55:01.822Z",
+  "checkedAt": "2026-12-28T09:59:06.640Z",
   "indexCheckedAt": "2026-12-14T10:06:21.835Z",
   "models": {
     "agy": "ok",
@@ -99,7 +99,8 @@
       "foundBy": [
         "index",
         "agy",
-        "claude"
+        "claude",
+        "codex"
       ],
       "quote": "Proiectul propune păstrarea plafonului maxim, dar reducerea amenzii minime la 1.000 de lei.",
       "match": "quote",
@@ -190,7 +191,8 @@
       "foundBy": [
         "claude",
         "index",
-        "agy"
+        "agy",
+        "codex"
       ],
       "quote": "Propunerea a fost înregistrată la Senat pe 2 decembrie 2026, sub numărul B674/2026.",
       "match": "quote",
@@ -280,9 +282,10 @@
       "foundBy": [
         "agy",
         "claude",
-        "index"
+        "index",
+        "codex"
       ],
-      "quote": "Proiectul propune modificarea intervalului la 1.000 - 1.000.000 de lei.",
+      "quote": "Modificarea este prevăzută într-un proiect de lege înregistrat la Senat pe 2 decembrie, de deputatul PNL de Alba Florin Roman.",
       "match": "quote",
       "firstSeenAt": "2026-12-07",
       "decision": {
@@ -313,6 +316,50 @@
             "sourceP": 0.988,
             "about": 1,
             "release": 0.021
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.avocatnet.ro/articol_73147/Proiect-de-lege-Amenzile-minime-pentru-construc%C8%9Biile-f%C4%83r%C4%83-autoriza%C8%9Bie-ar-putea-sc%C4%83dea-de-la-50000-la-1000-de-lei.html",
+      "title": "Proiect de lege: Amenzile minime pentru construcțiile fără autorizație ar putea scădea de la 50.000 la 1.000 de lei",
+      "outlet": "avocatnet.ro",
+      "domain": "avocatnet.ro",
+      "publishedAt": "2026-12-03",
+      "foundBy": [
+        "codex"
+      ],
+      "quote": "Proiectul propune păstrarea amenzilor maxime, dar reducerea pragurilor minime.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.956,
+            "source": "trade_press",
+            "sourceP": 0.807,
+            "about": 0.997,
+            "release": 0.027
+          },
+          "mobius": {
+            "stance": "neutral",
+            "stanceP": 0.894,
+            "source": "trade_press",
+            "sourceP": 0.986,
+            "about": 0.998,
+            "release": 0.023
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.97,
+            "source": "trade_press",
+            "sourceP": 0.98,
+            "about": 0.99,
+            "release": 0.01
           }
         }
       }
@@ -397,6 +444,94 @@
             "sourceP": 0.979,
             "about": 0.993,
             "release": 0.003
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.bugetul.ro/amenzi-mai-mici-pentru-constructiile-fara-autorizatie-proiectul-care-reduce-pragul-minim-la-1-000-de-lei",
+      "title": "Amenzi mai mici pentru construcțiile fără autorizație? Proiectul care reduce pragul minim la 1.000 de lei",
+      "outlet": "Bugetul.ro",
+      "domain": "bugetul.ro",
+      "publishedAt": "2026-12-07",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "Un proiect depus la Senat propune coborârea amenzii minime pentru lucrări executate fără autorizație sau cu încălcarea acesteia de la 50.000 la 1.000 de lei.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.942,
+            "source": "aggregator",
+            "sourceP": 0.522,
+            "about": 0.997,
+            "release": 0.027
+          },
+          "mobius": {
+            "stance": "neutral",
+            "stanceP": 0.913,
+            "source": "aggregator",
+            "sourceP": 0.369,
+            "about": 0.999,
+            "release": 0.014
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.93,
+            "source": "aggregator",
+            "sourceP": 0.88,
+            "about": 0.99,
+            "release": 0.99
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.bzc.ro/amenzi-mici-constructii-fara-autorizatie",
+      "title": "Amenzi mai mici pentru construcții fără autorizație",
+      "outlet": "BZC.ro",
+      "domain": "bzc.ro",
+      "publishedAt": "2026-12-06",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "Inițiativa vizează și simplificarea procedurilor în localitățile unde postul de arhitect-șef este vacant.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.946,
+            "source": "local_news",
+            "sourceP": 0.486,
+            "about": 0.993,
+            "release": 0.053
+          },
+          "mobius": {
+            "stance": "neutral",
+            "stanceP": 0.85,
+            "source": "national_news",
+            "sourceP": 0.237,
+            "about": 0.999,
+            "release": 0.049
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.95,
+            "source": "local_news",
+            "sourceP": 0.85,
+            "about": 0.99,
+            "release": 0.02
           }
         }
       }
@@ -525,9 +660,10 @@
       "publishedAt": "2026-12-03",
       "foundBy": [
         "agy",
-        "claude"
+        "claude",
+        "codex"
       ],
-      "quote": "Propunerea legislativă a fost inițiată de Florin-Claudiu Roman, deputat PNL, și este în prezent înregistrată la Senat pentru dezbatere.",
+      "quote": "Limitele minime ale unor amenzi contravenționale aplicate în domeniul urbanismului și construcțiilor ar putea fi reduse, potrivit unei noi propuneri legislative pentru instituirea unor măsuri tranzitorii privind exercitarea atribuțiilor arhitectului-șef, precum și pentru modificarea Legii nr. 169/2026 privind Codul amenajării teritoriului, urbanismului și construcțiilor.",
       "match": "quote",
       "firstSeenAt": "2026-12-07",
       "decision": {
@@ -569,9 +705,10 @@
       "domain": "oficiuldestiri.ro",
       "publishedAt": "2026-12-03",
       "foundBy": [
-        "agy"
+        "agy",
+        "claude"
       ],
-      "quote": "Amenzile pentru construcțiile fără autorizație ar putea fi reduse semnificativ, potrivit unui proiect de lege înregistrat la Senat pe 2 decembrie 2026.",
+      "quote": "Propunerea legislativă a fost înregistrată la Senat pe 2 decembrie 2026, cu numărul B674/2026.",
       "match": "quote",
       "firstSeenAt": "2026-12-14",
       "decision": {

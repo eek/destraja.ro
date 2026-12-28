@@ -1,0 +1,123 @@
+{
+  "slug": "plx-219-2024",
+  "billId": "PL-x 219/2024",
+  "updatedAt": "2026-12-28T08:50:23.581Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L062FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 2.3,
+      "riskLevel": "green",
+      "plainTitle": "Permisul de ședere al străinilor s-ar putea prelungi pe 2 ani, nu doar pe unul",
+      "summaryTlDr": "Străinii care stau legal în România și firmele care îi angajează ar putea merge la ghișeu o dată la doi ani, nu în fiecare an. Legea e scurtă și în general utilă, dar are scăpări de redactare și schimbă mai mult decât permisele pentru muncă.",
+      "scores": {
+        "agy": 3,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/200/10/9/se247.pdf",
+      "source": "cdep.ro",
+      "riskScore": 2,
+      "riskLevel": "green",
+      "plainTitle": "Permisul de ședere al străinilor se poate prelungi pe 2 ani, nu doar pe 1 an",
+      "summaryTlDr": "Lege tehnică și în mare parte benefică: reduce birocrația anuală pentru angajatori, lucrătorii străini și IGI, fără taxe, sancțiuni sau monopoluri noi. Problemele reale sunt mici: lipsesc dispozițiile tranzitorii, iar art. 50 alin. (2) se aplică tuturor scopurilor de ședere, nu doar muncii.",
+      "scores": {
+        "agy": 2,
+        "claude": 2,
+        "codex": 2
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a adoptat tacit proiectul, fără să schimbe regulile de prelungire a șederii străinilor",
+      "summary": "Regulile au rămas aceleași: șederea se poate prelungi cu până la 2 ani, iar la muncă, pe durata contractului, cel mult 2 ani. S-au schimbat doar formula de adoptare și semnatarul, deci riscul pentru cetățeni și firme e același.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Plafonul de 2 ani e general, deși expunerea de motive vorbește aproape numai despre muncă",
+            "major": true,
+            "article": "art. 50 alin. (2)"
+          },
+          {
+            "text": "Lucrătorii cu contract de 12 luni nu câștigă nimic; 2 ani e doar maximum",
+            "major": true,
+            "article": "art. 56 alin. (6)"
+          },
+          {
+            "text": "Nu spune ce regulă se aplică cererilor de prelungire aflate deja în lucru",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Posibil mai puțini bani la buget din taxele de reînnoire anuală",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Lucrătorii străini cu contracte lungi pot primi prelungire de până la 2 ani",
+            "major": true,
+            "article": "art. 56 alin. (6)"
+          },
+          {
+            "text": "Șederea temporară se poate prelungi succesiv cu până la doi ani",
+            "major": true,
+            "article": "art. 50 alin. (2)"
+          },
+          {
+            "text": "Prelungirea pentru muncă rămâne legată de durata contractului",
+            "major": false,
+            "article": "art. 56 alin. (6)"
+          },
+          {
+            "text": "Mai puține drumuri, acte și costuri, plus mai puțin lucru la IGI",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Nu introduce taxe, sancțiuni, obligații noi sau entități privilegiate",
+            "major": false,
+            "article": null
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 3,
+        "removed": 6,
+        "same": 0.5
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "af6ce0f174317a01",
+        "b": "f118080545356f97",
+        "findings": "f0f7eccb32648e18",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-28T08:50:23.581Z"
+    }
+  ]
+}

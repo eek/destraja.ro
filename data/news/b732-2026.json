@@ -1,13 +1,12 @@
 {
   "slug": "b732-2026",
   "billId": "B732/2026",
-  "checkedAt": "2026-12-21T15:37:38.297Z",
+  "checkedAt": "2026-12-28T10:24:04.424Z",
   "indexCheckedAt": "2026-12-25T10:54:22.253Z",
   "models": {
     "agy": "ok",
     "claude": "ok",
-    "codex": "ok",
-    "index": "ok"
+    "codex": "ok"
   },
   "articles": [
     {
@@ -61,9 +60,11 @@
       "domain": "ziare.com",
       "publishedAt": "2026-12-23",
       "foundBy": [
-        "index"
+        "index",
+        "agy",
+        "claude"
       ],
-      "quote": "Potrivit proiectului, proprietarii vor trebui să solicite înregistrarea trotinetei la primăria localității în care au domiciliul sau reședința.",
+      "quote": "Un proiect de lege depus la Senat propune modificarea Codului rutier pentru persoanele care folosesc trotinetele electrice.",
       "match": "quote",
       "firstSeenAt": "2026-12-23",
       "decision": {
@@ -105,9 +106,10 @@
       "domain": "adevarul.ro",
       "publishedAt": "2026-12-22",
       "foundBy": [
-        "index"
+        "index",
+        "agy"
       ],
-      "quote": "Potrivit proiectului depus la Senat, proprietarii vor trebui să solicite înregistrarea trotinetei la primăria localității în care au domiciliul sau reședința.",
+      "quote": "Un proiect de lege depus la Senat propune modificarea Codului rutier și introducerea unor sancțiuni pentru proprietarii care nu respectă noile reguli.",
       "match": "quote",
       "firstSeenAt": "2026-12-23",
       "decision": {
@@ -149,7 +151,8 @@
       "domain": "b1tv.ro",
       "publishedAt": "2026-12-22",
       "foundBy": [
-        "index"
+        "index",
+        "agy"
       ],
       "quote": "Un proiect legislativ depus la Senat prevede atribuirea unui număr unic de identificare pentru fiecare vehicul.",
       "match": "quote",
@@ -231,7 +234,8 @@
       "foundBy": [
         "index",
         "agy",
-        "claude"
+        "claude",
+        "codex"
       ],
       "quote": "Prevederile privind înregistrarea obligatorie a trotinetelor electrice sunt, deocamdată, în stadiul de propunere legislativă.",
       "match": "quote",
@@ -279,7 +283,7 @@
         "claude",
         "index"
       ],
-      "quote": "Potrivit proiectului, înregistrarea ar urma să fie obligatorie pentru trotinetele destinate sau utilizate pe drumurile publice şi ar fi realizată gratuit de autorităţile administraţiei publice locale.",
+      "quote": "O propunere legislativă care modifică OUG 195/2002 privind circulaţia pe drumurile publice prevede reguli noi atât pentru utilizatorii individuali, cât şi pentru companiile care închiriază trotinete electrice.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -313,9 +317,10 @@
       "domain": "avocatnet.ro",
       "publishedAt": "2026-12-18",
       "foundBy": [
-        "agy"
+        "agy",
+        "codex"
       ],
-      "quote": "Cei care folosesc trotinetele electrice pentru a circula pe drumurile publice ar putea fi obligați să le înregistreze la primărie, unde acestora li se va atribui câte un număr unic, potrivit unei propuneri legislative depuse recent la Senat.",
+      "quote": "Proiectul obligă înregistrarea la primărie a trotinetelor folosite pe drumurile publice și afișarea vizibilă a unui număr unic.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -350,9 +355,10 @@
       "publishedAt": null,
       "foundBy": [
         "agy",
-        "claude"
+        "claude",
+        "codex"
       ],
-      "quote": "Inițiativa aparține deputaților S.O.S. România Verginia Vedinaș și Ionel Goidescu",
+      "quote": "Proiectul fixează o viteză maximă de 25 km/h pe drumurile publice pentru trotinetele electrice.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -380,5 +386,46 @@
       }
     }
   ],
-  "pending": []
+  "pending": [
+    {
+      "url": "https://www.pulsulpresei.ro/inregistrarea-trotinetelor-electrice-la-primarie-ar-putea-deveni-obligatorie",
+      "title": "Înregistrarea trotinetelor electrice la primărie ar putea deveni obligatorie - Pulsul Presei",
+      "outlet": "Pulsul Presei",
+      "domain": "pulsulpresei.ro",
+      "publishedAt": "2026-12-23",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "Un proiect legislativ depus la Senat prevede atribuirea unui număr unic de identificare pentru fiecare vehicul.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28"
+    },
+    {
+      "url": "https://senselectric.ro/legislatie/trotinete-inregistrare-primarie-numar-unic-proiect-senat",
+      "title": "Trotineta ta ar putea primi un număr de la primărie. Ce prevede proiectul depus la Senat și cât de departe e de lege",
+      "outlet": "Sens Electric",
+      "domain": "senselectric.ro",
+      "publishedAt": "2026-12-23",
+      "foundBy": [
+        "agy"
+      ],
+      "quote": "Prevederea apare în propunerea legislativă B732/2026, înregistrată la Senat pe 16 decembrie.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28"
+    },
+    {
+      "url": "https://www.stireasucevei.ro/trotinetele-electrice-ar-putea-primi-numere-de-identificare-de-la-primarie-amenzi-pentru-cei-care-circula-fara-ele-si-limita-de-10-km-h-in-zonele-pietonale",
+      "title": "Trotinetele electrice ar putea primi numere de identificare de la primărie. Amenzi pentru cei care circulă fără ele și limi",
+      "outlet": "Știrea Sucevei",
+      "domain": "stireasucevei.ro",
+      "publishedAt": "2026-12-23",
+      "foundBy": [
+        "claude",
+        "codex"
+      ],
+      "quote": "Inițiativa legislativă B732/2026 a fost depusă la Senat pe 16 decembrie de deputata SOS România Verginia Vedinaș.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28"
+    }
+  ]
 }

@@ -33,7 +33,7 @@
   "consensus": {
     "riskScore": 2.3,
     "riskLevel": "green",
-    "plainTitle": "Test gratuit al vederii, de cel puțin două ori, pentru toți copiii din grădinițe",
+    "plainTitle": "Test gratuit al vederii, de regulă de cel puțin două ori, pentru toți copiii din grădinițe",
     "summaryTlDr": "Este o lege benefică: toți copiii din grădinițe primesc gratuit un test al vederii care poate depista la timp „ochiul leneș”, inclusiv în grădinițele fără cabinet medical. Nimeni nu pierde un drept sau bani, iar părinții nu primesc sancțiuni. Problemele țin de redactare și de costuri subestimate, nu de capcane.",
     "initiatorClaim": "Inițiatorii vor să depisteze devreme ambliopia, viciile de refracție și strabismul, înainte să devină ireversibile. Ei vor să transforme examinarea vederii, prevăzută azi doar printr-un ordin de ministru, într-un drept garantat prin lege, cu trimitere la oftalmolog, informarea scrisă a părinților și raportare publică.",
     "realityCheck": "Examenul acuității vizuale există deja, prin Ordinul nr. 1.503/6.821/2025. Legea aduce ca noutate garanția legală, obligația DSP de a acoperi grădinițele fără cabinet (prin echipe mobile sau prin contracte cu medicii de familie), rezultatul comunicat în scris, un termen de maximum 60 de zile pentru trimiterea la oftalmolog și un raport public anual. Textul cere doar informarea părintelui, nu și acordul lui, deci nu spune clar dacă părintele poate refuza testul. Nu se stabilește cine emite biletul de trimitere și nici dacă cele 60 de zile se referă la efectuarea consultului. Copiii neînscriși la grădiniță, adesea cei mai vulnerabili, rămân în afara măsurii. Costurile reale (echipe mobile, contracte, aparate pentru cabinetele școlare) sunt mai mari decât arată fișa financiară.",
@@ -147,5 +147,63 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-17T14:14:38.793Z",
+    "checkedAt": "2026-12-28T12:17:42.783Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Test gratuit al vederii, de cel puțin două ori, pentru toți copiii din grădinițe",
+        "proofs": [
+          {
+            "wrong": "de cel puțin două ori, pentru toți copiii",
+            "why": "Nu toți copiii primesc două testări: cel înscris pentru o perioadă prea scurtă are garantată doar una.",
+            "quote": "Pentru copilul înscris în învățământul preșcolar pentru o perioadă care nu permite efectuarea a două testări, screeningul se efectuează cel puțin o dată, în primul an de înscriere.",
+            "article": "art. 82¹ alin. (2) (art. I)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Câte testări primește fiecare copil din grădiniță",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Toți cei aproximativ 510.000 de preșcolari primesc dreptul la cel puțin două testări gratuite ale vederii.",
+            "said": "aproximativ 510.000 de preșcolari, inclusiv din grădinițele rurale fără cabinet medical, primesc dreptul la cel puțin două testări gratuite ale vederii"
+          },
+          {
+            "model": "codex",
+            "says": "Copiii înscriși pentru o perioadă scurtă au garantată cel puțin o testare, nu neapărat două.",
+            "said": "cei înscriși pentru perioade scurte beneficiază de minimum o testare, nu obligatoriu două"
+          }
+        ],
+        "text": "Regula este de cel puțin două testări. Copilul înscris pentru o perioadă care nu permite două testări are însă garantată doar una, în primul an de înscriere. Are dreptate ChatGPT.",
+        "article": "art. 82¹ alin. (2) (art. I)",
+        "quote": "Pentru copilul înscris în învățământul preșcolar pentru o perioadă care nu permite efectuarea a două testări, screeningul se efectuează cel puțin o dată, în primul an de înscriere."
+      },
+      {
+        "topic": "Poate părintele refuza testul vederii?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Textul cere doar informarea părintelui, nu acordul, așa că nu e clar dacă părintele poate refuza testarea.",
+            "said": "textul prevede doar „informarea prealabilă” a părintelui, nu consimțământul. Nu este clar dacă părintele poate refuza testarea"
+          },
+          {
+            "model": "codex",
+            "says": "Informarea prealabilă nu înlătură regulile generale despre acordul la actul medical, deci proiectul nu permite testarea forțată.",
+            "said": "Informarea prealabilă din art. 82¹ alin. (6) nu înlătură regulile generale privind consimțământul medical: proiectul nu autorizează testarea forțată."
+          }
+        ],
+        "text": "Proiectul cere doar informarea prealabilă a părintelui. Nu cere acordul, dar nici nu înlătură expres regulile generale despre acordul la actul medical. Textul proiectului singur nu tranșează.",
+        "article": "art. 82¹ alin. (6) (art. I)",
+        "quote": "Screeningul vederii se efectuează cu informarea prealabilă a părintelui sau a reprezentantului legal."
+      }
+    ]
   }
 }

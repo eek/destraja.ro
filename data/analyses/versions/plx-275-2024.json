@@ -1,0 +1,213 @@
+{
+  "slug": "plx-275-2024",
+  "billId": "PL-x 275/2024",
+  "updatedAt": "2026-12-28T08:56:12.585Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L176FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 6.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Restaurantele, barurile și cafenelele: acord de la primărie, pe termen limitat și cu taxă",
+      "summaryTlDr": "Patronii de restaurante, baruri și cafenele pot fi închiși 30 de zile de primar chiar și pentru un acord neafișat, iar vecinii pot bloca deschiderea localului refuzându-și semnătura. Regulile unice în toată țara sunt o idee bună, dar proiectul transformă acordul local într-o autorizație temporară, cu taxă neplafonată.",
+      "scores": {
+        "agy": 7,
+        "claude": 6,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/200/70/5/se311.pdf",
+      "source": "cdep.ro",
+      "riskScore": 7,
+      "riskLevel": "red",
+      "plainTitle": "Aviz de la primărie pentru orice restaurant, bar sau cafenea, plus o «casă de marcat pentru familii» obligatorie în supermarketuri",
+      "summaryTlDr": "Ideea unui set unic de documente la nivel național e bună. Textul însă impune o autorizare limitată în timp, care trebuie reînnoită contra taxă, cere acordul vecinilor ca drept de veto fără criterii, dă primarului puterea de a suspenda activitatea pe motive vagi și strecoară într-o definiție o obligație fără legătură cu restul proiectului pentru supermarketuri.",
+      "scores": {
+        "agy": 7,
+        "claude": 7,
+        "codex": 7
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "mai_riscant",
+      "headline": "Primăriile nu mai riscă amendă dacă întârzie acordul de funcționare al localurilor",
+      "summary": "Au dispărut amenzile și controlul prefectului pentru primăriile care depășesc 30 de zile. Dosarul cere mai puține autorizații, dar suspendarea, anularea și acordul vecinilor au rămas, așa că riscul cade mai mult pe firme.",
+      "changes": [
+        {
+          "title": "Dispar amenzile pentru întârzierea acordului de funcționare",
+          "text": "Inițial, depășirea termenului de 30 de zile se sancționa cu 1.500-3.500 lei, majorați la încălcări repetate. Acum art. 76¹ nu mai există, iar firma așteaptă fără ca întârzierea să fie amendată.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. 76¹",
+          "before": "Nerespectarea prevederilor art. 10² alin. (4), se sancționează cu amendă de la 1.500lei la 3.500lei, iar încălcarea în mod repetat a acestor prevederi determină majorarea amenzii contravenționale cu 10 %, pentru fiecare lună de întârziere a emiterii acordului de funcționare.",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Prefectul nu mai controlează primarul pentru întârzieri",
+          "text": "A fost scoasă completarea Codului administrativ prin care organele din subordinea prefectului controlau și sancționau primarul pentru nerespectarea termenului de emitere a acordului.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. III",
+          "before": "Organele de control specializate din subordinea prefectului controlează și sancționează primarul pentru nerespectarea termenului de emitere a acordurilor de funcționare",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Autorizația sanitară nu mai e cerută la dosar",
+          "text": "Copia autorizației sanitare/sanitar-veterinare a fost scoasă din lista de la art. 10² alin. (2). Firma depune un act mai puțin, dar primăria nu mai vede această autorizație la emiterea acordului.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 10² alin. (2)",
+          "before": "copie de pe autorizația sanitară/ sanitar veterinară de funcționare eliberată de Direcția sanitară veterinară din localitatea unde-și desfășoară comerciantul activitatea;",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        },
+        {
+          "title": "Autorizațiile de incendiu și mediu ies din dosar",
+          "text": "Lista de la art. 10² alin. (2) nu mai cuprinde autorizația de incendiu și pe cea de mediu. Scad actele depuse de firmă, dar și verificarea siguranței localului de către primărie la emiterea acordului.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. 10² alin. (2)",
+          "before": "copie de pe autorizația de incendiu eliberată de Inspectoratul pentru situații de urgență din localitatea unde-și desfășoară comerciantul activitatea, după caz;",
+          "after": null,
+          "beforeAbsent": false,
+          "afterAbsent": true
+        }
+      ],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Vecinii limitrofi și asociația pot bloca localul de la parter, fără refuz motivat",
+            "major": true,
+            "article": "art. 10² alin. (2) lit. l)"
+          },
+          {
+            "text": "Suspendare fixă de 30 de zile, indiferent de gravitatea abaterii",
+            "major": true,
+            "article": "art. 10⁴ alin. (2)"
+          },
+          {
+            "text": "Motive largi de suspendare, inclusiv o singură nerespectare a orarului",
+            "major": true,
+            "article": "art. 10⁴ alin. (1)"
+          },
+          {
+            "text": "Acordul poate fi anulat pentru „alte prevederi”, fără fapte precizate",
+            "major": true,
+            "article": "art. 10⁵ alin. (1) lit. f)"
+          },
+          {
+            "text": "Amendă de 500-2.000 lei plus suspendare pentru modificări neanunțate în 15 zile",
+            "major": true,
+            "article": "art. 73 pct. 24"
+          },
+          {
+            "text": "Taxă la emitere și prelungire, fără cuantum sau criterii de stabilire",
+            "major": true,
+            "article": "art. 10² alin. (2) și (5)"
+          },
+          {
+            "text": "Depășirea termenului de 30 de zile de către primărie nu are consecințe prevăzute",
+            "major": true,
+            "article": "art. 10² alin. (4)"
+          },
+          {
+            "text": "Nu se spune cine alege durata lunară, semestrială sau anuală",
+            "major": false,
+            "article": "art. 10² alin. (1)"
+          },
+          {
+            "text": "Excepția de la declarația pentru prelungire este greu de înțeles",
+            "major": false,
+            "article": "art. 10² alin. (6)"
+          },
+          {
+            "text": "Durata suspendării e contradictorie: până la remediere sau 30 de zile",
+            "major": false,
+            "article": "art. 10⁴ alin. (1) lit. b) și alin. (2)"
+          },
+          {
+            "text": "Referatul depinde de Direcția generală de poliție locală, inexistentă în multe localități",
+            "major": false,
+            "article": "art. 10⁴ alin. (2)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Suspendarea poate fi contestată potrivit Legii contenciosului administrativ",
+            "major": true,
+            "article": "art. 10⁴ alin. (3)"
+          },
+          {
+            "text": "Acordurile deja plătite și valabile rămân în vigoare până la expirare",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Magazinele mari trebuie să aibă o casă prioritară pentru familiile cu copii",
+            "major": true,
+            "article": "art. 4 lit. u)"
+          },
+          {
+            "text": "Primăria poate obține unele documente în numele solicitantului",
+            "major": false,
+            "article": "art. 10² alin. (3)"
+          },
+          {
+            "text": "Există un termen de 30 de zile pentru emiterea acordului",
+            "major": false,
+            "article": "art. 10² alin. (4)"
+          },
+          {
+            "text": "Prelungirea anuală se face prin declarație, fără refacerea întregului dosar",
+            "major": false,
+            "article": "art. 10² alin. (5)"
+          },
+          {
+            "text": "Suspendarea cere un referat motivat",
+            "major": false,
+            "article": "art. 10⁴ alin. (2)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 22,
+        "removed": 37,
+        "same": 0.56
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "43dadc426737e851",
+        "b": "6ac6164abfcbb47d",
+        "findings": "cc95429e567b18a5",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-28T08:56:12.585Z"
+    }
+  ]
+}

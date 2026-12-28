@@ -35,7 +35,7 @@
     "plainTitle": "Închisoare și pentru cine răspândește deepfake-uri sexuale sau înregistrări audio intime fără acord",
     "summaryTlDr": "Lege utilă și punctuală. Cine distribuie fără acord un deepfake sexual sau o înregistrare audio intimă cu o persoană recognoscibilă riscă aceeași pedeapsă ca pentru o fotografie intimă reală: închisoare de la 6 luni la 3 ani sau amendă. Pedepsele nu cresc. Rămâne de clarificat cât de realist trebuie să fie un fals ca să intre sub incidența legii.",
     "initiatorClaim": "Inițiatorul spune că definiția actuală, „imagine intimă”, nu acoperă explicit materialele fabricate cu IA și nici înregistrările audio. Vrea să le includă expres, pentru previzibilitate și pentru transpunerea parțială a art. 5 din Directiva (UE) 2024/1385.",
-    "realityCheck": "Legea afectează pe oricine trimite, postează, arată sau „pune la dispoziție” (de exemplu printr-un link sau un folder partajat) un material intim fals sau real cu o persoană recognoscibilă, fără acordul acesteia, chiar și către o singură persoană. Acesta riscă închisoare de la 6 luni la 3 ani sau amendă, ca în prezent. Faptele noi incriminate sunt: deepfake-urile vizuale sau audio, înregistrările audio autentice cu acte sexuale și punerea la dispoziție. Simpla creare sau deținere nu devine infracțiune prin art. 226. Rămân în vigoare plângerea prealabilă (alin. 3) și excepția pentru dovedirea unei infracțiuni (alin. 4^1). Lit. c) nu stabilește însă un prag de realism, așa că o caricatură grosolană ar putea fi discutată în instanță.",
+    "realityCheck": "Legea afectează pe oricine trimite, postează, arată sau „pune la dispoziție” (de exemplu printr-un link sau un folder partajat) un material intim fals sau real cu o persoană recognoscibilă, fără acordul acesteia, chiar și către o singură persoană. Acesta riscă închisoare de la 6 luni la 3 ani sau amendă, ca în prezent. Faptele noi incriminate sunt: deepfake-urile vizuale sau audio, înregistrările audio autentice cu acte sexuale (azi pedepsite doar dacă provin dintr-o locuință, o încăpere sau o convorbire privată) și punerea la dispoziție. Simpla creare sau deținere nu devine infracțiune prin art. 226. Rămân în vigoare plângerea prealabilă (alin. 3) și excepția pentru dovedirea unei infracțiuni (alin. 4^1). Lit. c) nu stabilește însă un prag de realism, așa că o caricatură grosolană ar putea fi discutată în instanță.",
     "affectedGroups": [
       "Toți cetățenii",
       "Justiție & Drepturi Civile",
@@ -150,5 +150,32 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-16T08:41:18.353Z",
+    "checkedAt": "2026-12-28T12:14:22.722Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea afectează pe oricine trimite, postează, arată sau „pune la dispoziție” (de exemplu printr-un link sau un folder partajat) un material intim fals sau real cu o persoană recognoscibilă, fără acordul acesteia, chiar și către o singură persoană. Acesta riscă închisoare de la 6 luni la 3 ani sau amendă, ca în prezent. Faptele noi incriminate sunt: deepfake-urile vizuale sau audio, înregistrările audio autentice cu acte sexuale și punerea la dispoziție. Simpla creare sau deținere nu devine infracțiune prin art. 226. Rămân în vigoare plângerea prealabilă (alin. 3) și excepția pentru dovedirea unei infracțiuni (alin. 4^1). Lit. c) nu stabilește însă un prag de realism, așa că o caricatură grosolană ar putea fi discutată în instanță.",
+        "proofs": [
+          {
+            "wrong": "înregistrările audio autentice cu acte sexuale",
+            "why": "Difuzarea înregistrărilor audio ale unei persoane aflate într-o locuință sau încăpere ori a unei convorbiri private este deja pedepsită de legea în vigoare. Proiectul extinde protecția la toate înregistrările sonore intime.",
+            "quote": "Divulgarea, difuzarea, prezentarea sau transmiterea, fără drept, a sunetelor, convorbirilor ori a imaginilor prevăzute în alin. (1), către o altă persoană sau către public, se pedepsește cu închisoare de la 3 luni la 2 ani sau cu amendă.",
+            "article": "art. 226 alin. (2) din Legea nr. 286/2009"
+          },
+          {
+            "wrong": "înregistrările audio autentice cu acte sexuale",
+            "why": "Sunetele la care trimite alin. (2) sunt cele înregistrate într-o locuință sau încăpere ori dintr-o convorbire privată, deci o parte din aceste fapte sunt deja infracțiuni.",
+            "quote": "înregistrarea audio a unei persoane aflate într-o locuință sau încăpere ori dependința ținând de aceasta sau a unei convorbiri private",
+            "article": "art. 226 alin. (1) din Legea nr. 286/2009"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

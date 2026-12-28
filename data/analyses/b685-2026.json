@@ -32,10 +32,10 @@
   "consensus": {
     "riskScore": 2.3,
     "riskLevel": "green",
-    "plainTitle": "Adio registrului unic de control, GPS în loc de foaia de parcurs și fără reautorizare la expirarea unui act din dosar",
+    "plainTitle": "Adio registrului unic de control, GPS ca alternativă la foaia de parcurs și fără reautorizare la expirarea unui act din dosar",
     "summaryTlDr": "Este o lege de simplificare reală și în mare parte bine construită. Taie trei formalități fără beneficiu clar și are dispoziții tranzitorii neobișnuit de atente. Riscurile sunt minore: câteva garanții ale Legii 252/2003 dispar odată cu registrul, iar textul are greșeli de redactare care trebuie corectate.",
     "initiatorClaim": "Inițiatorii vor să reducă costurile administrative ale firmelor, mai ales ale IMM-urilor. Măsurile sunt: eliminarea registrului unic de control cumpărat de firmă, actualizarea dosarului acordului de funcționare fără reautorizare și acceptarea înregistrărilor GPS în locul foii de parcurs.",
-    "realityCheck": "Legea 252/2003 se abrogă, iar evidența controalelor trece la fiecare autoritate (art. I). Data începerii inspecției fiscale se consemnează doar prin proces-verbal (art. II). Odată cu registrul dispar și obligația organelor de control de a consulta actele de control anterioare (art. 3 alin. 3) și sancțiunea disciplinară pentru neconsemnare (art. 9), fără un înlocuitor. La acordul de funcționare, expirarea unui document nu mai declanșează automat reautorizarea, dar suspendarea automată rămâne dacă documentul nou nu e transmis în 90 de zile. Rămâne neclar ce se întâmplă în intervalul dintre expirare și reînnoire, dacă documentul era esențial (de exemplu, contractul de închiriere).",
+    "realityCheck": "Legea 252/2003 se abrogă, iar evidența controalelor trece la fiecare autoritate (art. I). Data începerii inspecției fiscale la firmă se consemnează doar prin proces-verbal (art. II). Odată cu registrul dispar și obligația organelor de control de a consulta actele de control anterioare (art. 3 alin. 3) și sancțiunea disciplinară pentru neconsemnare (art. 9), fără un înlocuitor. La acordul de funcționare, expirarea unui document nu mai declanșează automat reautorizarea, dar suspendarea automată rămâne dacă documentul nou nu e transmis în 90 de zile. Rămâne neclar ce se întâmplă în intervalul dintre expirare și reînnoire, dacă documentul era esențial (de exemplu, contractul de închiriere).",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Contabili & Fiscalitate",
@@ -161,5 +161,75 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-10T08:02:47.140Z",
+    "checkedAt": "2026-12-28T12:15:15.584Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Adio registrului unic de control, GPS în loc de foaia de parcurs și fără reautorizare la expirarea unui act din dosar",
+        "proofs": [
+          {
+            "wrong": "GPS în loc de foaia de parcurs",
+            "why": "Foaia de parcurs nu dispare și GPS-ul nu devine obligatoriu: înregistrările GPS sunt doar o variantă prin care obligația se consideră îndeplinită.",
+            "quote": "această obligație se consideră îndeplinită și prin înregistrările generate de sistemele informatice de monitorizare, localizare sau gestionare a deplasărilor vehiculelor, inclusiv sistemele GPS",
+            "article": "art. IV pct. 1 (art. 25 alin. (3) din Legea nr. 227/2015)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Legea 252/2003 se abrogă, iar evidența controalelor trece la fiecare autoritate (art. I). Data începerii inspecției fiscale se consemnează doar prin proces-verbal (art. II). Odată cu registrul dispar și obligația organelor de control de a consulta actele de control anterioare (art. 3 alin. 3) și sancțiunea disciplinară pentru neconsemnare (art. 9), fără un înlocuitor. La acordul de funcționare, expirarea unui document nu mai declanșează automat reautorizarea, dar suspendarea automată rămâne dacă documentul nou nu e transmis în 90 de zile. Rămâne neclar ce se întâmplă în intervalul dintre expirare și reînnoire, dacă documentul era esențial (de exemplu, contractul de închiriere).",
+        "proofs": [
+          {
+            "wrong": "Data începerii inspecției fiscale se consemnează doar prin proces-verbal",
+            "why": "Proiectul păstrează excepția inspecției desfășurate la sediul fiscului, unde data începerii rămâne cea din aviz, deci procesul-verbal nu e singura cale pentru toate inspecțiile.",
+            "quote": "Cu excepția situației prevăzute la alin. (4), data începerii inspecției fiscale se înscrie întrun proces-verbal de constatare întocmit la acea dată.",
+            "article": "art. II pct. 2 (art. 123 alin. (2) din Legea nr. 207/2015)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Pot întârzierile autorităților duce la suspendarea acordului?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Întârzierile autorităților nu pot duce la suspendarea acordului de funcționare.",
+            "said": "Întârzierile autorităților nu pot duce la suspendare."
+          },
+          {
+            "model": "agy",
+            "says": "Dacă altă autoritate întârzie reînnoirea unui aviz peste 90 de zile de la expirare, acordul se suspendă oricum.",
+            "said": "suspendarea automată la 90 de zile de la expirarea unui document nu exceptează situația în care reînnoirea unui aviz întârzie din culpa altei autorități publice"
+          }
+        ],
+        "text": "Protecția acoperă doar întârzierea schimbului de date între autorități sau a actualizării dosarului. Dacă documentul nu e transmis în 90 de zile de la expirare, suspendarea e automată. Are dreptate Gemini.",
+        "article": "art. V pct. 3 (art. 6 alin. (8) din OG nr. 99/2000)",
+        "quote": "Întârzierea schimbului de date între autorități ori a actualizării dosarului nu poate constitui motiv de suspendare a acordului/autorizației, dacă sunt îndeplinite condițiile legale de funcționare."
+      },
+      {
+        "topic": "Cum se stabilește data începerii inspecției fiscale",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Data începerii oricărei inspecții fiscale se consemnează numai prin proces-verbal.",
+            "said": "iar data începerii inspecției fiscale se consemnează exclusiv prin proces-verbal (art. 123 alin. 2)"
+          },
+          {
+            "model": "codex",
+            "says": "Procesul-verbal devine regula, dar rămâne excepția inspecției desfășurate la sediul fiscului.",
+            "said": "Art. II generalizează procesul-verbal pentru consemnarea începerii inspecției fiscale, cu păstrarea excepției existente pentru inspecția desfășurată la sediul organului fiscal."
+          }
+        ],
+        "text": "Noul art. 123 alin. (2) cere proces-verbal, dar păstrează excepția de la alin. (4): la inspecția de la sediul fiscului, data începerii e cea din aviz. Are dreptate ChatGPT.",
+        "article": "art. II pct. 2 (art. 123 alin. (2) din Legea nr. 207/2015)",
+        "quote": "Cu excepția situației prevăzute la alin. (4), data începerii inspecției fiscale se înscrie întrun proces-verbal de constatare întocmit la acea dată."
+      }
+    ]
   }
 }

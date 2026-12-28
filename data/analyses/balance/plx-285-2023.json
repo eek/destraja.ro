@@ -1,0 +1,95 @@
+{
+  "slug": "plx-285-2023",
+  "billId": "PL-x 285/2023",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-28T09:39:03.555Z",
+  "basis": {
+    "text": "SF-F1313C39",
+    "baseline": "c70641ad46fd9fb3",
+    "analysis": 8,
+    "prompt": 2
+  },
+  "riskScore": 8,
+  "input": {
+    "textChars": 2480,
+    "memoChars": 8157,
+    "baseline": {
+      "file": "data/baseline/plx-285-2023.json",
+      "key": "c70641ad46fd9fb3",
+      "articlesShown": 0,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop legitim de deconspirare și tăiere a privilegiilor, dar scris cu măsuri neconstituționale: suspendă automat pensia doar la deschiderea procesului și o taie integral, retroactiv.",
+  "good": [
+    {
+      "text": "CNSAS poate deschide din oficiu procese pentru constatarea calității de lucrător al Securității, fără să mai depindă de cererile victimelor sau de ocuparea unei funcții publice.",
+      "article": "Art. II (art. 3¹ din OUG nr. 24/2008)",
+      "quote": "CNSAS inițiază, din oficiu și de îndată, acțiuni în constatarea calității de lucrător al Securității, pentru persoanele care, având calitatea de ofițer, subofițer sau angajat civil",
+      "weight": 2
+    },
+    {
+      "text": "Bugetul public nu ar mai finanța pensii militare de serviciu pentru persoanele despre care o instanță stabilește definitiv că au suprimat drepturi ale omului sub regimul comunist.",
+      "article": "Art. II (art. 71 alin. (1) lit. h din Legea nr. 223/2015)",
+      "quote": "Nu beneficiază de pensia de serviciu, acordată militarilor în baza legii, lucrătorii Securității",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Pensionarii militari dați în judecată de CNSAS își pierd automat pensia pe durata procesului, fără ca un judecător să verifice acuzațiile, fiind lăsați fără venit înainte de o hotărâre definitivă.",
+      "article": "Art. III (art. 72 alin. (5) din Legea nr. 223/2015)",
+      "quote": "Punerea în mișcare a acțiunii judecătorești pentru constatarea calității de lucrător al Securității atrage de drept suspendarea plății pensiei de serviciu până la soluționarea definitivă a cauzei.",
+      "weight": 3
+    },
+    {
+      "text": "Pensionarii militari declarați lucrători ai Securității pierd integral pensia de serviciu, fără să li se păstreze partea contributivă ori o pensie civilă și fără a ține cont de gravitatea sau durata faptelor.",
+      "article": "Art. II (art. 71 alin. (1) lit. h din Legea nr. 223/2015)",
+      "quote": "Nu beneficiază de pensia de serviciu, acordată militarilor în baza legii, lucrătorii Securității, adică persoanele care, având calitatea de ofițer, subofițer sau angajat civil al Securității sau al Ministerului de Interne",
+      "weight": 3
+    },
+    {
+      "text": "Pensionarii militari deja aflați în plată, inclusiv cei cu hotărâri anterioare legii, își pierd retroactiv pensia pentru fapte din 1945–1989, fără norme tranzitorii, în conflict cu art. 15 alin. (2) din Constituție.",
+      "article": "Art. II (art. 71 alin. (1) lit. h din Legea nr. 223/2015)",
+      "quote": "în perioada 6 martie 1945 - 22 decembrie 1989, au desfășurat activități prin care au vizat suprimarea sau îngrădirea drepturilor și libertăților fundamentale ale omului și a căror calitate a fost constată prin hotărâre judecătorească",
+      "weight": 3
+    },
+    {
+      "text": "Foști angajați civili și personal al Ministerului de Interne pot intra sub o definiție vagă („au vizat suprimarea”), introdusă paralel fără a modifica definiția lucrătorului Securității din OUG nr. 24/2008.",
+      "article": "Art. II (art. 3¹ din OUG nr. 24/2008) și Art. II (art. 71 alin. (1) lit. h din L",
+      "quote": "ofițer, subofițer sau angajat civil al Securității sau al Ministerului de Interne, inclusiv sub acoperire, în perioada 6 martie 1945 - 22 decembrie 1989, au desfășurat activități prin care au vizat suprimarea sau îngrădirea drepturilor",
+      "weight": 2
+    },
+    {
+      "text": "Legea nu stabilește cum este anunțată casa de pensii pentru suspendarea pensiei, cum se recuperează banii dacă pensionarul câștigă procesul și nici cum prioritizează CNSAS acțiunile pornite „de îndată”.",
+      "article": "Art. II (art. 3¹ din OUG nr. 24/2008) și Art. III (art. 72 alin. (5) din Legea n",
+      "quote": "CNSAS inițiază, din oficiu și de îndată, acțiuni în constatarea calității de lucrător al Securității, pentru persoanele care",
+      "weight": 2
+    },
+    {
+      "text": "Textul are erori grave de redactare: repetă „Art. I” și „Art. II”, confundă litera cu alineatul („alineat 71 (1) h”), scrie „constată” în loc de „constatată” și folosește formula abrogată „definitivă și irevocabilă”.",
+      "article": "Art. I–III",
+      "quote": "Art.II.- La articolul 71 se introduce un nou alineat 71 (1) h cu următorul cuprins:",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Eliminarea suspendării automate a pensiei la deschiderea procesului (art. 72 alin. (5)) și restrângerea art. 71 doar la tăierea părții necontributive, pentru viitor, fără efect retroactiv.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 4.5
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 0,
+    "lawVerified": 0
+  }
+}

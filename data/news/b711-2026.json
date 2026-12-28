@@ -1,13 +1,12 @@
 {
   "slug": "b711-2026",
   "billId": "B711/2026",
-  "checkedAt": "2026-12-21T15:24:15.369Z",
+  "checkedAt": "2026-12-28T10:14:02.226Z",
   "indexCheckedAt": "2026-12-22T15:06:44.222Z",
   "models": {
     "agy": "ok",
     "claude": "ok",
-    "codex": "ok",
-    "index": "ok"
+    "codex": "ok"
   },
   "articles": [
     {
@@ -17,9 +16,10 @@
       "domain": "alba24.ro",
       "publishedAt": "2026-12-19",
       "foundBy": [
-        "claude"
+        "claude",
+        "agy"
       ],
-      "quote": "a fost înregistrată la Senat pentru dezbatere în 16 decembrie",
+      "quote": "Durata maximă de 48 de ore nu este modificată prin proiectul legislativ.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -91,9 +91,10 @@
       "foundBy": [
         "index",
         "agy",
-        "claude"
+        "claude",
+        "codex"
       ],
-      "quote": "Documentul prevede modificarea articolelor 139 și 141",
+      "quote": "Supravegherea audio-video în interiorul domiciliului ar rămâne permisă doar în cazul infracțiunilor contra securității naționale.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -136,9 +137,10 @@
       "publishedAt": "2026-12-18",
       "foundBy": [
         "index",
-        "claude"
+        "claude",
+        "agy"
       ],
-      "quote": "înregistrată pe 16 decembrie la Senat, sub numărul B711/2026",
+      "quote": "Propunerea legislativă, înregistrată pe 16 decembrie la Senat, sub numărul B711/2026, la inițiativa deputatei AUR Ionelia-Florența Priescu, vizează modificarea articolelor 139 și 141 din Codul de procedură penală, care reglementează supravegherea tehnică în cadrul anchetelor penale.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -180,9 +182,11 @@
       "domain": "digi24.ro",
       "publishedAt": "2026-12-18",
       "foundBy": [
-        "agy"
+        "agy",
+        "claude",
+        "codex"
       ],
-      "quote": "Un proiect de lege depus recent de o deputată AUR în Parlament își propune ca procurorii să nu mai poată obține mandate de supraveghere audio-video în locuințele persoanelor suspectate de săvârșirea mai multor tipuri de infracțiuni, decât în cazuri care ating siguranța națională.",
+      "quote": "Proiectul de lege modifică două articole din Codul de procedură penală, care reglementează supravegherea tehnică.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -203,6 +207,50 @@
             "stanceP": 0.97,
             "source": "national_news",
             "sourceP": 0.99,
+            "about": 0.99,
+            "release": 0.01
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.stiripesurse.ro/aur-vrea-sa-lege-mainile-procurorilor-in-anchetele-penale-legatura-proiectului-de-lege-cu-dosarul-lui-calin-georgescu_3945751",
+      "title": "AUR vrea să lege mâinile procurorilor în anchetele penale. Legătura proiectului de lege cu dosarul lui Călin Georgescu",
+      "outlet": "Știri pe surse",
+      "domain": "stiripesurse.ro",
+      "publishedAt": "2026-12-18",
+      "foundBy": [
+        "claude"
+      ],
+      "quote": "Proiectul depus de AUR urmează să parcurgă procedura legislativă din Parlament.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "mixed",
+            "stanceP": 0.757,
+            "source": "national_news",
+            "sourceP": 0.759,
+            "about": 0.994,
+            "release": 0.029
+          },
+          "mobius": {
+            "stance": "mixed",
+            "stanceP": 0.313,
+            "source": "national_news",
+            "sourceP": 0.689,
+            "about": 0.996,
+            "release": 0.062
+          },
+          "luna": {
+            "stance": "critical",
+            "stanceP": 0.83,
+            "source": "national_news",
+            "sourceP": 0.91,
             "about": 0.99,
             "release": 0.01
           }
@@ -263,7 +311,7 @@
         "agy",
         "claude"
       ],
-      "quote": "Proiectul de lege modifică și completează articolele 139 și 141 din Codul de procedură penală",
+      "quote": "Proiectul de lege modifică și completează articolele 139 și 141 din Codul de procedură penală și spune că supravegherea video, audio sau prin fotografiere în interiorul domiciliului poate fi dispusă exclusiv în cazul infracțiunilor contra securității naționale.",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -373,7 +421,7 @@
       "foundBy": [
         "claude"
       ],
-      "quote": "Inițiativa legislativă, depusă la Senat pe 16 decembrie 2026",
+      "quote": "Propunerea legislativă a fost înregistrată la Senat cu numărul B711/2026",
       "match": "quote",
       "firstSeenAt": "2026-12-21",
       "decision": {
@@ -394,6 +442,139 @@
             "stanceP": 0.99,
             "source": "national_news",
             "sourceP": 0.78,
+            "about": 0.99,
+            "release": 0.01
+          }
+        }
+      }
+    },
+    {
+      "url": "https://defapt.ro/politica/puteti-lua-spaga-la-dvs-acasa-fara-teama-ca-procurorii-va-asculta",
+      "title": "Puteți lua șpagă la dvs acasă fără teama că procurorii vă ascultă sau filmează: o inițiativă AUR",
+      "outlet": "DeFapt.ro",
+      "domain": "defapt.ro",
+      "publishedAt": "2026-12-18",
+      "foundBy": [
+        "codex"
+      ],
+      "quote": "Proiectul extinde această restricție inclusiv asupra măsurilor de supraveghere tehnică autorizate de procuror în regim de urgență.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.594,
+            "source": "national_news",
+            "sourceP": 0.93,
+            "about": 0.996,
+            "release": 0.281
+          },
+          "mobius": {
+            "stance": "neutral",
+            "stanceP": 0.15,
+            "source": "national_news",
+            "sourceP": 0.549,
+            "about": 0.998,
+            "release": 0.383
+          },
+          "luna": {
+            "stance": "critical",
+            "stanceP": 0.97,
+            "source": "national_news",
+            "sourceP": 0.94,
+            "about": 0.99,
+            "release": 0.01
+          }
+        }
+      }
+    },
+    {
+      "url": "https://publico.ro/aur-supraveghere-audio-video-locuinte-dosare-coruptie",
+      "title": "AUR vrea să interzică supravegherea în locuințe",
+      "outlet": "Publico",
+      "domain": "publico.ro",
+      "publishedAt": "2026-12-18",
+      "foundBy": [
+        "codex"
+      ],
+      "quote": "Proiectul prevede modificarea și completarea articolelor 139 și 141 din Legea nr. 135/2010 privind Codul de procedură penală.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.836,
+            "source": "national_news",
+            "sourceP": 0.965,
+            "about": 0.999,
+            "release": 0.022
+          },
+          "mobius": {
+            "stance": "neutral",
+            "stanceP": 0.574,
+            "source": "national_news",
+            "sourceP": 0.896,
+            "about": 1,
+            "release": 0.014
+          },
+          "luna": {
+            "stance": "critical",
+            "stanceP": 0.93,
+            "source": "national_news",
+            "sourceP": 0.88,
+            "about": 0.99,
+            "release": 0.01
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.euronews.ro/articole/aur-vrea-ca-supravegherea-audio-video-sa-fie-interzisa-in-locuintele-suspectilor",
+      "title": "AUR vrea ca supravegherea audio-video să fie interzisă în locuințele suspecților din achetele penale. Proiect de lege depus în Parlament",
+      "outlet": "euronews.ro: Știri de ultimă oră, breaking news, #AllViews",
+      "domain": "euronews.ro",
+      "publishedAt": "2026-12-16",
+      "foundBy": [
+        "agy",
+        "claude"
+      ],
+      "quote": "Inițiativa presupune modificarea Codului de procedură penală.",
+      "match": "quote",
+      "firstSeenAt": "2026-12-28",
+      "decision": {
+        "v": 2,
+        "checkedAt": "2026-12-28",
+        "text": "trafilatura",
+        "models": {
+          "glide": {
+            "stance": "neutral",
+            "stanceP": 0.951,
+            "source": "national_news",
+            "sourceP": 0.96,
+            "about": 0.995,
+            "release": 0.028
+          },
+          "mobius": {
+            "stance": "neutral",
+            "stanceP": 0.882,
+            "source": "national_news",
+            "sourceP": 0.912,
+            "about": 1,
+            "release": 0.064
+          },
+          "luna": {
+            "stance": "neutral",
+            "stanceP": 0.95,
+            "source": "national_news",
+            "sourceP": 0.98,
             "about": 0.99,
             "release": 0.01
           }

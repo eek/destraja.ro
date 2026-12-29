@@ -34,9 +34,9 @@
     "riskScore": 8.3,
     "riskLevel": "red",
     "plainTitle": "Deținuții, sau familiile lor, ar urma să plătească mâncarea din închisoare, prin decizia instanței",
-    "summaryTlDr": "Propunerea transformă hrana din închisoare, pe care statul are obligația să o asigure, într-o datorie stabilită prin sentință. Datoria poate fi pusă în sarcina rudelor, care nu sunt parte în proces, și se poate întinde după eliberare, prin muncă impusă. Textul e vag, greu de aplicat și cu probleme serioase de constituționalitate și față de CEDO.",
+    "summaryTlDr": "Propunerea transformă hrana din închisoare, pe care statul are obligația să o asigure, într-o datorie stabilită prin sentință. Datoria poate fi pusă în sarcina rudelor, care nu sunt parte în proces, și se poate întinde după eliberare, odată ce condamnatul se angajează. Textul e vag, greu de aplicat și cu probleme serioase de constituționalitate și față de CEDO.",
     "initiatorClaim": "Inițiatoarea susține că deținuții sunt singura categorie care nu își plătește hrana și că plata ar descuraja infracționalitatea. Mai susține că ar aduce economii la bugetul Administrației Naționale a Penitenciarelor.",
-    "realityCheck": "Art. I pct. 1 obligă instanța penală să decidă prin sentința definitivă cine plătește hrana pe toată durata detenției: condamnatul, familia lui sau condamnatul prin zile de muncă. Restul se plătește după eliberare, prin obligația de a se angaja cu contract individual de muncă. Art. I pct. 2 leagă chiar dreptul la hrană din art. 80 de acest mecanism de plată, deci textul poate fi citit ca și cum hrana ar fi condiționată de plată. Legea nu spune cum se evaluează averea, cum se execută silit datoria, ce se întâmplă la neplată sau cum se fixează în sentință o sumă pe care ministrul o actualizează anual prin ordin.",
+    "realityCheck": "Art. I pct. 1 obligă instanța penală să decidă prin sentința definitivă cine plătește hrana pe toată durata detenției: condamnatul, familia lui sau condamnatul prin zile de muncă. Restul se plătește după eliberare, odată ce condamnatul se angajează cu contract individual de muncă. Art. I pct. 2 leagă chiar dreptul la hrană din art. 80 de acest mecanism de plată, deci textul poate fi citit ca și cum hrana ar fi condiționată de plată. Legea nu spune cum se evaluează averea, cum se execută silit datoria, ce se întâmplă la neplată sau cum se fixează în sentință o sumă pe care ministrul o actualizează anual prin ordin.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Toți cetățenii",
@@ -156,5 +156,75 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-07T08:43:46.641Z",
+    "checkedAt": "2026-12-29T11:55:47.618Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Propunerea transformă hrana din închisoare, pe care statul are obligația să o asigure, într-o datorie stabilită prin sentință. Datoria poate fi pusă în sarcina rudelor, care nu sunt parte în proces, și se poate întinde după eliberare, prin muncă impusă. Textul e vag, greu de aplicat și cu probleme serioase de constituționalitate și față de CEDO.",
+        "proofs": [
+          {
+            "wrong": "prin muncă impusă",
+            "why": "După eliberare textul nu impune muncă: plata restului vine doar după ce condamnatul se angajează cu contract de muncă.",
+            "quote": "după încheierea executării pedepsei, ulterior încadrării în muncă prin încheierea unui contract individual de muncă",
+            "article": "art. I pct. 1 (art. 50 alin. (4) lit. d))"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Art. I pct. 1 obligă instanța penală să decidă prin sentința definitivă cine plătește hrana pe toată durata detenției: condamnatul, familia lui sau condamnatul prin zile de muncă. Restul se plătește după eliberare, prin obligația de a se angaja cu contract individual de muncă. Art. I pct. 2 leagă chiar dreptul la hrană din art. 80 de acest mecanism de plată, deci textul poate fi citit ca și cum hrana ar fi condiționată de plată. Legea nu spune cum se evaluează averea, cum se execută silit datoria, ce se întâmplă la neplată sau cum se fixează în sentință o sumă pe care ministrul o actualizează anual prin ordin.",
+        "proofs": [
+          {
+            "wrong": "prin obligația de a se angaja",
+            "why": "Textul nu obligă condamnatul să se angajeze, ci amână plata restului până după angajarea cu contract de muncă.",
+            "quote": "ca restul de plată să fie efectuat de către inculpat până la plata integrală după încadrarea în muncă prin încheierea unui contract individual de muncă",
+            "article": "art. I pct. 1 (art. 50 alin. (4) lit. c))"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Plata după eliberare: obligă sau nu la angajare?",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "După eliberare, condamnatul e obligat să se angajeze cu contract de muncă pentru a plăti restul datoriei.",
+            "said": "datoria care rămâne se plătește după eliberare, cu obligația de a încheia un contract individual de muncă. Este o obligație de muncă ulterioară detenției."
+          },
+          {
+            "model": "codex",
+            "says": "Plata de după eliberare începe abia după angajare, iar textul nu spune ce se întâmplă cu cei fără loc de muncă.",
+            "said": "plata intervine după executare și încadrare prin contract individual de muncă, în maximum zece tranșe"
+          }
+        ],
+        "text": "Textul leagă plata restului de momentul de după angajarea cu contract de muncă, fără să oblige pe cineva să se angajeze. Are dreptate ChatGPT.",
+        "article": "art. I pct. 1 (art. 50 alin. (4) lit. c))",
+        "quote": "ca restul de plată să fie efectuat de către inculpat până la plata integrală după încadrarea în muncă prin încheierea unui contract individual de muncă"
+      },
+      {
+        "topic": "Poate fi oprită hrana celor care nu plătesc?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Dreptul la hrană al deținuților devine dependent de plata stabilită prin noul regim.",
+            "said": "dreptul la hrană devine subordonat noului regim de plată, impunând acoperirea costurilor prin muncă în detenție"
+          },
+          {
+            "model": "codex",
+            "says": "Penitenciarul rămâne obligat să asigure hrana, iar proiectul nu permite refuzul ei pentru neplată.",
+            "said": "Obligațiile administrației din art. 50 alin. (1)-(3) rămân însă în vigoare: proiectul nu autorizează expres refuzarea hranei pentru neplată."
+          }
+        ],
+        "text": "Art. 50 alin. (1), care obligă penitenciarul să pregătească și să servească hrana, rămâne neschimbat, iar proiectul nu prevede oprirea hranei la neplată. Are dreptate ChatGPT.",
+        "article": "art. 50 alin. (1) din Legea nr. 254/2013",
+        "quote": "Administrația fiecărui penitenciar asigură condiții adecvate pentru prepararea, distribuirea și servirea hranei potrivit normelor de igienă a alimentației"
+      }
+    ]
   }
 }

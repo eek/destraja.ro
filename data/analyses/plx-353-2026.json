@@ -214,5 +214,55 @@
       ],
       "backfilled": true
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:17:11.403Z",
+    "checkedAt": "2026-12-29T11:51:24.681Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [],
+    "disagreements": [
+      {
+        "topic": "Tratament impus fără acordul consumatorului",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Proiectul impune tratament fără consimțământul persoanei, hotărât direct de procuror.",
+            "said": "art. 19 și 22 impun tratament fără consimțământul persoanei, dispus direct de procuror"
+          },
+          {
+            "model": "claude",
+            "says": "Includerea în program devine forțată și o dispune procurorul, fără control al unui judecător.",
+            "said": "Includerea forțată se dispune de procuror, fără control judecătoresc"
+          },
+          {
+            "model": "codex",
+            "says": "Cerința expresă de acord dispare, dar aceste formulări nu autorizează singure un tratament forțat.",
+            "said": "Aceste formulări nu constituie, singure, o autorizare completă a internării sau tratamentului forțat."
+          }
+        ],
+        "text": "Proiectul scoate cerința acordului din art. 19 și 22, iar procurorul dispune includerea în program. Nu arată însă cum s-ar impune tratamentul și păstrează respectarea drepturilor pacientului. Textul nu lămurește pe deplin.",
+        "article": "art. unic pct. 17 (art. 19 alin. (3))",
+        "quote": "în termen de 5 zile de la primirea acestuia, procurorul dispune includerea acestuia în programul integrat de asistență a persoanelor consumatoare de droguri"
+      },
+      {
+        "topic": "Dacă proiectul spune de unde vin banii pentru centre",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Finanțarea integrală a centrelor de la bugetul de stat apare fără să fie indicată sursa banilor.",
+            "said": "art. 22 alin. (4²) lit. a) introduce finanțare 100% din bugetul de stat pentru cele 8 centre regionale fără indicarea sursei bugetare"
+          },
+          {
+            "model": "codex",
+            "says": "Textul indică surse bugetare, iar lipsa unei fișe financiare nu se poate stabili doar din text.",
+            "said": "textul indică surse bugetare, iar absența unei fișe financiare nu poate fi stabilită numai din extras"
+          }
+        ],
+        "text": "Proiectul numește sursele: bugetul de stat prin Ministerul Sănătății, împărțirea 50% stat și 50% bugete locale, sau fonduri europene, dar fără criteriu de alegere. Are dreptate ChatGPT că sursele sunt indicate.",
+        "article": "art. unic pct. 19 (art. 22 alin. (4²) lit. a))",
+        "quote": "100% din bugetul de stat prin Ministerul Sanatatii"
+      }
+    ]
+  }
 }

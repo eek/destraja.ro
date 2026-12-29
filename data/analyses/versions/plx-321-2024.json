@@ -1,0 +1,108 @@
+{
+  "slug": "plx-321-2024",
+  "billId": "PL-x 321/2024",
+  "updatedAt": "2026-12-29T08:58:40.656Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L182FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Bursa socială a elevilor, legată de salariul minim, dar printr-un articol abrogat",
+      "summaryTlDr": "Elevii săraci ar trebui să primească o bursă socială mai mare, dar în forma actuală riscă să nu primească nimic în plus: proiectul modifică un articol abrogat de la 1 septembrie 2025. Ideea e bună, însă textul trebuie rescris și finanțat.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 5
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/300/20/1/se366.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4.7,
+      "riskLevel": "yellow",
+      "plainTitle": "Bursa socială pentru elevi crește la un sfert din salariul minim, dar legea vizează un articol deja abrogat",
+      "summaryTlDr": "Intenția socială e legitimă și benefică pentru elevii săraci, dar proiectul e, în forma actuală, juridic inaplicabil: modifică art. 108 din Legea 198/2023, abrogat de la 1 septembrie 2025, și fixează intrarea în vigoare într-un an școlar deja încheiat. În plus, lipsesc fișa financiară și o sursă concretă de finanțare pentru o cheltuială bugetară considerabilă.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul nu a schimbat nimic de fond: bursa socială rămâne propusă la o pătrime din salariul minim",
+      "summary": "Textul a trecut de Senat în forma inițială, prin adoptare tacită. S-au schimbat doar formulele de adoptare și semnătura. Bursa socială legată de salariul minim a rămas, la fel și problemele: articol de lege abrogat, termen depășit și formulare neclară.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Modifică un articol abrogat de la 1 septembrie 2025, deci nu poate produce efecte",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "„Salariul minim pe economie” nu spune dacă suma este brută sau netă",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Se aplică din anul școlar 2024-2025, deja încheiat; risc de retroactivitate și confuzie",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Cheltuială care crește automat cu salariul minim, fără fișă financiară și sursă concretă",
+            "major": true,
+            "article": "art. I"
+          }
+        ],
+        "good": [
+          {
+            "text": "Bursa socială ar fi fixată prin lege la o pătrime din salariul minim",
+            "major": true,
+            "article": "art. I"
+          },
+          {
+            "text": "Bursa socială ar crește odată cu salariul minim, fără un nou ordin",
+            "major": true,
+            "article": "art. I"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 4,
+        "same": 0.43
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "ec9dbd9cddac5a3f",
+        "b": "d5ec54a4d9655375",
+        "findings": "d33133b507c2e1d6",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-29T08:58:40.656Z"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "slug": "plx-323-2023",
+  "billId": "Pl-x 323/2023",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-29T09:39:40.603Z",
+  "basis": {
+    "text": "SF-6820667E",
+    "baseline": "77f1f4604d82d9c9",
+    "analysis": 8,
+    "prompt": 2
+  },
+  "riskScore": 8,
+  "input": {
+    "textChars": 1282,
+    "memoChars": 21244,
+    "baseline": {
+      "file": "data/baseline/plx-323-2023.json",
+      "key": "77f1f4604d82d9c9",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un scop legitim de protecție a minorilor, dar scris prost: impune pedepse disproporționate și trimite la articole abrogate din Codul penal.",
+  "good": [
+    {
+      "text": "Condamnații pentru racolarea minorilor ar primi obligatoriu și interzicerea exercitării unor drepturi, măsură care lipsește acum din art. 222 și poate opri agresorii să lucreze cu copii.",
+      "article": "art. unic pct. 1 (art. 222 alin. (1) și (2))",
+      "quote": "se pedepsește cu închisoare de la 15 la 25 de ani și interzicerea exercitării unor drepturi.",
+      "lawQuote": "se pedepsește cu închisoare de la 6 luni la 3 ani.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Persoanele condamnate pentru o simplă propunere de întâlnire cu un minor sub 16 ani riscă 15–25 de ani de închisoare, față de 6 luni–3 ani în prezent, o pedeapsă egală cu omorul calificat și disproporționată față de faptă.",
+      "article": "art. unic pct. 1 (art. 222 alin. (1) și (2))",
+      "quote": "se pedepsește cu închisoare de la 15 la 25 de ani și interzicerea exercitării unor drepturi.",
+      "lawQuote": "se pedepsește cu închisoare de la 6 luni la 3 ani.",
+      "weight": 3
+    },
+    {
+      "text": "Minorii și părțile din procese riscă blocaje și decizii contradictorii: proiectul șterge formularea actuală «act sexual de orice natură» și trimite la art. 220 și 221, abrogate din 2024, făcând norma neclară.",
+      "article": "art. unic pct. 1 (art. 222 alin. (1) și (2))",
+      "quote": "în scopul comiterii unui act dintre cele prevăzute în art. 220 sau art. 374, inclusiv atunci când propunerea a fost făcută prin mijloacele de transmitere la distanță",
+      "lawQuote": "în scopul comiterii unui act sexual de orice natură sau în scopul comiterii unui act dintre cele prevăzute în art. 374",
+      "weight": 3
+    },
+    {
+      "text": "Judecătorii nu pot diferenția gravitatea faptelor: alineatele (1) și (2) impun aceeași pedeapsă de 15–25 de ani pentru scopuri diferite și nu țin cont de vârsta copilului ori de diferența de vârstă față de adult.",
+      "article": "art. unic pct. 1 (art. 222 alin. (1) și (2))",
+      "quote": "în scopul comiterii unui act dintre cele prevăzute în art. 221, inclusiv atunci când propunerea a fost făcută prin mijloacele de transmitere la distanță, se pedepsește cu închisoare de la 15 la 25 de ani",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul are greșeli elementare de redactare: repetă «se pedepsește cu închisoare» la alin. (1) și anunță o «completare» a Codului penal, deși modifică un singur articol.",
+      "article": "art. unic și art. 222 alin. (1)",
+      "quote": "se pedepsește cu închisoare se pedepsește cu închisoare de la 15 la 25 de ani și interzicerea exercitării unor drepturi.",
+      "weight": 1
+    }
+  ],
+  "fix": null,
+  "quotes": {
+    "checked": 5,
+    "verified": 5,
+    "lawChecked": 3,
+    "lawVerified": 3
+  }
+}

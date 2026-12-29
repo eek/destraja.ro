@@ -1,0 +1,133 @@
+{
+  "slug": "plx-293-2024",
+  "billId": "PL-x 293/2024",
+  "updatedAt": "2026-12-29T08:53:58.577Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L236FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Împrumuturi pentru primării și concesiuni directe pentru firmele statului",
+      "summaryTlDr": "Locuitorii comunelor și orașelor care nu își plătesc ratele la stat pot rămâne cu servicii locale nefinanțate, pentru că primăriei i se opresc banii de echilibrare. Împrumuturile ajută la salvarea proiectelor europene, dar ordonanța adaugă concesiuni fără licitație și angajarea de avocați fără cerința expresă de transparență.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/200/90/3/se335.pdf",
+      "source": "cdep.ro",
+      "riskScore": 5.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Împrumuturi de la Trezorerie pentru comune și orașe, plus avocați aleși direct de Ministerul Finanțelor și concesiuni directe pentru firmele statului",
+      "summaryTlDr": "Miezul legii, adică împrumuturile ieftine din banii de privatizare pentru primăriile mici care trebuie să termine proiecte europene, este util și bine încadrat. În același pachet însă sunt strecurate două derogări fără criterii clare: Ministerul Finanțelor poate alege avocați pe baza unei «analize de oportunitate», iar Guvernul poate concesiona direct bunuri publice către companiile statului, pe durată nedeterminată.",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 6
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat ordonanța fără nicio schimbare de fond față de forma inițiatorului",
+      "summary": "Senatul a adăugat doar data ordonanței și numărul Monitorului Oficial în care a fost publicată. Regulile privind împrumuturile primăriilor și județelor și concesionarea bunurilor publice rămân aceleași, cu aceleași riscuri și beneficii.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Primăriile și județele care nu plătesc ratele pierd cote din impozitul pe venit",
+            "major": true,
+            "article": "art. I alin. (10)"
+          },
+          {
+            "text": "Iluminatul, drumurile și alte ajutoare sociale nu sunt protejate de oprirea banilor",
+            "major": true,
+            "article": "art. I alin. (10)"
+          },
+          {
+            "text": "Comunele și orașele se pot împrumuta fără plafon individual, peste limita de îndatorare",
+            "major": true,
+            "article": "art. I alin. (2)"
+          },
+          {
+            "text": "Fond de 1 miliard lei, sub necesarul estimat de 3,8 miliarde",
+            "major": true,
+            "article": "art. I alin. (1)"
+          },
+          {
+            "text": "Municipiile reședință de județ și sectoarele Bucureștiului nu pot lua aceste împrumuturi",
+            "major": true,
+            "article": "art. I alin. (1)"
+          },
+          {
+            "text": "Bunuri publice concesionate direct firmelor de stat, fără concurența firmelor private",
+            "major": true,
+            "article": "art. VI"
+          },
+          {
+            "text": "Criteriile și ordinea de acordare sunt lăsate unui ordin al ministrului finanțelor",
+            "major": false,
+            "article": "art. I alin. (16)-(17)"
+          }
+        ],
+        "good": [
+          {
+            "text": "Localitățile și județele eligibile primesc împrumuturi de până la 1 miliard lei",
+            "major": true,
+            "article": "art. I alin. (1)"
+          },
+          {
+            "text": "Salariile, protecția copilului și drepturile persoanelor cu handicap grav sunt protejate la neplată",
+            "major": true,
+            "article": "art. I alin. (10)"
+          },
+          {
+            "text": "Plafonul de trageri pentru 2024 crește la 4.500 milioane lei, pentru investiții locale",
+            "major": true,
+            "article": "art. IV"
+          },
+          {
+            "text": "Împrumuturile au plafon: 20 milioane lei la municipii, 35 milioane la județe",
+            "major": true,
+            "article": "art. I alin. (2)"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "3102be3d9b4c8b21",
+        "b": "6305c2c9c5f4620a",
+        "findings": "739d337da120ffc0",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-29T08:53:58.577Z"
+    }
+  ]
+}

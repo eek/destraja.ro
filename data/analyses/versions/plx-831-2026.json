@@ -1,0 +1,123 @@
+{
+  "slug": "plx-831-2026",
+  "billId": "PL-x 831/2026",
+  "updatedAt": "2026-12-29T08:51:47.702Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2026/26L662FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Plafonarea adaosului la alimente, până în iunie 2027; licențele pentru Ucraina, tot anul 2027",
+      "summaryTlDr": "Magazinele, distribuitorii și procesatorii rămân cu adaosul plafonat la alimentele de bază încă 6 luni, iar regimul de licențiere pentru produsele agricole din Ucraina se prelungește cu un an. Măsura poate ajuta cumpărătorii și fermierii, dar „temporarul” din 2023 continuă fără o analiză serioasă a efectelor.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2026/800/30/1/se975.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Adaosul la alimentele de bază rămâne plafonat până la 30 iunie 2027",
+      "summaryTlDr": "Magazinele, distribuitorii și procesatorii rămân cu adaosul limitat la alimentele de bază încă 6 luni, iar regulile pentru produsele agricole din Ucraina se prelungesc cu un an. Cumpărătorii și fermierii pot avea de câștigat, dar o măsură „temporară” din 2023 e prelungită din nou, fără o analiză a efectelor asupra concurenței.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat ordonanța fără schimbări de fond: plafonarea adaosului rămâne până la 30 iunie 2027",
+      "summary": "Senatul a adăugat doar data ordonanței și numărul Monitorului Oficial în care a fost publicată. Pentru cumpărători, magazine, fermieri și importatori, regulile rămân aceleași ca în forma inițiatorului.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Magazinele, distribuitorii și procesatorii rămân cu câștigul limitat până la 30 iunie 2027",
+            "major": true,
+            "article": "art. I din OUG 46/2026"
+          },
+          {
+            "text": "Este limitat adaosul, nu prețul de la raft; cumpărătorii pot plăti mai mult",
+            "major": true,
+            "article": "art. I din OUG 46/2026"
+          },
+          {
+            "text": "Firmele care importă din Ucraina rămân cu formalitățile de licențiere până la 31 decembrie 2027",
+            "major": true,
+            "article": "art. II din OUG 46/2026"
+          },
+          {
+            "text": "Măsura „temporară” din 2023 este prelungită în serie, prin modificări repetate",
+            "major": false,
+            "article": "art. I din OUG 46/2026"
+          },
+          {
+            "text": "Lipsesc o evaluare obligatorie și un plan de ieșire din plafonare",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Expunerea de motive nu compară produsele plafonate cu cele neplafonate",
+            "major": false,
+            "article": null
+          },
+          {
+            "text": "Impactul asupra concurenței este expediat cu „Nu este cazul” în expunerea de motive",
+            "major": false,
+            "article": null
+          }
+        ],
+        "good": [
+          {
+            "text": "Adaosul la alimentele de pe listă rămâne limitat până la 30 iunie 2027",
+            "major": true,
+            "article": "art. I din OUG 46/2026"
+          },
+          {
+            "text": "Fermierii români rămân protejați față de importurile din Ucraina până la 31 decembrie 2027",
+            "major": true,
+            "article": "art. II din OUG 46/2026"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "0b483ad7db496858",
+        "b": "c004391530f3dafb",
+        "findings": "0869e1b12ee320aa",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-29T08:51:47.702Z"
+    }
+  ]
+}

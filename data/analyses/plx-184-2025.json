@@ -36,7 +36,7 @@
     "plainTitle": "Lege românească despre inteligența artificială, cu închisoare de 2-5 ani pentru fapte definite vag",
     "summaryTlDr": "Intenția de a proteja drepturile cetățenilor e legitimă, dar textul are 12 articole care dublează Regulamentul UE privind IA (AI Act), GDPR și DSA. Sancțiunile penale sunt grele și descrise atât de vag încât aproape orice firmă care folosește un algoritm de decizie poate ajunge sub incidența lor.",
     "initiatorClaim": "Inițiatorii spun că vor un cadru național care să prevină supravegherea în masă, discriminarea algoritmică, manipularea prin deepfake și deciziile automate opace. Pentru aceasta propun sancțiuni severe, inclusiv închisoare, ca să descurajeze abuzurile.",
-    "realityCheck": "Legea definește IA atât de larg (art. 2 pct. 1) încât poate cuprinde aproape orice software care „ia decizii”. Impune un audit independent anual pentru orice sistem folosit în procesul decizional (art. 6 alin. 2) și incriminează cu închisoare de 2-5 ani lipsa „explicabilității” (art. 11) sau „supravegherea excesivă” și „manipularea” (art. 10), fără vreo definiție. Nu desemnează nicio autoritate competentă și nicio procedură de certificare sau audit, iar „amenda penală” de până la 100.000.000 lei nu se potrivește cu Codul penal. Aplicarea ar fi imprevizibilă și ar depinde de interpretarea procurorilor.",
+    "realityCheck": "Legea definește IA atât de larg (art. 2 pct. 1) încât poate cuprinde aproape orice software care „ia decizii”. Impune un audit independent anual pentru orice sistem folosit în procesul decizional (art. 6 alin. 2) și incriminează cu închisoare de 2-5 ani lipsa „explicabilității” (art. 11) sau „supravegherea excesivă” și „manipularea” (art. 10), ultimele două fără vreo definiție. Nu desemnează nicio autoritate competentă și nicio procedură de certificare sau audit, iar „amenda penală” de până la 100.000.000 lei nu se potrivește cu Codul penal. Aplicarea ar fi imprevizibilă și ar depinde de interpretarea procurorilor.",
     "affectedGroups": [
       "IT & AI",
       "IMM & Antreprenori",
@@ -188,5 +188,26 @@
         "reluare"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:21:46.220Z",
+    "checkedAt": "2026-12-29T11:53:18.432Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea definește IA atât de larg (art. 2 pct. 1) încât poate cuprinde aproape orice software care „ia decizii”. Impune un audit independent anual pentru orice sistem folosit în procesul decizional (art. 6 alin. 2) și incriminează cu închisoare de 2-5 ani lipsa „explicabilității” (art. 11) sau „supravegherea excesivă” și „manipularea” (art. 10), fără vreo definiție. Nu desemnează nicio autoritate competentă și nicio procedură de certificare sau audit, iar „amenda penală” de până la 100.000.000 lei nu se potrivește cu Codul penal. Aplicarea ar fi imprevizibilă și ar depinde de interpretarea procurorilor.",
+        "proofs": [
+          {
+            "wrong": "fără vreo definiție",
+            "why": "Explicabilitatea are o definiție chiar în proiect. Fără definiție rămân doar „supravegherea excesivă” și „manipularea”.",
+            "quote": "Explicabilitate - capacitatea unui sistem Al de a furniza o justificare clară și inteligibilă a modului în care ajunge la o concluzie",
+            "article": "art. 2 pct. 3"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
+  }
 }

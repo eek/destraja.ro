@@ -1,7 +1,7 @@
 {
   "slug": "plx-785-2026",
   "billId": "PL-x 785/2026",
-  "updatedAt": "2026-12-08T09:59:02.077Z",
+  "updatedAt": "2026-12-29T09:02:28.693Z",
   "plan": [
     "initiator",
     "senat"
@@ -22,7 +22,8 @@
         "codex": 5
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     },
     {
       "key": "senat",
@@ -39,7 +40,8 @@
         "codex": 4
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
     }
   ],
   "changes": [
@@ -47,72 +49,61 @@
       "from": "initiator",
       "to": "senat",
       "direction": "la_fel",
-      "headline": "Senatul rescrie art. XIII: contractele PNRR pentru creșe trec în programul «Sfânta Ana»",
-      "summary": "Senatul a schimbat doar art. XIII: contractele PNRR pentru creșe încetează la preluarea în programul «Sfânta Ana», iar creșele terminate până la 31 august 2026 pot fi recunoscute prin convenții ex post. Împrumuturile pentru căldură și amânarea amenzilor rămân neschimbate.",
+      "headline": "Senatul adaugă reguli pentru creșele din PNRR; ajutorul la căldură și împrumuturile rămân neschimbate",
+      "summary": "Senatul a rescris art. XIII: creșele «Sfânta Ana» deja terminate pot fi recunoscute în PNRR, dar numai cu condiții stricte. Regulile despre căldură, împrumuturile primăriilor și bonurile fiscale nu s-au schimbat, așa că riscul general rămâne similar.",
       "changes": [
         {
-          "title": "Ordonanța nu mai e aprobată fără modificări",
-          "text": "Inițial, legea aproba ordonanța ca atare. Acum o aprobă cu o modificare: art. XIII al ordonanței primește un cuprins nou.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. unic",
-          "before": "Articol unic. – Se aprobă Ordonanța de urgență a Guvernului nr. 43/2026",
-          "after": "cu următoarea modificare: - Articolul XIII va avea următorul cuprins:",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Contractele PNRR pentru creșe încetează la preluarea în «Sfânta Ana»",
-          "text": "Prin art. XIII nou, contractele de finanțare pentru obiectivele de la alin. (4) încetează când sunt preluate în programul guvernamental de creșe «Sfânta Ana», în condițiile unui ordin al ministrului.",
-          "effect": "neutru",
-          "major": true,
-          "article": "art. XIII (alin. 5 nou din art. II al Legii 108/2026)",
-          "before": null,
-          "after": "Contractele de finanțare aferente obiectivelor prevăzute la alin. (4) încetează la data preluării în Programul guvernamental construire creșe «Sfânta Ana»",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Creșele terminate pot fi recunoscute prin convenții ex post",
-          "text": "Prin art. XIII nou, proiectele finalizate pot fi recunoscute ca parte din țintele PNRR prin convenții ex post. Convențiile stabilesc finanțarea nerambursabilă finală și obligațiile de durabilitate.",
+          "title": "Creșele deja terminate pot fi recunoscute în PNRR",
+          "text": "Art. XIII, alin. (7): ministerul, Compania Națională de Investiții și beneficiarii încheie convenții ex post, care stabilesc și valoarea finală a finanțării nerambursabile.",
           "effect": "mai_bine",
           "major": true,
-          "article": "art. XIII (alin. 7 nou)",
+          "article": "art. XIII",
           "before": null,
-          "after": "Pentru proiectele prevăzute la alin.(3), care fac obiectul procedurii prevăzute la alin.(6), în vederea recunoașterii contribuției acestora la atingerea jaloanelor și țintelor din cadrul Planului național de redresare și reziliență se încheie convenții ex post.",
+          "after": "în vederea recunoașterii contribuției acestora la atingerea jaloanelor și țintelor din cadrul Planului național de redresare și reziliență se încheie convenții ex post.",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Interdicție de dublă finanțare pentru aceleași cheltuieli",
-          "text": "Prin art. XIII nou, convenția ex post se poate încheia doar dacă investiția nu a primit altă finanțare sau decontare pentru aceleași cheltuieli.",
-          "effect": "mai_bine",
-          "major": false,
-          "article": "art. XIII (alin. 8 lit. d nou)",
-          "before": null,
-          "after": "d) investiția nu a beneficiat de o altă finanțare sau decontare pentru aceleași cheltuieli, în condiții care ar determina o dublă finanțare;",
-          "beforeAbsent": true,
-          "afterAbsent": false
-        },
-        {
-          "title": "Doar creșele recepționate până la 31 august 2026",
-          "text": "Prin art. XIII nou, recunoașterea ex post e condiționată de finalizarea și recepția investiției până la 31 august 2026. Proiectele terminate mai târziu nu se califică.",
-          "effect": "neutru",
-          "major": false,
-          "article": "art. XIII (alin. 8 lit. a nou)",
+          "title": "Creșele recepționate după 31 august 2026 rămân pe dinafară",
+          "text": "Art. XIII, alin. (8) lit. a): termenul era deja trecut la votul Senatului. Îi prinde pe beneficiarii creșelor recepționate mai târziu, care nu pot încheia convenția ex post.",
+          "effect": "mai_rau",
+          "major": true,
+          "article": "art. XIII",
           "before": null,
           "after": "a) investiția a fost finalizată și recepționată până la data de 31 august 2026, pe baza documentelor prevăzute de legislația aplicabilă;",
           "beforeAbsent": true,
           "afterAbsent": false
         },
         {
-          "title": "Procedura de verificare, lăsată pe seama unui ordin de ministru",
-          "text": "Prin art. XIII nou, verificarea condițiilor de finanțare se face după o procedură aprobată prin ordin al ministrului dezvoltării. Termenele pentru depunerea documentelor nu sunt fixate în lege.",
+          "title": "Contractele de finanțare încetează la preluarea în «Sfânta Ana»",
+          "text": "Art. XIII, alin. (5): pentru obiectivele preluate în programul guvernamental de creșe, contractele de finanțare existente încetează la data preluării, în condițiile stabilite prin ordin de ministru.",
+          "effect": "neutru",
+          "major": true,
+          "article": "art. XIII",
+          "before": null,
+          "after": "(5) Contractele de finanțare aferente obiectivelor prevăzute la alin. (4) încetează la data preluării în Programul guvernamental construire creșe «Sfânta Ana»",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Fără dublă finanțare pentru aceeași creșă",
+          "text": "Art. XIII, alin. (8) lit. d): convenția se încheie numai dacă aceleași cheltuieli nu au mai fost finanțate sau decontate în condiții care ar duce la o dublă finanțare.",
+          "effect": "mai_bine",
+          "major": true,
+          "article": "art. XIII",
+          "before": null,
+          "after": "d) investiția nu a beneficiat de o altă finanțare sau decontare pentru aceleași cheltuieli, în condiții care ar determina o dublă finanțare;",
+          "beforeAbsent": true,
+          "afterAbsent": false
+        },
+        {
+          "title": "Procedura de verificare se stabilește prin ordin de ministru",
+          "text": "Art. XIII, alin. (6): verificarea condițiilor de finanțare a creșelor finalizate se face după o procedură aprobată ulterior de ministrul dezvoltării. Alineatul nu fixează un termen pentru ordin.",
           "effect": "neutru",
           "major": false,
-          "article": "art. XIII (alin. 6 nou)",
+          "article": "art. XIII",
           "before": null,
-          "after": "Prin ordin al ministrului dezvoltării, lucrărilor publice și administrației se aprobă procedura de verificare a îndeplinirii condițiilor de finanțare a proiectelor finalizate în cadrul programului «Sfânta Ana»",
+          "after": "(6) Prin ordin al ministrului dezvoltării, lucrărilor publice și administrației se aprobă procedura de verificare a îndeplinirii condițiilor de finanțare a proiectelor finalizate în cadrul programului «Sfânta Ana»",
           "beforeAbsent": true,
           "afterAbsent": false
         }
@@ -120,85 +111,85 @@
       "remaining": {
         "problems": [
           {
-            "text": "Derogări permit datorie locală pentru cheltuieli curente, inclusiv la UAT-uri supraîndatorate",
-            "major": true,
-            "article": "art. I, art. II"
-          },
-          {
-            "text": "Nu se stabilește cum se împart banii dacă cererile depășesc 300 mil. lei",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Sistarea cotelor defalcate poate bloca indirect alte servicii locale pentru locuitori",
+            "text": "Primăriile care nu plătesc ratele pierd cote din impozitul pe venit și echilibrări",
             "major": true,
             "article": "art. II alin. (9)"
           },
           {
-            "text": "Încă o amânare a amenzilor pentru bonurile fiscale, deși obligația rămâne în vigoare",
+            "text": "Căminele pentru vârstnici nu sunt protejate când se sistează banii primăriei",
             "major": true,
-            "article": "art. III"
+            "article": "art. II alin. (9)"
           },
           {
-            "text": "Mecanismul de acordare a împrumuturilor e lăsat pe seama unui ordin de ministru",
-            "major": false,
-            "article": "art. II alin. (13)"
+            "text": "Bugetele locale suportă rate pe 1-10 ani, cu dobândă ROBOR plus marjă",
+            "major": true,
+            "article": "art. II alin. (1)-(2)"
           },
           {
-            "text": "Răspunderea pentru oportunitatea împrumutului cade în întregime pe autoritățile locale",
-            "major": false,
+            "text": "Nu e clar cum se împart banii dacă cererile depășesc plafonul total",
+            "major": true,
+            "article": "art. II alin. (1)-(2)"
+          },
+          {
+            "text": "Împrumuturile pot acoperi și facturi restante și pierderi, nu doar combustibilul de iarnă",
+            "major": true,
+            "article": "art. II alin. (1)-(2)"
+          },
+          {
+            "text": "Răspunderea pentru oportunitatea împrumutului revine integral autorităților locale",
+            "major": true,
             "article": "art. II alin. (14)"
           },
           {
-            "text": "Termenele pentru transmiterea documentelor la convențiile ex post nu sunt fixate în lege",
-            "major": false,
+            "text": "Rezervele locale pot fi consumate pentru cheltuieli curente",
+            "major": true,
+            "article": "art. IV"
+          },
+          {
+            "text": "Creșele recepționate după 31 august 2026 nu pot primi convenție ex post",
+            "major": true,
             "article": "art. XIII"
           },
           {
-            "text": "Încetarea contractelor PNRR depinde de condiții stabilite prin ordin de ministru",
+            "text": "Obligația privind bonul fiscal rămâne, doar amenda este amânată din nou",
+            "major": false,
+            "article": "art. III"
+          },
+          {
+            "text": "Procedura de verificare a creșelor depinde de un ordin ulterior de ministru",
             "major": false,
             "article": "art. XIII"
           }
         ],
         "good": [
           {
-            "text": "Plafon total de 300 mil. lei și plafoane pe UAT de 75 și 25 mil. lei",
+            "text": "Primăriile pot împrumuta până la 300 milioane lei în total pentru energia termică",
             "major": true,
-            "article": "art. II"
+            "article": "art. II alin. (1)-(2)"
           },
           {
-            "text": "Dobândă fixă, rambursare în 1-10 ani și 12 luni de grație",
-            "major": true,
-            "article": "art. II"
-          },
-          {
-            "text": "Excepții sociale la sistarea sumelor: salarii, asistenți personali, handicap, protecția copilului",
+            "text": "Salariile, asistenții personali și protecția copilului sunt ferite de sistarea banilor",
             "major": true,
             "article": "art. II alin. (9)"
           },
           {
-            "text": "Amânarea amenzilor de 2.000-4.000 lei îi ajută pe comercianți să actualizeze casele de marcat",
+            "text": "Comercianții nu sunt amendați pentru noile date de pe bon până la 31.10.2027",
             "major": true,
             "article": "art. III"
           },
           {
-            "text": "Excedentul local poate finanța protecția copilului, centre pentru handicap, cămine și proiecte PNRR",
+            "text": "Excedentul local poate finanța protecția copilului, centre pentru handicap și cămine de vârstnici",
             "major": true,
             "article": "art. IV"
           },
           {
-            "text": "Creșele finalizate pot fi recunoscute ca parte din țintele PNRR prin convenții ex post",
+            "text": "Creșele terminate la timp pot fi recunoscute în PNRR prin convenții ex post",
             "major": true,
             "article": "art. XIII"
           },
           {
-            "text": "UAT-urile cu restanțe la împrumuturi anterioare din privatizare nu pot lua altele",
-            "major": false,
-            "article": "art. II alin. (10)"
-          },
-          {
-            "text": "Convențiile ex post exclud dubla finanțare și impun durabilitate, raportare și control",
-            "major": false,
+            "text": "Condițiile pentru creșe exclud dubla finanțare a acelorași cheltuieli",
+            "major": true,
             "article": "art. XIII"
           }
         ],
@@ -214,10 +205,10 @@
       "basis": {
         "a": "6b78f904e1cfdc49",
         "b": "05a3d7b32737a119",
-        "findings": "63aec3dabbe4966f",
+        "findings": "b7d40bca5729e35c",
         "prompt": 4
       },
-      "updatedAt": "2026-12-08T09:59:02.077Z"
+      "updatedAt": "2026-12-29T09:02:28.693Z"
     }
   ]
 }

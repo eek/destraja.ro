@@ -2,7 +2,7 @@
   "billId": "PL-x 42/2025",
   "slug": "plx-42-2025",
   "version": "senat",
-  "updatedAt": "2026-12-11T21:07:04.416Z",
+  "updatedAt": "2026-12-29T09:01:22.582Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "senat",
@@ -12,6 +12,7 @@
     "memoSupplied": 18122,
     "marker": "SF-679890FC"
   },
+  "promptVersion": "22e2cc3b",
   "baseline": {
     "method": "baseline-v2",
     "file": "data/baseline/plx-42-2025.json",
@@ -25,40 +26,99 @@
     "articlesShown": 1,
     "articleCap": 8000,
     "articlesCut": 0,
-    "chars": 3194,
+    "chars": 3352,
     "truncated": false,
     "included": true,
     "key": "bb1a493b13f4bd34"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
-    "plainTitle": "Mai multă concurență între autocare, dar interdicții prea largi pentru operatori",
-    "summaryTlDr": "Operatorii care renunță la o cursă nu mai pot cere o nouă licență pe același traseu timp de un an, chiar dacă anunță corect retragerea. Liberalizarea este utilă, dar această interdicție și regulile insuficient precizate privind accesul la infrastructură justifică amendarea textului.",
-    "initiatorClaim": "Guvernul urmărește evitarea întreruperii transportului interjudețean după expirarea licențelor și deschiderea pieței către toți operatorii eligibili. Platforma națională ar urma să simplifice solicitările și verificarea autobuzelor.",
-    "realityCheck": "Art. 37^1 interzice solicitarea unei noi licențe pe același traseu inclusiv după renunțarea cu respectarea preavizului; nu prevede însă anularea celorlalte licențe ale operatorului. Textul permite licențierea mai multor operatori cu grafice identice și tarife stabilite liber, dar impune autobuze de cel mult 9 ani la nominalizare și folosirea autogărilor la capetele de traseu, cu excepțiile prevăzute. Legea aprobă fără modificări o OUG publicată în 2024, iar continuarea serviciilor până la 30 iunie 2025 este o măsură tranzitorie cu termen deja trecut, nu o prelungire care ar începe la adoptarea legii.",
+    "plainTitle": "Autobuze între județe: orice firmă poate primi licență, iar prețul biletului e liber",
+    "summaryTlDr": "Firmele de transport care renunță la o cursă pierd timp de un an dreptul de a cere licență pe același traseu, chiar dacă au anunțat corect, cu 30 de zile înainte. În rest, deschiderea pieței e un pas bun pentru concurență, dar călătorii de pe rutele nerentabile nu au nicio garanție că le rămâne autobuzul sau un preț accesibil.",
+    "initiatorClaim": "Guvernul spune că licențele de traseu expirau la 31 decembrie 2024, iar legea de liberalizare graduală fusese declarată neconstituțională. Ordonanța ar evita o piață nereglementată și ar da tuturor operatorilor acces nediscriminatoriu la cursele interjudețene.",
+    "realityCheck": "Legea aprobă fără modificări o ordonanță care dă licență oricărui operator eligibil, chiar și pentru curse cu orar identic, și lasă tariful la liberul joc al pieței. Operatorii care renunță la o cursă nu pot cere timp de un an o nouă licență pe același traseu, iar cei cu autobuze mai vechi de 9 ani sau fără aer condiționat nu le pot folosi pentru licențe noi. Textul nu prevede o soluție pentru localitățile rămase fără curse și nici un termen până la care platforma informatică trebuie să funcționeze.",
     "affectedGroups": [
       "IMM & Antreprenori",
       "Șoferi & Auto",
       "Toți cetățenii"
     ],
     "senatForm": {
-      "articleRef": "Art. I pct. 7 din OUG nr. 141/2024",
-      "proposalContent": "Se elimină punctul 7 al articolului I din Ordonanța de urgență a Guvernului nr. 141/2024, referitor la introducerea articolului 37^1 în Ordonanța Guvernului nr. 27/2011.",
-      "argumentation": "Interdicția de un an afectează inclusiv operatorul care renunță legal, cu preaviz, și privește întregul traseu, deși licența se eliberează pentru o cursă. Tratarea identică a renunțării conforme și a încălcării obligațiilor nu este justificată și restrânge concurența.",
-      "otherComments": "Propunere pentru comisiile raportoare ale Camerei Deputaților la PL-x 42/2025, care poate fi preluată de un deputat ca amendament. Verificarea online nu a fost disponibilă; analiza privește documentele furnizate și nu confirmă stadiul parlamentar actual."
+      "articleRef": "Art. 37^1 din OG 27/2011 (OUG 141/2024)",
+      "proposalContent": "Art. 37^1 - În cazul retragerii licenței de traseu sau al renunțării fără respectarea art. 36^3, operatorul nu poate solicita o nouă licență pentru același traseu timp de un an. Interdicția nu se aplică renunțării notificate în termen și nici faptelor anterioare datei de 5 decembrie 2024.",
+      "argumentation": "Forma actuală sancționează la fel operatorul care anunță corect renunțarea și pe cel care abandonează cursa. Interdicția de un an e disproporționată pentru cel de bună-credință, descurajează firmele mici să încerce trasee noi și reduce concurența. Precizarea datei previne aplicarea retroactivă.",
+      "otherComments": "Propun și: clarificarea art. II, prin limitarea expresă la servicii interjudețene; un termen pentru punerea în funcțiune a platformei; obligația autorităților locale de a stabili o stație publică unde nu există autogară; o soluție pentru localitățile rămase fără nicio cursă."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "gemini-4-neon-high",
+      "durationMs": 75395,
+      "sourceEndMarker": "SF-679890FC",
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "plainTitle": "Liberalizarea curselor interjudețene: piață deschisă, dar cu bariere la autobuze",
+      "verdictShort": "Reforma de fond este utilă și sparge vechiul blocaj al licențelor interjudețene, dar exclude automat din piață firmele mici cu autobuze mai vechi de 9 ani (chiar dacă sunt sigure tehnic) și pedepsește cu un an de interdicție pe întregul traseu operatorii care renunță legal la o singură cursă. Călătorii de pe rutele rurale riscă bilete mai scumpe sau dispariția curselor, iar textul conține contradicții care trebuie reparate înainte de votul final.",
+      "initiatorClaim": "Guvernul susține că ordonanța de urgență previne haosul de după expirarea licențelor la 31 decembrie 2024 și pune în aplicare decizia CCR din noiembrie 2024, liberalizând complet și digitalizând transportul rutier interjudețean de persoane.",
+      "realityCheck": "OUG 141/2024 chiar permite oricărui operator să obțină licență pe orice traseu și chiar la ore identice, însă introduce un filtru rigid de vârstă (maxim 9 ani la autobuze, inclusiv la cele de rezervă) cu reguli contradictorii de calcul al duratei licenței. În plus, interzice un an pe tot traseul operatorul care renunță legal la o cursă, lasă tarifele complet la liber fără protecție pentru zonele rurale și nu obligă concret primăriile să desemneze stații publice când autogările nu fac față.",
+      "blindSpotsCaught": "Există o ruptură clară între art. 36 alin. (4) și art. 36^3 (care vizează licența și renunțarea la o singură „cursă”) și art. 37^1 (care extinde interdicția de un an la întregul „traseu”). În plus, Expunerea de motive bifează formal „Nu are impact” / „Nu se referă la acest subiect” la impactul social, concurențial, mediul de afaceri și măsuri normative ulterioare, deși chiar art. III impune emiterea unui ordin de ministru și proiectul remodelează o întreagă piață; proiectul a trecut tacit de Senat (art. 115 alin. (5) teza a III-a), fără nicio dezbatere pe aceste erori.",
+      "constitutionalityNote": "Urgența prevăzută de art. 115 alin. (4) din Constituție este plauzibil justificată de expirarea licențelor la 31 decembrie 2024 după decizia CCR din 5 noiembrie 2024. Totuși, textul ridică probleme serioase pe art. 1 alin. (5) (claritatea și previzibilitatea legii) din cauza contradicției dintre art. 42^1 alin. (2) și alin. (4) privind vechimea de 9 ani, a lipsei de procedură pentru constatarea capacității insuficiente a autogărilor (art. 36 alin. (2)) și a delegării esențialului către un ordin de ministru (art. III). De asemenea, interdicția de 1 an pe întregul traseu pentru o renunțare legală (art. 37^1) și excluderea rigidă după vechime pot încălca proporționalitatea restrângerii libertății economice (art. 45 și art. 53).",
+      "euLawNote": "OG nr. 27/2011 asigură cadrul de aplicare pentru Regulamentul (CE) nr. 1071/2009 (accesul la ocupația de operator de transport rutier), iar restricțiile de acces pe piața internă trebuie să respecte principiul proporționalității din art. 49 TFUE: un prag fix de vechime de 9 ani, decuplat de standardul de emisii Euro și de inspecția tehnică periodică, riscă să fie disproporționat față de obiectivul de siguranță și mediu. În plus, pentru rutele interjudețene neprofitabile, Regulamentul (CE) nr. 1370/2007 oferă cadrul UE de obligații de serviciu public, neintegrat în această liberalizare.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Șoferi & Auto",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Transportatorii mici cu autobuze mai vechi de 9 ani ies din joc: art. 42^1 alin. (2) și art. 36^2 interzic folosirea oricărui autobuz de peste 9 ani (inclusiv ca mașină suplimentară la vârf de trafic), indiferent de norma Euro sau starea tehnică. Mai grav, art. 42^1 alin. (2) cere limita „la data nominalizării”, dar art. 36 alin. (6) și art. 42^1 alin. (4) scurtează durata licenței după anul fabricației, creând o contradicție directă.",
+        "Pedeapsă disproporționată pentru renunțarea legală la o cursă: după art. 37^1, un operator care renunță la o singură cursă nerentabilă — chiar respectând preavizul legal de 30 de zile către autoritate și călători (art. 36^3) — nu mai poate cere nicio licență nouă pe întregul traseu timp de un an, ceea ce va descuraja firmele să încerce rute noi sau sezoniere.",
+        "Risc de tarife mari și rute abandonate pe relațiile rurale, plus blocaje la autogări: art. 42^1 alin. (5) liberalizează total prețul biletelor fără mecanisme de obligație de serviciu public pentru localitățile izolate, iar art. 36 alin. (2) nu stabilește cine constată „capacitatea insuficientă” a unei autogări și nici nu obligă cu termen primăriile să aprobe stații publice alternative.",
+        "Prelungire pentru vechii operatori fără termen ferm pentru platforma digitală: art. II prelungește licențele existente până la 30 iunie 2025, iar noile intrări depind de lansarea platformei informatice (art. 42^1 alin. (1)), pentru care art. III fixează un termen de 30 de zile doar pentru ordinul cu norme, nu și o dată obligatorie de funcționare a sistemului."
+      ],
+      "senatForm": {
+        "articleRef": "Art. I pct. 10 (art. 42^1 alin. (2) și (4))",
+        "proposalContent": "La art. 42^1 alin. (2), eliminarea pragului rigid de vechime de 9 ani și înlocuirea cu condiția încadrării în norma de poluare (minim Euro 5/6) și ITP valabil; alternativ, clarificarea la alin. (4) că vechimea se verifică exclusiv la data nominalizării, fără scurtarea arbitrară a licenței de 3 ani.",
+        "argumentation": "Alin. (2) cere vechime sub 9 ani „la data nominalizării”, dar alin. (4) și art. 36 alin. (6) scurtează durata licenței după anul fabricației, creând o contradicție neconstituțională (art. 1 alin. 5). Pragul fix de 9 ani exclude autobuze Euro 5/6 sigure tehnic, lovește transportatorii mici și scumpește biletele pe rutele rurale.",
+        "otherComments": "Vă rugăm să corectați și art. 37^1: interdicția de 1 an pe întregul traseu nu trebuie să lovească operatorii care renunță legal, cu preaviz de 30 de zile, la o singură cursă. La art. 36 alin. (2), stabiliți cine constată capacitatea insuficientă a autogărilor și un termen clar pentru avizarea stațiilor publice de către primării."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "status": "skipped",
-      "error": "încă nerulat (COUNCIL_MODELS)"
+      "modelId": "claude-opus-5-6",
+      "durationMs": 35655,
+      "sourceEndMarker": "SF-679890FC",
+      "riskScore": 4,
+      "riskLevel": "yellow",
+      "plainTitle": "Autobuze între județe: orice firmă poate primi licență, iar prețul biletului e liber",
+      "verdictShort": "Firmele de transport care renunță la o cursă pierd timp de un an dreptul de a cere licență pe același traseu, chiar dacă au anunțat corect, cu 30 de zile înainte. În rest, deschiderea pieței e un pas bun pentru concurență, dar călătorii de pe rutele nerentabile nu au nicio garanție că le rămâne autobuzul sau un preț accesibil.",
+      "initiatorClaim": "Guvernul spune că licențele de traseu expirau la 31 decembrie 2024, iar legea de liberalizare graduală fusese declarată neconstituțională. Ordonanța ar evita o piață nereglementată și ar da tuturor operatorilor acces nediscriminatoriu la cursele interjudețene.",
+      "realityCheck": "Legea aprobă fără modificări o ordonanță care dă licență oricărui operator eligibil, chiar și pentru curse cu orar identic, și lasă tariful la liberul joc al pieței. Operatorii care renunță la o cursă sunt excluși un an de pe traseu, iar cei cu autobuze mai vechi de 9 ani sau fără aer condiționat nu le pot folosi pentru licențe noi. Textul nu prevede o soluție pentru localitățile rămase fără curse și nici un termen până la care platforma informatică trebuie să funcționeze.",
+      "blindSpotsCaught": "Art. II vorbește despre „licențe de traseu pentru servicii regulate”, fără cuvântul „interjudețene”. Citit literal, ar putea atinge și alte licențe sau ar putea scurta licențe valabile după 30 iunie 2025. În plus, art. 42^1 alin. (1) se aplică „după implementarea” platformei, dar art. III fixează un termen de 30 de zile doar pentru norme, nu și pentru punerea ei în funcțiune.",
+      "constitutionalityNote": "Accesul egal la licențe este în acord cu libertatea economică și protecția concurenței (art. 45 și art. 135), iar expirarea licențelor la 31 decembrie 2024 oferă un argument serios pentru urgența cerută de art. 115 alin. (4). Rămân vulnerabile claritatea art. II și a art. 37^1 (art. 1 alin. (5)) și proporționalitatea interdicției de un an. Textul nu spune dacă interdicția privește și retrageri sau renunțări anterioare ordonanței; o asemenea aplicare ar ridica o problemă de retroactivitate (art. 15 alin. (2)). Expunerea de motive nu menționează un aviz al Consiliului Economic și Social (art. 141), aspect care trebuie clarificat.",
+      "euLawNote": "Ordonanța cere copie conformă a licenței comunitare, document reglementat de Regulamentul (CE) nr. 1073/2009, fără o contradicție vizibilă cu acesta. Dacă statul ar vrea să susțină rutele nerentabile prin compensații sau drepturi exclusive, ar deveni relevant Regulamentul (CE) nr. 1370/2007 privind obligațiile de serviciu public; proiectul nu prevede un astfel de mecanism.",
+      "affectedGroups": [
+        "IMM & Antreprenori",
+        "Șoferi & Auto",
+        "Toți cetățenii"
+      ],
+      "keyFindings": [
+        "Operatorii care renunță la o licență nu mai pot cere alta pentru același traseu timp de un an (art. 37^1). Textul enumeră separat renunțarea și nerespectarea obligației de notificare, deci îi prinde și pe cei care au anunțat corect.",
+        "Călătorii din localitățile cu puține curse pot rămâne fără autobuz după un preaviz de 30 de zile (art. 36^3). Nu se prevede un operator de înlocuire sau un serviciu minim, iar tariful se stabilește liber (art. 42^1 alin. (5)), ceea ce contează mai ales acolo unde circulă o singură firmă.",
+        "Firmele mici cu parc auto vechi sunt dezavantajate: autobuzele nominalizate trebuie să aibă aer condiționat, clasificare și cel mult 9 ani vechime (art. 42^1 alin. (2)). Licența ține maximum 3 ani și poate fi mai scurtă, în funcție de anul fabricației autobuzului.",
+        "Partea pozitivă: licența se eliberează fiecărui solicitant eligibil, inclusiv pentru un grafic identic (art. 36 alin. (5)), iar autogările trebuie să primească operatorii nediscriminatoriu și fără servicii suplimentare impuse (art. 36^1).",
+        "Operatorii care aveau licențe valabile au fost lăsați să circule până la 30 iunie 2025 (art. II). Continuitatea curselor a fost protejată, dar și avantajul temporar al firmelor deja prezente pe piață."
+      ],
+      "senatForm": {
+        "articleRef": "Art. 37^1 din OG 27/2011 (OUG 141/2024)",
+        "proposalContent": "Art. 37^1 - În cazul retragerii licenței de traseu sau al renunțării fără respectarea art. 36^3, operatorul nu poate solicita o nouă licență pentru același traseu timp de un an. Interdicția nu se aplică renunțării notificate în termen și nici faptelor anterioare datei de 5 decembrie 2024.",
+        "argumentation": "Forma actuală sancționează la fel operatorul care anunță corect renunțarea și pe cel care abandonează cursa. Interdicția de un an e disproporționată pentru cel de bună-credință, descurajează firmele mici să încerce trasee noi și reduce concurența. Precizarea datei previne aplicarea retroactivă.",
+        "otherComments": "Propun și: clarificarea art. II, prin limitarea expresă la servicii interjudețene; un termen pentru punerea în funcțiune a platformei; obligația autorităților locale de a stabili o stație publică unde nu există autogară; o soluție pentru localitățile rămase fără nicio cursă."
+      },
+      "reachedEnd": true,
+      "status": "ok"
     },
     "codex": {
       "model": "codex",
@@ -95,5 +155,26 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-29T09:01:22.582Z",
+    "checkedAt": "2026-12-29T11:44:52.377Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Legea aprobă fără modificări o ordonanță care dă licență oricărui operator eligibil, chiar și pentru curse cu orar identic, și lasă tariful la liberul joc al pieței. Operatorii care renunță la o cursă sunt excluși un an de pe traseu, iar cei cu autobuze mai vechi de 9 ani sau fără aer condiționat nu le pot folosi pentru licențe noi. Textul nu prevede o soluție pentru localitățile rămase fără curse și nici un termen până la care platforma informatică trebuie să funcționeze.",
+        "proofs": [
+          {
+            "wrong": "sunt excluși un an de pe traseu",
+            "why": "Textul interzice doar cererea unei licențe noi pe același traseu timp de un an. Nu îi scoate pe operatori de pe traseu și nu le anulează celelalte licențe deținute acolo.",
+            "quote": "operatorul de transport nu mai poate solicita o nouă licență de traseu pentru același traseu pe o perioadă de un an",
+            "article": null
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

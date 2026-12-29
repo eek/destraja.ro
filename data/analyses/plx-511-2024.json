@@ -34,7 +34,7 @@
     "riskScore": 8.7,
     "riskLevel": "red",
     "plainTitle": "Pedepse și despăgubiri de milioane de euro pentru medici, producători și miniștri pentru efectele vaccinului anti-COVID",
-    "summaryTlDr": "Proiectul nu creează un mecanism real de despăgubire a victimelor. Instituie o răspundere colectivă și retroactivă: penală fără faptă definită, civilă cu sume minime fixe de 1-5 milioane de euro. Această răspundere ar lovi pe oricine a vaccinat sau a recomandat vaccinarea, inclusiv simpli funcționari, și încalcă frontal principii constituționale de bază.",
+    "summaryTlDr": "Proiectul nu creează un mecanism real de despăgubire a victimelor. Instituie o răspundere colectivă și retroactivă: penală fără faptă definită, civilă cu sume minime fixe de 1-5 milioane de euro. Această răspundere ar lovi pe oricine a vaccinat, pe miniștrii și prim-miniștrii care au cerut vaccinarea și pe angajații Ministerului Sănătății, inclusiv simpli funcționari, și încalcă frontal principii constituționale de bază.",
     "initiatorClaim": "Inițiatoarea susține că vaccinarea anti-COVID a fost un „experiment” cu efecte grave ascunse. Spune că persoanele vătămate și familiile celor decedați trebuie despăgubite, iar toți cei implicați în campanie trebuie să răspundă.",
     "realityCheck": "Articolul unic introduce art. 4¹ în Legea nr. 56/2020, o lege care recompensează personalul medical. Textul declară că producătorul, vaccinatorul, unitatea sanitară, „angajații Ministerului Sănătății”, miniștrii și prim-miniștrii „răspund civil, penal și administrativ” pentru orice efect advers „mediu sau grav” sau deces, cu despăgubiri care pornesc de la 1.000.000 €, respectiv 5.000.000 €. Lit. c) trimite stabilirea vinovăției la instanță, dar lit. a)-b) afirmă deja răspunderea și fixează un prag minim indiferent de prejudiciu, de cauzalitate sau de rolul concret al fiecărei persoane. Mecanismul nu are sursă de finanțare, nu definește infracțiunea și nu se raportează la legislația existentă: Codul civil, Codul penal, Legea nr. 95/2006 privind malpraxisul, Legea nr. 115/1999 privind răspunderea ministerială.",
     "affectedGroups": [
@@ -161,5 +161,86 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-11-30T08:09:29.522Z",
+    "checkedAt": "2026-12-29T11:55:21.883Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Proiectul nu creează un mecanism real de despăgubire a victimelor. Instituie o răspundere colectivă și retroactivă: penală fără faptă definită, civilă cu sume minime fixe de 1-5 milioane de euro. Această răspundere ar lovi pe oricine a vaccinat sau a recomandat vaccinarea, inclusiv simpli funcționari, și încalcă frontal principii constituționale de bază.",
+        "proofs": [
+          {
+            "wrong": "oricine a vaccinat sau a recomandat vaccinarea",
+            "why": "Textul nu îi prinde pe toți cei care au recomandat vaccinarea. Dintre aceștia îi prinde doar pe miniștrii și prim-miniștrii care au cerut-o, iar pe angajații Ministerului Sănătății îi prinde separat.",
+            "quote": "angajații Ministerului Sănătății, precum și miniștrii, prim-miniștrii care au solicitat populației să se vaccineze, promovând vaccinurile împotriva covid-19",
+            "article": "art. unic pct. 1, art. 4¹ lit. a)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Răspunderea vine automat sau o stabilește instanța",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Despăgubirile minime se aplică și asistentei care doar a administrat doza, indiferent de culpă sau de cauzalitate.",
+            "said": "Rezultă o sancțiune punitivă disproporționată (art. 53), aplicabilă și unei asistente care doar a administrat doza."
+          },
+          {
+            "model": "codex",
+            "says": "Vinovăția și despăgubirile le stabilește instanța, deci nimeni nu e condamnat automat.",
+            "said": "lit. c) cere stabilirea vinovăției și despăgubirilor de către instanță: textul nu instituie singur condamnări automate"
+          }
+        ],
+        "text": "Lit. c) cere ca instanța să stabilească vinovăția și despăgubirile. Cei enumerați nu răspund fără ca vinovăția lor să fie stabilită în instanță. Are dreptate ChatGPT.",
+        "article": "art. unic pct. 1, art. 4¹ lit. c)",
+        "quote": "Vinovăția și despăgubirile vor fi stabilite de către instanța de judecată, la solicitarea victimelor și moștenitorilor"
+      },
+      {
+        "topic": "Se aplică proiectul vaccinărilor deja făcute",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Proiectul leagă consecințe penale și civile noi de vaccinările deja făcute în 2021-2022, deci e retroactiv.",
+            "said": "Atașarea unor consecințe penale și civile noi unor acte deja săvârșite încalcă art. 15 alin. (2) din Constituție."
+          },
+          {
+            "model": "codex",
+            "says": "Fără o regulă expresă despre aplicarea în timp, obligațiile noi nu se pot aplica faptelor din trecut.",
+            "said": "Referirile expunerii de motive la campania din trecut nu permit aplicarea retroactivă a unor obligații materiale noi."
+          }
+        ],
+        "text": "Proiectul nu are o regulă despre aplicarea în timp, dar îi numește pe miniștrii care „au solicitat” vaccinarea, adică fapte trecute. Textul nu lămurește singur dacă prinde vaccinările deja făcute.",
+        "article": "art. unic pct. 1, art. 4¹ lit. a)",
+        "quote": "miniștrii, prim-miniștrii care au solicitat populației să se vaccineze"
+      },
+      {
+        "topic": "Rămâne procedura specială pentru urmărirea penală a miniștrilor",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Miniștrii ar răspunde pentru declarații politice, ocolind procedura specială din Constituție pentru membrii Guvernului.",
+            "said": "Declarațiile politice devin temei de răspundere penală și civilă personală, ocolind regimul special din art. 109 Constituție și Legea nr. 115/1999."
+          },
+          {
+            "model": "agy",
+            "says": "Sesizarea penală din oficiu nu respectă regimul special al răspunderii miniștrilor.",
+            "said": "permite sesizarea penală din oficiu fără a respecta regimul constituțional special al răspunderii ministeriale (art. 109 Constituție)"
+          },
+          {
+            "model": "codex",
+            "says": "Procedura specială pentru urmărirea membrilor Guvernului rămâne aplicabilă; proiectul nu o elimină.",
+            "said": "Sesizarea din oficiu în caz de deces nu echivalează cu urmărirea obligatorie a tuturor celor enumerați, iar procedurile constituționale pentru răspunderea membrilor Guvernului nu sunt eliminate."
+          }
+        ],
+        "text": "Lit. c) permite doar sesizarea din oficiu în caz de deces și nu înlătură procedura specială pentru miniștri, care se aplică în continuare. Are dreptate ChatGPT.",
+        "article": "art. unic pct. 1, art. 4¹ lit. c)",
+        "quote": "În caz de deces, organele de cercetare penală se pot sesiza și din oficiu."
+      }
+    ]
   }
 }

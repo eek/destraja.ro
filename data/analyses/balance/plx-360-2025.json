@@ -1,0 +1,93 @@
+{
+  "slug": "plx-360-2025",
+  "billId": "Pl-x 360/2025",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-29T09:41:21.862Z",
+  "basis": {
+    "text": "SF-78F5FB92",
+    "baseline": "668cc4938f345d46",
+    "analysis": 8,
+    "prompt": 2
+  },
+  "riskScore": 8,
+  "input": {
+    "textChars": 2535,
+    "memoChars": 4835,
+    "baseline": {
+      "file": "data/baseline/plx-360-2025.json",
+      "key": "668cc4938f345d46",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Intenția de a crea centre specializate și de a face plasamentul facultativ este stricată de pedepse penale vagi și disproporționate și de extinderea plasamentului fără prag de gravitate.",
+  "good": [
+    {
+      "text": "Plasamentul copilului într-un centru rezidențial specializat devine facultativ („poate dispune”), nu obligatoriu ca în legea actuală, permițând comisiei sau instanței să aleagă măsuri mai blânde când cazul o permite.",
+      "article": "art. I pct. 3 (art. 86 alin. (1))",
+      "quote": "comisia pentru protecția copilului sau, după caz, instanța judecătorească poate dispune, pe perioadă determinată, plasamentul copilului într-un serviciu de tip rezidențial specializat.",
+      "lawQuote": "comisia pentru protecția copilului sau, după caz, instanța judecătorească dispune, pe perioadă determinată, plasamentul copilului într-un serviciu de tip rezidențial specializat.",
+      "weight": 2
+    },
+    {
+      "text": "Obligă autoritățile să înființeze în termen de un an servicii rezidențiale dedicate copiilor care comit fapte penale și nu răspund penal, acoperind o lipsă reală de locuri specializate de reintegrare.",
+      "article": "art. I pct. 3 (art. 86 alin. (2)) și art. II",
+      "quote": "Direcțiile de asistență socială și protecția copilului au obligația să înființeze cel puțin un serviciu de tip rezidențial pentru copiii care au săvârșit o faptă prevăzută de legea penală și nu răspund penal.",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Părinții și reprezentanții legali riscă 1–3 ani de închisoare, fără amendă, dacă ei sau copilul nu merg la consiliere, deși legea nu spune ce trebuie să facă adultul, iar alin. (3) nici nu obligă reprezentantul legal.",
+      "article": "art. I pct. 2 (art. 84 alin. (6))",
+      "quote": "Nerespectarea de către părinți sau reprezentantul legal a prevederilor alin. (3) sau alin. (4) constituie infracțiune și se pedepsește cu închisoarea de la 1 la 3 ani.",
+      "lawQuote": "Părinții copilului care săvârșește fapte penale și nu răspunde penal au obligația de a participa la programele speciale de consiliere psihologică",
+      "weight": 3
+    },
+    {
+      "text": "Părinții sau alte persoane riscă o a doua încadrare penală, pentru nerespectarea hotărârilor judecătorești, deși alin. (4) nu cere o hotărâre a instanței, nu indică autorul și se suprapune pedepsei din propoziția anterioară.",
+      "article": "art. I pct. 2 (art. 84 alin. (6))",
+      "quote": "Nerespectarea dispozițiilor alin. (4) constituie infracțiunea de nerespectare a hotărârilor judecătorești.",
+      "weight": 3
+    },
+    {
+      "text": "Copiii care nu răspund penal pot fi luați din familie și plasați în centre rezidențiale pentru orice „faptă cu violență”, termen nedefinit care elimină condiția actuală a unui grad ridicat de pericol social.",
+      "article": "art. I pct. 3 (art. 86 alin. (1))",
+      "quote": "prezintă un grad ridicat de pericol social sau acesta a săvârșit o faptă cu violență, precum și în cazul în care copilul",
+      "lawQuote": "În cazul în care fapta prevăzută de legea penală, săvârșită de copilul care nu răspunde penal, prezintă un grad ridicat de pericol social",
+      "weight": 3
+    },
+    {
+      "text": "Părinții pierd dreptul actual de a-și da acordul pentru consilierea copilului, iar textul devine contradictoriu: alin. (4) o face obligatorie dacă instanța nu zice altfel, dar alin. (5) spune că instanța o poate dispune.",
+      "article": "art. I pct. 1 (art. 84 alin. (4) și (5))",
+      "quote": "Copilul va participa la programele speciale de consiliere psihologică prevăzute la alin. (3), dacă instanța judecătorească nu dispune altfel.",
+      "lawQuote": "Copilul va participa la programele speciale de consiliere psihologică prevăzute la alin. (3), cu acordul părinților sau al altui reprezentant legal, dacă instanța judecătorească nu dispune altfel.",
+      "weight": 2
+    },
+    {
+      "text": "Autoritățile județene sunt obligate să deschidă într-un an câte un centru rezidențial, fără bani alocați, fără standarde de specializare și indiferent de numărul de cazuri, iar denumirea DGASPC este scrisă greșit.",
+      "article": "art. I pct. 3 (art. 86 alin. (2)) și art. II",
+      "quote": "Direcțiile de asistență socială și protecția copilului au obligația să înființeze cel puțin un serviciu de tip rezidențial pentru copiii care au săvârșit o faptă prevăzută de legea penală și nu răspund penal.",
+      "weight": 2
+    }
+  ],
+  "fix": {
+    "text": "Eliminarea pedepselor penale neclare de la art. 84 alin. (6) și a sintagmei „sau acesta a săvârșit o faptă cu violență” din art. 86 alin. (1) ar înlătura riscurile majore pentru libertate și separarea de familie.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "yellow",
+    "scoreAfter": 4.5
+  },
+  "quotes": {
+    "checked": 7,
+    "verified": 7,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

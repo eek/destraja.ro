@@ -33,10 +33,10 @@
   "consensus": {
     "riskScore": 9,
     "riskLevel": "red",
-    "plainTitle": "Magazinele și cantinele publice, obligate să vândă și să cumpere 60-70% alimente românești din raza de 200 km, sub amenzi de până la 10 milioane lei",
+    "plainTitle": "Magazinele, obligate să vândă 60-70% alimente românești din raza de 200 km, sub amenzi de până la 10 milioane lei, iar cantinele publice să cumpere doar local, când există ofertă",
     "summaryTlDr": "Scopul e popular, dar mecanismul e o cotă obligatorie de origine națională în comerț și o preferință locală exclusivă în achizițiile publice, două lucruri pe care dreptul UE le interzice direct. Amenzile sunt uriașe, iar trimiterile penale și interne sunt greșite.",
     "initiatorClaim": "Inițiatorii vor să sprijine micii fermieri și procesatorii români prin lanțuri scurte de aprovizionare, să reducă deficitul comercial agroalimentar și amprenta de carbon. Ei estimează circa 900 milioane euro/an TVA suplimentar și o trasabilitate digitală completă prin platforma PNLSTA.",
-    "realityCheck": "Legea obligă orice comerciant alimentar cu peste 100 m² cumulat la nivel național (inclusiv depozitul) să aibă la vânzare minimum 60% din volum (70% la produsele sezoniere) produse românești de la cel mult 200 km. Obligă și școlile, spitalele și penitenciarele să cumpere «exclusiv» astfel de produse, «prin excepție» de la Legea 98/2016. Raza de 200 km e doar un ambalaj de mediu: definițiile cer teritoriul României și un operator român, deci criteriul real este originea națională. Costurile de conformare (raportare în 24 de ore, contractare forțată, platformă obligatorie) cad pe comercianți și fermieri, iar prețurile pot crește pentru consumatori și pentru cantinele publice.",
+    "realityCheck": "Legea obligă orice comerciant alimentar cu peste 100 m² cumulat la nivel național (inclusiv depozitul) să aibă la vânzare minimum 60% din volum (70% la produsele sezoniere) produse românești de la cel mult 200 km. Obligă și școlile, spitalele și penitenciarele să cumpere «exclusiv» astfel de produse, când există ofertă, «prin excepție» de la Legea 98/2016. Raza de 200 km e doar un ambalaj de mediu: definițiile cer teritoriul României și un operator român, deci criteriul real este originea națională. Costurile de conformare (raportare în 24 de ore, contractare forțată, platformă obligatorie) cad pe comercianți și fermieri, iar prețurile pot crește pentru consumatori și pentru cantinele publice.",
     "affectedGroups": [
       "Agricultură & Mediu",
       "IMM & Antreprenori",
@@ -197,5 +197,57 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-19T16:48:35.470Z",
+    "checkedAt": "2026-12-29T11:50:46.460Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Magazinele și cantinele publice, obligate să vândă și să cumpere 60-70% alimente românești din raza de 200 km, sub amenzi de până la 10 milioane lei",
+        "proofs": [
+          {
+            "wrong": "Magazinele și cantinele publice, obligate să vândă și să cumpere 60-70%",
+            "why": "Cota de 60-70% privește magazinele. Cantinele publice trebuie să cumpere exclusiv produse locale, cât timp există ofertă pe piață, nu doar 60-70%.",
+            "quote": "au obligația de a cere și utiliza exclusiv produse agroalimentare provenite din lanțuri scurte de aprovizionare locală, astfel cum sunt definite prin prezenta lege, în măsura în care exista disponibilitate în piață.",
+            "article": "art. 6 alin. (1)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Legea obligă orice comerciant alimentar cu peste 100 m² cumulat la nivel național (inclusiv depozitul) să aibă la vânzare minimum 60% din volum (70% la produsele sezoniere) produse românești de la cel mult 200 km. Obligă și școlile, spitalele și penitenciarele să cumpere «exclusiv» astfel de produse, «prin excepție» de la Legea 98/2016. Raza de 200 km e doar un ambalaj de mediu: definițiile cer teritoriul României și un operator român, deci criteriul real este originea națională. Costurile de conformare (raportare în 24 de ore, contractare forțată, platformă obligatorie) cad pe comercianți și fermieri, iar prețurile pot crește pentru consumatori și pentru cantinele publice.",
+        "proofs": [
+          {
+            "wrong": "să cumpere «exclusiv» astfel de produse",
+            "why": "Exclusivitatea depinde de existența ofertei. Când lipsa ofertei interne este documentată oficial, instituțiile pot cumpăra și alte produse.",
+            "quote": "Achiziția altor produse agroalimentare este permisă numai în cazul în care nu există disponibilitate internă documentată și verificată oficial pentru categoriile respective",
+            "article": "art. 6 alin. (3)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Cine suportă plafonul de adaos de 15%",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Magazinele mici intră sub plafonarea adaosului comercial din art. 4.",
+            "said": "supunând magazinele mici de cartier unor cote obligatorii de 60-70% (Art. 3), plafonări de adaos (Art. 4)"
+          },
+          {
+            "model": "claude",
+            "says": "Plafonul de adaos de 15% din art. 4 se aplică intermediarilor admiși în lanțul scurt, nu magazinelor.",
+            "said": "intermediarii sunt admiși doar în anumite forme juridice (cooperativă, grup de producători, operator logistic independent), cu adaos plafonat la 15%."
+          }
+        ],
+        "text": "Art. 4 limitează adaosul la 15% doar pentru entitățile de colectare sau distribuție dintre producător și magazin. Magazinele nu sunt vizate. Are dreptate Claude.",
+        "article": "art. 4 alin. (1) lit. b)",
+        "quote": "are calitatea de asociere/cooperativă de producători sau furnizor logistic independent, fără adaosuri comerciale care depășesc 15% din prețul producătorului."
+      }
+    ]
+  }
 }

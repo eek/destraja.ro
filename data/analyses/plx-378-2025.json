@@ -31,7 +31,7 @@
     "riskScore": 8.7,
     "riskLevel": "red",
     "plainTitle": "Taxe pe marile firme și averi, 90% pe pensiile uriașe și gaze offshore taxate mai dur",
-    "summaryTlDr": "Țintele sunt populare, dar textul e scris atât de neglijent încât e greu de aplicat și ușor de atacat. Nu spune dacă noile cote se adaugă la impozitul pe profit, permite cumularea pragurilor, cere 5% din venituri oricui vinde carburanți și dă amenzi de 30% din cifra de afaceri. Singura parte clar favorabilă, reducerea impozitului pentru cei cu persoane în întreținere, vine fără nicio estimare de cost.",
+    "summaryTlDr": "Țintele sunt populare, dar textul e scris atât de neglijent încât e greu de aplicat și ușor de atacat. Nu spune dacă noile cote se adaugă la impozitul pe profit, permite cumularea pragurilor, cere 5% din venituri firmelor de peste 10 milioane de euro care vând carburanți și dă amenzi de 30% din cifra de afaceri. Singura parte clar favorabilă, reducerea impozitului pentru cei cu persoane în întreținere, vine fără nicio estimare de cost.",
     "initiatorClaim": "Inițiatorii vor mai mulți bani la buget din impozitarea marilor companii, a averilor de peste 10 milioane de euro, a pensiilor foarte mari și a gazelor din Marea Neagră. Din acești bani ar urma să fie acoperite reducerile de impozit pentru contribuabilii care au persoane în întreținere.",
     "realityCheck": "Legea introduce un impozit de 1–3% pe toate veniturile firmelor de peste 10 milioane de euro, iar în petrol, inclusiv în comerțul cu carburanți, cota e de 5%. Textul nu spune dacă acest impozit înlocuiește impozitul pe profit sau se adaugă lui: expunerea de motive îl prezintă ca relaxare fiscală, «similară cu microîntreprinderile», iar fișa Camerei ca sursă de bani. Impozitul pe avere nu are bază de calcul definită, metodă de evaluare, termen de plată sau autoritate care să-l administreze, iar declarația de avere, cu datele soțului și ale copiilor, devine «act public». Pentru gazele offshore, legea rescrie art. 19–20 din Legea 256/2018 (modificate în 2022): ridică impozitul pe veniturile suplimentare până la 70%, obligă la vânzarea a 90% din producție pe piețele centralizate și prevede amenzi de 30% din cifra de afaceri. Formulele din anexă se contrazic între ele.",
     "affectedGroups": [
@@ -177,5 +177,45 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-11-19T16:23:51.368Z",
+    "checkedAt": "2026-12-29T11:55:03.673Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "summaryTlDr",
+        "before": "Țintele sunt populare, dar textul e scris atât de neglijent încât e greu de aplicat și ușor de atacat. Nu spune dacă noile cote se adaugă la impozitul pe profit, permite cumularea pragurilor, cere 5% din venituri oricui vinde carburanți și dă amenzi de 30% din cifra de afaceri. Singura parte clar favorabilă, reducerea impozitului pentru cei cu persoane în întreținere, vine fără nicio estimare de cost.",
+        "proofs": [
+          {
+            "wrong": "oricui vinde carburanți",
+            "why": "Cota de 5% îi privește doar pe cei din domeniul petrolier cu venituri anuale de peste 10 milioane de euro, nu pe oricine vinde carburanți.",
+            "quote": "rafinării sau comercializării produselor petroliere și a derivatelor acestora și au venituri anuale mai mari de 10.000.000 euro",
+            "article": "art. I pct. 1 (art. 18² Cod fiscal)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Dacă declarațiile de avere devin publice",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Tratează declarațiile de avere ale persoanelor private ca fiind publicate, ceea ce ar atinge viața privată și protecția datelor.",
+            "said": "Publicarea declarațiilor de avere ale unor persoane private atinge art. 7–8 din Cartă și GDPR (minimizarea datelor)."
+          },
+          {
+            "model": "codex",
+            "says": "Spune că formula «act public» nu înseamnă automat că declarațiile sunt publicate online.",
+            "said": "Declararea patrimoniului familiei necesită garanții pentru viața privată, conform art. 26; expresia «act public» nu înseamnă automat publicare online."
+          }
+        ],
+        "text": "Proiectul numește declarația «act public» și leagă de asta răspunderea penală pentru date false. Nu prevede însă nicăieri publicarea ei. Are dreptate ChatGPT.",
+        "article": null,
+        "quote": "Prezenta declarație constituie act public și atrage răspunderea potrivit legii penale pentru inexactitatea sau caracterul incomplet al datelor menționate."
+      }
+    ]
   }
 }

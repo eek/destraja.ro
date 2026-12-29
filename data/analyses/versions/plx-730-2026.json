@@ -1,7 +1,7 @@
 {
   "slug": "plx-730-2026",
   "billId": "PL-x 730/2026",
-  "updatedAt": "2026-12-01T08:18:30.938Z",
+  "updatedAt": "2026-12-29T09:02:03.328Z",
   "plan": [
     "initiator",
     "senat"
@@ -22,7 +22,8 @@
         "codex": 5
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     },
     {
       "key": "senat",
@@ -39,7 +40,8 @@
         "codex": 6
       },
       "method": "whole-text-v1",
-      "agyModel": "gemini-4-neon-high"
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
     }
   ],
   "changes": [
@@ -47,61 +49,61 @@
       "from": "initiator",
       "to": "senat",
       "direction": "mai_riscant",
-      "headline": "Schema e mutată în 2027, dar termenele rămân în 2026 și apare o a doua dată pentru efectiv: 2025",
-      "summary": "Acum schema se aplică și se plătește din bugetul pe 2027, dar termenele de depunere și plată au rămas în 2026. Data efectivului a devenit 15 septembrie 2025 într-un articol și 2026 în altele, așa că nu e clar pentru ce porci se plătește.",
+      "headline": "Schema pentru crescătorii de porci trece în 2027, dar cererile și plățile au rămas cu termene în 2026",
+      "summary": "Ajutorul de până la 20 euro pe porc se aplică acum în 2027, din bugetul pe 2027. Termenele pentru cererea de plată și pentru plată au rămas însă în 2026, așa că fermierii riscă să nu poată încasa banii.",
       "changes": [
         {
-          "title": "Data efectivului eligibil schimbată în 2025",
-          "text": "Art. 5 alin. (2) leagă acum ajutorul de efectivul de la 15 septembrie 2025. Art. 7 alin. (2), art. 9 alin. (6) lit. e) și anexele păstrează 2026, deci crescătorii nu știu ce efectiv contează.",
+          "title": "Schema se aplică în 2027, cu termene din 2026",
+          "text": "Art. 2 mută aplicarea din 2026 în 2027, dar cererea de plată se depune tot până la 20 noiembrie 2026 (art. 10 alin. 3). Crescătorii pot rămâne fără un termen valabil.",
           "effect": "mai_rau",
-          "major": true,
-          "article": "art. 5",
-          "before": "(2) Ajutorul de minimis se acordă pentru efectivul de porcine existent în exploatații la data de 15 septembrie 2026",
-          "after": "(2) Ajutorul de minimis se acordă pentru efectivul de porcine existent în exploatații la data de 15 septembrie 2025",
-          "beforeAbsent": false,
-          "afterAbsent": false
-        },
-        {
-          "title": "Schema se aplică în 2027, nu în 2026",
-          "text": "Art. 2 mută aplicarea schemei în 2027. Termenele din art. 7 alin. (4) și art. 10 alin. (3) au rămas însă în 2026, înainte de intrarea în vigoare.",
-          "effect": "neutru",
           "major": true,
           "article": "art. 2",
           "before": "Schema de ajutor de minimis se aplică pe întreg territoriul României în anul 2026.",
-          "after": "Art.2.- Schema de ajutor de minimis se aplică pe întreg teritoriul României în anul 2027.",
+          "after": "Schema de ajutor de minimis se aplică pe întreg teritoriul României în anul 2027.",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
           "title": "Banii vin din bugetul pe 2027",
-          "text": "Art. 8 alin. (1) mută finanțarea de 125.000 mii lei pe bugetul MADR din 2027. Plata rămâne însă stabilită până la 22.12.2026.",
-          "effect": "neutru",
+          "text": "Cele 125 de milioane de lei se iau din bugetul pe 2027, nu pe 2026 (art. 8 alin. 1). Plata a rămas însă cu termen 22 decembrie 2026 (art. 7 alin. 4), înainte să existe acel buget.",
+          "effect": "mai_rau",
           "major": true,
-          "article": "art. 8",
+          "article": "art. 8 alin. (1)",
           "before": "se asigură din bugetul pe anul 2026, aprobat Ministerului Agriculturii și Dezvoltării Rurale",
           "after": "se asigură din bugetul pe anul 2027, aprobat Ministerului Agriculturii și Dezvoltării Rurale",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Verificarea cererilor de plată, text completat",
-          "text": "Art. 10 alin. (4) era neterminat. Acum spune clar că sunt verificate cererile de plată și documentele de la alin. (1).",
+          "title": "Este clar ce documente verifică direcția agricolă",
+          "text": "Trimiterea neterminată de la art. 10 alin. (4) a fost completată: direcția agricolă verifică cererea de plată și documentele prevăzute la alin. (1).",
           "effect": "mai_bine",
           "major": false,
-          "article": "art. 10",
-          "before": "(4) DAJ verifică cererile de plată și documentele justificative prevăzute la alin. (5) DAJ aprobă sumele aferente",
-          "after": "(4) DAI verifică cererile de plată și documentele justificative prevăzute la alin.(1).",
+          "article": "art. 10 alin. (4)",
+          "before": "DAJ verifică cererile de plată și documentele justificative prevăzute la alin. (5) DAJ aprobă sumele aferente",
+          "after": "DAJ verifică cererile de plată și documentele justificative prevăzute la alin.(1).",
           "beforeAbsent": false,
           "afterAbsent": false
         },
         {
-          "title": "Plata urmează normele metodologice noi",
-          "text": "Art. 11 alin. (6) trimite acum la Ordinul ministrului finanțelor nr. 1140/2025 în locul Ordinului nr. 1792/2002.",
+          "title": "Regulile de biosecuritate includ modificările ulterioare",
+          "text": "Art. 6 lit. b) cere acum respectarea Ordinului nr. 132/418/2023 „cu modificările ulterioare”. Crescătorii trebuie să urmărească varianta actualizată a ordinului.",
           "effect": "neutru",
           "major": false,
-          "article": "art. 11",
-          "before": "Ordinului ministrului finanțelor nr. 1792/2002 pentru aprobarea Normelor metodologice privind angajarea, lichidarea, ordonanțarea și plata cheltuielilor instituțiilor publice",
-          "after": "Ordinului ministrului finanțelor nr.1140/2025 pentru aprobarea Normelor metodologice privind angajarea, lichidarea, ordonanțarea și plata cheltuielilor bugetare.",
+          "article": "art. 6 lit. b)",
+          "before": "potrivit prevederilor Ordinului nr.132/418/2023 al președintelui Autorității Naționale Sanitare Veterinare și pentru Siguranța Alimentelor și al ministrului agriculturii și dezvoltării rurale.",
+          "after": "potrivit prevederilor Ordinului nr.132/418/2023, cu modificările ulterioare.",
+          "beforeAbsent": false,
+          "afterAbsent": false
+        },
+        {
+          "title": "Plățile urmează alt ordin al ministrului finanțelor",
+          "text": "La art. 11 alin. (6), normele pentru plata sumelor sunt cele din Ordinul nr. 1140/2025, în locul Ordinului nr. 1792/2002. Schimbarea privește procedura direcțiilor agricole.",
+          "effect": "neutru",
+          "major": false,
+          "article": "art. 11 alin. (6)",
+          "before": "Ordinului ministrului finanțelor nr. 1792/2002 pentru aprobarea Normelor metodologice",
+          "after": "Ordinului ministrului finanțelor nr.1140/2025 pentru aprobarea Normelor metodologice",
           "beforeAbsent": false,
           "afterAbsent": false
         }
@@ -109,109 +111,119 @@
       "remaining": {
         "problems": [
           {
-            "text": "Schema e pentru 2027, dar cererile și plata au termene în 2026",
+            "text": "Plata are termen 22 decembrie 2026, deși banii vin din bugetul pe 2027",
             "major": true,
-            "article": "art. 10"
+            "article": "art. 7 alin. (4)"
           },
           {
-            "text": "Data efectivului: 2025 la art. 5, dar 2026 în rest",
+            "text": "Cererea de plată se depune până la 20 noiembrie 2026, deși schema începe în 2027",
             "major": true,
-            "article": "art. 5"
+            "article": "art. 10 alin. (3)"
           },
           {
-            "text": "Neclar dacă exploatațiile peste 5/50 capete sunt excluse sau plafonate",
+            "text": "Nu e clar dacă fermele peste 5 sau 50 de capete sunt excluse",
             "major": true,
-            "article": "art. 7"
+            "article": "art. 7 alin. (2)"
           },
           {
-            "text": "Birocrație grea pentru 20–100 euro; costul inspecției veterinare nu e stabilit",
+            "text": "Coeficientul de reducere se aplică greșit bugetului total, nu sumei pe cap",
             "major": true,
-            "article": "art. 10"
+            "article": "art. 11 alin. (3)"
           },
           {
-            "text": "Situația centralizatoare se referă încă la anul 2026",
-            "major": false,
-            "article": "art. 11"
+            "text": "Plafonul fiecărui beneficiar este legat greșit de bugetul total al schemei",
+            "major": true,
+            "article": "art. 10 alin. (5)"
           },
           {
-            "text": "Coeficientul de reducere se aplică bugetului total, nu sumei pe cap",
-            "major": false,
-            "article": "art. 11"
+            "text": "Legea nu spune cine plătește inspecția veterinară obligatorie",
+            "major": true,
+            "article": "art. 10 alin. (1)"
           },
           {
-            "text": "Plafonul individual verificat față de bugetul total, nu față de 50.000 euro",
+            "text": "Două cereri și multe acte pentru sume mici, de 20–100 euro",
             "major": false,
-            "article": "art. 10"
+            "article": "art. 9 și art. 10"
           },
           {
-            "text": "Trimitere greșită la art. 10 alin. (2) pentru termenul cererilor de plată",
+            "text": "Situația beneficiarilor se întocmește pentru 2026, deși schema se aplică în 2027",
             "major": false,
-            "article": "art. 11"
+            "article": "art. 11 alin. (1)"
           },
           {
-            "text": "Interdicția popririi este repetată identic în două articole",
+            "text": "Trimitere greșită la alineatul cu termenul cererilor de plată",
             "major": false,
-            "article": "art. 11"
+            "article": "art. 11 alin. (1)"
           },
           {
-            "text": "Multe erori de redactare: DAI, PFA, lit. „î”, articolul bugetar 31.01",
+            "text": "Interdicția popririi apare de două ori, identic",
             "major": false,
-            "article": "art. 8"
+            "article": "art. 8 alin. (4) și art. 11 alin. (7)"
           }
         ],
         "good": [
           {
-            "text": "Sumele primite nu pot fi poprite de creditori",
+            "text": "Crescătorii primesc până la 20 euro pe porc, ca subvenție directă",
             "major": true,
-            "article": "art. 8"
+            "article": "art. 7 alin. (2)"
           },
           {
-            "text": "Sprijin de până la 20 euro/cap, inclusiv pentru gospodării mici",
+            "text": "Schema are un buget stabilit de 125 de milioane de lei",
             "major": true,
-            "article": "art. 7"
+            "article": "art. 8 alin. (1)"
           },
           {
-            "text": "Buget dedicat de 125.000 mii lei",
+            "text": "Pot primi ajutor și persoanele fizice cu exploatații noncomerciale sau gospodării țărănești",
             "major": true,
-            "article": "art. 8"
+            "article": "art. 4"
           },
           {
-            "text": "La depășirea bugetului, suma pe cap se reduce proporțional pentru toți",
+            "text": "Banii primiți nu pot fi luați prin poprire",
             "major": true,
-            "article": "art. 8"
+            "article": "art. 8 alin. (4)"
           },
           {
-            "text": "Cererea se poate trimite electronic sau prin poștă",
+            "text": "Ajutorul este condiționat de măsuri de biosecuritate împotriva pestei porcine",
+            "major": true,
+            "article": "art. 6 lit. b)"
+          },
+          {
+            "text": "Dacă banii nu ajung, suma pe cap se reduce proporțional",
+            "major": true,
+            "article": "art. 8 alin. (3)"
+          },
+          {
+            "text": "Cererea de înscriere poate fi trimisă electronic, prin poștă sau curier",
             "major": false,
-            "article": "art. 9"
+            "article": "art. 9 alin. (7)"
           },
           {
-            "text": "DAJ ajută la verificarea ajutoarelor primite anterior",
+            "text": "O singură cerere de înscriere pentru exploatații din județe diferite",
             "major": false,
-            "article": "art. 9"
+            "article": "art. 9 alin. (10)"
           },
           {
-            "text": "Actele DAJ pot fi contestate administrativ, apoi în instanță",
+            "text": "Lista beneficiarilor și sumele solicitate se publică pe internet",
             "major": false,
-            "article": "art. 14"
+            "article": "art. 9 alin. (13)"
           }
         ],
         "partial": true
       },
       "diff": {
-        "added": 89,
-        "removed": 106,
-        "same": 0.42
+        "added": 63,
+        "removed": 76,
+        "same": 0.6
       },
       "model": "claude",
       "schema": 4,
       "basis": {
         "a": "abf2cf260629a7f7",
-        "b": "668eaf0ec5083b03",
+        "b": "53c914382afe1248",
         "findings": "3fe567d2d72a2988",
         "prompt": 4
       },
-      "updatedAt": "2026-12-01T08:18:30.937Z"
+      "updatedAt": "2026-12-29T09:02:03.328Z"
     }
   ]
 }

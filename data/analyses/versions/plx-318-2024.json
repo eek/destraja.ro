@@ -1,0 +1,128 @@
+{
+  "slug": "plx-318-2024",
+  "billId": "PL-x 318/2024",
+  "updatedAt": "2026-12-29T08:57:13.391Z",
+  "plan": [
+    "initiator",
+    "senat"
+  ],
+  "versions": [
+    {
+      "key": "initiator",
+      "label": "Forma inițiatorului",
+      "url": "https://www.senat.ro/legis/PDF/2024/24L249FG.PDF",
+      "source": "senat.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Lozul „Team România”: 30% din vânzări merg la Comitetul Olimpic pentru Paris 2024",
+      "summaryTlDr": "Legea nu ia nimănui un drept și nu introduce taxe: 30% din vânzarea unui loz merge la Comitetul Olimpic. Problema e că banii pot fi virați și după încheierea Jocurilor, iar pe lângă loz apare o regulă permanentă și vagă despre alte decizii care afectează bugetul Loteriei.",
+      "scores": {
+        "agy": 6,
+        "claude": 3,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-6"
+    },
+    {
+      "key": "senat",
+      "label": "Forma adoptată de Senat",
+      "url": "https://www.cdep.ro/proiecte/2024/300/10/8/se363.pdf",
+      "source": "cdep.ro",
+      "riskScore": 4.3,
+      "riskLevel": "yellow",
+      "plainTitle": "Lozul „Team România” pentru olimpici, plus două prevederi permanente despre controlul Guvernului asupra companiilor de stat",
+      "summaryTlDr": "Lozul olimpic e o măsură benignă și deja consumată: Jocurile de la Paris s-au încheiat în august 2024. Riscul real e în altă parte: art. IV alin. (2) dă Guvernului, prin memorandum, o putere vagă și nelimitată în timp asupra bugetului Loteriei, iar art. V schimbă, fără legătură cu tema olimpică, nivelul la care se aprobă bugetele unor companii de stat.",
+      "scores": {
+        "agy": 5,
+        "claude": 4,
+        "codex": 4
+      },
+      "method": "whole-text-v1",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5"
+    }
+  ],
+  "changes": [
+    {
+      "from": "initiator",
+      "to": "senat",
+      "direction": "la_fel",
+      "headline": "Senatul a aprobat ordonanța fără modificări de fond; regulile privind Loteria și banii olimpici rămân aceleași",
+      "summary": "Senatul a schimbat doar formulări tehnice în legea de aprobare: data ordonanței și numărul Monitorului Oficial. Regulile despre lozuri, banii pentru Comitetul Olimpic și bugetul Loteriei rămân la fel, cu aceleași riscuri.",
+      "changes": [],
+      "remaining": {
+        "problems": [
+          {
+            "text": "Măsuri de „interes public național” pot afecta bugetul Loteriei prin memorandum, fără plafon sau criterii",
+            "major": true,
+            "article": "art. IV alin. (2)"
+          },
+          {
+            "text": "Măsurile reprezentanților ministerului în AGA devin obligatorii pentru consiliul de administrație",
+            "major": true,
+            "article": "art. IV alin. (1)"
+          },
+          {
+            "text": "Baza de calcul a celor 30% nu este precizată: brut sau după câștiguri",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Banii pot ajunge la 30 de zile după închiderea Jocurilor Olimpice",
+            "major": false,
+            "article": "art. III"
+          },
+          {
+            "text": "Nu se cere raport public al cheltuielilor făcute din banii primiți",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Nu se spune ce se întâmplă cu sumele rămase necheltuite",
+            "major": false,
+            "article": "art. II"
+          },
+          {
+            "text": "Memorandumul nu trebuie publicat obligatoriu și nu are termen de valabilitate",
+            "major": false,
+            "article": "art. IV alin. (2)"
+          }
+        ],
+        "good": [
+          {
+            "text": "30% din încasările din lozuri merg la Comitetul Olimpic pentru Paris 2024",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Banii pot fi folosiți exclusiv pentru participarea la Jocurile Olimpice Paris 2024",
+            "major": true,
+            "article": "art. II"
+          },
+          {
+            "text": "Emisiunea este limitată la o serie unică de 1.000.000 de lozuri",
+            "major": false,
+            "article": "art. I"
+          }
+        ],
+        "partial": false
+      },
+      "diff": {
+        "added": 4,
+        "removed": 2,
+        "same": 0
+      },
+      "model": "claude",
+      "schema": 4,
+      "basis": {
+        "a": "50503d8b8b7edd92",
+        "b": "916dcdd22600f2c4",
+        "findings": "97c02bcbba04b9a5",
+        "prompt": 4
+      },
+      "updatedAt": "2026-12-29T08:57:13.391Z"
+    }
+  ]
+}

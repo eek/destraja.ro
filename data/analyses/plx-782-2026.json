@@ -36,7 +36,7 @@
     "plainTitle": "Regiune autonomă «Ținutul Secuiesc» cu parlament, președinte, limbă cooficială, poliție și fiscalitate proprii",
     "summaryTlDr": "Proiectul nu reorganizează doar administrația locală. Creează o entitate cvasi-statală pe care Parlamentul nu ar mai putea-o desființa și care ar putea «adapta» legile naționale, ceea ce intră în conflict direct cu art. 1, 2, 3, 13, 61 și 152 din Constituție. Scorul măsoară riscul juridic și constituțional, nu legitimitatea revendicărilor privind drepturile minorității.",
     "initiatorClaim": "Inițiatorii afirmă că autonomia teritorială a Ținutului Secuiesc, după modelul Tirolului de Sud, al Insulelor Åland sau al Găgăuziei, ar proteja identitatea națională maghiară a secuimii. Ei invocă documentele OSCE/CSCE, Recomandarea 1201/1993 a Consiliului Europei, Rezoluția de la Alba Iulia și petițiile a 63 din cele 149 de consilii locale.",
-    "realityCheck": "Textul creează un nou nivel de putere: regiune, 8 scaune și autoritățile locale, cu Consiliu de 77 de membri, Comisie executivă, președinte cu imunitate și drept de veto, limba maghiară cooficială și poliție proprie. Regiunea ar avea control asupra resurselor subsolului și a 90% din impozitul pe venit. Statutul poate fi desființat doar prin referendum regional (art. 13, 17), iar Consiliul poate adapta legile și ordonanțele naționale (art. 124 alin. 3). Teritoriul include și o parte din județul Mureș, cu municipiul Târgu Mureș (unde maghiarii reprezintă, după anexă, 34,99%), plus localități cu sub 10% maghiari (Bilbor, Subcetate, Corbu, Ungheni, Vâlcele).",
+    "realityCheck": "Textul creează un nou nivel de putere: regiune, 8 scaune și autoritățile locale, cu Consiliu de 77 de membri, Comisie executivă, președinte cu imunitate și drept de veto, limba maghiară cooficială și poliție proprie. Regiunea ar avea control asupra resurselor subsolului, iar 90% din impozitul pe venit rămâne la bugetele locale. Funcționarii publici, judecătorii, procurorii și grefierii din Regiune trebuie să cunoască limba maghiară, iar polițiștii, într-un termen de cel puțin 3 ani. Statutul poate fi desființat doar prin referendum regional (art. 13, 17), iar Consiliul poate adapta legile și ordonanțele naționale (art. 124 alin. 3). Teritoriul include și o parte din județul Mureș, cu municipiul Târgu Mureș (unde maghiarii reprezintă, după anexă, 34,99%), plus localități cu sub 10% maghiari (Bilbor, Subcetate, Corbu, Ungheni, Vâlcele).",
     "affectedGroups": [
       "Toți cetățenii",
       "Justiție & Drepturi Civile",
@@ -186,5 +186,66 @@
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "check": {
+    "analysis": "2026-12-08T09:26:35.591Z",
+    "checkedAt": "2026-12-29T11:52:25.678Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Textul creează un nou nivel de putere: regiune, 8 scaune și autoritățile locale, cu Consiliu de 77 de membri, Comisie executivă, președinte cu imunitate și drept de veto, limba maghiară cooficială și poliție proprie. Regiunea ar avea control asupra resurselor subsolului și a 90% din impozitul pe venit. Statutul poate fi desființat doar prin referendum regional (art. 13, 17), iar Consiliul poate adapta legile și ordonanțele naționale (art. 124 alin. 3). Teritoriul include și o parte din județul Mureș, cu municipiul Târgu Mureș (unde maghiarii reprezintă, după anexă, 34,99%), plus localități cu sub 10% maghiari (Bilbor, Subcetate, Corbu, Ungheni, Vâlcele).",
+        "proofs": [
+          {
+            "wrong": "și a 90% din impozitul pe venit",
+            "why": "Cota de 90% din impozitul pe venit merge la bugetele locale, nu la Regiune.",
+            "quote": "90% din volumul impozitelor pe venit stabilit de lege devine parte componentă a bugetului local.",
+            "article": "art. 113"
+          },
+          {
+            "wrong": null,
+            "why": "Lipsea obligația polițiștilor din Regiune de a cunoaște maghiara, de care depinde păstrarea postului.",
+            "quote": "În termen de cel puțin 3 ani, fiecare membru al corpului polițienesc din unitățile Poliției Române din Regiune trebuie să cunoască limba maghiară și limba română",
+            "article": "art. 49 alin. (2)",
+            "found": "agy"
+          },
+          {
+            "wrong": null,
+            "why": "Lipsea obligația magistraților și grefierilor din Regiune de a cunoaște maghiara, condiție pentru a ocupa postul.",
+            "quote": "Judecătorii, procurorii și grefierii autorităților judiciare din Regiune trebuie să cunoască, pe lângă limba oficială a statului, și limba maghiară.",
+            "article": "art. 122 alin. (1)",
+            "found": "agy"
+          },
+          {
+            "wrong": null,
+            "why": "Lipsea obligația funcționarilor publici din Regiune de a cunoaște maghiara, condiție pentru a ocupa postul.",
+            "quote": "Funcționarii publici din Regiune trebuie să cunoască, pe lângă limba oficială a statului și limba maghiară",
+            "article": "art. 34 alin. (3)",
+            "found": "agy"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Cine primește 90% din impozitul pe venit",
+        "positions": [
+          {
+            "model": "claude",
+            "says": "Regiunea ar avea controlul asupra a 90% din impozitul pe venit.",
+            "said": "Regiunea ar avea control asupra resurselor subsolului și a 90% din impozitul pe venit."
+          },
+          {
+            "model": "codex",
+            "says": "Cei 90% din impozitul pe venit sunt o cotă care revine bugetelor locale.",
+            "said": "Art. 74 lit. ee)-ff) și art. 113-114 prevăd cote locale de 90% din impozitul pe venit și 80% din impozite și taxe."
+          }
+        ],
+        "text": "Art. 113 dă cei 90% din impozitul pe venit bugetului local, nu Regiunii. Bugetul regional are doar transferuri, venituri proprii și donații (art. 116). Are dreptate ChatGPT.",
+        "article": "art. 113",
+        "quote": "90% din volumul impozitelor pe venit stabilit de lege devine parte componentă a bugetului local."
+      }
+    ]
   }
 }

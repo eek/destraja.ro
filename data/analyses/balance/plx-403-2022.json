@@ -1,0 +1,77 @@
+{
+  "slug": "plx-403-2022",
+  "billId": "Pl-x 403/2022",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-29T09:43:19.020Z",
+  "basis": {
+    "text": "SF-A47F83E1",
+    "baseline": "b4e0efec4cbdbcb1",
+    "analysis": 8,
+    "prompt": 2
+  },
+  "riskScore": 8,
+  "input": {
+    "textChars": 712,
+    "memoChars": 3078,
+    "baseline": {
+      "file": "data/baseline/plx-403-2022.json",
+      "key": "b4e0efec4cbdbcb1",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "Un proiect de un singur articol, disproporționat, inaplicabil și redactat defectuos de la un capăt la altul.",
+  "good": [],
+  "bad": [
+    {
+      "text": "Șoferii cu venituri mici, curierii și șoferii profesioniști riscă să își piardă permisul și venitul pe termen nelimitat pentru orice amendă neplătită în 60 de zile, chiar și pentru abateri minore, fără plafon sau opțiune de eșalonare.",
+      "article": "pct. 1 (art. 103 alin. (1) lit. f))",
+      "quote": "până în momentul achitării amenzii, dacă aceasta nu a fost achitată în termen de 60 de zile de la sancționarea contravenientului.",
+      "lawQuote": "pentru o perioadă de 30 de zile, dacă titularul permisului de conducere a săvârșit contravenții care cumulează 15 puncte de penalizare;",
+      "weight": 3
+    },
+    {
+      "text": "Șoferii care contestă amenda în instanță sau primesc târziu procesul-verbal pot rămâne fără permis, deoarece cele 60 de zile curg de la sancționare, nu de la comunicarea actului sau de la o hotărâre definitivă.",
+      "article": "pct. 1 (art. 103 alin. (1) lit. f))",
+      "quote": "dacă aceasta nu a fost achitată în termen de 60 de zile de la sancționarea contravenientului.",
+      "lawQuote": "după rămânerea definitivă a hotărârii judecătorești prin care instanța a respins plângerea formulată împotriva procesului-verbal de constatare și sancționare a contravenției",
+      "weight": 3
+    },
+    {
+      "text": "Șoferii riscă să conducă fără să știe că au permisul suspendat sau să rămână blocați după plată: proiectul nu spune cine dispune suspendarea, cum sunt notificați, cum se verifică plata la primărie și când încetează măsura.",
+      "article": "pct. 1 (art. 103 alin. (1) lit. f))",
+      "quote": null,
+      "lawQuote": "serviciul poliției rutiere care are în evidență contravenientul îl înștiințează pe acesta în scris cu privire la cumulul celor 15 puncte de penalizare",
+      "weight": 3
+    },
+    {
+      "text": "Șoferii cu amenzi vechi, primite înainte de lege și neplătite de peste 60 de zile, riscă aplicarea retroactivă a suspendării (contrar art. 15 alin. (2) din Constituție), deoarece proiectul nu are nicio dispoziție tranzitorie.",
+      "article": "întregul proiect (lipsă dispoziții tranzitorii)",
+      "quote": null,
+      "weight": 2
+    },
+    {
+      "text": "Rescrierea art. 103 alin. (1) scoate tramvaiele din regula suspendării, schimbă „operează” în „se dispune” și redă doar lit. f), lăsând neclar dacă mai rămân în vigoare suspendările actuale pentru 15 puncte și accidente grave.",
+      "article": "pct. 1 (art. 103 alin. (1))",
+      "quote": "(1) Suspendarea exercitării dreptului de a conduce autovehicule și tractoare agricole sau forestiere se dispune:",
+      "lawQuote": "(1) Suspendarea exercitării dreptului de a conduce autovehicule, tractoare agricole sau forestiere ori tramvaie operează:",
+      "weight": 2
+    },
+    {
+      "text": "Redactare neglijentă: textul începe direct cu „1.”, fără articol unic, titlul omite cuvântul „completarea”, iar formula finală omite cuvântul „art.” și alineatul aplicabil când trimite la Constituție.",
+      "article": "titlu, pct. 1 și formula de atestare",
+      "quote": "Această LEGE a fost adoptată cu respectarea prevederilor 75 și 76 din Constituția României.",
+      "weight": 1
+    }
+  ],
+  "fix": null,
+  "quotes": {
+    "checked": 4,
+    "verified": 4,
+    "lawChecked": 4,
+    "lawVerified": 4
+  }
+}

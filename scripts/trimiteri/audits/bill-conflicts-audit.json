@@ -5,10 +5,10 @@
   "pre_fix_tp": 45,
   "pre_fix_fp": 1,
   "pre_fix_precision": 0.9783,
-  "total_audited": 157,
-  "tp": 148,
+  "total_audited": 166,
+  "tp": 157,
   "fp": 9,
-  "precision": 0.9427,
+  "precision": 0.9458,
   "fixed_false_positives": [
     {
       "conflict_kind": "concurrent_unit_modification",
@@ -5334,6 +5334,330 @@
       "note": "Un proiect leagă deducerea personală de venitul brut maxim și numărul de copii în întreținere (Pl-x 478/2021), iar celălalt o aplică din venitul net ca procent din salariul minim (Pl-x 740/2022).",
       "checked_by": "gemini-4-neon-high",
       "checked_on": "2026-12-28",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0158",
+      "natural_key": "concurrent_insert_collision|lege-205-2004|art-26/alin-1/lit-e|plx-376-2025,plx-386-2025,plx-449-2026",
+      "conflict_kind": "concurrent_insert_collision",
+      "target_slug": "lege-205-2004",
+      "target_cite": "Legea nr. 205/2004",
+      "target_unit_id": "art-26/alin-1/lit-e",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-376-2025",
+          "bill_id": "Pl-x 376/2025",
+          "op": "introduce",
+          "unit_id": "art-i/pct-6",
+          "pdf_file": "forma_initiatorului_pl469.pdf",
+          "pdf_page": "3",
+          "summary": "Introduce la art. 26 alin. (1) lit. e) drept contravenție refuzul nejustificat al autorităților locale de a asigura adăpostirea animalelor salvate."
+        },
+        {
+          "slug": "plx-386-2025",
+          "bill_id": "PL-x 386/2025",
+          "op": "introduce",
+          "unit_id": "art-unic/pct-3",
+          "pdf_file": "forma_senat_se489.pdf",
+          "pdf_page": "2",
+          "summary": "Introduce la art. 26 alin. (1) lit. e) drept contravenție nerespectarea interdicției de la art. 17¹ alin. (1) privind evenimentele publice în care animalele sunt forțate să deplaseze sarcini disproporționate."
+        },
+        {
+          "slug": "plx-449-2026",
+          "bill_id": "PL-x 449/2026",
+          "op": "introduce",
+          "unit_id": "art-i/pct-4",
+          "pdf_file": "forma_senat_se493.pdf",
+          "pdf_page": "2",
+          "summary": "Introduce la art. 26 alin. (1) lit. e) drept contravenție nerespectarea condițiilor de legare temporară a câinilor și relele tratamente prevăzute la art. 5 alin. (3) și (4)."
+        }
+      ],
+      "note": "Fiecare proiect introduce la lit. e) altă contravenție: neadăpostirea animalelor salvate (Pl-x 376/2025), suprasolicitarea animalelor la evenimente publice (PL-x 386/2025) sau nerespectarea regulilor privind legarea și îngrijirea câinilor (PL-x 449/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-29",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0159",
+      "natural_key": "concurrent_unit_modification|cod-penal-2009|art-222|plx-252-2023,plx-323-2023,plx-416-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-penal-2009",
+      "target_cite": "Codul penal (Legea nr. 286/2009)",
+      "target_unit_id": "art-222",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-252-2023",
+          "bill_id": "Pl-x 252/2023",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-5",
+          "pdf_file": "forma_initiatorului_pl265.pdf",
+          "pdf_page": "2",
+          "summary": "Modifică art. 222 în două alineate cu pedeapsa închisorii de la 6 luni la 3 ani, stabilind limita de 16 ani pentru art. 220 și 374, respectiv 14 ani pentru art. 221."
+        },
+        {
+          "slug": "plx-323-2023",
+          "bill_id": "Pl-x 323/2023",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl368.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 222 în două alineate pentru minori sub 16 ani, prevăzând închisoare de la 15 la 25 de ani și interzicerea exercitării unor drepturi."
+        },
+        {
+          "slug": "plx-416-2026",
+          "bill_id": "Pl-x 416/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-4",
+          "pdf_file": "forma_initiatorului_pl450.pdf",
+          "pdf_page": "3",
+          "summary": "Reformulează art. 222 într-un singur alineat pentru minori sub 16 ani, vizând orice act sexual sau fapte din art. 374, cu închisoare de la 3 la 5 ani."
+        }
+      ],
+      "note": "Proiectele prevăd pedepse și structuri diferite: 6 luni–3 ani (Pl-x 252/2023), 15–25 de ani și interzicerea unor drepturi (Pl-x 323/2023), respectiv 3–5 ani într-un singur alineat (Pl-x 416/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-29",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0160",
+      "natural_key": "concurrent_unit_modification|cod-fiscal-2015|art-77/alin-4|plx-289-2023,plx-424-2023",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-fiscal-2015",
+      "target_cite": "Codul fiscal (Legea nr. 227/2015)",
+      "target_unit_id": "art-77/alin-4",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-289-2023",
+          "bill_id": "Pl-x 289/2023",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-2",
+          "pdf_file": "forma_initiatorului_pl315.pdf",
+          "pdf_page": "1",
+          "summary": "Acordă deducerea personală ca procent între 20% și 50% din impozitul pe venit datorat pentru venituri brute lunare între 3.600 și 20.000 lei, în funcție de persoanele în întreținere, și o exclude peste 20.000 lei."
+        },
+        {
+          "slug": "plx-424-2023",
+          "bill_id": "Pl-x 424/2023",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-2",
+          "pdf_file": "forma_initiatorului_pl481.pdf",
+          "pdf_page": "1",
+          "summary": "Stabilește deducerile personale de bază printr-un tabel cu procente din salariul minim (între 0% și 45%) pentru venituri brute lunare din salarii de până la salariul minim plus 2.000 lei, diferențiate pe tranșe de 50 lei și număr de persoane în întreținere."
+        }
+      ],
+      "note": "Un proiect stabilește deducerea ca procent din impozitul datorat pentru venituri de 3.600–20.000 lei (Pl-x 289/2023), iar celălalt printr-un tabel de procente din salariul minim (Pl-x 424/2023).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-29",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0161",
+      "natural_key": "concurrent_unit_modification|cod-muncii-2003|art-139|plx-554-2026,plx-565-2022",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-muncii-2003",
+      "target_cite": "Codul muncii (Legea nr. 53/2003)",
+      "target_unit_id": "art-139",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-554-2026",
+          "bill_id": "Pl-x 554/2026",
+          "op": "modifica",
+          "unit_id": "art-ii",
+          "pdf_file": "forma_initiatorului_pl593.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 139 alin. (1) din Codul muncii pentru a adăuga ziua de 10 mai în lista zilelor de sărbătoare legală în care nu se lucrează."
+        },
+        {
+          "slug": "plx-565-2022",
+          "bill_id": "Pl-x 565/2022",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_pl682.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică și completează art. 139 alin. (2) din Codul muncii astfel încât zilele de sărbătoare legală care se suprapun peste repausul săptămânal să se acorde în zilele următoare."
+        }
+      ],
+      "note": "Proiectele intervin pe alineate diferite ale art. 139: alin. (1) privind lista sărbătorilor legale (Pl-x 554/2026) și alin. (2) privind acordarea zilelor libere după repausul săptămânal (Pl-x 565/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-29",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0162",
+      "natural_key": "concurrent_unit_modification|cod-penal-2009|art-129/alin-2/lit-b|plx-248-2023,plx-396-2026",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-penal-2009",
+      "target_cite": "Codul penal (Legea nr. 286/2009)",
+      "target_unit_id": "art-129/alin-2/lit-b",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-248-2023",
+          "bill_id": "Pl-x 248/2023",
+          "op": "modifica",
+          "unit_id": "art-i/pct-2",
+          "pdf_file": "forma_initiatorului_pl266.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 129 alin. (2) lit. b) din Codul penal, stabilind majorarea pedepsei închisorii cu cel puțin o pătrime din măsura educativă privativă de libertate ori din restul neexecutat și introducând un plafon raportat la pedeapsa rezultantă aplicabilă dacă ambele fapte ar fi fost comise după majorat."
+        },
+        {
+          "slug": "plx-396-2026",
+          "bill_id": "Pl-x 396/2026",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-13",
+          "pdf_file": "forma_initiatorului_pl433.pdf",
+          "pdf_page": "6",
+          "summary": "Modifică art. 129 alin. (2) lit. b) din Codul penal, stabilind majorarea pedepsei închisorii cu o treime din durata măsurii educative privative de libertate ori din restul rămas neexecutat."
+        }
+      ],
+      "note": "Un proiect majorează pedeapsa cu cel puțin o pătrime și adaugă un plafon maxim (Pl-x 248/2023), iar celălalt o majorează cu exact o treime, fără plafon (Pl-x 396/2026).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-29",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0163",
+      "natural_key": "concurrent_unit_modification|cod-penal-2009|art-155/alin-1|plx-201-2022,plx-532-2022",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-penal-2009",
+      "target_cite": "Codul penal (Legea nr. 286/2009)",
+      "target_unit_id": "art-155/alin-1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-201-2022",
+          "bill_id": "PL-x 201/2022",
+          "op": "modifica",
+          "unit_id": "art-i",
+          "pdf_file": "forma_senat_se239.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 155 alin. (1) din Codul penal astfel încât termenul prescripției prevăzute la art. 154 se întrerupe prin orice act care trebuie comunicat suspectului sau inculpatului în desfășurarea procesului penal."
+        },
+        {
+          "slug": "plx-532-2022",
+          "bill_id": "Pl-x 532/2022",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-1",
+          "pdf_file": "forma_initiatorului_pl661.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 155 alin. (1) din Codul penal astfel încât termenul prescripției răspunderii penale se întrerupe prin orice act de procedură în cauză care trebuie comunicat suspectului sau inculpatului."
+        }
+      ],
+      "note": "Un proiect se referă la prescripția din art. 154 și orice act comunicat în procesul penal (PL-x 201/2022), iar celălalt la prescripția răspunderii penale și orice act de procedură în cauză (Pl-x 532/2022).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-29",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0164",
+      "natural_key": "concurrent_unit_modification|cod-penal-2009|art-213/alin-2|plx-409-2024,plx-77-2021",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-penal-2009",
+      "target_cite": "Codul penal (Legea nr. 286/2009)",
+      "target_unit_id": "art-213/alin-2",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-409-2024",
+          "bill_id": "PL-x 409/2024",
+          "op": "modifica",
+          "unit_id": "art-iii/pct-3",
+          "pdf_file": "forma_senat_se456.pdf",
+          "pdf_page": "4",
+          "summary": "Stabilește pedeapsa cu închisoarea de la 5 la 15 ani și interzicerea exercitării unor drepturi pentru determinarea prin constrângere la practicarea prostituției."
+        },
+        {
+          "slug": "plx-77-2021",
+          "bill_id": "PL-x 77/2021",
+          "op": "modifica",
+          "unit_id": "art-i/pct-7",
+          "pdf_file": "forma_senat_se967.pdf",
+          "pdf_page": "2",
+          "summary": "Stabilește pedeapsa cu închisoarea de la 4 la 10 ani și interzicerea exercitării unor drepturi pentru determinarea prin constrângere la practicarea prostituției."
+        }
+      ],
+      "note": "Proiectele stabilesc limite diferite pentru pedeapsa cu închisoarea: de la 5 la 15 ani (PL-x 409/2024), față de 4 la 10 ani (PL-x 77/2021).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-29",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0165",
+      "natural_key": "concurrent_unit_modification|cod-penal-2009|art-226|b708-2026,plx-667-2024",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-penal-2009",
+      "target_cite": "Codul penal (Legea nr. 286/2009)",
+      "target_unit_id": "art-226",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "b708-2026",
+          "bill_id": "B708/2026",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_initiatorului_26b708FG.PDF",
+          "pdf_page": "2",
+          "summary": "Modifică alin. (2¹) și (2²) ale art. 226 pentru a pedepsi difuzarea fără consimțământ a materialelor cu caracter intim, incluzând înregistrările sonore și materialele vizuale sau sonore falsificate."
+        },
+        {
+          "slug": "plx-667-2024",
+          "bill_id": "PL-x 667/2024",
+          "op": "modifica",
+          "unit_id": "art-unic",
+          "pdf_file": "forma_senat_se756.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică alin. (1) al art. 226 pentru a extinde protecția împotriva fotografierii sau înregistrării fără drept și la spații destinate utilizării private, precum toalete publice, vestiare sau cabine de probă."
+        }
+      ],
+      "note": "Proiectele modifică alineate diferite ale art. 226: alin. (2¹) și (2²) privind materialele intime (B708/2026), respectiv alin. (1) privind înregistrarea în spații private (PL-x 667/2024).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-29",
+      "method": "gemini_vision_pdf_pages"
+    },
+    {
+      "id": "BC-0166",
+      "natural_key": "concurrent_unit_modification|cod-penal-2009|art-336/alin-1|plx-248-2023,plx-280-2024",
+      "conflict_kind": "concurrent_unit_modification",
+      "target_slug": "cod-penal-2009",
+      "target_cite": "Codul penal (Legea nr. 286/2009)",
+      "target_unit_id": "art-336/alin-1",
+      "verdict": "TP",
+      "divergent_texts": true,
+      "bills": [
+        {
+          "slug": "plx-248-2023",
+          "bill_id": "Pl-x 248/2023",
+          "op": "modifica",
+          "unit_id": "art-i/pct-9",
+          "pdf_file": "forma_initiatorului_pl266.pdf",
+          "pdf_page": "3",
+          "summary": "Modifică art. 336 alin. (1) fără referirea la momentul prelevării mostrelor biologice, cu pragul de peste 0,80 g/l alcool pur în sânge și pedeapsa de închisoare de la unu la 5 ani sau amendă."
+        },
+        {
+          "slug": "plx-280-2024",
+          "bill_id": "Pl-x 280/2024",
+          "op": "modifica",
+          "unit_id": "art-unic/pct-2",
+          "pdf_file": "forma_initiatorului_pl320.pdf",
+          "pdf_page": "1",
+          "summary": "Modifică art. 336 alin. (1) cu referirea la momentul prelevării mostrelor biologice, pragul de peste 0,30 g/l alcool pur în sânge, pedeapsa cu închisoare de la 2 la 6 ani și confiscarea vehiculului."
+        }
+      ],
+      "note": "Unul elimină reperul prelevării și prevede 0,80 g/l cu 1–5 ani ori amendă (Pl-x 248/2023), iar celălalt menține reperul, dar prevede 0,30 g/l, 2–6 ani și confiscarea vehiculului (Pl-x 280/2024).",
+      "checked_by": "gemini-4-neon-high",
+      "checked_on": "2026-12-29",
       "method": "gemini_vision_pdf_pages"
     }
   ],

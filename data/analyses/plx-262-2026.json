@@ -33,10 +33,10 @@
   "consensus": {
     "riskScore": 8.7,
     "riskLevel": "red",
-    "plainTitle": "Închisoare pentru idei comuniste, simboluri și apartenența la grupuri de stânga; statuile și numele de străzi ale foștilor demnitari comuniști, interzise",
+    "plainTitle": "Închisoare pentru idei comuniste, simboluri și apartenența la grupuri comuniste; statuile și noile nume de străzi ale foștilor demnitari comuniști, interzise",
     "summaryTlDr": "Scopul declarat, condamnarea juridică a crimelor regimului comunist, este legitim. Textul însă nu pedepsește fapte, ci idei: definiția din art. 2 lit. a) prinde orice grup care pledează pentru proprietate comună sau o societate fără clase, iar pedepsele ajung la 10 ani, fără o legătură cerută cu violența sau cu un pericol real.",
     "initiatorClaim": "Inițiatorii vor să completeze OUG nr. 31/2002, care vizează doar fascismul, legionarismul, rasismul și xenofobia, cu o interdicție similară pentru propaganda comunistă și cultul persoanelor vinovate de crime ale regimului 1945-1989. Invocă represiunea documentată și peste 1.500 de hotărâri definitive privind foști lucrători ai Securității și Miliției.",
-    "realityCheck": "Legea incriminează promovarea publică a ideilor comuniste (art. 5 alin. 1, art. 7), constituirea sau sprijinirea unui grup care susține idei precum proprietatea comună sau repartiția după nevoi (art. 5 alin. 2, 3-10 ani) și chiar «aprobarea» sau «minimalizarea» comunismului (art. 8 alin. 1). Interzice și statuile, plăcile și denumirile pentru o categorie uriașă de persoane (art. 2 lit. d): toți primarii, deputații MAN, miniștrii, lucrătorii Ministerului de Interne și informatorii din 1945-1989, inclusiv persoane necondamnate. Textul are trimiteri greșite, incriminări duble ale aceleiași fapte și amenzi penale în sume fixe, străine Codului penal.",
+    "realityCheck": "Legea incriminează promovarea publică a ideilor comuniste (art. 5 alin. 1, art. 7), constituirea sau sprijinirea unui grup care susține idei precum proprietatea comună sau repartiția după nevoi (art. 5 alin. 2, 3-10 ani) și chiar «aprobarea» sau «minimalizarea» comunismului (art. 8 alin. 1). Interzice și statuile, plăcile și denumirile noi pentru o categorie uriașă de persoane (art. 2 lit. d): toți primarii, deputații MAN, miniștrii, lucrătorii Ministerului de Interne și informatorii din 1945-1989, inclusiv persoane necondamnate. Textul are trimiteri greșite, incriminări duble ale aceleiași fapte și amenzi penale în sume fixe, străine Codului penal.",
     "affectedGroups": [
       "Justiție & Drepturi Civile",
       "Toți cetățenii",
@@ -190,5 +190,68 @@
         "model"
       ]
     }
-  ]
+  ],
+  "check": {
+    "analysis": "2026-11-24T15:27:07.919Z",
+    "checkedAt": "2026-12-29T11:52:24.225Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "plainTitle",
+        "before": "Închisoare pentru idei comuniste, simboluri și apartenența la grupuri de stânga; statuile și numele de străzi ale foștilor demnitari comuniști, interzise",
+        "proofs": [
+          {
+            "wrong": "grupuri de stânga",
+            "why": "Închisoarea se aplică aderării la o organizație cu caracter comunist, nu la orice grup de stânga.",
+            "quote": "inițierea sau constituirea unei organizații cu caracter comunist, aderarea sau sprijinirea, sub orice formă, a unui astfel de grup",
+            "article": "art. 5 alin. (2)"
+          },
+          {
+            "wrong": "numele de străzi",
+            "why": "Proiectul interzice doar acordarea acestor nume și nu impune schimbarea denumirilor existente.",
+            "quote": "Se interzice acordarea numelor personalităților reprezentative pentru ideologia comunistă",
+            "article": "art. 4 alin. (1)"
+          }
+        ]
+      },
+      {
+        "field": "realityCheck",
+        "before": "Legea incriminează promovarea publică a ideilor comuniste (art. 5 alin. 1, art. 7), constituirea sau sprijinirea unui grup care susține idei precum proprietatea comună sau repartiția după nevoi (art. 5 alin. 2, 3-10 ani) și chiar «aprobarea» sau «minimalizarea» comunismului (art. 8 alin. 1). Interzice și statuile, plăcile și denumirile pentru o categorie uriașă de persoane (art. 2 lit. d): toți primarii, deputații MAN, miniștrii, lucrătorii Ministerului de Interne și informatorii din 1945-1989, inclusiv persoane necondamnate. Textul are trimiteri greșite, incriminări duble ale aceleiași fapte și amenzi penale în sume fixe, străine Codului penal.",
+        "proofs": [
+          {
+            "wrong": "denumirile pentru o categorie uriașă",
+            "why": "Interdicția privește doar acordarea de nume, nu denumirile deja existente; numai statuile și plăcile nu mai pot fi nici menținute.",
+            "quote": "Se interzice acordarea numelor personalităților reprezentative pentru ideologia comunistă",
+            "article": "art. 4 alin. (1)"
+          }
+        ]
+      }
+    ],
+    "disagreements": [
+      {
+        "topic": "Obligă legea la schimbarea numelor existente de străzi și școli?",
+        "positions": [
+          {
+            "model": "agy",
+            "says": "Legea forțează redenumirea școlilor și străzilor existente, sub amenințarea închisorii.",
+            "said": "forțând redenumirea școlilor/străzilor sub amenințarea închisorii (Art. 4 și 9), fără termen de conformare sau finanțare"
+          },
+          {
+            "model": "claude",
+            "says": "Legea poate impune redenumirea instituțiilor care poartă numele unor scriitori și savanți foști deputați MAN.",
+            "said": "Coroborat cu art. 3 și 4, aceasta poate impune demontarea monumentelor și redenumirea instituțiilor dedicate unor scriitori și oameni de știință"
+          },
+          {
+            "model": "codex",
+            "says": "Art. 4 interzice doar acordarea de nume, fără să ceară schimbarea denumirilor existente.",
+            "said": "Art. 4 interzice acordarea unor nume, fără să impună expres redenumirea celor deja existente."
+          }
+        ],
+        "text": "Art. 4 interzice doar «acordarea» numelor. Spre deosebire de art. 3, care vizează și «menținerea» statuilor și plăcilor, nu cere schimbarea denumirilor existente. Are dreptate ChatGPT.",
+        "article": "art. 4 alin. (1)",
+        "quote": "Se interzice acordarea numelor personalităților reprezentative pentru ideologia comunistă"
+      }
+    ]
+  }
 }

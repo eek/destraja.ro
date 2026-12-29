@@ -1,0 +1,96 @@
+{
+  "slug": "plx-828-2026",
+  "billId": "Pl-x 828/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-29T08:34:06.011Z",
+  "basis": {
+    "text": "SF-847FA10F",
+    "baseline": "fe32faae26034397",
+    "analysis": 2.3,
+    "prompt": 2
+  },
+  "riskScore": 2.3,
+  "input": {
+    "textChars": 1625,
+    "memoChars": 14657,
+    "baseline": {
+      "file": "data/baseline/plx-828-2026.json",
+      "key": "fe32faae26034397",
+      "articlesShown": 1,
+      "truncated": false
+    }
+  },
+  "summary": "O lege utilă de transparență pentru Curtea de Conturi, cu o excepție discreționară de nepublicare a motivărilor și câteva lacune procedurale.",
+  "good": [
+    {
+      "text": "Cetățenii, presa și Parlamentul pot citi pe site hotărârile Plenului în cel mult 5 zile lucrătoare, protejând informațiile exceptate; acum art. 59 prevede doar cvorumul și votul, fără obligație de publicare.",
+      "article": "Art. I (art. 59 alin. (2))",
+      "quote": "Hotărârile Plenului Curții de Conturi se publică pe pagina de internet a Curții de Conturi în termen de cel mult 5 zile lucrătoare de la data adoptării",
+      "lawQuote": "Plenul Curții de Conturi își exercită atribuțiile în prezența a cel puțin 2/3 din numărul membrilor săi, iar hotărârile se adoptă cu votul majorității membrilor prezenți.",
+      "weight": 3
+    },
+    {
+      "text": "Motivările scrise ale voturilor negative se publică împreună cu hotărârea, astfel încât publicul află argumentele critice, iar consilierii de conturi își pot face cunoscute opiniile în baza legii.",
+      "article": "Art. I (art. 59 alin. (3))",
+      "quote": "Motivarea scrisă a votului negativ, prevăzută la art. 50 alin. (1) lit. c), se publică în condițiile alin. (2), împreună cu hotărârea la care se referă",
+      "weight": 2
+    },
+    {
+      "text": "Toți membrii Plenului primesc acces direct la toate motivările voturilor negative, inclusiv la cele nepublicate, eliminând dependența de aprobările structurilor administrative ale instituției.",
+      "article": "Art. I (art. 59 alin. (4))",
+      "quote": "Membrii Plenului Curții de Conturi au acces direct la toate motivările prevăzute la alin. (3), inclusiv la cele nepublicate.",
+      "weight": 2
+    },
+    {
+      "text": "Curtea de Conturi are un termen clar de 30 de zile să își actualizeze regulamentele interne, pentru ca noile reguli de transparență să devină aplicabile rapid.",
+      "article": "Art. II",
+      "quote": "În termen de 30 de zile de la data intrării în vigoare a prezentei legi, Plenul Curții de Conturi pune de acord regulamentele interne cu prevederile acesteia.",
+      "weight": 1
+    }
+  ],
+  "bad": [
+    {
+      "text": "Cetățenii pot rămâne fără argumentele împotriva unor hotărâri importante despre banii publici: consilierul care votează împotrivă poate bloca publicarea motivării printr-o simplă cerere, fără să o justifice.",
+      "article": "Art. I (art. 59 alin. (3))",
+      "quote": "cu excepția cazului în care autorul a solicitat nepublicarea odată cu depunerea motivării.",
+      "weight": 2
+    },
+    {
+      "text": "Termenul de 5 zile lucrătoare riscă să fie ignorat fără urmări: legea nu prevede nicio consecință pentru întârzieri ori nepublicare și nu obligă Curtea să anunțe public când o hotărâre sau o motivare a fost reținută.",
+      "article": "Art. I (art. 59 alin. (2) și (3))",
+      "quote": "în termen de cel mult 5 zile lucrătoare de la data adoptării, cu excepția informațiilor clasificate sau exceptate, potrivit legii, de la accesul liber al cetățenilor.",
+      "weight": 2
+    },
+    {
+      "text": "Publicarea motivării „împreună cu hotărârea” poate crea blocaje sau întârzieri, deoarece textul nu fixează un termen de depunere a motivării și nu spune cum se publică aceasta dacă ajunge după cele 5 zile lucrătoare.",
+      "article": "Art. I (art. 59 alin. (3))",
+      "quote": "se publică în condițiile alin. (2), împreună cu hotărârea la care se referă, cu excepția cazului în care autorul a solicitat nepublicarea",
+      "weight": 1
+    },
+    {
+      "text": "Textul nu spune clar dacă motivarea se publică cu numele autorului sau anonimizat și nu corelează expres această publicare cu obligația de păstrare a secretului votului, lăsând interpretarea la regulamentul intern.",
+      "article": "Art. I (art. 59 alin. (3))",
+      "quote": "Motivarea scrisă a votului negativ, prevăzută la art. 50 alin. (1) lit. c), se publică în condițiile alin. (2), împreună cu hotărârea la care se referă",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Limitarea nepublicării motivărilor doar la excepțiile legale, stabilirea unui termen de depunere și a obligației de a semnala public părțile omise ori reținute ar elimina principalele lacune.",
+    "removes": [
+      0,
+      1,
+      2
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 1.2
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}

@@ -15,28 +15,43 @@
     "inForce": "2026-12-15",
     "portalId": 317238
   },
-  "updatedAt": "2026-12-16T08:49:40.644Z",
+  "updatedAt": "2026-12-29T07:38:20.003Z",
   "coverage": {
     "method": "whole-text-v1",
     "form": "ordonanta",
     "billChars": 23444,
     "ordinanceChars": 0,
-    "memoChars": 0,
-    "memoSupplied": 0,
+    "memoChars": 23452,
+    "memoSupplied": 23452,
     "marker": "SF-CC8816AD"
   },
+  "promptVersion": "634ff22e",
   "baseline": {
     "method": "baseline-v2",
+    "file": "data/baseline/oug-53-2026.json",
     "form": "ordonanta",
-    "included": false,
-    "reason": "legislatie.just.ro nu a răspuns: HTTP 502 pentru https://legislatie.just.ro/Public/DetaliiDocument/149085 (titlu: „502 Bad Gateway”, 166 caractere, început: „502 Bad Gateway 502 Bad Gateway nginx/1.24.0 (Ubuntu)”)"
+    "textHash": "cc8816add5cdc896",
+    "fetchedAt": "2026-12-23T18:59:21.388Z",
+    "acts": 3,
+    "actsFound": 3,
+    "actsRepealed": 0,
+    "articlesFound": 10,
+    "articlesShown": 10,
+    "before": "2026-12-15",
+    "articlesChanged": 0,
+    "articleCap": 8000,
+    "articlesCut": 0,
+    "chars": 23118,
+    "truncated": false,
+    "included": true,
+    "key": "6960717ea7cd8be2"
   },
   "consensus": {
-    "riskScore": 5,
+    "riskScore": 4.7,
     "riskLevel": "yellow",
-    "plainTitle": "Statul garantează avansurile asociațiilor de irigații și deschide finanțarea ajutoarelor pentru fermieri, cu bani din fondul funciar",
-    "summaryTlDr": "O ordonanță în mare parte utilă și tehnică, care deblochează bani pentru fermieri. Are însă o capcană: șeful unei asociații de irigații fără scop patrimonial răspunde cu averea personală, prin aval pe biletul la ordin, pentru tot avansul, iar recuperarea se face de ANAF, cu dobânzi și penalități fiscale.",
-    "citizenOneLiner": "Permite finanțarea ajutoarelor pentru accesul fermierilor la credit din Fondul de creditare și garantare și garantează 100% avansurile AFIR ale asociațiilor de îmbunătățiri funciare.",
+    "plainTitle": "Garanții de stat pentru avansul organizațiilor de irigații și bani pentru ajutoare agricole",
+    "summaryTlDr": "Conducătorii organizațiilor de irigații trebuie să avalizeze un bilet la ordin cât tot avansul garantat, deci riscă să răspundă cu averea proprie dacă avansul nu e justificat sau restituit. Instrumentul e util și deblochează investiții, dar fermierii nu primesc bani direct din ordonanță, iar mutarea sumelor din fondul funciar nu are plafon.",
+    "citizenOneLiner": "Garantează integral avansul organizațiilor de irigații, cu avalul șefilor lor, și permite mutarea banilor din fondul funciar către garanții și ajutoare agricole.",
     "unrelated": {
       "flaggedBy": [],
       "answered": [
@@ -44,12 +59,12 @@
         "claude",
         "codex"
       ],
-      "mainSubject": "Accesul la finanțare al fermierilor și al beneficiarilor de proiecte agricole (garanții, ajutoare de stat, alimentarea fondului de garantare)",
+      "mainSubject": "Accesul la finanțare în agricultură: garanții, scheme de ajutor și sursele lor de bani",
       "items": [],
       "mentions": []
     },
-    "initiatorClaim": "Guvernul spune că fermierii sunt sufocați de prețul motorinei și al îngrășămintelor, de secetă și de credite scumpe, iar asociațiile de îmbunătățiri funciare nu pot încasa avansul AFIR fără scrisoare de garanție. Măsurile trebuie luate acum, înainte de campania de primăvară 2027 și de expirarea Cadrului temporar UE la 30 iunie 2027.",
-    "realityCheck": "Ordonanța creează un instrument real: fondurile de garantare emit pentru AFIR scrisori de garanție de 100% din avans, cu o expunere de până la 5 ori capitalul alocat, riscul rămânând la MADR, deci la stat. Pentru asta, organizațiile semnează un acord de garantare și un bilet la ordin, ambele titluri executorii. Biletul la ordin e avalizat de reprezentantul legal, care devine astfel garant cu banii proprii, iar biletul e executat de ANAF ca o datorie fiscală, cu accesorii. În paralel, Legea 218/2005 permite acum finanțarea schemelor de ajutor de stat și de minimis pentru fermieri, administrate de FGCR. Banii pot veni din Fondul de ameliorare a fondului funciar, fără niciun plafon în lege. Nivelul comisionului, procedura schemelor și normele de recuperare sunt lăsate integral la ordinul ministrului.",
+    "initiatorClaim": "Guvernul spune că vrea să deblocheze avansurile pentru proiectele de energie regenerabilă ale organizațiilor de îmbunătățiri funciare și să creeze temeiul legal pentru ajutoare acordate fermierilor loviți de scumpirea motorinei și a îngrășămintelor, înainte de 30 iunie 2027.",
+    "realityCheck": "Organizațiile de irigații pot obține scrisori de garanție pentru 100% din avans, dar plătesc comision anual, iar reprezentantul legal avalizează datoria, pe care ANAF o poate executa silit cu dobânzi și penalități. Pentru fermieri, ordonanța nu acordă nicio subvenție la dobândă: sprijinul depinde de scheme și proceduri aprobate ulterior. Finanțarea schemelor de ajutor din aceste sume era deja permisă de art. 12 din Legea nr. 218/2005; noi sunt mai ales delegarea administrării către Fondul de Garantare a Creditului Rural, regulile de recuperare și alimentarea din fondul funciar.",
     "affectedGroups": [
       "Agricultură & Mediu",
       "IMM & Antreprenori",
@@ -57,135 +72,178 @@
       "Justiție & Drepturi Civile"
     ],
     "senatForm": {
-      "articleRef": "Art. I pct. 14 (art. 11^1 alin. 3-6 OUG 43/2013)",
-      "proposalContent": "Alin. (3) se modifică: «Organizațiile și federațiile emit în favoarea fondurilor de garantare un bilet la ordin de valoare egală cu valoarea scrisorii de garanție, semnat de reprezentantul legal în numele persoanei juridice, fără aval personal.» Alin. (6) se modifică: «Sumele recuperate reîntregesc Fondul de creditare și garantare a creditelor.»",
-      "argumentation": "Avalul cerut reprezentantului legal îl face răspunzător cu averea personală pentru 100% din avans, deși organizațiile sunt de utilitate publică, fără scop patrimonial, conduse adesea de fermieri voluntari. Alin. (6) contrazice alin. (1): banii recuperați nu se întorc în fond, ci la buget, erodând plafonul de garantare.",
-      "otherComments": "Propun plafonarea în lege a sumelor transferate din Fondul de ameliorare a fondului funciar (Legea 186/2017) și a comisionului de garantare (art. 4 alin. 2), azi lăsate integral la ordinul ministrului, plus publicarea anuală a sumelor transferate și a garanțiilor executate."
+      "articleRef": "Art. I pct. 14 - art. 11^1 alin. (3) și (6)",
+      "proposalContent": "(3) Organizațiile și federațiile emit în favoarea fondurilor de garantare un bilet la ordin egal cu valoarea scrisorii de garanție, care este titlu executoriu. Reprezentantul legal nu răspunde cu bunurile proprii, cu excepția fraudei. (6) Sumele încasate potrivit alin. (4) și (5) reîntregesc fondul prevăzut la art. 3 alin. (2).",
+      "argumentation": "Avalul cerut reprezentantului legal îl expune la plata din averea proprie a unei datorii a organizației, chiar fără vină. Organizațiile sunt de utilitate publică, fără scop patrimonial. Alin. (6) contrazice alin. (1): banii recuperați prin ANAF merg la buget, nu în fondul din care s-a plătit garanția.",
+      "otherComments": "La art. III propun un plafon anual pentru sumele mutate din Fondul de ameliorare a fondului funciar și un raport public anual. La art. I pct. 9 propun un nivel maxim al comisionului de garantare. Este utilă și clarificarea relației dintre garanția de 100% și limita de 80% din art. 4 al OUG nr. 43/2013."
     }
   },
   "council": {
     "agy": {
       "model": "agy",
       "modelId": "gemini-4-neon-high",
-      "durationMs": 92646,
+      "durationMs": 108663,
       "sourceEndMarker": "SF-CC8816AD",
-      "riskScore": 6,
+      "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Garanții de stat pentru energia verde în agricultură, cu aval personal și transferuri fără plafon din fondul funciar",
-      "ceFace": "Obligă șefii organizațiilor de îmbunătățiri funciare să garanteze personal avansurile AFIR, finanțează ajutoare agricole și mută fără plafon bani din fondul funciar.",
-      "unrelatedChanges": {
-        "mainSubject": "Facilitarea finanțării în agricultură prin garanții de stat pentru avansuri AFIR și scheme de ajutor de stat",
-        "items": []
-      },
-      "verdictShort": "Deși deblochează garanții utile pentru proiectele agricole de energie verde și finanțarea fermierilor, ordonanța introduce o capcană gravă pentru reprezentanții legali ai asociațiilor de îmbunătățiri funciare, pe care îi obligă să garanteze cu averea personală, și lasă Guvernului mână liberă să transfere fără plafon bani din Fondul de ameliorare a fondului funciar.",
-      "initiatorClaim": "Guvernul invocă scumpirea motorinei și îngrășămintelor pe fondul crizei din Orientul Mijlociu, îndatorarea ridicată a agriculturii și expirarea Cadrului temporar UE la 30 iunie 2027, susținând că ordonanța deblochează urgent avansurile AFIR și creditele pentru campania agricolă din primăvara 2027 fără costuri suplimentare la buget.",
-      "realityCheck": "În practică, ordonanța obligă reprezentanții legali ai organizațiilor de îmbunătățiri funciare (asociații non-profit de fermieri) să avalizeze personal un bilet la ordin de 100% din avans, executabil fiscal de ANAF, și creează două proceduri paralele și contradictorii de executare silită (una civilă și una fiscală). În plus, permite Ministerului Agriculturii să mute discreționar și fără limită bani dedicați refacerii terenurilor agricole către un fond din care se pot acoperi și costuri administrative ale FGCR sau majorări de capital ale Casei UNIREA S.A., toate fără notă de fundamentare publicată.",
+      "plainTitle": "Garanții și ajutoare în agricultură, cu riscuri pe averea liderilor și mutări de bani",
+      "verdictShort": "Ordonanța deblochează avansurile europene pentru panouri fotovoltaice la sistemele de irigații și pregătește ajutoare pentru fermieri, dar îi obligă pe președinții asociațiilor de îmbunătățiri funciare să garanteze cu propria avere 100% din avans și deschide o conductă fără plafon prin care ministerul poate goli Fondul de ameliorare a fondului funciar. În plus, introduce două proceduri contradictorii de executare silită și a fost adoptată fără avizul obligatoriu al Consiliului Economic și Social.",
+      "initiatorClaim": "Guvernul susține că ordonanța deblochează de urgență încasarea avansurilor din Fondul pentru modernizare pentru organizațiile de îmbunătățiri funciare și creează baza legală pentru finanțarea schemelor de sprijin ale fermierilor loviți de scumpirile din 2026, fără alocări suplimentare de la bugetul de stat.",
+      "realityCheck": "În practică, liderii organizațiilor de îmbunătățiri funciare (asociații non-profit de utilitate publică) sunt obligați să avalizeze personal bilete la ordin egale cu 100% din avans, expunându-și averea proprie executării silite prin ANAF dacă organizația nu justifică avansul la timp. Deși legea permitea deja din septembrie 2025 finanțarea schemelor de ajutor și majorarea capitalului Casa UNIREA S.A. și FGCR din Fondul prevăzut de Legea nr. 218/2005, ordonanța dă acum FGCR IFN - S.A. monopol legal de administrare cu putere de a emite titluri executorii și permite Ministerului Agriculturii să alimenteze permanent și fără plafon acest fond din banii strânși pentru ameliorarea solului. Totul se face cu „impact bugetar zero” declarat formal, deși statul preia integral riscul unor garanții cu expunere de până la 5 ori.",
+      "blindSpotsCaught": "În Nota de fundamentare, Guvernul evită avizul obligatoriu al Consiliului Economic și Social afirmând că ordonanța are «caracter tehnic și nu instituie măsuri noi», deși actul creează un instrument nou de garantare cu levier 5x, instituie regim de creanțe bugetare executate de ANAF și redirecționează fără plafon bani din Fondul de ameliorare a fondului funciar. În plus, Art. I pct. 9 introduce alin. (2) și (3) «după alineatul (1)» la art. 4 din OUG nr. 43/2013, deși vechiul art. 4 avea un singur text nenumerotat, iar Nota de fundamentare trimite eronat la Art. II în loc de Art. IV pentru termenul de 30 de zile al normelor metodologice.",
+      "constitutionalityNote": "Există două vulnerabilități serioase: (1) Art. 1 alin. (5) privind claritatea și previzibilitatea legii este afectat de art. 11^1 din OUG nr. 43/2013, care instituie concomitent două căi paralele de executare silită (civilă de către fond, respectiv fiscală prin ANAF) cu destinații opuse ale sumelor recuperate și o formulare defectuoasă («plătite efectiv de AFIR»); (2) Art. 1 alin. (5) raportat la art. 141 din Constituție poate fi încălcat prin neîndeplinirea obligației de a solicita avizul Consiliului Economic și Social (viciu de procedură sancționat constant de CCR pentru măsuri de politică economică și financiară). Pe art. 115 alin. (4), urgența are justificare factuală pentru deblocarea avansurilor și Cadrul temporar UE până la 30 iunie 2027, dar nu justifică caracterul permanent și nelimitat al transferului de fonduri funciare din Art. III.",
+      "euLawNote": "Se aplică normele UE privind ajutoarele de stat (art. 107-108 TFUE), Comunicarea Comisiei 2008/C 155/02 privind ajutoarele de stat sub formă de garanții și Cadrul temporar C/2026/2593 (prelungit prin Comunicarea C/2026/8655 până la 30 iunie 2027). Comunicarea 2008/C 155/02 cere în principiu ca o garanție fără element de ajutor să nu depășească 80% din obligație și să aibă o primă la prețul pieței; acordarea unor scrisori de garanție de 100% din avans cu comision stabilit prin ordin de ministru poate genera un ajutor de stat suplimentar ce trebuie evaluat și notificat dacă organizațiile desfășoară activități economice. De asemenea, schemele de ajutor de stat finanțate în baza Art. II necesită autorizare prealabilă de la Comisia Europeană înainte de aplicare.",
       "affectedGroups": [
         "Agricultură & Mediu",
         "IMM & Antreprenori",
         "Contabili & Fiscalitate"
       ],
       "keyFindings": [
-        "Reprezentanții legali ai organizațiilor și federațiilor de îmbunătățiri funciare (OUAI/FOUAI) — asociații de utilitate publică fără scop patrimonial — sunt obligați să avalizeze personal un bilet la ordin egal cu 100% din scrisoarea de garanție pentru avansul AFIR, răspunzând direct cu propria avere în fața executării silite a ANAF (Art. I pct. 14, art. 11^1 alin. 3-4).",
-        "Art. 11^1 suprapune două executări contradictorii pentru aceeași datorie și conține o eroare gravă de redactare: fondul de garantare execută civil acordul de garantare pentru a reîntregi fondul (alin. 1-2), în timp ce ANAF execută fiscal biletul la ordin «în limita sumei plătite efectiv de AFIR» — formulare care acoperă întregul avans inițial, nu doar suma rămasă nejustificată — cu accesorii fiscale vărsate la bugetul de stat (alin. 4-6).",
-        "Ministerul Agriculturii primește un cec în alb să transfere fără plafon, criterii sau termen sume din Fondul de ameliorare a fondului funciar (destinat refacerii terenurilor agricole degradate) în Fondul de creditare și garantare (Art. III), fond din care Art. II permite finanțarea atât a ajutoarelor agricole, cât și a «costurilor de implementare» neplafonate ale FGCR sau a majorării de capital a Casei UNIREA S.A.",
-        "Fondul de Garantare a Creditului Rural IFN - S.A. primește prin lege monopolul administrării schemelor de ajutor de stat și de minimis și puterea de a emite decizii cu valoare de titlu executoriu pentru creanțe bugetare, în timp ce condițiile schemelor și comisionul de garantare sunt lăsate integral la discreția unor ordine de ministru (Art. I pct. 9; Art. II pct. 2)."
+        "Răspundere personală cu propria avere pentru șefii asociațiilor de irigații (Art. I pct. 14 – art. 11^1 alin. (3)-(5) din OUG nr. 43/2013): reprezentanții legali ai organizațiilor și federațiilor de îmbunătățiri funciare (entități fără scop patrimonial) trebuie să avalizeze personal un bilet la ordin de 100% din avansul AFIR, care este transmis la ANAF pentru executare silită cu dobânzi și penalități fiscale.",
+        "Două proceduri contradictorii de executare silită și confuzie privind banii recuperați (Art. I pct. 14 – art. 11^1 alin. (1)-(6)): alin. (1)-(2) dispun executarea de către fondurile de garantare pe Codul de procedură civilă cu reîntregirea fondului de garantare, în timp ce alin. (3)-(6) trimit biletul la ordin la ANAF pe Codul de procedură fiscală cu virarea sumelor la bugetul de stat, limitând eronat suma la cea «plătită efectiv de AFIR» în loc de cea plătită către AFIR.",
+        "Redirecționarea permanentă și fără plafon a Fondului de ameliorare a fondului funciar (Art. III – art. IV alin. (2) din Legea nr. 186/2017): Ministerul Agriculturii poate transfera discreționar sume colectate din tarifele de scoatere din circuitul agricol în Fondul din Legea nr. 218/2005, de unde banii pot ajunge nu doar la fermieri, ci și la majorarea capitalului social al Casa UNIREA S.A. ori al FGCR și la costuri de implementare, fără nicio estimare financiară.",
+        "Monopol legal și putere de titlu executoriu pentru FGCR IFN - S.A. (Art. II pct. 2 – art. 12 alin. (3)-(4) din Legea nr. 218/2005): schemele de ajutor de stat și de minimis pentru accesul la finanțare se aprobă prin simplu ordin de ministru, administrarea lor revine exclusiv FGCR, iar deciziile acestuia de recuperare a ajutoarelor devin titluri executorii puse în aplicare de ANAF cu dobânzi calculate retroactiv de la data plății.",
+        "Asumarea integrală a riscului pe un levier de 5 ori fără evaluare de impact (Art. I pct. 5 și 8 – art. 3 alin. (2^2) și art. 3^1): scrisorile de garanție de 100% din avans se acordă cu o expunere de până la 5 ori față de sumele disponibile, riscul fiind preluat integral de Ministerul Agriculturii, fără a prezenta în Nota de fundamentare plafoanele sau sumele reale puse în joc."
       ],
-      "blindSpotsCaught": "Art. I pct. 14 (art. 11^1 alin. 4) prevede că ANAF execută biletul la ordin «în limita sumei plătite efectiv de AFIR» în loc de suma executată efectiv de fondul de garantare către AFIR — o eroare de două cuvinte care poate expune debitorul și avalistul la executarea întregului avans chiar dacă o parte a fost justificată. În paralel, Art. I pct. 8 (art. 3^1) permite o expunere de până la 5 ori plafonul constituit pe riscul integral al MADR, fără evaluare de impact bugetar și fără nota de fundamentare publicată.",
-      "constitutionalityNote": "Textul vulnerabilizează claritatea și previzibilitatea legii (art. 1 alin. 5 din Constituție) prin dubla cale de executare civilă/fiscală din art. 11^1, formularea defectuoasă privind suma executabilă și absența oricăror criterii sau plafoane pentru transferurile din Fondul de ameliorare (Art. III) ori pentru costurile de implementare (Art. II). Impunerea prin lege a avalului personal pentru liderii unor asociații non-profit de utilitate publică ridică probleme de proporționalitate și afectare a proprietății private (art. 44 și art. 53). Deși urgența (art. 115 alin. 4) este plauzibilă pentru încadrarea în Cadrul temporar UE și campania din 2027, modificările permanente asupra fondului funciar și a Legii 218/2005 depășesc caracterul temporar al crizei; ordonanța nu are efect retroactiv (art. 15 alin. 2).",
-      "euLawNote": "Schemele de ajutor de stat prevăzute la Art. II (inclusiv cele sub Cadrul temporar C/2026/2.593 prelungit prin C/2026/8.655) nu se pot aplica fără notificare și autorizare de la Comisia Europeană (art. 107-108 TFUE). Scrisorile de garanție de 100% cu expunere 5x și comision fixat administrativ trebuie să respecte Comunicarea Comisiei privind garanțiile pentru a nu genera ajutor de stat ilegal, iar majorarea capitalului Casei UNIREA S.A. și FGCR impune respectarea testului investitorului privat. Delegarea exclusivă prin lege către FGCR IFN - S.A. trebuie justificată față de regulile UE privind concurența și achizițiile publice. Directivele (UE) 2018/958 (profesii reglementate) și 2015/1535 (TRIS) nu sunt incidente.",
       "senatForm": {
         "articleRef": "Art. I pct. 14 (art. 11^1) și Art. III",
-        "proposalContent": "La art. 11^1 alin. (3), eliminați avalul personal al reprezentantului legal. La alin. (4), înlocuiți «plătite efectiv de AFIR» cu «plătite efectiv către AFIR» și stabiliți o unică executare cu reîntregirea fondului. La Art. III, fixați un plafon anual și aprobare prin HG pentru sumele transferate din Fondul de ameliorare.",
-        "argumentation": "OUAI-urile sunt asociații non-profit; avalul personal expune reprezentantul legal la executare ANAF cu propria avere și blochează accesul la garanții. Art. 11^1 suprapune executarea civilă cu cea fiscală și indică greșit întregul avans plătit de AFIR. Art. III lasă fără limită transferul banilor dedicați ameliorării solului.",
-        "otherComments": "Solicitați MADR publicarea Notei de fundamentare și a situației financiare a Fondului de ameliorare, stabiliți în lege un plafon pentru «costurile de implementare» ale FGCR (Art. II) și clarificați compatibilitatea cu regulile UE privind ajutorul de stat a garanțiilor cu expunere 5x și a majorării capitalului Casei UNIREA S.A."
+        "proposalContent": "La art. 11^1 din OUG 43/2013, eliminați avalul personal al reprezentantului legal (alin. 3), unificați executarea silită într-o singură procedură și corectați «plătite efectiv de AFIR» în «plătite efectiv către AFIR», cu reîntregirea fondului. La Art. III, introduceți un plafon anual și destinația exclusivă pentru schemele fermierilor.",
+        "argumentation": "Avalul obligă liderii asociațiilor non-profit să riște averea proprie pentru 100% din avans. Art. 11^1 creează două executări contradictorii (civilă spre fond și ANAF spre buget), încălcând art. 1 alin. (5) din Constituție. Art. III permite transferul fără plafon al banilor funciari inclusiv spre majorări de capital ale unor companii de stat.",
+        "otherComments": "La aprobarea OUG 53/2026, Parlamentul trebuie să solicite avizul Consiliului Economic și Social, omis nejustificat de Guvern, să elimine monopolul legal al FGCR IFN - S.A. de la Art. II (art. 12 alin. 3 din Legea 218/2005) și să verifice compatibilitatea garanției de 100% cu Comunicarea Comisiei 2008/C 155/02 privind ajutoarele de stat."
+      },
+      "ceFace": "Garantează avansurile AFIR pentru irigații, dar cere liderilor asociațiilor aval pe averea proprie, dă FGCR monopol pe ajutoarele agricole și lasă MADR să mute nelimitat bani funciari.",
+      "unrelatedChanges": {
+        "mainSubject": "Facilitarea accesului la finanțare în agricultură și garantarea avansurilor din Fondul pentru modernizare",
+        "items": []
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "claude": {
       "model": "claude",
-      "durationMs": 62150,
+      "modelId": "claude-opus-5-6",
+      "durationMs": 39113,
       "sourceEndMarker": "SF-CC8816AD",
       "riskScore": 4,
       "riskLevel": "yellow",
-      "plainTitle": "Statul garantează avansurile asociațiilor de irigații și deschide finanțarea ajutoarelor pentru fermieri, cu bani din fondul funciar",
-      "ceFace": "Permite finanțarea ajutoarelor pentru accesul fermierilor la credit din Fondul de creditare și garantare și garantează 100% avansurile AFIR ale asociațiilor de îmbunătățiri funciare.",
-      "unrelatedChanges": {
-        "mainSubject": "Accesul la finanțare al fermierilor și al beneficiarilor de proiecte agricole (garanții, ajutoare de stat, alimentarea fondului de garantare)",
-        "items": []
-      },
-      "verdictShort": "O ordonanță în mare parte utilă și tehnică, care deblochează bani pentru fermieri. Are însă o capcană: șeful unei asociații de irigații fără scop patrimonial răspunde cu averea personală, prin aval pe biletul la ordin, pentru tot avansul, iar recuperarea se face de ANAF, cu dobânzi și penalități fiscale.",
-      "initiatorClaim": "Guvernul spune că fermierii sunt sufocați de prețul motorinei și al îngrășămintelor, de secetă și de credite scumpe, iar asociațiile de îmbunătățiri funciare nu pot încasa avansul AFIR fără scrisoare de garanție. Măsurile trebuie luate acum, înainte de campania de primăvară 2027 și de expirarea Cadrului temporar UE la 30 iunie 2027.",
-      "realityCheck": "Ordonanța creează un instrument real: fondurile de garantare emit pentru AFIR scrisori de garanție de 100% din avans, cu o expunere de până la 5 ori capitalul alocat, riscul rămânând la MADR, deci la stat. Pentru asta, organizațiile semnează un acord de garantare și un bilet la ordin, ambele titluri executorii. Biletul la ordin e avalizat de reprezentantul legal, care devine astfel garant cu banii proprii, iar biletul e executat de ANAF ca o datorie fiscală, cu accesorii. În paralel, Legea 218/2005 permite acum finanțarea schemelor de ajutor de stat și de minimis pentru fermieri, administrate de FGCR. Banii pot veni din Fondul de ameliorare a fondului funciar, fără niciun plafon în lege. Nivelul comisionului, procedura schemelor și normele de recuperare sunt lăsate integral la ordinul ministrului.",
+      "plainTitle": "Garanții de stat pentru avansul organizațiilor de irigații și bani pentru ajutoare agricole",
+      "verdictShort": "Conducătorii organizațiilor de irigații trebuie să avalizeze un bilet la ordin cât tot avansul garantat, deci riscă să răspundă cu averea proprie dacă avansul nu e justificat sau restituit. Instrumentul e util și deblochează investiții, dar fermierii nu primesc bani direct din ordonanță, iar mutarea sumelor din fondul funciar nu are plafon.",
+      "initiatorClaim": "Guvernul spune că vrea să deblocheze avansurile pentru proiectele de energie regenerabilă ale organizațiilor de îmbunătățiri funciare și să creeze temeiul legal pentru ajutoare acordate fermierilor loviți de scumpirea motorinei și a îngrășămintelor, înainte de 30 iunie 2027.",
+      "realityCheck": "Organizațiile de irigații obțin scrisori de garanție pentru 100% din avans, dar plătesc comision anual, iar reprezentantul legal avalizează datoria, pe care ANAF o poate executa silit cu dobânzi și penalități. Pentru fermieri, ordonanța nu acordă nicio subvenție la dobândă: sprijinul depinde de scheme și proceduri aprobate ulterior. Finanțarea schemelor de ajutor din aceste sume era deja permisă de art. 12 din Legea nr. 218/2005; noi sunt mai ales delegarea administrării către Fondul de Garantare a Creditului Rural, regulile de recuperare și alimentarea din fondul funciar.",
+      "blindSpotsCaught": "Art. 11^1 trimite banii recuperați în două direcții: potrivit alin. (1), sumele recuperate de fondurile de garantare reîntregesc sursa plății, dar potrivit alin. (6), cele încasate de ANAF merg la bugetul de stat, deci fondul garanțiilor poate rămâne neacoperit. În plus, scrisorile acoperă 100% din avans, în timp ce art. 4 din OUG nr. 43/2013 păstrează regula de maximum 80% pentru garanțiile acordate conform art. 3, fără o derogare expresă care să lămurească relația dintre ele.",
+      "constitutionalityNote": "Urgența (art. 115 alin. (4)) are un argument solid în termenul de 30 iunie 2027, dar e mai slabă la avansuri: nota de fundamentare arată că cererile sunt încă în evaluare. Vulnerabilă este și lipsa consultării Consiliului Economic și Social (art. 141): nota susține că actul „nu instituie măsuri noi”, deși ordonanța creează un instrument de garantare și o nouă sursă de finanțare. Destinația contradictorie a sumelor recuperate și întinderea neclară a avalului ridică probleme de claritate (art. 1 alin. (5)). Nu se observă o aplicare retroactivă expresă.",
+      "euLawNote": "Se aplică regulile privind ajutorul de stat (art. 107-108 TFUE). Schemele care trebuie notificate nu pot fi puse în aplicare înainte de autorizarea Comisiei Europene, iar ajutoarele bazate pe Cadrul temporar C/2026/2593 trebuie acordate până la 30 iunie 2027. Ajutoarele de minimis urmează regulile și plafoanele proprii. Și scrisorile de garanție trebuie să respecte regulile privind ajutorul de stat, inclusiv prin nivelul comisionului.",
       "affectedGroups": [
         "Agricultură & Mediu",
-        "IMM & Antreprenori",
-        "Justiție & Drepturi Civile",
-        "Contabili & Fiscalitate"
+        "IMM & Antreprenori"
       ],
       "keyFindings": [
-        "Art. I pct. 14 (art. 11^1 alin. 3-5 din OUG 43/2013): organizațiile de îmbunătățiri funciare emit un bilet la ordin egal cu 100% din avans, avalizat de reprezentantul legal. Prin aval, președintele asociației, adesea un fermier, răspunde personal. Dacă avansul nu e justificat și restituit, ANAF execută silit biletul potrivit Codului de procedură fiscală și adaugă dobânzi și penalități de întârziere.",
-        "Art. II (art. 12 alin. 1 lit. c și alin. 3-5 din Legea 218/2005): fermierii pot primi ajutoare de stat și de minimis pentru acces la finanțare, inclusiv în baza cadrelor temporare UE. Ajutorul primit necuvenit devine creanță bugetară, recuperată cu dobândă de la data plății, prin decizie a FGCR IFN S.A. (titlu executoriu), contestabilă în contencios administrativ.",
-        "Art. III (art. IV alin. 2 din Legea 186/2017): MADR poate muta bani din Fondul de ameliorare a fondului funciar (taxele pentru scoaterea terenurilor din circuitul agricol) în Fondul de creditare și garantare, fără sumă maximă, fără termen și fără obligație de raportare.",
-        "Art. I pct. 4 și 8 (art. 3 alin. 1^1 și art. 3^1): scrisorile de garanție acoperă 100% din avans, cu o expunere de până la 5 ori plafonul constituit. Riscul de executare e preluat de MADR (art. 3 alin. 2^2), deci e o datorie contingentă a statului, nebugetată explicit.",
-        "Art. I pct. 9 (art. 4 alin. 2-3): comisionul de garantare e stabilit anual prin ordin de ministru, fără plafon în lege. Formularea e contradictorie: comisionul «se datorează pentru întreaga perioadă», dar se facturează anual, «proporțional cu numărul de luni».",
-        "Art. I pct. 14: art. 11^1 alin. (1) spune că sumele recuperate «reîntregesc sursa din care s-a efectuat plata», iar alin. (6) spune că sumele încasate de ANAF sunt «venituri ale bugetului de stat». Cele două alineate se contrazic."
+        "Reprezentanții legali ai organizațiilor și federațiilor de irigații avalizează un bilet la ordin egal cu valoarea scrisorii de garanție (art. I pct. 14, art. 11^1 alin. (3)). Textul nu limitează răspunderea la fraudă sau culpă, așa că pot ajunge să plătească din averea proprie o datorie a organizației.",
+        "Fermierii și firmele agricole care au primit ajutor necuvenit îl restituie cu dobândă calculată de la data plății. Decizia administratorului schemei este direct titlu executoriu, iar ANAF execută silit; decizia poate fi contestată în contencios administrativ (art. II pct. 2, art. 12 alin. (4)).",
+        "Organizațiile de irigații plătesc un comision de garantare calculat la valoarea scrisorii, pe toată perioada de valabilitate. Nivelul se stabilește anual prin ordin de ministru, fără plafon în ordonanță, dar rămâne neschimbat pentru scrisorile deja acordate (art. I pct. 9).",
+        "Ministerul Agriculturii poate muta bani din Fondul de ameliorare a fondului funciar, alimentat din tarifele pentru scoaterea terenurilor din circuitul agricol, în Fondul de creditare și garantare a creditelor. Nu există plafon, criterii sau obligație de raportare (art. III).",
+        "Administrarea schemelor de ajutor este delegată direct prin lege Fondului de Garantare a Creditului Rural IFN - S.A., fără selecție. Aceeași societate poate primi și majorare de capital din aceleași sume, posibilitate care exista și înainte (art. II)."
       ],
-      "blindSpotsCaught": "Pentru aceeași creanță există trei titluri executorii și două căi de executare paralele: acordul de garantare, executat de fondurile de garantare după Codul de procedură civilă, și biletul la ordin, executat de ANAF după Codul de procedură fiscală, la care se adaugă insolvența. Textul nu spune care cale are prioritate și nu interzice cumulul. Singura limită este «în limita sumei plătite efectiv de AFIR». Dacă ANAF varsă banii la bugetul de stat, Fondul de creditare se reîntregește tot din resurse publice (art. 10), deci plafonul se erodează. O entitate de drept privat (FGCR IFN S.A.) primește puterea de a emite decizii-titlu executoriu asupra fermierilor. Acest lucru e permis de art. 25 din OUG 77/2014, dar delegarea se face direct, nu prin selecție.",
-      "constitutionalityNote": "Urgența (art. 115 alin. 4) e motivată plauzibil și concret: termenul de 30 iunie 2027 al Cadrului temporar, campania de primăvară și blocarea avansurilor. Ordonanța nu afectează drepturi fundamentale în sensul art. 115 alin. (6). Nu se constată retroactivitate (art. 15 alin. 2): garanțiile, comisioanele și recuperările privesc scrisori și ajutoare acordate după 15 decembrie 2026. Probleme de claritate și previzibilitate (art. 1 alin. 5): contradicția dintre art. 11^1 alin. (1) și (6), formularea ambiguă a comisionului, lipsa oricărui plafon la transferul din Fondul de ameliorare a fondului funciar și delegarea către ordin de ministru a unor elemente esențiale (nivelul comisionului, procedura schemelor). Calificarea ca titlu executoriu fiscal a unui bilet la ordin avalizat de o persoană fizică, executat de ANAF cu accesorii fiscale, transformă o răspundere cambială civilă într-o creanță fiscală. Aceasta e discutabilă din perspectiva art. 44 și art. 21 și ar trebui clarificată la aprobare.",
-      "euLawNote": "Directiva (UE) 2018/958 nu se aplică, pentru că ordonanța nu reglementează profesii. Directiva (UE) 2015/1535 (TRIS) nu se aplică, pentru că nu există reglementări tehnice sau servicii ale societății informaționale. Relevante sunt regulile UE privind ajutorul de stat: schemele finanțate potrivit art. 12 alin. (1) lit. c) din Legea 218/2005 trebuie notificate sau exceptate (ABER/de minimis agricol) și înregistrate. Garanțiile 100% pentru organizațiile de îmbunătățiri funciare, cu comision stabilit administrativ, pot conține un element de ajutor dacă prețul e sub nivelul pieței. Încadrarea lor nu e precizată în text. Recuperarea ajutorului necuvenit cu dobândă de la data plății e conformă OUG 77/2014 și practicii UE. Pe concurență: delegarea directă a administrării schemelor către FGCR IFN S.A. exclude celelalte fonduri de garantare, fără justificare în text.",
       "senatForm": {
-        "articleRef": "Art. I pct. 14 (art. 11^1 alin. 3-6 OUG 43/2013)",
-        "proposalContent": "Alin. (3) se modifică: «Organizațiile și federațiile emit în favoarea fondurilor de garantare un bilet la ordin de valoare egală cu valoarea scrisorii de garanție, semnat de reprezentantul legal în numele persoanei juridice, fără aval personal.» Alin. (6) se modifică: «Sumele recuperate reîntregesc Fondul de creditare și garantare a creditelor.»",
-        "argumentation": "Avalul cerut reprezentantului legal îl face răspunzător cu averea personală pentru 100% din avans, deși organizațiile sunt de utilitate publică, fără scop patrimonial, conduse adesea de fermieri voluntari. Alin. (6) contrazice alin. (1): banii recuperați nu se întorc în fond, ci la buget, erodând plafonul de garantare.",
-        "otherComments": "Propun plafonarea în lege a sumelor transferate din Fondul de ameliorare a fondului funciar (Legea 186/2017) și a comisionului de garantare (art. 4 alin. 2), azi lăsate integral la ordinul ministrului, plus publicarea anuală a sumelor transferate și a garanțiilor executate."
+        "articleRef": "Art. I pct. 14 - art. 11^1 alin. (3) și (6)",
+        "proposalContent": "(3) Organizațiile și federațiile emit în favoarea fondurilor de garantare un bilet la ordin egal cu valoarea scrisorii de garanție, care este titlu executoriu. Reprezentantul legal nu răspunde cu bunurile proprii, cu excepția fraudei. (6) Sumele încasate potrivit alin. (4) și (5) reîntregesc fondul prevăzut la art. 3 alin. (2).",
+        "argumentation": "Avalul cerut reprezentantului legal îl expune la plata din averea proprie a unei datorii a organizației, chiar fără vină. Organizațiile sunt de utilitate publică, fără scop patrimonial. Alin. (6) contrazice alin. (1): banii recuperați prin ANAF merg la buget, nu în fondul din care s-a plătit garanția.",
+        "otherComments": "La art. III propun un plafon anual pentru sumele mutate din Fondul de ameliorare a fondului funciar și un raport public anual. La art. I pct. 9 propun un nivel maxim al comisionului de garantare. Este utilă și clarificarea relației dintre garanția de 100% și limita de 80% din art. 4 al OUG nr. 43/2013."
+      },
+      "ceFace": "Garantează integral avansul organizațiilor de irigații, cu avalul șefilor lor, și permite mutarea banilor din fondul funciar către garanții și ajutoare agricole.",
+      "unrelatedChanges": {
+        "mainSubject": "Accesul la finanțare în agricultură: garanții, scheme de ajutor și sursele lor de bani",
+        "items": []
       },
       "reachedEnd": true,
       "status": "ok"
     },
     "codex": {
       "model": "codex",
-      "durationMs": 81927,
+      "modelId": "gpt-6.1-sol",
+      "durationMs": 94330,
       "sourceEndMarker": "SF-CC8816AD",
       "riskScore": 5,
       "riskLevel": "yellow",
-      "plainTitle": "Garanții pentru agricultură, cu răspundere personală și bani publici expuși",
-      "ceFace": "La noile garanții AFIR, reprezentanții organizațiilor de îmbunătățiri funciare garantează personal avansul; ordonanța extinde și finanțarea ajutoarelor agricole.",
-      "unrelatedChanges": {
-        "mainSubject": "Accesul la finanțare și garantarea investițiilor din agricultură",
-        "items": []
-      },
-      "verdictShort": "Reprezentanții legali ai organizațiilor și federațiilor care folosesc noul mecanism își expun bunurile personale prin avalizarea obligatorie a biletului la ordin. Sprijinul pentru investiții este util, dar răspunderea personală și regulile neclare de recuperare justifică un risc mediu.",
-      "initiatorClaim": "Guvernul invocă scumpirea motorinei și îngrășămintelor, îndatorarea fermierilor și blocarea avansurilor pentru proiecte de energie regenerabilă. Susține că noile instrumente susțin campania agricolă din 2027 și folosesc disponibilități existente, fără alocări bugetare suplimentare.",
-      "realityCheck": "Organizațiile și federațiile beneficiare datorează comisioane, iar reprezentanții lor legali avalizează obligatoriu un bilet la ordin egal cu scrisoarea de garanție, asumând răspundere personală dacă obligația garantată nu este achitată. Ordonanța permite garantarea integrală a avansului, finanțarea schemelor agricole și transferuri din fondul pentru ameliorarea terenurilor, dar nu stabilește o subvenție de dobândă acordată automat fiecărui fermier. Recuperarea combină procedura civilă cu executarea fiscală și conține o trimitere ambiguă la suma plătită de AFIR, ceea ce slăbește previzibilitatea pentru debitori.",
+      "plainTitle": "Avansuri garantate pentru agricultură, cu răspundere personală pentru reprezentanți",
+      "verdictShort": "Reprezentanții legali ai organizațiilor care folosesc noua garanție își angajează patrimoniul personal prin avalul obligatoriu, iar organizațiile plătesc comisioane și riscă executarea pentru avansurile nejustificate și nerestituite. Instrumentul facilitează investițiile, însă recuperarea datoriilor și redirecționarea fondurilor publice necesită reguli mai clare.",
+      "initiatorClaim": "Guvernul invocă blocarea avansurilor pentru investiții în energie regenerabilă și dificultățile fermierilor de a finanța campania agricolă din 2027. Susține că măsurile folosesc resurse existente, fără alocări bugetare suplimentare, și permit utilizarea cadrului european temporar de sprijin.",
+      "realityCheck": "Organizațiile și federațiile eligibile obțin acces la garantarea integrală a avansului AFIR, asumând comisioane, titluri executorii și avalul personal al reprezentantului legal; acestea sunt obligații aferente accesării instrumentului, nu confiscări sau datorii impuse automat tuturor organizațiilor existente. Finanțarea schemelor agricole exista deja în Legea nr. 218/2005: ordonanța îi precizează destinația, atribuie administrarea FGCR și introduce mecanismul de recuperare, fără să acorde direct fiecărui fermier o subvenție de dobândă. Permite și transferarea resurselor destinate ameliorării terenurilor spre creditare și garantare, fără un plafon numeric al transferurilor stabilit în ordonanță.",
+      "blindSpotsCaught": "Acoperirea specială de 100% a avansului trebuie delimitată expres de regula generală, păstrată la art. 4, privind acoperirea de maximum 80% a finanțării; nu rezultă că toate garanțiile bancare cresc la 100%. Nota de fundamentare atribuie greșit art. II termenul pentru norme, care este în art. IV, și descrie drept absent un temei pentru finanțarea schemelor care exista deja. Aceste explicații nu modifică sensul articolelor operative.",
+      "constitutionalityNote": "Riscul principal privește claritatea și previzibilitatea, potrivit art. 1 alin. (5): identificarea plății care limitează regresul, coordonarea executării civile cu cea fiscală și raportul dintre garanția specială de 100% și regula generală de 80%. Avalul personal și titlurile executorii au consecințe patrimoniale relevante pentru art. 44 și art. 21, fără să fie prin ele însele neconstituționale; obligațiile trebuie să fie clare și supuse controlului judecătoresc. Nu există o dispoziție expresă care impune retroactiv avalul pentru scrisori deja emise; existența unui contract de finanțare anterior nu face singură retroactivă o garanție nouă. Art. 23 alin. (12) nu este incident direct, deoarece nu sunt instituite pedepse penale. Motivarea oferă argumente concrete pentru art. 115 alin. (4), dar urgența transferurilor fără limită temporală și a întregului mecanism permanent trebuie justificată distinct. OUG produce deja efecte; aprobarea parlamentară nu este condiția începerii aplicării sale.",
+      "euLawNote": "Sunt relevante art. 107-108 TFUE: garanțiile și schemele care oferă un avantaj economic selectiv din resurse publice trebuie încadrate în regulile aplicabile ajutorului de stat, într-o exceptare sau în regimul de minimis, după caz; notificarea și autorizarea sunt necesare când nu există o excepție aplicabilă. Statutul fără scop patrimonial nu exclude automat existența unei activități economice. Garanția de 100% nu dovedește singură incompatibilitatea, dar necesită o încadrare distinctă față de condițiile generale privind garanțiile fără ajutor. Atribuirea administrării către FGCR concentrează implementarea la această entitate, fără să instituie prin ea însăși un monopol asupra tuturor creditelor sau garanțiilor agricole. Directivele 2018/958 și 2015/1535 nu sunt incidente: textul nu reglementează accesul la o profesie și nu introduce reguli tehnice pentru produse ori servicii digitale.",
       "affectedGroups": [
         "Agricultură & Mediu",
         "IMM & Antreprenori",
+        "Contabili & Fiscalitate",
         "Justiție & Drepturi Civile"
       ],
       "keyFindings": [
-        "Reprezentanții legali ai organizațiilor și federațiilor care primesc noile scrisori de garanție avalizează obligatoriu un bilet la ordin egal cu valoarea scrisorii. Avalul îi expune personal la executare; textul nu limitează răspunderea la fraudă sau culpă proprie. Nu există însă o pierdere automată a bunurilor la intrarea ordonanței în vigoare — art. I pct. 14, art. 11^1 alin. (3).",
-        "Beneficiarii plătesc comision pentru întreaga valabilitate a scrisorii, proporțional cu lunile de garantare. Nivelul se aprobă anual prin ordin, dar rămâne fix pentru scrisorile acordate în anul respectiv; plata se face la acordare sau prelungire și ulterior anual, până la 1 aprilie. Acordul privind comisionul este titlu executoriu — art. I pct. 9 și 14.",
-        "Pentru executarea scrisorii în favoarea AFIR sunt necesare nejustificarea integrală sau parțială a avansului în termenul contractual și nerestituirea debitului rezultat. Simpla acordare a avansului nu declanșează executarea — art. I pct. 7.",
-        "Recuperarea este insuficient coordonată: fondurile urmăresc creanțele prin procedura civilă sau insolvență, iar ANAF execută biletul la ordin fiscal. Textul nu explică satisfăcător coordonarea urmăririlor și prevenirea recuperării aceleiași datorii de două ori. În plus, alin. (4) folosește limita sumei plătite efectiv de AFIR, deși plata garanției este făcută către AFIR — art. I pct. 14.",
-        "Scrisoarea acoperă 100% din avansul contractual, iar mecanismul permite o expunere de până la cinci ori în raport cu plafonul constituit. MADR preia riscurile garanțiilor, iar plățile care depășesc dobânzile acumulate folosesc și principalul fondului; nu este stabilită aici o valoare totală în lei — art. I pct. 4, 5, 8 și 13.",
-        "MADR poate transfera bani din Fondul de ameliorare a fondului funciar către Fondul de creditare și garantare. Aceasta deschide o utilizare alternativă a resurselor destinate ameliorării terenurilor, fără plafon sau criterii de transfer prevăzute în acest alineat; nu dovedește că transferurile au fost deja efectuate — art. III.",
-        "Schemele agricole primesc temei expres de finanțare, inclusiv pentru costurile implementării. MADR este furnizor, FGCR este administrator desemnat, iar procedurile se aprobă prin ordin. Textul nu fixează beneficiile individuale, cuantumul subvenției de dobândă ori un drept automat la plată — art. II.",
-        "Beneficiarii ajutoarelor necuvenite restituie sumele cu dobândă calculată de la plată până la recuperarea integrală. FGCR emite decizia executorie, aceasta se contestă în contencios administrativ, iar ANAF execută; sumele recuperate intră în bugetul de stat — art. II, art. 12 alin. (4).",
-        "Termenul de 30 de zile privește elaborarea și supunerea spre adoptare a proiectului de modificare a normelor, nu adoptarea obligatorie a hotărârii în acel termen. Art. IV nu amână intrarea în vigoare a ordonanței și nu stabilește termene echivalente pentru toate ordinele necesare."
+        "Reprezentantul legal care avalizează biletul la ordin răspunde personal pentru obligația garantată, în condițiile legii cambiale, nu doar în numele organizației. Art. I pct. 14, art. 11^1 alin. (3), impune un bilet egal cu întreaga scrisoare de garanție. Este o obligație nouă pentru acest instrument; fideiusiunea persoanelor fizice pentru creditele bancare exista deja.",
+        "Organizațiile plătesc comision pentru întreaga valabilitate a scrisorii, proporțional cu lunile garantate. Nivelul este aprobat anual pentru scrisorile acordate în anul respectiv și rămâne fix pe durata lor; încasarea se face la acordare sau prelungire pentru anul curent, apoi anual până la 1 aprilie. Acordul pentru comision este titlu executoriu — art. I pct. 9 și 14.",
+        "Înainte erau garantate creditele pentru proiectele din schema Ordinului nr. 70/2023; acum este permisă și garantarea directă a avansului AFIR pentru organizațiile și federațiile de îmbunătățiri funciare care au contract de finanțare. Acoperirea este de 100% din avans, nu din întregul proiect, cu expunere de până la cinci ori în raport cu plafonul constituit — art. I pct. 1-8.",
+        "Scrisoarea se execută când avansul nu este justificat integral sau parțial în termenul contractual și debitul rezultat nu este restituit AFIR. Art. 11^1 alin. (4) limitează executarea fiscală prin raportare la suma plătită efectiv de AFIR, deși regresul fondului rezultă din plata făcută de acesta către AFIR. Formula necesită corectare pentru a delimita precis datoria recuperabilă.",
+        "Același mecanism prevede recuperarea prin fondurile de garantare, potrivit procedurii civile sau insolvenței, și executarea biletului la ordin prin ANAF, cu accesorii fiscale. Recuperările fondurilor reîntregesc sursa plății, iar încasările ANAF merg la bugetul de stat. Textul nu explicitează coordonarea soldurilor și prevenirea recuperării repetate a aceleiași datorii — art. I pct. 14.",
+        "Finanțarea schemelor de ajutor și capitalizarea UNIREA și FGCR nu apar pentru prima dată: existau în art. 12 al Legii nr. 218/2005. Noutățile sunt formularea destinației schemelor pentru accesul la finanțare în agricultură, administrarea atribuită FGCR și recuperarea ajutoarelor necuvenite, cu dobândă de la plată până la recuperare, prin decizii executorii contestabile în contencios administrativ — art. II.",
+        "MADR poate alimenta fondul de creditare și garantare din Fondul de ameliorare a fondului funciar, constituit din tarifele pentru scoaterea terenurilor din circuitul agricol. Art. III nu stabilește un cuantum, un procent maxim sau o rezervă minimă pentru ameliorare. Lipsa unor alocări bugetare suplimentare nu înseamnă lipsa costului public: resursele sunt redirecționate, iar MADR preia și riscurile noilor garanții.",
+        "Art. IV obligă MADR să elaboreze și să supună Guvernului proiectul de modificare a normelor în 30 de zile; nu obligă Guvernul să adopte hotărârea în același termen. Ordonanța este deja în vigoare, iar operaționalizarea instrumentelor presupune și actele de aplicare. Data de 30 iunie 2027 din motivare privește cadrul temporar european invocat, nu expirarea întregii ordonanțe."
       ],
-      "blindSpotsCaught": "Garanția integrală a avansului nu este un ajutor gratuit: presupune comision și aval personal obligatoriu. Există și două destinații diferite pentru recuperări: reîntregirea sursei în procedura fondului și venit la bugetul de stat în procedura ANAF. Aceste diferențe necesită coordonare legislativă. Analiza privește textul furnizat; publicarea și comunicările europene invocate în preambul nu au putut fi verificate independent.",
-      "constitutionalityNote": "Art. 1 alin. (5) ridică problema principală: suprapunerea recuperării civile și fiscale, identificarea plătitorului din art. 11^1 alin. (4) și destinația încasărilor trebuie să fie clare. Avalul personal obligatoriu angajează protecția proprietății din art. 44 și necesită justificarea proporționalității, fără a rezulta automat neconstituționalitatea oricărei garanții personale. Nu există o dispoziție expres retroactivă; aplicarea noilor instrumente unor proiecte deja contractate nu echivalează, singură, cu retroactivitatea interzisă de art. 15 alin. (2). Art. 23 alin. (12) nu este direct incident: textul nu instituie pedepse penale. Pentru art. 115 alin. (4), preambulul identifică blocaje și termene concrete, dar simpla oportunitate economică nu înlocuiește demonstrarea situației extraordinare și a imposibilității amânării. Lipsa unor plafoane și estimări în text nu dovedește singură încălcarea art. 138 alin. (5), însă expunerea bugetară trebuie fundamentată.",
-      "euLawNote": "Directiva (UE) 2018/958 privește proporționalitatea reglementării profesiilor, iar ordonanța nu introduce condiții de acces sau exercitare a unei profesii reglementate; testul său specific nu este incident. Nu rezultă nici obligația notificării TRIS potrivit Directivei (UE) 2015/1535: textul nu stabilește reguli tehnice pentru produse sau servicii ale societății informaționale. Sunt relevante art. 107-108 TFUE: garanțiile, schemele și capitalizările trebuie evaluate potrivit regulilor de ajutor de stat, cu notificare și autorizare atunci când sunt necesare ori cu respectarea unei exceptări aplicabile. Invocarea unui cadru temporar în preambul nu constituie autorizare europeană. Desemnarea FGCR concentrează administrarea schemelor, dar nu dovedește singură un monopol ilegal sau excluderea celorlalte fonduri din întreaga activitate de garantare.",
       "senatForm": {
-        "articleRef": "Art. I pct. 14, art. 11^1 alin. (3)-(6)",
-        "proposalContent": "(3) Beneficiarul emite un bilet la ordin, titlu executoriu, fără aval personal obligatoriu. Creanța se recuperează exclusiv de fondul de garantare, potrivit alin. (1) și (2), în limita sumei plătite efectiv către AFIR. Sumele recuperate reîntregesc sursa plății. Alineatele (4)-(6) se abrogă.",
-        "argumentation": "Avalul obligatoriu expune bunurile personale ale reprezentantului legal fără condiția unei culpe proprii. Unificarea recuperării elimină suprapunerea procedurilor civile și fiscale, clarifică plata care determină debitul și destinația sumelor recuperate.",
-        "otherComments": "Legea de aprobare trebuie să reglementeze expres aplicarea modificării la garanțiile deja emise și procedurile începute. Se solicită estimarea expunerii publice la multiplicatorul de până la 5 ori și criterii transparente pentru transferurile din Fondul de ameliorare a fondului funciar."
+        "articleRef": "Art. I pct. 14, art. 11^1 alin. (4)-(6)",
+        "proposalContent": "(4) ANAF execută biletul la ordin în limita sumei plătite de fond către AFIR, diminuată cu recuperările anterioare. (5) Debitorul datorează accesorii fiscale de la scadența înscrisă în bilet. (6) Sumele recuperate reîntregesc sursa plății. Fondurile și ANAF actualizează soldul comun, fără recuperarea de două ori a aceleiași creanțe.",
+        "argumentation": "Plafonul actual se raportează la plata AFIR, deși regresul rezultă din plata fondului către AFIR. Recuperarea civilă și cea fiscală necesită un sold comun. Destinația încasărilor trebuie corelată cu reîntregirea sursei prevăzută la alin. (1), pentru a proteja debitorul și resursele instrumentului.",
+        "otherComments": "Clarificați separat întinderea avalului personal obligatoriu, raportul dintre acoperirea de 100% și regula generală de 80%, precum și limitele transferurilor din Fondul de ameliorare. Art. IV cere în 30 de zile prezentarea proiectului de HG către Guvern, nu adoptarea hotărârii."
+      },
+      "ceFace": "Garantează avansurile organizațiilor de îmbunătățiri funciare, cu răspundere personală prin aval, și permite folosirea banilor pentru ameliorarea terenurilor la finanțarea sprijinului agricol.",
+      "unrelatedChanges": {
+        "mainSubject": "Garantarea avansurilor pentru investiții agricole și finanțarea sprijinului pentru fermieri",
+        "items": []
       },
       "reachedEnd": true,
       "status": "ok"
     }
+  },
+  "history": [
+    {
+      "riskScore": 5,
+      "riskLevel": "yellow",
+      "analyzedAt": "2026-12-16T08:49:40.644Z",
+      "method": "whole-text-v1",
+      "textChars": 23444,
+      "form": "ordonanta",
+      "agyModel": "gemini-4-neon-high",
+      "claudeModel": "claude-opus-5-5",
+      "scores": {
+        "agy": 6,
+        "claude": 4,
+        "codex": 5
+      },
+      "corrections": 0,
+      "replacedAt": "2026-12-29T07:38:20.003Z",
+      "reasons": [
+        "model"
+      ]
+    }
+  ],
+  "check": {
+    "analysis": "2026-12-29T07:38:20.003Z",
+    "checkedAt": "2026-12-29T08:31:54.196Z",
+    "model": "claude",
+    "modelId": "claude-opus-5-5",
+    "corrected": [
+      {
+        "field": "realityCheck",
+        "before": "Organizațiile de irigații obțin scrisori de garanție pentru 100% din avans, dar plătesc comision anual, iar reprezentantul legal avalizează datoria, pe care ANAF o poate executa silit cu dobânzi și penalități. Pentru fermieri, ordonanța nu acordă nicio subvenție la dobândă: sprijinul depinde de scheme și proceduri aprobate ulterior. Finanțarea schemelor de ajutor din aceste sume era deja permisă de art. 12 din Legea nr. 218/2005; noi sunt mai ales delegarea administrării către Fondul de Garantare a Creditului Rural, regulile de recuperare și alimentarea din fondul funciar.",
+        "proofs": [
+          {
+            "wrong": "obțin scrisori de garanție pentru 100% din avans",
+            "why": "Ordonanța nu dă organizațiilor un drept automat la scrisoare de garanție. Ea doar permite ministerului să le acorde, prin fondurile de garantare, în limita plafonului constituit.",
+            "quote": "Ministerul Agriculturii și Dezvoltării Rurale, prin fondurile de garantare, poate acorda scrisori de garanție în favoarea AFIR, pentru avansul acordat organizațiilor și federațiilor de organizații din domeniul îmbunătățirilor funciare",
+            "article": "art. I pct. 4 (art. 3 alin. (1^1) din OUG nr. 43/2013)"
+          }
+        ]
+      }
+    ],
+    "disagreements": []
   }
 }

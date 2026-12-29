@@ -1,0 +1,95 @@
+{
+  "slug": "plx-831-2026",
+  "billId": "PL-x 831/2026",
+  "schema": 2,
+  "revision": 2,
+  "model": "agy",
+  "modelId": "gemini-4-neon-high",
+  "updatedAt": "2026-12-29T08:33:00.801Z",
+  "basis": {
+    "text": "SF-766D1AE8",
+    "baseline": "9e149adba2e21119",
+    "analysis": 4.3,
+    "prompt": 2
+  },
+  "riskScore": 4.3,
+  "input": {
+    "textChars": 9439,
+    "memoChars": 25195,
+    "baseline": {
+      "file": "data/baseline/plx-831-2026.json",
+      "key": "9e149adba2e21119",
+      "articlesShown": 2,
+      "truncated": false
+    }
+  },
+  "summary": "Prelungiri în serie ale unor măsuri cu scop social și de protecție agricolă, dar adoptate fără evaluare economică, avize de concurență sau un plan de ieșire.",
+  "good": [
+    {
+      "text": "Fermierii români din sectoarele vegetal și zootehnic rămân protejați până la 31 decembrie 2027 de afluxul de mărfuri ieftine din Ucraina (cereale, oleaginoase, făină, zahăr, ouă, carne de pasăre).",
+      "article": "art. II din OUG nr. 46/2026",
+      "quote": "pentru menținerea unui echilibru al pieței produselor agricole din România și a viabilității fermelor locale cu activitate în sectoarele vegetal și zootehnic, dar și a procesatorilor români.",
+      "weight": 2
+    },
+    {
+      "text": "Consumatorii cu venituri mici păstrează până la 30 iunie 2027 o frână la adaosurile comerciale excesive pentru alimentele de bază, fără a se impune prețuri fixe sau cote de vânzare.",
+      "article": "art. I din OUG nr. 46/2026",
+      "quote": "se impune luarea unor măsuri cu caracter temporar de combatere a creșterii excesive a prețurilor la unele produse agricole și alimentare, până la data de 30 iunie 2027 inclusiv",
+      "weight": 2
+    }
+  ],
+  "bad": [
+    {
+      "text": "Procesatorii, distribuitorii și magazinele mici rămân cu adaosul plafonat până la 30 iunie 2027 (ex. max. 5% distribuție, 20% retail), deși energia nu mai e plafonată din iunie 2025 și costurile lor cresc.",
+      "article": "art. I din OUG nr. 46/2026",
+      "quote": "Prezenta ordonanță de urgență se aplică până la data de 30 iunie 2027 inclusiv.",
+      "weight": 2
+    },
+    {
+      "text": "Importatorii și procesatorii din industria alimentară rămân supuși licențierii până la 31 decembrie 2027 pentru materii prime din Ucraina, ceea ce le limitează sursele de aprovizionare și le poate crește costurile.",
+      "article": "art. II din OUG nr. 46/2026",
+      "quote": "prelungirea termenului de aplicare al Ordonanței de urgență a Guvernului nr. 84/2023, cu modificările și completările ulterioare, cu încă un an, respectiv de la data de 31 decembrie 2026 până la data de 31 decembrie 2027 inclusiv",
+      "weight": 2
+    },
+    {
+      "text": "Consumatorii nu primesc garanția unor prețuri mai mici la raft: plafonarea vizează adaosul, nu costurile, iar datele INS citate de Guvern arată deja scumpiri anuale de 7–10,5% la ouă, lapte, ulei și carne de vită.",
+      "article": "art. I din OUG nr. 46/2026",
+      "quote": "limitarea adaosurilor comerciale practicate în procesarea, distribuția și comercializarea unor produse alimentare esențiale a determinat scăderea prețurilor pentru aceste categorii de produse",
+      "weight": 2
+    },
+    {
+      "text": "Guvernul prelungește în serie măsuri „temporare” prin OUG (7 ori la OUG 67/2023, ajungând la 4 ani; 5 ori la OUG 84/2023), fără plan de ieșire și invocând urgența cu peste o lună înainte de expirare.",
+      "article": "art. I și art. II din OUG nr. 46/2026",
+      "quote": "constituie o situație de urgență extraordinară, a cărei reglementare nu poate fi amânată, este necesară adoptarea de măsuri imediate pe calea ordonanței de urgență.",
+      "weight": 2
+    },
+    {
+      "text": "Proiectul a fost adoptat fără avizul Consiliului Concurenței sau al CES, fără o analiză reală a impactului concurențial ori asupra IMM-urilor și cu o afișare publică de o singură zi (25–26 noiembrie 2026).",
+      "article": "art. unic",
+      "quote": "Se aprobă Ordonanța de urgență a Guvernului nr.46 din 26 noiembrie 2026 pentru modificarea art. 8 din Ordonanța de urgență a Guvernului nr.67/2023",
+      "weight": 2
+    },
+    {
+      "text": "Termenul de 31 decembrie 2027 pentru licențierea importurilor nu este ferm: rămâne în vigoare art. 13 alin. (2) din OUG 84/2023, care permite Guvernului să prelungească măsura prin simplă hotărâre, fără Parlament.",
+      "article": "art. II din OUG nr. 46/2026",
+      "quote": "La articolul 13 din Ordonanța de urgență a Guvernului nr. 84/2023 privind instituirea unui mecanism de consultare și reacție coordonată",
+      "lawQuote": "În baza propunerilor fundamentate ale ministerului de resort/Ministerului Economiei, Antreprenoriatului și Turismului, Guvernul poate aproba prin hotărâre prelungirea datei de aplicare prevăzute la alin. (1).",
+      "weight": 1
+    }
+  ],
+  "fix": {
+    "text": "Legea de aprobare ar trebui să elimine prelungirea prin hotărâre de Guvern (art. 13 alin. (2) din OUG 84/2023) și să impună o evaluare a Consiliului Concurenței și un calendar ferm de ieșire din plafonare.",
+    "removes": [
+      3,
+      5
+    ],
+    "levelAfter": "green",
+    "scoreAfter": 2.8
+  },
+  "quotes": {
+    "checked": 8,
+    "verified": 8,
+    "lawChecked": 1,
+    "lawVerified": 1
+  }
+}
